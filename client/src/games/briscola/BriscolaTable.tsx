@@ -46,8 +46,10 @@ export function BriscolaTable({ view, name, you, canPlay, onPlay, handCover }: P
   const current = view.over || held ? null : view.players[view.turn];
   const who = (i: number) => (view.players[i] === you ? 'Tu' : name(view.players[i]));
 
-  const plays = held && view.lastTrick ? view.lastTrick.plays : view.table;
-  const winner = held ? view.lastTrick?.winner : undefined;
+  // A fine partita resta sul tavolo l'ultima presa.
+  const showLast = (held || view.over) && view.lastTrick !== null;
+  const plays = showLast ? view.lastTrick!.plays : view.table;
+  const winner = showLast ? view.lastTrick!.winner : undefined;
 
   let status: ReactNode;
   if (view.over && view.points) {
