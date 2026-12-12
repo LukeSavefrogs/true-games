@@ -20,11 +20,11 @@ import { COLOR_NAMES, ColorShape } from './ScartinoCard';
 import { ScartinoTable, seatColor } from './ScartinoTable';
 
 const CPU_DELAY = 1100;
-/** Con la carta gemella la CPU aspetta di più: c'è tempo per rispondere. */
+/** With the twin card rule the CPU waits longer: there is time to respond. */
 const CPU_DELAY_TWIN = 1800;
-/** Quanto aspetta una CPU prima di giocare una gemella. */
+/** How long a CPU waits before playing a twin. */
 const CPU_TWIN_DELAY = 800;
-/** Quanto aspetta una CPU prima di cogliere chi non ha detto Scartino!. */
+/** How long a CPU waits before catching someone who didn't say Scartino!. */
 const CPU_CATCH_DELAY = 2200;
 
 export function ScartinoLocal({ mode }: { mode: LocalMode }) {
@@ -80,7 +80,7 @@ function ScartinoLocalGame({ ids, vsCpu, options, onChange }: GameProps) {
   const [state, setState] = useState<ScartinoState>(() => scartino.setup(ids, options));
   const [score, setScore] = useState<Record<string, number>>({});
   const [round, setRound] = useState(0);
-  /** Sullo stesso dispositivo: per chi è stata scoperta la mano. */
+  /** On the same device: whom the hand was revealed for. */
   const [shownFor, setShownFor] = useState<PlayerId | null>(null);
 
   const isCpu = (id: PlayerId) => id.startsWith('cpu');
@@ -98,7 +98,7 @@ function ScartinoLocalGame({ ids, vsCpu, options, onChange }: GameProps) {
     });
   }
 
-  // Punteggio a fine mano.
+  // Scoring at the end of the hand.
   const winner = state.winner;
   useEffect(() => {
     if (winner === null) return;
@@ -106,7 +106,7 @@ function ScartinoLocalGame({ ids, vsCpu, options, onChange }: GameProps) {
     setScore((sc) => ({ ...sc, [id]: (sc[id] ?? 0) + 1 }));
   }, [winner, state.players]);
 
-  // Turno della CPU.
+  // CPU turn.
   useEffect(() => {
     if (!vsCpu || !current || !isCpu(current)) return;
     const delay = state.rules.twinCard ? CPU_DELAY_TWIN : CPU_DELAY;
@@ -114,7 +114,7 @@ function ScartinoLocalGame({ ids, vsCpu, options, onChange }: GameProps) {
     return () => clearTimeout(t);
   }, [state, current, vsCpu]);
 
-  // Una CPU con una carta gemella la gioca subito.
+  // A CPU holding a twin card plays it right away.
   useEffect(() => {
     if (!vsCpu || state.twinFrom === null || state.winner !== null) return;
     const cpu = state.players.find((id) => isCpu(id) && scartinoTwins(scartinoView(state, id)).length > 0);
@@ -126,7 +126,7 @@ function ScartinoLocalGame({ ids, vsCpu, options, onChange }: GameProps) {
     return () => clearTimeout(t);
   }, [state, vsCpu]);
 
-  // Una CPU coglie chi si è scordato di dire Scartino!.
+  // A CPU catches whoever forgot to say Scartino!.
   const stateRef = useRef(state);
   stateRef.current = state;
   const youExposed = vsCpu && state.exposed[state.players.indexOf('tu')];
@@ -150,7 +150,7 @@ function ScartinoLocalGame({ ids, vsCpu, options, onChange }: GameProps) {
     setShownFor(null);
   }
 
-  // Chi guarda lo schermo: "tu" contro la CPU, altrimenti chi è di turno.
+  // Who is looking at the screen: "you" against the CPU, otherwise the current player.
   const viewer = vsCpu ? 'tu' : (current ?? shownFor);
   const hidden = !vsCpu && current !== null && shownFor !== current;
   const view = scartinoView(state, hidden ? null : viewer);
@@ -205,16 +205,16 @@ interface PassProps {
   onMove: (move: ScartinoMove, player: PlayerId) => void;
 }
 
-/** Nasconde le carte finché il prossimo giocatore non prende il dispositivo. */
+/** Hides the cards until the next player takes the device. */
 function PassScreen({ state, to, name, onShow, onMove }: PassProps) {
-  /** Carta gemella: scelta di chi la gioca, poi (per i Cambia colore) del colore. */
+  /** Twin card: choose who plays it, then (for Cambia colore) the color. */
   const [twin, setTwin] = useState<null | 'who' | { player: PlayerId; card: number }>(null);
   const [miss, setMiss] = useState<string | null>(null);
   const i = state.players.indexOf(to);
-  // Chi è appena rimasto con una carta può ancora gridare prima di passare.
+  // Whoever was just left with one card can still call it before passing.
   const forgot = state.players.filter((id, p) => state.exposed[p] && id !== to);
   const canTwin = state.rules.twinCard && state.twinFrom !== null;
-  // Il pulsante c'è per tutti: non deve rivelare chi ha la gemella.
+  // The button is there for everyone: it must not reveal who has the twin.
   const twinners = canTwin ? state.players.filter((_, p) => p !== state.twinFrom) : [];
 
   function tryTwin(player: PlayerId) {

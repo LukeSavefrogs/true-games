@@ -5,7 +5,7 @@ import './scartino.css';
 
 export const COLOR_NAMES = ['viola', 'rosa', 'ciano', 'arancio'] as const;
 
-/** Ogni colore ha anche una forma, per distinguerli senza i colori. */
+/** Each color also has a shape, to tell them apart without colors. */
 export function ColorShape({ color, size = 12 }: { color: number; size?: number }) {
   const shapes = [
     <circle key="c" cx="6" cy="6" r="5" />,
@@ -32,7 +32,7 @@ export function cardName(c: Card): string {
   }
 }
 
-/** Simbolo della carta: numero, icona o "+2"/"+4". */
+/** Card symbol: number, icon or "+2"/"+4". */
 function symbol(c: Card, size: number): ReactNode {
   switch (c.face) {
     case 'salta': return <Ban size={size} strokeWidth={2.6} />;
@@ -40,14 +40,14 @@ function symbol(c: Card, size: number): ReactNode {
     case 'pesca2': return <span className="sc-plus">+2</span>;
     case 'cambia': return <Palette size={size} strokeWidth={2.4} />;
     case 'cambia4': return <span className="sc-plus">+4</span>;
-    // 6 e 9 sottolineati, per distinguerli nell'angolo capovolto.
+    // 6 and 9 underlined, to tell them apart in the upside-down corner.
     default: return <span className={`sc-num ${c.face === 6 || c.face === 9 ? 'under' : ''}`}>{c.face}</span>;
   }
 }
 
 interface Props {
   card: Card;
-  /** Colore scelto (mostrato sulle carte Cambia colore in cima agli scarti). */
+  /** Chosen color (shown on Cambia colore cards on top of the discard pile). */
   chosen?: number;
   playable?: boolean;
   dim?: boolean;
@@ -90,7 +90,7 @@ export function CardFace({ card, chosen, playable, dim, onClick, className = '',
   );
 }
 
-/** Dorso della carta, con il monogramma "S". */
+/** Card back, with the "S" monogram. */
 export function CardBack({ small = false }: { small?: boolean }) {
   return (
     <div className={`sc-card sc-back ${small ? 'small' : ''}`} aria-hidden>
