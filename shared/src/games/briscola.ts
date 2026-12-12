@@ -2,7 +2,7 @@ import type { GameOption, GameResult, MoveCheck, PlayerId, TurnBasedGame } from 
 
 export const BRISCOLA_SUITS = ['coppe', 'denari', 'spade', 'bastoni'] as const;
 export type BriscolaSuit = (typeof BRISCOLA_SUITS)[number];
-/** 1 = Asso, 2–7 = numeri, 8 = Fante, 9 = Cavallo, 10 = Re. */
+/** 1 = Ace, 2–7 = numbers, 8 = Jack (Fante), 9 = Knight (Cavallo), 10 = King (Re). */
 export type BriscolaRank = 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 | 9 | 10;
 
 export interface BriscolaCard {
@@ -18,16 +18,16 @@ export interface Play {
 export interface BriscolaState {
   players: PlayerId[];
   hands: BriscolaCard[][];
-  /** Mazzo coperto: si pesca dalla fine, deck[0] è la briscola scoperta. */
+  /** Face-down deck: draw from the end, deck[0] is the face-up trump. */
   deck: BriscolaCard[];
   briscola: BriscolaCard;
   table: Play[];
   turn: number;
-  /** Carte prese da ogni giocatore. */
+  /** Cards taken by each player. */
   taken: BriscolaCard[][];
   lastTrick: { plays: Play[]; winner: number } | null;
   tricks: number;
-  /** Variante: punti delle prese visibili durante la partita. */
+  /** Variant: points of the taken cards visible during the game. */
   showPoints: boolean;
 }
 
@@ -36,9 +36,9 @@ export interface BriscolaMove {
 }
 
 /**
- * Quello che vede un giocatore (o lo spettatore, `me === -1`): la propria
- * mano, il numero di carte degli altri e del mazzo, la briscola. I punti
- * delle prese si scoprono a fine partita, o sempre con la variante `showPoints`.
+ * What a player (or the spectator, `me === -1`) sees: their own hand, the
+ * number of cards of the others and of the deck, the trump. The points of
+ * the taken cards are revealed at the end, or always with the `showPoints` variant.
  */
 export interface BriscolaView {
   players: PlayerId[];
@@ -53,7 +53,7 @@ export interface BriscolaView {
   lastTrick: { plays: Play[]; winner: number } | null;
   tricks: number;
   over: boolean;
-  /** Punti per squadra (indice = squadra): a fine partita o con `showPoints`. */
+  /** Points per team (index = team): at the end of the game or with `showPoints`. */
   points: number[] | null;
 }
 
@@ -62,7 +62,7 @@ const STRENGTH: Record<BriscolaRank, number> = { 1: 10, 3: 9, 10: 8, 9: 7, 8: 6,
 
 export const cardValue = (c: BriscolaCard) => BRISCOLA_VALUES[c.rank];
 export const sameBriscolaCard = (a: BriscolaCard, b: BriscolaCard) => a.suit === b.suit && a.rank === b.rank;
-/** Squadra di un giocatore: in 2 ognuno per sé, in 4 il 1° col 3° e il 2° col 4°. */
+/** A player's team: with 2 each on their own, with 4 the 1st with the 3rd and the 2nd with the 4th. */
 export const teamOf = (player: number) => player % 2;
 export const teamCount = (players: number) => Math.min(players, 2);
 
@@ -78,7 +78,7 @@ function shuffle<T>(a: T[]): T[] {
   return a;
 }
 
-/** Chi prende: la briscola più alta, altrimenti la più alta del seme di uscita. */
+/** Who takes the trick: the highest trump, otherwise the highest of the led suit. */
 export function trickWinner(plays: Play[], trump: BriscolaSuit): number {
   let best = plays[0];
   for (const p of plays.slice(1)) {
@@ -160,7 +160,7 @@ export const briscola: TurnBasedGame<BriscolaState, BriscolaMove> = {
     const n = s.players.length;
     if (table.length < n) return { ...s, hands, table, turn: (s.turn + 1) % n };
 
-    // Presa completa: chi vince raccoglie, poi si pesca a partire da lui.
+    // Trick complete: the winner collects it, then everyone draws starting from them.
     const winner = trickWinner(table, s.briscola.suit);
     const taken = s.taken.map((t, i) => (i === winner ? [...t, ...table.map((p) => p.card)] : t));
     const deck = s.deck.slice();
@@ -204,12 +204,12 @@ export function briscolaView(s: BriscolaState, viewer: PlayerId | null): Briscol
   };
 }
 
-/** Mossa del computer: usa solo quello che può vedere un giocatore. */
+/** Computer move: uses only what a player can see. */
 export function briscolaCpuMove(v: BriscolaView): BriscolaCard {
   const hand = v.hand ?? [];
   const trump = v.briscola.suit;
   const n = v.players.length;
-  // Costo di giocare una carta: prima i punti, poi le briscole, poi la forza.
+  // Cost of playing a card: points first, then trumps, then strength.
   const cost = (c: BriscolaCard) => cardValue(c) * 10 + (c.suit === trump ? 25 : 0) + STRENGTH[c.rank];
   const cheapest = (cards: BriscolaCard[]) => cards.reduce((a, b) => (cost(b) < cost(a) ? b : a));
   const richest = (cards: BriscolaCard[]) =>
@@ -221,7 +221,7 @@ export function briscolaCpuMove(v: BriscolaView): BriscolaCard {
   const last = v.table.length === n - 1;
   const onTable = v.table.reduce((s, p) => s + cardValue(p.card), 0);
 
-  // Il compagno sta prendendo: se sono ultimo carico, altrimenti liscio.
+  // Partner is taking the trick: if I'm last, play points, otherwise play a low card.
   if (teamOf(current) === teamOf(v.me)) {
     const loads = hand.filter((c) => c.suit !== trump && cardValue(c) > 0);
     return last && loads.length ? richest(loads) : cheapest(hand);
@@ -231,7 +231,7 @@ export function briscolaCpuMove(v: BriscolaView): BriscolaCard {
   const sameSuit = winning.filter((c) => c.suit !== trump);
   if (sameSuit.length) return richest(sameSuit);
   const trumps = winning.filter((c) => c.suit === trump);
-  // Si taglia solo se ne vale la pena, o se a fine mazzo resta solo briscola.
+  // Trump only if it's worth it, or if only trumps are left at the end of the deck.
   if (trumps.length && (onTable >= 10 || (onTable >= 3 && v.deckCount === 0) || trumps.length === hand.length)) {
     return cheapest(trumps);
   }

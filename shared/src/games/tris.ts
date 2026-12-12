@@ -4,7 +4,7 @@ export type Mark = 0 | 1;
 export type Cell = Mark | null;
 
 export interface TrisState {
-  players: PlayerId[]; // players[0] = ✕ (inizia), players[1] = ◯
+  players: PlayerId[]; // players[0] = ✕ (starts), players[1] = ◯
   board: Cell[];
   turn: Mark;
   winLine: number[] | null;
@@ -76,7 +76,7 @@ export const tris: TurnBasedGame<TrisState, TrisMove> = {
   participants: (s) => s.players,
 };
 
-/** Punteggio negamax: positivo se `toMove` vince, premia le vittorie rapide. */
+/** Negamax score: positive if `toMove` wins, rewards quick wins. */
 function negamax(board: Cell[], toMove: Mark, depth: number): number {
   const win = findWin(board);
   if (win) return win.mark === toMove ? 10 - depth : depth - 10;
@@ -91,7 +91,7 @@ function negamax(board: Cell[], toMove: Mark, depth: number): number {
   return best;
 }
 
-/** Mossa del computer. `mistakeRate` = probabilità di giocare a caso. */
+/** Computer move. `mistakeRate` = probability of playing at random. */
 export function trisCpuMove(board: Cell[], me: Mark, mistakeRate = 0): number {
   const free = board.flatMap((c, i) => (c === null ? [i] : []));
   if (Math.random() < mistakeRate) return free[Math.floor(Math.random() * free.length)];

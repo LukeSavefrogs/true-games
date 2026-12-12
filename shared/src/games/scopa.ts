@@ -3,7 +3,7 @@ import { cleanOptions, type GameOption, type GameResult, type MoveCheck, type Pl
 export const SCOPA_SUITS = ['denari', 'coppe', 'spade', 'bastoni'] as const;
 export type ScopaSuit = (typeof SCOPA_SUITS)[number];
 
-/** rank: 1 = asso, 2..7, 8 = fante, 9 = cavallo, 10 = re. È anche il valore per le prese. */
+/** rank: 1 = ace, 2..7, 8 = jack, 9 = knight, 10 = king. It's also the value for captures. */
 export interface ScopaCard {
   suit: ScopaSuit;
   rank: number;
@@ -11,7 +11,7 @@ export interface ScopaCard {
 
 export const SCOPA_TARGET = 11;
 
-/** Varianti di regola, tutte spente di default. */
+/** Rule variants, all off by default. */
 export const SCOPA_OPTIONS = [
   {
     id: 'assoPigliaTutto',
@@ -43,32 +43,32 @@ export type ScopaOptions = Record<(typeof SCOPA_OPTIONS)[number]['id'], boolean>
 
 export const scopaOptions = (raw?: unknown) => cleanOptions(SCOPA_OPTIONS, raw) as ScopaOptions;
 
-/** Valori della primiera per rank (indice = rank). */
+/** Primiera values per rank (index = rank). */
 const PRIMIERA = [0, 16, 12, 13, 14, 15, 18, 21, 10, 10, 10];
 
-/** Squadra (o giocatore, in due) di un posto: 1° e 3° contro 2° e 4°. */
+/** Team (or player, with two) of a seat: 1st and 3rd against 2nd and 4th. */
 export const scopaSide = (seat: number) => seat % 2;
 
 export interface ScopaRoundSide {
   cards: number;
   denari: number;
   settebello: boolean;
-  /** Somma delle carte migliori per seme; 0 se manca un seme. */
+  /** Sum of the best cards per suit; 0 if a suit is missing. */
   primiera: number;
-  /** Punti di napola (0 = niente napola o variante spenta). */
+  /** Napola points (0 = no napola or variant off). */
   napola: number;
   scope: number;
-  /** Punti presi in questa smazzata. */
+  /** Points scored in this hand. */
   points: number;
 }
 
 export interface ScopaSummary {
-  /** Numero della smazzata (da 1). */
+  /** Hand number (from 1). */
   round: number;
   sides: ScopaRoundSide[];
-  /** Chi ha preso ogni punto (indice della squadra, null = nessuno). */
+  /** Who scored each point (team index, null = nobody). */
   awards: { carte: number | null; denari: number | null; settebello: number | null; primiera: number | null };
-  /** Punteggio totale dopo la smazzata. */
+  /** Total score after the hand. */
   scores: number[];
 }
 
@@ -79,49 +79,49 @@ export interface ScopaLast {
   scopa: boolean;
 }
 
-/** Parte dello stato visibile a tutti. */
+/** Part of the state visible to everyone. */
 interface ScopaPublic {
   players: PlayerId[];
   options: ScopaOptions;
   table: ScopaCard[];
   turn: number;
-  /** Scope della smazzata in corso, per squadra. */
+  /** Scope (sweeps) of the current hand, per team. */
   scope: number[];
-  /** Punti totali, per squadra. */
+  /** Total points, per team. */
   scores: number[];
-  /** Smazzata in corso (da 1). */
+  /** Current hand (from 1). */
   round: number;
-  /** Squadra che ha preso per ultima (prende le carte rimaste in tavola). */
+  /** Team that captured last (takes the cards left on the table). */
   lastTaker: number | null;
   last: ScopaLast | null;
-  /** Riepilogo dell'ultima smazzata conclusa. */
+  /** Summary of the last completed hand. */
   summary: ScopaSummary | null;
-  /** Squadra vincitrice. */
+  /** Winning team. */
   winner: number | null;
 }
 
 export interface ScopaState extends ScopaPublic {
   deck: ScopaCard[];
   hands: ScopaCard[][];
-  /** Carte prese, per squadra. */
+  /** Cards captured, per team. */
   captures: ScopaCard[][];
 }
 
-/** Quello che vede un giocatore (o uno spettatore): niente carte altrui. */
+/** What a player (or a spectator) sees: no cards of others. */
 export interface ScopaView extends ScopaPublic {
-  /** La mano di chi guarda; null per lo spettatore. */
+  /** The viewer's hand; null for the spectator. */
   hand: ScopaCard[] | null;
-  /** Il posto di chi guarda; null per lo spettatore. */
+  /** The viewer's seat; null for the spectator. */
   seat: number | null;
   handCounts: number[];
   deckCount: number;
-  /** Carte prese, per squadra. */
+  /** Cards captured, per team. */
   captureCounts: number[];
 }
 
 export interface ScopaMove {
   card: ScopaCard;
-  /** Carte prese dalla tavola (vuoto = la carta resta in tavola). */
+  /** Cards taken from the table (empty = the card stays on the table). */
   take: ScopaCard[];
 }
 
@@ -138,8 +138,8 @@ function newDeck(): ScopaCard[] {
 }
 
 /**
- * Prese possibili giocando `card`: le singole carte di pari valore se ci sono
- * (obbligatorie), altrimenti le combinazioni di più carte che sommano al valore.
+ * Possible captures playing `card`: the single cards of equal value if any
+ * (mandatory), otherwise the combinations of several cards that add up to the value.
  */
 export function scopaCaptureOptions(table: ScopaCard[], card: ScopaCard, opts?: Partial<ScopaOptions>): ScopaCard[][] {
   const same = table.filter((c) => c.rank === card.rank);
@@ -159,24 +159,24 @@ export function scopaCaptureOptions(table: ScopaCard[], card: ScopaCard, opts?: 
   return out;
 }
 
-/** È una presa "asso piglia tutto" (non con un asso già in tavola)? */
+/** Is it an "asso piglia tutto" capture (not with an ace already on the table)? */
 export const scopaIsAceSweep = (opts: Partial<ScopaOptions>, card: ScopaCard, take: ScopaCard[]) =>
   !!opts.assoPigliaTutto && card.rank === 1 && take.length > 0 && !take.some((c) => c.rank === 1);
 
-/** La presa conta come scopa? */
+/** Does the capture count as a scopa? */
 export function scopaCountsAsScopa(opts: Partial<ScopaOptions>, card: ScopaCard, take: ScopaCard[], rest: ScopaCard[], lastPlay: boolean) {
   if (!take.length || rest.length || lastPlay) return false;
   return !scopaIsAceSweep(opts, card, take) || !!opts.scopaDAssi;
 }
 
-/** Napola: denari in fila dall'asso, almeno fino al 3 (0 se non c'è). */
+/** Napola: coins in sequence from the ace, at least up to the 3 (0 if none). */
 export function scopaNapola(cards: ScopaCard[]): number {
   let n = 0;
   while (n < 10 && cards.some((c) => c.suit === 'denari' && c.rank === n + 1)) n++;
   return n >= 3 ? n : 0;
 }
 
-/** Primiera di un gruppo di carte: 0 se manca almeno un seme. */
+/** Primiera of a group of cards: 0 if at least one suit is missing. */
 export function scopaPrimiera(cards: ScopaCard[]): number {
   let total = 0;
   for (const suit of SCOPA_SUITS) {
@@ -187,14 +187,14 @@ export function scopaPrimiera(cards: ScopaCard[]): number {
   return total;
 }
 
-/** Indice del valore più alto, se è uno solo e supera `min`. */
+/** Index of the highest value, if it's unique and above `min`. */
 function uniqueBest(values: number[], min = -Infinity): number | null {
   const best = Math.max(...values);
   if (best <= min || values.filter((v) => v === best).length > 1) return null;
   return values.indexOf(best);
 }
 
-/** Conteggio dei punti di fine smazzata. */
+/** End-of-hand point count. */
 export function scopaScoreRound(captures: ScopaCard[][], scope: number[], opts?: Partial<ScopaOptions>) {
   const sides = captures.map((cards, i) => ({
     cards: cards.length,
@@ -224,7 +224,7 @@ export function scopaScoreRound(captures: ScopaCard[][], scope: number[], opts?:
   };
 }
 
-/** Squadra che ha vinto: almeno 11 punti e da sola in testa. */
+/** Winning team: at least 11 points and alone in the lead. */
 export function scopaWinner(scores: number[]): number | null {
   return uniqueBest(scores, SCOPA_TARGET - 1);
 }
@@ -233,7 +233,7 @@ function deal(players: number, round: number): Pick<ScopaState, 'deck' | 'hands'
   const deck = newDeck();
   const table = deck.splice(0, 4);
   const hands = Array.from({ length: players }, () => deck.splice(0, 3));
-  // A ogni smazzata inizia il giocatore successivo.
+  // Each hand is started by the next player.
   return { deck, hands, table, turn: (round - 1) % players };
 }
 
@@ -342,7 +342,7 @@ export const scopa: TurnBasedGame<ScopaState, ScopaMove> = {
       return { ...next, deck, hands: hands.map(() => deck.splice(0, 3)) };
     }
 
-    // Fine smazzata: le carte rimaste vanno a chi ha preso per ultimo.
+    // End of hand: the remaining cards go to whoever captured last.
     if (lastTaker !== null && table.length) {
       captures = captures.map((cs, i) => (i === lastTaker ? [...cs, ...table] : cs));
       table = [];
@@ -350,7 +350,7 @@ export const scopa: TurnBasedGame<ScopaState, ScopaMove> = {
     const { sides, awards } = scopaScoreRound(captures, scope, s.options);
     const scores = s.scores.map((v, i) => v + sides[i].points);
     const summary: ScopaSummary = { round: s.round, sides, awards, scores };
-    // Napola con tutti e 10 i denari: si vince subito.
+    // Napola with all 10 coins: instant win.
     const fullNapola = sides.findIndex((x) => x.napola === 10);
     const winner = fullNapola >= 0 ? fullNapola : scopaWinner(scores);
     if (winner !== null) return { ...next, table, captures, scores, summary, winner };
@@ -392,14 +392,14 @@ export const scopaView = (s: ScopaState, viewer: PlayerId | null) => scopa.playe
 
 export const scopaCurrent = (v: ScopaPublic) => (v.winner !== null ? null : v.players[v.turn]);
 
-/** Valore di una carta per la CPU: quanto conta averla tra le prese. */
+/** Value of a card for the CPU: how much it's worth having it among the captures. */
 function worth(c: ScopaCard, opts: Partial<ScopaOptions>): number {
   return 1 + (c.suit === 'denari' ? (opts.napola && c.rank <= 3 ? 6 : 2) : 0) + (isSettebello(c) ? 20 : 0) + (c.rank === 7 ? 4 : c.rank === 6 ? 2 : c.rank === 1 ? 1 : 0);
 }
 
 /**
- * Mossa della CPU: vede solo la propria mano e la tavola. Preferisce le scope,
- * il settebello e i denari; se non può prendere, evita di lasciare una scopa.
+ * CPU move: sees only its own hand and the table. Prefers scope (sweeps), the
+ * settebello and coins; if it can't capture, avoids leaving a scopa.
  */
 export function scopaCpuMove(v: ScopaView): ScopaMove {
   const hand = v.hand ?? [];
@@ -419,7 +419,7 @@ export function scopaCpuMove(v: ScopaView): ScopaMove {
       } else {
         score = -w(card) * 2 - card.rank * 0.1;
       }
-      // Tavola facile da spazzare per chi gioca dopo.
+      // Table easy to sweep for whoever plays next.
       const sum = rest.reduce((a, c) => a + c.rank, 0);
       if (rest.length && sum <= 10 && !lastPlay) score -= 25;
       const aceSweepable = v.options.assoPigliaTutto && v.options.scopaDAssi && !rest.some((c) => c.rank === 1);

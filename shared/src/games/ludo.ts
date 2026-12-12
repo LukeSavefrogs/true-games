@@ -1,11 +1,11 @@
 import type { GameResult, MoveCheck, PlayerId, TurnBasedGame } from '../game';
 
 /**
- * Progresso di una pedina:
- *  -1      nella base
- *  0..50   sul percorso comune (0 = casella di partenza del proprio colore)
- *  51..55  nella colonna di arrivo
- *  56      arrivata
+ * Progress of a token:
+ *  -1      in the base
+ *  0..50   on the shared track (0 = start square of its own color)
+ *  51..55  in the home column
+ *  56      home
  */
 export const LUDO_BASE = -1;
 export const LUDO_LAST_TRACK = 50;
@@ -17,37 +17,37 @@ export type LudoEvent = 'nessuna-mossa' | 'tre-sei' | 'mangiata' | 'arrivata' | 
 
 export interface LudoState {
   players: PlayerId[];
-  /** Colore (0..3, in senso orario) di ogni giocatore. */
+  /** Color (0..3, clockwise) of each player. */
   colors: number[];
-  /** tokens[giocatore][pedina] = progresso */
+  /** tokens[player][token] = progress */
   tokens: number[][];
   turn: number;
-  /** Valore del dado ancora da usare; null = bisogna tirare. */
+  /** Die value still to be used; null = must roll. */
   dice: number | null;
-  /** 6 consecutivi nel turno in corso. */
+  /** Consecutive 6s in the current turn. */
   sixes: number;
-  /** Ultima azione, per mostrarla nell'interfaccia. */
+  /** Last action, to show it in the UI. */
   last: { player: number; value: number; event: LudoEvent | null } | null;
-  /** Numero di tiri fatti: cambia a ogni lancio, serve ad animare il dado. */
+  /** Number of rolls made: changes on every roll, used to animate the die. */
   rolls: number;
   winner: number | null;
 }
 
 export type LudoMove = { type: 'roll' } | { type: 'move'; token: number };
 
-/** Colori usati in base al numero di giocatori (2 giocatori: colori opposti). */
+/** Colors used based on the number of players (2 players: opposite colors). */
 const COLOR_SETS: Record<number, number[]> = { 2: [0, 2], 3: [0, 1, 2], 4: [0, 1, 2, 3] };
 
-/** Casella assoluta del percorso comune (0..51) per una pedina sul percorso. */
+/** Absolute square on the shared track (0..51) for a token on the track. */
 export const ludoSquare = (color: number, progress: number) =>
   (color * 13 + progress) % LUDO_TRACK_LEN;
 
-/** Le caselle di partenza sono sicure. */
+/** Start squares are safe. */
 export const ludoIsSafe = (square: number) => square % 13 === 0;
 
 const onTrack = (p: number) => p >= 0 && p <= LUDO_LAST_TRACK;
 
-/** Pedine che il giocatore di turno può muovere con il dado attuale. */
+/** Tokens the current player can move with the current die. */
 export function ludoLegalTokens(s: LudoState): number[] {
   if (s.dice === null || s.winner !== null) return [];
   const dice = s.dice;
@@ -58,10 +58,10 @@ export function ludoLegalTokens(s: LudoState): number[] {
   });
 }
 
-/** Dove finirebbe la pedina (progresso), senza applicare la mossa. */
+/** Where the token would end up (progress), without applying the move. */
 const target = (p: number, dice: number) => (p === LUDO_BASE ? 0 : p + dice);
 
-/** Pedine avversarie che verrebbero mangiate arrivando su `progress`. */
+/** Opponent tokens that would be captured by landing on `progress`. */
 function victims(s: LudoState, player: number, progress: number): [number, number][] {
   if (!onTrack(progress)) return [];
   const sq = ludoSquare(s.colors[player], progress);
@@ -133,10 +133,10 @@ export const ludo: TurnBasedGame<LudoState, LudoMove> = {
       const sixes = value === 6 ? s.sixes + 1 : 0;
       const rolled = { ...s, dice: value, sixes, rolls: s.rolls + 1 };
       const last = (event: LudoEvent | null) => ({ player: s.turn, value, event });
-      // Tre 6 di fila: il turno passa.
+      // Three 6s in a row: the turn passes.
       if (sixes === 3) return { ...rolled, ...nextTurn(s), last: last('tre-sei') };
       if (ludoLegalTokens(rolled).length === 0) {
-        // Nessuna mossa: con un 6 si ritira, altrimenti il turno passa.
+        // No moves: with a 6 roll again, otherwise the turn passes.
         const after = value === 6 ? { dice: null } : nextTurn(s);
         return { ...rolled, ...after, last: last('nessuna-mossa') };
       }
@@ -157,7 +157,7 @@ export const ludo: TurnBasedGame<LudoState, LudoMove> = {
     const won = tokens[me].every((p) => p === LUDO_HOME);
     const base = { ...s, tokens, last: { player: me, value: dice, event } };
     if (won) return { ...base, dice: null, winner: me };
-    // Con il 6 si ritira.
+    // A 6 rolls again.
     if (dice === 6) return { ...base, dice: null };
     return { ...base, ...nextTurn(s) };
   },
@@ -170,8 +170,8 @@ export const ludo: TurnBasedGame<LudoState, LudoMove> = {
 };
 
 /**
- * Mossa del computer: tira se deve, altrimenti sceglie la pedina preferendo
- * mangiare, arrivare, uscire dalla base e mettersi al sicuro.
+ * Computer move: rolls if it must, otherwise picks the token preferring to
+ * capture, reach home, leave the base and get to safety.
  */
 export function ludoCpuMove(s: LudoState): LudoMove {
   if (s.dice === null) return { type: 'roll' };
@@ -196,7 +196,7 @@ export function ludoCpuMove(s: LudoState): LudoMove {
   const scored = legal.map((t) => {
     const from = s.tokens[me][t];
     const to = target(from, dice);
-    let score = Math.random(); // spareggio
+    let score = Math.random(); // tie-breaker
     score += victims(s, me, to).length * 100;
     if (to === LUDO_HOME) score += 80;
     if (from === LUDO_BASE) score += 60;

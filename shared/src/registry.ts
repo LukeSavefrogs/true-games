@@ -5,7 +5,7 @@ import { rubamazzo } from './games/rubamazzo';
 import { scopa } from './games/scopa';
 import { tris } from './games/tris';
 
-// Ogni nuovo gioco va registrato qui.
+// Every new game must be registered here.
 export const games = { tris, ludo, rubamazzo, scopa, briscola, scartino } satisfies Record<string, TurnBasedGame<any, any>>;
 import { scartino } from './games/scartino';
 
