@@ -2,7 +2,8 @@ import { tris, trisCpuMove, type Mark, type PlayerId, type TrisState } from '@ve
 import { PartyPopper } from 'lucide-react';
 import { useEffect, useState, type ReactNode } from 'react';
 import type { LocalMode } from '..';
-import { MarkIcon, TrisBoard } from './TrisBoard';
+import { TurnBanner } from '../../components/TurnBanner';
+import { MarkIcon, markColor, TrisBoard } from './TrisBoard';
 
 const DIFFICULTY = { facile: 0.4, media: 0.15, impossibile: 0 } as const;
 type Difficulty = keyof typeof DIFFICULTY;
@@ -86,6 +87,14 @@ export function TrisLocal({ mode }: { mode: LocalMode }) {
         winLine={state.winLine}
         disabled={!!result || (vsCpu && current === 'cpu')}
         onPlay={play}
+        halo={current ? markColor(state.players.indexOf(current)) : undefined}
+      />
+      <TurnBanner
+        current={current}
+        you={vsCpu ? 'tu' : undefined}
+        name={(id) => names[id]}
+        color={(id) => markColor(state.players.indexOf(id))}
+        icon={(id) => <MarkIcon mark={state.players.indexOf(id) as Mark} size={44} />}
       />
       {result && (
         <button className="btn primary" onClick={rematch}>

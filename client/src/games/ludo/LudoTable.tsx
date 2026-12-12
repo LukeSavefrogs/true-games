@@ -1,6 +1,7 @@
 import { ludoLegalTokens, type LudoMove, type LudoState, type PlayerId } from '@veroplay/shared';
-import { House, PartyPopper, Swords } from 'lucide-react';
+import { CircleDot, House, PartyPopper, Swords } from 'lucide-react';
 import type { ReactNode } from 'react';
+import { TurnBanner } from '../../components/TurnBanner';
 import { LudoBoard, LudoDice, useRolling } from './LudoBoard';
 
 interface Props {
@@ -21,6 +22,7 @@ export function LudoTable({ state, name, controls, you, onMove }: Props) {
   const movable = mine && !rolling ? ludoLegalTokens(state) : [];
   const who = (i: number) => (state.players[i] === you ? 'Tu' : name(state.players[i]));
   const isYou = (i: number) => state.players[i] === you;
+  const colorOf = (id: PlayerId) => `var(--ludo-${state.colors[state.players.indexOf(id)]})`;
 
   let note: ReactNode = '';
   const last = state.last;
@@ -92,7 +94,17 @@ export function LudoTable({ state, name, controls, you, onMove }: Props) {
         />
       </div>
       <p className="ludo-note with-icon">{note}</p>
-      <LudoBoard state={state} movable={movable} onToken={(token) => onMove({ type: 'move', token })} />
+      <div className="turn-halo" style={{ ['--turn-color' as string]: current ? colorOf(current) : undefined }}>
+        <LudoBoard state={state} movable={movable} onToken={(token) => onMove({ type: 'move', token })} />
+      </div>
+      <TurnBanner
+        current={current}
+        you={you}
+        paused={rolling}
+        name={name}
+        color={colorOf}
+        icon={() => <CircleDot size={44} />}
+      />
     </>
   );
 }

@@ -1,6 +1,7 @@
 import { tris, type Mark, type TrisState } from '@veroplay/shared';
 import type { OnlineGameProps } from '..';
-import { MarkIcon, TrisBoard } from './TrisBoard';
+import { TurnBanner } from '../../components/TurnBanner';
+import { MarkIcon, markColor, TrisBoard } from './TrisBoard';
 
 export function TrisOnline({ room, me, sendMove }: OnlineGameProps) {
   const state = room.state as TrisState | null;
@@ -35,6 +36,14 @@ export function TrisOnline({ room, me, sendMove }: OnlineGameProps) {
         winLine={state.winLine}
         disabled={current !== me}
         onPlay={(cell) => sendMove({ cell })}
+        halo={current ? markColor(state.players.indexOf(current)) : undefined}
+      />
+      <TurnBanner
+        current={current}
+        you={me}
+        name={name}
+        color={(id) => markColor(state.players.indexOf(id))}
+        icon={(id) => <MarkIcon mark={state.players.indexOf(id) as Mark} size={44} />}
       />
     </div>
   );
