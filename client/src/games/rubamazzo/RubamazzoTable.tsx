@@ -80,19 +80,22 @@ export function RubamazzoTable({ view, name, you, viewer: viewerId = you, canPla
   const last = view.last;
   let note: ReactNode = '';
   if (last) {
-    const p = who(last.player);
+    // "Rubi …" per chi guarda, "Anna ruba …" per gli altri.
     const you2 = isYou(last.player);
+    const verb = (yours: string, theirs: string) => (you2 ? yours : `${name(view.players[last.player])} ${theirs.toLowerCase()}`);
     if (last.action === 'steal' && last.from !== undefined) {
-      const victim = isYou(last.from) ? 'tuo' : `di ${name(view.players[last.from])}`;
+      const text = isYou(last.from)
+        ? `${name(view.players[last.player])} ti ruba il mazzetto`
+        : `${verb('Rubi', 'ruba')} il mazzetto di ${name(view.players[last.from])}`;
       note = (
         <>
-          <HandGrab size={18} /> {p} {you2 ? 'rubi' : 'ruba'} il mazzetto {victim}: +{last.count} carte!
+          <HandGrab size={18} /> {text}: +{last.count} carte!
         </>
       );
     } else if (last.action === 'take' && last.target !== undefined) {
-      note = `${p} ${you2 ? 'prendi' : 'prende'} ${cardName(last.target)} con ${cardName(last.card)}`;
+      note = `${verb('Prendi', 'prende')} ${cardName(last.target)} con ${cardName(last.card)}`;
     } else {
-      note = `${p} ${you2 ? 'lasci' : 'lascia'} ${cardName(last.card)} in tavola`;
+      note = `${verb('Lasci', 'lascia')} ${cardName(last.card)} in tavola`;
     }
   }
 

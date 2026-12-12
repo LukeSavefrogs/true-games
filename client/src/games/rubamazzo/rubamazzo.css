@@ -66,7 +66,7 @@
   transition: border-color 0.3s;
 }
 .rm-seat.active { border-color: var(--c); }
-.rm-seat-name { display: flex; align-items: center; gap: 0.4rem; font-size: 0.85rem; font-weight: 600; color: var(--muted); }
+.rm-seat-name { white-space: nowrap; display: flex; align-items: center; gap: 0.4rem; font-size: 0.85rem; font-weight: 600; color: var(--muted); }
 .rm-seat-name::before { content: ''; width: 0.65rem; height: 0.65rem; border-radius: 50%; background: var(--c); }
 .rm-seat.active .rm-seat-name { color: var(--text); }
 .rm-hand-count { display: inline-flex; gap: 2px; }
@@ -109,13 +109,14 @@
   flex: 1; display: flex; flex-wrap: wrap; gap: 0.45rem; align-content: flex-start; min-height: calc(var(--rm-w) * 1.52);
   border-radius: 12px; padding: 0.2rem; outline: 2px dashed transparent; transition: outline-color 0.2s, background 0.2s;
 }
-.rm-table .hint { color: rgb(255 255 255 / 0.7); align-self: center; margin: auto; }
+.rm-table .hint { color: rgb(255 255 255 / 0.7); margin: auto; }
+.rm-table:has(> .hint) { align-content: center; }
 .rm-table.target { cursor: pointer; outline-color: var(--gold); background: rgb(255 255 255 / 0.08); }
 
 .rm-note { min-height: 1.3em; margin: 0; color: var(--muted); justify-content: center; text-align: center; }
 
 /* La mia parte */
-.rm-me { display: flex; gap: 0.7rem; align-items: flex-end; width: 100%; justify-content: center; }
+.rm-me { display: flex; gap: 0.7rem; align-items: flex-start; width: 100%; justify-content: center; }
 .rm-hand-wrap { display: flex; flex-direction: column; align-items: center; gap: 0.6rem; min-width: 0; }
 .rm-hand { display: flex; gap: 0.5rem; min-height: calc(var(--rm-w) * 1.52 + 14px); align-items: flex-end; padding-top: 14px; }
 .rm-hand .rm-card { --rm-w: clamp(56px, 18vw, 84px); }
