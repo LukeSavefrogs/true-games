@@ -32,6 +32,9 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   variants "Pesca libera", "Accumulo" and "Carta gemella".
 - Docker setup for development and a `share` profile that publishes the app
   through a Cloudflare tunnel.
+- Support for SQLite, Turso and PostgreSQL databases, chosen with
+  `DATABASE_URL`, plus a `db:copy` script to move data between them.
+- Render Blueprint (`render.yaml`) to deploy the app on the free plan.
 
 ### Changed
 

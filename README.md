@@ -41,4 +41,29 @@ Chiunque abbia il link può entrare.
 
 ## Dati
 
-Le classifiche sono salvate in `data/` (esclusa da git): `dev.db` per lo sviluppo, `veroplay.db` per la condivisione pubblica. Per un backup basta copiare la cartella a container fermi.
+Il server funziona con SQLite, Turso o PostgreSQL (tramite [Kysely](https://kysely.dev)); si sceglie con `DATABASE_URL`:
+
+| `DATABASE_URL` | Database |
+|---|---|
+| non impostata | file SQLite `DB_FILE` (default `data/veroplay.db`) |
+| `file:percorso.db` | file SQLite |
+| `libsql://….turso.io` | Turso, con il token in `DATABASE_AUTH_TOKEN` |
+| `postgres://…` | PostgreSQL (es. Neon, Supabase) |
+
+Le tabelle vengono create all'avvio se mancano.
+
+In locale le classifiche sono salvate in `data/` (esclusa da git): `dev.db` per lo sviluppo, `veroplay.db` per la condivisione pubblica. Per un backup basta copiare la cartella a container fermi.
+
+Per copiare giocatori e risultati in un altro database (vuoto):
+
+```sh
+docker compose run --rm deps npm run db:copy -w server -- file:data/veroplay.db libsql://….turso.io
+```
+
+Con Turso il token di destinazione va in `TO_AUTH_TOKEN` (quello di origine in `FROM_AUTH_TOKEN`).
+
+## Deploy su Render
+
+`render.yaml` descrive un servizio web Docker sul piano gratuito. Su Render: **New → Blueprint**, scegli il repository, poi imposta `DATABASE_URL` (e `DATABASE_AUTH_TOKEN` per Turso). Ogni push su `main` fa un nuovo deploy.
+
+Sul piano gratuito il servizio si addormenta dopo un periodo senza visite: il primo accesso successivo impiega circa un minuto.
