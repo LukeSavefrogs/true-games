@@ -6,7 +6,7 @@ import { leaveRoom, request } from '../net/socket';
 import { getName, saveName } from '../net/storage';
 
 const MODES: Record<string, { label: string; icon: LucideIcon }> = {
-  locale: { label: 'Sullo stesso dispositivo', icon: Users },
+  local: { label: 'Sullo stesso dispositivo', icon: Users },
   cpu: { label: 'Contro il computer', icon: Bot },
 };
 
@@ -29,7 +29,7 @@ export function GamePage() {
     setBusy(true);
     const res = await request((s) => s.emitWithAck('room:create', { gameId: game.id, name }));
     setBusy(false);
-    if (res.ok) navigate(`/stanza/${res.code}`);
+    if (res.ok) navigate(`/room/${res.code}`);
     else setError(res.error);
   }
 
@@ -37,7 +37,7 @@ export function GamePage() {
     e.preventDefault();
     if (!name.trim() || !code.trim()) return;
     saveName(name);
-    navigate(`/stanza/${code.trim().toUpperCase()}`);
+    navigate(`/room/${code.trim().toUpperCase()}`);
   }
 
   return (
@@ -52,7 +52,7 @@ export function GamePage() {
         {game.localModes.map((m) => {
           const { label, icon: Icon } = MODES[m];
           return (
-            <Link key={m} to={`/gioco/${game.id}/${m}`} className="btn">
+            <Link key={m} to={`/game/${game.id}/${m}`} className="btn">
               <Icon size={20} /> {label}
             </Link>
           );

@@ -1,4 +1,4 @@
-import { Link, NavLink, Route, Routes } from 'react-router';
+import { Link, Navigate, NavLink, Route, Routes, useParams } from 'react-router';
 import { Trophy } from 'lucide-react';
 import { ThemeToggle } from './components/ThemeToggle';
 import { GamePage } from './pages/GamePage';
@@ -15,7 +15,7 @@ export function App() {
           <img src="/logo.svg" alt="" /> veroPlay
         </Link>
         <nav>
-          <NavLink to="/classifica" className="with-icon">
+          <NavLink to="/leaderboard" className="with-icon">
             <Trophy size={18} /> Classifica
           </NavLink>
           <ThemeToggle />
@@ -24,13 +24,31 @@ export function App() {
       <main>
         <Routes>
           <Route path="/" element={<Home />} />
-          <Route path="/classifica" element={<LeaderboardPage />} />
-          <Route path="/gioco/:gameId" element={<GamePage />} />
-          <Route path="/gioco/:gameId/:mode" element={<LocalPage />} />
-          <Route path="/stanza/:code" element={<RoomPage />} />
+          <Route path="/leaderboard" element={<LeaderboardPage />} />
+          <Route path="/game/:gameId" element={<GamePage />} />
+          <Route path="/game/:gameId/:mode" element={<LocalPage />} />
+          <Route path="/room/:code" element={<RoomPage />} />
+          {/* Vecchi indirizzi in italiano, per i link già condivisi */}
+          <Route path="/classifica" element={<Navigate to="/leaderboard" replace />} />
+          <Route path="/gioco/:gameId" element={<Redirect to="/game/:gameId" />} />
+          <Route path="/gioco/:gameId/:mode" element={<Redirect to="/game/:gameId/:mode" rename={{ locale: 'local' }} />} />
+          <Route path="/stanza/:code" element={<Redirect to="/room/:code" />} />
           <Route path="*" element={<p>Pagina non trovata.</p>} />
         </Routes>
       </main>
     </div>
   );
+}
+
+/**
+ * Reindirizza sostituendo i parametri (`:nome`) nel percorso di destinazione;
+ * `rename` traduce i vecchi valori (es. `locale` -> `local`).
+ */
+function Redirect({ to, rename = {} }: { to: string; rename?: Record<string, string> }) {
+  const params = useParams();
+  const path = to.replace(/:(\w+)/g, (_, key: string) => {
+    const value = params[key] ?? '';
+    return encodeURIComponent(rename[value] ?? value);
+  });
+  return <Navigate to={path} replace />;
 }

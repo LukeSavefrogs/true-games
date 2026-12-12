@@ -22,11 +22,11 @@ function Room({ code, name }: { code: string; name: string }) {
 
   function exit() {
     leaveRoom();
-    navigate(room ? `/gioco/${room.gameId}` : '/');
+    navigate(room ? `/game/${room.gameId}` : '/');
   }
 
   async function share() {
-    const url = `${location.origin}/stanza/${code}`;
+    const url = `${location.origin}/room/${code}`;
     if (navigator.share) {
       await navigator.share({ title: 'veroPlay', text: `Gioca con me! Stanza ${code}`, url }).catch(() => {});
     } else {

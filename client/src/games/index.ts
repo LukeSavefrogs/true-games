@@ -6,7 +6,7 @@ import { LudoOnline } from './ludo/LudoOnline';
 import { TrisLocal } from './tris/TrisLocal';
 import { TrisOnline } from './tris/TrisOnline';
 
-export type LocalMode = 'locale' | 'cpu';
+export type LocalMode = 'local' | 'cpu';
 
 export interface OnlineGameProps {
   room: RoomView;
@@ -33,7 +33,7 @@ export const gameList: GameUi[] = [
     icon: Grid3x3,
     tagline: 'Tre in fila e hai vinto.',
     players: '2 giocatori',
-    localModes: ['locale', 'cpu'],
+    localModes: ['local', 'cpu'],
     Local: TrisLocal,
     Online: TrisOnline,
   },
@@ -43,7 +43,7 @@ export const gameList: GameUi[] = [
     icon: Dices,
     tagline: 'Tira il dado e porta a casa le tue pedine.',
     players: '2–4 giocatori',
-    localModes: ['locale', 'cpu'],
+    localModes: ['local', 'cpu'],
     Local: LudoLocal,
     Online: LudoOnline,
   },

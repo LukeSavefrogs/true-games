@@ -11,7 +11,7 @@ export function Home() {
       <h1>A cosa giochiamo?</h1>
       <div className="game-grid">
         {gameList.map((g) => (
-          <Link key={g.id} to={`/gioco/${g.id}`} className="game-card">
+          <Link key={g.id} to={`/game/${g.id}`} className="game-card">
             <g.icon className="game-icon" size={36} />
             <strong>{g.name}</strong>
             <small>{g.tagline}</small>
