@@ -1,0 +1,49 @@
+# Sviluppo: `docker compose up` e apri http://localhost:5173
+x-node: &node
+  image: node:24-alpine
+  working_dir: /app
+  volumes:
+    - .:/app
+    - node_modules:/app/node_modules
+    - client_modules:/app/client/node_modules
+    - server_modules:/app/server/node_modules
+    - shared_modules:/app/shared/node_modules
+
+services:
+  deps:
+    <<: *node
+    command: npm install
+
+  server:
+    <<: *node
+    command: npm run dev -w server
+    ports: ["3001:3001"]
+    environment:
+      DB_FILE: /data/veroplay.db
+    volumes:
+      - .:/app
+      - node_modules:/app/node_modules
+      - client_modules:/app/client/node_modules
+      - server_modules:/app/server/node_modules
+      - shared_modules:/app/shared/node_modules
+      - db_data:/data
+    depends_on:
+      deps: { condition: service_completed_successfully }
+
+  client:
+    <<: *node
+    command: npm run dev -w client
+    ports: ["5173:5173"]
+    environment:
+      SERVER_URL: http://server:3001
+      VITE_POLLING: "true"
+    depends_on:
+      deps: { condition: service_completed_successfully }
+      server: { condition: service_started }
+
+volumes:
+  node_modules:
+  client_modules:
+  server_modules:
+  shared_modules:
+  db_data:
