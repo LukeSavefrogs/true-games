@@ -1,0 +1,16 @@
+# Render Blueprint: un solo servizio web gratuito (PWA + server di gioco).
+# Il piano free non ha disco: il database va su un servizio esterno,
+# indicato in DATABASE_URL (Turso o PostgreSQL), da impostare nella dashboard.
+services:
+  - type: web
+    name: veroplay
+    runtime: docker
+    plan: free
+    region: frankfurt
+    healthCheckPath: /health
+    autoDeploy: true
+    envVars:
+      - key: DATABASE_URL
+        sync: false
+      - key: DATABASE_AUTH_TOKEN
+        sync: false
