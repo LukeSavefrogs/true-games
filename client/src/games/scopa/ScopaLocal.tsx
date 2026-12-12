@@ -1,0 +1,154 @@
+import {
+  scopa,
+  scopaCpuMove,
+  scopaCurrent,
+  scopaSide,
+  scopaView,
+  type PlayerId,
+  type ScopaMove,
+  type ScopaState,
+} from '@veroplay/shared';
+import { Hand, PartyPopper } from 'lucide-react';
+import { useEffect, useState } from 'react';
+import type { LocalMode } from '..';
+import { TurnBanner } from '../../components/TurnBanner';
+import { ScopaTable, sideColor, sideName, SummaryDialog, useSummary } from './ScopaTable';
+
+const CPU_DELAY = 1100;
+
+/** La squadra non cambia tra una partita e l'altra, anche se cambia il posto. */
+const teamKey = (s: ScopaState, side: number) =>
+  s.players.filter((_, i) => scopaSide(i) === side).sort().join();
+
+export function ScopaLocal({ mode }: { mode: LocalMode }) {
+  const vsCpu = mode === 'cpu';
+  const [count, setCount] = useState<number | null>(null);
+
+  if (count === null) {
+    const options = vsCpu
+      ? [{ n: 2, label: '1 avversario' }, { n: 4, label: '3 CPU (in coppia con una)' }]
+      : [{ n: 2, label: '2 giocatori' }, { n: 4, label: '4 giocatori (a coppie)' }];
+    return (
+      <div className="game-area">
+        <div className="card stack center sc-setup">
+          <h2>{vsCpu ? 'Contro chi giochi?' : 'Quanti giocatori?'}</h2>
+          {options.map(({ n, label }) => (
+            <button key={n} className="btn" onClick={() => setCount(n)}>
+              {label}
+            </button>
+          ))}
+          <p className="hint">
+            Prendi le carte dalla tavola con una carta di pari valore o con una somma. Scope, carte, denari,
+            settebello e primiera danno punti: vince chi arriva a 11.
+          </p>
+        </div>
+      </div>
+    );
+  }
+
+  const ids = vsCpu
+    ? ['tu', ...Array.from({ length: count - 1 }, (_, i) => `cpu${i + 1}`)]
+    : Array.from({ length: count }, (_, i) => `p${i + 1}`);
+  return <ScopaLocalGame key={ids.join()} ids={ids} vsCpu={vsCpu} onChange={() => setCount(null)} />;
+}
+
+function ScopaLocalGame({ ids, vsCpu, onChange }: { ids: PlayerId[]; vsCpu: boolean; onChange: () => void }) {
+  const [round, setRound] = useState(0);
+  const [state, setState] = useState<ScopaState>(() => scopa.setup(ids));
+  /** Giocatore a cui è stata mostrata la mano (passaggio del dispositivo). */
+  const [revealed, setRevealed] = useState<PlayerId | null>(null);
+  const [wins, setWins] = useState<Record<string, number>>({});
+
+  const isCpu = (id: PlayerId) => id.startsWith('cpu');
+  const nameOf = (id: PlayerId) => {
+    if (id === 'tu') return 'Tu';
+    if (isCpu(id)) return ids.length > 2 ? `CPU ${id.slice(3)}` : 'CPU';
+    return `Giocatore ${id.slice(1)}`;
+  };
+  const name = (seat: number) => nameOf(state.players[seat]);
+
+  const current = scopaCurrent(state);
+  const viewer = vsCpu ? 'tu' : (current ?? revealed ?? state.players[0]);
+  const view = scopaView(state, viewer);
+  const finished = state.winner !== null;
+  const summary = useSummary(view.summary, true);
+  const covered = !vsCpu && !finished && current !== revealed;
+
+  function play(move: ScopaMove, player: PlayerId) {
+    const check = scopa.checkMove(state, move, player);
+    if (!check.ok) return;
+    const next = scopa.applyMove(state, check.move, player);
+    setState(next);
+    if (next.winner !== null) {
+      const key = teamKey(next, next.winner);
+      setWins((w) => ({ ...w, [key]: (w[key] ?? 0) + 1 }));
+    }
+  }
+
+  useEffect(() => {
+    if (!vsCpu || !current || !isCpu(current) || summary.open) return;
+    const t = setTimeout(() => play(scopaCpuMove(scopaView(state, current)), current), CPU_DELAY);
+    return () => clearTimeout(t);
+  }, [state, current, vsCpu, summary.open]);
+
+  function rematch() {
+    const r = round + 1;
+    setRound(r);
+    setRevealed(null);
+    setState(scopa.setup([...ids.slice(r % ids.length), ...ids.slice(0, r % ids.length)]));
+  }
+
+  const result = scopa.result(state);
+  const youWon = vsCpu && result?.winners.includes('tu');
+  const seatOf = (id: PlayerId) => state.players.indexOf(id);
+
+  return (
+    <div className="game-area">
+      <div className="scoreline">
+        {[0, 1].map((side) => (
+          <span key={side}>
+            {sideName(view, name, side)}: <b>{wins[teamKey(state, side)] ?? 0}</b>
+          </span>
+        ))}
+      </div>
+      {result && (
+        <p className="status done with-icon">
+          {youWon ? 'Hai vinto' : vsCpu ? 'Hai perso' : `Vince ${sideName(view, name, state.winner!)}`}!{' '}
+          {(youWon || !vsCpu) && <PartyPopper size={20} />}
+        </p>
+      )}
+      <ScopaTable
+        view={view}
+        name={name}
+        canPlay={!!current && !isCpu(current) && current === viewer && !covered}
+        onMove={(m) => current && play(m, current)}
+        handCover={
+          covered ? (
+            <button className="sc-cover" onClick={() => setRevealed(current)}>
+              <Hand size={28} />
+              Passa il dispositivo a {current && nameOf(current)}
+              <span className="hint">Tocca qui quando sei pronto per vedere le tue carte</span>
+            </button>
+          ) : undefined
+        }
+      />
+      <TurnBanner
+        current={current}
+        you={vsCpu ? 'tu' : undefined}
+        name={nameOf}
+        color={(id) => sideColor(scopaSide(seatOf(id)))}
+        paused={summary.open || covered}
+      />
+      {summary.open && <SummaryDialog view={view} name={name} onClose={summary.close} />}
+      {finished && (
+        <button className="btn primary" onClick={rematch}>
+          Rivincita
+        </button>
+      )}
+      <button className="btn" onClick={onChange}>
+        {vsCpu ? 'Cambia avversari' : 'Cambia numero di giocatori'}
+      </button>
+      {vsCpu && <p className="hint">Le partite contro la CPU non assegnano punti in classifica.</p>}
+    </div>
+  );
+}
