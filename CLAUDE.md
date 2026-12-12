@@ -13,3 +13,8 @@
 
 - Always use git worktrees for every new session (background or parallel work)
 - The dev containers (`docker compose up`, ports 5173/3001) run from the main folder: in a worktree run checks with `docker compose run --rm deps ...` and don't start a second stack on the same ports
+
+## Language
+
+- Write code, comments, logs and developer-facing messages in English
+- Keep user-facing text (UI, game messages, errors shown to players) in Italian
