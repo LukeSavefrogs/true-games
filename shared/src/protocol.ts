@@ -4,6 +4,12 @@ import type { GameId } from './registry';
 
 export type Ack<T extends object = object> = ({ ok: true } & T) | { ok: false; error: string };
 
+/** Registered account, as the client sees it. */
+export interface Account {
+  username: string;
+  email: string;
+}
+
 export interface PlayerInfo {
   id: PlayerId;
   name: string;

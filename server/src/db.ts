@@ -2,13 +2,13 @@ import { mkdirSync } from 'node:fs';
 import { dirname } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { createClient } from '@libsql/client';
-import { asc, count, desc, eq, sql, type SQL } from 'drizzle-orm';
+import { asc, count, desc, eq, or, sql, type SQL } from 'drizzle-orm';
 import { drizzle as drizzleLibsql, type LibSQLDatabase } from 'drizzle-orm/libsql';
 import { migrate as migrateLibsql } from 'drizzle-orm/libsql/migrator';
 import { drizzle as drizzlePg } from 'drizzle-orm/node-postgres';
 import { migrate as migratePg } from 'drizzle-orm/node-postgres/migrator';
 import pg from 'pg';
-import { POINTS, type LeaderboardRow, type Outcome, type PlayerId, type PlayerStats, type StatLine } from '@veroplay/shared';
+import { POINTS, type Account, type LeaderboardRow, type Outcome, type PlayerId, type PlayerStats, type StatLine } from '@veroplay/shared';
 import { isPreview } from './env';
 import * as pgSchema from './schema/pg';
 import * as sqliteSchema from './schema/sqlite';
@@ -68,7 +68,7 @@ export function connect(
 
 const conn = connect();
 const { db } = conn;
-const { players, results } = conn.tables;
+const { players, results, users, sessions } = conn.tables;
 
 /** UTC date and time in SQLite format (`YYYY-MM-DD HH:MM:SS`), the same for all databases. */
 const now = () => new Date().toISOString().replace('T', ' ').slice(0, 19);
@@ -161,4 +161,70 @@ export async function playerStats(id: PlayerId): Promise<PlayerStats> {
     .limit(10);
 
   return { playerId: id, total: { ...totals, rank }, perGame, recent };
+}
+
+// --- Accounts ---
+
+export interface AccountRecord extends Account {
+  id: string;
+  passwordHash: string;
+}
+
+/** Account logged in with this token hash, if any. */
+export async function sessionUser(tokenHash: string): Promise<string | null> {
+  const [row] = await db.select({ userId: sessions.userId }).from(sessions).where(eq(sessions.tokenHash, tokenHash));
+  return row?.userId ?? null;
+}
+
+export async function accountById(id: string): Promise<Account | null> {
+  const [row] = await db.select({ username: users.username, email: users.email }).from(users).where(eq(users.id, id));
+  return row ?? null;
+}
+
+/** Looks an account up by username (any case) or email. */
+export async function accountByLogin(login: string): Promise<AccountRecord | null> {
+  const key = login.trim().toLowerCase();
+  const [row] = await db
+    .select({ id: users.id, username: users.username, email: users.email, passwordHash: users.passwordHash })
+    .from(users)
+    .where(or(eq(users.usernameKey, key), eq(users.email, key)));
+  return row ?? null;
+}
+
+/** Which of username and email are already used by an account. */
+export async function accountTaken(username: string, email: string) {
+  const rows = await db
+    .select({ usernameKey: users.usernameKey, email: users.email })
+    .from(users)
+    .where(or(eq(users.usernameKey, username.toLowerCase()), eq(users.email, email)));
+  return {
+    username: rows.some((r) => r.usernameKey === username.toLowerCase()),
+    email: rows.some((r) => r.email === email),
+  };
+}
+
+/** Creates the account and logs this device in. */
+export async function createAccount(account: AccountRecord, tokenHash: string) {
+  const createdAt = now();
+  await db
+    .insert(players)
+    .values({ id: account.id, name: account.username, createdAt })
+    .onConflictDoNothing({ target: players.id });
+  await db.insert(users).values({
+    id: account.id,
+    username: account.username,
+    usernameKey: account.username.toLowerCase(),
+    email: account.email,
+    passwordHash: account.passwordHash,
+    createdAt,
+  });
+  await addSession(tokenHash, account.id);
+}
+
+export async function addSession(tokenHash: string, userId: string) {
+  await db.insert(sessions).values({ tokenHash, userId, createdAt: now() });
+}
+
+export async function deleteSession(tokenHash: string) {
+  await db.delete(sessions).where(eq(sessions.tokenHash, tokenHash));
 }
