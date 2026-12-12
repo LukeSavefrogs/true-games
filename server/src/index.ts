@@ -112,6 +112,11 @@ io.on('connection', (socket) => {
     lobby.leave(playerId);
   });
 
+  socket.on('room:options', (p, ack) => {
+    const error = lobby.setOptions(playerId, p?.options);
+    reply(ack, error ? { ok: false, error } : { ok: true });
+  });
+
   socket.on('game:start', (ack) => {
     const error = lobby.start(playerId);
     reply(ack, error ? { ok: false, error } : { ok: true });

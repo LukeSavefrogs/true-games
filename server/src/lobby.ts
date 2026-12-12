@@ -1,4 +1,6 @@
 import {
+  cleanOptions,
+  defaultOptions,
   getGame,
   isGameId,
   type GameId,
@@ -27,12 +29,15 @@ export class Room {
   state: unknown = null;
   result: GameResult | null = null;
   round = 0;
+  options;
 
   constructor(
     readonly code: string,
     readonly gameId: GameId,
     public hostId: PlayerId,
-  ) {}
+  ) {
+    this.options = defaultOptions(this.game.options);
+  }
 
   get game() {
     return getGame(this.gameId);
@@ -54,6 +59,7 @@ export class Room {
       maxPlayers: this.game.maxPlayers,
       spectators: this.spectators.size,
       status: this.status,
+      options: this.options,
       state: this.state !== null && playerView ? playerView(this.state, viewer) : this.state,
       result: this.result,
     };
@@ -142,6 +148,16 @@ export class Lobby {
     if (room) this.removePlayer(room, playerId);
   }
 
+  setOptions(playerId: PlayerId, raw: unknown): string | null {
+    const room = this.playerRoom.get(playerId);
+    if (!room) return 'Non sei in una stanza';
+    if (room.hostId !== playerId) return "Solo l'host può cambiare le regole";
+    if (room.status === 'playing') return 'Partita in corso';
+    room.options = cleanOptions(room.game.options, raw);
+    this.hooks.changed(room);
+    return null;
+  }
+
   start(playerId: PlayerId): string | null {
     const room = this.playerRoom.get(playerId);
     if (!room) return 'Non sei in una stanza';
@@ -153,7 +169,7 @@ export class Lobby {
     // A ogni rivincita cambia chi inizia.
     const ids = room.players.map((p) => p.id);
     const shift = room.round % ids.length;
-    room.state = room.game.setup([...ids.slice(shift), ...ids.slice(0, shift)]);
+    room.state = room.game.setup([...ids.slice(shift), ...ids.slice(0, shift)], room.options);
     room.round++;
     room.status = 'playing';
     room.result = null;
