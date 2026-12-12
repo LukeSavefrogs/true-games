@@ -41,7 +41,7 @@ Chiunque abbia il link può entrare.
 
 ## Dati
 
-Il server funziona con SQLite, Turso o PostgreSQL (tramite [Kysely](https://kysely.dev)); si sceglie con `DATABASE_URL`:
+Il server funziona con SQLite, Turso o PostgreSQL (tramite [Drizzle](https://orm.drizzle.team)); si sceglie con `DATABASE_URL`:
 
 | `DATABASE_URL` | Database |
 |---|---|
@@ -50,20 +50,22 @@ Il server funziona con SQLite, Turso o PostgreSQL (tramite [Kysely](https://kyse
 | `libsql://….turso.io` | Turso, con il token in `DATABASE_AUTH_TOKEN` |
 | `postgres://…` | PostgreSQL (es. Neon, Supabase) |
 
-### Migrazioni
+### Schema e migrazioni
 
-Lo schema è definito dalle migrazioni in `server/src/migrations/` (una per modifica, applicate in ordine di nome). All'avvio il server applica da solo quelle mancanti, quindi basta un deploy per aggiornare il database. La tabella `kysely_migration` ricorda quali sono già state applicate.
+Le tabelle sono descritte in TypeScript in `server/src/schema/`, una volta per SQLite/Turso (`sqlite.ts`) e una per PostgreSQL (`pg.ts`), da tenere uguali. Da lì Drizzle ricava i tipi delle query e genera le migrazioni SQL in `server/drizzle/sqlite` e `server/drizzle/pg`. All'avvio il server applica da solo quelle mancanti, quindi basta un deploy per aggiornare il database.
 
-```sh
-# nuova migrazione: server/src/migrations/<data>_<nome>.ts con up() e down()
-docker compose run --rm deps npm run db:migrate -w server -- new add_player_avatar
+Per cambiare il database:
 
-docker compose run --rm deps npm run db:migrate -w server             # applica le mancanti
-docker compose run --rm deps npm run db:migrate -w server -- status   # applicate e mancanti
-docker compose run --rm deps npm run db:migrate -w server -- down     # annulla l'ultima
-```
+1. modifica **entrambi** i file in `server/src/schema/`;
+2. genera le migrazioni (una per database, con lo stesso nome):
+   ```sh
+   docker compose run --rm deps npm run db:generate -w server -- add_player_avatar
+   ```
+3. controlla l'SQL generato e fai il commit di schema e migrazioni insieme.
 
-Le migrazioni devono funzionare con SQLite/Turso e con PostgreSQL: `isPostgres(db)` (in `server/src/migrate.ts`) serve per i pochi casi diversi, come le colonne auto-incrementali. Una migrazione già pubblicata non si modifica: per cambiare ancora lo schema se ne aggiunge una nuova.
+`npm run typecheck` fallisce se i due schemi non coincidono o se manca una migrazione. Per aggiornare un database senza avviare il server c'è `npm run db:migrate -w server`.
+
+Le migrazioni vanno solo avanti: una migrazione già pubblicata non si modifica e non si annulla. Per tornare indietro si cambia lo schema e se ne genera una nuova.
 
 In locale le classifiche sono salvate in `data/` (esclusa da git): `dev.db` per lo sviluppo, `veroplay.db` per la condivisione pubblica. Per un backup basta copiare la cartella a container fermi.
 
