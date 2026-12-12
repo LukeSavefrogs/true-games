@@ -115,15 +115,16 @@ export async function recordGame(
   );
 }
 
+/** Ranking of registered players only: guests' results are kept but not ranked. */
 export async function leaderboard(gameId: string | null, limit = 50): Promise<LeaderboardRow[]> {
   const s = stats();
   return db
-    .select({ playerId: players.id, name: players.name, ...s })
+    .select({ playerId: users.id, name: users.username, ...s })
     .from(results)
-    .innerJoin(players, eq(players.id, results.playerId))
+    .innerJoin(users, eq(users.id, results.playerId))
     .where(gameId === null ? undefined : eq(results.gameId, gameId))
-    .groupBy(players.id, players.name)
-    .orderBy(desc(s.points), desc(s.wins), asc(players.name))
+    .groupBy(users.id, users.username)
+    .orderBy(desc(s.points), desc(s.wins), asc(users.username))
     .limit(limit);
 }
 
@@ -131,11 +132,13 @@ export async function playerStats(id: PlayerId): Promise<PlayerStats> {
   const [row] = await db.select(stats()).from(results).where(eq(results.playerId, id));
   const totals: StatLine = row ?? { points: 0, wins: 0, draws: 0, losses: 0 };
 
+  // Only registered players have a rank.
   let rank: number | null = null;
-  if (totals.wins + totals.draws + totals.losses > 0) {
+  if (totals.wins + totals.draws + totals.losses > 0 && (await accountById(id))) {
     const perPlayer = db
       .select({ pts: sql<number>`SUM(${results.points})`.as('pts') })
       .from(results)
+      .innerJoin(users, eq(users.id, results.playerId))
       .groupBy(results.playerId)
       .as('t');
     const [better] = await db
@@ -191,6 +194,12 @@ export async function accountByLogin(login: string): Promise<AccountRecord | nul
   return row ?? null;
 }
 
+/** True if `name` is an account's username (any case). */
+export async function isUsername(name: string) {
+  const [row] = await db.select({ id: users.id }).from(users).where(eq(users.usernameKey, name.trim().toLowerCase()));
+  return !!row;
+}
+
 /** Which of username and email are already used by an account. */
 export async function accountTaken(username: string, email: string) {
   const rows = await db
@@ -209,7 +218,7 @@ export async function createAccount(account: AccountRecord, tokenHash: string) {
   await db
     .insert(players)
     .values({ id: account.id, name: account.username, createdAt })
-    .onConflictDoNothing({ target: players.id });
+    .onConflictDoUpdate({ target: players.id, set: { name: account.username } });
   await db.insert(users).values({
     id: account.id,
     username: account.username,
@@ -219,6 +228,12 @@ export async function createAccount(account: AccountRecord, tokenHash: string) {
     createdAt,
   });
   await addSession(tokenHash, account.id);
+}
+
+/** Changes the username (also the player name shown in rooms and stats). */
+export async function renameAccount(id: string, username: string) {
+  await db.update(users).set({ username, usernameKey: username.toLowerCase() }).where(eq(users.id, id));
+  await db.update(players).set({ name: username }).where(eq(players.id, id));
 }
 
 export async function addSession(tokenHash: string, userId: string) {

@@ -1,7 +1,17 @@
 import { createHash, randomBytes, scrypt as scryptCb, timingSafeEqual, type ScryptOptions } from 'node:crypto';
 import express, { type Request, type Response } from 'express';
 import type { Account } from '@veroplay/shared';
-import { accountById, accountByLogin, accountTaken, addSession, createAccount, deleteSession, sessionUser } from './db';
+import {
+  accountById,
+  accountByLogin,
+  accountTaken,
+  addSession,
+  createAccount,
+  deleteSession,
+  isUsername,
+  renameAccount,
+  sessionUser,
+} from './db';
 
 /*
  * Accounts are optional: every browser has a secret token, and without an
@@ -64,12 +74,13 @@ const dummyHash = hashPassword(randomBytes(16).toString('hex'));
 
 const USERNAME = /^[a-zA-Z0-9_]{3,20}$/;
 const EMAIL = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+const USERNAME_ERROR = 'Il nome utente deve avere 3-20 caratteri tra lettere, numeri e _';
 
 function validate(body: Record<string, unknown>) {
   const username = typeof body.username === 'string' ? body.username.trim() : '';
   const email = typeof body.email === 'string' ? body.email.trim().toLowerCase() : '';
   const password = typeof body.password === 'string' ? body.password : '';
-  if (!USERNAME.test(username)) return { error: 'Il nome utente deve avere 3-20 caratteri tra lettere, numeri e _' };
+  if (!USERNAME.test(username)) return { error: USERNAME_ERROR };
   if (email.length > 254 || !EMAIL.test(email)) return { error: 'Email non valida' };
   if (password.length < 8) return { error: 'La password deve avere almeno 8 caratteri' };
   if (password.length > 200) return { error: 'Password troppo lunga' };
@@ -163,6 +174,28 @@ authRouter.post('/login', async (req, res) => {
   const token = randomBytes(32).toString('hex');
   await addSession(sha256(token), account.id);
   res.json({ ok: true, token, account: { username: account.username, email: account.email } satisfies Account });
+});
+
+/** Changes the username of the logged-in account; the new one must be free. */
+authRouter.post('/username', async (req, res) => {
+  const token = bearer(req);
+  const userId = token ? await sessionUser(sha256(token)) : null;
+  const account = userId ? await accountById(userId) : null;
+  if (!userId || !account) return fail(res, 401, 'Devi accedere per cambiare nome utente');
+
+  const username = typeof req.body?.username === 'string' ? req.body.username.trim() : '';
+  if (!USERNAME.test(username)) return fail(res, 400, USERNAME_ERROR);
+  // Changing only the case of your own name is allowed.
+  if (username.toLowerCase() !== account.username.toLowerCase() && (await isUsername(username))) {
+    return fail(res, 409, 'Nome utente già in uso');
+  }
+  try {
+    await renameAccount(userId, username);
+  } catch (e) {
+    console.error('Rename failed', e);
+    return fail(res, 409, 'Nome utente già in uso');
+  }
+  res.json({ ok: true, account: { username, email: account.email } satisfies Account });
 });
 
 /** Logs this browser out; the client then switches to a new guest token. */

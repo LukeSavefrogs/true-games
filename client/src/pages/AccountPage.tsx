@@ -1,7 +1,7 @@
-import { LogOut, UserRound } from 'lucide-react';
+import { LogOut, Pencil, UserRound } from 'lucide-react';
 import { useState, type FormEvent } from 'react';
 import { useNavigate } from 'react-router';
-import { login, logout, register, useAccount } from '../net/account';
+import { changeUsername, login, logout, register, useAccount } from '../net/account';
 
 type Tab = 'login' | 'register';
 
@@ -24,6 +24,7 @@ export function AccountPage() {
             Email: <strong>{account.email}</strong>
           </p>
           <p className="muted">Accedi con lo stesso account su altri dispositivi per ritrovare i tuoi punti.</p>
+          <RenameForm current={account.username} />
           <button className="btn with-icon" onClick={() => void logout()}>
             <LogOut size={18} /> Esci
           </button>
@@ -46,6 +47,57 @@ export function AccountPage() {
       </div>
       {tab === 'login' ? <LoginForm /> : <RegisterForm />}
     </>
+  );
+}
+
+function RenameForm({ current }: { current: string }) {
+  const [open, setOpen] = useState(false);
+  const [username, setUsername] = useState(current);
+  const [busy, setBusy] = useState(false);
+  const [error, setError] = useState<string | null>(null);
+
+  async function submit(e: FormEvent) {
+    e.preventDefault();
+    setBusy(true);
+    setError(null);
+    const res = await changeUsername(username);
+    setBusy(false);
+    if (res.ok) setOpen(false);
+    else setError(res.error);
+  }
+
+  if (!open) {
+    return (
+      <button
+        className="btn with-icon"
+        onClick={() => {
+          setUsername(current);
+          setError(null);
+          setOpen(true);
+        }}
+      >
+        <Pencil size={18} /> Cambia nome utente
+      </button>
+    );
+  }
+  return (
+    <form className="stack" onSubmit={submit}>
+      <label htmlFor="rename">Nuovo nome utente</label>
+      <input
+        id="rename"
+        autoComplete="username"
+        autoCapitalize="none"
+        maxLength={20}
+        autoFocus
+        value={username}
+        onChange={(e) => setUsername(e.target.value)}
+      />
+      {error && <p className="error">{error}</p>}
+      <div className="row">
+        <button type="button" className="btn" onClick={() => setOpen(false)}>Annulla</button>
+        <button className="btn primary" disabled={busy || !username.trim() || username.trim() === current}>Salva</button>
+      </div>
+    </form>
   );
 }
 

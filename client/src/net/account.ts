@@ -73,6 +73,14 @@ export async function login(loginName: string, password: string): Promise<Result
   return { ok: true };
 }
 
+export async function changeUsername(username: string): Promise<Result> {
+  const res = await api<{ account: Account }>('username', { username });
+  if (!res.ok) return res;
+  saveName(res.account.username);
+  set({ status: 'ready', account: res.account });
+  return { ok: true };
+}
+
 export async function logout() {
   await api('logout', {});
   setToken();
