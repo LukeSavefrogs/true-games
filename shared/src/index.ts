@@ -4,3 +4,4 @@ export * from './registry';
 export * from './protocol';
 export * from './games/tris';
 export * from './games/ludo';
+export * from './games/rubamazzo';

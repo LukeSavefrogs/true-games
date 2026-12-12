@@ -1,0 +1,156 @@
+import {
+  defaultOptions,
+  rubamazzo,
+  rubamazzoCpuMove,
+  type GameOptions,
+  type PlayerId,
+  type RubamazzoMove,
+  type RubamazzoState,
+  type RubamazzoView,
+} from '@veroplay/shared';
+import { Hand } from 'lucide-react';
+import { useEffect, useState } from 'react';
+import type { LocalMode } from '..';
+import { GameOptionsForm } from '../../components/GameOptionsForm';
+import { RubamazzoTable } from './RubamazzoTable';
+
+const CPU_DELAY = 1000;
+/** Dopo un furto la CPU aspetta di più, per lasciar vedere l'animazione. */
+const CPU_DELAY_STEAL = 1600;
+
+export function RubamazzoLocal({ mode }: { mode: LocalMode }) {
+  const vsCpu = mode === 'cpu';
+  const options = vsCpu ? [1, 2, 3] : [2, 3, 4];
+  const [count, setCount] = useState<number | null>(null);
+  const [rules, setRules] = useState<GameOptions>(() => defaultOptions(rubamazzo.options));
+
+  if (count === null) {
+    return (
+      <div className="game-area rm-area">
+        <div className="card stack center">
+          <h2>{vsCpu ? 'Quanti avversari?' : 'Quanti giocatori?'}</h2>
+          <div className="row">
+            {options.map((n) => (
+              <button key={n} className="btn" style={{ minWidth: 64 }} onClick={() => setCount(n)}>
+                {n}
+              </button>
+            ))}
+          </div>
+          <p className="hint">
+            Gioca una carta: se è uguale alla cima del mazzetto di un avversario glielo rubi, se è uguale a una carta in
+            tavola la prendi. Vince chi finisce con il mazzetto più grande.
+          </p>
+          <GameOptionsForm defs={rubamazzo.options ?? []} values={rules} onChange={setRules} />
+        </div>
+      </div>
+    );
+  }
+
+  const ids = vsCpu
+    ? ['tu', ...Array.from({ length: count }, (_, i) => `cpu${i + 1}`)]
+    : Array.from({ length: count }, (_, i) => `p${i + 1}`);
+  return <RubamazzoLocalGame key={ids.join()} ids={ids} rules={rules} vsCpu={vsCpu} onChange={() => setCount(null)} />;
+}
+
+interface GameProps {
+  ids: PlayerId[];
+  rules: GameOptions;
+  vsCpu: boolean;
+  onChange: () => void;
+}
+
+function RubamazzoLocalGame({ ids, rules, vsCpu, onChange }: GameProps) {
+  const [round, setRound] = useState(0);
+  const [state, setState] = useState<RubamazzoState>(() => rubamazzo.setup(ids, rules));
+  const [score, setScore] = useState<Record<string, number>>({});
+  /** Sullo stesso dispositivo: di chi è la mano scoperta adesso. */
+  const [revealed, setRevealed] = useState<PlayerId | null>(null);
+
+  const isCpu = (id: PlayerId) => id.startsWith('cpu');
+  const name = (id: PlayerId) => {
+    if (id === 'tu') return 'Tu';
+    if (isCpu(id)) return ids.length > 2 ? `CPU ${id.slice(3)}` : 'CPU';
+    return `Giocatore ${id.slice(1)}`;
+  };
+  const current = rubamazzo.currentPlayer(state);
+  // Contro la CPU si vede sempre la propria mano; sullo stesso dispositivo quella di chi gioca.
+  const viewer = vsCpu ? 'tu' : (current ?? state.players[0]);
+  const view = rubamazzo.playerView!(state, viewer) as RubamazzoView;
+
+  function play(move: RubamazzoMove, player: PlayerId) {
+    const check = rubamazzo.checkMove(state, move, player);
+    if (!check.ok) return;
+    const next = rubamazzo.applyMove(state, check.move, player);
+    setState(next);
+    const winners = rubamazzo.result(next)?.winners;
+    if (winners) {
+      setScore((sc) => {
+        const out = { ...sc };
+        for (const w of winners.length ? winners : ['pari']) out[w] = (out[w] ?? 0) + 1;
+        return out;
+      });
+    }
+  }
+
+  useEffect(() => {
+    if (!vsCpu || !current || !isCpu(current)) return;
+    const cpuView = rubamazzo.playerView!(state, current) as RubamazzoView;
+    const delay = state.last?.action === 'steal' ? CPU_DELAY_STEAL : CPU_DELAY;
+    const t = setTimeout(() => play(rubamazzoCpuMove(cpuView), current), delay);
+    return () => clearTimeout(t);
+  }, [state, current, vsCpu]);
+
+  function rematch() {
+    const r = round + 1;
+    setRound(r);
+    // A ogni rivincita inizia il giocatore successivo.
+    const shift = r % ids.length;
+    setState(rubamazzo.setup([...ids.slice(shift), ...ids.slice(0, shift)], rules));
+    setRevealed(null);
+  }
+
+  const hidden = !vsCpu && current !== null && revealed !== current;
+  const cover = hidden ? (
+    <button className="rm-pass" onClick={() => setRevealed(current)}>
+      <Hand size={28} />
+      <b>Passa il dispositivo a {name(current)}</b>
+      <span className="hint">Tocca qui per vedere le carte</span>
+    </button>
+  ) : undefined;
+
+  const done = current === null;
+  return (
+    <div className="game-area rm-area">
+      <div className="scoreline">
+        {ids.map((id) => (
+          <span key={id}>
+            {name(id)}: <b>{score[id] ?? 0}</b>
+          </span>
+        ))}
+        {(score.pari ?? 0) > 0 && (
+          <span>
+            Pari: <b>{score.pari}</b>
+          </span>
+        )}
+      </div>
+      <RubamazzoTable
+        view={view}
+        name={name}
+        you={vsCpu ? 'tu' : undefined}
+        viewer={viewer}
+        canPlay={!done && !hidden && (vsCpu ? current === 'tu' : true)}
+        handCover={cover}
+        onMove={(m) => current && play(m, current)}
+      />
+      {done && (
+        <button className="btn primary" onClick={rematch}>
+          Rivincita
+        </button>
+      )}
+      <button className="btn" onClick={onChange}>
+        {vsCpu ? 'Cambia avversari o regole' : 'Cambia giocatori o regole'}
+      </button>
+      {vsCpu && <p className="hint">Le partite contro la CPU non assegnano punti in classifica.</p>}
+    </div>
+  );
+}
