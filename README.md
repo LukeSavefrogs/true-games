@@ -25,6 +25,16 @@ Apri http://localhost:5173. Il primo avvio installa le dipendenze (servizio `dep
 
 Solo le partite online (verificate dal server): vittoria 3, pareggio 1, sconfitta 0.
 
+## Giocare da un URL pubblico
+
+```sh
+docker compose up --build tunnel
+```
+
+Avvia la versione di produzione (anche su http://localhost:8080) e un tunnel Cloudflare:
+l'indirizzo `https://….trycloudflare.com` compare nei log del tunnel e cambia a ogni avvio.
+Chiunque abbia il link può entrare.
+
 ## Produzione
 
 `docker build -t veroplay .` → un solo container sulla porta 3001 (PWA + server), database in `/data`.

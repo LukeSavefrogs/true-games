@@ -41,7 +41,23 @@ services:
       deps: { condition: service_completed_successfully }
       server: { condition: service_started }
 
+  # Condivisione pubblica: `docker compose up --build tunnel`
+  # L'indirizzo https://….trycloudflare.com compare nei log del tunnel.
+  app:
+    profiles: [share]
+    build: .
+    ports: ["8080:3001"]
+    volumes:
+      - app_data:/data
+
+  tunnel:
+    profiles: [share]
+    image: cloudflare/cloudflared:latest
+    command: tunnel --no-autoupdate --url http://app:3001
+    depends_on: [app]
+
 volumes:
+  app_data:
   node_modules:
   client_modules:
   server_modules:
