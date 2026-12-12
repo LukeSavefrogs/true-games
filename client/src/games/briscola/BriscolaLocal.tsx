@@ -1,7 +1,18 @@
-import { briscola, briscolaCpuMove, briscolaView, type BriscolaState, type Card, type PlayerId } from '@veroplay/shared';
+import {
+  BRISCOLA_OPTIONS,
+  briscola,
+  briscolaCpuMove,
+  briscolaView,
+  defaultOptions,
+  type BriscolaState,
+  type Card,
+  type GameOptions,
+  type PlayerId,
+} from '@veroplay/shared';
 import { Hand } from 'lucide-react';
 import { useEffect, useState } from 'react';
 import type { LocalMode } from '..';
+import { GameOptionsForm } from '../../components/GameOptionsForm';
 import { BriscolaTable, TRICK_HOLD_MS } from './BriscolaTable';
 
 const CPU_DELAY = 800;
@@ -9,6 +20,7 @@ const CPU_DELAY = 800;
 export function BriscolaLocal({ mode }: { mode: LocalMode }) {
   const vsCpu = mode === 'cpu';
   const [count, setCount] = useState<number | null>(null);
+  const [options, setOptions] = useState<GameOptions>(() => defaultOptions(BRISCOLA_OPTIONS));
 
   if (count === null) {
     return (
@@ -27,6 +39,7 @@ export function BriscolaLocal({ mode }: { mode: LocalMode }) {
               ? 'Con 3 CPU giochi in coppia con quella di fronte a te.'
               : 'In 4 si gioca a coppie: il 1° col 3°, il 2° col 4°.'}
           </p>
+          <GameOptionsForm defs={BRISCOLA_OPTIONS} values={options} onChange={setOptions} />
         </div>
       </div>
     );
@@ -35,12 +48,19 @@ export function BriscolaLocal({ mode }: { mode: LocalMode }) {
   const ids = vsCpu
     ? ['tu', ...Array.from({ length: count }, (_, i) => `cpu${i + 1}`)]
     : Array.from({ length: count }, (_, i) => `p${i + 1}`);
-  return <BriscolaLocalGame key={ids.join()} ids={ids} vsCpu={vsCpu} onChange={() => setCount(null)} />;
+  return <BriscolaLocalGame key={ids.join()} ids={ids} vsCpu={vsCpu} options={options} onChange={() => setCount(null)} />;
 }
 
-function BriscolaLocalGame({ ids, vsCpu, onChange }: { ids: PlayerId[]; vsCpu: boolean; onChange: () => void }) {
+interface GameProps {
+  ids: PlayerId[];
+  vsCpu: boolean;
+  options: GameOptions;
+  onChange: () => void;
+}
+
+function BriscolaLocalGame({ ids, vsCpu, options, onChange }: GameProps) {
   const [round, setRound] = useState(0);
-  const [state, setState] = useState<BriscolaState>(() => briscola.setup(ids));
+  const [state, setState] = useState<BriscolaState>(() => briscola.setup(ids, options));
   const [score, setScore] = useState<Record<string, number>>({});
   /** Sullo stesso dispositivo: di chi è la mano scoperta in questo momento. */
   const [revealed, setRevealed] = useState<PlayerId | null>(null);
@@ -82,7 +102,7 @@ function BriscolaLocalGame({ ids, vsCpu, onChange }: { ids: PlayerId[]; vsCpu: b
     setRound(r);
     setRevealed(null);
     const shift = r % ids.length;
-    setState(briscola.setup([...ids.slice(shift), ...ids.slice(0, shift)]));
+    setState(briscola.setup([...ids.slice(shift), ...ids.slice(0, shift)], options));
   }
 
   // Contro la CPU si vede sempre la propria mano; sullo stesso dispositivo quella di chi è di turno.
