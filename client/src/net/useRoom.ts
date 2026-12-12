@@ -12,7 +12,7 @@ export function useRoom(code: string, name: string) {
     const onUpdate = (r: RoomView) => {
       if (r.code === code) setRoom(r);
     };
-    // Alla (ri)connessione rientra nella stanza.
+    // On (re)connect, rejoin the room.
     const join = async () => {
       setConnected(true);
       const res = await request((s) => s.emitWithAck('room:join', { code, name }));

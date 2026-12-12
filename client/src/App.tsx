@@ -30,7 +30,7 @@ export function App() {
           <Route path="/game/:gameId/:mode" element={<LocalPage />} />
           <Route path="/room/:code" element={<RoomPage />} />
           <Route path="/watch/:code" element={<WatchPage />} />
-          {/* Vecchi indirizzi in italiano, per i link già condivisi */}
+          {/* Old Italian URLs, for links already shared */}
           <Route path="/classifica" element={<Navigate to="/leaderboard" replace />} />
           <Route path="/gioco/:gameId" element={<Redirect to="/game/:gameId" />} />
           <Route path="/gioco/:gameId/:mode" element={<Redirect to="/game/:gameId/:mode" rename={{ locale: 'local' }} />} />
@@ -43,8 +43,8 @@ export function App() {
 }
 
 /**
- * Reindirizza sostituendo i parametri (`:nome`) nel percorso di destinazione;
- * `rename` traduce i vecchi valori (es. `locale` -> `local`).
+ * Redirects, substituting the params (`:name`) in the target path;
+ * `rename` maps old values (e.g. `locale` -> `local`).
  */
 function Redirect({ to, rename = {} }: { to: string; rename?: Record<string, string> }) {
   const params = useParams();

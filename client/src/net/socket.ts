@@ -7,7 +7,7 @@ export const socket: Socket<ServerToClient, ClientToServer> = io({
   autoConnect: false,
 });
 
-/** Richiesta con timeout: se il server non risponde restituisce un errore. */
+/** Request with a timeout: returns an error if the server doesn't respond. */
 export async function request<T extends object>(
   send: (s: typeof socket) => Promise<Ack<T>>,
 ): Promise<Ack<T>> {

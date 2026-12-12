@@ -2,7 +2,7 @@ import type { RoomView } from '@veroplay/shared';
 import { useEffect, useState } from 'react';
 import { request, socket } from './socket';
 
-/** Segue una stanza come spettatore (nessun posto occupato). */
+/** Follows a room as a spectator (takes no seat). */
 export function useSpectate(code: string) {
   const [room, setRoom] = useState<RoomView | null>(null);
   const [error, setError] = useState<string | null>(null);
@@ -18,7 +18,7 @@ export function useSpectate(code: string) {
     const onClosed = (c: string) => {
       if (c === code) setClosed(true);
     };
-    // Alla (ri)connessione torna a guardare la stanza.
+    // On (re)connect, resume watching the room.
     const watch = async () => {
       setConnected(true);
       const res = await request((s) => s.emitWithAck('room:watch', { code }));

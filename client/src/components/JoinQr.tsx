@@ -1,7 +1,7 @@
 import QRCode from 'qrcode';
 import { useEffect, useState } from 'react';
 
-/** QR code per entrare in una stanza dal telefono. */
+/** QR code to join a room from a phone. */
 export function JoinQr({ url, className = '' }: { url: string; className?: string }) {
   const [svg, setSvg] = useState('');
   useEffect(() => {
@@ -9,6 +9,6 @@ export function JoinQr({ url, className = '' }: { url: string; className?: strin
       .then(setSvg)
       .catch(() => setSvg(''));
   }, [url]);
-  // L'SVG è generato localmente dalla libreria a partire dal nostro URL.
+  // The SVG is generated locally by the library from our URL.
   return <div className={`qr ${className}`} aria-label={`QR code per ${url}`} dangerouslySetInnerHTML={{ __html: svg }} />;
 }

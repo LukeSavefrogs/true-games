@@ -7,7 +7,7 @@ import { findGame } from '../games';
 import { useSpectate } from '../net/useSpectate';
 import './watch.css';
 
-/** Schermo spettatore: da mettere su una TV o un monitor perché tutti guardino. */
+/** Spectator screen: put it on a TV or monitor for everyone to watch. */
 export function WatchPage() {
   const { code = '' } = useParams();
   const upper = code.toUpperCase();
@@ -142,7 +142,7 @@ function FullscreenButton() {
   );
 }
 
-/** Evita che lo schermo si spenga mentre si guarda (dove supportato). */
+/** Keeps the screen from turning off while watching (where supported). */
 function useWakeLock() {
   useEffect(() => {
     let lock: WakeLockSentinel | undefined;
