@@ -1,6 +1,7 @@
 import { Crown, Eye, Maximize, Minimize, PartyPopper } from 'lucide-react';
 import { useEffect, useState, type FormEvent, type ReactNode } from 'react';
 import { Link, useNavigate, useParams } from 'react-router';
+import { joinNames } from '@veroplay/shared';
 import { JoinQr } from '../components/JoinQr';
 import { findGame } from '../games';
 import { useSpectate } from '../net/useSpectate';
@@ -46,14 +47,14 @@ export function WatchPage() {
       </div>
     );
   } else {
-    const w = room.result?.winner;
+    const w = room.result?.winners ?? [];
     body = (
       <div className="watch-game">
         {game && <game.Online room={room} me={null} sendMove={() => {}} />}
         <aside className="watch-side">
           {room.result && (
             <p className="watch-result with-icon">
-              {w === null ? 'Pareggio!' : <>Ha vinto {name(w!)}! <PartyPopper /></>}
+              {w.length === 0 ? 'Pareggio!' : <>{w.length > 1 ? 'Hanno' : 'Ha'} vinto {joinNames(w.map(name))}! <PartyPopper /></>}
             </p>
           )}
           <Players room={room} />

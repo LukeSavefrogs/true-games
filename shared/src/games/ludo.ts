@@ -163,7 +163,7 @@ export const ludo: TurnBasedGame<LudoState, LudoMove> = {
   },
 
   result(s): GameResult | null {
-    return s.winner === null ? null : { winner: s.players[s.winner] };
+    return s.winner === null ? null : { winners: [s.players[s.winner]] };
   },
 
   participants: (s) => s.players,

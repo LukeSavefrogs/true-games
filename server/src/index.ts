@@ -37,7 +37,7 @@ const lobby = new Lobby({
       room.gameId,
       participants.map((playerId) => ({
         playerId,
-        outcome: result.winner === null ? 'draw' : result.winner === playerId ? 'win' : 'loss',
+        outcome: result.winners.length === 0 ? 'draw' : result.winners.includes(playerId) ? 'win' : 'loss',
       })),
     );
   },

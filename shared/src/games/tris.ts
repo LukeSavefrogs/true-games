@@ -68,8 +68,8 @@ export const tris: TurnBasedGame<TrisState, TrisMove> = {
 
   result(s): GameResult | null {
     const win = findWin(s.board);
-    if (win) return { winner: s.players[win.mark] };
-    if (s.board.every((c) => c !== null)) return { winner: null };
+    if (win) return { winners: [s.players[win.mark]] };
+    if (s.board.every((c) => c !== null)) return { winners: [] };
     return null;
   },
 

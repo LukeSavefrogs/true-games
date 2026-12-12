@@ -27,7 +27,7 @@ export function TrisLocal({ mode }: { mode: LocalMode }) {
     setState(next);
     const r = tris.result(next);
     if (r) {
-      const key = r.winner ?? 'pari';
+      const key = r.winners[0] ?? 'pari';
       setScore((s) => ({ ...s, [key]: (s[key] ?? 0) + 1 }));
     }
   }
@@ -55,8 +55,8 @@ export function TrisLocal({ mode }: { mode: LocalMode }) {
 
   const markOf = (id: PlayerId) => <MarkIcon mark={state.players.indexOf(id) as Mark} size={16} />;
   const status: ReactNode = result
-    ? result.winner
-      ? <>{vsCpu && result.winner === 'tu' ? 'Hai vinto' : `Vince ${names[result.winner]}`}! <PartyPopper size={20} /></>
+    ? result.winners.length
+      ? <>{vsCpu && result.winners[0] === 'tu' ? 'Hai vinto' : `Vince ${names[result.winners[0]]}`}! <PartyPopper size={20} /></>
       : 'Pareggio!'
     : current === 'tu'
       ? <>Tocca a te {markOf('tu')}</>

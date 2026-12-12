@@ -1,8 +1,13 @@
 export type PlayerId = string;
 
-/** winner === null significa pareggio */
+/** Chi ha vinto: più giocatori nei giochi a squadre, nessuno se è pareggio. */
 export interface GameResult {
-  winner: PlayerId | null;
+  winners: PlayerId[];
+}
+
+/** Elenco leggibile dei nomi: "A", "A e B", "A, B e C". */
+export function joinNames(names: string[]): string {
+  return names.length <= 1 ? (names[0] ?? '') : `${names.slice(0, -1).join(', ')} e ${names[names.length - 1]}`;
 }
 
 export type MoveCheck<M> = { ok: true; move: M } | { ok: false; error: string };

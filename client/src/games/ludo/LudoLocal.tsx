@@ -53,7 +53,7 @@ function LudoLocalGame({ ids, vsCpu, onChange }: { ids: PlayerId[]; vsCpu: boole
     if (!check.ok) return;
     const next = ludo.applyMove(state, check.move, player);
     setState(next);
-    const winner = ludo.result(next)?.winner;
+    const winner = ludo.result(next)?.winners[0];
     if (winner) setScore((sc) => ({ ...sc, [winner]: (sc[winner] ?? 0) + 1 }));
   }
 
