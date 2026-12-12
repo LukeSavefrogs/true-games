@@ -37,6 +37,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Database migrations generated from the schema with Drizzle and applied
   automatically at startup.
 - Render Blueprint (`render.yaml`) to deploy the app on the free plan.
+- Optional accounts with username, email and password: guests keep playing
+  as before, and registering keeps the points made on that device.
 
 ### Changed
 

@@ -25,6 +25,14 @@ Apri http://localhost:5173. Il primo avvio installa le dipendenze (servizio `dep
 
 Solo le partite online (verificate dal server): vittoria 3, pareggio 1, sconfitta 0.
 
+## Account
+
+L'account è facoltativo: senza accedere si gioca come ospite, con un'identità salvata nel browser. Dalla pagina **Accedi** (`/account`) ci si registra con nome utente, email e password; i punti già fatti come ospite su quel dispositivo passano all'account. Accedendo con lo stesso account su un altro dispositivo si ritrovano gli stessi punti.
+
+- Le password sono salvate con scrypt; dopo 10 tentativi di accesso sbagliati per 15 minuti il login viene bloccato.
+- Ogni dispositivo connesso ha una sessione (tabella `sessions`); "Esci" la cancella e il browser torna ospite con una nuova identità.
+- API: `GET /api/auth/me`, `POST /api/auth/register`, `POST /api/auth/login`, `POST /api/auth/logout` (in `server/src/auth.ts`).
+
 ## Giocare da un URL pubblico
 
 ```sh
