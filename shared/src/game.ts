@@ -1,16 +1,16 @@
 export type PlayerId = string;
 
-/** Chi ha vinto: più giocatori nei giochi a squadre, nessuno se è pareggio. */
+/** Who won: several players in team games, none on a draw. */
 export interface GameResult {
   winners: PlayerId[];
 }
 
-/** Elenco leggibile dei nomi: "A", "A e B", "A, B e C". */
+/** Readable list of names: "A", "A e B", "A, B e C". */
 export function joinNames(names: string[]): string {
   return names.length <= 1 ? (names[0] ?? '') : `${names.slice(0, -1).join(', ')} e ${names[names.length - 1]}`;
 }
 
-/** Variante di regola attivabile dall'host prima della partita (sì/no). */
+/** Rule variant the host can toggle before the game (yes/no). */
 export interface GameOption {
   id: string;
   label: string;
@@ -18,15 +18,15 @@ export interface GameOption {
   default: boolean;
 }
 
-/** Valori delle varianti scelte, per id. */
+/** Values of the chosen variants, by id. */
 export type GameOptions = Record<string, boolean>;
 
-/** Valori di default delle varianti di un gioco. */
+/** Default values of a game's variants. */
 export function defaultOptions(defs: readonly GameOption[] = []): GameOptions {
   return Object.fromEntries(defs.map((o) => [o.id, o.default]));
 }
 
-/** Pulisce varianti arrivate dall'esterno (non fidate): solo id noti, solo booleani. */
+/** Sanitizes variants from outside (untrusted): known ids only, booleans only. */
 export function cleanOptions(defs: readonly GameOption[] = [], raw: unknown): GameOptions {
   const src = raw && typeof raw === 'object' ? (raw as Record<string, unknown>) : {};
   return Object.fromEntries(
@@ -37,30 +37,30 @@ export function cleanOptions(defs: readonly GameOption[] = [], raw: unknown): Ga
 export type MoveCheck<M> = { ok: true; move: M } | { ok: false; error: string };
 
 /**
- * Regole di un gioco a turni. Sono pure e condivise: il server le usa come
- * autorità nelle partite online, il client per le partite locali.
+ * Rules of a turn-based game. They are pure and shared: the server uses them
+ * as the authority in online games, the client for local games.
  */
 export interface TurnBasedGame<S, M> {
   id: string;
   minPlayers: number;
   maxPlayers: number;
-  /** Varianti di regola che l'host può scegliere nella stanza. */
+  /** Rule variants the host can choose in the room. */
   options?: readonly GameOption[];
-  /** Errore se la partita non si può giocare con questo numero di giocatori. */
+  /** Error if the game can't be played with this number of players. */
   checkPlayers?(count: number): string | null;
-  /** `options` contiene sempre un valore per ogni variante dichiarata. */
+  /** `options` always holds a value for every declared variant. */
   setup(players: PlayerId[], options?: GameOptions): S;
   currentPlayer(state: S): PlayerId | null;
-  /** Valida una mossa arrivata dall'esterno (non fidata). */
+  /** Validates a move from outside (untrusted). */
   checkMove(state: S, move: unknown, player: PlayerId): MoveCheck<M>;
   applyMove(state: S, move: M, player: PlayerId): S;
   result(state: S): GameResult | null;
-  /** Giocatori che partecipano alla partita (per assegnare i punti). */
+  /** Players taking part in the game (to award points). */
   participants(state: S): PlayerId[];
   /**
-   * Stato che può vedere `viewer` (null = spettatore): serve a nascondere le
-   * informazioni segrete, come le carte in mano agli altri o il mazzo.
-   * Se manca, tutti vedono tutto. Il server manda a ognuno solo la sua vista.
+   * State visible to `viewer` (null = spectator): hides secret information,
+   * such as the other players' hands or the deck.
+   * If missing, everyone sees everything. The server sends each one only their view.
    */
   playerView?(state: S, viewer: PlayerId | null): unknown;
 }

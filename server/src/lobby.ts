@@ -11,7 +11,7 @@ import {
 } from '@veroplay/shared';
 
 const CODE_CHARS = 'ABCDEFGHJKLMNPQRSTUVWXYZ';
-/** Dopo quanto un giocatore disconnesso viene tolto dalla stanza. */
+/** How long before a disconnected player is removed from the room. */
 const GRACE_MS = 30_000;
 const GRACE_PLAYING_MS = 10 * 60_000;
 
@@ -47,7 +47,7 @@ export class Room {
     return this.players.find((p) => p.id === id);
   }
 
-  /** Vista della stanza per un giocatore (null = spettatore). */
+  /** Room view for a player (null = spectator). */
   view(viewer: PlayerId | null): RoomView {
     const { playerView } = this.game;
     return {
@@ -76,18 +76,18 @@ export function cleanName(name: unknown, fallback = 'Giocatore') {
 }
 
 interface LobbyHooks {
-  /** Lo stato della stanza è cambiato. */
+  /** The room state changed. */
   changed(room: Room): void;
-  /** Una partita è terminata. */
+  /** A game ended. */
   finished(room: Room, result: GameResult, participants: PlayerId[]): void;
-  /** La stanza è stata chiusa. */
+  /** The room was closed. */
   closed(room: Room): void;
 }
 
 export class Lobby {
   private rooms = new Map<string, Room>();
   private playerRoom = new Map<PlayerId, Room>();
-  private spectatorRoom = new Map<string, Room>(); // socket id -> stanza
+  private spectatorRoom = new Map<string, Room>(); // socket id -> room
 
   constructor(private hooks: LobbyHooks) {}
 
@@ -168,13 +168,13 @@ export class Lobby {
     }
     const invalid = room.game.checkPlayers?.(room.players.length);
     if (invalid) return invalid;
-    // A ogni rivincita cambia chi inizia.
+    // Each rematch changes who starts.
     const ids = room.players.map((p) => p.id);
     const shift = room.round % ids.length;
     try {
       room.state = room.game.setup([...ids.slice(shift), ...ids.slice(0, shift)], room.options);
     } catch (e) {
-      // Le regole possono rifiutare l'avvio (es. un numero di giocatori non ammesso).
+      // The rules can refuse to start (e.g. a disallowed number of players).
       return e instanceof Error ? e.message : 'Impossibile avviare la partita';
     }
     room.round++;

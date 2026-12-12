@@ -5,12 +5,12 @@ export const getName = () => localStorage.getItem(NAME_KEY) ?? '';
 export const saveName = (name: string) => localStorage.setItem(NAME_KEY, name.trim());
 
 function randomToken() {
-  // crypto.randomUUID non esiste fuori da HTTPS (es. telefono in LAN).
+  // crypto.randomUUID doesn't exist outside HTTPS (e.g. a phone on the LAN).
   const bytes = crypto.getRandomValues(new Uint8Array(24));
   return Array.from(bytes, (b) => b.toString(16).padStart(2, '0')).join('');
 }
 
-/** Identità persistente del giocatore su questo browser (vale per i punti). */
+/** Player's persistent identity on this browser (used for points). */
 export function getToken() {
   let token = localStorage.getItem(TOKEN_KEY);
   if (!token) {

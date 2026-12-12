@@ -3,11 +3,11 @@ import type { GameOption, GameOptions } from '@veroplay/shared';
 interface Props {
   defs: readonly GameOption[];
   values: GameOptions;
-  /** Se manca, le varianti sono solo da leggere (chi non è host). */
+  /** If missing, the variants are read-only (for non-hosts). */
   onChange?: (next: GameOptions) => void;
 }
 
-/** Varianti di regola del gioco, come interruttori sì/no. */
+/** Game rule variants, as on/off toggles. */
 export function GameOptionsForm({ defs, values, onChange }: Props) {
   if (defs.length === 0) return null;
   return (

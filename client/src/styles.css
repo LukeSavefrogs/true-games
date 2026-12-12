@@ -1,5 +1,5 @@
 :root {
-  /* light-dark(chiaro, scuro): segue color-scheme, impostato dal tema */
+  /* light-dark(light, dark): follows color-scheme, set by the theme */
   color-scheme: light dark;
   --bg: light-dark(#f6f4ff, #14122b);
   --bg-2: light-dark(#ece8ff, #1e1b3d);
@@ -152,7 +152,7 @@ input:focus { outline: 2px solid var(--accent); border-color: transparent; }
 .medal-3 { color: #c2703d; }
 .tris-cell svg { width: 62%; height: 62%; }
 
-/* Messaggio di cambio turno + alone attorno al tabellone */
+/* Turn change message + glow around the board */
 .turn-banner {
   position: fixed; inset: 0; z-index: 50; cursor: pointer;
   display: grid; place-items: center; background: rgb(0 0 0 / 0.35);
@@ -182,7 +182,7 @@ input:focus { outline: 2px solid var(--accent); border-color: transparent; }
   transition: outline-color 0.3s;
 }
 
-/* Varianti di regola */
+/* Rule variants */
 .game-options { border: 1px solid var(--line); border-radius: 12px; padding: 8px 12px 12px; margin: 0; text-align: left; display: grid; gap: 10px; width: 100%; }
 .game-options legend { padding: 0 6px; font-weight: 600; }
 .game-option { display: flex; gap: 10px; align-items: flex-start; cursor: pointer; }

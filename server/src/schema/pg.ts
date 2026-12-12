@@ -1,8 +1,8 @@
 import { sql } from 'drizzle-orm';
 import { check, index, integer, pgTable, serial, text } from 'drizzle-orm/pg-core';
 
-// Schema per PostgreSQL. Deve restare uguale a ./sqlite.ts (stesse tabelle e
-// colonne): lo verifica `npm run db:check -w server`.
+// PostgreSQL schema. Must stay identical to ./sqlite.ts (same tables and
+// columns): checked by `npm run db:check -w server`.
 
 export const players = pgTable('players', {
   id: text('id').primaryKey(),

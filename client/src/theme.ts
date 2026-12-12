@@ -22,5 +22,5 @@ export function applyTheme(pref: ThemePref) {
   document.querySelector('meta[name="theme-color"]')?.setAttribute('content', BAR_COLOR[resolved]);
 }
 
-// Se il tema segue il sistema, aggiorna la barra del browser quando cambia.
+// If the theme follows the system, update the browser bar when it changes.
 darkQuery.addEventListener('change', () => applyTheme(getThemePref()));

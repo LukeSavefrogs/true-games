@@ -4,12 +4,12 @@ import { useEffect, useRef, useState, type ReactNode } from 'react';
 import { TurnBanner } from '../../components/TurnBanner';
 import { CardBack, cardKey, PlayingCard, SUIT_NAMES, SuitIcon } from './cards';
 
-/** Quanto resta sul tavolo una presa completa prima di essere raccolta. */
+/** How long a complete trick stays on the table before being collected. */
 export const TRICK_HOLD_MS = 1500;
 
 export const teamColor = (player: number) => (teamOf(player) === 0 ? 'var(--x)' : 'var(--o)');
 
-/** Vero per un attimo dopo ogni presa, per lasciar vedere le carte giocate. */
+/** True for a moment after each trick, so the played cards can be seen. */
 export function useTrickHold(tricks: number) {
   const [held, setHeld] = useState<number | null>(null);
   const first = useRef(tricks);
@@ -26,27 +26,27 @@ export function useTrickHold(tricks: number) {
 interface Props {
   view: BriscolaView;
   name: (id: PlayerId) => string;
-  /** Il giocatore "tu", per i messaggi in seconda persona. */
+  /** The "you" player, for second-person messages. */
   you?: PlayerId | null;
-  /** Chi vede questo schermo può giocare la carta di turno. */
+  /** Whoever sees this screen can play the current card. */
   canPlay: boolean;
   onPlay: (card: BriscolaCard) => void;
-  /** Al posto della mano (es. "Passa il dispositivo"). */
+  /** Shown instead of the hand (e.g. "Passa il dispositivo"). */
   handCover?: ReactNode;
 }
 
-/** Tavolo, briscola, mazzo e mano: comune a partite locali e online. */
+/** Table, trump card, deck and hand: shared by local and online games. */
 export function BriscolaTable({ view, name, you, canPlay, onPlay, handCover }: Props) {
   const held = useTrickHold(view.tricks);
   const n = view.players.length;
   const base = view.me >= 0 ? view.me : 0;
   const rel = (i: number) => (i - base + n) % n;
-  // Posti attorno al tavolo: in basso chi guarda, poi in senso antiorario.
+  // Seats around the table: the viewer at the bottom, then counterclockwise.
   const seatOf = (i: number) => (n === 2 ? ['bottom', 'top'] : ['bottom', 'right', 'top', 'left'])[rel(i)];
   const current = view.over || held ? null : view.players[view.turn];
   const who = (i: number) => (view.players[i] === you ? 'Tu' : name(view.players[i]));
 
-  // A fine partita resta sul tavolo l'ultima presa.
+  // When the game ends, the last trick stays on the table.
   const showLast = (held || view.over) && view.lastTrick !== null;
   const plays = showLast ? view.lastTrick!.plays : view.table;
   const winner = showLast ? view.lastTrick!.winner : undefined;

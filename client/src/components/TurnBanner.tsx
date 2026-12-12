@@ -3,18 +3,18 @@ import { useEffect, useRef, useState, type ReactNode } from 'react';
 const DURATION = 1900;
 
 interface Props {
-  /** Giocatore di turno (null = nessuno, es. partita finita). */
+  /** Current player (null = none, e.g. game over). */
   current: string | null;
   /**
-   * Il giocatore che usa questo dispositivo. Se c'è, il messaggio compare solo
-   * quando tocca a lui ("Tocca a te"); altrimenti a ogni cambio turno.
+   * The player using this device. If set, the message only shows
+   * on their turn ("Tocca a te"); otherwise on every turn change.
    */
   you?: string | null;
   name: (id: string) => string;
-  /** Colore del giocatore di turno (valore CSS). */
+  /** Current player's color (CSS value). */
   color: (id: string) => string;
   icon?: (id: string) => ReactNode;
-  /** Ignora i cambi di turno finché è vero (es. durante il lancio del dado). */
+  /** Ignores turn changes while true (e.g. during a dice roll). */
   paused?: boolean;
 }
 
@@ -25,7 +25,7 @@ interface Shown {
   icon: ReactNode;
 }
 
-/** Messaggio "Tocca a …" al centro dello schermo quando cambia il turno. */
+/** "Tocca a …" message in the center of the screen when the turn changes. */
 export function TurnBanner({ current, you, name, color, icon, paused = false }: Props) {
   const [shown, setShown] = useState<Shown | null>(null);
   const last = useRef<string | null>(null);
@@ -44,7 +44,7 @@ export function TurnBanner({ current, you, name, color, icon, paused = false }: 
     });
   }, [trigger, paused, you, name, color, icon]);
 
-  // Nasconde il messaggio dopo l'animazione (riparte se ne arriva uno nuovo).
+  // Hides the message after the animation (restarts if a new one arrives).
   useEffect(() => {
     if (!shown) return;
     const t = setTimeout(() => setShown(null), DURATION);
@@ -53,7 +53,7 @@ export function TurnBanner({ current, you, name, color, icon, paused = false }: 
 
   if (!shown) return null;
   return (
-    // Copre la plancia: un tocco lo chiude senza arrivare al gioco sotto.
+    // Covers the board: a tap closes it without reaching the game below.
     <div
       className="turn-banner"
       key={shown.key}

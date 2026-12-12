@@ -62,7 +62,7 @@ function BriscolaLocalGame({ ids, vsCpu, options, onChange }: GameProps) {
   const [round, setRound] = useState(0);
   const [state, setState] = useState<BriscolaState>(() => briscola.setup(ids, options));
   const [score, setScore] = useState<Record<string, number>>({});
-  /** Sullo stesso dispositivo: di chi è la mano scoperta in questo momento. */
+  /** On the same device: whose hand is currently revealed. */
   const [revealed, setRevealed] = useState<PlayerId | null>(null);
 
   const isCpu = (id: PlayerId) => id.startsWith('cpu');
@@ -91,7 +91,7 @@ function BriscolaLocalGame({ ids, vsCpu, options, onChange }: GameProps) {
 
   useEffect(() => {
     if (!vsCpu || !current || !isCpu(current)) return;
-    // Dopo una presa si aspetta che il tavolo venga raccolto.
+    // After a trick, wait for the table to be collected.
     const delay = state.table.length === 0 && state.tricks > 0 ? TRICK_HOLD_MS + 300 : CPU_DELAY;
     const t = setTimeout(() => play(briscolaCpuMove(briscolaView(state, current)), current), delay);
     return () => clearTimeout(t);
@@ -105,7 +105,7 @@ function BriscolaLocalGame({ ids, vsCpu, options, onChange }: GameProps) {
     setState(briscola.setup([...ids.slice(shift), ...ids.slice(0, shift)], options));
   }
 
-  // Contro la CPU si vede sempre la propria mano; sullo stesso dispositivo quella di chi è di turno.
+  // Against the CPU you always see your own hand; on the same device, the hand of whoever's turn it is.
   const viewer = vsCpu ? 'tu' : (current ?? revealed);
   const view = briscolaView(state, viewer);
   const hidden = !vsCpu && current !== null && revealed !== current;

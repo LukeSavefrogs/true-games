@@ -1,11 +1,11 @@
 import { LUDO_BASE, LUDO_HOME, LUDO_LAST_TRACK, ludoSquare } from '@veroplay/shared';
 
-/** [riga, colonna] su una griglia 15×15 */
+/** [row, column] on a 15×15 grid */
 export type Cell = [number, number];
 
 export const COLOR_NAMES = ['Rosso', 'Verde', 'Giallo', 'Blu'] as const;
 
-/** Percorso comune in senso orario, dalla partenza del colore 0. */
+/** Shared clockwise track, starting from color 0's start square. */
 export const TRACK: Cell[] = [
   ...[1, 2, 3, 4, 5].map((c): Cell => [6, c]),
   ...[5, 4, 3, 2, 1, 0].map((r): Cell => [r, 6]),
@@ -23,7 +23,7 @@ export const TRACK: Cell[] = [
 ];
 
 const steps = [1, 2, 3, 4, 5];
-/** Colonna di arrivo di ogni colore (5 caselle verso il centro). */
+/** Home column of each color (5 squares toward the center). */
 export const HOME_COLUMN: Cell[][] = [
   steps.map((i): Cell => [7, i]),
   steps.map((i): Cell => [i, 7]),
@@ -31,13 +31,13 @@ export const HOME_COLUMN: Cell[][] = [
   steps.map((i): Cell => [14 - i, 7]),
 ];
 
-/** Angolo in alto a sinistra della base 6×6 di ogni colore. */
+/** Top-left corner of each color's 6×6 base. */
 export const BASE_ORIGIN: Cell[] = [[0, 0], [0, 9], [9, 9], [9, 0]];
 
-/** Punto del centro (triangolo di arrivo) di ogni colore. */
+/** Center point (home triangle) of each color. */
 const FINISH: [number, number][] = [[7.5, 6.55], [6.55, 7.5], [7.5, 8.45], [8.45, 7.5]];
 
-/** Centro (in unità di griglia) dove disegnare una pedina. */
+/** Center (in grid units) where a pawn is drawn. */
 export function tokenPoint(color: number, progress: number, index: number): [number, number] {
   if (progress === LUDO_BASE) {
     const [r, c] = BASE_ORIGIN[color];

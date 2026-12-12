@@ -1,8 +1,8 @@
 import { cleanOptions, type GameOption, type GameOptions, type GameResult, type MoveCheck, type PlayerId, type TurnBasedGame } from '../game';
 
 /**
- * Carta del mazzo da 40: un numero da 0 a 39.
- * Seme = Math.floor(carta / 10), valore = carta % 10 + 1 (8 fante, 9 cavallo, 10 re).
+ * Card of the 40-card deck: a number from 0 to 39.
+ * Suit = Math.floor(card / 10), value = card % 10 + 1 (8 jack, 9 knight, 10 king).
  */
 export type Card = number;
 
@@ -15,7 +15,7 @@ export const cardSuit = (c: Card): Suit => SUITS[Math.floor(c / 10)];
 const HAND_SIZE = 3;
 const TABLE_SIZE = 4;
 
-/** Varianti di regola scelte nella stanza. */
+/** Rule variants chosen in the room. */
 export interface RubamazzoRules {
   mustSteal: boolean;
   mustTake: boolean;
@@ -57,20 +57,20 @@ const toRules = (o?: GameOptions): RubamazzoRules => cleanOptions(RUBAMAZZO_OPTI
 export type RubamazzoMove =
   | { card: Card; action: 'steal'; from: number }
   | { card: Card; action: 'take'; target: Card }
-  /** Sul proprio mazzetto (variante `ownPile`). */
+  /** Onto one's own pile (`ownPile` variant). */
   | { card: Card; action: 'own' }
   | { card: Card; action: 'drop' };
 
-/** Ultima giocata, pubblica: serve all'interfaccia per mostrarla e animarla. */
+/** Last play, public: used by the UI to show and animate it. */
 export interface RubamazzoLast {
   player: number;
   card: Card;
   action: RubamazzoMove['action'];
-  /** Furto: giocatore derubato. */
+  /** Steal: player robbed. */
   from?: number;
-  /** Presa: carta presa dal tavolo. */
+  /** Capture: card taken from the table. */
   target?: Card;
-  /** Carte finite nel mazzetto con questa mossa (giocata compresa). */
+  /** Cards added to the pile with this move (played card included). */
   count: number;
 }
 
@@ -80,19 +80,19 @@ export interface RubamazzoState {
   hands: Card[][];
   deck: Card[];
   table: Card[];
-  /** Mazzetti: l'ultima carta è quella in cima, scoperta. */
+  /** Piles: the last card is the one on top, face up. */
   piles: Card[][];
   turn: number;
   last: RubamazzoLast | null;
-  /** Mosse giocate: cambia a ogni giocata, serve ad animare. */
+  /** Moves played: changes on every play, used to animate. */
   moves: number;
 }
 
-/** Ciò che un giocatore (o uno spettatore) può vedere. */
+/** What a player (or a spectator) can see. */
 export interface RubamazzoView {
   players: PlayerId[];
   rules: RubamazzoRules;
-  /** Mano di chi guarda; null per lo spettatore. */
+  /** Hand of the viewer; null for the spectator. */
   hand: Card[] | null;
   handCounts: number[];
   deckCount: number;
@@ -104,7 +104,7 @@ export interface RubamazzoView {
   finished: boolean;
 }
 
-/** Il minimo per calcolare le mosse possibili (vale sia per lo stato che per la vista). */
+/** The minimum needed to compute the possible moves (works for both the state and the view). */
 export interface RubamazzoBoard {
   table: Card[];
   tops: (Card | null)[];
@@ -127,9 +127,9 @@ export const rubamazzoViewBoard = (v: RubamazzoView): RubamazzoBoard => ({
 });
 
 /**
- * Mosse possibili con una carta. Con le regole di base rubare ha la
- * precedenza, poi prendere dal tavolo (solo una carta di pari valore),
- * altrimenti la carta resta in tavola; le varianti allentano gli obblighi.
+ * Possible moves with a card. With the base rules stealing takes
+ * precedence, then capturing from the table (only one card of equal value),
+ * otherwise the card stays on the table; the variants relax the obligations.
  */
 export function rubamazzoOptions(b: RubamazzoBoard, card: Card): RubamazzoMove[] {
   const rank = cardRank(card);
@@ -152,7 +152,7 @@ export function shuffledDeck(): Card[] {
   return deck;
 }
 
-/** Tre o più carte dello stesso valore. */
+/** Three or more cards of the same value. */
 export function hasTriple(cards: Card[]): boolean {
   const counts = new Map<number, number>();
   for (const c of cards) counts.set(cardRank(c), (counts.get(cardRank(c)) ?? 0) + 1);
@@ -201,7 +201,7 @@ export const rubamazzo: TurnBasedGame<RubamazzoState, RubamazzoMove> = {
         (o.action !== 'take' || o.target === m.target),
     );
     if (chosen) return { ok: true, move: chosen };
-    // Spiega perché la mossa non vale.
+    // Explain why the move is not valid.
     if (!options.some((o) => o.action === 'drop')) {
       return fail(options.every((o) => o.action === 'steal') ? 'Con questa carta devi rubare un mazzetto' : 'Con questa carta devi prendere');
     }
@@ -233,7 +233,7 @@ export const rubamazzo: TurnBasedGame<RubamazzoState, RubamazzoMove> = {
       last = { player: me, card: move.card, action: 'drop', count: 0 };
     }
 
-    // Mani vuote: si ridistribuisce dal mazzo.
+    // Empty hands: deal again from the deck.
     if (hands.every((h) => h.length === 0) && deck.length > 0) {
       deck = deck.slice();
       for (let i = 0; i < hands.length; i++) hands[i] = deck.splice(0, HAND_SIZE);
@@ -246,7 +246,7 @@ export const rubamazzo: TurnBasedGame<RubamazzoState, RubamazzoMove> = {
     if (!isOver(s)) return null;
     const sizes = s.piles.map((p) => p.length);
     const best = Math.max(...sizes);
-    // Tutti pari: nessun vincitore. Altrimenti vincono tutti i primi.
+    // All tied: no winner. Otherwise everyone in first place wins.
     if (sizes.every((n) => n === best)) return { winners: [] };
     return { winners: s.players.filter((_, i) => sizes[i] === best) };
   },
@@ -271,7 +271,7 @@ export const rubamazzo: TurnBasedGame<RubamazzoState, RubamazzoMove> = {
   },
 };
 
-/** Vincitori calcolati dalla vista (stessa regola di `result`). */
+/** Winners computed from the view (same rule as `result`). */
 export function rubamazzoViewWinners(v: RubamazzoView): PlayerId[] | null {
   if (!v.finished) return null;
   const sizes = v.piles.map((p) => p.count);
@@ -281,9 +281,9 @@ export function rubamazzoViewWinners(v: RubamazzoView): PlayerId[] | null {
 }
 
 /**
- * Mossa della CPU: usa solo ciò che vede (la sua mano, il tavolo, le cime dei
- * mazzetti). Ruba il mazzetto più grande; altrimenti prende; altrimenti scarta
- * la carta più "sicura", di cui ha già visto più copie.
+ * CPU move: uses only what it sees (its hand, the table, the tops of the
+ * piles). Steals the biggest pile; otherwise captures; otherwise discards
+ * the "safest" card, of which it has already seen the most copies.
  */
 export function rubamazzoCpuMove(v: RubamazzoView): RubamazzoMove {
   const hand = v.hand ?? [];
@@ -302,7 +302,7 @@ export function rubamazzoCpuMove(v: RubamazzoView): RubamazzoMove {
       else if (o.action === 'take') score = 100;
       else if (o.action === 'own') score = 60;
       else score = 0;
-      // La carta giocata finisce in cima (o in tavola): meglio se è di un valore già uscito.
+      // The played card ends up on top (or on the table): better if its value has already come out.
       score += safety(card) + Math.random() * 0.5;
       if (score > bestScore) {
         bestScore = score;

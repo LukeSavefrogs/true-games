@@ -15,7 +15,7 @@ interface Props {
   winLine: number[] | null;
   disabled: boolean;
   onPlay: (cell: number) => void;
-  /** Colore dell'alone attorno al tabellone (giocatore di turno). */
+  /** Color of the glow around the board (current player). */
   halo?: string;
 }
 

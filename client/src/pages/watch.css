@@ -1,4 +1,4 @@
-/* Schermo spettatore: tutto più grande, pensato per una TV. */
+/* Spectator screen: everything bigger, designed for a TV. */
 .watch {
   position: fixed; inset: 0; overflow: auto; z-index: 10;
   display: flex; flex-direction: column; gap: 1.5vh;

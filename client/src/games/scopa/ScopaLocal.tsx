@@ -20,7 +20,7 @@ import { ScopaTable, sideColor, sideName, SummaryDialog, useSummary } from './Sc
 
 const CPU_DELAY = 1100;
 
-/** La squadra non cambia tra una partita e l'altra, anche se cambia il posto. */
+/** The team doesn't change between games, even if the seat does. */
 const teamKey = (s: ScopaState, side: number) =>
   s.players.filter((_, i) => scopaSide(i) === side).sort().join();
 
@@ -68,7 +68,7 @@ interface GameProps {
 function ScopaLocalGame({ ids, rules, vsCpu, onChange }: GameProps) {
   const [round, setRound] = useState(0);
   const [state, setState] = useState<ScopaState>(() => scopa.setup(ids, rules));
-  /** Giocatore a cui è stata mostrata la mano (passaggio del dispositivo). */
+  /** Player the hand was shown to (device handoff). */
   const [revealed, setRevealed] = useState<PlayerId | null>(null);
   const [wins, setWins] = useState<Record<string, number>>({});
 

@@ -15,7 +15,7 @@ import { GameOptionsForm } from '../../components/GameOptionsForm';
 import { RubamazzoTable } from './RubamazzoTable';
 
 const CPU_DELAY = 1000;
-/** Dopo un furto la CPU aspetta di più, per lasciar vedere l'animazione. */
+/** After a steal the CPU waits longer, so the animation can be seen. */
 const CPU_DELAY_STEAL = 1600;
 
 export function RubamazzoLocal({ mode }: { mode: LocalMode }) {
@@ -63,7 +63,7 @@ function RubamazzoLocalGame({ ids, rules, vsCpu, onChange }: GameProps) {
   const [round, setRound] = useState(0);
   const [state, setState] = useState<RubamazzoState>(() => rubamazzo.setup(ids, rules));
   const [score, setScore] = useState<Record<string, number>>({});
-  /** Sullo stesso dispositivo: di chi è la mano scoperta adesso. */
+  /** On the same device: whose hand is currently revealed. */
   const [revealed, setRevealed] = useState<PlayerId | null>(null);
 
   const isCpu = (id: PlayerId) => id.startsWith('cpu');
@@ -73,7 +73,7 @@ function RubamazzoLocalGame({ ids, rules, vsCpu, onChange }: GameProps) {
     return `Giocatore ${id.slice(1)}`;
   };
   const current = rubamazzo.currentPlayer(state);
-  // Contro la CPU si vede sempre la propria mano; sullo stesso dispositivo quella di chi gioca.
+  // Against the CPU you always see your own hand; on the same device, the hand of whoever is playing.
   const viewer = vsCpu ? 'tu' : (current ?? state.players[0]);
   const view = rubamazzo.playerView!(state, viewer) as RubamazzoView;
 
@@ -103,7 +103,7 @@ function RubamazzoLocalGame({ ids, rules, vsCpu, onChange }: GameProps) {
   function rematch() {
     const r = round + 1;
     setRound(r);
-    // A ogni rivincita inizia il giocatore successivo.
+    // Each rematch is started by the next player.
     const shift = r % ids.length;
     setState(rubamazzo.setup([...ids.slice(shift), ...ids.slice(0, shift)], rules));
     setRevealed(null);

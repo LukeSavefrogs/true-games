@@ -1,7 +1,7 @@
 /**
- * Controlli sullo schema del database, eseguiti anche da `npm run typecheck`:
- * 1. src/schema/sqlite.ts e src/schema/pg.ts hanno le stesse tabelle e colonne;
- * 2. non mancano migrazioni: drizzle-kit non trova modifiche da generare.
+ * Database schema checks, also run by `npm run typecheck`:
+ * 1. src/schema/sqlite.ts and src/schema/pg.ts have the same tables and columns;
+ * 2. no migrations are missing: drizzle-kit finds no changes to generate.
  */
 import { execFileSync } from 'node:child_process';
 import { cpSync, rmSync } from 'node:fs';
@@ -20,12 +20,12 @@ const sqliteShape: Shape = Object.assign({}, ...Object.values(sqliteSchema).map(
 const pgShape: Shape = Object.assign({}, ...Object.values(pgSchema).map((t) => shape(pgConfig(t as PgTable))));
 for (const key of new Set([...Object.keys(sqliteShape), ...Object.keys(pgShape)])) {
   if (sqliteShape[key] !== pgShape[key]) {
-    problems.push(`Colonna ${key}: SQLite ${sqliteShape[key] ?? 'assente'}, PostgreSQL ${pgShape[key] ?? 'assente'}`);
+    problems.push(`Column ${key}: SQLite ${sqliteShape[key] ?? 'missing'}, PostgreSQL ${pgShape[key] ?? 'missing'}`);
   }
 }
 
-// drizzle-kit genera in una copia delle migrazioni (vuole un percorso relativo)
-// e conta come allineato solo il suo messaggio "No schema changes".
+// drizzle-kit generates into a copy of the migrations (it wants a relative path)
+// and only its "No schema changes" message counts as in sync.
 for (const dialect of ['sqlite', 'pg']) {
   const tmp = `.drizzle-check/${dialect}`;
   try {
@@ -42,7 +42,7 @@ for (const dialect of ['sqlite', 'pg']) {
       output = String((e as { stdout?: string }).stdout ?? e);
     }
     if (!output.includes('No schema changes')) {
-      problems.push(`Manca una migrazione per ${dialect}: esegui \`npm run db:generate -w server -- <nome>\`.`);
+      problems.push(`Missing a migration for ${dialect}: run \`npm run db:generate -w server -- <name>\`.`);
     }
   } finally {
     rmSync('.drizzle-check', { recursive: true, force: true });
@@ -53,4 +53,4 @@ if (problems.length) {
   console.error(problems.join('\n'));
   process.exit(1);
 }
-console.log('Schema e migrazioni allineati.');
+console.log('Schema and migrations in sync.');

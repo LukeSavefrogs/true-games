@@ -17,14 +17,14 @@ import './rubamazzo.css';
 interface Props {
   view: RubamazzoView;
   name: (id: PlayerId) => string;
-  /** Il giocatore "tu", per i messaggi in seconda persona e il "Tocca a te". */
+  /** The "you" player, for second-person messages and the "Tocca a te". */
   you?: PlayerId | null;
-  /** Di chi è la mano mostrata (predefinito: `you`). */
+  /** Whose hand is shown (default: `you`). */
   viewer?: PlayerId | null;
-  /** Se la mano mostrata può giocare adesso. */
+  /** Whether the shown hand can play now. */
   canPlay: boolean;
   onMove: (move: RubamazzoMove) => void;
-  /** Al posto della mano (es. "Passa il dispositivo"). */
+  /** Shown instead of the hand (e.g. "Passa il dispositivo"). */
   handCover?: ReactNode;
 }
 
@@ -37,7 +37,7 @@ interface Flight {
   count: number;
 }
 
-/** Tavolo, mazzetti e mano: comune a partite locali e online. */
+/** Table, piles and hand: shared by local and online games. */
 export function RubamazzoTable({ view, name, you, viewer: viewerId = you, canPlay, onMove, handCover }: Props) {
   const [selected, setSelected] = useState<Card | null>(null);
   const [flight, setFlight] = useState<Flight | null>(null);
@@ -51,10 +51,10 @@ export function RubamazzoTable({ view, name, you, viewer: viewerId = you, canPla
   const who = (i: number) => (isYou(i) ? 'Tu' : name(view.players[i]));
   const colorOf = (id: PlayerId) => seatColor(view.players.indexOf(id));
 
-  // La selezione vale solo per la giocata in corso.
+  // The selection only applies to the current play.
   useEffect(() => setSelected(null), [view.moves, canPlay]);
 
-  // Furto: un mazzetto vola da chi è stato derubato a chi ha rubato.
+  // Steal: a pile flies from the robbed player to the stealer.
   useLayoutEffect(() => {
     if (view.moves === seenMoves.current) return;
     seenMoves.current = view.moves;
@@ -77,11 +77,11 @@ export function RubamazzoTable({ view, name, you, viewer: viewerId = you, canPla
     onMove(m);
   };
 
-  // Messaggi
+  // Messages
   const last = view.last;
   let note: ReactNode = '';
   if (last) {
-    // "Rubi …" per chi guarda, "Anna ruba …" per gli altri.
+    // "Rubi …" for the viewer, "Anna ruba …" for the others.
     const you2 = isYou(last.player);
     const verb = (yours: string, theirs: string) => (you2 ? yours : `${name(view.players[last.player])} ${theirs.toLowerCase()}`);
     if (last.action === 'steal' && last.from !== undefined) {
@@ -128,7 +128,7 @@ export function RubamazzoTable({ view, name, you, viewer: viewerId = you, canPla
           ? 'Mettila sul tuo mazzetto'
           : 'Lascia in tavola';
 
-  // Gli altri sopra, in ordine di turno a partire da chi guarda; chi guarda sotto.
+  // Others on top, in turn order starting from the viewer; the viewer at the bottom.
   const n = view.players.length;
   const others = viewer >= 0 ? Array.from({ length: n - 1 }, (_, k) => (viewer + 1 + k) % n) : view.players.map((_, i) => i);
 
@@ -257,7 +257,7 @@ export function RubamazzoTable({ view, name, you, viewer: viewerId = you, canPla
   );
 }
 
-/** Pila di carte che vola dal mazzetto derubato a quello di chi ha rubato. */
+/** Card pile flying from the robbed pile to the stealer's pile. */
 function StealFlight({ flight, onDone }: { flight: Flight; onDone: () => void }) {
   const ref = useRef<HTMLDivElement>(null);
   useLayoutEffect(() => {

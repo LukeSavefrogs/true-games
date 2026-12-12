@@ -1,9 +1,9 @@
-/* Scartino: carte disegnate in CSS, colori e forme nostri. */
+/* Scartino: cards drawn in CSS, with our own colors and shapes. */
 .sc-area {
-  --sc-0: #7b3fe4; /* viola */
-  --sc-1: #e0428e; /* rosa */
-  --sc-2: #0d9fb5; /* ciano */
-  --sc-3: #ef7a1a; /* arancio */
+  --sc-0: #7b3fe4; /* purple */
+  --sc-1: #e0428e; /* pink */
+  --sc-2: #0d9fb5; /* cyan */
+  --sc-3: #ef7a1a; /* orange */
   --card-w: 66px;
   width: 100%;
 }
@@ -12,7 +12,7 @@
 .sc-area .k2 { --k: var(--sc-2); }
 .sc-area .k3 { --k: var(--sc-3); }
 
-/* Carta */
+/* Card */
 .sc-card {
   position: relative; flex: none; width: var(--card-w); aspect-ratio: 2 / 3; padding: 0;
   border-radius: 11px; color: #fff; font: inherit; overflow: hidden;
@@ -53,7 +53,7 @@
   border-top: 2px solid #fff;
 }
 
-/* Dorso */
+/* Card back */
 .sc-back {
   --k: #2a2154;
   background:
@@ -67,7 +67,7 @@
   font-size: calc(var(--card-w) * 0.34);
 }
 
-/* Giocatori e verso di gioco */
+/* Players and play direction */
 .sc-seats { display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 0.25rem; }
 .sc-seat-wrap { display: inline-flex; align-items: center; gap: 0.25rem; }
 .sc-flow { color: var(--muted); }
@@ -85,7 +85,7 @@
   background: var(--gold); color: #1d1838;
 }
 
-/* Tavolo */
+/* Table */
 .sc-table {
   display: flex; align-items: center; justify-content: center; gap: 1.2rem; padding: 1rem 1.2rem;
   background: var(--bg-2); border-radius: 16px; --card-w: 78px;
@@ -106,7 +106,7 @@
 
 .sc-note { min-height: 1.3em; margin: 0; color: var(--muted); justify-content: center; text-align: center; }
 
-/* Pulsanti Scartino! e Cogli */
+/* Scartino! and Cogli buttons */
 .sc-actions { display: flex; flex-wrap: wrap; gap: 0.5rem; justify-content: center; min-height: 0; }
 .btn.sc-call {
   font-size: 1.35rem; font-weight: 900; padding: 0.8rem 1.6rem; border: none; color: #1d1838;
@@ -117,7 +117,7 @@
   display: inline-flex; align-items: center; gap: 0.4rem; border-color: var(--bad); color: var(--bad); font-weight: 800;
 }
 
-/* Mano a ventaglio, scorrevole */
+/* Fanned, scrollable hand */
 .sc-hand {
   width: 100%; overflow-x: auto; overflow-y: hidden; scrollbar-width: thin;
   -webkit-overflow-scrolling: touch; overscroll-behavior-x: contain;
@@ -139,7 +139,7 @@
 .sc-fan .sc-card.dim { filter: saturate(0.5) brightness(0.8); }
 .sc-fan .sc-card.drawn { outline-color: var(--gold); }
 
-/* Scelta del colore */
+/* Color picker */
 .sc-picker-bg { position: fixed; inset: 0; z-index: 40; display: grid; place-items: center; background: rgb(0 0 0 / 0.45); padding: 1rem; }
 .sc-picker { margin: 0; width: min(92vw, 340px); }
 .sc-picker-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 0.6rem; width: 100%; }
@@ -150,7 +150,7 @@
 }
 .sc-color:active { transform: translateY(2px); box-shadow: none; }
 
-/* Passa il dispositivo */
+/* Pass the device */
 .sc-pass { border: 3px solid var(--seat); max-width: 380px; text-align: center; }
 .sc-pass .btn { display: inline-flex; align-items: center; justify-content: center; gap: 0.4rem; }
 
@@ -168,7 +168,7 @@
   .sc-fan .sc-card { transition: none; }
 }
 
-/* Varianti: accumulo e carta gemella */
+/* Variants: stacking and twin card */
 .sc-rules { margin: 0; font-size: 0.8rem; color: var(--muted); text-align: center; }
 .sc-discard { position: relative; }
 .sc-pending {

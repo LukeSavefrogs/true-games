@@ -8,7 +8,7 @@ import { useState, type ReactNode } from 'react';
 import { TurnBanner } from '../../components/TurnBanner';
 import { CardBack, CardFace, cardName, COLOR_NAMES, ColorShape } from './ScartinoCard';
 
-/** Colore di ogni posto al tavolo (per turno, alone e messaggi). */
+/** Color of each seat at the table (for turn, glow and messages). */
 const SEAT_COLORS = ['var(--x)', 'var(--o)', 'var(--ok)', 'var(--gold)', 'var(--accent-2)', 'var(--accent)'];
 export const seatColor = (i: number) => SEAT_COLORS[i % SEAT_COLORS.length];
 
@@ -18,16 +18,16 @@ const sortKey = (c: ScartinoCard) => (c.color ?? 4) * 100 + (typeof c.face === '
 interface Props {
   view: ScartinoView;
   name: (id: PlayerId) => string;
-  /** Chi guarda può fare mosse (falso per spettatori e CPU). */
+  /** The viewer can make moves (false for spectators and CPU). */
   canAct: boolean;
-  /** Il giocatore "tu", per i messaggi in seconda persona e il banner. */
+  /** The "you" player, for second-person messages and the banner. */
   you?: PlayerId | null;
   onMove: (move: ScartinoMove) => void;
 }
 
-/** Tavolo di Scartino: comune a partite locali e online. */
+/** Scartino table: shared by local and online games. */
 export function ScartinoTable({ view: v, name, canAct, you, onMove }: Props) {
-  // Carta Cambia colore in attesa del colore (giocata normale o gemella).
+  // Cambia colore card waiting for a color (normal or twin play).
   const [picking, setPicking] = useState<{ id: number; twin: boolean } | null>(null);
   const me = v.me;
   const mine = canAct && me >= 0;
@@ -41,14 +41,14 @@ export function ScartinoTable({ view: v, name, canAct, you, onMove }: Props) {
   const verb = (i: number, tu: string, lui: string) => `${who(i)} ${isYou(i) ? tu : lui}`;
 
   function play(card: ScartinoCard) {
-    // Fuori turno (o se non si può scartare normalmente) vale come gemella.
+    // Out of turn (or if it can't be discarded normally) it counts as a twin.
     const twin = !playable.includes(card.id);
     if (twin && !twins.includes(card.id)) return;
     if (card.color === null) setPicking({ id: card.id, twin });
     else onMove({ type: twin ? 'twin' : 'play', card: card.id });
   }
 
-  // Messaggio sull'ultima mossa.
+  // Message about the last move.
   let note: ReactNode = '';
   const l = v.last;
   if (l) {

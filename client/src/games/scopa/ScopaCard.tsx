@@ -7,7 +7,7 @@ export const SUIT_NAME: Record<ScopaSuit, string> = { denari: 'denari', coppe: '
 export const cardName = (c: Card) => `${RANK_NAME[c.rank]} di ${SUIT_NAME[c.suit]}`;
 export const cardKey = (c: Card) => `${c.rank}${c.suit}`;
 
-/** Simboli dei semi, disegnati da zero. */
+/** Suit symbols, drawn from scratch. */
 export function SuitIcon({ suit, size = 16 }: { suit: ScopaSuit; size?: number }) {
   return (
     <svg viewBox="0 0 24 24" width={size} height={size} className={`suit suit-${suit}`} aria-hidden>
@@ -44,7 +44,7 @@ export function SuitIcon({ suit, size = 16 }: { suit: ScopaSuit; size?: number }
   );
 }
 
-/** Posizione dei semi sulla carta (percentuali x, y) per le carte numeriche. */
+/** Position of the suit pips on the card (x, y percentages) for number cards. */
 const PIPS: Record<number, [number, number][]> = {
   2: [[50, 22], [50, 78]],
   3: [[50, 18], [50, 50], [50, 82]],
@@ -57,7 +57,7 @@ const PIPS: Record<number, [number, number][]> = {
 interface Props {
   card: Card;
   selected?: boolean;
-  /** Evidenziata come parte della presa scelta. */
+  /** Highlighted as part of the chosen capture. */
   marked?: boolean;
   dim?: boolean;
   small?: boolean;

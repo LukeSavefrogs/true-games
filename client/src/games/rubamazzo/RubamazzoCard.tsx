@@ -7,7 +7,7 @@ const RANK_LABELS: Record<number, string> = { 8: 'F', 9: 'C', 10: 'R' };
 /** "7 di coppe", "Re di spade"… */
 export const cardName = (c: Card) => `${RANK_NAMES[cardRank(c)] ?? cardRank(c)} di ${cardSuit(c)}`;
 
-/** Simbolo del seme, disegnato in un quadrato da -10 a 10. */
+/** Suit symbol, drawn in a square from -10 to 10. */
 function SuitShape({ suit }: { suit: Suit }) {
   switch (suit) {
     case 'denari':
@@ -86,7 +86,7 @@ function Face({ card }: { card: Card }) {
 }
 
 interface Props {
-  /** null = carta coperta. */
+  /** null = face-down card. */
   card: Card | null;
   className?: string;
   style?: CSSProperties;
@@ -95,7 +95,7 @@ interface Props {
   title?: string;
 }
 
-/** Carta da gioco: un bottone se cliccabile, altrimenti un semplice riquadro. */
+/** Playing card: a button if clickable, otherwise a plain box. */
 export function PlayingCard({ card, className = '', style, onClick, disabled, title }: Props) {
   const cls = `rm-card ${card === null ? 'back' : ''} ${className}`;
   const inner = card === null ? <span className="rm-back" /> : <Face card={card} />;

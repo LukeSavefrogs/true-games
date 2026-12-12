@@ -19,10 +19,10 @@ export interface RoomView {
   players: PlayerInfo[];
   minPlayers: number;
   maxPlayers: number;
-  /** Schermi collegati in modalità spettatore. */
+  /** Screens connected in spectator mode. */
   spectators: number;
   status: RoomStatus;
-  /** Varianti di regola scelte dall'host. */
+  /** Rule variants chosen by the host. */
   options: GameOptions;
   state: unknown;
   result: GameResult | null;
@@ -50,11 +50,11 @@ export interface PlayerStats {
 export interface ClientToServer {
   'room:create': (p: { gameId: string; name: string }, ack: (r: Ack<{ code: string }>) => void) => void;
   'room:join': (p: { code: string; name: string }, ack: (r: Ack<{ code: string; you: PlayerId }>) => void) => void;
-  /** Guarda una stanza senza occupare un posto (schermo spettatore). */
+  /** Watches a room without taking a seat (spectator screen). */
   'room:watch': (p: { code: string }, ack: (r: Ack<{ code: string }>) => void) => void;
-  /** Esce dalla stanza, sia come giocatore che come spettatore. */
+  /** Leaves the room, either as a player or as a spectator. */
   'room:leave': () => void;
-  /** L'host cambia le varianti di regola (non durante la partita). */
+  /** The host changes the rule variants (not during the game). */
   'room:options': (p: { options: unknown }, ack: (r: Ack) => void) => void;
   'game:start': (ack: (r: Ack) => void) => void;
   'game:move': (move: unknown, ack: (r: Ack) => void) => void;
@@ -64,6 +64,6 @@ export interface ClientToServer {
 
 export interface ServerToClient {
   'room:update': (room: RoomView) => void;
-  /** La stanza non esiste più (tutti i giocatori sono usciti). */
+  /** The room no longer exists (all players have left). */
   'room:closed': (code: string) => void;
 }

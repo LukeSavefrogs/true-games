@@ -1,4 +1,4 @@
-# Produzione: un solo container che serve la PWA e il server di gioco
+# Production: a single container serving the PWA and the game server
 FROM node:24-alpine AS build
 WORKDIR /app
 COPY package.json package-lock.json ./

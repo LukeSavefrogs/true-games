@@ -7,14 +7,14 @@ import { LudoBoard, LudoDice, useRolling } from './LudoBoard';
 interface Props {
   state: LudoState;
   name: (id: PlayerId) => string;
-  /** Giocatori che si comandano da questo dispositivo. */
+  /** Players controlled from this device. */
   controls: (id: PlayerId) => boolean;
-  /** Il giocatore "tu", per i messaggi in seconda persona. */
+  /** The "you" player, for second-person messages. */
   you?: PlayerId;
   onMove: (move: LudoMove) => void;
 }
 
-/** Tabellone, dado e messaggi: comune a partite locali e online. */
+/** Board, die and messages: shared by local and online games. */
 export function LudoTable({ state, name, controls, you, onMove }: Props) {
   const rolling = useRolling(state.rolls);
   const current = state.winner === null ? state.players[state.turn] : null;
@@ -67,7 +67,7 @@ export function LudoTable({ state, name, controls, you, onMove }: Props) {
         : `Tocca a ${name(state.players[t])}…`;
   }
 
-  // Finché nessuno ritira, il dado mostra l'ultimo valore (col colore di chi l'ha tirato).
+  // Until someone rolls again, the die shows the last value (in the color of who rolled it).
   const fromLast = state.dice === null && !rolling && last !== null;
   const diceValue = fromLast ? last.value : state.dice;
   const diceColor = state.colors[fromLast ? last.player : state.turn];

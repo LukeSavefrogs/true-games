@@ -49,7 +49,7 @@ function Room({ code, name }: { code: string; name: string }) {
   const game = findGame(room.gameId);
   const isHost = room.hostId === me;
   const enough = room.players.length >= room.minPlayers;
-  // Numero di giocatori che il gioco non accetta (es. Scopa in 3).
+  // Player count the game doesn't allow (e.g. Scopa with 3).
   const invalidPlayers = enough ? (getGame(room.gameId).checkPlayers?.(room.players.length) ?? null) : null;
   const optionsForm = (
     <GameOptionsForm

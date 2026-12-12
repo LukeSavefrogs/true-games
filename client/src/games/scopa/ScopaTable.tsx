@@ -21,16 +21,16 @@ export const sideColor = (side: number) => (side === 0 ? 'var(--x)' : 'var(--o)'
 
 interface Props {
   view: ScopaView;
-  /** Nome del giocatore seduto al posto `seat`. */
+  /** Name of the player sitting in seat `seat`. */
   name: (seat: number) => string;
-  /** Chi guarda può giocare adesso. */
+  /** The viewer can play now. */
   canPlay: boolean;
   onMove: (move: ScopaMove) => void;
-  /** Contenuto al posto della mano (es. copertura "passa il dispositivo"). */
+  /** Content shown instead of the hand (e.g. the "passa il dispositivo" cover). */
   handCover?: ReactNode;
 }
 
-/** Nome di una squadra: il giocatore, o i due compagni. */
+/** Name of a team: the player, or the two teammates. */
 export function sideName(view: ScopaView, name: (seat: number) => string, side: number) {
   return view.players
     .map((_, i) => i)
@@ -44,20 +44,20 @@ export function ScopaTable({ view, name, canPlay, onMove, handCover }: Props) {
   const current = scopaCurrent(view);
   const turnSeat = current ? view.turn : null;
 
-  // Una nuova situazione azzera la scelta.
+  // A new situation resets the choice.
   const situation = `${view.round}|${view.turn}|${view.table.map(cardKey).join()}|${view.hand?.map(cardKey).join()}`;
   useEffect(() => {
     setPicked(null);
   }, [situation]);
 
-  // Il pannello di conferma compare sotto la mano: lo porta in vista.
+  // The confirm panel appears below the hand: scroll it into view.
   const actions = useRef<HTMLDivElement>(null);
   useEffect(() => {
     actions.current?.scrollIntoView({ block: 'nearest', behavior: 'smooth' });
   }, [picked?.card]);
 
   const captures = picked ? scopaCaptureOptions(view.table, picked.card, view.options) : [];
-  // Con la presa facoltativa si può anche calare (scelta vuota).
+  // With optional capture you can also just lay a card (empty choice).
   const options = view.options.presaFacoltativa && captures.length ? [...captures, []] : captures;
   const take = options[picked?.option ?? 0] ?? [];
   const inTake = (c: ScopaCard) => take.some((t) => sameCard(t, c));
@@ -71,7 +71,7 @@ export function ScopaTable({ view, name, canPlay, onMove, handCover }: Props) {
 
   function pickTable(card: ScopaCard) {
     if (!picked || options.length < 2) return;
-    // Passa alla prossima combinazione che contiene la carta toccata.
+    // Move to the next combination containing the tapped card.
     for (let k = 1; k <= options.length; k++) {
       const i = (picked.option + k) % options.length;
       if (options[i].some((c) => sameCard(c, card))) return setPicked({ ...picked, option: i });
@@ -85,7 +85,7 @@ export function ScopaTable({ view, name, canPlay, onMove, handCover }: Props) {
   }
 
   const me = view.seat;
-  // Gli altri giocatori, a partire da chi gioca dopo di me.
+  // The other players, starting from the one who plays after me.
   const start = me ?? 0;
   const others = view.players.map((_, k) => (start + k) % view.players.length).filter((i) => i !== me);
   const teams = view.players.length === 4;
@@ -253,7 +253,7 @@ function LastMove({ view, name }: { view: ScopaView; name: (seat: number) => str
   );
 }
 
-/** Mostra il riepilogo quando si chiude una smazzata; si nasconde toccando. */
+/** Shows the summary when a deal ends; tap to hide it. */
 export function useSummary(summary: ScopaSummary | null, showCurrent: boolean) {
   const key = summary ? JSON.stringify(summary) : null;
   const [seen, setSeen] = useState<string | null>(showCurrent ? null : key);
