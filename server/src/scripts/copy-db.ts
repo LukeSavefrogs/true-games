@@ -7,7 +7,8 @@
  * Gli indirizzi sono come DATABASE_URL (file:…, libsql://…, postgres://…).
  * I token di Turso si passano con FROM_AUTH_TOKEN e TO_AUTH_TOKEN.
  */
-import { connect, createTables } from '../db';
+import { connect } from '../db';
+import { migrateToLatest } from '../migrate';
 
 const [fromUrl, toUrl] = process.argv.slice(2);
 if (!fromUrl || !toUrl) {
@@ -17,7 +18,7 @@ if (!fromUrl || !toUrl) {
 
 const from = connect(fromUrl, process.env.FROM_AUTH_TOKEN);
 const to = connect(toUrl, process.env.TO_AUTH_TOKEN);
-await createTables(to.db, to.postgres);
+await migrateToLatest(to.db);
 
 const already = await to.db.selectFrom('results').select((eb) => eb.fn.countAll<string | number>().as('n')).executeTakeFirst();
 if (Number(already?.n ?? 0) > 0) {

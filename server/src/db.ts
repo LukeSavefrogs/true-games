@@ -4,6 +4,7 @@ import { createClient } from '@libsql/client';
 import { Kysely, PostgresDialect, sql, type Generated } from 'kysely';
 import pg from 'pg';
 import { LibsqlDialect } from './libsql-dialect';
+import { migrateToLatest } from './migrate';
 import { POINTS, type LeaderboardRow, type Outcome, type PlayerId, type PlayerStats, type StatLine } from '@veroplay/shared';
 
 export interface Database {
@@ -55,32 +56,10 @@ const { db, postgres } = connect();
 /** Data e ora UTC nel formato di SQLite (`YYYY-MM-DD HH:MM:SS`), uguale per tutti i database. */
 const now = () => new Date().toISOString().replace('T', ' ').slice(0, 19);
 
-/** Crea le tabelle se mancano. Va chiamata prima di usare il database. */
+/** Aggiorna il database con le migrazioni mancanti. Va chiamata prima di usarlo. */
 export async function initDb() {
   if (isPreview) console.log('Anteprima: database temporaneo', PREVIEW_DB);
-  await createTables(db, postgres);
-}
-
-export async function createTables(db: Kysely<Database>, postgres: boolean) {
-  await db.schema
-    .createTable('players')
-    .ifNotExists()
-    .addColumn('id', 'text', (c) => c.primaryKey())
-    .addColumn('name', 'text', (c) => c.notNull())
-    .addColumn('created_at', 'text', (c) => c.notNull())
-    .execute();
-  await db.schema
-    .createTable('results')
-    .ifNotExists()
-    .addColumn('id', postgres ? 'serial' : 'integer', (c) => (postgres ? c.primaryKey() : c.primaryKey().autoIncrement()))
-    .addColumn('game_id', 'text', (c) => c.notNull())
-    .addColumn('player_id', 'text', (c) => c.notNull().references('players.id'))
-    .addColumn('outcome', 'text', (c) => c.notNull().check(sql`outcome IN ('win', 'draw', 'loss')`))
-    .addColumn('points', 'integer', (c) => c.notNull())
-    .addColumn('played_at', 'text', (c) => c.notNull())
-    .execute();
-  await db.schema.createIndex('results_player').ifNotExists().on('results').column('player_id').execute();
-  await db.schema.createIndex('results_game').ifNotExists().on('results').column('game_id').execute();
+  await migrateToLatest(db);
 }
 
 // Somme portabili (in PostgreSQL SUM restituisce bigint, che arriva come stringa).
