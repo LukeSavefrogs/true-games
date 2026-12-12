@@ -1,8 +1,8 @@
 # yaml-language-server: $schema=https://render.com/schema/render.yaml.json
 
-# Render Blueprint: un solo servizio web gratuito (PWA + server di gioco).
-# Il piano free non ha disco: il database va su un servizio esterno,
-# indicato in DATABASE_URL (Turso o PostgreSQL), da impostare nella dashboard.
+# Render Blueprint: a single free web service (PWA + game server).
+# The free plan has no disk: the database goes on an external service,
+# given in DATABASE_URL (Turso or PostgreSQL), to be set in the dashboard.
 services:
   - type: web
     name: veroplay
@@ -11,13 +11,13 @@ services:
     region: frankfurt
     healthCheckPath: /health
     autoDeploy: true
-    # Un'anteprima per ogni pull request, con un database SQLite usa e getta
-    # (vive quanto l'istanza): non tocca mai il database di produzione.
+    # A preview for every pull request, with a throwaway SQLite database
+    # (lives as long as the instance): never touches the production database.
     previews:
       generation: automatic
     envVars:
-      # production qui, preview nelle anteprime (il server lo deduce comunque
-      # da IS_PULL_REQUEST, che Render imposta sulle anteprime delle PR).
+      # production here, preview in previews (the server infers it anyway
+      # from IS_PULL_REQUEST, which Render sets on PR previews).
       - key: ENVIRONMENT
         value: production
         previewValue: preview

@@ -1,5 +1,5 @@
-# Sviluppo: `docker compose up` e apri http://localhost:5173
-# I database stanno in ./data (dev.db per lo sviluppo, veroplay.db per la condivisione).
+# Development: `docker compose up` and open http://localhost:5173
+# The databases live in ./data (dev.db for development, veroplay.db for sharing).
 x-node: &node
   image: node:24-alpine
   working_dir: /app
@@ -42,8 +42,8 @@ services:
       deps: { condition: service_completed_successfully }
       server: { condition: service_started }
 
-  # Condivisione pubblica: `docker compose up --build tunnel`
-  # L'indirizzo https://….trycloudflare.com compare nei log del tunnel.
+  # Public sharing: `docker compose up --build tunnel`
+  # The https://….trycloudflare.com address shows up in the tunnel logs.
   app:
     profiles: [share]
     build: .
