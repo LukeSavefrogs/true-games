@@ -25,9 +25,21 @@ export interface Database {
  * - `file:…`       → file SQLite locale
  * Senza DATABASE_URL si usa il file DB_FILE (default data/veroplay.db).
  */
+/**
+ * Le anteprime delle pull request (Render imposta IS_PULL_REQUEST=true) usano
+ * sempre un file SQLite temporaneo, anche se DATABASE_URL punta alla produzione.
+ */
+const PREVIEW_DB = 'file:/tmp/veroplay-preview.db';
+const isPreview = process.env.IS_PULL_REQUEST === 'true';
+
+function defaultUrl() {
+  if (isPreview) return PREVIEW_DB;
+  return process.env.DATABASE_URL || `file:${process.env.DB_FILE ?? 'data/veroplay.db'}`;
+}
+
 export function connect(
-  url = process.env.DATABASE_URL || `file:${process.env.DB_FILE ?? 'data/veroplay.db'}`,
-  authToken = process.env.DATABASE_AUTH_TOKEN,
+  url = defaultUrl(),
+  authToken = isPreview ? undefined : process.env.DATABASE_AUTH_TOKEN,
 ): { db: Kysely<Database>; postgres: boolean } {
   if (/^postgres(ql)?:\/\//.test(url)) {
     const pool = new pg.Pool({ connectionString: url, max: 5 });
@@ -45,6 +57,7 @@ const now = () => new Date().toISOString().replace('T', ' ').slice(0, 19);
 
 /** Crea le tabelle se mancano. Va chiamata prima di usare il database. */
 export async function initDb() {
+  if (isPreview) console.log('Anteprima: database temporaneo', PREVIEW_DB);
   await createTables(db, postgres);
 }
 
