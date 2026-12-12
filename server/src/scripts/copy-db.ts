@@ -7,8 +7,8 @@
  * Gli indirizzi sono come DATABASE_URL (file:…, libsql://…, postgres://…).
  * I token di Turso si passano con FROM_AUTH_TOKEN e TO_AUTH_TOKEN.
  */
+import { count } from 'drizzle-orm';
 import { connect } from '../db';
-import { migrateToLatest } from '../migrate';
 
 const [fromUrl, toUrl] = process.argv.slice(2);
 if (!fromUrl || !toUrl) {
@@ -18,28 +18,34 @@ if (!fromUrl || !toUrl) {
 
 const from = connect(fromUrl, process.env.FROM_AUTH_TOKEN);
 const to = connect(toUrl, process.env.TO_AUTH_TOKEN);
-await migrateToLatest(to.db);
+try {
+  await to.migrate();
+  const [already] = await to.db.select({ n: count() }).from(to.tables.results);
+  if ((already?.n ?? 0) > 0) throw new Error('Il database di destinazione contiene già dei risultati: copia annullata.');
 
-const already = await to.db.selectFrom('results').select((eb) => eb.fn.countAll<string | number>().as('n')).executeTakeFirst();
-if (Number(already?.n ?? 0) > 0) {
-  console.error('Il database di destinazione contiene già dei risultati: copia annullata.');
-  process.exit(1);
+  const players = await from.db.select().from(from.tables.players);
+  const results = await from.db
+    .select({
+      gameId: from.tables.results.gameId,
+      playerId: from.tables.results.playerId,
+      outcome: from.tables.results.outcome,
+      points: from.tables.results.points,
+      playedAt: from.tables.results.playedAt,
+    })
+    .from(from.tables.results)
+    .orderBy(from.tables.results.id);
+
+  for (let i = 0; i < players.length; i += 100) {
+    await to.db.insert(to.tables.players).values(players.slice(i, i + 100)).onConflictDoNothing();
+  }
+  for (let i = 0; i < results.length; i += 100) {
+    await to.db.insert(to.tables.results).values(results.slice(i, i + 100));
+  }
+  console.log(`Copiati ${players.length} giocatori e ${results.length} risultati.`);
+} catch (e) {
+  console.error(e instanceof Error ? e.message : e);
+  process.exitCode = 1;
+} finally {
+  await from.close();
+  await to.close();
 }
-
-const players = await from.db.selectFrom('players').selectAll().execute();
-const results = await from.db.selectFrom('results').select(['game_id', 'player_id', 'outcome', 'points', 'played_at']).orderBy('id').execute();
-
-for (let i = 0; i < players.length; i += 100) {
-  await to.db
-    .insertInto('players')
-    .values(players.slice(i, i + 100))
-    .onConflict((oc) => oc.column('id').doUpdateSet((eb) => ({ name: eb.ref('excluded.name') })))
-    .execute();
-}
-for (let i = 0; i < results.length; i += 100) {
-  await to.db.insertInto('results').values(results.slice(i, i + 100)).execute();
-}
-
-console.log(`Copiati ${players.length} giocatori e ${results.length} risultati.`);
-await from.db.destroy();
-await to.db.destroy();
