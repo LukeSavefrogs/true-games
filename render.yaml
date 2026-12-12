@@ -16,6 +16,11 @@ services:
     previews:
       generation: automatic
     envVars:
+      # production qui, preview nelle anteprime (il server lo deduce comunque
+      # da IS_PULL_REQUEST, che Render imposta sulle anteprime delle PR).
+      - key: ENVIRONMENT
+        value: production
+        previewValue: preview
       - key: DATABASE_URL
         sync: false
         previewValue: file:/tmp/veroplay-preview.db
