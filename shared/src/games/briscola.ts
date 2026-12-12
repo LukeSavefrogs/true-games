@@ -1,4 +1,4 @@
-import type { GameResult, MoveCheck, PlayerId, TurnBasedGame } from '../game';
+import type { GameOption, GameResult, MoveCheck, PlayerId, TurnBasedGame } from '../game';
 
 export const SUITS = ['coppe', 'denari', 'spade', 'bastoni'] as const;
 export type Suit = (typeof SUITS)[number];
@@ -27,6 +27,8 @@ export interface BriscolaState {
   taken: Card[][];
   lastTrick: { plays: Play[]; winner: number } | null;
   tricks: number;
+  /** Variante: punti delle prese visibili durante la partita. */
+  showPoints: boolean;
 }
 
 export interface BriscolaMove {
@@ -36,7 +38,7 @@ export interface BriscolaMove {
 /**
  * Quello che vede un giocatore (o lo spettatore, `me === -1`): la propria
  * mano, il numero di carte degli altri e del mazzo, la briscola. I punti
- * delle prese si scoprono solo a fine partita.
+ * delle prese si scoprono a fine partita, o sempre con la variante `showPoints`.
  */
 export interface BriscolaView {
   players: PlayerId[];
@@ -51,7 +53,7 @@ export interface BriscolaView {
   lastTrick: { plays: Play[]; winner: number } | null;
   tricks: number;
   over: boolean;
-  /** Punti per squadra (indice = squadra), solo a partita finita. */
+  /** Punti per squadra (indice = squadra): a fine partita o con `showPoints`. */
   points: number[] | null;
 }
 
@@ -99,6 +101,15 @@ const isOver = (s: BriscolaState) => s.table.length === 0 && s.hands.every((h) =
 
 export const BRISCOLA_PLAYERS_ERROR = 'La Briscola si gioca in 2 oppure in 4 (a coppie)';
 
+export const BRISCOLA_OPTIONS: readonly GameOption[] = [
+  {
+    id: 'showPoints',
+    label: 'Punti visibili',
+    description: 'Mostra i punti presi durante la partita.',
+    default: false,
+  },
+];
+
 const fail = (error: string): MoveCheck<BriscolaMove> => ({ ok: false, error });
 
 export const briscola: TurnBasedGame<BriscolaState, BriscolaMove> = {
@@ -106,7 +117,9 @@ export const briscola: TurnBasedGame<BriscolaState, BriscolaMove> = {
   minPlayers: 2,
   maxPlayers: 4,
 
-  setup(players) {
+  options: BRISCOLA_OPTIONS,
+
+  setup(players, options) {
     if (players.length !== 2 && players.length !== 4) throw new Error(BRISCOLA_PLAYERS_ERROR);
     const deck = shuffle(newDeck());
     const hands = players.map(() => deck.splice(deck.length - 3, 3));
@@ -120,6 +133,7 @@ export const briscola: TurnBasedGame<BriscolaState, BriscolaMove> = {
       taken: players.map(() => []),
       lastTrick: null,
       tricks: 0,
+      showPoints: options?.showPoints === true,
     };
   },
 
@@ -185,7 +199,7 @@ export function briscolaView(s: BriscolaState, viewer: PlayerId | null): Briscol
     lastTrick: s.lastTrick,
     tricks: s.tricks,
     over,
-    points: over ? teamPoints(s.taken) : null,
+    points: over || s.showPoints ? teamPoints(s.taken) : null,
   };
 }
 
