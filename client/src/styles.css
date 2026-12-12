@@ -50,6 +50,10 @@ input:focus { outline: 2px solid var(--accent); border-color: transparent; }
 .topbar nav { display: flex; align-items: center; gap: 0.5rem; }
 .topbar nav a { padding: 0.4rem 0.8rem; border-radius: 999px; background: var(--card); }
 .topbar nav a.active { background: var(--accent); color: var(--on-accent); }
+/* Narrow phones: icons only in the top bar. */
+@media (max-width: 480px) {
+  .topbar nav .nav-label { display: none; }
+}
 
 .muted { color: var(--muted); }
 .hint { color: var(--muted); font-size: 0.85rem; margin: 0; }

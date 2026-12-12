@@ -1,6 +1,8 @@
 import { Link, Navigate, NavLink, Route, Routes, useParams } from 'react-router';
-import { Trophy } from 'lucide-react';
+import { Trophy, UserRound } from 'lucide-react';
 import { ThemeToggle } from './components/ThemeToggle';
+import { useAccount } from './net/account';
+import { AccountPage } from './pages/AccountPage';
 import { GamePage } from './pages/GamePage';
 import { Home } from './pages/Home';
 import { LeaderboardPage } from './pages/LeaderboardPage';
@@ -9,6 +11,7 @@ import { RoomPage } from './pages/RoomPage';
 import { WatchPage } from './pages/WatchPage';
 
 export function App() {
+  const account = useAccount();
   return (
     <div className="app">
       <header className="topbar">
@@ -16,8 +19,11 @@ export function App() {
           <img src="/logo.svg" alt="" /> veroPlay
         </Link>
         <nav>
-          <NavLink to="/leaderboard" className="with-icon">
-            <Trophy size={18} /> Classifica
+          <NavLink to="/leaderboard" className="with-icon" aria-label="Classifica">
+            <Trophy size={18} /> <span className="nav-label">Classifica</span>
+          </NavLink>
+          <NavLink to="/account" className="with-icon" aria-label={account ? `Account di ${account.username}` : 'Accedi'}>
+            <UserRound size={18} /> <span className="nav-label">{account ? account.username : 'Accedi'}</span>
           </NavLink>
           <ThemeToggle />
         </nav>
@@ -26,6 +32,7 @@ export function App() {
         <Routes>
           <Route path="/" element={<Home />} />
           <Route path="/leaderboard" element={<LeaderboardPage />} />
+          <Route path="/account" element={<AccountPage />} />
           <Route path="/game/:gameId" element={<GamePage />} />
           <Route path="/game/:gameId/:mode" element={<LocalPage />} />
           <Route path="/room/:code" element={<RoomPage />} />
