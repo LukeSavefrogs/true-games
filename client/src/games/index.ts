@@ -9,8 +9,6 @@ import { RubamazzoLocal } from './rubamazzo/RubamazzoLocal';
 import { RubamazzoOnline } from './rubamazzo/RubamazzoOnline';
 import { ScopaLocal } from './scopa/ScopaLocal';
 import { ScopaOnline } from './scopa/ScopaOnline';
-  },
-  {
 import { ScartinoLocal } from './scartino/ScartinoLocal';
 import { ScartinoOnline } from './scartino/ScartinoOnline';
 import { TrisLocal } from './tris/TrisLocal';
