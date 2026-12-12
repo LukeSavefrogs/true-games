@@ -1,0 +1,47 @@
+# Changelog
+
+All notable changes to this project will be documented in this file.
+
+The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
+and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
+
+## [Unreleased]
+
+### Added
+
+- Installable PWA with a game catalogue, playable offline against the CPU or
+  on the same device.
+- Online rooms with a 4-letter code, shareable link and rematches; the server
+  is authoritative and each player receives only their own view of the game.
+- Points for online games (3 for a win, 1 for a draw) with a global
+  leaderboard, per-game leaderboards and personal stats.
+- Spectator screen at `/watch/:code` with a join QR code, fullscreen and
+  wake lock, to show a game on a TV.
+- Turn banner ("Tocca a te") with a coloured halo around the board.
+- Rule variants that the host can choose in the room and players can choose
+  before a local game.
+- Light and dark theme, following the system by default.
+- Tris (tic-tac-toe) with a CPU opponent.
+- Ludo for 2–4 players with a CPU opponent.
+- Rubamazzo for 2–4 players, with the variants "Furto obbligatorio",
+  "Presa obbligatoria", "Gioca sul tuo mazzetto" and "Tavolo ridistribuito".
+- Scopa for 2 or 4 players in teams, played to 11, with the variants
+  "Asso piglia tutto", "Scopa d'assi", "Napola" and "Presa facoltativa".
+- Briscola for 2 or 4 players in teams, with the "Punti visibili" variant.
+- Scartino, an original colour-matching card game for 2–6 players, with the
+  variants "Pesca libera", "Accumulo" and "Carta gemella".
+- Docker setup for development and a `share` profile that publishes the app
+  through a Cloudflare tunnel.
+
+### Changed
+
+- Routes are in English (`/game`, `/room`, `/leaderboard`); the old Italian
+  paths redirect to the new ones.
+- Icons replace emoji throughout the interface.
+
+### Fixed
+
+- Tapping the turn banner closes it instead of making a move on the board
+  underneath.
+
+[unreleased]: https://github.com/LukeSavefrogs/true-games/commits/main
