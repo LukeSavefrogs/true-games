@@ -1,5 +1,5 @@
 import type { GameId, PlayerId, RoomView } from '@veroplay/shared';
-import { Dices, Grid3x3, HandGrab, Layers, Spade, type LucideIcon } from 'lucide-react';
+import { Dices, GalleryHorizontalEnd, Grid3x3, HandGrab, Layers, Spade, type LucideIcon } from 'lucide-react';
 import type { ComponentType } from 'react';
 import { BriscolaLocal } from './briscola/BriscolaLocal';
 import { BriscolaOnline } from './briscola/BriscolaOnline';
@@ -9,6 +9,8 @@ import { RubamazzoLocal } from './rubamazzo/RubamazzoLocal';
 import { RubamazzoOnline } from './rubamazzo/RubamazzoOnline';
 import { ScopaLocal } from './scopa/ScopaLocal';
 import { ScopaOnline } from './scopa/ScopaOnline';
+import { ScartinoLocal } from './scartino/ScartinoLocal';
+import { ScartinoOnline } from './scartino/ScartinoOnline';
 import { TrisLocal } from './tris/TrisLocal';
 import { TrisOnline } from './tris/TrisOnline';
 
@@ -83,6 +85,16 @@ export const gameList: GameUi[] = [
     localModes: ['local', 'cpu'],
     Local: BriscolaLocal,
     Online: BriscolaOnline,
+  },
+  {
+    id: 'scartino',
+    name: 'Scartino',
+    icon: GalleryHorizontalEnd,
+    tagline: 'Scarta per colore o numero e grida «Scartino!».',
+    players: '2–6 giocatori',
+    localModes: ['local', 'cpu'],
+    Local: ScartinoLocal,
+    Online: ScartinoOnline,
   },
 ];
 
