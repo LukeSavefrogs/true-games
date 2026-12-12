@@ -6,6 +6,13 @@
     <meta name="theme-color" content="#14122b" />
     <meta name="description" content="Giochi da fare insieme, online o sullo stesso dispositivo." />
     <title>veroPlay</title>
+    <script>
+      // Applica il tema scelto prima del primo render, per evitare lampi.
+      try {
+        var t = localStorage.getItem('veroplay:theme');
+        if (t === 'light' || t === 'dark') document.documentElement.dataset.theme = t;
+      } catch (e) {}
+    </script>
   </head>
   <body>
     <div id="root"></div>

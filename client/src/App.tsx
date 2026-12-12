@@ -1,4 +1,5 @@
 import { Link, NavLink, Route, Routes } from 'react-router';
+import { ThemeToggle } from './components/ThemeToggle';
 import { GamePage } from './pages/GamePage';
 import { Home } from './pages/Home';
 import { LeaderboardPage } from './pages/LeaderboardPage';
@@ -14,6 +15,7 @@ export function App() {
         </Link>
         <nav>
           <NavLink to="/classifica">🏆 Classifica</NavLink>
+          <ThemeToggle />
         </nav>
       </header>
       <main>

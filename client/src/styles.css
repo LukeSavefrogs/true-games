@@ -1,26 +1,31 @@
 :root {
-  --bg: #14122b;
-  --bg-2: #1e1b3d;
-  --card: #25214a;
-  --line: #3a3470;
-  --text: #f3f1ff;
-  --muted: #a8a3cf;
-  --accent: #7c5cff;
-  --accent-2: #ff5c9d;
-  --gold: #ffd84d;
-  --x: #5ce1ff;
-  --o: #ff8a5c;
-  --ok: #4ade80;
-  --bad: #ff6b6b;
+  /* light-dark(chiaro, scuro): segue color-scheme, impostato dal tema */
+  color-scheme: light dark;
+  --bg: light-dark(#f6f4ff, #14122b);
+  --bg-2: light-dark(#ece8ff, #1e1b3d);
+  --card: light-dark(#ffffff, #25214a);
+  --line: light-dark(#d9d3f5, #3a3470);
+  --text: light-dark(#1d1838, #f3f1ff);
+  --muted: light-dark(#6b6591, #a8a3cf);
+  --accent: light-dark(#6a4cf0, #7c5cff);
+  --accent-2: light-dark(#e8437f, #ff5c9d);
+  --gold: light-dark(#b7791f, #ffd84d);
+  --x: light-dark(#0e8fb8, #5ce1ff);
+  --o: light-dark(#e0602e, #ff8a5c);
+  --ok: light-dark(#16a34a, #4ade80);
+  --bad: light-dark(#dc2626, #ff6b6b);
+  --glow: light-dark(#e2d9ff, #2a2160);
+  --on-accent: #fff;
   --radius: 16px;
-  color-scheme: dark;
   font-family: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
   color: var(--text);
   background: var(--bg);
 }
+:root[data-theme='light'] { color-scheme: light; }
+:root[data-theme='dark'] { color-scheme: dark; }
 
 * { box-sizing: border-box; }
-body { margin: 0; min-height: 100dvh; background: radial-gradient(circle at 20% 0%, #2a2160 0, var(--bg) 55%) fixed; }
+body { margin: 0; min-height: 100dvh; background: radial-gradient(circle at 20% 0%, var(--glow) 0, var(--bg) 55%) fixed; }
 h1 { font-size: 1.8rem; margin: 0.5rem 0 1rem; }
 h2 { font-size: 1.15rem; margin: 1.2rem 0 0.6rem; }
 a { color: inherit; text-decoration: none; }
@@ -39,8 +44,9 @@ input:focus { outline: 2px solid var(--accent); border-color: transparent; }
 }
 .brand { display: flex; align-items: center; gap: 0.5rem; font-weight: 800; font-size: 1.25rem; }
 .brand img { width: 32px; height: 32px; }
+.topbar nav { display: flex; align-items: center; gap: 0.5rem; }
 .topbar nav a { padding: 0.4rem 0.8rem; border-radius: 999px; background: var(--card); }
-.topbar nav a.active { background: var(--accent); }
+.topbar nav a.active { background: var(--accent); color: var(--on-accent); }
 
 .muted { color: var(--muted); }
 .hint { color: var(--muted); font-size: 0.85rem; margin: 0; }
@@ -59,7 +65,7 @@ input:focus { outline: 2px solid var(--accent); border-color: transparent; }
   transition: transform 0.1s, filter 0.15s;
 }
 .btn:active:not(:disabled) { transform: scale(0.97); }
-.btn.primary { background: linear-gradient(135deg, var(--accent), var(--accent-2)); border: none; }
+.btn.primary { background: linear-gradient(135deg, var(--accent), var(--accent-2)); border: none; color: var(--on-accent); }
 .btn:disabled { opacity: 0.45; }
 
 .code-input { text-transform: uppercase; letter-spacing: 0.3em; text-align: center; font-weight: 700; }
@@ -80,7 +86,7 @@ input:focus { outline: 2px solid var(--accent); border-color: transparent; }
   text-transform: capitalize; color: var(--muted);
 }
 .chips button { flex: 0 0 auto; background: var(--card); border-radius: 999px; }
-.segmented button.active, .chips button.active { background: var(--accent); color: var(--text); }
+.segmented button.active, .chips button.active { background: var(--accent); color: var(--on-accent); }
 
 .game-area { display: flex; flex-direction: column; align-items: center; gap: 0.8rem; }
 .scoreline { display: flex; gap: 1rem; flex-wrap: wrap; justify-content: center; color: var(--muted); }
@@ -129,3 +135,8 @@ input:focus { outline: 2px solid var(--accent); border-color: transparent; }
 .recent li { display: flex; justify-content: space-between; background: var(--card); padding: 0.6rem 0.8rem; border-radius: 10px; border-left: 4px solid var(--muted); }
 .recent li.win { border-left-color: var(--ok); }
 .recent li.loss { border-left-color: var(--bad); }
+
+.theme-toggle {
+  width: 36px; height: 36px; border-radius: 999px; border: none;
+  background: var(--card); font-size: 1.05rem; display: grid; place-items: center;
+}
