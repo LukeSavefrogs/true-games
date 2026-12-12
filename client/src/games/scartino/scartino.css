@@ -167,3 +167,18 @@
   .sc-landed, .sc-deck .sc-card, .btn.sc-call, .sc-direction svg { animation: none !important; }
   .sc-fan .sc-card { transition: none; }
 }
+
+/* Varianti: accumulo e carta gemella */
+.sc-rules { margin: 0; font-size: 0.8rem; color: var(--muted); text-align: center; }
+.sc-discard { position: relative; }
+.sc-pending {
+  position: absolute; top: -10px; right: -14px; z-index: 1; min-width: 2.2rem; padding: 0.2rem 0.45rem;
+  border-radius: 999px; background: var(--bad); color: #fff; font-weight: 900; font-size: 1rem; text-align: center;
+  box-shadow: 0 2px 4px rgb(0 0 0 / 0.3); animation: sc-pulse 0.9s ease-in-out infinite;
+}
+.btn.sc-twin {
+  display: inline-flex; align-items: center; gap: 0.4rem; font-weight: 800;
+  border-color: var(--accent); color: var(--accent);
+}
+.sc-fan .sc-card.twin { outline-color: var(--gold); }
+@media (prefers-reduced-motion: reduce) { .sc-pending { animation: none; } }
