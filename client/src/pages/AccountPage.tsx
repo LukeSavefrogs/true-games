@@ -1,6 +1,7 @@
 import { LogOut, Pencil, UserRound } from 'lucide-react';
 import { useState, type FormEvent } from 'react';
 import { useNavigate } from 'react-router';
+import { PasswordInput } from '../components/PasswordInput';
 import { changeUsername, login, logout, register, useAccount } from '../net/account';
 
 type Tab = 'login' | 'register';
@@ -126,7 +127,7 @@ function LoginForm() {
       <label htmlFor="login">Nome utente o email</label>
       <input id="login" autoComplete="username" autoCapitalize="none" value={name} onChange={(e) => setName(e.target.value)} />
       <label htmlFor="password">Password</label>
-      <input id="password" type="password" autoComplete="current-password" value={password} onChange={(e) => setPassword(e.target.value)} />
+      <PasswordInput id="password" autoComplete="current-password" value={password} onChange={(e) => setPassword(e.target.value)} />
       {error && <p className="error">{error}</p>}
       <button className="btn primary" disabled={busy || !name.trim() || !password}>Accedi</button>
       <p className="muted">I punti fatti come ospite su questo dispositivo restano all'ospite.</p>
@@ -153,9 +154,8 @@ function RegisterForm() {
       <label htmlFor="email">Email</label>
       <input id="email" type="email" autoComplete="email" value={email} onChange={(e) => setEmail(e.target.value)} />
       <label htmlFor="new-password">Password (almeno 8 caratteri)</label>
-      <input
+      <PasswordInput
         id="new-password"
-        type="password"
         autoComplete="new-password"
         value={password}
         onChange={(e) => setPassword(e.target.value)}

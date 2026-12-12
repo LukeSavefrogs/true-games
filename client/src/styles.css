@@ -39,6 +39,14 @@ input {
   border: 1px solid var(--line); border-radius: 12px; padding: 0.7rem 0.9rem; width: 100%;
 }
 input:focus { outline: 2px solid var(--accent); border-color: transparent; }
+.password-input { position: relative; }
+.password-input input { width: 100%; padding-right: 2.8rem; }
+.password-input button {
+  position: absolute; top: 50%; right: 0.3rem; transform: translateY(-50%);
+  display: grid; place-items: center; width: 2.4rem; height: 2.4rem;
+  border: none; background: none; color: var(--muted); cursor: pointer; border-radius: 8px;
+}
+.password-input button:hover { color: var(--text); }
 
 .app { max-width: 640px; margin: 0 auto; padding: 0 1rem calc(2rem + env(safe-area-inset-bottom)); }
 .topbar {
