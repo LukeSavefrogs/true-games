@@ -9,15 +9,12 @@ import { drizzle as drizzlePg } from 'drizzle-orm/node-postgres';
 import { migrate as migratePg } from 'drizzle-orm/node-postgres/migrator';
 import pg from 'pg';
 import { POINTS, type LeaderboardRow, type Outcome, type PlayerId, type PlayerStats, type StatLine } from '@veroplay/shared';
+import { isPreview } from './env';
 import * as pgSchema from './schema/pg';
 import * as sqliteSchema from './schema/sqlite';
 
-/**
- * Le anteprime delle pull request (Render imposta IS_PULL_REQUEST=true) usano
- * sempre un file SQLite temporaneo, anche se DATABASE_URL punta alla produzione.
- */
+/** Le anteprime (ENVIRONMENT=preview) usano sempre un file SQLite temporaneo, anche se DATABASE_URL punta alla produzione. */
 const PREVIEW_DB = 'file:/tmp/veroplay-preview.db';
-const isPreview = process.env.IS_PULL_REQUEST === 'true';
 
 const migrations = (dialect: 'sqlite' | 'pg') =>
   fileURLToPath(new URL(`../drizzle/${dialect}`, import.meta.url));

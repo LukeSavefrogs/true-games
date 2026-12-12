@@ -6,6 +6,7 @@ import { fileURLToPath } from 'node:url';
 import express from 'express';
 import { Server } from 'socket.io';
 import type { Ack, ClientToServer, ServerToClient } from '@veroplay/shared';
+import { ENVIRONMENT } from './env';
 import { initDb, leaderboard, playerStats, recordGame, upsertPlayer } from './db';
 import { cleanName, Lobby } from './lobby';
 
@@ -154,4 +155,4 @@ io.on('connection', (socket) => {
 });
 
 await initDb();
-httpServer.listen(PORT, () => console.log(`veroPlay server su :${PORT}`));
+httpServer.listen(PORT, () => console.log(`veroPlay server su :${PORT} (${ENVIRONMENT})`));
