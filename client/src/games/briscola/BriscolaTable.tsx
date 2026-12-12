@@ -1,0 +1,171 @@
+import { joinNames, teamOf, type BriscolaView, type Card, type PlayerId } from '@veroplay/shared';
+import { Hand, Layers, PartyPopper, Spade } from 'lucide-react';
+import { useEffect, useRef, useState, type ReactNode } from 'react';
+import { TurnBanner } from '../../components/TurnBanner';
+import { CardBack, cardKey, PlayingCard, SUIT_NAMES, SuitIcon } from './cards';
+
+/** Quanto resta sul tavolo una presa completa prima di essere raccolta. */
+export const TRICK_HOLD_MS = 1500;
+
+export const teamColor = (player: number) => (teamOf(player) === 0 ? 'var(--x)' : 'var(--o)');
+
+/** Vero per un attimo dopo ogni presa, per lasciar vedere le carte giocate. */
+export function useTrickHold(tricks: number) {
+  const [held, setHeld] = useState<number | null>(null);
+  const first = useRef(tricks);
+  useEffect(() => {
+    if (tricks === first.current || tricks === 0) return;
+    first.current = -1;
+    setHeld(tricks);
+    const t = setTimeout(() => setHeld(null), TRICK_HOLD_MS);
+    return () => clearTimeout(t);
+  }, [tricks]);
+  return held === tricks;
+}
+
+interface Props {
+  view: BriscolaView;
+  name: (id: PlayerId) => string;
+  /** Il giocatore "tu", per i messaggi in seconda persona. */
+  you?: PlayerId | null;
+  /** Chi vede questo schermo può giocare la carta di turno. */
+  canPlay: boolean;
+  onPlay: (card: Card) => void;
+  /** Al posto della mano (es. "Passa il dispositivo"). */
+  handCover?: ReactNode;
+}
+
+/** Tavolo, briscola, mazzo e mano: comune a partite locali e online. */
+export function BriscolaTable({ view, name, you, canPlay, onPlay, handCover }: Props) {
+  const held = useTrickHold(view.tricks);
+  const n = view.players.length;
+  const base = view.me >= 0 ? view.me : 0;
+  const rel = (i: number) => (i - base + n) % n;
+  // Posti attorno al tavolo: in basso chi guarda, poi in senso antiorario.
+  const seatOf = (i: number) => (n === 2 ? ['bottom', 'top'] : ['bottom', 'right', 'top', 'left'])[rel(i)];
+  const current = view.over || held ? null : view.players[view.turn];
+  const who = (i: number) => (view.players[i] === you ? 'Tu' : name(view.players[i]));
+
+  const plays = held && view.lastTrick ? view.lastTrick.plays : view.table;
+  const winner = held ? view.lastTrick?.winner : undefined;
+
+  let status: ReactNode;
+  if (view.over && view.points) {
+    const [a, b] = view.points;
+    const best = a > 60 ? 0 : b > 60 ? 1 : -1;
+    const winners = view.players.flatMap((_, i) => (teamOf(i) === best ? [i] : []));
+    status =
+      best < 0 ? 'Pareggio: 60 a 60!' :
+      winners.some((i) => view.players[i] === you) ? <>{n === 4 ? 'Avete vinto!' : 'Hai vinto!'} <PartyPopper size={20} /></> :
+      <>{n === 4 ? 'Vincono' : 'Vince'} {joinNames(winners.map((i) => name(view.players[i])))}! <PartyPopper size={20} /></>;
+  } else if (held && winner !== undefined) {
+    status = `${who(winner)} ${view.players[winner] === you ? 'prendi' : 'prende'}`;
+  } else {
+    const p = view.players[view.turn];
+    status = p === you ? 'Tocca a te' : canPlay ? `${name(p)}: gioca una carta` : `Tocca a ${name(p)}…`;
+  }
+
+  const teamName = (t: number) => {
+    const ids = view.players.flatMap((_, i) => (teamOf(i) === t ? [i] : []));
+    return joinNames(ids.map(who));
+  };
+
+  return (
+    <>
+      <div className="bc-players">
+        {view.players.map((id, i) => (
+          <span key={id} className={i === view.turn && current ? 'active' : ''} style={{ ['--c' as string]: teamColor(i) }}>
+            {who(i)}
+            {id === you && name(id) !== 'Tu' && <small>(tu)</small>}
+            <small className="with-icon" title="Carte prese">
+              <Layers size={13} /> {view.takenCounts[i]}
+            </small>
+          </span>
+        ))}
+      </div>
+      <p className={`status with-icon ${view.over ? 'done' : ''}`}>{status}</p>
+
+      <div
+        className={`bc-table turn-halo n${n}`}
+        style={{ ['--turn-color' as string]: current ? teamColor(view.turn) : undefined }}
+      >
+        {view.players.map((id, i) =>
+          rel(i) === 0 && view.me >= 0 ? null : (
+            <div key={id} className={`bc-seat ${seatOf(i)}`}>
+              <span className="bc-seat-name" style={{ ['--c' as string]: teamColor(i) }}>
+                {who(i)}
+              </span>
+              <div className="bc-backs">
+                {Array.from({ length: view.handCounts[i] }, (_, k) => (
+                  <CardBack key={k} small />
+                ))}
+              </div>
+            </div>
+          ),
+        )}
+
+        <div className="bc-stock" title={`Briscola: ${SUIT_NAMES[view.briscola.suit]}`}>
+          {view.deckCount > 0 ? (
+            <>
+              <PlayingCard card={view.briscola} small className="bc-trump" />
+              {view.deckCount > 1 && <CardBack small className="bc-deck" />}
+              <span className="bc-count">{view.deckCount}</span>
+            </>
+          ) : (
+            <span className="bc-trump-suit">
+              <SuitIcon suit={view.briscola.suit} size={30} />
+            </span>
+          )}
+        </div>
+
+        <div className="bc-trick">
+          {plays.map((p) => (
+            <div key={cardKey(p.card)} className={`bc-played ${seatOf(p.player)}`}>
+              <PlayingCard card={p.card} highlight={p.player === winner} />
+            </div>
+          ))}
+        </div>
+      </div>
+
+      <p className="hint with-icon">
+        <Spade size={14} /> Briscola: <b>{SUIT_NAMES[view.briscola.suit]}</b>
+        {view.deckCount > 0 ? ` · ${view.deckCount} nel mazzo` : ' · mazzo finito'}
+      </p>
+
+      {view.over && view.points ? (
+        <div className="bc-summary card">
+          {view.points.map((pts, t) => (
+            <div key={t} className={pts > 60 ? 'win' : ''} style={{ ['--c' as string]: teamColor(t) }}>
+              <span>{teamName(t)}</span>
+              <b>{pts}</b>
+            </div>
+          ))}
+          <p className="hint">Asso 11, Tre 10, Re 4, Cavallo 3, Fante 2. Vince chi supera 60.</p>
+        </div>
+      ) : handCover ? (
+        <div className="bc-hand cover">{handCover}</div>
+      ) : view.hand ? (
+        <div className="bc-hand" aria-label="La tua mano">
+          {view.hand.map((c) => (
+            <PlayingCard
+              key={cardKey(c)}
+              card={c}
+              disabled={!canPlay || held}
+              className={canPlay && !held ? 'playable' : ''}
+              onClick={() => onPlay(c)}
+            />
+          ))}
+        </div>
+      ) : null}
+
+      <TurnBanner
+        current={current}
+        you={you}
+        paused={held}
+        name={name}
+        color={(id) => teamColor(view.players.indexOf(id))}
+        icon={() => <Hand size={44} />}
+      />
+    </>
+  );
+}
