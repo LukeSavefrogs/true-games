@@ -136,11 +136,14 @@ function drawCards(s: ScartinoState, player: number, count: number) {
   return { got, reshuffled };
 }
 
-/** Passa il turno a `next` (chi riceve il turno non può più essere colto). */
-function giveTurn(s: ScartinoState, next: number) {
+/**
+ * Passa il turno da `from` a `next`: chi inizia un nuovo turno non può più
+ * essere colto (se rigioca subito, come con Salta in due, resta scoperto).
+ */
+function giveTurn(s: ScartinoState, from: number, next: number) {
   s.turn = next;
   s.drawn = null;
-  s.exposed[next] = false;
+  if (next !== from) s.exposed[next] = false;
 }
 
 const clone = (s: ScartinoState): ScartinoState => ({
@@ -263,13 +266,13 @@ export const scartino: TurnBasedGame<ScartinoState, ScartinoMove> = {
         s.last = { kind: 'draw', player: me, count: got.length, ...(reshuffled && { reshuffled }) };
         const card = got[0];
         if (card && scartinoCanPlay(card, top(s), s.color)) s.drawn = card.id;
-        else giveTurn(s, step(s, me));
+        else giveTurn(s, me, step(s, me));
         return s;
       }
 
       case 'pass':
         s.last = { kind: 'pass', player: me };
-        giveTurn(s, step(s, me));
+        giveTurn(s, me, step(s, me));
         return s;
 
       case 'play': {
@@ -312,7 +315,7 @@ export const scartino: TurnBasedGame<ScartinoState, ScartinoMove> = {
             break;
           }
         }
-        giveTurn(s, next);
+        giveTurn(s, me, next);
         return s;
       }
     }
