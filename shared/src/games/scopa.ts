@@ -1,0 +1,371 @@
+import type { GameResult, MoveCheck, PlayerId, TurnBasedGame } from '../game';
+
+export const SCOPA_SUITS = ['denari', 'coppe', 'spade', 'bastoni'] as const;
+export type ScopaSuit = (typeof SCOPA_SUITS)[number];
+
+/** rank: 1 = asso, 2..7, 8 = fante, 9 = cavallo, 10 = re. È anche il valore per le prese. */
+export interface ScopaCard {
+  suit: ScopaSuit;
+  rank: number;
+}
+
+export const SCOPA_TARGET = 11;
+
+/** Valori della primiera per rank (indice = rank). */
+const PRIMIERA = [0, 16, 12, 13, 14, 15, 18, 21, 10, 10, 10];
+
+/** Squadra (o giocatore, in due) di un posto: 1° e 3° contro 2° e 4°. */
+export const scopaSide = (seat: number) => seat % 2;
+
+export interface ScopaRoundSide {
+  cards: number;
+  denari: number;
+  settebello: boolean;
+  /** Somma delle carte migliori per seme; 0 se manca un seme. */
+  primiera: number;
+  scope: number;
+  /** Punti presi in questa smazzata. */
+  points: number;
+}
+
+export interface ScopaSummary {
+  /** Numero della smazzata (da 1). */
+  round: number;
+  sides: ScopaRoundSide[];
+  /** Chi ha preso ogni punto (indice della squadra, null = nessuno). */
+  awards: { carte: number | null; denari: number | null; settebello: number | null; primiera: number | null };
+  /** Punteggio totale dopo la smazzata. */
+  scores: number[];
+}
+
+export interface ScopaLast {
+  seat: number;
+  card: ScopaCard;
+  taken: ScopaCard[];
+  scopa: boolean;
+}
+
+/** Parte dello stato visibile a tutti. */
+interface ScopaPublic {
+  players: PlayerId[];
+  table: ScopaCard[];
+  turn: number;
+  /** Scope della smazzata in corso, per squadra. */
+  scope: number[];
+  /** Punti totali, per squadra. */
+  scores: number[];
+  /** Smazzata in corso (da 1). */
+  round: number;
+  /** Squadra che ha preso per ultima (prende le carte rimaste in tavola). */
+  lastTaker: number | null;
+  last: ScopaLast | null;
+  /** Riepilogo dell'ultima smazzata conclusa. */
+  summary: ScopaSummary | null;
+  /** Squadra vincitrice. */
+  winner: number | null;
+}
+
+export interface ScopaState extends ScopaPublic {
+  deck: ScopaCard[];
+  hands: ScopaCard[][];
+  /** Carte prese, per squadra. */
+  captures: ScopaCard[][];
+}
+
+/** Quello che vede un giocatore (o uno spettatore): niente carte altrui. */
+export interface ScopaView extends ScopaPublic {
+  /** La mano di chi guarda; null per lo spettatore. */
+  hand: ScopaCard[] | null;
+  /** Il posto di chi guarda; null per lo spettatore. */
+  seat: number | null;
+  handCounts: number[];
+  deckCount: number;
+  /** Carte prese, per squadra. */
+  captureCounts: number[];
+}
+
+export interface ScopaMove {
+  card: ScopaCard;
+  /** Carte prese dalla tavola (vuoto = la carta resta in tavola). */
+  take: ScopaCard[];
+}
+
+export const sameCard = (a: ScopaCard, b: ScopaCard) => a.suit === b.suit && a.rank === b.rank;
+export const isSettebello = (c: ScopaCard) => c.suit === 'denari' && c.rank === 7;
+
+function newDeck(): ScopaCard[] {
+  const deck = SCOPA_SUITS.flatMap((suit) => Array.from({ length: 10 }, (_, i) => ({ suit, rank: i + 1 })));
+  for (let i = deck.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [deck[i], deck[j]] = [deck[j], deck[i]];
+  }
+  return deck;
+}
+
+/**
+ * Prese possibili giocando `card`: le singole carte di pari valore se ci sono
+ * (obbligatorie), altrimenti le combinazioni di più carte che sommano al valore.
+ */
+export function scopaCaptureOptions(table: ScopaCard[], card: ScopaCard): ScopaCard[][] {
+  const same = table.filter((c) => c.rank === card.rank);
+  if (same.length) return same.map((c) => [c]);
+  const out: ScopaCard[][] = [];
+  const walk = (from: number, sum: number, picked: ScopaCard[]) => {
+    if (sum === card.rank) {
+      if (picked.length >= 2) out.push(picked);
+      return;
+    }
+    for (let i = from; i < table.length; i++) {
+      if (sum + table[i].rank <= card.rank) walk(i + 1, sum + table[i].rank, [...picked, table[i]]);
+    }
+  };
+  walk(0, 0, []);
+  return out;
+}
+
+/** Primiera di un gruppo di carte: 0 se manca almeno un seme. */
+export function scopaPrimiera(cards: ScopaCard[]): number {
+  let total = 0;
+  for (const suit of SCOPA_SUITS) {
+    const best = Math.max(0, ...cards.filter((c) => c.suit === suit).map((c) => PRIMIERA[c.rank]));
+    if (best === 0) return 0;
+    total += best;
+  }
+  return total;
+}
+
+/** Indice del valore più alto, se è uno solo e supera `min`. */
+function uniqueBest(values: number[], min = -Infinity): number | null {
+  const best = Math.max(...values);
+  if (best <= min || values.filter((v) => v === best).length > 1) return null;
+  return values.indexOf(best);
+}
+
+/** Conteggio dei punti di fine smazzata. */
+export function scopaScoreRound(captures: ScopaCard[][], scope: number[]) {
+  const sides = captures.map((cards, i) => ({
+    cards: cards.length,
+    denari: cards.filter((c) => c.suit === 'denari').length,
+    settebello: cards.some(isSettebello),
+    primiera: scopaPrimiera(cards),
+    scope: scope[i],
+    points: scope[i],
+  }));
+  const awards = {
+    carte: sides.findIndex((s) => s.cards > 20),
+    denari: sides.findIndex((s) => s.denari > 5),
+    settebello: sides.findIndex((s) => s.settebello),
+    primiera: uniqueBest(sides.map((s) => s.primiera), 0) ?? -1,
+  };
+  for (const side of Object.values(awards)) if (side >= 0) sides[side].points++;
+  const clean = (i: number) => (i >= 0 ? i : null);
+  return {
+    sides,
+    awards: {
+      carte: clean(awards.carte),
+      denari: clean(awards.denari),
+      settebello: clean(awards.settebello),
+      primiera: clean(awards.primiera),
+    },
+  };
+}
+
+/** Squadra che ha vinto: almeno 11 punti e da sola in testa. */
+export function scopaWinner(scores: number[]): number | null {
+  return uniqueBest(scores, SCOPA_TARGET - 1);
+}
+
+function deal(players: number, round: number): Pick<ScopaState, 'deck' | 'hands' | 'table' | 'turn'> {
+  const deck = newDeck();
+  const table = deck.splice(0, 4);
+  const hands = Array.from({ length: players }, () => deck.splice(0, 3));
+  // A ogni smazzata inizia il giocatore successivo.
+  return { deck, hands, table, turn: (round - 1) % players };
+}
+
+const fail = (error: string): MoveCheck<ScopaMove> => ({ ok: false, error });
+
+function parseCard(v: unknown): ScopaCard | null {
+  if (typeof v !== 'object' || v === null) return null;
+  const { suit, rank } = v as { suit?: unknown; rank?: unknown };
+  if (!SCOPA_SUITS.includes(suit as ScopaSuit)) return null;
+  if (typeof rank !== 'number' || !Number.isInteger(rank) || rank < 1 || rank > 10) return null;
+  return { suit: suit as ScopaSuit, rank };
+}
+
+const sameSet = (a: ScopaCard[], b: ScopaCard[]) =>
+  a.length === b.length && a.every((c) => b.some((d) => sameCard(c, d)));
+
+export const scopaPlayersError = (count: number) =>
+  count === 2 || count === 4 ? null : 'Scopa si gioca in 2 o in 4 (a coppie)';
+
+export const scopa: TurnBasedGame<ScopaState, ScopaMove> = {
+  id: 'scopa',
+  minPlayers: 2,
+  maxPlayers: 4,
+  checkPlayers: scopaPlayersError,
+
+  setup(players) {
+    const list = players.length >= 4 ? players.slice(0, 4) : players.slice(0, 2);
+    const sides = 2;
+    return {
+      players: list,
+      ...deal(list.length, 1),
+      scope: Array(sides).fill(0),
+      scores: Array(sides).fill(0),
+      captures: Array.from({ length: sides }, () => []),
+      round: 1,
+      lastTaker: null,
+      last: null,
+      summary: null,
+      winner: null,
+    };
+  },
+
+  currentPlayer: (s) => (s.winner !== null ? null : s.players[s.turn]),
+
+  checkMove(s, move, player) {
+    if (s.winner !== null) return fail('La partita è finita');
+    if (s.players[s.turn] !== player) return fail('Non è il tuo turno');
+    if (typeof move !== 'object' || move === null) return fail('Mossa non valida');
+    const m = move as { card?: unknown; take?: unknown };
+    const card = parseCard(m.card);
+    if (!card) return fail('Carta non valida');
+    if (!s.hands[s.turn].some((c) => sameCard(c, card))) return fail('Non hai questa carta');
+    if (!Array.isArray(m.take) || m.take.length > s.table.length) return fail('Presa non valida');
+    const take: ScopaCard[] = [];
+    for (const t of m.take) {
+      const c = parseCard(t);
+      if (!c || take.some((x) => sameCard(x, c))) return fail('Presa non valida');
+      take.push(c);
+    }
+    const options = scopaCaptureOptions(s.table, card);
+    if (take.length === 0) {
+      if (options.length) return fail('Con questa carta devi prendere');
+    } else if (!options.some((o) => sameSet(o, take))) {
+      const same = s.table.some((c) => c.rank === card.rank);
+      return fail(same ? 'Devi prendere la carta di pari valore' : 'Presa non valida');
+    }
+    return { ok: true, move: { card, take } };
+  },
+
+  applyMove(s, { card, take }) {
+    const seat = s.turn;
+    const side = scopaSide(seat);
+    const hands = s.hands.map((h, i) => (i === seat ? h.filter((c) => !sameCard(c, card)) : h));
+    const lastPlay = s.deck.length === 0 && hands.every((h) => h.length === 0);
+    let table: ScopaCard[];
+    let captures = s.captures;
+    let scope = s.scope;
+    let lastTaker = s.lastTaker;
+    let isScopa = false;
+    if (take.length) {
+      table = s.table.filter((c) => !take.some((t) => sameCard(t, c)));
+      captures = captures.map((cs, i) => (i === side ? [...cs, card, ...take] : cs));
+      lastTaker = side;
+      isScopa = table.length === 0 && !lastPlay;
+      if (isScopa) scope = scope.map((n, i) => (i === side ? n + 1 : n));
+    } else {
+      table = [...s.table, card];
+    }
+    const last: ScopaLast = { seat, card, taken: take, scopa: isScopa };
+    const next: ScopaState = {
+      ...s,
+      hands,
+      table,
+      captures,
+      scope,
+      lastTaker,
+      last,
+      turn: (seat + 1) % s.players.length,
+    };
+
+    if (!hands.every((h) => h.length === 0)) return next;
+    if (s.deck.length) {
+      const deck = s.deck.slice();
+      return { ...next, deck, hands: hands.map(() => deck.splice(0, 3)) };
+    }
+
+    // Fine smazzata: le carte rimaste vanno a chi ha preso per ultimo.
+    if (lastTaker !== null && table.length) {
+      captures = captures.map((cs, i) => (i === lastTaker ? [...cs, ...table] : cs));
+      table = [];
+    }
+    const { sides, awards } = scopaScoreRound(captures, scope);
+    const scores = s.scores.map((v, i) => v + sides[i].points);
+    const summary: ScopaSummary = { round: s.round, sides, awards, scores };
+    const winner = scopaWinner(scores);
+    if (winner !== null) return { ...next, table, captures, scores, summary, winner };
+    const round = s.round + 1;
+    return {
+      ...next,
+      ...deal(s.players.length, round),
+      captures: captures.map(() => []),
+      scope: scope.map(() => 0),
+      scores,
+      round,
+      lastTaker: null,
+      summary,
+    };
+  },
+
+  result(s): GameResult | null {
+    if (s.winner === null) return null;
+    return { winners: s.players.filter((_, i) => scopaSide(i) === s.winner) };
+  },
+
+  participants: (s) => s.players,
+
+  playerView(s, viewer): ScopaView {
+    const { deck, hands, captures, ...pub } = s;
+    const seat = viewer === null ? -1 : s.players.indexOf(viewer);
+    return {
+      ...pub,
+      hand: seat >= 0 ? hands[seat] : null,
+      seat: seat >= 0 ? seat : null,
+      handCounts: hands.map((h) => h.length),
+      deckCount: deck.length,
+      captureCounts: captures.map((c) => c.length),
+    };
+  },
+};
+
+export const scopaView = (s: ScopaState, viewer: PlayerId | null) => scopa.playerView!(s, viewer) as ScopaView;
+
+export const scopaCurrent = (v: ScopaPublic) => (v.winner !== null ? null : v.players[v.turn]);
+
+/** Valore di una carta per la CPU: quanto conta averla tra le prese. */
+function worth(c: ScopaCard): number {
+  return 1 + (c.suit === 'denari' ? 2 : 0) + (isSettebello(c) ? 20 : 0) + (c.rank === 7 ? 4 : c.rank === 6 ? 2 : c.rank === 1 ? 1 : 0);
+}
+
+/**
+ * Mossa della CPU: vede solo la propria mano e la tavola. Preferisce le scope,
+ * il settebello e i denari; se non può prendere, evita di lasciare una scopa.
+ */
+export function scopaCpuMove(v: ScopaView): ScopaMove {
+  const hand = v.hand ?? [];
+  const lastPlay = v.deckCount === 0 && v.handCounts.reduce((a, b) => a + b, 0) === 1;
+  let best: { move: ScopaMove; score: number } | null = null;
+  for (const card of hand) {
+    const options = scopaCaptureOptions(v.table, card);
+    const moves = options.length ? options : [[]];
+    for (const take of moves) {
+      let score: number;
+      const rest = take.length ? v.table.filter((c) => !take.some((t) => sameCard(t, c))) : [...v.table, card];
+      if (take.length) {
+        score = 10 + worth(card) + take.reduce((a, c) => a + worth(c) + 1, 0);
+        if (rest.length === 0 && !lastPlay) score += 100;
+      } else {
+        score = -worth(card) * 2 - card.rank * 0.1;
+      }
+      // Tavola facile da spazzare per chi gioca dopo.
+      const sum = rest.reduce((a, c) => a + c.rank, 0);
+      if (rest.length && sum <= 10 && !lastPlay) score -= 25;
+      if (rest.some(isSettebello)) score -= 8;
+      score += Math.random() * 0.5;
+      if (!best || score > best.score) best = { move: { card, take }, score };
+    }
+  }
+  return best!.move;
+}
