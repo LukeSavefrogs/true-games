@@ -72,7 +72,7 @@ In locale le classifiche sono salvate in `data/` (esclusa da git): `dev.db` per 
 Per copiare giocatori e risultati in un altro database (vuoto):
 
 ```sh
-docker compose run --rm deps npm run db:copy -w server -- file:data/veroplay.db libsql://….turso.io
+docker compose run --rm deps npm run db:copy -w server -- file:/app/data/veroplay.db libsql://….turso.io
 ```
 
 Con Turso il token di destinazione va in `TO_AUTH_TOKEN` (quello di origine in `FROM_AUTH_TOKEN`).
