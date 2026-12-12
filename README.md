@@ -50,7 +50,20 @@ Il server funziona con SQLite, Turso o PostgreSQL (tramite [Kysely](https://kyse
 | `libsql://….turso.io` | Turso, con il token in `DATABASE_AUTH_TOKEN` |
 | `postgres://…` | PostgreSQL (es. Neon, Supabase) |
 
-Le tabelle vengono create all'avvio se mancano.
+### Migrazioni
+
+Lo schema è definito dalle migrazioni in `server/src/migrations/` (una per modifica, applicate in ordine di nome). All'avvio il server applica da solo quelle mancanti, quindi basta un deploy per aggiornare il database. La tabella `kysely_migration` ricorda quali sono già state applicate.
+
+```sh
+# nuova migrazione: server/src/migrations/<data>_<nome>.ts con up() e down()
+docker compose run --rm deps npm run db:migrate -w server -- new add_player_avatar
+
+docker compose run --rm deps npm run db:migrate -w server             # applica le mancanti
+docker compose run --rm deps npm run db:migrate -w server -- status   # applicate e mancanti
+docker compose run --rm deps npm run db:migrate -w server -- down     # annulla l'ultima
+```
+
+Le migrazioni devono funzionare con SQLite/Turso e con PostgreSQL: `isPostgres(db)` (in `server/src/migrate.ts`) serve per i pochi casi diversi, come le colonne auto-incrementali. Una migrazione già pubblicata non si modifica: per cambiare ancora lo schema se ne aggiunge una nuova.
 
 In locale le classifiche sono salvate in `data/` (esclusa da git): `dev.db` per lo sviluppo, `veroplay.db` per la condivisione pubblica. Per un backup basta copiare la cartella a container fermi.
 

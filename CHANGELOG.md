@@ -34,6 +34,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   through a Cloudflare tunnel.
 - Support for SQLite, Turso and PostgreSQL databases, chosen with
   `DATABASE_URL`, plus a `db:copy` script to move data between them.
+- Database migrations, applied automatically at startup, with a `db:migrate`
+  script to create, list and roll back migrations.
 - Render Blueprint (`render.yaml`) to deploy the app on the free plan.
 
 ### Changed
