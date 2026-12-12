@@ -19,3 +19,9 @@ export function getToken() {
   }
   return token;
 }
+
+/** Replaces this browser's token: after login, or a new guest token after logout. */
+export function setToken(token: string = randomToken()) {
+  localStorage.setItem(TOKEN_KEY, token);
+  return token;
+}
