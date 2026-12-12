@@ -1,0 +1,95 @@
+import { ludo, ludoCpuMove, type LudoMove, type LudoState, type PlayerId } from '@veroplay/shared';
+import { useEffect, useState } from 'react';
+import type { LocalMode } from '..';
+import { DICE_MS } from './LudoBoard';
+import { LudoTable } from './LudoTable';
+import { COLOR_NAMES } from './geometry';
+
+const CPU_DELAY = { roll: 700, move: DICE_MS + 500 };
+
+export function LudoLocal({ mode }: { mode: LocalMode }) {
+  const vsCpu = mode === 'cpu';
+  const options = vsCpu ? [1, 2, 3] : [2, 3, 4];
+  const [count, setCount] = useState<number | null>(null);
+
+  if (count === null) {
+    return (
+      <div className="game-area ludo-area">
+        <div className="card stack center">
+          <h2>{vsCpu ? 'Quanti avversari?' : 'Quanti giocatori?'}</h2>
+          <div className="row">
+            {options.map((n) => (
+              <button key={n} className="btn" style={{ minWidth: 64 }} onClick={() => setCount(n)}>
+                {n}
+              </button>
+            ))}
+          </div>
+          <p className="hint">
+            Serve un 6 per uscire, col 6 si ritira. Chi porta a casa tutte e 4 le pedine vince.
+          </p>
+        </div>
+      </div>
+    );
+  }
+
+  const ids = vsCpu ? ['tu', ...Array.from({ length: count }, (_, i) => `cpu${i + 1}`)] : Array.from({ length: count }, (_, i) => `p${i + 1}`);
+  return <LudoLocalGame key={ids.join()} ids={ids} vsCpu={vsCpu} onChange={() => setCount(null)} />;
+}
+
+function LudoLocalGame({ ids, vsCpu, onChange }: { ids: PlayerId[]; vsCpu: boolean; onChange: () => void }) {
+  const [state, setState] = useState<LudoState>(() => ludo.setup(ids));
+  const [score, setScore] = useState<Record<string, number>>({});
+
+  const isCpu = (id: PlayerId) => id.startsWith('cpu');
+  const name = (id: PlayerId) => {
+    if (id === 'tu') return 'Tu';
+    if (isCpu(id)) return ids.length > 2 ? `CPU ${id.slice(3)}` : 'CPU';
+    return COLOR_NAMES[state.colors[state.players.indexOf(id)]];
+  };
+  const current = ludo.currentPlayer(state);
+
+  function play(move: LudoMove, player: PlayerId) {
+    const check = ludo.checkMove(state, move, player);
+    if (!check.ok) return;
+    const next = ludo.applyMove(state, check.move, player);
+    setState(next);
+    const winner = ludo.result(next)?.winner;
+    if (winner) setScore((sc) => ({ ...sc, [winner]: (sc[winner] ?? 0) + 1 }));
+  }
+
+  useEffect(() => {
+    if (!vsCpu || !current || !isCpu(current)) return;
+    const delay = state.dice === null ? CPU_DELAY.roll : CPU_DELAY.move;
+    const t = setTimeout(() => play(ludoCpuMove(state), current), delay);
+    return () => clearTimeout(t);
+  }, [state, current, vsCpu]);
+
+  const done = state.winner !== null;
+  return (
+    <div className="game-area ludo-area">
+      <div className="scoreline">
+        {ids.map((id) => (
+          <span key={id}>
+            {name(id)}: <b>{score[id] ?? 0}</b>
+          </span>
+        ))}
+      </div>
+      <LudoTable
+        state={state}
+        name={name}
+        controls={(id) => !isCpu(id)}
+        you={vsCpu ? 'tu' : undefined}
+        onMove={(m) => current && play(m, current)}
+      />
+      {done && (
+        <button className="btn primary" onClick={() => setState(ludo.setup(ids))}>
+          Rivincita
+        </button>
+      )}
+      <button className="btn" onClick={onChange}>
+        {vsCpu ? 'Cambia numero di avversari' : 'Cambia numero di giocatori'}
+      </button>
+      {vsCpu && <p className="hint">Le partite contro la CPU non assegnano punti in classifica.</p>}
+    </div>
+  );
+}
