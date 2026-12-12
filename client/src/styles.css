@@ -154,7 +154,7 @@ input:focus { outline: 2px solid var(--accent); border-color: transparent; }
 
 /* Messaggio di cambio turno + alone attorno al tabellone */
 .turn-banner {
-  position: fixed; inset: 0; z-index: 50; pointer-events: none;
+  position: fixed; inset: 0; z-index: 50; cursor: pointer;
   display: grid; place-items: center; background: rgb(0 0 0 / 0.35);
   animation: turn-fade 1.9s ease-out forwards;
 }

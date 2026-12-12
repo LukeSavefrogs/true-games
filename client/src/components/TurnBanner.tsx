@@ -53,7 +53,18 @@ export function TurnBanner({ current, you, name, color, icon, paused = false }: 
 
   if (!shown) return null;
   return (
-    <div className="turn-banner" key={shown.key} role="status" style={{ ['--turn-color' as string]: shown.color }}>
+    // Copre la plancia: un tocco lo chiude senza arrivare al gioco sotto.
+    <div
+      className="turn-banner"
+      key={shown.key}
+      role="status"
+      title="Tocca per chiudere"
+      style={{ ['--turn-color' as string]: shown.color }}
+      onClick={(e) => {
+        e.stopPropagation();
+        setShown(null);
+      }}
+    >
       <div className="turn-card">
         {shown.icon}
         <span>{shown.label}</span>
