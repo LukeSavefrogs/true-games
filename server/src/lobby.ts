@@ -22,6 +22,7 @@ interface Player {
 
 export class Room {
   players: Player[] = [];
+  spectators = new Set<string>(); // socket id
   status: RoomStatus = 'lobby';
   state: unknown = null;
   result: GameResult | null = null;
@@ -49,6 +50,7 @@ export class Room {
       players: this.players.map((p) => ({ id: p.id, name: p.name, connected: p.socketId !== null })),
       minPlayers: this.game.minPlayers,
       maxPlayers: this.game.maxPlayers,
+      spectators: this.spectators.size,
       status: this.status,
       state: this.state,
       result: this.result,
@@ -70,11 +72,14 @@ interface LobbyHooks {
   changed(room: Room): void;
   /** Una partita è terminata. */
   finished(room: Room, result: GameResult, participants: PlayerId[]): void;
+  /** La stanza è stata chiusa. */
+  closed(room: Room): void;
 }
 
 export class Lobby {
   private rooms = new Map<string, Room>();
   private playerRoom = new Map<PlayerId, Room>();
+  private spectatorRoom = new Map<string, Room>(); // socket id -> stanza
 
   constructor(private hooks: LobbyHooks) {}
 
@@ -109,6 +114,25 @@ export class Lobby {
     this.leave(playerId);
     this.addPlayer(room, playerId, socketId, name);
     return ok(room);
+  }
+
+  watch(socketId: string, code: unknown): Result<Room> {
+    if (typeof code !== 'string') return fail('Codice non valido');
+    const room = this.rooms.get(code.trim().toUpperCase());
+    if (!room) return fail('Stanza non trovata');
+    this.unwatch(socketId);
+    room.spectators.add(socketId);
+    this.spectatorRoom.set(socketId, room);
+    this.hooks.changed(room);
+    return ok(room);
+  }
+
+  unwatch(socketId: string) {
+    const room = this.spectatorRoom.get(socketId);
+    if (!room) return;
+    room.spectators.delete(socketId);
+    this.spectatorRoom.delete(socketId);
+    this.hooks.changed(room);
   }
 
   leave(playerId: PlayerId) {
@@ -189,6 +213,8 @@ export class Lobby {
     this.playerRoom.delete(id);
     if (room.players.length === 0) {
       this.rooms.delete(room.code);
+      for (const s of room.spectators) this.spectatorRoom.delete(s);
+      this.hooks.closed(room);
       return;
     }
     if (room.hostId === id) room.hostId = room.players[0].id;

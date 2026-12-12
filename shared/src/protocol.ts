@@ -19,6 +19,8 @@ export interface RoomView {
   players: PlayerInfo[];
   minPlayers: number;
   maxPlayers: number;
+  /** Schermi collegati in modalità spettatore. */
+  spectators: number;
   status: RoomStatus;
   state: unknown;
   result: GameResult | null;
@@ -46,6 +48,9 @@ export interface PlayerStats {
 export interface ClientToServer {
   'room:create': (p: { gameId: string; name: string }, ack: (r: Ack<{ code: string }>) => void) => void;
   'room:join': (p: { code: string; name: string }, ack: (r: Ack<{ code: string; you: PlayerId }>) => void) => void;
+  /** Guarda una stanza senza occupare un posto (schermo spettatore). */
+  'room:watch': (p: { code: string }, ack: (r: Ack<{ code: string }>) => void) => void;
+  /** Esce dalla stanza, sia come giocatore che come spettatore. */
   'room:leave': () => void;
   'game:start': (ack: (r: Ack) => void) => void;
   'game:move': (move: unknown, ack: (r: Ack) => void) => void;
@@ -55,4 +60,6 @@ export interface ClientToServer {
 
 export interface ServerToClient {
   'room:update': (room: RoomView) => void;
+  /** La stanza non esiste più (tutti i giocatori sono usciti). */
+  'room:closed': (code: string) => void;
 }

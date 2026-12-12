@@ -28,6 +28,10 @@ if (existsSync(dist)) {
 
 const lobby = new Lobby({
   changed: (room) => io.to(room.code).emit('room:update', room.view()),
+  closed: (room) => {
+    io.to(room.code).emit('room:closed', room.code);
+    io.in(room.code).socketsLeave(room.code);
+  },
   finished: (room, result, participants) => {
     recordGame(
       room.gameId,
@@ -70,6 +74,7 @@ io.on('connection', (socket) => {
   socket.on('room:create', (p, ack) => {
     const res = lobby.create(playerId, socket.id, p?.name, p?.gameId);
     if (!res.ok) return reply(ack, res);
+    lobby.unwatch(socket.id);
     upsertPlayer(playerId, cleanName(p?.name));
     enter(res.value.code);
     socket.emit('room:update', res.value.view());
@@ -79,15 +84,24 @@ io.on('connection', (socket) => {
   socket.on('room:join', (p, ack) => {
     const res = lobby.join(playerId, socket.id, p?.name, p?.code);
     if (!res.ok) return reply(ack, res);
+    lobby.unwatch(socket.id);
     upsertPlayer(playerId, cleanName(p?.name));
     enter(res.value.code);
     socket.emit('room:update', res.value.view());
     reply(ack, { ok: true, code: res.value.code, you: playerId });
   });
 
+  socket.on('room:watch', (p, ack) => {
+    const res = lobby.watch(socket.id, p?.code);
+    if (!res.ok) return reply(ack, res);
+    enter(res.value.code);
+    socket.emit('room:update', res.value.view());
+    reply(ack, { ok: true, code: res.value.code });
+  });
+
   socket.on('room:leave', () => {
-    const room = lobby.roomOf(playerId);
-    if (room) socket.leave(room.code);
+    for (const r of socket.rooms) if (r !== socket.id) socket.leave(r);
+    lobby.unwatch(socket.id);
     lobby.leave(playerId);
   });
 
@@ -110,7 +124,10 @@ io.on('connection', (socket) => {
     reply(ack, { ok: true, stats: playerStats(playerId) });
   });
 
-  socket.on('disconnect', () => lobby.disconnect(playerId, socket.id));
+  socket.on('disconnect', () => {
+    lobby.unwatch(socket.id);
+    lobby.disconnect(playerId, socket.id);
+  });
 });
 
 httpServer.listen(PORT, () => console.log(`veroPlay server su :${PORT}`));
