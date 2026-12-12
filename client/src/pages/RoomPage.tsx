@@ -5,18 +5,24 @@ import { Link, useNavigate, useParams } from 'react-router';
 import { GameOptionsForm } from '../components/GameOptionsForm';
 import { NameForm } from '../components/NameForm';
 import { findGame } from '../games';
+import { useAccount } from '../net/account';
 import { leaveRoom } from '../net/socket';
 import { getName } from '../net/storage';
 import { useRoom } from '../net/useRoom';
 
 export function RoomPage() {
   const { code = '' } = useParams();
-  const [name, setName] = useState(getName());
+  const account = useAccount();
+  const [guestName, setName] = useState(getName());
+  if (account === undefined) return null;
+  // With an account the server always uses the username.
+  const name = account ? account.username : guestName;
   if (!name) return <NameForm onDone={setName} cta="Entra nella stanza" />;
-  return <Room code={code.toUpperCase()} name={name} />;
+  // Guests can pick another name, e.g. if theirs belongs to an account.
+  return <Room code={code.toUpperCase()} name={name} changeName={account ? undefined : () => setName('')} />;
 }
 
-function Room({ code, name }: { code: string; name: string }) {
+function Room({ code, name, changeName }: { code: string; name: string; changeName?: () => void }) {
   const navigate = useNavigate();
   const { room, me, error, connected, start, sendMove, setOptions } = useRoom(code, name);
   const [copied, setCopied] = useState(false);
@@ -41,6 +47,9 @@ function Room({ code, name }: { code: string; name: string }) {
     return (
       <div className="card stack">
         <p>{error ?? 'Connessione alla stanza…'}</p>
+        {error && changeName && (
+          <button className="btn primary" onClick={changeName}>Cambia nome</button>
+        )}
         <button className="btn" onClick={exit}>Torna indietro</button>
       </div>
     );

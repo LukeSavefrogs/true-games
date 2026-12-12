@@ -7,7 +7,7 @@ import { Server } from 'socket.io';
 import type { Ack, ClientToServer, ServerToClient } from '@veroplay/shared';
 import { authRouter, isValidToken, resolvePlayer } from './auth';
 import { ENVIRONMENT } from './env';
-import { initDb, leaderboard, playerStats, recordGame, upsertPlayer } from './db';
+import { accountById, initDb, isUsername, leaderboard, playerStats, recordGame, upsertPlayer } from './db';
 import { cleanName, Lobby } from './lobby';
 
 const PORT = Number(process.env.PORT ?? 3001);
@@ -86,24 +86,47 @@ io.on('connection', (socket) => {
     socket.join(code);
   };
 
+  /**
+   * Name shown in rooms and in the leaderboard: always the username for
+   * accounts; guests can't take an account's username.
+   */
+  const playerName = async (raw: unknown): Promise<Ack<{ name: string }>> => {
+    try {
+      const account = await accountById(playerId);
+      if (account) return { ok: true, name: account.username };
+      const name = cleanName(raw);
+      if (await isUsername(name)) {
+        return { ok: false, error: `"${name}" è il nome di un account: accedi o scegli un altro nome` };
+      }
+      return { ok: true, name };
+    } catch (e) {
+      console.error('Checking player name failed', e);
+      return { ok: false, error: 'Server non disponibile, riprova' };
+    }
+  };
+
   const rejoined = lobby.connect(playerId, socket.id);
   if (rejoined) enter(rejoined.code);
 
-  socket.on('room:create', (p, ack) => {
-    const res = lobby.create(playerId, socket.id, p?.name, p?.gameId);
+  socket.on('room:create', async (p, ack) => {
+    const named = await playerName(p?.name);
+    if (!named.ok) return reply(ack, named);
+    const res = lobby.create(playerId, socket.id, named.name, p?.gameId);
     if (!res.ok) return reply(ack, res);
     lobby.unwatch(socket.id);
-    void upsertPlayer(playerId, cleanName(p?.name)).catch((e) => console.error('Saving player failed', e));
+    void upsertPlayer(playerId, named.name).catch((e) => console.error('Saving player failed', e));
     enter(res.value.code);
     socket.emit('room:update', res.value.view(playerId));
     reply(ack, { ok: true, code: res.value.code });
   });
 
-  socket.on('room:join', (p, ack) => {
-    const res = lobby.join(playerId, socket.id, p?.name, p?.code);
+  socket.on('room:join', async (p, ack) => {
+    const named = await playerName(p?.name);
+    if (!named.ok) return reply(ack, named);
+    const res = lobby.join(playerId, socket.id, named.name, p?.code);
     if (!res.ok) return reply(ack, res);
     lobby.unwatch(socket.id);
-    void upsertPlayer(playerId, cleanName(p?.name)).catch((e) => console.error('Saving player failed', e));
+    void upsertPlayer(playerId, named.name).catch((e) => console.error('Saving player failed', e));
     enter(res.value.code);
     socket.emit('room:update', res.value.view(playerId));
     reply(ack, { ok: true, code: res.value.code, you: playerId });
