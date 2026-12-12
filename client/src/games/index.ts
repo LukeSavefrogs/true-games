@@ -1,8 +1,10 @@
 import type { GameId, PlayerId, RoomView } from '@veroplay/shared';
-import { Dices, Grid3x3, type LucideIcon } from 'lucide-react';
+import { Dices, Grid3x3, HandGrab, type LucideIcon } from 'lucide-react';
 import type { ComponentType } from 'react';
 import { LudoLocal } from './ludo/LudoLocal';
 import { LudoOnline } from './ludo/LudoOnline';
+import { RubamazzoLocal } from './rubamazzo/RubamazzoLocal';
+import { RubamazzoOnline } from './rubamazzo/RubamazzoOnline';
 import { TrisLocal } from './tris/TrisLocal';
 import { TrisOnline } from './tris/TrisOnline';
 
@@ -47,6 +49,16 @@ export const gameList: GameUi[] = [
     localModes: ['local', 'cpu'],
     Local: LudoLocal,
     Online: LudoOnline,
+  },
+  {
+    id: 'rubamazzo',
+    name: 'Rubamazzo',
+    icon: HandGrab,
+    tagline: 'Gioca la carta giusta e ruba il mazzetto agli altri.',
+    players: '2–4 giocatori',
+    localModes: ['local', 'cpu'],
+    Local: RubamazzoLocal,
+    Online: RubamazzoOnline,
   },
 ];
 
