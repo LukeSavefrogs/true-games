@@ -137,3 +137,8 @@ button.bc-card:disabled { cursor: default; }
   .bc-trick { min-width: 120px; min-height: 120px; }
   .bc-table { min-height: 290px; padding: 0.4rem; }
 }
+
+/* Variante "Punti visibili" */
+.bc-live { display: flex; gap: 0.5rem; flex-wrap: wrap; justify-content: center; font-size: 0.9rem; }
+.bc-live span { padding: 0.2rem 0.7rem; border-radius: 999px; background: var(--bg-2); border-left: 4px solid var(--c); color: var(--muted); }
+.bc-live b { color: var(--text); margin-left: 0.3rem; }

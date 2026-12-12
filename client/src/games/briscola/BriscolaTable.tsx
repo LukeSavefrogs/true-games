@@ -86,6 +86,15 @@ export function BriscolaTable({ view, name, you, canPlay, onPlay, handCover }: P
         ))}
       </div>
       <p className={`status with-icon ${view.over ? 'done' : ''}`}>{status}</p>
+      {!view.over && view.points && (
+        <div className="bc-live" aria-label="Punti presi">
+          {view.points.map((pts, t) => (
+            <span key={t} style={{ ['--c' as string]: teamColor(t) }}>
+              {teamName(t)} <b>{pts}</b>
+            </span>
+          ))}
+        </div>
+      )}
 
       <div
         className={`bc-table turn-halo n${n}`}
