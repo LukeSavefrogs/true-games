@@ -1,16 +1,20 @@
 import {
   scopa,
+  SCOPA_OPTIONS,
   scopaCpuMove,
+  scopaOptions,
   scopaCurrent,
   scopaSide,
   scopaView,
   type PlayerId,
+  type GameOptions,
   type ScopaMove,
   type ScopaState,
 } from '@veroplay/shared';
 import { Hand, PartyPopper } from 'lucide-react';
 import { useEffect, useState } from 'react';
 import type { LocalMode } from '..';
+import { GameOptionsForm } from '../../components/GameOptionsForm';
 import { TurnBanner } from '../../components/TurnBanner';
 import { ScopaTable, sideColor, sideName, SummaryDialog, useSummary } from './ScopaTable';
 
@@ -23,6 +27,7 @@ const teamKey = (s: ScopaState, side: number) =>
 export function ScopaLocal({ mode }: { mode: LocalMode }) {
   const vsCpu = mode === 'cpu';
   const [count, setCount] = useState<number | null>(null);
+  const [rules, setRules] = useState<GameOptions>(() => scopaOptions());
 
   if (count === null) {
     const options = vsCpu
@@ -32,6 +37,7 @@ export function ScopaLocal({ mode }: { mode: LocalMode }) {
       <div className="game-area">
         <div className="card stack center sc-setup">
           <h2>{vsCpu ? 'Contro chi giochi?' : 'Quanti giocatori?'}</h2>
+          <GameOptionsForm defs={SCOPA_OPTIONS} values={rules} onChange={setRules} />
           {options.map(({ n, label }) => (
             <button key={n} className="btn" onClick={() => setCount(n)}>
               {label}
@@ -49,12 +55,19 @@ export function ScopaLocal({ mode }: { mode: LocalMode }) {
   const ids = vsCpu
     ? ['tu', ...Array.from({ length: count - 1 }, (_, i) => `cpu${i + 1}`)]
     : Array.from({ length: count }, (_, i) => `p${i + 1}`);
-  return <ScopaLocalGame key={ids.join()} ids={ids} vsCpu={vsCpu} onChange={() => setCount(null)} />;
+  return <ScopaLocalGame key={ids.join()} ids={ids} rules={rules} vsCpu={vsCpu} onChange={() => setCount(null)} />;
 }
 
-function ScopaLocalGame({ ids, vsCpu, onChange }: { ids: PlayerId[]; vsCpu: boolean; onChange: () => void }) {
+interface GameProps {
+  ids: PlayerId[];
+  rules: GameOptions;
+  vsCpu: boolean;
+  onChange: () => void;
+}
+
+function ScopaLocalGame({ ids, rules, vsCpu, onChange }: GameProps) {
   const [round, setRound] = useState(0);
-  const [state, setState] = useState<ScopaState>(() => scopa.setup(ids));
+  const [state, setState] = useState<ScopaState>(() => scopa.setup(ids, rules));
   /** Giocatore a cui è stata mostrata la mano (passaggio del dispositivo). */
   const [revealed, setRevealed] = useState<PlayerId | null>(null);
   const [wins, setWins] = useState<Record<string, number>>({});
@@ -95,7 +108,7 @@ function ScopaLocalGame({ ids, vsCpu, onChange }: { ids: PlayerId[]; vsCpu: bool
     const r = round + 1;
     setRound(r);
     setRevealed(null);
-    setState(scopa.setup([...ids.slice(r % ids.length), ...ids.slice(0, r % ids.length)]));
+    setState(scopa.setup([...ids.slice(r % ids.length), ...ids.slice(0, r % ids.length)], rules));
   }
 
   const result = scopa.result(state);
@@ -149,7 +162,7 @@ function ScopaLocalGame({ ids, vsCpu, onChange }: { ids: PlayerId[]; vsCpu: bool
         </button>
       )}
       <button className="btn" onClick={onChange}>
-        {vsCpu ? 'Cambia avversari' : 'Cambia numero di giocatori'}
+        {vsCpu ? 'Cambia avversari o regole' : 'Cambia giocatori o regole'}
       </button>
       {vsCpu && <p className="hint">Le partite contro la CPU non assegnano punti in classifica.</p>}
     </div>
