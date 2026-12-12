@@ -1,6 +1,8 @@
 import type { GameId, PlayerId, RoomView } from '@veroplay/shared';
-import { Grid3x3, type LucideIcon } from 'lucide-react';
+import { Dices, Grid3x3, type LucideIcon } from 'lucide-react';
 import type { ComponentType } from 'react';
+import { LudoLocal } from './ludo/LudoLocal';
+import { LudoOnline } from './ludo/LudoOnline';
 import { TrisLocal } from './tris/TrisLocal';
 import { TrisOnline } from './tris/TrisOnline';
 
@@ -34,6 +36,16 @@ export const gameList: GameUi[] = [
     localModes: ['locale', 'cpu'],
     Local: TrisLocal,
     Online: TrisOnline,
+  },
+  {
+    id: 'ludo',
+    name: 'Ludo',
+    icon: Dices,
+    tagline: 'Tira il dado e porta a casa le tue pedine.',
+    players: '2–4 giocatori',
+    localModes: ['locale', 'cpu'],
+    Local: LudoLocal,
+    Online: LudoOnline,
   },
 ];
 
