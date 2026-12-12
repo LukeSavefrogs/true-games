@@ -10,8 +10,8 @@ import {
   type ScopaView,
 } from '@veroplay/shared';
 import { Brush, Check, Layers, X } from 'lucide-react';
-import { useEffect, useState, type ReactNode } from 'react';
-import { CardBack, cardKey, cardName, RANK_LABEL, ScopaCardView } from './ScopaCard';
+import { useEffect, useRef, useState, type ReactNode } from 'react';
+import { CardBack, cardKey, cardName, RANK_LABEL, ScopaCardView, SuitIcon } from './ScopaCard';
 import './scopa.css';
 
 export const sideColor = (side: number) => (side === 0 ? 'var(--x)' : 'var(--o)');
@@ -43,7 +43,15 @@ export function ScopaTable({ view, name, canPlay, onMove, handCover }: Props) {
 
   // Una nuova situazione azzera la scelta.
   const situation = `${view.round}|${view.turn}|${view.table.map(cardKey).join()}|${view.hand?.map(cardKey).join()}`;
-  useEffect(() => setPicked(null), [situation]);
+  useEffect(() => {
+    setPicked(null);
+  }, [situation]);
+
+  // Il pannello di conferma compare sotto la mano: lo porta in vista.
+  const actions = useRef<HTMLDivElement>(null);
+  useEffect(() => {
+    actions.current?.scrollIntoView({ block: 'nearest', behavior: 'smooth' });
+  }, [picked?.card]);
 
   const options = picked ? scopaCaptureOptions(view.table, picked.card) : [];
   const take = options[picked?.option ?? 0] ?? [];
@@ -121,39 +129,6 @@ export function ScopaTable({ view, name, canPlay, onMove, handCover }: Props) {
 
       <LastMove view={view} name={name} />
 
-      {picked && (
-        <div className="sc-actions card">
-          {options.length > 1 && (
-            <div className="sc-options" role="radiogroup" aria-label="Scegli la presa">
-              {options.map((o, i) => (
-                <button
-                  key={i}
-                  role="radio"
-                  aria-checked={i === picked.option}
-                  className={`btn small ${i === picked.option ? 'primary' : ''}`}
-                  onClick={() => setPicked({ ...picked, option: i })}
-                >
-                  {o.map((c) => RANK_LABEL[c.rank]).join(' + ')}
-                </button>
-              ))}
-            </div>
-          )}
-          <p className="sc-action-text">
-            {take.length
-              ? `${options.length > 1 ? 'Scegli la presa e conferma: ' : ''}prendi ${take.map(cardName).join(', ')}${take.length === view.table.length ? ' — Scopa!' : ''}`
-              : `Nessuna presa: cali ${cardName(picked.card)}`}
-          </p>
-          <div className="row">
-            <button className="btn" onClick={() => setPicked(null)}>
-              <X size={16} /> Annulla
-            </button>
-            <button className="btn primary" onClick={confirm}>
-              {take.length ? <Check size={16} /> : <Brush size={16} />} {take.length ? 'Prendi' : 'Cala'}
-            </button>
-          </div>
-        </div>
-      )}
-
       {me !== null && (
         <div className={`sc-me ${me === turnSeat ? 'active' : ''}`} style={{ ['--side' as string]: sideColor(scopaSide(me)) }}>
           <span className="sc-seat-name">
@@ -176,6 +151,44 @@ export function ScopaTable({ view, name, canPlay, onMove, handCover }: Props) {
           {canPlay && !picked && !handCover && <p className="hint">Tocca una carta da giocare.</p>}
         </div>
       )}
+      {picked && (
+        <div className="sc-actions card" ref={actions}>
+          {options.length > 1 && (
+            <div className="sc-options" role="radiogroup" aria-label="Scegli la presa">
+              {options.map((o, i) => (
+                <button
+                  key={i}
+                  role="radio"
+                  aria-checked={i === picked.option}
+                  className={`btn small ${i === picked.option ? 'primary' : ''}`}
+                  onClick={() => setPicked({ ...picked, option: i })}
+                >
+                  {o.map((c, k) => (
+                    <span key={cardKey(c)} className="with-icon sc-chip-card">
+                      {k > 0 && '+'} {RANK_LABEL[c.rank]}
+                      <SuitIcon suit={c.suit} size={14} />
+                    </span>
+                  ))}
+                </button>
+              ))}
+            </div>
+          )}
+          <p className="sc-action-text">
+            {take.length
+              ? `${options.length > 1 ? 'Scegli la presa e conferma: ' : ''}prendi ${take.map(cardName).join(', ')}${take.length === view.table.length ? ' — Scopa!' : ''}`
+              : `Nessuna presa: cali ${cardName(picked.card)}`}
+          </p>
+          <div className="row">
+            <button className="btn" onClick={() => setPicked(null)}>
+              <X size={16} /> Annulla
+            </button>
+            <button className="btn primary" onClick={confirm}>
+              {take.length ? <Check size={16} /> : <Brush size={16} />} {take.length ? 'Prendi' : 'Cala'}
+            </button>
+          </div>
+        </div>
+      )}
+
     </div>
   );
 }
@@ -185,10 +198,8 @@ function Seat({ view, seat, name, teams, active }: { view: ScopaView; seat: numb
   const partner = teams && view.seat !== null && scopaSide(view.seat) === side;
   return (
     <div className={`sc-seat ${active ? 'active' : ''}`} style={{ ['--side' as string]: sideColor(side) }}>
-      <span className="sc-seat-name">
-        {name}
-        {partner && <span className="muted"> · compagno</span>}
-      </span>
+      <span className="sc-seat-name">{name}</span>
+      {partner && <span className="sc-partner muted">compagno</span>}
       <span className="sc-backs">
         {Array.from({ length: view.handCounts[seat] }, (_, i) => (
           <CardBack key={i} small />
@@ -204,7 +215,13 @@ function LastMove({ view, name }: { view: ScopaView; name: (seat: number) => str
   if (!last) return <p className="sc-last muted">Nuova smazzata: {name(view.turn)} inizia.</p>;
   return (
     <p className="sc-last" key={`${view.round}-${cardKey(last.card)}`}>
-      <b>{name(last.seat)}</b> {last.taken.length ? 'prende' : 'cala'}
+      {last.seat === view.seat ? (
+        <b>{last.taken.length ? 'Hai preso' : 'Hai calato'}</b>
+      ) : (
+        <>
+          <b>{name(last.seat)}</b> {last.taken.length ? 'prende' : 'cala'}
+        </>
+      )}
       {last.taken.length > 0 && (
         <span className="sc-mini">
           {last.taken.map((c) => (
