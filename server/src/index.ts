@@ -27,7 +27,14 @@ if (existsSync(dist)) {
 }
 
 const lobby = new Lobby({
-  changed: (room) => io.to(room.code).emit('room:update', room.view()),
+  // Ognuno riceve la propria vista: i giocatori non vedono i segreti altrui.
+  changed: (room) => {
+    for (const p of room.players) {
+      if (p.socketId) io.to(p.socketId).emit('room:update', room.view(p.id));
+    }
+    const publicView = room.view(null);
+    for (const s of room.spectators) io.to(s).emit('room:update', publicView);
+  },
   closed: (room) => {
     io.to(room.code).emit('room:closed', room.code);
     io.in(room.code).socketsLeave(room.code);
@@ -77,7 +84,7 @@ io.on('connection', (socket) => {
     lobby.unwatch(socket.id);
     upsertPlayer(playerId, cleanName(p?.name));
     enter(res.value.code);
-    socket.emit('room:update', res.value.view());
+    socket.emit('room:update', res.value.view(playerId));
     reply(ack, { ok: true, code: res.value.code });
   });
 
@@ -87,7 +94,7 @@ io.on('connection', (socket) => {
     lobby.unwatch(socket.id);
     upsertPlayer(playerId, cleanName(p?.name));
     enter(res.value.code);
-    socket.emit('room:update', res.value.view());
+    socket.emit('room:update', res.value.view(playerId));
     reply(ack, { ok: true, code: res.value.code, you: playerId });
   });
 
@@ -95,7 +102,7 @@ io.on('connection', (socket) => {
     const res = lobby.watch(socket.id, p?.code);
     if (!res.ok) return reply(ack, res);
     enter(res.value.code);
-    socket.emit('room:update', res.value.view());
+    socket.emit('room:update', res.value.view(null));
     reply(ack, { ok: true, code: res.value.code });
   });
 

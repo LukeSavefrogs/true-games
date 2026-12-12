@@ -28,4 +28,10 @@ export interface TurnBasedGame<S, M> {
   result(state: S): GameResult | null;
   /** Giocatori che partecipano alla partita (per assegnare i punti). */
   participants(state: S): PlayerId[];
+  /**
+   * Stato che può vedere `viewer` (null = spettatore): serve a nascondere le
+   * informazioni segrete, come le carte in mano agli altri o il mazzo.
+   * Se manca, tutti vedono tutto. Il server manda a ognuno solo la sua vista.
+   */
+  playerView?(state: S, viewer: PlayerId | null): unknown;
 }

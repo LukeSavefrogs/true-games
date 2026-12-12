@@ -42,7 +42,9 @@ export class Room {
     return this.players.find((p) => p.id === id);
   }
 
-  view(): RoomView {
+  /** Vista della stanza per un giocatore (null = spettatore). */
+  view(viewer: PlayerId | null): RoomView {
+    const { playerView } = this.game;
     return {
       code: this.code,
       gameId: this.gameId,
@@ -52,7 +54,7 @@ export class Room {
       maxPlayers: this.game.maxPlayers,
       spectators: this.spectators.size,
       status: this.status,
-      state: this.state,
+      state: this.state !== null && playerView ? playerView(this.state, viewer) : this.state,
       result: this.result,
     };
   }
