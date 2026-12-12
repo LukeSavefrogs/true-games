@@ -49,7 +49,7 @@ export function ScartinoTable({ view: v, name, canAct, you, onMove }: Props) {
         if (l.card.color === null) text += `: si gioca ${COLOR_NAMES[v.color]}`;
         if (l.victim !== undefined) {
           text += l.drew !== undefined
-            ? `. ${verb(l.victim, `peschi ${l.drew}`, `pesca ${l.drew}`)} e salta il turno`
+            ? `. ${verb(l.victim, `peschi ${l.drew} e salti`, `pesca ${l.drew} e salta`)} il turno`
             : `. ${verb(l.victim, 'salti', 'salta')} il turno`;
         }
         note = text;

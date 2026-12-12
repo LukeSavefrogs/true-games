@@ -40,7 +40,8 @@ function symbol(c: Card, size: number): ReactNode {
     case 'pesca2': return <span className="sc-plus">+2</span>;
     case 'cambia': return <Palette size={size} strokeWidth={2.4} />;
     case 'cambia4': return <span className="sc-plus">+4</span>;
-    default: return <span className="sc-num">{c.face}</span>;
+    // 6 e 9 sottolineati, per distinguerli nell'angolo capovolto.
+    default: return <span className={`sc-num ${c.face === 6 || c.face === 9 ? 'under' : ''}`}>{c.face}</span>;
   }
 }
 

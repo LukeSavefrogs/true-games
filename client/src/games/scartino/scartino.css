@@ -36,6 +36,7 @@
 }
 .sc-card.wild .sc-badge { background: #221d36; color: #fff; }
 .sc-num { font-size: calc(var(--card-w) * 0.42); font-weight: 900; line-height: 1; }
+.sc-num.under { text-decoration: underline; text-decoration-thickness: 0.08em; text-underline-offset: 0.08em; }
 .sc-plus { font-size: calc(var(--card-w) * 0.3); font-weight: 900; line-height: 1; letter-spacing: -0.04em; }
 .sc-badge svg:not(.sc-shape) { width: calc(var(--card-w) * 0.36); height: auto; }
 .sc-corner {
