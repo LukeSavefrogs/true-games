@@ -6,8 +6,8 @@ import './ludo.css';
 const STEP_MS = 120;
 
 /**
- * Le pedine avanzano una casella alla volta verso la posizione reale; quelle
- * mangiate tornano alla base dopo che chi le ha mangiate è arrivato.
+ * Pawns advance one square at a time toward their actual position; captured
+ * ones go back to base after the capturing pawn has arrived.
  */
 function useSteppedTokens(target: number[][]) {
   const [shown, setShown] = useState(target);
@@ -26,7 +26,7 @@ function useSteppedTokens(target: number[][]) {
             const to = target[i][j];
             if (p === to) return p;
             if (forward(p, to)) return p + 1;
-            return moving ? p : to; // uscite dalla base e pedine mangiate
+            return moving ? p : to; // leaving the base and captured pawns
           }),
         );
       });
@@ -39,7 +39,7 @@ function useSteppedTokens(target: number[][]) {
 
 interface Props {
   state: LudoState;
-  /** Pedine del giocatore di turno che si possono muovere. */
+  /** Movable pawns of the current player. */
   movable: number[];
   onToken: (token: number) => void;
 }
@@ -48,7 +48,7 @@ export function LudoBoard({ state, movable, onToken }: Props) {
   const tokens = useSteppedTokens(state.tokens);
   const turnColor = state.colors[state.turn];
 
-  // Pedine sulla stessa casella: si affiancano e rimpiccioliscono.
+  // Pawns on the same square: placed side by side and shrunk.
   const pieces = tokens.flatMap((toks, pl) =>
     toks.map((p, t) => ({ pl, t, color: state.colors[pl], point: tokenPoint(state.colors[pl], p, t) })),
   );
@@ -132,10 +132,10 @@ const PIPS: Record<number, number[]> = {
   6: [0, 2, 3, 5, 6, 8],
 };
 
-/** Durata dell'animazione del dado. */
+/** Duration of the dice animation. */
 export const DICE_MS = 600;
 
-/** true mentre il dado gira dopo un nuovo lancio (cambio di `rollKey`). */
+/** true while the die spins after a new roll (`rollKey` change). */
 export function useRolling(rollKey: number) {
   const [settled, setSettled] = useState(rollKey);
   useEffect(() => {
