@@ -181,3 +181,11 @@ input:focus { outline: 2px solid var(--accent); border-color: transparent; }
   border-radius: 16px; outline: 4px solid var(--turn-color, transparent); outline-offset: 4px;
   transition: outline-color 0.3s;
 }
+
+/* Varianti di regola */
+.game-options { border: 1px solid var(--line); border-radius: 12px; padding: 8px 12px 12px; margin: 0; text-align: left; display: grid; gap: 10px; width: 100%; }
+.game-options legend { padding: 0 6px; font-weight: 600; }
+.game-option { display: flex; gap: 10px; align-items: flex-start; cursor: pointer; }
+.game-option input { margin-top: 3px; width: 18px; height: 18px; padding: 0; flex: none; accent-color: var(--accent); }
+.game-option input:disabled { cursor: default; }
+.game-option small { display: block; font-size: .85em; }

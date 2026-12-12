@@ -46,5 +46,7 @@ export function useRoom(code: string, name: string) {
   const start = useCallback(() => run((s) => s.emitWithAck('game:start')), [run]);
   const sendMove = useCallback((move: unknown) => run((s) => s.emitWithAck('game:move', move)), [run]);
 
-  return { room, me, error, connected, start, sendMove };
+  const setOptions = useCallback((options: unknown) => run((s) => s.emitWithAck('room:options', { options })), [run]);
+
+  return { room, me, error, connected, start, sendMove, setOptions };
 }

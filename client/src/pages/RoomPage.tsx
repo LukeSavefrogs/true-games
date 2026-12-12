@@ -1,7 +1,8 @@
-import { joinNames, POINTS } from '@veroplay/shared';
+import { getGame, joinNames, POINTS } from '@veroplay/shared';
 import { ArrowLeft, Check, Crown, Eye, PartyPopper, Share2, Tv } from 'lucide-react';
 import { useState, type ReactNode } from 'react';
 import { Link, useNavigate, useParams } from 'react-router';
+import { GameOptionsForm } from '../components/GameOptionsForm';
 import { NameForm } from '../components/NameForm';
 import { findGame } from '../games';
 import { leaveRoom } from '../net/socket';
@@ -17,7 +18,7 @@ export function RoomPage() {
 
 function Room({ code, name }: { code: string; name: string }) {
   const navigate = useNavigate();
-  const { room, me, error, connected, start, sendMove } = useRoom(code, name);
+  const { room, me, error, connected, start, sendMove, setOptions } = useRoom(code, name);
   const [copied, setCopied] = useState(false);
 
   function exit() {
@@ -48,6 +49,13 @@ function Room({ code, name }: { code: string; name: string }) {
   const game = findGame(room.gameId);
   const isHost = room.hostId === me;
   const enough = room.players.length >= room.minPlayers;
+  const optionsForm = (
+    <GameOptionsForm
+      defs={getGame(room.gameId).options ?? []}
+      values={room.options}
+      onChange={isHost ? setOptions : undefined}
+    />
+  );
   const playerName = (id: string) => room.players.find((p) => p.id === id)?.name ?? '?';
 
   let banner: ReactNode = null;
@@ -99,6 +107,7 @@ function Room({ code, name }: { code: string; name: string }) {
 
       {room.status === 'lobby' && (
         <div className="card stack center">
+          {optionsForm}
           {enough ? (
             isHost ? (
               <button className="btn primary" onClick={start}>Inizia la partita</button>
@@ -116,6 +125,7 @@ function Room({ code, name }: { code: string; name: string }) {
       {banner && (
         <div className="card stack center">
           <p className="status done with-icon">{banner}</p>
+          {optionsForm}
           {isHost ? (
             <button className="btn primary" onClick={start} disabled={!enough}>Rivincita</button>
           ) : (
