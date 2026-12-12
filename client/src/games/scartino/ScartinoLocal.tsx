@@ -37,6 +37,7 @@ export function ScartinoLocal({ mode }: { mode: LocalMode }) {
     return (
       <div className="game-area sc-area">
         <div className="card stack center">
+          <GameOptionsForm defs={SCARTINO_OPTIONS} values={options} onChange={setOptions} />
           <h2>{vsCpu ? 'Quanti avversari?' : 'Quanti giocatori?'}</h2>
           <div className="row">
             {counts.map((n) => (
@@ -45,7 +46,6 @@ export function ScartinoLocal({ mode }: { mode: LocalMode }) {
               </button>
             ))}
           </div>
-          <GameOptionsForm defs={SCARTINO_OPTIONS} values={options} onChange={setOptions} />
           <p className="hint">
             Scarta una carta dello stesso colore o simbolo. Quando ti resta una carta grida «Scartino!», o chi ti coglie
             ti fa pescare 2 carte. Chi finisce le carte vince.
