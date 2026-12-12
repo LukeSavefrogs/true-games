@@ -1,4 +1,4 @@
-import { Bot, Globe, Users, type LucideIcon } from 'lucide-react';
+import { Bot, Globe, Tv, Users, type LucideIcon } from 'lucide-react';
 import { useEffect, useState, type FormEvent } from 'react';
 import { Link, useNavigate, useParams } from 'react-router';
 import { findGame } from '../games';
@@ -79,6 +79,15 @@ export function GamePage() {
           />
           <button className="btn" disabled={!name.trim() || code.trim().length < 4}>
             Entra
+          </button>
+          <button
+            type="button"
+            className="btn"
+            title="Guarda la partita su questo schermo, senza giocare"
+            disabled={code.trim().length < 4}
+            onClick={() => navigate(`/watch/${code.trim().toUpperCase()}`)}
+          >
+            <Tv size={18} /> Guarda
           </button>
         </form>
         {error && <p className="error">{error}</p>}

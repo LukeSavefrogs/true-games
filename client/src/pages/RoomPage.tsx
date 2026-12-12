@@ -1,7 +1,7 @@
 import { POINTS } from '@veroplay/shared';
-import { ArrowLeft, Check, Crown, PartyPopper, Share2 } from 'lucide-react';
+import { ArrowLeft, Check, Crown, Eye, PartyPopper, Share2, Tv } from 'lucide-react';
 import { useState, type ReactNode } from 'react';
-import { useNavigate, useParams } from 'react-router';
+import { Link, useNavigate, useParams } from 'react-router';
 import { NameForm } from '../components/NameForm';
 import { findGame } from '../games';
 import { leaveRoom } from '../net/socket';
@@ -68,9 +68,14 @@ function Room({ code, name }: { code: string; name: string }) {
         <span className="muted with-icon">
           {game && <game.icon size={16} />} {game?.name}
         </span>
-        <button className="room-code" onClick={share} title="Condividi">
-          {code} {copied ? <Check size={16} /> : <Share2 size={16} />}
-        </button>
+        <span className="row">
+          <Link to={`/watch/${code}`} target="_blank" className="room-code" title="Apri lo schermo spettatore">
+            <Tv size={16} />
+          </Link>
+          <button className="room-code" onClick={share} title="Condividi">
+            {code} {copied ? <Check size={16} /> : <Share2 size={16} />}
+          </button>
+        </span>
       </div>
       {!connected && <p className="error">Connessione persa, riconnessione…</p>}
 
@@ -86,6 +91,11 @@ function Room({ code, name }: { code: string; name: string }) {
           <li key={`empty-${i}`} className="empty">In attesa…</li>
         ))}
       </ul>
+      {room.spectators > 0 && (
+        <p className="hint with-icon">
+          <Eye size={14} /> {room.spectators === 1 ? '1 schermo spettatore' : `${room.spectators} schermi spettatore`}
+        </p>
+      )}
 
       {room.status === 'lobby' && (
         <div className="card stack center">
