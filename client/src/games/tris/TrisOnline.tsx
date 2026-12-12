@@ -8,7 +8,7 @@ export function TrisOnline({ room, me, sendMove }: OnlineGameProps) {
 
   const name = (id: string) => room.players.find((p) => p.id === id)?.name ?? '?';
   const current = tris.currentPlayer(state);
-  const myIndex = state.players.indexOf(me);
+  const myIndex = me ? state.players.indexOf(me) : -1;
 
   return (
     <div className="game-area">

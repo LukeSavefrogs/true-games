@@ -10,7 +10,8 @@ export type LocalMode = 'local' | 'cpu';
 
 export interface OnlineGameProps {
   room: RoomView;
-  me: PlayerId;
+  /** null = schermo spettatore: nessuna mossa possibile. */
+  me: PlayerId | null;
   sendMove: (move: unknown) => void;
 }
 
