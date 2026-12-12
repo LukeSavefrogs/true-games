@@ -1,0 +1,29 @@
+# yaml-language-server: $schema=https://render.com/schema/render.yaml.json
+
+# Render Blueprint: un solo servizio web gratuito (PWA + server di gioco).
+# Il piano free non ha disco: il database va su un servizio esterno,
+# indicato in DATABASE_URL (Turso o PostgreSQL), da impostare nella dashboard.
+services:
+  - type: web
+    name: veroplay
+    runtime: docker
+    plan: free
+    region: frankfurt
+    healthCheckPath: /health
+    autoDeploy: true
+    # Un'anteprima per ogni pull request, con un database SQLite usa e getta
+    # (vive quanto l'istanza): non tocca mai il database di produzione.
+    previews:
+      generation: automatic
+    envVars:
+      # production qui, preview nelle anteprime (il server lo deduce comunque
+      # da IS_PULL_REQUEST, che Render imposta sulle anteprime delle PR).
+      - key: ENVIRONMENT
+        value: production
+        previewValue: preview
+      - key: DATABASE_URL
+        sync: false
+        previewValue: file:/tmp/veroplay-preview.db
+      - key: DATABASE_AUTH_TOKEN
+        sync: false
+        previewValue: ""

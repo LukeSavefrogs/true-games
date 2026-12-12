@@ -6,7 +6,8 @@ import { fileURLToPath } from 'node:url';
 import express from 'express';
 import { Server } from 'socket.io';
 import type { Ack, ClientToServer, ServerToClient } from '@veroplay/shared';
-import { leaderboard, playerStats, recordGame, upsertPlayer } from './db';
+import { ENVIRONMENT } from './env';
+import { initDb, leaderboard, playerStats, recordGame, upsertPlayer } from './db';
 import { cleanName, Lobby } from './lobby';
 
 const PORT = Number(process.env.PORT ?? 3001);
@@ -44,9 +45,10 @@ const lobby = new Lobby({
       room.gameId,
       participants.map((playerId) => ({
         playerId,
+        name: room.player(playerId)?.name ?? 'Giocatore',
         outcome: result.winners.length === 0 ? 'draw' : result.winners.includes(playerId) ? 'win' : 'loss',
       })),
-    );
+    ).catch((e) => console.error('Salvataggio risultati fallito', e));
   },
 });
 
@@ -82,7 +84,7 @@ io.on('connection', (socket) => {
     const res = lobby.create(playerId, socket.id, p?.name, p?.gameId);
     if (!res.ok) return reply(ack, res);
     lobby.unwatch(socket.id);
-    upsertPlayer(playerId, cleanName(p?.name));
+    void upsertPlayer(playerId, cleanName(p?.name)).catch((e) => console.error('Salvataggio giocatore fallito', e));
     enter(res.value.code);
     socket.emit('room:update', res.value.view(playerId));
     reply(ack, { ok: true, code: res.value.code });
@@ -92,7 +94,7 @@ io.on('connection', (socket) => {
     const res = lobby.join(playerId, socket.id, p?.name, p?.code);
     if (!res.ok) return reply(ack, res);
     lobby.unwatch(socket.id);
-    upsertPlayer(playerId, cleanName(p?.name));
+    void upsertPlayer(playerId, cleanName(p?.name)).catch((e) => console.error('Salvataggio giocatore fallito', e));
     enter(res.value.code);
     socket.emit('room:update', res.value.view(playerId));
     reply(ack, { ok: true, code: res.value.code, you: playerId });
@@ -127,13 +129,23 @@ io.on('connection', (socket) => {
     reply(ack, error ? { ok: false, error } : { ok: true });
   });
 
-  socket.on('stats:leaderboard', (p, ack) => {
+  socket.on('stats:leaderboard', async (p, ack) => {
     const gameId = typeof p?.gameId === 'string' ? p.gameId : null;
-    reply(ack, { ok: true, rows: leaderboard(gameId) });
+    try {
+      reply(ack, { ok: true, rows: await leaderboard(gameId) });
+    } catch (e) {
+      console.error('Classifica non disponibile', e);
+      reply(ack, { ok: false, error: 'Classifica non disponibile' });
+    }
   });
 
-  socket.on('stats:me', (ack) => {
-    reply(ack, { ok: true, stats: playerStats(playerId) });
+  socket.on('stats:me', async (ack) => {
+    try {
+      reply(ack, { ok: true, stats: await playerStats(playerId) });
+    } catch (e) {
+      console.error('Statistiche non disponibili', e);
+      reply(ack, { ok: false, error: 'Statistiche non disponibili' });
+    }
   });
 
   socket.on('disconnect', () => {
@@ -142,4 +154,5 @@ io.on('connection', (socket) => {
   });
 });
 
-httpServer.listen(PORT, () => console.log(`veroPlay server su :${PORT}`));
+await initDb();
+httpServer.listen(PORT, () => console.log(`veroPlay server su :${PORT} (${ENVIRONMENT})`));

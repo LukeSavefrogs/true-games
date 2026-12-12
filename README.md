@@ -41,4 +41,48 @@ Chiunque abbia il link può entrare.
 
 ## Dati
 
-Le classifiche sono salvate in `data/` (esclusa da git): `dev.db` per lo sviluppo, `veroplay.db` per la condivisione pubblica. Per un backup basta copiare la cartella a container fermi.
+Il server funziona con SQLite, Turso o PostgreSQL (tramite [Drizzle](https://orm.drizzle.team)); si sceglie con `DATABASE_URL`:
+
+| `DATABASE_URL` | Database |
+|---|---|
+| non impostata | file SQLite `DB_FILE` (default `data/veroplay.db`) |
+| `file:percorso.db` | file SQLite |
+| `libsql://….turso.io` | Turso, con il token in `DATABASE_AUTH_TOKEN` |
+| `postgres://…` | PostgreSQL (es. Neon, Supabase) |
+
+### Schema e migrazioni
+
+Le tabelle sono descritte in TypeScript in `server/src/schema/`, una volta per SQLite/Turso (`sqlite.ts`) e una per PostgreSQL (`pg.ts`), da tenere uguali. Da lì Drizzle ricava i tipi delle query e genera le migrazioni SQL in `server/drizzle/sqlite` e `server/drizzle/pg`. All'avvio il server applica da solo quelle mancanti, quindi basta un deploy per aggiornare il database.
+
+Per cambiare il database:
+
+1. modifica **entrambi** i file in `server/src/schema/`;
+2. genera le migrazioni (una per database, con lo stesso nome):
+   ```sh
+   docker compose run --rm deps npm run db:generate -w server -- add_player_avatar
+   ```
+3. controlla l'SQL generato e fai il commit di schema e migrazioni insieme.
+
+`npm run typecheck` fallisce se i due schemi non coincidono o se manca una migrazione. Per aggiornare un database senza avviare il server c'è `npm run db:migrate -w server`.
+
+Le migrazioni vanno solo avanti: una migrazione già pubblicata non si modifica e non si annulla. Per tornare indietro si cambia lo schema e se ne genera una nuova.
+
+In locale le classifiche sono salvate in `data/` (esclusa da git): `dev.db` per lo sviluppo, `veroplay.db` per la condivisione pubblica. Per un backup basta copiare la cartella a container fermi.
+
+Per copiare giocatori e risultati in un altro database (vuoto):
+
+```sh
+docker compose run --rm deps npm run db:copy -w server -- file:data/veroplay.db libsql://….turso.io
+```
+
+Con Turso il token di destinazione va in `TO_AUTH_TOKEN` (quello di origine in `FROM_AUTH_TOKEN`).
+
+## Deploy su Render
+
+`render.yaml` descrive un servizio web Docker sul piano gratuito. Su Render: **New → Blueprint**, scegli il repository, poi imposta `DATABASE_URL` (e `DATABASE_AUTH_TOKEN` per Turso). Ogni push su `main` fa un nuovo deploy.
+
+Sul piano gratuito il servizio si addormenta dopo un periodo senza visite: il primo accesso successivo impiega circa un minuto.
+
+Ogni pull request ha un'anteprima su Render con un database SQLite temporaneo (`/tmp/veroplay-preview.db`), che sparisce con l'istanza: i dati di prova non finiscono mai nel database di produzione. Il server lo garantisce anche da sé: con `ENVIRONMENT=preview` ignora `DATABASE_URL`.
+
+La variabile `ENVIRONMENT` vale `production` (default) o `preview`. Le anteprime delle pull request sono sempre `preview`, anche se ereditano `ENVIRONMENT=production` dal servizio principale: il server lo deduce da `IS_PULL_REQUEST=true`, che Render imposta su di esse. Nel codice si legge da `server/src/env.ts`.
