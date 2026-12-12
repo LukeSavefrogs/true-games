@@ -20,7 +20,7 @@ app.get('/health', (_req, res) => {
   res.send('ok');
 });
 
-// In produzione il server serve anche la PWA compilata.
+// In production the server also serves the built PWA.
 const dist = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../../client/dist');
 if (existsSync(dist)) {
   app.use(express.static(dist));
@@ -28,7 +28,7 @@ if (existsSync(dist)) {
 }
 
 const lobby = new Lobby({
-  // Ognuno riceve la propria vista: i giocatori non vedono i segreti altrui.
+  // Everyone gets their own view: players don't see others' secrets.
   changed: (room) => {
     for (const p of room.players) {
       if (p.socketId) io.to(p.socketId).emit('room:update', room.view(p.id));
@@ -48,13 +48,13 @@ const lobby = new Lobby({
         name: room.player(playerId)?.name ?? 'Giocatore',
         outcome: result.winners.length === 0 ? 'draw' : result.winners.includes(playerId) ? 'win' : 'loss',
       })),
-    ).catch((e) => console.error('Salvataggio risultati fallito', e));
+    ).catch((e) => console.error('Saving results failed', e));
   },
 });
 
 /**
- * Il client invia un token segreto (salvato nel browser); l'id pubblico del
- * giocatore ne è l'hash, così chi vede l'id non può impersonarlo.
+ * The client sends a secret token (stored in the browser); the player's public
+ * id is its hash, so whoever sees the id can't impersonate them.
  */
 io.use((socket, next) => {
   const token: unknown = socket.handshake.auth?.token;
@@ -84,7 +84,7 @@ io.on('connection', (socket) => {
     const res = lobby.create(playerId, socket.id, p?.name, p?.gameId);
     if (!res.ok) return reply(ack, res);
     lobby.unwatch(socket.id);
-    void upsertPlayer(playerId, cleanName(p?.name)).catch((e) => console.error('Salvataggio giocatore fallito', e));
+    void upsertPlayer(playerId, cleanName(p?.name)).catch((e) => console.error('Saving player failed', e));
     enter(res.value.code);
     socket.emit('room:update', res.value.view(playerId));
     reply(ack, { ok: true, code: res.value.code });
@@ -94,7 +94,7 @@ io.on('connection', (socket) => {
     const res = lobby.join(playerId, socket.id, p?.name, p?.code);
     if (!res.ok) return reply(ack, res);
     lobby.unwatch(socket.id);
-    void upsertPlayer(playerId, cleanName(p?.name)).catch((e) => console.error('Salvataggio giocatore fallito', e));
+    void upsertPlayer(playerId, cleanName(p?.name)).catch((e) => console.error('Saving player failed', e));
     enter(res.value.code);
     socket.emit('room:update', res.value.view(playerId));
     reply(ack, { ok: true, code: res.value.code, you: playerId });
@@ -134,7 +134,7 @@ io.on('connection', (socket) => {
     try {
       reply(ack, { ok: true, rows: await leaderboard(gameId) });
     } catch (e) {
-      console.error('Classifica non disponibile', e);
+      console.error('Leaderboard unavailable', e);
       reply(ack, { ok: false, error: 'Classifica non disponibile' });
     }
   });
@@ -143,7 +143,7 @@ io.on('connection', (socket) => {
     try {
       reply(ack, { ok: true, stats: await playerStats(playerId) });
     } catch (e) {
-      console.error('Statistiche non disponibili', e);
+      console.error('Stats unavailable', e);
       reply(ack, { ok: false, error: 'Statistiche non disponibili' });
     }
   });
@@ -155,4 +155,4 @@ io.on('connection', (socket) => {
 });
 
 await initDb();
-httpServer.listen(PORT, () => console.log(`veroPlay server su :${PORT} (${ENVIRONMENT})`));
+httpServer.listen(PORT, () => console.log(`veroPlay server on :${PORT} (${ENVIRONMENT})`));

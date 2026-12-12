@@ -1,6 +1,6 @@
 import { defineConfig } from 'drizzle-kit';
 
-// Migrazioni per sqlite: `npm run db:generate -w server` le crea da src/schema/sqlite.ts.
+// SQLite migrations: `npm run db:generate -w server` creates them from src/schema/sqlite.ts.
 export default defineConfig({
   dialect: 'sqlite',
   schema: './src/schema/sqlite.ts',

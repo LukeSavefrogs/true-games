@@ -13,33 +13,33 @@ import { isPreview } from './env';
 import * as pgSchema from './schema/pg';
 import * as sqliteSchema from './schema/sqlite';
 
-/** Le anteprime (ENVIRONMENT=preview) usano sempre un file SQLite temporaneo, anche se DATABASE_URL punta alla produzione. */
+/** Previews (ENVIRONMENT=preview) always use a temporary SQLite file, even if DATABASE_URL points to production. */
 const PREVIEW_DB = 'file:/tmp/veroplay-preview.db';
 
 const migrations = (dialect: 'sqlite' | 'pg') =>
   fileURLToPath(new URL(`../drizzle/${dialect}`, import.meta.url));
 
 /**
- * Le query si scrivono una volta sola, con i tipi dello schema SQLite: il
- * costruttore di query di Drizzle è lo stesso per PostgreSQL, che usa le
- * tabelle gemelle di schema/pg.ts (verificate uguali da `db:check`).
+ * Queries are written once, with the SQLite schema types: Drizzle's query
+ * builder is the same for PostgreSQL, which uses the twin tables of
+ * schema/pg.ts (checked to match by `db:check`).
  */
 type Db = LibSQLDatabase<typeof sqliteSchema>;
 
 export interface Connection {
   db: Db;
   tables: typeof sqliteSchema;
-  /** Applica le migrazioni mancanti del dialetto giusto. */
+  /** Applies the pending migrations of the right dialect. */
   migrate(): Promise<void>;
   close(): Promise<void>;
 }
 
 /**
- * Il database si sceglie con DATABASE_URL:
- * - `postgres://…` → PostgreSQL (es. Neon, Supabase)
+ * The database is chosen with DATABASE_URL:
+ * - `postgres://…` → PostgreSQL (e.g. Neon, Supabase)
  * - `libsql://…`   → Turso (token in DATABASE_AUTH_TOKEN)
- * - `file:…`       → file SQLite locale
- * Senza DATABASE_URL si usa il file DB_FILE (default data/veroplay.db).
+ * - `file:…`       → local SQLite file
+ * Without DATABASE_URL the DB_FILE file is used (default data/veroplay.db).
  */
 export function connect(
   url = isPreview ? PREVIEW_DB : process.env.DATABASE_URL || `file:${process.env.DB_FILE ?? 'data/veroplay.db'}`,
@@ -70,16 +70,16 @@ const conn = connect();
 const { db } = conn;
 const { players, results } = conn.tables;
 
-/** Data e ora UTC nel formato di SQLite (`YYYY-MM-DD HH:MM:SS`), uguale per tutti i database. */
+/** UTC date and time in SQLite format (`YYYY-MM-DD HH:MM:SS`), the same for all databases. */
 const now = () => new Date().toISOString().replace('T', ' ').slice(0, 19);
 
-/** Aggiorna il database con le migrazioni mancanti. Va chiamata prima di usarlo. */
+/** Updates the database with the pending migrations. Must be called before using it. */
 export async function initDb() {
-  if (isPreview) console.log('Anteprima: database temporaneo', PREVIEW_DB);
+  if (isPreview) console.log('Preview: temporary database', PREVIEW_DB);
   await conn.migrate();
 }
 
-// Somme portabili: in PostgreSQL SUM restituisce bigint, che arriva come stringa.
+// Portable sums: in PostgreSQL SUM returns bigint, which arrives as a string.
 const total = (expr: SQL) => sql<number>`COALESCE(SUM(${expr}), 0)`.mapWith(Number);
 const stats = () => ({
   points: total(sql`${results.points}`),
@@ -96,9 +96,9 @@ export async function upsertPlayer(id: PlayerId, name: string) {
 }
 
 /**
- * Registra i risultati di una partita con un solo INSERT (tutto o niente).
- * Prima si assicura che i giocatori esistano: il loro salvataggio all'ingresso
- * nella stanza potrebbe non essere ancora finito.
+ * Records a game's results with a single INSERT (all or nothing).
+ * First it makes sure the players exist: saving them when they joined the
+ * room might not have finished yet.
  */
 export async function recordGame(
   gameId: string,

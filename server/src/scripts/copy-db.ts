@@ -1,18 +1,18 @@
 /**
- * Copia giocatori e risultati da un database a un altro (es. dal file SQLite
- * locale a Turso o PostgreSQL). Il database di destinazione deve essere vuoto.
+ * Copies players and results from one database to another (e.g. from the local
+ * SQLite file to Turso or PostgreSQL). The target database must be empty.
  *
- *   npm run db:copy -w server -- <da> <a>
+ *   npm run db:copy -w server -- <from> <to>
  *
- * Gli indirizzi sono come DATABASE_URL (file:…, libsql://…, postgres://…).
- * I token di Turso si passano con FROM_AUTH_TOKEN e TO_AUTH_TOKEN.
+ * The addresses are like DATABASE_URL (file:…, libsql://…, postgres://…).
+ * Turso tokens are passed with FROM_AUTH_TOKEN and TO_AUTH_TOKEN.
  */
 import { count } from 'drizzle-orm';
 import { connect } from '../db';
 
 const [fromUrl, toUrl] = process.argv.slice(2);
 if (!fromUrl || !toUrl) {
-  console.error('Uso: npm run db:copy -w server -- <da> <a>');
+  console.error('Usage: npm run db:copy -w server -- <from> <to>');
   process.exit(1);
 }
 
@@ -21,7 +21,7 @@ const to = connect(toUrl, process.env.TO_AUTH_TOKEN);
 try {
   await to.migrate();
   const [already] = await to.db.select({ n: count() }).from(to.tables.results);
-  if ((already?.n ?? 0) > 0) throw new Error('Il database di destinazione contiene già dei risultati: copia annullata.');
+  if ((already?.n ?? 0) > 0) throw new Error('The target database already contains results: copy aborted.');
 
   const players = await from.db.select().from(from.tables.players);
   const results = await from.db
@@ -41,7 +41,7 @@ try {
   for (let i = 0; i < results.length; i += 100) {
     await to.db.insert(to.tables.results).values(results.slice(i, i + 100));
   }
-  console.log(`Copiati ${players.length} giocatori e ${results.length} risultati.`);
+  console.log(`Copied ${players.length} players and ${results.length} results.`);
 } catch (e) {
   console.error(e instanceof Error ? e.message : e);
   process.exitCode = 1;

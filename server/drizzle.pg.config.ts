@@ -1,6 +1,6 @@
 import { defineConfig } from 'drizzle-kit';
 
-// Migrazioni per postgresql: `npm run db:generate -w server` le crea da src/schema/pg.ts.
+// PostgreSQL migrations: `npm run db:generate -w server` creates them from src/schema/pg.ts.
 export default defineConfig({
   dialect: 'postgresql',
   schema: './src/schema/pg.ts',

@@ -1,8 +1,8 @@
 import { sql } from 'drizzle-orm';
 import { check, index, integer, sqliteTable, text } from 'drizzle-orm/sqlite-core';
 
-// Schema per SQLite e Turso. Deve restare uguale a ./pg.ts (stesse tabelle e
-// colonne): lo verifica `npm run db:check -w server`.
+// SQLite and Turso schema. Must stay identical to ./pg.ts (same tables and
+// columns): checked by `npm run db:check -w server`.
 
 export const players = sqliteTable('players', {
   id: text('id').primaryKey(),
