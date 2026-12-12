@@ -1,6 +1,8 @@
 import {
+  defaultOptions,
   rubamazzo,
   rubamazzoCpuMove,
+  type GameOptions,
   type PlayerId,
   type RubamazzoMove,
   type RubamazzoState,
@@ -9,6 +11,7 @@ import {
 import { Hand } from 'lucide-react';
 import { useEffect, useState } from 'react';
 import type { LocalMode } from '..';
+import { GameOptionsForm } from '../../components/GameOptionsForm';
 import { RubamazzoTable } from './RubamazzoTable';
 
 const CPU_DELAY = 1000;
@@ -19,6 +22,7 @@ export function RubamazzoLocal({ mode }: { mode: LocalMode }) {
   const vsCpu = mode === 'cpu';
   const options = vsCpu ? [1, 2, 3] : [2, 3, 4];
   const [count, setCount] = useState<number | null>(null);
+  const [rules, setRules] = useState<GameOptions>(() => defaultOptions(rubamazzo.options));
 
   if (count === null) {
     return (
@@ -36,6 +40,7 @@ export function RubamazzoLocal({ mode }: { mode: LocalMode }) {
             Gioca una carta: se è uguale alla cima del mazzetto di un avversario glielo rubi, se è uguale a una carta in
             tavola la prendi. Vince chi finisce con il mazzetto più grande.
           </p>
+          <GameOptionsForm defs={rubamazzo.options ?? []} values={rules} onChange={setRules} />
         </div>
       </div>
     );
@@ -44,12 +49,19 @@ export function RubamazzoLocal({ mode }: { mode: LocalMode }) {
   const ids = vsCpu
     ? ['tu', ...Array.from({ length: count }, (_, i) => `cpu${i + 1}`)]
     : Array.from({ length: count }, (_, i) => `p${i + 1}`);
-  return <RubamazzoLocalGame key={ids.join()} ids={ids} vsCpu={vsCpu} onChange={() => setCount(null)} />;
+  return <RubamazzoLocalGame key={ids.join()} ids={ids} rules={rules} vsCpu={vsCpu} onChange={() => setCount(null)} />;
 }
 
-function RubamazzoLocalGame({ ids, vsCpu, onChange }: { ids: PlayerId[]; vsCpu: boolean; onChange: () => void }) {
+interface GameProps {
+  ids: PlayerId[];
+  rules: GameOptions;
+  vsCpu: boolean;
+  onChange: () => void;
+}
+
+function RubamazzoLocalGame({ ids, rules, vsCpu, onChange }: GameProps) {
   const [round, setRound] = useState(0);
-  const [state, setState] = useState<RubamazzoState>(() => rubamazzo.setup(ids));
+  const [state, setState] = useState<RubamazzoState>(() => rubamazzo.setup(ids, rules));
   const [score, setScore] = useState<Record<string, number>>({});
   /** Sullo stesso dispositivo: di chi è la mano scoperta adesso. */
   const [revealed, setRevealed] = useState<PlayerId | null>(null);
@@ -93,7 +105,7 @@ function RubamazzoLocalGame({ ids, vsCpu, onChange }: { ids: PlayerId[]; vsCpu: 
     setRound(r);
     // A ogni rivincita inizia il giocatore successivo.
     const shift = r % ids.length;
-    setState(rubamazzo.setup([...ids.slice(shift), ...ids.slice(0, shift)]));
+    setState(rubamazzo.setup([...ids.slice(shift), ...ids.slice(0, shift)], rules));
     setRevealed(null);
   }
 
@@ -136,7 +148,7 @@ function RubamazzoLocalGame({ ids, vsCpu, onChange }: { ids: PlayerId[]; vsCpu: 
         </button>
       )}
       <button className="btn" onClick={onChange}>
-        {vsCpu ? 'Cambia numero di avversari' : 'Cambia numero di giocatori'}
+        {vsCpu ? 'Cambia avversari o regole' : 'Cambia giocatori o regole'}
       </button>
       {vsCpu && <p className="hint">Le partite contro la CPU non assegnano punti in classifica.</p>}
     </div>
