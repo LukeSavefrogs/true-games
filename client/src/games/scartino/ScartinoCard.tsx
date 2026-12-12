@@ -1,0 +1,99 @@
+import type { ScartinoCard as Card } from '@veroplay/shared';
+import { Ban, Palette, Repeat2 } from 'lucide-react';
+import type { CSSProperties, ReactNode } from 'react';
+import './scartino.css';
+
+export const COLOR_NAMES = ['viola', 'rosa', 'ciano', 'arancio'] as const;
+
+/** Ogni colore ha anche una forma, per distinguerli senza i colori. */
+export function ColorShape({ color, size = 12 }: { color: number; size?: number }) {
+  const shapes = [
+    <circle key="c" cx="6" cy="6" r="5" />,
+    <path key="d" d="M6 0.5 11.5 6 6 11.5 0.5 6Z" />,
+    <path key="t" d="M6 0.8 11.4 11H0.6Z" />,
+    <rect key="s" x="1" y="1" width="10" height="10" rx="1.5" />,
+  ];
+  return (
+    <svg className="sc-shape" width={size} height={size} viewBox="0 0 12 12" aria-hidden>
+      {shapes[color]}
+    </svg>
+  );
+}
+
+export function cardName(c: Card): string {
+  const color = c.color === null ? '' : ` ${COLOR_NAMES[c.color]}`;
+  switch (c.face) {
+    case 'salta': return `Salta${color}`;
+    case 'inverti': return `Inverti${color}`;
+    case 'pesca2': return `Pesca 2${color}`;
+    case 'cambia': return 'Cambia colore';
+    case 'cambia4': return 'Cambia colore + Pesca 4';
+    default: return `${c.face}${color}`;
+  }
+}
+
+/** Simbolo della carta: numero, icona o "+2"/"+4". */
+function symbol(c: Card, size: number): ReactNode {
+  switch (c.face) {
+    case 'salta': return <Ban size={size} strokeWidth={2.6} />;
+    case 'inverti': return <Repeat2 size={size} strokeWidth={2.6} />;
+    case 'pesca2': return <span className="sc-plus">+2</span>;
+    case 'cambia': return <Palette size={size} strokeWidth={2.4} />;
+    case 'cambia4': return <span className="sc-plus">+4</span>;
+    default: return <span className="sc-num">{c.face}</span>;
+  }
+}
+
+interface Props {
+  card: Card;
+  /** Colore scelto (mostrato sulle carte Cambia colore in cima agli scarti). */
+  chosen?: number;
+  playable?: boolean;
+  dim?: boolean;
+  onClick?: () => void;
+  className?: string;
+  style?: CSSProperties;
+}
+
+export function CardFace({ card, chosen, playable, dim, onClick, className = '', style }: Props) {
+  const wild = card.color === null;
+  const cls = `sc-card ${wild ? 'wild' : `k${card.color}`} ${playable ? 'playable' : ''} ${dim ? 'dim' : ''} ${className}`;
+  const inner = (
+    <>
+      <span className="sc-corner tl">
+        {symbol(card, 14)}
+        {!wild && <ColorShape color={card.color!} size={9} />}
+      </span>
+      <span className="sc-badge">
+        {symbol(card, 30)}
+        {card.face === 'cambia4' && <Palette size={16} strokeWidth={2.4} />}
+      </span>
+      <span className="sc-corner br">
+        {symbol(card, 14)}
+        {!wild && <ColorShape color={card.color!} size={9} />}
+      </span>
+      {wild && chosen !== undefined && <span className={`sc-chosen k${chosen}`} />}
+    </>
+  );
+  if (onClick) {
+    return (
+      <button type="button" className={cls} style={style} onClick={onClick} aria-label={cardName(card)}>
+        {inner}
+      </button>
+    );
+  }
+  return (
+    <div className={cls} style={style} role="img" aria-label={cardName(card)}>
+      {inner}
+    </div>
+  );
+}
+
+/** Dorso della carta, con il monogramma "S". */
+export function CardBack({ small = false }: { small?: boolean }) {
+  return (
+    <div className={`sc-card sc-back ${small ? 'small' : ''}`} aria-hidden>
+      <span className="sc-mono">S</span>
+    </div>
+  );
+}
