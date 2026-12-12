@@ -1,0 +1,179 @@
+import { createHash, randomBytes, scrypt as scryptCb, timingSafeEqual, type ScryptOptions } from 'node:crypto';
+import express, { type Request, type Response } from 'express';
+import type { Account } from '@veroplay/shared';
+import { accountById, accountByLogin, accountTaken, addSession, createAccount, deleteSession, sessionUser } from './db';
+
+/*
+ * Accounts are optional: every browser has a secret token, and without an
+ * account the player id is derived from it (guest). Registering turns the
+ * current guest into an account, keeping its points; logging in on another
+ * device stores a new token in `sessions`, mapped to the account.
+ */
+
+const sha256 = (s: string) => createHash('sha256').update(s).digest('hex');
+
+/** Player id of a guest token (the first 16 hex chars of its hash, as before accounts). */
+const guestId = (token: string) => sha256(token).slice(0, 16);
+
+export const isValidToken = (token: unknown): token is string =>
+  typeof token === 'string' && token.length >= 16 && token.length <= 128;
+
+/** Player id for a browser token: its account if logged in, otherwise a guest id. */
+export async function resolvePlayer(token: string): Promise<string> {
+  const userId = await sessionUser(sha256(token));
+  if (userId) return userId;
+  const id = guestId(token);
+  // A guest token that became an account and then logged out must not keep
+  // access to it: it gets a fresh guest id instead.
+  return (await accountById(id)) ? guestId(`guest:${token}`) : id;
+}
+
+// --- Passwords (scrypt, no extra dependencies) ---
+
+const SCRYPT = { N: 16384, r: 8, p: 1, keylen: 64 };
+
+function scrypt(password: string, salt: Buffer, keylen: number, options: ScryptOptions) {
+  return new Promise<Buffer>((resolve, reject) =>
+    scryptCb(password, salt, keylen, options, (err, key) => (err ? reject(err) : resolve(key))),
+  );
+}
+
+async function hashPassword(password: string) {
+  const salt = randomBytes(16);
+  const key = await scrypt(password, salt, SCRYPT.keylen, SCRYPT);
+  return `scrypt$${SCRYPT.N}$${SCRYPT.r}$${SCRYPT.p}$${salt.toString('base64')}$${key.toString('base64')}`;
+}
+
+async function checkPassword(password: string, stored: string) {
+  const [scheme, N, r, p, salt, hash] = stored.split('$');
+  if (scheme !== 'scrypt' || !salt || !hash) return false;
+  const expected = Buffer.from(hash, 'base64');
+  const key = await scrypt(password, Buffer.from(salt, 'base64'), expected.length, {
+    N: Number(N),
+    r: Number(r),
+    p: Number(p),
+  });
+  return timingSafeEqual(key, expected);
+}
+
+// A fixed hash to compare against when the account doesn't exist, so the
+// response time doesn't reveal which usernames are registered.
+const dummyHash = hashPassword(randomBytes(16).toString('hex'));
+
+// --- Validation (messages are shown to players: Italian) ---
+
+const USERNAME = /^[a-zA-Z0-9_]{3,20}$/;
+const EMAIL = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+
+function validate(body: Record<string, unknown>) {
+  const username = typeof body.username === 'string' ? body.username.trim() : '';
+  const email = typeof body.email === 'string' ? body.email.trim().toLowerCase() : '';
+  const password = typeof body.password === 'string' ? body.password : '';
+  if (!USERNAME.test(username)) return { error: 'Il nome utente deve avere 3-20 caratteri tra lettere, numeri e _' };
+  if (email.length > 254 || !EMAIL.test(email)) return { error: 'Email non valida' };
+  if (password.length < 8) return { error: 'La password deve avere almeno 8 caratteri' };
+  if (password.length > 200) return { error: 'Password troppo lunga' };
+  return { username, email, password };
+}
+
+// --- Brute-force protection: at most 10 failed logins per IP+login every 15 minutes ---
+
+const WINDOW_MS = 15 * 60 * 1000;
+const MAX_FAILURES = 10;
+const failures = new Map<string, { count: number; since: number }>();
+
+function tooManyFailures(key: string) {
+  const f = failures.get(key);
+  if (f && Date.now() - f.since > WINDOW_MS) failures.delete(key);
+  return (failures.get(key)?.count ?? 0) >= MAX_FAILURES;
+}
+
+function recordFailure(key: string) {
+  const f = failures.get(key);
+  if (f) f.count++;
+  else failures.set(key, { count: 1, since: Date.now() });
+}
+
+setInterval(() => {
+  for (const [key, f] of failures) if (Date.now() - f.since > WINDOW_MS) failures.delete(key);
+}, WINDOW_MS).unref();
+
+// --- HTTP API ---
+
+/** Browser token from `Authorization: Bearer <token>`. */
+function bearer(req: Request) {
+  const token = req.get('authorization')?.match(/^Bearer (.+)$/)?.[1];
+  return isValidToken(token) ? token : null;
+}
+
+const fail = (res: Response, status: number, error: string) => res.status(status).json({ ok: false, error });
+
+export const authRouter = express.Router();
+authRouter.use(express.json({ limit: '10kb' }));
+
+/** Current account (null for guests). */
+authRouter.get('/me', async (req, res) => {
+  const token = bearer(req);
+  if (!token) return fail(res, 401, 'Token mancante');
+  const userId = await sessionUser(sha256(token));
+  const account: Account | null = userId ? await accountById(userId) : null;
+  res.json({ ok: true, account });
+});
+
+/** Turns the current guest (and its points) into an account. */
+authRouter.post('/register', async (req, res) => {
+  const token = bearer(req);
+  if (!token) return fail(res, 401, 'Token mancante');
+  const input = validate(req.body ?? {});
+  if ('error' in input) return fail(res, 400, input.error!);
+  if (await sessionUser(sha256(token))) return fail(res, 409, 'Hai già un account: esci prima di crearne un altro');
+
+  const taken = await accountTaken(input.username, input.email);
+  if (taken.username) return fail(res, 409, 'Nome utente già in uso');
+  if (taken.email) return fail(res, 409, 'Email già registrata');
+
+  const id = await resolvePlayer(token);
+  try {
+    await createAccount({ id, username: input.username, email: input.email, passwordHash: await hashPassword(input.password) }, sha256(token));
+  } catch (e) {
+    // Lost a race with another registration using the same name or email.
+    console.error('Registration failed', e);
+    return fail(res, 409, 'Nome utente o email già in uso');
+  }
+  res.json({ ok: true, account: { username: input.username, email: input.email } satisfies Account });
+});
+
+/** Logs in with username or email; returns a new token for this browser. */
+authRouter.post('/login', async (req, res) => {
+  const login = typeof req.body?.login === 'string' ? req.body.login.trim() : '';
+  const password = typeof req.body?.password === 'string' ? req.body.password : '';
+  if (!login || !password || password.length > 200) return fail(res, 400, 'Inserisci nome utente o email e password');
+
+  const key = `${req.ip}|${login.toLowerCase()}`;
+  if (tooManyFailures(key)) return fail(res, 429, 'Troppi tentativi: riprova tra qualche minuto');
+
+  const account = await accountByLogin(login);
+  const ok = await checkPassword(password, account?.passwordHash ?? (await dummyHash));
+  if (!account || !ok) {
+    recordFailure(key);
+    return fail(res, 401, 'Credenziali non valide');
+  }
+  failures.delete(key);
+
+  const token = randomBytes(32).toString('hex');
+  await addSession(sha256(token), account.id);
+  res.json({ ok: true, token, account: { username: account.username, email: account.email } satisfies Account });
+});
+
+/** Logs this browser out; the client then switches to a new guest token. */
+authRouter.post('/logout', async (req, res) => {
+  const token = bearer(req);
+  if (token) await deleteSession(sha256(token));
+  res.json({ ok: true });
+});
+
+// Database errors become a generic message instead of crashing the request.
+authRouter.use((err: unknown, _req: Request, res: Response, _next: express.NextFunction) => {
+  console.error('Auth request failed', err);
+  fail(res, 500, 'Servizio non disponibile, riprova');
+});

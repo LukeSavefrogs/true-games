@@ -30,6 +30,7 @@ export default defineConfig({
     watch: { usePolling: process.env.VITE_POLLING === 'true' },
     proxy: {
       '/socket.io': { target: process.env.SERVER_URL ?? 'http://localhost:3001', ws: true },
+      '/api': { target: process.env.SERVER_URL ?? 'http://localhost:3001' },
     },
   },
 });

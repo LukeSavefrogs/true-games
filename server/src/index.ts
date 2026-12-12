@@ -1,4 +1,3 @@
-import { createHash } from 'node:crypto';
 import { existsSync } from 'node:fs';
 import { createServer } from 'node:http';
 import path from 'node:path';
@@ -6,6 +5,7 @@ import { fileURLToPath } from 'node:url';
 import express from 'express';
 import { Server } from 'socket.io';
 import type { Ack, ClientToServer, ServerToClient } from '@veroplay/shared';
+import { authRouter, isValidToken, resolvePlayer } from './auth';
 import { ENVIRONMENT } from './env';
 import { initDb, leaderboard, playerStats, recordGame, upsertPlayer } from './db';
 import { cleanName, Lobby } from './lobby';
@@ -16,9 +16,14 @@ const app = express();
 const httpServer = createServer(app);
 const io = new Server<ClientToServer, ServerToClient, object, { playerId: string }>(httpServer);
 
+// Behind Render's proxy: req.ip is the client's address (used by login rate limiting).
+app.set('trust proxy', 1);
+
 app.get('/health', (_req, res) => {
   res.send('ok');
 });
+
+app.use('/api/auth', authRouter);
 
 // In production the server also serves the built PWA.
 const dist = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../../client/dist');
@@ -53,16 +58,20 @@ const lobby = new Lobby({
 });
 
 /**
- * The client sends a secret token (stored in the browser); the player's public
- * id is its hash, so whoever sees the id can't impersonate them.
+ * The client sends a secret token (stored in the browser). The player id is
+ * its account if logged in, otherwise derived from the token's hash (guest),
+ * so whoever sees the id can't impersonate them.
  */
-io.use((socket, next) => {
+io.use(async (socket, next) => {
   const token: unknown = socket.handshake.auth?.token;
-  if (typeof token !== 'string' || token.length < 16 || token.length > 128) {
-    return next(new Error('Token mancante'));
+  if (!isValidToken(token)) return next(new Error('Token mancante'));
+  try {
+    socket.data.playerId = await resolvePlayer(token);
+    next();
+  } catch (e) {
+    console.error('Resolving player failed', e);
+    next(new Error('Server non disponibile'));
   }
-  socket.data.playerId = createHash('sha256').update(token).digest('hex').slice(0, 16);
-  next();
 });
 
 const reply = <T extends object>(ack: unknown, r: Ack<T>) => {
