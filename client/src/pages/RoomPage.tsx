@@ -49,6 +49,8 @@ function Room({ code, name }: { code: string; name: string }) {
   const game = findGame(room.gameId);
   const isHost = room.hostId === me;
   const enough = room.players.length >= room.minPlayers;
+  // Numero di giocatori che il gioco non accetta (es. Scopa in 3).
+  const invalidPlayers = enough ? (getGame(room.gameId).checkPlayers?.(room.players.length) ?? null) : null;
   const optionsForm = (
     <GameOptionsForm
       defs={getGame(room.gameId).options ?? []}
@@ -109,7 +111,9 @@ function Room({ code, name }: { code: string; name: string }) {
         <div className="card stack center">
           {optionsForm}
           {enough ? (
-            isHost ? (
+            invalidPlayers ? (
+              <p className="error">{invalidPlayers}</p>
+            ) : isHost ? (
               <button className="btn primary" onClick={start}>Inizia la partita</button>
             ) : (
               <p>In attesa che l'host avvii la partita…</p>
@@ -126,8 +130,9 @@ function Room({ code, name }: { code: string; name: string }) {
         <div className="card stack center">
           <p className="status done with-icon">{banner}</p>
           {optionsForm}
+          {invalidPlayers && <p className="error">{invalidPlayers}</p>}
           {isHost ? (
-            <button className="btn primary" onClick={start} disabled={!enough}>Rivincita</button>
+            <button className="btn primary" onClick={start} disabled={!enough || !!invalidPlayers}>Rivincita</button>
           ) : (
             <p className="muted">L'host può avviare la rivincita.</p>
           )}

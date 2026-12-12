@@ -46,6 +46,8 @@ export interface TurnBasedGame<S, M> {
   maxPlayers: number;
   /** Varianti di regola che l'host può scegliere nella stanza. */
   options?: readonly GameOption[];
+  /** Errore se la partita non si può giocare con questo numero di giocatori. */
+  checkPlayers?(count: number): string | null;
   /** `options` contiene sempre un valore per ogni variante dichiarata. */
   setup(players: PlayerId[], options?: GameOptions): S;
   currentPlayer(state: S): PlayerId | null;

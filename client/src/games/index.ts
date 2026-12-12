@@ -1,10 +1,12 @@
 import type { GameId, PlayerId, RoomView } from '@veroplay/shared';
-import { Dices, Grid3x3, HandGrab, type LucideIcon } from 'lucide-react';
+import { Dices, Grid3x3, HandGrab, Layers, type LucideIcon } from 'lucide-react';
 import type { ComponentType } from 'react';
 import { LudoLocal } from './ludo/LudoLocal';
 import { LudoOnline } from './ludo/LudoOnline';
 import { RubamazzoLocal } from './rubamazzo/RubamazzoLocal';
 import { RubamazzoOnline } from './rubamazzo/RubamazzoOnline';
+import { ScopaLocal } from './scopa/ScopaLocal';
+import { ScopaOnline } from './scopa/ScopaOnline';
 import { TrisLocal } from './tris/TrisLocal';
 import { TrisOnline } from './tris/TrisOnline';
 
@@ -59,6 +61,16 @@ export const gameList: GameUi[] = [
     localModes: ['local', 'cpu'],
     Local: RubamazzoLocal,
     Online: RubamazzoOnline,
+  },
+  {
+    id: 'scopa',
+    name: 'Scopa',
+    icon: Layers,
+    tagline: 'Prendi le carte dalla tavola e fai scopa.',
+    players: '2 o 4 giocatori',
+    localModes: ['local', 'cpu'],
+    Local: ScopaLocal,
+    Online: ScopaOnline,
   },
 ];
 

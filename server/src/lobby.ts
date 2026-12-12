@@ -166,6 +166,8 @@ export class Lobby {
     if (room.players.length < room.game.minPlayers) {
       return `Servono almeno ${room.game.minPlayers} giocatori`;
     }
+    const invalid = room.game.checkPlayers?.(room.players.length);
+    if (invalid) return invalid;
     // A ogni rivincita cambia chi inizia.
     const ids = room.players.map((p) => p.id);
     const shift = room.round % ids.length;
