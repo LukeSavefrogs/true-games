@@ -1,5 +1,5 @@
--- IF NOT EXISTS added by hand: adopts the SQLite databases created before Drizzle
--- (existing leaderboards) without touching the data.
+-- IF NOT EXISTS aggiunto a mano: adotta i database SQLite creati prima di Drizzle
+-- (classifiche esistenti) senza toccare i dati.
 
 CREATE TABLE IF NOT EXISTS `players` (
 	`id` text PRIMARY KEY NOT NULL,
