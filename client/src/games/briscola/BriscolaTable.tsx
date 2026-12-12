@@ -1,4 +1,4 @@
-import { joinNames, teamOf, type BriscolaView, type Card, type PlayerId } from '@veroplay/shared';
+import { joinNames, teamOf, type BriscolaView, type BriscolaCard, type PlayerId } from '@veroplay/shared';
 import { Hand, Layers, PartyPopper, Spade } from 'lucide-react';
 import { useEffect, useRef, useState, type ReactNode } from 'react';
 import { TurnBanner } from '../../components/TurnBanner';
@@ -30,7 +30,7 @@ interface Props {
   you?: PlayerId | null;
   /** Chi vede questo schermo può giocare la carta di turno. */
   canPlay: boolean;
-  onPlay: (card: Card) => void;
+  onPlay: (card: BriscolaCard) => void;
   /** Al posto della mano (es. "Passa il dispositivo"). */
   handCover?: ReactNode;
 }

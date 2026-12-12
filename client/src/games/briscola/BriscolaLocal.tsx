@@ -5,7 +5,7 @@ import {
   briscolaView,
   defaultOptions,
   type BriscolaState,
-  type Card,
+  type BriscolaCard,
   type GameOptions,
   type PlayerId,
 } from '@veroplay/shared';
@@ -77,7 +77,7 @@ function BriscolaLocalGame({ ids, vsCpu, options, onChange }: GameProps) {
   const current = briscola.currentPlayer(state);
   const result = briscola.result(state);
 
-  function play(card: Card, player: PlayerId) {
+  function play(card: BriscolaCard, player: PlayerId) {
     const check = briscola.checkMove(state, { card }, player);
     if (!check.ok) return;
     const next = briscola.applyMove(state, check.move, player);

@@ -1,30 +1,30 @@
 import type { GameOption, GameResult, MoveCheck, PlayerId, TurnBasedGame } from '../game';
 
-export const SUITS = ['coppe', 'denari', 'spade', 'bastoni'] as const;
-export type Suit = (typeof SUITS)[number];
+export const BRISCOLA_SUITS = ['coppe', 'denari', 'spade', 'bastoni'] as const;
+export type BriscolaSuit = (typeof BRISCOLA_SUITS)[number];
 /** 1 = Asso, 2–7 = numeri, 8 = Fante, 9 = Cavallo, 10 = Re. */
-export type Rank = 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 | 9 | 10;
+export type BriscolaRank = 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 | 9 | 10;
 
-export interface Card {
-  suit: Suit;
-  rank: Rank;
+export interface BriscolaCard {
+  suit: BriscolaSuit;
+  rank: BriscolaRank;
 }
 
 export interface Play {
   player: number;
-  card: Card;
+  card: BriscolaCard;
 }
 
 export interface BriscolaState {
   players: PlayerId[];
-  hands: Card[][];
+  hands: BriscolaCard[][];
   /** Mazzo coperto: si pesca dalla fine, deck[0] è la briscola scoperta. */
-  deck: Card[];
-  briscola: Card;
+  deck: BriscolaCard[];
+  briscola: BriscolaCard;
   table: Play[];
   turn: number;
   /** Carte prese da ogni giocatore. */
-  taken: Card[][];
+  taken: BriscolaCard[][];
   lastTrick: { plays: Play[]; winner: number } | null;
   tricks: number;
   /** Variante: punti delle prese visibili durante la partita. */
@@ -32,7 +32,7 @@ export interface BriscolaState {
 }
 
 export interface BriscolaMove {
-  card: Card;
+  card: BriscolaCard;
 }
 
 /**
@@ -43,10 +43,10 @@ export interface BriscolaMove {
 export interface BriscolaView {
   players: PlayerId[];
   me: number;
-  hand: Card[] | null;
+  hand: BriscolaCard[] | null;
   handCounts: number[];
   deckCount: number;
-  briscola: Card;
+  briscola: BriscolaCard;
   table: Play[];
   turn: number;
   takenCounts: number[];
@@ -57,17 +57,17 @@ export interface BriscolaView {
   points: number[] | null;
 }
 
-export const VALUES: Record<Rank, number> = { 1: 11, 2: 0, 3: 10, 4: 0, 5: 0, 6: 0, 7: 0, 8: 2, 9: 3, 10: 4 };
-const STRENGTH: Record<Rank, number> = { 1: 10, 3: 9, 10: 8, 9: 7, 8: 6, 7: 5, 6: 4, 5: 3, 4: 2, 2: 1 };
+export const BRISCOLA_VALUES: Record<BriscolaRank, number> = { 1: 11, 2: 0, 3: 10, 4: 0, 5: 0, 6: 0, 7: 0, 8: 2, 9: 3, 10: 4 };
+const STRENGTH: Record<BriscolaRank, number> = { 1: 10, 3: 9, 10: 8, 9: 7, 8: 6, 7: 5, 6: 4, 5: 3, 4: 2, 2: 1 };
 
-export const cardValue = (c: Card) => VALUES[c.rank];
-export const sameCard = (a: Card, b: Card) => a.suit === b.suit && a.rank === b.rank;
+export const cardValue = (c: BriscolaCard) => BRISCOLA_VALUES[c.rank];
+export const sameBriscolaCard = (a: BriscolaCard, b: BriscolaCard) => a.suit === b.suit && a.rank === b.rank;
 /** Squadra di un giocatore: in 2 ognuno per sé, in 4 il 1° col 3° e il 2° col 4°. */
 export const teamOf = (player: number) => player % 2;
 export const teamCount = (players: number) => Math.min(players, 2);
 
-export function newDeck(): Card[] {
-  return SUITS.flatMap((suit) => Array.from({ length: 10 }, (_, i) => ({ suit, rank: (i + 1) as Rank })));
+export function newBriscolaDeck(): BriscolaCard[] {
+  return BRISCOLA_SUITS.flatMap((suit) => Array.from({ length: 10 }, (_, i) => ({ suit, rank: (i + 1) as BriscolaRank })));
 }
 
 function shuffle<T>(a: T[]): T[] {
@@ -79,7 +79,7 @@ function shuffle<T>(a: T[]): T[] {
 }
 
 /** Chi prende: la briscola più alta, altrimenti la più alta del seme di uscita. */
-export function trickWinner(plays: Play[], trump: Suit): number {
+export function trickWinner(plays: Play[], trump: BriscolaSuit): number {
   let best = plays[0];
   for (const p of plays.slice(1)) {
     const beats =
@@ -91,7 +91,7 @@ export function trickWinner(plays: Play[], trump: Suit): number {
   return best.player;
 }
 
-export function teamPoints(taken: Card[][]): number[] {
+export function teamPoints(taken: BriscolaCard[][]): number[] {
   const pts = Array<number>(teamCount(taken.length)).fill(0);
   taken.forEach((cards, i) => (pts[teamOf(i)] += cards.reduce((s, c) => s + cardValue(c), 0)));
   return pts;
@@ -122,7 +122,7 @@ export const briscola: TurnBasedGame<BriscolaState, BriscolaMove> = {
 
   setup(players, options) {
     if (players.length !== 2 && players.length !== 4) throw new Error(BRISCOLA_PLAYERS_ERROR);
-    const deck = shuffle(newDeck());
+    const deck = shuffle(newBriscolaDeck());
     const hands = players.map(() => deck.splice(deck.length - 3, 3));
     return {
       players: [...players],
@@ -146,16 +146,16 @@ export const briscola: TurnBasedGame<BriscolaState, BriscolaMove> = {
     const card = typeof move === 'object' && move !== null ? (move as { card?: unknown }).card : undefined;
     if (typeof card !== 'object' || card === null) return fail('Mossa non valida');
     const { suit, rank } = card as { suit?: unknown; rank?: unknown };
-    if (!SUITS.includes(suit as Suit) || typeof rank !== 'number' || !Number.isInteger(rank) || rank < 1 || rank > 10) {
+    if (!BRISCOLA_SUITS.includes(suit as BriscolaSuit) || typeof rank !== 'number' || !Number.isInteger(rank) || rank < 1 || rank > 10) {
       return fail('Carta non valida');
     }
-    const c = { suit: suit as Suit, rank: rank as Rank };
-    if (!s.hands[s.turn].some((h) => sameCard(h, c))) return fail('Non hai questa carta');
+    const c = { suit: suit as BriscolaSuit, rank: rank as BriscolaRank };
+    if (!s.hands[s.turn].some((h) => sameBriscolaCard(h, c))) return fail('Non hai questa carta');
     return { ok: true, move: { card: c } };
   },
 
   applyMove(s, { card }) {
-    const hands = s.hands.map((h, i) => (i === s.turn ? h.filter((c) => !sameCard(c, card)) : h));
+    const hands = s.hands.map((h, i) => (i === s.turn ? h.filter((c) => !sameBriscolaCard(c, card)) : h));
     const table = [...s.table, { player: s.turn, card }];
     const n = s.players.length;
     if (table.length < n) return { ...s, hands, table, turn: (s.turn + 1) % n };
@@ -205,14 +205,14 @@ export function briscolaView(s: BriscolaState, viewer: PlayerId | null): Briscol
 }
 
 /** Mossa del computer: usa solo quello che può vedere un giocatore. */
-export function briscolaCpuMove(v: BriscolaView): Card {
+export function briscolaCpuMove(v: BriscolaView): BriscolaCard {
   const hand = v.hand ?? [];
   const trump = v.briscola.suit;
   const n = v.players.length;
   // Costo di giocare una carta: prima i punti, poi le briscole, poi la forza.
-  const cost = (c: Card) => cardValue(c) * 10 + (c.suit === trump ? 25 : 0) + STRENGTH[c.rank];
-  const cheapest = (cards: Card[]) => cards.reduce((a, b) => (cost(b) < cost(a) ? b : a));
-  const richest = (cards: Card[]) =>
+  const cost = (c: BriscolaCard) => cardValue(c) * 10 + (c.suit === trump ? 25 : 0) + STRENGTH[c.rank];
+  const cheapest = (cards: BriscolaCard[]) => cards.reduce((a, b) => (cost(b) < cost(a) ? b : a));
+  const richest = (cards: BriscolaCard[]) =>
     cards.reduce((a, b) => (cardValue(b) > cardValue(a) || (cardValue(b) === cardValue(a) && cost(b) < cost(a)) ? b : a));
 
   if (v.table.length === 0) return cheapest(hand);
