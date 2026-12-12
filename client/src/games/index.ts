@@ -1,6 +1,8 @@
 import type { GameId, PlayerId, RoomView } from '@veroplay/shared';
-import { Dices, Grid3x3, HandGrab, Layers, type LucideIcon } from 'lucide-react';
+import { Dices, Grid3x3, HandGrab, Layers, Spade, type LucideIcon } from 'lucide-react';
 import type { ComponentType } from 'react';
+import { BriscolaLocal } from './briscola/BriscolaLocal';
+import { BriscolaOnline } from './briscola/BriscolaOnline';
 import { LudoLocal } from './ludo/LudoLocal';
 import { LudoOnline } from './ludo/LudoOnline';
 import { RubamazzoLocal } from './rubamazzo/RubamazzoLocal';
@@ -71,6 +73,16 @@ export const gameList: GameUi[] = [
     localModes: ['local', 'cpu'],
     Local: ScopaLocal,
     Online: ScopaOnline,
+  },
+  {
+    id: 'briscola',
+    name: 'Briscola',
+    icon: Spade,
+    tagline: 'Il classico con le carte italiane: supera i 60 punti.',
+    players: '2 o 4 giocatori (a coppie)',
+    localModes: ['local', 'cpu'],
+    Local: BriscolaLocal,
+    Online: BriscolaOnline,
   },
 ];
 
