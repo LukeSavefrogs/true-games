@@ -1,0 +1,118 @@
+import type { LeaderboardRow, PlayerStats } from '@veroplay/shared';
+import { useEffect, useState } from 'react';
+import { findGame, gameList } from '../games';
+import { request } from '../net/socket';
+
+type Tab = 'globale' | 'personale';
+
+export function LeaderboardPage() {
+  const [tab, setTab] = useState<Tab>('globale');
+  const [gameId, setGameId] = useState<string | null>(null);
+  const [rows, setRows] = useState<LeaderboardRow[] | null>(null);
+  const [stats, setStats] = useState<PlayerStats | null>(null);
+  const [error, setError] = useState<string | null>(null);
+
+  useEffect(() => {
+    let alive = true;
+    (async () => {
+      const [lb, me] = await Promise.all([
+        request((s) => s.emitWithAck('stats:leaderboard', { gameId })),
+        request((s) => s.emitWithAck('stats:me')),
+      ]);
+      if (!alive) return;
+      setError(!lb.ok ? lb.error : !me.ok ? me.error : null);
+      setRows(lb.ok ? lb.rows : []);
+      setStats(me.ok ? me.stats : null);
+    })();
+    return () => {
+      alive = false;
+    };
+  }, [gameId]);
+
+  return (
+    <>
+      <h1>🏆 Classifica</h1>
+      <div className="segmented">
+        <button className={tab === 'globale' ? 'active' : ''} onClick={() => setTab('globale')}>Globale</button>
+        <button className={tab === 'personale' ? 'active' : ''} onClick={() => setTab('personale')}>Personale</button>
+      </div>
+      {error && <p className="error">{error}</p>}
+
+      {tab === 'globale' && (
+        <>
+          <div className="chips">
+            <button className={gameId === null ? 'active' : ''} onClick={() => setGameId(null)}>Tutti</button>
+            {gameList.map((g) => (
+              <button key={g.id} className={gameId === g.id ? 'active' : ''} onClick={() => setGameId(g.id)}>
+                {g.emoji} {g.name}
+              </button>
+            ))}
+          </div>
+          {rows && rows.length === 0 && <p className="muted">Nessuna partita online ancora. Sii il primo!</p>}
+          {rows && rows.length > 0 && (
+            <table className="board">
+              <thead>
+                <tr><th>#</th><th>Giocatore</th><th>Punti</th><th title="Vittorie / Pareggi / Sconfitte">V/P/S</th></tr>
+              </thead>
+              <tbody>
+                {rows.map((r, i) => (
+                  <tr key={r.playerId} className={r.playerId === stats?.playerId ? 'me' : ''}>
+                    <td>{['🥇', '🥈', '🥉'][i] ?? i + 1}</td>
+                    <td>{r.name}</td>
+                    <td><b>{r.points}</b></td>
+                    <td className="muted">{r.wins}/{r.draws}/{r.losses}</td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          )}
+        </>
+      )}
+
+      {tab === 'personale' && stats && (
+        <>
+          <div className="stat-grid">
+            <div className="stat"><b>{stats.total.points}</b><small>punti</small></div>
+            <div className="stat"><b>{stats.total.rank ? `#${stats.total.rank}` : '–'}</b><small>posizione</small></div>
+            <div className="stat"><b>{stats.total.wins}</b><small>vittorie</small></div>
+            <div className="stat"><b>{stats.total.draws}</b><small>pareggi</small></div>
+            <div className="stat"><b>{stats.total.losses}</b><small>sconfitte</small></div>
+          </div>
+          {stats.perGame.length > 0 && (
+            <>
+              <h2>Per gioco</h2>
+              <table className="board">
+                <tbody>
+                  {stats.perGame.map((g) => {
+                    const ui = findGame(g.gameId);
+                    return (
+                      <tr key={g.gameId}>
+                        <td>{ui ? `${ui.emoji} ${ui.name}` : g.gameId}</td>
+                        <td><b>{g.points}</b> pt</td>
+                        <td className="muted">{g.wins}/{g.draws}/{g.losses}</td>
+                      </tr>
+                    );
+                  })}
+                </tbody>
+              </table>
+            </>
+          )}
+          <h2>Ultime partite</h2>
+          {stats.recent.length === 0 ? (
+            <p className="muted">Gioca una partita online per guadagnare punti.</p>
+          ) : (
+            <ul className="recent">
+              {stats.recent.map((r, i) => (
+                <li key={i} className={r.outcome}>
+                  <span>{findGame(r.gameId)?.name ?? r.gameId}</span>
+                  <span>{{ win: 'Vittoria', draw: 'Pareggio', loss: 'Sconfitta' }[r.outcome]}</span>
+                  <b>+{r.points}</b>
+                </li>
+              ))}
+            </ul>
+          )}
+        </>
+      )}
+    </>
+  );
+}

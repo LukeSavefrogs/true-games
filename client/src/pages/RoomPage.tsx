@@ -1,0 +1,115 @@
+import { POINTS } from '@veroplay/shared';
+import { useState } from 'react';
+import { useNavigate, useParams } from 'react-router';
+import { NameForm } from '../components/NameForm';
+import { findGame } from '../games';
+import { leaveRoom } from '../net/socket';
+import { getName } from '../net/storage';
+import { useRoom } from '../net/useRoom';
+
+export function RoomPage() {
+  const { code = '' } = useParams();
+  const [name, setName] = useState(getName());
+  if (!name) return <NameForm onDone={setName} cta="Entra nella stanza" />;
+  return <Room code={code.toUpperCase()} name={name} />;
+}
+
+function Room({ code, name }: { code: string; name: string }) {
+  const navigate = useNavigate();
+  const { room, me, error, connected, start, sendMove } = useRoom(code, name);
+  const [copied, setCopied] = useState(false);
+
+  function exit() {
+    leaveRoom();
+    navigate(room ? `/gioco/${room.gameId}` : '/');
+  }
+
+  async function share() {
+    const url = `${location.origin}/stanza/${code}`;
+    if (navigator.share) {
+      await navigator.share({ title: 'veroPlay', text: `Gioca con me! Stanza ${code}`, url }).catch(() => {});
+    } else {
+      await navigator.clipboard?.writeText(url);
+      setCopied(true);
+      setTimeout(() => setCopied(false), 1500);
+    }
+  }
+
+  if (!room || !me) {
+    return (
+      <div className="card stack">
+        <p>{error ?? 'Connessione alla stanza…'}</p>
+        <button className="btn" onClick={exit}>Torna indietro</button>
+      </div>
+    );
+  }
+
+  const game = findGame(room.gameId);
+  const isHost = room.hostId === me;
+  const enough = room.players.length >= room.minPlayers;
+  const playerName = (id: string) => room.players.find((p) => p.id === id)?.name ?? '?';
+
+  let banner: string | null = null;
+  if (room.result) {
+    const w = room.result.winner;
+    banner =
+      w === null ? `Pareggio! +${POINTS.draw} punto` :
+      w === me ? `Hai vinto! +${POINTS.win} punti 🎉` :
+      `Ha vinto ${playerName(w)}`;
+  }
+
+  return (
+    <>
+      <div className="room-head">
+        <button className="back" onClick={exit}>← Esci</button>
+        <span className="muted">{game?.emoji} {game?.name}</span>
+        <button className="room-code" onClick={share} title="Condividi">
+          {code} {copied ? '✓' : '🔗'}
+        </button>
+      </div>
+      {!connected && <p className="error">Connessione persa, riconnessione…</p>}
+
+      <ul className="players">
+        {room.players.map((p) => (
+          <li key={p.id} className={p.connected ? '' : 'offline'}>
+            {p.name}
+            {p.id === me && ' (tu)'}
+            {p.id === room.hostId && ' 👑'}
+          </li>
+        ))}
+        {Array.from({ length: Math.max(0, room.minPlayers - room.players.length) }, (_, i) => (
+          <li key={`empty-${i}`} className="empty">In attesa…</li>
+        ))}
+      </ul>
+
+      {room.status === 'lobby' && (
+        <div className="card stack center">
+          {enough ? (
+            isHost ? (
+              <button className="btn primary" onClick={start}>Inizia la partita</button>
+            ) : (
+              <p>In attesa che l'host avvii la partita…</p>
+            )
+          ) : (
+            <p>Condividi il codice <b>{code}</b> per invitare qualcuno.</p>
+          )}
+        </div>
+      )}
+
+      {room.status !== 'lobby' && game && <game.Online room={room} me={me} sendMove={sendMove} />}
+
+      {banner && (
+        <div className="card stack center">
+          <p className="status done">{banner}</p>
+          {isHost ? (
+            <button className="btn primary" onClick={start} disabled={!enough}>Rivincita</button>
+          ) : (
+            <p className="muted">L'host può avviare la rivincita.</p>
+          )}
+        </div>
+      )}
+
+      {error && <p className="error">{error}</p>}
+    </>
+  );
+}

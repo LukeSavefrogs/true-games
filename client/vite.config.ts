@@ -1,0 +1,35 @@
+import react from '@vitejs/plugin-react';
+import { defineConfig } from 'vite';
+import { VitePWA } from 'vite-plugin-pwa';
+
+export default defineConfig({
+  plugins: [
+    react(),
+    VitePWA({
+      registerType: 'autoUpdate',
+      pwaAssets: { image: 'public/logo.svg', overrideManifestIcons: true },
+      manifest: {
+        name: 'veroPlay',
+        short_name: 'veroPlay',
+        description: 'Giochi da fare insieme, online o sullo stesso dispositivo.',
+        lang: 'it',
+        theme_color: '#14122b',
+        background_color: '#14122b',
+        display: 'standalone',
+        start_url: '/',
+      },
+      workbox: {
+        navigateFallbackDenylist: [/^\/socket\.io/, /^\/health/],
+      },
+    }),
+  ],
+  server: {
+    host: true,
+    port: 5173,
+    // Su Windows i bind mount di Docker non notificano le modifiche.
+    watch: { usePolling: process.env.VITE_POLLING === 'true' },
+    proxy: {
+      '/socket.io': { target: process.env.SERVER_URL ?? 'http://localhost:3001', ws: true },
+    },
+  },
+});
