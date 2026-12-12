@@ -6,6 +6,7 @@ import { Home } from './pages/Home';
 import { LeaderboardPage } from './pages/LeaderboardPage';
 import { LocalPage } from './pages/LocalPage';
 import { RoomPage } from './pages/RoomPage';
+import { WatchPage } from './pages/WatchPage';
 
 export function App() {
   return (
@@ -28,6 +29,7 @@ export function App() {
           <Route path="/game/:gameId" element={<GamePage />} />
           <Route path="/game/:gameId/:mode" element={<LocalPage />} />
           <Route path="/room/:code" element={<RoomPage />} />
+          <Route path="/watch/:code" element={<WatchPage />} />
           {/* Vecchi indirizzi in italiano, per i link già condivisi */}
           <Route path="/classifica" element={<Navigate to="/leaderboard" replace />} />
           <Route path="/gioco/:gameId" element={<Redirect to="/game/:gameId" />} />

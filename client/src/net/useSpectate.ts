@@ -1,0 +1,45 @@
+import type { RoomView } from '@veroplay/shared';
+import { useEffect, useState } from 'react';
+import { request, socket } from './socket';
+
+/** Segue una stanza come spettatore (nessun posto occupato). */
+export function useSpectate(code: string) {
+  const [room, setRoom] = useState<RoomView | null>(null);
+  const [error, setError] = useState<string | null>(null);
+  const [closed, setClosed] = useState(false);
+  const [connected, setConnected] = useState(socket.connected);
+
+  useEffect(() => {
+    setRoom(null);
+    setClosed(false);
+    const onUpdate = (r: RoomView) => {
+      if (r.code === code) setRoom(r);
+    };
+    const onClosed = (c: string) => {
+      if (c === code) setClosed(true);
+    };
+    // Alla (ri)connessione torna a guardare la stanza.
+    const watch = async () => {
+      setConnected(true);
+      const res = await request((s) => s.emitWithAck('room:watch', { code }));
+      setError(res.ok ? null : res.error);
+    };
+    const onDisconnect = () => setConnected(false);
+
+    socket.on('room:update', onUpdate);
+    socket.on('room:closed', onClosed);
+    socket.on('connect', watch);
+    socket.on('disconnect', onDisconnect);
+    if (socket.connected) watch();
+    else socket.connect();
+
+    return () => {
+      socket.off('room:update', onUpdate);
+      socket.off('room:closed', onClosed);
+      socket.off('connect', watch);
+      socket.off('disconnect', onDisconnect);
+    };
+  }, [code]);
+
+  return { room, error, closed, connected };
+}

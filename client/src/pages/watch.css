@@ -1,0 +1,38 @@
+/* Schermo spettatore: tutto più grande, pensato per una TV. */
+.watch {
+  position: fixed; inset: 0; overflow: auto; z-index: 10;
+  display: flex; flex-direction: column; gap: 1.5vh;
+  padding: 2vh 3vw; font-size: clamp(16px, 1.5vw, 30px);
+  background: radial-gradient(circle at 20% 0%, var(--glow) 0, var(--bg) 55%) fixed;
+}
+.watch-head { display: flex; align-items: center; justify-content: space-between; gap: 1rem; }
+.watch-tools { display: flex; align-items: center; gap: 1rem; }
+.watch-big { font-size: 1.6em; font-weight: 700; margin: 0; }
+.watch-center { flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 1.5rem; text-align: center; }
+.watch-code { font-size: 5em; font-weight: 900; letter-spacing: 0.15em; margin: 0; line-height: 1; }
+.watch-code.small { font-size: 2em; text-align: center; }
+
+.watch-lobby { flex: 1; display: flex; align-items: center; justify-content: center; gap: 6vw; flex-wrap: wrap; }
+.watch-join { display: flex; flex-direction: column; gap: 1rem; }
+.watch-join p { margin: 0; }
+
+.qr { background: #fff; border-radius: 16px; padding: 12px; line-height: 0; }
+.qr svg { width: 100%; height: auto; }
+.watch-qr { width: min(40vh, 38vw); }
+.watch-qr.small { width: min(22vh, 16vw); align-self: center; }
+
+.watch-players li { font-size: 1.1em; padding: 0.5rem 1rem; }
+
+.watch-game { flex: 1; display: flex; align-items: center; justify-content: center; gap: 4vw; }
+.watch-side { display: flex; flex-direction: column; gap: 1.5rem; max-width: 30vw; }
+.watch-result { font-size: 2em; font-weight: 800; color: var(--gold); margin: 0; }
+
+.watch .game-area { font-size: 1.2em; }
+.watch .tris-board { width: min(70vh, 55vw); }
+.watch .ludo-board { width: min(72vh, 58vw); }
+
+@media (max-aspect-ratio: 1/1) {
+  .watch-game { flex-direction: column; }
+  .watch-side { max-width: none; align-items: center; }
+  .watch .tris-board, .watch .ludo-board { width: min(90vw, 60vh); }
+}
