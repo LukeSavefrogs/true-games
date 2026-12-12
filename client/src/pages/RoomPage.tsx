@@ -1,5 +1,6 @@
 import { POINTS } from '@veroplay/shared';
-import { useState } from 'react';
+import { ArrowLeft, Check, Crown, PartyPopper, Share2 } from 'lucide-react';
+import { useState, type ReactNode } from 'react';
 import { useNavigate, useParams } from 'react-router';
 import { NameForm } from '../components/NameForm';
 import { findGame } from '../games';
@@ -49,22 +50,26 @@ function Room({ code, name }: { code: string; name: string }) {
   const enough = room.players.length >= room.minPlayers;
   const playerName = (id: string) => room.players.find((p) => p.id === id)?.name ?? '?';
 
-  let banner: string | null = null;
+  let banner: ReactNode = null;
   if (room.result) {
     const w = room.result.winner;
     banner =
       w === null ? `Pareggio! +${POINTS.draw} punto` :
-      w === me ? `Hai vinto! +${POINTS.win} punti 🎉` :
+      w === me ? <>Hai vinto! +{POINTS.win} punti <PartyPopper size={20} /></> :
       `Ha vinto ${playerName(w)}`;
   }
 
   return (
     <>
       <div className="room-head">
-        <button className="back" onClick={exit}>← Esci</button>
-        <span className="muted">{game?.emoji} {game?.name}</span>
+        <button className="back" onClick={exit}>
+          <ArrowLeft size={18} /> Esci
+        </button>
+        <span className="muted with-icon">
+          {game && <game.icon size={16} />} {game?.name}
+        </span>
         <button className="room-code" onClick={share} title="Condividi">
-          {code} {copied ? '✓' : '🔗'}
+          {code} {copied ? <Check size={16} /> : <Share2 size={16} />}
         </button>
       </div>
       {!connected && <p className="error">Connessione persa, riconnessione…</p>}
@@ -74,7 +79,7 @@ function Room({ code, name }: { code: string; name: string }) {
           <li key={p.id} className={p.connected ? '' : 'offline'}>
             {p.name}
             {p.id === me && ' (tu)'}
-            {p.id === room.hostId && ' 👑'}
+            {p.id === room.hostId && <Crown size={14} className="crown" aria-label="host" />}
           </li>
         ))}
         {Array.from({ length: Math.max(0, room.minPlayers - room.players.length) }, (_, i) => (
@@ -100,7 +105,7 @@ function Room({ code, name }: { code: string; name: string }) {
 
       {banner && (
         <div className="card stack center">
-          <p className="status done">{banner}</p>
+          <p className="status done with-icon">{banner}</p>
           {isHost ? (
             <button className="btn primary" onClick={start} disabled={!enough}>Rivincita</button>
           ) : (

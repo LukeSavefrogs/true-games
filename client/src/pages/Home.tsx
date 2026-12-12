@@ -1,4 +1,5 @@
 import { useEffect } from 'react';
+import { Sparkles } from 'lucide-react';
 import { Link } from 'react-router';
 import { gameList } from '../games';
 import { leaveRoom } from '../net/socket';
@@ -11,14 +12,14 @@ export function Home() {
       <div className="game-grid">
         {gameList.map((g) => (
           <Link key={g.id} to={`/gioco/${g.id}`} className="game-card">
-            <span className="emoji">{g.emoji}</span>
+            <g.icon className="game-icon" size={36} />
             <strong>{g.name}</strong>
             <small>{g.tagline}</small>
             <small className="muted">{g.players}</small>
           </Link>
         ))}
         <div className="game-card soon">
-          <span className="emoji">✨</span>
+          <Sparkles className="game-icon" size={36} />
           <strong>Prossimamente</strong>
           <small className="muted">Altri giochi in arrivo</small>
         </div>

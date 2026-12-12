@@ -1,6 +1,12 @@
-import type { Cell } from '@veroplay/shared';
+import type { Cell, Mark } from '@veroplay/shared';
+import { Circle, X } from 'lucide-react';
 
-export const MARKS = ['✕', '◯'] as const;
+export const MARK_NAMES = ['croce', 'cerchio'] as const;
+
+export function MarkIcon({ mark, size = 18 }: { mark: Mark; size?: number }) {
+  const Icon = mark === 0 ? X : Circle;
+  return <Icon size={size} strokeWidth={mark === 0 ? 3 : 2.6} className={`mark-${mark}`} aria-label={MARK_NAMES[mark]} />;
+}
 
 interface Props {
   board: Cell[];
@@ -18,9 +24,9 @@ export function TrisBoard({ board, winLine, disabled, onPlay }: Props) {
           className={`tris-cell mark-${c ?? 'none'} ${winLine?.includes(i) ? 'win' : ''}`}
           disabled={disabled || c !== null}
           onClick={() => onPlay(i)}
-          aria-label={`Casella ${i + 1}${c !== null ? `: ${MARKS[c]}` : ''}`}
+          aria-label={`Casella ${i + 1}${c !== null ? `: ${MARK_NAMES[c]}` : ''}`}
         >
-          {c !== null && MARKS[c]}
+          {c !== null && <MarkIcon mark={c} size={64} />}
         </button>
       ))}
     </div>

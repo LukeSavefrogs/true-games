@@ -1,4 +1,5 @@
 import type { GameId, PlayerId, RoomView } from '@veroplay/shared';
+import { Grid3x3, type LucideIcon } from 'lucide-react';
 import type { ComponentType } from 'react';
 import { TrisLocal } from './tris/TrisLocal';
 import { TrisOnline } from './tris/TrisOnline';
@@ -14,7 +15,7 @@ export interface OnlineGameProps {
 export interface GameUi {
   id: GameId;
   name: string;
-  emoji: string;
+  icon: LucideIcon;
   tagline: string;
   players: string;
   localModes: LocalMode[];
@@ -27,7 +28,7 @@ export const gameList: GameUi[] = [
   {
     id: 'tris',
     name: 'Tris',
-    emoji: '❌',
+    icon: Grid3x3,
     tagline: 'Tre in fila e hai vinto.',
     players: '2 giocatori',
     localModes: ['locale', 'cpu'],

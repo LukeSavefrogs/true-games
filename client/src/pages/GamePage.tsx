@@ -1,10 +1,14 @@
+import { Bot, Globe, Users, type LucideIcon } from 'lucide-react';
 import { useEffect, useState, type FormEvent } from 'react';
 import { Link, useNavigate, useParams } from 'react-router';
 import { findGame } from '../games';
 import { leaveRoom, request } from '../net/socket';
 import { getName, saveName } from '../net/storage';
 
-const MODE_LABEL = { locale: '👥 Sullo stesso dispositivo', cpu: '🤖 Contro il computer' };
+const MODES: Record<string, { label: string; icon: LucideIcon }> = {
+  locale: { label: 'Sullo stesso dispositivo', icon: Users },
+  cpu: { label: 'Contro il computer', icon: Bot },
+};
 
 export function GamePage() {
   const { gameId } = useParams();
@@ -38,22 +42,27 @@ export function GamePage() {
 
   return (
     <>
-      <h1>
-        {game.emoji} {game.name}
+      <h1 className="with-icon">
+        <game.icon size={30} /> {game.name}
       </h1>
       <p className="muted">{game.tagline}</p>
 
       <section className="card stack">
         <h2>Gioca offline</h2>
-        {game.localModes.map((m) => (
-          <Link key={m} to={`/gioco/${game.id}/${m}`} className="btn">
-            {MODE_LABEL[m]}
-          </Link>
-        ))}
+        {game.localModes.map((m) => {
+          const { label, icon: Icon } = MODES[m];
+          return (
+            <Link key={m} to={`/gioco/${game.id}/${m}`} className="btn">
+              <Icon size={20} /> {label}
+            </Link>
+          );
+        })}
       </section>
 
       <section className="card stack">
-        <h2>🌐 Gioca online</h2>
+        <h2 className="with-icon">
+          <Globe size={20} /> Gioca online
+        </h2>
         <p className="hint">Le partite online assegnano punti: vittoria 3, pareggio 1.</p>
         <label htmlFor="name">Il tuo nome</label>
         <input id="name" value={name} maxLength={20} onChange={(e) => setName(e.target.value)} />

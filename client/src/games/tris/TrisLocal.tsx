@@ -1,7 +1,8 @@
-import { tris, trisCpuMove, type PlayerId, type TrisState } from '@veroplay/shared';
-import { useEffect, useState } from 'react';
+import { tris, trisCpuMove, type Mark, type PlayerId, type TrisState } from '@veroplay/shared';
+import { PartyPopper } from 'lucide-react';
+import { useEffect, useState, type ReactNode } from 'react';
 import type { LocalMode } from '..';
-import { MARKS, TrisBoard } from './TrisBoard';
+import { MarkIcon, TrisBoard } from './TrisBoard';
 
 const DIFFICULTY = { facile: 0.4, media: 0.15, impossibile: 0 } as const;
 type Difficulty = keyof typeof DIFFICULTY;
@@ -51,14 +52,14 @@ export function TrisLocal({ mode }: { mode: LocalMode }) {
     setState(tris.setup(r % 2 ? [...ids].reverse() : ids));
   }
 
-  const markOf = (id: PlayerId) => MARKS[state.players.indexOf(id) as 0 | 1];
-  const status = result
+  const markOf = (id: PlayerId) => <MarkIcon mark={state.players.indexOf(id) as Mark} size={16} />;
+  const status: ReactNode = result
     ? result.winner
-      ? `${vsCpu && result.winner === 'tu' ? 'Hai vinto' : `Vince ${names[result.winner]}`}! 🎉`
+      ? <>{vsCpu && result.winner === 'tu' ? 'Hai vinto' : `Vince ${names[result.winner]}`}! <PartyPopper size={20} /></>
       : 'Pareggio!'
     : current === 'tu'
-      ? `Tocca a te (${markOf('tu')})`
-      : `Turno di ${names[current!]} (${markOf(current!)})`;
+      ? <>Tocca a te {markOf('tu')}</>
+      : <>Turno di {names[current!]} {markOf(current!)}</>;
 
   return (
     <div className="game-area">
@@ -73,13 +74,13 @@ export function TrisLocal({ mode }: { mode: LocalMode }) {
       )}
       <div className="scoreline">
         {ids.map((id) => (
-          <span key={id}>
+          <span key={id} className="with-icon">
             {names[id]} {markOf(id)}: <b>{score[id] ?? 0}</b>
           </span>
         ))}
         <span>Pari: <b>{score.pari ?? 0}</b></span>
       </div>
-      <p className={`status ${result ? 'done' : ''}`}>{status}</p>
+      <p className={`status with-icon ${result ? 'done' : ''}`}>{status}</p>
       <TrisBoard
         board={state.board}
         winLine={state.winLine}

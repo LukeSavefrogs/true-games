@@ -1,6 +1,6 @@
-import { tris, type TrisState } from '@veroplay/shared';
+import { tris, type Mark, type TrisState } from '@veroplay/shared';
 import type { OnlineGameProps } from '..';
-import { MARKS, TrisBoard } from './TrisBoard';
+import { MarkIcon, TrisBoard } from './TrisBoard';
 
 export function TrisOnline({ room, me, sendMove }: OnlineGameProps) {
   const state = room.state as TrisState | null;
@@ -14,14 +14,20 @@ export function TrisOnline({ room, me, sendMove }: OnlineGameProps) {
     <div className="game-area">
       <div className="scoreline">
         {state.players.map((id, i) => (
-          <span key={id} className={id === current ? 'active' : ''}>
-            {MARKS[i]} {name(id)} {id === me && '(tu)'}
+          <span key={id} className={`with-icon ${id === current ? 'active' : ''}`}>
+            <MarkIcon mark={i as Mark} size={16} /> {name(id)} {id === me && '(tu)'}
           </span>
         ))}
       </div>
       {!room.result && (
-        <p className="status">
-          {current === me ? `Tocca a te (${MARKS[myIndex]})` : `Tocca a ${name(current!)}…`}
+        <p className="status with-icon">
+          {current === me ? (
+            <>
+              Tocca a te <MarkIcon mark={myIndex as Mark} />
+            </>
+          ) : (
+            `Tocca a ${name(current!)}…`
+          )}
         </p>
       )}
       <TrisBoard

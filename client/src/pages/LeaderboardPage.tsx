@@ -1,4 +1,5 @@
 import type { LeaderboardRow, PlayerStats } from '@veroplay/shared';
+import { Medal, Trophy } from 'lucide-react';
 import { useEffect, useState } from 'react';
 import { findGame, gameList } from '../games';
 import { request } from '../net/socket';
@@ -31,7 +32,9 @@ export function LeaderboardPage() {
 
   return (
     <>
-      <h1>🏆 Classifica</h1>
+      <h1 className="with-icon">
+        <Trophy size={30} /> Classifica
+      </h1>
       <div className="segmented">
         <button className={tab === 'globale' ? 'active' : ''} onClick={() => setTab('globale')}>Globale</button>
         <button className={tab === 'personale' ? 'active' : ''} onClick={() => setTab('personale')}>Personale</button>
@@ -44,7 +47,7 @@ export function LeaderboardPage() {
             <button className={gameId === null ? 'active' : ''} onClick={() => setGameId(null)}>Tutti</button>
             {gameList.map((g) => (
               <button key={g.id} className={gameId === g.id ? 'active' : ''} onClick={() => setGameId(g.id)}>
-                {g.emoji} {g.name}
+                <g.icon size={16} /> {g.name}
               </button>
             ))}
           </div>
@@ -57,7 +60,7 @@ export function LeaderboardPage() {
               <tbody>
                 {rows.map((r, i) => (
                   <tr key={r.playerId} className={r.playerId === stats?.playerId ? 'me' : ''}>
-                    <td>{['🥇', '🥈', '🥉'][i] ?? i + 1}</td>
+                    <td>{i < 3 ? <Medal size={20} className={`medal medal-${i + 1}`} /> : i + 1}</td>
                     <td>{r.name}</td>
                     <td><b>{r.points}</b></td>
                     <td className="muted">{r.wins}/{r.draws}/{r.losses}</td>
@@ -87,7 +90,15 @@ export function LeaderboardPage() {
                     const ui = findGame(g.gameId);
                     return (
                       <tr key={g.gameId}>
-                        <td>{ui ? `${ui.emoji} ${ui.name}` : g.gameId}</td>
+                        <td>
+                          {ui ? (
+                            <span className="with-icon">
+                              <ui.icon size={16} /> {ui.name}
+                            </span>
+                          ) : (
+                            g.gameId
+                          )}
+                        </td>
                         <td><b>{g.points}</b> pt</td>
                         <td className="muted">{g.wins}/{g.draws}/{g.losses}</td>
                       </tr>

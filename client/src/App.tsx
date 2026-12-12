@@ -1,4 +1,5 @@
 import { Link, NavLink, Route, Routes } from 'react-router';
+import { Trophy } from 'lucide-react';
 import { ThemeToggle } from './components/ThemeToggle';
 import { GamePage } from './pages/GamePage';
 import { Home } from './pages/Home';
@@ -14,7 +15,9 @@ export function App() {
           <img src="/logo.svg" alt="" /> veroPlay
         </Link>
         <nav>
-          <NavLink to="/classifica">🏆 Classifica</NavLink>
+          <NavLink to="/classifica" className="with-icon">
+            <Trophy size={18} /> Classifica
+          </NavLink>
           <ThemeToggle />
         </nav>
       </header>
