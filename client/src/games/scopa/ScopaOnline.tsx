@@ -18,13 +18,14 @@ function ScopaOnlineGame({ view, room, me, sendMove }: OnlineGameProps & { view:
   return (
     <div className="game-area">
       <ScopaTable view={view} name={name} canPlay={!!me && current === me} onMove={sendMove} />
-      <TurnBanner
-        current={current}
-        you={me}
-        name={nameOf}
-        color={(id) => sideColor(scopaSide(view.players.indexOf(id)))}
-        paused={summary.open}
-      />
+      {!summary.open && (
+        <TurnBanner
+          current={current}
+          you={me}
+          name={nameOf}
+          color={(id) => sideColor(scopaSide(view.players.indexOf(id)))}
+        />
+      )}
       {summary.open && <SummaryDialog view={view} name={name} onClose={summary.close} />}
     </div>
   );

@@ -105,6 +105,7 @@ function ScopaLocalGame({ ids, vsCpu, onChange }: { ids: PlayerId[]; vsCpu: bool
   return (
     <div className="game-area">
       <div className="scoreline">
+        <span>Partite vinte</span>
         {[0, 1].map((side) => (
           <span key={side}>
             {sideName(view, name, side)}: <b>{wins[teamKey(state, side)] ?? 0}</b>
@@ -132,13 +133,15 @@ function ScopaLocalGame({ ids, vsCpu, onChange }: { ids: PlayerId[]; vsCpu: bool
           ) : undefined
         }
       />
-      <TurnBanner
-        current={current}
-        you={vsCpu ? 'tu' : undefined}
-        name={nameOf}
-        color={(id) => sideColor(scopaSide(seatOf(id)))}
-        paused={summary.open || covered}
-      />
+      {!summary.open && (
+        <TurnBanner
+          current={current}
+          you={vsCpu ? 'tu' : undefined}
+          name={nameOf}
+          color={(id) => sideColor(scopaSide(seatOf(id)))}
+          paused={covered}
+        />
+      )}
       {summary.open && <SummaryDialog view={view} name={name} onClose={summary.close} />}
       {finished && (
         <button className="btn primary" onClick={rematch}>
