@@ -1,4 +1,4 @@
-import type { GameResult, PlayerId } from './game';
+import type { GameOptions, GameResult, PlayerId } from './game';
 import type { Outcome } from './points';
 import type { GameId } from './registry';
 
@@ -22,6 +22,8 @@ export interface RoomView {
   /** Schermi collegati in modalità spettatore. */
   spectators: number;
   status: RoomStatus;
+  /** Varianti di regola scelte dall'host. */
+  options: GameOptions;
   state: unknown;
   result: GameResult | null;
 }
@@ -52,6 +54,8 @@ export interface ClientToServer {
   'room:watch': (p: { code: string }, ack: (r: Ack<{ code: string }>) => void) => void;
   /** Esce dalla stanza, sia come giocatore che come spettatore. */
   'room:leave': () => void;
+  /** L'host cambia le varianti di regola (non durante la partita). */
+  'room:options': (p: { options: unknown }, ack: (r: Ack) => void) => void;
   'game:start': (ack: (r: Ack) => void) => void;
   'game:move': (move: unknown, ack: (r: Ack) => void) => void;
   'stats:leaderboard': (p: { gameId: string | null }, ack: (r: Ack<{ rows: LeaderboardRow[] }>) => void) => void;

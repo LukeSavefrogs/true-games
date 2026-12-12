@@ -10,6 +10,30 @@ export function joinNames(names: string[]): string {
   return names.length <= 1 ? (names[0] ?? '') : `${names.slice(0, -1).join(', ')} e ${names[names.length - 1]}`;
 }
 
+/** Variante di regola attivabile dall'host prima della partita (sì/no). */
+export interface GameOption {
+  id: string;
+  label: string;
+  description?: string;
+  default: boolean;
+}
+
+/** Valori delle varianti scelte, per id. */
+export type GameOptions = Record<string, boolean>;
+
+/** Valori di default delle varianti di un gioco. */
+export function defaultOptions(defs: readonly GameOption[] = []): GameOptions {
+  return Object.fromEntries(defs.map((o) => [o.id, o.default]));
+}
+
+/** Pulisce varianti arrivate dall'esterno (non fidate): solo id noti, solo booleani. */
+export function cleanOptions(defs: readonly GameOption[] = [], raw: unknown): GameOptions {
+  const src = raw && typeof raw === 'object' ? (raw as Record<string, unknown>) : {};
+  return Object.fromEntries(
+    defs.map((o) => [o.id, typeof src[o.id] === 'boolean' ? (src[o.id] as boolean) : o.default]),
+  );
+}
+
 export type MoveCheck<M> = { ok: true; move: M } | { ok: false; error: string };
 
 /**
@@ -20,7 +44,10 @@ export interface TurnBasedGame<S, M> {
   id: string;
   minPlayers: number;
   maxPlayers: number;
-  setup(players: PlayerId[]): S;
+  /** Varianti di regola che l'host può scegliere nella stanza. */
+  options?: readonly GameOption[];
+  /** `options` contiene sempre un valore per ogni variante dichiarata. */
+  setup(players: PlayerId[], options?: GameOptions): S;
   currentPlayer(state: S): PlayerId | null;
   /** Valida una mossa arrivata dall'esterno (non fidata). */
   checkMove(state: S, move: unknown, player: PlayerId): MoveCheck<M>;
