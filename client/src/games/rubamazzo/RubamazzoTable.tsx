@@ -70,6 +70,7 @@ export function RubamazzoTable({ view, name, you, viewer: viewerId = you, canPla
   const stealFrom = new Set(options.flatMap((o) => (o.action === 'steal' ? [o.from] : [])));
   const takeTargets = new Set(options.flatMap((o) => (o.action === 'take' ? [o.target] : [])));
   const canDrop = options.some((o) => o.action === 'drop');
+  const canOwn = options.some((o) => o.action === 'own');
 
   const play = (m: RubamazzoMove) => {
     setSelected(null);
@@ -94,6 +95,8 @@ export function RubamazzoTable({ view, name, you, viewer: viewerId = you, canPla
       );
     } else if (last.action === 'take' && last.target !== undefined) {
       note = `${verb('Prendi', 'prende')} ${cardName(last.target)} con ${cardName(last.card)}`;
+    } else if (last.action === 'own') {
+      note = `${verb('Metti', 'mette')} ${cardName(last.card)} sul ${you2 ? 'tuo' : 'suo'} mazzetto`;
     } else {
       note = `${verb('Lasci', 'lascia')} ${cardName(last.card)} in tavola`;
     }
@@ -121,7 +124,9 @@ export function RubamazzoTable({ view, name, you, viewer: viewerId = you, canPla
       ? `Ruba il mazzetto di ${who(o.from)} (${view.piles[o.from].count})`
       : o.action === 'take'
         ? `Prendi ${cardName(o.target)}`
-        : 'Lascia in tavola';
+        : o.action === 'own'
+          ? 'Mettila sul tuo mazzetto'
+          : 'Lascia in tavola';
 
   // Gli altri sopra, in ordine di turno a partire da chi guarda; chi guarda sotto.
   const n = view.players.length;
@@ -129,7 +134,8 @@ export function RubamazzoTable({ view, name, you, viewer: viewerId = you, canPla
 
   const seat = (i: number, mine = false) => {
     const pile = view.piles[i];
-    const target = stealFrom.has(i);
+    const ownTarget = mine && canOwn;
+    const target = stealFrom.has(i) || ownTarget;
     const robbed = last?.action === 'steal' && last.from === i;
     const active = i === view.turn && !view.finished;
     return (
@@ -149,8 +155,11 @@ export function RubamazzoTable({ view, name, you, viewer: viewerId = you, canPla
           }}
           className={`rm-pile ${target ? 'target' : ''}`}
           disabled={!target}
-          onClick={() => target && selected !== null && play({ card: selected, action: 'steal', from: i })}
-          title={target ? 'Ruba questo mazzetto' : `Mazzetto: ${pile.count} carte`}
+          onClick={() => {
+            if (!target || selected === null) return;
+            play(ownTarget ? { card: selected, action: 'own' } : { card: selected, action: 'steal', from: i });
+          }}
+          title={ownTarget ? 'Mettila sul tuo mazzetto' : target ? 'Ruba questo mazzetto' : `Mazzetto: ${pile.count} carte`}
         >
           {pile.top !== null ? (
             <>
