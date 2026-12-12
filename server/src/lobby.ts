@@ -171,7 +171,12 @@ export class Lobby {
     // A ogni rivincita cambia chi inizia.
     const ids = room.players.map((p) => p.id);
     const shift = room.round % ids.length;
-    room.state = room.game.setup([...ids.slice(shift), ...ids.slice(0, shift)], room.options);
+    try {
+      room.state = room.game.setup([...ids.slice(shift), ...ids.slice(0, shift)], room.options);
+    } catch (e) {
+      // Le regole possono rifiutare l'avvio (es. un numero di giocatori non ammesso).
+      return e instanceof Error ? e.message : 'Impossibile avviare la partita';
+    }
     room.round++;
     room.status = 'playing';
     room.result = null;
