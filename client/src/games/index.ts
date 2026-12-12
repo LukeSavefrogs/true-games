@@ -18,7 +18,7 @@ export type LocalMode = 'local' | 'cpu';
 
 export interface OnlineGameProps {
   room: RoomView;
-  /** null = schermo spettatore: nessuna mossa possibile. */
+  /** null = spectator screen: no moves possible. */
   me: PlayerId | null;
   sendMove: (move: unknown) => void;
 }
@@ -34,7 +34,7 @@ export interface GameUi {
   Online: ComponentType<OnlineGameProps>;
 }
 
-// Ogni nuovo gioco va aggiunto anche qui, con la sua interfaccia.
+// Every new game must also be added here, with its UI.
 export const gameList: GameUi[] = [
   {
     id: 'tris',

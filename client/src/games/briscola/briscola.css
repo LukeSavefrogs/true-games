@@ -1,5 +1,5 @@
 .bc-area {
-  /* La faccia delle carte resta chiara anche col tema scuro: semi sempre scuri. */
+  /* Card faces stay light even in dark theme: suits are always dark. */
   --s-coppe: #c62f2f;
   --s-denari: #b87800;
   --s-spade: #2459c8;
@@ -9,7 +9,7 @@
   width: 100%;
 }
 
-/* Carte */
+/* Cards */
 .bc-card {
   position: relative; flex-shrink: 0; width: var(--card-w); aspect-ratio: 5 / 8; padding: 0;
   border-radius: 9px; border: 1px solid color-mix(in srgb, var(--text) 25%, transparent);
@@ -63,7 +63,7 @@ button.bc-card { cursor: pointer; transition: transform 0.15s, box-shadow 0.15s;
 button.bc-card:disabled { cursor: default; }
 .bc-card.playable:hover, .bc-card.playable:focus-visible { transform: translateY(-8px); box-shadow: 0 8px 14px rgb(0 0 0 / 0.3); }
 
-/* Giocatori */
+/* Players */
 .bc-players { display: flex; gap: 0.4rem; flex-wrap: wrap; justify-content: center; }
 .bc-players span {
   display: flex; align-items: center; gap: 0.35rem; padding: 0.3rem 0.7rem; border-radius: 999px;
@@ -72,7 +72,7 @@ button.bc-card:disabled { cursor: default; }
 }
 .bc-players span.active { border-color: var(--c); color: var(--text); font-weight: 700; }
 
-/* Tavolo */
+/* Table */
 .bc-table {
   position: relative; width: min(94vw, 460px); min-height: 330px; padding: 0.6rem;
   display: grid; grid-template-columns: 1fr auto 1fr; grid-template-rows: auto 1fr auto;
@@ -115,14 +115,14 @@ button.bc-card:disabled { cursor: default; }
 .bc-table.n2 .bc-played.bottom { transform: rotate(5deg); }
 @keyframes bc-in { from { opacity: 0; transform: scale(0.7) translateY(20px); } }
 
-/* Mano */
+/* Hand */
 .bc-hand { display: flex; gap: 0.6rem; justify-content: center; min-height: 130px; align-items: flex-end; padding-top: 10px; }
 .bc-hand .bc-card { --card-w: 78px; }
 .bc-hand.cover { align-items: center; }
 .bc-pass { flex-direction: column; gap: 0.2rem; min-height: 110px; padding: 1rem 1.5rem; }
 .bc-pass small { font-weight: 400; opacity: 0.85; }
 
-/* Fine partita */
+/* Game over */
 .bc-summary { display: flex; flex-direction: column; gap: 0.4rem; width: min(94vw, 460px); margin: 0; }
 .bc-summary > div {
   display: flex; justify-content: space-between; align-items: center; padding: 0.5rem 0.8rem; border-radius: 12px;
@@ -138,7 +138,7 @@ button.bc-card:disabled { cursor: default; }
   .bc-table { min-height: 290px; padding: 0.4rem; }
 }
 
-/* Variante "Punti visibili" */
+/* "Punti visibili" variant */
 .bc-live { display: flex; gap: 0.5rem; flex-wrap: wrap; justify-content: center; font-size: 0.9rem; }
 .bc-live span { padding: 0.2rem 0.7rem; border-radius: 999px; background: var(--bg-2); border-left: 4px solid var(--c); color: var(--muted); }
 .bc-live b { color: var(--text); margin-left: 0.3rem; }

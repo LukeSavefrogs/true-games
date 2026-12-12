@@ -1,7 +1,7 @@
 import type { BriscolaCard, BriscolaSuit } from '@veroplay/shared';
 import './briscola.css';
 
-// Carte del mazzo da 40 disegnate da noi: da unificare poi con Scopa e Rubamazzo.
+// Our own drawings of the 40-card deck: to be unified later with Scopa and Rubamazzo.
 
 export const SUIT_NAMES: Record<BriscolaSuit, string> = { coppe: 'Coppe', denari: 'Denari', spade: 'Spade', bastoni: 'Bastoni' };
 const RANK_LABELS = ['', 'A', '2', '3', '4', '5', '6', '7', 'F', 'C', 'R'];
@@ -10,7 +10,7 @@ const RANK_NAMES = ['', 'Asso', 'Due', 'Tre', 'Quattro', 'Cinque', 'Sei', 'Sette
 export const cardName = (c: BriscolaCard) => `${RANK_NAMES[c.rank]} di ${SUIT_NAMES[c.suit]}`;
 export const cardKey = (c: BriscolaCard) => `${c.suit}-${c.rank}`;
 
-/** Simbolo del seme, in un riquadro 40×40. */
+/** Suit symbol, in a 40×40 box. */
 export function SuitIcon({ suit, size = 24 }: { suit: BriscolaSuit; size?: number }) {
   return (
     <svg viewBox="0 0 40 40" width={size} height={size} className={`bc-suit s-${suit}`} aria-hidden="true">
@@ -54,7 +54,7 @@ interface CardProps {
   card: BriscolaCard;
   onClick?: () => void;
   disabled?: boolean;
-  /** Carta evidenziata (es. quella che ha preso). */
+  /** Highlighted card (e.g. the one that took the trick). */
   highlight?: boolean;
   small?: boolean;
   className?: string;
