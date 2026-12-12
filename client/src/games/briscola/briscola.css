@@ -1,8 +1,9 @@
 .bc-area {
-  --s-coppe: light-dark(#d23b3b, #ff7070);
-  --s-denari: light-dark(#c98a06, #ffd84d);
-  --s-spade: light-dark(#2f6fe4, #6aa8ff);
-  --s-bastoni: light-dark(#3f8a2c, #7bd36a);
+  /* La faccia delle carte resta chiara anche col tema scuro: semi sempre scuri. */
+  --s-coppe: #c62f2f;
+  --s-denari: #b87800;
+  --s-spade: #2459c8;
+  --s-bastoni: #2f7a22;
   --card-w: 68px;
   --card-face: light-dark(#fffdf6, #f4f0e2);
   width: 100%;
@@ -91,8 +92,8 @@ button.bc-card:disabled { cursor: default; }
 .bc-seat.left .bc-backs, .bc-seat.right .bc-backs { flex-direction: column; min-height: 0; }
 .bc-seat.left .bc-backs .bc-card + .bc-card, .bc-seat.right .bc-backs .bc-card + .bc-card { margin: -48px 0 0; }
 
-.bc-stock { grid-area: stock; justify-self: start; position: relative; width: 74px; height: 66px; }
-.bc-stock .bc-trump { position: absolute; left: 22px; top: 8px; transform: rotate(90deg); }
+.bc-stock { grid-area: stock; justify-self: start; position: relative; width: 96px; height: 66px; }
+.bc-stock .bc-trump { position: absolute; left: 34px; top: 8px; transform: rotate(90deg); }
 .bc-stock .bc-deck { position: absolute; left: 0; top: 4px; }
 .bc-count {
   position: absolute; left: -4px; bottom: -6px; min-width: 22px; padding: 0 5px; border-radius: 999px;
