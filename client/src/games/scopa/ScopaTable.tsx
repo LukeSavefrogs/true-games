@@ -2,6 +2,9 @@ import {
   sameCard,
   SCOPA_TARGET,
   scopaCaptureOptions,
+  scopaCountsAsScopa,
+  scopaIsAceSweep,
+  SCOPA_OPTIONS,
   scopaCurrent,
   scopaSide,
   type ScopaCard,
@@ -53,9 +56,13 @@ export function ScopaTable({ view, name, canPlay, onMove, handCover }: Props) {
     actions.current?.scrollIntoView({ block: 'nearest', behavior: 'smooth' });
   }, [picked?.card]);
 
-  const options = picked ? scopaCaptureOptions(view.table, picked.card) : [];
+  const captures = picked ? scopaCaptureOptions(view.table, picked.card, view.options) : [];
+  // Con la presa facoltativa si può anche calare (scelta vuota).
+  const options = view.options.presaFacoltativa && captures.length ? [...captures, []] : captures;
   const take = options[picked?.option ?? 0] ?? [];
   const inTake = (c: ScopaCard) => take.some((t) => sameCard(t, c));
+  const lastPlay = view.deckCount === 0 && view.handCounts.reduce((a, b) => a + b, 0) === 1;
+  const variants = SCOPA_OPTIONS.filter((o) => view.options[o.id]).map((o) => o.label);
 
   function pickHand(card: ScopaCard) {
     if (!canPlay) return;
@@ -97,6 +104,7 @@ export function ScopaTable({ view, name, canPlay, onMove, handCover }: Props) {
         ))}
         <span className="sc-round muted">
           Smazzata {view.round} · si gioca a {SCOPA_TARGET}
+          {variants.length > 0 && <> · {variants.join(', ')}</>}
         </span>
       </div>
 
@@ -163,6 +171,7 @@ export function ScopaTable({ view, name, canPlay, onMove, handCover }: Props) {
                   className={`btn small ${i === picked.option ? 'primary' : ''}`}
                   onClick={() => setPicked({ ...picked, option: i })}
                 >
+                  {o.length === 0 && 'Cala'}
                   {o.map((c, k) => (
                     <span key={cardKey(c)} className="with-icon sc-chip-card">
                       {k > 0 && '+'} {RANK_LABEL[c.rank]}
@@ -175,8 +184,14 @@ export function ScopaTable({ view, name, canPlay, onMove, handCover }: Props) {
           )}
           <p className="sc-action-text">
             {take.length
-              ? `${options.length > 1 ? 'Scegli la presa e conferma: ' : ''}prendi ${take.map(cardName).join(', ')}${take.length === view.table.length ? ' — Scopa!' : ''}`
-              : `Nessuna presa: cali ${cardName(picked.card)}`}
+              ? `${options.length > 1 ? 'Scegli la presa e conferma: ' : ''}prendi ${take.map(cardName).join(', ')}${
+                  scopaCountsAsScopa(view.options, picked.card, take, view.table.filter((c) => !inTake(c)), lastPlay)
+                    ? ' — Scopa!'
+                    : scopaIsAceSweep(view.options, picked.card, take)
+                      ? ' (asso piglia tutto)'
+                      : ''
+                }`
+              : `${captures.length ? 'Scegli di non prendere: ' : 'Nessuna presa: '}cali ${cardName(picked.card)}`}
           </p>
           <div className="row">
             <button className="btn" onClick={() => setPicked(null)}>
@@ -254,6 +269,9 @@ export function SummaryDialog({ view, name, onClose }: { view: ScopaView; name: 
     ['Settebello', (i) => <>{s.sides[i].settebello ? 'sì' : '—'} <Pt n={award('settebello', i)} /></>],
     ['Primiera', (i) => <>{s.sides[i].primiera || '—'} <Pt n={award('primiera', i)} /></>],
     ['Scope', (i) => <>{s.sides[i].scope} <Pt n={s.sides[i].scope} /></>],
+    ...(view.options.napola
+      ? [['Napola', (i: number) => <>{s.sides[i].napola ? (s.sides[i].napola === 10 ? 'tutti i denari!' : `fino al ${s.sides[i].napola}`) : '—'} <Pt n={s.sides[i].napola} /></>] as [string, (side: number) => ReactNode]]
+      : []),
     ['Punti smazzata', (i) => <b>{s.sides[i].points}</b>],
     ['Totale', (i) => <b className="sc-total">{s.scores[i]}</b>],
   ];
@@ -284,8 +302,8 @@ export function SummaryDialog({ view, name, onClose }: { view: ScopaView; name: 
           </tbody>
         </table>
         <p className="hint">
-          Punti: più di 20 carte, più di 5 denari, settebello, primiera (serve almeno una carta per seme) e
-          ogni scopa. Vince chi arriva per primo a {SCOPA_TARGET}; se si è pari si continua.
+          Punti: più di 20 carte, più di 5 denari, settebello, primiera (serve almeno una carta per seme)
+          {view.options.napola ? ', napola' : ''} e ogni scopa. Vince chi arriva per primo a {SCOPA_TARGET}; se si è pari si continua.
         </p>
         <button className="btn primary" onClick={onClose} autoFocus>
           {done ? 'Chiudi' : 'Continua'}
