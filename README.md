@@ -38,3 +38,7 @@ Chiunque abbia il link può entrare.
 ## Produzione
 
 `docker build -t veroplay .` → un solo container sulla porta 3001 (PWA + server), database in `/data`.
+
+## Dati
+
+Le classifiche sono salvate in `data/` (esclusa da git): `dev.db` per lo sviluppo, `veroplay.db` per la condivisione pubblica. Per un backup basta copiare la cartella a container fermi.
