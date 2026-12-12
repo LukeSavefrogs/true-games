@@ -1,0 +1,116 @@
+import { createHash } from 'node:crypto';
+import { existsSync } from 'node:fs';
+import { createServer } from 'node:http';
+import path from 'node:path';
+import { fileURLToPath } from 'node:url';
+import express from 'express';
+import { Server } from 'socket.io';
+import type { Ack, ClientToServer, ServerToClient } from '@veroplay/shared';
+import { leaderboard, playerStats, recordGame, upsertPlayer } from './db';
+import { cleanName, Lobby } from './lobby';
+
+const PORT = Number(process.env.PORT ?? 3001);
+
+const app = express();
+const httpServer = createServer(app);
+const io = new Server<ClientToServer, ServerToClient, object, { playerId: string }>(httpServer);
+
+app.get('/health', (_req, res) => {
+  res.send('ok');
+});
+
+// In produzione il server serve anche la PWA compilata.
+const dist = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../../client/dist');
+if (existsSync(dist)) {
+  app.use(express.static(dist));
+  app.use((_req, res) => res.sendFile(path.join(dist, 'index.html')));
+}
+
+const lobby = new Lobby({
+  changed: (room) => io.to(room.code).emit('room:update', room.view()),
+  finished: (room, result, participants) => {
+    recordGame(
+      room.gameId,
+      participants.map((playerId) => ({
+        playerId,
+        outcome: result.winner === null ? 'draw' : result.winner === playerId ? 'win' : 'loss',
+      })),
+    );
+  },
+});
+
+/**
+ * Il client invia un token segreto (salvato nel browser); l'id pubblico del
+ * giocatore ne è l'hash, così chi vede l'id non può impersonarlo.
+ */
+io.use((socket, next) => {
+  const token: unknown = socket.handshake.auth?.token;
+  if (typeof token !== 'string' || token.length < 16 || token.length > 128) {
+    return next(new Error('Token mancante'));
+  }
+  socket.data.playerId = createHash('sha256').update(token).digest('hex').slice(0, 16);
+  next();
+});
+
+const reply = <T extends object>(ack: unknown, r: Ack<T>) => {
+  if (typeof ack === 'function') ack(r);
+};
+
+io.on('connection', (socket) => {
+  const playerId = socket.data.playerId;
+
+  const enter = (code: string) => {
+    for (const r of socket.rooms) if (r !== socket.id) socket.leave(r);
+    socket.join(code);
+  };
+
+  const rejoined = lobby.connect(playerId, socket.id);
+  if (rejoined) enter(rejoined.code);
+
+  socket.on('room:create', (p, ack) => {
+    const res = lobby.create(playerId, socket.id, p?.name, p?.gameId);
+    if (!res.ok) return reply(ack, res);
+    upsertPlayer(playerId, cleanName(p?.name));
+    enter(res.value.code);
+    socket.emit('room:update', res.value.view());
+    reply(ack, { ok: true, code: res.value.code });
+  });
+
+  socket.on('room:join', (p, ack) => {
+    const res = lobby.join(playerId, socket.id, p?.name, p?.code);
+    if (!res.ok) return reply(ack, res);
+    upsertPlayer(playerId, cleanName(p?.name));
+    enter(res.value.code);
+    socket.emit('room:update', res.value.view());
+    reply(ack, { ok: true, code: res.value.code, you: playerId });
+  });
+
+  socket.on('room:leave', () => {
+    const room = lobby.roomOf(playerId);
+    if (room) socket.leave(room.code);
+    lobby.leave(playerId);
+  });
+
+  socket.on('game:start', (ack) => {
+    const error = lobby.start(playerId);
+    reply(ack, error ? { ok: false, error } : { ok: true });
+  });
+
+  socket.on('game:move', (move, ack) => {
+    const error = lobby.move(playerId, move);
+    reply(ack, error ? { ok: false, error } : { ok: true });
+  });
+
+  socket.on('stats:leaderboard', (p, ack) => {
+    const gameId = typeof p?.gameId === 'string' ? p.gameId : null;
+    reply(ack, { ok: true, rows: leaderboard(gameId) });
+  });
+
+  socket.on('stats:me', (ack) => {
+    reply(ack, { ok: true, stats: playerStats(playerId) });
+  });
+
+  socket.on('disconnect', () => lobby.disconnect(playerId, socket.id));
+});
+
+httpServer.listen(PORT, () => console.log(`veroPlay server su :${PORT}`));

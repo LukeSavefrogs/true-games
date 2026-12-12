@@ -1,0 +1,210 @@
+import {
+  getGame,
+  isGameId,
+  type GameId,
+  type GameResult,
+  type PlayerId,
+  type RoomStatus,
+  type RoomView,
+} from '@veroplay/shared';
+
+const CODE_CHARS = 'ABCDEFGHJKLMNPQRSTUVWXYZ';
+/** Dopo quanto un giocatore disconnesso viene tolto dalla stanza. */
+const GRACE_MS = 30_000;
+const GRACE_PLAYING_MS = 10 * 60_000;
+
+interface Player {
+  id: PlayerId;
+  name: string;
+  socketId: string | null;
+  timer?: ReturnType<typeof setTimeout>;
+}
+
+export class Room {
+  players: Player[] = [];
+  status: RoomStatus = 'lobby';
+  state: unknown = null;
+  result: GameResult | null = null;
+  round = 0;
+
+  constructor(
+    readonly code: string,
+    readonly gameId: GameId,
+    public hostId: PlayerId,
+  ) {}
+
+  get game() {
+    return getGame(this.gameId);
+  }
+
+  player(id: PlayerId) {
+    return this.players.find((p) => p.id === id);
+  }
+
+  view(): RoomView {
+    return {
+      code: this.code,
+      gameId: this.gameId,
+      hostId: this.hostId,
+      players: this.players.map((p) => ({ id: p.id, name: p.name, connected: p.socketId !== null })),
+      minPlayers: this.game.minPlayers,
+      maxPlayers: this.game.maxPlayers,
+      status: this.status,
+      state: this.state,
+      result: this.result,
+    };
+  }
+}
+
+export type Result<T> = { ok: true; value: T } | { ok: false; error: string };
+const ok = <T>(value: T): Result<T> => ({ ok: true, value });
+const fail = <T>(error: string): Result<T> => ({ ok: false, error });
+
+export function cleanName(name: unknown, fallback = 'Giocatore') {
+  const n = typeof name === 'string' ? name.trim().slice(0, 20) : '';
+  return n || fallback;
+}
+
+interface LobbyHooks {
+  /** Lo stato della stanza è cambiato. */
+  changed(room: Room): void;
+  /** Una partita è terminata. */
+  finished(room: Room, result: GameResult, participants: PlayerId[]): void;
+}
+
+export class Lobby {
+  private rooms = new Map<string, Room>();
+  private playerRoom = new Map<PlayerId, Room>();
+
+  constructor(private hooks: LobbyHooks) {}
+
+  roomOf(playerId: PlayerId) {
+    return this.playerRoom.get(playerId);
+  }
+
+  create(playerId: PlayerId, socketId: string, name: unknown, gameId: unknown): Result<Room> {
+    if (!isGameId(gameId)) return fail('Gioco sconosciuto');
+    this.leave(playerId);
+    const room = new Room(this.newCode(), gameId, playerId);
+    this.rooms.set(room.code, room);
+    this.addPlayer(room, playerId, socketId, name);
+    return ok(room);
+  }
+
+  join(playerId: PlayerId, socketId: string, name: unknown, code: unknown): Result<Room> {
+    if (typeof code !== 'string') return fail('Codice non valido');
+    const room = this.rooms.get(code.trim().toUpperCase());
+    if (!room) return fail('Stanza non trovata');
+
+    const existing = room.player(playerId);
+    if (existing) {
+      existing.name = cleanName(name, existing.name);
+      this.attach(existing, socketId);
+      this.hooks.changed(room);
+      return ok(room);
+    }
+    if (room.status === 'playing') return fail('Partita già in corso');
+    if (room.players.length >= room.game.maxPlayers) return fail('La stanza è piena');
+
+    this.leave(playerId);
+    this.addPlayer(room, playerId, socketId, name);
+    return ok(room);
+  }
+
+  leave(playerId: PlayerId) {
+    const room = this.playerRoom.get(playerId);
+    if (room) this.removePlayer(room, playerId);
+  }
+
+  start(playerId: PlayerId): string | null {
+    const room = this.playerRoom.get(playerId);
+    if (!room) return 'Non sei in una stanza';
+    if (room.hostId !== playerId) return "Solo l'host può avviare la partita";
+    if (room.status === 'playing') return 'Partita già in corso';
+    if (room.players.length < room.game.minPlayers) {
+      return `Servono almeno ${room.game.minPlayers} giocatori`;
+    }
+    // A ogni rivincita cambia chi inizia.
+    const ids = room.players.map((p) => p.id);
+    const shift = room.round % ids.length;
+    room.state = room.game.setup([...ids.slice(shift), ...ids.slice(0, shift)]);
+    room.round++;
+    room.status = 'playing';
+    room.result = null;
+    this.hooks.changed(room);
+    return null;
+  }
+
+  move(playerId: PlayerId, move: unknown): string | null {
+    const room = this.playerRoom.get(playerId);
+    if (!room || room.status !== 'playing') return 'Nessuna partita in corso';
+    const check = room.game.checkMove(room.state, move, playerId);
+    if (!check.ok) return check.error;
+    room.state = room.game.applyMove(room.state, check.move, playerId);
+    room.result = room.game.result(room.state);
+    if (room.result) {
+      room.status = 'finished';
+      this.hooks.finished(room, room.result, room.game.participants(room.state));
+    }
+    this.hooks.changed(room);
+    return null;
+  }
+
+  connect(playerId: PlayerId, socketId: string): Room | undefined {
+    const room = this.playerRoom.get(playerId);
+    const p = room?.player(playerId);
+    if (!room || !p) return undefined;
+    this.attach(p, socketId);
+    this.hooks.changed(room);
+    return room;
+  }
+
+  disconnect(playerId: PlayerId, socketId: string) {
+    const room = this.playerRoom.get(playerId);
+    const p = room?.player(playerId);
+    if (!room || !p || p.socketId !== socketId) return;
+    p.socketId = null;
+    const delay = room.status === 'playing' ? GRACE_PLAYING_MS : GRACE_MS;
+    p.timer = setTimeout(() => this.removePlayer(room, playerId), delay);
+    this.hooks.changed(room);
+  }
+
+  private attach(p: Player, socketId: string) {
+    clearTimeout(p.timer);
+    p.timer = undefined;
+    p.socketId = socketId;
+  }
+
+  private addPlayer(room: Room, id: PlayerId, socketId: string, name: unknown) {
+    room.players.push({ id, name: cleanName(name), socketId });
+    this.playerRoom.set(id, room);
+    this.hooks.changed(room);
+  }
+
+  private removePlayer(room: Room, id: PlayerId) {
+    const p = room.player(id);
+    if (!p) return;
+    clearTimeout(p.timer);
+    room.players = room.players.filter((x) => x !== p);
+    this.playerRoom.delete(id);
+    if (room.players.length === 0) {
+      this.rooms.delete(room.code);
+      return;
+    }
+    if (room.hostId === id) room.hostId = room.players[0].id;
+    if (room.status === 'playing') {
+      room.status = 'lobby';
+      room.state = null;
+      room.result = null;
+    }
+    this.hooks.changed(room);
+  }
+
+  private newCode() {
+    let code: string;
+    do {
+      code = Array.from({ length: 4 }, () => CODE_CHARS[Math.floor(Math.random() * CODE_CHARS.length)]).join('');
+    } while (this.rooms.has(code));
+    return code;
+  }
+}
