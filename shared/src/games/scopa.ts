@@ -1,4 +1,4 @@
-import type { GameResult, MoveCheck, PlayerId, TurnBasedGame } from '../game';
+import { cleanOptions, type GameOption, type GameResult, type MoveCheck, type PlayerId, type TurnBasedGame } from '../game';
 
 export const SCOPA_SUITS = ['denari', 'coppe', 'spade', 'bastoni'] as const;
 export type ScopaSuit = (typeof SCOPA_SUITS)[number];
@@ -10,6 +10,38 @@ export interface ScopaCard {
 }
 
 export const SCOPA_TARGET = 11;
+
+/** Varianti di regola, tutte spente di default. */
+export const SCOPA_OPTIONS = [
+  {
+    id: 'assoPigliaTutto',
+    label: 'Asso piglia tutto',
+    description: "L'asso prende tutte le carte in tavola (se c'è già un asso, prende solo quello). Non conta come scopa.",
+    default: false,
+  },
+  {
+    id: 'scopaDAssi',
+    label: "Scopa d'assi",
+    description: "La presa dell'asso piglia tutto vale anche come scopa. Senza Asso piglia tutto non ha effetto.",
+    default: false,
+  },
+  {
+    id: 'napola',
+    label: 'Napola',
+    description: 'Asso, 2 e 3 di denari valgono tanti punti quanti i denari in fila (3, 4, 5…). Con tutti e 10 si vince subito.',
+    default: false,
+  },
+  {
+    id: 'presaFacoltativa',
+    label: 'Presa facoltativa',
+    description: 'Puoi calare una carta anche se potresti prendere. Se prendi, vale sempre la carta di pari valore.',
+    default: false,
+  },
+] as const satisfies readonly GameOption[];
+
+export type ScopaOptions = Record<(typeof SCOPA_OPTIONS)[number]['id'], boolean>;
+
+export const scopaOptions = (raw?: unknown) => cleanOptions(SCOPA_OPTIONS, raw) as ScopaOptions;
 
 /** Valori della primiera per rank (indice = rank). */
 const PRIMIERA = [0, 16, 12, 13, 14, 15, 18, 21, 10, 10, 10];
@@ -23,6 +55,8 @@ export interface ScopaRoundSide {
   settebello: boolean;
   /** Somma delle carte migliori per seme; 0 se manca un seme. */
   primiera: number;
+  /** Punti di napola (0 = niente napola o variante spenta). */
+  napola: number;
   scope: number;
   /** Punti presi in questa smazzata. */
   points: number;
@@ -48,6 +82,7 @@ export interface ScopaLast {
 /** Parte dello stato visibile a tutti. */
 interface ScopaPublic {
   players: PlayerId[];
+  options: ScopaOptions;
   table: ScopaCard[];
   turn: number;
   /** Scope della smazzata in corso, per squadra. */
@@ -106,9 +141,10 @@ function newDeck(): ScopaCard[] {
  * Prese possibili giocando `card`: le singole carte di pari valore se ci sono
  * (obbligatorie), altrimenti le combinazioni di più carte che sommano al valore.
  */
-export function scopaCaptureOptions(table: ScopaCard[], card: ScopaCard): ScopaCard[][] {
+export function scopaCaptureOptions(table: ScopaCard[], card: ScopaCard, opts?: Partial<ScopaOptions>): ScopaCard[][] {
   const same = table.filter((c) => c.rank === card.rank);
   if (same.length) return same.map((c) => [c]);
+  if (opts?.assoPigliaTutto && card.rank === 1) return table.length ? [table] : [];
   const out: ScopaCard[][] = [];
   const walk = (from: number, sum: number, picked: ScopaCard[]) => {
     if (sum === card.rank) {
@@ -121,6 +157,23 @@ export function scopaCaptureOptions(table: ScopaCard[], card: ScopaCard): ScopaC
   };
   walk(0, 0, []);
   return out;
+}
+
+/** È una presa "asso piglia tutto" (non con un asso già in tavola)? */
+export const scopaIsAceSweep = (opts: Partial<ScopaOptions>, card: ScopaCard, take: ScopaCard[]) =>
+  !!opts.assoPigliaTutto && card.rank === 1 && take.length > 0 && !take.some((c) => c.rank === 1);
+
+/** La presa conta come scopa? */
+export function scopaCountsAsScopa(opts: Partial<ScopaOptions>, card: ScopaCard, take: ScopaCard[], rest: ScopaCard[], lastPlay: boolean) {
+  if (!take.length || rest.length || lastPlay) return false;
+  return !scopaIsAceSweep(opts, card, take) || !!opts.scopaDAssi;
+}
+
+/** Napola: denari in fila dall'asso, almeno fino al 3 (0 se non c'è). */
+export function scopaNapola(cards: ScopaCard[]): number {
+  let n = 0;
+  while (n < 10 && cards.some((c) => c.suit === 'denari' && c.rank === n + 1)) n++;
+  return n >= 3 ? n : 0;
 }
 
 /** Primiera di un gruppo di carte: 0 se manca almeno un seme. */
@@ -142,14 +195,15 @@ function uniqueBest(values: number[], min = -Infinity): number | null {
 }
 
 /** Conteggio dei punti di fine smazzata. */
-export function scopaScoreRound(captures: ScopaCard[][], scope: number[]) {
+export function scopaScoreRound(captures: ScopaCard[][], scope: number[], opts?: Partial<ScopaOptions>) {
   const sides = captures.map((cards, i) => ({
     cards: cards.length,
     denari: cards.filter((c) => c.suit === 'denari').length,
     settebello: cards.some(isSettebello),
     primiera: scopaPrimiera(cards),
+    napola: opts?.napola ? scopaNapola(cards) : 0,
     scope: scope[i],
-    points: scope[i],
+    points: scope[i] + (opts?.napola ? scopaNapola(cards) : 0),
   }));
   const awards = {
     carte: sides.findIndex((s) => s.cards > 20),
@@ -204,12 +258,14 @@ export const scopa: TurnBasedGame<ScopaState, ScopaMove> = {
   minPlayers: 2,
   maxPlayers: 4,
   checkPlayers: scopaPlayersError,
+  options: SCOPA_OPTIONS,
 
-  setup(players) {
+  setup(players, options) {
     const list = players.length >= 4 ? players.slice(0, 4) : players.slice(0, 2);
     const sides = 2;
     return {
       players: list,
+      options: scopaOptions(options),
       ...deal(list.length, 1),
       scope: Array(sides).fill(0),
       scores: Array(sides).fill(0),
@@ -239,9 +295,9 @@ export const scopa: TurnBasedGame<ScopaState, ScopaMove> = {
       if (!c || take.some((x) => sameCard(x, c))) return fail('Presa non valida');
       take.push(c);
     }
-    const options = scopaCaptureOptions(s.table, card);
+    const options = scopaCaptureOptions(s.table, card, s.options);
     if (take.length === 0) {
-      if (options.length) return fail('Con questa carta devi prendere');
+      if (options.length && !s.options.presaFacoltativa) return fail('Con questa carta devi prendere');
     } else if (!options.some((o) => sameSet(o, take))) {
       const same = s.table.some((c) => c.rank === card.rank);
       return fail(same ? 'Devi prendere la carta di pari valore' : 'Presa non valida');
@@ -263,7 +319,7 @@ export const scopa: TurnBasedGame<ScopaState, ScopaMove> = {
       table = s.table.filter((c) => !take.some((t) => sameCard(t, c)));
       captures = captures.map((cs, i) => (i === side ? [...cs, card, ...take] : cs));
       lastTaker = side;
-      isScopa = table.length === 0 && !lastPlay;
+      isScopa = scopaCountsAsScopa(s.options, card, take, table, lastPlay);
       if (isScopa) scope = scope.map((n, i) => (i === side ? n + 1 : n));
     } else {
       table = [...s.table, card];
@@ -291,10 +347,12 @@ export const scopa: TurnBasedGame<ScopaState, ScopaMove> = {
       captures = captures.map((cs, i) => (i === lastTaker ? [...cs, ...table] : cs));
       table = [];
     }
-    const { sides, awards } = scopaScoreRound(captures, scope);
+    const { sides, awards } = scopaScoreRound(captures, scope, s.options);
     const scores = s.scores.map((v, i) => v + sides[i].points);
     const summary: ScopaSummary = { round: s.round, sides, awards, scores };
-    const winner = scopaWinner(scores);
+    // Napola con tutti e 10 i denari: si vince subito.
+    const fullNapola = sides.findIndex((x) => x.napola === 10);
+    const winner = fullNapola >= 0 ? fullNapola : scopaWinner(scores);
     if (winner !== null) return { ...next, table, captures, scores, summary, winner };
     const round = s.round + 1;
     return {
@@ -335,8 +393,8 @@ export const scopaView = (s: ScopaState, viewer: PlayerId | null) => scopa.playe
 export const scopaCurrent = (v: ScopaPublic) => (v.winner !== null ? null : v.players[v.turn]);
 
 /** Valore di una carta per la CPU: quanto conta averla tra le prese. */
-function worth(c: ScopaCard): number {
-  return 1 + (c.suit === 'denari' ? 2 : 0) + (isSettebello(c) ? 20 : 0) + (c.rank === 7 ? 4 : c.rank === 6 ? 2 : c.rank === 1 ? 1 : 0);
+function worth(c: ScopaCard, opts: Partial<ScopaOptions>): number {
+  return 1 + (c.suit === 'denari' ? (opts.napola && c.rank <= 3 ? 6 : 2) : 0) + (isSettebello(c) ? 20 : 0) + (c.rank === 7 ? 4 : c.rank === 6 ? 2 : c.rank === 1 ? 1 : 0);
 }
 
 /**
@@ -348,20 +406,24 @@ export function scopaCpuMove(v: ScopaView): ScopaMove {
   const lastPlay = v.deckCount === 0 && v.handCounts.reduce((a, b) => a + b, 0) === 1;
   let best: { move: ScopaMove; score: number } | null = null;
   for (const card of hand) {
-    const options = scopaCaptureOptions(v.table, card);
-    const moves = options.length ? options : [[]];
+    const options = scopaCaptureOptions(v.table, card, v.options);
+    const moves: ScopaCard[][] = options.length ? [...options] : [[]];
+    if (options.length && v.options.presaFacoltativa) moves.push([]);
+    const w = (c: ScopaCard) => worth(c, v.options);
     for (const take of moves) {
       let score: number;
       const rest = take.length ? v.table.filter((c) => !take.some((t) => sameCard(t, c))) : [...v.table, card];
       if (take.length) {
-        score = 10 + worth(card) + take.reduce((a, c) => a + worth(c) + 1, 0);
-        if (rest.length === 0 && !lastPlay) score += 100;
+        score = 10 + w(card) + take.reduce((a, c) => a + w(c) + 1, 0);
+        if (scopaCountsAsScopa(v.options, card, take, rest, lastPlay)) score += 100;
       } else {
-        score = -worth(card) * 2 - card.rank * 0.1;
+        score = -w(card) * 2 - card.rank * 0.1;
       }
       // Tavola facile da spazzare per chi gioca dopo.
       const sum = rest.reduce((a, c) => a + c.rank, 0);
       if (rest.length && sum <= 10 && !lastPlay) score -= 25;
+      const aceSweepable = v.options.assoPigliaTutto && v.options.scopaDAssi && !rest.some((c) => c.rank === 1);
+      if (rest.length && aceSweepable && !lastPlay) score -= 15;
       if (rest.some(isSettebello)) score -= 8;
       score += Math.random() * 0.5;
       if (!best || score > best.score) best = { move: { card, take }, score };
