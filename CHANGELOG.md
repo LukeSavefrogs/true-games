@@ -39,9 +39,11 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Render Blueprint (`render.yaml`) to deploy the app on the free plan.
 - Optional accounts with username, email and password: guests keep playing
   as before, and registering keeps the points made on that device.
+- Changeable, unique usernames; guests can't play with an account's username.
 
 ### Changed
 
+- The leaderboard only lists registered players.
 - Routes are in English (`/game`, `/room`, `/leaderboard`); the old Italian
   paths redirect to the new ones.
 - Icons replace emoji throughout the interface.
