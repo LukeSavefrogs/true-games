@@ -26,7 +26,7 @@ export default defineConfig({
   server: {
     host: true,
     port: 5173,
-    // Su Windows i bind mount di Docker non notificano le modifiche.
+    // On Windows, Docker bind mounts don't report file changes.
     watch: { usePolling: process.env.VITE_POLLING === 'true' },
     proxy: {
       '/socket.io': { target: process.env.SERVER_URL ?? 'http://localhost:3001', ws: true },
