@@ -13,7 +13,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   on the same device.
 - Online rooms with a 4-letter code, shareable link and rematches; the server
   is authoritative and each player receives only their own view of the game.
-- Points for online games (3 for a win, 1 for a draw) with a global
+- Points for online games with a global
   leaderboard, per-game leaderboards and personal stats.
 - Spectator screen at `/watch/:code` with a join QR code, fullscreen and
   wake lock, to show a game on a TV.

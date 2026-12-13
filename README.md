@@ -44,7 +44,7 @@ Le regole sono in `shared/src/points.ts`; la migrazione `0004_convert_points` ha
 
 ## Account
 
-L'account è facoltativo: senza accedere si gioca come ospite, con un'identità salvata nel browser. In classifica compaiono solo i giocatori registrati, ma i punti degli ospiti vengono comunque salvati. Dalla pagina **Accedi** (`/account`) ci si registra con nome utente, email e password; i punti già fatti come ospite su quel dispositivo passano all'account. Da registrati la stessa pagina mostra il profilo: posizione, punti, partite, gioco preferito e modifica dello username. Accedendo con lo stesso account su un altro dispositivo si ritrovano gli stessi punti.
+L'account è facoltativo: senza accedere si gioca come ospite, con un'identità salvata nel browser. In classifica compaiono solo i giocatori registrati, ma i punti degli ospiti vengono comunque salvati. Dalla pagina **Accedi** (`/account`) ci si registra con nome utente, email e password; i punti già fatti come ospite su quel dispositivo passano all'account. Da registrati la stessa pagina mostra il profilo: livello, posizione, punti, partite, gioco preferito e modifica dello username. Accedendo con lo stesso account su un altro dispositivo si ritrovano gli stessi punti.
 
 - Lo username è univoco (senza distinguere maiuscole e minuscole) e si può cambiare dalla pagina dell'account, purché il nuovo sia libero. Con un account si gioca sempre col proprio username; un ospite non può usare lo username di un account.
 - Le password sono salvate con scrypt. Il login si blocca per 15 minuti dopo 10 tentativi sbagliati sullo stesso account o 50 dallo stesso IP; da un IP si possono creare al massimo 5 account all'ora.
@@ -54,7 +54,7 @@ L'account è facoltativo: senza accedere si gioca come ospite, con un'identità 
 
 ## Avatar
 
-Dal profilo si sceglie l'avatar, mostrato anche in classifica e nelle stanze (gli ospiti hanno l'iniziale del nome). 5 avatar sono liberi; gli altri si sbloccano con le partite online: numero di partite, vittorie e tempo di gioco (durata delle partite, al massimo 2 ore ciascuna).
+Dal profilo si sceglie l'avatar, mostrato anche in classifica e nelle stanze (gli ospiti hanno l'iniziale del nome). 5 avatar sono liberi; gli altri si sbloccano con le partite online: numero di partite, vittorie e tempo di gioco (durata effettiva delle partite, senza le pause per inattività, al massimo 2 ore ciascuna).
 
 Il catalogo e le regole di sblocco sono in `shared/src/avatars.ts`, così client e server applicano le stesse; il disegno di ogni avatar è in `client/src/components/Avatar.tsx`. I disegni sono le [Noto Emoji](https://github.com/googlefonts/noto-emoji) di Google (licenza Apache 2.0, copia in `client/public/licenses/noto-emoji.txt`), importate con `unplugin-icons`: nella build finiscono solo quelle usate, in SVG. Per aggiungerne uno: una riga in `shared/src/avatars.ts` e, in `Avatar.tsx`, l'import del disegno (`~icons/noto/<nome>`, nomi su [Iconify](https://icon-sets.iconify.design/noto/)) con la sua riga in `LOOKS`. Gli id sono salvati nel database: non vanno rinominati né riusati. Le regole di tipo `mission` sono pronte per le missioni: l'avatar si sblocca quando l'id della missione compare in `Progress.missions` (per ora sempre vuoto).
 
