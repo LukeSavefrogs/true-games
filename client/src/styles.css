@@ -136,8 +136,8 @@ input:focus { outline: 2px solid var(--accent); border-color: transparent; }
 }
 .sort-list button:hover { background: var(--bg-2); }
 .sort-list .sort-check { visibility: hidden; color: var(--accent); }
-.sort-list [aria-checked='true'] { font-weight: 600; }
-.sort-list [aria-checked='true'] .sort-check { visibility: visible; }
+.sort-list [aria-pressed='true'] { font-weight: 600; }
+.sort-list [aria-pressed='true'] .sort-check { visibility: visible; }
 
 .segmented, .chips { display: flex; gap: 0.4rem; margin-bottom: 1rem; flex-wrap: wrap; }
 .segmented { background: var(--bg-2); padding: 0.3rem; border-radius: 12px; }

@@ -1,5 +1,5 @@
 import { ArrowUpDown, Check } from 'lucide-react';
-import { useEffect, useRef, useState } from 'react';
+import { useEffect, useId, useRef, useState } from 'react';
 
 export interface SortOption<T extends string> {
   value: T;
@@ -18,6 +18,7 @@ export function SortMenu<T extends string>({
 }) {
   const [open, setOpen] = useState(false);
   const ref = useRef<HTMLDivElement>(null);
+  const listId = useId();
 
   useEffect(() => {
     if (!open) return;
@@ -37,20 +38,19 @@ export function SortMenu<T extends string>({
       <button
         type="button"
         className="sort-toggle"
-        aria-haspopup="menu"
         aria-expanded={open}
+        aria-controls={listId}
         onClick={() => setOpen((o) => !o)}
       >
         <ArrowUpDown size={16} /> Ordina
       </button>
       {open && (
-        <div className="sort-list" role="menu">
+        <div className="sort-list" id={listId} role="group" aria-label="Ordina i giochi">
           {options.map((o) => (
             <button
               key={o.value}
               type="button"
-              role="menuitemradio"
-              aria-checked={o.value === value}
+              aria-pressed={o.value === value}
               onClick={() => {
                 onChange(o.value);
                 setOpen(false);
