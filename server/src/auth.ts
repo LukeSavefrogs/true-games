@@ -23,7 +23,7 @@ import {
 const sha256 = (s: string) => createHash('sha256').update(s).digest('hex');
 
 /** Player id of a guest token (the first 16 hex chars of its hash, as before accounts). */
-const guestId = (token: string) => sha256(token).slice(0, 16);
+export const guestId = (token: string) => sha256(token).slice(0, 16);
 
 export const isValidToken = (token: unknown): token is string =>
   typeof token === 'string' && token.length >= 16 && token.length <= 128;
@@ -87,27 +87,35 @@ function validate(body: Record<string, unknown>) {
   return { username, email, password };
 }
 
-// --- Brute-force protection: at most 10 failed logins per IP+login every 15 minutes ---
+// --- Rate limiting (in memory, per server instance) ---
 
-const WINDOW_MS = 15 * 60 * 1000;
-const MAX_FAILURES = 10;
-const failures = new Map<string, { count: number; since: number }>();
-
-function tooManyFailures(key: string) {
-  const f = failures.get(key);
-  if (f && Date.now() - f.since > WINDOW_MS) failures.delete(key);
-  return (failures.get(key)?.count ?? 0) >= MAX_FAILURES;
+/** Counts events per key in a fixed time window. */
+function limiter(max: number, windowMs: number) {
+  const hits = new Map<string, { count: number; since: number }>();
+  setInterval(() => {
+    for (const [key, h] of hits) if (Date.now() - h.since > windowMs) hits.delete(key);
+  }, windowMs).unref();
+  return {
+    blocked(key: string) {
+      const h = hits.get(key);
+      if (h && Date.now() - h.since > windowMs) hits.delete(key);
+      return (hits.get(key)?.count ?? 0) >= max;
+    },
+    hit(key: string) {
+      const h = hits.get(key);
+      if (h) h.count++;
+      else hits.set(key, { count: 1, since: Date.now() });
+    },
+    clear: (key: string) => hits.delete(key),
+  };
 }
 
-function recordFailure(key: string) {
-  const f = failures.get(key);
-  if (f) f.count++;
-  else failures.set(key, { count: 1, since: Date.now() });
-}
-
-setInterval(() => {
-  for (const [key, f] of failures) if (Date.now() - f.since > WINDOW_MS) failures.delete(key);
-}, WINDOW_MS).unref();
+const MINUTE = 60 * 1000;
+// Failed logins: 10 per IP+login (one account) and 50 per IP (any login) every 15 minutes.
+const loginFailures = limiter(10, 15 * MINUTE);
+const ipFailures = limiter(50, 15 * MINUTE);
+// New accounts: 5 per IP per hour, against mass username squatting.
+const registrations = limiter(5, 60 * MINUTE);
 
 // --- HTTP API ---
 
@@ -138,12 +146,18 @@ authRouter.post('/register', async (req, res) => {
   const input = validate(req.body ?? {});
   if ('error' in input) return fail(res, 400, input.error!);
   if (await sessionUser(sha256(token))) return fail(res, 409, 'Hai già un account: esci prima di crearne un altro');
+  const id = await resolvePlayer(token);
+  // A token that already created an account (and logged out) can't make another:
+  // the official client switches to a new token on logout.
+  if (id !== guestId(token)) return fail(res, 409, 'Ricarica la pagina e riprova');
+  const ip = req.ip ?? '';
+  if (registrations.blocked(ip)) return fail(res, 429, 'Troppe registrazioni: riprova più tardi');
 
   const taken = await accountTaken(input.username, input.email);
   if (taken.username) return fail(res, 409, 'Nome utente già in uso');
   if (taken.email) return fail(res, 409, 'Email già registrata');
 
-  const id = await resolvePlayer(token);
+  registrations.hit(ip);
   let account: Account;
   try {
     const passwordHash = await hashPassword(input.password);
@@ -160,18 +174,24 @@ authRouter.post('/register', async (req, res) => {
 authRouter.post('/login', async (req, res) => {
   const login = typeof req.body?.login === 'string' ? req.body.login.trim() : '';
   const password = typeof req.body?.password === 'string' ? req.body.password : '';
-  if (!login || !password || password.length > 200) return fail(res, 400, 'Inserisci nome utente o email e password');
+  if (!login || !password || login.length > 254 || password.length > 200) {
+    return fail(res, 400, 'Inserisci nome utente o email e password');
+  }
 
-  const key = `${req.ip}|${login.toLowerCase()}`;
-  if (tooManyFailures(key)) return fail(res, 429, 'Troppi tentativi: riprova tra qualche minuto');
+  const ip = req.ip ?? '';
+  const key = `${ip}|${sha256(login.toLowerCase())}`;
+  if (ipFailures.blocked(ip) || loginFailures.blocked(key)) {
+    return fail(res, 429, 'Troppi tentativi: riprova tra qualche minuto');
+  }
 
   const account = await accountByLogin(login);
   const ok = await checkPassword(password, account?.passwordHash ?? (await dummyHash));
   if (!account || !ok) {
-    recordFailure(key);
+    loginFailures.hit(key);
+    ipFailures.hit(ip);
     return fail(res, 401, 'Credenziali non valide');
   }
-  failures.delete(key);
+  loginFailures.clear(key);
 
   const token = randomBytes(32).toString('hex');
   await addSession(sha256(token), account.id);
