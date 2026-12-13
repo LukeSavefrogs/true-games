@@ -1,9 +1,10 @@
 import type { MessageDescriptor } from '@lingui/core';
 import { t, ph, msg } from '@lingui/core/macro';
 
-import { Sparkles, Star } from 'lucide-react';
+import { Star } from 'lucide-react';
 import { useEffect, useState } from 'react';
 import { Link } from 'react-router';
+import soonArt from '../assets/games/soon.webp';
 import { InstallBanner } from '../components/InstallBanner';
 import { SortMenu } from '../components/SortMenu';
 import { gameList, type GameUi } from '../games';
@@ -73,7 +74,7 @@ export function Home() {
           const starred = favorites.includes(g.id);
           return (
             <div key={g.id} className={starred ? 'game-card starred' : 'game-card'}>
-              <g.icon className="game-icon" size={36} />
+              <img className="game-art" src={g.art} alt="" loading="lazy" />
               <Link to={`/game/${g.id}`} className="game-link">
                 <strong>{tr(g.name)}</strong>
               </Link>
@@ -97,7 +98,7 @@ export function Home() {
           );
         })}
         <div className="game-card soon">
-          <Sparkles className="game-icon" size={36} />
+          <img className="game-art" src={soonArt} alt="" loading="lazy" />
           <strong>{t`Prossimamente`}</strong>
           <small className="muted">{t`Altri giochi in arrivo`}</small>
         </div>

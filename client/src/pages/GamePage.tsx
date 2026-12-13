@@ -57,6 +57,7 @@ export function GamePage() {
 
   return (
     <>
+      <img className="game-hero" src={game.art} alt="" />
       <h1 className="with-icon">
         <game.icon size={30} /> {tr(game.name)}
       </h1>
