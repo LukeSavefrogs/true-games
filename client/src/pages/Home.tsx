@@ -9,8 +9,8 @@ import { InstallBanner } from '../components/InstallBanner';
 import { SortMenu } from '../components/SortMenu';
 import { gameList, type GameUi } from '../games';
 import { locale, tr } from '../i18n';
+import { leaveIdleRoom } from '../net/activeGame';
 import { loadCatalogPrefs, toggleFavorite, useCatalogPrefs } from '../net/catalog';
-import { leaveRoom } from '../net/socket';
 
 type Sort = 'recent' | 'name' | 'played';
 
@@ -41,7 +41,7 @@ function sortGames(games: GameUi[], sort: Sort, favorites: string[], plays: Reco
 export function Home() {
   useEffect(() => {
     // Leaving again on every connection is done by the App.
-    leaveRoom();
+    leaveIdleRoom();
     // Refreshes play counts after a game.
     void loadCatalogPrefs();
   }, []);
