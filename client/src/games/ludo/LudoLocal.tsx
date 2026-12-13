@@ -2,6 +2,7 @@ import { t } from '@lingui/core/macro';
 import { ludo, ludoCpuMove, type LudoMove, type LudoState, type PlayerId } from '@veroplay/shared';
 import { useEffect, useState } from 'react';
 import type { LocalMode } from '..';
+import { LocalEnd } from '../../components/EndScreen';
 import { tr } from '../../i18n';
 import { DICE_MS } from './LudoBoard';
 import { LudoTable } from './LudoTable';
@@ -83,11 +84,7 @@ function LudoLocalGame({ ids, vsCpu, onChange }: { ids: PlayerId[]; vsCpu: boole
         you={vsCpu ? 'tu' : undefined}
         onMove={(m) => current && play(m, current)}
       />
-      {done && (
-        <button className="btn primary" onClick={() => setState(ludo.setup(ids))}>
-          {t`Rivincita`}
-        </button>
-      )}
+      {done && <LocalEnd result={ludo.result(state)!} name={name} you={vsCpu ? 'tu' : undefined} onRematch={() => setState(ludo.setup(ids))} />}
       <button className="btn" onClick={onChange}>
         {vsCpu ? t`Cambia numero di avversari` : t`Cambia numero di giocatori`}
       </button>

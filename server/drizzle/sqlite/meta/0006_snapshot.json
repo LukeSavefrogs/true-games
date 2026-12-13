@@ -1,7 +1,7 @@
 {
   "version": "6",
   "dialect": "sqlite",
-  "id": "25f4eb38-0dff-420b-a500-c30294a27cee",
+  "id": "6ce9cdda-68c4-4bb8-8e49-6f374139ff1c",
   "prevId": "0dfe4848-9f80-41a5-bd1c-1958dc96cada",
   "tables": {
     "favorites": {
@@ -43,46 +43,81 @@
       "uniqueConstraints": {},
       "checkConstraints": {}
     },
-    "mission_rewards": {
-      "name": "mission_rewards",
+    "friendships": {
+      "name": "friendships",
       "columns": {
-        "player_id": {
-          "name": "player_id",
+        "requester_id": {
+          "name": "requester_id",
           "type": "text",
           "primaryKey": false,
           "notNull": true,
           "autoincrement": false
         },
-        "mission_id": {
-          "name": "mission_id",
+        "addressee_id": {
+          "name": "addressee_id",
           "type": "text",
           "primaryKey": false,
           "notNull": true,
           "autoincrement": false
         },
-        "points": {
-          "name": "points",
-          "type": "integer",
+        "status": {
+          "name": "status",
+          "type": "text",
           "primaryKey": false,
           "notNull": true,
           "autoincrement": false
         },
-        "completed_at": {
-          "name": "completed_at",
+        "pair_key": {
+          "name": "pair_key",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true,
+          "autoincrement": false
+        },
+        "created_at": {
+          "name": "created_at",
           "type": "text",
           "primaryKey": false,
           "notNull": true,
           "autoincrement": false
         }
       },
-      "indexes": {},
+      "indexes": {
+        "friendships_pair": {
+          "name": "friendships_pair",
+          "columns": [
+            "pair_key"
+          ],
+          "isUnique": true
+        },
+        "friendships_addressee": {
+          "name": "friendships_addressee",
+          "columns": [
+            "addressee_id"
+          ],
+          "isUnique": false
+        }
+      },
       "foreignKeys": {
-        "mission_rewards_player_id_players_id_fk": {
-          "name": "mission_rewards_player_id_players_id_fk",
-          "tableFrom": "mission_rewards",
-          "tableTo": "players",
+        "friendships_requester_id_users_id_fk": {
+          "name": "friendships_requester_id_users_id_fk",
+          "tableFrom": "friendships",
+          "tableTo": "users",
           "columnsFrom": [
-            "player_id"
+            "requester_id"
+          ],
+          "columnsTo": [
+            "id"
+          ],
+          "onDelete": "no action",
+          "onUpdate": "no action"
+        },
+        "friendships_addressee_id_users_id_fk": {
+          "name": "friendships_addressee_id_users_id_fk",
+          "tableFrom": "friendships",
+          "tableTo": "users",
+          "columnsFrom": [
+            "addressee_id"
           ],
           "columnsTo": [
             "id"
@@ -92,16 +127,21 @@
         }
       },
       "compositePrimaryKeys": {
-        "mission_rewards_player_id_mission_id_pk": {
+        "friendships_requester_id_addressee_id_pk": {
           "columns": [
-            "player_id",
-            "mission_id"
+            "requester_id",
+            "addressee_id"
           ],
-          "name": "mission_rewards_player_id_mission_id_pk"
+          "name": "friendships_requester_id_addressee_id_pk"
         }
       },
       "uniqueConstraints": {},
-      "checkConstraints": {}
+      "checkConstraints": {
+        "friendships_status": {
+          "name": "friendships_status",
+          "value": "\"friendships\".\"status\" IN ('pending', 'accepted')"
+        }
+      }
     },
     "players": {
       "name": "players",

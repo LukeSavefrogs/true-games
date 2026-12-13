@@ -4,6 +4,7 @@ import { tris, trisCpuMove, type Mark, type PlayerId, type TrisState } from '@ve
 import { PartyPopper } from 'lucide-react';
 import { useEffect, useState, type ReactNode } from 'react';
 import type { LocalMode } from '..';
+import { LocalEnd } from '../../components/EndScreen';
 import { TurnBanner } from '../../components/TurnBanner';
 import { tr } from '../../i18n';
 import { MarkIcon, markColor, TrisBoard } from './TrisBoard';
@@ -100,11 +101,7 @@ export function TrisLocal({ mode }: { mode: LocalMode }) {
         color={(id) => markColor(state.players.indexOf(id))}
         icon={(id) => <MarkIcon mark={state.players.indexOf(id) as Mark} size={44} />}
       />
-      {result && (
-        <button className="btn primary" onClick={rematch}>
-          {t`Rivincita`}
-        </button>
-      )}
+      {result && <LocalEnd result={result} name={(id) => names[id]} you={vsCpu ? 'tu' : undefined} onRematch={rematch} />}
       {vsCpu && <p className="hint">{t`Le partite contro la CPU non assegnano punti in classifica.`}</p>}
     </div>
   );

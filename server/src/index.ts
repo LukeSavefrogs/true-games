@@ -4,22 +4,30 @@ import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import express from 'express';
 import { Server } from 'socket.io';
-import { isGameId, msg, type Ack, type ClientToServer, type ServerToClient } from '@veroplay/shared';
+import { isGameId, msg, type Ack, type ClientToServer, type FriendsView, type ServerToClient } from '@veroplay/shared';
 import { authRouter, guestId, isValidToken, resolvePlayer } from './auth';
 import { ENVIRONMENT } from './env';
 import {
   accountById,
+  areFriends,
   catalogPrefs,
+  friendIds,
+  friendLinks,
   initDb,
   isUsername,
   leaderboard,
   playerStats,
   recordGame,
+  removeFriend,
+  requestFriend,
+  respondFriend,
+  searchUsers,
   setFavorite,
   syncMissions,
   upsertPlayer,
 } from './db';
 import { cleanName, Lobby } from './lobby';
+import { Presence } from './presence';
 
 const PORT = Number(process.env.PORT ?? 3001);
 
@@ -47,15 +55,32 @@ if (existsSync(dist)) {
   app.use((_req, res) => res.sendFile(path.join(dist, 'index.html')));
 }
 
+/** Socket.IO room with all the sockets of a player (their tabs and devices). */
+const personal = (id: string) => `player:${id}`;
+
+// Friends see each other's status in real time (and only friends).
+const presence = new Presence(
+  (id) => lobby.roomOf(id)?.status === 'playing',
+  (id, status) => {
+    friendIds(id)
+      .then((ids) => {
+        for (const f of ids) io.to(personal(f)).emit('friends:presence', { id, status });
+      })
+      .catch((e) => console.error('Sending presence failed', e));
+  },
+);
+
 const lobby = new Lobby({
   // Everyone gets their own view: players don't see others' secrets.
   changed: (room) => {
     for (const p of room.players) {
       if (p.socketId) io.to(p.socketId).emit('room:update', room.view(p.id));
+      presence.refresh(p.id);
     }
     const publicView = room.view(null);
     for (const s of room.spectators) io.to(s).emit('room:update', publicView);
   },
+  left: (id) => presence.refresh(id),
   closed: (room) => {
     io.to(room.code).emit('room:closed', room.code);
     io.in(room.code).socketsLeave(room.code);
@@ -76,7 +101,7 @@ const lobby = new Lobby({
         // Missions of the day the game was played, even if it ended just past midnight.
         for (const { playerId } of awards) {
           syncMissions(playerId, playedAt.slice(0, 10))
-            .then(({ completed }) => io.to(personalRoom(playerId)).emit('missions:changed', { completed }))
+            .then(({ completed }) => io.to(personal(playerId)).emit('missions:changed', { completed }))
             .catch((e) => console.error('Updating missions failed', e));
         }
       })
@@ -103,25 +128,20 @@ io.use(async (socket, next) => {
   }
 });
 
-/** Socket.IO room of all the devices of a player, for messages about them. */
-const personalRoom = (playerId: string) => `player:${playerId}`;
-
 const reply = <T extends object>(ack: unknown, r: Ack<T>) => {
   if (typeof ack === 'function') ack(r);
 };
 
 io.on('connection', (socket) => {
   const playerId = socket.data.playerId;
-  const personal = personalRoom(playerId);
-  void socket.join(personal);
 
-  /** Leaves the game room, if any (not its own rooms). */
+  /** Leaves the game rooms (not the player's own). */
   const exit = () => {
-    for (const r of socket.rooms) if (r !== socket.id && r !== personal) void socket.leave(r);
+    for (const r of socket.rooms) if (r !== socket.id && r !== personal(playerId)) socket.leave(r);
   };
   const enter = (code: string) => {
     exit();
-    void socket.join(code);
+    socket.join(code);
   };
 
   /**
@@ -144,6 +164,8 @@ io.on('connection', (socket) => {
     }
   };
 
+  socket.join(personal(playerId));
+  presence.connect(playerId, socket.id);
   const rejoined = lobby.connect(playerId, socket.id);
   if (rejoined) enter(rejoined.code);
 
@@ -186,6 +208,7 @@ io.on('connection', (socket) => {
     exit();
     lobby.unwatch(socket.id);
     lobby.leave(playerId);
+    presence.refresh(playerId);
   });
 
   socket.on('room:options', (p, ack) => {
@@ -211,6 +234,11 @@ io.on('connection', (socket) => {
   socket.on('stats:leaderboard', async (p, ack) => {
     const gameId = typeof p?.gameId === 'string' ? p.gameId : null;
     try {
+      if (p?.friends === true) {
+        // Guests have no friends: an empty ranking.
+        const only = (await accountById(playerId)) ? [playerId, ...(await friendIds(playerId))] : [];
+        return reply(ack, { ok: true, rows: await leaderboard(gameId, 50, only) });
+      }
       reply(ack, { ok: true, rows: await leaderboard(gameId) });
     } catch (e) {
       console.error('Leaderboard unavailable', e);
@@ -257,9 +285,104 @@ io.on('connection', (socket) => {
     }
   });
 
+  // --- Friends (accounts only) ---
+
+  /** Runs a friends request for accounts, replying with a generic error if the database fails. */
+  const friendly = async <T extends object>(ack: unknown, failure: string, run: () => Promise<Ack<T>>) => {
+    try {
+      if (!(await accountById(playerId))) return reply(ack, { ok: false, error: msg('Accedi per avere degli amici') });
+      reply(ack, await run());
+    } catch (e) {
+      console.error('Friends request failed', e);
+      reply(ack, { ok: false, error: failure });
+    }
+  };
+  const userId = (p: unknown) => {
+    const id = (p as { userId?: unknown } | null)?.userId;
+    return typeof id === 'string' && id.length <= 64 ? id : null;
+  };
+  /** Both players reload their friends list (on every tab). */
+  const friendsChanged = (other: string) => io.to([personal(playerId), personal(other)]).emit('friends:changed');
+
+  socket.on('friends:list', (ack) =>
+    friendly<{ view: FriendsView }>(ack, msg('Amici non disponibili'), async () => {
+      const links = await friendLinks(playerId);
+      const friends = links.friends.map((f) => ({ ...f, status: presence.status(f.id) }));
+      return { ok: true, view: { ...links, friends } };
+    }),
+  );
+
+  socket.on('friends:search', (p, ack) =>
+    friendly(ack, msg('Ricerca non disponibile'), async () => {
+      const query = typeof p?.query === 'string' ? p.query.slice(0, 20) : '';
+      return { ok: true, users: await searchUsers(playerId, query) };
+    }),
+  );
+
+  socket.on('friends:request', (p, ack) =>
+    friendly<object>(ack, msg('Richiesta non inviata, riprova'), async () => {
+      const other = userId(p);
+      if (!other) return { ok: false, error: msg('Giocatore non trovato') };
+      const res = await requestFriend(playerId, other);
+      if ('error' in res) return { ok: false, error: res.error };
+      friendsChanged(other);
+      return { ok: true };
+    }),
+  );
+
+  socket.on('friends:respond', (p, ack) =>
+    friendly<object>(ack, msg('Risposta non salvata, riprova'), async () => {
+      const other = userId(p);
+      if (!other || !(await respondFriend(playerId, other, p?.accept === true))) {
+        return { ok: false, error: msg('Richiesta non trovata') };
+      }
+      friendsChanged(other);
+      return { ok: true };
+    }),
+  );
+
+  socket.on('friends:remove', (p, ack) =>
+    friendly<object>(ack, msg('Amico non rimosso, riprova'), async () => {
+      const other = userId(p);
+      if (!other) return { ok: false, error: msg('Giocatore non trovato') };
+      // Nothing to remove: don't make the other player reload.
+      if (await removeFriend(playerId, other)) friendsChanged(other);
+      return { ok: true };
+    }),
+  );
+
+  socket.on('friends:invite', (p, ack) =>
+    friendly<object>(ack, msg('Invito non inviato, riprova'), async () => {
+      const other = userId(p);
+      if (!other || !(await areFriends(playerId, other))) return { ok: false, error: msg('Puoi invitare solo i tuoi amici') };
+      const status = presence.status(other);
+      if (status === 'offline') return { ok: false, error: msg('Il tuo amico non è online') };
+      if (status === 'playing') return { ok: false, error: msg('Il tuo amico sta già giocando') };
+      const res = lobby.invite(playerId, other, p?.team === true);
+      if (!res.ok) return res;
+      const me = res.value.player(playerId)!;
+      io.to(personal(other)).emit('friends:invited', {
+        from: { id: playerId, name: me.name, avatar: me.avatar },
+        gameId: res.value.gameId,
+        code: res.value.code,
+        team: res.value.invites.get(other)?.team ?? false,
+      });
+      return { ok: true };
+    }),
+  );
+
+  socket.on('friends:decline', (p) => {
+    const inviter = lobby.decline(playerId, p?.code);
+    if (!inviter) return;
+    void accountById(playerId)
+      .then((a) => a && io.to(personal(inviter)).emit('friends:declined', { name: a.username }))
+      .catch((e) => console.error('Sending decline failed', e));
+  });
+
   socket.on('disconnect', () => {
     lobby.unwatch(socket.id);
     lobby.disconnect(playerId, socket.id);
+    presence.disconnect(playerId, socket.id);
   });
 });
 

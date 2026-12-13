@@ -68,7 +68,9 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   preset phrases (no free text), shown for a few seconds in a bubble over
   the sender, in each player's own language. One reaction every 2.5
   seconds, and a switch to mute the other players' reactions. The
-  spectator screen shows them too.
+  spectator screen shows them too. During a game the players stay pinned
+  at the top of the screen, so reactions are seen while scrolling the
+  board.
 - Automated tests (Vitest) for the game rules, the CPU players and the
   server rooms, run by GitHub Actions with the typecheck on every push and
   pull request.
@@ -80,6 +82,16 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   length. Each one gives bonus points for the level and the overall
   leaderboard, and four new avatars unlock with the hardest ones. Progress
   updates live when a game ends.
+- Welcome screen with the logo, "Benvenuto in TRUESAVE" and a button to
+  browse the games, now at `/games`.
+- Every local game ends with the end screen too, with "Rivincita" and
+  "Torna ai giochi".
+- Friends for accounts: search by nickname, send, accept, refuse and remove
+  requests, and see friends online, in a game or offline in real time (only
+  confirmed friends see it). "Invita / Sfida" invites an online friend to
+  any game with its rules, also as a partner in team games; invites arrive
+  as a notification on any page, and from a room you can invite more friends.
+- Friends leaderboard, next to the global and personal ones.
 
 ### Changed
 
@@ -88,6 +100,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   pauses after 2 minutes without moves. Past results were converted with
   their recorded duration, never lowered.
 - The leaderboard only lists registered players.
+- Any player can start the rematch of an online game, not only the host.
 - Routes are in English (`/game`, `/room`, `/leaderboard`); the old Italian
   paths redirect to the new ones.
 - Icons replace emoji throughout the interface.

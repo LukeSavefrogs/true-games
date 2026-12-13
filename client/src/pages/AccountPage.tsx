@@ -228,7 +228,7 @@ function useSubmit(action: () => Promise<{ ok: true } | { ok: false; error: stri
     setError(null);
     const res = await action();
     setBusy(false);
-    if (res.ok) navigate('/');
+    if (res.ok) navigate('/games');
     else setError(tError(res));
   }
   return { busy, error, submit };

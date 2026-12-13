@@ -1,8 +1,9 @@
 import { t, ph } from '@lingui/core/macro';
 import { scopa, SCOPA_OPTIONS, scopaCpuMove, scopaOptions, scopaCurrent, scopaSide, scopaView, type PlayerId, type GameOptions, type ScopaMove, type ScopaState } from '@veroplay/shared';
-import { Hand, PartyPopper } from 'lucide-react';
+import { Hand } from 'lucide-react';
 import { useEffect, useState } from 'react';
 import type { LocalMode } from '..';
+import { LocalEnd } from '../../components/EndScreen';
 import { GameOptionsForm } from '../../components/GameOptionsForm';
 import { TurnBanner } from '../../components/TurnBanner';
 
@@ -101,7 +102,6 @@ function ScopaLocalGame({ ids, rules, vsCpu, onChange }: GameProps) {
   }
 
   const result = scopa.result(state);
-  const youWon = vsCpu && result?.winners.includes('tu');
   const seatOf = (id: PlayerId) => state.players.indexOf(id);
 
   return (
@@ -114,12 +114,6 @@ function ScopaLocalGame({ ids, rules, vsCpu, onChange }: GameProps) {
           </span>
         ))}
       </div>
-      {result && (
-        <p className="status done with-icon">
-          {youWon ? t`Hai vinto!` : vsCpu ? t`Hai perso!` : t`Vince ${ph({ name: sideName(view, name, state.winner!) })}!`}{' '}
-          {(youWon || !vsCpu) && <PartyPopper size={20} />}
-        </p>
-      )}
       <ScopaTable
         view={view}
         name={name}
@@ -145,11 +139,7 @@ function ScopaLocalGame({ ids, rules, vsCpu, onChange }: GameProps) {
         />
       )}
       {summary.open && <SummaryDialog view={view} name={name} onClose={summary.close} />}
-      {finished && (
-        <button className="btn primary" onClick={rematch}>
-          {t`Rivincita`}
-        </button>
-      )}
+      {result && <LocalEnd result={result} name={nameOf} you={vsCpu ? 'tu' : undefined} onRematch={rematch} />}
       <button className="btn" onClick={onChange}>
         {vsCpu ? t`Cambia avversari o regole` : t`Cambia giocatori o regole`}
       </button>

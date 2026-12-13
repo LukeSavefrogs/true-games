@@ -13,6 +13,7 @@ import {
   evaluateMissions,
   isDailyId,
   levelFor,
+  msg,
   type Account,
   type CatalogPrefs,
   type Lang,
@@ -23,6 +24,8 @@ import {
   type PlayerStats,
   type Progress,
   type StatLine,
+  type UserCard,
+  type UserHit,
 } from '@veroplay/shared';
 import { isPreview } from './env';
 import * as pgSchema from './schema/pg';
@@ -83,7 +86,7 @@ export function connect(
 
 const conn = connect();
 const { db } = conn;
-const { players, results, users, sessions, favorites, missionRewards } = conn.tables;
+const { players, results, users, sessions, favorites, friendships, missionRewards } = conn.tables;
 
 /** UTC date and time in SQLite format (`YYYY-MM-DD HH:MM:SS`), the same for all databases. */
 const now = () => new Date().toISOString().replace('T', ' ').slice(0, 19);
@@ -158,12 +161,13 @@ async function totalPoints(ids: PlayerId[]): Promise<Map<PlayerId, number>> {
   return totals;
 }
 
-/** Ranking of registered players only: guests' results are kept but not ranked. */
 /**
  * Ranking of registered players only: guests' results are kept but not ranked.
  * The overall one adds the missions' bonus; a game's one counts that game only.
+ * With `only`, just those accounts, also the ones without games (friends ranking).
  */
-export async function leaderboard(gameId: string | null, limit = 50): Promise<LeaderboardRow[]> {
+export async function leaderboard(gameId: string | null, limit = 50, only?: string[]): Promise<LeaderboardRow[]> {
+  if (only?.length === 0) return [];
   const s = stats();
   const b = bonusTable();
   // One bonus row per player: MAX just takes it, without grouping by it.
@@ -174,10 +178,17 @@ export async function leaderboard(gameId: string | null, limit = 50): Promise<Le
     .from(results)
     .innerJoin(users, eq(users.id, results.playerId))
     .leftJoin(b, eq(b.playerId, users.id))
-    .where(gameId === null ? undefined : eq(results.gameId, gameId))
+    .where(and(gameId === null ? undefined : eq(results.gameId, gameId), only ? inArray(users.id, only) : undefined))
     .groupBy(users.id, users.username, users.avatar)
     .orderBy(desc(points), desc(s.wins), asc(users.username))
     .limit(limit);
+  if (only) {
+    const ranked = new Set(rows.map((r) => r.playerId));
+    const rest = (await usersByIds(only.filter((id) => !ranked.has(id))))
+      .sort((a, b) => a.name.localeCompare(b.name))
+      .map((u) => ({ playerId: u.id, name: u.name, avatar: u.avatar, points: 0, wins: 0, draws: 0, losses: 0 }));
+    rows.push(...rest.slice(0, Math.max(0, limit - rows.length)));
+  }
 
   // The level comes from all the player's points, also in a game's ranking.
   const totals = gameId === null ? new Map(rows.map((r) => [r.playerId, r.points])) : await totalPoints(rows.map((r) => r.playerId));
@@ -282,6 +293,153 @@ export async function syncMissions(id: PlayerId, day = dayOf(new Date())): Promi
       .onConflictDoNothing();
   }
   return { missions, completed: fresh.map((m) => m.id) };
+}
+
+// --- Friends ---
+
+/** Accounts by id, as cards (missing ids are skipped). */
+async function usersByIds(ids: string[]): Promise<UserCard[]> {
+  if (ids.length === 0) return [];
+  return db.select({ id: users.id, name: users.username, avatar: users.avatar }).from(users).where(inArray(users.id, ids));
+}
+
+/** Total points of each player, for their level. */
+async function pointsOf(ids: string[]): Promise<Map<string, number>> {
+  if (ids.length === 0) return new Map();
+  const rows = await db
+    .select({ playerId: results.playerId, points: total(sql`${results.points}`) })
+    .from(results)
+    .where(inArray(results.playerId, ids))
+    .groupBy(results.playerId);
+  return new Map(rows.map((r) => [r.playerId, r.points]));
+}
+
+/** Key of a couple, the same whoever asked: at most one row per couple. */
+const pairKey = (a: string, b: string) => [a, b].sort().join(' ');
+
+/** The friendship row between two accounts, whoever asked. */
+const between = (a: string, b: string) =>
+  or(
+    and(eq(friendships.requesterId, a), eq(friendships.addresseeId, b)),
+    and(eq(friendships.requesterId, b), eq(friendships.addresseeId, a)),
+  );
+
+/** Friendships and requests of an account, sent or received. */
+async function linksOf(id: string) {
+  return db
+    .select({ requesterId: friendships.requesterId, addresseeId: friendships.addresseeId, status: friendships.status })
+    .from(friendships)
+    .where(or(eq(friendships.requesterId, id), eq(friendships.addresseeId, id)));
+}
+
+/** Most friends and pending requests an account can have. */
+export const MAX_FRIENDS = 200;
+
+/** Ids of the confirmed friends. */
+export async function friendIds(id: string): Promise<string[]> {
+  const rows = await db
+    .select({ requesterId: friendships.requesterId, addresseeId: friendships.addresseeId })
+    .from(friendships)
+    .where(and(eq(friendships.status, 'accepted'), or(eq(friendships.requesterId, id), eq(friendships.addresseeId, id))));
+  return [...new Set(rows.map((r) => (r.requesterId === id ? r.addresseeId : r.requesterId)))];
+}
+
+/** True if the two accounts are confirmed friends. */
+export async function areFriends(a: string, b: string) {
+  const [row] = await db
+    .select({ status: friendships.status })
+    .from(friendships)
+    .where(and(between(a, b), eq(friendships.status, 'accepted')));
+  return !!row;
+}
+
+/** Friends (with their level), requests received and requests sent, sorted by name. */
+export async function friendLinks(id: string) {
+  const links = await linksOf(id);
+  const other = (l: (typeof links)[number]) => (l.requesterId === id ? l.addresseeId : l.requesterId);
+  const cards = new Map((await usersByIds(links.map(other))).map((u) => [u.id, u]));
+  const pick = (keep: (l: (typeof links)[number]) => boolean) =>
+    links
+      .filter(keep)
+      .map((l) => cards.get(other(l)))
+      .filter((u): u is UserCard => !!u)
+      .sort((a, b) => a.name.localeCompare(b.name));
+  const friends = pick((l) => l.status === 'accepted');
+  const points = await pointsOf(friends.map((f) => f.id));
+  return {
+    friends: friends.map((f) => ({ ...f, level: levelFor(points.get(f.id) ?? 0) })),
+    incoming: pick((l) => l.status === 'pending' && l.addresseeId === id),
+    outgoing: pick((l) => l.status === 'pending' && l.requesterId === id),
+  };
+}
+
+/** Accounts whose username contains `query`, shortest first, with their relation to `me`. */
+export async function searchUsers(me: string, query: string, limit = 10): Promise<UserHit[]> {
+  const key = query.trim().toLowerCase();
+  if (key.length < 2) return [];
+  const pattern = `%${key.replace(/[\\%_]/g, (c) => `\\${c}`)}%`;
+  const rows = await db
+    .select({ id: users.id, name: users.username, avatar: users.avatar })
+    .from(users)
+    .where(and(sql`${users.usernameKey} LIKE ${pattern} ESCAPE '\\'`, sql`${users.id} <> ${me}`))
+    .orderBy(sql`length(${users.usernameKey})`, asc(users.usernameKey))
+    .limit(limit);
+  const links = await linksOf(me);
+  const relation = (id: string): UserHit['relation'] => {
+    const l = links.find((x) => x.requesterId === id || x.addresseeId === id);
+    if (!l) return 'none';
+    if (l.status === 'accepted') return 'friend';
+    return l.requesterId === me ? 'sent' : 'received';
+  };
+  return rows.map((r) => ({ ...r, relation: relation(r.id) }));
+}
+
+/**
+ * `me` asks `other` for friendship. If `other` had already asked, the
+ * friendship is confirmed instead. Returns an error for players, or the result.
+ */
+export async function requestFriend(me: string, other: string): Promise<{ error: string } | { accepted: boolean }> {
+  if (me === other) return { error: msg('Non puoi aggiungere te stesso') };
+  if (!(await accountById(other))) return { error: msg('Giocatore non trovato') };
+  const links = await linksOf(me);
+  const existing = links.find((l) => l.requesterId === other || l.addresseeId === other);
+  if (existing?.status === 'accepted') return { error: msg('Siete già amici') };
+  if (existing?.requesterId === me) return { error: msg('Richiesta già inviata') };
+  if (existing) {
+    await db.update(friendships).set({ status: 'accepted' }).where(between(me, other));
+    return { accepted: true };
+  }
+  if (links.length >= MAX_FRIENDS) return { error: msg('Hai raggiunto il limite di amici') };
+  // The unique couple key stops two crossed requests sent at the same time:
+  // the second one isn't saved and, as both asked, confirms the friendship.
+  const saved = await db
+    .insert(friendships)
+    .values({ requesterId: me, addresseeId: other, status: 'pending', pairKey: pairKey(me, other), createdAt: now() })
+    .onConflictDoNothing()
+    .returning({ requesterId: friendships.requesterId });
+  if (saved.length > 0) return { accepted: false };
+  await db.update(friendships).set({ status: 'accepted' }).where(between(me, other));
+  return { accepted: true };
+}
+
+/** Accepts or refuses the request `other` sent to `me`; false if there was none. */
+export async function respondFriend(me: string, other: string, accept: boolean): Promise<boolean> {
+  const pending = and(
+    eq(friendships.requesterId, other),
+    eq(friendships.addresseeId, me),
+    eq(friendships.status, 'pending'),
+  );
+  const [row] = await db.select({ status: friendships.status }).from(friendships).where(pending);
+  if (!row) return false;
+  if (accept) await db.update(friendships).set({ status: 'accepted' }).where(pending);
+  else await db.delete(friendships).where(pending);
+  return true;
+}
+
+/** Ends a friendship or withdraws a request, in either direction; false if there was none. */
+export async function removeFriend(me: string, other: string): Promise<boolean> {
+  const deleted = await db.delete(friendships).where(between(me, other)).returning({ requesterId: friendships.requesterId });
+  return deleted.length > 0;
 }
 
 // --- Catalog ---

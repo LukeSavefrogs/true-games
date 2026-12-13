@@ -165,7 +165,8 @@ describe('games', () => {
     expect(room.view('host').awarded).toEqual({ host: 2, b: 0 });
     expect(lobby.move('b', { cell: 5 })).toBe('Nessuna partita in corso');
 
-    expect(lobby.start('host')).toBeNull();
+    // Anyone can start the rematch.
+    expect(lobby.start('b')).toBeNull();
     expect((room.state as TrisState).players).toEqual(['b', 'host']);
   });
 
@@ -225,6 +226,59 @@ describe('games', () => {
     lobby.leave('b');
     expect(room.status).toBe('lobby');
     expect(room.state).toBeNull();
+  });
+});
+
+describe('invites', () => {
+  it('invites into a room that has room', () => {
+    const { lobby } = setup();
+    const room = created(lobby);
+    expect(lobby.invite('nobody', 'b')).toEqual({ ok: false, error: 'Non sei in una stanza' });
+    expect(lobby.invite('host', 'b')).toEqual({ ok: true, value: room });
+    expect(lobby.decline('b', room.code)).toBe('host');
+    expect(lobby.decline('b', room.code)).toBeNull();
+    join(lobby, room, 'b');
+    expect(lobby.invite('host', 'b')).toEqual({ ok: false, error: 'È già nella stanza' });
+    expect(lobby.invite('host', 'c')).toEqual({ ok: false, error: 'La stanza è piena' });
+  });
+
+  it('seats a friend invited as partner in the same team', () => {
+    const { lobby } = setup();
+    const room = created(lobby, 'briscola');
+    expect(lobby.invite('host', 'friend', true).ok).toBe(true);
+    join(lobby, room, 'friend');
+    join(lobby, room, 'b');
+    expect(room.view('host').teams).toBeNull();
+    join(lobby, room, 'c');
+    expect(room.players.map((p) => p.id)).toEqual(['host', 'b', 'friend', 'c']);
+    expect(room.view('host').teams).toEqual([0, 1, 0, 1]);
+    // Still partners in every rematch, whoever starts.
+    lobby.start('host');
+    lobby.leave('c');
+    expect(room.status).toBe('lobby');
+    join(lobby, room, 'd');
+    expect(room.players.map((p) => p.id)).toEqual(['host', 'b', 'friend', 'd']);
+  });
+
+  it("doesn't pull a player out of a game in progress", () => {
+    const { lobby } = setup();
+    const room = created(lobby);
+    join(lobby, room, 'b');
+    lobby.start('host');
+    expect(lobby.create('b', 's-b', 'B', null, 'tris')).toEqual({ ok: false, error: 'Finisci prima la partita in corso' });
+    const other = created(lobby, 'tris', 'c');
+    expect(join(lobby, other, 'b')).toEqual({ ok: false, error: 'Finisci prima la partita in corso' });
+    // Coming back to the same room is fine, and leaving first frees the player.
+    expect(join(lobby, room, 'b').ok).toBe(true);
+    lobby.leave('b');
+    expect(join(lobby, other, 'b').ok).toBe(true);
+  });
+
+  it('ignores the team in games without teams', () => {
+    const { lobby } = setup();
+    const room = created(lobby, 'tris');
+    lobby.invite('host', 'b', true);
+    expect(room.invites.get('b')).toEqual({ from: 'host', team: false });
   });
 });
 

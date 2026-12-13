@@ -46,6 +46,8 @@ export interface RoomView {
   result: GameResult | null;
   /** Points each participant earned in the finished game, null until it ends. */
   awarded: Record<PlayerId, number> | null;
+  /** Team of each player (same order) in team games, null otherwise. */
+  teams: number[] | null;
 }
 
 export interface StatLine {
@@ -73,6 +75,43 @@ export interface PlayerStats {
   progress: Progress;
 }
 
+/** What a friend is doing: only confirmed friends can see it. */
+export type Presence = 'online' | 'playing' | 'offline';
+
+/** A registered player, as shown in the friends page. */
+export interface UserCard {
+  id: PlayerId;
+  name: string;
+  avatar: string | null;
+}
+
+export interface Friend extends UserCard {
+  status: Presence;
+  level: number;
+}
+
+/** A search result: no status, only the relation with whoever searched. */
+export interface UserHit extends UserCard {
+  relation: 'none' | 'friend' | 'sent' | 'received';
+}
+
+export interface FriendsView {
+  friends: Friend[];
+  /** Requests received, waiting for an answer. */
+  incoming: UserCard[];
+  /** Requests sent, not answered yet. */
+  outgoing: UserCard[];
+}
+
+/** A friend invites you to their room. */
+export interface GameInvite {
+  from: UserCard;
+  gameId: GameId;
+  code: string;
+  /** Invited to play in their team (games in couples). */
+  team: boolean;
+}
+
 /** Per-player data used to order the home catalog. */
 export interface CatalogPrefs {
   /** Starred games, oldest first. */
@@ -94,19 +133,39 @@ export interface ClientToServer {
   'game:move': (move: unknown, ack: (r: Ack) => void) => void;
   /** Sends an emoji or a preset phrase to the other players in the room. */
   'room:react': (p: { reaction: string }, ack: (r: Ack) => void) => void;
-  'stats:leaderboard': (p: { gameId: string | null }, ack: (r: Ack<{ rows: LeaderboardRow[] }>) => void) => void;
+  /** With `friends`, only the player and their friends. */
+  'stats:leaderboard': (p: { gameId: string | null; friends?: boolean }, ack: (r: Ack<{ rows: LeaderboardRow[] }>) => void) => void;
   'stats:me': (ack: (r: Ack<{ stats: PlayerStats }>) => void) => void;
   /** Today's daily missions and the long-term ones, with their progress. */
   'missions:me': (ack: (r: Ack<{ missions: MissionStatus[] }>) => void) => void;
   'catalog:prefs': (ack: (r: Ack<{ prefs: CatalogPrefs }>) => void) => void;
   /** Stars or unstars a game for the current player. */
   'catalog:favorite': (p: { gameId: string; favorite: boolean }, ack: (r: Ack) => void) => void;
+  'friends:list': (ack: (r: Ack<{ view: FriendsView }>) => void) => void;
+  /** Registered players by username. */
+  'friends:search': (p: { query: string }, ack: (r: Ack<{ users: UserHit[] }>) => void) => void;
+  /** Asks for friendship (accepts it if they had asked you). */
+  'friends:request': (p: { userId: string }, ack: (r: Ack) => void) => void;
+  'friends:respond': (p: { userId: string; accept: boolean }, ack: (r: Ack) => void) => void;
+  /** Removes a friend, or withdraws a request. */
+  'friends:remove': (p: { userId: string }, ack: (r: Ack) => void) => void;
+  /** Invites an online friend to your room; `team` to play as partners. */
+  'friends:invite': (p: { userId: string; team?: boolean }, ack: (r: Ack) => void) => void;
+  /** Turns down an invite to a room. */
+  'friends:decline': (p: { code: string }) => void;
 }
 
 export interface ServerToClient {
   'room:update': (room: RoomView) => void;
   /** The room no longer exists (all players have left). */
   'room:closed': (code: string) => void;
+  /** Friends or requests changed: reload the list. */
+  'friends:changed': () => void;
+  /** A friend went online, offline, into or out of a game. */
+  'friends:presence': (p: { id: PlayerId; status: Presence }) => void;
+  'friends:invited': (invite: GameInvite) => void;
+  /** A friend turned down your invite. */
+  'friends:declined': (p: { name: string }) => void;
   /** A player in the room sent a reaction. */
   'room:reaction': (p: { code: string; playerId: PlayerId; reaction: Reaction }) => void;
   /** The player finished an online game: their missions may have moved on (`completed` were just completed). */

@@ -120,6 +120,7 @@ export const briscola: TurnBasedGame<BriscolaState, BriscolaMove> = {
 
   options: BRISCOLA_OPTIONS,
   checkPlayers: (count) => (count === 2 || count === 4 ? null : BRISCOLA_PLAYERS_ERROR),
+  teams: (count) => (count === 4 ? [0, 1, 0, 1].map(teamOf) : null),
 
   setup(players, options) {
     if (players.length !== 2 && players.length !== 4) throw new Error(BRISCOLA_PLAYERS_ERROR);

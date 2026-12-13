@@ -2,17 +2,19 @@ import { Trans } from '@lingui/react/macro';
 import { t, plural, ph } from '@lingui/core/macro';
 import { getGame } from '@veroplay/shared';
 import { ArrowLeft, Check, Crown, Eye, Share2, Tv } from 'lucide-react';
-import { useState, type ReactNode } from 'react';
+import { useEffect, useState, type ReactNode } from 'react';
 import { Link, useNavigate, useParams } from 'react-router';
 import { Avatar } from '../components/Avatar';
 import { GameOptionsForm } from '../components/GameOptionsForm';
 import { NameForm } from '../components/NameForm';
-import { OutcomeTitle } from '../components/OutcomeTitle';
+import { EndScreen } from '../components/EndScreen';
+import { RoomInvites } from '../components/RoomInvites';
 import { ReactionBubble, ReactionPicker } from '../components/Reactions';
 import { RulesButton } from '../components/RulesButton';
 import { findGame } from '../games';
 import { listNames, tr } from '../i18n';
 import { useAccount } from '../net/account';
+import { setPlaying } from '../net/friends';
 import { leaveRoom } from '../net/socket';
 import { getName } from '../net/storage';
 import { useRoom } from '../net/useRoom';
@@ -31,8 +33,15 @@ export function RoomPage() {
 
 function Room({ code, name, changeName }: { code: string; name: string; changeName?: () => void }) {
   const navigate = useNavigate();
+  const account = useAccount();
   const { room, me, error, connected, reactions, start, sendMove, setOptions, react } = useRoom(code, name);
   const [copied, setCopied] = useState(false);
+  // While you play, invites wait: accepting one would leave this game.
+  const playing = !!me && room?.status === 'playing' && room.players.some((p) => p.id === me);
+  useEffect(() => {
+    setPlaying(playing);
+    return () => setPlaying(false);
+  }, [playing]);
   // Hides the others' reactions until turned back on (one's own still show).
   const [muted, setMuted] = useState(false);
 
@@ -76,20 +85,32 @@ function Room({ code, name, changeName }: { code: string; name: string; changeNa
       onChange={isHost ? setOptions : undefined}
     />
   );
+  // Accounts can call their friends in, while there are free seats.
+  const canInvite = !!account && room.status !== 'playing' && room.players.length < room.maxPlayers;
   const playerName = (id: string) => room.players.find((p) => p.id === id)?.name ?? '?';
 
-  let banner: ReactNode = null;
+  let end: ReactNode = null;
   if (room.result) {
     const w = room.result.winners;
     const pts = room.awarded?.[me];
     const earned = pts === undefined ? '' : plural(pts, { one: '+# punto', other: '+# punti' });
-    banner =
-      w.length === 0 ? <OutcomeTitle outcome="draw">{earned}</OutcomeTitle> :
-      w.includes(me) ? <OutcomeTitle outcome="win">{earned}</OutcomeTitle> :
-      <OutcomeTitle outcome="loss">
-        {plural(w.length, { one: `Ha vinto ${ph({ names: listNames(w.map(playerName)) })}`, other: `Hanno vinto ${ph({ names: listNames(w.map(playerName)) })}` })}
-        {pts ? ` · ${earned}` : ''}
-      </OutcomeTitle>;
+    const outcome = w.length === 0 ? 'draw' : w.includes(me) ? 'win' : 'loss';
+    const detail =
+      outcome !== 'loss' ? earned : (
+        <>
+          {plural(w.length, { one: `Ha vinto ${ph({ names: listNames(w.map(playerName)) })}`, other: `Hanno vinto ${ph({ names: listNames(w.map(playerName)) })}` })}
+          {pts ? ` · ${earned}` : ''}
+        </>
+      );
+    // Anyone can ask for the rematch, with the same players and rules.
+    end = (
+      <EndScreen outcome={outcome} detail={detail} onRematch={start} rematchDisabled={!enough || !!invalidPlayers} onBack={leaveRoom}>
+        {optionsForm}
+        {canInvite && <RoomInvites room={room} />}
+        {invalidPlayers && <p className="error">{tr(invalidPlayers)}</p>}
+        {!enough && <p className="muted">{t`Non ci sono più abbastanza giocatori per la rivincita.`}</p>}
+      </EndScreen>
+    );
   }
 
   return (
@@ -113,13 +134,15 @@ function Room({ code, name, changeName }: { code: string; name: string; changeNa
       </div>
       {!connected && <p className="error">{t`Connessione persa, riconnessione…`}</p>}
 
-      <ul className="players">
-        {room.players.map((p) => (
+      {/* Pinned during a game, so reactions stay in view while scrolling the board. */}
+      <ul className={room.status === 'lobby' ? 'players' : 'players pinned'}>
+        {room.players.map((p, i) => (
           <li key={p.id} className={p.connected ? '' : 'offline'}>
             <Avatar id={p.avatar} name={p.name} size={26} />
             {p.name}
             {p.id === me && ` (${t`tu`})`}
             {p.id === room.hostId && <Crown size={14} className="crown" aria-label={t`Host`} />}
+            {room.teams && <span className={`team-tag team-${room.teams[i]}`}>{t`Squadra ${ph({ n: room.teams[i] + 1 })}`}</span>}
             {reactions[p.id] && (!muted || p.id === me) && (
               <ReactionBubble key={reactions[p.id].key} reaction={reactions[p.id].reaction} />
             )}
@@ -138,6 +161,7 @@ function Room({ code, name, changeName }: { code: string; name: string; changeNa
       {room.status === 'lobby' && (
         <div className="card stack center">
           {optionsForm}
+          {canInvite && <RoomInvites room={room} />}
           {enough ? (
             invalidPlayers ? (
               <p className="error">{tr(invalidPlayers)}</p>
@@ -156,19 +180,7 @@ function Room({ code, name, changeName }: { code: string; name: string; changeNa
 
       {room.status !== 'lobby' && game && <game.Online room={room} me={me} sendMove={sendMove} />}
 
-      {banner && (
-        <div className="card stack center">
-          {banner}
-          {optionsForm}
-          {invalidPlayers && <p className="error">{tr(invalidPlayers)}</p>}
-          {isHost ? (
-            <button className="btn primary" onClick={start} disabled={!enough || !!invalidPlayers}>{t`Rivincita`}</button>
-          ) : (
-            <p className="muted">{t`L'host può avviare la rivincita.`}</p>
-          )}
-          <button className="btn" onClick={() => { leaveRoom(); navigate('/'); }}>{t`Torna ai giochi`}</button>
-        </div>
-      )}
+      {end}
 
       {error && <p className="error">{error}</p>}
 
