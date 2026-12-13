@@ -69,6 +69,16 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   pull request.
 - A GitHub Actions workflow fills in a release's notes from CHANGELOG.md
   when it's created.
+- Welcome screen with the logo, "Benvenuto in TRUESAVE" and a button to
+  browse the games, now at `/games`.
+- Every local game ends with the end screen too, with "Rivincita" and
+  "Torna ai giochi".
+- Friends for accounts: search by nickname, send, accept, refuse and remove
+  requests, and see friends online, in a game or offline in real time (only
+  confirmed friends see it). "Invita / Sfida" invites an online friend to
+  any game with its rules, also as a partner in team games; invites arrive
+  as a notification on any page, and from a room you can invite more friends.
+- Friends leaderboard, next to the global and personal ones.
 
 ### Changed
 
@@ -77,6 +87,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   pauses after 2 minutes without moves. Past results were converted with
   their recorded duration, never lowered.
 - The leaderboard only lists registered players.
+- Any player can start the rematch of an online game, not only the host.
 - Routes are in English (`/game`, `/room`, `/leaderboard`); the old Italian
   paths redirect to the new ones.
 - Icons replace emoji throughout the interface.
