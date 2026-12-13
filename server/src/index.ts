@@ -79,6 +79,7 @@ const lobby = new Lobby({
     const publicView = room.view(null);
     for (const s of room.spectators) io.to(s).emit('room:update', publicView);
   },
+  left: (id) => presence.refresh(id),
   closed: (room) => {
     io.to(room.code).emit('room:closed', room.code);
     io.in(room.code).socketsLeave(room.code);
@@ -324,8 +325,8 @@ io.on('connection', (socket) => {
     friendly<object>(ack, msg('Amico non rimosso, riprova'), async () => {
       const other = userId(p);
       if (!other) return { ok: false, error: msg('Giocatore non trovato') };
-      await removeFriend(playerId, other);
-      friendsChanged(other);
+      // Nothing to remove: don't make the other player reload.
+      if (await removeFriend(playerId, other)) friendsChanged(other);
       return { ok: true };
     }),
   );
