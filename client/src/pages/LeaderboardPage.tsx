@@ -10,7 +10,7 @@ import { tError, tr } from '../i18n';
 import { useAccount } from '../net/account';
 import { request } from '../net/socket';
 
-type Tab = 'globale' | 'personale';
+type Tab = 'globale' | 'amici' | 'personale';
 
 export function LeaderboardPage() {
   const account = useAccount();
@@ -19,12 +19,13 @@ export function LeaderboardPage() {
   const [rows, setRows] = useState<LeaderboardRow[] | null>(null);
   const [stats, setStats] = useState<PlayerStats | null>(null);
   const [error, setError] = useState<string | null>(null);
+  const friends = tab === 'amici';
 
   useEffect(() => {
     let alive = true;
     (async () => {
       const [lb, me] = await Promise.all([
-        request((s) => s.emitWithAck('stats:leaderboard', { gameId })),
+        request((s) => s.emitWithAck('stats:leaderboard', { gameId, friends })),
         request((s) => s.emitWithAck('stats:me')),
       ]);
       if (!alive) return;
@@ -35,7 +36,7 @@ export function LeaderboardPage() {
     return () => {
       alive = false;
     };
-  }, [gameId, account]);
+  }, [gameId, account, friends]);
 
   return (
     <>
@@ -44,6 +45,7 @@ export function LeaderboardPage() {
       </h1>
       <div className="segmented">
         <button className={tab === 'globale' ? 'active' : ''} onClick={() => setTab('globale')}>{t`Globale`}</button>
+        <button className={tab === 'amici' ? 'active' : ''} onClick={() => setTab('amici')}>{t`Amici`}</button>
         <button className={tab === 'personale' ? 'active' : ''} onClick={() => setTab('personale')}>{t`Personale`}</button>
       </div>
       {error && <p className="error">{error}</p>}
@@ -54,7 +56,13 @@ export function LeaderboardPage() {
         </p>
       )}
 
-      {tab === 'globale' && (
+      {tab === 'amici' && account && rows?.length === 1 && (
+        <p className="muted">
+          {t`Qui ti confronti solo con i tuoi amici.`} <Link to="/friends">{t`Aggiungi amici`}</Link>
+        </p>
+      )}
+
+      {tab !== 'personale' && (
         <>
           <div className="chips">
             <button className={gameId === null ? 'active' : ''} onClick={() => setGameId(null)}>{t`Tutti`}</button>
@@ -64,7 +72,7 @@ export function LeaderboardPage() {
               </button>
             ))}
           </div>
-          {rows && rows.length === 0 && <p className="muted">{t`Nessuna partita online ancora. Sii il primo!`}</p>}
+          {rows && rows.length === 0 && !friends && <p className="muted">{t`Nessuna partita online ancora. Sii il primo!`}</p>}
           {rows && rows.length > 0 && (
             <table className="board">
               <thead>
