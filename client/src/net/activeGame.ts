@@ -2,6 +2,7 @@ import type { GameId, PlayerId, RoomView } from '@veroplay/shared';
 import { useSyncExternalStore } from 'react';
 import { setPlaying } from './friends';
 import { leaveRoom, socket } from './socket';
+import { getName } from './storage';
 
 /*
  * The online game you are playing, kept while you look at other pages (e.g.
@@ -57,6 +58,25 @@ socket.on('room:update', (room: RoomView) => {
   if (room.status === 'lobby' || !room.players.some((p) => p.id === state?.me)) setActiveGame(null);
   else setActiveGame({ ...state, over: room.status === 'finished' });
 });
+
+/*
+ * A new connection (e.g. after reloading the page) isn't in any room: the tab
+ * playing the game takes its seat back, so it keeps getting the updates.
+ * Other tabs don't, and can't take over the game.
+ */
+socket.on('connect', () => {
+  const active = state;
+  if (!active) return;
+  socket
+    .timeout(5000)
+    .emitWithAck('room:join', { code: active.code, name: getName() })
+    .then((res) => {
+      // The game is gone, or you are no longer in it.
+      if (!res.ok && state?.code === active.code) setActiveGame(null);
+    })
+    .catch(() => {});
+});
+if (state) socket.connect();
 
 /** Leaves your room on purpose, even in the middle of a game. */
 export function leaveGame() {
