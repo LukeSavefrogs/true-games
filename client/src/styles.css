@@ -239,10 +239,13 @@ input:focus { outline: 2px solid var(--accent); border-color: transparent; }
   border: 1px solid color-mix(in srgb, var(--accent) 40%, var(--line));
   background: color-mix(in srgb, var(--accent) 10%, var(--card));
 }
-.update-banner {
+.banner {
   display: flex; flex-wrap: wrap; align-items: center; gap: 0.6rem; margin-bottom: 1rem;
   padding: 0.8rem 1rem; border-radius: var(--radius); background: var(--card);
   border: 1px solid color-mix(in srgb, var(--accent) 50%, var(--line));
 }
-.update-banner span { flex: 1; min-width: 12rem; }
-.update-banner .btn { width: auto; margin-left: auto; padding: 0.5rem 0.9rem; }
+.banner span { flex: 1; min-width: 12rem; }
+.banner .btn { width: auto; margin-left: auto; padding: 0.5rem 0.9rem; }
+.banner-actions { display: flex; gap: 0.5rem; margin-left: auto; }
+.banner-actions .btn { margin-left: 0; }
+.inline-icon { vertical-align: -3px; }
