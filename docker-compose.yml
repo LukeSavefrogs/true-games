@@ -48,6 +48,8 @@ services:
     profiles: [share]
     build: .
     ports: ["8080:3001"]
+    environment:
+      TRUST_PROXY: 1 # behind the tunnel
     volumes:
       - ./data:/data
 
