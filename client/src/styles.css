@@ -129,12 +129,13 @@ h1, h2, .game-card strong, .outcome-text, .status, .turn-card, .watch-big { font
 /* Primary: a watercolor wash with a printed offset shadow, pressed in when clicked. */
 .btn.primary {
   --outline: light-dark(color-mix(in srgb, var(--ink) 70%, transparent), color-mix(in srgb, var(--text) 55%, transparent));
-  background: var(--wash); color: var(--ink);
-  border: 0; box-shadow: 2px 3px 0 color-mix(in srgb, var(--outline) 30%, transparent);
+  /* A transparent border keeps the size of the dashed disabled state; the wash runs under it. */
+  background: var(--wash) border-box; color: var(--ink);
+  border: 1.5px solid transparent; box-shadow: 2px 3px 0 color-mix(in srgb, var(--outline) 30%, transparent);
   transition: transform 0.1s, box-shadow 0.1s, filter 0.15s;
 }
 @media (hover: hover) {
-  .btn.primary:hover:not(:disabled) { background: var(--wash); filter: saturate(1.25); transform: translate(-1px, -1px); box-shadow: 3px 4px 0 color-mix(in srgb, var(--outline) 35%, transparent); }
+  .btn.primary:hover:not(:disabled) { background: var(--wash) border-box; border-color: transparent; filter: saturate(1.25); transform: translate(-1px, -1px); box-shadow: 3px 4px 0 color-mix(in srgb, var(--outline) 35%, transparent); }
 }
 .btn.primary:active:not(:disabled) { transform: translate(2px, 3px); box-shadow: 0 0 0 transparent; }
 /* Welcome CTA: a pill with a soft lavender glow instead of the printed shadow. */
