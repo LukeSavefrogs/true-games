@@ -67,7 +67,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Quick reactions in online rooms: a chat button opens 8 emoji and 14
   preset phrases (no free text), shown for a few seconds in a bubble over
   the sender, in each player's own language. One reaction every 2.5
-  seconds, and a switch to mute the other players' reactions.
+  seconds, and a switch to mute the other players' reactions. The
+  spectator screen shows them too.
 - Automated tests (Vitest) for the game rules, the CPU players and the
   server rooms, run by GitHub Actions with the typecheck on every push and
   pull request.

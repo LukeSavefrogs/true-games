@@ -2,6 +2,7 @@ import type { RoomView } from '@veroplay/shared';
 import { useEffect, useState } from 'react';
 import { tError } from '../i18n';
 import { request, socket } from './socket';
+import { useReactions } from './useReactions';
 
 /** Follows a room as a spectator (takes no seat). */
 export function useSpectate(code: string) {
@@ -9,6 +10,7 @@ export function useSpectate(code: string) {
   const [error, setError] = useState<string | null>(null);
   const [closed, setClosed] = useState(false);
   const [connected, setConnected] = useState(socket.connected);
+  const reactions = useReactions(code);
 
   useEffect(() => {
     setRoom(null);
@@ -42,5 +44,5 @@ export function useSpectate(code: string) {
     };
   }, [code]);
 
-  return { room, error, closed, connected };
+  return { room, error, closed, connected, reactions };
 }

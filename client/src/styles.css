@@ -210,6 +210,8 @@ input:focus { outline: 2px solid var(--accent); border-color: transparent; }
 @media (prefers-reduced-motion: reduce) { .reaction-bubble { animation: none; } }
 /* Room to scroll the board out from under the chat button. */
 main:has(.reactions) { padding-bottom: 5rem; }
+/* Readable from the couch on the spectator screen. */
+.watch-players .reaction-bubble { font-size: 1.25rem; }
 .reactions {
   position: fixed; z-index: 20;
   right: max(1rem, env(safe-area-inset-right)); bottom: max(1rem, env(safe-area-inset-bottom));

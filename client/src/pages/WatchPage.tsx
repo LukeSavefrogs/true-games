@@ -3,9 +3,11 @@ import { Crown, Eye, Maximize, Minimize, PartyPopper } from 'lucide-react';
 import { useEffect, useState, type FormEvent, type ReactNode } from 'react';
 import { Link, useNavigate, useParams } from 'react-router';
 import { Avatar } from '../components/Avatar';
+import { ReactionBubble } from '../components/Reactions';
 import { JoinQr } from '../components/JoinQr';
 import { findGame } from '../games';
 import { listNames, tr } from '../i18n';
+import type { ShownReactions } from '../net/useReactions';
 import { useSpectate } from '../net/useSpectate';
 import './watch.css';
 
@@ -13,7 +15,7 @@ import './watch.css';
 export function WatchPage() {
   const { code = '' } = useParams();
   const upper = code.toUpperCase();
-  const { room, error, closed, connected } = useSpectate(upper);
+  const { room, error, closed, connected, reactions } = useSpectate(upper);
   useWakeLock();
 
   const joinUrl = `${location.origin}/room/${upper}`;
@@ -39,7 +41,7 @@ export function WatchPage() {
           <p className="muted">{t`Inquadra il QR o entra con il codice`}</p>
           <p className="watch-code">{upper}</p>
           <p className="muted">{location.host}</p>
-          <Players room={room} />
+          <Players room={room} reactions={reactions} />
           <p className="watch-big">
             {missing > 0
               ? plural(missing, { one: `Manca # giocatore…`, other: `Mancano # giocatori…` })
@@ -59,7 +61,7 @@ export function WatchPage() {
               {w.length === 0 ? t`Pareggio!` : <>{plural(w.length, { one: `Ha vinto ${ph({ names: listNames(w.map(name)) })}!`, other: `Hanno vinto ${ph({ names: listNames(w.map(name)) })}!` })} <PartyPopper /></>}
             </p>
           )}
-          <Players room={room} />
+          <Players room={room} reactions={reactions} />
           <JoinQr url={joinUrl} className="watch-qr small" />
           <p className="watch-code small">{upper}</p>
         </aside>
@@ -93,7 +95,7 @@ export function WatchPage() {
   );
 }
 
-function Players({ room }: { room: NonNullable<ReturnType<typeof useSpectate>['room']> }) {
+function Players({ room, reactions }: { room: NonNullable<ReturnType<typeof useSpectate>['room']>; reactions: ShownReactions }) {
   return (
     <ul className="players watch-players">
       {room.players.map((p) => (
@@ -101,6 +103,7 @@ function Players({ room }: { room: NonNullable<ReturnType<typeof useSpectate>['r
           <Avatar id={p.avatar} name={p.name} size={36} />
           {p.name}
           {p.id === room.hostId && <Crown size={16} className="crown" aria-label={t`Host`} />}
+          {reactions[p.id] && <ReactionBubble key={reactions[p.id].key} reaction={reactions[p.id].reaction} />}
         </li>
       ))}
     </ul>

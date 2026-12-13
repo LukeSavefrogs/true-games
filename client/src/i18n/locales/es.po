@@ -116,32 +116,32 @@ msgid "Servizio non disponibile, riprova"
 msgstr "Servicio no disponible, inténtalo de nuevo"
 
 #. js-lingui-explicit-id
-#: ../server/src/index.ts:117
+#: ../server/src/index.ts:118
 msgid "\"{name}\" è il nome di un account: accedi o scegli un altro nome"
 msgstr "\"{name}\" es el nombre de una cuenta: inicia sesión o elige otro nombre"
 
 #. js-lingui-explicit-id
-#: ../server/src/index.ts:197
+#: ../server/src/index.ts:198
 msgid "Classifica non disponibile"
 msgstr "Clasificación no disponible"
 
 #. js-lingui-explicit-id
-#: ../server/src/index.ts:206
+#: ../server/src/index.ts:207
 msgid "Statistiche non disponibili"
 msgstr "Estadísticas no disponibles"
 
 #. js-lingui-explicit-id
-#: ../server/src/index.ts:215
+#: ../server/src/index.ts:216
 msgid "Preferiti non disponibili"
 msgstr "Favoritos no disponibles"
 
 #. js-lingui-explicit-id
-#: ../server/src/index.ts:220
+#: ../server/src/index.ts:221
 msgid "Gioco non valido"
 msgstr "Juego no válido"
 
 #. js-lingui-explicit-id
-#: ../server/src/index.ts:226
+#: ../server/src/index.ts:227
 msgid "Preferito non salvato, riprova"
 msgstr "Favorito no guardado, inténtalo de nuevo"
 
@@ -1880,7 +1880,7 @@ msgstr "{name} deja el {card} en la mesa"
 
 #: src/games/rubamazzo/RubamazzoTable.tsx:109
 #: src/games/tris/TrisLocal.tsx:64
-#: src/pages/WatchPage.tsx:59
+#: src/pages/WatchPage.tsx:61
 msgid "Pareggio!"
 msgstr "¡Empate!"
 
@@ -2564,7 +2564,7 @@ msgid "Crea una stanza"
 msgstr "Crear una sala"
 
 #: src/pages/GamePage.tsx:104
-#: src/pages/WatchPage.tsx:121
+#: src/pages/WatchPage.tsx:124
 msgid "CODICE"
 msgstr "CÓDIGO"
 
@@ -2577,7 +2577,7 @@ msgid "Guarda la partita su questo schermo, senza giocare"
 msgstr "Mira la partida en esta pantalla, sin jugar"
 
 #: src/pages/GamePage.tsx:120
-#: src/pages/WatchPage.tsx:126
+#: src/pages/WatchPage.tsx:129
 msgid "Guarda"
 msgstr "Mirar"
 
@@ -2751,7 +2751,7 @@ msgid "Connessione persa, riconnessione…"
 msgstr "Conexión perdida, reconectando…"
 
 #: src/pages/RoomPage.tsx:122
-#: src/pages/WatchPage.tsx:103
+#: src/pages/WatchPage.tsx:105
 msgid "Host"
 msgstr "Anfitrión"
 
@@ -2769,7 +2769,7 @@ msgid "Inizia la partita"
 msgstr "Empezar la partida"
 
 #: src/pages/RoomPage.tsx:147
-#: src/pages/WatchPage.tsx:46
+#: src/pages/WatchPage.tsx:48
 msgid "In attesa che l'host avvii la partita…"
 msgstr "Esperando a que el anfitrión empiece la partida…"
 
@@ -2781,39 +2781,39 @@ msgstr "Comparte el código <0>{code}</0> para invitar a alguien."
 msgid "L'host può avviare la rivincita."
 msgstr "El anfitrión puede empezar la revancha."
 
-#: src/pages/WatchPage.tsx:27
+#: src/pages/WatchPage.tsx:29
 msgid "La stanza è stata chiusa."
 msgstr "La sala se ha cerrado."
 
-#: src/pages/WatchPage.tsx:32
+#: src/pages/WatchPage.tsx:34
 msgid "Connessione…"
 msgstr "Conectando…"
 
-#: src/pages/WatchPage.tsx:39
+#: src/pages/WatchPage.tsx:41
 msgid "Inquadra il QR o entra con il codice"
 msgstr "Escanea el QR o entra con el código"
 
-#: src/pages/WatchPage.tsx:45
+#: src/pages/WatchPage.tsx:47
 msgid "{missing, plural, one {Manca # giocatore…} other {Mancano # giocatori…}}"
 msgstr "{missing, plural, one {Falta # jugador…} other {Faltan # jugadores…}}"
 
 #. placeholder {0}: w.length
-#: src/pages/WatchPage.tsx:59
+#: src/pages/WatchPage.tsx:61
 msgid "{0, plural, one {Ha vinto {names}!} other {Hanno vinto {names}!}}"
 msgstr "{0, plural, one {¡Ha ganado {names}!} other {¡Han ganado {names}!}}"
 
-#: src/pages/WatchPage.tsx:83
+#: src/pages/WatchPage.tsx:85
 msgid "Spettatori"
 msgstr "Espectadores"
 
-#: src/pages/WatchPage.tsx:87
+#: src/pages/WatchPage.tsx:89
 msgid "Riconnessione…"
 msgstr "Reconectando…"
 
-#: src/pages/WatchPage.tsx:142
+#: src/pages/WatchPage.tsx:145
 msgid "Esci da schermo intero"
 msgstr "Salir de pantalla completa"
 
-#: src/pages/WatchPage.tsx:142
+#: src/pages/WatchPage.tsx:145
 msgid "Schermo intero"
 msgstr "Pantalla completa"
