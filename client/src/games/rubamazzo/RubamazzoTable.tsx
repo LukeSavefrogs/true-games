@@ -2,6 +2,7 @@ import { t, ph, plural } from '@lingui/core/macro';
 import { rubamazzoOptions, rubamazzoViewBoard, rubamazzoViewWinners, type Card, type PlayerId, type RubamazzoMove, type RubamazzoView } from '@veroplay/shared';
 import { HandGrab, PartyPopper } from 'lucide-react';
 import { useEffect, useLayoutEffect, useRef, useState, type ReactNode } from 'react';
+import { useTurnGap } from '../../components/cards/turnGap';
 import { CardMotion } from '../../components/cards/CardMotion';
 import { TurnBanner } from '../../components/TurnBanner';
 import { cardName, PlayingCard } from './RubamazzoCard';
@@ -32,7 +33,10 @@ interface Flight {
 }
 
 /** Table, piles and hand: shared by local and online games. */
-export function RubamazzoTable({ view, name, you, viewer: viewerId = you, canPlay, onMove, handCover }: Props) {
+export function RubamazzoTable({ view, name, you, viewer: viewerId = you, canPlay: canMove, onMove, handCover }: Props) {
+  // A short pause after each play, before the next player can play.
+  const settling = useTurnGap(view.turn);
+  const canPlay = canMove && !settling;
   const [selected, setSelected] = useState<Card | null>(null);
   const [flight, setFlight] = useState<Flight | null>(null);
   const pileRefs = useRef<(HTMLElement | null)[]>([]);

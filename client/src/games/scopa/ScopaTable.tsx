@@ -2,6 +2,7 @@ import { t, ph } from '@lingui/core/macro';
 import { sameCard, SCOPA_TARGET, scopaCaptureOptions, scopaCountsAsScopa, scopaIsAceSweep, SCOPA_OPTIONS, scopaCurrent, scopaSide, type ScopaCard, type ScopaMove, type ScopaSummary, type ScopaView } from '@veroplay/shared';
 import { Brush, Check, Layers, X } from 'lucide-react';
 import { useEffect, useRef, useState, type ReactNode } from 'react';
+import { useTurnGap } from '../../components/cards/turnGap';
 import { CardMotion } from '../../components/cards/CardMotion';
 import { CardBack, cardKey, cardName, RANK_LABEL, ScopaCardView, SuitIcon } from './ScopaCard';
 import { listNames, tr } from '../../i18n';
@@ -29,7 +30,10 @@ export function sideName(view: ScopaView, name: (seat: number) => string, side: 
   return listNames(names);
 }
 
-export function ScopaTable({ view, name, canPlay, onMove, handCover }: Props) {
+export function ScopaTable({ view, name, canPlay: canMove, onMove, handCover }: Props) {
+  // A short pause after each play, before the next player can play.
+  const settling = useTurnGap(view.turn);
+  const canPlay = canMove && !settling;
   const [picked, setPicked] = useState<{ card: ScopaCard; option: number } | null>(null);
   const current = scopaCurrent(view);
   const turnSeat = current ? view.turn : null;

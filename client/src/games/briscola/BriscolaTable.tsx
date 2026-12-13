@@ -2,6 +2,7 @@ import { t, ph } from '@lingui/core/macro';
 import { teamOf, type BriscolaView, type BriscolaCard, type PlayerId } from '@veroplay/shared';
 import { Hand, Layers, PartyPopper, Spade } from 'lucide-react';
 import { useEffect, useRef, useState, type ReactNode } from 'react';
+import { useTurnGap } from '../../components/cards/turnGap';
 import { CardMotion } from '../../components/cards/CardMotion';
 import { TurnBanner } from '../../components/TurnBanner';
 import { listNames, tr } from '../../i18n';
@@ -39,8 +40,11 @@ interface Props {
 }
 
 /** Table, trump card, deck and hand: shared by local and online games. */
-export function BriscolaTable({ view, name, you, canPlay, onPlay, handCover }: Props) {
+export function BriscolaTable({ view, name, you, canPlay: canMove, onPlay, handCover }: Props) {
   const held = useTrickHold(view.tricks);
+  // A short pause after each card, before the next player can play.
+  const settling = useTurnGap(view.turn);
+  const canPlay = canMove && !settling;
   const n = view.players.length;
   const base = view.me >= 0 ? view.me : 0;
   const rel = (i: number) => (i - base + n) % n;

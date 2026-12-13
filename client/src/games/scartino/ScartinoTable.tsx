@@ -3,6 +3,7 @@ import { t, ph, plural, msg } from '@lingui/core/macro';
 import { scartinoCanDraw, scartinoPlayable, scartinoTwins, type PlayerId, type ScartinoCard, type ScartinoMove, type ScartinoView } from '@veroplay/shared';
 import { ChevronLeft, ChevronRight, Copy, Hand, Layers, Megaphone, PartyPopper, RotateCcw, RotateCw } from 'lucide-react';
 import { useState, type ReactNode } from 'react';
+import { useTurnGap } from '../../components/cards/turnGap';
 import { CardMotion, type ExtraFlight } from '../../components/cards/CardMotion';
 import { TurnBanner } from '../../components/TurnBanner';
 import { tr } from '../../i18n';
@@ -31,10 +32,12 @@ export function ScartinoTable({ view: v, name, canAct, you, onMove }: Props) {
   const [picking, setPicking] = useState<{ id: number; twin: boolean } | null>(null);
   const me = v.me;
   const mine = canAct && me >= 0;
-  const myTurn = mine && v.turn === me && v.winner === null;
-  const playable = mine ? scartinoPlayable(v) : [];
+  // A short pause when the turn passes, before the next player can play.
+  const settling = useTurnGap(v.turn);
+  const myTurn = mine && v.turn === me && v.winner === null && !settling;
+  const playable = mine && !settling ? scartinoPlayable(v) : [];
   const twins = mine ? scartinoTwins(v) : [];
-  const canDraw = mine && scartinoCanDraw(v);
+  const canDraw = mine && !settling && scartinoCanDraw(v);
   const current = v.winner === null ? v.players[v.turn] : null;
   const isYou = (i: number) => you != null && v.players[i] === you;
   const who = (i: number) => (isYou(i) ? t`Tu` : name(v.players[i]));
