@@ -52,6 +52,9 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Icons replace emoji throughout the interface.
 - The app is now called TRUESAVE, with a new logo (pawn and card) in the
   top bar, browser tab and app icons, and a hero on the home page.
+- Briscola, Scopa and Rubamazzo use the real Piacentine cards (a public
+  domain scan from Wikimedia Commons) with a red Italian-style back; the
+  card pictures are cached for offline play.
 
 ### Fixed
 
@@ -59,5 +62,6 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   checks for updates and offers to reload (not during a game).
 - Tapping the turn banner closes it instead of making a move on the board
   underneath.
+- Scopa cards no longer pick up Scartino's card styles.
 
 [unreleased]: https://github.com/LukeSavefrogs/true-games/commits/main
