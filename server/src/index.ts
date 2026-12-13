@@ -1,4 +1,4 @@
-import { existsSync } from 'node:fs';
+import { existsSync, readFileSync } from 'node:fs';
 import { createServer } from 'node:http';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -51,8 +51,17 @@ app.use('/api/auth', authRouter);
 // In production the server also serves the built PWA.
 const dist = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../../client/dist');
 if (existsSync(dist)) {
-  app.use(express.static(dist));
-  app.use((_req, res) => res.sendFile(path.join(dist, 'index.html')));
+  // The page itself is sent below, with an absolute social preview image URL
+  // (link previews ignore relative ones), on whatever host serves it.
+  const page = readFileSync(path.join(dist, 'index.html'), 'utf8');
+  app.use(express.static(dist, { index: false }));
+  app.use((req, res) => {
+    // Only a plain host goes into the HTML: anything else keeps the relative URL.
+    const host = req.get('host') ?? '';
+    const safe = /^https?$/.test(req.protocol) && /^[a-z0-9.-]+(:\d+)?$/i.test(host);
+    if (!safe) return res.type('html').send(page);
+    res.type('html').send(page.replace('content="/og-image.jpg"', `content="${req.protocol}://${host}/og-image.jpg"`));
+  });
 }
 
 /** Socket.IO room with all the sockets of a player (their tabs and devices). */

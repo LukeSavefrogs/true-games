@@ -1,39 +1,6 @@
 import { ph, t } from '@lingui/core/macro';
 import { hangmanLetter, HANGMAN_ALPHABET, HANGMAN_MAX_MISSES } from '@veroplay/shared';
-import { Timer } from 'lucide-react';
-import { useEffect, useState } from 'react';
-
-/**
- * Seconds left of a time limit received as milliseconds: counts down
- * locally, starting again whenever `key` changes (a new update).
- */
-export function useCountdown(ms: number | null, key: unknown): number | null {
-  const [start, setStart] = useState(() => Date.now());
-  const [now, setNow] = useState(() => Date.now());
-  useEffect(() => {
-    const at = Date.now();
-    setStart(at);
-    setNow(at);
-  }, [key]);
-  useEffect(() => {
-    if (ms === null) return;
-    const id = setInterval(() => setNow(Date.now()), 250);
-    return () => clearInterval(id);
-  }, [ms, key]);
-  if (ms === null) return null;
-  return Math.max(0, Math.ceil((ms - (now - start)) / 1000));
-}
-
-export function TimerChip({ seconds, label }: { seconds: number | null; label: string }) {
-  if (seconds === null) return null;
-  const m = Math.floor(seconds / 60);
-  const text = m > 0 ? `${m}:${String(seconds % 60).padStart(2, '0')}` : `${seconds}s`;
-  return (
-    <span className={`hm-timer ${seconds <= 5 ? 'urgent' : ''}`} title={label} aria-label={`${label}: ${text}`}>
-      <Timer size={16} /> {text}
-    </span>
-  );
-}
+import { useEffect } from 'react';
 
 /** The word as dashes, with the letters found so far (null = hidden). */
 export function HangmanWord({ revealed, word, over = false }: { revealed: (string | null)[]; word?: string | null; over?: boolean }) {

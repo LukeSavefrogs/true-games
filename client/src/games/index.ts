@@ -1,9 +1,10 @@
 import type { MessageDescriptor } from '@lingui/core';
 import { msg } from '@lingui/core/macro';
 import { RPS_REVEAL_MS, type GameId, type PlayerId, type RoomView } from '@veroplay/shared';
-import { Dices, GalleryHorizontalEnd, Grid3x3, HandGrab, Layers, PencilLine, Scissors, Spade, type LucideIcon } from 'lucide-react';
+import { CircleDot, Dices, GalleryHorizontalEnd, Grid3x3, HandGrab, Layers, PencilLine, Scissors, Spade, type LucideIcon } from 'lucide-react';
 import type { ComponentType } from 'react';
 import briscolaArt from '../assets/games/briscola.webp';
+import forza4Art from '../assets/games/forza4.webp';
 import hangmanArt from '../assets/games/hangman.webp';
 import ludoArt from '../assets/games/ludo.webp';
 import rpsArt from '../assets/games/rps.webp';
@@ -14,6 +15,9 @@ import trisArt from '../assets/games/tris.webp';
 import { BriscolaLocal } from './briscola/BriscolaLocal';
 import { BriscolaOnline } from './briscola/BriscolaOnline';
 import { BriscolaRules } from './briscola/BriscolaRules';
+import { Forza4Local } from './forza4/Forza4Local';
+import { Forza4Online } from './forza4/Forza4Online';
+import { Forza4Rules } from './forza4/Forza4Rules';
 import { HangmanLocal } from './hangman/HangmanLocal';
 import { HangmanOnline } from './hangman/HangmanOnline';
 import { HangmanRules } from './hangman/HangmanRules';
@@ -174,6 +178,19 @@ export const gameList: GameUi[] = [
     Online: RpsOnline,
     Rules: RpsRules,
     endDelayMs: RPS_REVEAL_MS,
+  },
+  {
+    id: 'forza4',
+    name: msg`Forza Quattro`,
+    icon: CircleDot,
+    art: forza4Art,
+    tagline: msg`Fai cadere i dischi e mettine quattro in fila.`,
+    players: msg`2 giocatori`,
+    addedAt: '2026-12-13T18:00:00+01:00',
+    localModes: ['local', 'cpu'],
+    Local: Forza4Local,
+    Online: Forza4Online,
+    Rules: Forza4Rules,
   },
 ];
 

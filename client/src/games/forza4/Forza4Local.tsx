@@ -1,0 +1,161 @@
+import type { MessageDescriptor } from '@lingui/core';
+import { msg, ph, t } from '@lingui/core/macro';
+import {
+  defaultOptions,
+  forza4,
+  forza4CpuMove,
+  FORZA4_OPTIONS,
+  forza4View,
+  type GameOptions,
+  type Forza4State,
+  type PlayerId,
+} from '@veroplay/shared';
+import { useEffect, useMemo, useState } from 'react';
+import type { LocalMode } from '..';
+import { LocalEnd } from '../../components/EndScreen';
+import { GameOptionsForm } from '../../components/GameOptionsForm';
+import { tr } from '../../i18n';
+import { Forza4Table } from './Forza4Table';
+
+/** How far the computer looks ahead, and how often it plays at random. */
+const DIFFICULTY = {
+  facile: { depth: 2, mistakes: 0.3 },
+  media: { depth: 4, mistakes: 0.05 },
+  difficile: { depth: 6, mistakes: 0 },
+} as const;
+type Difficulty = keyof typeof DIFFICULTY;
+const DIFFICULTY_NAMES: Record<Difficulty, MessageDescriptor> = {
+  facile: msg`facile`,
+  media: msg`media`,
+  difficile: msg`difficile`,
+};
+
+export function Forza4Local({ mode }: { mode: LocalMode }) {
+  const [options, setOptions] = useState<GameOptions>(() => defaultOptions(FORZA4_OPTIONS));
+  const [difficulty, setDifficulty] = useState<Difficulty>('media');
+  const [playing, setPlaying] = useState(false);
+  const vsCpu = mode === 'cpu';
+
+  if (!playing) {
+    return (
+      <div className="game-area">
+        <div className="card stack center f4-setup">
+          <h2>{vsCpu ? t`Allenamento contro il computer` : t`Partita a due sullo stesso dispositivo`}</h2>
+          {vsCpu && (
+            <div className="segmented" role="group" aria-label={t`Difficoltà`}>
+              {(Object.keys(DIFFICULTY) as Difficulty[]).map((d) => (
+                <button key={d} className={d === difficulty ? 'active' : ''} onClick={() => setDifficulty(d)}>
+                  {tr(DIFFICULTY_NAMES[d])}
+                </button>
+              ))}
+            </div>
+          )}
+          <GameOptionsForm defs={FORZA4_OPTIONS} values={options} onChange={setOptions} />
+          <button className="btn primary" onClick={() => setPlaying(true)}>
+            {t`Inizia`}
+          </button>
+        </div>
+      </div>
+    );
+  }
+  return <Forza4Game vsCpu={vsCpu} options={options} difficulty={difficulty} onChange={() => setPlaying(false)} />;
+}
+
+interface GameProps {
+  vsCpu: boolean;
+  options: GameOptions;
+  difficulty: Difficulty;
+  onChange: () => void;
+}
+
+function Forza4Game({ vsCpu, options, difficulty, onChange }: GameProps) {
+  const ids = vsCpu ? ['tu', 'cpu'] : ['p1', 'p2'];
+  const names: Record<PlayerId, string> = vsCpu
+    ? { tu: t`Tu`, cpu: 'CPU' }
+    : { p1: t`Giocatore ${ph({ n: 1 })}`, p2: t`Giocatore ${ph({ n: 2 })}` };
+
+  const [round, setRound] = useState(0);
+  const [state, setState] = useState<Forza4State>(() => forza4.setup(ids, options));
+  const [score, setScore] = useState<Record<string, number>>({});
+  const view = useMemo(() => forza4View(state), [state]);
+  const result = forza4.result(state);
+  const current = forza4.currentPlayer(state);
+
+  function advance(next: Forza4State) {
+    setState(next);
+    const r = forza4.result(next);
+    if (r) {
+      const key = r.winners[0] ?? 'pari';
+      setScore((s) => ({ ...s, [key]: (s[key] ?? 0) + 1 }));
+    }
+  }
+
+  function play(col: number) {
+    if (!current || (vsCpu && current === 'cpu')) return;
+    const check = forza4.checkMove(state, { col }, current);
+    if (check.ok) advance(forza4.applyMove(state, check.move, current));
+  }
+
+  // The computer thinks after a short pause, so its disc can be seen falling.
+  useEffect(() => {
+    if (!vsCpu || current !== 'cpu') return;
+    const timer = setTimeout(() => {
+      const { depth, mistakes } = DIFFICULTY[difficulty];
+      advance(forza4.applyMove(state, { col: forza4CpuMove(state, depth, mistakes) }, 'cpu'));
+    }, 600);
+    return () => clearTimeout(timer);
+  }, [state, current, vsCpu, difficulty]);
+
+  // Time limits.
+  useEffect(() => {
+    const at = forza4.deadline!(state);
+    if (at === null) return;
+    const timer = setTimeout(() => advance(forza4.expire!(state, Date.now())), Math.max(0, at - Date.now()));
+    return () => clearTimeout(timer);
+  }, [state]);
+
+  function rematch() {
+    const r = round + 1;
+    setRound(r);
+    // Who starts alternates.
+    setState(forza4.setup(r % 2 ? [...ids].reverse() : ids, options));
+  }
+
+  return (
+    <div className="game-area">
+      <Forza4Table
+        view={view}
+        name={(id) => names[id]}
+        you={vsCpu ? 'tu' : undefined}
+        canPlay={!result && !(vsCpu && current === 'cpu')}
+        onPlay={play}
+        tick={state}
+        extra={
+          <div className="scoreline">
+            {ids.map((id) => (
+              <span key={id}>
+                {names[id]}: <b>{score[id] ?? 0}</b>
+              </span>
+            ))}
+            <span>
+              {t`Pari`}: <b>{score.pari ?? 0}</b>
+            </span>
+          </div>
+        }
+      />
+      {result && (
+        <LocalEnd
+          result={result}
+          name={(id) => names[id]}
+          you={vsCpu ? 'tu' : undefined}
+          onRematch={rematch}
+          detail={state.timedOut ? t`Tempo scaduto` : undefined}
+        />
+      )}
+      <button className="btn" onClick={onChange}>
+        {t`Cambia opzioni`}
+      </button>
+      {vsCpu && <p className="hint">{t`Le partite contro il computer non assegnano punti in classifica.`}</p>}
+    </div>
+  );
+}

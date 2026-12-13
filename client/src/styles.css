@@ -622,3 +622,12 @@ main:has(.reactions) { padding-bottom: 5rem; }
 .toast-actions { display: flex; gap: 0.4rem; margin-left: auto; }
 /* In rooms, above the reactions bar. */
 body:has(.reactions) .toasts { bottom: calc(5.5rem + env(safe-area-inset-bottom)); }
+
+/* Time left (time limits) */
+.timer-chip {
+  display: inline-flex; align-items: center; gap: 0.3rem; padding: 0.2rem 0.6rem;
+  border-radius: 999px; background: var(--bg-2); font-weight: 700; font-variant-numeric: tabular-nums;
+}
+.timer-chip.paused { opacity: 0.6; }
+.timer-chip.urgent { color: var(--on-accent); background: var(--bad); animation: timer-pulse 1s infinite; }
+@keyframes timer-pulse { 50% { transform: scale(1.08); } }

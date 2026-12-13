@@ -2,7 +2,7 @@ import { ph, plural, t } from '@lingui/core/macro';
 import type { RpsRound, RpsSign, RpsView } from '@veroplay/shared';
 import { Check } from 'lucide-react';
 import { tr } from '../../i18n';
-import { TimerChip, useCountdown } from '../hangman/HangmanParts';
+import { TimerChip, useCountdown } from '../../components/TimerChip';
 import { BeatsChart, beatLine, CHANT, SignIcon, signName } from './signs';
 import './rps.css';
 

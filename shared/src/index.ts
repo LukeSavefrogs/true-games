@@ -13,4 +13,5 @@ export * from './games/scopa';
 export * from './games/briscola';
 export * from './games/scartino';
 export * from './games/hangman';
+export * from './games/forza4';
 export * from './games/rps';
