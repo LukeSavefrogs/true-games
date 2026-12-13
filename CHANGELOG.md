@@ -11,6 +11,9 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 - Watercolor illustration for every game, shown in the catalogue cards and
   on the game page.
+- Illustrated rules for every game, in three sections (goal, how to play,
+  how to win) with card, board and icon examples. A "Regole" button opens
+  them before the game; during the game a small link in the corner does.
 
 ### Changed
 
@@ -24,6 +27,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   use the hand-drawn Shantell Sans. Both fonts are bundled and work offline.
 - Buttons react to hover, press and keyboard focus; disabled primary buttons
   show a dashed outline.
+- Primary buttons drop their ink outline; "Sfoglia i nostri giochi" on the
+  welcome screen is a pill with a soft lavender glow.
 - The welcome screen stacks "Benvenuto in", the logo and the TRUESAVE
   wordmark on separate lines.
 - The top bar keeps only the leaderboard and the avatar. The avatar opens a
