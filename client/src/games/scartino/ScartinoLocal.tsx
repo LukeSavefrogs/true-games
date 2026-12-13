@@ -8,10 +8,11 @@ import { GameOptionsForm } from '../../components/GameOptionsForm';
 import { tr } from '../../i18n';
 import { COLOR_NAMES, ColorShape } from './ScartinoCard';
 import { ScartinoTable, seatColor } from './ScartinoTable';
+import { CPU_DELAY_MS } from '../../components/cards/turnGap';
 
-const CPU_DELAY = 1100;
+const CPU_DELAY = CPU_DELAY_MS;
 /** With the twin card rule the CPU waits longer: there is time to respond. */
-const CPU_DELAY_TWIN = 1800;
+const CPU_DELAY_TWIN = CPU_DELAY_MS + 500;
 /** How long a CPU waits before playing a twin. */
 const CPU_TWIN_DELAY = 800;
 /** How long a CPU waits before catching someone who didn't say Scartino!. */

@@ -7,8 +7,9 @@ import { LocalEnd } from '../../components/EndScreen';
 import { GameOptionsForm } from '../../components/GameOptionsForm';
 import { listNames } from '../../i18n';
 import { BriscolaTable, TRICK_HOLD_MS } from './BriscolaTable';
+import { CPU_DELAY_MS, TURN_GAP_MS } from '../../components/cards/turnGap';
 
-const CPU_DELAY = 800;
+const CPU_DELAY = CPU_DELAY_MS;
 
 export function BriscolaLocal({ mode }: { mode: LocalMode }) {
   const vsCpu = mode === 'cpu';
@@ -85,7 +86,7 @@ function BriscolaLocalGame({ ids, vsCpu, options, onChange }: GameProps) {
   useEffect(() => {
     if (!vsCpu || !current || !isCpu(current)) return;
     // After a trick, wait for the table to be collected.
-    const delay = state.table.length === 0 && state.tricks > 0 ? TRICK_HOLD_MS + 300 : CPU_DELAY;
+    const delay = state.table.length === 0 && state.tricks > 0 ? TRICK_HOLD_MS + TURN_GAP_MS : CPU_DELAY;
     const timer = setTimeout(() => play(briscolaCpuMove(briscolaView(state, current)), current), delay);
     return () => clearTimeout(timer);
   }, [state, current, vsCpu]);
