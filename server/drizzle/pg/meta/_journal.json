@@ -33,8 +33,15 @@
     {
       "idx": 4,
       "version": "7",
-      "when": 1797161838084,
-      "tag": "0004_add_user_lang",
+      "when": 1797164545950,
+      "tag": "0004_convert_points",
+      "breakpoints": true
+    },
+    {
+      "idx": 5,
+      "version": "7",
+      "when": 1797167088580,
+      "tag": "0005_add_user_lang",
       "breakpoints": true
     }
   ]

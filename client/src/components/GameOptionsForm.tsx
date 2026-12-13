@@ -9,26 +9,47 @@ interface Props {
   onChange?: (next: GameOptions) => void;
 }
 
-/** Game rule variants, as on/off toggles. */
+/** Game rule variants: on/off toggles, or a list for those with choices. */
 export function GameOptionsForm({ defs, values, onChange }: Props) {
-  if (defs.length === 0) return null;
+  const shown = defs.filter((o) => o.shownIf?.(values) ?? true);
+  if (shown.length === 0) return null;
   return (
     <fieldset className="game-options">
       <legend>{t`Regole`}</legend>
-      {defs.map((o) => (
-        <label key={o.id} className="game-option">
-          <input
-            type="checkbox"
-            checked={values[o.id] ?? o.default}
-            disabled={!onChange}
-            onChange={(e) => onChange?.({ ...values, [o.id]: e.target.checked })}
-          />
-          <span>
-            {tr(o.label)}
-            {o.description && <small className="muted">{tr(o.description)}</small>}
-          </span>
-        </label>
-      ))}
+      {shown.map((o) =>
+        o.choices ? (
+          <label key={o.id} className="game-option choice">
+            <span>
+              {tr(o.label)}
+              {o.description && <small className="muted">{tr(o.description)}</small>}
+            </span>
+            <select
+              value={String(values[o.id] ?? o.default)}
+              disabled={!onChange}
+              onChange={(e) => onChange?.({ ...values, [o.id]: e.target.value })}
+            >
+              {o.choices.map((c) => (
+                <option key={c.value} value={c.value}>
+                  {tr(c.label)}
+                </option>
+              ))}
+            </select>
+          </label>
+        ) : (
+          <label key={o.id} className="game-option">
+            <input
+              type="checkbox"
+              checked={values[o.id] === true || (values[o.id] === undefined && o.default === true)}
+              disabled={!onChange}
+              onChange={(e) => onChange?.({ ...values, [o.id]: e.target.checked })}
+            />
+            <span>
+              {tr(o.label)}
+              {o.description && <small className="muted">{tr(o.description)}</small>}
+            </span>
+          </label>
+        ),
+      )}
     </fieldset>
   );
 }

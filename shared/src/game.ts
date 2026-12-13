@@ -5,27 +5,42 @@ export interface GameResult {
   winners: PlayerId[];
 }
 
-/** Rule variant the host can toggle before the game (yes/no). */
+export interface OptionChoice {
+  value: string;
+  label: string;
+}
+
+/**
+ * Rule variant the host can choose before the game: yes/no, or one of
+ * `choices` (then `default` is one of their values).
+ */
 export interface GameOption {
   id: string;
   label: string;
   description?: string;
-  default: boolean;
+  default: boolean | string;
+  choices?: readonly OptionChoice[];
+  /** Hides the variant when it doesn't apply to the other chosen values. */
+  shownIf?: (values: GameOptions) => boolean;
 }
 
 /** Values of the chosen variants, by id. */
-export type GameOptions = Record<string, boolean>;
+export type GameOptions = Record<string, boolean | string>;
+
+function validValue(o: GameOption, v: unknown): boolean {
+  return o.choices ? o.choices.some((c) => c.value === v) : typeof v === 'boolean';
+}
 
 /** Default values of a game's variants. */
 export function defaultOptions(defs: readonly GameOption[] = []): GameOptions {
   return Object.fromEntries(defs.map((o) => [o.id, o.default]));
 }
 
-/** Sanitizes variants from outside (untrusted): known ids only, booleans only. */
+/** Sanitizes variants from outside (untrusted): known ids and values only. */
 export function cleanOptions(defs: readonly GameOption[] = [], raw: unknown): GameOptions {
   const src = raw && typeof raw === 'object' ? (raw as Record<string, unknown>) : {};
   return Object.fromEntries(
-    defs.map((o) => [o.id, typeof src[o.id] === 'boolean' ? (src[o.id] as boolean) : o.default]),
+    defs.map((o) => [o.id, validValue(o, src[o.id]) ? (src[o.id] as boolean | string) : o.default]),
   );
 }
 
@@ -58,4 +73,11 @@ export interface TurnBasedGame<S, M> {
    * If missing, everyone sees everything. The server sends each one only their view.
    */
   playerView?(state: S, viewer: PlayerId | null): unknown;
+  /**
+   * Time limit: when (ms since the epoch) the game moves on by itself,
+   * null if nothing is pending. The server then calls `expire`.
+   */
+  deadline?(state: S): number | null;
+  /** Applies the deadlines passed by `now` (e.g. a turn timed out). */
+  expire?(state: S, now: number): S;
 }

@@ -1,12 +1,14 @@
 import { Trans } from '@lingui/react/macro';
 import { t, plural, ph } from '@lingui/core/macro';
-import { getGame, POINTS } from '@veroplay/shared';
-import { ArrowLeft, Check, Crown, Eye, PartyPopper, Share2, Tv } from 'lucide-react';
+import { getGame } from '@veroplay/shared';
+import { ArrowLeft, Check, Crown, Eye, Share2, Tv } from 'lucide-react';
 import { useState, type ReactNode } from 'react';
 import { Link, useNavigate, useParams } from 'react-router';
 import { Avatar } from '../components/Avatar';
 import { GameOptionsForm } from '../components/GameOptionsForm';
 import { NameForm } from '../components/NameForm';
+import { OutcomeTitle } from '../components/OutcomeTitle';
+import { RulesButton } from '../components/RulesButton';
 import { findGame } from '../games';
 import { listNames, tr } from '../i18n';
 import { useAccount } from '../net/account';
@@ -76,10 +78,15 @@ function Room({ code, name, changeName }: { code: string; name: string; changeNa
   let banner: ReactNode = null;
   if (room.result) {
     const w = room.result.winners;
+    const pts = room.awarded?.[me];
+    const earned = pts === undefined ? '' : plural(pts, { one: '+# punto', other: '+# punti' });
     banner =
-      w.length === 0 ? plural(POINTS.draw, { one: `Pareggio! +# punto`, other: `Pareggio! +# punti` }) :
-      w.includes(me) ? <>{plural(POINTS.win, { one: `Hai vinto! +# punto`, other: `Hai vinto! +# punti` })} <PartyPopper size={20} /></> :
-      plural(w.length, { one: `Ha vinto ${ph({ names: listNames(w.map(playerName)) })}`, other: `Hanno vinto ${ph({ names: listNames(w.map(playerName)) })}` });
+      w.length === 0 ? <OutcomeTitle outcome="draw">{earned}</OutcomeTitle> :
+      w.includes(me) ? <OutcomeTitle outcome="win">{earned}</OutcomeTitle> :
+      <OutcomeTitle outcome="loss">
+        {plural(w.length, { one: `Ha vinto ${ph({ names: listNames(w.map(playerName)) })}`, other: `Hanno vinto ${ph({ names: listNames(w.map(playerName)) })}` })}
+        {pts ? ` · ${earned}` : ''}
+      </OutcomeTitle>;
   }
 
   return (
@@ -92,6 +99,7 @@ function Room({ code, name, changeName }: { code: string; name: string; changeNa
           {game && <game.icon size={16} />} {game && tr(game.name)}
         </span>
         <span className="row">
+          {game?.Rules && <RulesButton Rules={game.Rules} title={tr(game.name)} />}
           <Link to={`/watch/${code}`} target="_blank" className="room-code" title={t`Apri lo schermo spettatore`}>
             <Tv size={16} />
           </Link>
@@ -144,7 +152,7 @@ function Room({ code, name, changeName }: { code: string; name: string; changeNa
 
       {banner && (
         <div className="card stack center">
-          <p className="status done with-icon">{banner}</p>
+          {banner}
           {optionsForm}
           {invalidPlayers && <p className="error">{tr(invalidPlayers)}</p>}
           {isHost ? (
@@ -152,6 +160,7 @@ function Room({ code, name, changeName }: { code: string; name: string; changeNa
           ) : (
             <p className="muted">{t`L'host può avviare la rivincita.`}</p>
           )}
+          <button className="btn" onClick={() => { leaveRoom(); navigate('/'); }}>{t`Torna ai giochi`}</button>
         </div>
       )}
 

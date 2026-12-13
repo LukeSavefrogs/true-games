@@ -6,6 +6,7 @@ import { useNavigate } from 'react-router';
 import { Avatar } from '../components/Avatar';
 import { AvatarPicker } from '../components/AvatarPicker';
 import { LanguageChoice } from '../components/LanguagePicker';
+import { LevelBar } from '../components/Level';
 import { PasswordInput } from '../components/PasswordInput';
 import { findGame } from '../games';
 import { locale, tError, tr } from '../i18n';
@@ -83,6 +84,7 @@ function Profile({ account }: { account: Account }) {
                 ? t`#${ph({ rank: total.rank })} in classifica · ${plural(total.points, { one: '# punto', other: '# punti' })}`
                 : t`Gioca una partita online per entrare in classifica`}
           </p>
+          {stats && <LevelBar points={total?.points ?? 0} />}
         </div>
         <div className="profile-stats">
           <div>

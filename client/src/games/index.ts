@@ -1,10 +1,13 @@
 import type { MessageDescriptor } from '@lingui/core';
 import { msg } from '@lingui/core/macro';
-import { type GameId, type PlayerId, type RoomView } from '@veroplay/shared';
-import { Dices, GalleryHorizontalEnd, Grid3x3, HandGrab, Layers, Spade, type LucideIcon } from 'lucide-react';
+import type { GameId, PlayerId, RoomView } from '@veroplay/shared';
+import { Dices, GalleryHorizontalEnd, Grid3x3, HandGrab, Layers, PencilLine, Spade, type LucideIcon } from 'lucide-react';
 import type { ComponentType } from 'react';
 import { BriscolaLocal } from './briscola/BriscolaLocal';
 import { BriscolaOnline } from './briscola/BriscolaOnline';
+import { HangmanLocal } from './hangman/HangmanLocal';
+import { HangmanOnline } from './hangman/HangmanOnline';
+import { HangmanRules } from './hangman/HangmanRules';
 import { LudoLocal } from './ludo/LudoLocal';
 import { LudoOnline } from './ludo/LudoOnline';
 import { RubamazzoLocal } from './rubamazzo/RubamazzoLocal';
@@ -37,6 +40,8 @@ export interface GameUi {
   localModes: LocalMode[];
   Local: ComponentType<{ mode: LocalMode }>;
   Online: ComponentType<OnlineGameProps>;
+  /** Illustrated rules, shown before and during the game. */
+  Rules?: ComponentType;
 }
 
 // Every new game must also be added here, with its UI.
@@ -106,6 +111,18 @@ export const gameList: GameUi[] = [
     localModes: ['local', 'cpu'],
     Local: ScartinoLocal,
     Online: ScartinoOnline,
+  },
+  {
+    id: 'hangman',
+    name: msg`L'Impiccato`,
+    icon: PencilLine,
+    tagline: msg`Indovina la parola prima che l’omino sia completo.`,
+    players: msg`2 giocatori`,
+    addedAt: '2026-12-13T12:00:00+01:00',
+    localModes: ['cpu'],
+    Local: HangmanLocal,
+    Online: HangmanOnline,
+    Rules: HangmanRules,
   },
 ];
 

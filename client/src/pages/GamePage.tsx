@@ -3,10 +3,11 @@ import { Trans } from '@lingui/react/macro';
 import { t, ph, msg } from '@lingui/core/macro';
 import { Bot, Globe, Tv, Users, type LucideIcon } from 'lucide-react';
 import { useEffect, useState, type FormEvent } from 'react';
-import { POINTS } from '@veroplay/shared';
+import { defaultOptions, getGame, POINTS } from '@veroplay/shared';
 import { Link, useNavigate, useParams } from 'react-router';
+import { RulesButton } from '../components/RulesButton';
 import { findGame } from '../games';
-import { tError, tr } from '../i18n';
+import { getLang, tError, tr } from '../i18n';
 import { useAccount } from '../net/account';
 import { leaveRoom, request } from '../net/socket';
 import { getName, saveName } from '../net/storage';
@@ -37,6 +38,11 @@ export function GamePage() {
     if (!account) saveName(name);
     setBusy(true);
     const res = await request((s) => s.emitWithAck('room:create', { gameId: game.id, name }));
+    if (res.ok && getGame(game.id).options?.some((o) => o.id === 'lang')) {
+      // Games with words (e.g. L'Impiccato) start in the host's language; it can be changed in the room.
+      const options = { ...defaultOptions(getGame(game.id).options), lang: getLang() };
+      await request((s) => s.emitWithAck('room:options', { options }));
+    }
     setBusy(false);
     if (res.ok) navigate(`/room/${res.code}`);
     else setError(tError(res));
@@ -55,6 +61,11 @@ export function GamePage() {
         <game.icon size={30} /> {tr(game.name)}
       </h1>
       <p className="muted">{tr(game.tagline)}</p>
+      {game.Rules && (
+        <div className="rules-row">
+          <RulesButton Rules={game.Rules} title={tr(game.name)} />
+        </div>
+      )}
 
       <section className="card stack">
         <h2>{t`Gioca offline`}</h2>
@@ -73,7 +84,7 @@ export function GamePage() {
           <Globe size={20} /> {t`Gioca online`}
         </h2>
         <p className="hint">
-          {t`Le partite online assegnano punti: vittoria ${ph({ win: POINTS.win })}, pareggio ${ph({ draw: POINTS.draw })}.`}
+          {t`Le partite online assegnano punti in base alla durata: vittoria da ${ph({ winMin: POINTS.win.min })} a ${ph({ winMax: POINTS.win.max })}, pareggio da ${ph({ drawMin: POINTS.draw.min })} a ${ph({ drawMax: POINTS.draw.max })}, sconfitta fino a ${ph({ lossMax: POINTS.loss.max })}.`}
         </p>
         {account ? (
           <p>
