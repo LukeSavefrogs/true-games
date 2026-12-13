@@ -10,7 +10,12 @@ export function Home() {
   return (
     <>
       <InstallBanner />
-      <h1>A cosa giochiamo?</h1>
+      <section className="hero">
+        <img src="/logo.svg" alt="" />
+        <h1 className="wordmark">TRUESAVE</h1>
+        <p className="muted">Giochi da fare insieme, online o sullo stesso dispositivo.</p>
+      </section>
+      <h2>A cosa giochiamo?</h2>
       <div className="game-grid">
         {gameList.map((g) => (
           <Link key={g.id} to={`/game/${g.id}`} className="game-card">
