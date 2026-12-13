@@ -8,6 +8,7 @@ import { Avatar } from '../components/Avatar';
 import { GameOptionsForm } from '../components/GameOptionsForm';
 import { NameForm } from '../components/NameForm';
 import { EndScreen } from '../components/EndScreen';
+import { RoomInvites } from '../components/RoomInvites';
 import { RulesButton } from '../components/RulesButton';
 import { findGame } from '../games';
 import { listNames, tr } from '../i18n';
@@ -30,6 +31,7 @@ export function RoomPage() {
 
 function Room({ code, name, changeName }: { code: string; name: string; changeName?: () => void }) {
   const navigate = useNavigate();
+  const account = useAccount();
   const { room, me, error, connected, start, sendMove, setOptions } = useRoom(code, name);
   const [copied, setCopied] = useState(false);
 
@@ -73,6 +75,8 @@ function Room({ code, name, changeName }: { code: string; name: string; changeNa
       onChange={isHost ? setOptions : undefined}
     />
   );
+  // Accounts can call their friends in, while there are free seats.
+  const canInvite = !!account && room.status !== 'playing' && room.players.length < room.maxPlayers;
   const playerName = (id: string) => room.players.find((p) => p.id === id)?.name ?? '?';
 
   let end: ReactNode = null;
@@ -92,6 +96,7 @@ function Room({ code, name, changeName }: { code: string; name: string; changeNa
     end = (
       <EndScreen outcome={outcome} detail={detail} onRematch={start} rematchDisabled={!enough || !!invalidPlayers} onBack={leaveRoom}>
         {optionsForm}
+        {canInvite && <RoomInvites room={room} />}
         {invalidPlayers && <p className="error">{tr(invalidPlayers)}</p>}
         {!enough && <p className="muted">{t`Non ci sono più abbastanza giocatori per la rivincita.`}</p>}
       </EndScreen>
@@ -120,12 +125,13 @@ function Room({ code, name, changeName }: { code: string; name: string; changeNa
       {!connected && <p className="error">{t`Connessione persa, riconnessione…`}</p>}
 
       <ul className="players">
-        {room.players.map((p) => (
+        {room.players.map((p, i) => (
           <li key={p.id} className={p.connected ? '' : 'offline'}>
             <Avatar id={p.avatar} name={p.name} size={26} />
             {p.name}
             {p.id === me && ` (${t`tu`})`}
             {p.id === room.hostId && <Crown size={14} className="crown" aria-label={t`Host`} />}
+            {room.teams && <span className={`team-tag team-${room.teams[i]}`}>{t`Squadra ${ph({ n: room.teams[i] + 1 })}`}</span>}
           </li>
         ))}
         {Array.from({ length: Math.max(0, room.minPlayers - room.players.length) }, (_, i) => (
@@ -141,6 +147,7 @@ function Room({ code, name, changeName }: { code: string; name: string; changeNa
       {room.status === 'lobby' && (
         <div className="card stack center">
           {optionsForm}
+          {canInvite && <RoomInvites room={room} />}
           {enough ? (
             invalidPlayers ? (
               <p className="error">{tr(invalidPlayers)}</p>
