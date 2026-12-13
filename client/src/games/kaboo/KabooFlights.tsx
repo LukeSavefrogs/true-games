@@ -2,12 +2,14 @@ import type { KabooCard, KabooView } from '@veroplay/shared';
 import { useEffect, useLayoutEffect, useRef, useState, type RefObject } from 'react';
 import { CardBack, CardFace } from './KabooCard';
 
-/** How long a card takes to fly from one place to another. */
-const FLIGHT_MS = 480;
+/** How long a card takes to fly from one place to another: slow enough to follow. */
+const FLIGHT_MS = 850;
+/** Cards dealt fly faster: the deal must fit in KABOO_DEAL_MS. */
+const DEAL_FLIGHT_MS = 480;
 /** Pause between two cards dealt. */
 const DEAL_STAGGER = 45;
 /** How long the cards touched by a move stay highlighted. */
-const TOUCH_MS = 1600;
+const TOUCH_MS = 2600;
 
 /** A card moving from one place on the table to another (screen positions). */
 export interface Flight {
@@ -17,6 +19,7 @@ export interface Flight {
   /** Face shown while flying; null = face down. */
   card: KabooCard | null;
   delay: number;
+  duration: number;
   /** Place (data-kb key) hidden until the card lands. */
   target: string;
 }
@@ -57,10 +60,10 @@ export function useFlights(root: RefObject<HTMLElement | null>, v: KabooView) {
       return (n.matches('.kb-card') ? n : (n.querySelector('.kb-card') ?? n)).getBoundingClientRect();
     };
     const list: Omit<Flight, 'id'>[] = [];
-    const fly = (from: string, to: string, card: KabooCard | null, delay = 0) => {
+    const fly = (from: string, to: string, card: KabooCard | null, delay = 0, duration = FLIGHT_MS) => {
       const a = box(from);
       const b = box(to);
-      if (a && b) list.push({ from: a, to: b, card, delay, target: to });
+      if (a && b) list.push({ from: a, to: b, card, delay, duration, target: to });
     };
     let touch: Touched | null = null;
 
@@ -70,7 +73,7 @@ export function useFlights(root: RefObject<HTMLElement | null>, v: KabooView) {
       const most = Math.max(...v.slots.map((s) => s.length));
       for (let s = 0; s < most; s++) {
         v.slots.forEach((cards, o) => {
-          if (s < cards.length) fly('deck', slotKey(o, s), null, i++ * DEAL_STAGGER);
+          if (s < cards.length) fly('deck', slotKey(o, s), null, i++ * DEAL_STAGGER, DEAL_FLIGHT_MS);
         });
       }
     } else if (v.last) {
@@ -85,7 +88,7 @@ export function useFlights(root: RefObject<HTMLElement | null>, v: KabooView) {
         case 'swap':
           // The old card goes to the discards, the one in hand takes its place.
           fly(slotKey(l.player, l.slot), 'discard', l.card);
-          fly('held', slotKey(l.player, l.slot), null, 160);
+          fly('held', slotKey(l.player, l.slot), null, 300);
           touch = { keys: [slotKey(l.player, l.slot)], seat: l.player, peek: false };
           break;
         case 'discard':
@@ -105,7 +108,7 @@ export function useFlights(root: RefObject<HTMLElement | null>, v: KabooView) {
         case 'snap': {
           const key = slotKey(l.player, l.slot);
           if (l.ok) fly(key, 'discard', l.card);
-          else if (l.penalty) fly('deck', slotKey(l.player, v.slots[l.player].length - 1), null, 700);
+          else if (l.penalty) fly('deck', slotKey(l.player, v.slots[l.player].length - 1), null, 900);
           touch = { keys: [key], seat: l.player, peek: false };
           break;
         }
@@ -145,11 +148,11 @@ function Ghost({ flight: f, onDone }: { flight: Flight; onDone: (id: number) => 
         { transform: `translate(${dx / 2}px, ${dy / 2 - 24}px) scale(${(scale + 1) / 2 + 0.08}) rotate(-6deg)`, offset: 0.5 },
         { transform: 'none' },
       ],
-      { duration: FLIGHT_MS, delay: f.delay, easing: 'cubic-bezier(0.3, 0.7, 0.3, 1)', fill: 'backwards' },
+      { duration: f.duration, delay: f.delay, easing: 'cubic-bezier(0.3, 0.7, 0.3, 1)', fill: 'backwards' },
     );
     anim.onfinish = () => onDone(f.id);
     // In a background tab animations can stall: never leave a card hidden.
-    const safety = setTimeout(() => onDone(f.id), FLIGHT_MS + f.delay + 800);
+    const safety = setTimeout(() => onDone(f.id), f.duration + f.delay + 800);
     return () => {
       anim.cancel();
       clearTimeout(safety);

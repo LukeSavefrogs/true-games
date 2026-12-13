@@ -129,7 +129,7 @@ button.kb-slot.picked { outline-color: var(--gold); transform: translateY(-5px);
 .kb-slot.kb-hidden, .kb-empty.kb-hidden, .kb-pile.kb-hidden .kb-card, .kb-held.kb-hidden .kb-card { visibility: hidden; }
 .kb-held.empty .kb-card { visibility: hidden; }
 .kb-slot { position: relative; }
-.kb-slot.kb-touch { animation: kb-touch 1.6s ease-out; border-radius: calc(var(--card-w) * 0.12); }
+.kb-slot.kb-touch { animation: kb-touch 2.6s ease-out; border-radius: calc(var(--card-w) * 0.12); }
 .kb-eye {
   position: absolute; top: -9px; right: -9px; padding: 3px; border-radius: 50%;
   background: var(--touch, var(--accent)); color: #fff; box-shadow: 0 2px 4px rgb(45 40 67 / 0.3);
