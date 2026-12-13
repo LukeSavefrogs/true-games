@@ -1,6 +1,7 @@
 import { Bot, Globe, Tv, Users, type LucideIcon } from 'lucide-react';
 import { useEffect, useState, type FormEvent } from 'react';
 import { Link, useNavigate, useParams } from 'react-router';
+import { RulesButton } from '../components/RulesButton';
 import { findGame } from '../games';
 import { useAccount } from '../net/account';
 import { leaveRoom, request } from '../net/socket';
@@ -50,6 +51,11 @@ export function GamePage() {
         <game.icon size={30} /> {game.name}
       </h1>
       <p className="muted">{game.tagline}</p>
+      {game.Rules && (
+        <p>
+          <RulesButton Rules={game.Rules} title={game.name} />
+        </p>
+      )}
 
       <section className="card stack">
         <h2>Gioca offline</h2>

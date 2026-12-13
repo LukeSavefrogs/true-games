@@ -34,6 +34,8 @@ export interface GameUi {
   localModes: LocalMode[];
   Local: ComponentType<{ mode: LocalMode }>;
   Online: ComponentType<OnlineGameProps>;
+  /** Illustrated rules, shown before and during the game. */
+  Rules?: ComponentType;
 }
 
 // Every new game must also be added here, with its UI.

@@ -154,6 +154,12 @@ input:focus { outline: 2px solid var(--accent); border-color: transparent; }
 .scoreline .active { color: var(--text); font-weight: 700; }
 .status { font-size: 1.2rem; font-weight: 700; margin: 0; }
 .status.done { color: var(--gold); }
+.outcome { display: flex; flex-direction: column; align-items: center; gap: 0.2rem; margin: 0; animation: pop 0.25s ease-out; }
+.outcome-text { font-size: 1.5rem; font-weight: 800; }
+.outcome-detail { color: var(--muted); }
+.outcome-win .outcome-icon { color: var(--gold); }
+.outcome-loss .outcome-icon { color: var(--muted); }
+.outcome-draw .outcome-icon { color: var(--accent); }
 
 .tris-board {
   display: grid; grid-template-columns: repeat(3, 1fr); grid-template-rows: repeat(3, 1fr); gap: 8px;
@@ -278,6 +284,16 @@ input:focus { outline: 2px solid var(--accent); border-color: transparent; }
   width: min(92vw, 420px); border: 1px solid var(--line); border-radius: var(--radius);
   background: var(--card); color: var(--text); padding: 1.2rem;
 }
+.rules-btn {
+  display: inline-flex; align-items: center; gap: 0.35rem; padding: 0.4rem 0.8rem;
+  border-radius: 999px; border: 1px solid var(--line); background: var(--card); font-weight: 600;
+}
+@media (max-width: 420px) { .room-head .rules-label { display: none; } }
+.rules-modal { width: min(94vw, 560px); max-height: 88dvh; }
+.rules-head { display: flex; align-items: center; justify-content: space-between; gap: 0.5rem; margin-bottom: 0.5rem; }
+.rules-modal h3 { font-size: 1rem; margin: 1rem 0 0.3rem; }
+.rules-modal p, .rules-modal ul { margin: 0.3rem 0; line-height: 1.45; }
+.rules-modal ul { padding-left: 1.2rem; }
 .modal::backdrop { background: rgb(0 0 0 / 0.45); }
 .modal h2 { margin: 0 0 0.3rem; }
 .notice {
