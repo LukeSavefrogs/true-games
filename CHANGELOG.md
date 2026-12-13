@@ -7,6 +7,11 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Fixed
+
+- Blank page in development on Windows, where the missions component and its
+  rules module had file names differing only in case.
+
 ## [0.1.0] - 2026-12-13
 
 ### Added
