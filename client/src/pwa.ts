@@ -4,18 +4,31 @@ import { registerSW } from 'virtual:pwa-register';
 /*
  * The installed app keeps an offline copy of itself: a new version is
  * downloaded in the background but only shows after a reload. When one is
- * ready the player is asked (UpdateBanner) before reloading.
+ * ready, AutoUpdate reloads at a quiet moment, never during a game.
  */
 
 const HOUR = 60 * 60 * 1000;
 
+/** Pages where a reload would interrupt a game: rooms, the TV screen and local games. */
+export const isBusy = (path: string) => /^\/(room|watch)\//.test(path) || /^\/game\/[^/]+\/[^/]+/.test(path);
+
 let ready = false;
+// The new version already controls this tab (another tab installed it): only a reload is left.
+let activated = false;
 const listeners = new Set<() => void>();
+const markReady = () => {
+  ready = true;
+  for (const l of listeners) l();
+};
 
 const updateSW = registerSW({
-  onNeedRefresh() {
-    ready = true;
-    for (const l of listeners) l();
+  onNeedRefresh: markReady,
+  // Installing the new version reaches every open tab: a tab in the middle of a
+  // game keeps playing and reloads later, when AutoUpdate finds a quiet moment.
+  onNeedReload() {
+    if (!isBusy(location.pathname)) return location.reload();
+    activated = true;
+    markReady();
   },
   onRegisteredSW(_url, registration) {
     if (!registration) return;
@@ -40,4 +53,4 @@ export const useUpdateReady = () =>
   );
 
 /** Installs the waiting version and reloads the page. */
-export const applyUpdate = () => void updateSW(true);
+export const applyUpdate = () => (activated ? location.reload() : void updateSW(true));

@@ -1380,14 +1380,6 @@ msgstr "Tocca a {name}"
 msgid "Tocca per chiudere"
 msgstr "Tocca per chiudere"
 
-#: src/components/UpdateBanner.tsx:18
-msgid "È disponibile una nuova versione di TRUESAVE."
-msgstr "È disponibile una nuova versione di TRUESAVE."
-
-#: src/components/UpdateBanner.tsx:20
-msgid "Aggiorna"
-msgstr "Aggiorna"
-
 #: src/components/cards/piacentine.ts:25
 msgid "denari"
 msgstr "denari"
