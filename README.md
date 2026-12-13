@@ -73,7 +73,7 @@ Nel profilo, sezione **Missioni**, con l'avanzamento di ognuna (si aggiorna da s
 
 Ogni missione completata dà punti extra (da 10 a 200, secondo la difficoltà) che contano per il livello e per la classifica generale, non per quella dei singoli giochi. Le più difficili sbloccano anche un avatar (Fulmine, Razzo, Gufo, Drago).
 
-Valgono solo le partite online, come per i punti. Catalogo e regole sono in `shared/src/missions.ts`: si calcolano dalle partite salvate, quindi i traguardi già raggiunti si ottengono subito. Il server segna ogni missione completata nella tabella `mission_rewards`, una volta sola, a fine partita o aprendo il profilo. Un gioco nuovo va aggiunto in `GAME_PACE` (un test lo controlla); gli id delle missioni sono salvati nel database e non vanno rinominati.
+Valgono solo le partite online, come per i punti. Catalogo e regole sono in `shared/src/missions.ts`: si calcolano dalle partite salvate, quindi i traguardi già raggiunti si ottengono subito. Il server segna ogni missione completata nella tabella `mission_rewards`, una volta sola, a fine partita o aprendo il profilo. Le sfide a tempo si possono ottenere con partite volutamente brevi contro un complice: è un limite accettato, come per i punti normali. Un gioco nuovo va aggiunto in `GAME_PACE` (un test lo controlla); gli id delle missioni sono salvati nel database e non vanno rinominati.
 
 ## Account
 
@@ -164,7 +164,7 @@ Le migrazioni vanno solo avanti: una migrazione già pubblicata non si modifica 
 
 In locale le classifiche sono salvate in `data/` (esclusa da git): `dev.db` per lo sviluppo, `veroplay.db` per la condivisione pubblica. Per un backup basta copiare la cartella a container fermi.
 
-Per copiare giocatori, risultati e account in un altro database (vuoto):
+Per copiare giocatori, risultati, missioni completate e account in un altro database (vuoto):
 
 ```sh
 docker compose run --rm deps npm run db:copy -w server -- file:/app/data/veroplay.db libsql://….turso.io
