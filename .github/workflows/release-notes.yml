@@ -14,9 +14,10 @@ jobs:
     steps:
       - uses: actions/checkout@v4
         with:
-          # The tag itself, not target_commitish: that's only the branch name
-          # and may have moved on since the release was tagged.
-          ref: ${{ github.event.release.tag_name }}
+          # target_commitish, not the tag itself: for a draft release with a
+          # brand-new tag name, GitHub doesn't create that git tag until the
+          # release is published, so checking it out here would fail.
+          ref: ${{ github.event.release.target_commitish }}
 
       - name: Determine the version from the release tag
         id: tag
