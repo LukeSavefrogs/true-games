@@ -31,7 +31,7 @@ Le varianti (`options`) sono sì/no oppure una scelta tra più valori (`choices`
 docker compose run --rm deps npm test
 ```
 
-Il primo `docker compose up` (o `docker compose run --rm deps`) installa anche Vitest. I test usano [Vitest](https://vitest.dev) e stanno accanto al codice (`*.test.ts`): regole dei giochi e CPU in `shared/`, stanze e partite online in `server/`. `npm run test:watch` li riesegue a ogni modifica. Su GitHub Actions (`.github/workflows/ci.yml`) girano typecheck e test a ogni push e a ogni pull request.
+Il primo `docker compose up` (o `docker compose run --rm deps`) installa anche Vitest. I test usano [Vitest](https://vitest.dev) e stanno accanto al codice (`*.test.ts`): regole dei giochi e CPU in `shared/`, stanze e partite online in `server/`, testi tradotti in `client/` (con le macro di Lingui, configurate in `client/vitest.config.ts`). `npm run test:watch` li riesegue a ogni modifica. Su GitHub Actions (`.github/workflows/ci.yml`) girano typecheck e test a ogni push e a ogni pull request.
 
 ## Catalogo
 
@@ -71,7 +71,7 @@ Il catalogo e le regole di sblocco sono in `shared/src/avatars.ts`, così client
 
 ## Lingue
 
-Il sito è in italiano (predefinito), inglese e spagnolo. La lingua si sceglie dal pulsante `IT / EN / ES` nella barra in alto o dalla pagina **Accedi**/profilo: resta salvata nel browser e, per chi ha un account, anche sull'account (colonna `users.lang`, `POST /api/auth/lang`), così la ritrova su ogni dispositivo.
+Il sito è in italiano (predefinito), inglese e spagnolo. La lingua si sceglie dal pulsante `IT / EN / ES` nella barra in alto o dalla pagina **Accedi**/profilo: resta salvata nel browser e, per chi ha un account, anche sull'account (colonna `users.lang`, `POST /api/auth/lang`), così la ritrova su ogni dispositivo. Le parole dell'Impiccato esistono in ogni lingua (`HANGMAN_WORDS` in `shared/src/games/hangman-words.ts`): contro la CPU si usa quella del giocatore, online la sceglie l'host tra le regole della stanza (all'inizio è la sua).
 
 Le traduzioni usano [Lingui](https://lingui.dev). I testi si scrivono in italiano, che fa anche da lingua di partenza dei cataloghi:
 

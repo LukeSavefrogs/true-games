@@ -60,6 +60,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - End screens with a crown, a sad face or a handshake, and "Torna ai giochi".
 - Endless levels from total points, shown in the profile with the progress
   to the next one and next to each player in the leaderboard.
+- English and Spanish besides Italian (the default): a language picker in
+  the top bar and in the profile, saved in the browser and on the account.
+  Hangman words come in each language: against the CPU in the player's
+  language, online in the language the host picks (theirs by default).
 - Automated tests (Vitest) for the game rules, the CPU players and the
   server rooms, run by GitHub Actions with the typecheck on every push and
   pull request.
