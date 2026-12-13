@@ -70,7 +70,10 @@ input:focus { outline: 2px solid var(--accent); border-color: transparent; }
 }
 .brand { display: flex; align-items: center; gap: 0.5rem; font-weight: 800; font-size: 1.25rem; }
 .brand img { width: 32px; height: 32px; }
-.brand, .wordmark { letter-spacing: 0.06em; }
+/* The TRUESAVE wordmark is always Montserrat, as in the logo. */
+.brand, .wordmark { font-family: 'Montserrat', system-ui, sans-serif; font-weight: 800; letter-spacing: 0.06em; }
+/* Titles in an inked, hand-drawn sans, like the illustrations. */
+h1, h2, .game-card strong, .outcome-text, .status, .turn-card, .watch-big { font-family: 'Shantell Sans', system-ui, sans-serif; font-weight: 700; }
 .wordmark {
   background: linear-gradient(90deg, light-dark(#d06aa3, var(--rose)), light-dark(#9466d6, var(--lavender)) 50%, light-dark(#35aa9f, var(--mint)));
   -webkit-background-clip: text; background-clip: text; color: transparent;
@@ -80,7 +83,7 @@ input:focus { outline: 2px solid var(--accent); border-color: transparent; }
   min-height: min(70dvh, 560px); text-align: center; animation: pop 0.3s ease-out;
 }
 .welcome img { width: 160px; height: 160px; filter: drop-shadow(0 8px 24px color-mix(in srgb, var(--accent) 35%, transparent)); }
-.welcome h1 { font-size: clamp(1.8rem, 7vw, 2.6rem); font-weight: 900; margin: 0.25rem 0 0; line-height: 1.15; }
+.welcome h1 { font-size: clamp(1.8rem, 7vw, 2.6rem); font-weight: 700; margin: 0.25rem 0 0; line-height: 1.15; }
 .welcome p { margin: 0; max-width: 28rem; }
 .welcome-cta { margin-top: 1rem; padding: 1rem 1.6rem; font-size: 1.1rem; border-radius: 999px; box-shadow: 0 6px 20px color-mix(in srgb, var(--accent) 35%, transparent); }
 .topbar nav { display: flex; align-items: center; gap: 0.5rem; }
@@ -212,7 +215,7 @@ input:focus { outline: 2px solid var(--accent); border-color: transparent; }
 .status { font-size: 1.2rem; font-weight: 700; margin: 0; }
 .status.done { color: var(--gold); }
 .outcome { display: flex; flex-direction: column; align-items: center; gap: 0.2rem; margin: 0; animation: pop 0.25s ease-out; }
-.outcome-text { font-size: 1.7rem; font-weight: 900; }
+.outcome-text { font-size: 1.7rem; font-weight: 700; }
 .outcome-detail { color: var(--muted); }
 .outcome-win .outcome-icon { color: var(--gold); }
 .outcome-loss .outcome-icon { color: var(--muted); }
@@ -362,7 +365,7 @@ main:has(.reactions) { padding-bottom: 5rem; }
   display: flex; flex-direction: column; align-items: center; gap: 0.5rem;
   padding: 1.2rem 1.6rem 1.4rem; border-radius: 18px;
   background: var(--card); border: 3px solid var(--turn-color); color: var(--turn-color);
-  font-size: 1.4rem; font-weight: 800;
+  font-size: 1.4rem; font-weight: 700;
   animation: turn-card 1.9s ease-out;
 }
 .turn-card span { color: var(--text); }
