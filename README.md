@@ -59,6 +59,18 @@ I punti fanno salire di **livello**, senza limite: per il livello L servono 25 �
 
 Le regole sono in `shared/src/points.ts`; la migrazione `0004_convert_points` ha ricalcolato i risultati già salvati con la loro durata registrata, senza mai abbassarli. In classifica compaiono solo i giocatori registrati (vedi [Account](#account)).
 
+## Missioni
+
+Nel profilo, sezione **Missioni**, con l'avanzamento di ognuna (si aggiorna da solo quando finisce una partita online, anche giocata su un altro dispositivo) e la ricompensa:
+
+- **Giornaliere**: tre al giorno, una per tipo (giocare, vincere, variare), uguali per tutti e scelte dalla data; cambiano a mezzanotte UTC e contano solo le partite di quel giorno.
+- **Traguardi**: vittorie (20, 30, 50, 100), partite, tempo di gioco, missioni giornaliere completate e 10 vittorie in ciascun gioco.
+- **Sfide a tempo**: vincere una partita entro un tempo (di gioco effettivo) calibrato su ogni gioco, circa il 60% della sua durata abituale (`GAME_PACE`); i risultati salvati prima che si registrasse la durata non contano.
+
+Ogni missione completata dà punti extra (da 10 a 200, secondo la difficoltà) che contano per il livello e per la classifica generale, non per quella dei singoli giochi. Le più difficili sbloccano anche un avatar (Fulmine, Razzo, Gufo, Drago).
+
+Valgono solo le partite online, come per i punti. Catalogo e regole sono in `shared/src/missions.ts`: si calcolano dalle partite salvate, quindi i traguardi già raggiunti si ottengono subito. Il server segna ogni missione completata nella tabella `mission_rewards`, una volta sola, a fine partita o aprendo il profilo. Un gioco nuovo va aggiunto in `GAME_PACE` (un test lo controlla); gli id delle missioni sono salvati nel database e non vanno rinominati.
+
 ## Account
 
 L'account è facoltativo: senza accedere si gioca come ospite, con un'identità salvata nel browser. In classifica compaiono solo i giocatori registrati, ma i punti degli ospiti vengono comunque salvati. Dalla pagina **Accedi** (`/account`) ci si registra con nome utente, email e password; i punti già fatti come ospite su quel dispositivo passano all'account. Da registrati la stessa pagina mostra il profilo: livello, posizione, punti, partite, gioco preferito e modifica dello username. Accedendo con lo stesso account su un altro dispositivo si ritrovano gli stessi punti.
@@ -73,7 +85,7 @@ L'account è facoltativo: senza accedere si gioca come ospite, con un'identità 
 
 Dal profilo si sceglie l'avatar, mostrato anche in classifica e nelle stanze (gli ospiti hanno l'iniziale del nome). 5 avatar sono liberi; gli altri si sbloccano con le partite online: numero di partite, vittorie e tempo di gioco (durata effettiva delle partite, senza le pause per inattività, al massimo 2 ore ciascuna).
 
-Il catalogo e le regole di sblocco sono in `shared/src/avatars.ts`, così client e server applicano le stesse; il disegno di ogni avatar è in `client/src/components/Avatar.tsx`. I disegni sono le [Noto Emoji](https://github.com/googlefonts/noto-emoji) di Google (licenza Apache 2.0, copia in `client/public/licenses/noto-emoji.txt`), importate con `unplugin-icons`: nella build finiscono solo quelle usate, in SVG. Per aggiungerne uno: una riga in `shared/src/avatars.ts` e, in `Avatar.tsx`, l'import del disegno (`~icons/noto/<nome>`, nomi su [Iconify](https://icon-sets.iconify.design/noto/)) con la sua riga in `LOOKS`. Gli id sono salvati nel database: non vanno rinominati né riusati. Le regole di tipo `mission` sono pronte per le missioni: l'avatar si sblocca quando l'id della missione compare in `Progress.missions` (per ora sempre vuoto).
+Il catalogo e le regole di sblocco sono in `shared/src/avatars.ts`, così client e server applicano le stesse; il disegno di ogni avatar è in `client/src/components/Avatar.tsx`. I disegni sono le [Noto Emoji](https://github.com/googlefonts/noto-emoji) di Google (licenza Apache 2.0, copia in `client/public/licenses/noto-emoji.txt`), importate con `unplugin-icons`: nella build finiscono solo quelle usate, in SVG. Per aggiungerne uno: una riga in `shared/src/avatars.ts` e, in `Avatar.tsx`, l'import del disegno (`~icons/noto/<nome>`, nomi su [Iconify](https://icon-sets.iconify.design/noto/)) con la sua riga in `LOOKS`. Gli id sono salvati nel database: non vanno rinominati né riusati. Le regole di tipo `mission` sbloccano l'avatar con una [missione](#missioni) completata.
 
 ## Lingue
 

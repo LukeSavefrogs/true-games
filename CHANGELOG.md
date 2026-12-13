@@ -74,6 +74,12 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   pull request.
 - A GitHub Actions workflow fills in a release's notes from CHANGELOG.md
   when it's created.
+- Missions in the profile: three daily missions that change at midnight
+  UTC, long-term milestones (wins, games, play time, 10 wins in each game)
+  and timed challenges ("win within X"), calibrated on each game's usual
+  length. Each one gives bonus points for the level and the overall
+  leaderboard, and four new avatars unlock with the hardest ones. Progress
+  updates live when a game ends.
 
 ### Changed
 
