@@ -65,6 +65,8 @@ export function KabooTable({ view: v, name, canAct, you, onMove, tick }: Props) 
   const mine = canAct && me >= 0;
   const myTurn = mine && v.phase === 'play' && v.turn === me;
   const idle = myTurn && !v.holding && !v.power;
+  /** The card drawn from the deck can go straight to the discards. */
+  const canDiscard = myTurn && v.holding && v.drawnFrom === 'deck';
   const current = v.phase === 'play' ? v.players[v.turn] : null;
   const isYou = (i: number) => you != null && v.players[i] === you;
   const who = (i: number) => (isYou(i) ? t`Tu` : name(v.players[i]));
@@ -182,7 +184,7 @@ export function KabooTable({ view: v, name, canAct, you, onMove, tick }: Props) 
       ? t`Parità!`
       : <>{w.some(isYou) ? t`Hai vinto!` : t`Vince ${ph({ names: listNames(w.map((i) => name(v.players[i]))) })}!`} <PartyPopper size={20} /></>;
   } else if (myTurn) {
-    if (v.holding) status = v.drawnFrom === 'deck' ? t`Tocca una tua carta per sostituirla, o scarta quella pescata` : t`Tocca una tua carta per sostituirla`;
+    if (v.holding) status = v.drawnFrom === 'deck' ? t`Tocca una tua carta per sostituirla, o gli scarti per scartare quella pescata` : t`Tocca una tua carta per sostituirla`;
     else if (v.power === 'own') status = t`Potere: guarda una delle tue carte`;
     else if (v.power === 'other') status = t`Potere: guarda una carta di un avversario`;
     else if (v.power === 'swap') status = sel ? t`Scegli la seconda carta da scambiare` : t`Potere: scegli due carte da scambiare`;
@@ -287,11 +289,17 @@ export function KabooTable({ view: v, name, canAct, you, onMove, tick }: Props) 
             type="button"
             data-kb="discard"
             className={`kb-pile ${fx('discard')}`}
-            disabled={!idle || !v.top || !v.slots[me]?.some(Boolean)}
-            onClick={() => onMove({ type: 'take' })}
-            aria-label={v.top ? t`Prendi ${ph({ card: cardName(v.top) })} dagli scarti` : t`Scarti`}
+            disabled={!canDiscard && (!idle || !v.top || !v.slots[me]?.some(Boolean))}
+            onClick={() => onMove(canDiscard ? { type: 'discard' } : { type: 'take' })}
+            aria-label={
+              canDiscard
+                ? t`Scarta la carta pescata`
+                : v.top
+                  ? t`Prendi ${ph({ card: cardName(v.top) })} dagli scarti`
+                  : t`Scarti`
+            }
           >
-            {v.top ? <CardFace key={v.top.id} card={v.top} className={`kb-landed ${v.snapOpen ? 'snap' : ''}`} /> : <span className="kb-card kb-empty" />}
+            {v.top ? <CardFace key={v.top.id} card={v.top} className={`kb-landed ${v.snapOpen ? 'snap' : ''}`} /> : <span className={`kb-card kb-empty ${canDiscard ? 'target' : ''}`} />}
             <span className="kb-label">{t`Scarti`}</span>
           </button>
           {/* Always there (empty when nobody holds a card): cards fly to and from it. */}
@@ -315,7 +323,7 @@ export function KabooTable({ view: v, name, canAct, you, onMove, tick }: Props) 
             <Megaphone size={22} /> Kaboo!
           </button>
         )}
-        {myTurn && v.holding && v.drawnFrom === 'deck' && (
+        {canDiscard && (
           <button type="button" className="btn" onClick={() => onMove({ type: 'discard' })}>
             {t`Scarta la carta pescata`}
           </button>

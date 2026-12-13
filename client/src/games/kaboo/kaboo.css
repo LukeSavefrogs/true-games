@@ -91,7 +91,7 @@ button.kb-slot.picked { outline-color: var(--gold); transform: translateY(-5px);
 .kb-pile, .kb-held { display: flex; flex-direction: column; align-items: center; gap: 0.3rem; }
 .kb-pile { background: none; border: none; padding: 0; font: inherit; color: inherit; cursor: pointer; }
 .kb-pile:disabled { cursor: default; opacity: 1; }
-.kb-pile:not(:disabled) .kb-card { outline: 3px solid var(--text); outline-offset: 2px; animation: kb-nudge 1.4s ease-in-out infinite; }
+.kb-pile:not(:disabled) .kb-card, .kb-pile:not(:disabled) .kb-empty.target { outline: 3px solid var(--text); outline-offset: 2px; animation: kb-nudge 1.4s ease-in-out infinite; }
 .kb-held .kb-card { outline: 3px solid var(--seat); outline-offset: 2px; transform: rotate(4deg); }
 .kb-label { font-size: 0.78rem; color: var(--muted); }
 .kb-landed { animation: kb-land 0.35s ease-out; }
