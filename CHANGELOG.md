@@ -15,7 +15,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   and J–Q, throw matching cards with the quick discard and call "Kaboo!"
   with the lowest total. Single hand or to 50 or 100 points, with or
   without a time limit per move, and an optional black King power (look
-  at any card, then swap two).
+  at any card, then swap two). Every card move is animated, with a short
+  pause between turns to follow it.
 - Forza Quattro: online 1 vs 1 (with points and missions), against the
   computer (three levels, no points) or two on one device. Three modes
   (classic 7×6, big 8×7 or 9×7 grid, row removal) and a choice of time:
