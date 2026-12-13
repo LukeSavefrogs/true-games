@@ -4064,7 +4064,7 @@ msgid "Se la griglia si riempie senza nessuna fila, la partita finisce in paregg
 msgstr "If the grid fills up with no row, the game is a draw."
 
 #: src/net/account.ts:50
-#: src/net/socket.ts:19
+#: src/net/socket.ts:39
 msgid "Server non raggiungibile"
 msgstr "Server unreachable"
 
