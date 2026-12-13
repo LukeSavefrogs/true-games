@@ -5,7 +5,7 @@ import { fileURLToPath } from 'node:url';
 import express from 'express';
 import { Server } from 'socket.io';
 import type { Ack, ClientToServer, ServerToClient } from '@veroplay/shared';
-import { authRouter, isValidToken, resolvePlayer } from './auth';
+import { authRouter, guestId, isValidToken, resolvePlayer } from './auth';
 import { ENVIRONMENT } from './env';
 import { accountById, initDb, isUsername, leaderboard, playerStats, recordGame, upsertPlayer } from './db';
 import { cleanName, Lobby } from './lobby';
@@ -16,8 +16,12 @@ const app = express();
 const httpServer = createServer(app);
 const io = new Server<ClientToServer, ServerToClient, object, { playerId: string }>(httpServer);
 
-// Behind Render's proxy: req.ip is the client's address (used by login rate limiting).
-app.set('trust proxy', 1);
+// Number of reverse proxies in front of the server (1 on Render or behind the
+// tunnel), so req.ip is the client's address for rate limiting. Off by default:
+// without a proxy, X-Forwarded-For would let clients pick their own IP.
+const trustProxy = Number(process.env.TRUST_PROXY ?? 0);
+if (!Number.isInteger(trustProxy) || trustProxy < 0) throw new Error('TRUST_PROXY must be a whole number');
+app.set('trust proxy', trustProxy);
 
 app.get('/health', (_req, res) => {
   res.send('ok');
@@ -69,8 +73,10 @@ io.use(async (socket, next) => {
     socket.data.playerId = await resolvePlayer(token);
     next();
   } catch (e) {
+    // Database down: keep the game playable, as a guest.
     console.error('Resolving player failed', e);
-    next(new Error('Server non disponibile'));
+    socket.data.playerId = guestId(token);
+    next();
   }
 });
 
@@ -100,8 +106,9 @@ io.on('connection', (socket) => {
       }
       return { ok: true, name };
     } catch (e) {
+      // Database down: allow the name rather than blocking the game.
       console.error('Checking player name failed', e);
-      return { ok: false, error: 'Server non disponibile, riprova' };
+      return { ok: true, name: cleanName(raw) };
     }
   };
 
@@ -110,6 +117,8 @@ io.on('connection', (socket) => {
 
   socket.on('room:create', async (p, ack) => {
     const named = await playerName(p?.name);
+    // Disconnected while waiting for the database: don't seat a dead socket.
+    if (!socket.connected) return;
     if (!named.ok) return reply(ack, named);
     const res = lobby.create(playerId, socket.id, named.name, p?.gameId);
     if (!res.ok) return reply(ack, res);
@@ -122,6 +131,7 @@ io.on('connection', (socket) => {
 
   socket.on('room:join', async (p, ack) => {
     const named = await playerName(p?.name);
+    if (!socket.connected) return;
     if (!named.ok) return reply(ack, named);
     const res = lobby.join(playerId, socket.id, named.name, p?.code);
     if (!res.ok) return reply(ack, res);
