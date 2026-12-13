@@ -20,18 +20,38 @@ const standalone = () =>
   matchMedia('(display-mode: standalone)').matches ||
   (navigator as Navigator & { standalone?: boolean }).standalone === true;
 
-// iPadOS reports itself as a Mac: tell it apart by the touch screen.
-const isIos = () =>
-  /iphone|ipad|ipod/i.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+/**
+ * iOS browsers that can add a site to the home screen: Safari, and Chrome,
+ * Firefox and Edge from iOS 16.4. Not in-app browsers (WhatsApp, Instagram…),
+ * where shared game links often open: they have no Safari token or name the app.
+ */
+function canAddToHomeScreen() {
+  const ua = navigator.userAgent;
+  // iPadOS reports itself as a Mac: tell it apart by the touch screen.
+  const ios = /iphone|ipad|ipod/i.test(ua) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+  if (!ios || !/Safari\//.test(ua) || /FBAN|FBAV|Instagram|Line\/|Telegram|GSA\//i.test(ua)) return false;
+  if (!/CriOS|FxiOS|EdgiOS/.test(ua)) return true;
+  const [, major, minor] = ua.match(/OS (\d+)_(\d+)/) ?? [];
+  return !major || Number(major) > 16 || (Number(major) === 16 && Number(minor) >= 4);
+}
 
-const dismissedRecently = () => Date.now() - Number(localStorage.getItem(DISMISS_KEY) ?? 0) < DISMISS_MS;
+let dismissed = false;
+
+function dismissedRecently() {
+  if (dismissed) return true;
+  try {
+    return Date.now() - Number(localStorage.getItem(DISMISS_KEY) ?? 0) < DISMISS_MS;
+  } catch {
+    return false; // storage blocked
+  }
+}
 
 let deferred: BeforeInstallPromptEvent | null = null;
 let offer: InstallOffer = null;
 const listeners = new Set<() => void>();
 
 function update() {
-  const next: InstallOffer = standalone() || dismissedRecently() ? null : deferred ? 'prompt' : isIos() ? 'ios' : null;
+  const next: InstallOffer = standalone() || dismissedRecently() ? null : deferred ? 'prompt' : canAddToHomeScreen() ? 'ios' : null;
   if (next === offer) return;
   offer = next;
   for (const l of listeners) l();
@@ -64,12 +84,22 @@ export async function install() {
   if (!deferred) return;
   const event = deferred;
   deferred = null; // a prompt can only be used once
-  await event.prompt();
-  update();
+  try {
+    await event.prompt();
+  } catch (e) {
+    console.warn('Install prompt failed', e);
+  } finally {
+    update();
+  }
 }
 
 /** Hides the offer for a month. */
 export function dismissInstall() {
-  localStorage.setItem(DISMISS_KEY, String(Date.now()));
+  dismissed = true; // hides it even if storage is blocked
+  try {
+    localStorage.setItem(DISMISS_KEY, String(Date.now()));
+  } catch {
+    // storage blocked: hidden for this session only
+  }
   update();
 }
