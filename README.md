@@ -50,13 +50,18 @@ Il catalogo e le regole di sblocco sono in `shared/src/avatars.ts`, così client
 
 Il sito è in italiano (predefinito), inglese e spagnolo. La lingua si sceglie dal pulsante `IT / EN / ES` nella barra in alto o dalla pagina **Accedi**/profilo: resta salvata nel browser e, per chi ha un account, anche sull'account (colonna `users.lang`, `POST /api/auth/lang`), così la ritrova su ogni dispositivo.
 
-I testi si scrivono in italiano e il testo italiano fa anche da chiave della traduzione (come gettext):
+Le traduzioni usano [Lingui](https://lingui.dev). I testi si scrivono in italiano, che fa anche da lingua di partenza dei cataloghi:
 
-- nel client si passano a `t('Testo', { nome })` o `tn(n, 'singolare', 'plurale')` (`client/src/i18n`), sempre al momento del render;
-- in `shared/` e `server/` i testi mostrati ai giocatori (errori, varianti, nomi degli avatar) si segnano con `msg('Testo')` e il client li traduce quando li mostra; gli errori con parametri li mandano in `params`.
-- le traduzioni sono in `client/src/i18n/locales/`, un file per area, con una voce `en` e una `es`.
+- nel client con le macro di `@lingui/core/macro` (``t`Testo ${nome}` ``, `plural(n, { one: '# punto', other: '# punti' })`, ``msg`…` `` per i testi da tradurre dopo con `tr()`) o con `<Trans>` di `@lingui/react/macro` quando il testo contiene elementi (es. un grassetto); le macro vanno valutate durante il render, non a livello di modulo;
+- in `shared/` e `server/` (che non passano dalla build delle macro) i testi mostrati ai giocatori si segnano con `msg('Testo')` di `@veroplay/shared`: il testo italiano fa da id e il client lo traduce con `tr()` (gli errori con parametri li mandano in `params`, tradotti con `tError()`).
 
-`npm run typecheck -w client` (o `npm run i18n:check -w client`) fallisce se un testo non ha la traduzione in tutte le lingue o se i `{segnaposto}` non coincidono. Per aggiungere una lingua: il codice in `LANGS` (`shared/src/i18n.ts`), il nome e il locale in `client/src/i18n/index.ts`, poi le traduzioni in ogni file di `locales/` (il typecheck segnala quelle mancanti).
+I cataloghi sono `client/src/i18n/locales/{it,en,es}.po` (formato gettext, modificabili con Poedit, Weblate, Crowdin…). Dopo aver aggiunto o cambiato testi:
+
+```sh
+docker compose run --rm deps npm run i18n:extract -w client
+```
+
+poi si compilano le traduzioni (`msgstr`) in `en.po` ed `es.po`. `npm run typecheck -w client` fallisce se i cataloghi non sono aggiornati o manca una traduzione. Per aggiungere una lingua: il codice in `LANGS` (`shared/src/i18n.ts`) e in `locales` di `client/lingui.config.ts`, il nome e il locale in `client/src/i18n/index.ts`, poi `i18n:extract` e le traduzioni nel nuovo `.po`.
 
 ## Giocare da un URL pubblico
 
