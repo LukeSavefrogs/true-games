@@ -63,5 +63,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Tapping the turn banner closes it instead of making a move on the board
   underneath.
 - Scopa cards no longer pick up Scartino's card styles.
+- In Rubamazzo the hand and the table keep their height when they empty,
+  so the layout no longer jumps.
 
 [unreleased]: https://github.com/LukeSavefrogs/true-games/commits/main

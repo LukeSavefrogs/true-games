@@ -73,14 +73,14 @@
 /* Table */
 .rm-halo { width: 100%; }
 .rm-felt {
-  display: flex; gap: 0.8rem; align-items: flex-start; padding: 0.8rem; border-radius: 16px; min-height: calc(var(--rm-w) * 1.52 + 1.6rem);
+  display: flex; gap: 0.8rem; align-items: flex-start; padding: 0.8rem; border-radius: 16px; min-height: calc(var(--rm-w) * 1.6 + 2rem);
   background: radial-gradient(circle at 50% 30%, light-dark(#2f8a57, #1f5f3d), light-dark(#226a42, #143f29));
   box-shadow: inset 0 0 0 3px rgb(0 0 0 / 0.15);
 }
 .rm-deck { position: relative; flex: 0 0 auto; width: var(--rm-w); aspect-ratio: 5 / 8; }
 .rm-deck .rm-slot { border-color: rgb(255 255 255 / 0.3); }
 .rm-table {
-  flex: 1; display: flex; flex-wrap: wrap; gap: 0.45rem; align-content: flex-start; min-height: calc(var(--rm-w) * 1.52);
+  flex: 1; display: flex; flex-wrap: wrap; gap: 0.45rem; align-content: flex-start; min-height: calc(var(--rm-w) * 1.6 + 0.4rem);
   border-radius: 12px; padding: 0.2rem; outline: 2px dashed transparent; transition: outline-color 0.2s, background 0.2s;
 }
 .rm-table .hint { color: rgb(255 255 255 / 0.7); margin: auto; }
@@ -92,13 +92,15 @@
 /* My side */
 .rm-me { display: flex; gap: 0.7rem; align-items: flex-start; width: 100%; justify-content: center; }
 .rm-hand-wrap { display: flex; flex-direction: column; align-items: center; gap: 0.6rem; min-width: 0; }
-.rm-hand { display: flex; gap: 0.5rem; min-height: calc(var(--rm-w) * 1.52 + 14px); align-items: flex-end; padding-top: 14px; }
-.rm-hand .rm-card { --rm-w: clamp(56px, 18vw, 84px); }
+.rm-hand {
+  --rm-w: clamp(56px, 18vw, 84px);
+  display: flex; gap: 0.5rem; min-height: calc(var(--rm-w) * 1.6 + 14px); align-items: flex-end; padding-top: 14px;
+}
 .rm-options { display: flex; flex-direction: column; gap: 0.4rem; width: 100%; }
 .rm-options .btn { padding: 0.6rem 0.9rem; }
 .rm-pass {
   display: flex; flex-direction: column; align-items: center; gap: 0.35rem; padding: 1rem 1.2rem;
-  min-height: calc(clamp(56px, 18vw, 84px) * 1.52 + 14px); justify-content: center;
+  min-height: calc(clamp(56px, 18vw, 84px) * 1.6 + 14px); justify-content: center;
   border-radius: 14px; border: 2px dashed var(--accent); background: var(--card); color: var(--text);
 }
 
