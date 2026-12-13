@@ -203,6 +203,18 @@ function LoginForm() {
   const [name, setName] = useState('');
   const [password, setPassword] = useState('');
   const { busy, error, submit } = useSubmit(() => login(name, password));
+  const [guestGames, setGuestGames] = useState(0);
+
+  useEffect(() => {
+    let alive = true;
+    void request((s) => s.emitWithAck('stats:me')).then((res) => {
+      if (alive && res.ok) setGuestGames(res.stats.total.wins + res.stats.total.draws + res.stats.total.losses);
+    });
+    return () => {
+      alive = false;
+    };
+  }, []);
+
   return (
     <form className="card stack" onSubmit={submit}>
       <label htmlFor="login">Nome utente o email</label>
@@ -224,7 +236,14 @@ function LoginForm() {
       <button className="btn primary" disabled={busy || !name.trim() || !password}>
         Accedi
       </button>
-      <p className="muted">I punti fatti come ospite su questo dispositivo restano all'ospite.</p>
+      {guestGames > 0 ? (
+        <p className="notice">
+          Hai giocato {guestGames === 1 ? '1 partita' : `${guestGames} partite`} come ospite su questo dispositivo:
+          accedendo a un account esistente non verranno trasferite. Per tenerle, registrati.
+        </p>
+      ) : (
+        <p className="muted">I punti fatti come ospite su questo dispositivo restano all'ospite.</p>
+      )}
     </form>
   );
 }

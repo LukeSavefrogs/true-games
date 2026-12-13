@@ -234,3 +234,8 @@ input:focus { outline: 2px solid var(--accent); border-color: transparent; }
 }
 .modal::backdrop { background: rgb(0 0 0 / 0.45); }
 .modal h2 { margin: 0 0 0.3rem; }
+.notice {
+  margin: 0; padding: 0.6rem 0.8rem; border-radius: var(--radius); font-size: 0.9rem;
+  border: 1px solid color-mix(in srgb, var(--accent) 40%, var(--line));
+  background: color-mix(in srgb, var(--accent) 10%, var(--card));
+}
