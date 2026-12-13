@@ -110,7 +110,7 @@
 .rm-flight > .rm-card { grid-area: 1 / 1; width: 100%; }
 .rm-flight-badge {
   grid-area: 1 / 1; place-self: center; z-index: 1; padding: 0.2rem 0.5rem; border-radius: 999px;
-  background: var(--bad); color: #fff; font-weight: 800; box-shadow: 0 2px 6px rgb(45 40 67 / 0.35);
+  background: var(--bad); color: var(--on-accent); font-weight: 800; box-shadow: 0 2px 6px rgb(45 40 67 / 0.35);
 }
 
 @media (max-width: 420px) {

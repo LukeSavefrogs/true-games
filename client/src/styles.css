@@ -121,7 +121,8 @@ h1, h2, .game-card strong, .outcome-text, .status, .turn-card, .watch-big { font
   transition: transform 0.1s, filter 0.15s;
 }
 @media (hover: hover) {
-  .btn:hover:not(:disabled) { border-color: color-mix(in srgb, var(--accent) 55%, var(--line)); background: color-mix(in srgb, var(--lavender) 22%, var(--bg-2)); }
+  /* :where() keeps this at the weight of .btn, so variants (.danger, .sc-call...) keep their colors. */
+  :where(.btn):hover:not(:disabled) { border-color: color-mix(in srgb, var(--accent) 55%, var(--line)); background: color-mix(in srgb, var(--lavender) 22%, var(--bg-2)); }
   .topbar nav a:not(.active):hover, .chips button:not(.active):hover, .segmented button:not(.active):hover { background: color-mix(in srgb, var(--lavender) 30%, var(--card)); color: var(--text); }
 }
 .btn:active:not(:disabled) { transform: scale(0.97); }
