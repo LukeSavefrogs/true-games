@@ -1,10 +1,8 @@
 import type { BriscolaCard, BriscolaSuit } from '@veroplay/shared';
+import { cardImage } from '../../components/cards/piacentine';
 import './briscola.css';
 
-// Our own drawings of the 40-card deck: to be unified later with Scopa and Rubamazzo.
-
 export const SUIT_NAMES: Record<BriscolaSuit, string> = { coppe: 'Coppe', denari: 'Denari', spade: 'Spade', bastoni: 'Bastoni' };
-const RANK_LABELS = ['', 'A', '2', '3', '4', '5', '6', '7', 'F', 'C', 'R'];
 const RANK_NAMES = ['', 'Asso', 'Due', 'Tre', 'Quattro', 'Cinque', 'Sei', 'Sette', 'Fante', 'Cavallo', 'Re'];
 
 export const cardName = (c: BriscolaCard) => `${RANK_NAMES[c.rank]} di ${SUIT_NAMES[c.suit]}`;
@@ -61,31 +59,8 @@ interface CardProps {
 }
 
 export function PlayingCard({ card, onClick, disabled, highlight, small, className = '' }: CardProps) {
-  const label = RANK_LABELS[card.rank];
-  const figure = card.rank >= 8;
-  const cls = `bc-card face s-${card.suit} ${small ? 'small' : ''} ${highlight ? 'highlight' : ''} ${className}`;
-  const body = (
-    <>
-      <span className="bc-corner tl">
-        {label}
-        <SuitIcon suit={card.suit} size={12} />
-      </span>
-      <span className={`bc-center ${figure ? 'figure' : ''} ${card.rank === 1 ? 'ace' : ''}`}>
-        {figure ? (
-          <>
-            <b>{label}</b>
-            <SuitIcon suit={card.suit} size={22} />
-          </>
-        ) : (
-          <SuitIcon suit={card.suit} size={card.rank === 1 ? 46 : 34} />
-        )}
-      </span>
-      <span className="bc-corner br">
-        {label}
-        <SuitIcon suit={card.suit} size={12} />
-      </span>
-    </>
-  );
+  const cls = `bc-card face ${small ? 'small' : ''} ${highlight ? 'highlight' : ''} ${className}`;
+  const body = <img className="pc-face" src={cardImage(card.suit, card.rank)} alt="" draggable={false} />;
   if (!onClick) {
     return (
       <div className={cls} role="img" aria-label={cardName(card)}>
@@ -101,5 +76,5 @@ export function PlayingCard({ card, onClick, disabled, highlight, small, classNa
 }
 
 export function CardBack({ small, className = '' }: { small?: boolean; className?: string }) {
-  return <div className={`bc-card back ${small ? 'small' : ''} ${className}`} aria-hidden="true" />;
+  return <div className={`bc-card back pc-back ${small ? 'small' : ''} ${className}`} aria-hidden="true" />;
 }
