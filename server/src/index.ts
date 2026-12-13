@@ -49,7 +49,7 @@ const lobby = new Lobby({
     io.to(room.code).emit('room:closed', room.code);
     io.in(room.code).socketsLeave(room.code);
   },
-  finished: (room, result, participants) => {
+  finished: (room, result, participants, seconds) => {
     recordGame(
       room.gameId,
       participants.map((playerId) => ({
@@ -57,6 +57,7 @@ const lobby = new Lobby({
         name: room.player(playerId)?.name ?? 'Giocatore',
         outcome: result.winners.length === 0 ? 'draw' : result.winners.includes(playerId) ? 'win' : 'loss',
       })),
+      seconds,
     ).catch((e) => console.error('Saving results failed', e));
   },
 });
@@ -93,22 +94,22 @@ io.on('connection', (socket) => {
   };
 
   /**
-   * Name shown in rooms and in the leaderboard: always the username for
-   * accounts; guests can't take an account's username.
+   * Name and avatar shown in rooms and in the leaderboard: always the
+   * username for accounts; guests can't take an account's username.
    */
-  const playerName = async (raw: unknown): Promise<Ack<{ name: string }>> => {
+  const playerName = async (raw: unknown): Promise<Ack<{ name: string; avatar: string | null }>> => {
     try {
       const account = await accountById(playerId);
-      if (account) return { ok: true, name: account.username };
+      if (account) return { ok: true, name: account.username, avatar: account.avatar };
       const name = cleanName(raw);
       if (await isUsername(name)) {
         return { ok: false, error: `"${name}" è il nome di un account: accedi o scegli un altro nome` };
       }
-      return { ok: true, name };
+      return { ok: true, name, avatar: null };
     } catch (e) {
       // Database down: allow the name rather than blocking the game.
       console.error('Checking player name failed', e);
-      return { ok: true, name: cleanName(raw) };
+      return { ok: true, name: cleanName(raw), avatar: null };
     }
   };
 
@@ -120,7 +121,7 @@ io.on('connection', (socket) => {
     // Disconnected while waiting for the database: don't seat a dead socket.
     if (!socket.connected) return;
     if (!named.ok) return reply(ack, named);
-    const res = lobby.create(playerId, socket.id, named.name, p?.gameId);
+    const res = lobby.create(playerId, socket.id, named.name, named.avatar, p?.gameId);
     if (!res.ok) return reply(ack, res);
     lobby.unwatch(socket.id);
     void upsertPlayer(playerId, named.name).catch((e) => console.error('Saving player failed', e));
@@ -133,7 +134,7 @@ io.on('connection', (socket) => {
     const named = await playerName(p?.name);
     if (!socket.connected) return;
     if (!named.ok) return reply(ack, named);
-    const res = lobby.join(playerId, socket.id, named.name, p?.code);
+    const res = lobby.join(playerId, socket.id, named.name, named.avatar, p?.code);
     if (!res.ok) return reply(ack, res);
     lobby.unwatch(socket.id);
     void upsertPlayer(playerId, named.name).catch((e) => console.error('Saving player failed', e));

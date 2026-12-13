@@ -217,11 +217,7 @@ input:focus { outline: 2px solid var(--accent); border-color: transparent; }
 .profile-head { display: flex; flex-direction: column; align-items: center; gap: 0.3rem; margin-top: -44px; padding: 0 1rem 1rem; text-align: center; }
 .profile-head p { margin: 0; }
 .profile-head form { width: 100%; text-align: left; }
-.avatar {
-  width: 88px; height: 88px; border-radius: 50%; display: grid; place-items: center; flex: none;
-  font-size: 2.4rem; font-weight: 800; color: var(--on-accent); border: 4px solid var(--card);
-  background: linear-gradient(135deg, var(--accent), var(--accent-2));
-}
+.profile-head .avatar { box-shadow: 0 0 0 4px var(--card); }
 .profile-name { display: flex; align-items: center; justify-content: center; gap: 0.4rem; margin: 0; font-size: 1.6rem; overflow-wrap: anywhere; }
 .icon-btn {
   display: grid; place-items: center; width: 2rem; height: 2rem; flex: none;
@@ -258,3 +254,32 @@ input:focus { outline: 2px solid var(--accent); border-color: transparent; }
 .banner-actions { display: flex; gap: 0.5rem; margin-left: auto; }
 .banner-actions .btn { margin-left: 0; }
 .inline-icon { vertical-align: -3px; }
+
+/* Avatars */
+.avatar {
+  --avatar-size: 32px;
+  width: var(--avatar-size); height: var(--avatar-size); border-radius: 50%; flex: none;
+  display: inline-grid; place-items: center; overflow: hidden;
+  font-size: calc(var(--avatar-size) * 0.45); font-weight: 800; line-height: 1; color: var(--on-accent);
+  background: linear-gradient(135deg, var(--accent), var(--accent-2));
+}
+.players li:has(.avatar) { padding-left: 0.35rem; }
+.player-cell { display: inline-flex; align-items: center; gap: 0.5rem; }
+.avatar-section h2 { margin: 0; }
+.avatar-picker { display: grid; grid-template-columns: repeat(auto-fill, minmax(92px, 1fr)); gap: 0.6rem; }
+.avatar-option {
+  position: relative; display: flex; flex-direction: column; align-items: center; gap: 0.3rem;
+  padding: 0.7rem 0.4rem 0.6rem; border-radius: var(--radius); text-align: center;
+  border: 2px solid var(--line); background: var(--card); font-size: 0.85rem;
+}
+.avatar-option:not(:disabled):hover { border-color: color-mix(in srgb, var(--accent) 60%, var(--line)); }
+.avatar-option.selected { border-color: var(--accent); background: color-mix(in srgb, var(--accent) 12%, var(--card)); }
+.avatar-option.locked .avatar { filter: grayscale(1); opacity: 0.4; }
+.avatar-option small { color: var(--muted); font-size: 0.72rem; line-height: 1.2; }
+.avatar-option .avatar-badge {
+  position: absolute; top: 0.4rem; right: 0.4rem; display: grid; place-items: center;
+  width: 1.3rem; height: 1.3rem; border-radius: 50%; background: var(--bg-2); color: var(--muted);
+}
+.avatar-option.selected .avatar-badge { background: var(--accent); color: var(--on-accent); }
+.avatar-progress { width: 100%; height: 4px; border-radius: 2px; background: var(--bg-2); overflow: hidden; }
+.avatar-progress span { display: block; height: 100%; background: var(--accent); }

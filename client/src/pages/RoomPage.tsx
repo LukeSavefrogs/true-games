@@ -2,6 +2,7 @@ import { getGame, joinNames, POINTS } from '@veroplay/shared';
 import { ArrowLeft, Check, Crown, Eye, PartyPopper, Share2, Tv } from 'lucide-react';
 import { useState, type ReactNode } from 'react';
 import { Link, useNavigate, useParams } from 'react-router';
+import { Avatar } from '../components/Avatar';
 import { GameOptionsForm } from '../components/GameOptionsForm';
 import { NameForm } from '../components/NameForm';
 import { findGame } from '../games';
@@ -101,6 +102,7 @@ function Room({ code, name, changeName }: { code: string; name: string; changeNa
       <ul className="players">
         {room.players.map((p) => (
           <li key={p.id} className={p.connected ? '' : 'offline'}>
+            <Avatar id={p.avatar} name={p.name} size={26} />
             {p.name}
             {p.id === me && ' (tu)'}
             {p.id === room.hostId && <Crown size={14} className="crown" aria-label="host" />}

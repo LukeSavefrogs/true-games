@@ -30,6 +30,7 @@ try {
       playerId: from.tables.results.playerId,
       outcome: from.tables.results.outcome,
       points: from.tables.results.points,
+      seconds: from.tables.results.seconds,
       playedAt: from.tables.results.playedAt,
     })
     .from(from.tables.results)

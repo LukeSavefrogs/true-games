@@ -14,10 +14,13 @@ const CODE_CHARS = 'ABCDEFGHJKLMNPQRSTUVWXYZ';
 /** How long before a disconnected player is removed from the room. */
 const GRACE_MS = 30_000;
 const GRACE_PLAYING_MS = 10 * 60_000;
+/** Longest game counted for play time, so a forgotten tab doesn't farm avatars. */
+const MAX_GAME_SECONDS = 2 * 60 * 60;
 
 interface Player {
   id: PlayerId;
   name: string;
+  avatar: string | null;
   socketId: string | null;
   timer?: ReturnType<typeof setTimeout>;
 }
@@ -29,6 +32,8 @@ export class Room {
   state: unknown = null;
   result: GameResult | null = null;
   round = 0;
+  /** When the current game started (ms), for the play time. */
+  startedAt = 0;
   options;
 
   constructor(
@@ -54,7 +59,7 @@ export class Room {
       code: this.code,
       gameId: this.gameId,
       hostId: this.hostId,
-      players: this.players.map((p) => ({ id: p.id, name: p.name, connected: p.socketId !== null })),
+      players: this.players.map((p) => ({ id: p.id, name: p.name, avatar: p.avatar, connected: p.socketId !== null })),
       minPlayers: this.game.minPlayers,
       maxPlayers: this.game.maxPlayers,
       spectators: this.spectators.size,
@@ -78,8 +83,8 @@ export function cleanName(name: unknown, fallback = 'Giocatore') {
 interface LobbyHooks {
   /** The room state changed. */
   changed(room: Room): void;
-  /** A game ended. */
-  finished(room: Room, result: GameResult, participants: PlayerId[]): void;
+  /** A game ended after `seconds` of play. */
+  finished(room: Room, result: GameResult, participants: PlayerId[], seconds: number): void;
   /** The room was closed. */
   closed(room: Room): void;
 }
@@ -95,16 +100,16 @@ export class Lobby {
     return this.playerRoom.get(playerId);
   }
 
-  create(playerId: PlayerId, socketId: string, name: unknown, gameId: unknown): Result<Room> {
+  create(playerId: PlayerId, socketId: string, name: unknown, avatar: string | null, gameId: unknown): Result<Room> {
     if (!isGameId(gameId)) return fail('Gioco sconosciuto');
     this.leave(playerId);
     const room = new Room(this.newCode(), gameId, playerId);
     this.rooms.set(room.code, room);
-    this.addPlayer(room, playerId, socketId, name);
+    this.addPlayer(room, playerId, socketId, name, avatar);
     return ok(room);
   }
 
-  join(playerId: PlayerId, socketId: string, name: unknown, code: unknown): Result<Room> {
+  join(playerId: PlayerId, socketId: string, name: unknown, avatar: string | null, code: unknown): Result<Room> {
     if (typeof code !== 'string') return fail('Codice non valido');
     const room = this.rooms.get(code.trim().toUpperCase());
     if (!room) return fail('Stanza non trovata');
@@ -112,6 +117,7 @@ export class Lobby {
     const existing = room.player(playerId);
     if (existing) {
       existing.name = cleanName(name, existing.name);
+      existing.avatar = avatar;
       this.attach(existing, socketId);
       this.hooks.changed(room);
       return ok(room);
@@ -120,7 +126,7 @@ export class Lobby {
     if (room.players.length >= room.game.maxPlayers) return fail('La stanza è piena');
 
     this.leave(playerId);
-    this.addPlayer(room, playerId, socketId, name);
+    this.addPlayer(room, playerId, socketId, name, avatar);
     return ok(room);
   }
 
@@ -178,6 +184,7 @@ export class Lobby {
       return e instanceof Error ? e.message : 'Impossibile avviare la partita';
     }
     room.round++;
+    room.startedAt = Date.now();
     room.status = 'playing';
     room.result = null;
     this.hooks.changed(room);
@@ -193,7 +200,8 @@ export class Lobby {
     room.result = room.game.result(room.state);
     if (room.result) {
       room.status = 'finished';
-      this.hooks.finished(room, room.result, room.game.participants(room.state));
+      const seconds = Math.min(MAX_GAME_SECONDS, Math.round((Date.now() - room.startedAt) / 1000));
+      this.hooks.finished(room, room.result, room.game.participants(room.state), seconds);
     }
     this.hooks.changed(room);
     return null;
@@ -224,8 +232,8 @@ export class Lobby {
     p.socketId = socketId;
   }
 
-  private addPlayer(room: Room, id: PlayerId, socketId: string, name: unknown) {
-    room.players.push({ id, name: cleanName(name), socketId });
+  private addPlayer(room: Room, id: PlayerId, socketId: string, name: unknown, avatar: string | null) {
+    room.players.push({ id, name: cleanName(name), avatar, socketId });
     this.playerRoom.set(id, room);
     this.hooks.changed(room);
   }

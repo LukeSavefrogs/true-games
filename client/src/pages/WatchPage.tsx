@@ -2,6 +2,7 @@ import { Crown, Eye, Maximize, Minimize, PartyPopper } from 'lucide-react';
 import { useEffect, useState, type FormEvent, type ReactNode } from 'react';
 import { Link, useNavigate, useParams } from 'react-router';
 import { joinNames } from '@veroplay/shared';
+import { Avatar } from '../components/Avatar';
 import { JoinQr } from '../components/JoinQr';
 import { findGame } from '../games';
 import { useSpectate } from '../net/useSpectate';
@@ -96,6 +97,7 @@ function Players({ room }: { room: NonNullable<ReturnType<typeof useSpectate>['r
     <ul className="players watch-players">
       {room.players.map((p) => (
         <li key={p.id} className={p.connected ? '' : 'offline'}>
+          <Avatar id={p.avatar} name={p.name} size={36} />
           {p.name}
           {p.id === room.hostId && <Crown size={16} className="crown" aria-label="host" />}
         </li>
