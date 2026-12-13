@@ -8,13 +8,16 @@ import { tr } from '../i18n';
 const ICONS = { win: Crown, loss: Frown, draw: Handshake };
 const TEXT: Record<Outcome, MessageDescriptor> = { win: msg`Hai vinto!`, loss: msg`Hai perso`, draw: msg`Parità` };
 
-/** End of game title: a crown, a sad face or a handshake. */
-export function OutcomeTitle({ outcome, children }: { outcome: Outcome; children?: ReactNode }) {
+/**
+ * End of game title: a crown, a sad face or a handshake. `title` replaces the
+ * text, e.g. "Vince Giocatore 1!" on the same device, where there is no "you".
+ */
+export function OutcomeTitle({ outcome, title, children }: { outcome: Outcome; title?: string; children?: ReactNode }) {
   const Icon = ICONS[outcome];
   return (
     <p className={`outcome outcome-${outcome}`}>
-      <Icon size={40} className="outcome-icon" />
-      <span className="outcome-text">{tr(TEXT[outcome])}</span>
+      <Icon size={48} className="outcome-icon" />
+      <span className="outcome-text">{title ?? tr(TEXT[outcome])}</span>
       {children && <span className="outcome-detail">{children}</span>}
     </p>
   );

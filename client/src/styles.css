@@ -118,6 +118,7 @@ input:focus { outline: 2px solid var(--accent); border-color: transparent; }
 .game-card.starred { border-color: color-mix(in srgb, var(--gold) 55%, var(--line)); }
 
 .catalog-head { display: flex; align-items: center; justify-content: space-between; gap: 0.5rem; }
+.catalog-head h1 { font-size: 1.4rem; margin: 0.5rem 0; }
 .sort-menu { position: relative; }
 .sort-toggle {
   display: inline-flex; align-items: center; gap: 0.35rem; padding: 0.4rem 0.8rem;
@@ -155,11 +156,19 @@ input:focus { outline: 2px solid var(--accent); border-color: transparent; }
 .status { font-size: 1.2rem; font-weight: 700; margin: 0; }
 .status.done { color: var(--gold); }
 .outcome { display: flex; flex-direction: column; align-items: center; gap: 0.2rem; margin: 0; animation: pop 0.25s ease-out; }
-.outcome-text { font-size: 1.5rem; font-weight: 800; }
+.outcome-text { font-size: 1.7rem; font-weight: 900; }
 .outcome-detail { color: var(--muted); }
 .outcome-win .outcome-icon { color: var(--gold); }
 .outcome-loss .outcome-icon { color: var(--muted); }
 .outcome-draw .outcome-icon { color: var(--accent); }
+/* End of game: a tinted card per outcome, with the two actions side by side. */
+.end-screen { width: 100%; border: 2px solid var(--end, var(--line)); background: linear-gradient(180deg, color-mix(in srgb, var(--end) 14%, var(--card)), var(--card) 70%); }
+.end-win { --end: var(--gold); }
+.end-loss { --end: var(--muted); }
+.end-draw { --end: var(--accent); }
+.end-screen .outcome-icon { padding: 0.6rem; width: 72px; height: 72px; border-radius: 50%; background: color-mix(in srgb, var(--end) 18%, transparent); }
+.end-actions { display: flex; flex-wrap: wrap; justify-content: center; gap: 0.5rem; width: 100%; }
+.end-actions .btn { flex: 1 1 auto; white-space: nowrap; }
 
 .tris-board {
   display: grid; grid-template-columns: repeat(3, 1fr); grid-template-rows: repeat(3, 1fr); gap: 8px;

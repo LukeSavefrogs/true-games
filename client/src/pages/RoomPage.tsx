@@ -7,7 +7,7 @@ import { Link, useNavigate, useParams } from 'react-router';
 import { Avatar } from '../components/Avatar';
 import { GameOptionsForm } from '../components/GameOptionsForm';
 import { NameForm } from '../components/NameForm';
-import { OutcomeTitle } from '../components/OutcomeTitle';
+import { EndScreen } from '../components/EndScreen';
 import { RulesButton } from '../components/RulesButton';
 import { findGame } from '../games';
 import { listNames, tr } from '../i18n';
@@ -75,18 +75,27 @@ function Room({ code, name, changeName }: { code: string; name: string; changeNa
   );
   const playerName = (id: string) => room.players.find((p) => p.id === id)?.name ?? '?';
 
-  let banner: ReactNode = null;
+  let end: ReactNode = null;
   if (room.result) {
     const w = room.result.winners;
     const pts = room.awarded?.[me];
     const earned = pts === undefined ? '' : plural(pts, { one: '+# punto', other: '+# punti' });
-    banner =
-      w.length === 0 ? <OutcomeTitle outcome="draw">{earned}</OutcomeTitle> :
-      w.includes(me) ? <OutcomeTitle outcome="win">{earned}</OutcomeTitle> :
-      <OutcomeTitle outcome="loss">
-        {plural(w.length, { one: `Ha vinto ${ph({ names: listNames(w.map(playerName)) })}`, other: `Hanno vinto ${ph({ names: listNames(w.map(playerName)) })}` })}
-        {pts ? ` · ${earned}` : ''}
-      </OutcomeTitle>;
+    const outcome = w.length === 0 ? 'draw' : w.includes(me) ? 'win' : 'loss';
+    const detail =
+      outcome !== 'loss' ? earned : (
+        <>
+          {plural(w.length, { one: `Ha vinto ${ph({ names: listNames(w.map(playerName)) })}`, other: `Hanno vinto ${ph({ names: listNames(w.map(playerName)) })}` })}
+          {pts ? ` · ${earned}` : ''}
+        </>
+      );
+    // Anyone can ask for the rematch, with the same players and rules.
+    end = (
+      <EndScreen outcome={outcome} detail={detail} onRematch={start} rematchDisabled={!enough || !!invalidPlayers} onBack={leaveRoom}>
+        {optionsForm}
+        {invalidPlayers && <p className="error">{tr(invalidPlayers)}</p>}
+        {!enough && <p className="muted">{t`Non ci sono più abbastanza giocatori per la rivincita.`}</p>}
+      </EndScreen>
+    );
   }
 
   return (
@@ -150,19 +159,7 @@ function Room({ code, name, changeName }: { code: string; name: string; changeNa
 
       {room.status !== 'lobby' && game && <game.Online room={room} me={me} sendMove={sendMove} />}
 
-      {banner && (
-        <div className="card stack center">
-          {banner}
-          {optionsForm}
-          {invalidPlayers && <p className="error">{tr(invalidPlayers)}</p>}
-          {isHost ? (
-            <button className="btn primary" onClick={start} disabled={!enough || !!invalidPlayers}>{t`Rivincita`}</button>
-          ) : (
-            <p className="muted">{t`L'host può avviare la rivincita.`}</p>
-          )}
-          <button className="btn" onClick={() => { leaveRoom(); navigate('/'); }}>{t`Torna ai giochi`}</button>
-        </div>
-      )}
+      {end}
 
       {error && <p className="error">{error}</p>}
     </>

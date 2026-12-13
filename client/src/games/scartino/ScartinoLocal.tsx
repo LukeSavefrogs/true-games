@@ -3,6 +3,7 @@ import { defaultOptions, scartino, SCARTINO_OPTIONS, scartinoCatchable, scartino
 import { Copy, Eye, Megaphone } from 'lucide-react';
 import { useEffect, useRef, useState } from 'react';
 import type { LocalMode } from '..';
+import { LocalEnd } from '../../components/EndScreen';
 import { GameOptionsForm } from '../../components/GameOptionsForm';
 import { tr } from '../../i18n';
 import { COLOR_NAMES, ColorShape } from './ScartinoCard';
@@ -172,11 +173,7 @@ function ScartinoLocalGame({ ids, vsCpu, options, onChange }: GameProps) {
         />
       )}
 
-      {state.winner !== null && (
-        <button className="btn primary" onClick={rematch}>
-          {t`Rivincita`}
-        </button>
-      )}
+      {state.winner !== null && <LocalEnd result={scartino.result(state)!} name={name} you={vsCpu ? 'tu' : undefined} onRematch={rematch} />}
       <button className="btn" onClick={onChange}>
         {vsCpu ? t`Cambia numero di avversari` : t`Cambia numero di giocatori`}
       </button>

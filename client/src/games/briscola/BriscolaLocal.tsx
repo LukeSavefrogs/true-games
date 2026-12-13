@@ -3,6 +3,7 @@ import { BRISCOLA_OPTIONS, briscola, briscolaCpuMove, briscolaView, defaultOptio
 import { Hand } from 'lucide-react';
 import { useEffect, useState } from 'react';
 import type { LocalMode } from '..';
+import { LocalEnd } from '../../components/EndScreen';
 import { GameOptionsForm } from '../../components/GameOptionsForm';
 import { listNames } from '../../i18n';
 import { BriscolaTable, TRICK_HOLD_MS } from './BriscolaTable';
@@ -134,11 +135,7 @@ function BriscolaLocalGame({ ids, vsCpu, options, onChange }: GameProps) {
         onPlay={(card) => current && play(card, current)}
         handCover={cover}
       />
-      {result && (
-        <button className="btn primary" onClick={rematch}>
-          {t`Rivincita`}
-        </button>
-      )}
+      {result && <LocalEnd result={result} name={name} you={vsCpu ? 'tu' : undefined} onRematch={rematch} />}
       <button className="btn" onClick={onChange}>
         {vsCpu ? t`Cambia numero di avversari` : t`Cambia numero di giocatori`}
       </button>

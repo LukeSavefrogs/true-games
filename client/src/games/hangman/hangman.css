@@ -86,7 +86,7 @@
 .hm-spectate { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 0.8rem; width: 100%; }
 .hm-spectate .hm-drawing.mini { width: 110px; max-width: 110px; }
 
-.hm-waiting, .hm-word-form, .hm-setup, .hm-end { width: 100%; }
+.hm-waiting, .hm-word-form, .hm-setup { width: 100%; }
 .hm-word-form { text-align: left; }
 .hm-form-head { align-items: center; justify-content: space-between; }
 
