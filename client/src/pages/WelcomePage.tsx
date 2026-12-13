@@ -13,10 +13,10 @@ export function WelcomePage() {
     <>
       <InstallBanner />
       <section className="welcome">
-        {/* Stacked: greeting, logo, wordmark. */}
+        {/* Stacked: greeting, logo, wordmark. The logo is decorative: the wordmark names the site. */}
         <h1>
           <Trans>
-            Benvenuto in <img src="/logo.png" alt={t`Logo di TRUESAVE`} />
+            Benvenuto in <img src="/logo.png" alt="" />
             <span className="wordmark">TRUESAVE</span>
           </Trans>
         </h1>

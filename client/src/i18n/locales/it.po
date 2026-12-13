@@ -3231,10 +3231,6 @@ msgstr "Schermo intero"
 msgid "Benvenuto in <0/><1>TRUESAVE</1>"
 msgstr "Benvenuto in <0/><1>TRUESAVE</1>"
 
-#: src/pages/WelcomePage.tsx:19
-msgid "Logo di TRUESAVE"
-msgstr "Logo di TRUESAVE"
-
 #: src/pages/WelcomePage.tsx:23
 msgid "Giochi da fare insieme, online o sullo stesso dispositivo."
 msgstr "Giochi da fare insieme, online o sullo stesso dispositivo."
