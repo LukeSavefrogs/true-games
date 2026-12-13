@@ -13,7 +13,7 @@ export interface Progress {
   wins: number;
   /** Total time spent in online games. */
   playSeconds: number;
-  /** Ids of completed missions (none yet: ready for the missions system). */
+  /** Ids of completed long-term missions (see ./missions.ts). */
   missions: readonly string[];
 }
 
@@ -22,8 +22,8 @@ export type Unlock =
   | { kind: 'games'; count: number }
   | { kind: 'wins'; count: number }
   | { kind: 'playtime'; minutes: number }
-  /** Completing a mission; `label` (Italian, wrapped in `msg()`) is shown to players until they do. */
-  | { kind: 'mission'; missionId: string; label: string };
+  /** Completing a long-term mission (see ./missions.ts). */
+  | { kind: 'mission'; missionId: string };
 
 export type AvatarTheme = 'dadi' | 'carte' | 'trofei' | 'mascotte' | 'animali';
 
@@ -71,6 +71,11 @@ export const AVATARS = [
   def('tartaruga', msg('Tartaruga'), 'animali', { kind: 'playtime', minutes: 5 * 60 }),
   def('robot', msg('Robot'), 'mascotte', { kind: 'playtime', minutes: 10 * 60 }),
   def('fantasma', msg('Fantasma'), 'mascotte', { kind: 'playtime', minutes: 24 * 60 }),
+  // Advanced missions.
+  def('fulmine', msg('Fulmine'), 'trofei', { kind: 'mission', missionId: 'fast-3' }),
+  def('razzo', msg('Razzo'), 'mascotte', { kind: 'mission', missionId: 'fast-all' }),
+  def('gufo', msg('Gufo'), 'animali', { kind: 'mission', missionId: 'masters-3' }),
+  def('drago', msg('Drago'), 'animali', { kind: 'mission', missionId: 'dailies-30' }),
 ] as const;
 
 export type AvatarId = (typeof AVATARS)[number]['id'];

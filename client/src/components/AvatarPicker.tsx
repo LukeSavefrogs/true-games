@@ -40,7 +40,7 @@ export function AvatarPicker({ username, current, progress }: Props) {
         <small className="muted">{t`${ph({ n: unlocked })}/${ph({ total: AVATARS.length })} sbloccati`}</small>
       </h2>
       <p className="hint">
-        {t`Gioca online per sbloccarne di nuovi: contano le partite, le vittorie e il tempo di gioco.`}
+        {t`Gioca online per sbloccarne di nuovi: contano le partite, le vittorie, il tempo di gioco e le missioni.`}
       </p>
       {error && <p className="error">{error}</p>}
       <div className="avatar-picker">

@@ -16,7 +16,7 @@ describe('catalogue', () => {
 
   it('looks avatars up by id', () => {
     expect(isAvatarId('gatto')).toBe(true);
-    expect(isAvatarId('drago')).toBe(false);
+    expect(isAvatarId('unicorno')).toBe(false);
     expect(isAvatarId(null)).toBe(false);
     expect(getAvatar('gatto')?.name).toBe('Gatto');
     expect(getAvatar(null)).toBeUndefined();
@@ -40,7 +40,7 @@ describe('unlocks', () => {
   });
 
   it('checks missions', () => {
-    const unlock = { kind: 'mission', missionId: 'm1', label: 'Missione' } as const;
+    const unlock = { kind: 'mission', missionId: 'm1' } as const;
     expect(isUnlocked(unlock, none)).toBe(false);
     expect(isUnlocked(unlock, { ...none, missions: ['m1'] })).toBe(true);
   });

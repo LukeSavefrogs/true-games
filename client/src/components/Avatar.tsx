@@ -10,6 +10,7 @@ import ClubSuit from '~icons/noto/club-suit';
 import Crown from '~icons/noto/crown';
 import DiamondSuit from '~icons/noto/diamond-suit';
 import DogFace from '~icons/noto/dog-face';
+import DragonFace from '~icons/noto/dragon-face';
 import Dolphin from '~icons/noto/dolphin';
 import Eagle from '~icons/noto/eagle';
 import FirstPlaceMedal from '~icons/noto/1st-place-medal';
@@ -18,9 +19,12 @@ import GameDie from '~icons/noto/game-die';
 import Ghost from '~icons/noto/ghost';
 import Hamster from '~icons/noto/hamster';
 import HeartSuit from '~icons/noto/heart-suit';
+import HighVoltage from '~icons/noto/high-voltage';
 import Joker from '~icons/noto/joker';
+import Owl from '~icons/noto/owl';
 import RabbitFace from '~icons/noto/rabbit-face';
 import Robot from '~icons/noto/robot';
+import Rocket from '~icons/noto/rocket';
 import SpadeSuit from '~icons/noto/spade-suit';
 import SportsMedal from '~icons/noto/sports-medal';
 import Star from '~icons/noto/star';
@@ -55,6 +59,10 @@ const LOOKS: Record<AvatarId, { drawing: Drawing; tint: string }> = {
   tartaruga: { drawing: Turtle, tint: '#a7f3d0' },
   robot: { drawing: Robot, tint: '#bfdbfe' },
   fantasma: { drawing: Ghost, tint: '#e0e7ff' },
+  fulmine: { drawing: HighVoltage, tint: '#fef08a' },
+  razzo: { drawing: Rocket, tint: '#fecaca' },
+  gufo: { drawing: Owl, tint: '#d9f99d' },
+  drago: { drawing: DragonFace, tint: '#bbf7d0' },
 };
 
 interface Props {

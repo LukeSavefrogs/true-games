@@ -1,6 +1,6 @@
 import { ph, plural, t } from '@lingui/core/macro';
-import type { Unlock } from '@veroplay/shared';
-import { tr } from '../i18n';
+import { getMission, type Unlock } from '@veroplay/shared';
+import { missionText } from './missions';
 
 /** "1 ora e 30 minuti", in the current language. */
 export function formatMinutes(minutes: number) {
@@ -22,7 +22,9 @@ export function unlockHint(unlock: Unlock): string {
       return plural(unlock.count, { one: `Vinci # partita online`, other: `Vinci # partite online` });
     case 'playtime':
       return t`Gioca online per ${ph({ time: formatMinutes(unlock.minutes) })}`;
-    case 'mission':
-      return tr(unlock.label);
+    case 'mission': {
+      const mission = getMission(unlock.missionId);
+      return mission ? t`Missione: ${ph({ mission: missionText(mission.goal) })}` : t`Completa una missione`;
+    }
   }
 }
