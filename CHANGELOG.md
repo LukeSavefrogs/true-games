@@ -52,6 +52,9 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   online.
 - Endless levels from total points, shown in the profile with the progress
   to the next one and next to each player in the leaderboard.
+- Automated tests (Vitest) for the game rules, the CPU players and the
+  server rooms, run by GitHub Actions with the typecheck on every push and
+  pull request.
 
 ### Changed
 
