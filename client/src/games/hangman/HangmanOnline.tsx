@@ -6,7 +6,7 @@ import { useState, type FormEvent } from 'react';
 import type { OnlineGameProps } from '..';
 import { tr } from '../../i18n';
 import { HangmanDrawing } from './HangmanDrawing';
-import { TimerChip, useCountdown } from './HangmanParts';
+import { TimerChip, useCountdown } from '../../components/TimerChip';
 import { HangmanProgress, HangmanTable } from './HangmanTable';
 import './hangman.css';
 

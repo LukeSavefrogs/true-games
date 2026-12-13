@@ -54,12 +54,6 @@
 .hm-misses { display: inline-flex; gap: 4px; }
 .hm-misses i { width: 10px; height: 10px; border-radius: 50%; background: var(--bg-2); border: 1px solid var(--line); }
 .hm-misses i.on { background: var(--bad); border-color: var(--bad); }
-.hm-timer {
-  display: inline-flex; align-items: center; gap: 0.3rem; padding: 0.2rem 0.6rem;
-  border-radius: 999px; background: var(--bg-2); font-weight: 700; font-variant-numeric: tabular-nums;
-}
-.hm-timer.urgent { color: var(--on-accent); background: var(--bad); animation: hm-pulse 1s infinite; }
-@keyframes hm-pulse { 50% { transform: scale(1.08); } }
 
 .hm-keys {
   grid-area: keys;

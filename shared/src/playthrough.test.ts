@@ -5,6 +5,7 @@
 import { describe, expect, it } from 'vitest';
 import type { PlayerId, TurnBasedGame } from './game';
 import { briscola, briscolaCpuMove, briscolaView, type BriscolaState } from './games/briscola';
+import { forza4, forza4CpuMove, type Forza4State } from './games/forza4';
 import { ludo, ludoCpuMove, type LudoState } from './games/ludo';
 import { rubamazzo, rubamazzoCpuMove, type RubamazzoState, type RubamazzoView } from './games/rubamazzo';
 import { scartino, scartinoCpuMove, scartinoView, type ScartinoState } from './games/scartino';
@@ -14,7 +15,7 @@ import { tris, trisCpuMove, type TrisState } from './games/tris';
 interface Case<S> {
   game: TurnBasedGame<S, unknown>;
   players: number[];
-  options?: Record<string, boolean>[];
+  options?: Record<string, boolean | string>[];
   cpu(s: S, player: PlayerId): unknown;
   /** Total number of cards, checked after every move. */
   cards?(s: S): number;
@@ -23,7 +24,7 @@ interface Case<S> {
 
 const ids = (n: number) => Array.from({ length: n }, (_, i) => `p${i}`);
 
-function playOut<S>(c: Case<S>, players: PlayerId[], options?: Record<string, boolean>) {
+function playOut<S>(c: Case<S>, players: PlayerId[], options?: Record<string, boolean | string>) {
   let s = c.game.setup(players, options);
   for (let moves = 0; moves < 20_000; moves++) {
     const result = c.game.result(s);
@@ -81,6 +82,12 @@ const cases = [
     cards: (s: ScartinoState) => s.deck.length + s.discard.length + s.hands.flat().length,
     total: 108,
   } satisfies Case<ScartinoState>,
+  {
+    game: forza4,
+    players: [2],
+    options: [{}, { mode: 'big', size: '8x7' }, { mode: 'big', size: '9x7' }, { mode: 'remove' }],
+    cpu: (s: Forza4State) => ({ col: forza4CpuMove(s, 2, 0.3) }),
+  } satisfies Case<Forza4State>,
 ] as Case<unknown>[];
 
 describe.each(cases.map((c) => [c.game.id, c] as const))('%s played to the end', (_, c) => {

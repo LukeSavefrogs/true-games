@@ -1,6 +1,7 @@
 import { t } from '@lingui/core/macro';
 import { Trans } from '@lingui/react/macro';
 import { HANGMAN_CHOOSE_SECONDS, HANGMAN_LETTER_SECONDS, HANGMAN_WORD_SECONDS } from '@veroplay/shared';
+import { RulesExample, RulesSections } from '../../components/RulesLayout';
 import { tr } from '../../i18n';
 import { HangmanDrawing, HANGMAN_PARTS } from './HangmanDrawing';
 import { HangmanWord } from './HangmanParts';
@@ -11,12 +12,27 @@ export function HangmanRules() {
   const wordMinutes = HANGMAN_WORD_SECONDS / 60;
   const chooseSeconds = HANGMAN_CHOOSE_SECONDS;
   return (
+    <RulesSections
+      goal={<p>{t`Indovinare la parola nascosta prima che l'omino sia completo.`}</p>}
+      win={
+        <>
+          <p>
+            <Trans>
+              Al <b>6° errore</b> l'omino è completo e la mano è persa. Se scopri tutte le lettere prima, vinci.
+            </Trans>
+          </p>
+          <RulesExample caption={t`Parola scoperta: hai vinto.`}>
+            <HangmanWord revealed={[...'GATTO']} />
+          </RulesExample>
+        </>
+      }
+      play={
     <div className="hm-rules">
       <p>
         {t`Indovina la parola nascosta scegliendo una lettera alla volta. Se la lettera c'è, compare in tutti i punti in cui si trova; se non c'è, si aggiunge un pezzo all'omino.`}
       </p>
 
-      <h3>{t`I 6 errori`}</h3>
+      <h4>{t`I 6 errori`}</h4>
       <p>{t`Il patibolo c'è fin dall'inizio. A ogni lettera sbagliata si disegna, in quest'ordine:`}</p>
       <ol className="hm-rules-steps">
         {HANGMAN_PARTS.map((part, i) => {
@@ -32,13 +48,8 @@ export function HangmanRules() {
           );
         })}
       </ol>
-      <p>
-        <Trans>
-          Al <b>6° errore</b> l'omino è completo e la mano è persa. Se scopri tutte le lettere prima, vinci.
-        </Trans>
-      </p>
 
-      <h3>{t`Modalità online (1 contro 1)`}</h3>
+      <h4>{t`Modalità online (1 contro 1)`}</h4>
       <ul>
         <li>
           <Trans>
@@ -58,7 +69,7 @@ export function HangmanRules() {
       </ul>
       <p>{t`Le partite online assegnano i punti in classifica. Quelle contro il computer sono solo allenamento.`}</p>
 
-      <h3>{t`Opzioni prima della partita`}</h3>
+      <h4>{t`Opzioni prima della partita`}</h4>
       <ul>
         <li>
           <Trans>
@@ -82,5 +93,7 @@ export function HangmanRules() {
         <li>{t`A tempo, chi scrive la parola ha ${chooseSeconds} secondi: poi la sceglie il sistema.`}</li>
       </ul>
     </div>
+      }
+    />
   );
 }

@@ -1,9 +1,10 @@
 import type { MessageDescriptor } from '@lingui/core';
 import { msg } from '@lingui/core/macro';
 import type { GameId, PlayerId, RoomView } from '@veroplay/shared';
-import { Dices, GalleryHorizontalEnd, Grid3x3, HandGrab, Layers, PencilLine, Spade, type LucideIcon } from 'lucide-react';
+import { CircleDot, Dices, GalleryHorizontalEnd, Grid3x3, HandGrab, Layers, PencilLine, Spade, type LucideIcon } from 'lucide-react';
 import type { ComponentType } from 'react';
 import briscolaArt from '../assets/games/briscola.webp';
+import forza4Art from '../assets/games/forza4.webp';
 import hangmanArt from '../assets/games/hangman.webp';
 import ludoArt from '../assets/games/ludo.webp';
 import rubamazzoArt from '../assets/games/rubamazzo.webp';
@@ -12,19 +13,28 @@ import scopaArt from '../assets/games/scopa.webp';
 import trisArt from '../assets/games/tris.webp';
 import { BriscolaLocal } from './briscola/BriscolaLocal';
 import { BriscolaOnline } from './briscola/BriscolaOnline';
+import { BriscolaRules } from './briscola/BriscolaRules';
+import { Forza4Local } from './forza4/Forza4Local';
+import { Forza4Online } from './forza4/Forza4Online';
+import { Forza4Rules } from './forza4/Forza4Rules';
 import { HangmanLocal } from './hangman/HangmanLocal';
 import { HangmanOnline } from './hangman/HangmanOnline';
 import { HangmanRules } from './hangman/HangmanRules';
 import { LudoLocal } from './ludo/LudoLocal';
 import { LudoOnline } from './ludo/LudoOnline';
+import { LudoRules } from './ludo/LudoRules';
 import { RubamazzoLocal } from './rubamazzo/RubamazzoLocal';
 import { RubamazzoOnline } from './rubamazzo/RubamazzoOnline';
+import { RubamazzoRules } from './rubamazzo/RubamazzoRules';
 import { ScopaLocal } from './scopa/ScopaLocal';
 import { ScopaOnline } from './scopa/ScopaOnline';
+import { ScopaRules } from './scopa/ScopaRules';
 import { ScartinoLocal } from './scartino/ScartinoLocal';
 import { ScartinoOnline } from './scartino/ScartinoOnline';
+import { ScartinoRules } from './scartino/ScartinoRules';
 import { TrisLocal } from './tris/TrisLocal';
 import { TrisOnline } from './tris/TrisOnline';
+import { TrisRules } from './tris/TrisRules';
 
 export type LocalMode = 'local' | 'cpu';
 
@@ -49,8 +59,8 @@ export interface GameUi {
   localModes: LocalMode[];
   Local: ComponentType<{ mode: LocalMode }>;
   Online: ComponentType<OnlineGameProps>;
-  /** Illustrated rules, shown before and during the game. */
-  Rules?: ComponentType;
+  /** Illustrated rules (goal, how to play, how to win), shown before and during the game. */
+  Rules: ComponentType;
 }
 
 // Every new game must also be added here, with its UI.
@@ -66,6 +76,7 @@ export const gameList: GameUi[] = [
     localModes: ['local', 'cpu'],
     Local: TrisLocal,
     Online: TrisOnline,
+    Rules: TrisRules,
   },
   {
     id: 'ludo',
@@ -78,6 +89,7 @@ export const gameList: GameUi[] = [
     localModes: ['local', 'cpu'],
     Local: LudoLocal,
     Online: LudoOnline,
+    Rules: LudoRules,
   },
   {
     id: 'rubamazzo',
@@ -90,6 +102,7 @@ export const gameList: GameUi[] = [
     localModes: ['local', 'cpu'],
     Local: RubamazzoLocal,
     Online: RubamazzoOnline,
+    Rules: RubamazzoRules,
   },
   {
     id: 'scopa',
@@ -102,6 +115,7 @@ export const gameList: GameUi[] = [
     localModes: ['local', 'cpu'],
     Local: ScopaLocal,
     Online: ScopaOnline,
+    Rules: ScopaRules,
   },
   {
     id: 'briscola',
@@ -114,6 +128,7 @@ export const gameList: GameUi[] = [
     localModes: ['local', 'cpu'],
     Local: BriscolaLocal,
     Online: BriscolaOnline,
+    Rules: BriscolaRules,
   },
   {
     id: 'scartino',
@@ -126,6 +141,7 @@ export const gameList: GameUi[] = [
     localModes: ['local', 'cpu'],
     Local: ScartinoLocal,
     Online: ScartinoOnline,
+    Rules: ScartinoRules,
   },
   {
     id: 'hangman',
@@ -139,6 +155,19 @@ export const gameList: GameUi[] = [
     Local: HangmanLocal,
     Online: HangmanOnline,
     Rules: HangmanRules,
+  },
+  {
+    id: 'forza4',
+    name: msg`Forza Quattro`,
+    icon: CircleDot,
+    art: forza4Art,
+    tagline: msg`Fai cadere i dischi e mettine quattro in fila.`,
+    players: msg`2 giocatori`,
+    addedAt: '2026-12-13T18:00:00+01:00',
+    localModes: ['local', 'cpu'],
+    Local: Forza4Local,
+    Online: Forza4Online,
+    Rules: Forza4Rules,
   },
 ];
 

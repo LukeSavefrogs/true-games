@@ -15,7 +15,7 @@ export function LocalPage() {
         <Link to={`/game/${game.id}`} className="back">
           <ArrowLeft size={18} /> {tr(game.name)}
         </Link>
-        {game.Rules && <RulesButton Rules={game.Rules} title={tr(game.name)} />}
+        <RulesButton Rules={game.Rules} title={tr(game.name)} discreet />
       </div>
       <game.Local mode={mode as LocalMode} />
     </>

@@ -88,7 +88,7 @@ h1, h2, .game-card strong, .outcome-text, .status, .turn-card, .watch-big { font
   font-size: clamp(1.8rem, 7vw, 2.6rem); font-weight: 700; margin: 0; line-height: 1.15;
 }
 .welcome p { margin: 0; max-width: 28rem; }
-.welcome-cta { margin-top: 1rem; padding: 1rem 1.6rem; font-size: 1.1rem; border-radius: 999px; box-shadow: 0 6px 20px color-mix(in srgb, var(--accent) 35%, transparent); }
+.welcome-cta { margin-top: 1rem; padding: 1rem 1.6rem; font-size: 1.1rem; }
 .topbar nav { display: flex; align-items: center; gap: 0.5rem; }
 .topbar nav a { padding: 0.4rem 0.8rem; border-radius: 999px; background: var(--card); }
 .topbar nav a.active { background: var(--lavender); color: var(--ink); }
@@ -126,17 +126,24 @@ h1, h2, .game-card strong, .outcome-text, .status, .turn-card, .watch-big { font
   .topbar nav a:not(.active):hover, .chips button:not(.active):hover, .segmented button:not(.active):hover { background: color-mix(in srgb, var(--lavender) 30%, var(--card)); color: var(--text); }
 }
 .btn:active:not(:disabled) { transform: scale(0.97); }
-/* Primary: a watercolor wash with an ink outline and a printed offset shadow, pressed in when clicked. */
+/* Primary: a watercolor wash with a printed offset shadow, pressed in when clicked. */
 .btn.primary {
   --outline: light-dark(color-mix(in srgb, var(--ink) 70%, transparent), color-mix(in srgb, var(--text) 55%, transparent));
-  background: var(--wash); color: var(--ink);
-  border: 1.5px solid var(--outline); box-shadow: 2px 3px 0 color-mix(in srgb, var(--outline) 30%, transparent);
+  /* A transparent border keeps the size of the dashed disabled state; the wash runs under it. */
+  background: var(--wash) border-box; color: var(--ink);
+  border: 1.5px solid transparent; box-shadow: 2px 3px 0 color-mix(in srgb, var(--outline) 30%, transparent);
   transition: transform 0.1s, box-shadow 0.1s, filter 0.15s;
 }
 @media (hover: hover) {
-  .btn.primary:hover:not(:disabled) { background: var(--wash); border-color: var(--outline); filter: saturate(1.25); transform: translate(-1px, -1px); box-shadow: 3px 4px 0 color-mix(in srgb, var(--outline) 35%, transparent); }
+  .btn.primary:hover:not(:disabled) { background: var(--wash) border-box; border-color: transparent; filter: saturate(1.25); transform: translate(-1px, -1px); box-shadow: 3px 4px 0 color-mix(in srgb, var(--outline) 35%, transparent); }
 }
 .btn.primary:active:not(:disabled) { transform: translate(2px, 3px); box-shadow: 0 0 0 transparent; }
+/* Welcome CTA: a pill with a soft lavender glow instead of the printed shadow. */
+.btn.primary.welcome-cta { --glow: color-mix(in srgb, var(--accent) 30%, transparent); border-radius: 999px; box-shadow: 0 6px 20px var(--glow); }
+@media (hover: hover) {
+  .btn.primary.welcome-cta:hover:not(:disabled) { transform: translateY(-2px); box-shadow: 0 10px 26px var(--glow); }
+}
+.btn.primary.welcome-cta:active:not(:disabled) { transform: scale(0.97); box-shadow: 0 3px 10px var(--glow); }
 .btn:disabled { opacity: 0.45; }
 /* Disabled primary: an empty dashed outline, instead of a faded (muddy on dark) wash. */
 .btn.primary:disabled { opacity: 1; background: var(--bg-2); color: var(--muted); border: 1.5px dashed var(--line); box-shadow: none; }
@@ -463,9 +470,50 @@ main:has(.reactions) { padding-bottom: 5rem; }
 .rules-row { margin-bottom: 1rem; }
 .rules-modal { width: min(94vw, 560px); max-height: 88dvh; }
 .rules-head { display: flex; align-items: center; justify-content: space-between; gap: 0.5rem; margin-bottom: 0.5rem; }
+/* The X stays in view while scrolling long rules. */
+.rules-modal .rules-head {
+  position: sticky; top: -1.2rem; z-index: 2; margin: -1.2rem -1.2rem 0.5rem; padding: 1.2rem 1.2rem 0.4rem;
+  background: var(--card); border-bottom: 1px solid var(--line);
+}
 .rules-modal h3 { font-size: 1rem; margin: 1rem 0 0.3rem; }
-.rules-modal p, .rules-modal ul { margin: 0.3rem 0; line-height: 1.45; }
-.rules-modal ul { padding-left: 1.2rem; }
+.rules-modal h4 { font-size: 0.92rem; margin: 0.8rem 0 0.25rem; }
+.rules-modal p, .rules-modal ul, .rules-modal ol { margin: 0.3rem 0; line-height: 1.45; }
+.rules-modal ul, .rules-modal ol { padding-left: 1.2rem; }
+.rules-modal li + li { margin-top: 0.2rem; }
+.rules-section h3 { color: var(--accent); }
+.rules-section:first-child h3 { margin-top: 0.4rem; }
+/* Discreet link opened during a game, in the corner of the header. */
+.rules-link {
+  display: inline-flex; align-items: center; gap: 0.25rem; padding: 0.2rem 0.3rem;
+  border: none; background: none; color: var(--muted); font-size: 0.8rem; text-decoration: underline;
+  text-underline-offset: 2px; cursor: pointer;
+}
+.rules-link:hover, .rules-link:focus-visible { color: var(--text); }
+.rules-example {
+  margin: 0.5rem 0; padding: 0.5rem 0.6rem; border-radius: 10px; background: var(--bg-2);
+  display: flex; flex-direction: column; align-items: center; gap: 0.35rem; text-align: center;
+}
+.rules-example figcaption { font-size: 0.85rem; color: var(--muted); line-height: 1.35; }
+/* Wins over the game's own area class (same element), which sets bigger cards and its layout. */
+.rules-modal .rules-cards {
+  display: flex; flex-direction: row; flex-wrap: wrap; align-items: center; justify-content: center;
+  gap: 0.35rem; width: auto; padding: 0; background: none;
+  --card-w: 42px; --rm-w: 42px;
+}
+.rules-arrow { font-size: 1.2rem; color: var(--muted); padding: 0 0.15rem; }
+.rules-plus { font-weight: 700; color: var(--muted); }
+.rules-tiles { list-style: none; padding: 0 !important; display: grid; grid-template-columns: repeat(auto-fit, minmax(120px, 1fr)); gap: 0.4rem; }
+.rules-tiles li {
+  margin: 0 !important; display: flex; flex-direction: column; align-items: center; gap: 0.25rem; text-align: center;
+  padding: 0.5rem 0.4rem; border-radius: 10px; background: var(--bg-2); font-size: 0.85rem; line-height: 1.3;
+}
+.rules-tiles > li > svg { color: var(--accent); }
+.rules-points { display: flex; flex-direction: column; align-items: center; gap: 0.15rem; font-size: 0.8rem; font-weight: 700; }
+.rules-tris { display: grid; grid-template-columns: repeat(3, 22px); gap: 2px; padding: 2px; border-radius: 6px; background: var(--line); }
+.rules-tris span { display: grid; place-items: center; width: 22px; height: 22px; border-radius: 4px; background: var(--card); }
+.rules-tris span.win { background: color-mix(in srgb, var(--ok) 25%, var(--card)); }
+.rules-tris .mark-0 { color: var(--x); }
+.rules-tris .mark-1 { color: var(--o); }
 .modal::backdrop { background: rgb(45 40 67 / 0.45); }
 .modal h2 { margin: 0 0 0.3rem; }
 .notice {
@@ -574,3 +622,12 @@ main:has(.reactions) { padding-bottom: 5rem; }
 .toast-actions { display: flex; gap: 0.4rem; margin-left: auto; }
 /* In rooms, above the reactions bar. */
 body:has(.reactions) .toasts { bottom: calc(5.5rem + env(safe-area-inset-bottom)); }
+
+/* Time left (time limits) */
+.timer-chip {
+  display: inline-flex; align-items: center; gap: 0.3rem; padding: 0.2rem 0.6rem;
+  border-radius: 999px; background: var(--bg-2); font-weight: 700; font-variant-numeric: tabular-nums;
+}
+.timer-chip.paused { opacity: 0.6; }
+.timer-chip.urgent { color: var(--on-accent); background: var(--bad); animation: timer-pulse 1s infinite; }
+@keyframes timer-pulse { 50% { transform: scale(1.08); } }
