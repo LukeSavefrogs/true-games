@@ -1,13 +1,15 @@
-import type { Ack, PlayerId, RoomView } from '@veroplay/shared';
+import type { Ack, PlayerId, Reaction, RoomView } from '@veroplay/shared';
 import { useCallback, useEffect, useState } from 'react';
 import { tError } from '../i18n';
 import { request, socket } from './socket';
+import { useReactions } from './useReactions';
 
 export function useRoom(code: string, name: string) {
   const [room, setRoom] = useState<RoomView | null>(null);
   const [me, setMe] = useState<PlayerId | null>(null);
   const [error, setError] = useState<string | null>(null);
   const [connected, setConnected] = useState(socket.connected);
+  const reactions = useReactions(code);
 
   useEffect(() => {
     const onUpdate = (r: RoomView) => {
@@ -25,7 +27,6 @@ export function useRoom(code: string, name: string) {
       }
     };
     const onDisconnect = () => setConnected(false);
-
     socket.on('room:update', onUpdate);
     socket.on('connect', join);
     socket.on('disconnect', onDisconnect);
@@ -49,5 +50,10 @@ export function useRoom(code: string, name: string) {
 
   const setOptions = useCallback((options: unknown) => run((s) => s.emitWithAck('room:options', { options })), [run]);
 
-  return { room, me, error, connected, start, sendMove, setOptions };
+  // A refused reaction (e.g. too soon) is just dropped: no error under the game.
+  const react = useCallback((reaction: Reaction) => {
+    void request((s) => s.emitWithAck('room:react', { reaction }));
+  }, []);
+
+  return { room, me, error, connected, reactions, start, sendMove, setOptions, react };
 }

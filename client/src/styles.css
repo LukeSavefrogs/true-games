@@ -189,6 +189,61 @@ input:focus { outline: 2px solid var(--accent); border-color: transparent; }
 .players li.offline { opacity: 0.45; }
 .players li.empty { border-style: dashed; color: var(--muted); }
 
+/* Quick reactions: a bubble over the player who sent it, and the chat button in the corner. */
+.players li { position: relative; }
+.reaction-bubble {
+  position: absolute; bottom: calc(100% + 6px); left: 50%; z-index: 5;
+  /* --shift (set by ReactionBubble) keeps the bubble inside the screen. */
+  translate: calc(-50% + var(--shift, 0px)) 0;
+  width: max-content; max-width: min(14em, calc(100vw - 16px)); text-align: center;
+  padding: 0.3rem 0.7rem; border-radius: 12px; font-size: 0.9rem; font-weight: 600;
+  background: var(--accent); color: var(--on-accent); box-shadow: 0 4px 14px rgb(0 0 0 / 0.2);
+  pointer-events: none; animation: bubble 3.5s ease forwards;
+}
+.reaction-bubble::after {
+  content: ''; position: absolute; top: 100%; left: 50%; translate: calc(-50% - var(--shift, 0px)) 0;
+  border: 6px solid transparent; border-top-color: var(--accent);
+}
+.reaction-bubble.emoji { padding: 0.15rem 0.35rem; line-height: 0; }
+@keyframes bubble {
+  from { opacity: 0; transform: translateY(6px) scale(0.8); }
+  8%, 85% { opacity: 1; transform: none; }
+  to { opacity: 0; transform: translateY(-4px); }
+}
+@media (prefers-reduced-motion: reduce) { .reaction-bubble { animation: none; } }
+/* Room to scroll the board out from under the chat button. */
+main:has(.reactions) { padding-bottom: 5rem; }
+.reactions {
+  position: fixed; z-index: 20;
+  right: max(1rem, env(safe-area-inset-right)); bottom: max(1rem, env(safe-area-inset-bottom));
+  display: flex; flex-direction: column; align-items: flex-end; gap: 0.5rem;
+}
+.reaction-toggle {
+  width: 3rem; height: 3rem; border-radius: 999px; border: none; display: grid; place-items: center;
+  background: linear-gradient(135deg, var(--accent), var(--accent-2)); color: var(--on-accent);
+  box-shadow: 0 4px 14px rgb(0 0 0 / 0.25); cursor: pointer;
+}
+.reaction-box {
+  width: min(20rem, calc(100vw - 2rem)); max-height: min(24rem, 60dvh); overflow-y: auto;
+  padding: 0.6rem; display: flex; flex-direction: column; gap: 0.5rem;
+  background: var(--card); border: 1px solid var(--line); border-radius: 14px; box-shadow: 0 8px 24px rgb(0 0 0 / 0.25);
+}
+.reaction-emoji { display: grid; grid-template-columns: repeat(8, 1fr); }
+.reaction-emoji button { border: none; background: none; padding: 0.25rem; border-radius: 8px; line-height: 0; cursor: pointer; }
+.reaction-group h3 { margin: 0 0 0.3rem; font-size: 0.75rem; font-weight: 600; color: var(--muted); text-transform: uppercase; }
+.reaction-phrases { display: flex; flex-wrap: wrap; gap: 0.3rem; }
+.reaction-phrases button {
+  border: 1px solid var(--line); background: var(--bg-2); border-radius: 999px;
+  padding: 0.3rem 0.6rem; font-size: 0.85rem; cursor: pointer;
+}
+.reaction-emoji button:hover, .reaction-phrases button:hover { background: var(--bg-2); border-color: var(--accent); }
+.reaction-box button:disabled { opacity: 0.45; cursor: wait; }
+.reaction-mute {
+  display: inline-flex; align-items: center; gap: 0.4rem; align-self: flex-start;
+  border: none; background: none; color: var(--muted); font-size: 0.85rem; padding: 0.2rem 0; cursor: pointer;
+}
+.reaction-mute[aria-pressed='true'] { color: var(--accent-2); }
+
 .board { width: 100%; border-collapse: collapse; }
 .board th { text-align: left; color: var(--muted); font-weight: 500; font-size: 0.85rem; }
 .board th, .board td { padding: 0.6rem 0.5rem; border-bottom: 1px solid var(--line); }
