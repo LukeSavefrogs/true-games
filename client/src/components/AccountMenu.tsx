@@ -48,12 +48,12 @@ export function AccountMenu() {
         title={label}
         onClick={() => setOpen((o) => !o)}
       >
-        {account ? <Avatar id={account.avatar} name={account.username} size={36} /> : <UserRound size={18} />}
+        {account ? <Avatar id={account.avatar} name={account.username} size={34} /> : <UserRound size={18} />}
         {requests > 0 && <span className="nav-badge" aria-hidden>{requests}</span>}
       </button>
       {open && (
         <div className="account-panel" id={panelId}>
-          <Link to="/account" className="account-head">
+          <Link to="/account" className="account-head" onClick={() => setOpen(false)}>
             {account ? <Avatar id={account.avatar} name={account.username} size={40} /> : <span className="account-guest"><UserRound size={20} /></span>}
             <span className="account-who">
               <b>{name}</b>
@@ -61,7 +61,7 @@ export function AccountMenu() {
             </span>
             <ChevronRight size={18} className="account-chevron" />
           </Link>
-          <Link to="/friends" className="account-row">
+          <Link to="/friends" className="account-row" onClick={() => setOpen(false)}>
             <Users size={18} /> {t`Amici`}
             {requests > 0 && <span className="account-count">{requests}</span>}
           </Link>

@@ -295,7 +295,6 @@ main:has(.reactions) { padding-bottom: 5rem; }
   position: relative; width: 38px; height: 38px; padding: 0; border-radius: 50%;
   border: 2px solid var(--card); background: var(--card); display: grid; place-items: center;
 }
-.account-toggle .avatar { --avatar-size: 34px; }
 .account-toggle.active, .account-toggle[aria-expanded='true'] { border-color: var(--accent); }
 /* Same layer as the sort menu: above the pinned players and the chat button. */
 .account-panel {
