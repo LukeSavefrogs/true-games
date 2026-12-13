@@ -1,7 +1,7 @@
 export type ThemePref = 'system' | 'light' | 'dark';
 
 const KEY = 'veroplay:theme';
-const BAR_COLOR = { light: '#f6f4ff', dark: '#14122b' };
+const BAR_COLOR = { light: '#fbf7f1', dark: '#1c1929' };
 const darkQuery = matchMedia('(prefers-color-scheme: dark)');
 
 export function getThemePref(): ThemePref {
