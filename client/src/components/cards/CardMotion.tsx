@@ -220,6 +220,8 @@ export function CardMotion({ trigger, reset, from, to, extra, className = '', ch
       g.removeAttribute('id');
       g.setAttribute('aria-hidden', 'true');
       g.classList.add('cm-ghost');
+      // Which card it lands on (for tests and debugging).
+      if (real?.dataset.card) g.dataset.for = real.dataset.card;
       Object.assign(g.style, {
         left: `${b.x - s.w / 2}px`,
         top: `${b.y - s.h / 2}px`,
