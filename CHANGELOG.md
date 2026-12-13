@@ -40,6 +40,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Optional accounts with username, email and password: guests keep playing
   as before, and registering keeps the points made on that device.
 - Changeable, unique usernames; guests can't play with an account's username.
+- Profile page with rank, points, games, win rate and favorite game.
 
 ### Changed
 

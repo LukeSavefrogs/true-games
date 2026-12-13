@@ -23,11 +23,11 @@ Apri http://localhost:5173. Il primo avvio installa le dipendenze (servizio `dep
 
 ## Punti
 
-Solo le partite online (verificate dal server): vittoria 3, pareggio 1, sconfitta 0.
+Solo le partite online (verificate dal server): vittoria 3, pareggio 1, sconfitta 0. In classifica compaiono solo i giocatori registrati (vedi [Account](#account)).
 
 ## Account
 
-L'account è facoltativo: senza accedere si gioca come ospite, con un'identità salvata nel browser. In classifica compaiono solo i giocatori registrati: i punti degli ospiti vengono comunque salvati e passano all'account se ci si registra da quel dispositivo. Dalla pagina **Accedi** (`/account`) ci si registra con nome utente, email e password; i punti già fatti come ospite su quel dispositivo passano all'account. Accedendo con lo stesso account su un altro dispositivo si ritrovano gli stessi punti.
+L'account è facoltativo: senza accedere si gioca come ospite, con un'identità salvata nel browser. In classifica compaiono solo i giocatori registrati, ma i punti degli ospiti vengono comunque salvati. Dalla pagina **Accedi** (`/account`) ci si registra con nome utente, email e password; i punti già fatti come ospite su quel dispositivo passano all'account. Da registrati la stessa pagina mostra il profilo: posizione, punti, partite, gioco preferito e modifica dello username. Accedendo con lo stesso account su un altro dispositivo si ritrovano gli stessi punti.
 
 - Lo username è univoco (senza distinguere maiuscole e minuscole) e si può cambiare dalla pagina dell'account, purché il nuovo sia libero. Con un account si gioca sempre col proprio username; un ospite non può usare lo username di un account.
 - Le password sono salvate con scrypt; dopo 10 tentativi di accesso sbagliati per 15 minuti il login viene bloccato.
@@ -78,7 +78,7 @@ Le migrazioni vanno solo avanti: una migrazione già pubblicata non si modifica 
 
 In locale le classifiche sono salvate in `data/` (esclusa da git): `dev.db` per lo sviluppo, `veroplay.db` per la condivisione pubblica. Per un backup basta copiare la cartella a container fermi.
 
-Per copiare giocatori e risultati in un altro database (vuoto):
+Per copiare giocatori, risultati e account in un altro database (vuoto):
 
 ```sh
 docker compose run --rm deps npm run db:copy -w server -- file:/app/data/veroplay.db libsql://….turso.io
