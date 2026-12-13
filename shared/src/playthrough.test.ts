@@ -5,6 +5,7 @@
 import { describe, expect, it } from 'vitest';
 import type { PlayerId, TurnBasedGame } from './game';
 import { briscola, briscolaCpuMove, briscolaView, type BriscolaState } from './games/briscola';
+import { kaboo, kabooCpuMove, type KabooState } from './games/kaboo';
 import { ludo, ludoCpuMove, type LudoState } from './games/ludo';
 import { rubamazzo, rubamazzoCpuMove, type RubamazzoState, type RubamazzoView } from './games/rubamazzo';
 import { scartino, scartinoCpuMove, scartinoView, type ScartinoState } from './games/scartino';
@@ -14,7 +15,7 @@ import { tris, trisCpuMove, type TrisState } from './games/tris';
 interface Case<S> {
   game: TurnBasedGame<S, unknown>;
   players: number[];
-  options?: Record<string, boolean>[];
+  options?: Record<string, boolean | string>[];
   cpu(s: S, player: PlayerId): unknown;
   /** Total number of cards, checked after every move. */
   cards?(s: S): number;
@@ -23,12 +24,18 @@ interface Case<S> {
 
 const ids = (n: number) => Array.from({ length: n }, (_, i) => `p${i}`);
 
-function playOut<S>(c: Case<S>, players: PlayerId[], options?: Record<string, boolean>) {
+function playOut<S>(c: Case<S>, players: PlayerId[], options?: Record<string, boolean | string>) {
   let s = c.game.setup(players, options);
   for (let moves = 0; moves < 20_000; moves++) {
     const result = c.game.result(s);
     if (result) return { s, result, moves };
     const player = c.game.currentPlayer(s);
+    // Nobody's turn (e.g. everyone looking at their cards): the time limit passes.
+    const at = c.game.deadline?.(s) ?? null;
+    if (player === null && at !== null) {
+      s = c.game.expire!(s, at);
+      continue;
+    }
     expect(player).not.toBeNull();
     const check = c.game.checkMove(s, c.cpu(s, player!), player!);
     if (!check.ok) throw new Error(`${c.game.id}: CPU move rejected: ${check.error}`);
@@ -81,6 +88,14 @@ const cases = [
     cards: (s: ScartinoState) => s.deck.length + s.discard.length + s.hands.flat().length,
     total: 108,
   } satisfies Case<ScartinoState>,
+  {
+    game: kaboo,
+    players: [2, 3, 4],
+    options: [{}, { length: '50' }],
+    cpu: (s: KabooState, p: PlayerId) => kabooCpuMove(s, p, s.hand % 2 ? 'facile' : 'difficile'),
+    cards: (s: KabooState) => s.deck.length + s.discard.length + s.slots.flat().filter(Boolean).length + (s.drawn ? 1 : 0),
+    total: 54,
+  } satisfies Case<KabooState>,
 ] as Case<unknown>[];
 
 describe.each(cases.map((c) => [c.game.id, c] as const))('%s played to the end', (_, c) => {
