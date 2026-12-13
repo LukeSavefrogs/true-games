@@ -15,11 +15,17 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   and J–Q, throw matching cards with the quick discard and call "Kaboo!"
   with the lowest total. Single hand or to 50 or 100 points, with or
   without a time limit per move.
+- Forza Quattro: online 1 vs 1 (with points and missions), against the
+  computer (three levels, no points) or two on one device. Three modes
+  (classic 7×6, big 8×7 or 9×7 grid, row removal) and a choice of time:
+  no limit, a limit per move or a clock for each player.
 - Watercolor illustration for every game, shown in the catalogue cards and
   on the game page.
 - Illustrated rules for every game, in three sections (goal, how to play,
   how to win) with card, board and icon examples. A "Regole" button opens
   them before the game; during the game a small link in the corner does.
+- Link previews: shared links show a card with the logo, the TRUESAVE
+  wordmark and the tagline (Open Graph and Twitter tags).
 
 ### Changed
 

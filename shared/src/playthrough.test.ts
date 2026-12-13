@@ -6,6 +6,7 @@ import { describe, expect, it } from 'vitest';
 import type { PlayerId, TurnBasedGame } from './game';
 import { briscola, briscolaCpuMove, briscolaView, type BriscolaState } from './games/briscola';
 import { kaboo, kabooCpuMove, type KabooState } from './games/kaboo';
+import { forza4, forza4CpuMove, type Forza4State } from './games/forza4';
 import { ludo, ludoCpuMove, type LudoState } from './games/ludo';
 import { rubamazzo, rubamazzoCpuMove, type RubamazzoState, type RubamazzoView } from './games/rubamazzo';
 import { scartino, scartinoCpuMove, scartinoView, type ScartinoState } from './games/scartino';
@@ -96,6 +97,12 @@ const cases = [
     cards: (s: KabooState) => s.deck.length + s.discard.length + s.slots.flat().filter(Boolean).length + (s.drawn ? 1 : 0),
     total: 54,
   } satisfies Case<KabooState>,
+  {
+    game: forza4,
+    players: [2],
+    options: [{}, { mode: 'big', size: '8x7' }, { mode: 'big', size: '9x7' }, { mode: 'remove' }],
+    cpu: (s: Forza4State) => ({ col: forza4CpuMove(s, 2, 0.3) }),
+  } satisfies Case<Forza4State>,
 ] as Case<unknown>[];
 
 describe.each(cases.map((c) => [c.game.id, c] as const))('%s played to the end', (_, c) => {

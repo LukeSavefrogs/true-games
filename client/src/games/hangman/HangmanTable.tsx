@@ -3,7 +3,8 @@ import type { HangmanBoardView, HangmanView } from '@veroplay/shared';
 import type { ReactNode } from 'react';
 import { tr } from '../../i18n';
 import { HangmanDrawing } from './HangmanDrawing';
-import { HangmanKeyboard, HangmanWord, hitsOf, MissCount, TimerChip, useCountdown } from './HangmanParts';
+import { TimerChip, useCountdown } from '../../components/TimerChip';
+import { HangmanKeyboard, HangmanWord, hitsOf, MissCount } from './HangmanParts';
 import './hangman.css';
 
 interface Props {

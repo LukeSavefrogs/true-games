@@ -14,7 +14,7 @@ import { Eye, Megaphone, PartyPopper, Repeat2, Timer, Zap } from 'lucide-react';
 import { useEffect, useState, type ReactNode } from 'react';
 import { TurnBanner } from '../../components/TurnBanner';
 import { listNames, tr } from '../../i18n';
-import { useCountdown } from '../hangman/HangmanParts';
+import { useCountdown } from '../../components/TimerChip';
 import { CardBack, CardFace, cardName } from './KabooCard';
 
 /** Color of each seat at the table. */

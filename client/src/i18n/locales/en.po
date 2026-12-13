@@ -122,8 +122,8 @@ msgstr "You can't add yourself"
 
 #. js-lingui-explicit-id
 #: ../server/src/db.ts:403
-#: ../server/src/index.ts:325
-#: ../server/src/index.ts:347
+#: ../server/src/index.ts:334
+#: ../server/src/index.ts:356
 msgid "Giocatore non trovato"
 msgstr "Player not found"
 
@@ -143,92 +143,92 @@ msgid "Hai raggiunto il limite di amici"
 msgstr "You have reached the friends limit"
 
 #. js-lingui-explicit-id
-#: ../server/src/index.ts:157
+#: ../server/src/index.ts:166
 msgid "\"{name}\" è il nome di un account: accedi o scegli un altro nome"
 msgstr "\"{name}\" is the name of an account: log in or choose another name"
 
 #. js-lingui-explicit-id
-#: ../server/src/index.ts:245
+#: ../server/src/index.ts:254
 msgid "Classifica non disponibile"
 msgstr "Leaderboard unavailable"
 
 #. js-lingui-explicit-id
-#: ../server/src/index.ts:254
+#: ../server/src/index.ts:263
 msgid "Statistiche non disponibili"
 msgstr "Statistics unavailable"
 
 #. js-lingui-explicit-id
-#: ../server/src/index.ts:264
+#: ../server/src/index.ts:273
 msgid "Missioni non disponibili"
 msgstr "Missions unavailable"
 
 #. js-lingui-explicit-id
-#: ../server/src/index.ts:273
+#: ../server/src/index.ts:282
 msgid "Preferiti non disponibili"
 msgstr "Favorites unavailable"
 
 #. js-lingui-explicit-id
-#: ../server/src/index.ts:278
+#: ../server/src/index.ts:287
 msgid "Gioco non valido"
 msgstr "Invalid game"
 
 #. js-lingui-explicit-id
-#: ../server/src/index.ts:284
+#: ../server/src/index.ts:293
 msgid "Preferito non salvato, riprova"
 msgstr "Favorite not saved, try again"
 
 #. js-lingui-explicit-id
-#: ../server/src/index.ts:293
+#: ../server/src/index.ts:302
 msgid "Accedi per avere degli amici"
 msgstr "Log in to have friends"
 
 #. js-lingui-explicit-id
-#: ../server/src/index.ts:308
+#: ../server/src/index.ts:317
 msgid "Amici non disponibili"
 msgstr "Friends unavailable"
 
 #. js-lingui-explicit-id
-#: ../server/src/index.ts:316
+#: ../server/src/index.ts:325
 msgid "Ricerca non disponibile"
 msgstr "Search unavailable"
 
 #. js-lingui-explicit-id
-#: ../server/src/index.ts:323
+#: ../server/src/index.ts:332
 msgid "Richiesta non inviata, riprova"
 msgstr "Request not sent, try again"
 
 #. js-lingui-explicit-id
-#: ../server/src/index.ts:334
+#: ../server/src/index.ts:343
 msgid "Risposta non salvata, riprova"
 msgstr "Answer not saved, try again"
 
 #. js-lingui-explicit-id
-#: ../server/src/index.ts:337
+#: ../server/src/index.ts:346
 msgid "Richiesta non trovata"
 msgstr "Request not found"
 
 #. js-lingui-explicit-id
-#: ../server/src/index.ts:345
+#: ../server/src/index.ts:354
 msgid "Amico non rimosso, riprova"
 msgstr "Friend not removed, try again"
 
 #. js-lingui-explicit-id
-#: ../server/src/index.ts:355
+#: ../server/src/index.ts:364
 msgid "Invito non inviato, riprova"
 msgstr "Invite not sent, try again"
 
 #. js-lingui-explicit-id
-#: ../server/src/index.ts:357
+#: ../server/src/index.ts:366
 msgid "Puoi invitare solo i tuoi amici"
 msgstr "You can only invite your friends"
 
 #. js-lingui-explicit-id
-#: ../server/src/index.ts:359
+#: ../server/src/index.ts:368
 msgid "Il tuo amico non è online"
 msgstr "Your friend isn't online"
 
 #. js-lingui-explicit-id
-#: ../server/src/index.ts:360
+#: ../server/src/index.ts:369
 msgid "Il tuo amico sta già giocando"
 msgstr "Your friend is already playing"
 
@@ -477,6 +477,7 @@ msgstr "Shows the points taken during the game."
 
 #. js-lingui-explicit-id
 #: ../shared/src/games/briscola.ts:146
+#: ../shared/src/games/forza4.ts:248
 #: ../shared/src/games/hangman.ts:248
 #: ../shared/src/games/kaboo.ts:328
 #: ../shared/src/games/ludo.ts:111
@@ -489,6 +490,7 @@ msgstr "The game is over"
 
 #. js-lingui-explicit-id
 #: ../shared/src/games/briscola.ts:147
+#: ../shared/src/games/forza4.ts:249
 #: ../shared/src/games/kaboo.ts:355
 #: ../shared/src/games/ludo.ts:112
 #: ../shared/src/games/rubamazzo.ts:193
@@ -500,6 +502,7 @@ msgstr "It's not your turn"
 
 #. js-lingui-explicit-id
 #: ../shared/src/games/briscola.ts:149
+#: ../shared/src/games/forza4.ts:254
 #: ../shared/src/games/hangman.ts:256
 #: ../shared/src/games/kaboo.ts:331
 #: ../shared/src/games/kaboo.ts:408
@@ -532,6 +535,87 @@ msgstr "Invalid card"
 #: ../shared/src/games/scopa.ts:292
 msgid "Non hai questa carta"
 msgstr "You don't have this card"
+
+#. js-lingui-explicit-id
+#: ../shared/src/games/forza4.ts:21
+#: ../shared/src/games/hangman.ts:68
+msgid "Modalità"
+msgstr "Mode"
+
+#. js-lingui-explicit-id
+#: ../shared/src/games/forza4.ts:24
+msgid "Classica (7×6)"
+msgstr "Classic (7×6)"
+
+#. js-lingui-explicit-id
+#: ../shared/src/games/forza4.ts:25
+msgid "Griglia grande"
+msgstr "Big grid"
+
+#. js-lingui-explicit-id
+#: ../shared/src/games/forza4.ts:26
+msgid "Rimozione riga"
+msgstr "Row removal"
+
+#. js-lingui-explicit-id
+#: ../shared/src/games/forza4.ts:31
+msgid "Dimensioni della griglia"
+msgstr "Grid size"
+
+#. js-lingui-explicit-id
+#: ../shared/src/games/forza4.ts:34
+msgid "8 colonne × 7 righe"
+msgstr "8 columns × 7 rows"
+
+#. js-lingui-explicit-id
+#: ../shared/src/games/forza4.ts:35
+msgid "9 colonne × 7 righe"
+msgstr "9 columns × 7 rows"
+
+#. js-lingui-explicit-id
+#: ../shared/src/games/forza4.ts:41
+#: ../shared/src/games/hangman.ts:48
+#: ../shared/src/games/kaboo.ts:51
+msgid "Tempo"
+msgstr "Time"
+
+#. js-lingui-explicit-id
+#: ../shared/src/games/forza4.ts:44
+#: ../shared/src/games/hangman.ts:52
+#: ../shared/src/games/kaboo.ts:54
+msgid "Senza limiti"
+msgstr "No limits"
+
+#. js-lingui-explicit-id
+#: ../shared/src/games/forza4.ts:45
+#: ../shared/src/games/kaboo.ts:55
+msgid "A tempo: 15 secondi per mossa"
+msgstr "Timed: 15 seconds per move"
+
+#. js-lingui-explicit-id
+#: ../shared/src/games/forza4.ts:46
+msgid "A tempo: 30 secondi per mossa"
+msgstr "Timed: 30 seconds per move"
+
+#. js-lingui-explicit-id
+#: ../shared/src/games/forza4.ts:47
+msgid "A tempo: 3 minuti a testa"
+msgstr "Timed: 3 minutes each"
+
+#. js-lingui-explicit-id
+#: ../shared/src/games/forza4.ts:48
+msgid "A tempo: 5 minuti a testa"
+msgstr "Timed: 5 minutes each"
+
+#. js-lingui-explicit-id
+#: ../shared/src/games/forza4.ts:251
+msgid "Tempo scaduto"
+msgstr "Time's up"
+
+#. js-lingui-explicit-id
+#: ../shared/src/games/forza4.ts:256
+msgid "Colonna piena"
+msgstr "Column full"
 
 #. js-lingui-explicit-id
 #: ../shared/src/games/hangman.ts:21
@@ -584,18 +668,6 @@ msgid "Spagnolo"
 msgstr "Spanish"
 
 #. js-lingui-explicit-id
-#: ../shared/src/games/hangman.ts:48
-#: ../shared/src/games/kaboo.ts:51
-msgid "Tempo"
-msgstr "Time"
-
-#. js-lingui-explicit-id
-#: ../shared/src/games/hangman.ts:52
-#: ../shared/src/games/kaboo.ts:54
-msgid "Senza limiti"
-msgstr "No limits"
-
-#. js-lingui-explicit-id
 #: ../shared/src/games/hangman.ts:53
 msgid "A tempo: 20 secondi per lettera"
 msgstr "Timed: 20 seconds per letter"
@@ -614,11 +686,6 @@ msgstr "Show the first and last letter"
 #: ../shared/src/games/hangman.ts:61
 msgid "Altrimenti la parola parte completamente nascosta."
 msgstr "Otherwise the word starts completely hidden."
-
-#. js-lingui-explicit-id
-#: ../shared/src/games/hangman.ts:68
-msgid "Modalità"
-msgstr "Mode"
 
 #. js-lingui-explicit-id
 #: ../shared/src/games/hangman.ts:71
@@ -700,11 +767,6 @@ msgstr "To 50 points"
 #: ../shared/src/games/kaboo.ts:45
 msgid "A punti: 100"
 msgstr "To 100 points"
-
-#. js-lingui-explicit-id
-#: ../shared/src/games/kaboo.ts:55
-msgid "A tempo: 15 secondi per mossa"
-msgstr "Timed: 15 seconds per move"
 
 #. js-lingui-explicit-id
 #: ../shared/src/games/kaboo.ts:56
@@ -1529,6 +1591,7 @@ msgstr "Theme: dark"
 
 #: src/components/TurnBanner.tsx:42
 #: src/games/briscola/BriscolaTable.tsx:70
+#: src/games/forza4/Forza4Table.tsx:56
 #: src/games/rubamazzo/RubamazzoTable.tsx:128
 #: src/games/scartino/ScartinoTable.tsx:101
 #: src/games/tris/TrisLocal.tsx:67
@@ -1537,6 +1600,7 @@ msgid "Tocca a te"
 msgstr "Your turn"
 
 #: src/components/TurnBanner.tsx:42
+#: src/games/forza4/Forza4Table.tsx:56
 msgid "Tocca a {name}"
 msgstr "{name}'s turn"
 
@@ -1716,6 +1780,7 @@ msgstr "With 4 players you play in pairs: 1st with 3rd, 2nd with 4th."
 #: src/games/briscola/BriscolaLocal.tsx:63
 #: src/games/briscola/BriscolaTable.tsx:49
 #: src/games/briscola/BriscolaTable.tsx:84
+#: src/games/forza4/Forza4Local.tsx:74
 #: src/games/kaboo/KabooLocal.tsx:89
 #: src/games/kaboo/KabooTable.tsx:65
 #: src/games/kaboo/KabooTable.tsx:236
@@ -1736,6 +1801,8 @@ msgid "Compagno"
 msgstr "Partner"
 
 #: src/games/briscola/BriscolaLocal.tsx:68
+#: src/games/forza4/Forza4Local.tsx:75
+#: src/games/forza4/Forza4Local.tsx:75
 #: src/games/rubamazzo/RubamazzoLocal.tsx:66
 #: src/games/scartino/ScartinoLocal.tsx:79
 #: src/games/scopa/ScopaLocal.tsx:69
@@ -1756,6 +1823,7 @@ msgid "Tocca per vedere le carte"
 msgstr "Tap to see the cards"
 
 #: src/games/briscola/BriscolaLocal.tsx:127
+#: src/games/forza4/Forza4Local.tsx:141
 #: src/games/rubamazzo/RubamazzoLocal.tsx:125
 #: src/games/tris/TrisLocal.tsx:87
 msgid "Pari"
@@ -1920,6 +1988,169 @@ msgstr "Swords"
 msgid "Bastoni"
 msgstr "Clubs"
 
+#: src/games/forza4/Forza4Board.tsx:6
+#: src/games/scartino/ScartinoCard.tsx:9
+msgid "rosa"
+msgstr "Pink"
+
+#: src/games/forza4/Forza4Board.tsx:6
+msgid "giallo"
+msgstr "yellow"
+
+#: src/games/forza4/Forza4Board.tsx:51
+msgid "Colonna {n}: piena"
+msgstr "Column {n}: full"
+
+#: src/games/forza4/Forza4Board.tsx:51
+msgid "Colonna {n}"
+msgstr "Column {n}"
+
+#: src/games/forza4/Forza4Local.tsx:28
+#: src/games/tris/TrisLocal.tsx:14
+msgid "facile"
+msgstr "easy"
+
+#: src/games/forza4/Forza4Local.tsx:29
+#: src/games/tris/TrisLocal.tsx:14
+msgid "media"
+msgstr "medium"
+
+#: src/games/forza4/Forza4Local.tsx:30
+msgid "difficile"
+msgstr "hard"
+
+#: src/games/forza4/Forza4Local.tsx:43
+#: src/games/hangman/HangmanLocal.tsx:34
+#: src/games/kaboo/KabooLocal.tsx:41
+msgid "Allenamento contro il computer"
+msgstr "Practice against the computer"
+
+#: src/games/forza4/Forza4Local.tsx:43
+msgid "Partita a due sullo stesso dispositivo"
+msgstr "Two players on the same device"
+
+#: src/games/forza4/Forza4Local.tsx:45
+#: src/games/kaboo/KabooLocal.tsx:43
+msgid "Difficoltà"
+msgstr "Difficulty"
+
+#: src/games/forza4/Forza4Local.tsx:55
+#: src/games/hangman/HangmanLocal.tsx:38
+msgid "Inizia"
+msgstr "Start"
+
+#: src/games/forza4/Forza4Local.tsx:152
+#: src/games/hangman/HangmanLocal.tsx:96
+msgid "Tempo scaduto"
+msgstr "Time's up"
+
+#: src/games/forza4/Forza4Local.tsx:156
+#: src/games/hangman/HangmanLocal.tsx:105
+#: src/games/kaboo/KabooLocal.tsx:159
+msgid "Cambia opzioni"
+msgstr "Change options"
+
+#: src/games/forza4/Forza4Local.tsx:158
+#: src/games/hangman/HangmanLocal.tsx:107
+#: src/games/kaboo/KabooLocal.tsx:161
+msgid "Le partite contro il computer non assegnano punti in classifica."
+msgstr "Games against the computer don't award leaderboard points."
+
+#: src/games/forza4/Forza4Rules.tsx:28
+msgid "Mettere in fila quattro dischi del tuo colore prima dell'avversario."
+msgstr "Line up four discs of your color before your opponent."
+
+#: src/games/forza4/Forza4Rules.tsx:32
+msgid "Si gioca in due su una griglia verticale: uno ha i dischi <0>rosa</0>, l'altro quelli <1>gialli</1>. Comincia il rosa, poi a turno ognuno sceglie una colonna e il disco cade fino al posto libero più in basso."
+msgstr "Two players share an upright grid: one has the <0>pink</0> discs, the other the <1>yellow</1> ones. Pink goes first, then in turn each player picks a column and the disc falls to the lowest free spot."
+
+#: src/games/forza4/Forza4Rules.tsx:37
+msgid "Il disco scende sempre fino in fondo alla colonna, sopra quelli già caduti."
+msgstr "The disc always falls to the bottom of the column, on top of those already there."
+
+#: src/games/forza4/Forza4Rules.tsx:42
+msgid "Prima della partita si sceglie la modalità:"
+msgstr "Before the game you choose the mode:"
+
+#: src/games/forza4/Forza4Rules.tsx:45
+msgid "<0>Classica</0>: la griglia di sempre, 7 colonne per 6 righe."
+msgstr "<0>Classic</0>: the usual grid, 7 columns by 6 rows."
+
+#: src/games/forza4/Forza4Rules.tsx:50
+msgid "<0>Griglia grande</0>: 8 o 9 colonne per 7 righe, per partite più lunghe e strategiche."
+msgstr "<0>Big grid</0>: 8 or 9 columns by 7 rows, for longer and more strategic games."
+
+#: src/games/forza4/Forza4Rules.tsx:55
+msgid "<0>Rimozione riga</0>: quando la riga più in basso si riempie del tutto, di qualsiasi colore, sparisce e tutti i dischi sopra scendono di un posto."
+msgstr "<0>Row removal</0>: when the bottom row is completely full, whatever the colors, it disappears and all the discs above drop down one spot."
+
+#: src/games/forza4/Forza4Rules.tsx:61
+msgid "Rimozione riga: la riga piena sparisce e i dischi sopra scendono."
+msgstr "Row removal: the full row disappears and the discs above drop down."
+
+#: src/games/forza4/Forza4Rules.tsx:68
+msgid "Si sceglie anche il tempo:"
+msgstr "You also choose the time:"
+
+#: src/games/forza4/Forza4Rules.tsx:70
+msgid "senza limiti;"
+msgstr "no limit;"
+
+#: src/games/forza4/Forza4Rules.tsx:71
+msgid "un tempo per ogni mossa: se finisce, il disco va in una colonna a caso;"
+msgstr "a time for each move: if it runs out, the disc goes in a random column;"
+
+#: src/games/forza4/Forza4Rules.tsx:72
+msgid "alcuni minuti a testa, come negli scacchi: il tuo orologio scorre solo nel tuo turno e chi resta senza tempo perde."
+msgstr "a few minutes each, as in chess: your clock only runs on your turn and whoever runs out of time loses."
+
+#: src/games/forza4/Forza4Rules.tsx:78
+msgid "Vince chi mette in fila per primo quattro dischi del suo colore: in orizzontale, in verticale o in diagonale."
+msgstr "The first to line up four discs of their color wins: horizontally, vertically or diagonally."
+
+#: src/games/forza4/Forza4Rules.tsx:79
+msgid "Quattro in fila in orizzontale, in verticale e in diagonale."
+msgstr "Four in a row horizontally, vertically and diagonally."
+
+#: src/games/forza4/Forza4Rules.tsx:84
+msgid "Se la griglia si riempie senza nessuna fila di quattro, la partita finisce in pareggio."
+msgstr "If the grid fills up without any line of four, the game is a draw."
+
+#: src/games/forza4/Forza4Rules.tsx:85
+msgid "Con la rimozione della riga la griglia non si riempie mai: dopo {limit} mosse senza un vincitore (il doppio delle caselle) è pareggio."
+msgstr "With row removal the grid never fills up: after {limit} moves without a winner (twice the number of spots) it's a draw."
+
+#: src/games/forza4/Forza4Table.tsx:35
+#: src/games/hangman/HangmanOnline.tsx:19
+msgid "{name} (tu)"
+msgstr "{name} (you)"
+
+#: src/games/forza4/Forza4Table.tsx:38
+msgid "Tempo scaduto: disco in una colonna a caso"
+msgstr "Time's up: disc dropped in a random column"
+
+#: src/games/forza4/Forza4Table.tsx:39
+msgid "Riga completa: eliminata!"
+msgstr "Row complete: removed!"
+
+#: src/games/forza4/Forza4Table.tsx:40
+#: src/games/hangman/HangmanOnline.tsx:96
+msgid "Tempo scaduto!"
+msgstr "Time's up!"
+
+#: src/games/forza4/Forza4Table.tsx:49
+msgid "Tempo di {name}"
+msgstr "{name}'s time"
+
+#: src/games/forza4/Forza4Table.tsx:58
+#: src/games/kaboo/KabooTable.tsx:192
+msgid "Tempo per la mossa"
+msgstr "Time for the move"
+
+#: src/games/forza4/Forza4Table.tsx:62
+msgid "{left, plural, one {Ultima mossa prima del pareggio} other {# mosse prima del pareggio}}"
+msgstr "{left, plural, one {Last move before the draw} other {# moves before the draw}}"
+
 #: src/games/hangman/HangmanDrawing.tsx:9
 msgid "Testa"
 msgstr "Head"
@@ -1948,18 +2179,9 @@ msgstr "Left leg"
 msgid "Errori: {misses} su {max}"
 msgstr "Mistakes: {misses} of {max}"
 
-#: src/games/hangman/HangmanLocal.tsx:34
-#: src/games/kaboo/KabooLocal.tsx:41
-msgid "Allenamento contro il computer"
-msgstr "Practice against the computer"
-
 #: src/games/hangman/HangmanLocal.tsx:35
 msgid "Il computer sceglie una parola a caso: indovinala prima di sbagliare 6 lettere."
 msgstr "The computer picks a random word: guess it before you get 6 letters wrong."
-
-#: src/games/hangman/HangmanLocal.tsx:38
-msgid "Inizia"
-msgstr "Start"
 
 #: src/games/hangman/HangmanLocal.tsx:86
 #: src/games/kaboo/KabooLocal.tsx:152
@@ -1976,10 +2198,6 @@ msgid "Hai indovinato la parola"
 msgstr "You guessed the word"
 
 #: src/games/hangman/HangmanLocal.tsx:96
-msgid "Tempo scaduto"
-msgstr "Time's up"
-
-#: src/games/hangman/HangmanLocal.tsx:96
 msgid "Impiccato!"
 msgstr "Hanged!"
 
@@ -1988,20 +2206,6 @@ msgstr "Hanged!"
 #: src/games/hangman/HangmanOnline.tsx:97
 msgid "La parola era <0>{0}</0>"
 msgstr "The word was <0>{0}</0>"
-
-#: src/games/hangman/HangmanLocal.tsx:105
-#: src/games/kaboo/KabooLocal.tsx:159
-msgid "Cambia opzioni"
-msgstr "Change options"
-
-#: src/games/hangman/HangmanLocal.tsx:107
-#: src/games/kaboo/KabooLocal.tsx:161
-msgid "Le partite contro il computer non assegnano punti in classifica."
-msgstr "Games against the computer don't award leaderboard points."
-
-#: src/games/hangman/HangmanOnline.tsx:19
-msgid "{name} (tu)"
-msgstr "{name} (you)"
 
 #: src/games/hangman/HangmanOnline.tsx:29
 msgid "{name} sta scegliendo la parola…"
@@ -2031,10 +2235,6 @@ msgstr "Simultaneous challenge: find the word first!"
 #: src/games/hangman/HangmanOnline.tsx:70
 msgid "Sfida simultanea"
 msgstr "Simultaneous challenge"
-
-#: src/games/hangman/HangmanOnline.tsx:96
-msgid "Tempo scaduto!"
-msgstr "Time's up!"
 
 #: src/games/hangman/HangmanOnline.tsx:123
 msgid "Scegli la parola segreta"
@@ -2076,19 +2276,19 @@ msgstr "Confirm the word"
 msgid "Parola a caso"
 msgstr "Random word"
 
-#: src/games/hangman/HangmanParts.tsx:49
+#: src/games/hangman/HangmanParts.tsx:16
 msgid "Parola da indovinare"
 msgstr "Word to guess"
 
-#: src/games/hangman/HangmanParts.tsx:100
+#: src/games/hangman/HangmanParts.tsx:67
 msgid "{l}, presente"
 msgstr "{l}, in the word"
 
-#: src/games/hangman/HangmanParts.tsx:100
+#: src/games/hangman/HangmanParts.tsx:67
 msgid "{l}, assente"
 msgstr "{l}, not in the word"
 
-#: src/games/hangman/HangmanParts.tsx:116
+#: src/games/hangman/HangmanParts.tsx:83
 msgid "Errori {misses} su {max}"
 msgstr "Mistakes {misses} of {max}"
 
@@ -2156,113 +2356,122 @@ msgstr "<0>No time limits</0>, or <1>timed</1>: {letterSeconds} seconds for each
 msgid "A tempo, chi scrive la parola ha {chooseSeconds} secondi: poi la sceglie il sistema."
 msgstr "When timed, whoever writes the word has {chooseSeconds} seconds: then the system picks it."
 
-#: src/games/hangman/HangmanTable.tsx:27
+#: src/games/hangman/HangmanTable.tsx:28
 msgid "Indizio: {hint}"
 msgstr "Hint: {hint}"
 
-#: src/games/hangman/HangmanTable.tsx:27
+#: src/games/hangman/HangmanTable.tsx:28
 msgid "Categoria: {category}"
 msgstr "Category: {category}"
 
-#: src/games/hangman/HangmanTable.tsx:38
+#: src/games/hangman/HangmanTable.tsx:39
 msgid "Tempo per la lettera"
 msgstr "Time for the letter"
 
-#: src/games/hangman/HangmanTable.tsx:39
+#: src/games/hangman/HangmanTable.tsx:40
 msgid "Tempo per la parola"
 msgstr "Time for the word"
 
-#: src/games/hangman/HangmanTable.tsx:56
+#: src/games/hangman/HangmanTable.tsx:57
 msgid "{found}/{total} lettere · {misses} errori"
 msgstr "{found}/{total} letters · {misses} mistakes"
 
-#: src/games/index.ts:70
+#: src/games/index.ts:74
 msgid "Tris"
 msgstr "Tic-Tac-Toe"
 
-#: src/games/index.ts:73
+#: src/games/index.ts:77
 msgid "Tre in fila e hai vinto."
 msgstr "Three in a row and you win."
 
-#: src/games/index.ts:74
-#: src/games/index.ts:152
+#: src/games/index.ts:78
+#: src/games/index.ts:156
+#: src/games/index.ts:182
 #: src/games/scopa/ScopaLocal.tsx:26
 msgid "2 giocatori"
 msgstr "2 players"
 
-#: src/games/index.ts:83
+#: src/games/index.ts:87
 msgid "Ludo"
 msgstr "Ludo"
 
-#: src/games/index.ts:86
+#: src/games/index.ts:90
 msgid "Tira il dado e porta a casa le tue pedine."
 msgstr "Roll the die and bring your pawns home."
 
-#: src/games/index.ts:87
-#: src/games/index.ts:100
-#: src/games/index.ts:165
+#: src/games/index.ts:91
+#: src/games/index.ts:104
+#: src/games/index.ts:169
 msgid "2–4 giocatori"
 msgstr "2–4 players"
 
-#: src/games/index.ts:96
+#: src/games/index.ts:100
 msgid "Rubamazzo"
 msgstr "Rubamazzo"
 
-#: src/games/index.ts:99
+#: src/games/index.ts:103
 msgid "Gioca la carta giusta e ruba il mazzetto agli altri."
 msgstr "Play the right card and steal the others’ piles."
 
-#: src/games/index.ts:109
+#: src/games/index.ts:113
 msgid "Scopa"
 msgstr "Scopa"
 
-#: src/games/index.ts:112
+#: src/games/index.ts:116
 msgid "Prendi le carte dalla tavola e fai scopa."
 msgstr "Capture the cards on the table and sweep it clean."
 
-#: src/games/index.ts:113
+#: src/games/index.ts:117
 msgid "2 o 4 giocatori"
 msgstr "2 or 4 players"
 
-#: src/games/index.ts:122
+#: src/games/index.ts:126
 msgid "Briscola"
 msgstr "Briscola"
 
-#: src/games/index.ts:125
+#: src/games/index.ts:129
 msgid "Il classico con le carte italiane: supera i 60 punti."
 msgstr "The classic with Italian cards: score over 60 points."
 
-#: src/games/index.ts:126
+#: src/games/index.ts:130
 msgid "2 o 4 giocatori (a coppie)"
 msgstr "2 or 4 players (in pairs)"
 
-#: src/games/index.ts:135
+#: src/games/index.ts:139
 msgid "Scartino"
 msgstr "Scartino"
 
-#: src/games/index.ts:138
+#: src/games/index.ts:142
 msgid "Scarta per colore o numero e grida «Scartino!»."
 msgstr "Discard by colour or number and shout “Scartino!”."
 
-#: src/games/index.ts:139
+#: src/games/index.ts:143
 msgid "2–6 giocatori"
 msgstr "2–6 players"
 
-#: src/games/index.ts:148
+#: src/games/index.ts:152
 msgid "L'Impiccato"
 msgstr "Hangman"
 
-#: src/games/index.ts:151
+#: src/games/index.ts:155
 msgid "Indovina la parola prima che l’omino sia completo."
 msgstr "Guess the word before the little man is complete."
 
-#: src/games/index.ts:161
+#: src/games/index.ts:165
 msgid "Kaboo"
 msgstr "Kaboo"
 
-#: src/games/index.ts:164
+#: src/games/index.ts:168
 msgid "Ricorda le tue carte coperte e grida «Kaboo!» col totale più basso."
 msgstr "Remember your face-down cards and shout “Kaboo!” with the lowest total."
+
+#: src/games/index.ts:178
+msgid "Forza Quattro"
+msgstr "Four in a Row"
+
+#: src/games/index.ts:181
+msgid "Fai cadere i dischi e mettine quattro in fila."
+msgstr "Drop the discs and line up four of them."
 
 #: src/games/kaboo/KabooCard.tsx:10
 msgid "cuori"
@@ -2316,10 +2525,6 @@ msgstr "Medium"
 #: src/games/kaboo/KabooLocal.tsx:24
 msgid "Difficile"
 msgstr "Hard"
-
-#: src/games/kaboo/KabooLocal.tsx:43
-msgid "Difficoltà"
-msgstr "Difficulty"
 
 #: src/games/kaboo/KabooLocal.tsx:55
 msgid "1 contro 1"
@@ -2584,10 +2789,6 @@ msgstr "Time to look"
 #: src/games/kaboo/KabooTable.tsx:192
 msgid "Prossima mano tra"
 msgstr "Next hand in"
-
-#: src/games/kaboo/KabooTable.tsx:192
-msgid "Tempo per la mossa"
-msgstr "Time for the move"
 
 #: src/games/kaboo/KabooTable.tsx:210
 msgid "Carta coperta {n} di {name}"
@@ -2991,10 +3192,6 @@ msgstr "Game over"
 #: src/games/scartino/ScartinoCard.tsx:9
 msgid "viola"
 msgstr "Purple"
-
-#: src/games/scartino/ScartinoCard.tsx:9
-msgid "rosa"
-msgstr "Pink"
 
 #: src/games/scartino/ScartinoCard.tsx:9
 msgid "ciano"
@@ -3516,14 +3713,6 @@ msgstr "Square {n}: {mark}"
 #: src/games/tris/TrisBoard.tsx:35
 msgid "Casella {n}"
 msgstr "Square {n}"
-
-#: src/games/tris/TrisLocal.tsx:14
-msgid "facile"
-msgstr "easy"
-
-#: src/games/tris/TrisLocal.tsx:14
-msgid "media"
-msgstr "medium"
 
 #: src/games/tris/TrisLocal.tsx:14
 msgid "impossibile"
