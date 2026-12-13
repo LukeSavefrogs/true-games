@@ -1017,16 +1017,16 @@ msgstr "Nascondi password"
 msgid "Mostra password"
 msgstr "Mostra password"
 
-#: src/components/Reactions.tsx:115
-#: src/components/Reactions.tsx:149
+#: src/components/Reactions.tsx:119
+#: src/components/Reactions.tsx:153
 msgid "Reazioni"
 msgstr "Reazioni"
 
-#: src/components/Reactions.tsx:140
+#: src/components/Reactions.tsx:144
 msgid "Reazioni degli altri silenziate"
 msgstr "Reazioni degli altri silenziate"
 
-#: src/components/Reactions.tsx:140
+#: src/components/Reactions.tsx:144
 msgid "Silenzia le reazioni degli altri"
 msgstr "Silenzia le reazioni degli altri"
 
