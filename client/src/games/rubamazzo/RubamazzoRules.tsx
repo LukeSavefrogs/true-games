@@ -51,7 +51,7 @@ export function RubamazzoRules() {
             <li>{t`Altrimenti la carta resta in tavola.`}</li>
           </ol>
           <p>
-            {t`Con le regole base, se puoi rubare o prendere devi farlo. Quando tutti finiscono le carte se ne distribuiscono altre 3, finché c'è mazzo. Prima della partita puoi scegliere alcune varianti.`}
+            {t`Con le regole base, se puoi rubare devi farlo (rubare viene prima di prendere) e se puoi prendere non puoi lasciare la carta in tavola. Quando tutti finiscono le carte se ne distribuiscono altre 3, finché c'è mazzo. Prima della partita puoi scegliere alcune varianti.`}
           </p>
         </>
       }

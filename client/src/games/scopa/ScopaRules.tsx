@@ -50,7 +50,7 @@ export function ScopaRules() {
             <li>{t`1 punto a chi ha preso più carte (più di 20);`}</li>
             <li>{t`1 punto a chi ha preso più denari (più di 5);`}</li>
             <li>{t`1 punto a chi ha il settebello, il 7 di denari;`}</li>
-            <li>{t`1 punto a chi fa la primiera migliore, con i 7, i 6 e gli assi dei quattro semi.`}</li>
+            <li>{t`1 punto per la primiera migliore: si somma la carta più alta di ogni seme (prima il 7, poi 6, asso, 5…); serve almeno una carta per seme.`}</li>
           </ul>
           <RulesExample className="scopa" caption={t`Il settebello vale un punto da solo.`}>
             <ScopaCardView card={card(7, 'denari')} />

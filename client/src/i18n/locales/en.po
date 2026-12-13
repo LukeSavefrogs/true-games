@@ -2297,8 +2297,8 @@ msgid "Altrimenti la carta resta in tavola."
 msgstr "Otherwise the card stays on the table."
 
 #: src/games/rubamazzo/RubamazzoRules.tsx:54
-msgid "Con le regole base, se puoi rubare o prendere devi farlo. Quando tutti finiscono le carte se ne distribuiscono altre 3, finché c'è mazzo. Prima della partita puoi scegliere alcune varianti."
-msgstr "With the basic rules, if you can steal or capture you must. When everyone runs out of cards, 3 more are dealt while the deck lasts. Before the game you can choose some variants."
+msgid "Con le regole base, se puoi rubare devi farlo (rubare viene prima di prendere) e se puoi prendere non puoi lasciare la carta in tavola. Quando tutti finiscono le carte se ne distribuiscono altre 3, finché c'è mazzo. Prima della partita puoi scegliere alcune varianti."
+msgstr "With the basic rules, if you can steal you must (stealing comes before capturing), and if you can capture you can't leave the card on the table. When everyone runs out of cards, 3 more are dealt while the deck lasts. Before the game you can choose some variants."
 
 #: src/games/rubamazzo/RubamazzoRules.tsx:60
 msgid "Quando mazzo e mani sono finiti, vince chi ha il mazzetto con più carte. In caso di parità vincono tutti quelli in testa; se sono tutti pari, nessuno vince."
@@ -2803,8 +2803,8 @@ msgid "1 punto a chi ha il settebello, il 7 di denari;"
 msgstr "1 point to whoever has the settebello, the 7 of coins;"
 
 #: src/games/scopa/ScopaRules.tsx:53
-msgid "1 punto a chi fa la primiera migliore, con i 7, i 6 e gli assi dei quattro semi."
-msgstr "1 point to whoever has the best primiera, with the 7s, 6s and aces of the four suits."
+msgid "1 punto per la primiera migliore: si somma la carta più alta di ogni seme (prima il 7, poi 6, asso, 5…); serve almeno una carta per seme."
+msgstr "1 point for the best primiera: add up the highest card of each suit (7 first, then 6, ace, 5…); you need at least one card of each suit."
 
 #: src/games/scopa/ScopaRules.tsx:55
 msgid "Il settebello vale un punto da solo."
