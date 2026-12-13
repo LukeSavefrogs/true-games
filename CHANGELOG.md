@@ -56,6 +56,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 - Blank page in development on Windows, where the missions component and its
   rules module had file names differing only in case.
+- The friends list showed a lower level than the leaderboard and profile,
+  because it left out the points from missions.
 
 ## [0.1.0] - 2026-12-13
 

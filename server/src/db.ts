@@ -303,17 +303,6 @@ async function usersByIds(ids: string[]): Promise<UserCard[]> {
   return db.select({ id: users.id, name: users.username, avatar: users.avatar }).from(users).where(inArray(users.id, ids));
 }
 
-/** Total points of each player, for their level. */
-async function pointsOf(ids: string[]): Promise<Map<string, number>> {
-  if (ids.length === 0) return new Map();
-  const rows = await db
-    .select({ playerId: results.playerId, points: total(sql`${results.points}`) })
-    .from(results)
-    .where(inArray(results.playerId, ids))
-    .groupBy(results.playerId);
-  return new Map(rows.map((r) => [r.playerId, r.points]));
-}
-
 /** Key of a couple, the same whoever asked: at most one row per couple. */
 const pairKey = (a: string, b: string) => [a, b].sort().join(' ');
 
@@ -365,7 +354,7 @@ export async function friendLinks(id: string) {
       .filter((u): u is UserCard => !!u)
       .sort((a, b) => a.name.localeCompare(b.name));
   const friends = pick((l) => l.status === 'accepted');
-  const points = await pointsOf(friends.map((f) => f.id));
+  const points = await totalPoints(friends.map((f) => f.id));
   return {
     friends: friends.map((f) => ({ ...f, level: levelFor(points.get(f.id) ?? 0) })),
     incoming: pick((l) => l.status === 'pending' && l.addresseeId === id),

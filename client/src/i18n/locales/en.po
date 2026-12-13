@@ -116,29 +116,29 @@ msgid "Servizio non disponibile, riprova"
 msgstr "Service unavailable, try again"
 
 #. js-lingui-explicit-id
-#: ../server/src/db.ts:402
+#: ../server/src/db.ts:391
 msgid "Non puoi aggiungere te stesso"
 msgstr "You can't add yourself"
 
 #. js-lingui-explicit-id
-#: ../server/src/db.ts:403
+#: ../server/src/db.ts:392
 #: ../server/src/index.ts:334
 #: ../server/src/index.ts:356
 msgid "Giocatore non trovato"
 msgstr "Player not found"
 
 #. js-lingui-explicit-id
-#: ../server/src/db.ts:406
+#: ../server/src/db.ts:395
 msgid "Siete già amici"
 msgstr "You are already friends"
 
 #. js-lingui-explicit-id
-#: ../server/src/db.ts:407
+#: ../server/src/db.ts:396
 msgid "Richiesta già inviata"
 msgstr "Request already sent"
 
 #. js-lingui-explicit-id
-#: ../server/src/db.ts:412
+#: ../server/src/db.ts:401
 msgid "Hai raggiunto il limite di amici"
 msgstr "You have reached the friends limit"
 
