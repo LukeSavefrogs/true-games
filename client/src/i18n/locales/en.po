@@ -2968,7 +2968,6 @@ msgid "Mazzo"
 msgstr "Deck"
 
 #: src/games/kaboo/KabooTable.tsx:296
-#: src/games/kaboo/KabooTable.tsx:328
 msgid "Scarta la carta pescata"
 msgstr "Discard the drawn card"
 
@@ -2993,24 +2992,24 @@ msgstr "In {name}'s hand"
 msgid "Scarto rapido: tocca una tua carta uguale a quella in cima agli scarti (se sbagli, peschi una carta)"
 msgstr "Quick discard: tap one of your cards matching the top of the discards (if you're wrong, you draw a card)"
 
-#: src/games/kaboo/KabooTable.tsx:333
+#: src/games/kaboo/KabooTable.tsx:328
 msgid "Non usare il potere"
 msgstr "Don't use the power"
 
-#: src/games/kaboo/KabooTable.tsx:338
+#: src/games/kaboo/KabooTable.tsx:333
 msgid "Prossima mano"
 msgstr "Next hand"
 
-#: src/games/kaboo/KabooTable.tsx:347
+#: src/games/kaboo/KabooTable.tsx:342
 #: src/pages/LeaderboardPage.tsx:81
 msgid "Giocatore"
 msgstr "Player"
 
-#: src/games/kaboo/KabooTable.tsx:348
+#: src/games/kaboo/KabooTable.tsx:343
 msgid "Mano"
 msgstr "Hand"
 
-#: src/games/kaboo/KabooTable.tsx:349
+#: src/games/kaboo/KabooTable.tsx:344
 #: src/games/scopa/ScopaTable.tsx:271
 msgid "Totale"
 msgstr "Total"

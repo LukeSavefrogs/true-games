@@ -323,11 +323,6 @@ export function KabooTable({ view: v, name, canAct, you, onMove, tick }: Props) 
             <Megaphone size={22} /> Kaboo!
           </button>
         )}
-        {canDiscard && (
-          <button type="button" className="btn" onClick={() => onMove({ type: 'discard' })}>
-            {t`Scarta la carta pescata`}
-          </button>
-        )}
         {myTurn && v.power && (
           <button type="button" className="btn" onClick={() => onMove({ type: 'skip' })}>
             {t`Non usare il potere`}
