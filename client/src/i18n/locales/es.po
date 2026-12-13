@@ -483,7 +483,7 @@ msgstr "Muestra los puntos ganados durante la partida."
 #: ../shared/src/games/ludo.ts:111
 #: ../shared/src/games/rps.ts:190
 #: ../shared/src/games/rubamazzo.ts:192
-#: ../shared/src/games/scartino.ts:320
+#: ../shared/src/games/scartino.ts:333
 #: ../shared/src/games/scopa.ts:286
 #: ../shared/src/games/tris.ts:49
 msgid "La partita è finita"
@@ -495,7 +495,7 @@ msgstr "La partida ha terminado"
 #: ../shared/src/games/kaboo.ts:380
 #: ../shared/src/games/ludo.ts:112
 #: ../shared/src/games/rubamazzo.ts:193
-#: ../shared/src/games/scartino.ts:352
+#: ../shared/src/games/scartino.ts:366
 #: ../shared/src/games/scopa.ts:287
 #: ../shared/src/games/tris.ts:50
 msgid "Non è il tuo turno"
@@ -511,9 +511,9 @@ msgstr "No es tu turno"
 #: ../shared/src/games/ludo.ts:128
 #: ../shared/src/games/rps.ts:195
 #: ../shared/src/games/rubamazzo.ts:194
-#: ../shared/src/games/scartino.ts:273
-#: ../shared/src/games/scartino.ts:323
-#: ../shared/src/games/scartino.ts:377
+#: ../shared/src/games/scartino.ts:285
+#: ../shared/src/games/scartino.ts:336
+#: ../shared/src/games/scartino.ts:396
 #: ../shared/src/games/scopa.ts:288
 #: ../shared/src/games/tris.ts:53
 msgid "Mossa non valida"
@@ -532,8 +532,8 @@ msgstr "Carta no válida"
 #. js-lingui-explicit-id
 #: ../shared/src/games/briscola.ts:155
 #: ../shared/src/games/rubamazzo.ts:196
-#: ../shared/src/games/scartino.ts:344
-#: ../shared/src/games/scartino.ts:367
+#: ../shared/src/games/scartino.ts:357
+#: ../shared/src/games/scartino.ts:385
 #: ../shared/src/games/scopa.ts:292
 msgid "Non hai questa carta"
 msgstr "No tienes esta carta"
@@ -795,7 +795,7 @@ msgstr "Mira una carta e intercambia"
 
 #. js-lingui-explicit-id
 #: ../shared/src/games/kaboo.ts:355
-#: ../shared/src/games/scartino.ts:322
+#: ../shared/src/games/scartino.ts:335
 msgid "Non partecipi a questa partita"
 msgstr "No participas en esta partida"
 
@@ -1110,107 +1110,123 @@ msgid "Mossa non possibile con questa carta"
 msgstr "Jugada no posible con esta carta"
 
 #. js-lingui-explicit-id
-#: ../shared/src/games/scartino.ts:38
+#: ../shared/src/games/scartino.ts:40
 msgid "Pesca libera"
 msgstr "Robo libre"
 
 #. js-lingui-explicit-id
-#: ../shared/src/games/scartino.ts:39
+#: ../shared/src/games/scartino.ts:41
 msgid "Puoi pescare anche se hai una carta da giocare."
 msgstr "Puedes robar aunque tengas una carta para jugar."
 
 #. js-lingui-explicit-id
-#: ../shared/src/games/scartino.ts:44
+#: ../shared/src/games/scartino.ts:46
 msgid "Accumulo"
 msgstr "Acumulación"
 
 #. js-lingui-explicit-id
-#: ../shared/src/games/scartino.ts:45
+#: ../shared/src/games/scartino.ts:47
 msgid "Rispondi a un Pesca 2 con un Pesca 2 e a un +4 con un +4: chi non risponde pesca il totale e salta il turno."
 msgstr "Responde a un Roba 2 con un Roba 2 y a un +4 con un +4: quien no responde roba el total y pierde el turno."
 
 #. js-lingui-explicit-id
-#: ../shared/src/games/scartino.ts:50
+#: ../shared/src/games/scartino.ts:52
 msgid "Carta gemella"
 msgstr "Carta gemela"
 
 #. js-lingui-explicit-id
-#: ../shared/src/games/scartino.ts:51
+#: ../shared/src/games/scartino.ts:53
 msgid "Chi ha una carta identica a quella appena scartata può giocarla subito, anche fuori turno: il gioco riprende da lui."
 msgstr "Quien tenga una carta idéntica a la recién descartada puede jugarla enseguida, aunque no sea su turno: el juego sigue desde él."
 
 #. js-lingui-explicit-id
-#: ../shared/src/games/scartino.ts:270
+#: ../shared/src/games/scartino.ts:58
+msgid "Chiusura speciale"
+msgstr "Cierre especial"
+
+#. js-lingui-explicit-id
+#: ../shared/src/games/scartino.ts:59
+msgid "Puoi chiudere la partita anche con una carta speciale, non solo con un numero."
+msgstr "Puedes terminar la partida también con una carta especial, no solo con un número."
+
+#. js-lingui-explicit-id
+#: ../shared/src/games/scartino.ts:282
 msgid "Scegli un colore"
 msgstr "Elige un color"
 
 #. js-lingui-explicit-id
-#: ../shared/src/games/scartino.ts:329
+#: ../shared/src/games/scartino.ts:342
 msgid "Hai già detto Scartino!"
 msgstr "¡Ya has dicho Scartino!"
 
 #. js-lingui-explicit-id
-#: ../shared/src/games/scartino.ts:331
+#: ../shared/src/games/scartino.ts:344
 msgid "Puoi dire Scartino! solo quando ti resta una carta"
 msgstr "Solo puedes decir ¡Scartino! cuando te queda una carta"
 
 #. js-lingui-explicit-id
-#: ../shared/src/games/scartino.ts:334
+#: ../shared/src/games/scartino.ts:347
 msgid "Giocatore non valido"
 msgstr "Jugador no válido"
 
 #. js-lingui-explicit-id
-#: ../shared/src/games/scartino.ts:335
+#: ../shared/src/games/scartino.ts:348
 msgid "Non puoi coglierlo adesso"
 msgstr "No puedes pillarlo ahora"
 
 #. js-lingui-explicit-id
-#: ../shared/src/games/scartino.ts:340
+#: ../shared/src/games/scartino.ts:353
 msgid "La carta gemella non è attiva"
 msgstr "La carta gemela no está activa"
 
 #. js-lingui-explicit-id
-#: ../shared/src/games/scartino.ts:341
+#: ../shared/src/games/scartino.ts:354
 msgid "Troppo tardi per la carta gemella"
 msgstr "Demasiado tarde para la carta gemela"
 
 #. js-lingui-explicit-id
-#: ../shared/src/games/scartino.ts:342
+#: ../shared/src/games/scartino.ts:355
 msgid "Hai appena scartato tu"
 msgstr "Acabas de descartar tú"
 
 #. js-lingui-explicit-id
-#: ../shared/src/games/scartino.ts:345
+#: ../shared/src/games/scartino.ts:358
 msgid "La carta non è identica a quella scartata"
 msgstr "La carta no es idéntica a la descartada"
 
 #. js-lingui-explicit-id
-#: ../shared/src/games/scartino.ts:355
+#: ../shared/src/games/scartino.ts:359
+#: ../shared/src/games/scartino.ts:390
+msgid "L'ultima carta deve essere un numero"
+msgstr "La última carta debe ser un número"
+
+#. js-lingui-explicit-id
+#: ../shared/src/games/scartino.ts:369
 msgid "Hai già pescato: gioca la carta o passa"
 msgstr "Ya has robado: juega la carta o pasa"
 
 #. js-lingui-explicit-id
-#: ../shared/src/games/scartino.ts:357
+#: ../shared/src/games/scartino.ts:375
 msgid "Hai una carta da giocare"
 msgstr "Tienes una carta para jugar"
 
 #. js-lingui-explicit-id
-#: ../shared/src/games/scartino.ts:362
+#: ../shared/src/games/scartino.ts:380
 msgid "Puoi passare solo dopo aver pescato"
 msgstr "Solo puedes pasar después de robar"
 
 #. js-lingui-explicit-id
-#: ../shared/src/games/scartino.ts:368
+#: ../shared/src/games/scartino.ts:386
 msgid "Puoi giocare solo la carta pescata"
 msgstr "Solo puedes jugar la carta robada"
 
 #. js-lingui-explicit-id
-#: ../shared/src/games/scartino.ts:370
+#: ../shared/src/games/scartino.ts:388
 msgid "Rispondi con la stessa carta o pesca"
 msgstr "Responde con la misma carta o roba"
 
 #. js-lingui-explicit-id
-#: ../shared/src/games/scartino.ts:370
+#: ../shared/src/games/scartino.ts:388
 msgid "Questa carta non si può scartare"
 msgstr "Esta carta no se puede descartar"
 
@@ -1983,7 +1999,7 @@ msgstr "Con 4 se juega por parejas: el 1.º con el 3.º y el 2.º con el 4.º."
 #: src/games/rubamazzo/RubamazzoTable.tsx:49
 #: src/games/scartino/ScartinoLocal.tsx:78
 #: src/games/scartino/ScartinoTable.tsx:43
-#: src/games/scartino/ScartinoTable.tsx:155
+#: src/games/scartino/ScartinoTable.tsx:156
 #: src/games/scopa/ScopaLocal.tsx:68
 #: src/games/tris/TrisLocal.tsx:20
 msgid "Tu"
@@ -2126,7 +2142,7 @@ msgstr "{name}: juega una carta"
 #: src/games/briscola/BriscolaTable.tsx:97
 #: src/games/kaboo/KabooTable.tsx:271
 #: src/games/ludo/LudoTable.tsx:90
-#: src/games/scartino/ScartinoTable.tsx:155
+#: src/games/scartino/ScartinoTable.tsx:156
 #: src/games/tris/TrisOnline.tsx:21
 msgid "(tu)"
 msgstr "(tú)"
@@ -2160,7 +2176,7 @@ msgid "Asso 11, Tre 10, Re 4, Cavallo 3, Fante 2. Vince chi supera 60."
 msgstr "As 11, Tres 10, Rey 4, Caballo 3, Sota 2. Gana quien supere los 60."
 
 #: src/games/briscola/BriscolaTable.tsx:183
-#: src/games/scartino/ScartinoTable.tsx:222
+#: src/games/scartino/ScartinoTable.tsx:223
 msgid "La tua mano"
 msgstr "Tu mano"
 
@@ -3602,7 +3618,7 @@ msgstr "Soy {name}: muestra las cartas"
 
 #: src/games/scartino/ScartinoLocal.tsx:233
 #: src/games/scartino/ScartinoTable.tsx:63
-#: src/games/scartino/ScartinoTable.tsx:206
+#: src/games/scartino/ScartinoTable.tsx:207
 msgid "Gemella!"
 msgstr "¡Gemela!"
 
@@ -3659,8 +3675,8 @@ msgid "Quando ti resta una carta sola devi dire <0>«Scartino!»</0>: se ti dime
 msgstr "Cuando te queda una sola carta debes decir <0>«¡Scartino!»</0>: si te olvidas y un rival te pilla, robas {penalty} cartas. Antes de la partida puedes activar algunas variantes."
 
 #: src/games/scartino/ScartinoRules.tsx:63
-msgid "Vince chi scarta per primo la sua ultima carta."
-msgstr "Gana quien descarta primero su última carta."
+msgid "Vince chi scarta per primo la sua ultima carta, che deve essere un numero (a meno che non sia attiva la variante Chiusura speciale)."
+msgstr "Gana quien descarta primero su última carta, que debe ser un número (salvo que esté activa la variante Cierre especial)."
 
 #: src/games/scartino/ScartinoTable.tsx:64
 msgid "si gioca {color}"
@@ -3774,52 +3790,56 @@ msgstr "Acumulación"
 msgid "Carta gemella"
 msgstr "Carta gemela"
 
-#: src/games/scartino/ScartinoTable.tsx:163
+#: src/games/scartino/ScartinoTable.tsx:123
+msgid "Chiusura speciale"
+msgstr "Cierre especial"
+
+#: src/games/scartino/ScartinoTable.tsx:164
 msgid "Regole: {rules}"
 msgstr "Reglas: {rules}"
 
 #. placeholder {0}: v.deckCount
-#: src/games/scartino/ScartinoTable.tsx:174
+#: src/games/scartino/ScartinoTable.tsx:175
 msgid "{0, plural, one {Pesca (# carta nel mazzo)} other {Pesca (# carte nel mazzo)}}"
 msgstr "{0, plural, one {Robar (# carta en el mazo)} other {Robar (# cartas en el mazo)}}"
 
-#: src/games/scartino/ScartinoTable.tsx:177
+#: src/games/scartino/ScartinoTable.tsx:178
 msgid "Pesca {n}"
 msgstr "Roba {n}"
 
-#: src/games/scartino/ScartinoTable.tsx:177
+#: src/games/scartino/ScartinoTable.tsx:178
 msgid "Pesca"
 msgstr "Robar"
 
-#: src/games/scartino/ScartinoTable.tsx:181
+#: src/games/scartino/ScartinoTable.tsx:182
 msgid "Accumulo: {n} carte"
 msgstr "Acumulación: {n} cartas"
 
-#: src/games/scartino/ScartinoTable.tsx:186
+#: src/games/scartino/ScartinoTable.tsx:187
 msgid "Verso di gioco"
 msgstr "Sentido del juego"
 
-#: src/games/scartino/ScartinoTable.tsx:188
+#: src/games/scartino/ScartinoTable.tsx:189
 msgid "orario"
 msgstr "horario"
 
-#: src/games/scartino/ScartinoTable.tsx:188
+#: src/games/scartino/ScartinoTable.tsx:189
 msgid "antiorario"
 msgstr "antihorario"
 
-#: src/games/scartino/ScartinoTable.tsx:211
+#: src/games/scartino/ScartinoTable.tsx:212
 msgid "Cogli {name}!"
 msgstr "¡Pilla a {name}!"
 
-#: src/games/scartino/ScartinoTable.tsx:216
+#: src/games/scartino/ScartinoTable.tsx:217
 msgid "Tieni la carta e passa"
 msgstr "Quédate la carta y pasa"
 
-#: src/games/scartino/ScartinoTable.tsx:250
+#: src/games/scartino/ScartinoTable.tsx:251
 msgid "Scegli il colore"
 msgstr "Elige el color"
 
-#: src/games/scartino/ScartinoTable.tsx:267
+#: src/games/scartino/ScartinoTable.tsx:268
 #: src/games/scopa/ScopaTable.tsx:220
 #: src/pages/AccountPage.tsx:210
 #: src/pages/FriendsPage.tsx:187

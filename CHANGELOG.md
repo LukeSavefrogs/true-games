@@ -14,6 +14,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   When the turn passes, the next player (computer included) waits a
   moment before playing, to see what happened: 2 seconds, configurable
   with `VITE_TURN_GAP_MS`.
+- Scartino: the last card must be a number; the new variant "Chiusura
+  speciale" allows closing with a special card too.
 - Going back during an online game asks first, as "Esci" does: leaving
   interrupts the game for everyone.
 - A game in progress stays open while you look at other pages (e.g. the

@@ -60,7 +60,7 @@ export function ScartinoRules() {
           </p>
         </>
       }
-      win={<p>{t`Vince chi scarta per primo la sua ultima carta.`}</p>}
+      win={<p>{t`Vince chi scarta per primo la sua ultima carta, che deve essere un numero (a meno che non sia attiva la variante Chiusura speciale).`}</p>}
     />
   );
 }

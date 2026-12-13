@@ -120,6 +120,7 @@ export function ScartinoTable({ view: v, name, canAct, you, onMove }: Props) {
     v.rules.freeDraw && t`Pesca libera`,
     v.rules.stacking && t`Accumulo`,
     v.rules.twinCard && t`Carta gemella`,
+    v.rules.specialFinish && t`Chiusura speciale`,
   ].filter(Boolean);
   const catchable = mine && v.winner === null ? v.exposed.flatMap((e, i) => (e && i !== me ? [i] : [])) : [];
   const Arrow = v.direction === 1 ? ChevronRight : ChevronLeft;
