@@ -479,6 +479,7 @@ msgstr "Shows the points taken during the game."
 #: ../shared/src/games/briscola.ts:146
 #: ../shared/src/games/hangman.ts:248
 #: ../shared/src/games/ludo.ts:111
+#: ../shared/src/games/rps.ts:190
 #: ../shared/src/games/rubamazzo.ts:192
 #: ../shared/src/games/scartino.ts:320
 #: ../shared/src/games/scopa.ts:286
@@ -501,6 +502,7 @@ msgstr "It's not your turn"
 #: ../shared/src/games/hangman.ts:256
 #: ../shared/src/games/ludo.ts:113
 #: ../shared/src/games/ludo.ts:128
+#: ../shared/src/games/rps.ts:195
 #: ../shared/src/games/rubamazzo.ts:194
 #: ../shared/src/games/scartino.ts:273
 #: ../shared/src/games/scartino.ts:323
@@ -577,11 +579,13 @@ msgstr "Spanish"
 
 #. js-lingui-explicit-id
 #: ../shared/src/games/hangman.ts:48
+#: ../shared/src/games/rps.ts:71
 msgid "Tempo"
 msgstr "Time"
 
 #. js-lingui-explicit-id
 #: ../shared/src/games/hangman.ts:52
+#: ../shared/src/games/rps.ts:75
 msgid "Senza limiti"
 msgstr "No limits"
 
@@ -648,6 +652,7 @@ msgstr "With the first and last letter shown there would be nothing left to gues
 
 #. js-lingui-explicit-id
 #: ../shared/src/games/hangman.ts:250
+#: ../shared/src/games/rps.ts:192
 msgid "Non sei in questa partita"
 msgstr "You're not in this game"
 
@@ -690,6 +695,132 @@ msgstr "Invalid token"
 #: ../shared/src/games/ludo.ts:125
 msgid "Questa pedina non può muoversi"
 msgstr "This token can't move"
+
+#. js-lingui-explicit-id
+#: ../shared/src/games/rps.ts:11
+msgid "taglia"
+msgstr "cuts"
+
+#. js-lingui-explicit-id
+#: ../shared/src/games/rps.ts:11
+msgid "decapita"
+msgstr "decapitates"
+
+#. js-lingui-explicit-id
+#: ../shared/src/games/rps.ts:12
+msgid "avvolge"
+msgstr "covers"
+
+#. js-lingui-explicit-id
+#: ../shared/src/games/rps.ts:12
+msgid "smentisce"
+msgstr "disproves"
+
+#. js-lingui-explicit-id
+#: ../shared/src/games/rps.ts:13
+msgid "schiaccia"
+msgstr "crushes"
+
+#. js-lingui-explicit-id
+#: ../shared/src/games/rps.ts:13
+#: ../shared/src/games/rps.ts:15
+msgid "rompe"
+msgstr "smashes"
+
+#. js-lingui-explicit-id
+#: ../shared/src/games/rps.ts:14
+msgid "avvelena"
+msgstr "poisons"
+
+#. js-lingui-explicit-id
+#: ../shared/src/games/rps.ts:14
+msgid "mangia"
+msgstr "eats"
+
+#. js-lingui-explicit-id
+#: ../shared/src/games/rps.ts:15
+msgid "vaporizza"
+msgstr "vaporizes"
+
+#. js-lingui-explicit-id
+#: ../shared/src/games/rps.ts:32
+msgid "Lucertola & Spock"
+msgstr "Lizard & Spock"
+
+#. js-lingui-explicit-id
+#: ../shared/src/games/rps.ts:33
+msgid "5 simboli invece di 3: meno pareggi e più strategia."
+msgstr "5 signs instead of 3: fewer draws and more strategy."
+
+#. js-lingui-explicit-id
+#: ../shared/src/games/rps.ts:38
+msgid "Vittorie consecutive"
+msgstr "Consecutive wins"
+
+#. js-lingui-explicit-id
+#: ../shared/src/games/rps.ts:39
+msgid "Vince chi vince più round di fila: una sconfitta azzera la serie."
+msgstr "Win several rounds in a row to win: a lost round resets the streak."
+
+#. js-lingui-explicit-id
+#: ../shared/src/games/rps.ts:44
+msgid "Lunghezza della partita"
+msgstr "Match length"
+
+#. js-lingui-explicit-id
+#: ../shared/src/games/rps.ts:47
+msgid "Rapida: al meglio di 3 round"
+msgstr "Quick: best of 3 rounds"
+
+#. js-lingui-explicit-id
+#: ../shared/src/games/rps.ts:48
+msgid "Classica: al meglio di 5 round"
+msgstr "Classic: best of 5 rounds"
+
+#. js-lingui-explicit-id
+#: ../shared/src/games/rps.ts:49
+msgid "Sfida lunga: al meglio di 7 round"
+msgstr "Long challenge: best of 7 rounds"
+
+#. js-lingui-explicit-id
+#: ../shared/src/games/rps.ts:55
+msgid "Round di fila per vincere"
+msgstr "Rounds in a row to win"
+
+#. js-lingui-explicit-id
+#: ../shared/src/games/rps.ts:58
+msgid "2 round di fila"
+msgstr "2 rounds in a row"
+
+#. js-lingui-explicit-id
+#: ../shared/src/games/rps.ts:59
+msgid "3 round di fila"
+msgstr "3 rounds in a row"
+
+#. js-lingui-explicit-id
+#: ../shared/src/games/rps.ts:65
+msgid "Divieto di ripetizione"
+msgstr "No repeats"
+
+#. js-lingui-explicit-id
+#: ../shared/src/games/rps.ts:66
+msgid "Non puoi giocare lo stesso simbolo per due round di fila."
+msgstr "You can't play the same sign two rounds in a row."
+
+#. js-lingui-explicit-id
+#: ../shared/src/games/rps.ts:76
+msgid "A tempo: 10 secondi per scegliere"
+msgstr "Timed: 10 seconds to choose"
+
+#. js-lingui-explicit-id
+#: ../shared/src/games/rps.ts:193
+msgid "Hai già scelto"
+msgstr "You've already chosen"
+
+#. js-lingui-explicit-id
+#: ../shared/src/games/rps.ts:196
+msgid "Non puoi ripetere il simbolo del round prima"
+msgstr "You can't repeat the sign of the previous round"
 
 #. js-lingui-explicit-id
 #: ../shared/src/games/rubamazzo.ts:30
@@ -1124,7 +1255,7 @@ msgid "Installa TRUESAVE per aprirlo come un'app, anche a schermo intero."
 msgstr "Install TRUESAVE to open it like an app, even in full screen."
 
 #: src/components/InstallBanner.tsx:17
-#: src/pages/RoomPage.tsx:130
+#: src/pages/RoomPage.tsx:132
 msgid "Condividi"
 msgstr "Share"
 
@@ -1567,6 +1698,7 @@ msgstr "With 4 players you play in pairs: 1st with 3rd, 2nd with 4th."
 #: src/games/briscola/BriscolaTable.tsx:84
 #: src/games/ludo/LudoLocal.tsx:48
 #: src/games/ludo/LudoTable.tsx:90
+#: src/games/rps/RpsLocal.tsx:78
 #: src/games/rubamazzo/RubamazzoLocal.tsx:64
 #: src/games/rubamazzo/RubamazzoTable.tsx:44
 #: src/games/scartino/ScartinoLocal.tsx:77
@@ -1793,6 +1925,7 @@ msgid "Errori: {misses} su {max}"
 msgstr "Mistakes: {misses} of {max}"
 
 #: src/games/hangman/HangmanLocal.tsx:34
+#: src/games/rps/RpsLocal.tsx:22
 msgid "Allenamento contro il computer"
 msgstr "Practice against the computer"
 
@@ -1801,14 +1934,17 @@ msgid "Il computer sceglie una parola a caso: indovinala prima di sbagliare 6 le
 msgstr "The computer picks a random word: guess it before you get 6 letters wrong."
 
 #: src/games/hangman/HangmanLocal.tsx:38
+#: src/games/rps/RpsLocal.tsx:25
 msgid "Inizia"
 msgstr "Start"
 
 #: src/games/hangman/HangmanLocal.tsx:86
+#: src/games/rps/RpsLocal.tsx:72
 msgid "Vinte:"
 msgstr "Won:"
 
 #: src/games/hangman/HangmanLocal.tsx:89
+#: src/games/rps/RpsLocal.tsx:75
 msgid "Perse:"
 msgstr "Lost:"
 
@@ -1831,14 +1967,17 @@ msgid "La parola era <0>{0}</0>"
 msgstr "The word was <0>{0}</0>"
 
 #: src/games/hangman/HangmanLocal.tsx:105
+#: src/games/rps/RpsLocal.tsx:81
 msgid "Cambia opzioni"
 msgstr "Change options"
 
 #: src/games/hangman/HangmanLocal.tsx:107
+#: src/games/rps/RpsLocal.tsx:83
 msgid "Le partite contro il computer non assegnano punti in classifica."
 msgstr "Games against the computer don't award leaderboard points."
 
 #: src/games/hangman/HangmanOnline.tsx:19
+#: src/games/rps/RpsTable.tsx:85
 msgid "{name} (tu)"
 msgstr "{name} (you)"
 
@@ -1848,6 +1987,7 @@ msgstr "{name} is choosing the word…"
 
 #: src/games/hangman/HangmanOnline.tsx:30
 #: src/games/hangman/HangmanOnline.tsx:124
+#: src/games/rps/RpsTable.tsx:119
 msgid "Tempo per scegliere"
 msgstr "Time to choose"
 
@@ -1972,10 +2112,12 @@ msgid "<0>Parola a scelta</0>: un giocatore scrive la parola (con un indizio, se
 msgstr "<0>Your own word</0>: one player writes the word (with a hint, if they like) and the other guesses it. Whoever wrote it wins if the opponent is hanged. The roles swap at every rematch."
 
 #: src/games/hangman/HangmanRules.tsx:70
+#: src/games/rps/RpsRules.tsx:68
 msgid "Le partite online assegnano i punti in classifica. Quelle contro il computer sono solo allenamento."
 msgstr "Online games award leaderboard points. Those against the computer are just practice."
 
 #: src/games/hangman/HangmanRules.tsx:72
+#: src/games/rps/RpsRules.tsx:37
 msgid "Opzioni prima della partita"
 msgstr "Options before the game"
 
@@ -2015,84 +2157,93 @@ msgstr "Time for the word"
 msgid "{found}/{total} lettere · {misses} errori"
 msgstr "{found}/{total} letters · {misses} mistakes"
 
-#: src/games/index.ts:66
+#: src/games/index.ts:75
 msgid "Tris"
 msgstr "Tic-Tac-Toe"
 
-#: src/games/index.ts:69
+#: src/games/index.ts:78
 msgid "Tre in fila e hai vinto."
 msgstr "Three in a row and you win."
 
-#: src/games/index.ts:70
-#: src/games/index.ts:148
+#: src/games/index.ts:79
+#: src/games/index.ts:157
+#: src/games/index.ts:170
 #: src/games/scopa/ScopaLocal.tsx:26
 msgid "2 giocatori"
 msgstr "2 players"
 
-#: src/games/index.ts:79
+#: src/games/index.ts:88
 msgid "Ludo"
 msgstr "Ludo"
 
-#: src/games/index.ts:82
+#: src/games/index.ts:91
 msgid "Tira il dado e porta a casa le tue pedine."
 msgstr "Roll the die and bring your pawns home."
 
-#: src/games/index.ts:83
-#: src/games/index.ts:96
+#: src/games/index.ts:92
+#: src/games/index.ts:105
 msgid "2–4 giocatori"
 msgstr "2–4 players"
 
-#: src/games/index.ts:92
+#: src/games/index.ts:101
 msgid "Rubamazzo"
 msgstr "Rubamazzo"
 
-#: src/games/index.ts:95
+#: src/games/index.ts:104
 msgid "Gioca la carta giusta e ruba il mazzetto agli altri."
 msgstr "Play the right card and steal the others’ piles."
 
-#: src/games/index.ts:105
+#: src/games/index.ts:114
 msgid "Scopa"
 msgstr "Scopa"
 
-#: src/games/index.ts:108
+#: src/games/index.ts:117
 msgid "Prendi le carte dalla tavola e fai scopa."
 msgstr "Capture the cards on the table and sweep it clean."
 
-#: src/games/index.ts:109
+#: src/games/index.ts:118
 msgid "2 o 4 giocatori"
 msgstr "2 or 4 players"
 
-#: src/games/index.ts:118
+#: src/games/index.ts:127
 msgid "Briscola"
 msgstr "Briscola"
 
-#: src/games/index.ts:121
+#: src/games/index.ts:130
 msgid "Il classico con le carte italiane: supera i 60 punti."
 msgstr "The classic with Italian cards: score over 60 points."
 
-#: src/games/index.ts:122
+#: src/games/index.ts:131
 msgid "2 o 4 giocatori (a coppie)"
 msgstr "2 or 4 players (in pairs)"
 
-#: src/games/index.ts:131
+#: src/games/index.ts:140
 msgid "Scartino"
 msgstr "Scartino"
 
-#: src/games/index.ts:134
+#: src/games/index.ts:143
 msgid "Scarta per colore o numero e grida «Scartino!»."
 msgstr "Discard by colour or number and shout “Scartino!”."
 
-#: src/games/index.ts:135
+#: src/games/index.ts:144
 msgid "2–6 giocatori"
 msgstr "2–6 players"
 
-#: src/games/index.ts:144
+#: src/games/index.ts:153
 msgid "L'Impiccato"
 msgstr "Hangman"
 
-#: src/games/index.ts:147
+#: src/games/index.ts:156
 msgid "Indovina la parola prima che l’omino sia completo."
 msgstr "Guess the word before the little man is complete."
+
+#: src/games/index.ts:166
+msgid "Sasso, Carta, Forbice"
+msgstr "Rock, Paper, Scissors"
+
+#: src/games/index.ts:169
+msgid "Sfida lampo: scegli in segreto e scopri chi vince."
+msgstr "Lightning duel: choose in secret and see who wins."
 
 #: src/games/ludo/LudoBoard.tsx:121
 msgid "Pedina {n} {color}"
@@ -2238,6 +2389,141 @@ msgstr "Yellow"
 msgid "Blu"
 msgstr "Blue"
 
+#: src/games/rps/RpsRules.tsx:12
+msgid "Battere l'avversario scegliendo il simbolo giusto, round dopo round."
+msgstr "Beat your opponent by choosing the right sign, round after round."
+
+#: src/games/rps/RpsRules.tsx:16
+msgid "A ogni round tutti e due scelgono <0>in segreto</0> un simbolo: dell'avversario vedi solo che ha scelto. Quando avete confermato, al grido di «Sasso… Carta… Forbice!» i simboli si scoprono insieme."
+msgstr "Each round both players choose a sign <0>in secret</0>: you only see that your opponent has chosen. Once you've both confirmed, to the call of “Rock… Paper… Scissors!” the signs are revealed together."
+
+#: src/games/rps/RpsRules.tsx:22
+msgid "Sasso rompe Forbice: il round è tuo."
+msgstr "Rock smashes Scissors: the round is yours."
+
+#: src/games/rps/RpsRules.tsx:26
+msgid "Con lo stesso simbolo il round è pari e si ripete, senza contare."
+msgstr "With the same sign the round is a draw and is played again, without counting."
+
+#: src/games/rps/RpsRules.tsx:28
+msgid "Lucertola & Spock"
+msgstr "Lizard & Spock"
+
+#: src/games/rps/RpsRules.tsx:30
+msgid "Si aggiungono <0>Lucertola</0> e <1>Spock</1>: con 5 simboli ognuno ne batte due e perde con gli altri due, così i pareggi sono più rari."
+msgstr "<0>Lizard</0> and <1>Spock</1> join in: with 5 signs each one beats two and loses to the other two, so draws are rarer."
+
+#: src/games/rps/RpsRules.tsx:40
+msgid "<0>Lunghezza</0>: al meglio di 3 round (vince chi ne vince 2), di 5 (3 vinti) o di 7 (4 vinti)."
+msgstr "<0>Length</0>: best of 3 rounds (first to win 2), of 5 (3 wins) or of 7 (4 wins)."
+
+#: src/games/rps/RpsRules.tsx:45
+msgid "<0>Vittorie consecutive</0>: vince chi vince 2 o 3 round di fila. Se perdi un round la tua serie riparte da zero; un pareggio non la interrompe."
+msgstr "<0>Consecutive wins</0>: whoever wins 2 or 3 rounds in a row wins. If you lose a round your streak starts again from zero; a draw doesn't break it."
+
+#: src/games/rps/RpsRules.tsx:51
+msgid "<0>Divieto di ripetizione</0>: non puoi giocare lo stesso simbolo per due round di fila (anche dopo un pareggio). Il simbolo appena usato resta disattivato per un round."
+msgstr "<0>No repeats</0>: you can't play the same sign two rounds in a row (even after a draw). The sign you just used stays disabled for one round."
+
+#: src/games/rps/RpsRules.tsx:57
+msgid "<0>Senza limiti</0> di tempo, oppure <1>a tempo</1>: {seconds} secondi per scegliere, poi viene giocato un simbolo a caso tra quelli disponibili."
+msgstr "<0>No time limit</0>, or <1>timed</1>: {seconds} seconds to choose, then a random sign among the available ones is played."
+
+#: src/games/rps/RpsRules.tsx:67
+msgid "Vince la partita chi arriva per primo ai round richiesti (o alla serie di vittorie di fila)."
+msgstr "The match goes to whoever first reaches the required rounds (or the streak of wins in a row)."
+
+#: src/games/rps/RpsTable.tsx:68
+msgid "Ha scelto"
+msgstr "Has chosen"
+
+#: src/games/rps/RpsTable.tsx:75
+msgid "Pareggio: si ripete il round"
+msgstr "Draw: the round is played again"
+
+#: src/games/rps/RpsTable.tsx:76
+msgid "I giocatori stanno scegliendo…"
+msgstr "The players are choosing…"
+
+#: src/games/rps/RpsTable.tsx:77
+msgid "In attesa di {name}…"
+msgstr "Waiting for {name}…"
+
+#: src/games/rps/RpsTable.tsx:78
+msgid "Scegli la tua mossa"
+msgstr "Choose your move"
+
+#. placeholder {0}: wins[i]
+#: src/games/rps/RpsTable.tsx:88
+msgid "{0, plural, one {# round vinto} other {# round vinti}}"
+msgstr "{0, plural, one {# round won} other {# rounds won}}"
+
+#. placeholder {0}: view.target
+#: src/games/rps/RpsTable.tsx:95
+msgid "{0, plural, other {Vince chi vince # round di fila}}"
+msgstr "{0, plural, one {Win # round in a row to win} other {Win # rounds in a row to win}}"
+
+#. placeholder {0}: view.target
+#: src/games/rps/RpsTable.tsx:96
+msgid "{0, plural, other {Vince chi arriva per primo a # round}}"
+msgstr "{0, plural, one {First to # round wins} other {First to # rounds wins}}"
+
+#: src/games/rps/RpsTable.tsx:112
+msgid "Ultimo round:"
+msgstr "Last round:"
+
+#: src/games/rps/RpsTable.tsx:112
+msgid "contro"
+msgstr "vs"
+
+#: src/games/rps/RpsTable.tsx:128
+msgid "Hai giocato {sign} nel round prima"
+msgstr "You played {sign} in the previous round"
+
+#: src/games/rps/RpsTable.tsx:142
+msgid "Chi batte chi"
+msgstr "Who beats whom"
+
+#: src/games/rps/signs.tsx:8
+msgid "Sasso"
+msgstr "Rock"
+
+#: src/games/rps/signs.tsx:9
+msgid "Carta"
+msgstr "Paper"
+
+#: src/games/rps/signs.tsx:10
+msgid "Forbice"
+msgstr "Scissors"
+
+#: src/games/rps/signs.tsx:11
+msgid "Lucertola"
+msgstr "Lizard"
+
+#: src/games/rps/signs.tsx:12
+msgid "Spock"
+msgstr "Spock"
+
+#: src/games/rps/signs.tsx:28
+msgid "{winner} {verb} {loser}"
+msgstr "{winner} {verb} {loser}"
+
+#: src/games/rps/signs.tsx:52
+msgid "e"
+msgstr "and"
+
+#: src/games/rps/signs.tsx:65
+msgid "Sasso…"
+msgstr "Rock…"
+
+#: src/games/rps/signs.tsx:65
+msgid "Carta…"
+msgstr "Paper…"
+
+#: src/games/rps/signs.tsx:65
+msgid "Forbice!"
+msgstr "Scissors!"
+
 #: src/games/rubamazzo/RubamazzoLocal.tsx:34
 msgid "Gioca una carta: se è uguale alla cima del mazzetto di un avversario glielo rubi, se è uguale a una carta in tavola la prendi. Vince chi finisce con il mazzetto più grande."
 msgstr "Play a card: if it matches the top of an opponent's pile you steal the pile, if it matches a card on the table you take it. The biggest pile at the end wins."
@@ -2360,7 +2646,7 @@ msgid "Vince {name} con {n} carte!"
 msgstr "{name} wins with {n} cards!"
 
 #: src/games/rubamazzo/RubamazzoTable.tsx:118
-#: src/pages/RoomPage.tsx:143
+#: src/pages/RoomPage.tsx:145
 msgid "tu"
 msgstr "you"
 
@@ -3378,75 +3664,75 @@ msgstr "Mode not available."
 msgid "Entra nella stanza"
 msgstr "Join the room"
 
-#: src/pages/RoomPage.tsx:56
+#: src/pages/RoomPage.tsx:58
 msgid "Gioca con me! Stanza {code}"
 msgstr "Play with me! Room {code}"
 
-#: src/pages/RoomPage.tsx:67
+#: src/pages/RoomPage.tsx:69
 msgid "Connessione alla stanza…"
 msgstr "Connecting to the room…"
 
-#: src/pages/RoomPage.tsx:69
+#: src/pages/RoomPage.tsx:71
 msgid "Cambia nome"
 msgstr "Change name"
 
-#: src/pages/RoomPage.tsx:71
+#: src/pages/RoomPage.tsx:73
 msgid "Torna indietro"
 msgstr "Go back"
 
-#: src/pages/RoomPage.tsx:96
+#: src/pages/RoomPage.tsx:98
 msgid "{pts, plural, one {+# punto} other {+# punti}}"
 msgstr "{pts, plural, one {+# point} other {+# points}}"
 
 #. placeholder {0}: w.length
-#: src/pages/RoomPage.tsx:101
+#: src/pages/RoomPage.tsx:103
 msgid "{0, plural, one {Ha vinto {names}} other {Hanno vinto {names}}}"
 msgstr "{0, plural, one {{names} won} other {{names} won}}"
 
-#: src/pages/RoomPage.tsx:111
+#: src/pages/RoomPage.tsx:113
 msgid "Non ci sono più abbastanza giocatori per la rivincita."
 msgstr "There aren't enough players left for a rematch."
 
-#: src/pages/RoomPage.tsx:120
+#: src/pages/RoomPage.tsx:122
 msgid "Esci"
 msgstr "Leave"
 
-#: src/pages/RoomPage.tsx:127
+#: src/pages/RoomPage.tsx:129
 msgid "Apri lo schermo spettatore"
 msgstr "Open the spectator screen"
 
-#: src/pages/RoomPage.tsx:135
+#: src/pages/RoomPage.tsx:137
 msgid "Connessione persa, riconnessione…"
 msgstr "Connection lost, reconnecting…"
 
-#: src/pages/RoomPage.tsx:144
+#: src/pages/RoomPage.tsx:146
 #: src/pages/WatchPage.tsx:105
 msgid "Host"
 msgstr "Host"
 
-#: src/pages/RoomPage.tsx:145
+#: src/pages/RoomPage.tsx:147
 msgid "Squadra {n}"
 msgstr "Team {n}"
 
-#: src/pages/RoomPage.tsx:152
+#: src/pages/RoomPage.tsx:154
 msgid "In attesa…"
 msgstr "Waiting…"
 
 #. placeholder {0}: room.spectators
-#: src/pages/RoomPage.tsx:157
+#: src/pages/RoomPage.tsx:159
 msgid "{0, plural, one {# schermo spettatore} other {# schermi spettatore}}"
 msgstr "{0, plural, one {# spectator screen} other {# spectator screens}}"
 
-#: src/pages/RoomPage.tsx:169
+#: src/pages/RoomPage.tsx:171
 msgid "Inizia la partita"
 msgstr "Start the game"
 
-#: src/pages/RoomPage.tsx:171
+#: src/pages/RoomPage.tsx:173
 #: src/pages/WatchPage.tsx:48
 msgid "In attesa che l'host avvii la partita…"
 msgstr "Waiting for the host to start the game…"
 
-#: src/pages/RoomPage.tsx:175
+#: src/pages/RoomPage.tsx:177
 msgid "Condividi il codice <0>{code}</0> per invitare qualcuno."
 msgstr "Share the code <0>{code}</0> to invite someone."
 
