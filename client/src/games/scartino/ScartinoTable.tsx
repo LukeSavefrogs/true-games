@@ -3,6 +3,7 @@ import { t, ph, plural, msg } from '@lingui/core/macro';
 import { scartinoCanDraw, scartinoPlayable, scartinoTwins, type PlayerId, type ScartinoCard, type ScartinoMove, type ScartinoView } from '@veroplay/shared';
 import { ChevronLeft, ChevronRight, Copy, Hand, Layers, Megaphone, PartyPopper, RotateCcw, RotateCw } from 'lucide-react';
 import { useState, type ReactNode } from 'react';
+import { CardMotion, type ExtraFlight } from '../../components/cards/CardMotion';
 import { TurnBanner } from '../../components/TurnBanner';
 import { tr } from '../../i18n';
 import { CardBack, CardFace, cardName, COLOR_NAMES, ColorShape } from './ScartinoCard';
@@ -120,11 +121,24 @@ export function ScartinoTable({ view: v, name, canAct, you, onMove }: Props) {
   const catchable = mine && v.winner === null ? v.exposed.flatMap((e, i) => (e && i !== me ? [i] : [])) : [];
   const Arrow = v.direction === 1 ? ChevronRight : ChevronLeft;
   const Spin = v.direction === 1 ? RotateCw : RotateCcw;
+  // Animations: a card played comes from whoever plays it, cards drawn by the others fly to them face down.
+  const motionFrom = (key: string) =>
+    l?.kind === 'play' && key === `${l.card.id}` ? `seat-${l.player}` : 'deck';
+  const motionExtra = () => {
+    const drew: [number, number][] =
+      l?.kind === 'draw' ? [[l.player, l.count]]
+      : l?.kind === 'catch' ? [[l.target, l.count]]
+      : l?.kind === 'play' && l.victim !== undefined && l.drew ? [[l.victim, l.drew]]
+      : [];
+    return drew.flatMap(([p, n]): ExtraFlight[] =>
+      p === me ? [] : Array.from({ length: Math.min(n, 8) }, (_, k) => ({ like: '[data-spot="deck"] .sc-card', from: 'deck', to: `seat-${p}`, delay: k * 90 })),
+    );
+  };
   const mid = (hand.length - 1) / 2;
   const tilt = Math.min(4, 40 / Math.max(hand.length, 1));
 
   return (
-    <>
+    <CardMotion trigger={v.seq} reset={me} from={motionFrom} extra={motionExtra}>
       <div className="sc-seats">
         {v.players.map((id, i) => (
           <span key={id} className="sc-seat-wrap">
@@ -132,6 +146,7 @@ export function ScartinoTable({ view: v, name, canAct, you, onMove }: Props) {
             <span
               className={`sc-seat ${i === v.turn && v.winner === null ? 'active' : ''} ${i === v.winner ? 'won' : ''}`}
               style={{ ['--seat' as string]: seatColor(i) }}
+              data-spot={`seat-${i}`}
             >
               {name(id)}
               {id === you && name(id) !== t`Tu` && <small>{t`(tu)`}</small>}
@@ -150,6 +165,7 @@ export function ScartinoTable({ view: v, name, canAct, you, onMove }: Props) {
         <button
           type="button"
           className="sc-deck"
+          data-spot="deck"
           disabled={!canDraw}
           onClick={() => onMove({ type: 'draw' })}
           aria-label={plural(v.deckCount, { one: `Pesca (# carta nel mazzo)`, other: `Pesca (# carte nel mazzo)` })}
@@ -157,8 +173,8 @@ export function ScartinoTable({ view: v, name, canAct, you, onMove }: Props) {
           <CardBack />
           <span className="sc-pile-label">{v.pending > 0 ? t`Pesca ${ph({ n: v.pending })}` : t`Pesca`} · {v.deckCount}</span>
         </button>
-        <div className="sc-discard">
-          <CardFace key={v.top.id} card={v.top} chosen={v.color} className="sc-landed" />
+        <div className="sc-discard" data-zone="discard">
+          <CardFace key={v.top.id} card={v.top} chosen={v.color} className="sc-landed" tracked />
           {v.pending > 0 && <span className="sc-pending" aria-label={t`Accumulo: ${ph({ n: v.pending })} carte`}>+{v.pending}</span>}
           <span className={`sc-pile-label sc-active k${v.color}`}>
             <ColorShape color={v.color} /> {tr(COLOR_NAMES[v.color])}
@@ -201,7 +217,7 @@ export function ScartinoTable({ view: v, name, canAct, you, onMove }: Props) {
 
       {me >= 0 && (
         <div className="sc-hand" aria-label={t`La tua mano`}>
-          <div className="sc-fan">
+          <div className="sc-fan" data-zone="hand">
             {hand.map((c, i) => {
               const ok = playable.includes(c.id);
               const twin = twins.includes(c.id);
@@ -209,6 +225,7 @@ export function ScartinoTable({ view: v, name, canAct, you, onMove }: Props) {
                 <CardFace
                   key={c.id}
                   card={c}
+                  tracked
                   playable={ok || twin}
                   dim={myTurn && !ok && !twin}
                   onClick={mine ? () => play(c) : undefined}
@@ -256,6 +273,6 @@ export function ScartinoTable({ view: v, name, canAct, you, onMove }: Props) {
         color={(id) => seatColor(v.players.indexOf(id))}
         icon={() => <Spin size={44} />}
       />
-    </>
+    </CardMotion>
   );
 }
