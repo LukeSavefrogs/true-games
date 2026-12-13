@@ -1361,13 +1361,13 @@ msgstr "In game"
 msgid "Fine partita"
 msgstr "Game over"
 
-#: src/App.tsx:28
 #: src/App.tsx:29
+#: src/App.tsx:30
 #: src/pages/LeaderboardPage.tsx:44
 msgid "Classifica"
 msgstr "Leaderboard"
 
-#: src/App.tsx:52
+#: src/App.tsx:54
 msgid "Pagina non trovata."
 msgstr "Page not found."
 
@@ -1410,6 +1410,30 @@ msgstr "Language"
 #: src/components/ThemeChoice.tsx:17
 msgid "Tema"
 msgstr "Theme"
+
+#: src/components/ActiveGameBanner.tsx:21
+msgid "La tua partita di {game} è finita."
+msgstr "Your game of {game} is over."
+
+#: src/components/ActiveGameBanner.tsx:22
+msgid "La tua partita è finita."
+msgstr "Your game is over."
+
+#: src/components/ActiveGameBanner.tsx:24
+msgid "Hai una partita di {game} in corso."
+msgstr "You have a game of {game} in progress."
+
+#: src/components/ActiveGameBanner.tsx:25
+msgid "Hai una partita in corso."
+msgstr "You have a game in progress."
+
+#: src/components/ActiveGameBanner.tsx:28
+msgid "Vedi il risultato"
+msgstr "See the result"
+
+#: src/components/ActiveGameBanner.tsx:28
+msgid "Torna alla partita"
+msgstr "Back to the game"
 
 #: src/components/Avatar.tsx:86
 #: src/components/Missions.tsx:121
@@ -1481,7 +1505,7 @@ msgid "Installa TRUESAVE per aprirlo come un'app, anche a schermo intero."
 msgstr "Install TRUESAVE to open it like an app, even in full screen."
 
 #: src/components/InstallBanner.tsx:17
-#: src/pages/RoomPage.tsx:132
+#: src/pages/RoomPage.tsx:145
 msgid "Condividi"
 msgstr "Share"
 
@@ -1531,6 +1555,28 @@ msgstr "{name} declined the invite"
 #: src/components/JoinQr.tsx:14
 msgid "QR code per {url}"
 msgstr "QR code for {url}"
+
+#: src/components/LeaveGameDialog.tsx:24
+#: src/components/LeaveGameDialog.tsx:30
+msgid "Abbandonare la partita?"
+msgstr "Leave the game?"
+
+#: src/components/LeaveGameDialog.tsx:31
+msgid "Se esci, la partita viene interrotta per tutti i giocatori."
+msgstr "If you leave, the game is interrupted for every player."
+
+#: src/components/LeaveGameDialog.tsx:32
+msgid "Puoi aprire la classifica o le altre pagine dal menu in alto senza interromperla: potrai sempre tornarci."
+msgstr "You can open the leaderboard or other pages from the menu at the top without interrupting it: you can always come back."
+
+#: src/components/LeaveGameDialog.tsx:35
+msgid "Continua a giocare"
+msgstr "Keep playing"
+
+#: src/components/LeaveGameDialog.tsx:38
+#: src/pages/RoomPage.tsx:135
+msgid "Esci"
+msgstr "Leave"
 
 #: src/components/Level.tsx:7
 #: src/components/Level.tsx:19
@@ -3434,7 +3480,7 @@ msgid "Vince {name} con {n} carte!"
 msgstr "{name} wins with {n} cards!"
 
 #: src/games/rubamazzo/RubamazzoTable.tsx:118
-#: src/pages/RoomPage.tsx:145
+#: src/pages/RoomPage.tsx:158
 msgid "tu"
 msgstr "you"
 
@@ -4241,57 +4287,57 @@ msgstr "Remove {name} from your friends?"
 msgid "Richieste inviate"
 msgstr "Requests sent"
 
-#: src/pages/GamePage.tsx:16
+#: src/pages/GamePage.tsx:17
 msgid "Sullo stesso dispositivo"
 msgstr "On the same device"
 
-#: src/pages/GamePage.tsx:17
+#: src/pages/GamePage.tsx:18
 msgid "Contro il computer"
 msgstr "Against the computer"
 
-#: src/pages/GamePage.tsx:34
+#: src/pages/GamePage.tsx:35
 msgid "Gioco non trovato."
 msgstr "Game not found."
 
-#: src/pages/GamePage.tsx:70
+#: src/pages/GamePage.tsx:71
 msgid "Gioca offline"
 msgstr "Play offline"
 
-#: src/pages/GamePage.tsx:83
+#: src/pages/GamePage.tsx:84
 msgid "Gioca online"
 msgstr "Play online"
 
-#: src/pages/GamePage.tsx:86
+#: src/pages/GamePage.tsx:87
 msgid "Le partite online assegnano punti in base alla durata: vittoria da {winMin} a {winMax}, pareggio da {drawMin} a {drawMax}, sconfitta fino a {lossMax}."
 msgstr "Online games award points based on how long they last: a win from {winMin} to {winMax}, a draw from {drawMin} to {drawMax}, a loss up to {lossMax}."
 
 #. placeholder {0}: account.username
-#: src/pages/GamePage.tsx:90
+#: src/pages/GamePage.tsx:91
 msgid "Giochi come <0>{0}</0>"
 msgstr "You play as <0>{0}</0>"
 
-#: src/pages/GamePage.tsx:94
+#: src/pages/GamePage.tsx:95
 msgid "Il tuo nome"
 msgstr "Your name"
 
-#: src/pages/GamePage.tsx:99
+#: src/pages/GamePage.tsx:100
 msgid "Crea una stanza"
 msgstr "Create a room"
 
-#: src/pages/GamePage.tsx:103
+#: src/pages/GamePage.tsx:104
 #: src/pages/WatchPage.tsx:124
 msgid "CODICE"
 msgstr "CODE"
 
-#: src/pages/GamePage.tsx:110
+#: src/pages/GamePage.tsx:111
 msgid "Entra"
 msgstr "Join"
 
-#: src/pages/GamePage.tsx:115
+#: src/pages/GamePage.tsx:116
 msgid "Guarda la partita su questo schermo, senza giocare"
 msgstr "Watch the game on this screen, without playing"
 
-#: src/pages/GamePage.tsx:119
+#: src/pages/GamePage.tsx:120
 #: src/pages/WatchPage.tsx:129
 msgid "Guarda"
 msgstr "Watch"
@@ -4420,75 +4466,71 @@ msgstr "Mode not available."
 msgid "Entra nella stanza"
 msgstr "Join the room"
 
-#: src/pages/RoomPage.tsx:58
+#: src/pages/RoomPage.tsx:71
 msgid "Gioca con me! Stanza {code}"
 msgstr "Play with me! Room {code}"
 
-#: src/pages/RoomPage.tsx:69
+#: src/pages/RoomPage.tsx:82
 msgid "Connessione alla stanza…"
 msgstr "Connecting to the room…"
 
-#: src/pages/RoomPage.tsx:71
+#: src/pages/RoomPage.tsx:84
 msgid "Cambia nome"
 msgstr "Change name"
 
-#: src/pages/RoomPage.tsx:73
+#: src/pages/RoomPage.tsx:86
 msgid "Torna indietro"
 msgstr "Go back"
 
-#: src/pages/RoomPage.tsx:98
+#: src/pages/RoomPage.tsx:111
 msgid "{pts, plural, one {+# punto} other {+# punti}}"
 msgstr "{pts, plural, one {+# point} other {+# points}}"
 
 #. placeholder {0}: w.length
-#: src/pages/RoomPage.tsx:103
+#: src/pages/RoomPage.tsx:116
 msgid "{0, plural, one {Ha vinto {names}} other {Hanno vinto {names}}}"
 msgstr "{0, plural, one {{names} won} other {{names} won}}"
 
-#: src/pages/RoomPage.tsx:113
+#: src/pages/RoomPage.tsx:126
 msgid "Non ci sono più abbastanza giocatori per la rivincita."
 msgstr "There aren't enough players left for a rematch."
 
-#: src/pages/RoomPage.tsx:122
-msgid "Esci"
-msgstr "Leave"
-
-#: src/pages/RoomPage.tsx:129
+#: src/pages/RoomPage.tsx:142
 msgid "Apri lo schermo spettatore"
 msgstr "Open the spectator screen"
 
-#: src/pages/RoomPage.tsx:137
+#: src/pages/RoomPage.tsx:150
 msgid "Connessione persa, riconnessione…"
 msgstr "Connection lost, reconnecting…"
 
-#: src/pages/RoomPage.tsx:146
+#: src/pages/RoomPage.tsx:159
 #: src/pages/WatchPage.tsx:105
 msgid "Host"
 msgstr "Host"
 
-#: src/pages/RoomPage.tsx:147
+#: src/pages/RoomPage.tsx:160
 msgid "Squadra {n}"
 msgstr "Team {n}"
 
-#: src/pages/RoomPage.tsx:154
+#: src/pages/RoomPage.tsx:167
 msgid "In attesa…"
 msgstr "Waiting…"
 
 #. placeholder {0}: room.spectators
-#: src/pages/RoomPage.tsx:159
+#: src/pages/RoomPage.tsx:172
 msgid "{0, plural, one {# schermo spettatore} other {# schermi spettatore}}"
 msgstr "{0, plural, one {# spectator screen} other {# spectator screens}}"
 
-#: src/pages/RoomPage.tsx:171
+#: src/pages/RoomPage.tsx:184
 msgid "Inizia la partita"
 msgstr "Start the game"
 
-#: src/pages/RoomPage.tsx:173
+#: src/pages/RoomPage.tsx:186
 #: src/pages/WatchPage.tsx:48
 msgid "In attesa che l'host avvii la partita…"
 msgstr "Waiting for the host to start the game…"
 
-#: src/pages/RoomPage.tsx:177
+#: src/pages/RoomPage.tsx:190
 msgid "Condividi il codice <0>{code}</0> per invitare qualcuno."
 msgstr "Share the code <0>{code}</0> to invite someone."
 

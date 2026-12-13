@@ -4,11 +4,11 @@ import { LayoutGrid } from 'lucide-react';
 import { useEffect } from 'react';
 import { Link } from 'react-router';
 import { InstallBanner } from '../components/InstallBanner';
-import { leaveRoom } from '../net/socket';
+import { leaveIdleRoom } from '../net/activeGame';
 
 /** Opening screen: the logo and a way into the catalog. */
 export function WelcomePage() {
-  useEffect(leaveRoom, []);
+  useEffect(leaveIdleRoom, []);
   return (
     <>
       <InstallBanner />

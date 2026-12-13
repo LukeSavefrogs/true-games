@@ -9,7 +9,8 @@ import { RulesButton } from '../components/RulesButton';
 import { findGame } from '../games';
 import { getLang, tError, tr } from '../i18n';
 import { useAccount } from '../net/account';
-import { leaveRoom, request } from '../net/socket';
+import { leaveIdleRoom } from '../net/activeGame';
+import { request } from '../net/socket';
 import { getName, saveName } from '../net/storage';
 
 const MODES: Record<string, { label: MessageDescriptor; icon: LucideIcon }> = {
@@ -29,7 +30,7 @@ export function GamePage() {
   const [error, setError] = useState<string | null>(null);
   const [busy, setBusy] = useState(false);
 
-  useEffect(leaveRoom, []);
+  useEffect(leaveIdleRoom, []);
 
   if (!game) return <p>{t`Gioco non trovato.`}</p>;
 

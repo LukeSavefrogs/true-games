@@ -74,7 +74,7 @@ export function answerInvite(invite: GameInvite, accept: boolean) {
 
 export const dismissDeclined = () => set({ declined: [] });
 
-/** Set by the room page while you play, to hold the invites. */
+/** Set while you have a game in progress, to hold the invites. */
 export function setPlaying(playing: boolean) {
   if (state.playing !== playing) set({ playing });
 }

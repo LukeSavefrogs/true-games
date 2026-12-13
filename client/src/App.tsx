@@ -2,6 +2,7 @@ import { t } from '@lingui/core/macro';
 import { Link, Navigate, NavLink, Route, Routes, useParams } from 'react-router';
 import { Trophy } from 'lucide-react';
 import { AccountMenu } from './components/AccountMenu';
+import { ActiveGameBanner } from './components/ActiveGameBanner';
 import { InviteToasts } from './components/InviteToasts';
 import { useLang } from './i18n';
 import { AccountPage } from './pages/AccountPage';
@@ -34,6 +35,7 @@ export function App() {
       <AutoUpdate />
       <InviteToasts />
       <main>
+        <ActiveGameBanner />
         <Routes>
           <Route path="/" element={<WelcomePage />} />
           <Route path="/games" element={<Home />} />
