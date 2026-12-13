@@ -43,6 +43,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Profile page with rank, points, games, win rate and favorite game.
 - The home page offers to install the app (on iOS it explains how);
   "Non ora" hides the offer for a month.
+- MySQL and MariaDB support (`mysql://` or `mariadb://` in `DATABASE_URL`),
+  with their own schema and migrations and local containers to try them.
 
 ### Changed
 

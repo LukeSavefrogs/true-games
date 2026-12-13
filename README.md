@@ -55,7 +55,7 @@ La home propone di installare l'app: su Chrome, Edge e Android con il pulsante *
 
 ## Dati
 
-Il server funziona con SQLite, Turso o PostgreSQL (tramite [Drizzle](https://orm.drizzle.team)); si sceglie con `DATABASE_URL`:
+Il server funziona con SQLite, Turso, PostgreSQL, MySQL o MariaDB (tramite [Drizzle](https://orm.drizzle.team)); si sceglie con `DATABASE_URL`:
 
 | `DATABASE_URL` | Database |
 |---|---|
@@ -63,21 +63,32 @@ Il server funziona con SQLite, Turso o PostgreSQL (tramite [Drizzle](https://orm
 | `file:percorso.db` | file SQLite |
 | `libsql://….turso.io` | Turso, con il token in `DATABASE_AUTH_TOKEN` |
 | `postgres://…` | PostgreSQL (es. Neon, Supabase) |
+| `mysql://utente:password@host:3306/db` | MySQL (8.0.16 o successivo) |
+| `mariadb://utente:password@host:3306/db` | MariaDB (10.4 o successivo) |
+
+Per provare MySQL o MariaDB in locale ci sono due container di sviluppo (password `veroplay`, solo per prove):
+
+```sh
+docker compose --profile mariadb up -d mariadb
+DATABASE_URL=mariadb://root:veroplay@mariadb:3306/veroplay docker compose up
+```
+
+Con `--profile mysql` e `mysql` al posto di `mariadb` si usa MySQL; senza TLS l'indirizzo deve finire con `?allowPublicKeyRetrieval=true`, va bene solo in locale. Con un MySQL ospitato si usa TLS, per esempio `?ssl={"rejectUnauthorized":true}`.
 
 ### Schema e migrazioni
 
-Le tabelle sono descritte in TypeScript in `server/src/schema/`, una volta per SQLite/Turso (`sqlite.ts`) e una per PostgreSQL (`pg.ts`), da tenere uguali. Da lì Drizzle ricava i tipi delle query e genera le migrazioni SQL in `server/drizzle/sqlite` e `server/drizzle/pg`. All'avvio il server applica da solo quelle mancanti, quindi basta un deploy per aggiornare il database.
+Le tabelle sono descritte in TypeScript in `server/src/schema/`, una volta per SQLite/Turso (`sqlite.ts`), una per PostgreSQL (`pg.ts`) e una per MySQL/MariaDB (`mysql.ts`), da tenere uguali. Da lì Drizzle ricava i tipi delle query e genera le migrazioni SQL in `server/drizzle/sqlite`, `server/drizzle/pg` e `server/drizzle/mysql`. In MySQL il testo è `VARCHAR` con una lunghezza, perché le colonne `TEXT` non si possono indicizzare. All'avvio il server applica da solo quelle mancanti, quindi basta un deploy per aggiornare il database.
 
 Per cambiare il database:
 
-1. modifica **entrambi** i file in `server/src/schema/`;
+1. modifica **tutti e tre** i file in `server/src/schema/`;
 2. genera le migrazioni (una per database, con lo stesso nome):
    ```sh
    docker compose run --rm deps npm run db:generate -w server -- add_player_avatar
    ```
 3. controlla l'SQL generato e fai il commit di schema e migrazioni insieme.
 
-`npm run typecheck` fallisce se i due schemi non coincidono o se manca una migrazione. Per aggiornare un database senza avviare il server c'è `npm run db:migrate -w server`.
+`npm run typecheck` fallisce se gli schemi non coincidono o se manca una migrazione. Per aggiornare un database senza avviare il server c'è `npm run db:migrate -w server`.
 
 Le migrazioni vanno solo avanti: una migrazione già pubblicata non si modifica e non si annulla. Per tornare indietro si cambia lo schema e se ne genera una nuova.
 
