@@ -118,7 +118,7 @@ button.sc-card:disabled { opacity: 1; }
 .sc-count { display: inline-flex; align-items: center; gap: 2px; font-weight: 700; color: var(--text); }
 .sc-called {
   font-style: normal; font-weight: 800; font-size: 0.75rem; padding: 0.05rem 0.4rem; border-radius: 6px;
-  background: var(--gold); color: #1d1838;
+  background: var(--gold); color: var(--on-accent);
 }
 
 /* Table */
@@ -145,8 +145,10 @@ button.sc-card:disabled { opacity: 1; }
 /* Scartino! and Cogli buttons */
 .sc-actions { display: flex; flex-wrap: wrap; gap: 0.5rem; justify-content: center; min-height: 0; }
 .btn.sc-call {
-  font-size: 1.35rem; font-weight: 900; padding: 0.8rem 1.6rem; border: none; color: #1d1838;
-  background: linear-gradient(135deg, var(--gold), #ffb14d); display: inline-flex; align-items: center; gap: 0.5rem;
+  font-size: 1.35rem; font-weight: 900; padding: 0.8rem 1.6rem; color: var(--ink);
+  /* A sunny watercolor wash, outlined in ink like the primary buttons. */
+  background: linear-gradient(135deg, #f9e39a, #f6c08f 55%, var(--rose));
+  border: 1.5px solid light-dark(color-mix(in srgb, var(--ink) 70%, transparent), color-mix(in srgb, var(--text) 55%, transparent)); display: inline-flex; align-items: center; gap: 0.5rem;
   animation: sc-pulse 0.9s ease-in-out infinite;
 }
 .btn.sc-catch {
