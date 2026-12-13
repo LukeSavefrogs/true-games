@@ -64,25 +64,28 @@ interface CardProps {
   highlight?: boolean;
   small?: boolean;
   className?: string;
+  /** Key for the card animations (CardMotion). */
+  'data-card'?: string;
 }
 
-export function PlayingCard({ card, onClick, disabled, highlight, small, className = '' }: CardProps) {
+export function PlayingCard({ card, onClick, disabled, highlight, small, className = '', 'data-card': key }: CardProps) {
   const cls = `bc-card face ${small ? 'small' : ''} ${highlight ? 'highlight' : ''} ${className}`;
   const body = <img className="pc-face" src={cardImage(card.suit, card.rank)} alt="" draggable={false} />;
   if (!onClick) {
     return (
-      <div className={cls} role="img" aria-label={cardName(card)}>
+      <div className={cls} role="img" aria-label={cardName(card)} data-card={key}>
         {body}
       </div>
     );
   }
   return (
-    <button className={cls} onClick={onClick} disabled={disabled} aria-label={cardName(card)}>
+    <button className={cls} onClick={onClick} disabled={disabled} aria-label={cardName(card)} data-card={key}>
       {body}
     </button>
   );
 }
 
-export function CardBack({ small, className = '' }: { small?: boolean; className?: string }) {
-  return <div className={`bc-card back pc-back ${small ? 'small' : ''} ${className}`} aria-hidden="true" />;
+/** `card` and `spot` are for the card animations (CardMotion). */
+export function CardBack({ small, className = '', card, spot }: { small?: boolean; className?: string; card?: string; spot?: string }) {
+  return <div className={`bc-card back pc-back ${small ? 'small' : ''} ${className}`} aria-hidden="true" data-card={card} data-spot={spot} />;
 }
