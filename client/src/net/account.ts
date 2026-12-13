@@ -3,7 +3,7 @@ import { type Account, type Lang, type MsgParams } from '@veroplay/shared';
 import { useSyncExternalStore } from 'react';
 import { getLang, setLang } from '../i18n';
 import { socket } from './socket';
-import { getToken, saveName, setToken } from './storage';
+import { getToken, saveName, setToken, TOKEN_KEY } from './storage';
 
 /*
  * Optional account of this browser. Guests play as before; logging in swaps
@@ -53,8 +53,7 @@ async function api<T>(path: string, body?: object): Promise<({ ok: true } & T) |
 
 /** Reconnects the socket with the current token, so the server sees the new identity. */
 function reconnect() {
-  socket.auth = { token: getToken() };
-  if (socket.connected) socket.disconnect().connect();
+  if (socket.active) socket.disconnect().connect();
 }
 
 export async function loadAccount() {
@@ -117,3 +116,11 @@ export async function logout() {
 }
 
 void loadAccount();
+
+// Logged in or out in another tab: follow it, so this tab's socket and HTTP
+// requests don't end up with different identities.
+window.addEventListener('storage', (e) => {
+  if (e.key !== TOKEN_KEY) return;
+  reconnect();
+  void loadAccount();
+});

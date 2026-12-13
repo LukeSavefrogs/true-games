@@ -1,6 +1,5 @@
 import { t, ph, plural } from '@lingui/core/macro';
-import { useEffect, useRef } from 'react';
-import { Link, Navigate, NavLink, Route, Routes, useLocation, useParams } from 'react-router';
+import { Link, Navigate, NavLink, Route, Routes, useParams } from 'react-router';
 import { Trophy, UserRound, Users } from 'lucide-react';
 import { InviteToasts } from './components/InviteToasts';
 import { LanguageMenu } from './components/LanguagePicker';
@@ -8,7 +7,6 @@ import { ThemeToggle } from './components/ThemeToggle';
 import { useLang } from './i18n';
 import { useAccount } from './net/account';
 import { useFriends } from './net/friends';
-import { socket } from './net/socket';
 import { AccountPage } from './pages/AccountPage';
 import { FriendsPage } from './pages/FriendsPage';
 import { GamePage } from './pages/GamePage';
@@ -23,7 +21,6 @@ import { UpdateBanner } from './components/UpdateBanner';
 export function App() {
   const account = useAccount();
   const requests = useFriends().view?.incoming.length ?? 0;
-  useLeaveOutsideRooms();
   // Renders the whole site again when the language changes.
   useLang();
   return (
@@ -74,24 +71,6 @@ export function App() {
       </main>
     </div>
   );
-}
-
-/**
- * On every (re)connection the server puts players back in their last room:
- * outside a room's page (and the spectator screen) leave it again, so a
- * closed game tab doesn't keep you seated (accounts stay connected everywhere).
- */
-function useLeaveOutsideRooms() {
-  const { pathname } = useLocation();
-  const path = useRef(pathname);
-  path.current = pathname;
-  useEffect(() => {
-    const leave = () => {
-      if (!/^\/(room|watch|stanza)\//.test(path.current)) socket.emit('room:leave');
-    };
-    socket.on('connect', leave);
-    return () => void socket.off('connect', leave);
-  }, []);
 }
 
 /**

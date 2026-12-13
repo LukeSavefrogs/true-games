@@ -4,7 +4,8 @@ import { io, type Socket } from 'socket.io-client';
 import { getToken } from './storage';
 
 export const socket: Socket<ServerToClient, ClientToServer> = io({
-  auth: { token: getToken() },
+  // Read on every (re)connection: another tab may have logged in or out.
+  auth: (cb) => cb({ token: getToken() }),
   autoConnect: false,
 });
 
