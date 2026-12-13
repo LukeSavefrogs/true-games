@@ -3227,18 +3227,18 @@ msgstr "Exit full screen"
 msgid "Schermo intero"
 msgstr "Full screen"
 
-#: src/pages/WelcomePage.tsx:16
+#: src/pages/WelcomePage.tsx:18
+msgid "Benvenuto in <0/><1>TRUESAVE</1>"
+msgstr "Welcome to <0/><1>TRUESAVE</1>"
+
+#: src/pages/WelcomePage.tsx:19
 msgid "Logo di TRUESAVE"
 msgstr "TRUESAVE logo"
 
-#: src/pages/WelcomePage.tsx:18
-msgid "Benvenuto in <0>TRUESAVE</0>"
-msgstr "Welcome to <0>TRUESAVE</0>"
-
-#: src/pages/WelcomePage.tsx:20
+#: src/pages/WelcomePage.tsx:23
 msgid "Giochi da fare insieme, online o sullo stesso dispositivo."
 msgstr "Games to play together, online or on the same device."
 
-#: src/pages/WelcomePage.tsx:22
+#: src/pages/WelcomePage.tsx:25
 msgid "Sfoglia i nostri giochi"
 msgstr "Browse our games"
