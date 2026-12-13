@@ -2,31 +2,40 @@ import { mkdirSync } from 'node:fs';
 import { dirname } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { createClient } from '@libsql/client';
-import { asc, count, desc, eq, or, sql, type SQL } from 'drizzle-orm';
+import { asc, count, desc, eq, getTableColumns, or, sql, type SQL } from 'drizzle-orm';
 import { drizzle as drizzleLibsql, type LibSQLDatabase } from 'drizzle-orm/libsql';
 import { migrate as migrateLibsql } from 'drizzle-orm/libsql/migrator';
+import type { SQLiteTable } from 'drizzle-orm/sqlite-core';
+import { drizzle as drizzleMysql } from 'drizzle-orm/mysql2';
+import { migrate as migrateMysql } from 'drizzle-orm/mysql2/migrator';
 import { drizzle as drizzlePg } from 'drizzle-orm/node-postgres';
 import { migrate as migratePg } from 'drizzle-orm/node-postgres/migrator';
+import mysql from 'mysql2/promise';
 import pg from 'pg';
 import { POINTS, type Account, type LeaderboardRow, type Outcome, type PlayerId, type PlayerStats, type StatLine } from '@veroplay/shared';
 import { isPreview } from './env';
+import * as mysqlSchema from './schema/mysql';
 import * as pgSchema from './schema/pg';
 import * as sqliteSchema from './schema/sqlite';
 
 /** Previews (ENVIRONMENT=preview) always use a temporary SQLite file, even if DATABASE_URL points to production. */
 const PREVIEW_DB = 'file:/tmp/veroplay-preview.db';
 
-const migrations = (dialect: 'sqlite' | 'pg') =>
+type Dialect = 'sqlite' | 'pg' | 'mysql';
+
+const migrations = (dialect: Dialect) =>
   fileURLToPath(new URL(`../drizzle/${dialect}`, import.meta.url));
 
 /**
  * Queries are written once, with the SQLite schema types: Drizzle's query
- * builder is the same for PostgreSQL, which uses the twin tables of
- * schema/pg.ts (checked to match by `db:check`).
+ * builder is the same for PostgreSQL and MySQL, which use the twin tables of
+ * schema/pg.ts and schema/mysql.ts (checked to match by `db:check`). The one
+ * difference, upserts, goes through `upsert()` below.
  */
 type Db = LibSQLDatabase<typeof sqliteSchema>;
 
 export interface Connection {
+  dialect: Dialect;
   db: Db;
   tables: typeof sqliteSchema;
   /** Applies the pending migrations of the right dialect. */
@@ -37,6 +46,7 @@ export interface Connection {
 /**
  * The database is chosen with DATABASE_URL:
  * - `postgres://…` → PostgreSQL (e.g. Neon, Supabase)
+ * - `mysql://…` or `mariadb://…` → MySQL or MariaDB
  * - `libsql://…`   → Turso (token in DATABASE_AUTH_TOKEN)
  * - `file:…`       → local SQLite file
  * Without DATABASE_URL the DB_FILE file is used (default data/veroplay.db).
@@ -49,9 +59,22 @@ export function connect(
     const pool = new pg.Pool({ connectionString: url, max: 5 });
     const db = drizzlePg(pool, { schema: pgSchema });
     return {
+      dialect: 'pg',
       db: db as unknown as Db,
       tables: pgSchema as unknown as typeof sqliteSchema,
       migrate: () => migratePg(db, { migrationsFolder: migrations('pg') }),
+      close: () => pool.end(),
+    };
+  }
+  if (/^(mysql|mariadb):\/\//.test(url)) {
+    // MariaDB speaks the MySQL protocol: the same driver serves both.
+    const pool = mysql.createPool({ uri: url.replace(/^mariadb:/, 'mysql:'), connectionLimit: 5 });
+    const db = drizzleMysql(pool, { schema: mysqlSchema, mode: 'default' });
+    return {
+      dialect: 'mysql',
+      db: db as unknown as Db,
+      tables: mysqlSchema as unknown as typeof sqliteSchema,
+      migrate: () => migrateMysql(db, { migrationsFolder: migrations('mysql') }),
       close: () => pool.end(),
     };
   }
@@ -59,6 +82,7 @@ export function connect(
   const client = createClient({ url, authToken: authToken || undefined });
   const db = drizzleLibsql(client, { schema: sqliteSchema });
   return {
+    dialect: 'sqlite',
     db,
     tables: sqliteSchema,
     migrate: () => migrateLibsql(db, { migrationsFolder: migrations('sqlite') }),
@@ -66,8 +90,31 @@ export function connect(
   };
 }
 
+/**
+ * INSERT that updates `set` (or does nothing, without `set`) when the primary
+ * key already exists: ON CONFLICT in SQLite and PostgreSQL, ON DUPLICATE KEY
+ * in MySQL. `q` is the database or a transaction.
+ */
+export function upsert<T extends SQLiteTable>(
+  dialect: Dialect,
+  q: Pick<Db, 'insert'>,
+  table: T,
+  rows: T['$inferInsert'][],
+  set?: Partial<T['$inferInsert']>,
+) {
+  const [keyName, key] = Object.entries(getTableColumns(table)).find(([, c]) => c.primary)!;
+  const insert = q.insert(table).values(rows);
+  if (dialect === 'mysql') {
+    // Without `set`, a no-op update of the key stands in for "do nothing"
+    // (unlike INSERT IGNORE, it doesn't hide other errors).
+    const mysqlInsert = insert as unknown as { onDuplicateKeyUpdate(c: { set: object }): typeof insert };
+    return mysqlInsert.onDuplicateKeyUpdate({ set: set ?? { [keyName]: sql`${key}` } });
+  }
+  return set ? insert.onConflictDoUpdate({ target: key, set }) : insert.onConflictDoNothing({ target: key });
+}
+
 const conn = connect();
-const { db } = conn;
+const { db, dialect } = conn;
 const { players, results, users, sessions } = conn.tables;
 
 /** UTC date and time in SQLite format (`YYYY-MM-DD HH:MM:SS`), the same for all databases. */
@@ -89,10 +136,7 @@ const stats = () => ({
 });
 
 export async function upsertPlayer(id: PlayerId, name: string) {
-  await db
-    .insert(players)
-    .values({ id, name, createdAt: now() })
-    .onConflictDoUpdate({ target: players.id, set: { name } });
+  await upsert(dialect, db, players, [{ id, name, createdAt: now() }], { name });
 }
 
 /**
@@ -106,10 +150,12 @@ export async function recordGame(
 ) {
   if (outcomes.length === 0) return;
   const playedAt = now();
-  await db
-    .insert(players)
-    .values(outcomes.map(({ playerId, name }) => ({ id: playerId, name, createdAt: playedAt })))
-    .onConflictDoNothing({ target: players.id });
+  await upsert(
+    dialect,
+    db,
+    players,
+    outcomes.map(({ playerId, name }) => ({ id: playerId, name, createdAt: playedAt })),
+  );
   await db.insert(results).values(
     outcomes.map(({ playerId, outcome }) => ({ gameId, playerId, outcome, points: POINTS[outcome], playedAt })),
   );
@@ -226,10 +272,9 @@ export async function createAccount(account: Omit<AccountRecord, 'createdAt'>, t
   const createdAt = now();
   // All or nothing: a lost race on the username must not rename the guest.
   await db.transaction(async (tx) => {
-    await tx
-      .insert(players)
-      .values({ id: account.id, name: account.username, createdAt })
-      .onConflictDoUpdate({ target: players.id, set: { name: account.username } });
+    await upsert(dialect, tx, players, [{ id: account.id, name: account.username, createdAt }], {
+      name: account.username,
+    });
     await tx.insert(users).values({
       id: account.id,
       username: account.username,

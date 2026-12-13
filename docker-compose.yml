@@ -21,6 +21,8 @@ services:
     ports: ["3001:3001"]
     environment:
       DB_FILE: /data/dev.db
+      # Optional: another database, e.g. mysql://root:veroplay@mysql:3306/veroplay
+      DATABASE_URL: ${DATABASE_URL:-}
     volumes:
       - .:/app
       - node_modules:/app/node_modules
@@ -53,6 +55,29 @@ services:
     volumes:
       - ./data:/data
 
+  # Local MySQL or MariaDB to try those databases (dev passwords only):
+  #   docker compose --profile mysql up -d mysql
+  #   DATABASE_URL="mysql://root:veroplay@mysql:3306/veroplay?allowPublicKeyRetrieval=true" docker compose up
+  mysql:
+    profiles: [mysql]
+    image: mysql:8.4
+    environment:
+      MYSQL_ROOT_PASSWORD: veroplay
+      MYSQL_DATABASE: veroplay
+    volumes:
+      - mysql_data:/var/lib/mysql
+
+  #   docker compose --profile mariadb up -d mariadb
+  #   DATABASE_URL=mariadb://root:veroplay@mariadb:3306/veroplay docker compose up
+  mariadb:
+    profiles: [mariadb]
+    image: mariadb:11
+    environment:
+      MARIADB_ROOT_PASSWORD: veroplay
+      MARIADB_DATABASE: veroplay
+    volumes:
+      - mariadb_data:/var/lib/mysql
+
   tunnel:
     profiles: [share]
     image: cloudflare/cloudflared:latest
@@ -60,6 +85,8 @@ services:
     depends_on: [app]
 
 volumes:
+  mysql_data:
+  mariadb_data:
   node_modules:
   client_modules:
   server_modules:
