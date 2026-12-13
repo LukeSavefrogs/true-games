@@ -14,6 +14,8 @@ export const KABOO_HAND = 4;
 /** Cards each player may look at when the hand starts. */
 export const KABOO_PEEKS = 2;
 export const KABOO_PEEK_SECONDS = 5;
+/** Time for the deal animation: the peek starts counting after it. */
+export const KABOO_DEAL_MS = 1200;
 /** Pause on the scores between two hands (games to 50 or 100 points). */
 export const KABOO_SCORE_SECONDS = 15;
 export const KABOO_DECK_SIZE = 54;
@@ -232,7 +234,7 @@ function deal(s: KabooState, now: number) {
   s.snapOpen = false;
   s.scores = null;
   s.last = null;
-  s.deadline = now + KABOO_PEEK_SECONDS * 1000;
+  s.deadline = now + KABOO_DEAL_MS + KABOO_PEEK_SECONDS * 1000;
 }
 
 /** End of the hand: cards revealed and counted (mutates `s`). */

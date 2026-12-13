@@ -2,6 +2,7 @@ import { describe, expect, it } from 'vitest';
 import {
   kaboo,
   KABOO_AVERAGE,
+  KABOO_DEAL_MS,
   KABOO_OPTIONS,
   KABOO_PEEK_SECONDS,
   KABOO_SCORE_SECONDS,
@@ -94,7 +95,7 @@ describe('kaboo setup and peek', () => {
     expect(s.rules).toEqual({ length: '100', timer: 15 });
     expect(s.phase).toBe('peek');
     expect(kaboo.currentPlayer(s)).toBeNull();
-    expect(kaboo.deadline!(s)! - Date.now()).toBeLessThanOrEqual(KABOO_PEEK_SECONDS * 1000);
+    expect(kaboo.deadline!(s)! - Date.now()).toBeLessThanOrEqual(KABOO_DEAL_MS + KABOO_PEEK_SECONDS * 1000);
   });
 
   it('lets each player look at 2 of their cards, then hides them', () => {
@@ -296,7 +297,7 @@ describe('kaboo call and scoring', () => {
 
 describe('kaboo time limits', () => {
   it('without a timer there is no deadline once the peek is over', () => {
-    const s = kaboo.expire!(kaboo.setup(['a', 'b']), Date.now() + KABOO_PEEK_SECONDS * 1000);
+    const s = kaboo.expire!(kaboo.setup(['a', 'b']), Date.now() + KABOO_DEAL_MS + KABOO_PEEK_SECONDS * 1000);
     expect(kaboo.deadline!(s)).toBeNull();
   });
 
