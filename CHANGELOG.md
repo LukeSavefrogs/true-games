@@ -13,7 +13,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   on the same device.
 - Online rooms with a 4-letter code, shareable link and rematches; the server
   is authoritative and each player receives only their own view of the game.
-- Points for online games (3 for a win, 1 for a draw) with a global
+- Points for online games with a global
   leaderboard, per-game leaderboards and personal stats.
 - Spectator screen at `/watch/:code` with a join QR code, fullscreen and
   wake lock, to show a game on a TV.
@@ -50,12 +50,18 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   catalogue, saved on the server for guests and accounts.
 - "Ordina" menu on the home page: newest first (default), A–Z or most played
   online.
+- Endless levels from total points, shown in the profile with the progress
+  to the next one and next to each player in the leaderboard.
 - Automated tests (Vitest) for the game rules, the CPU players and the
   server rooms, run by GitHub Actions with the typecheck on every push and
   pull request.
 
 ### Changed
 
+- Points scale with how long a game was actually played: 2–50 for a win,
+  1–25 for a draw and 0–10 for a loss, from 1 to 30 minutes. The clock
+  pauses after 2 minutes without moves. Past results were converted with
+  their recorded duration, never lowered.
 - The leaderboard only lists registered players.
 - Routes are in English (`/game`, `/room`, `/leaderboard`); the old Italian
   paths redirect to the new ones.
