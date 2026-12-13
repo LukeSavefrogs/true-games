@@ -50,6 +50,14 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   catalogue, saved on the server for guests and accounts.
 - "Ordina" menu on the home page: newest first (default), A–Z or most played
   online.
+- L'Impiccato (hangman) with a pencil drawing and 6 mistakes: online as a
+  simultaneous challenge on a system word (by category) or with a word
+  written by the opponent, and as practice against the computer. Options
+  for a time limit and for showing the first and last letter.
+- Rule variants can offer a list of choices, and games can set time limits
+  that the server applies.
+- Rules dialog for games, before and during the game.
+- End screens with a crown, a sad face or a handshake, and "Torna ai giochi".
 
 ### Changed
 
