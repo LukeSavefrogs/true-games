@@ -249,14 +249,15 @@ describe('reactions', () => {
     expect(hooks.reacted).not.toHaveBeenCalled();
   });
 
-  it('limits each player to one reaction every 2.5 seconds', () => {
+  it('limits each player to one reaction every 2.5 seconds, with some leeway', () => {
     const { lobby, hooks } = setup();
     const room = created(lobby);
     join(lobby, room, 'b');
     expect(lobby.react('host', '🔥', 10_000)).toBeNull();
-    expect(lobby.react('host', '🔥', 12_000)).toBe('Aspetta un attimo');
-    expect(lobby.react('b', '🔥', 12_000)).toBeNull();
-    expect(lobby.react('host', '🔥', 12_500)).toBeNull();
+    expect(lobby.react('host', '🔥', 11_900)).toBe('Aspetta un attimo');
+    expect(lobby.react('b', '🔥', 11_900)).toBeNull();
+    // A second one sent after 2.5 s can arrive a bit earlier than that.
+    expect(lobby.react('host', '🔥', 12_100)).toBeNull();
     expect(hooks.reacted).toHaveBeenCalledTimes(3);
   });
 });
