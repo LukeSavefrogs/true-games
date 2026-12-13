@@ -56,7 +56,9 @@ export function KabooTable({ view: v, name, canAct, you, onMove, tick }: Props) 
   const [shout, setShout] = useState<number | null>(null);
   /** First card chosen for a J/Q swap. */
   const [sel, setSel] = useState<KabooSlotRef | null>(null);
-  const left = useCountdown(v.timeLeft, tick);
+  const counted = useCountdown(v.timeLeft, tick);
+  // The time limit of a turn includes the pause before it: never show more than the limit.
+  const left = counted !== null && v.phase === 'play' && v.rules.timer ? Math.min(counted, v.rules.timer) : counted;
   const root = useRef<HTMLDivElement>(null);
   const { flights, hidden, touched, landed } = useFlights(root, v);
   /** Classes of a place while a card flies to it, or after a move touched it. */
@@ -94,7 +96,9 @@ export function KabooTable({ view: v, name, canAct, you, onMove, tick }: Props) 
   const l = v.last;
   useEffect(() => {
     if (l?.kind === 'peek' && l.card) setFlash({ owner: l.owner, slot: l.slot, card: l.card, seq: v.seq });
-    if (l?.kind === 'snap' && !l.ok) setFlash({ owner: l.player, slot: l.slot, card: l.card, seq: v.seq });
+    else if (l?.kind === 'snap' && !l.ok) setFlash({ owner: l.player, slot: l.slot, card: l.card, seq: v.seq });
+    // Any other move (e.g. the exchange after a black King) may move the card shown.
+    else setFlash(null);
     if (l?.kind === 'kaboo') setShout(v.seq);
   }, [v.seq]);
   useEffect(() => {

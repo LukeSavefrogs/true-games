@@ -1,4 +1,4 @@
-import type { KabooCard, KabooView } from '@veroplay/shared';
+import { KABOO_TURN_GAP_MS, type KabooCard, type KabooView } from '@veroplay/shared';
 import { useEffect, useLayoutEffect, useRef, useState, type RefObject } from 'react';
 import { CardBack, CardFace } from './KabooCard';
 
@@ -13,8 +13,9 @@ const TOUCH_MS = 2600;
 /**
  * Pause between the end of a turn and the start of the next: the last cards
  * land (a swap takes up to 300 + FLIGHT_MS), then at least a second to see them.
+ * The rules add it to the time limit of the turn.
  */
-export const TURN_GAP_MS = 300 + FLIGHT_MS + 1000;
+export const TURN_GAP_MS = KABOO_TURN_GAP_MS;
 
 /** A card moving from one place on the table to another (screen positions). */
 export interface Flight {
