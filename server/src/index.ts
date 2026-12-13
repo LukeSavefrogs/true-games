@@ -56,8 +56,11 @@ if (existsSync(dist)) {
   const page = readFileSync(path.join(dist, 'index.html'), 'utf8');
   app.use(express.static(dist, { index: false }));
   app.use((req, res) => {
-    const origin = `${req.protocol}://${req.get('host')}`;
-    res.type('html').send(page.replace('content="/og-image.jpg"', `content="${origin}/og-image.jpg"`));
+    // Only a plain host goes into the HTML: anything else keeps the relative URL.
+    const host = req.get('host') ?? '';
+    const safe = /^https?$/.test(req.protocol) && /^[a-z0-9.-]+(:\d+)?$/i.test(host);
+    if (!safe) return res.type('html').send(page);
+    res.type('html').send(page.replace('content="/og-image.jpg"', `content="${req.protocol}://${host}/og-image.jpg"`));
   });
 }
 
