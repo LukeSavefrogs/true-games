@@ -20,7 +20,11 @@ Apri http://localhost:5173. Il primo avvio installa le dipendenze (servizio `dep
 ## Aggiungere un gioco
 
 1. Regole in `shared/src/games/<gioco>.ts` (interfaccia `TurnBasedGame`) e registrazione in `shared/src/registry.ts`
-2. Interfaccia in `client/src/games/<gioco>/` e registrazione in `client/src/games/index.ts`
+2. Interfaccia in `client/src/games/<gioco>/` e registrazione in `client/src/games/index.ts`, con la data di aggiunta in `addedAt` (per l'ordine "Più recenti")
+
+## Catalogo
+
+Nella home ogni gioco ha una stellina: i preferiti restano sempre in cima, con qualsiasi ordinamento. Sono salvati sul server per giocatore (tabella `favorites`), quindi anche gli ospiti li ritrovano e registrandosi passano all'account. Il pulsante **Ordina** sceglie l'ordine degli altri giochi: **Più recenti** (predefinito a ogni apertura del sito), **Ordine alfabetico** o **Più giocati** (partite online del giocatore).
 
 ## Punti
 

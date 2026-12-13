@@ -43,6 +43,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Profile page with rank, points, games, win rate and favorite game.
 - The home page offers to install the app (on iOS it explains how);
   "Non ora" hides the offer for a month.
+- Favorite games: the star on each game pins it at the top of the home
+  catalogue, saved on the server for guests and accounts.
+- "Ordina" menu on the home page: newest first (default), A–Z or most played
+  online.
 
 ### Changed
 
