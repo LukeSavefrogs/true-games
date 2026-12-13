@@ -290,13 +290,36 @@ main:has(.reactions) { padding-bottom: 5rem; }
 .recent li.win { border-left-color: var(--ok); }
 .recent li.loss { border-left-color: var(--bad); }
 
-.lang-toggle {
-  height: 36px; padding: 0 0.7rem; border-radius: 999px; border: none; background: var(--card);
-  display: inline-flex; align-items: center; gap: 0.3rem; font-weight: 700; font-size: 0.85rem;
+.account-menu { position: relative; }
+.account-toggle {
+  position: relative; width: 38px; height: 38px; padding: 0; border-radius: 50%;
+  border: 2px solid var(--card); background: var(--card); display: grid; place-items: center;
 }
-.lang-toggle[aria-expanded='true'] { background: var(--accent); color: var(--on-accent); }
-.lang-menu .sort-list { min-width: 10rem; }
-.lang-code { font-weight: 700; font-size: 0.8rem; color: var(--muted); min-width: 1.5rem; }
+.account-toggle.active, .account-toggle[aria-expanded='true'] { border-color: var(--accent); }
+/* Same layer as the sort menu: above the pinned players and the chat button. */
+.account-panel {
+  position: absolute; right: 0; top: calc(100% + 0.5rem); z-index: 30; width: min(17rem, calc(100vw - 2rem));
+  display: flex; flex-direction: column; padding: 0.35rem;
+  background: var(--card); border: 1px solid var(--line); border-radius: var(--radius);
+  box-shadow: 0 12px 32px rgb(0 0 0 / 0.18);
+}
+.account-head, .account-row {
+  display: flex; align-items: center; gap: 0.6rem; padding: 0.6rem 0.65rem; border-radius: 10px;
+}
+.account-head:hover, .account-row:hover { background: var(--bg-2); }
+.account-head { border-bottom: 1px solid var(--line); border-radius: 10px 10px 0 0; margin-bottom: 0.25rem; }
+.account-who { display: flex; flex-direction: column; min-width: 0; flex: 1; }
+.account-who b { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.account-who small, .account-chevron { color: var(--muted); }
+.account-guest { width: 40px; height: 40px; border-radius: 50%; display: grid; place-items: center; background: var(--bg-2); color: var(--muted); }
+.account-count {
+  margin-left: auto; min-width: 20px; height: 20px; padding: 0 6px; display: grid; place-items: center;
+  border-radius: 999px; font-size: 0.75rem; font-weight: 800; background: var(--accent-2); color: var(--on-accent);
+}
+.account-setting { display: flex; flex-direction: column; gap: 0.4rem; padding: 0.5rem 0.65rem; }
+.account-setting .segmented { margin-bottom: 0; flex-wrap: nowrap; }
+.account-setting .segmented button { min-height: 2.25rem; padding: 0.4rem 0.5rem; font-weight: 600; }
+.account-setting .error { margin: 0; font-size: 0.85rem; }
 
 .theme-toggle {
   width: 36px; height: 36px; border-radius: 999px; border: none;
