@@ -92,7 +92,10 @@ function validate(body: Record<string, unknown>) {
 
 // --- Rate limiting (in memory, per server instance) ---
 
-/** Counts events per key in a fixed time window. */
+/**
+ * Counts events per key in a fixed time window. Callers hit before their
+ * first await, so parallel requests can't all pass the check.
+ */
 function limiter(max: number, windowMs: number) {
   const hits = new Map<string, { count: number; since: number }>();
   setInterval(() => {
@@ -108,6 +111,11 @@ function limiter(max: number, windowMs: number) {
       const h = hits.get(key);
       if (h) h.count++;
       else hits.set(key, { count: 1, since: Date.now() });
+    },
+    /** Takes back one hit (e.g. an attempt that turned out to be fine). */
+    undo(key: string) {
+      const h = hits.get(key);
+      if (h && --h.count <= 0) hits.delete(key);
     },
     clear: (key: string) => hits.delete(key),
   };
@@ -155,12 +163,13 @@ authRouter.post('/register', async (req, res) => {
   if (id !== guestId(token)) return fail(res, 409, msg('Ricarica la pagina e riprova'));
   const ip = req.ip ?? '';
   if (registrations.blocked(ip)) return fail(res, 429, msg('Troppe registrazioni: riprova più tardi'));
+  registrations.hit(ip);
 
   const taken = await accountTaken(input.username, input.email);
+  if (taken.username || taken.email) registrations.undo(ip);
   if (taken.username) return fail(res, 409, msg('Nome utente già in uso'));
   if (taken.email) return fail(res, 409, msg('Email già registrata'));
 
-  registrations.hit(ip);
   let account: Account;
   try {
     const passwordHash = await hashPassword(input.password);
@@ -187,15 +196,15 @@ authRouter.post('/login', async (req, res) => {
   if (ipFailures.blocked(ip) || loginFailures.blocked(key)) {
     return fail(res, 429, msg('Troppi tentativi: riprova tra qualche minuto'));
   }
+  // Counted as failures until proven right.
+  loginFailures.hit(key);
+  ipFailures.hit(ip);
 
   const account = await accountByLogin(login);
   const ok = await checkPassword(password, account?.passwordHash ?? (await dummyHash));
-  if (!account || !ok) {
-    loginFailures.hit(key);
-    ipFailures.hit(ip);
-    return fail(res, 401, msg('Credenziali non valide'));
-  }
+  if (!account || !ok) return fail(res, 401, msg('Credenziali non valide'));
   loginFailures.clear(key);
+  ipFailures.undo(ip);
 
   const token = randomBytes(32).toString('hex');
   await addSession(sha256(token), account.id);
