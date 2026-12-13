@@ -1,3 +1,39 @@
+/* Rules Scartino used to inherit from Scopa, back when both games shared
+   the sc- prefix: kept here so Scartino looks exactly as before. */
+.sc-card { position: relative; display: inline-block; flex: 0 0 auto; padding: 0; width: var(--card-w); aspect-ratio: 5 / 8; border-radius: calc(var(--card-w) * 0.1); background: var(--sc-face); color: var(--sc-ink); border: 1px solid color-mix(in srgb, var(--sc-ink) 25%, transparent); box-shadow: 0 2px 4px rgb(0 0 0 / 0.2); font-family: Georgia, 'Times New Roman', serif; transition: transform 0.15s, box-shadow 0.15s, opacity 0.15s, outline-color 0.15s; outline: 3px solid transparent; outline-offset: 1px; }
+.sc-card.small { --card-w: 30px; }
+.sc-card .suit { color: var(--suit); display: block; }
+.sc-corner { position: absolute; display: flex; flex-direction: column; align-items: center; line-height: 1; font-weight: 700; font-size: calc(var(--card-w) * 0.2); color: var(--suit); }
+.sc-corner .suit { width: calc(var(--card-w) * 0.15); height: auto; }
+.sc-corner.tl { top: 4%; left: 6%; }
+.sc-corner.br { bottom: 4%; right: 6%; transform: rotate(180deg); }
+.sc-card.small .sc-corner.br { display: none; }
+.sc-card.small .sc-corner.tl { inset: 0; display: grid; place-content: center; justify-items: center; font-size: 12px; }
+.sc-card.small .sc-corner .suit { width: 12px; }
+.sc-back { background: repeating-linear-gradient(45deg, transparent 0 4px, rgb(255 255 255 / 0.16) 4px 6px), linear-gradient(135deg, var(--accent), var(--accent-2)); border: 2px solid var(--sc-face); }
+.sc-card.small.sc-back { --card-w: 22px; border-width: 1.5px; }
+button.sc-card:not(:disabled) { cursor: pointer; }
+button.sc-card:disabled { opacity: 1; }
+.sc-hand button.sc-card:disabled { filter: saturate(0.6); }
+.sc-card.selected { transform: translateY(-14px); outline-color: var(--accent); box-shadow: 0 8px 16px rgb(0 0 0 / 0.3); }
+.sc-card.marked { transform: translateY(-6px); outline-color: var(--gold); box-shadow: 0 0 0 5px color-mix(in srgb, var(--gold) 35%, transparent); }
+.sc-card.dim { opacity: 0.45; }
+.sc-seats { display: flex; gap: 0.4rem; justify-content: center; }
+.sc-seats .sc-seat { flex: 0 1 auto; min-width: 0; padding: 0.35rem 0.5rem; }
+.sc-seat { display: flex; flex-direction: column; align-items: center; gap: 0.3rem; padding: 0.4rem 0.7rem; border-radius: 12px; background: var(--card); border: 2px solid var(--line); border-left: 5px solid var(--side); transition: border-color 0.2s; }
+.sc-seat.active { border-color: var(--side); }
+.sc-deck { display: flex; flex-direction: column; align-items: center; gap: 0.2rem; font-size: 0.8rem; }
+.sc-deck .sc-card { --card-w: 30px; }
+.sc-table { flex: 1; display: flex; flex-wrap: wrap; gap: 0.4rem; justify-content: center; align-items: center; }
+.sc-table .sc-card { --card-w: clamp(46px, 14vw, 72px); }
+.sc-actions { scroll-margin-bottom: 1rem; margin: 0; display: flex; flex-direction: column; align-items: center; gap: 0.5rem; padding: 0.7rem; }
+.sc-actions .row { width: 100%; }
+.sc-actions .row .btn { flex: 1; }
+.sc-hand { display: flex; gap: 0.6rem; justify-content: center; padding-top: 16px; min-height: calc(var(--card-w) * 1.6 + 16px); align-items: flex-end; }
+@media (prefers-reduced-motion: reduce) {
+  .sc-card { transition: none; animation: none; }
+}
+
 /* Scartino: cards drawn in CSS, with our own colors and shapes. */
 .sc-area {
   --sc-0: #7b3fe4; /* purple */
