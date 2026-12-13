@@ -1,47 +1,47 @@
 import { getAvatar, type AvatarId } from '@veroplay/shared';
-import {
-  Award,
-  Bird,
-  Bot,
-  Cat,
-  Club,
-  Crown,
-  Diamond,
-  Dice5,
-  Dices,
-  Dog,
-  Ghost,
-  Heart,
-  Medal,
-  Rabbit,
-  Spade,
-  Star,
-  Trophy,
-  Turtle,
-  type LucideIcon,
-} from 'lucide-react';
-import type { CSSProperties } from 'react';
+import type { ComponentType, CSSProperties, SVGProps } from 'react';
+// Noto Emoji by Google, Apache License 2.0: https://github.com/googlefonts/noto-emoji
+import Bird from '~icons/noto/bird';
+import CatFace from '~icons/noto/cat-face';
+import ClubSuit from '~icons/noto/club-suit';
+import Crown from '~icons/noto/crown';
+import DiamondSuit from '~icons/noto/diamond-suit';
+import DogFace from '~icons/noto/dog-face';
+import FirstPlaceMedal from '~icons/noto/1st-place-medal';
+import GameDie from '~icons/noto/game-die';
+import Ghost from '~icons/noto/ghost';
+import HeartSuit from '~icons/noto/heart-suit';
+import Joker from '~icons/noto/joker';
+import RabbitFace from '~icons/noto/rabbit-face';
+import Robot from '~icons/noto/robot';
+import SpadeSuit from '~icons/noto/spade-suit';
+import SportsMedal from '~icons/noto/sports-medal';
+import Star from '~icons/noto/star';
+import Trophy from '~icons/noto/trophy';
+import Turtle from '~icons/noto/turtle';
 
-/** Drawing of each avatar: an icon on a two-colour gradient. */
-const LOOKS: Record<AvatarId, { icon: LucideIcon; from: string; to: string }> = {
-  dado: { icon: Dice5, from: '#6366f1', to: '#a855f7' },
-  cuori: { icon: Heart, from: '#f43f5e', to: '#fb923c' },
-  gatto: { icon: Cat, from: '#f59e0b', to: '#ef4444' },
-  cane: { icon: Dog, from: '#a16207', to: '#f59e0b' },
-  stella: { icon: Star, from: '#eab308', to: '#f97316' },
-  fiori: { icon: Club, from: '#15803d', to: '#4ade80' },
-  dadi: { icon: Dices, from: '#0ea5e9', to: '#6366f1' },
-  quadri: { icon: Diamond, from: '#dc2626', to: '#f472b6' },
-  picche: { icon: Spade, from: '#1e293b', to: '#64748b' },
-  corona: { icon: Crown, from: '#ca8a04', to: '#fde047' },
-  medaglia: { icon: Medal, from: '#0891b2', to: '#facc15' },
-  coccarda: { icon: Award, from: '#7c3aed', to: '#f43f5e' },
-  trofeo: { icon: Trophy, from: '#b45309', to: '#fbbf24' },
-  coniglio: { icon: Rabbit, from: '#ec4899', to: '#c4b5fd' },
-  uccellino: { icon: Bird, from: '#06b6d4', to: '#a3e635' },
-  tartaruga: { icon: Turtle, from: '#047857', to: '#2dd4bf' },
-  robot: { icon: Bot, from: '#475569', to: '#38bdf8' },
-  fantasma: { icon: Ghost, from: '#4c1d95', to: '#818cf8' },
+type Drawing = ComponentType<SVGProps<SVGSVGElement>>;
+
+/** Drawing of each avatar, on a disc tinted with its colour. */
+const LOOKS: Record<AvatarId, { drawing: Drawing; tint: string }> = {
+  dado: { drawing: GameDie, tint: '#a5b4fc' },
+  cuori: { drawing: HeartSuit, tint: '#fda4af' },
+  gatto: { drawing: CatFace, tint: '#fcd34d' },
+  cane: { drawing: DogFace, tint: '#fdba74' },
+  stella: { drawing: Star, tint: '#fde68a' },
+  fiori: { drawing: ClubSuit, tint: '#86efac' },
+  jolly: { drawing: Joker, tint: '#c4b5fd' },
+  quadri: { drawing: DiamondSuit, tint: '#fbcfe8' },
+  picche: { drawing: SpadeSuit, tint: '#cbd5e1' },
+  corona: { drawing: Crown, tint: '#fef08a' },
+  medaglia: { drawing: SportsMedal, tint: '#a5f3fc' },
+  coccarda: { drawing: FirstPlaceMedal, tint: '#ddd6fe' },
+  trofeo: { drawing: Trophy, tint: '#fed7aa' },
+  coniglio: { drawing: RabbitFace, tint: '#f5d0fe' },
+  uccellino: { drawing: Bird, tint: '#bae6fd' },
+  tartaruga: { drawing: Turtle, tint: '#a7f3d0' },
+  robot: { drawing: Robot, tint: '#bfdbfe' },
+  fantasma: { drawing: Ghost, tint: '#e0e7ff' },
 };
 
 interface Props {
@@ -59,11 +59,15 @@ export function Avatar({ id, name, size = 32, className = '' }: Props) {
   const look = def ? LOOKS[def.id] : undefined;
   const style = {
     '--avatar-size': `${size}px`,
-    ...(look && { background: `linear-gradient(135deg, ${look.from}, ${look.to})` }),
+    ...(look && { background: look.tint }),
   } as CSSProperties;
   return (
     <span className={`avatar ${className}`} style={style} role="img" aria-label={def ? `Avatar ${def.name}` : name}>
-      {look ? <look.icon size={Math.round(size * 0.55)} strokeWidth={2} /> : (name[0] ?? '?').toUpperCase()}
+      {look ? (
+        <look.drawing width={Math.round(size * 0.68)} height={Math.round(size * 0.68)} aria-hidden />
+      ) : (
+        (name[0] ?? '?').toUpperCase()
+      )}
     </span>
   );
 }
