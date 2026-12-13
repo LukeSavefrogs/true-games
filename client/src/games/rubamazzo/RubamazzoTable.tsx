@@ -2,6 +2,7 @@ import { t, ph, plural } from '@lingui/core/macro';
 import { rubamazzoOptions, rubamazzoViewBoard, rubamazzoViewWinners, type Card, type PlayerId, type RubamazzoMove, type RubamazzoView } from '@veroplay/shared';
 import { HandGrab, PartyPopper } from 'lucide-react';
 import { useEffect, useLayoutEffect, useRef, useState, type ReactNode } from 'react';
+import { CardMotion } from '../../components/cards/CardMotion';
 import { TurnBanner } from '../../components/TurnBanner';
 import { cardName, PlayingCard } from './RubamazzoCard';
 import { listNames } from '../../i18n';
@@ -153,7 +154,7 @@ export function RubamazzoTable({ view, name, you, viewer: viewerId = you, canPla
         className={`rm-seat ${mine ? 'mine' : ''} ${active ? 'active' : ''}`}
         style={{ ['--c' as string]: seatColor(i) }}
       >
-        <div className="rm-seat-name">
+        <div className="rm-seat-name" data-spot={mine ? undefined : `seat-${i}`}>
           {who(i)}
           {!mine && <span className="rm-hand-count" title={t`Carte in mano`}>{Array.from({ length: view.handCounts[i] }, (_, k) => <i key={k} />)}</span>}
         </div>
@@ -163,6 +164,8 @@ export function RubamazzoTable({ view, name, you, viewer: viewerId = you, canPla
             pileRefs.current[i] = el;
           }}
           className={`rm-pile ${target ? 'target' : ''}`}
+          data-spot={`pile-${i}`}
+          data-zone={`pile-${i}`}
           disabled={!target}
           onClick={() => {
             if (!target || selected === null) return;
@@ -173,7 +176,7 @@ export function RubamazzoTable({ view, name, you, viewer: viewerId = you, canPla
           {pile.top !== null ? (
             <>
               {pile.count > 1 && <span className="rm-pile-under" />}
-              <PlayingCard key={`${pile.count}-${pile.top}`} card={pile.top} className="pop" />
+              <PlayingCard key={`${pile.count}-${pile.top}`} card={pile.top} className="pop" tracked />
             </>
           ) : (
             <span key={robbed ? view.moves : 'empty'} className={`rm-slot ${robbed ? 'robbed' : ''}`} />
@@ -184,19 +187,25 @@ export function RubamazzoTable({ view, name, you, viewer: viewerId = you, canPla
     );
   };
 
+  // Animations: new cards come from the deck or from whoever plays them; a card taken goes to the taker's pile.
+  const motionFrom = (key: string) =>
+    last && key === `${last.card}` && !(hand ?? []).includes(last.card) ? `seat-${last.player}` : 'deck';
+  const motionTo = (key: string) => (last?.action === 'take' && key === `${last.target}` ? `pile-${last.player}` : null);
+
   return (
-    <>
+    <CardMotion trigger={view.moves} reset={viewer} from={motionFrom} to={motionTo}>
       <div className="rm-seats">{others.filter((i) => i !== viewer).map((i) => seat(i))}</div>
       <p className={`status with-icon ${view.finished ? 'done' : ''}`}>{status}</p>
 
       <div className="turn-halo rm-halo" style={{ ['--turn-color' as string]: current ? colorOf(current) : undefined }}>
         <div className="rm-felt">
-          <div className="rm-deck" title={t`Carte nel mazzo`}>
+          <div className="rm-deck" title={t`Carte nel mazzo`} data-spot="deck">
             {view.deckCount > 0 ? <PlayingCard card={null} /> : <span className="rm-slot" />}
             <span className="rm-count">{view.deckCount}</span>
           </div>
           <div
             className={`rm-table ${canDrop ? 'target' : ''}`}
+            data-zone="table"
             role={canDrop ? 'button' : undefined}
             tabIndex={canDrop ? 0 : undefined}
             onClick={() => canDrop && selected !== null && play({ card: selected, action: 'drop' })}
@@ -209,6 +218,7 @@ export function RubamazzoTable({ view, name, you, viewer: viewerId = you, canPla
                 <PlayingCard
                   key={c}
                   card={c}
+                  tracked
                   className={`pop ${isTarget ? 'target' : ''}`}
                   onClick={
                     isTarget
@@ -232,11 +242,12 @@ export function RubamazzoTable({ view, name, you, viewer: viewerId = you, canPla
           <div className="rm-hand-wrap">
             {handCover ?? (
               <>
-                <div className="rm-hand">
+                <div className="rm-hand" data-zone="hand">
                   {(hand ?? []).map((c) => (
                     <PlayingCard
                       key={c}
                       card={c}
+                      tracked
                       className={`${selected === c ? 'selected' : ''} ${canPlay ? 'playable' : ''}`}
                       onClick={canPlay ? () => setSelected(selected === c ? null : c) : undefined}
                       title={cardName(c)}
@@ -262,7 +273,7 @@ export function RubamazzoTable({ view, name, you, viewer: viewerId = you, canPla
       {flight && <StealFlight key={flight.key} flight={flight} onDone={() => setFlight(null)} />}
 
       <TurnBanner current={current} you={you ?? undefined} name={name} color={colorOf} icon={() => <HandGrab size={44} />} />
-    </>
+    </CardMotion>
   );
 }
 
