@@ -20,7 +20,7 @@ Apri http://localhost:5173. Il primo avvio installa le dipendenze (servizio `dep
 ## Aggiungere un gioco
 
 1. Regole in `shared/src/games/<gioco>.ts` (interfaccia `TurnBasedGame`) e registrazione in `shared/src/registry.ts`
-2. Interfaccia in `client/src/games/<gioco>/` e registrazione in `client/src/games/index.ts`
+2. Interfaccia in `client/src/games/<gioco>/` e registrazione in `client/src/games/index.ts`, con la data di aggiunta in `addedAt` (per l'ordine "Più recenti")
 3. Test delle regole in `shared/src/games/<gioco>.test.ts` e un caso in `shared/src/playthrough.test.ts`, che fa giocare partite intere alla CPU
 
 ## Test
@@ -30,6 +30,10 @@ docker compose run --rm deps npm test
 ```
 
 Il primo `docker compose up` (o `docker compose run --rm deps`) installa anche Vitest. I test usano [Vitest](https://vitest.dev) e stanno accanto al codice (`*.test.ts`): regole dei giochi e CPU in `shared/`, stanze e partite online in `server/`. `npm run test:watch` li riesegue a ogni modifica. Su GitHub Actions (`.github/workflows/ci.yml`) girano typecheck e test a ogni push e a ogni pull request.
+
+## Catalogo
+
+Nella home ogni gioco ha una stellina: i preferiti restano sempre in cima, con qualsiasi ordinamento. Sono salvati sul server per giocatore (tabella `favorites`), quindi anche gli ospiti li ritrovano e registrandosi passano all'account. Il pulsante **Ordina** sceglie l'ordine degli altri giochi: **Più recenti** (predefinito a ogni apertura del sito), **Ordine alfabetico** o **Più giocati** (partite online del giocatore).
 
 ## Punti
 
