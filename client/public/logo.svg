@@ -1,11 +1,39 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="65 67 1800 1800">
   <defs>
-    <linearGradient id="g" x1="0" y1="0" x2="1" y2="1">
-      <stop offset="0" stop-color="#7c5cff"/>
-      <stop offset="1" stop-color="#ff5c9d"/>
+    <linearGradient id="pawn" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="1932" y2="1932">
+      <stop offset="0.531" stop-color="#f0429a"/><stop offset="0.531" stop-color="#8b55f5"/>
+      <stop offset="0.696" stop-color="#8b55f5"/><stop offset="0.696" stop-color="#33b9f5"/>
     </linearGradient>
+    <g id="pawn-shape">
+      <circle cx="965" cy="605" r="268"/>
+      <rect x="672" y="842" width="588" height="118" rx="59"/>
+      <path d="M765 1010H1165C1172 1250 1290 1390 1395 1495Q1440 1545 1428 1660H508Q496 1545 540 1495C645 1390 758 1250 765 1010Z"/>
+      <path d="M445 1760Q445 1710 495 1710H1440Q1490 1710 1490 1760V1860H445Z"/>
+    </g>
+    <mask id="gap" maskUnits="userSpaceOnUse" x="0" y="0" width="1932" height="1932">
+      <rect width="1932" height="1932" fill="#fff"/>
+      <use href="#pawn-shape" fill="#000" stroke="#000" stroke-width="130" stroke-linejoin="round"/>
+    </mask>
+    <mask id="card-shape" maskUnits="userSpaceOnUse" x="0" y="0" width="1932" height="1932">
+      <rect x="-461" y="-706" width="922" height="1412" rx="100" transform="translate(965 943) rotate(42)" fill="none" stroke="#fff" stroke-width="78"/>
+    </mask>
+    <clipPath id="head"><circle cx="965" cy="605" r="268"/></clipPath>
+    <clipPath id="collar"><rect x="672" y="842" width="588" height="118" rx="59"/></clipPath>
+    <path id="pip" d="M0-82Q24-24 62 0Q24 24 0 82Q-24 24-62 0Q-24-24 0-82Z"/>
   </defs>
-  <rect width="512" height="512" rx="112" fill="url(#g)"/>
-  <path d="M150 150 L256 380 L362 150" fill="none" stroke="#fff" stroke-width="56" stroke-linecap="round" stroke-linejoin="round"/>
-  <circle cx="256" cy="150" r="30" fill="#ffd84d"/>
+  <g mask="url(#gap)">
+    <g mask="url(#card-shape)">
+      <rect width="1932" height="1932" fill="#8b55f5"/>
+      <path d="M1962-100H2100V2000H-46Z" fill="#33b9f5"/>
+      <path d="M516-100L1420 2000H-100V-100Z" fill="#f0429a"/>
+    </g>
+  </g>
+  <use href="#pip" fill="#33b9f5" transform="translate(1582 772) rotate(42)"/>
+  <use href="#pip" fill="#f0429a" transform="translate(348 1137) rotate(42)"/>
+  <circle cx="965" cy="605" r="268" fill="#8b55f5"/>
+  <circle cx="900" cy="590" r="252" fill="#f0429a" clip-path="url(#head)"/>
+  <rect x="672" y="842" width="588" height="118" rx="59" fill="#8b55f5"/>
+  <path d="M600 800H852L824 1000H600Z" fill="#f0429a" clip-path="url(#collar)"/>
+  <path fill="url(#pawn)" fill-rule="evenodd" d="M765 1010H1165C1172 1250 1290 1390 1395 1495Q1440 1545 1428 1660H508Q496 1545 540 1495C645 1390 758 1250 765 1010ZM838 1010V1465L965 1350L1095 1465V1010Z"/>
+  <path fill="url(#pawn)" d="M445 1760Q445 1710 495 1710H1440Q1490 1710 1490 1760V1860H445Z"/>
 </svg>
