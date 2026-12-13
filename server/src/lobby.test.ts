@@ -1,0 +1,184 @@
+import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
+import type { TrisState } from '@veroplay/shared';
+import { cleanName, Lobby, type Room } from './lobby';
+
+const setup = () => {
+  const hooks = { changed: vi.fn(), finished: vi.fn(), closed: vi.fn() };
+  return { hooks, lobby: new Lobby(hooks) };
+};
+
+const created = (lobby: Lobby, gameId = 'tris', player = 'host') => {
+  const res = lobby.create(player, `s-${player}`, 'Host', null, gameId);
+  if (!res.ok) throw new Error(res.error);
+  return res.value;
+};
+
+const join = (lobby: Lobby, room: Room, player: string) => lobby.join(player, `s-${player}`, player, null, room.code);
+
+beforeEach(() => vi.useFakeTimers());
+afterEach(() => vi.useRealTimers());
+
+describe('cleanName', () => {
+  it('trims and limits names', () => {
+    expect(cleanName('  Anna  ')).toBe('Anna');
+    expect(cleanName('x'.repeat(30))).toHaveLength(20);
+    expect(cleanName('   ')).toBe('Giocatore');
+    expect(cleanName(42, 'Ospite')).toBe('Ospite');
+  });
+});
+
+describe('rooms', () => {
+  it('creates rooms with a 4-letter code', () => {
+    const { lobby } = setup();
+    const room = created(lobby);
+    expect(room.code).toMatch(/^[A-Z]{4}$/);
+    expect(room.hostId).toBe('host');
+    expect(lobby.roomOf('host')).toBe(room);
+    expect(lobby.create('x', 's', 'X', null, 'chess')).toEqual({ ok: false, error: 'Gioco sconosciuto' });
+  });
+
+  it('joins with the code in any case', () => {
+    const { lobby } = setup();
+    const room = created(lobby);
+    const res = lobby.join('guest', 's-guest', 'Bea', null, ` ${room.code.toLowerCase()} `);
+    expect(res.ok).toBe(true);
+    expect(room.players.map((p) => p.name)).toEqual(['Host', 'Bea']);
+    expect(lobby.join('x', 's', 'X', null, 'ZZZZ')).toEqual({ ok: false, error: 'Stanza non trovata' });
+    expect(lobby.join('x', 's', 'X', null, 12)).toEqual({ ok: false, error: 'Codice non valido' });
+  });
+
+  it('refuses players when full', () => {
+    const { lobby } = setup();
+    const room = created(lobby);
+    join(lobby, room, 'b');
+    expect(join(lobby, room, 'c')).toEqual({ ok: false, error: 'La stanza è piena' });
+  });
+
+  it('moves a player out of their previous room', () => {
+    const { lobby, hooks } = setup();
+    const first = created(lobby, 'tris', 'a');
+    const second = created(lobby, 'tris', 'b');
+    join(lobby, second, 'a');
+    expect(lobby.roomOf('a')).toBe(second);
+    expect(hooks.closed).toHaveBeenCalledWith(first);
+  });
+
+  it('passes the host role on and closes empty rooms', () => {
+    const { lobby, hooks } = setup();
+    const room = created(lobby);
+    join(lobby, room, 'b');
+    lobby.leave('host');
+    expect(room.hostId).toBe('b');
+    lobby.leave('b');
+    expect(hooks.closed).toHaveBeenCalledWith(room);
+    expect(join(lobby, room, 'c')).toEqual({ ok: false, error: 'Stanza non trovata' });
+  });
+
+  it('removes disconnected players after a grace period', () => {
+    const { lobby } = setup();
+    const room = created(lobby);
+    join(lobby, room, 'b');
+    lobby.disconnect('b', 's-b');
+    expect(room.view(null).players[1].connected).toBe(false);
+    vi.advanceTimersByTime(29_000);
+    expect(lobby.connect('b', 's-b2')).toBe(room);
+    vi.advanceTimersByTime(60_000);
+    expect(room.players).toHaveLength(2);
+    lobby.disconnect('b', 's-b2');
+    vi.advanceTimersByTime(30_000);
+    expect(room.players.map((p) => p.id)).toEqual(['host']);
+  });
+
+  it('ignores disconnections of old sockets', () => {
+    const { lobby } = setup();
+    const room = created(lobby);
+    lobby.connect('host', 's-new');
+    lobby.disconnect('host', 's-host');
+    expect(room.players[0].socketId).toBe('s-new');
+  });
+
+  it('counts spectators', () => {
+    const { lobby } = setup();
+    const room = created(lobby);
+    expect(lobby.watch('tv', room.code.toLowerCase()).ok).toBe(true);
+    expect(room.view(null).spectators).toBe(1);
+    lobby.unwatch('tv');
+    expect(room.spectators.size).toBe(0);
+  });
+});
+
+describe('options', () => {
+  it('lets only the host change them, cleaning the values', () => {
+    const { lobby } = setup();
+    const room = created(lobby, 'briscola');
+    join(lobby, room, 'b');
+    expect(room.options).toEqual({ showPoints: false });
+    expect(lobby.setOptions('b', { showPoints: true })).toBe("Solo l'host può cambiare le regole");
+    expect(lobby.setOptions('host', { showPoints: true, cheat: true })).toBeNull();
+    expect(room.options).toEqual({ showPoints: true });
+    expect(lobby.setOptions('nobody', {})).toBe('Non sei in una stanza');
+  });
+});
+
+describe('games', () => {
+  it('checks who can start', () => {
+    const { lobby } = setup();
+    const room = created(lobby);
+    expect(lobby.start('host')).toBe('Servono almeno 2 giocatori');
+    join(lobby, room, 'b');
+    expect(lobby.start('b')).toBe("Solo l'host può avviare la partita");
+    expect(lobby.start('host')).toBeNull();
+    expect(room.status).toBe('playing');
+    expect(lobby.start('host')).toBe('Partita già in corso');
+    expect(join(lobby, room, 'c')).toEqual({ ok: false, error: 'Partita già in corso' });
+  });
+
+  it('applies the rules on the number of players', () => {
+    const { lobby } = setup();
+    const room = created(lobby, 'briscola');
+    join(lobby, room, 'b');
+    join(lobby, room, 'c');
+    expect(lobby.start('host')).toMatch(/2 oppure in 4/);
+  });
+
+  it('plays a game, reports the result and rotates the first player', () => {
+    const { lobby, hooks } = setup();
+    const room = created(lobby);
+    join(lobby, room, 'b');
+    lobby.start('host');
+    expect(lobby.move('b', { cell: 0 })).toBe('Non è il tuo turno');
+    vi.advanceTimersByTime(90_000);
+    for (const [player, cell] of [['host', 0], ['b', 3], ['host', 1], ['b', 4]] as const) {
+      expect(lobby.move(player, { cell })).toBeNull();
+    }
+    expect(hooks.finished).not.toHaveBeenCalled();
+    expect(lobby.move('host', { cell: 2 })).toBeNull();
+    expect(room.status).toBe('finished');
+    expect(hooks.finished).toHaveBeenCalledWith(room, { winners: ['host'] }, ['host', 'b'], 90);
+    expect(lobby.move('b', { cell: 5 })).toBe('Nessuna partita in corso');
+
+    expect(lobby.start('host')).toBeNull();
+    expect((room.state as TrisState).players).toEqual(['b', 'host']);
+  });
+
+  it('sends each player only their own view', () => {
+    const { lobby } = setup();
+    const room = created(lobby, 'briscola');
+    join(lobby, room, 'b');
+    lobby.start('host');
+    const view = room.view('host').state as { me: number; hand: unknown[] };
+    expect(view.me).toBe(0);
+    expect(view.hand).toHaveLength(3);
+    expect(room.view('host').state).not.toHaveProperty('hands');
+  });
+
+  it('stops the game when a player leaves', () => {
+    const { lobby } = setup();
+    const room = created(lobby);
+    join(lobby, room, 'b');
+    lobby.start('host');
+    lobby.leave('b');
+    expect(room.status).toBe('lobby');
+    expect(room.state).toBeNull();
+  });
+});
