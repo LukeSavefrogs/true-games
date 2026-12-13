@@ -29,12 +29,18 @@ export interface KabooCard {
 }
 
 export type KabooLength = 'single' | '50' | '100';
-export type KabooPower = 'own' | 'other' | 'swap';
+/**
+ * own: look at one of your cards; other: at an opponent's; swap: exchange two
+ * cards; look: (black King variant) look at any card, then you may exchange two.
+ */
+export type KabooPower = 'own' | 'other' | 'swap' | 'look';
 
 export interface KabooRules {
   length: KabooLength;
   /** Seconds per move, 0 = no limit. */
   timer: number;
+  /** Variant: the black King lets you look at any card, then swap two. */
+  king: boolean;
 }
 
 const LENGTH_OPTION: GameOption = {
@@ -59,7 +65,17 @@ const TIMER_OPTION: GameOption = {
   ],
 };
 
-export const KABOO_OPTIONS: readonly GameOption[] = [LENGTH_OPTION, TIMER_OPTION];
+const KING_OPTION: GameOption = {
+  id: 'king',
+  label: msg('Re nero'),
+  default: 'none',
+  choices: [
+    { value: 'none', label: msg('Senza potere') },
+    { value: 'look', label: msg('Guarda una carta e scambia') },
+  ],
+};
+
+export const KABOO_OPTIONS: readonly GameOption[] = [LENGTH_OPTION, TIMER_OPTION, KING_OPTION];
 
 export interface KabooSlotRef {
   owner: number;
@@ -151,7 +167,8 @@ export function kabooValue(c: KabooCard): number {
 }
 
 /** Power of a card discarded right after drawing it from the deck. */
-export function kabooPower(c: KabooCard): KabooPower | null {
+export function kabooPower(c: KabooCard, king = false): KabooPower | null {
+  if (king && c.rank === 13 && !kabooIsRed(c)) return 'look';
   if (c.rank === 7 || c.rank === 8) return 'own';
   if (c.rank === 9 || c.rank === 10) return 'other';
   if (c.rank === 11 || c.rank === 12) return 'swap';
@@ -312,9 +329,10 @@ export const kaboo: TurnBasedGame<KabooState, KabooMove> = {
     const list = players.slice(0, 4);
     const length: KabooLength = options?.length === '50' || options?.length === '100' ? options.length : 'single';
     const timer = options?.timer === '15' || options?.timer === '20' ? Number(options.timer) : 0;
+    const king = options?.king === 'look';
     const s = {
       players: list,
-      rules: { length, timer },
+      rules: { length, timer, king },
       hand: 0,
       totals: list.map(() => 0),
       seq: 0,
@@ -390,7 +408,7 @@ export const kaboo: TurnBasedGame<KabooState, KabooMove> = {
         return { ok: true, move: { type: 'skip' } };
 
       case 'peek': {
-        if (s.power !== 'own' && s.power !== 'other') return fail(msg('Non puoi guardare carte adesso'));
+        if (s.power !== 'own' && s.power !== 'other' && s.power !== 'look') return fail(msg('Non puoi guardare carte adesso'));
         const ref = cardAt(s, m);
         if (!ref) return fail(msg('Carta non valida'));
         if (s.power === 'own' && ref.owner !== me) return fail(msg('Scegli una delle tue carte'));
@@ -496,7 +514,7 @@ export const kaboo: TurnBasedGame<KabooState, KabooMove> = {
         s.drawn = null;
         s.drawnFrom = null;
         s.snapOpen = true;
-        const power = kabooPower(card);
+        const power = kabooPower(card, s.rules.king);
         s.last = { kind: 'discard', player: me, card, power };
         if (power) {
           s.power = power;
@@ -509,7 +527,11 @@ export const kaboo: TurnBasedGame<KabooState, KabooMove> = {
         const card = s.slots[move.owner][move.slot]!;
         learn(s, me, card);
         s.last = { kind: 'peek', player: me, owner: move.owner, slot: move.slot, card };
-        endTurn(s, now);
+        if (s.power === 'look') {
+          // Black King: after looking, an exchange of two cards (or a skip).
+          s.power = 'swap';
+          s.deadline = moveDeadline(s, now);
+        } else endTurn(s, now);
         return s;
       }
 
@@ -697,6 +719,15 @@ export function kabooCpuMove(s: KabooState, player: PlayerId, level: KabooLevel 
   if (s.power === 'other') {
     const targets = opponents.flatMap((o) => recall(s, me, o, level).filter((g) => g.value === null).map((g) => ({ owner: o, slot: g.slot })));
     return targets.length ? { type: 'peek', ...pick(targets) } : { type: 'skip' };
+  }
+  if (s.power === 'look') {
+    // Black King: an unknown card of an opponent (to swap it if low), else one of ours.
+    const theirs = opponents
+      .filter((o) => o !== s.caller)
+      .flatMap((o) => recall(s, me, o, level).filter((g) => g.value === null).map((g) => ({ owner: o, slot: g.slot })));
+    if (theirs.length) return { type: 'peek', ...pick(theirs) };
+    if (unknown.length) return { type: 'peek', owner: me, slot: pick(unknown).slot };
+    return { type: 'peek', owner: me, slot: pick(own).slot };
   }
   if (s.power === 'swap') {
     const free = opponents.filter((o) => o !== s.caller);

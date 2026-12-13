@@ -92,7 +92,7 @@ const cases = [
   {
     game: kaboo,
     players: [2, 3, 4],
-    options: [{}, { length: '50' }],
+    options: [{}, { length: '50' }, { king: 'look' }],
     cpu: (s: KabooState, p: PlayerId) => kabooCpuMove(s, p, s.hand % 2 ? 'facile' : 'difficile'),
     cards: (s: KabooState) => s.deck.length + s.discard.length + s.slots.flat().filter(Boolean).length + (s.drawn ? 1 : 0),
     total: 54,

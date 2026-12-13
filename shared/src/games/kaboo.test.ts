@@ -92,7 +92,7 @@ describe('kaboo setup and peek', () => {
     expect(s.slots.map((h) => h.length)).toEqual([4, 4, 4, 4]);
     expect(s.discard).toHaveLength(1);
     expect(s.deck).toHaveLength(54 - 17);
-    expect(s.rules).toEqual({ length: '100', timer: 15 });
+    expect(s.rules).toEqual({ length: '100', timer: 15, king: false });
     expect(s.phase).toBe('peek');
     expect(kaboo.currentPlayer(s)).toBeNull();
     expect(kaboo.deadline!(s)! - Date.now()).toBeLessThanOrEqual(KABOO_DEAL_MS + KABOO_PEEK_SECONDS * 1000);
@@ -194,6 +194,49 @@ describe('kaboo powers', () => {
     expect(s.slots[1][3]).toEqual(mine);
   });
 
+  it('black King variant: look at any card, then you may swap two', () => {
+    expect(kabooPower(c(13, 2))).toBeNull();
+    expect(kabooPower(c(13, 3), true)).toBe('look');
+    expect(kabooPower(c(13, 0), true)).toBeNull();
+    const base = playing({ deck: [c(13, 3), c(13, 2)], rules: { length: 'single', timer: 0, king: true } });
+    let s = apply(apply(base, { type: 'draw' }), { type: 'discard' });
+    expect(s.power).toBe('look');
+    // Any card: one of yours or an opponent's.
+    expect(error(s, { type: 'peek', owner: 0, slot: 1 }, 'a')).toBeNull();
+    s = apply(s, { type: 'peek', owner: 1, slot: 0 });
+    expect(s.known[0]).toContain(s.slots[1][0]!.id);
+    expect(s.power).toBe('swap');
+    expect(s.turn).toBe(0);
+    const [mine, theirs] = [s.slots[0][3], s.slots[1][0]];
+    s = apply(s, { type: 'exchange', a: { owner: 0, slot: 3 }, b: { owner: 1, slot: 0 } });
+    expect([s.slots[0][3], s.slots[1][0]]).toEqual([theirs, mine]);
+    expect(s.turn).toBe(1);
+    // The swap is optional.
+    const t = apply(apply(apply(apply(base, { type: 'draw' }), { type: 'discard' }), { type: 'peek', owner: 2, slot: 0 }), { type: 'skip' });
+    expect(t.turn).toBe(1);
+  });
+
+  it('the black King variant is an option, off by default', () => {
+    expect(kaboo.setup(['a', 'b']).rules.king).toBe(false);
+    expect(kaboo.setup(['a', 'b'], { king: 'look' }).rules.king).toBe(true);
+  });
+
+  it('the CPU uses the black King: it looks, then keeps or swaps', () => {
+    let s = apply(
+      apply(playing({ deck: [c(13, 3)], turn: 2, rules: { length: 'single', timer: 0, king: true } }), { type: 'draw' }, 'c'),
+      { type: 'discard' },
+      'c',
+    );
+    for (const level of ['facile', 'medio', 'difficile'] as const) {
+      const move = kabooCpuMove(s, 'c', level);
+      expect(move.type).toBe('peek');
+      expect(kaboo.checkMove(s, move, 'c').ok).toBe(true);
+    }
+    s = apply(s, kabooCpuMove(s, 'c', 'difficile'), 'c');
+    expect(s.power).toBe('swap');
+    expect(kaboo.checkMove(s, kabooCpuMove(s, 'c', 'difficile'), 'c').ok).toBe(true);
+  });
+
   it('a power can be skipped, and a card taken from the discards has none', () => {
     const s = apply(apply(apply(playing({ deck: [c(8)] }), { type: 'draw' }), { type: 'discard' }), { type: 'skip' });
     expect(s.turn).toBe(1);
@@ -265,7 +308,7 @@ describe('kaboo call and scoring', () => {
   });
 
   it('to 50 points: hands follow each other until someone reaches the target', () => {
-    let s = playing({ rules: { length: '50', timer: 0 }, totals: [0, 5, 0] });
+    let s = playing({ rules: { length: '50', timer: 0, king: false }, totals: [0, 5, 0] });
     s = apply(s, { type: 'kaboo' });
     s = apply(apply(s, { type: 'draw' }), { type: 'discard' });
     s = apply(apply(s, { type: 'draw' }), { type: 'discard' });
@@ -284,7 +327,7 @@ describe('kaboo call and scoring', () => {
   });
 
   it('reaching the target ends the game: the lowest total wins', () => {
-    let s = playing({ rules: { length: '50', timer: 0 }, totals: [0, 25, 0] });
+    let s = playing({ rules: { length: '50', timer: 0, king: false }, totals: [0, 25, 0] });
     s = apply(s, { type: 'kaboo' });
     s = apply(apply(s, { type: 'draw' }), { type: 'discard' });
     s = apply(apply(s, { type: 'draw' }), { type: 'discard' });
