@@ -1,0 +1,68 @@
+/* Nomi, Cose, Città: scores at the top, the letter, a row per category. */
+.ncc-table { width: 100%; max-width: 560px; display: flex; flex-direction: column; align-items: center; gap: 0.8rem; }
+.ncc-setup { max-width: 560px; }
+
+.ncc-score { width: 100%; display: grid; grid-template-columns: 1fr 1fr; gap: 0.6rem; }
+.ncc-player {
+  display: flex; flex-direction: column; align-items: center; gap: 0.15rem; padding: 0.5rem 0.6rem;
+  border: 1px solid var(--line); border-radius: var(--radius); background: var(--card); min-width: 0;
+}
+.ncc-player b { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; max-width: 100%; }
+.ncc-player .ncc-total { font-size: 1.5rem; font-weight: 800; color: var(--accent); line-height: 1.1; }
+.ncc-player.winner { border-color: var(--gold); box-shadow: 0 0 0 2px color-mix(in srgb, var(--gold) 35%, transparent); }
+.ncc-player small { text-align: center; }
+
+.ncc-head { display: flex; align-items: center; justify-content: center; gap: 0.8rem; flex-wrap: wrap; }
+.ncc-letter {
+  display: inline-grid; place-items: center; width: 4.4rem; height: 4.4rem;
+  font-family: 'Shantell Sans', system-ui, sans-serif; font-size: 2.8rem; font-weight: 800; color: var(--accent);
+  border: 2px solid color-mix(in srgb, var(--accent) 55%, var(--line)); border-radius: 18px;
+  background: radial-gradient(circle at 50% 40%, color-mix(in srgb, var(--accent) 16%, var(--card)), var(--card) 75%);
+  animation: pop 0.35s ease-out;
+}
+.ncc-letter.small { width: 2rem; height: 2rem; font-size: 1.2rem; border-radius: 9px; border-width: 1px; animation: none; }
+@media (prefers-reduced-motion: reduce) { .ncc-letter { animation: none; } }
+
+.ncc-banner {
+  width: 100%; margin: 0; padding: 0.5rem 0.8rem; text-align: center; font-weight: 700;
+  border-radius: var(--radius); background: color-mix(in srgb, var(--bad) 14%, var(--card)); color: var(--bad);
+}
+
+.ncc-form { width: 100%; display: flex; flex-direction: column; gap: 0.45rem; }
+.ncc-row { display: grid; grid-template-columns: 8.5rem minmax(0, 1fr); align-items: center; gap: 0.6rem; }
+.ncc-row input { width: 100%; min-width: 0; padding: 0.5rem 0.75rem; }
+.ncc-row input.off { border-color: var(--bad); }
+.ncc-cat { display: inline-flex; align-items: center; gap: 0.35rem; font-weight: 600; white-space: nowrap; }
+@media (max-width: 420px) { .ncc-row { grid-template-columns: 1fr; gap: 0.15rem; } }
+
+.ncc-actions { display: flex; gap: 0.6rem; flex-wrap: wrap; justify-content: center; }
+.ncc-stop { background: var(--bad); border-color: var(--bad); color: #fff; font-weight: 800; letter-spacing: 0.06em; }
+.ncc-stop:disabled { opacity: 0.4; }
+
+.ncc-results { width: 100%; border-collapse: collapse; }
+.ncc-results th, .ncc-results td { padding: 0.4rem 0.35rem; border-bottom: 1px solid var(--line); text-align: left; vertical-align: middle; }
+.ncc-results th { font-size: 0.85rem; color: var(--muted); font-weight: 600; }
+.ncc-results td.word { overflow-wrap: anywhere; }
+.ncc-results td.word .ncc-points { margin-left: 0.35rem; }
+.ncc-results .invalid { text-decoration: line-through; color: var(--muted); }
+.ncc-results tfoot td { font-weight: 800; border-bottom: none; }
+.ncc-points {
+  display: inline-grid; place-items: center; min-width: 1.9rem; padding: 0.05rem 0.35rem;
+  border-radius: 999px; font-size: 0.8rem; font-weight: 800;
+}
+.ncc-points.p10 { background: color-mix(in srgb, var(--ok) 22%, var(--card)); color: var(--ok); }
+.ncc-points.p5 { background: color-mix(in srgb, var(--gold) 22%, var(--card)); color: var(--gold); }
+.ncc-points.p0 { background: color-mix(in srgb, var(--muted) 15%, var(--card)); color: var(--muted); }
+
+.ncc-history { width: 100%; }
+.ncc-history summary { cursor: pointer; font-weight: 600; text-align: center; }
+.ncc-history ol { list-style: none; padding: 0; margin: 0.4rem 0; display: flex; flex-direction: column; gap: 0.3rem; }
+.ncc-history li { display: flex; align-items: center; justify-content: center; gap: 0.6rem; }
+
+/* Rules: categories as chips, and a small results table. */
+.ncc-chips { display: flex; flex-wrap: wrap; gap: 0.4rem; list-style: none; padding: 0 !important; }
+.ncc-chips li { padding: 0.2rem 0.6rem; border: 1px solid var(--line); border-radius: 999px; background: var(--card); }
+.ncc-chips li.extra { border-style: dashed; }
+.rules-example .ncc-results { max-width: 360px; font-size: 0.9rem; }
+.ncc-score-list { list-style: none; padding: 0 !important; display: flex; flex-direction: column; gap: 0.35rem; }
+.ncc-score-list li { display: flex; align-items: center; gap: 0.5rem; }
