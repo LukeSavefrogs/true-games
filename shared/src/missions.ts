@@ -60,6 +60,7 @@ export interface MissionStatus extends MissionDef {
  */
 export const GAME_PACE: Record<GameId, { typicalSeconds: number; fastSeconds: number }> = {
   tris: { typicalSeconds: 60, fastSeconds: 30 },
+  rps: { typicalSeconds: 60, fastSeconds: 35 },
   hangman: { typicalSeconds: 3 * 60, fastSeconds: 90 },
   briscola: { typicalSeconds: 7 * 60, fastSeconds: 4 * 60 },
   rubamazzo: { typicalSeconds: 6 * 60, fastSeconds: 4 * 60 },
