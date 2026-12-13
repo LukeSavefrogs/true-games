@@ -7,6 +7,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [0.1.0] - 2026-12-13
+
 ### Added
 
 - Installable PWA with a game catalogue, playable offline against the CPU or
@@ -120,4 +122,5 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - In Rubamazzo the hand and the table keep their height when they empty,
   so the layout no longer jumps.
 
-[unreleased]: https://github.com/LukeSavefrogs/true-games/commits/main
+[unreleased]: https://github.com/LukeSavefrogs/true-games/compare/v0.1.0...HEAD
+[0.1.0]: https://github.com/LukeSavefrogs/true-games/releases/tag/v0.1.0
