@@ -50,9 +50,15 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   catalogue, saved on the server for guests and accounts.
 - "Ordina" menu on the home page: newest first (default), A–Z or most played
   online.
+- Endless levels from total points, shown in the profile with the progress
+  to the next one and next to each player in the leaderboard.
 
 ### Changed
 
+- Points scale with how long a game was actually played: 2–50 for a win,
+  1–25 for a draw and 0–10 for a loss, from 1 to 30 minutes. The clock
+  pauses after 2 minutes without moves. Past results were converted with
+  their recorded duration, never lowered.
 - The leaderboard only lists registered players.
 - Routes are in English (`/game`, `/room`, `/leaderboard`); the old Italian
   paths redirect to the new ones.

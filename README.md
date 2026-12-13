@@ -28,7 +28,19 @@ Nella home ogni gioco ha una stellina: i preferiti restano sempre in cima, con q
 
 ## Punti
 
-Solo le partite online (verificate dal server): vittoria 3, pareggio 1, sconfitta 0. In classifica compaiono solo i giocatori registrati (vedi [Account](#account)).
+Solo le partite online (verificate dal server). I punti crescono con la durata effettiva della partita, in modo lineare da 1 a 30 minuti:
+
+| Esito | ≤ 1 minuto | ≥ 30 minuti |
+|---|---|---|
+| Vittoria | 2 | 50 |
+| Pareggio | 1 | 25 |
+| Sconfitta | 0 | 10 |
+
+Anti-AFK: se per 2 minuti nessuno muove, il conteggio si ferma fino alla mossa successiva, quindi lasciare una partita aperta non fa guadagnare punti (né tempo di gioco per gli avatar).
+
+I punti fanno salire di **livello**, senza limite: per il livello L servono 25 × (L − 1)² punti in totale (livello 2 a 25, 3 a 100, 5 a 400, 10 a 2025). Il livello compare nel profilo, con l'avanzamento verso il successivo, e accanto a ogni giocatore in classifica (anche in quella di un singolo gioco vale il livello complessivo).
+
+Le regole sono in `shared/src/points.ts`; la migrazione `0004_convert_points` ha ricalcolato i risultati già salvati con la loro durata registrata, senza mai abbassarli. In classifica compaiono solo i giocatori registrati (vedi [Account](#account)).
 
 ## Account
 
