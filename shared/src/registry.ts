@@ -1,12 +1,13 @@
 import type { TurnBasedGame } from './game';
 import { briscola } from './games/briscola';
+import { hangman } from './games/hangman';
 import { ludo } from './games/ludo';
 import { rubamazzo } from './games/rubamazzo';
 import { scopa } from './games/scopa';
 import { tris } from './games/tris';
 
 // Every new game must be registered here.
-export const games = { tris, ludo, rubamazzo, scopa, briscola, scartino } satisfies Record<string, TurnBasedGame<any, any>>;
+export const games = { tris, ludo, rubamazzo, scopa, briscola, scartino, hangman } satisfies Record<string, TurnBasedGame<any, any>>;
 import { scartino } from './games/scartino';
 
 export type GameId = keyof typeof games;

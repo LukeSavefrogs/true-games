@@ -9,3 +9,4 @@ export * from './games/rubamazzo';
 export * from './games/scopa';
 export * from './games/briscola';
 export * from './games/scartino';
+export * from './games/hangman';

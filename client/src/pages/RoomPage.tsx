@@ -1,10 +1,12 @@
 import { getGame, joinNames } from '@veroplay/shared';
-import { ArrowLeft, Check, Crown, Eye, PartyPopper, Share2, Tv } from 'lucide-react';
+import { ArrowLeft, Check, Crown, Eye, Share2, Tv } from 'lucide-react';
 import { useState, type ReactNode } from 'react';
 import { Link, useNavigate, useParams } from 'react-router';
 import { Avatar } from '../components/Avatar';
 import { GameOptionsForm } from '../components/GameOptionsForm';
 import { NameForm } from '../components/NameForm';
+import { OutcomeTitle } from '../components/OutcomeTitle';
+import { RulesButton } from '../components/RulesButton';
 import { findGame } from '../games';
 import { useAccount } from '../net/account';
 import { leaveRoom } from '../net/socket';
@@ -76,9 +78,12 @@ function Room({ code, name, changeName }: { code: string; name: string; changeNa
     const pts = room.awarded?.[me];
     const earned = pts === undefined ? '' : ` +${pts} ${pts === 1 ? 'punto' : 'punti'}`;
     banner =
-      w.length === 0 ? `Pareggio!${earned}` :
-      w.includes(me) ? <>Hai vinto!{earned} <PartyPopper size={20} /></> :
-      `${w.length > 1 ? 'Hanno' : 'Ha'} vinto ${joinNames(w.map(playerName))}${pts ? ` · +${pts} ${pts === 1 ? 'punto' : 'punti'}` : ''}`;
+      w.length === 0 ? <OutcomeTitle outcome="draw">{earned.trim()}</OutcomeTitle> :
+      w.includes(me) ? <OutcomeTitle outcome="win">{earned.trim()}</OutcomeTitle> :
+      <OutcomeTitle outcome="loss">
+        {w.length > 1 ? 'Hanno' : 'Ha'} vinto {joinNames(w.map(playerName))}
+        {pts ? ` · +${pts} ${pts === 1 ? 'punto' : 'punti'}` : ''}
+      </OutcomeTitle>;
   }
 
   return (
@@ -91,6 +96,7 @@ function Room({ code, name, changeName }: { code: string; name: string; changeNa
           {game && <game.icon size={16} />} {game?.name}
         </span>
         <span className="row">
+          {game?.Rules && <RulesButton Rules={game.Rules} title={game.name} />}
           <Link to={`/watch/${code}`} target="_blank" className="room-code" title="Apri lo schermo spettatore">
             <Tv size={16} />
           </Link>
@@ -141,7 +147,7 @@ function Room({ code, name, changeName }: { code: string; name: string; changeNa
 
       {banner && (
         <div className="card stack center">
-          <p className="status done with-icon">{banner}</p>
+          {banner}
           {optionsForm}
           {invalidPlayers && <p className="error">{invalidPlayers}</p>}
           {isHost ? (
@@ -149,6 +155,7 @@ function Room({ code, name, changeName }: { code: string; name: string; changeNa
           ) : (
             <p className="muted">L'host può avviare la rivincita.</p>
           )}
+          <button className="btn" onClick={() => { leaveRoom(); navigate('/'); }}>Torna ai giochi</button>
         </div>
       )}
 

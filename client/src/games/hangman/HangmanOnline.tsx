@@ -1,0 +1,153 @@
+import { HANGMAN_HINT_MAX, HANGMAN_WORD_MAX, hangmanCheckWord, type HangmanView } from '@veroplay/shared';
+import { Dices, Eye, EyeOff } from 'lucide-react';
+import { useState, type FormEvent } from 'react';
+import type { OnlineGameProps } from '..';
+import { HangmanDrawing } from './HangmanDrawing';
+import { TimerChip, useCountdown } from './HangmanParts';
+import { HangmanProgress, HangmanTable } from './HangmanTable';
+import './hangman.css';
+
+export function HangmanOnline({ room, me, sendMove }: OnlineGameProps) {
+  const view = room.state as HangmanView | null;
+  const chooseLeft = useCountdown(view?.phase === 'choose' ? view.timeLeft : null, view);
+  if (!view) return null;
+
+  const name = (i: number) => room.players.find((p) => p.id === view.players[i])?.name ?? '?';
+  const you = (i: number) => (i === view.me ? `${name(i)} (tu)` : name(i));
+
+  if (view.phase === 'choose') {
+    return (
+      <div className="game-area">
+        {view.me === view.setter ? (
+          <WordForm view={view} seconds={chooseLeft} onSend={sendMove} />
+        ) : (
+          <div className="card stack center hm-waiting">
+            <HangmanDrawing misses={0} animate={false} className="mini" />
+            <p className="status">{name(view.setter!)} sta scegliendo la parola…</p>
+            <TimerChip seconds={chooseLeft} label="Tempo per scegliere" />
+          </div>
+        )}
+      </div>
+    );
+  }
+
+  const over = view.phase === 'over';
+  const mine = view.boards.find((b) => b.player === view.me);
+
+  // Custom word: everyone watches the single guesser's board.
+  if (view.setter !== null) {
+    const board = view.boards[0];
+    const guessing = board.player === view.me;
+    return (
+      <div className="game-area">
+        <p className="status">
+          {over
+            ? <EndLine view={view} />
+            : guessing
+              ? `Indovina la parola di ${name(view.setter)}`
+              : view.me === view.setter
+                ? `${name(board.player)} sta indovinando la tua parola`
+                : `${name(board.player)} indovina la parola di ${name(view.setter)}`}
+        </p>
+        <HangmanTable
+          view={view}
+          board={board}
+          canPlay={guessing && !over}
+          onLetter={(letter) => sendMove({ letter })}
+          tick={view}
+        />
+      </div>
+    );
+  }
+
+  // Simultaneous challenge: your own board, and the opponent's progress.
+  const others = view.boards.filter((b) => b !== mine);
+  return (
+    <div className="game-area">
+      <p className="status">{over ? <EndLine view={view} /> : mine ? 'Sfida simultanea: trova la parola per primo!' : 'Sfida simultanea'}</p>
+      {mine ? (
+        <HangmanTable
+          view={view}
+          board={mine}
+          canPlay={!over}
+          onLetter={(letter) => sendMove({ letter })}
+          tick={view}
+          aside={others.map((b) => (
+            <HangmanProgress key={b.player} board={b} name={you(b.player)} />
+          ))}
+        />
+      ) : (
+        <div className="hm-spectate">
+          {view.boards.map((b) => (
+            <HangmanProgress key={b.player} board={b} name={you(b.player)} />
+          ))}
+        </div>
+      )}
+    </div>
+  );
+}
+
+function EndLine({ view }: { view: HangmanView }) {
+  return (
+    <>
+      {view.timedOut ? 'Tempo scaduto! ' : ''}La parola era <b>{view.word}</b>
+    </>
+  );
+}
+
+interface FormProps {
+  view: HangmanView;
+  seconds: number | null;
+  onSend: (move: unknown) => void;
+}
+
+/** The player who writes the word types it here (with an optional hint). */
+function WordForm({ view, seconds, onSend }: FormProps) {
+  const [word, setWord] = useState('');
+  const [hint, setHint] = useState('');
+  const [show, setShow] = useState(false);
+  const check = word.trim() ? hangmanCheckWord(word, view.showEnds) : null;
+
+  function submit(e: FormEvent) {
+    e.preventDefault();
+    if (check?.ok) onSend({ word, hint });
+  }
+
+  return (
+    <form className="card stack hm-word-form" onSubmit={submit}>
+      <div className="row hm-form-head">
+        <h2>Scegli la parola segreta</h2>
+        <TimerChip seconds={seconds} label="Tempo per scegliere" />
+      </div>
+      <p className="hint">
+        L'avversario dovrà indovinarla prima di sbagliare 6 lettere.
+        {seconds !== null && ' Se il tempo finisce, la sceglie il sistema.'}
+      </p>
+      <label htmlFor="hm-word">Parola o frase</label>
+      <div className="password-input">
+        <input
+          id="hm-word"
+          type={show ? 'text' : 'password'}
+          value={word}
+          maxLength={HANGMAN_WORD_MAX}
+          autoComplete="off"
+          autoCapitalize="characters"
+          spellCheck={false}
+          onChange={(e) => setWord(e.target.value)}
+        />
+        <button type="button" onClick={() => setShow(!show)} aria-label={show ? 'Nascondi' : 'Mostra'}>
+          {show ? <EyeOff size={18} /> : <Eye size={18} />}
+        </button>
+      </div>
+      {check && !check.ok && <p className="error">{check.error}</p>}
+      <label htmlFor="hm-hint">Indizio (facoltativo)</label>
+      <input id="hm-hint" value={hint} maxLength={HANGMAN_HINT_MAX} onChange={(e) => setHint(e.target.value)} placeholder="Es. un animale" />
+      <button className="btn primary" disabled={!check?.ok}>
+        Conferma la parola
+      </button>
+      <button type="button" className="btn" onClick={() => onSend({ random: true })}>
+        <Dices size={18} /> Parola a caso
+      </button>
+    </form>
+  );
+}
