@@ -136,8 +136,9 @@ input:focus { outline: 2px solid var(--accent); border-color: transparent; }
   border-radius: 999px; border: 1px solid var(--line); background: var(--card); font-weight: 600;
 }
 .sort-toggle[aria-expanded='true'] { border-color: var(--accent); }
+/* Above the pinned players (15) and the chat button (20). */
 .sort-list {
-  position: absolute; right: 0; top: calc(100% + 0.4rem); z-index: 10; min-width: 12rem;
+  position: absolute; right: 0; top: calc(100% + 0.4rem); z-index: 30; min-width: 12rem;
   display: flex; flex-direction: column; padding: 0.3rem;
   background: var(--card); border: 1px solid var(--line); border-radius: 12px;
   box-shadow: 0 8px 24px rgb(0 0 0 / 0.18);
@@ -231,6 +232,13 @@ input:focus { outline: 2px solid var(--accent); border-color: transparent; }
   to { opacity: 0; transform: translateY(-4px); }
 }
 @media (prefers-reduced-motion: reduce) { .reaction-bubble { animation: none; } }
+/* During a game the players stay pinned at the top, with their bubbles below them. */
+.players.pinned {
+  position: sticky; top: 0; z-index: 15; margin: 0 -1rem 0.8rem; padding: 0.5rem 1rem;
+  background: color-mix(in srgb, var(--bg) 88%, transparent); backdrop-filter: blur(8px);
+}
+.players.pinned .reaction-bubble { bottom: auto; top: calc(100% + 6px); }
+.players.pinned .reaction-bubble::after { top: auto; bottom: 100%; border-top-color: transparent; border-bottom-color: var(--accent); }
 /* Room to scroll the board out from under the chat button. */
 main:has(.reactions) { padding-bottom: 5rem; }
 .reactions {

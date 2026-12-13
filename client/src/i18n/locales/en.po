@@ -2098,7 +2098,7 @@ msgid "Vince {name} con {n} carte!"
 msgstr "{name} wins with {n} cards!"
 
 #: src/games/rubamazzo/RubamazzoTable.tsx:118
-#: src/pages/RoomPage.tsx:142
+#: src/pages/RoomPage.tsx:143
 msgid "tu"
 msgstr "you"
 
@@ -3032,34 +3032,34 @@ msgstr "Open the spectator screen"
 msgid "Connessione persa, riconnessione…"
 msgstr "Connection lost, reconnecting…"
 
-#: src/pages/RoomPage.tsx:143
+#: src/pages/RoomPage.tsx:144
 #: src/pages/WatchPage.tsx:105
 msgid "Host"
 msgstr "Host"
 
-#: src/pages/RoomPage.tsx:144
+#: src/pages/RoomPage.tsx:145
 msgid "Squadra {n}"
 msgstr "Team {n}"
 
-#: src/pages/RoomPage.tsx:151
+#: src/pages/RoomPage.tsx:152
 msgid "In attesa…"
 msgstr "Waiting…"
 
 #. placeholder {0}: room.spectators
-#: src/pages/RoomPage.tsx:156
+#: src/pages/RoomPage.tsx:157
 msgid "{0, plural, one {# schermo spettatore} other {# schermi spettatore}}"
 msgstr "{0, plural, one {# spectator screen} other {# spectator screens}}"
 
-#: src/pages/RoomPage.tsx:168
+#: src/pages/RoomPage.tsx:169
 msgid "Inizia la partita"
 msgstr "Start the game"
 
-#: src/pages/RoomPage.tsx:170
+#: src/pages/RoomPage.tsx:171
 #: src/pages/WatchPage.tsx:48
 msgid "In attesa che l'host avvii la partita…"
 msgstr "Waiting for the host to start the game…"
 
-#: src/pages/RoomPage.tsx:174
+#: src/pages/RoomPage.tsx:175
 msgid "Condividi il codice <0>{code}</0> per invitare qualcuno."
 msgstr "Share the code <0>{code}</0> to invite someone."
 

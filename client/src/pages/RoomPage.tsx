@@ -134,7 +134,8 @@ function Room({ code, name, changeName }: { code: string; name: string; changeNa
       </div>
       {!connected && <p className="error">{t`Connessione persa, riconnessione…`}</p>}
 
-      <ul className="players">
+      {/* Pinned during a game, so reactions stay in view while scrolling the board. */}
+      <ul className={room.status === 'lobby' ? 'players' : 'players pinned'}>
         {room.players.map((p, i) => (
           <li key={p.id} className={p.connected ? '' : 'offline'}>
             <Avatar id={p.avatar} name={p.name} size={26} />
