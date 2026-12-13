@@ -8,7 +8,7 @@
  * Turso tokens are passed with FROM_AUTH_TOKEN and TO_AUTH_TOKEN.
  */
 import { count } from 'drizzle-orm';
-import { connect } from '../db';
+import { connect, upsert } from '../db';
 
 const [fromUrl, toUrl] = process.argv.slice(2);
 if (!fromUrl || !toUrl) {
@@ -36,7 +36,7 @@ try {
     .orderBy(from.tables.results.id);
 
   for (let i = 0; i < players.length; i += 100) {
-    await to.db.insert(to.tables.players).values(players.slice(i, i + 100)).onConflictDoNothing();
+    await upsert(to.dialect, to.db, to.tables.players, players.slice(i, i + 100));
   }
   for (let i = 0; i < results.length; i += 100) {
     await to.db.insert(to.tables.results).values(results.slice(i, i + 100));
@@ -45,10 +45,10 @@ try {
   const users = await from.db.select().from(from.tables.users);
   const sessions = await from.db.select().from(from.tables.sessions);
   for (let i = 0; i < users.length; i += 100) {
-    await to.db.insert(to.tables.users).values(users.slice(i, i + 100)).onConflictDoNothing();
+    await upsert(to.dialect, to.db, to.tables.users, users.slice(i, i + 100));
   }
   for (let i = 0; i < sessions.length; i += 100) {
-    await to.db.insert(to.tables.sessions).values(sessions.slice(i, i + 100)).onConflictDoNothing();
+    await upsert(to.dialect, to.db, to.tables.sessions, sessions.slice(i, i + 100));
   }
   console.log(
     `Copied ${players.length} players, ${results.length} results, ${users.length} accounts and ${sessions.length} sessions.`,
