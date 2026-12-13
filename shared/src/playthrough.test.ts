@@ -5,6 +5,7 @@
 import { describe, expect, it } from 'vitest';
 import type { PlayerId, TurnBasedGame } from './game';
 import { briscola, briscolaCpuMove, briscolaView, type BriscolaState } from './games/briscola';
+import { kaboo, kabooCpuMove, type KabooState } from './games/kaboo';
 import { forza4, forza4CpuMove, type Forza4State } from './games/forza4';
 import { ludo, ludoCpuMove, type LudoState } from './games/ludo';
 import { rubamazzo, rubamazzoCpuMove, type RubamazzoState, type RubamazzoView } from './games/rubamazzo';
@@ -30,6 +31,12 @@ function playOut<S>(c: Case<S>, players: PlayerId[], options?: Record<string, bo
     const result = c.game.result(s);
     if (result) return { s, result, moves };
     const player = c.game.currentPlayer(s);
+    // Nobody's turn (e.g. everyone looking at their cards): the time limit passes.
+    const at = c.game.deadline?.(s) ?? null;
+    if (player === null && at !== null) {
+      s = c.game.expire!(s, at);
+      continue;
+    }
     expect(player).not.toBeNull();
     const check = c.game.checkMove(s, c.cpu(s, player!), player!);
     if (!check.ok) throw new Error(`${c.game.id}: CPU move rejected: ${check.error}`);
@@ -82,6 +89,14 @@ const cases = [
     cards: (s: ScartinoState) => s.deck.length + s.discard.length + s.hands.flat().length,
     total: 108,
   } satisfies Case<ScartinoState>,
+  {
+    game: kaboo,
+    players: [2, 3, 4],
+    options: [{}, { length: '50' }, { king: 'look' }],
+    cpu: (s: KabooState, p: PlayerId) => kabooCpuMove(s, p, s.hand % 2 ? 'facile' : 'difficile'),
+    cards: (s: KabooState) => s.deck.length + s.discard.length + s.slots.flat().filter(Boolean).length + (s.drawn ? 1 : 0),
+    total: 54,
+  } satisfies Case<KabooState>,
   {
     game: forza4,
     players: [2],
