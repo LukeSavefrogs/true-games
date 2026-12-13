@@ -68,6 +68,9 @@ export function KabooRules() {
             <Power cards={[card(11), card(12, 0)]}>
               {t`Jack o Donna: scambi di posto due carte coperte sul tavolo (tue o degli avversari), senza guardarle.`}
             </Power>
+            <Power cards={[card(13, 2), card(13, 3)]}>
+              {t`Re nero, solo con la variante «Re nero: guarda una carta e scambia»: guardi una carta qualsiasi, poi puoi scambiarne due.`}
+            </Power>
           </ul>
           <p>
             <Trans>

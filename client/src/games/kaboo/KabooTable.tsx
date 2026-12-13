@@ -30,6 +30,7 @@ const POWERS: Record<KabooPower, MessageDescriptor> = {
   own: msg`guarda una propria carta`,
   other: msg`guarda una carta di un avversario`,
   swap: msg`scambia due carte`,
+  look: msg`guarda una carta e può scambiarne due`,
 };
 
 interface Props {
@@ -104,8 +105,8 @@ export function KabooTable({ view: v, name, canAct, you, onMove, tick }: Props) 
     }
     if (v.phase !== 'play') return null;
     if (myTurn && v.holding) return owner === me ? () => onMove({ type: 'swap', slot }) : null;
-    if (myTurn && (v.power === 'own' || v.power === 'other')) {
-      const ok = v.power === 'own' ? owner === me : owner !== me;
+    if (myTurn && (v.power === 'own' || v.power === 'other' || v.power === 'look')) {
+      const ok = v.power === 'look' || (v.power === 'own' ? owner === me : owner !== me);
       return ok ? () => onMove({ type: 'peek', owner, slot }) : null;
     }
     if (myTurn && v.power === 'swap') {
@@ -187,6 +188,7 @@ export function KabooTable({ view: v, name, canAct, you, onMove, tick }: Props) 
     if (v.holding) status = v.drawnFrom === 'deck' ? t`Tocca una tua carta per sostituirla, o gli scarti per scartare quella pescata` : t`Tocca una tua carta per sostituirla`;
     else if (v.power === 'own') status = t`Potere: guarda una delle tue carte`;
     else if (v.power === 'other') status = t`Potere: guarda una carta di un avversario`;
+    else if (v.power === 'look') status = t`Potere del Re nero: guarda una carta qualsiasi`;
     else if (v.power === 'swap') status = sel ? t`Scegli la seconda carta da scambiare` : t`Potere: scegli due carte da scambiare`;
     else status = v.caller !== null ? t`Ultimo turno: pesca una carta` : t`Pesca dal mazzo, prendi dagli scarti o chiama Kaboo!`;
   } else {
