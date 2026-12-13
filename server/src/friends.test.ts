@@ -76,3 +76,19 @@ describe('friends', () => {
     expect(await db.leaderboard('tris', 50, [])).toEqual([]);
   });
 });
+
+describe('crossed requests', () => {
+  it('keeps one row per couple when both ask at the same time', async () => {
+    await account('dario', 'Dario');
+    await account('elena', 'Elena');
+    const [a, b] = await Promise.all([db.requestFriend('dario', 'elena'), db.requestFriend('elena', 'dario')]);
+    expect([a, b]).toContainEqual({ accepted: true });
+    expect(await db.friendIds('dario')).toEqual(['elena']);
+    expect(await db.friendLinks('elena')).toMatchObject({ incoming: [], outgoing: [] });
+  });
+
+  it('tells whether there was something to remove', async () => {
+    expect(await db.removeFriend('dario', 'elena')).toBe(true);
+    expect(await db.removeFriend('dario', 'elena')).toBe(false);
+  });
+});

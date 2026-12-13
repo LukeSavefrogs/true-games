@@ -1,7 +1,7 @@
 {
   "version": "6",
   "dialect": "sqlite",
-  "id": "bfccfac9-967f-4b25-8435-caa4b353c945",
+  "id": "6ce9cdda-68c4-4bb8-8e49-6f374139ff1c",
   "prevId": "0dfe4848-9f80-41a5-bd1c-1958dc96cada",
   "tables": {
     "favorites": {
@@ -67,6 +67,13 @@
           "notNull": true,
           "autoincrement": false
         },
+        "pair_key": {
+          "name": "pair_key",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true,
+          "autoincrement": false
+        },
         "created_at": {
           "name": "created_at",
           "type": "text",
@@ -76,6 +83,13 @@
         }
       },
       "indexes": {
+        "friendships_pair": {
+          "name": "friendships_pair",
+          "columns": [
+            "pair_key"
+          ],
+          "isUnique": true
+        },
         "friendships_addressee": {
           "name": "friendships_addressee",
           "columns": [

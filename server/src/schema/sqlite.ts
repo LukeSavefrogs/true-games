@@ -93,10 +93,13 @@ export const friendships = sqliteTable(
       .notNull()
       .references(() => users.id),
     status: text('status', { enum: ['pending', 'accepted'] }).notNull(),
+    /** Both ids, sorted: one row per couple, whoever asked first. */
+    pairKey: text('pair_key').notNull(),
     createdAt: text('created_at').notNull(),
   },
   (t) => [
     primaryKey({ columns: [t.requesterId, t.addresseeId] }),
+    uniqueIndex('friendships_pair').on(t.pairKey),
     index('friendships_addressee').on(t.addresseeId),
     check('friendships_status', sql`${t.status} IN ('pending', 'accepted')`),
   ],

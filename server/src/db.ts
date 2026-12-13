@@ -236,6 +236,9 @@ async function pointsOf(ids: string[]): Promise<Map<string, number>> {
   return new Map(rows.map((r) => [r.playerId, r.points]));
 }
 
+/** Key of a couple, the same whoever asked: at most one row per couple. */
+const pairKey = (a: string, b: string) => [a, b].sort().join(' ');
+
 /** The friendship row between two accounts, whoever asked. */
 const between = (a: string, b: string) =>
   or(
@@ -260,7 +263,7 @@ export async function friendIds(id: string): Promise<string[]> {
     .select({ requesterId: friendships.requesterId, addresseeId: friendships.addresseeId })
     .from(friendships)
     .where(and(eq(friendships.status, 'accepted'), or(eq(friendships.requesterId, id), eq(friendships.addresseeId, id))));
-  return rows.map((r) => (r.requesterId === id ? r.addresseeId : r.requesterId));
+  return [...new Set(rows.map((r) => (r.requesterId === id ? r.addresseeId : r.requesterId)))];
 }
 
 /** True if the two accounts are confirmed friends. */
@@ -329,11 +332,16 @@ export async function requestFriend(me: string, other: string): Promise<{ error:
     return { accepted: true };
   }
   if (links.length >= MAX_FRIENDS) return { error: msg('Hai raggiunto il limite di amici') };
-  await db
+  // The unique couple key stops two crossed requests sent at the same time:
+  // the second one isn't saved and, as both asked, confirms the friendship.
+  const saved = await db
     .insert(friendships)
-    .values({ requesterId: me, addresseeId: other, status: 'pending', createdAt: now() })
-    .onConflictDoNothing();
-  return { accepted: false };
+    .values({ requesterId: me, addresseeId: other, status: 'pending', pairKey: pairKey(me, other), createdAt: now() })
+    .onConflictDoNothing()
+    .returning({ requesterId: friendships.requesterId });
+  if (saved.length > 0) return { accepted: false };
+  await db.update(friendships).set({ status: 'accepted' }).where(between(me, other));
+  return { accepted: true };
 }
 
 /** Accepts or refuses the request `other` sent to `me`; false if there was none. */
@@ -350,9 +358,10 @@ export async function respondFriend(me: string, other: string, accept: boolean):
   return true;
 }
 
-/** Ends a friendship or withdraws a request, in either direction. */
-export async function removeFriend(me: string, other: string) {
-  await db.delete(friendships).where(between(me, other));
+/** Ends a friendship or withdraws a request, in either direction; false if there was none. */
+export async function removeFriend(me: string, other: string): Promise<boolean> {
+  const deleted = await db.delete(friendships).where(between(me, other)).returning({ requesterId: friendships.requesterId });
+  return deleted.length > 0;
 }
 
 // --- Catalog ---
