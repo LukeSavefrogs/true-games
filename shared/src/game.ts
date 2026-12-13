@@ -78,4 +78,11 @@ export interface TurnBasedGame<S, M> {
    * If missing, everyone sees everything. The server sends each one only their view.
    */
   playerView?(state: S, viewer: PlayerId | null): unknown;
+  /**
+   * Time limit: when (ms since the epoch) the game moves on by itself,
+   * null if nothing is pending. The server then calls `expire`.
+   */
+  deadline?(state: S): number | null;
+  /** Applies the deadlines passed by `now` (e.g. a turn timed out). */
+  expire?(state: S, now: number): S;
 }

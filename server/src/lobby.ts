@@ -34,6 +34,8 @@ export class Room {
   round = 0;
   /** When the current game started (ms), for the play time. */
   startedAt = 0;
+  /** Pending game deadline (e.g. a turn time limit). */
+  clock?: ReturnType<typeof setTimeout>;
   options;
 
   constructor(
@@ -187,7 +189,7 @@ export class Lobby {
     room.startedAt = Date.now();
     room.status = 'playing';
     room.result = null;
-    this.hooks.changed(room);
+    this.settle(room);
     return null;
   }
 
@@ -197,6 +199,12 @@ export class Lobby {
     const check = room.game.checkMove(room.state, move, playerId);
     if (!check.ok) return check.error;
     room.state = room.game.applyMove(room.state, check.move, playerId);
+    this.settle(room);
+    return null;
+  }
+
+  /** After the state changed: ends the game if it's over, then arms its deadline. */
+  private settle(room: Room) {
     room.result = room.game.result(room.state);
     if (room.result) {
       room.status = 'finished';
@@ -204,7 +212,22 @@ export class Lobby {
       this.hooks.finished(room, room.result, room.game.participants(room.state), seconds);
     }
     this.hooks.changed(room);
-    return null;
+    this.arm(room);
+  }
+
+  private arm(room: Room) {
+    clearTimeout(room.clock);
+    room.clock = undefined;
+    const { deadline, expire } = room.game;
+    if (room.status !== 'playing' || !deadline || !expire) return;
+    const at = deadline(room.state);
+    if (at === null) return;
+    room.clock = setTimeout(() => {
+      room.clock = undefined;
+      if (room.status !== 'playing' || !this.rooms.has(room.code)) return;
+      room.state = expire(room.state, Date.now());
+      this.settle(room);
+    }, Math.max(0, at - Date.now()));
   }
 
   connect(playerId: PlayerId, socketId: string): Room | undefined {
@@ -245,6 +268,7 @@ export class Lobby {
     room.players = room.players.filter((x) => x !== p);
     this.playerRoom.delete(id);
     if (room.players.length === 0) {
+      clearTimeout(room.clock);
       this.rooms.delete(room.code);
       for (const s of room.spectators) this.spectatorRoom.delete(s);
       this.hooks.closed(room);
@@ -252,6 +276,7 @@ export class Lobby {
     }
     if (room.hostId === id) room.hostId = room.players[0].id;
     if (room.status === 'playing') {
+      clearTimeout(room.clock);
       room.status = 'lobby';
       room.state = null;
       room.result = null;
