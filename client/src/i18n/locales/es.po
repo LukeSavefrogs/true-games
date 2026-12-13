@@ -4064,7 +4064,7 @@ msgid "Se la griglia si riempie senza nessuna fila, la partita finisce in paregg
 msgstr "Si la cuadrícula se llena sin ninguna línea, la partida acaba en empate."
 
 #: src/net/account.ts:50
-#: src/net/socket.ts:19
+#: src/net/socket.ts:39
 msgid "Server non raggiungibile"
 msgstr "Servidor no disponible"
 
