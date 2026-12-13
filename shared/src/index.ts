@@ -1,5 +1,6 @@
 export * from './game';
 export * from './points';
+export * from './avatars';
 export * from './registry';
 export * from './protocol';
 export * from './games/tris';
