@@ -85,7 +85,7 @@ input:focus { outline: 2px solid var(--accent); border-color: transparent; }
 .welcome-cta { margin-top: 1rem; padding: 1rem 1.6rem; font-size: 1.1rem; border-radius: 999px; box-shadow: 0 6px 20px color-mix(in srgb, var(--accent) 35%, transparent); }
 .topbar nav { display: flex; align-items: center; gap: 0.5rem; }
 .topbar nav a { padding: 0.4rem 0.8rem; border-radius: 999px; background: var(--card); }
-.topbar nav a.active { background: var(--accent); color: var(--on-accent); }
+.topbar nav a.active { background: var(--lavender); color: var(--ink); }
 /* Narrow phones: icons only in the top bar. */
 @media (max-width: 480px) {
   .topbar nav .nav-label { display: none; }
@@ -169,7 +169,7 @@ input:focus { outline: 2px solid var(--accent); border-color: transparent; }
   position: absolute; right: 0; top: calc(100% + 0.4rem); z-index: 30; min-width: 12rem;
   display: flex; flex-direction: column; padding: 0.3rem;
   background: var(--card); border: 1px solid var(--line); border-radius: 12px;
-  box-shadow: 0 8px 24px rgb(0 0 0 / 0.18);
+  box-shadow: 0 8px 24px rgb(45 40 67 / 0.18);
 }
 .sort-list button {
   display: flex; align-items: center; gap: 0.5rem; padding: 0.6rem 0.7rem;
@@ -188,7 +188,7 @@ input:focus { outline: 2px solid var(--accent); border-color: transparent; }
   text-transform: capitalize; color: var(--muted);
 }
 .chips button { flex: 0 0 auto; background: var(--card); border-radius: 999px; }
-.segmented button.active, .chips button.active { background: var(--accent); color: var(--on-accent); }
+.segmented button.active, .chips button.active { background: var(--lavender); color: var(--ink); }
 
 .game-area { display: flex; flex-direction: column; align-items: center; gap: 0.8rem; }
 .scoreline { display: flex; gap: 1rem; flex-wrap: wrap; justify-content: center; color: var(--muted); }
@@ -246,7 +246,7 @@ input:focus { outline: 2px solid var(--accent); border-color: transparent; }
   translate: calc(-50% + var(--shift, 0px)) 0;
   width: max-content; max-width: min(14em, calc(100vw - 16px)); text-align: center;
   padding: 0.3rem 0.7rem; border-radius: 12px; font-size: 0.9rem; font-weight: 600;
-  background: var(--accent); color: var(--on-accent); box-shadow: 0 4px 14px rgb(0 0 0 / 0.2);
+  background: var(--accent); color: var(--on-accent); box-shadow: 0 4px 14px rgb(45 40 67 / 0.2);
   pointer-events: none; animation: bubble 3.5s ease forwards;
 }
 .reaction-bubble::after {
@@ -277,12 +277,12 @@ main:has(.reactions) { padding-bottom: 5rem; }
 .reaction-toggle {
   width: 3rem; height: 3rem; border-radius: 999px; border: none; display: grid; place-items: center;
   background: var(--wash); color: var(--ink);
-  border: 1.5px solid color-mix(in srgb, var(--ink) 70%, transparent); box-shadow: 0 4px 14px rgb(0 0 0 / 0.2); cursor: pointer;
+  border: 1.5px solid color-mix(in srgb, var(--ink) 70%, transparent); box-shadow: 0 4px 14px rgb(45 40 67 / 0.2); cursor: pointer;
 }
 .reaction-box {
   width: min(20rem, calc(100vw - 2rem)); max-height: min(24rem, 60dvh); overflow-y: auto;
   padding: 0.6rem; display: flex; flex-direction: column; gap: 0.5rem;
-  background: var(--card); border: 1px solid var(--line); border-radius: 14px; box-shadow: 0 8px 24px rgb(0 0 0 / 0.25);
+  background: var(--card); border: 1px solid var(--line); border-radius: 14px; box-shadow: 0 8px 24px rgb(45 40 67 / 0.25);
 }
 .reaction-emoji { display: grid; grid-template-columns: repeat(8, 1fr); }
 .reaction-emoji button { border: none; background: none; padding: 0.25rem; border-radius: 8px; line-height: 0; cursor: pointer; }
@@ -319,7 +319,7 @@ main:has(.reactions) { padding-bottom: 5rem; }
   height: 36px; padding: 0 0.7rem; border-radius: 999px; border: none; background: var(--card);
   display: inline-flex; align-items: center; gap: 0.3rem; font-weight: 700; font-size: 0.85rem;
 }
-.lang-toggle[aria-expanded='true'] { background: var(--accent); color: var(--on-accent); }
+.lang-toggle[aria-expanded='true'] { background: var(--lavender); color: var(--ink); }
 .lang-menu .sort-list { min-width: 10rem; }
 .lang-code { font-weight: 700; font-size: 0.8rem; color: var(--muted); min-width: 1.5rem; }
 
@@ -337,7 +337,7 @@ main:has(.reactions) { padding-bottom: 5rem; }
 /* Turn change message + glow around the board */
 .turn-banner {
   position: fixed; inset: 0; z-index: 50; cursor: pointer;
-  display: grid; place-items: center; background: rgb(0 0 0 / 0.35);
+  display: grid; place-items: center; background: rgb(45 40 67 / 0.35);
   animation: turn-fade 1.9s ease-out forwards;
 }
 .turn-card {
@@ -419,7 +419,7 @@ main:has(.reactions) { padding-bottom: 5rem; }
 .rules-modal h3 { font-size: 1rem; margin: 1rem 0 0.3rem; }
 .rules-modal p, .rules-modal ul { margin: 0.3rem 0; line-height: 1.45; }
 .rules-modal ul { padding-left: 1.2rem; }
-.modal::backdrop { background: rgb(0 0 0 / 0.45); }
+.modal::backdrop { background: rgb(45 40 67 / 0.45); }
 .modal h2 { margin: 0 0 0.3rem; }
 .notice {
   margin: 0; padding: 0.6rem 0.8rem; border-radius: var(--radius); font-size: 0.9rem;
@@ -521,7 +521,7 @@ main:has(.reactions) { padding-bottom: 5rem; }
 .toast {
   display: flex; align-items: center; gap: 0.6rem; flex-wrap: wrap; padding: 0.7rem 0.8rem;
   border-radius: var(--radius); background: var(--card); border: 1px solid color-mix(in srgb, var(--accent) 50%, var(--line));
-  box-shadow: 0 10px 30px rgb(0 0 0 / 0.25); animation: pop 0.25s ease-out;
+  box-shadow: 0 10px 30px rgb(45 40 67 / 0.25); animation: pop 0.25s ease-out;
 }
 .toast-text { flex: 1; min-width: 10rem; display: flex; flex-direction: column; gap: 0.2rem; }
 .toast-actions { display: flex; gap: 0.4rem; margin-left: auto; }
