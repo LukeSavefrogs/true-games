@@ -116,202 +116,207 @@ msgid "Servizio non disponibile, riprova"
 msgstr "Servicio no disponible, inténtalo de nuevo"
 
 #. js-lingui-explicit-id
-#: ../server/src/db.ts:321
+#: ../server/src/db.ts:324
 msgid "Non puoi aggiungere te stesso"
 msgstr "No puedes añadirte a ti mismo"
 
 #. js-lingui-explicit-id
-#: ../server/src/db.ts:322
-#: ../server/src/index.ts:304
-#: ../server/src/index.ts:326
+#: ../server/src/db.ts:325
+#: ../server/src/index.ts:305
+#: ../server/src/index.ts:327
 msgid "Giocatore non trovato"
 msgstr "Jugador no encontrado"
 
 #. js-lingui-explicit-id
-#: ../server/src/db.ts:325
+#: ../server/src/db.ts:328
 msgid "Siete già amici"
 msgstr "Ya sois amigos"
 
 #. js-lingui-explicit-id
-#: ../server/src/db.ts:326
+#: ../server/src/db.ts:329
 msgid "Richiesta già inviata"
 msgstr "Solicitud ya enviada"
 
 #. js-lingui-explicit-id
-#: ../server/src/db.ts:331
+#: ../server/src/db.ts:334
 msgid "Hai raggiunto il limite di amici"
 msgstr "Has alcanzado el límite de amigos"
 
 #. js-lingui-explicit-id
-#: ../server/src/index.ts:146
+#: ../server/src/index.ts:147
 msgid "\"{name}\" è il nome di un account: accedi o scegli un altro nome"
 msgstr "\"{name}\" es el nombre de una cuenta: inicia sesión o elige otro nombre"
 
 #. js-lingui-explicit-id
-#: ../server/src/index.ts:234
+#: ../server/src/index.ts:235
 msgid "Classifica non disponibile"
 msgstr "Clasificación no disponible"
 
 #. js-lingui-explicit-id
-#: ../server/src/index.ts:243
+#: ../server/src/index.ts:244
 msgid "Statistiche non disponibili"
 msgstr "Estadísticas no disponibles"
 
 #. js-lingui-explicit-id
-#: ../server/src/index.ts:252
+#: ../server/src/index.ts:253
 msgid "Preferiti non disponibili"
 msgstr "Favoritos no disponibles"
 
 #. js-lingui-explicit-id
-#: ../server/src/index.ts:257
+#: ../server/src/index.ts:258
 msgid "Gioco non valido"
 msgstr "Juego no válido"
 
 #. js-lingui-explicit-id
-#: ../server/src/index.ts:263
+#: ../server/src/index.ts:264
 msgid "Preferito non salvato, riprova"
 msgstr "Favorito no guardado, inténtalo de nuevo"
 
 #. js-lingui-explicit-id
-#: ../server/src/index.ts:272
+#: ../server/src/index.ts:273
 msgid "Accedi per avere degli amici"
 msgstr "Inicia sesión para tener amigos"
 
 #. js-lingui-explicit-id
-#: ../server/src/index.ts:287
+#: ../server/src/index.ts:288
 msgid "Amici non disponibili"
 msgstr "Amigos no disponibles"
 
 #. js-lingui-explicit-id
-#: ../server/src/index.ts:295
+#: ../server/src/index.ts:296
 msgid "Ricerca non disponibile"
 msgstr "Búsqueda no disponible"
 
 #. js-lingui-explicit-id
-#: ../server/src/index.ts:302
+#: ../server/src/index.ts:303
 msgid "Richiesta non inviata, riprova"
 msgstr "Solicitud no enviada, inténtalo de nuevo"
 
 #. js-lingui-explicit-id
-#: ../server/src/index.ts:313
+#: ../server/src/index.ts:314
 msgid "Risposta non salvata, riprova"
 msgstr "Respuesta no guardada, inténtalo de nuevo"
 
 #. js-lingui-explicit-id
-#: ../server/src/index.ts:316
+#: ../server/src/index.ts:317
 msgid "Richiesta non trovata"
 msgstr "Solicitud no encontrada"
 
 #. js-lingui-explicit-id
-#: ../server/src/index.ts:324
+#: ../server/src/index.ts:325
 msgid "Amico non rimosso, riprova"
 msgstr "Amigo no eliminado, inténtalo de nuevo"
 
 #. js-lingui-explicit-id
-#: ../server/src/index.ts:334
+#: ../server/src/index.ts:335
 msgid "Invito non inviato, riprova"
 msgstr "Invitación no enviada, inténtalo de nuevo"
 
 #. js-lingui-explicit-id
-#: ../server/src/index.ts:336
+#: ../server/src/index.ts:337
 msgid "Puoi invitare solo i tuoi amici"
 msgstr "Solo puedes invitar a tus amigos"
 
 #. js-lingui-explicit-id
-#: ../server/src/index.ts:338
+#: ../server/src/index.ts:339
 msgid "Il tuo amico non è online"
 msgstr "Tu amigo no está en línea"
 
 #. js-lingui-explicit-id
-#: ../server/src/index.ts:339
+#: ../server/src/index.ts:340
 msgid "Il tuo amico sta già giocando"
 msgstr "Tu amigo ya está jugando"
 
 #. js-lingui-explicit-id
-#: ../server/src/lobby.ts:168
+#: ../server/src/lobby.ts:172
+msgid "Finisci prima la partita in corso"
+msgstr "Termina primero la partida en curso"
+
+#. js-lingui-explicit-id
+#: ../server/src/lobby.ts:176
 msgid "Gioco sconosciuto"
 msgstr "Juego desconocido"
 
 #. js-lingui-explicit-id
-#: ../server/src/lobby.ts:177
-#: ../server/src/lobby.ts:198
+#: ../server/src/lobby.ts:187
+#: ../server/src/lobby.ts:210
 msgid "Codice non valido"
 msgstr "Código no válido"
 
 #. js-lingui-explicit-id
-#: ../server/src/lobby.ts:179
-#: ../server/src/lobby.ts:200
+#: ../server/src/lobby.ts:189
+#: ../server/src/lobby.ts:212
 msgid "Stanza non trovata"
 msgstr "Sala no encontrada"
 
 #. js-lingui-explicit-id
-#: ../server/src/lobby.ts:189
-#: ../server/src/lobby.ts:228
-#: ../server/src/lobby.ts:257
+#: ../server/src/lobby.ts:199
+#: ../server/src/lobby.ts:240
+#: ../server/src/lobby.ts:269
 msgid "Partita già in corso"
 msgstr "Partida ya en curso"
 
 #. js-lingui-explicit-id
-#: ../server/src/lobby.ts:190
-#: ../server/src/lobby.ts:230
+#: ../server/src/lobby.ts:200
+#: ../server/src/lobby.ts:242
 msgid "La stanza è piena"
 msgstr "La sala está llena"
 
 #. js-lingui-explicit-id
-#: ../server/src/lobby.ts:227
-#: ../server/src/lobby.ts:246
-#: ../server/src/lobby.ts:256
-#: ../server/src/lobby.ts:298
+#: ../server/src/lobby.ts:239
+#: ../server/src/lobby.ts:258
+#: ../server/src/lobby.ts:268
+#: ../server/src/lobby.ts:310
 msgid "Non sei in una stanza"
 msgstr "No estás en una sala"
 
 #. js-lingui-explicit-id
-#: ../server/src/lobby.ts:229
+#: ../server/src/lobby.ts:241
 msgid "È già nella stanza"
 msgstr "Ya está en la sala"
 
 #. js-lingui-explicit-id
-#: ../server/src/lobby.ts:247
+#: ../server/src/lobby.ts:259
 msgid "Solo l'host può cambiare le regole"
 msgstr "Solo el anfitrión puede cambiar las reglas"
 
 #. js-lingui-explicit-id
-#: ../server/src/lobby.ts:248
+#: ../server/src/lobby.ts:260
 msgid "Partita in corso"
 msgstr "Partida en curso"
 
 #. js-lingui-explicit-id
-#: ../server/src/lobby.ts:259
+#: ../server/src/lobby.ts:271
 msgid "Solo l'host può avviare la partita"
 msgstr "Solo el anfitrión puede empezar la partida"
 
 #. js-lingui-explicit-id
-#: ../server/src/lobby.ts:262
+#: ../server/src/lobby.ts:274
 msgid "Servono almeno 2 giocatori"
 msgstr "Se necesitan al menos 2 jugadores"
 
 #. js-lingui-explicit-id
-#: ../server/src/lobby.ts:262
+#: ../server/src/lobby.ts:274
 msgid "Non ci sono abbastanza giocatori"
 msgstr "No hay suficientes jugadores"
 
 #. js-lingui-explicit-id
-#: ../server/src/lobby.ts:273
+#: ../server/src/lobby.ts:285
 msgid "Impossibile avviare la partita"
 msgstr "No se puede empezar la partida"
 
 #. js-lingui-explicit-id
-#: ../server/src/lobby.ts:286
+#: ../server/src/lobby.ts:298
 msgid "Nessuna partita in corso"
 msgstr "No hay ninguna partida en curso"
 
 #. js-lingui-explicit-id
-#: ../server/src/lobby.ts:299
+#: ../server/src/lobby.ts:311
 msgid "Reazione non valida"
 msgstr "Reacción no válida"
 
 #. js-lingui-explicit-id
-#: ../server/src/lobby.ts:300
+#: ../server/src/lobby.ts:312
 msgid "Aspetta un attimo"
 msgstr "Espera un momento"
 
@@ -974,18 +979,18 @@ msgstr "En juego"
 msgid "Fine partita"
 msgstr "Fin de la partida"
 
-#: src/App.tsx:33
-#: src/App.tsx:34
+#: src/App.tsx:36
+#: src/App.tsx:37
 #: src/pages/LeaderboardPage.tsx:44
 msgid "Classifica"
 msgstr "Clasificación"
 
-#: src/App.tsx:39
+#: src/App.tsx:42
 msgid "{requests, plural, one {Amici, # richiesta} other {Amici, # richieste}}"
 msgstr "{requests, plural, one {Amigos, # solicitud} other {Amigos, # solicitudes}}"
 
-#: src/App.tsx:39
-#: src/App.tsx:41
+#: src/App.tsx:42
+#: src/App.tsx:44
 #: src/pages/FriendsPage.tsx:58
 #: src/pages/FriendsPage.tsx:75
 #: src/pages/FriendsPage.tsx:96
@@ -993,18 +998,18 @@ msgstr "{requests, plural, one {Amigos, # solicitud} other {Amigos, # solicitude
 msgid "Amici"
 msgstr "Amigos"
 
-#: src/App.tsx:44
+#: src/App.tsx:47
 msgid "Account di {name}"
 msgstr "Cuenta de {name}"
 
-#: src/App.tsx:44
-#: src/App.tsx:45
+#: src/App.tsx:47
+#: src/App.tsx:48
 #: src/pages/AccountPage.tsx:36
 #: src/pages/AccountPage.tsx:257
 msgid "Accedi"
 msgstr "Iniciar sesión"
 
-#: src/App.tsx:69
+#: src/App.tsx:72
 msgid "Pagina non trovata."
 msgstr "Página no encontrada."
 
@@ -1030,7 +1035,7 @@ msgid "Sfida {name}"
 msgstr "Desafía a {name}"
 
 #: src/components/ChallengeDialog.tsx:76
-#: src/components/InviteToasts.tsx:51
+#: src/components/InviteToasts.tsx:53
 #: src/components/RoomInvites.tsx:44
 #: src/components/RulesButton.tsx:21
 #: src/games/scopa/ScopaTable.tsx:305
@@ -1076,7 +1081,7 @@ msgid "Installa TRUESAVE per aprirlo come un'app, anche a schermo intero."
 msgstr "Instala TRUESAVE para abrirlo como una app, incluso a pantalla completa."
 
 #: src/components/InstallBanner.tsx:17
-#: src/pages/RoomPage.tsx:123
+#: src/pages/RoomPage.tsx:130
 msgid "Condividi"
 msgstr "Compartir"
 
@@ -1104,18 +1109,22 @@ msgstr "{name} te quiere en su equipo en {game}"
 msgid "{name} ti sfida a {game}"
 msgstr "{name} te desafía a {game}"
 
-#: src/components/InviteToasts.tsx:35
+#: src/components/InviteToasts.tsx:31
+msgid "Finisci prima la partita in corso"
+msgstr "Termina primero la partida en curso"
+
+#: src/components/InviteToasts.tsx:37
 #: src/pages/FriendsPage.tsx:81
 #: src/pages/FriendsPage.tsx:130
 msgid "Accetta"
 msgstr "Aceptar"
 
-#: src/components/InviteToasts.tsx:38
+#: src/components/InviteToasts.tsx:40
 #: src/pages/FriendsPage.tsx:133
 msgid "Rifiuta"
 msgstr "Rechazar"
 
-#: src/components/InviteToasts.tsx:48
+#: src/components/InviteToasts.tsx:50
 msgid "{name} ha rifiutato l'invito"
 msgstr "{name} rechazó la invitación"
 
@@ -2089,7 +2098,7 @@ msgid "Vince {name} con {n} carte!"
 msgstr "¡Gana {name} con {n} cartas!"
 
 #: src/games/rubamazzo/RubamazzoTable.tsx:118
-#: src/pages/RoomPage.tsx:135
+#: src/pages/RoomPage.tsx:142
 msgid "tu"
 msgstr "tú"
 
@@ -2862,31 +2871,31 @@ msgstr "Orden alfabético"
 msgid "Più giocati"
 msgstr "Más jugados"
 
-#: src/pages/Home.tsx:71
+#: src/pages/Home.tsx:67
 msgid "A cosa giochiamo?"
 msgstr "¿A qué jugamos?"
 
-#: src/pages/Home.tsx:92
+#: src/pages/Home.tsx:88
 msgid "Togli {game} dai preferiti"
 msgstr "Quitar {game} de favoritos"
 
-#: src/pages/Home.tsx:93
+#: src/pages/Home.tsx:89
 msgid "Aggiungi {game} ai preferiti"
 msgstr "Añadir {game} a favoritos"
 
-#: src/pages/Home.tsx:95
+#: src/pages/Home.tsx:91
 msgid "Togli dai preferiti"
 msgstr "Quitar de favoritos"
 
-#: src/pages/Home.tsx:95
+#: src/pages/Home.tsx:91
 msgid "Aggiungi ai preferiti"
 msgstr "Añadir a favoritos"
 
-#: src/pages/Home.tsx:105
+#: src/pages/Home.tsx:101
 msgid "Prossimamente"
 msgstr "Próximamente"
 
-#: src/pages/Home.tsx:106
+#: src/pages/Home.tsx:102
 msgid "Altri giochi in arrivo"
 msgstr "Más juegos en camino"
 
@@ -2978,79 +2987,79 @@ msgstr "Derrota"
 msgid "Modalità non disponibile."
 msgstr "Modo no disponible."
 
-#: src/pages/RoomPage.tsx:28
+#: src/pages/RoomPage.tsx:29
 msgid "Entra nella stanza"
 msgstr "Entrar en la sala"
 
-#: src/pages/RoomPage.tsx:49
+#: src/pages/RoomPage.tsx:56
 msgid "Gioca con me! Stanza {code}"
 msgstr "¡Juega conmigo! Sala {code}"
 
-#: src/pages/RoomPage.tsx:60
+#: src/pages/RoomPage.tsx:67
 msgid "Connessione alla stanza…"
 msgstr "Conectando a la sala…"
 
-#: src/pages/RoomPage.tsx:62
+#: src/pages/RoomPage.tsx:69
 msgid "Cambia nome"
 msgstr "Cambiar nombre"
 
-#: src/pages/RoomPage.tsx:64
+#: src/pages/RoomPage.tsx:71
 msgid "Torna indietro"
 msgstr "Volver"
 
-#: src/pages/RoomPage.tsx:89
+#: src/pages/RoomPage.tsx:96
 msgid "{pts, plural, one {+# punto} other {+# punti}}"
 msgstr "{pts, plural, one {+# punto} other {+# puntos}}"
 
 #. placeholder {0}: w.length
-#: src/pages/RoomPage.tsx:94
+#: src/pages/RoomPage.tsx:101
 msgid "{0, plural, one {Ha vinto {names}} other {Hanno vinto {names}}}"
 msgstr "{0, plural, one {Ha ganado {names}} other {Han ganado {names}}}"
 
-#: src/pages/RoomPage.tsx:104
+#: src/pages/RoomPage.tsx:111
 msgid "Non ci sono più abbastanza giocatori per la rivincita."
 msgstr "Ya no hay suficientes jugadores para la revancha."
 
-#: src/pages/RoomPage.tsx:113
+#: src/pages/RoomPage.tsx:120
 msgid "Esci"
 msgstr "Salir"
 
-#: src/pages/RoomPage.tsx:120
+#: src/pages/RoomPage.tsx:127
 msgid "Apri lo schermo spettatore"
 msgstr "Abrir la pantalla de espectador"
 
-#: src/pages/RoomPage.tsx:128
+#: src/pages/RoomPage.tsx:135
 msgid "Connessione persa, riconnessione…"
 msgstr "Conexión perdida, reconectando…"
 
-#: src/pages/RoomPage.tsx:136
+#: src/pages/RoomPage.tsx:143
 #: src/pages/WatchPage.tsx:105
 msgid "Host"
 msgstr "Anfitrión"
 
-#: src/pages/RoomPage.tsx:137
+#: src/pages/RoomPage.tsx:144
 msgid "Squadra {n}"
 msgstr "Equipo {n}"
 
-#: src/pages/RoomPage.tsx:144
+#: src/pages/RoomPage.tsx:151
 msgid "In attesa…"
 msgstr "Esperando…"
 
 #. placeholder {0}: room.spectators
-#: src/pages/RoomPage.tsx:149
+#: src/pages/RoomPage.tsx:156
 msgid "{0, plural, one {# schermo spettatore} other {# schermi spettatore}}"
 msgstr "{0, plural, one {# pantalla de espectador} other {# pantallas de espectador}}"
 
-#: src/pages/RoomPage.tsx:161
+#: src/pages/RoomPage.tsx:168
 msgid "Inizia la partita"
 msgstr "Empezar la partida"
 
-#: src/pages/RoomPage.tsx:163
+#: src/pages/RoomPage.tsx:170
 #: src/pages/WatchPage.tsx:48
 msgid "In attesa che l'host avvii la partita…"
 msgstr "Esperando a que el anfitrión empiece la partida…"
 
-#: src/pages/RoomPage.tsx:167
+#: src/pages/RoomPage.tsx:174
 msgid "Condividi il codice <0>{code}</0> per invitare qualcuno."
 msgstr "Comparte el código <0>{code}</0> para invitar a alguien."
 

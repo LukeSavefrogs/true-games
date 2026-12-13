@@ -17,9 +17,11 @@ interface State {
   invites: GameInvite[];
   /** Friends who turned down your invite, to tell you. */
   declined: string[];
+  /** You are playing a game: accepting an invite would leave it. */
+  playing: boolean;
 }
 
-let state: State = { view: null, invites: [], declined: [] };
+let state: State = { view: null, invites: [], declined: [], playing: false };
 const listeners = new Set<() => void>();
 
 function set(next: Partial<State>) {
@@ -72,6 +74,11 @@ export function answerInvite(invite: GameInvite, accept: boolean) {
 
 export const dismissDeclined = () => set({ declined: [] });
 
+/** Set by the room page while you play, to hold the invites. */
+export function setPlaying(playing: boolean) {
+  if (state.playing !== playing) set({ playing });
+}
+
 socket.on('connect', () => void loadFriends());
 socket.on('friends:changed', () => void loadFriends());
 socket.on('friends:presence', ({ id, status }: { id: string; status: Presence }) => {
@@ -99,6 +106,6 @@ subscribeAccount(() => {
     socket.connect();
     void loadFriends();
   } else {
-    set({ view: null, invites: [], declined: [] });
+    set({ view: null, invites: [], declined: [], playing: false });
   }
 });

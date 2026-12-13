@@ -8,7 +8,7 @@ import { Avatar } from './Avatar';
 
 /** Invites from friends, on any page, and friends who turned yours down. */
 export function InviteToasts() {
-  const { invites, declined } = useFriends();
+  const { invites, declined, playing } = useFriends();
   const navigate = useNavigate();
   if (invites.length === 0 && declined.length === 0) return null;
   return (
@@ -27,6 +27,8 @@ export function InviteToasts() {
             <span className="toast-actions">
               <button
                 className="btn small primary"
+                disabled={playing}
+                title={playing ? t`Finisci prima la partita in corso` : undefined}
                 onClick={() => {
                   answerInvite(invite, true);
                   navigate(`/room/${invite.code}`);

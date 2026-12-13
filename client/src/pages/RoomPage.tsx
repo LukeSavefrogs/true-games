@@ -2,7 +2,7 @@ import { Trans } from '@lingui/react/macro';
 import { t, plural, ph } from '@lingui/core/macro';
 import { getGame } from '@veroplay/shared';
 import { ArrowLeft, Check, Crown, Eye, Share2, Tv } from 'lucide-react';
-import { useState, type ReactNode } from 'react';
+import { useEffect, useState, type ReactNode } from 'react';
 import { Link, useNavigate, useParams } from 'react-router';
 import { Avatar } from '../components/Avatar';
 import { GameOptionsForm } from '../components/GameOptionsForm';
@@ -14,6 +14,7 @@ import { RulesButton } from '../components/RulesButton';
 import { findGame } from '../games';
 import { listNames, tr } from '../i18n';
 import { useAccount } from '../net/account';
+import { setPlaying } from '../net/friends';
 import { leaveRoom } from '../net/socket';
 import { getName } from '../net/storage';
 import { useRoom } from '../net/useRoom';
@@ -35,6 +36,12 @@ function Room({ code, name, changeName }: { code: string; name: string; changeNa
   const account = useAccount();
   const { room, me, error, connected, reactions, start, sendMove, setOptions, react } = useRoom(code, name);
   const [copied, setCopied] = useState(false);
+  // While you play, invites wait: accepting one would leave this game.
+  const playing = !!me && room?.status === 'playing' && room.players.some((p) => p.id === me);
+  useEffect(() => {
+    setPlaying(playing);
+    return () => setPlaying(false);
+  }, [playing]);
   // Hides the others' reactions until turned back on (one's own still show).
   const [muted, setMuted] = useState(false);
 
