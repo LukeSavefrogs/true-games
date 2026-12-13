@@ -4,7 +4,10 @@ import {
   getGame,
   isGameId,
   type GameId,
+  IDLE_SECONDS,
+  pointsFor,
   type GameResult,
+  type Outcome,
   type PlayerId,
   type RoomStatus,
   type RoomView,
@@ -16,6 +19,46 @@ const GRACE_MS = 30_000;
 const GRACE_PLAYING_MS = 10 * 60_000;
 /** Longest game counted for play time, so a forgotten tab doesn't farm avatars. */
 const MAX_GAME_SECONDS = 2 * 60 * 60;
+
+/** Outcome and points of a participant in a finished game. */
+export interface Award {
+  playerId: PlayerId;
+  outcome: Outcome;
+  points: number;
+}
+
+/**
+ * Time actually played: runs from the start, but a gap between moves only
+ * counts up to IDLE_SECONDS, so the clock pauses while nobody plays (anti-AFK).
+ */
+export class GameClock {
+  private activeMs = 0;
+  private lastAt = 0;
+
+  start(now = Date.now()) {
+    this.activeMs = 0;
+    this.lastAt = now;
+  }
+
+  /** A move was played. */
+  tick(now = Date.now()) {
+    this.activeMs += Math.min(Math.max(now - this.lastAt, 0), IDLE_SECONDS * 1000);
+    this.lastAt = now;
+  }
+
+  get seconds() {
+    return Math.min(MAX_GAME_SECONDS, Math.round(this.activeMs / 1000));
+  }
+}
+
+/** Who won, drew or lost, and the points for a game played for `seconds`. */
+export function awards(result: GameResult, participants: PlayerId[], seconds: number): Award[] {
+  return participants.map((playerId) => {
+    const outcome: Outcome =
+      result.winners.length === 0 ? 'draw' : result.winners.includes(playerId) ? 'win' : 'loss';
+    return { playerId, outcome, points: pointsFor(outcome, seconds) };
+  });
+}
 
 interface Player {
   id: PlayerId;
@@ -31,9 +74,11 @@ export class Room {
   status: RoomStatus = 'lobby';
   state: unknown = null;
   result: GameResult | null = null;
+  /** Points of the last finished game, by player. */
+  awarded: Record<PlayerId, number> | null = null;
   round = 0;
-  /** When the current game started (ms), for the play time. */
-  startedAt = 0;
+  /** Active time of the current game, for points and play time. */
+  clock = new GameClock();
   options;
 
   constructor(
@@ -67,6 +112,7 @@ export class Room {
       options: this.options,
       state: this.state !== null && playerView ? playerView(this.state, viewer) : this.state,
       result: this.result,
+      awarded: this.awarded,
     };
   }
 }
@@ -83,8 +129,8 @@ export function cleanName(name: unknown, fallback = 'Giocatore') {
 interface LobbyHooks {
   /** The room state changed. */
   changed(room: Room): void;
-  /** A game ended after `seconds` of play. */
-  finished(room: Room, result: GameResult, participants: PlayerId[], seconds: number): void;
+  /** A game ended after `seconds` of active play. */
+  finished(room: Room, awards: Award[], seconds: number): void;
   /** The room was closed. */
   closed(room: Room): void;
 }
@@ -184,9 +230,10 @@ export class Lobby {
       return e instanceof Error ? e.message : 'Impossibile avviare la partita';
     }
     room.round++;
-    room.startedAt = Date.now();
+    room.clock.start();
     room.status = 'playing';
     room.result = null;
+    room.awarded = null;
     this.hooks.changed(room);
     return null;
   }
@@ -197,11 +244,14 @@ export class Lobby {
     const check = room.game.checkMove(room.state, move, playerId);
     if (!check.ok) return check.error;
     room.state = room.game.applyMove(room.state, check.move, playerId);
+    room.clock.tick();
     room.result = room.game.result(room.state);
     if (room.result) {
       room.status = 'finished';
-      const seconds = Math.min(MAX_GAME_SECONDS, Math.round((Date.now() - room.startedAt) / 1000));
-      this.hooks.finished(room, room.result, room.game.participants(room.state), seconds);
+      const seconds = room.clock.seconds;
+      const list = awards(room.result, room.game.participants(room.state), seconds);
+      room.awarded = Object.fromEntries(list.map((a) => [a.playerId, a.points]));
+      this.hooks.finished(room, list, seconds);
     }
     this.hooks.changed(room);
     return null;
@@ -255,6 +305,7 @@ export class Lobby {
       room.status = 'lobby';
       room.state = null;
       room.result = null;
+      room.awarded = null;
     }
     this.hooks.changed(room);
   }

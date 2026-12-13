@@ -39,6 +39,8 @@ export interface RoomView {
   options: GameOptions;
   state: unknown;
   result: GameResult | null;
+  /** Points each participant earned in the finished game, null until it ends. */
+  awarded: Record<PlayerId, number> | null;
 }
 
 export interface StatLine {
@@ -52,6 +54,8 @@ export interface LeaderboardRow extends StatLine {
   playerId: PlayerId;
   name: string;
   avatar: string | null;
+  /** Level from the player's total points (all games, even in a game's ranking). */
+  level: number;
 }
 
 export interface PlayerStats {

@@ -2,14 +2,14 @@ import { mkdirSync } from 'node:fs';
 import { dirname } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { createClient } from '@libsql/client';
-import { and, asc, count, desc, eq, or, sql, type SQL } from 'drizzle-orm';
+import { and, asc, count, desc, eq, inArray, or, sql, type SQL } from 'drizzle-orm';
 import { drizzle as drizzleLibsql, type LibSQLDatabase } from 'drizzle-orm/libsql';
 import { migrate as migrateLibsql } from 'drizzle-orm/libsql/migrator';
 import { drizzle as drizzlePg } from 'drizzle-orm/node-postgres';
 import { migrate as migratePg } from 'drizzle-orm/node-postgres/migrator';
 import pg from 'pg';
 import {
-  POINTS,
+  levelFor,
   type Account,
   type CatalogPrefs,
   type LeaderboardRow,
@@ -112,7 +112,7 @@ export async function upsertPlayer(id: PlayerId, name: string) {
  */
 export async function recordGame(
   gameId: string,
-  outcomes: { playerId: PlayerId; name: string; outcome: Outcome }[],
+  outcomes: { playerId: PlayerId; name: string; outcome: Outcome; points: number }[],
   seconds: number,
 ) {
   if (outcomes.length === 0) return;
@@ -122,14 +122,14 @@ export async function recordGame(
     .values(outcomes.map(({ playerId, name }) => ({ id: playerId, name, createdAt: playedAt })))
     .onConflictDoNothing({ target: players.id });
   await db.insert(results).values(
-    outcomes.map(({ playerId, outcome }) => ({ gameId, playerId, outcome, points: POINTS[outcome], seconds, playedAt })),
+    outcomes.map(({ playerId, outcome, points }) => ({ gameId, playerId, outcome, points, seconds, playedAt })),
   );
 }
 
 /** Ranking of registered players only: guests' results are kept but not ranked. */
 export async function leaderboard(gameId: string | null, limit = 50): Promise<LeaderboardRow[]> {
   const s = stats();
-  return db
+  const rows = await db
     .select({ playerId: users.id, name: users.username, avatar: users.avatar, ...s })
     .from(results)
     .innerJoin(users, eq(users.id, results.playerId))
@@ -137,6 +137,18 @@ export async function leaderboard(gameId: string | null, limit = 50): Promise<Le
     .groupBy(users.id, users.username, users.avatar)
     .orderBy(desc(s.points), desc(s.wins), asc(users.username))
     .limit(limit);
+
+  // The level comes from all the player's points, also in a game's ranking.
+  let totals = new Map(rows.map((r) => [r.playerId, r.points]));
+  if (gameId !== null && rows.length > 0) {
+    const all = await db
+      .select({ playerId: results.playerId, points: total(sql`${results.points}`) })
+      .from(results)
+      .where(inArray(results.playerId, rows.map((r) => r.playerId)))
+      .groupBy(results.playerId);
+    totals = new Map(all.map((r) => [r.playerId, r.points]));
+  }
+  return rows.map((r) => ({ ...r, level: levelFor(totals.get(r.playerId) ?? r.points) }));
 }
 
 export async function playerStats(id: PlayerId): Promise<PlayerStats> {

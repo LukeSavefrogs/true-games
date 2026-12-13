@@ -59,14 +59,10 @@ const lobby = new Lobby({
     io.to(room.code).emit('room:closed', room.code);
     io.in(room.code).socketsLeave(room.code);
   },
-  finished: (room, result, participants, seconds) => {
+  finished: (room, awards, seconds) => {
     recordGame(
       room.gameId,
-      participants.map((playerId) => ({
-        playerId,
-        name: room.player(playerId)?.name ?? 'Giocatore',
-        outcome: result.winners.length === 0 ? 'draw' : result.winners.includes(playerId) ? 'win' : 'loss',
-      })),
+      awards.map((a) => ({ ...a, name: room.player(a.playerId)?.name ?? 'Giocatore' })),
       seconds,
     ).catch((e) => console.error('Saving results failed', e));
   },
