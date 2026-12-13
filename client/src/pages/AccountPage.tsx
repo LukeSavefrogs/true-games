@@ -2,6 +2,8 @@ import type { Account, PlayerStats } from '@veroplay/shared';
 import { LogOut, Pencil, Trophy, UserRound } from 'lucide-react';
 import { useEffect, useRef, useState, type FormEvent } from 'react';
 import { useNavigate } from 'react-router';
+import { Avatar } from '../components/Avatar';
+import { AvatarPicker } from '../components/AvatarPicker';
 import { PasswordInput } from '../components/PasswordInput';
 import { findGame } from '../games';
 import { changeUsername, login, logout, register, useAccount } from '../net/account';
@@ -63,9 +65,7 @@ function Profile({ account }: { account: Account }) {
       <section className="card profile-card">
         <div className="profile-cover" />
         <div className="profile-head">
-          <div className="avatar" aria-hidden>
-            {account.username[0].toUpperCase()}
-          </div>
+          <Avatar id={account.avatar} name={account.username} size={88} />
           <h1 className="profile-name">
             {account.username}
             <button className="icon-btn" aria-label="Cambia nome utente" onClick={() => setEditing(true)}>
@@ -106,6 +106,8 @@ function Profile({ account }: { account: Account }) {
           <b className="profile-favorite-points">{favorite.points} pt</b>
         </section>
       )}
+
+      <AvatarPicker username={account.username} current={account.avatar} progress={stats?.progress ?? null} />
 
       <p className="hint profile-meta">
         {account.email} · su TRUESAVE dal {formatDate(account.createdAt)}
