@@ -114,12 +114,28 @@ input:focus { outline: 2px solid var(--accent); border-color: transparent; }
   background: var(--bg-2); border: 1px solid var(--line); font-weight: 600;
   transition: transform 0.1s, filter 0.15s;
 }
-.btn:active:not(:disabled) { transform: scale(0.97); }
-.btn.primary {
-  background: var(--wash); color: var(--ink);
-  border: 1.5px solid color-mix(in srgb, var(--ink) 70%, transparent); box-shadow: 2px 3px 0 color-mix(in srgb, var(--ink) 18%, transparent);
+@media (hover: hover) {
+  .btn:hover:not(:disabled) { border-color: color-mix(in srgb, var(--accent) 55%, var(--line)); background: color-mix(in srgb, var(--lavender) 22%, var(--bg-2)); }
+  .topbar nav a:not(.active):hover, .chips button:not(.active):hover, .segmented button:not(.active):hover { background: color-mix(in srgb, var(--lavender) 30%, var(--card)); color: var(--text); }
 }
+.btn:active:not(:disabled) { transform: scale(0.97); }
+/* Primary: a watercolor wash with an ink outline and a printed offset shadow, pressed in when clicked. */
+.btn.primary {
+  --outline: light-dark(color-mix(in srgb, var(--ink) 70%, transparent), color-mix(in srgb, var(--text) 55%, transparent));
+  background: var(--wash); color: var(--ink);
+  border: 1.5px solid var(--outline); box-shadow: 2px 3px 0 color-mix(in srgb, var(--outline) 30%, transparent);
+  transition: transform 0.1s, box-shadow 0.1s, filter 0.15s;
+}
+@media (hover: hover) {
+  .btn.primary:hover:not(:disabled) { background: var(--wash); border-color: var(--outline); filter: saturate(1.25); transform: translate(-1px, -1px); box-shadow: 3px 4px 0 color-mix(in srgb, var(--outline) 35%, transparent); }
+}
+.btn.primary:active:not(:disabled) { transform: translate(2px, 3px); box-shadow: 0 0 0 transparent; }
 .btn:disabled { opacity: 0.45; }
+/* Disabled primary: an empty dashed outline, instead of a faded (muddy on dark) wash. */
+.btn.primary:disabled { opacity: 1; background: var(--bg-2); color: var(--muted); border: 1.5px dashed var(--line); box-shadow: none; }
+:is(.btn, .chips button, .segmented button, .topbar nav a, .rules-btn, .icon-btn, .lang-toggle, .reaction-toggle):focus-visible {
+  outline: 2px solid var(--accent); outline-offset: 2px;
+}
 
 .code-input { text-transform: uppercase; letter-spacing: 0.3em; text-align: center; font-weight: 700; }
 
@@ -277,7 +293,8 @@ main:has(.reactions) { padding-bottom: 5rem; }
 .reaction-toggle {
   width: 3rem; height: 3rem; border-radius: 999px; border: none; display: grid; place-items: center;
   background: var(--wash); color: var(--ink);
-  border: 1.5px solid color-mix(in srgb, var(--ink) 70%, transparent); box-shadow: 0 4px 14px rgb(45 40 67 / 0.2); cursor: pointer;
+  border: 1.5px solid light-dark(color-mix(in srgb, var(--ink) 70%, transparent), color-mix(in srgb, var(--text) 55%, transparent));
+  box-shadow: 0 4px 14px rgb(45 40 67 / 0.2); cursor: pointer;
 }
 .reaction-box {
   width: min(20rem, calc(100vw - 2rem)); max-height: min(24rem, 60dvh); overflow-y: auto;
