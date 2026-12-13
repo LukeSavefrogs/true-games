@@ -3,7 +3,7 @@ import type { HangmanState, TrisState } from '@veroplay/shared';
 import { cleanName, Lobby, type Room } from './lobby';
 
 const setup = () => {
-  const hooks = { changed: vi.fn(), finished: vi.fn(), closed: vi.fn() };
+  const hooks = { changed: vi.fn(), finished: vi.fn(), closed: vi.fn(), reacted: vi.fn() };
   return { hooks, lobby: new Lobby(hooks) };
 };
 
@@ -265,5 +265,39 @@ describe('invites', () => {
     const room = created(lobby, 'tris');
     lobby.invite('host', 'b', true);
     expect(room.invites.get('b')).toEqual({ from: 'host', team: false });
+  });
+});
+
+describe('reactions', () => {
+  it('sends valid reactions to the room', () => {
+    const { lobby, hooks } = setup();
+    const room = created(lobby);
+    join(lobby, room, 'b');
+    expect(lobby.react('b', '👍', 1000)).toBeNull();
+    expect(hooks.reacted).toHaveBeenCalledWith(room, 'b', '👍');
+    expect(lobby.react('host', 'goodLuck', 1000)).toBeNull();
+    expect(hooks.reacted).toHaveBeenLastCalledWith(room, 'host', 'goodLuck');
+  });
+
+  it('refuses free text and players outside a room', () => {
+    const { lobby, hooks } = setup();
+    created(lobby);
+    expect(lobby.react('host', 'hello there')).toBe('Reazione non valida');
+    expect(lobby.react('host', 'toString')).toBe('Reazione non valida');
+    expect(lobby.react('host', 42)).toBe('Reazione non valida');
+    expect(lobby.react('nobody', '👍')).toBe('Non sei in una stanza');
+    expect(hooks.reacted).not.toHaveBeenCalled();
+  });
+
+  it('limits each player to one reaction every 2.5 seconds, with some leeway', () => {
+    const { lobby, hooks } = setup();
+    const room = created(lobby);
+    join(lobby, room, 'b');
+    expect(lobby.react('host', '🔥', 10_000)).toBeNull();
+    expect(lobby.react('host', '🔥', 11_900)).toBe('Aspetta un attimo');
+    expect(lobby.react('b', '🔥', 11_900)).toBeNull();
+    // A second one sent after 2.5 s can arrive a bit earlier than that.
+    expect(lobby.react('host', '🔥', 12_100)).toBeNull();
+    expect(hooks.reacted).toHaveBeenCalledTimes(3);
   });
 });

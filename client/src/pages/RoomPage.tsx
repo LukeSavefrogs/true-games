@@ -9,6 +9,7 @@ import { GameOptionsForm } from '../components/GameOptionsForm';
 import { NameForm } from '../components/NameForm';
 import { EndScreen } from '../components/EndScreen';
 import { RoomInvites } from '../components/RoomInvites';
+import { ReactionBubble, ReactionPicker } from '../components/Reactions';
 import { RulesButton } from '../components/RulesButton';
 import { findGame } from '../games';
 import { listNames, tr } from '../i18n';
@@ -32,8 +33,10 @@ export function RoomPage() {
 function Room({ code, name, changeName }: { code: string; name: string; changeName?: () => void }) {
   const navigate = useNavigate();
   const account = useAccount();
-  const { room, me, error, connected, start, sendMove, setOptions } = useRoom(code, name);
+  const { room, me, error, connected, reactions, start, sendMove, setOptions, react } = useRoom(code, name);
   const [copied, setCopied] = useState(false);
+  // Hides the others' reactions until turned back on (one's own still show).
+  const [muted, setMuted] = useState(false);
 
   function exit() {
     leaveRoom();
@@ -132,6 +135,9 @@ function Room({ code, name, changeName }: { code: string; name: string; changeNa
             {p.id === me && ` (${t`tu`})`}
             {p.id === room.hostId && <Crown size={14} className="crown" aria-label={t`Host`} />}
             {room.teams && <span className={`team-tag team-${room.teams[i]}`}>{t`Squadra ${ph({ n: room.teams[i] + 1 })}`}</span>}
+            {reactions[p.id] && (!muted || p.id === me) && (
+              <ReactionBubble key={reactions[p.id].key} reaction={reactions[p.id].reaction} />
+            )}
           </li>
         ))}
         {Array.from({ length: Math.max(0, room.minPlayers - room.players.length) }, (_, i) => (
@@ -169,6 +175,8 @@ function Room({ code, name, changeName }: { code: string; name: string; changeNa
       {end}
 
       {error && <p className="error">{error}</p>}
+
+      {room.players.length > 1 && <ReactionPicker onSend={react} muted={muted} onMute={setMuted} />}
     </>
   );
 }

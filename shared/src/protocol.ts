@@ -1,6 +1,7 @@
 import type { Lang, MsgParams } from './i18n';
 import type { GameOptions, GameResult, PlayerId } from './game';
 import type { Progress } from './avatars';
+import type { Reaction } from './reactions';
 import type { Outcome } from './points';
 import type { GameId } from './registry';
 
@@ -128,6 +129,8 @@ export interface ClientToServer {
   'room:options': (p: { options: unknown }, ack: (r: Ack) => void) => void;
   'game:start': (ack: (r: Ack) => void) => void;
   'game:move': (move: unknown, ack: (r: Ack) => void) => void;
+  /** Sends an emoji or a preset phrase to the other players in the room. */
+  'room:react': (p: { reaction: string }, ack: (r: Ack) => void) => void;
   /** With `friends`, only the player and their friends. */
   'stats:leaderboard': (p: { gameId: string | null; friends?: boolean }, ack: (r: Ack<{ rows: LeaderboardRow[] }>) => void) => void;
   'stats:me': (ack: (r: Ack<{ stats: PlayerStats }>) => void) => void;
@@ -159,4 +162,6 @@ export interface ServerToClient {
   'friends:invited': (invite: GameInvite) => void;
   /** A friend turned down your invite. */
   'friends:declined': (p: { name: string }) => void;
+  /** A player in the room sent a reaction. */
+  'room:reaction': (p: { code: string; playerId: PlayerId; reaction: Reaction }) => void;
 }

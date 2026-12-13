@@ -22,6 +22,8 @@
 .watch-qr.small { width: min(22vh, 16vw); align-self: center; }
 
 .watch-players li { font-size: 1.1em; padding: 0.5rem 1rem; }
+/* As big as the names, which scale with the screen. */
+.watch-players .reaction-bubble { font-size: 1em; }
 
 .watch-game { flex: 1; display: flex; align-items: center; justify-content: center; gap: 4vw; }
 .watch-side { display: flex; flex-direction: column; gap: 1.5rem; max-width: 30vw; }
