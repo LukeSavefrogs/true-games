@@ -4,7 +4,7 @@ import { CalendarCheck, CircleCheck, Medal, Timer } from 'lucide-react';
 import { useEffect, useState } from 'react';
 import { tr } from '../i18n';
 import { Avatar } from './Avatar';
-import { missionText } from './missions';
+import { missionText } from './missionText';
 import { formatMinutes } from './unlock';
 
 /** Avatar unlocked by each mission. */
