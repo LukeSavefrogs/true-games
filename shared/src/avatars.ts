@@ -49,17 +49,22 @@ export const AVATARS = [
   def('cane', 'Cane', 'animali', free),
   def('stella', 'Stella', 'trofei', free),
   // Games played.
+  def('pulcino', 'Pulcino', 'animali', { kind: 'games', count: 5 }),
   def('fiori', 'Fiori', 'carte', { kind: 'games', count: 10 }),
   def('jolly', 'Jolly', 'carte', { kind: 'games', count: 25 }),
   def('quadri', 'Quadri', 'carte', { kind: 'games', count: 50 }),
   def('picche', 'Picche', 'carte', { kind: 'games', count: 100 }),
+  def('lupo', 'Lupo', 'animali', { kind: 'games', count: 150 }),
   def('corona', 'Corona', 'trofei', { kind: 'games', count: 250 }),
   // Wins.
   def('medaglia', 'Medaglia', 'trofei', { kind: 'wins', count: 10 }),
+  def('criceto', 'Criceto', 'animali', { kind: 'wins', count: 25 }),
   def('coccarda', 'Coccarda', 'trofei', { kind: 'wins', count: 50 }),
+  def('aquila', 'Aquila', 'animali', { kind: 'wins', count: 75 }),
   def('trofeo', 'Trofeo', 'trofei', { kind: 'wins', count: 100 }),
   // Time played.
   def('coniglio', 'Coniglio', 'animali', { kind: 'playtime', minutes: 30 }),
+  def('delfino', 'Delfino', 'animali', { kind: 'playtime', minutes: 60 }),
   def('uccellino', 'Uccellino', 'animali', { kind: 'playtime', minutes: 2 * 60 }),
   def('tartaruga', 'Tartaruga', 'animali', { kind: 'playtime', minutes: 5 * 60 }),
   def('robot', 'Robot', 'mascotte', { kind: 'playtime', minutes: 10 * 60 }),
