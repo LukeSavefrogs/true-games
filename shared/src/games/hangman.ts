@@ -94,7 +94,7 @@ export interface HangmanState {
   /** Uppercase, may contain accented letters, spaces and apostrophes. Null until chosen. */
   word: string | null;
   hint: string | null;
-  /** Category of a word picked by the system, shown as a hint. */
+  /** Category of a word picked by the system, revealed with the word at the end. */
   wordCategory: HangmanWordCategory | null;
   boards: Board[];
   /** Time limit to choose the word, or to guess it ("word" timer). */
@@ -322,7 +322,7 @@ export interface HangmanView {
   /** The whole word: for whoever wrote it, and for everyone at the end. */
   word: string | null;
   hint: string | null;
-  /** Category of a word picked by the system. */
+  /** Category of a word picked by the system: only at the end, it would make guessing too easy. */
   category: string | null;
   boards: HangmanBoardView[];
   /** Time left to choose or to guess the word (ms). */
@@ -351,7 +351,7 @@ export function hangmanView(s: HangmanState, viewer: PlayerId | null, now = Date
     phase: over ? 'over' : s.word === null ? 'choose' : 'guess',
     word: over || (me >= 0 && me === s.setter) ? s.word : null,
     hint: s.hint,
-    category: s.wordCategory ? HANGMAN_CATEGORY_LABELS[s.wordCategory] : null,
+    category: over && s.wordCategory ? HANGMAN_CATEGORY_LABELS[s.wordCategory] : null,
     boards: s.boards.map((b) => {
       const visible = s.word !== null && (over || s.setter !== null || b.player === me);
       const shown = chars.map((ch) => {
