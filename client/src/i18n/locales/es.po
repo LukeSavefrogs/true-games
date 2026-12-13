@@ -116,32 +116,37 @@ msgid "Servizio non disponibile, riprova"
 msgstr "Servicio no disponible, inténtalo de nuevo"
 
 #. js-lingui-explicit-id
-#: ../server/src/index.ts:118
+#: ../server/src/index.ts:137
 msgid "\"{name}\" è il nome di un account: accedi o scegli un altro nome"
 msgstr "\"{name}\" es el nombre de una cuenta: inicia sesión o elige otro nombre"
 
 #. js-lingui-explicit-id
-#: ../server/src/index.ts:198
+#: ../server/src/index.ts:217
 msgid "Classifica non disponibile"
 msgstr "Clasificación no disponible"
 
 #. js-lingui-explicit-id
-#: ../server/src/index.ts:207
+#: ../server/src/index.ts:226
 msgid "Statistiche non disponibili"
 msgstr "Estadísticas no disponibles"
 
 #. js-lingui-explicit-id
-#: ../server/src/index.ts:216
+#: ../server/src/index.ts:236
+msgid "Missioni non disponibili"
+msgstr "Misiones no disponibles"
+
+#. js-lingui-explicit-id
+#: ../server/src/index.ts:245
 msgid "Preferiti non disponibili"
 msgstr "Favoritos no disponibles"
 
 #. js-lingui-explicit-id
-#: ../server/src/index.ts:221
+#: ../server/src/index.ts:250
 msgid "Gioco non valido"
 msgstr "Juego no válido"
 
 #. js-lingui-explicit-id
-#: ../server/src/index.ts:227
+#: ../server/src/index.ts:256
 msgid "Preferito non salvato, riprova"
 msgstr "Favorito no guardado, inténtalo de nuevo"
 
@@ -339,6 +344,26 @@ msgstr "Robot"
 #: ../shared/src/avatars.ts:73
 msgid "Fantasma"
 msgstr "Fantasma"
+
+#. js-lingui-explicit-id
+#: ../shared/src/avatars.ts:75
+msgid "Fulmine"
+msgstr "Rayo"
+
+#. js-lingui-explicit-id
+#: ../shared/src/avatars.ts:76
+msgid "Razzo"
+msgstr "Cohete"
+
+#. js-lingui-explicit-id
+#: ../shared/src/avatars.ts:77
+msgid "Gufo"
+msgstr "Búho"
+
+#. js-lingui-explicit-id
+#: ../shared/src/avatars.ts:78
+msgid "Drago"
+msgstr "Dragón"
 
 #. js-lingui-explicit-id
 #: ../shared/src/games/briscola.ts:103
@@ -896,8 +921,8 @@ msgstr "Cuenta de {name}"
 
 #: src/App.tsx:31
 #: src/App.tsx:32
-#: src/pages/AccountPage.tsx:36
-#: src/pages/AccountPage.tsx:257
+#: src/pages/AccountPage.tsx:37
+#: src/pages/AccountPage.tsx:272
 msgid "Accedi"
 msgstr "Iniciar sesión"
 
@@ -905,7 +930,8 @@ msgstr "Iniciar sesión"
 msgid "Pagina non trovata."
 msgstr "Página no encontrada."
 
-#: src/components/Avatar.tsx:78
+#: src/components/Avatar.tsx:86
+#: src/components/Missions.tsx:121
 msgid "Avatar {name}"
 msgstr "Avatar {name}"
 
@@ -914,8 +940,8 @@ msgid "{n}/{total} sbloccati"
 msgstr "{n}/{total} desbloqueados"
 
 #: src/components/AvatarPicker.tsx:43
-msgid "Gioca online per sbloccarne di nuovi: contano le partite, le vittorie e il tempo di gioco."
-msgstr "Juega online para desbloquear otros nuevos: cuentan las partidas, las victorias y el tiempo de juego."
+msgid "Gioca online per sbloccarne di nuovi: contano le partite, le vittorie, il tempo di gioco e le missioni."
+msgstr "Juega en línea para desbloquear otros nuevos: cuentan las partidas, las victorias, el tiempo de juego y las misiones."
 
 #: src/components/AvatarPicker.tsx:55
 msgid "Iniziale"
@@ -962,7 +988,7 @@ msgstr "Idioma: {lang}"
 #: src/components/LanguagePicker.tsx:48
 #: src/components/LanguagePicker.tsx:54
 #: src/components/LanguagePicker.tsx:81
-#: src/pages/AccountPage.tsx:135
+#: src/pages/AccountPage.tsx:150
 msgid "Lingua"
 msgstr "Idioma"
 
@@ -982,6 +1008,56 @@ msgstr "{current}/{needed} puntos para el nivel {next}"
 #: src/components/Level.tsx:27
 msgid "Progresso verso il livello {next}"
 msgstr "Progreso hacia el nivel {next}"
+
+#: src/components/Missions.tsx:20
+msgid "Giornaliere"
+msgstr "Diarias"
+
+#: src/components/Missions.tsx:20
+msgid "Traguardi"
+msgstr "Logros"
+
+#: src/components/Missions.tsx:20
+msgid "Sfide a tempo"
+msgstr "Desafíos contrarreloj"
+
+#: src/components/Missions.tsx:64
+msgid "Missioni"
+msgstr "Misiones"
+
+#: src/components/Missions.tsx:65
+msgid "Completa le missioni giocando online: ogni missione dà punti extra per il livello, le più difficili anche un avatar."
+msgstr "Completa misiones jugando en línea: cada una da puntos extra para tu nivel y las más difíciles, también un avatar."
+
+#: src/components/Missions.tsx:73
+msgid "Nuove missioni tra {time}"
+msgstr "Nuevas misiones en {time}"
+
+#: src/components/Missions.tsx:75
+#: src/pages/AccountPage.tsx:23
+msgid "Caricamento…"
+msgstr "Cargando…"
+
+#: src/components/Missions.tsx:96
+msgid "Completata"
+msgstr "Completada"
+
+#: src/components/Missions.tsx:99
+msgid "In corso"
+msgstr "En curso"
+
+#: src/components/Missions.tsx:114
+msgid "{current}/{target} min"
+msgstr "{current}/{target} min"
+
+#. placeholder {0}: m.reward
+#: src/components/Missions.tsx:117
+msgid "{0, plural, one {+# punto} other {+# punti}}"
+msgstr "{0, plural, one {+# punto} other {+# puntos}}"
+
+#: src/components/Missions.tsx:119
+msgid "Sblocca l'avatar {name}"
+msgstr "Desbloquea el avatar {name}"
 
 #: src/components/NameForm.tsx:16
 msgid "Come ti chiami?"
@@ -1145,6 +1221,67 @@ msgstr "Rey"
 msgid "{rank} di {suit}"
 msgstr "{rank} de {suit}"
 
+#: src/components/missions.ts:12
+msgid "{s, plural, one {# secondo} other {# secondi}}"
+msgstr "{s, plural, one {# segundo} other {# segundos}}"
+
+#: src/components/missions.ts:13
+msgid "{minutes} e {seconds}"
+msgstr "{minutes} y {seconds}"
+
+#. placeholder {0}: goal.count
+#: src/components/missions.ts:26
+msgid "{game}: {0, plural, one {gioca # partita} other {gioca # partite}}"
+msgstr "{game}: {0, plural, one {juega # partida} other {juega # partidas}}"
+
+#. placeholder {0}: goal.count
+#. placeholder {0}: unlock.count
+#: src/components/missions.ts:27
+#: src/components/unlock.ts:20
+msgid "{0, plural, one {Gioca # partita online} other {Gioca # partite online}}"
+msgstr "{0, plural, one {Juega # partida online} other {Juega # partidas online}}"
+
+#. placeholder {0}: goal.count
+#: src/components/missions.ts:30
+msgid "{game}: {0, plural, one {vinci # partita} other {vinci # partite}}"
+msgstr "{game}: {0, plural, one {gana # partida} other {gana # partidas}}"
+
+#. placeholder {0}: goal.count
+#. placeholder {0}: unlock.count
+#: src/components/missions.ts:31
+#: src/components/unlock.ts:22
+msgid "{0, plural, one {Vinci # partita online} other {Vinci # partite online}}"
+msgstr "{0, plural, one {Gana # partida online} other {Gana # partidas online}}"
+
+#: src/components/missions.ts:33
+#: src/components/unlock.ts:24
+msgid "Gioca online per {time}"
+msgstr "Juega online durante {time}"
+
+#. placeholder {0}: goal.count
+#: src/components/missions.ts:35
+msgid "{0, plural, one {Gioca a # gioco} other {Gioca a # giochi diversi}}"
+msgstr "{0, plural, one {Juega a # juego} other {Juega a # juegos distintos}}"
+
+#: src/components/missions.ts:37
+msgid "{game}: vinci una partita entro {time}"
+msgstr "{game}: gana una partida en {time} o menos"
+
+#. placeholder {0}: goal.count
+#: src/components/missions.ts:39
+msgid "{0, plural, one {Completa # sfida a tempo} other {Completa # sfide a tempo}}"
+msgstr "{0, plural, one {Completa # desafío contrarreloj} other {Completa # desafíos contrarreloj}}"
+
+#. placeholder {0}: goal.count
+#: src/components/missions.ts:41
+msgid "{0, plural, one {Diventa maestro di # gioco (10 vittorie)} other {Diventa maestro di # giochi (10 vittorie ciascuno)}}"
+msgstr "{0, plural, one {Domina # juego (10 victorias)} other {Domina # juegos (10 victorias en cada uno)}}"
+
+#. placeholder {0}: goal.count
+#: src/components/missions.ts:46
+msgid "{0, plural, one {Completa # missione giornaliera} other {Completa # missioni giornaliere}}"
+msgstr "{0, plural, one {Completa # misión diaria} other {Completa # misiones diarias}}"
+
 #: src/components/unlock.ts:9
 msgid "{h, plural, one {# ora} other {# ore}}"
 msgstr "{h, plural, one {# hora} other {# horas}}"
@@ -1161,19 +1298,13 @@ msgstr "{hours} y {minutes}"
 msgid "Disponibile per tutti"
 msgstr "Disponible para todos"
 
-#. placeholder {0}: unlock.count
-#: src/components/unlock.ts:20
-msgid "{0, plural, one {Gioca # partita online} other {Gioca # partite online}}"
-msgstr "{0, plural, one {Juega # partida online} other {Juega # partidas online}}"
+#: src/components/unlock.ts:27
+msgid "Missione: {mission}"
+msgstr "Misión: {mission}"
 
-#. placeholder {0}: unlock.count
-#: src/components/unlock.ts:22
-msgid "{0, plural, one {Vinci # partita online} other {Vinci # partite online}}"
-msgstr "{0, plural, one {Gana # partida online} other {Gana # partidas online}}"
-
-#: src/components/unlock.ts:24
-msgid "Gioca online per {time}"
-msgstr "Juega online durante {time}"
+#: src/components/unlock.ts:27
+msgid "Completa una missione"
+msgstr "Completa una misión"
 
 #: src/games/briscola/BriscolaLocal.tsx:21
 #: src/games/ludo/LudoLocal.tsx:21
@@ -2198,7 +2329,7 @@ msgstr "Elige el color"
 
 #: src/games/scartino/ScartinoTable.tsx:247
 #: src/games/scopa/ScopaTable.tsx:193
-#: src/pages/AccountPage.tsx:195
+#: src/pages/AccountPage.tsx:210
 msgid "Annulla"
 msgstr "Cancelar"
 
@@ -2426,103 +2557,99 @@ msgstr "Turno de {name}"
 msgid "Server non raggiungibile"
 msgstr "Servidor no disponible"
 
-#: src/pages/AccountPage.tsx:22
-msgid "Caricamento…"
-msgstr "Cargando…"
-
-#: src/pages/AccountPage.tsx:29
+#: src/pages/AccountPage.tsx:30
 msgid "Account"
 msgstr "Cuenta"
 
-#: src/pages/AccountPage.tsx:32
+#: src/pages/AccountPage.tsx:33
 msgid "L'account è facoltativo: puoi giocare anche come ospite. Serve per ritrovare i tuoi punti su altri dispositivi."
 msgstr "La cuenta es opcional: también puedes jugar como invitado. Sirve para conservar tus puntos en otros dispositivos."
 
-#: src/pages/AccountPage.tsx:39
+#: src/pages/AccountPage.tsx:40
 #: src/pages/LeaderboardPage.tsx:52
 msgid "Registrati"
 msgstr "Regístrate"
 
-#: src/pages/AccountPage.tsx:76
-#: src/pages/AccountPage.tsx:181
+#: src/pages/AccountPage.tsx:89
+#: src/pages/AccountPage.tsx:196
 msgid "Cambia nome utente"
 msgstr "Cambiar nombre de usuario"
 
 #. placeholder {0}: total.points
-#: src/pages/AccountPage.tsx:84
+#: src/pages/AccountPage.tsx:97
 msgid "#{rank} in classifica · {0, plural, one {# punto} other {# punti}}"
 msgstr "#{rank} en la clasificación · {0, plural, one {# punto} other {# puntos}}"
 
-#: src/pages/AccountPage.tsx:85
+#: src/pages/AccountPage.tsx:98
 msgid "Gioca una partita online per entrare in classifica"
 msgstr "Juega una partida online para entrar en la clasificación"
 
-#: src/pages/AccountPage.tsx:92
+#: src/pages/AccountPage.tsx:105
 msgid "partite"
 msgstr "partidas"
 
-#: src/pages/AccountPage.tsx:96
+#: src/pages/AccountPage.tsx:109
 #: src/pages/LeaderboardPage.tsx:105
 msgid "vittorie"
 msgstr "victorias"
 
-#: src/pages/AccountPage.tsx:100
+#: src/pages/AccountPage.tsx:113
 msgid "vinte"
 msgstr "ganadas"
 
-#: src/pages/AccountPage.tsx:109
+#: src/pages/AccountPage.tsx:122
 msgid "Gioco preferito"
 msgstr "Juego favorito"
 
-#: src/pages/AccountPage.tsx:121
+#: src/pages/AccountPage.tsx:136
 msgid "{email} · su TRUESAVE dal {date}"
 msgstr "{email} · en TRUESAVE desde el {date}"
 
-#: src/pages/AccountPage.tsx:125
+#: src/pages/AccountPage.tsx:140
 msgid "Esci dall'account"
 msgstr "Cerrar sesión"
 
-#: src/pages/AccountPage.tsx:182
+#: src/pages/AccountPage.tsx:197
 msgid "Nuovo nome utente"
 msgstr "Nuevo nombre de usuario"
 
-#: src/pages/AccountPage.tsx:198
+#: src/pages/AccountPage.tsx:213
 msgid "Salva"
 msgstr "Guardar"
 
-#: src/pages/AccountPage.tsx:240
+#: src/pages/AccountPage.tsx:255
 msgid "Nome utente o email"
 msgstr "Nombre de usuario o correo"
 
-#: src/pages/AccountPage.tsx:248
+#: src/pages/AccountPage.tsx:263
 msgid "Password"
 msgstr "Contraseña"
 
-#: src/pages/AccountPage.tsx:261
+#: src/pages/AccountPage.tsx:276
 msgid "{guestGames, plural, one {Hai giocato # partita come ospite su questo dispositivo: accedendo a un account esistente non verrà trasferita. Per tenerla, registrati.} other {Hai giocato # partite come ospite su questo dispositivo: accedendo a un account esistente non verranno trasferite. Per tenerle, registrati.}}"
 msgstr "{guestGames, plural, one {Has jugado # partida como invitado en este dispositivo: si inicias sesión en una cuenta existente, no se transferirá. Para conservarla, regístrate.} other {Has jugado # partidas como invitado en este dispositivo: si inicias sesión en una cuenta existente, no se transferirán. Para conservarlas, regístrate.}}"
 
-#: src/pages/AccountPage.tsx:264
+#: src/pages/AccountPage.tsx:279
 msgid "I punti fatti come ospite su questo dispositivo restano all'ospite."
 msgstr "Los puntos conseguidos como invitado en este dispositivo se quedan en el invitado."
 
-#: src/pages/AccountPage.tsx:277
+#: src/pages/AccountPage.tsx:292
 msgid "Nome utente"
 msgstr "Nombre de usuario"
 
-#: src/pages/AccountPage.tsx:286
+#: src/pages/AccountPage.tsx:301
 msgid "Email"
 msgstr "Correo electrónico"
 
-#: src/pages/AccountPage.tsx:288
+#: src/pages/AccountPage.tsx:303
 msgid "Password (almeno 8 caratteri)"
 msgstr "Contraseña (al menos 8 caracteres)"
 
-#: src/pages/AccountPage.tsx:297
+#: src/pages/AccountPage.tsx:312
 msgid "Crea account"
 msgstr "Crear cuenta"
 
-#: src/pages/AccountPage.tsx:299
+#: src/pages/AccountPage.tsx:314
 msgid "I punti già fatti su questo dispositivo passano al tuo account."
 msgstr "Los puntos ya conseguidos en este dispositivo pasan a tu cuenta."
 
