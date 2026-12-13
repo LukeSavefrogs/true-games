@@ -35,7 +35,7 @@ Il primo `docker compose up` (o `docker compose run --rm deps`) installa anche V
 
 ## Release
 
-Quando si crea una release su GitHub (bozza o pubblicata), un workflow (`.github/workflows/release-notes.yml`) riempie da solo le note con il contenuto di `CHANGELOG.md`: cerca una sezione `## [<versione>]` corrispondente al tag e, se non c'è ancora (progetto non ancora versionato per sezioni), usa la prima sezione del file (`[Unreleased]`).
+Quando si crea una release su GitHub (bozza o pubblicata), un workflow (`.github/workflows/release-notes.yml`) riempie da solo le note con il contenuto di `CHANGELOG.md`, usando due action della Marketplace: [`mindsers/changelog-reader-action`](https://github.com/mindsers/changelog-reader-action) cerca la sezione `## [<versione>]` corrispondente al tag (o, se non c'è ancora, la sezione `[Unreleased]`) e [`irongut/EditRelease`](https://github.com/irongut/EditRelease) la mette come note della release.
 
 ## Catalogo
 
