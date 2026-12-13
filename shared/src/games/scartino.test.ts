@@ -38,7 +38,7 @@ const state = (over: Partial<Omit<ScartinoState, 'rules'>> & { rules?: Partial<S
     winner: null,
     ...over,
     players,
-    rules: { freeDraw: false, stacking: false, twinCard: false, ...over.rules },
+    rules: { freeDraw: false, stacking: false, twinCard: false, specialFinish: false, ...over.rules },
   };
 };
 
@@ -232,11 +232,37 @@ describe('scartino twin card', () => {
 describe('scartino end', () => {
   it('ends when a hand is empty', () => {
     const card = c(0, 'pesca2');
-    const s = apply(state({ hands: [[card], [c(1, 2)], [c(1, 3)]] }), { type: 'play', card: card.id });
+    const s = apply(state({ rules: { specialFinish: true }, hands: [[card], [c(1, 2)], [c(1, 3)]] }), {
+      type: 'play',
+      card: card.id,
+    });
     expect(s.winner).toBe(0);
     // The last card has no effect.
     expect(s.hands[1]).toHaveLength(1);
     expect(scartino.result(s)).toEqual({ winners: ['a'] });
+  });
+
+  it('needs a number as last card by default', () => {
+    const card = c(0, 'salta');
+    const wild = c(null, 'cambia');
+    const s = state({ hands: [[card], [wild], []] });
+    expect(scartino.checkMove(s, { type: 'play', card: card.id }, 'a')).toEqual({
+      ok: false,
+      error: "L'ultima carta deve essere un numero",
+    });
+    expect(scartinoPlayable(scartinoView(s, 'a'))).toEqual([]);
+    expect(scartinoCanDraw(scartinoView(s, 'a'))).toBe(true);
+    const after = apply(s, { type: 'draw' });
+    expect(after.hands[0]).toHaveLength(2);
+    // Wild cards can't close either.
+    expect(scartinoPlayable(scartinoView({ ...s, turn: 1 }, 'b'))).toEqual([]);
+  });
+
+  it('blocks a special twin as last card by default', () => {
+    const twin = c(0, 'salta');
+    const s = state({ rules: { twinCard: true }, discard: [c(0, 'salta')], twinFrom: 0, hands: [[c(1, 1)], [twin], []] });
+    expect(scartinoTwins(scartinoView(s, 'b'))).toEqual([]);
+    expect(scartino.checkMove(s, { type: 'twin', card: twin.id }, 'b').ok).toBe(false);
   });
 });
 
@@ -270,5 +296,11 @@ describe('scartino CPU', () => {
     const card = c(0, 3);
     const s = state({ hands: [[card, c(1, 1)], [], []] });
     expect(scartinoCpuMove(scartinoView(s, 'a'), 0)).toEqual({ type: 'play', card: card.id, call: true });
+  });
+
+  it('keeps a number for last', () => {
+    const special = c(0, 'salta');
+    const s = state({ hands: [[c(0, 9), special], [c(1, 1), c(1, 2)], []] });
+    expect(scartinoCpuMove(scartinoView(s, 'a'), 0)).toEqual({ type: 'play', card: special.id, call: true });
   });
 });
