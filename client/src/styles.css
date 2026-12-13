@@ -129,10 +129,16 @@ input:focus { outline: 2px solid var(--accent); border-color: transparent; }
   background: var(--card); border: 1px solid var(--line); transition: transform 0.15s, border-color 0.15s;
 }
 .game-card:hover { transform: translateY(-3px); border-color: var(--accent); }
-.game-icon { color: var(--accent); margin-bottom: 0.2rem; }
-/* Icons take turns on the logo's three washes. */
-.game-card:nth-child(3n + 2) .game-icon { color: var(--accent-2); }
-.game-card:nth-child(3n) .game-icon { color: var(--x); }
+/* Watercolor illustration across the top of the card, and above the title of the game page. */
+.game-art {
+  display: block; width: calc(100% + 2.2rem); max-width: none; margin: -1.1rem -1.1rem 0.5rem; aspect-ratio: 4 / 3; object-fit: cover;
+  border-radius: var(--radius) var(--radius) 0 0; border-bottom: 1px solid var(--line);
+}
+.game-card:hover .game-art { filter: saturate(1.15); }
+.game-hero {
+  display: block; width: 100%; max-width: 300px; aspect-ratio: 4 / 3; object-fit: cover; margin: 0.5rem auto 0;
+  border-radius: var(--radius); border: 1px solid var(--line);
+}
 .game-card.soon { opacity: 0.5; border-style: dashed; }
 .game-card { position: relative; }
 /* The whole card opens the game; the star stays clickable above it. */
@@ -142,7 +148,8 @@ input:focus { outline: 2px solid var(--accent); border-color: transparent; }
 .game-card .star {
   position: absolute; top: 0.5rem; right: 0.5rem; z-index: 1;
   display: grid; place-items: center; width: 2.4rem; height: 2.4rem;
-  border: none; background: none; border-radius: 999px; color: var(--muted);
+  border: none; border-radius: 999px; color: var(--muted);
+  background: color-mix(in srgb, var(--card) 85%, transparent); backdrop-filter: blur(4px);
 }
 .game-card .star:hover { color: var(--gold); background: var(--bg-2); }
 .game-card .star[aria-pressed='true'] { color: var(--gold); }
