@@ -43,6 +43,13 @@
       "when": 1797167087949,
       "tag": "0005_add_user_lang",
       "breakpoints": true
+    },
+    {
+      "idx": 6,
+      "version": "6",
+      "when": 1797169755788,
+      "tag": "0006_add_mission_rewards",
+      "breakpoints": true
     }
   ]
 }

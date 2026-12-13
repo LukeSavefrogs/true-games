@@ -78,3 +78,21 @@ export const favorites = pgTable(
   },
   (t) => [primaryKey({ columns: [t.playerId, t.gameId] })],
 );
+
+/**
+ * Completed missions (see shared/src/missions.ts), one row each: the ledger
+ * of their bonus points, added to the player's total.
+ */
+export const missionRewards = pgTable(
+  'mission_rewards',
+  {
+    playerId: text('player_id')
+      .notNull()
+      .references(() => players.id),
+    /** Mission id; daily ones carry their day (`daily:YYYY-MM-DD:…`). */
+    missionId: text('mission_id').notNull(),
+    points: integer('points').notNull(),
+    completedAt: text('completed_at').notNull(),
+  },
+  (t) => [primaryKey({ columns: [t.playerId, t.missionId] })],
+);
