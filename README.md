@@ -49,6 +49,8 @@ Chiunque abbia il link può entrare.
 
 `docker build -t veroplay .` → un solo container sulla porta 3001 (PWA + server), database in `/data`.
 
+Dopo un deploy l'app installata scarica la nuova versione in sottofondo: controlla ogni ora e quando torna in primo piano, poi mostra un avviso con il pulsante **Aggiorna** (non durante le partite). La logica è in `client/src/pwa.ts`.
+
 ## Dati
 
 Il server funziona con SQLite, Turso o PostgreSQL (tramite [Drizzle](https://orm.drizzle.team)); si sceglie con `DATABASE_URL`:
