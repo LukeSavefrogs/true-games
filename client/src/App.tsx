@@ -1,13 +1,10 @@
-import { t, ph, plural } from '@lingui/core/macro';
+import { t } from '@lingui/core/macro';
 import { useEffect, useRef } from 'react';
 import { Link, Navigate, NavLink, Route, Routes, useLocation, useParams } from 'react-router';
-import { Trophy, UserRound, Users } from 'lucide-react';
+import { Trophy } from 'lucide-react';
+import { AccountMenu } from './components/AccountMenu';
 import { InviteToasts } from './components/InviteToasts';
-import { LanguageMenu } from './components/LanguagePicker';
-import { ThemeToggle } from './components/ThemeToggle';
 import { useLang } from './i18n';
-import { useAccount } from './net/account';
-import { useFriends } from './net/friends';
 import { socket } from './net/socket';
 import { AccountPage } from './pages/AccountPage';
 import { FriendsPage } from './pages/FriendsPage';
@@ -21,8 +18,6 @@ import { WelcomePage } from './pages/WelcomePage';
 import { UpdateBanner } from './components/UpdateBanner';
 
 export function App() {
-  const account = useAccount();
-  const requests = useFriends().view?.incoming.length ?? 0;
   useLeaveOutsideRooms();
   // Renders the whole site again when the language changes.
   useLang();
@@ -36,19 +31,7 @@ export function App() {
           <NavLink to="/leaderboard" className="with-icon" aria-label={t`Classifica`}>
             <Trophy size={18} /> <span className="nav-label">{t`Classifica`}</span>
           </NavLink>
-          <NavLink
-            to="/friends"
-            className="with-icon"
-            aria-label={requests ? plural(requests, { one: 'Amici, # richiesta', other: 'Amici, # richieste' }) : t`Amici`}
-          >
-            <Users size={18} /> <span className="nav-label">{t`Amici`}</span>
-            {requests > 0 && <span className="nav-badge" aria-hidden>{requests}</span>}
-          </NavLink>
-          <NavLink to="/account" className="with-icon" aria-label={account ? t`Account di ${ph({ name: account.username })}` : t`Accedi`}>
-            <UserRound size={18} /> <span className="nav-label">{account ? account.username : t`Accedi`}</span>
-          </NavLink>
-          <LanguageMenu />
-          <ThemeToggle />
+          <AccountMenu />
         </nav>
       </header>
       <UpdateBanner />

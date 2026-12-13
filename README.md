@@ -101,7 +101,7 @@ Il catalogo e le regole di sblocco sono in `shared/src/avatars.ts`, così client
 
 ## Lingue
 
-Il sito è in italiano (predefinito), inglese e spagnolo. La lingua si sceglie dal pulsante `IT / EN / ES` nella barra in alto o dalla pagina **Accedi**/profilo: resta salvata nel browser e, per chi ha un account, anche sull'account (colonna `users.lang`, `POST /api/auth/lang`), così la ritrova su ogni dispositivo. Le parole dell'Impiccato esistono in ogni lingua (`HANGMAN_WORDS` in `shared/src/games/hangman-words.ts`): contro la CPU si usa quella del giocatore, online la sceglie l'host tra le regole della stanza (all'inizio è la sua).
+Il sito è in italiano (predefinito), inglese e spagnolo. La lingua si sceglie dal menu dell'avatar nella barra in alto (`IT / EN / ES`, accanto al tema) o dalla pagina **Accedi**/profilo: resta salvata nel browser e, per chi ha un account, anche sull'account (colonna `users.lang`, `POST /api/auth/lang`), così la ritrova su ogni dispositivo. Le parole dell'Impiccato esistono in ogni lingua (`HANGMAN_WORDS` in `shared/src/games/hangman-words.ts`): contro la CPU si usa quella del giocatore, online la sceglie l'host tra le regole della stanza (all'inizio è la sua).
 
 Le traduzioni usano [Lingui](https://lingui.dev). I testi si scrivono in italiano, che fa anche da lingua di partenza dei cataloghi:
 

@@ -1004,18 +1004,38 @@ msgstr "In game"
 msgid "Fine partita"
 msgstr "Game over"
 
-#: src/App.tsx:36
-#: src/App.tsx:37
+#: src/App.tsx:31
+#: src/App.tsx:32
 #: src/pages/LeaderboardPage.tsx:44
 msgid "Classifica"
 msgstr "Leaderboard"
 
-#: src/App.tsx:42
-msgid "{requests, plural, one {Amici, # richiesta} other {Amici, # richieste}}"
-msgstr "{requests, plural, one {Friends, # request} other {Friends, # requests}}"
+#: src/App.tsx:55
+msgid "Pagina non trovata."
+msgstr "Page not found."
 
-#: src/App.tsx:42
-#: src/App.tsx:44
+#: src/components/AccountMenu.tsx:35
+msgid "Ospite"
+msgstr "Guest"
+
+#: src/components/AccountMenu.tsx:37
+msgid "{requests, plural, one {Menu, # richiesta di amicizia} other {Menu, # richieste di amicizia}}"
+msgstr "{requests, plural, one {Menu, # friend request} other {Menu, # friend requests}}"
+
+#: src/components/AccountMenu.tsx:38
+msgid "Menu"
+msgstr "Menu"
+
+#: src/components/AccountMenu.tsx:60
+#: src/pages/FriendsPage.tsx:62
+msgid "Accedi o registrati"
+msgstr "Log in or sign up"
+
+#: src/components/AccountMenu.tsx:60
+msgid "Vedi il profilo"
+msgstr "View profile"
+
+#: src/components/AccountMenu.tsx:65
 #: src/pages/FriendsPage.tsx:58
 #: src/pages/FriendsPage.tsx:75
 #: src/pages/FriendsPage.tsx:96
@@ -1023,20 +1043,16 @@ msgstr "{requests, plural, one {Friends, # request} other {Friends, # requests}}
 msgid "Amici"
 msgstr "Friends"
 
-#: src/App.tsx:47
-msgid "Account di {name}"
-msgstr "{name}'s account"
+#: src/components/AccountMenu.tsx:69
+#: src/components/LanguagePicker.tsx:24
+#: src/pages/AccountPage.tsx:150
+msgid "Lingua"
+msgstr "Language"
 
-#: src/App.tsx:47
-#: src/App.tsx:48
-#: src/pages/AccountPage.tsx:37
-#: src/pages/AccountPage.tsx:272
-msgid "Accedi"
-msgstr "Log in"
-
-#: src/App.tsx:72
-msgid "Pagina non trovata."
-msgstr "Page not found."
+#: src/components/AccountMenu.tsx:73
+#: src/components/ThemeChoice.tsx:17
+msgid "Tema"
+msgstr "Theme"
 
 #: src/components/Avatar.tsx:86
 #: src/components/Missions.tsx:121
@@ -1157,17 +1173,6 @@ msgstr "{name} declined the invite"
 #: src/components/JoinQr.tsx:14
 msgid "QR code per {url}"
 msgstr "QR code for {url}"
-
-#: src/components/LanguagePicker.tsx:47
-msgid "Lingua: {lang}"
-msgstr "Language: {lang}"
-
-#: src/components/LanguagePicker.tsx:48
-#: src/components/LanguagePicker.tsx:54
-#: src/components/LanguagePicker.tsx:81
-#: src/pages/AccountPage.tsx:150
-msgid "Lingua"
-msgstr "Language"
 
 #: src/components/Level.tsx:7
 #: src/components/Level.tsx:19
@@ -1346,15 +1351,15 @@ msgstr "Sort"
 msgid "Ordina i giochi"
 msgstr "Sort the games"
 
-#: src/components/ThemeToggle.tsx:11
+#: src/components/ThemeChoice.tsx:11
 msgid "Tema: sistema"
 msgstr "Theme: system"
 
-#: src/components/ThemeToggle.tsx:11
+#: src/components/ThemeChoice.tsx:11
 msgid "Tema: giorno"
 msgstr "Theme: light"
 
-#: src/components/ThemeToggle.tsx:11
+#: src/components/ThemeChoice.tsx:11
 msgid "Tema: notte"
 msgstr "Theme: dark"
 
@@ -1443,64 +1448,64 @@ msgstr "King"
 msgid "{rank} di {suit}"
 msgstr "{rank} of {suit}"
 
-#: src/components/missions.ts:12
+#: src/components/missionRules.ts:12
 msgid "{s, plural, one {# secondo} other {# secondi}}"
 msgstr "{s, plural, one {# second} other {# seconds}}"
 
-#: src/components/missions.ts:13
+#: src/components/missionRules.ts:13
 msgid "{minutes} e {seconds}"
 msgstr "{minutes} and {seconds}"
 
 #. placeholder {0}: goal.count
-#: src/components/missions.ts:26
+#: src/components/missionRules.ts:26
 msgid "{game}: {0, plural, one {gioca # partita} other {gioca # partite}}"
 msgstr "{game}: {0, plural, one {play # game} other {play # games}}"
 
 #. placeholder {0}: goal.count
 #. placeholder {0}: unlock.count
-#: src/components/missions.ts:27
+#: src/components/missionRules.ts:27
 #: src/components/unlock.ts:20
 msgid "{0, plural, one {Gioca # partita online} other {Gioca # partite online}}"
 msgstr "{0, plural, one {Play # online game} other {Play # online games}}"
 
 #. placeholder {0}: goal.count
-#: src/components/missions.ts:30
+#: src/components/missionRules.ts:30
 msgid "{game}: {0, plural, one {vinci # partita} other {vinci # partite}}"
 msgstr "{game}: {0, plural, one {win # game} other {win # games}}"
 
 #. placeholder {0}: goal.count
 #. placeholder {0}: unlock.count
-#: src/components/missions.ts:31
+#: src/components/missionRules.ts:31
 #: src/components/unlock.ts:22
 msgid "{0, plural, one {Vinci # partita online} other {Vinci # partite online}}"
 msgstr "{0, plural, one {Win # online game} other {Win # online games}}"
 
-#: src/components/missions.ts:33
+#: src/components/missionRules.ts:33
 #: src/components/unlock.ts:24
 msgid "Gioca online per {time}"
 msgstr "Play online for {time}"
 
 #. placeholder {0}: goal.count
-#: src/components/missions.ts:35
+#: src/components/missionRules.ts:35
 msgid "{0, plural, one {Gioca a # gioco} other {Gioca a # giochi diversi}}"
 msgstr "{0, plural, one {Play # game} other {Play # different games}}"
 
-#: src/components/missions.ts:37
+#: src/components/missionRules.ts:37
 msgid "{game}: vinci una partita entro {time}"
 msgstr "{game}: win a game within {time}"
 
 #. placeholder {0}: goal.count
-#: src/components/missions.ts:39
+#: src/components/missionRules.ts:39
 msgid "{0, plural, one {Completa # sfida a tempo} other {Completa # sfide a tempo}}"
 msgstr "{0, plural, one {Complete # timed challenge} other {Complete # timed challenges}}"
 
 #. placeholder {0}: goal.count
-#: src/components/missions.ts:41
+#: src/components/missionRules.ts:41
 msgid "{0, plural, one {Diventa maestro di # gioco (10 vittorie)} other {Diventa maestro di # giochi (10 vittorie ciascuno)}}"
 msgstr "{0, plural, one {Master # game (10 wins)} other {Master # games (10 wins each)}}"
 
 #. placeholder {0}: goal.count
-#: src/components/missions.ts:46
+#: src/components/missionRules.ts:46
 msgid "{0, plural, one {Completa # missione giornaliera} other {Completa # missioni giornaliere}}"
 msgstr "{0, plural, one {Complete # daily mission} other {Complete # daily missions}}"
 
@@ -2767,6 +2772,11 @@ msgstr "Account"
 msgid "L'account è facoltativo: puoi giocare anche come ospite. Serve per ritrovare i tuoi punti su altri dispositivi."
 msgstr "An account is optional: you can also play as a guest. It lets you keep your points on other devices."
 
+#: src/pages/AccountPage.tsx:37
+#: src/pages/AccountPage.tsx:272
+msgid "Accedi"
+msgstr "Log in"
+
 #: src/pages/AccountPage.tsx:40
 #: src/pages/LeaderboardPage.tsx:54
 msgid "Registrati"
@@ -2858,10 +2868,6 @@ msgstr "Points already scored on this device move to your account."
 #: src/pages/FriendsPage.tsx:61
 msgid "Con un account puoi aggiungere amici, vedere quando sono online e sfidarli."
 msgstr "With an account you can add friends, see when they're online and challenge them."
-
-#: src/pages/FriendsPage.tsx:62
-msgid "Accedi o registrati"
-msgstr "Log in or sign up"
 
 #: src/pages/FriendsPage.tsx:77
 msgid "Richiesta inviata"
@@ -3227,18 +3233,14 @@ msgstr "Exit full screen"
 msgid "Schermo intero"
 msgstr "Full screen"
 
-#: src/pages/WelcomePage.tsx:16
-msgid "Logo di TRUESAVE"
-msgstr "TRUESAVE logo"
-
 #: src/pages/WelcomePage.tsx:18
-msgid "Benvenuto in <0>TRUESAVE</0>"
-msgstr "Welcome to <0>TRUESAVE</0>"
+msgid "Benvenuto in <0/><1>TRUESAVE</1>"
+msgstr "Welcome to <0/><1>TRUESAVE</1>"
 
-#: src/pages/WelcomePage.tsx:20
+#: src/pages/WelcomePage.tsx:23
 msgid "Giochi da fare insieme, online o sullo stesso dispositivo."
 msgstr "Games to play together, online or on the same device."
 
-#: src/pages/WelcomePage.tsx:22
+#: src/pages/WelcomePage.tsx:25
 msgid "Sfoglia i nostri giochi"
 msgstr "Browse our games"
