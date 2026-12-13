@@ -9,11 +9,15 @@ import { drizzle as drizzlePg } from 'drizzle-orm/node-postgres';
 import { migrate as migratePg } from 'drizzle-orm/node-postgres/migrator';
 import pg from 'pg';
 import {
+  dayOf,
+  evaluateMissions,
+  isDailyId,
   levelFor,
   type Account,
   type CatalogPrefs,
   type Lang,
   type LeaderboardRow,
+  type MissionStatus,
   type Outcome,
   type PlayerId,
   type PlayerStats,
@@ -79,7 +83,7 @@ export function connect(
 
 const conn = connect();
 const { db } = conn;
-const { players, results, users, sessions, favorites } = conn.tables;
+const { players, results, users, sessions, favorites, missionRewards } = conn.tables;
 
 /** UTC date and time in SQLite format (`YYYY-MM-DD HH:MM:SS`), the same for all databases. */
 const now = () => new Date().toISOString().replace('T', ' ').slice(0, 19);
@@ -92,6 +96,14 @@ export async function initDb() {
 
 // Portable sums: in PostgreSQL SUM returns bigint, which arrives as a string.
 const total = (expr: SQL) => sql<number>`COALESCE(SUM(${expr}), 0)`.mapWith(Number);
+/** Bonus points from missions, per player (a subquery to join). */
+const bonusTable = () =>
+  db
+    .select({ playerId: missionRewards.playerId, bonus: sql<number>`SUM(${missionRewards.points})`.as('bonus') })
+    .from(missionRewards)
+    .groupBy(missionRewards.playerId)
+    .as('bonus_t');
+
 const stats = () => ({
   points: total(sql`${results.points}`),
   wins: total(sql`CASE WHEN ${results.outcome} = 'win' THEN 1 ELSE 0 END`),
@@ -109,15 +121,15 @@ export async function upsertPlayer(id: PlayerId, name: string) {
 /**
  * Records a game's results with a single INSERT (all or nothing).
  * First it makes sure the players exist: saving them when they joined the
- * room might not have finished yet.
+ * room might not have finished yet. Returns when it was played.
  */
 export async function recordGame(
   gameId: string,
   outcomes: { playerId: PlayerId; name: string; outcome: Outcome; points: number }[],
   seconds: number,
 ) {
-  if (outcomes.length === 0) return;
   const playedAt = now();
+  if (outcomes.length === 0) return playedAt;
   await db
     .insert(players)
     .values(outcomes.map(({ playerId, name }) => ({ id: playerId, name, createdAt: playedAt })))
@@ -125,44 +137,71 @@ export async function recordGame(
   await db.insert(results).values(
     outcomes.map(({ playerId, outcome, points }) => ({ gameId, playerId, outcome, points, seconds, playedAt })),
   );
+  return playedAt;
+}
+
+/** Total points of some players: their games plus their missions' bonus. */
+async function totalPoints(ids: PlayerId[]): Promise<Map<PlayerId, number>> {
+  if (ids.length === 0) return new Map();
+  const games = await db
+    .select({ playerId: results.playerId, points: total(sql`${results.points}`) })
+    .from(results)
+    .where(inArray(results.playerId, ids))
+    .groupBy(results.playerId);
+  const bonus = await db
+    .select({ playerId: missionRewards.playerId, points: total(sql`${missionRewards.points}`) })
+    .from(missionRewards)
+    .where(inArray(missionRewards.playerId, ids))
+    .groupBy(missionRewards.playerId);
+  const totals = new Map(games.map((r) => [r.playerId, r.points]));
+  for (const r of bonus) totals.set(r.playerId, (totals.get(r.playerId) ?? 0) + r.points);
+  return totals;
 }
 
 /** Ranking of registered players only: guests' results are kept but not ranked. */
+/**
+ * Ranking of registered players only: guests' results are kept but not ranked.
+ * The overall one adds the missions' bonus; a game's one counts that game only.
+ */
 export async function leaderboard(gameId: string | null, limit = 50): Promise<LeaderboardRow[]> {
   const s = stats();
+  const b = bonusTable();
+  // One bonus row per player: MAX just takes it, without grouping by it.
+  const points =
+    gameId === null ? sql<number>`${s.points} + COALESCE(MAX(${b.bonus}), 0)`.mapWith(Number) : s.points;
   const rows = await db
-    .select({ playerId: users.id, name: users.username, avatar: users.avatar, ...s })
+    .select({ playerId: users.id, name: users.username, avatar: users.avatar, ...s, points })
     .from(results)
     .innerJoin(users, eq(users.id, results.playerId))
+    .leftJoin(b, eq(b.playerId, users.id))
     .where(gameId === null ? undefined : eq(results.gameId, gameId))
     .groupBy(users.id, users.username, users.avatar)
-    .orderBy(desc(s.points), desc(s.wins), asc(users.username))
+    .orderBy(desc(points), desc(s.wins), asc(users.username))
     .limit(limit);
 
   // The level comes from all the player's points, also in a game's ranking.
-  let totals = new Map(rows.map((r) => [r.playerId, r.points]));
-  if (gameId !== null && rows.length > 0) {
-    const all = await db
-      .select({ playerId: results.playerId, points: total(sql`${results.points}`) })
-      .from(results)
-      .where(inArray(results.playerId, rows.map((r) => r.playerId)))
-      .groupBy(results.playerId);
-    totals = new Map(all.map((r) => [r.playerId, r.points]));
-  }
+  const totals = gameId === null ? new Map(rows.map((r) => [r.playerId, r.points])) : await totalPoints(rows.map((r) => r.playerId));
   return rows.map((r) => ({ ...r, level: levelFor(totals.get(r.playerId) ?? r.points) }));
 }
 
 export async function playerStats(id: PlayerId): Promise<PlayerStats> {
   const [row] = await db.select(stats()).from(results).where(eq(results.playerId, id));
-  const totals: StatLine = row ?? { points: 0, wins: 0, draws: 0, losses: 0 };
+  const [bonusRow] = await db
+    .select({ points: total(sql`${missionRewards.points}`) })
+    .from(missionRewards)
+    .where(eq(missionRewards.playerId, id));
+  const bonus = bonusRow?.points ?? 0;
+  const totals: StatLine = row ? { ...row, points: row.points + bonus } : { points: bonus, wins: 0, draws: 0, losses: 0 };
 
   // Only registered players have a rank.
   let rank: number | null = null;
   if (totals.wins + totals.draws + totals.losses > 0 && (await accountById(id))) {
+    const b = bonusTable();
     const perPlayer = db
-      .select({ pts: sql<number>`SUM(${results.points})`.as('pts') })
+      .select({ pts: sql<number>`SUM(${results.points}) + COALESCE(MAX(${b.bonus}), 0)`.as('pts') })
       .from(results)
       .innerJoin(users, eq(users.id, results.playerId))
+      .leftJoin(b, eq(b.playerId, results.playerId))
       .groupBy(results.playerId)
       .as('t');
     const [better] = await db
@@ -187,10 +226,10 @@ export async function playerStats(id: PlayerId): Promise<PlayerStats> {
     .orderBy(desc(results.id))
     .limit(10);
 
-  return { playerId: id, total: { ...totals, rank }, perGame, recent, progress: await playerProgress(id) };
+  return { playerId: id, total: { ...totals, rank, bonus }, perGame, recent, progress: await playerProgress(id) };
 }
 
-/** Games, wins and play time: what unlocks avatars. */
+/** Games, wins, play time and long-term missions: what unlocks avatars. */
 export async function playerProgress(id: PlayerId): Promise<Progress> {
   const [row] = await db
     .select({
@@ -200,7 +239,49 @@ export async function playerProgress(id: PlayerId): Promise<Progress> {
     })
     .from(results)
     .where(eq(results.playerId, id));
-  return { games: row?.games ?? 0, wins: row?.wins ?? 0, playSeconds: row?.playSeconds ?? 0, missions: [] };
+  const done = await db
+    .select({ missionId: missionRewards.missionId })
+    .from(missionRewards)
+    .where(eq(missionRewards.playerId, id));
+  return {
+    games: row?.games ?? 0,
+    wins: row?.wins ?? 0,
+    playSeconds: row?.playSeconds ?? 0,
+    missions: done.map((r) => r.missionId).filter((m) => !isDailyId(m)),
+  };
+}
+
+// --- Missions ---
+
+/**
+ * Evaluates the player's missions on `day` (UTC, `YYYY-MM-DD`) and records
+ * the newly completed ones with their bonus. Returns all the missions and
+ * the ids of the ones just completed.
+ */
+export async function syncMissions(id: PlayerId, day = dayOf(new Date())): Promise<{ missions: MissionStatus[]; completed: string[] }> {
+  const records = await db
+    .select({ gameId: results.gameId, outcome: results.outcome, seconds: results.seconds, playedAt: results.playedAt })
+    .from(results)
+    .where(eq(results.playerId, id));
+  const ledger = await db
+    .select({ missionId: missionRewards.missionId })
+    .from(missionRewards)
+    .where(eq(missionRewards.playerId, id));
+  const recorded = new Set(ledger.map((r) => r.missionId));
+  const today = `daily:${day}:`;
+  const pastDailies = ledger.filter((r) => isDailyId(r.missionId) && !r.missionId.startsWith(today)).length;
+
+  const missions = evaluateMissions(records, pastDailies, day);
+  const fresh = missions.filter((m) => m.done && !recorded.has(m.id));
+  if (fresh.length > 0) {
+    const completedAt = now();
+    await db
+      .insert(missionRewards)
+      .values(fresh.map((m) => ({ playerId: id, missionId: m.id, points: m.reward, completedAt })))
+      // Another sync may have just recorded them: each is rewarded once.
+      .onConflictDoNothing();
+  }
+  return { missions, completed: fresh.map((m) => m.id) };
 }
 
 // --- Catalog ---

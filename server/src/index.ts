@@ -16,6 +16,7 @@ import {
   playerStats,
   recordGame,
   setFavorite,
+  syncMissions,
   upsertPlayer,
 } from './db';
 import { cleanName, Lobby } from './lobby';
@@ -70,7 +71,16 @@ const lobby = new Lobby({
       room.gameId,
       awards.map((a) => ({ ...a, name: room.player(a.playerId)?.name ?? 'Giocatore' })),
       seconds,
-    ).catch((e) => console.error('Saving results failed', e));
+    )
+      .then((playedAt) => {
+        // Missions of the day the game was played, even if it ended just past midnight.
+        for (const { playerId } of awards) {
+          syncMissions(playerId, playedAt.slice(0, 10))
+            .then(({ completed }) => io.to(personalRoom(playerId)).emit('missions:changed', { completed }))
+            .catch((e) => console.error('Updating missions failed', e));
+        }
+      })
+      .catch((e) => console.error('Saving results failed', e));
   },
 });
 
@@ -93,16 +103,25 @@ io.use(async (socket, next) => {
   }
 });
 
+/** Socket.IO room of all the devices of a player, for messages about them. */
+const personalRoom = (playerId: string) => `player:${playerId}`;
+
 const reply = <T extends object>(ack: unknown, r: Ack<T>) => {
   if (typeof ack === 'function') ack(r);
 };
 
 io.on('connection', (socket) => {
   const playerId = socket.data.playerId;
+  const personal = personalRoom(playerId);
+  void socket.join(personal);
 
+  /** Leaves the game room, if any (not its own rooms). */
+  const exit = () => {
+    for (const r of socket.rooms) if (r !== socket.id && r !== personal) void socket.leave(r);
+  };
   const enter = (code: string) => {
-    for (const r of socket.rooms) if (r !== socket.id) socket.leave(r);
-    socket.join(code);
+    exit();
+    void socket.join(code);
   };
 
   /**
@@ -164,7 +183,7 @@ io.on('connection', (socket) => {
   });
 
   socket.on('room:leave', () => {
-    for (const r of socket.rooms) if (r !== socket.id) socket.leave(r);
+    exit();
     lobby.unwatch(socket.id);
     lobby.leave(playerId);
   });
@@ -205,6 +224,16 @@ io.on('connection', (socket) => {
     } catch (e) {
       console.error('Stats unavailable', e);
       reply(ack, { ok: false, error: msg('Statistiche non disponibili') });
+    }
+  });
+
+  socket.on('missions:me', async (ack) => {
+    try {
+      // Also records missions completed before they existed (e.g. past wins).
+      reply(ack, { ok: true, missions: (await syncMissions(playerId)).missions });
+    } catch (e) {
+      console.error('Missions unavailable', e);
+      reply(ack, { ok: false, error: msg('Missioni non disponibili') });
     }
   });
 
