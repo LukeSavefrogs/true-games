@@ -50,7 +50,7 @@ export const AVATARS = [
   def('stella', 'Stella', 'trofei', free),
   // Games played.
   def('fiori', 'Fiori', 'carte', { kind: 'games', count: 10 }),
-  def('dadi', 'Coppia di dadi', 'dadi', { kind: 'games', count: 25 }),
+  def('jolly', 'Jolly', 'carte', { kind: 'games', count: 25 }),
   def('quadri', 'Quadri', 'carte', { kind: 'games', count: 50 }),
   def('picche', 'Picche', 'carte', { kind: 'games', count: 100 }),
   def('corona', 'Corona', 'trofei', { kind: 'games', count: 250 }),
