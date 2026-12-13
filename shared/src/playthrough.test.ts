@@ -84,7 +84,7 @@ const cases = [
   {
     game: scartino,
     players: [2, 4, 6],
-    options: [{}, { freeDraw: true, stacking: true, twinCard: true }],
+    options: [{}, { freeDraw: true, stacking: true, twinCard: true, specialFinish: true }],
     cpu: (s: ScartinoState, p: PlayerId) => scartinoCpuMove(scartinoView(s, p)),
     cards: (s: ScartinoState) => s.deck.length + s.discard.length + s.hands.flat().length,
     total: 108,
