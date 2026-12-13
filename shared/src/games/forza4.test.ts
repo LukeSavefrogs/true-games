@@ -178,6 +178,9 @@ describe('forza4', () => {
       expect(forza4.result(lost)).toEqual({ winners: ['a'] });
       expect(lost.timedOut).toBe(true);
       expect(forza4.deadline!(lost)).toBeNull();
+      // A move arriving after the clock ran out, before the server applies it, is refused.
+      vi.setSystemTime(200_001);
+      expect(forza4.checkMove(s, { col: 3 }, 'b')).toEqual({ ok: false, error: 'Tempo scaduto' });
       vi.useRealTimers();
     });
   });

@@ -500,7 +500,7 @@ msgstr "No es tu turno"
 
 #. js-lingui-explicit-id
 #: ../shared/src/games/briscola.ts:149
-#: ../shared/src/games/forza4.ts:252
+#: ../shared/src/games/forza4.ts:254
 #: ../shared/src/games/hangman.ts:256
 #: ../shared/src/games/ludo.ts:113
 #: ../shared/src/games/ludo.ts:128
@@ -597,7 +597,12 @@ msgid "A tempo: 5 minuti a testa"
 msgstr "Con tiempo: 5 minutos cada uno"
 
 #. js-lingui-explicit-id
-#: ../shared/src/games/forza4.ts:254
+#: ../shared/src/games/forza4.ts:251
+msgid "Tempo scaduto"
+msgstr "Se acabó el tiempo"
+
+#. js-lingui-explicit-id
+#: ../shared/src/games/forza4.ts:256
 msgid "Colonna piena"
 msgstr "Columna llena"
 

@@ -247,6 +247,8 @@ export const forza4: TurnBasedGame<Forza4State, Forza4Move> = {
   checkMove(s, move, player) {
     if (s.winners) return fail(msg('La partita è finita'));
     if (s.players[s.turn] !== player) return fail(msg('Non è il tuo turno'));
+    // The clock ran out but the server hasn't applied it yet (its timer can be a few ms late).
+    if (s.clocks && s.deadline !== null && Date.now() > s.deadline) return fail(msg('Tempo scaduto'));
     const col = typeof move === 'object' && move !== null ? (move as { col?: unknown }).col : undefined;
     if (typeof col !== 'number' || !Number.isInteger(col) || col < 0 || col >= s.cols) {
       return fail(msg('Mossa non valida'));
