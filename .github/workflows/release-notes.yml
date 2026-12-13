@@ -1,0 +1,40 @@
+name: Release notes
+
+# Fills in a GitHub release's notes from CHANGELOG.md when it's created.
+on:
+  release:
+    types: [created]
+
+permissions:
+  contents: write
+
+jobs:
+  update-notes:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          # The tag itself, not target_commitish: that's only the branch name
+          # and may have moved on since the release was tagged.
+          ref: ${{ github.event.release.tag_name }}
+
+      - name: Extract the changelog section for this release
+        id: notes
+        run: |
+          version="${TAG_NAME#v}"
+          notes_file=$(mktemp)
+          .github/scripts/changelog-notes.sh "$version" > "$notes_file"
+          if [ ! -s "$notes_file" ]; then
+            echo "CHANGELOG.md has nothing to put in the release notes; leaving them as they are." >&2
+            exit 0
+          fi
+          echo "file=$notes_file" >> "$GITHUB_OUTPUT"
+        env:
+          TAG_NAME: ${{ github.event.release.tag_name }}
+
+      - name: Update the release
+        if: steps.notes.outputs.file
+        run: gh release edit "$TAG_NAME" --repo "$GITHUB_REPOSITORY" --notes-file "${{ steps.notes.outputs.file }}"
+        env:
+          TAG_NAME: ${{ github.event.release.tag_name }}
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}

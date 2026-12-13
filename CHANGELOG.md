@@ -63,6 +63,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Automated tests (Vitest) for the game rules, the CPU players and the
   server rooms, run by GitHub Actions with the typecheck on every push and
   pull request.
+- A GitHub Actions workflow fills in a release's notes from CHANGELOG.md
+  when it's created.
 
 ### Changed
 
