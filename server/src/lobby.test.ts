@@ -1,5 +1,5 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
-import type { TrisState } from '@veroplay/shared';
+import type { HangmanState, TrisState } from '@veroplay/shared';
 import { cleanName, Lobby, type Room } from './lobby';
 
 const setup = () => {
@@ -159,6 +159,24 @@ describe('games', () => {
 
     expect(lobby.start('host')).toBeNull();
     expect((room.state as TrisState).players).toEqual(['b', 'host']);
+  });
+
+  it('applies the time limits of a game', () => {
+    const { lobby, hooks } = setup();
+    const room = created(lobby, 'hangman');
+    join(lobby, room, 'b');
+    lobby.setOptions('host', { mode: 'system', timer: 'letter' });
+    lobby.start('host');
+    const misses = () => (room.state as HangmanState).boards.map((b) => b.misses);
+    vi.advanceTimersByTime(19_999);
+    expect(misses()).toEqual([0, 0]);
+    vi.advanceTimersByTime(1);
+    expect(misses()).toEqual([1, 1]);
+    vi.advanceTimersByTime(5 * 20_000);
+    expect(room.status).toBe('finished');
+    expect(hooks.finished).toHaveBeenCalledWith(room, { winners: [] }, ['host', 'b'], 120);
+    vi.advanceTimersByTime(60_000);
+    expect(misses()).toEqual([6, 6]);
   });
 
   it('sends each player only their own view', () => {
