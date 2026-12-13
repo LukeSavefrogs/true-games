@@ -6,7 +6,7 @@ import type { ComponentType } from 'react';
 import briscolaArt from '../assets/games/briscola.webp';
 import hangmanArt from '../assets/games/hangman.webp';
 import ludoArt from '../assets/games/ludo.webp';
-import rpsArt from '../assets/games/rps.svg';
+import rpsArt from '../assets/games/rps.webp';
 import rubamazzoArt from '../assets/games/rubamazzo.webp';
 import scartinoArt from '../assets/games/scartino.webp';
 import scopaArt from '../assets/games/scopa.webp';
