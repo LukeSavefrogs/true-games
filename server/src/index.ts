@@ -197,4 +197,4 @@ io.on('connection', (socket) => {
 });
 
 await initDb();
-httpServer.listen(PORT, () => console.log(`veroPlay server on :${PORT} (${ENVIRONMENT})`));
+httpServer.listen(PORT, () => console.log(`TRUESAVE server on :${PORT} (${ENVIRONMENT})`));
