@@ -24,25 +24,36 @@ function subscribe(listener: () => void) {
 /** `null` until loaded (or if the server is unreachable). */
 export const useCatalogPrefs = () => useSyncExternalStore(subscribe, () => prefs);
 
+// Bumped on every star toggle: a load that started before it is stale.
+let version = 0;
+// Toggles are sent one at a time, so the server applies them in order.
+let queue: Promise<unknown> = Promise.resolve();
+let pending = 0;
+
 export async function loadCatalogPrefs() {
+  const started = version;
   const res = await request((s) => s.emitWithAck('catalog:prefs'));
-  if (res.ok) set(res.prefs);
+  if (res.ok && started === version && pending === 0) set(res.prefs);
 }
 
 socket.on('connect', () => void loadCatalogPrefs());
 
-/** Stars or unstars a game right away, and undoes it if the server refuses. */
-export async function toggleFavorite(gameId: string): Promise<string | null> {
-  const current = prefs ?? { favorites: [], plays: {} };
-  const favorite = !current.favorites.includes(gameId);
-  const apply = (on: boolean) => {
-    const base = prefs ?? current;
-    const others = base.favorites.filter((id) => id !== gameId);
-    set({ ...base, favorites: on ? [...others, gameId] : others });
-  };
-  apply(favorite);
-  const res = await request((s) => s.emitWithAck('catalog:favorite', { gameId, favorite }));
-  if (res.ok) return null;
-  apply(!favorite);
-  return res.error;
+/** Stars or unstars a game right away; reloads the saved state if the server refuses. */
+export function toggleFavorite(gameId: string): Promise<string | null> {
+  const base = prefs ?? { favorites: [], plays: {} };
+  const favorite = !base.favorites.includes(gameId);
+  const others = base.favorites.filter((id) => id !== gameId);
+  version++;
+  set({ ...base, favorites: favorite ? [...others, gameId] : others });
+  pending++;
+  const send = queue.then(async () => {
+    const res = await request((s) => s.emitWithAck('catalog:favorite', { gameId, favorite }));
+    pending--;
+    if (res.ok) return null;
+    version++;
+    void loadCatalogPrefs();
+    return res.error;
+  });
+  queue = send;
+  return send;
 }
