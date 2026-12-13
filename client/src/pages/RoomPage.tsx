@@ -123,7 +123,7 @@ function Room({ code, name, changeName }: { code: string; name: string; changeNa
           {game && <game.icon size={16} />} {game && tr(game.name)}
         </span>
         <span className="row">
-          {game?.Rules && <RulesButton Rules={game.Rules} title={tr(game.name)} />}
+          {game && <RulesButton Rules={game.Rules} title={tr(game.name)} discreet={room.status !== 'lobby'} />}
           <Link to={`/watch/${code}`} target="_blank" className="room-code" title={t`Apri lo schermo spettatore`}>
             <Tv size={16} />
           </Link>
