@@ -14,7 +14,7 @@ const TIMEOUT = 5000;
 /**
  * Connects the socket; resolves false if it doesn't connect in time.
  * Resolves after every `connect` listener has run, so whatever they emit
- * (the `room:leave` in App) reaches the server before the caller's request.
+ * reaches the server before the caller's request.
  * Emitting while disconnected would instead buffer the request, which
  * Socket.IO flushes before firing `connect`.
  */

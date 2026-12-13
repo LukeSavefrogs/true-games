@@ -39,7 +39,7 @@ afterAll(async () => {
 
 it('sends what connect listeners emit before a request made while disconnected', async () => {
   const { request, socket } = await import('./socket');
-  // Like useLeaveOutsideRooms in App, outside a room's page.
+  // Any connect listener that emits, e.g. a room:leave.
   socket.on('connect', () => socket.emit('room:leave'));
   const res = await request((s) => s.emitWithAck('room:create', { gameId: 'rps', name: 'Ada' }));
   expect(res).toEqual({ ok: true, code: 'ABCD' });
