@@ -12,6 +12,7 @@ import {
   POINTS,
   type Account,
   type CatalogPrefs,
+  type Lang,
   type LeaderboardRow,
   type Outcome,
   type PlayerId,
@@ -233,7 +234,7 @@ export async function sessionUser(tokenHash: string): Promise<string | null> {
 
 export async function accountById(id: string): Promise<Account | null> {
   const [row] = await db
-    .select({ username: users.username, email: users.email, avatar: users.avatar, createdAt: users.createdAt })
+    .select({ username: users.username, email: users.email, avatar: users.avatar, lang: users.lang, createdAt: users.createdAt })
     .from(users)
     .where(eq(users.id, id));
   return row ?? null;
@@ -248,6 +249,7 @@ export async function accountByLogin(login: string): Promise<AccountRecord | nul
       username: users.username,
       email: users.email,
       avatar: users.avatar,
+      lang: users.lang,
       createdAt: users.createdAt,
       passwordHash: users.passwordHash,
     })
@@ -289,11 +291,12 @@ export async function createAccount(account: Omit<AccountRecord, 'avatar' | 'cre
       usernameKey: account.username.toLowerCase(),
       email: account.email,
       passwordHash: account.passwordHash,
+      lang: account.lang,
       createdAt,
     });
     await tx.insert(sessions).values({ tokenHash, userId: account.id, createdAt });
   });
-  return { username: account.username, email: account.email, avatar: null, createdAt };
+  return { username: account.username, email: account.email, avatar: null, lang: account.lang, createdAt };
 }
 
 /** Changes the username (also the player name shown in rooms and stats). */
@@ -302,6 +305,11 @@ export async function renameAccount(id: string, username: string) {
     await tx.update(users).set({ username, usernameKey: username.toLowerCase() }).where(eq(users.id, id));
     await tx.update(players).set({ name: username }).where(eq(players.id, id));
   });
+}
+
+/** Saves the language of the site. */
+export async function setLang(id: string, lang: Lang) {
+  await db.update(users).set({ lang }).where(eq(users.id, id));
 }
 
 /** Equips an avatar (null for the default); the caller checks it is unlocked. */

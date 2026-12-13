@@ -1,4 +1,4 @@
-import type { MsgParams } from './i18n';
+import type { Lang, MsgParams } from './i18n';
 import type { GameOptions, GameResult, PlayerId } from './game';
 import type { Progress } from './avatars';
 import type { Outcome } from './points';
@@ -12,6 +12,8 @@ export interface Account {
   email: string;
   /** Chosen avatar id, null for the default (the initial). */
   avatar: string | null;
+  /** Language of the site, null until chosen. */
+  lang: Lang | null;
   /** Registration date, `YYYY-MM-DD HH:MM:SS` UTC. */
   createdAt: string;
 }

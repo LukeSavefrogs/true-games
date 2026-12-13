@@ -1,6 +1,6 @@
 import { createHash, randomBytes, scrypt as scryptCb, timingSafeEqual, type ScryptOptions } from 'node:crypto';
 import express, { type Request, type Response } from 'express';
-import { getAvatar, isUnlocked, msg, type Account } from '@veroplay/shared';
+import { getAvatar, isLang, isUnlocked, msg, type Account } from '@veroplay/shared';
 import {
   accountById,
   accountByLogin,
@@ -12,6 +12,7 @@ import {
   playerProgress,
   renameAccount,
   setAvatar,
+  setLang,
   sessionUser,
 } from './db';
 
@@ -163,7 +164,8 @@ authRouter.post('/register', async (req, res) => {
   let account: Account;
   try {
     const passwordHash = await hashPassword(input.password);
-    account = await createAccount({ id, username: input.username, email: input.email, passwordHash }, sha256(token));
+    const lang = isLang(req.body?.lang) ? req.body.lang : null;
+    account = await createAccount({ id, username: input.username, email: input.email, passwordHash, lang }, sha256(token));
   } catch (e) {
     // Lost a race with another registration using the same name or email.
     console.error('Registration failed', e);
@@ -197,8 +199,8 @@ authRouter.post('/login', async (req, res) => {
 
   const token = randomBytes(32).toString('hex');
   await addSession(sha256(token), account.id);
-  const { username, email, avatar, createdAt } = account;
-  res.json({ ok: true, token, account: { username, email, avatar, createdAt } satisfies Account });
+  const { username, email, avatar, lang, createdAt } = account;
+  res.json({ ok: true, token, account: { username, email, avatar, lang, createdAt } satisfies Account });
 });
 
 /** Changes the username of the logged-in account; the new one must be free. */
@@ -238,6 +240,18 @@ authRouter.post('/avatar', async (req, res) => {
   }
   await setAvatar(userId, avatar?.id ?? null);
   res.json({ ok: true, account: { ...account, avatar: avatar?.id ?? null } satisfies Account });
+});
+
+/** Saves the language of the site. */
+authRouter.post('/lang', async (req, res) => {
+  const token = bearer(req);
+  const userId = token ? await sessionUser(sha256(token)) : null;
+  const account = userId ? await accountById(userId) : null;
+  if (!userId || !account) return fail(res, 401, msg('Devi accedere per salvare la lingua'));
+  const lang: unknown = req.body?.lang;
+  if (!isLang(lang)) return fail(res, 400, msg('Lingua non supportata'));
+  await setLang(userId, lang);
+  res.json({ ok: true, account: { ...account, lang } satisfies Account });
 });
 
 /** Logs this browser out; the client then switches to a new guest token. */
