@@ -131,10 +131,15 @@ function WordForm({ view, seconds, onSend }: FormProps) {
       <div className="password-input">
         <input
           id="hm-word"
-          type={show ? 'text' : 'password'}
+          className={show ? undefined : 'masked'}
           value={word}
           maxLength={HANGMAN_WORD_MAX}
           autoComplete="off"
+          autoCorrect="off"
+          data-1p-ignore
+          data-lpignore="true"
+          data-bwignore
+          data-form-type="other"
           autoCapitalize="characters"
           spellCheck={false}
           onChange={(e) => setWord(e.target.value)}

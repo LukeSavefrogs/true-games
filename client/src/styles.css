@@ -62,6 +62,8 @@ input:focus { outline: 2px solid var(--accent); border-color: transparent; }
   border: none; background: none; color: var(--muted); cursor: pointer; border-radius: 8px;
 }
 .password-input button:hover { color: var(--text); }
+/* Hides game secrets without type=password, which password managers grab */
+input.masked { -webkit-text-security: disc; }
 
 .app { max-width: 640px; margin: 0 auto; padding: 0 1rem calc(2rem + env(safe-area-inset-bottom)); }
 .topbar {
