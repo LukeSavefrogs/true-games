@@ -28,90 +28,90 @@ msgid "Password troppo lunga"
 msgstr "Password too long"
 
 #. js-lingui-explicit-id
-#: ../server/src/auth.ts:139
-#: ../server/src/auth.ts:148
+#: ../server/src/auth.ts:147
+#: ../server/src/auth.ts:156
 msgid "Token mancante"
 msgstr "Missing token"
 
 #. js-lingui-explicit-id
-#: ../server/src/auth.ts:151
+#: ../server/src/auth.ts:159
 msgid "Hai già un account: esci prima di crearne un altro"
 msgstr "You already have an account: log out before creating another one"
 
 #. js-lingui-explicit-id
-#: ../server/src/auth.ts:155
+#: ../server/src/auth.ts:163
 msgid "Ricarica la pagina e riprova"
 msgstr "Reload the page and try again"
 
 #. js-lingui-explicit-id
-#: ../server/src/auth.ts:157
+#: ../server/src/auth.ts:165
 msgid "Troppe registrazioni: riprova più tardi"
 msgstr "Too many sign-ups: try again later"
 
 #. js-lingui-explicit-id
-#: ../server/src/auth.ts:160
-#: ../server/src/auth.ts:217
-#: ../server/src/auth.ts:223
+#: ../server/src/auth.ts:170
+#: ../server/src/auth.ts:226
+#: ../server/src/auth.ts:232
 msgid "Nome utente già in uso"
 msgstr "Username already taken"
 
 #. js-lingui-explicit-id
-#: ../server/src/auth.ts:161
+#: ../server/src/auth.ts:171
 msgid "Email già registrata"
 msgstr "Email already registered"
 
 #. js-lingui-explicit-id
-#: ../server/src/auth.ts:172
+#: ../server/src/auth.ts:181
 msgid "Nome utente o email già in uso"
 msgstr "Username or email already taken"
 
 #. js-lingui-explicit-id
-#: ../server/src/auth.ts:182
+#: ../server/src/auth.ts:191
 msgid "Inserisci nome utente o email e password"
 msgstr "Enter your username or email and password"
 
 #. js-lingui-explicit-id
-#: ../server/src/auth.ts:188
+#: ../server/src/auth.ts:197
 msgid "Troppi tentativi: riprova tra qualche minuto"
 msgstr "Too many attempts: try again in a few minutes"
 
 #. js-lingui-explicit-id
-#: ../server/src/auth.ts:196
+#: ../server/src/auth.ts:205
 msgid "Credenziali non valide"
 msgstr "Invalid credentials"
 
 #. js-lingui-explicit-id
-#: ../server/src/auth.ts:211
+#: ../server/src/auth.ts:220
 msgid "Devi accedere per cambiare nome utente"
 msgstr "You must log in to change your username"
 
 #. js-lingui-explicit-id
-#: ../server/src/auth.ts:233
+#: ../server/src/auth.ts:242
 msgid "Devi accedere per scegliere l'avatar"
 msgstr "You must log in to choose an avatar"
 
 #. js-lingui-explicit-id
-#: ../server/src/auth.ts:237
+#: ../server/src/auth.ts:246
 msgid "Avatar sconosciuto"
 msgstr "Unknown avatar"
 
 #. js-lingui-explicit-id
-#: ../server/src/auth.ts:239
+#: ../server/src/auth.ts:248
 msgid "Avatar non ancora sbloccato"
 msgstr "Avatar not unlocked yet"
 
 #. js-lingui-explicit-id
-#: ../server/src/auth.ts:250
+#: ../server/src/auth.ts:259
 msgid "Devi accedere per salvare la lingua"
 msgstr "You must log in to save the language"
 
 #. js-lingui-explicit-id
-#: ../server/src/auth.ts:252
+#: ../server/src/auth.ts:261
 msgid "Lingua non supportata"
 msgstr "Language not supported"
 
 #. js-lingui-explicit-id
-#: ../server/src/auth.ts:267
+#: ../server/src/auth.ts:276
 msgid "Servizio non disponibile, riprova"
 msgstr "Service unavailable, try again"
 
@@ -122,8 +122,8 @@ msgstr "You can't add yourself"
 
 #. js-lingui-explicit-id
 #: ../server/src/db.ts:403
-#: ../server/src/index.ts:325
-#: ../server/src/index.ts:347
+#: ../server/src/index.ts:327
+#: ../server/src/index.ts:349
 msgid "Giocatore non trovato"
 msgstr "Player not found"
 
@@ -148,180 +148,180 @@ msgid "\"{name}\" è il nome di un account: accedi o scegli un altro nome"
 msgstr "\"{name}\" is the name of an account: log in or choose another name"
 
 #. js-lingui-explicit-id
-#: ../server/src/index.ts:245
+#: ../server/src/index.ts:247
 msgid "Classifica non disponibile"
 msgstr "Leaderboard unavailable"
 
 #. js-lingui-explicit-id
-#: ../server/src/index.ts:254
+#: ../server/src/index.ts:256
 msgid "Statistiche non disponibili"
 msgstr "Statistics unavailable"
 
 #. js-lingui-explicit-id
-#: ../server/src/index.ts:264
+#: ../server/src/index.ts:266
 msgid "Missioni non disponibili"
 msgstr "Missions unavailable"
 
 #. js-lingui-explicit-id
-#: ../server/src/index.ts:273
+#: ../server/src/index.ts:275
 msgid "Preferiti non disponibili"
 msgstr "Favorites unavailable"
 
 #. js-lingui-explicit-id
-#: ../server/src/index.ts:278
+#: ../server/src/index.ts:280
 msgid "Gioco non valido"
 msgstr "Invalid game"
 
 #. js-lingui-explicit-id
-#: ../server/src/index.ts:284
+#: ../server/src/index.ts:286
 msgid "Preferito non salvato, riprova"
 msgstr "Favorite not saved, try again"
 
 #. js-lingui-explicit-id
-#: ../server/src/index.ts:293
+#: ../server/src/index.ts:295
 msgid "Accedi per avere degli amici"
 msgstr "Log in to have friends"
 
 #. js-lingui-explicit-id
-#: ../server/src/index.ts:308
+#: ../server/src/index.ts:310
 msgid "Amici non disponibili"
 msgstr "Friends unavailable"
 
 #. js-lingui-explicit-id
-#: ../server/src/index.ts:316
+#: ../server/src/index.ts:318
 msgid "Ricerca non disponibile"
 msgstr "Search unavailable"
 
 #. js-lingui-explicit-id
-#: ../server/src/index.ts:323
+#: ../server/src/index.ts:325
 msgid "Richiesta non inviata, riprova"
 msgstr "Request not sent, try again"
 
 #. js-lingui-explicit-id
-#: ../server/src/index.ts:334
+#: ../server/src/index.ts:336
 msgid "Risposta non salvata, riprova"
 msgstr "Answer not saved, try again"
 
 #. js-lingui-explicit-id
-#: ../server/src/index.ts:337
+#: ../server/src/index.ts:339
 msgid "Richiesta non trovata"
 msgstr "Request not found"
 
 #. js-lingui-explicit-id
-#: ../server/src/index.ts:345
+#: ../server/src/index.ts:347
 msgid "Amico non rimosso, riprova"
 msgstr "Friend not removed, try again"
 
 #. js-lingui-explicit-id
-#: ../server/src/index.ts:355
+#: ../server/src/index.ts:357
 msgid "Invito non inviato, riprova"
 msgstr "Invite not sent, try again"
 
 #. js-lingui-explicit-id
-#: ../server/src/index.ts:357
+#: ../server/src/index.ts:359
 msgid "Puoi invitare solo i tuoi amici"
 msgstr "You can only invite your friends"
 
 #. js-lingui-explicit-id
-#: ../server/src/index.ts:359
+#: ../server/src/index.ts:361
 msgid "Il tuo amico non è online"
 msgstr "Your friend isn't online"
 
 #. js-lingui-explicit-id
-#: ../server/src/index.ts:360
+#: ../server/src/index.ts:362
 msgid "Il tuo amico sta già giocando"
 msgstr "Your friend is already playing"
 
 #. js-lingui-explicit-id
-#: ../server/src/lobby.ts:172
+#: ../server/src/lobby.ts:173
 msgid "Finisci prima la partita in corso"
 msgstr "Finish the game in progress first"
 
 #. js-lingui-explicit-id
-#: ../server/src/lobby.ts:176
+#: ../server/src/lobby.ts:177
 msgid "Gioco sconosciuto"
 msgstr "Unknown game"
 
 #. js-lingui-explicit-id
-#: ../server/src/lobby.ts:187
-#: ../server/src/lobby.ts:210
+#: ../server/src/lobby.ts:188
+#: ../server/src/lobby.ts:211
 msgid "Codice non valido"
 msgstr "Invalid code"
 
 #. js-lingui-explicit-id
-#: ../server/src/lobby.ts:189
-#: ../server/src/lobby.ts:212
+#: ../server/src/lobby.ts:190
+#: ../server/src/lobby.ts:213
 msgid "Stanza non trovata"
 msgstr "Room not found"
 
 #. js-lingui-explicit-id
-#: ../server/src/lobby.ts:199
-#: ../server/src/lobby.ts:240
-#: ../server/src/lobby.ts:269
+#: ../server/src/lobby.ts:200
+#: ../server/src/lobby.ts:247
+#: ../server/src/lobby.ts:276
 msgid "Partita già in corso"
 msgstr "Game already in progress"
 
 #. js-lingui-explicit-id
-#: ../server/src/lobby.ts:200
-#: ../server/src/lobby.ts:242
+#: ../server/src/lobby.ts:201
+#: ../server/src/lobby.ts:249
 msgid "La stanza è piena"
 msgstr "The room is full"
 
 #. js-lingui-explicit-id
-#: ../server/src/lobby.ts:239
-#: ../server/src/lobby.ts:258
-#: ../server/src/lobby.ts:268
-#: ../server/src/lobby.ts:310
+#: ../server/src/lobby.ts:246
+#: ../server/src/lobby.ts:265
+#: ../server/src/lobby.ts:275
+#: ../server/src/lobby.ts:317
 msgid "Non sei in una stanza"
 msgstr "You're not in a room"
 
 #. js-lingui-explicit-id
-#: ../server/src/lobby.ts:241
+#: ../server/src/lobby.ts:248
 msgid "È già nella stanza"
 msgstr "Already in the room"
 
 #. js-lingui-explicit-id
-#: ../server/src/lobby.ts:259
+#: ../server/src/lobby.ts:266
 msgid "Solo l'host può cambiare le regole"
 msgstr "Only the host can change the rules"
 
 #. js-lingui-explicit-id
-#: ../server/src/lobby.ts:260
+#: ../server/src/lobby.ts:267
 msgid "Partita in corso"
 msgstr "Game in progress"
 
 #. js-lingui-explicit-id
-#: ../server/src/lobby.ts:271
+#: ../server/src/lobby.ts:278
 msgid "Solo l'host può avviare la partita"
 msgstr "Only the host can start the game"
 
 #. js-lingui-explicit-id
-#: ../server/src/lobby.ts:274
+#: ../server/src/lobby.ts:281
 msgid "Servono almeno 2 giocatori"
 msgstr "At least 2 players are needed"
 
 #. js-lingui-explicit-id
-#: ../server/src/lobby.ts:274
+#: ../server/src/lobby.ts:281
 msgid "Non ci sono abbastanza giocatori"
 msgstr "Not enough players"
 
 #. js-lingui-explicit-id
-#: ../server/src/lobby.ts:285
+#: ../server/src/lobby.ts:292
 msgid "Impossibile avviare la partita"
 msgstr "Unable to start the game"
 
 #. js-lingui-explicit-id
-#: ../server/src/lobby.ts:298
+#: ../server/src/lobby.ts:305
 msgid "Nessuna partita in corso"
 msgstr "No game in progress"
 
 #. js-lingui-explicit-id
-#: ../server/src/lobby.ts:311
+#: ../server/src/lobby.ts:318
 msgid "Reazione non valida"
 msgstr "Invalid reaction"
 
 #. js-lingui-explicit-id
-#: ../server/src/lobby.ts:312
+#: ../server/src/lobby.ts:319
 msgid "Aspetta un attimo"
 msgstr "Wait a moment"
 
@@ -1004,18 +1004,18 @@ msgstr "In game"
 msgid "Fine partita"
 msgstr "Game over"
 
-#: src/App.tsx:36
-#: src/App.tsx:37
+#: src/App.tsx:33
+#: src/App.tsx:34
 #: src/pages/LeaderboardPage.tsx:44
 msgid "Classifica"
 msgstr "Leaderboard"
 
-#: src/App.tsx:42
+#: src/App.tsx:39
 msgid "{requests, plural, one {Amici, # richiesta} other {Amici, # richieste}}"
 msgstr "{requests, plural, one {Friends, # request} other {Friends, # requests}}"
 
-#: src/App.tsx:42
-#: src/App.tsx:44
+#: src/App.tsx:39
+#: src/App.tsx:41
 #: src/pages/FriendsPage.tsx:58
 #: src/pages/FriendsPage.tsx:75
 #: src/pages/FriendsPage.tsx:96
@@ -1023,18 +1023,18 @@ msgstr "{requests, plural, one {Friends, # request} other {Friends, # requests}}
 msgid "Amici"
 msgstr "Friends"
 
-#: src/App.tsx:47
+#: src/App.tsx:44
 msgid "Account di {name}"
 msgstr "{name}'s account"
 
-#: src/App.tsx:47
-#: src/App.tsx:48
+#: src/App.tsx:44
+#: src/App.tsx:45
 #: src/pages/AccountPage.tsx:37
 #: src/pages/AccountPage.tsx:272
 msgid "Accedi"
 msgstr "Log in"
 
-#: src/App.tsx:72
+#: src/App.tsx:69
 msgid "Pagina non trovata."
 msgstr "Page not found."
 
@@ -2755,7 +2755,7 @@ msgid "Turno di {name}"
 msgstr "{name}'s turn"
 
 #: src/net/account.ts:50
-#: src/net/socket.ts:19
+#: src/net/socket.ts:20
 msgid "Server non raggiungibile"
 msgstr "Server unreachable"
 
