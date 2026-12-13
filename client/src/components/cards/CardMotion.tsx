@@ -66,7 +66,26 @@ interface Pose {
 
 const reduced = () => matchMedia('(prefers-reduced-motion: reduce)').matches;
 
+/** The card's own finite animations (an entry "pop", a transition), not the endless ones. */
+const ownAnimations = (el: HTMLElement) =>
+  el.getAnimations().filter((a) => Number.isFinite(Number(a.effect?.getComputedTiming().endTime)));
+
+/**
+ * Where the card rests: its entry animation or transition, if any, is
+ * skipped to the end while measuring, then put back.
+ */
 function measure(el: HTMLElement): Snap {
+  const anims = ownAnimations(el);
+  const times = anims.map((a) => a.currentTime);
+  anims.forEach((a) => (a.currentTime = Number(a.effect!.getComputedTiming().endTime)));
+  try {
+    return measureNow(el);
+  } finally {
+    anims.forEach((a, i) => (a.currentTime = times[i]));
+  }
+}
+
+function measureNow(el: HTMLElement): Snap {
   const r = el.getBoundingClientRect();
   const zoneEl = el.closest<HTMLElement>('[data-zone]');
   const z = zoneEl?.getBoundingClientRect();
@@ -189,7 +208,11 @@ export function CardMotion({ trigger, reset, from, to, extra, className = '', ch
      * hidden until the copy lands on it.
      */
     function launch(real: HTMLElement | null, s: Snap, a: Pose, b: Pose, delay: number) {
-      if (real) running.current.get(real)?.();
+      if (real) {
+        running.current.get(real)?.();
+        // It lands in place: its own entry animation would play again under the copy.
+        ownAnimations(real).forEach((x) => x.cancel());
+      }
       const g = s.el.cloneNode(true) as HTMLElement;
       g.removeAttribute('data-card');
       g.removeAttribute('data-spot');
