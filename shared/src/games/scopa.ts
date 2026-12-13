@@ -252,7 +252,7 @@ const sameSet = (a: ScopaCard[], b: ScopaCard[]) =>
   a.length === b.length && a.every((c) => b.some((d) => sameCard(c, d)));
 
 export const scopaPlayersError = (count: number) =>
-  count === 2 || count === 4 ? null : 'Scopa si gioca in 2 o in 4 (a coppie)';
+  count === 2 || count === 4 ? null : msg('Scopa si gioca in 2 o in 4 (a coppie)');
 
 export const scopa: TurnBasedGame<ScopaState, ScopaMove> = {
   id: 'scopa',
