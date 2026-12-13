@@ -67,13 +67,8 @@ export function Home() {
   return (
     <>
       <InstallBanner />
-      <section className="hero">
-        <img src="/logo.png" alt="" />
-        <h1 className="wordmark">TRUESAVE</h1>
-        <p className="muted">{t`Giochi da fare insieme, online o sullo stesso dispositivo.`}</p>
-      </section>
       <div className="catalog-head">
-        <h2>{t`A cosa giochiamo?`}</h2>
+        <h1>{t`A cosa giochiamo?`}</h1>
         <SortMenu options={SORTS.map((o) => ({ ...o, label: tr(o.label) }))} value={sort} onChange={changeSort} />
       </div>
       {error && <p className="error">{error}</p>}

@@ -1,0 +1,27 @@
+import { Trans } from '@lingui/react/macro';
+import { t } from '@lingui/core/macro';
+import { LayoutGrid } from 'lucide-react';
+import { useEffect } from 'react';
+import { Link } from 'react-router';
+import { InstallBanner } from '../components/InstallBanner';
+import { leaveRoom } from '../net/socket';
+
+/** Opening screen: the logo and a way into the catalog. */
+export function WelcomePage() {
+  useEffect(leaveRoom, []);
+  return (
+    <>
+      <InstallBanner />
+      <section className="welcome">
+        <img src="/logo.png" alt={t`Logo di TRUESAVE`} />
+        <h1>
+          <Trans>Benvenuto in <span className="wordmark">TRUESAVE</span></Trans>
+        </h1>
+        <p className="muted">{t`Giochi da fare insieme, online o sullo stesso dispositivo.`}</p>
+        <Link to="/games" className="btn primary welcome-cta">
+          <LayoutGrid size={20} /> {t`Sfoglia i nostri giochi`}
+        </Link>
+      </section>
+    </>
+  );
+}

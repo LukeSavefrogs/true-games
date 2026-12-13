@@ -12,6 +12,7 @@ import { LeaderboardPage } from './pages/LeaderboardPage';
 import { LocalPage } from './pages/LocalPage';
 import { RoomPage } from './pages/RoomPage';
 import { WatchPage } from './pages/WatchPage';
+import { WelcomePage } from './pages/WelcomePage';
 import { UpdateBanner } from './components/UpdateBanner';
 
 export function App() {
@@ -38,7 +39,8 @@ export function App() {
       <UpdateBanner />
       <main>
         <Routes>
-          <Route path="/" element={<Home />} />
+          <Route path="/" element={<WelcomePage />} />
+          <Route path="/games" element={<Home />} />
           <Route path="/leaderboard" element={<LeaderboardPage />} />
           <Route path="/account" element={<AccountPage />} />
           <Route path="/game/:gameId" element={<GamePage />} />
