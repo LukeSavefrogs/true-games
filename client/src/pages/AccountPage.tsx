@@ -1,8 +1,11 @@
-import { LogOut, Pencil, UserRound } from 'lucide-react';
-import { useState, type FormEvent } from 'react';
+import type { Account, PlayerStats } from '@veroplay/shared';
+import { LogOut, Pencil, Trophy, UserRound } from 'lucide-react';
+import { useEffect, useRef, useState, type FormEvent } from 'react';
 import { useNavigate } from 'react-router';
 import { PasswordInput } from '../components/PasswordInput';
+import { findGame } from '../games';
 import { changeUsername, login, logout, register, useAccount } from '../net/account';
+import { request } from '../net/socket';
 
 type Tab = 'login' | 'register';
 
@@ -12,27 +15,7 @@ export function AccountPage() {
 
   if (account === undefined) return <p className="muted">Caricamento…</p>;
 
-  if (account) {
-    return (
-      <>
-        <h1 className="with-icon">
-          <UserRound size={30} /> Il tuo account
-        </h1>
-        <div className="card stack">
-          <p>
-            Nome utente: <strong>{account.username}</strong>
-            <br />
-            Email: <strong>{account.email}</strong>
-          </p>
-          <p className="muted">Accedi con lo stesso account su altri dispositivi per ritrovare i tuoi punti.</p>
-          <RenameForm current={account.username} />
-          <button className="btn with-icon" onClick={() => void logout()}>
-            <LogOut size={18} /> Esci
-          </button>
-        </div>
-      </>
-    );
-  }
+  if (account) return <Profile account={account} />;
 
   return (
     <>
@@ -43,16 +26,110 @@ export function AccountPage() {
         L'account è facoltativo: puoi giocare anche come ospite. Serve per ritrovare i tuoi punti su altri dispositivi.
       </p>
       <div className="segmented">
-        <button className={tab === 'login' ? 'active' : ''} onClick={() => setTab('login')}>Accedi</button>
-        <button className={tab === 'register' ? 'active' : ''} onClick={() => setTab('register')}>Registrati</button>
+        <button className={tab === 'login' ? 'active' : ''} onClick={() => setTab('login')}>
+          Accedi
+        </button>
+        <button className={tab === 'register' ? 'active' : ''} onClick={() => setTab('register')}>
+          Registrati
+        </button>
       </div>
       {tab === 'login' ? <LoginForm /> : <RegisterForm />}
     </>
   );
 }
 
-function RenameForm({ current }: { current: string }) {
-  const [open, setOpen] = useState(false);
+function Profile({ account }: { account: Account }) {
+  const [editing, setEditing] = useState(false);
+  const [stats, setStats] = useState<PlayerStats | null>(null);
+
+  useEffect(() => {
+    let alive = true;
+    void request((s) => s.emitWithAck('stats:me')).then((res) => {
+      if (alive && res.ok) setStats(res.stats);
+    });
+    return () => {
+      alive = false;
+    };
+  }, []);
+
+  const total = stats?.total;
+  const games = total ? total.wins + total.draws + total.losses : 0;
+  // Favorite game: the one with the most points (perGame is sorted by points).
+  const favorite = stats?.perGame[0];
+  const favoriteUi = favorite ? findGame(favorite.gameId) : undefined;
+
+  return (
+    <>
+      <section className="card profile-card">
+        <div className="profile-cover" />
+        <div className="profile-head">
+          <div className="avatar" aria-hidden>
+            {account.username[0].toUpperCase()}
+          </div>
+          <h1 className="profile-name">
+            {account.username}
+            <button className="icon-btn" aria-label="Cambia nome utente" onClick={() => setEditing(true)}>
+              <Pencil size={16} />
+            </button>
+          </h1>
+          <p className="muted">
+            {!stats
+              ? '\u00a0'
+              : total?.rank
+                ? `#${total.rank} in classifica · ${total.points} punti`
+                : 'Gioca una partita online per entrare in classifica'}
+          </p>
+        </div>
+        <div className="profile-stats">
+          <div>
+            <b>{stats ? games : '–'}</b>
+            <small>partite</small>
+          </div>
+          <div>
+            <b>{total ? total.wins : '–'}</b>
+            <small>vittorie</small>
+          </div>
+          <div>
+            <b>{total && games > 0 ? `${Math.round((total.wins / games) * 100)}%` : '–'}</b>
+            <small>vinte</small>
+          </div>
+        </div>
+      </section>
+
+      {favorite && (
+        <section className="card profile-favorite">
+          {favoriteUi ? <favoriteUi.icon size={28} /> : <Trophy size={28} />}
+          <div>
+            <small className="muted">Gioco preferito</small>
+            <b>{favoriteUi?.name ?? favorite.gameId}</b>
+          </div>
+          <b className="profile-favorite-points">{favorite.points} pt</b>
+        </section>
+      )}
+
+      <p className="hint profile-meta">
+        {account.email} · su veroPlay dal {formatDate(account.createdAt)}
+      </p>
+      {editing && <RenameDialog current={account.username} onClose={() => setEditing(false)} />}
+      <button className="btn danger" onClick={() => void logout()}>
+        <LogOut size={18} /> Esci
+      </button>
+    </>
+  );
+}
+
+/** `YYYY-MM-DD HH:MM:SS` UTC -> "13 dicembre 2026". */
+function formatDate(utc: string) {
+  return new Date(`${utc.replace(' ', 'T')}Z`).toLocaleDateString('it-IT', {
+    day: 'numeric',
+    month: 'long',
+    year: 'numeric',
+  });
+}
+
+/** Modal to change the username; closes on save, Annulla, Esc or a tap outside. */
+function RenameDialog({ current, onClose }: { current: string; onClose: () => void }) {
+  const dialog = useRef<HTMLDialogElement>(null);
   const [username, setUsername] = useState(current);
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState<string | null>(null);
@@ -63,42 +140,46 @@ function RenameForm({ current }: { current: string }) {
     setError(null);
     const res = await changeUsername(username);
     setBusy(false);
-    if (res.ok) setOpen(false);
+    if (res.ok) onClose();
     else setError(res.error);
   }
 
-  if (!open) {
-    return (
-      <button
-        className="btn with-icon"
-        onClick={() => {
-          setUsername(current);
-          setError(null);
-          setOpen(true);
-        }}
-      >
-        <Pencil size={18} /> Cambia nome utente
-      </button>
-    );
-  }
+  useEffect(() => {
+    dialog.current?.showModal();
+  }, []);
+
   return (
-    <form className="stack" onSubmit={submit}>
-      <label htmlFor="rename">Nuovo nome utente</label>
-      <input
-        id="rename"
-        autoComplete="username"
-        autoCapitalize="none"
-        maxLength={20}
-        autoFocus
-        value={username}
-        onChange={(e) => setUsername(e.target.value)}
-      />
-      {error && <p className="error">{error}</p>}
-      <div className="row">
-        <button type="button" className="btn" onClick={() => setOpen(false)}>Annulla</button>
-        <button className="btn primary" disabled={busy || !username.trim() || username.trim() === current}>Salva</button>
-      </div>
-    </form>
+    <dialog
+      ref={dialog}
+      className="modal"
+      onClose={onClose}
+      onClick={(e) => {
+        if (e.target === dialog.current) onClose();
+      }}
+    >
+      <form className="stack" onSubmit={submit}>
+        <h2>Cambia nome utente</h2>
+        <label htmlFor="rename">Nuovo nome utente</label>
+        <input
+          id="rename"
+          autoComplete="username"
+          autoCapitalize="none"
+          maxLength={20}
+          autoFocus
+          value={username}
+          onChange={(e) => setUsername(e.target.value)}
+        />
+        {error && <p className="error">{error}</p>}
+        <div className="row">
+          <button type="button" className="btn grow" onClick={onClose}>
+            Annulla
+          </button>
+          <button className="btn primary grow" disabled={busy || !username.trim() || username.trim() === current}>
+            Salva
+          </button>
+        </div>
+      </form>
+    </dialog>
   );
 }
 
@@ -125,11 +206,24 @@ function LoginForm() {
   return (
     <form className="card stack" onSubmit={submit}>
       <label htmlFor="login">Nome utente o email</label>
-      <input id="login" autoComplete="username" autoCapitalize="none" value={name} onChange={(e) => setName(e.target.value)} />
+      <input
+        id="login"
+        autoComplete="username"
+        autoCapitalize="none"
+        value={name}
+        onChange={(e) => setName(e.target.value)}
+      />
       <label htmlFor="password">Password</label>
-      <PasswordInput id="password" autoComplete="current-password" value={password} onChange={(e) => setPassword(e.target.value)} />
+      <PasswordInput
+        id="password"
+        autoComplete="current-password"
+        value={password}
+        onChange={(e) => setPassword(e.target.value)}
+      />
       {error && <p className="error">{error}</p>}
-      <button className="btn primary" disabled={busy || !name.trim() || !password}>Accedi</button>
+      <button className="btn primary" disabled={busy || !name.trim() || !password}>
+        Accedi
+      </button>
       <p className="muted">I punti fatti come ospite su questo dispositivo restano all'ospite.</p>
     </form>
   );
