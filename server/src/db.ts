@@ -224,26 +224,31 @@ export async function accountTaken(username: string, email: string) {
 /** Creates the account and logs this device in. */
 export async function createAccount(account: Omit<AccountRecord, 'createdAt'>, tokenHash: string): Promise<Account> {
   const createdAt = now();
-  await db
-    .insert(players)
-    .values({ id: account.id, name: account.username, createdAt })
-    .onConflictDoUpdate({ target: players.id, set: { name: account.username } });
-  await db.insert(users).values({
-    id: account.id,
-    username: account.username,
-    usernameKey: account.username.toLowerCase(),
-    email: account.email,
-    passwordHash: account.passwordHash,
-    createdAt,
+  // All or nothing: a lost race on the username must not rename the guest.
+  await db.transaction(async (tx) => {
+    await tx
+      .insert(players)
+      .values({ id: account.id, name: account.username, createdAt })
+      .onConflictDoUpdate({ target: players.id, set: { name: account.username } });
+    await tx.insert(users).values({
+      id: account.id,
+      username: account.username,
+      usernameKey: account.username.toLowerCase(),
+      email: account.email,
+      passwordHash: account.passwordHash,
+      createdAt,
+    });
+    await tx.insert(sessions).values({ tokenHash, userId: account.id, createdAt });
   });
-  await addSession(tokenHash, account.id);
   return { username: account.username, email: account.email, createdAt };
 }
 
 /** Changes the username (also the player name shown in rooms and stats). */
 export async function renameAccount(id: string, username: string) {
-  await db.update(users).set({ username, usernameKey: username.toLowerCase() }).where(eq(users.id, id));
-  await db.update(players).set({ name: username }).where(eq(players.id, id));
+  await db.transaction(async (tx) => {
+    await tx.update(users).set({ username, usernameKey: username.toLowerCase() }).where(eq(users.id, id));
+    await tx.update(players).set({ name: username }).where(eq(players.id, id));
+  });
 }
 
 export async function addSession(tokenHash: string, userId: string) {
