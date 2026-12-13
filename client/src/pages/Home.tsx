@@ -5,7 +5,7 @@ import { InstallBanner } from '../components/InstallBanner';
 import { SortMenu, type SortOption } from '../components/SortMenu';
 import { gameList, type GameUi } from '../games';
 import { loadCatalogPrefs, toggleFavorite, useCatalogPrefs } from '../net/catalog';
-import { leaveRoom } from '../net/socket';
+import { leaveRoom, socket } from '../net/socket';
 
 type Sort = 'recent' | 'name' | 'played';
 
@@ -34,9 +34,16 @@ function sortGames(games: GameUi[], sort: Sort, favorites: string[], plays: Reco
 }
 
 export function Home() {
-  useEffect(leaveRoom, []);
-  // Refreshes play counts after a game.
-  useEffect(() => void loadCatalogPrefs(), []);
+  useEffect(() => {
+    leaveRoom();
+    // Loading the prefs connects the socket, and the server then puts the
+    // player back in their last room: leave it again on every connection.
+    const leave = () => socket.emit('room:leave');
+    socket.on('connect', leave);
+    // Refreshes play counts after a game.
+    void loadCatalogPrefs();
+    return () => void socket.off('connect', leave);
+  }, []);
   const prefs = useCatalogPrefs();
   const [sort, setSort] = useState(lastSort);
   const [error, setError] = useState<string | null>(null);
