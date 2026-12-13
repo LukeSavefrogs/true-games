@@ -1,0 +1,52 @@
+name: Release notes
+
+# Fills in a GitHub release's notes from CHANGELOG.md when it's created.
+on:
+  release:
+    types: [created]
+
+permissions:
+  contents: write
+
+jobs:
+  update-notes:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          # target_commitish, not the tag itself: for a draft release with a
+          # brand-new tag name, GitHub doesn't create that git tag until the
+          # release is published, so checking it out here would fail.
+          ref: ${{ github.event.release.target_commitish }}
+
+      - name: Determine the version from the release tag
+        id: tag
+        run: echo "version=${TAG#v}" >> "$GITHUB_OUTPUT"
+        env:
+          TAG: ${{ github.event.release.tag_name }}
+
+      - name: Read the matching changelog entry
+        id: version_entry
+        uses: mindsers/changelog-reader-action@v2
+        continue-on-error: true
+        with:
+          version: ${{ steps.tag.outputs.version }}
+          path: ./CHANGELOG.md
+
+      - name: Fall back to the Unreleased entry
+        id: unreleased_entry
+        # Only until releases get their own changelog section (`## [x.y.z]`);
+        # for now everything sits under `## [Unreleased]`.
+        if: steps.version_entry.outcome == 'failure' || steps.version_entry.outputs.changes == ''
+        uses: mindsers/changelog-reader-action@v2
+        with:
+          version: Unreleased
+          path: ./CHANGELOG.md
+
+      - name: Update the release
+        uses: irongut/EditRelease@v1.2.0
+        with:
+          token: ${{ secrets.GITHUB_TOKEN }}
+          id: ${{ github.event.release.id }}
+          replacebody: true
+          body: ${{ steps.version_entry.outputs.changes || steps.unreleased_entry.outputs.changes }}
