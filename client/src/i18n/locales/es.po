@@ -477,6 +477,7 @@ msgstr "Muestra los puntos ganados durante la partida."
 
 #. js-lingui-explicit-id
 #: ../shared/src/games/briscola.ts:146
+#: ../shared/src/games/forza4.ts:248
 #: ../shared/src/games/hangman.ts:248
 #: ../shared/src/games/ludo.ts:111
 #: ../shared/src/games/rubamazzo.ts:192
@@ -488,6 +489,7 @@ msgstr "La partida ha terminado"
 
 #. js-lingui-explicit-id
 #: ../shared/src/games/briscola.ts:147
+#: ../shared/src/games/forza4.ts:249
 #: ../shared/src/games/ludo.ts:112
 #: ../shared/src/games/rubamazzo.ts:193
 #: ../shared/src/games/scartino.ts:352
@@ -498,6 +500,7 @@ msgstr "No es tu turno"
 
 #. js-lingui-explicit-id
 #: ../shared/src/games/briscola.ts:149
+#: ../shared/src/games/forza4.ts:252
 #: ../shared/src/games/hangman.ts:256
 #: ../shared/src/games/ludo.ts:113
 #: ../shared/src/games/ludo.ts:128
@@ -524,6 +527,79 @@ msgstr "Carta no válida"
 #: ../shared/src/games/scopa.ts:292
 msgid "Non hai questa carta"
 msgstr "No tienes esta carta"
+
+#. js-lingui-explicit-id
+#: ../shared/src/games/forza4.ts:21
+#: ../shared/src/games/hangman.ts:68
+msgid "Modalità"
+msgstr "Modo"
+
+#. js-lingui-explicit-id
+#: ../shared/src/games/forza4.ts:24
+msgid "Classica (7×6)"
+msgstr "Clásica (7×6)"
+
+#. js-lingui-explicit-id
+#: ../shared/src/games/forza4.ts:25
+msgid "Griglia grande"
+msgstr "Cuadrícula grande"
+
+#. js-lingui-explicit-id
+#: ../shared/src/games/forza4.ts:26
+msgid "Rimozione riga"
+msgstr "Eliminación de fila"
+
+#. js-lingui-explicit-id
+#: ../shared/src/games/forza4.ts:31
+msgid "Dimensioni della griglia"
+msgstr "Tamaño de la cuadrícula"
+
+#. js-lingui-explicit-id
+#: ../shared/src/games/forza4.ts:34
+msgid "8 colonne × 7 righe"
+msgstr "8 columnas × 7 filas"
+
+#. js-lingui-explicit-id
+#: ../shared/src/games/forza4.ts:35
+msgid "9 colonne × 7 righe"
+msgstr "9 columnas × 7 filas"
+
+#. js-lingui-explicit-id
+#: ../shared/src/games/forza4.ts:41
+#: ../shared/src/games/hangman.ts:48
+msgid "Tempo"
+msgstr "Tiempo"
+
+#. js-lingui-explicit-id
+#: ../shared/src/games/forza4.ts:44
+#: ../shared/src/games/hangman.ts:52
+msgid "Senza limiti"
+msgstr "Sin límites"
+
+#. js-lingui-explicit-id
+#: ../shared/src/games/forza4.ts:45
+msgid "A tempo: 15 secondi per mossa"
+msgstr "Con tiempo: 15 segundos por jugada"
+
+#. js-lingui-explicit-id
+#: ../shared/src/games/forza4.ts:46
+msgid "A tempo: 30 secondi per mossa"
+msgstr "Con tiempo: 30 segundos por jugada"
+
+#. js-lingui-explicit-id
+#: ../shared/src/games/forza4.ts:47
+msgid "A tempo: 3 minuti a testa"
+msgstr "Con tiempo: 3 minutos cada uno"
+
+#. js-lingui-explicit-id
+#: ../shared/src/games/forza4.ts:48
+msgid "A tempo: 5 minuti a testa"
+msgstr "Con tiempo: 5 minutos cada uno"
+
+#. js-lingui-explicit-id
+#: ../shared/src/games/forza4.ts:254
+msgid "Colonna piena"
+msgstr "Columna llena"
 
 #. js-lingui-explicit-id
 #: ../shared/src/games/hangman.ts:21
@@ -576,16 +652,6 @@ msgid "Spagnolo"
 msgstr "Español"
 
 #. js-lingui-explicit-id
-#: ../shared/src/games/hangman.ts:48
-msgid "Tempo"
-msgstr "Tiempo"
-
-#. js-lingui-explicit-id
-#: ../shared/src/games/hangman.ts:52
-msgid "Senza limiti"
-msgstr "Sin límites"
-
-#. js-lingui-explicit-id
 #: ../shared/src/games/hangman.ts:53
 msgid "A tempo: 20 secondi per lettera"
 msgstr "Con tiempo: 20 segundos por letra"
@@ -604,11 +670,6 @@ msgstr "Mostrar la primera y la última letra"
 #: ../shared/src/games/hangman.ts:61
 msgid "Altrimenti la parola parte completamente nascosta."
 msgstr "Si no, la palabra empieza completamente oculta."
-
-#. js-lingui-explicit-id
-#: ../shared/src/games/hangman.ts:68
-msgid "Modalità"
-msgstr "Modo"
 
 #. js-lingui-explicit-id
 #: ../shared/src/games/hangman.ts:71
@@ -1379,6 +1440,7 @@ msgstr "Tema: oscuro"
 
 #: src/components/TurnBanner.tsx:42
 #: src/games/briscola/BriscolaTable.tsx:70
+#: src/games/forza4/Forza4Table.tsx:56
 #: src/games/rubamazzo/RubamazzoTable.tsx:128
 #: src/games/scartino/ScartinoTable.tsx:101
 #: src/games/tris/TrisLocal.tsx:67
@@ -1387,6 +1449,7 @@ msgid "Tocca a te"
 msgstr "Te toca"
 
 #: src/components/TurnBanner.tsx:42
+#: src/games/forza4/Forza4Table.tsx:56
 msgid "Tocca a {name}"
 msgstr "Le toca a {name}"
 
@@ -1565,6 +1628,7 @@ msgstr "Con 4 se juega por parejas: el 1.º con el 3.º y el 2.º con el 4.º."
 #: src/games/briscola/BriscolaLocal.tsx:63
 #: src/games/briscola/BriscolaTable.tsx:49
 #: src/games/briscola/BriscolaTable.tsx:84
+#: src/games/forza4/Forza4Local.tsx:74
 #: src/games/ludo/LudoLocal.tsx:48
 #: src/games/ludo/LudoTable.tsx:90
 #: src/games/rubamazzo/RubamazzoLocal.tsx:64
@@ -1582,6 +1646,8 @@ msgid "Compagno"
 msgstr "Compañero"
 
 #: src/games/briscola/BriscolaLocal.tsx:68
+#: src/games/forza4/Forza4Local.tsx:75
+#: src/games/forza4/Forza4Local.tsx:75
 #: src/games/rubamazzo/RubamazzoLocal.tsx:66
 #: src/games/scartino/ScartinoLocal.tsx:79
 #: src/games/scopa/ScopaLocal.tsx:69
@@ -1602,6 +1668,7 @@ msgid "Tocca per vedere le carte"
 msgstr "Toca para ver las cartas"
 
 #: src/games/briscola/BriscolaLocal.tsx:127
+#: src/games/forza4/Forza4Local.tsx:141
 #: src/games/rubamazzo/RubamazzoLocal.tsx:125
 #: src/games/tris/TrisLocal.tsx:87
 msgid "Pari"
@@ -1764,6 +1831,164 @@ msgstr "Espadas"
 msgid "Bastoni"
 msgstr "Bastos"
 
+#: src/games/forza4/Forza4Board.tsx:6
+#: src/games/scartino/ScartinoCard.tsx:9
+msgid "rosa"
+msgstr "rosa"
+
+#: src/games/forza4/Forza4Board.tsx:6
+msgid "giallo"
+msgstr "amarillo"
+
+#: src/games/forza4/Forza4Board.tsx:51
+msgid "Colonna {n}: piena"
+msgstr "Columna {n}: llena"
+
+#: src/games/forza4/Forza4Board.tsx:51
+msgid "Colonna {n}"
+msgstr "Columna {n}"
+
+#: src/games/forza4/Forza4Local.tsx:28
+#: src/games/tris/TrisLocal.tsx:14
+msgid "facile"
+msgstr "fácil"
+
+#: src/games/forza4/Forza4Local.tsx:29
+#: src/games/tris/TrisLocal.tsx:14
+msgid "media"
+msgstr "media"
+
+#: src/games/forza4/Forza4Local.tsx:30
+msgid "difficile"
+msgstr "difícil"
+
+#: src/games/forza4/Forza4Local.tsx:43
+#: src/games/hangman/HangmanLocal.tsx:34
+msgid "Allenamento contro il computer"
+msgstr "Entrenamiento contra el ordenador"
+
+#: src/games/forza4/Forza4Local.tsx:43
+msgid "Partita a due sullo stesso dispositivo"
+msgstr "Partida a dos en el mismo dispositivo"
+
+#: src/games/forza4/Forza4Local.tsx:45
+msgid "Difficoltà"
+msgstr "Dificultad"
+
+#: src/games/forza4/Forza4Local.tsx:55
+#: src/games/hangman/HangmanLocal.tsx:38
+msgid "Inizia"
+msgstr "Empezar"
+
+#: src/games/forza4/Forza4Local.tsx:152
+#: src/games/hangman/HangmanLocal.tsx:96
+msgid "Tempo scaduto"
+msgstr "Se acabó el tiempo"
+
+#: src/games/forza4/Forza4Local.tsx:156
+#: src/games/hangman/HangmanLocal.tsx:105
+msgid "Cambia opzioni"
+msgstr "Cambiar opciones"
+
+#: src/games/forza4/Forza4Local.tsx:158
+#: src/games/hangman/HangmanLocal.tsx:107
+msgid "Le partite contro il computer non assegnano punti in classifica."
+msgstr "Las partidas contra el ordenador no suman puntos en la clasificación."
+
+#: src/games/forza4/Forza4Rules.tsx:28
+msgid "Mettere in fila quattro dischi del tuo colore prima dell'avversario."
+msgstr "Alinear cuatro fichas de tu color antes que el rival."
+
+#: src/games/forza4/Forza4Rules.tsx:32
+msgid "Si gioca in due su una griglia verticale: uno ha i dischi <0>rosa</0>, l'altro quelli <1>gialli</1>. Comincia il rosa, poi a turno ognuno sceglie una colonna e il disco cade fino al posto libero più in basso."
+msgstr "Se juega entre dos en una cuadrícula vertical: uno tiene las fichas <0>rosas</0> y el otro las <1>amarillas</1>. Empieza el rosa y luego, por turnos, cada uno elige una columna y la ficha cae hasta el hueco libre más bajo."
+
+#: src/games/forza4/Forza4Rules.tsx:37
+msgid "Il disco scende sempre fino in fondo alla colonna, sopra quelli già caduti."
+msgstr "La ficha siempre baja hasta el fondo de la columna, sobre las que ya cayeron."
+
+#: src/games/forza4/Forza4Rules.tsx:42
+msgid "Prima della partita si sceglie la modalità:"
+msgstr "Antes de la partida se elige el modo:"
+
+#: src/games/forza4/Forza4Rules.tsx:45
+msgid "<0>Classica</0>: la griglia di sempre, 7 colonne per 6 righe."
+msgstr "<0>Clásica</0>: la cuadrícula de siempre, 7 columnas por 6 filas."
+
+#: src/games/forza4/Forza4Rules.tsx:50
+msgid "<0>Griglia grande</0>: 8 o 9 colonne per 7 righe, per partite più lunghe e strategiche."
+msgstr "<0>Cuadrícula grande</0>: 8 o 9 columnas por 7 filas, para partidas más largas y estratégicas."
+
+#: src/games/forza4/Forza4Rules.tsx:55
+msgid "<0>Rimozione riga</0>: quando la riga più in basso si riempie del tutto, di qualsiasi colore, sparisce e tutti i dischi sopra scendono di un posto."
+msgstr "<0>Eliminación de fila</0>: cuando la fila de abajo se llena del todo, de cualquier color, desaparece y todas las fichas de encima bajan un hueco."
+
+#: src/games/forza4/Forza4Rules.tsx:61
+msgid "Rimozione riga: la riga piena sparisce e i dischi sopra scendono."
+msgstr "Eliminación de fila: la fila llena desaparece y las fichas de encima bajan."
+
+#: src/games/forza4/Forza4Rules.tsx:68
+msgid "Si sceglie anche il tempo:"
+msgstr "También se elige el tiempo:"
+
+#: src/games/forza4/Forza4Rules.tsx:70
+msgid "senza limiti;"
+msgstr "sin límite;"
+
+#: src/games/forza4/Forza4Rules.tsx:71
+msgid "un tempo per ogni mossa: se finisce, il disco va in una colonna a caso;"
+msgstr "un tiempo por jugada: si se acaba, la ficha va a una columna al azar;"
+
+#: src/games/forza4/Forza4Rules.tsx:72
+msgid "alcuni minuti a testa, come negli scacchi: il tuo orologio scorre solo nel tuo turno e chi resta senza tempo perde."
+msgstr "unos minutos cada uno, como en el ajedrez: tu reloj solo corre en tu turno y quien se queda sin tiempo pierde."
+
+#: src/games/forza4/Forza4Rules.tsx:78
+msgid "Vince chi mette in fila per primo quattro dischi del suo colore: in orizzontale, in verticale o in diagonale."
+msgstr "Gana quien alinea primero cuatro fichas de su color: en horizontal, en vertical o en diagonal."
+
+#: src/games/forza4/Forza4Rules.tsx:79
+msgid "Quattro in fila in orizzontale, in verticale e in diagonale."
+msgstr "Cuatro en línea en horizontal, en vertical y en diagonal."
+
+#: src/games/forza4/Forza4Rules.tsx:84
+msgid "Se la griglia si riempie senza nessuna fila di quattro, la partita finisce in pareggio."
+msgstr "Si la cuadrícula se llena sin ninguna línea de cuatro, la partida termina en empate."
+
+#: src/games/forza4/Forza4Rules.tsx:85
+msgid "Con la rimozione della riga la griglia non si riempie mai: dopo {limit} mosse senza un vincitore (il doppio delle caselle) è pareggio."
+msgstr "Con la eliminación de fila la cuadrícula nunca se llena: tras {limit} jugadas sin ganador (el doble de los huecos) es empate."
+
+#: src/games/forza4/Forza4Table.tsx:35
+#: src/games/hangman/HangmanOnline.tsx:19
+msgid "{name} (tu)"
+msgstr "{name} (tú)"
+
+#: src/games/forza4/Forza4Table.tsx:38
+msgid "Tempo scaduto: disco in una colonna a caso"
+msgstr "Se acabó el tiempo: ficha en una columna al azar"
+
+#: src/games/forza4/Forza4Table.tsx:39
+msgid "Riga completa: eliminata!"
+msgstr "¡Fila completa: eliminada!"
+
+#: src/games/forza4/Forza4Table.tsx:40
+#: src/games/hangman/HangmanOnline.tsx:96
+msgid "Tempo scaduto!"
+msgstr "¡Se acabó el tiempo!"
+
+#: src/games/forza4/Forza4Table.tsx:49
+msgid "Tempo di {name}"
+msgstr "Tiempo de {name}"
+
+#: src/games/forza4/Forza4Table.tsx:58
+msgid "Tempo per la mossa"
+msgstr "Tiempo para la jugada"
+
+#: src/games/forza4/Forza4Table.tsx:62
+msgid "{left, plural, one {Ultima mossa prima del pareggio} other {# mosse prima del pareggio}}"
+msgstr "{left, plural, one {Última jugada antes del empate} other {# jugadas antes del empate}}"
+
 #: src/games/hangman/HangmanDrawing.tsx:9
 msgid "Testa"
 msgstr "Cabeza"
@@ -1792,17 +2017,9 @@ msgstr "Pierna izquierda"
 msgid "Errori: {misses} su {max}"
 msgstr "Errores: {misses} de {max}"
 
-#: src/games/hangman/HangmanLocal.tsx:34
-msgid "Allenamento contro il computer"
-msgstr "Entrenamiento contra el ordenador"
-
 #: src/games/hangman/HangmanLocal.tsx:35
 msgid "Il computer sceglie una parola a caso: indovinala prima di sbagliare 6 lettere."
 msgstr "El ordenador elige una palabra al azar: adivínala antes de fallar 6 letras."
-
-#: src/games/hangman/HangmanLocal.tsx:38
-msgid "Inizia"
-msgstr "Empezar"
 
 #: src/games/hangman/HangmanLocal.tsx:86
 msgid "Vinte:"
@@ -1817,10 +2034,6 @@ msgid "Hai indovinato la parola"
 msgstr "Has adivinado la palabra"
 
 #: src/games/hangman/HangmanLocal.tsx:96
-msgid "Tempo scaduto"
-msgstr "Se acabó el tiempo"
-
-#: src/games/hangman/HangmanLocal.tsx:96
 msgid "Impiccato!"
 msgstr "¡Ahorcado!"
 
@@ -1829,18 +2042,6 @@ msgstr "¡Ahorcado!"
 #: src/games/hangman/HangmanOnline.tsx:97
 msgid "La parola era <0>{0}</0>"
 msgstr "La palabra era <0>{0}</0>"
-
-#: src/games/hangman/HangmanLocal.tsx:105
-msgid "Cambia opzioni"
-msgstr "Cambiar opciones"
-
-#: src/games/hangman/HangmanLocal.tsx:107
-msgid "Le partite contro il computer non assegnano punti in classifica."
-msgstr "Las partidas contra el ordenador no suman puntos en la clasificación."
-
-#: src/games/hangman/HangmanOnline.tsx:19
-msgid "{name} (tu)"
-msgstr "{name} (tú)"
 
 #: src/games/hangman/HangmanOnline.tsx:29
 msgid "{name} sta scegliendo la parola…"
@@ -1870,10 +2071,6 @@ msgstr "Desafío simultáneo: ¡encuentra la palabra el primero!"
 #: src/games/hangman/HangmanOnline.tsx:70
 msgid "Sfida simultanea"
 msgstr "Desafío simultáneo"
-
-#: src/games/hangman/HangmanOnline.tsx:96
-msgid "Tempo scaduto!"
-msgstr "¡Se acabó el tiempo!"
 
 #: src/games/hangman/HangmanOnline.tsx:123
 msgid "Scegli la parola segreta"
@@ -1915,19 +2112,19 @@ msgstr "Confirmar la palabra"
 msgid "Parola a caso"
 msgstr "Palabra al azar"
 
-#: src/games/hangman/HangmanParts.tsx:49
+#: src/games/hangman/HangmanParts.tsx:16
 msgid "Parola da indovinare"
 msgstr "Palabra por adivinar"
 
-#: src/games/hangman/HangmanParts.tsx:100
+#: src/games/hangman/HangmanParts.tsx:67
 msgid "{l}, presente"
 msgstr "{l}, está"
 
-#: src/games/hangman/HangmanParts.tsx:100
+#: src/games/hangman/HangmanParts.tsx:67
 msgid "{l}, assente"
 msgstr "{l}, no está"
 
-#: src/games/hangman/HangmanParts.tsx:116
+#: src/games/hangman/HangmanParts.tsx:83
 msgid "Errori {misses} su {max}"
 msgstr "Errores {misses} de {max}"
 
@@ -1995,104 +2192,113 @@ msgstr "<0>Sin límites</0> de tiempo, o <1>con tiempo</1>: {letterSeconds} segu
 msgid "A tempo, chi scrive la parola ha {chooseSeconds} secondi: poi la sceglie il sistema."
 msgstr "Con tiempo, quien escribe la palabra tiene {chooseSeconds} segundos: después la elige el sistema."
 
-#: src/games/hangman/HangmanTable.tsx:27
+#: src/games/hangman/HangmanTable.tsx:28
 msgid "Indizio: {hint}"
 msgstr "Pista: {hint}"
 
-#: src/games/hangman/HangmanTable.tsx:27
+#: src/games/hangman/HangmanTable.tsx:28
 msgid "Categoria: {category}"
 msgstr "Categoría: {category}"
 
-#: src/games/hangman/HangmanTable.tsx:38
+#: src/games/hangman/HangmanTable.tsx:39
 msgid "Tempo per la lettera"
 msgstr "Tiempo para la letra"
 
-#: src/games/hangman/HangmanTable.tsx:39
+#: src/games/hangman/HangmanTable.tsx:40
 msgid "Tempo per la parola"
 msgstr "Tiempo para la palabra"
 
-#: src/games/hangman/HangmanTable.tsx:56
+#: src/games/hangman/HangmanTable.tsx:57
 msgid "{found}/{total} lettere · {misses} errori"
 msgstr "{found}/{total} letras · {misses} errores"
 
-#: src/games/index.ts:66
+#: src/games/index.ts:70
 msgid "Tris"
 msgstr "Tres en raya"
 
-#: src/games/index.ts:69
+#: src/games/index.ts:73
 msgid "Tre in fila e hai vinto."
 msgstr "Tres en línea y has ganado."
 
-#: src/games/index.ts:70
-#: src/games/index.ts:148
+#: src/games/index.ts:74
+#: src/games/index.ts:152
+#: src/games/index.ts:165
 #: src/games/scopa/ScopaLocal.tsx:26
 msgid "2 giocatori"
 msgstr "2 jugadores"
 
-#: src/games/index.ts:79
+#: src/games/index.ts:83
 msgid "Ludo"
 msgstr "Ludo"
 
-#: src/games/index.ts:82
+#: src/games/index.ts:86
 msgid "Tira il dado e porta a casa le tue pedine."
 msgstr "Tira el dado y lleva tus fichas a casa."
 
-#: src/games/index.ts:83
-#: src/games/index.ts:96
+#: src/games/index.ts:87
+#: src/games/index.ts:100
 msgid "2–4 giocatori"
 msgstr "2–4 jugadores"
 
-#: src/games/index.ts:92
+#: src/games/index.ts:96
 msgid "Rubamazzo"
 msgstr "Rubamazzo"
 
-#: src/games/index.ts:95
+#: src/games/index.ts:99
 msgid "Gioca la carta giusta e ruba il mazzetto agli altri."
 msgstr "Juega la carta adecuada y róbales el montón a los demás."
 
-#: src/games/index.ts:105
+#: src/games/index.ts:109
 msgid "Scopa"
 msgstr "Scopa"
 
-#: src/games/index.ts:108
+#: src/games/index.ts:112
 msgid "Prendi le carte dalla tavola e fai scopa."
 msgstr "Recoge las cartas de la mesa y haz escoba."
 
-#: src/games/index.ts:109
+#: src/games/index.ts:113
 msgid "2 o 4 giocatori"
 msgstr "2 o 4 jugadores"
 
-#: src/games/index.ts:118
+#: src/games/index.ts:122
 msgid "Briscola"
 msgstr "Briscola"
 
-#: src/games/index.ts:121
+#: src/games/index.ts:125
 msgid "Il classico con le carte italiane: supera i 60 punti."
 msgstr "El clásico con cartas italianas: supera los 60 puntos."
 
-#: src/games/index.ts:122
+#: src/games/index.ts:126
 msgid "2 o 4 giocatori (a coppie)"
 msgstr "2 o 4 jugadores (por parejas)"
 
-#: src/games/index.ts:131
+#: src/games/index.ts:135
 msgid "Scartino"
 msgstr "Scartino"
 
-#: src/games/index.ts:134
+#: src/games/index.ts:138
 msgid "Scarta per colore o numero e grida «Scartino!»."
 msgstr "Descarta por color o número y grita «¡Scartino!»."
 
-#: src/games/index.ts:135
+#: src/games/index.ts:139
 msgid "2–6 giocatori"
 msgstr "2–6 jugadores"
 
-#: src/games/index.ts:144
+#: src/games/index.ts:148
 msgid "L'Impiccato"
 msgstr "El ahorcado"
 
-#: src/games/index.ts:147
+#: src/games/index.ts:151
 msgid "Indovina la parola prima che l’omino sia completo."
 msgstr "Adivina la palabra antes de que el muñeco esté completo."
+
+#: src/games/index.ts:161
+msgid "Forza Quattro"
+msgstr "Cuatro en Raya"
+
+#: src/games/index.ts:164
+msgid "Fai cadere i dischi e mettine quattro in fila."
+msgstr "Deja caer las fichas y pon cuatro en línea."
 
 #: src/games/ludo/LudoBoard.tsx:121
 msgid "Pedina {n} {color}"
@@ -2435,10 +2641,6 @@ msgstr "Partida terminada"
 #: src/games/scartino/ScartinoCard.tsx:9
 msgid "viola"
 msgstr "violeta"
-
-#: src/games/scartino/ScartinoCard.tsx:9
-msgid "rosa"
-msgstr "rosa"
 
 #: src/games/scartino/ScartinoCard.tsx:9
 msgid "ciano"
@@ -2972,14 +3174,6 @@ msgstr "Casilla {n}: {mark}"
 #: src/games/tris/TrisBoard.tsx:35
 msgid "Casella {n}"
 msgstr "Casilla {n}"
-
-#: src/games/tris/TrisLocal.tsx:14
-msgid "facile"
-msgstr "fácil"
-
-#: src/games/tris/TrisLocal.tsx:14
-msgid "media"
-msgstr "media"
 
 #: src/games/tris/TrisLocal.tsx:14
 msgid "impossibile"
