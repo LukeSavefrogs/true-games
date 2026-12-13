@@ -21,8 +21,17 @@ Apri http://localhost:5173. Il primo avvio installa le dipendenze (servizio `dep
 
 1. Regole in `shared/src/games/<gioco>.ts` (interfaccia `TurnBasedGame`) e registrazione in `shared/src/registry.ts`
 2. Interfaccia in `client/src/games/<gioco>/` e registrazione in `client/src/games/index.ts`, con la data di aggiunta in `addedAt` (per l'ordine "Più recenti") e, se serve, le regole illustrate in `Rules` (pulsante **Regole** prima e durante la partita)
+3. Test delle regole in `shared/src/games/<gioco>.test.ts` e un caso in `shared/src/playthrough.test.ts`, che fa giocare partite intere alla CPU
 
 Le varianti (`options`) sono sì/no oppure una scelta tra più valori (`choices`). Un gioco può avere limiti di tempo: `deadline` dice quando scade il prossimo e il server applica `expire` (ad esempio una lettera non scelta in tempo nell'Impiccato).
+
+## Test
+
+```sh
+docker compose run --rm deps npm test
+```
+
+Il primo `docker compose up` (o `docker compose run --rm deps`) installa anche Vitest. I test usano [Vitest](https://vitest.dev) e stanno accanto al codice (`*.test.ts`): regole dei giochi e CPU in `shared/`, stanze e partite online in `server/`. `npm run test:watch` li riesegue a ogni modifica. Su GitHub Actions (`.github/workflows/ci.yml`) girano typecheck e test a ogni push e a ogni pull request.
 
 ## Catalogo
 
