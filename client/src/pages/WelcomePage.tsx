@@ -13,9 +13,12 @@ export function WelcomePage() {
     <>
       <InstallBanner />
       <section className="welcome">
-        <img src="/logo.png" alt={t`Logo di TRUESAVE`} />
+        {/* Stacked: greeting, logo, wordmark. The logo is decorative: the wordmark names the site. */}
         <h1>
-          <Trans>Benvenuto in <span className="wordmark">TRUESAVE</span></Trans>
+          <Trans>
+            Benvenuto in <img src="/logo.png" alt="" />
+            <span className="wordmark">TRUESAVE</span>
+          </Trans>
         </h1>
         <p className="muted">{t`Giochi da fare insieme, online o sullo stesso dispositivo.`}</p>
         <Link to="/games" className="btn primary welcome-cta">

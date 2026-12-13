@@ -7,6 +7,11 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Changed
+
+- The welcome screen stacks "Benvenuto in", the logo and the TRUESAVE
+  wordmark on separate lines.
+
 ### Fixed
 
 - Blank page in development on Windows, where the missions component and its
