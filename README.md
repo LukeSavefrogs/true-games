@@ -40,7 +40,7 @@ L'account è facoltativo: senza accedere si gioca come ospite, con un'identità 
 
 Dal profilo si sceglie l'avatar, mostrato anche in classifica e nelle stanze (gli ospiti hanno l'iniziale del nome). 5 avatar sono liberi; gli altri si sbloccano con le partite online: numero di partite, vittorie e tempo di gioco (durata delle partite, al massimo 2 ore ciascuna).
 
-Il catalogo e le regole di sblocco sono in `shared/src/avatars.ts`, così client e server applicano le stesse; il disegno di ogni avatar è in `client/src/components/Avatar.tsx`. Per aggiungerne uno basta una riga in entrambi i file (gli id sono salvati nel database: non vanno rinominati). Le regole di tipo `mission` sono pronte per le missioni: il server le considera completate quando l'id compare in `Progress.missions`.
+Il catalogo e le regole di sblocco sono in `shared/src/avatars.ts`, così client e server applicano le stesse; il disegno di ogni avatar è in `client/src/components/Avatar.tsx`. I disegni sono le [Noto Emoji](https://github.com/googlefonts/noto-emoji) di Google (licenza Apache 2.0, copia in `client/public/licenses/noto-emoji.txt`), importate con `unplugin-icons`: nella build finiscono solo quelle usate, in SVG. Per aggiungerne uno basta una riga in entrambi i file (gli id sono salvati nel database: non vanno rinominati). Le regole di tipo `mission` sono pronte per le missioni: il server le considera completate quando l'id compare in `Progress.missions`.
 
 ## Giocare da un URL pubblico
 
