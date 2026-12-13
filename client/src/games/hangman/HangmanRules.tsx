@@ -31,7 +31,9 @@ export function HangmanRules() {
       <ul>
         <li>
           <b>Sfida simultanea</b>: tutti e due cercano la stessa parola scelta dal sistema, filtrabile per
-          categoria, che però resta nascosta fino alla fine. Vince chi la scopre per primo, oppure chi resta in gioco se l'avversario viene impiccato.
+          categoria. Se scegli una categoria precisa la vedi per tutta la partita (l'hai scelta tu); se scegli
+          "Tutte" resta nascosta fino alla fine, altrimenti ridurrebbe troppo le parole possibili.
+          Vince chi la scopre per primo, oppure chi resta in gioco se l'avversario viene impiccato.
           Non vedi le lettere dell'altro, solo quante ne ha trovate e quanti errori ha fatto.
         </li>
         <li>

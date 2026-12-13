@@ -322,7 +322,12 @@ export interface HangmanView {
   /** The whole word: for whoever wrote it, and for everyone at the end. */
   word: string | null;
   hint: string | null;
-  /** Category of a word picked by the system: only at the end, it would make guessing too easy. */
+  /**
+   * Category of a word picked by the system: visible from the start if the
+   * player chose that category themselves (no new information); if they
+   * chose "Tutte" it's only revealed at the end, or it would narrow the
+   * search and make guessing too easy.
+   */
   category: string | null;
   boards: HangmanBoardView[];
   /** Time left to choose or to guess the word (ms). */
@@ -351,7 +356,7 @@ export function hangmanView(s: HangmanState, viewer: PlayerId | null, now = Date
     phase: over ? 'over' : s.word === null ? 'choose' : 'guess',
     word: over || (me >= 0 && me === s.setter) ? s.word : null,
     hint: s.hint,
-    category: over && s.wordCategory ? HANGMAN_CATEGORY_LABELS[s.wordCategory] : null,
+    category: (over || s.category !== 'tutte') && s.wordCategory ? HANGMAN_CATEGORY_LABELS[s.wordCategory] : null,
     boards: s.boards.map((b) => {
       const visible = s.word !== null && (over || s.setter !== null || b.player === me);
       const shown = chars.map((ch) => {

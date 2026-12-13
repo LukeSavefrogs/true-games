@@ -123,17 +123,28 @@ describe('simultaneous challenge', () => {
     expect(hangman.result(guess(s, 'a', wrong))).toEqual({ winners: ['b'] });
   });
 
-  it("hides the category and the opponent's letters until the end", () => {
+  it("hides the opponent's letters until the end", () => {
     const s = guess(start(), 'a', 'E');
     const v = hangmanView(s, 'b');
-    expect(v.category).toBeNull();
     expect(v.boards[0].revealed).toBeNull();
     expect(v.boards[0].guessed).toBeNull();
     expect(v.boards[1].revealed).not.toBeNull();
     expect(hangmanView(s, null).boards.every((b) => b.revealed === null)).toBe(true);
     const over = hangmanView({ ...s, winners: [] }, 'b');
-    expect(over.category).toBe('Animali');
     expect(over.boards[0].revealed).not.toBeNull();
+  });
+
+  it('shows a category the player chose themselves, right away', () => {
+    // "Animali" is what the player picked: no new information, so no reason to hide it.
+    const v = hangmanView(start(), 'b');
+    expect(v.category).toBe('Animali');
+  });
+
+  it('hides the category picked from "Tutte" until the end: it would narrow the search', () => {
+    const s = hangman.setup(['a', 'b'], { mode: 'system', category: 'tutte' });
+    expect(hangmanView(s, 'b').category).toBeNull();
+    const over = hangmanView({ ...s, winners: [] }, 'b');
+    expect(over.category).not.toBeNull();
   });
 });
 
