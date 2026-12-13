@@ -1,6 +1,6 @@
+import { t } from '@lingui/core/macro';
 import { Eye, EyeOff } from 'lucide-react';
 import { useState, type InputHTMLAttributes } from 'react';
-import { t } from '../i18n';
 
 /** Password field with a button to show or hide what was typed. */
 export function PasswordInput(props: Omit<InputHTMLAttributes<HTMLInputElement>, 'type'>) {
@@ -10,7 +10,7 @@ export function PasswordInput(props: Omit<InputHTMLAttributes<HTMLInputElement>,
       <input {...props} type={visible ? 'text' : 'password'} autoCapitalize="none" autoCorrect="off" spellCheck={false} />
       <button
         type="button"
-        aria-label={visible ? t('Nascondi password') : t('Mostra password')}
+        aria-label={visible ? t`Nascondi password` : t`Mostra password`}
         aria-pressed={visible}
         onClick={() => setVisible((v) => !v)}
       >

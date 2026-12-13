@@ -1,6 +1,6 @@
+import { t } from '@lingui/core/macro';
 import { ArrowUpDown, Check } from 'lucide-react';
 import { useEffect, useId, useRef, useState } from 'react';
-import { t } from '../i18n';
 
 export interface SortOption<T extends string> {
   value: T;
@@ -43,10 +43,10 @@ export function SortMenu<T extends string>({
         aria-controls={listId}
         onClick={() => setOpen((o) => !o)}
       >
-        <ArrowUpDown size={16} /> {t('Ordina')}
+        <ArrowUpDown size={16} /> {t`Ordina`}
       </button>
       {open && (
-        <div className="sort-list" id={listId} role="group" aria-label={t('Ordina i giochi')}>
+        <div className="sort-list" id={listId} role="group" aria-label={t`Ordina i giochi`}>
           {options.map((o) => (
             <button
               key={o.value}

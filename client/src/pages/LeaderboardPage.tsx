@@ -1,10 +1,11 @@
+import { t } from '@lingui/core/macro';
 import type { LeaderboardRow, PlayerStats } from '@veroplay/shared';
 import { Medal, Trophy } from 'lucide-react';
 import { useEffect, useState } from 'react';
 import { Link } from 'react-router';
 import { Avatar } from '../components/Avatar';
 import { findGame, gameList } from '../games';
-import { t, tError } from '../i18n';
+import { tError, tr } from '../i18n';
 import { useAccount } from '../net/account';
 import { request } from '../net/socket';
 
@@ -38,39 +39,39 @@ export function LeaderboardPage() {
   return (
     <>
       <h1 className="with-icon">
-        <Trophy size={30} /> {t('Classifica')}
+        <Trophy size={30} /> {t`Classifica`}
       </h1>
       <div className="segmented">
-        <button className={tab === 'globale' ? 'active' : ''} onClick={() => setTab('globale')}>{t('Globale')}</button>
-        <button className={tab === 'personale' ? 'active' : ''} onClick={() => setTab('personale')}>{t('Personale')}</button>
+        <button className={tab === 'globale' ? 'active' : ''} onClick={() => setTab('globale')}>{t`Globale`}</button>
+        <button className={tab === 'personale' ? 'active' : ''} onClick={() => setTab('personale')}>{t`Personale`}</button>
       </div>
       {error && <p className="error">{error}</p>}
       {account === null && (
         <p className="muted">
-          {t('In classifica ci sono solo i giocatori registrati.')} <Link to="/account">{t('Registrati')}</Link>{' '}
-          {t('per entrarci: i punti che hai già fatto su questo dispositivo restano tuoi.')}
+          {t`In classifica ci sono solo i giocatori registrati.`} <Link to="/account">{t`Registrati`}</Link>{' '}
+          {t`per entrarci: i punti che hai già fatto su questo dispositivo restano tuoi.`}
         </p>
       )}
 
       {tab === 'globale' && (
         <>
           <div className="chips">
-            <button className={gameId === null ? 'active' : ''} onClick={() => setGameId(null)}>{t('Tutti')}</button>
+            <button className={gameId === null ? 'active' : ''} onClick={() => setGameId(null)}>{t`Tutti`}</button>
             {gameList.map((g) => (
               <button key={g.id} className={gameId === g.id ? 'active' : ''} onClick={() => setGameId(g.id)}>
-                <g.icon size={16} /> {t(g.name)}
+                <g.icon size={16} /> {tr(g.name)}
               </button>
             ))}
           </div>
-          {rows && rows.length === 0 && <p className="muted">{t('Nessuna partita online ancora. Sii il primo!')}</p>}
+          {rows && rows.length === 0 && <p className="muted">{t`Nessuna partita online ancora. Sii il primo!`}</p>}
           {rows && rows.length > 0 && (
             <table className="board">
               <thead>
                 <tr>
                   <th>#</th>
-                  <th>{t('Giocatore')}</th>
-                  <th>{t('Punti')}</th>
-                  <th title={t('Vittorie / Pareggi / Sconfitte')}>{t('V/P/S')}</th>
+                  <th>{t`Giocatore`}</th>
+                  <th>{t`Punti`}</th>
+                  <th title={t`Vittorie / Pareggi / Sconfitte`}>{t`V/P/S`}</th>
                 </tr>
               </thead>
               <tbody>
@@ -95,15 +96,15 @@ export function LeaderboardPage() {
       {tab === 'personale' && stats && (
         <>
           <div className="stat-grid">
-            <div className="stat"><b>{stats.total.points}</b><small>{t('punti')}</small></div>
-            <div className="stat"><b>{stats.total.rank ? `#${stats.total.rank}` : '–'}</b><small>{t('posizione')}</small></div>
-            <div className="stat"><b>{stats.total.wins}</b><small>{t('vittorie')}</small></div>
-            <div className="stat"><b>{stats.total.draws}</b><small>{t('pareggi')}</small></div>
-            <div className="stat"><b>{stats.total.losses}</b><small>{t('sconfitte')}</small></div>
+            <div className="stat"><b>{stats.total.points}</b><small>{t`punti`}</small></div>
+            <div className="stat"><b>{stats.total.rank ? `#${stats.total.rank}` : '–'}</b><small>{t`posizione`}</small></div>
+            <div className="stat"><b>{stats.total.wins}</b><small>{t`vittorie`}</small></div>
+            <div className="stat"><b>{stats.total.draws}</b><small>{t`pareggi`}</small></div>
+            <div className="stat"><b>{stats.total.losses}</b><small>{t`sconfitte`}</small></div>
           </div>
           {stats.perGame.length > 0 && (
             <>
-              <h2>{t('Per gioco')}</h2>
+              <h2>{t`Per gioco`}</h2>
               <table className="board">
                 <tbody>
                   {stats.perGame.map((g) => {
@@ -113,7 +114,7 @@ export function LeaderboardPage() {
                         <td>
                           {ui ? (
                             <span className="with-icon">
-                              <ui.icon size={16} /> {t(ui.name)}
+                              <ui.icon size={16} /> {tr(ui.name)}
                             </span>
                           ) : (
                             g.gameId
@@ -128,15 +129,15 @@ export function LeaderboardPage() {
               </table>
             </>
           )}
-          <h2>{t('Ultime partite')}</h2>
+          <h2>{t`Ultime partite`}</h2>
           {stats.recent.length === 0 ? (
-            <p className="muted">{t('Gioca una partita online per guadagnare punti.')}</p>
+            <p className="muted">{t`Gioca una partita online per guadagnare punti.`}</p>
           ) : (
             <ul className="recent">
               {stats.recent.map((r, i) => (
                 <li key={i} className={r.outcome}>
-                  <span>{t(findGame(r.gameId)?.name ?? r.gameId)}</span>
-                  <span>{{ win: t('Vittoria'), draw: t('Pareggio'), loss: t('Sconfitta') }[r.outcome]}</span>
+                  <span>{tr(findGame(r.gameId)?.name ?? r.gameId)}</span>
+                  <span>{{ win: t`Vittoria`, draw: t`Pareggio`, loss: t`Sconfitta` }[r.outcome]}</span>
                   <b>+{r.points}</b>
                 </li>
               ))}

@@ -1,4 +1,5 @@
-import { msg, type Account, type Lang, type MsgParams } from '@veroplay/shared';
+import { t } from '@lingui/core/macro';
+import { type Account, type Lang, type MsgParams } from '@veroplay/shared';
 import { useSyncExternalStore } from 'react';
 import { getLang, setLang } from '../i18n';
 import { socket } from './socket';
@@ -17,7 +18,7 @@ const listeners = new Set<() => void>();
 function set(next: State) {
   state = next;
   // The account's language follows it to every device.
-  if (next.status === 'ready' && next.account?.lang) setLang(next.account.lang);
+  if (next.status === 'ready' && next.account?.lang) void setLang(next.account.lang);
   for (const l of listeners) l();
 }
 
@@ -43,7 +44,7 @@ async function api<T>(path: string, body?: object): Promise<({ ok: true } & T) |
     });
     return await res.json();
   } catch {
-    return { ok: false, error: msg('Server non raggiungibile') };
+    return { ok: false, error: t`Server non raggiungibile` };
   }
 }
 
@@ -97,7 +98,7 @@ export async function changeAvatar(avatar: string | null): Promise<Result> {
  * logged in, also on the account.
  */
 export async function setLanguage(lang: Lang): Promise<Result> {
-  setLang(lang);
+  await setLang(lang);
   if (state.status !== 'ready' || !state.account) return { ok: true };
   const res = await api<{ account: Account }>('lang', { lang });
   if (!res.ok) return res;

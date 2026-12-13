@@ -1,13 +1,15 @@
-import { msg, type BriscolaCard, type BriscolaSuit } from '@veroplay/shared';
+import type { MessageDescriptor } from '@lingui/core';
+import { msg } from '@lingui/core/macro';
+import { type BriscolaCard, type BriscolaSuit } from '@veroplay/shared';
 import { cardImage, piacentinaName } from '../../components/cards/piacentine';
 import './briscola.css';
 
-/** Italian keys of the suit names (capitalized, on their own): translate with t() at render. */
-export const SUIT_NAMES: Record<BriscolaSuit, string> = {
-  coppe: msg('Coppe'),
-  denari: msg('Denari'),
-  spade: msg('Spade'),
-  bastoni: msg('Bastoni'),
+/** Suit names (capitalized, on their own): translate with tr() at render. */
+export const SUIT_NAMES: Record<BriscolaSuit, MessageDescriptor> = {
+  coppe: msg`Coppe`,
+  denari: msg`Denari`,
+  spade: msg`Spade`,
+  bastoni: msg`Bastoni`,
 };
 
 /** Translated name of a card ("Asso di coppe"). */

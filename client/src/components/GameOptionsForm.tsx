@@ -1,5 +1,6 @@
+import { t } from '@lingui/core/macro';
 import type { GameOption, GameOptions } from '@veroplay/shared';
-import { t } from '../i18n';
+import { tr } from '../i18n';
 
 interface Props {
   defs: readonly GameOption[];
@@ -13,7 +14,7 @@ export function GameOptionsForm({ defs, values, onChange }: Props) {
   if (defs.length === 0) return null;
   return (
     <fieldset className="game-options">
-      <legend>{t('Regole')}</legend>
+      <legend>{t`Regole`}</legend>
       {defs.map((o) => (
         <label key={o.id} className="game-option">
           <input
@@ -23,8 +24,8 @@ export function GameOptionsForm({ defs, values, onChange }: Props) {
             onChange={(e) => onChange?.({ ...values, [o.id]: e.target.checked })}
           />
           <span>
-            {t(o.label)}
-            {o.description && <small className="muted">{t(o.description)}</small>}
+            {tr(o.label)}
+            {o.description && <small className="muted">{tr(o.description)}</small>}
           </span>
         </label>
       ))}

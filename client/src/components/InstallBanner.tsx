@@ -1,5 +1,6 @@
+import { t } from '@lingui/core/macro';
 import { Download, Share } from 'lucide-react';
-import { t } from '../i18n';
+
 import { dismissInstall, install, useInstallOffer } from '../install';
 
 /** Suggests installing TRUESAVE on the home screen. */
@@ -10,20 +11,20 @@ export function InstallBanner() {
     <div className="banner" role="status">
       <Download size={18} aria-hidden />
       {offer === 'prompt' ? (
-        <span>{t("Installa TRUESAVE per aprirlo come un'app, anche a schermo intero.")}</span>
+        <span>{t`Installa TRUESAVE per aprirlo come un'app, anche a schermo intero.`}</span>
       ) : (
         <span>
-          {t('Installa TRUESAVE: tocca')} <Share size={16} aria-label={t('Condividi')} className="inline-icon" />{' '}
-          {t('e poi «Aggiungi alla schermata Home».')}
+          {t`Installa TRUESAVE: tocca`} <Share size={16} aria-label={t`Condividi`} className="inline-icon" />{' '}
+          {t`e poi «Aggiungi alla schermata Home».`}
         </span>
       )}
       <div className="banner-actions">
         <button className="btn" onClick={dismissInstall}>
-          {t('Non ora')}
+          {t`Non ora`}
         </button>
         {offer === 'prompt' && (
           <button className="btn primary" onClick={() => void install()}>
-            {t('Installa')}
+            {t`Installa`}
           </button>
         )}
       </div>

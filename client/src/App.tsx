@@ -1,8 +1,9 @@
+import { t, ph } from '@lingui/core/macro';
 import { Link, Navigate, NavLink, Route, Routes, useParams } from 'react-router';
 import { Trophy, UserRound } from 'lucide-react';
 import { LanguageMenu } from './components/LanguagePicker';
 import { ThemeToggle } from './components/ThemeToggle';
-import { t, useLang } from './i18n';
+import { useLang } from './i18n';
 import { useAccount } from './net/account';
 import { AccountPage } from './pages/AccountPage';
 import { GamePage } from './pages/GamePage';
@@ -24,11 +25,11 @@ export function App() {
           <img src="/logo.png" alt="" /> TRUESAVE
         </Link>
         <nav>
-          <NavLink to="/leaderboard" className="with-icon" aria-label={t('Classifica')}>
-            <Trophy size={18} /> <span className="nav-label">{t('Classifica')}</span>
+          <NavLink to="/leaderboard" className="with-icon" aria-label={t`Classifica`}>
+            <Trophy size={18} /> <span className="nav-label">{t`Classifica`}</span>
           </NavLink>
-          <NavLink to="/account" className="with-icon" aria-label={account ? t('Account di {name}', { name: account.username }) : t('Accedi')}>
-            <UserRound size={18} /> <span className="nav-label">{account ? account.username : t('Accedi')}</span>
+          <NavLink to="/account" className="with-icon" aria-label={account ? t`Account di ${ph({ name: account.username })}` : t`Accedi`}>
+            <UserRound size={18} /> <span className="nav-label">{account ? account.username : t`Accedi`}</span>
           </NavLink>
           <LanguageMenu />
           <ThemeToggle />
@@ -49,7 +50,7 @@ export function App() {
           <Route path="/gioco/:gameId" element={<Redirect to="/game/:gameId" />} />
           <Route path="/gioco/:gameId/:mode" element={<Redirect to="/game/:gameId/:mode" rename={{ locale: 'local' }} />} />
           <Route path="/stanza/:code" element={<Redirect to="/room/:code" />} />
-          <Route path="*" element={<p>{t('Pagina non trovata.')}</p>} />
+          <Route path="*" element={<p>{t`Pagina non trovata.`}</p>} />
         </Routes>
       </main>
     </div>

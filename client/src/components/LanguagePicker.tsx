@@ -1,7 +1,8 @@
+import { t, ph } from '@lingui/core/macro';
 import { LANGS, type Lang } from '@veroplay/shared';
 import { Check, Languages } from 'lucide-react';
 import { useEffect, useId, useRef, useState } from 'react';
-import { LANG_NAMES, t, tError, useLang } from '../i18n';
+import { LANG_NAMES, tError, useLang } from '../i18n';
 import { setLanguage } from '../net/account';
 
 /** Changes the language, reporting a failed save on the account. */
@@ -43,14 +44,14 @@ export function LanguageMenu() {
         className="lang-toggle"
         aria-expanded={open}
         aria-controls={listId}
-        aria-label={t('Lingua: {lang}', { lang: LANG_NAMES[lang] })}
-        title={t('Lingua')}
+        aria-label={t`Lingua: ${ph({ lang: LANG_NAMES[lang] })}`}
+        title={t`Lingua`}
         onClick={() => setOpen((o) => !o)}
       >
         <Languages size={16} /> {lang.toUpperCase()}
       </button>
       {open && (
-        <div className="sort-list" id={listId} role="group" aria-label={t('Lingua')}>
+        <div className="sort-list" id={listId} role="group" aria-label={t`Lingua`}>
           {LANGS.map((l) => (
             <button
               key={l}
@@ -77,7 +78,7 @@ export function LanguageChoice() {
   const { error, change } = useChangeLang();
   return (
     <>
-      <div className="segmented" role="group" aria-label={t('Lingua')}>
+      <div className="segmented" role="group" aria-label={t`Lingua`}>
         {LANGS.map((l) => (
           <button
             key={l}

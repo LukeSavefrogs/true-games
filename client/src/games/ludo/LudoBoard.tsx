@@ -1,6 +1,8 @@
+import { tr } from '../../i18n';
+import { t, ph } from '@lingui/core/macro';
 import { LUDO_BASE, ludoIsSafe, type LudoState } from '@veroplay/shared';
 import { useEffect, useState } from 'react';
-import { t } from '../../i18n';
+
 import { BASE_ORIGIN, COLOR_NAMES, HOME_COLUMN, TRACK, tokenPoint } from './geometry';
 import './ludo.css';
 
@@ -116,7 +118,7 @@ export function LudoBoard({ state, movable, onToken }: Props) {
             style={{ left: `${((x + shift) / 15) * 100}%`, top: `${(y / 15) * 100}%`, zIndex: canMove ? 3 : 2 }}
             disabled={!canMove}
             onClick={() => onToken(token)}
-            aria-label={t('Pedina {n} {color}', { n: token + 1, color: t(COLOR_NAMES[color]) })}
+            aria-label={t`Pedina ${ph({ n: token + 1 })} ${ph({ color: tr(COLOR_NAMES[color]) })}`}
           />
         );
       })}
@@ -170,7 +172,7 @@ export function LudoDice({ value, rolling, color, canRoll, onRoll }: DiceProps) 
       className={`ludo-dice c${color} ${rolling ? 'rolling' : ''} ${canRoll ? 'ready' : ''} ${value === null && !rolling ? 'idle' : ''}`}
       disabled={!canRoll || rolling}
       onClick={onRoll}
-      aria-label={canRoll ? t('Tira il dado') : t('Dado: {n}', { n: shown })}
+      aria-label={canRoll ? t`Tira il dado` : t`Dado: ${ph({ n: shown })}`}
     >
       {Array.from({ length: 9 }, (_, i) => (
         <span key={i} className={PIPS[shown].includes(i) ? 'pip' : ''} />

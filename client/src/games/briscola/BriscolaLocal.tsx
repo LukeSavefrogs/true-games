@@ -1,19 +1,10 @@
-import {
-  BRISCOLA_OPTIONS,
-  briscola,
-  briscolaCpuMove,
-  briscolaView,
-  defaultOptions,
-  type BriscolaState,
-  type BriscolaCard,
-  type GameOptions,
-  type PlayerId,
-} from '@veroplay/shared';
+import { t, ph } from '@lingui/core/macro';
+import { BRISCOLA_OPTIONS, briscola, briscolaCpuMove, briscolaView, defaultOptions, type BriscolaState, type BriscolaCard, type GameOptions, type PlayerId } from '@veroplay/shared';
 import { Hand } from 'lucide-react';
 import { useEffect, useState } from 'react';
 import type { LocalMode } from '..';
 import { GameOptionsForm } from '../../components/GameOptionsForm';
-import { listNames, t } from '../../i18n';
+import { listNames } from '../../i18n';
 import { BriscolaTable, TRICK_HOLD_MS } from './BriscolaTable';
 
 const CPU_DELAY = 800;
@@ -27,7 +18,7 @@ export function BriscolaLocal({ mode }: { mode: LocalMode }) {
     return (
       <div className="game-area bc-area">
         <div className="card stack center">
-          <h2>{vsCpu ? t('Quanti avversari?') : t('Quanti giocatori?')}</h2>
+          <h2>{vsCpu ? t`Quanti avversari?` : t`Quanti giocatori?`}</h2>
           <div className="row">
             {(vsCpu ? [1, 3] : [2, 4]).map((k) => (
               <button key={k} className="btn" style={{ minWidth: 64 }} onClick={() => setCount(k)}>
@@ -37,8 +28,8 @@ export function BriscolaLocal({ mode }: { mode: LocalMode }) {
           </div>
           <p className="hint">
             {vsCpu
-              ? t('Con 3 CPU giochi in coppia con quella di fronte a te.')
-              : t('In 4 si gioca a coppie: il 1° col 3°, il 2° col 4°.')}
+              ? t`Con 3 CPU giochi in coppia con quella di fronte a te.`
+              : t`In 4 si gioca a coppie: il 1° col 3°, il 2° col 4°.`}
           </p>
           <GameOptionsForm defs={BRISCOLA_OPTIONS} values={options} onChange={setOptions} />
         </div>
@@ -68,12 +59,12 @@ function BriscolaLocalGame({ ids, vsCpu, options, onChange }: GameProps) {
 
   const isCpu = (id: PlayerId) => id.startsWith('cpu');
   const name = (id: PlayerId) => {
-    if (id === 'tu') return t('Tu');
+    if (id === 'tu') return t`Tu`;
     if (isCpu(id)) {
       if (ids.length === 2) return 'CPU';
-      return id === 'cpu2' ? t('Compagno') : `CPU ${id.slice(3)}`;
+      return id === 'cpu2' ? t`Compagno` : `CPU ${id.slice(3)}`;
     }
-    return t('Giocatore {n}', { n: id.slice(1) });
+    return t`Giocatore ${ph({ n: id.slice(1) })}`;
   };
   const current = briscola.currentPlayer(state);
   const result = briscola.result(state);
@@ -112,8 +103,8 @@ function BriscolaLocalGame({ ids, vsCpu, options, onChange }: GameProps) {
   const hidden = !vsCpu && current !== null && revealed !== current;
   const cover = hidden ? (
     <button className="btn primary bc-pass" onClick={() => setRevealed(current)}>
-      <Hand size={20} /> {t('Passa il dispositivo a {name}', { name: name(current) })}
-      <small>{t('Tocca per vedere le carte')}</small>
+      <Hand size={20} /> {t`Passa il dispositivo a ${ph({ name: name(current) })}`}
+      <small>{t`Tocca per vedere le carte`}</small>
     </button>
   ) : undefined;
 
@@ -132,7 +123,7 @@ function BriscolaLocalGame({ ids, vsCpu, options, onChange }: GameProps) {
           </span>
         ))}
         <span>
-          {t('Pari')}: <b>{score.pari ?? 0}</b>
+          {t`Pari`}: <b>{score.pari ?? 0}</b>
         </span>
       </div>
       <BriscolaTable
@@ -145,13 +136,13 @@ function BriscolaLocalGame({ ids, vsCpu, options, onChange }: GameProps) {
       />
       {result && (
         <button className="btn primary" onClick={rematch}>
-          {t('Rivincita')}
+          {t`Rivincita`}
         </button>
       )}
       <button className="btn" onClick={onChange}>
-        {vsCpu ? t('Cambia numero di avversari') : t('Cambia numero di giocatori')}
+        {vsCpu ? t`Cambia numero di avversari` : t`Cambia numero di giocatori`}
       </button>
-      {vsCpu && <p className="hint">{t('Le partite contro la CPU non assegnano punti in classifica.')}</p>}
+      {vsCpu && <p className="hint">{t`Le partite contro la CPU non assegnano punti in classifica.`}</p>}
     </div>
   );
 }

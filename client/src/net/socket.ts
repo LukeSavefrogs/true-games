@@ -1,4 +1,5 @@
-import { msg, type Ack, type ClientToServer, type ServerToClient } from '@veroplay/shared';
+import { t } from '@lingui/core/macro';
+import { type Ack, type ClientToServer, type ServerToClient } from '@veroplay/shared';
 import { io, type Socket } from 'socket.io-client';
 import { getToken } from './storage';
 
@@ -15,7 +16,7 @@ export async function request<T extends object>(
   try {
     return await send(socket.timeout(5000));
   } catch {
-    return { ok: false, error: msg('Server non raggiungibile') };
+    return { ok: false, error: t`Server non raggiungibile` };
   }
 }
 

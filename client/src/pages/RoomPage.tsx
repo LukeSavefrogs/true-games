@@ -1,3 +1,5 @@
+import { Trans } from '@lingui/react/macro';
+import { t, plural, ph } from '@lingui/core/macro';
 import { getGame, POINTS } from '@veroplay/shared';
 import { ArrowLeft, Check, Crown, Eye, PartyPopper, Share2, Tv } from 'lucide-react';
 import { useState, type ReactNode } from 'react';
@@ -6,7 +8,7 @@ import { Avatar } from '../components/Avatar';
 import { GameOptionsForm } from '../components/GameOptionsForm';
 import { NameForm } from '../components/NameForm';
 import { findGame } from '../games';
-import { listNames, t, tn } from '../i18n';
+import { listNames, tr } from '../i18n';
 import { useAccount } from '../net/account';
 import { leaveRoom } from '../net/socket';
 import { getName } from '../net/storage';
@@ -19,7 +21,7 @@ export function RoomPage() {
   if (account === undefined) return null;
   // With an account the server always uses the username.
   const name = account ? account.username : guestName;
-  if (!name) return <NameForm onDone={setName} cta={t('Entra nella stanza')} />;
+  if (!name) return <NameForm onDone={setName} cta={t`Entra nella stanza`} />;
   // Guests can pick another name, e.g. if theirs belongs to an account.
   return <Room code={code.toUpperCase()} name={name} changeName={account ? undefined : () => setName('')} />;
 }
@@ -37,7 +39,7 @@ function Room({ code, name, changeName }: { code: string; name: string; changeNa
   async function share() {
     const url = `${location.origin}/room/${code}`;
     if (navigator.share) {
-      await navigator.share({ title: 'TRUESAVE', text: t('Gioca con me! Stanza {code}', { code }), url }).catch(() => {});
+      await navigator.share({ title: 'TRUESAVE', text: t`Gioca con me! Stanza ${code}`, url }).catch(() => {});
     } else {
       await navigator.clipboard?.writeText(url);
       setCopied(true);
@@ -48,11 +50,11 @@ function Room({ code, name, changeName }: { code: string; name: string; changeNa
   if (!room || !me) {
     return (
       <div className="card stack">
-        <p>{error ?? t('Connessione alla stanza…')}</p>
+        <p>{error ?? t`Connessione alla stanza…`}</p>
         {error && changeName && (
-          <button className="btn primary" onClick={changeName}>{t('Cambia nome')}</button>
+          <button className="btn primary" onClick={changeName}>{t`Cambia nome`}</button>
         )}
-        <button className="btn" onClick={exit}>{t('Torna indietro')}</button>
+        <button className="btn" onClick={exit}>{t`Torna indietro`}</button>
       </div>
     );
   }
@@ -75,47 +77,47 @@ function Room({ code, name, changeName }: { code: string; name: string; changeNa
   if (room.result) {
     const w = room.result.winners;
     banner =
-      w.length === 0 ? tn(POINTS.draw, 'Pareggio! +{n} punto', 'Pareggio! +{n} punti') :
-      w.includes(me) ? <>{tn(POINTS.win, 'Hai vinto! +{n} punto', 'Hai vinto! +{n} punti')} <PartyPopper size={20} /></> :
-      tn(w.length, 'Ha vinto {names}', 'Hanno vinto {names}', { names: listNames(w.map(playerName)) });
+      w.length === 0 ? plural(POINTS.draw, { one: `Pareggio! +# punto`, other: `Pareggio! +# punti` }) :
+      w.includes(me) ? <>{plural(POINTS.win, { one: `Hai vinto! +# punto`, other: `Hai vinto! +# punti` })} <PartyPopper size={20} /></> :
+      plural(w.length, { one: `Ha vinto ${ph({ names: listNames(w.map(playerName)) })}`, other: `Hanno vinto ${ph({ names: listNames(w.map(playerName)) })}` });
   }
 
   return (
     <>
       <div className="room-head">
         <button className="back" onClick={exit}>
-          <ArrowLeft size={18} /> {t('Esci')}
+          <ArrowLeft size={18} /> {t`Esci`}
         </button>
         <span className="muted with-icon">
-          {game && <game.icon size={16} />} {game && t(game.name)}
+          {game && <game.icon size={16} />} {game && tr(game.name)}
         </span>
         <span className="row">
-          <Link to={`/watch/${code}`} target="_blank" className="room-code" title={t('Apri lo schermo spettatore')}>
+          <Link to={`/watch/${code}`} target="_blank" className="room-code" title={t`Apri lo schermo spettatore`}>
             <Tv size={16} />
           </Link>
-          <button className="room-code" onClick={share} title={t('Condividi')}>
+          <button className="room-code" onClick={share} title={t`Condividi`}>
             {code} {copied ? <Check size={16} /> : <Share2 size={16} />}
           </button>
         </span>
       </div>
-      {!connected && <p className="error">{t('Connessione persa, riconnessione…')}</p>}
+      {!connected && <p className="error">{t`Connessione persa, riconnessione…`}</p>}
 
       <ul className="players">
         {room.players.map((p) => (
           <li key={p.id} className={p.connected ? '' : 'offline'}>
             <Avatar id={p.avatar} name={p.name} size={26} />
             {p.name}
-            {p.id === me && ` (${t('tu')})`}
-            {p.id === room.hostId && <Crown size={14} className="crown" aria-label={t('Host')} />}
+            {p.id === me && ` (${t`tu`})`}
+            {p.id === room.hostId && <Crown size={14} className="crown" aria-label={t`Host`} />}
           </li>
         ))}
         {Array.from({ length: Math.max(0, room.minPlayers - room.players.length) }, (_, i) => (
-          <li key={`empty-${i}`} className="empty">{t('In attesa…')}</li>
+          <li key={`empty-${i}`} className="empty">{t`In attesa…`}</li>
         ))}
       </ul>
       {room.spectators > 0 && (
         <p className="hint with-icon">
-          <Eye size={14} /> {tn(room.spectators, '{n} schermo spettatore', '{n} schermi spettatore')}
+          <Eye size={14} /> {plural(room.spectators, { one: `# schermo spettatore`, other: `# schermi spettatore` })}
         </p>
       )}
 
@@ -124,17 +126,15 @@ function Room({ code, name, changeName }: { code: string; name: string; changeNa
           {optionsForm}
           {enough ? (
             invalidPlayers ? (
-              <p className="error">{t(invalidPlayers)}</p>
+              <p className="error">{tr(invalidPlayers)}</p>
             ) : isHost ? (
-              <button className="btn primary" onClick={start}>{t('Inizia la partita')}</button>
+              <button className="btn primary" onClick={start}>{t`Inizia la partita`}</button>
             ) : (
-              <p>{t("In attesa che l'host avvii la partita…")}</p>
+              <p>{t`In attesa che l'host avvii la partita…`}</p>
             )
           ) : (
             <p>
-              {t('Condividi il codice {code} per invitare qualcuno.')
-                .split('{code}')
-                .flatMap((part, i) => (i === 0 ? [part] : [<b key={i}>{code}</b>, part]))}
+              <Trans>Condividi il codice <b>{code}</b> per invitare qualcuno.</Trans>
             </p>
           )}
         </div>
@@ -146,11 +146,11 @@ function Room({ code, name, changeName }: { code: string; name: string; changeNa
         <div className="card stack center">
           <p className="status done with-icon">{banner}</p>
           {optionsForm}
-          {invalidPlayers && <p className="error">{t(invalidPlayers)}</p>}
+          {invalidPlayers && <p className="error">{tr(invalidPlayers)}</p>}
           {isHost ? (
-            <button className="btn primary" onClick={start} disabled={!enough || !!invalidPlayers}>{t('Rivincita')}</button>
+            <button className="btn primary" onClick={start} disabled={!enough || !!invalidPlayers}>{t`Rivincita`}</button>
           ) : (
-            <p className="muted">{t("L'host può avviare la rivincita.")}</p>
+            <p className="muted">{t`L'host può avviare la rivincita.`}</p>
           )}
         </div>
       )}

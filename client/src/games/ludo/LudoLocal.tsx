@@ -1,7 +1,8 @@
+import { t } from '@lingui/core/macro';
 import { ludo, ludoCpuMove, type LudoMove, type LudoState, type PlayerId } from '@veroplay/shared';
 import { useEffect, useState } from 'react';
 import type { LocalMode } from '..';
-import { t } from '../../i18n';
+import { tr } from '../../i18n';
 import { DICE_MS } from './LudoBoard';
 import { LudoTable } from './LudoTable';
 import { COLOR_NAMES } from './geometry';
@@ -17,7 +18,7 @@ export function LudoLocal({ mode }: { mode: LocalMode }) {
     return (
       <div className="game-area ludo-area">
         <div className="card stack center">
-          <h2>{vsCpu ? t('Quanti avversari?') : t('Quanti giocatori?')}</h2>
+          <h2>{vsCpu ? t`Quanti avversari?` : t`Quanti giocatori?`}</h2>
           <div className="row">
             {options.map((n) => (
               <button key={n} className="btn" style={{ minWidth: 64 }} onClick={() => setCount(n)}>
@@ -26,7 +27,7 @@ export function LudoLocal({ mode }: { mode: LocalMode }) {
             ))}
           </div>
           <p className="hint">
-            {t('Serve un 6 per uscire, col 6 si ritira. Chi porta a casa tutte e 4 le pedine vince.')}
+            {t`Serve un 6 per uscire, col 6 si ritira. Chi porta a casa tutte e 4 le pedine vince.`}
           </p>
         </div>
       </div>
@@ -43,9 +44,9 @@ function LudoLocalGame({ ids, vsCpu, onChange }: { ids: PlayerId[]; vsCpu: boole
 
   const isCpu = (id: PlayerId) => id.startsWith('cpu');
   const name = (id: PlayerId) => {
-    if (id === 'tu') return t('Tu');
+    if (id === 'tu') return t`Tu`;
     if (isCpu(id)) return ids.length > 2 ? `CPU ${id.slice(3)}` : 'CPU';
-    return t(COLOR_NAMES[state.colors[state.players.indexOf(id)]]);
+    return tr(COLOR_NAMES[state.colors[state.players.indexOf(id)]]);
   };
   const current = ludo.currentPlayer(state);
 
@@ -84,13 +85,13 @@ function LudoLocalGame({ ids, vsCpu, onChange }: { ids: PlayerId[]; vsCpu: boole
       />
       {done && (
         <button className="btn primary" onClick={() => setState(ludo.setup(ids))}>
-          {t('Rivincita')}
+          {t`Rivincita`}
         </button>
       )}
       <button className="btn" onClick={onChange}>
-        {vsCpu ? t('Cambia numero di avversari') : t('Cambia numero di giocatori')}
+        {vsCpu ? t`Cambia numero di avversari` : t`Cambia numero di giocatori`}
       </button>
-      {vsCpu && <p className="hint">{t('Le partite contro la CPU non assegnano punti in classifica.')}</p>}
+      {vsCpu && <p className="hint">{t`Le partite contro la CPU non assegnano punti in classifica.`}</p>}
     </div>
   );
 }

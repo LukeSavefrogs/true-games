@@ -1,7 +1,8 @@
+import { t, plural, ph } from '@lingui/core/macro';
 import { AVATARS, isUnlocked, unlockProgress, type Progress, type Unlock } from '@veroplay/shared';
 import { Check, Lock } from 'lucide-react';
 import { useState } from 'react';
-import { t, tError, tn } from '../i18n';
+import { tError, tr } from '../i18n';
 import { changeAvatar } from '../net/account';
 import { Avatar } from './Avatar';
 
@@ -19,24 +20,24 @@ const NO_PROGRESS: Progress = { games: 0, wins: 0, playSeconds: 0, missions: [] 
 function formatMinutes(minutes: number) {
   const h = Math.floor(minutes / 60);
   const m = minutes % 60;
-  const hours = tn(h, '{n} ora', '{n} ore');
-  const mins = tn(m, '{n} minuto', '{n} minuti');
-  return h === 0 ? mins : m === 0 ? hours : t('{hours} e {minutes}', { hours, minutes: mins });
+  const hours = plural(h, { one: `# ora`, other: `# ore` });
+  const mins = plural(m, { one: `# minuto`, other: `# minuti` });
+  return h === 0 ? mins : m === 0 ? hours : t`${hours} e ${ph({ minutes: mins })}`;
 }
 
 /** How to unlock an avatar, for players. */
 function unlockHint(unlock: Unlock): string {
   switch (unlock.kind) {
     case 'free':
-      return t('Disponibile per tutti');
+      return t`Disponibile per tutti`;
     case 'games':
-      return tn(unlock.count, 'Gioca {n} partita online', 'Gioca {n} partite online');
+      return plural(unlock.count, { one: `Gioca # partita online`, other: `Gioca # partite online` });
     case 'wins':
-      return tn(unlock.count, 'Vinci {n} partita online', 'Vinci {n} partite online');
+      return plural(unlock.count, { one: `Vinci # partita online`, other: `Vinci # partite online` });
     case 'playtime':
-      return t('Gioca online per {time}', { time: formatMinutes(unlock.minutes) });
+      return t`Gioca online per ${ph({ time: formatMinutes(unlock.minutes) })}`;
     case 'mission':
-      return t(unlock.label);
+      return tr(unlock.label);
   }
 }
 
@@ -60,10 +61,10 @@ export function AvatarPicker({ username, current, progress }: Props) {
     <section className="card stack avatar-section">
       <h2 className="with-icon">
         Avatar{' '}
-        <small className="muted">{t('{n}/{total} sbloccati', { n: unlocked, total: AVATARS.length })}</small>
+        <small className="muted">{t`${ph({ n: unlocked })}/${ph({ total: AVATARS.length })} sbloccati`}</small>
       </h2>
       <p className="hint">
-        {t('Gioca online per sbloccarne di nuovi: contano le partite, le vittorie e il tempo di gioco.')}
+        {t`Gioca online per sbloccarne di nuovi: contano le partite, le vittorie e il tempo di gioco.`}
       </p>
       {error && <p className="error">{error}</p>}
       <div className="avatar-picker">
@@ -75,7 +76,7 @@ export function AvatarPicker({ username, current, progress }: Props) {
         >
           {current === null && <Badge selected />}
           <Avatar id={null} name={username} size={48} />
-          {t('Iniziale')}
+          {t`Iniziale`}
         </button>
         {AVATARS.map((a) => {
           const open = isUnlocked(a.unlock, p);
@@ -87,12 +88,12 @@ export function AvatarPicker({ username, current, progress }: Props) {
               className={`avatar-option ${selected ? 'selected' : ''} ${open ? '' : 'locked'}`}
               disabled={busy || !open}
               aria-pressed={selected}
-              title={open ? t(a.name) : unlockHint(a.unlock)}
+              title={open ? tr(a.name) : unlockHint(a.unlock)}
               onClick={() => void equip(a.id)}
             >
               {(selected || !open) && <Badge selected={selected} />}
-              <Avatar id={a.id} name={t(a.name)} size={48} />
-              {t(a.name)}
+              <Avatar id={a.id} name={tr(a.name)} size={48} />
+              {tr(a.name)}
               {!open && (
                 <>
                   <small>{unlockHint(a.unlock)}</small>

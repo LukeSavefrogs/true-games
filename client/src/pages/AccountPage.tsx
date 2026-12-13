@@ -1,3 +1,4 @@
+import { t, plural, ph } from '@lingui/core/macro';
 import type { Account, MsgParams, PlayerStats } from '@veroplay/shared';
 import { LogOut, Pencil, Trophy, UserRound } from 'lucide-react';
 import { useEffect, useRef, useState, type FormEvent } from 'react';
@@ -7,7 +8,7 @@ import { AvatarPicker } from '../components/AvatarPicker';
 import { LanguageChoice } from '../components/LanguagePicker';
 import { PasswordInput } from '../components/PasswordInput';
 import { findGame } from '../games';
-import { locale, t, tError, tn } from '../i18n';
+import { locale, tError, tr } from '../i18n';
 import { changeUsername, login, logout, register, useAccount } from '../net/account';
 import { request } from '../net/socket';
 
@@ -17,24 +18,24 @@ export function AccountPage() {
   const account = useAccount();
   const [tab, setTab] = useState<Tab>('login');
 
-  if (account === undefined) return <p className="muted">{t('Caricamento…')}</p>;
+  if (account === undefined) return <p className="muted">{t`Caricamento…`}</p>;
 
   if (account) return <Profile account={account} />;
 
   return (
     <>
       <h1 className="with-icon">
-        <UserRound size={30} /> {t('Account')}
+        <UserRound size={30} /> {t`Account`}
       </h1>
       <p className="muted">
-        {t("L'account è facoltativo: puoi giocare anche come ospite. Serve per ritrovare i tuoi punti su altri dispositivi.")}
+        {t`L'account è facoltativo: puoi giocare anche come ospite. Serve per ritrovare i tuoi punti su altri dispositivi.`}
       </p>
       <div className="segmented">
         <button className={tab === 'login' ? 'active' : ''} onClick={() => setTab('login')}>
-          {t('Accedi')}
+          {t`Accedi`}
         </button>
         <button className={tab === 'register' ? 'active' : ''} onClick={() => setTab('register')}>
-          {t('Registrati')}
+          {t`Registrati`}
         </button>
       </div>
       {tab === 'login' ? <LoginForm /> : <RegisterForm />}
@@ -71,7 +72,7 @@ function Profile({ account }: { account: Account }) {
           <Avatar id={account.avatar} name={account.username} size={88} />
           <h1 className="profile-name">
             {account.username}
-            <button className="icon-btn" aria-label={t('Cambia nome utente')} onClick={() => setEditing(true)}>
+            <button className="icon-btn" aria-label={t`Cambia nome utente`} onClick={() => setEditing(true)}>
               <Pencil size={16} />
             </button>
           </h1>
@@ -79,24 +80,22 @@ function Profile({ account }: { account: Account }) {
             {!stats
               ? '\u00a0'
               : total?.rank
-                ? tn(total.points, '#{rank} in classifica · {n} punto', '#{rank} in classifica · {n} punti', {
-                    rank: total.rank,
-                  })
-                : t('Gioca una partita online per entrare in classifica')}
+                ? t`#${ph({ rank: total.rank })} in classifica · ${plural(total.points, { one: '# punto', other: '# punti' })}`
+                : t`Gioca una partita online per entrare in classifica`}
           </p>
         </div>
         <div className="profile-stats">
           <div>
             <b>{stats ? games : '–'}</b>
-            <small>{t('partite')}</small>
+            <small>{t`partite`}</small>
           </div>
           <div>
             <b>{total ? total.wins : '–'}</b>
-            <small>{t('vittorie')}</small>
+            <small>{t`vittorie`}</small>
           </div>
           <div>
             <b>{total && games > 0 ? `${Math.round((total.wins / games) * 100)}%` : '–'}</b>
-            <small>{t('vinte')}</small>
+            <small>{t`vinte`}</small>
           </div>
         </div>
       </section>
@@ -105,8 +104,8 @@ function Profile({ account }: { account: Account }) {
         <section className="card profile-favorite">
           {favoriteUi ? <favoriteUi.icon size={28} /> : <Trophy size={28} />}
           <div>
-            <small className="muted">{t('Gioco preferito')}</small>
-            <b>{favoriteUi ? t(favoriteUi.name) : favorite.gameId}</b>
+            <small className="muted">{t`Gioco preferito`}</small>
+            <b>{favoriteUi ? tr(favoriteUi.name) : favorite.gameId}</b>
           </div>
           <b className="profile-favorite-points">{favorite.points} pt</b>
         </section>
@@ -117,11 +116,11 @@ function Profile({ account }: { account: Account }) {
       <LanguageSection />
 
       <p className="hint profile-meta">
-        {t('{email} · su TRUESAVE dal {date}', { email: account.email, date: formatDate(account.createdAt) })}
+        {t`${ph({ email: account.email })} · su TRUESAVE dal ${ph({ date: formatDate(account.createdAt) })}`}
       </p>
       {editing && <RenameDialog current={account.username} onClose={() => setEditing(false)} />}
       <button className="btn danger" onClick={() => void logout()}>
-        <LogOut size={18} /> {t("Esci dall'account")}
+        <LogOut size={18} /> {t`Esci dall'account`}
       </button>
     </>
   );
@@ -131,7 +130,7 @@ function Profile({ account }: { account: Account }) {
 function LanguageSection() {
   return (
     <section className="card stack">
-      <h2>{t('Lingua')}</h2>
+      <h2>{t`Lingua`}</h2>
       <LanguageChoice />
     </section>
   );
@@ -177,8 +176,8 @@ function RenameDialog({ current, onClose }: { current: string; onClose: () => vo
       }}
     >
       <form className="stack" onSubmit={submit}>
-        <h2>{t('Cambia nome utente')}</h2>
-        <label htmlFor="rename">{t('Nuovo nome utente')}</label>
+        <h2>{t`Cambia nome utente`}</h2>
+        <label htmlFor="rename">{t`Nuovo nome utente`}</label>
         <input
           id="rename"
           autoComplete="username"
@@ -191,10 +190,10 @@ function RenameDialog({ current, onClose }: { current: string; onClose: () => vo
         {error && <p className="error">{error}</p>}
         <div className="row">
           <button type="button" className="btn grow" onClick={onClose}>
-            {t('Annulla')}
+            {t`Annulla`}
           </button>
           <button className="btn primary grow" disabled={busy || !username.trim() || username.trim() === current}>
-            {t('Salva')}
+            {t`Salva`}
           </button>
         </div>
       </form>
@@ -236,7 +235,7 @@ function LoginForm() {
 
   return (
     <form className="card stack" onSubmit={submit}>
-      <label htmlFor="login">{t('Nome utente o email')}</label>
+      <label htmlFor="login">{t`Nome utente o email`}</label>
       <input
         id="login"
         autoComplete="username"
@@ -244,7 +243,7 @@ function LoginForm() {
         value={name}
         onChange={(e) => setName(e.target.value)}
       />
-      <label htmlFor="password">{t('Password')}</label>
+      <label htmlFor="password">{t`Password`}</label>
       <PasswordInput
         id="password"
         autoComplete="current-password"
@@ -253,18 +252,14 @@ function LoginForm() {
       />
       {error && <p className="error">{error}</p>}
       <button className="btn primary" disabled={busy || !name.trim() || !password}>
-        {t('Accedi')}
+        {t`Accedi`}
       </button>
       {guestGames > 0 ? (
         <p className="notice">
-          {tn(
-            guestGames,
-            'Hai giocato {n} partita come ospite su questo dispositivo: accedendo a un account esistente non verrà trasferita. Per tenerla, registrati.',
-            'Hai giocato {n} partite come ospite su questo dispositivo: accedendo a un account esistente non verranno trasferite. Per tenerle, registrati.',
-          )}
+          {plural(guestGames, { one: `Hai giocato # partita come ospite su questo dispositivo: accedendo a un account esistente non verrà trasferita. Per tenerla, registrati.`, other: `Hai giocato # partite come ospite su questo dispositivo: accedendo a un account esistente non verranno trasferite. Per tenerle, registrati.` })}
         </p>
       ) : (
-        <p className="muted">{t("I punti fatti come ospite su questo dispositivo restano all'ospite.")}</p>
+        <p className="muted">{t`I punti fatti come ospite su questo dispositivo restano all'ospite.`}</p>
       )}
     </form>
   );
@@ -277,7 +272,7 @@ function RegisterForm() {
   const { busy, error, submit } = useSubmit(() => register(username, email, password));
   return (
     <form className="card stack" onSubmit={submit}>
-      <label htmlFor="username">{t('Nome utente')}</label>
+      <label htmlFor="username">{t`Nome utente`}</label>
       <input
         id="username"
         autoComplete="username"
@@ -286,9 +281,9 @@ function RegisterForm() {
         value={username}
         onChange={(e) => setUsername(e.target.value)}
       />
-      <label htmlFor="email">{t('Email')}</label>
+      <label htmlFor="email">{t`Email`}</label>
       <input id="email" type="email" autoComplete="email" value={email} onChange={(e) => setEmail(e.target.value)} />
-      <label htmlFor="new-password">{t('Password (almeno 8 caratteri)')}</label>
+      <label htmlFor="new-password">{t`Password (almeno 8 caratteri)`}</label>
       <PasswordInput
         id="new-password"
         autoComplete="new-password"
@@ -297,9 +292,9 @@ function RegisterForm() {
       />
       {error && <p className="error">{error}</p>}
       <button className="btn primary" disabled={busy || !username.trim() || !email.trim() || password.length < 8}>
-        {t('Crea account')}
+        {t`Crea account`}
       </button>
-      <p className="muted">{t('I punti già fatti su questo dispositivo passano al tuo account.')}</p>
+      <p className="muted">{t`I punti già fatti su questo dispositivo passano al tuo account.`}</p>
     </form>
   );
 }

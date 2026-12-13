@@ -1,11 +1,12 @@
-import { msg, type ScartinoCard as Card } from '@veroplay/shared';
+import { t, ph, msg } from '@lingui/core/macro';
+import { type ScartinoCard as Card } from '@veroplay/shared';
 import { Ban, Palette, Repeat2 } from 'lucide-react';
 import type { CSSProperties, ReactNode } from 'react';
-import { t } from '../../i18n';
+import { tr } from '../../i18n';
 import './scartino.css';
 
 /** Color names: Italian keys, translate them with `t()` when shown. */
-export const COLOR_NAMES = [msg('viola'), msg('rosa'), msg('ciano'), msg('arancio')] as const;
+export const COLOR_NAMES = [msg`viola`, msg`rosa`, msg`ciano`, msg`arancio`] as const;
 
 /** Each color also has a shape, to tell them apart without colors. */
 export function ColorShape({ color, size = 12 }: { color: number; size?: number }) {
@@ -23,14 +24,14 @@ export function ColorShape({ color, size = 12 }: { color: number; size?: number 
 }
 
 export function cardName(c: Card): string {
-  const color = c.color === null ? '' : t(COLOR_NAMES[c.color]);
+  const color = c.color === null ? '' : tr(COLOR_NAMES[c.color]);
   switch (c.face) {
-    case 'salta': return t('Salta {color}', { color }).trim();
-    case 'inverti': return t('Inverti {color}', { color }).trim();
-    case 'pesca2': return t('Pesca 2 {color}', { color }).trim();
-    case 'cambia': return t('Cambia colore');
-    case 'cambia4': return t('Cambia colore + Pesca 4');
-    default: return t('{n} {color}', { n: c.face, color }).trim();
+    case 'salta': return t`Salta ${color}`.trim();
+    case 'inverti': return t`Inverti ${color}`.trim();
+    case 'pesca2': return t`Pesca 2 ${color}`.trim();
+    case 'cambia': return t`Cambia colore`;
+    case 'cambia4': return t`Cambia colore + Pesca 4`;
+    default: return t`${ph({ n: c.face })} ${color}`.trim();
   }
 }
 

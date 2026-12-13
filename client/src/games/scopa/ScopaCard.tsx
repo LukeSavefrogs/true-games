@@ -1,8 +1,9 @@
-import { msg, type ScopaCard as Card, type ScopaSuit } from '@veroplay/shared';
+import { msg } from '@lingui/core/macro';
+import { type ScopaCard as Card, type ScopaSuit } from '@veroplay/shared';
 import { cardImage, piacentinaName } from '../../components/cards/piacentine';
 
 /** Short rank labels: Fante, Cavallo and Re are translated at render. */
-export const RANK_LABEL = ['', 'A', '2', '3', '4', '5', '6', '7', msg('F'), msg('C'), msg('R')];
+export const RANK_LABEL = ['', 'A', '2', '3', '4', '5', '6', '7', msg`F`, msg`C`, msg`R`];
 export const cardName = (c: Card) => piacentinaName(c.suit, c.rank);
 export const cardKey = (c: Card) => `${c.rank}${c.suit}`;
 

@@ -1,4 +1,6 @@
-import { msg, type GameId, type PlayerId, type RoomView } from '@veroplay/shared';
+import type { MessageDescriptor } from '@lingui/core';
+import { msg } from '@lingui/core/macro';
+import { type GameId, type PlayerId, type RoomView } from '@veroplay/shared';
 import { Dices, GalleryHorizontalEnd, Grid3x3, HandGrab, Layers, Spade, type LucideIcon } from 'lucide-react';
 import type { ComponentType } from 'react';
 import { BriscolaLocal } from './briscola/BriscolaLocal';
@@ -26,10 +28,10 @@ export interface OnlineGameProps {
 /** `name`, `tagline` and `players` are Italian keys: show them with `t()`. */
 export interface GameUi {
   id: GameId;
-  name: string;
+  name: MessageDescriptor;
   icon: LucideIcon;
-  tagline: string;
-  players: string;
+  tagline: MessageDescriptor;
+  players: MessageDescriptor;
   /** When the game was added to the platform (ISO date), for "Più recenti". */
   addedAt: string;
   localModes: LocalMode[];
@@ -41,10 +43,10 @@ export interface GameUi {
 export const gameList: GameUi[] = [
   {
     id: 'tris',
-    name: msg('Tris'),
+    name: msg`Tris`,
     icon: Grid3x3,
-    tagline: msg('Tre in fila e hai vinto.'),
-    players: msg('2 giocatori'),
+    tagline: msg`Tre in fila e hai vinto.`,
+    players: msg`2 giocatori`,
     addedAt: '2026-12-12T21:22:00+01:00',
     localModes: ['local', 'cpu'],
     Local: TrisLocal,
@@ -52,10 +54,10 @@ export const gameList: GameUi[] = [
   },
   {
     id: 'ludo',
-    name: msg('Ludo'),
+    name: msg`Ludo`,
     icon: Dices,
-    tagline: msg('Tira il dado e porta a casa le tue pedine.'),
-    players: msg('2–4 giocatori'),
+    tagline: msg`Tira il dado e porta a casa le tue pedine.`,
+    players: msg`2–4 giocatori`,
     addedAt: '2026-12-12T21:50:42+01:00',
     localModes: ['local', 'cpu'],
     Local: LudoLocal,
@@ -63,10 +65,10 @@ export const gameList: GameUi[] = [
   },
   {
     id: 'rubamazzo',
-    name: msg('Rubamazzo'),
+    name: msg`Rubamazzo`,
     icon: HandGrab,
-    tagline: msg('Gioca la carta giusta e ruba il mazzetto agli altri.'),
-    players: msg('2–4 giocatori'),
+    tagline: msg`Gioca la carta giusta e ruba il mazzetto agli altri.`,
+    players: msg`2–4 giocatori`,
     addedAt: '2026-12-12T23:13:17+01:00',
     localModes: ['local', 'cpu'],
     Local: RubamazzoLocal,
@@ -74,10 +76,10 @@ export const gameList: GameUi[] = [
   },
   {
     id: 'scopa',
-    name: msg('Scopa'),
+    name: msg`Scopa`,
     icon: Layers,
-    tagline: msg('Prendi le carte dalla tavola e fai scopa.'),
-    players: msg('2 o 4 giocatori'),
+    tagline: msg`Prendi le carte dalla tavola e fai scopa.`,
+    players: msg`2 o 4 giocatori`,
     addedAt: '2026-12-12T23:14:20+01:00',
     localModes: ['local', 'cpu'],
     Local: ScopaLocal,
@@ -85,10 +87,10 @@ export const gameList: GameUi[] = [
   },
   {
     id: 'briscola',
-    name: msg('Briscola'),
+    name: msg`Briscola`,
     icon: Spade,
-    tagline: msg('Il classico con le carte italiane: supera i 60 punti.'),
-    players: msg('2 o 4 giocatori (a coppie)'),
+    tagline: msg`Il classico con le carte italiane: supera i 60 punti.`,
+    players: msg`2 o 4 giocatori (a coppie)`,
     addedAt: '2026-12-12T23:15:31+01:00',
     localModes: ['local', 'cpu'],
     Local: BriscolaLocal,
@@ -96,10 +98,10 @@ export const gameList: GameUi[] = [
   },
   {
     id: 'scartino',
-    name: msg('Scartino'),
+    name: msg`Scartino`,
     icon: GalleryHorizontalEnd,
-    tagline: msg('Scarta per colore o numero e grida «Scartino!».'),
-    players: msg('2–6 giocatori'),
+    tagline: msg`Scarta per colore o numero e grida «Scartino!».`,
+    players: msg`2–6 giocatori`,
     addedAt: '2026-12-12T23:16:15+01:00',
     localModes: ['local', 'cpu'],
     Local: ScartinoLocal,

@@ -1,15 +1,16 @@
-import { msg, type Cell, type Mark } from '@veroplay/shared';
+import { t, ph, msg } from '@lingui/core/macro';
+import { type Cell, type Mark } from '@veroplay/shared';
 import { Circle, X } from 'lucide-react';
-import { t } from '../../i18n';
+import { tr } from '../../i18n';
 
 /** Italian keys: translate with t() at render. */
-export const MARK_NAMES = [msg('croce'), msg('cerchio')] as const;
+export const MARK_NAMES = [msg`croce`, msg`cerchio`] as const;
 
 export const markColor = (mark: number) => (mark === 0 ? 'var(--x)' : mark === 1 ? 'var(--o)' : 'transparent');
 
 export function MarkIcon({ mark, size = 18 }: { mark: Mark; size?: number }) {
   const Icon = mark === 0 ? X : Circle;
-  return <Icon size={size} strokeWidth={mark === 0 ? 3 : 2.6} className={`mark-${mark}`} aria-label={t(MARK_NAMES[mark])} />;
+  return <Icon size={size} strokeWidth={mark === 0 ? 3 : 2.6} className={`mark-${mark}`} aria-label={tr(MARK_NAMES[mark])} />;
 }
 
 interface Props {
@@ -31,7 +32,7 @@ export function TrisBoard({ board, winLine, disabled, onPlay, halo }: Props) {
           disabled={disabled || c !== null}
           onClick={() => onPlay(i)}
           aria-label={
-            c !== null ? t('Casella {n}: {mark}', { n: i + 1, mark: t(MARK_NAMES[c]) }) : t('Casella {n}', { n: i + 1 })
+            c !== null ? t`Casella ${ph({ n: i + 1 })}: ${ph({ mark: tr(MARK_NAMES[c]) })}` : t`Casella ${ph({ n: i + 1 })}`
           }
         >
           {c !== null && <MarkIcon mark={c} size={64} />}

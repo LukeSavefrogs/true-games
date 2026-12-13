@@ -1,21 +1,9 @@
-import {
-  sameCard,
-  SCOPA_TARGET,
-  scopaCaptureOptions,
-  scopaCountsAsScopa,
-  scopaIsAceSweep,
-  SCOPA_OPTIONS,
-  scopaCurrent,
-  scopaSide,
-  type ScopaCard,
-  type ScopaMove,
-  type ScopaSummary,
-  type ScopaView,
-} from '@veroplay/shared';
+import { t, ph } from '@lingui/core/macro';
+import { sameCard, SCOPA_TARGET, scopaCaptureOptions, scopaCountsAsScopa, scopaIsAceSweep, SCOPA_OPTIONS, scopaCurrent, scopaSide, type ScopaCard, type ScopaMove, type ScopaSummary, type ScopaView } from '@veroplay/shared';
 import { Brush, Check, Layers, X } from 'lucide-react';
 import { useEffect, useRef, useState, type ReactNode } from 'react';
 import { CardBack, cardKey, cardName, RANK_LABEL, ScopaCardView, SuitIcon } from './ScopaCard';
-import { listNames, t } from '../../i18n';
+import { listNames, tr } from '../../i18n';
 import './scopa.css';
 
 export const sideColor = (side: number) => (side === 0 ? 'var(--x)' : 'var(--o)');
@@ -63,7 +51,7 @@ export function ScopaTable({ view, name, canPlay, onMove, handCover }: Props) {
   const take = options[picked?.option ?? 0] ?? [];
   const inTake = (c: ScopaCard) => take.some((t) => sameCard(t, c));
   const lastPlay = view.deckCount === 0 && view.handCounts.reduce((a, b) => a + b, 0) === 1;
-  const variants = SCOPA_OPTIONS.filter((o) => view.options[o.id]).map((o) => t(o.label));
+  const variants = SCOPA_OPTIONS.filter((o) => view.options[o.id]).map((o) => tr(o.label));
 
   function pickHand(card: ScopaCard) {
     if (!canPlay) return;
@@ -83,14 +71,14 @@ export function ScopaTable({ view, name, canPlay, onMove, handCover }: Props) {
     if (!picked) return '';
     if (!take.length) {
       const card = cardName(picked.card);
-      return captures.length ? t('Scegli di non prendere: cali {card}', { card }) : t('Nessuna presa: cali {card}', { card });
+      return captures.length ? t`Scegli di non prendere: cali ${card}` : t`Nessuna presa: cali ${card}`;
     }
     const cards = listNames(take.map(cardName));
-    const text = options.length > 1 ? t('Scegli la presa e conferma: prendi {cards}', { cards }) : t('Prendi {cards}', { cards });
+    const text = options.length > 1 ? t`Scegli la presa e conferma: prendi ${cards}` : t`Prendi ${cards}`;
     if (scopaCountsAsScopa(view.options, picked.card, take, view.table.filter((c) => !inTake(c)), lastPlay)) {
-      return `${text} — ${t('Scopa!')}`;
+      return `${text} — ${t`Scopa!`}`;
     }
-    return scopaIsAceSweep(view.options, picked.card, take) ? `${text} ${t('(asso piglia tutto)')}` : text;
+    return scopaIsAceSweep(view.options, picked.card, take) ? `${text} ${t`(asso piglia tutto)`}` : text;
   }
 
   function confirm() {
@@ -113,12 +101,12 @@ export function ScopaTable({ view, name, canPlay, onMove, handCover }: Props) {
             <span className="sp-score-name">{sideName(view, name, side)}</span>
             <b>{view.scores[side]}</b>
             <span className="muted">
-              {t('prese {captures} · scope {sweeps}', { captures: view.captureCounts[side], sweeps: view.scope[side] })}
+              {t`prese ${ph({ captures: view.captureCounts[side] })} · scope ${ph({ sweeps: view.scope[side] })}`}
             </span>
           </div>
         ))}
         <span className="sp-round muted">
-          {t('Smazzata {round} · si gioca a {target}', { round: view.round, target: SCOPA_TARGET })}
+          {t`Smazzata ${ph({ round: view.round })} · si gioca a ${ph({ target: SCOPA_TARGET })}`}
           {variants.length > 0 && <> · {variants.join(', ')}</>}
         </span>
       </div>
@@ -130,14 +118,14 @@ export function ScopaTable({ view, name, canPlay, onMove, handCover }: Props) {
       </div>
 
       <div className="sp-board turn-halo" style={{ ['--turn-color' as string]: turnSeat !== null ? sideColor(scopaSide(turnSeat)) : undefined }}>
-        <div className="sp-deck" title={t('Carte nel mazzo')}>
+        <div className="sp-deck" title={t`Carte nel mazzo`}>
           {view.deckCount > 0 ? <CardBack small /> : <span className="sp-card small sp-empty" />}
           <span className="with-icon muted">
             <Layers size={13} /> {view.deckCount}
           </span>
         </div>
         <div className="sp-table">
-          {view.table.length === 0 && <span className="muted sp-empty-table">{t('Tavola vuota')}</span>}
+          {view.table.length === 0 && <span className="muted sp-empty-table">{t`Tavola vuota`}</span>}
           {view.table.map((c) => (
             <ScopaCardView
               key={cardKey(c)}
@@ -155,7 +143,7 @@ export function ScopaTable({ view, name, canPlay, onMove, handCover }: Props) {
       {me !== null && (
         <div className={`sp-me ${me === turnSeat ? 'active' : ''}`} style={{ ['--side' as string]: sideColor(scopaSide(me)) }}>
           <span className="sp-seat-name">
-            {name(me)} {teams && <span className="muted">· {t('in coppia con {name}', { name: name((me + 2) % 4) })}</span>}
+            {name(me)} {teams && <span className="muted">· {t`in coppia con ${ph({ name: name((me + 2) % 4) })}`}</span>}
           </span>
           {handCover ?? (
             <div className="sp-hand">
@@ -168,16 +156,16 @@ export function ScopaTable({ view, name, canPlay, onMove, handCover }: Props) {
                   disabled={!canPlay}
                 />
               ))}
-              {view.hand?.length === 0 && <span className="muted">{t('Nessuna carta')}</span>}
+              {view.hand?.length === 0 && <span className="muted">{t`Nessuna carta`}</span>}
             </div>
           )}
-          {canPlay && !picked && !handCover && <p className="hint">{t('Tocca una carta da giocare.')}</p>}
+          {canPlay && !picked && !handCover && <p className="hint">{t`Tocca una carta da giocare.`}</p>}
         </div>
       )}
       {picked && (
         <div className="sp-actions card" ref={actions}>
           {options.length > 1 && (
-            <div className="sp-options" role="radiogroup" aria-label={t('Scegli la presa')}>
+            <div className="sp-options" role="radiogroup" aria-label={t`Scegli la presa`}>
               {options.map((o, i) => (
                 <button
                   key={i}
@@ -186,10 +174,10 @@ export function ScopaTable({ view, name, canPlay, onMove, handCover }: Props) {
                   className={`btn small ${i === picked.option ? 'primary' : ''}`}
                   onClick={() => setPicked({ ...picked, option: i })}
                 >
-                  {o.length === 0 && t('Cala')}
+                  {o.length === 0 && t`Cala`}
                   {o.map((c, k) => (
                     <span key={cardKey(c)} className="with-icon sp-chip-card">
-                      {k > 0 && '+'} {t(RANK_LABEL[c.rank])}
+                      {k > 0 && '+'} {tr(RANK_LABEL[c.rank])}
                       <SuitIcon suit={c.suit} size={14} />
                     </span>
                   ))}
@@ -202,10 +190,10 @@ export function ScopaTable({ view, name, canPlay, onMove, handCover }: Props) {
           </p>
           <div className="row">
             <button className="btn" onClick={() => setPicked(null)}>
-              <X size={16} /> {t('Annulla')}
+              <X size={16} /> {t`Annulla`}
             </button>
             <button className="btn primary" onClick={confirm}>
-              {take.length ? <Check size={16} /> : <Brush size={16} />} {take.length ? t('Prendi') : t('Cala')}
+              {take.length ? <Check size={16} /> : <Brush size={16} />} {take.length ? t`Prendi` : t`Cala`}
             </button>
           </div>
         </div>
@@ -221,7 +209,7 @@ function Seat({ view, seat, name, teams, active }: { view: ScopaView; seat: numb
   return (
     <div className={`sp-seat ${active ? 'active' : ''}`} style={{ ['--side' as string]: sideColor(side) }}>
       <span className="sp-seat-name">{name}</span>
-      {partner && <span className="sp-partner muted">{t('compagno')}</span>}
+      {partner && <span className="sp-partner muted">{t`compagno`}</span>}
       <span className="sp-backs">
         {Array.from({ length: view.handCounts[seat] }, (_, i) => (
           <CardBack key={i} small />
@@ -234,14 +222,14 @@ function Seat({ view, seat, name, teams, active }: { view: ScopaView; seat: numb
 
 function LastMove({ view, name }: { view: ScopaView; name: (seat: number) => string }) {
   const last = view.last;
-  if (!last) return <p className="sp-last muted">{t('Nuova smazzata: inizia {name}.', { name: name(view.turn) })}</p>;
+  if (!last) return <p className="sp-last muted">{t`Nuova smazzata: inizia ${ph({ name: name(view.turn) })}.`}</p>;
   return (
     <p className="sp-last" key={`${view.round}-${cardKey(last.card)}`}>
       {last.seat === view.seat ? (
-        <b>{last.taken.length ? t('Hai preso') : t('Hai calato')}</b>
+        <b>{last.taken.length ? t`Hai preso` : t`Hai calato`}</b>
       ) : (
         <>
-          <b>{name(last.seat)}</b> {last.taken.length ? t('prende') : t('cala')}
+          <b>{name(last.seat)}</b> {last.taken.length ? t`prende` : t`cala`}
         </>
       )}
       {last.taken.length > 0 && (
@@ -251,11 +239,11 @@ function LastMove({ view, name }: { view: ScopaView; name: (seat: number) => str
           ))}
         </span>
       )}
-      {last.taken.length ? t('con') : ''}
+      {last.taken.length ? t`con` : ''}
       <span className="sp-mini">
         <ScopaCardView card={last.card} small />
       </span>
-      {last.scopa && <b className="sp-scopa">{t('Scopa!')}</b>}
+      {last.scopa && <b className="sp-scopa">{t`Scopa!`}</b>}
     </p>
   );
 }
@@ -271,22 +259,22 @@ export function SummaryDialog({ view, name, onClose }: { view: ScopaView; name: 
   const s = view.summary!;
   const award = (k: keyof ScopaSummary['awards'], side: number) => (s.awards[k] === side ? 1 : 0);
   const rows: [string, (side: number) => ReactNode][] = [
-    [t('Carte'), (i) => <>{s.sides[i].cards} <Pt n={award('carte', i)} /></>],
-    [t('Denari'), (i) => <>{s.sides[i].denari} <Pt n={award('denari', i)} /></>],
-    [t('Settebello'), (i) => <>{s.sides[i].settebello ? t('sì') : '—'} <Pt n={award('settebello', i)} /></>],
-    [t('Primiera'), (i) => <>{s.sides[i].primiera || '—'} <Pt n={award('primiera', i)} /></>],
-    [t('Scope'), (i) => <>{s.sides[i].scope} <Pt n={s.sides[i].scope} /></>],
+    [t`Carte`, (i) => <>{s.sides[i].cards} <Pt n={award('carte', i)} /></>],
+    [t`Denari`, (i) => <>{s.sides[i].denari} <Pt n={award('denari', i)} /></>],
+    [t`Settebello`, (i) => <>{s.sides[i].settebello ? t`sì` : '—'} <Pt n={award('settebello', i)} /></>],
+    [t`Primiera`, (i) => <>{s.sides[i].primiera || '—'} <Pt n={award('primiera', i)} /></>],
+    [t`Scope`, (i) => <>{s.sides[i].scope} <Pt n={s.sides[i].scope} /></>],
     ...(view.options.napola
-      ? [[t('Napola'), (i: number) => <>{s.sides[i].napola ? (s.sides[i].napola === 10 ? t('tutti i denari!') : t('fino al {n}', { n: s.sides[i].napola })) : '—'} <Pt n={s.sides[i].napola} /></>] as [string, (side: number) => ReactNode]]
+      ? [[t`Napola`, (i: number) => <>{s.sides[i].napola ? (s.sides[i].napola === 10 ? t`tutti i denari!` : t`fino al ${ph({ n: s.sides[i].napola })}`) : '—'} <Pt n={s.sides[i].napola} /></>] as [string, (side: number) => ReactNode]]
       : []),
-    [t('Punti smazzata'), (i) => <b>{s.sides[i].points}</b>],
-    [t('Totale'), (i) => <b className="sp-total">{s.scores[i]}</b>],
+    [t`Punti smazzata`, (i) => <b>{s.sides[i].points}</b>],
+    [t`Totale`, (i) => <b className="sp-total">{s.scores[i]}</b>],
   ];
   const done = view.winner !== null;
   return (
-    <div className="sp-overlay" role="dialog" aria-modal aria-label={t('Fine smazzata {round}', { round: s.round })}>
+    <div className="sp-overlay" role="dialog" aria-modal aria-label={t`Fine smazzata ${ph({ round: s.round })}`}>
       <div className="card sp-summary stack">
-        <h2>{done ? t('Fine partita') : t('Fine smazzata {round}', { round: s.round })}</h2>
+        <h2>{done ? t`Fine partita` : t`Fine smazzata ${ph({ round: s.round })}`}</h2>
         <table>
           <thead>
             <tr>
@@ -310,17 +298,11 @@ export function SummaryDialog({ view, name, onClose }: { view: ScopaView; name: 
         </table>
         <p className="hint">
           {view.options.napola
-            ? t(
-                'Punti: più di 20 carte, più di 5 denari, settebello, primiera (serve almeno una carta per seme), napola e ogni scopa. Vince chi arriva per primo a {target}; se si è pari si continua.',
-                { target: SCOPA_TARGET },
-              )
-            : t(
-                'Punti: più di 20 carte, più di 5 denari, settebello, primiera (serve almeno una carta per seme) e ogni scopa. Vince chi arriva per primo a {target}; se si è pari si continua.',
-                { target: SCOPA_TARGET },
-              )}
+            ? t`Punti: più di 20 carte, più di 5 denari, settebello, primiera (serve almeno una carta per seme), napola e ogni scopa. Vince chi arriva per primo a ${ph({ target: SCOPA_TARGET })}; se si è pari si continua.`
+            : t`Punti: più di 20 carte, più di 5 denari, settebello, primiera (serve almeno una carta per seme) e ogni scopa. Vince chi arriva per primo a ${ph({ target: SCOPA_TARGET })}; se si è pari si continua.`}
         </p>
         <button className="btn primary" onClick={onClose} autoFocus>
-          {done ? t('Chiudi') : t('Continua')}
+          {done ? t`Chiudi` : t`Continua`}
         </button>
       </div>
     </div>

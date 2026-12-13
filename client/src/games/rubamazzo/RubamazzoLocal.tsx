@@ -1,18 +1,10 @@
-import {
-  defaultOptions,
-  rubamazzo,
-  rubamazzoCpuMove,
-  type GameOptions,
-  type PlayerId,
-  type RubamazzoMove,
-  type RubamazzoState,
-  type RubamazzoView,
-} from '@veroplay/shared';
+import { t, ph } from '@lingui/core/macro';
+import { defaultOptions, rubamazzo, rubamazzoCpuMove, type GameOptions, type PlayerId, type RubamazzoMove, type RubamazzoState, type RubamazzoView } from '@veroplay/shared';
 import { Hand } from 'lucide-react';
 import { useEffect, useState } from 'react';
 import type { LocalMode } from '..';
 import { GameOptionsForm } from '../../components/GameOptionsForm';
-import { t } from '../../i18n';
+
 import { RubamazzoTable } from './RubamazzoTable';
 
 const CPU_DELAY = 1000;
@@ -29,7 +21,7 @@ export function RubamazzoLocal({ mode }: { mode: LocalMode }) {
     return (
       <div className="game-area rm-area">
         <div className="card stack center">
-          <h2>{vsCpu ? t('Quanti avversari?') : t('Quanti giocatori?')}</h2>
+          <h2>{vsCpu ? t`Quanti avversari?` : t`Quanti giocatori?`}</h2>
           <div className="row">
             {options.map((n) => (
               <button key={n} className="btn" style={{ minWidth: 64 }} onClick={() => setCount(n)}>
@@ -38,9 +30,7 @@ export function RubamazzoLocal({ mode }: { mode: LocalMode }) {
             ))}
           </div>
           <p className="hint">
-            {t(
-              'Gioca una carta: se è uguale alla cima del mazzetto di un avversario glielo rubi, se è uguale a una carta in tavola la prendi. Vince chi finisce con il mazzetto più grande.',
-            )}
+            {t`Gioca una carta: se è uguale alla cima del mazzetto di un avversario glielo rubi, se è uguale a una carta in tavola la prendi. Vince chi finisce con il mazzetto più grande.`}
           </p>
           <GameOptionsForm defs={rubamazzo.options ?? []} values={rules} onChange={setRules} />
         </div>
@@ -70,9 +60,9 @@ function RubamazzoLocalGame({ ids, rules, vsCpu, onChange }: GameProps) {
 
   const isCpu = (id: PlayerId) => id.startsWith('cpu');
   const name = (id: PlayerId) => {
-    if (id === 'tu') return t('Tu');
-    if (isCpu(id)) return ids.length > 2 ? t('CPU {n}', { n: id.slice(3) }) : t('CPU');
-    return t('Giocatore {n}', { n: id.slice(1) });
+    if (id === 'tu') return t`Tu`;
+    if (isCpu(id)) return ids.length > 2 ? t`CPU ${ph({ n: id.slice(3) })}` : t`CPU`;
+    return t`Giocatore ${ph({ n: id.slice(1) })}`;
   };
   const current = rubamazzo.currentPlayer(state);
   // Against the CPU you always see your own hand; on the same device, the hand of whoever is playing.
@@ -115,8 +105,8 @@ function RubamazzoLocalGame({ ids, rules, vsCpu, onChange }: GameProps) {
   const cover = hidden ? (
     <button className="rm-pass" onClick={() => setRevealed(current)}>
       <Hand size={28} />
-      <b>{t('Passa il dispositivo a {name}', { name: name(current) })}</b>
-      <span className="hint">{t('Tocca qui per vedere le carte')}</span>
+      <b>{t`Passa il dispositivo a ${ph({ name: name(current) })}`}</b>
+      <span className="hint">{t`Tocca qui per vedere le carte`}</span>
     </button>
   ) : undefined;
 
@@ -131,7 +121,7 @@ function RubamazzoLocalGame({ ids, rules, vsCpu, onChange }: GameProps) {
         ))}
         {(score.pari ?? 0) > 0 && (
           <span>
-            {t('Pari')}: <b>{score.pari}</b>
+            {t`Pari`}: <b>{score.pari}</b>
           </span>
         )}
       </div>
@@ -146,13 +136,13 @@ function RubamazzoLocalGame({ ids, rules, vsCpu, onChange }: GameProps) {
       />
       {done && (
         <button className="btn primary" onClick={rematch}>
-          {t('Rivincita')}
+          {t`Rivincita`}
         </button>
       )}
       <button className="btn" onClick={onChange}>
-        {vsCpu ? t('Cambia avversari o regole') : t('Cambia giocatori o regole')}
+        {vsCpu ? t`Cambia avversari o regole` : t`Cambia giocatori o regole`}
       </button>
-      {vsCpu && <p className="hint">{t('Le partite contro la CPU non assegnano punti in classifica.')}</p>}
+      {vsCpu && <p className="hint">{t`Le partite contro la CPU non assegnano punti in classifica.`}</p>}
     </div>
   );
 }
