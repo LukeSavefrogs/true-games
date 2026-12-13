@@ -17,6 +17,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   computer (practice), with secret choices revealed together. Options for
   Lizard & Spock, consecutive wins, no repeats, best of 3/5/7 rounds and a
   10-second timer.
+- Nomi, Cose, Città: 1 vs 1 online (with points) or against the computer
+  (practice), always timed (30/60/90 seconds, 3/5/7 letters). Choice of
+  categories (four classic plus Jobs, Food, Celebrities, Colors), optional
+  STOP button and automatic word check with 10/5/0 points.
 - Watercolor illustration for every game, shown in the catalogue cards and
   on the game page.
 - Illustrated rules for every game, in three sections (goal, how to play,

@@ -31,7 +31,9 @@ Le reazioni rapide (emoji e frasi preimpostate, `shared/src/reactions.ts`) funzi
 
 Le varianti (`options`) sono sì/no oppure una scelta tra più valori (`choices`). Un gioco può avere limiti di tempo: `deadline` dice quando scade il prossimo e il server applica `expire` (ad esempio una lettera non scelta in tempo nell'Impiccato). Nel client il tempo rimasto si mostra con `TimerChip` e `useCountdown` (`client/src/components/TimerChip.tsx`).
 
-Nei giochi a mosse simultanee (Impiccato in sfida, Sasso, Carta, Forbice) `currentPlayer` restituisce `null` e `checkMove` decide chi può muovere; `playerView` nasconde le scelte non ancora rivelate. Se l'ultima mossa ha un'animazione (la rivelazione dei simboli in Sasso, Carta, Forbice), `endDelayMs` in `client/src/games/index.ts` fa aspettare la schermata di fine partita online.
+Nei giochi a mosse simultanee (Impiccato in sfida, Sasso, Carta, Forbice, Nomi, Cose, Città) `currentPlayer` restituisce `null` e `checkMove` decide chi può muovere; `playerView` nasconde le scelte non ancora rivelate. Se l'ultima mossa ha un'animazione (la rivelazione dei simboli in Sasso, Carta, Forbice), `endDelayMs` in `client/src/games/index.ts` fa aspettare la schermata di fine partita online.
+
+In Nomi, Cose, Città il client manda le parole mentre si scrivono (come bozza, poco dopo ogni modifica e di nuovo poco prima della fine del tempo), così allo scadere il server conteggia quelle scritte fin lì. Le parole valide sono nel dizionario `shared/src/games/ncc-words.ts` (in italiano, al singolare; i VIP valgono anche per cognome): per accettarne di nuove basta aggiungerle alla categoria.
 
 ## Test
 
