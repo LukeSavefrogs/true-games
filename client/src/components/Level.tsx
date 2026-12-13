@@ -1,10 +1,11 @@
+import { ph, t } from '@lingui/core/macro';
 import { levelProgress } from '@veroplay/shared';
 
 /** Small "Liv. N" pill, next to a player's name. */
 export function LevelBadge({ level }: { level: number }) {
   return (
-    <span className="level-badge" title={`Livello ${level}`}>
-      Liv. {level}
+    <span className="level-badge" title={t`Livello ${level}`}>
+      {t`Liv. ${level}`}
     </span>
   );
 }
@@ -15,15 +16,15 @@ export function LevelBar({ points }: { points: number }) {
   return (
     <div className="level-bar">
       <div className="level-bar-head">
-        <b>Livello {level}</b>
+        <b>{t`Livello ${level}`}</b>
         <small className="muted">
-          {current}/{needed} punti al livello {level + 1}
+          {t`${ph({ current })}/${ph({ needed })} punti al livello ${ph({ next: level + 1 })}`}
         </small>
       </div>
       <span
         className="level-bar-track"
         role="progressbar"
-        aria-label={`Progresso verso il livello ${level + 1}`}
+        aria-label={t`Progresso verso il livello ${ph({ next: level + 1 })}`}
         aria-valuemin={0}
         aria-valuemax={needed}
         aria-valuenow={current}

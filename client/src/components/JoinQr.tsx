@@ -1,3 +1,4 @@
+import { t } from '@lingui/core/macro';
 import QRCode from 'qrcode';
 import { useEffect, useState } from 'react';
 
@@ -10,5 +11,5 @@ export function JoinQr({ url, className = '' }: { url: string; className?: strin
       .catch(() => setSvg(''));
   }, [url]);
   // The SVG is generated locally by the library from our URL.
-  return <div className={`qr ${className}`} aria-label={`QR code per ${url}`} dangerouslySetInnerHTML={{ __html: svg }} />;
+  return <div className={`qr ${className}`} aria-label={t`QR code per ${url}`} dangerouslySetInnerHTML={{ __html: svg }} />;
 }

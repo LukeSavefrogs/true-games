@@ -1,10 +1,9 @@
 import { cardRank, cardSuit, type Card } from '@veroplay/shared';
 import type { CSSProperties } from 'react';
-import { cardImage } from '../../components/cards/piacentine';
+import { cardImage, piacentinaName } from '../../components/cards/piacentine';
 
-const RANK_NAMES: Record<number, string> = { 1: 'Asso', 8: 'Fante', 9: 'Cavallo', 10: 'Re' };
 /** "7 di coppe", "Re di spade"… */
-export const cardName = (c: Card) => `${RANK_NAMES[cardRank(c)] ?? cardRank(c)} di ${cardSuit(c)}`;
+export const cardName = (c: Card) => piacentinaName(cardSuit(c), cardRank(c), true);
 
 function Face({ card }: { card: Card }) {
   return <img className="pc-face" src={cardImage(cardSuit(card), cardRank(card))} alt={cardName(card)} draggable={false} />;

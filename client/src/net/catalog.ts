@@ -1,5 +1,6 @@
 import type { CatalogPrefs } from '@veroplay/shared';
 import { useSyncExternalStore } from 'react';
+import { tError } from '../i18n';
 import { request, socket } from './socket';
 
 /*
@@ -52,7 +53,7 @@ export function toggleFavorite(gameId: string): Promise<string | null> {
     if (res.ok) return null;
     version++;
     void loadCatalogPrefs();
-    return res.error;
+    return tError(res);
   });
   queue = send;
   return send;

@@ -5,11 +5,6 @@ export interface GameResult {
   winners: PlayerId[];
 }
 
-/** Readable list of names: "A", "A e B", "A, B e C". */
-export function joinNames(names: string[]): string {
-  return names.length <= 1 ? (names[0] ?? '') : `${names.slice(0, -1).join(', ')} e ${names[names.length - 1]}`;
-}
-
 export interface OptionChoice {
   value: string;
   label: string;

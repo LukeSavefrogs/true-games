@@ -1,7 +1,9 @@
+import { t, ph } from '@lingui/core/macro';
 import { ludoLegalTokens, type LudoMove, type LudoState, type PlayerId } from '@veroplay/shared';
 import { CircleDot, House, PartyPopper, Swords } from 'lucide-react';
 import type { ReactNode } from 'react';
 import { TurnBanner } from '../../components/TurnBanner';
+
 import { LudoBoard, LudoDice, useRolling } from './LudoBoard';
 
 interface Props {
@@ -20,51 +22,58 @@ export function LudoTable({ state, name, controls, you, onMove }: Props) {
   const current = state.winner === null ? state.players[state.turn] : null;
   const mine = current !== null && controls(current);
   const movable = mine && !rolling ? ludoLegalTokens(state) : [];
-  const who = (i: number) => (state.players[i] === you ? 'Tu' : name(state.players[i]));
   const isYou = (i: number) => state.players[i] === you;
   const colorOf = (id: PlayerId) => `var(--ludo-${state.colors[state.players.indexOf(id)]})`;
 
   let note: ReactNode = '';
   const last = state.last;
   if (last && !rolling) {
-    const p = who(last.player);
+    const p = { name: name(state.players[last.player]), value: last.value };
     const you2 = isYou(last.player);
     switch (last.event) {
       case 'nessuna-mossa':
-        note = `${p} ${you2 ? 'hai' : 'ha'} fatto ${last.value}: nessuna mossa possibile${last.value === 6 ? ', ritira!' : ''}`;
+        if (last.value === 6) {
+          note = you2
+            ? t`Hai fatto ${ph({ value: p.value })}: nessuna mossa possibile, ritira!`
+            : t`${ph({ name: p.name })} ha fatto ${ph({ value: p.value })}: nessuna mossa possibile, ritira!`;
+        } else {
+          note = you2
+            ? t`Hai fatto ${ph({ value: p.value })}: nessuna mossa possibile`
+            : t`${ph({ name: p.name })} ha fatto ${ph({ value: p.value })}: nessuna mossa possibile`;
+        }
         break;
       case 'tre-sei':
-        note = `Tre 6 di fila: ${you2 ? 'perdi' : `${p} perde`} il turno`;
+        note = you2 ? t`Tre 6 di fila: perdi il turno` : t`Tre 6 di fila: ${ph({ name: p.name })} perde il turno`;
         break;
       case 'mangiata':
-        note = <>{p} {you2 ? 'hai' : 'ha'} mangiato una pedina! <Swords size={16} /></>;
+        note = <>{you2 ? t`Hai mangiato una pedina!` : t`${ph({ name: p.name })} ha mangiato una pedina!`} <Swords size={16} /></>;
         break;
       case 'arrivata':
-        note = <>{you2 ? 'Una tua pedina' : `Una pedina di ${p}`} è arrivata a casa <House size={16} /></>;
+        note = <>{you2 ? t`Una tua pedina è arrivata a casa` : t`Una pedina di ${ph({ name: p.name })} è arrivata a casa`} <House size={16} /></>;
         break;
       case 'uscita':
-        note = `${p} ${you2 ? 'esci' : 'esce'} dalla base`;
+        note = you2 ? t`Esci dalla base` : t`${ph({ name: p.name })} esce dalla base`;
         break;
       default:
         if (state.dice === null && last.value === 6 && last.player === state.turn) {
-          note = you2 ? 'Hai fatto 6: ritira!' : `${p} ha fatto 6: ritira!`;
+          note = you2 ? t`Hai fatto 6: ritira!` : t`${ph({ name: p.name })} ha fatto 6: ritira!`;
         }
     }
   }
 
   let status: ReactNode;
   if (state.winner !== null) {
-    status = <>{isYou(state.winner) ? 'Hai vinto!' : `Vince ${name(state.players[state.winner])}!`} <PartyPopper size={20} /></>;
+    status = <>{isYou(state.winner) ? t`Hai vinto!` : t`Vince ${ph({ name: name(state.players[state.winner]) })}!`} <PartyPopper size={20} /></>;
   } else if (rolling) {
-    status = 'Il dado gira…';
+    status = t`Il dado gira…`;
   } else {
-    const t = state.turn;
-    const action = state.dice === null ? 'tira il dado' : 'scegli una pedina';
-    status = isYou(t)
-      ? `Tocca a te: ${action}`
+    const turn = state.turn;
+    const action = state.dice === null ? t`tira il dado` : t`scegli una pedina`;
+    status = isYou(turn)
+      ? t`Tocca a te: ${action}`
       : mine
-        ? `${name(state.players[t])}: ${action}`
-        : `Tocca a ${name(state.players[t])}…`;
+        ? t`${ph({ name: name(state.players[turn]) })}: ${action}`
+        : t`Tocca a ${ph({ name: name(state.players[turn]) })}…`;
   }
 
   // Until someone rolls again, the die shows the last value (in the color of who rolled it).
@@ -78,7 +87,7 @@ export function LudoTable({ state, name, controls, you, onMove }: Props) {
         {state.players.map((id, i) => (
           <span key={id} className={`c${state.colors[i]} ${i === state.turn && state.winner === null ? 'active' : ''}`}>
             {name(id)}
-            {id === you && state.players.length > 1 && name(id) !== 'Tu' && <small>(tu)</small>}
+            {id === you && state.players.length > 1 && name(id) !== t`Tu` && <small>{t`(tu)`}</small>}
             <small>{state.tokens[i].filter((p) => p === 56).length}/4</small>
           </span>
         ))}

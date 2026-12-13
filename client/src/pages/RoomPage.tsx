@@ -1,4 +1,6 @@
-import { getGame, joinNames } from '@veroplay/shared';
+import { Trans } from '@lingui/react/macro';
+import { t, plural, ph } from '@lingui/core/macro';
+import { getGame } from '@veroplay/shared';
 import { ArrowLeft, Check, Crown, Eye, Share2, Tv } from 'lucide-react';
 import { useState, type ReactNode } from 'react';
 import { Link, useNavigate, useParams } from 'react-router';
@@ -8,6 +10,7 @@ import { NameForm } from '../components/NameForm';
 import { OutcomeTitle } from '../components/OutcomeTitle';
 import { RulesButton } from '../components/RulesButton';
 import { findGame } from '../games';
+import { listNames, tr } from '../i18n';
 import { useAccount } from '../net/account';
 import { leaveRoom } from '../net/socket';
 import { getName } from '../net/storage';
@@ -20,7 +23,7 @@ export function RoomPage() {
   if (account === undefined) return null;
   // With an account the server always uses the username.
   const name = account ? account.username : guestName;
-  if (!name) return <NameForm onDone={setName} cta="Entra nella stanza" />;
+  if (!name) return <NameForm onDone={setName} cta={t`Entra nella stanza`} />;
   // Guests can pick another name, e.g. if theirs belongs to an account.
   return <Room code={code.toUpperCase()} name={name} changeName={account ? undefined : () => setName('')} />;
 }
@@ -38,7 +41,7 @@ function Room({ code, name, changeName }: { code: string; name: string; changeNa
   async function share() {
     const url = `${location.origin}/room/${code}`;
     if (navigator.share) {
-      await navigator.share({ title: 'TRUESAVE', text: `Gioca con me! Stanza ${code}`, url }).catch(() => {});
+      await navigator.share({ title: 'TRUESAVE', text: t`Gioca con me! Stanza ${code}`, url }).catch(() => {});
     } else {
       await navigator.clipboard?.writeText(url);
       setCopied(true);
@@ -49,11 +52,11 @@ function Room({ code, name, changeName }: { code: string; name: string; changeNa
   if (!room || !me) {
     return (
       <div className="card stack">
-        <p>{error ?? 'Connessione alla stanza…'}</p>
+        <p>{error ?? t`Connessione alla stanza…`}</p>
         {error && changeName && (
-          <button className="btn primary" onClick={changeName}>Cambia nome</button>
+          <button className="btn primary" onClick={changeName}>{t`Cambia nome`}</button>
         )}
-        <button className="btn" onClick={exit}>Torna indietro</button>
+        <button className="btn" onClick={exit}>{t`Torna indietro`}</button>
       </div>
     );
   }
@@ -76,13 +79,13 @@ function Room({ code, name, changeName }: { code: string; name: string; changeNa
   if (room.result) {
     const w = room.result.winners;
     const pts = room.awarded?.[me];
-    const earned = pts === undefined ? '' : ` +${pts} ${pts === 1 ? 'punto' : 'punti'}`;
+    const earned = pts === undefined ? '' : plural(pts, { one: '+# punto', other: '+# punti' });
     banner =
-      w.length === 0 ? <OutcomeTitle outcome="draw">{earned.trim()}</OutcomeTitle> :
-      w.includes(me) ? <OutcomeTitle outcome="win">{earned.trim()}</OutcomeTitle> :
+      w.length === 0 ? <OutcomeTitle outcome="draw">{earned}</OutcomeTitle> :
+      w.includes(me) ? <OutcomeTitle outcome="win">{earned}</OutcomeTitle> :
       <OutcomeTitle outcome="loss">
-        {w.length > 1 ? 'Hanno' : 'Ha'} vinto {joinNames(w.map(playerName))}
-        {pts ? ` · +${pts} ${pts === 1 ? 'punto' : 'punti'}` : ''}
+        {plural(w.length, { one: `Ha vinto ${ph({ names: listNames(w.map(playerName)) })}`, other: `Hanno vinto ${ph({ names: listNames(w.map(playerName)) })}` })}
+        {pts ? ` · ${earned}` : ''}
       </OutcomeTitle>;
   }
 
@@ -90,39 +93,39 @@ function Room({ code, name, changeName }: { code: string; name: string; changeNa
     <>
       <div className="room-head">
         <button className="back" onClick={exit}>
-          <ArrowLeft size={18} /> Esci
+          <ArrowLeft size={18} /> {t`Esci`}
         </button>
         <span className="muted with-icon">
-          {game && <game.icon size={16} />} {game?.name}
+          {game && <game.icon size={16} />} {game && tr(game.name)}
         </span>
         <span className="row">
-          {game?.Rules && <RulesButton Rules={game.Rules} title={game.name} />}
-          <Link to={`/watch/${code}`} target="_blank" className="room-code" title="Apri lo schermo spettatore">
+          {game?.Rules && <RulesButton Rules={game.Rules} title={tr(game.name)} />}
+          <Link to={`/watch/${code}`} target="_blank" className="room-code" title={t`Apri lo schermo spettatore`}>
             <Tv size={16} />
           </Link>
-          <button className="room-code" onClick={share} title="Condividi">
+          <button className="room-code" onClick={share} title={t`Condividi`}>
             {code} {copied ? <Check size={16} /> : <Share2 size={16} />}
           </button>
         </span>
       </div>
-      {!connected && <p className="error">Connessione persa, riconnessione…</p>}
+      {!connected && <p className="error">{t`Connessione persa, riconnessione…`}</p>}
 
       <ul className="players">
         {room.players.map((p) => (
           <li key={p.id} className={p.connected ? '' : 'offline'}>
             <Avatar id={p.avatar} name={p.name} size={26} />
             {p.name}
-            {p.id === me && ' (tu)'}
-            {p.id === room.hostId && <Crown size={14} className="crown" aria-label="host" />}
+            {p.id === me && ` (${t`tu`})`}
+            {p.id === room.hostId && <Crown size={14} className="crown" aria-label={t`Host`} />}
           </li>
         ))}
         {Array.from({ length: Math.max(0, room.minPlayers - room.players.length) }, (_, i) => (
-          <li key={`empty-${i}`} className="empty">In attesa…</li>
+          <li key={`empty-${i}`} className="empty">{t`In attesa…`}</li>
         ))}
       </ul>
       {room.spectators > 0 && (
         <p className="hint with-icon">
-          <Eye size={14} /> {room.spectators === 1 ? '1 schermo spettatore' : `${room.spectators} schermi spettatore`}
+          <Eye size={14} /> {plural(room.spectators, { one: `# schermo spettatore`, other: `# schermi spettatore` })}
         </p>
       )}
 
@@ -131,14 +134,16 @@ function Room({ code, name, changeName }: { code: string; name: string; changeNa
           {optionsForm}
           {enough ? (
             invalidPlayers ? (
-              <p className="error">{invalidPlayers}</p>
+              <p className="error">{tr(invalidPlayers)}</p>
             ) : isHost ? (
-              <button className="btn primary" onClick={start}>Inizia la partita</button>
+              <button className="btn primary" onClick={start}>{t`Inizia la partita`}</button>
             ) : (
-              <p>In attesa che l'host avvii la partita…</p>
+              <p>{t`In attesa che l'host avvii la partita…`}</p>
             )
           ) : (
-            <p>Condividi il codice <b>{code}</b> per invitare qualcuno.</p>
+            <p>
+              <Trans>Condividi il codice <b>{code}</b> per invitare qualcuno.</Trans>
+            </p>
           )}
         </div>
       )}
@@ -149,13 +154,13 @@ function Room({ code, name, changeName }: { code: string; name: string; changeNa
         <div className="card stack center">
           {banner}
           {optionsForm}
-          {invalidPlayers && <p className="error">{invalidPlayers}</p>}
+          {invalidPlayers && <p className="error">{tr(invalidPlayers)}</p>}
           {isHost ? (
-            <button className="btn primary" onClick={start} disabled={!enough || !!invalidPlayers}>Rivincita</button>
+            <button className="btn primary" onClick={start} disabled={!enough || !!invalidPlayers}>{t`Rivincita`}</button>
           ) : (
-            <p className="muted">L'host può avviare la rivincita.</p>
+            <p className="muted">{t`L'host può avviare la rivincita.`}</p>
           )}
-          <button className="btn" onClick={() => { leaveRoom(); navigate('/'); }}>Torna ai giochi</button>
+          <button className="btn" onClick={() => { leaveRoom(); navigate('/'); }}>{t`Torna ai giochi`}</button>
         </div>
       )}
 

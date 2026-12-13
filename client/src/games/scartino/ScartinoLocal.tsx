@@ -1,21 +1,10 @@
-import {
-  defaultOptions,
-  scartino,
-  SCARTINO_OPTIONS,
-  scartinoCatchable,
-  scartinoCpuMove,
-  scartinoCpuTwin,
-  scartinoTwins,
-  scartinoView,
-  type GameOptions,
-  type PlayerId,
-  type ScartinoMove,
-  type ScartinoState,
-} from '@veroplay/shared';
+import { t, ph } from '@lingui/core/macro';
+import { defaultOptions, scartino, SCARTINO_OPTIONS, scartinoCatchable, scartinoCpuMove, scartinoCpuTwin, scartinoTwins, scartinoView, type GameOptions, type PlayerId, type ScartinoMove, type ScartinoState } from '@veroplay/shared';
 import { Copy, Eye, Megaphone } from 'lucide-react';
 import { useEffect, useRef, useState } from 'react';
 import type { LocalMode } from '..';
 import { GameOptionsForm } from '../../components/GameOptionsForm';
+import { tr } from '../../i18n';
 import { COLOR_NAMES, ColorShape } from './ScartinoCard';
 import { ScartinoTable, seatColor } from './ScartinoTable';
 
@@ -38,7 +27,7 @@ export function ScartinoLocal({ mode }: { mode: LocalMode }) {
       <div className="game-area sc-area">
         <div className="card stack center">
           <GameOptionsForm defs={SCARTINO_OPTIONS} values={options} onChange={setOptions} />
-          <h2>{vsCpu ? 'Quanti avversari?' : 'Quanti giocatori?'}</h2>
+          <h2>{vsCpu ? t`Quanti avversari?` : t`Quanti giocatori?`}</h2>
           <div className="row">
             {counts.map((n) => (
               <button key={n} className="btn" style={{ minWidth: 48 }} onClick={() => setCount(n)}>
@@ -47,8 +36,7 @@ export function ScartinoLocal({ mode }: { mode: LocalMode }) {
             ))}
           </div>
           <p className="hint">
-            Scarta una carta dello stesso colore o simbolo. Quando ti resta una carta grida «Scartino!», o chi ti coglie
-            ti fa pescare 2 carte. Chi finisce le carte vince.
+            {t`Scarta una carta dello stesso colore o simbolo. Quando ti resta una carta grida «Scartino!», o chi ti coglie ti fa pescare 2 carte. Chi finisce le carte vince.`}
           </p>
         </div>
       </div>
@@ -85,9 +73,9 @@ function ScartinoLocalGame({ ids, vsCpu, options, onChange }: GameProps) {
 
   const isCpu = (id: PlayerId) => id.startsWith('cpu');
   const name = (id: PlayerId) => {
-    if (id === 'tu') return 'Tu';
-    if (isCpu(id)) return ids.length > 2 ? `CPU ${id.slice(3)}` : 'CPU';
-    return `Giocatore ${id.slice(1)}`;
+    if (id === 'tu') return t`Tu`;
+    if (isCpu(id)) return ids.length > 2 ? t`CPU ${ph({ n: id.slice(3) })}` : t`CPU`;
+    return t`Giocatore ${ph({ n: id.slice(1) })}`;
   };
   const current = scartino.currentPlayer(state);
 
@@ -110,8 +98,8 @@ function ScartinoLocalGame({ ids, vsCpu, options, onChange }: GameProps) {
   useEffect(() => {
     if (!vsCpu || !current || !isCpu(current)) return;
     const delay = state.rules.twinCard ? CPU_DELAY_TWIN : CPU_DELAY;
-    const t = setTimeout(() => play(scartinoCpuMove(scartinoView(state, current)), current), delay);
-    return () => clearTimeout(t);
+    const timer = setTimeout(() => play(scartinoCpuMove(scartinoView(state, current)), current), delay);
+    return () => clearTimeout(timer);
   }, [state, current, vsCpu]);
 
   // A CPU holding a twin card plays it right away.
@@ -119,11 +107,11 @@ function ScartinoLocalGame({ ids, vsCpu, options, onChange }: GameProps) {
     if (!vsCpu || state.twinFrom === null || state.winner !== null) return;
     const cpu = state.players.find((id) => isCpu(id) && scartinoTwins(scartinoView(state, id)).length > 0);
     if (!cpu) return;
-    const t = setTimeout(() => {
+    const timer = setTimeout(() => {
       const move = scartinoCpuTwin(scartinoView(state, cpu));
       if (move) play(move, cpu);
     }, CPU_TWIN_DELAY);
-    return () => clearTimeout(t);
+    return () => clearTimeout(timer);
   }, [state, vsCpu]);
 
   // A CPU catches whoever forgot to say Scartino!.
@@ -132,14 +120,14 @@ function ScartinoLocalGame({ ids, vsCpu, options, onChange }: GameProps) {
   const youExposed = vsCpu && state.exposed[state.players.indexOf('tu')];
   useEffect(() => {
     if (!youExposed) return;
-    const t = setTimeout(() => {
+    const timer = setTimeout(() => {
       const s = stateRef.current;
       const cpus = s.players.filter(isCpu);
       const cpu = cpus[Math.floor(Math.random() * cpus.length)];
       const target = scartinoCatchable(scartinoView(s, cpu));
       if (target !== null) play({ type: 'catch', target }, cpu);
     }, CPU_CATCH_DELAY);
-    return () => clearTimeout(t);
+    return () => clearTimeout(timer);
   }, [youExposed]);
 
   function rematch() {
@@ -186,13 +174,13 @@ function ScartinoLocalGame({ ids, vsCpu, options, onChange }: GameProps) {
 
       {state.winner !== null && (
         <button className="btn primary" onClick={rematch}>
-          Rivincita
+          {t`Rivincita`}
         </button>
       )}
       <button className="btn" onClick={onChange}>
-        {vsCpu ? 'Cambia numero di avversari' : 'Cambia numero di giocatori'}
+        {vsCpu ? t`Cambia numero di avversari` : t`Cambia numero di giocatori`}
       </button>
-      {vsCpu && <p className="hint">Le partite contro la CPU non assegnano punti in classifica.</p>}
+      {vsCpu && <p className="hint">{t`Le partite contro la CPU non assegnano punti in classifica.`}</p>}
     </div>
   );
 }
@@ -209,7 +197,8 @@ interface PassProps {
 function PassScreen({ state, to, name, onShow, onMove }: PassProps) {
   /** Twin card: choose who plays it, then (for Cambia colore) the color. */
   const [twin, setTwin] = useState<null | 'who' | { player: PlayerId; card: number }>(null);
-  const [miss, setMiss] = useState<string | null>(null);
+  /** Player who claimed a twin card without having one. */
+  const [miss, setMiss] = useState<PlayerId | null>(null);
   const i = state.players.indexOf(to);
   // Whoever was just left with one card can still call it before passing.
   const forgot = state.players.filter((id, p) => state.exposed[p] && id !== to);
@@ -221,7 +210,7 @@ function PassScreen({ state, to, name, onShow, onMove }: PassProps) {
     const card = scartinoTwins(scartinoView(state, player))[0];
     if (card === undefined) {
       setTwin(null);
-      setMiss(`${name(player)} non ha una carta gemella`);
+      setMiss(player);
       return;
     }
     const c = state.hands[state.players.indexOf(player)].find((x) => x.id === card)!;
@@ -231,10 +220,10 @@ function PassScreen({ state, to, name, onShow, onMove }: PassProps) {
 
   return (
     <div className="card stack center sc-pass" style={{ ['--seat' as string]: seatColor(i) }}>
-      <h2>Passa il dispositivo a {name(to)}</h2>
-      <p className="hint">Le carte restano coperte finché {name(to)} non tocca il pulsante.</p>
+      <h2>{t`Passa il dispositivo a ${ph({ name: name(to) })}`}</h2>
+      <p className="hint">{t`Le carte restano coperte finché ${ph({ name: name(to) })} non tocca il pulsante.`}</p>
       <button type="button" className="btn primary" onClick={onShow}>
-        <Eye size={18} /> Sono {name(to)}: mostra le carte
+        <Eye size={18} /> {t`Sono ${ph({ name: name(to) })}: mostra le carte`}
       </button>
       {forgot.map((id) => (
         <button key={id} type="button" className="btn sc-call" onClick={() => onMove({ type: 'call' }, id)}>
@@ -243,12 +232,12 @@ function PassScreen({ state, to, name, onShow, onMove }: PassProps) {
       ))}
       {twinners.length > 0 && twin === null && (
         <button type="button" className="btn sc-twin" onClick={() => { setMiss(null); setTwin('who'); }}>
-          <Copy size={18} /> Gemella!
+          <Copy size={18} /> {t`Gemella!`}
         </button>
       )}
       {twin === 'who' && (
         <div className="stack center">
-          <p className="hint">Chi ha la carta gemella?</p>
+          <p className="hint">{t`Chi ha la carta gemella?`}</p>
           <div className="row" style={{ flexWrap: 'wrap', justifyContent: 'center' }}>
             {twinners.map((id) => (
               <button key={id} type="button" className="btn" onClick={() => tryTwin(id)}>
@@ -262,17 +251,17 @@ function PassScreen({ state, to, name, onShow, onMove }: PassProps) {
         <div className="sc-picker-grid">
           {COLOR_NAMES.map((n, color) => (
             <button
-              key={n}
+              key={color}
               type="button"
               className={`sc-color k${color}`}
               onClick={() => onMove({ type: 'twin', card: twin.card, color }, twin.player)}
             >
-              <ColorShape color={color} size={20} /> {n}
+              <ColorShape color={color} size={20} /> {tr(n)}
             </button>
           ))}
         </div>
       )}
-      {miss && <p className="hint">{miss}</p>}
+      {miss && <p className="hint">{t`${ph({ name: name(miss) })} non ha una carta gemella`}</p>}
     </div>
   );
 }

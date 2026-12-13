@@ -1,3 +1,4 @@
+import { ph, t } from '@lingui/core/macro';
 import { hangmanLetter, HANGMAN_ALPHABET, HANGMAN_MAX_MISSES } from '@veroplay/shared';
 import { Timer } from 'lucide-react';
 import { useEffect, useState } from 'react';
@@ -10,9 +11,9 @@ export function useCountdown(ms: number | null, key: unknown): number | null {
   const [start, setStart] = useState(() => Date.now());
   const [now, setNow] = useState(() => Date.now());
   useEffect(() => {
-    const t = Date.now();
-    setStart(t);
-    setNow(t);
+    const at = Date.now();
+    setStart(at);
+    setNow(at);
   }, [key]);
   useEffect(() => {
     if (ms === null) return;
@@ -45,7 +46,7 @@ export function HangmanWord({ revealed, word, over = false }: { revealed: (strin
   });
   const longest = Math.max(...groups.map((g) => g.length));
   return (
-    <div className={`hm-word ${longest > 9 ? 'long' : ''}`} aria-label="Parola da indovinare">
+    <div className={`hm-word ${longest > 9 ? 'long' : ''}`} aria-label={t`Parola da indovinare`}>
       {groups.map((g, i) => (
         <span key={i} className="hm-word-group">
           {g.map(({ ch, full }, j) =>
@@ -96,7 +97,7 @@ export function HangmanKeyboard({ guessed, hits, disabled, onLetter }: KeyboardP
             className={`hm-key ${state}`}
             disabled={disabled || used}
             onClick={() => onLetter(l)}
-            aria-label={`${l}${used ? (hits.has(l) ? ', presente' : ', assente') : ''}`}
+            aria-label={used ? (hits.has(l) ? t`${l}, presente` : t`${l}, assente`) : l}
           >
             {l}
           </button>
@@ -112,7 +113,7 @@ export const hitsOf = (revealed: (string | null)[] | null) =>
 
 export function MissCount({ misses }: { misses: number }) {
   return (
-    <span className="hm-misses" aria-label={`Errori ${misses} su ${HANGMAN_MAX_MISSES}`}>
+    <span className="hm-misses" aria-label={t`Errori ${misses} su ${ph({ max: HANGMAN_MAX_MISSES })}`}>
       {Array.from({ length: HANGMAN_MAX_MISSES }, (_, i) => (
         <i key={i} className={i < misses ? 'on' : ''} />
       ))}

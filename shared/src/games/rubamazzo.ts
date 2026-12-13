@@ -1,3 +1,4 @@
+import { msg } from '../i18n';
 import { cleanOptions, type GameOption, type GameOptions, type GameResult, type MoveCheck, type PlayerId, type TurnBasedGame } from '../game';
 
 /**
@@ -26,26 +27,26 @@ export interface RubamazzoRules {
 export const RUBAMAZZO_OPTIONS = [
   {
     id: 'mustSteal',
-    label: 'Furto obbligatorio',
-    description: 'Se la carta può rubare un mazzetto, devi rubarlo.',
+    label: msg('Furto obbligatorio'),
+    description: msg('Se la carta può rubare un mazzetto, devi rubarlo.'),
     default: true,
   },
   {
     id: 'mustTake',
-    label: 'Presa obbligatoria',
-    description: 'Se la carta può prendere dal tavolo, non puoi lasciarla in tavola.',
+    label: msg('Presa obbligatoria'),
+    description: msg('Se la carta può prendere dal tavolo, non puoi lasciarla in tavola.'),
     default: true,
   },
   {
     id: 'ownPile',
-    label: 'Gioca sul tuo mazzetto',
-    description: 'Con una carta uguale alla cima del tuo mazzetto puoi metterla sopra: va sul tuo mazzetto insieme alla carta dello stesso valore.',
+    label: msg('Gioca sul tuo mazzetto'),
+    description: msg('Con una carta uguale alla cima del tuo mazzetto puoi metterla sopra: va sul tuo mazzetto insieme alla carta dello stesso valore.'),
     default: false,
   },
   {
     id: 'redealTable',
-    label: 'Tavolo ridistribuito',
-    description: 'Se in tavola escono 3 o 4 carte dello stesso valore, si rimescola e si ridistribuisce.',
+    label: msg('Tavolo ridistribuito'),
+    description: msg('Se in tavola escono 3 o 4 carte dello stesso valore, si rimescola e si ridistribuisce.'),
     default: false,
   },
 ] as const satisfies readonly GameOption[];
@@ -188,11 +189,11 @@ export const rubamazzo: TurnBasedGame<RubamazzoState, RubamazzoMove> = {
   currentPlayer: (s) => (isOver(s) ? null : s.players[s.turn]),
 
   checkMove(s, move, player) {
-    if (isOver(s)) return fail('La partita è finita');
-    if (s.players[s.turn] !== player) return fail('Non è il tuo turno');
-    if (typeof move !== 'object' || move === null) return fail('Mossa non valida');
+    if (isOver(s)) return fail(msg('La partita è finita'));
+    if (s.players[s.turn] !== player) return fail(msg('Non è il tuo turno'));
+    if (typeof move !== 'object' || move === null) return fail(msg('Mossa non valida'));
     const m = move as { card?: unknown; action?: unknown; from?: unknown; target?: unknown };
-    if (!isCard(m.card) || !s.hands[s.turn].includes(m.card)) return fail('Non hai questa carta');
+    if (!isCard(m.card) || !s.hands[s.turn].includes(m.card)) return fail(msg('Non hai questa carta'));
     const options = rubamazzoOptions(rubamazzoBoard(s), m.card);
     const chosen = options.find(
       (o) =>
@@ -203,9 +204,9 @@ export const rubamazzo: TurnBasedGame<RubamazzoState, RubamazzoMove> = {
     if (chosen) return { ok: true, move: chosen };
     // Explain why the move is not valid.
     if (!options.some((o) => o.action === 'drop')) {
-      return fail(options.every((o) => o.action === 'steal') ? 'Con questa carta devi rubare un mazzetto' : 'Con questa carta devi prendere');
+      return fail(options.every((o) => o.action === 'steal') ? msg('Con questa carta devi rubare un mazzetto') : msg('Con questa carta devi prendere'));
     }
-    return fail('Mossa non possibile con questa carta');
+    return fail(msg('Mossa non possibile con questa carta'));
   },
 
   applyMove(s, move) {

@@ -1,3 +1,4 @@
+import type { Lang } from '@veroplay/shared';
 import { sql } from 'drizzle-orm';
 import { check, index, uniqueIndex, integer, primaryKey, sqliteTable, text } from 'drizzle-orm/sqlite-core';
 
@@ -44,6 +45,8 @@ export const users = sqliteTable(
     passwordHash: text('password_hash').notNull(),
     /** Chosen avatar id (see shared/src/avatars.ts), null for the default. */
     avatar: text('avatar'),
+    /** Language of the site (see shared/src/i18n.ts), null until chosen. */
+    lang: text('lang').$type<Lang>(),
     createdAt: text('created_at').notNull(),
   },
   (t) => [uniqueIndex('users_username').on(t.usernameKey), uniqueIndex('users_email').on(t.email)],

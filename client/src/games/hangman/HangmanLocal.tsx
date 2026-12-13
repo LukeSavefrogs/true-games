@@ -1,3 +1,5 @@
+import { t } from '@lingui/core/macro';
+import { Trans } from '@lingui/react/macro';
 import {
   defaultOptions,
   hangman,
@@ -10,6 +12,7 @@ import { useCallback, useEffect, useMemo, useState } from 'react';
 import { Link } from 'react-router';
 import type { LocalMode } from '..';
 import { GameOptionsForm } from '../../components/GameOptionsForm';
+import { getLang } from '../../i18n';
 import { OutcomeTitle } from '../../components/OutcomeTitle';
 import { HangmanTable } from './HangmanTable';
 
@@ -18,18 +21,22 @@ const IDS = ['cpu', 'tu'];
 
 /** Against the computer: it picks a random word from the dictionary, you guess it. */
 export function HangmanLocal(_: { mode: LocalMode }) {
-  const [options, setOptions] = useState<GameOptions>(() => defaultOptions(HANGMAN_CPU_OPTIONS));
+  const [options, setOptions] = useState<GameOptions>(() => ({
+    ...defaultOptions(HANGMAN_CPU_OPTIONS),
+    // Words in the player's language, unless they choose another one.
+    lang: getLang(),
+  }));
   const [playing, setPlaying] = useState(false);
 
   if (!playing) {
     return (
       <div className="game-area">
         <div className="card stack center hm-setup">
-          <h2>Allenamento contro il computer</h2>
-          <p className="hint">Il computer sceglie una parola a caso: indovinala prima di sbagliare 6 lettere.</p>
+          <h2>{t`Allenamento contro il computer`}</h2>
+          <p className="hint">{t`Il computer sceglie una parola a caso: indovinala prima di sbagliare 6 lettere.`}</p>
           <GameOptionsForm defs={HANGMAN_CPU_OPTIONS} values={options} onChange={setOptions} />
           <button className="btn primary" onClick={() => setPlaying(true)}>
-            Inizia
+            {t`Inizia`}
           </button>
         </div>
       </div>
@@ -66,8 +73,8 @@ function HangmanCpuGame({ options, onChange }: { options: GameOptions; onChange:
   useEffect(() => {
     const at = hangman.deadline!(state);
     if (at === null) return;
-    const t = setTimeout(() => advance(hangman.expire!(state, Date.now())), Math.max(0, at - Date.now()));
-    return () => clearTimeout(t);
+    const timer = setTimeout(() => advance(hangman.expire!(state, Date.now())), Math.max(0, at - Date.now()));
+    return () => clearTimeout(timer);
   }, [state]);
 
   const over = view.phase === 'over';
@@ -77,33 +84,33 @@ function HangmanCpuGame({ options, onChange }: { options: GameOptions; onChange:
     <div className="game-area">
       <div className="scoreline">
         <span>
-          Vinte: <b>{score.win}</b>
+          {t`Vinte:`} <b>{score.win}</b>
         </span>
         <span>
-          Perse: <b>{score.loss}</b>
+          {t`Perse:`} <b>{score.loss}</b>
         </span>
       </div>
       <HangmanTable view={view} board={view.boards[0]} canPlay={!over} onLetter={play} tick={state} />
       {over && (
         <div className="card stack center hm-end">
           <OutcomeTitle outcome={won ? 'win' : 'loss'}>
-            {won ? 'Hai indovinato la parola' : view.timedOut ? 'Tempo scaduto' : 'Impiccato!'}
+            {won ? t`Hai indovinato la parola` : view.timedOut ? t`Tempo scaduto` : t`Impiccato!`}
           </OutcomeTitle>
           <p>
-            La parola era <b>{view.word}</b>
+            <Trans>La parola era <b>{view.word}</b></Trans>
           </p>
           <button className="btn primary" onClick={() => setState(newGame(options))}>
-            Rivincita
+            {t`Rivincita`}
           </button>
           <Link to="/" className="btn">
-            Torna ai giochi
+            {t`Torna ai giochi`}
           </Link>
         </div>
       )}
       <button className="btn" onClick={onChange}>
-        Cambia opzioni
+        {t`Cambia opzioni`}
       </button>
-      <p className="hint">Le partite contro il computer non assegnano punti in classifica.</p>
+      <p className="hint">{t`Le partite contro il computer non assegnano punti in classifica.`}</p>
     </div>
   );
 }

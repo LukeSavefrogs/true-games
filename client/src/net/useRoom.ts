@@ -1,5 +1,6 @@
 import type { Ack, PlayerId, RoomView } from '@veroplay/shared';
 import { useCallback, useEffect, useState } from 'react';
+import { tError } from '../i18n';
 import { request, socket } from './socket';
 
 export function useRoom(code: string, name: string) {
@@ -20,7 +21,7 @@ export function useRoom(code: string, name: string) {
         setMe(res.you);
         setError(null);
       } else {
-        setError(res.error);
+        setError(tError(res));
       }
     };
     const onDisconnect = () => setConnected(false);
@@ -40,7 +41,7 @@ export function useRoom(code: string, name: string) {
 
   const run = useCallback(async (send: Parameters<typeof request<object>>[0]) => {
     const res: Ack = await request(send);
-    setError(res.ok ? null : res.error);
+    setError(res.ok ? null : tError(res));
   }, []);
 
   const start = useCallback(() => run((s) => s.emitWithAck('game:start')), [run]);

@@ -3,6 +3,7 @@ import {
   defaultOptions,
   getGame,
   isGameId,
+  msg,
   type GameId,
   IDLE_SECONDS,
   pointsFor,
@@ -149,7 +150,7 @@ export class Lobby {
   }
 
   create(playerId: PlayerId, socketId: string, name: unknown, avatar: string | null, gameId: unknown): Result<Room> {
-    if (!isGameId(gameId)) return fail('Gioco sconosciuto');
+    if (!isGameId(gameId)) return fail(msg('Gioco sconosciuto'));
     this.leave(playerId);
     const room = new Room(this.newCode(), gameId, playerId);
     this.rooms.set(room.code, room);
@@ -158,9 +159,9 @@ export class Lobby {
   }
 
   join(playerId: PlayerId, socketId: string, name: unknown, avatar: string | null, code: unknown): Result<Room> {
-    if (typeof code !== 'string') return fail('Codice non valido');
+    if (typeof code !== 'string') return fail(msg('Codice non valido'));
     const room = this.rooms.get(code.trim().toUpperCase());
-    if (!room) return fail('Stanza non trovata');
+    if (!room) return fail(msg('Stanza non trovata'));
 
     const existing = room.player(playerId);
     if (existing) {
@@ -170,8 +171,8 @@ export class Lobby {
       this.hooks.changed(room);
       return ok(room);
     }
-    if (room.status === 'playing') return fail('Partita già in corso');
-    if (room.players.length >= room.game.maxPlayers) return fail('La stanza è piena');
+    if (room.status === 'playing') return fail(msg('Partita già in corso'));
+    if (room.players.length >= room.game.maxPlayers) return fail(msg('La stanza è piena'));
 
     this.leave(playerId);
     this.addPlayer(room, playerId, socketId, name, avatar);
@@ -179,9 +180,9 @@ export class Lobby {
   }
 
   watch(socketId: string, code: unknown): Result<Room> {
-    if (typeof code !== 'string') return fail('Codice non valido');
+    if (typeof code !== 'string') return fail(msg('Codice non valido'));
     const room = this.rooms.get(code.trim().toUpperCase());
-    if (!room) return fail('Stanza non trovata');
+    if (!room) return fail(msg('Stanza non trovata'));
     this.unwatch(socketId);
     room.spectators.add(socketId);
     this.spectatorRoom.set(socketId, room);
@@ -204,9 +205,9 @@ export class Lobby {
 
   setOptions(playerId: PlayerId, raw: unknown): string | null {
     const room = this.playerRoom.get(playerId);
-    if (!room) return 'Non sei in una stanza';
-    if (room.hostId !== playerId) return "Solo l'host può cambiare le regole";
-    if (room.status === 'playing') return 'Partita in corso';
+    if (!room) return msg('Non sei in una stanza');
+    if (room.hostId !== playerId) return msg("Solo l'host può cambiare le regole");
+    if (room.status === 'playing') return msg('Partita in corso');
     room.options = cleanOptions(room.game.options, raw);
     this.hooks.changed(room);
     return null;
@@ -214,11 +215,12 @@ export class Lobby {
 
   start(playerId: PlayerId): string | null {
     const room = this.playerRoom.get(playerId);
-    if (!room) return 'Non sei in una stanza';
-    if (room.hostId !== playerId) return "Solo l'host può avviare la partita";
-    if (room.status === 'playing') return 'Partita già in corso';
+    if (!room) return msg('Non sei in una stanza');
+    if (room.hostId !== playerId) return msg("Solo l'host può avviare la partita");
+    if (room.status === 'playing') return msg('Partita già in corso');
     if (room.players.length < room.game.minPlayers) {
-      return `Servono almeno ${room.game.minPlayers} giocatori`;
+      // Every game starts with 2 players: a generic message for any other minimum.
+      return room.game.minPlayers === 2 ? msg('Servono almeno 2 giocatori') : msg('Non ci sono abbastanza giocatori');
     }
     const invalid = room.game.checkPlayers?.(room.players.length);
     if (invalid) return invalid;
@@ -229,7 +231,7 @@ export class Lobby {
       room.state = room.game.setup([...ids.slice(shift), ...ids.slice(0, shift)], room.options);
     } catch (e) {
       // The rules can refuse to start (e.g. a disallowed number of players).
-      return e instanceof Error ? e.message : 'Impossibile avviare la partita';
+      return e instanceof Error ? e.message : msg('Impossibile avviare la partita');
     }
     room.round++;
     room.clock.start();
@@ -242,7 +244,7 @@ export class Lobby {
 
   move(playerId: PlayerId, move: unknown): string | null {
     const room = this.playerRoom.get(playerId);
-    if (!room || room.status !== 'playing') return 'Nessuna partita in corso';
+    if (!room || room.status !== 'playing') return msg('Nessuna partita in corso');
     const check = room.game.checkMove(room.state, move, playerId);
     if (!check.ok) return check.error;
     room.state = room.game.applyMove(room.state, check.move, playerId);

@@ -1,0 +1,2710 @@
+msgid ""
+msgstr ""
+"POT-Creation-Date: 2026-12-13 13:00+0000\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=utf-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"X-Generator: @lingui/cli\n"
+"Language: it\n"
+
+#. js-lingui-explicit-id
+#: ../server/src/auth.ts:80
+msgid "Il nome utente deve avere 3-20 caratteri tra lettere, numeri e _"
+msgstr "Il nome utente deve avere 3-20 caratteri tra lettere, numeri e _"
+
+#. js-lingui-explicit-id
+#: ../server/src/auth.ts:87
+msgid "Email non valida"
+msgstr "Email non valida"
+
+#. js-lingui-explicit-id
+#: ../server/src/auth.ts:88
+msgid "La password deve avere almeno 8 caratteri"
+msgstr "La password deve avere almeno 8 caratteri"
+
+#. js-lingui-explicit-id
+#: ../server/src/auth.ts:89
+msgid "Password troppo lunga"
+msgstr "Password troppo lunga"
+
+#. js-lingui-explicit-id
+#: ../server/src/auth.ts:139
+#: ../server/src/auth.ts:148
+msgid "Token mancante"
+msgstr "Token mancante"
+
+#. js-lingui-explicit-id
+#: ../server/src/auth.ts:151
+msgid "Hai già un account: esci prima di crearne un altro"
+msgstr "Hai già un account: esci prima di crearne un altro"
+
+#. js-lingui-explicit-id
+#: ../server/src/auth.ts:155
+msgid "Ricarica la pagina e riprova"
+msgstr "Ricarica la pagina e riprova"
+
+#. js-lingui-explicit-id
+#: ../server/src/auth.ts:157
+msgid "Troppe registrazioni: riprova più tardi"
+msgstr "Troppe registrazioni: riprova più tardi"
+
+#. js-lingui-explicit-id
+#: ../server/src/auth.ts:160
+#: ../server/src/auth.ts:217
+#: ../server/src/auth.ts:223
+msgid "Nome utente già in uso"
+msgstr "Nome utente già in uso"
+
+#. js-lingui-explicit-id
+#: ../server/src/auth.ts:161
+msgid "Email già registrata"
+msgstr "Email già registrata"
+
+#. js-lingui-explicit-id
+#: ../server/src/auth.ts:172
+msgid "Nome utente o email già in uso"
+msgstr "Nome utente o email già in uso"
+
+#. js-lingui-explicit-id
+#: ../server/src/auth.ts:182
+msgid "Inserisci nome utente o email e password"
+msgstr "Inserisci nome utente o email e password"
+
+#. js-lingui-explicit-id
+#: ../server/src/auth.ts:188
+msgid "Troppi tentativi: riprova tra qualche minuto"
+msgstr "Troppi tentativi: riprova tra qualche minuto"
+
+#. js-lingui-explicit-id
+#: ../server/src/auth.ts:196
+msgid "Credenziali non valide"
+msgstr "Credenziali non valide"
+
+#. js-lingui-explicit-id
+#: ../server/src/auth.ts:211
+msgid "Devi accedere per cambiare nome utente"
+msgstr "Devi accedere per cambiare nome utente"
+
+#. js-lingui-explicit-id
+#: ../server/src/auth.ts:233
+msgid "Devi accedere per scegliere l'avatar"
+msgstr "Devi accedere per scegliere l'avatar"
+
+#. js-lingui-explicit-id
+#: ../server/src/auth.ts:237
+msgid "Avatar sconosciuto"
+msgstr "Avatar sconosciuto"
+
+#. js-lingui-explicit-id
+#: ../server/src/auth.ts:239
+msgid "Avatar non ancora sbloccato"
+msgstr "Avatar non ancora sbloccato"
+
+#. js-lingui-explicit-id
+#: ../server/src/auth.ts:250
+msgid "Devi accedere per salvare la lingua"
+msgstr "Devi accedere per salvare la lingua"
+
+#. js-lingui-explicit-id
+#: ../server/src/auth.ts:252
+msgid "Lingua non supportata"
+msgstr "Lingua non supportata"
+
+#. js-lingui-explicit-id
+#: ../server/src/auth.ts:267
+msgid "Servizio non disponibile, riprova"
+msgstr "Servizio non disponibile, riprova"
+
+#. js-lingui-explicit-id
+#: ../server/src/index.ts:112
+msgid "\"{name}\" è il nome di un account: accedi o scegli un altro nome"
+msgstr "\"{name}\" è il nome di un account: accedi o scegli un altro nome"
+
+#. js-lingui-explicit-id
+#: ../server/src/index.ts:187
+msgid "Classifica non disponibile"
+msgstr "Classifica non disponibile"
+
+#. js-lingui-explicit-id
+#: ../server/src/index.ts:196
+msgid "Statistiche non disponibili"
+msgstr "Statistiche non disponibili"
+
+#. js-lingui-explicit-id
+#: ../server/src/index.ts:205
+msgid "Preferiti non disponibili"
+msgstr "Preferiti non disponibili"
+
+#. js-lingui-explicit-id
+#: ../server/src/index.ts:210
+msgid "Gioco non valido"
+msgstr "Gioco non valido"
+
+#. js-lingui-explicit-id
+#: ../server/src/index.ts:216
+msgid "Preferito non salvato, riprova"
+msgstr "Preferito non salvato, riprova"
+
+#. js-lingui-explicit-id
+#: ../server/src/lobby.ts:153
+msgid "Gioco sconosciuto"
+msgstr "Gioco sconosciuto"
+
+#. js-lingui-explicit-id
+#: ../server/src/lobby.ts:162
+#: ../server/src/lobby.ts:183
+msgid "Codice non valido"
+msgstr "Codice non valido"
+
+#. js-lingui-explicit-id
+#: ../server/src/lobby.ts:164
+#: ../server/src/lobby.ts:185
+msgid "Stanza non trovata"
+msgstr "Stanza non trovata"
+
+#. js-lingui-explicit-id
+#: ../server/src/lobby.ts:174
+#: ../server/src/lobby.ts:220
+msgid "Partita già in corso"
+msgstr "Partita già in corso"
+
+#. js-lingui-explicit-id
+#: ../server/src/lobby.ts:175
+msgid "La stanza è piena"
+msgstr "La stanza è piena"
+
+#. js-lingui-explicit-id
+#: ../server/src/lobby.ts:208
+#: ../server/src/lobby.ts:218
+msgid "Non sei in una stanza"
+msgstr "Non sei in una stanza"
+
+#. js-lingui-explicit-id
+#: ../server/src/lobby.ts:209
+msgid "Solo l'host può cambiare le regole"
+msgstr "Solo l'host può cambiare le regole"
+
+#. js-lingui-explicit-id
+#: ../server/src/lobby.ts:210
+msgid "Partita in corso"
+msgstr "Partita in corso"
+
+#. js-lingui-explicit-id
+#: ../server/src/lobby.ts:219
+msgid "Solo l'host può avviare la partita"
+msgstr "Solo l'host può avviare la partita"
+
+#. js-lingui-explicit-id
+#: ../server/src/lobby.ts:223
+msgid "Servono almeno 2 giocatori"
+msgstr "Servono almeno 2 giocatori"
+
+#. js-lingui-explicit-id
+#: ../server/src/lobby.ts:223
+msgid "Non ci sono abbastanza giocatori"
+msgstr "Non ci sono abbastanza giocatori"
+
+#. js-lingui-explicit-id
+#: ../server/src/lobby.ts:234
+msgid "Impossibile avviare la partita"
+msgstr "Impossibile avviare la partita"
+
+#. js-lingui-explicit-id
+#: ../server/src/lobby.ts:247
+msgid "Nessuna partita in corso"
+msgstr "Nessuna partita in corso"
+
+#. js-lingui-explicit-id
+#: ../shared/src/avatars.ts:48
+msgid "Dado"
+msgstr "Dado"
+
+#. js-lingui-explicit-id
+#: ../shared/src/avatars.ts:49
+msgid "Cuori"
+msgstr "Cuori"
+
+#. js-lingui-explicit-id
+#: ../shared/src/avatars.ts:50
+msgid "Gatto"
+msgstr "Gatto"
+
+#. js-lingui-explicit-id
+#: ../shared/src/avatars.ts:51
+msgid "Cane"
+msgstr "Cane"
+
+#. js-lingui-explicit-id
+#: ../shared/src/avatars.ts:52
+msgid "Stella"
+msgstr "Stella"
+
+#. js-lingui-explicit-id
+#: ../shared/src/avatars.ts:54
+msgid "Pulcino"
+msgstr "Pulcino"
+
+#. js-lingui-explicit-id
+#: ../shared/src/avatars.ts:55
+msgid "Fiori"
+msgstr "Fiori"
+
+#. js-lingui-explicit-id
+#: ../shared/src/avatars.ts:56
+msgid "Jolly"
+msgstr "Jolly"
+
+#. js-lingui-explicit-id
+#: ../shared/src/avatars.ts:57
+msgid "Quadri"
+msgstr "Quadri"
+
+#. js-lingui-explicit-id
+#: ../shared/src/avatars.ts:58
+msgid "Picche"
+msgstr "Picche"
+
+#. js-lingui-explicit-id
+#: ../shared/src/avatars.ts:59
+msgid "Lupo"
+msgstr "Lupo"
+
+#. js-lingui-explicit-id
+#: ../shared/src/avatars.ts:60
+msgid "Corona"
+msgstr "Corona"
+
+#. js-lingui-explicit-id
+#: ../shared/src/avatars.ts:62
+msgid "Medaglia"
+msgstr "Medaglia"
+
+#. js-lingui-explicit-id
+#: ../shared/src/avatars.ts:63
+msgid "Criceto"
+msgstr "Criceto"
+
+#. js-lingui-explicit-id
+#: ../shared/src/avatars.ts:64
+msgid "Coccarda"
+msgstr "Coccarda"
+
+#. js-lingui-explicit-id
+#: ../shared/src/avatars.ts:65
+msgid "Aquila"
+msgstr "Aquila"
+
+#. js-lingui-explicit-id
+#: ../shared/src/avatars.ts:66
+msgid "Trofeo"
+msgstr "Trofeo"
+
+#. js-lingui-explicit-id
+#: ../shared/src/avatars.ts:68
+msgid "Coniglio"
+msgstr "Coniglio"
+
+#. js-lingui-explicit-id
+#: ../shared/src/avatars.ts:69
+msgid "Delfino"
+msgstr "Delfino"
+
+#. js-lingui-explicit-id
+#: ../shared/src/avatars.ts:70
+msgid "Uccellino"
+msgstr "Uccellino"
+
+#. js-lingui-explicit-id
+#: ../shared/src/avatars.ts:71
+msgid "Tartaruga"
+msgstr "Tartaruga"
+
+#. js-lingui-explicit-id
+#: ../shared/src/avatars.ts:72
+msgid "Robot"
+msgstr "Robot"
+
+#. js-lingui-explicit-id
+#: ../shared/src/avatars.ts:73
+msgid "Fantasma"
+msgstr "Fantasma"
+
+#. js-lingui-explicit-id
+#: ../shared/src/games/briscola.ts:103
+msgid "La Briscola si gioca in 2 oppure in 4 (a coppie)"
+msgstr "La Briscola si gioca in 2 oppure in 4 (a coppie)"
+
+#. js-lingui-explicit-id
+#: ../shared/src/games/briscola.ts:108
+msgid "Punti visibili"
+msgstr "Punti visibili"
+
+#. js-lingui-explicit-id
+#: ../shared/src/games/briscola.ts:109
+msgid "Mostra i punti presi durante la partita."
+msgstr "Mostra i punti presi durante la partita."
+
+#. js-lingui-explicit-id
+#: ../shared/src/games/briscola.ts:145
+#: ../shared/src/games/hangman.ts:248
+#: ../shared/src/games/ludo.ts:111
+#: ../shared/src/games/rubamazzo.ts:192
+#: ../shared/src/games/scartino.ts:320
+#: ../shared/src/games/scopa.ts:285
+#: ../shared/src/games/tris.ts:49
+msgid "La partita è finita"
+msgstr "La partita è finita"
+
+#. js-lingui-explicit-id
+#: ../shared/src/games/briscola.ts:146
+#: ../shared/src/games/ludo.ts:112
+#: ../shared/src/games/rubamazzo.ts:193
+#: ../shared/src/games/scartino.ts:352
+#: ../shared/src/games/scopa.ts:286
+#: ../shared/src/games/tris.ts:50
+msgid "Non è il tuo turno"
+msgstr "Non è il tuo turno"
+
+#. js-lingui-explicit-id
+#: ../shared/src/games/briscola.ts:148
+#: ../shared/src/games/hangman.ts:256
+#: ../shared/src/games/ludo.ts:113
+#: ../shared/src/games/ludo.ts:128
+#: ../shared/src/games/rubamazzo.ts:194
+#: ../shared/src/games/scartino.ts:273
+#: ../shared/src/games/scartino.ts:323
+#: ../shared/src/games/scartino.ts:377
+#: ../shared/src/games/scopa.ts:287
+#: ../shared/src/games/tris.ts:53
+msgid "Mossa non valida"
+msgstr "Mossa non valida"
+
+#. js-lingui-explicit-id
+#: ../shared/src/games/briscola.ts:151
+#: ../shared/src/games/scopa.ts:290
+msgid "Carta non valida"
+msgstr "Carta non valida"
+
+#. js-lingui-explicit-id
+#: ../shared/src/games/briscola.ts:154
+#: ../shared/src/games/rubamazzo.ts:196
+#: ../shared/src/games/scartino.ts:344
+#: ../shared/src/games/scartino.ts:367
+#: ../shared/src/games/scopa.ts:291
+msgid "Non hai questa carta"
+msgstr "Non hai questa carta"
+
+#. js-lingui-explicit-id
+#: ../shared/src/games/hangman.ts:21
+msgid "Tutte"
+msgstr "Tutte"
+
+#. js-lingui-explicit-id
+#: ../shared/src/games/hangman.ts:22
+msgid "Animali"
+msgstr "Animali"
+
+#. js-lingui-explicit-id
+#: ../shared/src/games/hangman.ts:23
+msgid "Città"
+msgstr "Città"
+
+#. js-lingui-explicit-id
+#: ../shared/src/games/hangman.ts:24
+msgid "Cibi"
+msgstr "Cibi"
+
+#. js-lingui-explicit-id
+#: ../shared/src/games/hangman.ts:25
+msgid "Sport"
+msgstr "Sport"
+
+#. js-lingui-explicit-id
+#: ../shared/src/games/hangman.ts:26
+msgid "Film e serie"
+msgstr "Film e serie"
+
+#. js-lingui-explicit-id
+#: ../shared/src/games/hangman.ts:37
+msgid "Lingua delle parole"
+msgstr "Lingua delle parole"
+
+#. js-lingui-explicit-id
+#: ../shared/src/games/hangman.ts:40
+msgid "Italiano"
+msgstr "Italiano"
+
+#. js-lingui-explicit-id
+#: ../shared/src/games/hangman.ts:41
+msgid "Inglese"
+msgstr "Inglese"
+
+#. js-lingui-explicit-id
+#: ../shared/src/games/hangman.ts:42
+msgid "Spagnolo"
+msgstr "Spagnolo"
+
+#. js-lingui-explicit-id
+#: ../shared/src/games/hangman.ts:48
+msgid "Tempo"
+msgstr "Tempo"
+
+#. js-lingui-explicit-id
+#: ../shared/src/games/hangman.ts:52
+msgid "Senza limiti"
+msgstr "Senza limiti"
+
+#. js-lingui-explicit-id
+#: ../shared/src/games/hangman.ts:53
+msgid "A tempo: 20 secondi per lettera"
+msgstr "A tempo: 20 secondi per lettera"
+
+#. js-lingui-explicit-id
+#: ../shared/src/games/hangman.ts:54
+msgid "A tempo: 2 minuti per la parola"
+msgstr "A tempo: 2 minuti per la parola"
+
+#. js-lingui-explicit-id
+#: ../shared/src/games/hangman.ts:60
+msgid "Mostra prima e ultima lettera"
+msgstr "Mostra prima e ultima lettera"
+
+#. js-lingui-explicit-id
+#: ../shared/src/games/hangman.ts:61
+msgid "Altrimenti la parola parte completamente nascosta."
+msgstr "Altrimenti la parola parte completamente nascosta."
+
+#. js-lingui-explicit-id
+#: ../shared/src/games/hangman.ts:68
+msgid "Modalità"
+msgstr "Modalità"
+
+#. js-lingui-explicit-id
+#: ../shared/src/games/hangman.ts:71
+msgid "Sfida simultanea: stessa parola per tutti e due"
+msgstr "Sfida simultanea: stessa parola per tutti e due"
+
+#. js-lingui-explicit-id
+#: ../shared/src/games/hangman.ts:72
+msgid "Parola a scelta: uno la scrive, l’altro indovina"
+msgstr "Parola a scelta: uno la scrive, l’altro indovina"
+
+#. js-lingui-explicit-id
+#: ../shared/src/games/hangman.ts:78
+#: ../shared/src/games/hangman.ts:90
+msgid "Categoria"
+msgstr "Categoria"
+
+#. js-lingui-explicit-id
+#: ../shared/src/games/hangman.ts:151
+msgid "Usa solo lettere, spazi e apostrofi"
+msgstr "Usa solo lettere, spazi e apostrofi"
+
+#. js-lingui-explicit-id
+#: ../shared/src/games/hangman.ts:154
+msgid "Al massimo 30 caratteri"
+msgstr "Al massimo 30 caratteri"
+
+#. js-lingui-explicit-id
+#: ../shared/src/games/hangman.ts:155
+msgid "Servono almeno 3 lettere"
+msgstr "Servono almeno 3 lettere"
+
+#. js-lingui-explicit-id
+#: ../shared/src/games/hangman.ts:157
+msgid "Con prima e ultima lettera scoperte non resterebbe niente da indovinare"
+msgstr "Con prima e ultima lettera scoperte non resterebbe niente da indovinare"
+
+#. js-lingui-explicit-id
+#: ../shared/src/games/hangman.ts:250
+msgid "Non sei in questa partita"
+msgstr "Non sei in questa partita"
+
+#. js-lingui-explicit-id
+#: ../shared/src/games/hangman.ts:254
+msgid "Aspetta che l'avversario scelga la parola"
+msgstr "Aspetta che l'avversario scelga la parola"
+
+#. js-lingui-explicit-id
+#: ../shared/src/games/hangman.ts:264
+msgid "La parola l’hai scelta tu: guarda come se la cava!"
+msgstr "La parola l’hai scelta tu: guarda come se la cava!"
+
+#. js-lingui-explicit-id
+#: ../shared/src/games/hangman.ts:266
+msgid "Lettera non valida"
+msgstr "Lettera non valida"
+
+#. js-lingui-explicit-id
+#: ../shared/src/games/hangman.ts:267
+msgid "Lettera già usata"
+msgstr "Lettera già usata"
+
+#. js-lingui-explicit-id
+#: ../shared/src/games/ludo.ts:116
+msgid "Devi prima muovere una pedina"
+msgstr "Devi prima muovere una pedina"
+
+#. js-lingui-explicit-id
+#: ../shared/src/games/ludo.ts:120
+msgid "Prima tira il dado"
+msgstr "Prima tira il dado"
+
+#. js-lingui-explicit-id
+#: ../shared/src/games/ludo.ts:123
+msgid "Pedina non valida"
+msgstr "Pedina non valida"
+
+#. js-lingui-explicit-id
+#: ../shared/src/games/ludo.ts:125
+msgid "Questa pedina non può muoversi"
+msgstr "Questa pedina non può muoversi"
+
+#. js-lingui-explicit-id
+#: ../shared/src/games/rubamazzo.ts:30
+msgid "Furto obbligatorio"
+msgstr "Furto obbligatorio"
+
+#. js-lingui-explicit-id
+#: ../shared/src/games/rubamazzo.ts:31
+msgid "Se la carta può rubare un mazzetto, devi rubarlo."
+msgstr "Se la carta può rubare un mazzetto, devi rubarlo."
+
+#. js-lingui-explicit-id
+#: ../shared/src/games/rubamazzo.ts:36
+msgid "Presa obbligatoria"
+msgstr "Presa obbligatoria"
+
+#. js-lingui-explicit-id
+#: ../shared/src/games/rubamazzo.ts:37
+msgid "Se la carta può prendere dal tavolo, non puoi lasciarla in tavola."
+msgstr "Se la carta può prendere dal tavolo, non puoi lasciarla in tavola."
+
+#. js-lingui-explicit-id
+#: ../shared/src/games/rubamazzo.ts:42
+msgid "Gioca sul tuo mazzetto"
+msgstr "Gioca sul tuo mazzetto"
+
+#. js-lingui-explicit-id
+#: ../shared/src/games/rubamazzo.ts:43
+msgid "Con una carta uguale alla cima del tuo mazzetto puoi metterla sopra: va sul tuo mazzetto insieme alla carta dello stesso valore."
+msgstr "Con una carta uguale alla cima del tuo mazzetto puoi metterla sopra: va sul tuo mazzetto insieme alla carta dello stesso valore."
+
+#. js-lingui-explicit-id
+#: ../shared/src/games/rubamazzo.ts:48
+msgid "Tavolo ridistribuito"
+msgstr "Tavolo ridistribuito"
+
+#. js-lingui-explicit-id
+#: ../shared/src/games/rubamazzo.ts:49
+msgid "Se in tavola escono 3 o 4 carte dello stesso valore, si rimescola e si ridistribuisce."
+msgstr "Se in tavola escono 3 o 4 carte dello stesso valore, si rimescola e si ridistribuisce."
+
+#. js-lingui-explicit-id
+#: ../shared/src/games/rubamazzo.ts:207
+msgid "Con questa carta devi rubare un mazzetto"
+msgstr "Con questa carta devi rubare un mazzetto"
+
+#. js-lingui-explicit-id
+#: ../shared/src/games/rubamazzo.ts:207
+#: ../shared/src/games/scopa.ts:301
+msgid "Con questa carta devi prendere"
+msgstr "Con questa carta devi prendere"
+
+#. js-lingui-explicit-id
+#: ../shared/src/games/rubamazzo.ts:209
+msgid "Mossa non possibile con questa carta"
+msgstr "Mossa non possibile con questa carta"
+
+#. js-lingui-explicit-id
+#: ../shared/src/games/scartino.ts:38
+msgid "Pesca libera"
+msgstr "Pesca libera"
+
+#. js-lingui-explicit-id
+#: ../shared/src/games/scartino.ts:39
+msgid "Puoi pescare anche se hai una carta da giocare."
+msgstr "Puoi pescare anche se hai una carta da giocare."
+
+#. js-lingui-explicit-id
+#: ../shared/src/games/scartino.ts:44
+msgid "Accumulo"
+msgstr "Accumulo"
+
+#. js-lingui-explicit-id
+#: ../shared/src/games/scartino.ts:45
+msgid "Rispondi a un Pesca 2 con un Pesca 2 e a un +4 con un +4: chi non risponde pesca il totale e salta il turno."
+msgstr "Rispondi a un Pesca 2 con un Pesca 2 e a un +4 con un +4: chi non risponde pesca il totale e salta il turno."
+
+#. js-lingui-explicit-id
+#: ../shared/src/games/scartino.ts:50
+msgid "Carta gemella"
+msgstr "Carta gemella"
+
+#. js-lingui-explicit-id
+#: ../shared/src/games/scartino.ts:51
+msgid "Chi ha una carta identica a quella appena scartata può giocarla subito, anche fuori turno: il gioco riprende da lui."
+msgstr "Chi ha una carta identica a quella appena scartata può giocarla subito, anche fuori turno: il gioco riprende da lui."
+
+#. js-lingui-explicit-id
+#: ../shared/src/games/scartino.ts:270
+msgid "Scegli un colore"
+msgstr "Scegli un colore"
+
+#. js-lingui-explicit-id
+#: ../shared/src/games/scartino.ts:322
+msgid "Non partecipi a questa partita"
+msgstr "Non partecipi a questa partita"
+
+#. js-lingui-explicit-id
+#: ../shared/src/games/scartino.ts:329
+msgid "Hai già detto Scartino!"
+msgstr "Hai già detto Scartino!"
+
+#. js-lingui-explicit-id
+#: ../shared/src/games/scartino.ts:331
+msgid "Puoi dire Scartino! solo quando ti resta una carta"
+msgstr "Puoi dire Scartino! solo quando ti resta una carta"
+
+#. js-lingui-explicit-id
+#: ../shared/src/games/scartino.ts:334
+msgid "Giocatore non valido"
+msgstr "Giocatore non valido"
+
+#. js-lingui-explicit-id
+#: ../shared/src/games/scartino.ts:335
+msgid "Non puoi coglierlo adesso"
+msgstr "Non puoi coglierlo adesso"
+
+#. js-lingui-explicit-id
+#: ../shared/src/games/scartino.ts:340
+msgid "La carta gemella non è attiva"
+msgstr "La carta gemella non è attiva"
+
+#. js-lingui-explicit-id
+#: ../shared/src/games/scartino.ts:341
+msgid "Troppo tardi per la carta gemella"
+msgstr "Troppo tardi per la carta gemella"
+
+#. js-lingui-explicit-id
+#: ../shared/src/games/scartino.ts:342
+msgid "Hai appena scartato tu"
+msgstr "Hai appena scartato tu"
+
+#. js-lingui-explicit-id
+#: ../shared/src/games/scartino.ts:345
+msgid "La carta non è identica a quella scartata"
+msgstr "La carta non è identica a quella scartata"
+
+#. js-lingui-explicit-id
+#: ../shared/src/games/scartino.ts:355
+msgid "Hai già pescato: gioca la carta o passa"
+msgstr "Hai già pescato: gioca la carta o passa"
+
+#. js-lingui-explicit-id
+#: ../shared/src/games/scartino.ts:357
+msgid "Hai una carta da giocare"
+msgstr "Hai una carta da giocare"
+
+#. js-lingui-explicit-id
+#: ../shared/src/games/scartino.ts:362
+msgid "Puoi passare solo dopo aver pescato"
+msgstr "Puoi passare solo dopo aver pescato"
+
+#. js-lingui-explicit-id
+#: ../shared/src/games/scartino.ts:368
+msgid "Puoi giocare solo la carta pescata"
+msgstr "Puoi giocare solo la carta pescata"
+
+#. js-lingui-explicit-id
+#: ../shared/src/games/scartino.ts:370
+msgid "Rispondi con la stessa carta o pesca"
+msgstr "Rispondi con la stessa carta o pesca"
+
+#. js-lingui-explicit-id
+#: ../shared/src/games/scartino.ts:370
+msgid "Questa carta non si può scartare"
+msgstr "Questa carta non si può scartare"
+
+#. js-lingui-explicit-id
+#: ../shared/src/games/scopa.ts:19
+msgid "Asso piglia tutto"
+msgstr "Asso piglia tutto"
+
+#. js-lingui-explicit-id
+#: ../shared/src/games/scopa.ts:20
+msgid "L'asso prende tutte le carte in tavola (se c'è già un asso, prende solo quello). Non conta come scopa."
+msgstr "L'asso prende tutte le carte in tavola (se c'è già un asso, prende solo quello). Non conta come scopa."
+
+#. js-lingui-explicit-id
+#: ../shared/src/games/scopa.ts:25
+msgid "Scopa d'assi"
+msgstr "Scopa d'assi"
+
+#. js-lingui-explicit-id
+#: ../shared/src/games/scopa.ts:26
+msgid "La presa dell'asso piglia tutto vale anche come scopa. Senza Asso piglia tutto non ha effetto."
+msgstr "La presa dell'asso piglia tutto vale anche come scopa. Senza Asso piglia tutto non ha effetto."
+
+#. js-lingui-explicit-id
+#: ../shared/src/games/scopa.ts:31
+msgid "Napola"
+msgstr "Napola"
+
+#. js-lingui-explicit-id
+#: ../shared/src/games/scopa.ts:32
+msgid "Asso, 2 e 3 di denari valgono tanti punti quanti i denari in fila (3, 4, 5…). Con tutti e 10 si vince subito."
+msgstr "Asso, 2 e 3 di denari valgono tanti punti quanti i denari in fila (3, 4, 5…). Con tutti e 10 si vince subito."
+
+#. js-lingui-explicit-id
+#: ../shared/src/games/scopa.ts:37
+msgid "Presa facoltativa"
+msgstr "Presa facoltativa"
+
+#. js-lingui-explicit-id
+#: ../shared/src/games/scopa.ts:38
+msgid "Puoi calare una carta anche se potresti prendere. Se prendi, vale sempre la carta di pari valore."
+msgstr "Puoi calare una carta anche se potresti prendere. Se prendi, vale sempre la carta di pari valore."
+
+#. js-lingui-explicit-id
+#: ../shared/src/games/scopa.ts:255
+msgid "Scopa si gioca in 2 o in 4 (a coppie)"
+msgstr "Scopa si gioca in 2 o in 4 (a coppie)"
+
+#. js-lingui-explicit-id
+#: ../shared/src/games/scopa.ts:292
+#: ../shared/src/games/scopa.ts:296
+#: ../shared/src/games/scopa.ts:304
+msgid "Presa non valida"
+msgstr "Presa non valida"
+
+#. js-lingui-explicit-id
+#: ../shared/src/games/scopa.ts:304
+msgid "Devi prendere la carta di pari valore"
+msgstr "Devi prendere la carta di pari valore"
+
+#. js-lingui-explicit-id
+#: ../shared/src/games/tris.ts:55
+msgid "Casella già occupata"
+msgstr "Casella già occupata"
+
+#: src/App.tsx:28
+#: src/App.tsx:29
+#: src/pages/LeaderboardPage.tsx:43
+msgid "Classifica"
+msgstr "Classifica"
+
+#: src/App.tsx:31
+msgid "Account di {name}"
+msgstr "Account di {name}"
+
+#: src/App.tsx:31
+#: src/App.tsx:32
+#: src/pages/AccountPage.tsx:36
+#: src/pages/AccountPage.tsx:257
+msgid "Accedi"
+msgstr "Accedi"
+
+#: src/App.tsx:53
+msgid "Pagina non trovata."
+msgstr "Pagina non trovata."
+
+#: src/components/Avatar.tsx:78
+msgid "Avatar {name}"
+msgstr "Avatar {name}"
+
+#: src/components/AvatarPicker.tsx:40
+msgid "{n}/{total} sbloccati"
+msgstr "{n}/{total} sbloccati"
+
+#: src/components/AvatarPicker.tsx:43
+msgid "Gioca online per sbloccarne di nuovi: contano le partite, le vittorie e il tempo di gioco."
+msgstr "Gioca online per sbloccarne di nuovi: contano le partite, le vittorie e il tempo di gioco."
+
+#: src/components/AvatarPicker.tsx:55
+msgid "Iniziale"
+msgstr "Iniziale"
+
+#: src/components/GameOptionsForm.tsx:18
+#: src/components/RulesButton.tsx:11
+msgid "Regole"
+msgstr "Regole"
+
+#: src/components/InstallBanner.tsx:14
+msgid "Installa TRUESAVE per aprirlo come un'app, anche a schermo intero."
+msgstr "Installa TRUESAVE per aprirlo come un'app, anche a schermo intero."
+
+#: src/components/InstallBanner.tsx:17
+#: src/pages/RoomPage.tsx:106
+msgid "Condividi"
+msgstr "Condividi"
+
+#: src/components/InstallBanner.tsx:17
+msgid "Installa TRUESAVE: tocca"
+msgstr "Installa TRUESAVE: tocca"
+
+#: src/components/InstallBanner.tsx:18
+msgid "e poi «Aggiungi alla schermata Home»."
+msgstr "e poi «Aggiungi alla schermata Home»."
+
+#: src/components/InstallBanner.tsx:23
+msgid "Non ora"
+msgstr "Non ora"
+
+#: src/components/InstallBanner.tsx:27
+msgid "Installa"
+msgstr "Installa"
+
+#: src/components/JoinQr.tsx:14
+msgid "QR code per {url}"
+msgstr "QR code per {url}"
+
+#: src/components/LanguagePicker.tsx:47
+msgid "Lingua: {lang}"
+msgstr "Lingua: {lang}"
+
+#: src/components/LanguagePicker.tsx:48
+#: src/components/LanguagePicker.tsx:54
+#: src/components/LanguagePicker.tsx:81
+#: src/pages/AccountPage.tsx:135
+msgid "Lingua"
+msgstr "Lingua"
+
+#: src/components/Level.tsx:7
+#: src/components/Level.tsx:19
+msgid "Livello {level}"
+msgstr "Livello {level}"
+
+#: src/components/Level.tsx:8
+msgid "Liv. {level}"
+msgstr "Liv. {level}"
+
+#: src/components/Level.tsx:21
+msgid "{current}/{needed} punti al livello {next}"
+msgstr "{current}/{needed} punti al livello {next}"
+
+#: src/components/Level.tsx:27
+msgid "Progresso verso il livello {next}"
+msgstr "Progresso verso il livello {next}"
+
+#: src/components/NameForm.tsx:16
+msgid "Come ti chiami?"
+msgstr "Come ti chiami?"
+
+#: src/components/NameForm.tsx:18
+#: src/games/scopa/ScopaTable.tsx:305
+msgid "Continua"
+msgstr "Continua"
+
+#: src/components/OutcomeTitle.tsx:9
+#: src/games/briscola/BriscolaTable.tsx:64
+#: src/games/ludo/LudoTable.tsx:66
+#: src/games/scartino/ScartinoTable.tsx:99
+#: src/games/scopa/ScopaLocal.tsx:119
+#: src/games/tris/TrisLocal.tsx:63
+msgid "Hai vinto!"
+msgstr "Hai vinto!"
+
+#: src/components/OutcomeTitle.tsx:9
+msgid "Hai perso"
+msgstr "Hai perso"
+
+#: src/components/OutcomeTitle.tsx:9
+msgid "Parità"
+msgstr "Parità"
+
+#: src/components/PasswordInput.tsx:13
+msgid "Nascondi password"
+msgstr "Nascondi password"
+
+#: src/components/PasswordInput.tsx:13
+msgid "Mostra password"
+msgstr "Mostra password"
+
+#: src/components/RulesButton.tsx:16
+#: src/components/RulesButton.tsx:20
+msgid "Regole: {title}"
+msgstr "Regole: {title}"
+
+#: src/components/RulesButton.tsx:21
+#: src/games/scopa/ScopaTable.tsx:305
+msgid "Chiudi"
+msgstr "Chiudi"
+
+#: src/components/SortMenu.tsx:46
+msgid "Ordina"
+msgstr "Ordina"
+
+#: src/components/SortMenu.tsx:49
+msgid "Ordina i giochi"
+msgstr "Ordina i giochi"
+
+#: src/components/ThemeToggle.tsx:11
+msgid "Tema: sistema"
+msgstr "Tema: sistema"
+
+#: src/components/ThemeToggle.tsx:11
+msgid "Tema: giorno"
+msgstr "Tema: giorno"
+
+#: src/components/ThemeToggle.tsx:11
+msgid "Tema: notte"
+msgstr "Tema: notte"
+
+#: src/components/TurnBanner.tsx:42
+#: src/games/briscola/BriscolaTable.tsx:70
+#: src/games/rubamazzo/RubamazzoTable.tsx:128
+#: src/games/scartino/ScartinoTable.tsx:101
+#: src/games/tris/TrisLocal.tsx:66
+#: src/games/tris/TrisOnline.tsx:29
+msgid "Tocca a te"
+msgstr "Tocca a te"
+
+#: src/components/TurnBanner.tsx:42
+msgid "Tocca a {name}"
+msgstr "Tocca a {name}"
+
+#: src/components/TurnBanner.tsx:62
+msgid "Tocca per chiudere"
+msgstr "Tocca per chiudere"
+
+#: src/components/UpdateBanner.tsx:18
+msgid "È disponibile una nuova versione di TRUESAVE."
+msgstr "È disponibile una nuova versione di TRUESAVE."
+
+#: src/components/UpdateBanner.tsx:20
+msgid "Aggiorna"
+msgstr "Aggiorna"
+
+#: src/components/cards/piacentine.ts:25
+msgid "denari"
+msgstr "denari"
+
+#: src/components/cards/piacentine.ts:26
+msgid "coppe"
+msgstr "coppe"
+
+#: src/components/cards/piacentine.ts:27
+msgid "spade"
+msgstr "spade"
+
+#: src/components/cards/piacentine.ts:28
+msgid "bastoni"
+msgstr "bastoni"
+
+#: src/components/cards/piacentine.ts:34
+msgid "Asso"
+msgstr "Asso"
+
+#: src/components/cards/piacentine.ts:35
+msgid "Due"
+msgstr "Due"
+
+#: src/components/cards/piacentine.ts:36
+msgid "Tre"
+msgstr "Tre"
+
+#: src/components/cards/piacentine.ts:37
+msgid "Quattro"
+msgstr "Quattro"
+
+#: src/components/cards/piacentine.ts:38
+msgid "Cinque"
+msgstr "Cinque"
+
+#: src/components/cards/piacentine.ts:39
+msgid "Sei"
+msgstr "Sei"
+
+#: src/components/cards/piacentine.ts:40
+msgid "Sette"
+msgstr "Sette"
+
+#: src/components/cards/piacentine.ts:41
+msgid "Fante"
+msgstr "Fante"
+
+#: src/components/cards/piacentine.ts:42
+msgid "Cavallo"
+msgstr "Cavallo"
+
+#: src/components/cards/piacentine.ts:43
+msgid "Re"
+msgstr "Re"
+
+#: src/components/cards/piacentine.ts:52
+msgid "{rank} di {suit}"
+msgstr "{rank} di {suit}"
+
+#: src/components/unlock.ts:9
+msgid "{h, plural, one {# ora} other {# ore}}"
+msgstr "{h, plural, one {# ora} other {# ore}}"
+
+#: src/components/unlock.ts:10
+msgid "{m, plural, one {# minuto} other {# minuti}}"
+msgstr "{m, plural, one {# minuto} other {# minuti}}"
+
+#: src/components/unlock.ts:11
+msgid "{hours} e {minutes}"
+msgstr "{hours} e {minutes}"
+
+#: src/components/unlock.ts:18
+msgid "Disponibile per tutti"
+msgstr "Disponibile per tutti"
+
+#. placeholder {0}: unlock.count
+#: src/components/unlock.ts:20
+msgid "{0, plural, one {Gioca # partita online} other {Gioca # partite online}}"
+msgstr "{0, plural, one {Gioca # partita online} other {Gioca # partite online}}"
+
+#. placeholder {0}: unlock.count
+#: src/components/unlock.ts:22
+msgid "{0, plural, one {Vinci # partita online} other {Vinci # partite online}}"
+msgstr "{0, plural, one {Vinci # partita online} other {Vinci # partite online}}"
+
+#: src/components/unlock.ts:24
+msgid "Gioca online per {time}"
+msgstr "Gioca online per {time}"
+
+#: src/games/briscola/BriscolaLocal.tsx:21
+#: src/games/ludo/LudoLocal.tsx:21
+#: src/games/rubamazzo/RubamazzoLocal.tsx:24
+#: src/games/scartino/ScartinoLocal.tsx:30
+#: src/games/scopa/ScopaLocal.tsx:29
+msgid "Quanti giocatori?"
+msgstr "Quanti giocatori?"
+
+#: src/games/briscola/BriscolaLocal.tsx:21
+#: src/games/ludo/LudoLocal.tsx:21
+#: src/games/rubamazzo/RubamazzoLocal.tsx:24
+#: src/games/scartino/ScartinoLocal.tsx:30
+msgid "Quanti avversari?"
+msgstr "Quanti avversari?"
+
+#: src/games/briscola/BriscolaLocal.tsx:31
+msgid "Con 3 CPU giochi in coppia con quella di fronte a te."
+msgstr "Con 3 CPU giochi in coppia con quella di fronte a te."
+
+#: src/games/briscola/BriscolaLocal.tsx:32
+msgid "In 4 si gioca a coppie: il 1° col 3°, il 2° col 4°."
+msgstr "In 4 si gioca a coppie: il 1° col 3°, il 2° col 4°."
+
+#: src/games/briscola/BriscolaLocal.tsx:62
+#: src/games/briscola/BriscolaTable.tsx:49
+#: src/games/briscola/BriscolaTable.tsx:84
+#: src/games/ludo/LudoLocal.tsx:47
+#: src/games/ludo/LudoTable.tsx:90
+#: src/games/rubamazzo/RubamazzoLocal.tsx:63
+#: src/games/rubamazzo/RubamazzoTable.tsx:44
+#: src/games/scartino/ScartinoLocal.tsx:76
+#: src/games/scartino/ScartinoTable.tsx:39
+#: src/games/scartino/ScartinoTable.tsx:137
+#: src/games/scopa/ScopaLocal.tsx:66
+#: src/games/tris/TrisLocal.tsx:19
+msgid "Tu"
+msgstr "Tu"
+
+#: src/games/briscola/BriscolaLocal.tsx:65
+msgid "Compagno"
+msgstr "Compagno"
+
+#: src/games/briscola/BriscolaLocal.tsx:67
+#: src/games/rubamazzo/RubamazzoLocal.tsx:65
+#: src/games/scartino/ScartinoLocal.tsx:78
+#: src/games/scopa/ScopaLocal.tsx:68
+#: src/games/tris/TrisLocal.tsx:20
+#: src/games/tris/TrisLocal.tsx:20
+msgid "Giocatore {n}"
+msgstr "Giocatore {n}"
+
+#: src/games/briscola/BriscolaLocal.tsx:106
+#: src/games/rubamazzo/RubamazzoLocal.tsx:108
+#: src/games/scartino/ScartinoLocal.tsx:223
+#: src/games/scopa/ScopaLocal.tsx:132
+msgid "Passa il dispositivo a {name}"
+msgstr "Passa il dispositivo a {name}"
+
+#: src/games/briscola/BriscolaLocal.tsx:107
+msgid "Tocca per vedere le carte"
+msgstr "Tocca per vedere le carte"
+
+#: src/games/briscola/BriscolaLocal.tsx:126
+#: src/games/rubamazzo/RubamazzoLocal.tsx:124
+#: src/games/tris/TrisLocal.tsx:86
+msgid "Pari"
+msgstr "Pari"
+
+#: src/games/briscola/BriscolaLocal.tsx:139
+#: src/games/hangman/HangmanLocal.tsx:103
+#: src/games/ludo/LudoLocal.tsx:88
+#: src/games/rubamazzo/RubamazzoLocal.tsx:139
+#: src/games/scartino/ScartinoLocal.tsx:177
+#: src/games/scopa/ScopaLocal.tsx:150
+#: src/games/tris/TrisLocal.tsx:105
+#: src/pages/RoomPage.tsx:159
+msgid "Rivincita"
+msgstr "Rivincita"
+
+#: src/games/briscola/BriscolaLocal.tsx:143
+#: src/games/ludo/LudoLocal.tsx:92
+#: src/games/scartino/ScartinoLocal.tsx:181
+msgid "Cambia numero di avversari"
+msgstr "Cambia numero di avversari"
+
+#: src/games/briscola/BriscolaLocal.tsx:143
+#: src/games/ludo/LudoLocal.tsx:92
+#: src/games/scartino/ScartinoLocal.tsx:181
+msgid "Cambia numero di giocatori"
+msgstr "Cambia numero di giocatori"
+
+#: src/games/briscola/BriscolaLocal.tsx:145
+#: src/games/ludo/LudoLocal.tsx:94
+#: src/games/rubamazzo/RubamazzoLocal.tsx:145
+#: src/games/scartino/ScartinoLocal.tsx:183
+#: src/games/scopa/ScopaLocal.tsx:156
+#: src/games/tris/TrisLocal.tsx:108
+msgid "Le partite contro la CPU non assegnano punti in classifica."
+msgstr "Le partite contro la CPU non assegnano punti in classifica."
+
+#: src/games/briscola/BriscolaTable.tsx:63
+msgid "Pareggio: 60 a 60!"
+msgstr "Pareggio: 60 a 60!"
+
+#: src/games/briscola/BriscolaTable.tsx:64
+msgid "Avete vinto!"
+msgstr "Avete vinto!"
+
+#: src/games/briscola/BriscolaTable.tsx:65
+#: src/games/ludo/LudoTable.tsx:66
+#: src/games/scartino/ScartinoTable.tsx:99
+#: src/games/scopa/ScopaLocal.tsx:119
+#: src/games/tris/TrisLocal.tsx:63
+msgid "Vince {name}!"
+msgstr "Vince {name}!"
+
+#: src/games/briscola/BriscolaTable.tsx:65
+msgid "Vincono {names}!"
+msgstr "Vincono {names}!"
+
+#: src/games/briscola/BriscolaTable.tsx:67
+msgid "Prendi tu"
+msgstr "Prendi tu"
+
+#: src/games/briscola/BriscolaTable.tsx:67
+msgid "{name} prende"
+msgstr "{name} prende"
+
+#: src/games/briscola/BriscolaTable.tsx:70
+#: src/games/ludo/LudoTable.tsx:76
+#: src/games/rubamazzo/RubamazzoTable.tsx:128
+#: src/games/scartino/ScartinoTable.tsx:109
+#: src/games/tris/TrisOnline.tsx:32
+msgid "Tocca a {name}…"
+msgstr "Tocca a {name}…"
+
+#: src/games/briscola/BriscolaTable.tsx:70
+msgid "{name}: gioca una carta"
+msgstr "{name}: gioca una carta"
+
+#: src/games/briscola/BriscolaTable.tsx:84
+#: src/games/ludo/LudoTable.tsx:90
+#: src/games/scartino/ScartinoTable.tsx:137
+#: src/games/tris/TrisOnline.tsx:21
+msgid "(tu)"
+msgstr "(tu)"
+
+#: src/games/briscola/BriscolaTable.tsx:85
+msgid "Carte prese"
+msgstr "Carte prese"
+
+#: src/games/briscola/BriscolaTable.tsx:93
+msgid "Punti presi"
+msgstr "Punti presi"
+
+#: src/games/briscola/BriscolaTable.tsx:121
+msgid "Briscola: {suit}"
+msgstr "Briscola: {suit}"
+
+#: src/games/briscola/BriscolaTable.tsx:145
+msgid "Briscola:"
+msgstr "Briscola:"
+
+#: src/games/briscola/BriscolaTable.tsx:147
+msgid "{n} nel mazzo"
+msgstr "{n} nel mazzo"
+
+#: src/games/briscola/BriscolaTable.tsx:147
+msgid "mazzo finito"
+msgstr "mazzo finito"
+
+#: src/games/briscola/BriscolaTable.tsx:158
+msgid "Asso 11, Tre 10, Re 4, Cavallo 3, Fante 2. Vince chi supera 60."
+msgstr "Asso 11, Tre 10, Re 4, Cavallo 3, Fante 2. Vince chi supera 60."
+
+#: src/games/briscola/BriscolaTable.tsx:163
+#: src/games/scartino/ScartinoTable.tsx:203
+msgid "La tua mano"
+msgstr "La tua mano"
+
+#: src/games/briscola/cards.tsx:9
+msgid "Coppe"
+msgstr "Coppe"
+
+#: src/games/briscola/cards.tsx:10
+#: src/games/scopa/ScopaTable.tsx:263
+msgid "Denari"
+msgstr "Denari"
+
+#: src/games/briscola/cards.tsx:11
+msgid "Spade"
+msgstr "Spade"
+
+#: src/games/briscola/cards.tsx:12
+msgid "Bastoni"
+msgstr "Bastoni"
+
+#: src/games/hangman/HangmanDrawing.tsx:9
+msgid "Testa"
+msgstr "Testa"
+
+#: src/games/hangman/HangmanDrawing.tsx:9
+msgid "Corpo"
+msgstr "Corpo"
+
+#: src/games/hangman/HangmanDrawing.tsx:9
+msgid "Braccio destro"
+msgstr "Braccio destro"
+
+#: src/games/hangman/HangmanDrawing.tsx:9
+msgid "Braccio sinistro"
+msgstr "Braccio sinistro"
+
+#: src/games/hangman/HangmanDrawing.tsx:9
+msgid "Gamba destra"
+msgstr "Gamba destra"
+
+#: src/games/hangman/HangmanDrawing.tsx:9
+msgid "Gamba sinistra"
+msgstr "Gamba sinistra"
+
+#: src/games/hangman/HangmanDrawing.tsx:37
+msgid "Errori: {misses} su {max}"
+msgstr "Errori: {misses} su {max}"
+
+#: src/games/hangman/HangmanLocal.tsx:35
+msgid "Allenamento contro il computer"
+msgstr "Allenamento contro il computer"
+
+#: src/games/hangman/HangmanLocal.tsx:36
+msgid "Il computer sceglie una parola a caso: indovinala prima di sbagliare 6 lettere."
+msgstr "Il computer sceglie una parola a caso: indovinala prima di sbagliare 6 lettere."
+
+#: src/games/hangman/HangmanLocal.tsx:39
+msgid "Inizia"
+msgstr "Inizia"
+
+#: src/games/hangman/HangmanLocal.tsx:87
+msgid "Vinte:"
+msgstr "Vinte:"
+
+#: src/games/hangman/HangmanLocal.tsx:90
+msgid "Perse:"
+msgstr "Perse:"
+
+#: src/games/hangman/HangmanLocal.tsx:97
+msgid "Hai indovinato la parola"
+msgstr "Hai indovinato la parola"
+
+#: src/games/hangman/HangmanLocal.tsx:97
+msgid "Tempo scaduto"
+msgstr "Tempo scaduto"
+
+#: src/games/hangman/HangmanLocal.tsx:97
+msgid "Impiccato!"
+msgstr "Impiccato!"
+
+#. placeholder {0}: view.word
+#: src/games/hangman/HangmanLocal.tsx:100
+#: src/games/hangman/HangmanOnline.tsx:97
+msgid "La parola era <0>{0}</0>"
+msgstr "La parola era <0>{0}</0>"
+
+#: src/games/hangman/HangmanLocal.tsx:106
+#: src/pages/RoomPage.tsx:163
+msgid "Torna ai giochi"
+msgstr "Torna ai giochi"
+
+#: src/games/hangman/HangmanLocal.tsx:111
+msgid "Cambia opzioni"
+msgstr "Cambia opzioni"
+
+#: src/games/hangman/HangmanLocal.tsx:113
+msgid "Le partite contro il computer non assegnano punti in classifica."
+msgstr "Le partite contro il computer non assegnano punti in classifica."
+
+#: src/games/hangman/HangmanOnline.tsx:19
+msgid "{name} (tu)"
+msgstr "{name} (tu)"
+
+#: src/games/hangman/HangmanOnline.tsx:29
+msgid "{name} sta scegliendo la parola…"
+msgstr "{name} sta scegliendo la parola…"
+
+#: src/games/hangman/HangmanOnline.tsx:30
+#: src/games/hangman/HangmanOnline.tsx:124
+msgid "Tempo per scegliere"
+msgstr "Tempo per scegliere"
+
+#: src/games/hangman/HangmanOnline.tsx:50
+msgid "Indovina la parola di {name}"
+msgstr "Indovina la parola di {name}"
+
+#: src/games/hangman/HangmanOnline.tsx:52
+msgid "{name} sta indovinando la tua parola"
+msgstr "{name} sta indovinando la tua parola"
+
+#: src/games/hangman/HangmanOnline.tsx:53
+msgid "{guesser} indovina la parola di {setter}"
+msgstr "{guesser} indovina la parola di {setter}"
+
+#: src/games/hangman/HangmanOnline.tsx:70
+msgid "Sfida simultanea: trova la parola per primo!"
+msgstr "Sfida simultanea: trova la parola per primo!"
+
+#: src/games/hangman/HangmanOnline.tsx:70
+msgid "Sfida simultanea"
+msgstr "Sfida simultanea"
+
+#: src/games/hangman/HangmanOnline.tsx:96
+msgid "Tempo scaduto!"
+msgstr "Tempo scaduto!"
+
+#: src/games/hangman/HangmanOnline.tsx:123
+msgid "Scegli la parola segreta"
+msgstr "Scegli la parola segreta"
+
+#: src/games/hangman/HangmanOnline.tsx:127
+msgid "L'avversario dovrà indovinarla prima di sbagliare 6 lettere."
+msgstr "L'avversario dovrà indovinarla prima di sbagliare 6 lettere."
+
+#: src/games/hangman/HangmanOnline.tsx:128
+msgid "Se il tempo finisce, la sceglie il sistema."
+msgstr "Se il tempo finisce, la sceglie il sistema."
+
+#: src/games/hangman/HangmanOnline.tsx:130
+msgid "Parola o frase"
+msgstr "Parola o frase"
+
+#: src/games/hangman/HangmanOnline.tsx:142
+msgid "Nascondi"
+msgstr "Nascondi"
+
+#: src/games/hangman/HangmanOnline.tsx:142
+msgid "Mostra"
+msgstr "Mostra"
+
+#: src/games/hangman/HangmanOnline.tsx:147
+msgid "Indizio (facoltativo)"
+msgstr "Indizio (facoltativo)"
+
+#: src/games/hangman/HangmanOnline.tsx:148
+msgid "Es. un animale"
+msgstr "Es. un animale"
+
+#: src/games/hangman/HangmanOnline.tsx:150
+msgid "Conferma la parola"
+msgstr "Conferma la parola"
+
+#: src/games/hangman/HangmanOnline.tsx:153
+msgid "Parola a caso"
+msgstr "Parola a caso"
+
+#: src/games/hangman/HangmanParts.tsx:49
+msgid "Parola da indovinare"
+msgstr "Parola da indovinare"
+
+#: src/games/hangman/HangmanParts.tsx:100
+msgid "{l}, presente"
+msgstr "{l}, presente"
+
+#: src/games/hangman/HangmanParts.tsx:100
+msgid "{l}, assente"
+msgstr "{l}, assente"
+
+#: src/games/hangman/HangmanParts.tsx:116
+msgid "Errori {misses} su {max}"
+msgstr "Errori {misses} su {max}"
+
+#: src/games/hangman/HangmanRules.tsx:16
+msgid "Indovina la parola nascosta scegliendo una lettera alla volta. Se la lettera c'è, compare in tutti i punti in cui si trova; se non c'è, si aggiunge un pezzo all'omino."
+msgstr "Indovina la parola nascosta scegliendo una lettera alla volta. Se la lettera c'è, compare in tutti i punti in cui si trova; se non c'è, si aggiunge un pezzo all'omino."
+
+#: src/games/hangman/HangmanRules.tsx:19
+msgid "I 6 errori"
+msgstr "I 6 errori"
+
+#: src/games/hangman/HangmanRules.tsx:20
+msgid "Il patibolo c'è fin dall'inizio. A ogni lettera sbagliata si disegna, in quest'ordine:"
+msgstr "Il patibolo c'è fin dall'inizio. A ogni lettera sbagliata si disegna, in quest'ordine:"
+
+#: src/games/hangman/HangmanRules.tsx:27
+msgid "{n}° errore: {name}"
+msgstr "{n}° errore: {name}"
+
+#: src/games/hangman/HangmanRules.tsx:36
+msgid "Al <0>6° errore</0> l'omino è completo e la mano è persa. Se scopri tutte le lettere prima, vinci."
+msgstr "Al <0>6° errore</0> l'omino è completo e la mano è persa. Se scopri tutte le lettere prima, vinci."
+
+#: src/games/hangman/HangmanRules.tsx:41
+msgid "Modalità online (1 contro 1)"
+msgstr "Modalità online (1 contro 1)"
+
+#: src/games/hangman/HangmanRules.tsx:44
+msgid "<0>Sfida simultanea</0>: tutti e due cercano la stessa parola scelta dal sistema, filtrabile per categoria. Se scegli una categoria precisa la vedi per tutta la partita (l'hai scelta tu); se scegli \"Tutte\" resta nascosta fino alla fine, altrimenti ridurrebbe troppo le parole possibili. Vince chi la scopre per primo, oppure chi resta in gioco se l'avversario viene impiccato. Non vedi le lettere dell'altro, solo quante ne ha trovate e quanti errori ha fatto."
+msgstr "<0>Sfida simultanea</0>: tutti e due cercano la stessa parola scelta dal sistema, filtrabile per categoria. Se scegli una categoria precisa la vedi per tutta la partita (l'hai scelta tu); se scegli \"Tutte\" resta nascosta fino alla fine, altrimenti ridurrebbe troppo le parole possibili. Vince chi la scopre per primo, oppure chi resta in gioco se l'avversario viene impiccato. Non vedi le lettere dell'altro, solo quante ne ha trovate e quanti errori ha fatto."
+
+#: src/games/hangman/HangmanRules.tsx:53
+msgid "<0>Parola a scelta</0>: un giocatore scrive la parola (con un indizio, se vuole) e l'altro la indovina. Chi l'ha scritta vince se l'avversario viene impiccato. A ogni rivincita i ruoli si scambiano."
+msgstr "<0>Parola a scelta</0>: un giocatore scrive la parola (con un indizio, se vuole) e l'altro la indovina. Chi l'ha scritta vince se l'avversario viene impiccato. A ogni rivincita i ruoli si scambiano."
+
+#: src/games/hangman/HangmanRules.tsx:59
+msgid "Le partite online assegnano i punti in classifica. Quelle contro il computer sono solo allenamento."
+msgstr "Le partite online assegnano i punti in classifica. Quelle contro il computer sono solo allenamento."
+
+#: src/games/hangman/HangmanRules.tsx:61
+msgid "Opzioni prima della partita"
+msgstr "Opzioni prima della partita"
+
+#: src/games/hangman/HangmanRules.tsx:64
+msgid "<0>Lingua delle parole</0>: le parole scelte dal sistema sono in italiano, inglese o spagnolo. Contro il computer è la tua lingua, online quella di chi crea la stanza; si può cambiare prima di iniziare."
+msgstr "<0>Lingua delle parole</0>: le parole scelte dal sistema sono in italiano, inglese o spagnolo. Contro il computer è la tua lingua, online quella di chi crea la stanza; si può cambiare prima di iniziare."
+
+#: src/games/hangman/HangmanRules.tsx:70
+msgid "<0>Prima e ultima lettera</0>: si possono mostrare subito, oppure lasciare la parola tutta nascosta."
+msgstr "<0>Prima e ultima lettera</0>: si possono mostrare subito, oppure lasciare la parola tutta nascosta."
+
+#: src/games/hangman/HangmanRules.tsx:76
+msgid "<0>Senza limiti</0> di tempo, oppure <1>a tempo</1>: {letterSeconds} secondi per ogni lettera (se scadono conta come un errore) o {wordMinutes} minuti per tutta la parola (se scadono la mano è persa; nella sfida simultanea finisce in parità)."
+msgstr "<0>Senza limiti</0> di tempo, oppure <1>a tempo</1>: {letterSeconds} secondi per ogni lettera (se scadono conta come un errore) o {wordMinutes} minuti per tutta la parola (se scadono la mano è persa; nella sfida simultanea finisce in parità)."
+
+#: src/games/hangman/HangmanRules.tsx:82
+msgid "A tempo, chi scrive la parola ha {chooseSeconds} secondi: poi la sceglie il sistema."
+msgstr "A tempo, chi scrive la parola ha {chooseSeconds} secondi: poi la sceglie il sistema."
+
+#: src/games/hangman/HangmanTable.tsx:27
+msgid "Indizio: {hint}"
+msgstr "Indizio: {hint}"
+
+#: src/games/hangman/HangmanTable.tsx:27
+msgid "Categoria: {category}"
+msgstr "Categoria: {category}"
+
+#: src/games/hangman/HangmanTable.tsx:38
+msgid "Tempo per la lettera"
+msgstr "Tempo per la lettera"
+
+#: src/games/hangman/HangmanTable.tsx:39
+msgid "Tempo per la parola"
+msgstr "Tempo per la parola"
+
+#: src/games/hangman/HangmanTable.tsx:56
+msgid "{found}/{total} lettere · {misses} errori"
+msgstr "{found}/{total} lettere · {misses} errori"
+
+#: src/games/index.ts:51
+msgid "Tris"
+msgstr "Tris"
+
+#: src/games/index.ts:53
+msgid "Tre in fila e hai vinto."
+msgstr "Tre in fila e hai vinto."
+
+#: src/games/index.ts:54
+#: src/games/index.ts:120
+#: src/games/scopa/ScopaLocal.tsx:25
+msgid "2 giocatori"
+msgstr "2 giocatori"
+
+#: src/games/index.ts:62
+msgid "Ludo"
+msgstr "Ludo"
+
+#: src/games/index.ts:64
+msgid "Tira il dado e porta a casa le tue pedine."
+msgstr "Tira il dado e porta a casa le tue pedine."
+
+#: src/games/index.ts:65
+#: src/games/index.ts:76
+msgid "2–4 giocatori"
+msgstr "2–4 giocatori"
+
+#: src/games/index.ts:73
+msgid "Rubamazzo"
+msgstr "Rubamazzo"
+
+#: src/games/index.ts:75
+msgid "Gioca la carta giusta e ruba il mazzetto agli altri."
+msgstr "Gioca la carta giusta e ruba il mazzetto agli altri."
+
+#: src/games/index.ts:84
+msgid "Scopa"
+msgstr "Scopa"
+
+#: src/games/index.ts:86
+msgid "Prendi le carte dalla tavola e fai scopa."
+msgstr "Prendi le carte dalla tavola e fai scopa."
+
+#: src/games/index.ts:87
+msgid "2 o 4 giocatori"
+msgstr "2 o 4 giocatori"
+
+#: src/games/index.ts:95
+msgid "Briscola"
+msgstr "Briscola"
+
+#: src/games/index.ts:97
+msgid "Il classico con le carte italiane: supera i 60 punti."
+msgstr "Il classico con le carte italiane: supera i 60 punti."
+
+#: src/games/index.ts:98
+msgid "2 o 4 giocatori (a coppie)"
+msgstr "2 o 4 giocatori (a coppie)"
+
+#: src/games/index.ts:106
+msgid "Scartino"
+msgstr "Scartino"
+
+#: src/games/index.ts:108
+msgid "Scarta per colore o numero e grida «Scartino!»."
+msgstr "Scarta per colore o numero e grida «Scartino!»."
+
+#: src/games/index.ts:109
+msgid "2–6 giocatori"
+msgstr "2–6 giocatori"
+
+#: src/games/index.ts:117
+msgid "L'Impiccato"
+msgstr "L'Impiccato"
+
+#: src/games/index.ts:119
+msgid "Indovina la parola prima che l’omino sia completo."
+msgstr "Indovina la parola prima che l’omino sia completo."
+
+#: src/games/ludo/LudoBoard.tsx:121
+msgid "Pedina {n} {color}"
+msgstr "Pedina {n} {color}"
+
+#: src/games/ludo/LudoBoard.tsx:175
+msgid "Tira il dado"
+msgstr "Tira il dado"
+
+#: src/games/ludo/LudoBoard.tsx:175
+msgid "Dado: {n}"
+msgstr "Dado: {n}"
+
+#: src/games/ludo/LudoLocal.tsx:30
+msgid "Serve un 6 per uscire, col 6 si ritira. Chi porta a casa tutte e 4 le pedine vince."
+msgstr "Serve un 6 per uscire, col 6 si ritira. Chi porta a casa tutte e 4 le pedine vince."
+
+#: src/games/ludo/LudoTable.tsx:37
+msgid "Hai fatto {value}: nessuna mossa possibile, ritira!"
+msgstr "Hai fatto {value}: nessuna mossa possibile, ritira!"
+
+#: src/games/ludo/LudoTable.tsx:38
+msgid "{name} ha fatto {value}: nessuna mossa possibile, ritira!"
+msgstr "{name} ha fatto {value}: nessuna mossa possibile, ritira!"
+
+#: src/games/ludo/LudoTable.tsx:41
+msgid "Hai fatto {value}: nessuna mossa possibile"
+msgstr "Hai fatto {value}: nessuna mossa possibile"
+
+#: src/games/ludo/LudoTable.tsx:42
+msgid "{name} ha fatto {value}: nessuna mossa possibile"
+msgstr "{name} ha fatto {value}: nessuna mossa possibile"
+
+#: src/games/ludo/LudoTable.tsx:46
+msgid "Tre 6 di fila: perdi il turno"
+msgstr "Tre 6 di fila: perdi il turno"
+
+#: src/games/ludo/LudoTable.tsx:46
+msgid "Tre 6 di fila: {name} perde il turno"
+msgstr "Tre 6 di fila: {name} perde il turno"
+
+#: src/games/ludo/LudoTable.tsx:49
+msgid "Hai mangiato una pedina!"
+msgstr "Hai mangiato una pedina!"
+
+#: src/games/ludo/LudoTable.tsx:49
+msgid "{name} ha mangiato una pedina!"
+msgstr "{name} ha mangiato una pedina!"
+
+#: src/games/ludo/LudoTable.tsx:52
+msgid "Una tua pedina è arrivata a casa"
+msgstr "Una tua pedina è arrivata a casa"
+
+#: src/games/ludo/LudoTable.tsx:52
+msgid "Una pedina di {name} è arrivata a casa"
+msgstr "Una pedina di {name} è arrivata a casa"
+
+#: src/games/ludo/LudoTable.tsx:55
+msgid "Esci dalla base"
+msgstr "Esci dalla base"
+
+#: src/games/ludo/LudoTable.tsx:55
+msgid "{name} esce dalla base"
+msgstr "{name} esce dalla base"
+
+#: src/games/ludo/LudoTable.tsx:59
+msgid "Hai fatto 6: ritira!"
+msgstr "Hai fatto 6: ritira!"
+
+#: src/games/ludo/LudoTable.tsx:59
+msgid "{name} ha fatto 6: ritira!"
+msgstr "{name} ha fatto 6: ritira!"
+
+#: src/games/ludo/LudoTable.tsx:68
+msgid "Il dado gira…"
+msgstr "Il dado gira…"
+
+#: src/games/ludo/LudoTable.tsx:71
+msgid "tira il dado"
+msgstr "tira il dado"
+
+#: src/games/ludo/LudoTable.tsx:71
+msgid "scegli una pedina"
+msgstr "scegli una pedina"
+
+#: src/games/ludo/LudoTable.tsx:73
+msgid "Tocca a te: {action}"
+msgstr "Tocca a te: {action}"
+
+#: src/games/ludo/LudoTable.tsx:75
+msgid "{name}: {action}"
+msgstr "{name}: {action}"
+
+#: src/games/ludo/geometry.ts:8
+msgid "Rosso"
+msgstr "Rosso"
+
+#: src/games/ludo/geometry.ts:8
+msgid "Verde"
+msgstr "Verde"
+
+#: src/games/ludo/geometry.ts:8
+msgid "Giallo"
+msgstr "Giallo"
+
+#: src/games/ludo/geometry.ts:8
+msgid "Blu"
+msgstr "Blu"
+
+#: src/games/rubamazzo/RubamazzoLocal.tsx:33
+msgid "Gioca una carta: se è uguale alla cima del mazzetto di un avversario glielo rubi, se è uguale a una carta in tavola la prendi. Vince chi finisce con il mazzetto più grande."
+msgstr "Gioca una carta: se è uguale alla cima del mazzetto di un avversario glielo rubi, se è uguale a una carta in tavola la prendi. Vince chi finisce con il mazzetto più grande."
+
+#: src/games/rubamazzo/RubamazzoLocal.tsx:64
+#: src/games/scartino/ScartinoLocal.tsx:77
+#: src/games/scopa/ScopaLocal.tsx:67
+msgid "CPU {n}"
+msgstr "CPU {n}"
+
+#: src/games/rubamazzo/RubamazzoLocal.tsx:64
+#: src/games/scartino/ScartinoLocal.tsx:77
+#: src/games/scopa/ScopaLocal.tsx:67
+msgid "CPU"
+msgstr "CPU"
+
+#: src/games/rubamazzo/RubamazzoLocal.tsx:109
+msgid "Tocca qui per vedere le carte"
+msgstr "Tocca qui per vedere le carte"
+
+#: src/games/rubamazzo/RubamazzoLocal.tsx:143
+#: src/games/scopa/ScopaLocal.tsx:154
+msgid "Cambia avversari o regole"
+msgstr "Cambia avversari o regole"
+
+#: src/games/rubamazzo/RubamazzoLocal.tsx:143
+#: src/games/scopa/ScopaLocal.tsx:154
+msgid "Cambia giocatori o regole"
+msgstr "Cambia giocatori o regole"
+
+#: src/games/rubamazzo/RubamazzoTable.tsx:83
+msgid "{name} ti ruba il mazzetto"
+msgstr "{name} ti ruba il mazzetto"
+
+#: src/games/rubamazzo/RubamazzoTable.tsx:85
+msgid "Rubi il mazzetto di {victim}"
+msgstr "Rubi il mazzetto di {victim}"
+
+#: src/games/rubamazzo/RubamazzoTable.tsx:86
+msgid "{name} ruba il mazzetto di {victim}"
+msgstr "{name} ruba il mazzetto di {victim}"
+
+#. placeholder {0}: last.count
+#: src/games/rubamazzo/RubamazzoTable.tsx:89
+msgid "{0, plural, one {+# carta!} other {+# carte!}}"
+msgstr "{0, plural, one {+# carta!} other {+# carte!}}"
+
+#: src/games/rubamazzo/RubamazzoTable.tsx:94
+msgid "Prendi {target} con {card}"
+msgstr "Prendi {target} con {card}"
+
+#: src/games/rubamazzo/RubamazzoTable.tsx:94
+msgid "{name} prende {target} con {card}"
+msgstr "{name} prende {target} con {card}"
+
+#: src/games/rubamazzo/RubamazzoTable.tsx:97
+msgid "Metti {card} sul tuo mazzetto"
+msgstr "Metti {card} sul tuo mazzetto"
+
+#: src/games/rubamazzo/RubamazzoTable.tsx:97
+msgid "{name} mette {card} sul suo mazzetto"
+msgstr "{name} mette {card} sul suo mazzetto"
+
+#: src/games/rubamazzo/RubamazzoTable.tsx:100
+msgid "Lasci {card} in tavola"
+msgstr "Lasci {card} in tavola"
+
+#: src/games/rubamazzo/RubamazzoTable.tsx:100
+msgid "{name} lascia {card} in tavola"
+msgstr "{name} lascia {card} in tavola"
+
+#: src/games/rubamazzo/RubamazzoTable.tsx:109
+#: src/games/tris/TrisLocal.tsx:64
+#: src/pages/WatchPage.tsx:59
+msgid "Pareggio!"
+msgstr "Pareggio!"
+
+#: src/games/rubamazzo/RubamazzoTable.tsx:113
+msgid "Hai vinto con {n} carte!"
+msgstr "Hai vinto con {n} carte!"
+
+#: src/games/rubamazzo/RubamazzoTable.tsx:114
+msgid "Vince {name} con {n} carte!"
+msgstr "Vince {name} con {n} carte!"
+
+#: src/games/rubamazzo/RubamazzoTable.tsx:118
+#: src/pages/RoomPage.tsx:118
+msgid "tu"
+msgstr "tu"
+
+#: src/games/rubamazzo/RubamazzoTable.tsx:118
+msgid "Pari merito con {n} carte: {names}"
+msgstr "Pari merito con {n} carte: {names}"
+
+#: src/games/rubamazzo/RubamazzoTable.tsx:124
+msgid "Tocca a te: scegli una carta"
+msgstr "Tocca a te: scegli una carta"
+
+#: src/games/rubamazzo/RubamazzoTable.tsx:125
+msgid "{name}: scegli una carta"
+msgstr "{name}: scegli una carta"
+
+#: src/games/rubamazzo/RubamazzoTable.tsx:126
+msgid "Dove la giochi?"
+msgstr "Dove la giochi?"
+
+#: src/games/rubamazzo/RubamazzoTable.tsx:133
+msgid "Ruba il mazzetto di {name} ({n})"
+msgstr "Ruba il mazzetto di {name} ({n})"
+
+#: src/games/rubamazzo/RubamazzoTable.tsx:135
+msgid "Prendi {card}"
+msgstr "Prendi {card}"
+
+#: src/games/rubamazzo/RubamazzoTable.tsx:137
+#: src/games/rubamazzo/RubamazzoTable.tsx:171
+msgid "Mettila sul tuo mazzetto"
+msgstr "Mettila sul tuo mazzetto"
+
+#: src/games/rubamazzo/RubamazzoTable.tsx:138
+msgid "Lascia in tavola"
+msgstr "Lascia in tavola"
+
+#: src/games/rubamazzo/RubamazzoTable.tsx:158
+msgid "Carte in mano"
+msgstr "Carte in mano"
+
+#: src/games/rubamazzo/RubamazzoTable.tsx:171
+msgid "Ruba questo mazzetto"
+msgstr "Ruba questo mazzetto"
+
+#. placeholder {0}: pile.count
+#: src/games/rubamazzo/RubamazzoTable.tsx:171
+msgid "{0, plural, one {Mazzetto: # carta} other {Mazzetto: # carte}}"
+msgstr "{0, plural, one {Mazzetto: # carta} other {Mazzetto: # carte}}"
+
+#: src/games/rubamazzo/RubamazzoTable.tsx:194
+#: src/games/scopa/ScopaTable.tsx:121
+msgid "Carte nel mazzo"
+msgstr "Carte nel mazzo"
+
+#: src/games/rubamazzo/RubamazzoTable.tsx:203
+msgid "Lascia la carta in tavola"
+msgstr "Lascia la carta in tavola"
+
+#: src/games/rubamazzo/RubamazzoTable.tsx:205
+msgid "Tavolo vuoto"
+msgstr "Tavolo vuoto"
+
+#: src/games/rubamazzo/RubamazzoTable.tsx:245
+#: src/games/scopa/ScopaTable.tsx:159
+msgid "Nessuna carta"
+msgstr "Nessuna carta"
+
+#: src/games/rubamazzo/RubamazzoTable.tsx:245
+msgid "Partita finita"
+msgstr "Partita finita"
+
+#: src/games/scartino/ScartinoCard.tsx:9
+msgid "viola"
+msgstr "viola"
+
+#: src/games/scartino/ScartinoCard.tsx:9
+msgid "rosa"
+msgstr "rosa"
+
+#: src/games/scartino/ScartinoCard.tsx:9
+msgid "ciano"
+msgstr "ciano"
+
+#: src/games/scartino/ScartinoCard.tsx:9
+msgid "arancio"
+msgstr "arancio"
+
+#: src/games/scartino/ScartinoCard.tsx:29
+msgid "Salta {color}"
+msgstr "Salta {color}"
+
+#: src/games/scartino/ScartinoCard.tsx:30
+msgid "Inverti {color}"
+msgstr "Inverti {color}"
+
+#: src/games/scartino/ScartinoCard.tsx:31
+msgid "Pesca 2 {color}"
+msgstr "Pesca 2 {color}"
+
+#: src/games/scartino/ScartinoCard.tsx:32
+msgid "Cambia colore"
+msgstr "Cambia colore"
+
+#: src/games/scartino/ScartinoCard.tsx:33
+msgid "Cambia colore + Pesca 4"
+msgstr "Cambia colore + Pesca 4"
+
+#: src/games/scartino/ScartinoCard.tsx:34
+msgid "{n} {color}"
+msgstr "{n} {color}"
+
+#: src/games/scartino/ScartinoLocal.tsx:39
+msgid "Scarta una carta dello stesso colore o simbolo. Quando ti resta una carta grida «Scartino!», o chi ti coglie ti fa pescare 2 carte. Chi finisce le carte vince."
+msgstr "Scarta una carta dello stesso colore o simbolo. Quando ti resta una carta grida «Scartino!», o chi ti coglie ti fa pescare 2 carte. Chi finisce le carte vince."
+
+#: src/games/scartino/ScartinoLocal.tsx:224
+msgid "Le carte restano coperte finché {name} non tocca il pulsante."
+msgstr "Le carte restano coperte finché {name} non tocca il pulsante."
+
+#: src/games/scartino/ScartinoLocal.tsx:226
+msgid "Sono {name}: mostra le carte"
+msgstr "Sono {name}: mostra le carte"
+
+#: src/games/scartino/ScartinoLocal.tsx:235
+#: src/games/scartino/ScartinoTable.tsx:59
+#: src/games/scartino/ScartinoTable.tsx:187
+msgid "Gemella!"
+msgstr "Gemella!"
+
+#: src/games/scartino/ScartinoLocal.tsx:240
+msgid "Chi ha la carta gemella?"
+msgstr "Chi ha la carta gemella?"
+
+#: src/games/scartino/ScartinoLocal.tsx:264
+msgid "{name} non ha una carta gemella"
+msgstr "{name} non ha una carta gemella"
+
+#: src/games/scartino/ScartinoTable.tsx:58
+msgid "Tu scarti {card}"
+msgstr "Tu scarti {card}"
+
+#: src/games/scartino/ScartinoTable.tsx:58
+msgid "{name} scarta {card}"
+msgstr "{name} scarta {card}"
+
+#: src/games/scartino/ScartinoTable.tsx:60
+msgid "si gioca {color}"
+msgstr "si gioca {color}"
+
+#: src/games/scartino/ScartinoTable.tsx:63
+msgid "Tu peschi {n} e salti il turno"
+msgstr "Tu peschi {n} e salti il turno"
+
+#: src/games/scartino/ScartinoTable.tsx:63
+msgid "{name} pesca {n} e salta il turno"
+msgstr "{name} pesca {n} e salta il turno"
+
+#: src/games/scartino/ScartinoTable.tsx:64
+msgid "Tu salti il turno"
+msgstr "Tu salti il turno"
+
+#: src/games/scartino/ScartinoTable.tsx:64
+msgid "{name} salta il turno"
+msgstr "{name} salta il turno"
+
+#: src/games/scartino/ScartinoTable.tsx:68
+msgid "Accumulo: +{n}"
+msgstr "Accumulo: +{n}"
+
+#: src/games/scartino/ScartinoTable.tsx:75
+msgid "Tu peschi {n} carte e salti il turno"
+msgstr "Tu peschi {n} carte e salti il turno"
+
+#: src/games/scartino/ScartinoTable.tsx:75
+msgid "{name} pesca {n} carte e salta il turno"
+msgstr "{name} pesca {n} carte e salta il turno"
+
+#: src/games/scartino/ScartinoTable.tsx:77
+msgid "Tu peschi una carta"
+msgstr "Tu peschi una carta"
+
+#: src/games/scartino/ScartinoTable.tsx:77
+msgid "{name} pesca una carta"
+msgstr "{name} pesca una carta"
+
+#: src/games/scartino/ScartinoTable.tsx:77
+msgid "(scarti rimescolati)"
+msgstr "(scarti rimescolati)"
+
+#: src/games/scartino/ScartinoTable.tsx:78
+msgid "Non ci sono più carte da pescare"
+msgstr "Non ci sono più carte da pescare"
+
+#: src/games/scartino/ScartinoTable.tsx:81
+msgid "Tu passi"
+msgstr "Tu passi"
+
+#: src/games/scartino/ScartinoTable.tsx:81
+msgid "{name} passa"
+msgstr "{name} passa"
+
+#: src/games/scartino/ScartinoTable.tsx:84
+msgid "Tu dici Scartino!"
+msgstr "Tu dici Scartino!"
+
+#: src/games/scartino/ScartinoTable.tsx:84
+msgid "{name} dice Scartino!"
+msgstr "{name} dice Scartino!"
+
+#: src/games/scartino/ScartinoTable.tsx:89
+msgid "{name} ti coglie: +{n} carte!"
+msgstr "{name} ti coglie: +{n} carte!"
+
+#: src/games/scartino/ScartinoTable.tsx:90
+msgid "Tu cogli {target}: +{n} carte!"
+msgstr "Tu cogli {target}: +{n} carte!"
+
+#: src/games/scartino/ScartinoTable.tsx:90
+msgid "{name} coglie {target}: +{n} carte!"
+msgstr "{name} coglie {target}: +{n} carte!"
+
+#: src/games/scartino/ScartinoTable.tsx:102
+msgid "un Pesca 2"
+msgstr "un Pesca 2"
+
+#: src/games/scartino/ScartinoTable.tsx:102
+msgid "un +4"
+msgstr "un +4"
+
+#: src/games/scartino/ScartinoTable.tsx:104
+msgid "{lead}: rispondi con {card} o pesca {n}"
+msgstr "{lead}: rispondi con {card} o pesca {n}"
+
+#: src/games/scartino/ScartinoTable.tsx:106
+msgid "{lead}: gioca la carta pescata o passa"
+msgstr "{lead}: gioca la carta pescata o passa"
+
+#: src/games/scartino/ScartinoTable.tsx:107
+msgid "{lead}: scarta una carta"
+msgstr "{lead}: scarta una carta"
+
+#: src/games/scartino/ScartinoTable.tsx:107
+msgid "{lead}: pesca una carta"
+msgstr "{lead}: pesca una carta"
+
+#: src/games/scartino/ScartinoTable.tsx:116
+msgid "Pesca libera"
+msgstr "Pesca libera"
+
+#: src/games/scartino/ScartinoTable.tsx:117
+msgid "Accumulo"
+msgstr "Accumulo"
+
+#: src/games/scartino/ScartinoTable.tsx:118
+msgid "Carta gemella"
+msgstr "Carta gemella"
+
+#: src/games/scartino/ScartinoTable.tsx:145
+msgid "Regole: {rules}"
+msgstr "Regole: {rules}"
+
+#. placeholder {0}: v.deckCount
+#: src/games/scartino/ScartinoTable.tsx:155
+msgid "{0, plural, one {Pesca (# carta nel mazzo)} other {Pesca (# carte nel mazzo)}}"
+msgstr "{0, plural, one {Pesca (# carta nel mazzo)} other {Pesca (# carte nel mazzo)}}"
+
+#: src/games/scartino/ScartinoTable.tsx:158
+msgid "Pesca {n}"
+msgstr "Pesca {n}"
+
+#: src/games/scartino/ScartinoTable.tsx:158
+msgid "Pesca"
+msgstr "Pesca"
+
+#: src/games/scartino/ScartinoTable.tsx:162
+msgid "Accumulo: {n} carte"
+msgstr "Accumulo: {n} carte"
+
+#: src/games/scartino/ScartinoTable.tsx:167
+msgid "Verso di gioco"
+msgstr "Verso di gioco"
+
+#: src/games/scartino/ScartinoTable.tsx:169
+msgid "orario"
+msgstr "orario"
+
+#: src/games/scartino/ScartinoTable.tsx:169
+msgid "antiorario"
+msgstr "antiorario"
+
+#: src/games/scartino/ScartinoTable.tsx:192
+msgid "Cogli {name}!"
+msgstr "Cogli {name}!"
+
+#: src/games/scartino/ScartinoTable.tsx:197
+msgid "Tieni la carta e passa"
+msgstr "Tieni la carta e passa"
+
+#: src/games/scartino/ScartinoTable.tsx:230
+msgid "Scegli il colore"
+msgstr "Scegli il colore"
+
+#: src/games/scartino/ScartinoTable.tsx:247
+#: src/games/scopa/ScopaTable.tsx:193
+#: src/pages/AccountPage.tsx:195
+msgid "Annulla"
+msgstr "Annulla"
+
+#: src/games/scopa/ScopaCard.tsx:6
+msgid "F"
+msgstr "F"
+
+#: src/games/scopa/ScopaCard.tsx:6
+msgid "C"
+msgstr "C"
+
+#: src/games/scopa/ScopaCard.tsx:6
+msgid "R"
+msgstr "R"
+
+#: src/games/scopa/ScopaLocal.tsx:24
+msgid "1 avversario"
+msgstr "1 avversario"
+
+#: src/games/scopa/ScopaLocal.tsx:24
+msgid "3 CPU (in coppia con una)"
+msgstr "3 CPU (in coppia con una)"
+
+#: src/games/scopa/ScopaLocal.tsx:25
+msgid "4 giocatori (a coppie)"
+msgstr "4 giocatori (a coppie)"
+
+#: src/games/scopa/ScopaLocal.tsx:29
+msgid "Contro chi giochi?"
+msgstr "Contro chi giochi?"
+
+#: src/games/scopa/ScopaLocal.tsx:37
+msgid "Prendi le carte dalla tavola con una carta di pari valore o con una somma. Scope, carte, denari, settebello e primiera danno punti: vince chi arriva a 11."
+msgstr "Prendi le carte dalla tavola con una carta di pari valore o con una somma. Scope, carte, denari, settebello e primiera danno punti: vince chi arriva a 11."
+
+#: src/games/scopa/ScopaLocal.tsx:110
+msgid "Partite vinte"
+msgstr "Partite vinte"
+
+#: src/games/scopa/ScopaLocal.tsx:119
+msgid "Hai perso!"
+msgstr "Hai perso!"
+
+#: src/games/scopa/ScopaLocal.tsx:133
+msgid "Tocca qui quando sei pronto per vedere le tue carte"
+msgstr "Tocca qui quando sei pronto per vedere le tue carte"
+
+#: src/games/scopa/ScopaTable.tsx:74
+msgid "Scegli di non prendere: cali {card}"
+msgstr "Scegli di non prendere: cali {card}"
+
+#: src/games/scopa/ScopaTable.tsx:74
+msgid "Nessuna presa: cali {card}"
+msgstr "Nessuna presa: cali {card}"
+
+#: src/games/scopa/ScopaTable.tsx:77
+msgid "Scegli la presa e conferma: prendi {cards}"
+msgstr "Scegli la presa e conferma: prendi {cards}"
+
+#: src/games/scopa/ScopaTable.tsx:77
+msgid "Prendi {cards}"
+msgstr "Prendi {cards}"
+
+#: src/games/scopa/ScopaTable.tsx:79
+#: src/games/scopa/ScopaTable.tsx:246
+msgid "Scopa!"
+msgstr "Scopa!"
+
+#: src/games/scopa/ScopaTable.tsx:81
+msgid "(asso piglia tutto)"
+msgstr "(asso piglia tutto)"
+
+#: src/games/scopa/ScopaTable.tsx:104
+msgid "prese {captures} · scope {sweeps}"
+msgstr "prese {captures} · scope {sweeps}"
+
+#: src/games/scopa/ScopaTable.tsx:109
+msgid "Smazzata {round} · si gioca a {target}"
+msgstr "Smazzata {round} · si gioca a {target}"
+
+#: src/games/scopa/ScopaTable.tsx:128
+msgid "Tavola vuota"
+msgstr "Tavola vuota"
+
+#: src/games/scopa/ScopaTable.tsx:146
+msgid "in coppia con {name}"
+msgstr "in coppia con {name}"
+
+#: src/games/scopa/ScopaTable.tsx:162
+msgid "Tocca una carta da giocare."
+msgstr "Tocca una carta da giocare."
+
+#: src/games/scopa/ScopaTable.tsx:168
+msgid "Scegli la presa"
+msgstr "Scegli la presa"
+
+#: src/games/scopa/ScopaTable.tsx:177
+#: src/games/scopa/ScopaTable.tsx:196
+msgid "Cala"
+msgstr "Cala"
+
+#: src/games/scopa/ScopaTable.tsx:196
+msgid "Prendi"
+msgstr "Prendi"
+
+#: src/games/scopa/ScopaTable.tsx:212
+msgid "compagno"
+msgstr "compagno"
+
+#: src/games/scopa/ScopaTable.tsx:225
+msgid "Nuova smazzata: inizia {name}."
+msgstr "Nuova smazzata: inizia {name}."
+
+#: src/games/scopa/ScopaTable.tsx:229
+msgid "Hai preso"
+msgstr "Hai preso"
+
+#: src/games/scopa/ScopaTable.tsx:229
+msgid "Hai calato"
+msgstr "Hai calato"
+
+#: src/games/scopa/ScopaTable.tsx:232
+msgid "prende"
+msgstr "prende"
+
+#: src/games/scopa/ScopaTable.tsx:232
+msgid "cala"
+msgstr "cala"
+
+#: src/games/scopa/ScopaTable.tsx:242
+msgid "con"
+msgstr "con"
+
+#: src/games/scopa/ScopaTable.tsx:262
+msgid "Carte"
+msgstr "Carte"
+
+#: src/games/scopa/ScopaTable.tsx:264
+msgid "Settebello"
+msgstr "Settebello"
+
+#: src/games/scopa/ScopaTable.tsx:264
+msgid "sì"
+msgstr "sì"
+
+#: src/games/scopa/ScopaTable.tsx:265
+msgid "Primiera"
+msgstr "Primiera"
+
+#: src/games/scopa/ScopaTable.tsx:266
+msgid "Scope"
+msgstr "Scope"
+
+#: src/games/scopa/ScopaTable.tsx:268
+msgid "Napola"
+msgstr "Napola"
+
+#: src/games/scopa/ScopaTable.tsx:268
+msgid "tutti i denari!"
+msgstr "tutti i denari!"
+
+#: src/games/scopa/ScopaTable.tsx:268
+msgid "fino al {n}"
+msgstr "fino al {n}"
+
+#: src/games/scopa/ScopaTable.tsx:270
+msgid "Punti smazzata"
+msgstr "Punti smazzata"
+
+#: src/games/scopa/ScopaTable.tsx:271
+msgid "Totale"
+msgstr "Totale"
+
+#: src/games/scopa/ScopaTable.tsx:275
+#: src/games/scopa/ScopaTable.tsx:277
+msgid "Fine smazzata {round}"
+msgstr "Fine smazzata {round}"
+
+#: src/games/scopa/ScopaTable.tsx:277
+msgid "Fine partita"
+msgstr "Fine partita"
+
+#: src/games/scopa/ScopaTable.tsx:301
+msgid "Punti: più di 20 carte, più di 5 denari, settebello, primiera (serve almeno una carta per seme), napola e ogni scopa. Vince chi arriva per primo a {target}; se si è pari si continua."
+msgstr "Punti: più di 20 carte, più di 5 denari, settebello, primiera (serve almeno una carta per seme), napola e ogni scopa. Vince chi arriva per primo a {target}; se si è pari si continua."
+
+#: src/games/scopa/ScopaTable.tsx:302
+msgid "Punti: più di 20 carte, più di 5 denari, settebello, primiera (serve almeno una carta per seme) e ogni scopa. Vince chi arriva per primo a {target}; se si è pari si continua."
+msgstr "Punti: più di 20 carte, più di 5 denari, settebello, primiera (serve almeno una carta per seme) e ogni scopa. Vince chi arriva per primo a {target}; se si è pari si continua."
+
+#: src/games/tris/TrisBoard.tsx:7
+msgid "croce"
+msgstr "croce"
+
+#: src/games/tris/TrisBoard.tsx:7
+msgid "cerchio"
+msgstr "cerchio"
+
+#: src/games/tris/TrisBoard.tsx:35
+msgid "Casella {n}: {mark}"
+msgstr "Casella {n}: {mark}"
+
+#: src/games/tris/TrisBoard.tsx:35
+msgid "Casella {n}"
+msgstr "Casella {n}"
+
+#: src/games/tris/TrisLocal.tsx:13
+msgid "facile"
+msgstr "facile"
+
+#: src/games/tris/TrisLocal.tsx:13
+msgid "media"
+msgstr "media"
+
+#: src/games/tris/TrisLocal.tsx:13
+msgid "impossibile"
+msgstr "impossibile"
+
+#: src/games/tris/TrisLocal.tsx:67
+msgid "Turno di {name}"
+msgstr "Turno di {name}"
+
+#: src/net/account.ts:47
+#: src/net/socket.ts:19
+msgid "Server non raggiungibile"
+msgstr "Server non raggiungibile"
+
+#: src/pages/AccountPage.tsx:22
+msgid "Caricamento…"
+msgstr "Caricamento…"
+
+#: src/pages/AccountPage.tsx:29
+msgid "Account"
+msgstr "Account"
+
+#: src/pages/AccountPage.tsx:32
+msgid "L'account è facoltativo: puoi giocare anche come ospite. Serve per ritrovare i tuoi punti su altri dispositivi."
+msgstr "L'account è facoltativo: puoi giocare anche come ospite. Serve per ritrovare i tuoi punti su altri dispositivi."
+
+#: src/pages/AccountPage.tsx:39
+#: src/pages/LeaderboardPage.tsx:52
+msgid "Registrati"
+msgstr "Registrati"
+
+#: src/pages/AccountPage.tsx:76
+#: src/pages/AccountPage.tsx:181
+msgid "Cambia nome utente"
+msgstr "Cambia nome utente"
+
+#. placeholder {0}: total.points
+#: src/pages/AccountPage.tsx:84
+msgid "#{rank} in classifica · {0, plural, one {# punto} other {# punti}}"
+msgstr "#{rank} in classifica · {0, plural, one {# punto} other {# punti}}"
+
+#: src/pages/AccountPage.tsx:85
+msgid "Gioca una partita online per entrare in classifica"
+msgstr "Gioca una partita online per entrare in classifica"
+
+#: src/pages/AccountPage.tsx:92
+msgid "partite"
+msgstr "partite"
+
+#: src/pages/AccountPage.tsx:96
+#: src/pages/LeaderboardPage.tsx:105
+msgid "vittorie"
+msgstr "vittorie"
+
+#: src/pages/AccountPage.tsx:100
+msgid "vinte"
+msgstr "vinte"
+
+#: src/pages/AccountPage.tsx:109
+msgid "Gioco preferito"
+msgstr "Gioco preferito"
+
+#: src/pages/AccountPage.tsx:121
+msgid "{email} · su TRUESAVE dal {date}"
+msgstr "{email} · su TRUESAVE dal {date}"
+
+#: src/pages/AccountPage.tsx:125
+msgid "Esci dall'account"
+msgstr "Esci dall'account"
+
+#: src/pages/AccountPage.tsx:182
+msgid "Nuovo nome utente"
+msgstr "Nuovo nome utente"
+
+#: src/pages/AccountPage.tsx:198
+msgid "Salva"
+msgstr "Salva"
+
+#: src/pages/AccountPage.tsx:240
+msgid "Nome utente o email"
+msgstr "Nome utente o email"
+
+#: src/pages/AccountPage.tsx:248
+msgid "Password"
+msgstr "Password"
+
+#: src/pages/AccountPage.tsx:261
+msgid "{guestGames, plural, one {Hai giocato # partita come ospite su questo dispositivo: accedendo a un account esistente non verrà trasferita. Per tenerla, registrati.} other {Hai giocato # partite come ospite su questo dispositivo: accedendo a un account esistente non verranno trasferite. Per tenerle, registrati.}}"
+msgstr "{guestGames, plural, one {Hai giocato # partita come ospite su questo dispositivo: accedendo a un account esistente non verrà trasferita. Per tenerla, registrati.} other {Hai giocato # partite come ospite su questo dispositivo: accedendo a un account esistente non verranno trasferite. Per tenerle, registrati.}}"
+
+#: src/pages/AccountPage.tsx:264
+msgid "I punti fatti come ospite su questo dispositivo restano all'ospite."
+msgstr "I punti fatti come ospite su questo dispositivo restano all'ospite."
+
+#: src/pages/AccountPage.tsx:277
+msgid "Nome utente"
+msgstr "Nome utente"
+
+#: src/pages/AccountPage.tsx:286
+msgid "Email"
+msgstr "Email"
+
+#: src/pages/AccountPage.tsx:288
+msgid "Password (almeno 8 caratteri)"
+msgstr "Password (almeno 8 caratteri)"
+
+#: src/pages/AccountPage.tsx:297
+msgid "Crea account"
+msgstr "Crea account"
+
+#: src/pages/AccountPage.tsx:299
+msgid "I punti già fatti su questo dispositivo passano al tuo account."
+msgstr "I punti già fatti su questo dispositivo passano al tuo account."
+
+#: src/pages/GamePage.tsx:16
+msgid "Sullo stesso dispositivo"
+msgstr "Sullo stesso dispositivo"
+
+#: src/pages/GamePage.tsx:17
+msgid "Contro il computer"
+msgstr "Contro il computer"
+
+#: src/pages/GamePage.tsx:34
+msgid "Gioco non trovato."
+msgstr "Gioco non trovato."
+
+#: src/pages/GamePage.tsx:71
+msgid "Gioca offline"
+msgstr "Gioca offline"
+
+#: src/pages/GamePage.tsx:84
+msgid "Gioca online"
+msgstr "Gioca online"
+
+#: src/pages/GamePage.tsx:87
+msgid "Le partite online assegnano punti in base alla durata: vittoria da {winMin} a {winMax}, pareggio da {drawMin} a {drawMax}, sconfitta fino a {lossMax}."
+msgstr "Le partite online assegnano punti in base alla durata: vittoria da {winMin} a {winMax}, pareggio da {drawMin} a {drawMax}, sconfitta fino a {lossMax}."
+
+#. placeholder {0}: account.username
+#: src/pages/GamePage.tsx:91
+msgid "Giochi come <0>{0}</0>"
+msgstr "Giochi come <0>{0}</0>"
+
+#: src/pages/GamePage.tsx:95
+msgid "Il tuo nome"
+msgstr "Il tuo nome"
+
+#: src/pages/GamePage.tsx:100
+msgid "Crea una stanza"
+msgstr "Crea una stanza"
+
+#: src/pages/GamePage.tsx:104
+#: src/pages/WatchPage.tsx:121
+msgid "CODICE"
+msgstr "CODICE"
+
+#: src/pages/GamePage.tsx:111
+msgid "Entra"
+msgstr "Entra"
+
+#: src/pages/GamePage.tsx:116
+msgid "Guarda la partita su questo schermo, senza giocare"
+msgstr "Guarda la partita su questo schermo, senza giocare"
+
+#: src/pages/GamePage.tsx:120
+#: src/pages/WatchPage.tsx:126
+msgid "Guarda"
+msgstr "Guarda"
+
+#: src/pages/Home.tsx:17
+msgid "Più recenti"
+msgstr "Più recenti"
+
+#: src/pages/Home.tsx:18
+msgid "Ordine alfabetico"
+msgstr "Ordine alfabetico"
+
+#: src/pages/Home.tsx:19
+msgid "Più giocati"
+msgstr "Più giocati"
+
+#: src/pages/Home.tsx:73
+msgid "Giochi da fare insieme, online o sullo stesso dispositivo."
+msgstr "Giochi da fare insieme, online o sullo stesso dispositivo."
+
+#: src/pages/Home.tsx:76
+msgid "A cosa giochiamo?"
+msgstr "A cosa giochiamo?"
+
+#: src/pages/Home.tsx:97
+msgid "Togli {game} dai preferiti"
+msgstr "Togli {game} dai preferiti"
+
+#: src/pages/Home.tsx:98
+msgid "Aggiungi {game} ai preferiti"
+msgstr "Aggiungi {game} ai preferiti"
+
+#: src/pages/Home.tsx:100
+msgid "Togli dai preferiti"
+msgstr "Togli dai preferiti"
+
+#: src/pages/Home.tsx:100
+msgid "Aggiungi ai preferiti"
+msgstr "Aggiungi ai preferiti"
+
+#: src/pages/Home.tsx:110
+msgid "Prossimamente"
+msgstr "Prossimamente"
+
+#: src/pages/Home.tsx:111
+msgid "Altri giochi in arrivo"
+msgstr "Altri giochi in arrivo"
+
+#: src/pages/LeaderboardPage.tsx:46
+msgid "Globale"
+msgstr "Globale"
+
+#: src/pages/LeaderboardPage.tsx:47
+msgid "Personale"
+msgstr "Personale"
+
+#: src/pages/LeaderboardPage.tsx:52
+msgid "In classifica ci sono solo i giocatori registrati."
+msgstr "In classifica ci sono solo i giocatori registrati."
+
+#: src/pages/LeaderboardPage.tsx:53
+msgid "per entrarci: i punti che hai già fatto su questo dispositivo restano tuoi."
+msgstr "per entrarci: i punti che hai già fatto su questo dispositivo restano tuoi."
+
+#: src/pages/LeaderboardPage.tsx:60
+msgid "Tutti"
+msgstr "Tutti"
+
+#: src/pages/LeaderboardPage.tsx:67
+msgid "Nessuna partita online ancora. Sii il primo!"
+msgstr "Nessuna partita online ancora. Sii il primo!"
+
+#: src/pages/LeaderboardPage.tsx:73
+msgid "Giocatore"
+msgstr "Giocatore"
+
+#: src/pages/LeaderboardPage.tsx:74
+msgid "Punti"
+msgstr "Punti"
+
+#: src/pages/LeaderboardPage.tsx:75
+msgid "Vittorie / Pareggi / Sconfitte"
+msgstr "Vittorie / Pareggi / Sconfitte"
+
+#: src/pages/LeaderboardPage.tsx:75
+msgid "V/P/S"
+msgstr "V/P/S"
+
+#: src/pages/LeaderboardPage.tsx:103
+msgid "punti"
+msgstr "punti"
+
+#: src/pages/LeaderboardPage.tsx:104
+msgid "posizione"
+msgstr "posizione"
+
+#: src/pages/LeaderboardPage.tsx:106
+msgid "pareggi"
+msgstr "pareggi"
+
+#: src/pages/LeaderboardPage.tsx:107
+msgid "sconfitte"
+msgstr "sconfitte"
+
+#: src/pages/LeaderboardPage.tsx:111
+msgid "Per gioco"
+msgstr "Per gioco"
+
+#: src/pages/LeaderboardPage.tsx:136
+msgid "Ultime partite"
+msgstr "Ultime partite"
+
+#: src/pages/LeaderboardPage.tsx:138
+msgid "Gioca una partita online per guadagnare punti."
+msgstr "Gioca una partita online per guadagnare punti."
+
+#: src/pages/LeaderboardPage.tsx:144
+msgid "Vittoria"
+msgstr "Vittoria"
+
+#: src/pages/LeaderboardPage.tsx:144
+msgid "Pareggio"
+msgstr "Pareggio"
+
+#: src/pages/LeaderboardPage.tsx:144
+msgid "Sconfitta"
+msgstr "Sconfitta"
+
+#: src/pages/LocalPage.tsx:11
+msgid "Modalità non disponibile."
+msgstr "Modalità non disponibile."
+
+#: src/pages/RoomPage.tsx:26
+msgid "Entra nella stanza"
+msgstr "Entra nella stanza"
+
+#: src/pages/RoomPage.tsx:44
+msgid "Gioca con me! Stanza {code}"
+msgstr "Gioca con me! Stanza {code}"
+
+#: src/pages/RoomPage.tsx:55
+msgid "Connessione alla stanza…"
+msgstr "Connessione alla stanza…"
+
+#: src/pages/RoomPage.tsx:57
+msgid "Cambia nome"
+msgstr "Cambia nome"
+
+#: src/pages/RoomPage.tsx:59
+msgid "Torna indietro"
+msgstr "Torna indietro"
+
+#: src/pages/RoomPage.tsx:82
+msgid "{pts, plural, one {+# punto} other {+# punti}}"
+msgstr "{pts, plural, one {+# punto} other {+# punti}}"
+
+#. placeholder {0}: w.length
+#: src/pages/RoomPage.tsx:87
+msgid "{0, plural, one {Ha vinto {names}} other {Hanno vinto {names}}}"
+msgstr "{0, plural, one {Ha vinto {names}} other {Hanno vinto {names}}}"
+
+#: src/pages/RoomPage.tsx:96
+msgid "Esci"
+msgstr "Esci"
+
+#: src/pages/RoomPage.tsx:103
+msgid "Apri lo schermo spettatore"
+msgstr "Apri lo schermo spettatore"
+
+#: src/pages/RoomPage.tsx:111
+msgid "Connessione persa, riconnessione…"
+msgstr "Connessione persa, riconnessione…"
+
+#: src/pages/RoomPage.tsx:119
+#: src/pages/WatchPage.tsx:103
+msgid "Host"
+msgstr "Host"
+
+#: src/pages/RoomPage.tsx:123
+msgid "In attesa…"
+msgstr "In attesa…"
+
+#. placeholder {0}: room.spectators
+#: src/pages/RoomPage.tsx:128
+msgid "{0, plural, one {# schermo spettatore} other {# schermi spettatore}}"
+msgstr "{0, plural, one {# schermo spettatore} other {# schermi spettatore}}"
+
+#: src/pages/RoomPage.tsx:139
+msgid "Inizia la partita"
+msgstr "Inizia la partita"
+
+#: src/pages/RoomPage.tsx:141
+#: src/pages/WatchPage.tsx:46
+msgid "In attesa che l'host avvii la partita…"
+msgstr "In attesa che l'host avvii la partita…"
+
+#: src/pages/RoomPage.tsx:145
+msgid "Condividi il codice <0>{code}</0> per invitare qualcuno."
+msgstr "Condividi il codice <0>{code}</0> per invitare qualcuno."
+
+#: src/pages/RoomPage.tsx:161
+msgid "L'host può avviare la rivincita."
+msgstr "L'host può avviare la rivincita."
+
+#: src/pages/WatchPage.tsx:27
+msgid "La stanza è stata chiusa."
+msgstr "La stanza è stata chiusa."
+
+#: src/pages/WatchPage.tsx:32
+msgid "Connessione…"
+msgstr "Connessione…"
+
+#: src/pages/WatchPage.tsx:39
+msgid "Inquadra il QR o entra con il codice"
+msgstr "Inquadra il QR o entra con il codice"
+
+#: src/pages/WatchPage.tsx:45
+msgid "{missing, plural, one {Manca # giocatore…} other {Mancano # giocatori…}}"
+msgstr "{missing, plural, one {Manca # giocatore…} other {Mancano # giocatori…}}"
+
+#. placeholder {0}: w.length
+#: src/pages/WatchPage.tsx:59
+msgid "{0, plural, one {Ha vinto {names}!} other {Hanno vinto {names}!}}"
+msgstr "{0, plural, one {Ha vinto {names}!} other {Hanno vinto {names}!}}"
+
+#: src/pages/WatchPage.tsx:83
+msgid "Spettatori"
+msgstr "Spettatori"
+
+#: src/pages/WatchPage.tsx:87
+msgid "Riconnessione…"
+msgstr "Riconnessione…"
+
+#: src/pages/WatchPage.tsx:142
+msgid "Esci da schermo intero"
+msgstr "Esci da schermo intero"
+
+#: src/pages/WatchPage.tsx:142
+msgid "Schermo intero"
+msgstr "Schermo intero"

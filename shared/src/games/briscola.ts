@@ -1,3 +1,4 @@
+import { msg } from '../i18n';
 import type { GameOption, GameResult, MoveCheck, PlayerId, TurnBasedGame } from '../game';
 
 export const BRISCOLA_SUITS = ['coppe', 'denari', 'spade', 'bastoni'] as const;
@@ -99,13 +100,13 @@ export function teamPoints(taken: BriscolaCard[][]): number[] {
 
 const isOver = (s: BriscolaState) => s.table.length === 0 && s.hands.every((h) => h.length === 0);
 
-export const BRISCOLA_PLAYERS_ERROR = 'La Briscola si gioca in 2 oppure in 4 (a coppie)';
+export const BRISCOLA_PLAYERS_ERROR = msg('La Briscola si gioca in 2 oppure in 4 (a coppie)');
 
 export const BRISCOLA_OPTIONS: readonly GameOption[] = [
   {
     id: 'showPoints',
-    label: 'Punti visibili',
-    description: 'Mostra i punti presi durante la partita.',
+    label: msg('Punti visibili'),
+    description: msg('Mostra i punti presi durante la partita.'),
     default: false,
   },
 ];
@@ -141,16 +142,16 @@ export const briscola: TurnBasedGame<BriscolaState, BriscolaMove> = {
   currentPlayer: (s) => (isOver(s) ? null : s.players[s.turn]),
 
   checkMove(s, move, player) {
-    if (isOver(s)) return fail('La partita è finita');
-    if (s.players[s.turn] !== player) return fail('Non è il tuo turno');
+    if (isOver(s)) return fail(msg('La partita è finita'));
+    if (s.players[s.turn] !== player) return fail(msg('Non è il tuo turno'));
     const card = typeof move === 'object' && move !== null ? (move as { card?: unknown }).card : undefined;
-    if (typeof card !== 'object' || card === null) return fail('Mossa non valida');
+    if (typeof card !== 'object' || card === null) return fail(msg('Mossa non valida'));
     const { suit, rank } = card as { suit?: unknown; rank?: unknown };
     if (!BRISCOLA_SUITS.includes(suit as BriscolaSuit) || typeof rank !== 'number' || !Number.isInteger(rank) || rank < 1 || rank > 10) {
-      return fail('Carta non valida');
+      return fail(msg('Carta non valida'));
     }
     const c = { suit: suit as BriscolaSuit, rank: rank as BriscolaRank };
-    if (!s.hands[s.turn].some((h) => sameBriscolaCard(h, c))) return fail('Non hai questa carta');
+    if (!s.hands[s.turn].some((h) => sameBriscolaCard(h, c))) return fail(msg('Non hai questa carta'));
     return { ok: true, move: { card: c } };
   },
 

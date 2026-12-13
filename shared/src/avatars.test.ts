@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { AVATARS, formatMinutes, getAvatar, isAvatarId, isUnlocked, unlockHint, unlockProgress, type Progress } from './avatars';
+import { AVATARS, getAvatar, isAvatarId, isUnlocked, unlockProgress, type Progress } from './avatars';
 
 const none: Progress = { games: 0, wins: 0, playSeconds: 0, missions: [] };
 
@@ -46,22 +46,3 @@ describe('unlocks', () => {
   });
 });
 
-describe('texts', () => {
-  it('formats minutes', () => {
-    expect(formatMinutes(0)).toBe('0 minuti');
-    expect(formatMinutes(1)).toBe('1 minuto');
-    expect(formatMinutes(45)).toBe('45 minuti');
-    expect(formatMinutes(60)).toBe('1 ora');
-    expect(formatMinutes(90)).toBe('1 ora e 30 minuti');
-    expect(formatMinutes(121)).toBe('2 ore e 1 minuto');
-    expect(formatMinutes(24 * 60)).toBe('24 ore');
-  });
-
-  it('describes how to unlock', () => {
-    expect(unlockHint({ kind: 'free' })).toBe('Disponibile per tutti');
-    expect(unlockHint({ kind: 'games', count: 5 })).toBe('Gioca 5 partite online');
-    expect(unlockHint({ kind: 'wins', count: 10 })).toBe('Vinci 10 partite online');
-    expect(unlockHint({ kind: 'playtime', minutes: 120 })).toBe('Gioca online per 2 ore');
-    expect(unlockHint({ kind: 'mission', missionId: 'x', label: 'Fai X' })).toBe('Fai X');
-  });
-});

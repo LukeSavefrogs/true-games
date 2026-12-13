@@ -1,3 +1,4 @@
+import { msg } from '../i18n';
 import { cleanOptions, type GameOption, type GameResult, type MoveCheck, type PlayerId, type TurnBasedGame } from '../game';
 
 export const SCOPA_SUITS = ['denari', 'coppe', 'spade', 'bastoni'] as const;
@@ -15,26 +16,26 @@ export const SCOPA_TARGET = 11;
 export const SCOPA_OPTIONS = [
   {
     id: 'assoPigliaTutto',
-    label: 'Asso piglia tutto',
-    description: "L'asso prende tutte le carte in tavola (se c'è già un asso, prende solo quello). Non conta come scopa.",
+    label: msg('Asso piglia tutto'),
+    description: msg("L'asso prende tutte le carte in tavola (se c'è già un asso, prende solo quello). Non conta come scopa."),
     default: false,
   },
   {
     id: 'scopaDAssi',
-    label: "Scopa d'assi",
-    description: "La presa dell'asso piglia tutto vale anche come scopa. Senza Asso piglia tutto non ha effetto.",
+    label: msg("Scopa d'assi"),
+    description: msg("La presa dell'asso piglia tutto vale anche come scopa. Senza Asso piglia tutto non ha effetto."),
     default: false,
   },
   {
     id: 'napola',
-    label: 'Napola',
-    description: 'Asso, 2 e 3 di denari valgono tanti punti quanti i denari in fila (3, 4, 5…). Con tutti e 10 si vince subito.',
+    label: msg('Napola'),
+    description: msg('Asso, 2 e 3 di denari valgono tanti punti quanti i denari in fila (3, 4, 5…). Con tutti e 10 si vince subito.'),
     default: false,
   },
   {
     id: 'presaFacoltativa',
-    label: 'Presa facoltativa',
-    description: 'Puoi calare una carta anche se potresti prendere. Se prendi, vale sempre la carta di pari valore.',
+    label: msg('Presa facoltativa'),
+    description: msg('Puoi calare una carta anche se potresti prendere. Se prendi, vale sempre la carta di pari valore.'),
     default: false,
   },
 ] as const satisfies readonly GameOption[];
@@ -251,7 +252,7 @@ const sameSet = (a: ScopaCard[], b: ScopaCard[]) =>
   a.length === b.length && a.every((c) => b.some((d) => sameCard(c, d)));
 
 export const scopaPlayersError = (count: number) =>
-  count === 2 || count === 4 ? null : 'Scopa si gioca in 2 o in 4 (a coppie)';
+  count === 2 || count === 4 ? null : msg('Scopa si gioca in 2 o in 4 (a coppie)');
 
 export const scopa: TurnBasedGame<ScopaState, ScopaMove> = {
   id: 'scopa',
@@ -281,26 +282,26 @@ export const scopa: TurnBasedGame<ScopaState, ScopaMove> = {
   currentPlayer: (s) => (s.winner !== null ? null : s.players[s.turn]),
 
   checkMove(s, move, player) {
-    if (s.winner !== null) return fail('La partita è finita');
-    if (s.players[s.turn] !== player) return fail('Non è il tuo turno');
-    if (typeof move !== 'object' || move === null) return fail('Mossa non valida');
+    if (s.winner !== null) return fail(msg('La partita è finita'));
+    if (s.players[s.turn] !== player) return fail(msg('Non è il tuo turno'));
+    if (typeof move !== 'object' || move === null) return fail(msg('Mossa non valida'));
     const m = move as { card?: unknown; take?: unknown };
     const card = parseCard(m.card);
-    if (!card) return fail('Carta non valida');
-    if (!s.hands[s.turn].some((c) => sameCard(c, card))) return fail('Non hai questa carta');
-    if (!Array.isArray(m.take) || m.take.length > s.table.length) return fail('Presa non valida');
+    if (!card) return fail(msg('Carta non valida'));
+    if (!s.hands[s.turn].some((c) => sameCard(c, card))) return fail(msg('Non hai questa carta'));
+    if (!Array.isArray(m.take) || m.take.length > s.table.length) return fail(msg('Presa non valida'));
     const take: ScopaCard[] = [];
     for (const t of m.take) {
       const c = parseCard(t);
-      if (!c || take.some((x) => sameCard(x, c))) return fail('Presa non valida');
+      if (!c || take.some((x) => sameCard(x, c))) return fail(msg('Presa non valida'));
       take.push(c);
     }
     const options = scopaCaptureOptions(s.table, card, s.options);
     if (take.length === 0) {
-      if (options.length && !s.options.presaFacoltativa) return fail('Con questa carta devi prendere');
+      if (options.length && !s.options.presaFacoltativa) return fail(msg('Con questa carta devi prendere'));
     } else if (!options.some((o) => sameSet(o, take))) {
       const same = s.table.some((c) => c.rank === card.rank);
-      return fail(same ? 'Devi prendere la carta di pari valore' : 'Presa non valida');
+      return fail(same ? msg('Devi prendere la carta di pari valore') : msg('Presa non valida'));
     }
     return { ok: true, move: { card, take } };
   },

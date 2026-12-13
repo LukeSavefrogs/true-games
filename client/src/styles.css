@@ -204,6 +204,14 @@ input:focus { outline: 2px solid var(--accent); border-color: transparent; }
 .recent li.win { border-left-color: var(--ok); }
 .recent li.loss { border-left-color: var(--bad); }
 
+.lang-toggle {
+  height: 36px; padding: 0 0.7rem; border-radius: 999px; border: none; background: var(--card);
+  display: inline-flex; align-items: center; gap: 0.3rem; font-weight: 700; font-size: 0.85rem;
+}
+.lang-toggle[aria-expanded='true'] { background: var(--accent); color: var(--on-accent); }
+.lang-menu .sort-list { min-width: 10rem; }
+.lang-code { font-weight: 700; font-size: 0.8rem; color: var(--muted); min-width: 1.5rem; }
+
 .theme-toggle {
   width: 36px; height: 36px; border-radius: 999px; border: none;
   background: var(--card); font-size: 1.05rem; display: grid; place-items: center;

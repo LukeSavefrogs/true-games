@@ -1,25 +1,29 @@
-import { useEffect, useState } from 'react';
+import type { MessageDescriptor } from '@lingui/core';
+import { t, ph, msg } from '@lingui/core/macro';
+
 import { Sparkles, Star } from 'lucide-react';
+import { useEffect, useState } from 'react';
 import { Link } from 'react-router';
 import { InstallBanner } from '../components/InstallBanner';
-import { SortMenu, type SortOption } from '../components/SortMenu';
+import { SortMenu } from '../components/SortMenu';
 import { gameList, type GameUi } from '../games';
+import { locale, tr } from '../i18n';
 import { loadCatalogPrefs, toggleFavorite, useCatalogPrefs } from '../net/catalog';
 import { leaveRoom, socket } from '../net/socket';
 
 type Sort = 'recent' | 'name' | 'played';
 
-const SORTS: SortOption<Sort>[] = [
-  { value: 'recent', label: 'Più recenti' },
-  { value: 'name', label: 'Ordine alfabetico' },
-  { value: 'played', label: 'Più giocati' },
+const SORTS: { value: Sort; label: MessageDescriptor }[] = [
+  { value: 'recent', label: msg`Più recenti` },
+  { value: 'name', label: msg`Ordine alfabetico` },
+  { value: 'played', label: msg`Più giocati` },
 ];
 
 // Kept while navigating, back to "Più recenti" when the site is opened again.
 let lastSort: Sort = 'recent';
 
 const byRecent = (a: GameUi, b: GameUi) => Date.parse(b.addedAt) - Date.parse(a.addedAt);
-const byName = (a: GameUi, b: GameUi) => a.name.localeCompare(b.name, 'it');
+const byName = (a: GameUi, b: GameUi) => tr(a.name).localeCompare(tr(b.name), locale());
 
 /** Favorites first (in the same order), then the other games. */
 function sortGames(games: GameUi[], sort: Sort, favorites: string[], plays: Record<string, number>) {
@@ -66,11 +70,11 @@ export function Home() {
       <section className="hero">
         <img src="/logo.png" alt="" />
         <h1 className="wordmark">TRUESAVE</h1>
-        <p className="muted">Giochi da fare insieme, online o sullo stesso dispositivo.</p>
+        <p className="muted">{t`Giochi da fare insieme, online o sullo stesso dispositivo.`}</p>
       </section>
       <div className="catalog-head">
-        <h2>A cosa giochiamo?</h2>
-        <SortMenu options={SORTS} value={sort} onChange={changeSort} />
+        <h2>{t`A cosa giochiamo?`}</h2>
+        <SortMenu options={SORTS.map((o) => ({ ...o, label: tr(o.label) }))} value={sort} onChange={changeSort} />
       </div>
       {error && <p className="error">{error}</p>}
       <div className="game-grid">
@@ -80,16 +84,20 @@ export function Home() {
             <div key={g.id} className={starred ? 'game-card starred' : 'game-card'}>
               <g.icon className="game-icon" size={36} />
               <Link to={`/game/${g.id}`} className="game-link">
-                <strong>{g.name}</strong>
+                <strong>{tr(g.name)}</strong>
               </Link>
-              <small>{g.tagline}</small>
-              <small className="muted">{g.players}</small>
+              <small>{tr(g.tagline)}</small>
+              <small className="muted">{tr(g.players)}</small>
               <button
                 type="button"
                 className="star"
                 aria-pressed={starred}
-                aria-label={starred ? `Togli ${g.name} dai preferiti` : `Aggiungi ${g.name} ai preferiti`}
-                title={starred ? 'Togli dai preferiti' : 'Aggiungi ai preferiti'}
+                aria-label={
+                  starred
+                    ? t`Togli ${ph({ game: tr(g.name) })} dai preferiti`
+                    : t`Aggiungi ${ph({ game: tr(g.name) })} ai preferiti`
+                }
+                title={starred ? t`Togli dai preferiti` : t`Aggiungi ai preferiti`}
                 onClick={() => void star(g.id)}
               >
                 <Star size={20} />
@@ -99,8 +107,8 @@ export function Home() {
         })}
         <div className="game-card soon">
           <Sparkles className="game-icon" size={36} />
-          <strong>Prossimamente</strong>
-          <small className="muted">Altri giochi in arrivo</small>
+          <strong>{t`Prossimamente`}</strong>
+          <small className="muted">{t`Altri giochi in arrivo`}</small>
         </div>
       </div>
     </>

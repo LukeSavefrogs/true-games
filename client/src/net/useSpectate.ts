@@ -1,5 +1,6 @@
 import type { RoomView } from '@veroplay/shared';
 import { useEffect, useState } from 'react';
+import { tError } from '../i18n';
 import { request, socket } from './socket';
 
 /** Follows a room as a spectator (takes no seat). */
@@ -22,7 +23,7 @@ export function useSpectate(code: string) {
     const watch = async () => {
       setConnected(true);
       const res = await request((s) => s.emitWithAck('room:watch', { code }));
-      setError(res.ok ? null : res.error);
+      setError(res.ok ? null : tError(res));
     };
     const onDisconnect = () => setConnected(false);
 

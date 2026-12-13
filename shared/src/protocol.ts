@@ -1,9 +1,10 @@
+import type { Lang, MsgParams } from './i18n';
 import type { GameOptions, GameResult, PlayerId } from './game';
 import type { Progress } from './avatars';
 import type { Outcome } from './points';
 import type { GameId } from './registry';
 
-export type Ack<T extends object = object> = ({ ok: true } & T) | { ok: false; error: string };
+export type Ack<T extends object = object> = ({ ok: true } & T) | { ok: false; error: string; params?: MsgParams };
 
 /** Registered account, as the client sees it. */
 export interface Account {
@@ -11,6 +12,8 @@ export interface Account {
   email: string;
   /** Chosen avatar id, null for the default (the initial). */
   avatar: string | null;
+  /** Language of the site, null until chosen. */
+  lang: Lang | null;
   /** Registration date, `YYYY-MM-DD HH:MM:SS` UTC. */
   createdAt: string;
 }

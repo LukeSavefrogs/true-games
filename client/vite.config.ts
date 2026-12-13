@@ -1,3 +1,4 @@
+import { lingui } from '@lingui/vite-plugin';
 import react from '@vitejs/plugin-react';
 import Icons from 'unplugin-icons/vite';
 import { defineConfig } from 'vite';
@@ -6,6 +7,8 @@ import { VitePWA } from 'vite-plugin-pwa';
 export default defineConfig({
   plugins: [
     react(),
+    // Compiles the .po catalogs and the Lingui macros (see lingui.config.ts).
+    lingui({ macroTransform: true }),
     // Avatar drawings (Noto Emoji): only the imported ones end up in the build.
     Icons({ compiler: 'jsx', jsx: 'react' }),
     VitePWA({

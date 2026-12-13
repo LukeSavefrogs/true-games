@@ -1,5 +1,7 @@
+import { t } from '@lingui/core/macro';
 import { RefreshCw } from 'lucide-react';
 import { useLocation } from 'react-router';
+
 import { applyUpdate, useUpdateReady } from '../pwa';
 
 /** Pages where a reload would interrupt a game: the banner waits until the player leaves. */
@@ -13,9 +15,9 @@ export function UpdateBanner() {
   return (
     <div className="banner" role="status">
       <RefreshCw size={18} aria-hidden />
-      <span>È disponibile una nuova versione di TRUESAVE.</span>
+      <span>{t`È disponibile una nuova versione di TRUESAVE.`}</span>
       <button className="btn primary" onClick={applyUpdate}>
-        Aggiorna
+        {t`Aggiorna`}
       </button>
     </div>
   );

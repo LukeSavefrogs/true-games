@@ -1,10 +1,11 @@
+import { t, plural, ph } from '@lingui/core/macro';
 import { Crown, Eye, Maximize, Minimize, PartyPopper } from 'lucide-react';
 import { useEffect, useState, type FormEvent, type ReactNode } from 'react';
 import { Link, useNavigate, useParams } from 'react-router';
-import { joinNames } from '@veroplay/shared';
 import { Avatar } from '../components/Avatar';
 import { JoinQr } from '../components/JoinQr';
 import { findGame } from '../games';
+import { listNames, tr } from '../i18n';
 import { useSpectate } from '../net/useSpectate';
 import './watch.css';
 
@@ -23,26 +24,26 @@ export function WatchPage() {
   if (closed || (!room && error)) {
     body = (
       <div className="watch-center">
-        <p className="watch-big">{closed ? 'La stanza è stata chiusa.' : error}</p>
+        <p className="watch-big">{closed ? t`La stanza è stata chiusa.` : error}</p>
         <CodeForm />
       </div>
     );
   } else if (!room) {
-    body = <p className="watch-center watch-big">Connessione…</p>;
+    body = <p className="watch-center watch-big">{t`Connessione…`}</p>;
   } else if (room.status === 'lobby') {
     const missing = room.minPlayers - room.players.length;
     body = (
       <div className="watch-lobby">
         <JoinQr url={joinUrl} className="watch-qr" />
         <div className="watch-join">
-          <p className="muted">Inquadra il QR o entra con il codice</p>
+          <p className="muted">{t`Inquadra il QR o entra con il codice`}</p>
           <p className="watch-code">{upper}</p>
           <p className="muted">{location.host}</p>
           <Players room={room} />
           <p className="watch-big">
             {missing > 0
-              ? `Manca${missing > 1 ? 'no' : ''} ${missing} giocator${missing > 1 ? 'i' : 'e'}…`
-              : "In attesa che l'host avvii la partita…"}
+              ? plural(missing, { one: `Manca # giocatore…`, other: `Mancano # giocatori…` })
+              : t`In attesa che l'host avvii la partita…`}
           </p>
         </div>
       </div>
@@ -55,7 +56,7 @@ export function WatchPage() {
         <aside className="watch-side">
           {room.result && (
             <p className="watch-result with-icon">
-              {w.length === 0 ? 'Pareggio!' : <>{w.length > 1 ? 'Hanno' : 'Ha'} vinto {joinNames(w.map(name))}! <PartyPopper /></>}
+              {w.length === 0 ? t`Pareggio!` : <>{plural(w.length, { one: `Ha vinto ${ph({ names: listNames(w.map(name)) })}!`, other: `Hanno vinto ${ph({ names: listNames(w.map(name)) })}!` })} <PartyPopper /></>}
             </p>
           )}
           <Players room={room} />
@@ -74,16 +75,16 @@ export function WatchPage() {
         </Link>
         {game && (
           <span className="with-icon muted">
-            <game.icon size={20} /> {game.name}
+            <game.icon size={20} /> {tr(game.name)}
           </span>
         )}
         <span className="watch-tools">
           {room && (
-            <span className="with-icon muted" title="Spettatori">
+            <span className="with-icon muted" title={t`Spettatori`}>
               <Eye size={18} /> {room.spectators}
             </span>
           )}
-          {!connected && <span className="error">Riconnessione…</span>}
+          {!connected && <span className="error">{t`Riconnessione…`}</span>}
           <FullscreenButton />
         </span>
       </header>
@@ -99,7 +100,7 @@ function Players({ room }: { room: NonNullable<ReturnType<typeof useSpectate>['r
         <li key={p.id} className={p.connected ? '' : 'offline'}>
           <Avatar id={p.avatar} name={p.name} size={36} />
           {p.name}
-          {p.id === room.hostId && <Crown size={16} className="crown" aria-label="host" />}
+          {p.id === room.hostId && <Crown size={16} className="crown" aria-label={t`Host`} />}
         </li>
       ))}
     </ul>
@@ -117,12 +118,12 @@ function CodeForm() {
     <form className="row" onSubmit={submit}>
       <input
         className="code-input"
-        placeholder="CODICE"
+        placeholder={t`CODICE`}
         maxLength={4}
         value={code}
         onChange={(e) => setCode(e.target.value.toUpperCase())}
       />
-      <button className="btn primary" disabled={code.trim().length < 4}>Guarda</button>
+      <button className="btn primary" disabled={code.trim().length < 4}>{t`Guarda`}</button>
     </form>
   );
 }
@@ -138,7 +139,7 @@ function FullscreenButton() {
   const toggle = () =>
     full ? document.exitFullscreen() : document.documentElement.requestFullscreen().catch(() => {});
   return (
-    <button className="theme-toggle" onClick={toggle} title={full ? 'Esci da schermo intero' : 'Schermo intero'}>
+    <button className="theme-toggle" onClick={toggle} title={full ? t`Esci da schermo intero` : t`Schermo intero`}>
       {full ? <Minimize size={18} /> : <Maximize size={18} />}
     </button>
   );

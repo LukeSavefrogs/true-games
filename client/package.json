@@ -6,9 +6,12 @@
     "dev": "vite",
     "build": "vite build",
     "preview": "vite preview",
-    "typecheck": "tsc -p ."
+    "typecheck": "tsc -p . && lingui check sync && lingui check missing --mode catalog",
+    "i18n:extract": "lingui extract --clean"
   },
   "dependencies": {
+    "@lingui/core": "^6.13.0",
+    "@lingui/react": "^6.13.0",
     "@veroplay/shared": "*",
     "lucide-react": "^1.91.0",
     "qrcode": "^1.5.4",
@@ -19,6 +22,9 @@
   },
   "devDependencies": {
     "@iconify-json/noto": "^1.2.10",
+    "@lingui/cli": "^6.13.0",
+    "@lingui/conf": "^6.13.0",
+    "@lingui/vite-plugin": "^6.13.0",
     "@svgr/core": "^8.1.0",
     "@svgr/plugin-jsx": "^8.1.0",
     "@types/qrcode": "^1.5.6",

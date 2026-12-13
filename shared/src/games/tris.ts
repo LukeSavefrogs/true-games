@@ -1,3 +1,4 @@
+import { msg } from '../i18n';
 import type { GameResult, MoveCheck, PlayerId, TurnBasedGame } from '../game';
 
 export type Mark = 0 | 1;
@@ -45,13 +46,13 @@ export const tris: TurnBasedGame<TrisState, TrisMove> = {
   currentPlayer: (s) => (tris.result(s) ? null : s.players[s.turn]),
 
   checkMove(s, move, player) {
-    if (tris.result(s)) return fail('La partita è finita');
-    if (s.players[s.turn] !== player) return fail('Non è il tuo turno');
+    if (tris.result(s)) return fail(msg('La partita è finita'));
+    if (s.players[s.turn] !== player) return fail(msg('Non è il tuo turno'));
     const cell = typeof move === 'object' && move !== null ? (move as { cell?: unknown }).cell : undefined;
     if (typeof cell !== 'number' || !Number.isInteger(cell) || cell < 0 || cell > 8) {
-      return fail('Mossa non valida');
+      return fail(msg('Mossa non valida'));
     }
-    if (s.board[cell] !== null) return fail('Casella già occupata');
+    if (s.board[cell] !== null) return fail(msg('Casella già occupata'));
     return { ok: true, move: { cell } };
   },
 

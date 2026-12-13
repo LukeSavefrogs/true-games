@@ -1,20 +1,11 @@
 import { describe, expect, it } from 'vitest';
-import { cleanOptions, defaultOptions, joinNames, type GameOption } from './game';
+import { cleanOptions, defaultOptions, type GameOption } from './game';
 import { games, getGame, isGameId } from './registry';
 
 const defs: GameOption[] = [
   { id: 'a', label: 'A', default: true },
   { id: 'b', label: 'B', default: false },
 ];
-
-describe('joinNames', () => {
-  it('joins names in Italian', () => {
-    expect(joinNames([])).toBe('');
-    expect(joinNames(['Anna'])).toBe('Anna');
-    expect(joinNames(['Anna', 'Bea'])).toBe('Anna e Bea');
-    expect(joinNames(['Anna', 'Bea', 'Ciro'])).toBe('Anna, Bea e Ciro');
-  });
-});
 
 describe('options', () => {
   it('uses the defaults', () => {
