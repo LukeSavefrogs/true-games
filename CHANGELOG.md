@@ -9,6 +9,12 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Added
 
+- Kaboo, the memory and bluff card game with French cards and jokers, for
+  2 to 4 players online or against 1–3 computer players (easy, medium,
+  hard). Look at 2 of your 4 face-down cards, use the powers of 7–8, 9–10
+  and J–Q, throw matching cards with the quick discard and call "Kaboo!"
+  with the lowest total. Single hand or to 50 or 100 points, with or
+  without a time limit per move.
 - Watercolor illustration for every game, shown in the catalogue cards and
   on the game page.
 - Illustrated rules for every game, in three sections (goal, how to play,
