@@ -50,9 +50,9 @@ export function useRoom(code: string, name: string) {
 
   const setOptions = useCallback((options: unknown) => run((s) => s.emitWithAck('room:options', { options })), [run]);
 
-  const react = useCallback(async (reaction: Reaction) => {
-    const res: Ack = await request((s) => s.emitWithAck('room:react', { reaction }));
-    if (!res.ok) setError(tError(res));
+  // A refused reaction (e.g. too soon) is just dropped: no error under the game.
+  const react = useCallback((reaction: Reaction) => {
+    void request((s) => s.emitWithAck('room:react', { reaction }));
   }, []);
 
   return { room, me, error, connected, reactions, start, sendMove, setOptions, react };

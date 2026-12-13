@@ -1,4 +1,4 @@
-import { REACTION_SHOW_MS, type PlayerId, type Reaction } from '@veroplay/shared';
+import { isReaction, REACTION_SHOW_MS, type PlayerId, type Reaction } from '@veroplay/shared';
 import { useEffect, useState } from 'react';
 import { socket } from './socket';
 
@@ -15,7 +15,8 @@ export function useReactions(code: string) {
     setReactions({});
     const timers = new Set<ReturnType<typeof setTimeout>>();
     const onReaction = ({ code: c, playerId, reaction }: { code: string; playerId: PlayerId; reaction: Reaction }) => {
-      if (c !== code) return;
+      // A newer server can send reactions this version doesn't know: skip them.
+      if (c !== code || !isReaction(reaction)) return;
       const key = Date.now() + Math.random();
       setReactions((r) => ({ ...r, [playerId]: { reaction, key } }));
       const timer = setTimeout(() => {
