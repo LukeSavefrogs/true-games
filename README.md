@@ -38,13 +38,25 @@ L'account è facoltativo: senza accedere si gioca come ospite, con un'identità 
 - Le password sono salvate con scrypt. Il login si blocca per 15 minuti dopo 10 tentativi sbagliati sullo stesso account o 50 dallo stesso IP; da un IP si possono creare al massimo 5 account all'ora.
 - Dietro un proxy (Render, il tunnel di condivisione) imposta `TRUST_PROXY=1`, così i limiti usano il vero IP del client; senza proxy lascialo vuoto.
 - Ogni dispositivo connesso ha una sessione (tabella `sessions`); "Esci" la cancella e il browser torna ospite con una nuova identità.
-- API: `GET /api/auth/me`, `POST /api/auth/register`, `POST /api/auth/login`, `POST /api/auth/logout`, `POST /api/auth/username`, `POST /api/auth/avatar` (in `server/src/auth.ts`).
+- API: `GET /api/auth/me`, `POST /api/auth/register`, `POST /api/auth/login`, `POST /api/auth/logout`, `POST /api/auth/username`, `POST /api/auth/avatar`, `POST /api/auth/lang` (in `server/src/auth.ts`).
 
 ## Avatar
 
 Dal profilo si sceglie l'avatar, mostrato anche in classifica e nelle stanze (gli ospiti hanno l'iniziale del nome). 5 avatar sono liberi; gli altri si sbloccano con le partite online: numero di partite, vittorie e tempo di gioco (durata delle partite, al massimo 2 ore ciascuna).
 
 Il catalogo e le regole di sblocco sono in `shared/src/avatars.ts`, così client e server applicano le stesse; il disegno di ogni avatar è in `client/src/components/Avatar.tsx`. I disegni sono le [Noto Emoji](https://github.com/googlefonts/noto-emoji) di Google (licenza Apache 2.0, copia in `client/public/licenses/noto-emoji.txt`), importate con `unplugin-icons`: nella build finiscono solo quelle usate, in SVG. Per aggiungerne uno: una riga in `shared/src/avatars.ts` e, in `Avatar.tsx`, l'import del disegno (`~icons/noto/<nome>`, nomi su [Iconify](https://icon-sets.iconify.design/noto/)) con la sua riga in `LOOKS`. Gli id sono salvati nel database: non vanno rinominati né riusati. Le regole di tipo `mission` sono pronte per le missioni: l'avatar si sblocca quando l'id della missione compare in `Progress.missions` (per ora sempre vuoto).
+
+## Lingue
+
+Il sito è in italiano (predefinito), inglese e spagnolo. La lingua si sceglie dal pulsante `IT / EN / ES` nella barra in alto o dalla pagina **Accedi**/profilo: resta salvata nel browser e, per chi ha un account, anche sull'account (colonna `users.lang`, `POST /api/auth/lang`), così la ritrova su ogni dispositivo.
+
+I testi si scrivono in italiano e il testo italiano fa anche da chiave della traduzione (come gettext):
+
+- nel client si passano a `t('Testo', { nome })` o `tn(n, 'singolare', 'plurale')` (`client/src/i18n`), sempre al momento del render;
+- in `shared/` e `server/` i testi mostrati ai giocatori (errori, varianti, nomi degli avatar) si segnano con `msg('Testo')` e il client li traduce quando li mostra; gli errori con parametri li mandano in `params`.
+- le traduzioni sono in `client/src/i18n/locales/`, un file per area, con una voce `en` e una `es`.
+
+`npm run typecheck -w client` (o `npm run i18n:check -w client`) fallisce se un testo non ha la traduzione in tutte le lingue o se i `{segnaposto}` non coincidono. Per aggiungere una lingua: il codice in `LANGS` (`shared/src/i18n.ts`), il nome e il locale in `client/src/i18n/index.ts`, poi le traduzioni in ogni file di `locales/` (il typecheck segnala quelle mancanti).
 
 ## Giocare da un URL pubblico
 

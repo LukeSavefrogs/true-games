@@ -16,4 +16,4 @@
 ## Language
 
 - Write code, comments, logs and developer-facing messages in English
-- Keep user-facing text (UI, game messages, errors shown to players) in Italian
+- Keep user-facing text (UI, game messages, errors shown to players) in Italian, and translate it: `t()`/`tn()` in the client, `msg()` in shared and server, with English and Spanish in `client/src/i18n/locales/` (see README, "Lingue")
