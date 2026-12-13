@@ -7,6 +7,7 @@ import {
   type GameId,
   IDLE_SECONDS,
   pointsFor,
+  seatTeams,
   type GameResult,
   type Outcome,
   type PlayerId,
@@ -83,6 +84,10 @@ export class Room {
   /** Pending game deadline (e.g. a turn time limit). */
   deadline?: ReturnType<typeof setTimeout>;
   options;
+  /** Pending invites from friends: invitee -> who invited them. */
+  invites = new Map<PlayerId, { from: PlayerId; team: boolean }>();
+  /** Players who want to be in the same team (team invites). */
+  partners: [PlayerId, PlayerId][] = [];
 
   constructor(
     readonly code: string,
@@ -116,6 +121,7 @@ export class Room {
       state: this.state !== null && playerView ? playerView(this.state, viewer) : this.state,
       result: this.result,
       awarded: this.awarded,
+      teams: this.game.teams?.(this.players.length) ?? null,
     };
   }
 }
@@ -201,6 +207,29 @@ export class Lobby {
   leave(playerId: PlayerId) {
     const room = this.playerRoom.get(playerId);
     if (room) this.removePlayer(room, playerId);
+  }
+
+  /**
+   * `from` invites `to` into their room; with `team` (games in couples) they
+   * will play as partners. Whether they are friends is checked by the caller.
+   */
+  invite(from: PlayerId, to: PlayerId, team = false): Result<Room> {
+    const room = this.playerRoom.get(from);
+    if (!room) return fail(msg('Non sei in una stanza'));
+    if (room.status === 'playing') return fail(msg('Partita già in corso'));
+    if (room.player(to)) return fail(msg('È già nella stanza'));
+    if (room.players.length >= room.game.maxPlayers) return fail(msg('La stanza è piena'));
+    room.invites.set(to, { from, team: team && !!room.game.teams?.(room.game.maxPlayers) });
+    return ok(room);
+  }
+
+  /** `to` turns down the invite to room `code`: returns who had invited them. */
+  decline(to: PlayerId, code: unknown): PlayerId | null {
+    const room = typeof code === 'string' ? this.rooms.get(code) : undefined;
+    const invite = room?.invites.get(to);
+    if (!room || !invite) return null;
+    room.invites.delete(to);
+    return invite.from;
   }
 
   setOptions(playerId: PlayerId, raw: unknown): string | null {
@@ -312,7 +341,19 @@ export class Lobby {
   private addPlayer(room: Room, id: PlayerId, socketId: string, name: unknown, avatar: string | null) {
     room.players.push({ id, name: cleanName(name), avatar, socketId });
     this.playerRoom.set(id, room);
+    const invite = room.invites.get(id);
+    room.invites.delete(id);
+    if (invite?.team && room.player(invite.from)) room.partners.push([invite.from, id]);
+    this.seat(room);
     this.hooks.changed(room);
+  }
+
+  /** In team games, seats partners in the same team (before the game starts). */
+  private seat(room: Room) {
+    const pattern = room.game.teams?.(room.players.length);
+    if (!pattern || room.status === 'playing') return;
+    const order = seatTeams(room.players.map((p) => p.id), pattern, room.partners);
+    room.players = order.map((id) => room.player(id)!);
   }
 
   private removePlayer(room: Room, id: PlayerId) {
@@ -320,6 +361,7 @@ export class Lobby {
     if (!p) return;
     clearTimeout(p.timer);
     room.players = room.players.filter((x) => x !== p);
+    room.partners = room.partners.filter((pair) => !pair.includes(id));
     this.playerRoom.delete(id);
     if (room.players.length === 0) {
       clearTimeout(room.deadline);
@@ -336,6 +378,7 @@ export class Lobby {
       room.result = null;
       room.awarded = null;
     }
+    this.seat(room);
     this.hooks.changed(room);
   }
 

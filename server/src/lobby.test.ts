@@ -228,3 +228,42 @@ describe('games', () => {
     expect(room.state).toBeNull();
   });
 });
+
+describe('invites', () => {
+  it('invites into a room that has room', () => {
+    const { lobby } = setup();
+    const room = created(lobby);
+    expect(lobby.invite('nobody', 'b')).toEqual({ ok: false, error: 'Non sei in una stanza' });
+    expect(lobby.invite('host', 'b')).toEqual({ ok: true, value: room });
+    expect(lobby.decline('b', room.code)).toBe('host');
+    expect(lobby.decline('b', room.code)).toBeNull();
+    join(lobby, room, 'b');
+    expect(lobby.invite('host', 'b')).toEqual({ ok: false, error: 'È già nella stanza' });
+    expect(lobby.invite('host', 'c')).toEqual({ ok: false, error: 'La stanza è piena' });
+  });
+
+  it('seats a friend invited as partner in the same team', () => {
+    const { lobby } = setup();
+    const room = created(lobby, 'briscola');
+    expect(lobby.invite('host', 'friend', true).ok).toBe(true);
+    join(lobby, room, 'friend');
+    join(lobby, room, 'b');
+    expect(room.view('host').teams).toBeNull();
+    join(lobby, room, 'c');
+    expect(room.players.map((p) => p.id)).toEqual(['host', 'b', 'friend', 'c']);
+    expect(room.view('host').teams).toEqual([0, 1, 0, 1]);
+    // Still partners in every rematch, whoever starts.
+    lobby.start('host');
+    lobby.leave('c');
+    expect(room.status).toBe('lobby');
+    join(lobby, room, 'd');
+    expect(room.players.map((p) => p.id)).toEqual(['host', 'b', 'friend', 'd']);
+  });
+
+  it('ignores the team in games without teams', () => {
+    const { lobby } = setup();
+    const room = created(lobby, 'tris');
+    lobby.invite('host', 'b', true);
+    expect(room.invites.get('b')).toEqual({ from: 'host', team: false });
+  });
+});
