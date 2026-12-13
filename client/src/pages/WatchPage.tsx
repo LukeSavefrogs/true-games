@@ -69,7 +69,7 @@ export function WatchPage() {
     <div className="watch">
       <header className="watch-head">
         <Link to="/" className="brand">
-          <img src="/logo.svg" alt="" /> TRUESAVE
+          <img src="/logo.png" alt="" /> TRUESAVE
         </Link>
         {game && (
           <span className="with-icon muted">

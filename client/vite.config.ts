@@ -9,7 +9,7 @@ export default defineConfig({
       // The new version waits until the app can reload safely (src/pwa.ts).
       registerType: 'prompt',
       injectRegister: false,
-      pwaAssets: { image: 'public/logo.svg', overrideManifestIcons: true },
+      pwaAssets: { image: 'public/logo.png', overrideManifestIcons: true },
       manifest: {
         name: 'TRUESAVE',
         short_name: 'TRUESAVE',
