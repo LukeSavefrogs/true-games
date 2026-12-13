@@ -1079,7 +1079,7 @@ msgstr "Desafía a {name}"
 #: src/components/ChallengeDialog.tsx:76
 #: src/components/InviteToasts.tsx:53
 #: src/components/RoomInvites.tsx:44
-#: src/components/RulesButton.tsx:21
+#: src/components/RulesButton.tsx:34
 #: src/games/scopa/ScopaTable.tsx:305
 msgid "Chiudi"
 msgstr "Cerrar"
@@ -1114,7 +1114,8 @@ msgid "{0, plural, one {Vince {names}!} other {Vincono {names}!}}"
 msgstr "{0, plural, one {¡Gana {names}!} other {¡Ganan {names}!}}"
 
 #: src/components/GameOptionsForm.tsx:18
-#: src/components/RulesButton.tsx:11
+#: src/components/RulesButton.tsx:19
+#: src/components/RulesButton.tsx:23
 msgid "Regole"
 msgstr "Reglas"
 
@@ -1338,10 +1339,23 @@ msgstr "Invitar"
 msgid "In squadra"
 msgstr "En equipo"
 
-#: src/components/RulesButton.tsx:16
-#: src/components/RulesButton.tsx:20
+#: src/components/RulesButton.tsx:18
+#: src/components/RulesButton.tsx:29
+#: src/components/RulesButton.tsx:33
 msgid "Regole: {title}"
 msgstr "Reglas: {title}"
+
+#: src/components/RulesLayout.tsx:20
+msgid "Obiettivo"
+msgstr "Objetivo"
+
+#: src/components/RulesLayout.tsx:23
+msgid "Come si gioca"
+msgstr "Cómo se juega"
+
+#: src/components/RulesLayout.tsx:26
+msgid "Come si vince"
+msgstr "Cómo se gana"
 
 #: src/components/SortMenu.tsx:46
 msgid "Ordina"
@@ -1622,6 +1636,46 @@ msgstr "Cambiar número de jugadores"
 msgid "Le partite contro la CPU non assegnano punti in classifica."
 msgstr "Las partidas contra la CPU no suman puntos en la clasificación."
 
+#: src/games/briscola/BriscolaRules.tsx:13
+msgid "Fare più di 60 punti dei 120 in palio, con le carte prese nelle mani."
+msgstr "Hacer más de 60 de los 120 puntos en juego, con las cartas ganadas en las bazas."
+
+#: src/games/briscola/BriscolaRules.tsx:17
+msgid "Si gioca in 2 oppure in 4 a coppie, con le 40 carte italiane: 3 carte a testa. L'ultima carta del mazzo resta scoperta e il suo seme è la briscola, il seme più forte."
+msgstr "Se juega entre 2, o entre 4 por parejas, con las 40 cartas italianas: 3 cartas cada uno. La última carta del mazo queda boca arriba y su palo es el triunfo, el palo más fuerte."
+
+#: src/games/briscola/BriscolaRules.tsx:19
+msgid "La carta scoperta sotto il mazzo indica la briscola: qui Spade."
+msgstr "La carta boca arriba bajo el mazo indica el triunfo: aquí Espadas."
+
+#: src/games/briscola/BriscolaRules.tsx:24
+msgid "A turno ognuno gioca una carta, senza obbligo di rispondere al seme. Prende la <0>briscola più alta</0>; se non ce ne sono, la carta più alta del <1>seme giocato per primo</1>. Chi prende raccoglie le carte, gioca per primo la mano dopo e tutti pescano una carta."
+msgstr "Por turnos cada uno juega una carta, sin obligación de seguir el palo. Gana el <0>triunfo más alto</0>; si no hay, la carta más alta del <1>palo jugado primero</1>. Quien gana recoge las cartas, sale en la siguiente baza y todos roban una carta."
+
+#: src/games/briscola/BriscolaRules.tsx:30
+msgid "Con briscola Spade, il 2 di spade batte l'asso di coppe."
+msgstr "Con triunfo de Espadas, el 2 de espadas gana al as de copas."
+
+#: src/games/briscola/BriscolaRules.tsx:35
+msgid "Dalla più forte: Asso, 3, Re, Cavallo, Fante, poi 7, 6, 5, 4 e 2."
+msgstr "De la más fuerte: As, 3, Rey, Caballo, Sota, luego 7, 6, 5, 4 y 2."
+
+#: src/games/briscola/BriscolaRules.tsx:40
+msgid "Finite le carte si contano i punti presi:"
+msgstr "Acabadas las cartas se cuentan los puntos ganados:"
+
+#: src/games/briscola/BriscolaRules.tsx:41
+msgid "Le altre carte valgono 0."
+msgstr "Las demás cartas valen 0."
+
+#: src/games/briscola/BriscolaRules.tsx:48
+msgid "{points} pt"
+msgstr "{points} pt"
+
+#: src/games/briscola/BriscolaRules.tsx:53
+msgid "Vince chi supera i 60 punti (in 4, sommando quelli della coppia). Con 60 a 60 è pareggio."
+msgstr "Gana quien supera los 60 puntos (entre 4, sumando los de la pareja). Con 60 a 60 es empate."
+
 #: src/games/briscola/BriscolaTable.tsx:63
 msgid "Pareggio: 60 a 60!"
 msgstr "¡Empate a 60!"
@@ -1886,58 +1940,66 @@ msgid "Errori {misses} su {max}"
 msgstr "Errores {misses} de {max}"
 
 #: src/games/hangman/HangmanRules.tsx:16
-msgid "Indovina la parola nascosta scegliendo una lettera alla volta. Se la lettera c'è, compare in tutti i punti in cui si trova; se non c'è, si aggiunge un pezzo all'omino."
-msgstr "Adivina la palabra oculta eligiendo una letra cada vez. Si la letra está, aparece en todos los sitios donde se encuentra; si no está, se añade una parte al muñeco."
-
-#: src/games/hangman/HangmanRules.tsx:19
-msgid "I 6 errori"
-msgstr "Los 6 errores"
+msgid "Indovinare la parola nascosta prima che l'omino sia completo."
+msgstr "Adivinar la palabra oculta antes de que el muñeco esté completo."
 
 #: src/games/hangman/HangmanRules.tsx:20
-msgid "Il patibolo c'è fin dall'inizio. A ogni lettera sbagliata si disegna, in quest'ordine:"
-msgstr "La horca está desde el principio. Con cada letra equivocada se dibuja, en este orden:"
-
-#: src/games/hangman/HangmanRules.tsx:27
-msgid "{n}° errore: {name}"
-msgstr "Error {n}: {name}"
-
-#: src/games/hangman/HangmanRules.tsx:36
 msgid "Al <0>6° errore</0> l'omino è completo e la mano è persa. Se scopri tutte le lettere prima, vinci."
 msgstr "Al <0>6.º error</0> el muñeco está completo y la mano está perdida. Si descubres todas las letras antes, ganas."
 
-#: src/games/hangman/HangmanRules.tsx:41
+#: src/games/hangman/HangmanRules.tsx:24
+msgid "Parola scoperta: hai vinto."
+msgstr "Palabra descubierta: has ganado."
+
+#: src/games/hangman/HangmanRules.tsx:32
+msgid "Indovina la parola nascosta scegliendo una lettera alla volta. Se la lettera c'è, compare in tutti i punti in cui si trova; se non c'è, si aggiunge un pezzo all'omino."
+msgstr "Adivina la palabra oculta eligiendo una letra cada vez. Si la letra está, aparece en todos los sitios donde se encuentra; si no está, se añade una parte al muñeco."
+
+#: src/games/hangman/HangmanRules.tsx:35
+msgid "I 6 errori"
+msgstr "Los 6 errores"
+
+#: src/games/hangman/HangmanRules.tsx:36
+msgid "Il patibolo c'è fin dall'inizio. A ogni lettera sbagliata si disegna, in quest'ordine:"
+msgstr "La horca está desde el principio. Con cada letra equivocada se dibuja, en este orden:"
+
+#: src/games/hangman/HangmanRules.tsx:43
+msgid "{n}° errore: {name}"
+msgstr "Error {n}: {name}"
+
+#: src/games/hangman/HangmanRules.tsx:52
 msgid "Modalità online (1 contro 1)"
 msgstr "Modo en línea (1 contra 1)"
 
-#: src/games/hangman/HangmanRules.tsx:44
+#: src/games/hangman/HangmanRules.tsx:55
 msgid "<0>Sfida simultanea</0>: tutti e due cercano la stessa parola scelta dal sistema, filtrabile per categoria. Se scegli una categoria precisa la vedi per tutta la partita (l'hai scelta tu); se scegli \"Tutte\" resta nascosta fino alla fine, altrimenti ridurrebbe troppo le parole possibili. Vince chi la scopre per primo, oppure chi resta in gioco se l'avversario viene impiccato. Non vedi le lettere dell'altro, solo quante ne ha trovate e quanti errori ha fatto."
 msgstr "<0>Desafío simultáneo</0>: los dos buscan la misma palabra elegida por el sistema, que se puede filtrar por categoría. Si eliges una categoría concreta la ves durante toda la partida (la has elegido tú); si eliges \"Todas\" queda oculta hasta el final, porque si no reduciría demasiado las palabras posibles. Gana quien la descubre primero, o quien sigue en juego si el rival acaba ahorcado. No ves las letras del otro, solo cuántas ha encontrado y cuántos errores ha cometido."
 
-#: src/games/hangman/HangmanRules.tsx:53
+#: src/games/hangman/HangmanRules.tsx:64
 msgid "<0>Parola a scelta</0>: un giocatore scrive la parola (con un indizio, se vuole) e l'altro la indovina. Chi l'ha scritta vince se l'avversario viene impiccato. A ogni rivincita i ruoli si scambiano."
 msgstr "<0>Palabra elegida</0>: un jugador escribe la palabra (con una pista, si quiere) y el otro la adivina. Quien la ha escrito gana si el rival acaba ahorcado. En cada revancha se intercambian los papeles."
 
-#: src/games/hangman/HangmanRules.tsx:59
+#: src/games/hangman/HangmanRules.tsx:70
 msgid "Le partite online assegnano i punti in classifica. Quelle contro il computer sono solo allenamento."
 msgstr "Las partidas en línea suman puntos en la clasificación. Las de contra el ordenador son solo entrenamiento."
 
-#: src/games/hangman/HangmanRules.tsx:61
+#: src/games/hangman/HangmanRules.tsx:72
 msgid "Opzioni prima della partita"
 msgstr "Opciones antes de la partida"
 
-#: src/games/hangman/HangmanRules.tsx:64
+#: src/games/hangman/HangmanRules.tsx:75
 msgid "<0>Lingua delle parole</0>: le parole scelte dal sistema sono in italiano, inglese o spagnolo. Contro il computer è la tua lingua, online quella di chi crea la stanza; si può cambiare prima di iniziare."
 msgstr "<0>Idioma de las palabras</0>: las palabras que elige el sistema están en italiano, inglés o español. Contra el ordenador es tu idioma; en línea, el de quien crea la sala. Se puede cambiar antes de empezar."
 
-#: src/games/hangman/HangmanRules.tsx:70
+#: src/games/hangman/HangmanRules.tsx:81
 msgid "<0>Prima e ultima lettera</0>: si possono mostrare subito, oppure lasciare la parola tutta nascosta."
 msgstr "<0>Primera y última letra</0>: se pueden mostrar enseguida o dejar toda la palabra oculta."
 
-#: src/games/hangman/HangmanRules.tsx:76
+#: src/games/hangman/HangmanRules.tsx:87
 msgid "<0>Senza limiti</0> di tempo, oppure <1>a tempo</1>: {letterSeconds} secondi per ogni lettera (se scadono conta come un errore) o {wordMinutes} minuti per tutta la parola (se scadono la mano è persa; nella sfida simultanea finisce in parità)."
 msgstr "<0>Sin límites</0> de tiempo, o <1>con tiempo</1>: {letterSeconds} segundos por cada letra (si se acaban cuenta como un error) o {wordMinutes} minutos para toda la palabra (si se acaban la mano está perdida; en el desafío simultáneo termina en empate)."
 
-#: src/games/hangman/HangmanRules.tsx:82
+#: src/games/hangman/HangmanRules.tsx:93
 msgid "A tempo, chi scrive la parola ha {chooseSeconds} secondi: poi la sceglie il sistema."
 msgstr "Con tiempo, quien escribe la palabra tiene {chooseSeconds} segundos: después la elige el sistema."
 
@@ -1961,82 +2023,82 @@ msgstr "Tiempo para la palabra"
 msgid "{found}/{total} lettere · {misses} errori"
 msgstr "{found}/{total} letras · {misses} errores"
 
-#: src/games/index.ts:51
+#: src/games/index.ts:57
 msgid "Tris"
 msgstr "Tres en raya"
 
-#: src/games/index.ts:53
+#: src/games/index.ts:59
 msgid "Tre in fila e hai vinto."
 msgstr "Tres en línea y has ganado."
 
-#: src/games/index.ts:54
-#: src/games/index.ts:120
+#: src/games/index.ts:60
+#: src/games/index.ts:132
 #: src/games/scopa/ScopaLocal.tsx:26
 msgid "2 giocatori"
 msgstr "2 jugadores"
 
-#: src/games/index.ts:62
+#: src/games/index.ts:69
 msgid "Ludo"
 msgstr "Ludo"
 
-#: src/games/index.ts:64
+#: src/games/index.ts:71
 msgid "Tira il dado e porta a casa le tue pedine."
 msgstr "Tira el dado y lleva tus fichas a casa."
 
-#: src/games/index.ts:65
-#: src/games/index.ts:76
+#: src/games/index.ts:72
+#: src/games/index.ts:84
 msgid "2–4 giocatori"
 msgstr "2–4 jugadores"
 
-#: src/games/index.ts:73
+#: src/games/index.ts:81
 msgid "Rubamazzo"
 msgstr "Rubamazzo"
 
-#: src/games/index.ts:75
+#: src/games/index.ts:83
 msgid "Gioca la carta giusta e ruba il mazzetto agli altri."
 msgstr "Juega la carta adecuada y róbales el montón a los demás."
 
-#: src/games/index.ts:84
+#: src/games/index.ts:93
 msgid "Scopa"
 msgstr "Scopa"
 
-#: src/games/index.ts:86
+#: src/games/index.ts:95
 msgid "Prendi le carte dalla tavola e fai scopa."
 msgstr "Recoge las cartas de la mesa y haz escoba."
 
-#: src/games/index.ts:87
+#: src/games/index.ts:96
 msgid "2 o 4 giocatori"
 msgstr "2 o 4 jugadores"
 
-#: src/games/index.ts:95
+#: src/games/index.ts:105
 msgid "Briscola"
 msgstr "Briscola"
 
-#: src/games/index.ts:97
+#: src/games/index.ts:107
 msgid "Il classico con le carte italiane: supera i 60 punti."
 msgstr "El clásico con cartas italianas: supera los 60 puntos."
 
-#: src/games/index.ts:98
+#: src/games/index.ts:108
 msgid "2 o 4 giocatori (a coppie)"
 msgstr "2 o 4 jugadores (por parejas)"
 
-#: src/games/index.ts:106
+#: src/games/index.ts:117
 msgid "Scartino"
 msgstr "Scartino"
 
-#: src/games/index.ts:108
+#: src/games/index.ts:119
 msgid "Scarta per colore o numero e grida «Scartino!»."
 msgstr "Descarta por color o número y grita «¡Scartino!»."
 
-#: src/games/index.ts:109
+#: src/games/index.ts:120
 msgid "2–6 giocatori"
 msgstr "2–6 jugadores"
 
-#: src/games/index.ts:117
+#: src/games/index.ts:129
 msgid "L'Impiccato"
 msgstr "El ahorcado"
 
-#: src/games/index.ts:119
+#: src/games/index.ts:131
 msgid "Indovina la parola prima che l’omino sia completo."
 msgstr "Adivina la palabra antes de que el muñeco esté completo."
 
@@ -2055,6 +2117,42 @@ msgstr "Dado: {n}"
 #: src/games/ludo/LudoLocal.tsx:31
 msgid "Serve un 6 per uscire, col 6 si ritira. Chi porta a casa tutte e 4 le pedine vince."
 msgstr "Hace falta un 6 para salir y con un 6 se vuelve a tirar. Gana quien lleve a casa sus 4 fichas."
+
+#: src/games/ludo/LudoRules.tsx:11
+msgid "Portare tutte le tue {tokens} pedine dalla base fino a casa, al centro del tabellone."
+msgstr "Llevar tus {tokens} fichas desde la base hasta casa, en el centro del tablero."
+
+#: src/games/ludo/LudoRules.tsx:15
+msgid "Si gioca da 2 a 4, ognuno con un colore. A turno tiri il dado e muovi una pedina di tanti passi quanti indica il dado, in senso orario."
+msgstr "Se juega entre 2 y 4, cada uno con un color. Por turnos tiras el dado y mueves una ficha tantas casillas como indique el dado, en el sentido de las agujas del reloj."
+
+#: src/games/ludo/LudoRules.tsx:21
+msgid "Serve un <0>6</0> per far uscire una pedina dalla base."
+msgstr "Necesitas un <0>6</0> para sacar una ficha de la base."
+
+#: src/games/ludo/LudoRules.tsx:27
+msgid "Con un <0>6</0> tiri di nuovo; al terzo 6 di fila il turno passa."
+msgstr "Con un <0>6</0> vuelves a tirar; al tercer 6 seguido pierdes el turno."
+
+#: src/games/ludo/LudoRules.tsx:33
+msgid "Se finisci su una pedina avversaria la <0>mangi</0>: torna nella sua base."
+msgstr "Si caes en una ficha rival te la <0>comes</0>: vuelve a su base."
+
+#: src/games/ludo/LudoRules.tsx:39
+msgid "Le caselle di <0>partenza</0> colorate sono sicure: lì non si mangia."
+msgstr "Las casillas de <0>salida</0> de color son seguras: allí no se come."
+
+#: src/games/ludo/LudoRules.tsx:45
+msgid "Dopo il giro entri nella colonna del tuo colore: per arrivare a casa serve il numero <0>esatto</0>."
+msgstr "Tras la vuelta entras en la columna de tu color: para llegar a casa necesitas el número <0>exacto</0>."
+
+#: src/games/ludo/LudoRules.tsx:51
+msgid "Se nessuna pedina può muoversi, il turno passa (con un 6 tiri ancora)."
+msgstr "Si ninguna ficha puede moverse, pierdes el turno (con un 6 vuelves a tirar)."
+
+#: src/games/ludo/LudoRules.tsx:57
+msgid "Vince chi porta a casa per primo tutte le sue pedine."
+msgstr "Gana quien lleva primero todas sus fichas a casa."
 
 #: src/games/ludo/LudoTable.tsx:37
 msgid "Hai fatto {value}: nessuna mossa possibile, ritira!"
@@ -2177,6 +2275,42 @@ msgstr "Cambiar rivales o reglas"
 #: src/games/scopa/ScopaLocal.tsx:144
 msgid "Cambia giocatori o regole"
 msgstr "Cambiar jugadores o reglas"
+
+#: src/games/rubamazzo/RubamazzoRules.tsx:17
+msgid "Finire la partita con il mazzetto più alto, rubando quelli degli avversari."
+msgstr "Terminar la partida con el montón más alto, robando los de los rivales."
+
+#: src/games/rubamazzo/RubamazzoRules.tsx:21
+msgid "Si gioca da 2 a 4 con le 40 carte italiane: 3 carte a testa e 4 scoperte in tavola. Ognuno ha il proprio mazzetto, con la carta in cima scoperta. A turno giochi una carta:"
+msgstr "Se juega entre 2 y 4 con las 40 cartas italianas: 3 cartas cada uno y 4 boca arriba en la mesa. Cada uno tiene su montón, con la carta de encima boca arriba. Por turnos juegas una carta:"
+
+#: src/games/rubamazzo/RubamazzoRules.tsx:25
+msgid "<0>Rubi</0>: se la carta in cima al mazzetto di un avversario ha lo stesso valore, ti prendi tutto il suo mazzetto."
+msgstr "<0>Robas</0>: si la carta de encima del montón de un rival tiene el mismo valor, te llevas todo su montón."
+
+#: src/games/rubamazzo/RubamazzoRules.tsx:31
+msgid "Il tuo 7 ruba il mazzetto con un 7 in cima."
+msgstr "Tu 7 roba el montón con un 7 encima."
+
+#: src/games/rubamazzo/RubamazzoRules.tsx:39
+msgid "<0>Prendi</0>: se in tavola c'è una carta dello stesso valore, la prendi e la metti sul tuo mazzetto."
+msgstr "<0>Capturas</0>: si en la mesa hay una carta del mismo valor, la coges y la pones en tu montón."
+
+#: src/games/rubamazzo/RubamazzoRules.tsx:44
+msgid "Il 5 prende il 5 in tavola."
+msgstr "El 5 captura el 5 de la mesa."
+
+#: src/games/rubamazzo/RubamazzoRules.tsx:51
+msgid "Altrimenti la carta resta in tavola."
+msgstr "Si no, la carta se queda en la mesa."
+
+#: src/games/rubamazzo/RubamazzoRules.tsx:54
+msgid "Con le regole base, se puoi rubare o prendere devi farlo. Quando tutti finiscono le carte se ne distribuiscono altre 3, finché c'è mazzo. Prima della partita puoi scegliere alcune varianti."
+msgstr "Con las reglas básicas, si puedes robar o capturar debes hacerlo. Cuando todos se quedan sin cartas se reparten otras 3, mientras quede mazo. Antes de la partida puedes elegir algunas variantes."
+
+#: src/games/rubamazzo/RubamazzoRules.tsx:60
+msgid "Quando mazzo e mani sono finiti, vince chi ha il mazzetto con più carte. In caso di parità vincono tutti quelli in testa; se sono tutti pari, nessuno vince."
+msgstr "Cuando se acaban el mazo y las manos, gana quien tiene el montón con más cartas. En caso de empate ganan todos los que van en cabeza; si todos empatan, nadie gana."
 
 #: src/games/rubamazzo/RubamazzoTable.tsx:83
 msgid "{name} ti ruba il mazzetto"
@@ -2371,6 +2505,54 @@ msgstr "¿Quién tiene la carta gemela?"
 #: src/games/scartino/ScartinoLocal.tsx:261
 msgid "{name} non ha una carta gemella"
 msgstr "{name} no tiene una carta gemela"
+
+#: src/games/scartino/ScartinoRules.tsx:27
+msgid "Restare senza carte prima degli altri."
+msgstr "Quedarte sin cartas antes que los demás."
+
+#: src/games/scartino/ScartinoRules.tsx:31
+msgid "Si gioca da 2 a 6, con {hand} carte a testa. A turno scarti una carta dello stesso <0>colore</0> o dello stesso <1>numero o simbolo</1> di quella in cima agli scarti."
+msgstr "Se juega entre 2 y 6, con {hand} cartas cada uno. Por turnos descartas una carta del mismo <0>color</0> o del mismo <1>número o símbolo</1> que la de encima de los descartes."
+
+#: src/games/scartino/ScartinoRules.tsx:36
+msgid "Sul 5 viola puoi scartare un viola qualsiasi o un 5 di un altro colore."
+msgstr "Sobre el 5 violeta puedes descartar cualquier violeta o un 5 de otro color."
+
+#: src/games/scartino/ScartinoRules.tsx:43
+msgid "Se non puoi scartare peschi una carta: se si può giocare puoi scartarla subito, altrimenti passi."
+msgstr "Si no puedes descartar robas una carta: si se puede jugar puedes descartarla enseguida, si no, pasas."
+
+#: src/games/scartino/ScartinoRules.tsx:45
+msgid "Le carte speciali:"
+msgstr "Las cartas especiales:"
+
+#: src/games/scartino/ScartinoRules.tsx:47
+msgid "Salta: il prossimo giocatore perde il turno."
+msgstr "Salto: el siguiente jugador pierde el turno."
+
+#: src/games/scartino/ScartinoRules.tsx:48
+msgid "Inverti: cambia il verso del giro (in due, rigiochi tu)."
+msgstr "Cambio de sentido: cambia el sentido de juego (entre dos, vuelves a jugar tú)."
+
+#: src/games/scartino/ScartinoRules.tsx:49
+msgid "Pesca 2: il prossimo pesca 2 carte e salta il turno."
+msgstr "Roba 2: el siguiente roba 2 cartas y pierde el turno."
+
+#: src/games/scartino/ScartinoRules.tsx:50
+msgid "Cambia colore: si gioca su tutto e scegli il colore."
+msgstr "Cambio de color: se juega sobre cualquier carta y eliges el color."
+
+#: src/games/scartino/ScartinoRules.tsx:52
+msgid "Cambia colore + Pesca 4: scegli il colore e il prossimo pesca 4 carte e salta il turno."
+msgstr "Cambio de color + Roba 4: eliges el color y el siguiente roba 4 cartas y pierde el turno."
+
+#: src/games/scartino/ScartinoRules.tsx:56
+msgid "Quando ti resta una carta sola devi dire <0>«Scartino!»</0>: se ti dimentichi e un avversario ti scopre, peschi {penalty} carte. Prima della partita puoi attivare alcune varianti."
+msgstr "Cuando te queda una sola carta debes decir <0>«¡Scartino!»</0>: si te olvidas y un rival te pilla, robas {penalty} cartas. Antes de la partida puedes activar algunas variantes."
+
+#: src/games/scartino/ScartinoRules.tsx:63
+msgid "Vince chi scarta per primo la sua ultima carta."
+msgstr "Gana quien descarta primero su última carta."
 
 #: src/games/scartino/ScartinoTable.tsx:58
 msgid "Tu scarti {card}"
@@ -2584,6 +2766,62 @@ msgstr "Partidas ganadas"
 msgid "Tocca qui quando sei pronto per vedere le tue carte"
 msgstr "Toca aquí cuando estés listo para ver tus cartas"
 
+#: src/games/scopa/ScopaRules.tsx:14
+msgid "Arrivare per primi a {target} punti, prendendo carte dalla tavola mano dopo mano."
+msgstr "Llegar el primero a {target} puntos, capturando cartas de la mesa mano tras mano."
+
+#: src/games/scopa/ScopaRules.tsx:18
+msgid "Si gioca in 2 oppure in 4 a coppie, con le 40 carte italiane: 3 carte a testa e 4 scoperte in tavola. Le carte valgono il loro numero; Fante 8, Cavallo 9 e Re 10. A turno giochi una carta:"
+msgstr "Se juega entre 2, o entre 4 por parejas, con las 40 cartas italianas: 3 cartas cada uno y 4 boca arriba en la mesa. Las cartas valen su número; Sota 8, Caballo 9 y Rey 10. Por turnos juegas una carta:"
+
+#: src/games/scopa/ScopaRules.tsx:22
+msgid "prendi una carta di <0>pari valore</0> oppure più carte la cui <1>somma</1> è uguale. Se c'è una carta di pari valore devi prendere quella;"
+msgstr "capturas una carta de <0>igual valor</0> o varias cartas cuya <1>suma</1> sea igual. Si hay una carta de igual valor debes capturar esa;"
+
+#: src/games/scopa/ScopaRules.tsx:27
+msgid "se non puoi prendere, la carta resta in tavola."
+msgstr "si no puedes capturar, la carta se queda en la mesa."
+
+#: src/games/scopa/ScopaRules.tsx:29
+msgid "Il 7 prende il 3 e il 4 insieme (3 + 4 = 7)."
+msgstr "El 7 captura el 3 y el 4 juntos (3 + 4 = 7)."
+
+#: src/games/scopa/ScopaRules.tsx:37
+msgid "Se prendi tutte le carte in tavola fai <0>scopa</0> e guadagni un punto (non vale all'ultima giocata della mano). Finite le carte se ne distribuiscono altre 3; a fine mano le carte rimaste in tavola vanno a chi ha preso per ultimo."
+msgstr "Si capturas todas las cartas de la mesa haces <0>escoba</0> y ganas un punto (no vale en la última jugada de la mano). Acabadas las cartas se reparten otras 3; al final de la mano las cartas que quedan en la mesa son para quien capturó por último."
+
+#: src/games/scopa/ScopaRules.tsx:47
+msgid "A fine mano si contano i punti:"
+msgstr "Al final de cada mano se cuentan los puntos:"
+
+#: src/games/scopa/ScopaRules.tsx:49
+msgid "1 punto per ogni scopa;"
+msgstr "1 punto por cada escoba;"
+
+#: src/games/scopa/ScopaRules.tsx:50
+msgid "1 punto a chi ha preso più carte (più di 20);"
+msgstr "1 punto para quien capturó más cartas (más de 20);"
+
+#: src/games/scopa/ScopaRules.tsx:51
+msgid "1 punto a chi ha preso più denari (più di 5);"
+msgstr "1 punto para quien capturó más oros (más de 5);"
+
+#: src/games/scopa/ScopaRules.tsx:52
+msgid "1 punto a chi ha il settebello, il 7 di denari;"
+msgstr "1 punto para quien tiene el siete de oros;"
+
+#: src/games/scopa/ScopaRules.tsx:53
+msgid "1 punto a chi fa la primiera migliore, con i 7, i 6 e gli assi dei quattro semi."
+msgstr "1 punto para quien hace la mejor primera, con los 7, los 6 y los ases de los cuatro palos."
+
+#: src/games/scopa/ScopaRules.tsx:55
+msgid "Il settebello vale un punto da solo."
+msgstr "El siete de oros vale un punto por sí solo."
+
+#: src/games/scopa/ScopaRules.tsx:59
+msgid "Vince chi arriva ad almeno {target} punti ed è da solo in testa; altrimenti si gioca un'altra mano. Prima della partita puoi attivare varianti come Asso piglia tutto e Napola."
+msgstr "Gana quien llega a {target} puntos como mínimo y va solo en cabeza; si no, se juega otra mano. Antes de la partida puedes activar variantes como El as se lo lleva todo y Napola."
+
 #: src/games/scopa/ScopaTable.tsx:74
 msgid "Scegli di non prendere: cali {card}"
 msgstr "Eliges no tomar: bajas {card}"
@@ -2758,6 +2996,30 @@ msgstr "imposible"
 #: src/games/tris/TrisLocal.tsx:68
 msgid "Turno di {name}"
 msgstr "Turno de {name}"
+
+#: src/games/tris/TrisRules.tsx:24
+msgid "Mettere tre dei tuoi segni in fila prima dell'avversario."
+msgstr "Poner tres de tus símbolos en línea antes que el rival."
+
+#: src/games/tris/TrisRules.tsx:28
+msgid "Si gioca in due su una griglia 3×3: uno ha la <0>croce</0>, l'altro il <1>cerchio</1>. Comincia la croce, poi a turno ognuno mette il proprio segno in una casella libera."
+msgstr "Se juega entre dos en una cuadrícula de 3×3: uno tiene la <0>cruz</0> y el otro el <1>círculo</1>. Empieza la cruz y luego por turnos cada uno pone su símbolo en una casilla libre."
+
+#: src/games/tris/TrisRules.tsx:33
+msgid "Un segno per turno, solo nelle caselle libere."
+msgstr "Un símbolo por turno, solo en casillas libres."
+
+#: src/games/tris/TrisRules.tsx:42
+msgid "Vince chi completa per primo una fila di tre: orizzontale, verticale o diagonale."
+msgstr "Gana quien completa primero una línea de tres: horizontal, vertical o diagonal."
+
+#: src/games/tris/TrisRules.tsx:43
+msgid "Tre file vincenti: in orizzontale, in verticale e in diagonale."
+msgstr "Tres líneas ganadoras: horizontal, vertical y diagonal."
+
+#: src/games/tris/TrisRules.tsx:48
+msgid "Se la griglia si riempie senza nessuna fila, la partita finisce in pareggio."
+msgstr "Si la cuadrícula se llena sin ninguna línea, la partida acaba en empate."
 
 #: src/net/account.ts:50
 #: src/net/socket.ts:19
@@ -2949,45 +3211,45 @@ msgstr "Contra el ordenador"
 msgid "Gioco non trovato."
 msgstr "Juego no encontrado."
 
-#: src/pages/GamePage.tsx:71
+#: src/pages/GamePage.tsx:69
 msgid "Gioca offline"
 msgstr "Jugar sin conexión"
 
-#: src/pages/GamePage.tsx:84
+#: src/pages/GamePage.tsx:82
 msgid "Gioca online"
 msgstr "Jugar en línea"
 
-#: src/pages/GamePage.tsx:87
+#: src/pages/GamePage.tsx:85
 msgid "Le partite online assegnano punti in base alla durata: vittoria da {winMin} a {winMax}, pareggio da {drawMin} a {drawMax}, sconfitta fino a {lossMax}."
 msgstr "Las partidas en línea dan puntos según su duración: victoria de {winMin} a {winMax}, empate de {drawMin} a {drawMax}, derrota hasta {lossMax}."
 
 #. placeholder {0}: account.username
-#: src/pages/GamePage.tsx:91
+#: src/pages/GamePage.tsx:89
 msgid "Giochi come <0>{0}</0>"
 msgstr "Juegas como <0>{0}</0>"
 
-#: src/pages/GamePage.tsx:95
+#: src/pages/GamePage.tsx:93
 msgid "Il tuo nome"
 msgstr "Tu nombre"
 
-#: src/pages/GamePage.tsx:100
+#: src/pages/GamePage.tsx:98
 msgid "Crea una stanza"
 msgstr "Crear una sala"
 
-#: src/pages/GamePage.tsx:104
+#: src/pages/GamePage.tsx:102
 #: src/pages/WatchPage.tsx:124
 msgid "CODICE"
 msgstr "CÓDIGO"
 
-#: src/pages/GamePage.tsx:111
+#: src/pages/GamePage.tsx:109
 msgid "Entra"
 msgstr "Entrar"
 
-#: src/pages/GamePage.tsx:116
+#: src/pages/GamePage.tsx:114
 msgid "Guarda la partita su questo schermo, senza giocare"
 msgstr "Mira la partida en esta pantalla, sin jugar"
 
-#: src/pages/GamePage.tsx:120
+#: src/pages/GamePage.tsx:118
 #: src/pages/WatchPage.tsx:129
 msgid "Guarda"
 msgstr "Mirar"
