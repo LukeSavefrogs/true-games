@@ -1,0 +1,99 @@
+/*
+ * Plays whole games with the CPUs, checking every move with the rules
+ * (as the server does) and that no card is lost or duplicated.
+ */
+import { describe, expect, it } from 'vitest';
+import type { PlayerId, TurnBasedGame } from './game';
+import { briscola, briscolaCpuMove, briscolaView, type BriscolaState } from './games/briscola';
+import { ludo, ludoCpuMove, type LudoState } from './games/ludo';
+import { rubamazzo, rubamazzoCpuMove, type RubamazzoState, type RubamazzoView } from './games/rubamazzo';
+import { scartino, scartinoCpuMove, scartinoView, type ScartinoState } from './games/scartino';
+import { scopa, scopaCpuMove, scopaView, type ScopaState } from './games/scopa';
+import { tris, trisCpuMove, type TrisState } from './games/tris';
+
+interface Case<S> {
+  game: TurnBasedGame<S, unknown>;
+  players: number[];
+  options?: Record<string, boolean>[];
+  cpu(s: S, player: PlayerId): unknown;
+  /** Total number of cards, checked after every move. */
+  cards?(s: S): number;
+  total?: number;
+}
+
+const ids = (n: number) => Array.from({ length: n }, (_, i) => `p${i}`);
+
+function playOut<S>(c: Case<S>, players: PlayerId[], options?: Record<string, boolean>) {
+  let s = c.game.setup(players, options);
+  for (let moves = 0; moves < 20_000; moves++) {
+    const result = c.game.result(s);
+    if (result) return { s, result, moves };
+    const player = c.game.currentPlayer(s);
+    expect(player).not.toBeNull();
+    const check = c.game.checkMove(s, c.cpu(s, player!), player!);
+    if (!check.ok) throw new Error(`${c.game.id}: CPU move rejected: ${check.error}`);
+    s = c.game.applyMove(s, check.move, player!);
+    if (c.cards) expect(c.cards(s)).toBe(c.total);
+  }
+  throw new Error(`${c.game.id}: the game did not end`);
+}
+
+const cases = [
+  {
+    game: tris,
+    players: [2],
+    cpu: (s: TrisState) => ({ cell: trisCpuMove(s.board, s.turn, 0.5) }),
+  } satisfies Case<TrisState>,
+  {
+    game: ludo,
+    players: [2, 3, 4],
+    cpu: (s: LudoState) => ludoCpuMove(s),
+  } satisfies Case<LudoState>,
+  {
+    game: rubamazzo,
+    players: [2, 3, 4],
+    options: [{}, { mustSteal: false, mustTake: false, ownPile: true, redealTable: true }],
+    cpu: (s: RubamazzoState, p: PlayerId) => rubamazzoCpuMove(rubamazzo.playerView!(s, p) as RubamazzoView),
+    cards: (s: RubamazzoState) => s.deck.length + s.table.length + s.hands.flat().length + s.piles.flat().length,
+    total: 40,
+  } satisfies Case<RubamazzoState>,
+  {
+    game: scopa,
+    players: [2, 4],
+    options: [{}, { assoPigliaTutto: true, scopaDAssi: true, napola: true, presaFacoltativa: true }],
+    cpu: (s: ScopaState, p: PlayerId) => scopaCpuMove(scopaView(s, p)),
+    cards: (s: ScopaState) => s.deck.length + s.table.length + s.hands.flat().length + s.captures.flat().length,
+    total: 40,
+  } satisfies Case<ScopaState>,
+  {
+    game: briscola,
+    players: [2, 4],
+    options: [{}, { showPoints: true }],
+    cpu: (s: BriscolaState, p: PlayerId) => ({ card: briscolaCpuMove(briscolaView(s, p)) }),
+    cards: (s: BriscolaState) => s.deck.length + s.table.length + s.hands.flat().length + s.taken.flat().length,
+    total: 40,
+  } satisfies Case<BriscolaState>,
+  {
+    game: scartino,
+    players: [2, 4, 6],
+    options: [{}, { freeDraw: true, stacking: true, twinCard: true }],
+    cpu: (s: ScartinoState, p: PlayerId) => scartinoCpuMove(scartinoView(s, p)),
+    cards: (s: ScartinoState) => s.deck.length + s.discard.length + s.hands.flat().length,
+    total: 108,
+  } satisfies Case<ScartinoState>,
+] as Case<unknown>[];
+
+describe.each(cases.map((c) => [c.game.id, c] as const))('%s played to the end', (_, c) => {
+  for (const n of c.players) {
+    for (const options of c.options ?? [{}]) {
+      it(`with ${n} players and ${JSON.stringify(options)}`, () => {
+        for (let round = 0; round < 5; round++) {
+          const players = ids(n);
+          const { result } = playOut(c, players, options);
+          for (const w of result.winners) expect(players).toContain(w);
+          expect(c.game.participants(c.game.setup(players, options))).toEqual(players);
+        }
+      });
+    }
+  }
+});
