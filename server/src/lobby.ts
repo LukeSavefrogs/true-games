@@ -216,8 +216,9 @@ export class Lobby {
   start(playerId: PlayerId): string | null {
     const room = this.playerRoom.get(playerId);
     if (!room) return msg('Non sei in una stanza');
-    if (room.hostId !== playerId) return msg("Solo l'host può avviare la partita");
     if (room.status === 'playing') return msg('Partita già in corso');
+    // The first game is started by the host, a rematch by anyone.
+    if (room.hostId !== playerId && room.status !== 'finished') return msg("Solo l'host può avviare la partita");
     if (room.players.length < room.game.minPlayers) {
       // Every game starts with 2 players: a generic message for any other minimum.
       return room.game.minPlayers === 2 ? msg('Servono almeno 2 giocatori') : msg('Non ci sono abbastanza giocatori');

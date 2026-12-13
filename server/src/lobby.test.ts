@@ -165,7 +165,8 @@ describe('games', () => {
     expect(room.view('host').awarded).toEqual({ host: 2, b: 0 });
     expect(lobby.move('b', { cell: 5 })).toBe('Nessuna partita in corso');
 
-    expect(lobby.start('host')).toBeNull();
+    // Anyone can start the rematch.
+    expect(lobby.start('b')).toBeNull();
     expect((room.state as TrisState).players).toEqual(['b', 'host']);
   });
 
