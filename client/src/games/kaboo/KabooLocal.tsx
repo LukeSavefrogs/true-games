@@ -15,6 +15,7 @@ import {
   type PlayerId,
 } from '@veroplay/shared';
 import { useEffect, useMemo, useState } from 'react';
+import { TURN_GAP_MS } from './KabooFlights';
 import type { LocalMode } from '..';
 import { LocalEnd } from '../../components/EndScreen';
 import { GameOptionsForm } from '../../components/GameOptionsForm';
@@ -122,7 +123,9 @@ function KabooCpuGame({ ids, level, options, onChange }: GameProps) {
   // CPU turn.
   useEffect(() => {
     if (!current || !isCpu(current)) return;
-    const timer = setTimeout(() => play(kabooCpuMove(state, current, level), current), CPU_DELAY);
+    // The first move of a turn waits for the previous turn's cards to settle.
+    const start = state.drawn === null && state.power === null;
+    const timer = setTimeout(() => play(kabooCpuMove(state, current, level), current), start ? TURN_GAP_MS : CPU_DELAY);
     return () => clearTimeout(timer);
   }, [state, current, level]);
 

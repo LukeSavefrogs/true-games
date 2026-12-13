@@ -1610,7 +1610,7 @@ msgstr "Continuar"
 
 #: src/components/OutcomeTitle.tsx:9
 #: src/games/briscola/BriscolaTable.tsx:64
-#: src/games/kaboo/KabooTable.tsx:186
+#: src/games/kaboo/KabooTable.tsx:201
 #: src/games/ludo/LudoTable.tsx:66
 #: src/games/scartino/ScartinoTable.tsx:99
 #: src/games/tris/TrisLocal.tsx:64
@@ -1908,7 +1908,7 @@ msgid "Quanti giocatori?"
 msgstr "¿Cuántos jugadores?"
 
 #: src/games/briscola/BriscolaLocal.tsx:22
-#: src/games/kaboo/KabooLocal.tsx:51
+#: src/games/kaboo/KabooLocal.tsx:52
 #: src/games/ludo/LudoLocal.tsx:22
 #: src/games/rubamazzo/RubamazzoLocal.tsx:25
 #: src/games/scartino/ScartinoLocal.tsx:31
@@ -1927,9 +1927,9 @@ msgstr "Con 4 se juega por parejas: el 1.º con el 3.º y el 2.º con el 4.º."
 #: src/games/briscola/BriscolaTable.tsx:49
 #: src/games/briscola/BriscolaTable.tsx:84
 #: src/games/forza4/Forza4Local.tsx:74
-#: src/games/kaboo/KabooLocal.tsx:89
-#: src/games/kaboo/KabooTable.tsx:73
-#: src/games/kaboo/KabooTable.tsx:250
+#: src/games/kaboo/KabooLocal.tsx:90
+#: src/games/kaboo/KabooTable.tsx:88
+#: src/games/kaboo/KabooTable.tsx:267
 #: src/games/ludo/LudoLocal.tsx:48
 #: src/games/ludo/LudoTable.tsx:90
 #: src/games/rps/RpsLocal.tsx:78
@@ -2065,7 +2065,7 @@ msgid "{name} prende"
 msgstr "{name} se lleva la baza"
 
 #: src/games/briscola/BriscolaTable.tsx:70
-#: src/games/kaboo/KabooTable.tsx:195
+#: src/games/kaboo/KabooTable.tsx:210
 #: src/games/ludo/LudoTable.tsx:76
 #: src/games/rubamazzo/RubamazzoTable.tsx:128
 #: src/games/scartino/ScartinoTable.tsx:109
@@ -2078,7 +2078,7 @@ msgid "{name}: gioca una carta"
 msgstr "{name}: juega una carta"
 
 #: src/games/briscola/BriscolaTable.tsx:84
-#: src/games/kaboo/KabooTable.tsx:250
+#: src/games/kaboo/KabooTable.tsx:267
 #: src/games/ludo/LudoTable.tsx:90
 #: src/games/scartino/ScartinoTable.tsx:137
 #: src/games/tris/TrisOnline.tsx:21
@@ -2168,7 +2168,7 @@ msgstr "difícil"
 
 #: src/games/forza4/Forza4Local.tsx:43
 #: src/games/hangman/HangmanLocal.tsx:34
-#: src/games/kaboo/KabooLocal.tsx:41
+#: src/games/kaboo/KabooLocal.tsx:42
 #: src/games/rps/RpsLocal.tsx:22
 msgid "Allenamento contro il computer"
 msgstr "Entrenamiento contra el ordenador"
@@ -2178,7 +2178,7 @@ msgid "Partita a due sullo stesso dispositivo"
 msgstr "Partida a dos en el mismo dispositivo"
 
 #: src/games/forza4/Forza4Local.tsx:45
-#: src/games/kaboo/KabooLocal.tsx:43
+#: src/games/kaboo/KabooLocal.tsx:44
 msgid "Difficoltà"
 msgstr "Dificultad"
 
@@ -2195,14 +2195,14 @@ msgstr "Se acabó el tiempo"
 
 #: src/games/forza4/Forza4Local.tsx:156
 #: src/games/hangman/HangmanLocal.tsx:105
-#: src/games/kaboo/KabooLocal.tsx:159
+#: src/games/kaboo/KabooLocal.tsx:162
 #: src/games/rps/RpsLocal.tsx:81
 msgid "Cambia opzioni"
 msgstr "Cambiar opciones"
 
 #: src/games/forza4/Forza4Local.tsx:158
 #: src/games/hangman/HangmanLocal.tsx:107
-#: src/games/kaboo/KabooLocal.tsx:161
+#: src/games/kaboo/KabooLocal.tsx:164
 #: src/games/rps/RpsLocal.tsx:83
 msgid "Le partite contro il computer non assegnano punti in classifica."
 msgstr "Las partidas contra el ordenador no suman puntos en la clasificación."
@@ -2295,7 +2295,7 @@ msgid "Tempo di {name}"
 msgstr "Tiempo de {name}"
 
 #: src/games/forza4/Forza4Table.tsx:58
-#: src/games/kaboo/KabooTable.tsx:201
+#: src/games/kaboo/KabooTable.tsx:218
 msgid "Tempo per la mossa"
 msgstr "Tiempo para la jugada"
 
@@ -2336,13 +2336,13 @@ msgid "Il computer sceglie una parola a caso: indovinala prima di sbagliare 6 le
 msgstr "El ordenador elige una palabra al azar: adivínala antes de fallar 6 letras."
 
 #: src/games/hangman/HangmanLocal.tsx:86
-#: src/games/kaboo/KabooLocal.tsx:152
+#: src/games/kaboo/KabooLocal.tsx:155
 #: src/games/rps/RpsLocal.tsx:72
 msgid "Vinte:"
 msgstr "Ganadas:"
 
 #: src/games/hangman/HangmanLocal.tsx:89
-#: src/games/kaboo/KabooLocal.tsx:153
+#: src/games/kaboo/KabooLocal.tsx:156
 #: src/games/rps/RpsLocal.tsx:75
 msgid "Perse:"
 msgstr "Perdidas:"
@@ -2680,41 +2680,41 @@ msgstr "Rey de {suit}"
 msgid "{n} di {suit}"
 msgstr "{n} de {suit}"
 
-#: src/games/kaboo/KabooLocal.tsx:24
+#: src/games/kaboo/KabooLocal.tsx:25
 msgid "Facile"
 msgstr "Fácil"
 
-#: src/games/kaboo/KabooLocal.tsx:24
+#: src/games/kaboo/KabooLocal.tsx:25
 msgid "Medio"
 msgstr "Medio"
 
-#: src/games/kaboo/KabooLocal.tsx:24
+#: src/games/kaboo/KabooLocal.tsx:25
 msgid "Difficile"
 msgstr "Difícil"
 
-#: src/games/kaboo/KabooLocal.tsx:55
+#: src/games/kaboo/KabooLocal.tsx:56
 msgid "1 contro 1"
 msgstr "1 contra 1"
 
-#: src/games/kaboo/KabooLocal.tsx:60
+#: src/games/kaboo/KabooLocal.tsx:61
 msgid "Hai 4 carte coperte: guardane 2 all'inizio e ricordale. Cambia le carte alte con quelle basse e chiama «Kaboo!» quando pensi di avere il totale più basso."
 msgstr "Tienes 4 cartas boca abajo: mira 2 al principio y recuérdalas. Cambia las cartas altas por las bajas y canta «¡Kaboo!» cuando creas tener el total más bajo."
 
-#: src/games/kaboo/KabooLocal.tsx:90
+#: src/games/kaboo/KabooLocal.tsx:91
 #: src/games/rubamazzo/RubamazzoLocal.tsx:65
 #: src/games/scartino/ScartinoLocal.tsx:78
 #: src/games/scopa/ScopaLocal.tsx:68
 msgid "CPU {n}"
 msgstr "CPU {n}"
 
-#: src/games/kaboo/KabooLocal.tsx:90
+#: src/games/kaboo/KabooLocal.tsx:91
 #: src/games/rubamazzo/RubamazzoLocal.tsx:65
 #: src/games/scartino/ScartinoLocal.tsx:78
 #: src/games/scopa/ScopaLocal.tsx:68
 msgid "CPU"
 msgstr "CPU"
 
-#: src/games/kaboo/KabooLocal.tsx:154
+#: src/games/kaboo/KabooLocal.tsx:157
 msgid "Difficoltà: {level}"
 msgstr "Dificultad: {level}"
 
@@ -2798,245 +2798,249 @@ msgstr "intercambia dos cartas"
 msgid "guarda una carta e può scambiarne due"
 msgstr "mira una carta y puede intercambiar dos"
 
-#: src/games/kaboo/KabooTable.tsx:132
+#: src/games/kaboo/KabooTable.tsx:147
 msgid "Tu peschi dal mazzo"
 msgstr "Robas del mazo"
 
-#: src/games/kaboo/KabooTable.tsx:132
+#: src/games/kaboo/KabooTable.tsx:147
 msgid "{name} pesca dal mazzo"
 msgstr "{name} roba del mazo"
 
-#: src/games/kaboo/KabooTable.tsx:135
+#: src/games/kaboo/KabooTable.tsx:150
 msgid "Tu prendi {card} dagli scarti"
 msgstr "Tomas el {card} de los descartes"
 
-#: src/games/kaboo/KabooTable.tsx:135
+#: src/games/kaboo/KabooTable.tsx:150
 msgid "{name} prende {card} dagli scarti"
 msgstr "{name} toma el {card} de los descartes"
 
-#: src/games/kaboo/KabooTable.tsx:138
+#: src/games/kaboo/KabooTable.tsx:153
 msgid "Tu tieni la carta e scarti {card}"
 msgstr "Te quedas la carta y descartas el {card}"
 
-#: src/games/kaboo/KabooTable.tsx:138
+#: src/games/kaboo/KabooTable.tsx:153
 msgid "{name} tiene la carta e scarta {card}"
 msgstr "{name} se queda la carta y descarta el {card}"
 
-#: src/games/kaboo/KabooTable.tsx:141
+#: src/games/kaboo/KabooTable.tsx:156
 #: src/games/scartino/ScartinoTable.tsx:58
 msgid "Tu scarti {card}"
 msgstr "Descartas el {card}"
 
-#: src/games/kaboo/KabooTable.tsx:141
+#: src/games/kaboo/KabooTable.tsx:156
 #: src/games/scartino/ScartinoTable.tsx:58
 msgid "{name} scarta {card}"
 msgstr "{name} descarta el {card}"
 
-#: src/games/kaboo/KabooTable.tsx:150
+#: src/games/kaboo/KabooTable.tsx:165
 msgid "Tu guardi una tua carta"
 msgstr "Miras una de tus cartas"
 
-#: src/games/kaboo/KabooTable.tsx:150
+#: src/games/kaboo/KabooTable.tsx:165
 msgid "{name} guarda una sua carta"
 msgstr "{name} mira una de sus cartas"
 
-#: src/games/kaboo/KabooTable.tsx:152
+#: src/games/kaboo/KabooTable.tsx:167
 msgid "{name} guarda una tua carta"
 msgstr "{name} mira una de tus cartas"
 
-#: src/games/kaboo/KabooTable.tsx:153
+#: src/games/kaboo/KabooTable.tsx:168
 msgid "Tu guardi una carta di {target}"
 msgstr "Miras una carta de {target}"
 
-#: src/games/kaboo/KabooTable.tsx:153
+#: src/games/kaboo/KabooTable.tsx:168
 msgid "{name} guarda una carta di {target}"
 msgstr "{name} mira una carta de {target}"
 
-#: src/games/kaboo/KabooTable.tsx:158
+#: src/games/kaboo/KabooTable.tsx:173
 msgid "Tu scambi due carte"
 msgstr "Intercambias dos cartas"
 
-#: src/games/kaboo/KabooTable.tsx:158
+#: src/games/kaboo/KabooTable.tsx:173
 msgid "{name} scambia due carte"
 msgstr "{name} intercambia dos cartas"
 
-#: src/games/kaboo/KabooTable.tsx:161
+#: src/games/kaboo/KabooTable.tsx:176
 msgid "Tu non usi il potere"
 msgstr "No usas el poder"
 
-#: src/games/kaboo/KabooTable.tsx:161
+#: src/games/kaboo/KabooTable.tsx:176
 msgid "{name} non usa il potere"
 msgstr "{name} no usa el poder"
 
-#: src/games/kaboo/KabooTable.tsx:165
+#: src/games/kaboo/KabooTable.tsx:180
 msgid "Scarto rapido! Tu scarti {card}"
 msgstr "¡Descarte rápido! Descartas el {card}"
 
-#: src/games/kaboo/KabooTable.tsx:165
+#: src/games/kaboo/KabooTable.tsx:180
 msgid "Scarto rapido! {name} scarta {card}"
 msgstr "¡Descarte rápido! {name} descarta el {card}"
 
-#: src/games/kaboo/KabooTable.tsx:166
+#: src/games/kaboo/KabooTable.tsx:181
 msgid "{card} non è uguale: tu peschi una carta di penalità"
 msgstr "El {card} no es igual: robas una carta de penalización"
 
-#: src/games/kaboo/KabooTable.tsx:166
+#: src/games/kaboo/KabooTable.tsx:181
 msgid "{card} non è uguale: {name} pesca una carta di penalità"
 msgstr "El {card} no es igual: {name} roba una carta de penalización"
 
-#: src/games/kaboo/KabooTable.tsx:169
+#: src/games/kaboo/KabooTable.tsx:184
 msgid "Tu chiami Kaboo!"
 msgstr "¡Cantas Kaboo!"
 
-#: src/games/kaboo/KabooTable.tsx:169
+#: src/games/kaboo/KabooTable.tsx:184
 msgid "{name} chiama Kaboo!"
 msgstr "¡{name} canta Kaboo!"
 
-#: src/games/kaboo/KabooTable.tsx:172
+#: src/games/kaboo/KabooTable.tsx:187
 msgid "Tempo scaduto: tu passi il turno"
 msgstr "Se acabó el tiempo: pasas el turno"
 
-#: src/games/kaboo/KabooTable.tsx:172
+#: src/games/kaboo/KabooTable.tsx:187
 msgid "Tempo scaduto: {name} passa il turno"
 msgstr "Se acabó el tiempo: {name} pasa el turno"
 
-#: src/games/kaboo/KabooTable.tsx:179
+#: src/games/kaboo/KabooTable.tsx:194
 msgid "Tutti guardano 2 carte…"
 msgstr "Todos miran 2 cartas…"
 
-#: src/games/kaboo/KabooTable.tsx:179
+#: src/games/kaboo/KabooTable.tsx:194
 msgid "Tocca 2 tue carte per guardarle"
 msgstr "Toca 2 de tus cartas para mirarlas"
 
-#: src/games/kaboo/KabooTable.tsx:179
+#: src/games/kaboo/KabooTable.tsx:194
 msgid "Ricorda le tue carte!"
 msgstr "¡Recuerda tus cartas!"
 
-#: src/games/kaboo/KabooTable.tsx:181
+#: src/games/kaboo/KabooTable.tsx:196
 msgid "Mano finita: ecco i punti"
 msgstr "Mano terminada: estos son los puntos"
 
-#: src/games/kaboo/KabooTable.tsx:185
+#: src/games/kaboo/KabooTable.tsx:200
 msgid "Parità!"
 msgstr "¡Empate!"
 
-#: src/games/kaboo/KabooTable.tsx:186
+#: src/games/kaboo/KabooTable.tsx:201
 msgid "Vince {names}!"
 msgstr "¡Gana {names}!"
 
-#: src/games/kaboo/KabooTable.tsx:188
+#: src/games/kaboo/KabooTable.tsx:203
 msgid "Tocca una tua carta per sostituirla, o gli scarti per scartare quella pescata"
 msgstr "Toca una de tus cartas para cambiarla, o los descartes para descartar la robada"
 
-#: src/games/kaboo/KabooTable.tsx:188
+#: src/games/kaboo/KabooTable.tsx:203
 msgid "Tocca una tua carta per sostituirla"
 msgstr "Toca una de tus cartas para sustituirla"
 
-#: src/games/kaboo/KabooTable.tsx:189
+#: src/games/kaboo/KabooTable.tsx:204
 msgid "Potere: guarda una delle tue carte"
 msgstr "Poder: mira una de tus cartas"
 
-#: src/games/kaboo/KabooTable.tsx:190
+#: src/games/kaboo/KabooTable.tsx:205
 msgid "Potere: guarda una carta di un avversario"
 msgstr "Poder: mira una carta de un rival"
 
-#: src/games/kaboo/KabooTable.tsx:191
+#: src/games/kaboo/KabooTable.tsx:206
 msgid "Potere del Re nero: guarda una carta qualsiasi"
 msgstr "Poder del Rey negro: mira cualquier carta"
 
-#: src/games/kaboo/KabooTable.tsx:192
+#: src/games/kaboo/KabooTable.tsx:207
 msgid "Scegli la seconda carta da scambiare"
 msgstr "Elige la segunda carta que intercambiar"
 
-#: src/games/kaboo/KabooTable.tsx:192
+#: src/games/kaboo/KabooTable.tsx:207
 msgid "Potere: scegli due carte da scambiare"
 msgstr "Poder: elige dos cartas que intercambiar"
 
-#: src/games/kaboo/KabooTable.tsx:193
+#: src/games/kaboo/KabooTable.tsx:208
 msgid "Ultimo turno: pesca una carta"
 msgstr "Último turno: roba una carta"
 
-#: src/games/kaboo/KabooTable.tsx:193
+#: src/games/kaboo/KabooTable.tsx:208
 msgid "Pesca dal mazzo, prendi dagli scarti o chiama Kaboo!"
 msgstr "¡Roba del mazo, toma de los descartes o canta Kaboo!"
 
-#: src/games/kaboo/KabooTable.tsx:201
+#: src/games/kaboo/KabooTable.tsx:212
+msgid "Tocca a te!"
+msgstr "¡Te toca!"
+
+#: src/games/kaboo/KabooTable.tsx:218
 msgid "Tempo per guardare"
 msgstr "Tiempo para mirar"
 
-#: src/games/kaboo/KabooTable.tsx:201
+#: src/games/kaboo/KabooTable.tsx:218
 msgid "Prossima mano tra"
 msgstr "Siguiente mano en"
 
-#: src/games/kaboo/KabooTable.tsx:220
+#: src/games/kaboo/KabooTable.tsx:237
 msgid "Carta coperta {n} di {name}"
 msgstr "Carta boca abajo {n} de {name}"
 
-#: src/games/kaboo/KabooTable.tsx:251
+#: src/games/kaboo/KabooTable.tsx:268
 #: src/pages/LeaderboardPage.tsx:82
 msgid "Punti"
 msgstr "Puntos"
 
-#: src/games/kaboo/KabooTable.tsx:260
+#: src/games/kaboo/KabooTable.tsx:277
 msgid "A punti: {target} · mano {n}"
 msgstr "A {target} puntos · mano {n}"
 
-#: src/games/kaboo/KabooTable.tsx:261
+#: src/games/kaboo/KabooTable.tsx:278
 msgid "{n} secondi per mossa"
 msgstr "{n} segundos por jugada"
 
 #. placeholder {0}: v.deckCount
-#: src/games/kaboo/KabooTable.tsx:285
+#: src/games/kaboo/KabooTable.tsx:302
 msgid "{0, plural, one {Pesca dal mazzo (# carta)} other {Pesca dal mazzo (# carte)}}"
 msgstr "{0, plural, one {Robar del mazo (# carta)} other {Robar del mazo (# cartas)}}"
 
-#: src/games/kaboo/KabooTable.tsx:288
+#: src/games/kaboo/KabooTable.tsx:305
 msgid "Mazzo"
 msgstr "Mazo"
 
-#: src/games/kaboo/KabooTable.tsx:298
+#: src/games/kaboo/KabooTable.tsx:315
 msgid "Scarta la carta pescata"
 msgstr "Descartar la carta robada"
 
-#: src/games/kaboo/KabooTable.tsx:300
+#: src/games/kaboo/KabooTable.tsx:317
 msgid "Prendi {card} dagli scarti"
 msgstr "Tomar el {card} de los descartes"
 
-#: src/games/kaboo/KabooTable.tsx:301
-#: src/games/kaboo/KabooTable.tsx:305
+#: src/games/kaboo/KabooTable.tsx:318
+#: src/games/kaboo/KabooTable.tsx:322
 msgid "Scarti"
 msgstr "Descartes"
 
-#: src/games/kaboo/KabooTable.tsx:311
+#: src/games/kaboo/KabooTable.tsx:328
 msgid "In mano a te"
 msgstr "En tu mano"
 
-#: src/games/kaboo/KabooTable.tsx:311
+#: src/games/kaboo/KabooTable.tsx:328
 msgid "In mano a {name}"
 msgstr "En la mano de {name}"
 
-#: src/games/kaboo/KabooTable.tsx:320
+#: src/games/kaboo/KabooTable.tsx:337
 msgid "Scarto rapido: tocca una tua carta uguale a quella in cima agli scarti (se sbagli, peschi una carta)"
 msgstr "Descarte rápido: toca una de tus cartas igual a la de encima de los descartes (si te equivocas, robas una carta)"
 
-#: src/games/kaboo/KabooTable.tsx:330
+#: src/games/kaboo/KabooTable.tsx:347
 msgid "Non usare il potere"
 msgstr "No usar el poder"
 
-#: src/games/kaboo/KabooTable.tsx:335
+#: src/games/kaboo/KabooTable.tsx:352
 msgid "Prossima mano"
 msgstr "Siguiente mano"
 
-#: src/games/kaboo/KabooTable.tsx:344
+#: src/games/kaboo/KabooTable.tsx:361
 #: src/pages/LeaderboardPage.tsx:81
 msgid "Giocatore"
 msgstr "Jugador"
 
-#: src/games/kaboo/KabooTable.tsx:345
+#: src/games/kaboo/KabooTable.tsx:362
 msgid "Mano"
 msgstr "Mano"
 
-#: src/games/kaboo/KabooTable.tsx:346
+#: src/games/kaboo/KabooTable.tsx:363
 #: src/games/scopa/ScopaTable.tsx:271
 msgid "Totale"
 msgstr "Total"

@@ -16,7 +16,7 @@ import { TurnBanner } from '../../components/TurnBanner';
 import { listNames, tr } from '../../i18n';
 import { useCountdown } from '../../components/TimerChip';
 import { CardBack, CardFace, cardName } from './KabooCard';
-import { Flights, slotKey, useFlights } from './KabooFlights';
+import { Flights, slotKey, TURN_GAP_MS, useFlights } from './KabooFlights';
 
 /** Color of each seat at the table. */
 const SEAT_COLORS = ['var(--x)', 'var(--o)', 'var(--ok)', 'var(--gold)'];
@@ -62,9 +62,24 @@ export function KabooTable({ view: v, name, canAct, you, onMove, tick }: Props) 
   /** Classes of a place while a card flies to it, or after a move touched it. */
   const fx = (key: string) => `${hidden.has(key) ? 'kb-hidden' : ''} ${touched?.keys.includes(key) ? 'kb-touch' : ''}`;
 
+  // A new turn starts only after a pause, to follow the last move.
+  const [settling, setSettling] = useState(false);
+  const turnRef = useRef({ turn: v.turn, hand: v.hand });
+  useEffect(() => {
+    const was = turnRef.current;
+    turnRef.current = { turn: v.turn, hand: v.hand };
+    if (v.phase !== 'play' || (was.turn === v.turn && was.hand === v.hand)) return;
+    setSettling(true);
+    const timer = setTimeout(() => setSettling(false), TURN_GAP_MS);
+    return () => {
+      clearTimeout(timer);
+      setSettling(false);
+    };
+  }, [v.turn, v.hand]);
+
   const me = v.me;
   const mine = canAct && me >= 0;
-  const myTurn = mine && v.phase === 'play' && v.turn === me;
+  const myTurn = mine && v.phase === 'play' && v.turn === me && !settling;
   const idle = myTurn && !v.holding && !v.power;
   /** The card drawn from the deck can go straight to the discards. */
   const canDiscard = myTurn && v.holding && v.drawnFrom === 'deck';
@@ -191,8 +206,10 @@ export function KabooTable({ view: v, name, canAct, you, onMove, tick }: Props) 
     else if (v.power === 'look') status = t`Potere del Re nero: guarda una carta qualsiasi`;
     else if (v.power === 'swap') status = sel ? t`Scegli la seconda carta da scambiare` : t`Potere: scegli due carte da scambiare`;
     else status = v.caller !== null ? t`Ultimo turno: pesca una carta` : t`Pesca dal mazzo, prendi dagli scarti o chiama Kaboo!`;
-  } else {
+  } else if (!(mine && v.turn === me)) {
     status = t`Tocca a ${ph({ name: who(v.turn) })}…`;
+  } else {
+    status = t`Tocca a te!`;
   }
 
   const target = kabooTarget(v.rules.length);

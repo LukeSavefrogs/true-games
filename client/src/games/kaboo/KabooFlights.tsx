@@ -10,6 +10,11 @@ const DEAL_FLIGHT_MS = 480;
 const DEAL_STAGGER = 45;
 /** How long the cards touched by a move stay highlighted. */
 const TOUCH_MS = 2600;
+/**
+ * Pause between the end of a turn and the start of the next: the last cards
+ * land (a swap takes up to 300 + FLIGHT_MS), then at least a second to see them.
+ */
+export const TURN_GAP_MS = 300 + FLIGHT_MS + 1000;
 
 /** A card moving from one place on the table to another (screen positions). */
 export interface Flight {
