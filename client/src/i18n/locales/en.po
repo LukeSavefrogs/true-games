@@ -146,82 +146,82 @@ msgid "Preferito non salvato, riprova"
 msgstr "Favorite not saved, try again"
 
 #. js-lingui-explicit-id
-#: ../server/src/lobby.ts:160
+#: ../server/src/lobby.ts:162
 msgid "Gioco sconosciuto"
 msgstr "Unknown game"
 
 #. js-lingui-explicit-id
-#: ../server/src/lobby.ts:169
-#: ../server/src/lobby.ts:190
+#: ../server/src/lobby.ts:171
+#: ../server/src/lobby.ts:192
 msgid "Codice non valido"
 msgstr "Invalid code"
 
 #. js-lingui-explicit-id
-#: ../server/src/lobby.ts:171
-#: ../server/src/lobby.ts:192
+#: ../server/src/lobby.ts:173
+#: ../server/src/lobby.ts:194
 msgid "Stanza non trovata"
 msgstr "Room not found"
 
 #. js-lingui-explicit-id
-#: ../server/src/lobby.ts:181
-#: ../server/src/lobby.ts:227
+#: ../server/src/lobby.ts:183
+#: ../server/src/lobby.ts:229
 msgid "Partita già in corso"
 msgstr "Game already in progress"
 
 #. js-lingui-explicit-id
-#: ../server/src/lobby.ts:182
+#: ../server/src/lobby.ts:184
 msgid "La stanza è piena"
 msgstr "The room is full"
 
 #. js-lingui-explicit-id
-#: ../server/src/lobby.ts:215
-#: ../server/src/lobby.ts:225
-#: ../server/src/lobby.ts:266
+#: ../server/src/lobby.ts:217
+#: ../server/src/lobby.ts:227
+#: ../server/src/lobby.ts:268
 msgid "Non sei in una stanza"
 msgstr "You're not in a room"
 
 #. js-lingui-explicit-id
-#: ../server/src/lobby.ts:216
+#: ../server/src/lobby.ts:218
 msgid "Solo l'host può cambiare le regole"
 msgstr "Only the host can change the rules"
 
 #. js-lingui-explicit-id
-#: ../server/src/lobby.ts:217
+#: ../server/src/lobby.ts:219
 msgid "Partita in corso"
 msgstr "Game in progress"
 
 #. js-lingui-explicit-id
-#: ../server/src/lobby.ts:226
+#: ../server/src/lobby.ts:228
 msgid "Solo l'host può avviare la partita"
 msgstr "Only the host can start the game"
 
 #. js-lingui-explicit-id
-#: ../server/src/lobby.ts:230
+#: ../server/src/lobby.ts:232
 msgid "Servono almeno 2 giocatori"
 msgstr "At least 2 players are needed"
 
 #. js-lingui-explicit-id
-#: ../server/src/lobby.ts:230
+#: ../server/src/lobby.ts:232
 msgid "Non ci sono abbastanza giocatori"
 msgstr "Not enough players"
 
 #. js-lingui-explicit-id
-#: ../server/src/lobby.ts:241
+#: ../server/src/lobby.ts:243
 msgid "Impossibile avviare la partita"
 msgstr "Unable to start the game"
 
 #. js-lingui-explicit-id
-#: ../server/src/lobby.ts:254
+#: ../server/src/lobby.ts:256
 msgid "Nessuna partita in corso"
 msgstr "No game in progress"
 
 #. js-lingui-explicit-id
-#: ../server/src/lobby.ts:267
+#: ../server/src/lobby.ts:269
 msgid "Reazione non valida"
 msgstr "Invalid reaction"
 
 #. js-lingui-explicit-id
-#: ../server/src/lobby.ts:268
+#: ../server/src/lobby.ts:270
 msgid "Aspetta un attimo"
 msgstr "Wait a moment"
 
@@ -1017,16 +1017,16 @@ msgstr "Hide password"
 msgid "Mostra password"
 msgstr "Show password"
 
-#: src/components/Reactions.tsx:102
-#: src/components/Reactions.tsx:136
+#: src/components/Reactions.tsx:115
+#: src/components/Reactions.tsx:149
 msgid "Reazioni"
 msgstr "Reactions"
 
-#: src/components/Reactions.tsx:127
+#: src/components/Reactions.tsx:140
 msgid "Reazioni degli altri silenziate"
 msgstr "Others' reactions muted"
 
-#: src/components/Reactions.tsx:127
+#: src/components/Reactions.tsx:140
 msgid "Silenzia le reazioni degli altri"
 msgstr "Mute others' reactions"
 

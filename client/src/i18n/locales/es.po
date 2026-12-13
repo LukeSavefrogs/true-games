@@ -146,82 +146,82 @@ msgid "Preferito non salvato, riprova"
 msgstr "Favorito no guardado, inténtalo de nuevo"
 
 #. js-lingui-explicit-id
-#: ../server/src/lobby.ts:160
+#: ../server/src/lobby.ts:162
 msgid "Gioco sconosciuto"
 msgstr "Juego desconocido"
 
 #. js-lingui-explicit-id
-#: ../server/src/lobby.ts:169
-#: ../server/src/lobby.ts:190
+#: ../server/src/lobby.ts:171
+#: ../server/src/lobby.ts:192
 msgid "Codice non valido"
 msgstr "Código no válido"
 
 #. js-lingui-explicit-id
-#: ../server/src/lobby.ts:171
-#: ../server/src/lobby.ts:192
+#: ../server/src/lobby.ts:173
+#: ../server/src/lobby.ts:194
 msgid "Stanza non trovata"
 msgstr "Sala no encontrada"
 
 #. js-lingui-explicit-id
-#: ../server/src/lobby.ts:181
-#: ../server/src/lobby.ts:227
+#: ../server/src/lobby.ts:183
+#: ../server/src/lobby.ts:229
 msgid "Partita già in corso"
 msgstr "Partida ya en curso"
 
 #. js-lingui-explicit-id
-#: ../server/src/lobby.ts:182
+#: ../server/src/lobby.ts:184
 msgid "La stanza è piena"
 msgstr "La sala está llena"
 
 #. js-lingui-explicit-id
-#: ../server/src/lobby.ts:215
-#: ../server/src/lobby.ts:225
-#: ../server/src/lobby.ts:266
+#: ../server/src/lobby.ts:217
+#: ../server/src/lobby.ts:227
+#: ../server/src/lobby.ts:268
 msgid "Non sei in una stanza"
 msgstr "No estás en una sala"
 
 #. js-lingui-explicit-id
-#: ../server/src/lobby.ts:216
+#: ../server/src/lobby.ts:218
 msgid "Solo l'host può cambiare le regole"
 msgstr "Solo el anfitrión puede cambiar las reglas"
 
 #. js-lingui-explicit-id
-#: ../server/src/lobby.ts:217
+#: ../server/src/lobby.ts:219
 msgid "Partita in corso"
 msgstr "Partida en curso"
 
 #. js-lingui-explicit-id
-#: ../server/src/lobby.ts:226
+#: ../server/src/lobby.ts:228
 msgid "Solo l'host può avviare la partita"
 msgstr "Solo el anfitrión puede empezar la partida"
 
 #. js-lingui-explicit-id
-#: ../server/src/lobby.ts:230
+#: ../server/src/lobby.ts:232
 msgid "Servono almeno 2 giocatori"
 msgstr "Se necesitan al menos 2 jugadores"
 
 #. js-lingui-explicit-id
-#: ../server/src/lobby.ts:230
+#: ../server/src/lobby.ts:232
 msgid "Non ci sono abbastanza giocatori"
 msgstr "No hay suficientes jugadores"
 
 #. js-lingui-explicit-id
-#: ../server/src/lobby.ts:241
+#: ../server/src/lobby.ts:243
 msgid "Impossibile avviare la partita"
 msgstr "No se puede empezar la partida"
 
 #. js-lingui-explicit-id
-#: ../server/src/lobby.ts:254
+#: ../server/src/lobby.ts:256
 msgid "Nessuna partita in corso"
 msgstr "No hay ninguna partida en curso"
 
 #. js-lingui-explicit-id
-#: ../server/src/lobby.ts:267
+#: ../server/src/lobby.ts:269
 msgid "Reazione non valida"
 msgstr "Reacción no válida"
 
 #. js-lingui-explicit-id
-#: ../server/src/lobby.ts:268
+#: ../server/src/lobby.ts:270
 msgid "Aspetta un attimo"
 msgstr "Espera un momento"
 
@@ -1017,16 +1017,16 @@ msgstr "Ocultar contraseña"
 msgid "Mostra password"
 msgstr "Mostrar contraseña"
 
-#: src/components/Reactions.tsx:102
-#: src/components/Reactions.tsx:136
+#: src/components/Reactions.tsx:115
+#: src/components/Reactions.tsx:149
 msgid "Reazioni"
 msgstr "Reacciones"
 
-#: src/components/Reactions.tsx:127
+#: src/components/Reactions.tsx:140
 msgid "Reazioni degli altri silenziate"
 msgstr "Reacciones de los demás silenciadas"
 
-#: src/components/Reactions.tsx:127
+#: src/components/Reactions.tsx:140
 msgid "Silenzia le reazioni degli altri"
 msgstr "Silenciar las reacciones de los demás"
 

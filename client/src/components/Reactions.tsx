@@ -7,7 +7,7 @@ import {
   type Reaction,
 } from '@veroplay/shared';
 import { Bell, BellOff, MessageCircle } from 'lucide-react';
-import { useEffect, useId, useRef, useState, type ComponentType, type SVGProps } from 'react';
+import { useEffect, useId, useLayoutEffect, useRef, useState, type ComponentType, type SVGProps } from 'react';
 import { tr } from '../i18n';
 
 // Noto Emoji by Google, Apache License 2.0: https://github.com/googlefonts/noto-emoji
@@ -37,16 +37,33 @@ const isEmoji = (r: Reaction): r is Emoji => Object.hasOwn(DRAWINGS, r);
 
 /** Speech bubble with a reaction, shown next to the player who sent it. */
 export function ReactionBubble({ reaction }: { reaction: Reaction }) {
+  const ref = useRef<HTMLSpanElement>(null);
+
+  // A bubble over a player at the edge of the screen moves inward (the tail stays on the player).
+  useLayoutEffect(() => {
+    const el = ref.current;
+    if (!el) return;
+    el.style.removeProperty('--shift');
+    // Measured from the centre and the layout width: the pop-in animation scales the box.
+    const rect = el.getBoundingClientRect();
+    const centre = (rect.left + rect.right) / 2;
+    const left = centre - el.offsetWidth / 2;
+    const right = centre + el.offsetWidth / 2;
+    const margin = 8;
+    const shift = left < margin ? margin - left : right > innerWidth - margin ? innerWidth - margin - right : 0;
+    if (shift) el.style.setProperty('--shift', `${shift}px`);
+  }, [reaction]);
+
   if (isEmoji(reaction)) {
     const Drawing = DRAWINGS[reaction];
     return (
-      <span className="reaction-bubble emoji" role="status" aria-label={reaction}>
+      <span ref={ref} className="reaction-bubble emoji" role="status" aria-label={reaction}>
         <Drawing width="1.6em" height="1.6em" aria-hidden />
       </span>
     );
   }
   return (
-    <span className="reaction-bubble" role="status">
+    <span ref={ref} className="reaction-bubble" role="status">
       {tr(REACTION_PHRASES[reaction])}
     </span>
   );

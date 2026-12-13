@@ -192,13 +192,16 @@ input:focus { outline: 2px solid var(--accent); border-color: transparent; }
 /* Quick reactions: a bubble over the player who sent it, and the chat button in the corner. */
 .players li { position: relative; }
 .reaction-bubble {
-  position: absolute; bottom: calc(100% + 6px); left: 50%; z-index: 5; translate: -50% 0;
-  padding: 0.3rem 0.7rem; border-radius: 12px; white-space: nowrap; font-size: 0.9rem; font-weight: 600;
+  position: absolute; bottom: calc(100% + 6px); left: 50%; z-index: 5;
+  /* --shift (set by ReactionBubble) keeps the bubble inside the screen. */
+  translate: calc(-50% + var(--shift, 0px)) 0;
+  width: max-content; max-width: min(14em, calc(100vw - 16px)); text-align: center;
+  padding: 0.3rem 0.7rem; border-radius: 12px; font-size: 0.9rem; font-weight: 600;
   background: var(--accent); color: var(--on-accent); box-shadow: 0 4px 14px rgb(0 0 0 / 0.2);
   pointer-events: none; animation: bubble 3.5s ease forwards;
 }
 .reaction-bubble::after {
-  content: ''; position: absolute; top: 100%; left: 50%; translate: -50% 0;
+  content: ''; position: absolute; top: 100%; left: 50%; translate: calc(-50% - var(--shift, 0px)) 0;
   border: 6px solid transparent; border-top-color: var(--accent);
 }
 .reaction-bubble.emoji { padding: 0.15rem 0.35rem; line-height: 0; }
@@ -210,8 +213,6 @@ input:focus { outline: 2px solid var(--accent); border-color: transparent; }
 @media (prefers-reduced-motion: reduce) { .reaction-bubble { animation: none; } }
 /* Room to scroll the board out from under the chat button. */
 main:has(.reactions) { padding-bottom: 5rem; }
-/* Readable from the couch on the spectator screen. */
-.watch-players .reaction-bubble { font-size: 1.25rem; }
 .reactions {
   position: fixed; z-index: 20;
   right: max(1rem, env(safe-area-inset-right)); bottom: max(1rem, env(safe-area-inset-bottom));
