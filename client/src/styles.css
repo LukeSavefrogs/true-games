@@ -126,15 +126,15 @@ h1, h2, .game-card strong, .outcome-text, .status, .turn-card, .watch-big { font
   .topbar nav a:not(.active):hover, .chips button:not(.active):hover, .segmented button:not(.active):hover { background: color-mix(in srgb, var(--lavender) 30%, var(--card)); color: var(--text); }
 }
 .btn:active:not(:disabled) { transform: scale(0.97); }
-/* Primary: a watercolor wash with an ink outline and a printed offset shadow, pressed in when clicked. */
+/* Primary: a watercolor wash with a printed offset shadow, pressed in when clicked. */
 .btn.primary {
   --outline: light-dark(color-mix(in srgb, var(--ink) 70%, transparent), color-mix(in srgb, var(--text) 55%, transparent));
   background: var(--wash); color: var(--ink);
-  border: 1.5px solid var(--outline); box-shadow: 2px 3px 0 color-mix(in srgb, var(--outline) 30%, transparent);
+  border: 0; box-shadow: 2px 3px 0 color-mix(in srgb, var(--outline) 30%, transparent);
   transition: transform 0.1s, box-shadow 0.1s, filter 0.15s;
 }
 @media (hover: hover) {
-  .btn.primary:hover:not(:disabled) { background: var(--wash); border-color: var(--outline); filter: saturate(1.25); transform: translate(-1px, -1px); box-shadow: 3px 4px 0 color-mix(in srgb, var(--outline) 35%, transparent); }
+  .btn.primary:hover:not(:disabled) { background: var(--wash); filter: saturate(1.25); transform: translate(-1px, -1px); box-shadow: 3px 4px 0 color-mix(in srgb, var(--outline) 35%, transparent); }
 }
 .btn.primary:active:not(:disabled) { transform: translate(2px, 3px); box-shadow: 0 0 0 transparent; }
 .btn:disabled { opacity: 0.45; }
