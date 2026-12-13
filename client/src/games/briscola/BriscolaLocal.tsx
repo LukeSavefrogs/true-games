@@ -13,6 +13,7 @@ import { Hand } from 'lucide-react';
 import { useEffect, useState } from 'react';
 import type { LocalMode } from '..';
 import { GameOptionsForm } from '../../components/GameOptionsForm';
+import { listNames, t } from '../../i18n';
 import { BriscolaTable, TRICK_HOLD_MS } from './BriscolaTable';
 
 const CPU_DELAY = 800;
@@ -26,7 +27,7 @@ export function BriscolaLocal({ mode }: { mode: LocalMode }) {
     return (
       <div className="game-area bc-area">
         <div className="card stack center">
-          <h2>{vsCpu ? 'Quanti avversari?' : 'Quanti giocatori?'}</h2>
+          <h2>{vsCpu ? t('Quanti avversari?') : t('Quanti giocatori?')}</h2>
           <div className="row">
             {(vsCpu ? [1, 3] : [2, 4]).map((k) => (
               <button key={k} className="btn" style={{ minWidth: 64 }} onClick={() => setCount(k)}>
@@ -36,8 +37,8 @@ export function BriscolaLocal({ mode }: { mode: LocalMode }) {
           </div>
           <p className="hint">
             {vsCpu
-              ? 'Con 3 CPU giochi in coppia con quella di fronte a te.'
-              : 'In 4 si gioca a coppie: il 1° col 3°, il 2° col 4°.'}
+              ? t('Con 3 CPU giochi in coppia con quella di fronte a te.')
+              : t('In 4 si gioca a coppie: il 1° col 3°, il 2° col 4°.')}
           </p>
           <GameOptionsForm defs={BRISCOLA_OPTIONS} values={options} onChange={setOptions} />
         </div>
@@ -67,12 +68,12 @@ function BriscolaLocalGame({ ids, vsCpu, options, onChange }: GameProps) {
 
   const isCpu = (id: PlayerId) => id.startsWith('cpu');
   const name = (id: PlayerId) => {
-    if (id === 'tu') return 'Tu';
+    if (id === 'tu') return t('Tu');
     if (isCpu(id)) {
       if (ids.length === 2) return 'CPU';
-      return id === 'cpu2' ? 'Compagno' : `CPU ${id.slice(3)}`;
+      return id === 'cpu2' ? t('Compagno') : `CPU ${id.slice(3)}`;
     }
-    return `Giocatore ${id.slice(1)}`;
+    return t('Giocatore {n}', { n: id.slice(1) });
   };
   const current = briscola.currentPlayer(state);
   const result = briscola.result(state);
@@ -93,8 +94,8 @@ function BriscolaLocalGame({ ids, vsCpu, options, onChange }: GameProps) {
     if (!vsCpu || !current || !isCpu(current)) return;
     // After a trick, wait for the table to be collected.
     const delay = state.table.length === 0 && state.tricks > 0 ? TRICK_HOLD_MS + 300 : CPU_DELAY;
-    const t = setTimeout(() => play(briscolaCpuMove(briscolaView(state, current)), current), delay);
-    return () => clearTimeout(t);
+    const timer = setTimeout(() => play(briscolaCpuMove(briscolaView(state, current)), current), delay);
+    return () => clearTimeout(timer);
   }, [state, current, vsCpu]);
 
   function rematch() {
@@ -111,27 +112,27 @@ function BriscolaLocalGame({ ids, vsCpu, options, onChange }: GameProps) {
   const hidden = !vsCpu && current !== null && revealed !== current;
   const cover = hidden ? (
     <button className="btn primary bc-pass" onClick={() => setRevealed(current)}>
-      <Hand size={20} /> Passa il dispositivo a {name(current)}
-      <small>Tocca per vedere le carte</small>
+      <Hand size={20} /> {t('Passa il dispositivo a {name}', { name: name(current) })}
+      <small>{t('Tocca per vedere le carte')}</small>
     </button>
   ) : undefined;
 
   const teams = ['a', 'b'];
-  const teamLabel = (t: string) => {
-    const members = ids.filter((_, i) => (i % 2 === 0) === (t === 'a'));
-    return members.map(name).join(' e ');
+  const teamLabel = (team: string) => {
+    const members = ids.filter((_, i) => (i % 2 === 0) === (team === 'a'));
+    return listNames(members.map(name));
   };
 
   return (
     <div className="game-area bc-area">
       <div className="scoreline">
-        {teams.map((t) => (
-          <span key={t}>
-            {teamLabel(t)}: <b>{score[t] ?? 0}</b>
+        {teams.map((team) => (
+          <span key={team}>
+            {teamLabel(team)}: <b>{score[team] ?? 0}</b>
           </span>
         ))}
         <span>
-          Pari: <b>{score.pari ?? 0}</b>
+          {t('Pari')}: <b>{score.pari ?? 0}</b>
         </span>
       </div>
       <BriscolaTable
@@ -144,13 +145,13 @@ function BriscolaLocalGame({ ids, vsCpu, options, onChange }: GameProps) {
       />
       {result && (
         <button className="btn primary" onClick={rematch}>
-          Rivincita
+          {t('Rivincita')}
         </button>
       )}
       <button className="btn" onClick={onChange}>
-        {vsCpu ? 'Cambia numero di avversari' : 'Cambia numero di giocatori'}
+        {vsCpu ? t('Cambia numero di avversari') : t('Cambia numero di giocatori')}
       </button>
-      {vsCpu && <p className="hint">Le partite contro la CPU non assegnano punti in classifica.</p>}
+      {vsCpu && <p className="hint">{t('Le partite contro la CPU non assegnano punti in classifica.')}</p>}
     </div>
   );
 }

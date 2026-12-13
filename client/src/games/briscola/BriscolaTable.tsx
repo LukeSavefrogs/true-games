@@ -1,7 +1,8 @@
-import { joinNames, teamOf, type BriscolaView, type BriscolaCard, type PlayerId } from '@veroplay/shared';
+import { teamOf, type BriscolaView, type BriscolaCard, type PlayerId } from '@veroplay/shared';
 import { Hand, Layers, PartyPopper, Spade } from 'lucide-react';
 import { useEffect, useRef, useState, type ReactNode } from 'react';
 import { TurnBanner } from '../../components/TurnBanner';
+import { listNames, t } from '../../i18n';
 import { CardBack, cardKey, PlayingCard, SUIT_NAMES, SuitIcon } from './cards';
 
 /** How long a complete trick stays on the table before being collected. */
@@ -17,8 +18,8 @@ export function useTrickHold(tricks: number) {
     if (tricks === first.current || tricks === 0) return;
     first.current = -1;
     setHeld(tricks);
-    const t = setTimeout(() => setHeld(null), TRICK_HOLD_MS);
-    return () => clearTimeout(t);
+    const timer = setTimeout(() => setHeld(null), TRICK_HOLD_MS);
+    return () => clearTimeout(timer);
   }, [tricks]);
   return held === tricks;
 }
@@ -44,7 +45,7 @@ export function BriscolaTable({ view, name, you, canPlay, onPlay, handCover }: P
   // Seats around the table: the viewer at the bottom, then counterclockwise.
   const seatOf = (i: number) => (n === 2 ? ['bottom', 'top'] : ['bottom', 'right', 'top', 'left'])[rel(i)];
   const current = view.over || held ? null : view.players[view.turn];
-  const who = (i: number) => (view.players[i] === you ? 'Tu' : name(view.players[i]));
+  const who = (i: number) => (view.players[i] === you ? t('Tu') : name(view.players[i]));
 
   // When the game ends, the last trick stays on the table.
   const showLast = (held || view.over) && view.lastTrick !== null;
@@ -56,20 +57,21 @@ export function BriscolaTable({ view, name, you, canPlay, onPlay, handCover }: P
     const [a, b] = view.points;
     const best = a > 60 ? 0 : b > 60 ? 1 : -1;
     const winners = view.players.flatMap((_, i) => (teamOf(i) === best ? [i] : []));
+    const names = listNames(winners.map((i) => name(view.players[i])));
     status =
-      best < 0 ? 'Pareggio: 60 a 60!' :
-      winners.some((i) => view.players[i] === you) ? <>{n === 4 ? 'Avete vinto!' : 'Hai vinto!'} <PartyPopper size={20} /></> :
-      <>{n === 4 ? 'Vincono' : 'Vince'} {joinNames(winners.map((i) => name(view.players[i])))}! <PartyPopper size={20} /></>;
+      best < 0 ? t('Pareggio: 60 a 60!') :
+      winners.some((i) => view.players[i] === you) ? <>{n === 4 ? t('Avete vinto!') : t('Hai vinto!')} <PartyPopper size={20} /></> :
+      <>{n === 4 ? t('Vincono {names}!', { names }) : t('Vince {name}!', { name: names })} <PartyPopper size={20} /></>;
   } else if (held && winner !== undefined) {
-    status = `${who(winner)} ${view.players[winner] === you ? 'prendi' : 'prende'}`;
+    status = view.players[winner] === you ? t('Prendi tu') : t('{name} prende', { name: name(view.players[winner]) });
   } else {
     const p = view.players[view.turn];
-    status = p === you ? 'Tocca a te' : canPlay ? `${name(p)}: gioca una carta` : `Tocca a ${name(p)}…`;
+    status = p === you ? t('Tocca a te') : canPlay ? t('{name}: gioca una carta', { name: name(p) }) : t('Tocca a {name}…', { name: name(p) });
   }
 
-  const teamName = (t: number) => {
-    const ids = view.players.flatMap((_, i) => (teamOf(i) === t ? [i] : []));
-    return joinNames(ids.map(who));
+  const teamName = (team: number) => {
+    const ids = view.players.flatMap((_, i) => (teamOf(i) === team ? [i] : []));
+    return listNames(ids.map(who));
   };
 
   return (
@@ -78,8 +80,8 @@ export function BriscolaTable({ view, name, you, canPlay, onPlay, handCover }: P
         {view.players.map((id, i) => (
           <span key={id} className={i === view.turn && current ? 'active' : ''} style={{ ['--c' as string]: teamColor(i) }}>
             {who(i)}
-            {id === you && name(id) !== 'Tu' && <small>(tu)</small>}
-            <small className="with-icon" title="Carte prese">
+            {id === you && name(id) !== t('Tu') && <small>{t('(tu)')}</small>}
+            <small className="with-icon" title={t('Carte prese')}>
               <Layers size={13} /> {view.takenCounts[i]}
             </small>
           </span>
@@ -87,7 +89,7 @@ export function BriscolaTable({ view, name, you, canPlay, onPlay, handCover }: P
       </div>
       <p className={`status with-icon ${view.over ? 'done' : ''}`}>{status}</p>
       {!view.over && view.points && (
-        <div className="bc-live" aria-label="Punti presi">
+        <div className="bc-live" aria-label={t('Punti presi')}>
           {view.points.map((pts, t) => (
             <span key={t} style={{ ['--c' as string]: teamColor(t) }}>
               {teamName(t)} <b>{pts}</b>
@@ -115,7 +117,7 @@ export function BriscolaTable({ view, name, you, canPlay, onPlay, handCover }: P
           ),
         )}
 
-        <div className="bc-stock" title={`Briscola: ${SUIT_NAMES[view.briscola.suit]}`}>
+        <div className="bc-stock" title={t('Briscola: {suit}', { suit: t(SUIT_NAMES[view.briscola.suit]) })}>
           {view.deckCount > 0 ? (
             <>
               <PlayingCard card={view.briscola} small className="bc-trump" />
@@ -139,8 +141,9 @@ export function BriscolaTable({ view, name, you, canPlay, onPlay, handCover }: P
       </div>
 
       <p className="hint with-icon">
-        <Spade size={14} /> Briscola: <b>{SUIT_NAMES[view.briscola.suit]}</b>
-        {view.deckCount > 0 ? ` · ${view.deckCount} nel mazzo` : ' · mazzo finito'}
+        <Spade size={14} /> {t('Briscola:')} <b>{t(SUIT_NAMES[view.briscola.suit])}</b>
+        {' · '}
+        {view.deckCount > 0 ? t('{n} nel mazzo', { n: view.deckCount }) : t('mazzo finito')}
       </p>
 
       {view.over && view.points ? (
@@ -151,12 +154,12 @@ export function BriscolaTable({ view, name, you, canPlay, onPlay, handCover }: P
               <b>{pts}</b>
             </div>
           ))}
-          <p className="hint">Asso 11, Tre 10, Re 4, Cavallo 3, Fante 2. Vince chi supera 60.</p>
+          <p className="hint">{t('Asso 11, Tre 10, Re 4, Cavallo 3, Fante 2. Vince chi supera 60.')}</p>
         </div>
       ) : handCover ? (
         <div className="bc-hand cover">{handCover}</div>
       ) : view.hand ? (
-        <div className="bc-hand" aria-label="La tua mano">
+        <div className="bc-hand" aria-label={t('La tua mano')}>
           {view.hand.map((c) => (
             <PlayingCard
               key={cardKey(c)}
