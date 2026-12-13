@@ -1461,7 +1461,7 @@ msgstr "Challenge {name}"
 #: src/components/InviteToasts.tsx:53
 #: src/components/RoomInvites.tsx:44
 #: src/components/RulesButton.tsx:34
-#: src/games/scopa/ScopaTable.tsx:305
+#: src/games/scopa/ScopaTable.tsx:329
 msgid "Chiudi"
 msgstr "Close"
 
@@ -1650,15 +1650,15 @@ msgid "Come ti chiami?"
 msgstr "What's your name?"
 
 #: src/components/NameForm.tsx:18
-#: src/games/scopa/ScopaTable.tsx:305
+#: src/games/scopa/ScopaTable.tsx:329
 msgid "Continua"
 msgstr "Continue"
 
 #: src/components/OutcomeTitle.tsx:9
-#: src/games/briscola/BriscolaTable.tsx:64
+#: src/games/briscola/BriscolaTable.tsx:65
 #: src/games/kaboo/KabooTable.tsx:205
 #: src/games/ludo/LudoTable.tsx:66
-#: src/games/scartino/ScartinoTable.tsx:99
+#: src/games/scartino/ScartinoTable.tsx:100
 #: src/games/tris/TrisLocal.tsx:64
 msgid "Hai vinto!"
 msgstr "You won!"
@@ -1782,10 +1782,10 @@ msgid "Tema: notte"
 msgstr "Theme: dark"
 
 #: src/components/TurnBanner.tsx:42
-#: src/games/briscola/BriscolaTable.tsx:70
+#: src/games/briscola/BriscolaTable.tsx:71
 #: src/games/forza4/Forza4Table.tsx:56
-#: src/games/rubamazzo/RubamazzoTable.tsx:128
-#: src/games/scartino/ScartinoTable.tsx:101
+#: src/games/rubamazzo/RubamazzoTable.tsx:129
+#: src/games/scartino/ScartinoTable.tsx:102
 #: src/games/tris/TrisLocal.tsx:67
 #: src/games/tris/TrisOnline.tsx:29
 msgid "Tocca a te"
@@ -1970,8 +1970,8 @@ msgid "In 4 si gioca a coppie: il 1° col 3°, il 2° col 4°."
 msgstr "With 4 players you play in pairs: 1st with 3rd, 2nd with 4th."
 
 #: src/games/briscola/BriscolaLocal.tsx:63
-#: src/games/briscola/BriscolaTable.tsx:49
-#: src/games/briscola/BriscolaTable.tsx:84
+#: src/games/briscola/BriscolaTable.tsx:50
+#: src/games/briscola/BriscolaTable.tsx:93
 #: src/games/forza4/Forza4Local.tsx:74
 #: src/games/kaboo/KabooLocal.tsx:90
 #: src/games/kaboo/KabooTable.tsx:90
@@ -1980,10 +1980,10 @@ msgstr "With 4 players you play in pairs: 1st with 3rd, 2nd with 4th."
 #: src/games/ludo/LudoTable.tsx:90
 #: src/games/rps/RpsLocal.tsx:78
 #: src/games/rubamazzo/RubamazzoLocal.tsx:64
-#: src/games/rubamazzo/RubamazzoTable.tsx:44
+#: src/games/rubamazzo/RubamazzoTable.tsx:45
 #: src/games/scartino/ScartinoLocal.tsx:77
-#: src/games/scartino/ScartinoTable.tsx:39
-#: src/games/scartino/ScartinoTable.tsx:137
+#: src/games/scartino/ScartinoTable.tsx:40
+#: src/games/scartino/ScartinoTable.tsx:152
 #: src/games/scopa/ScopaLocal.tsx:67
 #: src/games/tris/TrisLocal.tsx:20
 msgid "Tu"
@@ -2083,84 +2083,84 @@ msgstr "{points} pt"
 msgid "Vince chi supera i 60 punti (in 4, sommando quelli della coppia). Con 60 a 60 è pareggio."
 msgstr "Whoever goes over 60 points wins (with 4, adding up the pair's points). 60 to 60 is a draw."
 
-#: src/games/briscola/BriscolaTable.tsx:63
+#: src/games/briscola/BriscolaTable.tsx:64
 msgid "Pareggio: 60 a 60!"
 msgstr "Draw: 60 all!"
 
-#: src/games/briscola/BriscolaTable.tsx:64
+#: src/games/briscola/BriscolaTable.tsx:65
 msgid "Avete vinto!"
 msgstr "You won!"
 
-#: src/games/briscola/BriscolaTable.tsx:65
+#: src/games/briscola/BriscolaTable.tsx:66
 #: src/games/ludo/LudoTable.tsx:66
-#: src/games/scartino/ScartinoTable.tsx:99
+#: src/games/scartino/ScartinoTable.tsx:100
 #: src/games/tris/TrisLocal.tsx:64
 msgid "Vince {name}!"
 msgstr "{name} wins!"
 
-#: src/games/briscola/BriscolaTable.tsx:65
+#: src/games/briscola/BriscolaTable.tsx:66
 msgid "Vincono {names}!"
 msgstr "{names} win!"
 
-#: src/games/briscola/BriscolaTable.tsx:67
+#: src/games/briscola/BriscolaTable.tsx:68
 msgid "Prendi tu"
 msgstr "You take the trick"
 
-#: src/games/briscola/BriscolaTable.tsx:67
+#: src/games/briscola/BriscolaTable.tsx:68
 msgid "{name} prende"
 msgstr "{name} takes the trick"
 
-#: src/games/briscola/BriscolaTable.tsx:70
+#: src/games/briscola/BriscolaTable.tsx:71
 #: src/games/kaboo/KabooTable.tsx:214
 #: src/games/ludo/LudoTable.tsx:76
-#: src/games/rubamazzo/RubamazzoTable.tsx:128
-#: src/games/scartino/ScartinoTable.tsx:109
+#: src/games/rubamazzo/RubamazzoTable.tsx:129
+#: src/games/scartino/ScartinoTable.tsx:110
 #: src/games/tris/TrisOnline.tsx:32
 msgid "Tocca a {name}…"
 msgstr "{name}'s turn…"
 
-#: src/games/briscola/BriscolaTable.tsx:70
+#: src/games/briscola/BriscolaTable.tsx:71
 msgid "{name}: gioca una carta"
 msgstr "{name}: play a card"
 
-#: src/games/briscola/BriscolaTable.tsx:84
+#: src/games/briscola/BriscolaTable.tsx:93
 #: src/games/kaboo/KabooTable.tsx:271
 #: src/games/ludo/LudoTable.tsx:90
-#: src/games/scartino/ScartinoTable.tsx:137
+#: src/games/scartino/ScartinoTable.tsx:152
 #: src/games/tris/TrisOnline.tsx:21
 msgid "(tu)"
 msgstr "(you)"
 
-#: src/games/briscola/BriscolaTable.tsx:85
+#: src/games/briscola/BriscolaTable.tsx:94
 msgid "Carte prese"
 msgstr "Cards taken"
 
-#: src/games/briscola/BriscolaTable.tsx:93
+#: src/games/briscola/BriscolaTable.tsx:102
 msgid "Punti presi"
 msgstr "Points taken"
 
-#: src/games/briscola/BriscolaTable.tsx:121
+#: src/games/briscola/BriscolaTable.tsx:130
 msgid "Briscola: {suit}"
 msgstr "Trump: {suit}"
 
-#: src/games/briscola/BriscolaTable.tsx:145
+#: src/games/briscola/BriscolaTable.tsx:161
 msgid "Briscola:"
 msgstr "Trump:"
 
-#: src/games/briscola/BriscolaTable.tsx:147
+#: src/games/briscola/BriscolaTable.tsx:163
 msgid "{n} nel mazzo"
 msgstr "{n} in the deck"
 
-#: src/games/briscola/BriscolaTable.tsx:147
+#: src/games/briscola/BriscolaTable.tsx:163
 msgid "mazzo finito"
 msgstr "deck empty"
 
-#: src/games/briscola/BriscolaTable.tsx:158
+#: src/games/briscola/BriscolaTable.tsx:174
 msgid "Asso 11, Tre 10, Re 4, Cavallo 3, Fante 2. Vince chi supera 60."
 msgstr "Ace 11, Three 10, King 4, Knight 3, Jack 2. Over 60 points wins."
 
-#: src/games/briscola/BriscolaTable.tsx:163
-#: src/games/scartino/ScartinoTable.tsx:203
+#: src/games/briscola/BriscolaTable.tsx:179
+#: src/games/scartino/ScartinoTable.tsx:219
 msgid "La tua mano"
 msgstr "Your hand"
 
@@ -2169,7 +2169,7 @@ msgid "Coppe"
 msgstr "Cups"
 
 #: src/games/briscola/cards.tsx:10
-#: src/games/scopa/ScopaTable.tsx:263
+#: src/games/scopa/ScopaTable.tsx:287
 msgid "Denari"
 msgstr "Coins"
 
@@ -2869,12 +2869,12 @@ msgid "{name} tiene la carta e scarta {card}"
 msgstr "{name} keeps the card and discards the {card}"
 
 #: src/games/kaboo/KabooTable.tsx:160
-#: src/games/scartino/ScartinoTable.tsx:58
+#: src/games/scartino/ScartinoTable.tsx:59
 msgid "Tu scarti {card}"
 msgstr "You discard the {card}"
 
 #: src/games/kaboo/KabooTable.tsx:160
-#: src/games/scartino/ScartinoTable.tsx:58
+#: src/games/scartino/ScartinoTable.tsx:59
 msgid "{name} scarta {card}"
 msgstr "{name} discards the {card}"
 
@@ -3087,7 +3087,7 @@ msgid "Mano"
 msgstr "Hand"
 
 #: src/games/kaboo/KabooTable.tsx:367
-#: src/games/scopa/ScopaTable.tsx:271
+#: src/games/scopa/ScopaTable.tsx:295
 msgid "Totale"
 msgstr "Total"
 
@@ -3424,131 +3424,131 @@ msgstr "With the basic rules, if you can steal you must (stealing comes before c
 msgid "Quando mazzo e mani sono finiti, vince chi ha il mazzetto con più carte. In caso di parità vincono tutti quelli in testa; se sono tutti pari, nessuno vince."
 msgstr "When the deck and hands are empty, whoever has the pile with the most cards wins. In a tie everyone in the lead wins; if everyone is tied, nobody wins."
 
-#: src/games/rubamazzo/RubamazzoTable.tsx:83
+#: src/games/rubamazzo/RubamazzoTable.tsx:84
 msgid "{name} ti ruba il mazzetto"
 msgstr "{name} steals your pile"
 
-#: src/games/rubamazzo/RubamazzoTable.tsx:85
+#: src/games/rubamazzo/RubamazzoTable.tsx:86
 msgid "Rubi il mazzetto di {victim}"
 msgstr "You steal {victim}'s pile"
 
-#: src/games/rubamazzo/RubamazzoTable.tsx:86
+#: src/games/rubamazzo/RubamazzoTable.tsx:87
 msgid "{name} ruba il mazzetto di {victim}"
 msgstr "{name} steals {victim}'s pile"
 
 #. placeholder {0}: last.count
-#: src/games/rubamazzo/RubamazzoTable.tsx:89
+#: src/games/rubamazzo/RubamazzoTable.tsx:90
 msgid "{0, plural, one {+# carta!} other {+# carte!}}"
 msgstr "{0, plural, one {+# card!} other {+# cards!}}"
 
-#: src/games/rubamazzo/RubamazzoTable.tsx:94
+#: src/games/rubamazzo/RubamazzoTable.tsx:95
 msgid "Prendi {target} con {card}"
 msgstr "You take the {target} with the {card}"
 
-#: src/games/rubamazzo/RubamazzoTable.tsx:94
+#: src/games/rubamazzo/RubamazzoTable.tsx:95
 msgid "{name} prende {target} con {card}"
 msgstr "{name} takes the {target} with the {card}"
 
-#: src/games/rubamazzo/RubamazzoTable.tsx:97
+#: src/games/rubamazzo/RubamazzoTable.tsx:98
 msgid "Metti {card} sul tuo mazzetto"
 msgstr "You put the {card} on your pile"
 
-#: src/games/rubamazzo/RubamazzoTable.tsx:97
+#: src/games/rubamazzo/RubamazzoTable.tsx:98
 msgid "{name} mette {card} sul suo mazzetto"
 msgstr "{name} puts the {card} on their pile"
 
-#: src/games/rubamazzo/RubamazzoTable.tsx:100
+#: src/games/rubamazzo/RubamazzoTable.tsx:101
 msgid "Lasci {card} in tavola"
 msgstr "You leave the {card} on the table"
 
-#: src/games/rubamazzo/RubamazzoTable.tsx:100
+#: src/games/rubamazzo/RubamazzoTable.tsx:101
 msgid "{name} lascia {card} in tavola"
 msgstr "{name} leaves the {card} on the table"
 
-#: src/games/rubamazzo/RubamazzoTable.tsx:109
+#: src/games/rubamazzo/RubamazzoTable.tsx:110
 #: src/games/tris/TrisLocal.tsx:65
 #: src/pages/WatchPage.tsx:61
 msgid "Pareggio!"
 msgstr "It's a draw!"
 
-#: src/games/rubamazzo/RubamazzoTable.tsx:113
+#: src/games/rubamazzo/RubamazzoTable.tsx:114
 msgid "Hai vinto con {n} carte!"
 msgstr "You won with {n} cards!"
 
-#: src/games/rubamazzo/RubamazzoTable.tsx:114
+#: src/games/rubamazzo/RubamazzoTable.tsx:115
 msgid "Vince {name} con {n} carte!"
 msgstr "{name} wins with {n} cards!"
 
-#: src/games/rubamazzo/RubamazzoTable.tsx:118
+#: src/games/rubamazzo/RubamazzoTable.tsx:119
 #: src/pages/RoomPage.tsx:158
 msgid "tu"
 msgstr "you"
 
-#: src/games/rubamazzo/RubamazzoTable.tsx:118
+#: src/games/rubamazzo/RubamazzoTable.tsx:119
 msgid "Pari merito con {n} carte: {names}"
 msgstr "Tie with {n} cards: {names}"
 
-#: src/games/rubamazzo/RubamazzoTable.tsx:124
+#: src/games/rubamazzo/RubamazzoTable.tsx:125
 msgid "Tocca a te: scegli una carta"
 msgstr "Your turn: choose a card"
 
-#: src/games/rubamazzo/RubamazzoTable.tsx:125
+#: src/games/rubamazzo/RubamazzoTable.tsx:126
 msgid "{name}: scegli una carta"
 msgstr "{name}: choose a card"
 
-#: src/games/rubamazzo/RubamazzoTable.tsx:126
+#: src/games/rubamazzo/RubamazzoTable.tsx:127
 msgid "Dove la giochi?"
 msgstr "Where do you play it?"
 
-#: src/games/rubamazzo/RubamazzoTable.tsx:133
+#: src/games/rubamazzo/RubamazzoTable.tsx:134
 msgid "Ruba il mazzetto di {name} ({n})"
 msgstr "Steal {name}'s pile ({n})"
 
-#: src/games/rubamazzo/RubamazzoTable.tsx:135
+#: src/games/rubamazzo/RubamazzoTable.tsx:136
 msgid "Prendi {card}"
 msgstr "Take the {card}"
 
-#: src/games/rubamazzo/RubamazzoTable.tsx:137
-#: src/games/rubamazzo/RubamazzoTable.tsx:171
+#: src/games/rubamazzo/RubamazzoTable.tsx:138
+#: src/games/rubamazzo/RubamazzoTable.tsx:174
 msgid "Mettila sul tuo mazzetto"
 msgstr "Put it on your pile"
 
-#: src/games/rubamazzo/RubamazzoTable.tsx:138
+#: src/games/rubamazzo/RubamazzoTable.tsx:139
 msgid "Lascia in tavola"
 msgstr "Leave it on the table"
 
-#: src/games/rubamazzo/RubamazzoTable.tsx:158
+#: src/games/rubamazzo/RubamazzoTable.tsx:159
 msgid "Carte in mano"
 msgstr "Cards in hand"
 
-#: src/games/rubamazzo/RubamazzoTable.tsx:171
+#: src/games/rubamazzo/RubamazzoTable.tsx:174
 msgid "Ruba questo mazzetto"
 msgstr "Steal this pile"
 
 #. placeholder {0}: pile.count
-#: src/games/rubamazzo/RubamazzoTable.tsx:171
+#: src/games/rubamazzo/RubamazzoTable.tsx:174
 msgid "{0, plural, one {Mazzetto: # carta} other {Mazzetto: # carte}}"
 msgstr "{0, plural, one {Pile: # card} other {Pile: # cards}}"
 
-#: src/games/rubamazzo/RubamazzoTable.tsx:194
-#: src/games/scopa/ScopaTable.tsx:121
+#: src/games/rubamazzo/RubamazzoTable.tsx:202
+#: src/games/scopa/ScopaTable.tsx:142
 msgid "Carte nel mazzo"
 msgstr "Cards in the deck"
 
-#: src/games/rubamazzo/RubamazzoTable.tsx:203
+#: src/games/rubamazzo/RubamazzoTable.tsx:212
 msgid "Lascia la carta in tavola"
 msgstr "Leave the card on the table"
 
-#: src/games/rubamazzo/RubamazzoTable.tsx:205
+#: src/games/rubamazzo/RubamazzoTable.tsx:214
 msgid "Tavolo vuoto"
 msgstr "Empty table"
 
-#: src/games/rubamazzo/RubamazzoTable.tsx:245
-#: src/games/scopa/ScopaTable.tsx:159
+#: src/games/rubamazzo/RubamazzoTable.tsx:256
+#: src/games/scopa/ScopaTable.tsx:182
 msgid "Nessuna carta"
 msgstr "No cards"
 
-#: src/games/rubamazzo/RubamazzoTable.tsx:245
+#: src/games/rubamazzo/RubamazzoTable.tsx:256
 msgid "Partita finita"
 msgstr "Game over"
 
@@ -3601,8 +3601,8 @@ msgid "Sono {name}: mostra le carte"
 msgstr "I'm {name}: show the cards"
 
 #: src/games/scartino/ScartinoLocal.tsx:232
-#: src/games/scartino/ScartinoTable.tsx:59
-#: src/games/scartino/ScartinoTable.tsx:187
+#: src/games/scartino/ScartinoTable.tsx:60
+#: src/games/scartino/ScartinoTable.tsx:203
 msgid "Gemella!"
 msgstr "Twin!"
 
@@ -3662,165 +3662,165 @@ msgstr "When you have just one card left you must say <0>“Scartino!”</0>: if
 msgid "Vince chi scarta per primo la sua ultima carta."
 msgstr "The first to discard their last card wins."
 
-#: src/games/scartino/ScartinoTable.tsx:60
+#: src/games/scartino/ScartinoTable.tsx:61
 msgid "si gioca {color}"
 msgstr "the colour is {color}"
 
-#: src/games/scartino/ScartinoTable.tsx:63
+#: src/games/scartino/ScartinoTable.tsx:64
 msgid "Tu peschi {n} e salti il turno"
 msgstr "You draw {n} and miss your turn"
 
-#: src/games/scartino/ScartinoTable.tsx:63
+#: src/games/scartino/ScartinoTable.tsx:64
 msgid "{name} pesca {n} e salta il turno"
 msgstr "{name} draws {n} and misses a turn"
 
-#: src/games/scartino/ScartinoTable.tsx:64
+#: src/games/scartino/ScartinoTable.tsx:65
 msgid "Tu salti il turno"
 msgstr "You miss your turn"
 
-#: src/games/scartino/ScartinoTable.tsx:64
+#: src/games/scartino/ScartinoTable.tsx:65
 msgid "{name} salta il turno"
 msgstr "{name} misses a turn"
 
-#: src/games/scartino/ScartinoTable.tsx:68
+#: src/games/scartino/ScartinoTable.tsx:69
 msgid "Accumulo: +{n}"
 msgstr "Stacking: +{n}"
 
-#: src/games/scartino/ScartinoTable.tsx:75
+#: src/games/scartino/ScartinoTable.tsx:76
 msgid "Tu peschi {n} carte e salti il turno"
 msgstr "You draw {n} cards and miss your turn"
 
-#: src/games/scartino/ScartinoTable.tsx:75
+#: src/games/scartino/ScartinoTable.tsx:76
 msgid "{name} pesca {n} carte e salta il turno"
 msgstr "{name} draws {n} cards and misses a turn"
 
-#: src/games/scartino/ScartinoTable.tsx:77
+#: src/games/scartino/ScartinoTable.tsx:78
 msgid "Tu peschi una carta"
 msgstr "You draw a card"
 
-#: src/games/scartino/ScartinoTable.tsx:77
+#: src/games/scartino/ScartinoTable.tsx:78
 msgid "{name} pesca una carta"
 msgstr "{name} draws a card"
 
-#: src/games/scartino/ScartinoTable.tsx:77
+#: src/games/scartino/ScartinoTable.tsx:78
 msgid "(scarti rimescolati)"
 msgstr "(discards reshuffled)"
 
-#: src/games/scartino/ScartinoTable.tsx:78
+#: src/games/scartino/ScartinoTable.tsx:79
 msgid "Non ci sono più carte da pescare"
 msgstr "There are no cards left to draw"
 
-#: src/games/scartino/ScartinoTable.tsx:81
+#: src/games/scartino/ScartinoTable.tsx:82
 msgid "Tu passi"
 msgstr "You pass"
 
-#: src/games/scartino/ScartinoTable.tsx:81
+#: src/games/scartino/ScartinoTable.tsx:82
 msgid "{name} passa"
 msgstr "{name} passes"
 
-#: src/games/scartino/ScartinoTable.tsx:84
+#: src/games/scartino/ScartinoTable.tsx:85
 msgid "Tu dici Scartino!"
 msgstr "You call Scartino!"
 
-#: src/games/scartino/ScartinoTable.tsx:84
+#: src/games/scartino/ScartinoTable.tsx:85
 msgid "{name} dice Scartino!"
 msgstr "{name} calls Scartino!"
 
-#: src/games/scartino/ScartinoTable.tsx:89
+#: src/games/scartino/ScartinoTable.tsx:90
 msgid "{name} ti coglie: +{n} carte!"
 msgstr "{name} catches you: +{n} cards!"
 
-#: src/games/scartino/ScartinoTable.tsx:90
+#: src/games/scartino/ScartinoTable.tsx:91
 msgid "Tu cogli {target}: +{n} carte!"
 msgstr "You catch {target}: +{n} cards!"
 
-#: src/games/scartino/ScartinoTable.tsx:90
+#: src/games/scartino/ScartinoTable.tsx:91
 msgid "{name} coglie {target}: +{n} carte!"
 msgstr "{name} catches {target}: +{n} cards!"
 
-#: src/games/scartino/ScartinoTable.tsx:102
+#: src/games/scartino/ScartinoTable.tsx:103
 msgid "un Pesca 2"
 msgstr "a Draw 2"
 
-#: src/games/scartino/ScartinoTable.tsx:102
+#: src/games/scartino/ScartinoTable.tsx:103
 msgid "un +4"
 msgstr "a +4"
 
-#: src/games/scartino/ScartinoTable.tsx:104
+#: src/games/scartino/ScartinoTable.tsx:105
 msgid "{lead}: rispondi con {card} o pesca {n}"
 msgstr "{lead}: answer with {card} or draw {n}"
 
-#: src/games/scartino/ScartinoTable.tsx:106
+#: src/games/scartino/ScartinoTable.tsx:107
 msgid "{lead}: gioca la carta pescata o passa"
 msgstr "{lead}: play the card you drew or pass"
 
-#: src/games/scartino/ScartinoTable.tsx:107
+#: src/games/scartino/ScartinoTable.tsx:108
 msgid "{lead}: scarta una carta"
 msgstr "{lead}: discard a card"
 
-#: src/games/scartino/ScartinoTable.tsx:107
+#: src/games/scartino/ScartinoTable.tsx:108
 msgid "{lead}: pesca una carta"
 msgstr "{lead}: draw a card"
 
-#: src/games/scartino/ScartinoTable.tsx:116
+#: src/games/scartino/ScartinoTable.tsx:117
 msgid "Pesca libera"
 msgstr "Free draw"
 
-#: src/games/scartino/ScartinoTable.tsx:117
+#: src/games/scartino/ScartinoTable.tsx:118
 msgid "Accumulo"
 msgstr "Stacking"
 
-#: src/games/scartino/ScartinoTable.tsx:118
+#: src/games/scartino/ScartinoTable.tsx:119
 msgid "Carta gemella"
 msgstr "Twin card"
 
-#: src/games/scartino/ScartinoTable.tsx:145
+#: src/games/scartino/ScartinoTable.tsx:160
 msgid "Regole: {rules}"
 msgstr "Rules: {rules}"
 
 #. placeholder {0}: v.deckCount
-#: src/games/scartino/ScartinoTable.tsx:155
+#: src/games/scartino/ScartinoTable.tsx:171
 msgid "{0, plural, one {Pesca (# carta nel mazzo)} other {Pesca (# carte nel mazzo)}}"
 msgstr "{0, plural, one {Draw (# card in the deck)} other {Draw (# cards in the deck)}}"
 
-#: src/games/scartino/ScartinoTable.tsx:158
+#: src/games/scartino/ScartinoTable.tsx:174
 msgid "Pesca {n}"
 msgstr "Draw {n}"
 
-#: src/games/scartino/ScartinoTable.tsx:158
+#: src/games/scartino/ScartinoTable.tsx:174
 msgid "Pesca"
 msgstr "Draw"
 
-#: src/games/scartino/ScartinoTable.tsx:162
+#: src/games/scartino/ScartinoTable.tsx:178
 msgid "Accumulo: {n} carte"
 msgstr "Stacking: {n} cards"
 
-#: src/games/scartino/ScartinoTable.tsx:167
+#: src/games/scartino/ScartinoTable.tsx:183
 msgid "Verso di gioco"
 msgstr "Direction of play"
 
-#: src/games/scartino/ScartinoTable.tsx:169
+#: src/games/scartino/ScartinoTable.tsx:185
 msgid "orario"
 msgstr "clockwise"
 
-#: src/games/scartino/ScartinoTable.tsx:169
+#: src/games/scartino/ScartinoTable.tsx:185
 msgid "antiorario"
 msgstr "anticlockwise"
 
-#: src/games/scartino/ScartinoTable.tsx:192
+#: src/games/scartino/ScartinoTable.tsx:208
 msgid "Cogli {name}!"
 msgstr "Catch {name}!"
 
-#: src/games/scartino/ScartinoTable.tsx:197
+#: src/games/scartino/ScartinoTable.tsx:213
 msgid "Tieni la carta e passa"
 msgstr "Keep the card and pass"
 
-#: src/games/scartino/ScartinoTable.tsx:230
+#: src/games/scartino/ScartinoTable.tsx:247
 msgid "Scegli il colore"
 msgstr "Choose the colour"
 
-#: src/games/scartino/ScartinoTable.tsx:247
-#: src/games/scopa/ScopaTable.tsx:193
+#: src/games/scartino/ScartinoTable.tsx:264
+#: src/games/scopa/ScopaTable.tsx:216
 #: src/pages/AccountPage.tsx:210
 #: src/pages/FriendsPage.tsx:187
 msgid "Annulla"
@@ -3922,142 +3922,142 @@ msgstr "The settebello is worth a point on its own."
 msgid "Vince chi arriva ad almeno {target} punti ed è da solo in testa; altrimenti si gioca un'altra mano. Prima della partita puoi attivare varianti come Asso piglia tutto e Napola."
 msgstr "Whoever reaches at least {target} points and is alone in the lead wins; otherwise another hand is played. Before the game you can turn on variants such as Ace takes all and Napola."
 
-#: src/games/scopa/ScopaTable.tsx:74
+#: src/games/scopa/ScopaTable.tsx:75
 msgid "Scegli di non prendere: cali {card}"
 msgstr "You choose not to capture: you lay {card}"
 
-#: src/games/scopa/ScopaTable.tsx:74
+#: src/games/scopa/ScopaTable.tsx:75
 msgid "Nessuna presa: cali {card}"
 msgstr "No capture: you lay {card}"
 
-#: src/games/scopa/ScopaTable.tsx:77
+#: src/games/scopa/ScopaTable.tsx:78
 msgid "Scegli la presa e conferma: prendi {cards}"
 msgstr "Choose the capture and confirm: you take {cards}"
 
-#: src/games/scopa/ScopaTable.tsx:77
+#: src/games/scopa/ScopaTable.tsx:78
 msgid "Prendi {cards}"
 msgstr "You take {cards}"
 
-#: src/games/scopa/ScopaTable.tsx:79
-#: src/games/scopa/ScopaTable.tsx:246
+#: src/games/scopa/ScopaTable.tsx:80
+#: src/games/scopa/ScopaTable.tsx:270
 msgid "Scopa!"
 msgstr "Scopa!"
 
-#: src/games/scopa/ScopaTable.tsx:81
+#: src/games/scopa/ScopaTable.tsx:82
 msgid "(asso piglia tutto)"
 msgstr "(ace takes all)"
 
-#: src/games/scopa/ScopaTable.tsx:104
+#: src/games/scopa/ScopaTable.tsx:125
 msgid "prese {captures} · scope {sweeps}"
 msgstr "captures {captures} · sweeps {sweeps}"
 
-#: src/games/scopa/ScopaTable.tsx:109
+#: src/games/scopa/ScopaTable.tsx:130
 msgid "Smazzata {round} · si gioca a {target}"
 msgstr "Hand {round} · playing to {target}"
 
-#: src/games/scopa/ScopaTable.tsx:128
+#: src/games/scopa/ScopaTable.tsx:149
 msgid "Tavola vuota"
 msgstr "Empty table"
 
-#: src/games/scopa/ScopaTable.tsx:146
+#: src/games/scopa/ScopaTable.tsx:168
 msgid "in coppia con {name}"
 msgstr "teamed with {name}"
 
-#: src/games/scopa/ScopaTable.tsx:162
+#: src/games/scopa/ScopaTable.tsx:185
 msgid "Tocca una carta da giocare."
 msgstr "Tap a card to play."
 
-#: src/games/scopa/ScopaTable.tsx:168
+#: src/games/scopa/ScopaTable.tsx:191
 msgid "Scegli la presa"
 msgstr "Choose the capture"
 
-#: src/games/scopa/ScopaTable.tsx:177
-#: src/games/scopa/ScopaTable.tsx:196
+#: src/games/scopa/ScopaTable.tsx:200
+#: src/games/scopa/ScopaTable.tsx:219
 msgid "Cala"
 msgstr "Lay"
 
-#: src/games/scopa/ScopaTable.tsx:196
+#: src/games/scopa/ScopaTable.tsx:219
 msgid "Prendi"
 msgstr "Take"
 
-#: src/games/scopa/ScopaTable.tsx:212
+#: src/games/scopa/ScopaTable.tsx:236
 msgid "compagno"
 msgstr "partner"
 
-#: src/games/scopa/ScopaTable.tsx:225
+#: src/games/scopa/ScopaTable.tsx:249
 msgid "Nuova smazzata: inizia {name}."
 msgstr "New hand: {name} starts."
 
-#: src/games/scopa/ScopaTable.tsx:229
+#: src/games/scopa/ScopaTable.tsx:253
 msgid "Hai preso"
 msgstr "You took"
 
-#: src/games/scopa/ScopaTable.tsx:229
+#: src/games/scopa/ScopaTable.tsx:253
 msgid "Hai calato"
 msgstr "You laid"
 
-#: src/games/scopa/ScopaTable.tsx:232
+#: src/games/scopa/ScopaTable.tsx:256
 msgid "prende"
 msgstr "takes"
 
-#: src/games/scopa/ScopaTable.tsx:232
+#: src/games/scopa/ScopaTable.tsx:256
 msgid "cala"
 msgstr "lays"
 
-#: src/games/scopa/ScopaTable.tsx:242
+#: src/games/scopa/ScopaTable.tsx:266
 msgid "con"
 msgstr "with"
 
-#: src/games/scopa/ScopaTable.tsx:262
+#: src/games/scopa/ScopaTable.tsx:286
 msgid "Carte"
 msgstr "Cards"
 
-#: src/games/scopa/ScopaTable.tsx:264
+#: src/games/scopa/ScopaTable.tsx:288
 msgid "Settebello"
 msgstr "Settebello"
 
-#: src/games/scopa/ScopaTable.tsx:264
+#: src/games/scopa/ScopaTable.tsx:288
 msgid "sì"
 msgstr "yes"
 
-#: src/games/scopa/ScopaTable.tsx:265
+#: src/games/scopa/ScopaTable.tsx:289
 msgid "Primiera"
 msgstr "Primiera"
 
-#: src/games/scopa/ScopaTable.tsx:266
+#: src/games/scopa/ScopaTable.tsx:290
 msgid "Scope"
 msgstr "Sweeps"
 
-#: src/games/scopa/ScopaTable.tsx:268
+#: src/games/scopa/ScopaTable.tsx:292
 msgid "Napola"
 msgstr "Napola"
 
-#: src/games/scopa/ScopaTable.tsx:268
+#: src/games/scopa/ScopaTable.tsx:292
 msgid "tutti i denari!"
 msgstr "all the coins!"
 
-#: src/games/scopa/ScopaTable.tsx:268
+#: src/games/scopa/ScopaTable.tsx:292
 msgid "fino al {n}"
 msgstr "up to {n}"
 
-#: src/games/scopa/ScopaTable.tsx:270
+#: src/games/scopa/ScopaTable.tsx:294
 msgid "Punti smazzata"
 msgstr "Hand points"
 
-#: src/games/scopa/ScopaTable.tsx:275
-#: src/games/scopa/ScopaTable.tsx:277
+#: src/games/scopa/ScopaTable.tsx:299
+#: src/games/scopa/ScopaTable.tsx:301
 msgid "Fine smazzata {round}"
 msgstr "End of hand {round}"
 
-#: src/games/scopa/ScopaTable.tsx:277
+#: src/games/scopa/ScopaTable.tsx:301
 msgid "Fine partita"
 msgstr "Game over"
 
-#: src/games/scopa/ScopaTable.tsx:301
+#: src/games/scopa/ScopaTable.tsx:325
 msgid "Punti: più di 20 carte, più di 5 denari, settebello, primiera (serve almeno una carta per seme), napola e ogni scopa. Vince chi arriva per primo a {target}; se si è pari si continua."
 msgstr "Points: more than 20 cards, more than 5 coins, settebello, primiera (you need at least one card of each suit), napola and every sweep. The first to reach {target} wins; on a tie, play goes on."
 
-#: src/games/scopa/ScopaTable.tsx:302
+#: src/games/scopa/ScopaTable.tsx:326
 msgid "Punti: più di 20 carte, più di 5 denari, settebello, primiera (serve almeno una carta per seme) e ogni scopa. Vince chi arriva per primo a {target}; se si è pari si continua."
 msgstr "Points: more than 20 cards, more than 5 coins, settebello, primiera (you need at least one card of each suit) and every sweep. The first to reach {target} wins; on a tie, play goes on."
 
