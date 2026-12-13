@@ -34,7 +34,13 @@ L'account è facoltativo: senza accedere si gioca come ospite, con un'identità 
 - Le password sono salvate con scrypt. Il login si blocca per 15 minuti dopo 10 tentativi sbagliati sullo stesso account o 50 dallo stesso IP; da un IP si possono creare al massimo 5 account all'ora.
 - Dietro un proxy (Render, il tunnel di condivisione) imposta `TRUST_PROXY=1`, così i limiti usano il vero IP del client; senza proxy lascialo vuoto.
 - Ogni dispositivo connesso ha una sessione (tabella `sessions`); "Esci" la cancella e il browser torna ospite con una nuova identità.
-- API: `GET /api/auth/me`, `POST /api/auth/register`, `POST /api/auth/login`, `POST /api/auth/logout`, `POST /api/auth/username` (in `server/src/auth.ts`).
+- API: `GET /api/auth/me`, `POST /api/auth/register`, `POST /api/auth/login`, `POST /api/auth/logout`, `POST /api/auth/username`, `POST /api/auth/avatar` (in `server/src/auth.ts`).
+
+## Avatar
+
+Dal profilo si sceglie l'avatar, mostrato anche in classifica e nelle stanze (gli ospiti hanno l'iniziale del nome). 5 avatar sono liberi; gli altri si sbloccano con le partite online: numero di partite, vittorie e tempo di gioco (durata delle partite, al massimo 2 ore ciascuna).
+
+Il catalogo e le regole di sblocco sono in `shared/src/avatars.ts`, così client e server applicano le stesse; il disegno di ogni avatar è in `client/src/components/Avatar.tsx`. Per aggiungerne uno basta una riga in entrambi i file (gli id sono salvati nel database: non vanno rinominati). Le regole di tipo `mission` sono pronte per le missioni: il server le considera completate quando l'id compare in `Progress.missions`.
 
 ## Giocare da un URL pubblico
 
