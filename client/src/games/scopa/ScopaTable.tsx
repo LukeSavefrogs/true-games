@@ -2,6 +2,7 @@ import { t, ph } from '@lingui/core/macro';
 import { sameCard, SCOPA_TARGET, scopaCaptureOptions, scopaCountsAsScopa, scopaIsAceSweep, SCOPA_OPTIONS, scopaCurrent, scopaSide, type ScopaCard, type ScopaMove, type ScopaSummary, type ScopaView } from '@veroplay/shared';
 import { Brush, Check, Layers, X } from 'lucide-react';
 import { useEffect, useRef, useState, type ReactNode } from 'react';
+import { CardMotion } from '../../components/cards/CardMotion';
 import { CardBack, cardKey, cardName, RANK_LABEL, ScopaCardView, SuitIcon } from './ScopaCard';
 import { listNames, tr } from '../../i18n';
 import './scopa.css';
@@ -93,7 +94,27 @@ export function ScopaTable({ view, name, canPlay, onMove, handCover }: Props) {
   const others = view.players.map((_, k) => (start + k) % view.players.length).filter((i) => i !== me);
   const teams = view.players.length === 4;
 
+  // Animations: cards come from the deck or from whoever plays them, captures go to the taker.
+  const last = view.last;
+  const byOther = last !== null && last.seat !== me;
+  const motionFrom = (key: string) =>
+    last && key === cardKey(last.card) && view.table.some((c) => cardKey(c) === key) ? `seat-${last.seat}` : 'deck';
+  const motionTo = (key: string) =>
+    last && last.taken.length && (key === cardKey(last.card) || last.taken.some((c) => cardKey(c) === key))
+      ? { spot: `seat-${last.seat}`, delay: byOther ? 300 : 0 }
+      : null;
+  // A capture by someone else: their card first flies to the table.
+  const motionExtra = () =>
+    last && byOther && last.taken.length ? [{ like: '[data-ghost="played"]', from: `seat-${last.seat}`, to: 'table' }] : [];
+
   return (
+    <CardMotion
+      trigger={`${view.round}|${view.table.length}|${view.deckCount}|${view.handCounts.join()}`}
+      reset={me}
+      from={motionFrom}
+      to={motionTo}
+      extra={motionExtra}
+    >
     <div className="scopa">
       <div className="sp-scores">
         {[0, 1].map((side) => (
@@ -118,18 +139,19 @@ export function ScopaTable({ view, name, canPlay, onMove, handCover }: Props) {
       </div>
 
       <div className="sp-board turn-halo" style={{ ['--turn-color' as string]: turnSeat !== null ? sideColor(scopaSide(turnSeat)) : undefined }}>
-        <div className="sp-deck" title={t`Carte nel mazzo`}>
+        <div className="sp-deck" title={t`Carte nel mazzo`} data-spot="deck">
           {view.deckCount > 0 ? <CardBack small /> : <span className="sp-card small sp-empty" />}
           <span className="with-icon muted">
             <Layers size={13} /> {view.deckCount}
           </span>
         </div>
-        <div className="sp-table">
+        <div className="sp-table" data-zone="table" data-spot="table">
           {view.table.length === 0 && <span className="muted sp-empty-table">{t`Tavola vuota`}</span>}
           {view.table.map((c) => (
             <ScopaCardView
               key={cardKey(c)}
               card={c}
+              tracked
               marked={inTake(c)}
               dim={!!picked && take.length > 0 && !inTake(c)}
               onClick={options.length > 1 ? () => pickTable(c) : undefined}
@@ -141,16 +163,17 @@ export function ScopaTable({ view, name, canPlay, onMove, handCover }: Props) {
       <LastMove view={view} name={name} />
 
       {me !== null && (
-        <div className={`sp-me ${me === turnSeat ? 'active' : ''}`} style={{ ['--side' as string]: sideColor(scopaSide(me)) }}>
+        <div className={`sp-me ${me === turnSeat ? 'active' : ''}`} style={{ ['--side' as string]: sideColor(scopaSide(me)) }} data-spot={`seat-${me}`}>
           <span className="sp-seat-name">
             {name(me)} {teams && <span className="muted">· {t`in coppia con ${ph({ name: name((me + 2) % 4) })}`}</span>}
           </span>
           {handCover ?? (
-            <div className="sp-hand">
+            <div className="sp-hand" data-zone="hand">
               {view.hand?.map((c) => (
                 <ScopaCardView
                   key={cardKey(c)}
                   card={c}
+                  tracked
                   selected={!!picked && sameCard(picked.card, c)}
                   onClick={() => pickHand(c)}
                   disabled={!canPlay}
@@ -200,6 +223,7 @@ export function ScopaTable({ view, name, canPlay, onMove, handCover }: Props) {
       )}
 
     </div>
+    </CardMotion>
   );
 }
 
@@ -207,12 +231,12 @@ function Seat({ view, seat, name, teams, active }: { view: ScopaView; seat: numb
   const side = scopaSide(seat);
   const partner = teams && view.seat !== null && scopaSide(view.seat) === side;
   return (
-    <div className={`sp-seat ${active ? 'active' : ''}`} style={{ ['--side' as string]: sideColor(side) }}>
+    <div className={`sp-seat ${active ? 'active' : ''}`} style={{ ['--side' as string]: sideColor(side) }} data-spot={`seat-${seat}`}>
       <span className="sp-seat-name">{name}</span>
       {partner && <span className="sp-partner muted">{t`compagno`}</span>}
-      <span className="sp-backs">
+      <span className="sp-backs" data-zone={`backs-${seat}`}>
         {Array.from({ length: view.handCounts[seat] }, (_, i) => (
-          <CardBack key={i} small />
+          <CardBack key={i} small card={`b${seat}-${i}`} />
         ))}
         {view.handCounts[seat] === 0 && <span className="muted">—</span>}
       </span>
@@ -240,7 +264,7 @@ function LastMove({ view, name }: { view: ScopaView; name: (seat: number) => str
         </span>
       )}
       {last.taken.length ? t`con` : ''}
-      <span className="sp-mini">
+      <span className="sp-mini" data-ghost="played">
         <ScopaCardView card={last.card} small />
       </span>
       {last.scopa && <b className="sp-scopa">{t`Scopa!`}</b>}
