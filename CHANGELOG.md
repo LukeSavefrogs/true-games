@@ -68,7 +68,9 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   preset phrases (no free text), shown for a few seconds in a bubble over
   the sender, in each player's own language. One reaction every 2.5
   seconds, and a switch to mute the other players' reactions. The
-  spectator screen shows them too.
+  spectator screen shows them too. During a game the players stay pinned
+  at the top of the screen, so reactions are seen while scrolling the
+  board.
 - Automated tests (Vitest) for the game rules, the CPU players and the
   server rooms, run by GitHub Actions with the typecheck on every push and
   pull request.

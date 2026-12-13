@@ -1250,7 +1250,7 @@ msgstr "Empates"
 #: src/games/scartino/ScartinoLocal.tsx:177
 #: src/games/scopa/ScopaLocal.tsx:150
 #: src/games/tris/TrisLocal.tsx:105
-#: src/pages/RoomPage.tsx:165
+#: src/pages/RoomPage.tsx:166
 msgid "Rivincita"
 msgstr "Revancha"
 
@@ -1439,7 +1439,7 @@ msgid "La parola era <0>{0}</0>"
 msgstr "La palabra era <0>{0}</0>"
 
 #: src/games/hangman/HangmanLocal.tsx:106
-#: src/pages/RoomPage.tsx:169
+#: src/pages/RoomPage.tsx:170
 msgid "Torna ai giochi"
 msgstr "Volver a los juegos"
 
@@ -1893,7 +1893,7 @@ msgid "Vince {name} con {n} carte!"
 msgstr "¡Gana {name} con {n} cartas!"
 
 #: src/games/rubamazzo/RubamazzoTable.tsx:118
-#: src/pages/RoomPage.tsx:121
+#: src/pages/RoomPage.tsx:122
 msgid "tu"
 msgstr "tú"
 
@@ -2750,34 +2750,34 @@ msgstr "Abrir la pantalla de espectador"
 msgid "Connessione persa, riconnessione…"
 msgstr "Conexión perdida, reconectando…"
 
-#: src/pages/RoomPage.tsx:122
+#: src/pages/RoomPage.tsx:123
 #: src/pages/WatchPage.tsx:105
 msgid "Host"
 msgstr "Anfitrión"
 
-#: src/pages/RoomPage.tsx:129
+#: src/pages/RoomPage.tsx:130
 msgid "In attesa…"
 msgstr "Esperando…"
 
 #. placeholder {0}: room.spectators
-#: src/pages/RoomPage.tsx:134
+#: src/pages/RoomPage.tsx:135
 msgid "{0, plural, one {# schermo spettatore} other {# schermi spettatore}}"
 msgstr "{0, plural, one {# pantalla de espectador} other {# pantallas de espectador}}"
 
-#: src/pages/RoomPage.tsx:145
+#: src/pages/RoomPage.tsx:146
 msgid "Inizia la partita"
 msgstr "Empezar la partida"
 
-#: src/pages/RoomPage.tsx:147
+#: src/pages/RoomPage.tsx:148
 #: src/pages/WatchPage.tsx:48
 msgid "In attesa che l'host avvii la partita…"
 msgstr "Esperando a que el anfitrión empiece la partida…"
 
-#: src/pages/RoomPage.tsx:151
+#: src/pages/RoomPage.tsx:152
 msgid "Condividi il codice <0>{code}</0> per invitare qualcuno."
 msgstr "Comparte el código <0>{code}</0> para invitar a alguien."
 
-#: src/pages/RoomPage.tsx:167
+#: src/pages/RoomPage.tsx:168
 msgid "L'host può avviare la rivincita."
 msgstr "El anfitrión puede empezar la revancha."
 
