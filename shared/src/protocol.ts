@@ -1,4 +1,5 @@
 import type { GameOptions, GameResult, PlayerId } from './game';
+import type { Progress } from './avatars';
 import type { Outcome } from './points';
 import type { GameId } from './registry';
 
@@ -8,6 +9,8 @@ export type Ack<T extends object = object> = ({ ok: true } & T) | { ok: false; e
 export interface Account {
   username: string;
   email: string;
+  /** Chosen avatar id, null for the default (the initial). */
+  avatar: string | null;
   /** Registration date, `YYYY-MM-DD HH:MM:SS` UTC. */
   createdAt: string;
 }
@@ -15,6 +18,8 @@ export interface Account {
 export interface PlayerInfo {
   id: PlayerId;
   name: string;
+  /** Avatar id of accounts, null for guests and the default. */
+  avatar: string | null;
   connected: boolean;
 }
 
@@ -46,6 +51,7 @@ export interface StatLine {
 export interface LeaderboardRow extends StatLine {
   playerId: PlayerId;
   name: string;
+  avatar: string | null;
 }
 
 export interface PlayerStats {
@@ -53,6 +59,8 @@ export interface PlayerStats {
   total: StatLine & { rank: number | null };
   perGame: (StatLine & { gameId: string })[];
   recent: { gameId: string; outcome: Outcome; points: number; playedAt: string }[];
+  /** Input of the avatar unlock rules. */
+  progress: Progress;
 }
 
 export interface ClientToServer {
