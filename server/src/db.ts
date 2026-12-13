@@ -16,6 +16,7 @@ import {
   type Outcome,
   type PlayerId,
   type PlayerStats,
+  type Progress,
   type StatLine,
 } from '@veroplay/shared';
 import { isPreview } from './env';
@@ -112,6 +113,7 @@ export async function upsertPlayer(id: PlayerId, name: string) {
 export async function recordGame(
   gameId: string,
   outcomes: { playerId: PlayerId; name: string; outcome: Outcome }[],
+  seconds: number,
 ) {
   if (outcomes.length === 0) return;
   const playedAt = now();
@@ -120,7 +122,7 @@ export async function recordGame(
     .values(outcomes.map(({ playerId, name }) => ({ id: playerId, name, createdAt: playedAt })))
     .onConflictDoNothing({ target: players.id });
   await db.insert(results).values(
-    outcomes.map(({ playerId, outcome }) => ({ gameId, playerId, outcome, points: POINTS[outcome], playedAt })),
+    outcomes.map(({ playerId, outcome }) => ({ gameId, playerId, outcome, points: POINTS[outcome], seconds, playedAt })),
   );
 }
 
@@ -128,11 +130,11 @@ export async function recordGame(
 export async function leaderboard(gameId: string | null, limit = 50): Promise<LeaderboardRow[]> {
   const s = stats();
   return db
-    .select({ playerId: users.id, name: users.username, ...s })
+    .select({ playerId: users.id, name: users.username, avatar: users.avatar, ...s })
     .from(results)
     .innerJoin(users, eq(users.id, results.playerId))
     .where(gameId === null ? undefined : eq(results.gameId, gameId))
-    .groupBy(users.id, users.username)
+    .groupBy(users.id, users.username, users.avatar)
     .orderBy(desc(s.points), desc(s.wins), asc(users.username))
     .limit(limit);
 }
@@ -172,7 +174,20 @@ export async function playerStats(id: PlayerId): Promise<PlayerStats> {
     .orderBy(desc(results.id))
     .limit(10);
 
-  return { playerId: id, total: { ...totals, rank }, perGame, recent };
+  return { playerId: id, total: { ...totals, rank }, perGame, recent, progress: await playerProgress(id) };
+}
+
+/** Games, wins and play time: what unlocks avatars. */
+export async function playerProgress(id: PlayerId): Promise<Progress> {
+  const [row] = await db
+    .select({
+      games: count(),
+      wins: total(sql`CASE WHEN ${results.outcome} = 'win' THEN 1 ELSE 0 END`),
+      playSeconds: total(sql`${results.seconds}`),
+    })
+    .from(results)
+    .where(eq(results.playerId, id));
+  return { games: row?.games ?? 0, wins: row?.wins ?? 0, playSeconds: row?.playSeconds ?? 0, missions: [] };
 }
 
 // --- Catalog ---
@@ -218,7 +233,7 @@ export async function sessionUser(tokenHash: string): Promise<string | null> {
 
 export async function accountById(id: string): Promise<Account | null> {
   const [row] = await db
-    .select({ username: users.username, email: users.email, createdAt: users.createdAt })
+    .select({ username: users.username, email: users.email, avatar: users.avatar, createdAt: users.createdAt })
     .from(users)
     .where(eq(users.id, id));
   return row ?? null;
@@ -232,6 +247,7 @@ export async function accountByLogin(login: string): Promise<AccountRecord | nul
       id: users.id,
       username: users.username,
       email: users.email,
+      avatar: users.avatar,
       createdAt: users.createdAt,
       passwordHash: users.passwordHash,
     })
@@ -259,7 +275,7 @@ export async function accountTaken(username: string, email: string) {
 }
 
 /** Creates the account and logs this device in. */
-export async function createAccount(account: Omit<AccountRecord, 'createdAt'>, tokenHash: string): Promise<Account> {
+export async function createAccount(account: Omit<AccountRecord, 'avatar' | 'createdAt'>, tokenHash: string): Promise<Account> {
   const createdAt = now();
   // All or nothing: a lost race on the username must not rename the guest.
   await db.transaction(async (tx) => {
@@ -277,7 +293,7 @@ export async function createAccount(account: Omit<AccountRecord, 'createdAt'>, t
     });
     await tx.insert(sessions).values({ tokenHash, userId: account.id, createdAt });
   });
-  return { username: account.username, email: account.email, createdAt };
+  return { username: account.username, email: account.email, avatar: null, createdAt };
 }
 
 /** Changes the username (also the player name shown in rooms and stats). */
@@ -286,6 +302,11 @@ export async function renameAccount(id: string, username: string) {
     await tx.update(users).set({ username, usernameKey: username.toLowerCase() }).where(eq(users.id, id));
     await tx.update(players).set({ name: username }).where(eq(players.id, id));
   });
+}
+
+/** Equips an avatar (null for the default); the caller checks it is unlocked. */
+export async function setAvatar(id: string, avatar: string | null) {
+  await db.update(users).set({ avatar }).where(eq(users.id, id));
 }
 
 export async function addSession(tokenHash: string, userId: string) {

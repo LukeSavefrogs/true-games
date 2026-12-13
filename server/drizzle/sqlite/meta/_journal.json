@@ -19,8 +19,15 @@
     {
       "idx": 2,
       "version": "6",
-      "when": 1797157197063,
-      "tag": "0002_add_favorites",
+      "when": 1797157111574,
+      "tag": "0002_avatars",
+      "breakpoints": true
+    },
+    {
+      "idx": 3,
+      "version": "6",
+      "when": 1797159244942,
+      "tag": "0003_add_favorites",
       "breakpoints": true
     }
   ]

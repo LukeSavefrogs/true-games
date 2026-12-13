@@ -1,48 +1,9 @@
 {
-  "id": "6f1f7759-7960-4343-9a98-52d2d9421a2a",
+  "id": "176d3bba-03d9-4aff-a943-0c157281a26b",
   "prevId": "38392317-a5da-4b7e-8b4b-63ebcfc8f18d",
   "version": "7",
   "dialect": "postgresql",
   "tables": {
-    "public.favorites": {
-      "name": "favorites",
-      "schema": "",
-      "columns": {
-        "player_id": {
-          "name": "player_id",
-          "type": "text",
-          "primaryKey": false,
-          "notNull": true
-        },
-        "game_id": {
-          "name": "game_id",
-          "type": "text",
-          "primaryKey": false,
-          "notNull": true
-        },
-        "created_at": {
-          "name": "created_at",
-          "type": "text",
-          "primaryKey": false,
-          "notNull": true
-        }
-      },
-      "indexes": {},
-      "foreignKeys": {},
-      "compositePrimaryKeys": {
-        "favorites_player_id_game_id_pk": {
-          "name": "favorites_player_id_game_id_pk",
-          "columns": [
-            "player_id",
-            "game_id"
-          ]
-        }
-      },
-      "uniqueConstraints": {},
-      "policies": {},
-      "checkConstraints": {},
-      "isRLSEnabled": false
-    },
     "public.players": {
       "name": "players",
       "schema": "",
@@ -107,6 +68,13 @@
           "type": "integer",
           "primaryKey": false,
           "notNull": true
+        },
+        "seconds": {
+          "name": "seconds",
+          "type": "integer",
+          "primaryKey": false,
+          "notNull": true,
+          "default": 0
         },
         "played_at": {
           "name": "played_at",
@@ -267,6 +235,12 @@
           "type": "text",
           "primaryKey": false,
           "notNull": true
+        },
+        "avatar": {
+          "name": "avatar",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": false
         },
         "created_at": {
           "name": "created_at",

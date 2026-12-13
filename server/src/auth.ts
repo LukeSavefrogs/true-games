@@ -1,6 +1,6 @@
 import { createHash, randomBytes, scrypt as scryptCb, timingSafeEqual, type ScryptOptions } from 'node:crypto';
 import express, { type Request, type Response } from 'express';
-import type { Account } from '@veroplay/shared';
+import { getAvatar, isUnlocked, type Account } from '@veroplay/shared';
 import {
   accountById,
   accountByLogin,
@@ -9,7 +9,9 @@ import {
   createAccount,
   deleteSession,
   isUsername,
+  playerProgress,
   renameAccount,
+  setAvatar,
   sessionUser,
 } from './db';
 
@@ -195,8 +197,8 @@ authRouter.post('/login', async (req, res) => {
 
   const token = randomBytes(32).toString('hex');
   await addSession(sha256(token), account.id);
-  const { username, email, createdAt } = account;
-  res.json({ ok: true, token, account: { username, email, createdAt } satisfies Account });
+  const { username, email, avatar, createdAt } = account;
+  res.json({ ok: true, token, account: { username, email, avatar, createdAt } satisfies Account });
 });
 
 /** Changes the username of the logged-in account; the new one must be free. */
@@ -219,6 +221,23 @@ authRouter.post('/username', async (req, res) => {
     return fail(res, 409, 'Nome utente già in uso');
   }
   res.json({ ok: true, account: { ...account, username } satisfies Account });
+});
+
+/** Equips an unlocked avatar (null goes back to the initial). */
+authRouter.post('/avatar', async (req, res) => {
+  const token = bearer(req);
+  const userId = token ? await sessionUser(sha256(token)) : null;
+  const account = userId ? await accountById(userId) : null;
+  if (!userId || !account) return fail(res, 401, "Devi accedere per scegliere l'avatar");
+
+  const id: unknown = req.body?.avatar;
+  const avatar = id === null ? null : typeof id === 'string' ? getAvatar(id) : undefined;
+  if (avatar === undefined) return fail(res, 400, 'Avatar sconosciuto');
+  if (avatar && !isUnlocked(avatar.unlock, await playerProgress(userId))) {
+    return fail(res, 403, 'Avatar non ancora sbloccato');
+  }
+  await setAvatar(userId, avatar?.id ?? null);
+  res.json({ ok: true, account: { ...account, avatar: avatar?.id ?? null } satisfies Account });
 });
 
 /** Logs this browser out; the client then switches to a new guest token. */

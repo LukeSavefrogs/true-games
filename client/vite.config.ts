@@ -1,10 +1,13 @@
 import react from '@vitejs/plugin-react';
+import Icons from 'unplugin-icons/vite';
 import { defineConfig } from 'vite';
 import { VitePWA } from 'vite-plugin-pwa';
 
 export default defineConfig({
   plugins: [
     react(),
+    // Avatar drawings (Noto Emoji): only the imported ones end up in the build.
+    Icons({ compiler: 'jsx', jsx: 'react' }),
     VitePWA({
       // The new version waits until the app can reload safely (src/pwa.ts).
       registerType: 'prompt',

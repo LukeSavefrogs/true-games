@@ -20,6 +20,8 @@ export const results = pgTable(
       .references(() => players.id),
     outcome: text('outcome', { enum: ['win', 'draw', 'loss'] }).notNull(),
     points: integer('points').notNull(),
+    /** How long the game lasted, for the play time. */
+    seconds: integer('seconds').notNull().default(0),
     playedAt: text('played_at').notNull(),
   },
   (t) => [
@@ -40,6 +42,8 @@ export const users = pgTable(
     /** Stored lowercase. */
     email: text('email').notNull(),
     passwordHash: text('password_hash').notNull(),
+    /** Chosen avatar id (see shared/src/avatars.ts), null for the default. */
+    avatar: text('avatar'),
     createdAt: text('created_at').notNull(),
   },
   (t) => [uniqueIndex('users_username').on(t.usernameKey), uniqueIndex('users_email').on(t.email)],

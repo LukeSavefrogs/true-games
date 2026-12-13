@@ -81,6 +81,14 @@ export async function changeUsername(username: string): Promise<Result> {
   return { ok: true };
 }
 
+/** Equips an unlocked avatar (null for the initial). */
+export async function changeAvatar(avatar: string | null): Promise<Result> {
+  const res = await api<{ account: Account }>('avatar', { avatar });
+  if (!res.ok) return res;
+  set({ status: 'ready', account: res.account });
+  return { ok: true };
+}
+
 export async function logout() {
   await api('logout', {});
   setToken();
