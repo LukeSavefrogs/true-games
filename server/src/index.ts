@@ -4,10 +4,20 @@ import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import express from 'express';
 import { Server } from 'socket.io';
-import type { Ack, ClientToServer, ServerToClient } from '@veroplay/shared';
+import { isGameId, type Ack, type ClientToServer, type ServerToClient } from '@veroplay/shared';
 import { authRouter, guestId, isValidToken, resolvePlayer } from './auth';
 import { ENVIRONMENT } from './env';
-import { accountById, initDb, isUsername, leaderboard, playerStats, recordGame, upsertPlayer } from './db';
+import {
+  accountById,
+  catalogPrefs,
+  initDb,
+  isUsername,
+  leaderboard,
+  playerStats,
+  recordGame,
+  setFavorite,
+  upsertPlayer,
+} from './db';
 import { cleanName, Lobby } from './lobby';
 
 const PORT = Number(process.env.PORT ?? 3001);
@@ -187,6 +197,26 @@ io.on('connection', (socket) => {
     } catch (e) {
       console.error('Stats unavailable', e);
       reply(ack, { ok: false, error: 'Statistiche non disponibili' });
+    }
+  });
+
+  socket.on('catalog:prefs', async (ack) => {
+    try {
+      reply(ack, { ok: true, prefs: await catalogPrefs(playerId) });
+    } catch (e) {
+      console.error('Catalog prefs unavailable', e);
+      reply(ack, { ok: false, error: 'Preferiti non disponibili' });
+    }
+  });
+
+  socket.on('catalog:favorite', async (p, ack) => {
+    if (!isGameId(p?.gameId) || typeof p?.favorite !== 'boolean') return reply(ack, { ok: false, error: 'Gioco non valido' });
+    try {
+      await setFavorite(playerId, p.gameId, p.favorite);
+      reply(ack, { ok: true });
+    } catch (e) {
+      console.error('Saving favorite failed', e);
+      reply(ack, { ok: false, error: 'Preferito non salvato, riprova' });
     }
   });
 

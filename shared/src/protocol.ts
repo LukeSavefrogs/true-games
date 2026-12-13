@@ -55,6 +55,14 @@ export interface PlayerStats {
   recent: { gameId: string; outcome: Outcome; points: number; playedAt: string }[];
 }
 
+/** Per-player data used to order the home catalog. */
+export interface CatalogPrefs {
+  /** Starred games, oldest first. */
+  favorites: string[];
+  /** Online games played, by game id. */
+  plays: Record<string, number>;
+}
+
 export interface ClientToServer {
   'room:create': (p: { gameId: string; name: string }, ack: (r: Ack<{ code: string }>) => void) => void;
   'room:join': (p: { code: string; name: string }, ack: (r: Ack<{ code: string; you: PlayerId }>) => void) => void;
@@ -68,6 +76,9 @@ export interface ClientToServer {
   'game:move': (move: unknown, ack: (r: Ack) => void) => void;
   'stats:leaderboard': (p: { gameId: string | null }, ack: (r: Ack<{ rows: LeaderboardRow[] }>) => void) => void;
   'stats:me': (ack: (r: Ack<{ stats: PlayerStats }>) => void) => void;
+  'catalog:prefs': (ack: (r: Ack<{ prefs: CatalogPrefs }>) => void) => void;
+  /** Stars or unstars a game for the current player. */
+  'catalog:favorite': (p: { gameId: string; favorite: boolean }, ack: (r: Ack) => void) => void;
 }
 
 export interface ServerToClient {
