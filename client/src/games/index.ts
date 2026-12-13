@@ -1,12 +1,13 @@
 import type { MessageDescriptor } from '@lingui/core';
 import { msg } from '@lingui/core/macro';
 import { RPS_REVEAL_MS, type GameId, type PlayerId, type RoomView } from '@veroplay/shared';
-import { CircleDot, Dices, GalleryHorizontalEnd, Grid3x3, HandGrab, Layers, PencilLine, Scissors, Spade, type LucideIcon } from 'lucide-react';
+import { CircleDot, Dices, GalleryHorizontalEnd, Grid3x3, HandGrab, Layers, NotebookPen, PencilLine, Scissors, Spade, type LucideIcon } from 'lucide-react';
 import type { ComponentType } from 'react';
 import briscolaArt from '../assets/games/briscola.webp';
 import forza4Art from '../assets/games/forza4.webp';
 import hangmanArt from '../assets/games/hangman.webp';
 import ludoArt from '../assets/games/ludo.webp';
+import nccArt from '../assets/games/ncc.webp';
 import rpsArt from '../assets/games/rps.webp';
 import rubamazzoArt from '../assets/games/rubamazzo.webp';
 import scartinoArt from '../assets/games/scartino.webp';
@@ -24,6 +25,9 @@ import { HangmanRules } from './hangman/HangmanRules';
 import { LudoLocal } from './ludo/LudoLocal';
 import { LudoOnline } from './ludo/LudoOnline';
 import { LudoRules } from './ludo/LudoRules';
+import { NccLocal } from './ncc/NccLocal';
+import { NccOnline } from './ncc/NccOnline';
+import { NccRules } from './ncc/NccRules';
 import { RpsLocal } from './rps/RpsLocal';
 import { RpsOnline } from './rps/RpsOnline';
 import { RpsRules } from './rps/RpsRules';
@@ -191,6 +195,19 @@ export const gameList: GameUi[] = [
     Local: Forza4Local,
     Online: Forza4Online,
     Rules: Forza4Rules,
+  },
+  {
+    id: 'ncc',
+    name: msg`Nomi, Cose, Città`,
+    icon: NotebookPen,
+    art: nccArt,
+    tagline: msg`Una lettera, tante categorie: scrivi più veloce dell'avversario.`,
+    players: msg`2 giocatori`,
+    addedAt: '2026-12-13T21:00:00+01:00',
+    localModes: ['cpu'],
+    Local: NccLocal,
+    Online: NccOnline,
+    Rules: NccRules,
   },
 ];
 
