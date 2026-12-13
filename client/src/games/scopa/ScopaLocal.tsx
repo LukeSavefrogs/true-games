@@ -35,7 +35,7 @@ export function ScopaLocal({ mode }: { mode: LocalMode }) {
       : [{ n: 2, label: '2 giocatori' }, { n: 4, label: '4 giocatori (a coppie)' }];
     return (
       <div className="game-area">
-        <div className="card stack center sc-setup">
+        <div className="card stack center sp-setup">
           <h2>{vsCpu ? 'Contro chi giochi?' : 'Quanti giocatori?'}</h2>
           <GameOptionsForm defs={SCOPA_OPTIONS} values={rules} onChange={setRules} />
           {options.map(({ n, label }) => (
@@ -138,7 +138,7 @@ function ScopaLocalGame({ ids, rules, vsCpu, onChange }: GameProps) {
         onMove={(m) => current && play(m, current)}
         handCover={
           covered ? (
-            <button className="sc-cover" onClick={() => setRevealed(current)}>
+            <button className="sp-cover" onClick={() => setRevealed(current)}>
               <Hand size={28} />
               Passa il dispositivo a {current && nameOf(current)}
               <span className="hint">Tocca qui quando sei pronto per vedere le tue carte</span>

@@ -92,37 +92,37 @@ export function ScopaTable({ view, name, canPlay, onMove, handCover }: Props) {
 
   return (
     <div className="scopa">
-      <div className="sc-scores">
+      <div className="sp-scores">
         {[0, 1].map((side) => (
-          <div key={side} className="sc-score" style={{ ['--side' as string]: sideColor(side) }}>
-            <span className="sc-score-name">{sideName(view, name, side)}</span>
+          <div key={side} className="sp-score" style={{ ['--side' as string]: sideColor(side) }}>
+            <span className="sp-score-name">{sideName(view, name, side)}</span>
             <b>{view.scores[side]}</b>
             <span className="muted">
               prese {view.captureCounts[side]} · scope {view.scope[side]}
             </span>
           </div>
         ))}
-        <span className="sc-round muted">
+        <span className="sp-round muted">
           Smazzata {view.round} · si gioca a {SCOPA_TARGET}
           {variants.length > 0 && <> · {variants.join(', ')}</>}
         </span>
       </div>
 
-      <div className="sc-seats">
+      <div className="sp-seats">
         {others.map((seat) => (
           <Seat key={seat} view={view} seat={seat} name={name(seat)} teams={teams} active={seat === turnSeat} />
         ))}
       </div>
 
-      <div className="sc-board turn-halo" style={{ ['--turn-color' as string]: turnSeat !== null ? sideColor(scopaSide(turnSeat)) : undefined }}>
-        <div className="sc-deck" title="Carte nel mazzo">
-          {view.deckCount > 0 ? <CardBack small /> : <span className="sc-card small sc-empty" />}
+      <div className="sp-board turn-halo" style={{ ['--turn-color' as string]: turnSeat !== null ? sideColor(scopaSide(turnSeat)) : undefined }}>
+        <div className="sp-deck" title="Carte nel mazzo">
+          {view.deckCount > 0 ? <CardBack small /> : <span className="sp-card small sp-empty" />}
           <span className="with-icon muted">
             <Layers size={13} /> {view.deckCount}
           </span>
         </div>
-        <div className="sc-table">
-          {view.table.length === 0 && <span className="muted sc-empty-table">Tavola vuota</span>}
+        <div className="sp-table">
+          {view.table.length === 0 && <span className="muted sp-empty-table">Tavola vuota</span>}
           {view.table.map((c) => (
             <ScopaCardView
               key={cardKey(c)}
@@ -138,12 +138,12 @@ export function ScopaTable({ view, name, canPlay, onMove, handCover }: Props) {
       <LastMove view={view} name={name} />
 
       {me !== null && (
-        <div className={`sc-me ${me === turnSeat ? 'active' : ''}`} style={{ ['--side' as string]: sideColor(scopaSide(me)) }}>
-          <span className="sc-seat-name">
+        <div className={`sp-me ${me === turnSeat ? 'active' : ''}`} style={{ ['--side' as string]: sideColor(scopaSide(me)) }}>
+          <span className="sp-seat-name">
             {name(me)} {teams && <span className="muted">· in coppia con {name((me + 2) % 4)}</span>}
           </span>
           {handCover ?? (
-            <div className="sc-hand">
+            <div className="sp-hand">
               {view.hand?.map((c) => (
                 <ScopaCardView
                   key={cardKey(c)}
@@ -160,9 +160,9 @@ export function ScopaTable({ view, name, canPlay, onMove, handCover }: Props) {
         </div>
       )}
       {picked && (
-        <div className="sc-actions card" ref={actions}>
+        <div className="sp-actions card" ref={actions}>
           {options.length > 1 && (
-            <div className="sc-options" role="radiogroup" aria-label="Scegli la presa">
+            <div className="sp-options" role="radiogroup" aria-label="Scegli la presa">
               {options.map((o, i) => (
                 <button
                   key={i}
@@ -173,7 +173,7 @@ export function ScopaTable({ view, name, canPlay, onMove, handCover }: Props) {
                 >
                   {o.length === 0 && 'Cala'}
                   {o.map((c, k) => (
-                    <span key={cardKey(c)} className="with-icon sc-chip-card">
+                    <span key={cardKey(c)} className="with-icon sp-chip-card">
                       {k > 0 && '+'} {RANK_LABEL[c.rank]}
                       <SuitIcon suit={c.suit} size={14} />
                     </span>
@@ -182,7 +182,7 @@ export function ScopaTable({ view, name, canPlay, onMove, handCover }: Props) {
               ))}
             </div>
           )}
-          <p className="sc-action-text">
+          <p className="sp-action-text">
             {take.length
               ? `${options.length > 1 ? 'Scegli la presa e conferma: ' : ''}prendi ${take.map(cardName).join(', ')}${
                   scopaCountsAsScopa(view.options, picked.card, take, view.table.filter((c) => !inTake(c)), lastPlay)
@@ -212,10 +212,10 @@ function Seat({ view, seat, name, teams, active }: { view: ScopaView; seat: numb
   const side = scopaSide(seat);
   const partner = teams && view.seat !== null && scopaSide(view.seat) === side;
   return (
-    <div className={`sc-seat ${active ? 'active' : ''}`} style={{ ['--side' as string]: sideColor(side) }}>
-      <span className="sc-seat-name">{name}</span>
-      {partner && <span className="sc-partner muted">compagno</span>}
-      <span className="sc-backs">
+    <div className={`sp-seat ${active ? 'active' : ''}`} style={{ ['--side' as string]: sideColor(side) }}>
+      <span className="sp-seat-name">{name}</span>
+      {partner && <span className="sp-partner muted">compagno</span>}
+      <span className="sp-backs">
         {Array.from({ length: view.handCounts[seat] }, (_, i) => (
           <CardBack key={i} small />
         ))}
@@ -227,9 +227,9 @@ function Seat({ view, seat, name, teams, active }: { view: ScopaView; seat: numb
 
 function LastMove({ view, name }: { view: ScopaView; name: (seat: number) => string }) {
   const last = view.last;
-  if (!last) return <p className="sc-last muted">Nuova smazzata: {name(view.turn)} inizia.</p>;
+  if (!last) return <p className="sp-last muted">Nuova smazzata: {name(view.turn)} inizia.</p>;
   return (
-    <p className="sc-last" key={`${view.round}-${cardKey(last.card)}`}>
+    <p className="sp-last" key={`${view.round}-${cardKey(last.card)}`}>
       {last.seat === view.seat ? (
         <b>{last.taken.length ? 'Hai preso' : 'Hai calato'}</b>
       ) : (
@@ -238,17 +238,17 @@ function LastMove({ view, name }: { view: ScopaView; name: (seat: number) => str
         </>
       )}
       {last.taken.length > 0 && (
-        <span className="sc-mini">
+        <span className="sp-mini">
           {last.taken.map((c) => (
             <ScopaCardView key={cardKey(c)} card={c} small />
           ))}
         </span>
       )}
       {last.taken.length ? 'con' : ''}
-      <span className="sc-mini">
+      <span className="sp-mini">
         <ScopaCardView card={last.card} small />
       </span>
-      {last.scopa && <b className="sc-scopa">Scopa!</b>}
+      {last.scopa && <b className="sp-scopa">Scopa!</b>}
     </p>
   );
 }
@@ -273,12 +273,12 @@ export function SummaryDialog({ view, name, onClose }: { view: ScopaView; name: 
       ? [['Napola', (i: number) => <>{s.sides[i].napola ? (s.sides[i].napola === 10 ? 'tutti i denari!' : `fino al ${s.sides[i].napola}`) : '—'} <Pt n={s.sides[i].napola} /></>] as [string, (side: number) => ReactNode]]
       : []),
     ['Punti smazzata', (i) => <b>{s.sides[i].points}</b>],
-    ['Totale', (i) => <b className="sc-total">{s.scores[i]}</b>],
+    ['Totale', (i) => <b className="sp-total">{s.scores[i]}</b>],
   ];
   const done = view.winner !== null;
   return (
-    <div className="sc-overlay" role="dialog" aria-modal aria-label={`Fine smazzata ${s.round}`}>
-      <div className="card sc-summary stack">
+    <div className="sp-overlay" role="dialog" aria-modal aria-label={`Fine smazzata ${s.round}`}>
+      <div className="card sp-summary stack">
         <h2>{done ? 'Fine partita' : `Fine smazzata ${s.round}`}</h2>
         <table>
           <thead>
@@ -313,4 +313,4 @@ export function SummaryDialog({ view, name, onClose }: { view: ScopaView; name: 
   );
 }
 
-const Pt = ({ n }: { n: number }) => (n > 0 ? <span className="sc-pt">+{n}</span> : null);
+const Pt = ({ n }: { n: number }) => (n > 0 ? <span className="sp-pt">+{n}</span> : null);

@@ -21,6 +21,8 @@ export default defineConfig({
         start_url: '/',
       },
       workbox: {
+        // Card pictures too, so the card games work offline.
+        globPatterns: ['**/*.{js,css,html,svg,png,ico,webp}'],
         navigateFallbackDenylist: [/^\/socket\.io/, /^\/health/],
       },
     }),

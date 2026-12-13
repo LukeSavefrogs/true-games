@@ -16,17 +16,8 @@
   box-shadow: 0 2px 4px rgb(0 0 0 / 0.25);
 }
 .bc-card.small { --card-w: 38px; border-radius: 6px; }
-.bc-card.face { background: var(--card-face); color: var(--sc); }
-.bc-card.s-coppe { --sc: var(--s-coppe); }
-.bc-card.s-denari { --sc: var(--s-denari); }
-.bc-card.s-spade { --sc: var(--s-spade); }
-.bc-card.s-bastoni { --sc: var(--s-bastoni); }
-.bc-card.back {
-  background:
-    repeating-linear-gradient(45deg, transparent 0 5px, rgb(255 255 255 / 0.18) 5px 7px),
-    linear-gradient(135deg, var(--accent), var(--accent-2));
-  border: 2px solid var(--card-face);
-}
+.bc-card.face { background: #fff; overflow: hidden; }
+.bc-card.back { border-width: 2px; }
 .bc-card.small.back { border-width: 1.5px; }
 
 .bc-suit { fill: currentColor; }
@@ -36,27 +27,6 @@
 .s-denari.bc-suit { color: var(--s-denari); }
 .s-spade.bc-suit { color: var(--s-spade); }
 .s-bastoni.bc-suit { color: var(--s-bastoni); }
-
-.bc-corner {
-  position: absolute; display: flex; flex-direction: column; align-items: center; gap: 1px;
-  font-weight: 800; font-size: 0.85rem; line-height: 1; font-family: Georgia, 'Times New Roman', serif;
-}
-.bc-corner.tl { top: 5px; left: 5px; }
-.bc-corner.br { bottom: 5px; right: 5px; transform: rotate(180deg); }
-.bc-center { position: absolute; inset: 0; display: grid; place-items: center; }
-.bc-center.figure {
-  inset: 18% 20%; display: flex; flex-direction: column; justify-content: center; gap: 2px;
-  border: 2px solid var(--sc); border-radius: 40% / 30%;
-  background: color-mix(in srgb, var(--sc) 12%, transparent);
-}
-.bc-center.figure b { font: 800 1.5rem/1 Georgia, 'Times New Roman', serif; }
-.bc-center.ace svg { filter: drop-shadow(0 0 4px color-mix(in srgb, var(--sc) 45%, transparent)); }
-.bc-card.small .bc-corner { font-size: 0.6rem; top: 3px; left: 3px; }
-.bc-card.small .bc-corner svg, .bc-card.small .bc-corner.br { display: none; }
-.bc-card.small .bc-center svg { width: 22px; height: 22px; }
-.bc-card.small .bc-center.figure { inset: 22% 14% 12%; }
-.bc-card.small .bc-center.figure b { font-size: 0.9rem; }
-.bc-card.small .bc-center.figure svg { width: 12px; height: 12px; }
 
 .bc-card.highlight { outline: 3px solid var(--gold); outline-offset: 2px; transform: scale(1.06); }
 button.bc-card { cursor: pointer; transition: transform 0.15s, box-shadow 0.15s; }

@@ -15,6 +15,7 @@ Apri http://localhost:5173. Il primo avvio installa le dipendenze (servizio `dep
 - `shared/` – regole dei giochi (pure, usate da client e server), protocollo, punti
 - `server/` – Node + Socket.IO: stanze, partite online autoritative, SQLite per le classifiche
 - `client/` – React + Vite + PWA
+  - le carte piacentine (`client/src/assets/piacentine/`) sono ritagliate da una scansione di pubblico dominio su Wikimedia Commons: fonte e licenza nel README della cartella
 
 ## Aggiungere un gioco
 

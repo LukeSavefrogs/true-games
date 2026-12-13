@@ -5,11 +5,6 @@
   --rm-3: light-dark(#c4870a, #ffd84d);
   /* Cards stay light even in dark theme, like real ones. */
   --rm-face: light-dark(#fffdf6, #f1ecdf);
-  --rm-ink: #2b2540;
-  --rm-denari: #c08a12;
-  --rm-coppe: #c23a2e;
-  --rm-spade: #2a5fa8;
-  --rm-bastoni: #2e7a34;
   --rm-w: clamp(44px, 13vw, 64px);
   width: 100%;
 }
@@ -17,34 +12,13 @@
 /* Cards */
 .rm-card {
   position: relative; display: inline-block; flex: 0 0 auto;
-  width: var(--rm-w); aspect-ratio: 50 / 76; padding: 0; border: none; background: none;
+  width: var(--rm-w); aspect-ratio: 5 / 8; padding: 0; border: none; background: none;
   border-radius: calc(var(--rm-w) * 0.1); box-shadow: 0 2px 4px rgb(0 0 0 / 0.25);
   transition: transform 0.15s, box-shadow 0.15s;
 }
-.rm-card svg { display: block; width: 100%; height: 100%; }
 .rm-card:disabled { opacity: 1; }
-.rm-face-bg { fill: var(--rm-face); stroke: color-mix(in srgb, var(--rm-ink) 30%, transparent); stroke-width: 0.8; }
-.rm-corner { font: 700 9px system-ui, sans-serif; fill: currentColor; }
-.rm-face.denari { color: var(--rm-denari); }
-.rm-face.coppe { color: var(--rm-coppe); }
-.rm-face.spade { color: var(--rm-spade); }
-.rm-face.bastoni { color: var(--rm-bastoni); }
-.rm-suit { fill: currentColor; stroke: color-mix(in srgb, currentColor 60%, #000); stroke-width: 0.8; }
-.rm-suit .rm-suit-line { fill: none; stroke: var(--rm-face); stroke-width: 1.2; }
-.rm-suit .rm-suit-dot { fill: var(--rm-face); stroke: none; }
-.rm-suit .rm-suit-stick { fill: none; stroke: currentColor; stroke-width: 4.4; stroke-linecap: round; }
-.rm-suit.bastoni circle { fill: color-mix(in srgb, currentColor 55%, #000); stroke: none; }
-.rm-figure { fill: color-mix(in srgb, currentColor 14%, var(--rm-face)); stroke: currentColor; stroke-width: 1; }
-.rm-figure-label { font: 800 15px system-ui, sans-serif; fill: var(--rm-ink); text-anchor: middle; }
 
-.rm-back {
-  display: block; width: 100%; height: 100%; border-radius: inherit;
-  border: 3px solid var(--rm-face);
-  background:
-    repeating-linear-gradient(45deg, transparent 0 5px, rgb(255 255 255 / 0.16) 5px 7px),
-    repeating-linear-gradient(-45deg, transparent 0 5px, rgb(255 255 255 / 0.16) 5px 7px),
-    linear-gradient(135deg, var(--accent), var(--accent-2));
-}
+.rm-back { display: block; width: 100%; height: 100%; border-radius: inherit; border-width: 3px; }
 
 .rm-card.pop { animation: rm-pop 0.35s ease-out; }
 @keyframes rm-pop { 0% { transform: scale(0.6) rotate(-6deg); opacity: 0; } 100% { transform: none; opacity: 1; } }
@@ -74,7 +48,7 @@
 
 .rm-pile {
   position: relative; display: grid; place-items: center; padding: 0; background: none; border: none;
-  width: var(--rm-w); aspect-ratio: 50 / 76; border-radius: calc(var(--rm-w) * 0.1);
+  width: var(--rm-w); aspect-ratio: 5 / 8; border-radius: calc(var(--rm-w) * 0.1);
 }
 .rm-pile:disabled { opacity: 1; }
 .rm-pile > .rm-card, .rm-pile > .rm-slot, .rm-pile-under { grid-area: 1 / 1; }
@@ -103,7 +77,7 @@
   background: radial-gradient(circle at 50% 30%, light-dark(#2f8a57, #1f5f3d), light-dark(#226a42, #143f29));
   box-shadow: inset 0 0 0 3px rgb(0 0 0 / 0.15);
 }
-.rm-deck { position: relative; flex: 0 0 auto; width: var(--rm-w); aspect-ratio: 50 / 76; }
+.rm-deck { position: relative; flex: 0 0 auto; width: var(--rm-w); aspect-ratio: 5 / 8; }
 .rm-deck .rm-slot { border-color: rgb(255 255 255 / 0.3); }
 .rm-table {
   flex: 1; display: flex; flex-wrap: wrap; gap: 0.45rem; align-content: flex-start; min-height: calc(var(--rm-w) * 1.52);
