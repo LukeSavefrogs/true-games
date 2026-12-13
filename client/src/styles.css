@@ -124,8 +124,9 @@ input:focus { outline: 2px solid var(--accent); border-color: transparent; }
   border-radius: 999px; border: 1px solid var(--line); background: var(--card); font-weight: 600;
 }
 .sort-toggle[aria-expanded='true'] { border-color: var(--accent); }
+/* Above the pinned players (15) and the chat button (20). */
 .sort-list {
-  position: absolute; right: 0; top: calc(100% + 0.4rem); z-index: 10; min-width: 12rem;
+  position: absolute; right: 0; top: calc(100% + 0.4rem); z-index: 30; min-width: 12rem;
   display: flex; flex-direction: column; padding: 0.3rem;
   background: var(--card); border: 1px solid var(--line); border-radius: 12px;
   box-shadow: 0 8px 24px rgb(0 0 0 / 0.18);
