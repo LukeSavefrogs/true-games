@@ -1,8 +1,9 @@
 .ludo-area {
-  --ludo-0: light-dark(#e0453f, #ff6b6b);
-  --ludo-1: light-dark(#17a34a, #4ade80);
-  --ludo-2: light-dark(#d39a0b, #ffd84d);
-  --ludo-3: light-dark(#2f6fe4, #5ca8ff);
+  /* Watercolor red, green, yellow and blue, as in the Ludo illustration. */
+  --ludo-0: light-dark(#e0646a, #ff9a9e);
+  --ludo-1: light-dark(#3a9e68, #86ddaa);
+  --ludo-2: light-dark(#d6a227, #f5d06b);
+  --ludo-3: light-dark(#4f84d4, #94bcff);
 }
 .ludo-area .c0 { --c: var(--ludo-0); }
 .ludo-area .c1 { --c: var(--ludo-1); }
@@ -24,9 +25,9 @@
 
 .ludo-token {
   position: absolute; width: 5.2%; aspect-ratio: 1; padding: 0; transform: translate(-50%, -50%);
-  border-radius: 50%; border: 2px solid color-mix(in srgb, var(--c) 55%, #000);
+  border-radius: 50%; border: 2px solid color-mix(in srgb, var(--c) 55%, var(--ink));
   background: radial-gradient(circle at 35% 30%, color-mix(in srgb, var(--c) 45%, #fff) 0 18%, var(--c) 55%);
-  box-shadow: 0 2px 3px rgb(0 0 0 / 0.35);
+  box-shadow: 0 2px 3px rgb(45 40 67 / 0.35);
   transition: left 0.11s linear, top 0.11s linear, width 0.15s;
 }
 .ludo-token.small { width: 4%; }
@@ -38,7 +39,7 @@
 .ludo-dice {
   width: 58px; height: 58px; padding: 9px; border-radius: 14px; display: grid;
   grid-template-columns: repeat(3, 1fr); grid-template-rows: repeat(3, 1fr); place-items: center;
-  background: var(--card); border: 3px solid var(--c); box-shadow: 0 3px 0 color-mix(in srgb, var(--c) 60%, #000);
+  background: var(--card); border: 3px solid var(--c); box-shadow: 0 3px 0 color-mix(in srgb, var(--c) 60%, var(--ink));
 }
 .ludo-dice span { width: 9px; height: 9px; border-radius: 50%; }
 .ludo-dice .pip { background: var(--text); }
