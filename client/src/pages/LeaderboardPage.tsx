@@ -2,6 +2,7 @@ import type { LeaderboardRow, PlayerStats } from '@veroplay/shared';
 import { Medal, Trophy } from 'lucide-react';
 import { useEffect, useState } from 'react';
 import { Link } from 'react-router';
+import { Avatar } from '../components/Avatar';
 import { findGame, gameList } from '../games';
 import { useAccount } from '../net/account';
 import { request } from '../net/socket';
@@ -70,7 +71,11 @@ export function LeaderboardPage() {
                 {rows.map((r, i) => (
                   <tr key={r.playerId} className={r.playerId === stats?.playerId ? 'me' : ''}>
                     <td>{i < 3 ? <Medal size={20} className={`medal medal-${i + 1}`} /> : i + 1}</td>
-                    <td>{r.name}</td>
+                    <td>
+                      <span className="player-cell">
+                        <Avatar id={r.avatar} name={r.name} size={28} /> {r.name}
+                      </span>
+                    </td>
                     <td><b>{r.points}</b></td>
                     <td className="muted">{r.wins}/{r.draws}/{r.losses}</td>
                   </tr>
