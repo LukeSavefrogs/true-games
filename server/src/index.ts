@@ -4,7 +4,7 @@ import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import express from 'express';
 import { Server } from 'socket.io';
-import { isGameId, type Ack, type ClientToServer, type ServerToClient } from '@veroplay/shared';
+import { isGameId, msg, type Ack, type ClientToServer, type ServerToClient } from '@veroplay/shared';
 import { authRouter, guestId, isValidToken, resolvePlayer } from './auth';
 import { ENVIRONMENT } from './env';
 import {
@@ -113,7 +113,7 @@ io.on('connection', (socket) => {
       if (account) return { ok: true, name: account.username, avatar: account.avatar };
       const name = cleanName(raw);
       if (await isUsername(name)) {
-        return { ok: false, error: `"${name}" è il nome di un account: accedi o scegli un altro nome` };
+        return { ok: false, error: msg('"{name}" è il nome di un account: accedi o scegli un altro nome'), params: { name } };
       }
       return { ok: true, name, avatar: null };
     } catch (e) {
@@ -169,17 +169,17 @@ io.on('connection', (socket) => {
 
   socket.on('room:options', (p, ack) => {
     const error = lobby.setOptions(playerId, p?.options);
-    reply(ack, error ? { ok: false, error } : { ok: true });
+    reply<object>(ack, error ? { ok: false, error } : { ok: true });
   });
 
   socket.on('game:start', (ack) => {
     const error = lobby.start(playerId);
-    reply(ack, error ? { ok: false, error } : { ok: true });
+    reply<object>(ack, error ? { ok: false, error } : { ok: true });
   });
 
   socket.on('game:move', (move, ack) => {
     const error = lobby.move(playerId, move);
-    reply(ack, error ? { ok: false, error } : { ok: true });
+    reply<object>(ack, error ? { ok: false, error } : { ok: true });
   });
 
   socket.on('stats:leaderboard', async (p, ack) => {
@@ -188,7 +188,7 @@ io.on('connection', (socket) => {
       reply(ack, { ok: true, rows: await leaderboard(gameId) });
     } catch (e) {
       console.error('Leaderboard unavailable', e);
-      reply(ack, { ok: false, error: 'Classifica non disponibile' });
+      reply(ack, { ok: false, error: msg('Classifica non disponibile') });
     }
   });
 
@@ -197,7 +197,7 @@ io.on('connection', (socket) => {
       reply(ack, { ok: true, stats: await playerStats(playerId) });
     } catch (e) {
       console.error('Stats unavailable', e);
-      reply(ack, { ok: false, error: 'Statistiche non disponibili' });
+      reply(ack, { ok: false, error: msg('Statistiche non disponibili') });
     }
   });
 
@@ -206,18 +206,18 @@ io.on('connection', (socket) => {
       reply(ack, { ok: true, prefs: await catalogPrefs(playerId) });
     } catch (e) {
       console.error('Catalog prefs unavailable', e);
-      reply(ack, { ok: false, error: 'Preferiti non disponibili' });
+      reply(ack, { ok: false, error: msg('Preferiti non disponibili') });
     }
   });
 
   socket.on('catalog:favorite', async (p, ack) => {
-    if (!isGameId(p?.gameId) || typeof p?.favorite !== 'boolean') return reply(ack, { ok: false, error: 'Gioco non valido' });
+    if (!isGameId(p?.gameId) || typeof p?.favorite !== 'boolean') return reply(ack, { ok: false, error: msg('Gioco non valido') });
     try {
       await setFavorite(playerId, p.gameId, p.favorite);
       reply(ack, { ok: true });
     } catch (e) {
       console.error('Saving favorite failed', e);
-      reply(ack, { ok: false, error: 'Preferito non salvato, riprova' });
+      reply(ack, { ok: false, error: msg('Preferito non salvato, riprova') });
     }
   });
 

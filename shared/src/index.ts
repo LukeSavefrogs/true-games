@@ -1,4 +1,5 @@
 export * from './game';
+export * from './i18n';
 export * from './points';
 export * from './avatars';
 export * from './registry';

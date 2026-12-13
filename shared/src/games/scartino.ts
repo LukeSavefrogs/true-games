@@ -1,3 +1,4 @@
+import { msg } from '../i18n';
 import type { GameOption, GameOptions, GameResult, MoveCheck, PlayerId, TurnBasedGame } from '../game';
 
 /**
@@ -34,20 +35,20 @@ export interface ScartinoRules {
 export const SCARTINO_OPTIONS: readonly GameOption[] = [
   {
     id: 'freeDraw',
-    label: 'Pesca libera',
-    description: 'Puoi pescare anche se hai una carta da giocare.',
+    label: msg('Pesca libera'),
+    description: msg('Puoi pescare anche se hai una carta da giocare.'),
     default: false,
   },
   {
     id: 'stacking',
-    label: 'Accumulo',
-    description: 'Rispondi a un Pesca 2 con un Pesca 2 e a un +4 con un +4: chi non risponde pesca il totale e salta il turno.',
+    label: msg('Accumulo'),
+    description: msg('Rispondi a un Pesca 2 con un Pesca 2 e a un +4 con un +4: chi non risponde pesca il totale e salta il turno.'),
     default: false,
   },
   {
     id: 'twinCard',
-    label: 'Carta gemella',
-    description: 'Chi ha una carta identica a quella appena scartata può giocarla subito, anche fuori turno: il gioco riprende da lui.',
+    label: msg('Carta gemella'),
+    description: msg('Chi ha una carta identica a quella appena scartata può giocarla subito, anche fuori turno: il gioco riprende da lui.'),
     default: false,
   },
 ];
@@ -266,10 +267,10 @@ function discardExtras(
 ): { error: string; extras?: undefined } | { error?: undefined; extras: { color?: number; call?: boolean } } {
   let color: number | undefined;
   if (isWild(card)) {
-    if (!isIndex(m.color, SCARTINO_COLORS)) return { error: 'Scegli un colore' };
+    if (!isIndex(m.color, SCARTINO_COLORS)) return { error: msg('Scegli un colore') };
     color = m.color;
   }
-  if (m.call !== undefined && typeof m.call !== 'boolean') return { error: 'Mossa non valida' };
+  if (m.call !== undefined && typeof m.call !== 'boolean') return { error: msg('Mossa non valida') };
   return { extras: { ...(color !== undefined && { color }), ...(m.call === true && { call: true }) } };
 }
 
@@ -316,64 +317,64 @@ export const scartino: TurnBasedGame<ScartinoState, ScartinoMove> = {
   currentPlayer: (s) => (s.winner !== null ? null : s.players[s.turn]),
 
   checkMove(s, move, player) {
-    if (s.winner !== null) return fail('La partita è finita');
+    if (s.winner !== null) return fail(msg('La partita è finita'));
     const me = s.players.indexOf(player);
-    if (me < 0) return fail('Non partecipi a questa partita');
-    if (typeof move !== 'object' || move === null) return fail('Mossa non valida');
+    if (me < 0) return fail(msg('Non partecipi a questa partita'));
+    if (typeof move !== 'object' || move === null) return fail(msg('Mossa non valida'));
     const m = move as Record<string, unknown>;
     const hand = s.hands[me];
 
     switch (m.type) {
       case 'call':
-        if (s.called[me]) return fail('Hai già detto Scartino!');
+        if (s.called[me]) return fail(msg('Hai già detto Scartino!'));
         if (hand.length === 1 || (hand.length === 2 && s.turn === me)) return { ok: true, move: { type: 'call' } };
-        return fail('Puoi dire Scartino! solo quando ti resta una carta');
+        return fail(msg('Puoi dire Scartino! solo quando ti resta una carta'));
 
       case 'catch': {
-        if (!isIndex(m.target, s.players.length) || m.target === me) return fail('Giocatore non valido');
-        if (!s.exposed[m.target]) return fail('Non puoi coglierlo adesso');
+        if (!isIndex(m.target, s.players.length) || m.target === me) return fail(msg('Giocatore non valido'));
+        if (!s.exposed[m.target]) return fail(msg('Non puoi coglierlo adesso'));
         return { ok: true, move: { type: 'catch', target: m.target } };
       }
 
       case 'twin': {
-        if (!s.rules.twinCard) return fail('La carta gemella non è attiva');
-        if (s.twinFrom === null) return fail('Troppo tardi per la carta gemella');
-        if (s.twinFrom === me) return fail("Hai appena scartato tu");
+        if (!s.rules.twinCard) return fail(msg('La carta gemella non è attiva'));
+        if (s.twinFrom === null) return fail(msg('Troppo tardi per la carta gemella'));
+        if (s.twinFrom === me) return fail(msg("Hai appena scartato tu"));
         const card = hand.find((c) => c.id === m.card);
-        if (!card) return fail('Non hai questa carta');
-        if (!sameCard(card, top(s))) return fail('La carta non è identica a quella scartata');
+        if (!card) return fail(msg('Non hai questa carta'));
+        if (!sameCard(card, top(s))) return fail(msg('La carta non è identica a quella scartata'));
         const r = discardExtras(card, m);
         if (r.error) return fail(r.error);
         return { ok: true, move: { type: 'twin', card: card.id, ...r.extras } };
       }
     }
 
-    if (s.turn !== me) return fail('Non è il tuo turno');
+    if (s.turn !== me) return fail(msg('Non è il tuo turno'));
     switch (m.type) {
       case 'draw':
-        if (s.drawn !== null) return fail('Hai già pescato: gioca la carta o passa');
+        if (s.drawn !== null) return fail(msg('Hai già pescato: gioca la carta o passa'));
         if (s.pending === 0 && !s.rules.freeDraw && hand.some((c) => scartinoCanPlay(c, top(s), s.color))) {
-          return fail('Hai una carta da giocare');
+          return fail(msg('Hai una carta da giocare'));
         }
         return { ok: true, move: { type: 'draw' } };
 
       case 'pass':
-        if (s.drawn === null) return fail('Puoi passare solo dopo aver pescato');
+        if (s.drawn === null) return fail(msg('Puoi passare solo dopo aver pescato'));
         return { ok: true, move: { type: 'pass' } };
 
       case 'play': {
         const card = hand.find((c) => c.id === m.card);
-        if (!card) return fail('Non hai questa carta');
-        if (s.drawn !== null && card.id !== s.drawn) return fail('Puoi giocare solo la carta pescata');
+        if (!card) return fail(msg('Non hai questa carta'));
+        if (s.drawn !== null && card.id !== s.drawn) return fail(msg('Puoi giocare solo la carta pescata'));
         if (!canPlayNow(s, card, top(s))) {
-          return fail(s.pending > 0 ? 'Rispondi con la stessa carta o pesca' : 'Questa carta non si può scartare');
+          return fail(s.pending > 0 ? msg('Rispondi con la stessa carta o pesca') : msg('Questa carta non si può scartare'));
         }
         const r = discardExtras(card, m);
         if (r.error) return fail(r.error);
         return { ok: true, move: { type: 'play', card: card.id, ...r.extras } };
       }
     }
-    return fail('Mossa non valida');
+    return fail(msg('Mossa non valida'));
   },
 
   applyMove(prev, move, player) {

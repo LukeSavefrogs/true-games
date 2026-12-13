@@ -1,3 +1,5 @@
+import { msg } from './i18n';
+
 /*
  * Profile avatars: 5 free for everyone, the others unlocked by playing.
  * The catalogue lives here so the client shows the same rules the server
@@ -20,14 +22,14 @@ export type Unlock =
   | { kind: 'games'; count: number }
   | { kind: 'wins'; count: number }
   | { kind: 'playtime'; minutes: number }
-  /** Completing a mission; `label` is shown to players until they do. */
+  /** Completing a mission; `label` (Italian, wrapped in `msg()`) is shown to players until they do. */
   | { kind: 'mission'; missionId: string; label: string };
 
 export type AvatarTheme = 'dadi' | 'carte' | 'trofei' | 'mascotte' | 'animali';
 
 export interface AvatarDef<Id extends string = string> {
   id: Id;
-  /** Shown to players (Italian). */
+  /** Shown to players: Italian, translated by the client. */
   name: string;
   theme: AvatarTheme;
   unlock: Unlock;
@@ -43,32 +45,32 @@ const free: Unlock = { kind: 'free' };
 
 export const AVATARS = [
   // Base set, available from the start.
-  def('dado', 'Dado', 'dadi', free),
-  def('cuori', 'Cuori', 'carte', free),
-  def('gatto', 'Gatto', 'animali', free),
-  def('cane', 'Cane', 'animali', free),
-  def('stella', 'Stella', 'trofei', free),
+  def('dado', msg('Dado'), 'dadi', free),
+  def('cuori', msg('Cuori'), 'carte', free),
+  def('gatto', msg('Gatto'), 'animali', free),
+  def('cane', msg('Cane'), 'animali', free),
+  def('stella', msg('Stella'), 'trofei', free),
   // Games played.
-  def('pulcino', 'Pulcino', 'animali', { kind: 'games', count: 5 }),
-  def('fiori', 'Fiori', 'carte', { kind: 'games', count: 10 }),
-  def('jolly', 'Jolly', 'carte', { kind: 'games', count: 25 }),
-  def('quadri', 'Quadri', 'carte', { kind: 'games', count: 50 }),
-  def('picche', 'Picche', 'carte', { kind: 'games', count: 100 }),
-  def('lupo', 'Lupo', 'animali', { kind: 'games', count: 150 }),
-  def('corona', 'Corona', 'trofei', { kind: 'games', count: 250 }),
+  def('pulcino', msg('Pulcino'), 'animali', { kind: 'games', count: 5 }),
+  def('fiori', msg('Fiori'), 'carte', { kind: 'games', count: 10 }),
+  def('jolly', msg('Jolly'), 'carte', { kind: 'games', count: 25 }),
+  def('quadri', msg('Quadri'), 'carte', { kind: 'games', count: 50 }),
+  def('picche', msg('Picche'), 'carte', { kind: 'games', count: 100 }),
+  def('lupo', msg('Lupo'), 'animali', { kind: 'games', count: 150 }),
+  def('corona', msg('Corona'), 'trofei', { kind: 'games', count: 250 }),
   // Wins.
-  def('medaglia', 'Medaglia', 'trofei', { kind: 'wins', count: 10 }),
-  def('criceto', 'Criceto', 'animali', { kind: 'wins', count: 25 }),
-  def('coccarda', 'Coccarda', 'trofei', { kind: 'wins', count: 50 }),
-  def('aquila', 'Aquila', 'animali', { kind: 'wins', count: 75 }),
-  def('trofeo', 'Trofeo', 'trofei', { kind: 'wins', count: 100 }),
+  def('medaglia', msg('Medaglia'), 'trofei', { kind: 'wins', count: 10 }),
+  def('criceto', msg('Criceto'), 'animali', { kind: 'wins', count: 25 }),
+  def('coccarda', msg('Coccarda'), 'trofei', { kind: 'wins', count: 50 }),
+  def('aquila', msg('Aquila'), 'animali', { kind: 'wins', count: 75 }),
+  def('trofeo', msg('Trofeo'), 'trofei', { kind: 'wins', count: 100 }),
   // Time played.
-  def('coniglio', 'Coniglio', 'animali', { kind: 'playtime', minutes: 30 }),
-  def('delfino', 'Delfino', 'animali', { kind: 'playtime', minutes: 60 }),
-  def('uccellino', 'Uccellino', 'animali', { kind: 'playtime', minutes: 2 * 60 }),
-  def('tartaruga', 'Tartaruga', 'animali', { kind: 'playtime', minutes: 5 * 60 }),
-  def('robot', 'Robot', 'mascotte', { kind: 'playtime', minutes: 10 * 60 }),
-  def('fantasma', 'Fantasma', 'mascotte', { kind: 'playtime', minutes: 24 * 60 }),
+  def('coniglio', msg('Coniglio'), 'animali', { kind: 'playtime', minutes: 30 }),
+  def('delfino', msg('Delfino'), 'animali', { kind: 'playtime', minutes: 60 }),
+  def('uccellino', msg('Uccellino'), 'animali', { kind: 'playtime', minutes: 2 * 60 }),
+  def('tartaruga', msg('Tartaruga'), 'animali', { kind: 'playtime', minutes: 5 * 60 }),
+  def('robot', msg('Robot'), 'mascotte', { kind: 'playtime', minutes: 10 * 60 }),
+  def('fantasma', msg('Fantasma'), 'mascotte', { kind: 'playtime', minutes: 24 * 60 }),
 ] as const;
 
 export type AvatarId = (typeof AVATARS)[number]['id'];
@@ -98,27 +100,3 @@ export function isUnlocked(unlock: Unlock, p: Progress) {
   return current >= target;
 }
 
-/** `90` -> "1 ora e 30 minuti". */
-export function formatMinutes(minutes: number) {
-  const h = Math.floor(minutes / 60);
-  const m = minutes % 60;
-  const hours = h === 1 ? '1 ora' : `${h} ore`;
-  const mins = m === 1 ? '1 minuto' : `${m} minuti`;
-  return h === 0 ? mins : m === 0 ? hours : `${hours} e ${mins}`;
-}
-
-/** How to unlock, for players (Italian). */
-export function unlockHint(unlock: Unlock): string {
-  switch (unlock.kind) {
-    case 'free':
-      return 'Disponibile per tutti';
-    case 'games':
-      return `Gioca ${unlock.count} partite online`;
-    case 'wins':
-      return `Vinci ${unlock.count} partite online`;
-    case 'playtime':
-      return `Gioca online per ${formatMinutes(unlock.minutes)}`;
-    case 'mission':
-      return unlock.label;
-  }
-}

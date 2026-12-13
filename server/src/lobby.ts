@@ -3,6 +3,7 @@ import {
   defaultOptions,
   getGame,
   isGameId,
+  msg,
   type GameId,
   type GameResult,
   type PlayerId,
@@ -101,7 +102,7 @@ export class Lobby {
   }
 
   create(playerId: PlayerId, socketId: string, name: unknown, avatar: string | null, gameId: unknown): Result<Room> {
-    if (!isGameId(gameId)) return fail('Gioco sconosciuto');
+    if (!isGameId(gameId)) return fail(msg('Gioco sconosciuto'));
     this.leave(playerId);
     const room = new Room(this.newCode(), gameId, playerId);
     this.rooms.set(room.code, room);
@@ -110,9 +111,9 @@ export class Lobby {
   }
 
   join(playerId: PlayerId, socketId: string, name: unknown, avatar: string | null, code: unknown): Result<Room> {
-    if (typeof code !== 'string') return fail('Codice non valido');
+    if (typeof code !== 'string') return fail(msg('Codice non valido'));
     const room = this.rooms.get(code.trim().toUpperCase());
-    if (!room) return fail('Stanza non trovata');
+    if (!room) return fail(msg('Stanza non trovata'));
 
     const existing = room.player(playerId);
     if (existing) {
@@ -122,8 +123,8 @@ export class Lobby {
       this.hooks.changed(room);
       return ok(room);
     }
-    if (room.status === 'playing') return fail('Partita già in corso');
-    if (room.players.length >= room.game.maxPlayers) return fail('La stanza è piena');
+    if (room.status === 'playing') return fail(msg('Partita già in corso'));
+    if (room.players.length >= room.game.maxPlayers) return fail(msg('La stanza è piena'));
 
     this.leave(playerId);
     this.addPlayer(room, playerId, socketId, name, avatar);
@@ -131,9 +132,9 @@ export class Lobby {
   }
 
   watch(socketId: string, code: unknown): Result<Room> {
-    if (typeof code !== 'string') return fail('Codice non valido');
+    if (typeof code !== 'string') return fail(msg('Codice non valido'));
     const room = this.rooms.get(code.trim().toUpperCase());
-    if (!room) return fail('Stanza non trovata');
+    if (!room) return fail(msg('Stanza non trovata'));
     this.unwatch(socketId);
     room.spectators.add(socketId);
     this.spectatorRoom.set(socketId, room);

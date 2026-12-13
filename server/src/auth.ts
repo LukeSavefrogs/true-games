@@ -1,6 +1,6 @@
 import { createHash, randomBytes, scrypt as scryptCb, timingSafeEqual, type ScryptOptions } from 'node:crypto';
 import express, { type Request, type Response } from 'express';
-import { getAvatar, isUnlocked, type Account } from '@veroplay/shared';
+import { getAvatar, isUnlocked, msg, type Account } from '@veroplay/shared';
 import {
   accountById,
   accountByLogin,
@@ -76,16 +76,16 @@ const dummyHash = hashPassword(randomBytes(16).toString('hex'));
 
 const USERNAME = /^[a-zA-Z0-9_]{3,20}$/;
 const EMAIL = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
-const USERNAME_ERROR = 'Il nome utente deve avere 3-20 caratteri tra lettere, numeri e _';
+const USERNAME_ERROR = msg('Il nome utente deve avere 3-20 caratteri tra lettere, numeri e _');
 
 function validate(body: Record<string, unknown>) {
   const username = typeof body.username === 'string' ? body.username.trim() : '';
   const email = typeof body.email === 'string' ? body.email.trim().toLowerCase() : '';
   const password = typeof body.password === 'string' ? body.password : '';
   if (!USERNAME.test(username)) return { error: USERNAME_ERROR };
-  if (email.length > 254 || !EMAIL.test(email)) return { error: 'Email non valida' };
-  if (password.length < 8) return { error: 'La password deve avere almeno 8 caratteri' };
-  if (password.length > 200) return { error: 'Password troppo lunga' };
+  if (email.length > 254 || !EMAIL.test(email)) return { error: msg('Email non valida') };
+  if (password.length < 8) return { error: msg('La password deve avere almeno 8 caratteri') };
+  if (password.length > 200) return { error: msg('Password troppo lunga') };
   return { username, email, password };
 }
 
@@ -135,7 +135,7 @@ authRouter.use(express.json({ limit: '10kb' }));
 /** Current account (null for guests). */
 authRouter.get('/me', async (req, res) => {
   const token = bearer(req);
-  if (!token) return fail(res, 401, 'Token mancante');
+  if (!token) return fail(res, 401, msg('Token mancante'));
   const userId = await sessionUser(sha256(token));
   const account: Account | null = userId ? await accountById(userId) : null;
   res.json({ ok: true, account });
@@ -144,20 +144,20 @@ authRouter.get('/me', async (req, res) => {
 /** Turns the current guest (and its points) into an account. */
 authRouter.post('/register', async (req, res) => {
   const token = bearer(req);
-  if (!token) return fail(res, 401, 'Token mancante');
+  if (!token) return fail(res, 401, msg('Token mancante'));
   const input = validate(req.body ?? {});
   if ('error' in input) return fail(res, 400, input.error!);
-  if (await sessionUser(sha256(token))) return fail(res, 409, 'Hai già un account: esci prima di crearne un altro');
+  if (await sessionUser(sha256(token))) return fail(res, 409, msg('Hai già un account: esci prima di crearne un altro'));
   const id = await resolvePlayer(token);
   // A token that already created an account (and logged out) can't make another:
   // the official client switches to a new token on logout.
-  if (id !== guestId(token)) return fail(res, 409, 'Ricarica la pagina e riprova');
+  if (id !== guestId(token)) return fail(res, 409, msg('Ricarica la pagina e riprova'));
   const ip = req.ip ?? '';
-  if (registrations.blocked(ip)) return fail(res, 429, 'Troppe registrazioni: riprova più tardi');
+  if (registrations.blocked(ip)) return fail(res, 429, msg('Troppe registrazioni: riprova più tardi'));
 
   const taken = await accountTaken(input.username, input.email);
-  if (taken.username) return fail(res, 409, 'Nome utente già in uso');
-  if (taken.email) return fail(res, 409, 'Email già registrata');
+  if (taken.username) return fail(res, 409, msg('Nome utente già in uso'));
+  if (taken.email) return fail(res, 409, msg('Email già registrata'));
 
   registrations.hit(ip);
   let account: Account;
@@ -167,7 +167,7 @@ authRouter.post('/register', async (req, res) => {
   } catch (e) {
     // Lost a race with another registration using the same name or email.
     console.error('Registration failed', e);
-    return fail(res, 409, 'Nome utente o email già in uso');
+    return fail(res, 409, msg('Nome utente o email già in uso'));
   }
   res.json({ ok: true, account });
 });
@@ -177,13 +177,13 @@ authRouter.post('/login', async (req, res) => {
   const login = typeof req.body?.login === 'string' ? req.body.login.trim() : '';
   const password = typeof req.body?.password === 'string' ? req.body.password : '';
   if (!login || !password || login.length > 254 || password.length > 200) {
-    return fail(res, 400, 'Inserisci nome utente o email e password');
+    return fail(res, 400, msg('Inserisci nome utente o email e password'));
   }
 
   const ip = req.ip ?? '';
   const key = `${ip}|${sha256(login.toLowerCase())}`;
   if (ipFailures.blocked(ip) || loginFailures.blocked(key)) {
-    return fail(res, 429, 'Troppi tentativi: riprova tra qualche minuto');
+    return fail(res, 429, msg('Troppi tentativi: riprova tra qualche minuto'));
   }
 
   const account = await accountByLogin(login);
@@ -191,7 +191,7 @@ authRouter.post('/login', async (req, res) => {
   if (!account || !ok) {
     loginFailures.hit(key);
     ipFailures.hit(ip);
-    return fail(res, 401, 'Credenziali non valide');
+    return fail(res, 401, msg('Credenziali non valide'));
   }
   loginFailures.clear(key);
 
@@ -206,19 +206,19 @@ authRouter.post('/username', async (req, res) => {
   const token = bearer(req);
   const userId = token ? await sessionUser(sha256(token)) : null;
   const account = userId ? await accountById(userId) : null;
-  if (!userId || !account) return fail(res, 401, 'Devi accedere per cambiare nome utente');
+  if (!userId || !account) return fail(res, 401, msg('Devi accedere per cambiare nome utente'));
 
   const username = typeof req.body?.username === 'string' ? req.body.username.trim() : '';
   if (!USERNAME.test(username)) return fail(res, 400, USERNAME_ERROR);
   // Changing only the case of your own name is allowed.
   if (username.toLowerCase() !== account.username.toLowerCase() && (await isUsername(username))) {
-    return fail(res, 409, 'Nome utente già in uso');
+    return fail(res, 409, msg('Nome utente già in uso'));
   }
   try {
     await renameAccount(userId, username);
   } catch (e) {
     console.error('Rename failed', e);
-    return fail(res, 409, 'Nome utente già in uso');
+    return fail(res, 409, msg('Nome utente già in uso'));
   }
   res.json({ ok: true, account: { ...account, username } satisfies Account });
 });
@@ -228,13 +228,13 @@ authRouter.post('/avatar', async (req, res) => {
   const token = bearer(req);
   const userId = token ? await sessionUser(sha256(token)) : null;
   const account = userId ? await accountById(userId) : null;
-  if (!userId || !account) return fail(res, 401, "Devi accedere per scegliere l'avatar");
+  if (!userId || !account) return fail(res, 401, msg("Devi accedere per scegliere l'avatar"));
 
   const id: unknown = req.body?.avatar;
   const avatar = id === null ? null : typeof id === 'string' ? getAvatar(id) : undefined;
-  if (avatar === undefined) return fail(res, 400, 'Avatar sconosciuto');
+  if (avatar === undefined) return fail(res, 400, msg('Avatar sconosciuto'));
   if (avatar && !isUnlocked(avatar.unlock, await playerProgress(userId))) {
-    return fail(res, 403, 'Avatar non ancora sbloccato');
+    return fail(res, 403, msg('Avatar non ancora sbloccato'));
   }
   await setAvatar(userId, avatar?.id ?? null);
   res.json({ ok: true, account: { ...account, avatar: avatar?.id ?? null } satisfies Account });
@@ -250,5 +250,5 @@ authRouter.post('/logout', async (req, res) => {
 // Database errors become a generic message instead of crashing the request.
 authRouter.use((err: unknown, _req: Request, res: Response, _next: express.NextFunction) => {
   console.error('Auth request failed', err);
-  fail(res, 500, 'Servizio non disponibile, riprova');
+  fail(res, 500, msg('Servizio non disponibile, riprova'));
 });
