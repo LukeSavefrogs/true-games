@@ -50,6 +50,9 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   catalogue, saved on the server for guests and accounts.
 - "Ordina" menu on the home page: newest first (default), A–Z or most played
   online.
+- Automated tests (Vitest) for the game rules, the CPU players and the
+  server rooms, run by GitHub Actions with the typecheck on every push and
+  pull request.
 
 ### Changed
 
