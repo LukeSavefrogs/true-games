@@ -3,8 +3,10 @@ import { useEffect, useRef } from 'react';
 import { Link, Navigate, NavLink, Route, Routes, useLocation, useParams } from 'react-router';
 import { Trophy } from 'lucide-react';
 import { AccountMenu } from './components/AccountMenu';
+import { ActiveGameBanner } from './components/ActiveGameBanner';
 import { InviteToasts } from './components/InviteToasts';
 import { useLang } from './i18n';
+import { leaveIdleRoom } from './net/activeGame';
 import { socket } from './net/socket';
 import { AccountPage } from './pages/AccountPage';
 import { FriendsPage } from './pages/FriendsPage';
@@ -37,6 +39,7 @@ export function App() {
       <AutoUpdate />
       <InviteToasts />
       <main>
+        <ActiveGameBanner />
         <Routes>
           <Route path="/" element={<WelcomePage />} />
           <Route path="/games" element={<Home />} />
@@ -63,6 +66,7 @@ export function App() {
  * On every (re)connection the server puts players back in their last room:
  * outside a room's page (and the spectator screen) leave it again, so a
  * closed game tab doesn't keep you seated (accounts stay connected everywhere).
+ * A game in progress in this tab is kept, to go back to it.
  */
 function useLeaveOutsideRooms() {
   const { pathname } = useLocation();
@@ -70,7 +74,7 @@ function useLeaveOutsideRooms() {
   path.current = pathname;
   useEffect(() => {
     const leave = () => {
-      if (!/^\/(room|watch|stanza)\//.test(path.current)) socket.emit('room:leave');
+      if (!/^\/(room|watch|stanza)\//.test(path.current)) leaveIdleRoom();
     };
     socket.on('connect', leave);
     return () => void socket.off('connect', leave);

@@ -9,6 +9,11 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Added
 
+- Going back during an online game asks first, as "Esci" does: leaving
+  interrupts the game for everyone.
+- A game in progress stays open while you look at other pages (e.g. the
+  leaderboard): a banner takes you back to it, or to its result if it
+  ended meanwhile.
 - Kaboo, the memory and bluff card game with French cards and jokers, for
   2 to 4 players online or against 1–3 computer players (easy, medium,
   hard). Look at 2 of your 4 face-down cards, use the powers of 7–8, 9–10
