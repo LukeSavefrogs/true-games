@@ -1,4 +1,5 @@
 import { getAvatar, type AvatarId } from '@veroplay/shared';
+import { t } from '../i18n';
 import type { ComponentType, CSSProperties, SVGProps } from 'react';
 // Noto Emoji by Google, Apache License 2.0: https://github.com/googlefonts/noto-emoji
 import Bird from '~icons/noto/bird';
@@ -72,7 +73,7 @@ export function Avatar({ id, name, size = 32, className = '' }: Props) {
     ...(look && { background: look.tint }),
   } as CSSProperties;
   return (
-    <span className={`avatar ${className}`} style={style} role="img" aria-label={def ? `Avatar ${def.name}` : name}>
+    <span className={`avatar ${className}`} style={style} role="img" aria-label={def ? t('Avatar {name}', { name: t(def.name) }) : name}>
       {look ? (
         <look.drawing width={Math.round(size * 0.68)} height={Math.round(size * 0.68)} aria-hidden />
       ) : (
