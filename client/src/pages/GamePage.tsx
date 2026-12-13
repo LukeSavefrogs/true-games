@@ -52,9 +52,9 @@ export function GamePage() {
       </h1>
       <p className="muted">{game.tagline}</p>
       {game.Rules && (
-        <p>
+        <div className="rules-row">
           <RulesButton Rules={game.Rules} title={game.name} />
-        </p>
+        </div>
       )}
 
       <section className="card stack">
