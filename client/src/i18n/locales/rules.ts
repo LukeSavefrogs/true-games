@@ -74,7 +74,7 @@ export default {
     'Carta gemella': 'Twin card',
     'Chi ha una carta identica a quella appena scartata può giocarla subito, anche fuori turno: il gioco riprende da lui.':
       'Whoever has a card identical to the one just discarded can play it at once, even out of turn: play continues from them.',
-    'Scegli un colore': 'Choose a color',
+    'Scegli un colore': 'Choose a colour',
     'Non partecipi a questa partita': "You're not playing in this game",
     'Hai già detto Scartino!': 'You already said Scartino!',
     'Puoi dire Scartino! solo quando ti resta una carta': 'You can say Scartino! only when you have one card left',
