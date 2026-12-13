@@ -2,14 +2,27 @@ import { t } from '@lingui/core/macro';
 import { BookOpen, X } from 'lucide-react';
 import { useRef, type ComponentType } from 'react';
 
-/** "Regole" button that opens the game's rules in a dialog. */
-export function RulesButton({ Rules, title }: { Rules: ComponentType; title: string }) {
+interface Props {
+  Rules: ComponentType;
+  title: string;
+  /** During a game: a small text link instead of the "Regole" button, so it doesn't take space. */
+  discreet?: boolean;
+}
+
+/** "Regole" button (or link) that opens the game's rules in a dialog. */
+export function RulesButton({ Rules, title, discreet = false }: Props) {
   const dialog = useRef<HTMLDialogElement>(null);
   return (
     <>
-      <button className="rules-btn" onClick={() => dialog.current?.showModal()}>
-        <BookOpen size={16} /> <span className="rules-label">{t`Regole`}</span>
-      </button>
+      {discreet ? (
+        <button className="rules-link" onClick={() => dialog.current?.showModal()} title={t`Regole: ${title}`}>
+          <BookOpen size={13} /> {t`Regole`}
+        </button>
+      ) : (
+        <button className="rules-btn" onClick={() => dialog.current?.showModal()}>
+          <BookOpen size={16} /> <span className="rules-label">{t`Regole`}</span>
+        </button>
+      )}
       <dialog
         ref={dialog}
         className="modal rules-modal"

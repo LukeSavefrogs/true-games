@@ -12,19 +12,25 @@ import scopaArt from '../assets/games/scopa.webp';
 import trisArt from '../assets/games/tris.webp';
 import { BriscolaLocal } from './briscola/BriscolaLocal';
 import { BriscolaOnline } from './briscola/BriscolaOnline';
+import { BriscolaRules } from './briscola/BriscolaRules';
 import { HangmanLocal } from './hangman/HangmanLocal';
 import { HangmanOnline } from './hangman/HangmanOnline';
 import { HangmanRules } from './hangman/HangmanRules';
 import { LudoLocal } from './ludo/LudoLocal';
 import { LudoOnline } from './ludo/LudoOnline';
+import { LudoRules } from './ludo/LudoRules';
 import { RubamazzoLocal } from './rubamazzo/RubamazzoLocal';
 import { RubamazzoOnline } from './rubamazzo/RubamazzoOnline';
+import { RubamazzoRules } from './rubamazzo/RubamazzoRules';
 import { ScopaLocal } from './scopa/ScopaLocal';
 import { ScopaOnline } from './scopa/ScopaOnline';
+import { ScopaRules } from './scopa/ScopaRules';
 import { ScartinoLocal } from './scartino/ScartinoLocal';
 import { ScartinoOnline } from './scartino/ScartinoOnline';
+import { ScartinoRules } from './scartino/ScartinoRules';
 import { TrisLocal } from './tris/TrisLocal';
 import { TrisOnline } from './tris/TrisOnline';
+import { TrisRules } from './tris/TrisRules';
 
 export type LocalMode = 'local' | 'cpu';
 
@@ -49,8 +55,8 @@ export interface GameUi {
   localModes: LocalMode[];
   Local: ComponentType<{ mode: LocalMode }>;
   Online: ComponentType<OnlineGameProps>;
-  /** Illustrated rules, shown before and during the game. */
-  Rules?: ComponentType;
+  /** Illustrated rules (goal, how to play, how to win), shown before and during the game. */
+  Rules: ComponentType;
 }
 
 // Every new game must also be added here, with its UI.
@@ -66,6 +72,7 @@ export const gameList: GameUi[] = [
     localModes: ['local', 'cpu'],
     Local: TrisLocal,
     Online: TrisOnline,
+    Rules: TrisRules,
   },
   {
     id: 'ludo',
@@ -78,6 +85,7 @@ export const gameList: GameUi[] = [
     localModes: ['local', 'cpu'],
     Local: LudoLocal,
     Online: LudoOnline,
+    Rules: LudoRules,
   },
   {
     id: 'rubamazzo',
@@ -90,6 +98,7 @@ export const gameList: GameUi[] = [
     localModes: ['local', 'cpu'],
     Local: RubamazzoLocal,
     Online: RubamazzoOnline,
+    Rules: RubamazzoRules,
   },
   {
     id: 'scopa',
@@ -102,6 +111,7 @@ export const gameList: GameUi[] = [
     localModes: ['local', 'cpu'],
     Local: ScopaLocal,
     Online: ScopaOnline,
+    Rules: ScopaRules,
   },
   {
     id: 'briscola',
@@ -114,6 +124,7 @@ export const gameList: GameUi[] = [
     localModes: ['local', 'cpu'],
     Local: BriscolaLocal,
     Online: BriscolaOnline,
+    Rules: BriscolaRules,
   },
   {
     id: 'scartino',
@@ -126,6 +137,7 @@ export const gameList: GameUi[] = [
     localModes: ['local', 'cpu'],
     Local: ScartinoLocal,
     Online: ScartinoOnline,
+    Rules: ScartinoRules,
   },
   {
     id: 'hangman',
