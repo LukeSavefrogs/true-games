@@ -5,7 +5,7 @@ import { Brain, Dices, GalleryHorizontalEnd, Grid3x3, HandGrab, Layers, PencilLi
 import type { ComponentType } from 'react';
 import briscolaArt from '../assets/games/briscola.webp';
 import hangmanArt from '../assets/games/hangman.webp';
-import kabooArt from '../assets/games/kaboo.svg';
+import kabooArt from '../assets/games/kaboo.webp';
 import ludoArt from '../assets/games/ludo.webp';
 import rubamazzoArt from '../assets/games/rubamazzo.webp';
 import scartinoArt from '../assets/games/scartino.webp';
