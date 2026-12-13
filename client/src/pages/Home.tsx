@@ -1,6 +1,7 @@
 import { useEffect } from 'react';
 import { Sparkles } from 'lucide-react';
 import { Link } from 'react-router';
+import { InstallBanner } from '../components/InstallBanner';
 import { gameList } from '../games';
 import { leaveRoom } from '../net/socket';
 
@@ -8,6 +9,7 @@ export function Home() {
   useEffect(leaveRoom, []);
   return (
     <>
+      <InstallBanner />
       <h1>A cosa giochiamo?</h1>
       <div className="game-grid">
         {gameList.map((g) => (

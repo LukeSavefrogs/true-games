@@ -11,7 +11,7 @@ export function UpdateBanner() {
   const { pathname } = useLocation();
   if (!ready || isBusy(pathname)) return null;
   return (
-    <div className="update-banner" role="status">
+    <div className="banner" role="status">
       <RefreshCw size={18} aria-hidden />
       <span>È disponibile una nuova versione di veroPlay.</span>
       <button className="btn primary" onClick={applyUpdate}>
