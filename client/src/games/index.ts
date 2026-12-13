@@ -4,7 +4,7 @@ import type { GameId, PlayerId, RoomView } from '@veroplay/shared';
 import { CircleDot, Dices, GalleryHorizontalEnd, Grid3x3, HandGrab, Layers, PencilLine, Spade, type LucideIcon } from 'lucide-react';
 import type { ComponentType } from 'react';
 import briscolaArt from '../assets/games/briscola.webp';
-import forza4Art from '../assets/games/forza4.svg';
+import forza4Art from '../assets/games/forza4.webp';
 import hangmanArt from '../assets/games/hangman.webp';
 import ludoArt from '../assets/games/ludo.webp';
 import rubamazzoArt from '../assets/games/rubamazzo.webp';
