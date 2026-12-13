@@ -1411,15 +1411,27 @@ msgstr "Idioma"
 msgid "Tema"
 msgstr "Tema"
 
-#: src/components/ActiveGameBanner.tsx:18
+#: src/components/ActiveGameBanner.tsx:21
+msgid "La tua partita di {game} è finita."
+msgstr "Tu partida de {game} ha terminado."
+
+#: src/components/ActiveGameBanner.tsx:22
+msgid "La tua partita è finita."
+msgstr "Tu partida ha terminado."
+
+#: src/components/ActiveGameBanner.tsx:24
 msgid "Hai una partita di {game} in corso."
 msgstr "Tienes una partida de {game} en curso."
 
-#: src/components/ActiveGameBanner.tsx:18
+#: src/components/ActiveGameBanner.tsx:25
 msgid "Hai una partita in corso."
 msgstr "Tienes una partida en curso."
 
-#: src/components/ActiveGameBanner.tsx:20
+#: src/components/ActiveGameBanner.tsx:28
+msgid "Vedi il risultato"
+msgstr "Ver el resultado"
+
+#: src/components/ActiveGameBanner.tsx:28
 msgid "Torna alla partita"
 msgstr "Volver a la partida"
 
@@ -1493,7 +1505,7 @@ msgid "Installa TRUESAVE per aprirlo come un'app, anche a schermo intero."
 msgstr "Instala TRUESAVE para abrirlo como una app, incluso a pantalla completa."
 
 #: src/components/InstallBanner.tsx:17
-#: src/pages/RoomPage.tsx:141
+#: src/pages/RoomPage.tsx:145
 msgid "Condividi"
 msgstr "Compartir"
 
@@ -1562,7 +1574,7 @@ msgid "Continua a giocare"
 msgstr "Seguir jugando"
 
 #: src/components/LeaveGameDialog.tsx:38
-#: src/pages/RoomPage.tsx:131
+#: src/pages/RoomPage.tsx:135
 msgid "Esci"
 msgstr "Salir"
 
@@ -3468,7 +3480,7 @@ msgid "Vince {name} con {n} carte!"
 msgstr "¡Gana {name} con {n} cartas!"
 
 #: src/games/rubamazzo/RubamazzoTable.tsx:118
-#: src/pages/RoomPage.tsx:154
+#: src/pages/RoomPage.tsx:158
 msgid "tu"
 msgstr "tú"
 
@@ -4454,71 +4466,71 @@ msgstr "Modo no disponible."
 msgid "Entra nella stanza"
 msgstr "Entrar en la sala"
 
-#: src/pages/RoomPage.tsx:67
+#: src/pages/RoomPage.tsx:71
 msgid "Gioca con me! Stanza {code}"
 msgstr "¡Juega conmigo! Sala {code}"
 
-#: src/pages/RoomPage.tsx:78
+#: src/pages/RoomPage.tsx:82
 msgid "Connessione alla stanza…"
 msgstr "Conectando a la sala…"
 
-#: src/pages/RoomPage.tsx:80
+#: src/pages/RoomPage.tsx:84
 msgid "Cambia nome"
 msgstr "Cambiar nombre"
 
-#: src/pages/RoomPage.tsx:82
+#: src/pages/RoomPage.tsx:86
 msgid "Torna indietro"
 msgstr "Volver"
 
-#: src/pages/RoomPage.tsx:107
+#: src/pages/RoomPage.tsx:111
 msgid "{pts, plural, one {+# punto} other {+# punti}}"
 msgstr "{pts, plural, one {+# punto} other {+# puntos}}"
 
 #. placeholder {0}: w.length
-#: src/pages/RoomPage.tsx:112
+#: src/pages/RoomPage.tsx:116
 msgid "{0, plural, one {Ha vinto {names}} other {Hanno vinto {names}}}"
 msgstr "{0, plural, one {Ha ganado {names}} other {Han ganado {names}}}"
 
-#: src/pages/RoomPage.tsx:122
+#: src/pages/RoomPage.tsx:126
 msgid "Non ci sono più abbastanza giocatori per la rivincita."
 msgstr "Ya no hay suficientes jugadores para la revancha."
 
-#: src/pages/RoomPage.tsx:138
+#: src/pages/RoomPage.tsx:142
 msgid "Apri lo schermo spettatore"
 msgstr "Abrir la pantalla de espectador"
 
-#: src/pages/RoomPage.tsx:146
+#: src/pages/RoomPage.tsx:150
 msgid "Connessione persa, riconnessione…"
 msgstr "Conexión perdida, reconectando…"
 
-#: src/pages/RoomPage.tsx:155
+#: src/pages/RoomPage.tsx:159
 #: src/pages/WatchPage.tsx:105
 msgid "Host"
 msgstr "Anfitrión"
 
-#: src/pages/RoomPage.tsx:156
+#: src/pages/RoomPage.tsx:160
 msgid "Squadra {n}"
 msgstr "Equipo {n}"
 
-#: src/pages/RoomPage.tsx:163
+#: src/pages/RoomPage.tsx:167
 msgid "In attesa…"
 msgstr "Esperando…"
 
 #. placeholder {0}: room.spectators
-#: src/pages/RoomPage.tsx:168
+#: src/pages/RoomPage.tsx:172
 msgid "{0, plural, one {# schermo spettatore} other {# schermi spettatore}}"
 msgstr "{0, plural, one {# pantalla de espectador} other {# pantallas de espectador}}"
 
-#: src/pages/RoomPage.tsx:180
+#: src/pages/RoomPage.tsx:184
 msgid "Inizia la partita"
 msgstr "Empezar la partida"
 
-#: src/pages/RoomPage.tsx:182
+#: src/pages/RoomPage.tsx:186
 #: src/pages/WatchPage.tsx:48
 msgid "In attesa che l'host avvii la partita…"
 msgstr "Esperando a que el anfitrión empiece la partida…"
 
-#: src/pages/RoomPage.tsx:186
+#: src/pages/RoomPage.tsx:190
 msgid "Condividi il codice <0>{code}</0> per invitare qualcuno."
 msgstr "Comparte el código <0>{code}</0> para invitar a alguien."
 
