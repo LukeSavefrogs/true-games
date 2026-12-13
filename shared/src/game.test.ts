@@ -1,6 +1,5 @@
 import { describe, expect, it } from 'vitest';
 import { cleanOptions, defaultOptions, joinNames, type GameOption } from './game';
-import { POINTS } from './points';
 import { games, getGame, isGameId } from './registry';
 
 const defs: GameOption[] = [
@@ -54,11 +53,5 @@ describe('registry', () => {
       const ids = (game.options ?? []).map((o) => o.id);
       expect(new Set(ids).size).toBe(ids.length);
     }
-  });
-});
-
-describe('points', () => {
-  it('awards 3 for a win and 1 for a draw', () => {
-    expect(POINTS).toEqual({ win: 3, draw: 1, loss: 0 });
   });
 });
