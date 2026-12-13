@@ -500,7 +500,7 @@ main:has(.reactions) { padding-bottom: 5rem; }
   margin: 0 !important; display: flex; flex-direction: column; align-items: center; gap: 0.25rem; text-align: center;
   padding: 0.5rem 0.4rem; border-radius: 10px; background: var(--bg-2); font-size: 0.85rem; line-height: 1.3;
 }
-.rules-tiles svg { color: var(--accent); }
+.rules-tiles > li > svg { color: var(--accent); }
 .rules-points { display: flex; flex-direction: column; align-items: center; gap: 0.15rem; font-size: 0.8rem; font-weight: 700; }
 .rules-tris { display: grid; grid-template-columns: repeat(3, 22px); gap: 2px; padding: 2px; border-radius: 6px; background: var(--line); }
 .rules-tris span { display: grid; place-items: center; width: 22px; height: 22px; border-radius: 4px; background: var(--card); }
