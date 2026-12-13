@@ -2,7 +2,7 @@ import { useEffect, useLayoutEffect, useRef, type ReactNode } from 'react';
 import './motion.css';
 
 /** How long a card takes to fly from one place to another. */
-const FLIGHT_MS = 520;
+const FLIGHT_MS = 680;
 /** Pause between cards flying from the same move (e.g. a deal). */
 const STAGGER_MS = 70;
 /** Moves inside the same zone shorter than this are ignored (hover, selection…). */
