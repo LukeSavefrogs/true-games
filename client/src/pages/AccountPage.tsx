@@ -4,6 +4,7 @@ import { useEffect, useRef, useState, type FormEvent } from 'react';
 import { useNavigate } from 'react-router';
 import { Avatar } from '../components/Avatar';
 import { AvatarPicker } from '../components/AvatarPicker';
+import { LevelBar } from '../components/Level';
 import { PasswordInput } from '../components/PasswordInput';
 import { findGame } from '../games';
 import { changeUsername, login, logout, register, useAccount } from '../net/account';
@@ -79,6 +80,7 @@ function Profile({ account }: { account: Account }) {
                 ? `#${total.rank} in classifica · ${total.points} punti`
                 : 'Gioca una partita online per entrare in classifica'}
           </p>
+          {stats && <LevelBar points={total?.points ?? 0} />}
         </div>
         <div className="profile-stats">
           <div>
