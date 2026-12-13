@@ -88,7 +88,7 @@ h1, h2, .game-card strong, .outcome-text, .status, .turn-card, .watch-big { font
   font-size: clamp(1.8rem, 7vw, 2.6rem); font-weight: 700; margin: 0; line-height: 1.15;
 }
 .welcome p { margin: 0; max-width: 28rem; }
-.welcome-cta { margin-top: 1rem; padding: 1rem 1.6rem; font-size: 1.1rem; border-radius: 999px; box-shadow: 0 6px 20px color-mix(in srgb, var(--accent) 35%, transparent); }
+.welcome-cta { margin-top: 1rem; padding: 1rem 1.6rem; font-size: 1.1rem; }
 .topbar nav { display: flex; align-items: center; gap: 0.5rem; }
 .topbar nav a { padding: 0.4rem 0.8rem; border-radius: 999px; background: var(--card); }
 .topbar nav a.active { background: var(--lavender); color: var(--ink); }
@@ -137,6 +137,12 @@ h1, h2, .game-card strong, .outcome-text, .status, .turn-card, .watch-big { font
   .btn.primary:hover:not(:disabled) { background: var(--wash); filter: saturate(1.25); transform: translate(-1px, -1px); box-shadow: 3px 4px 0 color-mix(in srgb, var(--outline) 35%, transparent); }
 }
 .btn.primary:active:not(:disabled) { transform: translate(2px, 3px); box-shadow: 0 0 0 transparent; }
+/* Welcome CTA: a pill with a soft lavender glow instead of the printed shadow. */
+.btn.primary.welcome-cta { --glow: color-mix(in srgb, var(--accent) 30%, transparent); border-radius: 999px; box-shadow: 0 6px 20px var(--glow); }
+@media (hover: hover) {
+  .btn.primary.welcome-cta:hover:not(:disabled) { transform: translateY(-2px); box-shadow: 0 10px 26px var(--glow); }
+}
+.btn.primary.welcome-cta:active:not(:disabled) { transform: scale(0.97); box-shadow: 0 3px 10px var(--glow); }
 .btn:disabled { opacity: 0.45; }
 /* Disabled primary: an empty dashed outline, instead of a faded (muddy on dark) wash. */
 .btn.primary:disabled { opacity: 1; background: var(--bg-2); color: var(--muted); border: 1.5px dashed var(--line); box-shadow: none; }
