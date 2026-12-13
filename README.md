@@ -51,6 +51,8 @@ Chiunque abbia il link può entrare.
 
 Dopo un deploy l'app installata scarica la nuova versione in sottofondo: controlla ogni ora e quando torna in primo piano, poi mostra un avviso con il pulsante **Aggiorna** (non durante le partite). La logica è in `client/src/pwa.ts`.
 
+La home propone di installare l'app: su Chrome, Edge e Android con il pulsante **Installa**, su iPhone e iPad spiegando come fare dal menu Condividi. "Non ora" nasconde la proposta per un mese (`client/src/install.ts`).
+
 ## Dati
 
 Il server funziona con SQLite, Turso o PostgreSQL (tramite [Drizzle](https://orm.drizzle.team)); si sceglie con `DATABASE_URL`:
