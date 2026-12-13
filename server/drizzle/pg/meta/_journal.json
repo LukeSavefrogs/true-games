@@ -43,6 +43,13 @@
       "when": 1797167088580,
       "tag": "0005_add_user_lang",
       "breakpoints": true
+    },
+    {
+      "idx": 6,
+      "version": "7",
+      "when": 1797170007486,
+      "tag": "0006_add_friendships",
+      "breakpoints": true
     }
   ]
 }

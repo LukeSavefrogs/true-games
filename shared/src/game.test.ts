@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { cleanOptions, defaultOptions, type GameOption } from './game';
+import { cleanOptions, defaultOptions, seatTeams, type GameOption } from './game';
 import { games, getGame, isGameId } from './registry';
 
 const defs: GameOption[] = [
@@ -44,5 +44,33 @@ describe('registry', () => {
       const ids = (game.options ?? []).map((o) => o.id);
       expect(new Set(ids).size).toBe(ids.length);
     }
+  });
+});
+
+describe('seatTeams', () => {
+  const couples = [0, 1, 0, 1];
+
+  it('puts partners in the same team, keeping the others in place', () => {
+    expect(seatTeams(['a', 'b', 'c', 'd'], couples, [['a', 'b']])).toEqual(['a', 'c', 'b', 'd']);
+    expect(seatTeams(['a', 'b', 'c', 'd'], couples, [])).toEqual(['a', 'b', 'c', 'd']);
+    expect(seatTeams(['a', 'b', 'c', 'd'], couples, [['a', 'c']])).toEqual(['a', 'b', 'c', 'd']);
+  });
+
+  it('seats two couples against each other', () => {
+    const seats = seatTeams(['a', 'b', 'c', 'd'], couples, [['a', 'd'], ['b', 'c']]);
+    expect(seats).toEqual(['a', 'b', 'd', 'c']);
+  });
+
+  it('ignores pairs that are missing, repeated or too many', () => {
+    expect(seatTeams(['a', 'b', 'c', 'd'], couples, [['a', 'x'], ['a', 'a']])).toEqual(['a', 'b', 'c', 'd']);
+    expect(seatTeams(['a', 'b', 'c', 'd'], couples, [['a', 'b'], ['a', 'c']])).toEqual(['a', 'c', 'b', 'd']);
+    expect(seatTeams(['a', 'b', 'c'], couples, [['a', 'b']])).toEqual(['a', 'b', 'c']);
+  });
+
+  it('matches the teams of Briscola and Scopa in 4', () => {
+    expect(getGame('briscola').teams?.(4)).toEqual(couples);
+    expect(getGame('scopa').teams?.(4)).toEqual(couples);
+    expect(getGame('briscola').teams?.(2)).toBeNull();
+    expect(getGame('tris').teams).toBeUndefined();
   });
 });

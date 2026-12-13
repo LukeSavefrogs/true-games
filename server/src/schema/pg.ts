@@ -78,3 +78,29 @@ export const favorites = pgTable(
   },
   (t) => [primaryKey({ columns: [t.playerId, t.gameId] })],
 );
+
+/**
+ * Friendships between accounts: a request from `requester` to `addressee`,
+ * pending until the addressee accepts it (then it works both ways).
+ */
+export const friendships = pgTable(
+  'friendships',
+  {
+    requesterId: text('requester_id')
+      .notNull()
+      .references(() => users.id),
+    addresseeId: text('addressee_id')
+      .notNull()
+      .references(() => users.id),
+    status: text('status', { enum: ['pending', 'accepted'] }).notNull(),
+    /** Both ids, sorted: one row per couple, whoever asked first. */
+    pairKey: text('pair_key').notNull(),
+    createdAt: text('created_at').notNull(),
+  },
+  (t) => [
+    primaryKey({ columns: [t.requesterId, t.addresseeId] }),
+    uniqueIndex('friendships_pair').on(t.pairKey),
+    index('friendships_addressee').on(t.addresseeId),
+    check('friendships_status', sql`${t.status} IN ('pending', 'accepted')`),
+  ],
+);

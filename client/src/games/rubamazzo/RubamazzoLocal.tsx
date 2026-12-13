@@ -3,6 +3,7 @@ import { defaultOptions, rubamazzo, rubamazzoCpuMove, type GameOptions, type Pla
 import { Hand } from 'lucide-react';
 import { useEffect, useState } from 'react';
 import type { LocalMode } from '..';
+import { LocalEnd } from '../../components/EndScreen';
 import { GameOptionsForm } from '../../components/GameOptionsForm';
 
 import { RubamazzoTable } from './RubamazzoTable';
@@ -134,11 +135,7 @@ function RubamazzoLocalGame({ ids, rules, vsCpu, onChange }: GameProps) {
         handCover={cover}
         onMove={(m) => current && play(m, current)}
       />
-      {done && (
-        <button className="btn primary" onClick={rematch}>
-          {t`Rivincita`}
-        </button>
-      )}
+      {done && <LocalEnd result={rubamazzo.result(state)!} name={name} you={vsCpu ? 'tu' : undefined} onRematch={rematch} />}
       <button className="btn" onClick={onChange}>
         {vsCpu ? t`Cambia avversari o regole` : t`Cambia giocatori o regole`}
       </button>

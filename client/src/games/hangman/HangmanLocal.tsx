@@ -9,11 +9,10 @@ import {
   type HangmanState,
 } from '@veroplay/shared';
 import { useCallback, useEffect, useMemo, useState } from 'react';
-import { Link } from 'react-router';
 import type { LocalMode } from '..';
 import { GameOptionsForm } from '../../components/GameOptionsForm';
 import { getLang } from '../../i18n';
-import { OutcomeTitle } from '../../components/OutcomeTitle';
+import { EndScreen } from '../../components/EndScreen';
 import { HangmanTable } from './HangmanTable';
 
 /** The computer is the one who writes the word. */
@@ -92,20 +91,15 @@ function HangmanCpuGame({ options, onChange }: { options: GameOptions; onChange:
       </div>
       <HangmanTable view={view} board={view.boards[0]} canPlay={!over} onLetter={play} tick={state} />
       {over && (
-        <div className="card stack center hm-end">
-          <OutcomeTitle outcome={won ? 'win' : 'loss'}>
-            {won ? t`Hai indovinato la parola` : view.timedOut ? t`Tempo scaduto` : t`Impiccato!`}
-          </OutcomeTitle>
+        <EndScreen
+          outcome={won ? 'win' : 'loss'}
+          detail={won ? t`Hai indovinato la parola` : view.timedOut ? t`Tempo scaduto` : t`Impiccato!`}
+          onRematch={() => setState(newGame(options))}
+        >
           <p>
             <Trans>La parola era <b>{view.word}</b></Trans>
           </p>
-          <button className="btn primary" onClick={() => setState(newGame(options))}>
-            {t`Rivincita`}
-          </button>
-          <Link to="/" className="btn">
-            {t`Torna ai giochi`}
-          </Link>
-        </div>
+        </EndScreen>
       )}
       <button className="btn" onClick={onChange}>
         {t`Cambia opzioni`}

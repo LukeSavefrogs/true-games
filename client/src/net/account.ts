@@ -22,14 +22,17 @@ function set(next: State) {
   for (const l of listeners) l();
 }
 
-function subscribe(listener: () => void) {
+export function subscribeAccount(listener: () => void) {
   listeners.add(listener);
   return () => listeners.delete(listener);
 }
 
+/** Current account outside React: `undefined` while loading, `null` for guests. */
+export const currentAccount = () => (state.status === 'loading' ? undefined : state.account);
+
 /** Current account: `undefined` while loading, `null` for guests. */
 export function useAccount(): Account | null | undefined {
-  const s = useSyncExternalStore(subscribe, () => state);
+  const s = useSyncExternalStore(subscribeAccount, () => state);
   return s.status === 'loading' ? undefined : s.account;
 }
 

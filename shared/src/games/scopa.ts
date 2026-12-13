@@ -259,6 +259,7 @@ export const scopa: TurnBasedGame<ScopaState, ScopaMove> = {
   minPlayers: 2,
   maxPlayers: 4,
   checkPlayers: scopaPlayersError,
+  teams: (count) => (count === 4 ? [0, 1, 2, 3].map(scopaSide) : null),
   options: SCOPA_OPTIONS,
 
   setup(players, options) {
