@@ -49,6 +49,8 @@ Quando si crea una release su GitHub (bozza o pubblicata), un workflow (`.github
 
 All'apertura il sito mostra la schermata di benvenuto (`/`), con il logo e il pulsante **Sfoglia i nostri giochi** che porta al catalogo (`/games`). Alla fine di ogni partita, online o locale, la schermata dell'esito (corona, faccina triste o stretta di mano) offre **Rivincita** e **Torna ai giochi**; online la rivincita la può avviare qualsiasi giocatore, con gli stessi giocatori e le stesse regole.
 
+Durante una partita online, **Esci** o il tasto indietro del browser chiedono conferma, perché uscire interrompe la partita per tutti. Le altre pagine (classifica, catalogo, profilo) invece non la interrompono: un banner in cima porta di nuovo alla partita in corso, anche dopo aver ricaricato la pagina. La partita in corso è ricordata per scheda (`client/src/net/activeGame.ts`).
+
 Nel catalogo ogni gioco ha una stellina: i preferiti restano sempre in cima, con qualsiasi ordinamento. Sono salvati sul server per giocatore (tabella `favorites`), quindi anche gli ospiti li ritrovano e registrandosi passano all'account. Il pulsante **Ordina** sceglie l'ordine degli altri giochi: **Più recenti** (predefinito a ogni apertura del sito), **Ordine alfabetico** o **Più giocati** (partite online del giocatore).
 
 ## Punti
