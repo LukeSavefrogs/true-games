@@ -1394,14 +1394,6 @@ msgstr "{name}'s turn"
 msgid "Tocca per chiudere"
 msgstr "Tap to close"
 
-#: src/components/UpdateBanner.tsx:18
-msgid "È disponibile una nuova versione di TRUESAVE."
-msgstr "A new version of TRUESAVE is available."
-
-#: src/components/UpdateBanner.tsx:20
-msgid "Aggiorna"
-msgstr "Update"
-
 #: src/components/cards/piacentine.ts:25
 msgid "denari"
 msgstr "Coins"
@@ -2023,82 +2015,82 @@ msgstr "Time for the word"
 msgid "{found}/{total} lettere · {misses} errori"
 msgstr "{found}/{total} letters · {misses} mistakes"
 
-#: src/games/index.ts:57
+#: src/games/index.ts:66
 msgid "Tris"
 msgstr "Tic-Tac-Toe"
 
-#: src/games/index.ts:59
+#: src/games/index.ts:69
 msgid "Tre in fila e hai vinto."
 msgstr "Three in a row and you win."
 
-#: src/games/index.ts:60
-#: src/games/index.ts:132
+#: src/games/index.ts:70
+#: src/games/index.ts:148
 #: src/games/scopa/ScopaLocal.tsx:26
 msgid "2 giocatori"
 msgstr "2 players"
 
-#: src/games/index.ts:69
+#: src/games/index.ts:79
 msgid "Ludo"
 msgstr "Ludo"
 
-#: src/games/index.ts:71
+#: src/games/index.ts:82
 msgid "Tira il dado e porta a casa le tue pedine."
 msgstr "Roll the die and bring your pawns home."
 
-#: src/games/index.ts:72
-#: src/games/index.ts:84
+#: src/games/index.ts:83
+#: src/games/index.ts:96
 msgid "2–4 giocatori"
 msgstr "2–4 players"
 
-#: src/games/index.ts:81
+#: src/games/index.ts:92
 msgid "Rubamazzo"
 msgstr "Rubamazzo"
 
-#: src/games/index.ts:83
+#: src/games/index.ts:95
 msgid "Gioca la carta giusta e ruba il mazzetto agli altri."
 msgstr "Play the right card and steal the others’ piles."
 
-#: src/games/index.ts:93
+#: src/games/index.ts:105
 msgid "Scopa"
 msgstr "Scopa"
 
-#: src/games/index.ts:95
+#: src/games/index.ts:108
 msgid "Prendi le carte dalla tavola e fai scopa."
 msgstr "Capture the cards on the table and sweep it clean."
 
-#: src/games/index.ts:96
+#: src/games/index.ts:109
 msgid "2 o 4 giocatori"
 msgstr "2 or 4 players"
 
-#: src/games/index.ts:105
+#: src/games/index.ts:118
 msgid "Briscola"
 msgstr "Briscola"
 
-#: src/games/index.ts:107
+#: src/games/index.ts:121
 msgid "Il classico con le carte italiane: supera i 60 punti."
 msgstr "The classic with Italian cards: score over 60 points."
 
-#: src/games/index.ts:108
+#: src/games/index.ts:122
 msgid "2 o 4 giocatori (a coppie)"
 msgstr "2 or 4 players (in pairs)"
 
-#: src/games/index.ts:117
+#: src/games/index.ts:131
 msgid "Scartino"
 msgstr "Scartino"
 
-#: src/games/index.ts:119
+#: src/games/index.ts:134
 msgid "Scarta per colore o numero e grida «Scartino!»."
 msgstr "Discard by colour or number and shout “Scartino!”."
 
-#: src/games/index.ts:120
+#: src/games/index.ts:135
 msgid "2–6 giocatori"
 msgstr "2–6 players"
 
-#: src/games/index.ts:129
+#: src/games/index.ts:144
 msgid "L'Impiccato"
 msgstr "Hangman"
 
-#: src/games/index.ts:131
+#: src/games/index.ts:147
 msgid "Indovina la parola prima che l’omino sia completo."
 msgstr "Guess the word before the little man is complete."
 
@@ -3211,86 +3203,86 @@ msgstr "Against the computer"
 msgid "Gioco non trovato."
 msgstr "Game not found."
 
-#: src/pages/GamePage.tsx:69
+#: src/pages/GamePage.tsx:70
 msgid "Gioca offline"
 msgstr "Play offline"
 
-#: src/pages/GamePage.tsx:82
+#: src/pages/GamePage.tsx:83
 msgid "Gioca online"
 msgstr "Play online"
 
-#: src/pages/GamePage.tsx:85
+#: src/pages/GamePage.tsx:86
 msgid "Le partite online assegnano punti in base alla durata: vittoria da {winMin} a {winMax}, pareggio da {drawMin} a {drawMax}, sconfitta fino a {lossMax}."
 msgstr "Online games award points based on how long they last: a win from {winMin} to {winMax}, a draw from {drawMin} to {drawMax}, a loss up to {lossMax}."
 
 #. placeholder {0}: account.username
-#: src/pages/GamePage.tsx:89
+#: src/pages/GamePage.tsx:90
 msgid "Giochi come <0>{0}</0>"
 msgstr "You play as <0>{0}</0>"
 
-#: src/pages/GamePage.tsx:93
+#: src/pages/GamePage.tsx:94
 msgid "Il tuo nome"
 msgstr "Your name"
 
-#: src/pages/GamePage.tsx:98
+#: src/pages/GamePage.tsx:99
 msgid "Crea una stanza"
 msgstr "Create a room"
 
-#: src/pages/GamePage.tsx:102
+#: src/pages/GamePage.tsx:103
 #: src/pages/WatchPage.tsx:124
 msgid "CODICE"
 msgstr "CODE"
 
-#: src/pages/GamePage.tsx:109
+#: src/pages/GamePage.tsx:110
 msgid "Entra"
 msgstr "Join"
 
-#: src/pages/GamePage.tsx:114
+#: src/pages/GamePage.tsx:115
 msgid "Guarda la partita su questo schermo, senza giocare"
 msgstr "Watch the game on this screen, without playing"
 
-#: src/pages/GamePage.tsx:118
+#: src/pages/GamePage.tsx:119
 #: src/pages/WatchPage.tsx:129
 msgid "Guarda"
 msgstr "Watch"
 
-#: src/pages/Home.tsx:17
+#: src/pages/Home.tsx:18
 msgid "Più recenti"
 msgstr "Newest"
 
-#: src/pages/Home.tsx:18
+#: src/pages/Home.tsx:19
 msgid "Ordine alfabetico"
 msgstr "Alphabetical"
 
-#: src/pages/Home.tsx:19
+#: src/pages/Home.tsx:20
 msgid "Più giocati"
 msgstr "Most played"
 
-#: src/pages/Home.tsx:67
+#: src/pages/Home.tsx:68
 msgid "A cosa giochiamo?"
 msgstr "What shall we play?"
 
-#: src/pages/Home.tsx:88
+#: src/pages/Home.tsx:89
 msgid "Togli {game} dai preferiti"
 msgstr "Remove {game} from favourites"
 
-#: src/pages/Home.tsx:89
+#: src/pages/Home.tsx:90
 msgid "Aggiungi {game} ai preferiti"
 msgstr "Add {game} to favourites"
 
-#: src/pages/Home.tsx:91
+#: src/pages/Home.tsx:92
 msgid "Togli dai preferiti"
 msgstr "Remove from favourites"
 
-#: src/pages/Home.tsx:91
+#: src/pages/Home.tsx:92
 msgid "Aggiungi ai preferiti"
 msgstr "Add to favourites"
 
-#: src/pages/Home.tsx:101
+#: src/pages/Home.tsx:102
 msgid "Prossimamente"
 msgstr "Coming soon"
 
-#: src/pages/Home.tsx:102
+#: src/pages/Home.tsx:103
 msgid "Altri giochi in arrivo"
 msgstr "More games on the way"
 
