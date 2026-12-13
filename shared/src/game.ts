@@ -58,6 +58,11 @@ export interface TurnBasedGame<S, M> {
   options?: readonly GameOption[];
   /** Error if the game can't be played with this number of players. */
   checkPlayers?(count: number): string | null;
+  /**
+   * Team of each seat when `count` players play in teams (e.g. `[0, 1, 0, 1]`
+   * for two couples), null when everyone plays for themselves.
+   */
+  teams?(count: number): number[] | null;
   /** `options` always holds a value for every declared variant. */
   setup(players: PlayerId[], options?: GameOptions): S;
   currentPlayer(state: S): PlayerId | null;
@@ -80,4 +85,35 @@ export interface TurnBasedGame<S, M> {
   deadline?(state: S): number | null;
   /** Applies the deadlines passed by `now` (e.g. a turn timed out). */
   expire?(state: S, now: number): S;
+}
+
+/**
+ * Seats the players for a team game: each pair in `partners` (e.g. friends
+ * invited as teammates) ends up in the same team, where there is room. Who
+ * isn't paired keeps their team if possible; within a team the order is kept.
+ */
+export function seatTeams(ids: PlayerId[], pattern: number[], partners: readonly (readonly [PlayerId, PlayerId])[]): PlayerId[] {
+  if (ids.length !== pattern.length) return ids;
+  const teams = [...new Set(pattern)];
+  const free = new Map(teams.map((t) => [t, pattern.filter((x) => x === t).length]));
+  const teamOf = new Map<PlayerId, number>();
+  const take = (id: PlayerId, team: number) => {
+    teamOf.set(id, team);
+    free.set(team, free.get(team)! - 1);
+  };
+  for (const [a, b] of partners) {
+    if (a === b || !ids.includes(a) || !ids.includes(b) || teamOf.has(a) || teamOf.has(b)) continue;
+    const current = pattern[ids.indexOf(a)];
+    const team = [current, ...teams.filter((t) => t !== current)].find((t) => free.get(t)! >= 2);
+    if (team === undefined) continue;
+    take(a, team);
+    take(b, team);
+  }
+  for (const id of ids) {
+    if (teamOf.has(id)) continue;
+    const current = pattern[ids.indexOf(id)];
+    take(id, free.get(current)! > 0 ? current : teams.find((t) => free.get(t)! > 0)!);
+  }
+  const queues = new Map(teams.map((t) => [t, ids.filter((id) => teamOf.get(id) === t)]));
+  return pattern.map((t) => queues.get(t)!.shift()!);
 }
