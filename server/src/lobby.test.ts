@@ -260,6 +260,20 @@ describe('invites', () => {
     expect(room.players.map((p) => p.id)).toEqual(['host', 'b', 'friend', 'd']);
   });
 
+  it("doesn't pull a player out of a game in progress", () => {
+    const { lobby } = setup();
+    const room = created(lobby);
+    join(lobby, room, 'b');
+    lobby.start('host');
+    expect(lobby.create('b', 's-b', 'B', null, 'tris')).toEqual({ ok: false, error: 'Finisci prima la partita in corso' });
+    const other = created(lobby, 'tris', 'c');
+    expect(join(lobby, other, 'b')).toEqual({ ok: false, error: 'Finisci prima la partita in corso' });
+    // Coming back to the same room is fine, and leaving first frees the player.
+    expect(join(lobby, room, 'b').ok).toBe(true);
+    lobby.leave('b');
+    expect(join(lobby, other, 'b').ok).toBe(true);
+  });
+
   it('ignores the team in games without teams', () => {
     const { lobby } = setup();
     const room = created(lobby, 'tris');

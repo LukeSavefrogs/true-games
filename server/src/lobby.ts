@@ -151,6 +151,8 @@ interface LobbyHooks {
   closed(room: Room): void;
   /** A player sent a reaction to the room. */
   reacted(room: Room, playerId: PlayerId, reaction: Reaction): void;
+  /** A player left their room (or was removed after disconnecting). */
+  left?(playerId: PlayerId): void;
 }
 
 export class Lobby {
@@ -164,8 +166,16 @@ export class Lobby {
     return this.playerRoom.get(playerId);
   }
 
+  /** Refuses to pull a player out of a game they are playing. */
+  private busy(playerId: PlayerId, code?: string): string | null {
+    const current = this.playerRoom.get(playerId);
+    return current?.status === 'playing' && current.code !== code ? msg('Finisci prima la partita in corso') : null;
+  }
+
   create(playerId: PlayerId, socketId: string, name: unknown, avatar: string | null, gameId: unknown): Result<Room> {
     if (!isGameId(gameId)) return fail(msg('Gioco sconosciuto'));
+    const busy = this.busy(playerId);
+    if (busy) return fail(busy);
     this.leave(playerId);
     const room = new Room(this.newCode(), gameId, playerId);
     this.rooms.set(room.code, room);
@@ -188,6 +198,8 @@ export class Lobby {
     }
     if (room.status === 'playing') return fail(msg('Partita già in corso'));
     if (room.players.length >= room.game.maxPlayers) return fail(msg('La stanza è piena'));
+    const busy = this.busy(playerId, room.code);
+    if (busy) return fail(busy);
 
     this.leave(playerId);
     this.addPlayer(room, playerId, socketId, name, avatar);
@@ -383,6 +395,7 @@ export class Lobby {
     room.players = room.players.filter((x) => x !== p);
     room.partners = room.partners.filter((pair) => !pair.includes(id));
     this.playerRoom.delete(id);
+    this.hooks.left?.(id);
     if (room.players.length === 0) {
       clearTimeout(room.deadline);
       this.rooms.delete(room.code);
