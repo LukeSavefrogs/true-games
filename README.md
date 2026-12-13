@@ -16,11 +16,15 @@ Apri http://localhost:5173. Il primo avvio installa le dipendenze (servizio `dep
 - `server/` – Node + Socket.IO: stanze, partite online autoritative, SQLite per le classifiche
 - `client/` – React + Vite + PWA
   - le carte piacentine (`client/src/assets/piacentine/`) sono ritagliate da una scansione di pubblico dominio su Wikimedia Commons: fonte e licenza nel README della cartella
+  - le illustrazioni ad acquerello dei giochi sono in `client/src/assets/games/<gioco>.webp` (640×480, formato 4:3), più `soon.webp` per la scheda «Prossimamente»; queste e il logo (`client/public/logo.png`) sono state generate con Google Gemini per questo progetto
+  - stile grafico: acquerello pastello (rosa, lavanda, menta) su carta, con testo e contorni a inchiostro; colori e sfumature sono variabili CSS in cima a `client/src/styles.css` (`--rose`, `--lavender`, `--mint`, `--ink`, `--wash`)
+  - anteprima per i link condivisi (WhatsApp, Telegram, social): tag Open Graph in `client/index.html` e immagine `client/public/og-image.jpg` (1200×630, sotto i 600 KB letti da WhatsApp), fatta con il logo e la scritta TRUESAVE; il server rende assoluto l'indirizzo dell'immagine con l'host della richiesta, così funziona su Render, nelle anteprime delle PR e nel tunnel
+  - font inclusi nell'app con [Fontsource](https://fontsource.org/) (licenza SIL OFL), quindi disponibili anche offline: **Montserrat** per la scritta TRUESAVE del logo, ovunque compaia, e **Shantell Sans** per i titoli; il resto usa il font di sistema
 
 ## Aggiungere un gioco
 
 1. Regole in `shared/src/games/<gioco>.ts` (interfaccia `TurnBasedGame`) e registrazione in `shared/src/registry.ts`
-2. Interfaccia in `client/src/games/<gioco>/` e registrazione in `client/src/games/index.ts`, con la data di aggiunta in `addedAt` (per l'ordine "Più recenti") e, se serve, le regole illustrate in `Rules` (pulsante **Regole** prima e durante la partita)
+2. Interfaccia in `client/src/games/<gioco>/` e registrazione in `client/src/games/index.ts`, con la data di aggiunta in `addedAt` (per l'ordine "Più recenti"), l'illustrazione in `art` (vedi sopra) e le regole illustrate in `Rules` (`client/src/games/<gioco>/<Gioco>Rules.tsx`, con le tre sezioni di `RulesSections`: Obiettivo, Come si gioca, Come si vince; si aprono dal pulsante **Regole** prima della partita e da un link discreto durante)
 3. Test delle regole in `shared/src/games/<gioco>.test.ts` e un caso in `shared/src/playthrough.test.ts`, che fa giocare partite intere alla CPU
 
 Le reazioni rapide (emoji e frasi preimpostate, `shared/src/reactions.ts`) funzionano in tutte le stanze online senza codice nei giochi: il server inoltra solo gli id previsti e ne accetta una ogni 2,5 secondi per giocatore.
@@ -130,7 +134,7 @@ Chiunque abbia il link può entrare.
 
 `docker build -t veroplay .` → un solo container sulla porta 3001 (PWA + server), database in `/data`.
 
-Dopo un deploy l'app installata scarica la nuova versione in sottofondo: controlla ogni ora e quando torna in primo piano, poi mostra un avviso con il pulsante **Aggiorna** (non durante le partite). La logica è in `client/src/pwa.ts`.
+Dopo un deploy l'app installata scarica la nuova versione in sottofondo: controlla ogni ora e quando torna in primo piano, poi si aggiorna da solo, mai durante una partita (stanza, partita locale o schermo TV): al primo cambio di pagina fuori dalle partite, o quando l'app passa in secondo piano, ma non se in un campo c'è del testo scritto. Non ricarica mai mentre si sta usando una pagina. Con più schede aperte, una scheda in partita continua a giocare e si aggiorna quando ne esce. La logica è in `client/src/pwa.ts` e `client/src/components/AutoUpdate.tsx`.
 
 La home propone di installare l'app: su Chrome, Edge e Android con il pulsante **Installa**, su iPhone e iPad spiegando come fare dal menu Condividi. "Non ora" nasconde la proposta per un mese (`client/src/install.ts`).
 

@@ -1,7 +1,7 @@
 # Development: `docker compose up` and open http://localhost:5173
 # The databases live in ./data (dev.db for development, veroplay.db for sharing).
 x-node: &node
-  image: node:24-alpine
+  image: node:26-alpine
   working_dir: /app
   volumes:
     - .:/app

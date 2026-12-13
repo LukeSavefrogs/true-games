@@ -1,5 +1,5 @@
 # Production: a single container serving the PWA and the game server
-FROM node:24-alpine AS build
+FROM node:26-alpine AS build
 WORKDIR /app
 COPY package.json package-lock.json ./
 COPY shared/package.json shared/
@@ -9,7 +9,7 @@ RUN npm ci
 COPY . .
 RUN npm run build -w client
 
-FROM node:24-alpine
+FROM node:26-alpine
 WORKDIR /app
 ENV NODE_ENV=production PORT=3001 DB_FILE=/data/veroplay.db
 VOLUME /data

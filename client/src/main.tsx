@@ -3,6 +3,10 @@ import { StrictMode } from 'react';
 import { createRoot } from 'react-dom/client';
 import { BrowserRouter } from 'react-router';
 import { App } from './App';
+// Self-hosted fonts (work offline): Montserrat for the TRUESAVE wordmark, as in the logo,
+// Shantell Sans for titles, inked like the illustrations.
+import '@fontsource/montserrat/latin-800.css';
+import '@fontsource/shantell-sans/latin-700.css';
 import './styles.css';
 import './install';
 import { i18n, initI18n } from './i18n';

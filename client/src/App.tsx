@@ -13,7 +13,7 @@ import { LocalPage } from './pages/LocalPage';
 import { RoomPage } from './pages/RoomPage';
 import { WatchPage } from './pages/WatchPage';
 import { WelcomePage } from './pages/WelcomePage';
-import { UpdateBanner } from './components/UpdateBanner';
+import { AutoUpdate } from './components/AutoUpdate';
 
 export function App() {
   // Renders the whole site again when the language changes.
@@ -31,7 +31,7 @@ export function App() {
           <AccountMenu />
         </nav>
       </header>
-      <UpdateBanner />
+      <AutoUpdate />
       <InviteToasts />
       <main>
         <Routes>

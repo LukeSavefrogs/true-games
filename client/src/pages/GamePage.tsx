@@ -57,15 +57,14 @@ export function GamePage() {
 
   return (
     <>
+      <img className="game-hero" src={game.art} alt="" />
       <h1 className="with-icon">
         <game.icon size={30} /> {tr(game.name)}
       </h1>
       <p className="muted">{tr(game.tagline)}</p>
-      {game.Rules && (
-        <div className="rules-row">
-          <RulesButton Rules={game.Rules} title={tr(game.name)} />
-        </div>
-      )}
+      <div className="rules-row">
+        <RulesButton Rules={game.Rules} title={tr(game.name)} />
+      </div>
 
       <section className="card stack">
         <h2>{t`Gioca offline`}</h2>

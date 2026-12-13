@@ -3,21 +3,34 @@ import { msg } from '@lingui/core/macro';
 import type { GameId, PlayerId, RoomView } from '@veroplay/shared';
 import { Dices, GalleryHorizontalEnd, Grid3x3, HandGrab, Layers, PencilLine, Spade, type LucideIcon } from 'lucide-react';
 import type { ComponentType } from 'react';
+import briscolaArt from '../assets/games/briscola.webp';
+import hangmanArt from '../assets/games/hangman.webp';
+import ludoArt from '../assets/games/ludo.webp';
+import rubamazzoArt from '../assets/games/rubamazzo.webp';
+import scartinoArt from '../assets/games/scartino.webp';
+import scopaArt from '../assets/games/scopa.webp';
+import trisArt from '../assets/games/tris.webp';
 import { BriscolaLocal } from './briscola/BriscolaLocal';
 import { BriscolaOnline } from './briscola/BriscolaOnline';
+import { BriscolaRules } from './briscola/BriscolaRules';
 import { HangmanLocal } from './hangman/HangmanLocal';
 import { HangmanOnline } from './hangman/HangmanOnline';
 import { HangmanRules } from './hangman/HangmanRules';
 import { LudoLocal } from './ludo/LudoLocal';
 import { LudoOnline } from './ludo/LudoOnline';
+import { LudoRules } from './ludo/LudoRules';
 import { RubamazzoLocal } from './rubamazzo/RubamazzoLocal';
 import { RubamazzoOnline } from './rubamazzo/RubamazzoOnline';
+import { RubamazzoRules } from './rubamazzo/RubamazzoRules';
 import { ScopaLocal } from './scopa/ScopaLocal';
 import { ScopaOnline } from './scopa/ScopaOnline';
+import { ScopaRules } from './scopa/ScopaRules';
 import { ScartinoLocal } from './scartino/ScartinoLocal';
 import { ScartinoOnline } from './scartino/ScartinoOnline';
+import { ScartinoRules } from './scartino/ScartinoRules';
 import { TrisLocal } from './tris/TrisLocal';
 import { TrisOnline } from './tris/TrisOnline';
+import { TrisRules } from './tris/TrisRules';
 
 export type LocalMode = 'local' | 'cpu';
 
@@ -33,6 +46,8 @@ export interface GameUi {
   id: GameId;
   name: MessageDescriptor;
   icon: LucideIcon;
+  /** Watercolor illustration (4:3), for the catalog and the game page. */
+  art: string;
   tagline: MessageDescriptor;
   players: MessageDescriptor;
   /** When the game was added to the platform (ISO date), for "Più recenti". */
@@ -40,8 +55,8 @@ export interface GameUi {
   localModes: LocalMode[];
   Local: ComponentType<{ mode: LocalMode }>;
   Online: ComponentType<OnlineGameProps>;
-  /** Illustrated rules, shown before and during the game. */
-  Rules?: ComponentType;
+  /** Illustrated rules (goal, how to play, how to win), shown before and during the game. */
+  Rules: ComponentType;
 }
 
 // Every new game must also be added here, with its UI.
@@ -50,72 +65,85 @@ export const gameList: GameUi[] = [
     id: 'tris',
     name: msg`Tris`,
     icon: Grid3x3,
+    art: trisArt,
     tagline: msg`Tre in fila e hai vinto.`,
     players: msg`2 giocatori`,
     addedAt: '2026-12-12T21:22:00+01:00',
     localModes: ['local', 'cpu'],
     Local: TrisLocal,
     Online: TrisOnline,
+    Rules: TrisRules,
   },
   {
     id: 'ludo',
     name: msg`Ludo`,
     icon: Dices,
+    art: ludoArt,
     tagline: msg`Tira il dado e porta a casa le tue pedine.`,
     players: msg`2–4 giocatori`,
     addedAt: '2026-12-12T21:50:42+01:00',
     localModes: ['local', 'cpu'],
     Local: LudoLocal,
     Online: LudoOnline,
+    Rules: LudoRules,
   },
   {
     id: 'rubamazzo',
     name: msg`Rubamazzo`,
     icon: HandGrab,
+    art: rubamazzoArt,
     tagline: msg`Gioca la carta giusta e ruba il mazzetto agli altri.`,
     players: msg`2–4 giocatori`,
     addedAt: '2026-12-12T23:13:17+01:00',
     localModes: ['local', 'cpu'],
     Local: RubamazzoLocal,
     Online: RubamazzoOnline,
+    Rules: RubamazzoRules,
   },
   {
     id: 'scopa',
     name: msg`Scopa`,
     icon: Layers,
+    art: scopaArt,
     tagline: msg`Prendi le carte dalla tavola e fai scopa.`,
     players: msg`2 o 4 giocatori`,
     addedAt: '2026-12-12T23:14:20+01:00',
     localModes: ['local', 'cpu'],
     Local: ScopaLocal,
     Online: ScopaOnline,
+    Rules: ScopaRules,
   },
   {
     id: 'briscola',
     name: msg`Briscola`,
     icon: Spade,
+    art: briscolaArt,
     tagline: msg`Il classico con le carte italiane: supera i 60 punti.`,
     players: msg`2 o 4 giocatori (a coppie)`,
     addedAt: '2026-12-12T23:15:31+01:00',
     localModes: ['local', 'cpu'],
     Local: BriscolaLocal,
     Online: BriscolaOnline,
+    Rules: BriscolaRules,
   },
   {
     id: 'scartino',
     name: msg`Scartino`,
     icon: GalleryHorizontalEnd,
+    art: scartinoArt,
     tagline: msg`Scarta per colore o numero e grida «Scartino!».`,
     players: msg`2–6 giocatori`,
     addedAt: '2026-12-12T23:16:15+01:00',
     localModes: ['local', 'cpu'],
     Local: ScartinoLocal,
     Online: ScartinoOnline,
+    Rules: ScartinoRules,
   },
   {
     id: 'hangman',
     name: msg`L'Impiccato`,
     icon: PencilLine,
+    art: hangmanArt,
     tagline: msg`Indovina la parola prima che l’omino sia completo.`,
     players: msg`2 giocatori`,
     addedAt: '2026-12-13T12:00:00+01:00',

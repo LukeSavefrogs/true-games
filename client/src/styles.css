@@ -1,21 +1,36 @@
+/* Pastel watercolor on paper: rose, lavender and aqua-mint washes (as in the logo), ink lines and text. */
 :root {
   /* light-dark(light, dark): follows color-scheme, set by the theme */
   color-scheme: light dark;
-  --bg: light-dark(#f6f4ff, #14122b);
-  --bg-2: light-dark(#ece8ff, #1e1b3d);
-  --card: light-dark(#ffffff, #25214a);
-  --line: light-dark(#d9d3f5, #3a3470);
-  --text: light-dark(#1d1838, #f3f1ff);
-  --muted: light-dark(#6b6591, #a8a3cf);
-  --accent: light-dark(#6a4cf0, #7c5cff);
-  --accent-2: light-dark(#e8437f, #ff5c9d);
-  --gold: light-dark(#b7791f, #ffd84d);
-  --x: light-dark(#0e8fb8, #5ce1ff);
-  --o: light-dark(#e0602e, #ff8a5c);
-  --ok: light-dark(#16a34a, #4ade80);
-  --bad: light-dark(#dc2626, #ff6b6b);
-  --glow: light-dark(#e2d9ff, #2a2160);
-  --on-accent: #fff;
+  --bg: light-dark(#fbf7f1, #1c1929);
+  --bg-2: light-dark(#f4edf5, #272238);
+  --card: light-dark(#fffdf9, #2c2741);
+  --line: light-dark(#e2d8e8, #443c5e);
+  --text: light-dark(#2d2843, #f6f0e8);
+  --muted: light-dark(#736b8a, #b3aac8);
+  --accent: light-dark(#7b55c2, #c9a6f2);
+  --accent-2: light-dark(#c9508f, #f4a6c9);
+  --gold: light-dark(#a8741c, #f2d28a);
+  --x: light-dark(#1f8f84, #8ee3d8);
+  --o: light-dark(#cc4f8c, #f4a6c9);
+  --ok: light-dark(#2b9864, #8fdcae);
+  --bad: light-dark(#d14343, #ff8f8f);
+  --on-accent: light-dark(#fff, #221d33);
+  /* Watercolor pastels, the same in both themes: on them text is always ink. */
+  --rose: #f5b3d3;
+  --lavender: #d3b3f4;
+  --mint: #95e4dc;
+  --ink: #2d2843;
+  --wash: linear-gradient(120deg, var(--rose), var(--lavender) 50%, var(--mint));
+  /* Background: soft blooms in the corners over a light paper grain. */
+  --bloom-rose: light-dark(rgb(245 179 211 / 0.4), rgb(245 179 211 / 0.1));
+  --bloom-lavender: light-dark(rgb(211 179 244 / 0.35), rgb(211 179 244 / 0.1));
+  --bloom-mint: light-dark(rgb(149 228 220 / 0.35), rgb(149 228 220 / 0.08));
+  --paper: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .3 0 0 0 0 .25 0 0 0 0 .35 0 0 0 .14 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  --blooms:
+    radial-gradient(38rem 26rem at 0% 0%, var(--bloom-rose), transparent 70%),
+    radial-gradient(30rem 24rem at 100% 8%, var(--bloom-lavender), transparent 70%),
+    radial-gradient(36rem 28rem at 90% 100%, var(--bloom-mint), transparent 70%);
   --radius: 16px;
   font-family: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
   color: var(--text);
@@ -28,7 +43,7 @@
 .lucide { flex-shrink: 0; }
 .with-icon { display: inline-flex; align-items: center; gap: 0.4rem; }
 .with-icon.status, h1.with-icon, h2.with-icon { display: flex; }
-body { margin: 0; min-height: 100dvh; background: radial-gradient(circle at 20% 0%, var(--glow) 0, var(--bg) 55%) fixed; }
+body { margin: 0; min-height: 100dvh; background: var(--paper), var(--blooms), var(--bg); background-attachment: fixed; }
 h1 { font-size: 1.8rem; margin: 0.5rem 0 1rem; }
 h2 { font-size: 1.15rem; margin: 1.2rem 0 0.6rem; }
 a { color: inherit; text-decoration: none; }
@@ -55,9 +70,12 @@ input:focus { outline: 2px solid var(--accent); border-color: transparent; }
 }
 .brand { display: flex; align-items: center; gap: 0.5rem; font-weight: 800; font-size: 1.25rem; }
 .brand img { width: 32px; height: 32px; }
-.brand, .wordmark { letter-spacing: 0.06em; }
+/* The TRUESAVE wordmark is always Montserrat, as in the logo. */
+.brand, .wordmark { font-family: 'Montserrat', system-ui, sans-serif; font-weight: 800; letter-spacing: 0.06em; }
+/* Titles in an inked, hand-drawn sans, like the illustrations. */
+h1, h2, .game-card strong, .outcome-text, .status, .turn-card, .watch-big { font-family: 'Shantell Sans', system-ui, sans-serif; font-weight: 700; }
 .wordmark {
-  background: linear-gradient(90deg, #f0429a, #8b55f5 50%, #33b9f5);
+  background: linear-gradient(90deg, light-dark(#d06aa3, var(--rose)), light-dark(#9466d6, var(--lavender)) 50%, light-dark(#35aa9f, var(--mint)));
   -webkit-background-clip: text; background-clip: text; color: transparent;
 }
 .welcome {
@@ -67,13 +85,13 @@ input:focus { outline: 2px solid var(--accent); border-color: transparent; }
 .welcome img { width: 160px; height: 160px; filter: drop-shadow(0 8px 24px color-mix(in srgb, var(--accent) 35%, transparent)); }
 .welcome h1 {
   display: flex; flex-direction: column; align-items: center; gap: 0.75rem;
-  font-size: clamp(1.8rem, 7vw, 2.6rem); font-weight: 900; margin: 0; line-height: 1.15;
+  font-size: clamp(1.8rem, 7vw, 2.6rem); font-weight: 700; margin: 0; line-height: 1.15;
 }
 .welcome p { margin: 0; max-width: 28rem; }
-.welcome-cta { margin-top: 1rem; padding: 1rem 1.6rem; font-size: 1.1rem; border-radius: 999px; box-shadow: 0 6px 20px color-mix(in srgb, var(--accent) 35%, transparent); }
+.welcome-cta { margin-top: 1rem; padding: 1rem 1.6rem; font-size: 1.1rem; }
 .topbar nav { display: flex; align-items: center; gap: 0.5rem; }
 .topbar nav a { padding: 0.4rem 0.8rem; border-radius: 999px; background: var(--card); }
-.topbar nav a.active { background: var(--accent); color: var(--on-accent); }
+.topbar nav a.active { background: var(--lavender); color: var(--ink); }
 /* Narrow phones: icons only in the top bar. */
 @media (max-width: 480px) {
   .topbar nav .nav-label { display: none; }
@@ -102,9 +120,36 @@ input:focus { outline: 2px solid var(--accent); border-color: transparent; }
   background: var(--bg-2); border: 1px solid var(--line); font-weight: 600;
   transition: transform 0.1s, filter 0.15s;
 }
+@media (hover: hover) {
+  /* :where() keeps this at the weight of .btn, so variants (.danger, .sc-call...) keep their colors. */
+  :where(.btn):hover:not(:disabled) { border-color: color-mix(in srgb, var(--accent) 55%, var(--line)); background: color-mix(in srgb, var(--lavender) 22%, var(--bg-2)); }
+  .topbar nav a:not(.active):hover, .chips button:not(.active):hover, .segmented button:not(.active):hover { background: color-mix(in srgb, var(--lavender) 30%, var(--card)); color: var(--text); }
+}
 .btn:active:not(:disabled) { transform: scale(0.97); }
-.btn.primary { background: linear-gradient(135deg, var(--accent), var(--accent-2)); border: none; color: var(--on-accent); }
+/* Primary: a watercolor wash with a printed offset shadow, pressed in when clicked. */
+.btn.primary {
+  --outline: light-dark(color-mix(in srgb, var(--ink) 70%, transparent), color-mix(in srgb, var(--text) 55%, transparent));
+  /* A transparent border keeps the size of the dashed disabled state; the wash runs under it. */
+  background: var(--wash) border-box; color: var(--ink);
+  border: 1.5px solid transparent; box-shadow: 2px 3px 0 color-mix(in srgb, var(--outline) 30%, transparent);
+  transition: transform 0.1s, box-shadow 0.1s, filter 0.15s;
+}
+@media (hover: hover) {
+  .btn.primary:hover:not(:disabled) { background: var(--wash) border-box; border-color: transparent; filter: saturate(1.25); transform: translate(-1px, -1px); box-shadow: 3px 4px 0 color-mix(in srgb, var(--outline) 35%, transparent); }
+}
+.btn.primary:active:not(:disabled) { transform: translate(2px, 3px); box-shadow: 0 0 0 transparent; }
+/* Welcome CTA: a pill with a soft lavender glow instead of the printed shadow. */
+.btn.primary.welcome-cta { --glow: color-mix(in srgb, var(--accent) 30%, transparent); border-radius: 999px; box-shadow: 0 6px 20px var(--glow); }
+@media (hover: hover) {
+  .btn.primary.welcome-cta:hover:not(:disabled) { transform: translateY(-2px); box-shadow: 0 10px 26px var(--glow); }
+}
+.btn.primary.welcome-cta:active:not(:disabled) { transform: scale(0.97); box-shadow: 0 3px 10px var(--glow); }
 .btn:disabled { opacity: 0.45; }
+/* Disabled primary: an empty dashed outline, instead of a faded (muddy on dark) wash. */
+.btn.primary:disabled { opacity: 1; background: var(--bg-2); color: var(--muted); border: 1.5px dashed var(--line); box-shadow: none; }
+:is(.btn, .chips button, .segmented button, .topbar nav a, .rules-btn, .icon-btn, .account-toggle, .theme-toggle, .reaction-toggle):focus-visible {
+  outline: 2px solid var(--accent); outline-offset: 2px;
+}
 
 .code-input { text-transform: uppercase; letter-spacing: 0.3em; text-align: center; font-weight: 700; }
 
@@ -114,7 +159,16 @@ input:focus { outline: 2px solid var(--accent); border-color: transparent; }
   background: var(--card); border: 1px solid var(--line); transition: transform 0.15s, border-color 0.15s;
 }
 .game-card:hover { transform: translateY(-3px); border-color: var(--accent); }
-.game-icon { color: var(--accent); margin-bottom: 0.2rem; }
+/* Watercolor illustration across the top of the card, and above the title of the game page. */
+.game-art {
+  display: block; width: calc(100% + 2.2rem); max-width: none; margin: -1.1rem -1.1rem 0.5rem; aspect-ratio: 4 / 3; object-fit: cover;
+  border-radius: var(--radius) var(--radius) 0 0; border-bottom: 1px solid var(--line);
+}
+.game-card:hover .game-art { filter: saturate(1.15); }
+.game-hero {
+  display: block; width: 100%; max-width: 300px; aspect-ratio: 4 / 3; object-fit: cover; margin: 0.5rem auto 0;
+  border-radius: var(--radius); border: 1px solid var(--line);
+}
 .game-card.soon { opacity: 0.5; border-style: dashed; }
 .game-card { position: relative; }
 /* The whole card opens the game; the star stays clickable above it. */
@@ -124,7 +178,8 @@ input:focus { outline: 2px solid var(--accent); border-color: transparent; }
 .game-card .star {
   position: absolute; top: 0.5rem; right: 0.5rem; z-index: 1;
   display: grid; place-items: center; width: 2.4rem; height: 2.4rem;
-  border: none; background: none; border-radius: 999px; color: var(--muted);
+  border: none; border-radius: 999px; color: var(--muted);
+  background: color-mix(in srgb, var(--card) 85%, transparent); backdrop-filter: blur(4px);
 }
 .game-card .star:hover { color: var(--gold); background: var(--bg-2); }
 .game-card .star[aria-pressed='true'] { color: var(--gold); }
@@ -144,7 +199,7 @@ input:focus { outline: 2px solid var(--accent); border-color: transparent; }
   position: absolute; right: 0; top: calc(100% + 0.4rem); z-index: 30; min-width: 12rem;
   display: flex; flex-direction: column; padding: 0.3rem;
   background: var(--card); border: 1px solid var(--line); border-radius: 12px;
-  box-shadow: 0 8px 24px rgb(0 0 0 / 0.18);
+  box-shadow: 0 8px 24px rgb(45 40 67 / 0.18);
 }
 .sort-list button {
   display: flex; align-items: center; gap: 0.5rem; padding: 0.6rem 0.7rem;
@@ -163,7 +218,7 @@ input:focus { outline: 2px solid var(--accent); border-color: transparent; }
   text-transform: capitalize; color: var(--muted);
 }
 .chips button { flex: 0 0 auto; background: var(--card); border-radius: 999px; }
-.segmented button.active, .chips button.active { background: var(--accent); color: var(--on-accent); }
+.segmented button.active, .chips button.active { background: var(--lavender); color: var(--ink); }
 
 .game-area { display: flex; flex-direction: column; align-items: center; gap: 0.8rem; }
 .scoreline { display: flex; gap: 1rem; flex-wrap: wrap; justify-content: center; color: var(--muted); }
@@ -171,7 +226,7 @@ input:focus { outline: 2px solid var(--accent); border-color: transparent; }
 .status { font-size: 1.2rem; font-weight: 700; margin: 0; }
 .status.done { color: var(--gold); }
 .outcome { display: flex; flex-direction: column; align-items: center; gap: 0.2rem; margin: 0; animation: pop 0.25s ease-out; }
-.outcome-text { font-size: 1.7rem; font-weight: 900; }
+.outcome-text { font-size: 1.7rem; font-weight: 700; }
 .outcome-detail { color: var(--muted); }
 .outcome-win .outcome-icon { color: var(--gold); }
 .outcome-loss .outcome-icon { color: var(--muted); }
@@ -221,7 +276,7 @@ input:focus { outline: 2px solid var(--accent); border-color: transparent; }
   translate: calc(-50% + var(--shift, 0px)) 0;
   width: max-content; max-width: min(14em, calc(100vw - 16px)); text-align: center;
   padding: 0.3rem 0.7rem; border-radius: 12px; font-size: 0.9rem; font-weight: 600;
-  background: var(--accent); color: var(--on-accent); box-shadow: 0 4px 14px rgb(0 0 0 / 0.2);
+  background: var(--accent); color: var(--on-accent); box-shadow: 0 4px 14px rgb(45 40 67 / 0.2);
   pointer-events: none; animation: bubble 3.5s ease forwards;
 }
 .reaction-bubble::after {
@@ -251,13 +306,14 @@ main:has(.reactions) { padding-bottom: 5rem; }
 }
 .reaction-toggle {
   width: 3rem; height: 3rem; border-radius: 999px; border: none; display: grid; place-items: center;
-  background: linear-gradient(135deg, var(--accent), var(--accent-2)); color: var(--on-accent);
-  box-shadow: 0 4px 14px rgb(0 0 0 / 0.25); cursor: pointer;
+  background: var(--wash); color: var(--ink);
+  border: 1.5px solid light-dark(color-mix(in srgb, var(--ink) 70%, transparent), color-mix(in srgb, var(--text) 55%, transparent));
+  box-shadow: 0 4px 14px rgb(45 40 67 / 0.2); cursor: pointer;
 }
 .reaction-box {
   width: min(20rem, calc(100vw - 2rem)); max-height: min(24rem, 60dvh); overflow-y: auto;
   padding: 0.6rem; display: flex; flex-direction: column; gap: 0.5rem;
-  background: var(--card); border: 1px solid var(--line); border-radius: 14px; box-shadow: 0 8px 24px rgb(0 0 0 / 0.25);
+  background: var(--card); border: 1px solid var(--line); border-radius: 14px; box-shadow: 0 8px 24px rgb(45 40 67 / 0.25);
 }
 .reaction-emoji { display: grid; grid-template-columns: repeat(8, 1fr); }
 .reaction-emoji button { border: none; background: none; padding: 0.25rem; border-radius: 8px; line-height: 0; cursor: pointer; }
@@ -301,7 +357,7 @@ main:has(.reactions) { padding-bottom: 5rem; }
   position: absolute; right: 0; top: calc(100% + 0.5rem); z-index: 30; width: min(17rem, calc(100vw - 2rem));
   display: flex; flex-direction: column; padding: 0.35rem;
   background: var(--card); border: 1px solid var(--line); border-radius: var(--radius);
-  box-shadow: 0 12px 32px rgb(0 0 0 / 0.18);
+  box-shadow: 0 12px 32px rgb(45 40 67 / 0.18);
 }
 .account-head, .account-row {
   display: flex; align-items: center; gap: 0.6rem; padding: 0.6rem 0.65rem; border-radius: 10px;
@@ -335,7 +391,7 @@ main:has(.reactions) { padding-bottom: 5rem; }
 /* Turn change message + glow around the board */
 .turn-banner {
   position: fixed; inset: 0; z-index: 50; cursor: pointer;
-  display: grid; place-items: center; background: rgb(0 0 0 / 0.35);
+  display: grid; place-items: center; background: rgb(45 40 67 / 0.35);
   animation: turn-fade 1.9s ease-out forwards;
 }
 .turn-card {
@@ -343,7 +399,7 @@ main:has(.reactions) { padding-bottom: 5rem; }
   display: flex; flex-direction: column; align-items: center; gap: 0.5rem;
   padding: 1.2rem 1.6rem 1.4rem; border-radius: 18px;
   background: var(--card); border: 3px solid var(--turn-color); color: var(--turn-color);
-  font-size: 1.4rem; font-weight: 800;
+  font-size: 1.4rem; font-weight: 700;
   animation: turn-card 1.9s ease-out;
 }
 .turn-card span { color: var(--text); }
@@ -377,7 +433,7 @@ main:has(.reactions) { padding-bottom: 5rem; }
 
 /* Account profile */
 .profile-card { padding: 0; overflow: hidden; }
-.profile-cover { height: 84px; background: linear-gradient(135deg, var(--accent), var(--accent-2)); }
+.profile-cover { height: 84px; background: var(--wash); }
 .profile-head { display: flex; flex-direction: column; align-items: center; gap: 0.3rem; margin-top: -44px; padding: 0 1rem 1rem; text-align: center; }
 .profile-head p { margin: 0; }
 .profile-head form { width: 100%; text-align: left; }
@@ -394,11 +450,11 @@ main:has(.reactions) { padding-bottom: 5rem; }
 .profile-favorite { display: flex; align-items: center; gap: 0.8rem; }
 .profile-favorite div { flex: 1; display: flex; flex-direction: column; }
 .profile-favorite-points { color: var(--accent); }
-.level-badge { display: inline-block; padding: 0.05rem 0.45rem; border-radius: 999px; background: var(--accent); color: #fff; font-size: 0.72rem; font-weight: 700; white-space: nowrap; }
+.level-badge { display: inline-block; padding: 0.05rem 0.45rem; border-radius: 999px; background: var(--accent); color: var(--on-accent); font-size: 0.72rem; font-weight: 700; white-space: nowrap; }
 .level-bar { width: 100%; display: flex; flex-direction: column; gap: 0.35rem; margin-top: 0.4rem; }
 .level-bar-head { display: flex; justify-content: space-between; align-items: baseline; gap: 0.5rem; }
 .level-bar-track { display: block; height: 8px; border-radius: 4px; background: var(--bg-2); overflow: hidden; }
-.level-bar-track span { display: block; height: 100%; background: linear-gradient(90deg, var(--accent), var(--accent-2)); }
+.level-bar-track span { display: block; height: 100%; background: var(--wash); }
 .profile-meta { text-align: center; margin: 0.5rem 0 1rem; overflow-wrap: anywhere; }
 .btn.danger { width: 100%; color: var(--bad); border-color: color-mix(in srgb, var(--bad) 40%, var(--line)); background: color-mix(in srgb, var(--bad) 6%, var(--card)); }
 .btn.grow { flex: 1; }
@@ -414,10 +470,51 @@ main:has(.reactions) { padding-bottom: 5rem; }
 .rules-row { margin-bottom: 1rem; }
 .rules-modal { width: min(94vw, 560px); max-height: 88dvh; }
 .rules-head { display: flex; align-items: center; justify-content: space-between; gap: 0.5rem; margin-bottom: 0.5rem; }
+/* The X stays in view while scrolling long rules. */
+.rules-modal .rules-head {
+  position: sticky; top: -1.2rem; z-index: 2; margin: -1.2rem -1.2rem 0.5rem; padding: 1.2rem 1.2rem 0.4rem;
+  background: var(--card); border-bottom: 1px solid var(--line);
+}
 .rules-modal h3 { font-size: 1rem; margin: 1rem 0 0.3rem; }
-.rules-modal p, .rules-modal ul { margin: 0.3rem 0; line-height: 1.45; }
-.rules-modal ul { padding-left: 1.2rem; }
-.modal::backdrop { background: rgb(0 0 0 / 0.45); }
+.rules-modal h4 { font-size: 0.92rem; margin: 0.8rem 0 0.25rem; }
+.rules-modal p, .rules-modal ul, .rules-modal ol { margin: 0.3rem 0; line-height: 1.45; }
+.rules-modal ul, .rules-modal ol { padding-left: 1.2rem; }
+.rules-modal li + li { margin-top: 0.2rem; }
+.rules-section h3 { color: var(--accent); }
+.rules-section:first-child h3 { margin-top: 0.4rem; }
+/* Discreet link opened during a game, in the corner of the header. */
+.rules-link {
+  display: inline-flex; align-items: center; gap: 0.25rem; padding: 0.2rem 0.3rem;
+  border: none; background: none; color: var(--muted); font-size: 0.8rem; text-decoration: underline;
+  text-underline-offset: 2px; cursor: pointer;
+}
+.rules-link:hover, .rules-link:focus-visible { color: var(--text); }
+.rules-example {
+  margin: 0.5rem 0; padding: 0.5rem 0.6rem; border-radius: 10px; background: var(--bg-2);
+  display: flex; flex-direction: column; align-items: center; gap: 0.35rem; text-align: center;
+}
+.rules-example figcaption { font-size: 0.85rem; color: var(--muted); line-height: 1.35; }
+/* Wins over the game's own area class (same element), which sets bigger cards and its layout. */
+.rules-modal .rules-cards {
+  display: flex; flex-direction: row; flex-wrap: wrap; align-items: center; justify-content: center;
+  gap: 0.35rem; width: auto; padding: 0; background: none;
+  --card-w: 42px; --rm-w: 42px;
+}
+.rules-arrow { font-size: 1.2rem; color: var(--muted); padding: 0 0.15rem; }
+.rules-plus { font-weight: 700; color: var(--muted); }
+.rules-tiles { list-style: none; padding: 0 !important; display: grid; grid-template-columns: repeat(auto-fit, minmax(120px, 1fr)); gap: 0.4rem; }
+.rules-tiles li {
+  margin: 0 !important; display: flex; flex-direction: column; align-items: center; gap: 0.25rem; text-align: center;
+  padding: 0.5rem 0.4rem; border-radius: 10px; background: var(--bg-2); font-size: 0.85rem; line-height: 1.3;
+}
+.rules-tiles > li > svg { color: var(--accent); }
+.rules-points { display: flex; flex-direction: column; align-items: center; gap: 0.15rem; font-size: 0.8rem; font-weight: 700; }
+.rules-tris { display: grid; grid-template-columns: repeat(3, 22px); gap: 2px; padding: 2px; border-radius: 6px; background: var(--line); }
+.rules-tris span { display: grid; place-items: center; width: 22px; height: 22px; border-radius: 4px; background: var(--card); }
+.rules-tris span.win { background: color-mix(in srgb, var(--ok) 25%, var(--card)); }
+.rules-tris .mark-0 { color: var(--x); }
+.rules-tris .mark-1 { color: var(--o); }
+.modal::backdrop { background: rgb(45 40 67 / 0.45); }
 .modal h2 { margin: 0 0 0.3rem; }
 .notice {
   margin: 0; padding: 0.6rem 0.8rem; border-radius: var(--radius); font-size: 0.9rem;
@@ -440,8 +537,8 @@ main:has(.reactions) { padding-bottom: 5rem; }
   --avatar-size: 32px;
   width: var(--avatar-size); height: var(--avatar-size); border-radius: 50%; flex: none;
   display: inline-grid; place-items: center; overflow: hidden;
-  font-size: calc(var(--avatar-size) * 0.45); font-weight: 800; line-height: 1; color: var(--on-accent);
-  background: linear-gradient(135deg, var(--accent), var(--accent-2));
+  font-size: calc(var(--avatar-size) * 0.45); font-weight: 800; line-height: 1; color: var(--ink);
+  background: var(--wash);
 }
 .players li:has(.avatar) { padding-left: 0.35rem; }
 .player-cell { display: inline-flex; align-items: center; gap: 0.5rem; }
@@ -477,7 +574,7 @@ main:has(.reactions) { padding-bottom: 5rem; }
 .mission-state { display: inline-flex; align-items: center; gap: 0.25rem; font-size: 0.8rem; white-space: nowrap; flex: none; }
 .mission.done .mission-state { color: var(--ok); }
 .mission-track { display: block; height: 6px; border-radius: 3px; background: var(--bg-2); overflow: hidden; }
-.mission-track span { display: block; height: 100%; background: linear-gradient(90deg, var(--accent), var(--accent-2)); transition: width 0.4s; }
+.mission-track span { display: block; height: 100%; background: var(--wash); transition: width 0.4s; }
 .mission.done .mission-track span { background: var(--ok); }
 .mission-reward { display: inline-flex; align-items: center; flex-wrap: wrap; justify-content: flex-end; gap: 0.5rem; font-size: 0.85rem; font-weight: 700; color: var(--accent); }
 .mission-avatar { display: inline-flex; align-items: center; gap: 0.3rem; color: var(--text); font-weight: 600; }
@@ -519,7 +616,7 @@ main:has(.reactions) { padding-bottom: 5rem; }
 .toast {
   display: flex; align-items: center; gap: 0.6rem; flex-wrap: wrap; padding: 0.7rem 0.8rem;
   border-radius: var(--radius); background: var(--card); border: 1px solid color-mix(in srgb, var(--accent) 50%, var(--line));
-  box-shadow: 0 10px 30px rgb(0 0 0 / 0.25); animation: pop 0.25s ease-out;
+  box-shadow: 0 10px 30px rgb(45 40 67 / 0.25); animation: pop 0.25s ease-out;
 }
 .toast-text { flex: 1; min-width: 10rem; display: flex; flex-direction: column; gap: 0.2rem; }
 .toast-actions { display: flex; gap: 0.4rem; margin-left: auto; }
