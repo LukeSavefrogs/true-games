@@ -9,6 +9,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Added
 
+- Sasso, Carta, Forbice: 1 vs 1 online (with points) or against the
+  computer (practice), with secret choices revealed together. Options for
+  Lizard & Spock, consecutive wins, no repeats, best of 3/5/7 rounds and a
+  10-second timer.
 - Watercolor illustration for every game, shown in the catalogue cards and
   on the game page.
 - Illustrated rules for every game, in three sections (goal, how to play,
