@@ -2,10 +2,11 @@ import { Trans } from '@lingui/react/macro';
 import { t, plural, ph } from '@lingui/core/macro';
 import { getGame } from '@veroplay/shared';
 import { ArrowLeft, Check, Crown, Eye, Share2, Tv } from 'lucide-react';
-import { useEffect, useState, type ReactNode } from 'react';
+import { useEffect, useRef, useState, type ReactNode } from 'react';
 import { Link, useNavigate, useParams } from 'react-router';
 import { Avatar } from '../components/Avatar';
 import { GameOptionsForm } from '../components/GameOptionsForm';
+import { LeaveGameDialog } from '../components/LeaveGameDialog';
 import { NameForm } from '../components/NameForm';
 import { EndScreen } from '../components/EndScreen';
 import { RoomInvites } from '../components/RoomInvites';
@@ -14,8 +15,7 @@ import { RulesButton } from '../components/RulesButton';
 import { findGame } from '../games';
 import { listNames, tr } from '../i18n';
 import { useAccount } from '../net/account';
-import { setPlaying } from '../net/friends';
-import { leaveRoom } from '../net/socket';
+import { currentActiveGame, leaveGame, leaveIdleRoom, setActiveGame } from '../net/activeGame';
 import { getName } from '../net/storage';
 import { useRoom } from '../net/useRoom';
 
@@ -36,11 +36,21 @@ function Room({ code, name, changeName }: { code: string; name: string; changeNa
   const account = useAccount();
   const { room, me, error, connected, reactions, start, sendMove, setOptions, react } = useRoom(code, name);
   const [copied, setCopied] = useState(false);
-  // While you play, invites wait: accepting one would leave this game.
   const playing = !!me && room?.status === 'playing' && room.players.some((p) => p.id === me);
+  // Kept while you look at other pages, to come back here; dropped once you
+  // see the game over (or can't get back in).
+  const gameId = room?.gameId;
+  const settled = !!error || (!!room && !!me);
   useEffect(() => {
-    setPlaying(playing);
-    return () => setPlaying(false);
+    if (playing && gameId && me) setActiveGame({ code, gameId, me });
+    else if (settled && currentActiveGame()?.code === code) setActiveGame(null);
+  }, [playing, settled, code, gameId, me]);
+  // Going back (or "Esci") asks first, while the game is on.
+  const [confirmLeave, setConfirmLeave] = useState(false);
+  useBackGuard(playing, code, () => setConfirmLeave(true));
+  // The game ended meanwhile: don't ask again at the rematch.
+  useEffect(() => {
+    if (!playing) setConfirmLeave(false);
   }, [playing]);
   // Hides the others' reactions until turned back on (one's own still show).
   const [muted, setMuted] = useState(false);
@@ -48,8 +58,11 @@ function Room({ code, name, changeName }: { code: string; name: string; changeNa
   const ended = useHeld(!!room?.result, findGame(room?.gameId)?.endDelayMs ?? 0);
 
   function exit() {
-    leaveRoom();
-    navigate(room ? `/game/${room.gameId}` : '/');
+    setConfirmLeave(false);
+    // Not in this room (e.g. it wasn't found): don't leave a game elsewhere.
+    if (me) leaveGame();
+    else leaveIdleRoom();
+    navigate(room ? `/game/${room.gameId}` : '/', { replace: playing });
   }
 
   async function share() {
@@ -106,7 +119,7 @@ function Room({ code, name, changeName }: { code: string; name: string; changeNa
       );
     // Anyone can ask for the rematch, with the same players and rules.
     end = (
-      <EndScreen outcome={outcome} detail={detail} onRematch={start} rematchDisabled={!enough || !!invalidPlayers} onBack={leaveRoom}>
+      <EndScreen outcome={outcome} detail={detail} onRematch={start} rematchDisabled={!enough || !!invalidPlayers} onBack={leaveGame}>
         {optionsForm}
         {canInvite && <RoomInvites room={room} />}
         {invalidPlayers && <p className="error">{tr(invalidPlayers)}</p>}
@@ -118,7 +131,7 @@ function Room({ code, name, changeName }: { code: string; name: string; changeNa
   return (
     <>
       <div className="room-head">
-        <button className="back" onClick={exit}>
+        <button className="back" onClick={() => (playing ? setConfirmLeave(true) : exit())}>
           <ArrowLeft size={18} /> {t`Esci`}
         </button>
         <span className="muted with-icon">
@@ -187,8 +200,42 @@ function Room({ code, name, changeName }: { code: string; name: string; changeNa
       {error && <p className="error">{error}</p>}
 
       {room.players.length > 1 && <ReactionPicker onSend={react} muted={muted} onMute={setMuted} />}
+
+      <LeaveGameDialog open={confirmLeave && playing} onLeave={exit} onStay={() => setConfirmLeave(false)} />
     </>
   );
+}
+
+/** Marks the history entries this page adds to catch "back". */
+const GUARD = 'veroplay:back-guard';
+const guarded = () => !!(history.state as Record<string, unknown> | null)?.[GUARD];
+const pushGuard = () => history.pushState({ ...(history.state as object | null), [GUARD]: true }, '');
+
+/**
+ * While `on`, the browser's back button calls `onBack` instead of leaving
+ * the page: an extra history entry for the same page takes the first "back".
+ */
+function useBackGuard(on: boolean, code: string, onBack: () => void) {
+  const callback = useRef(onBack);
+  callback.current = onBack;
+  useEffect(() => {
+    if (!on) return;
+    if (!guarded()) pushGuard();
+    const onPop = () => {
+      // Forward onto the guard, or a jump of several entries away from the room.
+      if (guarded() || location.pathname.toUpperCase() !== `/ROOM/${code}`) return;
+      pushGuard();
+      callback.current();
+    };
+    addEventListener('popstate', onPop);
+    return () => removeEventListener('popstate', onPop);
+  }, [on, code]);
+  // Once the game is over, the extra entry would only make "back" do nothing once.
+  const was = useRef(on);
+  useEffect(() => {
+    if (was.current && !on && guarded()) history.back();
+    was.current = on;
+  }, [on]);
 }
 
 /** `on`, turning true only `ms` after it does (false again at once). */
