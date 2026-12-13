@@ -1,12 +1,15 @@
 import type { LeaderboardRow, PlayerStats } from '@veroplay/shared';
 import { Medal, Trophy } from 'lucide-react';
 import { useEffect, useState } from 'react';
+import { Link } from 'react-router';
 import { findGame, gameList } from '../games';
+import { useAccount } from '../net/account';
 import { request } from '../net/socket';
 
 type Tab = 'globale' | 'personale';
 
 export function LeaderboardPage() {
+  const account = useAccount();
   const [tab, setTab] = useState<Tab>('globale');
   const [gameId, setGameId] = useState<string | null>(null);
   const [rows, setRows] = useState<LeaderboardRow[] | null>(null);
@@ -28,7 +31,7 @@ export function LeaderboardPage() {
     return () => {
       alive = false;
     };
-  }, [gameId]);
+  }, [gameId, account]);
 
   return (
     <>
@@ -40,6 +43,12 @@ export function LeaderboardPage() {
         <button className={tab === 'personale' ? 'active' : ''} onClick={() => setTab('personale')}>Personale</button>
       </div>
       {error && <p className="error">{error}</p>}
+      {account === null && (
+        <p className="muted">
+          In classifica ci sono solo i giocatori registrati. <Link to="/account">Registrati</Link> per entrarci: i
+          punti che hai già fatto su questo dispositivo restano tuoi.
+        </p>
+      )}
 
       {tab === 'globale' && (
         <>

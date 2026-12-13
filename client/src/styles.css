@@ -39,6 +39,14 @@ input {
   border: 1px solid var(--line); border-radius: 12px; padding: 0.7rem 0.9rem; width: 100%;
 }
 input:focus { outline: 2px solid var(--accent); border-color: transparent; }
+.password-input { position: relative; }
+.password-input input { width: 100%; padding-right: 2.8rem; }
+.password-input button {
+  position: absolute; top: 50%; right: 0.3rem; transform: translateY(-50%);
+  display: grid; place-items: center; width: 2.4rem; height: 2.4rem;
+  border: none; background: none; color: var(--muted); cursor: pointer; border-radius: 8px;
+}
+.password-input button:hover { color: var(--text); }
 
 .app { max-width: 640px; margin: 0 auto; padding: 0 1rem calc(2rem + env(safe-area-inset-bottom)); }
 .topbar {
@@ -50,6 +58,10 @@ input:focus { outline: 2px solid var(--accent); border-color: transparent; }
 .topbar nav { display: flex; align-items: center; gap: 0.5rem; }
 .topbar nav a { padding: 0.4rem 0.8rem; border-radius: 999px; background: var(--card); }
 .topbar nav a.active { background: var(--accent); color: var(--on-accent); }
+/* Narrow phones: icons only in the top bar. */
+@media (max-width: 480px) {
+  .topbar nav .nav-label { display: none; }
+}
 
 .muted { color: var(--muted); }
 .hint { color: var(--muted); font-size: 0.85rem; margin: 0; }
@@ -189,3 +201,41 @@ input:focus { outline: 2px solid var(--accent); border-color: transparent; }
 .game-option input { margin-top: 3px; width: 18px; height: 18px; padding: 0; flex: none; accent-color: var(--accent); }
 .game-option input:disabled { cursor: default; }
 .game-option small { display: block; font-size: .85em; }
+
+/* Account profile */
+.profile-card { padding: 0; overflow: hidden; }
+.profile-cover { height: 84px; background: linear-gradient(135deg, var(--accent), var(--accent-2)); }
+.profile-head { display: flex; flex-direction: column; align-items: center; gap: 0.3rem; margin-top: -44px; padding: 0 1rem 1rem; text-align: center; }
+.profile-head p { margin: 0; }
+.profile-head form { width: 100%; text-align: left; }
+.avatar {
+  width: 88px; height: 88px; border-radius: 50%; display: grid; place-items: center; flex: none;
+  font-size: 2.4rem; font-weight: 800; color: var(--on-accent); border: 4px solid var(--card);
+  background: linear-gradient(135deg, var(--accent), var(--accent-2));
+}
+.profile-name { display: flex; align-items: center; justify-content: center; gap: 0.4rem; margin: 0; font-size: 1.6rem; overflow-wrap: anywhere; }
+.icon-btn {
+  display: grid; place-items: center; width: 2rem; height: 2rem; flex: none;
+  border: none; border-radius: 50%; background: var(--bg-2); color: var(--muted);
+}
+.icon-btn:hover { color: var(--text); }
+.profile-stats { display: grid; grid-template-columns: repeat(3, 1fr); border-top: 1px solid var(--line); padding: 0.8rem 0; text-align: center; }
+.profile-stats b { display: block; font-size: 1.3rem; }
+.profile-stats small { color: var(--muted); }
+.profile-favorite { display: flex; align-items: center; gap: 0.8rem; }
+.profile-favorite div { flex: 1; display: flex; flex-direction: column; }
+.profile-favorite-points { color: var(--accent); }
+.profile-meta { text-align: center; margin: 0.5rem 0 1rem; overflow-wrap: anywhere; }
+.btn.danger { width: 100%; color: var(--bad); border-color: color-mix(in srgb, var(--bad) 40%, var(--line)); background: color-mix(in srgb, var(--bad) 6%, var(--card)); }
+.btn.grow { flex: 1; }
+.modal {
+  width: min(92vw, 420px); border: 1px solid var(--line); border-radius: var(--radius);
+  background: var(--card); color: var(--text); padding: 1.2rem;
+}
+.modal::backdrop { background: rgb(0 0 0 / 0.45); }
+.modal h2 { margin: 0 0 0.3rem; }
+.notice {
+  margin: 0; padding: 0.6rem 0.8rem; border-radius: var(--radius); font-size: 0.9rem;
+  border: 1px solid color-mix(in srgb, var(--accent) 40%, var(--line));
+  background: color-mix(in srgb, var(--accent) 10%, var(--card));
+}

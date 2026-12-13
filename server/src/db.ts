@@ -2,13 +2,13 @@ import { mkdirSync } from 'node:fs';
 import { dirname } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { createClient } from '@libsql/client';
-import { asc, count, desc, eq, sql, type SQL } from 'drizzle-orm';
+import { asc, count, desc, eq, or, sql, type SQL } from 'drizzle-orm';
 import { drizzle as drizzleLibsql, type LibSQLDatabase } from 'drizzle-orm/libsql';
 import { migrate as migrateLibsql } from 'drizzle-orm/libsql/migrator';
 import { drizzle as drizzlePg } from 'drizzle-orm/node-postgres';
 import { migrate as migratePg } from 'drizzle-orm/node-postgres/migrator';
 import pg from 'pg';
-import { POINTS, type LeaderboardRow, type Outcome, type PlayerId, type PlayerStats, type StatLine } from '@veroplay/shared';
+import { POINTS, type Account, type LeaderboardRow, type Outcome, type PlayerId, type PlayerStats, type StatLine } from '@veroplay/shared';
 import { isPreview } from './env';
 import * as pgSchema from './schema/pg';
 import * as sqliteSchema from './schema/sqlite';
@@ -68,7 +68,7 @@ export function connect(
 
 const conn = connect();
 const { db } = conn;
-const { players, results } = conn.tables;
+const { players, results, users, sessions } = conn.tables;
 
 /** UTC date and time in SQLite format (`YYYY-MM-DD HH:MM:SS`), the same for all databases. */
 const now = () => new Date().toISOString().replace('T', ' ').slice(0, 19);
@@ -115,15 +115,16 @@ export async function recordGame(
   );
 }
 
+/** Ranking of registered players only: guests' results are kept but not ranked. */
 export async function leaderboard(gameId: string | null, limit = 50): Promise<LeaderboardRow[]> {
   const s = stats();
   return db
-    .select({ playerId: players.id, name: players.name, ...s })
+    .select({ playerId: users.id, name: users.username, ...s })
     .from(results)
-    .innerJoin(players, eq(players.id, results.playerId))
+    .innerJoin(users, eq(users.id, results.playerId))
     .where(gameId === null ? undefined : eq(results.gameId, gameId))
-    .groupBy(players.id, players.name)
-    .orderBy(desc(s.points), desc(s.wins), asc(players.name))
+    .groupBy(users.id, users.username)
+    .orderBy(desc(s.points), desc(s.wins), asc(users.username))
     .limit(limit);
 }
 
@@ -131,11 +132,13 @@ export async function playerStats(id: PlayerId): Promise<PlayerStats> {
   const [row] = await db.select(stats()).from(results).where(eq(results.playerId, id));
   const totals: StatLine = row ?? { points: 0, wins: 0, draws: 0, losses: 0 };
 
+  // Only registered players have a rank.
   let rank: number | null = null;
-  if (totals.wins + totals.draws + totals.losses > 0) {
+  if (totals.wins + totals.draws + totals.losses > 0 && (await accountById(id))) {
     const perPlayer = db
       .select({ pts: sql<number>`SUM(${results.points})`.as('pts') })
       .from(results)
+      .innerJoin(users, eq(users.id, results.playerId))
       .groupBy(results.playerId)
       .as('t');
     const [better] = await db
@@ -161,4 +164,97 @@ export async function playerStats(id: PlayerId): Promise<PlayerStats> {
     .limit(10);
 
   return { playerId: id, total: { ...totals, rank }, perGame, recent };
+}
+
+// --- Accounts ---
+
+export interface AccountRecord extends Account {
+  id: string;
+  passwordHash: string;
+}
+
+/** Account logged in with this token hash, if any. */
+export async function sessionUser(tokenHash: string): Promise<string | null> {
+  const [row] = await db.select({ userId: sessions.userId }).from(sessions).where(eq(sessions.tokenHash, tokenHash));
+  return row?.userId ?? null;
+}
+
+export async function accountById(id: string): Promise<Account | null> {
+  const [row] = await db
+    .select({ username: users.username, email: users.email, createdAt: users.createdAt })
+    .from(users)
+    .where(eq(users.id, id));
+  return row ?? null;
+}
+
+/** Looks an account up by username (any case) or email. */
+export async function accountByLogin(login: string): Promise<AccountRecord | null> {
+  const key = login.trim().toLowerCase();
+  const [row] = await db
+    .select({
+      id: users.id,
+      username: users.username,
+      email: users.email,
+      createdAt: users.createdAt,
+      passwordHash: users.passwordHash,
+    })
+    .from(users)
+    .where(or(eq(users.usernameKey, key), eq(users.email, key)));
+  return row ?? null;
+}
+
+/** True if `name` is an account's username (any case). */
+export async function isUsername(name: string) {
+  const [row] = await db.select({ id: users.id }).from(users).where(eq(users.usernameKey, name.trim().toLowerCase()));
+  return !!row;
+}
+
+/** Which of username and email are already used by an account. */
+export async function accountTaken(username: string, email: string) {
+  const rows = await db
+    .select({ usernameKey: users.usernameKey, email: users.email })
+    .from(users)
+    .where(or(eq(users.usernameKey, username.toLowerCase()), eq(users.email, email)));
+  return {
+    username: rows.some((r) => r.usernameKey === username.toLowerCase()),
+    email: rows.some((r) => r.email === email),
+  };
+}
+
+/** Creates the account and logs this device in. */
+export async function createAccount(account: Omit<AccountRecord, 'createdAt'>, tokenHash: string): Promise<Account> {
+  const createdAt = now();
+  // All or nothing: a lost race on the username must not rename the guest.
+  await db.transaction(async (tx) => {
+    await tx
+      .insert(players)
+      .values({ id: account.id, name: account.username, createdAt })
+      .onConflictDoUpdate({ target: players.id, set: { name: account.username } });
+    await tx.insert(users).values({
+      id: account.id,
+      username: account.username,
+      usernameKey: account.username.toLowerCase(),
+      email: account.email,
+      passwordHash: account.passwordHash,
+      createdAt,
+    });
+    await tx.insert(sessions).values({ tokenHash, userId: account.id, createdAt });
+  });
+  return { username: account.username, email: account.email, createdAt };
+}
+
+/** Changes the username (also the player name shown in rooms and stats). */
+export async function renameAccount(id: string, username: string) {
+  await db.transaction(async (tx) => {
+    await tx.update(users).set({ username, usernameKey: username.toLowerCase() }).where(eq(users.id, id));
+    await tx.update(players).set({ name: username }).where(eq(players.id, id));
+  });
+}
+
+export async function addSession(tokenHash: string, userId: string) {
+  await db.insert(sessions).values({ tokenHash, userId, createdAt: now() });
+}
+
+export async function deleteSession(tokenHash: string) {
+  await db.delete(sessions).where(eq(sessions.tokenHash, tokenHash));
 }

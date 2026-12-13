@@ -1,4 +1,3 @@
-import { createHash } from 'node:crypto';
 import { existsSync } from 'node:fs';
 import { createServer } from 'node:http';
 import path from 'node:path';
@@ -6,8 +5,9 @@ import { fileURLToPath } from 'node:url';
 import express from 'express';
 import { Server } from 'socket.io';
 import type { Ack, ClientToServer, ServerToClient } from '@veroplay/shared';
+import { authRouter, guestId, isValidToken, resolvePlayer } from './auth';
 import { ENVIRONMENT } from './env';
-import { initDb, leaderboard, playerStats, recordGame, upsertPlayer } from './db';
+import { accountById, initDb, isUsername, leaderboard, playerStats, recordGame, upsertPlayer } from './db';
 import { cleanName, Lobby } from './lobby';
 
 const PORT = Number(process.env.PORT ?? 3001);
@@ -16,9 +16,18 @@ const app = express();
 const httpServer = createServer(app);
 const io = new Server<ClientToServer, ServerToClient, object, { playerId: string }>(httpServer);
 
+// Number of reverse proxies in front of the server (1 on Render or behind the
+// tunnel), so req.ip is the client's address for rate limiting. Off by default:
+// without a proxy, X-Forwarded-For would let clients pick their own IP.
+const trustProxy = Number(process.env.TRUST_PROXY ?? 0);
+if (!Number.isInteger(trustProxy) || trustProxy < 0) throw new Error('TRUST_PROXY must be a whole number');
+app.set('trust proxy', trustProxy);
+
 app.get('/health', (_req, res) => {
   res.send('ok');
 });
+
+app.use('/api/auth', authRouter);
 
 // In production the server also serves the built PWA.
 const dist = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../../client/dist');
@@ -53,16 +62,22 @@ const lobby = new Lobby({
 });
 
 /**
- * The client sends a secret token (stored in the browser); the player's public
- * id is its hash, so whoever sees the id can't impersonate them.
+ * The client sends a secret token (stored in the browser). The player id is
+ * its account if logged in, otherwise derived from the token's hash (guest),
+ * so whoever sees the id can't impersonate them.
  */
-io.use((socket, next) => {
+io.use(async (socket, next) => {
   const token: unknown = socket.handshake.auth?.token;
-  if (typeof token !== 'string' || token.length < 16 || token.length > 128) {
-    return next(new Error('Token mancante'));
+  if (!isValidToken(token)) return next(new Error('Token mancante'));
+  try {
+    socket.data.playerId = await resolvePlayer(token);
+    next();
+  } catch (e) {
+    // Database down: keep the game playable, as a guest.
+    console.error('Resolving player failed', e);
+    socket.data.playerId = guestId(token);
+    next();
   }
-  socket.data.playerId = createHash('sha256').update(token).digest('hex').slice(0, 16);
-  next();
 });
 
 const reply = <T extends object>(ack: unknown, r: Ack<T>) => {
@@ -77,24 +92,51 @@ io.on('connection', (socket) => {
     socket.join(code);
   };
 
+  /**
+   * Name shown in rooms and in the leaderboard: always the username for
+   * accounts; guests can't take an account's username.
+   */
+  const playerName = async (raw: unknown): Promise<Ack<{ name: string }>> => {
+    try {
+      const account = await accountById(playerId);
+      if (account) return { ok: true, name: account.username };
+      const name = cleanName(raw);
+      if (await isUsername(name)) {
+        return { ok: false, error: `"${name}" è il nome di un account: accedi o scegli un altro nome` };
+      }
+      return { ok: true, name };
+    } catch (e) {
+      // Database down: allow the name rather than blocking the game.
+      console.error('Checking player name failed', e);
+      return { ok: true, name: cleanName(raw) };
+    }
+  };
+
   const rejoined = lobby.connect(playerId, socket.id);
   if (rejoined) enter(rejoined.code);
 
-  socket.on('room:create', (p, ack) => {
-    const res = lobby.create(playerId, socket.id, p?.name, p?.gameId);
+  socket.on('room:create', async (p, ack) => {
+    const named = await playerName(p?.name);
+    // Disconnected while waiting for the database: don't seat a dead socket.
+    if (!socket.connected) return;
+    if (!named.ok) return reply(ack, named);
+    const res = lobby.create(playerId, socket.id, named.name, p?.gameId);
     if (!res.ok) return reply(ack, res);
     lobby.unwatch(socket.id);
-    void upsertPlayer(playerId, cleanName(p?.name)).catch((e) => console.error('Saving player failed', e));
+    void upsertPlayer(playerId, named.name).catch((e) => console.error('Saving player failed', e));
     enter(res.value.code);
     socket.emit('room:update', res.value.view(playerId));
     reply(ack, { ok: true, code: res.value.code });
   });
 
-  socket.on('room:join', (p, ack) => {
-    const res = lobby.join(playerId, socket.id, p?.name, p?.code);
+  socket.on('room:join', async (p, ack) => {
+    const named = await playerName(p?.name);
+    if (!socket.connected) return;
+    if (!named.ok) return reply(ack, named);
+    const res = lobby.join(playerId, socket.id, named.name, p?.code);
     if (!res.ok) return reply(ack, res);
     lobby.unwatch(socket.id);
-    void upsertPlayer(playerId, cleanName(p?.name)).catch((e) => console.error('Saving player failed', e));
+    void upsertPlayer(playerId, named.name).catch((e) => console.error('Saving player failed', e));
     enter(res.value.code);
     socket.emit('room:update', res.value.view(playerId));
     reply(ack, { ok: true, code: res.value.code, you: playerId });

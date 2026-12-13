@@ -1,5 +1,5 @@
 import { sql } from 'drizzle-orm';
-import { check, index, integer, sqliteTable, text } from 'drizzle-orm/sqlite-core';
+import { check, index, uniqueIndex, integer, sqliteTable, text } from 'drizzle-orm/sqlite-core';
 
 // SQLite and Turso schema. Must stay identical to ./pg.ts (same tables and
 // columns): checked by `npm run db:check -w server`.
@@ -27,4 +27,33 @@ export const results = sqliteTable(
     index('results_game').on(t.gameId),
     check('results_outcome', sql`${t.outcome} IN ('win', 'draw', 'loss')`),
   ],
+);
+
+/** Registered accounts. The id is the player id, so points follow the account. */
+export const users = sqliteTable(
+  'users',
+  {
+    id: text('id').primaryKey(),
+    username: text('username').notNull(),
+    /** Lowercase username, for case-insensitive uniqueness. */
+    usernameKey: text('username_key').notNull(),
+    /** Stored lowercase. */
+    email: text('email').notNull(),
+    passwordHash: text('password_hash').notNull(),
+    createdAt: text('created_at').notNull(),
+  },
+  (t) => [uniqueIndex('users_username').on(t.usernameKey), uniqueIndex('users_email').on(t.email)],
+);
+
+/** Logged-in devices: SHA-256 of the browser token -> account. */
+export const sessions = sqliteTable(
+  'sessions',
+  {
+    tokenHash: text('token_hash').primaryKey(),
+    userId: text('user_id')
+      .notNull()
+      .references(() => users.id),
+    createdAt: text('created_at').notNull(),
+  },
+  (t) => [index('sessions_user').on(t.userId)],
 );

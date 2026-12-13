@@ -1,0 +1,91 @@
+import type { Account } from '@veroplay/shared';
+import { useSyncExternalStore } from 'react';
+import { socket } from './socket';
+import { getToken, saveName, setToken } from './storage';
+
+/*
+ * Optional account of this browser. Guests play as before; logging in swaps
+ * the browser token for the account's, and the socket reconnects with it.
+ */
+
+type State = { status: 'loading' } | { status: 'ready'; account: Account | null };
+
+let state: State = { status: 'loading' };
+const listeners = new Set<() => void>();
+
+function set(next: State) {
+  state = next;
+  for (const l of listeners) l();
+}
+
+function subscribe(listener: () => void) {
+  listeners.add(listener);
+  return () => listeners.delete(listener);
+}
+
+/** Current account: `undefined` while loading, `null` for guests. */
+export function useAccount(): Account | null | undefined {
+  const s = useSyncExternalStore(subscribe, () => state);
+  return s.status === 'loading' ? undefined : s.account;
+}
+
+type Result = { ok: true } | { ok: false; error: string };
+
+async function api<T>(path: string, body?: object): Promise<({ ok: true } & T) | { ok: false; error: string }> {
+  try {
+    const res = await fetch(`/api/auth/${path}`, {
+      method: body ? 'POST' : 'GET',
+      headers: { authorization: `Bearer ${getToken()}`, 'content-type': 'application/json' },
+      body: body ? JSON.stringify(body) : undefined,
+    });
+    return await res.json();
+  } catch {
+    return { ok: false, error: 'Server non raggiungibile' };
+  }
+}
+
+/** Reconnects the socket with the current token, so the server sees the new identity. */
+function reconnect() {
+  socket.auth = { token: getToken() };
+  if (socket.connected) socket.disconnect().connect();
+}
+
+export async function loadAccount() {
+  const res = await api<{ account: Account | null }>('me');
+  set({ status: 'ready', account: res.ok ? res.account : null });
+}
+
+export async function register(username: string, email: string, password: string): Promise<Result> {
+  const res = await api<{ account: Account }>('register', { username, email, password });
+  if (!res.ok) return res;
+  saveName(res.account.username);
+  set({ status: 'ready', account: res.account });
+  return { ok: true };
+}
+
+export async function login(loginName: string, password: string): Promise<Result> {
+  const res = await api<{ token: string; account: Account }>('login', { login: loginName, password });
+  if (!res.ok) return res;
+  setToken(res.token);
+  saveName(res.account.username);
+  reconnect();
+  set({ status: 'ready', account: res.account });
+  return { ok: true };
+}
+
+export async function changeUsername(username: string): Promise<Result> {
+  const res = await api<{ account: Account }>('username', { username });
+  if (!res.ok) return res;
+  saveName(res.account.username);
+  set({ status: 'ready', account: res.account });
+  return { ok: true };
+}
+
+export async function logout() {
+  await api('logout', {});
+  setToken();
+  reconnect();
+  set({ status: 'ready', account: null });
+}
+
+void loadAccount();

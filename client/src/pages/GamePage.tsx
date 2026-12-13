@@ -2,6 +2,7 @@ import { Bot, Globe, Tv, Users, type LucideIcon } from 'lucide-react';
 import { useEffect, useState, type FormEvent } from 'react';
 import { Link, useNavigate, useParams } from 'react-router';
 import { findGame } from '../games';
+import { useAccount } from '../net/account';
 import { leaveRoom, request } from '../net/socket';
 import { getName, saveName } from '../net/storage';
 
@@ -14,7 +15,10 @@ export function GamePage() {
   const { gameId } = useParams();
   const game = findGame(gameId);
   const navigate = useNavigate();
-  const [name, setName] = useState(getName());
+  const account = useAccount();
+  const [guestName, setName] = useState(getName());
+  // With an account you always play as your username.
+  const name = account ? account.username : guestName;
   const [code, setCode] = useState('');
   const [error, setError] = useState<string | null>(null);
   const [busy, setBusy] = useState(false);
@@ -25,7 +29,7 @@ export function GamePage() {
 
   async function create() {
     if (!game || !name.trim()) return;
-    saveName(name);
+    if (!account) saveName(name);
     setBusy(true);
     const res = await request((s) => s.emitWithAck('room:create', { gameId: game.id, name }));
     setBusy(false);
@@ -36,7 +40,7 @@ export function GamePage() {
   function join(e: FormEvent) {
     e.preventDefault();
     if (!name.trim() || !code.trim()) return;
-    saveName(name);
+    if (!account) saveName(name);
     navigate(`/room/${code.trim().toUpperCase()}`);
   }
 
@@ -64,8 +68,16 @@ export function GamePage() {
           <Globe size={20} /> Gioca online
         </h2>
         <p className="hint">Le partite online assegnano punti: vittoria 3, pareggio 1.</p>
-        <label htmlFor="name">Il tuo nome</label>
-        <input id="name" value={name} maxLength={20} onChange={(e) => setName(e.target.value)} />
+        {account ? (
+          <p>
+            Giochi come <strong>{account.username}</strong>
+          </p>
+        ) : (
+          <>
+            <label htmlFor="name">Il tuo nome</label>
+            <input id="name" value={guestName} maxLength={20} onChange={(e) => setName(e.target.value)} />
+          </>
+        )}
         <button className="btn primary" onClick={create} disabled={!name.trim() || busy}>
           Crea una stanza
         </button>
