@@ -1,6 +1,6 @@
 import { ph, plural, t } from '@lingui/core/macro';
 import { getMission, type Unlock } from '@veroplay/shared';
-import { missionText } from './missionText';
+import { missionText } from './missions';
 
 /** "1 ora e 30 minuti", in the current language. */
 export function formatMinutes(minutes: number) {
