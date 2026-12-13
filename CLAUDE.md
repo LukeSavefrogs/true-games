@@ -1,7 +1,6 @@
 
 ## Git
 
-- IMPORTANT: Never cite the agent (Claude, Copilot, etc...) as co-author in git commits!
 - Commit freely, without asking, but keep every commit small and focused: split big changes into several commits (e.g. rules, UI, wiring)
 - Only commit files you changed yourself; never commit another session's work in progress
 - Keep commit messages short, because verbose ones are an indicator of AI agents. Add a clear and concise description only when it adds meaning, and omit it for simple changes.
