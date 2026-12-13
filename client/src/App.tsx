@@ -9,6 +9,7 @@ import { LeaderboardPage } from './pages/LeaderboardPage';
 import { LocalPage } from './pages/LocalPage';
 import { RoomPage } from './pages/RoomPage';
 import { WatchPage } from './pages/WatchPage';
+import { UpdateBanner } from './components/UpdateBanner';
 
 export function App() {
   const account = useAccount();
@@ -28,6 +29,7 @@ export function App() {
           <ThemeToggle />
         </nav>
       </header>
+      <UpdateBanner />
       <main>
         <Routes>
           <Route path="/" element={<Home />} />

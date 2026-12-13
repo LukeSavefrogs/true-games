@@ -51,6 +51,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Fixed
 
+- The installed app showed an old version until it was restarted: it now
+  checks for updates and offers to reload (not during a game).
 - Tapping the turn banner closes it instead of making a move on the board
   underneath.
 
