@@ -16,11 +16,14 @@ Apri http://localhost:5173. Il primo avvio installa le dipendenze (servizio `dep
 - `server/` – Node + Socket.IO: stanze, partite online autoritative, SQLite per le classifiche
 - `client/` – React + Vite + PWA
   - le carte piacentine (`client/src/assets/piacentine/`) sono ritagliate da una scansione di pubblico dominio su Wikimedia Commons: fonte e licenza nel README della cartella
+  - le illustrazioni ad acquerello dei giochi sono in `client/src/assets/games/<gioco>.webp` (640×480, formato 4:3), più `soon.webp` per la scheda «Prossimamente»; queste e il logo (`client/public/logo.png`) sono state generate con Google Gemini per questo progetto
+  - stile grafico: acquerello pastello (rosa, lavanda, menta) su carta, con testo e contorni a inchiostro; colori e sfumature sono variabili CSS in cima a `client/src/styles.css` (`--rose`, `--lavender`, `--mint`, `--ink`, `--wash`)
+  - font inclusi nell'app con [Fontsource](https://fontsource.org/) (licenza SIL OFL), quindi disponibili anche offline: **Montserrat** per la scritta TRUESAVE del logo, ovunque compaia, e **Shantell Sans** per i titoli; il resto usa il font di sistema
 
 ## Aggiungere un gioco
 
 1. Regole in `shared/src/games/<gioco>.ts` (interfaccia `TurnBasedGame`) e registrazione in `shared/src/registry.ts`
-2. Interfaccia in `client/src/games/<gioco>/` e registrazione in `client/src/games/index.ts`, con la data di aggiunta in `addedAt` (per l'ordine "Più recenti") e, se serve, le regole illustrate in `Rules` (pulsante **Regole** prima e durante la partita)
+2. Interfaccia in `client/src/games/<gioco>/` e registrazione in `client/src/games/index.ts`, con la data di aggiunta in `addedAt` (per l'ordine "Più recenti"), l'illustrazione in `art` (vedi sopra) e, se serve, le regole illustrate in `Rules` (pulsante **Regole** prima e durante la partita)
 3. Test delle regole in `shared/src/games/<gioco>.test.ts` e un caso in `shared/src/playthrough.test.ts`, che fa giocare partite intere alla CPU
 
 Le reazioni rapide (emoji e frasi preimpostate, `shared/src/reactions.ts`) funzionano in tutte le stanze online senza codice nei giochi: il server inoltra solo gli id previsti e ne accetta una ogni 2,5 secondi per giocatore.

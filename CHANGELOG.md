@@ -7,8 +7,20 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Added
+
+- Watercolor illustration for every game, shown in the catalogue cards and
+  on the game page.
+
 ### Changed
 
+- New pastel logo and a watercolor theme: paper background with rose,
+  lavender and mint washes, ink text and outlines, pastel buttons, card backs
+  and game boards, in both light and dark mode.
+- The TRUESAVE wordmark is always set in Montserrat, as in the logo; titles
+  use the hand-drawn Shantell Sans. Both fonts are bundled and work offline.
+- Buttons react to hover, press and keyboard focus; disabled primary buttons
+  show a dashed outline.
 - The welcome screen stacks "Benvenuto in", the logo and the TRUESAVE
   wordmark on separate lines.
 - The top bar keeps only the leaderboard and the avatar. The avatar opens a

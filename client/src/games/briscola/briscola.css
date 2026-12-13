@@ -13,7 +13,7 @@
 .bc-card {
   position: relative; flex-shrink: 0; width: var(--card-w); aspect-ratio: 5 / 8; padding: 0;
   border-radius: 9px; border: 1px solid color-mix(in srgb, var(--text) 25%, transparent);
-  box-shadow: 0 2px 4px rgb(0 0 0 / 0.25);
+  box-shadow: 0 2px 4px rgb(45 40 67 / 0.25);
 }
 .bc-card.small { --card-w: 38px; border-radius: 6px; }
 .bc-card.face { background: #fff; overflow: hidden; }
@@ -31,7 +31,7 @@
 .bc-card.highlight { outline: 3px solid var(--gold); outline-offset: 2px; transform: scale(1.06); }
 button.bc-card { cursor: pointer; transition: transform 0.15s, box-shadow 0.15s; }
 button.bc-card:disabled { cursor: default; }
-.bc-card.playable:hover, .bc-card.playable:focus-visible { transform: translateY(-8px); box-shadow: 0 8px 14px rgb(0 0 0 / 0.3); }
+.bc-card.playable:hover, .bc-card.playable:focus-visible { transform: translateY(-8px); box-shadow: 0 8px 14px rgb(45 40 67 / 0.3); }
 
 /* Players */
 .bc-players { display: flex; gap: 0.4rem; flex-wrap: wrap; justify-content: center; }
