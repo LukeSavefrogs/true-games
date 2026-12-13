@@ -277,6 +277,11 @@ input:focus { outline: 2px solid var(--accent); border-color: transparent; }
 .profile-favorite { display: flex; align-items: center; gap: 0.8rem; }
 .profile-favorite div { flex: 1; display: flex; flex-direction: column; }
 .profile-favorite-points { color: var(--accent); }
+.level-badge { display: inline-block; padding: 0.05rem 0.45rem; border-radius: 999px; background: var(--accent); color: #fff; font-size: 0.72rem; font-weight: 700; white-space: nowrap; }
+.level-bar { width: 100%; display: flex; flex-direction: column; gap: 0.35rem; margin-top: 0.4rem; }
+.level-bar-head { display: flex; justify-content: space-between; align-items: baseline; gap: 0.5rem; }
+.level-bar-track { display: block; height: 8px; border-radius: 4px; background: var(--bg-2); overflow: hidden; }
+.level-bar-track span { display: block; height: 100%; background: linear-gradient(90deg, var(--accent), var(--accent-2)); }
 .profile-meta { text-align: center; margin: 0.5rem 0 1rem; overflow-wrap: anywhere; }
 .btn.danger { width: 100%; color: var(--bad); border-color: color-mix(in srgb, var(--bad) 40%, var(--line)); background: color-mix(in srgb, var(--bad) 6%, var(--card)); }
 .btn.grow { flex: 1; }

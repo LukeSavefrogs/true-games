@@ -1,4 +1,4 @@
-import { getGame, joinNames, POINTS } from '@veroplay/shared';
+import { getGame, joinNames } from '@veroplay/shared';
 import { ArrowLeft, Check, Crown, Eye, Share2, Tv } from 'lucide-react';
 import { useState, type ReactNode } from 'react';
 import { Link, useNavigate, useParams } from 'react-router';
@@ -75,10 +75,15 @@ function Room({ code, name, changeName }: { code: string; name: string; changeNa
   let banner: ReactNode = null;
   if (room.result) {
     const w = room.result.winners;
+    const pts = room.awarded?.[me];
+    const earned = pts === undefined ? '' : ` +${pts} ${pts === 1 ? 'punto' : 'punti'}`;
     banner =
-      w.length === 0 ? <OutcomeTitle outcome="draw">+{POINTS.draw} punto</OutcomeTitle> :
-      w.includes(me) ? <OutcomeTitle outcome="win">+{POINTS.win} punti</OutcomeTitle> :
-      <OutcomeTitle outcome="loss">{w.length > 1 ? 'Hanno' : 'Ha'} vinto {joinNames(w.map(playerName))}</OutcomeTitle>;
+      w.length === 0 ? <OutcomeTitle outcome="draw">{earned.trim()}</OutcomeTitle> :
+      w.includes(me) ? <OutcomeTitle outcome="win">{earned.trim()}</OutcomeTitle> :
+      <OutcomeTitle outcome="loss">
+        {w.length > 1 ? 'Hanno' : 'Ha'} vinto {joinNames(w.map(playerName))}
+        {pts ? ` · +${pts} ${pts === 1 ? 'punto' : 'punti'}` : ''}
+      </OutcomeTitle>;
   }
 
   return (

@@ -154,11 +154,36 @@ describe('games', () => {
     expect(hooks.finished).not.toHaveBeenCalled();
     expect(lobby.move('host', { cell: 2 })).toBeNull();
     expect(room.status).toBe('finished');
-    expect(hooks.finished).toHaveBeenCalledWith(room, { winners: ['host'] }, ['host', 'b'], 90);
+    expect(hooks.finished).toHaveBeenCalledWith(
+      room,
+      [
+        { playerId: 'host', outcome: 'win', points: 2 },
+        { playerId: 'b', outcome: 'loss', points: 0 },
+      ],
+      90,
+    );
+    expect(room.view('host').awarded).toEqual({ host: 2, b: 0 });
     expect(lobby.move('b', { cell: 5 })).toBe('Nessuna partita in corso');
 
     expect(lobby.start('host')).toBeNull();
     expect((room.state as TrisState).players).toEqual(['b', 'host']);
+  });
+
+  it('pauses the game clock while nobody moves (anti-AFK)', () => {
+    const { lobby, hooks } = setup();
+    const room = created(lobby);
+    join(lobby, room, 'b');
+    lobby.start('host');
+    for (const [player, cell] of [['host', 0], ['b', 3], ['host', 1], ['b', 4]] as const) {
+      vi.advanceTimersByTime(60_000);
+      expect(lobby.move(player, { cell })).toBeNull();
+    }
+    // Left open for an hour: only IDLE_SECONDS count.
+    vi.advanceTimersByTime(60 * 60_000);
+    expect(lobby.move('host', { cell: 2 })).toBeNull();
+    expect(hooks.finished).toHaveBeenCalledWith(room, expect.any(Array), 4 * 60 + 120);
+    lobby.start('host');
+    expect(room.view('host').awarded).toBeNull();
   });
 
   it('applies the time limits of a game', () => {
@@ -174,7 +199,9 @@ describe('games', () => {
     expect(misses()).toEqual([1, 1]);
     vi.advanceTimersByTime(5 * 20_000);
     expect(room.status).toBe('finished');
-    expect(hooks.finished).toHaveBeenCalledWith(room, { winners: [] }, ['host', 'b'], 120);
+    // Nobody moved: the time limits don't count as active time.
+    expect(hooks.finished).toHaveBeenCalledWith(room, expect.any(Array), 0);
+    expect(room.result).toEqual({ winners: [] });
     vi.advanceTimersByTime(60_000);
     expect(misses()).toEqual([6, 6]);
   });
