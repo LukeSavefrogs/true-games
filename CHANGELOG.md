@@ -64,6 +64,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   the top bar and in the profile, saved in the browser and on the account.
   Hangman words come in each language: against the CPU in the player's
   language, online in the language the host picks (theirs by default).
+- Quick reactions in online rooms: a chat button opens 8 emoji and 14
+  preset phrases (no free text), shown for a few seconds in a bubble over
+  the sender, in each player's own language. One reaction every 2.5
+  seconds, and a switch to mute the other players' reactions.
 - Automated tests (Vitest) for the game rules, the CPU players and the
   server rooms, run by GitHub Actions with the typecheck on every push and
   pull request.
