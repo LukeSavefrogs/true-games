@@ -23,7 +23,7 @@ Apri http://localhost:5173. Il primo avvio installa le dipendenze (servizio `dep
 ## Aggiungere un gioco
 
 1. Regole in `shared/src/games/<gioco>.ts` (interfaccia `TurnBasedGame`) e registrazione in `shared/src/registry.ts`
-2. Interfaccia in `client/src/games/<gioco>/` e registrazione in `client/src/games/index.ts`, con la data di aggiunta in `addedAt` (per l'ordine "Più recenti"), l'illustrazione in `art` (vedi sopra) e, se serve, le regole illustrate in `Rules` (pulsante **Regole** prima e durante la partita)
+2. Interfaccia in `client/src/games/<gioco>/` e registrazione in `client/src/games/index.ts`, con la data di aggiunta in `addedAt` (per l'ordine "Più recenti"), l'illustrazione in `art` (vedi sopra) e le regole illustrate in `Rules` (`client/src/games/<gioco>/<Gioco>Rules.tsx`, con le tre sezioni di `RulesSections`: Obiettivo, Come si gioca, Come si vince; si aprono dal pulsante **Regole** prima della partita e da un link discreto durante)
 3. Test delle regole in `shared/src/games/<gioco>.test.ts` e un caso in `shared/src/playthrough.test.ts`, che fa giocare partite intere alla CPU
 
 Le reazioni rapide (emoji e frasi preimpostate, `shared/src/reactions.ts`) funzionano in tutte le stanze online senza codice nei giochi: il server inoltra solo gli id previsti e ne accetta una ogni 2,5 secondi per giocatore.
