@@ -12,7 +12,7 @@ jobs:
   update-notes:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
         with:
           # target_commitish, not the tag itself: for a draft release with a
           # brand-new tag name, GitHub doesn't create that git tag until the
