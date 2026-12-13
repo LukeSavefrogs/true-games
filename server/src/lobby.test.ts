@@ -81,7 +81,7 @@ describe('rooms', () => {
     lobby.disconnect('b', 's-b');
     expect(room.view(null).players[1].connected).toBe(false);
     vi.advanceTimersByTime(29_000);
-    expect(lobby.connect('b', 's-b2')).toBe(room);
+    expect(lobby.join('b', 's-b2', 'b', null, room.code)).toEqual({ ok: true, value: room });
     vi.advanceTimersByTime(60_000);
     expect(room.players).toHaveLength(2);
     lobby.disconnect('b', 's-b2');
@@ -89,12 +89,30 @@ describe('rooms', () => {
     expect(room.players.map((p) => p.id)).toEqual(['host']);
   });
 
-  it('ignores disconnections of old sockets', () => {
+  it('keeps players seated while any of their tabs shows the room', () => {
     const { lobby } = setup();
     const room = created(lobby);
-    lobby.connect('host', 's-new');
+    lobby.join('host', 's-tab2', 'Host', null, room.code);
+    expect(room.players[0].sockets).toEqual(new Set(['s-host', 's-tab2']));
     lobby.disconnect('host', 's-host');
-    expect(room.players[0].socketId).toBe('s-new');
+    expect(room.view(null).players[0].connected).toBe(true);
+    vi.advanceTimersByTime(60_000);
+    expect(room.players).toHaveLength(1);
+    lobby.disconnect('host', 's-tab2');
+    expect(room.view(null).players[0].connected).toBe(false);
+  });
+
+  it('ignores sockets that never joined the room', () => {
+    const { lobby, hooks } = setup();
+    const room = created(lobby);
+    join(lobby, room, 'b');
+    lobby.leave('b', 's-other-tab');
+    lobby.disconnect('b', 's-other-tab');
+    expect(room.players.map((p) => p.id)).toEqual(['host', 'b']);
+    expect(room.view(null).players[1].connected).toBe(true);
+    lobby.leave('b', 's-b');
+    expect(room.players.map((p) => p.id)).toEqual(['host']);
+    expect(hooks.closed).not.toHaveBeenCalled();
   });
 
   it('counts spectators', () => {

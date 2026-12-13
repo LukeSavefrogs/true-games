@@ -74,7 +74,7 @@ const lobby = new Lobby({
   // Everyone gets their own view: players don't see others' secrets.
   changed: (room) => {
     for (const p of room.players) {
-      if (p.socketId) io.to(p.socketId).emit('room:update', room.view(p.id));
+      if (p.sockets.size > 0) io.to([...p.sockets]).emit('room:update', room.view(p.id));
       presence.refresh(p.id);
     }
     const publicView = room.view(null);
@@ -87,7 +87,7 @@ const lobby = new Lobby({
   },
   reacted: (room, playerId, reaction) => {
     for (const p of room.players) {
-      if (p.socketId) io.to(p.socketId).emit('room:reaction', { code: room.code, playerId, reaction });
+      if (p.sockets.size > 0) io.to([...p.sockets]).emit('room:reaction', { code: room.code, playerId, reaction });
     }
     for (const s of room.spectators) io.to(s).emit('room:reaction', { code: room.code, playerId, reaction });
   },
@@ -165,9 +165,9 @@ io.on('connection', (socket) => {
   };
 
   socket.join(personal(playerId));
+  // A new socket isn't in any room: the room page rejoins with room:join, so
+  // other tabs and devices of the player don't get (or steal) their seat.
   presence.connect(playerId, socket.id);
-  const rejoined = lobby.connect(playerId, socket.id);
-  if (rejoined) enter(rejoined.code);
 
   socket.on('room:create', async (p, ack) => {
     const named = await playerName(p?.name);
@@ -199,6 +199,8 @@ io.on('connection', (socket) => {
   socket.on('room:watch', (p, ack) => {
     const res = lobby.watch(socket.id, p?.code);
     if (!res.ok) return reply(ack, res);
+    // A spectator screen must not get the player's secrets (e.g. their hand).
+    lobby.disconnect(playerId, socket.id);
     enter(res.value.code);
     socket.emit('room:update', res.value.view(null));
     reply(ack, { ok: true, code: res.value.code });
@@ -207,7 +209,7 @@ io.on('connection', (socket) => {
   socket.on('room:leave', () => {
     exit();
     lobby.unwatch(socket.id);
-    lobby.leave(playerId);
+    lobby.leave(playerId, socket.id);
     presence.refresh(playerId);
   });
 

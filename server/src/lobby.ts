@@ -71,7 +71,8 @@ interface Player {
   id: PlayerId;
   name: string;
   avatar: string | null;
-  socketId: string | null;
+  /** Sockets showing the room (the player's tabs and devices that joined it). */
+  sockets: Set<string>;
   timer?: ReturnType<typeof setTimeout>;
   /** When the player last sent a reaction (anti-spam). */
   reactedAt?: number;
@@ -119,7 +120,7 @@ export class Room {
       code: this.code,
       gameId: this.gameId,
       hostId: this.hostId,
-      players: this.players.map((p) => ({ id: p.id, name: p.name, avatar: p.avatar, connected: p.socketId !== null })),
+      players: this.players.map((p) => ({ id: p.id, name: p.name, avatar: p.avatar, connected: p.sockets.size > 0 })),
       minPlayers: this.game.minPlayers,
       maxPlayers: this.game.maxPlayers,
       spectators: this.spectators.size,
@@ -225,9 +226,15 @@ export class Lobby {
     this.hooks.changed(room);
   }
 
-  leave(playerId: PlayerId) {
+  /**
+   * Takes the player out of their room. With `socketId`, only if that socket
+   * is in the room: another tab leaving its page doesn't end the game.
+   */
+  leave(playerId: PlayerId, socketId?: string) {
     const room = this.playerRoom.get(playerId);
-    if (room) this.removePlayer(room, playerId);
+    if (!room) return;
+    if (socketId !== undefined && !room.player(playerId)?.sockets.has(socketId)) return;
+    this.removePlayer(room, playerId);
   }
 
   /**
@@ -345,33 +352,29 @@ export class Lobby {
     }, Math.max(0, at - Date.now()));
   }
 
-  connect(playerId: PlayerId, socketId: string): Room | undefined {
-    const room = this.playerRoom.get(playerId);
-    const p = room?.player(playerId);
-    if (!room || !p) return undefined;
-    this.attach(p, socketId);
-    this.hooks.changed(room);
-    return room;
-  }
-
+  /**
+   * The socket no longer shows the room (closed, or now a spectator screen).
+   * When it was the player's last one, they are removed after a grace period.
+   */
   disconnect(playerId: PlayerId, socketId: string) {
     const room = this.playerRoom.get(playerId);
     const p = room?.player(playerId);
-    if (!room || !p || p.socketId !== socketId) return;
-    p.socketId = null;
-    const delay = room.status === 'playing' ? GRACE_PLAYING_MS : GRACE_MS;
-    p.timer = setTimeout(() => this.removePlayer(room, playerId), delay);
+    if (!room || !p || !p.sockets.delete(socketId)) return;
+    if (p.sockets.size === 0) {
+      const delay = room.status === 'playing' ? GRACE_PLAYING_MS : GRACE_MS;
+      p.timer = setTimeout(() => this.removePlayer(room, playerId), delay);
+    }
     this.hooks.changed(room);
   }
 
   private attach(p: Player, socketId: string) {
     clearTimeout(p.timer);
     p.timer = undefined;
-    p.socketId = socketId;
+    p.sockets.add(socketId);
   }
 
   private addPlayer(room: Room, id: PlayerId, socketId: string, name: unknown, avatar: string | null) {
-    room.players.push({ id, name: cleanName(name), avatar, socketId });
+    room.players.push({ id, name: cleanName(name), avatar, sockets: new Set([socketId]) });
     this.playerRoom.set(id, room);
     const invite = room.invites.get(id);
     room.invites.delete(id);
