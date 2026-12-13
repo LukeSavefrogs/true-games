@@ -31,6 +31,8 @@ Le reazioni rapide (emoji e frasi preimpostate, `shared/src/reactions.ts`) funzi
 
 Le varianti (`options`) sono sì/no oppure una scelta tra più valori (`choices`). Un gioco può avere limiti di tempo: `deadline` dice quando scade il prossimo e il server applica `expire` (ad esempio una lettera non scelta in tempo nell'Impiccato). Nel client il tempo rimasto si mostra con `TimerChip` e `useCountdown` (`client/src/components/TimerChip.tsx`).
 
+Nei giochi a mosse simultanee (Impiccato in sfida, Sasso, Carta, Forbice) `currentPlayer` restituisce `null` e `checkMove` decide chi può muovere; `playerView` nasconde le scelte non ancora rivelate. Se l'ultima mossa ha un'animazione (la rivelazione dei simboli in Sasso, Carta, Forbice), `endDelayMs` in `client/src/games/index.ts` fa aspettare la schermata di fine partita online.
+
 ## Test
 
 ```sh

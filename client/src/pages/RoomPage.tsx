@@ -44,6 +44,8 @@ function Room({ code, name, changeName }: { code: string; name: string; changeNa
   }, [playing]);
   // Hides the others' reactions until turned back on (one's own still show).
   const [muted, setMuted] = useState(false);
+  // Some games show the last move first (e.g. a reveal), then the end screen.
+  const ended = useHeld(!!room?.result, findGame(room?.gameId)?.endDelayMs ?? 0);
 
   function exit() {
     leaveRoom();
@@ -90,7 +92,7 @@ function Room({ code, name, changeName }: { code: string; name: string; changeNa
   const playerName = (id: string) => room.players.find((p) => p.id === id)?.name ?? '?';
 
   let end: ReactNode = null;
-  if (room.result) {
+  if (room.result && ended) {
     const w = room.result.winners;
     const pts = room.awarded?.[me];
     const earned = pts === undefined ? '' : plural(pts, { one: '+# punto', other: '+# punti' });
@@ -187,4 +189,18 @@ function Room({ code, name, changeName }: { code: string; name: string; changeNa
       {room.players.length > 1 && <ReactionPicker onSend={react} muted={muted} onMute={setMuted} />}
     </>
   );
+}
+
+/** `on`, turning true only `ms` after it does (false again at once). */
+function useHeld(on: boolean, ms: number) {
+  const [held, setHeld] = useState(on);
+  useEffect(() => {
+    if (!on || ms <= 0) {
+      setHeld(on);
+      return;
+    }
+    const timer = setTimeout(() => setHeld(true), ms);
+    return () => clearTimeout(timer);
+  }, [on, ms]);
+  return on && (held || ms <= 0);
 }
