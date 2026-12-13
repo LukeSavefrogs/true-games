@@ -9,6 +9,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Added
 
+- Briscola, Scopa, Rubamazzo and Scartino: cards fly across the table as
+  in Kaboo, when they are dealt, drawn, played, captured or collected.
 - Going back during an online game asks first, as "Esci" does: leaving
   interrupts the game for everyone.
 - A game in progress stays open while you look at other pages (e.g. the
