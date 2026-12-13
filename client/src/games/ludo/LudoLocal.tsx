@@ -1,6 +1,7 @@
 import { ludo, ludoCpuMove, type LudoMove, type LudoState, type PlayerId } from '@veroplay/shared';
 import { useEffect, useState } from 'react';
 import type { LocalMode } from '..';
+import { t } from '../../i18n';
 import { DICE_MS } from './LudoBoard';
 import { LudoTable } from './LudoTable';
 import { COLOR_NAMES } from './geometry';
@@ -16,7 +17,7 @@ export function LudoLocal({ mode }: { mode: LocalMode }) {
     return (
       <div className="game-area ludo-area">
         <div className="card stack center">
-          <h2>{vsCpu ? 'Quanti avversari?' : 'Quanti giocatori?'}</h2>
+          <h2>{vsCpu ? t('Quanti avversari?') : t('Quanti giocatori?')}</h2>
           <div className="row">
             {options.map((n) => (
               <button key={n} className="btn" style={{ minWidth: 64 }} onClick={() => setCount(n)}>
@@ -25,7 +26,7 @@ export function LudoLocal({ mode }: { mode: LocalMode }) {
             ))}
           </div>
           <p className="hint">
-            Serve un 6 per uscire, col 6 si ritira. Chi porta a casa tutte e 4 le pedine vince.
+            {t('Serve un 6 per uscire, col 6 si ritira. Chi porta a casa tutte e 4 le pedine vince.')}
           </p>
         </div>
       </div>
@@ -42,9 +43,9 @@ function LudoLocalGame({ ids, vsCpu, onChange }: { ids: PlayerId[]; vsCpu: boole
 
   const isCpu = (id: PlayerId) => id.startsWith('cpu');
   const name = (id: PlayerId) => {
-    if (id === 'tu') return 'Tu';
+    if (id === 'tu') return t('Tu');
     if (isCpu(id)) return ids.length > 2 ? `CPU ${id.slice(3)}` : 'CPU';
-    return COLOR_NAMES[state.colors[state.players.indexOf(id)]];
+    return t(COLOR_NAMES[state.colors[state.players.indexOf(id)]]);
   };
   const current = ludo.currentPlayer(state);
 
@@ -60,8 +61,8 @@ function LudoLocalGame({ ids, vsCpu, onChange }: { ids: PlayerId[]; vsCpu: boole
   useEffect(() => {
     if (!vsCpu || !current || !isCpu(current)) return;
     const delay = state.dice === null ? CPU_DELAY.roll : CPU_DELAY.move;
-    const t = setTimeout(() => play(ludoCpuMove(state), current), delay);
-    return () => clearTimeout(t);
+    const timer = setTimeout(() => play(ludoCpuMove(state), current), delay);
+    return () => clearTimeout(timer);
   }, [state, current, vsCpu]);
 
   const done = state.winner !== null;
@@ -83,13 +84,13 @@ function LudoLocalGame({ ids, vsCpu, onChange }: { ids: PlayerId[]; vsCpu: boole
       />
       {done && (
         <button className="btn primary" onClick={() => setState(ludo.setup(ids))}>
-          Rivincita
+          {t('Rivincita')}
         </button>
       )}
       <button className="btn" onClick={onChange}>
-        {vsCpu ? 'Cambia numero di avversari' : 'Cambia numero di giocatori'}
+        {vsCpu ? t('Cambia numero di avversari') : t('Cambia numero di giocatori')}
       </button>
-      {vsCpu && <p className="hint">Le partite contro la CPU non assegnano punti in classifica.</p>}
+      {vsCpu && <p className="hint">{t('Le partite contro la CPU non assegnano punti in classifica.')}</p>}
     </div>
   );
 }

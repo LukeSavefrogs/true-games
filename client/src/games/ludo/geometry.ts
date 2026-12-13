@@ -1,9 +1,10 @@
-import { LUDO_BASE, LUDO_HOME, LUDO_LAST_TRACK, ludoSquare } from '@veroplay/shared';
+import { msg, LUDO_BASE, LUDO_HOME, LUDO_LAST_TRACK, ludoSquare } from '@veroplay/shared';
 
 /** [row, column] on a 15×15 grid */
 export type Cell = [number, number];
 
-export const COLOR_NAMES = ['Rosso', 'Verde', 'Giallo', 'Blu'] as const;
+/** Italian keys: translate with t() at render. */
+export const COLOR_NAMES = [msg('Rosso'), msg('Verde'), msg('Giallo'), msg('Blu')] as const;
 
 /** Shared clockwise track, starting from color 0's start square. */
 export const TRACK: Cell[] = [

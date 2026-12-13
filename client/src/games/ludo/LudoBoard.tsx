@@ -1,5 +1,6 @@
 import { LUDO_BASE, ludoIsSafe, type LudoState } from '@veroplay/shared';
 import { useEffect, useState } from 'react';
+import { t } from '../../i18n';
 import { BASE_ORIGIN, COLOR_NAMES, HOME_COLUMN, TRACK, tokenPoint } from './geometry';
 import './ludo.css';
 
@@ -12,17 +13,17 @@ const STEP_MS = 120;
 function useSteppedTokens(target: number[][]) {
   const [shown, setShown] = useState(target);
   const sameShape =
-    shown.length === target.length && shown.every((t, i) => t.length === target[i].length);
-  const pending = sameShape && shown.some((t, i) => t.some((p, j) => p !== target[i][j]));
+    shown.length === target.length && shown.every((row, i) => row.length === target[i].length);
+  const pending = sameShape && shown.some((row, i) => row.some((p, j) => p !== target[i][j]));
 
   useEffect(() => {
     if (!pending) return;
     const id = setTimeout(() => {
       setShown((prev) => {
         const forward = (p: number, to: number) => p !== LUDO_BASE && to > p;
-        const moving = prev.some((t, i) => t.some((p, j) => forward(p, target[i][j])));
-        return prev.map((t, i) =>
-          t.map((p, j) => {
+        const moving = prev.some((row, i) => row.some((p, j) => forward(p, target[i][j])));
+        return prev.map((row, i) =>
+          row.map((p, j) => {
             const to = target[i][j];
             if (p === to) return p;
             if (forward(p, to)) return p + 1;
@@ -50,7 +51,7 @@ export function LudoBoard({ state, movable, onToken }: Props) {
 
   // Pawns on the same square: placed side by side and shrunk.
   const pieces = tokens.flatMap((toks, pl) =>
-    toks.map((p, t) => ({ pl, t, color: state.colors[pl], point: tokenPoint(state.colors[pl], p, t) })),
+    toks.map((p, token) => ({ pl, token, color: state.colors[pl], point: tokenPoint(state.colors[pl], p, token) })),
   );
   const groups = new Map<string, number>();
   const placed = pieces.map((pc) => {
@@ -104,18 +105,18 @@ export function LudoBoard({ state, movable, onToken }: Props) {
         </g>
       </svg>
 
-      {placed.map(({ pl, t, color, point: [y, x], key, n }) => {
+      {placed.map(({ pl, token, color, point: [y, x], key, n }) => {
         const count = groups.get(key)!;
         const shift = count > 1 ? (n - (count - 1) / 2) * 0.32 : 0;
-        const canMove = pl === state.turn && movable.includes(t);
+        const canMove = pl === state.turn && movable.includes(token);
         return (
           <button
-            key={`${pl}-${t}`}
+            key={`${pl}-${token}`}
             className={`ludo-token c${color} ${canMove ? 'movable' : ''} ${count > 1 ? 'small' : ''}`}
             style={{ left: `${((x + shift) / 15) * 100}%`, top: `${(y / 15) * 100}%`, zIndex: canMove ? 3 : 2 }}
             disabled={!canMove}
-            onClick={() => onToken(t)}
-            aria-label={`Pedina ${t + 1} ${COLOR_NAMES[color]}`}
+            onClick={() => onToken(token)}
+            aria-label={t('Pedina {n} {color}', { n: token + 1, color: t(COLOR_NAMES[color]) })}
           />
         );
       })}
@@ -169,7 +170,7 @@ export function LudoDice({ value, rolling, color, canRoll, onRoll }: DiceProps) 
       className={`ludo-dice c${color} ${rolling ? 'rolling' : ''} ${canRoll ? 'ready' : ''} ${value === null && !rolling ? 'idle' : ''}`}
       disabled={!canRoll || rolling}
       onClick={onRoll}
-      aria-label={canRoll ? 'Tira il dado' : `Dado: ${shown}`}
+      aria-label={canRoll ? t('Tira il dado') : t('Dado: {n}', { n: shown })}
     >
       {Array.from({ length: 9 }, (_, i) => (
         <span key={i} className={PIPS[shown].includes(i) ? 'pip' : ''} />
