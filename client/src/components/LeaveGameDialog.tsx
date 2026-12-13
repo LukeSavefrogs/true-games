@@ -23,7 +23,7 @@ export function LeaveGameDialog({ open, onLeave, onStay }: Props) {
       className="modal"
       aria-label={t`Abbandonare la partita?`}
       // Esc and a click outside keep playing.
-      onClose={() => open && onStay()}
+      onClose={onStay}
       onClick={(e) => e.target === dialog.current && dialog.current.close()}
     >
       <div className="stack">

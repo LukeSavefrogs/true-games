@@ -42,12 +42,16 @@ function Room({ code, name, changeName }: { code: string; name: string; changeNa
   const gameId = room?.gameId;
   const settled = !!error || (!!room && !!me);
   useEffect(() => {
-    if (playing && gameId) setActiveGame({ code, gameId });
+    if (playing && gameId && me) setActiveGame({ code, gameId, me });
     else if (settled && currentActiveGame()?.code === code) setActiveGame(null);
-  }, [playing, settled, code, gameId]);
+  }, [playing, settled, code, gameId, me]);
   // Going back (or "Esci") asks first, while the game is on.
   const [confirmLeave, setConfirmLeave] = useState(false);
   useBackGuard(playing, code, () => setConfirmLeave(true));
+  // The game ended meanwhile: don't ask again at the rematch.
+  useEffect(() => {
+    if (!playing) setConfirmLeave(false);
+  }, [playing]);
   // Hides the others' reactions until turned back on (one's own still show).
   const [muted, setMuted] = useState(false);
   // Some games show the last move first (e.g. a reveal), then the end screen.
