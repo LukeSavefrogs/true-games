@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState, type ReactNode } from 'react';
+import { t } from '../i18n';
 
 const DURATION = 1900;
 
@@ -38,7 +39,7 @@ export function TurnBanner({ current, you, name, color, icon, paused = false }: 
     if (!trigger) return;
     setShown({
       key: Date.now(),
-      label: trigger === you ? 'Tocca a te' : `Tocca a ${name(trigger)}`,
+      label: trigger === you ? t('Tocca a te') : t('Tocca a {name}', { name: name(trigger) }),
       color: color(trigger),
       icon: icon?.(trigger),
     });
@@ -47,8 +48,8 @@ export function TurnBanner({ current, you, name, color, icon, paused = false }: 
   // Hides the message after the animation (restarts if a new one arrives).
   useEffect(() => {
     if (!shown) return;
-    const t = setTimeout(() => setShown(null), DURATION);
-    return () => clearTimeout(t);
+    const timer = setTimeout(() => setShown(null), DURATION);
+    return () => clearTimeout(timer);
   }, [shown]);
 
   if (!shown) return null;
@@ -58,7 +59,7 @@ export function TurnBanner({ current, you, name, color, icon, paused = false }: 
       className="turn-banner"
       key={shown.key}
       role="status"
-      title="Tocca per chiudere"
+      title={t('Tocca per chiudere')}
       style={{ ['--turn-color' as string]: shown.color }}
       onClick={(e) => {
         e.stopPropagation();
