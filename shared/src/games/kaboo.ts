@@ -16,6 +16,11 @@ export const KABOO_PEEKS = 2;
 export const KABOO_PEEK_SECONDS = 5;
 /** Time for the deal animation: the peek starts counting after it. */
 export const KABOO_DEAL_MS = 1200;
+/**
+ * Pause the table makes between two turns, to follow the last move: the time
+ * limit of a turn starts counting after it.
+ */
+export const KABOO_TURN_GAP_MS = 2150;
 /** Pause on the scores between two hands (games to 50 or 100 points). */
 export const KABOO_SCORE_SECONDS = 15;
 export const KABOO_DECK_SIZE = 54;
@@ -292,7 +297,7 @@ function endTurn(s: KabooState, now: number) {
     return;
   }
   s.turn = next;
-  s.deadline = moveDeadline(s, now);
+  s.deadline = s.rules.timer ? now + KABOO_TURN_GAP_MS + s.rules.timer * 1000 : null;
 }
 
 const clone = (s: KabooState): KabooState => ({
@@ -727,7 +732,8 @@ export function kabooCpuMove(s: KabooState, player: PlayerId, level: KabooLevel 
       .flatMap((o) => recall(s, me, o, level).filter((g) => g.value === null).map((g) => ({ owner: o, slot: g.slot })));
     if (theirs.length) return { type: 'peek', ...pick(theirs) };
     if (unknown.length) return { type: 'peek', owner: me, slot: pick(unknown).slot };
-    return { type: 'peek', owner: me, slot: pick(own).slot };
+    if (own.length) return { type: 'peek', owner: me, slot: pick(own).slot };
+    return { type: 'skip' };
   }
   if (s.power === 'swap') {
     const free = opponents.filter((o) => o !== s.caller);

@@ -3,6 +3,7 @@ import {
   kaboo,
   KABOO_AVERAGE,
   KABOO_DEAL_MS,
+  KABOO_TURN_GAP_MS,
   KABOO_OPTIONS,
   KABOO_PEEK_SECONDS,
   KABOO_SCORE_SECONDS,
@@ -237,6 +238,21 @@ describe('kaboo powers', () => {
     expect(kaboo.checkMove(s, kabooCpuMove(s, 'c', 'difficile'), 'c').ok).toBe(true);
   });
 
+  it('a CPU without cards skips the black King power', () => {
+    const s = apply(
+      apply(
+        playing({ deck: [c(13, 3)], turn: 2, caller: 0, rules: { length: 'single', timer: 0, king: true } }),
+        { type: 'draw' },
+        'c',
+      ),
+      { type: 'discard' },
+      'c',
+    );
+    s.slots[2] = [null, null, null, null];
+    s.slots[1] = [null, null, null, null];
+    expect(kabooCpuMove(s, 'c', 'difficile')).toEqual({ type: 'skip' });
+  });
+
   it('a power can be skipped, and a card taken from the discards has none', () => {
     const s = apply(apply(apply(playing({ deck: [c(8)] }), { type: 'draw' }), { type: 'discard' }), { type: 'skip' });
     expect(s.turn).toBe(1);
@@ -356,6 +372,14 @@ describe('kaboo time limits', () => {
     expect(s.discard.at(-1)).toEqual(drawn);
     expect(s.power).toBeNull();
     expect(s.last).toEqual({ kind: 'timeout', player: 0 });
+  });
+
+  it('the time of a new turn counts from the end of the pause between turns', () => {
+    const now = Date.now();
+    const s = apply(apply(playing({ rules: { length: 'single', timer: 15, king: false } }), { type: 'draw' }), { type: 'discard' });
+    expect(s.turn).toBe(1);
+    expect(kaboo.deadline!(s)! - now).toBeGreaterThanOrEqual(KABOO_TURN_GAP_MS + 15_000);
+    expect(kaboo.deadline!(s)! - Date.now()).toBeLessThanOrEqual(KABOO_TURN_GAP_MS + 15_000);
   });
 });
 
