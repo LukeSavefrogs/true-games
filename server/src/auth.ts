@@ -144,14 +144,16 @@ authRouter.post('/register', async (req, res) => {
   if (taken.email) return fail(res, 409, 'Email già registrata');
 
   const id = await resolvePlayer(token);
+  let account: Account;
   try {
-    await createAccount({ id, username: input.username, email: input.email, passwordHash: await hashPassword(input.password) }, sha256(token));
+    const passwordHash = await hashPassword(input.password);
+    account = await createAccount({ id, username: input.username, email: input.email, passwordHash }, sha256(token));
   } catch (e) {
     // Lost a race with another registration using the same name or email.
     console.error('Registration failed', e);
     return fail(res, 409, 'Nome utente o email già in uso');
   }
-  res.json({ ok: true, account: { username: input.username, email: input.email } satisfies Account });
+  res.json({ ok: true, account });
 });
 
 /** Logs in with username or email; returns a new token for this browser. */
@@ -173,7 +175,8 @@ authRouter.post('/login', async (req, res) => {
 
   const token = randomBytes(32).toString('hex');
   await addSession(sha256(token), account.id);
-  res.json({ ok: true, token, account: { username: account.username, email: account.email } satisfies Account });
+  const { username, email, createdAt } = account;
+  res.json({ ok: true, token, account: { username, email, createdAt } satisfies Account });
 });
 
 /** Changes the username of the logged-in account; the new one must be free. */
@@ -195,7 +198,7 @@ authRouter.post('/username', async (req, res) => {
     console.error('Rename failed', e);
     return fail(res, 409, 'Nome utente già in uso');
   }
-  res.json({ ok: true, account: { username, email: account.email } satisfies Account });
+  res.json({ ok: true, account: { ...account, username } satisfies Account });
 });
 
 /** Logs this browser out; the client then switches to a new guest token. */

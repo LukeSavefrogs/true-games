@@ -8,6 +8,8 @@ export type Ack<T extends object = object> = ({ ok: true } & T) | { ok: false; e
 export interface Account {
   username: string;
   email: string;
+  /** Registration date, `YYYY-MM-DD HH:MM:SS` UTC. */
+  createdAt: string;
 }
 
 export interface PlayerInfo {

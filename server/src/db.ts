@@ -180,7 +180,10 @@ export async function sessionUser(tokenHash: string): Promise<string | null> {
 }
 
 export async function accountById(id: string): Promise<Account | null> {
-  const [row] = await db.select({ username: users.username, email: users.email }).from(users).where(eq(users.id, id));
+  const [row] = await db
+    .select({ username: users.username, email: users.email, createdAt: users.createdAt })
+    .from(users)
+    .where(eq(users.id, id));
   return row ?? null;
 }
 
@@ -188,7 +191,13 @@ export async function accountById(id: string): Promise<Account | null> {
 export async function accountByLogin(login: string): Promise<AccountRecord | null> {
   const key = login.trim().toLowerCase();
   const [row] = await db
-    .select({ id: users.id, username: users.username, email: users.email, passwordHash: users.passwordHash })
+    .select({
+      id: users.id,
+      username: users.username,
+      email: users.email,
+      createdAt: users.createdAt,
+      passwordHash: users.passwordHash,
+    })
     .from(users)
     .where(or(eq(users.usernameKey, key), eq(users.email, key)));
   return row ?? null;
@@ -213,7 +222,7 @@ export async function accountTaken(username: string, email: string) {
 }
 
 /** Creates the account and logs this device in. */
-export async function createAccount(account: AccountRecord, tokenHash: string) {
+export async function createAccount(account: Omit<AccountRecord, 'createdAt'>, tokenHash: string): Promise<Account> {
   const createdAt = now();
   await db
     .insert(players)
@@ -228,6 +237,7 @@ export async function createAccount(account: AccountRecord, tokenHash: string) {
     createdAt,
   });
   await addSession(tokenHash, account.id);
+  return { username: account.username, email: account.email, createdAt };
 }
 
 /** Changes the username (also the player name shown in rooms and stats). */
