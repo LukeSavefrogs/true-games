@@ -4,7 +4,7 @@ import { registerSW } from 'virtual:pwa-register';
 /*
  * The installed app keeps an offline copy of itself: a new version is
  * downloaded in the background but only shows after a reload. When one is
- * ready the player is asked (UpdateBanner) before reloading.
+ * ready, AutoUpdate reloads at a quiet moment, never during a game.
  */
 
 const HOUR = 60 * 60 * 1000;
