@@ -11,11 +11,12 @@ import {
   type PlayerId,
 } from '@veroplay/shared';
 import { Eye, Megaphone, PartyPopper, Repeat2, Timer, Zap } from 'lucide-react';
-import { useEffect, useState, type ReactNode } from 'react';
+import { useEffect, useRef, useState, type ReactNode } from 'react';
 import { TurnBanner } from '../../components/TurnBanner';
 import { listNames, tr } from '../../i18n';
 import { useCountdown } from '../../components/TimerChip';
 import { CardBack, CardFace, cardName } from './KabooCard';
+import { Flights, slotKey, useFlights } from './KabooFlights';
 
 /** Color of each seat at the table. */
 const SEAT_COLORS = ['var(--x)', 'var(--o)', 'var(--ok)', 'var(--gold)'];
@@ -55,6 +56,10 @@ export function KabooTable({ view: v, name, canAct, you, onMove, tick }: Props) 
   /** First card chosen for a J/Q swap. */
   const [sel, setSel] = useState<KabooSlotRef | null>(null);
   const left = useCountdown(v.timeLeft, tick);
+  const root = useRef<HTMLDivElement>(null);
+  const { flights, hidden, touched, landed } = useFlights(root, v);
+  /** Classes of a place while a card flies to it, or after a move touched it. */
+  const fx = (key: string) => `${hidden.has(key) ? 'kb-hidden' : ''} ${touched?.keys.includes(key) ? 'kb-touch' : ''}`;
 
   const me = v.me;
   const mine = canAct && me >= 0;
@@ -205,16 +210,21 @@ export function KabooTable({ view: v, name, canAct, you, onMove, tick }: Props) 
             const shown = flash && flash.owner === owner && flash.slot === slot ? flash.card : sv !== 'back' ? sv : null;
             const act = action(owner, slot);
             const picked = sel?.owner === owner && sel.slot === slot;
-            if (sv === null) return <span key={slot} className="kb-card kb-empty" aria-hidden />;
+            const key = slotKey(owner, slot);
+            if (sv === null) return <span key={slot} data-kb={key} className="kb-card kb-empty" aria-hidden />;
             const face = shown ? <CardFace card={shown} className={flash?.slot === slot && flash.owner === owner ? 'kb-flash' : ''} /> : <CardBack />;
             const label = shown ? cardName(shown) : t`Carta coperta ${ph({ n: slot + 1 })} di ${ph({ name: who(owner) })}`;
+            const eye = touched?.peek && touched.keys.includes(key) && <Eye className="kb-eye" size={18} aria-hidden />;
+            const style = touched?.keys.includes(key) ? { ['--touch' as string]: seatColor(touched.seat) } : undefined;
             return act ? (
-              <button key={slot} type="button" className={`kb-slot playable ${picked ? 'picked' : ''}`} onClick={act} aria-label={label}>
+              <button key={slot} type="button" data-kb={key} className={`kb-slot playable ${picked ? 'picked' : ''} ${fx(key)}`} style={style} onClick={act} aria-label={label}>
                 {face}
+                {eye}
               </button>
             ) : (
-              <span key={slot} className="kb-slot" aria-label={label}>
+              <span key={slot} data-kb={key} className={`kb-slot ${fx(key)}`} style={style} aria-label={label}>
                 {face}
+                {eye}
               </span>
             );
           })}
@@ -224,7 +234,7 @@ export function KabooTable({ view: v, name, canAct, you, onMove, tick }: Props) 
   }
 
   return (
-    <>
+    <div ref={root} className="kb-root">
       <div className="kb-seats">
         {v.players.map((id, i) => (
           <span
@@ -264,6 +274,7 @@ export function KabooTable({ view: v, name, canAct, you, onMove, tick }: Props) 
         <div className="kb-center">
           <button
             type="button"
+            data-kb="deck"
             className="kb-pile"
             disabled={!idle}
             onClick={() => onMove({ type: 'draw' })}
@@ -274,7 +285,8 @@ export function KabooTable({ view: v, name, canAct, you, onMove, tick }: Props) 
           </button>
           <button
             type="button"
-            className="kb-pile"
+            data-kb="discard"
+            className={`kb-pile ${fx('discard')}`}
             disabled={!idle || !v.top || !v.slots[me]?.some(Boolean)}
             onClick={() => onMove({ type: 'take' })}
             aria-label={v.top ? t`Prendi ${ph({ card: cardName(v.top) })} dagli scarti` : t`Scarti`}
@@ -282,12 +294,13 @@ export function KabooTable({ view: v, name, canAct, you, onMove, tick }: Props) 
             {v.top ? <CardFace key={v.top.id} card={v.top} className={`kb-landed ${v.snapOpen ? 'snap' : ''}`} /> : <span className="kb-card kb-empty" />}
             <span className="kb-label">{t`Scarti`}</span>
           </button>
-          {v.holding && (
-            <div className="kb-held" style={{ ['--seat' as string]: seatColor(v.turn) }}>
-              {v.drawn ? <CardFace card={v.drawn} className="kb-landed" /> : <CardBack />}
-              <span className="kb-label">{isYou(v.turn) ? t`In mano a te` : t`In mano a ${ph({ name: name(v.players[v.turn]) })}`}</span>
-            </div>
-          )}
+          {/* Always there (empty when nobody holds a card): cards fly to and from it. */}
+          <div data-kb="held" className={`kb-held ${v.holding ? '' : 'empty'} ${fx('held')}`} style={{ ['--seat' as string]: seatColor(v.turn) }}>
+            {v.drawn ? <CardFace card={v.drawn} /> : <CardBack />}
+            <span className="kb-label">
+              {v.holding ? (isYou(v.turn) ? t`In mano a te` : t`In mano a ${ph({ name: name(v.players[v.turn]) })}`) : ' '}
+            </span>
+          </div>
         </div>
 
         {me >= 0 && grid(me)}
@@ -356,6 +369,7 @@ export function KabooTable({ view: v, name, canAct, you, onMove, tick }: Props) 
         icon={() => <Repeat2 size={44} />}
         paused={shout !== null}
       />
-    </>
+      <Flights flights={flights} onDone={landed} />
+    </div>
   );
 }

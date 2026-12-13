@@ -121,6 +121,26 @@ button.kb-slot.picked { outline-color: var(--gold); transform: translateY(-5px);
   box-shadow: 0 10px 30px rgb(45 40 67 / 0.35); animation: kb-shout 1.8s ease-out both;
 }
 
+/* Moves: cards flying between deck, discards, hand and grids */
+.kb-root { display: contents; }
+.kb-flights { position: fixed; inset: 0; z-index: 30; pointer-events: none; }
+.kb-ghost { position: fixed; display: block; transform-origin: 0 0; will-change: transform; }
+.kb-ghost .kb-card { box-shadow: 0 10px 22px rgb(45 40 67 / 0.35); }
+.kb-slot.kb-hidden, .kb-empty.kb-hidden, .kb-pile.kb-hidden .kb-card, .kb-held.kb-hidden .kb-card { visibility: hidden; }
+.kb-held.empty .kb-card { visibility: hidden; }
+.kb-slot { position: relative; }
+.kb-slot.kb-touch { animation: kb-touch 1.6s ease-out; border-radius: calc(var(--card-w) * 0.12); }
+.kb-eye {
+  position: absolute; top: -9px; right: -9px; padding: 3px; border-radius: 50%;
+  background: var(--touch, var(--accent)); color: #fff; box-shadow: 0 2px 4px rgb(45 40 67 / 0.3);
+  animation: kb-pop 0.3s ease-out;
+}
+@keyframes kb-touch {
+  0%, 60% { box-shadow: 0 0 0 4px var(--touch, var(--gold)); }
+  100% { box-shadow: 0 0 0 4px transparent; }
+}
+@keyframes kb-pop { from { transform: scale(0); } }
+
 /* Rules */
 .kb-rules-cards { --card-w: 34px !important; gap: 0.2rem !important; }
 .kb-values { border-collapse: collapse; margin: 0.4rem auto; }
@@ -145,6 +165,6 @@ button.kb-slot.picked { outline-color: var(--gold); transform: translateY(-5px);
   .kb-center { --card-w: 52px; }
 }
 @media (prefers-reduced-motion: reduce) {
-  .kb-landed, .kb-pile .kb-card, .kb-flash, .kb-timer.urgent { animation: none !important; }
+  .kb-landed, .kb-pile .kb-card, .kb-flash, .kb-timer.urgent, .kb-eye { animation: none !important; }
   .kb-shout span { animation: none; }
 }
