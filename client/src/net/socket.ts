@@ -9,15 +9,40 @@ export const socket: Socket<ServerToClient, ClientToServer> = io({
   autoConnect: false,
 });
 
+const TIMEOUT = 5000;
+
+/**
+ * Connects the socket; resolves false if it doesn't connect in time.
+ * Resolves after every `connect` listener has run, so whatever they emit
+ * (the `room:leave` in App) reaches the server before the caller's request.
+ * Emitting while disconnected would instead buffer the request, which
+ * Socket.IO flushes before firing `connect`.
+ */
+function connected(): Promise<boolean> {
+  if (socket.connected) return Promise.resolve(true);
+  return new Promise((resolve) => {
+    const done = (ok: boolean) => {
+      clearTimeout(timer);
+      socket.off('connect', onConnect);
+      resolve(ok);
+    };
+    const onConnect = () => done(true);
+    const timer = setTimeout(() => done(false), TIMEOUT);
+    socket.on('connect', onConnect);
+    socket.connect();
+  });
+}
+
 /** Request with a timeout: returns an error if the server doesn't respond. */
 export async function request<T extends object>(
   send: (s: typeof socket) => Promise<Ack<T>>,
 ): Promise<Ack<T>> {
-  socket.connect();
+  const error = { ok: false as const, error: t`Server non raggiungibile` };
+  if (!(await connected())) return error;
   try {
-    return await send(socket.timeout(5000));
+    return await send(socket.timeout(TIMEOUT));
   } catch {
-    return { ok: false, error: t`Server non raggiungibile` };
+    return error;
   }
 }
 
