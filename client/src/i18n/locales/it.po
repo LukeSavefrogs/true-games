@@ -164,7 +164,7 @@ msgstr "Stanza non trovata"
 
 #. js-lingui-explicit-id
 #: ../server/src/lobby.ts:174
-#: ../server/src/lobby.ts:220
+#: ../server/src/lobby.ts:219
 msgid "Partita già in corso"
 msgstr "Partita già in corso"
 
@@ -190,27 +190,27 @@ msgid "Partita in corso"
 msgstr "Partita in corso"
 
 #. js-lingui-explicit-id
-#: ../server/src/lobby.ts:219
+#: ../server/src/lobby.ts:221
 msgid "Solo l'host può avviare la partita"
 msgstr "Solo l'host può avviare la partita"
 
 #. js-lingui-explicit-id
-#: ../server/src/lobby.ts:223
+#: ../server/src/lobby.ts:224
 msgid "Servono almeno 2 giocatori"
 msgstr "Servono almeno 2 giocatori"
 
 #. js-lingui-explicit-id
-#: ../server/src/lobby.ts:223
+#: ../server/src/lobby.ts:224
 msgid "Non ci sono abbastanza giocatori"
 msgstr "Non ci sono abbastanza giocatori"
 
 #. js-lingui-explicit-id
-#: ../server/src/lobby.ts:234
+#: ../server/src/lobby.ts:235
 msgid "Impossibile avviare la partita"
 msgstr "Impossibile avviare la partita"
 
 #. js-lingui-explicit-id
-#: ../server/src/lobby.ts:247
+#: ../server/src/lobby.ts:248
 msgid "Nessuna partita in corso"
 msgstr "Nessuna partita in corso"
 
@@ -788,24 +788,24 @@ msgstr "Devi prendere la carta di pari valore"
 msgid "Casella già occupata"
 msgstr "Casella già occupata"
 
-#: src/App.tsx:28
 #: src/App.tsx:29
+#: src/App.tsx:30
 #: src/pages/LeaderboardPage.tsx:43
 msgid "Classifica"
 msgstr "Classifica"
 
-#: src/App.tsx:31
+#: src/App.tsx:32
 msgid "Account di {name}"
 msgstr "Account di {name}"
 
-#: src/App.tsx:31
 #: src/App.tsx:32
+#: src/App.tsx:33
 #: src/pages/AccountPage.tsx:36
 #: src/pages/AccountPage.tsx:257
 msgid "Accedi"
 msgstr "Accedi"
 
-#: src/App.tsx:53
+#: src/App.tsx:55
 msgid "Pagina non trovata."
 msgstr "Pagina non trovata."
 
@@ -825,6 +825,19 @@ msgstr "Gioca online per sbloccarne di nuovi: contano le partite, le vittorie e 
 msgid "Iniziale"
 msgstr "Iniziale"
 
+#: src/components/EndScreen.tsx:37
+msgid "Rivincita"
+msgstr "Rivincita"
+
+#: src/components/EndScreen.tsx:43
+msgid "Torna ai giochi"
+msgstr "Torna ai giochi"
+
+#. placeholder {0}: w.length
+#: src/components/EndScreen.tsx:65
+msgid "{0, plural, one {Vince {names}!} other {Vincono {names}!}}"
+msgstr "{0, plural, one {Vince {names}!} other {Vincono {names}!}}"
+
 #: src/components/GameOptionsForm.tsx:18
 #: src/components/RulesButton.tsx:11
 msgid "Regole"
@@ -835,7 +848,7 @@ msgid "Installa TRUESAVE per aprirlo come un'app, anche a schermo intero."
 msgstr "Installa TRUESAVE per aprirlo come un'app, anche a schermo intero."
 
 #: src/components/InstallBanner.tsx:17
-#: src/pages/RoomPage.tsx:106
+#: src/pages/RoomPage.tsx:115
 msgid "Condividi"
 msgstr "Condividi"
 
@@ -900,8 +913,7 @@ msgstr "Continua"
 #: src/games/briscola/BriscolaTable.tsx:64
 #: src/games/ludo/LudoTable.tsx:66
 #: src/games/scartino/ScartinoTable.tsx:99
-#: src/games/scopa/ScopaLocal.tsx:119
-#: src/games/tris/TrisLocal.tsx:63
+#: src/games/tris/TrisLocal.tsx:64
 msgid "Hai vinto!"
 msgstr "Hai vinto!"
 
@@ -955,7 +967,7 @@ msgstr "Tema: notte"
 #: src/games/briscola/BriscolaTable.tsx:70
 #: src/games/rubamazzo/RubamazzoTable.tsx:128
 #: src/games/scartino/ScartinoTable.tsx:101
-#: src/games/tris/TrisLocal.tsx:66
+#: src/games/tris/TrisLocal.tsx:67
 #: src/games/tris/TrisOnline.tsx:29
 msgid "Tocca a te"
 msgstr "Tocca a te"
@@ -1066,103 +1078,92 @@ msgstr "{0, plural, one {Vinci # partita online} other {Vinci # partite online}}
 msgid "Gioca online per {time}"
 msgstr "Gioca online per {time}"
 
-#: src/games/briscola/BriscolaLocal.tsx:21
-#: src/games/ludo/LudoLocal.tsx:21
-#: src/games/rubamazzo/RubamazzoLocal.tsx:24
-#: src/games/scartino/ScartinoLocal.tsx:30
-#: src/games/scopa/ScopaLocal.tsx:29
+#: src/games/briscola/BriscolaLocal.tsx:22
+#: src/games/ludo/LudoLocal.tsx:22
+#: src/games/rubamazzo/RubamazzoLocal.tsx:25
+#: src/games/scartino/ScartinoLocal.tsx:31
+#: src/games/scopa/ScopaLocal.tsx:30
 msgid "Quanti giocatori?"
 msgstr "Quanti giocatori?"
 
-#: src/games/briscola/BriscolaLocal.tsx:21
-#: src/games/ludo/LudoLocal.tsx:21
-#: src/games/rubamazzo/RubamazzoLocal.tsx:24
-#: src/games/scartino/ScartinoLocal.tsx:30
+#: src/games/briscola/BriscolaLocal.tsx:22
+#: src/games/ludo/LudoLocal.tsx:22
+#: src/games/rubamazzo/RubamazzoLocal.tsx:25
+#: src/games/scartino/ScartinoLocal.tsx:31
 msgid "Quanti avversari?"
 msgstr "Quanti avversari?"
 
-#: src/games/briscola/BriscolaLocal.tsx:31
+#: src/games/briscola/BriscolaLocal.tsx:32
 msgid "Con 3 CPU giochi in coppia con quella di fronte a te."
 msgstr "Con 3 CPU giochi in coppia con quella di fronte a te."
 
-#: src/games/briscola/BriscolaLocal.tsx:32
+#: src/games/briscola/BriscolaLocal.tsx:33
 msgid "In 4 si gioca a coppie: il 1° col 3°, il 2° col 4°."
 msgstr "In 4 si gioca a coppie: il 1° col 3°, il 2° col 4°."
 
-#: src/games/briscola/BriscolaLocal.tsx:62
+#: src/games/briscola/BriscolaLocal.tsx:63
 #: src/games/briscola/BriscolaTable.tsx:49
 #: src/games/briscola/BriscolaTable.tsx:84
-#: src/games/ludo/LudoLocal.tsx:47
+#: src/games/ludo/LudoLocal.tsx:48
 #: src/games/ludo/LudoTable.tsx:90
-#: src/games/rubamazzo/RubamazzoLocal.tsx:63
+#: src/games/rubamazzo/RubamazzoLocal.tsx:64
 #: src/games/rubamazzo/RubamazzoTable.tsx:44
-#: src/games/scartino/ScartinoLocal.tsx:76
+#: src/games/scartino/ScartinoLocal.tsx:77
 #: src/games/scartino/ScartinoTable.tsx:39
 #: src/games/scartino/ScartinoTable.tsx:137
-#: src/games/scopa/ScopaLocal.tsx:66
-#: src/games/tris/TrisLocal.tsx:19
+#: src/games/scopa/ScopaLocal.tsx:67
+#: src/games/tris/TrisLocal.tsx:20
 msgid "Tu"
 msgstr "Tu"
 
-#: src/games/briscola/BriscolaLocal.tsx:65
+#: src/games/briscola/BriscolaLocal.tsx:66
 msgid "Compagno"
 msgstr "Compagno"
 
-#: src/games/briscola/BriscolaLocal.tsx:67
-#: src/games/rubamazzo/RubamazzoLocal.tsx:65
-#: src/games/scartino/ScartinoLocal.tsx:78
-#: src/games/scopa/ScopaLocal.tsx:68
-#: src/games/tris/TrisLocal.tsx:20
-#: src/games/tris/TrisLocal.tsx:20
+#: src/games/briscola/BriscolaLocal.tsx:68
+#: src/games/rubamazzo/RubamazzoLocal.tsx:66
+#: src/games/scartino/ScartinoLocal.tsx:79
+#: src/games/scopa/ScopaLocal.tsx:69
+#: src/games/tris/TrisLocal.tsx:21
+#: src/games/tris/TrisLocal.tsx:21
 msgid "Giocatore {n}"
 msgstr "Giocatore {n}"
 
-#: src/games/briscola/BriscolaLocal.tsx:106
-#: src/games/rubamazzo/RubamazzoLocal.tsx:108
-#: src/games/scartino/ScartinoLocal.tsx:223
-#: src/games/scopa/ScopaLocal.tsx:132
+#: src/games/briscola/BriscolaLocal.tsx:107
+#: src/games/rubamazzo/RubamazzoLocal.tsx:109
+#: src/games/scartino/ScartinoLocal.tsx:220
+#: src/games/scopa/ScopaLocal.tsx:126
 msgid "Passa il dispositivo a {name}"
 msgstr "Passa il dispositivo a {name}"
 
-#: src/games/briscola/BriscolaLocal.tsx:107
+#: src/games/briscola/BriscolaLocal.tsx:108
 msgid "Tocca per vedere le carte"
 msgstr "Tocca per vedere le carte"
 
-#: src/games/briscola/BriscolaLocal.tsx:126
-#: src/games/rubamazzo/RubamazzoLocal.tsx:124
-#: src/games/tris/TrisLocal.tsx:86
+#: src/games/briscola/BriscolaLocal.tsx:127
+#: src/games/rubamazzo/RubamazzoLocal.tsx:125
+#: src/games/tris/TrisLocal.tsx:87
 msgid "Pari"
 msgstr "Pari"
 
-#: src/games/briscola/BriscolaLocal.tsx:139
-#: src/games/hangman/HangmanLocal.tsx:103
-#: src/games/ludo/LudoLocal.tsx:88
-#: src/games/rubamazzo/RubamazzoLocal.tsx:139
-#: src/games/scartino/ScartinoLocal.tsx:177
-#: src/games/scopa/ScopaLocal.tsx:150
-#: src/games/tris/TrisLocal.tsx:105
-#: src/pages/RoomPage.tsx:159
-msgid "Rivincita"
-msgstr "Rivincita"
-
-#: src/games/briscola/BriscolaLocal.tsx:143
-#: src/games/ludo/LudoLocal.tsx:92
-#: src/games/scartino/ScartinoLocal.tsx:181
+#: src/games/briscola/BriscolaLocal.tsx:140
+#: src/games/ludo/LudoLocal.tsx:89
+#: src/games/scartino/ScartinoLocal.tsx:178
 msgid "Cambia numero di avversari"
 msgstr "Cambia numero di avversari"
 
-#: src/games/briscola/BriscolaLocal.tsx:143
-#: src/games/ludo/LudoLocal.tsx:92
-#: src/games/scartino/ScartinoLocal.tsx:181
+#: src/games/briscola/BriscolaLocal.tsx:140
+#: src/games/ludo/LudoLocal.tsx:89
+#: src/games/scartino/ScartinoLocal.tsx:178
 msgid "Cambia numero di giocatori"
 msgstr "Cambia numero di giocatori"
 
-#: src/games/briscola/BriscolaLocal.tsx:145
-#: src/games/ludo/LudoLocal.tsx:94
-#: src/games/rubamazzo/RubamazzoLocal.tsx:145
-#: src/games/scartino/ScartinoLocal.tsx:183
-#: src/games/scopa/ScopaLocal.tsx:156
-#: src/games/tris/TrisLocal.tsx:108
+#: src/games/briscola/BriscolaLocal.tsx:142
+#: src/games/ludo/LudoLocal.tsx:91
+#: src/games/rubamazzo/RubamazzoLocal.tsx:142
+#: src/games/scartino/ScartinoLocal.tsx:180
+#: src/games/scopa/ScopaLocal.tsx:146
+#: src/games/tris/TrisLocal.tsx:105
 msgid "Le partite contro la CPU non assegnano punti in classifica."
 msgstr "Le partite contro la CPU non assegnano punti in classifica."
 
@@ -1177,8 +1178,7 @@ msgstr "Avete vinto!"
 #: src/games/briscola/BriscolaTable.tsx:65
 #: src/games/ludo/LudoTable.tsx:66
 #: src/games/scartino/ScartinoTable.tsx:99
-#: src/games/scopa/ScopaLocal.tsx:119
-#: src/games/tris/TrisLocal.tsx:63
+#: src/games/tris/TrisLocal.tsx:64
 msgid "Vince {name}!"
 msgstr "Vince {name}!"
 
@@ -1291,35 +1291,35 @@ msgstr "Gamba sinistra"
 msgid "Errori: {misses} su {max}"
 msgstr "Errori: {misses} su {max}"
 
-#: src/games/hangman/HangmanLocal.tsx:35
+#: src/games/hangman/HangmanLocal.tsx:34
 msgid "Allenamento contro il computer"
 msgstr "Allenamento contro il computer"
 
-#: src/games/hangman/HangmanLocal.tsx:36
+#: src/games/hangman/HangmanLocal.tsx:35
 msgid "Il computer sceglie una parola a caso: indovinala prima di sbagliare 6 lettere."
 msgstr "Il computer sceglie una parola a caso: indovinala prima di sbagliare 6 lettere."
 
-#: src/games/hangman/HangmanLocal.tsx:39
+#: src/games/hangman/HangmanLocal.tsx:38
 msgid "Inizia"
 msgstr "Inizia"
 
-#: src/games/hangman/HangmanLocal.tsx:87
+#: src/games/hangman/HangmanLocal.tsx:86
 msgid "Vinte:"
 msgstr "Vinte:"
 
-#: src/games/hangman/HangmanLocal.tsx:90
+#: src/games/hangman/HangmanLocal.tsx:89
 msgid "Perse:"
 msgstr "Perse:"
 
-#: src/games/hangman/HangmanLocal.tsx:97
+#: src/games/hangman/HangmanLocal.tsx:96
 msgid "Hai indovinato la parola"
 msgstr "Hai indovinato la parola"
 
-#: src/games/hangman/HangmanLocal.tsx:97
+#: src/games/hangman/HangmanLocal.tsx:96
 msgid "Tempo scaduto"
 msgstr "Tempo scaduto"
 
-#: src/games/hangman/HangmanLocal.tsx:97
+#: src/games/hangman/HangmanLocal.tsx:96
 msgid "Impiccato!"
 msgstr "Impiccato!"
 
@@ -1329,16 +1329,11 @@ msgstr "Impiccato!"
 msgid "La parola era <0>{0}</0>"
 msgstr "La parola era <0>{0}</0>"
 
-#: src/games/hangman/HangmanLocal.tsx:106
-#: src/pages/RoomPage.tsx:163
-msgid "Torna ai giochi"
-msgstr "Torna ai giochi"
-
-#: src/games/hangman/HangmanLocal.tsx:111
+#: src/games/hangman/HangmanLocal.tsx:105
 msgid "Cambia opzioni"
 msgstr "Cambia opzioni"
 
-#: src/games/hangman/HangmanLocal.tsx:113
+#: src/games/hangman/HangmanLocal.tsx:107
 msgid "Le partite contro il computer non assegnano punti in classifica."
 msgstr "Le partite contro il computer non assegnano punti in classifica."
 
@@ -1521,7 +1516,7 @@ msgstr "Tre in fila e hai vinto."
 
 #: src/games/index.ts:54
 #: src/games/index.ts:120
-#: src/games/scopa/ScopaLocal.tsx:25
+#: src/games/scopa/ScopaLocal.tsx:26
 msgid "2 giocatori"
 msgstr "2 giocatori"
 
@@ -1602,7 +1597,7 @@ msgstr "Tira il dado"
 msgid "Dado: {n}"
 msgstr "Dado: {n}"
 
-#: src/games/ludo/LudoLocal.tsx:30
+#: src/games/ludo/LudoLocal.tsx:31
 msgid "Serve un 6 per uscire, col 6 si ritira. Chi porta a casa tutte e 4 le pedine vince."
 msgstr "Serve un 6 per uscire, col 6 si ritira. Chi porta a casa tutte e 4 le pedine vince."
 
@@ -1698,33 +1693,33 @@ msgstr "Giallo"
 msgid "Blu"
 msgstr "Blu"
 
-#: src/games/rubamazzo/RubamazzoLocal.tsx:33
+#: src/games/rubamazzo/RubamazzoLocal.tsx:34
 msgid "Gioca una carta: se è uguale alla cima del mazzetto di un avversario glielo rubi, se è uguale a una carta in tavola la prendi. Vince chi finisce con il mazzetto più grande."
 msgstr "Gioca una carta: se è uguale alla cima del mazzetto di un avversario glielo rubi, se è uguale a una carta in tavola la prendi. Vince chi finisce con il mazzetto più grande."
 
-#: src/games/rubamazzo/RubamazzoLocal.tsx:64
-#: src/games/scartino/ScartinoLocal.tsx:77
-#: src/games/scopa/ScopaLocal.tsx:67
+#: src/games/rubamazzo/RubamazzoLocal.tsx:65
+#: src/games/scartino/ScartinoLocal.tsx:78
+#: src/games/scopa/ScopaLocal.tsx:68
 msgid "CPU {n}"
 msgstr "CPU {n}"
 
-#: src/games/rubamazzo/RubamazzoLocal.tsx:64
-#: src/games/scartino/ScartinoLocal.tsx:77
-#: src/games/scopa/ScopaLocal.tsx:67
+#: src/games/rubamazzo/RubamazzoLocal.tsx:65
+#: src/games/scartino/ScartinoLocal.tsx:78
+#: src/games/scopa/ScopaLocal.tsx:68
 msgid "CPU"
 msgstr "CPU"
 
-#: src/games/rubamazzo/RubamazzoLocal.tsx:109
+#: src/games/rubamazzo/RubamazzoLocal.tsx:110
 msgid "Tocca qui per vedere le carte"
 msgstr "Tocca qui per vedere le carte"
 
-#: src/games/rubamazzo/RubamazzoLocal.tsx:143
-#: src/games/scopa/ScopaLocal.tsx:154
+#: src/games/rubamazzo/RubamazzoLocal.tsx:140
+#: src/games/scopa/ScopaLocal.tsx:144
 msgid "Cambia avversari o regole"
 msgstr "Cambia avversari o regole"
 
-#: src/games/rubamazzo/RubamazzoLocal.tsx:143
-#: src/games/scopa/ScopaLocal.tsx:154
+#: src/games/rubamazzo/RubamazzoLocal.tsx:140
+#: src/games/scopa/ScopaLocal.tsx:144
 msgid "Cambia giocatori o regole"
 msgstr "Cambia giocatori o regole"
 
@@ -1770,7 +1765,7 @@ msgid "{name} lascia {card} in tavola"
 msgstr "{name} lascia {card} in tavola"
 
 #: src/games/rubamazzo/RubamazzoTable.tsx:109
-#: src/games/tris/TrisLocal.tsx:64
+#: src/games/tris/TrisLocal.tsx:65
 #: src/pages/WatchPage.tsx:59
 msgid "Pareggio!"
 msgstr "Pareggio!"
@@ -1784,7 +1779,7 @@ msgid "Vince {name} con {n} carte!"
 msgstr "Vince {name} con {n} carte!"
 
 #: src/games/rubamazzo/RubamazzoTable.tsx:118
-#: src/pages/RoomPage.tsx:118
+#: src/pages/RoomPage.tsx:127
 msgid "tu"
 msgstr "tu"
 
@@ -1896,29 +1891,29 @@ msgstr "Cambia colore + Pesca 4"
 msgid "{n} {color}"
 msgstr "{n} {color}"
 
-#: src/games/scartino/ScartinoLocal.tsx:39
+#: src/games/scartino/ScartinoLocal.tsx:40
 msgid "Scarta una carta dello stesso colore o simbolo. Quando ti resta una carta grida «Scartino!», o chi ti coglie ti fa pescare 2 carte. Chi finisce le carte vince."
 msgstr "Scarta una carta dello stesso colore o simbolo. Quando ti resta una carta grida «Scartino!», o chi ti coglie ti fa pescare 2 carte. Chi finisce le carte vince."
 
-#: src/games/scartino/ScartinoLocal.tsx:224
+#: src/games/scartino/ScartinoLocal.tsx:221
 msgid "Le carte restano coperte finché {name} non tocca il pulsante."
 msgstr "Le carte restano coperte finché {name} non tocca il pulsante."
 
-#: src/games/scartino/ScartinoLocal.tsx:226
+#: src/games/scartino/ScartinoLocal.tsx:223
 msgid "Sono {name}: mostra le carte"
 msgstr "Sono {name}: mostra le carte"
 
-#: src/games/scartino/ScartinoLocal.tsx:235
+#: src/games/scartino/ScartinoLocal.tsx:232
 #: src/games/scartino/ScartinoTable.tsx:59
 #: src/games/scartino/ScartinoTable.tsx:187
 msgid "Gemella!"
 msgstr "Gemella!"
 
-#: src/games/scartino/ScartinoLocal.tsx:240
+#: src/games/scartino/ScartinoLocal.tsx:237
 msgid "Chi ha la carta gemella?"
 msgstr "Chi ha la carta gemella?"
 
-#: src/games/scartino/ScartinoLocal.tsx:264
+#: src/games/scartino/ScartinoLocal.tsx:261
 msgid "{name} non ha una carta gemella"
 msgstr "{name} non ha una carta gemella"
 
@@ -2105,23 +2100,23 @@ msgstr "C"
 msgid "R"
 msgstr "R"
 
-#: src/games/scopa/ScopaLocal.tsx:24
+#: src/games/scopa/ScopaLocal.tsx:25
 msgid "1 avversario"
 msgstr "1 avversario"
 
-#: src/games/scopa/ScopaLocal.tsx:24
+#: src/games/scopa/ScopaLocal.tsx:25
 msgid "3 CPU (in coppia con una)"
 msgstr "3 CPU (in coppia con una)"
 
-#: src/games/scopa/ScopaLocal.tsx:25
+#: src/games/scopa/ScopaLocal.tsx:26
 msgid "4 giocatori (a coppie)"
 msgstr "4 giocatori (a coppie)"
 
-#: src/games/scopa/ScopaLocal.tsx:29
+#: src/games/scopa/ScopaLocal.tsx:30
 msgid "Contro chi giochi?"
 msgstr "Contro chi giochi?"
 
-#: src/games/scopa/ScopaLocal.tsx:37
+#: src/games/scopa/ScopaLocal.tsx:38
 msgid "Prendi le carte dalla tavola con una carta di pari valore o con una somma. Scope, carte, denari, settebello e primiera danno punti: vince chi arriva a 11."
 msgstr "Prendi le carte dalla tavola con una carta di pari valore o con una somma. Scope, carte, denari, settebello e primiera danno punti: vince chi arriva a 11."
 
@@ -2129,11 +2124,7 @@ msgstr "Prendi le carte dalla tavola con una carta di pari valore o con una somm
 msgid "Partite vinte"
 msgstr "Partite vinte"
 
-#: src/games/scopa/ScopaLocal.tsx:119
-msgid "Hai perso!"
-msgstr "Hai perso!"
-
-#: src/games/scopa/ScopaLocal.tsx:133
+#: src/games/scopa/ScopaLocal.tsx:127
 msgid "Tocca qui quando sei pronto per vedere le tue carte"
 msgstr "Tocca qui quando sei pronto per vedere le tue carte"
 
@@ -2296,19 +2287,19 @@ msgstr "Casella {n}: {mark}"
 msgid "Casella {n}"
 msgstr "Casella {n}"
 
-#: src/games/tris/TrisLocal.tsx:13
+#: src/games/tris/TrisLocal.tsx:14
 msgid "facile"
 msgstr "facile"
 
-#: src/games/tris/TrisLocal.tsx:13
+#: src/games/tris/TrisLocal.tsx:14
 msgid "media"
 msgstr "media"
 
-#: src/games/tris/TrisLocal.tsx:13
+#: src/games/tris/TrisLocal.tsx:14
 msgid "impossibile"
 msgstr "impossibile"
 
-#: src/games/tris/TrisLocal.tsx:67
+#: src/games/tris/TrisLocal.tsx:68
 msgid "Turno di {name}"
 msgstr "Turno di {name}"
 
@@ -2484,35 +2475,31 @@ msgstr "Ordine alfabetico"
 msgid "Più giocati"
 msgstr "Più giocati"
 
-#: src/pages/Home.tsx:73
-msgid "Giochi da fare insieme, online o sullo stesso dispositivo."
-msgstr "Giochi da fare insieme, online o sullo stesso dispositivo."
-
-#: src/pages/Home.tsx:76
+#: src/pages/Home.tsx:71
 msgid "A cosa giochiamo?"
 msgstr "A cosa giochiamo?"
 
-#: src/pages/Home.tsx:97
+#: src/pages/Home.tsx:92
 msgid "Togli {game} dai preferiti"
 msgstr "Togli {game} dai preferiti"
 
-#: src/pages/Home.tsx:98
+#: src/pages/Home.tsx:93
 msgid "Aggiungi {game} ai preferiti"
 msgstr "Aggiungi {game} ai preferiti"
 
-#: src/pages/Home.tsx:100
+#: src/pages/Home.tsx:95
 msgid "Togli dai preferiti"
 msgstr "Togli dai preferiti"
 
-#: src/pages/Home.tsx:100
+#: src/pages/Home.tsx:95
 msgid "Aggiungi ai preferiti"
 msgstr "Aggiungi ai preferiti"
 
-#: src/pages/Home.tsx:110
+#: src/pages/Home.tsx:105
 msgid "Prossimamente"
 msgstr "Prossimamente"
 
-#: src/pages/Home.tsx:111
+#: src/pages/Home.tsx:106
 msgid "Altri giochi in arrivo"
 msgstr "Altri giochi in arrivo"
 
@@ -2630,47 +2617,47 @@ msgid "{0, plural, one {Ha vinto {names}} other {Hanno vinto {names}}}"
 msgstr "{0, plural, one {Ha vinto {names}} other {Hanno vinto {names}}}"
 
 #: src/pages/RoomPage.tsx:96
+msgid "Non ci sono più abbastanza giocatori per la rivincita."
+msgstr "Non ci sono più abbastanza giocatori per la rivincita."
+
+#: src/pages/RoomPage.tsx:105
 msgid "Esci"
 msgstr "Esci"
 
-#: src/pages/RoomPage.tsx:103
+#: src/pages/RoomPage.tsx:112
 msgid "Apri lo schermo spettatore"
 msgstr "Apri lo schermo spettatore"
 
-#: src/pages/RoomPage.tsx:111
+#: src/pages/RoomPage.tsx:120
 msgid "Connessione persa, riconnessione…"
 msgstr "Connessione persa, riconnessione…"
 
-#: src/pages/RoomPage.tsx:119
+#: src/pages/RoomPage.tsx:128
 #: src/pages/WatchPage.tsx:103
 msgid "Host"
 msgstr "Host"
 
-#: src/pages/RoomPage.tsx:123
+#: src/pages/RoomPage.tsx:132
 msgid "In attesa…"
 msgstr "In attesa…"
 
 #. placeholder {0}: room.spectators
-#: src/pages/RoomPage.tsx:128
+#: src/pages/RoomPage.tsx:137
 msgid "{0, plural, one {# schermo spettatore} other {# schermi spettatore}}"
 msgstr "{0, plural, one {# schermo spettatore} other {# schermi spettatore}}"
 
-#: src/pages/RoomPage.tsx:139
+#: src/pages/RoomPage.tsx:148
 msgid "Inizia la partita"
 msgstr "Inizia la partita"
 
-#: src/pages/RoomPage.tsx:141
+#: src/pages/RoomPage.tsx:150
 #: src/pages/WatchPage.tsx:46
 msgid "In attesa che l'host avvii la partita…"
 msgstr "In attesa che l'host avvii la partita…"
 
-#: src/pages/RoomPage.tsx:145
+#: src/pages/RoomPage.tsx:154
 msgid "Condividi il codice <0>{code}</0> per invitare qualcuno."
 msgstr "Condividi il codice <0>{code}</0> per invitare qualcuno."
-
-#: src/pages/RoomPage.tsx:161
-msgid "L'host può avviare la rivincita."
-msgstr "L'host può avviare la rivincita."
 
 #: src/pages/WatchPage.tsx:27
 msgid "La stanza è stata chiusa."
@@ -2708,3 +2695,19 @@ msgstr "Esci da schermo intero"
 #: src/pages/WatchPage.tsx:142
 msgid "Schermo intero"
 msgstr "Schermo intero"
+
+#: src/pages/WelcomePage.tsx:16
+msgid "Logo di TRUESAVE"
+msgstr "Logo di TRUESAVE"
+
+#: src/pages/WelcomePage.tsx:18
+msgid "Benvenuto in <0>TRUESAVE</0>"
+msgstr "Benvenuto in <0>TRUESAVE</0>"
+
+#: src/pages/WelcomePage.tsx:20
+msgid "Giochi da fare insieme, online o sullo stesso dispositivo."
+msgstr "Giochi da fare insieme, online o sullo stesso dispositivo."
+
+#: src/pages/WelcomePage.tsx:22
+msgid "Sfoglia i nostri giochi"
+msgstr "Sfoglia i nostri giochi"
