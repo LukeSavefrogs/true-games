@@ -3,6 +3,7 @@ import {
   defaultOptions,
   getGame,
   isGameId,
+  isReaction,
   msg,
   type GameId,
   IDLE_SECONDS,
@@ -10,6 +11,8 @@ import {
   type GameResult,
   type Outcome,
   type PlayerId,
+  type Reaction,
+  REACTION_COOLDOWN_MS,
   type RoomStatus,
   type RoomView,
 } from '@veroplay/shared';
@@ -67,6 +70,8 @@ interface Player {
   avatar: string | null;
   socketId: string | null;
   timer?: ReturnType<typeof setTimeout>;
+  /** When the player last sent a reaction (anti-spam). */
+  reactedAt?: number;
 }
 
 export class Room {
@@ -136,6 +141,8 @@ interface LobbyHooks {
   finished(room: Room, awards: Award[], seconds: number): void;
   /** The room was closed. */
   closed(room: Room): void;
+  /** A player sent a reaction to the room. */
+  reacted(room: Room, playerId: PlayerId, reaction: Reaction): void;
 }
 
 export class Lobby {
@@ -250,6 +257,17 @@ export class Lobby {
     room.state = room.game.applyMove(room.state, check.move, playerId);
     room.clock.tick();
     this.settle(room);
+    return null;
+  }
+
+  react(playerId: PlayerId, reaction: unknown, now = Date.now()): string | null {
+    const room = this.playerRoom.get(playerId);
+    const p = room?.player(playerId);
+    if (!room || !p) return msg('Non sei in una stanza');
+    if (!isReaction(reaction)) return msg('Reazione non valida');
+    if (p.reactedAt !== undefined && now - p.reactedAt < REACTION_COOLDOWN_MS) return msg('Aspetta un attimo');
+    p.reactedAt = now;
+    this.hooks.reacted(room, playerId, reaction);
     return null;
   }
 

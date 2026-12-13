@@ -59,6 +59,11 @@ const lobby = new Lobby({
     io.to(room.code).emit('room:closed', room.code);
     io.in(room.code).socketsLeave(room.code);
   },
+  reacted: (room, playerId, reaction) => {
+    for (const p of room.players) {
+      if (p.socketId) io.to(p.socketId).emit('room:reaction', { code: room.code, playerId, reaction });
+    }
+  },
   finished: (room, awards, seconds) => {
     recordGame(
       room.gameId,
@@ -175,6 +180,11 @@ io.on('connection', (socket) => {
 
   socket.on('game:move', (move, ack) => {
     const error = lobby.move(playerId, move);
+    reply<object>(ack, error ? { ok: false, error } : { ok: true });
+  });
+
+  socket.on('room:react', (p, ack) => {
+    const error = lobby.react(playerId, p?.reaction);
     reply<object>(ack, error ? { ok: false, error } : { ok: true });
   });
 
