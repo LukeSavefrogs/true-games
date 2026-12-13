@@ -14,6 +14,9 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Changed
 
+- A new version of the app installs by itself outside games (on the next
+  page change or while the app is in the background) instead of asking
+  with an "Aggiorna" banner.
 - New pastel logo and a watercolor theme: paper background with rose,
   lavender and mint washes, ink text and outlines, pastel buttons, card backs
   and game boards, in both light and dark mode.
