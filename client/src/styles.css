@@ -1,21 +1,36 @@
+/* Pastel watercolor on paper: rose, lavender and aqua-mint washes (as in the logo), ink lines and text. */
 :root {
   /* light-dark(light, dark): follows color-scheme, set by the theme */
   color-scheme: light dark;
-  --bg: light-dark(#f6f4ff, #14122b);
-  --bg-2: light-dark(#ece8ff, #1e1b3d);
-  --card: light-dark(#ffffff, #25214a);
-  --line: light-dark(#d9d3f5, #3a3470);
-  --text: light-dark(#1d1838, #f3f1ff);
-  --muted: light-dark(#6b6591, #a8a3cf);
-  --accent: light-dark(#6a4cf0, #7c5cff);
-  --accent-2: light-dark(#e8437f, #ff5c9d);
-  --gold: light-dark(#b7791f, #ffd84d);
-  --x: light-dark(#0e8fb8, #5ce1ff);
-  --o: light-dark(#e0602e, #ff8a5c);
-  --ok: light-dark(#16a34a, #4ade80);
-  --bad: light-dark(#dc2626, #ff6b6b);
-  --glow: light-dark(#e2d9ff, #2a2160);
-  --on-accent: #fff;
+  --bg: light-dark(#fbf7f1, #1c1929);
+  --bg-2: light-dark(#f4edf5, #272238);
+  --card: light-dark(#fffdf9, #2c2741);
+  --line: light-dark(#e2d8e8, #443c5e);
+  --text: light-dark(#2d2843, #f6f0e8);
+  --muted: light-dark(#736b8a, #b3aac8);
+  --accent: light-dark(#7b55c2, #c9a6f2);
+  --accent-2: light-dark(#c9508f, #f4a6c9);
+  --gold: light-dark(#a8741c, #f2d28a);
+  --x: light-dark(#1f8f84, #8ee3d8);
+  --o: light-dark(#cc4f8c, #f4a6c9);
+  --ok: light-dark(#2b9864, #8fdcae);
+  --bad: light-dark(#d14343, #ff8f8f);
+  --on-accent: light-dark(#fff, #221d33);
+  /* Watercolor pastels, the same in both themes: on them text is always ink. */
+  --rose: #f5b3d3;
+  --lavender: #d3b3f4;
+  --mint: #95e4dc;
+  --ink: #2d2843;
+  --wash: linear-gradient(120deg, var(--rose), var(--lavender) 50%, var(--mint));
+  /* Background: soft blooms in the corners over a light paper grain. */
+  --bloom-rose: light-dark(rgb(245 179 211 / 0.4), rgb(245 179 211 / 0.1));
+  --bloom-lavender: light-dark(rgb(211 179 244 / 0.35), rgb(211 179 244 / 0.1));
+  --bloom-mint: light-dark(rgb(149 228 220 / 0.35), rgb(149 228 220 / 0.08));
+  --paper: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .3 0 0 0 0 .25 0 0 0 0 .35 0 0 0 .14 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  --blooms:
+    radial-gradient(38rem 26rem at 0% 0%, var(--bloom-rose), transparent 70%),
+    radial-gradient(30rem 24rem at 100% 8%, var(--bloom-lavender), transparent 70%),
+    radial-gradient(36rem 28rem at 90% 100%, var(--bloom-mint), transparent 70%);
   --radius: 16px;
   font-family: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
   color: var(--text);
@@ -28,7 +43,7 @@
 .lucide { flex-shrink: 0; }
 .with-icon { display: inline-flex; align-items: center; gap: 0.4rem; }
 .with-icon.status, h1.with-icon, h2.with-icon { display: flex; }
-body { margin: 0; min-height: 100dvh; background: radial-gradient(circle at 20% 0%, var(--glow) 0, var(--bg) 55%) fixed; }
+body { margin: 0; min-height: 100dvh; background: var(--paper), var(--blooms), var(--bg); background-attachment: fixed; }
 h1 { font-size: 1.8rem; margin: 0.5rem 0 1rem; }
 h2 { font-size: 1.15rem; margin: 1.2rem 0 0.6rem; }
 a { color: inherit; text-decoration: none; }
@@ -57,7 +72,7 @@ input:focus { outline: 2px solid var(--accent); border-color: transparent; }
 .brand img { width: 32px; height: 32px; }
 .brand, .wordmark { letter-spacing: 0.06em; }
 .wordmark {
-  background: linear-gradient(90deg, #f0429a, #8b55f5 50%, #33b9f5);
+  background: linear-gradient(90deg, light-dark(#d06aa3, var(--rose)), light-dark(#9466d6, var(--lavender)) 50%, light-dark(#35aa9f, var(--mint)));
   -webkit-background-clip: text; background-clip: text; color: transparent;
 }
 .welcome {
@@ -100,7 +115,10 @@ input:focus { outline: 2px solid var(--accent); border-color: transparent; }
   transition: transform 0.1s, filter 0.15s;
 }
 .btn:active:not(:disabled) { transform: scale(0.97); }
-.btn.primary { background: linear-gradient(135deg, var(--accent), var(--accent-2)); border: none; color: var(--on-accent); }
+.btn.primary {
+  background: var(--wash); color: var(--ink);
+  border: 1.5px solid color-mix(in srgb, var(--ink) 70%, transparent); box-shadow: 2px 3px 0 color-mix(in srgb, var(--ink) 18%, transparent);
+}
 .btn:disabled { opacity: 0.45; }
 
 .code-input { text-transform: uppercase; letter-spacing: 0.3em; text-align: center; font-weight: 700; }
@@ -112,6 +130,9 @@ input:focus { outline: 2px solid var(--accent); border-color: transparent; }
 }
 .game-card:hover { transform: translateY(-3px); border-color: var(--accent); }
 .game-icon { color: var(--accent); margin-bottom: 0.2rem; }
+/* Icons take turns on the logo's three washes. */
+.game-card:nth-child(3n + 2) .game-icon { color: var(--accent-2); }
+.game-card:nth-child(3n) .game-icon { color: var(--x); }
 .game-card.soon { opacity: 0.5; border-style: dashed; }
 .game-card { position: relative; }
 /* The whole card opens the game; the star stays clickable above it. */
@@ -248,8 +269,8 @@ main:has(.reactions) { padding-bottom: 5rem; }
 }
 .reaction-toggle {
   width: 3rem; height: 3rem; border-radius: 999px; border: none; display: grid; place-items: center;
-  background: linear-gradient(135deg, var(--accent), var(--accent-2)); color: var(--on-accent);
-  box-shadow: 0 4px 14px rgb(0 0 0 / 0.25); cursor: pointer;
+  background: var(--wash); color: var(--ink);
+  border: 1.5px solid color-mix(in srgb, var(--ink) 70%, transparent); box-shadow: 0 4px 14px rgb(0 0 0 / 0.2); cursor: pointer;
 }
 .reaction-box {
   width: min(20rem, calc(100vw - 2rem)); max-height: min(24rem, 60dvh); overflow-y: auto;
@@ -351,7 +372,7 @@ main:has(.reactions) { padding-bottom: 5rem; }
 
 /* Account profile */
 .profile-card { padding: 0; overflow: hidden; }
-.profile-cover { height: 84px; background: linear-gradient(135deg, var(--accent), var(--accent-2)); }
+.profile-cover { height: 84px; background: var(--wash); }
 .profile-head { display: flex; flex-direction: column; align-items: center; gap: 0.3rem; margin-top: -44px; padding: 0 1rem 1rem; text-align: center; }
 .profile-head p { margin: 0; }
 .profile-head form { width: 100%; text-align: left; }
@@ -368,11 +389,11 @@ main:has(.reactions) { padding-bottom: 5rem; }
 .profile-favorite { display: flex; align-items: center; gap: 0.8rem; }
 .profile-favorite div { flex: 1; display: flex; flex-direction: column; }
 .profile-favorite-points { color: var(--accent); }
-.level-badge { display: inline-block; padding: 0.05rem 0.45rem; border-radius: 999px; background: var(--accent); color: #fff; font-size: 0.72rem; font-weight: 700; white-space: nowrap; }
+.level-badge { display: inline-block; padding: 0.05rem 0.45rem; border-radius: 999px; background: var(--accent); color: var(--on-accent); font-size: 0.72rem; font-weight: 700; white-space: nowrap; }
 .level-bar { width: 100%; display: flex; flex-direction: column; gap: 0.35rem; margin-top: 0.4rem; }
 .level-bar-head { display: flex; justify-content: space-between; align-items: baseline; gap: 0.5rem; }
 .level-bar-track { display: block; height: 8px; border-radius: 4px; background: var(--bg-2); overflow: hidden; }
-.level-bar-track span { display: block; height: 100%; background: linear-gradient(90deg, var(--accent), var(--accent-2)); }
+.level-bar-track span { display: block; height: 100%; background: var(--wash); }
 .profile-meta { text-align: center; margin: 0.5rem 0 1rem; overflow-wrap: anywhere; }
 .btn.danger { width: 100%; color: var(--bad); border-color: color-mix(in srgb, var(--bad) 40%, var(--line)); background: color-mix(in srgb, var(--bad) 6%, var(--card)); }
 .btn.grow { flex: 1; }
@@ -414,8 +435,8 @@ main:has(.reactions) { padding-bottom: 5rem; }
   --avatar-size: 32px;
   width: var(--avatar-size); height: var(--avatar-size); border-radius: 50%; flex: none;
   display: inline-grid; place-items: center; overflow: hidden;
-  font-size: calc(var(--avatar-size) * 0.45); font-weight: 800; line-height: 1; color: var(--on-accent);
-  background: linear-gradient(135deg, var(--accent), var(--accent-2));
+  font-size: calc(var(--avatar-size) * 0.45); font-weight: 800; line-height: 1; color: var(--ink);
+  background: var(--wash);
 }
 .players li:has(.avatar) { padding-left: 0.35rem; }
 .player-cell { display: inline-flex; align-items: center; gap: 0.5rem; }
@@ -451,7 +472,7 @@ main:has(.reactions) { padding-bottom: 5rem; }
 .mission-state { display: inline-flex; align-items: center; gap: 0.25rem; font-size: 0.8rem; white-space: nowrap; flex: none; }
 .mission.done .mission-state { color: var(--ok); }
 .mission-track { display: block; height: 6px; border-radius: 3px; background: var(--bg-2); overflow: hidden; }
-.mission-track span { display: block; height: 100%; background: linear-gradient(90deg, var(--accent), var(--accent-2)); transition: width 0.4s; }
+.mission-track span { display: block; height: 100%; background: var(--wash); transition: width 0.4s; }
 .mission.done .mission-track span { background: var(--ok); }
 .mission-reward { display: inline-flex; align-items: center; flex-wrap: wrap; justify-content: flex-end; gap: 0.5rem; font-size: 0.85rem; font-weight: 700; color: var(--accent); }
 .mission-avatar { display: inline-flex; align-items: center; gap: 0.3rem; color: var(--text); font-weight: 600; }

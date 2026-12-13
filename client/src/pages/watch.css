@@ -3,7 +3,7 @@
   position: fixed; inset: 0; overflow: auto; z-index: 10;
   display: flex; flex-direction: column; gap: 1.5vh;
   padding: 2vh 3vw; font-size: clamp(16px, 1.5vw, 30px);
-  background: radial-gradient(circle at 20% 0%, var(--glow) 0, var(--bg) 55%) fixed;
+  background: var(--paper), var(--blooms), var(--bg); background-attachment: fixed;
 }
 .watch-head { display: flex; align-items: center; justify-content: space-between; gap: 1rem; }
 .watch-tools { display: flex; align-items: center; gap: 1rem; }
