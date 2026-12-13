@@ -6,7 +6,9 @@ export default defineConfig({
   plugins: [
     react(),
     VitePWA({
-      registerType: 'autoUpdate',
+      // The new version waits until the app can reload safely (src/pwa.ts).
+      registerType: 'prompt',
+      injectRegister: false,
       pwaAssets: { image: 'public/logo.svg', overrideManifestIcons: true },
       manifest: {
         name: 'veroPlay',
