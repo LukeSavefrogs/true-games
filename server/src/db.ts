@@ -2,13 +2,23 @@ import { mkdirSync } from 'node:fs';
 import { dirname } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { createClient } from '@libsql/client';
-import { asc, count, desc, eq, or, sql, type SQL } from 'drizzle-orm';
+import { and, asc, count, desc, eq, or, sql, type SQL } from 'drizzle-orm';
 import { drizzle as drizzleLibsql, type LibSQLDatabase } from 'drizzle-orm/libsql';
 import { migrate as migrateLibsql } from 'drizzle-orm/libsql/migrator';
 import { drizzle as drizzlePg } from 'drizzle-orm/node-postgres';
 import { migrate as migratePg } from 'drizzle-orm/node-postgres/migrator';
 import pg from 'pg';
-import { POINTS, type Account, type Progress, type LeaderboardRow, type Outcome, type PlayerId, type PlayerStats, type StatLine } from '@veroplay/shared';
+import {
+  POINTS,
+  type Account,
+  type CatalogPrefs,
+  type LeaderboardRow,
+  type Outcome,
+  type PlayerId,
+  type PlayerStats,
+  type Progress,
+  type StatLine,
+} from '@veroplay/shared';
 import { isPreview } from './env';
 import * as pgSchema from './schema/pg';
 import * as sqliteSchema from './schema/sqlite';
@@ -68,7 +78,7 @@ export function connect(
 
 const conn = connect();
 const { db } = conn;
-const { players, results, users, sessions } = conn.tables;
+const { players, results, users, sessions, favorites } = conn.tables;
 
 /** UTC date and time in SQLite format (`YYYY-MM-DD HH:MM:SS`), the same for all databases. */
 const now = () => new Date().toISOString().replace('T', ' ').slice(0, 19);
@@ -178,6 +188,34 @@ export async function playerProgress(id: PlayerId): Promise<Progress> {
     .from(results)
     .where(eq(results.playerId, id));
   return { games: row?.games ?? 0, wins: row?.wins ?? 0, playSeconds: row?.playSeconds ?? 0, missions: [] };
+}
+
+// --- Catalog ---
+
+/** Starred games and number of online games played per game, for the home catalog. */
+export async function catalogPrefs(id: PlayerId): Promise<CatalogPrefs> {
+  const starred = await db
+    .select({ gameId: favorites.gameId })
+    .from(favorites)
+    .where(eq(favorites.playerId, id))
+    .orderBy(asc(favorites.createdAt));
+  const played = await db
+    .select({ gameId: results.gameId, n: count() })
+    .from(results)
+    .where(eq(results.playerId, id))
+    .groupBy(results.gameId);
+  return {
+    favorites: starred.map((r) => r.gameId),
+    plays: Object.fromEntries(played.map((r) => [r.gameId, Number(r.n)])),
+  };
+}
+
+export async function setFavorite(id: PlayerId, gameId: string, favorite: boolean) {
+  if (favorite) {
+    await db.insert(favorites).values({ playerId: id, gameId, createdAt: now() }).onConflictDoNothing();
+  } else {
+    await db.delete(favorites).where(and(eq(favorites.playerId, id), eq(favorites.gameId, gameId)));
+  }
 }
 
 // --- Accounts ---

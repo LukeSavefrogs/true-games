@@ -1,5 +1,5 @@
 import { sql } from 'drizzle-orm';
-import { check, index, uniqueIndex, integer, pgTable, serial, text } from 'drizzle-orm/pg-core';
+import { check, index, uniqueIndex, integer, primaryKey, pgTable, serial, text } from 'drizzle-orm/pg-core';
 
 // PostgreSQL schema. Must stay identical to ./sqlite.ts (same tables and
 // columns): checked by `npm run db:check -w server`.
@@ -60,4 +60,18 @@ export const sessions = pgTable(
     createdAt: text('created_at').notNull(),
   },
   (t) => [index('sessions_user').on(t.userId)],
+);
+
+/**
+ * Games starred by a player (guest or account), pinned at the top of the
+ * catalog. No foreign key: a guest can star a game before playing online.
+ */
+export const favorites = pgTable(
+  'favorites',
+  {
+    playerId: text('player_id').notNull(),
+    gameId: text('game_id').notNull(),
+    createdAt: text('created_at').notNull(),
+  },
+  (t) => [primaryKey({ columns: [t.playerId, t.gameId] })],
 );

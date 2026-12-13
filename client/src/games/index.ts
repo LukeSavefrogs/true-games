@@ -29,6 +29,8 @@ export interface GameUi {
   icon: LucideIcon;
   tagline: string;
   players: string;
+  /** When the game was added to the platform (ISO date), for "Più recenti". */
+  addedAt: string;
   localModes: LocalMode[];
   Local: ComponentType<{ mode: LocalMode }>;
   Online: ComponentType<OnlineGameProps>;
@@ -42,6 +44,7 @@ export const gameList: GameUi[] = [
     icon: Grid3x3,
     tagline: 'Tre in fila e hai vinto.',
     players: '2 giocatori',
+    addedAt: '2026-12-12T21:22:00+01:00',
     localModes: ['local', 'cpu'],
     Local: TrisLocal,
     Online: TrisOnline,
@@ -52,6 +55,7 @@ export const gameList: GameUi[] = [
     icon: Dices,
     tagline: 'Tira il dado e porta a casa le tue pedine.',
     players: '2–4 giocatori',
+    addedAt: '2026-12-12T21:50:42+01:00',
     localModes: ['local', 'cpu'],
     Local: LudoLocal,
     Online: LudoOnline,
@@ -62,6 +66,7 @@ export const gameList: GameUi[] = [
     icon: HandGrab,
     tagline: 'Gioca la carta giusta e ruba il mazzetto agli altri.',
     players: '2–4 giocatori',
+    addedAt: '2026-12-12T23:13:17+01:00',
     localModes: ['local', 'cpu'],
     Local: RubamazzoLocal,
     Online: RubamazzoOnline,
@@ -72,6 +77,7 @@ export const gameList: GameUi[] = [
     icon: Layers,
     tagline: 'Prendi le carte dalla tavola e fai scopa.',
     players: '2 o 4 giocatori',
+    addedAt: '2026-12-12T23:14:20+01:00',
     localModes: ['local', 'cpu'],
     Local: ScopaLocal,
     Online: ScopaOnline,
@@ -82,6 +88,7 @@ export const gameList: GameUi[] = [
     icon: Spade,
     tagline: 'Il classico con le carte italiane: supera i 60 punti.',
     players: '2 o 4 giocatori (a coppie)',
+    addedAt: '2026-12-12T23:15:31+01:00',
     localModes: ['local', 'cpu'],
     Local: BriscolaLocal,
     Online: BriscolaOnline,
@@ -92,6 +99,7 @@ export const gameList: GameUi[] = [
     icon: GalleryHorizontalEnd,
     tagline: 'Scarta per colore o numero e grida «Scartino!».',
     players: '2–6 giocatori',
+    addedAt: '2026-12-12T23:16:15+01:00',
     localModes: ['local', 'cpu'],
     Local: ScartinoLocal,
     Online: ScartinoOnline,
