@@ -1,4 +1,5 @@
 import type { ScopaCard as Card, ScopaSuit } from '@veroplay/shared';
+import { cardImage } from '../../components/cards/piacentine';
 
 export const RANK_LABEL = ['', 'A', '2', '3', '4', '5', '6', '7', 'F', 'C', 'R'];
 const RANK_NAME = ['', 'Asso', 'Due', 'Tre', 'Quattro', 'Cinque', 'Sei', 'Sette', 'Fante', 'Cavallo', 'Re'];
@@ -14,8 +15,8 @@ export function SuitIcon({ suit, size = 16 }: { suit: ScopaSuit; size?: number }
       {suit === 'denari' && (
         <>
           <circle cx="12" cy="12" r="10" fill="currentColor" />
-          <circle cx="12" cy="12" r="6.5" fill="none" stroke="var(--sc-face)" strokeWidth="1.6" />
-          <path d="M12 7.5l1.3 3.2 3.2 1.3-3.2 1.3-1.3 3.2-1.3-3.2-3.2-1.3 3.2-1.3z" fill="var(--sc-face)" />
+          <circle cx="12" cy="12" r="6.5" fill="none" stroke="var(--sp-face)" strokeWidth="1.6" />
+          <path d="M12 7.5l1.3 3.2 3.2 1.3-3.2 1.3-1.3 3.2-1.3-3.2-3.2-1.3 3.2-1.3z" fill="var(--sp-face)" />
         </>
       )}
       {suit === 'coppe' && (
@@ -44,16 +45,6 @@ export function SuitIcon({ suit, size = 16 }: { suit: ScopaSuit; size?: number }
   );
 }
 
-/** Position of the suit pips on the card (x, y percentages) for number cards. */
-const PIPS: Record<number, [number, number][]> = {
-  2: [[50, 22], [50, 78]],
-  3: [[50, 18], [50, 50], [50, 82]],
-  4: [[28, 22], [72, 22], [28, 78], [72, 78]],
-  5: [[28, 20], [72, 20], [50, 50], [28, 80], [72, 80]],
-  6: [[28, 18], [72, 18], [28, 50], [72, 50], [28, 82], [72, 82]],
-  7: [[28, 16], [72, 16], [50, 33], [28, 50], [72, 50], [28, 84], [72, 84]],
-};
-
 interface Props {
   card: Card;
   selected?: boolean;
@@ -66,34 +57,8 @@ interface Props {
 }
 
 export function ScopaCardView({ card, selected, marked, dim, small, onClick, disabled }: Props) {
-  const cls = `sc-card sc-${card.suit} ${selected ? 'selected' : ''} ${marked ? 'marked' : ''} ${dim ? 'dim' : ''} ${small ? 'small' : ''}`;
-  const face = (
-    <>
-      <span className="sc-corner tl">
-        {RANK_LABEL[card.rank]}
-        <SuitIcon suit={card.suit} size={10} />
-      </span>
-      <span className="sc-center">
-        {card.rank === 1 && <SuitIcon suit={card.suit} size={40} />}
-        {card.rank >= 2 && card.rank <= 7 &&
-          PIPS[card.rank].map(([x, y], i) => (
-            <span key={i} className="sc-pip" style={{ left: `${x}%`, top: `${y}%` }}>
-              <SuitIcon suit={card.suit} />
-            </span>
-          ))}
-        {card.rank >= 8 && (
-          <span className="sc-figure">
-            <SuitIcon suit={card.suit} size={20} />
-            <b>{RANK_LABEL[card.rank]}</b>
-          </span>
-        )}
-      </span>
-      <span className="sc-corner br">
-        {RANK_LABEL[card.rank]}
-        <SuitIcon suit={card.suit} size={10} />
-      </span>
-    </>
-  );
+  const cls = `sp-card sp-${card.suit} ${selected ? 'selected' : ''} ${marked ? 'marked' : ''} ${dim ? 'dim' : ''} ${small ? 'small' : ''}`;
+  const face = <img className="pc-face" src={cardImage(card.suit, card.rank)} alt="" draggable={false} />;
   if (!onClick) {
     return (
       <span className={cls} role="img" aria-label={cardName(card)}>
@@ -109,5 +74,5 @@ export function ScopaCardView({ card, selected, marked, dim, small, onClick, dis
 }
 
 export function CardBack({ small }: { small?: boolean }) {
-  return <span className={`sc-card sc-back ${small ? 'small' : ''}`} aria-hidden />;
+  return <span className={`sp-card sp-back pc-back ${small ? 'small' : ''}`} aria-hidden />;
 }
