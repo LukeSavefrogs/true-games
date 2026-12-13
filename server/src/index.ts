@@ -63,6 +63,7 @@ const lobby = new Lobby({
     for (const p of room.players) {
       if (p.socketId) io.to(p.socketId).emit('room:reaction', { code: room.code, playerId, reaction });
     }
+    for (const s of room.spectators) io.to(s).emit('room:reaction', { code: room.code, playerId, reaction });
   },
   finished: (room, awards, seconds) => {
     recordGame(
