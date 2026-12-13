@@ -4,6 +4,7 @@ export * from './points';
 export * from './avatars';
 export * from './registry';
 export * from './protocol';
+export * from './reactions';
 export * from './games/tris';
 export * from './games/ludo';
 export * from './games/rubamazzo';
