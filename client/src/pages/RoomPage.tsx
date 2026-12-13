@@ -35,7 +35,7 @@ function Room({ code, name, changeName }: { code: string; name: string; changeNa
   async function share() {
     const url = `${location.origin}/room/${code}`;
     if (navigator.share) {
-      await navigator.share({ title: 'veroPlay', text: `Gioca con me! Stanza ${code}`, url }).catch(() => {});
+      await navigator.share({ title: 'TRUESAVE', text: `Gioca con me! Stanza ${code}`, url }).catch(() => {});
     } else {
       await navigator.clipboard?.writeText(url);
       setCopied(true);

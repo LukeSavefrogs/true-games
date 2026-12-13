@@ -50,6 +50,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Routes are in English (`/game`, `/room`, `/leaderboard`); the old Italian
   paths redirect to the new ones.
 - Icons replace emoji throughout the interface.
+- The app is now called TRUESAVE, with a new logo (pawn and card) in the
+  top bar, browser tab and app icons, and a hero on the home page.
 
 ### Fixed
 

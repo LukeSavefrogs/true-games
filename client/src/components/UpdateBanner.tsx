@@ -13,7 +13,7 @@ export function UpdateBanner() {
   return (
     <div className="banner" role="status">
       <RefreshCw size={18} aria-hidden />
-      <span>È disponibile una nuova versione di veroPlay.</span>
+      <span>È disponibile una nuova versione di TRUESAVE.</span>
       <button className="btn primary" onClick={applyUpdate}>
         Aggiorna
       </button>

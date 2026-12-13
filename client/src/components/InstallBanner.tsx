@@ -1,7 +1,7 @@
 import { Download, Share } from 'lucide-react';
 import { dismissInstall, install, useInstallOffer } from '../install';
 
-/** Suggests installing veroPlay on the home screen. */
+/** Suggests installing TRUESAVE on the home screen. */
 export function InstallBanner() {
   const offer = useInstallOffer();
   if (!offer) return null;
@@ -9,10 +9,10 @@ export function InstallBanner() {
     <div className="banner" role="status">
       <Download size={18} aria-hidden />
       {offer === 'prompt' ? (
-        <span>Installa veroPlay per aprirlo come un'app, anche a schermo intero.</span>
+        <span>Installa TRUESAVE per aprirlo come un'app, anche a schermo intero.</span>
       ) : (
         <span>
-          Installa veroPlay: tocca <Share size={16} aria-label="Condividi" className="inline-icon" /> e poi «Aggiungi
+          Installa TRUESAVE: tocca <Share size={16} aria-label="Condividi" className="inline-icon" /> e poi «Aggiungi
           alla schermata Home».
         </span>
       )}
