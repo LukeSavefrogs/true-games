@@ -1,10 +1,11 @@
 import type { MessageDescriptor } from '@lingui/core';
 import { msg } from '@lingui/core/macro';
 import type { GameId, PlayerId, RoomView } from '@veroplay/shared';
-import { Dices, GalleryHorizontalEnd, Grid3x3, HandGrab, Layers, PencilLine, Spade, type LucideIcon } from 'lucide-react';
+import { Brain, Dices, GalleryHorizontalEnd, Grid3x3, HandGrab, Layers, PencilLine, Spade, type LucideIcon } from 'lucide-react';
 import type { ComponentType } from 'react';
 import briscolaArt from '../assets/games/briscola.webp';
 import hangmanArt from '../assets/games/hangman.webp';
+import kabooArt from '../assets/games/kaboo.svg';
 import ludoArt from '../assets/games/ludo.webp';
 import rubamazzoArt from '../assets/games/rubamazzo.webp';
 import scartinoArt from '../assets/games/scartino.webp';
@@ -16,6 +17,9 @@ import { BriscolaRules } from './briscola/BriscolaRules';
 import { HangmanLocal } from './hangman/HangmanLocal';
 import { HangmanOnline } from './hangman/HangmanOnline';
 import { HangmanRules } from './hangman/HangmanRules';
+import { KabooLocal } from './kaboo/KabooLocal';
+import { KabooOnline } from './kaboo/KabooOnline';
+import { KabooRules } from './kaboo/KabooRules';
 import { LudoLocal } from './ludo/LudoLocal';
 import { LudoOnline } from './ludo/LudoOnline';
 import { LudoRules } from './ludo/LudoRules';
@@ -151,6 +155,19 @@ export const gameList: GameUi[] = [
     Local: HangmanLocal,
     Online: HangmanOnline,
     Rules: HangmanRules,
+  },
+  {
+    id: 'kaboo',
+    name: msg`Kaboo`,
+    icon: Brain,
+    art: kabooArt,
+    tagline: msg`Ricorda le tue carte coperte e grida «Kaboo!» col totale più basso.`,
+    players: msg`2–4 giocatori`,
+    addedAt: '2026-12-13T17:30:00+01:00',
+    localModes: ['cpu'],
+    Local: KabooLocal,
+    Online: KabooOnline,
+    Rules: KabooRules,
   },
 ];
 
