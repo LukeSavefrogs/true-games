@@ -1,32 +1,35 @@
 import { useEffect, useRef } from 'react';
 import { useLocation } from 'react-router';
 
-import { applyUpdate, useUpdateReady } from '../pwa';
+import { applyUpdate, isBusy, useUpdateReady } from '../pwa';
 
-/** Pages where a reload would interrupt a game: the update waits until the player leaves. */
-const isBusy = (path: string) => /^\/(room|watch)\//.test(path) || /^\/game\/[^/]+\/[^/]+/.test(path);
+/** True if the player has typed something in a field of the page, which a reload would lose. */
+const hasTypedText = () =>
+  [...document.querySelectorAll<HTMLInputElement | HTMLTextAreaElement>('input, textarea')].some(
+    (f) => !['checkbox', 'radio', 'hidden'].includes(f.type) && f.value !== '',
+  );
 
 /**
  * Installs a new version of the app by itself, outside games, at a moment the
  * reload goes unnoticed: on the next page change, or while the app is in the
- * background. Never on the spot, so nothing being typed is lost.
+ * background (unless something is typed in a field). Never while the player is
+ * using a page.
  */
 export function AutoUpdate() {
   const ready = useUpdateReady();
   const { pathname } = useLocation();
-  // The page shown when the update became ready: reload only once the player moves on.
-  const readyOn = useRef<string | null>(null);
+  const previous = useRef(pathname);
 
   useEffect(() => {
-    if (!ready) return;
-    if (readyOn.current === null) readyOn.current = pathname;
-    else if (pathname !== readyOn.current && !isBusy(pathname)) applyUpdate();
+    const moved = previous.current !== pathname;
+    previous.current = pathname;
+    if (ready && moved && !isBusy(pathname)) applyUpdate();
   }, [ready, pathname]);
 
   useEffect(() => {
     if (!ready) return;
     const onHide = () => {
-      if (document.visibilityState === 'hidden' && !isBusy(location.pathname)) applyUpdate();
+      if (document.visibilityState === 'hidden' && !isBusy(location.pathname) && !hasTypedText()) applyUpdate();
     };
     document.addEventListener('visibilitychange', onHide);
     return () => document.removeEventListener('visibilitychange', onHide);
