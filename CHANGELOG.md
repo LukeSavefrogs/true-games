@@ -18,6 +18,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Illustrated rules for every game, in three sections (goal, how to play,
   how to win) with card, board and icon examples. A "Regole" button opens
   them before the game; during the game a small link in the corner does.
+- Link previews: shared links show a card with the logo, the TRUESAVE
+  wordmark and the tagline (Open Graph and Twitter tags).
 
 ### Changed
 
