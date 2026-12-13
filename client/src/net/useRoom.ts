@@ -1,4 +1,4 @@
-import type { Ack, PlayerId, RoomView } from '@veroplay/shared';
+import { REACTION_SHOW_MS, type Ack, type PlayerId, type Reaction, type RoomView } from '@veroplay/shared';
 import { useCallback, useEffect, useState } from 'react';
 import { tError } from '../i18n';
 import { request, socket } from './socket';
@@ -8,6 +8,8 @@ export function useRoom(code: string, name: string) {
   const [me, setMe] = useState<PlayerId | null>(null);
   const [error, setError] = useState<string | null>(null);
   const [connected, setConnected] = useState(socket.connected);
+  /** Reaction each player is showing, with a key to restart its animation. */
+  const [reactions, setReactions] = useState<Record<PlayerId, { reaction: Reaction; key: number }>>({});
 
   useEffect(() => {
     const onUpdate = (r: RoomView) => {
@@ -25,8 +27,24 @@ export function useRoom(code: string, name: string) {
       }
     };
     const onDisconnect = () => setConnected(false);
+    const timers = new Set<ReturnType<typeof setTimeout>>();
+    const onReaction = ({ code: c, playerId, reaction }: { code: string; playerId: PlayerId; reaction: Reaction }) => {
+      if (c !== code) return;
+      const key = Date.now() + Math.random();
+      setReactions((r) => ({ ...r, [playerId]: { reaction, key } }));
+      const timer = setTimeout(() => {
+        timers.delete(timer);
+        setReactions((r) => {
+          if (r[playerId]?.key !== key) return r;
+          const { [playerId]: _, ...rest } = r;
+          return rest;
+        });
+      }, REACTION_SHOW_MS);
+      timers.add(timer);
+    };
 
     socket.on('room:update', onUpdate);
+    socket.on('room:reaction', onReaction);
     socket.on('connect', join);
     socket.on('disconnect', onDisconnect);
     if (socket.connected) join();
@@ -34,6 +52,8 @@ export function useRoom(code: string, name: string) {
 
     return () => {
       socket.off('room:update', onUpdate);
+      socket.off('room:reaction', onReaction);
+      for (const timer of timers) clearTimeout(timer);
       socket.off('connect', join);
       socket.off('disconnect', onDisconnect);
     };
@@ -49,5 +69,10 @@ export function useRoom(code: string, name: string) {
 
   const setOptions = useCallback((options: unknown) => run((s) => s.emitWithAck('room:options', { options })), [run]);
 
-  return { room, me, error, connected, start, sendMove, setOptions };
+  const react = useCallback(async (reaction: Reaction) => {
+    const res: Ack = await request((s) => s.emitWithAck('room:react', { reaction }));
+    if (!res.ok) setError(tError(res));
+  }, []);
+
+  return { room, me, error, connected, reactions, start, sendMove, setOptions, react };
 }
