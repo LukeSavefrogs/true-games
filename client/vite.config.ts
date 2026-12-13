@@ -9,10 +9,10 @@ export default defineConfig({
       // The new version waits until the app can reload safely (src/pwa.ts).
       registerType: 'prompt',
       injectRegister: false,
-      pwaAssets: { image: 'public/logo.svg', overrideManifestIcons: true },
+      pwaAssets: { image: 'public/logo.png', overrideManifestIcons: true },
       manifest: {
-        name: 'veroPlay',
-        short_name: 'veroPlay',
+        name: 'TRUESAVE',
+        short_name: 'TRUESAVE',
         description: 'Giochi da fare insieme, online o sullo stesso dispositivo.',
         lang: 'it',
         theme_color: '#14122b',

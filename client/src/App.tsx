@@ -17,7 +17,7 @@ export function App() {
     <div className="app">
       <header className="topbar">
         <Link to="/" className="brand">
-          <img src="/logo.svg" alt="" /> veroPlay
+          <img src="/logo.png" alt="" /> TRUESAVE
         </Link>
         <nav>
           <NavLink to="/leaderboard" className="with-icon" aria-label="Classifica">

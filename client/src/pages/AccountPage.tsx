@@ -108,7 +108,7 @@ function Profile({ account }: { account: Account }) {
       )}
 
       <p className="hint profile-meta">
-        {account.email} · su veroPlay dal {formatDate(account.createdAt)}
+        {account.email} · su TRUESAVE dal {formatDate(account.createdAt)}
       </p>
       {editing && <RenameDialog current={account.username} onClose={() => setEditing(false)} />}
       <button className="btn danger" onClick={() => void logout()}>

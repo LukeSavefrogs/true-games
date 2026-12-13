@@ -55,6 +55,15 @@ input:focus { outline: 2px solid var(--accent); border-color: transparent; }
 }
 .brand { display: flex; align-items: center; gap: 0.5rem; font-weight: 800; font-size: 1.25rem; }
 .brand img { width: 32px; height: 32px; }
+.brand, .wordmark { letter-spacing: 0.06em; }
+.wordmark {
+  background: linear-gradient(90deg, #f0429a, #8b55f5 50%, #33b9f5);
+  -webkit-background-clip: text; background-clip: text; color: transparent;
+}
+.hero { display: flex; flex-direction: column; align-items: center; text-align: center; padding: 1rem 0 0.5rem; }
+.hero img { width: 112px; height: 112px; }
+.hero h1 { font-size: 2.4rem; font-weight: 900; margin: 0.5rem 0 0.25rem; }
+.hero p { margin: 0; }
 .topbar nav { display: flex; align-items: center; gap: 0.5rem; }
 .topbar nav a { padding: 0.4rem 0.8rem; border-radius: 999px; background: var(--card); }
 .topbar nav a.active { background: var(--accent); color: var(--on-accent); }
