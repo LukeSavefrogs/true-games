@@ -480,6 +480,7 @@ msgstr "Muestra los puntos ganados durante la partida."
 #: ../shared/src/games/forza4.ts:248
 #: ../shared/src/games/hangman.ts:248
 #: ../shared/src/games/ludo.ts:111
+#: ../shared/src/games/ncc.ts:310
 #: ../shared/src/games/rps.ts:190
 #: ../shared/src/games/rubamazzo.ts:192
 #: ../shared/src/games/scartino.ts:320
@@ -505,6 +506,8 @@ msgstr "No es tu turno"
 #: ../shared/src/games/hangman.ts:256
 #: ../shared/src/games/ludo.ts:113
 #: ../shared/src/games/ludo.ts:128
+#: ../shared/src/games/ncc.ts:313
+#: ../shared/src/games/ncc.ts:322
 #: ../shared/src/games/rps.ts:195
 #: ../shared/src/games/rubamazzo.ts:194
 #: ../shared/src/games/scartino.ts:273
@@ -617,16 +620,19 @@ msgstr "Todas"
 
 #. js-lingui-explicit-id
 #: ../shared/src/games/hangman.ts:22
+#: ../shared/src/games/ncc.ts:16
 msgid "Animali"
 msgstr "Animales"
 
 #. js-lingui-explicit-id
 #: ../shared/src/games/hangman.ts:23
+#: ../shared/src/games/ncc.ts:15
 msgid "Città"
 msgstr "Ciudades"
 
 #. js-lingui-explicit-id
 #: ../shared/src/games/hangman.ts:24
+#: ../shared/src/games/ncc.ts:18
 msgid "Cibi"
 msgstr "Comida"
 
@@ -718,6 +724,7 @@ msgstr "Con la primera y la última letra a la vista no quedaría nada por adivi
 
 #. js-lingui-explicit-id
 #: ../shared/src/games/hangman.ts:250
+#: ../shared/src/games/ncc.ts:312
 #: ../shared/src/games/rps.ts:192
 msgid "Non sei in questa partita"
 msgstr "No estás en esta partida"
@@ -761,6 +768,116 @@ msgstr "Ficha no válida"
 #: ../shared/src/games/ludo.ts:125
 msgid "Questa pedina non può muoversi"
 msgstr "Esta ficha no se puede mover"
+
+#. js-lingui-explicit-id
+#: ../shared/src/games/ncc.ts:13
+msgid "Nomi"
+msgstr "Nombres"
+
+#. js-lingui-explicit-id
+#: ../shared/src/games/ncc.ts:14
+msgid "Cose"
+msgstr "Cosas"
+
+#. js-lingui-explicit-id
+#: ../shared/src/games/ncc.ts:17
+msgid "Mestieri"
+msgstr "Oficios"
+
+#. js-lingui-explicit-id
+#: ../shared/src/games/ncc.ts:19
+msgid "VIP"
+msgstr "Famosos"
+
+#. js-lingui-explicit-id
+#: ../shared/src/games/ncc.ts:20
+msgid "Colori"
+msgstr "Colores"
+
+#. js-lingui-explicit-id
+#: ../shared/src/games/ncc.ts:39
+msgid "Tempo per round"
+msgstr "Tiempo por ronda"
+
+#. js-lingui-explicit-id
+#: ../shared/src/games/ncc.ts:42
+msgid "30 secondi"
+msgstr "30 segundos"
+
+#. js-lingui-explicit-id
+#: ../shared/src/games/ncc.ts:43
+msgid "60 secondi"
+msgstr "60 segundos"
+
+#. js-lingui-explicit-id
+#: ../shared/src/games/ncc.ts:44
+msgid "90 secondi"
+msgstr "90 segundos"
+
+#. js-lingui-explicit-id
+#: ../shared/src/games/ncc.ts:49
+msgid "Numero di round"
+msgstr "Número de rondas"
+
+#. js-lingui-explicit-id
+#: ../shared/src/games/ncc.ts:52
+msgid "3 round (3 lettere)"
+msgstr "3 rondas (3 letras)"
+
+#. js-lingui-explicit-id
+#: ../shared/src/games/ncc.ts:53
+msgid "5 round (5 lettere)"
+msgstr "5 rondas (5 letras)"
+
+#. js-lingui-explicit-id
+#: ../shared/src/games/ncc.ts:54
+msgid "7 round (7 lettere)"
+msgstr "7 rondas (7 letras)"
+
+#. js-lingui-explicit-id
+#: ../shared/src/games/ncc.ts:61
+msgid "Categoria base"
+msgstr "Categoría básica"
+
+#. js-lingui-explicit-id
+#: ../shared/src/games/ncc.ts:61
+msgid "Categoria extra"
+msgstr "Categoría extra"
+
+#. js-lingui-explicit-id
+#: ../shared/src/games/ncc.ts:67
+msgid "Tasto STOP"
+msgstr "Botón STOP"
+
+#. js-lingui-explicit-id
+#: ../shared/src/games/ncc.ts:69
+msgid "Chi compila tutte le categorie può premere STOP: all’avversario restano 5 secondi."
+msgstr "Quien completa todas las categorías puede pulsar STOP: al rival le quedan 5 segundos."
+
+#. js-lingui-explicit-id
+#: ../shared/src/games/ncc.ts:316
+msgid "Il round è finito"
+msgstr "La ronda ha terminado"
+
+#. js-lingui-explicit-id
+#: ../shared/src/games/ncc.ts:317
+msgid "Sei già pronto"
+msgstr "Ya estás listo"
+
+#. js-lingui-explicit-id
+#: ../shared/src/games/ncc.ts:320
+msgid "Hai già consegnato le tue parole"
+msgstr "Ya has entregado tus palabras"
+
+#. js-lingui-explicit-id
+#: ../shared/src/games/ncc.ts:324
+msgid "Il tasto STOP non è attivo"
+msgstr "El botón STOP no está activo"
+
+#. js-lingui-explicit-id
+#: ../shared/src/games/ncc.ts:325
+msgid "Compila tutte le categorie prima di premere STOP"
+msgstr "Completa todas las categorías antes de pulsar STOP"
 
 #. js-lingui-explicit-id
 #: ../shared/src/games/rps.ts:11
@@ -1767,6 +1884,8 @@ msgstr "Con 4 se juega por parejas: el 1.º con el 3.º y el 2.º con el 4.º."
 #: src/games/forza4/Forza4Local.tsx:74
 #: src/games/ludo/LudoLocal.tsx:48
 #: src/games/ludo/LudoTable.tsx:90
+#: src/games/ncc/NccLocal.tsx:122
+#: src/games/ncc/NccRules.tsx:112
 #: src/games/rps/RpsLocal.tsx:78
 #: src/games/rubamazzo/RubamazzoLocal.tsx:64
 #: src/games/rubamazzo/RubamazzoTable.tsx:44
@@ -2001,6 +2120,7 @@ msgstr "difícil"
 
 #: src/games/forza4/Forza4Local.tsx:43
 #: src/games/hangman/HangmanLocal.tsx:34
+#: src/games/ncc/NccLocal.tsx:32
 #: src/games/rps/RpsLocal.tsx:22
 msgid "Allenamento contro il computer"
 msgstr "Entrenamiento contra el ordenador"
@@ -2015,6 +2135,7 @@ msgstr "Dificultad"
 
 #: src/games/forza4/Forza4Local.tsx:55
 #: src/games/hangman/HangmanLocal.tsx:38
+#: src/games/ncc/NccLocal.tsx:36
 #: src/games/rps/RpsLocal.tsx:25
 msgid "Inizia"
 msgstr "Empezar"
@@ -2026,12 +2147,14 @@ msgstr "Se acabó el tiempo"
 
 #: src/games/forza4/Forza4Local.tsx:156
 #: src/games/hangman/HangmanLocal.tsx:105
+#: src/games/ncc/NccLocal.tsx:135
 #: src/games/rps/RpsLocal.tsx:81
 msgid "Cambia opzioni"
 msgstr "Cambiar opciones"
 
 #: src/games/forza4/Forza4Local.tsx:158
 #: src/games/hangman/HangmanLocal.tsx:107
+#: src/games/ncc/NccLocal.tsx:137
 #: src/games/rps/RpsLocal.tsx:83
 msgid "Le partite contro il computer non assegnano punti in classifica."
 msgstr "Las partidas contra el ordenador no suman puntos en la clasificación."
@@ -2102,6 +2225,7 @@ msgstr "Con la eliminación de fila la cuadrícula nunca se llena: tras {limit} 
 
 #: src/games/forza4/Forza4Table.tsx:35
 #: src/games/hangman/HangmanOnline.tsx:19
+#: src/games/ncc/NccTable.tsx:113
 #: src/games/rps/RpsTable.tsx:85
 msgid "{name} (tu)"
 msgstr "{name} (tú)"
@@ -2164,11 +2288,13 @@ msgid "Il computer sceglie una parola a caso: indovinala prima di sbagliare 6 le
 msgstr "El ordenador elige una palabra al azar: adivínala antes de fallar 6 letras."
 
 #: src/games/hangman/HangmanLocal.tsx:86
+#: src/games/ncc/NccLocal.tsx:114
 #: src/games/rps/RpsLocal.tsx:72
 msgid "Vinte:"
 msgstr "Ganadas:"
 
 #: src/games/hangman/HangmanLocal.tsx:89
+#: src/games/ncc/NccLocal.tsx:117
 #: src/games/rps/RpsLocal.tsx:75
 msgid "Perse:"
 msgstr "Perdidas:"
@@ -2314,11 +2440,13 @@ msgid "<0>Parola a scelta</0>: un giocatore scrive la parola (con un indizio, se
 msgstr "<0>Palabra elegida</0>: un jugador escribe la palabra (con una pista, si quiere) y el otro la adivina. Quien la ha escrito gana si el rival acaba ahorcado. En cada revancha se intercambian los papeles."
 
 #: src/games/hangman/HangmanRules.tsx:70
+#: src/games/ncc/NccRules.tsx:115
 #: src/games/rps/RpsRules.tsx:68
 msgid "Le partite online assegnano i punti in classifica. Quelle contro il computer sono solo allenamento."
 msgstr "Las partidas en línea suman puntos en la clasificación. Las de contra el ordenador son solo entrenamiento."
 
 #: src/games/hangman/HangmanRules.tsx:72
+#: src/games/ncc/NccRules.tsx:77
 #: src/games/rps/RpsRules.tsx:37
 msgid "Opzioni prima della partita"
 msgstr "Opciones antes de la partida"
@@ -2359,102 +2487,111 @@ msgstr "Tiempo para la palabra"
 msgid "{found}/{total} lettere · {misses} errori"
 msgstr "{found}/{total} letras · {misses} errores"
 
-#: src/games/index.ts:79
+#: src/games/index.ts:83
 msgid "Tris"
 msgstr "Tres en raya"
 
-#: src/games/index.ts:82
+#: src/games/index.ts:86
 msgid "Tre in fila e hai vinto."
 msgstr "Tres en línea y has ganado."
 
-#: src/games/index.ts:83
-#: src/games/index.ts:161
-#: src/games/index.ts:174
-#: src/games/index.ts:188
+#: src/games/index.ts:87
+#: src/games/index.ts:165
+#: src/games/index.ts:178
+#: src/games/index.ts:192
+#: src/games/index.ts:205
 #: src/games/scopa/ScopaLocal.tsx:26
 msgid "2 giocatori"
 msgstr "2 jugadores"
 
-#: src/games/index.ts:92
+#: src/games/index.ts:96
 msgid "Ludo"
 msgstr "Ludo"
 
-#: src/games/index.ts:95
+#: src/games/index.ts:99
 msgid "Tira il dado e porta a casa le tue pedine."
 msgstr "Tira el dado y lleva tus fichas a casa."
 
-#: src/games/index.ts:96
-#: src/games/index.ts:109
+#: src/games/index.ts:100
+#: src/games/index.ts:113
 msgid "2–4 giocatori"
 msgstr "2–4 jugadores"
 
-#: src/games/index.ts:105
+#: src/games/index.ts:109
 msgid "Rubamazzo"
 msgstr "Rubamazzo"
 
-#: src/games/index.ts:108
+#: src/games/index.ts:112
 msgid "Gioca la carta giusta e ruba il mazzetto agli altri."
 msgstr "Juega la carta adecuada y róbales el montón a los demás."
 
-#: src/games/index.ts:118
+#: src/games/index.ts:122
 msgid "Scopa"
 msgstr "Scopa"
 
-#: src/games/index.ts:121
+#: src/games/index.ts:125
 msgid "Prendi le carte dalla tavola e fai scopa."
 msgstr "Recoge las cartas de la mesa y haz escoba."
 
-#: src/games/index.ts:122
+#: src/games/index.ts:126
 msgid "2 o 4 giocatori"
 msgstr "2 o 4 jugadores"
 
-#: src/games/index.ts:131
+#: src/games/index.ts:135
 msgid "Briscola"
 msgstr "Briscola"
 
-#: src/games/index.ts:134
+#: src/games/index.ts:138
 msgid "Il classico con le carte italiane: supera i 60 punti."
 msgstr "El clásico con cartas italianas: supera los 60 puntos."
 
-#: src/games/index.ts:135
+#: src/games/index.ts:139
 msgid "2 o 4 giocatori (a coppie)"
 msgstr "2 o 4 jugadores (por parejas)"
 
-#: src/games/index.ts:144
+#: src/games/index.ts:148
 msgid "Scartino"
 msgstr "Scartino"
 
-#: src/games/index.ts:147
+#: src/games/index.ts:151
 msgid "Scarta per colore o numero e grida «Scartino!»."
 msgstr "Descarta por color o número y grita «¡Scartino!»."
 
-#: src/games/index.ts:148
+#: src/games/index.ts:152
 msgid "2–6 giocatori"
 msgstr "2–6 jugadores"
 
-#: src/games/index.ts:157
+#: src/games/index.ts:161
 msgid "L'Impiccato"
 msgstr "El ahorcado"
 
-#: src/games/index.ts:160
+#: src/games/index.ts:164
 msgid "Indovina la parola prima che l’omino sia completo."
 msgstr "Adivina la palabra antes de que el muñeco esté completo."
 
-#: src/games/index.ts:170
+#: src/games/index.ts:174
 msgid "Sasso, Carta, Forbice"
 msgstr "Piedra, Papel o Tijera"
 
-#: src/games/index.ts:173
+#: src/games/index.ts:177
 msgid "Sfida lampo: scegli in segreto e scopri chi vince."
 msgstr "Duelo relámpago: elige en secreto y descubre quién gana."
 
-#: src/games/index.ts:184
+#: src/games/index.ts:188
 msgid "Forza Quattro"
 msgstr "Cuatro en Raya"
 
-#: src/games/index.ts:187
+#: src/games/index.ts:191
 msgid "Fai cadere i dischi e mettine quattro in fila."
 msgstr "Deja caer las fichas y pon cuatro en línea."
+
+#: src/games/index.ts:201
+msgid "Nomi, Cose, Città"
+msgstr "Nombres, Cosas, Ciudades"
+
+#: src/games/index.ts:204
+msgid "Una lettera, tante categorie: scrivi più veloce dell'avversario."
+msgstr "Una letra, muchas categorías: escribe más rápido que tu rival."
 
 #: src/games/ludo/LudoBoard.tsx:121
 msgid "Pedina {n} {color}"
@@ -2600,6 +2737,180 @@ msgstr "Amarillo"
 msgid "Blu"
 msgstr "Azul"
 
+#: src/games/ncc/NccLocal.tsx:33
+msgid "Scegli tempo, round e categorie: le parole sono in italiano."
+msgstr "Elige tiempo, rondas y categorías: las palabras son en italiano."
+
+#: src/games/ncc/NccRules.tsx:33
+msgid "Trovare, prima che scada il tempo, una parola per ogni categoria che inizi con la lettera estratta, e fare più punti dell'avversario."
+msgstr "Antes de que se acabe el tiempo, encontrar una palabra para cada categoría que empiece por la letra sorteada, y sumar más puntos que el rival."
+
+#: src/games/ncc/NccRules.tsx:37
+msgid "A ogni round esce a caso una <0>lettera</0> dell'alfabeto italiano (mai la stessa due volte nella stessa partita). Tutti e due scrivono nello stesso momento una parola per ogni categoria: quelle dell'avversario restano segrete fino alla fine del round."
+msgstr "En cada ronda sale al azar una <0>letra</0> del alfabeto italiano (nunca la misma dos veces en la misma partida). Los dos escriben a la vez una palabra para cada categoría: las del rival quedan en secreto hasta el final de la ronda."
+
+#: src/games/ncc/NccRules.tsx:43
+msgid "Con la M: Marco, Milano, Mucca…"
+msgstr "Con la M: Marco, Milano, Mucca…"
+
+#: src/games/ncc/NccRules.tsx:47
+msgid "Le categorie"
+msgstr "Las categorías"
+
+#: src/games/ncc/NccRules.tsx:48
+msgid "Prima della partita si scelgono le categorie: le quattro classiche sono attive, le altre si aggiungono."
+msgstr "Las categorías se eligen antes de la partida: las cuatro clásicas están activas, las demás se pueden añadir."
+
+#: src/games/ncc/NccRules.tsx:57
+msgid "Le parole sono in italiano e al singolare. Per i VIP basta anche il solo cognome; maiuscole, accenti e spazi non contano."
+msgstr "Las palabras son en italiano y en singular. Para los famosos basta también el apellido; mayúsculas, acentos y espacios no cuentan."
+
+#: src/games/ncc/NccRules.tsx:60
+msgid "Fine del round"
+msgstr "Final de la ronda"
+
+#: src/games/ncc/NccRules.tsx:62
+msgid "Il round finisce quando scade il tempo, o prima se tutti e due premono <0>Ho finito</0>. Poi si vedono le parole di entrambi con i punti, per {reviewSeconds} secondi o finché tutti e due passano alla prossima lettera."
+msgstr "La ronda termina cuando se acaba el tiempo, o antes si los dos pulsan <0>He terminado</0>. Luego se ven las palabras de ambos con los puntos, durante {reviewSeconds} segundos o hasta que los dos pasan a la siguiente letra."
+
+#: src/games/ncc/NccRules.tsx:69
+msgid "Il tasto STOP"
+msgstr "El botón STOP"
+
+#: src/games/ncc/NccRules.tsx:71
+msgid "{stopSeconds, plural, other {Se è attivo tra le opzioni, chi ha compilato tutte le categorie può premere STOP: consegna le sue parole e all’avversario restano solo # secondi per finire.}}"
+msgstr "{stopSeconds, plural, other {Si está activo en las opciones, quien ha completado todas las categorías puede pulsar STOP: entrega sus palabras y al rival le quedan solo # segundos para terminar.}}"
+
+#: src/games/ncc/NccRules.tsx:80
+msgid "<0>Tempo per round</0>: 30, 60 o 90 secondi. Si gioca sempre a tempo."
+msgstr "<0>Tiempo por ronda</0>: 30, 60 o 90 segundos. Siempre se juega con tiempo."
+
+#: src/games/ncc/NccRules.tsx:85
+msgid "<0>Numero di round</0>: 3, 5 o 7 lettere."
+msgstr "<0>Número de rondas</0>: 3, 5 o 7 letras."
+
+#: src/games/ncc/NccRules.tsx:90
+msgid "<0>Categorie</0> e <1>tasto STOP</1>, come sopra."
+msgstr "<0>Categorías</0> y <1>botón STOP</1>, como arriba."
+
+#: src/games/ncc/NccRules.tsx:99
+msgid "Ogni parola viene controllata da sola con il dizionario del gioco:"
+msgstr "Cada palabra se comprueba sola con el diccionario del juego:"
+
+#: src/games/ncc/NccRules.tsx:102
+msgid "parola valida, scritta solo da te"
+msgstr "palabra válida, escrita solo por ti"
+
+#: src/games/ncc/NccRules.tsx:105
+msgid "parola valida, scritta uguale da tutti e due"
+msgstr "palabra válida, escrita igual por los dos"
+
+#: src/games/ncc/NccRules.tsx:108
+msgid "casella vuota, parola che non inizia con la lettera o che non esiste"
+msgstr "casilla vacía, palabra que no empieza por la letra o que no existe"
+
+#: src/games/ncc/NccRules.tsx:111
+msgid "Pisa non inizia con la M; Mucca l'hanno scritta tutti e due."
+msgstr "Pisa no empieza por M; Mucca la escribieron los dos."
+
+#: src/games/ncc/NccRules.tsx:112
+msgid "Avversario"
+msgstr "Rival"
+
+#: src/games/ncc/NccRules.tsx:114
+msgid "Dopo l'ultimo round vince chi ha più punti in totale; con gli stessi punti è parità."
+msgstr "Tras la última ronda gana quien tiene más puntos en total; con los mismos puntos es empate."
+
+#: src/games/ncc/NccTable.tsx:60
+msgid "Totale round"
+msgstr "Total de la ronda"
+
+#. placeholder {0}: round.points[i]
+#: src/games/ncc/NccTable.tsx:62
+msgid "{0, plural, one {# punto} other {# punti}}"
+msgstr "{0, plural, one {# punto} other {# puntos}}"
+
+#: src/games/ncc/NccTable.tsx:85
+msgid "Pronto"
+msgstr "Listo"
+
+#: src/games/ncc/NccTable.tsx:86
+msgid "STOP!"
+msgstr "¡STOP!"
+
+#: src/games/ncc/NccTable.tsx:87
+msgid "Ha finito"
+msgstr "Ha terminado"
+
+#: src/games/ncc/NccTable.tsx:88
+msgid "{n} di {total} categorie"
+msgstr "{n} de {total} categorías"
+
+#: src/games/ncc/NccTable.tsx:104
+msgid "Hai premuto STOP!"
+msgstr "¡Has pulsado STOP!"
+
+#: src/games/ncc/NccTable.tsx:105
+msgid "{NCC_STOP_SECONDS, plural, other {STOP! {name} ha finito: hai solo # secondi}}"
+msgstr "{NCC_STOP_SECONDS, plural, other {¡STOP! {name} ha terminado: solo tienes # segundos}}"
+
+#: src/games/ncc/NccTable.tsx:120
+msgid "Round {n} di {total}"
+msgstr "Ronda {n} de {total}"
+
+#: src/games/ncc/NccTable.tsx:126
+msgid "Tempo del round"
+msgstr "Tiempo de la ronda"
+
+#: src/games/ncc/NccTable.tsx:151
+msgid "Non inizia con la lettera {letter}"
+msgstr "No empieza por la letra {letter}"
+
+#: src/games/ncc/NccTable.tsx:158
+msgid "I giocatori stanno scrivendo…"
+msgstr "Los jugadores están escribiendo…"
+
+#: src/games/ncc/NccTable.tsx:164
+msgid "Ho finito"
+msgstr "He terminado"
+
+#: src/games/ncc/NccTable.tsx:171
+msgid "Compila tutte le categorie per premere STOP"
+msgstr "Completa todas las categorías para pulsar STOP"
+
+#: src/games/ncc/NccTable.tsx:173
+msgid "STOP"
+msgstr "STOP"
+
+#: src/games/ncc/NccTable.tsx:180
+msgid "Parole consegnate. In attesa di {name}…"
+msgstr "Palabras entregadas. Esperando a {name}…"
+
+#: src/games/ncc/NccTable.tsx:189
+msgid "Hai premuto STOP"
+msgstr "Has pulsado STOP"
+
+#: src/games/ncc/NccTable.tsx:189
+msgid "{name} ha premuto STOP"
+msgstr "{name} ha pulsado STOP"
+
+#: src/games/ncc/NccTable.tsx:193
+msgid "Prossimo round tra"
+msgstr "Siguiente ronda en"
+
+#: src/games/ncc/NccTable.tsx:196
+#: src/games/rps/RpsTable.tsx:77
+msgid "In attesa di {name}…"
+msgstr "Esperando a {name}…"
+
+#: src/games/ncc/NccTable.tsx:196
+msgid "Prossima lettera"
+msgstr "Siguiente letra"
+
+#: src/games/ncc/NccTable.tsx:207
+msgid "Tutti i round"
+msgstr "Todas las rondas"
+
 #: src/games/rps/RpsRules.tsx:12
 msgid "Battere l'avversario scegliendo il simbolo giusto, round dopo round."
 msgstr "Vencer al rival eligiendo el símbolo correcto, ronda tras ronda."
@@ -2655,10 +2966,6 @@ msgstr "Empate: se repite la ronda"
 #: src/games/rps/RpsTable.tsx:76
 msgid "I giocatori stanno scegliendo…"
 msgstr "Los jugadores están eligiendo…"
-
-#: src/games/rps/RpsTable.tsx:77
-msgid "In attesa di {name}…"
-msgstr "Esperando a {name}…"
 
 #: src/games/rps/RpsTable.tsx:78
 msgid "Scegli la tua mossa"
