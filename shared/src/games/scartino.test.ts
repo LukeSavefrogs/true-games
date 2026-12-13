@@ -298,6 +298,12 @@ describe('scartino CPU', () => {
     expect(scartinoCpuMove(scartinoView(s, 'a'), 0)).toEqual({ type: 'play', card: card.id, call: true });
   });
 
+  it('keeps a drawn number after a lone special card', () => {
+    const drawn = c(0, 7);
+    const s = state({ drawn: drawn.id, hands: [[c(1, 'salta'), drawn], [], []] });
+    expect(scartinoCpuMove(scartinoView(s, 'a'), 0)).toEqual({ type: 'pass' });
+  });
+
   it('keeps a number for last', () => {
     const special = c(0, 'salta');
     const s = state({ hands: [[c(0, 9), special], [c(1, 1), c(1, 2)], []] });

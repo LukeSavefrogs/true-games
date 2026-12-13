@@ -532,6 +532,12 @@ function cpuDiscard(v: ScartinoView, card: ScartinoCard, forget: number) {
 export function scartinoCpuMove(v: ScartinoView, forget = 0.15): ScartinoMove {
   const playable = scartinoPlayable(v);
   if (playable.length === 0) return v.drawn !== null ? { type: 'pass' } : { type: 'draw' };
+  // Without specialFinish, keep a drawn number to close after the last special card.
+  if (!v.rules.specialFinish && v.drawn !== null && v.hand.length === 2) {
+    const other = v.hand.find((c) => c.id !== v.drawn)!;
+    const drawn = v.hand.find((c) => c.id === v.drawn)!;
+    if (typeof drawn.face === 'number' && typeof other.face !== 'number') return { type: 'pass' };
+  }
 
   const n = v.players.length;
   const next = (((v.me + v.direction) % n) + n) % n;
