@@ -1,5 +1,5 @@
 /**
- * Copies players and results from one database to another (e.g. from the local
+ * Copies players, results, accounts and sessions from one database to another (e.g. from the local
  * SQLite file to Turso or PostgreSQL). The target database must be empty.
  *
  *   npm run db:copy -w server -- <from> <to>
@@ -41,7 +41,18 @@ try {
   for (let i = 0; i < results.length; i += 100) {
     await to.db.insert(to.tables.results).values(results.slice(i, i + 100));
   }
-  console.log(`Copied ${players.length} players and ${results.length} results.`);
+  // Accounts after players (same ids), sessions after accounts: foreign keys.
+  const users = await from.db.select().from(from.tables.users);
+  const sessions = await from.db.select().from(from.tables.sessions);
+  for (let i = 0; i < users.length; i += 100) {
+    await to.db.insert(to.tables.users).values(users.slice(i, i + 100)).onConflictDoNothing();
+  }
+  for (let i = 0; i < sessions.length; i += 100) {
+    await to.db.insert(to.tables.sessions).values(sessions.slice(i, i + 100)).onConflictDoNothing();
+  }
+  console.log(
+    `Copied ${players.length} players, ${results.length} results, ${users.length} accounts and ${sessions.length} sessions.`,
+  );
 } catch (e) {
   console.error(e instanceof Error ? e.message : e);
   process.exitCode = 1;
