@@ -11,6 +11,9 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 - The welcome screen stacks "Benvenuto in", the logo and the TRUESAVE
   wordmark on separate lines.
+- The top bar keeps only the leaderboard and the avatar. The avatar opens a
+  menu with the profile, friends (with the pending requests), the language
+  and a day / system / night theme switch.
 
 ### Fixed
 
