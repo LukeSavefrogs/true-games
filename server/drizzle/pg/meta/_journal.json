@@ -50,6 +50,13 @@
       "when": 1797170007486,
       "tag": "0006_add_friendships",
       "breakpoints": true
+    },
+    {
+      "idx": 7,
+      "version": "7",
+      "when": 1797170543762,
+      "tag": "0007_add_mission_rewards",
+      "breakpoints": true
     }
   ]
 }

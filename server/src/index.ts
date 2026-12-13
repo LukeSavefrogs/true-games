@@ -23,6 +23,7 @@ import {
   respondFriend,
   searchUsers,
   setFavorite,
+  syncMissions,
   upsertPlayer,
 } from './db';
 import { cleanName, Lobby } from './lobby';
@@ -95,7 +96,16 @@ const lobby = new Lobby({
       room.gameId,
       awards.map((a) => ({ ...a, name: room.player(a.playerId)?.name ?? 'Giocatore' })),
       seconds,
-    ).catch((e) => console.error('Saving results failed', e));
+    )
+      .then((playedAt) => {
+        // Missions of the day the game was played, even if it ended just past midnight.
+        for (const { playerId } of awards) {
+          syncMissions(playerId, playedAt.slice(0, 10))
+            .then(({ completed }) => io.to(personal(playerId)).emit('missions:changed', { completed }))
+            .catch((e) => console.error('Updating missions failed', e));
+        }
+      })
+      .catch((e) => console.error('Saving results failed', e));
   },
 });
 
@@ -242,6 +252,16 @@ io.on('connection', (socket) => {
     } catch (e) {
       console.error('Stats unavailable', e);
       reply(ack, { ok: false, error: msg('Statistiche non disponibili') });
+    }
+  });
+
+  socket.on('missions:me', async (ack) => {
+    try {
+      // Also records missions completed before they existed (e.g. past wins).
+      reply(ack, { ok: true, missions: (await syncMissions(playerId)).missions });
+    } catch (e) {
+      console.error('Missions unavailable', e);
+      reply(ack, { ok: false, error: msg('Missioni non disponibili') });
     }
   });
 

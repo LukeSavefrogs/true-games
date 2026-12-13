@@ -438,6 +438,24 @@ main:has(.reactions) { padding-bottom: 5rem; }
 .avatar-progress { width: 100%; height: 4px; border-radius: 2px; background: var(--bg-2); overflow: hidden; }
 .avatar-progress span { display: block; height: 100%; background: var(--accent); }
 
+/* Missions */
+.missions h2 { margin: 0; }
+.missions .segmented { margin-bottom: 0; flex-wrap: nowrap; }
+.missions .segmented button { flex: 1 1 0; flex-direction: column; gap: 0.1rem; min-width: 0; padding: 0.45rem 0.3rem; font-size: 0.85rem; text-transform: none; }
+.missions .segmented small { opacity: 0.8; font-size: 0.75rem; }
+.mission-list { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 0.6rem; }
+.mission { display: flex; flex-direction: column; gap: 0.35rem; padding: 0.7rem 0.8rem; border: 1px solid var(--line); border-radius: 12px; }
+.mission.done { border-color: color-mix(in srgb, var(--ok) 50%, var(--line)); background: color-mix(in srgb, var(--ok) 7%, var(--card)); }
+.mission-head, .mission-foot { display: flex; justify-content: space-between; align-items: center; gap: 0.6rem; }
+.mission-text { font-weight: 600; }
+.mission-state { display: inline-flex; align-items: center; gap: 0.25rem; font-size: 0.8rem; white-space: nowrap; flex: none; }
+.mission.done .mission-state { color: var(--ok); }
+.mission-track { display: block; height: 6px; border-radius: 3px; background: var(--bg-2); overflow: hidden; }
+.mission-track span { display: block; height: 100%; background: linear-gradient(90deg, var(--accent), var(--accent-2)); transition: width 0.4s; }
+.mission.done .mission-track span { background: var(--ok); }
+.mission-reward { display: inline-flex; align-items: center; flex-wrap: wrap; justify-content: flex-end; gap: 0.5rem; font-size: 0.85rem; font-weight: 700; color: var(--accent); }
+.mission-avatar { display: inline-flex; align-items: center; gap: 0.3rem; color: var(--text); font-weight: 600; }
+
 /* Friends */
 .topbar nav a { position: relative; }
 .nav-badge {

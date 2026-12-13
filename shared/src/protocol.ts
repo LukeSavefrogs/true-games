@@ -1,6 +1,7 @@
 import type { Lang, MsgParams } from './i18n';
 import type { GameOptions, GameResult, PlayerId } from './game';
 import type { Progress } from './avatars';
+import type { MissionStatus } from './missions';
 import type { Reaction } from './reactions';
 import type { Outcome } from './points';
 import type { GameId } from './registry';
@@ -66,7 +67,8 @@ export interface LeaderboardRow extends StatLine {
 
 export interface PlayerStats {
   playerId: PlayerId;
-  total: StatLine & { rank: number | null };
+  /** Points include the missions' bonus (`bonus`). */
+  total: StatLine & { rank: number | null; bonus: number };
   perGame: (StatLine & { gameId: string })[];
   recent: { gameId: string; outcome: Outcome; points: number; playedAt: string }[];
   /** Input of the avatar unlock rules. */
@@ -134,6 +136,8 @@ export interface ClientToServer {
   /** With `friends`, only the player and their friends. */
   'stats:leaderboard': (p: { gameId: string | null; friends?: boolean }, ack: (r: Ack<{ rows: LeaderboardRow[] }>) => void) => void;
   'stats:me': (ack: (r: Ack<{ stats: PlayerStats }>) => void) => void;
+  /** Today's daily missions and the long-term ones, with their progress. */
+  'missions:me': (ack: (r: Ack<{ missions: MissionStatus[] }>) => void) => void;
   'catalog:prefs': (ack: (r: Ack<{ prefs: CatalogPrefs }>) => void) => void;
   /** Stars or unstars a game for the current player. */
   'catalog:favorite': (p: { gameId: string; favorite: boolean }, ack: (r: Ack) => void) => void;
@@ -164,4 +168,6 @@ export interface ServerToClient {
   'friends:declined': (p: { name: string }) => void;
   /** A player in the room sent a reaction. */
   'room:reaction': (p: { code: string; playerId: PlayerId; reaction: Reaction }) => void;
+  /** The player finished an online game: their missions may have moved on (`completed` were just completed). */
+  'missions:changed': (p: { completed: string[] }) => void;
 }

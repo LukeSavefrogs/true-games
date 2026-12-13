@@ -1,17 +1,18 @@
 import { t, plural, ph } from '@lingui/core/macro';
-import type { Account, MsgParams, PlayerStats } from '@veroplay/shared';
+import type { Account, MissionStatus, MsgParams, PlayerStats } from '@veroplay/shared';
 import { LogOut, Pencil, Trophy, UserRound } from 'lucide-react';
-import { useEffect, useRef, useState, type FormEvent } from 'react';
+import { useCallback, useEffect, useRef, useState, type FormEvent } from 'react';
 import { useNavigate } from 'react-router';
 import { Avatar } from '../components/Avatar';
 import { AvatarPicker } from '../components/AvatarPicker';
 import { LanguageChoice } from '../components/LanguagePicker';
 import { LevelBar } from '../components/Level';
+import { Missions } from '../components/Missions';
 import { PasswordInput } from '../components/PasswordInput';
 import { findGame } from '../games';
 import { locale, tError, tr } from '../i18n';
 import { changeUsername, login, logout, register, useAccount } from '../net/account';
-import { request } from '../net/socket';
+import { request, socket } from '../net/socket';
 
 type Tab = 'login' | 'register';
 
@@ -48,16 +49,28 @@ export function AccountPage() {
 function Profile({ account }: { account: Account }) {
   const [editing, setEditing] = useState(false);
   const [stats, setStats] = useState<PlayerStats | null>(null);
+  const [missions, setMissions] = useState<MissionStatus[] | null>(null);
+  const alive = useRef(true);
+
+  // Missions first: opening them can complete some, which changes the points.
+  const load = useCallback(async () => {
+    const res = await request((s) => s.emitWithAck('missions:me'));
+    if (alive.current && res.ok) setMissions(res.missions);
+    const stats = await request((s) => s.emitWithAck('stats:me'));
+    if (alive.current && stats.ok) setStats(stats.stats);
+  }, []);
 
   useEffect(() => {
-    let alive = true;
-    void request((s) => s.emitWithAck('stats:me')).then((res) => {
-      if (alive && res.ok) setStats(res.stats);
-    });
+    alive.current = true;
+    void load();
+    // Live progress: a game finished on any device of the player.
+    const changed = () => void load();
+    socket.on('missions:changed', changed);
     return () => {
-      alive = false;
+      alive.current = false;
+      socket.off('missions:changed', changed);
     };
-  }, []);
+  }, [load]);
 
   const total = stats?.total;
   const games = total ? total.wins + total.draws + total.losses : 0;
@@ -112,6 +125,8 @@ function Profile({ account }: { account: Account }) {
           <b className="profile-favorite-points">{favorite.points} pt</b>
         </section>
       )}
+
+      <Missions missions={missions} onReload={() => void load()} />
 
       <AvatarPicker username={account.username} current={account.avatar} progress={stats?.progress ?? null} />
 
