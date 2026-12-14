@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { FRAMES, REWARD_LEVELS, TITLES, getFrame, getTitle, isRewardUnlocked, nextRewardLevel } from './rewards';
+import { FRAMES, REWARD_LEVELS, TITLES, getFrame, getTitle, isRewardUnlocked, nextRewardLevel, rewardTier } from './rewards';
 
 describe('level rewards', () => {
   it('gives one title and one frame at each milestone', () => {
@@ -25,5 +25,9 @@ describe('level rewards', () => {
     expect(nextRewardLevel(5)).toBe(10);
     expect(nextRewardLevel(4999)).toBe(5000);
     expect(nextRewardLevel(5000)).toBeNull();
+  });
+
+  it('counts the milestones reached', () => {
+    expect([1, 4, 5, 24, 25, 4999, 5000, 9000].map(rewardTier)).toEqual([0, 0, 1, 2, 3, 9, 10, 10]);
   });
 });

@@ -56,3 +56,6 @@ export const isRewardUnlocked = (reward: RewardDef, level: number) => level >= r
 
 /** Next milestone after `level`, null past the last one. */
 export const nextRewardLevel = (level: number): number | null => REWARD_LEVELS.find((l) => l > level) ?? null;
+
+/** Milestones reached at `level`: 0 before the first, up to 10. */
+export const rewardTier = (level: number) => REWARD_LEVELS.filter((l) => l <= level).length;

@@ -7,5 +7,5 @@ export function PlayerTitle({ id, className = '' }: { id: string | null | undefi
   if (!title) return null;
   // The tier (1-10) styles it: the higher the level, the showier the title.
   const tier = TITLES.indexOf(title) + 1;
-  return <span className={`player-title title-tier-${tier} ${className}`}>{tr(title.name)}</span>;
+  return <span className={`player-title tier-${tier} ${className}`}>{tr(title.name)}</span>;
 }
