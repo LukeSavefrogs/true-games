@@ -1455,13 +1455,13 @@ msgstr "In game"
 msgid "Fine partita"
 msgstr "Game over"
 
-#: src/App.tsx:33
 #: src/App.tsx:34
+#: src/App.tsx:35
 #: src/pages/LeaderboardPage.tsx:44
 msgid "Classifica"
 msgstr "Leaderboard"
 
-#: src/App.tsx:58
+#: src/App.tsx:60
 msgid "Pagina non trovata."
 msgstr "Page not found."
 
@@ -1495,12 +1495,17 @@ msgid "Amici"
 msgstr "Friends"
 
 #: src/components/AccountMenu.tsx:69
+#: src/pages/ChangelogPage.tsx:45
+msgid "Novità"
+msgstr "What's new"
+
+#: src/components/AccountMenu.tsx:72
 #: src/components/LanguagePicker.tsx:24
 #: src/pages/AccountPage.tsx:150
 msgid "Lingua"
 msgstr "Language"
 
-#: src/components/AccountMenu.tsx:73
+#: src/components/AccountMenu.tsx:76
 #: src/components/ThemeChoice.tsx:17
 msgid "Tema"
 msgstr "Theme"
@@ -1715,6 +1720,7 @@ msgstr "New missions in {time}"
 
 #: src/components/Missions.tsx:75
 #: src/pages/AccountPage.tsx:23
+#: src/pages/ChangelogPage.tsx:51
 msgid "Caricamento…"
 msgstr "Loading…"
 
@@ -4440,6 +4446,23 @@ msgstr "Create account"
 #: src/pages/AccountPage.tsx:314
 msgid "I punti già fatti su questo dispositivo passano al tuo account."
 msgstr "Points already scored on this device move to your account."
+
+#: src/pages/ChangelogPage.tsx:47
+msgid "Cosa è cambiato nel sito, dalle modifiche più recenti."
+msgstr "What changed on the site, latest changes first."
+
+#: src/pages/ChangelogPage.tsx:49
+msgid "Impossibile caricare le novità. Riprova più tardi."
+msgstr "Couldn't load what's new. Try again later."
+
+#. placeholder {0}: release.version
+#: src/pages/ChangelogPage.tsx:55
+msgid "Versione {0}"
+msgstr "Version {0}"
+
+#: src/pages/ChangelogPage.tsx:55
+msgid "Ultime novità"
+msgstr "Latest changes"
 
 #: src/pages/FriendsPage.tsx:61
 msgid "Con un account puoi aggiungere amici, vedere quando sono online e sfidarli."
