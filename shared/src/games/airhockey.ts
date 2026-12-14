@@ -34,8 +34,8 @@ const FRICTION = 0.12;
 /** Speed of the puck put back in play, towards whoever conceded. */
 const SERVE_SPEED = 0.35;
 
-export type AirHockeyTable = 'ice' | 'neon' | 'redblue';
-export const AH_TABLES: readonly AirHockeyTable[] = ['ice', 'neon', 'redblue'];
+export type AirHockeyTable = 'ice' | 'neon' | 'redblue' | 'soccer' | 'space' | 'watercolor';
+export const AH_TABLES: readonly AirHockeyTable[] = ['ice', 'neon', 'redblue', 'soccer', 'space', 'watercolor'];
 
 export const AIRHOCKEY_OPTIONS: readonly GameOption[] = [
   {
@@ -57,6 +57,9 @@ export const AIRHOCKEY_OPTIONS: readonly GameOption[] = [
       { value: 'ice', label: msg('Ghiaccio classico') },
       { value: 'neon', label: msg('Neon / Sala giochi') },
       { value: 'redblue', label: msg('Rosso & Blu') },
+      { value: 'soccer', label: msg('Campo da calcio') },
+      { value: 'space', label: msg('Spazio') },
+      { value: 'watercolor', label: msg('Acquerello') },
     ],
   },
 ];

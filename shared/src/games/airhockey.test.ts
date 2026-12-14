@@ -3,6 +3,7 @@ import {
   AH_H,
   AH_MALLET_R,
   AH_SERVE_MS,
+  AH_TABLES,
   AH_W,
   airhockey,
   airHockeyAdvance,
@@ -30,7 +31,11 @@ describe('airhockey', () => {
     expect(start({ goals: '10' }).target).toBe(10);
     expect(start({ goals: 'x' }).target).toBe(7);
     expect(start({ table: 'neon' }).table).toBe('neon');
-    expect(['ice', 'neon', 'redblue']).toContain(start({ table: 'random' }).table);
+    expect(start({ table: 'soccer' }).table).toBe('soccer');
+    expect(AH_TABLES).toContain(start({ table: 'random' }).table);
+    // Every style can be chosen, besides "random".
+    const choices = airhockey.options!.find((o) => o.id === 'table')!.choices!.map((c) => c.value);
+    expect(choices).toEqual(['random', ...AH_TABLES]);
   });
 
   it('keeps the puck still until the serve, then sends it to the first player', () => {
