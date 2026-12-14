@@ -101,6 +101,9 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   You can still be invited to an online game meanwhile.
 - The app is deployed on Render only when a new release is published on
   GitHub, no longer on every push to `main`.
+- A new game enters the daily missions from the day after it really goes
+  live, not after its merge: with deploys only at releases it no longer
+  changes the missions of a day already started.
 - A Sudoku or Solitaire game left halfway ends as lost when you play
   another game (after asking you to confirm), and counts at once for the
   missions: a game resumed much
