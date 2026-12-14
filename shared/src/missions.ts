@@ -166,11 +166,37 @@ export const MISSIONS: readonly MissionDef[] = [
 
 export const getMission = (id: string) => MISSIONS.find((m) => m.id === id);
 
+/**
+ * Games that a daily mission can ask to play, with the UTC day from which
+ * they can (`YYYY-MM-DD`). The pool of a day must never change once the day
+ * has started, or its third mission changes under the players (#124): add a
+ * new game at the END, with a day after its release (e.g. the day after
+ * merging it), and never reorder or remove lines.
+ */
+export const DAILY_GAMES: Record<GameId, string> = {
+  tris: '2026-12-14',
+  ludo: '2026-12-14',
+  rubamazzo: '2026-12-14',
+  scopa: '2026-12-14',
+  briscola: '2026-12-14',
+  scartino: '2026-12-14',
+  hangman: '2026-12-14',
+  kaboo: '2026-12-14',
+  forza4: '2026-12-14',
+  rps: '2026-12-14',
+  memory: '2026-12-14',
+  battleship: '2026-12-14',
+  airhockey: '2026-12-14',
+  farkle: '2026-12-14',
+  solitaire: '2026-12-14',
+  dama: '2026-12-14',
+};
+
 /*
  * Daily missions: one from each slot, picked by the date, so everyone gets
  * the same three and they change at midnight UTC.
  */
-const DAILY_SLOTS: readonly (readonly Omit<MissionDef, 'category'>[])[] = [
+const dailySlots = (day: string, pool: Partial<Record<GameId, string>>): readonly (readonly Omit<MissionDef, 'category'>[])[] => [
   [
     { id: 'play-3', goal: { kind: 'games', count: 3 }, reward: 10 },
     { id: 'play-5', goal: { kind: 'games', count: 5 }, reward: 20 },
@@ -185,7 +211,9 @@ const DAILY_SLOTS: readonly (readonly Omit<MissionDef, 'category'>[])[] = [
   [
     { id: 'variety-2', goal: { kind: 'variety', count: 2 }, reward: 10 },
     { id: 'variety-3', goal: { kind: 'variety', count: 3 }, reward: 20 },
-    ...GAME_IDS.map((g) => ({ id: `play-${g}`, goal: { kind: 'games', count: 1, gameId: g } as Goal, reward: 10 })),
+    ...(Object.entries(pool) as [GameId, string][])
+      .filter(([, since]) => since <= day)
+      .map(([g]) => ({ id: `play-${g}`, goal: { kind: 'games', count: 1, gameId: g } as Goal, reward: 10 })),
   ],
 ];
 
@@ -199,9 +227,12 @@ function hash(text: string) {
 /** UTC day of a date, `YYYY-MM-DD`. */
 export const dayOf = (date: Date) => date.toISOString().slice(0, 10);
 
-/** The three daily missions of a UTC day (`YYYY-MM-DD`). */
-export function dailyMissions(day: string): MissionDef[] {
-  return DAILY_SLOTS.map((slot, i) => {
+/**
+ * The three daily missions of a UTC day (`YYYY-MM-DD`); `pool` is there for
+ * the tests.
+ */
+export function dailyMissions(day: string, pool: Partial<Record<GameId, string>> = DAILY_GAMES): MissionDef[] {
+  return dailySlots(day, pool).map((slot, i) => {
     const m = slot[hash(`${day}#${i}`) % slot.length];
     return { ...m, id: `daily:${day}:${m.id}`, category: 'daily' };
   });

@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import { AVATARS, getMission } from './index';
-import { GAME_PACE, MISSIONS, SOLO_MISSIONS, dailyMissions, evaluateMissions, type GameRecord } from './missions';
+import { DAILY_GAMES, GAME_PACE, MISSIONS, SOLO_MISSIONS, dailyMissions, evaluateMissions, type GameRecord } from './missions';
 import { games, SOLO_RESULT_GAMES } from './registry';
 import type { SoloRecord } from './solo';
 
@@ -49,6 +49,24 @@ describe('daily missions', () => {
     expect(today).toHaveLength(3);
     expect(dailyMissions(DAY)).toEqual(today);
     expect(today.every((m) => m.id.startsWith(`daily:${DAY}:`) && m.category === 'daily')).toBe(true);
+  });
+
+  it("keeps a day's missions when a game is added (#124)", () => {
+    const days = Array.from({ length: 30 }, (_, i) => `2027-01-${String(i + 1).padStart(2, '0')}`);
+    const pool = { ...DAILY_GAMES, newgame: '2027-01-31', other: '2027-01-31' } as typeof DAILY_GAMES;
+    for (const day of days) expect(dailyMissions(day, pool)).toEqual(dailyMissions(day));
+  });
+
+  it('picks only games already in the pool that day', () => {
+    expect(dailyMissions('2027-01-05', { tris: '2027-01-05', ludo: '2027-01-06' })[2].id).toMatch(/:(play-tris|variety-\d)$/);
+    for (const since of Object.values(DAILY_GAMES)) expect(since).toMatch(/^\d{4}-\d{2}-\d{2}$/);
+  });
+
+  it('keeps the missions already handed out', () => {
+    // Fails if DAILY_GAMES is reordered or a game is added with a past day.
+    const ids = (day: string) => dailyMissions(day).map((m) => m.id.slice(17));
+    expect(ids('2026-12-14')).toEqual(['time-15', 'win-3', 'play-airhockey']);
+    expect(ids('2026-12-15')).toEqual(['play-5', 'win-3', 'play-kaboo']);
   });
 
   it('changes from day to day', () => {
