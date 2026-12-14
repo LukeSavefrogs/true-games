@@ -1,6 +1,6 @@
 import { t } from '@lingui/core/macro';
 import { Trans } from '@lingui/react/macro';
-import { SNAKE_MAX_FRUITS } from '@veroplay/shared';
+import { SNAKE_MAX_FRUITS, SNAKE_WRAP_AFTER } from '@veroplay/shared';
 import { RulesArrow, RulesExample, RulesSections } from '../../components/RulesLayout';
 import { FRUIT_ICONS } from './SnakeBoard';
 import './snake.css';
@@ -24,6 +24,7 @@ function MiniArena({ rows }: { rows: string[] }) {
 
 export function SnakeRules() {
   const icons = Object.values(FRUIT_ICONS);
+  const lastDeadly = SNAKE_WRAP_AFTER - 1;
   return (
     <RulesSections
       goal={<p>{t`Guidare il serpente per mangiare più frutta possibile e battere il proprio record.`}</p>}
@@ -69,9 +70,27 @@ export function SnakeRules() {
       }
       win={
         <>
-          <p>{t`La partita finisce quando la testa urta un bordo dell'arena o il corpo del serpente.`}</p>
+          <p>
+            <Trans>
+              Fino al {lastDeadly}° frutto mangiato i bordi dell'arena sono letali: la partita finisce quando la testa
+              urta un bordo o il corpo del serpente.
+            </Trans>
+          </p>
           <RulesExample caption={t`La testa sbatte contro il bordo: partita finita.`}>
             <MiniArena rows={['.....', '.ooox', '.....']} />
+          </RulesExample>
+          <p>
+            <Trans>
+              Dal {SNAKE_WRAP_AFTER}° frutto mangiato in poi i bordi si possono attraversare: il serpente esce da un
+              lato e rientra da quello opposto, con la stessa direzione e la stessa velocità. Da quel momento si perde
+              solo se la testa urta il corpo del serpente. Durante la partita non compare nessun avviso: il
+              contatore della frutta dice a che punto sei.
+            </Trans>
+          </p>
+          <RulesExample caption={t`Dal ${SNAKE_WRAP_AFTER}° frutto la testa esce da destra e rientra da sinistra.`}>
+            <MiniArena rows={['.....', '..ooH', '.....']} />
+            <RulesArrow />
+            <MiniArena rows={['.....', 'H..oo', '.....']} />
           </RulesExample>
           <p>
             <Trans>

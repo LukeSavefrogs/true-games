@@ -4894,43 +4894,51 @@ msgstr "Scorri sull'arena o usa le frecce per partire"
 msgid "Premi una freccia per partire"
 msgstr "Premi una freccia per partire"
 
-#: src/games/snake/SnakeRules.tsx:29
+#: src/games/snake/SnakeRules.tsx:30
 msgid "Guidare il serpente per mangiare più frutta possibile e battere il proprio record."
 msgstr "Guidare il serpente per mangiare più frutta possibile e battere il proprio record."
 
-#: src/games/snake/SnakeRules.tsx:33
+#: src/games/snake/SnakeRules.tsx:34
 msgid "Il serpente avanza da solo: tu scegli solo la direzione. Ogni frutto mangiato lo allunga di un pezzo. Sull'arena ci sono al massimo {SNAKE_MAX_FRUITS} frutti alla volta, scelti tra ciliegia, mela rossa, mela verde, fragola e banana."
 msgstr "Il serpente avanza da solo: tu scegli solo la direzione. Ogni frutto mangiato lo allunga di un pezzo. Sull'arena ci sono al massimo {SNAKE_MAX_FRUITS} frutti alla volta, scelti tra ciliegia, mela rossa, mela verde, fragola e banana."
 
-#: src/games/snake/SnakeRules.tsx:39
+#: src/games/snake/SnakeRules.tsx:40
 msgid "Mangiando un frutto il serpente cresce di un pezzo."
 msgstr "Mangiando un frutto il serpente cresce di un pezzo."
 
-#: src/games/snake/SnakeRules.tsx:49
+#: src/games/snake/SnakeRules.tsx:50
 msgid "Prima della partita si sceglie la velocità:"
 msgstr "Prima della partita si sceglie la velocità:"
 
-#: src/games/snake/SnakeRules.tsx:52
+#: src/games/snake/SnakeRules.tsx:53
 msgid "<0>Classica</0>: si parte piano e il serpente accelera a ogni frutto."
 msgstr "<0>Classica</0>: si parte piano e il serpente accelera a ogni frutto."
 
-#: src/games/snake/SnakeRules.tsx:57
+#: src/games/snake/SnakeRules.tsx:58
 msgid "<0>Facile</0>, <1>Medio</1> e <2>Difficile</2>: la velocità resta la stessa per tutta la partita."
 msgstr "<0>Facile</0>, <1>Medio</1> e <2>Difficile</2>: la velocità resta la stessa per tutta la partita."
 
-#: src/games/snake/SnakeRules.tsx:63
+#: src/games/snake/SnakeRules.tsx:64
 msgid "Con <0>Swipe</0> si scorre il dito sull'arena (o si usano le frecce della tastiera), che occupa tutto lo schermo; con <1>Tasti</1> compaiono quattro piccole frecce sotto l'arena."
 msgstr "Con <0>Swipe</0> si scorre il dito sull'arena (o si usano le frecce della tastiera), che occupa tutto lo schermo; con <1>Tasti</1> compaiono quattro piccole frecce sotto l'arena."
 
-#: src/games/snake/SnakeRules.tsx:72
-msgid "La partita finisce quando la testa urta un bordo dell'arena o il corpo del serpente."
-msgstr "La partita finisce quando la testa urta un bordo dell'arena o il corpo del serpente."
+#: src/games/snake/SnakeRules.tsx:74
+msgid "Fino al {lastDeadly}° frutto mangiato i bordi dell'arena sono letali: la partita finisce quando la testa urta un bordo o il corpo del serpente."
+msgstr "Fino al {lastDeadly}° frutto mangiato i bordi dell'arena sono letali: la partita finisce quando la testa urta un bordo o il corpo del serpente."
 
-#: src/games/snake/SnakeRules.tsx:73
+#: src/games/snake/SnakeRules.tsx:79
 msgid "La testa sbatte contro il bordo: partita finita."
 msgstr "La testa sbatte contro il bordo: partita finita."
 
-#: src/games/snake/SnakeRules.tsx:77
+#: src/games/snake/SnakeRules.tsx:83
+msgid "Dal {SNAKE_WRAP_AFTER}° frutto mangiato in poi i bordi si possono attraversare: il serpente esce da un lato e rientra da quello opposto, con la stessa direzione e la stessa velocità. Da quel momento si perde solo se la testa urta il corpo del serpente. Durante la partita non compare nessun avviso: il contatore della frutta dice a che punto sei."
+msgstr "Dal {SNAKE_WRAP_AFTER}° frutto mangiato in poi i bordi si possono attraversare: il serpente esce da un lato e rientra da quello opposto, con la stessa direzione e la stessa velocità. Da quel momento si perde solo se la testa urta il corpo del serpente. Durante la partita non compare nessun avviso: il contatore della frutta dice a che punto sei."
+
+#: src/games/snake/SnakeRules.tsx:90
+msgid "Dal {SNAKE_WRAP_AFTER}° frutto la testa esce da destra e rientra da sinistra."
+msgstr "Dal {SNAKE_WRAP_AFTER}° frutto la testa esce da destra e rientra da sinistra."
+
+#: src/games/snake/SnakeRules.tsx:96
 msgid "Ogni frutto vale un punto: se ne mangi più del tuo <0>record</0>, il nuovo record resta salvato su questo dispositivo. È un gioco per un giocatore: le partite non danno punti in classifica, che si guadagnano solo con le missioni."
 msgstr "Ogni frutto vale un punto: se ne mangi più del tuo <0>record</0>, il nuovo record resta salvato su questo dispositivo. È un gioco per un giocatore: le partite non danno punti in classifica, che si guadagnano solo con le missioni."
 
