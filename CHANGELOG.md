@@ -80,6 +80,9 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   computer, alone (Snake, Sudoku, Solitaire) or on the same device,
   not only in online rooms, until the end screen or leaving the game.
   You can still be invited to an online game meanwhile.
+- The app is deployed on Render only when a new release is published on
+  GitHub, no longer on every push to `main`.
+
 - A Sudoku or Solitaire game left halfway ends as lost when you play
   another game (after asking you to confirm), and counts at once for the
   missions: a game resumed much

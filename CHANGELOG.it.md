@@ -86,6 +86,9 @@ e questo progetto segue il [Versionamento Semantico](https://semver.org/lang/it/
   dispositivo, non solo nelle stanze online, fino alla schermata di fine
   o all'uscita dal gioco. Nel frattempo puoi comunque ricevere inviti a
   una partita online.
+- L'app viene pubblicata su Render solo quando esce una nuova release
+  su GitHub, non più a ogni push su `main`.
+
 - Una partita di Sudoku o Solitario lasciata a metà finisce come persa
   quando giochi a un altro gioco (dopo averti chiesto conferma), e conta
   subito per le missioni:
