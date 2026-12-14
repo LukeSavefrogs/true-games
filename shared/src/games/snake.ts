@@ -18,6 +18,9 @@ export const SNAKE_MAX_FRUITS = 3;
 export const SNAKE_COLS = 12;
 export const SNAKE_MAX_ROWS = 2 * SNAKE_COLS;
 
+/** Fruits to eat before the walls let the snake through to the other side. */
+export const SNAKE_WRAP_AFTER = 25;
+
 /** Length of the snake at the start. */
 export const SNAKE_START_LENGTH = 3;
 
@@ -112,15 +115,23 @@ export function snakeCanTurn(current: SnakeDir, dir: SnakeDir): boolean {
   return dir !== OPPOSITE[current];
 }
 
+/** True once the snake has eaten enough fruits to go through the walls. */
+export const snakeWraps = (state: SnakeState) => state.eaten >= SNAKE_WRAP_AFTER;
+
 /**
  * Moves the snake one cell towards `dir` (ignored if it goes back). Eating
- * a fruit makes it one cell longer; hitting a wall or its body ends the game.
+ * a fruit makes it one cell longer; hitting its body ends the game, and so
+ * does hitting a wall until SNAKE_WRAP_AFTER fruits, then it comes back in
+ * from the opposite side.
  */
 export function snakeStep(state: SnakeState, dir: SnakeDir = state.dir, rng: Rng = Math.random): SnakeState {
   if (state.over) return state;
   const heading = snakeCanTurn(state.dir, dir) ? dir : state.dir;
   const d = DELTA[heading];
-  const head = { x: state.body[0].x + d.x, y: state.body[0].y + d.y };
+  let head = { x: state.body[0].x + d.x, y: state.body[0].y + d.y };
+  if (snakeWraps(state)) {
+    head = { x: (head.x + state.cols) % state.cols, y: (head.y + state.rows) % state.rows };
+  }
   const fruit = state.fruits.find((f) => same(f, head));
   // The tail moves away in this step, unless the snake grows.
   const body = fruit ? state.body : state.body.slice(0, -1);

@@ -18,6 +18,13 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   effects and music on or off, with their volume, and a speaker in the
   top bar mutes everything.
 
+### Changed
+
+- Snake: from the 25th fruit eaten the walls are no longer deadly, the
+  snake goes through them and comes back in on the opposite side; from
+  then on you lose only by hitting its own body. No notice appears: the
+  frame of the arena slowly turns dashed.
+
 ## [0.2.0] - 2026-12-14
 
 ### Added
