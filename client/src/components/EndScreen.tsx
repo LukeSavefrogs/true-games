@@ -1,11 +1,11 @@
 import { t, plural, ph } from '@lingui/core/macro';
 import type { GameResult, Outcome, PlayerId } from '@veroplay/shared';
-import { LayoutGrid, RotateCcw } from 'lucide-react';
-import { useEffect, type ReactNode } from 'react';
+import { ChevronDown, ChevronUp, LayoutGrid, RotateCcw } from 'lucide-react';
+import { useEffect, useState, type ReactNode } from 'react';
 import { Link } from 'react-router';
 import { playSound } from '../audio';
 import { listNames } from '../i18n';
-import { OutcomeTitle } from './OutcomeTitle';
+import { OutcomeIcon, OutcomeTitle, outcomeText } from './OutcomeTitle';
 
 interface Props {
   outcome: Outcome;
@@ -22,14 +22,45 @@ interface Props {
   rematch?: ReactNode;
   /** Called before going back to the catalog (e.g. to leave the room). */
   onBack?: () => void;
+  /** Shown where it is, for games that already lay it over their board (Snake, Sudoku). */
+  inline?: boolean;
 }
 
 /** End of game: the outcome, "Rivincita" and "Torna ai giochi". */
-export function EndScreen({ outcome, title, detail, children, onRematch, rematchDisabled, rematch, onBack }: Props) {
+export function EndScreen({ outcome, title, detail, children, onRematch, rematchDisabled, rematch, onBack, inline }: Props) {
   // A jingle when the game ends: a fanfare, a sad tune or a neutral one.
   useEffect(() => playSound(outcome), [outcome]);
-  return (
+  // Over the table, so it shows without scrolling; it can shrink to a pill to look at the table.
+  const [open, setOpen] = useState(true);
+  useEffect(() => {
+    if (inline || !open) return;
+    const onKey = (e: KeyboardEvent) => e.key === 'Escape' && setOpen(false);
+    document.addEventListener('keydown', onKey);
+    return () => document.removeEventListener('keydown', onKey);
+  }, [inline, open]);
+
+  if (!inline && !open) {
+    return (
+      <button type="button" className={`end-pill end-${outcome}`} onClick={() => setOpen(true)} aria-label={t`Mostra il risultato`}>
+        <OutcomeIcon outcome={outcome} size={20} />
+        <span>{title ?? outcomeText(outcome)}</span>
+        <ChevronUp size={18} />
+      </button>
+    );
+  }
+  const card = (
     <div className={`card stack center end-screen end-${outcome}`} role="status">
+      {!inline && (
+        <button
+          type="button"
+          className="end-minimize"
+          onClick={() => setOpen(false)}
+          title={t`Riduci per vedere il tavolo`}
+          aria-label={t`Riduci per vedere il tavolo`}
+        >
+          <ChevronDown size={20} />
+        </button>
+      )}
       <OutcomeTitle outcome={outcome} title={title}>
         {detail}
       </OutcomeTitle>
@@ -46,6 +77,13 @@ export function EndScreen({ outcome, title, detail, children, onRematch, rematch
           <LayoutGrid size={18} /> {t`Torna ai giochi`}
         </Link>
       </div>
+    </div>
+  );
+  if (inline) return card;
+  return (
+    // A tap outside the card shrinks it, like the button.
+    <div className="end-overlay" onClick={(e) => e.target === e.currentTarget && setOpen(false)}>
+      {card}
     </div>
   );
 }

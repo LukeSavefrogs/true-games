@@ -2025,16 +2025,25 @@ msgstr "You are partners in the team game: then invite the opponents."
 msgid "Invia l'invito"
 msgstr "Send the invite"
 
-#: src/components/EndScreen.tsx:40
+#: src/components/EndScreen.tsx:44
+msgid "Mostra il risultato"
+msgstr "Show the result"
+
+#: src/components/EndScreen.tsx:58
+#: src/components/EndScreen.tsx:59
+msgid "Riduci per vedere il tavolo"
+msgstr "Shrink to see the table"
+
+#: src/components/EndScreen.tsx:71
 msgid "Rivincita"
 msgstr "Rematch"
 
-#: src/components/EndScreen.tsx:46
+#: src/components/EndScreen.tsx:77
 msgid "Torna ai giochi"
 msgstr "Back to the games"
 
 #. placeholder {0}: w.length
-#: src/components/EndScreen.tsx:68
+#: src/components/EndScreen.tsx:106
 msgid "{0, plural, one {Vince {names}!} other {Vincono {names}!}}"
 msgstr "{0, plural, one {{names} wins!} other {{names} win!}}"
 
@@ -4930,8 +4939,8 @@ msgid "Tavolo vuoto"
 msgstr "Empty table"
 
 #: src/games/rubamazzo/RubamazzoTable.tsx:260
-#: src/games/snake/SnakeLocal.tsx:334
-#: src/games/sudoku/SudokuLocal.tsx:326
+#: src/games/snake/SnakeLocal.tsx:335
+#: src/games/sudoku/SudokuLocal.tsx:327
 msgid "Partita finita"
 msgstr "Game over"
 
@@ -5556,55 +5565,55 @@ msgstr "Fruit"
 msgid "Record"
 msgstr "Record"
 
-#: src/games/snake/SnakeLocal.tsx:334
-#: src/games/sudoku/SudokuLocal.tsx:326
+#: src/games/snake/SnakeLocal.tsx:335
+#: src/games/sudoku/SudokuLocal.tsx:327
 msgid "Nuovo record!"
 msgstr "New record!"
 
 #. placeholder {0}: state.eaten
-#: src/games/snake/SnakeLocal.tsx:335
+#: src/games/snake/SnakeLocal.tsx:336
 msgid "{0, plural, one {Hai mangiato # frutto} other {Hai mangiato # frutti}}"
 msgstr "{0, plural, one {You ate # fruit} other {You ate # fruits}}"
 
 #. placeholder {0}: newSkins.length
-#: src/games/snake/SnakeLocal.tsx:341
+#: src/games/snake/SnakeLocal.tsx:342
 msgid "{0, plural, one {Nuova skin sbloccata} other {Nuove skin sbloccate}}"
 msgstr "{0, plural, one {New skin unlocked} other {New skins unlocked}}"
 
-#: src/games/snake/SnakeLocal.tsx:346
+#: src/games/snake/SnakeLocal.tsx:347
 msgid "Cambia velocità"
 msgstr "Change speed"
 
-#: src/games/snake/SnakeLocal.tsx:355
+#: src/games/snake/SnakeLocal.tsx:356
 msgid "Direzione"
 msgstr "Direction"
 
-#: src/games/snake/SnakeLocal.tsx:356
+#: src/games/snake/SnakeLocal.tsx:357
 msgid "Su"
 msgstr "Up"
 
-#: src/games/snake/SnakeLocal.tsx:357
+#: src/games/snake/SnakeLocal.tsx:358
 msgid "Sinistra"
 msgstr "Left"
 
-#: src/games/snake/SnakeLocal.tsx:358
+#: src/games/snake/SnakeLocal.tsx:359
 msgid "Destra"
 msgstr "Right"
 
-#: src/games/snake/SnakeLocal.tsx:359
+#: src/games/snake/SnakeLocal.tsx:360
 msgid "Giù"
 msgstr "Down"
 
-#: src/games/snake/SnakeLocal.tsx:366
-#: src/games/sudoku/SudokuLocal.tsx:380
+#: src/games/snake/SnakeLocal.tsx:367
+#: src/games/sudoku/SudokuLocal.tsx:381
 msgid "1 giocatore · Punti solo con le missioni"
 msgstr "1 player · Points only from missions"
 
-#: src/games/snake/SnakeLocal.tsx:368
+#: src/games/snake/SnakeLocal.tsx:369
 msgid "Scorri sull'arena o usa le frecce per partire"
 msgstr "Swipe on the arena or use the arrow keys to start"
 
-#: src/games/snake/SnakeLocal.tsx:369
+#: src/games/snake/SnakeLocal.tsx:370
 msgid "Premi una freccia per partire"
 msgstr "Press an arrow to start"
 
@@ -5936,70 +5945,70 @@ msgstr "Mistakes"
 msgid "Tempo"
 msgstr "Time"
 
-#: src/games/sudoku/SudokuLocal.tsx:326
+#: src/games/sudoku/SudokuLocal.tsx:327
 msgid "Sudoku risolto!"
 msgstr "Sudoku solved!"
 
 #. placeholder {0}: formatTime(seconds)
-#: src/games/sudoku/SudokuLocal.tsx:329
+#: src/games/sudoku/SudokuLocal.tsx:330
 msgid "Tempo: {0}"
 msgstr "Time: {0}"
 
 #. placeholder {0}: state.mistakes
-#: src/games/sudoku/SudokuLocal.tsx:330
+#: src/games/sudoku/SudokuLocal.tsx:331
 msgid "{0, plural, one {Hai fatto # errore} other {Hai fatto # errori}}"
 msgstr "{0, plural, one {You made # mistake} other {You made # mistakes}}"
 
-#: src/games/sudoku/SudokuLocal.tsx:335
+#: src/games/sudoku/SudokuLocal.tsx:336
 msgid "Cambia difficoltà"
 msgstr "Change difficulty"
 
-#: src/games/sudoku/SudokuLocal.tsx:345
+#: src/games/sudoku/SudokuLocal.tsx:346
 msgid "Cancella"
 msgstr "Erase"
 
-#: src/games/sudoku/SudokuLocal.tsx:349
+#: src/games/sudoku/SudokuLocal.tsx:350
 msgid "Matita"
 msgstr "Pencil"
 
-#: src/games/sudoku/SudokuLocal.tsx:350
+#: src/games/sudoku/SudokuLocal.tsx:351
 msgid "ON"
 msgstr "ON"
 
-#: src/games/sudoku/SudokuLocal.tsx:350
+#: src/games/sudoku/SudokuLocal.tsx:351
 msgid "OFF"
 msgstr "OFF"
 
-#: src/games/sudoku/SudokuLocal.tsx:356
+#: src/games/sudoku/SudokuLocal.tsx:357
 msgid "Rivela il numero della casella selezionata"
 msgstr "Reveals the number of the selected cell"
 
-#: src/games/sudoku/SudokuLocal.tsx:356
+#: src/games/sudoku/SudokuLocal.tsx:357
 msgid "Completa un riquadro 3×3 per sbloccare un aiuto"
 msgstr "Complete a 3×3 box to unlock a hint"
 
-#: src/games/sudoku/SudokuLocal.tsx:359
+#: src/games/sudoku/SudokuLocal.tsx:360
 msgid "Aiuto"
 msgstr "Hint"
 
-#: src/games/sudoku/SudokuLocal.tsx:366
+#: src/games/sudoku/SudokuLocal.tsx:367
 msgid "Appunti"
 msgstr "Notes"
 
-#: src/games/sudoku/SudokuLocal.tsx:366
+#: src/games/sudoku/SudokuLocal.tsx:367
 msgid "Numeri"
 msgstr "Numbers"
 
-#: src/games/sudoku/SudokuLocal.tsx:370
+#: src/games/sudoku/SudokuLocal.tsx:371
 msgid "Appunto {d}"
 msgstr "Note {d}"
 
 #. placeholder {0}: state.hints
-#: src/games/sudoku/SudokuLocal.tsx:382
+#: src/games/sudoku/SudokuLocal.tsx:383
 msgid "{0, plural, one {# aiuto disponibile: seleziona una casella e premi Aiuto} other {# aiuti disponibili: seleziona una casella e premi Aiuto}}"
 msgstr "{0, plural, one {# hint available: select a cell and press Hint} other {# hints available: select a cell and press Hint}}"
 
-#: src/games/sudoku/SudokuLocal.tsx:383
+#: src/games/sudoku/SudokuLocal.tsx:384
 msgid "Completa un riquadro 3×3 per sbloccare un aiuto · Punti solo con le missioni"
 msgstr "Complete a 3×3 box to unlock a hint · Points only from missions"
 
