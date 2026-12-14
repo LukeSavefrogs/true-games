@@ -85,6 +85,9 @@ y este proyecto sigue el [Versionado Semántico](https://semver.org/lang/es/spec
 
 ### Corregido
 
+- Si no se podía contactar con el servidor al abrir el sitio, las páginas
+  del perfil y de los amigos se quedaban en blanco en lugar de mostrar la
+  vista de invitado.
 - Página en blanco en desarrollo en Windows, donde el componente de las
   misiones y el módulo de sus reglas tenían nombres de archivo que solo
   se diferenciaban en mayúsculas y minúsculas.

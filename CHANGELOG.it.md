@@ -84,6 +84,9 @@ e questo progetto segue il [Versionamento Semantico](https://semver.org/lang/it/
 
 ### Corretto
 
+- Se il server non era raggiungibile all'apertura del sito, le pagine del
+  profilo e degli amici restavano bianche invece di mostrare la vista da
+  ospite.
 - Pagina bianca in sviluppo su Windows, dove il componente delle missioni
   e il modulo delle sue regole avevano nomi di file diversi solo per
   maiuscole e minuscole.

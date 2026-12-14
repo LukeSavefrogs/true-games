@@ -78,6 +78,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Fixed
 
+- If the server couldn't be reached when the site opened, the profile and
+  friends pages stayed blank instead of showing the guest view.
 - Blank page in development on Windows, where the missions component and its
   rules module had file names differing only in case.
 - The friends list showed a lower level than the leaderboard and profile,
