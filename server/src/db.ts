@@ -92,7 +92,7 @@ export function connect(
 
 const conn = connect();
 const { db } = conn;
-const { players, results, soloResults, users, sessions, favorites, friendships, missionRewards } = conn.tables;
+const { players, results, soloResults, users, sessions, favorites, friendships, missionRewards, roomSnapshots } = conn.tables;
 
 /** UTC date and time in SQLite format (`YYYY-MM-DD HH:MM:SS`), the same for all databases. */
 const now = () => new Date().toISOString().replace('T', ' ').slice(0, 19);
@@ -650,4 +650,31 @@ export async function addSession(tokenHash: string, userId: string) {
 
 export async function deleteSession(tokenHash: string) {
   await db.delete(sessions).where(eq(sessions.tokenHash, tokenHash));
+}
+
+/** Rooms saved longer ago than this are left over from an old shutdown: not restored. */
+const ROOM_SNAPSHOT_TTL_MS = 30 * 60_000;
+
+/** Saves the rooms of a server shutting down, for the next one. */
+export async function saveRooms(rooms: { code: string }[]) {
+  if (rooms.length === 0) return;
+  const savedAt = now();
+  await db.transaction(async (tx) => {
+    for (const room of rooms) {
+      const data = JSON.stringify(room);
+      await tx
+        .insert(roomSnapshots)
+        .values({ code: room.code, data, savedAt })
+        .onConflictDoUpdate({ target: roomSnapshots.code, set: { data, savedAt } });
+    }
+  });
+}
+
+/** Takes the saved rooms out of the database (they are restored only once). */
+export async function takeRooms(): Promise<unknown[]> {
+  const rows = await db.select().from(roomSnapshots);
+  if (rows.length === 0) return [];
+  await db.delete(roomSnapshots).where(inArray(roomSnapshots.code, rows.map((r) => r.code)));
+  const oldest = new Date(Date.now() - ROOM_SNAPSHOT_TTL_MS).toISOString().replace('T', ' ').slice(0, 19);
+  return rows.filter((r) => r.savedAt >= oldest).map((r) => JSON.parse(r.data) as unknown);
 }
