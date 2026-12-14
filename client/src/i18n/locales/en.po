@@ -588,6 +588,7 @@ msgstr "Watercolor"
 #: ../shared/src/games/airhockey.ts:309
 #: ../shared/src/games/battleship.ts:300
 #: ../shared/src/games/briscola.ts:146
+#: ../shared/src/games/dama.ts:307
 #: ../shared/src/games/farkle.ts:284
 #: ../shared/src/games/forza4.ts:248
 #: ../shared/src/games/hangman.ts:248
@@ -606,6 +607,7 @@ msgstr "The game is over"
 #. js-lingui-explicit-id
 #: ../shared/src/games/airhockey.ts:310
 #: ../shared/src/games/battleship.ts:302
+#: ../shared/src/games/dama.ts:309
 #: ../shared/src/games/hangman.ts:250
 #: ../shared/src/games/rps.ts:192
 #: ../shared/src/games/solitaire.ts:521
@@ -616,6 +618,9 @@ msgstr "You're not in this game"
 #: ../shared/src/games/airhockey.ts:313
 #: ../shared/src/games/battleship.ts:318
 #: ../shared/src/games/briscola.ts:149
+#: ../shared/src/games/dama.ts:324
+#: ../shared/src/games/dama.ts:329
+#: ../shared/src/games/dama.ts:336
 #: ../shared/src/games/farkle.ts:286
 #: ../shared/src/games/farkle.ts:292
 #: ../shared/src/games/forza4.ts:254
@@ -670,6 +675,7 @@ msgstr "Map"
 
 #. js-lingui-explicit-id
 #: ../shared/src/games/battleship.ts:94
+#: ../shared/src/games/dama.ts:42
 #: ../shared/src/games/farkle.ts:32
 #: ../shared/src/games/forza4.ts:41
 #: ../shared/src/games/hangman.ts:48
@@ -681,6 +687,7 @@ msgstr "Time"
 
 #. js-lingui-explicit-id
 #: ../shared/src/games/battleship.ts:97
+#: ../shared/src/games/dama.ts:45
 #: ../shared/src/games/farkle.ts:35
 #: ../shared/src/games/forza4.ts:44
 #: ../shared/src/games/hangman.ts:52
@@ -738,6 +745,8 @@ msgstr "Invalid ship placement"
 #. js-lingui-explicit-id
 #: ../shared/src/games/battleship.ts:315
 #: ../shared/src/games/briscola.ts:147
+#: ../shared/src/games/dama.ts:316
+#: ../shared/src/games/dama.ts:326
 #: ../shared/src/games/farkle.ts:285
 #: ../shared/src/games/forza4.ts:249
 #: ../shared/src/games/kaboo.ts:380
@@ -793,6 +802,64 @@ msgstr "Invalid card"
 #: ../shared/src/games/scopa.ts:292
 msgid "Non hai questa carta"
 msgstr "You don't have this card"
+
+#. js-lingui-explicit-id
+#: ../shared/src/games/dama.ts:33
+msgid "Presa"
+msgstr "Captures"
+
+#. js-lingui-explicit-id
+#: ../shared/src/games/dama.ts:36
+msgid "Con presa obbligatoria (classica)"
+msgstr "Forced captures (classic)"
+
+#. js-lingui-explicit-id
+#: ../shared/src/games/dama.ts:37
+msgid "Senza presa obbligatoria (facoltativa)"
+msgstr "Optional captures"
+
+#. js-lingui-explicit-id
+#: ../shared/src/games/dama.ts:46
+#: ../shared/src/games/forza4.ts:46
+msgid "A tempo: 30 secondi per mossa"
+msgstr "Timed: 30 seconds per move"
+
+#. js-lingui-explicit-id
+#: ../shared/src/games/dama.ts:47
+msgid "A tempo: 60 secondi per mossa"
+msgstr "Timed: 60 seconds per move"
+
+#. js-lingui-explicit-id
+#: ../shared/src/games/dama.ts:48
+#: ../shared/src/games/forza4.ts:48
+msgid "A tempo: 5 minuti a testa"
+msgstr "Timed: 5 minutes each"
+
+#. js-lingui-explicit-id
+#: ../shared/src/games/dama.ts:49
+msgid "A tempo: 10 minuti a testa"
+msgstr "Timed: 10 minutes each"
+
+#. js-lingui-explicit-id
+#: ../shared/src/games/dama.ts:311
+#: ../shared/src/games/forza4.ts:251
+msgid "Tempo scaduto"
+msgstr "Time's up"
+
+#. js-lingui-explicit-id
+#: ../shared/src/games/dama.ts:317
+msgid "Hai già proposto la patta"
+msgstr "You already offered a draw"
+
+#. js-lingui-explicit-id
+#: ../shared/src/games/dama.ts:321
+msgid "Nessuna proposta di patta"
+msgstr "No draw offer"
+
+#. js-lingui-explicit-id
+#: ../shared/src/games/dama.ts:335
+msgid "Devi prendere secondo le regole di presa"
+msgstr "You must capture, following the capture rules"
 
 #. js-lingui-explicit-id
 #: ../shared/src/games/farkle.ts:23
@@ -883,24 +950,9 @@ msgid "A tempo: 15 secondi per mossa"
 msgstr "Timed: 15 seconds per move"
 
 #. js-lingui-explicit-id
-#: ../shared/src/games/forza4.ts:46
-msgid "A tempo: 30 secondi per mossa"
-msgstr "Timed: 30 seconds per move"
-
-#. js-lingui-explicit-id
 #: ../shared/src/games/forza4.ts:47
 msgid "A tempo: 3 minuti a testa"
 msgstr "Timed: 3 minutes each"
-
-#. js-lingui-explicit-id
-#: ../shared/src/games/forza4.ts:48
-msgid "A tempo: 5 minuti a testa"
-msgstr "Timed: 5 minutes each"
-
-#. js-lingui-explicit-id
-#: ../shared/src/games/forza4.ts:251
-msgid "Tempo scaduto"
-msgstr "Time's up"
 
 #. js-lingui-explicit-id
 #: ../shared/src/games/forza4.ts:256
@@ -2130,12 +2182,14 @@ msgid "Finisci prima la partita in corso"
 msgstr "Finish the game in progress first"
 
 #: src/components/InviteToasts.tsx:37
+#: src/games/dama/DamaTable.tsx:110
 #: src/pages/FriendsPage.tsx:81
 #: src/pages/FriendsPage.tsx:130
 msgid "Accetta"
 msgstr "Accept"
 
 #: src/components/InviteToasts.tsx:40
+#: src/games/dama/DamaTable.tsx:113
 #: src/pages/FriendsPage.tsx:133
 msgid "Rifiuta"
 msgstr "Decline"
@@ -2419,6 +2473,7 @@ msgstr "Theme: dark"
 
 #: src/components/TurnBanner.tsx:55
 #: src/games/briscola/BriscolaTable.tsx:75
+#: src/games/dama/DamaTable.tsx:95
 #: src/games/forza4/Forza4Table.tsx:56
 #: src/games/memory/MemoryTable.tsx:67
 #: src/games/rubamazzo/RubamazzoTable.tsx:133
@@ -2431,6 +2486,7 @@ msgstr "Your turn"
 
 #: src/components/TurnBanner.tsx:55
 #: src/games/battleship/BattleshipTable.tsx:98
+#: src/games/dama/DamaTable.tsx:95
 #: src/games/forza4/Forza4Table.tsx:56
 #: src/games/memory/MemoryTable.tsx:67
 msgid "Tocca a {name}"
@@ -2657,6 +2713,7 @@ msgstr "Complete a mission"
 
 #: src/games/airhockey/AirHockeyLocal.tsx:38
 #: src/games/battleship/BattleshipLocal.tsx:40
+#: src/games/dama/DamaLocal.tsx:48
 #: src/games/farkle/FarkleLocal.tsx:48
 #: src/games/forza4/Forza4Local.tsx:46
 #: src/games/hangman/HangmanLocal.tsx:34
@@ -2669,6 +2726,7 @@ msgstr "Practice against the computer"
 
 #: src/games/airhockey/AirHockeyLocal.tsx:39
 #: src/games/battleship/BattleshipLocal.tsx:41
+#: src/games/dama/DamaLocal.tsx:50
 #: src/games/farkle/FarkleLocal.tsx:57
 #: src/games/forza4/Forza4Local.tsx:48
 #: src/games/kaboo/KabooLocal.tsx:44
@@ -2680,6 +2738,7 @@ msgstr "Difficulty"
 
 #: src/games/airhockey/AirHockeyLocal.tsx:48
 #: src/games/battleship/BattleshipLocal.tsx:50
+#: src/games/dama/DamaLocal.tsx:60
 #: src/games/farkle/FarkleLocal.tsx:67
 #: src/games/forza4/Forza4Local.tsx:58
 #: src/games/hangman/HangmanLocal.tsx:38
@@ -2698,6 +2757,7 @@ msgstr "Start"
 #: src/games/briscola/BriscolaLocal.tsx:68
 #: src/games/briscola/BriscolaTable.tsx:54
 #: src/games/briscola/BriscolaTable.tsx:97
+#: src/games/dama/DamaLocal.tsx:80
 #: src/games/farkle/FarkleLocal.tsx:90
 #: src/games/forza4/Forza4Local.tsx:78
 #: src/games/kaboo/KabooLocal.tsx:90
@@ -2734,6 +2794,7 @@ msgstr "Lost:"
 
 #: src/games/airhockey/AirHockeyLocal.tsx:131
 #: src/games/battleship/BattleshipLocal.tsx:135
+#: src/games/dama/DamaLocal.tsx:172
 #: src/games/farkle/FarkleLocal.tsx:164
 #: src/games/forza4/Forza4Local.tsx:160
 #: src/games/hangman/HangmanLocal.tsx:105
@@ -2746,6 +2807,7 @@ msgstr "Change options"
 
 #: src/games/airhockey/AirHockeyLocal.tsx:133
 #: src/games/battleship/BattleshipLocal.tsx:137
+#: src/games/dama/DamaLocal.tsx:173
 #: src/games/farkle/FarkleLocal.tsx:166
 #: src/games/forza4/Forza4Local.tsx:162
 #: src/games/hangman/HangmanLocal.tsx:107
@@ -2836,6 +2898,7 @@ msgid "Tavolo da air hockey"
 msgstr "Air hockey table"
 
 #: src/games/battleship/BattleshipLocal.tsx:25
+#: src/games/dama/DamaLocal.tsx:32
 #: src/games/farkle/FarkleLocal.tsx:27
 #: src/games/forza4/Forza4Local.tsx:30
 #: src/games/memory/MemoryLocal.tsx:33
@@ -2844,6 +2907,7 @@ msgid "facile"
 msgstr "easy"
 
 #: src/games/battleship/BattleshipLocal.tsx:26
+#: src/games/dama/DamaLocal.tsx:33
 #: src/games/farkle/FarkleLocal.tsx:28
 #: src/games/forza4/Forza4Local.tsx:31
 #: src/games/memory/MemoryLocal.tsx:34
@@ -2852,6 +2916,7 @@ msgid "media"
 msgstr "medium"
 
 #: src/games/battleship/BattleshipLocal.tsx:27
+#: src/games/dama/DamaLocal.tsx:34
 #: src/games/farkle/FarkleLocal.tsx:29
 #: src/games/forza4/Forza4Local.tsx:32
 #: src/games/memory/MemoryLocal.tsx:35
@@ -2919,6 +2984,7 @@ msgid "Online la vittoria fa guadagnare punti in classifica; le partite contro i
 msgstr "Online, winning earns leaderboard points; games against the computer are just practice."
 
 #: src/games/battleship/BattleshipTable.tsx:38
+#: src/games/dama/DamaTable.tsx:42
 #: src/games/farkle/FarkleTable.tsx:49
 #: src/games/forza4/Forza4Table.tsx:35
 #: src/games/hangman/HangmanOnline.tsx:19
@@ -3094,6 +3160,8 @@ msgid "Compagno"
 msgstr "Partner"
 
 #: src/games/briscola/BriscolaLocal.tsx:73
+#: src/games/dama/DamaLocal.tsx:81
+#: src/games/dama/DamaLocal.tsx:81
 #: src/games/farkle/FarkleLocal.tsx:92
 #: src/games/forza4/Forza4Local.tsx:79
 #: src/games/forza4/Forza4Local.tsx:79
@@ -3121,6 +3189,7 @@ msgid "Tocca per vedere le carte"
 msgstr "Tap to see the cards"
 
 #: src/games/briscola/BriscolaLocal.tsx:132
+#: src/games/dama/DamaLocal.tsx:166
 #: src/games/forza4/Forza4Local.tsx:145
 #: src/games/memory/MemoryLocal.tsx:164
 #: src/games/rubamazzo/RubamazzoLocal.tsx:130
@@ -3289,6 +3358,188 @@ msgstr "Swords"
 msgid "Bastoni"
 msgstr "Clubs"
 
+#: src/games/dama/DamaBoard.tsx:21
+msgid "bianco"
+msgstr "white"
+
+#: src/games/dama/DamaBoard.tsx:21
+msgid "rosso"
+msgstr "red"
+
+#: src/games/dama/DamaBoard.tsx:38
+msgid "dama bianca"
+msgstr "white king"
+
+#: src/games/dama/DamaBoard.tsx:38
+msgid "dama rossa"
+msgstr "red king"
+
+#: src/games/dama/DamaBoard.tsx:39
+msgid "pedina bianca"
+msgstr "white man"
+
+#: src/games/dama/DamaBoard.tsx:39
+msgid "pedina rossa"
+msgstr "red man"
+
+#: src/games/dama/DamaBoard.tsx:107
+msgid "Damiera"
+msgstr "Board"
+
+#: src/games/dama/DamaBoard.tsx:128
+msgid "{name}: muovi qui"
+msgstr "{name}: move here"
+
+#: src/games/dama/DamaLocal.tsx:48
+#: src/games/forza4/Forza4Local.tsx:46
+#: src/games/memory/MemoryLocal.tsx:51
+msgid "Partita a due sullo stesso dispositivo"
+msgstr "Two players on the same device"
+
+#: src/games/dama/DamaRules.tsx:47
+msgid "Catturare tutti i pezzi dell'avversario, o lasciarlo senza mosse possibili."
+msgstr "Capture all the opponent's pieces, or leave them with no possible moves."
+
+#: src/games/dama/DamaRules.tsx:51
+msgid "Si gioca in due su una damiera 8×8, con la casella scura in basso a destra. Ognuno ha <0>12 pedine</0> sulle caselle scure delle tre righe più vicine: uno le <1>bianche</1>, l'altro le <2>rosse</2>. Muove per primo il bianco, poi si gioca a turno."
+msgstr "Two players on an 8×8 board, with the dark square in the bottom right corner. Each has <0>12 men</0> on the dark squares of the three nearest rows: one the <1>white</1> ones, the other the <2>red</2> ones. White moves first, then the players take turns."
+
+#: src/games/dama/DamaRules.tsx:57
+msgid "La posizione di partenza: si gioca solo sulle caselle scure."
+msgstr "The starting position: only the dark squares are used."
+
+#: src/games/dama/DamaRules.tsx:61
+msgid "Le <0>pedine</0> si muovono di una casella in diagonale, <1>solo in avanti</1>. Si catturano i pezzi avversari saltandoli: il pezzo da prendere deve essere vicino in diagonale, con la casella dopo libera. Se dopo il salto si può prendere ancora, si continua nella stessa mossa (presa multipla)."
+msgstr "<0>Men</0> move one square diagonally, <1>forward only</1>. You capture the opponent's pieces by jumping over them: the piece must be diagonally next to yours, with the square behind it free. If after the jump you can capture again, you go on in the same move (multiple capture)."
+
+#: src/games/dama/DamaRules.tsx:67
+msgid "La pedina avanza in diagonale; poi salta quella rossa e la cattura."
+msgstr "The man moves forward diagonally; then it jumps the red one and captures it."
+
+#: src/games/dama/DamaRules.tsx:74
+msgid "Una pedina che arriva sull'ultima riga diventa <0>dama</0> (con la corona). La dama si muove e prende di una casella in diagonale <1>in tutte le direzioni</1>, anche all'indietro. Le pedine <2>non possono prendere le dame</2>."
+msgstr "A man reaching the last row becomes a <0>king</0> (with the crown). The king moves and captures one square diagonally <1>in every direction</1>, backwards too. Men <2>can't capture kings</2>."
+
+#: src/games/dama/DamaRules.tsx:80
+msgid "La dama va avanti e indietro; la pedina non può prendere la dama rossa."
+msgstr "The king goes forward and back; the man can't capture the red king."
+
+#: src/games/dama/DamaRules.tsx:84
+msgid "Prima della partita si sceglie la regola della presa:"
+msgstr "Before the game you choose the capture rule:"
+
+#: src/games/dama/DamaRules.tsx:87
+msgid "<0>Con presa obbligatoria</0> (classica): se puoi prendere, devi farlo, scegliendo per forza la presa migliore: quella che cattura più pezzi; a parità, quella fatta con la dama; poi quella che prende più dame; poi quella che incontra prima una dama."
+msgstr "<0>Forced captures</0> (classic): if you can capture, you must, and with the best capture: the one taking the most pieces; if equal, the one made with a king; then the one taking the most kings; then the one meeting a king first."
+
+#: src/games/dama/DamaRules.tsx:94
+msgid "<0>Senza presa obbligatoria</0> (facoltativa): puoi prendere oppure muovere un altro pezzo. Se prendi, la presa continua finché è possibile."
+msgstr "<0>Optional captures</0>: you can capture or move another piece. If you capture, the capture goes on as long as it can."
+
+#: src/games/dama/DamaRules.tsx:100
+msgid "Presa obbligatoria: si deve prendere due pezzi, non uno solo."
+msgstr "Forced captures: you must take two pieces, not just one."
+
+#: src/games/dama/DamaRules.tsx:105
+#: src/games/forza4/Forza4Rules.tsx:68
+msgid "Si sceglie anche il tempo:"
+msgstr "You also choose the time:"
+
+#: src/games/dama/DamaRules.tsx:107
+#: src/games/forza4/Forza4Rules.tsx:70
+msgid "senza limiti;"
+msgstr "no limit;"
+
+#: src/games/dama/DamaRules.tsx:108
+msgid "un tempo per ogni mossa: se finisce, si gioca una mossa a caso;"
+msgstr "a time for each move: if it runs out, a random move is played;"
+
+#: src/games/dama/DamaRules.tsx:109
+#: src/games/forza4/Forza4Rules.tsx:72
+msgid "alcuni minuti a testa, come negli scacchi: il tuo orologio scorre solo nel tuo turno e chi resta senza tempo perde."
+msgstr "a few minutes each, as in chess: your clock only runs on your turn and whoever runs out of time loses."
+
+#: src/games/dama/DamaRules.tsx:115
+msgid "Vince chi cattura tutti i pezzi avversari, o chi lascia l'avversario senza mosse: chi non può muovere perde."
+msgstr "Whoever captures all the opponent's pieces wins, or leaves the opponent with no moves: who can't move loses."
+
+#: src/games/dama/DamaRules.tsx:117
+msgid "La partita finisce in patta (pareggio) se i giocatori sono d'accordo: nel tuo turno puoi proporla con «Proponi la patta» e l'altro la accetta o la rifiuta (muovere vale come rifiuto)."
+msgstr "The game ends in a draw if the players agree: on your turn you can offer it with “Offer a draw” and the other accepts or declines it (moving counts as declining)."
+
+#: src/games/dama/DamaRules.tsx:120
+msgid "È patta anche quando la stessa posizione si ripete {DAMA_REPETITIONS} volte, o dopo {DAMA_QUIET_MOVES} mosse a testa senza prese né pedine mosse."
+msgstr "It's also a draw when the same position comes up {DAMA_REPETITIONS} times, or after {DAMA_QUIET_MOVES} moves each with no captures and no man moved."
+
+#: src/games/dama/DamaRules.tsx:122
+msgid "Contro il computer la partita è un allenamento: non assegna punti né progressi."
+msgstr "Against the computer the game is practice: it gives no points or progress."
+
+#: src/games/dama/DamaTable.tsx:53
+msgid "Tempo scaduto: mossa a caso"
+msgstr "Time's up: random move"
+
+#: src/games/dama/DamaTable.tsx:56
+msgid "Presa!"
+msgstr "Capture!"
+
+#: src/games/dama/DamaTable.tsx:56
+msgid "Presa multipla: {n} pezzi!"
+msgstr "Multiple capture: {n} pieces!"
+
+#: src/games/dama/DamaTable.tsx:58
+msgid "Pedina promossa a dama!"
+msgstr "Man crowned king!"
+
+#: src/games/dama/DamaTable.tsx:59
+msgid "Devi prendere"
+msgstr "You must capture"
+
+#: src/games/dama/DamaTable.tsx:62
+msgid "Nessun pezzo rimasto"
+msgstr "No pieces left"
+
+#: src/games/dama/DamaTable.tsx:63
+msgid "Nessuna mossa possibile"
+msgstr "No moves left"
+
+#: src/games/dama/DamaTable.tsx:64
+#: src/games/forza4/Forza4Table.tsx:40
+#: src/games/hangman/HangmanOnline.tsx:96
+msgid "Tempo scaduto!"
+msgstr "Time's up!"
+
+#: src/games/dama/DamaTable.tsx:65
+msgid "Patta per accordo"
+msgstr "Draw by agreement"
+
+#: src/games/dama/DamaTable.tsx:66
+msgid "Patta: stessa posizione ripetuta tre volte"
+msgstr "Draw: same position three times"
+
+#: src/games/dama/DamaTable.tsx:67
+msgid "Patta: troppe mosse senza prese né pedine mosse"
+msgstr "Draw: too many moves without captures or men moved"
+
+#: src/games/dama/DamaTable.tsx:88
+#: src/games/forza4/Forza4Table.tsx:49
+msgid "Tempo di {name}"
+msgstr "{name}'s time"
+
+#: src/games/dama/DamaTable.tsx:97
+#: src/games/forza4/Forza4Table.tsx:58
+#: src/games/kaboo/KabooTable.tsx:222
+msgid "Tempo per la mossa"
+msgstr "Time for the move"
+
+#: src/games/dama/DamaTable.tsx:106
+msgid "{name} propone la patta"
+msgstr "{name} offers a draw"
+
+#: src/games/dama/DamaTable.tsx:129
+msgid "Proponi la patta"
+msgstr "Offer a draw"
+
 #: src/games/farkle/FarkleCombos.tsx:14
 msgid "Singolo 1"
 msgstr "Single 1"
@@ -3298,7 +3549,7 @@ msgid "Singolo 5"
 msgstr "Single 5"
 
 #: src/games/farkle/FarkleCombos.tsx:17
-#: src/games/index.ts:129
+#: src/games/index.ts:133
 msgid "Tris"
 msgstr "Tic-Tac-Toe"
 
@@ -3567,11 +3818,6 @@ msgstr "Column {n}: full"
 msgid "Colonna {n}"
 msgstr "Column {n}"
 
-#: src/games/forza4/Forza4Local.tsx:46
-#: src/games/memory/MemoryLocal.tsx:51
-msgid "Partita a due sullo stesso dispositivo"
-msgstr "Two players on the same device"
-
 #: src/games/forza4/Forza4Local.tsx:156
 #: src/games/hangman/HangmanLocal.tsx:96
 msgid "Tempo scaduto"
@@ -3605,21 +3851,9 @@ msgstr "<0>Row removal</0>: when the bottom row is completely full, whatever the
 msgid "Rimozione riga: la riga piena sparisce e i dischi sopra scendono."
 msgstr "Row removal: the full row disappears and the discs above drop down."
 
-#: src/games/forza4/Forza4Rules.tsx:68
-msgid "Si sceglie anche il tempo:"
-msgstr "You also choose the time:"
-
-#: src/games/forza4/Forza4Rules.tsx:70
-msgid "senza limiti;"
-msgstr "no limit;"
-
 #: src/games/forza4/Forza4Rules.tsx:71
 msgid "un tempo per ogni mossa: se finisce, il disco va in una colonna a caso;"
 msgstr "a time for each move: if it runs out, the disc goes in a random column;"
-
-#: src/games/forza4/Forza4Rules.tsx:72
-msgid "alcuni minuti a testa, come negli scacchi: il tuo orologio scorre solo nel tuo turno e chi resta senza tempo perde."
-msgstr "a few minutes each, as in chess: your clock only runs on your turn and whoever runs out of time loses."
 
 #: src/games/forza4/Forza4Rules.tsx:78
 msgid "Vince chi mette in fila per primo quattro dischi del suo colore: in orizzontale, in verticale o in diagonale."
@@ -3644,20 +3878,6 @@ msgstr "Time's up: disc dropped in a random column"
 #: src/games/forza4/Forza4Table.tsx:39
 msgid "Riga completa: eliminata!"
 msgstr "Row complete: removed!"
-
-#: src/games/forza4/Forza4Table.tsx:40
-#: src/games/hangman/HangmanOnline.tsx:96
-msgid "Tempo scaduto!"
-msgstr "Time's up!"
-
-#: src/games/forza4/Forza4Table.tsx:49
-msgid "Tempo di {name}"
-msgstr "{name}'s time"
-
-#: src/games/forza4/Forza4Table.tsx:58
-#: src/games/kaboo/KabooTable.tsx:222
-msgid "Tempo per la mossa"
-msgstr "Time for the move"
 
 #: src/games/forza4/Forza4Table.tsx:62
 msgid "{left, plural, one {Ultima mossa prima del pareggio} other {# mosse prima del pareggio}}"
@@ -3871,171 +4091,180 @@ msgstr "Time for the word"
 msgid "{found}/{total} lettere · {misses} errori"
 msgstr "{found}/{total} letters · {misses} mistakes"
 
-#: src/games/index.ts:132
+#: src/games/index.ts:136
 msgid "Tre in fila e hai vinto."
 msgstr "Three in a row and you win."
 
-#: src/games/index.ts:133
-#: src/games/index.ts:211
-#: src/games/index.ts:237
-#: src/games/index.ts:251
-#: src/games/index.ts:264
-#: src/games/index.ts:277
-#: src/games/index.ts:292
-#: src/games/index.ts:318
+#: src/games/index.ts:137
+#: src/games/index.ts:215
+#: src/games/index.ts:241
+#: src/games/index.ts:255
+#: src/games/index.ts:268
+#: src/games/index.ts:281
+#: src/games/index.ts:296
+#: src/games/index.ts:322
+#: src/games/index.ts:335
 #: src/games/scopa/ScopaLocal.tsx:32
 msgid "2 giocatori"
 msgstr "2 players"
 
-#: src/games/index.ts:142
+#: src/games/index.ts:146
 msgid "Ludo"
 msgstr "Ludo"
 
-#: src/games/index.ts:145
+#: src/games/index.ts:149
 msgid "Tira il dado e porta a casa le tue pedine."
 msgstr "Roll the die and bring your pawns home."
 
-#: src/games/index.ts:146
-#: src/games/index.ts:159
-#: src/games/index.ts:224
-#: src/games/index.ts:305
+#: src/games/index.ts:150
+#: src/games/index.ts:163
+#: src/games/index.ts:228
+#: src/games/index.ts:309
 msgid "2–4 giocatori"
 msgstr "2–4 players"
 
-#: src/games/index.ts:155
+#: src/games/index.ts:159
 msgid "Rubamazzo"
 msgstr "Rubamazzo"
 
-#: src/games/index.ts:158
+#: src/games/index.ts:162
 msgid "Gioca la carta giusta e ruba il mazzetto agli altri."
 msgstr "Play the right card and steal the others’ piles."
 
-#: src/games/index.ts:168
+#: src/games/index.ts:172
 msgid "Scopa"
 msgstr "Scopa"
 
-#: src/games/index.ts:171
+#: src/games/index.ts:175
 msgid "Prendi le carte dalla tavola e fai scopa."
 msgstr "Capture the cards on the table and sweep it clean."
 
-#: src/games/index.ts:172
+#: src/games/index.ts:176
 msgid "2 o 4 giocatori"
 msgstr "2 or 4 players"
 
-#: src/games/index.ts:181
+#: src/games/index.ts:185
 msgid "Briscola"
 msgstr "Briscola"
 
-#: src/games/index.ts:184
+#: src/games/index.ts:188
 msgid "Il classico con le carte italiane: supera i 60 punti."
 msgstr "The classic with Italian cards: score over 60 points."
 
-#: src/games/index.ts:185
+#: src/games/index.ts:189
 msgid "2 o 4 giocatori (a coppie)"
 msgstr "2 or 4 players (in pairs)"
 
-#: src/games/index.ts:194
+#: src/games/index.ts:198
 msgid "Scartino"
 msgstr "Scartino"
 
-#: src/games/index.ts:197
+#: src/games/index.ts:201
 msgid "Scarta per colore o numero e grida «Scartino!»."
 msgstr "Discard by colour or number and shout “Scartino!”."
 
-#: src/games/index.ts:198
+#: src/games/index.ts:202
 msgid "2–6 giocatori"
 msgstr "2–6 players"
 
-#: src/games/index.ts:207
+#: src/games/index.ts:211
 msgid "L'Impiccato"
 msgstr "Hangman"
 
-#: src/games/index.ts:210
+#: src/games/index.ts:214
 msgid "Indovina la parola prima che l’omino sia completo."
 msgstr "Guess the word before the little man is complete."
 
-#: src/games/index.ts:220
+#: src/games/index.ts:224
 msgid "Kaboo"
 msgstr "Kaboo"
 
-#: src/games/index.ts:223
+#: src/games/index.ts:227
 msgid "Ricorda le tue carte coperte e grida «Kaboo!» col totale più basso."
 msgstr "Remember your face-down cards and shout “Kaboo!” with the lowest total."
 
-#: src/games/index.ts:233
+#: src/games/index.ts:237
 msgid "Sasso, Carta, Forbice"
 msgstr "Rock, Paper, Scissors"
 
-#: src/games/index.ts:236
+#: src/games/index.ts:240
 msgid "Sfida lampo: scegli in segreto e scopri chi vince."
 msgstr "Lightning duel: choose in secret and see who wins."
 
-#: src/games/index.ts:247
+#: src/games/index.ts:251
 msgid "Forza Quattro"
 msgstr "Four in a Row"
 
-#: src/games/index.ts:250
+#: src/games/index.ts:254
 msgid "Fai cadere i dischi e mettine quattro in fila."
 msgstr "Drop the discs and line up four of them."
 
-#: src/games/index.ts:260
+#: src/games/index.ts:264
 msgid "Battaglia Navale"
 msgstr "Battleship"
 
-#: src/games/index.ts:263
+#: src/games/index.ts:267
 msgid "Schiera la flotta tra le isole e affonda quella avversaria."
 msgstr "Deploy your fleet among the islands and sink the enemy's."
 
-#: src/games/index.ts:273
+#: src/games/index.ts:277
 msgid "Memory"
 msgstr "Memory"
 
-#: src/games/index.ts:276
+#: src/games/index.ts:280
 msgid "Scopri due carte alla volta e trova più coppie dell'avversario."
 msgstr "Turn two cards at a time and find more pairs than your opponent."
 
-#: src/games/index.ts:288
+#: src/games/index.ts:292
 msgid "Air Hockey"
 msgstr "Air Hockey"
 
-#: src/games/index.ts:291
+#: src/games/index.ts:295
 msgid "Sfida lampo in tempo reale: tira forte e difendi la porta."
 msgstr "A lightning real-time duel: shoot hard and guard your goal."
 
-#: src/games/index.ts:301
+#: src/games/index.ts:305
 msgid "Farkle"
 msgstr "Farkle"
 
-#: src/games/index.ts:304
+#: src/games/index.ts:308
 msgid "Lancia sei dadi, metti da parte i punti e sappi quando fermarti."
 msgstr "Roll six dice, set the points aside and know when to stop."
 
-#: src/games/index.ts:314
+#: src/games/index.ts:318
 msgid "Solitario Sfida"
 msgstr "Solitaire Challenge"
 
-#: src/games/index.ts:317
+#: src/games/index.ts:321
 msgid "Stesso mazzo, stesso tempo: chi chiude prima le 4 scale?"
 msgstr "Same deck, same time: who completes the 4 foundations first?"
 
-#: src/games/index.ts:328
+#: src/games/index.ts:331
+msgid "Dama Italiana"
+msgstr "Italian Checkers"
+
+#: src/games/index.ts:334
+msgid "Muovi in diagonale, cattura le pedine avversarie e fai dama."
+msgstr "Move diagonally, capture the opponent's men and get crowned."
+
+#: src/games/index.ts:345
 msgid "Snake"
 msgstr "Snake"
 
-#: src/games/index.ts:331
+#: src/games/index.ts:348
 msgid "Guida il serpente, mangia la frutta e batti il record."
 msgstr "Guide the snake, eat the fruit and beat your record."
 
-#: src/games/index.ts:332
-#: src/games/index.ts:345
+#: src/games/index.ts:349
+#: src/games/index.ts:362
 msgid "1 giocatore"
 msgstr "1 player"
 
-#: src/games/index.ts:341
+#: src/games/index.ts:358
 msgid "Sudoku"
 msgstr "Sudoku"
 
-#: src/games/index.ts:344
+#: src/games/index.ts:361
 msgid "Riempi la griglia con i numeri da 1 a 9, senza ripetizioni."
 msgstr "Fill the grid with the numbers 1 to 9, with no repeats."
 
