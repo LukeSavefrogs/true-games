@@ -2207,18 +2207,21 @@ msgstr "Complete a mission"
 #: src/games/airhockey/AirHockeyLocal.tsx:23
 #: src/games/kaboo/KabooLocal.tsx:25
 #: src/games/snake/SnakeLocal.tsx:32
+#: src/games/sudoku/SudokuLocal.tsx:31
 msgid "Facile"
 msgstr "Easy"
 
 #: src/games/airhockey/AirHockeyLocal.tsx:24
 #: src/games/kaboo/KabooLocal.tsx:25
 #: src/games/snake/SnakeLocal.tsx:33
+#: src/games/sudoku/SudokuLocal.tsx:32
 msgid "Medio"
 msgstr "Medium"
 
 #: src/games/airhockey/AirHockeyLocal.tsx:25
 #: src/games/kaboo/KabooLocal.tsx:25
 #: src/games/snake/SnakeLocal.tsx:34
+#: src/games/sudoku/SudokuLocal.tsx:33
 msgid "Difficile"
 msgstr "Hard"
 
@@ -2237,6 +2240,8 @@ msgstr "Practice against the computer"
 #: src/games/forza4/Forza4Local.tsx:45
 #: src/games/kaboo/KabooLocal.tsx:44
 #: src/games/memory/MemoryLocal.tsx:50
+#: src/games/sudoku/SudokuLocal.tsx:113
+#: src/games/sudoku/SudokuLocal.tsx:114
 msgid "Difficoltà"
 msgstr "Difficulty"
 
@@ -2247,6 +2252,7 @@ msgstr "Difficulty"
 #: src/games/memory/MemoryLocal.tsx:60
 #: src/games/rps/RpsLocal.tsx:25
 #: src/games/snake/SnakeLocal.tsx:97
+#: src/games/sudoku/SudokuLocal.tsx:128
 msgid "Inizia"
 msgstr "Start"
 
@@ -3155,150 +3161,159 @@ msgstr "Time for the word"
 msgid "{found}/{total} lettere · {misses} errori"
 msgstr "{found}/{total} letters · {misses} mistakes"
 
-#: src/games/index.ts:118
+#: src/games/index.ts:121
 msgid "Tris"
 msgstr "Tic-Tac-Toe"
 
-#: src/games/index.ts:121
+#: src/games/index.ts:124
 msgid "Tre in fila e hai vinto."
 msgstr "Three in a row and you win."
 
-#: src/games/index.ts:122
-#: src/games/index.ts:200
-#: src/games/index.ts:226
-#: src/games/index.ts:240
-#: src/games/index.ts:253
-#: src/games/index.ts:266
-#: src/games/index.ts:281
+#: src/games/index.ts:125
+#: src/games/index.ts:203
+#: src/games/index.ts:229
+#: src/games/index.ts:243
+#: src/games/index.ts:256
+#: src/games/index.ts:269
+#: src/games/index.ts:284
 #: src/games/scopa/ScopaLocal.tsx:28
 msgid "2 giocatori"
 msgstr "2 players"
 
-#: src/games/index.ts:131
+#: src/games/index.ts:134
 msgid "Ludo"
 msgstr "Ludo"
 
-#: src/games/index.ts:134
+#: src/games/index.ts:137
 msgid "Tira il dado e porta a casa le tue pedine."
 msgstr "Roll the die and bring your pawns home."
 
-#: src/games/index.ts:135
-#: src/games/index.ts:148
-#: src/games/index.ts:213
+#: src/games/index.ts:138
+#: src/games/index.ts:151
+#: src/games/index.ts:216
 msgid "2–4 giocatori"
 msgstr "2–4 players"
 
-#: src/games/index.ts:144
+#: src/games/index.ts:147
 msgid "Rubamazzo"
 msgstr "Rubamazzo"
 
-#: src/games/index.ts:147
+#: src/games/index.ts:150
 msgid "Gioca la carta giusta e ruba il mazzetto agli altri."
 msgstr "Play the right card and steal the others’ piles."
 
-#: src/games/index.ts:157
+#: src/games/index.ts:160
 msgid "Scopa"
 msgstr "Scopa"
 
-#: src/games/index.ts:160
+#: src/games/index.ts:163
 msgid "Prendi le carte dalla tavola e fai scopa."
 msgstr "Capture the cards on the table and sweep it clean."
 
-#: src/games/index.ts:161
+#: src/games/index.ts:164
 msgid "2 o 4 giocatori"
 msgstr "2 or 4 players"
 
-#: src/games/index.ts:170
+#: src/games/index.ts:173
 msgid "Briscola"
 msgstr "Briscola"
 
-#: src/games/index.ts:173
+#: src/games/index.ts:176
 msgid "Il classico con le carte italiane: supera i 60 punti."
 msgstr "The classic with Italian cards: score over 60 points."
 
-#: src/games/index.ts:174
+#: src/games/index.ts:177
 msgid "2 o 4 giocatori (a coppie)"
 msgstr "2 or 4 players (in pairs)"
 
-#: src/games/index.ts:183
+#: src/games/index.ts:186
 msgid "Scartino"
 msgstr "Scartino"
 
-#: src/games/index.ts:186
+#: src/games/index.ts:189
 msgid "Scarta per colore o numero e grida «Scartino!»."
 msgstr "Discard by colour or number and shout “Scartino!”."
 
-#: src/games/index.ts:187
+#: src/games/index.ts:190
 msgid "2–6 giocatori"
 msgstr "2–6 players"
 
-#: src/games/index.ts:196
+#: src/games/index.ts:199
 msgid "L'Impiccato"
 msgstr "Hangman"
 
-#: src/games/index.ts:199
+#: src/games/index.ts:202
 msgid "Indovina la parola prima che l’omino sia completo."
 msgstr "Guess the word before the little man is complete."
 
-#: src/games/index.ts:209
+#: src/games/index.ts:212
 msgid "Kaboo"
 msgstr "Kaboo"
 
-#: src/games/index.ts:212
+#: src/games/index.ts:215
 msgid "Ricorda le tue carte coperte e grida «Kaboo!» col totale più basso."
 msgstr "Remember your face-down cards and shout “Kaboo!” with the lowest total."
 
-#: src/games/index.ts:222
+#: src/games/index.ts:225
 msgid "Sasso, Carta, Forbice"
 msgstr "Rock, Paper, Scissors"
 
-#: src/games/index.ts:225
+#: src/games/index.ts:228
 msgid "Sfida lampo: scegli in segreto e scopri chi vince."
 msgstr "Lightning duel: choose in secret and see who wins."
 
-#: src/games/index.ts:236
+#: src/games/index.ts:239
 msgid "Forza Quattro"
 msgstr "Four in a Row"
 
-#: src/games/index.ts:239
+#: src/games/index.ts:242
 msgid "Fai cadere i dischi e mettine quattro in fila."
 msgstr "Drop the discs and line up four of them."
 
-#: src/games/index.ts:249
+#: src/games/index.ts:252
 msgid "Battaglia Navale"
 msgstr "Battleship"
 
-#: src/games/index.ts:252
+#: src/games/index.ts:255
 msgid "Schiera la flotta tra le isole e affonda quella avversaria."
 msgstr "Deploy your fleet among the islands and sink the enemy's."
 
-#: src/games/index.ts:262
+#: src/games/index.ts:265
 msgid "Memory"
 msgstr "Memory"
 
-#: src/games/index.ts:265
+#: src/games/index.ts:268
 msgid "Scopri due carte alla volta e trova più coppie dell'avversario."
 msgstr "Turn two cards at a time and find more pairs than your opponent."
 
-#: src/games/index.ts:277
+#: src/games/index.ts:280
 msgid "Air Hockey"
 msgstr "Air Hockey"
 
-#: src/games/index.ts:280
+#: src/games/index.ts:283
 msgid "Sfida lampo in tempo reale: tira forte e difendi la porta."
 msgstr "A lightning real-time duel: shoot hard and guard your goal."
 
-#: src/games/index.ts:291
+#: src/games/index.ts:294
 msgid "Snake"
 msgstr "Snake"
 
-#: src/games/index.ts:294
+#: src/games/index.ts:297
 msgid "Guida il serpente, mangia la frutta e batti il record."
 msgstr "Guide the snake, eat the fruit and beat your record."
 
-#: src/games/index.ts:295
+#: src/games/index.ts:298
+#: src/games/index.ts:311
 msgid "1 giocatore"
 msgstr "1 player"
+
+#: src/games/index.ts:307
+msgid "Sudoku"
+msgstr "Sudoku"
+
+#: src/games/index.ts:310
+msgid "Riempi la griglia con i numeri da 1 a 9, senza ripetizioni."
+msgstr "Fill the grid with the numbers 1 to 9, with no repeats."
 
 #: src/games/kaboo/KabooCard.tsx:10
 msgid "cuori"
@@ -4246,6 +4261,7 @@ msgstr "Empty table"
 
 #: src/games/rubamazzo/RubamazzoTable.tsx:260
 #: src/games/snake/SnakeLocal.tsx:288
+#: src/games/sudoku/SudokuLocal.tsx:286
 msgid "Partita finita"
 msgstr "Game over"
 
@@ -4788,6 +4804,7 @@ msgid "Velocità alta e costante per tutta la partita."
 msgstr "Fast, steady speed for the whole game."
 
 #: src/games/snake/SnakeLocal.tsx:78
+#: src/games/sudoku/SudokuLocal.tsx:107
 msgid "Partita in solitaria"
 msgstr "Solo game"
 
@@ -4814,6 +4831,8 @@ msgid "Frutta"
 msgstr "Fruit"
 
 #: src/games/snake/SnakeLocal.tsx:269
+#: src/games/sudoku/SudokuLocal.tsx:124
+#: src/games/sudoku/SudokuLocal.tsx:274
 msgid "Record"
 msgstr "Record"
 
@@ -4828,6 +4847,7 @@ msgid "Disattiva l'audio"
 msgstr "Turn sound off"
 
 #: src/games/snake/SnakeLocal.tsx:288
+#: src/games/sudoku/SudokuLocal.tsx:286
 msgid "Nuovo record!"
 msgstr "New record!"
 
@@ -4861,6 +4881,7 @@ msgid "Giù"
 msgstr "Down"
 
 #: src/games/snake/SnakeLocal.tsx:313
+#: src/games/sudoku/SudokuLocal.tsx:340
 msgid "1 giocatore · Punti solo con le missioni"
 msgstr "1 player · Points only from missions"
 
@@ -4911,6 +4932,170 @@ msgstr "The head hits the edge: game over."
 #: src/games/snake/SnakeRules.tsx:77
 msgid "Ogni frutto vale un punto: se ne mangi più del tuo <0>record</0>, il nuovo record resta salvato su questo dispositivo. È un gioco per un giocatore: le partite non danno punti in classifica, che si guadagnano solo con le missioni."
 msgstr "Every fruit is worth one point: if you eat more than your <0>record</0>, the new record is saved on this device. It is a one-player game: games give no leaderboard points, which are earned only with missions."
+
+#: src/games/sudoku/SudokuBoard.tsx:20
+msgid "Riga {row}, colonna {col}, vuota"
+msgstr "Row {row}, column {col}, empty"
+
+#: src/games/sudoku/SudokuBoard.tsx:21
+msgid "Riga {row}, colonna {col}: {v}, sbagliato"
+msgstr "Row {row}, column {col}: {v}, wrong"
+
+#: src/games/sudoku/SudokuBoard.tsx:22
+msgid "Riga {row}, colonna {col}: {v}"
+msgstr "Row {row}, column {col}: {v}"
+
+#: src/games/sudoku/SudokuBoard.tsx:29
+msgid "Griglia del Sudoku"
+msgstr "Sudoku grid"
+
+#: src/games/sudoku/SudokuLocal.tsx:34
+msgid "Master"
+msgstr "Master"
+
+#: src/games/sudoku/SudokuLocal.tsx:38
+msgid "Tanti numeri già scritti, si risolve passo dopo passo. Fino a 5 errori."
+msgstr "Lots of numbers already written, solved step by step. Up to 5 mistakes."
+
+#: src/games/sudoku/SudokuLocal.tsx:39
+msgid "Meno numeri di partenza, serve più attenzione. Fino a 5 errori."
+msgstr "Fewer starting numbers, it takes more care. Up to 5 mistakes."
+
+#: src/games/sudoku/SudokuLocal.tsx:40
+msgid "Servono gli appunti e qualche tecnica in più. Fino a 3 errori."
+msgstr "You'll need notes and a few more techniques. Up to 3 mistakes."
+
+#: src/games/sudoku/SudokuLocal.tsx:41
+msgid "Schemi per esperti, con tecniche avanzate. Fino a 3 errori."
+msgstr "Puzzles for experts, with advanced techniques. Up to 3 mistakes."
+
+#: src/games/sudoku/SudokuLocal.tsx:110
+msgid "Continua la partita"
+msgstr "Resume the game"
+
+#: src/games/sudoku/SudokuLocal.tsx:128
+msgid "Nuova partita"
+msgstr "New game"
+
+#: src/games/sudoku/SudokuLocal.tsx:255
+msgid "Preparo lo schema…"
+msgstr "Preparing the puzzle…"
+
+#: src/games/sudoku/SudokuLocal.tsx:267
+#: src/games/sudoku/SudokuLocal.tsx:268
+msgid "Errori"
+msgstr "Mistakes"
+
+#: src/games/sudoku/SudokuLocal.tsx:270
+msgid "Tempo"
+msgstr "Time"
+
+#: src/games/sudoku/SudokuLocal.tsx:286
+msgid "Sudoku risolto!"
+msgstr "Sudoku solved!"
+
+#. placeholder {0}: formatTime(seconds)
+#: src/games/sudoku/SudokuLocal.tsx:289
+msgid "Tempo: {0}"
+msgstr "Time: {0}"
+
+#. placeholder {0}: state.mistakes
+#: src/games/sudoku/SudokuLocal.tsx:290
+msgid "{0, plural, one {Hai fatto # errore} other {Hai fatto # errori}}"
+msgstr "{0, plural, one {You made # mistake} other {You made # mistakes}}"
+
+#: src/games/sudoku/SudokuLocal.tsx:295
+msgid "Cambia difficoltà"
+msgstr "Change difficulty"
+
+#: src/games/sudoku/SudokuLocal.tsx:305
+msgid "Cancella"
+msgstr "Erase"
+
+#: src/games/sudoku/SudokuLocal.tsx:309
+msgid "Matita"
+msgstr "Pencil"
+
+#: src/games/sudoku/SudokuLocal.tsx:310
+msgid "ON"
+msgstr "ON"
+
+#: src/games/sudoku/SudokuLocal.tsx:310
+msgid "OFF"
+msgstr "OFF"
+
+#: src/games/sudoku/SudokuLocal.tsx:316
+msgid "Rivela il numero della casella selezionata"
+msgstr "Reveals the number of the selected cell"
+
+#: src/games/sudoku/SudokuLocal.tsx:316
+msgid "Completa un riquadro 3×3 per sbloccare un aiuto"
+msgstr "Complete a 3×3 box to unlock a hint"
+
+#: src/games/sudoku/SudokuLocal.tsx:319
+msgid "Aiuto"
+msgstr "Hint"
+
+#: src/games/sudoku/SudokuLocal.tsx:326
+msgid "Appunti"
+msgstr "Notes"
+
+#: src/games/sudoku/SudokuLocal.tsx:326
+msgid "Numeri"
+msgstr "Numbers"
+
+#: src/games/sudoku/SudokuLocal.tsx:330
+msgid "Appunto {d}"
+msgstr "Note {d}"
+
+#. placeholder {0}: state.hints
+#: src/games/sudoku/SudokuLocal.tsx:342
+msgid "{0, plural, one {# aiuto disponibile: seleziona una casella e premi Aiuto} other {# aiuti disponibili: seleziona una casella e premi Aiuto}}"
+msgstr "{0, plural, one {# hint available: select a cell and press Hint} other {# hints available: select a cell and press Hint}}"
+
+#: src/games/sudoku/SudokuLocal.tsx:343
+msgid "Completa un riquadro 3×3 per sbloccare un aiuto · Punti solo con le missioni"
+msgstr "Complete a 3×3 box to unlock a hint · Points only from missions"
+
+#: src/games/sudoku/SudokuRules.tsx:32
+msgid "Riempire la griglia 9×9 in modo che ogni riga, ogni colonna e ogni riquadro 3×3 contenga tutti i numeri da 1 a 9, senza ripetizioni."
+msgstr "Fill the 9×9 grid so that every row, every column and every 3×3 box holds all the numbers from 1 to 9, with no repeats."
+
+#: src/games/sudoku/SudokuRules.tsx:35
+msgid "Tocca una casella vuota e poi un numero. Le caselle della stessa riga, colonna e riquadro, e i numeri uguali, si colorano per aiutarti a vedere cosa manca."
+msgstr "Tap an empty cell, then a number. The cells of the same row, column and box, and the matching numbers, are highlighted to help you see what's missing."
+
+#: src/games/sudoku/SudokuRules.tsx:36
+msgid "Nel riquadro manca solo il 3: va nella casella vuota."
+msgstr "Only the 3 is missing from the box: it goes in the empty cell."
+
+#: src/games/sudoku/SudokuRules.tsx:42
+msgid "Con la <0>Matita</0> attiva i numeri diventano appunti: piccoli candidati da segnare nelle caselle vuote. Quando scrivi un numero giusto, lo stesso appunto sparisce da riga, colonna e riquadro."
+msgstr "With the <0>Pencil</0> on, numbers become notes: small candidates to mark in empty cells. When you write a right number, the same note disappears from its row, column and box."
+
+#: src/games/sudoku/SudokuRules.tsx:47
+msgid "Appunti: qui può andare il 2, il 5 o il 7."
+msgstr "Notes: a 2, a 5 or a 7 can go here."
+
+#: src/games/sudoku/SudokuRules.tsx:51
+msgid "Ogni numero sbagliato resta in rosso e conta come <0>errore</0>: in <1>Facile</1> e <2>Medio</2> se ne possono fare 5, in <3>Difficile</3> e <4>Master</4> solo 3. Al limite la partita finisce."
+msgstr "Every wrong number stays in red and counts as a <0>mistake</0>: in <1>Easy</1> and <2>Medium</2> you can make 5, in <3>Hard</3> and <4>Master</4> only 3. At the limit the game is over."
+
+#: src/games/sudoku/SudokuRules.tsx:56
+msgid "L'8 c'è già nel riquadro: errore."
+msgstr "The 8 is already in the box: mistake."
+
+#: src/games/sudoku/SudokuRules.tsx:60
+msgid "Il pulsante <0>Aiuto</0> <1/> rivela il numero giusto della casella selezionata. All'inizio è scarico: ogni riquadro 3×3 completato ti dà un aiuto."
+msgstr "The <0>Hint</0> <1/> button reveals the right number of the selected cell. It starts empty: every 3×3 box you complete gives you a hint."
+
+#: src/games/sudoku/SudokuRules.tsx:69
+msgid "Vinci quando tutte le caselle sono giuste. Il cronometro misura quanto ci metti: il tempo migliore di ogni difficoltà resta salvato su questo dispositivo come record."
+msgstr "You win when every cell is right. The timer measures how long you take: the best time of each difficulty is saved on this device as your record."
+
+#: src/games/sudoku/SudokuRules.tsx:70
+msgid "Una partita interrotta resta salvata e si può continuare più tardi. È un gioco per un giocatore: le partite non danno punti in classifica, che si guadagnano solo con le missioni."
+msgstr "An unfinished game stays saved and can be resumed later. It's a one-player game: games give no leaderboard points, which are earned only through missions."
 
 #: src/games/tris/TrisBoard.tsx:7
 msgid "croce"
