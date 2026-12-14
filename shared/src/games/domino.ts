@@ -10,6 +10,8 @@ export const DOMINO_HAND = 7;
 /** Seconds for each move with the timer: a move not made in time is played by itself. */
 export const DOMINO_TURN_SECONDS = { '15': 15, '30': 30 } as const;
 export const DOMINO_TARGETS = { '50': 50, '100': 100 } as const;
+/** Extra time on the first move of a hand, to read the summary of the previous one. */
+export const DOMINO_SUMMARY_MS = 8000;
 
 // The numbers in the labels are the constants above (checked by the tests).
 export const DOMINO_OPTIONS = [
@@ -226,7 +228,7 @@ function endHand(s: DominoState, kind: DominoSummary['kind'], seat: number | nul
     const winners = target === null ? (side === null ? [] : [side]) : [side!];
     return { ...s, scores, summary, winners, deadline: null, passed: [] };
   }
-  return { ...s, ...deal(s.players.length), scores, summary, round: s.round + 1, deadline: turnDeadline(s.options, now) };
+  return { ...s, ...deal(s.players.length), scores, summary, round: s.round + 1, deadline: turnDeadline(s.options, now + DOMINO_SUMMARY_MS) };
 }
 
 /**
@@ -359,6 +361,10 @@ export function dominoView(s: DominoState, viewer: PlayerId | null, now = Date.n
     timeLeft: !s.winners && deadline !== null ? Math.max(0, deadline - now) : null,
   };
 }
+
+/** The time for the current move starts again from `now` (e.g. after a pause on the device). */
+export const dominoRestartClock = (s: DominoState, now: number): DominoState =>
+  s.winners || s.deadline === null ? s : { ...s, deadline: turnDeadline(s.options, now) };
 
 export const dominoCurrent = (v: Pick<DominoPublic, 'winners' | 'players' | 'turn'>) => (v.winners ? null : v.players[v.turn]);
 
