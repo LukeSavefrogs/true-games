@@ -11,6 +11,15 @@ e questo progetto segue il [Versionamento Semantico](https://semver.org/lang/it/
 
 ### Aggiunto
 
+- Nuovo gioco: Gioco dell'Oca, online da 2 a 4 giocatori (con punti e
+  missioni), sullo stesso dispositivo o 1 contro 1 contro il computer.
+  Si lanciano due dadi lungo una spirale di 63 caselle: le oche
+  raddoppiano il lancio, le scale e il ponte portano avanti, il
+  labirinto e lo scheletro rimandano indietro, la locanda, la prigione
+  e il pozzo fermano per qualche turno. Vince chi arriva per primo
+  esattamente sulla casella 63; con un lancio troppo lungo si rimbalza
+  indietro. Il tabellone occupa lo schermo, con i dadi, il pulsante
+  «Lancia i dadi» e le regole sotto.
 - Missioni in singolo legate a una difficoltà, con ricompense più alte:
   Sudoku risolti a livello Medio o superiore, Difficile o superiore e
   Master, partite e miglior punteggio a Snake a velocità Medio o

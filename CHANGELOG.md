@@ -11,6 +11,14 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Added
 
+- New game: Gioco dell'Oca (Game of the Goose), online for 2 to 4
+  players (with points and missions), on the same device or 1 vs 1
+  against the computer. Roll two dice along a spiral of 63 squares:
+  geese double the roll, ladders and the bridge take you ahead, the
+  maze and the skeleton send you back, the inn, the prison and the well
+  stop you for a few turns. The first to land exactly on square 63
+  wins; a longer roll bounces back. The board fills the screen, with
+  the dice, the "Lancia i dadi" button and the rules below it.
 - Single-player missions tied to a difficulty, with bigger rewards:
   Sudoku solved at Medium or harder, Hard or harder and Master, Snake
   games and a best score at Medium speed or harder, and 25 Solitario

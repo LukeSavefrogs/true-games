@@ -11,6 +11,15 @@ y este proyecto sigue el [Versionado Semántico](https://semver.org/lang/es/spec
 
 ### Añadido
 
+- Nuevo juego: Gioco dell'Oca (el Juego de la Oca), online de 2 a 4
+  jugadores (con puntos y misiones), en el mismo dispositivo o 1 contra
+  1 contra el ordenador. Se tiran dos dados por una espiral de 63
+  casillas: las ocas duplican la tirada, las escaleras y el puente te
+  hacen avanzar, el laberinto y la calavera te mandan atrás, la posada,
+  la cárcel y el pozo te detienen unos turnos. Gana quien llega primero
+  exactamente a la casilla 63; con una tirada demasiado larga se rebota
+  hacia atrás. El tablero ocupa la pantalla, con los dados, el botón
+  «Lancia i dadi» y las reglas debajo.
 - Misiones individuales ligadas a una dificultad, con recompensas
   mayores: Sudokus resueltos en Medio o superior, Difícil o superior y
   Master, partidas y mejor puntuación en Snake a velocidad Medio o
