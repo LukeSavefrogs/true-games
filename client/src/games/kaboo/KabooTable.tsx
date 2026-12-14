@@ -389,6 +389,7 @@ export function KabooTable({ view: v, name, canAct, you, onMove, tick }: Props) 
 
       <TurnBanner
         current={current}
+        activity={v}
         you={you}
         name={(id) => name(id)}
         color={(id) => seatColor(v.players.indexOf(id))}

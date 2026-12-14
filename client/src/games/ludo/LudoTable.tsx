@@ -108,6 +108,7 @@ export function LudoTable({ state, name, controls, you, onMove }: Props) {
       </div>
       <TurnBanner
         current={current}
+        activity={state}
         you={you}
         paused={rolling}
         name={name}
