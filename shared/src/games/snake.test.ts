@@ -5,6 +5,7 @@ import {
   SNAKE_MAX_FRUITS,
   SNAKE_MAX_ROWS,
   SNAKE_START_LENGTH,
+  SNAKE_WRAP_AFTER,
   snakeCanTurn,
   snakeRows,
   snakeSetup,
@@ -69,6 +70,43 @@ describe('snake', () => {
     expect(s.over).toBe(true);
     expect(s.body[0].x).toBe(SNAKE_COLS - 1);
     expect(snakeStep(s, 'up')).toBe(s);
+  });
+
+  it('ends against a wall up to the last fruit before the wrap', () => {
+    const body = [{ x: SNAKE_COLS - 1, y: 5 }, { x: SNAKE_COLS - 2, y: 5 }];
+    const s = snakeStep({ ...start, fruits: [], body, dir: 'right', eaten: SNAKE_WRAP_AFTER - 1 }, 'right');
+    expect(s.over).toBe(true);
+  });
+
+  it('goes through the walls once it has eaten enough fruits', () => {
+    const at = (body: SnakeState['body'], dir: SnakeState['dir']) =>
+      snakeStep({ ...start, fruits: [], body, dir, eaten: SNAKE_WRAP_AFTER }, dir);
+    const right = at([{ x: SNAKE_COLS - 1, y: 5 }, { x: SNAKE_COLS - 2, y: 5 }], 'right');
+    expect(right.over).toBe(false);
+    expect(right.body[0]).toEqual({ x: 0, y: 5 });
+    expect(right.dir).toBe('right');
+    expect(at([{ x: 0, y: 5 }, { x: 1, y: 5 }], 'left').body[0]).toEqual({ x: SNAKE_COLS - 1, y: 5 });
+    expect(at([{ x: 3, y: 0 }, { x: 3, y: 1 }], 'up').body[0]).toEqual({ x: 3, y: start.rows - 1 });
+    expect(at([{ x: 3, y: start.rows - 1 }, { x: 3, y: start.rows - 2 }], 'down').body[0]).toEqual({ x: 3, y: 0 });
+  });
+
+  it('eats a fruit on the other side of the wall', () => {
+    const body = [{ x: SNAKE_COLS - 1, y: 5 }, { x: SNAKE_COLS - 2, y: 5 }];
+    const fruits = [{ x: 0, y: 5, kind: 'cherry' as const }];
+    const s = snakeStep({ ...start, fruits, body, dir: 'right', eaten: SNAKE_WRAP_AFTER }, 'right', seeded(2));
+    expect(s.eaten).toBe(SNAKE_WRAP_AFTER + 1);
+    expect(s.body).toHaveLength(3);
+  });
+
+  it('still ends against its own body across the wall', () => {
+    const body = [
+      { x: SNAKE_COLS - 1, y: 5 },
+      { x: SNAKE_COLS - 2, y: 5 },
+      { x: 0, y: 5 },
+      { x: 1, y: 5 },
+    ];
+    const s = snakeStep({ ...start, fruits: [], body, dir: 'right', eaten: SNAKE_WRAP_AFTER }, 'right');
+    expect(s.over).toBe(true);
   });
 
   it('ends against its own body', () => {

@@ -1,5 +1,5 @@
 {
-  "id": "199fe8fc-347f-4fd8-b3ee-9b72d32b284d",
+  "id": "8281b8f8-10c0-4538-85d7-369b6dc0d708",
   "prevId": "9e8967fa-b126-422e-a692-d510ac05a6c7",
   "version": "7",
   "dialect": "postgresql",
@@ -414,6 +414,89 @@
       "checkConstraints": {},
       "isRLSEnabled": false
     },
+    "public.solo_results": {
+      "name": "solo_results",
+      "schema": "",
+      "columns": {
+        "player_id": {
+          "name": "player_id",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "id": {
+          "name": "id",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "game_id": {
+          "name": "game_id",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "level": {
+          "name": "level",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "won": {
+          "name": "won",
+          "type": "boolean",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "score": {
+          "name": "score",
+          "type": "integer",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "seconds": {
+          "name": "seconds",
+          "type": "integer",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "played_at": {
+          "name": "played_at",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true
+        }
+      },
+      "indexes": {},
+      "foreignKeys": {
+        "solo_results_player_id_players_id_fk": {
+          "name": "solo_results_player_id_players_id_fk",
+          "tableFrom": "solo_results",
+          "tableTo": "players",
+          "columnsFrom": [
+            "player_id"
+          ],
+          "columnsTo": [
+            "id"
+          ],
+          "onDelete": "no action",
+          "onUpdate": "no action"
+        }
+      },
+      "compositePrimaryKeys": {
+        "solo_results_player_id_id_pk": {
+          "name": "solo_results_player_id_id_pk",
+          "columns": [
+            "player_id",
+            "id"
+          ]
+        }
+      },
+      "uniqueConstraints": {},
+      "policies": {},
+      "checkConstraints": {},
+      "isRLSEnabled": false
+    },
     "public.users": {
       "name": "users",
       "schema": "",
@@ -450,18 +533,6 @@
         },
         "avatar": {
           "name": "avatar",
-          "type": "text",
-          "primaryKey": false,
-          "notNull": false
-        },
-        "title": {
-          "name": "title",
-          "type": "text",
-          "primaryKey": false,
-          "notNull": false
-        },
-        "frame": {
-          "name": "frame",
           "type": "text",
           "primaryKey": false,
           "notNull": false
