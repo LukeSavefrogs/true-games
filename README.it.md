@@ -51,6 +51,8 @@ Il primo `docker compose up` (o `docker compose run --rm deps`) installa anche V
 
 Quando si crea una release su GitHub (bozza o pubblicata), un workflow (`.github/workflows/release-notes.yml`) riempie da solo le note con il contenuto di `CHANGELOG.md`, usando due action della Marketplace: [`mindsers/changelog-reader-action`](https://github.com/mindsers/changelog-reader-action) cerca la sezione `## [<versione>]` corrispondente al tag (o, se non c'è ancora, la sezione `[Unreleased]`) e [`irongut/EditRelease`](https://github.com/irongut/EditRelease) la mette come note della release.
 
+Il changelog si legge anche nel sito, nella pagina **Novità** (`/changelog`, dal menu dell'avatar), nella lingua del giocatore: `client/src/changelog.ts` legge `CHANGELOG.md` e le sue traduzioni quando si costruisce il client e carica solo quella che serve. Un test (`client/src/changelog.test.ts`) controlla che le traduzioni abbiano le stesse versioni e le stesse voci di `CHANGELOG.md`.
+
 ## Catalogo
 
 All'apertura il sito mostra la schermata di benvenuto (`/`), con il logo e il pulsante **Sfoglia i nostri giochi** che porta al catalogo (`/games`). Alla fine di ogni partita, online o locale, la schermata dell'esito (corona, faccina triste o stretta di mano) offre **Rivincita** e **Torna ai giochi**; online la rivincita la può avviare qualsiasi giocatore, con gli stessi giocatori e le stesse regole.

@@ -11,6 +11,8 @@ y este proyecto sigue el [Versionado Semántico](https://semver.org/lang/es/spec
 
 ### Añadido
 
+- Página «Novedades», desde el menú del avatar: este changelog, en el
+  idioma del jugador.
 - Briscola, Scopa, Rubamazzo y Scartino: las cartas vuelan por la mesa
   como en Kaboo, cuando se reparten, se roban, se juegan, se capturan o se
   recogen. Cuando pasa el turno, el siguiente jugador (también el

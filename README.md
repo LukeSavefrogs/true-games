@@ -51,6 +51,8 @@ The first `docker compose up` (or `docker compose run --rm deps`) also installs 
 
 When a release is created on GitHub (draft or published), a workflow (`.github/workflows/release-notes.yml`) fills in its notes from `CHANGELOG.md` by itself, using two Marketplace actions: [`mindsers/changelog-reader-action`](https://github.com/mindsers/changelog-reader-action) looks for the `## [<version>]` section matching the tag (or, if there isn't one yet, the `[Unreleased]` section) and [`irongut/EditRelease`](https://github.com/irongut/EditRelease) sets it as the release notes.
 
+The changelog can also be read in the site, on the **What's new** page (`/changelog`, from the avatar menu), in the player's language: `client/src/changelog.ts` reads `CHANGELOG.md` and its translations when the client is built and loads only the one needed. A test (`client/src/changelog.test.ts`) checks that the translations have the same releases and entries as `CHANGELOG.md`.
+
 ## Catalogue
 
 On opening, the site shows the welcome screen (`/`), with the logo and the **Browse our games** button leading to the catalogue (`/games`). At the end of every game, online or local, the result screen (crown, sad face or handshake) offers **Rematch** and **Back to the games**; online any player can start the rematch, with the same players and the same rules.
