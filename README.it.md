@@ -205,6 +205,8 @@ Per cambiare il database:
    ```
 3. controlla l'SQL generato e fai il commit di schema e migrazioni insieme.
 
+I file `meta/*_snapshot.json` sono la copia dello schema che Drizzle tiene dopo ogni migrazione: `db:generate` confronta lo schema con l'ultimo, quindi vanno committati anche loro. `.gitattributes` li segna come generati, così GitHub li comprime nei diff delle pull request.
+
 `npm run typecheck` fallisce se i due schemi non coincidono o se manca una migrazione. Per aggiornare un database senza avviare il server c'è `npm run db:migrate -w server`.
 
 Le migrazioni vanno solo avanti: una migrazione già pubblicata non si modifica e non si annulla. Per tornare indietro si cambia lo schema e se ne genera una nuova.
