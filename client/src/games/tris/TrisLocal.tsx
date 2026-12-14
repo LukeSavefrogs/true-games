@@ -4,6 +4,7 @@ import { tris, trisCpuMove, type Mark, type PlayerId, type TrisState } from '@ve
 import { PartyPopper } from 'lucide-react';
 import { useEffect, useState, type ReactNode } from 'react';
 import type { LocalMode } from '..';
+import { useMarathon } from '../../marathon/context';
 import { LocalEnd } from '../../components/EndScreen';
 import { TurnBanner } from '../../components/TurnBanner';
 import { tr } from '../../i18n';
@@ -15,7 +16,8 @@ const DIFFICULTY_NAMES: Record<Difficulty, MessageDescriptor> = { facile: msg`fa
 
 export function TrisLocal({ mode }: { mode: LocalMode }) {
   const vsCpu = mode === 'cpu';
-  const ids = vsCpu ? ['tu', 'cpu'] : ['p1', 'p2'];
+  const seats = useMarathon()?.seats;
+  const ids = vsCpu ? ['tu', 'cpu'] : (seats ?? ['p1', 'p2']);
   const names: Record<PlayerId, string> = vsCpu
     ? { tu: t`Tu`, cpu: 'CPU' }
     : { p1: t`Giocatore ${ph({ n: 1 })}`, p2: t`Giocatore ${ph({ n: 2 })}` };

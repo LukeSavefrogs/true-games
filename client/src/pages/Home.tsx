@@ -1,7 +1,7 @@
 import type { MessageDescriptor } from '@lingui/core';
 import { t, ph, msg } from '@lingui/core/macro';
 
-import { Star } from 'lucide-react';
+import { Star, Trophy } from 'lucide-react';
 import { useEffect, useState } from 'react';
 import { Link } from 'react-router';
 import soonArt from '../assets/games/soon.webp';
@@ -67,6 +67,11 @@ export function Home() {
       <div className="catalog-head">
         <h1>{t`A cosa giochiamo?`}</h1>
         <SortMenu options={SORTS.map((o) => ({ ...o, label: tr(o.label) }))} value={sort} onChange={changeSort} />
+      </div>
+      <div className="catalog-modes">
+        <Link to="/marathon" className="pill-link">
+          <Trophy size={16} /> {t`Maratona`}
+        </Link>
       </div>
       {error && <p className="error">{error}</p>}
       <div className="game-grid">

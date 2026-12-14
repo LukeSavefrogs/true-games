@@ -1,6 +1,7 @@
 import type { Lang, MsgParams } from './i18n';
 import type { GameOptions, GameResult, PlayerId } from './game';
 import type { Progress } from './avatars';
+import type { MarathonLength } from './marathon';
 import type { MissionStatus } from './missions';
 import type { Reaction } from './reactions';
 import type { Outcome } from './points';
@@ -57,6 +58,20 @@ export interface RoomView {
   awarded: Record<PlayerId, number> | null;
   /** Team of each player (same order) in team games, null otherwise. */
   teams: number[] | null;
+  /** Set in marathon rooms, where `gameId` is the game being played (or the next one). */
+  marathon: MarathonView | null;
+}
+
+/** A marathon room: the games drafted, how they went and, at the end, who won. */
+export interface MarathonView {
+  length: MarathonLength;
+  picks: GameId[];
+  /** Winner of each game played so far, null for a draw. */
+  results: (PlayerId | null)[];
+  /** Points each player earned in the marathon's games. */
+  points: Record<PlayerId, number>;
+  /** Set once the marathon is over: `bonus` goes to the winner, if any. */
+  outcome: { winner: PlayerId | null; bonus: number } | null;
 }
 
 export interface StatLine {
@@ -132,7 +147,8 @@ export interface CatalogPrefs {
 }
 
 export interface ClientToServer {
-  'room:create': (p: { gameId: string; name: string }, ack: (r: Ack<{ code: string }>) => void) => void;
+  /** With `marathon`, a marathon room (`gameId` is ignored); `lang` is for games with words. */
+  'room:create': (p: { gameId: string; name: string; marathon?: { length: unknown; lang?: unknown } }, ack: (r: Ack<{ code: string }>) => void) => void;
   'room:join': (p: { code: string; name: string }, ack: (r: Ack<{ code: string; you: PlayerId }>) => void) => void;
   /** Watches a room without taking a seat (spectator screen). */
   'room:watch': (p: { code: string }, ack: (r: Ack<{ code: string }>) => void) => void;
@@ -141,6 +157,8 @@ export interface ClientToServer {
   /** The host changes the rule variants (not during the game). */
   'room:options': (p: { options: unknown }, ack: (r: Ack) => void) => void;
   'game:start': (ack: (r: Ack) => void) => void;
+  /** Marathon rooms: adds a game to the queue, in your turn to pick. */
+  'marathon:pick': (p: { gameId: string }, ack: (r: Ack) => void) => void;
   /** Without `ack` for real-time games: the server doesn't reply. */
   'game:move': (move: unknown, ack?: (r: Ack) => void) => void;
   /** Sends an emoji or a preset phrase to the other players in the room. */
