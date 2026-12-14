@@ -36,9 +36,11 @@ function useSteppedTokens(target: number[][]) {
           return to;
         }),
       );
-      // A tap for every square, a thud for a pawn sent home.
-      if (captured) playSound('capture');
-      else playSound('step', 0, 0.5);
+      // A tap for every square, a thud for a pawn sent home. Every pawn going
+      // back to base at once is a new game (e.g. a rematch), not a capture.
+      const newGame = target.every((row) => row.every((p) => p === LUDO_BASE));
+      if (!captured) playSound('step', 0, 0.5);
+      else if (!newGame) playSound('capture');
       setShown(next);
     }, STEP_MS);
     return () => clearTimeout(id);

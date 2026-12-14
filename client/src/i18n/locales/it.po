@@ -3726,15 +3726,15 @@ msgstr "Mano"
 msgid "Totale"
 msgstr "Totale"
 
-#: src/games/ludo/LudoBoard.tsx:128
+#: src/games/ludo/LudoBoard.tsx:130
 msgid "Pedina {n} {color}"
 msgstr "Pedina {n} {color}"
 
-#: src/games/ludo/LudoBoard.tsx:183
+#: src/games/ludo/LudoBoard.tsx:185
 msgid "Tira il dado"
 msgstr "Tira il dado"
 
-#: src/games/ludo/LudoBoard.tsx:183
+#: src/games/ludo/LudoBoard.tsx:185
 msgid "Dado: {n}"
 msgstr "Dado: {n}"
 
