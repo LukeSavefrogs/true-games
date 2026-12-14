@@ -23,7 +23,8 @@ function subscribe(listener: () => void) {
 }
 
 /** `null` until loaded (or if the server is unreachable). */
-export const useCatalogPrefs = () => useSyncExternalStore(subscribe, () => prefs);
+export const catalogPrefsNow = () => prefs;
+export const useCatalogPrefs = () => useSyncExternalStore(subscribe, catalogPrefsNow);
 
 // Bumped on every star toggle: a load that started before it is stale.
 let version = 0;
@@ -31,13 +32,37 @@ let version = 0;
 let queue: Promise<unknown> = Promise.resolve();
 let pending = 0;
 
+// Until a first load succeeds, it's tried again after these delays (ms):
+// opening the app may find the server or its database still waking up.
+const RETRY_DELAYS = [2_000, 5_000, 10_000, 30_000];
+let retries = 0;
+let retryTimer: ReturnType<typeof setTimeout> | undefined;
+
 export async function loadCatalogPrefs() {
   const started = version;
   const res = await request((s) => s.emitWithAck('catalog:prefs'));
-  if (res.ok && started === version && pending === 0) set(res.prefs);
+  if (res.ok) {
+    clearTimeout(retryTimer);
+    retryTimer = undefined;
+    retries = 0;
+    if (started === version && pending === 0) set(res.prefs);
+    return;
+  }
+  const delay = RETRY_DELAYS[retries];
+  if (prefs === null && retryTimer === undefined && delay !== undefined) {
+    retries++;
+    retryTimer = setTimeout(() => {
+      retryTimer = undefined;
+      void loadCatalogPrefs();
+    }, delay);
+  }
 }
 
 socket.on('connect', () => void loadCatalogPrefs());
+// Back to the app (e.g. reopened from the recent apps): refresh what may be stale.
+document.addEventListener('visibilitychange', () => {
+  if (document.visibilityState === 'visible' && socket.connected) void loadCatalogPrefs();
+});
 
 /** Stars or unstars a game right away; reloads the saved state if the server refuses. */
 export function toggleFavorite(gameId: string): Promise<string | null> {

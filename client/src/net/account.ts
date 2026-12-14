@@ -57,6 +57,9 @@ function reconnect() {
   if (socket.connected) socket.disconnect().connect();
 }
 
+// Connected as a guest while the database was down: the server found the account again.
+socket.on('session:stale', reconnect);
+
 export async function loadAccount() {
   const res = await api<{ account: Account | null }>('me');
   set({ status: 'ready', account: res.ok ? res.account : null });
