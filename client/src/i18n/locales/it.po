@@ -4084,19 +4084,23 @@ msgstr "Conferma la parola"
 msgid "Parola a caso"
 msgstr "Parola a caso"
 
-#: src/games/hangman/HangmanParts.tsx:16
+#: src/games/hangman/HangmanParts.tsx:20
 msgid "Parola da indovinare"
 msgstr "Parola da indovinare"
 
-#: src/games/hangman/HangmanParts.tsx:67
+#: src/games/hangman/HangmanParts.tsx:35
+msgid "La parola continua sotto"
+msgstr "La parola continua sotto"
+
+#: src/games/hangman/HangmanParts.tsx:113
 msgid "{l}, presente"
 msgstr "{l}, presente"
 
-#: src/games/hangman/HangmanParts.tsx:67
+#: src/games/hangman/HangmanParts.tsx:113
 msgid "{l}, assente"
 msgstr "{l}, assente"
 
-#: src/games/hangman/HangmanParts.tsx:83
+#: src/games/hangman/HangmanParts.tsx:129
 msgid "Errori {misses} su {max}"
 msgstr "Errori {misses} su {max}"
 
