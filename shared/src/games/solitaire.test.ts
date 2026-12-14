@@ -14,6 +14,9 @@ import {
   solitaireView,
   solMoveCards,
   solShuffle,
+  solSoloMove,
+  solSoloSetup,
+  solSoloView,
   SOL_HIDDEN,
   SOL_POINTS,
   SOL_STUCK_GRACE_SECONDS,
@@ -298,5 +301,46 @@ describe('computer', () => {
 
   it('plays drawing three cards too', () => {
     for (let seed = 1; seed <= 10; seed++) playAlone(seed, 'medium', 3);
+  });
+});
+
+describe('single player', () => {
+  it('deals one board with the chosen draw and no clock', () => {
+    const s = solSoloSetup(3, seeded(4));
+    expect(s.player.board.draw).toBe(3);
+    expect(allCards(s.player.board)).toEqual(Array.from({ length: 52 }, (_, i) => i));
+    const v = solSoloView(s, 'tu');
+    expect(v).toMatchObject({ players: ['tu'], me: 0, timeLeft: null, winners: null, canUndo: false });
+    expect(v.progress).toHaveLength(1);
+    expect(v.board!.stock.every((c) => c === SOL_HIDDEN)).toBe(true);
+  });
+
+  it('plays the moves the rules accept, with undo', () => {
+    let s = solSoloSetup(1, seeded(5));
+    expect(solSoloMove(s, { type: 'move', from: 'w', to: 't0', count: 1 }).ok).toBe(false);
+    const drawn = solSoloMove(s, { type: 'draw' });
+    if (!drawn.ok) throw new Error(drawn.error);
+    s = drawn.state;
+    expect(s.player.board.waste).toHaveLength(1);
+    expect(solSoloView(s, 'tu').canUndo).toBe(true);
+    const undone = solSoloMove(s, { type: 'undo' });
+    expect(undone.ok && undone.state.player.board.waste).toHaveLength(0);
+  });
+
+  it('is won by completing the foundations, lost by giving up with no moves', () => {
+    const b = emptyBoard();
+    b.foundations = [13, 13, 13, 12];
+    b.tableau[0].up = [card(13, 3)];
+    const won = solSoloMove({ player: { board: b, undo: [], stuck: false }, over: null }, { type: 'finish' });
+    expect(won.ok && won.state.over).toBe('won');
+    expect(won.ok && solSoloView(won.state, 'tu').winners).toEqual([0]);
+
+    const stuck = { ...emptyBoard(), foundations: [0, 0, 0, 0] as SolBoard['foundations'] };
+    stuck.tableau[0] = { down: [card(9, 1)], up: [card(5, 2)] };
+    const lost = solSoloMove({ player: { board: stuck, undo: [], stuck: false }, over: null }, { type: 'stuck' });
+    expect(lost.ok && lost.state.over).toBe('lost');
+    expect(lost.ok && solSoloMove(lost.state, { type: 'undo' }).ok).toBe(false);
+    // With moves left, giving up is refused.
+    expect(solSoloMove(solSoloSetup(1, seeded(6)), { type: 'stuck' }).ok).toBe(false);
   });
 });

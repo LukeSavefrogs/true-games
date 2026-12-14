@@ -1,6 +1,7 @@
+import { SOL_CARDS, SOL_DRAWS } from './games/solitaire';
 import { SNAKE_COLS, SNAKE_MAX_ROWS, SNAKE_SPEEDS } from './games/snake';
 import { SUDOKU_LEVELS } from './games/sudoku';
-import { SOLO_GAMES, type SoloGameId } from './registry';
+import { SOLO_RESULT_GAMES, type SoloResultGameId } from './registry';
 
 /*
  * Results of single-player games. They are played on the device, so the
@@ -15,12 +16,12 @@ import { SOLO_GAMES, type SoloGameId } from './registry';
 export interface SoloResult {
   /** Random id made by the client: a result sent twice is saved once. */
   id: string;
-  gameId: SoloGameId;
+  gameId: SoloResultGameId;
   /** Difficulty or variant (e.g. Snake's speed), if the game has any. */
   level: string | null;
   /** Won (e.g. a Sudoku solved); games that can't be won report false. */
   won: boolean;
-  /** Game-specific score: fruits eaten in Snake, cells found in Sudoku. */
+  /** Game-specific score: fruits eaten in Snake, cells found in Sudoku, cards on the foundations in Solitario. */
   score: number;
   /** Active play time, without pauses. */
   seconds: number;
@@ -41,9 +42,9 @@ export const SOLO_MAX_SECONDS = 2 * 60 * 60;
 
 /**
  * What each single-player game can report: its levels, if any, and whether a
- * score fits the play time. Every game in SOLO_GAMES needs a line here.
+ * score fits the play time. Every game in SOLO_RESULT_GAMES needs a line here.
  */
-export const SOLO_RULES: Record<SoloGameId, { levels: readonly string[]; canWin: boolean; plausible: (r: SoloResult) => boolean }> = {
+export const SOLO_RULES: Record<SoloResultGameId, { levels: readonly string[]; canWin: boolean; plausible: (r: SoloResult) => boolean }> = {
   snake: {
     levels: SNAKE_SPEEDS,
     canWin: false,
@@ -56,16 +57,22 @@ export const SOLO_RULES: Record<SoloGameId, { levels: readonly string[]; canWin:
     // At most the 81 cells, and no one fills a cell in less than half a second.
     plausible: (r) => r.score <= 81 && r.score * 0.5 <= r.seconds + 1,
   },
+  solitaire: {
+    levels: SOL_DRAWS,
+    canWin: true,
+    // Cards put on the foundations; a win puts all of them, and no deal is won in less than half a minute.
+    plausible: (r) => r.score <= SOL_CARDS && (!r.won || (r.score === SOL_CARDS && r.seconds >= 30)),
+  },
 };
 
-const isSoloGameId = (id: unknown): id is SoloGameId => SOLO_GAMES.includes(id as SoloGameId);
+const isSoloResultGameId = (id: unknown): id is SoloResultGameId => SOLO_RESULT_GAMES.includes(id as SoloResultGameId);
 const isCount = (n: unknown, max: number): n is number => Number.isInteger(n) && (n as number) >= 0 && (n as number) <= max;
 
 /** The result if it's valid, with the time cut to SOLO_MAX_SECONDS; null otherwise. */
 export function checkSoloResult(raw: unknown): SoloResult | null {
   if (typeof raw !== 'object' || raw === null) return null;
   const r = raw as Record<string, unknown>;
-  if (typeof r.id !== 'string' || !/^[\w-]{8,64}$/.test(r.id) || !isSoloGameId(r.gameId)) return null;
+  if (typeof r.id !== 'string' || !/^[\w-]{8,64}$/.test(r.id) || !isSoloResultGameId(r.gameId)) return null;
   const rules = SOLO_RULES[r.gameId];
   const level = r.level ?? null;
   if (level !== null && !rules.levels.includes(level as string)) return null;

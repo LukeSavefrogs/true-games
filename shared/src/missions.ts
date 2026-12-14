@@ -1,5 +1,5 @@
 import type { Outcome } from './points';
-import { games, type GameId, type SoloGameId } from './registry';
+import { games, type GameId, type SoloResultGameId } from './registry';
 import type { SoloRecord } from './solo';
 
 /*
@@ -39,15 +39,15 @@ export type Goal =
   | { kind: 'masteries'; count: number }
   /** Complete `count` daily missions. */
   | { kind: 'dailies'; count: number }
-  /** Single-player: play (or win, if `won`) `count` games of `gameId`. */
-  | { kind: 'soloGames'; gameId: SoloGameId; count: number; won?: boolean }
-  | { kind: 'soloPlaytime'; gameId: SoloGameId; minutes: number }
+  /** Single-player: play (or win, if `won`) `count` games of `gameId` (at `level`, if given). */
+  | { kind: 'soloGames'; gameId: SoloResultGameId; count: number; won?: boolean; level?: string }
+  | { kind: 'soloPlaytime'; gameId: SoloResultGameId; minutes: number }
   /** Single-player: score `count` in total (e.g. fruits eaten), across all games. */
-  | { kind: 'soloScore'; gameId: SoloGameId; count: number }
+  | { kind: 'soloScore'; gameId: SoloResultGameId; count: number }
   /** Single-player: score `count` in one game (at `level`, if given). */
-  | { kind: 'soloBest'; gameId: SoloGameId; count: number; level?: string }
+  | { kind: 'soloBest'; gameId: SoloResultGameId; count: number; level?: string }
   /** Single-player: win a game (at `level`, if given) within `seconds`. */
-  | { kind: 'soloFast'; gameId: SoloGameId; seconds: number; level?: string };
+  | { kind: 'soloFast'; gameId: SoloResultGameId; seconds: number; level?: string };
 
 export type MissionCategory = 'daily' | 'achievement' | 'challenge' | 'solo';
 
@@ -96,9 +96,9 @@ const GAME_IDS = Object.keys(games) as GameId[];
 
 /**
  * Permanent goals of each single-player game, with rewards growing with how
- * long or hard they are. Every game in SOLO_GAMES needs a line here.
+ * long or hard they are. Every game in SOLO_RESULT_GAMES needs a line here.
  */
-export const SOLO_MISSIONS: Record<SoloGameId, readonly { id: string; goal: Goal; reward: number }[]> = {
+export const SOLO_MISSIONS: Record<SoloResultGameId, readonly { id: string; goal: Goal; reward: number }[]> = {
   snake: [
     { id: 'games-10', goal: { kind: 'soloGames', gameId: 'snake', count: 10 }, reward: 10 },
     { id: 'games-100', goal: { kind: 'soloGames', gameId: 'snake', count: 100 }, reward: 50 },
@@ -123,6 +123,18 @@ export const SOLO_MISSIONS: Record<SoloGameId, readonly { id: string; goal: Goal
     { id: 'fast-medium', goal: { kind: 'soloFast', gameId: 'sudoku', seconds: 12 * 60, level: 'medium' }, reward: 40 },
     { id: 'fast-hard', goal: { kind: 'soloFast', gameId: 'sudoku', seconds: 20 * 60, level: 'hard' }, reward: 70 },
     { id: 'fast-master', goal: { kind: 'soloFast', gameId: 'sudoku', seconds: 30 * 60, level: 'master' }, reward: 120 },
+  ],
+  // Levels are the cards drawn at a time: drawing three is harder.
+  solitaire: [
+    { id: 'games-10', goal: { kind: 'soloGames', gameId: 'solitaire', count: 10 }, reward: 10 },
+    { id: 'won-5', goal: { kind: 'soloGames', gameId: 'solitaire', count: 5, won: true }, reward: 30 },
+    { id: 'won-25', goal: { kind: 'soloGames', gameId: 'solitaire', count: 25, won: true }, reward: 80 },
+    { id: 'won3-5', goal: { kind: 'soloGames', gameId: 'solitaire', count: 5, won: true, level: '3' }, reward: 60 },
+    { id: 'time-60', goal: { kind: 'soloPlaytime', gameId: 'solitaire', minutes: 60 }, reward: 30 },
+    { id: 'time-300', goal: { kind: 'soloPlaytime', gameId: 'solitaire', minutes: 300 }, reward: 100 },
+    { id: 'cards-500', goal: { kind: 'soloScore', gameId: 'solitaire', count: 500 }, reward: 30 },
+    { id: 'fast-1', goal: { kind: 'soloFast', gameId: 'solitaire', seconds: 5 * 60, level: '1' }, reward: 50 },
+    { id: 'fast-3', goal: { kind: 'soloFast', gameId: 'solitaire', seconds: 6 * 60, level: '3' }, reward: 80 },
   ],
 };
 
@@ -224,7 +236,7 @@ function measure(goal: Goal, { records, solo }: Played, done: { challenges: numb
     case 'dailies':
       return done.dailies;
     case 'soloGames':
-      return soloOf(goal.gameId).filter((r) => !goal.won || r.won).length;
+      return soloOf(goal.gameId, goal.level).filter((r) => !goal.won || r.won).length;
     case 'soloPlaytime':
       return Math.floor(soloOf(goal.gameId).reduce((s, r) => s + r.seconds, 0) / 60);
     case 'soloScore':
