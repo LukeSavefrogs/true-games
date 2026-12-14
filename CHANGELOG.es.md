@@ -11,6 +11,8 @@ y este proyecto sigue el [Versionado Semántico](https://semver.org/lang/es/spec
 
 ### Añadido
 
+- Solitario Sfida: una carrera de Klondike para dos con el mismo mazo,
+  online o contra el ordenador, contrarreloj o hasta completar las 4 escaleras.
 - Snake: misiones propias, aparte de las del perfil y sin puntos
   (partidas jugadas, frutas en total y en una partida, aguantar 2
   minutos, 30 frutas a velocidad difícil…), cada una desbloquea un

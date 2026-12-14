@@ -11,6 +11,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Added
 
+- Solitario Sfida: a Klondike race for two on the same shuffled deck,
+  online or against the computer, timed or until the 4 foundations are done.
 - Snake: its own missions, apart from the profile's and with no points
   (games played, fruits in total and in one game, surviving 2 minutes,
   30 fruits at the hard speed…), each unlocking a skin for the snake.
