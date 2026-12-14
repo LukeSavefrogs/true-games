@@ -28,7 +28,7 @@ During a game, the "Your turn" reminder appears only if the player doesn't touch
 ## Adding a game
 
 1. Rules in `shared/src/games/<game>.ts` (`TurnBasedGame` interface), registered in `shared/src/registry.ts`
-2. UI in `client/src/games/<game>/`, registered in `client/src/games/index.ts`, with the date it was added in `addedAt` (for the "Newest" order: the build reads it from git, from the commit that added the game's folder; `addedAt` is the fallback when the history is missing, so set it to the merge time), the illustration in `art` (see above) and the illustrated rules in `Rules` (`client/src/games/<game>/<Game>Rules.tsx`, with the three sections of `RulesSections`: Goal, How to play, How to win; they open from the **Rules** button before the game and from a discreet link during it)
+2. UI in `client/src/games/<game>/`, registered in `client/src/games/index.ts` (for the "Newest" order, the date it was merged is added to `client/src/games/added-at.json` by a GitHub Action, `.github/workflows/game-dates.yml`; until then the game counts as the newest), with the illustration in `art` (see above) and the illustrated rules in `Rules` (`client/src/games/<game>/<Game>Rules.tsx`, with the three sections of `RulesSections`: Goal, How to play, How to win; they open from the **Rules** button before the game and from a discreet link during it)
 3. Rule tests in `shared/src/games/<game>.test.ts` and a case in `shared/src/playthrough.test.ts`, which has the CPU play whole games
 
 Quick reactions (emoji and preset phrases, `shared/src/reactions.ts`) work in every online room with no game code: the server only forwards the expected ids and accepts one every 2.5 seconds per player.
