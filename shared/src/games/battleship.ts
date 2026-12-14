@@ -350,6 +350,8 @@ export const battleship: TurnBasedGame<BattleshipState, BattleshipMove> = {
 };
 
 export interface BattleshipSeaShip extends BattleshipShip {
+  /** Position in BATTLESHIP_FLEET (tells apart ships of the same size). */
+  index: number;
   sunk: boolean;
 }
 
@@ -381,7 +383,7 @@ export function battleshipView(s: BattleshipState, viewer: PlayerId | null, now 
     const fleet = fleets[owner] ?? [];
     const received = shots[1 - owner];
     const mine = s.players[owner] === viewer;
-    const ships = fleet.map((x) => ({ ...x, sunk: battleshipSunk(x, received) }));
+    const ships = fleet.map((x, index) => ({ ...x, index, sunk: battleshipSunk(x, received) }));
     const afloat = ships.filter((x) => !x.sunk).map((x) => x.size);
     return {
       ready: fleets[owner] !== null,
