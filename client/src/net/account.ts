@@ -60,10 +60,26 @@ function reconnect() {
 // Connected as a guest while the database was down: the server found the account again.
 socket.on('session:stale', reconnect);
 
+// The last load of the account failed (server or database unreachable):
+// shown as a guest meanwhile, and loaded again once the server answers.
+let failed = false;
+export const accountFailed = () => failed;
+
 export async function loadAccount() {
   const res = await api<{ account: Account | null }>('me');
+  failed = !res.ok;
   set({ status: 'ready', account: res.ok ? res.account : null });
 }
+
+const retryAccount = () => {
+  if (failed) void loadAccount();
+};
+socket.on('connect', retryAccount);
+socket.on('session:confirmed', retryAccount);
+socket.on('session:stale', retryAccount);
+document.addEventListener('visibilitychange', () => {
+  if (document.visibilityState === 'visible') retryAccount();
+});
 
 export async function register(username: string, email: string, password: string): Promise<Result> {
   const res = await api<{ account: Account }>('register', { username, email, password, lang: getLang() });

@@ -2,6 +2,7 @@ import { beforeEach, expect, it, vi } from 'vitest';
 
 const fake = vi.hoisted(() => ({
   account: undefined as object | null | undefined,
+  accountFailed: false,
   prefs: null as object | null,
   accountListeners: [] as (() => void)[],
   prefsListeners: [] as (() => void)[],
@@ -10,6 +11,7 @@ const fake = vi.hoisted(() => ({
 
 vi.mock('./account', () => ({
   currentAccount: () => fake.account,
+  accountFailed: () => fake.accountFailed,
   subscribeAccount: (l: () => void) => fake.accountListeners.push(l),
 }));
 vi.mock('./catalog', () => ({
@@ -31,7 +33,7 @@ const setPrefs = (p: object | null) => {
 
 beforeEach(async () => {
   vi.resetModules();
-  Object.assign(fake, { account: undefined, prefs: null, accountListeners: [], prefsListeners: [], handlers: {} });
+  Object.assign(fake, { account: undefined, accountFailed: false, prefs: null, accountListeners: [], prefsListeners: [], handlers: {} });
   session = await import('./session');
 });
 
@@ -62,12 +64,29 @@ it('waits while connected as a fallback guest, until the account is back', () =>
   expect(loading()).toBe(false);
 });
 
-it('stops waiting when the guest is confirmed or the player skips', () => {
+it('stops waiting when the guest is confirmed, even without favorites', () => {
   fake.handlers['session:fallback']();
   setAccount(null);
-  setPrefs({ favorites: [], plays: {} });
   expect(loading()).toBe(true);
+  // Out of checks with the database still down: the favorites never came.
   fake.handlers['session:confirmed']();
+  expect(loading()).toBe(false);
+});
+
+it('waits again for an account that failed to load', () => {
+  fake.accountFailed = true;
+  setAccount(null);
+  setPrefs({ favorites: ['scopa'], plays: {} });
+  expect(loading()).toBe(true);
+  fake.accountFailed = false;
+  setAccount({ username: 'anna' });
+  expect(loading()).toBe(false);
+});
+
+it("doesn't cover the app again once skipped", () => {
+  fake.handlers['session:fallback']();
+  session.skipLoading();
+  fake.handlers['session:stale']();
   expect(loading()).toBe(false);
 });
 

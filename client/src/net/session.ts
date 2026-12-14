@@ -1,5 +1,5 @@
 import { useSyncExternalStore } from 'react';
-import { currentAccount, subscribeAccount } from './account';
+import { accountFailed, currentAccount, subscribeAccount } from './account';
 import { catalogPrefsNow, subscribeCatalogPrefs } from './catalog';
 import { socket } from './socket';
 
@@ -18,15 +18,18 @@ type State = {
   booted: boolean;
   /** The player chose to go on without waiting. */
   dismissed: boolean;
+  /** The server settled the identity after a fallback: no need to wait for the favorites. */
+  settled: boolean;
 };
 
-let state: State = { fallback: false, switching: false, booted: false, dismissed: false };
+let state: State = { fallback: false, switching: false, booted: false, dismissed: false, settled: false };
 let loading = true;
 const listeners = new Set<() => void>();
 
 function update(next: Partial<State> = {}) {
   state = { ...state, ...next };
-  const ready = currentAccount() !== undefined && catalogPrefsNow() !== null && !state.fallback;
+  const account = currentAccount() !== undefined && !accountFailed();
+  const ready = account && (catalogPrefsNow() !== null || state.settled) && !state.fallback;
   if (ready) state = { ...state, booted: true, switching: false };
   loading = (!state.booted && !state.dismissed) || state.switching;
   for (const l of listeners) l();
@@ -37,8 +40,9 @@ subscribeCatalogPrefs(() => update());
 // The server sends `session:fallback` right after connecting, if it applies.
 socket.on('connect', () => update({ fallback: false }));
 socket.on('session:fallback', () => update({ fallback: true }));
-socket.on('session:confirmed', () => update({ fallback: false }));
-socket.on('session:stale', () => update({ fallback: false, switching: true }));
+socket.on('session:confirmed', () => update({ fallback: false, settled: true }));
+// Once skipped, the player may be playing on the device: reconnect without covering it.
+socket.on('session:stale', () => update({ fallback: false, switching: !state.dismissed }));
 
 /** Goes on without waiting (e.g. offline, to play on this device). */
 export const skipLoading = () => update({ dismissed: true, switching: false });
