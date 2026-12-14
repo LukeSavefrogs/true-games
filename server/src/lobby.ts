@@ -321,11 +321,13 @@ export class Lobby {
   /**
    * Brings back a room saved by a previous server. Its players are away
    * until they reconnect, as after a disconnection. Refused (false) if the
-   * code or one of its players is already in use here.
+   * code is already in use here, or one of its players is in a game here.
+   * A player only waiting in another room (e.g. opened during the deploy)
+   * leaves it: the game in progress comes first.
    */
   restore(s: RoomSnapshot, now = Date.now()): boolean {
     if (this.frozen || !isGameId(s.gameId) || s.players.length === 0 || this.rooms.has(s.code)) return false;
-    if (s.players.some((p) => this.playerRoom.has(p.id))) return false;
+    if (s.players.some((p) => this.playerRoom.get(p.id)?.status === 'playing')) return false;
     const room = new Room(s.code, s.gameId, s.hostId);
     room.players = s.players.map((p) => ({ ...p, socketId: null }));
     room.status = s.status;
@@ -342,6 +344,7 @@ export class Lobby {
     } catch {
       return false;
     }
+    for (const p of s.players) this.leave(p.id);
     room.clock.resume(s.activeMs, now);
     room.movedAt = now;
     room.resumeAt = now + RESUME_GRACE_MS;

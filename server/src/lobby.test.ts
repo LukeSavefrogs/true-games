@@ -621,15 +621,44 @@ describe('restart', () => {
     expect(room.options).toEqual(waiting.options);
   });
 
-  it("refuses rooms that clash with this server's, or with unknown games", () => {
+  it("refuses rooms that clash with this server's games, or with unknown games", () => {
+    const { lobby } = setup();
+    const room = created(lobby);
+    join(lobby, room, 'b');
+    const [saved] = lobby.freeze();
+    const next = setup();
+    const busy = created(next.lobby, 'tris', 'host');
+    join(next.lobby, busy, 'c');
+    next.lobby.start('host');
+    expect(next.lobby.restore(saved)).toBe(false);
+    expect(setup().lobby.restore({ ...saved, gameId: 'chess' as never })).toBe(false);
+    const taken = setup();
+    taken.lobby.restore({ ...saved, code: 'ABCD' });
+    expect(taken.lobby.restore({ ...saved, players: [{ ...saved.players[0], id: 'z' }], code: 'ABCD' })).toBe(false);
+  });
+
+  it('takes a player waiting in another room back to their game', () => {
+    const { lobby } = setup();
+    const room = created(lobby);
+    join(lobby, room, 'b');
+    lobby.start('host');
+    const [saved] = lobby.freeze();
+    const next = setup();
+    // Opened during the deploy, on the new server.
+    const waiting = created(next.lobby, 'briscola', 'b');
+    expect(next.lobby.restore(saved)).toBe(true);
+    expect(next.lobby.roomOf('b')!.code).toBe(room.code);
+    expect(next.lobby.has(waiting.code)).toBe(false);
+  });
+
+  it('restores a room only once', () => {
     const { lobby } = setup();
     const room = created(lobby);
     const [saved] = lobby.freeze();
     const next = setup();
-    created(next.lobby, 'tris', 'host');
+    expect(next.lobby.restore(saved)).toBe(true);
     expect(next.lobby.restore(saved)).toBe(false);
-    expect(setup().lobby.restore({ ...saved, gameId: 'chess' as never })).toBe(false);
-    expect(setup().lobby.restore({ ...saved, code: room.code })).toBe(true);
+    expect(next.lobby.roomOf('host')!.code).toBe(room.code);
   });
 });
 
