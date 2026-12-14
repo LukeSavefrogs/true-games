@@ -105,6 +105,8 @@ y este proyecto sigue el [Versionado Semántico](https://semver.org/lang/es/spec
   esperas se configuran con `DB_RETRY_DELAYS` y `DB_RECHECK_DELAYS`.
   Ahora una pantalla de carga cubre la app hasta que llegan la cuenta
   y los favoritos.
+- La tercera misión diaria ya no cambia durante el día cuando sale un
+  juego nuevo: las tres misiones siguen iguales hasta la renovación.
 
 ## [0.2.0] - 2026-12-14
 

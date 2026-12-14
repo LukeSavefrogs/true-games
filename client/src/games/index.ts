@@ -1,6 +1,6 @@
 import type { MessageDescriptor } from '@lingui/core';
 import { msg } from '@lingui/core/macro';
-import { MEMORY_REVEAL_MS, RPS_REVEAL_MS, type GameId, type PlayerId, type RoomView, type SoloGameId } from '@veroplay/shared';
+import { ADDED_AT, MEMORY_REVEAL_MS, RPS_REVEAL_MS, type GameId, type PlayerId, type RoomView, type SoloGameId } from '@veroplay/shared';
 import { Brain, CircleDot, Club, Crown, Dice5, Disc3, Dices, GalleryHorizontalEnd, Grid3x3, HandGrab, Layers, LayoutGrid, PencilLine, Scissors, Ship, Hash, Spade, Worm, type LucideIcon } from 'lucide-react';
 import type { ComponentType } from 'react';
 import airhockeyArt from '../assets/games/airhockey.webp';
@@ -96,8 +96,8 @@ interface BaseGameUi {
   players: MessageDescriptor;
   /**
    * When the game was added to the platform (ISO date), for "Più recenti".
-   * Read from git at build time; this value is the fallback when the history
-   * isn't there (shallow clone, uncommitted game), so set it to the merge time.
+   * Read from git at build time, falling back to `ADDED_AT` (shared) when the
+   * history isn't there (shallow clone, uncommitted game).
    */
   addedAt: string;
   localModes: LocalMode[];
@@ -126,8 +126,10 @@ export interface SoloGameUi extends BaseGameUi {
 
 export type GameUi = OnlineGameUi | SoloGameUi;
 
+type Entry<T> = T extends GameUi ? Omit<T, 'addedAt'> : never;
+
 // Every new game must also be added here, with its UI.
-const games: GameUi[] = [
+const games: Entry<GameUi>[] = [
   {
     id: 'tris',
     name: msg`Tris`,
@@ -135,7 +137,6 @@ const games: GameUi[] = [
     art: trisArt,
     tagline: msg`Tre in fila e hai vinto.`,
     players: msg`2 giocatori`,
-    addedAt: '2026-12-12T21:22:00+01:00',
     localModes: ['local', 'cpu'],
     Local: TrisLocal,
     Online: TrisOnline,
@@ -148,7 +149,6 @@ const games: GameUi[] = [
     art: ludoArt,
     tagline: msg`Tira il dado e porta a casa le tue pedine.`,
     players: msg`2–4 giocatori`,
-    addedAt: '2026-12-12T21:50:42+01:00',
     localModes: ['local', 'cpu'],
     Local: LudoLocal,
     Online: LudoOnline,
@@ -161,7 +161,6 @@ const games: GameUi[] = [
     art: rubamazzoArt,
     tagline: msg`Gioca la carta giusta e ruba il mazzetto agli altri.`,
     players: msg`2–4 giocatori`,
-    addedAt: '2026-12-12T23:13:17+01:00',
     localModes: ['local', 'cpu'],
     Local: RubamazzoLocal,
     Online: RubamazzoOnline,
@@ -174,7 +173,6 @@ const games: GameUi[] = [
     art: scopaArt,
     tagline: msg`Prendi le carte dalla tavola e fai scopa.`,
     players: msg`2 o 4 giocatori`,
-    addedAt: '2026-12-12T23:14:20+01:00',
     localModes: ['local', 'cpu'],
     Local: ScopaLocal,
     Online: ScopaOnline,
@@ -187,7 +185,6 @@ const games: GameUi[] = [
     art: briscolaArt,
     tagline: msg`Il classico con le carte italiane: supera i 60 punti.`,
     players: msg`2 o 4 giocatori (a coppie)`,
-    addedAt: '2026-12-12T23:15:31+01:00',
     localModes: ['local', 'cpu'],
     Local: BriscolaLocal,
     Online: BriscolaOnline,
@@ -200,7 +197,6 @@ const games: GameUi[] = [
     art: scartinoArt,
     tagline: msg`Scarta per colore o numero e grida «Scartino!».`,
     players: msg`2–6 giocatori`,
-    addedAt: '2026-12-12T23:16:15+01:00',
     localModes: ['local', 'cpu'],
     Local: ScartinoLocal,
     Online: ScartinoOnline,
@@ -213,7 +209,6 @@ const games: GameUi[] = [
     art: hangmanArt,
     tagline: msg`Indovina la parola prima che l’omino sia completo.`,
     players: msg`2 giocatori`,
-    addedAt: '2026-12-13T12:00:00+01:00',
     localModes: ['cpu'],
     Local: HangmanLocal,
     Online: HangmanOnline,
@@ -226,7 +221,6 @@ const games: GameUi[] = [
     art: kabooArt,
     tagline: msg`Ricorda le tue carte coperte e grida «Kaboo!» col totale più basso.`,
     players: msg`2–4 giocatori`,
-    addedAt: '2026-12-13T17:30:00+01:00',
     localModes: ['cpu'],
     Local: KabooLocal,
     Online: KabooOnline,
@@ -239,7 +233,6 @@ const games: GameUi[] = [
     art: rpsArt,
     tagline: msg`Sfida lampo: scegli in segreto e scopri chi vince.`,
     players: msg`2 giocatori`,
-    addedAt: '2026-12-13T17:00:00+01:00',
     localModes: ['cpu'],
     Local: RpsLocal,
     Online: RpsOnline,
@@ -253,7 +246,6 @@ const games: GameUi[] = [
     art: forza4Art,
     tagline: msg`Fai cadere i dischi e mettine quattro in fila.`,
     players: msg`2 giocatori`,
-    addedAt: '2026-12-13T18:00:00+01:00',
     localModes: ['local', 'cpu'],
     Local: Forza4Local,
     Online: Forza4Online,
@@ -266,7 +258,6 @@ const games: GameUi[] = [
     art: battleshipArt,
     tagline: msg`Schiera la flotta tra le isole e affonda quella avversaria.`,
     players: msg`2 giocatori`,
-    addedAt: '2026-12-14T09:58:30+01:00',
     localModes: ['cpu'],
     Local: BattleshipLocal,
     Online: BattleshipOnline,
@@ -279,7 +270,6 @@ const games: GameUi[] = [
     art: memoryArt,
     tagline: msg`Scopri due carte alla volta e trova più coppie dell'avversario.`,
     players: msg`2 giocatori`,
-    addedAt: '2026-12-14T09:53:47+01:00',
     localModes: ['local', 'cpu'],
     Local: MemoryLocal,
     Online: MemoryOnline,
@@ -294,7 +284,6 @@ const games: GameUi[] = [
     art: airhockeyArt,
     tagline: msg`Sfida lampo in tempo reale: tira forte e difendi la porta.`,
     players: msg`2 giocatori`,
-    addedAt: '2026-12-14T10:35:05+01:00',
     localModes: ['cpu'],
     Local: AirHockeyLocal,
     Online: AirHockeyOnline,
@@ -307,7 +296,6 @@ const games: GameUi[] = [
     art: farkleArt,
     tagline: msg`Lancia sei dadi, metti da parte i punti e sappi quando fermarti.`,
     players: msg`2–4 giocatori`,
-    addedAt: '2026-12-14T18:46:58+01:00',
     localModes: ['local', 'cpu'],
     Local: FarkleLocal,
     Online: FarkleOnline,
@@ -320,7 +308,6 @@ const games: GameUi[] = [
     art: solitaireArt,
     tagline: msg`Stesso mazzo, stesso tempo: chi chiude prima le 4 scale?`,
     players: msg`1 o 2 giocatori`,
-    addedAt: '2026-12-14T19:17:55+01:00',
     localModes: ['solo', 'cpu'],
     Local: SolitaireLocal,
     Online: SolitaireOnline,
@@ -333,7 +320,6 @@ const games: GameUi[] = [
     art: damaArt,
     tagline: msg`Muovi in diagonale, cattura le pedine avversarie e fai dama.`,
     players: msg`2 giocatori`,
-    addedAt: '2026-12-14T20:19:10+01:00',
     localModes: ['local', 'cpu'],
     Local: DamaLocal,
     Online: DamaOnline,
@@ -347,7 +333,6 @@ const games: GameUi[] = [
     art: snakeArt,
     tagline: msg`Guida il serpente, mangia la frutta e batti il record.`,
     players: msg`1 giocatore`,
-    addedAt: '2026-12-14T13:27:31+01:00',
     localModes: ['solo'],
     Local: SnakeLocal,
     Rules: SnakeRules,
@@ -360,7 +345,6 @@ const games: GameUi[] = [
     art: sudokuArt,
     tagline: msg`Riempi la griglia con i numeri da 1 a 9, senza ripetizioni.`,
     players: msg`1 giocatore`,
-    addedAt: '2026-12-14T18:15:55+01:00',
     localModes: ['solo'],
     Local: SudokuLocal,
     Rules: SudokuRules,
@@ -370,7 +354,7 @@ const games: GameUi[] = [
 // Not defined outside Vite builds (e.g. in tests).
 const gitDates = typeof __GAME_ADDED_AT__ === 'undefined' ? {} : __GAME_ADDED_AT__;
 
-export const gameList: GameUi[] = games.map((g) => ({ ...g, addedAt: gitDates[g.id] ?? g.addedAt }));
+export const gameList = games.map((g) => ({ ...g, addedAt: gitDates[g.id] ?? ADDED_AT[g.id] }) as GameUi);
 
 /** Games that can be played online (rooms, invites, leaderboard). */
 export const onlineGameList = gameList.filter((g): g is OnlineGameUi => !g.solo);

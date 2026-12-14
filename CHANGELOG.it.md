@@ -104,6 +104,8 @@ e questo progetto segue il [Versionamento Semantico](https://semver.org/lang/it/
   impostano con `DB_RETRY_DELAYS` e `DB_RECHECK_DELAYS`. Ora una
   schermata di caricamento copre l'app finché non sono arrivati
   l'account e i preferiti.
+- La terza missione giornaliera non cambia più durante la giornata quando
+  esce un gioco nuovo: le tre missioni restano le stesse fino al rinnovo.
 
 ## [0.2.0] - 2026-12-14
 
