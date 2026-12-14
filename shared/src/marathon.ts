@@ -16,6 +16,16 @@ export const MARATHON_BONUS: Record<MarathonLength, number> = { 3: 15, 5: 25 };
 
 export const MARATHON_PLAYERS = 2;
 
+/**
+ * The bonus needs this much active play per game played, on average: a
+ * marathon of lightning games (e.g. Tris won in seconds) doesn't earn it.
+ */
+export const MARATHON_BONUS_MIN_SECONDS = 60;
+
+/** Bonus for winning a marathon of `length` after `games` games played for `seconds` in all. */
+export const marathonBonus = (length: MarathonLength, games: number, seconds: number) =>
+  seconds >= MARATHON_BONUS_MIN_SECONDS * games ? MARATHON_BONUS[length] : 0;
+
 export const isMarathonLength = (value: unknown): value is MarathonLength =>
   MARATHON_LENGTHS.includes(value as MarathonLength);
 

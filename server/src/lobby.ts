@@ -6,7 +6,7 @@ import {
   isLang,
   isMarathonLength,
   isReaction,
-  MARATHON_BONUS,
+  marathonBonus,
   MARATHON_PLAYERS,
   marathonGames,
   marathonNext,
@@ -86,6 +86,8 @@ interface RoomMarathon extends Marathon {
   points: Record<PlayerId, number>;
   /** Language for games with words (e.g. L'Impiccato). */
   lang: Lang | null;
+  /** Active play time of its games so far: the bonus needs enough of it. */
+  seconds: number;
 }
 
 /** Guests: no avatar, title or frame. */
@@ -156,7 +158,7 @@ export class Room {
   /** Back to an empty draft, e.g. when a player leaves or to play another marathon. */
   resetMarathon() {
     if (!this.marathon) return;
-    this.marathon = { ...newMarathon(this.marathon.length), points: {}, lang: this.marathon.lang };
+    this.marathon = { ...newMarathon(this.marathon.length), points: {}, lang: this.marathon.lang, seconds: 0 };
   }
 
   player(id: PlayerId) {
@@ -198,9 +200,9 @@ export class Room {
   }
 }
 
-function marathonView(m: Marathon): { winner: PlayerId | null; bonus: number } | null {
+function marathonView(m: RoomMarathon): { winner: PlayerId | null; bonus: number } | null {
   const outcome = marathonOutcome(m);
-  return outcome && { winner: outcome.winner, bonus: outcome.winner ? MARATHON_BONUS[m.length] : 0 };
+  return outcome && { winner: outcome.winner, bonus: outcome.winner ? marathonBonus(m.length, m.results.length, m.seconds) : 0 };
 }
 
 export type Result<T> = { ok: true; value: T } | { ok: false; error: string };
@@ -257,7 +259,7 @@ export class Lobby {
     this.leave(playerId);
     const room = new Room(this.newCode(), gameId, playerId);
     if (m && isMarathonLength(m.length)) {
-      room.marathon = { ...newMarathon(m.length), points: {}, lang: isLang(m.lang) ? m.lang : null };
+      room.marathon = { ...newMarathon(m.length), points: {}, lang: isLang(m.lang) ? m.lang : null, seconds: 0 };
     }
     this.rooms.set(room.code, room);
     this.addPlayer(room, playerId, socketId, name, look);
@@ -445,19 +447,20 @@ export class Lobby {
       const list = awards(room.result, room.game.participants(room.state), seconds);
       room.awarded = Object.fromEntries(list.map((a) => [a.playerId, a.points]));
       this.hooks.finished(room, list, seconds);
-      if (room.marathon) this.marathonGameOver(room, room.marathon, list);
+      if (room.marathon) this.marathonGameOver(room, room.marathon, list, seconds);
     }
     this.hooks.changed(room);
     this.arm(room);
   }
 
   /** Counts a finished game in the marathon, and pays the bonus when it's won. */
-  private marathonGameOver(room: Room, m: RoomMarathon, list: Award[]) {
+  private marathonGameOver(room: Room, m: RoomMarathon, list: Award[], seconds: number) {
     const points = { ...m.points };
     for (const a of list) points[a.playerId] = (points[a.playerId] ?? 0) + a.points;
-    room.marathon = { ...m, ...recordMarathonGame(m, room.result!.winners), points };
+    room.marathon = { ...m, ...recordMarathonGame(m, room.result!.winners), points, seconds: m.seconds + seconds };
     const outcome = marathonView(room.marathon);
-    if (outcome?.winner) this.hooks.marathonWon?.(room, outcome.winner, outcome.bonus);
+    // Lightning games earn no bonus (0): nothing to save.
+    if (outcome?.winner && outcome.bonus > 0) this.hooks.marathonWon?.(room, outcome.winner, outcome.bonus);
   }
 
   private arm(room: Room) {
@@ -526,7 +529,10 @@ export class Lobby {
     const p = room?.player(playerId);
     if (!room || !p || p.socketId !== socketId) return;
     p.socketId = null;
-    const delay = room.status === 'playing' ? GRACE_PLAYING_MS : GRACE_MS;
+    // A marathon under way waits as long as a game: leaving would wipe it out.
+    const m = room.marathon;
+    const busy = room.status === 'playing' || (!!m && m.picks.length > 0 && !marathonOutcome(m));
+    const delay = busy ? GRACE_PLAYING_MS : GRACE_MS;
     p.timer = setTimeout(() => this.removePlayer(room, playerId), delay);
     this.hooks.changed(room);
   }
