@@ -11,6 +11,21 @@ y este proyecto sigue el [Versionado Semántico](https://semver.org/lang/es/spec
 
 ### Añadido
 
+- Air Hockey: 1 contra 1 en tiempo real, online (con puntos y misiones) o
+  contra el ordenador (fácil, medio, difícil; sin puntos), con ratón o
+  pantalla táctil. Gana quien marque primero 5, 7 o 10 goles; mesa a
+  elegir entre hielo clásico, neón / sala recreativa, rojo y azul, campo
+  de fútbol (con un balón en lugar del disco), espacio, acuarela o
+  aleatoria. La velocidad del disco es igual para todos. La partida espera
+  a quien se desconecta y se interrumpe, sin puntos, tras 2 minutos sin
+  movimientos.
+- Batalla Naval: en línea 1 contra 1 (con puntos y misiones) o contra el
+  ordenador (tres niveles, sin puntos). Cuadrícula de 10×10 con la flota
+  clásica, colocada a mano o al azar; mar abierto o uno de cuatro mapas
+  con islas, elegido o aleatorio; disparo extra al acertar, barcos
+  restantes ocultos y tiempo por disparo opcionales. Cada barco se ve
+  desde arriba (portaaviones, acorazado, crucero, submarino,
+  destructor).
 - Página «Novedades», desde el menú del avatar: este changelog, en el
   idioma del jugador.
 - El README y este changelog en inglés, italiano y español; el README
@@ -41,6 +56,13 @@ y este proyecto sigue el [Versionado Semántico](https://semver.org/lang/es/spec
   modos (clásico 7×6, cuadrícula grande 8×7 o 9×7, eliminación de filas) y
   una elección de tiempo: sin límite, un límite por jugada o un reloj para
   cada jugador.
+- Memory: online 1 contra 1 (con puntos y misiones), contra el ordenador
+  (tres niveles, sin puntos) o dos en el mismo dispositivo. Cuadrícula
+  rápida 4×4, clásica 6×6 o larga 8×6, seis temas de figuras (animales,
+  emojis, banderas, comida, deportes, monumentos), turno extra tras una
+  pareja o turnos alternos, y sin límite de tiempo o 15/30 segundos por
+  turno. Las cartas se giran con una animación y una pareja fallida queda
+  descubierta un momento.
 - Piedra, Papel o Tijera: 1 contra 1 online (con puntos) o contra el
   ordenador (entrenamiento), con elecciones secretas reveladas a la vez.
   Opciones para Lagarto y Spock, victorias consecutivas, sin repeticiones,

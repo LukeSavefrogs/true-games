@@ -34,7 +34,7 @@ export function RoomPage() {
 function Room({ code, name, changeName }: { code: string; name: string; changeName?: () => void }) {
   const navigate = useNavigate();
   const account = useAccount();
-  const { room, me, error, connected, reactions, start, sendMove, setOptions, react } = useRoom(code, name);
+  const { room, me, error, connected, reactions, start, sendMove, streamMove, setOptions, react } = useRoom(code, name);
   const [copied, setCopied] = useState(false);
   const playing = !!me && room?.status === 'playing' && room.players.some((p) => p.id === me);
   // Kept while you look at other pages, to come back here; dropped once you
@@ -193,7 +193,7 @@ function Room({ code, name, changeName }: { code: string; name: string; changeNa
         </div>
       )}
 
-      {room.status !== 'lobby' && game && <game.Online room={room} me={me} sendMove={sendMove} />}
+      {room.status !== 'lobby' && game && <game.Online room={room} me={me} sendMove={sendMove} streamMove={streamMove} />}
 
       {end}
 

@@ -61,9 +61,12 @@ export interface MissionStatus extends MissionDef {
 export const GAME_PACE: Record<GameId, { typicalSeconds: number; fastSeconds: number }> = {
   tris: { typicalSeconds: 60, fastSeconds: 30 },
   rps: { typicalSeconds: 60, fastSeconds: 35 },
+  airhockey: { typicalSeconds: 4 * 60, fastSeconds: 150 },
   hangman: { typicalSeconds: 3 * 60, fastSeconds: 90 },
   kaboo: { typicalSeconds: 5 * 60, fastSeconds: 3 * 60 },
   forza4: { typicalSeconds: 4 * 60, fastSeconds: 2 * 60 },
+  battleship: { typicalSeconds: 8 * 60, fastSeconds: 5 * 60 },
+  memory: { typicalSeconds: 4 * 60, fastSeconds: 2 * 60 },
   briscola: { typicalSeconds: 7 * 60, fastSeconds: 4 * 60 },
   rubamazzo: { typicalSeconds: 6 * 60, fastSeconds: 4 * 60 },
   scartino: { typicalSeconds: 6 * 60, fastSeconds: 3 * 60 },
