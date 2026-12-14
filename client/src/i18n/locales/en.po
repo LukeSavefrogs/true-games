@@ -2004,21 +2004,21 @@ msgstr "Keep playing"
 msgid "Esci"
 msgstr "Leave"
 
-#: src/components/Level.tsx:7
-#: src/components/Level.tsx:19
+#: src/components/Level.tsx:8
+#: src/components/Level.tsx:20
 #: src/components/RewardPicker.tsx:34
 msgid "Livello {level}"
 msgstr "Level {level}"
 
-#: src/components/Level.tsx:8
+#: src/components/Level.tsx:9
 msgid "Liv. {level}"
 msgstr "Lv. {level}"
 
-#: src/components/Level.tsx:21
+#: src/components/Level.tsx:22
 msgid "{current}/{needed} punti al livello {next}"
 msgstr "{current}/{needed} points to level {next}"
 
-#: src/components/Level.tsx:27
+#: src/components/Level.tsx:28
 msgid "Progresso verso il livello {next}"
 msgstr "Progress towards level {next}"
 
