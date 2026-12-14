@@ -109,6 +109,18 @@ export const SOLO_MISSIONS: Record<SoloGameId, readonly { id: string; goal: Goal
     { id: 'best-100', goal: { kind: 'soloBest', gameId: 'snake', count: 100 }, reward: 120 },
     { id: 'hard-30', goal: { kind: 'soloBest', gameId: 'snake', count: 30, level: 'hard' }, reward: 80 },
   ],
+  sudoku: [
+    { id: 'games-10', goal: { kind: 'soloGames', gameId: 'sudoku', count: 10 }, reward: 10 },
+    { id: 'solved-10', goal: { kind: 'soloGames', gameId: 'sudoku', count: 10, won: true }, reward: 30 },
+    { id: 'solved-50', goal: { kind: 'soloGames', gameId: 'sudoku', count: 50, won: true }, reward: 100 },
+    { id: 'time-60', goal: { kind: 'soloPlaytime', gameId: 'sudoku', minutes: 60 }, reward: 30 },
+    { id: 'time-300', goal: { kind: 'soloPlaytime', gameId: 'sudoku', minutes: 300 }, reward: 100 },
+    { id: 'cells-500', goal: { kind: 'soloScore', gameId: 'sudoku', count: 500 }, reward: 30 },
+    { id: 'fast-easy', goal: { kind: 'soloFast', gameId: 'sudoku', seconds: 8 * 60, level: 'easy' }, reward: 20 },
+    { id: 'fast-medium', goal: { kind: 'soloFast', gameId: 'sudoku', seconds: 12 * 60, level: 'medium' }, reward: 40 },
+    { id: 'fast-hard', goal: { kind: 'soloFast', gameId: 'sudoku', seconds: 20 * 60, level: 'hard' }, reward: 70 },
+    { id: 'fast-master', goal: { kind: 'soloFast', gameId: 'sudoku', seconds: 30 * 60, level: 'master' }, reward: 120 },
+  ],
 };
 
 const mission = (id: string, category: MissionCategory, goal: Goal, reward: number): MissionDef => ({

@@ -11,6 +11,17 @@ e questo progetto segue il [Versionamento Semantico](https://semver.org/lang/it/
 
 ### Aggiunto
 
+- Sudoku: per un giocatore, solo sul dispositivo, con quattro livelli
+  (facile, medio, difficile, master) e schemi creati al momento con
+  soluzione unica. Evidenziazione di riga, colonna, riquadro e numeri
+  uguali; modalità matita per gli appunti, che spariscono da soli quando
+  si inserisce un numero; la partita finisce al 5° errore (facile, medio)
+  o al 3° (difficile, master); un aiuto che rivela una casella,
+  guadagnato completando un riquadro 3×3. Cronometro con il tempo
+  migliore di ogni livello, e la partita in corso resta salvata. Nessun
+  punto di per sé, ma missioni proprie: partite giocate e risolte, tempo
+  di gioco, numeri trovati e una soluzione entro un tempo per ogni
+  livello.
 - Audio: registrazioni reali (di pubblico dominio), con un tic sui
   pulsanti, un rintocco quando inizia il tuo turno, un jingle a fine
   partita e le mosse di ogni gioco (carte, pedine, dado, lettere,
