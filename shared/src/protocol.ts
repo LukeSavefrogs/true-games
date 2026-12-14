@@ -102,7 +102,8 @@ export interface PlayerStats {
 }
 
 /** What a friend is doing: only confirmed friends can see it. */
-export type Presence = 'online' | 'playing' | 'offline';
+/** `playing` is an online room in play; `playingLocal` a game on the device (it can still be invited). */
+export type Presence = 'online' | 'playing' | 'playingLocal' | 'offline';
 
 /** A registered player, as shown in the friends page. */
 export interface UserCard {

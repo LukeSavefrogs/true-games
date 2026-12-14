@@ -35,10 +35,10 @@ describe('presence of games on the device', () => {
     presence.connect('a', 's2');
 
     presence.setLocal('a', 's1', true);
-    expect(presence.status('a')).toBe('playing');
+    expect(presence.status('a')).toBe('playingLocal');
     // Another tab of the same player doesn't change it.
     presence.setLocal('a', 's2', false);
-    expect(presence.status('a')).toBe('playing');
+    expect(presence.status('a')).toBe('playingLocal');
     presence.setLocal('a', 's1', false);
     expect(presence.status('a')).toBe('online');
 
@@ -47,9 +47,9 @@ describe('presence of games on the device', () => {
     expect(presence.status('a')).toBe('online');
     expect(changed.mock.calls).toEqual([
       ['a', 'online'],
-      ['a', 'playing'],
+      ['a', 'playingLocal'],
       ['a', 'online'],
-      ['a', 'playing'],
+      ['a', 'playingLocal'],
       ['a', 'online'],
     ]);
   });
@@ -59,5 +59,15 @@ describe('presence of games on the device', () => {
     presence.connect('a', 's1');
     presence.setLocal('a', 'other', true);
     expect(presence.status('a')).toBe('online');
+  });
+
+  it('shows an online room over a game on the device', () => {
+    const playing = new Set<string>();
+    const presence = new Presence((id) => playing.has(id), vi.fn());
+    presence.connect('a', 's1');
+    presence.setLocal('a', 's1', true);
+    playing.add('a');
+    presence.refresh('a');
+    expect(presence.status('a')).toBe('playing');
   });
 });

@@ -22,7 +22,7 @@ export class Presence {
   status(id: PlayerId): Status {
     if (!this.sockets.get(id)?.size) return 'offline';
     if (this.playing(id)) return 'playing';
-    return [...(this.sockets.get(id) ?? [])].some((s) => this.local.has(s)) ? 'playing' : 'online';
+    return [...(this.sockets.get(id) ?? [])].some((s) => this.local.has(s)) ? 'playingLocal' : 'online';
   }
 
   /** A tab started or stopped playing a game on the device. */
