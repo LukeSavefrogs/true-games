@@ -1,6 +1,6 @@
 import { t } from '@lingui/core/macro';
 import { Trans } from '@lingui/react/macro';
-import { SNAKE_MAX_FRUITS } from '@veroplay/shared';
+import { SNAKE_MAX_FRUITS, SNAKE_WRAP_AFTER } from '@veroplay/shared';
 import { RulesArrow, RulesExample, RulesSections } from '../../components/RulesLayout';
 import { FRUIT_ICONS } from './SnakeBoard';
 import './snake.css';
@@ -9,10 +9,10 @@ import './snake.css';
  * Tiny arena from rows of text: H = head, o = body, f = fruit (strawberry),
  * x = crash, . = empty.
  */
-function MiniArena({ rows }: { rows: string[] }) {
+function MiniArena({ rows, wraps }: { rows: string[]; wraps?: boolean }) {
   const Fruit = FRUIT_ICONS.strawberry;
   return (
-    <div className="rules-snake" style={{ ['--cols' as string]: rows[0].length }} aria-hidden>
+    <div className={wraps ? 'rules-snake wraps' : 'rules-snake'} style={{ ['--cols' as string]: rows[0].length }} aria-hidden>
       {rows.join('').split('').map((c, i) => (
         <span key={i} className={c === 'H' ? 'head' : c === 'o' ? 'body' : c === 'x' ? 'crash' : ''}>
           {c === 'f' && <Fruit />}
@@ -24,6 +24,7 @@ function MiniArena({ rows }: { rows: string[] }) {
 
 export function SnakeRules() {
   const icons = Object.values(FRUIT_ICONS);
+  const lastDeadly = SNAKE_WRAP_AFTER - 1;
   return (
     <RulesSections
       goal={<p>{t`Guidare il serpente per mangiare più frutta possibile e battere il proprio record.`}</p>}
@@ -69,9 +70,27 @@ export function SnakeRules() {
       }
       win={
         <>
-          <p>{t`La partita finisce quando la testa urta un bordo dell'arena o il corpo del serpente.`}</p>
+          <p>
+            <Trans>
+              Fino al {lastDeadly}° frutto mangiato i bordi dell'arena sono letali: la partita finisce quando la testa
+              urta un bordo o il corpo del serpente.
+            </Trans>
+          </p>
           <RulesExample caption={t`La testa sbatte contro il bordo: partita finita.`}>
             <MiniArena rows={['.....', '.ooox', '.....']} />
+          </RulesExample>
+          <p>
+            <Trans>
+              Dal {SNAKE_WRAP_AFTER}° frutto mangiato in poi i bordi si possono attraversare: il serpente esce da un
+              lato e rientra da quello opposto, con la stessa direzione e la stessa velocità. Da quel momento si perde
+              solo se la testa urta il corpo del serpente. Non compare nessun avviso: il bordo dell'arena
+              diventa piano piano tratteggiato.
+            </Trans>
+          </p>
+          <RulesExample caption={t`Dal ${SNAKE_WRAP_AFTER}° frutto la testa esce da destra e rientra da sinistra.`}>
+            <MiniArena rows={['.....', '..ooH', '.....']} wraps />
+            <RulesArrow />
+            <MiniArena rows={['.....', 'H..oo', '.....']} wraps />
           </RulesExample>
           <p>
             <Trans>
