@@ -72,6 +72,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Changed
 
+- Battaglia Navale: watercolor restyle. Aqua sea washes with ink grid
+  lines in a rose (enemy sea) or lavender (your fleet) brushed frame,
+  sandy islands with shrubs, ships painted in slate, cream and coral,
+  coral brush crosses on hits and soft blue-grey drops on misses.
 - Profile: the Missions and Avatar sections fold under their title, and
   stay as you left them on your next visit.
 - Profile: unlocked avatars keep showing how they were unlocked.
