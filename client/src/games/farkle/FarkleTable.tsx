@@ -90,13 +90,13 @@ export function FarkleTable({ view, name, you, tagYou = false, controls, onMove,
   if (view.last && !rolling) {
     const { player, event, points } = view.last;
     const who = name(view.players[player]);
-    const p = formatPoints(points);
+    const pts = formatPoints(points);
     if (event === 'farkle' && lastNow) {
       notice = (
         <span className="fk-bad">
           {isYou(player)
-            ? t`Farkle! Nessuna combinazione: perdi ${ph({ p })} punti del turno`
-            : t`Farkle! ${ph({ who })} perde ${ph({ p })} punti del turno`}
+            ? t`Farkle! Nessuna combinazione: perdi ${ph({ p: pts })} punti del turno`
+            : t`Farkle! ${ph({ who })} perde ${ph({ p: pts })} punti del turno`}
         </span>
       );
     } else if (event === 'hot-dice' && lastNow) {
@@ -106,10 +106,10 @@ export function FarkleTable({ view, name, you, tagYou = false, controls, onMove,
         </span>
       );
     } else if (event === 'bank' && view.phase === 'roll') {
-      notice = isYou(player) ? t`Hai messo in banca ${ph({ p })} punti` : t`${ph({ who })} mette in banca ${ph({ p })} punti`;
+      notice = isYou(player) ? t`Hai messo in banca ${ph({ p: pts })} punti` : t`${ph({ who })} mette in banca ${ph({ p: pts })} punti`;
     } else if (event === 'timeout' && view.phase === 'roll') {
       notice = points
-        ? t`Tempo scaduto: ${ph({ who })} mette in banca ${ph({ p })} punti`
+        ? t`Tempo scaduto: ${ph({ who })} mette in banca ${ph({ p: pts })} punti`
         : t`Tempo scaduto: ${ph({ who })} perde i punti del turno`;
     }
   }

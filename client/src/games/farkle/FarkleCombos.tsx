@@ -56,10 +56,12 @@ export function FarkleCombos({ available = [], picked = null }: Props) {
           return (
             <tr key={combo} className={`${available.includes(combo) ? 'on' : ''} ${got !== undefined ? 'picked' : ''}`}>
               <th scope="row">{tr(info.name)}</th>
-              <td className="fk-example" aria-hidden>
-                {info.example.map((v, i) => (
-                  <DieFace key={i} value={v} small />
-                ))}
+              <td aria-hidden>
+                <span className="fk-example">
+                  {info.example.map((v, i) => (
+                    <DieFace key={i} value={v} small />
+                  ))}
+                </span>
               </td>
               <td className="fk-points">{got !== undefined ? `+${formatPoints(got)}` : info.points()}</td>
             </tr>
