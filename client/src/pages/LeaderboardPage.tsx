@@ -4,6 +4,7 @@ import { Medal, Trophy } from 'lucide-react';
 import { useEffect, useState } from 'react';
 import { Link } from 'react-router';
 import { Avatar } from '../components/Avatar';
+import { PlayerTitle } from '../components/PlayerTitle';
 import { LevelBadge, LevelBar } from '../components/Level';
 import { findGame, onlineGameList } from '../games';
 import { tError, tr } from '../i18n';
@@ -89,7 +90,8 @@ export function LeaderboardPage() {
                     <td>{i < 3 ? <Medal size={20} className={`medal medal-${i + 1}`} /> : i + 1}</td>
                     <td>
                       <span className="player-cell">
-                        <Avatar id={r.avatar} name={r.name} size={28} /> {r.name} <LevelBadge level={r.level} />
+                        <Avatar id={r.avatar} name={r.name} size={28} frame={r.frame} /> {r.name} <LevelBadge level={r.level} />{' '}
+                        <PlayerTitle id={r.title} />
                       </span>
                     </td>
                     <td><b>{r.points}</b></td>
