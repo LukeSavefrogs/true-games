@@ -1,10 +1,10 @@
 import { ph, t } from '@lingui/core/macro';
 import { hangmanLetter, HANGMAN_ALPHABET, HANGMAN_MAX_MISSES } from '@veroplay/shared';
-import { useEffect } from 'react';
+import { useEffect, type CSSProperties } from 'react';
 
 /** The word as dashes, with the letters found so far (null = hidden). */
 export function HangmanWord({ revealed, word, over = false }: { revealed: (string | null)[]; word?: string | null; over?: boolean }) {
-  // Splits into words, so a word never wraps in the middle.
+  // Splits into words, so a word wraps in the middle only when it cannot fit on one line.
   const groups: { ch: string | null; full: string | null }[][] = [[]];
   revealed.forEach((ch, i) => {
     const full = word ? [...word][i] : null;
@@ -13,7 +13,7 @@ export function HangmanWord({ revealed, word, over = false }: { revealed: (strin
   });
   const longest = Math.max(...groups.map((g) => g.length));
   return (
-    <div className={`hm-word ${longest > 9 ? 'long' : ''}`} aria-label={t`Parola da indovinare`}>
+    <div className="hm-word" style={{ '--letters': longest } as CSSProperties} aria-label={t`Parola da indovinare`}>
       {groups.map((g, i) => (
         <span key={i} className="hm-word-group">
           {g.map(({ ch, full }, j) =>
