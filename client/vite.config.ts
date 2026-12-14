@@ -31,8 +31,10 @@ export default defineConfig({
         start_url: '/',
       },
       workbox: {
-        // Card pictures and fonts too, so the games work offline.
-        globPatterns: ['**/*.{js,css,html,svg,png,ico,webp,woff2}'],
+        // Card pictures, fonts and sounds too, so the games work offline.
+        globPatterns: ['**/*.{js,css,html,svg,png,ico,webp,woff2,mp3}'],
+        // The background music is big and off by default: downloaded only when turned on.
+        globIgnores: ['**/music-*.mp3'],
         navigateFallbackDenylist: [/^\/socket\.io/, /^\/health/],
       },
     }),

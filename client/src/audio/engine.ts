@@ -56,7 +56,10 @@ function unlock() {
     if (!engine) return;
     apply();
   }
-  void engine.ctx.resume().catch(() => {});
+  void engine.ctx
+    .resume()
+    .then(() => readyListeners.forEach((l) => l()))
+    .catch(() => {});
   // iOS starts the output only after something actually plays in the gesture.
   const silence = engine.ctx.createBufferSource();
   silence.buffer = engine.ctx.createBuffer(1, 1, engine.ctx.sampleRate);
@@ -87,13 +90,9 @@ export function onAudioState(listener: () => void): () => void {
   return () => void readyListeners.delete(listener);
 }
 
-let noise: AudioBuffer | null = null;
-
-/** One second of white noise, shared by every rustle, splash and blast. */
-export function noiseBuffer(ctx: AudioContext): AudioBuffer {
-  if (noise?.sampleRate === ctx.sampleRate) return noise;
-  const buffer = ctx.createBuffer(1, ctx.sampleRate, ctx.sampleRate);
-  const data = buffer.getChannelData(0);
-  for (let i = 0; i < data.length; i++) data[i] = Math.random() * 2 - 1;
-  return (noise = buffer);
+/** Downloads and decodes a sound file. */
+export async function loadBuffer(ctx: AudioContext, url: string): Promise<AudioBuffer> {
+  const res = await fetch(url);
+  if (!res.ok) throw new Error(`${url}: ${res.status}`);
+  return ctx.decodeAudioData(await res.arrayBuffer());
 }
