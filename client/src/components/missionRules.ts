@@ -1,6 +1,6 @@
 import type { MessageDescriptor } from '@lingui/core';
 import { msg, ph, plural, t } from '@lingui/core/macro';
-import type { Goal, SoloGameId } from '@veroplay/shared';
+import type { Goal, SoloResultGameId } from '@veroplay/shared';
 import { findGame } from '../games';
 import { tr } from '../i18n';
 import { formatMinutes } from './unlock';
@@ -21,10 +21,10 @@ const gameName = (id: string) => {
 
 /**
  * How each single-player game names its score and levels in missions. Every
- * game in SOLO_GAMES needs a line here.
+ * game in SOLO_RESULT_GAMES needs a line here.
  */
 const SOLO_TEXTS: Record<
-  SoloGameId,
+  SoloResultGameId,
   { total: (n: number) => string; best: (n: number) => string; levels: Record<string, MessageDescriptor> }
 > = {
   snake: {
@@ -37,10 +37,15 @@ const SOLO_TEXTS: Record<
     best: (n) => plural(n, { one: 'trova # numero in una partita', other: 'trova # numeri in una partita' }),
     levels: { easy: msg`Facile`, medium: msg`Medio`, hard: msg`Difficile`, master: msg`Master` },
   },
+  solitaire: {
+    total: (n) => plural(n, { one: 'metti # carta sulle scale in totale', other: 'metti # carte sulle scale in totale' }),
+    best: (n) => plural(n, { one: 'metti # carta sulle scale in una partita', other: 'metti # carte sulle scale in una partita' }),
+    levels: { 1: msg`pescando 1 carta`, 3: msg`pescando 3 carte` },
+  },
 };
 
 /** " (Difficile)": the level a mission asks for, if any. */
-const levelSuffix = (gameId: SoloGameId, level?: string) => {
+const levelSuffix = (gameId: SoloResultGameId, level?: string) => {
   const name = level ? SOLO_TEXTS[gameId].levels[level] : undefined;
   return name ? ` (${tr(name)})` : '';
 };
@@ -73,8 +78,8 @@ export function missionText(goal: Goal): string {
       return plural(goal.count, { one: 'Completa # missione giornaliera', other: 'Completa # missioni giornaliere' });
     case 'soloGames':
       return goal.won
-        ? t`${ph({ game: gameName(goal.gameId) })}: ${plural(goal.count, { one: 'vinci # partita', other: 'vinci # partite' })}`
-        : t`${ph({ game: gameName(goal.gameId) })}: ${plural(goal.count, { one: 'gioca # partita', other: 'gioca # partite' })}`;
+        ? t`${ph({ game: gameName(goal.gameId) })}: ${plural(goal.count, { one: 'vinci # partita', other: 'vinci # partite' })}${ph({ level: levelSuffix(goal.gameId, goal.level) })}`
+        : t`${ph({ game: gameName(goal.gameId) })}: ${plural(goal.count, { one: 'gioca # partita', other: 'gioca # partite' })}${ph({ level: levelSuffix(goal.gameId, goal.level) })}`;
     case 'soloPlaytime':
       return t`${ph({ game: gameName(goal.gameId) })}: gioca per ${ph({ time: formatMinutes(goal.minutes) })}`;
     case 'soloScore':
