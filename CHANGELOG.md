@@ -82,6 +82,9 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Fixed
 
+- "Invite friends" window (#125): friends' names were centered instead
+  of sitting next to the avatar, above their status. Windows now keep
+  their text aligned to the left wherever they open.
 - Favorites sometimes missing when opening the app (#120): if the
   database was still waking up, the app connected as a guest, with no
   starred games. The server now tries again before giving up, and finds
