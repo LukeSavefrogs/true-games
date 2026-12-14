@@ -1,0 +1,82 @@
+/* Burraco: French cards (from Kaboo) on the pastel watercolor theme. */
+.bu-area { --card-w: 46px; width: 100%; }
+.bu-root { display: contents; }
+
+.bu-table {
+  display: flex; flex-direction: column; align-items: stretch; gap: 0.8rem; width: 100%;
+  padding: 0.8rem 0.6rem; background: var(--bg-2); box-sizing: border-box; border-radius: 16px;
+}
+
+/* Teams and their melds */
+.bu-team {
+  padding: 0.5rem; border-radius: 12px; border: 2px solid color-mix(in srgb, var(--team) 35%, transparent);
+  background: color-mix(in srgb, var(--team) 8%, transparent); --card-w: 36px;
+}
+.bu-team.mine { --card-w: 40px; }
+.bu-team-head { display: flex; flex-wrap: wrap; align-items: center; gap: 0.6rem; margin-bottom: 0.4rem; font-size: 0.9rem; }
+.bu-team-head b { color: var(--team); }
+.bu-took {
+  display: inline-flex; align-items: center; gap: 0.2rem; padding: 0.05rem 0.45rem; border-radius: 999px;
+  background: var(--card); color: var(--muted); font-size: 0.78rem;
+}
+.bu-melds { display: flex; flex-wrap: wrap; gap: 0.5rem 0.8rem; min-height: calc(var(--card-w) * 1.4); align-items: flex-start; }
+.bu-meld {
+  position: relative; display: inline-flex; flex-direction: column; align-items: flex-start; gap: 0.15rem;
+  padding: 0.2rem; border: 2px solid transparent; border-radius: 10px; background: none; font: inherit; color: inherit;
+}
+button.bu-meld { cursor: pointer; border-color: var(--text); animation: kb-nudge 1.4s ease-in-out infinite; }
+.bu-meld.touched { box-shadow: 0 0 0 3px color-mix(in srgb, var(--gold) 70%, transparent); }
+.bu-fan { display: inline-flex; }
+.bu-fan > .kb-card + .kb-card { margin-left: calc(var(--card-w) * -0.55); }
+.bu-wild { box-shadow: 0 0 0 2px var(--gold), 0 2px 4px rgb(45 40 67 / 0.25); }
+.bu-badge {
+  font-style: normal; font-weight: 800; font-size: 0.68rem; padding: 0.05rem 0.4rem; border-radius: 6px;
+  color: var(--on-accent); background: var(--muted);
+}
+.bu-badge.clean { background: var(--gold); }
+
+/* Deck, discards, pozzetti */
+.bu-center { display: flex; align-items: flex-end; justify-content: center; gap: 1rem; flex-wrap: wrap; --card-w: 48px; }
+.bu-discards {
+  display: flex; flex-direction: column; align-items: center; gap: 0.3rem; max-width: 100%;
+  background: none; border: none; padding: 0; font: inherit; color: inherit; cursor: pointer;
+}
+.bu-discards:disabled { cursor: default; }
+.bu-discards .bu-fan { flex-wrap: wrap; max-width: min(70vw, 420px); row-gap: 0.3rem; }
+.bu-discards:not(:disabled) .bu-fan { outline: 3px solid var(--text); outline-offset: 3px; border-radius: 6px; animation: kb-nudge 1.4s ease-in-out infinite; }
+.bu-pozzetti { display: flex; flex-direction: column; align-items: center; gap: 0.3rem; }
+.bu-stack { display: inline-flex; }
+.bu-stack > .kb-card + .kb-card { margin-left: calc(var(--card-w) * -0.8); transform: rotate(6deg); }
+
+/* Hand */
+.bu-hand-area { display: flex; flex-direction: column; align-items: center; gap: 0.5rem; width: 100%; --card-w: 54px; }
+.bu-hand { display: flex; flex-wrap: wrap; justify-content: center; row-gap: 0.4rem; padding-top: 10px; max-width: 100%; }
+.bu-card {
+  padding: 0; border: 0; background: none; border-radius: calc(var(--card-w) * 0.12);
+  margin-left: calc(var(--card-w) * -0.42); transition: transform 0.15s;
+}
+.bu-card:first-child { margin-left: 0; }
+.bu-card:not(:disabled) { cursor: pointer; }
+.bu-card:not(:disabled):hover { transform: translateY(-4px); }
+.bu-card.on { transform: translateY(-10px); }
+.bu-card.on .kb-card { box-shadow: 0 0 0 3px var(--gold), 0 4px 8px rgb(45 40 67 / 0.3); }
+.bu-card.picked .kb-card { outline: 2px dashed var(--muted); outline-offset: 1px; }
+
+/* Scores of the hand */
+.bu-summary { display: flex; flex-direction: column; align-items: center; gap: 0.6rem; }
+.bu-summary th[scope='row'] { text-align: left; font-size: 0.85rem; }
+.bu-strong td, .bu-strong th { font-weight: 800; border-top: 1px solid var(--line); }
+
+/* Rules */
+.bu-rules-cards { --card-w: 34px !important; gap: 0 !important; }
+.bu-rules-cards > .kb-card + .kb-card { margin-left: -12px; }
+
+@media (max-width: 420px) {
+  .bu-hand-area { --card-w: 46px; }
+  .bu-team { --card-w: 30px; }
+  .bu-team.mine { --card-w: 34px; }
+  .bu-center { --card-w: 40px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  button.bu-meld, .bu-discards .bu-fan { animation: none !important; }
+}
