@@ -12,6 +12,7 @@ import { useAccount } from '../net/account';
 import { leaveIdleRoom } from '../net/activeGame';
 import { request } from '../net/socket';
 import { getName, saveName } from '../net/storage';
+import { useSuspendedConfirm } from '../components/SuspendedGuard';
 
 const MODES: Record<string, { label: MessageDescriptor; icon: LucideIcon }> = {
   local: { label: msg`Sullo stesso dispositivo`, icon: Users },
@@ -28,6 +29,8 @@ export function GamePage() {
   // With an account you always play as your username.
   const name = account ? account.username : guestName;
   const [code, setCode] = useState('');
+  // Creating a room ends the single-player games left halfway, once confirmed.
+  const suspended = useSuspendedConfirm();
   const [error, setError] = useState<string | null>(null);
   const [busy, setBusy] = useState(false);
 
@@ -116,7 +119,7 @@ export function GamePage() {
               <input id="name" value={guestName} maxLength={20} onChange={(e) => setName(e.target.value)} />
             </>
           )}
-          <button className="btn primary" onClick={create} disabled={!name.trim() || busy}>
+          <button className="btn primary" onClick={() => suspended.ask(() => void create())} disabled={!name.trim() || busy}>
             {t`Crea una stanza`}
           </button>
           <form className="row" onSubmit={join}>
@@ -143,6 +146,7 @@ export function GamePage() {
           {error && <p className="error">{error}</p>}
         </section>
       )}
+      {suspended.dialog}
     </>
   );
 }

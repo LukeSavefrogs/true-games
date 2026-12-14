@@ -12,6 +12,7 @@ import './styles.css';
 import './install';
 import { i18n, initI18n } from './i18n';
 import { loadAccount } from './net/account';
+import { loadCatalogPrefs } from './net/catalog';
 import { applyTheme, getThemePref } from './theme';
 
 applyTheme(getThemePref());
@@ -19,6 +20,8 @@ startAudio();
 await initI18n();
 // After the language, so errors (e.g. server unreachable) can be translated.
 void loadAccount();
+// The loading screen waits for the favorites too (they also settle the player's identity).
+void loadCatalogPrefs();
 
 createRoot(document.getElementById('root')!).render(
   <StrictMode>
