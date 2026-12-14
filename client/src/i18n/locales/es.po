@@ -2415,50 +2415,50 @@ msgid "Ognuno ha un mare di <0>10×10</0> caselle, con le colonne da A a J e le 
 msgstr "Cada jugador tiene un mar de <0>10×10</0> casillas, con columnas de la A a la J y filas del 1 al 10, y una flota de cinco barcos de {fleet} casillas."
 
 #: src/games/battleship/BattleshipRules.tsx:34
-msgid "Prima della battaglia ognuno <0>schiera la flotta</0> di nascosto: scegli una nave, tocca la casella dove va la prua; il pulsante <1>Orizzontale</1>/<2>Verticale</2> la ruota. Le navi non possono uscire dalla griglia né sovrapporsi. Chi ha fretta usa <3>Posizionamento casuale</3>."
-msgstr "Antes de la batalla cada uno <0>despliega su flota</0> en secreto: elige un barco y toca la casilla de la proa; el botón <1>Horizontal</1>/<2>Vertical</2> lo gira. Los barcos no pueden salir de la cuadrícula ni superponerse. Si tienes prisa, usa <3>Colocación aleatoria</3>."
+msgid "Prima della battaglia ognuno <0>schiera la flotta</0> di nascosto: scegli una nave e tocca la casella dove va la prua, oppure <1>trascinala</1> sul mare (anche per spostarla). Il pulsante <2>Orizzontale</2>/<3>Verticale</3> o un <4>doppio tocco</4> sulla nave la ruota. Le navi non possono uscire dalla griglia né sovrapporsi. Chi ha fretta usa <5>Posizionamento casuale</5>."
+msgstr "Antes de la batalla cada uno <0>despliega su flota</0> en secreto: elige un barco y toca la casilla de la proa, o <1>arrástralo</1> al mar (también para moverlo). El botón <2>Horizontal</2>/<3>Vertical</3> o un <4>doble toque</4> en el barco lo gira. Los barcos no pueden salir de la cuadrícula ni superponerse. Si tienes prisa, usa <5>Colocación aleatoria</5>."
 
-#: src/games/battleship/BattleshipRules.tsx:40
+#: src/games/battleship/BattleshipRules.tsx:41
 msgid "Una flotta schierata: le navi stanno in orizzontale o in verticale."
 msgstr "Una flota desplegada: los barcos van en horizontal o en vertical."
 
-#: src/games/battleship/BattleshipRules.tsx:44
+#: src/games/battleship/BattleshipRules.tsx:45
 msgid "Oltre al <0>mare aperto</0> ci sono mappe con delle <1>isole</1>: sulla terraferma non si possono mettere navi né sparare. La mappa si sceglie prima della partita, oppure si lascia scegliere al caso."
 msgstr "Además del <0>mar abierto</0> hay mapas con <1>islas</1>: en tierra firme no se pueden colocar barcos ni disparar. El mapa se elige antes de la partida, o se deja al azar."
 
-#: src/games/battleship/BattleshipRules.tsx:49
+#: src/games/battleship/BattleshipRules.tsx:50
 msgid "Due mappe con isole: la terraferma (in giallo) è uguale per tutti e due i giocatori."
 msgstr "Dos mapas con islas: la tierra firme (en amarillo) es igual para los dos jugadores."
 
-#: src/games/battleship/BattleshipRules.tsx:54
+#: src/games/battleship/BattleshipRules.tsx:55
 msgid "Poi, a turno, si spara toccando una casella del mare avversario: se c'è una nave è <0>colpito</0> (✕), altrimenti è <1>acqua</1> (•). Quando tutte le caselle di una nave sono colpite, la nave è <2>affondata</2>."
 msgstr "Luego, por turnos, se dispara tocando una casilla del mar rival: si hay un barco es <0>tocado</0> (✕), si no es <1>agua</1> (•). Cuando todas las casillas de un barco están tocadas, el barco está <2>hundido</2>."
 
-#: src/games/battleship/BattleshipRules.tsx:60
+#: src/games/battleship/BattleshipRules.tsx:61
 msgid "Colpito, colpito... e affondata!"
 msgstr "Tocado, tocado... ¡y hundido!"
 
-#: src/games/battleship/BattleshipRules.tsx:65
+#: src/games/battleship/BattleshipRules.tsx:66
 msgid "Prima della partita si scelgono anche le regole:"
 msgstr "Antes de la partida también se eligen las reglas:"
 
-#: src/games/battleship/BattleshipRules.tsx:68
+#: src/games/battleship/BattleshipRules.tsx:69
 msgid "<0>Tiro extra su colpo a segno</0> (attivo di base): chi colpisce una nave spara ancora, finché non fa acqua. Se è spento, si spara un colpo a testa."
 msgstr "<0>Disparo extra al acertar</0> (activo por defecto): quien acierta a un barco vuelve a disparar, hasta que falla. Si está desactivado, se dispara una vez cada uno."
 
-#: src/games/battleship/BattleshipRules.tsx:74
+#: src/games/battleship/BattleshipRules.tsx:75
 msgid "<0>Nascondi le navi rimaste</0>: di solito si vede quali navi dell'avversario sono ancora a galla; con questa regola si vede solo quante sono, e quando una nave affonda non si sa quale."
 msgstr "<0>Ocultar los barcos restantes</0>: normalmente se ve qué barcos del rival siguen a flote; con esta regla solo se ve cuántos son, y cuando un barco se hunde no se sabe cuál."
 
-#: src/games/battleship/BattleshipRules.tsx:80
+#: src/games/battleship/BattleshipRules.tsx:81
 msgid "<0>Tempo</0>: senza limiti, oppure pochi secondi per ogni tiro. Se finiscono, si spara in una casella a caso; anche per schierare la flotta ci sono {placeSeconds} secondi, poi le navi vengono messe a caso."
 msgstr "<0>Tiempo</0>: sin límite, o pocos segundos por disparo. Si se acaba, se dispara a una casilla al azar; para desplegar la flota también hay {placeSeconds} segundos, luego los barcos se colocan al azar."
 
-#: src/games/battleship/BattleshipRules.tsx:90
+#: src/games/battleship/BattleshipRules.tsx:91
 msgid "Vince chi affonda per primo tutte e cinque le navi dell'avversario."
 msgstr "Gana quien hunde primero los cinco barcos del rival."
 
-#: src/games/battleship/BattleshipRules.tsx:91
+#: src/games/battleship/BattleshipRules.tsx:92
 msgid "Online la vittoria fa guadagnare punti in classifica; le partite contro il computer sono solo allenamento."
 msgstr "En línea, ganar da puntos en la clasificación; las partidas contra el ordenador son solo entrenamiento."
 
@@ -2535,75 +2535,75 @@ msgstr "Mar de {name}"
 msgid "La tua flotta"
 msgstr "Tu flota"
 
-#: src/games/battleship/FleetPlacement.tsx:88
+#: src/games/battleship/FleetPlacement.tsx:252
 msgid "Schiera la tua flotta"
 msgstr "Despliega tu flota"
 
-#: src/games/battleship/FleetPlacement.tsx:91
-msgid "Tocca una nave per spostarla, poi conferma."
-msgstr "Toca un barco para moverlo y luego confirma."
+#: src/games/battleship/FleetPlacement.tsx:255
+msgid "Trascina o tocca una nave per spostarla, doppio tocco per ruotarla, poi conferma."
+msgstr "Arrastra o toca un barco para moverlo, doble toque para girarlo, y luego confirma."
 
-#: src/games/battleship/FleetPlacement.tsx:92
-msgid "Scegli una nave e tocca la casella dove va la prua. Non si può mettere sulle isole."
-msgstr "Elige un barco y toca la casilla de la proa. No se puede poner en las islas."
+#: src/games/battleship/FleetPlacement.tsx:256
+msgid "Scegli una nave e tocca dove va la prua, oppure trascinala sul mare; doppio tocco per ruotarla. Non si può mettere sulle isole."
+msgstr "Elige un barco y toca la casilla de la proa, o arrástralo al mar; doble toque para girarlo. No se puede poner en las islas."
 
-#: src/games/battleship/FleetPlacement.tsx:94
+#: src/games/battleship/FleetPlacement.tsx:258
 msgid "Le tue navi"
 msgstr "Tus barcos"
 
-#: src/games/battleship/FleetPlacement.tsx:101
+#: src/games/battleship/FleetPlacement.tsx:266
 msgid "{size, plural, one {Nave da # casella} other {Nave da # caselle}}"
 msgstr "{size, plural, one {Barco de # casilla} other {Barco de # casillas}}"
 
-#: src/games/battleship/FleetPlacement.tsx:116
+#: src/games/battleship/FleetPlacement.tsx:282
 msgid "Il tuo mare"
 msgstr "Tu mar"
 
-#: src/games/battleship/FleetPlacement.tsx:120
+#: src/games/battleship/FleetPlacement.tsx:287
 msgid "Verticale"
 msgstr "Vertical"
 
-#: src/games/battleship/FleetPlacement.tsx:120
+#: src/games/battleship/FleetPlacement.tsx:287
 msgid "Orizzontale"
 msgstr "Horizontal"
 
-#: src/games/battleship/FleetPlacement.tsx:123
+#: src/games/battleship/FleetPlacement.tsx:290
 msgid "Posizionamento casuale"
 msgstr "Colocación aleatoria"
 
-#: src/games/battleship/FleetPlacement.tsx:126
+#: src/games/battleship/FleetPlacement.tsx:293
 msgid "Svuota"
 msgstr "Vaciar"
 
-#: src/games/battleship/FleetPlacement.tsx:130
+#: src/games/battleship/FleetPlacement.tsx:297
 msgid "Conferma la flotta"
 msgstr "Confirmar la flota"
 
-#: src/games/battleship/SeaGrid.tsx:117
+#: src/games/battleship/SeaGrid.tsx:118
 msgid "terraferma"
 msgstr "tierra firme"
 
-#: src/games/battleship/SeaGrid.tsx:120
+#: src/games/battleship/SeaGrid.tsx:121
 msgid "affondata"
 msgstr "hundido"
 
-#: src/games/battleship/SeaGrid.tsx:121
+#: src/games/battleship/SeaGrid.tsx:122
 msgid "colpito"
 msgstr "tocado"
 
-#: src/games/battleship/SeaGrid.tsx:123
+#: src/games/battleship/SeaGrid.tsx:124
 msgid "acqua"
 msgstr "agua"
 
-#: src/games/battleship/SeaGrid.tsx:125
+#: src/games/battleship/SeaGrid.tsx:126
 msgid "nave"
 msgstr "barco"
 
-#: src/games/battleship/SeaGrid.tsx:127
+#: src/games/battleship/SeaGrid.tsx:128
 msgid "{name}: {state}"
 msgstr "{name}: {state}"
 
-#: src/games/battleship/SeaGrid.tsx:164
+#: src/games/battleship/SeaGrid.tsx:166
 msgid "Navi rimaste: {n}"
 msgstr "Barcos restantes: {n}"
 

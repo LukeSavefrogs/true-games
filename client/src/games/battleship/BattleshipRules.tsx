@@ -32,9 +32,10 @@ export function BattleshipRules() {
           </p>
           <p>
             <Trans>
-              Prima della battaglia ognuno <b>schiera la flotta</b> di nascosto: scegli una nave, tocca la casella dove
-              va la prua; il pulsante <b>Orizzontale</b>/<b>Verticale</b> la ruota. Le navi non possono uscire dalla
-              griglia né sovrapporsi. Chi ha fretta usa <b>Posizionamento casuale</b>.
+              Prima della battaglia ognuno <b>schiera la flotta</b> di nascosto: scegli una nave e tocca la casella
+              dove va la prua, oppure <b>trascinala</b> sul mare (anche per spostarla). Il pulsante{' '}
+              <b>Orizzontale</b>/<b>Verticale</b> o un <b>doppio tocco</b> sulla nave la ruota. Le navi non possono
+              uscire dalla griglia né sovrapporsi. Chi ha fretta usa <b>Posizionamento casuale</b>.
             </Trans>
           </p>
           <RulesExample caption={t`Una flotta schierata: le navi stanno in orizzontale o in verticale.`}>
