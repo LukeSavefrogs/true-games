@@ -1,6 +1,6 @@
 import { createHash, randomBytes, scrypt as scryptCb, timingSafeEqual, type ScryptOptions } from 'node:crypto';
 import express, { type Request, type Response } from 'express';
-import { getAvatar, isLang, isUnlocked, msg, type Account } from '@veroplay/shared';
+import { getAvatar, getFrame, getTitle, isLang, isRewardUnlocked, isUnlocked, msg, type Account, type MsgParams } from '@veroplay/shared';
 import {
   accountById,
   accountByLogin,
@@ -12,6 +12,8 @@ import {
   playerProgress,
   renameAccount,
   setAvatar,
+  setReward,
+  playerLevel,
   setLang,
   sessionUser,
 } from './db';
@@ -128,7 +130,8 @@ function bearer(req: Request) {
   return isValidToken(token) ? token : null;
 }
 
-const fail = (res: Response, status: number, error: string) => res.status(status).json({ ok: false, error });
+const fail = (res: Response, status: number, error: string, params?: MsgParams) =>
+  res.status(status).json({ ok: false, error, ...(params && { params }) });
 
 export const authRouter = express.Router();
 authRouter.use(express.json({ limit: '10kb' }));
@@ -199,8 +202,8 @@ authRouter.post('/login', async (req, res) => {
 
   const token = randomBytes(32).toString('hex');
   await addSession(sha256(token), account.id);
-  const { username, email, avatar, lang, createdAt } = account;
-  res.json({ ok: true, token, account: { username, email, avatar, lang, createdAt } satisfies Account });
+  const { username, email, avatar, title, frame, lang, createdAt } = account;
+  res.json({ ok: true, token, account: { username, email, avatar, title, frame, lang, createdAt } satisfies Account });
 });
 
 /** Changes the username of the logged-in account; the new one must be free. */
@@ -241,6 +244,26 @@ authRouter.post('/avatar', async (req, res) => {
   await setAvatar(userId, avatar?.id ?? null);
   res.json({ ok: true, account: { ...account, avatar: avatar?.id ?? null } satisfies Account });
 });
+
+/** Equips a title or a frame unlocked by the player's level (null for none). */
+for (const kind of ['title', 'frame'] as const) {
+  authRouter.post(`/${kind}`, async (req, res) => {
+    const token = bearer(req);
+    const userId = token ? await sessionUser(sha256(token)) : null;
+    const account = userId ? await accountById(userId) : null;
+    if (!userId || !account) return fail(res, 401, msg('Devi accedere per personalizzare il profilo'));
+
+    const id: unknown = req.body?.[kind];
+    const find = kind === 'title' ? getTitle : getFrame;
+    const reward = id === null ? null : typeof id === 'string' ? find(id) : undefined;
+    if (reward === undefined) return fail(res, 400, kind === 'title' ? msg('Titolo sconosciuto') : msg('Cornice sconosciuta'));
+    if (reward && !isRewardUnlocked(reward, await playerLevel(userId))) {
+      return fail(res, 403, msg('Raggiungi il livello {level} per sbloccarlo'), { level: reward.level });
+    }
+    await setReward(userId, kind, reward?.id ?? null);
+    res.json({ ok: true, account: { ...account, [kind]: reward?.id ?? null } satisfies Account });
+  });
+}
 
 /** Saves the language of the site. */
 authRouter.post('/lang', async (req, res) => {

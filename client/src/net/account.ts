@@ -96,6 +96,14 @@ export async function changeAvatar(avatar: string | null): Promise<Result> {
   return { ok: true };
 }
 
+/** Wears an unlocked title or frame (null for none). */
+export async function changeReward(kind: 'title' | 'frame', id: string | null): Promise<Result> {
+  const res = await api<{ account: Account }>(kind, { [kind]: id });
+  if (!res.ok) return res;
+  set({ status: 'ready', account: res.account });
+  return { ok: true };
+}
+
 /**
  * Changes the language of the site: on this browser right away and, when
  * logged in, also on the account.
