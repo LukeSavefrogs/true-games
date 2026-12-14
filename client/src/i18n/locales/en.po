@@ -2005,6 +2005,7 @@ msgstr "Challenge {name}"
 #: src/components/RoomInvites.tsx:44
 #: src/components/RulesButton.tsx:34
 #: src/games/scopa/ScopaTable.tsx:333
+#: src/games/snake/SnakeCollection.tsx:82
 msgid "Chiudi"
 msgstr "Close"
 
@@ -2156,6 +2157,7 @@ msgid "In singolo"
 msgstr "Single-player"
 
 #: src/components/Missions.tsx:72
+#: src/games/snake/SnakeCollection.tsx:117
 msgid "Missioni"
 msgstr "Missions"
 
@@ -2469,7 +2471,8 @@ msgstr "{n, plural, one {eat # fruit in one game} other {eat # fruits in one gam
 #: src/components/missionRules.ts:38
 #: src/games/airhockey/AirHockeyLocal.tsx:23
 #: src/games/kaboo/KabooLocal.tsx:25
-#: src/games/snake/SnakeLocal.tsx:34
+#: src/games/snake/SnakeCollection.tsx:18
+#: src/games/snake/SnakeLocal.tsx:39
 #: src/games/solitaire/SolitaireLocal.tsx:25
 #: src/games/sudoku/SudokuLocal.tsx:33
 msgid "Facile"
@@ -2479,7 +2482,8 @@ msgstr "Easy"
 #: src/components/missionRules.ts:38
 #: src/games/airhockey/AirHockeyLocal.tsx:24
 #: src/games/kaboo/KabooLocal.tsx:25
-#: src/games/snake/SnakeLocal.tsx:35
+#: src/games/snake/SnakeCollection.tsx:19
+#: src/games/snake/SnakeLocal.tsx:40
 #: src/games/solitaire/SolitaireLocal.tsx:26
 #: src/games/sudoku/SudokuLocal.tsx:34
 msgid "Medio"
@@ -2489,14 +2493,16 @@ msgstr "Medium"
 #: src/components/missionRules.ts:38
 #: src/games/airhockey/AirHockeyLocal.tsx:25
 #: src/games/kaboo/KabooLocal.tsx:25
-#: src/games/snake/SnakeLocal.tsx:36
+#: src/games/snake/SnakeCollection.tsx:20
+#: src/games/snake/SnakeLocal.tsx:41
 #: src/games/solitaire/SolitaireLocal.tsx:27
 #: src/games/sudoku/SudokuLocal.tsx:35
 msgid "Difficile"
 msgstr "Hard"
 
 #: src/components/missionRules.ts:33
-#: src/games/snake/SnakeLocal.tsx:33
+#: src/games/snake/SnakeCollection.tsx:17
+#: src/games/snake/SnakeLocal.tsx:38
 msgid "Classica"
 msgstr "Classic"
 
@@ -2630,7 +2636,7 @@ msgstr "Difficulty"
 #: src/games/hangman/HangmanLocal.tsx:38
 #: src/games/memory/MemoryLocal.tsx:60
 #: src/games/rps/RpsLocal.tsx:25
-#: src/games/snake/SnakeLocal.tsx:96
+#: src/games/snake/SnakeLocal.tsx:133
 #: src/games/solitaire/SolitaireLocal.tsx:50
 #: src/games/sudoku/SudokuLocal.tsx:148
 msgid "Inizia"
@@ -4924,7 +4930,7 @@ msgid "Tavolo vuoto"
 msgstr "Empty table"
 
 #: src/games/rubamazzo/RubamazzoTable.tsx:260
-#: src/games/snake/SnakeLocal.tsx:278
+#: src/games/snake/SnakeLocal.tsx:334
 #: src/games/sudoku/SudokuLocal.tsx:326
 msgid "Partita finita"
 msgstr "Game over"
@@ -5447,99 +5453,158 @@ msgstr "Points: more than 20 cards, more than 5 coins, settebello, primiera (you
 msgid "Punti: più di 20 carte, più di 5 denari, settebello, primiera (serve almeno una carta per seme) e ogni scopa. Vince chi arriva per primo a {target}; se si è pari si continua."
 msgstr "Points: more than 20 cards, more than 5 coins, settebello, primiera (you need at least one card of each suit) and every sweep. The first to reach {target} wins; on a tie, play goes on."
 
-#: src/games/snake/SnakeLocal.tsx:40
+#. placeholder {0}: goal.count
+#: src/games/snake/SnakeCollection.tsx:27
+msgid "{0, plural, one {Gioca # partita} other {Gioca # partite}}"
+msgstr "{0, plural, one {Play # game} other {Play # games}}"
+
+#. placeholder {0}: goal.count
+#: src/games/snake/SnakeCollection.tsx:29
+msgid "{0, plural, one {Mangia # frutto in totale} other {Mangia # frutti in totale}}"
+msgstr "{0, plural, one {Eat # fruit in total} other {Eat # fruits in total}}"
+
+#. placeholder {0}: goal.count
+#. placeholder {1}: SPEED_NAMES[goal.speed]()
+#: src/games/snake/SnakeCollection.tsx:32
+msgid "Mangia {0} frutti in una partita a velocità {1}"
+msgstr "Eat {0} fruits in one game at {1} speed"
+
+#. placeholder {0}: goal.count
+#: src/games/snake/SnakeCollection.tsx:33
+msgid "{0, plural, one {Mangia # frutto in una partita} other {Mangia # frutti in una partita}}"
+msgstr "{0, plural, one {Eat # fruit in one game} other {Eat # fruits in one game}}"
+
+#. placeholder {0}: formatMinutes(Math.round(goal.seconds / 60))
+#: src/games/snake/SnakeCollection.tsx:35
+msgid "Resisti {0} in una partita"
+msgstr "Survive {0} in one game"
+
+#: src/games/snake/SnakeCollection.tsx:120
+msgid "Skin"
+msgstr "Skins"
+
+#: src/games/snake/SnakeCollection.tsx:125
+msgid "Missioni di Snake"
+msgstr "Snake missions"
+
+#: src/games/snake/SnakeCollection.tsx:126
+msgid "Sfide di Snake, salvate su questo dispositivo: non danno punti, ma ognuna sblocca una skin per il serpente."
+msgstr "Snake challenges, saved on this device: they give no points, but each one unlocks a skin for the snake."
+
+#: src/games/snake/SnakeCollection.tsx:137
+msgid "Fatta"
+msgstr "Done"
+
+#: src/games/snake/SnakeCollection.tsx:148
+msgid "Premio"
+msgstr "Reward"
+
+#: src/games/snake/SnakeCollection.tsx:161
+msgid "Skin del serpente"
+msgstr "Snake skins"
+
+#: src/games/snake/SnakeCollection.tsx:162
+msgid "Completa le missioni di Snake per sbloccare nuove skin."
+msgstr "Complete Snake's missions to unlock new skins."
+
+#: src/games/snake/SnakeLocal.tsx:45
 msgid "Si parte piano e il serpente accelera a ogni frutto."
 msgstr "It starts slow and the snake speeds up with every fruit."
 
-#: src/games/snake/SnakeLocal.tsx:41
+#: src/games/snake/SnakeLocal.tsx:46
 msgid "Velocità lenta e costante per tutta la partita."
 msgstr "Slow, steady speed for the whole game."
 
-#: src/games/snake/SnakeLocal.tsx:42
+#: src/games/snake/SnakeLocal.tsx:47
 msgid "Velocità media e costante per tutta la partita."
 msgstr "Medium, steady speed for the whole game."
 
-#: src/games/snake/SnakeLocal.tsx:43
+#: src/games/snake/SnakeLocal.tsx:48
 msgid "Velocità alta e costante per tutta la partita."
 msgstr "Fast, steady speed for the whole game."
 
-#: src/games/snake/SnakeLocal.tsx:80
+#: src/games/snake/SnakeLocal.tsx:116
 #: src/games/sudoku/SudokuLocal.tsx:127
 msgid "Partita in solitaria"
 msgstr "Solo game"
 
-#: src/games/snake/SnakeLocal.tsx:81
-#: src/games/snake/SnakeLocal.tsx:82
+#: src/games/snake/SnakeLocal.tsx:117
+#: src/games/snake/SnakeLocal.tsx:118
 msgid "Velocità"
 msgstr "Speed"
 
-#: src/games/snake/SnakeLocal.tsx:90
-#: src/games/snake/SnakeLocal.tsx:108
+#: src/games/snake/SnakeLocal.tsx:126
+#: src/games/snake/SnakeLocal.tsx:154
 msgid "Comandi"
 msgstr "Controls"
 
-#: src/games/snake/SnakeLocal.tsx:106
+#: src/games/snake/SnakeLocal.tsx:152
 msgid "Swipe"
 msgstr "Swipe"
 
-#: src/games/snake/SnakeLocal.tsx:106
+#: src/games/snake/SnakeLocal.tsx:152
 msgid "Tasti"
 msgstr "Buttons"
 
-#: src/games/snake/SnakeLocal.tsx:258
+#: src/games/snake/SnakeLocal.tsx:314
 msgid "Frutta"
 msgstr "Fruit"
 
-#: src/games/snake/SnakeLocal.tsx:261
+#: src/games/snake/SnakeLocal.tsx:317
 #: src/games/sudoku/SudokuLocal.tsx:144
 #: src/games/sudoku/SudokuLocal.tsx:314
 msgid "Record"
 msgstr "Record"
 
-#: src/games/snake/SnakeLocal.tsx:278
+#: src/games/snake/SnakeLocal.tsx:334
 #: src/games/sudoku/SudokuLocal.tsx:326
 msgid "Nuovo record!"
 msgstr "New record!"
 
 #. placeholder {0}: state.eaten
-#: src/games/snake/SnakeLocal.tsx:279
+#: src/games/snake/SnakeLocal.tsx:335
 msgid "{0, plural, one {Hai mangiato # frutto} other {Hai mangiato # frutti}}"
 msgstr "{0, plural, one {You ate # fruit} other {You ate # fruits}}"
 
-#: src/games/snake/SnakeLocal.tsx:283
+#. placeholder {0}: newSkins.length
+#: src/games/snake/SnakeLocal.tsx:341
+msgid "{0, plural, one {Nuova skin sbloccata} other {Nuove skin sbloccate}}"
+msgstr "{0, plural, one {New skin unlocked} other {New skins unlocked}}"
+
+#: src/games/snake/SnakeLocal.tsx:346
 msgid "Cambia velocità"
 msgstr "Change speed"
 
-#: src/games/snake/SnakeLocal.tsx:292
+#: src/games/snake/SnakeLocal.tsx:355
 msgid "Direzione"
 msgstr "Direction"
 
-#: src/games/snake/SnakeLocal.tsx:293
+#: src/games/snake/SnakeLocal.tsx:356
 msgid "Su"
 msgstr "Up"
 
-#: src/games/snake/SnakeLocal.tsx:294
+#: src/games/snake/SnakeLocal.tsx:357
 msgid "Sinistra"
 msgstr "Left"
 
-#: src/games/snake/SnakeLocal.tsx:295
+#: src/games/snake/SnakeLocal.tsx:358
 msgid "Destra"
 msgstr "Right"
 
-#: src/games/snake/SnakeLocal.tsx:296
+#: src/games/snake/SnakeLocal.tsx:359
 msgid "Giù"
 msgstr "Down"
 
-#: src/games/snake/SnakeLocal.tsx:303
+#: src/games/snake/SnakeLocal.tsx:366
 #: src/games/sudoku/SudokuLocal.tsx:380
 msgid "1 giocatore · Punti solo con le missioni"
 msgstr "1 player · Points only from missions"
 
-#: src/games/snake/SnakeLocal.tsx:305
+#: src/games/snake/SnakeLocal.tsx:368
 msgid "Scorri sull'arena o usa le frecce per partire"
 msgstr "Swipe on the arena or use the arrow keys to start"
 
-#: src/games/snake/SnakeLocal.tsx:306
+#: src/games/snake/SnakeLocal.tsx:369
 msgid "Premi una freccia per partire"
 msgstr "Press an arrow to start"
 
@@ -5590,6 +5655,50 @@ msgstr "From the {SNAKE_WRAP_AFTER}th fruit the head leaves on the right and com
 #: src/games/snake/SnakeRules.tsx:96
 msgid "Ogni frutto vale un punto: se ne mangi più del tuo <0>record</0>, il nuovo record resta salvato su questo dispositivo. È un gioco per un giocatore: le partite non danno punti in classifica, ma fanno avanzare le missioni in singolo del profilo, che danno punti extra."
 msgstr "Every fruit is worth one point: if you eat more than your <0>record</0>, the new record stays saved on this device. It's a one-player game: games give no leaderboard points, but they advance the single-player missions in your profile, which give extra points."
+
+#: src/games/snake/skins.ts:48
+msgid "Menta"
+msgstr "Mint"
+
+#: src/games/snake/skins.ts:54
+msgid "Corallo"
+msgstr "Coral"
+
+#: src/games/snake/skins.ts:62
+msgid "Oceano"
+msgstr "Ocean"
+
+#: src/games/snake/skins.ts:71
+msgid "Lavanda"
+msgstr "Lavender"
+
+#: src/games/snake/skins.ts:78
+msgid "Ape"
+msgstr "Bee"
+
+#: src/games/snake/skins.ts:95
+msgid "Tigre"
+msgstr "Tiger"
+
+#: src/games/snake/skins.ts:113
+msgid "Notte stellata"
+msgstr "Starry night"
+
+#: src/games/snake/skins.ts:121
+msgid "Drago"
+msgstr "Dragon"
+
+#: src/games/snake/skins.ts:130
+msgid "Fantasma"
+msgstr "Ghost"
+
+#: src/games/snake/skins.ts:138
+msgid "Arcobaleno"
+msgstr "Rainbow"
+
+#: src/games/snake/skins.ts:148
+msgid "Oro"
+msgstr "Gold"
 
 #: src/games/solitaire/SolitaireLocal.tsx:41
 msgid "Velocità del computer"
