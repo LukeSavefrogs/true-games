@@ -1,4 +1,5 @@
 import { t } from '@lingui/core/macro';
+import { useEffect, useRef } from 'react';
 import { sudokuBox, sudokuCol, sudokuLocked, sudokuRow, sudokuWrong, type SudokuState } from '@veroplay/shared';
 
 const DIGITS = [1, 2, 3, 4, 5, 6, 7, 8, 9];
@@ -25,8 +26,16 @@ function cellLabel(state: SudokuState, cell: number) {
 /** The 9×9 grid: highlights the selected cell, its row, column and box, and the same numbers. */
 export function SudokuBoard({ state, selected, onSelect, shake, glow }: Props) {
   const focus = selected === null ? 0 : state.values[selected];
+  const board = useRef<HTMLDivElement>(null);
+  // Roving focus: one Tab stop for the grid, and the focus follows the
+  // selection moved with the arrows (so Enter and screen readers agree).
+  useEffect(() => {
+    const el = board.current;
+    if (selected === null || !el?.contains(document.activeElement)) return;
+    (el.children[selected] as HTMLElement | undefined)?.focus();
+  }, [selected]);
   return (
-    <div className={`sudoku-board${state.over ? ' over' : ''}`} role="group" aria-label={t`Griglia del Sudoku`}>
+    <div ref={board} className={`sudoku-board${state.over ? ' over' : ''}`} role="group" aria-label={t`Griglia del Sudoku`}>
       {state.values.map((v, c) => {
         const classes = ['sudoku-cell'];
         if (sudokuCol(c) % 3 === 2 && sudokuCol(c) < 8) classes.push('edge-r');
@@ -49,6 +58,7 @@ export function SudokuBoard({ state, selected, onSelect, shake, glow }: Props) {
             className={classes.join(' ')}
             aria-label={cellLabel(state, c)}
             aria-pressed={c === selected}
+            tabIndex={c === (selected ?? 0) ? 0 : -1}
             data-locked={sudokuLocked(state, c) || undefined}
             onClick={() => onSelect(c)}
           >
