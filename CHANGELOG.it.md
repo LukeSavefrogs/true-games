@@ -18,6 +18,14 @@ e questo progetto segue il [Versionamento Semantico](https://semver.org/lang/it/
   tempo per turno. Online i posti liberi nel 2 contro 2 possono andare
   al computer; le partite con il computer non danno punti. Anche da soli
   contro il computer, con le regole illustrate.
+- Nuovo gioco: Dama Italiana, online 1 contro 1 (con punti e missioni),
+  sullo stesso dispositivo o contro il computer (tre livelli, senza
+  punti). Prima della partita si sceglie la presa obbligatoria, con le
+  priorità italiane, o facoltativa, e se giocare senza limiti, con un
+  tempo per mossa o con alcuni minuti a testa. Le pedine muovono e
+  prendono solo in avanti e non possono prendere le dame (un'opzione
+  lo permette); la patta si può proporre nel proprio turno, e arriva
+  anche con una posizione ripetuta o 40 mosse a testa senza prese.
 - Maratona: una sfida su più giochi tra due giocatori, al meglio di 3 o
   di 5, dal pulsante **Maratona** sotto il titolo del catalogo. I
   giocatori scelgono i giochi a turno, poi li giocano in ordine; vince

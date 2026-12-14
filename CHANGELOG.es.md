@@ -19,6 +19,15 @@ y este proyecto sigue el [Versionado Semántico](https://semver.org/lang/es/spec
   contra 2 pueden ser para el ordenador; las partidas con el ordenador
   no dan puntos. También solo contra el ordenador, con las reglas
   ilustradas.
+- Nuevo juego: Dama Italiana (damas italianas), online 1 contra 1 (con
+  puntos y misiones), en el mismo dispositivo o contra el ordenador
+  (tres niveles, sin puntos). Antes de la partida se elige captura
+  obligatoria, con las prioridades italianas, u opcional, y jugar sin
+  límite, con un tiempo por jugada o con minutos para cada uno. Los
+  peones mueven y capturan solo hacia delante y no pueden capturar
+  damas (una opción lo permite); las tablas se pueden ofrecer en el
+  propio turno, y llegan también por posición repetida o 40 jugadas
+  cada uno sin capturas.
 - Maratón: un desafío de varios juegos entre dos jugadores, al mejor de
   3 o de 5, desde el botón **Maratón** bajo el título del catálogo. Los
   jugadores eligen los juegos por turnos y luego los juegan en orden;

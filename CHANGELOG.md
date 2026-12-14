@@ -18,6 +18,14 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   time limit per turn. Online, empty seats in 2 vs 2 can go to the
   computer; games with the computer give no points. Also against the
   computer alone, with illustrated rules.
+- New game: Dama Italiana (Italian checkers), online 1 vs 1 (with points
+  and missions), on the same device or against the computer (three
+  levels, no points). Before the game you choose forced captures, with
+  the Italian priorities, or optional captures, and no time limit, a
+  time per move or minutes each. Men move and capture only forward and
+  can't capture kings (an option lets them); a draw can be offered on
+  your turn, and comes also from a repeated position or 40 quiet moves
+  each.
 - Marathon: a challenge across several games between two players, best
   of 3 or of 5, from the **Marathon** button under the catalogue's
   title. The players pick the games in turn, then play them in order;
