@@ -11,6 +11,18 @@ y este proyecto sigue el [Versionado Semántico](https://semver.org/lang/es/spec
 
 ### Añadido
 
+- Dominó: las 28 fichas del 0-0 al 6-6, entre 2 o 4 jugadores (todos
+  contra todos o por parejas), online o contra el ordenador. Las fichas
+  jugables y los extremos libres se resaltan, la fila gira sola en el
+  borde de la mesa y quien se queda sin fichas (o tiene menos puntos
+  cuando nadie puede jugar) se lleva los puntos de los rivales. A mano
+  única o a 50 o 100 puntos, con o sin tiempo por jugada. La última
+  mano, con las fichas de todos, está en el botón "Detalles" de la
+  pantalla final.
+- Las partidas en curso sobreviven a las actualizaciones del servidor:
+  el servidor guarda las salas al detenerse y el nuevo las restaura,
+  mientras los jugadores ven "Actualización del servidor: la partida se
+  reanuda en breve…" y vuelven solos a su sitio.
 - Misiones individuales ligadas a una dificultad, con recompensas
   mayores: Sudokus resueltos en Medio o superior, Difícil o superior y
   Master, partidas y mejor puntuación en Snake a velocidad Medio o
@@ -33,7 +45,7 @@ y este proyecto sigue el [Versionado Semántico](https://semver.org/lang/es/spec
   el marcador de la serie. En el mismo dispositivo o en línea, donde
   cada partida da sus puntos y quien gana recibe una bonificación de +15
   (3 juegos) o +25 (5 juegos) si las partidas duran de media al menos un
-  minuto.
+  minuto. En línea, quien elige un juego también decide sus reglas.
 - Solitario Sfida: una carrera de Klondike para dos con el mismo mazo,
   online o contra el ordenador, contrarreloj o hasta completar las 4 escaleras.
   También se puede jugar solo, sin límite de tiempo, robando 1 o 3 cartas:
@@ -107,6 +119,10 @@ y este proyecto sigue el [Versionado Semántico](https://semver.org/lang/es/spec
 
 ### Corregido
 
+- Tocar el mensaje "Te toca" pasaba el toque al tablero de debajo
+  (en Batalla Naval disparaba). Ahora un toque en el mensaje solo lo
+  cierra, en todos los juegos; los toques alrededor siguen llegando
+  al juego.
 - El ahorcado en el móvil: las palabras largas ya no ensanchan la
   página ni dejan una franja vacía a la derecha. Las letras se encogen
   para caber, y una palabra demasiado larga incluso así pasa a la

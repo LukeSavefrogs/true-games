@@ -1,5 +1,6 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import type { AirHockeyState, HangmanState, TrisState } from '@veroplay/shared';
+import { defaultOptions, games, getGame, type GameId } from '@veroplay/shared';
 import { cleanName, Lobby, type Room } from './lobby';
 
 const setup = () => {
@@ -286,6 +287,21 @@ describe('invites', () => {
     expect(join(lobby, other, 'b').ok).toBe(true);
   });
 
+  it('lets the variants turn the teams on and off (Domino)', () => {
+    const { lobby } = setup();
+    const room = created(lobby, 'domino');
+    expect(lobby.invite('host', 'friend', true).ok).toBe(true);
+    join(lobby, room, 'friend');
+    join(lobby, room, 'b');
+    join(lobby, room, 'c');
+    expect(room.view('host').teams).toEqual([0, 1, 0, 1]);
+    expect(room.players.map((p) => p.id)).toEqual(['host', 'b', 'friend', 'c']);
+    expect(lobby.setOptions('host', { ...room.options, teams: 'all' })).toBeNull();
+    expect(room.view('host').teams).toBeNull();
+    lobby.start('host');
+    expect(room.view('host').teams).toBeNull();
+  });
+
   it('ignores the team in games without teams', () => {
     const { lobby } = setup();
     const room = created(lobby, 'tris');
@@ -429,6 +445,24 @@ describe('marathon', () => {
     expect(join(lobby, room, 'third')).toEqual({ ok: false, error: 'La stanza è piena' });
   });
 
+  it('plays each game with the rules chosen by whoever picked it', () => {
+    const { lobby } = setup();
+    const room = marathonRoom(lobby);
+    expect(lobby.pick('host', 'tris')).toBeNull();
+    expect(lobby.pick('guest', 'forza4', { mode: 'big', size: 'bogus', timer: 'turn15' })).toBeNull();
+    expect(lobby.pick('host', 'hangman', { mode: 'custom' })).toBeNull();
+    const { options } = room.view(null).marathon!;
+    expect(options[1]).toMatchObject({ mode: 'big', size: '9x7', timer: 'turn15' });
+    // Words in the marathon's language, unless the picker chose another.
+    expect(options[2]).toMatchObject({ mode: 'custom', lang: 'en' });
+
+    lobby.start('host');
+    winTris(lobby, room);
+    expect(lobby.start('guest')).toBeNull();
+    expect(room.gameId).toBe('forza4');
+    expect(room.options).toMatchObject({ mode: 'big', timer: 'turn15' });
+  });
+
   it('drafts in turns, then plays the queue and pays the bonus', () => {
     const hooks = { changed: vi.fn(), finished: vi.fn(), closed: vi.fn(), reacted: vi.fn(), marathonWon: vi.fn() };
     const lobby = new Lobby(hooks);
@@ -440,7 +474,7 @@ describe('marathon', () => {
     expect(lobby.pick('guest', 'tris')).toBe('Questo gioco è già stato scelto');
     expect(lobby.pick('guest', 'hangman')).toBeNull();
     expect(lobby.pick('host', 'forza4')).toBeNull();
-    expect(lobby.setOptions('host', {})).toBe('Nella maratona si gioca con le regole standard');
+    expect(lobby.setOptions('host', {})).toBe('Nella maratona le regole si scelgono insieme al gioco');
 
     expect(lobby.start('guest')).toBeNull();
     expect(room.gameId).toBe('tris');
@@ -520,5 +554,158 @@ describe('marathon', () => {
     lobby.leave('guest');
     expect(room.view(null).marathon).toMatchObject({ length: 5, picks: [], results: [] });
     expect(room.status).toBe('lobby');
+  });
+});
+
+describe('restart', () => {
+  /** Freezes a lobby and restores its rooms, through JSON as in the database, in a new one. */
+  const restart = (lobby: Lobby) => {
+    const saved = JSON.parse(JSON.stringify(lobby.freeze()));
+    const next = setup();
+    for (const s of saved) expect(next.lobby.restore(s)).toBe(true);
+    return next;
+  };
+
+  it('stops changes once frozen', () => {
+    const { lobby } = setup();
+    const room = created(lobby);
+    join(lobby, room, 'b');
+    lobby.start('host');
+    lobby.freeze();
+    const updating = 'Server in aggiornamento, riprova tra poco';
+    expect(lobby.move('host', { cell: 0 })).toBe(updating);
+    expect(lobby.create('c', 's-c', 'C', null, 'tris')).toEqual({ ok: false, error: updating });
+    lobby.disconnect('b', 's-b');
+    lobby.leave('host');
+    vi.advanceTimersByTime(60 * 60_000);
+    expect(room.players.map((p) => [p.id, p.socketId])).toEqual([
+      ['host', 's-host'],
+      ['b', 's-b'],
+    ]);
+  });
+
+  it('restores a game in progress, with its players away until they reconnect', () => {
+    const { lobby } = setup();
+    const room = created(lobby, 'tris');
+    join(lobby, room, 'b');
+    lobby.start('host');
+    const { players, turn } = room.state as TrisState;
+    const first = players[turn];
+    expect(lobby.move(first, { cell: 4 })).toBeNull();
+    const next = restart(lobby);
+    const restored = next.lobby.roomOf('host')!;
+    expect(restored.code).toBe(room.code);
+    expect(restored.status).toBe('playing');
+    expect(restored.state).toEqual(room.state);
+    expect(restored.view(null).players.map((p) => p.connected)).toEqual([false, false]);
+
+    const other = first === 'host' ? 'b' : 'host';
+    expect(next.lobby.connect(other, 's2')).toBe(restored);
+    expect(next.lobby.move(other, { cell: 0 })).toBeNull();
+    // Rejoining by code works too (the client does it on reconnect).
+    expect(next.lobby.join(first, 's3', 'X', null, room.code).ok).toBe(true);
+    expect(restored.view(null).players.map((p) => p.connected)).toEqual([true, true]);
+  });
+
+  it('frees the seats of players who never come back', () => {
+    const { lobby } = setup();
+    const room = created(lobby, 'tris');
+    join(lobby, room, 'b');
+    lobby.start('host');
+    const next = restart(lobby);
+    next.lobby.connect('host', 's2');
+    vi.advanceTimersByTime(10 * 60_000);
+    expect(next.lobby.roomOf('b')).toBeUndefined();
+    expect(next.lobby.roomOf('host')!.status).toBe('lobby');
+  });
+
+  it('gives players time to reconnect before a time limit expires', () => {
+    const { lobby } = setup();
+    const room = created(lobby, 'hangman');
+    join(lobby, room, 'b');
+    lobby.setOptions('host', { mode: 'system', timer: 'letter' });
+    lobby.start('host');
+    vi.advanceTimersByTime(15_000);
+    // Down for 10 s: the 20 s limit has passed.
+    const saved = JSON.parse(JSON.stringify(lobby.freeze()));
+    vi.advanceTimersByTime(10_000);
+    const next = setup();
+    next.lobby.restore(saved[0]);
+    const misses = () => (next.lobby.roomOf('host')!.state as HangmanState).boards.map((b) => b.misses);
+    vi.advanceTimersByTime(19_000);
+    expect(misses()).toEqual([0, 0]);
+    vi.advanceTimersByTime(1_000);
+    expect(misses()).toEqual([1, 1]);
+  });
+
+  it('keeps marathons, waiting rooms and teams', () => {
+    const { lobby } = setup();
+    const res = lobby.create('host', 's-host', 'Host', null, null, { length: 3 });
+    if (!res.ok) throw new Error(res.error);
+    join(lobby, res.value, 'b');
+    const marathon = res.value.view(null).marathon;
+    const waiting = created(lobby, 'briscola', 'c');
+    lobby.setOptions('c', { showPoints: true });
+    expect(waiting.options).toMatchObject({ showPoints: true });
+    const next = restart(lobby);
+    expect(next.lobby.roomOf('b')!.view(null).marathon).toEqual(marathon);
+    const room = next.lobby.roomOf('c')!;
+    expect(room.code).toBe(waiting.code);
+    expect(room.options).toEqual(waiting.options);
+  });
+
+  it("refuses rooms that clash with this server's games, or with unknown games", () => {
+    const { lobby } = setup();
+    const room = created(lobby);
+    join(lobby, room, 'b');
+    const [saved] = lobby.freeze();
+    const next = setup();
+    const busy = created(next.lobby, 'tris', 'host');
+    join(next.lobby, busy, 'c');
+    next.lobby.start('host');
+    expect(next.lobby.restore(saved)).toBe(false);
+    expect(setup().lobby.restore({ ...saved, gameId: 'chess' as never })).toBe(false);
+    const taken = setup();
+    taken.lobby.restore({ ...saved, code: 'ABCD' });
+    expect(taken.lobby.restore({ ...saved, players: [{ ...saved.players[0], id: 'z' }], code: 'ABCD' })).toBe(false);
+  });
+
+  it('takes a player waiting in another room back to their game', () => {
+    const { lobby } = setup();
+    const room = created(lobby);
+    join(lobby, room, 'b');
+    lobby.start('host');
+    const [saved] = lobby.freeze();
+    const next = setup();
+    // Opened during the deploy, on the new server.
+    const waiting = created(next.lobby, 'briscola', 'b');
+    expect(next.lobby.restore(saved)).toBe(true);
+    expect(next.lobby.roomOf('b')!.code).toBe(room.code);
+    expect(next.lobby.has(waiting.code)).toBe(false);
+  });
+
+  it('restores a room only once', () => {
+    const { lobby } = setup();
+    const room = created(lobby);
+    const [saved] = lobby.freeze();
+    const next = setup();
+    expect(next.lobby.restore(saved)).toBe(true);
+    expect(next.lobby.restore(saved)).toBe(false);
+    expect(next.lobby.roomOf('host')!.code).toBe(room.code);
+  });
+});
+
+describe('game states', () => {
+  // Saved as JSON across a restart: no Map, Set, Date or class instances.
+  it.each(Object.keys(games))('%s survives a JSON round trip', (gameId) => {
+    const game = getGame(gameId as GameId);
+    const ids = Array.from({ length: game.maxPlayers }, (_, i) => `p${i}`);
+    let state: unknown;
+    try {
+      state = game.setup(ids, defaultOptions(game.options));
+    } catch {
+      state = game.setup(ids.slice(0, game.minPlayers), defaultOptions(game.options));
+    }
+    expect(JSON.parse(JSON.stringify(state))).toEqual(state);
   });
 });

@@ -24,6 +24,7 @@ VOLUME /data
 COPY --from=build /app /app
 EXPOSE 3001
 # The server bundled to plain JavaScript, run by node itself: npm and tsx
-# would add over 100 MB of memory, on a 512 MB instance.
+# would add over 100 MB of memory, on a 512 MB instance, and npm wouldn't
+# pass SIGTERM on (the server needs it to save its games before a deploy).
 ENTRYPOINT ["/sbin/tini", "--"]
 CMD ["node", "server/dist/index.js"]
