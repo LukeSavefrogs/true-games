@@ -94,6 +94,9 @@ y este proyecto sigue el [Versionado Semántico](https://semver.org/lang/es/spec
 
 ### Cambiado
 
+- El servidor usa mucha menos memoria (unos 85 MB en lugar de 220 MB en
+  reposo) y queda muy por debajo de los 512 MB del plan gratuito de
+  Render: se ejecuta compilado con node, sin npm ni tsx.
 - El resultado de fin de partida ahora aparece sobre la mesa, sin
   desplazarse, en todos los juegos. Su flecha lo reduce a una píldora
   abajo para mirar la mesa, y un toque en la píldora lo vuelve a abrir.

@@ -92,6 +92,9 @@ e questo progetto segue il [Versionamento Semantico](https://semver.org/lang/it/
 
 ### Modificato
 
+- Il server usa molta meno memoria (circa 85 MB invece di 220 MB a
+  riposo) e resta ben sotto i 512 MB del piano gratuito di Render: gira
+  compilato con node, senza npm e tsx.
 - L'esito di fine partita ora compare sopra il tavolo, senza scorrere,
   in tutti i giochi. La sua freccia lo riduce a una pillola in basso per
   guardare il tavolo, e un tocco sulla pillola lo riapre. In Scopa i
