@@ -60,6 +60,15 @@ describe('daily missions', () => {
     expect(dailyMissions('2027-01-31', later)).not.toEqual(dailyMissions('2027-01-31', ONLINE));
   });
 
+  it('passes when the games went live to the daily missions', () => {
+    // No game live yet: the third slot can only ask for variety.
+    for (let d = 1; d <= 20; d++) {
+      const day = `2027-02-${String(d).padStart(2, '0')}`;
+      const third = evaluateMissions([], 0, day, [], {}).filter((m) => m.category === 'daily')[2];
+      expect(third.id).toMatch(/:variety-\d$/);
+    }
+  });
+
   it('asks for a game only from the day after its release', () => {
     const third = (day: string) => dailyMissions(day, { tris: '2027-01-01T10:00:00+01:00', ludo: '2027-01-05T00:30:00+01:00' })[2].id;
     // 00:30 in Rome is still 4 January in UTC: ludo joins on the 5th.
