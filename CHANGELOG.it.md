@@ -18,6 +18,10 @@ e questo progetto segue il [Versionamento Semantico](https://semver.org/lang/it/
   giocare) prende i pallini degli avversari. A mano secca o a 50 o 100
   punti, con o senza un tempo per mossa. L'ultima mano, con le tessere
   di tutti, è nel pulsante "Dettagli" della schermata finale.
+- Le partite in corso sopravvivono agli aggiornamenti del server: il
+  server salva le stanze quando si ferma e il nuovo le ripristina, mentre
+  i giocatori vedono "Aggiornamento del server: la partita riprende tra
+  poco…" e tornano da soli al loro posto.
 - Missioni in singolo legate a una difficoltà, con ricompense più alte:
   Sudoku risolti a livello Medio o superiore, Difficile o superiore e
   Master, partite e miglior punteggio a Snake a velocità Medio o
