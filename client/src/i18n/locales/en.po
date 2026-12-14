@@ -1456,15 +1456,15 @@ msgstr "Back to the game"
 msgid "Avatar {name}"
 msgstr "Avatar {name}"
 
-#: src/components/AvatarPicker.tsx:40
+#: src/components/AvatarPicker.tsx:43
 msgid "{n}/{total} sbloccati"
 msgstr "{n}/{total} unlocked"
 
-#: src/components/AvatarPicker.tsx:43
+#: src/components/AvatarPicker.tsx:48
 msgid "Gioca online per sbloccarne di nuovi: contano le partite, le vittorie, il tempo di gioco e le missioni."
 msgstr "Play online to unlock new ones: games, wins, play time and missions all count."
 
-#: src/components/AvatarPicker.tsx:55
+#: src/components/AvatarPicker.tsx:60
 msgid "Iniziale"
 msgstr "Initial"
 
@@ -1611,15 +1611,15 @@ msgstr "{current}/{needed} points to level {next}"
 msgid "Progresso verso il livello {next}"
 msgstr "Progress towards level {next}"
 
-#: src/components/Missions.tsx:20
+#: src/components/Missions.tsx:21
 msgid "Giornaliere"
 msgstr "Daily"
 
-#: src/components/Missions.tsx:20
+#: src/components/Missions.tsx:21
 msgid "Traguardi"
 msgstr "Milestones"
 
-#: src/components/Missions.tsx:20
+#: src/components/Missions.tsx:21
 msgid "Sfide a tempo"
 msgstr "Timed challenges"
 
