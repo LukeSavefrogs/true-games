@@ -1,11 +1,23 @@
 import { Trans } from '@lingui/react/macro';
 import { plural, ph, t } from '@lingui/core/macro';
-import { marathonGames, marathonPicker, type MarathonView, type PlayerId, type RoomView } from '@veroplay/shared';
-import { Play, RotateCcw } from 'lucide-react';
-import { useMemo, type ReactNode } from 'react';
+import {
+  cleanOptions,
+  defaultOptions,
+  getGame,
+  marathonGames,
+  marathonPicker,
+  type GameId,
+  type GameOptions,
+  type MarathonView,
+  type PlayerId,
+  type RoomView,
+} from '@veroplay/shared';
+import { ArrowLeft, Check, Play, RotateCcw } from 'lucide-react';
+import { useMemo, useState, type ReactNode } from 'react';
 import { EndScreen } from '../components/EndScreen';
+import { GameOptionsForm } from '../components/GameOptionsForm';
 import { findOnlineGame, onlineGameList } from '../games';
-import { tr } from '../i18n';
+import { getLang, tr } from '../i18n';
 import { MarathonDraft, MarathonQueue, MarathonScore } from './MarathonParts';
 import './marathon.css';
 
@@ -16,6 +28,13 @@ const winsOf = (m: MarathonView, players: RoomView['players']) =>
 export function MarathonBanner({ room }: { room: RoomView & { marathon: MarathonView } }) {
   const m = room.marathon;
   return <MarathonScore length={m.length} game={m.outcome ? m.length : m.results.length} players={room.players} wins={winsOf(m, room.players)} />;
+}
+
+/** Read-only rules of the marathon's next game, as its picker chose them. */
+function NextRules({ m }: { m: MarathonView }) {
+  const id = m.picks[m.results.length];
+  if (!id) return null;
+  return <GameOptionsForm defs={getGame(id).options ?? []} values={m.options[m.results.length] ?? {}} />;
 }
 
 /** A marathon room before its games: waiting for the opponent, the draft, then the start. */
@@ -29,10 +48,12 @@ export function MarathonLobby({
   room: RoomView & { marathon: MarathonView };
   me: PlayerId;
   code: string;
-  onPick: (gameId: string) => void;
+  onPick: (gameId: string, options?: GameOptions) => void;
   onStart: () => void;
 }) {
   const m = room.marathon;
+  // The game being picked, while its picker sets its rules.
+  const [config, setConfig] = useState<{ id: GameId; options: GameOptions } | null>(null);
   const games = useMemo(() => {
     const allowed = new Set<string>(marathonGames());
     return onlineGameList.filter((g) => allowed.has(g.id));
@@ -49,7 +70,36 @@ export function MarathonLobby({
     );
   }
   const picker = marathonPicker(m, room.players.map((p) => p.id));
+  const game = config && picker === me ? findOnlineGame(config.id) : undefined;
+  if (config && game) {
+    const defs = getGame(config.id).options ?? [];
+    const confirm = () => {
+      onPick(config.id, config.options);
+      setConfig(null);
+    };
+    return (
+      <div className="card stack marathon-rules-pick">
+        <h2>{t`Regole di ${ph({ game: tr(game.name) })}`}</h2>
+        <p className="muted">{t`Hai scelto tu questo gioco: decidi con quali regole giocarlo.`}</p>
+        <GameOptionsForm defs={defs} values={config.options} onChange={(options) => setConfig({ ...config, options })} />
+        <div className="row">
+          <button className="btn" onClick={() => setConfig(null)}>
+            <ArrowLeft size={18} /> {t`Cambia gioco`}
+          </button>
+          <button className="btn primary" onClick={confirm}>
+            <Check size={18} /> {t`Conferma`}
+          </button>
+        </div>
+      </div>
+    );
+  }
   if (picker) {
+    // Games with rules to choose ask for them first, in the picker's language for words.
+    const choose = (id: string) => {
+      const defs = getGame(id as GameId).options ?? [];
+      if (defs.length === 0) onPick(id);
+      else setConfig({ id: id as GameId, options: cleanOptions(defs, { ...defaultOptions(defs), lang: getLang() }) });
+    };
     return (
       <MarathonDraft
         games={games}
@@ -58,7 +108,7 @@ export function MarathonLobby({
         picker={name(picker)}
         you={picker === me}
         canPick={picker === me}
-        onPick={onPick}
+        onPick={choose}
       />
     );
   }
@@ -67,6 +117,7 @@ export function MarathonLobby({
     <div className="card stack center marathon-summary">
       <MarathonBanner room={room} />
       <MarathonQueue picks={m.picks} results={m.results} name={name} />
+      <NextRules m={m} />
       {next && (
         <button className="btn primary" onClick={onStart}>
           <Play size={18} />{' '}
@@ -120,6 +171,7 @@ export function MarathonEnd({
         }
       >
         {queue}
+        <NextRules m={m} />
       </EndScreen>
     );
   }
