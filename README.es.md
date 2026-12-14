@@ -28,7 +28,7 @@ Durante una partida, el aviso «Te toca» aparece solo si el jugador no toca el 
 ## Añadir un juego
 
 1. Reglas en `shared/src/games/<juego>.ts` (interfaz `TurnBasedGame`) y registro en `shared/src/registry.ts`
-2. Interfaz en `client/src/games/<juego>/` y registro en `client/src/games/index.ts`, con la fecha en que se añadió en `addedAt` (para el orden «Más recientes»), la ilustración en `art` (ver arriba) y las reglas ilustradas en `Rules` (`client/src/games/<juego>/<Juego>Rules.tsx`, con las tres secciones de `RulesSections`: Objetivo, Cómo se juega, Cómo se gana; se abren con el botón **Reglas** antes de la partida y con un enlace discreto durante ella)
+2. Interfaz en `client/src/games/<juego>/` y registro en `client/src/games/index.ts`, con la fecha en que se añadió en `addedAt` (para el orden «Más recientes»: el build la lee de git, del commit que añadió la carpeta del juego; `addedAt` es la reserva cuando falta el historial, así que pon la hora del merge), la ilustración en `art` (ver arriba) y las reglas ilustradas en `Rules` (`client/src/games/<juego>/<Juego>Rules.tsx`, con las tres secciones de `RulesSections`: Objetivo, Cómo se juega, Cómo se gana; se abren con el botón **Reglas** antes de la partida y con un enlace discreto durante ella)
 3. Pruebas de las reglas en `shared/src/games/<juego>.test.ts` y un caso en `shared/src/playthrough.test.ts`, que hace jugar partidas enteras a la CPU
 
 Las reacciones rápidas (emojis y frases predefinidas, `shared/src/reactions.ts`) funcionan en todas las salas online sin código en los juegos: el servidor solo reenvía los id previstos y acepta una cada 2,5 segundos por jugador.

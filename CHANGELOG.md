@@ -99,6 +99,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Fixed
 
+- "Newest" order: the date a game was added now comes from git,
+  so the latest game is shown first.
 - If the server couldn't be reached when the site opened, the profile and
   friends pages stayed blank instead of showing the guest view.
 - Blank page in development on Windows, where the missions component and its
