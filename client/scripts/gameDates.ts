@@ -1,6 +1,6 @@
-// Records in client/src/games/added-at.json when each game was added, for
-// "Più recenti". Run by .github/workflows/game-dates.yml after every push to
-// main: `node client/scripts/gameDates.ts`.
+// Records in shared/src/added-at.json when each game was added, for "Più
+// recenti" and the daily missions. Run by .github/workflows/game-dates.yml
+// after every push to main: `node client/scripts/gameDates.ts`.
 import { execFileSync } from 'node:child_process';
 import { readdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
@@ -24,7 +24,7 @@ function gitAddedAt(folder: string): string | undefined {
 
 function main() {
   const gamesDir = fileURLToPath(new URL('../src/games', import.meta.url));
-  const file = join(gamesDir, 'added-at.json');
+  const file = fileURLToPath(new URL('../../shared/src/added-at.json', import.meta.url));
   const games = readdirSync(gamesDir, { withFileTypes: true })
     .filter((e) => e.isDirectory())
     .map((e) => e.name);

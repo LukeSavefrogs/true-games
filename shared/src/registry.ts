@@ -18,6 +18,7 @@ import { tris } from './games/tris';
 // Every new game must be registered here.
 export const games = { tris, ludo, rubamazzo, scopa, briscola, scartino, hangman, kaboo, forza4, rps, memory, battleship, airhockey, farkle, solitaire, dama } satisfies Record<string, TurnBasedGame<any, any>>;
 import { scartino } from './games/scartino';
+import addedAt from './added-at.json';
 
 export type GameId = keyof typeof games;
 
@@ -46,3 +47,11 @@ export type SoloResultGameId = (typeof SOLO_RESULT_GAMES)[number];
 /** Any game of the catalog (e.g. to star it), online or single-player. */
 export const isCatalogGameId = (id: unknown): id is GameId | SoloGameId =>
   isGameId(id) || SOLO_GAMES.includes(id as SoloGameId);
+
+/**
+ * When each game reached the platform (its merge time, ISO): the "Più recenti"
+ * order, and the day from which daily missions can ask to play it. A GitHub
+ * Action adds a new game after the merge (.github/workflows/game-dates.yml):
+ * until then it has no date.
+ */
+export const ADDED_AT: Partial<Record<GameId | SoloGameId, string>> = addedAt;

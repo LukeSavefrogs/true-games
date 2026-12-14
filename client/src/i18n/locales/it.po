@@ -2688,74 +2688,78 @@ msgstr "pescando 1 carta"
 msgid "pescando 3 carte"
 msgstr "pescando 3 carte"
 
+#: src/components/missionRules.ts:52
+msgid "{level} o superiore"
+msgstr "{level} o superiore"
+
 #. placeholder {0}: goal.count
-#: src/components/missionRules.ts:58
+#: src/components/missionRules.ts:60
 msgid "{game}: {0, plural, one {gioca # partita} other {gioca # partite}}"
 msgstr "{game}: {0, plural, one {gioca # partita} other {gioca # partite}}"
 
 #. placeholder {0}: goal.count
 #. placeholder {0}: unlock.count
-#: src/components/missionRules.ts:59
+#: src/components/missionRules.ts:61
 #: src/components/unlock.ts:20
 msgid "{0, plural, one {Gioca # partita online} other {Gioca # partite online}}"
 msgstr "{0, plural, one {Gioca # partita online} other {Gioca # partite online}}"
 
 #. placeholder {0}: goal.count
-#: src/components/missionRules.ts:62
+#: src/components/missionRules.ts:64
 msgid "{game}: {0, plural, one {vinci # partita} other {vinci # partite}}"
 msgstr "{game}: {0, plural, one {vinci # partita} other {vinci # partite}}"
 
 #. placeholder {0}: goal.count
 #. placeholder {0}: unlock.count
-#: src/components/missionRules.ts:63
+#: src/components/missionRules.ts:65
 #: src/components/unlock.ts:22
 msgid "{0, plural, one {Vinci # partita online} other {Vinci # partite online}}"
 msgstr "{0, plural, one {Vinci # partita online} other {Vinci # partite online}}"
 
-#: src/components/missionRules.ts:65
+#: src/components/missionRules.ts:67
 #: src/components/unlock.ts:24
 msgid "Gioca online per {time}"
 msgstr "Gioca online per {time}"
 
 #. placeholder {0}: goal.count
-#: src/components/missionRules.ts:67
+#: src/components/missionRules.ts:69
 msgid "{0, plural, one {Gioca a # gioco} other {Gioca a # giochi diversi}}"
 msgstr "{0, plural, one {Gioca a # gioco} other {Gioca a # giochi diversi}}"
 
-#: src/components/missionRules.ts:69
+#: src/components/missionRules.ts:71
 msgid "{game}: vinci una partita entro {time}"
 msgstr "{game}: vinci una partita entro {time}"
 
 #. placeholder {0}: goal.count
-#: src/components/missionRules.ts:71
+#: src/components/missionRules.ts:73
 msgid "{0, plural, one {Completa # sfida a tempo} other {Completa # sfide a tempo}}"
 msgstr "{0, plural, one {Completa # sfida a tempo} other {Completa # sfide a tempo}}"
 
 #. placeholder {0}: goal.count
-#: src/components/missionRules.ts:73
+#: src/components/missionRules.ts:75
 msgid "{0, plural, one {Diventa maestro di # gioco (10 vittorie)} other {Diventa maestro di # giochi (10 vittorie ciascuno)}}"
 msgstr "{0, plural, one {Diventa maestro di # gioco (10 vittorie)} other {Diventa maestro di # giochi (10 vittorie ciascuno)}}"
 
 #. placeholder {0}: goal.count
-#: src/components/missionRules.ts:78
+#: src/components/missionRules.ts:80
 msgid "{0, plural, one {Completa # missione giornaliera} other {Completa # missioni giornaliere}}"
 msgstr "{0, plural, one {Completa # missione giornaliera} other {Completa # missioni giornaliere}}"
 
 #. placeholder {0}: goal.count
-#: src/components/missionRules.ts:81
+#: src/components/missionRules.ts:83
 msgid "{game}: {0, plural, one {vinci # partita} other {vinci # partite}}{level}"
 msgstr "{game}: {0, plural, one {vinci # partita} other {vinci # partite}}{level}"
 
 #. placeholder {0}: goal.count
-#: src/components/missionRules.ts:82
+#: src/components/missionRules.ts:84
 msgid "{game}: {0, plural, one {gioca # partita} other {gioca # partite}}{level}"
 msgstr "{game}: {0, plural, one {gioca # partita} other {gioca # partite}}{level}"
 
-#: src/components/missionRules.ts:84
+#: src/components/missionRules.ts:86
 msgid "{game}: gioca per {time}"
 msgstr "{game}: gioca per {time}"
 
-#: src/components/missionRules.ts:90
+#: src/components/missionRules.ts:92
 msgid "{game}: vinci una partita entro {time}{level}"
 msgstr "{game}: vinci una partita entro {time}{level}"
 
@@ -3626,7 +3630,7 @@ msgid "Singolo 5"
 msgstr "Singolo 5"
 
 #: src/games/farkle/FarkleCombos.tsx:17
-#: src/games/index.ts:133
+#: src/games/index.ts:134
 msgid "Tris"
 msgstr "Tris"
 
@@ -4168,184 +4172,184 @@ msgstr "Tempo per la parola"
 msgid "{found}/{total} lettere · {misses} errori"
 msgstr "{found}/{total} lettere · {misses} errori"
 
-#: src/games/index.ts:136
+#: src/games/index.ts:137
 msgid "Tre in fila e hai vinto."
 msgstr "Tre in fila e hai vinto."
 
-#: src/games/index.ts:137
-#: src/games/index.ts:209
-#: src/games/index.ts:233
-#: src/games/index.ts:246
-#: src/games/index.ts:258
-#: src/games/index.ts:270
-#: src/games/index.ts:284
-#: src/games/index.ts:320
+#: src/games/index.ts:138
+#: src/games/index.ts:210
+#: src/games/index.ts:234
+#: src/games/index.ts:247
+#: src/games/index.ts:259
+#: src/games/index.ts:271
+#: src/games/index.ts:285
+#: src/games/index.ts:321
 #: src/games/scopa/ScopaLocal.tsx:32
 msgid "2 giocatori"
 msgstr "2 giocatori"
 
-#: src/games/index.ts:145
+#: src/games/index.ts:146
 msgid "Ludo"
 msgstr "Ludo"
 
-#: src/games/index.ts:148
+#: src/games/index.ts:149
 msgid "Tira il dado e porta a casa le tue pedine."
 msgstr "Tira il dado e porta a casa le tue pedine."
 
-#: src/games/index.ts:149
-#: src/games/index.ts:161
-#: src/games/index.ts:221
-#: src/games/index.ts:296
+#: src/games/index.ts:150
+#: src/games/index.ts:162
+#: src/games/index.ts:222
+#: src/games/index.ts:297
 msgid "2–4 giocatori"
 msgstr "2–4 giocatori"
 
-#: src/games/index.ts:157
+#: src/games/index.ts:158
 msgid "Rubamazzo"
 msgstr "Rubamazzo"
 
-#: src/games/index.ts:160
+#: src/games/index.ts:161
 msgid "Gioca la carta giusta e ruba il mazzetto agli altri."
 msgstr "Gioca la carta giusta e ruba il mazzetto agli altri."
 
-#: src/games/index.ts:169
+#: src/games/index.ts:170
 msgid "Scopa"
 msgstr "Scopa"
 
-#: src/games/index.ts:172
+#: src/games/index.ts:173
 msgid "Prendi le carte dalla tavola e fai scopa."
 msgstr "Prendi le carte dalla tavola e fai scopa."
 
-#: src/games/index.ts:173
+#: src/games/index.ts:174
 msgid "2 o 4 giocatori"
 msgstr "2 o 4 giocatori"
 
-#: src/games/index.ts:181
+#: src/games/index.ts:182
 msgid "Briscola"
 msgstr "Briscola"
 
-#: src/games/index.ts:184
+#: src/games/index.ts:185
 msgid "Il classico con le carte italiane: supera i 60 punti."
 msgstr "Il classico con le carte italiane: supera i 60 punti."
 
-#: src/games/index.ts:185
+#: src/games/index.ts:186
 msgid "2 o 4 giocatori (a coppie)"
 msgstr "2 o 4 giocatori (a coppie)"
 
-#: src/games/index.ts:193
+#: src/games/index.ts:194
 msgid "Scartino"
 msgstr "Scartino"
 
-#: src/games/index.ts:196
+#: src/games/index.ts:197
 msgid "Scarta per colore o numero e grida «Scartino!»."
 msgstr "Scarta per colore o numero e grida «Scartino!»."
 
-#: src/games/index.ts:197
+#: src/games/index.ts:198
 msgid "2–6 giocatori"
 msgstr "2–6 giocatori"
 
-#: src/games/index.ts:205
+#: src/games/index.ts:206
 msgid "L'Impiccato"
 msgstr "L'Impiccato"
 
-#: src/games/index.ts:208
+#: src/games/index.ts:209
 msgid "Indovina la parola prima che l’omino sia completo."
 msgstr "Indovina la parola prima che l’omino sia completo."
 
-#: src/games/index.ts:217
+#: src/games/index.ts:218
 msgid "Kaboo"
 msgstr "Kaboo"
 
-#: src/games/index.ts:220
+#: src/games/index.ts:221
 msgid "Ricorda le tue carte coperte e grida «Kaboo!» col totale più basso."
 msgstr "Ricorda le tue carte coperte e grida «Kaboo!» col totale più basso."
 
-#: src/games/index.ts:229
+#: src/games/index.ts:230
 msgid "Sasso, Carta, Forbice"
 msgstr "Sasso, Carta, Forbice"
 
-#: src/games/index.ts:232
+#: src/games/index.ts:233
 msgid "Sfida lampo: scegli in segreto e scopri chi vince."
 msgstr "Sfida lampo: scegli in segreto e scopri chi vince."
 
-#: src/games/index.ts:242
+#: src/games/index.ts:243
 msgid "Forza Quattro"
 msgstr "Forza Quattro"
 
-#: src/games/index.ts:245
+#: src/games/index.ts:246
 msgid "Fai cadere i dischi e mettine quattro in fila."
 msgstr "Fai cadere i dischi e mettine quattro in fila."
 
-#: src/games/index.ts:254
+#: src/games/index.ts:255
 msgid "Battaglia Navale"
 msgstr "Battaglia Navale"
 
-#: src/games/index.ts:257
+#: src/games/index.ts:258
 msgid "Schiera la flotta tra le isole e affonda quella avversaria."
 msgstr "Schiera la flotta tra le isole e affonda quella avversaria."
 
-#: src/games/index.ts:266
+#: src/games/index.ts:267
 msgid "Memory"
 msgstr "Memory"
 
-#: src/games/index.ts:269
+#: src/games/index.ts:270
 msgid "Scopri due carte alla volta e trova più coppie dell'avversario."
 msgstr "Scopri due carte alla volta e trova più coppie dell'avversario."
 
-#: src/games/index.ts:280
+#: src/games/index.ts:281
 msgid "Air Hockey"
 msgstr "Air Hockey"
 
-#: src/games/index.ts:283
+#: src/games/index.ts:284
 msgid "Sfida lampo in tempo reale: tira forte e difendi la porta."
 msgstr "Sfida lampo in tempo reale: tira forte e difendi la porta."
 
-#: src/games/index.ts:292
+#: src/games/index.ts:293
 msgid "Farkle"
 msgstr "Farkle"
 
-#: src/games/index.ts:295
+#: src/games/index.ts:296
 msgid "Lancia sei dadi, metti da parte i punti e sappi quando fermarti."
 msgstr "Lancia sei dadi, metti da parte i punti e sappi quando fermarti."
 
-#: src/games/index.ts:304
+#: src/games/index.ts:305
 msgid "Solitario Sfida"
 msgstr "Solitario Sfida"
 
-#: src/games/index.ts:307
+#: src/games/index.ts:308
 msgid "Stesso mazzo, stesso tempo: chi chiude prima le 4 scale?"
 msgstr "Stesso mazzo, stesso tempo: chi chiude prima le 4 scale?"
 
-#: src/games/index.ts:308
+#: src/games/index.ts:309
 msgid "1 o 2 giocatori"
 msgstr "1 o 2 giocatori"
 
-#: src/games/index.ts:316
+#: src/games/index.ts:317
 msgid "Dama Italiana"
 msgstr "Dama Italiana"
 
-#: src/games/index.ts:319
+#: src/games/index.ts:320
 msgid "Muovi in diagonale, cattura le pedine avversarie e fai dama."
 msgstr "Muovi in diagonale, cattura le pedine avversarie e fai dama."
 
-#: src/games/index.ts:329
+#: src/games/index.ts:330
 msgid "Snake"
 msgstr "Snake"
 
-#: src/games/index.ts:332
+#: src/games/index.ts:333
 msgid "Guida il serpente, mangia la frutta e batti il record."
 msgstr "Guida il serpente, mangia la frutta e batti il record."
 
-#: src/games/index.ts:333
-#: src/games/index.ts:345
+#: src/games/index.ts:334
+#: src/games/index.ts:346
 msgid "1 giocatore"
 msgstr "1 giocatore"
 
-#: src/games/index.ts:341
+#: src/games/index.ts:342
 #: src/games/suspended.ts:33
 msgid "Sudoku"
 msgstr "Sudoku"
 
-#: src/games/index.ts:344
+#: src/games/index.ts:345
 msgid "Riempi la griglia con i numeri da 1 a 9, senza ripetizioni."
 msgstr "Riempi la griglia con i numeri da 1 a 9, senza ripetizioni."
 

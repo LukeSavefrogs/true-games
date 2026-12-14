@@ -1,6 +1,6 @@
 import type { MessageDescriptor } from '@lingui/core';
 import { msg } from '@lingui/core/macro';
-import { MEMORY_REVEAL_MS, RPS_REVEAL_MS, type GameId, type PlayerId, type RoomView, type SoloGameId } from '@veroplay/shared';
+import { ADDED_AT, MEMORY_REVEAL_MS, RPS_REVEAL_MS, type GameId, type PlayerId, type RoomView, type SoloGameId } from '@veroplay/shared';
 import { Brain, CircleDot, Club, Crown, Dice5, Disc3, Dices, GalleryHorizontalEnd, Grid3x3, HandGrab, Layers, LayoutGrid, PencilLine, Scissors, Ship, Hash, Spade, Worm, type LucideIcon } from 'lucide-react';
 import type { ComponentType } from 'react';
 import airhockeyArt from '../assets/games/airhockey.webp';
@@ -21,7 +21,6 @@ import solitaireArt from '../assets/games/solitaire.webp';
 import snakeArt from '../assets/games/snake.webp';
 import sudokuArt from '../assets/games/sudoku.webp';
 import trisArt from '../assets/games/tris.webp';
-import addedAt from './added-at.json';
 import { AirHockeyLocal } from './airhockey/AirHockeyLocal';
 import { AirHockeyOnline } from './airhockey/AirHockeyOnline';
 import { AirHockeyRules } from './airhockey/AirHockeyRules';
@@ -96,7 +95,7 @@ interface BaseGameUi {
   tagline: MessageDescriptor;
   players: MessageDescriptor;
   /**
-   * When the game was added (ISO date), for "Più recenti": from added-at.json,
+   * When the game was added (ISO date), for "Più recenti": `ADDED_AT` (shared),
    * filled in by a GitHub Action after the merge. Missing for a game not merged yet.
    */
   addedAt?: string;
@@ -126,8 +125,10 @@ export interface SoloGameUi extends BaseGameUi {
 
 export type GameUi = OnlineGameUi | SoloGameUi;
 
+type Entry<T> = T extends GameUi ? Omit<T, 'addedAt'> : never;
+
 // Every new game must also be added here, with its UI.
-const games: GameUi[] = [
+const games: Entry<GameUi>[] = [
   {
     id: 'tris',
     name: msg`Tris`,
@@ -349,9 +350,7 @@ const games: GameUi[] = [
   },
 ];
 
-const dates: Record<string, string | undefined> = addedAt;
-
-export const gameList: GameUi[] = games.map((g) => ({ ...g, addedAt: dates[g.id] }));
+export const gameList = games.map((g) => ({ ...g, addedAt: ADDED_AT[g.id] }) as GameUi);
 
 /** Games that can be played online (rooms, invites, leaderboard). */
 export const onlineGameList = gameList.filter((g): g is OnlineGameUi => !g.solo);

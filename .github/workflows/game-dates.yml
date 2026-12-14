@@ -1,7 +1,7 @@
 name: Game dates
 
-# Records when each new game was merged (client/src/games/added-at.json),
-# for the "Più recenti" order. The push redeploys the site.
+# Records when each new game was merged (shared/src/added-at.json), for the
+# "Più recenti" order and the daily missions. The push redeploys the site.
 on:
   push:
     branches: [main]
