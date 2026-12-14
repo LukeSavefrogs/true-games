@@ -11,6 +11,21 @@ y este proyecto sigue el [Versionado Semántico](https://semver.org/lang/es/spec
 
 ### Añadido
 
+- Títulos y marcos para el avatar desbloqueados en los niveles 5, 10, 25,
+  50, 100, 250, 500, 1000, 2500 y 5000, más vistosos a medida que sube el
+  nivel. En el perfil eliges cualquier título y marco desbloqueados:
+  aparecen en el perfil, en la clasificación y junto a tu nombre en las
+  partidas.
+- Sudoku: para un jugador, solo en el dispositivo, con cuatro niveles
+  (fácil, medio, difícil, maestro) y tableros creados al momento con
+  solución única. Resaltado de fila, columna, recuadro y números iguales;
+  modo lápiz para las notas, que se borran solas al poner un número; la
+  partida termina al 5.º error (fácil, medio) o al 3.º (difícil,
+  maestro); una ayuda que revela una casilla, ganada al completar un
+  recuadro 3×3. Cronómetro con el mejor tiempo de cada nivel, y la
+  partida en curso queda guardada. Sin puntos por sí mismo, pero con sus
+  propias misiones: partidas jugadas y resueltas, tiempo de juego,
+  números encontrados y una resolución en un tiempo para cada nivel.
 - Sonido: grabaciones reales (de dominio público), con un clic en los
   botones, un aviso cuando empieza tu turno, un jingle al final de la
   partida y las jugadas de cada juego (cartas, fichas, dado, letras,

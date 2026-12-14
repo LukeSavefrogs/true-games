@@ -12,6 +12,7 @@ import {
   type GameResult,
   type Outcome,
   type PlayerId,
+  type PlayerLook,
   type Reaction,
   REACTION_COOLDOWN_MS,
   type RoomStatus,
@@ -67,10 +68,12 @@ export function awards(result: GameResult, participants: PlayerId[], seconds: nu
   });
 }
 
-interface Player {
+/** Guests: no avatar, title or frame. */
+const NO_LOOK: PlayerLook = { avatar: null, title: null, frame: null };
+
+interface Player extends PlayerLook {
   id: PlayerId;
   name: string;
-  avatar: string | null;
   /** Sockets showing the room (the player's tabs and devices that joined it). */
   sockets: Set<string>;
   timer?: ReturnType<typeof setTimeout>;
@@ -124,7 +127,14 @@ export class Room {
       code: this.code,
       gameId: this.gameId,
       hostId: this.hostId,
-      players: this.players.map((p) => ({ id: p.id, name: p.name, avatar: p.avatar, connected: p.sockets.size > 0 })),
+      players: this.players.map((p) => ({
+        id: p.id,
+        name: p.name,
+        avatar: p.avatar,
+        title: p.title,
+        frame: p.frame,
+        connected: p.sockets.size > 0,
+      })),
       minPlayers: this.game.minPlayers,
       maxPlayers: this.game.maxPlayers,
       spectators: this.spectators.size,
@@ -177,18 +187,18 @@ export class Lobby {
     return current?.status === 'playing' && current.code !== code ? msg('Finisci prima la partita in corso') : null;
   }
 
-  create(playerId: PlayerId, socketId: string, name: unknown, avatar: string | null, gameId: unknown): Result<Room> {
+  create(playerId: PlayerId, socketId: string, name: unknown, look: PlayerLook | null, gameId: unknown): Result<Room> {
     if (!isGameId(gameId)) return fail(msg('Gioco sconosciuto'));
     const busy = this.busy(playerId);
     if (busy) return fail(busy);
     this.leave(playerId);
     const room = new Room(this.newCode(), gameId, playerId);
     this.rooms.set(room.code, room);
-    this.addPlayer(room, playerId, socketId, name, avatar);
+    this.addPlayer(room, playerId, socketId, name, look);
     return ok(room);
   }
 
-  join(playerId: PlayerId, socketId: string, name: unknown, avatar: string | null, code: unknown): Result<Room> {
+  join(playerId: PlayerId, socketId: string, name: unknown, look: PlayerLook | null, code: unknown): Result<Room> {
     if (typeof code !== 'string') return fail(msg('Codice non valido'));
     const room = this.rooms.get(code.trim().toUpperCase());
     if (!room) return fail(msg('Stanza non trovata'));
@@ -196,7 +206,7 @@ export class Lobby {
     const existing = room.player(playerId);
     if (existing) {
       existing.name = cleanName(name, existing.name);
-      existing.avatar = avatar;
+      Object.assign(existing, look ?? NO_LOOK);
       this.attach(existing, socketId);
       this.hooks.changed(room);
       return ok(room);
@@ -207,7 +217,7 @@ export class Lobby {
     if (busy) return fail(busy);
 
     this.leave(playerId);
-    this.addPlayer(room, playerId, socketId, name, avatar);
+    this.addPlayer(room, playerId, socketId, name, look);
     return ok(room);
   }
 
@@ -418,8 +428,8 @@ export class Lobby {
     p.sockets.add(socketId);
   }
 
-  private addPlayer(room: Room, id: PlayerId, socketId: string, name: unknown, avatar: string | null) {
-    room.players.push({ id, name: cleanName(name), avatar, sockets: new Set([socketId]) });
+  private addPlayer(room: Room, id: PlayerId, socketId: string, name: unknown, look: PlayerLook | null) {
+    room.players.push({ id, name: cleanName(name), ...(look ?? NO_LOOK), sockets: new Set([socketId]) });
     this.playerRoom.set(id, room);
     const invite = room.invites.get(id);
     room.invites.delete(id);
