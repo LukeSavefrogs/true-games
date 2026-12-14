@@ -13,12 +13,18 @@ COPY . .
 ARG VITE_TURN_GAP_MS
 # Idle time before "Tocca a te", in milliseconds (empty: default).
 ARG VITE_TURN_REMINDER_MS
-RUN npm run build -w client && rm -rf .git
+RUN npm run build -w client && npm run build -w server && rm -rf .git
 
 FROM node:26-alpine
+# tini as PID 1 passes SIGTERM on to node (a PID 1 ignores it by default).
+RUN apk add --no-cache tini
 WORKDIR /app
 ENV NODE_ENV=production PORT=3001 DB_FILE=/data/veroplay.db
 VOLUME /data
 COPY --from=build /app /app
 EXPOSE 3001
-CMD ["npm", "run", "start", "-w", "server"]
+# The server bundled to plain JavaScript, run by node itself: npm and tsx
+# would add over 100 MB of memory, on a 512 MB instance, and npm wouldn't
+# pass SIGTERM on (the server needs it to save its games before a deploy).
+ENTRYPOINT ["/sbin/tini", "--"]
+CMD ["node", "server/dist/index.js"]
