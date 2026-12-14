@@ -81,6 +81,10 @@ e questo progetto segue il [Versionamento Semantico](https://semver.org/lang/it/
 
 ### Modificato
 
+- L'esito di fine partita ora compare sopra il tavolo, senza scorrere,
+  in tutti i giochi. La sua freccia lo riduce a una pillola in basso per
+  guardare il tavolo, e un tocco sulla pillola lo riapre. In Scopa i
+  punti finali sono nel suo pulsante "Dettagli".
 - Gli amici ti vedono **In partita** anche mentre giochi contro il
   computer, da solo (Snake, Sudoku, Solitario) o sullo stesso
   dispositivo, non solo nelle stanze online, fino alla schermata di fine

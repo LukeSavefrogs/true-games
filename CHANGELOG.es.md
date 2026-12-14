@@ -82,6 +82,10 @@ y este proyecto sigue el [Versionado Semántico](https://semver.org/lang/es/spec
 
 ### Cambiado
 
+- El resultado de fin de partida ahora aparece sobre la mesa, sin
+  desplazarse, en todos los juegos. Su flecha lo reduce a una píldora
+  abajo para mirar la mesa, y un toque en la píldora lo vuelve a abrir.
+  En Scopa los puntos finales están en su botón "Detalles".
 - Los amigos te ven **En partida** también mientras juegas contra el
   ordenador, solo (Snake, Sudoku, Solitario) o en el mismo dispositivo,
   no solo en las salas online, hasta la pantalla final o al salir del
