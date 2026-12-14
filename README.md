@@ -35,9 +35,11 @@ Quick reactions (emoji and preset phrases, `shared/src/reactions.ts`) work in ev
 
 Variants (`options`) are yes/no or a choice among several values (`choices`). A game can have time limits: `deadline` tells when the next one expires and the server applies `expire` (for example a letter not chosen in time in Hangman). In the client the time left is shown with `TimerChip` and `useCountdown` (`client/src/components/TimerChip.tsx`).
 
-In simultaneous-move games (Hangman as a challenge, Rock, Paper, Scissors) `currentPlayer` returns `null` and `checkMove` decides who can move; `playerView` hides the choices not revealed yet. If the last move has an animation (the reveal of the symbols in Rock, Paper, Scissors), `endDelayMs` in `client/src/games/index.ts` makes the online end screen wait.
+In simultaneous-move games (Hangman as a challenge, Rock, Paper, Scissors, and the fleet placement in Battleship) `currentPlayer` returns `null` and `checkMove` decides who can move; `playerView` hides the choices not revealed yet. If the last move has an animation (the reveal of the symbols in Rock, Paper, Scissors), `endDelayMs` in `client/src/games/index.ts` makes the online end screen wait.
 
 In card games (Briscola, Scopa, Rubamazzo, Scartino) cards fly from one place on the table to another (`CardMotion`, `client/src/components/cards/CardMotion.tsx`) and, when the turn passes to another player, they can play only after a pause (the CPU waits too), to understand what happened. The pause is set with the `VITE_TURN_GAP_MS` environment variable (in milliseconds), read when the client is built: for example `VITE_TURN_GAP_MS=3000 docker compose up`, `docker build --build-arg VITE_TURN_GAP_MS=3000 .` or a service variable on Render. If it's missing, empty or not a valid number it's 2000 ms. Kaboo has its own pause, fixed by its rules (`KABOO_TURN_GAP_MS`).
+
+Memory's pictures are [Noto Emoji](https://github.com/googlefonts/noto-emoji) and, for the flags, [flag-icons](https://github.com/lipis/flag-icons) (MIT license, copy in `client/public/licenses/flag-icons.txt`), imported with `unplugin-icons` like the avatars. Each theme (`client/src/games/memory/themes/`) has 24 pictures, as many as the biggest grid needs, and is a separate file loaded only when needed, so the pictures don't weigh on the rest of the app.
 
 ## Tests
 

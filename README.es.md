@@ -35,9 +35,11 @@ Las reacciones rápidas (emojis y frases predefinidas, `shared/src/reactions.ts`
 
 Las variantes (`options`) son sí/no o una elección entre varios valores (`choices`). Un juego puede tener límites de tiempo: `deadline` indica cuándo vence el siguiente y el servidor aplica `expire` (por ejemplo una letra no elegida a tiempo en El ahorcado). En el cliente el tiempo restante se muestra con `TimerChip` y `useCountdown` (`client/src/components/TimerChip.tsx`).
 
-En los juegos de jugadas simultáneas (El ahorcado como desafío, Piedra, Papel o Tijera) `currentPlayer` devuelve `null` y `checkMove` decide quién puede mover; `playerView` oculta las elecciones aún no reveladas. Si la última jugada tiene una animación (la revelación de los símbolos en Piedra, Papel o Tijera), `endDelayMs` en `client/src/games/index.ts` hace esperar la pantalla de fin de partida online.
+En los juegos de jugadas simultáneas (El ahorcado como desafío, Piedra, Papel o Tijera y el despliegue de la flota en Batalla Naval) `currentPlayer` devuelve `null` y `checkMove` decide quién puede mover; `playerView` oculta las elecciones aún no reveladas. Si la última jugada tiene una animación (la revelación de los símbolos en Piedra, Papel o Tijera), `endDelayMs` en `client/src/games/index.ts` hace esperar la pantalla de fin de partida online.
 
 En los juegos de cartas (Briscola, Scopa, Rubamazzo, Scartino) las cartas vuelan de un sitio a otro de la mesa (`CardMotion`, `client/src/components/cards/CardMotion.tsx`) y, cuando el turno pasa a otro jugador, este solo puede jugar tras una pausa (la CPU también espera), para entender lo que ha pasado. La pausa se define con la variable de entorno `VITE_TURN_GAP_MS` (en milisegundos), leída al compilar el cliente: por ejemplo `VITE_TURN_GAP_MS=3000 docker compose up`, `docker build --build-arg VITE_TURN_GAP_MS=3000 .` o una variable del servicio en Render. Si falta, está vacía o no es un número válido vale 2000 ms. Kaboo tiene su propia pausa, fijada por sus reglas (`KABOO_TURN_GAP_MS`).
+
+Las figuras de Memory son las [Noto Emoji](https://github.com/googlefonts/noto-emoji) y, para las banderas, las [flag-icons](https://github.com/lipis/flag-icons) (licencia MIT, copia en `client/public/licenses/flag-icons.txt`), importadas con `unplugin-icons` como los avatares. Cada tema (`client/src/games/memory/themes/`) tiene 24 figuras, las que necesita la cuadrícula más grande, y es un archivo aparte que se carga solo cuando hace falta, así las figuras no pesan en el resto de la app.
 
 ## Pruebas
 

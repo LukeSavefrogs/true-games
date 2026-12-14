@@ -500,6 +500,7 @@ msgstr "Random"
 #: ../shared/src/games/forza4.ts:41
 #: ../shared/src/games/hangman.ts:48
 #: ../shared/src/games/kaboo.ts:64
+#: ../shared/src/games/memory.ts:57
 #: ../shared/src/games/rps.ts:71
 msgid "Tempo"
 msgstr "Time"
@@ -509,6 +510,7 @@ msgstr "Time"
 #: ../shared/src/games/forza4.ts:44
 #: ../shared/src/games/hangman.ts:52
 #: ../shared/src/games/kaboo.ts:67
+#: ../shared/src/games/memory.ts:60
 #: ../shared/src/games/rps.ts:75
 msgid "Senza limiti"
 msgstr "No limits"
@@ -550,6 +552,7 @@ msgstr "Your opponent only sees how many ships you have left, not how big they a
 #: ../shared/src/games/hangman.ts:248
 #: ../shared/src/games/kaboo.ts:353
 #: ../shared/src/games/ludo.ts:111
+#: ../shared/src/games/memory.ts:197
 #: ../shared/src/games/rps.ts:190
 #: ../shared/src/games/rubamazzo.ts:192
 #: ../shared/src/games/scartino.ts:333
@@ -586,6 +589,7 @@ msgstr "Invalid ship placement"
 #: ../shared/src/games/forza4.ts:249
 #: ../shared/src/games/kaboo.ts:380
 #: ../shared/src/games/ludo.ts:112
+#: ../shared/src/games/memory.ts:198
 #: ../shared/src/games/rubamazzo.ts:193
 #: ../shared/src/games/scartino.ts:366
 #: ../shared/src/games/scopa.ts:287
@@ -602,6 +606,7 @@ msgstr "It's not your turn"
 #: ../shared/src/games/kaboo.ts:433
 #: ../shared/src/games/ludo.ts:113
 #: ../shared/src/games/ludo.ts:128
+#: ../shared/src/games/memory.ts:201
 #: ../shared/src/games/rps.ts:195
 #: ../shared/src/games/rubamazzo.ts:194
 #: ../shared/src/games/scartino.ts:285
@@ -730,6 +735,7 @@ msgstr "All"
 
 #. js-lingui-explicit-id
 #: ../shared/src/games/hangman.ts:22
+#: ../shared/src/games/memory.ts:38
 msgid "Animali"
 msgstr "Animals"
 
@@ -740,11 +746,13 @@ msgstr "Cities"
 
 #. js-lingui-explicit-id
 #: ../shared/src/games/hangman.ts:24
+#: ../shared/src/games/memory.ts:41
 msgid "Cibi"
 msgstr "Food"
 
 #. js-lingui-explicit-id
 #: ../shared/src/games/hangman.ts:25
+#: ../shared/src/games/memory.ts:42
 msgid "Sport"
 msgstr "Sport"
 
@@ -1022,6 +1030,76 @@ msgstr "Invalid token"
 #: ../shared/src/games/ludo.ts:125
 msgid "Questa pedina non può muoversi"
 msgstr "This token can't move"
+
+#. js-lingui-explicit-id
+#: ../shared/src/games/memory.ts:25
+msgid "Griglia"
+msgstr "Grid"
+
+#. js-lingui-explicit-id
+#: ../shared/src/games/memory.ts:28
+msgid "Rapida (4×4, 8 coppie)"
+msgstr "Quick (4×4, 8 pairs)"
+
+#. js-lingui-explicit-id
+#: ../shared/src/games/memory.ts:29
+msgid "Classica (6×6, 18 coppie)"
+msgstr "Classic (6×6, 18 pairs)"
+
+#. js-lingui-explicit-id
+#: ../shared/src/games/memory.ts:30
+msgid "Sfida lunga (8×6, 24 coppie)"
+msgstr "Long challenge (8×6, 24 pairs)"
+
+#. js-lingui-explicit-id
+#: ../shared/src/games/memory.ts:35
+msgid "Tema"
+msgstr "Theme"
+
+#. js-lingui-explicit-id
+#: ../shared/src/games/memory.ts:39
+msgid "Emoji"
+msgstr "Emoji"
+
+#. js-lingui-explicit-id
+#: ../shared/src/games/memory.ts:40
+msgid "Bandiere"
+msgstr "Flags"
+
+#. js-lingui-explicit-id
+#: ../shared/src/games/memory.ts:43
+msgid "Monumenti"
+msgstr "Monuments"
+
+#. js-lingui-explicit-id
+#: ../shared/src/games/memory.ts:48
+msgid "Turni"
+msgstr "Turns"
+
+#. js-lingui-explicit-id
+#: ../shared/src/games/memory.ts:51
+msgid "Classica: chi trova una coppia rigioca"
+msgstr "Classic: find a pair and play again"
+
+#. js-lingui-explicit-id
+#: ../shared/src/games/memory.ts:52
+msgid "Turni alternati: un tentativo a testa"
+msgstr "Alternate turns: one try each"
+
+#. js-lingui-explicit-id
+#: ../shared/src/games/memory.ts:61
+msgid "A tempo: 15 secondi per turno"
+msgstr "Timed: 15 seconds per turn"
+
+#. js-lingui-explicit-id
+#: ../shared/src/games/memory.ts:62
+msgid "A tempo: 30 secondi per turno"
+msgstr "Timed: 30 seconds per turn"
+
+#. js-lingui-explicit-id
+#: ../shared/src/games/memory.ts:203
+msgid "Carta già scoperta"
+msgstr "Card already face up"
 
 #. js-lingui-explicit-id
 #: ../shared/src/games/rps.ts:11
@@ -1902,6 +1980,7 @@ msgstr "Theme: dark"
 #: src/components/TurnBanner.tsx:54
 #: src/games/briscola/BriscolaTable.tsx:75
 #: src/games/forza4/Forza4Table.tsx:56
+#: src/games/memory/MemoryTable.tsx:58
 #: src/games/rubamazzo/RubamazzoTable.tsx:133
 #: src/games/scartino/ScartinoTable.tsx:105
 #: src/games/scartino/ScartinoTable.tsx:114
@@ -1913,6 +1992,7 @@ msgstr "Your turn"
 #: src/components/TurnBanner.tsx:54
 #: src/games/battleship/BattleshipTable.tsx:93
 #: src/games/forza4/Forza4Table.tsx:56
+#: src/games/memory/MemoryTable.tsx:58
 msgid "Tocca a {name}"
 msgstr "{name}'s turn"
 
@@ -2067,18 +2147,21 @@ msgstr "Complete a mission"
 
 #: src/games/battleship/BattleshipLocal.tsx:25
 #: src/games/forza4/Forza4Local.tsx:28
+#: src/games/memory/MemoryLocal.tsx:31
 #: src/games/tris/TrisLocal.tsx:14
 msgid "facile"
 msgstr "easy"
 
 #: src/games/battleship/BattleshipLocal.tsx:26
 #: src/games/forza4/Forza4Local.tsx:29
+#: src/games/memory/MemoryLocal.tsx:32
 #: src/games/tris/TrisLocal.tsx:14
 msgid "media"
 msgstr "medium"
 
 #: src/games/battleship/BattleshipLocal.tsx:27
 #: src/games/forza4/Forza4Local.tsx:30
+#: src/games/memory/MemoryLocal.tsx:33
 msgid "difficile"
 msgstr "hard"
 
@@ -2086,6 +2169,7 @@ msgstr "hard"
 #: src/games/forza4/Forza4Local.tsx:43
 #: src/games/hangman/HangmanLocal.tsx:34
 #: src/games/kaboo/KabooLocal.tsx:42
+#: src/games/memory/MemoryLocal.tsx:48
 #: src/games/rps/RpsLocal.tsx:22
 msgid "Allenamento contro il computer"
 msgstr "Practice against the computer"
@@ -2093,12 +2177,14 @@ msgstr "Practice against the computer"
 #: src/games/battleship/BattleshipLocal.tsx:41
 #: src/games/forza4/Forza4Local.tsx:45
 #: src/games/kaboo/KabooLocal.tsx:44
+#: src/games/memory/MemoryLocal.tsx:50
 msgid "Difficoltà"
 msgstr "Difficulty"
 
 #: src/games/battleship/BattleshipLocal.tsx:50
 #: src/games/forza4/Forza4Local.tsx:55
 #: src/games/hangman/HangmanLocal.tsx:38
+#: src/games/memory/MemoryLocal.tsx:60
 #: src/games/rps/RpsLocal.tsx:25
 msgid "Inizia"
 msgstr "Start"
@@ -2113,6 +2199,7 @@ msgstr "Start"
 #: src/games/kaboo/KabooTable.tsx:271
 #: src/games/ludo/LudoLocal.tsx:48
 #: src/games/ludo/LudoTable.tsx:90
+#: src/games/memory/MemoryLocal.tsx:79
 #: src/games/rps/RpsLocal.tsx:78
 #: src/games/rubamazzo/RubamazzoLocal.tsx:65
 #: src/games/rubamazzo/RubamazzoTable.tsx:49
@@ -2128,6 +2215,7 @@ msgstr "You"
 #: src/games/forza4/Forza4Local.tsx:156
 #: src/games/hangman/HangmanLocal.tsx:105
 #: src/games/kaboo/KabooLocal.tsx:162
+#: src/games/memory/MemoryLocal.tsx:167
 #: src/games/rps/RpsLocal.tsx:81
 msgid "Cambia opzioni"
 msgstr "Change options"
@@ -2136,6 +2224,7 @@ msgstr "Change options"
 #: src/games/forza4/Forza4Local.tsx:158
 #: src/games/hangman/HangmanLocal.tsx:107
 #: src/games/kaboo/KabooLocal.tsx:164
+#: src/games/memory/MemoryLocal.tsx:169
 #: src/games/rps/RpsLocal.tsx:83
 msgid "Le partite contro il computer non assegnano punti in classifica."
 msgstr "Games against the computer don't award leaderboard points."
@@ -2199,6 +2288,7 @@ msgstr "Online, winning earns leaderboard points; games against the computer are
 #: src/games/battleship/BattleshipTable.tsx:36
 #: src/games/forza4/Forza4Table.tsx:35
 #: src/games/hangman/HangmanOnline.tsx:19
+#: src/games/memory/MemoryTable.tsx:35
 #: src/games/rps/RpsTable.tsx:85
 msgid "{name} (tu)"
 msgstr "{name} (you)"
@@ -2367,6 +2457,8 @@ msgstr "Partner"
 #: src/games/briscola/BriscolaLocal.tsx:69
 #: src/games/forza4/Forza4Local.tsx:75
 #: src/games/forza4/Forza4Local.tsx:75
+#: src/games/memory/MemoryLocal.tsx:80
+#: src/games/memory/MemoryLocal.tsx:80
 #: src/games/rubamazzo/RubamazzoLocal.tsx:67
 #: src/games/scartino/ScartinoLocal.tsx:80
 #: src/games/scopa/ScopaLocal.tsx:71
@@ -2388,6 +2480,7 @@ msgstr "Tap to see the cards"
 
 #: src/games/briscola/BriscolaLocal.tsx:128
 #: src/games/forza4/Forza4Local.tsx:141
+#: src/games/memory/MemoryLocal.tsx:160
 #: src/games/rubamazzo/RubamazzoLocal.tsx:126
 #: src/games/tris/TrisLocal.tsx:87
 msgid "Pari"
@@ -2570,6 +2663,7 @@ msgid "Colonna {n}"
 msgstr "Column {n}"
 
 #: src/games/forza4/Forza4Local.tsx:43
+#: src/games/memory/MemoryLocal.tsx:48
 msgid "Partita a due sullo stesso dispositivo"
 msgstr "Two players on the same device"
 
@@ -2898,120 +2992,129 @@ msgstr "Time for the word"
 msgid "{found}/{total} lettere · {misses} errori"
 msgstr "{found}/{total} letters · {misses} mistakes"
 
-#: src/games/index.ts:87
+#: src/games/index.ts:91
 msgid "Tris"
 msgstr "Tic-Tac-Toe"
 
-#: src/games/index.ts:90
+#: src/games/index.ts:94
 msgid "Tre in fila e hai vinto."
 msgstr "Three in a row and you win."
 
-#: src/games/index.ts:91
-#: src/games/index.ts:169
-#: src/games/index.ts:195
-#: src/games/index.ts:209
-#: src/games/index.ts:222
+#: src/games/index.ts:95
+#: src/games/index.ts:173
+#: src/games/index.ts:199
+#: src/games/index.ts:213
+#: src/games/index.ts:226
+#: src/games/index.ts:239
 #: src/games/scopa/ScopaLocal.tsx:28
 msgid "2 giocatori"
 msgstr "2 players"
 
-#: src/games/index.ts:100
+#: src/games/index.ts:104
 msgid "Ludo"
 msgstr "Ludo"
 
-#: src/games/index.ts:103
+#: src/games/index.ts:107
 msgid "Tira il dado e porta a casa le tue pedine."
 msgstr "Roll the die and bring your pawns home."
 
-#: src/games/index.ts:104
-#: src/games/index.ts:117
-#: src/games/index.ts:182
+#: src/games/index.ts:108
+#: src/games/index.ts:121
+#: src/games/index.ts:186
 msgid "2–4 giocatori"
 msgstr "2–4 players"
 
-#: src/games/index.ts:113
+#: src/games/index.ts:117
 msgid "Rubamazzo"
 msgstr "Rubamazzo"
 
-#: src/games/index.ts:116
+#: src/games/index.ts:120
 msgid "Gioca la carta giusta e ruba il mazzetto agli altri."
 msgstr "Play the right card and steal the others’ piles."
 
-#: src/games/index.ts:126
+#: src/games/index.ts:130
 msgid "Scopa"
 msgstr "Scopa"
 
-#: src/games/index.ts:129
+#: src/games/index.ts:133
 msgid "Prendi le carte dalla tavola e fai scopa."
 msgstr "Capture the cards on the table and sweep it clean."
 
-#: src/games/index.ts:130
+#: src/games/index.ts:134
 msgid "2 o 4 giocatori"
 msgstr "2 or 4 players"
 
-#: src/games/index.ts:139
+#: src/games/index.ts:143
 msgid "Briscola"
 msgstr "Briscola"
 
-#: src/games/index.ts:142
+#: src/games/index.ts:146
 msgid "Il classico con le carte italiane: supera i 60 punti."
 msgstr "The classic with Italian cards: score over 60 points."
 
-#: src/games/index.ts:143
+#: src/games/index.ts:147
 msgid "2 o 4 giocatori (a coppie)"
 msgstr "2 or 4 players (in pairs)"
 
-#: src/games/index.ts:152
+#: src/games/index.ts:156
 msgid "Scartino"
 msgstr "Scartino"
 
-#: src/games/index.ts:155
+#: src/games/index.ts:159
 msgid "Scarta per colore o numero e grida «Scartino!»."
 msgstr "Discard by colour or number and shout “Scartino!”."
 
-#: src/games/index.ts:156
+#: src/games/index.ts:160
 msgid "2–6 giocatori"
 msgstr "2–6 players"
 
-#: src/games/index.ts:165
+#: src/games/index.ts:169
 msgid "L'Impiccato"
 msgstr "Hangman"
 
-#: src/games/index.ts:168
+#: src/games/index.ts:172
 msgid "Indovina la parola prima che l’omino sia completo."
 msgstr "Guess the word before the little man is complete."
 
-#: src/games/index.ts:178
+#: src/games/index.ts:182
 msgid "Kaboo"
 msgstr "Kaboo"
 
-#: src/games/index.ts:181
+#: src/games/index.ts:185
 msgid "Ricorda le tue carte coperte e grida «Kaboo!» col totale più basso."
 msgstr "Remember your face-down cards and shout “Kaboo!” with the lowest total."
 
-#: src/games/index.ts:191
+#: src/games/index.ts:195
 msgid "Sasso, Carta, Forbice"
 msgstr "Rock, Paper, Scissors"
 
-#: src/games/index.ts:194
+#: src/games/index.ts:198
 msgid "Sfida lampo: scegli in segreto e scopri chi vince."
 msgstr "Lightning duel: choose in secret and see who wins."
 
-#: src/games/index.ts:205
+#: src/games/index.ts:209
 msgid "Forza Quattro"
 msgstr "Four in a Row"
 
-#: src/games/index.ts:208
+#: src/games/index.ts:212
 msgid "Fai cadere i dischi e mettine quattro in fila."
 msgstr "Drop the discs and line up four of them."
 
-#: src/games/index.ts:218
+#: src/games/index.ts:222
 msgid "Battaglia Navale"
 msgstr "Battleship"
 
-#: src/games/index.ts:221
+#: src/games/index.ts:225
 msgid "Schiera la flotta tra le isole e affonda quella avversaria."
 msgstr "Deploy your fleet among the islands and sink the enemy's."
+
+#: src/games/index.ts:235
+msgid "Memory"
+msgstr "Memory"
+
+#: src/games/index.ts:238
+msgid "Scopri due carte alla volta e trova più coppie dell'avversario."
+msgstr "Turn two cards at a time and find more pairs than your opponent."
 
 #: src/games/kaboo/KabooCard.tsx:10
 msgid "cuori"
@@ -3562,6 +3665,108 @@ msgstr "Yellow"
 #: src/games/ludo/geometry.ts:8
 msgid "Blu"
 msgstr "Blue"
+
+#: src/games/memory/MemoryBoard.tsx:32
+msgid "Carta {n}: presa da {name}"
+msgstr "Card {n}: taken by {name}"
+
+#: src/games/memory/MemoryBoard.tsx:34
+msgid "Carta {n}: figura {k}"
+msgstr "Card {n}: picture {k}"
+
+#: src/games/memory/MemoryBoard.tsx:35
+msgid "Carta {n}: coperta"
+msgstr "Card {n}: face down"
+
+#: src/games/memory/MemoryRules.tsx:48
+msgid "Trovare più coppie di carte uguali dell'avversario, ricordando dove sono le figure."
+msgstr "Find more pairs of matching cards than your opponent, by remembering where the pictures are."
+
+#: src/games/memory/MemoryRules.tsx:52
+msgid "Le carte sono tutte coperte sul tavolo, in una griglia. A turno ogni giocatore <0>scopre due carte</0>:"
+msgstr "All the cards lie face down on the table, in a grid. Taking turns, each player <0>turns two cards</0>:"
+
+#: src/games/memory/MemoryRules.tsx:58
+msgid "se le figure sono <0>uguali</0> hai fatto coppia: le carte vanno nel tuo mazzetto e guadagni un punto;"
+msgstr "if the pictures <0>match</0> you made a pair: the cards go to your pile and you score a point;"
+
+#: src/games/memory/MemoryRules.tsx:62
+msgid "se sono diverse restano scoperte per un attimo, poi si ricoprono: cerca di ricordarle!"
+msgstr "if they are different they stay face up for a moment, then turn back over: try to remember them!"
+
+#: src/games/memory/MemoryRules.tsx:64
+msgid "Due cani: coppia! Le carte passano nel tuo mazzetto."
+msgstr "Two dogs: a pair! The cards go to your pile."
+
+#: src/games/memory/MemoryRules.tsx:69
+msgid "Un cane e un gatto: si ricoprono e il turno passa."
+msgstr "A dog and a cat: they turn back over and the turn passes."
+
+#: src/games/memory/MemoryRules.tsx:74
+msgid "Prima della partita si sceglie la griglia, cioè quanto dura la partita:"
+msgstr "Before the game you choose the grid, that is how long the game lasts:"
+
+#: src/games/memory/MemoryRules.tsx:75
+msgid "Rapida: 16 carte (8 coppie). Classica: 36 carte (18 coppie). Sfida lunga: 48 carte (24 coppie)."
+msgstr "Quick: 16 cards (8 pairs). Classic: 36 cards (18 pairs). Long challenge: 48 cards (24 pairs)."
+
+#: src/games/memory/MemoryRules.tsx:82
+msgid "Si sceglie anche il tema delle figure (animali, emoji, bandiere, cibi, sport o monumenti) e come passano i turni:"
+msgstr "You also choose the theme of the pictures (animals, emoji, flags, food, sports or monuments) and how the turns pass:"
+
+#: src/games/memory/MemoryRules.tsx:85
+msgid "<0>Classica (turno extra)</0>: chi fa coppia rigioca e continua a scoprire carte finché non sbaglia."
+msgstr "<0>Classic (extra turn)</0>: whoever makes a pair plays again and keeps turning cards until they miss."
+
+#: src/games/memory/MemoryRules.tsx:90
+msgid "<0>Turni alternati</0>: dopo ogni tentativo il turno passa all'altro, anche se hai fatto coppia. Un tentativo a testa."
+msgstr "<0>Alternate turns</0>: after every try the turn passes to the other player, even if you made a pair. One try each."
+
+#: src/games/memory/MemoryRules.tsx:96
+msgid "Dopo una coppia: col turno extra rigioca lo stesso giocatore, coi turni alternati tocca all'altro."
+msgstr "After a pair: with the extra turn the same player plays again, with alternate turns it's the other player's turn."
+
+#: src/games/memory/MemoryRules.tsx:98
+#: src/games/memory/MemoryTable.tsx:40
+msgid "Coppia!"
+msgstr "Pair!"
+
+#: src/games/memory/MemoryRules.tsx:102
+msgid "Turno extra"
+msgstr "Extra turn"
+
+#: src/games/memory/MemoryRules.tsx:106
+msgid "Turni alternati"
+msgstr "Alternate turns"
+
+#: src/games/memory/MemoryRules.tsx:109
+msgid "Infine il tempo: senza limiti, oppure {short} o {long} secondi per turno. Se il tempo finisce, le carte si ricoprono e il turno passa."
+msgstr "Lastly the time: no limit, or {short} or {long} seconds per turn. If time runs out, the cards turn back over and the turn passes."
+
+#: src/games/memory/MemoryRules.tsx:114
+msgid "La partita finisce quando tutte le coppie sono state trovate: vince chi ne ha di più."
+msgstr "The game ends when all the pairs have been found: whoever has the most wins."
+
+#: src/games/memory/MemoryRules.tsx:115
+msgid "Se i due giocatori hanno lo stesso numero di coppie, è parità."
+msgstr "If both players have the same number of pairs, it's a draw."
+
+#: src/games/memory/MemoryTable.tsx:38
+msgid "Tempo scaduto: turno perso"
+msgstr "Time's up: turn lost"
+
+#: src/games/memory/MemoryTable.tsx:40
+msgid "Coppia! Si continua"
+msgstr "Pair! Play again"
+
+#. placeholder {0}: view.scores[i]
+#: src/games/memory/MemoryTable.tsx:49
+msgid "{0, plural, one {# coppia} other {# coppie}}"
+msgstr "{0, plural, one {# pair} other {# pairs}}"
+
+#: src/games/memory/MemoryTable.tsx:60
+msgid "Tempo per il turno"
+msgstr "Time for the turn"
 
 #: src/games/rps/RpsRules.tsx:12
 msgid "Battere l'avversario scegliendo il simbolo giusto, round dopo round."
