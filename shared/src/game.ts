@@ -85,6 +85,12 @@ export interface TurnBasedGame<S, M> {
   deadline?(state: S): number | null;
   /** Applies the deadlines passed by `now` (e.g. a turn timed out). */
   expire?(state: S, now: number): S;
+  /**
+   * Real-time game (e.g. Air Hockey): moves arrive many times a second and
+   * only steer the state, so the server applies them without sending it;
+   * `deadline` and `expire` run the game and every tick sends it.
+   */
+  realtime?: boolean;
 }
 
 /**
