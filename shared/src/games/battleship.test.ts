@@ -142,6 +142,18 @@ describe('battleship', () => {
     expect(hv.seas[1].afloat).toBeNull();
     expect(hv.seas[1].afloatCount).toBe(5);
     expect(hv.seas[0].afloat).toEqual([...BATTLESHIP_FLEET]);
+
+    // Not even the sunk ships give the sizes away.
+    h = move(h, 'a', { fire: 81 });
+    expect(h.last?.sunk).toBe(2);
+    for (const viewer of ['a', null]) {
+      const v = battleshipView(h, viewer);
+      expect(v.seas[1].ships).toEqual([]);
+      expect(v.seas[1].afloatCount).toBe(4);
+      expect(v.last?.sunk).toBe(0);
+    }
+    expect(battleshipView(h, 'b').last?.sunk).toBe(2);
+    expect(battleshipView(h, 'b').seas[1].ships).toHaveLength(5);
   });
 
   it('places the fleets at random when the placement time runs out', () => {

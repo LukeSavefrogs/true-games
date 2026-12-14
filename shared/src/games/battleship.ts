@@ -136,7 +136,10 @@ export interface BattleshipShot {
   by: 0 | 1;
   cell: number;
   hit: boolean;
-  /** Size of the ship sunk by this shot, null if none. */
+  /**
+   * Size of the ship sunk by this shot, null if none; 0 in the view of who
+   * mustn't know it ("Nascondi le navi rimaste").
+   */
   sunk: number | null;
   /** Fired by itself, because time ran out. */
   auto: boolean;
@@ -361,7 +364,7 @@ export interface BattleshipSea {
   ready: boolean;
   /** Shots received, in order. */
   shots: { cell: number; hit: boolean }[];
-  /** Every ship for its owner, only the sunk ones for the others. */
+  /** Every ship for its owner, only the sunk ones for the others (none with "Nascondi le navi rimaste"). */
   ships: BattleshipSeaShip[];
   /** Sizes of the ships still afloat, null when hidden ("Nascondi le navi rimaste"). */
   afloat: number[] | null;
@@ -379,6 +382,8 @@ export interface BattleshipView extends Omit<BattleshipState, 'fleets' | 'shots'
 /** What `viewer` (null = spectator) sees: the other fleet stays secret until sunk. */
 export function battleshipView(s: BattleshipState, viewer: PlayerId | null, now = Date.now()): BattleshipView {
   const { fleets, shots, deadline, ...rest } = s;
+  // "Nascondi le navi rimaste": who doesn't own a fleet can't tell which of its ships sank.
+  const hidden = (owner: number) => s.hideSizes && s.winner === null && s.players[owner] !== viewer;
   const sea = (owner: 0 | 1): BattleshipSea => {
     const fleet = fleets[owner] ?? [];
     const received = shots[1 - owner];
@@ -388,13 +393,15 @@ export function battleshipView(s: BattleshipState, viewer: PlayerId | null, now 
     return {
       ready: fleets[owner] !== null,
       shots: received.map((cell) => ({ cell, hit: fleet.some((x) => x.cells.includes(cell)) })),
-      ships: mine || s.winner !== null ? ships : ships.filter((x) => x.sunk),
-      afloat: s.hideSizes && !mine && s.winner === null ? null : afloat,
+      ships: mine || s.winner !== null ? ships : hidden(owner) ? [] : ships.filter((x) => x.sunk),
+      afloat: hidden(owner) ? null : afloat,
       afloatCount: fleets[owner] ? afloat.length : BATTLESHIP_FLEET.length,
     };
   };
+  const last = rest.last;
   return {
     ...rest,
+    last: last?.sunk && hidden(1 - last.by) ? { ...last, sunk: 0 } : last,
     seas: [sea(0), sea(1)],
     placing: battleshipPlacing(s),
     timeLeft: s.winner === null && deadline !== null ? Math.max(0, deadline - now) : null,
