@@ -2,8 +2,16 @@ import { t, ph } from '@lingui/core/macro';
 import { useEffect, useRef, useState, type ReactNode } from 'react';
 
 const DURATION = 1900;
-/** How long the player must stay idle on their turn before the reminder. */
-const IDLE = 5000;
+/**
+ * How long (ms) the player must stay idle on their turn before the
+ * reminder: VITE_TURN_REMINDER_MS at build time, 5 seconds by default.
+ */
+const IDLE = parseIdle(import.meta.env.VITE_TURN_REMINDER_MS);
+
+function parseIdle(value: string | undefined): number {
+  const ms = Number(value);
+  return value && Number.isFinite(ms) && ms >= 0 ? ms : 5000;
+}
 
 interface Props {
   /** Current player (null = none, e.g. game over). */

@@ -7,6 +7,8 @@ COPY server/package.json server/
 COPY client/package.json client/
 RUN npm ci
 COPY . .
+# Client settings, read by Vite at build time (see README)
+ARG VITE_TURN_REMINDER_MS
 RUN npm run build -w client
 
 FROM node:26-alpine
