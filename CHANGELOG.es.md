@@ -11,6 +11,12 @@ y este proyecto sigue el [Versionado Semántico](https://semver.org/lang/es/spec
 
 ### Añadido
 
+- Sonido, sintetizado en el navegador: un clic en los botones, un aviso
+  cuando empieza tu turno, un jingle al final de la partida, el roce de
+  las cartas, y agua, tocado y hundido en Battaglia Navale. Música de
+  fondo opcional. Una sección "Audio" en el perfil activa o desactiva los
+  efectos y la música, con su volumen, y un altavoz en la barra superior
+  lo silencia todo.
 - Air Hockey: 1 contra 1 en tiempo real, online (con puntos y misiones) o
   contra el ordenador (fácil, medio, difícil; sin puntos), con ratón o
   pantalla táctil. Gana quien marque primero 5, 7 o 10 goles; mesa a

@@ -138,6 +138,10 @@ luego se rellenan las traducciones (`msgstr`) en `en.po` y `es.po`. `npm run typ
 
 Este README y el changelog también están traducidos: [`README.md`](README.md) y [`CHANGELOG.md`](CHANGELOG.md), en inglés, son los originales, y `README.<idioma>.md` y `CHANGELOG.<idioma>.md` deben actualizarse con ellos.
 
+## Sonido
+
+Todos los sonidos se sintetizan en el navegador con la Web Audio API (`client/src/audio/`), así que no hay archivos de audio que descargar: un clic en los botones principales, un aviso cuando empieza tu turno, un jingle al final de la partida (victoria, derrota o empate), el roce de las cartas (Scopa, Briscola, Rubamazzo, Scartino, Kaboo) y agua, tocado y hundido en Battaglia Navale. La música de fondo también se genera, sin fin, a partir de una lenta progresión de acordes y notas pentatónicas al azar; se detiene mientras la pestaña está oculta. Los efectos de sonido y la música tienen cada uno un interruptor y un volumen, en la sección **Audio** de la página del perfil/**Acceder**; el altavoz de la barra superior lo silencia todo. Las elecciones se guardan en el navegador (`localStorage`, `veroplay:audio`); por defecto los efectos están activos y la música apagada. Los navegadores (sobre todo Safari en iOS) solo reproducen sonido tras un toque o una tecla, así que el `AudioContext` se crea y se reanuda con el primer gesto, y de nuevo si el sistema lo suspende. Para añadir un sonido: una función en `SOUNDS` (`client/src/audio/sfx.ts`), reproducida con `playSound('nombre')`.
+
 ## Jugar desde una URL pública
 
 ```sh

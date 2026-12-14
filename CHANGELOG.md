@@ -11,6 +11,11 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Added
 
+- Sound, synthesized in the browser: a tick on the buttons, a chime when
+  your turn starts, a jingle when a game ends, the rustle of the cards,
+  and splash, hit and sunk in Battaglia Navale. Optional background
+  music. An "Audio" section in the profile turns effects and music on or
+  off, with their volume, and a speaker in the top bar mutes everything.
 - Air Hockey: real-time 1 vs 1, online (with points and missions) or
   against the computer (easy, medium, hard; no points), with mouse or
   touch controls. First to 5, 7 or 10 goals, and a choice of table: classic

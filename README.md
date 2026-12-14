@@ -138,6 +138,10 @@ then fill in the translations (`msgstr`) in `en.po` and `es.po`. `npm run typech
 
 This README and the changelog are translated too: [`README.md`](README.md) and [`CHANGELOG.md`](CHANGELOG.md), in English, are the originals, and `README.<lang>.md` and `CHANGELOG.<lang>.md` must be updated with them.
 
+## Sound
+
+Every sound is synthesized in the browser with the Web Audio API (`client/src/audio/`), so there are no audio files to download: a tick on the main buttons, a chime when your turn starts, a jingle at the end of a game (win, loss or draw), the rustle of the cards (Scopa, Briscola, Rubamazzo, Scartino, Kaboo) and splash, hit and sunk in Battaglia Navale. The background music is generated too, endlessly, from a slow chord progression and random pentatonic notes; it pauses while the tab is hidden. Sound effects and music each have an on/off switch and a volume, in the **Audio** section of the profile/**Log in** page; the speaker in the top bar mutes everything. The choices are saved in the browser (`localStorage`, `veroplay:audio`); effects are on and the music off by default. Browsers (iOS Safari above all) only play sound after a tap or a key press, so the `AudioContext` is created and resumed on the first gesture, and again if the system suspends it. To add a sound: a function in `SOUNDS` (`client/src/audio/sfx.ts`), played with `playSound('name')`.
+
 ## Playing from a public URL
 
 ```sh
