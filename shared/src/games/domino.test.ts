@@ -171,6 +171,24 @@ describe('domino', () => {
     expect(setup(2).deadline).toBeNull();
   });
 
+  it('on timeout keeps drawing until a tile fits, then plays it', () => {
+    let s = fixed(
+      [
+        [[6, 6], [0, 1]],
+        [[2, 3], [4, 4]],
+      ],
+      [[1, 1], [5, 6], [0, 0], [2, 2]],
+      { timer: '15' },
+    );
+    s = move(s, { type: 'play', tile: [6, 6], end: 'left' });
+    const next = domino.expire!(s, s.deadline!);
+    // p1 draws 2-2 and 0-0 (no 6), then 5-6, and plays it.
+    expect(next.turn).toBe(0);
+    expect(next.hands[1]).toHaveLength(4);
+    expect(next.stock).toEqual([[1, 1]]);
+    expect(next.last).toMatchObject({ seat: 1, kind: 'play', auto: true });
+  });
+
   it('hides the other hands and the stock', () => {
     const s = setup(2);
     const v = dominoView(s, 'p1');

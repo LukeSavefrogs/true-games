@@ -345,7 +345,13 @@ export const domino: TurnBasedGame<DominoState, DominoMove> = {
 
   expire(s, now) {
     if (s.winners || s.deadline === null || s.deadline > now) return s;
-    return apply(s, dominoCpuMove(dominoView(s, s.players[s.turn], now)), now, true);
+    // A timed-out player draws until a tile fits (or the stock runs out), then plays it.
+    const seat = s.turn;
+    let next = apply(s, dominoCpuMove(dominoView(s, s.players[seat], now)), now, true);
+    while (!next.winners && next.turn === seat && next.round === s.round && next.last?.kind === 'draw') {
+      next = apply(next, dominoCpuMove(dominoView(next, next.players[seat], now)), now, true);
+    }
+    return next;
   },
 };
 
