@@ -11,6 +11,12 @@ y este proyecto sigue el [Versionado Semántico](https://semver.org/lang/es/spec
 
 ### Añadido
 
+- Misiones individuales ligadas a una dificultad, con recompensas
+  mayores: Sudokus resueltos en Medio o superior, Difícil o superior y
+  Master, partidas y mejor puntuación en Snake a velocidad Medio o
+  superior, y 25 Solitarios ganados robando 3 cartas. Las partidas a un
+  nivel inferior no cuentan, y el texto de la misión indica el nivel
+  pedido.
 - Nuevo juego: Dama Italiana (damas italianas), online 1 contra 1 (con
   puntos y misiones), en el mismo dispositivo o contra el ordenador
   (tres niveles, sin puntos). Antes de la partida se elige captura
