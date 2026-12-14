@@ -76,6 +76,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Changed
 
+- A new game enters the daily missions from the day after it really goes
+  live, not after its merge: with deploys only at releases it no longer
+  changes the missions of a day already started.
+
 - A Sudoku or Solitaire game left halfway ends as lost when you play
   another game (after asking you to confirm), and counts at once for the
   missions: a game resumed much

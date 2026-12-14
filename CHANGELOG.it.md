@@ -81,6 +81,10 @@ e questo progetto segue il [Versionamento Semantico](https://semver.org/lang/it/
 
 ### Modificato
 
+- Un gioco nuovo entra nelle missioni giornaliere dal giorno dopo la sua
+  vera messa online, non dopo il merge: con i deploy solo alle release non
+  cambia più le missioni di una giornata già iniziata.
+
 - Una partita di Sudoku o Solitario lasciata a metà finisce come persa
   quando giochi a un altro gioco (dopo averti chiesto conferma), e conta
   subito per le missioni:
