@@ -1,5 +1,5 @@
 import type { SnakeDir, SnakeFruitKind, SnakeState } from '@veroplay/shared';
-import type { ComponentType, SVGProps } from 'react';
+import { useEffect, useRef, type ComponentType, type SVGProps } from 'react';
 // Noto Emoji by Google, Apache License 2.0: https://github.com/googlefonts/noto-emoji
 import Banana from '~icons/noto/banana';
 import Cherries from '~icons/noto/cherries';
@@ -30,6 +30,16 @@ interface Props {
 export function SnakeBoard({ state, glideMs }: Props) {
   const { cols, rows, body, fruits } = state;
   const glide = { transition: glideMs ? `transform ${glideMs}ms linear` : 'none' };
+  // A segment that went through a wall jumps to the other side instead of
+  // gliding back across the whole arena.
+  const before = useRef(body);
+  useEffect(() => {
+    before.current = body;
+  }, [body]);
+  const jumped = (i: number) => {
+    const from = before.current[i];
+    return !!from && Math.abs(from.x - body[i].x) + Math.abs(from.y - body[i].y) > 1;
+  };
   return (
     <svg className={state.over ? 'snake-board over' : 'snake-board'} viewBox={`0 0 ${cols} ${rows}`} role="img" aria-hidden>
       <defs>
@@ -65,7 +75,7 @@ export function SnakeBoard({ state, glideMs }: Props) {
         .map((c, i) => ({ c, i }))
         .reverse()
         .map(({ c, i }) => (
-          <g key={i} style={{ ...glide, transform: `translate(${c.x}px, ${c.y}px)` }}>
+          <g key={i} style={{ ...(jumped(i) ? { transition: 'none' } : glide), transform: `translate(${c.x}px, ${c.y}px)` }}>
             {i === 0 ? (
               <g transform={`rotate(${ANGLE[state.dir]} 0.5 0.5)`} className="snake-head">
                 <path d="M0.75 0.5 l0.22 -0.05 M0.75 0.5 l0.22 0.05" className="snake-tongue" />
