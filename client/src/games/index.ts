@@ -293,7 +293,7 @@ const games: GameUi[] = [
     art: snakeArt,
     tagline: msg`Guida il serpente, mangia la frutta e batti il record.`,
     players: msg`1 giocatore`,
-    addedAt: '2026-12-14T13:30:00+01:00',
+    addedAt: '2026-12-14T13:27:31+01:00',
     localModes: ['solo'],
     Local: SnakeLocal,
     Rules: SnakeRules,
