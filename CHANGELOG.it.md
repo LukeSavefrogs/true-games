@@ -85,6 +85,8 @@ e questo progetto segue il [Versionamento Semantico](https://semver.org/lang/it/
   in tutti i giochi. La sua freccia lo riduce a una pillola in basso per
   guardare il tavolo, e un tocco sulla pillola lo riapre. In Scopa i
   punti finali sono nel suo pulsante "Dettagli".
+- L'app viene pubblicata su Render solo quando esce una nuova release
+  su GitHub, non più a ogni push su `main`.
 - Una partita di Sudoku o Solitario lasciata a metà finisce come persa
   quando giochi a un altro gioco (dopo averti chiesto conferma), e conta
   subito per le missioni:
