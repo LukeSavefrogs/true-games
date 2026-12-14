@@ -15,9 +15,11 @@ import {
   isDailyId,
   levelFor,
   msg,
+  ONLINE_ADDED_AT,
   SOLO_MAX_SECONDS,
   type Account,
   type CatalogPrefs,
+  type GameId,
   type Lang,
   type LeaderboardRow,
   type MissionStatus,
@@ -31,6 +33,7 @@ import {
   type UserHit,
 } from '@veroplay/shared';
 import { isPreview } from './env';
+import { newReleases } from './releases';
 import * as pgSchema from './schema/pg';
 import * as sqliteSchema from './schema/sqlite';
 
@@ -92,7 +95,7 @@ export function connect(
 
 const conn = connect();
 const { db } = conn;
-const { players, results, soloResults, users, sessions, favorites, friendships, missionRewards } = conn.tables;
+const { players, results, soloResults, users, sessions, favorites, friendships, missionRewards, gameReleases } = conn.tables;
 
 /** UTC date and time in SQLite format (`YYYY-MM-DD HH:MM:SS`), the same for all databases. */
 const now = () => new Date().toISOString().replace('T', ' ').slice(0, 19);
@@ -101,6 +104,24 @@ const now = () => new Date().toISOString().replace('T', ' ').slice(0, 19);
 export async function initDb() {
   if (isPreview) console.log('Preview: temporary database', PREVIEW_DB);
   await conn.migrate();
+  await trackReleases();
+}
+
+/** When each online game went live on this server, for the daily missions. */
+let liveAt: Partial<Record<GameId, string>> = ONLINE_ADDED_AT;
+
+/** Records the games running here for the first time and loads `liveAt`. */
+async function trackReleases() {
+  const saved = await db.select().from(gameReleases);
+  const fresh = newReleases(
+    saved.map((r) => r.gameId),
+    ONLINE_ADDED_AT,
+    new Date().toISOString(),
+  );
+  if (fresh.length > 0) await db.insert(gameReleases).values(fresh).onConflictDoNothing();
+  const all = [...saved, ...fresh].filter((r) => r.gameId in ONLINE_ADDED_AT);
+  liveAt = { ...ONLINE_ADDED_AT, ...Object.fromEntries(all.map((r) => [r.gameId, r.liveAt])) };
+  if (fresh.length > 0 && saved.length > 0) console.log('New games live:', fresh.map((r) => r.gameId).join(', '));
 }
 
 // Portable sums: in PostgreSQL SUM returns bigint, which arrives as a string.
@@ -354,7 +375,7 @@ export async function syncMissions(id: PlayerId, day = dayOf(new Date())): Promi
   const today = `daily:${day}:`;
   const pastDailies = ledger.filter((r) => isDailyId(r.missionId) && !r.missionId.startsWith(today)).length;
 
-  const missions = evaluateMissions(records, pastDailies, day, solo);
+  const missions = evaluateMissions(records, pastDailies, day, solo, liveAt);
   const fresh = missions.filter((m) => m.done && !recorded.has(m.id));
   if (fresh.length > 0) {
     const completedAt = now();
