@@ -33,6 +33,16 @@ export const getGame = (id: GameId) => games[id] as unknown as TurnBasedGame<unk
 export const SOLO_GAMES = ['snake', 'sudoku'] as const;
 export type SoloGameId = (typeof SOLO_GAMES)[number];
 
+/**
+ * Online games with a single-player mode too (e.g. Solitario Sfida): played
+ * alone, their games count only for the single-player missions.
+ */
+export const SOLO_MODE_GAMES = ['solitaire'] as const satisfies readonly GameId[];
+
+/** Games whose single-player results count for the missions. */
+export const SOLO_RESULT_GAMES = [...SOLO_GAMES, ...SOLO_MODE_GAMES] as const;
+export type SoloResultGameId = (typeof SOLO_RESULT_GAMES)[number];
+
 /** Any game of the catalog (e.g. to star it), online or single-player. */
 export const isCatalogGameId = (id: unknown): id is GameId | SoloGameId =>
   isGameId(id) || SOLO_GAMES.includes(id as SoloGameId);

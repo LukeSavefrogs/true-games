@@ -1,12 +1,12 @@
 import { describe, expect, it } from 'vitest';
-import { SOLO_GAMES } from './registry';
+import { SOLO_RESULT_GAMES } from './registry';
 import { checkSoloResult, fitSoloBudget, SOLO_MAX_SECONDS, SOLO_RULES } from './solo';
 
 const result = { id: 'abcdef123456', gameId: 'snake', level: 'classic', won: false, score: 20, seconds: 90 };
 
 describe('checkSoloResult', () => {
   it('has rules for every single-player game', () => {
-    for (const id of SOLO_GAMES) expect(SOLO_RULES[id]).toBeDefined();
+    for (const id of SOLO_RESULT_GAMES) expect(SOLO_RULES[id]).toBeDefined();
   });
 
   it('accepts a valid result', () => {
@@ -33,6 +33,16 @@ describe('checkSoloResult', () => {
     expect(checkSoloResult({ ...sudoku, level: 'classic' })).toBeNull();
     expect(checkSoloResult({ ...sudoku, score: 82 })).toBeNull();
     expect(checkSoloResult({ ...sudoku, seconds: 10 })).toBeNull();
+  });
+
+  it('accepts a Solitario game alone, but not an impossible win', () => {
+    const sol = { ...result, gameId: 'solitaire', level: '3', won: true, score: 52, seconds: 400 };
+    expect(checkSoloResult(sol)).toEqual(sol);
+    expect(checkSoloResult({ ...sol, won: false, score: 20 })).not.toBeNull();
+    expect(checkSoloResult({ ...sol, level: '2' })).toBeNull();
+    expect(checkSoloResult({ ...sol, score: 40 })).toBeNull();
+    expect(checkSoloResult({ ...sol, seconds: 10 })).toBeNull();
+    expect(checkSoloResult({ ...sol, won: false, score: 53 })).toBeNull();
   });
 
   it('rejects impossible results', () => {

@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import { AVATARS, getMission } from './index';
 import { GAME_PACE, MISSIONS, SOLO_MISSIONS, dailyMissions, evaluateMissions, type GameRecord } from './missions';
-import { games, SOLO_GAMES } from './registry';
+import { games, SOLO_RESULT_GAMES } from './registry';
 import type { SoloRecord } from './solo';
 
 const DAY = '2026-12-13';
@@ -108,7 +108,7 @@ describe('timed challenges', () => {
 
 describe('single-player missions', () => {
   it('has goals for every single-player game', () => {
-    for (const id of SOLO_GAMES) {
+    for (const id of SOLO_RESULT_GAMES) {
       expect(SOLO_MISSIONS[id].length).toBeGreaterThan(0);
       for (const m of SOLO_MISSIONS[id]) expect(getMission(`solo-${id}-${m.id}`)?.category).toBe('solo');
     }
@@ -140,6 +140,19 @@ describe('single-player missions', () => {
     expect(m.get('solo-sudoku-fast-hard')?.done).toBe(false);
     expect(m.get('solo-sudoku-fast-master')?.done).toBe(false);
     expect(m.get('solo-sudoku-cells-500')).toMatchObject({ current: 135 });
+  });
+
+  it('counts Solitario games alone, by cards drawn at a time', () => {
+    const sol = (won: boolean, seconds: number, level: string): SoloRecord => ({ gameId: 'solitaire', level, won, score: won ? 52 : 30, seconds, playedAt: `${DAY} 10:00:00` });
+    const m = byId([], 0, [sol(true, 4 * 60, '1'), sol(true, 7 * 60, '3'), sol(false, 10 * 60, '3')]);
+    expect(m.get('solo-solitaire-games-10')).toMatchObject({ current: 3 });
+    expect(m.get('solo-solitaire-won-5')).toMatchObject({ current: 2 });
+    expect(m.get('solo-solitaire-won3-5')).toMatchObject({ current: 1 });
+    expect(m.get('solo-solitaire-cards-500')).toMatchObject({ current: 134 });
+    expect(m.get('solo-solitaire-fast-1')?.done).toBe(true);
+    expect(m.get('solo-solitaire-fast-3')?.done).toBe(false);
+    // Online Solitario Sfida missions see nothing of it.
+    for (const [id, mission] of m) if (!id.startsWith('solo-')) expect(mission.current).toBe(0);
   });
 
   it("doesn't mix with online games", () => {

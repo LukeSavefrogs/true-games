@@ -6,10 +6,16 @@ interface Props {
   open: boolean;
   onLeave: () => void;
   onStay: () => void;
+  /** What leaving does (default: an online game, interrupted for everyone). */
+  message?: string;
+  /** Hint under the message; null for none. */
+  hint?: string | null;
+  /** Label of the button that leaves. */
+  leaveLabel?: string;
 }
 
-/** Asks before leaving a game in progress, which interrupts it for everyone. */
-export function LeaveGameDialog({ open, onLeave, onStay }: Props) {
+/** Asks before leaving a game in progress (by default an online one, which is interrupted for everyone). */
+export function LeaveGameDialog({ open, onLeave, onStay, message, hint, leaveLabel }: Props) {
   const dialog = useRef<HTMLDialogElement>(null);
   useEffect(() => {
     const d = dialog.current;
@@ -28,14 +34,16 @@ export function LeaveGameDialog({ open, onLeave, onStay }: Props) {
     >
       <div className="stack">
         <h2>{t`Abbandonare la partita?`}</h2>
-        <p>{t`Se esci, la partita viene interrotta per tutti i giocatori.`}</p>
-        <p className="hint">{t`Puoi aprire la classifica o le altre pagine dal menu in alto senza interromperla: potrai sempre tornarci.`}</p>
+        <p>{message ?? t`Se esci, la partita viene interrotta per tutti i giocatori.`}</p>
+        {hint !== null && (
+          <p className="hint">{hint ?? t`Puoi aprire la classifica o le altre pagine dal menu in alto senza interromperla: potrai sempre tornarci.`}</p>
+        )}
         <div className="row">
           <button className="btn grow" autoFocus onClick={onStay}>
             {t`Continua a giocare`}
           </button>
           <button className="btn danger grow" onClick={onLeave}>
-            <LogOut size={18} /> {t`Esci`}
+            <LogOut size={18} /> {leaveLabel ?? t`Esci`}
           </button>
         </div>
       </div>
