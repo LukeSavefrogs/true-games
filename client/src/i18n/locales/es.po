@@ -2525,13 +2525,13 @@ msgid "Mare avversario"
 msgstr "Mar rival"
 
 #: src/games/battleship/BattleshipTable.tsx:105
-#: src/games/battleship/BattleshipTable.tsx:119
-#: src/games/battleship/BattleshipTable.tsx:125
+#: src/games/battleship/BattleshipTable.tsx:120
+#: src/games/battleship/BattleshipTable.tsx:126
 msgid "Mare di {name}"
 msgstr "Mar de {name}"
 
-#: src/games/battleship/BattleshipTable.tsx:119
-#: src/games/battleship/BattleshipTable.tsx:125
+#: src/games/battleship/BattleshipTable.tsx:120
+#: src/games/battleship/BattleshipTable.tsx:126
 msgid "La tua flotta"
 msgstr "Tu flota"
 
@@ -2579,31 +2579,31 @@ msgstr "Vaciar"
 msgid "Conferma la flotta"
 msgstr "Confirmar la flota"
 
-#: src/games/battleship/SeaGrid.tsx:71
+#: src/games/battleship/SeaGrid.tsx:117
 msgid "terraferma"
 msgstr "tierra firme"
 
-#: src/games/battleship/SeaGrid.tsx:74
+#: src/games/battleship/SeaGrid.tsx:120
 msgid "affondata"
 msgstr "hundido"
 
-#: src/games/battleship/SeaGrid.tsx:75
+#: src/games/battleship/SeaGrid.tsx:121
 msgid "colpito"
 msgstr "tocado"
 
-#: src/games/battleship/SeaGrid.tsx:77
+#: src/games/battleship/SeaGrid.tsx:123
 msgid "acqua"
 msgstr "agua"
 
-#: src/games/battleship/SeaGrid.tsx:79
+#: src/games/battleship/SeaGrid.tsx:125
 msgid "nave"
 msgstr "barco"
 
-#: src/games/battleship/SeaGrid.tsx:81
+#: src/games/battleship/SeaGrid.tsx:127
 msgid "{name}: {state}"
 msgstr "{name}: {state}"
 
-#: src/games/battleship/SeaGrid.tsx:119
+#: src/games/battleship/SeaGrid.tsx:164
 msgid "Navi rimaste: {n}"
 msgstr "Barcos restantes: {n}"
 
