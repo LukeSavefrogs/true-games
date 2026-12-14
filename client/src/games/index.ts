@@ -333,7 +333,7 @@ const games: GameUi[] = [
     art: damaArt,
     tagline: msg`Muovi in diagonale, cattura le pedine avversarie e fai dama.`,
     players: msg`2 giocatori`,
-    addedAt: '2026-12-14T20:30:00+01:00',
+    addedAt: '2026-12-14T20:19:10+01:00',
     localModes: ['local', 'cpu'],
     Local: DamaLocal,
     Online: DamaOnline,
