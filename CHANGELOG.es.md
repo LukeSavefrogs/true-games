@@ -78,6 +78,11 @@ y este proyecto sigue el [Versionado Semántico](https://semver.org/lang/es/spec
 
 ### Cambiado
 
+- Battaglia Navale: nuevo estilo de acuarela. Mar con aguadas celestes y
+  líneas de tinta en un marco pintado rosa (mar enemigo) o lavanda (tu
+  flota), islas de arena con arbustos, barcos en gris pizarra, crema y
+  coral, cruces de pincel color coral en los impactos y gotas gris
+  azulado en el agua.
 - Perfil: las secciones Misiones y Avatar se pliegan bajo su título y se
   quedan como las dejaste en la siguiente visita.
 - Perfil: los avatares desbloqueados siguen mostrando cómo se
@@ -109,6 +114,8 @@ y este proyecto sigue el [Versionado Semántico](https://semver.org/lang/es/spec
 
 ### Corregido
 
+- Desplazamiento más fluido en todas las páginas: el fondo ya no se
+  vuelve a pintar a cada movimiento.
 - Orden «Más recientes»: la fecha en que se añadió un juego ahora viene de
   git, así que el último juego aparece primero.
 - Si no se podía contactar con el servidor al abrir el sitio, las páginas
