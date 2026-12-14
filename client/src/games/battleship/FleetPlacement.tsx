@@ -1,6 +1,7 @@
 import { plural, t } from '@lingui/core/macro';
 import {
   BATTLESHIP_FLEET,
+  BATTLESHIP_SIZE,
   battleshipFits,
   battleshipRandomPlacements,
   battleshipShipCells,
@@ -8,7 +9,7 @@ import {
   type BattleshipShip,
 } from '@veroplay/shared';
 import { Check, Eraser, RotateCw, Shuffle } from 'lucide-react';
-import { useEffect, useRef, useState, type PointerEvent as ReactPointerEvent } from 'react';
+import { useEffect, useRef, useState, type KeyboardEvent as ReactKeyboardEvent, type PointerEvent as ReactPointerEvent } from 'react';
 import { SeaGrid } from './SeaGrid';
 import { bowAt, rotatedBow } from './placement';
 import { ShipShape } from './ShipShape';
@@ -17,12 +18,14 @@ import { ShipShape } from './ShipShape';
 const DOUBLE_TAP_MS = 400;
 /** A pointer that moves this far (in px) drags the ship instead of tapping it. */
 const DRAG_PX = 6;
+const N = BATTLESHIP_SIZE;
 type Slots = (BattleshipPlacement | null)[];
 
 const shipsOf = (slots: Slots): (BattleshipShip & { index: number })[] =>
   slots.flatMap((p, i) => (p ? [{ index: i, size: BATTLESHIP_FLEET[i], cells: battleshipShipCells(p.cell, BATTLESHIP_FLEET[i], p.vertical)! }] : []));
 
 interface Drag {
+  pointerId: number;
   index: number;
   /** Which cell of the ship is under the pointer. */
   grab: number;
@@ -194,9 +197,12 @@ export function FleetPlacement({ land, onDone }: { land: boolean[]; onDone: (pla
   function startDrag(e: ReactPointerEvent, index: number, grab: number) {
     if (!e.isPrimary || e.button !== 0) return;
     stopListening.current?.();
-    drag.current = { index, grab, vertical: slots[index]?.vertical ?? vertical, x: e.clientX, y: e.clientY, active: false, cell: null };
-    const move = (ev: PointerEvent) => handlers.current.move(ev);
+    drag.current = { pointerId: e.pointerId, index, grab, vertical: slots[index]?.vertical ?? vertical, x: e.clientX, y: e.clientY, active: false, cell: null };
+    // Other fingers on the screen don't move or drop the ship.
+    const mine = (ev: PointerEvent) => ev.pointerId === e.pointerId;
+    const move = (ev: PointerEvent) => mine(ev) && handlers.current.move(ev);
     const end = (ev: PointerEvent) => {
+      if (!mine(ev)) return;
       stop();
       handlers.current.end(ev);
     };
@@ -221,6 +227,40 @@ export function FleetPlacement({ land, onDone }: { land: boolean[]; onDone: (pla
     if (owner) startDrag(e, owner.index, owner.cells.indexOf(cell));
     // A tap on the open sea is a click of its own.
     else pointerAt.current = -Infinity;
+  }
+
+  /** Keyboard on a placed ship: the arrows move it by one cell, R rotates it. */
+  function keySea(e: ReactKeyboardEvent) {
+    const el = (e.target as HTMLElement).closest<HTMLElement>('[data-cell]');
+    if (!el) return;
+    const cell = Number(el.dataset.cell);
+    const owner = placed.find((s) => s.cells.includes(cell));
+    if (!owner) return;
+    const i = owner.index;
+    if (e.key === 'r' || e.key === 'R') {
+      e.preventDefault();
+      rotate(i);
+      return;
+    }
+    const step = ({ ArrowUp: [-1, 0], ArrowDown: [1, 0], ArrowLeft: [0, -1], ArrowRight: [0, 1] } as Record<string, number[]>)[e.key];
+    if (!step) return;
+    e.preventDefault();
+    const p = slots[i]!;
+    const row = Math.floor(p.cell / N) + step[0];
+    const col = (p.cell % N) + step[1];
+    const cells = col < 0 || col >= N || row < 0 ? null : battleshipShipCells(row * N + col, BATTLESHIP_FLEET[i], p.vertical);
+    if (!battleshipFits(land, others(i), cells)) {
+      refuse(i);
+      return;
+    }
+    const next = slots.slice();
+    next[i] = { cell: cells[0], vertical: p.vertical };
+    setSlots(next);
+    setSelected(i);
+    setVertical(p.vertical);
+    // Focus follows the part of the ship that had it.
+    const target = cell + step[0] * N + step[1];
+    requestAnimationFrame(() => seaRef.current?.querySelector<HTMLElement>(`[data-cell="${target}"]`)?.focus());
   }
 
   function shuffle() {
@@ -271,7 +311,7 @@ export function FleetPlacement({ land, onDone }: { land: boolean[]; onDone: (pla
           </button>
         ))}
       </div>
-      <div ref={seaRef} onPointerDown={pressSea}>
+      <div ref={seaRef} onPointerDown={pressSea} onKeyDown={keySea}>
         <SeaGrid
           land={land}
           ships={placed.map((s) => ({ ...s, sunk: false, mark: mark(s.index) }))}
