@@ -19,6 +19,8 @@
 }
 .hm-side {
   grid-area: side; min-width: 0;
+  /* The word sizes its letters on this column's width (cqi). */
+  container-type: inline-size;
   display: flex; flex-direction: column; justify-content: center; gap: 0.7rem;
 }
 
@@ -37,8 +39,12 @@
 
 .hm-clue { margin: 0; color: var(--muted); font-weight: 600; }
 
-.hm-word { display: flex; flex-wrap: wrap; gap: 0.5rem 1rem; font-size: clamp(1.1rem, 5.5vw, 1.8rem); font-weight: 800; }
-.hm-word.long { font-size: clamp(0.85rem, 3.6vw, 1.3rem); }
+/* Shrinks the letters so the longest word fits the column (each slot takes 1.25em),
+   down to a readable minimum; past that, the word goes on in the next line, after a ↵. */
+.hm-word {
+  display: flex; flex-wrap: wrap; gap: 0.5rem 1rem; min-width: 0;
+  font-size: clamp(0.95rem, min(5.5vw, 100cqi / (var(--letters, 1) * 1.25)), 1.8rem); font-weight: 800;
+}
 .hm-word-group { display: inline-flex; gap: 0.2em; }
 .hm-slot {
   display: inline-grid; place-items: end center; width: 1.05em; height: 1.4em;
@@ -49,6 +55,7 @@
 /* The word's author sees the letters still to find, faded. */
 .hm-slot.hidden { color: var(--muted); opacity: 0.5; }
 .hm-sep { display: inline-grid; place-items: end center; height: 1.4em; }
+.hm-cont { display: inline-grid; place-items: end center; width: 1.05em; height: 1.4em; color: var(--accent); font-weight: 700; }
 
 .hm-meta { display: flex; flex-wrap: wrap; align-items: center; gap: 0.6rem; }
 .hm-misses { display: inline-flex; gap: 4px; }

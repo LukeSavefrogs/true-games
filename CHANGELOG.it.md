@@ -81,6 +81,9 @@ e questo progetto segue il [Versionamento Semantico](https://semver.org/lang/it/
 
 ### Modificato
 
+- L'app viene pubblicata su Render solo quando esce una nuova release
+  su GitHub, non più a ogni push su `main`.
+
 - Una partita di Sudoku o Solitario lasciata a metà finisce come persa
   quando giochi a un altro gioco (dopo averti chiesto conferma), e conta
   subito per le missioni:
@@ -97,6 +100,10 @@ e questo progetto segue il [Versionamento Semantico](https://semver.org/lang/it/
   sotto (a Battaglia Navale sparava un colpo). Ora un tocco sul
   messaggio lo chiude soltanto, in tutti i giochi; i tocchi intorno
   arrivano ancora al gioco.
+- L'Impiccato sul telefono: le parole lunghe non allargano più la
+  pagina e non lasciano una striscia vuota a destra. Le lettere si
+  rimpiccioliscono per starci, e una parola troppo lunga anche così va
+  a capo, con un ↵ a fine riga per non confonderla con due parole.
 - Finestra «Invita amici» (#125): i nomi degli amici erano centrati
   invece che accanto all'avatar, sopra il loro stato. Ora le finestre
   tengono il testo allineato a sinistra ovunque si aprano.

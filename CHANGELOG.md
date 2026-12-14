@@ -76,6 +76,9 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Changed
 
+- The app is deployed on Render only when a new release is published on
+  GitHub, no longer on every push to `main`.
+
 - A Sudoku or Solitaire game left halfway ends as lost when you play
   another game (after asking you to confirm), and counts at once for the
   missions: a game resumed much
@@ -90,6 +93,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Tapping the "Your turn" message passed the tap to the board below
   (in Battleship it fired a shot). Now a tap on the message only
   closes it, in every game; taps around it still reach the game.
+- Hangman on phones: long words no longer widen the page or leave a
+  blank strip on the right. The letters shrink to fit the space, and
+  a word too long even then goes on to the next line, with a ↵ at the
+  end of the line so it doesn't look like two words.
 - "Invite friends" window (#125): friends' names were centered instead
   of sitting next to the avatar, above their status. Windows now keep
   their text aligned to the left wherever they open.
