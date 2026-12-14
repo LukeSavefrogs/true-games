@@ -11,6 +11,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Added
 
+- Titles and avatar frames unlocked at levels 5, 10, 25, 50, 100, 250,
+  500, 1000, 2500 and 5000, showier as the level grows. Pick any unlocked
+  title and frame in the profile: they show in the profile, in the
+  leaderboard and next to your name in games.
 - Sudoku: single-player, on the device only, with four levels (easy,
   medium, hard, master) and puzzles made on the spot with a unique
   solution. Highlights for row, column, box and equal numbers; pencil

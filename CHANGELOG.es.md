@@ -11,6 +11,11 @@ y este proyecto sigue el [Versionado Semántico](https://semver.org/lang/es/spec
 
 ### Añadido
 
+- Títulos y marcos para el avatar desbloqueados en los niveles 5, 10, 25,
+  50, 100, 250, 500, 1000, 2500 y 5000, más vistosos a medida que sube el
+  nivel. En el perfil eliges cualquier título y marco desbloqueados:
+  aparecen en el perfil, en la clasificación y junto a tu nombre en las
+  partidas.
 - Sudoku: para un jugador, solo en el dispositivo, con cuatro niveles
   (fácil, medio, difícil, maestro) y tableros creados al momento con
   solución única. Resaltado de fila, columna, recuadro y números iguales;

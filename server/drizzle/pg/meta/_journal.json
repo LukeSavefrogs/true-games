@@ -64,6 +64,13 @@
       "when": 1797266620971,
       "tag": "0008_add_solo_results",
       "breakpoints": true
+    },
+    {
+      "idx": 9,
+      "version": "7",
+      "when": 1797268243102,
+      "tag": "0009_add_user_rewards",
+      "breakpoints": true
     }
   ]
 }

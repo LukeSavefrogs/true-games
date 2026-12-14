@@ -1,6 +1,6 @@
 import { tr } from '../i18n';
 import { t, ph } from '@lingui/core/macro';
-import { getAvatar, type AvatarId } from '@veroplay/shared';
+import { getAvatar, getFrame, type AvatarId } from '@veroplay/shared';
 
 import type { ComponentType, CSSProperties, SVGProps } from 'react';
 // Noto Emoji by Google, Apache License 2.0: https://github.com/googlefonts/noto-emoji
@@ -71,11 +71,28 @@ interface Props {
   name: string;
   /** Diameter in pixels. */
   size?: number;
+  /** Equipped frame id (see shared/src/rewards.ts), drawn around the picture. */
+  frame?: string | null;
   className?: string;
 }
 
-/** Round profile picture. Room for a profile frame around it later. */
-export function Avatar({ id, name, size = 32, className = '' }: Props) {
+/** Round profile picture, with the player's frame around it if they wear one. */
+export function Avatar({ id, name, size = 32, frame, className = '' }: Props) {
+  const ring = getFrame(frame);
+  const picture = <Picture id={id} name={name} size={size} className={ring ? '' : className} />;
+  if (!ring) return picture;
+  return (
+    <span
+      className={`avatar-frame frame-${ring.id} ${className}`}
+      style={{ '--avatar-size': `${size}px` } as CSSProperties}
+      title={t`Cornice ${ph({ frame: tr(ring.name) })}`}
+    >
+      {picture}
+    </span>
+  );
+}
+
+function Picture({ id, name, size, className }: { id: string | null | undefined; name: string; size: number; className: string }) {
   const def = getAvatar(id);
   const look = def ? LOOKS[def.id] : undefined;
   const style = {

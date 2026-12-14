@@ -83,6 +83,8 @@ Las [misiones](#misiones) completadas dan puntos extra, que cuentan para el nive
 
 Los puntos hacen subir de **nivel**, sin límite: para el nivel L hacen falta 25 × (L − 1)² puntos en total (nivel 2 con 25, 3 con 100, 5 con 400, 10 con 2025). El nivel aparece en el perfil, con el avance hacia el siguiente, y junto a cada jugador en la clasificación (también en la de un solo juego vale el nivel global).
 
+**Títulos y marcos**: los niveles 5, 10, 25, 50, 100, 250, 500, 1000, 2500 y 5000 desbloquean cada uno un título (Aprendiz, Retador, Veterano, Estratega, Campeón, Maestro, Gran Maestro, Leyenda, Mito, Inmortal) y un marco para el avatar (madera, bronce, plata, oro, esmeralda, zafiro, rubí, amatista, diamante, cosmos), más vistosos a medida que sube el nivel: desde Esmeralda brillan, desde Amatista giran. La insignia "Niv." toma el color de la última meta alcanzada, como su título. En el perfil, sección **Títulos y marcos**, el jugador lleva cualquier título desbloqueado con cualquier marco desbloqueado (o ninguno); aparecen en el perfil, en la clasificación y junto al nombre en las salas, durante la partida y en la pantalla de espectador. El catálogo está en `shared/src/rewards.ts` (los id se guardan en la tabla `users` y no se deben renombrar); el servidor comprueba el nivel al ponerse uno.
+
 Las reglas están en `shared/src/points.ts`; la migración `0004_convert_points` recalculó los resultados ya guardados con su duración registrada, sin bajarlos nunca. En la clasificación solo aparecen los jugadores registrados (ver [Cuenta](#cuenta)).
 
 ## Misiones
@@ -106,7 +108,7 @@ La cuenta es opcional: sin iniciar sesión se juega como invitado, con una ident
 - Las contraseñas se guardan con scrypt. El inicio de sesión se bloquea durante 15 minutos tras 10 intentos fallidos en la misma cuenta o 50 desde la misma IP; desde una IP se pueden crear como máximo 5 cuentas por hora.
 - Detrás de un proxy (Render, el túnel para compartir) define `TRUST_PROXY=1`, así los límites usan la IP real del cliente; sin proxy déjala vacía.
 - Cada dispositivo conectado tiene una sesión (tabla `sessions`); «Salir» la borra y el navegador vuelve a ser invitado con una identidad nueva.
-- API: `GET /api/auth/me`, `POST /api/auth/register`, `POST /api/auth/login`, `POST /api/auth/logout`, `POST /api/auth/username`, `POST /api/auth/avatar`, `POST /api/auth/lang` (en `server/src/auth.ts`).
+- API: `GET /api/auth/me`, `POST /api/auth/register`, `POST /api/auth/login`, `POST /api/auth/logout`, `POST /api/auth/username`, `POST /api/auth/avatar`, `POST /api/auth/title`, `POST /api/auth/frame`, `POST /api/auth/lang` (en `server/src/auth.ts`).
 
 ## Amigos
 

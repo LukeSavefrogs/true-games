@@ -83,6 +83,8 @@ Completed [missions](#missions) give bonus points, which count for the level and
 
 Points raise the **level**, with no limit: level L needs 25 × (L − 1)² points in total (level 2 at 25, 3 at 100, 5 at 400, 10 at 2025). The level shows in the profile, with the progress to the next one, and next to each player in the leaderboard (in a single game's leaderboard too, it's the overall level).
 
+**Titles and frames**: levels 5, 10, 25, 50, 100, 250, 500, 1000, 2500 and 5000 each unlock a title (Apprentice, Challenger, Veteran, Strategist, Champion, Master, Grandmaster, Legend, Myth, Immortal) and an avatar frame (wood, bronze, silver, gold, emerald, sapphire, ruby, amethyst, diamond, cosmos), showier as the level grows: from Emerald on they glow, from Amethyst on they turn. The "Lv." badge takes the colour of the last milestone reached, like its title. In the profile, **Titles and frames** section, the player wears any unlocked title with any unlocked frame (or none); they show in the profile, in the leaderboard and next to the name in rooms, during the game and on the spectator screen. The catalogue is in `shared/src/rewards.ts` (ids are saved in the `users` table and must not be renamed); the server checks the level when equipping one.
+
 The rules are in `shared/src/points.ts`; the `0004_convert_points` migration recalculated the results already saved with their recorded duration, never lowering them. Only registered players show in the leaderboard (see [Account](#account)).
 
 ## Missions
@@ -106,7 +108,7 @@ The account is optional: without logging in you play as a guest, with an identit
 - Passwords are stored with scrypt. Login locks for 15 minutes after 10 wrong attempts on the same account or 50 from the same IP; at most 5 accounts an hour can be created from one IP.
 - Behind a proxy (Render, the sharing tunnel) set `TRUST_PROXY=1`, so the limits use the client's real IP; without a proxy leave it empty.
 - Every connected device has a session (`sessions` table); "Log out" deletes it and the browser goes back to being a guest with a new identity.
-- API: `GET /api/auth/me`, `POST /api/auth/register`, `POST /api/auth/login`, `POST /api/auth/logout`, `POST /api/auth/username`, `POST /api/auth/avatar`, `POST /api/auth/lang` (in `server/src/auth.ts`).
+- API: `GET /api/auth/me`, `POST /api/auth/register`, `POST /api/auth/login`, `POST /api/auth/logout`, `POST /api/auth/username`, `POST /api/auth/avatar`, `POST /api/auth/title`, `POST /api/auth/frame`, `POST /api/auth/lang` (in `server/src/auth.ts`).
 
 ## Friends
 
