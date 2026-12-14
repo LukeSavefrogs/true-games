@@ -5,7 +5,7 @@ import { Link, useNavigate, useParams } from 'react-router';
 import { Avatar } from '../components/Avatar';
 import { ReactionBubble } from '../components/Reactions';
 import { JoinQr } from '../components/JoinQr';
-import { findGame } from '../games';
+import { findOnlineGame } from '../games';
 import { listNames, tr } from '../i18n';
 import type { ShownReactions } from '../net/useReactions';
 import { useSpectate } from '../net/useSpectate';
@@ -19,7 +19,7 @@ export function WatchPage() {
   useWakeLock();
 
   const joinUrl = `${location.origin}/room/${upper}`;
-  const game = room && findGame(room.gameId);
+  const game = room && findOnlineGame(room.gameId);
   const name = (id: string) => room?.players.find((p) => p.id === id)?.name ?? '?';
 
   let body: ReactNode;

@@ -1,7 +1,7 @@
 import type { MessageDescriptor } from '@lingui/core';
 import { msg } from '@lingui/core/macro';
-import { MEMORY_REVEAL_MS, RPS_REVEAL_MS, type GameId, type PlayerId, type RoomView } from '@veroplay/shared';
-import { Brain, CircleDot, Disc3, Dices, GalleryHorizontalEnd, Grid3x3, HandGrab, Layers, LayoutGrid, PencilLine, Scissors, Ship, Spade, type LucideIcon } from 'lucide-react';
+import { MEMORY_REVEAL_MS, RPS_REVEAL_MS, type GameId, type PlayerId, type RoomView, type SoloGameId } from '@veroplay/shared';
+import { Brain, CircleDot, Disc3, Dices, GalleryHorizontalEnd, Grid3x3, HandGrab, Layers, LayoutGrid, PencilLine, Scissors, Ship, Spade, Worm, type LucideIcon } from 'lucide-react';
 import type { ComponentType } from 'react';
 import airhockeyArt from '../assets/games/airhockey.webp';
 import battleshipArt from '../assets/games/battleship.webp';
@@ -15,6 +15,7 @@ import rpsArt from '../assets/games/rps.webp';
 import rubamazzoArt from '../assets/games/rubamazzo.webp';
 import scartinoArt from '../assets/games/scartino.webp';
 import scopaArt from '../assets/games/scopa.webp';
+import snakeArt from '../assets/games/snake.webp';
 import trisArt from '../assets/games/tris.webp';
 import { AirHockeyLocal } from './airhockey/AirHockeyLocal';
 import { AirHockeyOnline } from './airhockey/AirHockeyOnline';
@@ -52,11 +53,14 @@ import { ScopaRules } from './scopa/ScopaRules';
 import { ScartinoLocal } from './scartino/ScartinoLocal';
 import { ScartinoOnline } from './scartino/ScartinoOnline';
 import { ScartinoRules } from './scartino/ScartinoRules';
+import { SnakeLocal } from './snake/SnakeLocal';
+import { SnakeRules } from './snake/SnakeRules';
 import { TrisLocal } from './tris/TrisLocal';
 import { TrisOnline } from './tris/TrisOnline';
 import { TrisRules } from './tris/TrisRules';
 
-export type LocalMode = 'local' | 'cpu';
+/** `solo`: the only mode of single-player games. */
+export type LocalMode = 'local' | 'cpu' | 'solo';
 
 export interface OnlineGameProps {
   room: RoomView;
@@ -68,8 +72,7 @@ export interface OnlineGameProps {
 }
 
 /** `name`, `tagline` and `players` are Italian keys: show them with `t()`. */
-export interface GameUi {
-  id: GameId;
+interface BaseGameUi {
   name: MessageDescriptor;
   icon: LucideIcon;
   /** Watercolor illustration (4:3), for the catalog and the game page. */
@@ -84,15 +87,29 @@ export interface GameUi {
   addedAt: string;
   localModes: LocalMode[];
   Local: ComponentType<{ mode: LocalMode }>;
-  Online: ComponentType<OnlineGameProps>;
   /** Illustrated rules (goal, how to play, how to win), shown before and during the game. */
   Rules: ComponentType;
+}
+
+/** A game played in online rooms too (registered in `@veroplay/shared`). */
+export interface OnlineGameUi extends BaseGameUi {
+  id: GameId;
+  solo?: false;
+  Online: ComponentType<OnlineGameProps>;
   /**
    * How long the online end screen waits after the last move, so the game can
    * show it first (e.g. the reveal of the last round).
    */
   endDelayMs?: number;
 }
+
+/** A single-player game, only on the device: no rooms, results or points. */
+export interface SoloGameUi extends BaseGameUi {
+  id: SoloGameId;
+  solo: true;
+}
+
+export type GameUi = OnlineGameUi | SoloGameUi;
 
 // Every new game must also be added here, with its UI.
 const games: GameUi[] = [
@@ -268,6 +285,19 @@ const games: GameUi[] = [
     Online: AirHockeyOnline,
     Rules: AirHockeyRules,
   },
+  {
+    id: 'snake',
+    solo: true,
+    name: msg`Snake`,
+    icon: Worm,
+    art: snakeArt,
+    tagline: msg`Guida il serpente, mangia la frutta e batti il record.`,
+    players: msg`1 giocatore`,
+    addedAt: '2026-12-14T13:30:00+01:00',
+    localModes: ['solo'],
+    Local: SnakeLocal,
+    Rules: SnakeRules,
+  },
 ];
 
 // Not defined outside Vite builds (e.g. in tests).
@@ -275,4 +305,9 @@ const gitDates = typeof __GAME_ADDED_AT__ === 'undefined' ? {} : __GAME_ADDED_AT
 
 export const gameList: GameUi[] = games.map((g) => ({ ...g, addedAt: gitDates[g.id] ?? g.addedAt }));
 
+/** Games that can be played online (rooms, invites, leaderboard). */
+export const onlineGameList = gameList.filter((g): g is OnlineGameUi => !g.solo);
+
 export const findGame = (id: string | undefined) => gameList.find((g) => g.id === id);
+
+export const findOnlineGame = (id: string | undefined) => onlineGameList.find((g) => g.id === id);
