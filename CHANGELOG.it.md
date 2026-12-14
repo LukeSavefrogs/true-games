@@ -26,6 +26,11 @@ e questo progetto segue il [Versionamento Semantico](https://semver.org/lang/it/
   dischetto, colpi in mare…). Musica di sottofondo facoltativa. Una
   sezione "Audio" nel profilo attiva o disattiva effetti e musica, con
   il loro volume, e un altoparlante nella barra in alto silenzia tutto.
+- Missioni in singolo: nuova scheda **In singolo** nelle missioni del
+  profilo, con traguardi permanenti per Snake (partite, tempo di gioco,
+  frutti mangiati in totale e in una partita, anche a velocità difficile),
+  che valgono da 10 a 150 punti extra secondo la difficoltà. Le partite
+  giocate offline contano appena torna la connessione.
 
 ### Modificato
 

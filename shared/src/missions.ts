@@ -1,10 +1,13 @@
 import type { Outcome } from './points';
-import { games, type GameId } from './registry';
+import { games, type GameId, type SoloGameId } from './registry';
+import type { SoloRecord } from './solo';
 
 /*
- * Missions: quick daily goals that rotate every day (UTC) and long-term
- * achievements and timed challenges. All of them are computed from the
- * player's online games, so client and server agree; the server records
+ * Missions: quick daily goals that rotate every day (UTC), long-term
+ * achievements and timed challenges, computed from the player's online
+ * games, plus the permanent goals of single-player games (`solo`), computed
+ * from the results the client reports (see ./solo.ts). Client and server
+ * agree on them; the server records
  * each completion once (with its bonus points) when the player finishes a
  * game or opens the profile. Ids are stored in the database: never rename
  * or reuse one.
@@ -35,9 +38,18 @@ export type Goal =
   /** Become a master (MASTER_WINS wins) of `count` games. */
   | { kind: 'masteries'; count: number }
   /** Complete `count` daily missions. */
-  | { kind: 'dailies'; count: number };
+  | { kind: 'dailies'; count: number }
+  /** Single-player: play (or win, if `won`) `count` games of `gameId`. */
+  | { kind: 'soloGames'; gameId: SoloGameId; count: number; won?: boolean }
+  | { kind: 'soloPlaytime'; gameId: SoloGameId; minutes: number }
+  /** Single-player: score `count` in total (e.g. fruits eaten), across all games. */
+  | { kind: 'soloScore'; gameId: SoloGameId; count: number }
+  /** Single-player: score `count` in one game (at `level`, if given). */
+  | { kind: 'soloBest'; gameId: SoloGameId; count: number; level?: string }
+  /** Single-player: win a game (at `level`, if given) within `seconds`. */
+  | { kind: 'soloFast'; gameId: SoloGameId; seconds: number; level?: string };
 
-export type MissionCategory = 'daily' | 'achievement' | 'challenge';
+export type MissionCategory = 'daily' | 'achievement' | 'challenge' | 'solo';
 
 export interface MissionDef {
   id: string;
@@ -79,6 +91,26 @@ export const MASTER_WINS = 10;
 
 const GAME_IDS = Object.keys(games) as GameId[];
 
+/**
+ * Permanent goals of each single-player game, with rewards growing with how
+ * long or hard they are. Every game in SOLO_GAMES needs a line here.
+ */
+export const SOLO_MISSIONS: Record<SoloGameId, readonly { id: string; goal: Goal; reward: number }[]> = {
+  snake: [
+    { id: 'games-10', goal: { kind: 'soloGames', gameId: 'snake', count: 10 }, reward: 10 },
+    { id: 'games-100', goal: { kind: 'soloGames', gameId: 'snake', count: 100 }, reward: 50 },
+    { id: 'time-30', goal: { kind: 'soloPlaytime', gameId: 'snake', minutes: 30 }, reward: 30 },
+    { id: 'time-120', goal: { kind: 'soloPlaytime', gameId: 'snake', minutes: 120 }, reward: 80 },
+    { id: 'fruits-100', goal: { kind: 'soloScore', gameId: 'snake', count: 100 }, reward: 20 },
+    { id: 'fruits-500', goal: { kind: 'soloScore', gameId: 'snake', count: 500 }, reward: 50 },
+    { id: 'fruits-2000', goal: { kind: 'soloScore', gameId: 'snake', count: 2000 }, reward: 150 },
+    { id: 'best-20', goal: { kind: 'soloBest', gameId: 'snake', count: 20 }, reward: 20 },
+    { id: 'best-50', goal: { kind: 'soloBest', gameId: 'snake', count: 50 }, reward: 60 },
+    { id: 'best-100', goal: { kind: 'soloBest', gameId: 'snake', count: 100 }, reward: 120 },
+    { id: 'hard-30', goal: { kind: 'soloBest', gameId: 'snake', count: 30, level: 'hard' }, reward: 80 },
+  ],
+};
+
 const mission = (id: string, category: MissionCategory, goal: Goal, reward: number): MissionDef => ({
   id,
   category,
@@ -102,6 +134,7 @@ export const MISSIONS: readonly MissionDef[] = [
   ...GAME_IDS.map((g) => mission(`fast-${g}`, 'challenge', { kind: 'fastWin', gameId: g, seconds: GAME_PACE[g].fastSeconds }, 40)),
   mission('fast-3', 'challenge', { kind: 'challenges', count: 3 }, 80),
   mission('fast-all', 'challenge', { kind: 'challenges', count: GAME_IDS.length }, 200),
+  ...Object.entries(SOLO_MISSIONS).flatMap(([g, list]) => list.map((m) => mission(`solo-${g}-${m.id}`, 'solo', m.goal, m.reward))),
 ];
 
 export const getMission = (id: string) => MISSIONS.find((m) => m.id === id);
@@ -149,8 +182,14 @@ export function dailyMissions(day: string): MissionDef[] {
 
 export const isDailyId = (id: string) => id.startsWith('daily:');
 
-function measure(goal: Goal, records: readonly GameRecord[], done: { challenges: number; masteries: number; dailies: number }) {
+interface Played {
+  records: readonly GameRecord[];
+  solo: readonly SoloRecord[];
+}
+
+function measure(goal: Goal, { records, solo }: Played, done: { challenges: number; masteries: number; dailies: number }) {
   const of = (gameId?: string) => (gameId ? records.filter((r) => r.gameId === gameId) : records);
+  const soloOf = (gameId: string, level?: string) => solo.filter((r) => r.gameId === gameId && (level === undefined || r.level === level));
   switch (goal.kind) {
     case 'games':
       return of(goal.gameId).length;
@@ -169,23 +208,35 @@ function measure(goal: Goal, records: readonly GameRecord[], done: { challenges:
       return done.masteries;
     case 'dailies':
       return done.dailies;
+    case 'soloGames':
+      return soloOf(goal.gameId).filter((r) => !goal.won || r.won).length;
+    case 'soloPlaytime':
+      return Math.floor(soloOf(goal.gameId).reduce((s, r) => s + r.seconds, 0) / 60);
+    case 'soloScore':
+      return soloOf(goal.gameId).reduce((s, r) => s + r.score, 0);
+    case 'soloBest':
+      return soloOf(goal.gameId, goal.level).reduce((best, r) => Math.max(best, r.score), 0);
+    case 'soloFast':
+      return soloOf(goal.gameId, goal.level).some((r) => r.won && r.seconds > 0 && r.seconds <= goal.seconds) ? 1 : 0;
   }
 }
 
 function target(goal: Goal) {
   switch (goal.kind) {
     case 'playtime':
+    case 'soloPlaytime':
       return goal.minutes;
     case 'fastWin':
+    case 'soloFast':
       return 1;
     default:
       return goal.count;
   }
 }
 
-function status(m: MissionDef, records: readonly GameRecord[], done: Parameters<typeof measure>[2]): MissionStatus {
+function status(m: MissionDef, played: Played, done: Parameters<typeof measure>[2]): MissionStatus {
   const t = target(m.goal);
-  const current = Math.min(measure(m.goal, records, done), t);
+  const current = Math.min(measure(m.goal, played, done), t);
   return { ...m, current, target: t, done: current >= t };
 }
 
@@ -193,20 +244,27 @@ function status(m: MissionDef, records: readonly GameRecord[], done: Parameters<
  * Progress of today's daily missions and of all the long-term ones.
  * `pastDailies` is how many daily missions the player completed before
  * `today` (the server keeps them: old days aren't evaluated again).
+ * `solo` are the single-player games, which count only for their missions.
  */
-export function evaluateMissions(records: readonly GameRecord[], pastDailies: number, today: string): MissionStatus[] {
-  const ofToday = records.filter((r) => r.playedAt.startsWith(today));
+export function evaluateMissions(
+  records: readonly GameRecord[],
+  pastDailies: number,
+  today: string,
+  solo: readonly SoloRecord[] = [],
+): MissionStatus[] {
+  const played = { records, solo };
+  const ofToday = { records: records.filter((r) => r.playedAt.startsWith(today)), solo: [] };
   const daily = dailyMissions(today).map((m) => status(m, ofToday, { challenges: 0, masteries: 0, dailies: 0 }));
 
   // Missions counting other missions come last, once those are known.
   const isMeta = (m: MissionDef) => m.goal.kind === 'challenges' || m.goal.kind === 'masteries' || m.goal.kind === 'dailies';
-  const base = MISSIONS.filter((m) => !isMeta(m)).map((m) => status(m, records, { challenges: 0, masteries: 0, dailies: 0 }));
+  const base = MISSIONS.filter((m) => !isMeta(m)).map((m) => status(m, played, { challenges: 0, masteries: 0, dailies: 0 }));
   const done = {
     challenges: base.filter((m) => m.done && m.goal.kind === 'fastWin').length,
     masteries: base.filter((m) => m.done && m.id.startsWith('master-')).length,
     dailies: pastDailies + daily.filter((m) => m.done).length,
   };
-  const meta = new Map(MISSIONS.filter(isMeta).map((m) => [m.id, status(m, records, done)]));
+  const meta = new Map(MISSIONS.filter(isMeta).map((m) => [m.id, status(m, played, done)]));
   const byId = new Map(base.map((m) => [m.id, m]));
   return [...daily, ...MISSIONS.map((m) => byId.get(m.id) ?? meta.get(m.id)!)];
 }

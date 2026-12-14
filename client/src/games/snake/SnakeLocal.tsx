@@ -20,6 +20,7 @@ import { playSound } from '../../audio';
 import { MuteButton } from '../../components/AudioSettings';
 import { EndScreen } from '../../components/EndScreen';
 import { tr } from '../../i18n';
+import { reportSolo } from '../../net/solo';
 import { FRUIT_ICONS, SnakeBoard } from './SnakeBoard';
 import './snake.css';
 
@@ -126,6 +127,8 @@ function SnakeGame({ speed, controls, onControls, onChange }: GameProps) {
   const current = useRef(state);
   /** Turns asked but not made yet, so quick double turns aren't lost. */
   const queue = useRef<SnakeDir[]>([]);
+  /** Active play time, in milliseconds: the steps made, without pauses. */
+  const played = useRef(0);
   const [started, setStarted] = useState(false);
   const startedRef = useRef(started);
   startedRef.current = started;
@@ -201,8 +204,10 @@ function SnakeGame({ speed, controls, onControls, onChange }: GameProps) {
       if (document.hidden || dialogOpen()) return;
       const before = current.current;
       const next = snakeStep(before, queue.current.shift());
+      played.current += stepMs;
       show(next);
       if (next.over) {
+        reportSolo({ gameId: 'snake', level: speed, won: false, score: next.eaten, seconds: Math.round(played.current / 1000) });
         const best = readNumber(RECORD_KEY);
         if (next.eaten > best) {
           localStorage.setItem(RECORD_KEY, String(next.eaten));
@@ -220,6 +225,7 @@ function SnakeGame({ speed, controls, onControls, onChange }: GameProps) {
 
   function restart() {
     queue.current = [];
+    played.current = 0;
     setNewRecord(false);
     startedRef.current = false;
     setStarted(false);
