@@ -211,7 +211,7 @@ export interface ServerToClient {
   'missions:changed': (p: { completed: string[] }) => void;
   /** The connection was made as a guest because the database was down: the identity is checked again later. */
   'session:fallback': () => void;
-  /** After a fallback, the token turned out to be a guest's indeed. */
+  /** After a fallback, the token turned out to be a guest's indeed, or the checks are over: stay as you are. */
   'session:confirmed': () => void;
   /** After a fallback, the token turned out to be an account's: reconnect. */
   'session:stale': () => void;

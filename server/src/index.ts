@@ -31,7 +31,7 @@ import {
 } from './db';
 import { cleanName, Lobby } from './lobby';
 import { Presence } from './presence';
-import { delaysFromEnv, withRetry } from './retry';
+import { DB_RETRIES, delaysFromEnv, withRetry } from './retry';
 
 const PORT = Number(process.env.PORT ?? 3001);
 
@@ -127,8 +127,6 @@ const lobby = new Lobby({
   },
 });
 
-// Waits (ms) between the attempts to find the player when the database fails.
-const RESOLVE_RETRIES = delaysFromEnv('DB_RETRY_DELAYS', [300, 1000, 2000]);
 // After a fallback to guest, when to look up the player again (ms).
 const RECHECK_DELAYS = delaysFromEnv('DB_RECHECK_DELAYS', [5_000, 15_000, 30_000, 60_000, 120_000]);
 
@@ -143,7 +141,7 @@ io.use(async (socket, next) => {
   try {
     // A database waking up may fail the first queries (e.g. opening the app
     // after a while): falling back to a guest at once would hide the account.
-    socket.data.playerId = await withRetry(() => resolvePlayer(token), RESOLVE_RETRIES);
+    socket.data.playerId = await withRetry(() => resolvePlayer(token), DB_RETRIES);
     next();
   } catch (e) {
     // Database down: keep the game playable, as a guest, and check again later.
@@ -203,7 +201,8 @@ io.on('connection', (socket) => {
    */
   const recheck = (attempt: number) => {
     const delay = RECHECK_DELAYS[attempt];
-    if (delay === undefined) return;
+    // Out of checks: stay a guest, and let the client stop waiting.
+    if (delay === undefined) return void socket.emit('session:confirmed');
     setTimeout(async () => {
       if (!socket.connected) return;
       let id: string;

@@ -30,3 +30,6 @@ export function delaysFromEnv(name: string, fallback: readonly number[], env = p
   }
   return value === '0' ? [] : delays;
 }
+
+/** Waits (ms) between the attempts of a query when the database fails (e.g. finding the player). */
+export const DB_RETRIES = delaysFromEnv('DB_RETRY_DELAYS', [300, 1000, 2000]);
