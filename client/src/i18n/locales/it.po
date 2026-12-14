@@ -142,8 +142,8 @@ msgstr "Non puoi aggiungere te stesso"
 
 #. js-lingui-explicit-id
 #: ../server/src/db.ts:464
-#: ../server/src/index.ts:416
-#: ../server/src/index.ts:438
+#: ../server/src/index.ts:422
+#: ../server/src/index.ts:444
 msgid "Giocatore non trovato"
 msgstr "Giocatore non trovato"
 
@@ -168,102 +168,102 @@ msgid "\"{name}\" è il nome di un account: accedi o scegli un altro nome"
 msgstr "\"{name}\" è il nome di un account: accedi o scegli un altro nome"
 
 #. js-lingui-explicit-id
-#: ../server/src/index.ts:306
+#: ../server/src/index.ts:312
 msgid "Classifica non disponibile"
 msgstr "Classifica non disponibile"
 
 #. js-lingui-explicit-id
-#: ../server/src/index.ts:315
+#: ../server/src/index.ts:321
 msgid "Statistiche non disponibili"
 msgstr "Statistiche non disponibili"
 
 #. js-lingui-explicit-id
-#: ../server/src/index.ts:325
+#: ../server/src/index.ts:331
 msgid "Missioni non disponibili"
 msgstr "Missioni non disponibili"
 
 #. js-lingui-explicit-id
-#: ../server/src/index.ts:331
+#: ../server/src/index.ts:337
 msgid "Partita non valida"
 msgstr "Partita non valida"
 
 #. js-lingui-explicit-id
-#: ../server/src/index.ts:333
+#: ../server/src/index.ts:339
 msgid "Troppe partite inviate, riprova più tardi"
 msgstr "Troppe partite inviate, riprova più tardi"
 
 #. js-lingui-explicit-id
-#: ../server/src/index.ts:349
+#: ../server/src/index.ts:355
 msgid "Partita non salvata"
 msgstr "Partita non salvata"
 
 #. js-lingui-explicit-id
-#: ../server/src/index.ts:364
+#: ../server/src/index.ts:370
 msgid "Preferiti non disponibili"
 msgstr "Preferiti non disponibili"
 
 #. js-lingui-explicit-id
-#: ../server/src/index.ts:369
+#: ../server/src/index.ts:375
 msgid "Gioco non valido"
 msgstr "Gioco non valido"
 
 #. js-lingui-explicit-id
-#: ../server/src/index.ts:375
+#: ../server/src/index.ts:381
 msgid "Preferito non salvato, riprova"
 msgstr "Preferito non salvato, riprova"
 
 #. js-lingui-explicit-id
-#: ../server/src/index.ts:384
+#: ../server/src/index.ts:390
 msgid "Accedi per avere degli amici"
 msgstr "Accedi per avere degli amici"
 
 #. js-lingui-explicit-id
-#: ../server/src/index.ts:399
+#: ../server/src/index.ts:405
 msgid "Amici non disponibili"
 msgstr "Amici non disponibili"
 
 #. js-lingui-explicit-id
-#: ../server/src/index.ts:407
+#: ../server/src/index.ts:413
 msgid "Ricerca non disponibile"
 msgstr "Ricerca non disponibile"
 
 #. js-lingui-explicit-id
-#: ../server/src/index.ts:414
+#: ../server/src/index.ts:420
 msgid "Richiesta non inviata, riprova"
 msgstr "Richiesta non inviata, riprova"
 
 #. js-lingui-explicit-id
-#: ../server/src/index.ts:425
+#: ../server/src/index.ts:431
 msgid "Risposta non salvata, riprova"
 msgstr "Risposta non salvata, riprova"
 
 #. js-lingui-explicit-id
-#: ../server/src/index.ts:428
+#: ../server/src/index.ts:434
 msgid "Richiesta non trovata"
 msgstr "Richiesta non trovata"
 
 #. js-lingui-explicit-id
-#: ../server/src/index.ts:436
+#: ../server/src/index.ts:442
 msgid "Amico non rimosso, riprova"
 msgstr "Amico non rimosso, riprova"
 
 #. js-lingui-explicit-id
-#: ../server/src/index.ts:446
+#: ../server/src/index.ts:452
 msgid "Invito non inviato, riprova"
 msgstr "Invito non inviato, riprova"
 
 #. js-lingui-explicit-id
-#: ../server/src/index.ts:448
+#: ../server/src/index.ts:454
 msgid "Puoi invitare solo i tuoi amici"
 msgstr "Puoi invitare solo i tuoi amici"
 
 #. js-lingui-explicit-id
-#: ../server/src/index.ts:450
+#: ../server/src/index.ts:456
 msgid "Il tuo amico non è online"
 msgstr "Il tuo amico non è online"
 
 #. js-lingui-explicit-id
-#: ../server/src/index.ts:451
+#: ../server/src/index.ts:457
 msgid "Il tuo amico sta già giocando"
 msgstr "Il tuo amico sta già giocando"
 
@@ -1906,13 +1906,13 @@ msgstr "Diamante"
 msgid "Cosmo"
 msgstr "Cosmo"
 
-#: src/App.tsx:37
-#: src/App.tsx:38
+#: src/App.tsx:42
+#: src/App.tsx:43
 #: src/pages/LeaderboardPage.tsx:45
 msgid "Classifica"
 msgstr "Classifica"
 
-#: src/App.tsx:66
+#: src/App.tsx:71
 msgid "Pagina non trovata."
 msgstr "Pagina non trovata."
 
@@ -2189,6 +2189,25 @@ msgstr "{current}/{needed} punti al livello {next}"
 msgid "Progresso verso il livello {next}"
 msgstr "Progresso verso il livello {next}"
 
+#: src/components/LoadingScreen.tsx:28
+#: src/components/Missions.tsx:84
+#: src/pages/AccountPage.tsx:26
+#: src/pages/ChangelogPage.tsx:51
+msgid "Caricamento…"
+msgstr "Caricamento…"
+
+#: src/components/LoadingScreen.tsx:32
+msgid "Sei offline: puoi giocare su questo dispositivo."
+msgstr "Sei offline: puoi giocare su questo dispositivo."
+
+#: src/components/LoadingScreen.tsx:32
+msgid "Il server si sta avviando, può volerci fino a un minuto."
+msgstr "Il server si sta avviando, può volerci fino a un minuto."
+
+#: src/components/LoadingScreen.tsx:35
+msgid "Continua senza aspettare"
+msgstr "Continua senza aspettare"
+
 #: src/components/Missions.tsx:22
 msgid "Giornaliere"
 msgstr "Giornaliere"
@@ -2221,12 +2240,6 @@ msgstr "Nuove missioni tra {time}"
 #: src/components/Missions.tsx:82
 msgid "Traguardi permanenti dei giochi in singolo, separati da quelli online."
 msgstr "Traguardi permanenti dei giochi in singolo, separati da quelli online."
-
-#: src/components/Missions.tsx:84
-#: src/pages/AccountPage.tsx:26
-#: src/pages/ChangelogPage.tsx:51
-msgid "Caricamento…"
-msgstr "Caricamento…"
 
 #: src/components/Missions.tsx:105
 msgid "Completata"
