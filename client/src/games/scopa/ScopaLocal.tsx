@@ -8,8 +8,9 @@ import { GameOptionsForm } from '../../components/GameOptionsForm';
 import { TurnBanner } from '../../components/TurnBanner';
 
 import { ScopaTable, sideColor, sideName, SummaryDialog, useSummary } from './ScopaTable';
+import { CPU_DELAY_MS } from '../../components/cards/turnGap';
 
-const CPU_DELAY = 1100;
+const CPU_DELAY = CPU_DELAY_MS;
 
 /** The team doesn't change between games, even if the seat does. */
 const teamKey = (s: ScopaState, side: number) =>

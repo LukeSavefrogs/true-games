@@ -33,6 +33,8 @@ Le varianti (`options`) sono sì/no oppure una scelta tra più valori (`choices`
 
 Nei giochi a mosse simultanee (Impiccato in sfida, Sasso, Carta, Forbice) `currentPlayer` restituisce `null` e `checkMove` decide chi può muovere; `playerView` nasconde le scelte non ancora rivelate. Se l'ultima mossa ha un'animazione (la rivelazione dei simboli in Sasso, Carta, Forbice), `endDelayMs` in `client/src/games/index.ts` fa aspettare la schermata di fine partita online.
 
+Nei giochi di carte (Briscola, Scopa, Rubamazzo, Scartino) le carte volano da un posto all'altro del tavolo (`CardMotion`, `client/src/components/cards/CardMotion.tsx`) e, quando il turno passa a un altro giocatore, questi può giocare solo dopo una pausa (anche la CPU aspetta), per capire cosa è successo. La pausa si imposta con la variabile d'ambiente `VITE_TURN_GAP_MS` (in millisecondi), letta quando si costruisce il client: ad esempio `VITE_TURN_GAP_MS=3000 docker compose up`, `docker build --build-arg VITE_TURN_GAP_MS=3000 .` o una variabile del servizio su Render. Se manca, è vuota o non è un numero valido vale 2000 ms. Kaboo ha una pausa sua, fissata dalle regole (`KABOO_TURN_GAP_MS`).
+
 ## Test
 
 ```sh

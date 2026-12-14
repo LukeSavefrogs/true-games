@@ -7,6 +7,8 @@ COPY server/package.json server/
 COPY client/package.json client/
 RUN npm ci
 COPY . .
+# Pause between turns in card games, in milliseconds (empty: default).
+ARG VITE_TURN_GAP_MS
 RUN npm run build -w client
 
 FROM node:26-alpine

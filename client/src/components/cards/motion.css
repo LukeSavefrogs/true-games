@@ -1,0 +1,9 @@
+/* Cards flying between places (CardMotion). */
+.card-motion { display: contents; }
+.cm-layer { position: fixed; inset: 0; z-index: 30; pointer-events: none; overflow: hidden; }
+.cm-ghost.cm-ghost {
+  position: fixed; margin: 0; box-sizing: border-box; transform-origin: 50% 50%; will-change: transform, opacity;
+  pointer-events: none; transition: none; animation: none; outline-color: transparent;
+  box-shadow: 0 10px 22px rgb(45 40 67 / 0.35);
+}
+.cm-ghost * { animation: none !important; transition: none !important; }
