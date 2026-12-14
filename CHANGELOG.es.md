@@ -96,7 +96,8 @@ y este proyecto sigue el [Versionado Semántico](https://semver.org/lang/es/spec
 - El ahorcado en el móvil: las palabras largas ya no ensanchan la
   página ni dejan una franja vacía a la derecha. Las letras se encogen
   para caber, y una palabra demasiado larga incluso así pasa a la
-  línea siguiente.
+  línea siguiente, con un ↵ al final de la línea para no confundirla
+  con dos palabras.
 - Ventana «Invitar amigos» (#125): los nombres de los amigos aparecían
   centrados en lugar de junto al avatar, encima de su estado. Ahora las
   ventanas mantienen el texto alineado a la izquierda dondequiera que se

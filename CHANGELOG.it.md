@@ -96,7 +96,7 @@ e questo progetto segue il [Versionamento Semantico](https://semver.org/lang/it/
 - L'Impiccato sul telefono: le parole lunghe non allargano più la
   pagina e non lasciano una striscia vuota a destra. Le lettere si
   rimpiccioliscono per starci, e una parola troppo lunga anche così va
-  a capo.
+  a capo, con un ↵ a fine riga per non confonderla con due parole.
 - Finestra «Invita amici» (#125): i nomi degli amici erano centrati
   invece che accanto all'avatar, sopra il loro stato. Ora le finestre
   tengono il testo allineato a sinistra ovunque si aprano.
