@@ -7,7 +7,7 @@ export default defineProject({
   plugins: [lingui({ macroTransform: true, configPath: fileURLToPath(new URL('./lingui.config.ts', import.meta.url)) })],
   test: {
     name: 'client',
-    include: ['src/**/*.test.ts'],
+    include: ['src/**/*.test.ts', 'vite/**/*.test.ts'],
     restoreMocks: true,
   },
 });

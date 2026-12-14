@@ -76,7 +76,11 @@ export interface GameUi {
   art: string;
   tagline: MessageDescriptor;
   players: MessageDescriptor;
-  /** When the game was added to the platform (ISO date), for "Più recenti". */
+  /**
+   * When the game was added to the platform (ISO date), for "Più recenti".
+   * Read from git at build time; this value is the fallback when the history
+   * isn't there (shallow clone, uncommitted game), so set it to the merge time.
+   */
   addedAt: string;
   localModes: LocalMode[];
   Local: ComponentType<{ mode: LocalMode }>;
@@ -91,7 +95,7 @@ export interface GameUi {
 }
 
 // Every new game must also be added here, with its UI.
-export const gameList: GameUi[] = [
+const games: GameUi[] = [
   {
     id: 'tris',
     name: msg`Tris`,
@@ -265,5 +269,10 @@ export const gameList: GameUi[] = [
     Rules: AirHockeyRules,
   },
 ];
+
+// Not defined outside Vite builds (e.g. in tests).
+const gitDates = typeof __GAME_ADDED_AT__ === 'undefined' ? {} : __GAME_ADDED_AT__;
+
+export const gameList: GameUi[] = games.map((g) => ({ ...g, addedAt: gitDates[g.id] ?? g.addedAt }));
 
 export const findGame = (id: string | undefined) => gameList.find((g) => g.id === id);
