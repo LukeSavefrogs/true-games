@@ -2,6 +2,8 @@ import { t, ph } from '@lingui/core/macro';
 import { teamOf, type BriscolaView, type BriscolaCard, type PlayerId } from '@veroplay/shared';
 import { Hand, Layers, PartyPopper, Spade } from 'lucide-react';
 import { useEffect, useRef, useState, type ReactNode } from 'react';
+import { useTurnGap } from '../../components/cards/turnGap';
+import { CardMotion } from '../../components/cards/CardMotion';
 import { TurnBanner } from '../../components/TurnBanner';
 import { listNames, tr } from '../../i18n';
 import { CardBack, cardKey, PlayingCard, SUIT_NAMES, SuitIcon } from './cards';
@@ -38,8 +40,11 @@ interface Props {
 }
 
 /** Table, trump card, deck and hand: shared by local and online games. */
-export function BriscolaTable({ view, name, you, canPlay, onPlay, handCover }: Props) {
+export function BriscolaTable({ view, name, you, canPlay: canMove, onPlay, handCover }: Props) {
   const held = useTrickHold(view.tricks);
+  // A short pause after each card, before the next player can play.
+  const settling = useTurnGap(view.turn);
+  const canPlay = canMove && !settling;
   const n = view.players.length;
   const base = view.me >= 0 ? view.me : 0;
   const rel = (i: number) => (i - base + n) % n;
@@ -75,8 +80,16 @@ export function BriscolaTable({ view, name, you, canPlay, onPlay, handCover }: P
     return listNames(ids.map(who));
   };
 
+  // Whoever sees the table: the seats turn when it changes (same device).
+  const seat = (i: number) => `seat-${i}`;
+  const mySpot = view.me >= 0 ? seat(view.me) : undefined;
+
   return (
-    <>
+    <CardMotion
+      trigger={`${view.tricks}-${view.table.length}`}
+      reset={view.me}
+      from={(key) => (key.startsWith('b') || view.hand?.some((c) => cardKey(c) === key) ? 'deck' : null)}
+    >
       <div className="bc-players">
         {view.players.map((id, i) => (
           <span key={id} className={i === view.turn && current ? 'active' : ''} style={{ ['--c' as string]: teamColor(i) }}>
@@ -105,13 +118,13 @@ export function BriscolaTable({ view, name, you, canPlay, onPlay, handCover }: P
       >
         {view.players.map((id, i) =>
           rel(i) === 0 && view.me >= 0 ? null : (
-            <div key={id} className={`bc-seat ${seatOf(i)}`}>
+            <div key={id} className={`bc-seat ${seatOf(i)}`} data-spot={seat(i)}>
               <span className="bc-seat-name" style={{ ['--c' as string]: teamColor(i) }}>
                 {who(i)}
               </span>
-              <div className="bc-backs">
+              <div className="bc-backs" data-zone={`backs-${i}`}>
                 {Array.from({ length: view.handCounts[i] }, (_, k) => (
-                  <CardBack key={k} small />
+                  <CardBack key={k} small card={`b${i}-${k}`} />
                 ))}
               </div>
             </div>
@@ -122,7 +135,7 @@ export function BriscolaTable({ view, name, you, canPlay, onPlay, handCover }: P
           {view.deckCount > 0 ? (
             <>
               <PlayingCard card={view.briscola} small className="bc-trump" />
-              {view.deckCount > 1 && <CardBack small className="bc-deck" />}
+              {view.deckCount > 1 && <CardBack small className="bc-deck" spot="deck" />}
               <span className="bc-count">{view.deckCount}</span>
             </>
           ) : (
@@ -132,9 +145,16 @@ export function BriscolaTable({ view, name, you, canPlay, onPlay, handCover }: P
           )}
         </div>
 
-        <div className="bc-trick">
+        <div className="bc-trick" data-zone="trick">
           {plays.map((p) => (
-            <div key={cardKey(p.card)} className={`bc-played ${seatOf(p.player)}`}>
+            <div
+              key={cardKey(p.card)}
+              className={`bc-played ${seatOf(p.player)}`}
+              data-card={cardKey(p.card)}
+              data-from={seat(p.player)}
+              // Once taken, the trick goes to whoever took it.
+              data-to={winner !== undefined ? seat(winner) : undefined}
+            >
               <PlayingCard card={p.card} highlight={p.player === winner} />
             </div>
           ))}
@@ -158,12 +178,13 @@ export function BriscolaTable({ view, name, you, canPlay, onPlay, handCover }: P
           <p className="hint">{t`Asso 11, Tre 10, Re 4, Cavallo 3, Fante 2. Vince chi supera 60.`}</p>
         </div>
       ) : handCover ? (
-        <div className="bc-hand cover">{handCover}</div>
+        <div className="bc-hand cover" data-spot={mySpot}>{handCover}</div>
       ) : view.hand ? (
-        <div className="bc-hand" aria-label={t`La tua mano`}>
+        <div className="bc-hand" aria-label={t`La tua mano`} data-spot={mySpot} data-zone="hand">
           {view.hand.map((c) => (
             <PlayingCard
               key={cardKey(c)}
+              data-card={cardKey(c)}
               card={c}
               disabled={!canPlay || held}
               className={canPlay && !held ? 'playable' : ''}
@@ -177,10 +198,11 @@ export function BriscolaTable({ view, name, you, canPlay, onPlay, handCover }: P
         current={current}
         you={you}
         paused={held}
+        settling={settling}
         name={name}
         color={(id) => teamColor(view.players.indexOf(id))}
         icon={() => <Hand size={44} />}
       />
-    </>
+    </CardMotion>
   );
 }

@@ -53,25 +53,29 @@ interface Props {
   small?: boolean;
   onClick?: () => void;
   disabled?: boolean;
+  /** Animated when it moves (CardMotion). */
+  tracked?: boolean;
 }
 
-export function ScopaCardView({ card, selected, marked, dim, small, onClick, disabled }: Props) {
+export function ScopaCardView({ card, selected, marked, dim, small, onClick, disabled, tracked }: Props) {
+  const key = tracked ? cardKey(card) : undefined;
   const cls = `sp-card sp-${card.suit} ${selected ? 'selected' : ''} ${marked ? 'marked' : ''} ${dim ? 'dim' : ''} ${small ? 'small' : ''}`;
   const face = <img className="pc-face" src={cardImage(card.suit, card.rank)} alt="" draggable={false} />;
   if (!onClick) {
     return (
-      <span className={cls} role="img" aria-label={cardName(card)}>
+      <span className={cls} role="img" aria-label={cardName(card)} data-card={key}>
         {face}
       </span>
     );
   }
   return (
-    <button className={cls} onClick={onClick} disabled={disabled} aria-label={cardName(card)} aria-pressed={selected || marked}>
+    <button className={cls} onClick={onClick} disabled={disabled} aria-label={cardName(card)} aria-pressed={selected || marked} data-card={key}>
       {face}
     </button>
   );
 }
 
-export function CardBack({ small }: { small?: boolean }) {
-  return <span className={`sp-card sp-back pc-back ${small ? 'small' : ''}`} aria-hidden />;
+/** `card` is the key for the card animations (CardMotion). */
+export function CardBack({ small, card }: { small?: boolean; card?: string }) {
+  return <span className={`sp-card sp-back pc-back ${small ? 'small' : ''}`} aria-hidden data-card={card} />;
 }

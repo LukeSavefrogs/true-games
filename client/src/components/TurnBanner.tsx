@@ -2,21 +2,34 @@ import { t, ph } from '@lingui/core/macro';
 import { useEffect, useRef, useState, type ReactNode } from 'react';
 
 const DURATION = 1900;
+/**
+ * How long (ms) the player must stay idle on their turn before the
+ * reminder: VITE_TURN_REMINDER_MS at build time, 5 seconds by default.
+ */
+const IDLE = parseIdle(import.meta.env.VITE_TURN_REMINDER_MS);
+
+function parseIdle(value: string | undefined): number {
+  const ms = Number(value);
+  return value && Number.isFinite(ms) && ms >= 0 ? ms : 5000;
+}
 
 interface Props {
   /** Current player (null = none, e.g. game over). */
   current: string | null;
   /**
    * The player using this device. If set, the message only shows
-   * on their turn ("Tocca a te"); otherwise on every turn change.
+   * on their turn ("Tocca a te"), and only after IDLE ms without a
+   * tap or key press; otherwise at once on every turn change.
    */
   you?: string | null;
   name: (id: string) => string;
   /** Current player's color (CSS value). */
   color: (id: string) => string;
   icon?: (id: string) => ReactNode;
-  /** Ignores turn changes while true (e.g. during a dice roll). */
+  /** Ignores turn changes (and holds the idle wait) while true. */
   paused?: boolean;
+  /** The player can't move yet (pause between turns): holds the idle wait. */
+  settling?: boolean;
 }
 
 interface Shown {
@@ -27,23 +40,49 @@ interface Shown {
 }
 
 /** "Tocca a …" message in the center of the screen when the turn changes. */
-export function TurnBanner({ current, you, name, color, icon, paused = false }: Props) {
+export function TurnBanner({ current, you, name, color, icon, paused = false, settling = false }: Props) {
   const [shown, setShown] = useState<Shown | null>(null);
   const last = useRef<string | null>(null);
+  // Latest callbacks: callers pass inline functions, which must not restart the waits.
+  const props = useRef({ name, color, icon });
+  props.current = { name, color, icon };
 
-  const trigger = you ? (current === you ? current : null) : current;
-
-  useEffect(() => {
-    if (paused || trigger === last.current) return;
-    last.current = trigger;
-    if (!trigger) return;
+  const show = (id: string) => {
+    const { name, color, icon } = props.current;
     setShown({
       key: Date.now(),
-      label: trigger === you ? t`Tocca a te` : t`Tocca a ${ph({ name: name(trigger) })}`,
-      color: color(trigger),
-      icon: icon?.(trigger),
+      label: id === you ? t`Tocca a te` : t`Tocca a ${ph({ name: name(id) })}`,
+      color: color(id),
+      icon: icon?.(id),
     });
-  }, [trigger, paused, you, name, color, icon]);
+  };
+
+  // Shared device: every turn change, at once.
+  useEffect(() => {
+    if (you || paused || current === last.current) return;
+    last.current = current;
+    if (current) show(current);
+  });
+
+  // This device's player: only if they don't touch the game for IDLE ms.
+  // Every tap or key press (a move, or a step of one) restarts the wait.
+  const waiting = !!you && current === you && !paused && !settling;
+  useEffect(() => {
+    if (!waiting) return;
+    let timer = setTimeout(() => show(you!), IDLE);
+    const restart = () => {
+      clearTimeout(timer);
+      setShown(null);
+      timer = setTimeout(() => show(you!), IDLE);
+    };
+    window.addEventListener('pointerdown', restart, true);
+    window.addEventListener('keydown', restart, true);
+    return () => {
+      clearTimeout(timer);
+      window.removeEventListener('pointerdown', restart, true);
+      window.removeEventListener('keydown', restart, true);
+    };
+  }, [waiting, you]);
 
   // Hides the message after the animation (restarts if a new one arrives).
   useEffect(() => {
@@ -52,11 +91,12 @@ export function TurnBanner({ current, you, name, color, icon, paused = false }: 
     return () => clearTimeout(timer);
   }, [shown]);
 
-  if (!shown) return null;
+  if (!shown || (you && current !== you)) return null;
   return (
-    // Covers the board: a tap closes it without reaching the game below.
+    // Shared device: covers the board, and a tap closes it without reaching
+    // the game below. Reminder: taps go through to the game (and hide it).
     <div
-      className="turn-banner"
+      className={you ? 'turn-banner turn-reminder' : 'turn-banner'}
       key={shown.key}
       role="status"
       title={t`Tocca per chiudere`}

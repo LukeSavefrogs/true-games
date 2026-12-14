@@ -115,12 +115,14 @@ export async function logout() {
   set({ status: 'ready', account: null });
 }
 
-void loadAccount();
-
-// Logged in or out in another tab: follow it, so this tab's socket and HTTP
-// requests don't end up with different identities.
-window.addEventListener('storage', (e) => {
-  if (e.key !== TOKEN_KEY) return;
-  reconnect();
-  void loadAccount();
-});
+/**
+ * Logged in or out in another tab: follows it, so this tab's socket and HTTP
+ * requests don't end up with different identities.
+ */
+export function followOtherTabs() {
+  window.addEventListener('storage', (e) => {
+    if (e.key !== TOKEN_KEY) return;
+    reconnect();
+    void loadAccount();
+  });
+}

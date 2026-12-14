@@ -394,6 +394,7 @@ main:has(.reactions) { padding-bottom: 5rem; }
   display: grid; place-items: center; background: rgb(45 40 67 / 0.35);
   animation: turn-fade 1.9s ease-out forwards;
 }
+.turn-reminder { pointer-events: none; }
 .turn-card {
   position: relative; overflow: hidden; min-width: min(70vw, 280px);
   display: flex; flex-direction: column; align-items: center; gap: 0.5rem;
@@ -542,6 +543,16 @@ main:has(.reactions) { padding-bottom: 5rem; }
 }
 .players li:has(.avatar) { padding-left: 0.35rem; }
 .player-cell { display: inline-flex; align-items: center; gap: 0.5rem; }
+/* Collapsible cards */
+.collapse-toggle {
+  display: flex; align-items: center; justify-content: space-between; gap: 0.6rem; width: 100%;
+  padding: 0; border: 0; background: none; font-weight: inherit; text-align: left;
+}
+.collapse-title { display: flex; align-items: center; gap: 0.4rem; flex-wrap: wrap; }
+.collapse-chevron { color: var(--muted); transition: transform 0.2s; }
+.collapsible.collapsed .collapse-chevron { transform: rotate(-90deg); }
+.collapsible-body[hidden] { display: none; }
+
 .avatar-section h2 { margin: 0; }
 .avatar-picker { display: grid; grid-template-columns: repeat(auto-fill, minmax(92px, 1fr)); gap: 0.6rem; }
 .avatar-option {
@@ -553,6 +564,7 @@ main:has(.reactions) { padding-bottom: 5rem; }
 .avatar-option.selected { border-color: var(--accent); background: color-mix(in srgb, var(--accent) 12%, var(--card)); }
 .avatar-option.locked .avatar { filter: grayscale(1); opacity: 0.4; }
 .avatar-option small { color: var(--muted); font-size: 0.72rem; line-height: 1.2; }
+.avatar-option small.avatar-goal { color: var(--ok); }
 .avatar-option .avatar-badge {
   position: absolute; top: 0.4rem; right: 0.4rem; display: grid; place-items: center;
   width: 1.3rem; height: 1.3rem; border-radius: 50%; background: var(--bg-2); color: var(--muted);
@@ -631,3 +643,11 @@ body:has(.reactions) .toasts { bottom: calc(5.5rem + env(safe-area-inset-bottom)
 .timer-chip.paused { opacity: 0.6; }
 .timer-chip.urgent { color: var(--on-accent); background: var(--bad); animation: timer-pulse 1s infinite; }
 @keyframes timer-pulse { 50% { transform: scale(1.08); } }
+
+/* What's new (changelog) */
+.changelog-release h2 { margin-top: 0; }
+.changelog-release time { display: block; font-size: 0.9rem; margin-top: -0.3rem; }
+.changelog-release h3 { font-size: 1rem; margin: 1rem 0 0.3rem; color: var(--accent); }
+.changelog-release ul { margin: 0.3rem 0; padding-left: 1.2rem; line-height: 1.45; }
+.changelog-release li + li { margin-top: 0.35rem; }
+.changelog-release code { font-size: 0.88em; padding: 0.05rem 0.3rem; border-radius: 4px; background: var(--bg-2); overflow-wrap: anywhere; }

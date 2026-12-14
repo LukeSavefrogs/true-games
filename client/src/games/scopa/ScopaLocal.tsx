@@ -5,11 +5,13 @@ import { useEffect, useState } from 'react';
 import type { LocalMode } from '..';
 import { LocalEnd } from '../../components/EndScreen';
 import { GameOptionsForm } from '../../components/GameOptionsForm';
+import { useTurnGap } from '../../components/cards/turnGap';
 import { TurnBanner } from '../../components/TurnBanner';
 
 import { ScopaTable, sideColor, sideName, SummaryDialog, useSummary } from './ScopaTable';
+import { CPU_DELAY_MS } from '../../components/cards/turnGap';
 
-const CPU_DELAY = 1100;
+const CPU_DELAY = CPU_DELAY_MS;
 
 /** The team doesn't change between games, even if the seat does. */
 const teamKey = (s: ScopaState, side: number) =>
@@ -76,6 +78,7 @@ function ScopaLocalGame({ ids, rules, vsCpu, onChange }: GameProps) {
   const finished = state.winner !== null;
   const summary = useSummary(view.summary, true);
   const covered = !vsCpu && !finished && current !== revealed;
+  const settling = useTurnGap(view.turn);
 
   function play(move: ScopaMove, player: PlayerId) {
     const check = scopa.checkMove(state, move, player);
@@ -136,6 +139,7 @@ function ScopaLocalGame({ ids, rules, vsCpu, onChange }: GameProps) {
           name={nameOf}
           color={(id) => sideColor(scopaSide(seatOf(id)))}
           paused={covered}
+          settling={settling}
         />
       )}
       {summary.open && <SummaryDialog view={view} name={name} onClose={summary.close} />}

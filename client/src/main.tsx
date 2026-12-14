@@ -10,10 +10,14 @@ import '@fontsource/shantell-sans/latin-700.css';
 import './styles.css';
 import './install';
 import { i18n, initI18n } from './i18n';
+import { followOtherTabs, loadAccount } from './net/account';
 import { applyTheme, getThemePref } from './theme';
 
 applyTheme(getThemePref());
 await initI18n();
+// After the language, so errors (e.g. server unreachable) can be translated.
+void loadAccount();
+followOtherTabs();
 
 createRoot(document.getElementById('root')!).render(
   <StrictMode>

@@ -5,6 +5,7 @@ import { useState } from 'react';
 import { tError, tr } from '../i18n';
 import { changeAvatar } from '../net/account';
 import { Avatar } from './Avatar';
+import { CollapsibleCard } from './CollapsibleCard';
 import { unlockHint } from './unlock';
 
 interface Props {
@@ -34,11 +35,15 @@ export function AvatarPicker({ username, current, progress }: Props) {
   }
 
   return (
-    <section className="card stack avatar-section">
-      <h2 className="with-icon">
-        Avatar{' '}
-        <small className="muted">{t`${ph({ n: unlocked })}/${ph({ total: AVATARS.length })} sbloccati`}</small>
-      </h2>
+    <CollapsibleCard
+      id="avatars"
+      className="avatar-section"
+      title={
+        <>
+          Avatar <small className="muted">{t`${ph({ n: unlocked })}/${ph({ total: AVATARS.length })} sbloccati`}</small>
+        </>
+      }
+    >
       <p className="hint">
         {t`Gioca online per sbloccarne di nuovi: contano le partite, le vittorie, il tempo di gioco e le missioni.`}
       </p>
@@ -64,12 +69,13 @@ export function AvatarPicker({ username, current, progress }: Props) {
               className={`avatar-option ${selected ? 'selected' : ''} ${open ? '' : 'locked'}`}
               disabled={busy || !open}
               aria-pressed={selected}
-              title={open ? tr(a.name) : unlockHint(a.unlock)}
+              title={unlockHint(a.unlock)}
               onClick={() => void equip(a.id)}
             >
               {(selected || !open) && <Badge selected={selected} />}
               <Avatar id={a.id} name={tr(a.name)} size={48} />
               {tr(a.name)}
+              {open && a.unlock.kind !== 'free' && <small className="avatar-goal">{unlockHint(a.unlock)}</small>}
               {!open && (
                 <>
                   <small>{unlockHint(a.unlock)}</small>
@@ -82,7 +88,7 @@ export function AvatarPicker({ username, current, progress }: Props) {
           );
         })}
       </div>
-    </section>
+    </CollapsibleCard>
   );
 }
 

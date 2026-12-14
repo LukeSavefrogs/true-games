@@ -1,5 +1,7 @@
 # Changelog
 
+**English** · [Italiano](CHANGELOG.it.md) · [Español](CHANGELOG.es.md)
+
 All notable changes to this project will be documented in this file.
 
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
@@ -9,6 +11,17 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Added
 
+- "Novità" page, from the avatar menu: this changelog, in the player's
+  language.
+- The README and this changelog in English, Italian and Spanish; the
+  README is now in English by default.
+- Briscola, Scopa, Rubamazzo and Scartino: cards fly across the table as
+  in Kaboo, when they are dealt, drawn, played, captured or collected.
+  When the turn passes, the next player (computer included) waits a
+  moment before playing, to see what happened: 2 seconds, configurable
+  with `VITE_TURN_GAP_MS`.
+- Scartino: the last card must be a number; the new variant "Chiusura
+  speciale" allows closing with a special card too.
 - Going back during an online game asks first, as "Esci" does: leaving
   interrupts the game for everyone.
 - A game in progress stays open while you look at other pages (e.g. the
@@ -40,6 +53,13 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Changed
 
+- Profile: the Missions and Avatar sections fold under their title, and
+  stay as you left them on your next visit.
+- Profile: unlocked avatars keep showing how they were unlocked.
+- "Tocca a te" now appears only if you don't touch the game for 5 seconds
+  on your turn, counted after the pause between turns, and no longer
+  blocks taps (configurable with `VITE_TURN_REMINDER_MS`); on a shared device
+  "Tocca a …" still shows at every turn change.
 - A new version of the app installs by itself outside games (on the next
   page change or while the app is in the background) instead of asking
   with an "Aggiorna" banner.
@@ -60,6 +80,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Fixed
 
+- If the server couldn't be reached when the site opened, the profile and
+  friends pages stayed blank instead of showing the guest view.
 - Blank page in development on Windows, where the missions component and its
   rules module had file names differing only in case.
 - The friends list showed a lower level than the leaderboard and profile,
