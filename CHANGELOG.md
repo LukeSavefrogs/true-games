@@ -1,5 +1,7 @@
 # Changelog
 
+**English** · [Italiano](CHANGELOG.it.md) · [Español](CHANGELOG.es.md)
+
 All notable changes to this project will be documented in this file.
 
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
@@ -14,6 +16,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   fleet, placed by hand or at random; open sea or one of four maps with
   islands, chosen or random; optional extra shot on a hit, hidden sizes
   of the remaining ships and a time limit per shot.
+- "Novità" page, from the avatar menu: this changelog, in the player's
+  language.
+- The README and this changelog in English, Italian and Spanish; the
+  README is now in English by default.
 - Briscola, Scopa, Rubamazzo and Scartino: cards fly across the table as
   in Kaboo, when they are dealt, drawn, played, captured or collected.
   When the turn passes, the next player (computer included) waits a
@@ -79,6 +85,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Fixed
 
+- If the server couldn't be reached when the site opened, the profile and
+  friends pages stayed blank instead of showing the guest view.
 - Blank page in development on Windows, where the missions component and its
   rules module had file names differing only in case.
 - The friends list showed a lower level than the leaderboard and profile,

@@ -9,6 +9,7 @@ import { useLang } from './i18n';
 import { leaveIdleRoom } from './net/activeGame';
 import { socket } from './net/socket';
 import { AccountPage } from './pages/AccountPage';
+import { ChangelogPage } from './pages/ChangelogPage';
 import { FriendsPage } from './pages/FriendsPage';
 import { GamePage } from './pages/GamePage';
 import { Home } from './pages/Home';
@@ -46,6 +47,7 @@ export function App() {
           <Route path="/leaderboard" element={<LeaderboardPage />} />
           <Route path="/account" element={<AccountPage />} />
           <Route path="/friends" element={<FriendsPage />} />
+          <Route path="/changelog" element={<ChangelogPage />} />
           <Route path="/game/:gameId" element={<GamePage />} />
           <Route path="/game/:gameId/:mode" element={<LocalPage />} />
           <Route path="/room/:code" element={<RoomPage />} />
