@@ -1,6 +1,6 @@
 import { t, ph } from '@lingui/core/macro';
 import { BATTLESHIP_FLEET, BATTLESHIP_SIZE, type BattleshipSea, type BattleshipSeaShip } from '@veroplay/shared';
-import { ShipShape } from './ShipShape';
+import { ShipShape, WatercolorFilter, useSvgId } from './ShipShape';
 
 const N = BATTLESHIP_SIZE;
 export const COLS = 'ABCDEFGHIJ';
@@ -25,6 +25,8 @@ interface Props {
   /** Color of the glow around the grid. */
   halo?: string;
   small?: boolean;
+  /** Frame color: rose for the sea being attacked, lavender for one's own fleet. */
+  tone?: 'attack' | 'fleet';
 }
 
 /** Grid position of a cell: the first row and column hold the letters and numbers. */
@@ -33,19 +35,66 @@ const at = (cell: number, span = 1, vertical = false) => ({
   gridColumn: `${(cell % N) + 2} / span ${vertical ? 1 : span}`,
 });
 
+/** Sides of a land cell that face the sea, and a spot for its shrub. */
+function landStyle(land: boolean[], cell: number) {
+  const r = Math.floor(cell / N);
+  const c = cell % N;
+  const open = {
+    n: r === 0 || !land[cell - N],
+    s: r === N - 1 || !land[cell + N],
+    w: c === 0 || !land[cell - 1],
+    e: c === N - 1 || !land[cell + 1],
+  };
+  const round = (a: boolean, b: boolean) => (a && b ? '45%' : '0');
+  // A fixed pseudo-random spot, so each cell's shrub sits somewhere else.
+  const h = (cell * 37 + 11) % 97;
+  return {
+    sides: Object.entries(open)
+      .filter(([, v]) => v)
+      .map(([k]) => `shore-${k}`)
+      .join(' '),
+    style: {
+      borderRadius: `${round(open.n, open.w)} ${round(open.n, open.e)} ${round(open.s, open.e)} ${round(open.s, open.w)}`,
+      ['--shrub-x' as string]: `${20 + (h % 5) * 15}%`,
+      ['--shrub-y' as string]: `${20 + (Math.floor(h / 5) % 5) * 15}%`,
+    },
+  };
+}
+
+/** A coral cross painted over a hit. */
+function HitMark({ cell, last }: { cell: number; last: boolean }) {
+  const filter = useSvgId();
+  return (
+    <span className={`bs-mark ${last ? 'last' : ''}`} style={at(cell)} aria-hidden>
+      <svg viewBox="0 0 100 100">
+        <defs>
+          <WatercolorFilter id={filter} seed={cell} scale={6} />
+        </defs>
+        <g filter={`url(#${filter})`}>
+          <path className="bs-hit-paint" d="M 14 22 Q 18 12 27 16 L 86 74 Q 90 84 79 86 L 18 30 Q 12 27 14 22 Z" />
+          <path className="bs-hit-paint" d="M 80 14 Q 89 16 86 26 L 28 84 Q 19 90 15 81 L 74 18 Q 76 14 80 14 Z" />
+        </g>
+        <path className="bs-hit-ink" d="M 20 20 L 81 80 M 81 20 L 20 80" />
+      </svg>
+    </span>
+  );
+}
+
 /** A 10×10 sea with its islands, ships and shots, with letters and numbers on the edges. */
-export function SeaGrid({ land, ships, shots, preview, last, onCell, canTap, onHover, label, halo, small }: Props) {
+export function SeaGrid({ land, ships, shots, preview, last, onCell, canTap, onHover, label, halo, small, tone = 'fleet' }: Props) {
   const shipAt = new Map(ships.flatMap((s) => s.cells.map((c) => [c, s] as const)));
   const shotAt = new Map(shots.map((s) => [s.cell, s.hit]));
   const previewAt = new Set(preview?.cells ?? []);
   return (
     <div
-      className={`bs-grid ${small ? 'small' : ''} ${halo ? 'turn-halo' : ''}`}
+      className={`bs-grid ${tone} ${small ? 'small' : ''} ${halo ? 'turn-halo' : ''}`}
       style={{ ['--turn-color' as string]: halo }}
       role="group"
       aria-label={label}
       onMouseLeave={() => onHover?.(null)}
     >
+      {/* One watercolor wash under all the cells, with the grid lines drawn on it. */}
+      <span className="bs-water" aria-hidden />
       {COLS.split('').map((c, i) => (
         <span key={c} className="bs-edge" style={{ gridRow: 1, gridColumn: i + 2 }} aria-hidden>
           {c}
@@ -59,9 +108,10 @@ export function SeaGrid({ land, ships, shots, preview, last, onCell, canTap, onH
           const cell = r * N + c;
           const ship = shipAt.get(cell);
           const shot = shotAt.get(cell);
+          const shore = land[cell] ? landStyle(land, cell) : null;
           const cls = [
             'bs-cell',
-            land[cell] ? 'land' : 'sea',
+            shore ? `land ${shore.sides}` : 'sea',
             shot === false ? 'miss' : '',
             previewAt.has(cell) ? (preview!.ok ? 'preview' : 'preview bad') : '',
             cell === last && shot === false ? 'last' : '',
@@ -79,12 +129,13 @@ export function SeaGrid({ land, ships, shots, preview, last, onCell, canTap, onH
                   ? t`nave`
                   : '';
           const aria = state ? t`${ph({ name })}: ${ph({ state })}` : name;
-          if (!onCell) return <span key={cell} className={cls} style={at(cell)} role="img" aria-label={aria} />;
+          const style = { ...at(cell), ...shore?.style };
+          if (!onCell) return <span key={cell} className={cls} style={style} role="img" aria-label={aria} />;
           return (
             <button
               key={cell}
               className={cls}
-              style={at(cell)}
+              style={style}
               aria-label={aria}
               disabled={canTap ? !canTap(cell) : false}
               onClick={() => onCell(cell)}
@@ -106,9 +157,7 @@ export function SeaGrid({ land, ships, shots, preview, last, onCell, canTap, onH
       {shots
         .filter((s) => s.hit)
         .map((s) => (
-          <span key={`hit${s.cell}`} className={`bs-mark ${s.cell === last ? 'last' : ''}`} style={at(s.cell)} aria-hidden>
-            ✕
-          </span>
+          <HitMark key={`hit${s.cell}`} cell={s.cell} last={s.cell === last} />
         ))}
     </div>
   );
@@ -124,7 +173,7 @@ export function Afloat({ sea }: { sea: Pick<BattleshipSea, 'ships' | 'afloat' | 
     <div className="bs-afloat" aria-label={label}>
       {BATTLESHIP_FLEET.map((size, i) =>
         sunk.has(i) ? null : (
-          <span key={i} className="bs-afloat-ship" style={{ width: size * 16 }}>
+          <span key={i} className="bs-afloat-ship" style={{ width: size * 20 }}>
             <ShipShape index={i} size={size} />
           </span>
         ),
