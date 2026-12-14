@@ -70,8 +70,8 @@ export function AirHockeyRules() {
             </li>
             <li>
               <Trans>
-                <b>Tavolo</b>: Ghiaccio classico, Neon / Sala giochi, Rosso & Blu, oppure Casuale (uno a sorpresa a ogni
-                partita).
+                <b>Tavolo</b>: Ghiaccio classico, Neon / Sala giochi, Rosso & Blu, Campo da calcio (con un pallone al
+                posto del dischetto), Spazio o Acquerello, oppure Casuale (uno a sorpresa a ogni partita).
               </Trans>
             </li>
             <li>

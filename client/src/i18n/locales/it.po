@@ -507,7 +507,22 @@ msgid "Rosso & Blu"
 msgstr "Rosso & Blu"
 
 #. js-lingui-explicit-id
-#: ../shared/src/games/airhockey.ts:306
+#: ../shared/src/games/airhockey.ts:60
+msgid "Campo da calcio"
+msgstr "Campo da calcio"
+
+#. js-lingui-explicit-id
+#: ../shared/src/games/airhockey.ts:61
+msgid "Spazio"
+msgstr "Spazio"
+
+#. js-lingui-explicit-id
+#: ../shared/src/games/airhockey.ts:62
+msgid "Acquerello"
+msgstr "Acquerello"
+
+#. js-lingui-explicit-id
+#: ../shared/src/games/airhockey.ts:309
 #: ../shared/src/games/battleship.ts:300
 #: ../shared/src/games/briscola.ts:146
 #: ../shared/src/games/forza4.ts:248
@@ -524,7 +539,7 @@ msgid "La partita è finita"
 msgstr "La partita è finita"
 
 #. js-lingui-explicit-id
-#: ../shared/src/games/airhockey.ts:307
+#: ../shared/src/games/airhockey.ts:310
 #: ../shared/src/games/battleship.ts:302
 #: ../shared/src/games/hangman.ts:250
 #: ../shared/src/games/rps.ts:192
@@ -532,7 +547,7 @@ msgid "Non sei in questa partita"
 msgstr "Non sei in questa partita"
 
 #. js-lingui-explicit-id
-#: ../shared/src/games/airhockey.ts:310
+#: ../shared/src/games/airhockey.ts:313
 #: ../shared/src/games/battleship.ts:318
 #: ../shared/src/games/briscola.ts:149
 #: ../shared/src/games/forza4.ts:254
@@ -2325,8 +2340,8 @@ msgid "<0>Obiettivo</0>: Rapida (5 gol), Classica (7 gol) o Sfida lunga (10 gol)
 msgstr "<0>Obiettivo</0>: Rapida (5 gol), Classica (7 gol) o Sfida lunga (10 gol)."
 
 #: src/games/airhockey/AirHockeyRules.tsx:72
-msgid "<0>Tavolo</0>: Ghiaccio classico, Neon / Sala giochi, Rosso & Blu, oppure Casuale (uno a sorpresa a ogni partita)."
-msgstr "<0>Tavolo</0>: Ghiaccio classico, Neon / Sala giochi, Rosso & Blu, oppure Casuale (uno a sorpresa a ogni partita)."
+msgid "<0>Tavolo</0>: Ghiaccio classico, Neon / Sala giochi, Rosso & Blu, Campo da calcio (con un pallone al posto del dischetto), Spazio o Acquerello, oppure Casuale (uno a sorpresa a ogni partita)."
+msgstr "<0>Tavolo</0>: Ghiaccio classico, Neon / Sala giochi, Rosso & Blu, Campo da calcio (con un pallone al posto del dischetto), Spazio o Acquerello, oppure Casuale (uno a sorpresa a ogni partita)."
 
 #: src/games/airhockey/AirHockeyRules.tsx:78
 msgid "<0>Contro il computer</0> scegli anche la difficoltà: Facile, Medio o Difficile."
