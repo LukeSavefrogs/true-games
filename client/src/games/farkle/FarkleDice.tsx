@@ -38,7 +38,7 @@ export function useTumble(rolling: boolean, count: number) {
   return faces;
 }
 
-/** The face of a die: the 1 has a red pip, as in the illustration. */
+/** The face of a die. */
 export function DieFace({ value, small = false }: { value: number; small?: boolean }) {
   return (
     <i className={`fk-die ${small ? 'small' : ''} v${value}`} role="img" aria-label={String(value)}>

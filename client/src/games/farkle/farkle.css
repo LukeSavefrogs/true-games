@@ -6,7 +6,6 @@
   --fk-3: light-dark(#b07d1e, #f2d28a);
   --fk-ivory: #fbf6ea;
   --fk-pip: #2d2843;
-  --fk-one: #c8323c;
 }
 .fk-table { display: flex; flex-direction: column; align-items: center; gap: 0.6rem; width: 100%; }
 
@@ -55,7 +54,7 @@
   100% { transform: translateY(0) rotate(360deg) scale(1); }
 }
 
-/* An ivory die with dark pips (the 1 in red), as in the illustration. */
+/* An ivory die with dark pips, as in the illustration. */
 .fk-die {
   --s: 58px;
   display: inline-grid; width: var(--s); height: var(--s); padding: calc(var(--s) * 0.16); box-sizing: border-box;
@@ -65,7 +64,6 @@
 }
 .fk-die span { width: 72%; height: 72%; border-radius: 50%; }
 .fk-die .pip { background: var(--fk-pip); }
-.fk-die.v1 .pip { background: var(--fk-one); width: 90%; height: 90%; }
 .fk-die.small { --s: 15px; padding: 2px; border-width: 1px; box-shadow: 0 1px 0 #d8ccb4; }
 
 .fk-actions { display: flex; gap: 0.5rem; flex-wrap: wrap; justify-content: center; }
