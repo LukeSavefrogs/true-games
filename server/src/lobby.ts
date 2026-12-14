@@ -300,6 +300,8 @@ export class Lobby {
     if (!check.ok) return check.error;
     room.state = room.game.applyMove(room.state, check.move, playerId);
     room.clock.tick();
+    // Real time: the next tick sends the move along with the rest.
+    if (room.game.realtime && !room.game.result(room.state)) return null;
     this.settle(room);
     return null;
   }

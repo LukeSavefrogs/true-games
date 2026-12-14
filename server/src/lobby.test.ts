@@ -1,5 +1,5 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
-import type { HangmanState, TrisState } from '@veroplay/shared';
+import type { AirHockeyState, HangmanState, TrisState } from '@veroplay/shared';
 import { cleanName, Lobby, type Room } from './lobby';
 
 const setup = () => {
@@ -313,5 +313,22 @@ describe('reactions', () => {
     // A second one sent after 2.5 s can arrive a bit earlier than that.
     expect(lobby.react('host', '🔥', 12_100)).toBeNull();
     expect(hooks.reacted).toHaveBeenCalledTimes(3);
+  });
+});
+
+describe('real-time games', () => {
+  it('applies moves quietly and sends the table at every tick', () => {
+    const { lobby, hooks } = setup();
+    const room = created(lobby, 'airhockey', 'a');
+    join(lobby, room, 'b');
+    expect(lobby.start('a')).toBeNull();
+    hooks.changed.mockClear();
+    expect(lobby.move('a', { x: 0.3, y: 1.2 })).toBeNull();
+    expect(hooks.changed).not.toHaveBeenCalled();
+    vi.advanceTimersByTime(100);
+    expect(hooks.changed.mock.calls.length).toBeGreaterThanOrEqual(2);
+    const s = room.state as AirHockeyState;
+    expect(s.mallets[0].x).toBeCloseTo(0.3);
+    expect(s.mallets[0].y).toBeCloseTo(1.2);
   });
 });
