@@ -64,12 +64,13 @@ export function AvatarPicker({ username, current, progress }: Props) {
               className={`avatar-option ${selected ? 'selected' : ''} ${open ? '' : 'locked'}`}
               disabled={busy || !open}
               aria-pressed={selected}
-              title={open ? tr(a.name) : unlockHint(a.unlock)}
+              title={unlockHint(a.unlock)}
               onClick={() => void equip(a.id)}
             >
               {(selected || !open) && <Badge selected={selected} />}
               <Avatar id={a.id} name={tr(a.name)} size={48} />
               {tr(a.name)}
+              {open && a.unlock.kind !== 'free' && <small className="avatar-goal">{unlockHint(a.unlock)}</small>}
               {!open && (
                 <>
                   <small>{unlockHint(a.unlock)}</small>
@@ -82,7 +83,7 @@ export function AvatarPicker({ username, current, progress }: Props) {
           );
         })}
       </div>
-    </section>
+    </CollapsibleCard>
   );
 }
 
