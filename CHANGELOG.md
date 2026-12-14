@@ -64,7 +64,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ### Changed
 
 - A Sudoku or Solitaire game left halfway ends as lost when you play
-  another game, and counts at once for the missions: a game resumed much
+  another game (after asking you to confirm), and counts at once for the
+  missions: a game resumed much
   later could otherwise be refused and its win not count.
 - Snake: from the 20th fruit eaten the walls are no longer deadly, the
   snake goes through them and comes back in on the opposite side; from
