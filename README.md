@@ -77,7 +77,7 @@ Le regole sono in `shared/src/points.ts`; la migrazione `0004_convert_points` ha
 
 ## Missioni
 
-Nel profilo, sezione **Missioni**, con l'avanzamento di ognuna (si aggiorna da solo quando finisce una partita online, anche giocata su un altro dispositivo) e la ricompensa:
+Nel profilo, sezione **Missioni** (come **Avatar**, si chiude toccandone il titolo e resta chiusa alle visite successive), con l'avanzamento di ognuna (si aggiorna da solo quando finisce una partita online, anche giocata su un altro dispositivo) e la ricompensa:
 
 - **Giornaliere**: tre al giorno, una per tipo (giocare, vincere, variare), uguali per tutti e scelte dalla data; cambiano a mezzanotte UTC e contano solo le partite di quel giorno.
 - **Traguardi**: vittorie (20, 30, 50, 100), partite, tempo di gioco, missioni giornaliere completate e 10 vittorie in ciascun gioco.
@@ -107,7 +107,7 @@ In **Classifica** la scheda **Amici** mette in fila solo il giocatore e i suoi a
 
 ## Avatar
 
-Dal profilo si sceglie l'avatar, mostrato anche in classifica e nelle stanze (gli ospiti hanno l'iniziale del nome). 5 avatar sono liberi; gli altri si sbloccano con le partite online: numero di partite, vittorie, tempo di gioco e [missioni](#missioni) (durata effettiva delle partite, senza le pause per inattività, al massimo 2 ore ciascuna).
+Dal profilo si sceglie l'avatar, mostrato anche in classifica e nelle stanze (gli ospiti hanno l'iniziale del nome). Ogni avatar mostra come si sblocca, anche dopo averlo ottenuto. 5 avatar sono liberi; gli altri si sbloccano con le partite online: numero di partite, vittorie, tempo di gioco e [missioni](#missioni) (durata effettiva delle partite, senza le pause per inattività, al massimo 2 ore ciascuna).
 
 Il catalogo e le regole di sblocco sono in `shared/src/avatars.ts`, così client e server applicano le stesse; il disegno di ogni avatar è in `client/src/components/Avatar.tsx`. I disegni sono le [Noto Emoji](https://github.com/googlefonts/noto-emoji) di Google (licenza Apache 2.0, copia in `client/public/licenses/noto-emoji.txt`), importate con `unplugin-icons`: nella build finiscono solo quelle usate, in SVG. Per aggiungerne uno: una riga in `shared/src/avatars.ts` e, in `Avatar.tsx`, l'import del disegno (`~icons/noto/<nome>`, nomi su [Iconify](https://icon-sets.iconify.design/noto/)) con la sua riga in `LOOKS`. Gli id sono salvati nel database: non vanno rinominati né riusati. Le regole di tipo `mission` sbloccano l'avatar con una [missione](#missioni) completata.
 

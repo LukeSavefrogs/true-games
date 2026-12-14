@@ -543,6 +543,16 @@ main:has(.reactions) { padding-bottom: 5rem; }
 }
 .players li:has(.avatar) { padding-left: 0.35rem; }
 .player-cell { display: inline-flex; align-items: center; gap: 0.5rem; }
+/* Collapsible cards */
+.collapse-toggle {
+  display: flex; align-items: center; justify-content: space-between; gap: 0.6rem; width: 100%;
+  padding: 0; border: 0; background: none; font-weight: inherit; text-align: left;
+}
+.collapse-title { display: flex; align-items: center; gap: 0.4rem; flex-wrap: wrap; }
+.collapse-chevron { color: var(--muted); transition: transform 0.2s; }
+.collapsible.collapsed .collapse-chevron { transform: rotate(-90deg); }
+.collapsible-body[hidden] { display: none; }
+
 .avatar-section h2 { margin: 0; }
 .avatar-picker { display: grid; grid-template-columns: repeat(auto-fill, minmax(92px, 1fr)); gap: 0.6rem; }
 .avatar-option {
@@ -554,6 +564,7 @@ main:has(.reactions) { padding-bottom: 5rem; }
 .avatar-option.selected { border-color: var(--accent); background: color-mix(in srgb, var(--accent) 12%, var(--card)); }
 .avatar-option.locked .avatar { filter: grayscale(1); opacity: 0.4; }
 .avatar-option small { color: var(--muted); font-size: 0.72rem; line-height: 1.2; }
+.avatar-option small.avatar-goal { color: var(--ok); }
 .avatar-option .avatar-badge {
   position: absolute; top: 0.4rem; right: 0.4rem; display: grid; place-items: center;
   width: 1.3rem; height: 1.3rem; border-radius: 50%; background: var(--bg-2); color: var(--muted);

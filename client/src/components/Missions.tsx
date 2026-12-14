@@ -4,6 +4,7 @@ import { CalendarCheck, CircleCheck, Medal, Timer } from 'lucide-react';
 import { useEffect, useState } from 'react';
 import { tr } from '../i18n';
 import { Avatar } from './Avatar';
+import { CollapsibleCard } from './CollapsibleCard';
 import { missionText } from './missionRules';
 import { formatMinutes } from './unlock';
 
@@ -60,8 +61,7 @@ export function Missions({ missions, onReload }: Props) {
   };
 
   return (
-    <section className="card stack missions">
-      <h2>{t`Missioni`}</h2>
+    <CollapsibleCard id="missions" className="missions" title={t`Missioni`}>
       <p className="hint">{t`Completa le missioni giocando online: ogni missione dà punti extra per il livello, le più difficili anche un avatar.`}</p>
       <div className="segmented" role="tablist">
         {TABS.map(({ id, icon: Icon }) => (
@@ -80,7 +80,7 @@ export function Missions({ missions, onReload }: Props) {
           ))}
         </ul>
       )}
-    </section>
+    </CollapsibleCard>
   );
 }
 

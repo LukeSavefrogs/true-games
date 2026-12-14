@@ -1456,15 +1456,15 @@ msgstr "Volver a la partida"
 msgid "Avatar {name}"
 msgstr "Avatar {name}"
 
-#: src/components/AvatarPicker.tsx:40
+#: src/components/AvatarPicker.tsx:43
 msgid "{n}/{total} sbloccati"
 msgstr "{n}/{total} desbloqueados"
 
-#: src/components/AvatarPicker.tsx:43
+#: src/components/AvatarPicker.tsx:48
 msgid "Gioca online per sbloccarne di nuovi: contano le partite, le vittorie, il tempo di gioco e le missioni."
 msgstr "Juega en línea para desbloquear otros nuevos: cuentan las partidas, las victorias, el tiempo de juego y las misiones."
 
-#: src/components/AvatarPicker.tsx:55
+#: src/components/AvatarPicker.tsx:60
 msgid "Iniziale"
 msgstr "Inicial"
 
@@ -1611,15 +1611,15 @@ msgstr "{current}/{needed} puntos para el nivel {next}"
 msgid "Progresso verso il livello {next}"
 msgstr "Progreso hacia el nivel {next}"
 
-#: src/components/Missions.tsx:20
+#: src/components/Missions.tsx:21
 msgid "Giornaliere"
 msgstr "Diarias"
 
-#: src/components/Missions.tsx:20
+#: src/components/Missions.tsx:21
 msgid "Traguardi"
 msgstr "Logros"
 
-#: src/components/Missions.tsx:20
+#: src/components/Missions.tsx:21
 msgid "Sfide a tempo"
 msgstr "Desafíos contrarreloj"
 
