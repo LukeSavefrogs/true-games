@@ -47,6 +47,9 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Changed
 
+- Profile: the Missions and Avatar sections fold under their title, and
+  stay as you left them on your next visit.
+- Profile: unlocked avatars keep showing how they were unlocked.
 - "Tocca a te" now appears only if you don't touch the game for 5 seconds
   on your turn, counted after the pause between turns, and no longer
   blocks taps (configurable with `VITE_TURN_REMINDER_MS`); on a shared device
