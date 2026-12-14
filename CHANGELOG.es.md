@@ -99,6 +99,10 @@ y este proyecto sigue el [Versionado Semántico](https://semver.org/lang/es/spec
 
 ### Corregido
 
+- Ventana «Invitar amigos» (#125): los nombres de los amigos aparecían
+  centrados en lugar de junto al avatar, encima de su estado. Ahora las
+  ventanas mantienen el texto alineado a la izquierda dondequiera que se
+  abran.
 - Favoritos a veces ausentes al abrir la app (#120): si la base de
   datos aún se estaba despertando, la app se conectaba como invitado,
   sin juegos con estrella. Ahora el servidor lo vuelve a intentar antes
@@ -107,6 +111,8 @@ y este proyecto sigue el [Versionado Semántico](https://semver.org/lang/es/spec
   esperas se configuran con `DB_RETRY_DELAYS` y `DB_RECHECK_DELAYS`.
   Ahora una pantalla de carga cubre la app hasta que llegan la cuenta
   y los favoritos.
+- La tercera misión diaria ya no cambia durante el día cuando sale un
+  juego nuevo: las tres misiones siguen iguales hasta la renovación.
 
 ## [0.2.0] - 2026-12-14
 

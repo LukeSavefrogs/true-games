@@ -93,6 +93,9 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Fixed
 
+- "Invite friends" window (#125): friends' names were centered instead
+  of sitting next to the avatar, above their status. Windows now keep
+  their text aligned to the left wherever they open.
 - Favorites sometimes missing when opening the app (#120): if the
   database was still waking up, the app connected as a guest, with no
   starred games. The server now tries again before giving up, and finds
@@ -100,6 +103,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   errors and when going back to the app. The waits can be set with
   `DB_RETRY_DELAYS` and `DB_RECHECK_DELAYS`. A loading screen now
   covers the app until the account and the favorites have arrived.
+- The third daily mission no longer changes during the day when a new
+  game is released: the three missions stay the same until the reset.
 
 ## [0.2.0] - 2026-12-14
 
