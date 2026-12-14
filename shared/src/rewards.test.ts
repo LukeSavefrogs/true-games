@@ -1,0 +1,29 @@
+import { describe, expect, it } from 'vitest';
+import { FRAMES, REWARD_LEVELS, TITLES, getFrame, getTitle, isRewardUnlocked, nextRewardLevel } from './rewards';
+
+describe('level rewards', () => {
+  it('gives one title and one frame at each milestone', () => {
+    expect(TITLES.map((t) => t.level)).toEqual([...REWARD_LEVELS]);
+    expect(FRAMES.map((f) => f.level)).toEqual([...REWARD_LEVELS]);
+  });
+
+  it('has unique ids', () => {
+    const ids = [...TITLES, ...FRAMES].map((r) => r.id);
+    expect(new Set(ids).size).toBe(ids.length);
+  });
+
+  it('unlocks a reward from its level on', () => {
+    const veteran = getTitle('veterano')!;
+    expect(isRewardUnlocked(veteran, 24)).toBe(false);
+    expect(isRewardUnlocked(veteran, 25)).toBe(true);
+    expect(getFrame('oro')?.level).toBe(50);
+    expect(getFrame('chess')).toBeUndefined();
+  });
+
+  it('finds the next milestone', () => {
+    expect(nextRewardLevel(1)).toBe(5);
+    expect(nextRewardLevel(5)).toBe(10);
+    expect(nextRewardLevel(4999)).toBe(5000);
+    expect(nextRewardLevel(5000)).toBeNull();
+  });
+});
