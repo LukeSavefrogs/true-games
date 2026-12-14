@@ -1,11 +1,12 @@
 import type { MessageDescriptor } from '@lingui/core';
 import { msg } from '@lingui/core/macro';
 import { MEMORY_REVEAL_MS, RPS_REVEAL_MS, type GameId, type PlayerId, type RoomView, type SoloGameId } from '@veroplay/shared';
-import { Brain, CircleDot, Club, Dice5, Disc3, Dices, GalleryHorizontalEnd, Grid3x3, HandGrab, Layers, LayoutGrid, PencilLine, Scissors, Ship, Hash, Spade, Worm, type LucideIcon } from 'lucide-react';
+import { Brain, CircleDot, Club, Crown, Dice5, Disc3, Dices, GalleryHorizontalEnd, Grid3x3, HandGrab, Layers, LayoutGrid, PencilLine, Scissors, Ship, Hash, Spade, Worm, type LucideIcon } from 'lucide-react';
 import type { ComponentType } from 'react';
 import airhockeyArt from '../assets/games/airhockey.webp';
 import battleshipArt from '../assets/games/battleship.webp';
 import briscolaArt from '../assets/games/briscola.webp';
+import damaArt from '../assets/games/dama.webp';
 import farkleArt from '../assets/games/farkle.webp';
 import forza4Art from '../assets/games/forza4.webp';
 import hangmanArt from '../assets/games/hangman.webp';
@@ -30,6 +31,9 @@ import { BattleshipRules } from './battleship/BattleshipRules';
 import { BriscolaLocal } from './briscola/BriscolaLocal';
 import { BriscolaOnline } from './briscola/BriscolaOnline';
 import { BriscolaRules } from './briscola/BriscolaRules';
+import { DamaLocal } from './dama/DamaLocal';
+import { DamaOnline } from './dama/DamaOnline';
+import { DamaRules } from './dama/DamaRules';
 import { FarkleLocal } from './farkle/FarkleLocal';
 import { FarkleOnline } from './farkle/FarkleOnline';
 import { FarkleRules } from './farkle/FarkleRules';
@@ -306,6 +310,18 @@ const games: GameUi[] = [
     Local: SolitaireLocal,
     Online: SolitaireOnline,
     Rules: SolitaireRules,
+  },
+  {
+    id: 'dama',
+    name: msg`Dama Italiana`,
+    icon: Crown,
+    art: damaArt,
+    tagline: msg`Muovi in diagonale, cattura le pedine avversarie e fai dama.`,
+    players: msg`2 giocatori`,
+    localModes: ['local', 'cpu'],
+    Local: DamaLocal,
+    Online: DamaOnline,
+    Rules: DamaRules,
   },
   {
     id: 'snake',
