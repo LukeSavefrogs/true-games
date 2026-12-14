@@ -19,6 +19,12 @@ y este proyecto sigue el [Versionado Semántico](https://semver.org/lang/es/spec
   una casilla, ganada al completar un recuadro 3×3. Cronómetro con el
   mejor tiempo de cada nivel, y la partida en curso queda guardada. Sin
   puntos: llegan solo de las misiones.
+- Sonido: grabaciones reales (de dominio público), con un clic en los
+  botones, un aviso cuando empieza tu turno, un jingle al final de la
+  partida y las jugadas de cada juego (cartas, fichas, dado, letras,
+  disco, disparos en el mar…). Música de fondo opcional. Una sección
+  "Audio" en el perfil activa o desactiva los efectos y la música, con
+  su volumen, y un altavoz en la barra superior lo silencia todo.
 
 ## [0.2.0] - 2026-12-14
 

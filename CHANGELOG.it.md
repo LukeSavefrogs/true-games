@@ -20,6 +20,12 @@ e questo progetto segue il [Versionamento Semantico](https://semver.org/lang/it/
   riquadro 3×3. Cronometro con il tempo migliore di ogni livello, e la
   partita in corso resta salvata. Nessun punto: arrivano solo dalle
   missioni.
+- Audio: registrazioni reali (di pubblico dominio), con un tic sui
+  pulsanti, un rintocco quando inizia il tuo turno, un jingle a fine
+  partita e le mosse di ogni gioco (carte, pedine, dado, lettere,
+  dischetto, colpi in mare…). Musica di sottofondo facoltativa. Una
+  sezione "Audio" nel profilo attiva o disattiva effetti e musica, con
+  il loro volume, e un altoparlante nella barra in alto silenzia tutto.
 
 ## [0.2.0] - 2026-12-14
 

@@ -1,5 +1,6 @@
 import { KABOO_TURN_GAP_MS, type KabooCard, type KabooView } from '@veroplay/shared';
 import { useEffect, useLayoutEffect, useRef, useState, type RefObject } from 'react';
+import { playSound } from '../../audio';
 import { CardBack, CardFace } from './KabooCard';
 
 /** How long a card takes to fly from one place to another: slow enough to follow. */
@@ -125,6 +126,8 @@ export function useFlights(root: RefObject<HTMLElement | null>, v: KabooView) {
       }
     }
 
+    // The rustle of each card moved, even when they don't fly.
+    for (const f of list) playSound('card', f.delay);
     if (list.length && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
       setFlights((f) => [...f, ...list.map((x) => ({ ...x, id: nextId.current++ }))]);
     }

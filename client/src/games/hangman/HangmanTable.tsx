@@ -1,6 +1,7 @@
 import { ph, t } from '@lingui/core/macro';
 import type { HangmanBoardView, HangmanView } from '@veroplay/shared';
-import type { ReactNode } from 'react';
+import { useEffect, useRef, type ReactNode } from 'react';
+import { playSound } from '../../audio';
 import { tr } from '../../i18n';
 import { HangmanDrawing } from './HangmanDrawing';
 import { TimerChip, useCountdown } from '../../components/TimerChip';
@@ -23,6 +24,7 @@ interface Props {
  * the alphabet along the whole bottom.
  */
 export function HangmanTable({ view, board, canPlay, onLetter, tick, aside }: Props) {
+  useLetterSounds(board);
   const letterLeft = useCountdown(board.timeLeft, tick);
   const wordLeft = useCountdown(view.timeLeft, tick);
   const clue = view.hint ? t`Indizio: ${ph({ hint: view.hint })}` : view.category ? t`Categoria: ${ph({ category: tr(view.category) })}` : null;
@@ -59,4 +61,18 @@ export function HangmanProgress({ board, name }: { board: HangmanBoardView; name
       </span>
     </div>
   );
+}
+
+/** A chime for a right letter, a buzz for a wrong one (only on the board shown). */
+function useLetterSounds(board: HangmanBoardView) {
+  // A new key (another player's board, a new hand) starts counting again.
+  const key = `${board.player}:${board.total}`;
+  const seen = useRef({ key, found: board.found, misses: board.misses });
+  useEffect(() => {
+    const before = seen.current;
+    seen.current = { key, found: board.found, misses: board.misses };
+    if (before.key !== key) return;
+    if (board.misses > before.misses) playSound('wrong');
+    else if (board.found > before.found) playSound('right');
+  }, [key, board.found, board.misses]);
 }
