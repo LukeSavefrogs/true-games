@@ -2264,76 +2264,75 @@ msgstr "Mar de {name}"
 msgid "La tua flotta"
 msgstr "Tu flota"
 
-#: src/games/battleship/FleetPlacement.tsx:89
+#: src/games/battleship/FleetPlacement.tsx:88
 msgid "Schiera la tua flotta"
 msgstr "Despliega tu flota"
 
-#: src/games/battleship/FleetPlacement.tsx:92
+#: src/games/battleship/FleetPlacement.tsx:91
 msgid "Tocca una nave per spostarla, poi conferma."
 msgstr "Toca un barco para moverlo y luego confirma."
 
-#: src/games/battleship/FleetPlacement.tsx:93
+#: src/games/battleship/FleetPlacement.tsx:92
 msgid "Scegli una nave e tocca la casella dove va la prua. Non si può mettere sulle isole."
 msgstr "Elige un barco y toca la casilla de la proa. No se puede poner en las islas."
 
-#: src/games/battleship/FleetPlacement.tsx:95
+#: src/games/battleship/FleetPlacement.tsx:94
 msgid "Le tue navi"
 msgstr "Tus barcos"
 
-#: src/games/battleship/FleetPlacement.tsx:102
+#: src/games/battleship/FleetPlacement.tsx:101
 msgid "{size, plural, one {Nave da # casella} other {Nave da # caselle}}"
 msgstr "{size, plural, one {Barco de # casilla} other {Barco de # casillas}}"
 
-#: src/games/battleship/FleetPlacement.tsx:117
+#: src/games/battleship/FleetPlacement.tsx:116
 msgid "Il tuo mare"
 msgstr "Tu mar"
 
-#: src/games/battleship/FleetPlacement.tsx:121
+#: src/games/battleship/FleetPlacement.tsx:120
 msgid "Verticale"
 msgstr "Vertical"
 
-#: src/games/battleship/FleetPlacement.tsx:121
+#: src/games/battleship/FleetPlacement.tsx:120
 msgid "Orizzontale"
 msgstr "Horizontal"
 
-#: src/games/battleship/FleetPlacement.tsx:124
+#: src/games/battleship/FleetPlacement.tsx:123
 msgid "Posizionamento casuale"
 msgstr "Colocación aleatoria"
 
-#: src/games/battleship/FleetPlacement.tsx:127
+#: src/games/battleship/FleetPlacement.tsx:126
 msgid "Svuota"
 msgstr "Vaciar"
 
-#: src/games/battleship/FleetPlacement.tsx:131
+#: src/games/battleship/FleetPlacement.tsx:130
 msgid "Conferma la flotta"
 msgstr "Confirmar la flota"
 
-#: src/games/battleship/SeaGrid.tsx:75
+#: src/games/battleship/SeaGrid.tsx:71
 msgid "terraferma"
 msgstr "tierra firme"
 
-#: src/games/battleship/SeaGrid.tsx:78
+#: src/games/battleship/SeaGrid.tsx:74
 msgid "affondata"
 msgstr "hundido"
 
-#: src/games/battleship/SeaGrid.tsx:79
+#: src/games/battleship/SeaGrid.tsx:75
 msgid "colpito"
 msgstr "tocado"
 
-#: src/games/battleship/SeaGrid.tsx:81
+#: src/games/battleship/SeaGrid.tsx:77
 msgid "acqua"
 msgstr "agua"
 
-#: src/games/battleship/SeaGrid.tsx:83
+#: src/games/battleship/SeaGrid.tsx:79
 msgid "nave"
 msgstr "barco"
 
-#: src/games/battleship/SeaGrid.tsx:85
+#: src/games/battleship/SeaGrid.tsx:81
 msgid "{name}: {state}"
 msgstr "{name}: {state}"
 
-#: src/games/battleship/SeaGrid.tsx:106
-#: src/games/battleship/SeaGrid.tsx:108
+#: src/games/battleship/SeaGrid.tsx:119
 msgid "Navi rimaste: {n}"
 msgstr "Barcos restantes: {n}"
 
