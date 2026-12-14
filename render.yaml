@@ -10,7 +10,9 @@ services:
     plan: free
     region: frankfurt
     healthCheckPath: /health
-    autoDeploy: true
+    # No deploy on every push to main: a published GitHub release deploys
+    # its commit through the deploy hook (.github/workflows/deploy.yml).
+    autoDeployTrigger: "off"
     # A preview for every pull request, with a throwaway SQLite database
     # (lives as long as the instance): never touches the production database.
     previews:
