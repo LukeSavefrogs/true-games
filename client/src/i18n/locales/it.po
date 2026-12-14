@@ -1610,13 +1610,13 @@ msgstr "In gioco"
 msgid "Fine partita"
 msgstr "Fine partita"
 
-#: src/App.tsx:34
 #: src/App.tsx:35
+#: src/App.tsx:36
 #: src/pages/LeaderboardPage.tsx:44
 msgid "Classifica"
 msgstr "Classifica"
 
-#: src/App.tsx:60
+#: src/App.tsx:62
 msgid "Pagina non trovata."
 msgstr "Pagina non trovata."
 
@@ -1656,7 +1656,7 @@ msgstr "Novità"
 
 #: src/components/AccountMenu.tsx:72
 #: src/components/LanguagePicker.tsx:24
-#: src/pages/AccountPage.tsx:150
+#: src/pages/AccountPage.tsx:154
 msgid "Lingua"
 msgstr "Lingua"
 
@@ -1688,6 +1688,38 @@ msgstr "Vedi il risultato"
 #: src/components/ActiveGameBanner.tsx:28
 msgid "Torna alla partita"
 msgstr "Torna alla partita"
+
+#: src/components/AudioSettings.tsx:9
+msgid "Attiva l'audio"
+msgstr "Attiva l'audio"
+
+#: src/components/AudioSettings.tsx:9
+msgid "Disattiva l'audio"
+msgstr "Disattiva l'audio"
+
+#: src/components/AudioSettings.tsx:29
+msgid "Audio"
+msgstr "Audio"
+
+#: src/components/AudioSettings.tsx:33
+msgid "Silenzia tutto"
+msgstr "Silenzia tutto"
+
+#: src/components/AudioSettings.tsx:34
+msgid "Lo stesso dell'altoparlante in alto, sempre a portata di mano."
+msgstr "Lo stesso dell'altoparlante in alto, sempre a portata di mano."
+
+#: src/components/AudioSettings.tsx:39
+msgid "Effetti sonori"
+msgstr "Effetti sonori"
+
+#: src/components/AudioSettings.tsx:48
+msgid "Musica di sottofondo"
+msgstr "Musica di sottofondo"
+
+#: src/components/AudioSettings.tsx:91
+msgid "Volume: {label}"
+msgstr "Volume: {label}"
 
 #: src/components/Avatar.tsx:86
 #: src/components/Missions.tsx:121
@@ -1735,16 +1767,16 @@ msgstr "Nella partita a coppie siete compagni: invitate poi gli avversari."
 msgid "Invia l'invito"
 msgstr "Invia l'invito"
 
-#: src/components/EndScreen.tsx:37
+#: src/components/EndScreen.tsx:40
 msgid "Rivincita"
 msgstr "Rivincita"
 
-#: src/components/EndScreen.tsx:43
+#: src/components/EndScreen.tsx:46
 msgid "Torna ai giochi"
 msgstr "Torna ai giochi"
 
 #. placeholder {0}: w.length
-#: src/components/EndScreen.tsx:65
+#: src/components/EndScreen.tsx:68
 msgid "{0, plural, one {Vince {names}!} other {Vincono {names}!}}"
 msgstr "{0, plural, one {Vince {names}!} other {Vincono {names}!}}"
 
@@ -1874,7 +1906,7 @@ msgid "Nuove missioni tra {time}"
 msgstr "Nuove missioni tra {time}"
 
 #: src/components/Missions.tsx:75
-#: src/pages/AccountPage.tsx:23
+#: src/pages/AccountPage.tsx:24
 #: src/pages/ChangelogPage.tsx:51
 msgid "Caricamento…"
 msgstr "Caricamento…"
@@ -2036,7 +2068,7 @@ msgstr "Tema: giorno"
 msgid "Tema: notte"
 msgstr "Tema: notte"
 
-#: src/components/TurnBanner.tsx:54
+#: src/components/TurnBanner.tsx:55
 #: src/games/briscola/BriscolaTable.tsx:75
 #: src/games/forza4/Forza4Table.tsx:56
 #: src/games/memory/MemoryTable.tsx:58
@@ -2048,14 +2080,14 @@ msgstr "Tema: notte"
 msgid "Tocca a te"
 msgstr "Tocca a te"
 
-#: src/components/TurnBanner.tsx:54
-#: src/games/battleship/BattleshipTable.tsx:96
+#: src/components/TurnBanner.tsx:55
+#: src/games/battleship/BattleshipTable.tsx:98
 #: src/games/forza4/Forza4Table.tsx:56
 #: src/games/memory/MemoryTable.tsx:58
 msgid "Tocca a {name}"
 msgstr "Tocca a {name}"
 
-#: src/components/TurnBanner.tsx:102
+#: src/components/TurnBanner.tsx:115
 msgid "Tocca per chiudere"
 msgstr "Tocca per chiudere"
 
@@ -2458,7 +2490,7 @@ msgstr "Vince chi affonda per primo tutte e cinque le navi dell'avversario."
 msgid "Online la vittoria fa guadagnare punti in classifica; le partite contro il computer sono solo allenamento."
 msgstr "Online la vittoria fa guadagnare punti in classifica; le partite contro il computer sono solo allenamento."
 
-#: src/games/battleship/BattleshipTable.tsx:36
+#: src/games/battleship/BattleshipTable.tsx:38
 #: src/games/forza4/Forza4Table.tsx:35
 #: src/games/hangman/HangmanOnline.tsx:19
 #: src/games/memory/MemoryTable.tsx:35
@@ -2466,68 +2498,68 @@ msgstr "Online la vittoria fa guadagnare punti in classifica; le partite contro 
 msgid "{name} (tu)"
 msgstr "{name} (tu)"
 
-#: src/games/battleship/BattleshipTable.tsx:47
+#: src/games/battleship/BattleshipTable.tsx:49
 msgid "Mappa: {map}"
 msgstr "Mappa: {map}"
 
-#: src/games/battleship/BattleshipTable.tsx:57
+#: src/games/battleship/BattleshipTable.tsx:59
 msgid "Tempo per schierare la flotta"
 msgstr "Tempo per schierare la flotta"
 
-#: src/games/battleship/BattleshipTable.tsx:63
+#: src/games/battleship/BattleshipTable.tsx:65
 msgid "{name} sta schierando la flotta…"
 msgstr "{name} sta schierando la flotta…"
 
-#: src/games/battleship/BattleshipTable.tsx:64
+#: src/games/battleship/BattleshipTable.tsx:66
 msgid "I giocatori stanno schierando la flotta…"
 msgstr "I giocatori stanno schierando la flotta…"
 
-#: src/games/battleship/BattleshipTable.tsx:81
+#: src/games/battleship/BattleshipTable.tsx:83
 msgid "Colpita e affondata!"
 msgstr "Colpita e affondata!"
 
 #. placeholder {0}: last.sunk
-#: src/games/battleship/BattleshipTable.tsx:83
+#: src/games/battleship/BattleshipTable.tsx:85
 msgid "{0, plural, one {Colpita e affondata! (nave da # casella)} other {Colpita e affondata! (nave da # caselle)}}"
 msgstr "{0, plural, one {Colpita e affondata! (nave da # casella)} other {Colpita e affondata! (nave da # caselle)}}"
 
-#: src/games/battleship/BattleshipTable.tsx:85
+#: src/games/battleship/BattleshipTable.tsx:87
 msgid "Colpito!"
 msgstr "Colpito!"
 
-#: src/games/battleship/BattleshipTable.tsx:86
+#: src/games/battleship/BattleshipTable.tsx:88
 msgid "Acqua."
 msgstr "Acqua."
 
-#: src/games/battleship/BattleshipTable.tsx:87
+#: src/games/battleship/BattleshipTable.tsx:89
 msgid "Tempo scaduto: {name} spara a caso in {where}. {what}"
 msgstr "Tempo scaduto: {name} spara a caso in {where}. {what}"
 
-#: src/games/battleship/BattleshipTable.tsx:87
+#: src/games/battleship/BattleshipTable.tsx:89
 msgid "{name} spara in {where}: {what}"
 msgstr "{name} spara in {where}: {what}"
 
-#: src/games/battleship/BattleshipTable.tsx:96
+#: src/games/battleship/BattleshipTable.tsx:98
 msgid "Tocca a te: spara!"
 msgstr "Tocca a te: spara!"
 
-#: src/games/battleship/BattleshipTable.tsx:97
+#: src/games/battleship/BattleshipTable.tsx:99
 msgid "Tempo per il tiro"
 msgstr "Tempo per il tiro"
 
-#: src/games/battleship/BattleshipTable.tsx:105
-#: src/games/battleship/BattleshipTable.tsx:113
+#: src/games/battleship/BattleshipTable.tsx:107
+#: src/games/battleship/BattleshipTable.tsx:115
 msgid "Mare avversario"
 msgstr "Mare avversario"
 
-#: src/games/battleship/BattleshipTable.tsx:105
-#: src/games/battleship/BattleshipTable.tsx:119
-#: src/games/battleship/BattleshipTable.tsx:125
+#: src/games/battleship/BattleshipTable.tsx:107
+#: src/games/battleship/BattleshipTable.tsx:121
+#: src/games/battleship/BattleshipTable.tsx:127
 msgid "Mare di {name}"
 msgstr "Mare di {name}"
 
-#: src/games/battleship/BattleshipTable.tsx:119
-#: src/games/battleship/BattleshipTable.tsx:125
+#: src/games/battleship/BattleshipTable.tsx:121
+#: src/games/battleship/BattleshipTable.tsx:127
 msgid "La tua flotta"
 msgstr "La tua flotta"
 
@@ -4506,7 +4538,7 @@ msgstr "Scegli il colore"
 
 #: src/games/scartino/ScartinoTable.tsx:269
 #: src/games/scopa/ScopaTable.tsx:220
-#: src/pages/AccountPage.tsx:210
+#: src/pages/AccountPage.tsx:214
 #: src/pages/FriendsPage.tsx:187
 msgid "Annulla"
 msgstr "Annulla"
@@ -4799,104 +4831,104 @@ msgstr "Se la griglia si riempie senza nessuna fila, la partita finisce in pareg
 msgid "Server non raggiungibile"
 msgstr "Server non raggiungibile"
 
-#: src/pages/AccountPage.tsx:30
+#: src/pages/AccountPage.tsx:31
 msgid "Account"
 msgstr "Account"
 
-#: src/pages/AccountPage.tsx:33
+#: src/pages/AccountPage.tsx:34
 msgid "L'account è facoltativo: puoi giocare anche come ospite. Serve per ritrovare i tuoi punti su altri dispositivi."
 msgstr "L'account è facoltativo: puoi giocare anche come ospite. Serve per ritrovare i tuoi punti su altri dispositivi."
 
-#: src/pages/AccountPage.tsx:37
-#: src/pages/AccountPage.tsx:272
+#: src/pages/AccountPage.tsx:38
+#: src/pages/AccountPage.tsx:276
 msgid "Accedi"
 msgstr "Accedi"
 
-#: src/pages/AccountPage.tsx:40
+#: src/pages/AccountPage.tsx:41
 #: src/pages/LeaderboardPage.tsx:54
 msgid "Registrati"
 msgstr "Registrati"
 
-#: src/pages/AccountPage.tsx:89
-#: src/pages/AccountPage.tsx:196
+#: src/pages/AccountPage.tsx:91
+#: src/pages/AccountPage.tsx:200
 msgid "Cambia nome utente"
 msgstr "Cambia nome utente"
 
 #. placeholder {0}: total.points
-#: src/pages/AccountPage.tsx:97
+#: src/pages/AccountPage.tsx:99
 msgid "#{rank} in classifica · {0, plural, one {# punto} other {# punti}}"
 msgstr "#{rank} in classifica · {0, plural, one {# punto} other {# punti}}"
 
-#: src/pages/AccountPage.tsx:98
+#: src/pages/AccountPage.tsx:100
 msgid "Gioca una partita online per entrare in classifica"
 msgstr "Gioca una partita online per entrare in classifica"
 
-#: src/pages/AccountPage.tsx:105
+#: src/pages/AccountPage.tsx:107
 msgid "partite"
 msgstr "partite"
 
-#: src/pages/AccountPage.tsx:109
+#: src/pages/AccountPage.tsx:111
 #: src/pages/LeaderboardPage.tsx:113
 msgid "vittorie"
 msgstr "vittorie"
 
-#: src/pages/AccountPage.tsx:113
+#: src/pages/AccountPage.tsx:115
 msgid "vinte"
 msgstr "vinte"
 
-#: src/pages/AccountPage.tsx:122
+#: src/pages/AccountPage.tsx:124
 msgid "Gioco preferito"
 msgstr "Gioco preferito"
 
-#: src/pages/AccountPage.tsx:136
+#: src/pages/AccountPage.tsx:140
 msgid "{email} · su TRUESAVE dal {date}"
 msgstr "{email} · su TRUESAVE dal {date}"
 
-#: src/pages/AccountPage.tsx:140
+#: src/pages/AccountPage.tsx:144
 msgid "Esci dall'account"
 msgstr "Esci dall'account"
 
-#: src/pages/AccountPage.tsx:197
+#: src/pages/AccountPage.tsx:201
 msgid "Nuovo nome utente"
 msgstr "Nuovo nome utente"
 
-#: src/pages/AccountPage.tsx:213
+#: src/pages/AccountPage.tsx:217
 msgid "Salva"
 msgstr "Salva"
 
-#: src/pages/AccountPage.tsx:255
+#: src/pages/AccountPage.tsx:259
 msgid "Nome utente o email"
 msgstr "Nome utente o email"
 
-#: src/pages/AccountPage.tsx:263
+#: src/pages/AccountPage.tsx:267
 msgid "Password"
 msgstr "Password"
 
-#: src/pages/AccountPage.tsx:276
+#: src/pages/AccountPage.tsx:280
 msgid "{guestGames, plural, one {Hai giocato # partita come ospite su questo dispositivo: accedendo a un account esistente non verrà trasferita. Per tenerla, registrati.} other {Hai giocato # partite come ospite su questo dispositivo: accedendo a un account esistente non verranno trasferite. Per tenerle, registrati.}}"
 msgstr "{guestGames, plural, one {Hai giocato # partita come ospite su questo dispositivo: accedendo a un account esistente non verrà trasferita. Per tenerla, registrati.} other {Hai giocato # partite come ospite su questo dispositivo: accedendo a un account esistente non verranno trasferite. Per tenerle, registrati.}}"
 
-#: src/pages/AccountPage.tsx:279
+#: src/pages/AccountPage.tsx:283
 msgid "I punti fatti come ospite su questo dispositivo restano all'ospite."
 msgstr "I punti fatti come ospite su questo dispositivo restano all'ospite."
 
-#: src/pages/AccountPage.tsx:292
+#: src/pages/AccountPage.tsx:296
 msgid "Nome utente"
 msgstr "Nome utente"
 
-#: src/pages/AccountPage.tsx:301
+#: src/pages/AccountPage.tsx:305
 msgid "Email"
 msgstr "Email"
 
-#: src/pages/AccountPage.tsx:303
+#: src/pages/AccountPage.tsx:307
 msgid "Password (almeno 8 caratteri)"
 msgstr "Password (almeno 8 caratteri)"
 
-#: src/pages/AccountPage.tsx:312
+#: src/pages/AccountPage.tsx:316
 msgid "Crea account"
 msgstr "Crea account"
 
-#: src/pages/AccountPage.tsx:314
+#: src/pages/AccountPage.tsx:318
 msgid "I punti già fatti su questo dispositivo passano al tuo account."
 msgstr "I punti già fatti su questo dispositivo passano al tuo account."
 
