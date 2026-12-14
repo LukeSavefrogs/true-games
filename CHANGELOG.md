@@ -11,6 +11,14 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Added
 
+- New game: Dama Italiana (Italian checkers), online 1 vs 1 (with points
+  and missions), on the same device or against the computer (three
+  levels, no points). Before the game you choose forced captures, with
+  the Italian priorities, or optional captures, and no time limit, a
+  time per move or minutes each. Men move and capture only forward and
+  can't capture kings (an option lets them); a draw can be offered on
+  your turn, and comes also from a repeated position or 40 quiet moves
+  each.
 - Marathon: a challenge across several games between two players, best
   of 3 or of 5, from the **Marathon** button under the catalogue's
   title. The players pick the games in turn, then play them in order;
@@ -66,10 +74,24 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - The end-of-game result now shows over the table, without scrolling,
   in every game. Its arrow shrinks it to a pill at the bottom to look at
   the table, and a tap on the pill opens it again.
+- A Sudoku or Solitaire game left halfway ends as lost when you play
+  another game (after asking you to confirm), and counts at once for the
+  missions: a game resumed much
+  later could otherwise be refused and its win not count.
 - Snake: from the 20th fruit eaten the walls are no longer deadly, the
   snake goes through them and comes back in on the opposite side; from
   then on you lose only by hitting its own body. No notice appears: the
   frame of the arena slowly turns dashed.
+
+### Fixed
+
+- Favorites sometimes missing when opening the app (#120): if the
+  database was still waking up, the app connected as a guest, with no
+  starred games. The server now tries again before giving up, and finds
+  the account later if it can't; the favorites are loaded again on
+  errors and when going back to the app. The waits can be set with
+  `DB_RETRY_DELAYS` and `DB_RECHECK_DELAYS`. A loading screen now
+  covers the app until the account and the favorites have arrived.
 
 ## [0.2.0] - 2026-12-14
 

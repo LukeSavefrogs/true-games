@@ -11,6 +11,14 @@ e questo progetto segue il [Versionamento Semantico](https://semver.org/lang/it/
 
 ### Aggiunto
 
+- Nuovo gioco: Dama Italiana, online 1 contro 1 (con punti e missioni),
+  sullo stesso dispositivo o contro il computer (tre livelli, senza
+  punti). Prima della partita si sceglie la presa obbligatoria, con le
+  priorità italiane, o facoltativa, e se giocare senza limiti, con un
+  tempo per mossa o con alcuni minuti a testa. Le pedine muovono e
+  prendono solo in avanti e non possono prendere le dame (un'opzione
+  lo permette); la patta si può proporre nel proprio turno, e arriva
+  anche con una posizione ripetuta o 40 mosse a testa senza prese.
 - Maratona: una sfida su più giochi tra due giocatori, al meglio di 3 o
   di 5, dal pulsante **Maratona** sotto il titolo del catalogo. I
   giocatori scelgono i giochi a turno, poi li giocano in ordine; vince
@@ -70,10 +78,26 @@ e questo progetto segue il [Versionamento Semantico](https://semver.org/lang/it/
 - L'esito di fine partita ora compare sopra il tavolo, senza scorrere,
   in tutti i giochi. La sua freccia lo riduce a una pillola in basso per
   guardare il tavolo, e un tocco sulla pillola lo riapre.
+- Una partita di Sudoku o Solitario lasciata a metà finisce come persa
+  quando giochi a un altro gioco (dopo averti chiesto conferma), e conta
+  subito per le missioni:
+  altrimenti, ripresa molto dopo, poteva essere rifiutata e la vittoria
+  non contare.
 - Snake: dal 20° frutto mangiato i muri non sono più letali, il
   serpente li attraversa e rientra dal lato opposto; da lì si perde solo
   urtando il proprio corpo. Nessun avviso: la cornice dell'arena
   diventa piano piano tratteggiata.
+
+### Corretto
+
+- Preferiti a volte assenti all'apertura dell'app (#120): se il
+  database si stava ancora risvegliando, l'app si collegava come ospite,
+  senza giochi con la stella. Ora il server riprova prima di arrendersi,
+  e ritrova l'account più tardi se non ci riesce; i preferiti vengono
+  ricaricati dopo un errore e quando si torna nell'app. Le attese si
+  impostano con `DB_RETRY_DELAYS` e `DB_RECHECK_DELAYS`. Ora una
+  schermata di caricamento copre l'app finché non sono arrivati
+  l'account e i preferiti.
 
 ## [0.2.0] - 2026-12-14
 
