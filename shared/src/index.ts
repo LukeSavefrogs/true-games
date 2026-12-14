@@ -21,5 +21,6 @@ export * from './games/rps';
 export * from './games/battleship';
 export * from './games/memory';
 export * from './games/airhockey';
+export * from './games/solitaire';
 export * from './games/snake';
 export * from './games/sudoku';
