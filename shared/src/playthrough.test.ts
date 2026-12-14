@@ -13,6 +13,7 @@ import {
   type BattleshipState,
 } from './games/battleship';
 import { briscola, briscolaCpuMove, briscolaView, type BriscolaState } from './games/briscola';
+import { domino, dominoCpuMove, dominoView, type DominoState } from './games/domino';
 import { kaboo, kabooCpuMove, type KabooState } from './games/kaboo';
 import { forza4, forza4CpuMove, type Forza4State } from './games/forza4';
 import { ludo, ludoCpuMove, type LudoState } from './games/ludo';
@@ -136,6 +137,15 @@ const cases = [
     // Without memory: it turns cards it hasn't tried yet, at random.
     cpu: (s: MemoryState) => ({ cell: memoryCpuMove(memoryView(s), new Map()) }),
   } satisfies Case<MemoryState>,
+  {
+    game: domino,
+    players: [2, 4],
+    options: [{ length: 'single' }, { length: '100' }, { length: '50', teams: 'all' }],
+    cpu: (s: DominoState, p: PlayerId) => dominoCpuMove(dominoView(s, p)),
+    // The tiles of a hand are all in the hands, the stock or the line.
+    cards: (s: DominoState) => s.stock.length + s.hands.flat().length + (s.center ? 1 : 0) + s.left.length + s.right.length,
+    total: 28,
+  } satisfies Case<DominoState>,
 ] as Case<unknown>[];
 
 describe.each(cases.map((c) => [c.game.id, c] as const))('%s played to the end', (_, c) => {
