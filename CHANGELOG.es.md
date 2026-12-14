@@ -11,6 +11,12 @@ y este proyecto sigue el [Versionado Semántico](https://semver.org/lang/es/spec
 
 ### Añadido
 
+- Misiones individuales ligadas a una dificultad, con recompensas
+  mayores: Sudokus resueltos en Medio o superior, Difícil o superior y
+  Master, partidas y mejor puntuación en Snake a velocidad Medio o
+  superior, y 25 Solitarios ganados robando 3 cartas. Las partidas a un
+  nivel inferior no cuentan, y el texto de la misión indica el nivel
+  pedido.
 - Nuevo juego: Dama Italiana (damas italianas), online 1 contra 1 (con
   puntos y misiones), en el mismo dispositivo o contra el ordenador
   (tres niveles, sin puntos). Antes de la partida se elige captura
@@ -91,6 +97,10 @@ y este proyecto sigue el [Versionado Semántico](https://semver.org/lang/es/spec
 
 ### Corregido
 
+- Ventana «Invitar amigos» (#125): los nombres de los amigos aparecían
+  centrados en lugar de junto al avatar, encima de su estado. Ahora las
+  ventanas mantienen el texto alineado a la izquierda dondequiera que se
+  abran.
 - Favoritos a veces ausentes al abrir la app (#120): si la base de
   datos aún se estaba despertando, la app se conectaba como invitado,
   sin juegos con estrella. Ahora el servidor lo vuelve a intentar antes
@@ -99,6 +109,8 @@ y este proyecto sigue el [Versionado Semántico](https://semver.org/lang/es/spec
   esperas se configuran con `DB_RETRY_DELAYS` y `DB_RECHECK_DELAYS`.
   Ahora una pantalla de carga cubre la app hasta que llegan la cuenta
   y los favoritos.
+- La tercera misión diaria ya no cambia durante el día cuando sale un
+  juego nuevo: las tres misiones siguen iguales hasta la renovación.
 
 ## [0.2.0] - 2026-12-14
 

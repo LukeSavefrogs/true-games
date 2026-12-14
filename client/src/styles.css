@@ -516,6 +516,8 @@ main:has(.reactions) { padding-bottom: 5rem; }
 .modal {
   width: min(92vw, 420px); border: 1px solid var(--line); border-radius: var(--radius);
   background: var(--card); color: var(--text); padding: 1.2rem;
+  /* A dialog inherits from where it is rendered (e.g. a centered lobby card). */
+  text-align: start;
 }
 .rules-btn {
   display: inline-flex; align-items: center; gap: 0.35rem; padding: 0.4rem 0.8rem;

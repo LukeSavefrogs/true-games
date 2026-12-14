@@ -1,6 +1,6 @@
 import type { Outcome } from './points';
-import { games, type GameId, type SoloResultGameId } from './registry';
-import type { SoloRecord } from './solo';
+import { ADDED_AT, games, type GameId, type SoloResultGameId } from './registry';
+import { meetsMinLevel, type SoloRecord } from './solo';
 
 /*
  * Missions: quick daily goals that rotate every day (UTC), long-term
@@ -39,15 +39,18 @@ export type Goal =
   | { kind: 'masteries'; count: number }
   /** Complete `count` daily missions. */
   | { kind: 'dailies'; count: number }
-  /** Single-player: play (or win, if `won`) `count` games of `gameId` (at `level`, if given). */
-  | { kind: 'soloGames'; gameId: SoloResultGameId; count: number; won?: boolean; level?: string }
+  /**
+   * Single-player: play (or win, if `won`) `count` games of `gameId` (at
+   * `level`, or at `minLevel` or harder, if given; see SOLO_RULES' difficulty).
+   */
+  | { kind: 'soloGames'; gameId: SoloResultGameId; count: number; won?: boolean; level?: string; minLevel?: string }
   | { kind: 'soloPlaytime'; gameId: SoloResultGameId; minutes: number }
   /** Single-player: score `count` in total (e.g. fruits eaten), across all games. */
   | { kind: 'soloScore'; gameId: SoloResultGameId; count: number }
-  /** Single-player: score `count` in one game (at `level`, if given). */
-  | { kind: 'soloBest'; gameId: SoloResultGameId; count: number; level?: string }
-  /** Single-player: win a game (at `level`, if given) within `seconds`. */
-  | { kind: 'soloFast'; gameId: SoloResultGameId; seconds: number; level?: string };
+  /** Single-player: score `count` in one game (at `level` or `minLevel`, as for soloGames). */
+  | { kind: 'soloBest'; gameId: SoloResultGameId; count: number; level?: string; minLevel?: string }
+  /** Single-player: win a game (at `level` or `minLevel`, as for soloGames) within `seconds`. */
+  | { kind: 'soloFast'; gameId: SoloResultGameId; seconds: number; level?: string; minLevel?: string };
 
 export type MissionCategory = 'daily' | 'achievement' | 'challenge' | 'solo';
 
@@ -96,7 +99,8 @@ const GAME_IDS = Object.keys(games) as GameId[];
 
 /**
  * Permanent goals of each single-player game, with rewards growing with how
- * long or hard they are. Every game in SOLO_RESULT_GAMES needs a line here.
+ * long or hard they are: a goal asking for a harder level pays more than the
+ * same goal at any level. Every game in SOLO_RESULT_GAMES needs a line here.
  */
 export const SOLO_MISSIONS: Record<SoloResultGameId, readonly { id: string; goal: Goal; reward: number }[]> = {
   snake: [
@@ -111,11 +115,16 @@ export const SOLO_MISSIONS: Record<SoloResultGameId, readonly { id: string; goal
     { id: 'best-50', goal: { kind: 'soloBest', gameId: 'snake', count: 50 }, reward: 60 },
     { id: 'best-100', goal: { kind: 'soloBest', gameId: 'snake', count: 100 }, reward: 120 },
     { id: 'hard-30', goal: { kind: 'soloBest', gameId: 'snake', count: 30, level: 'hard' }, reward: 80 },
+    { id: 'medium-games-20', goal: { kind: 'soloGames', gameId: 'snake', count: 20, minLevel: 'medium' }, reward: 30 },
+    { id: 'medium-best-50', goal: { kind: 'soloBest', gameId: 'snake', count: 50, minLevel: 'medium' }, reward: 100 },
   ],
   sudoku: [
     { id: 'games-10', goal: { kind: 'soloGames', gameId: 'sudoku', count: 10 }, reward: 10 },
     { id: 'solved-10', goal: { kind: 'soloGames', gameId: 'sudoku', count: 10, won: true }, reward: 30 },
     { id: 'solved-50', goal: { kind: 'soloGames', gameId: 'sudoku', count: 50, won: true }, reward: 100 },
+    { id: 'solved-medium-10', goal: { kind: 'soloGames', gameId: 'sudoku', count: 10, won: true, minLevel: 'medium' }, reward: 60 },
+    { id: 'solved-hard-10', goal: { kind: 'soloGames', gameId: 'sudoku', count: 10, won: true, minLevel: 'hard' }, reward: 100 },
+    { id: 'solved-master-5', goal: { kind: 'soloGames', gameId: 'sudoku', count: 5, won: true, level: 'master' }, reward: 150 },
     { id: 'time-60', goal: { kind: 'soloPlaytime', gameId: 'sudoku', minutes: 60 }, reward: 30 },
     { id: 'time-300', goal: { kind: 'soloPlaytime', gameId: 'sudoku', minutes: 300 }, reward: 100 },
     { id: 'cells-500', goal: { kind: 'soloScore', gameId: 'sudoku', count: 500 }, reward: 30 },
@@ -130,6 +139,7 @@ export const SOLO_MISSIONS: Record<SoloResultGameId, readonly { id: string; goal
     { id: 'won-5', goal: { kind: 'soloGames', gameId: 'solitaire', count: 5, won: true }, reward: 30 },
     { id: 'won-25', goal: { kind: 'soloGames', gameId: 'solitaire', count: 25, won: true }, reward: 80 },
     { id: 'won3-5', goal: { kind: 'soloGames', gameId: 'solitaire', count: 5, won: true, level: '3' }, reward: 60 },
+    { id: 'won3-25', goal: { kind: 'soloGames', gameId: 'solitaire', count: 25, won: true, level: '3' }, reward: 160 },
     { id: 'time-60', goal: { kind: 'soloPlaytime', gameId: 'solitaire', minutes: 60 }, reward: 30 },
     { id: 'time-300', goal: { kind: 'soloPlaytime', gameId: 'solitaire', minutes: 300 }, reward: 100 },
     { id: 'cards-500', goal: { kind: 'soloScore', gameId: 'solitaire', count: 500 }, reward: 30 },
@@ -166,11 +176,43 @@ export const MISSIONS: readonly MissionDef[] = [
 
 export const getMission = (id: string) => MISSIONS.find((m) => m.id === id);
 
+/**
+ * Games released up to this time (the ones on the platform when #124 was
+ * fixed) are in the daily missions from that day; later ones only from the
+ * day after their release (`ADDED_AT`), so a game deployed during the day
+ * never changes that day's missions.
+ */
+const DAILY_POOL_START = { at: '2026-12-14T21:00:00+01:00', day: '2026-12-14' };
+
+/** Time for a merged game to be deployed: one released near midnight UTC waits a day more. */
+const DEPLOY_MARGIN_MS = 2 * 3_600_000;
+
+/** UTC day from which a daily mission can ask to play a game added at `addedAt`. */
+function dailyFrom(addedAt: string) {
+  const at = Date.parse(addedAt);
+  if (at <= Date.parse(DAILY_POOL_START.at)) return DAILY_POOL_START.day;
+  const live = new Date(at + DEPLOY_MARGIN_MS).toISOString().slice(0, 10);
+  return new Date(Date.parse(`${live}T00:00:00Z`) + 86_400_000).toISOString().slice(0, 10);
+}
+
+/**
+ * The games a daily mission can ask to play on `day`, oldest first: a new
+ * game goes after all the others, so the days before it keep their pick.
+ */
+function dailyGames(day: string, addedAt: Partial<Record<GameId, string>>): GameId[] {
+  return (Object.entries(addedAt) as [GameId, string][])
+    .filter(([, at]) => dailyFrom(at) <= day)
+    .sort(([a, x], [b, y]) => Date.parse(x) - Date.parse(y) || a.localeCompare(b))
+    .map(([g]) => g);
+}
+
+const ONLINE_ADDED_AT = Object.fromEntries(GAME_IDS.map((g) => [g, ADDED_AT[g]])) as Record<GameId, string>;
+
 /*
  * Daily missions: one from each slot, picked by the date, so everyone gets
  * the same three and they change at midnight UTC.
  */
-const DAILY_SLOTS: readonly (readonly Omit<MissionDef, 'category'>[])[] = [
+const dailySlots = (day: string, addedAt: Partial<Record<GameId, string>>): readonly (readonly Omit<MissionDef, 'category'>[])[] => [
   [
     { id: 'play-3', goal: { kind: 'games', count: 3 }, reward: 10 },
     { id: 'play-5', goal: { kind: 'games', count: 5 }, reward: 20 },
@@ -185,7 +227,7 @@ const DAILY_SLOTS: readonly (readonly Omit<MissionDef, 'category'>[])[] = [
   [
     { id: 'variety-2', goal: { kind: 'variety', count: 2 }, reward: 10 },
     { id: 'variety-3', goal: { kind: 'variety', count: 3 }, reward: 20 },
-    ...GAME_IDS.map((g) => ({ id: `play-${g}`, goal: { kind: 'games', count: 1, gameId: g } as Goal, reward: 10 })),
+    ...dailyGames(day, addedAt).map((g) => ({ id: `play-${g}`, goal: { kind: 'games', count: 1, gameId: g } as Goal, reward: 10 })),
   ],
 ];
 
@@ -199,9 +241,12 @@ function hash(text: string) {
 /** UTC day of a date, `YYYY-MM-DD`. */
 export const dayOf = (date: Date) => date.toISOString().slice(0, 10);
 
-/** The three daily missions of a UTC day (`YYYY-MM-DD`). */
-export function dailyMissions(day: string): MissionDef[] {
-  return DAILY_SLOTS.map((slot, i) => {
+/**
+ * The three daily missions of a UTC day (`YYYY-MM-DD`); `addedAt` (when the
+ * games were added) is there for the tests.
+ */
+export function dailyMissions(day: string, addedAt: Partial<Record<GameId, string>> = ONLINE_ADDED_AT): MissionDef[] {
+  return dailySlots(day, addedAt).map((slot, i) => {
     const m = slot[hash(`${day}#${i}`) % slot.length];
     return { ...m, id: `daily:${day}:${m.id}`, category: 'daily' };
   });
@@ -216,7 +261,13 @@ interface Played {
 
 function measure(goal: Goal, { records, solo }: Played, done: { challenges: number; masteries: number; dailies: number }) {
   const of = (gameId?: string) => (gameId ? records.filter((r) => r.gameId === gameId) : records);
-  const soloOf = (gameId: string, level?: string) => solo.filter((r) => r.gameId === gameId && (level === undefined || r.level === level));
+  const soloOf = (gameId: SoloResultGameId, at: { level?: string; minLevel?: string } = {}) =>
+    solo.filter(
+      (r) =>
+        r.gameId === gameId &&
+        (at.level === undefined || r.level === at.level) &&
+        (at.minLevel === undefined || meetsMinLevel(gameId, r.level, at.minLevel)),
+    );
   switch (goal.kind) {
     case 'games':
       return of(goal.gameId).length;
@@ -236,15 +287,15 @@ function measure(goal: Goal, { records, solo }: Played, done: { challenges: numb
     case 'dailies':
       return done.dailies;
     case 'soloGames':
-      return soloOf(goal.gameId, goal.level).filter((r) => !goal.won || r.won).length;
+      return soloOf(goal.gameId, goal).filter((r) => !goal.won || r.won).length;
     case 'soloPlaytime':
       return Math.floor(soloOf(goal.gameId).reduce((s, r) => s + r.seconds, 0) / 60);
     case 'soloScore':
       return soloOf(goal.gameId).reduce((s, r) => s + r.score, 0);
     case 'soloBest':
-      return soloOf(goal.gameId, goal.level).reduce((best, r) => Math.max(best, r.score), 0);
+      return soloOf(goal.gameId, goal).reduce((best, r) => Math.max(best, r.score), 0);
     case 'soloFast':
-      return soloOf(goal.gameId, goal.level).some((r) => r.won && r.seconds > 0 && r.seconds <= goal.seconds) ? 1 : 0;
+      return soloOf(goal.gameId, goal).some((r) => r.won && r.seconds > 0 && r.seconds <= goal.seconds) ? 1 : 0;
   }
 }
 

@@ -11,6 +11,12 @@ e questo progetto segue il [Versionamento Semantico](https://semver.org/lang/it/
 
 ### Aggiunto
 
+- Missioni in singolo legate a una difficoltà, con ricompense più alte:
+  Sudoku risolti a livello Medio o superiore, Difficile o superiore e
+  Master, partite e miglior punteggio a Snake a velocità Medio o
+  superiore, e 25 Solitari vinti pescando 3 carte. Le partite a un
+  livello inferiore non contano, e il testo della missione indica il
+  livello richiesto.
 - Nuovo gioco: Dama Italiana, online 1 contro 1 (con punti e missioni),
   sullo stesso dispositivo o contro il computer (tre livelli, senza
   punti). Prima della partita si sceglie la presa obbligatoria, con le
@@ -91,6 +97,9 @@ e questo progetto segue il [Versionamento Semantico](https://semver.org/lang/it/
 
 ### Corretto
 
+- Finestra «Invita amici» (#125): i nomi degli amici erano centrati
+  invece che accanto all'avatar, sopra il loro stato. Ora le finestre
+  tengono il testo allineato a sinistra ovunque si aprano.
 - Preferiti a volte assenti all'apertura dell'app (#120): se il
   database si stava ancora risvegliando, l'app si collegava come ospite,
   senza giochi con la stella. Ora il server riprova prima di arrendersi,
@@ -99,6 +108,8 @@ e questo progetto segue il [Versionamento Semantico](https://semver.org/lang/it/
   impostano con `DB_RETRY_DELAYS` e `DB_RECHECK_DELAYS`. Ora una
   schermata di caricamento copre l'app finché non sono arrivati
   l'account e i preferiti.
+- La terza missione giornaliera non cambia più durante la giornata quando
+  esce un gioco nuovo: le tre missioni restano le stesse fino al rinnovo.
 
 ## [0.2.0] - 2026-12-14
 
