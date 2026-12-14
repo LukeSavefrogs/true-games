@@ -25,4 +25,5 @@ export * from './games/airhockey';
 export * from './games/solitaire';
 export * from './games/snake';
 export * from './games/farkle';
+export * from './games/dama';
 export * from './games/sudoku';
