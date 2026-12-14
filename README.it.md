@@ -221,7 +221,7 @@ Con Turso il token di destinazione va in `TO_AUTH_TOKEN` (quello di origine in `
 
 ## Deploy su Render
 
-`render.yaml` descrive un servizio web Docker sul piano gratuito. Su Render: **New → Blueprint**, scegli il repository, poi imposta `DATABASE_URL` (e `DATABASE_AUTH_TOKEN` per Turso). Ogni push su `main` fa un nuovo deploy.
+`render.yaml` descrive un servizio web Docker sul piano gratuito. Su Render: **New → Blueprint**, scegli il repository, poi imposta `DATABASE_URL` (e `DATABASE_AUTH_TOKEN` per Turso). Un push su `main` non fa il deploy (`autoDeployTrigger: off`): lo fa la pubblicazione di una release su GitHub, con un workflow (`.github/workflows/deploy.yml`) che chiama il deploy hook del servizio con il commit della release. Le pre-release non vanno in produzione (ci vanno quando diventano release complete); per un deploy a mano c'è **Run workflow** in Actions → Deploy, da `main` o da un tag di release (gli altri branch sono rifiutati). Da configurare una volta: copia il **Deploy Hook** dalle Settings del servizio su Render in un secret del repository chiamato `RENDER_DEPLOY_HOOK_URL` (Settings → Secrets and variables → Actions) e verifica che l'**Auto-Deploy** del servizio sia **Off** (il Blueprint lo imposta quando si sincronizza).
 
 Sul piano gratuito il servizio si addormenta dopo un periodo senza visite: il primo accesso successivo impiega circa un minuto.
 
