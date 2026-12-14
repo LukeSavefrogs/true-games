@@ -116,119 +116,134 @@ msgid "Servizio non disponibile, riprova"
 msgstr "Servizio non disponibile, riprova"
 
 #. js-lingui-explicit-id
-#: ../server/src/db.ts:391
+#: ../server/src/db.ts:437
 msgid "Non puoi aggiungere te stesso"
 msgstr "Non puoi aggiungere te stesso"
 
 #. js-lingui-explicit-id
-#: ../server/src/db.ts:392
-#: ../server/src/index.ts:334
-#: ../server/src/index.ts:356
+#: ../server/src/db.ts:438
+#: ../server/src/index.ts:368
+#: ../server/src/index.ts:390
 msgid "Giocatore non trovato"
 msgstr "Giocatore non trovato"
 
 #. js-lingui-explicit-id
-#: ../server/src/db.ts:395
+#: ../server/src/db.ts:441
 msgid "Siete già amici"
 msgstr "Siete già amici"
 
 #. js-lingui-explicit-id
-#: ../server/src/db.ts:396
+#: ../server/src/db.ts:442
 msgid "Richiesta già inviata"
 msgstr "Richiesta già inviata"
 
 #. js-lingui-explicit-id
-#: ../server/src/db.ts:401
+#: ../server/src/db.ts:447
 msgid "Hai raggiunto il limite di amici"
 msgstr "Hai raggiunto il limite di amici"
 
 #. js-lingui-explicit-id
-#: ../server/src/index.ts:166
+#: ../server/src/index.ts:170
 msgid "\"{name}\" è il nome di un account: accedi o scegli un altro nome"
 msgstr "\"{name}\" è il nome di un account: accedi o scegli un altro nome"
 
 #. js-lingui-explicit-id
-#: ../server/src/index.ts:254
+#: ../server/src/index.ts:258
 msgid "Classifica non disponibile"
 msgstr "Classifica non disponibile"
 
 #. js-lingui-explicit-id
-#: ../server/src/index.ts:263
+#: ../server/src/index.ts:267
 msgid "Statistiche non disponibili"
 msgstr "Statistiche non disponibili"
 
 #. js-lingui-explicit-id
-#: ../server/src/index.ts:273
+#: ../server/src/index.ts:277
 msgid "Missioni non disponibili"
 msgstr "Missioni non disponibili"
 
 #. js-lingui-explicit-id
-#: ../server/src/index.ts:282
+#: ../server/src/index.ts:283
+msgid "Partita non valida"
+msgstr "Partita non valida"
+
+#. js-lingui-explicit-id
+#: ../server/src/index.ts:285
+msgid "Troppe partite inviate, riprova più tardi"
+msgstr "Troppe partite inviate, riprova più tardi"
+
+#. js-lingui-explicit-id
+#: ../server/src/index.ts:301
+msgid "Partita non salvata"
+msgstr "Partita non salvata"
+
+#. js-lingui-explicit-id
+#: ../server/src/index.ts:316
 msgid "Preferiti non disponibili"
 msgstr "Preferiti non disponibili"
 
 #. js-lingui-explicit-id
-#: ../server/src/index.ts:287
+#: ../server/src/index.ts:321
 msgid "Gioco non valido"
 msgstr "Gioco non valido"
 
 #. js-lingui-explicit-id
-#: ../server/src/index.ts:293
+#: ../server/src/index.ts:327
 msgid "Preferito non salvato, riprova"
 msgstr "Preferito non salvato, riprova"
 
 #. js-lingui-explicit-id
-#: ../server/src/index.ts:302
+#: ../server/src/index.ts:336
 msgid "Accedi per avere degli amici"
 msgstr "Accedi per avere degli amici"
 
 #. js-lingui-explicit-id
-#: ../server/src/index.ts:317
+#: ../server/src/index.ts:351
 msgid "Amici non disponibili"
 msgstr "Amici non disponibili"
 
 #. js-lingui-explicit-id
-#: ../server/src/index.ts:325
+#: ../server/src/index.ts:359
 msgid "Ricerca non disponibile"
 msgstr "Ricerca non disponibile"
 
 #. js-lingui-explicit-id
-#: ../server/src/index.ts:332
+#: ../server/src/index.ts:366
 msgid "Richiesta non inviata, riprova"
 msgstr "Richiesta non inviata, riprova"
 
 #. js-lingui-explicit-id
-#: ../server/src/index.ts:343
+#: ../server/src/index.ts:377
 msgid "Risposta non salvata, riprova"
 msgstr "Risposta non salvata, riprova"
 
 #. js-lingui-explicit-id
-#: ../server/src/index.ts:346
+#: ../server/src/index.ts:380
 msgid "Richiesta non trovata"
 msgstr "Richiesta non trovata"
 
 #. js-lingui-explicit-id
-#: ../server/src/index.ts:354
+#: ../server/src/index.ts:388
 msgid "Amico non rimosso, riprova"
 msgstr "Amico non rimosso, riprova"
 
 #. js-lingui-explicit-id
-#: ../server/src/index.ts:364
+#: ../server/src/index.ts:398
 msgid "Invito non inviato, riprova"
 msgstr "Invito non inviato, riprova"
 
 #. js-lingui-explicit-id
-#: ../server/src/index.ts:366
+#: ../server/src/index.ts:400
 msgid "Puoi invitare solo i tuoi amici"
 msgstr "Puoi invitare solo i tuoi amici"
 
 #. js-lingui-explicit-id
-#: ../server/src/index.ts:368
+#: ../server/src/index.ts:402
 msgid "Il tuo amico non è online"
 msgstr "Il tuo amico non è online"
 
 #. js-lingui-explicit-id
-#: ../server/src/index.ts:369
+#: ../server/src/index.ts:403
 msgid "Il tuo amico sta già giocando"
 msgstr "Il tuo amico sta già giocando"
 
@@ -1722,7 +1737,7 @@ msgid "Volume: {label}"
 msgstr "Volume: {label}"
 
 #: src/components/Avatar.tsx:86
-#: src/components/Missions.tsx:121
+#: src/components/Missions.tsx:130
 msgid "Avatar {name}"
 msgstr "Avatar {name}"
 
@@ -1881,54 +1896,62 @@ msgstr "{current}/{needed} punti al livello {next}"
 msgid "Progresso verso il livello {next}"
 msgstr "Progresso verso il livello {next}"
 
-#: src/components/Missions.tsx:21
+#: src/components/Missions.tsx:22
 msgid "Giornaliere"
 msgstr "Giornaliere"
 
-#: src/components/Missions.tsx:21
+#: src/components/Missions.tsx:23
 msgid "Traguardi"
 msgstr "Traguardi"
 
-#: src/components/Missions.tsx:21
+#: src/components/Missions.tsx:24
 msgid "Sfide a tempo"
 msgstr "Sfide a tempo"
 
-#: src/components/Missions.tsx:64
+#: src/components/Missions.tsx:25
+msgid "In singolo"
+msgstr "In singolo"
+
+#: src/components/Missions.tsx:72
 msgid "Missioni"
 msgstr "Missioni"
 
-#: src/components/Missions.tsx:65
-msgid "Completa le missioni giocando online: ogni missione dà punti extra per il livello, le più difficili anche un avatar."
-msgstr "Completa le missioni giocando online: ogni missione dà punti extra per il livello, le più difficili anche un avatar."
-
 #: src/components/Missions.tsx:73
+msgid "Completa le missioni giocando online o nei giochi in singolo: ogni missione dà punti extra per il livello, le più difficili anche un avatar."
+msgstr "Completa le missioni giocando online o nei giochi in singolo: ogni missione dà punti extra per il livello, le più difficili anche un avatar."
+
+#: src/components/Missions.tsx:81
 msgid "Nuove missioni tra {time}"
 msgstr "Nuove missioni tra {time}"
 
-#: src/components/Missions.tsx:75
+#: src/components/Missions.tsx:82
+msgid "Traguardi permanenti dei giochi in singolo, separati da quelli online."
+msgstr "Traguardi permanenti dei giochi in singolo, separati da quelli online."
+
+#: src/components/Missions.tsx:84
 #: src/pages/AccountPage.tsx:24
 #: src/pages/ChangelogPage.tsx:51
 msgid "Caricamento…"
 msgstr "Caricamento…"
 
-#: src/components/Missions.tsx:96
+#: src/components/Missions.tsx:105
 msgid "Completata"
 msgstr "Completata"
 
-#: src/components/Missions.tsx:99
+#: src/components/Missions.tsx:108
 msgid "In corso"
 msgstr "In corso"
 
-#: src/components/Missions.tsx:114
+#: src/components/Missions.tsx:123
 msgid "{current}/{target} min"
 msgstr "{current}/{target} min"
 
 #. placeholder {0}: m.reward
-#: src/components/Missions.tsx:117
+#: src/components/Missions.tsx:126
 msgid "{0, plural, one {+# punto} other {+# punti}}"
 msgstr "{0, plural, one {+# punto} other {+# punti}}"
 
-#: src/components/Missions.tsx:119
+#: src/components/Missions.tsx:128
 msgid "Sblocca l'avatar {name}"
 msgstr "Sblocca l'avatar {name}"
 
@@ -2151,66 +2174,110 @@ msgstr "Re"
 msgid "{rank} di {suit}"
 msgstr "{rank} di {suit}"
 
-#: src/components/missionRules.ts:12
+#: src/components/missionRules.ts:13
 msgid "{s, plural, one {# secondo} other {# secondi}}"
 msgstr "{s, plural, one {# secondo} other {# secondi}}"
 
-#: src/components/missionRules.ts:13
+#: src/components/missionRules.ts:14
 msgid "{minutes} e {seconds}"
 msgstr "{minutes} e {seconds}"
 
+#: src/components/missionRules.ts:31
+msgid "{n, plural, one {mangia # frutto in totale} other {mangia # frutti in totale}}"
+msgstr "{n, plural, one {mangia # frutto in totale} other {mangia # frutti in totale}}"
+
+#: src/components/missionRules.ts:32
+msgid "{n, plural, one {mangia # frutto in una partita} other {mangia # frutti in una partita}}"
+msgstr "{n, plural, one {mangia # frutto in una partita} other {mangia # frutti in una partita}}"
+
+#: src/components/missionRules.ts:33
+#: src/games/snake/SnakeLocal.tsx:33
+msgid "Classica"
+msgstr "Classica"
+
+#: src/components/missionRules.ts:33
+#: src/games/airhockey/AirHockeyLocal.tsx:23
+#: src/games/kaboo/KabooLocal.tsx:25
+#: src/games/snake/SnakeLocal.tsx:34
+msgid "Facile"
+msgstr "Facile"
+
+#: src/components/missionRules.ts:33
+#: src/games/airhockey/AirHockeyLocal.tsx:24
+#: src/games/kaboo/KabooLocal.tsx:25
+#: src/games/snake/SnakeLocal.tsx:35
+msgid "Medio"
+msgstr "Medio"
+
+#: src/components/missionRules.ts:33
+#: src/games/airhockey/AirHockeyLocal.tsx:25
+#: src/games/kaboo/KabooLocal.tsx:25
+#: src/games/snake/SnakeLocal.tsx:36
+msgid "Difficile"
+msgstr "Difficile"
+
 #. placeholder {0}: goal.count
-#: src/components/missionRules.ts:26
+#: src/components/missionRules.ts:48
+#: src/components/missionRules.ts:72
 msgid "{game}: {0, plural, one {gioca # partita} other {gioca # partite}}"
 msgstr "{game}: {0, plural, one {gioca # partita} other {gioca # partite}}"
 
 #. placeholder {0}: goal.count
 #. placeholder {0}: unlock.count
-#: src/components/missionRules.ts:27
+#: src/components/missionRules.ts:49
 #: src/components/unlock.ts:20
 msgid "{0, plural, one {Gioca # partita online} other {Gioca # partite online}}"
 msgstr "{0, plural, one {Gioca # partita online} other {Gioca # partite online}}"
 
 #. placeholder {0}: goal.count
-#: src/components/missionRules.ts:30
+#: src/components/missionRules.ts:52
+#: src/components/missionRules.ts:71
 msgid "{game}: {0, plural, one {vinci # partita} other {vinci # partite}}"
 msgstr "{game}: {0, plural, one {vinci # partita} other {vinci # partite}}"
 
 #. placeholder {0}: goal.count
 #. placeholder {0}: unlock.count
-#: src/components/missionRules.ts:31
+#: src/components/missionRules.ts:53
 #: src/components/unlock.ts:22
 msgid "{0, plural, one {Vinci # partita online} other {Vinci # partite online}}"
 msgstr "{0, plural, one {Vinci # partita online} other {Vinci # partite online}}"
 
-#: src/components/missionRules.ts:33
+#: src/components/missionRules.ts:55
 #: src/components/unlock.ts:24
 msgid "Gioca online per {time}"
 msgstr "Gioca online per {time}"
 
 #. placeholder {0}: goal.count
-#: src/components/missionRules.ts:35
+#: src/components/missionRules.ts:57
 msgid "{0, plural, one {Gioca a # gioco} other {Gioca a # giochi diversi}}"
 msgstr "{0, plural, one {Gioca a # gioco} other {Gioca a # giochi diversi}}"
 
-#: src/components/missionRules.ts:37
+#: src/components/missionRules.ts:59
 msgid "{game}: vinci una partita entro {time}"
 msgstr "{game}: vinci una partita entro {time}"
 
 #. placeholder {0}: goal.count
-#: src/components/missionRules.ts:39
+#: src/components/missionRules.ts:61
 msgid "{0, plural, one {Completa # sfida a tempo} other {Completa # sfide a tempo}}"
 msgstr "{0, plural, one {Completa # sfida a tempo} other {Completa # sfide a tempo}}"
 
 #. placeholder {0}: goal.count
-#: src/components/missionRules.ts:41
+#: src/components/missionRules.ts:63
 msgid "{0, plural, one {Diventa maestro di # gioco (10 vittorie)} other {Diventa maestro di # giochi (10 vittorie ciascuno)}}"
 msgstr "{0, plural, one {Diventa maestro di # gioco (10 vittorie)} other {Diventa maestro di # giochi (10 vittorie ciascuno)}}"
 
 #. placeholder {0}: goal.count
-#: src/components/missionRules.ts:46
+#: src/components/missionRules.ts:68
 msgid "{0, plural, one {Completa # missione giornaliera} other {Completa # missioni giornaliere}}"
 msgstr "{0, plural, one {Completa # missione giornaliera} other {Completa # missioni giornaliere}}"
+
+#: src/components/missionRules.ts:74
+msgid "{game}: gioca per {time}"
+msgstr "{game}: gioca per {time}"
+
+#: src/components/missionRules.ts:80
+msgid "{game}: vinci una partita entro {time}{level}"
+msgstr "{game}: vinci una partita entro {time}{level}"
 
 #: src/components/unlock.ts:9
 msgid "{h, plural, one {# ora} other {# ore}}"
@@ -2236,24 +2303,6 @@ msgstr "Missione: {mission}"
 msgid "Completa una missione"
 msgstr "Completa una missione"
 
-#: src/games/airhockey/AirHockeyLocal.tsx:23
-#: src/games/kaboo/KabooLocal.tsx:25
-#: src/games/snake/SnakeLocal.tsx:33
-msgid "Facile"
-msgstr "Facile"
-
-#: src/games/airhockey/AirHockeyLocal.tsx:24
-#: src/games/kaboo/KabooLocal.tsx:25
-#: src/games/snake/SnakeLocal.tsx:34
-msgid "Medio"
-msgstr "Medio"
-
-#: src/games/airhockey/AirHockeyLocal.tsx:25
-#: src/games/kaboo/KabooLocal.tsx:25
-#: src/games/snake/SnakeLocal.tsx:35
-msgid "Difficile"
-msgstr "Difficile"
-
 #: src/games/airhockey/AirHockeyLocal.tsx:38
 #: src/games/battleship/BattleshipLocal.tsx:40
 #: src/games/forza4/Forza4Local.tsx:43
@@ -2278,7 +2327,7 @@ msgstr "Difficoltà"
 #: src/games/hangman/HangmanLocal.tsx:38
 #: src/games/memory/MemoryLocal.tsx:60
 #: src/games/rps/RpsLocal.tsx:25
-#: src/games/snake/SnakeLocal.tsx:95
+#: src/games/snake/SnakeLocal.tsx:96
 msgid "Inizia"
 msgstr "Inizia"
 
@@ -4277,7 +4326,7 @@ msgid "Tavolo vuoto"
 msgstr "Tavolo vuoto"
 
 #: src/games/rubamazzo/RubamazzoTable.tsx:260
-#: src/games/snake/SnakeLocal.tsx:272
+#: src/games/snake/SnakeLocal.tsx:278
 msgid "Partita finita"
 msgstr "Partita finita"
 
@@ -4799,98 +4848,94 @@ msgstr "Punti: più di 20 carte, più di 5 denari, settebello, primiera (serve a
 msgid "Punti: più di 20 carte, più di 5 denari, settebello, primiera (serve almeno una carta per seme) e ogni scopa. Vince chi arriva per primo a {target}; se si è pari si continua."
 msgstr "Punti: più di 20 carte, più di 5 denari, settebello, primiera (serve almeno una carta per seme) e ogni scopa. Vince chi arriva per primo a {target}; se si è pari si continua."
 
-#: src/games/snake/SnakeLocal.tsx:32
-msgid "Classica"
-msgstr "Classica"
-
-#: src/games/snake/SnakeLocal.tsx:39
+#: src/games/snake/SnakeLocal.tsx:40
 msgid "Si parte piano e il serpente accelera a ogni frutto."
 msgstr "Si parte piano e il serpente accelera a ogni frutto."
 
-#: src/games/snake/SnakeLocal.tsx:40
+#: src/games/snake/SnakeLocal.tsx:41
 msgid "Velocità lenta e costante per tutta la partita."
 msgstr "Velocità lenta e costante per tutta la partita."
 
-#: src/games/snake/SnakeLocal.tsx:41
+#: src/games/snake/SnakeLocal.tsx:42
 msgid "Velocità media e costante per tutta la partita."
 msgstr "Velocità media e costante per tutta la partita."
 
-#: src/games/snake/SnakeLocal.tsx:42
+#: src/games/snake/SnakeLocal.tsx:43
 msgid "Velocità alta e costante per tutta la partita."
 msgstr "Velocità alta e costante per tutta la partita."
 
-#: src/games/snake/SnakeLocal.tsx:79
+#: src/games/snake/SnakeLocal.tsx:80
 msgid "Partita in solitaria"
 msgstr "Partita in solitaria"
 
-#: src/games/snake/SnakeLocal.tsx:80
 #: src/games/snake/SnakeLocal.tsx:81
+#: src/games/snake/SnakeLocal.tsx:82
 msgid "Velocità"
 msgstr "Velocità"
 
-#: src/games/snake/SnakeLocal.tsx:89
-#: src/games/snake/SnakeLocal.tsx:107
+#: src/games/snake/SnakeLocal.tsx:90
+#: src/games/snake/SnakeLocal.tsx:108
 msgid "Comandi"
 msgstr "Comandi"
 
-#: src/games/snake/SnakeLocal.tsx:105
+#: src/games/snake/SnakeLocal.tsx:106
 msgid "Swipe"
 msgstr "Swipe"
 
-#: src/games/snake/SnakeLocal.tsx:105
+#: src/games/snake/SnakeLocal.tsx:106
 msgid "Tasti"
 msgstr "Tasti"
 
-#: src/games/snake/SnakeLocal.tsx:252
+#: src/games/snake/SnakeLocal.tsx:258
 msgid "Frutta"
 msgstr "Frutta"
 
-#: src/games/snake/SnakeLocal.tsx:255
+#: src/games/snake/SnakeLocal.tsx:261
 msgid "Record"
 msgstr "Record"
 
-#: src/games/snake/SnakeLocal.tsx:272
+#: src/games/snake/SnakeLocal.tsx:278
 msgid "Nuovo record!"
 msgstr "Nuovo record!"
 
 #. placeholder {0}: state.eaten
-#: src/games/snake/SnakeLocal.tsx:273
+#: src/games/snake/SnakeLocal.tsx:279
 msgid "{0, plural, one {Hai mangiato # frutto} other {Hai mangiato # frutti}}"
 msgstr "{0, plural, one {Hai mangiato # frutto} other {Hai mangiato # frutti}}"
 
-#: src/games/snake/SnakeLocal.tsx:277
+#: src/games/snake/SnakeLocal.tsx:283
 msgid "Cambia velocità"
 msgstr "Cambia velocità"
 
-#: src/games/snake/SnakeLocal.tsx:286
+#: src/games/snake/SnakeLocal.tsx:292
 msgid "Direzione"
 msgstr "Direzione"
 
-#: src/games/snake/SnakeLocal.tsx:287
+#: src/games/snake/SnakeLocal.tsx:293
 msgid "Su"
 msgstr "Su"
 
-#: src/games/snake/SnakeLocal.tsx:288
+#: src/games/snake/SnakeLocal.tsx:294
 msgid "Sinistra"
 msgstr "Sinistra"
 
-#: src/games/snake/SnakeLocal.tsx:289
+#: src/games/snake/SnakeLocal.tsx:295
 msgid "Destra"
 msgstr "Destra"
 
-#: src/games/snake/SnakeLocal.tsx:290
+#: src/games/snake/SnakeLocal.tsx:296
 msgid "Giù"
 msgstr "Giù"
 
-#: src/games/snake/SnakeLocal.tsx:297
+#: src/games/snake/SnakeLocal.tsx:303
 msgid "1 giocatore · Punti solo con le missioni"
 msgstr "1 giocatore · Punti solo con le missioni"
 
-#: src/games/snake/SnakeLocal.tsx:299
+#: src/games/snake/SnakeLocal.tsx:305
 msgid "Scorri sull'arena o usa le frecce per partire"
 msgstr "Scorri sull'arena o usa le frecce per partire"
 
-#: src/games/snake/SnakeLocal.tsx:300
+#: src/games/snake/SnakeLocal.tsx:306
 msgid "Premi una freccia per partire"
 msgstr "Premi una freccia per partire"
 
@@ -4939,8 +4984,8 @@ msgid "Dal {SNAKE_WRAP_AFTER}° frutto la testa esce da destra e rientra da sini
 msgstr "Dal {SNAKE_WRAP_AFTER}° frutto la testa esce da destra e rientra da sinistra."
 
 #: src/games/snake/SnakeRules.tsx:96
-msgid "Ogni frutto vale un punto: se ne mangi più del tuo <0>record</0>, il nuovo record resta salvato su questo dispositivo. È un gioco per un giocatore: le partite non danno punti in classifica, che si guadagnano solo con le missioni."
-msgstr "Ogni frutto vale un punto: se ne mangi più del tuo <0>record</0>, il nuovo record resta salvato su questo dispositivo. È un gioco per un giocatore: le partite non danno punti in classifica, che si guadagnano solo con le missioni."
+msgid "Ogni frutto vale un punto: se ne mangi più del tuo <0>record</0>, il nuovo record resta salvato su questo dispositivo. È un gioco per un giocatore: le partite non danno punti in classifica, ma fanno avanzare le missioni in singolo del profilo, che danno punti extra."
+msgstr "Ogni frutto vale un punto: se ne mangi più del tuo <0>record</0>, il nuovo record resta salvato su questo dispositivo. È un gioco per un giocatore: le partite non danno punti in classifica, ma fanno avanzare le missioni in singolo del profilo, che danno punti extra."
 
 #: src/games/tris/TrisBoard.tsx:8
 msgid "croce"

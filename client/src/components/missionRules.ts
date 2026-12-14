@@ -1,5 +1,6 @@
-import { ph, plural, t } from '@lingui/core/macro';
-import type { Goal } from '@veroplay/shared';
+import type { MessageDescriptor } from '@lingui/core';
+import { msg, ph, plural, t } from '@lingui/core/macro';
+import type { Goal, SoloGameId } from '@veroplay/shared';
 import { findGame } from '../games';
 import { tr } from '../i18n';
 import { formatMinutes } from './unlock';
@@ -16,6 +17,27 @@ export function formatSeconds(seconds: number) {
 const gameName = (id: string) => {
   const game = findGame(id);
   return game ? tr(game.name) : id;
+};
+
+/**
+ * How each single-player game names its score and levels in missions. Every
+ * game in SOLO_GAMES needs a line here.
+ */
+const SOLO_TEXTS: Record<
+  SoloGameId,
+  { total: (n: number) => string; best: (n: number) => string; levels: Record<string, MessageDescriptor> }
+> = {
+  snake: {
+    total: (n) => plural(n, { one: 'mangia # frutto in totale', other: 'mangia # frutti in totale' }),
+    best: (n) => plural(n, { one: 'mangia # frutto in una partita', other: 'mangia # frutti in una partita' }),
+    levels: { classic: msg`Classica`, easy: msg`Facile`, medium: msg`Medio`, hard: msg`Difficile` },
+  },
+};
+
+/** " (Difficile)": the level a mission asks for, if any. */
+const levelSuffix = (gameId: SoloGameId, level?: string) => {
+  const name = level ? SOLO_TEXTS[gameId].levels[level] : undefined;
+  return name ? ` (${tr(name)})` : '';
 };
 
 /** What a mission asks, for players. */
@@ -44,5 +66,17 @@ export function missionText(goal: Goal): string {
       });
     case 'dailies':
       return plural(goal.count, { one: 'Completa # missione giornaliera', other: 'Completa # missioni giornaliere' });
+    case 'soloGames':
+      return goal.won
+        ? t`${ph({ game: gameName(goal.gameId) })}: ${plural(goal.count, { one: 'vinci # partita', other: 'vinci # partite' })}`
+        : t`${ph({ game: gameName(goal.gameId) })}: ${plural(goal.count, { one: 'gioca # partita', other: 'gioca # partite' })}`;
+    case 'soloPlaytime':
+      return t`${ph({ game: gameName(goal.gameId) })}: gioca per ${ph({ time: formatMinutes(goal.minutes) })}`;
+    case 'soloScore':
+      return `${gameName(goal.gameId)}: ${SOLO_TEXTS[goal.gameId].total(goal.count)}`;
+    case 'soloBest':
+      return `${gameName(goal.gameId)}: ${SOLO_TEXTS[goal.gameId].best(goal.count)}${levelSuffix(goal.gameId, goal.level)}`;
+    case 'soloFast':
+      return t`${ph({ game: gameName(goal.gameId) })}: vinci una partita entro ${ph({ time: formatSeconds(goal.seconds) })}${ph({ level: levelSuffix(goal.gameId, goal.level) })}`;
   }
 }
