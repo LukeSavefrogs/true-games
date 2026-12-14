@@ -37,7 +37,8 @@ function useSteppedTokens(target: number[][]) {
         }),
       );
       // A tap for every square, a thud for a pawn sent home.
-      playSound(captured ? 'capture' : 'step');
+      if (captured) playSound('capture');
+      else playSound('step', 0, 0.5);
       setShown(next);
     }, STEP_MS);
     return () => clearTimeout(id);

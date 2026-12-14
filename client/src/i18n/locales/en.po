@@ -3722,15 +3722,15 @@ msgstr "Hand"
 msgid "Totale"
 msgstr "Total"
 
-#: src/games/ludo/LudoBoard.tsx:127
+#: src/games/ludo/LudoBoard.tsx:128
 msgid "Pedina {n} {color}"
 msgstr "{color} pawn {n}"
 
-#: src/games/ludo/LudoBoard.tsx:182
+#: src/games/ludo/LudoBoard.tsx:183
 msgid "Tira il dado"
 msgstr "Roll the die"
 
-#: src/games/ludo/LudoBoard.tsx:182
+#: src/games/ludo/LudoBoard.tsx:183
 msgid "Dado: {n}"
 msgstr "Die: {n}"
 
