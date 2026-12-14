@@ -56,17 +56,24 @@ const SOUNDS = {
 export type SoundName = keyof typeof SOUNDS;
 
 const buffers = new Map<string, AudioBuffer>();
-let loading = false;
+/** Downloads in progress: a failed one is tried again later. */
+const loading = new Set<string>();
 
-/** Downloads and decodes every sound once the audio is unlocked (they're small). */
+/**
+ * Downloads and decodes the sounds not loaded yet, once the audio is unlocked
+ * (they're small). Called again when a sound is missing, so one that failed
+ * (a network blip, an old tab after an update) is retried.
+ */
 function preload() {
   const e = running();
-  if (!e || loading) return;
-  loading = true;
+  if (!e) return;
   for (const url of new Set(Object.values(SOUNDS).flat())) {
+    if (buffers.has(url) || loading.has(url)) continue;
+    loading.add(url);
     void loadBuffer(e.ctx, url)
       .then((b) => buffers.set(url, b))
-      .catch(() => {});
+      .catch(() => {})
+      .finally(() => loading.delete(url));
   }
 }
 onAudioState(preload);
@@ -87,7 +94,10 @@ export function playSound(name: SoundName, delayMs = 0, volume = 1) {
   if (!e || s.muted || !s.sfx || s.sfxVolume === 0) return;
   const takes = SOUNDS[name];
   const buffer = buffers.get(takes[Math.floor(Math.random() * takes.length)]);
-  if (!buffer) return;
+  if (!buffer) {
+    preload();
+    return;
+  }
   const t = e.ctx.currentTime + Math.max(0, delayMs) / 1000 + 0.005;
   const prev = lastAt.get(name);
   if (prev !== undefined && Math.abs(t - prev) < MIN_GAP) return;
