@@ -4,7 +4,8 @@ import { io, type Socket } from 'socket.io-client';
 import { getToken } from './storage';
 
 export const socket: Socket<ServerToClient, ClientToServer> = io({
-  auth: { token: getToken() },
+  // Read on every (re)connection: another tab may have logged in or out.
+  auth: (cb) => cb({ token: getToken() }),
   autoConnect: false,
 });
 
@@ -13,7 +14,7 @@ const TIMEOUT = 5000;
 /**
  * Connects the socket; resolves false if it doesn't connect in time.
  * Resolves after every `connect` listener has run, so whatever they emit
- * (the `room:leave` in App) reaches the server before the caller's request.
+ * reaches the server before the caller's request.
  * Emitting while disconnected would instead buffer the request, which
  * Socket.IO flushes before firing `connect`.
  */

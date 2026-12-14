@@ -1,5 +1,5 @@
 const NAME_KEY = 'veroplay:name';
-const TOKEN_KEY = 'veroplay:token';
+export const TOKEN_KEY = 'veroplay:token';
 
 export const getName = () => localStorage.getItem(NAME_KEY) ?? '';
 export const saveName = (name: string) => localStorage.setItem(NAME_KEY, name.trim());
