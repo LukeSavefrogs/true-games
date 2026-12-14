@@ -32,7 +32,7 @@ export function HangmanWord({ revealed, word, over = false }: { revealed: (strin
             )}
             {/* The same word goes on in the next line (not a space between two words). */}
             {k < parts.length - 1 && (
-              <span className="hm-cont" title={t`La parola continua sotto`}>
+              <span className="hm-cont" title={t`La parola continua sotto`} aria-hidden="true">
                 ↵
               </span>
             )}
@@ -53,7 +53,11 @@ function splitLine(cells: Cell[], perLine: number): Cell[][] {
   return parts;
 }
 
-/** How many slots fit on a line of the word, from its width and font size (slot 1.05em + gap 0.2em). */
+/**
+ * How many slots fit on a line of the word (slot 1.05em + gap 0.2em), measured only once
+ * the letters have shrunk to their minimum size (0.95rem): only then is the word as wide
+ * as its column, rather than as its letters, so splitting it can't change the measure.
+ */
 function useSlotsPerLine(ref: RefObject<HTMLElement | null>): number {
   const [perLine, setPerLine] = useState(Infinity);
   useLayoutEffect(() => {
@@ -61,7 +65,9 @@ function useSlotsPerLine(ref: RefObject<HTMLElement | null>): number {
     if (!el) return;
     const measure = () => {
       const em = parseFloat(getComputedStyle(el).fontSize);
-      if (el.clientWidth > 0 && em > 0) setPerLine(Math.floor((el.clientWidth / em + 0.2) / 1.25));
+      const min = 0.95 * parseFloat(getComputedStyle(document.documentElement).fontSize);
+      if (!(em > 0) || em > min + 0.5 || el.clientWidth === 0) return setPerLine(Infinity);
+      setPerLine(Math.floor((el.clientWidth / em + 0.2) / 1.25));
     };
     measure();
     const observer = new ResizeObserver(measure);

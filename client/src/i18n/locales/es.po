@@ -4088,15 +4088,15 @@ msgstr "Palabra por adivinar"
 msgid "La parola continua sotto"
 msgstr "La palabra sigue abajo"
 
-#: src/games/hangman/HangmanParts.tsx:107
+#: src/games/hangman/HangmanParts.tsx:113
 msgid "{l}, presente"
 msgstr "{l}, está"
 
-#: src/games/hangman/HangmanParts.tsx:107
+#: src/games/hangman/HangmanParts.tsx:113
 msgid "{l}, assente"
 msgstr "{l}, no está"
 
-#: src/games/hangman/HangmanParts.tsx:123
+#: src/games/hangman/HangmanParts.tsx:129
 msgid "Errori {misses} su {max}"
 msgstr "Errores {misses} de {max}"
 
