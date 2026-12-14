@@ -55,6 +55,9 @@ const KEYS: Record<string, SnakeDir> = {
 /** Swipe length (px) that counts as a direction. */
 const SWIPE_PX = 24;
 
+/** A modal (e.g. the rules) is open over the game. */
+const dialogOpen = () => document.querySelector('dialog[open]') !== null;
+
 const readNumber = (key: string) => Number(localStorage.getItem(key)) || 0;
 const readControls = (): Controls => (localStorage.getItem(CONTROLS_KEY) === 'buttons' ? 'buttons' : 'swipe');
 
@@ -126,6 +129,8 @@ function SnakeGame({ speed, controls, onControls, onChange }: GameProps) {
   /** Turns asked but not made yet, so quick double turns aren't lost. */
   const queue = useRef<SnakeDir[]>([]);
   const [started, setStarted] = useState(false);
+  const startedRef = useRef(started);
+  startedRef.current = started;
   const [record, setRecord] = useState(() => readNumber(RECORD_KEY));
   const [newRecord, setNewRecord] = useState(false);
   const [muted, setMuted] = useState(() => localStorage.getItem(MUTED_KEY) === '1');
@@ -168,17 +173,24 @@ function SnakeGame({ speed, controls, onControls, onChange }: GameProps) {
   const turn = useCallback((dir: SnakeDir) => {
     const s = current.current;
     if (s.over) return;
+    if (!startedRef.current) {
+      // Any arrow starts the game; backwards, the snake turns around first.
+      if (!snakeCanTurn(s.dir, dir)) show({ ...s, body: [...s.body].reverse(), dir });
+      else if (dir !== s.dir) queue.current = [dir];
+      startedRef.current = true;
+      setStarted(true);
+      return;
+    }
     const last = queue.current.at(-1) ?? s.dir;
     if (dir === last || !snakeCanTurn(last, dir) || queue.current.length >= 3) return;
     queue.current.push(dir);
-    setStarted(true);
   }, []);
 
   // Arrows (and WASD) work with both controls, e.g. on a computer.
   useEffect(() => {
     const onKey = (e: KeyboardEvent) => {
       const dir = KEYS[e.key.length === 1 ? e.key.toLowerCase() : e.key];
-      if (!isSnakeDir(dir) || e.ctrlKey || e.metaKey || e.altKey) return;
+      if (!isSnakeDir(dir) || e.ctrlKey || e.metaKey || e.altKey || dialogOpen()) return;
       e.preventDefault();
       unlockSnakeSound();
       turn(dir);
@@ -192,6 +204,8 @@ function SnakeGame({ speed, controls, onControls, onChange }: GameProps) {
   useEffect(() => {
     if (!started || state.over) return;
     const timer = setInterval(() => {
+      // Stands still while the rules are open or the tab is hidden.
+      if (document.hidden || dialogOpen()) return;
       const before = current.current;
       const next = snakeStep(before, queue.current.shift());
       show(next);
@@ -215,6 +229,7 @@ function SnakeGame({ speed, controls, onControls, onChange }: GameProps) {
   function restart() {
     queue.current = [];
     setNewRecord(false);
+    startedRef.current = false;
     setStarted(false);
     show(snakeSetup(current.current.rows));
   }
@@ -291,7 +306,8 @@ function SnakeGame({ speed, controls, onControls, onChange }: GameProps) {
             <PadButton dir="down" label={t`Giù`} onTurn={turn} />
           </div>
         )}
-        <ControlsSwitch value={controls} onChange={onControls} />
+        {/* The arena is sized for the controls before the first move: they can't change mid-game. */}
+        {(!started || state.over) && <ControlsSwitch value={controls} onChange={onControls} />}
         <p className="hint snake-hint">
           {started
             ? t`1 giocatore · Punti solo con le missioni`
