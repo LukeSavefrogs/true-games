@@ -19,6 +19,10 @@ y este proyecto sigue el [Versionado Semántico](https://semver.org/lang/es/spec
   única o a 50 o 100 puntos, con o sin tiempo por jugada. La última
   mano, con las fichas de todos, está en el botón "Detalles" de la
   pantalla final.
+- Las partidas en curso sobreviven a las actualizaciones del servidor:
+  el servidor guarda las salas al detenerse y el nuevo las restaura,
+  mientras los jugadores ven "Actualización del servidor: la partida se
+  reanuda en breve…" y vuelven solos a su sitio.
 - Misiones individuales ligadas a una dificultad, con recompensas
   mayores: Sudokus resueltos en Medio o superior, Difícil o superior y
   Master, partidas y mejor puntuación en Snake a velocidad Medio o
@@ -90,6 +94,9 @@ y este proyecto sigue el [Versionado Semántico](https://semver.org/lang/es/spec
 
 ### Cambiado
 
+- El servidor usa mucha menos memoria (unos 85 MB en lugar de 220 MB en
+  reposo) y queda muy por debajo de los 512 MB del plan gratuito de
+  Render: se ejecuta compilado con node, sin npm ni tsx.
 - El resultado de fin de partida ahora aparece sobre la mesa, sin
   desplazarse, en todos los juegos. Su flecha lo reduce a una píldora
   abajo para mirar la mesa, y un toque en la píldora lo vuelve a abrir.

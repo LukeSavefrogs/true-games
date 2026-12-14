@@ -18,6 +18,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   nobody can play) scores the opponents' pips. Single hand or to 50 or 100
   points, with or without a time limit per move. The last hand, with
   everyone's tiles, is under the end screen's "Details" button.
+- Games in progress survive server updates: the server saves its rooms
+  when it stops and the new one restores them, while players see
+  "Server update: the game resumes shortly…" and get back to their seat
+  on their own.
 - Single-player missions tied to a difficulty, with bigger rewards:
   Sudoku solved at Medium or harder, Hard or harder and Master, Snake
   games and a best score at Medium speed or harder, and 25 Solitario
@@ -84,6 +88,9 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Changed
 
+- The server uses much less memory (about 85 MB instead of 220 MB at
+  rest), so it stays well under the 512 MB of Render's free plan: it
+  runs compiled with node, without npm and tsx.
 - The end-of-game result now shows over the table, without scrolling,
   in every game. Its arrow shrinks it to a pill at the bottom to look at
   the table, and a tap on the pill opens it again. In Scopa the final

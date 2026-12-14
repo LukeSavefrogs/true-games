@@ -205,6 +205,8 @@ Para cambiar la base de datos:
    ```
 3. revisa el SQL generado y haz el commit de esquema y migraciones juntos.
 
+Los archivos `meta/*_snapshot.json` son la copia del esquema que Drizzle guarda tras cada migración: `db:generate` compara con el último, así que también se suben al repositorio. `.gitattributes` los marca como generados, para que GitHub los contraiga en los diffs de las pull requests.
+
 `npm run typecheck` falla si los dos esquemas no coinciden o si falta una migración. Para actualizar una base de datos sin arrancar el servidor está `npm run db:migrate -w server`.
 
 Las migraciones solo van hacia delante: una migración ya publicada no se modifica ni se deshace. Para volver atrás se cambia el esquema y se genera una nueva.
@@ -224,6 +226,10 @@ Con Turso el token de destino va en `TO_AUTH_TOKEN` (el de origen en `FROM_AUTH_
 `render.yaml` describe un servicio web Docker en el plan gratuito. En Render: **New → Blueprint**, elige el repositorio y luego define `DATABASE_URL` (y `DATABASE_AUTH_TOKEN` para Turso). Un push a `main` no hace el deploy (`autoDeployTrigger: off`): lo hace publicar una release en GitHub, con un workflow (`.github/workflows/deploy.yml`) que llama al deploy hook del servicio con el commit de la release. Las pre-releases no van a producción (sí cuando pasan a release completa); para un deploy manual está **Run workflow** en Actions → Deploy, desde `main` o una etiqueta de release (las demás ramas se rechazan). Configuración, una sola vez: copia el **Deploy Hook** de los Settings del servicio en Render en un secret llamado `RENDER_DEPLOY_HOOK_URL` del environment `production` (Settings → Environments → New environment; en las ramas y etiquetas de despliegue permite solo `main` y las etiquetas `v*`, y añádete como revisor obligatorio si quieres aprobar cada despliegue) y comprueba que el **Auto-Deploy** del servicio esté en **Off** (el Blueprint lo pone al sincronizarse).
 
 En el plan gratuito el servicio se duerme tras un periodo sin visitas: el primer acceso siguiente tarda alrededor de un minuto.
+
+La instancia gratuita tiene 512 MB de memoria y Render puede reiniciarla en cualquier momento, incluso sin un deploy (en Events no aparece nada). Por eso la imagen no arranca el servidor con npm y tsx, que solos ocuparían más de 100 MB: el build lo empaqueta en JavaScript simple (`npm run build -w server`, esbuild, `server/dist/index.js`) y lo ejecuta `node`, bajo `tini`, que le pasa el SIGTERM de Render.
+
+Las partidas en curso sobreviven a un deploy. Al recibir `SIGTERM` (que Render envía al servidor viejo cuando el nuevo ya recibe el tráfico) el servidor deja de aceptar jugadas, guarda cada sala en la tabla `room_snapshots` y cierra las conexiones; los clientes se reconectan solos y mientras tanto muestran "actualización del servidor". El nuevo servidor restaura las salas al arrancar y, como durante un deploy arranca antes de que el viejo se detenga, también cuando un jugador se conecta en sus primeros 10 minutos (luego borra las filas; las salas guardadas hace más de 30 minutos se descartan). Los jugadores recuperan su sitio como tras una desconexión, y los límites de tiempo dejan al menos 20 segundos para reconectarse. Un fallo o un `SIGKILL` siguen haciendo perder las partidas. El contenedor arranca `node` bajo `tini`, no a través de npm, que no reenvía el `SIGTERM` (ver arriba).
 
 Cada pull request tiene una vista previa en Render con una base de datos SQLite temporal (`/tmp/veroplay-preview.db`), que desaparece con la instancia: los datos de prueba nunca acaban en la base de datos de producción. El servidor también lo garantiza por sí mismo: con `ENVIRONMENT=preview` ignora `DATABASE_URL`.
 

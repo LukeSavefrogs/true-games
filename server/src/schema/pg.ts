@@ -149,3 +149,13 @@ export const friendships = pgTable(
     check('friendships_status', sql`${t.status} IN ('pending', 'accepted')`),
   ],
 );
+
+/**
+ * Rooms saved by a server shutting down (e.g. a deploy), as JSON: the next
+ * server restores them and deletes the rows.
+ */
+export const roomSnapshots = pgTable('room_snapshots', {
+  code: text('code').primaryKey(),
+  data: text('data').notNull(),
+  savedAt: text('saved_at').notNull(),
+});

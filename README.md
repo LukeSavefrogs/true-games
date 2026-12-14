@@ -205,6 +205,8 @@ To change the database:
    ```
 3. check the generated SQL and commit schema and migrations together.
 
+The `meta/*_snapshot.json` files are Drizzle's copy of the schema after each migration: `db:generate` compares against the latest one, so they are committed too. `.gitattributes` marks them as generated, so GitHub collapses them in pull request diffs.
+
 `npm run typecheck` fails if the two schemas don't match or a migration is missing. To update a database without starting the server there's `npm run db:migrate -w server`.
 
 Migrations only go forward: a migration already published is never edited or undone. To go back, change the schema and generate a new one.
@@ -224,6 +226,10 @@ With Turso the destination token goes in `TO_AUTH_TOKEN` (the source one in `FRO
 `render.yaml` describes a Docker web service on the free plan. On Render: **New → Blueprint**, choose the repository, then set `DATABASE_URL` (and `DATABASE_AUTH_TOKEN` for Turso). A push to `main` doesn't deploy (`autoDeployTrigger: off`): publishing a release on GitHub does, through a workflow (`.github/workflows/deploy.yml`) that calls the service's deploy hook with the release's commit. Pre-releases aren't deployed (a pre-release is, once promoted to a full release); to deploy by hand use **Run workflow** under Actions → Deploy, from `main` or a release tag (other branches are refused). Setup, once: copy the **Deploy Hook** from the service's Settings on Render into a secret named `RENDER_DEPLOY_HOOK_URL` of the `production` environment (Settings → Environments → New environment; under deployment branches and tags allow only `main` and the `v*` tags, and add yourself as a required reviewer if you want to approve each deploy), and make sure the service's **Auto-Deploy** is **Off** (the Blueprint sets it when it syncs).
 
 On the free plan the service falls asleep after a period without visits: the next first access takes about a minute.
+
+The free instance has 512 MB of memory and Render may restart it at any time, even without a deploy (it shows nothing in Events). So the image doesn't run the server through npm and tsx, which alone would take over 100 MB: the build bundles it to plain JavaScript (`npm run build -w server`, esbuild, `server/dist/index.js`) and `node` runs it, under `tini`, which passes Render's SIGTERM on.
+
+Games in progress survive a deploy. On `SIGTERM` (which Render sends to the old server once the new one takes over) the server stops accepting moves, saves every room in the `room_snapshots` table and closes the connections; clients reconnect on their own and show "server update" meanwhile. The new server restores the rooms at start and, since during a deploy it starts before the old one stops, also when a player connects in its first 10 minutes (then it deletes the rows; rooms saved more than 30 minutes earlier are dropped). Players get their seat back as after a disconnection, and time limits give at least 20 seconds to reconnect. A crash or a `SIGKILL` still loses the games. The container starts `node` under `tini`, not through npm, which doesn't pass `SIGTERM` on (see above).
 
 Every pull request has a preview on Render with a temporary SQLite database (`/tmp/veroplay-preview.db`), which disappears with the instance: test data never ends up in the production database. The server guarantees it on its own too: with `ENVIRONMENT=preview` it ignores `DATABASE_URL`.
 
