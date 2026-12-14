@@ -81,6 +81,11 @@ y este proyecto sigue el [Versionado Semántico](https://semver.org/lang/es/spec
   ahí solo se pierde chocando con su propio cuerpo. Ningún aviso: el
   marco de la arena se vuelve poco a poco discontinuo.
 
+### Corregido
+
+- La tercera misión diaria ya no cambia durante el día cuando sale un
+  juego nuevo: las tres misiones siguen iguales hasta la renovación.
+
 ## [0.2.0] - 2026-12-14
 
 ### Añadido

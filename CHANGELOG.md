@@ -76,6 +76,11 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   then on you lose only by hitting its own body. No notice appears: the
   frame of the arena slowly turns dashed.
 
+### Fixed
+
+- The third daily mission no longer changes during the day when a new
+  game is released: the three missions stay the same until the reset.
+
 ## [0.2.0] - 2026-12-14
 
 ### Added

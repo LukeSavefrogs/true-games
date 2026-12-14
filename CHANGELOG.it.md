@@ -80,6 +80,11 @@ e questo progetto segue il [Versionamento Semantico](https://semver.org/lang/it/
   urtando il proprio corpo. Nessun avviso: la cornice dell'arena
   diventa piano piano tratteggiata.
 
+### Corretto
+
+- La terza missione giornaliera non cambia più durante la giornata quando
+  esce un gioco nuovo: le tre missioni restano le stesse fino al rinnovo.
+
 ## [0.2.0] - 2026-12-14
 
 ### Aggiunto
