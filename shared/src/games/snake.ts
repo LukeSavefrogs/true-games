@@ -32,12 +32,12 @@ const PACE: Record<SnakeSpeed, { start: number; step: number; min: number }> = {
   hard: { start: 85, step: 0, min: 85 },
 };
 
-export interface Cell {
+export interface SnakeCell {
   x: number;
   y: number;
 }
 
-export interface SnakeFruit extends Cell {
+export interface SnakeFruit extends SnakeCell {
   kind: SnakeFruitKind;
 }
 
@@ -45,7 +45,7 @@ export interface SnakeState {
   cols: number;
   rows: number;
   /** Head first. */
-  body: Cell[];
+  body: SnakeCell[];
   dir: SnakeDir;
   fruits: SnakeFruit[];
   /** Fruits eaten in this game. */
@@ -56,7 +56,7 @@ export interface SnakeState {
 /** A number in [0, 1), like Math.random (tests pass a seeded one). */
 export type Rng = () => number;
 
-const DELTA: Record<SnakeDir, Cell> = {
+const DELTA: Record<SnakeDir, SnakeCell> = {
   up: { x: 0, y: -1 },
   down: { x: 0, y: 1 },
   left: { x: -1, y: 0 },
@@ -73,7 +73,7 @@ export function snakeStepMs(speed: SnakeSpeed, eaten: number): number {
   return Math.max(min, start - step * eaten);
 }
 
-const same = (a: Cell, b: Cell) => a.x === b.x && a.y === b.y;
+const same = (a: SnakeCell, b: SnakeCell) => a.x === b.x && a.y === b.y;
 
 /** Rows to use for a grid with this many rows of room, within the limits. */
 export function snakeRows(room: number): number {
