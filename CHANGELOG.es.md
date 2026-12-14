@@ -82,10 +82,11 @@ y este proyecto sigue el [Versionado Semántico](https://semver.org/lang/es/spec
 
 ### Cambiado
 
+- La app se despliega en Render solo cuando se publica una nueva release
+  en GitHub, ya no con cada push a `main`.
 - Un juego nuevo entra en las misiones diarias desde el día siguiente a su
   puesta en línea real, no tras el merge: con los despliegues solo en las
   releases ya no cambia las misiones de un día ya empezado.
-
 - Una partida de Sudoku o Solitario dejada a medias termina como perdida
   al jugar a otro juego (tras pedirte confirmación), y cuenta enseguida
   para las misiones: si no,
