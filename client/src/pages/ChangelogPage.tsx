@@ -21,6 +21,8 @@ function Item({ text }: { text: string }) {
 const formatDate = (date: string) =>
   new Date(`${date}T00:00:00Z`).toLocaleDateString(locale(), { dateStyle: 'long', timeZone: 'UTC' });
 
+const version = __APP_VERSION__;
+
 /** What changed in the site, from CHANGELOG.md, in the player's language. */
 export function ChangelogPage() {
   const lang = useLang();
@@ -45,6 +47,7 @@ export function ChangelogPage() {
         <Sparkles size={30} /> {t`Novità`}
       </h1>
       <p className="muted">{t`Cosa è cambiato nel sito, dalle modifiche più recenti.`}</p>
+      <p className="muted changelog-current">{t`Stai usando la versione ${version}.`}</p>
       {failed ? (
         <p className="card">{t`Impossibile caricare le novità. Riprova più tardi.`}</p>
       ) : !releases ? (
