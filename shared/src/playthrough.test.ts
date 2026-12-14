@@ -4,6 +4,7 @@
  */
 import { describe, expect, it } from 'vitest';
 import type { PlayerId, TurnBasedGame } from './game';
+import { airhockey, airHockeyCpuAim, airHockeyCpuInit, type AirHockeyLevel } from './games/airhockey';
 import { briscola, briscolaCpuMove, briscolaView, type BriscolaState } from './games/briscola';
 import { kaboo, kabooCpuMove, type KabooState } from './games/kaboo';
 import { forza4, forza4CpuMove, type Forza4State } from './games/forza4';
@@ -118,4 +119,26 @@ describe.each(cases.map((c) => [c.game.id, c] as const))('%s played to the end',
       });
     }
   }
+});
+
+// Real time: two computers play each other, frame by frame, as on a device.
+describe('airhockey played to the end', () => {
+  it.each<[AirHockeyLevel, AirHockeyLevel]>([
+    ['difficile', 'facile'],
+    ['media', 'media'],
+  ])('%s against %s', (a, b) => {
+    for (let round = 0; round < 3; round++) {
+      let s = airhockey.setup(['p0', 'p1'], { goals: '5', table: 'random' });
+      const cpus = [airHockeyCpuInit(), airHockeyCpuInit()];
+      const levels = [a, b];
+      const dt = 1 / 60;
+      for (let frame = 0; frame < 60 * 60 * 20 && !airhockey.result(s); frame++) {
+        const now = s.at + dt * 1000;
+        for (const seat of [0, 1]) s = airHockeyCpuAim(s, seat, levels[seat], cpus[seat], now, dt);
+        s = airhockey.expire!(s, now);
+      }
+      expect(airhockey.result(s)?.winners).toHaveLength(1);
+      expect(Math.max(...s.score)).toBe(5);
+    }
+  });
 });
