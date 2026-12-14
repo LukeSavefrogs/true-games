@@ -11,6 +11,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Added
 
+- Games in progress survive server updates: the server saves its rooms
+  when it stops and the new one restores them, while players see
+  "Server update: the game resumes shortly…" and get back to their seat
+  on their own.
 - Single-player missions tied to a difficulty, with bigger rewards:
   Sudoku solved at Medium or harder, Hard or harder and Master, Snake
   games and a best score at Medium speed or harder, and 25 Solitario
