@@ -128,7 +128,7 @@ The account is optional: without logging in you play as a guest, with an identit
 
 ## Friends
 
-Friends are for those with an account (**Friends** page, `/friends`): you search them by nickname, send, accept or refuse requests and remove a friend. Next to each confirmed friend is their real-time status (**Online**, **In a game**, **Offline**), which only friends see; an account stays connected while the site is open, so friends see it online and invites arrive on any page.
+Friends are for those with an account (**Friends** page, `/friends`): you search them by nickname, send, accept or refuse requests and remove a friend. Next to each confirmed friend is their real-time status (**Online**, **In a game**, **Offline**), which only friends see; **In a game** covers online rooms and also games on the device (against the computer, alone or on the same screen), which the page reports to the server (`presence:local`, `client/src/net/localPlay.ts`) until the end screen or leaving it; an account stays connected while the site is open, so friends see it online and invites arrive on any page.
 
 **Invite / Challenge** (for online friends) has you choose a game and its rules, creates the room and sends the invite, which the friend accepts or refuses from a notification. From the room, **Invite friends** calls more friends; in team games (Briscola and Scopa with 4) **On my team** puts them in your own team (`teams` and `seatTeams` in `shared/src/game.ts`). Games between friends are online games like the others: they give points, levels and avatars.
 

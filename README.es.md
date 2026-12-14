@@ -128,7 +128,7 @@ La cuenta es opcional: sin iniciar sesión se juega como invitado, con una ident
 
 ## Amigos
 
-Los amigos son para quien tiene una cuenta (página **Amigos**, `/friends`): se buscan por apodo, se envían, aceptan o rechazan las solicitudes y se elimina a un amigo. Junto a cada amigo confirmado está su estado en tiempo real (**En línea**, **En partida**, **Desconectado**), que solo ven los amigos; una cuenta sigue conectada mientras el sitio está abierto, así los amigos la ven en línea y las invitaciones llegan en cualquier página.
+Los amigos son para quien tiene una cuenta (página **Amigos**, `/friends`): se buscan por apodo, se envían, aceptan o rechazan las solicitudes y se elimina a un amigo. Junto a cada amigo confirmado está su estado en tiempo real (**En línea**, **En partida**, **Desconectado**), que solo ven los amigos; **En partida** vale para las salas online y también para las partidas en el dispositivo (contra el ordenador, solo o en la misma pantalla), que la página comunica al servidor (`presence:local`, `client/src/net/localPlay.ts`) hasta la pantalla final o al salir; una cuenta sigue conectada mientras el sitio está abierto, así los amigos la ven en línea y las invitaciones llegan en cualquier página.
 
 **Invitar / Desafiar** (para los amigos en línea) hace elegir un juego y sus reglas, crea la sala y envía la invitación, que el amigo acepta o rechaza desde una notificación. Desde la sala, **Invitar amigos** llama a otros amigos; en los juegos por parejas (Briscola y Scopa a 4) **En equipo** los pone en el propio equipo (`teams` y `seatTeams` en `shared/src/game.ts`). Las partidas entre amigos son partidas online como las demás: dan puntos, niveles y avatares.
 

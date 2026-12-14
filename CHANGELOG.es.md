@@ -82,6 +82,10 @@ y este proyecto sigue el [Versionado Semántico](https://semver.org/lang/es/spec
 
 ### Cambiado
 
+- Los amigos te ven **En partida** también mientras juegas contra el
+  ordenador, solo (Snake, Sudoku, Solitario) o en el mismo dispositivo,
+  no solo en las salas online, hasta la pantalla final o al salir del
+  juego.
 - Una partida de Sudoku o Solitario dejada a medias termina como perdida
   al jugar a otro juego (tras pedirte confirmación), y cuenta enseguida
   para las misiones: si no,
