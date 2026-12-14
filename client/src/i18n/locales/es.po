@@ -2071,7 +2071,7 @@ msgstr "Tema: oscuro"
 #: src/components/TurnBanner.tsx:55
 #: src/games/briscola/BriscolaTable.tsx:75
 #: src/games/forza4/Forza4Table.tsx:56
-#: src/games/memory/MemoryTable.tsx:58
+#: src/games/memory/MemoryTable.tsx:67
 #: src/games/rubamazzo/RubamazzoTable.tsx:133
 #: src/games/scartino/ScartinoTable.tsx:105
 #: src/games/scartino/ScartinoTable.tsx:114
@@ -2083,7 +2083,7 @@ msgstr "Te toca"
 #: src/components/TurnBanner.tsx:55
 #: src/games/battleship/BattleshipTable.tsx:98
 #: src/games/forza4/Forza4Table.tsx:56
-#: src/games/memory/MemoryTable.tsx:58
+#: src/games/memory/MemoryTable.tsx:67
 msgid "Tocca a {name}"
 msgstr "Le toca a {name}"
 
@@ -2284,7 +2284,7 @@ msgstr "Empezar"
 
 #: src/games/airhockey/AirHockeyLocal.tsx:100
 #: src/games/airhockey/AirHockeyLocal.tsx:100
-#: src/games/airhockey/AirHockeyTable.tsx:28
+#: src/games/airhockey/AirHockeyTable.tsx:29
 #: src/games/battleship/BattleshipLocal.tsx:68
 #: src/games/briscola/BriscolaLocal.tsx:64
 #: src/games/briscola/BriscolaTable.tsx:54
@@ -2398,23 +2398,23 @@ msgstr "Gana quien marque primero el número de goles elegido."
 msgid "Le partite online assegnano i punti in classifica. Quelle contro il computer sono solo allenamento."
 msgstr "Las partidas en línea suman puntos en la clasificación. Las de contra el ordenador son solo entrenamiento."
 
-#: src/games/airhockey/AirHockeyTable.tsx:36
+#: src/games/airhockey/AirHockeyTable.tsx:37
 msgid "Gol!"
 msgstr "¡Gol!"
 
-#: src/games/airhockey/AirHockeyTable.tsx:36
+#: src/games/airhockey/AirHockeyTable.tsx:37
 msgid "Gol subito!"
 msgstr "¡Gol en contra!"
 
-#: src/games/airhockey/AirHockeyTable.tsx:36
+#: src/games/airhockey/AirHockeyTable.tsx:37
 msgid "Gol di {name}!"
 msgstr "¡Gol de {name}!"
 
-#: src/games/airhockey/AirHockeyTable.tsx:42
+#: src/games/airhockey/AirHockeyTable.tsx:43
 msgid "a {n} gol"
 msgstr "a {n} goles"
 
-#: src/games/airhockey/AirHockeyTable.tsx:46
+#: src/games/airhockey/AirHockeyTable.tsx:47
 msgid "Tavolo da air hockey"
 msgstr "Mesa de air hockey"
 
@@ -2497,7 +2497,7 @@ msgstr "En línea, ganar da puntos en la clasificación; las partidas contra el 
 #: src/games/battleship/BattleshipTable.tsx:38
 #: src/games/forza4/Forza4Table.tsx:35
 #: src/games/hangman/HangmanOnline.tsx:19
-#: src/games/memory/MemoryTable.tsx:35
+#: src/games/memory/MemoryTable.tsx:44
 #: src/games/rps/RpsTable.tsx:85
 msgid "{name} (tu)"
 msgstr "{name} (tú)"
@@ -2858,20 +2858,20 @@ msgstr "Espadas"
 msgid "Bastoni"
 msgstr "Bastos"
 
-#: src/games/forza4/Forza4Board.tsx:6
+#: src/games/forza4/Forza4Board.tsx:7
 #: src/games/scartino/ScartinoCard.tsx:9
 msgid "rosa"
 msgstr "rosa"
 
-#: src/games/forza4/Forza4Board.tsx:6
+#: src/games/forza4/Forza4Board.tsx:7
 msgid "giallo"
 msgstr "amarillo"
 
-#: src/games/forza4/Forza4Board.tsx:51
+#: src/games/forza4/Forza4Board.tsx:57
 msgid "Colonna {n}: piena"
 msgstr "Columna {n}: llena"
 
-#: src/games/forza4/Forza4Board.tsx:51
+#: src/games/forza4/Forza4Board.tsx:57
 msgid "Colonna {n}"
 msgstr "Columna {n}"
 
@@ -3163,23 +3163,23 @@ msgstr "<0>Sin límites</0> de tiempo, o <1>con tiempo</1>: {letterSeconds} segu
 msgid "A tempo, chi scrive la parola ha {chooseSeconds} secondi: poi la sceglie il sistema."
 msgstr "Con tiempo, quien escribe la palabra tiene {chooseSeconds} segundos: después la elige el sistema."
 
-#: src/games/hangman/HangmanTable.tsx:28
+#: src/games/hangman/HangmanTable.tsx:30
 msgid "Indizio: {hint}"
 msgstr "Pista: {hint}"
 
-#: src/games/hangman/HangmanTable.tsx:28
+#: src/games/hangman/HangmanTable.tsx:30
 msgid "Categoria: {category}"
 msgstr "Categoría: {category}"
 
-#: src/games/hangman/HangmanTable.tsx:39
+#: src/games/hangman/HangmanTable.tsx:41
 msgid "Tempo per la lettera"
 msgstr "Tiempo para la letra"
 
-#: src/games/hangman/HangmanTable.tsx:40
+#: src/games/hangman/HangmanTable.tsx:42
 msgid "Tempo per la parola"
 msgstr "Tiempo para la palabra"
 
-#: src/games/hangman/HangmanTable.tsx:57
+#: src/games/hangman/HangmanTable.tsx:59
 msgid "{found}/{total} lettere · {misses} errori"
 msgstr "{found}/{total} letras · {misses} errores"
 
@@ -3722,15 +3722,15 @@ msgstr "Mano"
 msgid "Totale"
 msgstr "Total"
 
-#: src/games/ludo/LudoBoard.tsx:121
+#: src/games/ludo/LudoBoard.tsx:127
 msgid "Pedina {n} {color}"
 msgstr "Ficha {n} ({color})"
 
-#: src/games/ludo/LudoBoard.tsx:175
+#: src/games/ludo/LudoBoard.tsx:182
 msgid "Tira il dado"
 msgstr "Tira el dado"
 
-#: src/games/ludo/LudoBoard.tsx:175
+#: src/games/ludo/LudoBoard.tsx:182
 msgid "Dado: {n}"
 msgstr "Dado: {n}"
 
@@ -3927,7 +3927,7 @@ msgid "Dopo una coppia: col turno extra rigioca lo stesso giocatore, coi turni a
 msgstr "Después de una pareja: con el turno extra vuelve a jugar el mismo jugador, con turnos alternos le toca al otro."
 
 #: src/games/memory/MemoryRules.tsx:98
-#: src/games/memory/MemoryTable.tsx:40
+#: src/games/memory/MemoryTable.tsx:49
 msgid "Coppia!"
 msgstr "¡Pareja!"
 
@@ -3951,20 +3951,20 @@ msgstr "La partida termina cuando se han encontrado todas las parejas: gana quie
 msgid "Se i due giocatori hanno lo stesso numero di coppie, è parità."
 msgstr "Si los dos jugadores tienen el mismo número de parejas, es empate."
 
-#: src/games/memory/MemoryTable.tsx:38
+#: src/games/memory/MemoryTable.tsx:47
 msgid "Tempo scaduto: turno perso"
 msgstr "Se acabó el tiempo: turno perdido"
 
-#: src/games/memory/MemoryTable.tsx:40
+#: src/games/memory/MemoryTable.tsx:49
 msgid "Coppia! Si continua"
 msgstr "¡Pareja! Sigue jugando"
 
 #. placeholder {0}: view.scores[i]
-#: src/games/memory/MemoryTable.tsx:49
+#: src/games/memory/MemoryTable.tsx:58
 msgid "{0, plural, one {# coppia} other {# coppie}}"
 msgstr "{0, plural, one {# pareja} other {# parejas}}"
 
-#: src/games/memory/MemoryTable.tsx:60
+#: src/games/memory/MemoryTable.tsx:69
 msgid "Tempo per il turno"
 msgstr "Tiempo para el turno"
 
@@ -4059,43 +4059,43 @@ msgstr "Jugaste {sign} en la ronda anterior"
 msgid "Chi batte chi"
 msgstr "Quién gana a quién"
 
-#: src/games/rps/signs.tsx:8
+#: src/games/rps/signs.tsx:9
 msgid "Sasso"
 msgstr "Piedra"
 
-#: src/games/rps/signs.tsx:9
+#: src/games/rps/signs.tsx:10
 msgid "Carta"
 msgstr "Papel"
 
-#: src/games/rps/signs.tsx:10
+#: src/games/rps/signs.tsx:11
 msgid "Forbice"
 msgstr "Tijera"
 
-#: src/games/rps/signs.tsx:11
+#: src/games/rps/signs.tsx:12
 msgid "Lucertola"
 msgstr "Lagarto"
 
-#: src/games/rps/signs.tsx:12
+#: src/games/rps/signs.tsx:13
 msgid "Spock"
 msgstr "Spock"
 
-#: src/games/rps/signs.tsx:28
+#: src/games/rps/signs.tsx:29
 msgid "{winner} {verb} {loser}"
 msgstr "{winner} {verb} {loser}"
 
-#: src/games/rps/signs.tsx:52
+#: src/games/rps/signs.tsx:53
 msgid "e"
 msgstr "y"
 
-#: src/games/rps/signs.tsx:65
+#: src/games/rps/signs.tsx:66
 msgid "Sasso…"
 msgstr "Piedra…"
 
-#: src/games/rps/signs.tsx:65
+#: src/games/rps/signs.tsx:66
 msgid "Carta…"
 msgstr "Papel…"
 
-#: src/games/rps/signs.tsx:65
+#: src/games/rps/signs.tsx:66
 msgid "Forbice!"
 msgstr "¡Tijera!"
 
@@ -4930,19 +4930,19 @@ msgstr "La cabeza choca con el borde: fin de la partida."
 msgid "Ogni frutto vale un punto: se ne mangi più del tuo <0>record</0>, il nuovo record resta salvato su questo dispositivo. È un gioco per un giocatore: le partite non danno punti in classifica, che si guadagnano solo con le missioni."
 msgstr "Cada fruta vale un punto: si comes más que tu <0>récord</0>, el nuevo récord se guarda en este dispositivo. Es un juego para un jugador: las partidas no dan puntos en la clasificación, que se ganan solo con las misiones."
 
-#: src/games/tris/TrisBoard.tsx:7
+#: src/games/tris/TrisBoard.tsx:8
 msgid "croce"
 msgstr "cruz"
 
-#: src/games/tris/TrisBoard.tsx:7
+#: src/games/tris/TrisBoard.tsx:8
 msgid "cerchio"
 msgstr "círculo"
 
-#: src/games/tris/TrisBoard.tsx:35
+#: src/games/tris/TrisBoard.tsx:37
 msgid "Casella {n}: {mark}"
 msgstr "Casilla {n}: {mark}"
 
-#: src/games/tris/TrisBoard.tsx:35
+#: src/games/tris/TrisBoard.tsx:37
 msgid "Casella {n}"
 msgstr "Casilla {n}"
 

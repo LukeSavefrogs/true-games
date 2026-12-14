@@ -8,6 +8,7 @@ import {
   type AirHockeyTable,
 } from '@veroplay/shared';
 import { useEffect, useRef } from 'react';
+import { playSound } from '../../audio';
 
 interface Look {
   /** Background of each half: the bottom one, then the top one. */
@@ -140,10 +141,22 @@ export function AirHockeyBoard({ frame, seat, table, onAim, label }: Props) {
     const el = canvas.current!;
     const ctx = el.getContext('2d')!;
     let raf = 0;
+    // The puck bounces (rail or mallet) when its direction turns sharply:
+    // a clack, louder the faster it goes.
+    let prev = { vx: 0, vy: 0 };
+    const knock = ({ vx, vy }: { vx: number; vy: number }) => {
+      const speed = Math.hypot(vx, vy);
+      const before = Math.hypot(prev.vx, prev.vy);
+      const turned = before > 0 && speed > 0 && (vx * prev.vx + vy * prev.vy) / (speed * before) < 0.7;
+      const pushed = speed - before > 0.4;
+      if ((turned || pushed) && speed > 0.25) playSound('puck', 0, Math.min(1, 0.3 + speed / 3));
+      prev = { vx, vy };
+    };
     const draw = () => {
       raf = requestAnimationFrame(draw);
       const { frame, seat, table } = latest.current;
       const s = frame(Date.now());
+      knock(s.puck);
       const dpr = window.devicePixelRatio || 1;
       const w = Math.round(el.clientWidth * dpr);
       const h = Math.round(el.clientHeight * dpr);
