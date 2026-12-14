@@ -128,7 +128,7 @@ L'account è facoltativo: senza accedere si gioca come ospite, con un'identità 
 
 ## Amici
 
-Gli amici sono per chi ha un account (pagina **Amici**, `/friends`): si cercano per nickname, si inviano, accettano o rifiutano le richieste e si rimuove un amico. Accanto a ogni amico confermato c'è il suo stato in tempo reale (**Online**, **In partita**, **Offline**), che solo gli amici vedono; un account resta collegato mentre il sito è aperto, così gli amici lo vedono online e gli inviti arrivano su qualsiasi pagina.
+Gli amici sono per chi ha un account (pagina **Amici**, `/friends`): si cercano per nickname, si inviano, accettano o rifiutano le richieste e si rimuove un amico. Accanto a ogni amico confermato c'è il suo stato in tempo reale (**Online**, **In partita**, **Offline**), che solo gli amici vedono; **In partita** vale per le stanze online e anche per le partite sul dispositivo (contro il computer, da solo o sullo stesso schermo), che la pagina segnala al server (`presence:local`, `client/src/net/localPlay.ts`) mentre la scheda è visibile, fino alla schermata di fine o all'uscita; un amico che gioca sul dispositivo si può comunque invitare, uno in una stanza online no; un account resta collegato mentre il sito è aperto, così gli amici lo vedono online e gli inviti arrivano su qualsiasi pagina.
 
 **Invita / Sfida** (per gli amici online) fa scegliere un gioco e le sue regole, crea la stanza e manda l'invito, che l'amico accetta o rifiuta da una notifica. Dalla stanza, **Invita amici** chiama altri amici; nei giochi a coppie (Briscola e Scopa in 4) **In squadra** li mette nella propria squadra (`teams` e `seatTeams` in `shared/src/game.ts`). Le partite tra amici sono partite online come le altre: assegnano punti, livelli e avatar.
 

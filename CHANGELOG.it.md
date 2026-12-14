@@ -81,6 +81,11 @@ e questo progetto segue il [Versionamento Semantico](https://semver.org/lang/it/
 
 ### Modificato
 
+- Gli amici ti vedono **In partita** anche mentre giochi contro il
+  computer, da solo (Snake, Sudoku, Solitario) o sullo stesso
+  dispositivo, non solo nelle stanze online, fino alla schermata di fine
+  o all'uscita dal gioco. Nel frattempo puoi comunque ricevere inviti a
+  una partita online.
 - L'app viene pubblicata su Render solo quando esce una nuova release
   su GitHub, non più a ogni push su `main`.
 
