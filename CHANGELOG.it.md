@@ -11,6 +11,13 @@ e questo progetto segue il [Versionamento Semantico](https://semver.org/lang/it/
 
 ### Aggiunto
 
+- Burraco (regole italiane): 1 contro 1 o 2 contro 2 a coppie, con 108
+  carte, pozzetti, scale e tris con jolly e pinelle, e punteggi
+  automatici (burraco pulito e sporco, chiusura, carte in mano, pozzetto
+  non preso). Partita Rapida (1005 punti) o Classica (2005), con o senza
+  tempo per turno. Online i posti liberi nel 2 contro 2 possono andare
+  al computer; le partite con il computer non danno punti. Anche da soli
+  contro il computer, con le regole illustrate.
 - Audio: registrazioni reali (di pubblico dominio), con un tic sui
   pulsanti, un rintocco quando inizia il tuo turno, un jingle a fine
   partita e le mosse di ogni gioco (carte, pedine, dado, lettere,

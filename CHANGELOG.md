@@ -11,6 +11,13 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Added
 
+- Burraco (Italian rules): 1 vs 1 or 2 vs 2 in pairs, with 108 cards,
+  pozzetti, runs and sets with jokers and 2s, and automatic scores
+  (clean and dirty burracos, closing, cards in hand, pozzetto not
+  taken). Quick (1005 points) or Classic (2005) game, with or without a
+  time limit per turn. Online, empty seats in 2 vs 2 can go to the
+  computer; games with the computer give no points. Also against the
+  computer alone, with illustrated rules.
 - Sound: real recordings (public domain), with a tick on the buttons, a
   chime when your turn starts, a jingle when a game ends and the moves
   of every game (cards, discs, die, letters, puck, shots at sea…).

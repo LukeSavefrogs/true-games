@@ -11,6 +11,14 @@ y este proyecto sigue el [Versionado Semántico](https://semver.org/lang/es/spec
 
 ### Añadido
 
+- Burraco (reglas italianas): 1 contra 1 o 2 contra 2 por parejas, con
+  108 cartas, pozzetti, escaleras y tríos con comodines y doses, y
+  puntuación automática (burraco limpio y sucio, cierre, cartas en la
+  mano, pozzetto no tomado). Partida Rápida (1005 puntos) o Clásica
+  (2005), con o sin tiempo por turno. Online los puestos libres en el 2
+  contra 2 pueden ser para el ordenador; las partidas con el ordenador
+  no dan puntos. También solo contra el ordenador, con las reglas
+  ilustradas.
 - Sonido: grabaciones reales (de dominio público), con un clic en los
   botones, un aviso cuando empieza tu turno, un jingle al final de la
   partida y las jugadas de cada juego (cartas, fichas, dado, letras,
