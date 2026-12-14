@@ -2,6 +2,7 @@ import type { Ack, PlayerId, Reaction, RoomView } from '@veroplay/shared';
 import { useCallback, useEffect, useState } from 'react';
 import { tError } from '../i18n';
 import { request, socket } from './socket';
+import { getSeated, saveSeated } from './storage';
 import { useReactions } from './useReactions';
 
 /**
@@ -26,7 +27,8 @@ export function useRoom(code: string, name: string) {
     const onUpdate = (r: RoomView) => {
       if (r.code === code) setRoom(r);
     };
-    let joined = false;
+    // Seated here before, maybe in another tab or before a reload.
+    let joined = getSeated() === code.toUpperCase();
     /** Until when a room not found may still be on its way (after an update). */
     let waitUntil = 0;
     let retry: ReturnType<typeof setTimeout> | undefined;
@@ -37,6 +39,7 @@ export function useRoom(code: string, name: string) {
       const res = await request((s) => s.emitWithAck('room:join', { code, name }));
       if (res.ok) {
         joined = true;
+        saveSeated(res.code);
         waitUntil = 0;
         setMe(res.you);
         setError(null);

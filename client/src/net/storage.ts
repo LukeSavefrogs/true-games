@@ -1,7 +1,13 @@
 const NAME_KEY = 'veroplay:name';
 const TOKEN_KEY = 'veroplay:token';
 
+const SEATED_KEY = 'veroplay:seated';
+
 export const getName = () => localStorage.getItem(NAME_KEY) ?? '';
+
+/** The last room this browser had a seat in, to wait for it if a server update is moving it. */
+export const getSeated = () => localStorage.getItem(SEATED_KEY);
+export const saveSeated = (code: string) => localStorage.setItem(SEATED_KEY, code);
 export const saveName = (name: string) => localStorage.setItem(NAME_KEY, name.trim());
 
 function randomToken() {
