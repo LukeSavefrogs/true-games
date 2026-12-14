@@ -1,6 +1,6 @@
 # TRUESAVE
 
-**Italiano** · [English](README.en.md) · [Español](README.es.md)
+[English](README.md) · **Italiano** · [Español](README.es.md)
 
 PWA con giochi multigiocatore (a turni e in tempo reale) e giocatore singolo, con punti e classifiche.
 
@@ -130,7 +130,7 @@ docker compose run --rm deps npm run i18n:extract -w client
 
 poi si compilano le traduzioni (`msgstr`) in `en.po` ed `es.po`. `npm run typecheck -w client` fallisce se i cataloghi non sono aggiornati o manca una traduzione. Per aggiungere una lingua: il codice in `LANGS` (`shared/src/i18n.ts`) e in `locales` di `client/lingui.config.ts`, il nome e il locale in `client/src/i18n/index.ts`, poi `i18n:extract` e le traduzioni nel nuovo `.po`.
 
-Anche questo README e il changelog sono tradotti: [`README.md`](README.md) (italiano) e [`CHANGELOG.md`](CHANGELOG.md) (inglese) sono gli originali, e `README.<lingua>.md` e `CHANGELOG.<lingua>.md` vanno aggiornati insieme a loro.
+Anche questo README e il changelog sono tradotti: [`README.md`](README.md) e [`CHANGELOG.md`](CHANGELOG.md), in inglese, sono gli originali, e `README.<lingua>.md` e `CHANGELOG.<lingua>.md` vanno aggiornati insieme a loro.
 
 ## Giocare da un URL pubblico
 

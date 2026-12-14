@@ -1,6 +1,6 @@
 # TRUESAVE
 
-[Italiano](README.md) · **English** · [Español](README.es.md)
+**English** · [Italiano](README.it.md) · [Español](README.es.md)
 
 PWA with multiplayer games (turn-based and real-time) and single-player games, with points and leaderboards.
 
@@ -130,7 +130,7 @@ docker compose run --rm deps npm run i18n:extract -w client
 
 then fill in the translations (`msgstr`) in `en.po` and `es.po`. `npm run typecheck -w client` fails if the catalogs aren't up to date or a translation is missing. To add a language: the code in `LANGS` (`shared/src/i18n.ts`) and in `locales` of `client/lingui.config.ts`, the name and locale in `client/src/i18n/index.ts`, then `i18n:extract` and the translations in the new `.po`.
 
-This README and the changelog are translated too: [`README.md`](README.md) (Italian) and [`CHANGELOG.md`](CHANGELOG.md) (English) are the originals, and `README.<lang>.md` and `CHANGELOG.<lang>.md` must be updated with them.
+This README and the changelog are translated too: [`README.md`](README.md) and [`CHANGELOG.md`](CHANGELOG.md), in English, are the originals, and `README.<lang>.md` and `CHANGELOG.<lang>.md` must be updated with them.
 
 ## Playing from a public URL
 
