@@ -142,8 +142,8 @@ msgstr "No puedes añadirte a ti mismo"
 
 #. js-lingui-explicit-id
 #: ../server/src/db.ts:464
-#: ../server/src/index.ts:421
-#: ../server/src/index.ts:443
+#: ../server/src/index.ts:483
+#: ../server/src/index.ts:505
 msgid "Giocatore non trovato"
 msgstr "Jugador no encontrado"
 
@@ -163,228 +163,233 @@ msgid "Hai raggiunto il limite di amici"
 msgstr "Has alcanzado el límite de amigos"
 
 #. js-lingui-explicit-id
-#: ../server/src/index.ts:187
+#: ../server/src/index.ts:246
 msgid "\"{name}\" è il nome di un account: accedi o scegli un altro nome"
 msgstr "\"{name}\" es el nombre de una cuenta: inicia sesión o elige otro nombre"
 
 #. js-lingui-explicit-id
-#: ../server/src/index.ts:311
+#: ../server/src/index.ts:373
 msgid "Classifica non disponibile"
 msgstr "Clasificación no disponible"
 
 #. js-lingui-explicit-id
-#: ../server/src/index.ts:320
+#: ../server/src/index.ts:382
 msgid "Statistiche non disponibili"
 msgstr "Estadísticas no disponibles"
 
 #. js-lingui-explicit-id
-#: ../server/src/index.ts:330
+#: ../server/src/index.ts:392
 msgid "Missioni non disponibili"
 msgstr "Misiones no disponibles"
 
 #. js-lingui-explicit-id
-#: ../server/src/index.ts:336
+#: ../server/src/index.ts:398
 msgid "Partita non valida"
 msgstr "Partida no válida"
 
 #. js-lingui-explicit-id
-#: ../server/src/index.ts:338
+#: ../server/src/index.ts:400
 msgid "Troppe partite inviate, riprova più tardi"
 msgstr "Demasiadas partidas enviadas, inténtalo más tarde"
 
 #. js-lingui-explicit-id
-#: ../server/src/index.ts:354
+#: ../server/src/index.ts:416
 msgid "Partita non salvata"
 msgstr "Partida no guardada"
 
 #. js-lingui-explicit-id
-#: ../server/src/index.ts:369
+#: ../server/src/index.ts:431
 msgid "Preferiti non disponibili"
 msgstr "Favoritos no disponibles"
 
 #. js-lingui-explicit-id
-#: ../server/src/index.ts:374
+#: ../server/src/index.ts:436
 msgid "Gioco non valido"
 msgstr "Juego no válido"
 
 #. js-lingui-explicit-id
-#: ../server/src/index.ts:380
+#: ../server/src/index.ts:442
 msgid "Preferito non salvato, riprova"
 msgstr "Favorito no guardado, inténtalo de nuevo"
 
 #. js-lingui-explicit-id
-#: ../server/src/index.ts:389
+#: ../server/src/index.ts:451
 msgid "Accedi per avere degli amici"
 msgstr "Inicia sesión para tener amigos"
 
 #. js-lingui-explicit-id
-#: ../server/src/index.ts:404
+#: ../server/src/index.ts:466
 msgid "Amici non disponibili"
 msgstr "Amigos no disponibles"
 
 #. js-lingui-explicit-id
-#: ../server/src/index.ts:412
+#: ../server/src/index.ts:474
 msgid "Ricerca non disponibile"
 msgstr "Búsqueda no disponible"
 
 #. js-lingui-explicit-id
-#: ../server/src/index.ts:419
+#: ../server/src/index.ts:481
 msgid "Richiesta non inviata, riprova"
 msgstr "Solicitud no enviada, inténtalo de nuevo"
 
 #. js-lingui-explicit-id
-#: ../server/src/index.ts:430
+#: ../server/src/index.ts:492
 msgid "Risposta non salvata, riprova"
 msgstr "Respuesta no guardada, inténtalo de nuevo"
 
 #. js-lingui-explicit-id
-#: ../server/src/index.ts:433
+#: ../server/src/index.ts:495
 msgid "Richiesta non trovata"
 msgstr "Solicitud no encontrada"
 
 #. js-lingui-explicit-id
-#: ../server/src/index.ts:441
+#: ../server/src/index.ts:503
 msgid "Amico non rimosso, riprova"
 msgstr "Amigo no eliminado, inténtalo de nuevo"
 
 #. js-lingui-explicit-id
-#: ../server/src/index.ts:451
+#: ../server/src/index.ts:513
 msgid "Invito non inviato, riprova"
 msgstr "Invitación no enviada, inténtalo de nuevo"
 
 #. js-lingui-explicit-id
-#: ../server/src/index.ts:453
+#: ../server/src/index.ts:515
 msgid "Puoi invitare solo i tuoi amici"
 msgstr "Solo puedes invitar a tus amigos"
 
 #. js-lingui-explicit-id
-#: ../server/src/index.ts:455
+#: ../server/src/index.ts:517
 msgid "Il tuo amico non è online"
 msgstr "Tu amigo no está en línea"
 
 #. js-lingui-explicit-id
-#: ../server/src/index.ts:456
+#: ../server/src/index.ts:518
 msgid "Il tuo amico sta già giocando"
 msgstr "Tu amigo ya está jugando"
 
 #. js-lingui-explicit-id
-#: ../server/src/lobby.ts:246
+#: ../server/src/lobby.ts:261
+msgid "Server in aggiornamento, riprova tra poco"
+msgstr "Servidor actualizándose, inténtalo de nuevo en breve"
+
+#. js-lingui-explicit-id
+#: ../server/src/lobby.ts:360
 msgid "Finisci prima la partita in corso"
 msgstr "Termina primero la partida en curso"
 
 #. js-lingui-explicit-id
-#: ../server/src/lobby.ts:253
+#: ../server/src/lobby.ts:367
 msgid "Maratona non valida"
 msgstr "Maratón no válido"
 
 #. js-lingui-explicit-id
-#: ../server/src/lobby.ts:256
-#: ../server/src/lobby.ts:358
+#: ../server/src/lobby.ts:370
+#: ../server/src/lobby.ts:478
 msgid "Gioco sconosciuto"
 msgstr "Juego desconocido"
 
 #. js-lingui-explicit-id
-#: ../server/src/lobby.ts:270
-#: ../server/src/lobby.ts:293
+#: ../server/src/lobby.ts:385
+#: ../server/src/lobby.ts:409
 msgid "Codice non valido"
 msgstr "Código no válido"
 
 #. js-lingui-explicit-id
-#: ../server/src/lobby.ts:272
-#: ../server/src/lobby.ts:295
+#: ../server/src/lobby.ts:387
+#: ../server/src/lobby.ts:411
 msgid "Stanza non trovata"
 msgstr "Sala no encontrada"
 
 #. js-lingui-explicit-id
-#: ../server/src/lobby.ts:282
-#: ../server/src/lobby.ts:323
-#: ../server/src/lobby.ts:369
+#: ../server/src/lobby.ts:398
+#: ../server/src/lobby.ts:441
+#: ../server/src/lobby.ts:490
 msgid "Partita già in corso"
 msgstr "Partida ya en curso"
 
 #. js-lingui-explicit-id
-#: ../server/src/lobby.ts:283
-#: ../server/src/lobby.ts:325
+#: ../server/src/lobby.ts:399
+#: ../server/src/lobby.ts:443
 msgid "La stanza è piena"
 msgstr "La sala está llena"
 
 #. js-lingui-explicit-id
-#: ../server/src/lobby.ts:322
-#: ../server/src/lobby.ts:341
-#: ../server/src/lobby.ts:353
-#: ../server/src/lobby.ts:368
-#: ../server/src/lobby.ts:433
+#: ../server/src/lobby.ts:440
+#: ../server/src/lobby.ts:460
+#: ../server/src/lobby.ts:473
+#: ../server/src/lobby.ts:489
+#: ../server/src/lobby.ts:555
 msgid "Non sei in una stanza"
 msgstr "No estás en una sala"
 
 #. js-lingui-explicit-id
-#: ../server/src/lobby.ts:324
+#: ../server/src/lobby.ts:442
 msgid "È già nella stanza"
 msgstr "Ya está en la sala"
 
 #. js-lingui-explicit-id
-#: ../server/src/lobby.ts:342
+#: ../server/src/lobby.ts:461
 msgid "Solo l'host può cambiare le regole"
 msgstr "Solo el anfitrión puede cambiar las reglas"
 
 #. js-lingui-explicit-id
-#: ../server/src/lobby.ts:343
+#: ../server/src/lobby.ts:462
 msgid "Partita in corso"
 msgstr "Partida en curso"
 
 #. js-lingui-explicit-id
-#: ../server/src/lobby.ts:344
+#: ../server/src/lobby.ts:463
 msgid "Nella maratona si gioca con le regole standard"
 msgstr "En el maratón se juega con las reglas estándar"
 
 #. js-lingui-explicit-id
-#: ../server/src/lobby.ts:355
+#: ../server/src/lobby.ts:475
 msgid "Non è una maratona"
 msgstr "No es un maratón"
 
 #. js-lingui-explicit-id
-#: ../server/src/lobby.ts:356
-#: ../server/src/lobby.ts:392
+#: ../server/src/lobby.ts:476
+#: ../server/src/lobby.ts:513
 msgid "Servono almeno 2 giocatori"
 msgstr "Se necesitan al menos 2 jugadores"
 
 #. js-lingui-explicit-id
-#: ../server/src/lobby.ts:357
+#: ../server/src/lobby.ts:477
 msgid "Non è il tuo turno di scegliere"
 msgstr "No es tu turno de elegir"
 
 #. js-lingui-explicit-id
-#: ../server/src/lobby.ts:383
+#: ../server/src/lobby.ts:504
 msgid "Prima scegliete i giochi della maratona"
 msgstr "Primero elegid los juegos del maratón"
 
 #. js-lingui-explicit-id
-#: ../server/src/lobby.ts:388
+#: ../server/src/lobby.ts:509
 msgid "Solo l'host può avviare la partita"
 msgstr "Solo el anfitrión puede empezar la partida"
 
 #. js-lingui-explicit-id
-#: ../server/src/lobby.ts:392
+#: ../server/src/lobby.ts:513
 msgid "Non ci sono abbastanza giocatori"
 msgstr "No hay suficientes jugadores"
 
 #. js-lingui-explicit-id
-#: ../server/src/lobby.ts:403
+#: ../server/src/lobby.ts:524
 msgid "Impossibile avviare la partita"
 msgstr "No se puede empezar la partida"
 
 #. js-lingui-explicit-id
-#: ../server/src/lobby.ts:418
+#: ../server/src/lobby.ts:540
 msgid "Nessuna partita in corso"
 msgstr "No hay ninguna partida en curso"
 
 #. js-lingui-explicit-id
-#: ../server/src/lobby.ts:434
+#: ../server/src/lobby.ts:556
 msgid "Reazione non valida"
 msgstr "Reacción no válida"
 
 #. js-lingui-explicit-id
-#: ../server/src/lobby.ts:435
+#: ../server/src/lobby.ts:557
 msgid "Aspetta un attimo"
 msgstr "Espera un momento"
 
@@ -5231,7 +5236,7 @@ msgid "Vince {name} con {n} carte!"
 msgstr "¡Gana {name} con {n} cartas!"
 
 #: src/games/rubamazzo/RubamazzoTable.tsx:123
-#: src/pages/RoomPage.tsx:183
+#: src/pages/RoomPage.tsx:187
 msgid "tu"
 msgstr "tú"
 
@@ -7104,38 +7109,42 @@ msgstr "Ya no hay suficientes jugadores para la revancha."
 msgid "Apri lo schermo spettatore"
 msgstr "Abrir la pantalla de espectador"
 
-#: src/pages/RoomPage.tsx:174
+#: src/pages/RoomPage.tsx:175
+msgid "Aggiornamento del server: la partita riprende tra poco…"
+msgstr "Actualización del servidor: la partida se reanuda en breve…"
+
+#: src/pages/RoomPage.tsx:177
 msgid "Connessione persa, riconnessione…"
 msgstr "Conexión perdida, reconectando…"
 
-#: src/pages/RoomPage.tsx:184
+#: src/pages/RoomPage.tsx:188
 #: src/pages/WatchPage.tsx:109
 msgid "Host"
 msgstr "Anfitrión"
 
-#: src/pages/RoomPage.tsx:185
+#: src/pages/RoomPage.tsx:189
 msgid "Squadra {n}"
 msgstr "Equipo {n}"
 
-#: src/pages/RoomPage.tsx:192
+#: src/pages/RoomPage.tsx:196
 msgid "In attesa…"
 msgstr "Esperando…"
 
 #. placeholder {0}: room.spectators
-#: src/pages/RoomPage.tsx:197
+#: src/pages/RoomPage.tsx:201
 msgid "{0, plural, one {# schermo spettatore} other {# schermi spettatore}}"
 msgstr "{0, plural, one {# pantalla de espectador} other {# pantallas de espectador}}"
 
-#: src/pages/RoomPage.tsx:220
+#: src/pages/RoomPage.tsx:224
 msgid "Inizia la partita"
 msgstr "Empezar la partida"
 
-#: src/pages/RoomPage.tsx:222
+#: src/pages/RoomPage.tsx:226
 #: src/pages/WatchPage.tsx:50
 msgid "In attesa che l'host avvii la partita…"
 msgstr "Esperando a que el anfitrión empiece la partida…"
 
-#: src/pages/RoomPage.tsx:226
+#: src/pages/RoomPage.tsx:230
 msgid "Condividi il codice <0>{code}</0> per invitare qualcuno."
 msgstr "Comparte el código <0>{code}</0> para invitar a alguien."
 
