@@ -93,6 +93,10 @@ e questo progetto segue il [Versionamento Semantico](https://semver.org/lang/it/
 
 ### Corretto
 
+- Toccare il messaggio "Tocca a te" passava il tocco alla plancia
+  sotto (a Battaglia Navale sparava un colpo). Ora un tocco sul
+  messaggio lo chiude soltanto, in tutti i giochi; i tocchi intorno
+  arrivano ancora al gioco.
 - Finestra «Invita amici» (#125): i nomi degli amici erano centrati
   invece che accanto all'avatar, sopra il loro stato. Ora le finestre
   tengono il testo allineato a sinistra ovunque si aprano.

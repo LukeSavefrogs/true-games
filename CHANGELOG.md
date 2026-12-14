@@ -87,6 +87,9 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Fixed
 
+- Tapping the "Your turn" message passed the tap to the board below
+  (in Battleship it fired a shot). Now a tap on the message only
+  closes it, in every game; taps around it still reach the game.
 - "Invite friends" window (#125): friends' names were centered instead
   of sitting next to the avatar, above their status. Windows now keep
   their text aligned to the left wherever they open.

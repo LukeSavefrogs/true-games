@@ -93,6 +93,10 @@ y este proyecto sigue el [Versionado Semántico](https://semver.org/lang/es/spec
 
 ### Corregido
 
+- Tocar el mensaje "Te toca" pasaba el toque al tablero de debajo
+  (en Batalla Naval disparaba). Ahora un toque en el mensaje solo lo
+  cierra, en todos los juegos; los toques alrededor siguen llegando
+  al juego.
 - Ventana «Invitar amigos» (#125): los nombres de los amigos aparecían
   centrados en lugar de junto al avatar, encima de su estado. Ahora las
   ventanas mantienen el texto alineado a la izquierda dondequiera que se
