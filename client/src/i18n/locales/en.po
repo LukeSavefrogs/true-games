@@ -2418,47 +2418,51 @@ msgstr "Each player has a sea of <0>10×10</0> cells, with columns A to J and ro
 msgid "Prima della battaglia ognuno <0>schiera la flotta</0> di nascosto: scegli una nave e tocca la casella dove va la prua, oppure <1>trascinala</1> sul mare (anche per spostarla). Il pulsante <2>Orizzontale</2>/<3>Verticale</3> o un <4>doppio tocco</4> sulla nave la ruota. Le navi non possono uscire dalla griglia né sovrapporsi. Chi ha fretta usa <5>Posizionamento casuale</5>."
 msgstr "Before the battle everyone <0>deploys their fleet</0> in secret: pick a ship and tap the cell for its bow, or <1>drag it</1> onto the sea (also to move it). The <2>Horizontal</2>/<3>Vertical</3> button or a <4>double tap</4> on the ship rotates it. Ships can't stick out of the grid or overlap. In a hurry? Use <5>Random placement</5>."
 
-#: src/games/battleship/BattleshipRules.tsx:41
+#: src/games/battleship/BattleshipRules.tsx:42
+msgid "Da tastiera: con le <0>frecce</0> sposti di una casella la nave su cui sei, con <1>R</1> la ruoti."
+msgstr "With a keyboard: the <0>arrows</0> move the ship you are on by one cell, <1>R</1> rotates it."
+
+#: src/games/battleship/BattleshipRules.tsx:46
 msgid "Una flotta schierata: le navi stanno in orizzontale o in verticale."
 msgstr "A deployed fleet: ships lie horizontally or vertically."
 
-#: src/games/battleship/BattleshipRules.tsx:45
+#: src/games/battleship/BattleshipRules.tsx:50
 msgid "Oltre al <0>mare aperto</0> ci sono mappe con delle <1>isole</1>: sulla terraferma non si possono mettere navi né sparare. La mappa si sceglie prima della partita, oppure si lascia scegliere al caso."
 msgstr "Besides the <0>open sea</0> there are maps with <1>islands</1>: you can't place ships or fire on land. The map is chosen before the game, or left to chance."
 
-#: src/games/battleship/BattleshipRules.tsx:50
+#: src/games/battleship/BattleshipRules.tsx:55
 msgid "Due mappe con isole: la terraferma (in giallo) è uguale per tutti e due i giocatori."
 msgstr "Two maps with islands: the land (in yellow) is the same for both players."
 
-#: src/games/battleship/BattleshipRules.tsx:55
+#: src/games/battleship/BattleshipRules.tsx:60
 msgid "Poi, a turno, si spara toccando una casella del mare avversario: se c'è una nave è <0>colpito</0> (✕), altrimenti è <1>acqua</1> (•). Quando tutte le caselle di una nave sono colpite, la nave è <2>affondata</2>."
 msgstr "Then, taking turns, you fire by tapping a cell of the enemy sea: if there's a ship it's a <0>hit</0> (✕), otherwise it's a <1>miss</1> (•). When every cell of a ship is hit, the ship is <2>sunk</2>."
 
-#: src/games/battleship/BattleshipRules.tsx:61
+#: src/games/battleship/BattleshipRules.tsx:66
 msgid "Colpito, colpito... e affondata!"
 msgstr "Hit, hit... and sunk!"
 
-#: src/games/battleship/BattleshipRules.tsx:66
+#: src/games/battleship/BattleshipRules.tsx:71
 msgid "Prima della partita si scelgono anche le regole:"
 msgstr "Before the game you also choose the rules:"
 
-#: src/games/battleship/BattleshipRules.tsx:69
+#: src/games/battleship/BattleshipRules.tsx:74
 msgid "<0>Tiro extra su colpo a segno</0> (attivo di base): chi colpisce una nave spara ancora, finché non fa acqua. Se è spento, si spara un colpo a testa."
 msgstr "<0>Extra shot on a hit</0> (on by default): whoever hits a ship fires again, until they miss. When it's off, players fire one shot each."
 
-#: src/games/battleship/BattleshipRules.tsx:75
+#: src/games/battleship/BattleshipRules.tsx:80
 msgid "<0>Nascondi le navi rimaste</0>: di solito si vede quali navi dell'avversario sono ancora a galla; con questa regola si vede solo quante sono, e quando una nave affonda non si sa quale."
 msgstr "<0>Hide the remaining ships</0>: usually you see which enemy ships are still afloat; with this rule you only see how many, and when a ship sinks you don't know which one."
 
-#: src/games/battleship/BattleshipRules.tsx:81
+#: src/games/battleship/BattleshipRules.tsx:86
 msgid "<0>Tempo</0>: senza limiti, oppure pochi secondi per ogni tiro. Se finiscono, si spara in una casella a caso; anche per schierare la flotta ci sono {placeSeconds} secondi, poi le navi vengono messe a caso."
 msgstr "<0>Time</0>: no limit, or a few seconds per shot. If time runs out, the shot goes to a random cell; deploying the fleet also has {placeSeconds} seconds, then the ships are placed at random."
 
-#: src/games/battleship/BattleshipRules.tsx:91
+#: src/games/battleship/BattleshipRules.tsx:96
 msgid "Vince chi affonda per primo tutte e cinque le navi dell'avversario."
 msgstr "The first to sink all five enemy ships wins."
 
-#: src/games/battleship/BattleshipRules.tsx:92
+#: src/games/battleship/BattleshipRules.tsx:97
 msgid "Online la vittoria fa guadagnare punti in classifica; le partite contro il computer sono solo allenamento."
 msgstr "Online, winning earns leaderboard points; games against the computer are just practice."
 
@@ -2535,47 +2539,47 @@ msgstr "{name}'s sea"
 msgid "La tua flotta"
 msgstr "Your fleet"
 
-#: src/games/battleship/FleetPlacement.tsx:252
+#: src/games/battleship/FleetPlacement.tsx:292
 msgid "Schiera la tua flotta"
 msgstr "Deploy your fleet"
 
-#: src/games/battleship/FleetPlacement.tsx:255
+#: src/games/battleship/FleetPlacement.tsx:295
 msgid "Trascina o tocca una nave per spostarla, doppio tocco per ruotarla, poi conferma."
 msgstr "Drag or tap a ship to move it, double tap to rotate it, then confirm."
 
-#: src/games/battleship/FleetPlacement.tsx:256
+#: src/games/battleship/FleetPlacement.tsx:296
 msgid "Scegli una nave e tocca dove va la prua, oppure trascinala sul mare; doppio tocco per ruotarla. Non si può mettere sulle isole."
 msgstr "Pick a ship and tap the cell for its bow, or drag it onto the sea; double tap to rotate it. Ships can't go on islands."
 
-#: src/games/battleship/FleetPlacement.tsx:258
+#: src/games/battleship/FleetPlacement.tsx:298
 msgid "Le tue navi"
 msgstr "Your ships"
 
-#: src/games/battleship/FleetPlacement.tsx:266
+#: src/games/battleship/FleetPlacement.tsx:306
 msgid "{size, plural, one {Nave da # casella} other {Nave da # caselle}}"
 msgstr "{size, plural, one {# cell ship} other {# cell ship}}"
 
-#: src/games/battleship/FleetPlacement.tsx:282
+#: src/games/battleship/FleetPlacement.tsx:322
 msgid "Il tuo mare"
 msgstr "Your sea"
 
-#: src/games/battleship/FleetPlacement.tsx:290
+#: src/games/battleship/FleetPlacement.tsx:330
 msgid "Orizzontale"
 msgstr "Horizontal"
 
-#: src/games/battleship/FleetPlacement.tsx:291
+#: src/games/battleship/FleetPlacement.tsx:331
 msgid "Verticale"
 msgstr "Vertical"
 
-#: src/games/battleship/FleetPlacement.tsx:295
+#: src/games/battleship/FleetPlacement.tsx:335
 msgid "Posizionamento casuale"
 msgstr "Random placement"
 
-#: src/games/battleship/FleetPlacement.tsx:298
+#: src/games/battleship/FleetPlacement.tsx:338
 msgid "Svuota"
 msgstr "Clear"
 
-#: src/games/battleship/FleetPlacement.tsx:302
+#: src/games/battleship/FleetPlacement.tsx:342
 msgid "Conferma la flotta"
 msgstr "Confirm the fleet"
 

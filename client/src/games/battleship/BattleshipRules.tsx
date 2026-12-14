@@ -38,6 +38,11 @@ export function BattleshipRules() {
               uscire dalla griglia né sovrapporsi. Chi ha fretta usa <b>Posizionamento casuale</b>.
             </Trans>
           </p>
+          <p>
+            <Trans>
+              Da tastiera: con le <b>frecce</b> sposti di una casella la nave su cui sei, con <b>R</b> la ruoti.
+            </Trans>
+          </p>
           <RulesExample caption={t`Una flotta schierata: le navi stanno in orizzontale o in verticale.`}>
             <MiniSea rows={['ssss......', '..........', '.......s..', '.s.....s..', '.s.....s..', '.s........', '.s...sss..', '.s........', '..........', '...ss.....']} />
           </RulesExample>
