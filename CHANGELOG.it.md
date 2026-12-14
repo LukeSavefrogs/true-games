@@ -34,9 +34,9 @@ e questo progetto segue il [Versionamento Semantico](https://semver.org/lang/it/
 - **Titoli e cornici**: sbloccati ai traguardi di livello (da 5 a 5000),
   più elaborati a ogni passo. Si scelgono nel profilo e compaiono in
   classifica e accanto al nome nelle partite.
-- **Missioni in singolo**: per Snake e Sudoku, in una nuova scheda del
-  profilo, danno punti bonus. Le partite offline contano appena torni
-  online.
+- **Missioni in singolo**: per Snake, Sudoku e Solitario Sfida, in una
+  nuova scheda del profilo, danno punti bonus. Le partite offline contano
+  appena torni online.
 
 ### Modificato
 

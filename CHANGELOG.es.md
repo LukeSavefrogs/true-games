@@ -36,9 +36,9 @@ y este proyecto sigue el [Versionado Semántico](https://semver.org/lang/es/spec
 - **Títulos y marcos**: se desbloquean en hitos de nivel (de 5 a 5000),
   más vistosos en cada paso. Se eligen en el perfil y aparecen en la
   clasificación y junto a tu nombre en las partidas.
-- **Misiones para un jugador**: de Snake y Sudoku, en una nueva pestaña
-  del perfil, dan puntos extra. Las partidas sin conexión cuentan en
-  cuanto vuelves a estar online.
+- **Misiones para un jugador**: de Snake, Sudoku y Solitario Sfida, en una
+  nueva pestaña del perfil, dan puntos extra. Las partidas sin conexión
+  cuentan en cuanto vuelves a estar online.
 
 ### Cambiado
 

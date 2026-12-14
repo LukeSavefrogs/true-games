@@ -31,8 +31,9 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - **Titles and frames**: unlocked at level milestones (5 to 5000), fancier
   at each step. Choose them in the profile; they show in the leaderboard
   and next to your name in games.
-- **Single-player missions**: for Snake and Sudoku, in a new profile tab,
-  worth bonus points. Games played offline count once you're back online.
+- **Single-player missions**: for Snake, Sudoku and Solitario Sfida, in a
+  new profile tab, worth bonus points. Games played offline count once
+  you're back online.
 
 ### Changed
 
