@@ -299,7 +299,7 @@ const games: GameUi[] = [
     art: farkleArt,
     tagline: msg`Lancia sei dadi, metti da parte i punti e sappi quando fermarti.`,
     players: msg`2–4 giocatori`,
-    addedAt: '2026-12-14T18:30:00+01:00',
+    addedAt: '2026-12-14T18:46:58+01:00',
     localModes: ['local', 'cpu'],
     Local: FarkleLocal,
     Online: FarkleOnline,
