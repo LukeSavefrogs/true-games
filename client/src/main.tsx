@@ -3,6 +3,7 @@ import { StrictMode } from 'react';
 import { createRoot } from 'react-dom/client';
 import { BrowserRouter } from 'react-router';
 import { App } from './App';
+import { startAudio } from './audio';
 // Self-hosted fonts (work offline): Montserrat for the TRUESAVE wordmark, as in the logo,
 // Shantell Sans for titles, inked like the illustrations.
 import '@fontsource/montserrat/latin-800.css';
@@ -14,6 +15,7 @@ import { loadAccount } from './net/account';
 import { applyTheme, getThemePref } from './theme';
 
 applyTheme(getThemePref());
+startAudio();
 await initI18n();
 // After the language, so errors (e.g. server unreachable) can be translated.
 void loadAccount();

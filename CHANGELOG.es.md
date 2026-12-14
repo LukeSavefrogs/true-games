@@ -16,6 +16,12 @@ y este proyecto sigue el [Versionado Semántico](https://semver.org/lang/es/spec
   nivel. En el perfil eliges cualquier título y marco desbloqueados:
   aparecen en el perfil, en la clasificación y junto a tu nombre en las
   partidas.
+- Sonido: grabaciones reales (de dominio público), con un clic en los
+  botones, un aviso cuando empieza tu turno, un jingle al final de la
+  partida y las jugadas de cada juego (cartas, fichas, dado, letras,
+  disco, disparos en el mar…). Música de fondo opcional. Una sección
+  "Audio" en el perfil activa o desactiva los efectos y la música, con
+  su volumen, y un altavoz en la barra superior lo silencia todo.
 
 ## [0.2.0] - 2026-12-14
 

@@ -1,5 +1,6 @@
 import { msg, ph, t } from '@lingui/core/macro';
 import { forza4FreeRow, type Disc, type Forza4State } from '@veroplay/shared';
+import { playSound, reducedMotion, useOnIncrease } from '../../audio';
 import { tr } from '../../i18n';
 
 /** Italian keys: translate with t() at render. */
@@ -33,6 +34,11 @@ interface Props {
 export function Forza4Board({ state, disabled, onPlay, halo }: Props) {
   const { board, cols, rows, last, removed, winLine } = state;
   const fell = removed.length > 0;
+  // The disc lands at the end of its fall (see f4-drop in forza4.css).
+  useOnIncrease(state.moves, () => {
+    const fall = last === null || fell || reducedMotion() ? 0 : rows - Math.floor(last / cols);
+    playSound('disc', fall ? (0.12 + fall * 0.05) * 1000 : 0);
+  });
   return (
     <div
       // A new key after a removal replays the slide of all the discs.

@@ -4,6 +4,7 @@ import { LogOut, Pencil, Trophy, UserRound } from 'lucide-react';
 import { useCallback, useEffect, useRef, useState, type FormEvent } from 'react';
 import { useNavigate } from 'react-router';
 import { Avatar } from '../components/Avatar';
+import { AudioSection } from '../components/AudioSettings';
 import { AvatarPicker } from '../components/AvatarPicker';
 import { LanguageChoice } from '../components/LanguagePicker';
 import { LevelBar } from '../components/Level';
@@ -44,6 +45,7 @@ export function AccountPage() {
       </div>
       {tab === 'login' ? <LoginForm /> : <RegisterForm />}
       <LanguageSection />
+      <AudioSection />
     </>
   );
 }
@@ -136,6 +138,8 @@ function Profile({ account }: { account: Account }) {
       <RewardPicker account={account} level={stats ? levelFor(stats.total.points) : null} />
 
       <LanguageSection />
+
+      <AudioSection />
 
       <p className="hint profile-meta">
         {t`${ph({ email: account.email })} · su TRUESAVE dal ${ph({ date: formatDate(account.createdAt) })}`}

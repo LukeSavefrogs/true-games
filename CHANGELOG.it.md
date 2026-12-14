@@ -15,6 +15,12 @@ e questo progetto segue il [Versionamento Semantico](https://semver.org/lang/it/
   250, 500, 1000, 2500 e 5000, più vistosi man mano che il livello sale.
   Nel profilo scegli qualsiasi titolo e cornice sbloccati: compaiono nel
   profilo, in classifica e accanto al tuo nome nelle partite.
+- Audio: registrazioni reali (di pubblico dominio), con un tic sui
+  pulsanti, un rintocco quando inizia il tuo turno, un jingle a fine
+  partita e le mosse di ogni gioco (carte, pedine, dado, lettere,
+  dischetto, colpi in mare…). Musica di sottofondo facoltativa. Una
+  sezione "Audio" nel profilo attiva o disattiva effetti e musica, con
+  il loro volume, e un altoparlante nella barra in alto silenzia tutto.
 
 ## [0.2.0] - 2026-12-14
 

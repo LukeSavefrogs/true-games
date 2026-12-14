@@ -15,6 +15,12 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   500, 1000, 2500 and 5000, showier as the level grows. Pick any unlocked
   title and frame in the profile: they show in the profile, in the
   leaderboard and next to your name in games.
+- Sound: real recordings (public domain), with a tick on the buttons, a
+  chime when your turn starts, a jingle when a game ends and the moves
+  of every game (cards, discs, die, letters, puck, shots at sea…).
+  Optional background music. An "Audio" section in the profile turns
+  effects and music on or off, with their volume, and a speaker in the
+  top bar mutes everything.
 
 ## [0.2.0] - 2026-12-14
 

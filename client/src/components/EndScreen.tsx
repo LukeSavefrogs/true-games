@@ -1,8 +1,9 @@
 import { t, plural, ph } from '@lingui/core/macro';
 import type { GameResult, Outcome, PlayerId } from '@veroplay/shared';
 import { LayoutGrid, RotateCcw } from 'lucide-react';
-import type { ReactNode } from 'react';
+import { useEffect, type ReactNode } from 'react';
 import { Link } from 'react-router';
+import { playSound } from '../audio';
 import { listNames } from '../i18n';
 import { OutcomeTitle } from './OutcomeTitle';
 
@@ -25,6 +26,8 @@ interface Props {
 
 /** End of game: the outcome, "Rivincita" and "Torna ai giochi". */
 export function EndScreen({ outcome, title, detail, children, onRematch, rematchDisabled, rematch, onBack }: Props) {
+  // A jingle when the game ends: a fanfare, a sad tune or a neutral one.
+  useEffect(() => playSound(outcome), [outcome]);
   return (
     <div className={`card stack center end-screen end-${outcome}`} role="status">
       <OutcomeTitle outcome={outcome} title={title}>
