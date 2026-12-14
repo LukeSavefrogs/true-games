@@ -11,6 +11,12 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Added
 
+- Snake: the first single-player game, on the device only. Watercolor
+  arena with up to three fruits at a time (cherry, red apple, green apple,
+  strawberry, banana); classic speed that grows with every fruit, or fixed
+  easy, medium and hard. Swipe controls, with an arena that fills the
+  screen, or small arrow buttons; personal record and mute button. No
+  points: they come only from missions.
 - Air Hockey: real-time 1 vs 1, online (with points and missions) or
   against the computer (easy, medium, hard; no points), with mouse or
   touch controls. First to 5, 7 or 10 goals, and a choice of table: classic

@@ -22,3 +22,14 @@ export const isGameId = (id: unknown): id is GameId =>
   typeof id === 'string' && Object.hasOwn(games, id);
 
 export const getGame = (id: GameId) => games[id] as unknown as TurnBasedGame<unknown, unknown>;
+
+/**
+ * Single-player games, played only on the device (e.g. Snake): they have no
+ * rooms, results or points, so they aren't in `games`.
+ */
+export const SOLO_GAMES = ['snake'] as const;
+export type SoloGameId = (typeof SOLO_GAMES)[number];
+
+/** Any game of the catalog (e.g. to star it), online or single-player. */
+export const isCatalogGameId = (id: unknown): id is GameId | SoloGameId =>
+  isGameId(id) || SOLO_GAMES.includes(id as SoloGameId);

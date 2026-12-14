@@ -3,7 +3,7 @@ import { defaultOptions, getGame, type GameId, type GameOptions, type UserCard }
 import { Send, Users, X } from 'lucide-react';
 import { useEffect, useRef, useState } from 'react';
 import { useNavigate } from 'react-router';
-import { gameList } from '../games';
+import { onlineGameList } from '../games';
 import { getLang, tError, tr } from '../i18n';
 import { inviteFriend } from '../net/friends';
 import { leaveRoom, request } from '../net/socket';
@@ -30,8 +30,8 @@ function startOptions(gameId: GameId): GameOptions {
 export function ChallengeDialog({ friend, you, onClose }: { friend: UserCard; you: string; onClose: () => void }) {
   const dialog = useRef<HTMLDialogElement>(null);
   const navigate = useNavigate();
-  const [gameId, setGameId] = useState<GameId>(gameList[0].id);
-  const [options, setOptions] = useState<GameOptions>(() => startOptions(gameList[0].id));
+  const [gameId, setGameId] = useState<GameId>(onlineGameList[0].id);
+  const [options, setOptions] = useState<GameOptions>(() => startOptions(onlineGameList[0].id));
   const [team, setTeam] = useState(false);
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState<string | null>(null);
@@ -79,7 +79,7 @@ export function ChallengeDialog({ friend, you, onClose }: { friend: UserCard; yo
       </div>
       <p className="hint">{t`Scegli il gioco: creiamo la stanza e ${ph({ name: friend.name })} riceve l'invito.`}</p>
       <div className="chips challenge-games">
-        {gameList.map((g) => (
+        {onlineGameList.map((g) => (
           <button key={g.id} className={g.id === gameId ? 'active' : ''} aria-pressed={g.id === gameId} onClick={() => pick(g.id)}>
             <g.icon size={16} /> {tr(g.name)}
           </button>

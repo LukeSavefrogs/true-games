@@ -11,6 +11,12 @@ e questo progetto segue il [Versionamento Semantico](https://semver.org/lang/it/
 
 ### Aggiunto
 
+- Snake: il primo gioco per un giocatore, solo sul dispositivo. Arena ad
+  acquerello con al massimo tre frutti alla volta (ciliegia, mela rossa,
+  mela verde, fragola, banana); velocità classica che cresce a ogni frutto,
+  oppure fissa facile, media e difficile. Comandi a swipe, con l'arena che
+  riempie lo schermo, o piccoli tasti freccia; record personale e tasto
+  muto. Nessun punto: arrivano solo dalle missioni.
 - Air Hockey: 1 contro 1 in tempo reale, online (con punti e missioni) o
   contro il computer (facile, medio, difficile; senza punti), con mouse o
   touch. Vince chi segna per primo 5, 7 o 10 gol; tavolo a scelta tra
