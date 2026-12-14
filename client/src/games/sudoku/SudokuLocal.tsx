@@ -165,9 +165,17 @@ function SudokuGame({ level, resume, onChange }: GameProps) {
     const onStorage = (e: StorageEvent) => {
       if (e.key === SAVED_KEY && e.newValue === null && moved.current && !latest.current.state?.over) {
         moved.current = false;
+        // A save written here meanwhile (e.g. by the clock) would bring it back.
+        store(SAVED_KEY, null);
         onChange();
       }
     };
+    // Resumed from a menu shown before it ended (e.g. in another tab): it's over.
+    if (resume && !readSaved()) {
+      moved.current = false;
+      onChange();
+      return;
+    }
     window.addEventListener('storage', onStorage);
     return () => window.removeEventListener('storage', onStorage);
   }, []);

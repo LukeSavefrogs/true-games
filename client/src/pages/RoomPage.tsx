@@ -32,10 +32,13 @@ export function RoomPage() {
   const name = account ? account.username : guestName;
   if (!name) return <NameForm onDone={setName} cta={t`Entra nella stanza`} />;
   // Guests can pick another name, e.g. if theirs belongs to an account.
+  const room = <Room code={code.toUpperCase()} name={name} changeName={account ? undefined : () => setName('')} />;
+  // Going back to your game in progress asks nothing.
+  if (currentActiveGame()?.code === code.toUpperCase()) return room;
   // Playing online ends the single-player games left halfway, once confirmed.
   return (
     <SuspendedGuard key={code} onCancel={() => navigate('/games')}>
-      <Room code={code.toUpperCase()} name={name} changeName={account ? undefined : () => setName('')} />
+      {room}
     </SuspendedGuard>
   );
 }

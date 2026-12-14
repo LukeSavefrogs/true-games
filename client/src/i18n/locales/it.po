@@ -2039,12 +2039,12 @@ msgstr "Gioca online per sbloccarne di nuovi: contano le partite, le vittorie, i
 msgid "Iniziale"
 msgstr "Iniziale"
 
-#: src/components/ChallengeDialog.tsx:70
-#: src/components/ChallengeDialog.tsx:75
+#: src/components/ChallengeDialog.tsx:74
+#: src/components/ChallengeDialog.tsx:79
 msgid "Sfida {name}"
 msgstr "Sfida {name}"
 
-#: src/components/ChallengeDialog.tsx:76
+#: src/components/ChallengeDialog.tsx:80
 #: src/components/InviteToasts.tsx:53
 #: src/components/RoomInvites.tsx:44
 #: src/components/RulesButton.tsx:34
@@ -2053,19 +2053,19 @@ msgstr "Sfida {name}"
 msgid "Chiudi"
 msgstr "Chiudi"
 
-#: src/components/ChallengeDialog.tsx:80
+#: src/components/ChallengeDialog.tsx:84
 msgid "Scegli il gioco: creiamo la stanza e {name} riceve l'invito."
 msgstr "Scegli il gioco: creiamo la stanza e {name} riceve l'invito."
 
-#: src/components/ChallengeDialog.tsx:94
+#: src/components/ChallengeDialog.tsx:98
 msgid "Gioca in squadra con me"
 msgstr "Gioca in squadra con me"
 
-#: src/components/ChallengeDialog.tsx:96
+#: src/components/ChallengeDialog.tsx:100
 msgid "Nella partita a coppie siete compagni: invitate poi gli avversari."
 msgstr "Nella partita a coppie siete compagni: invitate poi gli avversari."
 
-#: src/components/ChallengeDialog.tsx:102
+#: src/components/ChallengeDialog.tsx:106
 msgid "Invia l'invito"
 msgstr "Invia l'invito"
 
@@ -2098,7 +2098,7 @@ msgid "Installa TRUESAVE per aprirlo come un'app, anche a schermo intero."
 msgstr "Installa TRUESAVE per aprirlo come un'app, anche a schermo intero."
 
 #: src/components/InstallBanner.tsx:17
-#: src/pages/RoomPage.tsx:166
+#: src/pages/RoomPage.tsx:169
 msgid "Condividi"
 msgstr "Condividi"
 
@@ -2167,7 +2167,7 @@ msgid "Continua a giocare"
 msgstr "Continua a giocare"
 
 #: src/components/LeaveGameDialog.tsx:46
-#: src/pages/RoomPage.tsx:148
+#: src/pages/RoomPage.tsx:151
 msgid "Esci"
 msgstr "Esci"
 
@@ -2406,28 +2406,29 @@ msgstr "Ordina"
 msgid "Ordina i giochi"
 msgstr "Ordina i giochi"
 
-#: src/components/SuspendedGuard.tsx:33
-msgid "Partita in sospeso"
-msgstr "Partita in sospeso"
-
 #. placeholder {0}: names.length
-#: src/components/SuspendedGuard.tsx:34
+#: src/components/SuspendedGuard.tsx:18
 msgid "{0, plural, one {Partita in sospeso} other {Partite in sospeso}}"
 msgstr "{0, plural, one {Partita in sospeso} other {Partite in sospeso}}"
 
 #. placeholder {0}: names.length
-#: src/components/SuspendedGuard.tsx:36
+#: src/components/SuspendedGuard.tsx:20
 msgid "{0, plural, one {Hai una partita di {games} lasciata a metà: se giochi a questo gioco finisce come persa e non potrai riprenderla.} other {Hai delle partite lasciate a metà ({games}): se giochi a questo gioco finiscono come perse e non potrai riprenderle.}}"
 msgstr "{0, plural, one {Hai una partita di {games} lasciata a metà: se giochi a questo gioco finisce come persa e non potrai riprenderla.} other {Hai delle partite lasciate a metà ({games}): se giochi a questo gioco finiscono come perse e non potrai riprenderle.}}"
 
-#: src/components/SuspendedGuard.tsx:43
-#: src/pages/RoomPage.tsx:95
+#: src/components/SuspendedGuard.tsx:27
+#: src/pages/RoomPage.tsx:98
 msgid "Torna indietro"
 msgstr "Torna indietro"
 
-#: src/components/SuspendedGuard.tsx:46
+#: src/components/SuspendedGuard.tsx:30
 msgid "Gioca comunque"
 msgstr "Gioca comunque"
+
+#: src/components/SuspendedGuard.tsx:58
+#: src/components/SuspendedGuard.tsx:95
+msgid "Partita in sospeso"
+msgstr "Partita in sospeso"
 
 #: src/components/ThemeChoice.tsx:11
 msgid "Tema: sistema"
@@ -2763,7 +2764,7 @@ msgstr "Inizia"
 #: src/games/scartino/ScartinoTable.tsx:157
 #: src/games/scopa/ScopaLocal.tsx:73
 #: src/games/solitaire/SolitaireLocal.tsx:75
-#: src/games/solitaire/SolitaireSolo.tsx:200
+#: src/games/solitaire/SolitaireSolo.tsx:208
 #: src/games/tris/TrisLocal.tsx:22
 msgid "Tu"
 msgstr "Tu"
@@ -4970,7 +4971,7 @@ msgid "Vince {name} con {n} carte!"
 msgstr "Vince {name} con {n} carte!"
 
 #: src/games/rubamazzo/RubamazzoTable.tsx:123
-#: src/pages/RoomPage.tsx:180
+#: src/pages/RoomPage.tsx:183
 msgid "tu"
 msgstr "tu"
 
@@ -5035,8 +5036,8 @@ msgstr "Tavolo vuoto"
 
 #: src/games/rubamazzo/RubamazzoTable.tsx:260
 #: src/games/snake/SnakeLocal.tsx:334
-#: src/games/solitaire/SolitaireSolo.tsx:214
-#: src/games/sudoku/SudokuLocal.tsx:302
+#: src/games/solitaire/SolitaireSolo.tsx:222
+#: src/games/sudoku/SudokuLocal.tsx:310
 msgid "Partita finita"
 msgstr "Partita finita"
 
@@ -5658,13 +5659,13 @@ msgstr "Frutta"
 #: src/games/snake/SnakeLocal.tsx:317
 #: src/games/solitaire/SolitaireSolo.tsx:88
 #: src/games/sudoku/SudokuLocal.tsx:111
-#: src/games/sudoku/SudokuLocal.tsx:290
+#: src/games/sudoku/SudokuLocal.tsx:298
 msgid "Record"
 msgstr "Record"
 
 #: src/games/snake/SnakeLocal.tsx:334
-#: src/games/solitaire/SolitaireSolo.tsx:214
-#: src/games/sudoku/SudokuLocal.tsx:302
+#: src/games/solitaire/SolitaireSolo.tsx:222
+#: src/games/sudoku/SudokuLocal.tsx:310
 msgid "Nuovo record!"
 msgstr "Nuovo record!"
 
@@ -5703,8 +5704,8 @@ msgid "Giù"
 msgstr "Giù"
 
 #: src/games/snake/SnakeLocal.tsx:366
-#: src/games/solitaire/SolitaireSolo.tsx:231
-#: src/games/sudoku/SudokuLocal.tsx:356
+#: src/games/solitaire/SolitaireSolo.tsx:239
+#: src/games/sudoku/SudokuLocal.tsx:364
 msgid "1 giocatore · Punti solo con le missioni"
 msgstr "1 giocatore · Punti solo con le missioni"
 
@@ -5971,7 +5972,7 @@ msgid "Più difficile: si gioca solo la carta in cima alle tre pescate."
 msgstr "Più difficile: si gioca solo la carta in cima alle tre pescate."
 
 #: src/games/solitaire/SolitaireSolo.tsx:92
-#: src/games/solitaire/SolitaireSolo.tsx:222
+#: src/games/solitaire/SolitaireSolo.tsx:230
 #: src/games/sudoku/SudokuLocal.tsx:115
 msgid "Nuova partita"
 msgstr "Nuova partita"
@@ -5980,35 +5981,35 @@ msgstr "Nuova partita"
 msgid "Nessun limite di tempo. Le partite in singolo non danno punti in classifica e contano solo per le missioni in singolo."
 msgstr "Nessun limite di tempo. Le partite in singolo non danno punti in classifica e contano solo per le missioni in singolo."
 
-#: src/games/solitaire/SolitaireSolo.tsx:206
-#: src/games/solitaire/SolitaireSolo.tsx:238
+#: src/games/solitaire/SolitaireSolo.tsx:214
+#: src/games/solitaire/SolitaireSolo.tsx:246
 msgid "Abbandona"
 msgstr "Abbandona"
 
-#: src/games/solitaire/SolitaireSolo.tsx:214
+#: src/games/solitaire/SolitaireSolo.tsx:222
 msgid "Solitario completato!"
 msgstr "Solitario completato!"
 
 #. placeholder {0}: formatTime(seconds)
 #. placeholder {0}: formatTime(seconds.current)
-#: src/games/solitaire/SolitaireSolo.tsx:217
-#: src/games/sudoku/SudokuLocal.tsx:305
+#: src/games/solitaire/SolitaireSolo.tsx:225
+#: src/games/sudoku/SudokuLocal.tsx:313
 msgid "Tempo: {0}"
 msgstr "Tempo: {0}"
 
-#: src/games/solitaire/SolitaireSolo.tsx:218
+#: src/games/solitaire/SolitaireSolo.tsx:226
 msgid "{cards, plural, one {# carta sulle scale} other {# carte sulle scale}}"
 msgstr "{cards, plural, one {# carta sulle scale} other {# carte sulle scale}}"
 
-#: src/games/solitaire/SolitaireSolo.tsx:227
+#: src/games/solitaire/SolitaireSolo.tsx:235
 msgid "Cambia pescata"
 msgstr "Cambia pescata"
 
-#: src/games/solitaire/SolitaireSolo.tsx:236
+#: src/games/solitaire/SolitaireSolo.tsx:244
 msgid "La partita finisce e conta come persa: non potrai riprenderla."
 msgstr "La partita finisce e conta come persa: non potrai riprenderla."
 
-#: src/games/solitaire/SolitaireSolo.tsx:237
+#: src/games/solitaire/SolitaireSolo.tsx:245
 msgid "Per continuarla più tardi, esci con la freccia in alto invece di abbandonare: resta salvata finché non giochi a un altro gioco."
 msgstr "Per continuarla più tardi, esci con la freccia in alto invece di abbandonare: resta salvata finché non giochi a un altro gioco."
 
@@ -6109,78 +6110,78 @@ msgstr "Servono gli appunti e qualche tecnica in più. Al 3° errore la partita 
 msgid "Schemi per esperti, con tecniche avanzate. Al 3° errore la partita finisce."
 msgstr "Schemi per esperti, con tecniche avanzate. Al 3° errore la partita finisce."
 
-#: src/games/sudoku/SudokuLocal.tsx:271
+#: src/games/sudoku/SudokuLocal.tsx:279
 msgid "Preparo lo schema…"
 msgstr "Preparo lo schema…"
 
-#: src/games/sudoku/SudokuLocal.tsx:283
-#: src/games/sudoku/SudokuLocal.tsx:284
+#: src/games/sudoku/SudokuLocal.tsx:291
+#: src/games/sudoku/SudokuLocal.tsx:292
 msgid "Errori"
 msgstr "Errori"
 
-#: src/games/sudoku/SudokuLocal.tsx:286
+#: src/games/sudoku/SudokuLocal.tsx:294
 msgid "Tempo"
 msgstr "Tempo"
 
-#: src/games/sudoku/SudokuLocal.tsx:302
+#: src/games/sudoku/SudokuLocal.tsx:310
 msgid "Sudoku risolto!"
 msgstr "Sudoku risolto!"
 
 #. placeholder {0}: state.mistakes
-#: src/games/sudoku/SudokuLocal.tsx:306
+#: src/games/sudoku/SudokuLocal.tsx:314
 msgid "{0, plural, one {Hai fatto # errore} other {Hai fatto # errori}}"
 msgstr "{0, plural, one {Hai fatto # errore} other {Hai fatto # errori}}"
 
-#: src/games/sudoku/SudokuLocal.tsx:311
+#: src/games/sudoku/SudokuLocal.tsx:319
 msgid "Cambia difficoltà"
 msgstr "Cambia difficoltà"
 
-#: src/games/sudoku/SudokuLocal.tsx:321
+#: src/games/sudoku/SudokuLocal.tsx:329
 msgid "Cancella"
 msgstr "Cancella"
 
-#: src/games/sudoku/SudokuLocal.tsx:325
+#: src/games/sudoku/SudokuLocal.tsx:333
 msgid "Matita"
 msgstr "Matita"
 
-#: src/games/sudoku/SudokuLocal.tsx:326
+#: src/games/sudoku/SudokuLocal.tsx:334
 msgid "ON"
 msgstr "ON"
 
-#: src/games/sudoku/SudokuLocal.tsx:326
+#: src/games/sudoku/SudokuLocal.tsx:334
 msgid "OFF"
 msgstr "OFF"
 
-#: src/games/sudoku/SudokuLocal.tsx:332
+#: src/games/sudoku/SudokuLocal.tsx:340
 msgid "Rivela il numero della casella selezionata"
 msgstr "Rivela il numero della casella selezionata"
 
-#: src/games/sudoku/SudokuLocal.tsx:332
+#: src/games/sudoku/SudokuLocal.tsx:340
 msgid "Completa un riquadro 3×3 per sbloccare un aiuto"
 msgstr "Completa un riquadro 3×3 per sbloccare un aiuto"
 
-#: src/games/sudoku/SudokuLocal.tsx:335
+#: src/games/sudoku/SudokuLocal.tsx:343
 msgid "Aiuto"
 msgstr "Aiuto"
 
-#: src/games/sudoku/SudokuLocal.tsx:342
+#: src/games/sudoku/SudokuLocal.tsx:350
 msgid "Appunti"
 msgstr "Appunti"
 
-#: src/games/sudoku/SudokuLocal.tsx:342
+#: src/games/sudoku/SudokuLocal.tsx:350
 msgid "Numeri"
 msgstr "Numeri"
 
-#: src/games/sudoku/SudokuLocal.tsx:346
+#: src/games/sudoku/SudokuLocal.tsx:354
 msgid "Appunto {d}"
 msgstr "Appunto {d}"
 
 #. placeholder {0}: state.hints
-#: src/games/sudoku/SudokuLocal.tsx:358
+#: src/games/sudoku/SudokuLocal.tsx:366
 msgid "{0, plural, one {# aiuto disponibile: seleziona una casella e premi Aiuto} other {# aiuti disponibili: seleziona una casella e premi Aiuto}}"
 msgstr "{0, plural, one {# aiuto disponibile: seleziona una casella e premi Aiuto} other {# aiuti disponibili: seleziona una casella e premi Aiuto}}"
 
-#: src/games/sudoku/SudokuLocal.tsx:359
+#: src/games/sudoku/SudokuLocal.tsx:367
 msgid "Completa un riquadro 3×3 per sbloccare un aiuto · Punti solo con le missioni"
 msgstr "Completa un riquadro 3×3 per sbloccare un aiuto · Punti solo con le missioni"
 
@@ -6282,9 +6283,9 @@ msgid "Modalità non disponibile."
 msgstr "Modalità non disponibile."
 
 #: src/marathon/MarathonLocal.tsx:80
-#: src/marathon/MarathonPage.tsx:53
+#: src/marathon/MarathonPage.tsx:56
 #: src/pages/Home.tsx:73
-#: src/pages/RoomPage.tsx:152
+#: src/pages/RoomPage.tsx:155
 msgid "Maratona"
 msgstr "Maratona"
 
@@ -6318,74 +6319,74 @@ msgstr "Prossima partita: {game}"
 msgid "Inizia con {game}"
 msgstr "Inizia con {game}"
 
-#: src/marathon/MarathonPage.tsx:49
+#: src/marathon/MarathonPage.tsx:52
 msgid "Giochi"
 msgstr "Giochi"
 
-#: src/marathon/MarathonPage.tsx:55
+#: src/marathon/MarathonPage.tsx:58
 msgid "Una sfida a più giochi tra due giocatori: scegliete i giochi a turno, vince chi ne porta a casa di più."
 msgstr "Una sfida a più giochi tra due giocatori: scegliete i giochi a turno, vince chi ne porta a casa di più."
 
-#: src/marathon/MarathonPage.tsx:58
-#: src/marathon/MarathonPage.tsx:59
+#: src/marathon/MarathonPage.tsx:61
+#: src/marathon/MarathonPage.tsx:62
 msgid "Quante partite?"
 msgstr "Quante partite?"
 
-#: src/marathon/MarathonPage.tsx:62
+#: src/marathon/MarathonPage.tsx:65
 msgid "Al meglio di {n}"
 msgstr "Al meglio di {n}"
 
-#: src/marathon/MarathonPage.tsx:67
+#: src/marathon/MarathonPage.tsx:70
 msgid "Ognuno sceglie un gioco a turno, finché la coda non è completa."
 msgstr "Ognuno sceglie un gioco a turno, finché la coda non è completa."
 
-#: src/marathon/MarathonPage.tsx:68
+#: src/marathon/MarathonPage.tsx:71
 msgid "I giochi si fanno in ordine: chi vince la maggioranza delle partite vince la maratona."
 msgstr "I giochi si fanno in ordine: chi vince la maggioranza delle partite vince la maratona."
 
-#: src/marathon/MarathonPage.tsx:70
+#: src/marathon/MarathonPage.tsx:73
 msgid "Online ogni partita dà i suoi punti, e chi vince la maratona guadagna un bonus: +{bonus3} su 3 giochi, +{bonus5} su 5, se le partite durano in media almeno un minuto."
 msgstr "Online ogni partita dà i suoi punti, e chi vince la maratona guadagna un bonus: +{bonus3} su 3 giochi, +{bonus5} su 5, se le partite durano in media almeno un minuto."
 
-#: src/marathon/MarathonPage.tsx:76
-#: src/pages/GamePage.tsx:72
+#: src/marathon/MarathonPage.tsx:79
+#: src/pages/GamePage.tsx:75
 msgid "Gioca offline"
 msgstr "Gioca offline"
 
-#: src/marathon/MarathonPage.tsx:78
-#: src/pages/GamePage.tsx:17
+#: src/marathon/MarathonPage.tsx:81
+#: src/pages/GamePage.tsx:18
 msgid "Sullo stesso dispositivo"
 msgstr "Sullo stesso dispositivo"
 
-#: src/marathon/MarathonPage.tsx:84
-#: src/pages/GamePage.tsx:104
+#: src/marathon/MarathonPage.tsx:87
+#: src/pages/GamePage.tsx:107
 msgid "Gioca online"
 msgstr "Gioca online"
 
 #. placeholder {0}: account.username
-#: src/marathon/MarathonPage.tsx:88
-#: src/pages/GamePage.tsx:111
+#: src/marathon/MarathonPage.tsx:91
+#: src/pages/GamePage.tsx:114
 msgid "Giochi come <0>{0}</0>"
 msgstr "Giochi come <0>{0}</0>"
 
-#: src/marathon/MarathonPage.tsx:92
-#: src/pages/GamePage.tsx:115
+#: src/marathon/MarathonPage.tsx:95
+#: src/pages/GamePage.tsx:118
 msgid "Il tuo nome"
 msgstr "Il tuo nome"
 
-#: src/marathon/MarathonPage.tsx:97
-#: src/pages/GamePage.tsx:120
+#: src/marathon/MarathonPage.tsx:100
+#: src/pages/GamePage.tsx:123
 msgid "Crea una stanza"
 msgstr "Crea una stanza"
 
-#: src/marathon/MarathonPage.tsx:101
-#: src/pages/GamePage.tsx:124
+#: src/marathon/MarathonPage.tsx:104
+#: src/pages/GamePage.tsx:127
 #: src/pages/WatchPage.tsx:128
 msgid "CODICE"
 msgstr "CODICE"
 
-#: src/marathon/MarathonPage.tsx:108
-#: src/pages/GamePage.tsx:131
+#: src/marathon/MarathonPage.tsx:111
+#: src/pages/GamePage.tsx:134
 msgid "Entra"
 msgstr "Entra"
 
@@ -6657,43 +6658,43 @@ msgstr "Vuoi rimuovere {name} dagli amici?"
 msgid "Richieste inviate"
 msgstr "Richieste inviate"
 
-#: src/pages/GamePage.tsx:18
+#: src/pages/GamePage.tsx:19
 msgid "Contro il computer"
 msgstr "Contro il computer"
 
-#: src/pages/GamePage.tsx:19
+#: src/pages/GamePage.tsx:20
 msgid "Gioca"
 msgstr "Gioca"
 
-#: src/pages/GamePage.tsx:36
+#: src/pages/GamePage.tsx:39
 msgid "Gioco non trovato."
 msgstr "Gioco non trovato."
 
-#: src/pages/GamePage.tsx:72
+#: src/pages/GamePage.tsx:75
 msgid "Gioca da solo"
 msgstr "Gioca da solo"
 
-#: src/pages/GamePage.tsx:79
+#: src/pages/GamePage.tsx:82
 msgid "Da solo"
 msgstr "Da solo"
 
-#: src/pages/GamePage.tsx:91
+#: src/pages/GamePage.tsx:94
 msgid "Da solo: le partite non assegnano punti in classifica e contano solo per le missioni in singolo."
 msgstr "Da solo: le partite non assegnano punti in classifica e contano solo per le missioni in singolo."
 
-#: src/pages/GamePage.tsx:96
+#: src/pages/GamePage.tsx:99
 msgid "Gioco per un giocatore: le partite non assegnano punti, che si guadagnano solo con le missioni."
 msgstr "Gioco per un giocatore: le partite non assegnano punti, che si guadagnano solo con le missioni."
 
-#: src/pages/GamePage.tsx:107
+#: src/pages/GamePage.tsx:110
 msgid "Le partite online assegnano punti in base alla durata: vittoria da {winMin} a {winMax}, pareggio da {drawMin} a {drawMax}, sconfitta fino a {lossMax}."
 msgstr "Le partite online assegnano punti in base alla durata: vittoria da {winMin} a {winMax}, pareggio da {drawMin} a {drawMax}, sconfitta fino a {lossMax}."
 
-#: src/pages/GamePage.tsx:136
+#: src/pages/GamePage.tsx:139
 msgid "Guarda la partita su questo schermo, senza giocare"
 msgstr "Guarda la partita su questo schermo, senza giocare"
 
-#: src/pages/GamePage.tsx:140
+#: src/pages/GamePage.tsx:143
 #: src/pages/WatchPage.tsx:133
 msgid "Guarda"
 msgstr "Guarda"
@@ -6814,67 +6815,67 @@ msgstr "Sconfitta"
 msgid "Entra nella stanza"
 msgstr "Entra nella stanza"
 
-#: src/pages/RoomPage.tsx:80
+#: src/pages/RoomPage.tsx:83
 msgid "Gioca con me! Stanza {code}"
 msgstr "Gioca con me! Stanza {code}"
 
-#: src/pages/RoomPage.tsx:91
+#: src/pages/RoomPage.tsx:94
 msgid "Connessione alla stanza…"
 msgstr "Connessione alla stanza…"
 
-#: src/pages/RoomPage.tsx:93
+#: src/pages/RoomPage.tsx:96
 msgid "Cambia nome"
 msgstr "Cambia nome"
 
-#: src/pages/RoomPage.tsx:122
+#: src/pages/RoomPage.tsx:125
 msgid "{pts, plural, one {+# punto} other {+# punti}}"
 msgstr "{pts, plural, one {+# punto} other {+# punti}}"
 
 #. placeholder {0}: w.length
-#: src/pages/RoomPage.tsx:127
+#: src/pages/RoomPage.tsx:130
 msgid "{0, plural, one {Ha vinto {names}} other {Hanno vinto {names}}}"
 msgstr "{0, plural, one {Ha vinto {names}} other {Hanno vinto {names}}}"
 
-#: src/pages/RoomPage.tsx:139
+#: src/pages/RoomPage.tsx:142
 msgid "Non ci sono più abbastanza giocatori per la rivincita."
 msgstr "Non ci sono più abbastanza giocatori per la rivincita."
 
-#: src/pages/RoomPage.tsx:163
+#: src/pages/RoomPage.tsx:166
 msgid "Apri lo schermo spettatore"
 msgstr "Apri lo schermo spettatore"
 
-#: src/pages/RoomPage.tsx:171
+#: src/pages/RoomPage.tsx:174
 msgid "Connessione persa, riconnessione…"
 msgstr "Connessione persa, riconnessione…"
 
-#: src/pages/RoomPage.tsx:181
+#: src/pages/RoomPage.tsx:184
 #: src/pages/WatchPage.tsx:109
 msgid "Host"
 msgstr "Host"
 
-#: src/pages/RoomPage.tsx:182
+#: src/pages/RoomPage.tsx:185
 msgid "Squadra {n}"
 msgstr "Squadra {n}"
 
-#: src/pages/RoomPage.tsx:189
+#: src/pages/RoomPage.tsx:192
 msgid "In attesa…"
 msgstr "In attesa…"
 
 #. placeholder {0}: room.spectators
-#: src/pages/RoomPage.tsx:194
+#: src/pages/RoomPage.tsx:197
 msgid "{0, plural, one {# schermo spettatore} other {# schermi spettatore}}"
 msgstr "{0, plural, one {# schermo spettatore} other {# schermi spettatore}}"
 
-#: src/pages/RoomPage.tsx:217
+#: src/pages/RoomPage.tsx:220
 msgid "Inizia la partita"
 msgstr "Inizia la partita"
 
-#: src/pages/RoomPage.tsx:219
+#: src/pages/RoomPage.tsx:222
 #: src/pages/WatchPage.tsx:50
 msgid "In attesa che l'host avvii la partita…"
 msgstr "In attesa che l'host avvii la partita…"
 
-#: src/pages/RoomPage.tsx:223
+#: src/pages/RoomPage.tsx:226
 msgid "Condividi il codice <0>{code}</0> per invitare qualcuno."
 msgstr "Condividi il codice <0>{code}</0> per invitare qualcuno."
 
