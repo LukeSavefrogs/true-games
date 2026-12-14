@@ -14,6 +14,9 @@ export interface Account {
   email: string;
   /** Chosen avatar id, null for the default (the initial). */
   avatar: string | null;
+  /** Equipped title and avatar frame ids (see rewards.ts), null for none. */
+  title: string | null;
+  frame: string | null;
   /** Language of the site, null until chosen. */
   lang: Lang | null;
   /** Registration date, `YYYY-MM-DD HH:MM:SS` UTC. */
@@ -25,8 +28,14 @@ export interface PlayerInfo {
   name: string;
   /** Avatar id of accounts, null for guests and the default. */
   avatar: string | null;
+  /** Equipped title and frame of accounts, null for guests and none. */
+  title: string | null;
+  frame: string | null;
   connected: boolean;
 }
+
+/** How a player looks in rooms: avatar, equipped title and frame. */
+export type PlayerLook = Pick<PlayerInfo, 'avatar' | 'title' | 'frame'>;
 
 export type RoomStatus = 'lobby' | 'playing' | 'finished';
 
@@ -61,6 +70,8 @@ export interface LeaderboardRow extends StatLine {
   playerId: PlayerId;
   name: string;
   avatar: string | null;
+  title: string | null;
+  frame: string | null;
   /** Level from the player's total points (all games, even in a game's ranking). */
   level: number;
 }

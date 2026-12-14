@@ -174,19 +174,26 @@ export async function leaderboard(gameId: string | null, limit = 50, only?: stri
   const points =
     gameId === null ? sql<number>`${s.points} + COALESCE(MAX(${b.bonus}), 0)`.mapWith(Number) : s.points;
   const rows = await db
-    .select({ playerId: users.id, name: users.username, avatar: users.avatar, ...s, points })
+    .select({ playerId: users.id, name: users.username, avatar: users.avatar, title: users.title, frame: users.frame, ...s, points })
     .from(results)
     .innerJoin(users, eq(users.id, results.playerId))
     .leftJoin(b, eq(b.playerId, users.id))
     .where(and(gameId === null ? undefined : eq(results.gameId, gameId), only ? inArray(users.id, only) : undefined))
-    .groupBy(users.id, users.username, users.avatar)
+    .groupBy(users.id, users.username, users.avatar, users.title, users.frame)
     .orderBy(desc(points), desc(s.wins), asc(users.username))
     .limit(limit);
   if (only) {
     const ranked = new Set(rows.map((r) => r.playerId));
-    const rest = (await usersByIds(only.filter((id) => !ranked.has(id))))
+    const missing = only.filter((id) => !ranked.has(id));
+    const unranked = missing.length
+      ? await db
+          .select({ id: users.id, name: users.username, avatar: users.avatar, title: users.title, frame: users.frame })
+          .from(users)
+          .where(inArray(users.id, missing))
+      : [];
+    const rest = unranked
       .sort((a, b) => a.name.localeCompare(b.name))
-      .map((u) => ({ playerId: u.id, name: u.name, avatar: u.avatar, points: 0, wins: 0, draws: 0, losses: 0 }));
+      .map((u) => ({ playerId: u.id, name: u.name, avatar: u.avatar, title: u.title, frame: u.frame, points: 0, wins: 0, draws: 0, losses: 0 }));
     rows.push(...rest.slice(0, Math.max(0, limit - rows.length)));
   }
 
@@ -238,6 +245,11 @@ export async function playerStats(id: PlayerId): Promise<PlayerStats> {
     .limit(10);
 
   return { playerId: id, total: { ...totals, rank, bonus }, perGame, recent, progress: await playerProgress(id) };
+}
+
+/** Level from all the player's points, missions' bonus included. */
+export async function playerLevel(id: PlayerId): Promise<number> {
+  return levelFor((await totalPoints([id])).get(id) ?? 0);
 }
 
 /** Games, wins, play time and long-term missions: what unlocks avatars. */
@@ -474,7 +486,15 @@ export async function sessionUser(tokenHash: string): Promise<string | null> {
 
 export async function accountById(id: string): Promise<Account | null> {
   const [row] = await db
-    .select({ username: users.username, email: users.email, avatar: users.avatar, lang: users.lang, createdAt: users.createdAt })
+    .select({
+      username: users.username,
+      email: users.email,
+      avatar: users.avatar,
+      title: users.title,
+      frame: users.frame,
+      lang: users.lang,
+      createdAt: users.createdAt,
+    })
     .from(users)
     .where(eq(users.id, id));
   return row ?? null;
@@ -489,6 +509,8 @@ export async function accountByLogin(login: string): Promise<AccountRecord | nul
       username: users.username,
       email: users.email,
       avatar: users.avatar,
+      title: users.title,
+      frame: users.frame,
       lang: users.lang,
       createdAt: users.createdAt,
       passwordHash: users.passwordHash,
@@ -517,7 +539,7 @@ export async function accountTaken(username: string, email: string) {
 }
 
 /** Creates the account and logs this device in. */
-export async function createAccount(account: Omit<AccountRecord, 'avatar' | 'createdAt'>, tokenHash: string): Promise<Account> {
+export async function createAccount(account: Omit<AccountRecord, 'avatar' | 'title' | 'frame' | 'createdAt'>, tokenHash: string): Promise<Account> {
   const createdAt = now();
   // All or nothing: a lost race on the username must not rename the guest.
   await db.transaction(async (tx) => {
@@ -536,7 +558,7 @@ export async function createAccount(account: Omit<AccountRecord, 'avatar' | 'cre
     });
     await tx.insert(sessions).values({ tokenHash, userId: account.id, createdAt });
   });
-  return { username: account.username, email: account.email, avatar: null, lang: account.lang, createdAt };
+  return { username: account.username, email: account.email, avatar: null, title: null, frame: null, lang: account.lang, createdAt };
 }
 
 /** Changes the username (also the player name shown in rooms and stats). */
@@ -555,6 +577,11 @@ export async function setLang(id: string, lang: Lang) {
 /** Equips an avatar (null for the default); the caller checks it is unlocked. */
 export async function setAvatar(id: string, avatar: string | null) {
   await db.update(users).set({ avatar }).where(eq(users.id, id));
+}
+
+/** Equips a title or a frame (null for none); the caller checks it is unlocked. */
+export async function setReward(id: string, kind: 'title' | 'frame', reward: string | null) {
+  await db.update(users).set({ [kind]: reward }).where(eq(users.id, id));
 }
 
 export async function addSession(tokenHash: string, userId: string) {

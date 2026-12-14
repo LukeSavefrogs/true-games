@@ -4,7 +4,7 @@ import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import express from 'express';
 import { Server } from 'socket.io';
-import { isCatalogGameId, msg, type Ack, type ClientToServer, type FriendsView, type ServerToClient } from '@veroplay/shared';
+import { isCatalogGameId, msg, type Ack, type ClientToServer, type FriendsView, type PlayerLook, type ServerToClient } from '@veroplay/shared';
 import { authRouter, guestId, isValidToken, resolvePlayer } from './auth';
 import { ENVIRONMENT } from './env';
 import {
@@ -154,22 +154,25 @@ io.on('connection', (socket) => {
   };
 
   /**
-   * Name and avatar shown in rooms and in the leaderboard: always the
+   * Name and look shown in rooms and in the leaderboard: always the
    * username for accounts; guests can't take an account's username.
    */
-  const playerName = async (raw: unknown): Promise<Ack<{ name: string; avatar: string | null }>> => {
+  const playerName = async (raw: unknown): Promise<Ack<{ name: string; look: PlayerLook | null }>> => {
     try {
       const account = await accountById(playerId);
-      if (account) return { ok: true, name: account.username, avatar: account.avatar };
+      if (account) {
+        const { avatar, title, frame } = account;
+        return { ok: true, name: account.username, look: { avatar, title, frame } };
+      }
       const name = cleanName(raw);
       if (await isUsername(name)) {
         return { ok: false, error: msg('"{name}" è il nome di un account: accedi o scegli un altro nome'), params: { name } };
       }
-      return { ok: true, name, avatar: null };
+      return { ok: true, name, look: null };
     } catch (e) {
       // Database down: allow the name rather than blocking the game.
       console.error('Checking player name failed', e);
-      return { ok: true, name: cleanName(raw), avatar: null };
+      return { ok: true, name: cleanName(raw), look: null };
     }
   };
 
@@ -183,7 +186,7 @@ io.on('connection', (socket) => {
     // Disconnected while waiting for the database: don't seat a dead socket.
     if (!socket.connected) return;
     if (!named.ok) return reply(ack, named);
-    const res = lobby.create(playerId, socket.id, named.name, named.avatar, p?.gameId);
+    const res = lobby.create(playerId, socket.id, named.name, named.look, p?.gameId);
     if (!res.ok) return reply(ack, res);
     lobby.unwatch(socket.id);
     void upsertPlayer(playerId, named.name).catch((e) => console.error('Saving player failed', e));
@@ -196,7 +199,7 @@ io.on('connection', (socket) => {
     const named = await playerName(p?.name);
     if (!socket.connected) return;
     if (!named.ok) return reply(ack, named);
-    const res = lobby.join(playerId, socket.id, named.name, named.avatar, p?.code);
+    const res = lobby.join(playerId, socket.id, named.name, named.look, p?.code);
     if (!res.ok) return reply(ack, res);
     lobby.unwatch(socket.id);
     void upsertPlayer(playerId, named.name).catch((e) => console.error('Saving player failed', e));

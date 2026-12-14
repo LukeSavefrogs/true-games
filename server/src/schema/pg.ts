@@ -45,6 +45,9 @@ export const users = pgTable(
     passwordHash: text('password_hash').notNull(),
     /** Chosen avatar id (see shared/src/avatars.ts), null for the default. */
     avatar: text('avatar'),
+    /** Equipped title and avatar frame ids (see shared/src/rewards.ts), null for none. */
+    title: text('title'),
+    frame: text('frame'),
     /** Language of the site (see shared/src/i18n.ts), null until chosen. */
     lang: text('lang').$type<Lang>(),
     createdAt: text('created_at').notNull(),
