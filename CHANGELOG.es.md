@@ -11,6 +11,9 @@ y este proyecto sigue el [Versionado Semántico](https://semver.org/lang/es/spec
 
 ### Añadido
 
+- **Dama Italiana** (damas italianas): online, en el mismo dispositivo o
+  contra el ordenador, con captura obligatoria u opcional y límite de
+  tiempo opcional.
 - **Maratón**: una serie al mejor de 3 o de 5 juegos distintos entre dos
   jugadores, elegidos por turnos, en el mismo dispositivo o en línea, con
   una bonificación para quien gana.

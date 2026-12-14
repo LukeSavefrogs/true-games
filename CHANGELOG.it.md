@@ -11,6 +11,8 @@ e questo progetto segue il [Versionamento Semantico](https://semver.org/lang/it/
 
 ### Aggiunto
 
+- **Dama Italiana**: online, sullo stesso dispositivo o contro il
+  computer, con presa obbligatoria o facoltativa e tempo limite a scelta.
 - **Maratona**: una serie al meglio di 3 o di 5 giochi diversi tra due
   giocatori, scelti a turno, sullo stesso dispositivo o online, con un
   bonus per chi vince.
