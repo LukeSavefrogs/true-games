@@ -23,13 +23,15 @@ import {
   recordSolo,
   removeFriend,
   requestFriend,
+  saveRooms,
   respondFriend,
   searchUsers,
   setFavorite,
   syncMissions,
+  takeRooms,
   upsertPlayer,
 } from './db';
-import { cleanName, Lobby } from './lobby';
+import { cleanName, Lobby, type RoomSnapshot } from './lobby';
 import { Presence } from './presence';
 import { DB_RETRIES, delaysFromEnv, withRetry } from './retry';
 
@@ -127,6 +129,61 @@ const lobby = new Lobby({
   },
 });
 
+// --- Restarts (deploys) ---
+// A server shutting down saves its rooms (see shutdown below); the next one
+// restores them, at start and, since during a deploy it starts before the old
+// one stops, whenever a player connects in its first minutes.
+
+const STARTED_AT = Date.now();
+/** How long after starting the server looks for rooms saved by the old one. */
+const RESTORE_WINDOW_MS = 10 * 60_000;
+/** Fewest milliseconds between two looks. */
+const RESTORE_EVERY_MS = 2_000;
+let restoring: Promise<void> | null = null;
+let restoreCheckedAt = 0;
+
+function restoreSaved(): Promise<void> {
+  const now = Date.now();
+  if (restoring) return restoring;
+  if (now - STARTED_AT > RESTORE_WINDOW_MS || now - restoreCheckedAt < RESTORE_EVERY_MS) return Promise.resolve();
+  restoreCheckedAt = now;
+  restoring = takeRooms()
+    .then((rooms) => {
+      const restored = rooms.filter((r) => lobby.restore(r as RoomSnapshot)).length;
+      if (rooms.length > 0) console.log(`Restored ${restored} of ${rooms.length} saved rooms`);
+    })
+    .catch((e) => console.error('Restoring rooms failed', e))
+    .finally(() => {
+      restoring = null;
+    });
+  return restoring;
+}
+
+let stopping = false;
+
+/**
+ * On SIGTERM (Render sends it to the old server after a deploy) the rooms
+ * are frozen and saved, and players are told: their clients reconnect to
+ * the new server, which restores the rooms.
+ */
+async function shutdown(signal: string) {
+  if (stopping) return;
+  stopping = true;
+  const rooms = lobby.freeze();
+  console.log(`${signal}: saving ${rooms.length} rooms`);
+  io.emit('server:restarting');
+  try {
+    await saveRooms(rooms);
+  } catch (e) {
+    console.error('Saving rooms failed', e);
+  }
+  // Closing the sockets makes the clients reconnect at once (to the new server).
+  await Promise.race([io.close(), new Promise((resolve) => setTimeout(resolve, 2_000))]);
+  process.exit(0);
+}
+process.once('SIGTERM', () => void shutdown('SIGTERM'));
+process.once('SIGINT', () => void shutdown('SIGINT'));
+
 // After a fallback to guest, when to look up the player again (ms).
 const RECHECK_DELAYS = delaysFromEnv('DB_RECHECK_DELAYS', [5_000, 15_000, 30_000, 60_000, 120_000]);
 
@@ -142,6 +199,8 @@ io.use(async (socket, next) => {
     // A database waking up may fail the first queries (e.g. opening the app
     // after a while): falling back to a guest at once would hide the account.
     socket.data.playerId = await withRetry(() => resolvePlayer(token), DB_RETRIES);
+    // Rooms saved by the old server may have just arrived: seat the player back.
+    await restoreSaved();
     next();
   } catch (e) {
     // Database down: keep the game playable, as a guest, and check again later.
@@ -245,6 +304,7 @@ io.on('connection', (socket) => {
   });
 
   socket.on('room:join', async (p, ack) => {
+    if (!lobby.has(p?.code)) await restoreSaved();
     const named = await playerName(p?.name);
     if (!socket.connected) return;
     if (!named.ok) return reply(ack, named);
@@ -257,7 +317,9 @@ io.on('connection', (socket) => {
     reply(ack, { ok: true, code: res.value.code, you: playerId });
   });
 
-  socket.on('room:watch', (p, ack) => {
+  socket.on('room:watch', async (p, ack) => {
+    if (!lobby.has(p?.code)) await restoreSaved();
+    if (!socket.connected) return;
     const res = lobby.watch(socket.id, p?.code);
     if (!res.ok) return reply(ack, res);
     enter(res.value.code);
@@ -483,4 +545,5 @@ io.on('connection', (socket) => {
 });
 
 await initDb();
+await restoreSaved();
 httpServer.listen(PORT, () => console.log(`TRUESAVE server on :${PORT} (${ENVIRONMENT})`));
