@@ -2691,7 +2691,7 @@ msgstr "Inizia"
 #: src/games/scartino/ScartinoTable.tsx:157
 #: src/games/scopa/ScopaLocal.tsx:69
 #: src/games/solitaire/SolitaireLocal.tsx:75
-#: src/games/solitaire/SolitaireSolo.tsx:247
+#: src/games/solitaire/SolitaireSolo.tsx:250
 #: src/games/tris/TrisLocal.tsx:20
 msgid "Tu"
 msgstr "Tu"
@@ -4960,7 +4960,7 @@ msgstr "Tavolo vuoto"
 
 #: src/games/rubamazzo/RubamazzoTable.tsx:260
 #: src/games/snake/SnakeLocal.tsx:334
-#: src/games/solitaire/SolitaireSolo.tsx:261
+#: src/games/solitaire/SolitaireSolo.tsx:264
 #: src/games/sudoku/SudokuLocal.tsx:326
 msgid "Partita finita"
 msgstr "Partita finita"
@@ -5588,7 +5588,7 @@ msgid "Record"
 msgstr "Record"
 
 #: src/games/snake/SnakeLocal.tsx:334
-#: src/games/solitaire/SolitaireSolo.tsx:261
+#: src/games/solitaire/SolitaireSolo.tsx:264
 #: src/games/sudoku/SudokuLocal.tsx:326
 msgid "Nuovo record!"
 msgstr "Nuovo record!"
@@ -5628,7 +5628,7 @@ msgid "Giù"
 msgstr "Giù"
 
 #: src/games/snake/SnakeLocal.tsx:366
-#: src/games/solitaire/SolitaireSolo.tsx:278
+#: src/games/solitaire/SolitaireSolo.tsx:281
 #: src/games/sudoku/SudokuLocal.tsx:380
 msgid "1 giocatore · Punti solo con le missioni"
 msgstr "1 giocatore · Punti solo con le missioni"
@@ -5891,7 +5891,7 @@ msgid "Più difficile: si gioca solo la carta in cima alle tre pescate."
 msgstr "Più difficile: si gioca solo la carta in cima alle tre pescate."
 
 #: src/games/solitaire/SolitaireSolo.tsx:149
-#: src/games/solitaire/SolitaireSolo.tsx:269
+#: src/games/solitaire/SolitaireSolo.tsx:272
 #: src/games/sudoku/SudokuLocal.tsx:148
 msgid "Nuova partita"
 msgstr "Nuova partita"
@@ -5900,35 +5900,35 @@ msgstr "Nuova partita"
 msgid "Nessun limite di tempo. Le partite in singolo non danno punti in classifica e contano solo per le missioni in singolo."
 msgstr "Nessun limite di tempo. Le partite in singolo non danno punti in classifica e contano solo per le missioni in singolo."
 
-#: src/games/solitaire/SolitaireSolo.tsx:253
-#: src/games/solitaire/SolitaireSolo.tsx:285
+#: src/games/solitaire/SolitaireSolo.tsx:256
+#: src/games/solitaire/SolitaireSolo.tsx:288
 msgid "Abbandona"
 msgstr "Abbandona"
 
-#: src/games/solitaire/SolitaireSolo.tsx:261
+#: src/games/solitaire/SolitaireSolo.tsx:264
 msgid "Solitario completato!"
 msgstr "Solitario completato!"
 
 #. placeholder {0}: formatTime(seconds)
 #. placeholder {0}: formatTime(seconds.current)
-#: src/games/solitaire/SolitaireSolo.tsx:264
+#: src/games/solitaire/SolitaireSolo.tsx:267
 #: src/games/sudoku/SudokuLocal.tsx:329
 msgid "Tempo: {0}"
 msgstr "Tempo: {0}"
 
-#: src/games/solitaire/SolitaireSolo.tsx:265
+#: src/games/solitaire/SolitaireSolo.tsx:268
 msgid "{cards, plural, one {# carta sulle scale} other {# carte sulle scale}}"
 msgstr "{cards, plural, one {# carta sulle scale} other {# carte sulle scale}}"
 
-#: src/games/solitaire/SolitaireSolo.tsx:274
+#: src/games/solitaire/SolitaireSolo.tsx:277
 msgid "Cambia pescata"
 msgstr "Cambia pescata"
 
-#: src/games/solitaire/SolitaireSolo.tsx:283
+#: src/games/solitaire/SolitaireSolo.tsx:286
 msgid "La partita finisce e conta come persa: non potrai riprenderla."
 msgstr "La partita finisce e conta come persa: non potrai riprenderla."
 
-#: src/games/solitaire/SolitaireSolo.tsx:284
+#: src/games/solitaire/SolitaireSolo.tsx:287
 msgid "Per continuarla più tardi, esci con la freccia in alto invece di abbandonare: resta salvata."
 msgstr "Per continuarla più tardi, esci con la freccia in alto invece di abbandonare: resta salvata."
 

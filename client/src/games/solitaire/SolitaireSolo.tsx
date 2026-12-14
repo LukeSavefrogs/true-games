@@ -225,8 +225,11 @@ function SolitaireSoloGame({ draw, resume, onChange }: GameProps) {
 
   /** Gives up: the game counts as lost, if it was played at all. */
   function giveUp() {
-    if (moved.current) finish({ ...state, over: 'lost' });
-    store(SAVED_KEY, null);
+    // A new game with no moves yet hasn't replaced the saved one: that stays.
+    if (moved.current) {
+      finish({ ...state, over: 'lost' });
+      store(SAVED_KEY, null);
+    }
     moved.current = false;
     onChange();
   }
