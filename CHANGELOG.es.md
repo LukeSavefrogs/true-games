@@ -78,7 +78,8 @@ y este proyecto sigue el [Versionado Semántico](https://semver.org/lang/es/spec
   datos aún se estaba despertando, la app se conectaba como invitado,
   sin juegos con estrella. Ahora el servidor lo vuelve a intentar antes
   de rendirse, y recupera la cuenta más tarde si no lo consigue; los
-  favoritos se vuelven a cargar tras un error y al volver a la app.
+  favoritos se vuelven a cargar tras un error y al volver a la app. Las
+  esperas se configuran con `DB_RETRY_DELAYS` y `DB_RECHECK_DELAYS`.
 
 ## [0.2.0] - 2026-12-14
 

@@ -78,7 +78,8 @@ e questo progetto segue il [Versionamento Semantico](https://semver.org/lang/it/
   database si stava ancora risvegliando, l'app si collegava come ospite,
   senza giochi con la stella. Ora il server riprova prima di arrendersi,
   e ritrova l'account più tardi se non ci riesce; i preferiti vengono
-  ricaricati dopo un errore e quando si torna nell'app.
+  ricaricati dopo un errore e quando si torna nell'app. Le attese si
+  impostano con `DB_RETRY_DELAYS` e `DB_RECHECK_DELAYS`.
 
 ## [0.2.0] - 2026-12-14
 

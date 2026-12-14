@@ -74,7 +74,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   database was still waking up, the app connected as a guest, with no
   starred games. The server now tries again before giving up, and finds
   the account later if it can't; the favorites are loaded again on
-  errors and when going back to the app.
+  errors and when going back to the app. The waits can be set with
+  `DB_RETRY_DELAYS` and `DB_RECHECK_DELAYS`.
 
 ## [0.2.0] - 2026-12-14
 
