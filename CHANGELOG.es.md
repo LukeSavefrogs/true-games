@@ -11,6 +11,9 @@ y este proyecto sigue el [Versionado Semántico](https://semver.org/lang/es/spec
 
 ### Añadido
 
+- **Maratón**: una serie al mejor de 3 o de 5 juegos distintos entre dos
+  jugadores, elegidos por turnos, en el mismo dispositivo o en línea, con
+  una bonificación para quien gana.
 - **Solitario Sfida**: una carrera de Klondike para dos con el mismo
   mazo, online o contra el ordenador, contrarreloj o hasta completar las
   4 escaleras.

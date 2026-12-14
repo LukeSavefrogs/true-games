@@ -11,6 +11,9 @@ e questo progetto segue il [Versionamento Semantico](https://semver.org/lang/it/
 
 ### Aggiunto
 
+- **Maratona**: una serie al meglio di 3 o di 5 giochi diversi tra due
+  giocatori, scelti a turno, sullo stesso dispositivo o online, con un
+  bonus per chi vince.
 - **Solitario Sfida**: una gara a Klondike in due con lo stesso mazzo,
   online o contro il computer, a tempo o fino a completare le 4 scale.
 - **Skin di Snake**: dieci skin per il serpente, ognuna sbloccata da una

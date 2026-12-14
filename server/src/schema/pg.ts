@@ -92,7 +92,7 @@ export const missionRewards = pgTable(
     playerId: text('player_id')
       .notNull()
       .references(() => players.id),
-    /** Mission id; daily ones carry their day (`daily:YYYY-MM-DD:…`). */
+    /** Mission id; daily ones carry their day (`daily:YYYY-MM-DD:…`). Other bonuses: `marathon:<uuid>`. */
     missionId: text('mission_id').notNull(),
     points: integer('points').notNull(),
     completedAt: text('completed_at').notNull(),

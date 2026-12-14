@@ -11,6 +11,9 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Added
 
+- **Marathon**: a best-of-3 or best-of-5 series of different games between
+  two players, picked in turn, on one device or online, with a bonus for
+  the winner.
 - **Solitario Sfida**: a Klondike race for two on the same shuffled deck,
   online or against the computer, timed or until the 4 foundations are
   done.
