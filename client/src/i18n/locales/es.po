@@ -3848,7 +3848,7 @@ msgid "Carte calate"
 msgstr "Cartas bajadas"
 
 #: src/games/burraco/BurracoTable.tsx:232
-#: src/games/index.ts:348
+#: src/games/index.ts:334
 msgid "Burraco"
 msgstr "Burraco"
 
@@ -4158,7 +4158,7 @@ msgid "Singolo 5"
 msgstr "Un 5"
 
 #: src/games/farkle/FarkleCombos.tsx:17
-#: src/games/index.ts:137
+#: src/games/index.ts:139
 msgid "Tris"
 msgstr "Tres en raya"
 
@@ -4700,34 +4700,34 @@ msgstr "Tiempo para la palabra"
 msgid "{found}/{total} lettere · {misses} errori"
 msgstr "{found}/{total} letras · {misses} errores"
 
-#: src/games/index.ts:140
+#: src/games/index.ts:142
 msgid "Tre in fila e hai vinto."
 msgstr "Tres en línea y has ganado."
 
-#: src/games/index.ts:141
-#: src/games/index.ts:219
-#: src/games/index.ts:245
-#: src/games/index.ts:259
-#: src/games/index.ts:272
-#: src/games/index.ts:285
-#: src/games/index.ts:300
-#: src/games/index.ts:339
+#: src/games/index.ts:143
+#: src/games/index.ts:215
+#: src/games/index.ts:239
+#: src/games/index.ts:252
+#: src/games/index.ts:264
+#: src/games/index.ts:276
+#: src/games/index.ts:290
+#: src/games/index.ts:326
 #: src/games/scopa/ScopaLocal.tsx:32
 msgid "2 giocatori"
 msgstr "2 jugadores"
 
-#: src/games/index.ts:150
+#: src/games/index.ts:151
 msgid "Ludo"
 msgstr "Ludo"
 
-#: src/games/index.ts:153
+#: src/games/index.ts:154
 msgid "Tira il dado e porta a casa le tue pedine."
 msgstr "Tira el dado y lleva tus fichas a casa."
 
-#: src/games/index.ts:154
+#: src/games/index.ts:155
 #: src/games/index.ts:167
-#: src/games/index.ts:232
-#: src/games/index.ts:313
+#: src/games/index.ts:227
+#: src/games/index.ts:302
 msgid "2–4 giocatori"
 msgstr "2–4 jugadores"
 
@@ -4739,150 +4739,150 @@ msgstr "Rubamazzo"
 msgid "Gioca la carta giusta e ruba il mazzetto agli altri."
 msgstr "Juega la carta adecuada y róbales el montón a los demás."
 
-#: src/games/index.ts:176
+#: src/games/index.ts:175
 msgid "Scopa"
 msgstr "Scopa"
 
-#: src/games/index.ts:179
+#: src/games/index.ts:178
 msgid "Prendi le carte dalla tavola e fai scopa."
 msgstr "Recoge las cartas de la mesa y haz escoba."
 
-#: src/games/index.ts:180
+#: src/games/index.ts:179
 msgid "2 o 4 giocatori"
 msgstr "2 o 4 jugadores"
 
-#: src/games/index.ts:189
+#: src/games/index.ts:187
 msgid "Briscola"
 msgstr "Briscola"
 
-#: src/games/index.ts:192
+#: src/games/index.ts:190
 msgid "Il classico con le carte italiane: supera i 60 punti."
 msgstr "El clásico con cartas italianas: supera los 60 puntos."
 
-#: src/games/index.ts:193
-#: src/games/index.ts:352
+#: src/games/index.ts:191
+#: src/games/index.ts:338
 msgid "2 o 4 giocatori (a coppie)"
 msgstr "2 o 4 jugadores (por parejas)"
 
-#: src/games/index.ts:202
+#: src/games/index.ts:199
 msgid "Scartino"
 msgstr "Scartino"
 
-#: src/games/index.ts:205
+#: src/games/index.ts:202
 msgid "Scarta per colore o numero e grida «Scartino!»."
 msgstr "Descarta por color o número y grita «¡Scartino!»."
 
-#: src/games/index.ts:206
+#: src/games/index.ts:203
 msgid "2–6 giocatori"
 msgstr "2–6 jugadores"
 
-#: src/games/index.ts:215
+#: src/games/index.ts:211
 msgid "L'Impiccato"
 msgstr "El ahorcado"
 
-#: src/games/index.ts:218
+#: src/games/index.ts:214
 msgid "Indovina la parola prima che l’omino sia completo."
 msgstr "Adivina la palabra antes de que el muñeco esté completo."
 
-#: src/games/index.ts:228
+#: src/games/index.ts:223
 msgid "Kaboo"
 msgstr "Kaboo"
 
-#: src/games/index.ts:231
+#: src/games/index.ts:226
 msgid "Ricorda le tue carte coperte e grida «Kaboo!» col totale più basso."
 msgstr "Recuerda tus cartas boca abajo y grita «¡Kaboo!» con el total más bajo."
 
-#: src/games/index.ts:241
+#: src/games/index.ts:235
 msgid "Sasso, Carta, Forbice"
 msgstr "Piedra, Papel o Tijera"
 
-#: src/games/index.ts:244
+#: src/games/index.ts:238
 msgid "Sfida lampo: scegli in segreto e scopri chi vince."
 msgstr "Duelo relámpago: elige en secreto y descubre quién gana."
 
-#: src/games/index.ts:255
+#: src/games/index.ts:248
 msgid "Forza Quattro"
 msgstr "Cuatro en Raya"
 
-#: src/games/index.ts:258
+#: src/games/index.ts:251
 msgid "Fai cadere i dischi e mettine quattro in fila."
 msgstr "Deja caer las fichas y pon cuatro en línea."
 
-#: src/games/index.ts:268
+#: src/games/index.ts:260
 msgid "Battaglia Navale"
 msgstr "Batalla Naval"
 
-#: src/games/index.ts:271
+#: src/games/index.ts:263
 msgid "Schiera la flotta tra le isole e affonda quella avversaria."
 msgstr "Despliega tu flota entre las islas y hunde la del rival."
 
-#: src/games/index.ts:281
+#: src/games/index.ts:272
 msgid "Memory"
 msgstr "Memory"
 
-#: src/games/index.ts:284
+#: src/games/index.ts:275
 msgid "Scopri due carte alla volta e trova più coppie dell'avversario."
 msgstr "Descubre dos cartas a la vez y encuentra más parejas que tu rival."
 
-#: src/games/index.ts:296
+#: src/games/index.ts:286
 msgid "Air Hockey"
 msgstr "Air Hockey"
 
-#: src/games/index.ts:299
+#: src/games/index.ts:289
 msgid "Sfida lampo in tempo reale: tira forte e difendi la porta."
 msgstr "Duelo relámpago en tiempo real: tira fuerte y defiende tu portería."
 
-#: src/games/index.ts:309
+#: src/games/index.ts:298
 msgid "Farkle"
 msgstr "Farkle"
 
-#: src/games/index.ts:312
+#: src/games/index.ts:301
 msgid "Lancia sei dadi, metti da parte i punti e sappi quando fermarti."
 msgstr "Tira seis dados, aparta los puntos y sabe cuándo parar."
 
-#: src/games/index.ts:322
+#: src/games/index.ts:310
 msgid "Solitario Sfida"
 msgstr "Solitario Desafío"
 
-#: src/games/index.ts:325
+#: src/games/index.ts:313
 msgid "Stesso mazzo, stesso tempo: chi chiude prima le 4 scale?"
 msgstr "Mismo mazo, mismo tiempo: ¿quién completa antes las 4 escaleras?"
 
-#: src/games/index.ts:326
+#: src/games/index.ts:314
 msgid "1 o 2 giocatori"
 msgstr "1 o 2 jugadores"
 
-#: src/games/index.ts:335
+#: src/games/index.ts:322
 msgid "Dama Italiana"
 msgstr "Damas italianas"
 
-#: src/games/index.ts:338
+#: src/games/index.ts:325
 msgid "Muovi in diagonale, cattura le pedine avversarie e fai dama."
 msgstr "Mueve en diagonal, captura los peones del rival y corona dama."
 
-#: src/games/index.ts:351
+#: src/games/index.ts:337
 msgid "Cala scale e tris, fai burraco e chiudi con il pozzetto."
 msgstr "Baja escaleras y tríos, haz burraco y cierra con el pozzetto."
 
-#: src/games/index.ts:362
+#: src/games/index.ts:347
 msgid "Snake"
 msgstr "Snake"
 
-#: src/games/index.ts:365
+#: src/games/index.ts:350
 msgid "Guida il serpente, mangia la frutta e batti il record."
 msgstr "Guía a la serpiente, come la fruta y bate tu récord."
 
-#: src/games/index.ts:366
-#: src/games/index.ts:379
+#: src/games/index.ts:351
+#: src/games/index.ts:363
 msgid "1 giocatore"
 msgstr "1 jugador"
 
-#: src/games/index.ts:375
+#: src/games/index.ts:359
 #: src/games/suspended.ts:33
 msgid "Sudoku"
 msgstr "Sudoku"
 
-#: src/games/index.ts:378
+#: src/games/index.ts:362
 msgid "Riempi la griglia con i numeri da 1 a 9, senza ripetizioni."
 msgstr "Llena la cuadrícula con los números del 1 al 9, sin repetir."
 
