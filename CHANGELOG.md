@@ -11,6 +11,9 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Added
 
+- **Solitario Sfida**: a Klondike race for two on the same shuffled deck,
+  online or against the computer, timed or until the 4 foundations are
+  done.
 - **Snake skins**: ten skins for the snake, each unlocked by one of
   Snake's own missions (no points), and picked from the new "Skin" button.
 - **Farkle**: new dice game for 2–4 players, online, on one device or
