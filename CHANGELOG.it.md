@@ -16,7 +16,8 @@ e questo progetto segue il [Versionamento Semantico](https://semver.org/lang/it/
   estremità libere sono evidenziate, la fila gira da sola al bordo del
   tavolo e chi resta senza tessere (o ha meno pallini quando nessuno può
   giocare) prende i pallini degli avversari. A mano secca o a 50 o 100
-  punti, con o senza un tempo per mossa.
+  punti, con o senza un tempo per mossa. L'ultima mano, con le tessere
+  di tutti, è nel pulsante "Dettagli" della schermata finale.
 - Missioni in singolo legate a una difficoltà, con ricompense più alte:
   Sudoku risolti a livello Medio o superiore, Difficile o superiore e
   Master, partite e miglior punteggio a Snake a velocità Medio o
