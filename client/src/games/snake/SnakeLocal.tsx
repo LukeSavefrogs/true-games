@@ -330,6 +330,7 @@ function SnakeGame({ speed, controls, skin, onControls, onFinish, onChange }: Ga
         {state.over && (
           <div className="snake-end">
             <EndScreen
+              inline
               outcome={newRecord ? 'win' : 'loss'}
               title={newRecord ? t`Nuovo record!` : t`Partita finita`}
               detail={plural(state.eaten, { one: 'Hai mangiato # frutto', other: 'Hai mangiato # frutti' })}

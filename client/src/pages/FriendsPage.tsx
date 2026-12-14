@@ -6,7 +6,7 @@ import { Link } from 'react-router';
 import { Avatar } from '../components/Avatar';
 import { ChallengeDialog } from '../components/ChallengeDialog';
 import { LevelBadge } from '../components/Level';
-import { byPresence, PresenceTag } from '../components/PresenceTag';
+import { byPresence, invitable, PresenceTag } from '../components/PresenceTag';
 import { tError } from '../i18n';
 import { useAccount } from '../net/account';
 import { answerFriend, askFriend, removeFriend, searchUsers, useFriends } from '../net/friends';
@@ -156,8 +156,8 @@ export function FriendsPage() {
             >
               <button
                 className="btn small primary"
-                disabled={f.status !== 'online'}
-                title={f.status === 'online' ? undefined : f.status === 'playing' ? t`Sta già giocando` : t`Non è online`}
+                disabled={!invitable(f.status)}
+                title={invitable(f.status) ? undefined : f.status === 'playing' ? t`Sta già giocando` : t`Non è online`}
                 onClick={() => setChallenge(f)}
               >
                 <Swords size={16} /> {t`Invita / Sfida`}

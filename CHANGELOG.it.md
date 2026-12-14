@@ -87,6 +87,17 @@ e questo progetto segue il [Versionamento Semantico](https://semver.org/lang/it/
 
 ### Modificato
 
+- L'esito di fine partita ora compare sopra il tavolo, senza scorrere,
+  in tutti i giochi. La sua freccia lo riduce a una pillola in basso per
+  guardare il tavolo, e un tocco sulla pillola lo riapre. In Scopa i
+  punti finali sono nel suo pulsante "Dettagli".
+- Gli amici ti vedono **In partita** anche mentre giochi contro il
+  computer, da solo (Snake, Sudoku, Solitario) o sullo stesso
+  dispositivo, non solo nelle stanze online, fino alla schermata di fine
+  o all'uscita dal gioco. Nel frattempo puoi comunque ricevere inviti a
+  una partita online.
+- L'app viene pubblicata su Render solo quando esce una nuova release
+  su GitHub, non più a ogni push su `main`.
 - Una partita di Sudoku o Solitario lasciata a metà finisce come persa
   quando giochi a un altro gioco (dopo averti chiesto conferma), e conta
   subito per le missioni:
@@ -99,6 +110,10 @@ e questo progetto segue il [Versionamento Semantico](https://semver.org/lang/it/
 
 ### Corretto
 
+- L'Impiccato sul telefono: le parole lunghe non allargano più la
+  pagina e non lasciano una striscia vuota a destra. Le lettere si
+  rimpiccioliscono per starci, e una parola troppo lunga anche così va
+  a capo, con un ↵ a fine riga per non confonderla con due parole.
 - Finestra «Invita amici» (#125): i nomi degli amici erano centrati
   invece che accanto all'avatar, sopra il loro stato. Ora le finestre
   tengono il testo allineato a sinistra ovunque si aprano.
