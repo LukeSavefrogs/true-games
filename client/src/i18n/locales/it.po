@@ -2206,16 +2206,19 @@ msgstr "Completa una missione"
 
 #: src/games/airhockey/AirHockeyLocal.tsx:23
 #: src/games/kaboo/KabooLocal.tsx:25
+#: src/games/snake/SnakeLocal.tsx:32
 msgid "Facile"
 msgstr "Facile"
 
 #: src/games/airhockey/AirHockeyLocal.tsx:24
 #: src/games/kaboo/KabooLocal.tsx:25
+#: src/games/snake/SnakeLocal.tsx:33
 msgid "Medio"
 msgstr "Medio"
 
 #: src/games/airhockey/AirHockeyLocal.tsx:25
 #: src/games/kaboo/KabooLocal.tsx:25
+#: src/games/snake/SnakeLocal.tsx:34
 msgid "Difficile"
 msgstr "Difficile"
 
@@ -2243,6 +2246,7 @@ msgstr "Difficoltà"
 #: src/games/hangman/HangmanLocal.tsx:38
 #: src/games/memory/MemoryLocal.tsx:60
 #: src/games/rps/RpsLocal.tsx:25
+#: src/games/snake/SnakeLocal.tsx:94
 msgid "Inizia"
 msgstr "Inizia"
 
@@ -3147,138 +3151,150 @@ msgstr "Tempo per la parola"
 msgid "{found}/{total} lettere · {misses} errori"
 msgstr "{found}/{total} lettere · {misses} errori"
 
-#: src/games/index.ts:101
+#: src/games/index.ts:118
 msgid "Tris"
 msgstr "Tris"
 
-#: src/games/index.ts:104
+#: src/games/index.ts:121
 msgid "Tre in fila e hai vinto."
 msgstr "Tre in fila e hai vinto."
 
-#: src/games/index.ts:105
-#: src/games/index.ts:183
-#: src/games/index.ts:209
-#: src/games/index.ts:223
-#: src/games/index.ts:236
-#: src/games/index.ts:249
-#: src/games/index.ts:264
+#: src/games/index.ts:122
+#: src/games/index.ts:200
+#: src/games/index.ts:226
+#: src/games/index.ts:240
+#: src/games/index.ts:253
+#: src/games/index.ts:266
+#: src/games/index.ts:281
 #: src/games/scopa/ScopaLocal.tsx:28
 msgid "2 giocatori"
 msgstr "2 giocatori"
 
-#: src/games/index.ts:114
+#: src/games/index.ts:131
 msgid "Ludo"
 msgstr "Ludo"
 
-#: src/games/index.ts:117
+#: src/games/index.ts:134
 msgid "Tira il dado e porta a casa le tue pedine."
 msgstr "Tira il dado e porta a casa le tue pedine."
 
-#: src/games/index.ts:118
-#: src/games/index.ts:131
-#: src/games/index.ts:196
+#: src/games/index.ts:135
+#: src/games/index.ts:148
+#: src/games/index.ts:213
 msgid "2–4 giocatori"
 msgstr "2–4 giocatori"
 
-#: src/games/index.ts:127
+#: src/games/index.ts:144
 msgid "Rubamazzo"
 msgstr "Rubamazzo"
 
-#: src/games/index.ts:130
+#: src/games/index.ts:147
 msgid "Gioca la carta giusta e ruba il mazzetto agli altri."
 msgstr "Gioca la carta giusta e ruba il mazzetto agli altri."
 
-#: src/games/index.ts:140
+#: src/games/index.ts:157
 msgid "Scopa"
 msgstr "Scopa"
 
-#: src/games/index.ts:143
+#: src/games/index.ts:160
 msgid "Prendi le carte dalla tavola e fai scopa."
 msgstr "Prendi le carte dalla tavola e fai scopa."
 
-#: src/games/index.ts:144
+#: src/games/index.ts:161
 msgid "2 o 4 giocatori"
 msgstr "2 o 4 giocatori"
 
-#: src/games/index.ts:153
+#: src/games/index.ts:170
 msgid "Briscola"
 msgstr "Briscola"
 
-#: src/games/index.ts:156
+#: src/games/index.ts:173
 msgid "Il classico con le carte italiane: supera i 60 punti."
 msgstr "Il classico con le carte italiane: supera i 60 punti."
 
-#: src/games/index.ts:157
+#: src/games/index.ts:174
 msgid "2 o 4 giocatori (a coppie)"
 msgstr "2 o 4 giocatori (a coppie)"
 
-#: src/games/index.ts:166
+#: src/games/index.ts:183
 msgid "Scartino"
 msgstr "Scartino"
 
-#: src/games/index.ts:169
+#: src/games/index.ts:186
 msgid "Scarta per colore o numero e grida «Scartino!»."
 msgstr "Scarta per colore o numero e grida «Scartino!»."
 
-#: src/games/index.ts:170
+#: src/games/index.ts:187
 msgid "2–6 giocatori"
 msgstr "2–6 giocatori"
 
-#: src/games/index.ts:179
+#: src/games/index.ts:196
 msgid "L'Impiccato"
 msgstr "L'Impiccato"
 
-#: src/games/index.ts:182
+#: src/games/index.ts:199
 msgid "Indovina la parola prima che l’omino sia completo."
 msgstr "Indovina la parola prima che l’omino sia completo."
 
-#: src/games/index.ts:192
+#: src/games/index.ts:209
 msgid "Kaboo"
 msgstr "Kaboo"
 
-#: src/games/index.ts:195
+#: src/games/index.ts:212
 msgid "Ricorda le tue carte coperte e grida «Kaboo!» col totale più basso."
 msgstr "Ricorda le tue carte coperte e grida «Kaboo!» col totale più basso."
 
-#: src/games/index.ts:205
+#: src/games/index.ts:222
 msgid "Sasso, Carta, Forbice"
 msgstr "Sasso, Carta, Forbice"
 
-#: src/games/index.ts:208
+#: src/games/index.ts:225
 msgid "Sfida lampo: scegli in segreto e scopri chi vince."
 msgstr "Sfida lampo: scegli in segreto e scopri chi vince."
 
-#: src/games/index.ts:219
+#: src/games/index.ts:236
 msgid "Forza Quattro"
 msgstr "Forza Quattro"
 
-#: src/games/index.ts:222
+#: src/games/index.ts:239
 msgid "Fai cadere i dischi e mettine quattro in fila."
 msgstr "Fai cadere i dischi e mettine quattro in fila."
 
-#: src/games/index.ts:232
+#: src/games/index.ts:249
 msgid "Battaglia Navale"
 msgstr "Battaglia Navale"
 
-#: src/games/index.ts:235
+#: src/games/index.ts:252
 msgid "Schiera la flotta tra le isole e affonda quella avversaria."
 msgstr "Schiera la flotta tra le isole e affonda quella avversaria."
 
-#: src/games/index.ts:245
+#: src/games/index.ts:262
 msgid "Memory"
 msgstr "Memory"
 
-#: src/games/index.ts:248
+#: src/games/index.ts:265
 msgid "Scopri due carte alla volta e trova più coppie dell'avversario."
 msgstr "Scopri due carte alla volta e trova più coppie dell'avversario."
 
-#: src/games/index.ts:260
+#: src/games/index.ts:277
 msgid "Air Hockey"
 msgstr "Air Hockey"
 
-#: src/games/index.ts:263
+#: src/games/index.ts:280
 msgid "Sfida lampo in tempo reale: tira forte e difendi la porta."
 msgstr "Sfida lampo in tempo reale: tira forte e difendi la porta."
+
+#: src/games/index.ts:291
+msgid "Snake"
+msgstr "Snake"
+
+#: src/games/index.ts:294
+msgid "Guida il serpente, mangia la frutta e batti il record."
+msgstr "Guida il serpente, mangia la frutta e batti il record."
+
+#: src/games/index.ts:295
+msgid "1 giocatore"
+msgstr "1 giocatore"
 
 #: src/games/kaboo/KabooCard.tsx:10
 msgid "cuori"
@@ -4225,13 +4241,14 @@ msgid "Tavolo vuoto"
 msgstr "Tavolo vuoto"
 
 #: src/games/rubamazzo/RubamazzoTable.tsx:260
+#: src/games/snake/SnakeLocal.tsx:273
+msgid "Partita finita"
+msgstr "Partita finita"
+
+#: src/games/rubamazzo/RubamazzoTable.tsx:260
 #: src/games/scopa/ScopaTable.tsx:186
 msgid "Nessuna carta"
 msgstr "Nessuna carta"
-
-#: src/games/rubamazzo/RubamazzoTable.tsx:260
-msgid "Partita finita"
-msgstr "Partita finita"
 
 #: src/games/scartino/ScartinoCard.tsx:9
 msgid "viola"
@@ -4746,6 +4763,151 @@ msgstr "Punti: più di 20 carte, più di 5 denari, settebello, primiera (serve a
 msgid "Punti: più di 20 carte, più di 5 denari, settebello, primiera (serve almeno una carta per seme) e ogni scopa. Vince chi arriva per primo a {target}; se si è pari si continua."
 msgstr "Punti: più di 20 carte, più di 5 denari, settebello, primiera (serve almeno una carta per seme) e ogni scopa. Vince chi arriva per primo a {target}; se si è pari si continua."
 
+#: src/games/snake/SnakeLocal.tsx:31
+msgid "Classica"
+msgstr "Classica"
+
+#: src/games/snake/SnakeLocal.tsx:38
+msgid "Si parte piano e il serpente accelera a ogni frutto."
+msgstr "Si parte piano e il serpente accelera a ogni frutto."
+
+#: src/games/snake/SnakeLocal.tsx:39
+msgid "Velocità lenta e costante per tutta la partita."
+msgstr "Velocità lenta e costante per tutta la partita."
+
+#: src/games/snake/SnakeLocal.tsx:40
+msgid "Velocità media e costante per tutta la partita."
+msgstr "Velocità media e costante per tutta la partita."
+
+#: src/games/snake/SnakeLocal.tsx:41
+msgid "Velocità alta e costante per tutta la partita."
+msgstr "Velocità alta e costante per tutta la partita."
+
+#: src/games/snake/SnakeLocal.tsx:75
+msgid "Partita in solitaria"
+msgstr "Partita in solitaria"
+
+#: src/games/snake/SnakeLocal.tsx:76
+#: src/games/snake/SnakeLocal.tsx:77
+msgid "Velocità"
+msgstr "Velocità"
+
+#: src/games/snake/SnakeLocal.tsx:85
+#: src/games/snake/SnakeLocal.tsx:106
+msgid "Comandi"
+msgstr "Comandi"
+
+#: src/games/snake/SnakeLocal.tsx:104
+msgid "Swipe"
+msgstr "Swipe"
+
+#: src/games/snake/SnakeLocal.tsx:104
+msgid "Tasti"
+msgstr "Tasti"
+
+#: src/games/snake/SnakeLocal.tsx:251
+msgid "Frutta"
+msgstr "Frutta"
+
+#: src/games/snake/SnakeLocal.tsx:254
+msgid "Record"
+msgstr "Record"
+
+#: src/games/snake/SnakeLocal.tsx:256
+#: src/games/snake/SnakeLocal.tsx:256
+msgid "Attiva l'audio"
+msgstr "Attiva l'audio"
+
+#: src/games/snake/SnakeLocal.tsx:256
+#: src/games/snake/SnakeLocal.tsx:256
+msgid "Disattiva l'audio"
+msgstr "Disattiva l'audio"
+
+#: src/games/snake/SnakeLocal.tsx:273
+msgid "Nuovo record!"
+msgstr "Nuovo record!"
+
+#. placeholder {0}: state.eaten
+#: src/games/snake/SnakeLocal.tsx:274
+msgid "{0, plural, one {Hai mangiato # frutto} other {Hai mangiato # frutti}}"
+msgstr "{0, plural, one {Hai mangiato # frutto} other {Hai mangiato # frutti}}"
+
+#: src/games/snake/SnakeLocal.tsx:278
+msgid "Cambia velocità"
+msgstr "Cambia velocità"
+
+#: src/games/snake/SnakeLocal.tsx:287
+msgid "Direzione"
+msgstr "Direzione"
+
+#: src/games/snake/SnakeLocal.tsx:288
+msgid "Su"
+msgstr "Su"
+
+#: src/games/snake/SnakeLocal.tsx:289
+msgid "Sinistra"
+msgstr "Sinistra"
+
+#: src/games/snake/SnakeLocal.tsx:290
+msgid "Destra"
+msgstr "Destra"
+
+#: src/games/snake/SnakeLocal.tsx:291
+msgid "Giù"
+msgstr "Giù"
+
+#: src/games/snake/SnakeLocal.tsx:297
+msgid "1 giocatore · Punti solo con le missioni"
+msgstr "1 giocatore · Punti solo con le missioni"
+
+#: src/games/snake/SnakeLocal.tsx:299
+msgid "Scorri sull'arena o usa le frecce per partire"
+msgstr "Scorri sull'arena o usa le frecce per partire"
+
+#: src/games/snake/SnakeLocal.tsx:300
+msgid "Premi una freccia per partire"
+msgstr "Premi una freccia per partire"
+
+#: src/games/snake/SnakeRules.tsx:29
+msgid "Guidare il serpente per mangiare più frutta possibile e battere il proprio record."
+msgstr "Guidare il serpente per mangiare più frutta possibile e battere il proprio record."
+
+#: src/games/snake/SnakeRules.tsx:33
+msgid "Il serpente avanza da solo: tu scegli solo la direzione. Ogni frutto mangiato lo allunga di un pezzo. Sull'arena ci sono al massimo {SNAKE_MAX_FRUITS} frutti alla volta, scelti tra ciliegia, mela rossa, mela verde, fragola e banana."
+msgstr "Il serpente avanza da solo: tu scegli solo la direzione. Ogni frutto mangiato lo allunga di un pezzo. Sull'arena ci sono al massimo {SNAKE_MAX_FRUITS} frutti alla volta, scelti tra ciliegia, mela rossa, mela verde, fragola e banana."
+
+#: src/games/snake/SnakeRules.tsx:39
+msgid "Mangiando un frutto il serpente cresce di un pezzo."
+msgstr "Mangiando un frutto il serpente cresce di un pezzo."
+
+#: src/games/snake/SnakeRules.tsx:49
+msgid "Prima della partita si sceglie la velocità:"
+msgstr "Prima della partita si sceglie la velocità:"
+
+#: src/games/snake/SnakeRules.tsx:52
+msgid "<0>Classica</0>: si parte piano e il serpente accelera a ogni frutto."
+msgstr "<0>Classica</0>: si parte piano e il serpente accelera a ogni frutto."
+
+#: src/games/snake/SnakeRules.tsx:57
+msgid "<0>Facile</0>, <1>Medio</1> e <2>Difficile</2>: la velocità resta la stessa per tutta la partita."
+msgstr "<0>Facile</0>, <1>Medio</1> e <2>Difficile</2>: la velocità resta la stessa per tutta la partita."
+
+#: src/games/snake/SnakeRules.tsx:63
+msgid "Con <0>Swipe</0> si scorre il dito sull'arena (o si usano le frecce della tastiera), che occupa tutto lo schermo; con <1>Tasti</1> compaiono quattro piccole frecce sotto l'arena."
+msgstr "Con <0>Swipe</0> si scorre il dito sull'arena (o si usano le frecce della tastiera), che occupa tutto lo schermo; con <1>Tasti</1> compaiono quattro piccole frecce sotto l'arena."
+
+#: src/games/snake/SnakeRules.tsx:72
+msgid "La partita finisce quando la testa urta un bordo dell'arena o il corpo del serpente."
+msgstr "La partita finisce quando la testa urta un bordo dell'arena o il corpo del serpente."
+
+#: src/games/snake/SnakeRules.tsx:73
+msgid "La testa sbatte contro il bordo: partita finita."
+msgstr "La testa sbatte contro il bordo: partita finita."
+
+#: src/games/snake/SnakeRules.tsx:77
+msgid "Ogni frutto vale un punto: se ne mangi più del tuo <0>record</0>, il nuovo record resta salvato su questo dispositivo. È un gioco per un giocatore: le partite non danno punti in classifica, che si guadagnano solo con le missioni."
+msgstr "Ogni frutto vale un punto: se ne mangi più del tuo <0>record</0>, il nuovo record resta salvato su questo dispositivo. È un gioco per un giocatore: le partite non danno punti in classifica, che si guadagnano solo con le missioni."
+
 #: src/games/tris/TrisBoard.tsx:7
 msgid "croce"
 msgstr "croce"
@@ -4997,49 +5159,61 @@ msgstr "Sullo stesso dispositivo"
 msgid "Contro il computer"
 msgstr "Contro il computer"
 
-#: src/pages/GamePage.tsx:35
+#: src/pages/GamePage.tsx:19
+msgid "Gioca"
+msgstr "Gioca"
+
+#: src/pages/GamePage.tsx:36
 msgid "Gioco non trovato."
 msgstr "Gioco non trovato."
 
-#: src/pages/GamePage.tsx:71
+#: src/pages/GamePage.tsx:72
+msgid "Gioca da solo"
+msgstr "Gioca da solo"
+
+#: src/pages/GamePage.tsx:72
 msgid "Gioca offline"
 msgstr "Gioca offline"
 
-#: src/pages/GamePage.tsx:84
+#: src/pages/GamePage.tsx:83
+msgid "Gioco per un giocatore: le partite non assegnano punti, che si guadagnano solo con le missioni."
+msgstr "Gioco per un giocatore: le partite non assegnano punti, che si guadagnano solo con le missioni."
+
+#: src/pages/GamePage.tsx:91
 msgid "Gioca online"
 msgstr "Gioca online"
 
-#: src/pages/GamePage.tsx:87
+#: src/pages/GamePage.tsx:94
 msgid "Le partite online assegnano punti in base alla durata: vittoria da {winMin} a {winMax}, pareggio da {drawMin} a {drawMax}, sconfitta fino a {lossMax}."
 msgstr "Le partite online assegnano punti in base alla durata: vittoria da {winMin} a {winMax}, pareggio da {drawMin} a {drawMax}, sconfitta fino a {lossMax}."
 
 #. placeholder {0}: account.username
-#: src/pages/GamePage.tsx:91
+#: src/pages/GamePage.tsx:98
 msgid "Giochi come <0>{0}</0>"
 msgstr "Giochi come <0>{0}</0>"
 
-#: src/pages/GamePage.tsx:95
+#: src/pages/GamePage.tsx:102
 msgid "Il tuo nome"
 msgstr "Il tuo nome"
 
-#: src/pages/GamePage.tsx:100
+#: src/pages/GamePage.tsx:107
 msgid "Crea una stanza"
 msgstr "Crea una stanza"
 
-#: src/pages/GamePage.tsx:104
+#: src/pages/GamePage.tsx:111
 #: src/pages/WatchPage.tsx:124
 msgid "CODICE"
 msgstr "CODICE"
 
-#: src/pages/GamePage.tsx:111
+#: src/pages/GamePage.tsx:118
 msgid "Entra"
 msgstr "Entra"
 
-#: src/pages/GamePage.tsx:116
+#: src/pages/GamePage.tsx:123
 msgid "Guarda la partita su questo schermo, senza giocare"
 msgstr "Guarda la partita su questo schermo, senza giocare"
 
-#: src/pages/GamePage.tsx:120
+#: src/pages/GamePage.tsx:127
 #: src/pages/WatchPage.tsx:129
 msgid "Guarda"
 msgstr "Guarda"
