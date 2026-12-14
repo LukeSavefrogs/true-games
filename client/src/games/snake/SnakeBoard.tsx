@@ -1,5 +1,5 @@
 import type { SnakeDir, SnakeFruitKind, SnakeState } from '@veroplay/shared';
-import { useEffect, useRef, type ComponentType, type SVGProps } from 'react';
+import { useState, type ComponentType, type SVGProps } from 'react';
 // Noto Emoji by Google, Apache License 2.0: https://github.com/googlefonts/noto-emoji
 import Banana from '~icons/noto/banana';
 import Cherries from '~icons/noto/cherries';
@@ -32,12 +32,13 @@ export function SnakeBoard({ state, glideMs }: Props) {
   const glide = { transition: glideMs ? `transform ${glideMs}ms linear` : 'none' };
   // A segment that went through a wall jumps to the other side instead of
   // gliding back across the whole arena.
-  const before = useRef(body);
-  useEffect(() => {
-    before.current = body;
-  }, [body]);
+  // The previous body is kept in state (updated during render, as React
+  // suggests for values from the previous render), not read from a ref.
+  const [seen, setSeen] = useState({ body, before: body });
+  if (seen.body !== body) setSeen({ body, before: seen.body });
+  const before = seen.body === body ? seen.before : seen.body;
   const jumped = (i: number) => {
-    const from = before.current[i];
+    const from = before[i];
     return !!from && Math.abs(from.x - body[i].x) + Math.abs(from.y - body[i].y) > 1;
   };
   return (
