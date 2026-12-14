@@ -17,6 +17,15 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   edge of the table, and whoever goes out (or has the fewest pips when
   nobody can play) scores the opponents' pips. Single hand or to 50 or 100
   points, with or without a time limit per move.
+- New game: Farkle, the dice game for 2 to 4 players, online or on
+  the same device, also against the computer (three levels, up to three
+  opponents). Roll six dice, set aside the ones that score and choose
+  whether to bank the points or roll again, risking a Farkle. Hot Dice,
+  a last turn for everyone once someone reaches the target, a Quick
+  mode (4,000 points) and a Classic one (10,000 points, 500 in one turn
+  to get on the board), with or without a time limit. The table of
+  combinations beside the dice lights up the ones in the roll and shows
+  the points of the dice you pick.
 - Titles and avatar frames unlocked at levels 5, 10, 25, 50, 100, 250,
   500, 1000, 2500 and 5000, showier as the level grows. Pick any unlocked
   title and frame in the profile: they show in the profile, in the

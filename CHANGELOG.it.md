@@ -17,6 +17,15 @@ e questo progetto segue il [Versionamento Semantico](https://semver.org/lang/it/
   tavolo e chi resta senza tessere (o ha meno pallini quando nessuno può
   giocare) prende i pallini degli avversari. A mano secca o a 50 o 100
   punti, con o senza un tempo per mossa.
+- Nuovo gioco: Farkle, il gioco di dadi da 2 a 4 giocatori, online o
+  sullo stesso dispositivo, anche contro il computer (tre livelli, fino
+  a tre avversari). Lanci sei dadi, metti da parte quelli che fanno
+  punti e scegli se mettere in banca i punti o rilanciare, rischiando
+  il Farkle. Hot Dice, un ultimo turno per tutti quando qualcuno
+  raggiunge il traguardo, modalità Rapida (4.000 punti) e Classica
+  (10.000 punti, 500 in un turno per entrare in gioco), con o senza
+  limite di tempo. La tabella delle combinazioni accanto ai dadi
+  illumina quelle presenti nel lancio e mostra i punti dei dadi scelti.
 - Titoli e cornici per l'avatar sbloccati ai livelli 5, 10, 25, 50, 100,
   250, 500, 1000, 2500 e 5000, più vistosi man mano che il livello sale.
   Nel profilo scegli qualsiasi titolo e cornice sbloccati: compaiono nel

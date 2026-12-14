@@ -14,6 +14,7 @@ import {
 } from './games/battleship';
 import { briscola, briscolaCpuMove, briscolaView, type BriscolaState } from './games/briscola';
 import { domino, dominoCpuMove, dominoView, type DominoState } from './games/domino';
+import { farkle, farkleCpuMove, type FarkleLevel, type FarkleState } from './games/farkle';
 import { kaboo, kabooCpuMove, type KabooState } from './games/kaboo';
 import { forza4, forza4CpuMove, type Forza4State } from './games/forza4';
 import { ludo, ludoCpuMove, type LudoState } from './games/ludo';
@@ -146,6 +147,12 @@ const cases = [
     cards: (s: DominoState) => s.stock.length + s.hands.flat().length + (s.center ? 1 : 0) + s.left.length + s.right.length,
     total: 28,
   } satisfies Case<DominoState>,
+  {
+    game: farkle,
+    players: [2, 3, 4],
+    options: [{}, { mode: 'classic' }, { timer: 'turn20' }],
+    cpu: (s: FarkleState) => farkleCpuMove(s, (['facile', 'media', 'difficile'] as FarkleLevel[])[s.turn % 3]),
+  } satisfies Case<FarkleState>,
 ] as Case<unknown>[];
 
 describe.each(cases.map((c) => [c.game.id, c] as const))('%s played to the end', (_, c) => {
