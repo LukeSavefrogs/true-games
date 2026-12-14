@@ -1691,11 +1691,11 @@ msgstr "Volver a la partida"
 
 #: src/components/AudioSettings.tsx:9
 msgid "Attiva l'audio"
-msgstr "Activar el audio"
+msgstr "Activar el sonido"
 
 #: src/components/AudioSettings.tsx:9
 msgid "Disattiva l'audio"
-msgstr "Desactivar el audio"
+msgstr "Desactivar el sonido"
 
 #: src/components/AudioSettings.tsx:29
 msgid "Audio"
@@ -2278,7 +2278,7 @@ msgstr "Dificultad"
 #: src/games/hangman/HangmanLocal.tsx:38
 #: src/games/memory/MemoryLocal.tsx:60
 #: src/games/rps/RpsLocal.tsx:25
-#: src/games/snake/SnakeLocal.tsx:97
+#: src/games/snake/SnakeLocal.tsx:94
 msgid "Inizia"
 msgstr "Empezar"
 
@@ -4273,7 +4273,7 @@ msgid "Tavolo vuoto"
 msgstr "Mesa vacía"
 
 #: src/games/rubamazzo/RubamazzoTable.tsx:260
-#: src/games/snake/SnakeLocal.tsx:288
+#: src/games/snake/SnakeLocal.tsx:271
 msgid "Partita finita"
 msgstr "Partida terminada"
 
@@ -4825,78 +4825,68 @@ msgid "Velocità"
 msgstr "Velocidad"
 
 #: src/games/snake/SnakeLocal.tsx:88
-#: src/games/snake/SnakeLocal.tsx:109
+#: src/games/snake/SnakeLocal.tsx:106
 msgid "Comandi"
 msgstr "Controles"
 
-#: src/games/snake/SnakeLocal.tsx:107
+#: src/games/snake/SnakeLocal.tsx:104
 msgid "Swipe"
 msgstr "Deslizar"
 
-#: src/games/snake/SnakeLocal.tsx:107
+#: src/games/snake/SnakeLocal.tsx:104
 msgid "Tasti"
 msgstr "Botones"
 
-#: src/games/snake/SnakeLocal.tsx:266
+#: src/games/snake/SnakeLocal.tsx:251
 msgid "Frutta"
 msgstr "Fruta"
 
-#: src/games/snake/SnakeLocal.tsx:269
+#: src/games/snake/SnakeLocal.tsx:254
 msgid "Record"
 msgstr "Récord"
 
 #: src/games/snake/SnakeLocal.tsx:271
-#: src/games/snake/SnakeLocal.tsx:271
-msgid "Attiva l'audio"
-msgstr "Activar el sonido"
-
-#: src/games/snake/SnakeLocal.tsx:271
-#: src/games/snake/SnakeLocal.tsx:271
-msgid "Disattiva l'audio"
-msgstr "Desactivar el sonido"
-
-#: src/games/snake/SnakeLocal.tsx:288
 msgid "Nuovo record!"
 msgstr "¡Nuevo récord!"
 
 #. placeholder {0}: state.eaten
-#: src/games/snake/SnakeLocal.tsx:289
+#: src/games/snake/SnakeLocal.tsx:272
 msgid "{0, plural, one {Hai mangiato # frutto} other {Hai mangiato # frutti}}"
 msgstr "{0, plural, one {Has comido # fruta} other {Has comido # frutas}}"
 
-#: src/games/snake/SnakeLocal.tsx:293
+#: src/games/snake/SnakeLocal.tsx:276
 msgid "Cambia velocità"
 msgstr "Cambiar velocidad"
 
-#: src/games/snake/SnakeLocal.tsx:302
+#: src/games/snake/SnakeLocal.tsx:285
 msgid "Direzione"
 msgstr "Dirección"
 
-#: src/games/snake/SnakeLocal.tsx:303
+#: src/games/snake/SnakeLocal.tsx:286
 msgid "Su"
 msgstr "Arriba"
 
-#: src/games/snake/SnakeLocal.tsx:304
+#: src/games/snake/SnakeLocal.tsx:287
 msgid "Sinistra"
 msgstr "Izquierda"
 
-#: src/games/snake/SnakeLocal.tsx:305
+#: src/games/snake/SnakeLocal.tsx:288
 msgid "Destra"
 msgstr "Derecha"
 
-#: src/games/snake/SnakeLocal.tsx:306
+#: src/games/snake/SnakeLocal.tsx:289
 msgid "Giù"
 msgstr "Abajo"
 
-#: src/games/snake/SnakeLocal.tsx:313
+#: src/games/snake/SnakeLocal.tsx:296
 msgid "1 giocatore · Punti solo con le missioni"
 msgstr "1 jugador · Puntos solo con las misiones"
 
-#: src/games/snake/SnakeLocal.tsx:315
+#: src/games/snake/SnakeLocal.tsx:298
 msgid "Scorri sull'arena o usa le frecce per partire"
 msgstr "Desliza sobre la arena o usa las flechas para empezar"
 
-#: src/games/snake/SnakeLocal.tsx:316
+#: src/games/snake/SnakeLocal.tsx:299
 msgid "Premi una freccia per partire"
 msgstr "Pulsa una flecha para empezar"
 

@@ -3,14 +3,14 @@ import { Music, Volume2, VolumeX } from 'lucide-react';
 import type { ReactNode } from 'react';
 import { setAudioSettings, useAudioSettings } from '../audio';
 
-/** Speaker in the top bar: silences or restores every sound at once. */
-export function MuteButton() {
+/** Speaker in the top bar (and in some games): silences or restores every sound at once. */
+export function MuteButton({ className = '' }: { className?: string }) {
   const { muted } = useAudioSettings();
   const label = muted ? t`Attiva l'audio` : t`Disattiva l'audio`;
   return (
     <button
       type="button"
-      className="sound-toggle"
+      className={`sound-toggle ${className}`}
       aria-pressed={muted}
       aria-label={label}
       title={label}

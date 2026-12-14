@@ -93,6 +93,10 @@ const SOUNDS = {
   /** A card sliding: a short burst of band-passed noise. */
   card: (ctx, out, t) =>
     noise(ctx, out, t, { filter: 'bandpass', from: 3200 + Math.random() * 1200, to: 1400, q: 0.9, gain: 0.5, attack: 0.012, decay: 0.11 }),
+  /** Snake eats a fruit: a quick rising blip. */
+  eat: (ctx, out, t) => tone(ctx, out, t, { freq: 660, to: 990, type: 'triangle', gain: 0.2, decay: 0.09 }),
+  /** Snake crashes: a falling thud. */
+  crash: (ctx, out, t) => tone(ctx, out, t, { freq: 330, to: 90, type: 'triangle', gain: 0.25, decay: 0.45 }),
   /** Missed shot: a splash of water and a small plop. */
   splash: (ctx, out, t) => {
     tone(ctx, out, t, { freq: 700, to: 180, gain: 0.25, decay: 0.14 });
