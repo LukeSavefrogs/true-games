@@ -75,8 +75,15 @@
     {
       "idx": 10,
       "version": "7",
-      "when": 1797279891818,
-      "tag": "0010_add_game_releases",
+      "when": 1797280652978,
+      "tag": "0010_add_room_snapshots",
+      "breakpoints": true
+    },
+    {
+      "idx": 11,
+      "version": "7",
+      "when": 1797286043951,
+      "tag": "0011_add_game_releases",
       "breakpoints": true
     }
   ]

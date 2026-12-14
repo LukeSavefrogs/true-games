@@ -1,0 +1,155 @@
+import { t, ph } from '@lingui/core/macro';
+import {
+  domino,
+  dominoCpuMove,
+  dominoCurrent,
+  DOMINO_OPTIONS,
+  dominoOptions,
+  dominoRestartClock,
+  dominoSide,
+  dominoView,
+  type DominoMove,
+  type DominoState,
+  type GameOptions,
+  type PlayerId,
+} from '@veroplay/shared';
+import { useEffect, useState } from 'react';
+import type { LocalMode } from '..';
+import { CPU_DELAY_MS, useTurnGap } from '../../components/cards/turnGap';
+import { LocalEnd } from '../../components/EndScreen';
+import { GameOptionsForm } from '../../components/GameOptionsForm';
+import { TurnBanner } from '../../components/TurnBanner';
+import { DominoTable, sideColor, sideName, SummaryDialog, useSummary } from './DominoTable';
+
+/** Against the computer only: the hands are secret, so there is no game on one device. */
+export function DominoLocal(_: { mode: LocalMode }) {
+  const [count, setCount] = useState<2 | 4>(2);
+  const [rules, setRules] = useState<GameOptions>(() => ({ ...dominoOptions() }));
+  const [playing, setPlaying] = useState(false);
+
+  if (!playing) {
+    // "In 4 giocatori" only matters at a table of four.
+    const defs = count === 4 ? DOMINO_OPTIONS : DOMINO_OPTIONS.filter((o) => o.id !== 'teams');
+    return (
+      <div className="game-area">
+        <div className="card stack center dm-setup">
+          <h2>{t`Allenamento contro il computer`}</h2>
+          <div className="segmented" role="group" aria-label={t`Giocatori`}>
+            <button className={count === 2 ? 'active' : ''} onClick={() => setCount(2)}>
+              {t`1 contro 1`}
+            </button>
+            <button className={count === 4 ? 'active' : ''} onClick={() => setCount(4)}>
+              {t`4 giocatori`}
+            </button>
+          </div>
+          <GameOptionsForm defs={defs} values={rules} onChange={setRules} />
+          <button className="btn primary" onClick={() => setPlaying(true)}>
+            {t`Inizia`}
+          </button>
+          <p className="hint">
+            {t`Attacca le tessere con lo stesso numero delle estremità libere. Chi resta senza tessere vince la mano e prende i pallini degli avversari.`}
+          </p>
+        </div>
+      </div>
+    );
+  }
+  const ids = ['tu', ...Array.from({ length: count - 1 }, (_, i) => `cpu${i + 1}`)];
+  return <DominoLocalGame key={ids.join()} ids={ids} rules={rules} onChange={() => setPlaying(false)} />;
+}
+
+/** The side doesn't change between games, even if the seat does. */
+const sideKey = (s: DominoState, side: number) =>
+  s.players.filter((_, i) => dominoSide(s, i) === side).sort().join();
+
+function DominoLocalGame({ ids, rules, onChange }: { ids: PlayerId[]; rules: GameOptions; onChange: () => void }) {
+  const [round, setRound] = useState(0);
+  const [state, setState] = useState<DominoState>(() => domino.setup(ids, rules));
+  const [wins, setWins] = useState<Record<string, number>>({});
+  const [clock, setClock] = useState(0);
+
+  const isCpu = (id: PlayerId) => id.startsWith('cpu');
+  const nameOf = (id: PlayerId) => {
+    if (id === 'tu') return t`Tu`;
+    return ids.length > 2 ? t`CPU ${ph({ n: id.slice(3) })}` : t`CPU`;
+  };
+  const name = (seat: number) => nameOf(state.players[seat]);
+  const current = dominoCurrent(state);
+  const view = dominoView(state, 'tu');
+  const summary = useSummary(view.summary, true, state.winners !== null);
+  const settling = useTurnGap(view.turn);
+
+  function advance(next: DominoState) {
+    setState(next);
+    if (next.winners && !state.winners) {
+      for (const side of next.winners) {
+        const key = sideKey(next, side);
+        setWins((w) => ({ ...w, [key]: (w[key] ?? 0) + 1 }));
+      }
+    }
+  }
+
+  function play(move: DominoMove, player: PlayerId) {
+    const check = domino.checkMove(state, move, player);
+    if (check.ok) advance(domino.applyMove(state, check.move, player));
+  }
+
+  // The computers play after a pause, while the summary is closed.
+  useEffect(() => {
+    if (!current || !isCpu(current) || summary.open) return;
+    const timer = setTimeout(() => play(dominoCpuMove(dominoView(state, current)), current), CPU_DELAY_MS);
+    return () => clearTimeout(timer);
+  }, [state, current, summary.open]);
+
+  // Time limit: the move is played by itself.
+  useEffect(() => {
+    const at = domino.deadline!(state);
+    if (at === null || summary.open) return;
+    const timer = setTimeout(() => advance(domino.expire!(state, Date.now())), Math.max(0, at - Date.now()));
+    return () => clearTimeout(timer);
+  }, [state, summary.open]);
+
+  // The clock waited while the summary was open.
+  function closeSummary() {
+    summary.close();
+    setState((s) => dominoRestartClock(s, Date.now()));
+    setClock((c) => c + 1);
+  }
+
+  function rematch() {
+    const r = round + 1;
+    setRound(r);
+    setState(domino.setup([...ids.slice(r % ids.length), ...ids.slice(0, r % ids.length)], rules));
+  }
+
+  const result = domino.result(state);
+  const sides = state.pairs ? [0, 1] : state.players.map((_, i) => i);
+
+  return (
+    <div className="game-area">
+      <div className="scoreline">
+        <span>{t`Partite vinte`}</span>
+        {sides.map((side) => (
+          <span key={side}>
+            {sideName(view, name, side)}: <b>{wins[sideKey(state, side)] ?? 0}</b>
+          </span>
+        ))}
+      </div>
+      <DominoTable view={view} name={name} canPlay={current === 'tu' && !summary.open} onMove={(m) => play(m, 'tu')} clock={clock} />
+      {!summary.open && (
+        <TurnBanner
+          current={current}
+          you="tu"
+          name={nameOf}
+          color={(id) => sideColor(dominoSide(state, state.players.indexOf(id)))}
+          settling={settling}
+        />
+      )}
+      {summary.open && <SummaryDialog view={view} name={name} onClose={closeSummary} />}
+      {result && <LocalEnd result={result} name={nameOf} you="tu" onRematch={rematch} />}
+      <button className="btn" onClick={onChange}>
+        {t`Cambia avversari o regole`}
+      </button>
+      <p className="hint">{t`Le partite contro il computer non assegnano punti in classifica.`}</p>
+    </div>
+  );
+}

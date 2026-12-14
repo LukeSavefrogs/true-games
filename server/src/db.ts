@@ -95,7 +95,8 @@ export function connect(
 
 const conn = connect();
 const { db } = conn;
-const { players, results, soloResults, users, sessions, favorites, friendships, missionRewards, gameReleases } = conn.tables;
+const { players, results, soloResults, users, sessions, favorites, friendships, missionRewards, roomSnapshots, gameReleases } =
+  conn.tables;
 
 /** UTC date and time in SQLite format (`YYYY-MM-DD HH:MM:SS`), the same for all databases. */
 const now = () => new Date().toISOString().replace('T', ' ').slice(0, 19);
@@ -671,4 +672,43 @@ export async function addSession(tokenHash: string, userId: string) {
 
 export async function deleteSession(tokenHash: string) {
   await db.delete(sessions).where(eq(sessions.tokenHash, tokenHash));
+}
+
+/** Rooms saved longer ago than this are left over from an old shutdown: not restored. */
+const ROOM_SNAPSHOT_TTL_MS = 30 * 60_000;
+
+/** Saves the rooms of a server shutting down, for the next one. */
+export async function saveRooms(rooms: { code: string }[]) {
+  if (rooms.length === 0) return;
+  const savedAt = now();
+  await db.transaction(async (tx) => {
+    for (const room of rooms) {
+      const data = JSON.stringify(room);
+      await tx
+        .insert(roomSnapshots)
+        .values({ code: room.code, data, savedAt })
+        .onConflictDoUpdate({ target: roomSnapshots.code, set: { data, savedAt } });
+    }
+  });
+}
+
+/**
+ * Hands the saved rooms to `restore`, then deletes those it took (each is
+ * restored only once) and those too old: a room refused for now stays, to
+ * be tried again.
+ */
+export async function takeRooms(restore: (room: unknown) => boolean): Promise<{ restored: number; saved: number }> {
+  const rows = await db.select().from(roomSnapshots);
+  if (rows.length === 0) return { restored: 0, saved: 0 };
+  const oldest = new Date(Date.now() - ROOM_SNAPSHOT_TTL_MS).toISOString().replace('T', ' ').slice(0, 19);
+  const done = rows.filter((r) => {
+    if (r.savedAt < oldest) return true;
+    try {
+      return restore(JSON.parse(r.data));
+    } catch {
+      return true;
+    }
+  });
+  if (done.length > 0) await db.delete(roomSnapshots).where(inArray(roomSnapshots.code, done.map((r) => r.code)));
+  return { restored: done.filter((r) => r.savedAt >= oldest).length, saved: rows.length };
 }
