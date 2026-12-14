@@ -67,6 +67,10 @@ e questo progetto segue il [Versionamento Semantico](https://semver.org/lang/it/
 
 ### Modificato
 
+- Una partita di Sudoku o Solitario lasciata a metà finisce come persa
+  quando giochi a un altro gioco, e conta subito per le missioni:
+  altrimenti, ripresa molto dopo, poteva essere rifiutata e la vittoria
+  non contare.
 - Snake: dal 20° frutto mangiato i muri non sono più letali, il
   serpente li attraversa e rientra dal lato opposto; da lì si perde solo
   urtando il proprio corpo. Nessun avviso: la cornice dell'arena
