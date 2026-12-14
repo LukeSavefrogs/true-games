@@ -1,12 +1,13 @@
 import type { MessageDescriptor } from '@lingui/core';
 import { msg } from '@lingui/core/macro';
 import { MEMORY_REVEAL_MS, RPS_REVEAL_MS, type GameId, type PlayerId, type RoomView, type SoloGameId } from '@veroplay/shared';
-import { Brain, CircleDot, Club, Dice5, Disc3, Dices, GalleryHorizontalEnd, Grid3x3, GripHorizontal, HandGrab, Layers, LayoutGrid, PencilLine, Scissors, Ship, Hash, Spade, Worm, type LucideIcon } from 'lucide-react';
+import { Brain, CircleDot, Club, Crown, Dice5, Disc3, Dices, GalleryHorizontalEnd, Grid3x3, GripHorizontal, HandGrab, Layers, LayoutGrid, PencilLine, Scissors, Ship, Hash, Spade, Worm, type LucideIcon } from 'lucide-react';
 import type { ComponentType } from 'react';
 import airhockeyArt from '../assets/games/airhockey.webp';
 import battleshipArt from '../assets/games/battleship.webp';
 import briscolaArt from '../assets/games/briscola.webp';
 import dominoArt from '../assets/games/domino.webp';
+import damaArt from '../assets/games/dama.webp';
 import farkleArt from '../assets/games/farkle.webp';
 import forza4Art from '../assets/games/forza4.webp';
 import hangmanArt from '../assets/games/hangman.webp';
@@ -33,6 +34,9 @@ import { BriscolaRules } from './briscola/BriscolaRules';
 import { DominoLocal } from './domino/DominoLocal';
 import { DominoOnline } from './domino/DominoOnline';
 import { DominoRules } from './domino/DominoRules';
+import { DamaLocal } from './dama/DamaLocal';
+import { DamaOnline } from './dama/DamaOnline';
+import { DamaRules } from './dama/DamaRules';
 import { FarkleLocal } from './farkle/FarkleLocal';
 import { FarkleOnline } from './farkle/FarkleOnline';
 import { FarkleRules } from './farkle/FarkleRules';
@@ -325,6 +329,19 @@ const games: GameUi[] = [
     Local: SolitaireLocal,
     Online: SolitaireOnline,
     Rules: SolitaireRules,
+  },
+  {
+    id: 'dama',
+    name: msg`Dama Italiana`,
+    icon: Crown,
+    art: damaArt,
+    tagline: msg`Muovi in diagonale, cattura le pedine avversarie e fai dama.`,
+    players: msg`2 giocatori`,
+    addedAt: '2026-12-14T20:19:10+01:00',
+    localModes: ['local', 'cpu'],
+    Local: DamaLocal,
+    Online: DamaOnline,
+    Rules: DamaRules,
   },
   {
     id: 'snake',

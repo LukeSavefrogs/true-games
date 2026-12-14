@@ -12,6 +12,7 @@ import {
   type BattleshipLevel,
   type BattleshipState,
 } from './games/battleship';
+import { dama, damaCpuMove, type DamaState } from './games/dama';
 import { briscola, briscolaCpuMove, briscolaView, type BriscolaState } from './games/briscola';
 import { domino, dominoCpuMove, dominoView, type DominoState } from './games/domino';
 import { farkle, farkleCpuMove, type FarkleLevel, type FarkleState } from './games/farkle';
@@ -153,6 +154,12 @@ const cases = [
     options: [{}, { mode: 'classic' }, { timer: 'turn20' }],
     cpu: (s: FarkleState) => farkleCpuMove(s, (['facile', 'media', 'difficile'] as FarkleLevel[])[s.turn % 3]),
   } satisfies Case<FarkleState>,
+  {
+    game: dama,
+    players: [2],
+    options: [{}, { capture: 'free' }, { menTakeKings: true }, { timer: 'turn30' }],
+    cpu: (s: DamaState) => ({ path: damaCpuMove(s, s.turn ? 1 : 3, 0.2) }),
+  } satisfies Case<DamaState>,
 ] as Case<unknown>[];
 
 describe.each(cases.map((c) => [c.game.id, c] as const))('%s played to the end', (_, c) => {
