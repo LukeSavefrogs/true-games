@@ -111,6 +111,7 @@ export function BattleshipTable({ view, name, you, tagYou = false, canFire, onFi
             onCell={canFire ? onFire : undefined}
             canTap={(c) => !view.land[c] && !view.seas[target].shots.some((s) => s.cell === c)}
             label={t`Mare avversario`}
+            tone="attack"
             halo={current === view.players[own] ? COLORS[own] : undefined}
           />
           <Afloat sea={view.seas[target]} />

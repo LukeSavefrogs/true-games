@@ -4,7 +4,7 @@ import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import express from 'express';
 import { Server } from 'socket.io';
-import { isGameId, msg, type Ack, type ClientToServer, type FriendsView, type ServerToClient } from '@veroplay/shared';
+import { isCatalogGameId, msg, type Ack, type ClientToServer, type FriendsView, type ServerToClient } from '@veroplay/shared';
 import { authRouter, guestId, isValidToken, resolvePlayer } from './auth';
 import { ENVIRONMENT } from './env';
 import {
@@ -284,7 +284,7 @@ io.on('connection', (socket) => {
   });
 
   socket.on('catalog:favorite', async (p, ack) => {
-    if (!isGameId(p?.gameId) || typeof p?.favorite !== 'boolean') return reply(ack, { ok: false, error: msg('Gioco non valido') });
+    if (!isCatalogGameId(p?.gameId) || typeof p?.favorite !== 'boolean') return reply(ack, { ok: false, error: msg('Gioco non valido') });
     try {
       await setFavorite(playerId, p.gameId, p.favorite);
       reply(ack, { ok: true });

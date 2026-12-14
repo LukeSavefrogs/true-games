@@ -1,0 +1,123 @@
+import { describe, expect, it } from 'vitest';
+import {
+  SNAKE_COLS,
+  SNAKE_FRUITS,
+  SNAKE_MAX_FRUITS,
+  SNAKE_MAX_ROWS,
+  SNAKE_START_LENGTH,
+  snakeCanTurn,
+  snakeRows,
+  snakeSetup,
+  snakeStep,
+  snakeStepMs,
+  type SnakeState,
+} from './snake';
+
+/** Seeded random numbers (mulberry32), so the fruits are always the same. */
+function seeded(seed: number) {
+  return () => {
+    seed = (seed + 0x6d2b79f5) | 0;
+    let t = Math.imul(seed ^ (seed >>> 15), 1 | seed);
+    t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t;
+    return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+  };
+}
+
+const withFruits = (s: SnakeState, fruits: SnakeState['fruits']): SnakeState => ({ ...s, fruits });
+
+describe('snake', () => {
+  const start = snakeSetup(SNAKE_COLS, seeded(1));
+
+  it('starts in the middle row, going right, with three fruits of different kinds', () => {
+    expect(start.body).toHaveLength(SNAKE_START_LENGTH);
+    expect(start.body[0]).toEqual({ x: 4, y: 6 });
+    expect(start.dir).toBe('right');
+    expect(start.fruits).toHaveLength(SNAKE_MAX_FRUITS);
+    expect(new Set(start.fruits.map((f) => f.kind)).size).toBe(SNAKE_MAX_FRUITS);
+    for (const f of start.fruits) {
+      expect(SNAKE_FRUITS).toContain(f.kind);
+      expect(start.body.some((c) => c.x === f.x && c.y === f.y)).toBe(false);
+    }
+  });
+
+  it('moves one cell and keeps its length', () => {
+    const s = snakeStep(withFruits(start, []), 'right', seeded(2));
+    expect(s.body[0]).toEqual({ x: 5, y: 6 });
+    expect(s.body).toHaveLength(SNAKE_START_LENGTH);
+    expect(s.over).toBe(false);
+  });
+
+  it("can't turn back on itself", () => {
+    expect(snakeCanTurn('right', 'left')).toBe(false);
+    expect(snakeCanTurn('right', 'up')).toBe(true);
+    const s = snakeStep(withFruits(start, []), 'left');
+    expect(s.dir).toBe('right');
+    expect(s.body[0]).toEqual({ x: 5, y: 6 });
+  });
+
+  it('grows when it eats and puts a new fruit on the grid', () => {
+    const s = snakeStep(withFruits(start, [{ x: 5, y: 6, kind: 'banana' }]), 'right', seeded(3));
+    expect(s.body).toHaveLength(SNAKE_START_LENGTH + 1);
+    expect(s.eaten).toBe(1);
+    expect(s.fruits).toHaveLength(SNAKE_MAX_FRUITS);
+    expect(s.fruits.some((f) => f.x === 5 && f.y === 6)).toBe(false);
+  });
+
+  it('ends against a wall', () => {
+    let s = withFruits(start, []);
+    for (let i = 0; i < SNAKE_COLS && !s.over; i++) s = snakeStep(s, 'right');
+    expect(s.over).toBe(true);
+    expect(s.body[0].x).toBe(SNAKE_COLS - 1);
+    expect(snakeStep(s, 'up')).toBe(s);
+  });
+
+  it('ends against its own body', () => {
+    const body = [
+      { x: 5, y: 5 },
+      { x: 4, y: 5 },
+      { x: 4, y: 6 },
+      { x: 5, y: 6 },
+      { x: 6, y: 6 },
+    ];
+    const s = snakeStep({ ...start, fruits: [], body, dir: 'right' }, 'down');
+    expect(s.over).toBe(true);
+  });
+
+  it('can follow its tail, which moves away', () => {
+    const body = [
+      { x: 5, y: 5 },
+      { x: 4, y: 5 },
+      { x: 4, y: 6 },
+      { x: 5, y: 6 },
+    ];
+    const s = snakeStep({ ...start, fruits: [], body, dir: 'right' }, 'down');
+    expect(s.over).toBe(false);
+    expect(s.body[0]).toEqual({ x: 5, y: 6 });
+  });
+
+  it('speeds up only in the classic mode', () => {
+    expect(snakeStepMs('classic', 10)).toBeLessThan(snakeStepMs('classic', 0));
+    expect(snakeStepMs('classic', 1000)).toBe(70);
+    expect(snakeStepMs('hard', 10)).toBe(snakeStepMs('hard', 0));
+    expect(snakeStepMs('easy', 0)).toBeGreaterThan(snakeStepMs('medium', 0));
+    expect(snakeStepMs('medium', 0)).toBeGreaterThan(snakeStepMs('hard', 0));
+  });
+
+  it('keeps the rows within the limits', () => {
+    expect(snakeRows(3)).toBe(SNAKE_COLS);
+    expect(snakeRows(15.7)).toBe(15);
+    expect(snakeRows(100)).toBe(SNAKE_MAX_ROWS);
+  });
+
+  it('never puts fruits on the snake', () => {
+    let g = snakeSetup(SNAKE_COLS, seeded(6));
+    const rng = seeded(7);
+    for (let i = 0; i < 500 && !g.over; i++) {
+      const target = g.fruits[0];
+      const head = g.body[0];
+      const dir = target.x > head.x ? 'right' : target.x < head.x ? 'left' : target.y > head.y ? 'down' : 'up';
+      g = snakeStep(g, dir, rng);
+      for (const f of g.fruits) expect(g.body.some((c) => c.x === f.x && c.y === f.y)).toBe(false);
+    }
+  });
+});

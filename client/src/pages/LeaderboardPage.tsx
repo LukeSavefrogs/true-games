@@ -5,7 +5,7 @@ import { useEffect, useState } from 'react';
 import { Link } from 'react-router';
 import { Avatar } from '../components/Avatar';
 import { LevelBadge, LevelBar } from '../components/Level';
-import { findGame, gameList } from '../games';
+import { findGame, onlineGameList } from '../games';
 import { tError, tr } from '../i18n';
 import { useAccount } from '../net/account';
 import { request } from '../net/socket';
@@ -66,7 +66,7 @@ export function LeaderboardPage() {
         <>
           <div className="chips">
             <button className={gameId === null ? 'active' : ''} onClick={() => setGameId(null)}>{t`Tutti`}</button>
-            {gameList.map((g) => (
+            {onlineGameList.map((g) => (
               <button key={g.id} className={gameId === g.id ? 'active' : ''} onClick={() => setGameId(g.id)}>
                 <g.icon size={16} /> {tr(g.name)}
               </button>

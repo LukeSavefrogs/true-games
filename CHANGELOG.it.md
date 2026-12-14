@@ -11,6 +11,12 @@ e questo progetto segue il [Versionamento Semantico](https://semver.org/lang/it/
 
 ### Aggiunto
 
+- Snake: il primo gioco per un giocatore, solo sul dispositivo. Arena ad
+  acquerello con al massimo tre frutti alla volta (ciliegia, mela rossa,
+  mela verde, fragola, banana); velocità classica che cresce a ogni frutto,
+  oppure fissa facile, media e difficile. Comandi a swipe, con l'arena che
+  riempie lo schermo, o piccoli tasti freccia; record personale e tasto
+  muto. Nessun punto: arrivano solo dalle missioni.
 - Air Hockey: 1 contro 1 in tempo reale, online (con punti e missioni) o
   contro il computer (facile, medio, difficile; senza punti), con mouse o
   touch. Vince chi segna per primo 5, 7 o 10 gol; tavolo a scelta tra
@@ -76,6 +82,11 @@ e questo progetto segue il [Versionamento Semantico](https://semver.org/lang/it/
 
 ### Modificato
 
+- Battaglia Navale: nuova grafica ad acquerello. Mare con velature
+  azzurre e righe a inchiostro in una cornice dipinta rosa antico (mare
+  avversario) o lavanda (la tua flotta), isole di sabbia con cespugli,
+  navi in grigio ardesia, crema e corallo, croci a pennello color corallo
+  sui colpi a segno e gocce grigio-azzurre sui colpi in acqua.
 - Profilo: le sezioni Missioni e Avatar si chiudono sotto il loro titolo e
   restano come le hai lasciate alla visita successiva.
 - Profilo: gli avatar sbloccati continuano a mostrare come sono stati
@@ -107,6 +118,8 @@ e questo progetto segue il [Versionamento Semantico](https://semver.org/lang/it/
 
 ### Corretto
 
+- Scorrimento più fluido in tutte le pagine: lo sfondo non viene più
+  ridisegnato a ogni movimento.
 - Ordine "Più recenti": la data di aggiunta di un gioco ora viene da git,
   quindi l'ultimo gioco compare per primo.
 - Se il server non era raggiungibile all'apertura del sito, le pagine del
