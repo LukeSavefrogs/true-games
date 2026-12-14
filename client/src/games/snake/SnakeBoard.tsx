@@ -1,11 +1,12 @@
 import type { SnakeDir, SnakeFruitKind, SnakeState } from '@veroplay/shared';
-import { useState, type ComponentType, type SVGProps } from 'react';
+import { useId, useState, type ComponentType, type SVGProps } from 'react';
 // Noto Emoji by Google, Apache License 2.0: https://github.com/googlefonts/noto-emoji
 import Banana from '~icons/noto/banana';
 import Cherries from '~icons/noto/cherries';
 import GreenApple from '~icons/noto/green-apple';
 import RedApple from '~icons/noto/red-apple';
 import Strawberry from '~icons/noto/strawberry';
+import { findSnakeSkin, type SnakeSkin, type SnakeSkinId } from './skins';
 
 export const FRUIT_ICONS: Record<SnakeFruitKind, ComponentType<SVGProps<SVGSVGElement>>> = {
   cherry: Cherries,
@@ -21,14 +22,18 @@ interface Props {
   state: SnakeState;
   /** Glide time of a step (0: jump, e.g. before the start). */
   glideMs: number;
+  skin?: SnakeSkinId;
 }
 
 /**
  * The arena, drawn in SVG with one unit per cell: a soft checkered grid,
  * the fruits and the snake, whose segments glide from cell to cell.
  */
-export function SnakeBoard({ state, glideMs }: Props) {
+export function SnakeBoard({ state, glideMs, skin: skinId = 'mint' }: Props) {
   const { cols, rows, body, fruits } = state;
+  const skin = findSnakeSkin(skinId);
+  // Ids unique to this board: a page can show several (e.g. the skin previews).
+  const uid = useId();
   const glide = { transition: glideMs ? `transform ${glideMs}ms linear` : 'none' };
   // A segment that went through a wall jumps to the other side instead of
   // gliding back across the whole arena.
@@ -44,28 +49,24 @@ export function SnakeBoard({ state, glideMs }: Props) {
   return (
     <svg className={state.over ? 'snake-board over' : 'snake-board'} viewBox={`0 0 ${cols} ${rows}`} role="img" aria-hidden>
       <defs>
-        <pattern id="snake-check" width="2" height="2" patternUnits="userSpaceOnUse">
+        <pattern id={`${uid}check`} width="2" height="2" patternUnits="userSpaceOnUse">
           <rect width="1" height="1" className="snake-cell-a" />
           <rect x="1" y="1" width="1" height="1" className="snake-cell-a" />
         </pattern>
-        <radialGradient id="snake-skin" cx="0.35" cy="0.3" r="0.8">
-          <stop offset="0" stopColor="#c8efb4" />
-          <stop offset="0.55" stopColor="#82cf8f" />
-          <stop offset="1" stopColor="#4fa592" />
-        </radialGradient>
-        <radialGradient id="snake-glow">
+        <SkinGradients skin={skin} uid={uid} />
+        <radialGradient id={`${uid}glow`}>
           <stop offset="0" stopColor="#ffe9a8" stopOpacity="0.8" />
           <stop offset="1" stopColor="#ffe9a8" stopOpacity="0" />
         </radialGradient>
       </defs>
       <rect width={cols} height={rows} className="snake-cell-b" />
-      <rect width={cols} height={rows} fill="url(#snake-check)" />
+      <rect width={cols} height={rows} fill={`url(#${uid}check)`} />
 
       {fruits.map((f) => {
         const Icon = FRUIT_ICONS[f.kind];
         return (
           <g key={`${f.x}-${f.y}`} className="snake-fruit">
-            <circle cx={f.x + 0.5} cy={f.y + 0.5} r={0.6} fill="url(#snake-glow)" />
+            <circle cx={f.x + 0.5} cy={f.y + 0.5} r={0.6} fill={`url(#${uid}glow)`} />
             <Icon x={f.x + 0.1} y={f.y + 0.1} width={0.8} height={0.8} />
           </g>
         );
@@ -78,18 +79,9 @@ export function SnakeBoard({ state, glideMs }: Props) {
         .map(({ c, i }) => (
           <g key={i} style={{ ...(jumped(i) ? { transition: 'none' } : glide), transform: `translate(${c.x}px, ${c.y}px)` }}>
             {i === 0 ? (
-              <g transform={`rotate(${ANGLE[state.dir]} 0.5 0.5)`} className="snake-head">
-                <path d="M0.75 0.5 l0.22 -0.05 M0.75 0.5 l0.22 0.05" className="snake-tongue" />
-                <rect x={0.04} y={0.06} width={0.84} height={0.88} rx={0.38} fill="url(#snake-skin)" className="snake-seg" />
-                <circle cx={0.6} cy={0.3} r={0.11} className="snake-eye" />
-                <circle cx={0.6} cy={0.7} r={0.11} className="snake-eye" />
-                <circle cx={0.64} cy={0.3} r={0.05} className="snake-pupil" />
-                <circle cx={0.64} cy={0.7} r={0.05} className="snake-pupil" />
-                <circle cx={0.36} cy={0.22} r={0.07} className="snake-blush" />
-                <circle cx={0.36} cy={0.78} r={0.07} className="snake-blush" />
-              </g>
+              <Head skin={skin} uid={uid} angle={ANGLE[state.dir]} />
             ) : (
-              <Segment scale={1 - Math.min(i / body.length, 1) * 0.18} />
+              <Segment skin={skin} uid={uid} i={i} length={body.length} />
             )}
           </g>
         ))}
@@ -97,9 +89,125 @@ export function SnakeBoard({ state, glideMs }: Props) {
   );
 }
 
-/** A body segment, a touch smaller towards the tail (`scale`). */
-function Segment({ scale }: { scale: number }) {
-  const size = 0.8 * scale;
+const fillOf = (skin: SnakeSkin, uid: string, i: number) => `url(#${uid}skin${i % skin.bands.length})`;
+
+/** One shading gradient per colour band of the skin. */
+function SkinGradients({ skin, uid }: { skin: SnakeSkin; uid: string }) {
+  return skin.bands.map(([light, mid, dark], b) => (
+    <radialGradient key={b} id={`${uid}skin${b}`} cx="0.35" cy="0.3" r="0.8">
+      <stop offset="0" stopColor={light} />
+      <stop offset="0.55" stopColor={mid} />
+      <stop offset="1" stopColor={dark} />
+    </radialGradient>
+  ));
+}
+
+/** The head, pointing right before the rotation by `angle`. */
+function Head({ skin, uid, angle }: { skin: SnakeSkin; uid: string; angle: number }) {
+  return (
+    <g transform={`rotate(${angle} 0.5 0.5)`} className="snake-head">
+      <path d="M0.75 0.5 l0.22 -0.05 M0.75 0.5 l0.22 0.05" className="snake-tongue" />
+      {skin.wear === 'horns' && (
+        <g className="snake-horns">
+          <path d="M0.3 0.16 Q0.18 0.02 0.04 0.02 Q0.14 0.12 0.18 0.24 Z" />
+          <path d="M0.3 0.84 Q0.18 0.98 0.04 0.98 Q0.14 0.88 0.18 0.76 Z" />
+        </g>
+      )}
+      <rect
+        x={0.04}
+        y={0.06}
+        width={0.84}
+        height={0.88}
+        rx={0.38}
+        fill={fillOf(skin, uid, 0)}
+        stroke={skin.stroke}
+        className="snake-seg"
+      />
+      <circle cx={0.6} cy={0.3} r={0.11} className="snake-eye" />
+      <circle cx={0.6} cy={0.7} r={0.11} className="snake-eye" />
+      <circle cx={0.64} cy={0.3} r={0.05} className="snake-pupil" />
+      <circle cx={0.64} cy={0.7} r={0.05} className="snake-pupil" />
+      <circle cx={0.36} cy={0.22} r={0.07} fill={skin.blush ?? '#f5a3b8'} className="snake-blush" />
+      <circle cx={0.36} cy={0.78} r={0.07} fill={skin.blush ?? '#f5a3b8'} className="snake-blush" />
+      {skin.wear && skin.wear !== 'horns' && <Wear kind={skin.wear} />}
+    </g>
+  );
+}
+
+/** Small things worn on top of the head, seen from above. */
+function Wear({ kind }: { kind: 'bow' | 'crown' | 'flower' }) {
+  if (kind === 'bow') {
+    return (
+      <g className="snake-bow">
+        <path d="M0.24 0.5 L0.08 0.36 Q0.04 0.5 0.08 0.64 Z" />
+        <path d="M0.24 0.5 L0.4 0.36 Q0.44 0.5 0.4 0.64 Z" />
+        <circle cx={0.24} cy={0.5} r={0.055} />
+      </g>
+    );
+  }
+  if (kind === 'flower') {
+    return (
+      <g className="snake-flower">
+        {[0, 72, 144, 216, 288].map((a) => (
+          <circle key={a} cx={0.26} cy={0.4} r={0.065} transform={`rotate(${a} 0.26 0.5)`} />
+        ))}
+        <circle cx={0.26} cy={0.5} r={0.055} className="snake-flower-heart" />
+      </g>
+    );
+  }
+  // A crown seen from above: five points around a jewel.
+  return (
+    <g className="snake-crown">
+      <path d="M0.270 0.300 L0.341 0.403 L0.460 0.438 L0.384 0.537 L0.388 0.662 L0.270 0.620 L0.152 0.662 L0.156 0.537 L0.080 0.438 L0.199 0.403 Z" />
+      <circle cx={0.27} cy={0.5} r={0.055} className="snake-jewel" />
+    </g>
+  );
+}
+
+/** A body segment, a touch smaller towards the tail. */
+function Segment({ skin, uid, i, length }: { skin: SnakeSkin; uid: string; i: number; length: number }) {
+  const towards = Math.min(i / length, 1);
+  const size = 0.8 * (1 - towards * 0.18);
   const at = (1 - size) / 2;
-  return <rect x={at} y={at} width={size} height={size} rx={size / 3} fill="url(#snake-skin)" className="snake-seg" />;
+  return (
+    <g opacity={skin.fade ? 0.95 - towards * 0.55 : undefined}>
+      <rect
+        x={at}
+        y={at}
+        width={size}
+        height={size}
+        rx={size / 3}
+        fill={fillOf(skin, uid, i)}
+        stroke={skin.stroke}
+        className="snake-seg"
+      />
+      {skin.marks && <Marks kind={skin.marks} i={i} />}
+    </g>
+  );
+}
+
+/** A star (night), a scale (dragon) or a sparkle (gold) on some segments. */
+function Marks({ kind, i }: { kind: 'stars' | 'scales' | 'sparkles'; i: number }) {
+  if (kind === 'scales') {
+    return <path className="snake-scale" d="M0.32 0.42 Q0.5 0.6 0.68 0.42 M0.36 0.58 Q0.5 0.72 0.64 0.58" />;
+  }
+  if (kind === 'sparkles') {
+    if (i % 3 !== 1) return null;
+    return <path className="snake-sparkle" d="M0.5 0.3 Q0.53 0.47 0.7 0.5 Q0.53 0.53 0.5 0.7 Q0.47 0.53 0.3 0.5 Q0.47 0.47 0.5 0.3 Z" />;
+  }
+  // Stars: one or two dots, in a spot that changes along the body.
+  const spots = [
+    [0.38, 0.4, 0.06],
+    [0.6, 0.58, 0.045],
+    [0.62, 0.36, 0.05],
+    [0.4, 0.62, 0.055],
+  ];
+  const [x, y, r] = spots[i % spots.length];
+  const [x2, y2, r2] = spots[(i + 2) % spots.length];
+  return (
+    <g className="snake-star">
+      <circle cx={x} cy={y} r={r} />
+      {i % 2 === 0 && <circle cx={x2} cy={y2} r={r2 * 0.7} />}
+    </g>
+  );
 }
