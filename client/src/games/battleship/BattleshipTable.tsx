@@ -1,7 +1,8 @@
 import { ph, plural, t } from '@lingui/core/macro';
 import { BATTLESHIP_MAP_NAMES, type BattleshipPlacement, type BattleshipView, type PlayerId } from '@veroplay/shared';
 import { Anchor } from 'lucide-react';
-import type { ReactNode } from 'react';
+import { useEffect, useRef, type ReactNode } from 'react';
+import { playSound } from '../../audio';
 import { TimerChip, useCountdown } from '../../components/TimerChip';
 import { TurnBanner } from '../../components/TurnBanner';
 import { tr } from '../../i18n';
@@ -33,6 +34,7 @@ export function BattleshipTable({ view, name, you, tagYou = false, canFire, onFi
   const over = view.winner !== null;
   const current = over || view.placing ? null : view.players[view.turn];
   const timeLeft = useCountdown(view.timeLeft, tick);
+  useShotSound(view);
   const label = (id: PlayerId) => (tagYou && id === you ? t`${ph({ name: name(id) })} (tu)` : name(id));
 
   const players = (
@@ -139,4 +141,22 @@ export function BattleshipTable({ view, name, you, tagYou = false, canFire, onFi
       />
     </>
   );
+}
+
+/**
+ * Splash, blast or long explosion for every new shot (not the ones already
+ * fired when the table opens, e.g. joining as a spectator).
+ */
+function useShotSound(view: BattleshipView) {
+  const fired = view.seas[0].shots.length + view.seas[1].shots.length;
+  const heard = useRef(fired);
+  useEffect(() => {
+    if (fired <= heard.current) {
+      heard.current = fired;
+      return;
+    }
+    heard.current = fired;
+    const last = view.last;
+    if (last) playSound(last.sunk !== null ? 'sunk' : last.hit ? 'hit' : 'splash');
+  }, [fired, view.last]);
 }
