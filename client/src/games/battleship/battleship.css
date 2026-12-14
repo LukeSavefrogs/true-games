@@ -139,6 +139,9 @@ button.bs-cell:focus-visible { outline: 3px solid var(--ink); outline-offset: 1p
 .bs-fleet-ship.placed { opacity: 0.45; }
 .bs-fleet-ship.active { border-color: var(--ink); background: color-mix(in srgb, var(--mint) 35%, var(--card)); opacity: 1; }
 .bs-actions { display: flex; flex-wrap: wrap; gap: 0.5rem; justify-content: center; }
+.bs-orient { display: inline-grid; }
+.bs-orient > span { grid-area: 1 / 1; }
+.bs-orient > .off { visibility: hidden; }
 
 /* Ships can be dragged (no scrolling under the finger) and double tapped (no zoom). */
 .bs-fleet-ship { touch-action: none; }

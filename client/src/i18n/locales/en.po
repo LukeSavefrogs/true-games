@@ -2559,23 +2559,23 @@ msgstr "{size, plural, one {# cell ship} other {# cell ship}}"
 msgid "Il tuo mare"
 msgstr "Your sea"
 
-#: src/games/battleship/FleetPlacement.tsx:287
-msgid "Verticale"
-msgstr "Vertical"
-
-#: src/games/battleship/FleetPlacement.tsx:287
+#: src/games/battleship/FleetPlacement.tsx:290
 msgid "Orizzontale"
 msgstr "Horizontal"
 
-#: src/games/battleship/FleetPlacement.tsx:290
+#: src/games/battleship/FleetPlacement.tsx:291
+msgid "Verticale"
+msgstr "Vertical"
+
+#: src/games/battleship/FleetPlacement.tsx:295
 msgid "Posizionamento casuale"
 msgstr "Random placement"
 
-#: src/games/battleship/FleetPlacement.tsx:293
+#: src/games/battleship/FleetPlacement.tsx:298
 msgid "Svuota"
 msgstr "Clear"
 
-#: src/games/battleship/FleetPlacement.tsx:297
+#: src/games/battleship/FleetPlacement.tsx:302
 msgid "Conferma la flotta"
 msgstr "Confirm the fleet"
 

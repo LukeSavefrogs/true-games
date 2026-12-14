@@ -284,7 +284,12 @@ export function FleetPlacement({ land, onDone }: { land: boolean[]; onDone: (pla
       </div>
       <div className="bs-actions">
         <button className="btn with-icon" onClick={rotateButton}>
-          <RotateCw size={16} /> {vertical ? t`Verticale` : t`Orizzontale`}
+          <RotateCw size={16} />{' '}
+          {/* Both labels take up room, so the button keeps its width and the others don't move. */}
+          <span className="bs-orient">
+            <span aria-hidden={vertical} className={vertical ? 'off' : ''}>{t`Orizzontale`}</span>
+            <span aria-hidden={!vertical} className={vertical ? '' : 'off'}>{t`Verticale`}</span>
+          </span>
         </button>
         <button className="btn with-icon" onClick={shuffle}>
           <Shuffle size={16} /> {t`Posizionamento casuale`}
