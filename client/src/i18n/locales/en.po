@@ -2239,21 +2239,21 @@ msgstr "Complete a mission"
 #: src/games/airhockey/AirHockeyLocal.tsx:23
 #: src/games/kaboo/KabooLocal.tsx:25
 #: src/games/snake/SnakeLocal.tsx:32
-#: src/games/sudoku/SudokuLocal.tsx:31
+#: src/games/sudoku/SudokuLocal.tsx:33
 msgid "Facile"
 msgstr "Easy"
 
 #: src/games/airhockey/AirHockeyLocal.tsx:24
 #: src/games/kaboo/KabooLocal.tsx:25
 #: src/games/snake/SnakeLocal.tsx:33
-#: src/games/sudoku/SudokuLocal.tsx:32
+#: src/games/sudoku/SudokuLocal.tsx:34
 msgid "Medio"
 msgstr "Medium"
 
 #: src/games/airhockey/AirHockeyLocal.tsx:25
 #: src/games/kaboo/KabooLocal.tsx:25
 #: src/games/snake/SnakeLocal.tsx:34
-#: src/games/sudoku/SudokuLocal.tsx:33
+#: src/games/sudoku/SudokuLocal.tsx:35
 msgid "Difficile"
 msgstr "Hard"
 
@@ -2272,8 +2272,8 @@ msgstr "Practice against the computer"
 #: src/games/forza4/Forza4Local.tsx:45
 #: src/games/kaboo/KabooLocal.tsx:44
 #: src/games/memory/MemoryLocal.tsx:50
-#: src/games/sudoku/SudokuLocal.tsx:113
-#: src/games/sudoku/SudokuLocal.tsx:114
+#: src/games/sudoku/SudokuLocal.tsx:115
+#: src/games/sudoku/SudokuLocal.tsx:116
 msgid "Difficoltà"
 msgstr "Difficulty"
 
@@ -2284,7 +2284,7 @@ msgstr "Difficulty"
 #: src/games/memory/MemoryLocal.tsx:60
 #: src/games/rps/RpsLocal.tsx:25
 #: src/games/snake/SnakeLocal.tsx:94
-#: src/games/sudoku/SudokuLocal.tsx:128
+#: src/games/sudoku/SudokuLocal.tsx:130
 msgid "Inizia"
 msgstr "Start"
 
@@ -4293,7 +4293,7 @@ msgstr "Empty table"
 
 #: src/games/rubamazzo/RubamazzoTable.tsx:260
 #: src/games/snake/SnakeLocal.tsx:271
-#: src/games/sudoku/SudokuLocal.tsx:286
+#: src/games/sudoku/SudokuLocal.tsx:298
 msgid "Partita finita"
 msgstr "Game over"
 
@@ -4836,7 +4836,7 @@ msgid "Velocità alta e costante per tutta la partita."
 msgstr "Fast, steady speed for the whole game."
 
 #: src/games/snake/SnakeLocal.tsx:78
-#: src/games/sudoku/SudokuLocal.tsx:107
+#: src/games/sudoku/SudokuLocal.tsx:109
 msgid "Partita in solitaria"
 msgstr "Solo game"
 
@@ -4863,13 +4863,13 @@ msgid "Frutta"
 msgstr "Fruit"
 
 #: src/games/snake/SnakeLocal.tsx:254
-#: src/games/sudoku/SudokuLocal.tsx:124
-#: src/games/sudoku/SudokuLocal.tsx:274
+#: src/games/sudoku/SudokuLocal.tsx:126
+#: src/games/sudoku/SudokuLocal.tsx:285
 msgid "Record"
 msgstr "Record"
 
 #: src/games/snake/SnakeLocal.tsx:271
-#: src/games/sudoku/SudokuLocal.tsx:286
+#: src/games/sudoku/SudokuLocal.tsx:298
 msgid "Nuovo record!"
 msgstr "New record!"
 
@@ -4903,7 +4903,7 @@ msgid "Giù"
 msgstr "Down"
 
 #: src/games/snake/SnakeLocal.tsx:296
-#: src/games/sudoku/SudokuLocal.tsx:340
+#: src/games/sudoku/SudokuLocal.tsx:352
 msgid "1 giocatore · Punti solo con le missioni"
 msgstr "1 player · Points only from missions"
 
@@ -4971,111 +4971,111 @@ msgstr "Row {row}, column {col}: {v}"
 msgid "Griglia del Sudoku"
 msgstr "Sudoku grid"
 
-#: src/games/sudoku/SudokuLocal.tsx:34
+#: src/games/sudoku/SudokuLocal.tsx:36
 msgid "Master"
 msgstr "Master"
 
-#: src/games/sudoku/SudokuLocal.tsx:38
+#: src/games/sudoku/SudokuLocal.tsx:40
 msgid "Tanti numeri già scritti, si risolve passo dopo passo. Fino a 5 errori."
 msgstr "Lots of numbers already written, solved step by step. Up to 5 mistakes."
 
-#: src/games/sudoku/SudokuLocal.tsx:39
+#: src/games/sudoku/SudokuLocal.tsx:41
 msgid "Meno numeri di partenza, serve più attenzione. Fino a 5 errori."
 msgstr "Fewer starting numbers, it takes more care. Up to 5 mistakes."
 
-#: src/games/sudoku/SudokuLocal.tsx:40
+#: src/games/sudoku/SudokuLocal.tsx:42
 msgid "Servono gli appunti e qualche tecnica in più. Fino a 3 errori."
 msgstr "You'll need notes and a few more techniques. Up to 3 mistakes."
 
-#: src/games/sudoku/SudokuLocal.tsx:41
+#: src/games/sudoku/SudokuLocal.tsx:43
 msgid "Schemi per esperti, con tecniche avanzate. Fino a 3 errori."
 msgstr "Puzzles for experts, with advanced techniques. Up to 3 mistakes."
 
-#: src/games/sudoku/SudokuLocal.tsx:110
+#: src/games/sudoku/SudokuLocal.tsx:112
 msgid "Continua la partita"
 msgstr "Resume the game"
 
-#: src/games/sudoku/SudokuLocal.tsx:128
+#: src/games/sudoku/SudokuLocal.tsx:130
 msgid "Nuova partita"
 msgstr "New game"
 
-#: src/games/sudoku/SudokuLocal.tsx:255
+#: src/games/sudoku/SudokuLocal.tsx:266
 msgid "Preparo lo schema…"
 msgstr "Preparing the puzzle…"
 
-#: src/games/sudoku/SudokuLocal.tsx:267
-#: src/games/sudoku/SudokuLocal.tsx:268
+#: src/games/sudoku/SudokuLocal.tsx:278
+#: src/games/sudoku/SudokuLocal.tsx:279
 msgid "Errori"
 msgstr "Mistakes"
 
-#: src/games/sudoku/SudokuLocal.tsx:270
+#: src/games/sudoku/SudokuLocal.tsx:281
 msgid "Tempo"
 msgstr "Time"
 
-#: src/games/sudoku/SudokuLocal.tsx:286
+#: src/games/sudoku/SudokuLocal.tsx:298
 msgid "Sudoku risolto!"
 msgstr "Sudoku solved!"
 
 #. placeholder {0}: formatTime(seconds)
-#: src/games/sudoku/SudokuLocal.tsx:289
+#: src/games/sudoku/SudokuLocal.tsx:301
 msgid "Tempo: {0}"
 msgstr "Time: {0}"
 
 #. placeholder {0}: state.mistakes
-#: src/games/sudoku/SudokuLocal.tsx:290
+#: src/games/sudoku/SudokuLocal.tsx:302
 msgid "{0, plural, one {Hai fatto # errore} other {Hai fatto # errori}}"
 msgstr "{0, plural, one {You made # mistake} other {You made # mistakes}}"
 
-#: src/games/sudoku/SudokuLocal.tsx:295
+#: src/games/sudoku/SudokuLocal.tsx:307
 msgid "Cambia difficoltà"
 msgstr "Change difficulty"
 
-#: src/games/sudoku/SudokuLocal.tsx:305
+#: src/games/sudoku/SudokuLocal.tsx:317
 msgid "Cancella"
 msgstr "Erase"
 
-#: src/games/sudoku/SudokuLocal.tsx:309
+#: src/games/sudoku/SudokuLocal.tsx:321
 msgid "Matita"
 msgstr "Pencil"
 
-#: src/games/sudoku/SudokuLocal.tsx:310
+#: src/games/sudoku/SudokuLocal.tsx:322
 msgid "ON"
 msgstr "ON"
 
-#: src/games/sudoku/SudokuLocal.tsx:310
+#: src/games/sudoku/SudokuLocal.tsx:322
 msgid "OFF"
 msgstr "OFF"
 
-#: src/games/sudoku/SudokuLocal.tsx:316
+#: src/games/sudoku/SudokuLocal.tsx:328
 msgid "Rivela il numero della casella selezionata"
 msgstr "Reveals the number of the selected cell"
 
-#: src/games/sudoku/SudokuLocal.tsx:316
+#: src/games/sudoku/SudokuLocal.tsx:328
 msgid "Completa un riquadro 3×3 per sbloccare un aiuto"
 msgstr "Complete a 3×3 box to unlock a hint"
 
-#: src/games/sudoku/SudokuLocal.tsx:319
+#: src/games/sudoku/SudokuLocal.tsx:331
 msgid "Aiuto"
 msgstr "Hint"
 
-#: src/games/sudoku/SudokuLocal.tsx:326
+#: src/games/sudoku/SudokuLocal.tsx:338
 msgid "Appunti"
 msgstr "Notes"
 
-#: src/games/sudoku/SudokuLocal.tsx:326
+#: src/games/sudoku/SudokuLocal.tsx:338
 msgid "Numeri"
 msgstr "Numbers"
 
-#: src/games/sudoku/SudokuLocal.tsx:330
+#: src/games/sudoku/SudokuLocal.tsx:342
 msgid "Appunto {d}"
 msgstr "Note {d}"
 
 #. placeholder {0}: state.hints
-#: src/games/sudoku/SudokuLocal.tsx:342
+#: src/games/sudoku/SudokuLocal.tsx:354
 msgid "{0, plural, one {# aiuto disponibile: seleziona una casella e premi Aiuto} other {# aiuti disponibili: seleziona una casella e premi Aiuto}}"
 msgstr "{0, plural, one {# hint available: select a cell and press Hint} other {# hints available: select a cell and press Hint}}"
 
-#: src/games/sudoku/SudokuLocal.tsx:343
+#: src/games/sudoku/SudokuLocal.tsx:355
 msgid "Completa un riquadro 3×3 per sbloccare un aiuto · Punti solo con le missioni"
 msgstr "Complete a 3×3 box to unlock a hint · Points only from missions"
 

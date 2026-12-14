@@ -19,6 +19,7 @@ import {
 } from '@veroplay/shared';
 import { Eraser, Lightbulb, Pencil, Play, Timer, Trophy, X } from 'lucide-react';
 import { useEffect, useRef, useState } from 'react';
+import { playSound } from '../../audio';
 import { EndScreen } from '../../components/EndScreen';
 import { tr } from '../../i18n';
 import { SudokuBoard } from './SudokuBoard';
@@ -187,6 +188,15 @@ function SudokuGame({ level, resume, onChange }: GameProps) {
       setTimeout(() => setShake((c) => (c === cell ? null : c)), 450);
     }
     const box = next.boxesDone.findIndex((done, b) => done && !before.boxesDone[b]);
+    // The end jingle comes from the end screen.
+    if (!next.over) {
+      if (next.mistakes > before.mistakes) playSound('wrong');
+      else if (next.hints < before.hints) playSound('right');
+      else if (next.values[cell]) playSound('place');
+      // Pencil marks and erasing: the same tap, softer.
+      else playSound('place', 0, 0.4);
+      if (box >= 0) playSound('match', 250);
+    }
     if (box >= 0) {
       setGlow(box);
       setTimeout(() => setGlow((b) => (b === box ? null : b)), 900);
