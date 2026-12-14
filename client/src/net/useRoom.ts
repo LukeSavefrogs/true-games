@@ -1,4 +1,4 @@
-import type { Ack, PlayerId, Reaction, RoomView } from '@veroplay/shared';
+import type { Ack, GameOptions, PlayerId, Reaction, RoomView } from '@veroplay/shared';
 import { useCallback, useEffect, useState } from 'react';
 import { tError } from '../i18n';
 import { request, socket } from './socket';
@@ -53,7 +53,10 @@ export function useRoom(code: string, name: string) {
     if (socket.connected) socket.volatile.emit('game:move', move);
   }, []);
 
-  const pick = useCallback((gameId: string) => run((s) => s.emitWithAck('marathon:pick', { gameId })), [run]);
+  const pick = useCallback(
+    (gameId: string, options?: GameOptions) => run((s) => s.emitWithAck('marathon:pick', { gameId, options })),
+    [run],
+  );
 
   const setOptions = useCallback((options: unknown) => run((s) => s.emitWithAck('room:options', { options })), [run]);
 
