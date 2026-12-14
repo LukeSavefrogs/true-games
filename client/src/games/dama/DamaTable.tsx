@@ -41,8 +41,8 @@ export function DamaTable({ view, name, you, tagYou = false, canPlay, onPlay, on
     !view.clockLeft ? null : i === view.turn && !over ? clockLeft : Math.ceil(view.clockLeft[i] / 1000);
   const label = (id: PlayerId) => (tagYou && id === you ? t`${ph({ name: name(id) })} (tu)` : name(id));
   const legal = useMemo(
-    () => (canPlay && !over ? damaMoves(view.board, view.turn, view.capture) : []),
-    [canPlay, over, view.board, view.turn, view.capture],
+    () => (canPlay && !over ? damaMoves(view.board, view.turn, view) : []),
+    [canPlay, over, view],
   );
   const counts = [0, 1].map((side) => view.board.filter((p) => p && (side === 0 ? p === 'w' || p === 'W' : p === 'b' || p === 'B')).length);
   // Seen from the side of who plays on this device.

@@ -38,6 +38,12 @@ export const DAMA_OPTIONS: readonly GameOption[] = [
     ],
   },
   {
+    id: 'menTakeKings',
+    label: msg('Le pedine possono prendere le dame'),
+    description: msg('Nella regola italiana classica la pedina non può mangiare la dama.'),
+    default: false,
+  },
+  {
     id: 'timer',
     label: msg('Tempo'),
     default: 'none',
@@ -63,12 +69,20 @@ export interface DamaPlay {
   promotes: boolean;
 }
 
+/** The rule variants that change which moves are legal. */
+export interface DamaRules {
+  capture: DamaCapture;
+  /** Men can capture kings too (not in the Italian rules). */
+  menTakeKings: boolean;
+}
+
 export type DamaMove = { path: number[] } | { draw: 'offer' | 'accept' | 'decline' };
 
 export interface DamaState {
   /** [white, black]: white starts. */
   players: PlayerId[];
   capture: DamaCapture;
+  menTakeKings: boolean;
   timer: DamaTimer;
   board: DamaCell[];
   turn: DamaSide;
@@ -129,9 +143,10 @@ const lastRow = (side: DamaSide) => (side === 0 ? DAMA_SIZE - 1 : 0);
 /**
  * Every capture sequence of the piece on `from`, followed to the end: a
  * piece can't be jumped twice and is removed only at the end of the move;
- * a man can't capture kings, and stops when it reaches the last row.
+ * a man can't capture kings (unless `menTakeKings`), and stops when it
+ * reaches the last row.
  */
-function captures(board: DamaCell[], from: number): DamaPlay[] {
+function captures(board: DamaCell[], from: number, menTakeKings: boolean): DamaPlay[] {
   const piece = board[from]!;
   const side = damaSide(piece);
   const king = damaIsKing(piece);
@@ -145,7 +160,7 @@ function captures(board: DamaCell[], from: number): DamaPlay[] {
         const land = step(at, dr, dc, 2);
         if (over === null || land === null || captured.includes(over)) continue;
         const target = board[over];
-        if (!target || damaSide(target) === side || (!king && damaIsKing(target))) continue;
+        if (!target || damaSide(target) === side || (!king && !menTakeKings && damaIsKing(target))) continue;
         // The start cell is empty once the piece has left it.
         if (board[land] !== null && land !== from) continue;
         more = true;
@@ -176,13 +191,13 @@ function priority(a: DamaPlay, b: DamaPlay): number {
 }
 
 /** The legal moves of `side`. With forced captures only the captures with the highest priority. */
-export function damaMoves(board: DamaCell[], side: DamaSide, capture: DamaCapture): DamaPlay[] {
+export function damaMoves(board: DamaCell[], side: DamaSide, { capture, menTakeKings }: DamaRules): DamaPlay[] {
   const takes: DamaPlay[] = [];
   const slides: DamaPlay[] = [];
   for (let from = 0; from < board.length; from++) {
     const piece = board[from];
     if (!piece || damaSide(piece) !== side) continue;
-    takes.push(...captures(board, from));
+    takes.push(...captures(board, from, menTakeKings));
     for (const [dr, dc] of dirsOf(piece)) {
       const to = step(from, dr, dc);
       if (to === null || board[to] !== null) continue;
@@ -234,7 +249,7 @@ function play(s: DamaState, move: DamaPlay, now: number, auto: boolean): DamaSta
   const seen = reset ? [key] : [...s.seen, key];
   let winners: DamaSide[] | null = null;
   let end: DamaEnd | null = null;
-  if (!damaMoves(board, turn, s.capture).length) {
+  if (!damaMoves(board, turn, s).length) {
     // No pieces left, or all blocked: who can't move loses.
     winners = [s.turn];
     end = board.some((c) => c && damaSide(c) === turn) ? 'blocked' : 'pieces';
@@ -283,6 +298,7 @@ export const dama: TurnBasedGame<DamaState, DamaMove> = {
     return {
       players: players.slice(0, 2),
       capture,
+      menTakeKings: options?.menTakeKings === true,
       timer,
       board,
       turn: 0,
@@ -328,7 +344,7 @@ export const dama: TurnBasedGame<DamaState, DamaMove> = {
     if (!Array.isArray(path) || path.length < 2 || path.length > 13 || !path.every((c) => Number.isInteger(c) && c >= 0 && c < 64)) {
       return fail(msg('Mossa non valida'));
     }
-    const legal = damaMoves(s.board, s.turn, s.capture);
+    const legal = damaMoves(s.board, s.turn, s);
     const found = legal.find((m) => samePath(m.path, path as number[]));
     if (found) return { ok: true, move: { path: found.path } };
     // A capture skipped, or a weaker one, when captures are forced.
@@ -347,7 +363,7 @@ export const dama: TurnBasedGame<DamaState, DamaMove> = {
       const now = Date.now();
       return { ...s, drawOffer: null, winners: [], end: 'agreement', clocks: spend(s, now), turnStart: now, deadline: null };
     }
-    const found = damaMoves(s.board, s.turn, s.capture).find((m) => samePath(m.path, move.path))!;
+    const found = damaMoves(s.board, s.turn, s).find((m) => samePath(m.path, move.path))!;
     return play(s, found, Date.now(), false);
   },
 
@@ -367,7 +383,7 @@ export const dama: TurnBasedGame<DamaState, DamaMove> = {
       return { ...s, clocks, winners: [(1 - s.turn) as DamaSide], end: 'time', drawOffer: null, deadline: null, turnStart: now };
     }
     // Out of time for the move: a legal one is played at random.
-    const legal = damaMoves(s.board, s.turn, s.capture);
+    const legal = damaMoves(s.board, s.turn, s);
     return play(s, legal[Math.floor(Math.random() * legal.length)], now, true);
   },
 };
@@ -418,15 +434,15 @@ export function damaEvaluate(board: DamaCell[], side: DamaSide): number {
   return score;
 }
 
-function negamax(board: DamaCell[], side: DamaSide, capture: DamaCapture, depth: number, ply: number, alpha: number, beta: number): number {
-  const moves = damaMoves(board, side, capture);
+function negamax(board: DamaCell[], side: DamaSide, rules: DamaRules, depth: number, ply: number, alpha: number, beta: number): number {
+  const moves = damaMoves(board, side, rules);
   if (!moves.length) return ply - WIN;
   if (depth <= 0) return damaEvaluate(board, side);
   // Captures first: they make the pruning faster.
   moves.sort((a, b) => b.captured.length - a.captured.length);
   let best = -Infinity;
   for (const m of moves) {
-    const score = -negamax(damaApply(board, m), (1 - side) as DamaSide, capture, depth - 1, ply + 1, -beta, -alpha);
+    const score = -negamax(damaApply(board, m), (1 - side) as DamaSide, rules, depth - 1, ply + 1, -beta, -alpha);
     if (score > best) best = score;
     if (best > alpha) alpha = best;
     if (alpha >= beta) break;
@@ -435,13 +451,13 @@ function negamax(board: DamaCell[], side: DamaSide, capture: DamaCapture, depth:
 }
 
 /** Computer move: looks `depth` moves ahead; `mistakeRate` = probability of playing at random. */
-export function damaCpuMove(s: Pick<DamaState, 'board' | 'turn' | 'capture'>, depth = 4, mistakeRate = 0): number[] {
-  const legal = damaMoves(s.board, s.turn, s.capture);
+export function damaCpuMove(s: Pick<DamaState, 'board' | 'turn' | 'capture' | 'menTakeKings'>, depth = 4, mistakeRate = 0): number[] {
+  const legal = damaMoves(s.board, s.turn, s);
   if (Math.random() < mistakeRate) return legal[Math.floor(Math.random() * legal.length)].path;
   let best = -Infinity;
   let options: DamaPlay[] = [];
   for (const m of legal) {
-    const score = -negamax(damaApply(s.board, m), (1 - s.turn) as DamaSide, s.capture, depth - 1, 1, -Infinity, Infinity);
+    const score = -negamax(damaApply(s.board, m), (1 - s.turn) as DamaSide, s, depth - 1, 1, -Infinity, Infinity);
     if (score > best) {
       best = score;
       options = [m];

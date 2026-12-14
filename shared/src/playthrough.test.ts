@@ -147,7 +147,7 @@ const cases = [
   {
     game: dama,
     players: [2],
-    options: [{}, { capture: 'free' }, { timer: 'turn30' }],
+    options: [{}, { capture: 'free' }, { menTakeKings: true }, { timer: 'turn30' }],
     cpu: (s: DamaState) => ({ path: damaCpuMove(s, s.turn ? 1 : 3, 0.2) }),
   } satisfies Case<DamaState>,
 ] as Case<unknown>[];

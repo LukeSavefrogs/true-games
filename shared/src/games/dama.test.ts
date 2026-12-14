@@ -16,7 +16,7 @@ import {
   type DamaState,
 } from './dama';
 
-const setup = (options: Record<string, string> = {}) => dama.setup(['a', 'b'], cleanOptions(DAMA_OPTIONS, options));
+const setup = (options: Record<string, string | boolean> = {}) => dama.setup(['a', 'b'], cleanOptions(DAMA_OPTIONS, options));
 
 /** Cell from its name: column a–h from the left, row 1–8 from white's side. */
 const sq = (name: string) => (Number(name[1]) - 1) * 8 + name.charCodeAt(0) - 97;
@@ -32,7 +32,7 @@ function board(pieces: Record<string, DamaCell>): DamaCell[] {
   return cells;
 }
 
-const withBoard = (pieces: Record<string, DamaCell>, turn: 0 | 1 = 0, options: Record<string, string> = {}): DamaState => ({
+const withBoard = (pieces: Record<string, DamaCell>, turn: 0 | 1 = 0, options: Record<string, string | boolean> = {}): DamaState => ({
   ...setup(options),
   board: board(pieces),
   turn,
@@ -44,7 +44,7 @@ function move(s: DamaState, m: DamaMove, player = s.players[s.turn]): DamaState 
   return dama.applyMove(s, check.move, player);
 }
 
-const paths = (s: DamaState) => damaMoves(s.board, s.turn, s.capture).map((m) => m.path);
+const paths = (s: DamaState) => damaMoves(s.board, s.turn, s).map((m) => m.path);
 
 describe('dama', () => {
   it('labels the options with the right numbers', () => {
@@ -93,6 +93,12 @@ describe('dama', () => {
   it("doesn't let a man capture a king", () => {
     const s = withBoard({ f3: 'w', e4: 'B' });
     expect(paths(s).every((p) => p.length === 2)).toBe(true);
+  });
+
+  it('lets men capture kings with the variant', () => {
+    const s = withBoard({ f3: 'w', e4: 'B' }, 0, { menTakeKings: true });
+    expect(paths(s)).toEqual([path('f3', 'd5')]);
+    expect(move(s, { path: path('f3', 'd5') }).end).toBe('pieces');
   });
 
   it('chains the captures and picks the one taking the most pieces', () => {
