@@ -2,7 +2,7 @@ import { describe, expect, it } from 'vitest';
 import { AVATARS, getMission } from './index';
 import { GAME_PACE, MISSIONS, SOLO_MISSIONS, dailyMissions, evaluateMissions, type GameRecord } from './missions';
 import { games, SOLO_RESULT_GAMES } from './registry';
-import type { SoloRecord } from './solo';
+import { SOLO_RULES, type SoloRecord } from './solo';
 
 const DAY = '2026-12-13';
 const game = (gameId: string, outcome: GameRecord['outcome'], seconds = 300, playedAt = `${DAY} 10:00:00`): GameRecord => ({
@@ -153,6 +153,45 @@ describe('single-player missions', () => {
     expect(m.get('solo-solitaire-fast-3')?.done).toBe(false);
     // Online Solitario Sfida missions see nothing of it.
     for (const [id, mission] of m) if (!id.startsWith('solo-')) expect(mission.current).toBe(0);
+  });
+
+  it('counts games at the level asked or harder', () => {
+    const sudoku = (level: string, won = true): SoloRecord => ({ gameId: 'sudoku', level, won, score: 45, seconds: 15 * 60, playedAt: `${DAY} 10:00:00` });
+    const m = byId([], 0, [sudoku('easy'), sudoku('medium'), sudoku('hard'), sudoku('master'), sudoku('master', false)]);
+    expect(m.get('solo-sudoku-solved-10')).toMatchObject({ current: 4 });
+    expect(m.get('solo-sudoku-solved-medium-10')).toMatchObject({ current: 3 });
+    expect(m.get('solo-sudoku-solved-hard-10')).toMatchObject({ current: 2 });
+    expect(m.get('solo-sudoku-solved-master-5')).toMatchObject({ current: 1 });
+
+    // Snake's classic speed is a mode apart: it never counts as hard enough.
+    const s = byId([], 0, [snake(55, 300, 'classic'), snake(40, 300, 'easy'), snake(45, 300, 'medium'), snake(52, 300, 'hard')]);
+    expect(s.get('solo-snake-medium-games-20')).toMatchObject({ current: 2 });
+    expect(s.get('solo-snake-medium-best-50')).toMatchObject({ current: 50, done: true });
+    expect(byId([], 0, [snake(55, 300, 'classic')]).get('solo-snake-medium-best-50')?.current).toBe(0);
+  });
+
+  it('pays more for the same goal at a harder level', () => {
+    type Loose = { kind: string; count?: number; won?: boolean; seconds?: number; level?: string; minLevel?: string };
+    for (const id of SOLO_RESULT_GAMES) {
+      const list = SOLO_MISSIONS[id].map((m) => ({ ...m, goal: m.goal as Loose }));
+      for (const m of list) {
+        const at = m.goal.level ?? m.goal.minLevel;
+        if (at === undefined) continue;
+        expect(SOLO_RULES[id].levels).toContain(at);
+        if (m.goal.minLevel) expect(SOLO_RULES[id].difficulty).toContain(m.goal.minLevel);
+        // The same goal at any level, asking as much or less, pays less.
+        const easier = list.filter(
+          (o) =>
+            o.goal.level === undefined &&
+            o.goal.minLevel === undefined &&
+            o.goal.kind === m.goal.kind &&
+            o.goal.won === m.goal.won &&
+            (o.goal.count ?? 0) <= (m.goal.count ?? 0) &&
+            (o.goal.seconds ?? 0) >= (m.goal.seconds ?? 0),
+        );
+        for (const o of easier) expect(m.reward, `${id}: ${m.id} vs ${o.id}`).toBeGreaterThan(o.reward);
+      }
+    }
   });
 
   it("doesn't mix with online games", () => {

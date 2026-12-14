@@ -17,6 +17,11 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   edge of the table, and whoever goes out (or has the fewest pips when
   nobody can play) scores the opponents' pips. Single hand or to 50 or 100
   points, with or without a time limit per move.
+- Single-player missions tied to a difficulty, with bigger rewards:
+  Sudoku solved at Medium or harder, Hard or harder and Master, Snake
+  games and a best score at Medium speed or harder, and 25 Solitario
+  games won drawing 3 cards. Games at a lower level don't count, and the
+  mission text names the level asked.
 - New game: Dama Italiana (Italian checkers), online 1 vs 1 (with points
   and missions), on the same device or against the computer (three
   levels, no points). Before the game you choose forced captures, with

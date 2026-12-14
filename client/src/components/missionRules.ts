@@ -44,10 +44,12 @@ const SOLO_TEXTS: Record<
   },
 };
 
-/** " (Difficile)": the level a mission asks for, if any. */
-const levelSuffix = (gameId: SoloResultGameId, level?: string) => {
-  const name = level ? SOLO_TEXTS[gameId].levels[level] : undefined;
-  return name ? ` (${tr(name)})` : '';
+/** " (Difficile)" or " (Medio o superiore)": the level a mission asks for, if any. */
+const levelSuffix = (gameId: SoloResultGameId, { level, minLevel }: { level?: string; minLevel?: string }) => {
+  const exact = level ? SOLO_TEXTS[gameId].levels[level] : undefined;
+  if (exact) return ` (${tr(exact)})`;
+  const min = minLevel ? SOLO_TEXTS[gameId].levels[minLevel] : undefined;
+  return min ? ` (${t`${ph({ level: tr(min) })} o superiore`})` : '';
 };
 
 /** What a mission asks, for players. */
@@ -78,15 +80,15 @@ export function missionText(goal: Goal): string {
       return plural(goal.count, { one: 'Completa # missione giornaliera', other: 'Completa # missioni giornaliere' });
     case 'soloGames':
       return goal.won
-        ? t`${ph({ game: gameName(goal.gameId) })}: ${plural(goal.count, { one: 'vinci # partita', other: 'vinci # partite' })}${ph({ level: levelSuffix(goal.gameId, goal.level) })}`
-        : t`${ph({ game: gameName(goal.gameId) })}: ${plural(goal.count, { one: 'gioca # partita', other: 'gioca # partite' })}${ph({ level: levelSuffix(goal.gameId, goal.level) })}`;
+        ? t`${ph({ game: gameName(goal.gameId) })}: ${plural(goal.count, { one: 'vinci # partita', other: 'vinci # partite' })}${ph({ level: levelSuffix(goal.gameId, goal) })}`
+        : t`${ph({ game: gameName(goal.gameId) })}: ${plural(goal.count, { one: 'gioca # partita', other: 'gioca # partite' })}${ph({ level: levelSuffix(goal.gameId, goal) })}`;
     case 'soloPlaytime':
       return t`${ph({ game: gameName(goal.gameId) })}: gioca per ${ph({ time: formatMinutes(goal.minutes) })}`;
     case 'soloScore':
       return `${gameName(goal.gameId)}: ${SOLO_TEXTS[goal.gameId].total(goal.count)}`;
     case 'soloBest':
-      return `${gameName(goal.gameId)}: ${SOLO_TEXTS[goal.gameId].best(goal.count)}${levelSuffix(goal.gameId, goal.level)}`;
+      return `${gameName(goal.gameId)}: ${SOLO_TEXTS[goal.gameId].best(goal.count)}${levelSuffix(goal.gameId, goal)}`;
     case 'soloFast':
-      return t`${ph({ game: gameName(goal.gameId) })}: vinci una partita entro ${ph({ time: formatSeconds(goal.seconds) })}${ph({ level: levelSuffix(goal.gameId, goal.level) })}`;
+      return t`${ph({ game: gameName(goal.gameId) })}: vinci una partita entro ${ph({ time: formatSeconds(goal.seconds) })}${ph({ level: levelSuffix(goal.gameId, goal) })}`;
   }
 }
