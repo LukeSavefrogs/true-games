@@ -109,6 +109,8 @@ y este proyecto sigue el [Versionado Semántico](https://semver.org/lang/es/spec
 
 ### Corregido
 
+- Orden «Más recientes»: la fecha en que se añadió un juego ahora viene de
+  git, así que el último juego aparece primero.
 - Si no se podía contactar con el servidor al abrir el sitio, las páginas
   del perfil y de los amigos se quedaban en blanco en lugar de mostrar la
   vista de invitado.

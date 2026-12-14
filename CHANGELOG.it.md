@@ -107,6 +107,8 @@ e questo progetto segue il [Versionamento Semantico](https://semver.org/lang/it/
 
 ### Corretto
 
+- Ordine "Più recenti": la data di aggiunta di un gioco ora viene da git,
+  quindi l'ultimo gioco compare per primo.
 - Se il server non era raggiungibile all'apertura del sito, le pagine del
   profilo e degli amici restavano bianche invece di mostrare la vista da
   ospite.
