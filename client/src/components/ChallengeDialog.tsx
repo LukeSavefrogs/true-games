@@ -8,6 +8,7 @@ import { getLang, tError, tr } from '../i18n';
 import { inviteFriend } from '../net/friends';
 import { leaveRoom, request } from '../net/socket';
 import { GameOptionsForm } from './GameOptionsForm';
+import { useSuspendedConfirm } from './SuspendedGuard';
 
 /** True if the game can be played in couples (e.g. Briscola in 4), with these variants. */
 export const hasTeams = (gameId: GameId, options?: GameOptions) => {
@@ -35,6 +36,8 @@ export function ChallengeDialog({ friend, you, onClose }: { friend: UserCard; yo
   const [team, setTeam] = useState(false);
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState<string | null>(null);
+  // Sending the challenge ends the single-player games left halfway, once confirmed.
+  const suspended = useSuspendedConfirm();
 
   useEffect(() => dialog.current?.showModal(), []);
 
@@ -64,43 +67,47 @@ export function ChallengeDialog({ friend, you, onClose }: { friend: UserCard; yo
 
   const game = getGame(gameId);
   return (
-    <dialog
-      ref={dialog}
-      className="modal challenge-modal"
-      aria-label={t`Sfida ${ph({ name: friend.name })}`}
-      onClose={onClose}
-      onClick={(e) => e.target === dialog.current && dialog.current.close()}
-    >
-      <div className="rules-head">
-        <h2>{t`Sfida ${ph({ name: friend.name })}`}</h2>
-        <button className="icon-btn" onClick={() => dialog.current?.close()} aria-label={t`Chiudi`}>
-          <X size={18} />
-        </button>
-      </div>
-      <p className="hint">{t`Scegli il gioco: creiamo la stanza e ${ph({ name: friend.name })} riceve l'invito.`}</p>
-      <div className="chips challenge-games">
-        {onlineGameList.map((g) => (
-          <button key={g.id} className={g.id === gameId ? 'active' : ''} aria-pressed={g.id === gameId} onClick={() => pick(g.id)}>
-            <g.icon size={16} /> {tr(g.name)}
+    <>
+      <dialog
+        ref={dialog}
+        className="modal challenge-modal"
+        aria-label={t`Sfida ${ph({ name: friend.name })}`}
+        onClose={onClose}
+        onClick={(e) => e.target === dialog.current && dialog.current.close()}
+      >
+        <div className="rules-head">
+          <h2>{t`Sfida ${ph({ name: friend.name })}`}</h2>
+          <button className="icon-btn" onClick={() => dialog.current?.close()} aria-label={t`Chiudi`}>
+            <X size={18} />
           </button>
-        ))}
-      </div>
-      <GameOptionsForm defs={game.options ?? []} values={options} onChange={setOptions} />
-      {hasTeams(gameId, options) && (
-        <label className="game-option">
-          <input type="checkbox" checked={team} onChange={(e) => setTeam(e.target.checked)} />
-          <span>
-            <span className="with-icon">
-              <Users size={16} /> {t`Gioca in squadra con me`}
+        </div>
+        <p className="hint">{t`Scegli il gioco: creiamo la stanza e ${ph({ name: friend.name })} riceve l'invito.`}</p>
+        <div className="chips challenge-games">
+          {onlineGameList.map((g) => (
+            <button key={g.id} className={g.id === gameId ? 'active' : ''} aria-pressed={g.id === gameId} onClick={() => pick(g.id)}>
+              <g.icon size={16} /> {tr(g.name)}
+            </button>
+          ))}
+        </div>
+        <GameOptionsForm defs={game.options ?? []} values={options} onChange={setOptions} />
+        {hasTeams(gameId, options) && (
+          <label className="game-option">
+            <input type="checkbox" checked={team} onChange={(e) => setTeam(e.target.checked)} />
+            <span>
+              <span className="with-icon">
+                <Users size={16} /> {t`Gioca in squadra con me`}
+              </span>
+              <small className="muted">{t`Nella partita a coppie siete compagni: invitate poi gli avversari.`}</small>
             </span>
-            <small className="muted">{t`Nella partita a coppie siete compagni: invitate poi gli avversari.`}</small>
-          </span>
-        </label>
-      )}
-      {error && <p className="error">{error}</p>}
-      <button className="btn primary" onClick={send} disabled={busy}>
-        <Send size={18} /> {t`Invia l'invito`}
-      </button>
-    </dialog>
+          </label>
+        )}
+        {error && <p className="error">{error}</p>}
+        <button className="btn primary" onClick={() => suspended.ask(() => void send())} disabled={busy}>
+          <Send size={18} /> {t`Invia l'invito`}
+        </button>
+      </dialog>
+      {/* Outside the challenge, so closing this doesn't close it too. */}
+      {suspended.dialog}
+    </>
   );
 }

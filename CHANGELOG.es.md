@@ -82,10 +82,25 @@ y este proyecto sigue el [Versionado Semántico](https://semver.org/lang/es/spec
 
 ### Cambiado
 
+- Una partida de Sudoku o Solitario dejada a medias termina como perdida
+  al jugar a otro juego (tras pedirte confirmación), y cuenta enseguida
+  para las misiones: si no,
+  retomada mucho después, podía ser rechazada y su victoria no contar.
 - Snake: desde la 20.ª fruta comida los muros ya no son mortales, la
   serpiente los atraviesa y vuelve a entrar por el lado opuesto; desde
   ahí solo se pierde chocando con su propio cuerpo. Ningún aviso: el
   marco de la arena se vuelve poco a poco discontinuo.
+
+### Corregido
+
+- Favoritos a veces ausentes al abrir la app (#120): si la base de
+  datos aún se estaba despertando, la app se conectaba como invitado,
+  sin juegos con estrella. Ahora el servidor lo vuelve a intentar antes
+  de rendirse, y recupera la cuenta más tarde si no lo consigue; los
+  favoritos se vuelven a cargar tras un error y al volver a la app. Las
+  esperas se configuran con `DB_RETRY_DELAYS` y `DB_RECHECK_DELAYS`.
+  Ahora una pantalla de carga cubre la app hasta que llegan la cuenta
+  y los favoritos.
 
 ## [0.2.0] - 2026-12-14
 

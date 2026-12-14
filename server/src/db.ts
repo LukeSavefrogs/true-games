@@ -68,6 +68,9 @@ export function connect(
 ): Connection {
   if (/^postgres(ql)?:\/\//.test(url)) {
     const pool = new pg.Pool({ connectionString: url, max: 5 });
+    // An idle connection closed by the database (e.g. Neon suspending) must
+    // not crash the server: the pool replaces it on the next query.
+    pool.on('error', (e) => console.error('Idle database connection lost', e));
     const db = drizzlePg(pool, { schema: pgSchema });
     return {
       db: db as unknown as Db,
