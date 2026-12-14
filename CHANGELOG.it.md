@@ -11,6 +11,13 @@ e questo progetto segue il [Versionamento Semantico](https://semver.org/lang/it/
 
 ### Aggiunto
 
+- Domino: le 28 tessere dallo 0-0 al 6-6, in 2 o in 4 (tutti contro tutti
+  o a coppie), online o contro il computer. Le tessere giocabili e le
+  estremità libere sono evidenziate, la fila gira da sola al bordo del
+  tavolo e chi resta senza tessere (o ha meno pallini quando nessuno può
+  giocare) prende i pallini degli avversari. A mano secca o a 50 o 100
+  punti, con o senza un tempo per mossa. L'ultima mano, con le tessere
+  di tutti, è nel pulsante "Dettagli" della schermata finale.
 - Le partite in corso sopravvivono agli aggiornamenti del server: il
   server salva le stanze quando si ferma e il nuovo le ripristina, mentre
   i giocatori vedono "Aggiornamento del server: la partita riprende tra

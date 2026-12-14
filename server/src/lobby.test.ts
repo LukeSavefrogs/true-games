@@ -287,6 +287,21 @@ describe('invites', () => {
     expect(join(lobby, other, 'b').ok).toBe(true);
   });
 
+  it('lets the variants turn the teams on and off (Domino)', () => {
+    const { lobby } = setup();
+    const room = created(lobby, 'domino');
+    expect(lobby.invite('host', 'friend', true).ok).toBe(true);
+    join(lobby, room, 'friend');
+    join(lobby, room, 'b');
+    join(lobby, room, 'c');
+    expect(room.view('host').teams).toEqual([0, 1, 0, 1]);
+    expect(room.players.map((p) => p.id)).toEqual(['host', 'b', 'friend', 'c']);
+    expect(lobby.setOptions('host', { ...room.options, teams: 'all' })).toBeNull();
+    expect(room.view('host').teams).toBeNull();
+    lobby.start('host');
+    expect(room.view('host').teams).toBeNull();
+  });
+
   it('ignores the team in games without teams', () => {
     const { lobby } = setup();
     const room = created(lobby, 'tris');
