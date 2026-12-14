@@ -9,6 +9,8 @@ y este proyecto sigue el [Versionado Semántico](https://semver.org/lang/es/spec
 
 ## [Unreleased]
 
+## [0.2.0] - 2026-12-14
+
 ### Añadido
 
 - Sonido: grabaciones reales (de dominio público), con un clic en los
@@ -90,11 +92,19 @@ y este proyecto sigue el [Versionado Semántico](https://semver.org/lang/es/spec
 
 ### Cambiado
 
+- Battaglia Navale: colocación de la flota más cómoda. Los barcos se
+  pueden arrastrar al mar y mover arrastrándolos; un doble toque (o doble
+  clic) en un barco, o el botón de orientación tras elegirlo, lo gira
+  incluso cuando ya está en la cuadrícula. Un barco que no cabe se desliza
+  al hueco libre más cercano o, si no lo hay, tiembla con un borde rojo.
+  El barco elegido se resalta en la cuadrícula. Con el teclado, las
+  flechas mueven un barco y la R lo gira.
 - Battaglia Navale: nuevo estilo de acuarela. Mar con aguadas celestes y
   líneas de tinta en un marco pintado rosa (mar enemigo) o lavanda (tu
   flota), islas de arena con arbustos, barcos en gris pizarra, crema y
   coral, cruces de pincel color coral en los impactos y gotas gris
-  azulado en el agua.
+  azulado en el agua. Nueva ilustración de portada en el catálogo y en la
+  página del juego.
 - Perfil: las secciones Misiones y Avatar se pliegan bajo su título y se
   quedan como las dejaste en la siguiente visita.
 - Perfil: los avatares desbloqueados siguen mostrando cómo se
@@ -276,5 +286,6 @@ y este proyecto sigue el [Versionado Semántico](https://semver.org/lang/es/spec
 - En el Rubamazzo la mano y la mesa mantienen su altura cuando se vacían,
   así la disposición ya no salta.
 
-[unreleased]: https://github.com/LukeSavefrogs/true-games/compare/v0.1.0...HEAD
+[unreleased]: https://github.com/LukeSavefrogs/true-games/compare/v0.2.0...HEAD
+[0.2.0]: https://github.com/LukeSavefrogs/true-games/compare/v0.1.0...v0.2.0
 [0.1.0]: https://github.com/LukeSavefrogs/true-games/releases/tag/v0.1.0

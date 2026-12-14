@@ -9,6 +9,8 @@ e questo progetto segue il [Versionamento Semantico](https://semver.org/lang/it/
 
 ## [Unreleased]
 
+## [0.2.0] - 2026-12-14
+
 ### Aggiunto
 
 - Audio: registrazioni reali (di pubblico dominio), con un tic sui
@@ -88,11 +90,19 @@ e questo progetto segue il [Versionamento Semantico](https://semver.org/lang/it/
 
 ### Modificato
 
+- Battaglia Navale: schieramento della flotta più comodo. Le navi si
+  possono trascinare sul mare e spostare trascinandole; un doppio tocco (o
+  doppio clic) su una nave, o il pulsante dell'orientamento dopo averla
+  scelta, la ruota anche quando è già sulla griglia. Una nave che non ci
+  sta scivola nel posto libero più vicino o, se non c'è, trema con un bordo
+  rosso. La nave scelta è evidenziata sulla griglia. Da tastiera, le
+  frecce spostano una nave e R la ruota.
 - Battaglia Navale: nuova grafica ad acquerello. Mare con velature
   azzurre e righe a inchiostro in una cornice dipinta rosa antico (mare
   avversario) o lavanda (la tua flotta), isole di sabbia con cespugli,
   navi in grigio ardesia, crema e corallo, croci a pennello color corallo
-  sui colpi a segno e gocce grigio-azzurre sui colpi in acqua.
+  sui colpi a segno e gocce grigio-azzurre sui colpi in acqua. Nuova
+  illustrazione di copertina nel catalogo e nella pagina del gioco.
 - Profilo: le sezioni Missioni e Avatar si chiudono sotto il loro titolo e
   restano come le hai lasciate alla visita successiva.
 - Profilo: gli avatar sbloccati continuano a mostrare come sono stati
@@ -269,5 +279,6 @@ e questo progetto segue il [Versionamento Semantico](https://semver.org/lang/it/
 - Nel Rubamazzo la mano e il tavolo mantengono la loro altezza quando si
   svuotano, così la disposizione non salta più.
 
-[unreleased]: https://github.com/LukeSavefrogs/true-games/compare/v0.1.0...HEAD
+[unreleased]: https://github.com/LukeSavefrogs/true-games/compare/v0.2.0...HEAD
+[0.2.0]: https://github.com/LukeSavefrogs/true-games/compare/v0.1.0...v0.2.0
 [0.1.0]: https://github.com/LukeSavefrogs/true-games/releases/tag/v0.1.0

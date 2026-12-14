@@ -139,9 +139,31 @@ button.bs-cell:focus-visible { outline: 3px solid var(--ink); outline-offset: 1p
 .bs-fleet-ship.placed { opacity: 0.45; }
 .bs-fleet-ship.active { border-color: var(--ink); background: color-mix(in srgb, var(--mint) 35%, var(--card)); opacity: 1; }
 .bs-actions { display: flex; flex-wrap: wrap; gap: 0.5rem; justify-content: center; }
+.bs-orient { display: inline-grid; }
+.bs-orient > span { grid-area: 1 / 1; }
+.bs-orient > .off { visibility: hidden; }
+
+/* Ships can be dragged (no scrolling under the finger) and double tapped (no zoom). */
+.bs-fleet-ship { touch-action: none; }
+.bs-placement .bs-cell { touch-action: manipulation; }
+.bs-placement .bs-cell.occupied { touch-action: none; cursor: grab; }
+.bs-placement.dragging, .bs-placement.dragging * { cursor: grabbing; user-select: none; }
+.bs-ship-wrap.selected {
+  border-radius: 10px; outline: 2.5px solid var(--ink); outline-offset: -1px;
+  background: color-mix(in srgb, var(--mint) 45%, transparent);
+}
+.bs-ship-wrap.lifted { opacity: 0.35; }
+.bs-ship-wrap.shake, .bs-fleet-ship.shake { border-radius: 10px; outline: 2.5px solid var(--bad); animation: bs-shake 0.4s ease-in-out; }
+@keyframes bs-shake {
+  20% { translate: -4px 0; }
+  40% { translate: 4px 0; }
+  60% { translate: -3px 0; }
+  80% { translate: 2px 0; }
+}
+.bs-drag-ghost { position: fixed; z-index: 50; translate: -50% -50%; pointer-events: none; opacity: 0.85; }
 
 @media (prefers-reduced-motion: reduce) {
-  .bs-cell.last::after, .bs-mark.last { animation: none; }
+  .bs-cell.last::after, .bs-mark.last, .bs-ship-wrap.shake, .bs-fleet-ship.shake { animation: none; }
 }
 
 /* Rules */
