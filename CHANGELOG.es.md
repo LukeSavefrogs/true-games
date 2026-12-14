@@ -16,7 +16,8 @@ y este proyecto sigue el [Versionado Semántico](https://semver.org/lang/es/spec
   una bonificación para quien gana.
 - **Solitario Sfida**: una carrera de Klondike para dos con el mismo
   mazo, online o contra el ordenador, contrarreloj o hasta completar las
-  4 escaleras.
+  4 escaleras. También se juega solo, robando 1 o 3 cartas, con misiones
+  propias.
 - **Aspectos de Snake**: diez aspectos para la serpiente, cada uno
   desbloqueado por una misión propia de Snake (sin puntos), que se eligen
   con el nuevo botón «Aspectos».

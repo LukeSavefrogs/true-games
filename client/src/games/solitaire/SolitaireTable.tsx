@@ -29,6 +29,8 @@ interface Props {
   tick: unknown;
   /** Extra line under the progress bars (e.g. the score of local games). */
   extra?: ReactNode;
+  /** Extra buttons next to "Annulla mossa" while playing (e.g. "Abbandona" alone). */
+  actions?: ReactNode;
 }
 
 /** Cards picked up: `count` cards from the top of `from`. */
@@ -68,10 +70,12 @@ function pileAt(x: number, y: number): SolPile | null {
 }
 
 /** The race at the top, then your board (spectators see only the race: the boards would give the deal away). */
-export function SolitaireTable({ view, name, tagYou = false, disabled, onMove, tick, extra }: Props) {
+export function SolitaireTable({ view, name, tagYou = false, disabled, onMove, tick, extra, actions }: Props) {
   const timeLeft = useCountdown(view.timeLeft, tick);
   const me = Math.max(0, view.me);
   const other = 1 - me;
+  // Alone (single-player mode) there's no race, only your progress.
+  const racers = view.progress.length > 1 ? [me, other] : [me];
   const label = (i: number) => {
     const id = view.players[i];
     return tagYou && i === view.me ? t`${ph({ name: name(id) })} (tu)` : name(id);
@@ -79,7 +83,7 @@ export function SolitaireTable({ view, name, tagYou = false, disabled, onMove, t
   return (
     <div className="sol-area">
       <div className="sol-race" aria-label={t`Avanzamento`}>
-        {[me, other].map((i) => {
+        {racers.map((i) => {
           const p = view.progress[i];
           return (
             <div key={i} className={`sol-racer ${i === me && view.me >= 0 ? 'you' : ''} ${view.winners?.includes(i) ? 'won' : ''}`}>
@@ -104,7 +108,7 @@ export function SolitaireTable({ view, name, tagYou = false, disabled, onMove, t
       </p>
 
       {view.board ? (
-        <SolitaireBoard view={view} board={view.board} name={name} disabled={disabled} onMove={onMove} />
+        <SolitaireBoard view={view} board={view.board} name={name} disabled={disabled} onMove={onMove} actions={actions} />
       ) : (
         <p className="sol-notice">{t`Le carte dei giocatori restano nascoste a chi guarda: segui la gara dalle barre.`}</p>
       )}
@@ -118,10 +122,11 @@ interface BoardProps {
   name: (id: PlayerId) => string;
   disabled: boolean;
   onMove: (move: SolMove) => void;
+  actions?: ReactNode;
 }
 
 /** Your board (stock, waste, foundations, tableau) and the quick commands. */
-function SolitaireBoard({ view, board: b, name, disabled, onMove }: BoardProps) {
+function SolitaireBoard({ view, board: b, name, disabled, onMove, actions }: BoardProps) {
   const [picked, setPicked] = useState<Pick | null>(null);
   const [drag, setDrag] = useState<Drag | null>(null);
   const press = useRef<(Pick & { x: number; y: number; id: number; offX: number; offY: number; moved: boolean }) | null>(null);
@@ -236,7 +241,7 @@ function SolitaireBoard({ view, board: b, name, disabled, onMove }: BoardProps) 
   let notice: string | null = null;
   if (!over && view.me >= 0) {
     if (view.stuck) notice = t`Hai detto di non avere più mosse: se ne trovi una, giocala pure.`;
-    else if (view.progress[other].stuck) notice = t`${ph({ name: name(view.players[other]) })} non ha più mosse: continua a giocare!`;
+    else if (view.progress[other]?.stuck) notice = t`${ph({ name: name(view.players[other]) })} non ha più mosse: continua a giocare!`;
   }
 
   return (
@@ -334,9 +339,13 @@ function SolitaireBoard({ view, board: b, name, disabled, onMove }: BoardProps) 
               <WandSparkles size={18} /> {t`Completamento automatico`}
             </button>
           )}
-          <button className="btn" onClick={() => send({ type: 'stuck' })} disabled={locked || view.stuck}>
-            <Flag size={18} /> {t`Non ho più mosse`}
-          </button>
+          {/* Alone, giving up is up to the game (e.g. "Abbandona"). */}
+          {view.progress.length > 1 && (
+            <button className="btn" onClick={() => send({ type: 'stuck' })} disabled={locked || view.stuck}>
+              <Flag size={18} /> {t`Non ho più mosse`}
+            </button>
+          )}
+          {actions}
         </div>
       )}
       <p className="sol-notice" aria-live="polite">

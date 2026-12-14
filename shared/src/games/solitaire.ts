@@ -22,6 +22,8 @@ export const solRank = (c: SolCard) => (c % 13) + 1;
 export const solIsRed = (c: SolCard) => solSuit(c) < 2;
 
 export type SolDraw = 1 | 3;
+/** The draws as option values (and as levels of the single-player results). */
+export const SOL_DRAWS = ['1', '3'] as const;
 
 export interface SolColumn {
   /** Face-down cards, the last one is the next to turn. */
@@ -586,8 +588,8 @@ export interface SolitaireView {
   canUndo: boolean;
   canFinish: boolean;
   stuck: boolean;
-  /** Progress of both players, by index. */
-  progress: [SolOpponentView, SolOpponentView];
+  /** Progress of every player, by index. */
+  progress: SolOpponentView[];
   /** Time left (ms) of the challenge, or of the grace after someone got stuck. */
   timeLeft: number | null;
   winners: number[] | null;
@@ -612,7 +614,7 @@ export function solitaireView(s: SolitaireState, viewer: PlayerId | null, now = 
     foundations: solFoundationCount(p.board),
     score: p.board.score,
     stuck: p.stuck,
-  })) as SolitaireView['progress'];
+  }));
   return {
     players: s.players,
     me,
@@ -626,5 +628,50 @@ export function solitaireView(s: SolitaireState, viewer: PlayerId | null, now = 
     timeLeft: s.deadline === null || s.winners !== null ? null : Math.max(0, s.deadline - now),
     winners: s.winners,
     reason: s.reason,
+  };
+}
+
+// --- Single player -------------------------------------------------------------
+
+/**
+ * A game alone, with no time limit: it ends when the foundations are
+ * complete (won) or when the player says they have no more moves (lost).
+ */
+export interface SolSoloState {
+  player: SolPlayer;
+  over: 'won' | 'lost' | null;
+}
+
+/** A new deal for one player. `rng` shuffles (tests pass a seeded one). */
+export function solSoloSetup(draw: SolDraw, rng: Rng = Math.random): SolSoloState {
+  return { player: { board: solDeal(solShuffle(rng), draw), undo: [], stuck: false }, over: null };
+}
+
+/** Checks and plays a move of the single player. */
+export function solSoloMove(s: SolSoloState, raw: unknown): { ok: true; state: SolSoloState } | { ok: false; error: string } {
+  if (s.over !== null) return { ok: false, error: msg('La partita è finita') };
+  const check = solCheckMove(s.player, raw);
+  if (!check.ok) return check;
+  const player = solApply(s.player, check.move);
+  const over = solComplete(player.board) ? 'won' : player.stuck ? 'lost' : null;
+  return { ok: true, state: { player, over } };
+}
+
+/** The single player's game as the table shows it (one player, `id`, and no clock). */
+export function solSoloView(s: SolSoloState, id: PlayerId): SolitaireView {
+  const { board, undo, stuck } = s.player;
+  return {
+    players: [id],
+    me: 0,
+    draw: board.draw,
+    minutes: null,
+    board: solHide(board),
+    canUndo: undo.length > 0,
+    canFinish: solCanFinish(board),
+    stuck,
+    progress: [{ foundations: solFoundationCount(board), score: board.score, stuck }],
+    timeLeft: null,
+    winners: s.over === null ? null : s.over === 'won' ? [0] : [],
+    reason: s.over === null ? null : s.over === 'won' ? 'complete' : 'stuck',
   };
 }

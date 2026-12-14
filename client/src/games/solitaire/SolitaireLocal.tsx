@@ -18,6 +18,7 @@ import type { LocalMode } from '..';
 import { LocalEnd } from '../../components/EndScreen';
 import { GameOptionsForm } from '../../components/GameOptionsForm';
 import { tr } from '../../i18n';
+import { SolitaireSolo } from './SolitaireSolo';
 import { SolitaireTable } from './SolitaireTable';
 
 const IDS = ['tu', 'cpu'];
@@ -27,8 +28,12 @@ const LEVEL_NAMES: Record<SolCpuLevel, MessageDescriptor> = {
   hard: msg`Difficile`,
 };
 
-/** Practice against the computer: options first, then the race. */
-export function SolitaireLocal(_: { mode: LocalMode }) {
+/** Alone (`solo`), or practice against the computer: options first, then the race. */
+export function SolitaireLocal({ mode }: { mode: LocalMode }) {
+  return mode === 'solo' ? <SolitaireSolo /> : <SolitaireCpu />;
+}
+
+function SolitaireCpu() {
   const [options, setOptions] = useState<GameOptions>(() => defaultOptions(SOLITAIRE_OPTIONS));
   const [level, setLevel] = useState<SolCpuLevel>('medium');
   const [playing, setPlaying] = useState(false);

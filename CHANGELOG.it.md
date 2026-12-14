@@ -16,6 +16,7 @@ e questo progetto segue il [Versionamento Semantico](https://semver.org/lang/it/
   bonus per chi vince.
 - **Solitario Sfida**: una gara a Klondike in due con lo stesso mazzo,
   online o contro il computer, a tempo o fino a completare le 4 scale.
+  Si gioca anche da soli, pescando 1 o 3 carte, con missioni proprie.
 - **Skin di Snake**: dieci skin per il serpente, ognuna sbloccata da una
   missione propria di Snake (senza punti), da scegliere con il nuovo
   pulsante "Skin".
