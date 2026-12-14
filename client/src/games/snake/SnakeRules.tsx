@@ -1,0 +1,87 @@
+import { t } from '@lingui/core/macro';
+import { Trans } from '@lingui/react/macro';
+import { SNAKE_MAX_FRUITS } from '@veroplay/shared';
+import { RulesArrow, RulesExample, RulesSections } from '../../components/RulesLayout';
+import { FRUIT_ICONS } from './SnakeBoard';
+import './snake.css';
+
+/**
+ * Tiny arena from rows of text: H = head, o = body, f = fruit (strawberry),
+ * x = crash, . = empty.
+ */
+function MiniArena({ rows }: { rows: string[] }) {
+  const Fruit = FRUIT_ICONS.strawberry;
+  return (
+    <div className="rules-snake" style={{ ['--cols' as string]: rows[0].length }} aria-hidden>
+      {rows.join('').split('').map((c, i) => (
+        <span key={i} className={c === 'H' ? 'head' : c === 'o' ? 'body' : c === 'x' ? 'crash' : ''}>
+          {c === 'f' && <Fruit />}
+        </span>
+      ))}
+    </div>
+  );
+}
+
+export function SnakeRules() {
+  const icons = Object.values(FRUIT_ICONS);
+  return (
+    <RulesSections
+      goal={<p>{t`Guidare il serpente per mangiare più frutta possibile e battere il proprio record.`}</p>}
+      play={
+        <>
+          <p>
+            <Trans>
+              Il serpente avanza da solo: tu scegli solo la direzione. Ogni frutto mangiato lo allunga di un pezzo.
+              Sull'arena ci sono al massimo {SNAKE_MAX_FRUITS} frutti alla volta, scelti tra ciliegia, mela rossa, mela
+              verde, fragola e banana.
+            </Trans>
+          </p>
+          <RulesExample caption={t`Mangiando un frutto il serpente cresce di un pezzo.`}>
+            <MiniArena rows={['.....', 'ooHf.', '.....']} />
+            <RulesArrow />
+            <MiniArena rows={['.....', '.ooH.', '.....']} />
+          </RulesExample>
+          <p className="rules-snake-fruits" aria-hidden>
+            {icons.map((Icon, i) => (
+              <Icon key={i} width={28} height={28} />
+            ))}
+          </p>
+          <p>{t`Prima della partita si sceglie la velocità:`}</p>
+          <ul>
+            <li>
+              <Trans>
+                <b>Classica</b>: si parte piano e il serpente accelera a ogni frutto.
+              </Trans>
+            </li>
+            <li>
+              <Trans>
+                <b>Facile</b>, <b>Medio</b> e <b>Difficile</b>: la velocità resta la stessa per tutta la partita.
+              </Trans>
+            </li>
+          </ul>
+          <p>
+            <Trans>
+              Con <b>Swipe</b> si scorre il dito sull'arena (o si usano le frecce della tastiera), che occupa tutto lo
+              schermo; con <b>Tasti</b> compaiono quattro piccole frecce sotto l'arena.
+            </Trans>
+          </p>
+        </>
+      }
+      win={
+        <>
+          <p>{t`La partita finisce quando la testa urta un bordo dell'arena o il corpo del serpente.`}</p>
+          <RulesExample caption={t`La testa sbatte contro il bordo: partita finita.`}>
+            <MiniArena rows={['.....', '.ooox', '.....']} />
+          </RulesExample>
+          <p>
+            <Trans>
+              Ogni frutto vale un punto: se ne mangi più del tuo <b>record</b>, il nuovo record resta salvato su questo
+              dispositivo. È un gioco per un giocatore: le partite non danno punti in classifica, che si guadagnano solo
+              con le missioni.
+            </Trans>
+          </p>
+        </>
+      }
+    />
+  );
+}

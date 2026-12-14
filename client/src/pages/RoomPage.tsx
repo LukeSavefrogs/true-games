@@ -12,7 +12,7 @@ import { EndScreen } from '../components/EndScreen';
 import { RoomInvites } from '../components/RoomInvites';
 import { ReactionBubble, ReactionPicker } from '../components/Reactions';
 import { RulesButton } from '../components/RulesButton';
-import { findGame } from '../games';
+import { findOnlineGame } from '../games';
 import { listNames, tr } from '../i18n';
 import { useAccount } from '../net/account';
 import { currentActiveGame, leaveGame, leaveIdleRoom, setActiveGame } from '../net/activeGame';
@@ -55,7 +55,7 @@ function Room({ code, name, changeName }: { code: string; name: string; changeNa
   // Hides the others' reactions until turned back on (one's own still show).
   const [muted, setMuted] = useState(false);
   // Some games show the last move first (e.g. a reveal), then the end screen.
-  const ended = useHeld(!!room?.result, findGame(room?.gameId)?.endDelayMs ?? 0);
+  const ended = useHeld(!!room?.result, findOnlineGame(room?.gameId)?.endDelayMs ?? 0);
 
   function exit() {
     setConfirmLeave(false);
@@ -88,7 +88,7 @@ function Room({ code, name, changeName }: { code: string; name: string; changeNa
     );
   }
 
-  const game = findGame(room.gameId);
+  const game = findOnlineGame(room.gameId);
   const isHost = room.hostId === me;
   const enough = room.players.length >= room.minPlayers;
   // Player count the game doesn't allow (e.g. Scopa with 3).

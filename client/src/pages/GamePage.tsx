@@ -1,7 +1,7 @@
 import type { MessageDescriptor } from '@lingui/core';
 import { Trans } from '@lingui/react/macro';
 import { t, ph, msg } from '@lingui/core/macro';
-import { Bot, Globe, Tv, Users, type LucideIcon } from 'lucide-react';
+import { Bot, Globe, Play, Tv, User, Users, type LucideIcon } from 'lucide-react';
 import { useEffect, useState, type FormEvent } from 'react';
 import { defaultOptions, getGame, POINTS } from '@veroplay/shared';
 import { Link, useNavigate, useParams } from 'react-router';
@@ -16,6 +16,7 @@ import { getName, saveName } from '../net/storage';
 const MODES: Record<string, { label: MessageDescriptor; icon: LucideIcon }> = {
   local: { label: msg`Sullo stesso dispositivo`, icon: Users },
   cpu: { label: msg`Contro il computer`, icon: Bot },
+  solo: { label: msg`Gioca`, icon: Play },
 };
 
 export function GamePage() {
@@ -35,7 +36,7 @@ export function GamePage() {
   if (!game) return <p>{t`Gioco non trovato.`}</p>;
 
   async function create() {
-    if (!game || !name.trim()) return;
+    if (!game || game.solo || !name.trim()) return;
     if (!account) saveName(name);
     setBusy(true);
     const res = await request((s) => s.emitWithAck('room:create', { gameId: game.id, name }));
@@ -68,7 +69,7 @@ export function GamePage() {
       </div>
 
       <section className="card stack">
-        <h2>{t`Gioca offline`}</h2>
+        <h2>{game.solo ? t`Gioca da solo` : t`Gioca offline`}</h2>
         {game.localModes.map((m) => {
           const { label, icon: Icon } = MODES[m];
           return (
@@ -77,51 +78,58 @@ export function GamePage() {
             </Link>
           );
         })}
+        {game.solo && (
+          <p className="hint with-icon">
+            <User size={16} /> {t`Gioco per un giocatore: le partite non assegnano punti, che si guadagnano solo con le missioni.`}
+          </p>
+        )}
       </section>
 
-      <section className="card stack">
-        <h2 className="with-icon">
-          <Globe size={20} /> {t`Gioca online`}
-        </h2>
-        <p className="hint">
-          {t`Le partite online assegnano punti in base alla durata: vittoria da ${ph({ winMin: POINTS.win.min })} a ${ph({ winMax: POINTS.win.max })}, pareggio da ${ph({ drawMin: POINTS.draw.min })} a ${ph({ drawMax: POINTS.draw.max })}, sconfitta fino a ${ph({ lossMax: POINTS.loss.max })}.`}
-        </p>
-        {account ? (
-          <p>
-            <Trans>Giochi come <strong>{account.username}</strong></Trans>
+      {!game.solo && (
+        <section className="card stack">
+          <h2 className="with-icon">
+            <Globe size={20} /> {t`Gioca online`}
+          </h2>
+          <p className="hint">
+            {t`Le partite online assegnano punti in base alla durata: vittoria da ${ph({ winMin: POINTS.win.min })} a ${ph({ winMax: POINTS.win.max })}, pareggio da ${ph({ drawMin: POINTS.draw.min })} a ${ph({ drawMax: POINTS.draw.max })}, sconfitta fino a ${ph({ lossMax: POINTS.loss.max })}.`}
           </p>
-        ) : (
-          <>
-            <label htmlFor="name">{t`Il tuo nome`}</label>
-            <input id="name" value={guestName} maxLength={20} onChange={(e) => setName(e.target.value)} />
-          </>
-        )}
-        <button className="btn primary" onClick={create} disabled={!name.trim() || busy}>
-          {t`Crea una stanza`}
-        </button>
-        <form className="row" onSubmit={join}>
-          <input
-            placeholder={t`CODICE`}
-            value={code}
-            maxLength={4}
-            className="code-input"
-            onChange={(e) => setCode(e.target.value.toUpperCase())}
-          />
-          <button className="btn" disabled={!name.trim() || code.trim().length < 4}>
-            {t`Entra`}
+          {account ? (
+            <p>
+              <Trans>Giochi come <strong>{account.username}</strong></Trans>
+            </p>
+          ) : (
+            <>
+              <label htmlFor="name">{t`Il tuo nome`}</label>
+              <input id="name" value={guestName} maxLength={20} onChange={(e) => setName(e.target.value)} />
+            </>
+          )}
+          <button className="btn primary" onClick={create} disabled={!name.trim() || busy}>
+            {t`Crea una stanza`}
           </button>
-          <button
-            type="button"
-            className="btn"
-            title={t`Guarda la partita su questo schermo, senza giocare`}
-            disabled={code.trim().length < 4}
-            onClick={() => navigate(`/watch/${code.trim().toUpperCase()}`)}
-          >
-            <Tv size={18} /> {t`Guarda`}
-          </button>
-        </form>
-        {error && <p className="error">{error}</p>}
-      </section>
+          <form className="row" onSubmit={join}>
+            <input
+              placeholder={t`CODICE`}
+              value={code}
+              maxLength={4}
+              className="code-input"
+              onChange={(e) => setCode(e.target.value.toUpperCase())}
+            />
+            <button className="btn" disabled={!name.trim() || code.trim().length < 4}>
+              {t`Entra`}
+            </button>
+            <button
+              type="button"
+              className="btn"
+              title={t`Guarda la partita su questo schermo, senza giocare`}
+              disabled={code.trim().length < 4}
+              onClick={() => navigate(`/watch/${code.trim().toUpperCase()}`)}
+            >
+              <Tv size={18} /> {t`Guarda`}
+            </button>
+          </form>
+          {error && <p className="error">{error}</p>}
+        </section>
+      )}
     </>
   );
 }

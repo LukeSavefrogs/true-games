@@ -17,6 +17,12 @@ y este proyecto sigue el [Versionado Semántico](https://semver.org/lang/es/spec
   fondo opcional. Una sección "Audio" en el perfil activa o desactiva los
   efectos y la música, con su volumen, y un altavoz en la barra superior
   lo silencia todo.
+- Snake: el primer juego para un jugador, solo en el dispositivo. Arena
+  de acuarela con como máximo tres frutas a la vez (cereza, manzana roja,
+  manzana verde, fresa, plátano); velocidad clásica que aumenta con cada
+  fruta, o fija fácil, media y difícil. Controles deslizando, con la arena
+  que llena la pantalla, o pequeños botones de flecha; récord personal y
+  botón de silencio. Sin puntos: llegan solo de las misiones.
 - Air Hockey: 1 contra 1 en tiempo real, online (con puntos y misiones) o
   contra el ordenador (fácil, medio, difícil; sin puntos), con ratón o
   pantalla táctil. Gana quien marque primero 5, 7 o 10 goles; mesa a
