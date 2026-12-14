@@ -116,129 +116,134 @@ msgid "Servizio non disponibile, riprova"
 msgstr "Servicio no disponible, inténtalo de nuevo"
 
 #. js-lingui-explicit-id
-#: ../server/src/db.ts:417
+#: ../server/src/db.ts:437
 msgid "Non puoi aggiungere te stesso"
 msgstr "No puedes añadirte a ti mismo"
 
 #. js-lingui-explicit-id
-#: ../server/src/db.ts:418
-#: ../server/src/index.ts:353
-#: ../server/src/index.ts:375
+#: ../server/src/db.ts:438
+#: ../server/src/index.ts:368
+#: ../server/src/index.ts:390
 msgid "Giocatore non trovato"
 msgstr "Jugador no encontrado"
 
 #. js-lingui-explicit-id
-#: ../server/src/db.ts:421
+#: ../server/src/db.ts:441
 msgid "Siete già amici"
 msgstr "Ya sois amigos"
 
 #. js-lingui-explicit-id
-#: ../server/src/db.ts:422
+#: ../server/src/db.ts:442
 msgid "Richiesta già inviata"
 msgstr "Solicitud ya enviada"
 
 #. js-lingui-explicit-id
-#: ../server/src/db.ts:427
+#: ../server/src/db.ts:447
 msgid "Hai raggiunto il limite di amici"
 msgstr "Has alcanzado el límite de amigos"
 
 #. js-lingui-explicit-id
-#: ../server/src/index.ts:167
+#: ../server/src/index.ts:170
 msgid "\"{name}\" è il nome di un account: accedi o scegli un altro nome"
 msgstr "\"{name}\" es el nombre de una cuenta: inicia sesión o elige otro nombre"
 
 #. js-lingui-explicit-id
-#: ../server/src/index.ts:255
+#: ../server/src/index.ts:258
 msgid "Classifica non disponibile"
 msgstr "Clasificación no disponible"
 
 #. js-lingui-explicit-id
-#: ../server/src/index.ts:264
+#: ../server/src/index.ts:267
 msgid "Statistiche non disponibili"
 msgstr "Estadísticas no disponibles"
 
 #. js-lingui-explicit-id
-#: ../server/src/index.ts:274
+#: ../server/src/index.ts:277
 msgid "Missioni non disponibili"
 msgstr "Misiones no disponibles"
 
 #. js-lingui-explicit-id
-#: ../server/src/index.ts:280
+#: ../server/src/index.ts:283
 msgid "Partita non valida"
 msgstr "Partida no válida"
 
 #. js-lingui-explicit-id
-#: ../server/src/index.ts:288
+#: ../server/src/index.ts:285
+msgid "Troppe partite inviate, riprova più tardi"
+msgstr "Demasiadas partidas enviadas, inténtalo más tarde"
+
+#. js-lingui-explicit-id
+#: ../server/src/index.ts:301
 msgid "Partita non salvata"
 msgstr "Partida no guardada"
 
 #. js-lingui-explicit-id
-#: ../server/src/index.ts:301
+#: ../server/src/index.ts:316
 msgid "Preferiti non disponibili"
 msgstr "Favoritos no disponibles"
 
 #. js-lingui-explicit-id
-#: ../server/src/index.ts:306
+#: ../server/src/index.ts:321
 msgid "Gioco non valido"
 msgstr "Juego no válido"
 
 #. js-lingui-explicit-id
-#: ../server/src/index.ts:312
+#: ../server/src/index.ts:327
 msgid "Preferito non salvato, riprova"
 msgstr "Favorito no guardado, inténtalo de nuevo"
 
 #. js-lingui-explicit-id
-#: ../server/src/index.ts:321
+#: ../server/src/index.ts:336
 msgid "Accedi per avere degli amici"
 msgstr "Inicia sesión para tener amigos"
 
 #. js-lingui-explicit-id
-#: ../server/src/index.ts:336
+#: ../server/src/index.ts:351
 msgid "Amici non disponibili"
 msgstr "Amigos no disponibles"
 
 #. js-lingui-explicit-id
-#: ../server/src/index.ts:344
+#: ../server/src/index.ts:359
 msgid "Ricerca non disponibile"
 msgstr "Búsqueda no disponible"
 
 #. js-lingui-explicit-id
-#: ../server/src/index.ts:351
+#: ../server/src/index.ts:366
 msgid "Richiesta non inviata, riprova"
 msgstr "Solicitud no enviada, inténtalo de nuevo"
 
 #. js-lingui-explicit-id
-#: ../server/src/index.ts:362
+#: ../server/src/index.ts:377
 msgid "Risposta non salvata, riprova"
 msgstr "Respuesta no guardada, inténtalo de nuevo"
 
 #. js-lingui-explicit-id
-#: ../server/src/index.ts:365
+#: ../server/src/index.ts:380
 msgid "Richiesta non trovata"
 msgstr "Solicitud no encontrada"
 
 #. js-lingui-explicit-id
-#: ../server/src/index.ts:373
+#: ../server/src/index.ts:388
 msgid "Amico non rimosso, riprova"
 msgstr "Amigo no eliminado, inténtalo de nuevo"
 
 #. js-lingui-explicit-id
-#: ../server/src/index.ts:383
+#: ../server/src/index.ts:398
 msgid "Invito non inviato, riprova"
 msgstr "Invitación no enviada, inténtalo de nuevo"
 
 #. js-lingui-explicit-id
-#: ../server/src/index.ts:385
+#: ../server/src/index.ts:400
 msgid "Puoi invitare solo i tuoi amici"
 msgstr "Solo puedes invitar a tus amigos"
 
 #. js-lingui-explicit-id
-#: ../server/src/index.ts:387
+#: ../server/src/index.ts:402
 msgid "Il tuo amico non è online"
 msgstr "Tu amigo no está en línea"
 
 #. js-lingui-explicit-id
-#: ../server/src/index.ts:388
+#: ../server/src/index.ts:403
 msgid "Il tuo amico sta già giocando"
 msgstr "Tu amigo ya está jugando"
 
