@@ -1,0 +1,199 @@
+# TRUESAVE
+
+[Italiano](README.md) · **English** · [Español](README.es.md)
+
+PWA with multiplayer games (turn-based and real-time) and single-player games, with points and leaderboards.
+
+## Getting started (only Docker needed)
+
+```sh
+docker compose up
+```
+
+Open http://localhost:5173. The first start installs the dependencies (`deps` service).
+
+During a game, the "Your turn" reminder appears only if the player doesn't touch the game for 5 seconds (in card games the count starts after the pause between turns) and it doesn't block taps on the table. The delay is set with `VITE_TURN_REMINDER_MS` (milliseconds, e.g. `VITE_TURN_REMINDER_MS=3000 docker compose up`); the client reads it at build time, so in production it must be passed to `docker build --build-arg VITE_TURN_REMINDER_MS=3000` (on Render, just set it among the service's variables).
+
+## Structure
+
+- `shared/` – game rules (pure, used by client and server), protocol, points
+- `server/` – Node + Socket.IO: rooms, authoritative online games, SQLite for the leaderboards
+- `client/` – React + Vite + PWA
+  - the Piacentine cards (`client/src/assets/piacentine/`) are cut from a public domain scan on Wikimedia Commons: source and license in that folder's README
+  - the watercolor game illustrations are in `client/src/assets/games/<game>.webp` (640×480, 4:3), plus `soon.webp` for the "Coming soon" card; these and the logo (`client/public/logo.png`) were generated with Google Gemini for this project
+  - visual style: pastel watercolor (rose, lavender, mint) on paper, with ink text and outlines; colors and washes are CSS variables at the top of `client/src/styles.css` (`--rose`, `--lavender`, `--mint`, `--ink`, `--wash`)
+  - preview for shared links (WhatsApp, Telegram, social networks): Open Graph tags in `client/index.html` and the image `client/public/og-image.jpg` (1200×630, under the 600 KB WhatsApp reads), made with the logo and the TRUESAVE wordmark; the server makes the image address absolute with the request's host, so it works on Render, in PR previews and in the tunnel
+  - fonts bundled in the app with [Fontsource](https://fontsource.org/) (SIL OFL license), so they're available offline too: **Montserrat** for the TRUESAVE wordmark of the logo, wherever it appears, and **Shantell Sans** for titles; everything else uses the system font
+
+## Adding a game
+
+1. Rules in `shared/src/games/<game>.ts` (`TurnBasedGame` interface), registered in `shared/src/registry.ts`
+2. UI in `client/src/games/<game>/`, registered in `client/src/games/index.ts`, with the date it was added in `addedAt` (for the "Newest" order), the illustration in `art` (see above) and the illustrated rules in `Rules` (`client/src/games/<game>/<Game>Rules.tsx`, with the three sections of `RulesSections`: Goal, How to play, How to win; they open from the **Rules** button before the game and from a discreet link during it)
+3. Rule tests in `shared/src/games/<game>.test.ts` and a case in `shared/src/playthrough.test.ts`, which has the CPU play whole games
+
+Quick reactions (emoji and preset phrases, `shared/src/reactions.ts`) work in every online room with no game code: the server only forwards the expected ids and accepts one every 2.5 seconds per player.
+
+Variants (`options`) are yes/no or a choice among several values (`choices`). A game can have time limits: `deadline` tells when the next one expires and the server applies `expire` (for example a letter not chosen in time in Hangman). In the client the time left is shown with `TimerChip` and `useCountdown` (`client/src/components/TimerChip.tsx`).
+
+In simultaneous-move games (Hangman as a challenge, Rock, Paper, Scissors) `currentPlayer` returns `null` and `checkMove` decides who can move; `playerView` hides the choices not revealed yet. If the last move has an animation (the reveal of the symbols in Rock, Paper, Scissors), `endDelayMs` in `client/src/games/index.ts` makes the online end screen wait.
+
+In card games (Briscola, Scopa, Rubamazzo, Scartino) cards fly from one place on the table to another (`CardMotion`, `client/src/components/cards/CardMotion.tsx`) and, when the turn passes to another player, they can play only after a pause (the CPU waits too), to understand what happened. The pause is set with the `VITE_TURN_GAP_MS` environment variable (in milliseconds), read when the client is built: for example `VITE_TURN_GAP_MS=3000 docker compose up`, `docker build --build-arg VITE_TURN_GAP_MS=3000 .` or a service variable on Render. If it's missing, empty or not a valid number it's 2000 ms. Kaboo has its own pause, fixed by its rules (`KABOO_TURN_GAP_MS`).
+
+## Tests
+
+```sh
+docker compose run --rm deps npm test
+```
+
+The first `docker compose up` (or `docker compose run --rm deps`) also installs Vitest. Tests use [Vitest](https://vitest.dev) and live next to the code (`*.test.ts`): game rules and CPU in `shared/`, rooms and online games in `server/`, translated texts in `client/` (with the Lingui macros, configured in `client/vitest.config.ts`). `npm run test:watch` reruns them on every change. On GitHub Actions (`.github/workflows/ci.yml`) typecheck and tests run on every push and every pull request.
+
+## Release
+
+When a release is created on GitHub (draft or published), a workflow (`.github/workflows/release-notes.yml`) fills in its notes from `CHANGELOG.md` by itself, using two Marketplace actions: [`mindsers/changelog-reader-action`](https://github.com/mindsers/changelog-reader-action) looks for the `## [<version>]` section matching the tag (or, if there isn't one yet, the `[Unreleased]` section) and [`irongut/EditRelease`](https://github.com/irongut/EditRelease) sets it as the release notes.
+
+## Catalogue
+
+On opening, the site shows the welcome screen (`/`), with the logo and the **Browse our games** button leading to the catalogue (`/games`). At the end of every game, online or local, the result screen (crown, sad face or handshake) offers **Rematch** and **Back to the games**; online any player can start the rematch, with the same players and the same rules.
+
+During an online game, **Leave** or the browser's back button ask for confirmation, because leaving interrupts the game for everyone. The other pages (leaderboard, catalogue, profile) don't interrupt it: a banner at the top takes you back to the game in progress, even after reloading the page; if it ends meanwhile, it takes you to the result, and if it's interrupted the banner disappears. The game in progress is remembered per tab (`client/src/net/activeGame.ts`).
+
+In the catalogue every game has a star: favorites always stay at the top, with any sort order. They're saved on the server per player (`favorites` table), so guests find them again too, and they move to the account on registering. The **Sort** button picks the order of the other games: **Newest** (default every time the site opens), **Alphabetical** or **Most played** (the player's online games).
+
+## Points
+
+Online games only (verified by the server). Points grow with the actual length of the game, linearly from 1 to 30 minutes:
+
+| Result | ≤ 1 minute | ≥ 30 minutes |
+|---|---|---|
+| Win | 2 | 50 |
+| Draw | 1 | 25 |
+| Loss | 0 | 10 |
+
+Anti-AFK: if nobody moves for 2 minutes, the count stops until the next move, so leaving a game open doesn't earn points (nor play time for avatars).
+
+Completed [missions](#missions) give bonus points, which count for the level and the overall leaderboard.
+
+Points raise the **level**, with no limit: level L needs 25 × (L − 1)² points in total (level 2 at 25, 3 at 100, 5 at 400, 10 at 2025). The level shows in the profile, with the progress to the next one, and next to each player in the leaderboard (in a single game's leaderboard too, it's the overall level).
+
+The rules are in `shared/src/points.ts`; the `0004_convert_points` migration recalculated the results already saved with their recorded duration, never lowering them. Only registered players show in the leaderboard (see [Account](#account)).
+
+## Missions
+
+In the profile, **Missions** section (like **Avatar**, it folds when tapping its title and stays folded on later visits), with the progress of each one (it updates by itself when an online game ends, even one played on another device) and the reward:
+
+- **Daily**: three a day, one per type (play, win, vary), the same for everyone and chosen from the date; they change at midnight UTC and only that day's games count.
+- **Milestones**: wins (20, 30, 50, 100), games, play time, daily missions completed and 10 wins in each game.
+- **Timed challenges**: win a game within a time (of actual play) calibrated on each game, about 60% of its usual length (`GAME_PACE`); results saved before the duration was recorded don't count.
+
+Every completed mission gives bonus points (from 10 to 200, by difficulty) that count for the level and the overall leaderboard, not for the single games' ones. The hardest also unlock an avatar (Lightning, Rocket, Owl, Dragon).
+
+Only online games count, as for points. Catalogue and rules are in `shared/src/missions.ts`: they're computed from the saved games, so milestones already reached are earned right away. The server records every completed mission in the `mission_rewards` table, only once, at the end of a game or when opening the profile. Timed challenges can be earned with deliberately short games against an accomplice: it's an accepted limit, as for normal points. A new game must be added to `GAME_PACE` (a test checks it); mission ids are saved in the database and must not be renamed.
+
+## Account
+
+The account is optional: without logging in you play as a guest, with an identity saved in the browser. Only registered players show in the leaderboard, but guests' points are saved anyway. From the **Log in** page (`/account`) you register with username, email and password; the points already made as a guest on that device move to the account. Once registered, the same page shows the profile: level, rank, points, games, favorite game and username editing. Logging in with the same account on another device you find the same points.
+
+- The username is unique (case-insensitive) and can be changed from the account page, as long as the new one is free. With an account you always play with your own username; a guest can't use an account's username.
+- Passwords are stored with scrypt. Login locks for 15 minutes after 10 wrong attempts on the same account or 50 from the same IP; at most 5 accounts an hour can be created from one IP.
+- Behind a proxy (Render, the sharing tunnel) set `TRUST_PROXY=1`, so the limits use the client's real IP; without a proxy leave it empty.
+- Every connected device has a session (`sessions` table); "Log out" deletes it and the browser goes back to being a guest with a new identity.
+- API: `GET /api/auth/me`, `POST /api/auth/register`, `POST /api/auth/login`, `POST /api/auth/logout`, `POST /api/auth/username`, `POST /api/auth/avatar`, `POST /api/auth/lang` (in `server/src/auth.ts`).
+
+## Friends
+
+Friends are for those with an account (**Friends** page, `/friends`): you search them by nickname, send, accept or refuse requests and remove a friend. Next to each confirmed friend is their real-time status (**Online**, **In a game**, **Offline**), which only friends see; an account stays connected while the site is open, so friends see it online and invites arrive on any page.
+
+**Invite / Challenge** (for online friends) has you choose a game and its rules, creates the room and sends the invite, which the friend accepts or refuses from a notification. From the room, **Invite friends** calls more friends; in team games (Briscola and Scopa with 4) **On my team** puts them in your own team (`teams` and `seatTeams` in `shared/src/game.ts`). Games between friends are online games like the others: they give points, levels and avatars.
+
+In the **Leaderboard** the **Friends** tab ranks only the player and their friends, including those who haven't played yet. Friendships are in the `friendships` table (a request pending until it's accepted), the status in `server/src/presence.ts`.
+
+## Avatar
+
+The avatar is chosen from the profile, and also shown in the leaderboard and in rooms (guests have their name's initial). Every avatar shows how it's unlocked, even after getting it. 5 avatars are free; the others unlock with online games: number of games, wins, play time and [missions](#missions) (actual length of the games, without the idle pauses, at most 2 hours each).
+
+The catalogue and the unlock rules are in `shared/src/avatars.ts`, so client and server apply the same ones; each avatar's drawing is in `client/src/components/Avatar.tsx`. The drawings are Google's [Noto Emoji](https://github.com/googlefonts/noto-emoji) (Apache 2.0 license, copy in `client/public/licenses/noto-emoji.txt`), imported with `unplugin-icons`: only the ones used end up in the build, as SVG. To add one: a line in `shared/src/avatars.ts` and, in `Avatar.tsx`, the import of the drawing (`~icons/noto/<name>`, names on [Iconify](https://icon-sets.iconify.design/noto/)) with its line in `LOOKS`. Ids are saved in the database: they must not be renamed or reused. `mission` rules unlock the avatar with a completed [mission](#missions).
+
+## Languages
+
+The site is in Italian (default), English and Spanish. The language is chosen from the avatar menu in the top bar (`IT / EN / ES`, next to the theme) or from the **Log in**/profile page: it stays saved in the browser and, for those with an account, on the account too (`users.lang` column, `POST /api/auth/lang`), so it's found again on every device. Hangman words exist in every language (`HANGMAN_WORDS` in `shared/src/games/hangman-words.ts`): against the CPU the player's language is used, online the host picks it among the room's rules (at first it's theirs).
+
+Translations use [Lingui](https://lingui.dev). Texts are written in Italian, which is also the source language of the catalogs:
+
+- in the client with the `@lingui/core/macro` macros (``t`Testo ${nome}` ``, `plural(n, { one: '# punto', other: '# punti' })`, ``msg`…` `` for texts to translate later with `tr()`) or with `<Trans>` from `@lingui/react/macro` when the text contains elements (e.g. bold); macros must be evaluated during render, not at module level;
+- in `shared/` and `server/` (which don't go through the macro build) texts shown to players are marked with `msg('Testo')` from `@veroplay/shared`: the Italian text acts as the id and the client translates it with `tr()` (errors with parameters send them in `params`, translated with `tError()`).
+
+The catalogs are `client/src/i18n/locales/{it,en,es}.po` (gettext format, editable with Poedit, Weblate, Crowdin…). After adding or changing texts:
+
+```sh
+docker compose run --rm deps npm run i18n:extract -w client
+```
+
+then fill in the translations (`msgstr`) in `en.po` and `es.po`. `npm run typecheck -w client` fails if the catalogs aren't up to date or a translation is missing. To add a language: the code in `LANGS` (`shared/src/i18n.ts`) and in `locales` of `client/lingui.config.ts`, the name and locale in `client/src/i18n/index.ts`, then `i18n:extract` and the translations in the new `.po`.
+
+This README and the changelog are translated too: [`README.md`](README.md) (Italian) and [`CHANGELOG.md`](CHANGELOG.md) (English) are the originals, and `README.<lang>.md` and `CHANGELOG.<lang>.md` must be updated with them.
+
+## Playing from a public URL
+
+```sh
+docker compose up --build tunnel
+```
+
+Starts the production build (also on http://localhost:8080) and a Cloudflare tunnel:
+the `https://….trycloudflare.com` address shows in the tunnel's logs and changes at every start.
+Anyone with the link can join.
+
+## Production
+
+`docker build -t veroplay .` → a single container on port 3001 (PWA + server), database in `/data`.
+
+After a deploy the installed app downloads the new version in the background: it checks every hour and when it comes back to the foreground, then updates by itself, never during a game (room, local game or TV screen): on the first page change outside games, or when the app goes to the background, but not if a field has text typed in it. It never reloads while a page is being used. With several tabs open, a tab in a game keeps playing and updates when it leaves. The logic is in `client/src/pwa.ts` and `client/src/components/AutoUpdate.tsx`.
+
+The home page offers to install the app: on Chrome, Edge and Android with the **Install** button, on iPhone and iPad explaining how from the Share menu. "Not now" hides the offer for a month (`client/src/install.ts`).
+
+## Data
+
+The server works with SQLite, Turso or PostgreSQL (through [Drizzle](https://orm.drizzle.team)); it's chosen with `DATABASE_URL`:
+
+| `DATABASE_URL` | Database |
+|---|---|
+| not set | SQLite file `DB_FILE` (default `data/veroplay.db`) |
+| `file:path.db` | SQLite file |
+| `libsql://….turso.io` | Turso, with the token in `DATABASE_AUTH_TOKEN` |
+| `postgres://…` | PostgreSQL (e.g. Neon, Supabase) |
+
+### Schema and migrations
+
+The tables are described in TypeScript in `server/src/schema/`, once for SQLite/Turso (`sqlite.ts`) and once for PostgreSQL (`pg.ts`), to be kept the same. From there Drizzle derives the query types and generates the SQL migrations in `server/drizzle/sqlite` and `server/drizzle/pg`. At startup the server applies the missing ones by itself, so a deploy is enough to update the database.
+
+To change the database:
+
+1. edit **both** files in `server/src/schema/`;
+2. generate the migrations (one per database, with the same name):
+   ```sh
+   docker compose run --rm deps npm run db:generate -w server -- add_player_avatar
+   ```
+3. check the generated SQL and commit schema and migrations together.
+
+`npm run typecheck` fails if the two schemas don't match or a migration is missing. To update a database without starting the server there's `npm run db:migrate -w server`.
+
+Migrations only go forward: a migration already published is never edited or undone. To go back, change the schema and generate a new one.
+
+Locally the leaderboards are saved in `data/` (excluded from git): `dev.db` for development, `veroplay.db` for public sharing. For a backup just copy the folder with the containers stopped.
+
+To copy players, results, completed missions and accounts into another (empty) database:
+
+```sh
+docker compose run --rm deps npm run db:copy -w server -- file:/app/data/veroplay.db libsql://….turso.io
+```
+
+With Turso the destination token goes in `TO_AUTH_TOKEN` (the source one in `FROM_AUTH_TOKEN`).
+
+## Deploy on Render
+
+`render.yaml` describes a Docker web service on the free plan. On Render: **New → Blueprint**, choose the repository, then set `DATABASE_URL` (and `DATABASE_AUTH_TOKEN` for Turso). Every push to `main` makes a new deploy.
+
+On the free plan the service falls asleep after a period without visits: the next first access takes about a minute.
+
+Every pull request has a preview on Render with a temporary SQLite database (`/tmp/veroplay-preview.db`), which disappears with the instance: test data never ends up in the production database. The server guarantees it on its own too: with `ENVIRONMENT=preview` it ignores `DATABASE_URL`.
+
+The `ENVIRONMENT` variable is `production` (default) or `preview`. Pull request previews are always `preview`, even if they inherit `ENVIRONMENT=production` from the main service: the server infers it from `IS_PULL_REQUEST=true`, which Render sets on them. In the code it's read from `server/src/env.ts`.
