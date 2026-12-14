@@ -15,9 +15,10 @@ y este proyecto sigue el [Versionado Semántico](https://semver.org/lang/es/spec
   3 o de 5, desde el botón **Maratón** bajo el título del catálogo. Los
   jugadores eligen los juegos por turnos y luego los juegan en orden;
   gana quien gane más partidas. Entre un juego y otro un resumen muestra
-  el marcador de la serie. En el mismo dispositivo o en línea, donde cada
-  partida da sus puntos y quien gana recibe una bonificación de +15 (3
-  juegos) o +25 (5 juegos).
+  el marcador de la serie. En el mismo dispositivo o en línea, donde
+  cada partida da sus puntos y quien gana recibe una bonificación de +15
+  (3 juegos) o +25 (5 juegos) si las partidas duran de media al menos un
+  minuto.
 - Solitario Sfida: una carrera de Klondike para dos con el mismo mazo,
   online o contra el ordenador, contrarreloj o hasta completar las 4 escaleras.
 - Snake: misiones propias, aparte de las del perfil y sin puntos

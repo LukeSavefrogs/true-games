@@ -15,9 +15,10 @@ e questo progetto segue il [Versionamento Semantico](https://semver.org/lang/it/
   di 5, dal pulsante **Maratona** sotto il titolo del catalogo. I
   giocatori scelgono i giochi a turno, poi li giocano in ordine; vince
   chi vince più partite. Tra un gioco e l'altro un riepilogo mostra il
-  punteggio della serie. Sullo stesso dispositivo oppure online, dove ogni
-  partita dà i suoi punti e chi vince riceve un bonus di +15 (3 giochi) o
-  +25 (5 giochi).
+  punteggio della serie. Sullo stesso dispositivo oppure online, dove
+  ogni partita dà i suoi punti e chi vince riceve un bonus di +15 (3
+  giochi) o +25 (5 giochi) se le partite durano in media almeno un
+  minuto.
 - Solitario Sfida: una gara a Klondike in due con lo stesso mazzo, online
   o contro il computer, a tempo o fino a completare le 4 scale.
 - Snake: missioni proprie, separate da quelle del profilo e senza punti
