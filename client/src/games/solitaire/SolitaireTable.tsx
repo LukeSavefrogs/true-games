@@ -78,8 +78,9 @@ export function SolitaireTable({ view, name, tagYou = false, disabled, onMove, t
   const over = view.winners !== null;
   const locked = disabled || over;
 
-  // A new board: what was picked up may not be there any more.
-  useEffect(() => setPicked(null), [b]);
+  // A move on your board: what was picked up may not be there any more
+  // (the opponent's moves, which also send a new view, leave it alone).
+  useEffect(() => setPicked(null), [b.moves]);
 
   function send(move: SolMove) {
     if (locked) return;
