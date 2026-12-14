@@ -9,6 +9,8 @@ e questo progetto segue il [Versionamento Semantico](https://semver.org/lang/it/
 
 ## [Unreleased]
 
+## [0.2.0] - 2026-12-14
+
 ### Aggiunto
 
 - Snake: il primo gioco per un giocatore, solo sul dispositivo. Arena ad
@@ -271,5 +273,6 @@ e questo progetto segue il [Versionamento Semantico](https://semver.org/lang/it/
 - Nel Rubamazzo la mano e il tavolo mantengono la loro altezza quando si
   svuotano, così la disposizione non salta più.
 
-[unreleased]: https://github.com/LukeSavefrogs/true-games/compare/v0.1.0...HEAD
+[unreleased]: https://github.com/LukeSavefrogs/true-games/compare/v0.2.0...HEAD
+[0.2.0]: https://github.com/LukeSavefrogs/true-games/compare/v0.1.0...v0.2.0
 [0.1.0]: https://github.com/LukeSavefrogs/true-games/releases/tag/v0.1.0
