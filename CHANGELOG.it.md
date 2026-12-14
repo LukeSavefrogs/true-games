@@ -86,7 +86,8 @@ e questo progetto segue il [Versionamento Semantico](https://semver.org/lang/it/
   azzurre e righe a inchiostro in una cornice dipinta rosa antico (mare
   avversario) o lavanda (la tua flotta), isole di sabbia con cespugli,
   navi in grigio ardesia, crema e corallo, croci a pennello color corallo
-  sui colpi a segno e gocce grigio-azzurre sui colpi in acqua.
+  sui colpi a segno e gocce grigio-azzurre sui colpi in acqua. Nuova
+  illustrazione di copertina nel catalogo e nella pagina del gioco.
 - Profilo: le sezioni Missioni e Avatar si chiudono sotto il loro titolo e
   restano come le hai lasciate alla visita successiva.
 - Profilo: gli avatar sbloccati continuano a mostrare come sono stati
