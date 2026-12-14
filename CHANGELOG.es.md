@@ -11,6 +11,13 @@ y este proyecto sigue el [Versionado Semántico](https://semver.org/lang/es/spec
 
 ### Añadido
 
+- Batalla Naval: en línea 1 contra 1 (con puntos y misiones) o contra el
+  ordenador (tres niveles, sin puntos). Cuadrícula de 10×10 con la flota
+  clásica, colocada a mano o al azar; mar abierto o uno de cuatro mapas
+  con islas, elegido o aleatorio; disparo extra al acertar, barcos
+  restantes ocultos y tiempo por disparo opcionales. Cada barco se ve
+  desde arriba (portaaviones, acorazado, crucero, submarino,
+  destructor).
 - Página «Novedades», desde el menú del avatar: este changelog, en el
   idioma del jugador.
 - El README y este changelog en inglés, italiano y español; el README

@@ -11,6 +11,13 @@ e questo progetto segue il [Versionamento Semantico](https://semver.org/lang/it/
 
 ### Aggiunto
 
+- Battaglia Navale: online 1 contro 1 (con punti e missioni) o contro il
+  computer (tre livelli, senza punti). Griglia 10×10 con la flotta
+  classica, schierata a mano o a caso; mare aperto o una di quattro mappe
+  con isole, scelta o casuale; tiro extra su colpo a segno, navi rimaste
+  nascoste e tempo per tiro a scelta. Ogni nave è disegnata vista
+  dall'alto (portaerei, corazzata, incrociatore, sottomarino,
+  cacciatorpediniere).
 - Pagina "Novità", dal menu dell'avatar: questo changelog, nella lingua
   del giocatore.
 - Il README e questo changelog in inglese, italiano e spagnolo; il
