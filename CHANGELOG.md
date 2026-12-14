@@ -88,6 +88,9 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Changed
 
+- The server uses much less memory (about 85 MB instead of 220 MB at
+  rest), so it stays well under the 512 MB of Render's free plan: it
+  runs compiled with node, without npm and tsx.
 - The end-of-game result now shows over the table, without scrolling,
   in every game. Its arrow shrinks it to a pill at the bottom to look at
   the table, and a tap on the pill opens it again. In Scopa the final
