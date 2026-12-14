@@ -93,6 +93,8 @@ y este proyecto sigue el [Versionado Semántico](https://semver.org/lang/es/spec
 
 ### Corregido
 
+- La invitación a una sala de maratón ya no le dice a tu amigo que lo
+  desafías a Tris: dice que es un maratón.
 - Ventana «Invitar amigos» (#125): los nombres de los amigos aparecían
   centrados en lugar de junto al avatar, encima de su estado. Ahora las
   ventanas mantienen el texto alineado a la izquierda dondequiera que se

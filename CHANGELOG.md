@@ -87,6 +87,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Fixed
 
+- An invite to a marathon room no longer tells your friend they're
+  challenged to Tris: it says it's a marathon.
 - "Invite friends" window (#125): friends' names were centered instead
   of sitting next to the avatar, above their status. Windows now keep
   their text aligned to the left wherever they open.
