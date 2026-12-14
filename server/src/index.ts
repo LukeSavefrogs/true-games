@@ -141,16 +141,18 @@ const RESTORE_WINDOW_MS = 10 * 60_000;
 const RESTORE_EVERY_MS = 2_000;
 let restoring: Promise<void> | null = null;
 let restoreCheckedAt = 0;
+let stopping = false;
 
 function restoreSaved(): Promise<void> {
   const now = Date.now();
+  // Shutting down: the rooms just saved are for the next server.
+  if (stopping) return Promise.resolve();
   if (restoring) return restoring;
   if (now - STARTED_AT > RESTORE_WINDOW_MS || now - restoreCheckedAt < RESTORE_EVERY_MS) return Promise.resolve();
   restoreCheckedAt = now;
-  restoring = takeRooms()
-    .then((rooms) => {
-      const restored = rooms.filter((r) => lobby.restore(r as RoomSnapshot)).length;
-      if (rooms.length > 0) console.log(`Restored ${restored} of ${rooms.length} saved rooms`);
+  restoring = takeRooms((room) => lobby.restore(room as RoomSnapshot))
+    .then(({ restored, saved }) => {
+      if (saved > 0) console.log(`Restored ${restored} of ${saved} saved rooms`);
     })
     .catch((e) => console.error('Restoring rooms failed', e))
     .finally(() => {
@@ -158,8 +160,6 @@ function restoreSaved(): Promise<void> {
     });
   return restoring;
 }
-
-let stopping = false;
 
 /**
  * On SIGTERM (Render sends it to the old server after a deploy) the rooms

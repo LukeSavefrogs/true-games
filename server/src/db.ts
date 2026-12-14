@@ -670,11 +670,23 @@ export async function saveRooms(rooms: { code: string }[]) {
   });
 }
 
-/** Takes the saved rooms out of the database (they are restored only once). */
-export async function takeRooms(): Promise<unknown[]> {
+/**
+ * Hands the saved rooms to `restore`, then deletes those it took (each is
+ * restored only once) and those too old: a room refused for now stays, to
+ * be tried again.
+ */
+export async function takeRooms(restore: (room: unknown) => boolean): Promise<{ restored: number; saved: number }> {
   const rows = await db.select().from(roomSnapshots);
-  if (rows.length === 0) return [];
-  await db.delete(roomSnapshots).where(inArray(roomSnapshots.code, rows.map((r) => r.code)));
+  if (rows.length === 0) return { restored: 0, saved: 0 };
   const oldest = new Date(Date.now() - ROOM_SNAPSHOT_TTL_MS).toISOString().replace('T', ' ').slice(0, 19);
-  return rows.filter((r) => r.savedAt >= oldest).map((r) => JSON.parse(r.data) as unknown);
+  const done = rows.filter((r) => {
+    if (r.savedAt < oldest) return true;
+    try {
+      return restore(JSON.parse(r.data));
+    } catch {
+      return true;
+    }
+  });
+  if (done.length > 0) await db.delete(roomSnapshots).where(inArray(roomSnapshots.code, done.map((r) => r.code)));
+  return { restored: done.filter((r) => r.savedAt >= oldest).length, saved: rows.length };
 }
