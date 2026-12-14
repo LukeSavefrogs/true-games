@@ -4,10 +4,13 @@ Every sound here is in the public domain ([CC0 1.0](https://creativecommons.org/
 
 | File | Source |
 | --- | --- |
-| `click.mp3`, `turn.mp3`, `draw.mp3`, `eat.mp3`, `crash.mp3`, `right.mp3`, `wrong.mp3`, `match.mp3`, `goal.mp3`, `knock.mp3` | [Interface Sounds](https://opengameart.org/content/interface-sounds) by Kenney (`click_002`, `confirmation_001`, `question_001`, `pluck_001`, `error_004`, `confirmation_002`, `error_002`, `confirmation_003`, `confirmation_004`, `drop_001`) |
+| `click.mp3`, `turn.mp3`, `draw.mp3`, `right.mp3`, `wrong.mp3`, `match.mp3`, `goal.mp3`, `knock.mp3` | [Interface Sounds](https://opengameart.org/content/interface-sounds) by Kenney (`click_002`, `confirmation_001`, `question_001`, `confirmation_002`, `error_002`, `confirmation_003`, `confirmation_004`, `drop_001`) |
 | `card-1.mp3` … `card-4.mp3`, `flip-1.mp3`, `flip-2.mp3`, `place-1.mp3` … `place-3.mp3`, `disc-1.mp3` … `disc-3.mp3`, `dice-1.mp3` … `dice-3.mp3`, `puck-1.mp3` … `puck-4.mp3`, `capture.mp3` | [Casino Audio](https://opengameart.org/content/54-casino-sound-effects-cards-dice-chips) by Kenney (`card-slide-1` … `4`, `card-place-1` … `2`, `chip-lay-1` … `3`, `chips-stack-1` … `3`, `dice-throw-1` … `3`, `chips-collide-1` … `4`, `chips-handle-1`) |
 | `swish.mp3` | [Swishes Sound Pack](https://opengameart.org/content/swishes-sound-pack) (`swish-7`) |
 | `win.mp3` | [Win Jingle](https://opengameart.org/content/win-jingle) (`winfretless`) |
 | `loss.mp3` | [Game Over Trumpet SFX](https://opengameart.org/content/game-over-trumpet-sfx) (`losetrumpet`) |
 | `splash.mp3`, `hit.mp3`, `sunk.mp3` | [Battle at Sea](https://opengameart.org/content/battle-at-sea) (`cannon_miss_1`, `cannon_hit_ship_short`, `ship_destroyed_short`) |
 | `music.mp3` | [Happy Lullaby (song17)](https://opengameart.org/content/happy-lullaby-song17) by cynicmusic |
+| `bite-1.mp3` … `bite-7.mp3` | [7 Eating Crunches](https://opengameart.org/content/7-eating-crunches) by Tito (`crunch.1` … `crunch.7`, shortened) |
+| `thump-1.mp3` … `thump-3.mp3` | [Thwack Sounds](https://opengameart.org/content/thwack-sounds) (`thwack-02`, `thwack-03`, `thwack-05`) |
+| `hiss.mp3` | [Steam Release Sounds](https://opengameart.org/content/steam-release-sounds) (`steam hisses - Marker #1`, shortened) |
