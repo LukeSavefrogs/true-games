@@ -11,6 +11,13 @@ e questo progetto segue il [Versionamento Semantico](https://semver.org/lang/it/
 
 ### Aggiunto
 
+- Maratona: una sfida su più giochi tra due giocatori, al meglio di 3 o
+  di 5, dal pulsante **Maratona** sotto il titolo del catalogo. I
+  giocatori scelgono i giochi a turno, poi li giocano in ordine; vince
+  chi vince più partite. Tra un gioco e l'altro un riepilogo mostra il
+  punteggio della serie. Sullo stesso dispositivo oppure online, dove ogni
+  partita dà i suoi punti e chi vince riceve un bonus di +15 (3 giochi) o
+  +25 (5 giochi).
 - Titoli e cornici per l'avatar sbloccati ai livelli 5, 10, 25, 50, 100,
   250, 500, 1000, 2500 e 5000, più vistosi man mano che il livello sale.
   Nel profilo scegli qualsiasi titolo e cornice sbloccati: compaiono nel

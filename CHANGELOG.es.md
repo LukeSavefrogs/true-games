@@ -11,6 +11,13 @@ y este proyecto sigue el [Versionado Semántico](https://semver.org/lang/es/spec
 
 ### Añadido
 
+- Maratón: un desafío de varios juegos entre dos jugadores, al mejor de
+  3 o de 5, desde el botón **Maratón** bajo el título del catálogo. Los
+  jugadores eligen los juegos por turnos y luego los juegan en orden;
+  gana quien gane más partidas. Entre un juego y otro un resumen muestra
+  el marcador de la serie. En el mismo dispositivo o en línea, donde cada
+  partida da sus puntos y quien gana recibe una bonificación de +15 (3
+  juegos) o +25 (5 juegos).
 - Títulos y marcos para el avatar desbloqueados en los niveles 5, 10, 25,
   50, 100, 250, 500, 1000, 2500 y 5000, más vistosos a medida que sube el
   nivel. En el perfil eliges cualquier título y marco desbloqueados:

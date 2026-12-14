@@ -11,6 +11,12 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Added
 
+- Marathon: a challenge across several games between two players, best
+  of 3 or of 5, from the **Marathon** button under the catalogue's title.
+  The players pick the games in turn, then play them in order; whoever
+  wins the most games wins. A summary between games shows the score of
+  the series. On the same device or online, where every game gives its
+  points and the winner gets a bonus of +15 (3 games) or +25 (5 games).
 - Titles and avatar frames unlocked at levels 5, 10, 25, 50, 100, 250,
   500, 1000, 2500 and 5000, showier as the level grows. Pick any unlocked
   title and frame in the profile: they show in the profile, in the
