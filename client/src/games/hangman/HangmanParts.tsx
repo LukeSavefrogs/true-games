@@ -1,34 +1,80 @@
 import { ph, t } from '@lingui/core/macro';
 import { hangmanLetter, HANGMAN_ALPHABET, HANGMAN_MAX_MISSES } from '@veroplay/shared';
-import { useEffect } from 'react';
+import { useEffect, useLayoutEffect, useRef, useState, type CSSProperties, type RefObject } from 'react';
+
+type Cell = { ch: string | null; full: string | null };
 
 /** The word as dashes, with the letters found so far (null = hidden). */
 export function HangmanWord({ revealed, word, over = false }: { revealed: (string | null)[]; word?: string | null; over?: boolean }) {
-  // Splits into words, so a word never wraps in the middle.
-  const groups: { ch: string | null; full: string | null }[][] = [[]];
+  // Splits into words, so a word goes to the next line only when it cannot fit on one.
+  const groups: Cell[][] = [[]];
   revealed.forEach((ch, i) => {
     const full = word ? [...word][i] : null;
     if (ch === ' ') groups.push([]);
     else groups[groups.length - 1].push({ ch, full });
   });
   const longest = Math.max(...groups.map((g) => g.length));
+  const ref = useRef<HTMLDivElement>(null);
+  const perLine = useSlotsPerLine(ref);
   return (
-    <div className={`hm-word ${longest > 9 ? 'long' : ''}`} aria-label={t`Parola da indovinare`}>
-      {groups.map((g, i) => (
-        <span key={i} className="hm-word-group">
-          {g.map(({ ch, full }, j) =>
-            ch !== null && hangmanLetter(ch) === null ? (
-              <span key={j} className="hm-sep">{ch}</span>
-            ) : (
-              <span key={j} className={`hm-slot ${ch === null && full ? (over ? 'missed' : 'hidden') : ''}`}>
-                {ch ?? full ?? ''}
+    <div ref={ref} className="hm-word" style={{ '--letters': longest } as CSSProperties} aria-label={t`Parola da indovinare`}>
+      {groups.flatMap((g, i) =>
+        splitLine(g, perLine).map((part, k, parts) => (
+          <span key={`${i}-${k}`} className="hm-word-group">
+            {part.map(({ ch, full }, j) =>
+              ch !== null && hangmanLetter(ch) === null ? (
+                <span key={j} className="hm-sep">{ch}</span>
+              ) : (
+                <span key={j} className={`hm-slot ${ch === null && full ? (over ? 'missed' : 'hidden') : ''}`}>
+                  {ch ?? full ?? ''}
+                </span>
+              ),
+            )}
+            {/* The same word goes on in the next line (not a space between two words). */}
+            {k < parts.length - 1 && (
+              <span className="hm-cont" title={t`La parola continua sotto`} aria-hidden="true">
+                ↵
               </span>
-            ),
-          )}
-        </span>
-      ))}
+            )}
+          </span>
+        )),
+      )}
     </div>
   );
+}
+
+/** Cuts a word too long for a line into even pieces, each with room for the continuation mark. */
+function splitLine(cells: Cell[], perLine: number): Cell[][] {
+  if (cells.length <= perLine || perLine < 3) return [cells];
+  const lines = Math.ceil(cells.length / (perLine - 1));
+  const size = Math.ceil(cells.length / lines);
+  const parts: Cell[][] = [];
+  for (let i = 0; i < cells.length; i += size) parts.push(cells.slice(i, i + size));
+  return parts;
+}
+
+/**
+ * How many slots fit on a line of the word (slot 1.05em + gap 0.2em), measured only once
+ * the letters have shrunk to their minimum size (0.95rem): only then is the word as wide
+ * as its column, rather than as its letters, so splitting it can't change the measure.
+ */
+function useSlotsPerLine(ref: RefObject<HTMLElement | null>): number {
+  const [perLine, setPerLine] = useState(Infinity);
+  useLayoutEffect(() => {
+    const el = ref.current;
+    if (!el) return;
+    const measure = () => {
+      const em = parseFloat(getComputedStyle(el).fontSize);
+      const min = 0.95 * parseFloat(getComputedStyle(document.documentElement).fontSize);
+      if (!(em > 0) || em > min + 0.5 || el.clientWidth === 0) return setPerLine(Infinity);
+      setPerLine(Math.floor((el.clientWidth / em + 0.2) / 1.25));
+    };
+    measure();
+    const observer = new ResizeObserver(measure);
+    observer.observe(el);
+    return () => observer.disconnect();
+  }, [ref]);
+  return perLine;
 }
 
 interface KeyboardProps {

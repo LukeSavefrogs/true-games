@@ -142,8 +142,8 @@ msgstr "You can't add yourself"
 
 #. js-lingui-explicit-id
 #: ../server/src/db.ts:464
-#: ../server/src/index.ts:421
-#: ../server/src/index.ts:443
+#: ../server/src/index.ts:423
+#: ../server/src/index.ts:445
 msgid "Giocatore non trovato"
 msgstr "Player not found"
 
@@ -163,107 +163,107 @@ msgid "Hai raggiunto il limite di amici"
 msgstr "You have reached the friends limit"
 
 #. js-lingui-explicit-id
-#: ../server/src/index.ts:187
+#: ../server/src/index.ts:189
 msgid "\"{name}\" è il nome di un account: accedi o scegli un altro nome"
 msgstr "\"{name}\" is the name of an account: log in or choose another name"
 
 #. js-lingui-explicit-id
-#: ../server/src/index.ts:311
+#: ../server/src/index.ts:313
 msgid "Classifica non disponibile"
 msgstr "Leaderboard unavailable"
 
 #. js-lingui-explicit-id
-#: ../server/src/index.ts:320
+#: ../server/src/index.ts:322
 msgid "Statistiche non disponibili"
 msgstr "Statistics unavailable"
 
 #. js-lingui-explicit-id
-#: ../server/src/index.ts:330
+#: ../server/src/index.ts:332
 msgid "Missioni non disponibili"
 msgstr "Missions unavailable"
 
 #. js-lingui-explicit-id
-#: ../server/src/index.ts:336
+#: ../server/src/index.ts:338
 msgid "Partita non valida"
 msgstr "Invalid game"
 
 #. js-lingui-explicit-id
-#: ../server/src/index.ts:338
+#: ../server/src/index.ts:340
 msgid "Troppe partite inviate, riprova più tardi"
 msgstr "Too many games sent, try again later"
 
 #. js-lingui-explicit-id
-#: ../server/src/index.ts:354
+#: ../server/src/index.ts:356
 msgid "Partita non salvata"
 msgstr "Game not saved"
 
 #. js-lingui-explicit-id
-#: ../server/src/index.ts:369
+#: ../server/src/index.ts:371
 msgid "Preferiti non disponibili"
 msgstr "Favorites unavailable"
 
 #. js-lingui-explicit-id
-#: ../server/src/index.ts:374
+#: ../server/src/index.ts:376
 msgid "Gioco non valido"
 msgstr "Invalid game"
 
 #. js-lingui-explicit-id
-#: ../server/src/index.ts:380
+#: ../server/src/index.ts:382
 msgid "Preferito non salvato, riprova"
 msgstr "Favorite not saved, try again"
 
 #. js-lingui-explicit-id
-#: ../server/src/index.ts:389
+#: ../server/src/index.ts:391
 msgid "Accedi per avere degli amici"
 msgstr "Log in to have friends"
 
 #. js-lingui-explicit-id
-#: ../server/src/index.ts:404
+#: ../server/src/index.ts:406
 msgid "Amici non disponibili"
 msgstr "Friends unavailable"
 
 #. js-lingui-explicit-id
-#: ../server/src/index.ts:412
+#: ../server/src/index.ts:414
 msgid "Ricerca non disponibile"
 msgstr "Search unavailable"
 
 #. js-lingui-explicit-id
-#: ../server/src/index.ts:419
+#: ../server/src/index.ts:421
 msgid "Richiesta non inviata, riprova"
 msgstr "Request not sent, try again"
 
 #. js-lingui-explicit-id
-#: ../server/src/index.ts:430
+#: ../server/src/index.ts:432
 msgid "Risposta non salvata, riprova"
 msgstr "Answer not saved, try again"
 
 #. js-lingui-explicit-id
-#: ../server/src/index.ts:433
+#: ../server/src/index.ts:435
 msgid "Richiesta non trovata"
 msgstr "Request not found"
 
 #. js-lingui-explicit-id
-#: ../server/src/index.ts:441
+#: ../server/src/index.ts:443
 msgid "Amico non rimosso, riprova"
 msgstr "Friend not removed, try again"
 
 #. js-lingui-explicit-id
-#: ../server/src/index.ts:451
+#: ../server/src/index.ts:453
 msgid "Invito non inviato, riprova"
 msgstr "Invite not sent, try again"
 
 #. js-lingui-explicit-id
-#: ../server/src/index.ts:453
+#: ../server/src/index.ts:455
 msgid "Puoi invitare solo i tuoi amici"
 msgstr "You can only invite your friends"
 
 #. js-lingui-explicit-id
-#: ../server/src/index.ts:455
+#: ../server/src/index.ts:457
 msgid "Il tuo amico non è online"
 msgstr "Your friend isn't online"
 
 #. js-lingui-explicit-id
-#: ../server/src/index.ts:456
+#: ../server/src/index.ts:458
 msgid "Il tuo amico sta già giocando"
 msgstr "Your friend is already playing"
 
@@ -2260,10 +2260,11 @@ msgid "Sfida {name}"
 msgstr "Challenge {name}"
 
 #: src/components/ChallengeDialog.tsx:80
-#: src/components/InviteToasts.tsx:53
+#: src/components/InviteToasts.tsx:58
 #: src/components/RoomInvites.tsx:44
 #: src/components/RulesButton.tsx:34
-#: src/games/scopa/ScopaTable.tsx:333
+#: src/games/burraco/BurracoTable.tsx:269
+#: src/games/scopa/ScopaTable.tsx:348
 #: src/games/snake/SnakeCollection.tsx:82
 msgid "Chiudi"
 msgstr "Close"
@@ -2284,21 +2285,34 @@ msgstr "You are partners in the team game: then invite the opponents."
 msgid "Invia l'invito"
 msgstr "Send the invite"
 
-#: src/components/EndScreen.tsx:41
+#: src/components/EndScreen.tsx:56
+msgid "Mostra il risultato"
+msgstr "Show the result"
+
+#: src/components/EndScreen.tsx:70
+#: src/components/EndScreen.tsx:71
+msgid "Riduci per vedere il tavolo"
+msgstr "Shrink to see the table"
+
+#: src/components/EndScreen.tsx:83
 msgid "Rivincita"
 msgstr "Rematch"
 
-#: src/components/EndScreen.tsx:47
-#: src/marathon/MarathonLocal.tsx:142
+#: src/components/EndScreen.tsx:90
+msgid "Dettagli"
+msgstr "Details"
+
+#: src/components/EndScreen.tsx:94
+#: src/marathon/MarathonLocal.tsx:145
 msgid "Torna ai giochi"
 msgstr "Back to the games"
 
 #. placeholder {0}: w.length
-#: src/components/EndScreen.tsx:69
+#: src/components/EndScreen.tsx:123
 msgid "{0, plural, one {Vince {names}!} other {Vincono {names}!}}"
 msgstr "{0, plural, one {{names} wins!} other {{names} win!}}"
 
-#: src/components/EndScreen.tsx:93
+#: src/components/EndScreen.tsx:147
 msgid "Continua la maratona"
 msgstr "Continue the marathon"
 
@@ -2333,32 +2347,36 @@ msgstr "Not now"
 msgid "Installa"
 msgstr "Install"
 
-#: src/components/InviteToasts.tsx:24
+#: src/components/InviteToasts.tsx:26
+msgid "{name} ti sfida a una maratona"
+msgstr "{name} challenges you to a marathon"
+
+#: src/components/InviteToasts.tsx:28
 msgid "{name} ti vuole in squadra a {game}"
 msgstr "{name} wants you on their team at {game}"
 
-#: src/components/InviteToasts.tsx:24
+#: src/components/InviteToasts.tsx:29
 msgid "{name} ti sfida a {game}"
 msgstr "{name} challenges you to {game}"
 
-#: src/components/InviteToasts.tsx:31
+#: src/components/InviteToasts.tsx:36
 msgid "Finisci prima la partita in corso"
 msgstr "Finish the game in progress first"
 
-#: src/components/InviteToasts.tsx:37
+#: src/components/InviteToasts.tsx:42
 #: src/games/dama/DamaTable.tsx:110
 #: src/pages/FriendsPage.tsx:81
 #: src/pages/FriendsPage.tsx:130
 msgid "Accetta"
 msgstr "Accept"
 
-#: src/components/InviteToasts.tsx:40
+#: src/components/InviteToasts.tsx:45
 #: src/games/dama/DamaTable.tsx:113
 #: src/pages/FriendsPage.tsx:133
 msgid "Rifiuta"
 msgstr "Decline"
 
-#: src/components/InviteToasts.tsx:50
+#: src/components/InviteToasts.tsx:55
 msgid "{name} ha rifiutato l'invito"
 msgstr "{name} declined the invite"
 
@@ -2485,7 +2503,7 @@ msgid "Come ti chiami?"
 msgstr "What's your name?"
 
 #: src/components/NameForm.tsx:18
-#: src/games/scopa/ScopaTable.tsx:333
+#: src/games/scopa/ScopaTable.tsx:348
 msgid "Continua"
 msgstr "Continue"
 
@@ -2514,15 +2532,16 @@ msgstr "Hide password"
 msgid "Mostra password"
 msgstr "Show password"
 
-#: src/components/PresenceTag.tsx:11
+#: src/components/PresenceTag.tsx:14
 msgid "Online"
 msgstr "Online"
 
-#: src/components/PresenceTag.tsx:11
+#: src/components/PresenceTag.tsx:14
+#: src/components/PresenceTag.tsx:14
 msgid "In partita"
 msgstr "In a game"
 
-#: src/components/PresenceTag.tsx:11
+#: src/components/PresenceTag.tsx:14
 msgid "Offline"
 msgstr "Offline"
 
@@ -2990,7 +3009,7 @@ msgstr "Start"
 #: src/games/briscola/BriscolaTable.tsx:54
 #: src/games/briscola/BriscolaTable.tsx:97
 #: src/games/burraco/BurracoLocal.tsx:56
-#: src/games/burraco/BurracoTable.tsx:85
+#: src/games/burraco/BurracoTable.tsx:92
 #: src/games/dama/DamaLocal.tsx:80
 #: src/games/farkle/FarkleLocal.tsx:90
 #: src/games/forza4/Forza4Local.tsx:78
@@ -3410,8 +3429,8 @@ msgstr "Partner"
 #: src/games/scopa/ScopaLocal.tsx:75
 #: src/games/tris/TrisLocal.tsx:23
 #: src/games/tris/TrisLocal.tsx:23
-#: src/marathon/MarathonLocal.tsx:50
-#: src/marathon/MarathonLocal.tsx:50
+#: src/marathon/MarathonLocal.tsx:52
+#: src/marathon/MarathonLocal.tsx:52
 msgid "Giocatore {n}"
 msgstr "Player {n}"
 
@@ -3525,7 +3544,7 @@ msgid "{name} prende"
 msgstr "{name} takes the trick"
 
 #: src/games/briscola/BriscolaTable.tsx:75
-#: src/games/burraco/BurracoTable.tsx:145
+#: src/games/burraco/BurracoTable.tsx:152
 #: src/games/farkle/FarkleTable.tsx:127
 #: src/games/kaboo/KabooTable.tsx:214
 #: src/games/ludo/LudoTable.tsx:76
@@ -3585,7 +3604,7 @@ msgid "Coppe"
 msgstr "Cups"
 
 #: src/games/briscola/cards.tsx:10
-#: src/games/scopa/ScopaTable.tsx:291
+#: src/games/scopa/ScopaTable.tsx:306
 msgid "Denari"
 msgstr "Coins"
 
@@ -3681,149 +3700,193 @@ msgstr "minus the value of the cards left in hand, and {pozzetto} points less if
 msgid "Vince chi arriva per primo al traguardo ({rapida} o {classica} punti); se entrambe le squadre lo superano nella stessa smazzata vince chi ha più punti. Le partite con il computer non assegnano punti in classifica."
 msgstr "The first to reach the target ({rapida} or {classica} points) wins; if both teams pass it in the same hand, the one with more points wins. Games with the computer award no leaderboard points."
 
-#: src/games/burraco/BurracoTable.tsx:90
+#: src/games/burraco/BurracoTable.tsx:97
 msgid "Noi"
 msgstr "Us"
 
-#: src/games/burraco/BurracoTable.tsx:90
+#: src/games/burraco/BurracoTable.tsx:97
 msgid "Loro"
 msgstr "Them"
 
-#: src/games/burraco/BurracoTable.tsx:109
+#: src/games/burraco/BurracoTable.tsx:116
 msgid "Smazzata {n}: carte distribuite"
 msgstr "Hand {n}: cards dealt"
 
-#: src/games/burraco/BurracoTable.tsx:112
+#: src/games/burraco/BurracoTable.tsx:119
 #: src/games/kaboo/KabooTable.tsx:151
 msgid "Tu peschi dal mazzo"
 msgstr "You draw from the deck"
 
-#: src/games/burraco/BurracoTable.tsx:112
+#: src/games/burraco/BurracoTable.tsx:119
 #: src/games/kaboo/KabooTable.tsx:151
 msgid "{name} pesca dal mazzo"
 msgstr "{name} draws from the deck"
 
-#: src/games/burraco/BurracoTable.tsx:115
+#: src/games/burraco/BurracoTable.tsx:122
 msgid "Tu prendi gli scarti ({count})"
 msgstr "You take the discards ({count})"
 
-#: src/games/burraco/BurracoTable.tsx:115
+#: src/games/burraco/BurracoTable.tsx:122
 msgid "{name} prende gli scarti ({count})"
 msgstr "{name} takes the discards ({count})"
 
-#: src/games/burraco/BurracoTable.tsx:118
+#: src/games/burraco/BurracoTable.tsx:125
 msgid "Tu cali una combinazione"
 msgstr "You lay down a meld"
 
-#: src/games/burraco/BurracoTable.tsx:118
+#: src/games/burraco/BurracoTable.tsx:125
 msgid "{name} cala una combinazione"
 msgstr "{name} lays down a meld"
 
-#: src/games/burraco/BurracoTable.tsx:121
+#: src/games/burraco/BurracoTable.tsx:128
 msgid "Tu attacchi a una combinazione"
 msgstr "You add to a meld"
 
-#: src/games/burraco/BurracoTable.tsx:121
+#: src/games/burraco/BurracoTable.tsx:128
 msgid "{name} attacca a una combinazione"
 msgstr "{name} adds to a meld"
 
-#: src/games/burraco/BurracoTable.tsx:125
+#: src/games/burraco/BurracoTable.tsx:132
 msgid "Tu scarti {card} e prendi il pozzetto"
 msgstr "You discard {card} and take the pozzetto"
 
-#: src/games/burraco/BurracoTable.tsx:125
+#: src/games/burraco/BurracoTable.tsx:132
 msgid "{name} scarta {card} e prende il pozzetto"
 msgstr "{name} discards {card} and takes the pozzetto"
 
-#: src/games/burraco/BurracoTable.tsx:126
+#: src/games/burraco/BurracoTable.tsx:133
 #: src/games/kaboo/KabooTable.tsx:160
 #: src/games/scartino/ScartinoTable.tsx:62
 msgid "Tu scarti {card}"
 msgstr "You discard the {card}"
 
-#: src/games/burraco/BurracoTable.tsx:126
+#: src/games/burraco/BurracoTable.tsx:133
 #: src/games/kaboo/KabooTable.tsx:160
 #: src/games/scartino/ScartinoTable.tsx:62
 msgid "{name} scarta {card}"
 msgstr "{name} discards the {card}"
 
-#: src/games/burraco/BurracoTable.tsx:129
+#: src/games/burraco/BurracoTable.tsx:136
 msgid "Tu prendi il pozzetto al volo!"
 msgstr "You take the pozzetto on the fly!"
 
-#: src/games/burraco/BurracoTable.tsx:129
+#: src/games/burraco/BurracoTable.tsx:136
 msgid "{name} prende il pozzetto al volo!"
 msgstr "{name} takes the pozzetto on the fly!"
 
-#: src/games/burraco/BurracoTable.tsx:132
+#: src/games/burraco/BurracoTable.tsx:139
 msgid "Tu chiudi la smazzata!"
 msgstr "You close the hand!"
 
-#: src/games/burraco/BurracoTable.tsx:132
+#: src/games/burraco/BurracoTable.tsx:139
 msgid "{name} chiude la smazzata!"
 msgstr "{name} closes the hand!"
 
-#: src/games/burraco/BurracoTable.tsx:135
+#: src/games/burraco/BurracoTable.tsx:142
 msgid "Il mazzo è finito: smazzata chiusa senza bonus"
 msgstr "The deck ran out: hand over with no bonus"
 
-#: src/games/burraco/BurracoTable.tsx:141
+#: src/games/burraco/BurracoTable.tsx:148
 #: src/games/rubamazzo/RubamazzoTable.tsx:260
-#: src/games/snake/SnakeLocal.tsx:334
+#: src/games/snake/SnakeLocal.tsx:335
 #: src/games/solitaire/SolitaireSolo.tsx:222
-#: src/games/sudoku/SudokuLocal.tsx:310
+#: src/games/sudoku/SudokuLocal.tsx:311
 msgid "Partita finita"
 msgstr "Game over"
 
-#: src/games/burraco/BurracoTable.tsx:142
+#: src/games/burraco/BurracoTable.tsx:149
 msgid "Smazzata finita: ecco i punti"
 msgstr "Hand over: here are the points"
 
-#: src/games/burraco/BurracoTable.tsx:143
+#: src/games/burraco/BurracoTable.tsx:150
 msgid "Pesca dal mazzo o prendi tutti gli scarti"
 msgstr "Draw from the deck or take all the discards"
 
-#: src/games/burraco/BurracoTable.tsx:144
+#: src/games/burraco/BurracoTable.tsx:151
 msgid "Cala, attacca o scarta una carta per finire il turno"
 msgstr "Lay down, add on, or discard a card to end your turn"
 
-#: src/games/burraco/BurracoTable.tsx:149
+#: src/games/burraco/BurracoTable.tsx:156
 msgid "Burraco pulito"
 msgstr "Clean burraco"
 
-#: src/games/burraco/BurracoTable.tsx:149
+#: src/games/burraco/BurracoTable.tsx:156
 msgid "Burraco sporco"
 msgstr "Dirty burraco"
 
-#: src/games/burraco/BurracoTable.tsx:163
+#: src/games/burraco/BurracoTable.tsx:170
 msgid "Attacca a: {label}"
 msgstr "Add to: {label}"
 
 #. placeholder {0}: p.score
 #. placeholder {0}: v.scores[team]
-#: src/games/burraco/BurracoTable.tsx:179
+#: src/games/burraco/BurracoTable.tsx:186
 #: src/games/solitaire/SolitaireTable.tsx:98
 msgid "{0, plural, one {# punto} other {# punti}}"
 msgstr "{0, plural, one {# point} other {# points}}"
 
-#: src/games/burraco/BurracoTable.tsx:181
+#: src/games/burraco/BurracoTable.tsx:188
 msgid "Ha preso il pozzetto"
 msgstr "Took the pozzetto"
 
-#: src/games/burraco/BurracoTable.tsx:182
+#: src/games/burraco/BurracoTable.tsx:189
 msgid "Pozzetto"
 msgstr "Pozzetto"
 
-#: src/games/burraco/BurracoTable.tsx:186
+#: src/games/burraco/BurracoTable.tsx:193
 msgid "Nessuna combinazione"
 msgstr "No melds"
 
-#: src/games/burraco/BurracoTable.tsx:192
+#: src/games/burraco/BurracoTable.tsx:212
+msgid "Carte calate"
+msgstr "Cards laid down"
+
+#: src/games/burraco/BurracoTable.tsx:213
+#: src/games/index.ts:334
+msgid "Burraco"
+msgstr "Burraco"
+
+#: src/games/burraco/BurracoTable.tsx:213
+msgid "{clean} puliti, {dirty} sporchi"
+msgstr "{clean} clean, {dirty} dirty"
+
+#: src/games/burraco/BurracoTable.tsx:214
+msgid "Chiusura"
+msgstr "Close"
+
+#: src/games/burraco/BurracoTable.tsx:215
+#: src/games/rubamazzo/RubamazzoTable.tsx:163
+msgid "Carte in mano"
+msgstr "Cards in hand"
+
+#: src/games/burraco/BurracoTable.tsx:216
+msgid "Pozzetto non preso"
+msgstr "Pozzetto not taken"
+
+#: src/games/burraco/BurracoTable.tsx:217
+msgid "Smazzata"
+msgstr "Hand"
+
+#: src/games/burraco/BurracoTable.tsx:218
+#: src/games/kaboo/KabooTable.tsx:367
+#: src/games/scopa/ScopaTable.tsx:314
+msgid "Totale"
+msgstr "Total"
+
+#: src/games/burraco/BurracoTable.tsx:225
+msgid "Prossima smazzata"
+msgstr "Next hand"
+
+#: src/games/burraco/BurracoTable.tsx:228
+msgid "Si riparte da sola tra {n}s"
+msgstr "Starts by itself in {n}s"
+
+#: src/games/burraco/BurracoTable.tsx:235
 #: src/games/memory/MemoryTable.tsx:69
 msgid "Tempo per il turno"
 msgstr "Time for the turn"
 
-#: src/games/burraco/BurracoTable.tsx:199
+#: src/games/burraco/BurracoTable.tsx:242
 #: src/games/burraco/names.ts:9
 #: src/pages/RoomPage.tsx:120
 #: src/pages/WatchPage.tsx:26
@@ -3831,126 +3894,88 @@ msgid "Computer"
 msgstr "Computer"
 
 #. placeholder {0}: v.handCounts[i]
-#: src/games/burraco/BurracoTable.tsx:201
+#: src/games/burraco/BurracoTable.tsx:244
 msgid "{0, plural, one {# carta} other {# carte}}"
 msgstr "{0, plural, one {# card} other {# cards}}"
 
-#: src/games/burraco/BurracoTable.tsx:206
+#: src/games/burraco/BurracoTable.tsx:249
 msgid "Traguardo {target} punti · smazzata {n}"
 msgstr "Target {target} points · hand {n}"
 
-#: src/games/burraco/BurracoTable.tsx:207
+#: src/games/burraco/BurracoTable.tsx:250
 msgid "con il computer: nessun punto in classifica"
 msgstr "with the computer: no leaderboard points"
 
-#: src/games/burraco/BurracoTable.tsx:231
-msgid "Carte calate"
-msgstr "Cards laid down"
+#: src/games/burraco/BurracoTable.tsx:264
+#: src/games/burraco/BurracoTable.tsx:266
+#: src/games/scopa/ScopaTable.tsx:320
+msgid "Fine partita"
+msgstr "Game over"
 
-#: src/games/burraco/BurracoTable.tsx:232
-#: src/games/index.ts:334
-msgid "Burraco"
-msgstr "Burraco"
-
-#: src/games/burraco/BurracoTable.tsx:232
-msgid "{clean} puliti, {dirty} sporchi"
-msgstr "{clean} clean, {dirty} dirty"
-
-#: src/games/burraco/BurracoTable.tsx:233
-msgid "Chiusura"
-msgstr "Close"
-
-#: src/games/burraco/BurracoTable.tsx:234
-#: src/games/rubamazzo/RubamazzoTable.tsx:163
-msgid "Carte in mano"
-msgstr "Cards in hand"
-
-#: src/games/burraco/BurracoTable.tsx:235
-msgid "Pozzetto non preso"
-msgstr "Pozzetto not taken"
-
-#: src/games/burraco/BurracoTable.tsx:236
-msgid "Smazzata"
-msgstr "Hand"
-
-#: src/games/burraco/BurracoTable.tsx:237
-#: src/games/kaboo/KabooTable.tsx:367
-#: src/games/scopa/ScopaTable.tsx:299
-msgid "Totale"
-msgstr "Total"
-
-#: src/games/burraco/BurracoTable.tsx:244
-msgid "Prossima smazzata"
-msgstr "Next hand"
-
-#: src/games/burraco/BurracoTable.tsx:247
-msgid "Si riparte da sola tra {n}s"
-msgstr "Starts by itself in {n}s"
-
-#: src/games/burraco/BurracoTable.tsx:257
+#: src/games/burraco/BurracoTable.tsx:279
 msgid "Pesca dal mazzo"
 msgstr "Draw from the deck"
 
-#: src/games/burraco/BurracoTable.tsx:259
+#: src/games/burraco/BurracoTable.tsx:281
 #: src/games/kaboo/KabooTable.tsx:309
 msgid "Mazzo"
 msgstr "Deck"
 
 #. placeholder {0}: v.discard.length
-#: src/games/burraco/BurracoTable.tsx:266
+#: src/games/burraco/BurracoTable.tsx:288
 msgid "{0, plural, one {Prendi gli scarti (# carta)} other {Prendi gli scarti (# carte)}}"
 msgstr "{0, plural, one {Take the discards (# card)} other {Take the discards (# cards)}}"
 
-#: src/games/burraco/BurracoTable.tsx:271
+#: src/games/burraco/BurracoTable.tsx:293
 #: src/games/kaboo/KabooTable.tsx:322
 #: src/games/kaboo/KabooTable.tsx:326
 msgid "Scarti"
 msgstr "Discards"
 
-#: src/games/burraco/BurracoTable.tsx:273
+#: src/games/burraco/BurracoTable.tsx:295
 msgid "Pozzetti ancora da prendere"
 msgstr "Pozzetti still to take"
 
-#: src/games/burraco/BurracoTable.tsx:277
+#: src/games/burraco/BurracoTable.tsx:299
 msgid "Pozzetti"
 msgstr "Pozzetti"
 
-#: src/games/burraco/BurracoTable.tsx:288
+#: src/games/burraco/BurracoTable.tsx:310
 msgid "Le tue carte"
 msgstr "Your cards"
 
-#: src/games/burraco/BurracoTable.tsx:308
-#: src/games/scopa/ScopaTable.tsx:204
-#: src/games/scopa/ScopaTable.tsx:223
+#: src/games/burraco/BurracoTable.tsx:330
+#: src/games/scopa/ScopaTable.tsx:205
+#: src/games/scopa/ScopaTable.tsx:224
 msgid "Cala"
 msgstr "Lay"
 
-#: src/games/burraco/BurracoTable.tsx:311
+#: src/games/burraco/BurracoTable.tsx:333
 msgid "Scarta"
 msgstr "Discard"
 
-#: src/games/burraco/BurracoTable.tsx:313
+#: src/games/burraco/BurracoTable.tsx:335
 msgid "Ordina le carte"
 msgstr "Sort the cards"
 
-#: src/games/burraco/BurracoTable.tsx:314
+#: src/games/burraco/BurracoTable.tsx:336
 msgid "Per valore"
 msgstr "By rank"
 
-#: src/games/burraco/BurracoTable.tsx:314
+#: src/games/burraco/BurracoTable.tsx:336
 msgid "Per seme"
 msgstr "By suit"
 
-#: src/games/burraco/BurracoTable.tsx:320
+#: src/games/burraco/BurracoTable.tsx:342
 msgid "Tocca le carte per sceglierle: 3 o più per calare, una per scartare, o tocca una tua combinazione per attaccarle."
 msgstr "Tap cards to pick them: 3 or more to lay down, one to discard, or tap one of your melds to add them to it."
 
 #. placeholder {0}: chosen.length
-#: src/games/burraco/BurracoTable.tsx:321
+#: src/games/burraco/BurracoTable.tsx:343
 msgid "{0, plural, one {# carta scelta} other {# carte scelte}}"
 msgstr "{0, plural, one {# card picked} other {# cards picked}}"
 
-#: src/games/burraco/BurracoTable.tsx:322
+#: src/games/burraco/BurracoTable.tsx:344
 #: src/pages/LeaderboardPage.tsx:113
 msgid "punti"
 msgstr "points"
@@ -4608,19 +4633,23 @@ msgstr "Confirm the word"
 msgid "Parola a caso"
 msgstr "Random word"
 
-#: src/games/hangman/HangmanParts.tsx:16
+#: src/games/hangman/HangmanParts.tsx:20
 msgid "Parola da indovinare"
 msgstr "Word to guess"
 
-#: src/games/hangman/HangmanParts.tsx:67
+#: src/games/hangman/HangmanParts.tsx:35
+msgid "La parola continua sotto"
+msgstr "The word goes on below"
+
+#: src/games/hangman/HangmanParts.tsx:113
 msgid "{l}, presente"
 msgstr "{l}, in the word"
 
-#: src/games/hangman/HangmanParts.tsx:67
+#: src/games/hangman/HangmanParts.tsx:113
 msgid "{l}, assente"
 msgstr "{l}, not in the word"
 
-#: src/games/hangman/HangmanParts.tsx:83
+#: src/games/hangman/HangmanParts.tsx:129
 msgid "Errori {misses} su {max}"
 msgstr "Mistakes {misses} of {max}"
 
@@ -5775,7 +5804,7 @@ msgid "{0, plural, one {Mazzetto: # carta} other {Mazzetto: # carte}}"
 msgstr "{0, plural, one {Pile: # card} other {Pile: # cards}}"
 
 #: src/games/rubamazzo/RubamazzoTable.tsx:206
-#: src/games/scopa/ScopaTable.tsx:146
+#: src/games/scopa/ScopaTable.tsx:147
 msgid "Carte nel mazzo"
 msgstr "Cards in the deck"
 
@@ -5788,7 +5817,7 @@ msgid "Tavolo vuoto"
 msgstr "Empty table"
 
 #: src/games/rubamazzo/RubamazzoTable.tsx:260
-#: src/games/scopa/ScopaTable.tsx:186
+#: src/games/scopa/ScopaTable.tsx:187
 msgid "Nessuna carta"
 msgstr "No cards"
 
@@ -6064,7 +6093,7 @@ msgid "Scegli il colore"
 msgstr "Choose the colour"
 
 #: src/games/scartino/ScartinoTable.tsx:269
-#: src/games/scopa/ScopaTable.tsx:220
+#: src/games/scopa/ScopaTable.tsx:221
 #: src/pages/AccountPage.tsx:219
 #: src/pages/FriendsPage.tsx:187
 msgid "Annulla"
@@ -6166,137 +6195,133 @@ msgstr "The settebello is worth a point on its own."
 msgid "Vince chi arriva ad almeno {target} punti ed è da solo in testa; altrimenti si gioca un'altra mano. Prima della partita puoi attivare varianti come Asso piglia tutto e Napola."
 msgstr "Whoever reaches at least {target} points and is alone in the lead wins; otherwise another hand is played. Before the game you can turn on variants such as Ace takes all and Napola."
 
-#: src/games/scopa/ScopaTable.tsx:79
+#: src/games/scopa/ScopaTable.tsx:80
 msgid "Scegli di non prendere: cali {card}"
 msgstr "You choose not to capture: you lay {card}"
 
-#: src/games/scopa/ScopaTable.tsx:79
+#: src/games/scopa/ScopaTable.tsx:80
 msgid "Nessuna presa: cali {card}"
 msgstr "No capture: you lay {card}"
 
-#: src/games/scopa/ScopaTable.tsx:82
+#: src/games/scopa/ScopaTable.tsx:83
 msgid "Scegli la presa e conferma: prendi {cards}"
 msgstr "Choose the capture and confirm: you take {cards}"
 
-#: src/games/scopa/ScopaTable.tsx:82
+#: src/games/scopa/ScopaTable.tsx:83
 msgid "Prendi {cards}"
 msgstr "You take {cards}"
 
-#: src/games/scopa/ScopaTable.tsx:84
-#: src/games/scopa/ScopaTable.tsx:274
+#: src/games/scopa/ScopaTable.tsx:85
+#: src/games/scopa/ScopaTable.tsx:275
 msgid "Scopa!"
 msgstr "Scopa!"
 
-#: src/games/scopa/ScopaTable.tsx:86
+#: src/games/scopa/ScopaTable.tsx:87
 msgid "(asso piglia tutto)"
 msgstr "(ace takes all)"
 
-#: src/games/scopa/ScopaTable.tsx:129
+#: src/games/scopa/ScopaTable.tsx:130
 msgid "prese {captures} · scope {sweeps}"
 msgstr "captures {captures} · sweeps {sweeps}"
 
-#: src/games/scopa/ScopaTable.tsx:134
+#: src/games/scopa/ScopaTable.tsx:135
 msgid "Smazzata {round} · si gioca a {target}"
 msgstr "Hand {round} · playing to {target}"
 
-#: src/games/scopa/ScopaTable.tsx:153
+#: src/games/scopa/ScopaTable.tsx:154
 msgid "Tavola vuota"
 msgstr "Empty table"
 
-#: src/games/scopa/ScopaTable.tsx:172
+#: src/games/scopa/ScopaTable.tsx:173
 msgid "in coppia con {name}"
 msgstr "teamed with {name}"
 
-#: src/games/scopa/ScopaTable.tsx:189
+#: src/games/scopa/ScopaTable.tsx:190
 msgid "Tocca una carta da giocare."
 msgstr "Tap a card to play."
 
-#: src/games/scopa/ScopaTable.tsx:195
+#: src/games/scopa/ScopaTable.tsx:196
 msgid "Scegli la presa"
 msgstr "Choose the capture"
 
-#: src/games/scopa/ScopaTable.tsx:223
+#: src/games/scopa/ScopaTable.tsx:224
 msgid "Prendi"
 msgstr "Take"
 
-#: src/games/scopa/ScopaTable.tsx:240
+#: src/games/scopa/ScopaTable.tsx:241
 msgid "compagno"
 msgstr "partner"
 
-#: src/games/scopa/ScopaTable.tsx:253
+#: src/games/scopa/ScopaTable.tsx:254
 msgid "Nuova smazzata: inizia {name}."
 msgstr "New hand: {name} starts."
 
-#: src/games/scopa/ScopaTable.tsx:257
+#: src/games/scopa/ScopaTable.tsx:258
 msgid "Hai preso"
 msgstr "You took"
 
-#: src/games/scopa/ScopaTable.tsx:257
+#: src/games/scopa/ScopaTable.tsx:258
 msgid "Hai calato"
 msgstr "You laid"
 
-#: src/games/scopa/ScopaTable.tsx:260
+#: src/games/scopa/ScopaTable.tsx:261
 msgid "prende"
 msgstr "takes"
 
-#: src/games/scopa/ScopaTable.tsx:260
+#: src/games/scopa/ScopaTable.tsx:261
 msgid "cala"
 msgstr "lays"
 
-#: src/games/scopa/ScopaTable.tsx:270
+#: src/games/scopa/ScopaTable.tsx:271
 msgid "con"
 msgstr "with"
 
-#: src/games/scopa/ScopaTable.tsx:290
+#: src/games/scopa/ScopaTable.tsx:305
 msgid "Carte"
 msgstr "Cards"
 
-#: src/games/scopa/ScopaTable.tsx:292
+#: src/games/scopa/ScopaTable.tsx:307
 msgid "Settebello"
 msgstr "Settebello"
 
-#: src/games/scopa/ScopaTable.tsx:292
+#: src/games/scopa/ScopaTable.tsx:307
 msgid "sì"
 msgstr "yes"
 
-#: src/games/scopa/ScopaTable.tsx:293
+#: src/games/scopa/ScopaTable.tsx:308
 msgid "Primiera"
 msgstr "Primiera"
 
-#: src/games/scopa/ScopaTable.tsx:294
+#: src/games/scopa/ScopaTable.tsx:309
 msgid "Scope"
 msgstr "Sweeps"
 
-#: src/games/scopa/ScopaTable.tsx:296
+#: src/games/scopa/ScopaTable.tsx:311
 msgid "Napola"
 msgstr "Napola"
 
-#: src/games/scopa/ScopaTable.tsx:296
+#: src/games/scopa/ScopaTable.tsx:311
 msgid "tutti i denari!"
 msgstr "all the coins!"
 
-#: src/games/scopa/ScopaTable.tsx:296
+#: src/games/scopa/ScopaTable.tsx:311
 msgid "fino al {n}"
 msgstr "up to {n}"
 
-#: src/games/scopa/ScopaTable.tsx:298
+#: src/games/scopa/ScopaTable.tsx:313
 msgid "Punti smazzata"
 msgstr "Hand points"
 
-#: src/games/scopa/ScopaTable.tsx:303
-#: src/games/scopa/ScopaTable.tsx:305
+#: src/games/scopa/ScopaTable.tsx:318
+#: src/games/scopa/ScopaTable.tsx:320
 msgid "Fine smazzata {round}"
 msgstr "End of hand {round}"
 
-#: src/games/scopa/ScopaTable.tsx:305
-msgid "Fine partita"
-msgstr "Game over"
-
-#: src/games/scopa/ScopaTable.tsx:329
+#: src/games/scopa/ScopaTable.tsx:344
 msgid "Punti: più di 20 carte, più di 5 denari, settebello, primiera (serve almeno una carta per seme), napola e ogni scopa. Vince chi arriva per primo a {target}; se si è pari si continua."
 msgstr "Points: more than 20 cards, more than 5 coins, settebello, primiera (you need at least one card of each suit), napola and every sweep. The first to reach {target} wins; on a tie, play goes on."
 
-#: src/games/scopa/ScopaTable.tsx:330
+#: src/games/scopa/ScopaTable.tsx:345
 msgid "Punti: più di 20 carte, più di 5 denari, settebello, primiera (serve almeno una carta per seme) e ogni scopa. Vince chi arriva per primo a {target}; se si è pari si continua."
 msgstr "Points: more than 20 cards, more than 5 coins, settebello, primiera (you need at least one card of each suit) and every sweep. The first to reach {target} wins; on a tie, play goes on."
 
@@ -6404,57 +6429,57 @@ msgstr "Fruit"
 msgid "Record"
 msgstr "Record"
 
-#: src/games/snake/SnakeLocal.tsx:334
+#: src/games/snake/SnakeLocal.tsx:335
 #: src/games/solitaire/SolitaireSolo.tsx:222
-#: src/games/sudoku/SudokuLocal.tsx:310
+#: src/games/sudoku/SudokuLocal.tsx:311
 msgid "Nuovo record!"
 msgstr "New record!"
 
 #. placeholder {0}: state.eaten
-#: src/games/snake/SnakeLocal.tsx:335
+#: src/games/snake/SnakeLocal.tsx:336
 msgid "{0, plural, one {Hai mangiato # frutto} other {Hai mangiato # frutti}}"
 msgstr "{0, plural, one {You ate # fruit} other {You ate # fruits}}"
 
 #. placeholder {0}: newSkins.length
-#: src/games/snake/SnakeLocal.tsx:341
+#: src/games/snake/SnakeLocal.tsx:342
 msgid "{0, plural, one {Nuova skin sbloccata} other {Nuove skin sbloccate}}"
 msgstr "{0, plural, one {New skin unlocked} other {New skins unlocked}}"
 
-#: src/games/snake/SnakeLocal.tsx:346
+#: src/games/snake/SnakeLocal.tsx:347
 msgid "Cambia velocità"
 msgstr "Change speed"
 
-#: src/games/snake/SnakeLocal.tsx:355
+#: src/games/snake/SnakeLocal.tsx:356
 msgid "Direzione"
 msgstr "Direction"
 
-#: src/games/snake/SnakeLocal.tsx:356
+#: src/games/snake/SnakeLocal.tsx:357
 msgid "Su"
 msgstr "Up"
 
-#: src/games/snake/SnakeLocal.tsx:357
+#: src/games/snake/SnakeLocal.tsx:358
 msgid "Sinistra"
 msgstr "Left"
 
-#: src/games/snake/SnakeLocal.tsx:358
+#: src/games/snake/SnakeLocal.tsx:359
 msgid "Destra"
 msgstr "Right"
 
-#: src/games/snake/SnakeLocal.tsx:359
+#: src/games/snake/SnakeLocal.tsx:360
 msgid "Giù"
 msgstr "Down"
 
-#: src/games/snake/SnakeLocal.tsx:366
+#: src/games/snake/SnakeLocal.tsx:367
 #: src/games/solitaire/SolitaireSolo.tsx:239
-#: src/games/sudoku/SudokuLocal.tsx:364
+#: src/games/sudoku/SudokuLocal.tsx:365
 msgid "1 giocatore · Punti solo con le missioni"
 msgstr "1 player · Points only from missions"
 
-#: src/games/snake/SnakeLocal.tsx:368
+#: src/games/snake/SnakeLocal.tsx:369
 msgid "Scorri sull'arena o usa le frecce per partire"
 msgstr "Swipe on the arena or use the arrow keys to start"
 
-#: src/games/snake/SnakeLocal.tsx:369
+#: src/games/snake/SnakeLocal.tsx:370
 msgid "Premi una freccia per partire"
 msgstr "Press an arrow to start"
 
@@ -6734,7 +6759,7 @@ msgstr "Solitaire completed!"
 #. placeholder {0}: formatTime(seconds)
 #. placeholder {0}: formatTime(seconds.current)
 #: src/games/solitaire/SolitaireSolo.tsx:225
-#: src/games/sudoku/SudokuLocal.tsx:313
+#: src/games/sudoku/SudokuLocal.tsx:314
 msgid "Tempo: {0}"
 msgstr "Time: {0}"
 
@@ -6859,65 +6884,65 @@ msgstr "Mistakes"
 msgid "Tempo"
 msgstr "Time"
 
-#: src/games/sudoku/SudokuLocal.tsx:310
+#: src/games/sudoku/SudokuLocal.tsx:311
 msgid "Sudoku risolto!"
 msgstr "Sudoku solved!"
 
 #. placeholder {0}: state.mistakes
-#: src/games/sudoku/SudokuLocal.tsx:314
+#: src/games/sudoku/SudokuLocal.tsx:315
 msgid "{0, plural, one {Hai fatto # errore} other {Hai fatto # errori}}"
 msgstr "{0, plural, one {You made # mistake} other {You made # mistakes}}"
 
-#: src/games/sudoku/SudokuLocal.tsx:319
+#: src/games/sudoku/SudokuLocal.tsx:320
 msgid "Cambia difficoltà"
 msgstr "Change difficulty"
 
-#: src/games/sudoku/SudokuLocal.tsx:329
+#: src/games/sudoku/SudokuLocal.tsx:330
 msgid "Cancella"
 msgstr "Erase"
 
-#: src/games/sudoku/SudokuLocal.tsx:333
+#: src/games/sudoku/SudokuLocal.tsx:334
 msgid "Matita"
 msgstr "Pencil"
 
-#: src/games/sudoku/SudokuLocal.tsx:334
+#: src/games/sudoku/SudokuLocal.tsx:335
 msgid "ON"
 msgstr "ON"
 
-#: src/games/sudoku/SudokuLocal.tsx:334
+#: src/games/sudoku/SudokuLocal.tsx:335
 msgid "OFF"
 msgstr "OFF"
 
-#: src/games/sudoku/SudokuLocal.tsx:340
+#: src/games/sudoku/SudokuLocal.tsx:341
 msgid "Rivela il numero della casella selezionata"
 msgstr "Reveals the number of the selected cell"
 
-#: src/games/sudoku/SudokuLocal.tsx:340
+#: src/games/sudoku/SudokuLocal.tsx:341
 msgid "Completa un riquadro 3×3 per sbloccare un aiuto"
 msgstr "Complete a 3×3 box to unlock a hint"
 
-#: src/games/sudoku/SudokuLocal.tsx:343
+#: src/games/sudoku/SudokuLocal.tsx:344
 msgid "Aiuto"
 msgstr "Hint"
 
-#: src/games/sudoku/SudokuLocal.tsx:350
+#: src/games/sudoku/SudokuLocal.tsx:351
 msgid "Appunti"
 msgstr "Notes"
 
-#: src/games/sudoku/SudokuLocal.tsx:350
+#: src/games/sudoku/SudokuLocal.tsx:351
 msgid "Numeri"
 msgstr "Numbers"
 
-#: src/games/sudoku/SudokuLocal.tsx:354
+#: src/games/sudoku/SudokuLocal.tsx:355
 msgid "Appunto {d}"
 msgstr "Note {d}"
 
 #. placeholder {0}: state.hints
-#: src/games/sudoku/SudokuLocal.tsx:366
+#: src/games/sudoku/SudokuLocal.tsx:367
 msgid "{0, plural, one {# aiuto disponibile: seleziona una casella e premi Aiuto} other {# aiuti disponibili: seleziona una casella e premi Aiuto}}"
 msgstr "{0, plural, one {# hint available: select a cell and press Hint} other {# hints available: select a cell and press Hint}}"
 
-#: src/games/sudoku/SudokuLocal.tsx:367
+#: src/games/sudoku/SudokuLocal.tsx:368
 msgid "Completa un riquadro 3×3 per sbloccare un aiuto · Punti solo con le missioni"
 msgstr "Complete a 3×3 box to unlock a hint · Points only from missions"
 
@@ -7013,44 +7038,44 @@ msgstr "Three winning rows: horizontal, vertical and diagonal."
 msgid "Se la griglia si riempie senza nessuna fila, la partita finisce in pareggio."
 msgstr "If the grid fills up with no row, the game is a draw."
 
-#: src/marathon/MarathonLocal.tsx:36
-#: src/pages/LocalPage.tsx:14
+#: src/marathon/MarathonLocal.tsx:38
+#: src/pages/LocalPage.tsx:16
 msgid "Modalità non disponibile."
 msgstr "Mode not available."
 
-#: src/marathon/MarathonLocal.tsx:80
+#: src/marathon/MarathonLocal.tsx:82
 #: src/marathon/MarathonPage.tsx:56
 #: src/pages/Home.tsx:73
 #: src/pages/RoomPage.tsx:156
 msgid "Maratona"
 msgstr "Marathon"
 
-#: src/marathon/MarathonLocal.tsx:111
-#: src/marathon/MarathonLocal.tsx:146
+#: src/marathon/MarathonLocal.tsx:113
+#: src/marathon/MarathonLocal.tsx:149
 msgid "Sullo stesso dispositivo le partite non assegnano punti né bonus."
 msgstr "Games on the same device give no points or bonus."
 
-#: src/marathon/MarathonLocal.tsx:124
+#: src/marathon/MarathonLocal.tsx:127
 #: src/marathon/MarathonRoom.tsx:130
 msgid "{name} vince la maratona!"
 msgstr "{name} wins the marathon!"
 
-#: src/marathon/MarathonLocal.tsx:124
+#: src/marathon/MarathonLocal.tsx:127
 #: src/marathon/MarathonRoom.tsx:130
 msgid "Maratona in parità"
 msgstr "The marathon is a draw"
 
-#: src/marathon/MarathonLocal.tsx:132
+#: src/marathon/MarathonLocal.tsx:135
 #: src/marathon/MarathonRoom.tsx:146
 msgid "Nuova maratona"
 msgstr "New marathon"
 
-#: src/marathon/MarathonLocal.tsx:137
+#: src/marathon/MarathonLocal.tsx:140
 #: src/marathon/MarathonRoom.tsx:117
 msgid "Prossima partita: {game}"
 msgstr "Next game: {game}"
 
-#: src/marathon/MarathonLocal.tsx:137
+#: src/marathon/MarathonLocal.tsx:140
 #: src/marathon/MarathonRoom.tsx:73
 msgid "Inizia con {game}"
 msgstr "Start with {game}"
