@@ -16,7 +16,9 @@ y este proyecto sigue el [Versionado Semántico](https://semver.org/lang/es/spec
   pantalla táctil. Gana quien marque primero 5, 7 o 10 goles; mesa a
   elegir entre hielo clásico, neón / sala recreativa, rojo y azul, campo
   de fútbol (con un balón en lugar del disco), espacio, acuarela o
-  aleatoria. La velocidad del disco es igual para todos.
+  aleatoria. La velocidad del disco es igual para todos. La partida espera
+  a quien se desconecta y se interrumpe, sin puntos, tras 2 minutos sin
+  movimientos.
 - Batalla Naval: en línea 1 contra 1 (con puntos y misiones) o contra el
   ordenador (tres niveles, sin puntos). Cuadrícula de 10×10 con la flota
   clásica, colocada a mano o al azar; mar abierto o uno de cuatro mapas

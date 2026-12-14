@@ -16,6 +16,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   touch controls. First to 5, 7 or 10 goals, and a choice of table: classic
   ice, neon arcade, red & blue, football pitch (with a ball for a puck),
   space, watercolor or random. The puck speed is the same for everyone.
+  The game waits for a disconnected player and is interrupted, with no
+  points, after 2 minutes without moves.
 - Battaglia Navale: online 1 vs 1 (with points and missions) or against
   the computer (three levels, no points). 10×10 grid with the standard
   fleet, placed by hand or at random; open sea or one of four maps with
