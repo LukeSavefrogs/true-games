@@ -1,5 +1,5 @@
 import type { Outcome } from './points';
-import { games, type GameId, type SoloResultGameId } from './registry';
+import { ADDED_AT, games, type GameId, type SoloResultGameId } from './registry';
 import type { SoloRecord } from './solo';
 
 /*
@@ -167,36 +167,37 @@ export const MISSIONS: readonly MissionDef[] = [
 export const getMission = (id: string) => MISSIONS.find((m) => m.id === id);
 
 /**
- * Games that a daily mission can ask to play, with the UTC day from which
- * they can (`YYYY-MM-DD`). The pool of a day must never change once the day
- * has started, or its third mission changes under the players (#124): add a
- * new game at the END, with a day after its release (e.g. the day after
- * merging it), and never reorder or remove lines.
+ * Games released up to this UTC day join the daily missions at once; later
+ * ones from the day after their release (`ADDED_AT`), so a game deployed
+ * during the day never changes that day's missions (#124).
  */
-export const DAILY_GAMES: Record<GameId, string> = {
-  tris: '2026-12-14',
-  ludo: '2026-12-14',
-  rubamazzo: '2026-12-14',
-  scopa: '2026-12-14',
-  briscola: '2026-12-14',
-  scartino: '2026-12-14',
-  hangman: '2026-12-14',
-  kaboo: '2026-12-14',
-  forza4: '2026-12-14',
-  rps: '2026-12-14',
-  memory: '2026-12-14',
-  battleship: '2026-12-14',
-  airhockey: '2026-12-14',
-  farkle: '2026-12-14',
-  solitaire: '2026-12-14',
-  dama: '2026-12-14',
-};
+const DAILY_POOL_START = '2026-12-14';
+
+/** UTC day from which a daily mission can ask to play a game added at `addedAt`. */
+function dailyFrom(addedAt: string) {
+  const day = new Date(addedAt).toISOString().slice(0, 10);
+  if (day <= DAILY_POOL_START) return DAILY_POOL_START;
+  return new Date(Date.parse(`${day}T00:00:00Z`) + 86_400_000).toISOString().slice(0, 10);
+}
+
+/**
+ * The games a daily mission can ask to play on `day`, oldest first: a new
+ * game goes after all the others, so the days before it keep their pick.
+ */
+function dailyGames(day: string, addedAt: Partial<Record<GameId, string>>): GameId[] {
+  return (Object.entries(addedAt) as [GameId, string][])
+    .filter(([, at]) => dailyFrom(at) <= day)
+    .sort(([a, x], [b, y]) => Date.parse(x) - Date.parse(y) || a.localeCompare(b))
+    .map(([g]) => g);
+}
+
+const ONLINE_ADDED_AT = Object.fromEntries(GAME_IDS.map((g) => [g, ADDED_AT[g]])) as Record<GameId, string>;
 
 /*
  * Daily missions: one from each slot, picked by the date, so everyone gets
  * the same three and they change at midnight UTC.
  */
-const dailySlots = (day: string, pool: Partial<Record<GameId, string>>): readonly (readonly Omit<MissionDef, 'category'>[])[] => [
+const dailySlots = (day: string, addedAt: Partial<Record<GameId, string>>): readonly (readonly Omit<MissionDef, 'category'>[])[] => [
   [
     { id: 'play-3', goal: { kind: 'games', count: 3 }, reward: 10 },
     { id: 'play-5', goal: { kind: 'games', count: 5 }, reward: 20 },
@@ -211,9 +212,7 @@ const dailySlots = (day: string, pool: Partial<Record<GameId, string>>): readonl
   [
     { id: 'variety-2', goal: { kind: 'variety', count: 2 }, reward: 10 },
     { id: 'variety-3', goal: { kind: 'variety', count: 3 }, reward: 20 },
-    ...(Object.entries(pool) as [GameId, string][])
-      .filter(([, since]) => since <= day)
-      .map(([g]) => ({ id: `play-${g}`, goal: { kind: 'games', count: 1, gameId: g } as Goal, reward: 10 })),
+    ...dailyGames(day, addedAt).map((g) => ({ id: `play-${g}`, goal: { kind: 'games', count: 1, gameId: g } as Goal, reward: 10 })),
   ],
 ];
 
@@ -228,11 +227,11 @@ function hash(text: string) {
 export const dayOf = (date: Date) => date.toISOString().slice(0, 10);
 
 /**
- * The three daily missions of a UTC day (`YYYY-MM-DD`); `pool` is there for
- * the tests.
+ * The three daily missions of a UTC day (`YYYY-MM-DD`); `addedAt` (when the
+ * games were added) is there for the tests.
  */
-export function dailyMissions(day: string, pool: Partial<Record<GameId, string>> = DAILY_GAMES): MissionDef[] {
-  return dailySlots(day, pool).map((slot, i) => {
+export function dailyMissions(day: string, addedAt: Partial<Record<GameId, string>> = ONLINE_ADDED_AT): MissionDef[] {
+  return dailySlots(day, addedAt).map((slot, i) => {
     const m = slot[hash(`${day}#${i}`) % slot.length];
     return { ...m, id: `daily:${day}:${m.id}`, category: 'daily' };
   });
