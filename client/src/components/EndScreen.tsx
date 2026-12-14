@@ -1,11 +1,12 @@
 import { t, plural, ph } from '@lingui/core/macro';
 import type { GameResult, Outcome, PlayerId } from '@veroplay/shared';
-import { ChevronDown, ChevronRight, ChevronUp, LayoutGrid, RotateCcw } from 'lucide-react';
+import { ChevronDown, ChevronRight, ChevronUp, LayoutGrid, ListOrdered, RotateCcw } from 'lucide-react';
 import { useEffect, useState, type ReactNode } from 'react';
 import { Link } from 'react-router';
 import { playSound } from '../audio';
 import { listNames } from '../i18n';
 import { useMarathon } from '../marathon/context';
+import { useEndDetailsAction } from './endDetails';
 import { OutcomeIcon, OutcomeTitle, outcomeText } from './OutcomeTitle';
 
 interface Props {
@@ -33,6 +34,8 @@ export function EndScreen({ outcome, title, detail, children, onRematch, rematch
   useEffect(() => playSound(outcome), [outcome]);
   // Over the table, so it shows without scrolling; it can shrink to a pill to look at the table.
   const [open, setOpen] = useState(true);
+  // The game's own details of the result (e.g. the points of the last deal).
+  const details = useEndDetailsAction();
   useEffect(() => {
     if (inline || !open) return;
     const onKey = (e: KeyboardEvent) => e.key === 'Escape' && setOpen(false);
@@ -73,6 +76,11 @@ export function EndScreen({ outcome, title, detail, children, onRematch, rematch
           </button>
         ) : (
           rematch
+        )}
+        {details && (
+          <button className="btn" onClick={details}>
+            <ListOrdered size={18} /> {t`Dettagli`}
+          </button>
         )}
         <Link to="/games" className="btn" onClick={onBack}>
           <LayoutGrid size={18} /> {t`Torna ai giochi`}
