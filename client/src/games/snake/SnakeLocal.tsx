@@ -9,6 +9,7 @@ import {
   snakeSetup,
   snakeStep,
   snakeStepMs,
+  snakeWraps,
   type SnakeDir,
   type SnakeSpeed,
   type SnakeState,
@@ -258,7 +259,7 @@ function SnakeGame({ speed, controls, onControls, onChange }: GameProps) {
 
       <div
         ref={arena}
-        className="snake-arena"
+        className={snakeWraps(state) ? 'snake-arena wraps' : 'snake-arena'}
         onTouchStart={onTouchStart}
         onTouchMove={onTouchMove}
         onTouchEnd={() => (touch.current = null)}
