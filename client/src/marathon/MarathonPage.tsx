@@ -68,6 +68,7 @@ export function MarathonPage() {
         </div>
         <ul className="marathon-rules">
           <li>{t`Ognuno sceglie un gioco a turno, finché la coda non è completa.`}</li>
+          <li>{t`Online chi sceglie un gioco ne decide anche le regole; sullo stesso dispositivo si gioca con quelle standard.`}</li>
           <li>{t`I giochi si fanno in ordine: chi vince la maggioranza delle partite vince la maratona.`}</li>
           <li>
             {t`Online ogni partita dà i suoi punti, e chi vince la maratona guadagna un bonus: +${ph({ bonus3: MARATHON_BONUS[3] })} su 3 giochi, +${ph({ bonus5: MARATHON_BONUS[5] })} su 5, se le partite durano in media almeno un minuto.`}

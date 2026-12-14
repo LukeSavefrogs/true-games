@@ -39,7 +39,7 @@ e questo progetto segue il [Versionamento Semantico](https://semver.org/lang/it/
   punteggio della serie. Sullo stesso dispositivo oppure online, dove
   ogni partita dà i suoi punti e chi vince riceve un bonus di +15 (3
   giochi) o +25 (5 giochi) se le partite durano in media almeno un
-  minuto.
+  minuto. Online chi sceglie un gioco ne decide anche le regole.
 - Solitario Sfida: una gara a Klondike in due con lo stesso mazzo, online
   o contro il computer, a tempo o fino a completare le 4 scale.
   Si può giocare anche da soli, senza limiti di tempo, pescando 1 o 3

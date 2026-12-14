@@ -37,7 +37,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   whoever wins the most games wins. A summary between games shows the
   score of the series. On the same device or online, where every game
   gives its points and the winner gets a bonus of +15 (3 games) or +25
-  (5 games) if the games last at least a minute on average.
+  (5 games) if the games last at least a minute on average. Online,
+  whoever picks a game also chooses its rules.
 - Solitario Sfida: a Klondike race for two on the same shuffled deck,
   online or against the computer, timed or until the 4 foundations are done.
   It can also be played alone, with no time limit, drawing 1 or 3 cards:

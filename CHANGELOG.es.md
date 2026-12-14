@@ -41,7 +41,7 @@ y este proyecto sigue el [Versionado Semántico](https://semver.org/lang/es/spec
   el marcador de la serie. En el mismo dispositivo o en línea, donde
   cada partida da sus puntos y quien gana recibe una bonificación de +15
   (3 juegos) o +25 (5 juegos) si las partidas duran de media al menos un
-  minuto.
+  minuto. En línea, quien elige un juego también decide sus reglas.
 - Solitario Sfida: una carrera de Klondike para dos con el mismo mazo,
   online o contra el ordenador, contrarreloj o hasta completar las 4 escaleras.
   También se puede jugar solo, sin límite de tiempo, robando 1 o 3 cartas:
