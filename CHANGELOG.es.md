@@ -17,6 +17,8 @@ y este proyecto sigue el [Versionado Semántico](https://semver.org/lang/es/spec
   borde de la mesa y quien se queda sin fichas (o tiene menos puntos
   cuando nadie puede jugar) se lleva los puntos de los rivales. A mano
   única o a 50 o 100 puntos, con o sin tiempo por jugada.
+- Solitario Sfida: una carrera de Klondike para dos con el mismo mazo,
+  online o contra el ordenador, contrarreloj o hasta completar las 4 escaleras.
 - Snake: misiones propias, aparte de las del perfil y sin puntos
   (partidas jugadas, frutas en total y en una partida, aguantar 2
   minutos, 30 frutas a velocidad difícil…), cada una desbloquea un

@@ -571,6 +571,7 @@ msgstr "Watercolor"
 #: ../shared/src/games/rubamazzo.ts:192
 #: ../shared/src/games/scartino.ts:333
 #: ../shared/src/games/scopa.ts:286
+#: ../shared/src/games/solitaire.ts:519
 #: ../shared/src/games/tris.ts:49
 msgid "La partita è finita"
 msgstr "The game is over"
@@ -580,6 +581,7 @@ msgstr "The game is over"
 #: ../shared/src/games/battleship.ts:302
 #: ../shared/src/games/hangman.ts:250
 #: ../shared/src/games/rps.ts:192
+#: ../shared/src/games/solitaire.ts:521
 msgid "Non sei in questa partita"
 msgstr "You're not in this game"
 
@@ -604,6 +606,9 @@ msgstr "You're not in this game"
 #: ../shared/src/games/scartino.ts:336
 #: ../shared/src/games/scartino.ts:396
 #: ../shared/src/games/scopa.ts:288
+#: ../shared/src/games/solitaire.ts:470
+#: ../shared/src/games/solitaire.ts:471
+#: ../shared/src/games/solitaire.ts:482
 #: ../shared/src/games/tris.ts:53
 msgid "Mossa non valida"
 msgstr "Invalid move"
@@ -1680,6 +1685,66 @@ msgid "Devi prendere la carta di pari valore"
 msgstr "You must take the card of equal value"
 
 #. js-lingui-explicit-id
+#: ../shared/src/games/solitaire.ts:92
+msgid "Pescata dal mazzo"
+msgstr "Drawing from the deck"
+
+#. js-lingui-explicit-id
+#: ../shared/src/games/solitaire.ts:95
+msgid "1 carta alla volta"
+msgstr "1 card at a time"
+
+#. js-lingui-explicit-id
+#: ../shared/src/games/solitaire.ts:96
+msgid "3 carte alla volta"
+msgstr "3 cards at a time"
+
+#. js-lingui-explicit-id
+#: ../shared/src/games/solitaire.ts:101
+msgid "Modalità di vittoria"
+msgstr "How to win"
+
+#. js-lingui-explicit-id
+#: ../shared/src/games/solitaire.ts:104
+msgid "Sfida a tempo: 3 minuti, vince il punteggio più alto"
+msgstr "Timed challenge: 3 minutes, the highest score wins"
+
+#. js-lingui-explicit-id
+#: ../shared/src/games/solitaire.ts:105
+msgid "Sfida a tempo: 5 minuti, vince il punteggio più alto"
+msgstr "Timed challenge: 5 minutes, the highest score wins"
+
+#. js-lingui-explicit-id
+#: ../shared/src/games/solitaire.ts:106
+msgid "Tempo libero: vince chi completa per primo le 4 scale"
+msgstr "Free time: the first to complete the 4 foundations wins"
+
+#. js-lingui-explicit-id
+#: ../shared/src/games/solitaire.ts:468
+msgid "Il mazzo è vuoto"
+msgstr "The deck is empty"
+
+#. js-lingui-explicit-id
+#: ../shared/src/games/solitaire.ts:475
+msgid "Ci sono ancora carte coperte"
+msgstr "There are still face-down cards"
+
+#. js-lingui-explicit-id
+#: ../shared/src/games/solitaire.ts:477
+msgid "Nessuna mossa da annullare"
+msgstr "No move to undo"
+
+#. js-lingui-explicit-id
+#: ../shared/src/games/solitaire.ts:479
+msgid "Hai già detto di non avere mosse"
+msgstr "You already said you have no moves"
+
+#. js-lingui-explicit-id
+#: ../shared/src/games/solitaire.ts:480
+msgid "Hai ancora delle mosse da fare"
+msgstr "You still have moves to make"
+
+#. js-lingui-explicit-id
 #: ../shared/src/games/tris.ts:55
 msgid "Casella già occupata"
 msgstr "Square already taken"
@@ -2482,6 +2547,7 @@ msgstr "{n, plural, one {eat # fruit in one game} other {eat # fruits in one gam
 #: src/games/kaboo/KabooLocal.tsx:25
 #: src/games/snake/SnakeCollection.tsx:18
 #: src/games/snake/SnakeLocal.tsx:39
+#: src/games/solitaire/SolitaireLocal.tsx:25
 #: src/games/sudoku/SudokuLocal.tsx:33
 msgid "Facile"
 msgstr "Easy"
@@ -2492,6 +2558,7 @@ msgstr "Easy"
 #: src/games/kaboo/KabooLocal.tsx:25
 #: src/games/snake/SnakeCollection.tsx:19
 #: src/games/snake/SnakeLocal.tsx:40
+#: src/games/solitaire/SolitaireLocal.tsx:26
 #: src/games/sudoku/SudokuLocal.tsx:34
 msgid "Medio"
 msgstr "Medium"
@@ -2502,6 +2569,7 @@ msgstr "Medium"
 #: src/games/kaboo/KabooLocal.tsx:25
 #: src/games/snake/SnakeCollection.tsx:20
 #: src/games/snake/SnakeLocal.tsx:41
+#: src/games/solitaire/SolitaireLocal.tsx:27
 #: src/games/sudoku/SudokuLocal.tsx:35
 msgid "Difficile"
 msgstr "Hard"
@@ -2621,6 +2689,7 @@ msgstr "Complete a mission"
 #: src/games/kaboo/KabooLocal.tsx:42
 #: src/games/memory/MemoryLocal.tsx:48
 #: src/games/rps/RpsLocal.tsx:22
+#: src/games/solitaire/SolitaireLocal.tsx:40
 msgid "Allenamento contro il computer"
 msgstr "Practice against the computer"
 
@@ -2644,6 +2713,7 @@ msgstr "Difficulty"
 #: src/games/memory/MemoryLocal.tsx:60
 #: src/games/rps/RpsLocal.tsx:25
 #: src/games/snake/SnakeLocal.tsx:133
+#: src/games/solitaire/SolitaireLocal.tsx:50
 #: src/games/sudoku/SudokuLocal.tsx:148
 msgid "Inizia"
 msgstr "Start"
@@ -2671,6 +2741,7 @@ msgstr "Start"
 #: src/games/scartino/ScartinoTable.tsx:43
 #: src/games/scartino/ScartinoTable.tsx:157
 #: src/games/scopa/ScopaLocal.tsx:69
+#: src/games/solitaire/SolitaireLocal.tsx:70
 #: src/games/tris/TrisLocal.tsx:20
 msgid "Tu"
 msgstr "You"
@@ -2697,6 +2768,7 @@ msgstr "Lost:"
 #: src/games/kaboo/KabooLocal.tsx:162
 #: src/games/memory/MemoryLocal.tsx:167
 #: src/games/rps/RpsLocal.tsx:81
+#: src/games/solitaire/SolitaireLocal.tsx:145
 msgid "Cambia opzioni"
 msgstr "Change options"
 
@@ -2709,6 +2781,7 @@ msgstr "Change options"
 #: src/games/kaboo/KabooLocal.tsx:164
 #: src/games/memory/MemoryLocal.tsx:169
 #: src/games/rps/RpsLocal.tsx:83
+#: src/games/solitaire/SolitaireLocal.tsx:147
 msgid "Le partite contro il computer non assegnano punti in classifica."
 msgstr "Games against the computer don't award leaderboard points."
 
@@ -2744,6 +2817,7 @@ msgstr "After each goal the score updates, the puck goes back to the centre and,
 #: src/games/airhockey/AirHockeyRules.tsx:64
 #: src/games/hangman/HangmanRules.tsx:72
 #: src/games/rps/RpsRules.tsx:37
+#: src/games/solitaire/SolitaireRules.tsx:107
 msgid "Opzioni prima della partita"
 msgstr "Options before the game"
 
@@ -2766,6 +2840,7 @@ msgstr "The first to score the chosen number of goals wins."
 #: src/games/airhockey/AirHockeyRules.tsx:88
 #: src/games/hangman/HangmanRules.tsx:70
 #: src/games/rps/RpsRules.tsx:68
+#: src/games/solitaire/SolitaireRules.tsx:150
 msgid "Le partite online assegnano i punti in classifica. Quelle contro il computer sono solo allenamento."
 msgstr "Online games award leaderboard points. Those against the computer are just practice."
 
@@ -2878,6 +2953,7 @@ msgstr "Online, winning earns leaderboard points; games against the computer are
 #: src/games/hangman/HangmanOnline.tsx:19
 #: src/games/memory/MemoryTable.tsx:44
 #: src/games/rps/RpsTable.tsx:85
+#: src/games/solitaire/SolitaireTable.tsx:77
 msgid "{name} (tu)"
 msgstr "{name} (you)"
 
@@ -3075,6 +3151,7 @@ msgstr "Tap to see the cards"
 #: src/games/forza4/Forza4Local.tsx:141
 #: src/games/memory/MemoryLocal.tsx:160
 #: src/games/rubamazzo/RubamazzoLocal.tsx:126
+#: src/games/solitaire/SolitaireLocal.tsx:137
 #: src/games/tris/TrisLocal.tsx:87
 msgid "Pari"
 msgstr "Draws"
@@ -3494,7 +3571,7 @@ msgid "Singolo 5"
 msgstr "Single 5"
 
 #: src/games/farkle/FarkleCombos.tsx:17
-#: src/games/index.ts:129
+#: src/games/index.ts:133
 msgid "Tris"
 msgstr "Tic-Tac-Toe"
 
@@ -4053,187 +4130,200 @@ msgstr "Time for the word"
 msgid "{found}/{total} lettere · {misses} errori"
 msgstr "{found}/{total} letters · {misses} mistakes"
 
-#: src/games/index.ts:132
+#: src/games/index.ts:136
 msgid "Tre in fila e hai vinto."
 msgstr "Three in a row and you win."
 
-#: src/games/index.ts:133
-#: src/games/index.ts:211
-#: src/games/index.ts:237
-#: src/games/index.ts:251
-#: src/games/index.ts:264
-#: src/games/index.ts:277
-#: src/games/index.ts:292
+#: src/games/index.ts:137
+#: src/games/index.ts:215
+#: src/games/index.ts:241
+#: src/games/index.ts:255
+#: src/games/index.ts:268
+#: src/games/index.ts:281
+#: src/games/index.ts:296
+#: src/games/index.ts:322
 #: src/games/scopa/ScopaLocal.tsx:28
 msgid "2 giocatori"
 msgstr "2 players"
 
-#: src/games/index.ts:142
+#: src/games/index.ts:146
 msgid "Ludo"
 msgstr "Ludo"
 
-#: src/games/index.ts:145
+#: src/games/index.ts:149
 msgid "Tira il dado e porta a casa le tue pedine."
 msgstr "Roll the die and bring your pawns home."
 
-#: src/games/index.ts:146
-#: src/games/index.ts:159
-#: src/games/index.ts:224
-#: src/games/index.ts:305
+#: src/games/index.ts:150
+#: src/games/index.ts:163
+#: src/games/index.ts:228
+#: src/games/index.ts:309
 msgid "2–4 giocatori"
 msgstr "2–4 players"
 
-#: src/games/index.ts:155
+#: src/games/index.ts:159
 msgid "Rubamazzo"
 msgstr "Rubamazzo"
 
-#: src/games/index.ts:158
+#: src/games/index.ts:162
 msgid "Gioca la carta giusta e ruba il mazzetto agli altri."
 msgstr "Play the right card and steal the others’ piles."
 
-#: src/games/index.ts:168
+#: src/games/index.ts:172
 msgid "Scopa"
 msgstr "Scopa"
 
-#: src/games/index.ts:171
+#: src/games/index.ts:175
 msgid "Prendi le carte dalla tavola e fai scopa."
 msgstr "Capture the cards on the table and sweep it clean."
 
-#: src/games/index.ts:172
-#: src/games/index.ts:344
+#: src/games/index.ts:176
+#: src/games/index.ts:361
 msgid "2 o 4 giocatori"
 msgstr "2 or 4 players"
 
-#: src/games/index.ts:181
+#: src/games/index.ts:185
 msgid "Briscola"
 msgstr "Briscola"
 
-#: src/games/index.ts:184
+#: src/games/index.ts:188
 msgid "Il classico con le carte italiane: supera i 60 punti."
 msgstr "The classic with Italian cards: score over 60 points."
 
-#: src/games/index.ts:185
+#: src/games/index.ts:189
 msgid "2 o 4 giocatori (a coppie)"
 msgstr "2 or 4 players (in pairs)"
 
-#: src/games/index.ts:194
+#: src/games/index.ts:198
 msgid "Scartino"
 msgstr "Scartino"
 
-#: src/games/index.ts:197
+#: src/games/index.ts:201
 msgid "Scarta per colore o numero e grida «Scartino!»."
 msgstr "Discard by colour or number and shout “Scartino!”."
 
-#: src/games/index.ts:198
+#: src/games/index.ts:202
 msgid "2–6 giocatori"
 msgstr "2–6 players"
 
-#: src/games/index.ts:207
+#: src/games/index.ts:211
 msgid "L'Impiccato"
 msgstr "Hangman"
 
-#: src/games/index.ts:210
+#: src/games/index.ts:214
 msgid "Indovina la parola prima che l’omino sia completo."
 msgstr "Guess the word before the little man is complete."
 
-#: src/games/index.ts:220
+#: src/games/index.ts:224
 msgid "Kaboo"
 msgstr "Kaboo"
 
-#: src/games/index.ts:223
+#: src/games/index.ts:227
 msgid "Ricorda le tue carte coperte e grida «Kaboo!» col totale più basso."
 msgstr "Remember your face-down cards and shout “Kaboo!” with the lowest total."
 
-#: src/games/index.ts:233
+#: src/games/index.ts:237
 msgid "Sasso, Carta, Forbice"
 msgstr "Rock, Paper, Scissors"
 
-#: src/games/index.ts:236
+#: src/games/index.ts:240
 msgid "Sfida lampo: scegli in segreto e scopri chi vince."
 msgstr "Lightning duel: choose in secret and see who wins."
 
-#: src/games/index.ts:247
+#: src/games/index.ts:251
 msgid "Forza Quattro"
 msgstr "Four in a Row"
 
-#: src/games/index.ts:250
+#: src/games/index.ts:254
 msgid "Fai cadere i dischi e mettine quattro in fila."
 msgstr "Drop the discs and line up four of them."
 
-#: src/games/index.ts:260
+#: src/games/index.ts:264
 msgid "Battaglia Navale"
 msgstr "Battleship"
 
-#: src/games/index.ts:263
+#: src/games/index.ts:267
 msgid "Schiera la flotta tra le isole e affonda quella avversaria."
 msgstr "Deploy your fleet among the islands and sink the enemy's."
 
-#: src/games/index.ts:273
+#: src/games/index.ts:277
 msgid "Memory"
 msgstr "Memory"
 
-#: src/games/index.ts:276
+#: src/games/index.ts:280
 msgid "Scopri due carte alla volta e trova più coppie dell'avversario."
 msgstr "Turn two cards at a time and find more pairs than your opponent."
 
-#: src/games/index.ts:288
+#: src/games/index.ts:292
 msgid "Air Hockey"
 msgstr "Air Hockey"
 
-#: src/games/index.ts:291
+#: src/games/index.ts:295
 msgid "Sfida lampo in tempo reale: tira forte e difendi la porta."
 msgstr "A lightning real-time duel: shoot hard and guard your goal."
 
-#: src/games/index.ts:301
+#: src/games/index.ts:305
 msgid "Farkle"
 msgstr "Farkle"
 
-#: src/games/index.ts:304
+#: src/games/index.ts:308
 msgid "Lancia sei dadi, metti da parte i punti e sappi quando fermarti."
 msgstr "Roll six dice, set the points aside and know when to stop."
 
-#: src/games/index.ts:315
+#: src/games/index.ts:318
+msgid "Solitario Sfida"
+msgstr "Solitaire Challenge"
+
+#: src/games/index.ts:321
+msgid "Stesso mazzo, stesso tempo: chi chiude prima le 4 scale?"
+msgstr "Same deck, same time: who completes the 4 foundations first?"
+
+#: src/games/index.ts:332
 msgid "Snake"
 msgstr "Snake"
 
-#: src/games/index.ts:318
+#: src/games/index.ts:335
 msgid "Guida il serpente, mangia la frutta e batti il record."
 msgstr "Guide the snake, eat the fruit and beat your record."
 
-#: src/games/index.ts:319
-#: src/games/index.ts:332
+#: src/games/index.ts:336
+#: src/games/index.ts:349
 msgid "1 giocatore"
 msgstr "1 player"
 
-#: src/games/index.ts:328
+#: src/games/index.ts:345
 msgid "Sudoku"
 msgstr "Sudoku"
 
-#: src/games/index.ts:331
+#: src/games/index.ts:348
 msgid "Riempi la griglia con i numeri da 1 a 9, senza ripetizioni."
 msgstr "Fill the grid with the numbers 1 to 9, with no repeats."
 
-#: src/games/index.ts:340
+#: src/games/index.ts:357
 msgid "Domino"
 msgstr "Dominoes"
 
-#: src/games/index.ts:343
+#: src/games/index.ts:360
 msgid "Attacca le tessere con lo stesso numero e resta senza per primo."
 msgstr "Match the numbers on the tiles and be the first to run out."
 
 #: src/games/kaboo/KabooCard.tsx:10
+#: src/games/solitaire/SolitaireCard.tsx:8
 msgid "cuori"
 msgstr "hearts"
 
 #: src/games/kaboo/KabooCard.tsx:10
+#: src/games/solitaire/SolitaireCard.tsx:8
 msgid "quadri"
 msgstr "diamonds"
 
 #: src/games/kaboo/KabooCard.tsx:10
+#: src/games/solitaire/SolitaireCard.tsx:8
 msgid "picche"
 msgstr "spades"
 
 #: src/games/kaboo/KabooCard.tsx:10
+#: src/games/solitaire/SolitaireCard.tsx:8
 msgid "fiori"
 msgstr "clubs"
 
@@ -4243,22 +4333,27 @@ msgid "Jolly"
 msgstr "Joker"
 
 #: src/games/kaboo/KabooCard.tsx:18
+#: src/games/solitaire/SolitaireCard.tsx:15
 msgid "Asso di {suit}"
 msgstr "Ace of {suit}"
 
 #: src/games/kaboo/KabooCard.tsx:19
+#: src/games/solitaire/SolitaireCard.tsx:16
 msgid "Jack di {suit}"
 msgstr "Jack of {suit}"
 
 #: src/games/kaboo/KabooCard.tsx:20
+#: src/games/solitaire/SolitaireCard.tsx:17
 msgid "Donna di {suit}"
 msgstr "Queen of {suit}"
 
 #: src/games/kaboo/KabooCard.tsx:21
+#: src/games/solitaire/SolitaireCard.tsx:18
 msgid "Re di {suit}"
 msgstr "King of {suit}"
 
 #: src/games/kaboo/KabooCard.tsx:22
+#: src/games/solitaire/SolitaireCard.tsx:19
 msgid "{n} di {suit}"
 msgstr "{n} of {suit}"
 
@@ -5880,6 +5975,189 @@ msgstr "Rainbow"
 #: src/games/snake/skins.ts:148
 msgid "Oro"
 msgstr "Gold"
+
+#: src/games/solitaire/SolitaireLocal.tsx:41
+msgid "Velocità del computer"
+msgstr "Computer speed"
+
+#: src/games/solitaire/SolitaireLocal.tsx:131
+msgid "Vinte"
+msgstr "Won"
+
+#: src/games/solitaire/SolitaireLocal.tsx:134
+msgid "Perse"
+msgstr "Lost"
+
+#: src/games/solitaire/SolitaireRules.tsx:19
+msgid "Una sfida a <0>Solitario</0> (Klondike) in due: ricevete <1>lo stesso identico mazzo</1>, mescolato allo stesso modo, e giocate in contemporanea, ognuno sul proprio tavolo. Vince chi è più bravo, non chi è più fortunato."
+msgstr "A two-player <0>Solitaire</0> (Klondike) challenge: you both get <1>the very same deck</1>, shuffled the same way, and play at the same time, each on your own table. The better player wins, not the luckier one."
+
+#: src/games/solitaire/SolitaireRules.tsx:28
+msgid "Sul tavolo ci sono <0>7 colonne</0>: nella prima 1 carta, nell'ultima 7, e solo quella in cima è scoperta. In alto ci sono il <1>mazzo</1>, gli <2>scarti</2> e le <3>4 scale</3>, una per seme, da costruire dall'Asso al Re."
+msgstr "The table has <0>7 columns</0>: 1 card in the first, 7 in the last, and only the top one is face up. At the top are the <1>deck</1>, the <2>waste</2> and the <3>4 foundations</3>, one per suit, to build from Ace to King."
+
+#: src/games/solitaire/SolitaireRules.tsx:36
+msgid "Nelle colonne le carte si impilano <0>in ordine decrescente</0> e <1>a colori alterni</1> (rosso su nero, nero su rosso). Puoi spostare anche una fila intera di carte scoperte."
+msgstr "In the columns cards stack <0>in descending order</0> and <1>in alternating colors</1> (red on black, black on red). You can also move a whole run of face-up cards."
+
+#: src/games/solitaire/SolitaireRules.tsx:42
+msgid "In una colonna vuota può andare solo un <0>Re</0> (con la fila che ha sopra)."
+msgstr "Only a <0>King</0> (with the run on top of it) can go into an empty column."
+
+#: src/games/solitaire/SolitaireRules.tsx:47
+msgid "Quando sposti l'ultima carta scoperta di una colonna, quella coperta sotto si gira."
+msgstr "When you move the last face-up card of a column, the face-down one below turns over."
+
+#: src/games/solitaire/SolitaireRules.tsx:52
+msgid "Tocca il mazzo per pescare. Quando finisce, toccalo ancora per rigirare gli scarti."
+msgstr "Tap the deck to draw. When it runs out, tap it again to turn the waste over."
+
+#: src/games/solitaire/SolitaireRules.tsx:57
+msgid "Il 6 di fiori va sul 7 di cuori: nero su rosso, uno in meno. Le scale invece salgono per seme: Asso, 2, 3…"
+msgstr "The 6 of clubs goes on the 7 of hearts: black on red, one lower. The foundations instead go up by suit: Ace, 2, 3…"
+
+#: src/games/solitaire/SolitaireRules.tsx:71
+msgid "Comandi rapidi"
+msgstr "Quick controls"
+
+#: src/games/solitaire/SolitaireRules.tsx:74
+msgid "<0>Trascina</0> le carte dove vuoi metterle, oppure toccane una e poi tocca la colonna o la scala di arrivo."
+msgstr "<0>Drag</0> the cards where you want them, or tap one and then tap the column or foundation to move it to."
+
+#: src/games/solitaire/SolitaireRules.tsx:79
+msgid "Con un <0>doppio tocco</0> (o doppio clic) una carta va da sola sulla sua scala, o se non può nella prima colonna dove sta."
+msgstr "With a <0>double tap</0> (or double click) a card goes by itself to its foundation or, if it can't, to the first column where it fits."
+
+#: src/games/solitaire/SolitaireRules.tsx:85
+msgid "<0>Annulla mossa</0> torna indietro di una mossa, anche più volte, e restituisce i punti di prima."
+msgstr "<0>Undo move</0> goes back one move, even several times, and restores the score you had."
+
+#: src/games/solitaire/SolitaireRules.tsx:90
+msgid "<0>Completamento automatico</0> compare quando tutte le carte del tavolo sono scoperte (pescando 3 carte, anche il mazzo deve essere finito): chiude le scale in un colpo."
+msgstr "<0>Auto-complete</0> appears when every card on the table is face up (drawing 3 cards, the deck must be used up too): it completes the foundations in one go."
+
+#: src/games/solitaire/SolitaireRules.tsx:97
+msgid "Punteggio"
+msgstr "Score"
+
+#. placeholder {0}: p.toFoundation
+#: src/games/solitaire/SolitaireRules.tsx:99
+msgid "Carta su una scala: +{0}"
+msgstr "Card on a foundation: +{0}"
+
+#. placeholder {0}: p.wasteToTableau
+#: src/games/solitaire/SolitaireRules.tsx:100
+msgid "Carta dagli scarti a una colonna: +{0}"
+msgstr "Card from the waste to a column: +{0}"
+
+#. placeholder {0}: p.reveal
+#: src/games/solitaire/SolitaireRules.tsx:101
+msgid "Carta coperta che si gira: +{0}"
+msgstr "Face-down card turned over: +{0}"
+
+#. placeholder {0}: p.foundationToTableau
+#: src/games/solitaire/SolitaireRules.tsx:102
+msgid "Carta tolta da una scala e rimessa in colonna: {0}"
+msgstr "Card taken from a foundation back to a column: {0}"
+
+#. placeholder {0}: p.recycle[1]
+#. placeholder {1}: p.recycle[3]
+#: src/games/solitaire/SolitaireRules.tsx:103
+msgid "Scarti rigirati: {0} pescando 1 carta, {1} pescando 3 carte"
+msgstr "Waste turned over: {0} drawing 1 card, {1} drawing 3 cards"
+
+#: src/games/solitaire/SolitaireRules.tsx:105
+msgid "Il punteggio non scende mai sotto zero."
+msgstr "The score never goes below zero."
+
+#: src/games/solitaire/SolitaireRules.tsx:110
+msgid "<0>1 carta alla volta</0>: più rapida e scorrevole. <1>3 carte alla volta</1>: la pescata classica, più tattica, in cui puoi giocare solo l'ultima delle tre."
+msgstr "<0>1 card at a time</0>: quicker and smoother. <1>3 cards at a time</1>: the classic draw, more tactical, where you can only play the last of the three."
+
+#: src/games/solitaire/SolitaireRules.tsx:116
+msgid "<0>Sfida a tempo</0> (3 o 5 minuti) oppure <1>Tempo libero</1>, senza cronometro."
+msgstr "<0>Timed challenge</0> (3 or 5 minutes) or <1>Free time</1>, with no clock."
+
+#: src/games/solitaire/SolitaireRules.tsx:122
+msgid "In alto vedi quante carte ha già messo l'avversario sulle scale e il suo punteggio, ma non le sue mosse."
+msgstr "At the top you see how many cards your opponent has put on the foundations and their score, but not their moves."
+
+#: src/games/solitaire/SolitaireRules.tsx:131
+msgid "Chi completa per primo tutte e 4 le scale vince subito, in qualunque modalità."
+msgstr "Whoever completes all 4 foundations first wins at once, in any mode."
+
+#: src/games/solitaire/SolitaireRules.tsx:137
+msgid "<0>Sfida a tempo</0>: allo scadere vince il punteggio più alto (a parità, chi ha più carte sulle scale). Con tutto uguale è pareggio."
+msgstr "<0>Timed challenge</0>: when time is up the highest score wins (if tied, whoever has more cards on the foundations). If everything is equal it's a draw."
+
+#: src/games/solitaire/SolitaireRules.tsx:143
+msgid "<0>Tempo libero</0>: se non trovi più mosse premi «Non ho più mosse» (vale solo se davvero non ce ne sono più). L'avversario ha ancora {grace} minuti per completare le scale; poi, o se anche l'avversario si ferma, vince chi ha più carte sulle scale (a parità, il punteggio più alto)."
+msgstr "<0>Free time</0>: if you can't find any more moves, press “No more moves” (it only works when there really are none left). Your opponent still has {grace} minutes to complete the foundations; then, or if they stop too, whoever has more cards on the foundations wins (if tied, the highest score)."
+
+#: src/games/solitaire/SolitaireTable.tsx:81
+msgid "Avanzamento"
+msgstr "Progress"
+
+#: src/games/solitaire/SolitaireTable.tsx:88
+msgid "Senza mosse"
+msgstr "No moves"
+
+#. placeholder {0}: p.score
+#: src/games/solitaire/SolitaireTable.tsx:94
+msgid "{0, plural, one {# punto} other {# punti}}"
+msgstr "{0, plural, one {# point} other {# points}}"
+
+#: src/games/solitaire/SolitaireTable.tsx:102
+msgid "Pescata: 1 carta"
+msgstr "Draw: 1 card"
+
+#: src/games/solitaire/SolitaireTable.tsx:102
+msgid "Pescata: 3 carte"
+msgstr "Draw: 3 cards"
+
+#: src/games/solitaire/SolitaireTable.tsx:103
+msgid "Tempo rimasto"
+msgstr "Time left"
+
+#: src/games/solitaire/SolitaireTable.tsx:103
+msgid "Tempo per completare le scale"
+msgstr "Time to complete the foundations"
+
+#: src/games/solitaire/SolitaireTable.tsx:109
+msgid "Le carte dei giocatori restano nascoste a chi guarda: segui la gara dalle barre."
+msgstr "Players' cards stay hidden from spectators: follow the race with the bars."
+
+#: src/games/solitaire/SolitaireTable.tsx:238
+msgid "Hai detto di non avere più mosse: se ne trovi una, giocala pure."
+msgstr "You said you have no more moves: if you find one, go ahead and play it."
+
+#: src/games/solitaire/SolitaireTable.tsx:239
+msgid "{name} non ha più mosse: continua a giocare!"
+msgstr "{name} has no more moves: keep playing!"
+
+#: src/games/solitaire/SolitaireTable.tsx:252
+msgid "Pesca dal mazzo ({n} carte)"
+msgstr "Draw from the deck ({n} cards)"
+
+#: src/games/solitaire/SolitaireTable.tsx:252
+msgid "Rigira gli scarti"
+msgstr "Turn the waste over"
+
+#: src/games/solitaire/SolitaireTable.tsx:283
+msgid "Scala vuota"
+msgstr "Empty foundation"
+
+#: src/games/solitaire/SolitaireTable.tsx:330
+msgid "Annulla mossa"
+msgstr "Undo move"
+
+#: src/games/solitaire/SolitaireTable.tsx:334
+msgid "Completamento automatico"
+msgstr "Auto-complete"
+
+#: src/games/solitaire/SolitaireTable.tsx:338
+msgid "Non ho più mosse"
+msgstr "No more moves"
 
 #: src/games/sudoku/SudokuBoard.tsx:21
 msgid "Riga {row}, colonna {col}, vuota"

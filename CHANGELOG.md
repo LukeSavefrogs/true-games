@@ -17,6 +17,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   edge of the table, and whoever goes out (or has the fewest pips when
   nobody can play) scores the opponents' pips. Single hand or to 50 or 100
   points, with or without a time limit per move.
+- Solitario Sfida: a Klondike race for two on the same shuffled deck,
+  online or against the computer, timed or until the 4 foundations are done.
 - Snake: its own missions, apart from the profile's and with no points
   (games played, fruits in total and in one game, surviving 2 minutes,
   30 fruits at the hard speed…), each unlocking a skin for the snake.
