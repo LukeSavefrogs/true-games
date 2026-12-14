@@ -22,3 +22,4 @@ export * from './games/battleship';
 export * from './games/memory';
 export * from './games/airhockey';
 export * from './games/snake';
+export * from './games/sudoku';
