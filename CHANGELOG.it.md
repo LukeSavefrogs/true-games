@@ -93,8 +93,6 @@ e questo progetto segue il [Versionamento Semantico](https://semver.org/lang/it/
 
 ### Corretto
 
-- L'invito a una stanza Maratona non dice più all'amico che lo sfidi a
-  Tris: dice che è una maratona.
 - Finestra «Invita amici» (#125): i nomi degli amici erano centrati
   invece che accanto all'avatar, sopra il loro stato. Ora le finestre
   tengono il testo allineato a sinistra ovunque si aprano.
