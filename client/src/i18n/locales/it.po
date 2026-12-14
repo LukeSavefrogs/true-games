@@ -2802,7 +2802,7 @@ msgstr "Online la vittoria fa guadagnare punti in classifica; le partite contro 
 #: src/games/hangman/HangmanOnline.tsx:19
 #: src/games/memory/MemoryTable.tsx:44
 #: src/games/rps/RpsTable.tsx:85
-#: src/games/solitaire/SolitaireTable.tsx:184
+#: src/games/solitaire/SolitaireTable.tsx:185
 msgid "{name} (tu)"
 msgstr "{name} (tu)"
 
@@ -5390,64 +5390,64 @@ msgstr "<0>Sfida a tempo</0>: allo scadere vince il punteggio più alto (a parit
 msgid "<0>Tempo libero</0>: se non trovi più mosse premi «Non ho più mosse». L'avversario ha ancora {grace} minuti per completare le scale; poi, o se anche l'avversario si ferma, vince chi ha più carte sulle scale (a parità, il punteggio più alto)."
 msgstr "<0>Tempo libero</0>: se non trovi più mosse premi «Non ho più mosse». L'avversario ha ancora {grace} minuti per completare le scale; poi, o se anche l'avversario si ferma, vince chi ha più carte sulle scale (a parità, il punteggio più alto)."
 
-#: src/games/solitaire/SolitaireTable.tsx:191
+#: src/games/solitaire/SolitaireTable.tsx:192
 msgid "Hai detto di non avere più mosse: se ne trovi una, giocala pure."
 msgstr "Hai detto di non avere più mosse: se ne trovi una, giocala pure."
 
-#: src/games/solitaire/SolitaireTable.tsx:192
+#: src/games/solitaire/SolitaireTable.tsx:193
 msgid "{name} non ha più mosse: continua a giocare!"
 msgstr "{name} non ha più mosse: continua a giocare!"
 
-#: src/games/solitaire/SolitaireTable.tsx:197
+#: src/games/solitaire/SolitaireTable.tsx:198
 msgid "Avanzamento"
 msgstr "Avanzamento"
 
-#: src/games/solitaire/SolitaireTable.tsx:204
+#: src/games/solitaire/SolitaireTable.tsx:205
 msgid "Senza mosse"
 msgstr "Senza mosse"
 
 #. placeholder {0}: p.score
-#: src/games/solitaire/SolitaireTable.tsx:210
+#: src/games/solitaire/SolitaireTable.tsx:211
 msgid "{0, plural, one {# punto} other {# punti}}"
 msgstr "{0, plural, one {# punto} other {# punti}}"
 
-#: src/games/solitaire/SolitaireTable.tsx:218
+#: src/games/solitaire/SolitaireTable.tsx:219
 msgid "Pescata: 1 carta"
 msgstr "Pescata: 1 carta"
 
-#: src/games/solitaire/SolitaireTable.tsx:218
+#: src/games/solitaire/SolitaireTable.tsx:219
 msgid "Pescata: 3 carte"
 msgstr "Pescata: 3 carte"
 
-#: src/games/solitaire/SolitaireTable.tsx:219
+#: src/games/solitaire/SolitaireTable.tsx:220
 msgid "Tempo rimasto"
 msgstr "Tempo rimasto"
 
-#: src/games/solitaire/SolitaireTable.tsx:219
+#: src/games/solitaire/SolitaireTable.tsx:220
 msgid "Tempo per completare le scale"
 msgstr "Tempo per completare le scale"
 
-#: src/games/solitaire/SolitaireTable.tsx:230
+#: src/games/solitaire/SolitaireTable.tsx:231
 msgid "Pesca dal mazzo ({n} carte)"
 msgstr "Pesca dal mazzo ({n} carte)"
 
-#: src/games/solitaire/SolitaireTable.tsx:230
+#: src/games/solitaire/SolitaireTable.tsx:231
 msgid "Rigira gli scarti"
 msgstr "Rigira gli scarti"
 
-#: src/games/solitaire/SolitaireTable.tsx:261
+#: src/games/solitaire/SolitaireTable.tsx:262
 msgid "Scala vuota"
 msgstr "Scala vuota"
 
-#: src/games/solitaire/SolitaireTable.tsx:308
+#: src/games/solitaire/SolitaireTable.tsx:309
 msgid "Annulla mossa"
 msgstr "Annulla mossa"
 
-#: src/games/solitaire/SolitaireTable.tsx:312
+#: src/games/solitaire/SolitaireTable.tsx:313
 msgid "Completamento automatico"
 msgstr "Completamento automatico"
 
-#: src/games/solitaire/SolitaireTable.tsx:316
+#: src/games/solitaire/SolitaireTable.tsx:317
 msgid "Non ho più mosse"
 msgstr "Non ho più mosse"
 
