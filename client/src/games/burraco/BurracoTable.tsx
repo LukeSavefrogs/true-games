@@ -16,6 +16,7 @@ import {
 import { ArrowDownUp, Bot, Layers, PackageOpen, Sparkles, Timer, Trash2 } from 'lucide-react';
 import { useEffect, useMemo, useRef, useState, type ReactNode } from 'react';
 import { playSound } from '../../audio';
+import { useEndDetails } from '../../components/endDetails';
 import { TurnBanner } from '../../components/TurnBanner';
 import { useCountdown } from '../../components/TimerChip';
 import { listNames, tr } from '../../i18n';
@@ -51,6 +52,7 @@ const byRank = (a: BurracoCard, b: BurracoCard) =>
 export function BurracoTable({ view: v, name, canAct, you, onMove, error, tick }: Props) {
   const [selected, setSelected] = useState<number[]>([]);
   const [sort, setSort] = useState<'suit' | 'rank'>('suit');
+  const [details, setDetails] = useState(false);
   const left = useCountdown(v.timeLeft, tick);
   const nextIn = useCountdown(v.summaryLeft, tick);
   const teams = burracoTeams(v);
@@ -60,6 +62,11 @@ export function BurracoTable({ view: v, name, canAct, you, onMove, error, tick }
   const playing = v.phase === 'draw' || v.phase === 'play';
   const myTurn = mine && playing && v.turn === me;
   const current = playing ? v.seats[v.turn] : null;
+  const over = v.phase === 'over';
+  useEffect(() => {
+    if (!over) setDetails(false);
+  }, [over]);
+  useEndDetails(over && v.lastHand ? () => setDetails(true) : null);
 
   // Cards no longer in hand can't stay selected.
   useEffect(() => {
@@ -188,6 +195,42 @@ export function BurracoTable({ view: v, name, canAct, you, onMove, error, tick }
     );
   }
 
+
+  // Points of the last hand: between hands on the table, at the end behind the result's "Dettagli".
+  const summary = v.lastHand && (
+    <>
+      <table className="kb-scores">
+        <thead>
+          <tr>
+            <th />
+            {[...Array(teams).keys()].map((team) => (
+              <th key={team} style={{ color: teamColor(team) }}>{teamName(team)}</th>
+            ))}
+          </tr>
+        </thead>
+        <tbody>
+          <Row label={t`Carte calate`} values={v.lastHand.map((h) => h.table)} />
+          <Row label={t`Burraco`} values={v.lastHand.map((h) => h.burracos)} hint={v.lastHand.map((h) => t`${ph({ clean: h.clean })} puliti, ${ph({ dirty: h.dirty })} sporchi`)} />
+          <Row label={t`Chiusura`} values={v.lastHand.map((h) => h.close)} />
+          <Row label={t`Carte in mano`} values={v.lastHand.map((h) => h.hand)} />
+          <Row label={t`Pozzetto non preso`} values={v.lastHand.map((h) => h.pozzetto)} />
+          <Row label={t`Smazzata`} values={v.lastHand.map((h) => h.total)} strong />
+          <Row label={t`Totale`} values={v.scores} strong />
+        </tbody>
+      </table>
+      {v.phase === 'summary' && (
+        <div className="kb-actions">
+          {mine && (
+            <button type="button" className="btn primary" onClick={() => send({ type: 'next' })}>
+              {t`Prossima smazzata`}
+            </button>
+          )}
+          {nextIn !== null && <span className="hint">{t`Si riparte da sola tra ${ph({ n: nextIn })}s`}</span>}
+        </div>
+      )}
+    </>
+  );
+
   const others = [...Array(teams).keys()].filter((team) => me < 0 || team !== myTeam);
   const timerLabel = t`Tempo per il turno`;
 
@@ -216,37 +259,16 @@ export function BurracoTable({ view: v, name, canAct, you, onMove, error, tick }
         )}
       </p>
 
-      {v.lastHand && (v.phase === 'summary' || v.phase === 'over') && (
-        <div className="bu-summary card">
-          <table className="kb-scores">
-            <thead>
-              <tr>
-                <th />
-                {[...Array(teams).keys()].map((team) => (
-                  <th key={team} style={{ color: teamColor(team) }}>{teamName(team)}</th>
-                ))}
-              </tr>
-            </thead>
-            <tbody>
-              <Row label={t`Carte calate`} values={v.lastHand.map((h) => h.table)} />
-              <Row label={t`Burraco`} values={v.lastHand.map((h) => h.burracos)} hint={v.lastHand.map((h) => t`${ph({ clean: h.clean })} puliti, ${ph({ dirty: h.dirty })} sporchi`)} />
-              <Row label={t`Chiusura`} values={v.lastHand.map((h) => h.close)} />
-              <Row label={t`Carte in mano`} values={v.lastHand.map((h) => h.hand)} />
-              <Row label={t`Pozzetto non preso`} values={v.lastHand.map((h) => h.pozzetto)} />
-              <Row label={t`Smazzata`} values={v.lastHand.map((h) => h.total)} strong />
-              <Row label={t`Totale`} values={v.scores} strong />
-            </tbody>
-          </table>
-          {v.phase === 'summary' && (
-            <div className="kb-actions">
-              {mine && (
-                <button type="button" className="btn primary" onClick={() => send({ type: 'next' })}>
-                  {t`Prossima smazzata`}
-                </button>
-              )}
-              {nextIn !== null && <span className="hint">{t`Si riparte da sola tra ${ph({ n: nextIn })}s`}</span>}
-            </div>
-          )}
+      {v.lastHand && v.phase === 'summary' && <div className="bu-summary card">{summary}</div>}
+      {v.lastHand && v.phase === 'over' && details && (
+        <div className="bu-overlay" role="dialog" aria-modal aria-label={t`Fine partita`}>
+          <div className="bu-summary card">
+            <h2>{t`Fine partita`}</h2>
+            {summary}
+            <button type="button" className="btn primary" onClick={() => setDetails(false)} autoFocus>
+              {t`Chiudi`}
+            </button>
+          </div>
         </div>
       )}
 

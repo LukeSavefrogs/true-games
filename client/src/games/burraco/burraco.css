@@ -67,6 +67,9 @@ button.bu-meld { cursor: pointer; border-color: var(--text); animation: kb-nudge
 .bu-summary th[scope='row'] { text-align: left; font-size: 0.85rem; }
 .bu-strong td, .bu-strong th { font-weight: 800; border-top: 1px solid var(--line); }
 
+.bu-overlay { position: fixed; inset: 0; z-index: 41; display: grid; place-items: center; padding: 1rem; background: rgb(45 40 67 / 0.5); }
+.bu-overlay .bu-summary { width: min(100%, 420px); max-height: 92vh; overflow: auto; margin: 0; }
+
 /* Rules */
 .bu-rules-cards { --card-w: 34px !important; gap: 0 !important; }
 .bu-rules-cards > .kb-card + .kb-card { margin-left: -12px; }
