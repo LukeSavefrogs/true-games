@@ -42,8 +42,16 @@ e questo progetto segue il [Versionamento Semantico](https://semver.org/lang/it/
 
 ### Modificato
 
+- **Partite in singolo**: una partita di Sudoku o Solitario lasciata a
+  metà finisce come persa quando ne inizi un'altra (dopo averlo chiesto),
+  così conta subito per le missioni.
 - **Snake**: dopo 20 frutti il serpente attraversa i muri e riappare dal
   lato opposto; la cornice dell'arena diventa tratteggiata per segnalarlo.
+
+### Corretto
+
+- **Preferiti**: non mancano più se l'app si apre mentre il server si sta
+  ancora avviando; una schermata di caricamento resta finché non arrivano.
 
 ## [0.2.0] - 2026-12-14
 

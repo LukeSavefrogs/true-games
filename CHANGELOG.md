@@ -40,8 +40,16 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Changed
 
+- **Solo games**: a Sudoku or Solitaire game left halfway ends as lost
+  when you start another game (after asking), so it counts for missions
+  right away.
 - **Snake**: after 20 fruits the snake goes through the walls and comes
   out on the other side; the arena's frame turns dashed to show it.
+
+### Fixed
+
+- **Favorites**: no longer missing when the app opens while the server is
+  still starting up; a loading screen shows until they arrive.
 
 ## [0.2.0] - 2026-12-14
 
