@@ -9,6 +9,11 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Added
 
+- Air Hockey: real-time 1 vs 1, online (with points and missions) or
+  against the computer (easy, medium, hard; no points), with mouse or
+  touch controls. First to 5, 7 or 10 goals, and a choice of table: classic
+  ice, neon arcade, red & blue or random. The puck speed is the same for
+  everyone.
 - Briscola, Scopa, Rubamazzo and Scartino: cards fly across the table as
   in Kaboo, when they are dealt, drawn, played, captured or collected.
   When the turn passes, the next player (computer included) waits a
