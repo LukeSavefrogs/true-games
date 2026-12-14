@@ -11,6 +11,9 @@ e questo progetto segue il [Versionamento Semantico](https://semver.org/lang/it/
 
 ### Aggiunto
 
+- **Skin di Snake**: dieci skin per il serpente, ognuna sbloccata da una
+  missione propria di Snake (senza punti), da scegliere con il nuovo
+  pulsante "Skin".
 - **Farkle**: nuovo gioco di dadi da 2 a 4 giocatori, online, sullo
   stesso dispositivo o contro il computer. Incassa i punti o tira ancora
   rischiando un Farkle; modalità Rapida (4.000) o Classica (10.000), con

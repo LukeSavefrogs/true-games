@@ -49,10 +49,20 @@
 .snake-board.over { filter: saturate(0.6); }
 .snake-cell-a { fill: var(--snake-cell-a); }
 .snake-cell-b { fill: var(--snake-cell-b); }
-.snake-seg { stroke: #2f7a6a; stroke-width: 0.04; stroke-opacity: 0.55; }
+.snake-seg { stroke-width: 0.04; stroke-opacity: 0.55; }
 .snake-eye { fill: #fff; stroke: #2d2843; stroke-width: 0.02; }
 .snake-pupil { fill: #2d2843; }
-.snake-blush { fill: #f5a3b8; opacity: 0.55; }
+.snake-blush { opacity: 0.55; }
+/* What some skins wear, and the marks on their body. */
+.snake-bow { fill: #ff6f91; stroke: #c23e63; stroke-width: 0.025; }
+.snake-flower circle { fill: #fff7fb; stroke: #b9a2ec; stroke-width: 0.02; }
+.snake-flower .snake-flower-heart { fill: #ffd54d; stroke: none; }
+.snake-horns path { fill: #ffe7b0; stroke: #8a5d12; stroke-width: 0.025; }
+.snake-crown path { fill: #ffd54d; stroke: #a8741a; stroke-width: 0.03; stroke-linejoin: round; }
+.snake-jewel { fill: #e0483f; stroke: #fff; stroke-width: 0.02; }
+.snake-star circle { fill: #fff6c8; }
+.snake-scale { fill: none; stroke: #6e1626; stroke-width: 0.035; stroke-opacity: 0.45; stroke-linecap: round; }
+.snake-sparkle { fill: #fffdf0; opacity: 0.9; }
 .snake-tongue { stroke: #e0607f; stroke-width: 0.05; stroke-linecap: round; fill: none; }
 .snake-fruit { animation: snake-pop 0.25s ease-out; transform-box: fill-box; transform-origin: center; }
 @keyframes snake-pop { from { transform: scale(0.3); opacity: 0; } }
@@ -104,3 +114,31 @@
 .rules-snake > span.crash { background: var(--bad); }
 .rules-snake svg { width: 16px; height: 16px; }
 .rules-snake-fruits { display: flex; justify-content: center; gap: 0.5rem; }
+
+/* "Missioni" and "Skin" under the setup, and their windows. */
+.snake-collection { display: flex; gap: 0.5rem; justify-content: center; flex-wrap: wrap; }
+.snake-collection .btn small { opacity: 0.7; font-size: 0.78rem; }
+.snake-sample { display: inline-block; width: 52px; flex: none; }
+.snake-sample .snake-board { border-radius: 6px; }
+.snake-reward { justify-content: space-between; }
+.snake-modal .mission-list { margin-top: 0.6rem; }
+.snake-skins {
+  list-style: none; margin: 0.6rem 0 0; padding: 0 !important;
+  display: grid; grid-template-columns: repeat(auto-fill, minmax(140px, 1fr)); gap: 0.5rem;
+}
+.snake-skins li { margin: 0 !important; }
+.snake-skin {
+  width: 100%; height: 100%; display: flex; flex-direction: column; align-items: center; gap: 0.35rem;
+  padding: 0.6rem 0.5rem; border: 2px solid var(--line); border-radius: 12px;
+  background: var(--card); color: var(--text); font: inherit; text-align: center; cursor: pointer;
+}
+.snake-skin .snake-sample { width: 100%; max-width: 120px; }
+.snake-skin b { display: inline-flex; align-items: center; gap: 0.2rem; }
+.snake-skin small { color: var(--muted); font-size: 0.78rem; line-height: 1.3; gap: 0.25rem; align-items: flex-start; }
+.snake-skin small svg { flex: none; margin-top: 0.1rem; }
+.snake-skin:hover:not(:disabled) { border-color: color-mix(in srgb, var(--accent) 50%, var(--line)); }
+.snake-skin.active { border-color: var(--accent); background: color-mix(in srgb, var(--accent) 8%, var(--card)); }
+.snake-skin.locked { cursor: default; }
+.snake-skin.locked .snake-sample { filter: grayscale(1); opacity: 0.45; }
+.snake-unlocked { display: inline-flex; align-items: center; flex-wrap: wrap; justify-content: center; gap: 0.25rem; margin: 0; }
+.snake-unlocked svg { color: var(--accent); }

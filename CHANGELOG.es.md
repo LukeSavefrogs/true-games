@@ -11,6 +11,9 @@ y este proyecto sigue el [Versionado Semántico](https://semver.org/lang/es/spec
 
 ### Añadido
 
+- **Aspectos de Snake**: diez aspectos para la serpiente, cada uno
+  desbloqueado por una misión propia de Snake (sin puntos), que se eligen
+  con el nuevo botón «Aspectos».
 - **Farkle**: nuevo juego de dados de 2 a 4 jugadores, en línea, en el
   mismo dispositivo o contra el ordenador. Guarda los puntos o vuelve a
   tirar arriesgándote a un Farkle; modo Rápido (4.000) o Clásico
