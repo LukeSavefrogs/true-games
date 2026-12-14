@@ -758,7 +758,7 @@ main:has(.reactions) { padding-bottom: 5rem; }
 .team-0 { background: var(--x); }
 .team-1 { background: var(--o); }
 .toasts {
-  position: fixed; left: 50%; bottom: calc(1rem + env(safe-area-inset-bottom)); transform: translateX(-50%); z-index: 20;
+  position: fixed; left: 50%; bottom: calc(1rem + env(safe-area-inset-bottom)); transform: translateX(-50%); z-index: 46;
   width: min(94vw, 520px); display: flex; flex-direction: column; gap: 0.5rem;
 }
 .toast {
@@ -769,6 +769,8 @@ main:has(.reactions) { padding-bottom: 5rem; }
 .toast-text { flex: 1; min-width: 10rem; display: flex; flex-direction: column; gap: 0.2rem; }
 .toast-actions { display: flex; gap: 0.4rem; margin-left: auto; }
 /* In rooms, above the reactions bar. */
+/* Above the shrunk result too (z-index 46: over the end screen, under the turn banner). */
+body:has(.end-pill) .toasts { bottom: calc(4.5rem + env(safe-area-inset-bottom)); }
 body:has(.reactions) .toasts { bottom: calc(5.5rem + env(safe-area-inset-bottom)); }
 
 /* Time left (time limits) */
