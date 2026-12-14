@@ -13,6 +13,8 @@ e questo progetto segue il [Versionamento Semantico](https://semver.org/lang/it/
 
 - Pagina "Novità", dal menu dell'avatar: questo changelog, nella lingua
   del giocatore.
+- Il README e questo changelog in inglese, italiano e spagnolo; il
+  README ora è in inglese per impostazione predefinita.
 - Briscola, Scopa, Rubamazzo e Scartino: le carte volano sul tavolo come
   in Kaboo, quando vengono distribuite, pescate, giocate, prese o raccolte.
   Quando il turno passa, il giocatore successivo (anche il computer)

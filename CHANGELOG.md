@@ -13,6 +13,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 - "Novità" page, from the avatar menu: this changelog, in the player's
   language.
+- The README and this changelog in English, Italian and Spanish; the
+  README is now in English by default.
 - Briscola, Scopa, Rubamazzo and Scartino: cards fly across the table as
   in Kaboo, when they are dealt, drawn, played, captured or collected.
   When the turn passes, the next player (computer included) waits a
