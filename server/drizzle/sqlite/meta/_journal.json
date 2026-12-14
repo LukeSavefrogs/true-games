@@ -71,6 +71,13 @@
       "when": 1797268242029,
       "tag": "0009_add_user_rewards",
       "breakpoints": true
+    },
+    {
+      "idx": 10,
+      "version": "6",
+      "when": 1797279891271,
+      "tag": "0010_add_game_releases",
+      "breakpoints": true
     }
   ]
 }

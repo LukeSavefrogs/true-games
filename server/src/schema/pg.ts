@@ -149,3 +149,12 @@ export const friendships = pgTable(
     check('friendships_status', sql`${t.status} IN ('pending', 'accepted')`),
   ],
 );
+
+/**
+ * When this server first ran with each online game: daily missions ask to
+ * play a game only from the day after it went live (see `dailyMissions`).
+ */
+export const gameReleases = pgTable('game_releases', {
+  gameId: text('game_id').primaryKey(),
+  liveAt: text('live_at').notNull(),
+});
