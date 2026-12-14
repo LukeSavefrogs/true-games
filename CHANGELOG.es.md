@@ -83,6 +83,14 @@ y este proyecto sigue el [Versionado Semántico](https://semver.org/lang/es/spec
 
 ### Corregido
 
+- Favoritos a veces ausentes al abrir la app (#120): si la base de
+  datos aún se estaba despertando, la app se conectaba como invitado,
+  sin juegos con estrella. Ahora el servidor lo vuelve a intentar antes
+  de rendirse, y recupera la cuenta más tarde si no lo consigue; los
+  favoritos se vuelven a cargar tras un error y al volver a la app. Las
+  esperas se configuran con `DB_RETRY_DELAYS` y `DB_RECHECK_DELAYS`.
+  Ahora una pantalla de carga cubre la app hasta que llegan la cuenta
+  y los favoritos.
 - La tercera misión diaria ya no cambia durante el día cuando sale un
   juego nuevo: las tres misiones siguen iguales hasta la renovación.
 
