@@ -66,6 +66,12 @@ describe('daily missions', () => {
     const days = Array.from({ length: 60 }, (_, i) => new Date(Date.UTC(2027, 0, 2 + i)).toISOString().slice(0, 10));
     for (const day of days.filter((d) => d < '2027-01-05')) expect(third(day)).not.toMatch(/play-ludo$/);
     expect(days.some((d) => third(d).endsWith('play-ludo'))).toBe(true);
+    // Released at 23:30 UTC, it may go live after midnight: it waits a day more.
+    const late = (day: string) => dailyMissions(day, { tris: '2027-01-01T10:00:00+01:00', ludo: '2027-01-04T23:30:00Z' })[2].id;
+    for (const day of days.filter((d) => d < '2027-01-06')) expect(late(day)).not.toMatch(/play-ludo$/);
+    // A game released later on the day of the fix doesn't change that day either.
+    const fixDay = { ...ONLINE, newgame: '2026-12-14T23:30:00+01:00' } as typeof ONLINE;
+    expect(dailyMissions('2026-12-14', fixDay)).toEqual(dailyMissions('2026-12-14', ONLINE));
     for (const at of Object.values(ADDED_AT)) expect(Number.isNaN(Date.parse(at))).toBe(false);
   });
 

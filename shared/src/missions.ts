@@ -167,17 +167,22 @@ export const MISSIONS: readonly MissionDef[] = [
 export const getMission = (id: string) => MISSIONS.find((m) => m.id === id);
 
 /**
- * Games released up to this UTC day join the daily missions at once; later
- * ones from the day after their release (`ADDED_AT`), so a game deployed
- * during the day never changes that day's missions (#124).
+ * Games released up to this time (the ones on the platform when #124 was
+ * fixed) are in the daily missions from that day; later ones only from the
+ * day after their release (`ADDED_AT`), so a game deployed during the day
+ * never changes that day's missions.
  */
-const DAILY_POOL_START = '2026-12-14';
+const DAILY_POOL_START = { at: '2026-12-14T21:00:00+01:00', day: '2026-12-14' };
+
+/** Time for a merged game to be deployed: one released near midnight UTC waits a day more. */
+const DEPLOY_MARGIN_MS = 2 * 3_600_000;
 
 /** UTC day from which a daily mission can ask to play a game added at `addedAt`. */
 function dailyFrom(addedAt: string) {
-  const day = new Date(addedAt).toISOString().slice(0, 10);
-  if (day <= DAILY_POOL_START) return DAILY_POOL_START;
-  return new Date(Date.parse(`${day}T00:00:00Z`) + 86_400_000).toISOString().slice(0, 10);
+  const at = Date.parse(addedAt);
+  if (at <= Date.parse(DAILY_POOL_START.at)) return DAILY_POOL_START.day;
+  const live = new Date(at + DEPLOY_MARGIN_MS).toISOString().slice(0, 10);
+  return new Date(Date.parse(`${live}T00:00:00Z`) + 86_400_000).toISOString().slice(0, 10);
 }
 
 /**
