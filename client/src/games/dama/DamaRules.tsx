@@ -74,7 +74,7 @@ export function DamaRules() {
             <Trans>
               Una pedina che arriva sull'ultima riga diventa <b>dama</b> (con la corona). La dama si muove e prende di
               una casella in diagonale <b>in tutte le direzioni</b>, anche all'indietro. Le pedine{' '}
-              <b>non possono prendere le dame</b>.
+              <b>non possono prendere le dame</b>, a meno che non lo permetta l'opzione qui sotto.
             </Trans>
           </p>
           <RulesExample caption={t`La dama va avanti e indietro; la pedina non può prendere la dama rossa.`}>
@@ -102,6 +102,12 @@ export function DamaRules() {
             <RulesArrow />
             <MiniBoard rows={['......', '.....w', '....x.', '.b....', 'w...x.', '......']} />
           </RulesExample>
+          <p>
+            <Trans>
+              Con l'opzione <b>Le pedine possono prendere le dame</b> (spenta di solito) anche le pedine possono
+              catturare le dame avversarie, come nelle altre varianti della dama.
+            </Trans>
+          </p>
           <p>{t`Si sceglie anche il tempo:`}</p>
           <ul>
             <li>{t`senza limiti;`}</li>

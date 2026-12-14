@@ -588,7 +588,7 @@ msgstr "Acquerello"
 #: ../shared/src/games/airhockey.ts:309
 #: ../shared/src/games/battleship.ts:300
 #: ../shared/src/games/briscola.ts:146
-#: ../shared/src/games/dama.ts:307
+#: ../shared/src/games/dama.ts:323
 #: ../shared/src/games/farkle.ts:284
 #: ../shared/src/games/forza4.ts:248
 #: ../shared/src/games/hangman.ts:248
@@ -608,7 +608,7 @@ msgstr "La partita è finita"
 #. js-lingui-explicit-id
 #: ../shared/src/games/airhockey.ts:310
 #: ../shared/src/games/battleship.ts:302
-#: ../shared/src/games/dama.ts:309
+#: ../shared/src/games/dama.ts:325
 #: ../shared/src/games/hangman.ts:250
 #: ../shared/src/games/rps.ts:192
 #: ../shared/src/games/solitaire.ts:523
@@ -619,9 +619,9 @@ msgstr "Non sei in questa partita"
 #: ../shared/src/games/airhockey.ts:313
 #: ../shared/src/games/battleship.ts:318
 #: ../shared/src/games/briscola.ts:149
-#: ../shared/src/games/dama.ts:324
-#: ../shared/src/games/dama.ts:329
-#: ../shared/src/games/dama.ts:336
+#: ../shared/src/games/dama.ts:340
+#: ../shared/src/games/dama.ts:345
+#: ../shared/src/games/dama.ts:352
 #: ../shared/src/games/farkle.ts:286
 #: ../shared/src/games/farkle.ts:292
 #: ../shared/src/games/forza4.ts:254
@@ -676,7 +676,7 @@ msgstr "Mappa"
 
 #. js-lingui-explicit-id
 #: ../shared/src/games/battleship.ts:94
-#: ../shared/src/games/dama.ts:42
+#: ../shared/src/games/dama.ts:48
 #: ../shared/src/games/farkle.ts:32
 #: ../shared/src/games/forza4.ts:41
 #: ../shared/src/games/hangman.ts:48
@@ -688,7 +688,7 @@ msgstr "Tempo"
 
 #. js-lingui-explicit-id
 #: ../shared/src/games/battleship.ts:97
-#: ../shared/src/games/dama.ts:45
+#: ../shared/src/games/dama.ts:51
 #: ../shared/src/games/farkle.ts:35
 #: ../shared/src/games/forza4.ts:44
 #: ../shared/src/games/hangman.ts:52
@@ -746,8 +746,8 @@ msgstr "Posizione delle navi non valida"
 #. js-lingui-explicit-id
 #: ../shared/src/games/battleship.ts:315
 #: ../shared/src/games/briscola.ts:147
-#: ../shared/src/games/dama.ts:316
-#: ../shared/src/games/dama.ts:326
+#: ../shared/src/games/dama.ts:332
+#: ../shared/src/games/dama.ts:342
 #: ../shared/src/games/farkle.ts:285
 #: ../shared/src/games/forza4.ts:249
 #: ../shared/src/games/kaboo.ts:380
@@ -820,45 +820,55 @@ msgid "Senza presa obbligatoria (facoltativa)"
 msgstr "Senza presa obbligatoria (facoltativa)"
 
 #. js-lingui-explicit-id
-#: ../shared/src/games/dama.ts:46
+#: ../shared/src/games/dama.ts:42
+msgid "Le pedine possono prendere le dame"
+msgstr "Le pedine possono prendere le dame"
+
+#. js-lingui-explicit-id
+#: ../shared/src/games/dama.ts:43
+msgid "Nella regola italiana classica la pedina non può mangiare la dama."
+msgstr "Nella regola italiana classica la pedina non può mangiare la dama."
+
+#. js-lingui-explicit-id
+#: ../shared/src/games/dama.ts:52
 #: ../shared/src/games/forza4.ts:46
 msgid "A tempo: 30 secondi per mossa"
 msgstr "A tempo: 30 secondi per mossa"
 
 #. js-lingui-explicit-id
-#: ../shared/src/games/dama.ts:47
+#: ../shared/src/games/dama.ts:53
 msgid "A tempo: 60 secondi per mossa"
 msgstr "A tempo: 60 secondi per mossa"
 
 #. js-lingui-explicit-id
-#: ../shared/src/games/dama.ts:48
+#: ../shared/src/games/dama.ts:54
 #: ../shared/src/games/forza4.ts:48
 msgid "A tempo: 5 minuti a testa"
 msgstr "A tempo: 5 minuti a testa"
 
 #. js-lingui-explicit-id
-#: ../shared/src/games/dama.ts:49
+#: ../shared/src/games/dama.ts:55
 msgid "A tempo: 10 minuti a testa"
 msgstr "A tempo: 10 minuti a testa"
 
 #. js-lingui-explicit-id
-#: ../shared/src/games/dama.ts:311
+#: ../shared/src/games/dama.ts:327
 #: ../shared/src/games/forza4.ts:251
 msgid "Tempo scaduto"
 msgstr "Tempo scaduto"
 
 #. js-lingui-explicit-id
-#: ../shared/src/games/dama.ts:317
+#: ../shared/src/games/dama.ts:333
 msgid "Hai già proposto la patta"
 msgstr "Hai già proposto la patta"
 
 #. js-lingui-explicit-id
-#: ../shared/src/games/dama.ts:321
+#: ../shared/src/games/dama.ts:337
 msgid "Nessuna proposta di patta"
 msgstr "Nessuna proposta di patta"
 
 #. js-lingui-explicit-id
-#: ../shared/src/games/dama.ts:335
+#: ../shared/src/games/dama.ts:351
 msgid "Devi prendere secondo le regole di presa"
 msgstr "Devi prendere secondo le regole di presa"
 
@@ -3443,8 +3453,8 @@ msgid "La pedina avanza in diagonale; poi salta quella rossa e la cattura."
 msgstr "La pedina avanza in diagonale; poi salta quella rossa e la cattura."
 
 #: src/games/dama/DamaRules.tsx:74
-msgid "Una pedina che arriva sull'ultima riga diventa <0>dama</0> (con la corona). La dama si muove e prende di una casella in diagonale <1>in tutte le direzioni</1>, anche all'indietro. Le pedine <2>non possono prendere le dame</2>."
-msgstr "Una pedina che arriva sull'ultima riga diventa <0>dama</0> (con la corona). La dama si muove e prende di una casella in diagonale <1>in tutte le direzioni</1>, anche all'indietro. Le pedine <2>non possono prendere le dame</2>."
+msgid "Una pedina che arriva sull'ultima riga diventa <0>dama</0> (con la corona). La dama si muove e prende di una casella in diagonale <1>in tutte le direzioni</1>, anche all'indietro. Le pedine <2>non possono prendere le dame</2>, a meno che non lo permetta l'opzione qui sotto."
+msgstr "Una pedina che arriva sull'ultima riga diventa <0>dama</0> (con la corona). La dama si muove e prende di una casella in diagonale <1>in tutte le direzioni</1>, anche all'indietro. Le pedine <2>non possono prendere le dame</2>, a meno che non lo permetta l'opzione qui sotto."
 
 #: src/games/dama/DamaRules.tsx:80
 msgid "La dama va avanti e indietro; la pedina non può prendere la dama rossa."
@@ -3466,38 +3476,42 @@ msgstr "<0>Senza presa obbligatoria</0> (facoltativa): puoi prendere oppure muov
 msgid "Presa obbligatoria: si deve prendere due pezzi, non uno solo."
 msgstr "Presa obbligatoria: si deve prendere due pezzi, non uno solo."
 
-#: src/games/dama/DamaRules.tsx:105
+#: src/games/dama/DamaRules.tsx:106
+msgid "Con l'opzione <0>Le pedine possono prendere le dame</0> (spenta di solito) anche le pedine possono catturare le dame avversarie, come nelle altre varianti della dama."
+msgstr "Con l'opzione <0>Le pedine possono prendere le dame</0> (spenta di solito) anche le pedine possono catturare le dame avversarie, come nelle altre varianti della dama."
+
+#: src/games/dama/DamaRules.tsx:111
 #: src/games/forza4/Forza4Rules.tsx:68
 msgid "Si sceglie anche il tempo:"
 msgstr "Si sceglie anche il tempo:"
 
-#: src/games/dama/DamaRules.tsx:107
+#: src/games/dama/DamaRules.tsx:113
 #: src/games/forza4/Forza4Rules.tsx:70
 msgid "senza limiti;"
 msgstr "senza limiti;"
 
-#: src/games/dama/DamaRules.tsx:108
+#: src/games/dama/DamaRules.tsx:114
 msgid "un tempo per ogni mossa: se finisce, si gioca una mossa a caso;"
 msgstr "un tempo per ogni mossa: se finisce, si gioca una mossa a caso;"
 
-#: src/games/dama/DamaRules.tsx:109
+#: src/games/dama/DamaRules.tsx:115
 #: src/games/forza4/Forza4Rules.tsx:72
 msgid "alcuni minuti a testa, come negli scacchi: il tuo orologio scorre solo nel tuo turno e chi resta senza tempo perde."
 msgstr "alcuni minuti a testa, come negli scacchi: il tuo orologio scorre solo nel tuo turno e chi resta senza tempo perde."
 
-#: src/games/dama/DamaRules.tsx:115
+#: src/games/dama/DamaRules.tsx:121
 msgid "Vince chi cattura tutti i pezzi avversari, o chi lascia l'avversario senza mosse: chi non può muovere perde."
 msgstr "Vince chi cattura tutti i pezzi avversari, o chi lascia l'avversario senza mosse: chi non può muovere perde."
 
-#: src/games/dama/DamaRules.tsx:117
+#: src/games/dama/DamaRules.tsx:123
 msgid "La partita finisce in patta (pareggio) se i giocatori sono d'accordo: nel tuo turno puoi proporla con «Proponi la patta» e l'altro la accetta o la rifiuta (muovere vale come rifiuto)."
 msgstr "La partita finisce in patta (pareggio) se i giocatori sono d'accordo: nel tuo turno puoi proporla con «Proponi la patta» e l'altro la accetta o la rifiuta (muovere vale come rifiuto)."
 
-#: src/games/dama/DamaRules.tsx:120
+#: src/games/dama/DamaRules.tsx:126
 msgid "È patta anche quando la stessa posizione si ripete {DAMA_REPETITIONS} volte, o dopo {DAMA_QUIET_MOVES} mosse a testa senza prese né pedine mosse."
 msgstr "È patta anche quando la stessa posizione si ripete {DAMA_REPETITIONS} volte, o dopo {DAMA_QUIET_MOVES} mosse a testa senza prese né pedine mosse."
 
-#: src/games/dama/DamaRules.tsx:122
+#: src/games/dama/DamaRules.tsx:128
 msgid "Contro il computer la partita è un allenamento: non assegna punti né progressi."
 msgstr "Contro il computer la partita è un allenamento: non assegna punti né progressi."
 
