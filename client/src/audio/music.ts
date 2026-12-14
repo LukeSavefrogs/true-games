@@ -7,8 +7,11 @@ import { getAudioSettings, onAudioSettings } from './settings';
  * downloaded the first time the music is turned on.
  */
 
-/** Level of the music under the effects, at full volume. */
-const LEVEL = 0.6;
+/**
+ * Level of the music at full volume: the file is about -15 LUFS, this brings
+ * it to about -32, well under the effects (-26), as a background.
+ */
+const LEVEL = 0.15;
 /** MP3 adds a little silence at both ends: the loop skips it. */
 const TRIM = 0.05;
 
