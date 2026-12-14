@@ -16,5 +16,5 @@
 ## Language
 
 - Write code, comments, logs and developer-facing messages in English
-- Keep user-facing text (UI, game messages, errors shown to players) in Italian, and translate it: Lingui macros in the client, `msg()` in shared and server, then `npm run i18n:extract -w client` and the English and Spanish translations in `client/src/i18n/locales/*.po` (see README, "Lingue")
-- Keep the translated docs in sync: when changing `README.md` (Italian) or `CHANGELOG.md` (English), update `README.{en,es}.md` and `CHANGELOG.{it,es}.md` too
+- Keep user-facing text (UI, game messages, errors shown to players) in Italian, and translate it: Lingui macros in the client, `msg()` in shared and server, then `npm run i18n:extract -w client` and the English and Spanish translations in `client/src/i18n/locales/*.po` (see README, "Languages")
+- Keep the translated docs in sync: when changing `README.md` or `CHANGELOG.md` (English), update `README.{it,es}.md` and `CHANGELOG.{it,es}.md` too
