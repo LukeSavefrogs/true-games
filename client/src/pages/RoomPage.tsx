@@ -1,7 +1,7 @@
 import { Trans } from '@lingui/react/macro';
 import { t, plural, ph } from '@lingui/core/macro';
 import { getGame } from '@veroplay/shared';
-import { ArrowLeft, Check, Crown, Eye, Share2, Tv } from 'lucide-react';
+import { ArrowLeft, Check, Crown, Eye, Share2, Trophy, Tv } from 'lucide-react';
 import { useEffect, useRef, useState, type ReactNode } from 'react';
 import { Link, useNavigate, useParams } from 'react-router';
 import { Avatar } from '../components/Avatar';
@@ -15,6 +15,7 @@ import { ReactionBubble, ReactionPicker } from '../components/Reactions';
 import { RulesButton } from '../components/RulesButton';
 import { findOnlineGame } from '../games';
 import { listNames, tr } from '../i18n';
+import { MarathonBanner, MarathonEnd, MarathonLobby } from '../marathon/MarathonRoom';
 import { useAccount } from '../net/account';
 import { currentActiveGame, leaveGame, leaveIdleRoom, setActiveGame } from '../net/activeGame';
 import { getName } from '../net/storage';
@@ -35,7 +36,7 @@ export function RoomPage() {
 function Room({ code, name, changeName }: { code: string; name: string; changeName?: () => void }) {
   const navigate = useNavigate();
   const account = useAccount();
-  const { room, me, error, connected, reactions, start, sendMove, streamMove, setOptions, react } = useRoom(code, name);
+  const { room, me, error, connected, reactions, start, sendMove, streamMove, setOptions, react, pick } = useRoom(code, name);
   const [copied, setCopied] = useState(false);
   const playing = !!me && room?.status === 'playing' && room.players.some((p) => p.id === me);
   // Kept while you look at other pages, to come back here; dropped once you
@@ -63,7 +64,7 @@ function Room({ code, name, changeName }: { code: string; name: string; changeNa
     // Not in this room (e.g. it wasn't found): don't leave a game elsewhere.
     if (me) leaveGame();
     else leaveIdleRoom();
-    navigate(room ? `/game/${room.gameId}` : '/', { replace: playing });
+    navigate(room ? (room.marathon ? '/marathon' : `/game/${room.gameId}`) : '/', { replace: playing });
   }
 
   async function share() {
@@ -90,6 +91,8 @@ function Room({ code, name, changeName }: { code: string; name: string; changeNa
   }
 
   const game = findOnlineGame(room.gameId);
+  // Marathon rooms: the draft before the games, the series around them.
+  const marathon = room.marathon ? { ...room, marathon: room.marathon } : null;
   const isHost = room.hostId === me;
   const enough = room.players.length >= room.minPlayers;
   // Player count the game doesn't allow (e.g. Scopa with 3).
@@ -120,7 +123,9 @@ function Room({ code, name, changeName }: { code: string; name: string; changeNa
         </>
       );
     // Anyone can ask for the rematch, with the same players and rules.
-    end = (
+    end = marathon ? (
+      <MarathonEnd room={marathon} me={me} points={detail} onStart={start} onBack={leaveGame} />
+    ) : (
       <EndScreen outcome={outcome} detail={detail} onRematch={start} rematchDisabled={!enough || !!invalidPlayers} onBack={leaveGame}>
         {optionsForm}
         {canInvite && <RoomInvites room={room} />}
@@ -137,10 +142,18 @@ function Room({ code, name, changeName }: { code: string; name: string; changeNa
           <ArrowLeft size={18} /> {t`Esci`}
         </button>
         <span className="muted with-icon">
-          {game && <game.icon size={16} />} {game && tr(game.name)}
+          {marathon && <Trophy size={16} />}
+          {marathon && room.status === 'lobby' && t`Maratona`}
+          {game && !(marathon && room.status === 'lobby') && (
+            <>
+              <game.icon size={16} /> {tr(game.name)}
+            </>
+          )}
         </span>
         <span className="row">
-          {game && <RulesButton Rules={game.Rules} title={tr(game.name)} discreet={room.status !== 'lobby'} />}
+          {game && !(marathon && room.status === 'lobby') && (
+            <RulesButton Rules={game.Rules} title={tr(game.name)} discreet={room.status !== 'lobby'} />
+          )}
           <Link to={`/watch/${code}`} target="_blank" className="room-code" title={t`Apri lo schermo spettatore`}>
             <Tv size={16} />
           </Link>
@@ -176,7 +189,18 @@ function Room({ code, name, changeName }: { code: string; name: string; changeNa
         </p>
       )}
 
-      {room.status === 'lobby' && (
+      {room.status === 'lobby' && marathon && (
+        <MarathonLobby room={marathon} me={me} code={code} onPick={pick} onStart={start} />
+      )}
+      {room.status === 'lobby' && marathon && canInvite && (
+        <div className="card stack center">
+          <RoomInvites room={room} />
+        </div>
+      )}
+
+      {room.status === 'playing' && marathon && <MarathonBanner room={marathon} />}
+
+      {room.status === 'lobby' && !marathon && (
         <div className="card stack center">
           {optionsForm}
           {canInvite && <RoomInvites room={room} />}

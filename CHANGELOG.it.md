@@ -18,6 +18,14 @@ e questo progetto segue il [Versionamento Semantico](https://semver.org/lang/it/
   tempo per turno. Online i posti liberi nel 2 contro 2 possono andare
   al computer; le partite con il computer non danno punti. Anche da soli
   contro il computer, con le regole illustrate.
+- Maratona: una sfida su più giochi tra due giocatori, al meglio di 3 o
+  di 5, dal pulsante **Maratona** sotto il titolo del catalogo. I
+  giocatori scelgono i giochi a turno, poi li giocano in ordine; vince
+  chi vince più partite. Tra un gioco e l'altro un riepilogo mostra il
+  punteggio della serie. Sullo stesso dispositivo oppure online, dove
+  ogni partita dà i suoi punti e chi vince riceve un bonus di +15 (3
+  giochi) o +25 (5 giochi) se le partite durano in media almeno un
+  minuto.
 - Solitario Sfida: una gara a Klondike in due con lo stesso mazzo, online
   o contro il computer, a tempo o fino a completare le 4 scale.
 - Snake: missioni proprie, separate da quelle del profilo e senza punti
@@ -64,7 +72,7 @@ e questo progetto segue il [Versionamento Semantico](https://semver.org/lang/it/
 
 ### Modificato
 
-- Snake: dal 25° frutto mangiato i muri non sono più letali, il
+- Snake: dal 20° frutto mangiato i muri non sono più letali, il
   serpente li attraversa e rientra dal lato opposto; da lì si perde solo
   urtando il proprio corpo. Nessun avviso: la cornice dell'arena
   diventa piano piano tratteggiata.

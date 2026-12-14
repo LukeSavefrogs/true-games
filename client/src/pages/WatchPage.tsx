@@ -8,6 +8,7 @@ import { ReactionBubble } from '../components/Reactions';
 import { JoinQr } from '../components/JoinQr';
 import { findOnlineGame } from '../games';
 import { listNames, tr } from '../i18n';
+import { MarathonBanner } from '../marathon/MarathonRoom';
 import type { ShownReactions } from '../net/useReactions';
 import { useSpectate } from '../net/useSpectate';
 import './watch.css';
@@ -58,6 +59,7 @@ export function WatchPage() {
       <div className="watch-game">
         {game && <game.Online room={room} me={null} sendMove={() => {}} />}
         <aside className="watch-side">
+          {room.marathon && <MarathonBanner room={{ ...room, marathon: room.marathon }} />}
           {room.result && (
             <p className="watch-result with-icon">
               {w.length === 0 ? t`Pareggio!` : <>{plural(w.length, { one: `Ha vinto ${ph({ names: listNames(w.map(name)) })}!`, other: `Hanno vinto ${ph({ names: listNames(w.map(name)) })}!` })} <PartyPopper /></>}

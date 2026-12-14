@@ -4,6 +4,7 @@ export * from './points';
 export * from './avatars';
 export * from './rewards';
 export * from './missions';
+export * from './marathon';
 export * from './solo';
 export * from './registry';
 export * from './protocol';
