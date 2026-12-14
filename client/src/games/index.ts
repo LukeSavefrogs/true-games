@@ -1,11 +1,12 @@
 import type { MessageDescriptor } from '@lingui/core';
 import { msg } from '@lingui/core/macro';
 import { MEMORY_REVEAL_MS, RPS_REVEAL_MS, type GameId, type PlayerId, type RoomView, type SoloGameId } from '@veroplay/shared';
-import { Brain, CircleDot, Disc3, Dices, GalleryHorizontalEnd, Grid3x3, HandGrab, Layers, LayoutGrid, PencilLine, Scissors, Ship, Spade, Worm, type LucideIcon } from 'lucide-react';
+import { Brain, CircleDot, Disc3, Dices, GalleryHorizontalEnd, Grid3x3, GripHorizontal, HandGrab, Layers, LayoutGrid, PencilLine, Scissors, Ship, Spade, Worm, type LucideIcon } from 'lucide-react';
 import type { ComponentType } from 'react';
 import airhockeyArt from '../assets/games/airhockey.webp';
 import battleshipArt from '../assets/games/battleship.webp';
 import briscolaArt from '../assets/games/briscola.webp';
+import dominoArt from '../assets/games/domino.webp';
 import forza4Art from '../assets/games/forza4.webp';
 import hangmanArt from '../assets/games/hangman.webp';
 import kabooArt from '../assets/games/kaboo.webp';
@@ -26,6 +27,9 @@ import { BattleshipRules } from './battleship/BattleshipRules';
 import { BriscolaLocal } from './briscola/BriscolaLocal';
 import { BriscolaOnline } from './briscola/BriscolaOnline';
 import { BriscolaRules } from './briscola/BriscolaRules';
+import { DominoLocal } from './domino/DominoLocal';
+import { DominoOnline } from './domino/DominoOnline';
+import { DominoRules } from './domino/DominoRules';
 import { Forza4Local } from './forza4/Forza4Local';
 import { Forza4Online } from './forza4/Forza4Online';
 import { Forza4Rules } from './forza4/Forza4Rules';
@@ -297,6 +301,19 @@ const games: GameUi[] = [
     localModes: ['solo'],
     Local: SnakeLocal,
     Rules: SnakeRules,
+  },
+  {
+    id: 'domino',
+    name: msg`Domino`,
+    icon: GripHorizontal,
+    art: dominoArt,
+    tagline: msg`Attacca le tessere con lo stesso numero e resta senza per primo.`,
+    players: msg`2 o 4 giocatori`,
+    addedAt: '2026-12-14T19:00:00+01:00',
+    localModes: ['cpu'],
+    Local: DominoLocal,
+    Online: DominoOnline,
+    Rules: DominoRules,
   },
 ];
 
