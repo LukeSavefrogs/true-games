@@ -1,0 +1,86 @@
+.oca-area {
+  /* Watercolor red, green, yellow and blue pawns, as in Ludo. */
+  --oca-0: light-dark(#e0646a, #ff9a9e);
+  --oca-1: light-dark(#3a9e68, #86ddaa);
+  --oca-2: light-dark(#d6a227, #f5d06b);
+  --oca-3: light-dark(#4f84d4, #94bcff);
+  /* Pastel squares by effect. */
+  --oca-plain: light-dark(#fbf3e4, #3a3350);
+  --oca-goose: light-dark(#fbe7a6, #5c5232);
+  --oca-up: light-dark(#cdebd3, #2f4d3e);
+  --oca-down: light-dark(#f7cfd3, #57343f);
+  --oca-stop: light-dark(#dccff3, #3f3760);
+  --oca-goal: light-dark(#f6d77f, #6b5a2a);
+  --oca-path: light-dark(#e7d6b8, #6a5d8e);
+}
+.oca-area .c0 { --c: var(--oca-0); }
+.oca-area .c1 { --c: var(--oca-1); }
+.oca-area .c2 { --c: var(--oca-2); }
+.oca-area .c3 { --c: var(--oca-3); }
+
+/* The board takes all the room left by the controls below it. */
+.oca-board { position: relative; width: min(96vw, 600px, calc(100dvh - 19rem)); min-width: min(96vw, 300px); aspect-ratio: 1; }
+.oca-board svg { display: block; width: 100%; height: 100%; }
+.oca-halo { border-radius: 18px; }
+
+.oca-bg { fill: color-mix(in srgb, var(--card) 70%, transparent); }
+.oca-track { fill: none; stroke: var(--oca-path); stroke-width: 0.92; stroke-linejoin: round; stroke-linecap: round; }
+.oca-cell rect { fill: var(--oca-plain); stroke: color-mix(in srgb, var(--oca-path) 80%, var(--ink)); stroke-width: 0.025; }
+.oca-cell.k-oca rect { fill: var(--oca-goose); }
+.oca-cell:is(.k-ponte, .k-scala, .k-avanti) rect { fill: var(--oca-up); }
+.oca-cell:is(.k-indietro, .k-labirinto, .k-scheletro) rect { fill: var(--oca-down); }
+.oca-cell:is(.k-locanda, .k-prigione, .k-pozzo) rect { fill: var(--oca-stop); }
+.oca-cell.k-scheletro rect { fill: light-dark(#d98b95, #7a3a48); }
+.oca-cell.k-start rect { fill: color-mix(in srgb, var(--mint) 55%, var(--oca-plain)); }
+.oca-cell.k-goal rect { fill: var(--oca-goal); stroke: var(--gold); stroke-width: 0.05; }
+.oca-num { font-size: 0.22px; font-weight: 700; fill: var(--muted); dominant-baseline: middle; }
+.oca-to { font-size: 0.17px; font-weight: 700; fill: var(--text); text-anchor: end; opacity: 0.75; }
+.oca-start { font-size: 0.26px; font-weight: 800; fill: var(--text); text-anchor: middle; dominant-baseline: middle; letter-spacing: 0.01px; }
+
+.oca-ladder line { stroke: light-dark(#a0703f, #d9a873); stroke-width: 0.055; stroke-linecap: round; }
+.oca-ladder .rung { stroke-width: 0.04; }
+.oca-ladder { opacity: 0.9; pointer-events: none; }
+
+.oca-pawn { transition: transform 0.15s ease-out; }
+.oca-pawn circle {
+  fill: var(--c); stroke: color-mix(in srgb, var(--c) 50%, var(--ink)); stroke-width: 0.04;
+  filter: drop-shadow(0 0.03px 0.03px rgb(45 40 67 / 0.45));
+}
+.oca-pawn.active circle { stroke: var(--text); stroke-width: 0.06; animation: oca-bob 1s ease-in-out infinite; }
+@keyframes oca-bob { 50% { transform: translateY(-0.07px); } }
+
+.oca-controls { width: min(96vw, 600px); display: flex; flex-direction: column; align-items: center; gap: 0.5rem; padding: 0.7rem 0.8rem; }
+.oca-controls .status { margin: 0; }
+.oca-note { min-height: 1.3em; margin: 0; color: var(--muted); text-align: center; font-size: 0.9rem; }
+.oca-players { display: flex; gap: 0.4rem; flex-wrap: wrap; justify-content: center; }
+.oca-players span {
+  display: flex; align-items: center; gap: 0.35rem; padding: 0.25rem 0.65rem; border-radius: 999px;
+  background: var(--bg-2); border: 2px solid transparent; color: var(--muted); font-size: 0.85rem;
+}
+.oca-players span::before { content: ''; width: 0.7rem; height: 0.7rem; border-radius: 50%; background: var(--c); }
+.oca-players span.active { border-color: var(--c); color: var(--text); font-weight: 700; }
+.oca-players small { opacity: 0.85; gap: 0.15rem; }
+
+.oca-roll { display: flex; align-items: center; justify-content: center; gap: 0.8rem; flex-wrap: wrap; }
+.oca-dice { display: flex; gap: 0.5rem; --c: var(--line); }
+.oca-die {
+  width: 48px; height: 48px; padding: 7px; border-radius: 11px; display: grid;
+  grid-template-columns: repeat(3, 1fr); grid-template-rows: repeat(3, 1fr); place-items: center;
+  background: light-dark(#fffaf0, #f3ead8); border: 3px solid var(--c);
+  box-shadow: 0 3px 0 color-mix(in srgb, var(--c) 60%, var(--ink));
+}
+.oca-die span { width: 8px; height: 8px; border-radius: 50%; }
+.oca-die .pip { background: #3b3148; }
+.oca-dice.idle .pip { opacity: 0.25; }
+.oca-die.rolling { animation: oca-roll 0.65s ease-out; }
+.oca-die.rolling + .oca-die.rolling { animation-direction: reverse; }
+@keyframes oca-roll {
+  0% { transform: rotate(0) scale(1); }
+  40% { transform: rotate(200deg) scale(1.15); }
+  100% { transform: rotate(360deg) scale(1); }
+}
+.oca-roll-btn { min-width: 10rem; font-weight: 800; letter-spacing: 0.02em; }
+
+@media (prefers-reduced-motion: reduce) {
+  .oca-pawn, .oca-pawn.active circle, .oca-die.rolling { animation: none; transition: none; }
+}
