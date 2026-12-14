@@ -19,7 +19,7 @@ import { EndScreen } from '../../components/EndScreen';
 import { LeaveGameDialog } from '../../components/LeaveGameDialog';
 import { tr } from '../../i18n';
 import { reportSolo } from '../../net/solo';
-import { endSuspendedGames } from '../suspended';
+import { SuspendedGuard } from '../../components/SuspendedGuard';
 import { addStats, readSaved, readStats, SAVED_KEY, store, type Saved } from './saved';
 import { SolitaireTable } from './SolitaireTable';
 
@@ -48,12 +48,15 @@ export function SolitaireSolo() {
 
   if (game) {
     return (
-      <SolitaireSoloGame
-        key={game === 'new' ? 'new' : 'saved'}
-        draw={game === 'new' ? draw : game.board.draw}
-        resume={game === 'new' ? null : game}
-        onChange={() => setGame(null)}
-      />
+      // Playing ends the games left halfway in other games, once confirmed.
+      <SuspendedGuard key={game === 'new' ? 'new' : 'saved'} gameId="solitaire" onCancel={() => setGame(null)}>
+        <SolitaireSoloGame
+          key={game === 'new' ? 'new' : 'saved'}
+          draw={game === 'new' ? draw : game.board.draw}
+          resume={game === 'new' ? null : game}
+          onChange={() => setGame(null)}
+        />
+      </SuspendedGuard>
     );
   }
 
@@ -127,9 +130,16 @@ function SolitaireSoloGame({ draw, resume, onChange }: GameProps) {
   // Keeps the game on the device, to resume it; a finished one is dropped. A
   // new game replaces the saved one only from its first move.
   const moved = useRef(!!resume);
-  // Playing this game ends the ones left halfway in other games.
+  // Ended from another tab (playing another game there): no more saves or reports.
   useEffect(() => {
-    if (resume) endSuspendedGames('solitaire');
+    const onStorage = (e: StorageEvent) => {
+      if (e.key === SAVED_KEY && e.newValue === null && moved.current && !latest.current.over) {
+        moved.current = false;
+        onChange();
+      }
+    };
+    window.addEventListener('storage', onStorage);
+    return () => window.removeEventListener('storage', onStorage);
   }, []);
   useEffect(() => {
     if (!moved.current) return;
@@ -158,7 +168,6 @@ function SolitaireSoloGame({ draw, resume, onChange }: GameProps) {
     const res = solSoloMove(state, move);
     setError(res.ok ? null : res.error);
     if (!res.ok) return;
-    if (!moved.current) endSuspendedGames('solitaire');
     moved.current = true;
     if (res.state.over) finish(res.state);
     setState(res.state);

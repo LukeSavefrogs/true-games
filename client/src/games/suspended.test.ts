@@ -11,7 +11,7 @@ vi.stubGlobal('localStorage', {
   removeItem: (k: string) => store.delete(k),
 });
 
-const { endSuspendedGames, isResumable } = await import('./suspended');
+const { endSuspendedGames, isResumable, suspendedGames } = await import('./suspended');
 
 const SUDOKU = 'veroplay:sudoku-game';
 const SOLITAIRE = 'veroplay:solitaire-game';
@@ -55,4 +55,11 @@ it('knows which modes keep a game left halfway', () => {
   expect(isResumable('solitaire', 'solo')).toBe(true);
   expect(isResumable('solitaire', 'cpu')).toBe(false);
   expect(isResumable('snake', 'solo')).toBe(false);
+});
+
+it('lists the games left halfway, except the one being played', () => {
+  expect(suspendedGames()).toHaveLength(2);
+  expect(suspendedGames('sudoku')).toHaveLength(1);
+  endSuspendedGames();
+  expect(suspendedGames()).toEqual([]);
 });

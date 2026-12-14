@@ -13,8 +13,8 @@ import { EndScreen } from '../components/EndScreen';
 import { RoomInvites } from '../components/RoomInvites';
 import { ReactionBubble, ReactionPicker } from '../components/Reactions';
 import { RulesButton } from '../components/RulesButton';
+import { SuspendedGuard } from '../components/SuspendedGuard';
 import { findOnlineGame } from '../games';
-import { endSuspendedGames } from '../games/suspended';
 import { listNames, tr } from '../i18n';
 import { MarathonBanner, MarathonEnd, MarathonLobby } from '../marathon/MarathonRoom';
 import { useAccount } from '../net/account';
@@ -26,12 +26,18 @@ export function RoomPage() {
   const { code = '' } = useParams();
   const account = useAccount();
   const [guestName, setName] = useState(getName());
+  const navigate = useNavigate();
   if (account === undefined) return null;
   // With an account the server always uses the username.
   const name = account ? account.username : guestName;
   if (!name) return <NameForm onDone={setName} cta={t`Entra nella stanza`} />;
   // Guests can pick another name, e.g. if theirs belongs to an account.
-  return <Room code={code.toUpperCase()} name={name} changeName={account ? undefined : () => setName('')} />;
+  // Playing online ends the single-player games left halfway, once confirmed.
+  return (
+    <SuspendedGuard key={code} onCancel={() => navigate('/games')}>
+      <Room code={code.toUpperCase()} name={name} changeName={account ? undefined : () => setName('')} />
+    </SuspendedGuard>
+  );
 }
 
 function Room({ code, name, changeName }: { code: string; name: string; changeName?: () => void }) {
@@ -44,10 +50,6 @@ function Room({ code, name, changeName }: { code: string; name: string; changeNa
   // see the game over (or can't get back in).
   const gameId = room?.gameId;
   const settled = !!error || (!!room && !!me);
-  // Playing online ends the single-player games left halfway.
-  useEffect(() => {
-    if (playing) endSuspendedGames();
-  }, [playing]);
   useEffect(() => {
     if (playing && gameId && me) setActiveGame({ code, gameId, me });
     else if (settled && currentActiveGame()?.code === code) setActiveGame(null);

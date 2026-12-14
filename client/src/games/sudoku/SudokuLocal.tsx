@@ -22,7 +22,7 @@ import { useEffect, useRef, useState } from 'react';
 import { playSound } from '../../audio';
 import { EndScreen } from '../../components/EndScreen';
 import { tr } from '../../i18n';
-import { endSuspendedGames } from '../suspended';
+import { SuspendedGuard } from '../../components/SuspendedGuard';
 import { reportSolo } from '../../net/solo';
 import { readSaved, SAVED_KEY, sudokuFound, store, type Saved } from './saved';
 import { SudokuBoard } from './SudokuBoard';
@@ -74,13 +74,16 @@ export function SudokuLocal() {
 
   if (game) {
     return (
-      <SudokuGame
-        // A new key starts a fresh game (e.g. a rematch).
-        key={game === 'new' ? 'new' : 'saved'}
-        level={game === 'new' ? level : game.state.level}
-        resume={game === 'new' ? null : game}
-        onChange={() => setGame(null)}
-      />
+      // Playing ends the games left halfway in other games, once confirmed.
+      <SuspendedGuard key={game === 'new' ? 'new' : 'saved'} gameId="sudoku" onCancel={() => setGame(null)}>
+        <SudokuGame
+          // A new key starts a fresh game (e.g. a rematch).
+          key={game === 'new' ? 'new' : 'saved'}
+          level={game === 'new' ? level : game.state.level}
+          resume={game === 'new' ? null : game}
+          onChange={() => setGame(null)}
+        />
+      </SuspendedGuard>
     );
   }
 
@@ -157,9 +160,16 @@ function SudokuGame({ level, resume, onChange }: GameProps) {
   // new game replaces the saved one only from its first move, so starting one
   // by mistake doesn't lose a game in progress.
   const moved = useRef(!!resume);
-  // Playing this game ends the ones left halfway in other games.
+  // Ended from another tab (playing another game there): no more saves or reports.
   useEffect(() => {
-    if (resume) endSuspendedGames('sudoku');
+    const onStorage = (e: StorageEvent) => {
+      if (e.key === SAVED_KEY && e.newValue === null && moved.current && !latest.current.state?.over) {
+        moved.current = false;
+        onChange();
+      }
+    };
+    window.addEventListener('storage', onStorage);
+    return () => window.removeEventListener('storage', onStorage);
   }, []);
   useEffect(() => {
     if (!state || !moved.current) return;
@@ -172,7 +182,6 @@ function SudokuGame({ level, resume, onChange }: GameProps) {
   function apply(next: SudokuState, cell: number) {
     const before = latest.current.state!;
     if (next === before) return;
-    if (!moved.current) endSuspendedGames('sudoku');
     moved.current = true;
     if (next.mistakes > before.mistakes) {
       setShake(cell);

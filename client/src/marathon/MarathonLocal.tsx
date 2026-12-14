@@ -12,12 +12,12 @@ import {
   type Marathon,
 } from '@veroplay/shared';
 import { ArrowLeft, LayoutGrid, Play, RotateCcw } from 'lucide-react';
-import { useEffect, useMemo, useState } from 'react';
-import { Link, useParams } from 'react-router';
+import { useMemo, useState } from 'react';
+import { Link, useNavigate, useParams } from 'react-router';
 import { OutcomeTitle } from '../components/OutcomeTitle';
 import { RulesButton } from '../components/RulesButton';
+import { SuspendedGuard } from '../components/SuspendedGuard';
 import { findGame, gameList } from '../games';
-import { endSuspendedGames } from '../games/suspended';
 import { tr } from '../i18n';
 import { MarathonContext } from './context';
 import { MarathonDraft, MarathonQueue, MarathonScore } from './MarathonParts';
@@ -31,19 +31,21 @@ const localGames = () => gameList.filter((g) => !g.solo && g.localModes.includes
 /** A marathon on one device: draft, then each game in pass & play, then the summary. */
 export function MarathonLocal() {
   const { length } = useParams();
+  const navigate = useNavigate();
   const n = Number(length);
   if (!isMarathonLength(n)) return <p>{t`Modalità non disponibile.`}</p>;
-  return <LocalMarathon key={n} length={n} />;
+  // Playing ends the single-player games left halfway, once confirmed.
+  return (
+    <SuspendedGuard key={n} onCancel={() => navigate('/marathon')}>
+      <LocalMarathon length={n} />
+    </SuspendedGuard>
+  );
 }
 
 function LocalMarathon({ length }: { length: 3 | 5 }) {
   const [marathon, setMarathon] = useState<Marathon<string>>(() => newMarathon(length));
   // Between two games the summary is shown, until someone starts the next one.
   const [playing, setPlaying] = useState(false);
-  // Playing ends the single-player games left halfway.
-  useEffect(() => {
-    if (playing) endSuspendedGames();
-  }, [playing]);
   const games = useMemo(localGames, []);
   const names: Record<string, string> = { p1: t`Giocatore ${ph({ n: 1 })}`, p2: t`Giocatore ${ph({ n: 2 })}` };
   const name = (id: string) => names[id] ?? id;

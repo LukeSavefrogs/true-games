@@ -2074,7 +2074,7 @@ msgid "Rivincita"
 msgstr "Rematch"
 
 #: src/components/EndScreen.tsx:47
-#: src/marathon/MarathonLocal.tsx:140
+#: src/marathon/MarathonLocal.tsx:142
 msgid "Torna ai giochi"
 msgstr "Back to the games"
 
@@ -2098,7 +2098,7 @@ msgid "Installa TRUESAVE per aprirlo come un'app, anche a schermo intero."
 msgstr "Install TRUESAVE to open it like an app, even in full screen."
 
 #: src/components/InstallBanner.tsx:17
-#: src/pages/RoomPage.tsx:164
+#: src/pages/RoomPage.tsx:166
 msgid "Condividi"
 msgstr "Share"
 
@@ -2167,7 +2167,7 @@ msgid "Continua a giocare"
 msgstr "Keep playing"
 
 #: src/components/LeaveGameDialog.tsx:46
-#: src/pages/RoomPage.tsx:146
+#: src/pages/RoomPage.tsx:148
 msgid "Esci"
 msgstr "Leave"
 
@@ -2405,6 +2405,29 @@ msgstr "Sort"
 #: src/components/SortMenu.tsx:49
 msgid "Ordina i giochi"
 msgstr "Sort the games"
+
+#: src/components/SuspendedGuard.tsx:33
+msgid "Partita in sospeso"
+msgstr "Unfinished game"
+
+#. placeholder {0}: names.length
+#: src/components/SuspendedGuard.tsx:34
+msgid "{0, plural, one {Partita in sospeso} other {Partite in sospeso}}"
+msgstr "{0, plural, one {Unfinished game} other {Unfinished games}}"
+
+#. placeholder {0}: names.length
+#: src/components/SuspendedGuard.tsx:36
+msgid "{0, plural, one {Hai una partita di {games} lasciata a metà: se giochi a questo gioco finisce come persa e non potrai riprenderla.} other {Hai delle partite lasciate a metà ({games}): se giochi a questo gioco finiscono come perse e non potrai riprenderle.}}"
+msgstr "{0, plural, one {You have a {games} game left halfway: if you play this game it ends as lost and you can't resume it.} other {You have games left halfway ({games}): if you play this game they end as lost and you can't resume them.}}"
+
+#: src/components/SuspendedGuard.tsx:43
+#: src/pages/RoomPage.tsx:95
+msgid "Torna indietro"
+msgstr "Go back"
+
+#: src/components/SuspendedGuard.tsx:46
+msgid "Gioca comunque"
+msgstr "Play anyway"
 
 #: src/components/ThemeChoice.tsx:11
 msgid "Tema: sistema"
@@ -2698,8 +2721,8 @@ msgstr "Practice against the computer"
 #: src/games/forza4/Forza4Local.tsx:48
 #: src/games/kaboo/KabooLocal.tsx:44
 #: src/games/memory/MemoryLocal.tsx:53
-#: src/games/sudoku/SudokuLocal.tsx:97
-#: src/games/sudoku/SudokuLocal.tsx:98
+#: src/games/sudoku/SudokuLocal.tsx:100
+#: src/games/sudoku/SudokuLocal.tsx:101
 msgid "Difficoltà"
 msgstr "Difficulty"
 
@@ -2712,8 +2735,8 @@ msgstr "Difficulty"
 #: src/games/rps/RpsLocal.tsx:25
 #: src/games/snake/SnakeLocal.tsx:133
 #: src/games/solitaire/SolitaireLocal.tsx:55
-#: src/games/solitaire/SolitaireSolo.tsx:89
-#: src/games/sudoku/SudokuLocal.tsx:112
+#: src/games/solitaire/SolitaireSolo.tsx:92
+#: src/games/sudoku/SudokuLocal.tsx:115
 msgid "Inizia"
 msgstr "Start"
 
@@ -2740,7 +2763,7 @@ msgstr "Start"
 #: src/games/scartino/ScartinoTable.tsx:157
 #: src/games/scopa/ScopaLocal.tsx:73
 #: src/games/solitaire/SolitaireLocal.tsx:75
-#: src/games/solitaire/SolitaireSolo.tsx:191
+#: src/games/solitaire/SolitaireSolo.tsx:200
 #: src/games/tris/TrisLocal.tsx:22
 msgid "Tu"
 msgstr "You"
@@ -3130,8 +3153,8 @@ msgstr "Partner"
 #: src/games/scopa/ScopaLocal.tsx:75
 #: src/games/tris/TrisLocal.tsx:23
 #: src/games/tris/TrisLocal.tsx:23
-#: src/marathon/MarathonLocal.tsx:48
-#: src/marathon/MarathonLocal.tsx:48
+#: src/marathon/MarathonLocal.tsx:50
+#: src/marathon/MarathonLocal.tsx:50
 msgid "Giocatore {n}"
 msgstr "Player {n}"
 
@@ -4061,6 +4084,7 @@ msgid "1 giocatore"
 msgstr "1 player"
 
 #: src/games/index.ts:341
+#: src/games/suspended.ts:33
 msgid "Sudoku"
 msgstr "Sudoku"
 
@@ -4946,7 +4970,7 @@ msgid "Vince {name} con {n} carte!"
 msgstr "{name} wins with {n} cards!"
 
 #: src/games/rubamazzo/RubamazzoTable.tsx:123
-#: src/pages/RoomPage.tsx:178
+#: src/pages/RoomPage.tsx:180
 msgid "tu"
 msgstr "you"
 
@@ -5011,8 +5035,8 @@ msgstr "Empty table"
 
 #: src/games/rubamazzo/RubamazzoTable.tsx:260
 #: src/games/snake/SnakeLocal.tsx:334
-#: src/games/solitaire/SolitaireSolo.tsx:205
-#: src/games/sudoku/SudokuLocal.tsx:293
+#: src/games/solitaire/SolitaireSolo.tsx:214
+#: src/games/sudoku/SudokuLocal.tsx:302
 msgid "Partita finita"
 msgstr "Game over"
 
@@ -5605,7 +5629,7 @@ msgid "Velocità alta e costante per tutta la partita."
 msgstr "Fast, steady speed for the whole game."
 
 #: src/games/snake/SnakeLocal.tsx:116
-#: src/games/sudoku/SudokuLocal.tsx:90
+#: src/games/sudoku/SudokuLocal.tsx:93
 msgid "Partita in solitaria"
 msgstr "Solo game"
 
@@ -5632,15 +5656,15 @@ msgid "Frutta"
 msgstr "Fruit"
 
 #: src/games/snake/SnakeLocal.tsx:317
-#: src/games/solitaire/SolitaireSolo.tsx:85
-#: src/games/sudoku/SudokuLocal.tsx:108
-#: src/games/sudoku/SudokuLocal.tsx:281
+#: src/games/solitaire/SolitaireSolo.tsx:88
+#: src/games/sudoku/SudokuLocal.tsx:111
+#: src/games/sudoku/SudokuLocal.tsx:290
 msgid "Record"
 msgstr "Record"
 
 #: src/games/snake/SnakeLocal.tsx:334
-#: src/games/solitaire/SolitaireSolo.tsx:205
-#: src/games/sudoku/SudokuLocal.tsx:293
+#: src/games/solitaire/SolitaireSolo.tsx:214
+#: src/games/sudoku/SudokuLocal.tsx:302
 msgid "Nuovo record!"
 msgstr "New record!"
 
@@ -5679,8 +5703,8 @@ msgid "Giù"
 msgstr "Down"
 
 #: src/games/snake/SnakeLocal.tsx:366
-#: src/games/solitaire/SolitaireSolo.tsx:222
-#: src/games/sudoku/SudokuLocal.tsx:347
+#: src/games/solitaire/SolitaireSolo.tsx:231
+#: src/games/sudoku/SudokuLocal.tsx:356
 msgid "1 giocatore · Punti solo con le missioni"
 msgstr "1 player · Points only from missions"
 
@@ -5789,7 +5813,7 @@ msgid "Velocità del computer"
 msgstr "Computer speed"
 
 #: src/games/solitaire/SolitaireLocal.tsx:136
-#: src/games/solitaire/SolitaireSolo.tsx:84
+#: src/games/solitaire/SolitaireSolo.tsx:87
 msgid "Vinte"
 msgstr "Won"
 
@@ -5919,72 +5943,72 @@ msgstr "1 card"
 msgid "3 carte"
 msgstr "3 cards"
 
-#: src/games/solitaire/SolitaireSolo.tsx:63
+#: src/games/solitaire/SolitaireSolo.tsx:66
 msgid "Partita in singolo"
 msgstr "Single-player game"
 
-#: src/games/solitaire/SolitaireSolo.tsx:66
-#: src/games/sudoku/SudokuLocal.tsx:93
+#: src/games/solitaire/SolitaireSolo.tsx:69
+#: src/games/sudoku/SudokuLocal.tsx:96
 msgid "Continua la partita"
 msgstr "Resume the game"
 
-#: src/games/solitaire/SolitaireSolo.tsx:69
-#: src/games/sudoku/SudokuLocal.tsx:96
+#: src/games/solitaire/SolitaireSolo.tsx:72
+#: src/games/sudoku/SudokuLocal.tsx:99
 msgid "Se giochi a un altro gioco, la partita in sospeso finisce come persa."
 msgstr "If you play another game, the unfinished game ends as lost."
 
-#: src/games/solitaire/SolitaireSolo.tsx:70
-#: src/games/solitaire/SolitaireSolo.tsx:71
+#: src/games/solitaire/SolitaireSolo.tsx:73
+#: src/games/solitaire/SolitaireSolo.tsx:74
 msgid "Pescata dal mazzo"
 msgstr "Draw from the stock"
 
-#: src/games/solitaire/SolitaireSolo.tsx:81
+#: src/games/solitaire/SolitaireSolo.tsx:84
 msgid "Più facile: ogni carta del mazzo è sempre a portata."
 msgstr "Easier: every card of the stock is always within reach."
 
-#: src/games/solitaire/SolitaireSolo.tsx:81
+#: src/games/solitaire/SolitaireSolo.tsx:84
 msgid "Più difficile: si gioca solo la carta in cima alle tre pescate."
 msgstr "Harder: only the top card of the three drawn can be played."
 
-#: src/games/solitaire/SolitaireSolo.tsx:89
-#: src/games/solitaire/SolitaireSolo.tsx:213
-#: src/games/sudoku/SudokuLocal.tsx:112
+#: src/games/solitaire/SolitaireSolo.tsx:92
+#: src/games/solitaire/SolitaireSolo.tsx:222
+#: src/games/sudoku/SudokuLocal.tsx:115
 msgid "Nuova partita"
 msgstr "New game"
 
-#: src/games/solitaire/SolitaireSolo.tsx:91
+#: src/games/solitaire/SolitaireSolo.tsx:94
 msgid "Nessun limite di tempo. Le partite in singolo non danno punti in classifica e contano solo per le missioni in singolo."
 msgstr "No time limit. Single-player games give no leaderboard points and count only for the single-player missions."
 
-#: src/games/solitaire/SolitaireSolo.tsx:197
-#: src/games/solitaire/SolitaireSolo.tsx:229
+#: src/games/solitaire/SolitaireSolo.tsx:206
+#: src/games/solitaire/SolitaireSolo.tsx:238
 msgid "Abbandona"
 msgstr "Give up"
 
-#: src/games/solitaire/SolitaireSolo.tsx:205
+#: src/games/solitaire/SolitaireSolo.tsx:214
 msgid "Solitario completato!"
 msgstr "Solitaire completed!"
 
 #. placeholder {0}: formatTime(seconds)
 #. placeholder {0}: formatTime(seconds.current)
-#: src/games/solitaire/SolitaireSolo.tsx:208
-#: src/games/sudoku/SudokuLocal.tsx:296
+#: src/games/solitaire/SolitaireSolo.tsx:217
+#: src/games/sudoku/SudokuLocal.tsx:305
 msgid "Tempo: {0}"
 msgstr "Time: {0}"
 
-#: src/games/solitaire/SolitaireSolo.tsx:209
+#: src/games/solitaire/SolitaireSolo.tsx:218
 msgid "{cards, plural, one {# carta sulle scale} other {# carte sulle scale}}"
 msgstr "{cards, plural, one {# card on the foundations} other {# cards on the foundations}}"
 
-#: src/games/solitaire/SolitaireSolo.tsx:218
+#: src/games/solitaire/SolitaireSolo.tsx:227
 msgid "Cambia pescata"
 msgstr "Change draw"
 
-#: src/games/solitaire/SolitaireSolo.tsx:227
+#: src/games/solitaire/SolitaireSolo.tsx:236
 msgid "La partita finisce e conta come persa: non potrai riprenderla."
 msgstr "The game ends and counts as lost: you won't be able to resume it."
 
-#: src/games/solitaire/SolitaireSolo.tsx:228
+#: src/games/solitaire/SolitaireSolo.tsx:237
 msgid "Per continuarla più tardi, esci con la freccia in alto invece di abbandonare: resta salvata finché non giochi a un altro gioco."
 msgstr "To continue it later, leave with the arrow at the top instead of giving up: it stays saved until you play another game."
 
@@ -6085,78 +6109,78 @@ msgstr "You'll need notes and a few more techniques. The game ends at the 3rd mi
 msgid "Schemi per esperti, con tecniche avanzate. Al 3° errore la partita finisce."
 msgstr "Puzzles for experts, with advanced techniques. The game ends at the 3rd mistake."
 
-#: src/games/sudoku/SudokuLocal.tsx:262
+#: src/games/sudoku/SudokuLocal.tsx:271
 msgid "Preparo lo schema…"
 msgstr "Preparing the puzzle…"
 
-#: src/games/sudoku/SudokuLocal.tsx:274
-#: src/games/sudoku/SudokuLocal.tsx:275
+#: src/games/sudoku/SudokuLocal.tsx:283
+#: src/games/sudoku/SudokuLocal.tsx:284
 msgid "Errori"
 msgstr "Mistakes"
 
-#: src/games/sudoku/SudokuLocal.tsx:277
+#: src/games/sudoku/SudokuLocal.tsx:286
 msgid "Tempo"
 msgstr "Time"
 
-#: src/games/sudoku/SudokuLocal.tsx:293
+#: src/games/sudoku/SudokuLocal.tsx:302
 msgid "Sudoku risolto!"
 msgstr "Sudoku solved!"
 
 #. placeholder {0}: state.mistakes
-#: src/games/sudoku/SudokuLocal.tsx:297
+#: src/games/sudoku/SudokuLocal.tsx:306
 msgid "{0, plural, one {Hai fatto # errore} other {Hai fatto # errori}}"
 msgstr "{0, plural, one {You made # mistake} other {You made # mistakes}}"
 
-#: src/games/sudoku/SudokuLocal.tsx:302
+#: src/games/sudoku/SudokuLocal.tsx:311
 msgid "Cambia difficoltà"
 msgstr "Change difficulty"
 
-#: src/games/sudoku/SudokuLocal.tsx:312
+#: src/games/sudoku/SudokuLocal.tsx:321
 msgid "Cancella"
 msgstr "Erase"
 
-#: src/games/sudoku/SudokuLocal.tsx:316
+#: src/games/sudoku/SudokuLocal.tsx:325
 msgid "Matita"
 msgstr "Pencil"
 
-#: src/games/sudoku/SudokuLocal.tsx:317
+#: src/games/sudoku/SudokuLocal.tsx:326
 msgid "ON"
 msgstr "ON"
 
-#: src/games/sudoku/SudokuLocal.tsx:317
+#: src/games/sudoku/SudokuLocal.tsx:326
 msgid "OFF"
 msgstr "OFF"
 
-#: src/games/sudoku/SudokuLocal.tsx:323
+#: src/games/sudoku/SudokuLocal.tsx:332
 msgid "Rivela il numero della casella selezionata"
 msgstr "Reveals the number of the selected cell"
 
-#: src/games/sudoku/SudokuLocal.tsx:323
+#: src/games/sudoku/SudokuLocal.tsx:332
 msgid "Completa un riquadro 3×3 per sbloccare un aiuto"
 msgstr "Complete a 3×3 box to unlock a hint"
 
-#: src/games/sudoku/SudokuLocal.tsx:326
+#: src/games/sudoku/SudokuLocal.tsx:335
 msgid "Aiuto"
 msgstr "Hint"
 
-#: src/games/sudoku/SudokuLocal.tsx:333
+#: src/games/sudoku/SudokuLocal.tsx:342
 msgid "Appunti"
 msgstr "Notes"
 
-#: src/games/sudoku/SudokuLocal.tsx:333
+#: src/games/sudoku/SudokuLocal.tsx:342
 msgid "Numeri"
 msgstr "Numbers"
 
-#: src/games/sudoku/SudokuLocal.tsx:337
+#: src/games/sudoku/SudokuLocal.tsx:346
 msgid "Appunto {d}"
 msgstr "Note {d}"
 
 #. placeholder {0}: state.hints
-#: src/games/sudoku/SudokuLocal.tsx:349
+#: src/games/sudoku/SudokuLocal.tsx:358
 msgid "{0, plural, one {# aiuto disponibile: seleziona una casella e premi Aiuto} other {# aiuti disponibili: seleziona una casella e premi Aiuto}}"
 msgstr "{0, plural, one {# hint available: select a cell and press Hint} other {# hints available: select a cell and press Hint}}"
 
-#: src/games/sudoku/SudokuLocal.tsx:350
+#: src/games/sudoku/SudokuLocal.tsx:359
 msgid "Completa un riquadro 3×3 per sbloccare un aiuto · Punti solo con le missioni"
 msgstr "Complete a 3×3 box to unlock a hint · Points only from missions"
 
@@ -6199,6 +6223,10 @@ msgstr "You win when every cell is right. The timer measures how long you take: 
 #: src/games/sudoku/SudokuRules.tsx:70
 msgid "Una partita interrotta resta salvata e si può continuare più tardi. È un gioco per un giocatore: le partite non danno punti in classifica, che si guadagnano solo con le missioni."
 msgstr "An unfinished game stays saved and can be resumed later. It's a one-player game: games give no leaderboard points, which are earned only through missions."
+
+#: src/games/suspended.ts:47
+msgid "Solitario"
+msgstr "Solitaire"
 
 #: src/games/tris/TrisBoard.tsx:8
 msgid "croce"
@@ -6248,44 +6276,44 @@ msgstr "Three winning rows: horizontal, vertical and diagonal."
 msgid "Se la griglia si riempie senza nessuna fila, la partita finisce in pareggio."
 msgstr "If the grid fills up with no row, the game is a draw."
 
-#: src/marathon/MarathonLocal.tsx:35
-#: src/pages/LocalPage.tsx:19
+#: src/marathon/MarathonLocal.tsx:36
+#: src/pages/LocalPage.tsx:14
 msgid "Modalità non disponibile."
 msgstr "Mode not available."
 
-#: src/marathon/MarathonLocal.tsx:78
+#: src/marathon/MarathonLocal.tsx:80
 #: src/marathon/MarathonPage.tsx:53
 #: src/pages/Home.tsx:73
-#: src/pages/RoomPage.tsx:150
+#: src/pages/RoomPage.tsx:152
 msgid "Maratona"
 msgstr "Marathon"
 
-#: src/marathon/MarathonLocal.tsx:109
-#: src/marathon/MarathonLocal.tsx:144
+#: src/marathon/MarathonLocal.tsx:111
+#: src/marathon/MarathonLocal.tsx:146
 msgid "Sullo stesso dispositivo le partite non assegnano punti né bonus."
 msgstr "Games on the same device give no points or bonus."
 
-#: src/marathon/MarathonLocal.tsx:122
+#: src/marathon/MarathonLocal.tsx:124
 #: src/marathon/MarathonRoom.tsx:130
 msgid "{name} vince la maratona!"
 msgstr "{name} wins the marathon!"
 
-#: src/marathon/MarathonLocal.tsx:122
+#: src/marathon/MarathonLocal.tsx:124
 #: src/marathon/MarathonRoom.tsx:130
 msgid "Maratona in parità"
 msgstr "The marathon is a draw"
 
-#: src/marathon/MarathonLocal.tsx:130
+#: src/marathon/MarathonLocal.tsx:132
 #: src/marathon/MarathonRoom.tsx:146
 msgid "Nuova maratona"
 msgstr "New marathon"
 
-#: src/marathon/MarathonLocal.tsx:135
+#: src/marathon/MarathonLocal.tsx:137
 #: src/marathon/MarathonRoom.tsx:117
 msgid "Prossima partita: {game}"
 msgstr "Next game: {game}"
 
-#: src/marathon/MarathonLocal.tsx:135
+#: src/marathon/MarathonLocal.tsx:137
 #: src/marathon/MarathonRoom.tsx:73
 msgid "Inizia con {game}"
 msgstr "Start with {game}"
@@ -6782,75 +6810,71 @@ msgstr "Win"
 msgid "Sconfitta"
 msgstr "Loss"
 
-#: src/pages/RoomPage.tsx:32
+#: src/pages/RoomPage.tsx:33
 msgid "Entra nella stanza"
 msgstr "Join the room"
 
-#: src/pages/RoomPage.tsx:78
+#: src/pages/RoomPage.tsx:80
 msgid "Gioca con me! Stanza {code}"
 msgstr "Play with me! Room {code}"
 
-#: src/pages/RoomPage.tsx:89
+#: src/pages/RoomPage.tsx:91
 msgid "Connessione alla stanza…"
 msgstr "Connecting to the room…"
 
-#: src/pages/RoomPage.tsx:91
+#: src/pages/RoomPage.tsx:93
 msgid "Cambia nome"
 msgstr "Change name"
 
-#: src/pages/RoomPage.tsx:93
-msgid "Torna indietro"
-msgstr "Go back"
-
-#: src/pages/RoomPage.tsx:120
+#: src/pages/RoomPage.tsx:122
 msgid "{pts, plural, one {+# punto} other {+# punti}}"
 msgstr "{pts, plural, one {+# point} other {+# points}}"
 
 #. placeholder {0}: w.length
-#: src/pages/RoomPage.tsx:125
+#: src/pages/RoomPage.tsx:127
 msgid "{0, plural, one {Ha vinto {names}} other {Hanno vinto {names}}}"
 msgstr "{0, plural, one {{names} won} other {{names} won}}"
 
-#: src/pages/RoomPage.tsx:137
+#: src/pages/RoomPage.tsx:139
 msgid "Non ci sono più abbastanza giocatori per la rivincita."
 msgstr "There aren't enough players left for a rematch."
 
-#: src/pages/RoomPage.tsx:161
+#: src/pages/RoomPage.tsx:163
 msgid "Apri lo schermo spettatore"
 msgstr "Open the spectator screen"
 
-#: src/pages/RoomPage.tsx:169
+#: src/pages/RoomPage.tsx:171
 msgid "Connessione persa, riconnessione…"
 msgstr "Connection lost, reconnecting…"
 
-#: src/pages/RoomPage.tsx:179
+#: src/pages/RoomPage.tsx:181
 #: src/pages/WatchPage.tsx:109
 msgid "Host"
 msgstr "Host"
 
-#: src/pages/RoomPage.tsx:180
+#: src/pages/RoomPage.tsx:182
 msgid "Squadra {n}"
 msgstr "Team {n}"
 
-#: src/pages/RoomPage.tsx:187
+#: src/pages/RoomPage.tsx:189
 msgid "In attesa…"
 msgstr "Waiting…"
 
 #. placeholder {0}: room.spectators
-#: src/pages/RoomPage.tsx:192
+#: src/pages/RoomPage.tsx:194
 msgid "{0, plural, one {# schermo spettatore} other {# schermi spettatore}}"
 msgstr "{0, plural, one {# spectator screen} other {# spectator screens}}"
 
-#: src/pages/RoomPage.tsx:215
+#: src/pages/RoomPage.tsx:217
 msgid "Inizia la partita"
 msgstr "Start the game"
 
-#: src/pages/RoomPage.tsx:217
+#: src/pages/RoomPage.tsx:219
 #: src/pages/WatchPage.tsx:50
 msgid "In attesa che l'host avvii la partita…"
 msgstr "Waiting for the host to start the game…"
 
-#: src/pages/RoomPage.tsx:221
+#: src/pages/RoomPage.tsx:223
 msgid "Condividi il codice <0>{code}</0> per invitare qualcuno."
 msgstr "Share the code <0>{code}</0> to invite someone."
 
