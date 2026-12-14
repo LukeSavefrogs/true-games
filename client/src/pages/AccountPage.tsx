@@ -1,5 +1,5 @@
 import { t, plural, ph } from '@lingui/core/macro';
-import type { Account, MissionStatus, MsgParams, PlayerStats } from '@veroplay/shared';
+import { levelFor, type Account, type MissionStatus, type MsgParams, type PlayerStats } from '@veroplay/shared';
 import { LogOut, Pencil, Trophy, UserRound } from 'lucide-react';
 import { useCallback, useEffect, useRef, useState, type FormEvent } from 'react';
 import { useNavigate } from 'react-router';
@@ -8,6 +8,8 @@ import { AvatarPicker } from '../components/AvatarPicker';
 import { LanguageChoice } from '../components/LanguagePicker';
 import { LevelBar } from '../components/Level';
 import { Missions } from '../components/Missions';
+import { PlayerTitle } from '../components/PlayerTitle';
+import { RewardPicker } from '../components/RewardPicker';
 import { PasswordInput } from '../components/PasswordInput';
 import { findGame } from '../games';
 import { locale, tError, tr } from '../i18n';
@@ -83,13 +85,14 @@ function Profile({ account }: { account: Account }) {
       <section className="card profile-card">
         <div className="profile-cover" />
         <div className="profile-head">
-          <Avatar id={account.avatar} name={account.username} size={88} />
+          <Avatar id={account.avatar} name={account.username} size={88} frame={account.frame} />
           <h1 className="profile-name">
             {account.username}
             <button className="icon-btn" aria-label={t`Cambia nome utente`} onClick={() => setEditing(true)}>
               <Pencil size={16} />
             </button>
           </h1>
+          <PlayerTitle id={account.title} className="profile-title" />
           <p className="muted">
             {!stats
               ? '\u00a0'
@@ -129,6 +132,8 @@ function Profile({ account }: { account: Account }) {
       <Missions missions={missions} onReload={() => void load()} />
 
       <AvatarPicker username={account.username} current={account.avatar} progress={stats?.progress ?? null} />
+
+      <RewardPicker account={account} level={stats ? levelFor(stats.total.points) : null} />
 
       <LanguageSection />
 
