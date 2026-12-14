@@ -57,6 +57,13 @@
       "when": 1797170543108,
       "tag": "0007_add_mission_rewards",
       "breakpoints": true
+    },
+    {
+      "idx": 8,
+      "version": "6",
+      "when": 1797266620417,
+      "tag": "0008_add_solo_results",
+      "breakpoints": true
     }
   ]
 }

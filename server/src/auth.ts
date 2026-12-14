@@ -96,7 +96,7 @@ function validate(body: Record<string, unknown>) {
  * Counts events per key in a fixed time window. Callers hit before their
  * first await, so parallel requests can't all pass the check.
  */
-function limiter(max: number, windowMs: number) {
+export function limiter(max: number, windowMs: number) {
   const hits = new Map<string, { count: number; since: number }>();
   setInterval(() => {
     for (const [key, h] of hits) if (Date.now() - h.since > windowMs) hits.delete(key);

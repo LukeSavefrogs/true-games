@@ -17,6 +17,18 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   Optional background music. An "Audio" section in the profile turns
   effects and music on or off, with their volume, and a speaker in the
   top bar mutes everything.
+- Single-player missions: a new **Single-player** tab in the profile's
+  missions, with permanent milestones for Snake (games, play time, fruits
+  eaten in total and in one game, also at hard speed), worth 10 to 150
+  bonus points by difficulty. Games played offline count once the
+  connection is back.
+
+### Changed
+
+- Snake: from the 25th fruit eaten the walls are no longer deadly, the
+  snake goes through them and comes back in on the opposite side; from
+  then on you lose only by hitting its own body. No notice appears: the
+  frame of the arena slowly turns dashed.
 
 ## [0.2.0] - 2026-12-14
 
