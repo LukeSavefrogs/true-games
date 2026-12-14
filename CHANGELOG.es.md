@@ -110,6 +110,10 @@ y este proyecto sigue el [Versionado Semántico](https://semver.org/lang/es/spec
 
 ### Corregido
 
+- Tocar el mensaje "Te toca" pasaba el toque al tablero de debajo
+  (en Batalla Naval disparaba). Ahora un toque en el mensaje solo lo
+  cierra, en todos los juegos; los toques alrededor siguen llegando
+  al juego.
 - El ahorcado en el móvil: las palabras largas ya no ensanchan la
   página ni dejan una franja vacía a la derecha. Las letras se encogen
   para caber, y una palabra demasiado larga incluso así pasa a la
