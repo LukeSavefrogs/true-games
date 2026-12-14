@@ -28,7 +28,7 @@ export function FarkleRules() {
         play={
           <>
             <p>
-              {t`Si gioca in 2 o in 4. Nel tuo turno lanci i 6 dadi, poi metti da parte almeno un dado (o una combinazione) che fa punti. A quel punto scegli:`}
+              {t`Si gioca da 2 a 4. Nel tuo turno lanci i 6 dadi, poi metti da parte almeno un dado (o una combinazione) che fa punti. A quel punto scegli:`}
             </p>
             <ul>
               <li>

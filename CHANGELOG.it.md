@@ -11,7 +11,7 @@ e questo progetto segue il [Versionamento Semantico](https://semver.org/lang/it/
 
 ### Aggiunto
 
-- Nuovo gioco: Farkle, il gioco di dadi per 2 o 4 giocatori, online o
+- Nuovo gioco: Farkle, il gioco di dadi da 2 a 4 giocatori, online o
   sullo stesso dispositivo, anche contro il computer (tre livelli, fino
   a tre avversari). Lanci sei dadi, metti da parte quelli che fanno
   punti e scegli se mettere in banca i punti o rilanciare, rischiando

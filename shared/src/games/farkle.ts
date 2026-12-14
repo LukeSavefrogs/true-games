@@ -249,14 +249,10 @@ function keep(s: FarkleState, picks: number[], then: 'roll' | 'bank', now: numbe
 
 const fail = (error: string): MoveCheck<FarkleMove> => ({ ok: false, error });
 
-export const farklePlayersError = (count: number) =>
-  count === 2 || count === 4 ? null : msg('Farkle si gioca in 2 o in 4');
-
 export const farkle: TurnBasedGame<FarkleState, FarkleMove> = {
   id: 'farkle',
   minPlayers: 2,
   maxPlayers: 4,
-  checkPlayers: farklePlayersError,
   options: FARKLE_OPTIONS,
 
   setup(players, options?: GameOptions) {

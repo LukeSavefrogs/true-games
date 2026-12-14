@@ -11,7 +11,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Added
 
-- New game: Farkle, the dice game for 2 or 4 players, online or on
+- New game: Farkle, the dice game for 2 to 4 players, online or on
   the same device, also against the computer (three levels, up to three
   opponents). Roll six dice, set aside the ones that score and choose
   whether to bank the points or roll again, risking a Farkle. Hot Dice,

@@ -151,10 +151,8 @@ describe('farkle turns', () => {
     expect(s.banked).toEqual([150, 0]);
   });
 
-  it('only accepts 2 or 4 players', () => {
-    expect(farkle.checkPlayers!(2)).toBeNull();
-    expect(farkle.checkPlayers!(4)).toBeNull();
-    expect(farkle.checkPlayers!(3)).not.toBeNull();
+  it('is played by 2 to 4 players', () => {
+    expect([farkle.minPlayers, farkle.maxPlayers]).toEqual([2, 4]);
   });
 });
 

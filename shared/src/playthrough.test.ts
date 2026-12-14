@@ -139,7 +139,7 @@ const cases = [
   } satisfies Case<MemoryState>,
   {
     game: farkle,
-    players: [2, 4],
+    players: [2, 3, 4],
     options: [{}, { mode: 'classic' }, { timer: 'turn20' }],
     cpu: (s: FarkleState) => farkleCpuMove(s, (['facile', 'media', 'difficile'] as FarkleLevel[])[s.turn % 3]),
   } satisfies Case<FarkleState>,

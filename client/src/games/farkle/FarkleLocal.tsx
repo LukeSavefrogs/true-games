@@ -34,7 +34,7 @@ export function FarkleLocal({ mode }: { mode: LocalMode }) {
   const vsCpu = mode === 'cpu';
   const [options, setOptions] = useState<GameOptions>(() => defaultOptions(FARKLE_OPTIONS));
   const [level, setLevel] = useState<FarkleLevel>('media');
-  const [players, setPlayers] = useState<2 | 4>(2);
+  const [players, setPlayers] = useState<2 | 3 | 4>(2);
   const [playing, setPlaying] = useState(false);
 
   if (!playing) {
@@ -43,13 +43,9 @@ export function FarkleLocal({ mode }: { mode: LocalMode }) {
         <div className="card stack center">
           <h2>{vsCpu ? t`Allenamento contro il computer` : t`Partita sullo stesso dispositivo`}</h2>
           <div className="segmented" role="group" aria-label={t`Giocatori`}>
-            {([2, 4] as const).map((n) => (
+            {([2, 3, 4] as const).map((n) => (
               <button key={n} className={n === players ? 'active' : ''} onClick={() => setPlayers(n)}>
-                {vsCpu
-                  ? n === 2
-                    ? t`1 contro 1`
-                    : t`Tu e 3 computer`
-                  : t`${ph({ n })} giocatori`}
+                {vsCpu ? (n === 2 ? t`1 contro 1` : t`Tu e ${ph({ cpus: n - 1 })} computer`) : t`${ph({ n })} giocatori`}
               </button>
             ))}
           </div>

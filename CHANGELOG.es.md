@@ -11,7 +11,7 @@ y este proyecto sigue el [Versionado Semántico](https://semver.org/lang/es/spec
 
 ### Añadido
 
-- Nuevo juego: Farkle, el juego de dados para 2 o 4 jugadores, en línea
+- Nuevo juego: Farkle, el juego de dados de 2 a 4 jugadores, en línea
   o en el mismo dispositivo, también contra el ordenador (tres niveles,
   hasta tres rivales). Tiras seis dados, apartas los que puntúan y
   eliges si guardar los puntos o volver a tirar, arriesgándote a un
