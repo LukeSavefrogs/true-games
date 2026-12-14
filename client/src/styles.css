@@ -413,6 +413,7 @@ main:has(.reactions) { padding-bottom: 5rem; }
   margin-left: auto; min-width: 20px; height: 20px; padding: 0 6px; display: grid; place-items: center;
   border-radius: 999px; font-size: 0.75rem; font-weight: 800; background: var(--accent-2); color: var(--on-accent);
 }
+.account-version { margin-left: auto; font-size: 0.78rem; color: var(--muted); font-variant-numeric: tabular-nums; }
 .account-setting { display: flex; flex-direction: column; gap: 0.4rem; padding: 0.5rem 0.65rem; }
 .account-setting .segmented { margin-bottom: 0; flex-wrap: nowrap; }
 .account-setting .segmented button { min-height: 2.25rem; padding: 0.4rem 0.5rem; font-weight: 600; }
@@ -784,6 +785,7 @@ body:has(.reactions) .toasts { bottom: calc(5.5rem + env(safe-area-inset-bottom)
 @keyframes timer-pulse { 50% { transform: scale(1.08); } }
 
 /* What's new (changelog) */
+.changelog-current { font-size: 0.9rem; margin-top: -0.5rem; }
 .changelog-release h2 { margin-top: 0; }
 .changelog-release time { display: block; font-size: 0.9rem; margin-top: -0.3rem; }
 .changelog-release h3 { font-size: 1rem; margin: 1rem 0 0.3rem; color: var(--accent); }

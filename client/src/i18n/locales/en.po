@@ -2085,17 +2085,17 @@ msgid "Amici"
 msgstr "Friends"
 
 #: src/components/AccountMenu.tsx:69
-#: src/pages/ChangelogPage.tsx:45
+#: src/pages/ChangelogPage.tsx:47
 msgid "Novità"
 msgstr "What's new"
 
-#: src/components/AccountMenu.tsx:72
+#: src/components/AccountMenu.tsx:73
 #: src/components/LanguagePicker.tsx:24
 #: src/pages/AccountPage.tsx:159
 msgid "Lingua"
 msgstr "Language"
 
-#: src/components/AccountMenu.tsx:76
+#: src/components/AccountMenu.tsx:77
 #: src/components/ThemeChoice.tsx:17
 msgid "Tema"
 msgstr "Theme"
@@ -2351,7 +2351,7 @@ msgstr "Progress towards level {next}"
 #: src/components/LoadingScreen.tsx:28
 #: src/components/Missions.tsx:84
 #: src/pages/AccountPage.tsx:26
-#: src/pages/ChangelogPage.tsx:51
+#: src/pages/ChangelogPage.tsx:54
 msgid "Caricamento…"
 msgstr "Loading…"
 
@@ -7152,20 +7152,24 @@ msgstr "Create account"
 msgid "I punti già fatti su questo dispositivo passano al tuo account."
 msgstr "Points already scored on this device move to your account."
 
-#: src/pages/ChangelogPage.tsx:47
+#: src/pages/ChangelogPage.tsx:49
 msgid "Cosa è cambiato nel sito, dalle modifiche più recenti."
 msgstr "What changed on the site, latest changes first."
 
-#: src/pages/ChangelogPage.tsx:49
+#: src/pages/ChangelogPage.tsx:50
+msgid "Stai usando la versione {version}."
+msgstr "You are using version {version}."
+
+#: src/pages/ChangelogPage.tsx:52
 msgid "Impossibile caricare le novità. Riprova più tardi."
 msgstr "Couldn't load what's new. Try again later."
 
 #. placeholder {0}: release.version
-#: src/pages/ChangelogPage.tsx:55
+#: src/pages/ChangelogPage.tsx:58
 msgid "Versione {0}"
 msgstr "Version {0}"
 
-#: src/pages/ChangelogPage.tsx:55
+#: src/pages/ChangelogPage.tsx:58
 msgid "Ultime novità"
 msgstr "Latest changes"
 
