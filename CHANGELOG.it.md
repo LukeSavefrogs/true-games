@@ -11,6 +11,12 @@ e questo progetto segue il [Versionamento Semantico](https://semver.org/lang/it/
 
 ### Aggiunto
 
+- Snake: missioni proprie, separate da quelle del profilo e senza punti
+  (partite giocate, frutti in totale e in una partita, resistere 2
+  minuti, 30 frutti alla velocità difficile…), ognuna sblocca una skin
+  per il serpente. Dieci skin da conquistare (Corallo, Oceano, Lavanda,
+  Ape, Tigre, Notte stellata, Drago, Fantasma, Arcobaleno, Oro), da
+  scegliere con il nuovo pulsante "Skin".
 - Nuovo gioco: Farkle, il gioco di dadi da 2 a 4 giocatori, online o
   sullo stesso dispositivo, anche contro il computer (tre livelli, fino
   a tre avversari). Lanci sei dadi, metti da parte quelli che fanno
