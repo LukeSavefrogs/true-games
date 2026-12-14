@@ -14,20 +14,25 @@ import {
   type SnakeSpeed,
   type SnakeState,
 } from '@veroplay/shared';
-import { ChevronDown, ChevronLeft, ChevronRight, ChevronUp, Trophy } from 'lucide-react';
+import { ChevronDown, ChevronLeft, ChevronRight, ChevronUp, Palette, Trophy } from 'lucide-react';
 import { useCallback, useEffect, useLayoutEffect, useRef, useState, type TouchEvent } from 'react';
 import { playSound } from '../../audio';
 import { MuteButton } from '../../components/AudioSettings';
 import { EndScreen } from '../../components/EndScreen';
-import { tr } from '../../i18n';
+import { listNames, tr } from '../../i18n';
 import { reportSolo } from '../../net/solo';
+import { addSnakeGame, newlyDone, parseSnakeStats, unlockedSkins, type SnakeStats } from './missions';
 import { FRUIT_ICONS, SnakeBoard } from './SnakeBoard';
+import { SnakeCollection } from './SnakeCollection';
+import { DEFAULT_SNAKE_SKIN, findSnakeSkin, SNAKE_SKINS, type SnakeSkinId } from './skins';
 import './snake.css';
 
 type Controls = 'swipe' | 'buttons';
 
 const RECORD_KEY = 'veroplay:snake-record';
 const CONTROLS_KEY = 'veroplay:snake-controls';
+const STATS_KEY = 'veroplay:snake-stats';
+const SKIN_KEY = 'veroplay:snake-skin';
 
 const SPEED_NAMES: Record<SnakeSpeed, MessageDescriptor> = {
   classic: msg`Classica`,
@@ -63,10 +68,41 @@ const dialogOpen = () => document.querySelector('dialog[open]') !== null;
 const readNumber = (key: string) => Number(localStorage.getItem(key)) || 0;
 const readControls = (): Controls => (localStorage.getItem(CONTROLS_KEY) === 'buttons' ? 'buttons' : 'swipe');
 
+/** The game's mission stats; the first time, the record kept before missions existed counts as a best score. */
+function readStats(): SnakeStats {
+  const raw = localStorage.getItem(STATS_KEY);
+  const stats = parseSnakeStats(raw);
+  if (raw === null) stats.best.classic = readNumber(RECORD_KEY);
+  return stats;
+}
+
+/** The chosen skin, if it's still unlocked. */
+function readSkin(stats: SnakeStats): SnakeSkinId {
+  const saved = localStorage.getItem(SKIN_KEY);
+  const skin = SNAKE_SKINS.find((s) => s.id === saved)?.id;
+  return skin && unlockedSkins(stats).has(skin) ? skin : DEFAULT_SNAKE_SKIN;
+}
+
 export function SnakeLocal() {
   const [speed, setSpeed] = useState<SnakeSpeed>('classic');
   const [controls, setControls] = useState<Controls>(readControls);
   const [playing, setPlaying] = useState(false);
+  const [stats, setStats] = useState(readStats);
+  const [skin, setSkin] = useState(() => readSkin(stats));
+
+  const changeSkin = (s: SnakeSkinId) => {
+    localStorage.setItem(SKIN_KEY, s);
+    setSkin(s);
+  };
+
+  /** Saves a finished game; returns the skins it unlocked. */
+  const finish = (game: { speed: SnakeSpeed; eaten: number; seconds: number }) => {
+    const before = readStats();
+    const after = addSnakeGame(before, game);
+    localStorage.setItem(STATS_KEY, JSON.stringify(after));
+    setStats(after);
+    return newlyDone(before, after).map((m) => m.skin);
+  };
 
   const changeControls = (c: Controls) => {
     localStorage.setItem(CONTROLS_KEY, c);
@@ -89,6 +125,7 @@ export function SnakeLocal() {
           <p className="hint">{tr(SPEED_HINTS[speed])}</p>
           <p className="hint">{t`Comandi`}</p>
           <ControlsSwitch value={controls} onChange={changeControls} />
+          <SnakeCollection stats={stats} skin={skin} onSkin={changeSkin} />
           <button
             className="btn primary"
             onClick={() => setPlaying(true)}
@@ -99,7 +136,16 @@ export function SnakeLocal() {
       </div>
     );
   }
-  return <SnakeGame speed={speed} controls={controls} onControls={changeControls} onChange={() => setPlaying(false)} />;
+  return (
+    <SnakeGame
+      speed={speed}
+      controls={controls}
+      skin={skin}
+      onControls={changeControls}
+      onFinish={finish}
+      onChange={() => setPlaying(false)}
+    />
+  );
 }
 
 function ControlsSwitch({ value, onChange }: { value: Controls; onChange: (c: Controls) => void }) {
@@ -118,11 +164,14 @@ function ControlsSwitch({ value, onChange }: { value: Controls; onChange: (c: Co
 interface GameProps {
   speed: SnakeSpeed;
   controls: Controls;
+  skin: SnakeSkinId;
   onControls: (c: Controls) => void;
+  /** Saves a finished game for the missions; returns the skins it unlocked. */
+  onFinish: (game: { speed: SnakeSpeed; eaten: number; seconds: number }) => SnakeSkinId[];
   onChange: () => void;
 }
 
-function SnakeGame({ speed, controls, onControls, onChange }: GameProps) {
+function SnakeGame({ speed, controls, skin, onControls, onFinish, onChange }: GameProps) {
   const [state, setState] = useState<SnakeState>(() => snakeSetup(SNAKE_COLS));
   const current = useRef(state);
   /** Turns asked but not made yet, so quick double turns aren't lost. */
@@ -134,6 +183,10 @@ function SnakeGame({ speed, controls, onControls, onChange }: GameProps) {
   startedRef.current = started;
   const [record, setRecord] = useState(() => readNumber(RECORD_KEY));
   const [newRecord, setNewRecord] = useState(false);
+  /** Skins unlocked by the game just ended. */
+  const [newSkins, setNewSkins] = useState<SnakeSkinId[]>([]);
+  const finishRef = useRef(onFinish);
+  finishRef.current = onFinish;
 
   const arena = useRef<HTMLDivElement>(null);
   const foot = useRef<HTMLDivElement>(null);
@@ -207,7 +260,9 @@ function SnakeGame({ speed, controls, onControls, onChange }: GameProps) {
       played.current += stepMs;
       show(next);
       if (next.over) {
-        reportSolo({ gameId: 'snake', level: speed, won: false, score: next.eaten, seconds: Math.round(played.current / 1000) });
+        const seconds = Math.round(played.current / 1000);
+        reportSolo({ gameId: 'snake', level: speed, won: false, score: next.eaten, seconds });
+        setNewSkins(finishRef.current({ speed, eaten: next.eaten, seconds }));
         const best = readNumber(RECORD_KEY);
         if (next.eaten > best) {
           localStorage.setItem(RECORD_KEY, String(next.eaten));
@@ -227,6 +282,7 @@ function SnakeGame({ speed, controls, onControls, onChange }: GameProps) {
     queue.current = [];
     played.current = 0;
     setNewRecord(false);
+    setNewSkins([]);
     startedRef.current = false;
     setStarted(false);
     show(snakeSetup(current.current.rows));
@@ -270,7 +326,7 @@ function SnakeGame({ speed, controls, onControls, onChange }: GameProps) {
         onTouchMove={onTouchMove}
         onTouchEnd={() => (touch.current = null)}
       >
-        <SnakeBoard state={state} glideMs={started && !state.over ? stepMs : 0} />
+        <SnakeBoard state={state} glideMs={started && !state.over ? stepMs : 0} skin={skin} />
         {state.over && (
           <div className="snake-end">
             <EndScreen
@@ -279,6 +335,13 @@ function SnakeGame({ speed, controls, onControls, onChange }: GameProps) {
               detail={plural(state.eaten, { one: 'Hai mangiato # frutto', other: 'Hai mangiato # frutti' })}
               onRematch={restart}
             >
+              {newSkins.length > 0 && (
+                <p className="snake-unlocked">
+                  <Palette size={16} aria-hidden />{' '}
+                  {plural(newSkins.length, { one: 'Nuova skin sbloccata', other: 'Nuove skin sbloccate' })}:{' '}
+                  <b>{listNames(newSkins.map((id) => tr(findSnakeSkin(id).name)))}</b>
+                </p>
+              )}
               <button className="btn" onClick={onChange}>
                 {t`Cambia velocità`}
               </button>
