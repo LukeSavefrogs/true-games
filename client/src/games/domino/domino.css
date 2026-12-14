@@ -88,7 +88,8 @@
 .dm-hand-tile.picked { transform: translateY(-14px); outline-color: var(--accent); }
 
 /* Summary */
-.dm-overlay { position: fixed; inset: 0; z-index: 40; display: grid; place-items: center; padding: 1rem; background: rgb(45 40 67 / 0.5); }
+/* Above the end screen (40): the summary is read first, then closed to see the result. */
+.dm-overlay { position: fixed; inset: 0; z-index: 41; display: grid; place-items: center; padding: 1rem; background: rgb(45 40 67 / 0.5); }
 .dm-summary { width: min(100%, 440px); margin: 0; max-height: 92vh; overflow: auto; }
 .dm-headline { margin: 0; text-align: center; }
 .dm-left-hands { list-style: none; margin: 0; padding: 0; display: grid; gap: 0.4rem; }

@@ -74,7 +74,7 @@ function DominoLocalGame({ ids, rules, onChange }: { ids: PlayerId[]; rules: Gam
   const name = (seat: number) => nameOf(state.players[seat]);
   const current = dominoCurrent(state);
   const view = dominoView(state, 'tu');
-  const summary = useSummary(view.summary, true);
+  const summary = useSummary(view.summary, true, state.winners !== null);
   const settling = useTurnGap(view.turn);
 
   function advance(next: DominoState) {
@@ -143,7 +143,7 @@ function DominoLocalGame({ ids, rules, onChange }: { ids: PlayerId[]; rules: Gam
         />
       )}
       {summary.open && <SummaryDialog view={view} name={name} onClose={closeSummary} />}
-      {result && !summary.open && <LocalEnd result={result} name={nameOf} you="tu" onRematch={rematch} />}
+      {result && <LocalEnd result={result} name={nameOf} you="tu" onRematch={rematch} />}
       <button className="btn" onClick={onChange}>
         {t`Cambia avversari o regole`}
       </button>

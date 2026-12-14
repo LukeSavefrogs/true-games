@@ -20,6 +20,7 @@ import { Layers } from 'lucide-react';
 import { useEffect, useLayoutEffect, useRef, useState } from 'react';
 import { playSound, useOnIncrease } from '../../audio';
 import { useTurnGap } from '../../components/cards/turnGap';
+import { useEndDetails } from '../../components/endDetails';
 import { TimerChip, useCountdown } from '../../components/TimerChip';
 import { listNames } from '../../i18n';
 import { TileBack, TileShape, TileSvg, tileName } from './DominoTile';
@@ -273,11 +274,25 @@ function LastMove({ view, name }: { view: DominoView; name: (seat: number) => st
   );
 }
 
-/** Shows the summary when a hand ends; tap to hide it. */
-export function useSummary(summary: DominoSummary | null, showCurrent: boolean) {
+/**
+ * Shows the summary when a hand ends; tap to hide it. When the game is over the
+ * result comes first, and its "Dettagli" button opens the last summary.
+ */
+export function useSummary(summary: DominoSummary | null, showCurrent: boolean, over: boolean) {
   const key = summary ? `${summary.round}|${summary.scores.join()}|${summary.pips.join()}` : null;
   const [seen, setSeen] = useState<string | null>(showCurrent ? null : key);
-  return { open: key !== null && key !== seen, close: () => setSeen(key) };
+  const [details, setDetails] = useState(false);
+  useEffect(() => {
+    if (!over) setDetails(false);
+  }, [over]);
+  useEndDetails(over && key !== null ? () => setDetails(true) : null);
+  return {
+    open: over ? details : key !== null && key !== seen,
+    close: () => {
+      setSeen(key);
+      setDetails(false);
+    },
+  };
 }
 
 export function SummaryDialog({ view, name, onClose }: { view: DominoView; name: (seat: number) => string; onClose: () => void }) {

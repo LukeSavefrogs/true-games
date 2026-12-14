@@ -11,7 +11,9 @@ export function DominoOnline({ room, me, sendMove }: OnlineGameProps) {
 }
 
 function DominoOnlineGame({ view, room, me, sendMove }: OnlineGameProps & { view: DominoView }) {
-  const summary = useSummary(view.summary, view.winners !== null);
+  const over = view.winners !== null;
+  // Spectators have no end screen (and no "Dettagli"), so they get the last summary at once.
+  const summary = useSummary(view.summary, over, over && me !== null);
   const nameOf = (id: string) => room.players.find((p) => p.id === id)?.name ?? '?';
   const name = (seat: number) => nameOf(view.players[seat]);
   const current = dominoCurrent(view);
