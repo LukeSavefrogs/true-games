@@ -1,42 +1,77 @@
-import type { Ack, PlayerId, Reaction, RoomView } from '@veroplay/shared';
+import type { Ack, GameOptions, PlayerId, Reaction, RoomView } from '@veroplay/shared';
 import { useCallback, useEffect, useState } from 'react';
 import { tError } from '../i18n';
 import { request, socket } from './socket';
+import { getSeated, saveSeated } from './storage';
 import { useReactions } from './useReactions';
+
+/**
+ * After a server update the room may reach the new server a little after the
+ * player does (the old one saves it when it stops): keep asking for so long.
+ */
+const UPDATE_RETRY_MS = 3_000;
+const UPDATE_WAIT_MS = 2 * 60_000;
+/** Errors of a room on its way: not saved by the old server yet, or the old one is stopping. */
+const MOVING = ['Stanza non trovata', 'Server in aggiornamento, riprova tra poco'];
 
 export function useRoom(code: string, name: string) {
   const [room, setRoom] = useState<RoomView | null>(null);
   const [me, setMe] = useState<PlayerId | null>(null);
   const [error, setError] = useState<string | null>(null);
   const [connected, setConnected] = useState(socket.connected);
+  /** The server is being updated: the game resumes on the new one. */
+  const [updating, setUpdating] = useState(false);
   const reactions = useReactions(code);
 
   useEffect(() => {
     const onUpdate = (r: RoomView) => {
       if (r.code === code) setRoom(r);
     };
+    // Seated here before, maybe in another tab or before a reload.
+    let joined = getSeated() === code.toUpperCase();
+    /** Until when a room not found may still be on its way (after an update). */
+    let waitUntil = 0;
+    let retry: ReturnType<typeof setTimeout> | undefined;
     // On (re)connect, rejoin the room.
     const join = async () => {
+      clearTimeout(retry);
       setConnected(true);
       const res = await request((s) => s.emitWithAck('room:join', { code, name }));
       if (res.ok) {
+        joined = true;
+        saveSeated(res.code);
+        waitUntil = 0;
         setMe(res.you);
         setError(null);
-      } else {
-        setError(tError(res));
+        setUpdating(false);
+        return;
       }
+      // Seated here before: the room is likely still moving to the new server.
+      if (joined && MOVING.includes(res.error)) {
+        waitUntil ||= Date.now() + UPDATE_WAIT_MS;
+        if (Date.now() < waitUntil) {
+          retry = setTimeout(join, UPDATE_RETRY_MS);
+          return;
+        }
+      }
+      setUpdating(false);
+      setError(tError(res));
     };
     const onDisconnect = () => setConnected(false);
+    const onRestarting = () => setUpdating(true);
     socket.on('room:update', onUpdate);
     socket.on('connect', join);
     socket.on('disconnect', onDisconnect);
+    socket.on('server:restarting', onRestarting);
     if (socket.connected) join();
     else socket.connect();
 
     return () => {
+      clearTimeout(retry);
       socket.off('room:update', onUpdate);
       socket.off('connect', join);
       socket.off('disconnect', onDisconnect);
+      socket.off('server:restarting', onRestarting);
     };
   }, [code, name]);
 
@@ -53,7 +88,10 @@ export function useRoom(code: string, name: string) {
     if (socket.connected) socket.volatile.emit('game:move', move);
   }, []);
 
-  const pick = useCallback((gameId: string) => run((s) => s.emitWithAck('marathon:pick', { gameId })), [run]);
+  const pick = useCallback(
+    (gameId: string, options?: GameOptions) => run((s) => s.emitWithAck('marathon:pick', { gameId, options })),
+    [run],
+  );
 
   const setOptions = useCallback((options: unknown) => run((s) => s.emitWithAck('room:options', { options })), [run]);
 
@@ -62,5 +100,5 @@ export function useRoom(code: string, name: string) {
     void request((s) => s.emitWithAck('room:react', { reaction }));
   }, []);
 
-  return { room, me, error, connected, reactions, start, sendMove, streamMove, setOptions, react, pick };
+  return { room, me, error, connected, updating, reactions, start, sendMove, streamMove, setOptions, react, pick };
 }

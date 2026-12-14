@@ -11,21 +11,32 @@ e questo progetto segue il [Versionamento Semantico](https://semver.org/lang/it/
 
 ### Aggiunto
 
+- **Domino**: in 2 o in 4, tutti contro tutti o a coppie, online o contro
+  il computer, con le tessere giocabili evidenziate e una mano singola o
+  una partita a 50 o 100.
+- **Aggiornamenti del server**: le partite in corso vengono salvate e
+  riprendono da sole dopo un aggiornamento.
+- **Missioni più difficili**: missioni in singolo legate a un livello di
+  difficoltà, con premi maggiori; le partite a un livello inferiore non
+  contano.
 - **Dama Italiana**: online, sullo stesso dispositivo o contro il
   computer, con presa obbligatoria o facoltativa e tempo limite a scelta.
 - **Maratona**: una serie al meglio di 3 o di 5 giochi diversi tra due
-  giocatori, scelti a turno, sullo stesso dispositivo o online, con un
-  bonus per chi vince.
+  giocatori, scelti a turno (online, con le loro regole), sullo stesso
+  dispositivo o online, con un bonus per chi vince.
 - **Solitario Sfida**: una gara a Klondike in due con lo stesso mazzo,
-  online o contro il computer, a tempo o fino a completare le 4 scale.
-  Si gioca anche da soli, pescando 1 o 3 carte, con missioni proprie.
+  online o contro il computer, a tempo o fino a completare le 4 scale. Si
+  gioca anche da soli, pescando 1 o 3 carte, con missioni proprie.
 - **Skin di Snake**: dieci skin per il serpente, ognuna sbloccata da una
   missione propria di Snake (senza punti), da scegliere con il nuovo
   pulsante "Skin".
-- **Farkle**: nuovo gioco di dadi da 2 a 4 giocatori, online, sullo
-  stesso dispositivo o contro il computer. Incassa i punti o tira ancora
+- **Farkle**: nuovo gioco di dadi da 2 a 4 giocatori, online, sullo stesso
+  dispositivo o contro il computer. Incassa i punti o tira ancora
   rischiando un Farkle; modalità Rapida (4.000) o Classica (10.000), con
   tempo limite facoltativo.
+- **Titoli e cornici**: sbloccati ai traguardi di livello (da 5 a 5000),
+  più elaborati a ogni passo. Si scelgono nel profilo e compaiono in
+  classifica e accanto al nome nelle partite.
 - **Sudoku**: nuovo gioco per un giocatore con quattro livelli, schemi
   sempre nuovi, note, aiuti guadagnati completando un riquadro, un limite
   di errori e il tempo migliore per livello. La partita in corso viene
@@ -33,18 +44,20 @@ e questo progetto segue il [Versionamento Semantico](https://semver.org/lang/it/
 - **Audio**: effetti per pulsanti, turni, fine partita e le mosse di ogni
   gioco, più una musica di sottofondo facoltativa. Si regolano nella
   sezione "Audio" del profilo, o si silenzia tutto dalla barra in alto.
-- **Titoli e cornici**: sbloccati ai traguardi di livello (da 5 a 5000),
-  più elaborati a ogni passo. Si scelgono nel profilo e compaiono in
-  classifica e accanto al nome nelle partite.
 - **Missioni in singolo**: per Snake, Sudoku e Solitario Sfida, in una
   nuova scheda del profilo, danno punti bonus. Le partite offline contano
   appena torni online.
-- **Missioni più difficili**: missioni in singolo legate a un livello di
-  difficoltà, con premi maggiori; le partite a un livello inferiore non
-  contano.
 
 ### Modificato
 
+- **Server**: usa molta meno memoria (circa 85 MB invece di 220 MB).
+- **Fine partita**: l'esito compare sopra il tavolo, senza scorrere, e si
+  può rimpicciolire per guardare il tavolo.
+- **Amici**: ti vedono "In partita" anche contro il computer, da solo o
+  sullo stesso dispositivo.
+- **Pubblicazione**: l'app si aggiorna solo quando esce una nuova release.
+- **Missioni giornaliere**: un gioco nuovo ci entra dal giorno dopo la sua
+  uscita.
 - **Partite in singolo**: una partita di Sudoku o Solitario lasciata a
   metà finisce come persa quando ne inizi un'altra (dopo averlo chiesto),
   così conta subito per le missioni.
@@ -53,8 +66,15 @@ e questo progetto segue il [Versionamento Semantico](https://semver.org/lang/it/
 
 ### Corretto
 
+- **"Tocca a te"**: toccare il messaggio non passa più il tocco al tavolo
+  sotto.
+- **L'Impiccato**: le parole lunghe stanno nello schermo del telefono,
+  rimpicciolendosi o andando a capo invece di allargare la pagina.
+- **Invita amici**: i nomi sono di nuovo allineati accanto all'avatar.
 - **Preferiti**: non mancano più se l'app si apre mentre il server si sta
   ancora avviando; una schermata di caricamento resta finché non arrivano.
+- **Missioni giornaliere**: non cambiano più durante la giornata quando
+  esce un gioco nuovo.
 
 ## [0.2.0] - 2026-12-14
 

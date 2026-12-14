@@ -11,12 +11,19 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Added
 
+- **Domino**: 2 or 4 players, alone or in pairs, online or against the
+  computer, with playable tiles highlighted and a single hand or a match
+  to 50 or 100.
+- **Server updates**: games in progress are saved and resume by themselves
+  after an update.
+- **Harder missions**: single-player missions tied to a difficulty level,
+  with bigger rewards; games at a lower level don't count.
 - **Dama Italiana** (Italian checkers): online, on one device or against
   the computer, with forced or optional captures and an optional time
   limit.
 - **Marathon**: a best-of-3 or best-of-5 series of different games between
-  two players, picked in turn, on one device or online, with a bonus for
-  the winner.
+  two players, picked in turn (online, with their rules), on one device or
+  online, with a bonus for the winner.
 - **Solitario Sfida**: a Klondike race for two on the same shuffled deck,
   online or against the computer, timed or until the 4 foundations are
   done. Also playable alone, drawing 1 or 3 cards, with its own missions.
@@ -25,23 +32,29 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - **Farkle**: new dice game for 2–4 players, online, on one device or
   against the computer. Bank your points or roll again and risk a Farkle;
   Quick (4,000) or Classic (10,000) mode, with an optional time limit.
+- **Titles and frames**: unlocked at level milestones (5 to 5000), fancier
+  at each step. Choose them in the profile; they show in the leaderboard
+  and next to your name in games.
 - **Sudoku**: new single-player game with four levels, fresh puzzles,
   notes, hints earned by completing a box, a mistake limit and a best time
   per level. The game in progress is saved.
 - **Sound**: effects for buttons, turns, game ends and every game's moves,
   plus optional background music. Set them in the profile's "Audio"
   section, or mute everything from the top bar.
-- **Titles and frames**: unlocked at level milestones (5 to 5000), fancier
-  at each step. Choose them in the profile; they show in the leaderboard
-  and next to your name in games.
 - **Single-player missions**: for Snake, Sudoku and Solitario Sfida, in a
   new profile tab, worth bonus points. Games played offline count once
   you're back online.
-- **Harder missions**: single-player missions tied to a difficulty level,
-  with bigger rewards; games at a lower level don't count.
 
 ### Changed
 
+- **Server**: uses much less memory (about 85 MB instead of 220 MB).
+- **End of game**: the result shows over the table, without scrolling, and
+  can be shrunk to look at the board.
+- **Friends**: they see you "In a game" also against the computer, alone
+  or on one device.
+- **Deploys**: the app is updated only when a new release is published.
+- **Daily missions**: a new game enters them from the day after it goes
+  live.
 - **Solo games**: a Sudoku or Solitaire game left halfway ends as lost
   when you start another game (after asking), so it counts for missions
   right away.
@@ -50,8 +63,15 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Fixed
 
+- **"Your turn"**: tapping the message no longer passes the tap to the
+  board below.
+- **Hangman**: long words fit on phones, shrinking or wrapping instead of
+  widening the page.
+- **Invite friends**: names are aligned next to the avatar again.
 - **Favorites**: no longer missing when the app opens while the server is
   still starting up; a loading screen shows until they arrive.
+- **Daily missions**: they no longer change during the day when a new game
+  is released.
 
 ## [0.2.0] - 2026-12-14
 

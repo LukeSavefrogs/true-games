@@ -66,6 +66,8 @@ export interface RoomView {
 export interface MarathonView {
   length: MarathonLength;
   picks: GameId[];
+  /** Rules of each game in `picks`, chosen by whoever picked it. */
+  options: GameOptions[];
   /** Winner of each game played so far, null for a draw. */
   results: (PlayerId | null)[];
   /** Points each player earned in the marathon's games. */
@@ -102,7 +104,8 @@ export interface PlayerStats {
 }
 
 /** What a friend is doing: only confirmed friends can see it. */
-export type Presence = 'online' | 'playing' | 'offline';
+/** `playing` is an online room in play; `playingLocal` a game on the device (it can still be invited). */
+export type Presence = 'online' | 'playing' | 'playingLocal' | 'offline';
 
 /** A registered player, as shown in the friends page. */
 export interface UserCard {
@@ -133,6 +136,8 @@ export interface FriendsView {
 export interface GameInvite {
   from: UserCard;
   gameId: GameId;
+  /** A marathon room: `gameId` is not the game you will play. */
+  marathon: boolean;
   code: string;
   /** Invited to play in their team (games in couples). */
   team: boolean;
@@ -158,7 +163,7 @@ export interface ClientToServer {
   'room:options': (p: { options: unknown }, ack: (r: Ack) => void) => void;
   'game:start': (ack: (r: Ack) => void) => void;
   /** Marathon rooms: adds a game to the queue, in your turn to pick. */
-  'marathon:pick': (p: { gameId: string }, ack: (r: Ack) => void) => void;
+  'marathon:pick': (p: { gameId: string; options?: GameOptions }, ack: (r: Ack) => void) => void;
   /** Without `ack` for real-time games: the server doesn't reply. */
   'game:move': (move: unknown, ack?: (r: Ack) => void) => void;
   /** Sends an emoji or a preset phrase to the other players in the room. */
@@ -192,6 +197,8 @@ export interface ClientToServer {
   'friends:invite': (p: { userId: string; team?: boolean }, ack: (r: Ack) => void) => void;
   /** Turns down an invite to a room. */
   'friends:decline': (p: { code: string }) => void;
+  /** This tab started or stopped a game played on the device (CPU, alone, same screen): friends see you "in partita". */
+  'presence:local': (p: { playing: boolean }) => void;
 }
 
 export interface ServerToClient {
@@ -200,7 +207,7 @@ export interface ServerToClient {
   'room:closed': (code: string) => void;
   /** Friends or requests changed: reload the list. */
   'friends:changed': () => void;
-  /** A friend went online, offline, into or out of a game. */
+  /** A friend went online, offline, into or out of a game (online or on their device). */
   'friends:presence': (p: { id: PlayerId; status: Presence }) => void;
   'friends:invited': (invite: GameInvite) => void;
   /** A friend turned down your invite. */
@@ -215,4 +222,6 @@ export interface ServerToClient {
   'session:confirmed': () => void;
   /** After a fallback, the token turned out to be an account's: reconnect. */
   'session:stale': () => void;
+  /** The server is shutting down for an update: rooms are saved, reconnect to find them again. */
+  'server:restarting': () => void;
 }

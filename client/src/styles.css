@@ -252,6 +252,34 @@ h1, h2, .game-card strong, .outcome-text, .status, .turn-card, .watch-big { font
 .end-screen .outcome-icon { padding: 0.6rem; width: 72px; height: 72px; border-radius: 50%; background: color-mix(in srgb, var(--end) 18%, transparent); }
 .end-actions { display: flex; flex-wrap: wrap; justify-content: center; gap: 0.5rem; width: 100%; }
 .end-actions .btn { flex: 1 1 auto; white-space: nowrap; }
+/* Laid over the page, so it shows without scrolling (below the turn banner, 50). */
+.end-overlay {
+  position: fixed; inset: 0; z-index: 40; display: flex; align-items: flex-end; justify-content: center;
+  padding: 1rem 0.8rem calc(1rem + env(safe-area-inset-bottom)); background: rgb(45 40 67 / 0.3);
+  animation: end-fade 0.25s ease-out;
+}
+.end-overlay .end-screen {
+  position: relative; width: min(100%, 520px); max-height: 100%; overflow-y: auto; margin: 0;
+  box-shadow: 0 12px 40px rgb(45 40 67 / 0.3); animation: end-rise 0.3s ease-out;
+}
+@media (min-height: 700px) { .end-overlay { align-items: center; } }
+.end-minimize {
+  position: absolute; top: 0.5rem; right: 0.5rem; display: grid; place-items: center; width: 2.4rem; height: 2.4rem;
+  border: none; border-radius: 999px; background: color-mix(in srgb, var(--end) 14%, transparent); color: var(--text);
+}
+.end-minimize:hover { background: color-mix(in srgb, var(--end) 28%, transparent); }
+/* The result shrunk to a pill, to look at the table: a tap opens it again. */
+.end-pill {
+  position: fixed; left: 50%; bottom: calc(1rem + env(safe-area-inset-bottom)); transform: translateX(-50%); z-index: 40;
+  display: inline-flex; align-items: center; gap: 0.5rem; max-width: calc(100vw - 7rem); padding: 0.6rem 1rem;
+  border-radius: 999px; border: 2px solid var(--end); background: color-mix(in srgb, var(--end) 16%, var(--card));
+  color: var(--text); font-weight: 700; box-shadow: 0 6px 20px rgb(45 40 67 / 0.25); animation: end-fade 0.2s ease-out;
+}
+.end-pill span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.end-pill.end-win svg:first-child { color: var(--gold); }
+@keyframes end-fade { from { opacity: 0; } }
+@keyframes end-rise { from { transform: translateY(24px); opacity: 0; } }
+@media (prefers-reduced-motion: reduce) { .end-overlay, .end-overlay .end-screen, .end-pill { animation: none; } }
 
 .tris-board {
   display: grid; grid-template-columns: repeat(3, 1fr); grid-template-rows: repeat(3, 1fr); gap: 8px;
@@ -421,6 +449,7 @@ main:has(.reactions) { padding-bottom: 5rem; }
   animation: turn-fade 1.9s ease-out forwards;
 }
 .turn-reminder { pointer-events: none; }
+.turn-reminder .turn-card { pointer-events: auto; }
 .turn-card {
   position: relative; overflow: hidden; min-width: min(70vw, 280px);
   display: flex; flex-direction: column; align-items: center; gap: 0.5rem;
@@ -488,6 +517,8 @@ main:has(.reactions) { padding-bottom: 5rem; }
 .modal {
   width: min(92vw, 420px); border: 1px solid var(--line); border-radius: var(--radius);
   background: var(--card); color: var(--text); padding: 1.2rem;
+  /* A dialog inherits from where it is rendered (e.g. a centered lobby card). */
+  text-align: start;
 }
 .rules-btn {
   display: inline-flex; align-items: center; gap: 0.35rem; padding: 0.4rem 0.8rem;
@@ -728,7 +759,7 @@ main:has(.reactions) { padding-bottom: 5rem; }
 .team-0 { background: var(--x); }
 .team-1 { background: var(--o); }
 .toasts {
-  position: fixed; left: 50%; bottom: calc(1rem + env(safe-area-inset-bottom)); transform: translateX(-50%); z-index: 20;
+  position: fixed; left: 50%; bottom: calc(1rem + env(safe-area-inset-bottom)); transform: translateX(-50%); z-index: 46;
   width: min(94vw, 520px); display: flex; flex-direction: column; gap: 0.5rem;
 }
 .toast {
@@ -739,6 +770,8 @@ main:has(.reactions) { padding-bottom: 5rem; }
 .toast-text { flex: 1; min-width: 10rem; display: flex; flex-direction: column; gap: 0.2rem; }
 .toast-actions { display: flex; gap: 0.4rem; margin-left: auto; }
 /* In rooms, above the reactions bar. */
+/* Above the shrunk result too (z-index 46: over the end screen, under the turn banner). */
+body:has(.end-pill) .toasts { bottom: calc(4.5rem + env(safe-area-inset-bottom)); }
 body:has(.reactions) .toasts { bottom: calc(5.5rem + env(safe-area-inset-bottom)); }
 
 /* Time left (time limits) */

@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import { AVATARS, getMission } from './index';
 import { GAME_PACE, MISSIONS, SOLO_MISSIONS, dailyMissions, evaluateMissions, type GameRecord } from './missions';
-import { games, SOLO_RESULT_GAMES } from './registry';
+import { ADDED_AT, games, SOLO_RESULT_GAMES, type GameId } from './registry';
 import { SOLO_RULES, type SoloRecord } from './solo';
 
 const DAY = '2026-12-13';
@@ -44,11 +44,50 @@ describe('catalogue', () => {
 });
 
 describe('daily missions', () => {
+  const ONLINE = Object.fromEntries(Object.keys(games).map((g) => [g, ADDED_AT[g as GameId]])) as Record<GameId, string>;
+
   it('gives three missions, the same all day', () => {
     const today = dailyMissions(DAY);
     expect(today).toHaveLength(3);
     expect(dailyMissions(DAY)).toEqual(today);
     expect(today.every((m) => m.id.startsWith(`daily:${DAY}:`) && m.category === 'daily')).toBe(true);
+  });
+
+  it("keeps a day's missions when a game is added (#124)", () => {
+    const days = Array.from({ length: 30 }, (_, i) => `2027-01-${String(i + 1).padStart(2, '0')}`);
+    const later = { ...ONLINE, newgame: '2027-01-30T23:30:00+01:00', other: '2027-01-30T08:00:00+01:00' } as typeof ONLINE;
+    for (const day of days) expect(dailyMissions(day, later)).toEqual(dailyMissions(day, ONLINE));
+    expect(dailyMissions('2027-01-31', later)).not.toEqual(dailyMissions('2027-01-31', ONLINE));
+  });
+
+  it('passes when the games went live to the daily missions', () => {
+    // No game live yet: the third slot can only ask for variety.
+    for (let d = 1; d <= 20; d++) {
+      const day = `2027-02-${String(d).padStart(2, '0')}`;
+      const third = evaluateMissions([], 0, day, [], {}).filter((m) => m.category === 'daily')[2];
+      expect(third.id).toMatch(/:variety-\d$/);
+    }
+  });
+
+  it('asks for a game only from the day after its release', () => {
+    const third = (day: string) => dailyMissions(day, { tris: '2027-01-01T10:00:00+01:00', ludo: '2027-01-05T00:30:00+01:00' })[2].id;
+    // 00:30 in Rome is still 4 January in UTC: ludo joins on the 5th.
+    const days = Array.from({ length: 60 }, (_, i) => new Date(Date.UTC(2027, 0, 2 + i)).toISOString().slice(0, 10));
+    for (const day of days.filter((d) => d < '2027-01-05')) expect(third(day)).not.toMatch(/play-ludo$/);
+    expect(days.some((d) => third(d).endsWith('play-ludo'))).toBe(true);
+    // Released at 23:30 UTC, it may go live after midnight: it waits a day more.
+    const late = (day: string) => dailyMissions(day, { tris: '2027-01-01T10:00:00+01:00', ludo: '2027-01-04T23:30:00Z' })[2].id;
+    for (const day of days.filter((d) => d < '2027-01-06')) expect(late(day)).not.toMatch(/play-ludo$/);
+    // A game released later on the day of the fix doesn't change that day either.
+    const fixDay = { ...ONLINE, newgame: '2026-12-14T23:30:00+01:00' } as typeof ONLINE;
+    expect(dailyMissions('2026-12-14', fixDay)).toEqual(dailyMissions('2026-12-14', ONLINE));
+    for (const at of Object.values(ADDED_AT)) expect(Number.isNaN(Date.parse(at))).toBe(false);
+  });
+
+  it('keeps the missions already handed out', () => {
+    // Fails if a game is added with a past date.
+    const ids = (day: string) => dailyMissions(day).map((m) => m.id.slice(17));
+    expect(ids('2026-12-14')).toEqual(['time-15', 'win-3', 'play-airhockey']);
   });
 
   it('changes from day to day', () => {

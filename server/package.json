@@ -5,6 +5,7 @@
   "type": "module",
   "scripts": {
     "dev": "nodemon --legacy-watch --watch src --watch ../shared/src --watch drizzle --ext ts,sql --exec tsx src/index.ts",
+    "build": "esbuild src/index.ts --bundle --platform=node --format=esm --packages=external --alias:@veroplay/shared=../shared/src/index.ts --outfile=dist/index.js",
     "start": "tsx src/index.ts",
     "typecheck": "tsc -p . && tsx src/scripts/check.ts",
     "db:copy": "tsx src/scripts/copy-db.ts",
@@ -26,6 +27,7 @@
     "@types/node": "^26.6.12",
     "@types/pg": "^8.23.1",
     "drizzle-kit": "^0.31.11",
+    "esbuild": "^0.28.2",
     "nodemon": "^3.1.14"
   }
 }

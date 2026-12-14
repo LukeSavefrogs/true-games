@@ -4,6 +4,7 @@ import { battleship } from './games/battleship';
 import { dama } from './games/dama';
 import { farkle } from './games/farkle';
 import { briscola } from './games/briscola';
+import { domino } from './games/domino';
 import { forza4 } from './games/forza4';
 import { hangman } from './games/hangman';
 import { kaboo } from './games/kaboo';
@@ -16,7 +17,7 @@ import { solitaire } from './games/solitaire';
 import { tris } from './games/tris';
 
 // Every new game must be registered here.
-export const games = { tris, ludo, rubamazzo, scopa, briscola, scartino, hangman, kaboo, forza4, rps, memory, battleship, airhockey, farkle, solitaire, dama } satisfies Record<string, TurnBasedGame<any, any>>;
+export const games = { tris, ludo, rubamazzo, scopa, briscola, scartino, hangman, kaboo, forza4, rps, memory, battleship, airhockey, farkle, solitaire, dama, domino } satisfies Record<string, TurnBasedGame<any, any>>;
 import { scartino } from './games/scartino';
 
 export type GameId = keyof typeof games;
@@ -46,3 +47,30 @@ export type SoloResultGameId = (typeof SOLO_RESULT_GAMES)[number];
 /** Any game of the catalog (e.g. to star it), online or single-player. */
 export const isCatalogGameId = (id: unknown): id is GameId | SoloGameId =>
   isGameId(id) || SOLO_GAMES.includes(id as SoloGameId);
+
+/**
+ * When each game reached the platform (merge time, ISO with Rome offset): the
+ * fallback of the "Più recenti" order, and the day from which daily missions
+ * can ask to play it. Set a new game's line right before merging it.
+ */
+export const ADDED_AT: Record<GameId | SoloGameId, string> = {
+  tris: '2026-12-12T21:22:00+01:00',
+  ludo: '2026-12-12T21:50:42+01:00',
+  rubamazzo: '2026-12-12T23:13:17+01:00',
+  scopa: '2026-12-12T23:14:20+01:00',
+  briscola: '2026-12-12T23:15:31+01:00',
+  scartino: '2026-12-12T23:16:15+01:00',
+  hangman: '2026-12-13T12:00:00+01:00',
+  rps: '2026-12-13T17:00:00+01:00',
+  kaboo: '2026-12-13T17:30:00+01:00',
+  forza4: '2026-12-13T18:00:00+01:00',
+  memory: '2026-12-14T09:53:47+01:00',
+  battleship: '2026-12-14T09:58:30+01:00',
+  airhockey: '2026-12-14T10:35:05+01:00',
+  snake: '2026-12-14T13:27:31+01:00',
+  sudoku: '2026-12-14T18:15:55+01:00',
+  farkle: '2026-12-14T18:46:58+01:00',
+  solitaire: '2026-12-14T19:17:55+01:00',
+  dama: '2026-12-14T20:19:10+01:00',
+  domino: '2026-12-14T22:59:39+01:00',
+};

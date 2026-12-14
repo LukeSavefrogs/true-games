@@ -1,0 +1,37 @@
+name: Deploy
+
+# Deploys to Render only when a release is published (not on every push to
+# main, see autoDeployTrigger in render.yaml), or by hand from the Actions tab.
+on:
+  release:
+    # Published as a full release, or a pre-release promoted to one.
+    types: [released]
+  workflow_dispatch:
+
+permissions: {}
+
+concurrency:
+  group: deploy
+  cancel-in-progress: false
+
+jobs:
+  render:
+    # By hand only from main or a tag: never a feature branch to production.
+    if: github.event_name == 'release' || github.ref == 'refs/heads/main' || startsWith(github.ref, 'refs/tags/')
+    runs-on: ubuntu-latest
+    # The hook URL is a secret of this environment, restricted to main and tags.
+    environment: production
+    steps:
+      - name: Trigger the Render deploy hook
+        env:
+          HOOK: ${{ secrets.RENDER_DEPLOY_HOOK_URL }}
+          # The release's tagged commit (or the head of main / the chosen tag).
+          REF: ${{ github.sha }}
+        run: |
+          if [ -z "$HOOK" ]; then
+            echo "::error::Set the RENDER_DEPLOY_HOOK_URL secret of the production environment (Render → service → Settings → Deploy Hook)."
+            exit 1
+          fi
+          # The hook URL already has a query string (?key=...): add ref to it.
+          case "$HOOK" in *\?*) SEP='&' ;; *) SEP='?' ;; esac
+          curl -fsS -g -X POST "${HOOK}${SEP}ref=${REF}" -o /dev/null -w "Render answered %{http_code}\n"

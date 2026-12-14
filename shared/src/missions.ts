@@ -1,5 +1,5 @@
 import type { Outcome } from './points';
-import { games, type GameId, type SoloResultGameId } from './registry';
+import { ADDED_AT, games, type GameId, type SoloResultGameId } from './registry';
 import { meetsMinLevel, type SoloRecord } from './solo';
 
 /*
@@ -85,6 +85,7 @@ export const GAME_PACE: Record<GameId, { typicalSeconds: number; fastSeconds: nu
   memory: { typicalSeconds: 4 * 60, fastSeconds: 2 * 60 },
   farkle: { typicalSeconds: 6 * 60, fastSeconds: 4 * 60 },
   briscola: { typicalSeconds: 7 * 60, fastSeconds: 4 * 60 },
+  domino: { typicalSeconds: 8 * 60, fastSeconds: 5 * 60 },
   rubamazzo: { typicalSeconds: 6 * 60, fastSeconds: 4 * 60 },
   scartino: { typicalSeconds: 6 * 60, fastSeconds: 3 * 60 },
   scopa: { typicalSeconds: 18 * 60, fastSeconds: 11 * 60 },
@@ -176,11 +177,45 @@ export const MISSIONS: readonly MissionDef[] = [
 
 export const getMission = (id: string) => MISSIONS.find((m) => m.id === id);
 
+/**
+ * Games released up to this time (the ones on the platform when #124 was
+ * fixed) are in the daily missions from that day; later ones only from the
+ * day after they went live (the server records it, see `game_releases`;
+ * `ADDED_AT` without it), so a game deployed during the day never changes
+ * that day's missions.
+ */
+const DAILY_POOL_START = { at: '2026-12-14T21:00:00+01:00', day: '2026-12-14' };
+
+/** Time for a merged game to be deployed: one released near midnight UTC waits a day more. */
+const DEPLOY_MARGIN_MS = 2 * 3_600_000;
+
+/** UTC day from which a daily mission can ask to play a game added at `addedAt`. */
+function dailyFrom(addedAt: string) {
+  const at = Date.parse(addedAt);
+  if (at <= Date.parse(DAILY_POOL_START.at)) return DAILY_POOL_START.day;
+  const live = new Date(at + DEPLOY_MARGIN_MS).toISOString().slice(0, 10);
+  return new Date(Date.parse(`${live}T00:00:00Z`) + 86_400_000).toISOString().slice(0, 10);
+}
+
+/**
+ * The games a daily mission can ask to play on `day`, oldest first: a new
+ * game goes after all the others, so the days before it keep their pick.
+ */
+function dailyGames(day: string, addedAt: Partial<Record<GameId, string>>): GameId[] {
+  return (Object.entries(addedAt) as [GameId, string][])
+    .filter(([, at]) => dailyFrom(at) <= day)
+    .sort(([a, x], [b, y]) => Date.parse(x) - Date.parse(y) || a.localeCompare(b))
+    .map(([g]) => g);
+}
+
+/** When each online game was added (merge time), the fallback for when it went live. */
+export const ONLINE_ADDED_AT = Object.fromEntries(GAME_IDS.map((g) => [g, ADDED_AT[g]])) as Record<GameId, string>;
+
 /*
  * Daily missions: one from each slot, picked by the date, so everyone gets
  * the same three and they change at midnight UTC.
  */
-const DAILY_SLOTS: readonly (readonly Omit<MissionDef, 'category'>[])[] = [
+const dailySlots = (day: string, addedAt: Partial<Record<GameId, string>>): readonly (readonly Omit<MissionDef, 'category'>[])[] => [
   [
     { id: 'play-3', goal: { kind: 'games', count: 3 }, reward: 10 },
     { id: 'play-5', goal: { kind: 'games', count: 5 }, reward: 20 },
@@ -195,7 +230,7 @@ const DAILY_SLOTS: readonly (readonly Omit<MissionDef, 'category'>[])[] = [
   [
     { id: 'variety-2', goal: { kind: 'variety', count: 2 }, reward: 10 },
     { id: 'variety-3', goal: { kind: 'variety', count: 3 }, reward: 20 },
-    ...GAME_IDS.map((g) => ({ id: `play-${g}`, goal: { kind: 'games', count: 1, gameId: g } as Goal, reward: 10 })),
+    ...dailyGames(day, addedAt).map((g) => ({ id: `play-${g}`, goal: { kind: 'games', count: 1, gameId: g } as Goal, reward: 10 })),
   ],
 ];
 
@@ -209,9 +244,12 @@ function hash(text: string) {
 /** UTC day of a date, `YYYY-MM-DD`. */
 export const dayOf = (date: Date) => date.toISOString().slice(0, 10);
 
-/** The three daily missions of a UTC day (`YYYY-MM-DD`). */
-export function dailyMissions(day: string): MissionDef[] {
-  return DAILY_SLOTS.map((slot, i) => {
+/**
+ * The three daily missions of a UTC day (`YYYY-MM-DD`); `addedAt` is when
+ * each online game went live (default: when it was added).
+ */
+export function dailyMissions(day: string, addedAt: Partial<Record<GameId, string>> = ONLINE_ADDED_AT): MissionDef[] {
+  return dailySlots(day, addedAt).map((slot, i) => {
     const m = slot[hash(`${day}#${i}`) % slot.length];
     return { ...m, id: `daily:${day}:${m.id}`, category: 'daily' };
   });
@@ -288,16 +326,18 @@ function status(m: MissionDef, played: Played, done: Parameters<typeof measure>[
  * `pastDailies` is how many daily missions the player completed before
  * `today` (the server keeps them: old days aren't evaluated again).
  * `solo` are the single-player games, which count only for their missions.
+ * `liveAt` is when each online game went live (default: `ADDED_AT`).
  */
 export function evaluateMissions(
   records: readonly GameRecord[],
   pastDailies: number,
   today: string,
   solo: readonly SoloRecord[] = [],
+  liveAt: Partial<Record<GameId, string>> = ONLINE_ADDED_AT,
 ): MissionStatus[] {
   const played = { records, solo };
   const ofToday = { records: records.filter((r) => r.playedAt.startsWith(today)), solo: [] };
-  const daily = dailyMissions(today).map((m) => status(m, ofToday, { challenges: 0, masteries: 0, dailies: 0 }));
+  const daily = dailyMissions(today, liveAt).map((m) => status(m, ofToday, { challenges: 0, masteries: 0, dailies: 0 }));
 
   // Missions counting other missions come last, once those are known.
   const isMeta = (m: MissionDef) => m.goal.kind === 'challenges' || m.goal.kind === 'masteries' || m.goal.kind === 'dailies';

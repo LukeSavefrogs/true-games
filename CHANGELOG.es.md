@@ -11,23 +11,34 @@ y este proyecto sigue el [Versionado Semántico](https://semver.org/lang/es/spec
 
 ### Añadido
 
+- **Dominó**: entre 2 o 4 jugadores, todos contra todos o por parejas,
+  online o contra el ordenador, con las fichas jugables resaltadas y una
+  sola mano o una partida a 50 o 100.
+- **Actualizaciones del servidor**: las partidas en curso se guardan y se
+  reanudan solas tras una actualización.
+- **Misiones más difíciles**: misiones para un jugador ligadas a un nivel
+  de dificultad, con recompensas mayores; las partidas a un nivel inferior
+  no cuentan.
 - **Dama Italiana** (damas italianas): online, en el mismo dispositivo o
   contra el ordenador, con captura obligatoria u opcional y límite de
   tiempo opcional.
 - **Maratón**: una serie al mejor de 3 o de 5 juegos distintos entre dos
-  jugadores, elegidos por turnos, en el mismo dispositivo o en línea, con
-  una bonificación para quien gana.
-- **Solitario Sfida**: una carrera de Klondike para dos con el mismo
-  mazo, online o contra el ordenador, contrarreloj o hasta completar las
-  4 escaleras. También se juega solo, robando 1 o 3 cartas, con misiones
+  jugadores, elegidos por turnos (online, con sus reglas), en el mismo
+  dispositivo o en línea, con una bonificación para quien gana.
+- **Solitario Sfida**: una carrera de Klondike para dos con el mismo mazo,
+  online o contra el ordenador, contrarreloj o hasta completar las 4
+  escaleras. También se juega solo, robando 1 o 3 cartas, con misiones
   propias.
 - **Aspectos de Snake**: diez aspectos para la serpiente, cada uno
   desbloqueado por una misión propia de Snake (sin puntos), que se eligen
   con el nuevo botón «Aspectos».
 - **Farkle**: nuevo juego de dados de 2 a 4 jugadores, en línea, en el
   mismo dispositivo o contra el ordenador. Guarda los puntos o vuelve a
-  tirar arriesgándote a un Farkle; modo Rápido (4.000) o Clásico
-  (10.000), con límite de tiempo opcional.
+  tirar arriesgándote a un Farkle; modo Rápido (4.000) o Clásico (10.000),
+  con límite de tiempo opcional.
+- **Títulos y marcos**: se desbloquean en hitos de nivel (de 5 a 5000),
+  más vistosos en cada paso. Se eligen en el perfil y aparecen en la
+  clasificación y junto a tu nombre en las partidas.
 - **Sudoku**: nuevo juego para un jugador con cuatro niveles, tableros
   siempre nuevos, notas, pistas que se ganan completando una caja, un
   límite de errores y el mejor tiempo por nivel. La partida en curso se
@@ -36,18 +47,21 @@ y este proyecto sigue el [Versionado Semántico](https://semver.org/lang/es/spec
   movimientos de cada juego, más música de fondo opcional. Se ajustan en
   la sección «Audio» del perfil, o se silencia todo desde la barra
   superior.
-- **Títulos y marcos**: se desbloquean en hitos de nivel (de 5 a 5000),
-  más vistosos en cada paso. Se eligen en el perfil y aparecen en la
-  clasificación y junto a tu nombre en las partidas.
 - **Misiones para un jugador**: de Snake, Sudoku y Solitario Sfida, en una
   nueva pestaña del perfil, dan puntos extra. Las partidas sin conexión
   cuentan en cuanto vuelves a estar online.
-- **Misiones más difíciles**: misiones para un jugador ligadas a un nivel
-  de dificultad, con recompensas mayores; las partidas a un nivel
-  inferior no cuentan.
 
 ### Cambiado
 
+- **Servidor**: usa mucha menos memoria (unos 85 MB en lugar de 220 MB).
+- **Fin de partida**: el resultado aparece sobre la mesa, sin desplazarse,
+  y se puede reducir para ver el tablero.
+- **Amigos**: te ven «En partida» también contra el ordenador, solo o en
+  el mismo dispositivo.
+- **Despliegues**: la app se actualiza solo cuando se publica una nueva
+  release.
+- **Misiones diarias**: un juego nuevo entra en ellas desde el día
+  siguiente a su salida.
 - **Partidas individuales**: una partida de Sudoku o Solitario dejada a
   medias termina como perdida al empezar otra (tras preguntarlo), así
   cuenta enseguida para las misiones.
@@ -57,8 +71,16 @@ y este proyecto sigue el [Versionado Semántico](https://semver.org/lang/es/spec
 
 ### Corregido
 
+- **«Te toca»**: tocar el mensaje ya no pasa el toque al tablero de
+  debajo.
+- **El ahorcado**: las palabras largas caben en el móvil, encogiéndose o
+  pasando a la línea siguiente en lugar de ensanchar la página.
+- **Invitar amigos**: los nombres vuelven a estar alineados junto al
+  avatar.
 - **Favoritos**: ya no faltan si la app se abre mientras el servidor aún
   se está iniciando; una pantalla de carga se muestra hasta que llegan.
+- **Misiones diarias**: ya no cambian durante el día cuando sale un juego
+  nuevo.
 
 ## [0.2.0] - 2026-12-14
 
