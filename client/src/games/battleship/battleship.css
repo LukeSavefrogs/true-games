@@ -1,0 +1,106 @@
+:root {
+  --bs-0: light-dark(#d9609c, #f4a6c9);
+  --bs-1: light-dark(#4f8fd6, #9cc4f2);
+  --bs-sea: light-dark(#cdeef0, #1f3b4a);
+  --bs-sea-line: light-dark(#a9dde2, #2c5163);
+  --bs-land: light-dark(#e8d6a8, #6d5f3e);
+  --bs-ship: light-dark(#9a9bab, #a3a4b8);
+  --bs-ship-deck: light-dark(#c4c5cf, #cbccd8);
+  --bs-ship-line: light-dark(#55566a, #3a3b4c);
+  --bs-hit: light-dark(#e0533f, #ff8f7a);
+}
+
+.bs-setup { width: min(94vw, 460px); }
+.bs-notice { min-height: 1.4em; margin: 0; color: var(--muted); font-weight: 600; text-align: center; }
+
+.bs-seas { display: flex; flex-wrap: wrap; justify-content: center; align-items: flex-start; gap: 1rem 1.5rem; }
+.bs-sea { display: flex; flex-direction: column; align-items: center; gap: 0.4rem; }
+.bs-sea h3 { margin: 0; font-size: 1rem; }
+
+.bs-grid {
+  --cell: min(8vw, 34px);
+  display: grid; grid-template-columns: calc(var(--cell) * 0.6) repeat(10, var(--cell));
+  grid-auto-rows: var(--cell); gap: 1px; padding: 4px;
+  background: color-mix(in srgb, var(--lavender) 35%, var(--card)); border-radius: var(--radius);
+}
+.bs-grid { grid-template-rows: calc(var(--cell) * 0.6); }
+.bs-grid.small { --cell: min(6vw, 24px); }
+.bs-edge { display: grid; place-items: center; font-size: 0.7rem; font-weight: 700; color: var(--muted); }
+
+.bs-cell {
+  position: relative; padding: 0; border: none; border-radius: 3px;
+  background: var(--bs-sea); box-shadow: inset 0 0 0 1px var(--bs-sea-line);
+}
+button.bs-cell { cursor: pointer; }
+button.bs-cell:disabled { cursor: default; }
+button.bs-cell:not(:disabled, .preview):hover { background: color-mix(in srgb, var(--bs-sea) 60%, var(--turn-color, var(--lavender))); }
+button.bs-cell:focus-visible { outline: 3px solid var(--ink); outline-offset: 1px; z-index: 1; }
+.bs-cell.land {
+  background: var(--bs-land); box-shadow: none; border-radius: 6px;
+  background-image: radial-gradient(circle at 30% 35%, rgb(255 255 255 / 0.35) 0 12%, transparent 13%),
+    radial-gradient(circle at 70% 65%, rgb(80 120 60 / 0.35) 0 16%, transparent 17%);
+}
+
+/* Ships: one drawing over their cells, under the hit marks. */
+.bs-ship-wrap { position: relative; z-index: 1; pointer-events: none; padding: 2px; }
+.bs-ship-svg { display: block; width: 100%; height: 100%; overflow: visible; filter: drop-shadow(0 1px 1px rgb(0 0 0 / 0.25)); }
+.bs-hull { fill: var(--bs-ship); stroke: var(--bs-ship-line); stroke-width: 3; vector-effect: non-scaling-stroke; }
+.bs-deck { fill: var(--bs-ship-deck); }
+.bs-detail { fill: var(--bs-ship-deck); stroke: var(--bs-ship-line); stroke-width: 1; vector-effect: non-scaling-stroke; }
+.bs-turret { fill: var(--bs-ship); stroke: var(--bs-ship-line); stroke-width: 1.5; vector-effect: non-scaling-stroke; }
+.bs-dark { fill: var(--bs-ship-line); }
+.bs-runway { stroke: rgb(255 255 255 / 0.7); stroke-width: 4; stroke-dasharray: 18 12; }
+.bs-ship-wrap.sunk .bs-ship-svg { filter: grayscale(0.4) sepia(0.5) hue-rotate(-30deg) saturate(2.2) brightness(0.8); opacity: 0.85; }
+.bs-mark {
+  position: relative; z-index: 2; display: grid; place-items: center; pointer-events: none;
+  color: var(--bs-hit); font-weight: 900; font-size: calc(var(--cell) * 0.62); line-height: 1;
+  text-shadow: 0 0 3px var(--card), 0 0 2px var(--card);
+}
+.bs-mark.last { outline: 2px solid var(--ink); outline-offset: -2px; border-radius: 3px; animation: bs-splash 0.45s ease-out; }
+
+/* Shots: a dot in the water, a cross on a ship. */
+.bs-cell.miss::after {
+  content: ''; position: absolute; inset: 38%; border-radius: 50%; background: var(--muted); opacity: 0.6;
+}
+.bs-cell.last { outline: 2px solid var(--ink); outline-offset: -2px; z-index: 1; }
+.bs-cell.last::after { animation: bs-splash 0.45s ease-out; }
+@keyframes bs-splash { from { transform: scale(2.2); opacity: 0; } }
+
+.bs-cell.preview { background: color-mix(in srgb, var(--mint) 70%, var(--bs-sea)); }
+.bs-cell.preview.bad { background: color-mix(in srgb, var(--bad) 35%, var(--bs-sea)); }
+.bs-cell.land.preview.bad { background: color-mix(in srgb, var(--bad) 45%, var(--bs-land)); }
+
+/* Ships still afloat. */
+.bs-afloat { display: flex; flex-wrap: wrap; gap: 0.5rem; justify-content: center; min-height: 12px; }
+.bs-afloat { align-items: center; }
+.bs-afloat-ship { display: inline-block; height: 16px; }
+
+/* Placement. */
+.bs-placement { width: min(96vw, 460px); }
+.bs-fleet { display: flex; flex-wrap: wrap; gap: 0.5rem; justify-content: center; }
+.bs-fleet-ship {
+  display: inline-flex; padding: 0.35rem 0.5rem; border-radius: 10px;
+  border: 1.5px solid var(--line); background: var(--bg-2); cursor: pointer;
+}
+.bs-fleet-shape { display: inline-block; height: 18px; }
+.bs-fleet-ship.placed { opacity: 0.45; }
+.bs-fleet-ship.active { border-color: var(--ink); background: color-mix(in srgb, var(--mint) 35%, var(--card)); opacity: 1; }
+.bs-actions { display: flex; flex-wrap: wrap; gap: 0.5rem; justify-content: center; }
+
+@media (prefers-reduced-motion: reduce) {
+  .bs-cell.last::after, .bs-mark.last { animation: none; }
+}
+
+/* Rules */
+.rules-bs {
+  display: grid; grid-template-columns: repeat(var(--cols), 14px); gap: 1px; padding: 3px;
+  border-radius: 6px; background: color-mix(in srgb, var(--lavender) 35%, var(--card));
+}
+.rules-bs span { position: relative; width: 14px; height: 14px; border-radius: 2px; background: var(--bs-sea); }
+.rules-bs span.land { background: var(--bs-land); border-radius: 4px; }
+.rules-bs span.ship { background: var(--bs-ship); }
+.rules-bs span.miss::after { content: ''; position: absolute; inset: 5px; border-radius: 50%; background: var(--muted); }
+.rules-bs span.hit::after {
+  content: '✕'; position: absolute; inset: 0; display: grid; place-items: center;
+  color: var(--bs-hit); font-size: 11px; font-weight: 900; line-height: 1;
+}

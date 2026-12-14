@@ -1,5 +1,5 @@
 import { t, plural } from '@lingui/core/macro';
-import { ChevronRight, Languages, SunMoon, UserRound, Users } from 'lucide-react';
+import { ChevronRight, Languages, Sparkles, SunMoon, UserRound, Users } from 'lucide-react';
 import { useEffect, useId, useRef, useState } from 'react';
 import { Link, useLocation } from 'react-router';
 import { useAccount } from '../net/account';
@@ -8,7 +8,7 @@ import { Avatar } from './Avatar';
 import { LanguageChoice } from './LanguagePicker';
 import { ThemeChoice } from './ThemeChoice';
 
-/** Avatar button of the top bar, opening profile, friends, language and theme. */
+/** Avatar button of the top bar, opening profile, friends, what's new, language and theme. */
 export function AccountMenu() {
   const account = useAccount();
   const requests = useFriends().view?.incoming.length ?? 0;
@@ -41,7 +41,7 @@ export function AccountMenu() {
     <div className="account-menu" ref={ref}>
       <button
         type="button"
-        className={`account-toggle${pathname === '/account' || pathname === '/friends' ? ' active' : ''}`}
+        className={`account-toggle${['/account', '/friends', '/changelog'].includes(pathname) ? ' active' : ''}`}
         aria-expanded={open}
         aria-controls={panelId}
         aria-label={label}
@@ -64,6 +64,9 @@ export function AccountMenu() {
           <Link to="/friends" className="account-row" onClick={() => setOpen(false)}>
             <Users size={18} /> {t`Amici`}
             {requests > 0 && <span className="account-count">{requests}</span>}
+          </Link>
+          <Link to="/changelog" className="account-row" onClick={() => setOpen(false)}>
+            <Sparkles size={18} /> {t`Novità`}
           </Link>
           <div className="account-setting">
             <span className="with-icon"><Languages size={18} /> {t`Lingua`}</span>

@@ -1,5 +1,7 @@
 # Changelog
 
+**English** · [Italiano](CHANGELOG.it.md) · [Español](CHANGELOG.es.md)
+
 All notable changes to this project will be documented in this file.
 
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
@@ -14,6 +16,16 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   touch controls. First to 5, 7 or 10 goals, and a choice of table: classic
   ice, neon arcade, red & blue or random. The puck speed is the same for
   everyone.
+- Battaglia Navale: online 1 vs 1 (with points and missions) or against
+  the computer (three levels, no points). 10×10 grid with the standard
+  fleet, placed by hand or at random; open sea or one of four maps with
+  islands, chosen or random; optional extra shot on a hit, hidden sizes
+  of the remaining ships and a time limit per shot. Each ship is drawn
+  from above (carrier, battleship, cruiser, submarine, destroyer).
+- "Novità" page, from the avatar menu: this changelog, in the player's
+  language.
+- The README and this changelog in English, Italian and Spanish; the
+  README is now in English by default.
 - Briscola, Scopa, Rubamazzo and Scartino: cards fly across the table as
   in Kaboo, when they are dealt, drawn, played, captured or collected.
   When the turn passes, the next player (computer included) waits a
@@ -38,6 +50,12 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   computer (three levels, no points) or two on one device. Three modes
   (classic 7×6, big 8×7 or 9×7 grid, row removal) and a choice of time:
   no limit, a limit per move or a clock for each player.
+- Memory: online 1 vs 1 (with points and missions), against the computer
+  (three levels, no points) or two on one device. Quick 4×4, classic 6×6
+  or long 8×6 grid, six picture themes (animals, emoji, flags, food,
+  sports, monuments), extra turn after a pair or alternate turns, and no
+  time limit or 15/30 seconds per turn. Cards flip with an animation and
+  a missed pair stays face up for a moment.
 - Sasso, Carta, Forbice: 1 vs 1 online (with points) or against the
   computer (practice), with secret choices revealed together. Options for
   Lizard & Spock, consecutive wins, no repeats, best of 3/5/7 rounds and a
@@ -79,6 +97,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Fixed
 
+- If the server couldn't be reached when the site opened, the profile and
+  friends pages stayed blank instead of showing the guest view.
 - Blank page in development on Windows, where the missions component and its
   rules module had file names differing only in case.
 - The friends list showed a lower level than the leaderboard and profile,

@@ -5,10 +5,18 @@
 import { describe, expect, it } from 'vitest';
 import type { PlayerId, TurnBasedGame } from './game';
 import { airhockey, airHockeyCpuAim, airHockeyCpuInit, type AirHockeyLevel } from './games/airhockey';
+import {
+  battleship,
+  battleshipCpuShot,
+  battleshipView,
+  type BattleshipLevel,
+  type BattleshipState,
+} from './games/battleship';
 import { briscola, briscolaCpuMove, briscolaView, type BriscolaState } from './games/briscola';
 import { kaboo, kabooCpuMove, type KabooState } from './games/kaboo';
 import { forza4, forza4CpuMove, type Forza4State } from './games/forza4';
 import { ludo, ludoCpuMove, type LudoState } from './games/ludo';
+import { memory, memoryCpuMove, memoryView, type MemoryState } from './games/memory';
 import { rubamazzo, rubamazzoCpuMove, type RubamazzoState, type RubamazzoView } from './games/rubamazzo';
 import { scartino, scartinoCpuMove, scartinoView, type ScartinoState } from './games/scartino';
 import { scopa, scopaCpuMove, scopaView, type ScopaState } from './games/scopa';
@@ -104,6 +112,30 @@ const cases = [
     options: [{}, { mode: 'big', size: '8x7' }, { mode: 'big', size: '9x7' }, { mode: 'remove' }],
     cpu: (s: Forza4State) => ({ col: forza4CpuMove(s, 2, 0.3) }),
   } satisfies Case<Forza4State>,
+  {
+    game: battleship,
+    players: [2],
+    // With a timer the CPU fleets are placed when the placement time runs out.
+    options: [
+      { timer: 'turn15' },
+      { timer: 'turn15', map: 'archipelago', extraShot: false },
+      { timer: 'turn30', map: 'strait', hideSizes: true },
+      { timer: 'turn15', map: 'atoll' },
+      { timer: 'turn15', map: 'island' },
+    ],
+    cpu: (s: BattleshipState, p: PlayerId) => {
+      const me = s.players.indexOf(p);
+      const levels: BattleshipLevel[] = ['facile', 'media', 'difficile'];
+      return { fire: battleshipCpuShot(battleshipView(s, p).seas[1 - me], s.land, levels[(me + s.shots[0].length) % 3]) };
+    },
+  } satisfies Case<BattleshipState>,
+  {
+    game: memory,
+    players: [2],
+    options: [{}, { size: '6x6', turns: 'alternate' }, { size: '8x6' }],
+    // Without memory: it turns cards it hasn't tried yet, at random.
+    cpu: (s: MemoryState) => ({ cell: memoryCpuMove(memoryView(s), new Map()) }),
+  } satisfies Case<MemoryState>,
 ] as Case<unknown>[];
 
 describe.each(cases.map((c) => [c.game.id, c] as const))('%s played to the end', (_, c) => {
