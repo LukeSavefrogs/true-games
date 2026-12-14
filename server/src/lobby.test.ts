@@ -331,4 +331,21 @@ describe('real-time games', () => {
     expect(s.mallets[0].x).toBeCloseTo(0.3);
     expect(s.mallets[0].y).toBeCloseTo(1.2);
   });
+
+  it('ends the game when a tick scores the last goal', () => {
+    const { lobby, hooks } = setup();
+    const room = created(lobby, 'airhockey', 'a');
+    join(lobby, room, 'b');
+    lobby.start('a');
+    const s = room.state as AirHockeyState;
+    // The puck flying into the top goal, the mallets out of the way.
+    const aside = (y: number) => ({ x: 0.1, y, vx: 0, vy: 0, tx: 0.1, ty: y });
+    room.state = { ...s, score: [6, 0], serveAt: null, puck: { x: 0.5, y: 0.3, vx: 0, vy: -3 }, mallets: [aside(1.5), aside(0.1)] };
+    vi.advanceTimersByTime(500);
+    expect(room.status).toBe('finished');
+    expect(room.result).toEqual({ winners: ['a'] });
+    expect(hooks.finished).toHaveBeenCalledOnce();
+    vi.advanceTimersByTime(500);
+    expect(hooks.finished).toHaveBeenCalledOnce();
+  });
 });
