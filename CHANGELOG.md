@@ -11,6 +11,13 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Added
 
+- Solitario Sfida: a two-player Klondike race on the same shuffled deck,
+  online or against the computer (easy, medium or hard speed, no
+  points). Draw 1 or 3 cards; a 3 or 5 minute timed challenge won by the
+  highest score, or free time won by whoever completes the 4 foundations
+  first. A live bar shows the opponent's cards on the foundations and
+  score. Drag and drop, double tap to send a card home, undo, and
+  auto-complete once every card is face up.
 - Titles and avatar frames unlocked at levels 5, 10, 25, 50, 100, 250,
   500, 1000, 2500 and 5000, showier as the level grows. Pick any unlocked
   title and frame in the profile: they show in the profile, in the
