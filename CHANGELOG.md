@@ -47,6 +47,9 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Changed
 
+- "Tocca a te" now appears only if you don't move for 5 seconds on your
+  turn (configurable with `VITE_TURN_REMINDER_MS`); on a shared device
+  "Tocca a …" still shows at every turn change.
 - A new version of the app installs by itself outside games (on the next
   page change or while the app is in the background) instead of asking
   with an "Aggiorna" banner.
