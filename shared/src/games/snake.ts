@@ -19,7 +19,7 @@ export const SNAKE_COLS = 12;
 export const SNAKE_MAX_ROWS = 2 * SNAKE_COLS;
 
 /** Fruits to eat before the walls let the snake through to the other side. */
-export const SNAKE_WRAP_AFTER = 25;
+export const SNAKE_WRAP_AFTER = 20;
 
 /** Length of the snake at the start. */
 export const SNAKE_START_LENGTH = 3;

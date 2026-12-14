@@ -69,6 +69,12 @@ Durante una partida online, **Salir** o el botón atrás del navegador piden con
 
 En el catálogo cada juego tiene una estrella: los favoritos quedan siempre arriba, con cualquier orden. Se guardan en el servidor por jugador (tabla `favorites`), así que también los invitados los recuperan y, al registrarse, pasan a la cuenta. El botón **Ordenar** elige el orden de los demás juegos: **Más recientes** (predeterminado cada vez que se abre el sitio), **Orden alfabético** o **Más jugados** (partidas online del jugador).
 
+## Maratón
+
+El botón **Maratón** bajo el título del catálogo (`/marathon`) inicia un desafío de varios juegos entre dos jugadores, al mejor de 3 o de 5. Los jugadores eligen un juego cada uno por turnos (primero el anfitrión), todos distintos, hasta completar la cola; luego los juegos se juegan en ese orden con sus reglas estándar, y quien empieza cambia en cada partida. Gana el maratón quien gane más partidas: termina en cuanto quien va en cabeza ya no puede ser alcanzado (2-0 de 3), un empate no cuenta para nadie, y con las mismas victorias tras la última partida el maratón queda empatado. Entre una partida y otra un resumen muestra el marcador de la serie (p. ej. *Partida 2 de 3*, 1 – 0) y la cola con el ganador de cada juego, y cualquiera de los dos inicia la siguiente.
+
+Se juega en el mismo dispositivo (solo los juegos con modo para dos en un dispositivo; sin puntos) o en línea, en una sala para dos. En línea cada partida da sus [puntos](#puntos) habituales, y quien gana el maratón recibe además una bonificación de **+15** puntos (3 juegos) o **+25** (5 juegos), mostrada en la pantalla final, si las partidas duraron de media al menos un minuto cada una (tiempo de juego efectivo, como para los puntos), así una serie de partidas relámpago no la gana. Las reglas están en `shared/src/marathon.ts`, usadas por el servidor (`Lobby`, donde una sala de maratón cambia `gameId` de un juego a otro) y por el maratón local (`client/src/marathon/`), cuyos juegos reciben un contexto de React para empezar enseguida con dos jugadores y devolver el resultado en lugar de ofrecer la revancha. La bonificación se guarda en `mission_rewards` con un id `marathon:<uuid>`, así se suma como la de las misiones sin una tabla propia. Quien se desconecta entre una partida y otra tiene 10 minutos para volver, como durante una partida; si un jugador sale, el maratón vuelve a empezar desde la elección de los juegos.
+
 ## Puntos
 
 Solo las partidas online (verificadas por el servidor). Los puntos crecen con la duración efectiva de la partida, de forma lineal de 1 a 30 minutos:
@@ -81,7 +87,7 @@ Solo las partidas online (verificadas por el servidor). Los puntos crecen con la
 
 Anti-AFK: si nadie mueve durante 2 minutos, el recuento se detiene hasta la siguiente jugada, así que dejar una partida abierta no hace ganar puntos (ni tiempo de juego para los avatares).
 
-Las [misiones](#misiones) completadas dan puntos extra, que cuentan para el nivel y la clasificación general.
+Las [misiones](#misiones) completadas y los [maratones](#maratón) ganados dan puntos extra, que cuentan para el nivel y la clasificación general.
 
 Los puntos hacen subir de **nivel**, sin límite: para el nivel L hacen falta 25 × (L − 1)² puntos en total (nivel 2 con 25, 3 con 100, 5 con 400, 10 con 2025). El nivel aparece en el perfil, con el avance hacia el siguiente, y junto a cada jugador en la clasificación (también en la de un solo juego vale el nivel global).
 

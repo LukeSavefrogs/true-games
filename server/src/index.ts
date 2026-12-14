@@ -1,4 +1,5 @@
 import { existsSync, readFileSync } from 'node:fs';
+import { randomUUID } from 'node:crypto';
 import { createServer } from 'node:http';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -17,6 +18,7 @@ import {
   isUsername,
   leaderboard,
   playerStats,
+  recordBonus,
   recordGame,
   recordSolo,
   removeFriend,
@@ -117,6 +119,11 @@ const lobby = new Lobby({
       })
       .catch((e) => console.error('Saving results failed', e));
   },
+  marathonWon: (room, winner, bonus) => {
+    recordBonus(winner, room.player(winner)?.name ?? 'Giocatore', `marathon:${randomUUID()}`, bonus).catch((e) =>
+      console.error('Saving marathon bonus failed', e),
+    );
+  },
 });
 
 /**
@@ -190,7 +197,7 @@ io.on('connection', (socket) => {
     // Disconnected while waiting for the database: don't seat a dead socket.
     if (!socket.connected) return;
     if (!named.ok) return reply(ack, named);
-    const res = lobby.create(playerId, socket.id, named.name, named.look, p?.gameId);
+    const res = lobby.create(playerId, socket.id, named.name, named.look, p?.gameId, p?.marathon);
     if (!res.ok) return reply(ack, res);
     lobby.unwatch(socket.id);
     void upsertPlayer(playerId, named.name).catch((e) => console.error('Saving player failed', e));
@@ -234,6 +241,11 @@ io.on('connection', (socket) => {
 
   socket.on('game:start', (ack) => {
     const error = lobby.start(playerId);
+    reply<object>(ack, error ? { ok: false, error } : { ok: true });
+  });
+
+  socket.on('marathon:pick', (p, ack) => {
+    const error = lobby.pick(playerId, p?.gameId);
     reply<object>(ack, error ? { ok: false, error } : { ok: true });
   });
 

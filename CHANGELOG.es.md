@@ -11,6 +11,14 @@ y este proyecto sigue el [Versionado Semántico](https://semver.org/lang/es/spec
 
 ### Añadido
 
+- Maratón: un desafío de varios juegos entre dos jugadores, al mejor de
+  3 o de 5, desde el botón **Maratón** bajo el título del catálogo. Los
+  jugadores eligen los juegos por turnos y luego los juegan en orden;
+  gana quien gane más partidas. Entre un juego y otro un resumen muestra
+  el marcador de la serie. En el mismo dispositivo o en línea, donde
+  cada partida da sus puntos y quien gana recibe una bonificación de +15
+  (3 juegos) o +25 (5 juegos) si las partidas duran de media al menos un
+  minuto.
 - Solitario Sfida: una carrera de Klondike para dos con el mismo mazo,
   online o contra el ordenador, contrarreloj o hasta completar las 4 escaleras.
 - Snake: misiones propias, aparte de las del perfil y sin puntos
@@ -57,7 +65,7 @@ y este proyecto sigue el [Versionado Semántico](https://semver.org/lang/es/spec
 
 ### Cambiado
 
-- Snake: desde la 25.ª fruta comida los muros ya no son mortales, la
+- Snake: desde la 20.ª fruta comida los muros ya no son mortales, la
   serpiente los atraviesa y vuelve a entrar por el lado opuesto; desde
   ahí solo se pierde chocando con su propio cuerpo. Ningún aviso: el
   marco de la arena se vuelve poco a poco discontinuo.
