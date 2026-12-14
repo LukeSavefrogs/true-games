@@ -1,8 +1,9 @@
 import type { MessageDescriptor } from '@lingui/core';
 import { msg } from '@lingui/core/macro';
 import { MEMORY_REVEAL_MS, RPS_REVEAL_MS, type GameId, type PlayerId, type RoomView } from '@veroplay/shared';
-import { Brain, CircleDot, Dices, GalleryHorizontalEnd, Grid3x3, HandGrab, Layers, LayoutGrid, PencilLine, Scissors, Ship, Spade, type LucideIcon } from 'lucide-react';
+import { Brain, CircleDot, Disc3, Dices, GalleryHorizontalEnd, Grid3x3, HandGrab, Layers, LayoutGrid, PencilLine, Scissors, Ship, Spade, type LucideIcon } from 'lucide-react';
 import type { ComponentType } from 'react';
+import airhockeyArt from '../assets/games/airhockey.webp';
 import battleshipArt from '../assets/games/battleship.webp';
 import briscolaArt from '../assets/games/briscola.webp';
 import forza4Art from '../assets/games/forza4.webp';
@@ -15,6 +16,9 @@ import rubamazzoArt from '../assets/games/rubamazzo.webp';
 import scartinoArt from '../assets/games/scartino.webp';
 import scopaArt from '../assets/games/scopa.webp';
 import trisArt from '../assets/games/tris.webp';
+import { AirHockeyLocal } from './airhockey/AirHockeyLocal';
+import { AirHockeyOnline } from './airhockey/AirHockeyOnline';
+import { AirHockeyRules } from './airhockey/AirHockeyRules';
 import { BattleshipLocal } from './battleship/BattleshipLocal';
 import { BattleshipOnline } from './battleship/BattleshipOnline';
 import { BattleshipRules } from './battleship/BattleshipRules';
@@ -59,6 +63,8 @@ export interface OnlineGameProps {
   /** null = spectator screen: no moves possible. */
   me: PlayerId | null;
   sendMove: (move: unknown) => void;
+  /** Sends moves of real-time games, many a second, without waiting for replies. */
+  streamMove?: (move: unknown) => void;
 }
 
 /** `name`, `tagline` and `players` are Italian keys: show them with `t()`. */
@@ -244,6 +250,19 @@ export const gameList: GameUi[] = [
     Rules: MemoryRules,
     // The last pair is shown before the end screen.
     endDelayMs: MEMORY_REVEAL_MS,
+  },
+  {
+    id: 'airhockey',
+    name: msg`Air Hockey`,
+    icon: Disc3,
+    art: airhockeyArt,
+    tagline: msg`Sfida lampo in tempo reale: tira forte e difendi la porta.`,
+    players: msg`2 giocatori`,
+    addedAt: '2026-12-14T10:00:00+01:00',
+    localModes: ['cpu'],
+    Local: AirHockeyLocal,
+    Online: AirHockeyOnline,
+    Rules: AirHockeyRules,
   },
 ];
 

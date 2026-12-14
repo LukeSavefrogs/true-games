@@ -11,6 +11,13 @@ e questo progetto segue il [Versionamento Semantico](https://semver.org/lang/it/
 
 ### Aggiunto
 
+- Air Hockey: 1 contro 1 in tempo reale, online (con punti e missioni) o
+  contro il computer (facile, medio, difficile; senza punti), con mouse o
+  touch. Vince chi segna per primo 5, 7 o 10 gol; tavolo a scelta tra
+  ghiaccio classico, neon / sala giochi, rosso & blu, campo da calcio
+  (con un pallone al posto del dischetto), spazio, acquerello o casuale.
+  La velocità del dischetto è uguale per tutti. La partita aspetta chi si
+  disconnette e si interrompe, senza punti, dopo 2 minuti senza mosse.
 - Battaglia Navale: online 1 contro 1 (con punti e missioni) o contro il
   computer (tre livelli, senza punti). Griglia 10×10 con la flotta
   classica, schierata a mano o a caso; mare aperto o una di quattro mappe

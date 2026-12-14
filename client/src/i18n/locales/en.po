@@ -233,95 +233,95 @@ msgid "Il tuo amico sta già giocando"
 msgstr "Your friend is already playing"
 
 #. js-lingui-explicit-id
-#: ../server/src/lobby.ts:172
+#: ../server/src/lobby.ts:176
 msgid "Finisci prima la partita in corso"
 msgstr "Finish the game in progress first"
 
 #. js-lingui-explicit-id
-#: ../server/src/lobby.ts:176
+#: ../server/src/lobby.ts:180
 msgid "Gioco sconosciuto"
 msgstr "Unknown game"
 
 #. js-lingui-explicit-id
-#: ../server/src/lobby.ts:187
-#: ../server/src/lobby.ts:210
+#: ../server/src/lobby.ts:191
+#: ../server/src/lobby.ts:214
 msgid "Codice non valido"
 msgstr "Invalid code"
 
 #. js-lingui-explicit-id
-#: ../server/src/lobby.ts:189
-#: ../server/src/lobby.ts:212
+#: ../server/src/lobby.ts:193
+#: ../server/src/lobby.ts:216
 msgid "Stanza non trovata"
 msgstr "Room not found"
 
 #. js-lingui-explicit-id
-#: ../server/src/lobby.ts:199
-#: ../server/src/lobby.ts:240
-#: ../server/src/lobby.ts:269
+#: ../server/src/lobby.ts:203
+#: ../server/src/lobby.ts:244
+#: ../server/src/lobby.ts:273
 msgid "Partita già in corso"
 msgstr "Game already in progress"
 
 #. js-lingui-explicit-id
-#: ../server/src/lobby.ts:200
-#: ../server/src/lobby.ts:242
+#: ../server/src/lobby.ts:204
+#: ../server/src/lobby.ts:246
 msgid "La stanza è piena"
 msgstr "The room is full"
 
 #. js-lingui-explicit-id
-#: ../server/src/lobby.ts:239
-#: ../server/src/lobby.ts:258
-#: ../server/src/lobby.ts:268
-#: ../server/src/lobby.ts:310
+#: ../server/src/lobby.ts:243
+#: ../server/src/lobby.ts:262
+#: ../server/src/lobby.ts:272
+#: ../server/src/lobby.ts:319
 msgid "Non sei in una stanza"
 msgstr "You're not in a room"
 
 #. js-lingui-explicit-id
-#: ../server/src/lobby.ts:241
+#: ../server/src/lobby.ts:245
 msgid "È già nella stanza"
 msgstr "Already in the room"
 
 #. js-lingui-explicit-id
-#: ../server/src/lobby.ts:259
+#: ../server/src/lobby.ts:263
 msgid "Solo l'host può cambiare le regole"
 msgstr "Only the host can change the rules"
 
 #. js-lingui-explicit-id
-#: ../server/src/lobby.ts:260
+#: ../server/src/lobby.ts:264
 msgid "Partita in corso"
 msgstr "Game in progress"
 
 #. js-lingui-explicit-id
-#: ../server/src/lobby.ts:271
+#: ../server/src/lobby.ts:275
 msgid "Solo l'host può avviare la partita"
 msgstr "Only the host can start the game"
 
 #. js-lingui-explicit-id
-#: ../server/src/lobby.ts:274
+#: ../server/src/lobby.ts:278
 msgid "Servono almeno 2 giocatori"
 msgstr "At least 2 players are needed"
 
 #. js-lingui-explicit-id
-#: ../server/src/lobby.ts:274
+#: ../server/src/lobby.ts:278
 msgid "Non ci sono abbastanza giocatori"
 msgstr "Not enough players"
 
 #. js-lingui-explicit-id
-#: ../server/src/lobby.ts:285
+#: ../server/src/lobby.ts:289
 msgid "Impossibile avviare la partita"
 msgstr "Unable to start the game"
 
 #. js-lingui-explicit-id
-#: ../server/src/lobby.ts:298
+#: ../server/src/lobby.ts:304
 msgid "Nessuna partita in corso"
 msgstr "No game in progress"
 
 #. js-lingui-explicit-id
-#: ../server/src/lobby.ts:311
+#: ../server/src/lobby.ts:320
 msgid "Reazione non valida"
 msgstr "Invalid reaction"
 
 #. js-lingui-explicit-id
-#: ../server/src/lobby.ts:312
+#: ../server/src/lobby.ts:321
 msgid "Aspetta un attimo"
 msgstr "Wait a moment"
 
@@ -461,6 +461,113 @@ msgid "Drago"
 msgstr "Dragon"
 
 #. js-lingui-explicit-id
+#: ../shared/src/games/airhockey.ts:43
+msgid "Obiettivo di gol"
+msgstr "Goal target"
+
+#. js-lingui-explicit-id
+#: ../shared/src/games/airhockey.ts:46
+msgid "Rapida: vince chi segna 5 gol"
+msgstr "Quick: first to score 5 goals wins"
+
+#. js-lingui-explicit-id
+#: ../shared/src/games/airhockey.ts:47
+msgid "Classica: vince chi segna 7 gol"
+msgstr "Classic: first to score 7 goals wins"
+
+#. js-lingui-explicit-id
+#: ../shared/src/games/airhockey.ts:48
+msgid "Sfida lunga: vince chi segna 10 gol"
+msgstr "Long match: first to score 10 goals wins"
+
+#. js-lingui-explicit-id
+#: ../shared/src/games/airhockey.ts:53
+msgid "Stile del tavolo"
+msgstr "Table style"
+
+#. js-lingui-explicit-id
+#: ../shared/src/games/airhockey.ts:56
+#: ../shared/src/games/battleship.ts:89
+msgid "Casuale"
+msgstr "Random"
+
+#. js-lingui-explicit-id
+#: ../shared/src/games/airhockey.ts:57
+msgid "Ghiaccio classico"
+msgstr "Classic ice"
+
+#. js-lingui-explicit-id
+#: ../shared/src/games/airhockey.ts:58
+msgid "Neon / Sala giochi"
+msgstr "Neon / Arcade"
+
+#. js-lingui-explicit-id
+#: ../shared/src/games/airhockey.ts:59
+msgid "Rosso & Blu"
+msgstr "Red & Blue"
+
+#. js-lingui-explicit-id
+#: ../shared/src/games/airhockey.ts:60
+msgid "Campo da calcio"
+msgstr "Football pitch"
+
+#. js-lingui-explicit-id
+#: ../shared/src/games/airhockey.ts:61
+msgid "Spazio"
+msgstr "Space"
+
+#. js-lingui-explicit-id
+#: ../shared/src/games/airhockey.ts:62
+msgid "Acquerello"
+msgstr "Watercolor"
+
+#. js-lingui-explicit-id
+#: ../shared/src/games/airhockey.ts:309
+#: ../shared/src/games/battleship.ts:300
+#: ../shared/src/games/briscola.ts:146
+#: ../shared/src/games/forza4.ts:248
+#: ../shared/src/games/hangman.ts:248
+#: ../shared/src/games/kaboo.ts:353
+#: ../shared/src/games/ludo.ts:111
+#: ../shared/src/games/memory.ts:197
+#: ../shared/src/games/rps.ts:190
+#: ../shared/src/games/rubamazzo.ts:192
+#: ../shared/src/games/scartino.ts:333
+#: ../shared/src/games/scopa.ts:286
+#: ../shared/src/games/tris.ts:49
+msgid "La partita è finita"
+msgstr "The game is over"
+
+#. js-lingui-explicit-id
+#: ../shared/src/games/airhockey.ts:310
+#: ../shared/src/games/battleship.ts:302
+#: ../shared/src/games/hangman.ts:250
+#: ../shared/src/games/rps.ts:192
+msgid "Non sei in questa partita"
+msgstr "You're not in this game"
+
+#. js-lingui-explicit-id
+#: ../shared/src/games/airhockey.ts:313
+#: ../shared/src/games/battleship.ts:318
+#: ../shared/src/games/briscola.ts:149
+#: ../shared/src/games/forza4.ts:254
+#: ../shared/src/games/hangman.ts:256
+#: ../shared/src/games/kaboo.ts:356
+#: ../shared/src/games/kaboo.ts:433
+#: ../shared/src/games/ludo.ts:113
+#: ../shared/src/games/ludo.ts:128
+#: ../shared/src/games/memory.ts:201
+#: ../shared/src/games/rps.ts:195
+#: ../shared/src/games/rubamazzo.ts:194
+#: ../shared/src/games/scartino.ts:285
+#: ../shared/src/games/scartino.ts:336
+#: ../shared/src/games/scartino.ts:396
+#: ../shared/src/games/scopa.ts:288
+#: ../shared/src/games/tris.ts:53
+msgid "Mossa non valida"
+msgstr "Invalid move"
+
+#. js-lingui-explicit-id
 #: ../shared/src/games/battleship.ts:74
 msgid "Mare aperto"
 msgstr "Open sea"
@@ -489,11 +596,6 @@ msgstr "Atoll"
 #: ../shared/src/games/battleship.ts:85
 msgid "Mappa"
 msgstr "Map"
-
-#. js-lingui-explicit-id
-#: ../shared/src/games/battleship.ts:89
-msgid "Casuale"
-msgstr "Random"
 
 #. js-lingui-explicit-id
 #: ../shared/src/games/battleship.ts:94
@@ -546,29 +648,6 @@ msgid "L'avversario vede solo quante navi ti restano, non quanto sono grandi."
 msgstr "Your opponent only sees how many ships you have left, not how big they are."
 
 #. js-lingui-explicit-id
-#: ../shared/src/games/battleship.ts:300
-#: ../shared/src/games/briscola.ts:146
-#: ../shared/src/games/forza4.ts:248
-#: ../shared/src/games/hangman.ts:248
-#: ../shared/src/games/kaboo.ts:353
-#: ../shared/src/games/ludo.ts:111
-#: ../shared/src/games/memory.ts:197
-#: ../shared/src/games/rps.ts:190
-#: ../shared/src/games/rubamazzo.ts:192
-#: ../shared/src/games/scartino.ts:333
-#: ../shared/src/games/scopa.ts:286
-#: ../shared/src/games/tris.ts:49
-msgid "La partita è finita"
-msgstr "The game is over"
-
-#. js-lingui-explicit-id
-#: ../shared/src/games/battleship.ts:302
-#: ../shared/src/games/hangman.ts:250
-#: ../shared/src/games/rps.ts:192
-msgid "Non sei in questa partita"
-msgstr "You're not in this game"
-
-#. js-lingui-explicit-id
 #: ../shared/src/games/battleship.ts:306
 msgid "Hai già schierato la flotta"
 msgstr "You have already deployed your fleet"
@@ -596,26 +675,6 @@ msgstr "Invalid ship placement"
 #: ../shared/src/games/tris.ts:50
 msgid "Non è il tuo turno"
 msgstr "It's not your turn"
-
-#. js-lingui-explicit-id
-#: ../shared/src/games/battleship.ts:318
-#: ../shared/src/games/briscola.ts:149
-#: ../shared/src/games/forza4.ts:254
-#: ../shared/src/games/hangman.ts:256
-#: ../shared/src/games/kaboo.ts:356
-#: ../shared/src/games/kaboo.ts:433
-#: ../shared/src/games/ludo.ts:113
-#: ../shared/src/games/ludo.ts:128
-#: ../shared/src/games/memory.ts:201
-#: ../shared/src/games/rps.ts:195
-#: ../shared/src/games/rubamazzo.ts:194
-#: ../shared/src/games/scartino.ts:285
-#: ../shared/src/games/scartino.ts:336
-#: ../shared/src/games/scartino.ts:396
-#: ../shared/src/games/scopa.ts:288
-#: ../shared/src/games/tris.ts:53
-msgid "Mossa non valida"
-msgstr "Invalid move"
 
 #. js-lingui-explicit-id
 #: ../shared/src/games/battleship.ts:320
@@ -2145,26 +2204,22 @@ msgstr "Mission: {mission}"
 msgid "Completa una missione"
 msgstr "Complete a mission"
 
-#: src/games/battleship/BattleshipLocal.tsx:25
-#: src/games/forza4/Forza4Local.tsx:28
-#: src/games/memory/MemoryLocal.tsx:31
-#: src/games/tris/TrisLocal.tsx:14
-msgid "facile"
-msgstr "easy"
+#: src/games/airhockey/AirHockeyLocal.tsx:23
+#: src/games/kaboo/KabooLocal.tsx:25
+msgid "Facile"
+msgstr "Easy"
 
-#: src/games/battleship/BattleshipLocal.tsx:26
-#: src/games/forza4/Forza4Local.tsx:29
-#: src/games/memory/MemoryLocal.tsx:32
-#: src/games/tris/TrisLocal.tsx:14
-msgid "media"
-msgstr "medium"
+#: src/games/airhockey/AirHockeyLocal.tsx:24
+#: src/games/kaboo/KabooLocal.tsx:25
+msgid "Medio"
+msgstr "Medium"
 
-#: src/games/battleship/BattleshipLocal.tsx:27
-#: src/games/forza4/Forza4Local.tsx:30
-#: src/games/memory/MemoryLocal.tsx:33
-msgid "difficile"
-msgstr "hard"
+#: src/games/airhockey/AirHockeyLocal.tsx:25
+#: src/games/kaboo/KabooLocal.tsx:25
+msgid "Difficile"
+msgstr "Hard"
 
+#: src/games/airhockey/AirHockeyLocal.tsx:38
 #: src/games/battleship/BattleshipLocal.tsx:40
 #: src/games/forza4/Forza4Local.tsx:43
 #: src/games/hangman/HangmanLocal.tsx:34
@@ -2174,6 +2229,7 @@ msgstr "hard"
 msgid "Allenamento contro il computer"
 msgstr "Practice against the computer"
 
+#: src/games/airhockey/AirHockeyLocal.tsx:39
 #: src/games/battleship/BattleshipLocal.tsx:41
 #: src/games/forza4/Forza4Local.tsx:45
 #: src/games/kaboo/KabooLocal.tsx:44
@@ -2181,6 +2237,7 @@ msgstr "Practice against the computer"
 msgid "Difficoltà"
 msgstr "Difficulty"
 
+#: src/games/airhockey/AirHockeyLocal.tsx:48
 #: src/games/battleship/BattleshipLocal.tsx:50
 #: src/games/forza4/Forza4Local.tsx:55
 #: src/games/hangman/HangmanLocal.tsx:38
@@ -2189,6 +2246,9 @@ msgstr "Difficulty"
 msgid "Inizia"
 msgstr "Start"
 
+#: src/games/airhockey/AirHockeyLocal.tsx:100
+#: src/games/airhockey/AirHockeyLocal.tsx:100
+#: src/games/airhockey/AirHockeyTable.tsx:28
 #: src/games/battleship/BattleshipLocal.tsx:68
 #: src/games/briscola/BriscolaLocal.tsx:64
 #: src/games/briscola/BriscolaTable.tsx:54
@@ -2211,6 +2271,21 @@ msgstr "Start"
 msgid "Tu"
 msgstr "You"
 
+#: src/games/airhockey/AirHockeyLocal.tsx:107
+#: src/games/hangman/HangmanLocal.tsx:86
+#: src/games/kaboo/KabooLocal.tsx:155
+#: src/games/rps/RpsLocal.tsx:72
+msgid "Vinte:"
+msgstr "Won:"
+
+#: src/games/airhockey/AirHockeyLocal.tsx:110
+#: src/games/hangman/HangmanLocal.tsx:89
+#: src/games/kaboo/KabooLocal.tsx:156
+#: src/games/rps/RpsLocal.tsx:75
+msgid "Perse:"
+msgstr "Lost:"
+
+#: src/games/airhockey/AirHockeyLocal.tsx:131
 #: src/games/battleship/BattleshipLocal.tsx:135
 #: src/games/forza4/Forza4Local.tsx:156
 #: src/games/hangman/HangmanLocal.tsx:105
@@ -2220,6 +2295,7 @@ msgstr "You"
 msgid "Cambia opzioni"
 msgstr "Change options"
 
+#: src/games/airhockey/AirHockeyLocal.tsx:133
 #: src/games/battleship/BattleshipLocal.tsx:137
 #: src/games/forza4/Forza4Local.tsx:158
 #: src/games/hangman/HangmanLocal.tsx:107
@@ -2228,6 +2304,103 @@ msgstr "Change options"
 #: src/games/rps/RpsLocal.tsx:83
 msgid "Le partite contro il computer non assegnano punti in classifica."
 msgstr "Games against the computer don't award leaderboard points."
+
+#: src/games/airhockey/AirHockeyOnline.tsx:140
+#: src/games/rps/RpsTable.tsx:77
+msgid "In attesa di {name}…"
+msgstr "Waiting for {name}…"
+
+#: src/games/airhockey/AirHockeyRules.tsx:39
+msgid "Mandare il dischetto nella porta dell'avversario, difendendo la tua."
+msgstr "Send the puck into your opponent's goal while defending your own."
+
+#: src/games/airhockey/AirHockeyRules.tsx:43
+msgid "Si gioca in due, in tempo reale. La tua porta è sempre <0>in basso</0>: muovi la tua manopola col <1>mouse</1> (o il trackpad) oppure <2>trascinandola col dito</2> su telefono e tablet."
+msgstr "Two players, in real time. Your goal is always <0>at the bottom</0>: move your mallet with the <1>mouse</1> (or trackpad) or by <2>dragging it with your finger</2> on phones and tablets."
+
+#: src/games/airhockey/AirHockeyRules.tsx:49
+msgid "La manopola resta nella <0>tua metà campo</0>: non puoi superare la linea centrale."
+msgstr "The mallet stays in <0>your half</0>: you can't cross the centre line."
+
+#: src/games/airhockey/AirHockeyRules.tsx:54
+msgid "Più veloce colpisci, più forte parte il dischetto. Usa le sponde per i tiri di rimbalzo."
+msgstr "The faster you hit, the harder the puck flies. Use the rails for bank shots."
+
+#: src/games/airhockey/AirHockeyRules.tsx:59
+msgid "Il dischetto rimbalza sulle sponde e sulle manopole; la sua velocità massima è la stessa per tutti, così si gioca alla pari su ogni dispositivo."
+msgstr "The puck bounces off the rails and the mallets; its top speed is the same for everyone, so play is fair on every device."
+
+#: src/games/airhockey/AirHockeyRules.tsx:62
+msgid "Dopo ogni gol il punteggio si aggiorna, il dischetto torna al centro e, dopo un attimo, riparte verso chi ha subito il gol."
+msgstr "After each goal the score updates, the puck goes back to the centre and, after a moment, heads towards whoever conceded."
+
+#: src/games/airhockey/AirHockeyRules.tsx:64
+#: src/games/hangman/HangmanRules.tsx:72
+#: src/games/rps/RpsRules.tsx:37
+msgid "Opzioni prima della partita"
+msgstr "Options before the game"
+
+#: src/games/airhockey/AirHockeyRules.tsx:67
+msgid "<0>Obiettivo</0>: Rapida (5 gol), Classica (7 gol) o Sfida lunga (10 gol)."
+msgstr "<0>Target</0>: Quick (5 goals), Classic (7 goals) or Long match (10 goals)."
+
+#: src/games/airhockey/AirHockeyRules.tsx:72
+msgid "<0>Tavolo</0>: Ghiaccio classico, Neon / Sala giochi, Rosso & Blu, Campo da calcio (con un pallone al posto del dischetto), Spazio o Acquerello, oppure Casuale (uno a sorpresa a ogni partita)."
+msgstr "<0>Table</0>: Classic ice, Neon / Arcade, Red & Blue, Football pitch (with a ball instead of the puck), Space or Watercolor, or Random (a surprise one every game)."
+
+#: src/games/airhockey/AirHockeyRules.tsx:78
+msgid "<0>Contro il computer</0> scegli anche la difficoltà: Facile, Medio o Difficile."
+msgstr "<0>Against the computer</0> you also choose the difficulty: Easy, Medium or Hard."
+
+#: src/games/airhockey/AirHockeyRules.tsx:87
+msgid "Vince chi segna per primo il numero di gol scelto."
+msgstr "The first to score the chosen number of goals wins."
+
+#: src/games/airhockey/AirHockeyRules.tsx:88
+#: src/games/hangman/HangmanRules.tsx:70
+#: src/games/rps/RpsRules.tsx:68
+msgid "Le partite online assegnano i punti in classifica. Quelle contro il computer sono solo allenamento."
+msgstr "Online games award leaderboard points. Those against the computer are just practice."
+
+#: src/games/airhockey/AirHockeyTable.tsx:36
+msgid "Gol!"
+msgstr "Goal!"
+
+#: src/games/airhockey/AirHockeyTable.tsx:36
+msgid "Gol subito!"
+msgstr "Goal conceded!"
+
+#: src/games/airhockey/AirHockeyTable.tsx:36
+msgid "Gol di {name}!"
+msgstr "{name} scores!"
+
+#: src/games/airhockey/AirHockeyTable.tsx:42
+msgid "a {n} gol"
+msgstr "first to {n}"
+
+#: src/games/airhockey/AirHockeyTable.tsx:46
+msgid "Tavolo da air hockey"
+msgstr "Air hockey table"
+
+#: src/games/battleship/BattleshipLocal.tsx:25
+#: src/games/forza4/Forza4Local.tsx:28
+#: src/games/memory/MemoryLocal.tsx:31
+#: src/games/tris/TrisLocal.tsx:14
+msgid "facile"
+msgstr "easy"
+
+#: src/games/battleship/BattleshipLocal.tsx:26
+#: src/games/forza4/Forza4Local.tsx:29
+#: src/games/memory/MemoryLocal.tsx:32
+#: src/games/tris/TrisLocal.tsx:14
+msgid "media"
+msgstr "medium"
+
+#: src/games/battleship/BattleshipLocal.tsx:27
+#: src/games/forza4/Forza4Local.tsx:30
+#: src/games/memory/MemoryLocal.tsx:33
+msgid "difficile"
+msgstr "hard"
 
 #: src/games/battleship/BattleshipRules.tsx:24
 msgid "Affondare tutte le navi dell'avversario prima che lui affondi le tue."
@@ -2798,18 +2971,6 @@ msgstr "Mistakes: {misses} of {max}"
 msgid "Il computer sceglie una parola a caso: indovinala prima di sbagliare 6 lettere."
 msgstr "The computer picks a random word: guess it before you get 6 letters wrong."
 
-#: src/games/hangman/HangmanLocal.tsx:86
-#: src/games/kaboo/KabooLocal.tsx:155
-#: src/games/rps/RpsLocal.tsx:72
-msgid "Vinte:"
-msgstr "Won:"
-
-#: src/games/hangman/HangmanLocal.tsx:89
-#: src/games/kaboo/KabooLocal.tsx:156
-#: src/games/rps/RpsLocal.tsx:75
-msgid "Perse:"
-msgstr "Lost:"
-
 #: src/games/hangman/HangmanLocal.tsx:96
 msgid "Hai indovinato la parola"
 msgstr "You guessed the word"
@@ -2950,16 +3111,6 @@ msgstr "<0>Simultaneous challenge</0>: both look for the same word picked by the
 msgid "<0>Parola a scelta</0>: un giocatore scrive la parola (con un indizio, se vuole) e l'altro la indovina. Chi l'ha scritta vince se l'avversario viene impiccato. A ogni rivincita i ruoli si scambiano."
 msgstr "<0>Your own word</0>: one player writes the word (with a hint, if they like) and the other guesses it. Whoever wrote it wins if the opponent is hanged. The roles swap at every rematch."
 
-#: src/games/hangman/HangmanRules.tsx:70
-#: src/games/rps/RpsRules.tsx:68
-msgid "Le partite online assegnano i punti in classifica. Quelle contro il computer sono solo allenamento."
-msgstr "Online games award leaderboard points. Those against the computer are just practice."
-
-#: src/games/hangman/HangmanRules.tsx:72
-#: src/games/rps/RpsRules.tsx:37
-msgid "Opzioni prima della partita"
-msgstr "Options before the game"
-
 #: src/games/hangman/HangmanRules.tsx:75
 msgid "<0>Lingua delle parole</0>: le parole scelte dal sistema sono in italiano, inglese o spagnolo. Contro il computer è la tua lingua, online quella di chi crea la stanza; si può cambiare prima di iniziare."
 msgstr "<0>Language of the words</0>: the words picked by the system are in Italian, English or Spanish. Against the computer it's your language, online the language of whoever creates the room; it can be changed before starting."
@@ -2996,129 +3147,138 @@ msgstr "Time for the word"
 msgid "{found}/{total} lettere · {misses} errori"
 msgstr "{found}/{total} letters · {misses} mistakes"
 
-#: src/games/index.ts:91
+#: src/games/index.ts:97
 msgid "Tris"
 msgstr "Tic-Tac-Toe"
 
-#: src/games/index.ts:94
+#: src/games/index.ts:100
 msgid "Tre in fila e hai vinto."
 msgstr "Three in a row and you win."
 
-#: src/games/index.ts:95
-#: src/games/index.ts:173
-#: src/games/index.ts:199
-#: src/games/index.ts:213
-#: src/games/index.ts:226
-#: src/games/index.ts:239
+#: src/games/index.ts:101
+#: src/games/index.ts:179
+#: src/games/index.ts:205
+#: src/games/index.ts:219
+#: src/games/index.ts:232
+#: src/games/index.ts:245
+#: src/games/index.ts:260
 #: src/games/scopa/ScopaLocal.tsx:28
 msgid "2 giocatori"
 msgstr "2 players"
 
-#: src/games/index.ts:104
+#: src/games/index.ts:110
 msgid "Ludo"
 msgstr "Ludo"
 
-#: src/games/index.ts:107
+#: src/games/index.ts:113
 msgid "Tira il dado e porta a casa le tue pedine."
 msgstr "Roll the die and bring your pawns home."
 
-#: src/games/index.ts:108
-#: src/games/index.ts:121
-#: src/games/index.ts:186
+#: src/games/index.ts:114
+#: src/games/index.ts:127
+#: src/games/index.ts:192
 msgid "2–4 giocatori"
 msgstr "2–4 players"
 
-#: src/games/index.ts:117
+#: src/games/index.ts:123
 msgid "Rubamazzo"
 msgstr "Rubamazzo"
 
-#: src/games/index.ts:120
+#: src/games/index.ts:126
 msgid "Gioca la carta giusta e ruba il mazzetto agli altri."
 msgstr "Play the right card and steal the others’ piles."
 
-#: src/games/index.ts:130
+#: src/games/index.ts:136
 msgid "Scopa"
 msgstr "Scopa"
 
-#: src/games/index.ts:133
+#: src/games/index.ts:139
 msgid "Prendi le carte dalla tavola e fai scopa."
 msgstr "Capture the cards on the table and sweep it clean."
 
-#: src/games/index.ts:134
+#: src/games/index.ts:140
 msgid "2 o 4 giocatori"
 msgstr "2 or 4 players"
 
-#: src/games/index.ts:143
+#: src/games/index.ts:149
 msgid "Briscola"
 msgstr "Briscola"
 
-#: src/games/index.ts:146
+#: src/games/index.ts:152
 msgid "Il classico con le carte italiane: supera i 60 punti."
 msgstr "The classic with Italian cards: score over 60 points."
 
-#: src/games/index.ts:147
+#: src/games/index.ts:153
 msgid "2 o 4 giocatori (a coppie)"
 msgstr "2 or 4 players (in pairs)"
 
-#: src/games/index.ts:156
+#: src/games/index.ts:162
 msgid "Scartino"
 msgstr "Scartino"
 
-#: src/games/index.ts:159
+#: src/games/index.ts:165
 msgid "Scarta per colore o numero e grida «Scartino!»."
 msgstr "Discard by colour or number and shout “Scartino!”."
 
-#: src/games/index.ts:160
+#: src/games/index.ts:166
 msgid "2–6 giocatori"
 msgstr "2–6 players"
 
-#: src/games/index.ts:169
+#: src/games/index.ts:175
 msgid "L'Impiccato"
 msgstr "Hangman"
 
-#: src/games/index.ts:172
+#: src/games/index.ts:178
 msgid "Indovina la parola prima che l’omino sia completo."
 msgstr "Guess the word before the little man is complete."
 
-#: src/games/index.ts:182
+#: src/games/index.ts:188
 msgid "Kaboo"
 msgstr "Kaboo"
 
-#: src/games/index.ts:185
+#: src/games/index.ts:191
 msgid "Ricorda le tue carte coperte e grida «Kaboo!» col totale più basso."
 msgstr "Remember your face-down cards and shout “Kaboo!” with the lowest total."
 
-#: src/games/index.ts:195
+#: src/games/index.ts:201
 msgid "Sasso, Carta, Forbice"
 msgstr "Rock, Paper, Scissors"
 
-#: src/games/index.ts:198
+#: src/games/index.ts:204
 msgid "Sfida lampo: scegli in segreto e scopri chi vince."
 msgstr "Lightning duel: choose in secret and see who wins."
 
-#: src/games/index.ts:209
+#: src/games/index.ts:215
 msgid "Forza Quattro"
 msgstr "Four in a Row"
 
-#: src/games/index.ts:212
+#: src/games/index.ts:218
 msgid "Fai cadere i dischi e mettine quattro in fila."
 msgstr "Drop the discs and line up four of them."
 
-#: src/games/index.ts:222
+#: src/games/index.ts:228
 msgid "Battaglia Navale"
 msgstr "Battleship"
 
-#: src/games/index.ts:225
+#: src/games/index.ts:231
 msgid "Schiera la flotta tra le isole e affonda quella avversaria."
 msgstr "Deploy your fleet among the islands and sink the enemy's."
 
-#: src/games/index.ts:235
+#: src/games/index.ts:241
 msgid "Memory"
 msgstr "Memory"
 
-#: src/games/index.ts:238
+#: src/games/index.ts:244
 msgid "Scopri due carte alla volta e trova più coppie dell'avversario."
 msgstr "Turn two cards at a time and find more pairs than your opponent."
+
+#: src/games/index.ts:256
+msgid "Air Hockey"
+msgstr "Air Hockey"
+
+#: src/games/index.ts:259
+msgid "Sfida lampo in tempo reale: tira forte e difendi la porta."
+msgstr "A lightning real-time duel: shoot hard and guard your goal."
 
 #: src/games/kaboo/KabooCard.tsx:10
 msgid "cuori"
@@ -3160,18 +3320,6 @@ msgstr "King of {suit}"
 #: src/games/kaboo/KabooCard.tsx:22
 msgid "{n} di {suit}"
 msgstr "{n} of {suit}"
-
-#: src/games/kaboo/KabooLocal.tsx:25
-msgid "Facile"
-msgstr "Easy"
-
-#: src/games/kaboo/KabooLocal.tsx:25
-msgid "Medio"
-msgstr "Medium"
-
-#: src/games/kaboo/KabooLocal.tsx:25
-msgid "Difficile"
-msgstr "Hard"
 
 #: src/games/kaboo/KabooLocal.tsx:56
 msgid "1 contro 1"
@@ -3827,10 +3975,6 @@ msgstr "Draw: the round is played again"
 #: src/games/rps/RpsTable.tsx:76
 msgid "I giocatori stanno scegliendo…"
 msgstr "The players are choosing…"
-
-#: src/games/rps/RpsTable.tsx:77
-msgid "In attesa di {name}…"
-msgstr "Waiting for {name}…"
 
 #: src/games/rps/RpsTable.tsx:78
 msgid "Scegli la tua mossa"

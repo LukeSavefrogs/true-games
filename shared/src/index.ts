@@ -18,3 +18,4 @@ export * from './games/forza4';
 export * from './games/rps';
 export * from './games/battleship';
 export * from './games/memory';
+export * from './games/airhockey';

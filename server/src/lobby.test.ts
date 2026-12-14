@@ -1,5 +1,5 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
-import type { HangmanState, TrisState } from '@veroplay/shared';
+import type { AirHockeyState, HangmanState, TrisState } from '@veroplay/shared';
 import { cleanName, Lobby, type Room } from './lobby';
 
 const setup = () => {
@@ -313,5 +313,79 @@ describe('reactions', () => {
     // A second one sent after 2.5 s can arrive a bit earlier than that.
     expect(lobby.react('host', '🔥', 12_100)).toBeNull();
     expect(hooks.reacted).toHaveBeenCalledTimes(3);
+  });
+});
+
+describe('real-time games', () => {
+  it('applies moves quietly and sends the table at every tick', () => {
+    const { lobby, hooks } = setup();
+    const room = created(lobby, 'airhockey', 'a');
+    join(lobby, room, 'b');
+    expect(lobby.start('a')).toBeNull();
+    hooks.changed.mockClear();
+    expect(lobby.move('a', { x: 0.3, y: 1.2 })).toBeNull();
+    expect(hooks.changed).not.toHaveBeenCalled();
+    vi.advanceTimersByTime(100);
+    expect(hooks.changed.mock.calls.length).toBeGreaterThanOrEqual(2);
+    const s = room.state as AirHockeyState;
+    expect(s.mallets[0].x).toBeCloseTo(0.3);
+    expect(s.mallets[0].y).toBeCloseTo(1.2);
+  });
+
+  it('ends the game when a tick scores the last goal', () => {
+    const { lobby, hooks } = setup();
+    const room = created(lobby, 'airhockey', 'a');
+    join(lobby, room, 'b');
+    lobby.start('a');
+    const s = room.state as AirHockeyState;
+    // The puck flying into the top goal, the mallets out of the way.
+    const aside = (y: number) => ({ x: 0.1, y, vx: 0, vy: 0, tx: 0.1, ty: y });
+    room.state = { ...s, score: [6, 0], serveAt: null, puck: { x: 0.5, y: 0.3, vx: 0, vy: -3 }, mallets: [aside(1.5), aside(0.1)] };
+    vi.advanceTimersByTime(500);
+    expect(room.status).toBe('finished');
+    expect(room.result).toEqual({ winners: ['a'] });
+    expect(hooks.finished).toHaveBeenCalledOnce();
+    vi.advanceTimersByTime(500);
+    expect(hooks.finished).toHaveBeenCalledOnce();
+  });
+
+  it('interrupts a game nobody plays any more, without points', () => {
+    const { lobby, hooks } = setup();
+    const room = created(lobby, 'airhockey', 'a');
+    join(lobby, room, 'b');
+    lobby.start('a');
+    vi.advanceTimersByTime(60_000);
+    lobby.move('b', { x: 0.5, y: 0.3 });
+    vi.advanceTimersByTime(110_000);
+    expect(room.status).toBe('playing');
+    vi.advanceTimersByTime(15_000);
+    expect(room.status).toBe('lobby');
+    expect(room.state).toBeNull();
+    expect(hooks.finished).not.toHaveBeenCalled();
+    hooks.changed.mockClear();
+    vi.advanceTimersByTime(1000);
+    expect(hooks.changed).not.toHaveBeenCalled();
+  });
+
+  it('stands still while a player is away, then serves again', () => {
+    const { lobby, hooks } = setup();
+    const room = created(lobby, 'airhockey', 'a');
+    join(lobby, room, 'b');
+    lobby.start('a');
+    vi.advanceTimersByTime(2000);
+    lobby.disconnect('b', 's-b');
+    hooks.changed.mockClear();
+    vi.advanceTimersByTime(30_000);
+    // One update when it stops, none while it waits.
+    expect(hooks.changed).toHaveBeenCalledOnce();
+    const held = room.state as AirHockeyState;
+    expect(held.score).toEqual([0, 0]);
+    expect(held.puck).toMatchObject({ x: 0.5, y: 0.8, vx: 0, vy: 0 });
+    expect(held.serveAt).not.toBeNull();
+    lobby.join('b', 's-b2', 'b', null, room.code);
+    vi.advanceTimersByTime(2000);
+    const s = room.state as AirHockeyState;
+    expect(s.serveAt).toBeNull();
+    expect(s.puck.vy).not.toBe(0);
   });
 });
