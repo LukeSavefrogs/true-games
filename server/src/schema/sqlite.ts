@@ -159,3 +159,12 @@ export const roomSnapshots = sqliteTable('room_snapshots', {
   data: text('data').notNull(),
   savedAt: text('saved_at').notNull(),
 });
+
+/**
+ * When this server first ran with each online game: daily missions ask to
+ * play a game only from the day after it went live (see `dailyMissions`).
+ */
+export const gameReleases = sqliteTable('game_releases', {
+  gameId: text('game_id').primaryKey(),
+  liveAt: text('live_at').notNull(),
+});

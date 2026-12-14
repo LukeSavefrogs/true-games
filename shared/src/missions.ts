@@ -180,8 +180,9 @@ export const getMission = (id: string) => MISSIONS.find((m) => m.id === id);
 /**
  * Games released up to this time (the ones on the platform when #124 was
  * fixed) are in the daily missions from that day; later ones only from the
- * day after their release (`ADDED_AT`), so a game deployed during the day
- * never changes that day's missions.
+ * day after they went live (the server records it, see `game_releases`;
+ * `ADDED_AT` without it), so a game deployed during the day never changes
+ * that day's missions.
  */
 const DAILY_POOL_START = { at: '2026-12-14T21:00:00+01:00', day: '2026-12-14' };
 
@@ -207,7 +208,11 @@ function dailyGames(day: string, addedAt: Partial<Record<GameId, string>>): Game
     .map(([g]) => g);
 }
 
-const ONLINE_ADDED_AT: Partial<Record<GameId, string>> = Object.fromEntries(GAME_IDS.map((g) => [g, ADDED_AT[g]]).filter(([, at]) => at));
+/**
+ * When each online game was added (merge time), the fallback for when it went
+ * live; a game whose date the GitHub Action hasn't recorded yet has none.
+ */
+export const ONLINE_ADDED_AT = Object.fromEntries(GAME_IDS.flatMap((g) => (ADDED_AT[g] ? [[g, ADDED_AT[g]] as const] : [])));
 
 /*
  * Daily missions: one from each slot, picked by the date, so everyone gets
@@ -243,8 +248,8 @@ function hash(text: string) {
 export const dayOf = (date: Date) => date.toISOString().slice(0, 10);
 
 /**
- * The three daily missions of a UTC day (`YYYY-MM-DD`); `addedAt` (when the
- * games were added) is there for the tests.
+ * The three daily missions of a UTC day (`YYYY-MM-DD`); `addedAt` is when
+ * each online game went live (default: when it was added).
  */
 export function dailyMissions(day: string, addedAt: Partial<Record<GameId, string>> = ONLINE_ADDED_AT): MissionDef[] {
   return dailySlots(day, addedAt).map((slot, i) => {
@@ -324,16 +329,18 @@ function status(m: MissionDef, played: Played, done: Parameters<typeof measure>[
  * `pastDailies` is how many daily missions the player completed before
  * `today` (the server keeps them: old days aren't evaluated again).
  * `solo` are the single-player games, which count only for their missions.
+ * `liveAt` is when each online game went live (default: `ADDED_AT`).
  */
 export function evaluateMissions(
   records: readonly GameRecord[],
   pastDailies: number,
   today: string,
   solo: readonly SoloRecord[] = [],
+  liveAt: Partial<Record<GameId, string>> = ONLINE_ADDED_AT,
 ): MissionStatus[] {
   const played = { records, solo };
   const ofToday = { records: records.filter((r) => r.playedAt.startsWith(today)), solo: [] };
-  const daily = dailyMissions(today).map((m) => status(m, ofToday, { challenges: 0, masteries: 0, dailies: 0 }));
+  const daily = dailyMissions(today, liveAt).map((m) => status(m, ofToday, { challenges: 0, masteries: 0, dailies: 0 }));
 
   // Missions counting other missions come last, once those are known.
   const isMeta = (m: MissionDef) => m.goal.kind === 'challenges' || m.goal.kind === 'masteries' || m.goal.kind === 'dailies';

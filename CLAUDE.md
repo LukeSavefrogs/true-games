@@ -15,7 +15,7 @@
 
 ## Games
 
-- Don't write a new game's date by hand: after the merge, a GitHub Action adds it to `ADDED_AT` (`shared/src/added-at.json`, see README), which the "Più recenti" order and the daily missions use
+- Don't write a new game's date by hand: after the merge, a GitHub Action adds it to `ADDED_AT` (`shared/src/added-at.json`, see README) for the "Più recenti" order; daily missions don't depend on it, as the server records when each game goes live (`game_releases`)
 
 ## Language
 
