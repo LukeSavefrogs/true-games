@@ -449,6 +449,7 @@ main:has(.reactions) { padding-bottom: 5rem; }
   animation: turn-fade 1.9s ease-out forwards;
 }
 .turn-reminder { pointer-events: none; }
+.turn-reminder .turn-card { pointer-events: auto; }
 .turn-card {
   position: relative; overflow: hidden; min-width: min(70vw, 280px);
   display: flex; flex-direction: column; align-items: center; gap: 0.5rem;

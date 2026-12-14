@@ -12,7 +12,7 @@ docker compose up
 
 Apri http://localhost:5173. Il primo avvio installa le dipendenze (servizio `deps`).
 
-Durante una partita, l'avviso «Tocca a te» compare solo se il giocatore non tocca il gioco per 5 secondi (nei giochi di carte il conto parte dopo la pausa tra i turni) e non blocca i tocchi sul tavolo. Il tempo si cambia con `VITE_TURN_REMINDER_MS` (millisecondi, ad es. `VITE_TURN_REMINDER_MS=3000 docker compose up`); il client la legge in fase di build, quindi in produzione va passata a `docker build --build-arg VITE_TURN_REMINDER_MS=3000` (su Render basta impostarla tra le variabili del servizio).
+Durante una partita, l'avviso «Tocca a te» compare solo se il giocatore non tocca il gioco per 5 secondi (nei giochi di carte il conto parte dopo la pausa tra i turni) e non blocca i tocchi sul tavolo intorno: un tocco sull'avviso lo chiude soltanto. Il tempo si cambia con `VITE_TURN_REMINDER_MS` (millisecondi, ad es. `VITE_TURN_REMINDER_MS=3000 docker compose up`); il client la legge in fase di build, quindi in produzione va passata a `docker build --build-arg VITE_TURN_REMINDER_MS=3000` (su Render basta impostarla tra le variabili del servizio).
 
 ## Struttura
 

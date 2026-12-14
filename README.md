@@ -12,7 +12,7 @@ docker compose up
 
 Open http://localhost:5173. The first start installs the dependencies (`deps` service).
 
-During a game, the "Your turn" reminder appears only if the player doesn't touch the game for 5 seconds (in card games the count starts after the pause between turns) and it doesn't block taps on the table. The delay is set with `VITE_TURN_REMINDER_MS` (milliseconds, e.g. `VITE_TURN_REMINDER_MS=3000 docker compose up`); the client reads it at build time, so in production it must be passed to `docker build --build-arg VITE_TURN_REMINDER_MS=3000` (on Render, just set it among the service's variables).
+During a game, the "Your turn" reminder appears only if the player doesn't touch the game for 5 seconds (in card games the count starts after the pause between turns) and it doesn't block taps on the table around it: a tap on the message only closes it. The delay is set with `VITE_TURN_REMINDER_MS` (milliseconds, e.g. `VITE_TURN_REMINDER_MS=3000 docker compose up`); the client reads it at build time, so in production it must be passed to `docker build --build-arg VITE_TURN_REMINDER_MS=3000` (on Render, just set it among the service's variables).
 
 ## Structure
 

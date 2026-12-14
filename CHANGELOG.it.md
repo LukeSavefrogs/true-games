@@ -104,6 +104,10 @@ e questo progetto segue il [Versionamento Semantico](https://semver.org/lang/it/
 
 ### Corretto
 
+- Toccare il messaggio "Tocca a te" passava il tocco alla plancia
+  sotto (a Battaglia Navale sparava un colpo). Ora un tocco sul
+  messaggio lo chiude soltanto, in tutti i giochi; i tocchi intorno
+  arrivano ancora al gioco.
 - L'Impiccato sul telefono: le parole lunghe non allargano più la
   pagina e non lasciano una striscia vuota a destra. Le lettere si
   rimpiccioliscono per starci, e una parola troppo lunga anche così va

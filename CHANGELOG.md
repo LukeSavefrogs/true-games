@@ -97,6 +97,9 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Fixed
 
+- Tapping the "Your turn" message passed the tap to the board below
+  (in Battleship it fired a shot). Now a tap on the message only
+  closes it, in every game; taps around it still reach the game.
 - Hangman on phones: long words no longer widen the page or leave a
   blank strip on the right. The letters shrink to fit the space, and
   a word too long even then goes on to the next line, with a ↵ at the
