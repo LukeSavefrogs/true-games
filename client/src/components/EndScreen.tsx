@@ -6,6 +6,7 @@ import { Link } from 'react-router';
 import { playSound } from '../audio';
 import { listNames } from '../i18n';
 import { useMarathon } from '../marathon/context';
+import { useGameOverHere } from '../net/localPlay';
 import { useEndDetailsAction } from './endDetails';
 import { OutcomeIcon, OutcomeTitle, outcomeText } from './OutcomeTitle';
 
@@ -32,6 +33,8 @@ interface Props {
 export function EndScreen({ outcome, title, detail, children, onRematch, rematchDisabled, rematch, onBack, inline }: Props) {
   // A jingle when the game ends: a fanfare, a sad tune or a neutral one.
   useEffect(() => playSound(outcome), [outcome]);
+  // Friends stop seeing a game on the device as in progress.
+  useGameOverHere();
   // Over the table, so it shows without scrolling; it can shrink to a pill to look at the table.
   const [open, setOpen] = useState(true);
   // The game's own details of the result (e.g. the points of the last deal).

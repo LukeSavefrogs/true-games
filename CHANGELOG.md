@@ -80,6 +80,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   in every game. Its arrow shrinks it to a pill at the bottom to look at
   the table, and a tap on the pill opens it again. In Scopa the final
   points are under its "Details" button.
+- Friends see you **In a game** also while you play against the
+  computer, alone (Snake, Sudoku, Solitaire) or on the same device,
+  not only in online rooms, until the end screen or leaving the game.
+  You can still be invited to an online game meanwhile.
 - The app is deployed on Render only when a new release is published on
   GitHub, no longer on every push to `main`.
 - A Sudoku or Solitaire game left halfway ends as lost when you play
@@ -93,6 +97,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Fixed
 
+- Hangman on phones: long words no longer widen the page or leave a
+  blank strip on the right. The letters shrink to fit the space, and
+  a word too long even then goes on to the next line, with a ↵ at the
+  end of the line so it doesn't look like two words.
 - "Invite friends" window (#125): friends' names were centered instead
   of sitting next to the avatar, above their status. Windows now keep
   their text aligned to the left wherever they open.
