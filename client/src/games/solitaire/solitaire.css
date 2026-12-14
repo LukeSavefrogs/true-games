@@ -1,0 +1,108 @@
+/* Solitario Sfida: Klondike with French cards drawn in CSS, on the pastel watercolor theme. */
+.sol-area {
+  --card-w: min(76px, calc((min(100vw, 620px) - 2.2rem) / 7.5));
+  --gap: calc(var(--card-w) * 0.08);
+  --sol-red: #c8374f;
+  --sol-black: #2d2843;
+  display: flex; flex-direction: column; align-items: center; gap: 0.6rem; width: 100%;
+}
+
+/* Race */
+.sol-race { display: grid; gap: 0.35rem; width: min(100%, 520px); }
+.sol-racer {
+  display: grid; grid-template-columns: minmax(5rem, 9rem) 1fr auto; align-items: center; gap: 0.6rem;
+  padding: 0.3rem 0.7rem; border-radius: 999px; background: var(--card); border: 2px solid transparent; font-size: 0.9rem;
+}
+.sol-racer.you { border-color: color-mix(in srgb, var(--accent) 45%, transparent); }
+.sol-racer.won { border-color: var(--gold); }
+.sol-racer-name { display: inline-flex; align-items: center; gap: 0.25rem; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-weight: 600; }
+.sol-racer-name svg { color: var(--muted); flex: none; }
+.sol-bar { position: relative; height: 0.55rem; border-radius: 999px; background: var(--bg-2); overflow: hidden; }
+.sol-bar > span { position: absolute; inset: 0 auto 0 0; border-radius: inherit; background: var(--wash); transition: width 0.4s ease; }
+.sol-racer-stats { color: var(--muted); font-variant-numeric: tabular-nums; white-space: nowrap; }
+.sol-racer-stats b { color: var(--text); }
+.sol-status { margin: 0; }
+.sol-notice { margin: 0; min-height: 1.3em; color: var(--muted); font-size: 0.9rem; text-align: center; }
+
+/* Table */
+.sol-table {
+  display: flex; flex-direction: column; gap: calc(var(--card-w) * 0.25);
+  padding: calc(var(--card-w) * 0.2); border-radius: var(--radius); background: var(--bg-2);
+  touch-action: none; user-select: none; -webkit-user-select: none;
+}
+.sol-top, .sol-tableau { display: grid; grid-template-columns: repeat(7, var(--card-w)); gap: var(--gap); }
+.sol-slot { position: relative; width: var(--card-w); aspect-ratio: 5 / 7; padding: 0; border: 0; background: none; color: inherit; }
+.sol-slot > .sol-card { position: absolute; inset: 0; }
+.sol-stock { cursor: pointer; border-radius: calc(var(--card-w) * 0.12); }
+.sol-stock:disabled { cursor: default; }
+.sol-stock:not(:disabled):hover .sol-back { filter: brightness(1.06); }
+.sol-recycle {
+  position: absolute; inset: 0; margin: auto; width: 45%; height: 45%; color: var(--muted);
+}
+.sol-stock:has(.sol-recycle) { border: 2px dashed var(--line); }
+.sol-count {
+  position: absolute; right: -4px; bottom: -4px; min-width: 1.4em; padding: 0.05em 0.35em; border-radius: 999px;
+  background: var(--card); color: var(--muted); font-size: 0.72rem; font-variant-numeric: tabular-nums; box-shadow: 0 1px 2px rgb(45 40 67 / 0.2);
+}
+.sol-waste { grid-column: span 2; width: auto; aspect-ratio: auto; height: calc(var(--card-w) * 1.4); }
+.sol-waste > .sol-card { right: auto; width: var(--card-w); left: calc(var(--i) * var(--card-w) * 0.3); }
+
+.sol-column { position: relative; min-height: calc(var(--card-w) * (1.4 + var(--h))); }
+.sol-column > .sol-card { position: absolute; left: 0; top: calc(var(--y, 0) * var(--card-w)); }
+
+/* Cards */
+.sol-card {
+  display: inline-grid; place-items: center; box-sizing: border-box;
+  width: var(--card-w); aspect-ratio: 5 / 7; border-radius: calc(var(--card-w) * 0.12);
+  box-shadow: 0 1px 3px rgb(45 40 67 / 0.25); font-family: Georgia, 'Times New Roman', serif; line-height: 1; overflow: hidden;
+}
+.sol-face { background: #fffdf7; border: 1px solid color-mix(in srgb, var(--ink) 25%, transparent); }
+.sol-face.red { color: var(--sol-red); }
+.sol-face.black { color: var(--sol-black); }
+.sol-corner {
+  position: absolute; display: flex; flex-direction: column; align-items: center; gap: 1px;
+  font-weight: 700; font-size: calc(var(--card-w) * 0.22);
+}
+.sol-corner small { font-size: 0.85em; }
+.sol-corner.tl { top: 4%; left: 7%; }
+.sol-corner.br { bottom: 4%; right: 7%; transform: rotate(180deg); }
+.sol-pip { font-size: calc(var(--card-w) * 0.48); margin-top: 18%; }
+.sol-pip.figure {
+  font-weight: 800; font-size: calc(var(--card-w) * 0.38); padding: 0.1em 0.2em; border-radius: 6px;
+  background: color-mix(in srgb, currentColor 10%, transparent);
+}
+.sol-back {
+  border: 2px solid #fffdf7;
+  background:
+    repeating-linear-gradient(45deg, rgb(255 255 255 / 0.16) 0 3px, transparent 3px 8px),
+    repeating-linear-gradient(-45deg, rgb(255 255 255 / 0.16) 0 3px, transparent 3px 8px),
+    linear-gradient(135deg, #c7a6ea, #e3c6f2 50%, #b9a2e6);
+}
+.sol-empty {
+  background: none; box-shadow: none; border: 2px dashed var(--line); color: var(--line);
+  font-size: calc(var(--card-w) * 0.4); font-family: inherit;
+}
+.grab { cursor: grab; touch-action: none; }
+.locked .grab { cursor: default; }
+.sol-card.picked { outline: 3px solid var(--accent); outline-offset: -1px; box-shadow: 0 4px 10px rgb(123 85 194 / 0.35); }
+.sol-card.lifted { opacity: 0.35; }
+
+.sol-ghost { position: fixed; z-index: 50; pointer-events: none; width: var(--card-w); }
+.sol-ghost .sol-card { position: absolute; left: 0; top: calc(var(--y, 0) * var(--card-w)); box-shadow: 0 8px 18px rgb(45 40 67 / 0.35); }
+
+.sol-actions { display: flex; flex-wrap: wrap; justify-content: center; gap: 0.5rem; }
+.sol-actions .btn { display: inline-flex; align-items: center; gap: 0.35rem; }
+
+@media (max-width: 420px) {
+  .sol-racer { grid-template-columns: minmax(4rem, 6rem) 1fr auto; gap: 0.4rem; font-size: 0.82rem; }
+  .sol-actions .btn { font-size: 0.85rem; padding-inline: 0.7rem; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .sol-bar > span { transition: none; }
+}
+
+/* Rules */
+.sol-rules-row { --card-w: 46px; display: flex; gap: 6px; justify-content: center; }
+.sol-rules-col { --card-w: 46px; position: relative; width: var(--card-w); height: calc(var(--card-w) * 2.3); }
+.sol-rules-col .sol-card { position: absolute; left: 0; top: calc(var(--y, 0) * var(--card-w)); }

@@ -1,7 +1,7 @@
 import type { MessageDescriptor } from '@lingui/core';
 import { msg } from '@lingui/core/macro';
 import { MEMORY_REVEAL_MS, RPS_REVEAL_MS, type GameId, type PlayerId, type RoomView, type SoloGameId } from '@veroplay/shared';
-import { Brain, CircleDot, Disc3, Dices, GalleryHorizontalEnd, Grid3x3, HandGrab, Layers, LayoutGrid, PencilLine, Scissors, Ship, Hash, Spade, Worm, type LucideIcon } from 'lucide-react';
+import { Brain, CircleDot, Club, Disc3, Dices, GalleryHorizontalEnd, Grid3x3, HandGrab, Layers, LayoutGrid, PencilLine, Scissors, Ship, Hash, Spade, Worm, type LucideIcon } from 'lucide-react';
 import type { ComponentType } from 'react';
 import airhockeyArt from '../assets/games/airhockey.webp';
 import battleshipArt from '../assets/games/battleship.webp';
@@ -15,6 +15,7 @@ import rpsArt from '../assets/games/rps.webp';
 import rubamazzoArt from '../assets/games/rubamazzo.webp';
 import scartinoArt from '../assets/games/scartino.webp';
 import scopaArt from '../assets/games/scopa.webp';
+import solitaireArt from '../assets/games/solitaire.webp';
 import snakeArt from '../assets/games/snake.webp';
 import sudokuArt from '../assets/games/sudoku.webp';
 import trisArt from '../assets/games/tris.webp';
@@ -54,6 +55,9 @@ import { ScopaRules } from './scopa/ScopaRules';
 import { ScartinoLocal } from './scartino/ScartinoLocal';
 import { ScartinoOnline } from './scartino/ScartinoOnline';
 import { ScartinoRules } from './scartino/ScartinoRules';
+import { SolitaireLocal } from './solitaire/SolitaireLocal';
+import { SolitaireOnline } from './solitaire/SolitaireOnline';
+import { SolitaireRules } from './solitaire/SolitaireRules';
 import { SnakeLocal } from './snake/SnakeLocal';
 import { SnakeRules } from './snake/SnakeRules';
 import { SudokuLocal } from './sudoku/SudokuLocal';
@@ -287,6 +291,19 @@ const games: GameUi[] = [
     Local: AirHockeyLocal,
     Online: AirHockeyOnline,
     Rules: AirHockeyRules,
+  },
+  {
+    id: 'solitaire',
+    name: msg`Solitario Sfida`,
+    icon: Club,
+    art: solitaireArt,
+    tagline: msg`Stesso mazzo, stesso tempo: chi chiude prima le 4 scale?`,
+    players: msg`2 giocatori`,
+    addedAt: '2026-12-14T19:00:00+01:00',
+    localModes: ['cpu'],
+    Local: SolitaireLocal,
+    Online: SolitaireOnline,
+    Rules: SolitaireRules,
   },
   {
     id: 'snake',
