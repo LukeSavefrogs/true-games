@@ -9,6 +9,13 @@ e questo progetto segue il [Versionamento Semantico](https://semver.org/lang/it/
 
 ## [Unreleased]
 
+### Aggiunto
+
+- Titoli e cornici per l'avatar sbloccati ai livelli 5, 10, 25, 50, 100,
+  250, 500, 1000, 2500 e 5000, più vistosi man mano che il livello sale.
+  Nel profilo scegli qualsiasi titolo e cornice sbloccati: compaiono nel
+  profilo, in classifica e accanto al tuo nome nelle partite.
+
 ## [0.2.0] - 2026-12-14
 
 ### Aggiunto

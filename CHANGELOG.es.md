@@ -9,6 +9,14 @@ y este proyecto sigue el [Versionado Semántico](https://semver.org/lang/es/spec
 
 ## [Unreleased]
 
+### Añadido
+
+- Títulos y marcos para el avatar desbloqueados en los niveles 5, 10, 25,
+  50, 100, 250, 500, 1000, 2500 y 5000, más vistosos a medida que sube el
+  nivel. En el perfil eliges cualquier título y marco desbloqueados:
+  aparecen en el perfil, en la clasificación y junto a tu nombre en las
+  partidas.
+
 ## [0.2.0] - 2026-12-14
 
 ### Añadido

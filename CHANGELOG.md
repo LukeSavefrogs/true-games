@@ -9,6 +9,13 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Added
+
+- Titles and avatar frames unlocked at levels 5, 10, 25, 50, 100, 250,
+  500, 1000, 2500 and 5000, showier as the level grows. Pick any unlocked
+  title and frame in the profile: they show in the profile, in the
+  leaderboard and next to your name in games.
+
 ## [0.2.0] - 2026-12-14
 
 ### Added
