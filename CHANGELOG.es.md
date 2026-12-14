@@ -17,6 +17,12 @@ y este proyecto sigue el [Versionado Semántico](https://semver.org/lang/es/spec
   borde de la mesa y quien se queda sin fichas (o tiene menos puntos
   cuando nadie puede jugar) se lleva los puntos de los rivales. A mano
   única o a 50 o 100 puntos, con o sin tiempo por jugada.
+- Snake: misiones propias, aparte de las del perfil y sin puntos
+  (partidas jugadas, frutas en total y en una partida, aguantar 2
+  minutos, 30 frutas a velocidad difícil…), cada una desbloquea un
+  aspecto para la serpiente. Diez aspectos por ganar (Coral, Océano,
+  Lavanda, Abeja, Tigre, Noche estrellada, Dragón, Fantasma, Arcoíris,
+  Oro), que se eligen con el nuevo botón "Aspectos".
 - Nuevo juego: Farkle, el juego de dados de 2 a 4 jugadores, en línea
   o en el mismo dispositivo, también contra el ordenador (tres niveles,
   hasta tres rivales). Tiras seis dados, apartas los que puntúan y
