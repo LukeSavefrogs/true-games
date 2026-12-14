@@ -5,13 +5,15 @@ import { socket } from './socket';
  * Tells the server when this tab plays a game on the device (against the
  * CPU, alone or with friends on the same screen), so friends see you "in
  * partita" like in an online room. Counters rather than flags, so the order
- * in which pages and end screens mount and unmount doesn't matter.
+ * in which pages and end screens mount and unmount doesn't matter. A hidden
+ * tab doesn't count, so one forgotten in the background doesn't either.
  */
 let pages = 0;
 let ended = 0;
 let sent: boolean | null = null;
 
-const playing = () => pages > 0 && ended === 0;
+const visible = () => typeof document === 'undefined' || document.visibilityState !== 'hidden';
+const playing = () => pages > 0 && ended === 0 && visible();
 
 function send() {
   if (!socket.connected || sent === playing()) return;
@@ -25,6 +27,7 @@ socket.on('connect', () => {
   send();
 });
 socket.on('disconnect', () => void (sent = null));
+if (typeof document !== 'undefined') document.addEventListener('visibilitychange', send);
 
 /** Adds one to a counter; the returned function takes it back. */
 function count(add: (n: number) => void): () => void {

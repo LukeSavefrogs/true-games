@@ -19,7 +19,7 @@ import { RulesButton } from '../components/RulesButton';
 import { SuspendedGuard } from '../components/SuspendedGuard';
 import { findGame, gameList } from '../games';
 import { tr } from '../i18n';
-import { usePlayingHere } from '../net/localPlay';
+import { useGameOverHere, usePlayingHere } from '../net/localPlay';
 import { MarathonContext } from './context';
 import { MarathonDraft, MarathonQueue, MarathonScore } from './MarathonParts';
 import './marathon.css';
@@ -120,6 +120,7 @@ function LocalMarathon({ length }: { length: 3 | 5 }) {
     <>
       {head}
       <div className={`card stack center marathon-summary${outcomeKind ? ` end-screen end-${outcomeKind}` : ''}`}>
+        {outcome && <MarathonOver />}
         {outcome && (
           <OutcomeTitle
             outcome={outcome.winner ? 'win' : 'draw'}
@@ -148,4 +149,10 @@ function LocalMarathon({ length }: { length: 3 | 5 }) {
       <p className="hint">{t`Sullo stesso dispositivo le partite non assegnano punti né bonus.`}</p>
     </>
   );
+}
+
+/** The marathon is over: friends stop seeing it as in progress. */
+function MarathonOver() {
+  useGameOverHere();
+  return null;
 }
