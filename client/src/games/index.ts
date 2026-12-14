@@ -309,7 +309,7 @@ const games: GameUi[] = [
     art: sudokuArt,
     tagline: msg`Riempi la griglia con i numeri da 1 a 9, senza ripetizioni.`,
     players: msg`1 giocatore`,
-    addedAt: '2026-12-14T17:30:00+01:00',
+    addedAt: '2026-12-14T18:15:55+01:00',
     localModes: ['solo'],
     Local: SudokuLocal,
     Rules: SudokuRules,
