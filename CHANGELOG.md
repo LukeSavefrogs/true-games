@@ -103,6 +103,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Fixed
 
+- Smoother scrolling on every page: the background no longer gets
+  repainted at each scroll frame.
 - "Newest" order: the date a game was added now comes from git,
   so the latest game is shown first.
 - If the server couldn't be reached when the site opened, the profile and

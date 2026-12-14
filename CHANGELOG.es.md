@@ -114,6 +114,8 @@ y este proyecto sigue el [Versionado Semántico](https://semver.org/lang/es/spec
 
 ### Corregido
 
+- Desplazamiento más fluido en todas las páginas: el fondo ya no se
+  vuelve a pintar a cada movimiento.
 - Orden «Más recientes»: la fecha en que se añadió un juego ahora viene de
   git, así que el último juego aparece primero.
 - Si no se podía contactar con el servidor al abrir el sitio, las páginas

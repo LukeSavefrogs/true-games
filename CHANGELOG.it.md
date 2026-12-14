@@ -112,6 +112,8 @@ e questo progetto segue il [Versionamento Semantico](https://semver.org/lang/it/
 
 ### Corretto
 
+- Scorrimento più fluido in tutte le pagine: lo sfondo non viene più
+  ridisegnato a ogni movimento.
 - Ordine "Più recenti": la data di aggiunta di un gioco ora viene da git,
   quindi l'ultimo gioco compare per primo.
 - Se il server non era raggiungibile all'apertura del sito, le pagine del
