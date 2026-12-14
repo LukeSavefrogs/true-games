@@ -1,13 +1,14 @@
 import type { MessageDescriptor } from '@lingui/core';
 import { msg } from '@lingui/core/macro';
-import { RPS_REVEAL_MS, type GameId, type PlayerId, type RoomView } from '@veroplay/shared';
-import { Brain, CircleDot, Dices, GalleryHorizontalEnd, Grid3x3, HandGrab, Layers, PencilLine, Scissors, Spade, type LucideIcon } from 'lucide-react';
+import { MEMORY_REVEAL_MS, RPS_REVEAL_MS, type GameId, type PlayerId, type RoomView } from '@veroplay/shared';
+import { Brain, CircleDot, Dices, GalleryHorizontalEnd, Grid3x3, HandGrab, Layers, LayoutGrid, PencilLine, Scissors, Spade, type LucideIcon } from 'lucide-react';
 import type { ComponentType } from 'react';
 import briscolaArt from '../assets/games/briscola.webp';
 import forza4Art from '../assets/games/forza4.webp';
 import hangmanArt from '../assets/games/hangman.webp';
 import kabooArt from '../assets/games/kaboo.webp';
 import ludoArt from '../assets/games/ludo.webp';
+import memoryArt from '../assets/games/memory.webp';
 import rpsArt from '../assets/games/rps.webp';
 import rubamazzoArt from '../assets/games/rubamazzo.webp';
 import scartinoArt from '../assets/games/scartino.webp';
@@ -28,6 +29,9 @@ import { KabooRules } from './kaboo/KabooRules';
 import { LudoLocal } from './ludo/LudoLocal';
 import { LudoOnline } from './ludo/LudoOnline';
 import { LudoRules } from './ludo/LudoRules';
+import { MemoryLocal } from './memory/MemoryLocal';
+import { MemoryOnline } from './memory/MemoryOnline';
+import { MemoryRules } from './memory/MemoryRules';
 import { RpsLocal } from './rps/RpsLocal';
 import { RpsOnline } from './rps/RpsOnline';
 import { RpsRules } from './rps/RpsRules';
@@ -208,6 +212,21 @@ export const gameList: GameUi[] = [
     Local: Forza4Local,
     Online: Forza4Online,
     Rules: Forza4Rules,
+  },
+  {
+    id: 'memory',
+    name: msg`Memory`,
+    icon: LayoutGrid,
+    art: memoryArt,
+    tagline: msg`Scopri due carte alla volta e trova più coppie dell'avversario.`,
+    players: msg`2 giocatori`,
+    addedAt: '2026-12-14T10:00:00+01:00',
+    localModes: ['local', 'cpu'],
+    Local: MemoryLocal,
+    Online: MemoryOnline,
+    Rules: MemoryRules,
+    // The last pair is shown before the end screen.
+    endDelayMs: MEMORY_REVEAL_MS,
   },
 ];
 
