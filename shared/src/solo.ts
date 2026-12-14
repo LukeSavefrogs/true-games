@@ -6,7 +6,8 @@ import { SOLO_GAMES, type SoloGameId } from './registry';
  * client reports each finished game to the server, which keeps it for the
  * missions (see SOLO_MISSIONS in ./missions.ts). They give no points by
  * themselves. The server can't replay the game: it only rejects results
- * that can't be true (see checkSoloResult).
+ * that can't be true (see checkSoloResult) and play time that adds up
+ * faster than real time (see fitSoloBudget).
  */
 
 /** A finished single-player game, as the client reports it. */
@@ -30,6 +31,9 @@ export interface SoloRecord extends Omit<SoloResult, 'id' | 'gameId'> {
   /** UTC, `YYYY-MM-DD HH:MM:SS`. */
   playedAt: string;
 }
+
+/** Most games sent together (e.g. the ones played offline). */
+export const SOLO_BATCH = 50;
 
 /** Longest game that counts: beyond it the time is cut, as for online games. */
 export const SOLO_MAX_SECONDS = 2 * 60 * 60;
@@ -70,4 +74,24 @@ export function checkSoloResult(raw: unknown): SoloResult | null {
     seconds: Math.min(r.seconds, SOLO_MAX_SECONDS),
   };
   return rules.plausible({ ...result, seconds: r.seconds }) ? result : null;
+}
+
+/**
+ * Splits games sent together into the ones that fit in `budget` seconds of
+ * real time (since the player's previous games reached the server) and the
+ * others, in order: play time can't add up faster than the clock.
+ */
+export function fitSoloBudget<T extends { seconds: number }>(games: readonly T[], budget: number) {
+  const accepted: T[] = [];
+  const rejected: T[] = [];
+  let used = 0;
+  for (const g of games) {
+    if (used + g.seconds <= budget) {
+      used += g.seconds;
+      accepted.push(g);
+    } else {
+      rejected.push(g);
+    }
+  }
+  return { accepted, rejected };
 }

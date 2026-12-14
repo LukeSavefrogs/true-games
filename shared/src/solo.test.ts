@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import { SOLO_GAMES } from './registry';
-import { checkSoloResult, SOLO_MAX_SECONDS, SOLO_RULES } from './solo';
+import { checkSoloResult, fitSoloBudget, SOLO_MAX_SECONDS, SOLO_RULES } from './solo';
 
 const result = { id: 'abcdef123456', gameId: 'snake', level: 'classic', won: false, score: 20, seconds: 90 };
 
@@ -32,5 +32,13 @@ describe('checkSoloResult', () => {
     expect(checkSoloResult({ ...result, won: true })).toBeNull();
     expect(checkSoloResult({ ...result, score: 200, seconds: 5 })).toBeNull();
     expect(checkSoloResult({ ...result, score: 1000, seconds: 3600 })).toBeNull();
+  });
+});
+
+describe('fitSoloBudget', () => {
+  it("keeps games while their play time fits in the real time", () => {
+    const games = [{ seconds: 60 }, { seconds: 100 }, { seconds: 30 }];
+    expect(fitSoloBudget(games, 100)).toEqual({ accepted: [games[0], games[2]], rejected: [games[1]] });
+    expect(fitSoloBudget(games, 1000).rejected).toEqual([]);
   });
 });

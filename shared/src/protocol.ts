@@ -139,8 +139,15 @@ export interface ClientToServer {
   'stats:me': (ack: (r: Ack<{ stats: PlayerStats }>) => void) => void;
   /** Today's daily missions and the long-term ones, with their progress. */
   'missions:me': (ack: (r: Ack<{ missions: MissionStatus[] }>) => void) => void;
-  /** A single-player game ended on the device (a SoloResult); `name` is the guest's. */
-  'solo:finished': (p: { result: unknown; name?: string }, ack: (r: Ack) => void) => void;
+  /**
+   * Single-player games ended on the device (SoloResults, at most SOLO_BATCH);
+   * `name` is the guest's. The reply lists the ids saved and the ones refused
+   * (invalid, or more play time than the real time since the previous games).
+   */
+  'solo:finished': (
+    p: { results: unknown[]; name?: string },
+    ack: (r: Ack<{ saved: string[]; refused: string[] }>) => void,
+  ) => void;
   'catalog:prefs': (ack: (r: Ack<{ prefs: CatalogPrefs }>) => void) => void;
   /** Stars or unstars a game for the current player. */
   'catalog:favorite': (p: { gameId: string; favorite: boolean }, ack: (r: Ack) => void) => void;
