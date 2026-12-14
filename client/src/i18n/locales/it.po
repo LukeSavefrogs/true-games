@@ -1802,6 +1802,7 @@ msgstr "Tema: notte"
 #: src/games/forza4/Forza4Table.tsx:56
 #: src/games/rubamazzo/RubamazzoTable.tsx:133
 #: src/games/scartino/ScartinoTable.tsx:105
+#: src/games/scartino/ScartinoTable.tsx:114
 #: src/games/tris/TrisLocal.tsx:67
 #: src/games/tris/TrisOnline.tsx:29
 msgid "Tocca a te"
@@ -1999,7 +2000,7 @@ msgstr "In 4 si gioca a coppie: il 1° col 3°, il 2° col 4°."
 #: src/games/rubamazzo/RubamazzoTable.tsx:49
 #: src/games/scartino/ScartinoLocal.tsx:78
 #: src/games/scartino/ScartinoTable.tsx:43
-#: src/games/scartino/ScartinoTable.tsx:156
+#: src/games/scartino/ScartinoTable.tsx:157
 #: src/games/scopa/ScopaLocal.tsx:68
 #: src/games/tris/TrisLocal.tsx:20
 msgid "Tu"
@@ -2130,7 +2131,7 @@ msgstr "{name} prende"
 #: src/games/kaboo/KabooTable.tsx:214
 #: src/games/ludo/LudoTable.tsx:76
 #: src/games/rubamazzo/RubamazzoTable.tsx:133
-#: src/games/scartino/ScartinoTable.tsx:113
+#: src/games/scartino/ScartinoTable.tsx:114
 #: src/games/tris/TrisOnline.tsx:32
 msgid "Tocca a {name}…"
 msgstr "Tocca a {name}…"
@@ -2142,7 +2143,7 @@ msgstr "{name}: gioca una carta"
 #: src/games/briscola/BriscolaTable.tsx:97
 #: src/games/kaboo/KabooTable.tsx:271
 #: src/games/ludo/LudoTable.tsx:90
-#: src/games/scartino/ScartinoTable.tsx:156
+#: src/games/scartino/ScartinoTable.tsx:157
 #: src/games/tris/TrisOnline.tsx:21
 msgid "(tu)"
 msgstr "(tu)"
@@ -2176,7 +2177,7 @@ msgid "Asso 11, Tre 10, Re 4, Cavallo 3, Fante 2. Vince chi supera 60."
 msgstr "Asso 11, Tre 10, Re 4, Cavallo 3, Fante 2. Vince chi supera 60."
 
 #: src/games/briscola/BriscolaTable.tsx:183
-#: src/games/scartino/ScartinoTable.tsx:223
+#: src/games/scartino/ScartinoTable.tsx:224
 msgid "La tua mano"
 msgstr "La tua mano"
 
@@ -3618,7 +3619,7 @@ msgstr "Sono {name}: mostra le carte"
 
 #: src/games/scartino/ScartinoLocal.tsx:233
 #: src/games/scartino/ScartinoTable.tsx:63
-#: src/games/scartino/ScartinoTable.tsx:207
+#: src/games/scartino/ScartinoTable.tsx:208
 msgid "Gemella!"
 msgstr "Gemella!"
 
@@ -3778,68 +3779,68 @@ msgstr "{lead}: scarta una carta"
 msgid "{lead}: pesca una carta"
 msgstr "{lead}: pesca una carta"
 
-#: src/games/scartino/ScartinoTable.tsx:120
+#: src/games/scartino/ScartinoTable.tsx:121
 msgid "Pesca libera"
 msgstr "Pesca libera"
 
-#: src/games/scartino/ScartinoTable.tsx:121
+#: src/games/scartino/ScartinoTable.tsx:122
 msgid "Accumulo"
 msgstr "Accumulo"
 
-#: src/games/scartino/ScartinoTable.tsx:122
+#: src/games/scartino/ScartinoTable.tsx:123
 msgid "Carta gemella"
 msgstr "Carta gemella"
 
-#: src/games/scartino/ScartinoTable.tsx:123
+#: src/games/scartino/ScartinoTable.tsx:124
 msgid "Chiusura speciale"
 msgstr "Chiusura speciale"
 
-#: src/games/scartino/ScartinoTable.tsx:164
+#: src/games/scartino/ScartinoTable.tsx:165
 msgid "Regole: {rules}"
 msgstr "Regole: {rules}"
 
 #. placeholder {0}: v.deckCount
-#: src/games/scartino/ScartinoTable.tsx:175
+#: src/games/scartino/ScartinoTable.tsx:176
 msgid "{0, plural, one {Pesca (# carta nel mazzo)} other {Pesca (# carte nel mazzo)}}"
 msgstr "{0, plural, one {Pesca (# carta nel mazzo)} other {Pesca (# carte nel mazzo)}}"
 
-#: src/games/scartino/ScartinoTable.tsx:178
+#: src/games/scartino/ScartinoTable.tsx:179
 msgid "Pesca {n}"
 msgstr "Pesca {n}"
 
-#: src/games/scartino/ScartinoTable.tsx:178
+#: src/games/scartino/ScartinoTable.tsx:179
 msgid "Pesca"
 msgstr "Pesca"
 
-#: src/games/scartino/ScartinoTable.tsx:182
+#: src/games/scartino/ScartinoTable.tsx:183
 msgid "Accumulo: {n} carte"
 msgstr "Accumulo: {n} carte"
 
-#: src/games/scartino/ScartinoTable.tsx:187
+#: src/games/scartino/ScartinoTable.tsx:188
 msgid "Verso di gioco"
 msgstr "Verso di gioco"
 
-#: src/games/scartino/ScartinoTable.tsx:189
+#: src/games/scartino/ScartinoTable.tsx:190
 msgid "orario"
 msgstr "orario"
 
-#: src/games/scartino/ScartinoTable.tsx:189
+#: src/games/scartino/ScartinoTable.tsx:190
 msgid "antiorario"
 msgstr "antiorario"
 
-#: src/games/scartino/ScartinoTable.tsx:212
+#: src/games/scartino/ScartinoTable.tsx:213
 msgid "Cogli {name}!"
 msgstr "Cogli {name}!"
 
-#: src/games/scartino/ScartinoTable.tsx:217
+#: src/games/scartino/ScartinoTable.tsx:218
 msgid "Tieni la carta e passa"
 msgstr "Tieni la carta e passa"
 
-#: src/games/scartino/ScartinoTable.tsx:251
+#: src/games/scartino/ScartinoTable.tsx:252
 msgid "Scegli il colore"
 msgstr "Scegli il colore"
 
-#: src/games/scartino/ScartinoTable.tsx:268
+#: src/games/scartino/ScartinoTable.tsx:269
 #: src/games/scopa/ScopaTable.tsx:220
 #: src/pages/AccountPage.tsx:210
 #: src/pages/FriendsPage.tsx:187

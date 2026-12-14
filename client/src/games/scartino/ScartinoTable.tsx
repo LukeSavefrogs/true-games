@@ -110,7 +110,8 @@ export function ScartinoTable({ view: v, name, canAct, you, onMove }: Props) {
         ? t`${lead}: gioca la carta pescata o passa`
         : playable.length ? t`${lead}: scarta una carta` : t`${lead}: pesca una carta`;
   } else {
-    status = t`Tocca a ${ph({ name: who(v.turn) })}…`;
+    // Also your own turn during the pause before it.
+    status = isYou(v.turn) ? t`Tocca a te` : t`Tocca a ${ph({ name: who(v.turn) })}…`;
   }
 
   const hand = [...v.hand].sort((a, b) => sortKey(a) - sortKey(b));
