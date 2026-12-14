@@ -12,7 +12,7 @@ docker compose up
 
 Open http://localhost:5173. The first start installs the dependencies (`deps` service).
 
-During a game, the "Your turn" reminder appears only if the player doesn't touch the game for 5 seconds (in card games the count starts after the pause between turns) and it doesn't block taps on the table. The delay is set with `VITE_TURN_REMINDER_MS` (milliseconds, e.g. `VITE_TURN_REMINDER_MS=3000 docker compose up`); the client reads it at build time, so in production it must be passed to `docker build --build-arg VITE_TURN_REMINDER_MS=3000` (on Render, just set it among the service's variables).
+During a game, the "Your turn" reminder appears only if the player doesn't touch the game for 5 seconds (in card games the count starts after the pause between turns) and it doesn't block taps on the table around it: a tap on the message only closes it. The delay is set with `VITE_TURN_REMINDER_MS` (milliseconds, e.g. `VITE_TURN_REMINDER_MS=3000 docker compose up`); the client reads it at build time, so in production it must be passed to `docker build --build-arg VITE_TURN_REMINDER_MS=3000` (on Render, just set it among the service's variables).
 
 ## Structure
 
@@ -69,7 +69,7 @@ The changelog can also be read in the site, on the **What's new** page (`/change
 
 ## Catalogue
 
-On opening, the site shows the welcome screen (`/`), with the logo and the **Browse our games** button leading to the catalogue (`/games`). At the end of every game, online or local, the result screen (crown, sad face or handshake) offers **Rematch** and **Back to the games**; online any player can start the rematch, with the same players and the same rules.
+On opening, the site shows the welcome screen (`/`), with the logo and the **Browse our games** button leading to the catalogue (`/games`). At the end of every game, online or local, the result screen (crown, sad face or handshake) offers **Rematch** and **Back to the games**; online any player can start the rematch, with the same players and the same rules. The result screen lies over the page, so it shows without scrolling; its arrow (or a tap outside it, or Esc) shrinks it to a pill at the bottom to look at the table, and a tap on the pill opens it again. Snake and Sudoku keep it over their own board. A game can add a **Details** button to it with `useEndDetails` (`client/src/components/endDetails.ts`): Scopa uses it for the points of the last deal, which are no longer shown before the result.
 
 During an online game, **Leave** or the browser's back button ask for confirmation, because leaving interrupts the game for everyone. The other pages (leaderboard, catalogue, profile) don't interrupt it: a banner at the top takes you back to the game in progress, even after reloading the page; if it ends meanwhile, it takes you to the result, and if it's interrupted the banner disappears. The game in progress is remembered per tab (`client/src/net/activeGame.ts`).
 
