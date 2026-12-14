@@ -82,6 +82,10 @@ y este proyecto sigue el [Versionado Semántico](https://semver.org/lang/es/spec
 
 ### Cambiado
 
+- El resultado de fin de partida ahora aparece sobre la mesa, sin
+  desplazarse, en todos los juegos. Su flecha lo reduce a una píldora
+  abajo para mirar la mesa, y un toque en la píldora lo vuelve a abrir.
+  En Scopa los puntos finales están en su botón "Detalles".
 - Los amigos te ven **En partida** también mientras juegas contra el
   ordenador, solo (Snake, Sudoku, Solitario) o en el mismo dispositivo,
   no solo en las salas online, hasta la pantalla final o al salir del
@@ -89,7 +93,6 @@ y este proyecto sigue el [Versionado Semántico](https://semver.org/lang/es/spec
   partida online.
 - La app se despliega en Render solo cuando se publica una nueva release
   en GitHub, ya no con cada push a `main`.
-
 - Una partida de Sudoku o Solitario dejada a medias termina como perdida
   al jugar a otro juego (tras pedirte confirmación), y cuenta enseguida
   para las misiones: si no,
