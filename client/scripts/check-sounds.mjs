@@ -8,13 +8,13 @@ import { parseArgs } from 'node:util';
 
 /** Each option: its default, and the environment variable that can set it too. */
 const OPTIONS = {
-  dir: { default: fileURLToPath(new URL('../src/assets/sounds/', import.meta.url)), env: 'SOUNDS_DIR', help: 'folder of the sounds' },
-  credits: { default: 'CREDITS.md', env: 'SOUNDS_CREDITS', help: 'credits file, relative to the folder ("" to skip the check)' },
+  'dir': { default: fileURLToPath(new URL('../src/assets/sounds/', import.meta.url)), env: 'SOUNDS_DIR', help: 'folder of the sounds' },
+  'credits': { default: 'CREDITS.md', env: 'SOUNDS_CREDITS', help: 'credits file, relative to the folder ("" to skip the check)' },
   'max-lufs': { default: '-25', env: 'SOUNDS_MAX_LUFS', help: 'loudest effect allowed (LUFS; they are normalized to about -26)' },
-  music: { default: 'music.mp3', env: 'SOUNDS_MUSIC', help: 'music files, comma-separated, held to --max-music-lufs' },
+  'music': { default: 'music.mp3', env: 'SOUNDS_MUSIC', help: 'music files, comma-separated, held to --max-music-lufs' },
   'max-music-lufs': { default: '-31', env: 'SOUNDS_MAX_MUSIC_LUFS', help: 'loudest music allowed (LUFS; normalized to about -32)' },
   'max-peak': { default: '-0.5', env: 'SOUNDS_MAX_PEAK', help: 'highest sample peak (dBFS; -1 with room for the MP3 decoder)' },
-  ext: { default: '.mp3', env: 'SOUNDS_EXT', help: 'extensions of the files to check, comma-separated' },
+  'ext': { default: '.mp3', env: 'SOUNDS_EXT', help: 'extensions of the files to check, comma-separated' },
 };
 
 const { values } = parseArgs({
