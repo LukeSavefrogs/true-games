@@ -467,6 +467,10 @@ io.on('connection', (socket) => {
     }),
   );
 
+  socket.on('presence:local', (p) => {
+    presence.setLocal(playerId, socket.id, p?.playing === true);
+  });
+
   socket.on('friends:decline', (p) => {
     const inviter = lobby.decline(playerId, p?.code);
     if (!inviter) return;

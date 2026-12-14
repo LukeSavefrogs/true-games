@@ -192,6 +192,8 @@ export interface ClientToServer {
   'friends:invite': (p: { userId: string; team?: boolean }, ack: (r: Ack) => void) => void;
   /** Turns down an invite to a room. */
   'friends:decline': (p: { code: string }) => void;
+  /** This tab started or stopped a game played on the device (CPU, alone, same screen): friends see you "in partita". */
+  'presence:local': (p: { playing: boolean }) => void;
 }
 
 export interface ServerToClient {
@@ -200,7 +202,7 @@ export interface ServerToClient {
   'room:closed': (code: string) => void;
   /** Friends or requests changed: reload the list. */
   'friends:changed': () => void;
-  /** A friend went online, offline, into or out of a game. */
+  /** A friend went online, offline, into or out of a game (online or on their device). */
   'friends:presence': (p: { id: PlayerId; status: Presence }) => void;
   'friends:invited': (invite: GameInvite) => void;
   /** A friend turned down your invite. */
