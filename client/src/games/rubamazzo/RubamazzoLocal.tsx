@@ -3,6 +3,8 @@ import { defaultOptions, rubamazzo, rubamazzoCpuMove, type GameOptions, type Pla
 import { Hand } from 'lucide-react';
 import { useEffect, useState } from 'react';
 import type { LocalMode } from '..';
+import { useMarathon } from '../../marathon/context';
+import { SetupButton } from '../../marathon/SetupButton';
 import { LocalEnd } from '../../components/EndScreen';
 import { GameOptionsForm } from '../../components/GameOptionsForm';
 
@@ -16,7 +18,9 @@ const CPU_DELAY_STEAL = CPU_DELAY_MS + 600;
 export function RubamazzoLocal({ mode }: { mode: LocalMode }) {
   const vsCpu = mode === 'cpu';
   const options = vsCpu ? [1, 2, 3] : [2, 3, 4];
-  const [count, setCount] = useState<number | null>(null);
+  // In a marathon: two players, straight to the game.
+  const marathon = useMarathon();
+  const [count, setCount] = useState<number | null>(marathon ? 2 : null);
   const [rules, setRules] = useState<GameOptions>(() => defaultOptions(rubamazzo.options));
 
   if (count === null) {
@@ -42,7 +46,7 @@ export function RubamazzoLocal({ mode }: { mode: LocalMode }) {
 
   const ids = vsCpu
     ? ['tu', ...Array.from({ length: count }, (_, i) => `cpu${i + 1}`)]
-    : Array.from({ length: count }, (_, i) => `p${i + 1}`);
+    : (marathon?.seats ?? Array.from({ length: count }, (_, i) => `p${i + 1}`));
   return <RubamazzoLocalGame key={ids.join()} ids={ids} rules={rules} vsCpu={vsCpu} onChange={() => setCount(null)} />;
 }
 
@@ -137,9 +141,9 @@ function RubamazzoLocalGame({ ids, rules, vsCpu, onChange }: GameProps) {
         onMove={(m) => current && play(m, current)}
       />
       {done && <LocalEnd result={rubamazzo.result(state)!} name={name} you={vsCpu ? 'tu' : undefined} onRematch={rematch} />}
-      <button className="btn" onClick={onChange}>
+      <SetupButton onClick={onChange}>
         {vsCpu ? t`Cambia avversari o regole` : t`Cambia giocatori o regole`}
-      </button>
+      </SetupButton>
       {vsCpu && <p className="hint">{t`Le partite contro la CPU non assegnano punti in classifica.`}</p>}
     </div>
   );

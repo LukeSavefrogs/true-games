@@ -15,6 +15,8 @@ import {
 import { useEffect, useMemo, useState } from 'react';
 import type { LocalMode } from '..';
 import { LocalEnd } from '../../components/EndScreen';
+import { useMarathon } from '../../marathon/context';
+import { SetupButton } from '../../marathon/SetupButton';
 import { GameOptionsForm } from '../../components/GameOptionsForm';
 import { tr } from '../../i18n';
 import { FARKLE_ROLL_MS } from './FarkleDice';
@@ -35,7 +37,9 @@ export function FarkleLocal({ mode }: { mode: LocalMode }) {
   const [options, setOptions] = useState<GameOptions>(() => defaultOptions(FARKLE_OPTIONS));
   const [level, setLevel] = useState<FarkleLevel>('media');
   const [players, setPlayers] = useState<2 | 3 | 4>(2);
-  const [playing, setPlaying] = useState(false);
+  // In a marathon: two players and standard rules, straight to the game.
+  const marathon = useMarathon();
+  const [playing, setPlaying] = useState(!!marathon);
 
   if (!playing) {
     return (
@@ -68,7 +72,7 @@ export function FarkleLocal({ mode }: { mode: LocalMode }) {
   }
   const ids = vsCpu
     ? ['tu', ...Array.from({ length: players - 1 }, (_, i) => `cpu${i + 1}`)]
-    : Array.from({ length: players }, (_, i) => `p${i + 1}`);
+    : (marathon?.seats ?? Array.from({ length: players }, (_, i) => `p${i + 1}`));
   return <FarkleGame key={ids.join()} ids={ids} vsCpu={vsCpu} level={level} options={options} onChange={() => setPlaying(false)} />;
 }
 
@@ -156,9 +160,9 @@ function FarkleGame({ ids, vsCpu, level, options, onChange }: GameProps) {
         }
       />
       {result && <LocalEnd result={result} name={name} you={vsCpu ? 'tu' : undefined} onRematch={rematch} />}
-      <button className="btn" onClick={onChange}>
+      <SetupButton onClick={onChange}>
         {t`Cambia opzioni`}
-      </button>
+      </SetupButton>
       {vsCpu && <p className="hint">{t`Le partite contro il computer non assegnano punti in classifica.`}</p>}
     </div>
   );

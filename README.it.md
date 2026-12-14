@@ -71,6 +71,12 @@ Durante una partita online, **Esci** o il tasto indietro del browser chiedono co
 
 Nel catalogo ogni gioco ha una stellina: i preferiti restano sempre in cima, con qualsiasi ordinamento. Sono salvati sul server per giocatore (tabella `favorites`), quindi anche gli ospiti li ritrovano e registrandosi passano all'account. Il pulsante **Ordina** sceglie l'ordine degli altri giochi: **Più recenti** (predefinito a ogni apertura del sito), **Ordine alfabetico** o **Più giocati** (partite online del giocatore).
 
+## Maratona
+
+Il pulsante **Maratona** sotto il titolo del catalogo (`/marathon`) avvia una sfida su più giochi tra due giocatori, al meglio di 3 o di 5. I giocatori scelgono un gioco a testa a turno (prima l'host), tutti diversi, finché la coda non è completa; poi i giochi si fanno in quell'ordine con le regole standard, e chi inizia cambia a ogni partita. Vince la maratona chi vince più partite: finisce appena chi è in testa non può più essere raggiunto (2-0 su 3), un pareggio non conta per nessuno, e a pari vittorie dopo l'ultima partita la maratona è in parità. Tra una partita e l'altra un riepilogo mostra il punteggio della serie (es. *Partita 2 di 3*, 1 – 0) e la coda con il vincitore di ogni gioco, e uno qualsiasi dei due avvia la successiva.
+
+Si gioca sullo stesso dispositivo (solo i giochi con la modalità a due sullo stesso dispositivo; niente punti) oppure online, in una stanza per due. Online ogni partita dà i suoi [punti](#punti) normali, e chi vince la maratona riceve anche un bonus di **+15** punti (3 giochi) o **+25** (5 giochi), mostrato nella schermata finale, se le partite sono durate in media almeno un minuto ciascuna (tempo di gioco effettivo, come per i punti), così una serie di partite lampo non lo fa guadagnare. Le regole sono in `shared/src/marathon.ts`, usate dal server (`Lobby`, dove una stanza maratona cambia `gameId` da un gioco all'altro) e dalla maratona locale (`client/src/marathon/`), i cui giochi ricevono un contesto React per partire subito in due e restituire il risultato invece di proporre la rivincita. Il bonus è salvato in `mission_rewards` con un id `marathon:<uuid>`, così si somma come quello delle missioni senza una tabella sua. Chi si disconnette tra una partita e l'altra ha 10 minuti per rientrare, come durante una partita; se un giocatore esce, la maratona ricomincia dalla scelta dei giochi.
+
 ## Punti
 
 Solo le partite online (verificate dal server). I punti crescono con la durata effettiva della partita, in modo lineare da 1 a 30 minuti:
@@ -83,7 +89,7 @@ Solo le partite online (verificate dal server). I punti crescono con la durata e
 
 Anti-AFK: se per 2 minuti nessuno muove, il conteggio si ferma fino alla mossa successiva, quindi lasciare una partita aperta non fa guadagnare punti (né tempo di gioco per gli avatar).
 
-Le [missioni](#missioni) completate danno punti extra, che contano per il livello e la classifica generale.
+Le [missioni](#missioni) completate e le [maratone](#maratona) vinte danno punti extra, che contano per il livello e la classifica generale.
 
 I punti fanno salire di **livello**, senza limite: per il livello L servono 25 × (L − 1)² punti in totale (livello 2 a 25, 3 a 100, 5 a 400, 10 a 2025). Il livello compare nel profilo, con l'avanzamento verso il successivo, e accanto a ogni giocatore in classifica (anche in quella di un singolo gioco vale il livello complessivo).
 

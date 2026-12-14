@@ -11,6 +11,13 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Added
 
+- Marathon: a challenge across several games between two players, best
+  of 3 or of 5, from the **Marathon** button under the catalogue's
+  title. The players pick the games in turn, then play them in order;
+  whoever wins the most games wins. A summary between games shows the
+  score of the series. On the same device or online, where every game
+  gives its points and the winner gets a bonus of +15 (3 games) or +25
+  (5 games) if the games last at least a minute on average.
 - Solitario Sfida: a Klondike race for two on the same shuffled deck,
   online or against the computer, timed or until the 4 foundations are done.
   It can also be played alone, with no time limit, drawing 1 or 3 cards:

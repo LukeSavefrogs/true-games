@@ -3,6 +3,8 @@ import { BRISCOLA_OPTIONS, briscola, briscolaCpuMove, briscolaView, defaultOptio
 import { Hand } from 'lucide-react';
 import { useEffect, useState } from 'react';
 import type { LocalMode } from '..';
+import { useMarathon } from '../../marathon/context';
+import { SetupButton } from '../../marathon/SetupButton';
 import { LocalEnd } from '../../components/EndScreen';
 import { GameOptionsForm } from '../../components/GameOptionsForm';
 import { listNames } from '../../i18n';
@@ -13,7 +15,9 @@ const CPU_DELAY = CPU_DELAY_MS;
 
 export function BriscolaLocal({ mode }: { mode: LocalMode }) {
   const vsCpu = mode === 'cpu';
-  const [count, setCount] = useState<number | null>(null);
+  // In a marathon: two players, straight to the game.
+  const marathon = useMarathon();
+  const [count, setCount] = useState<number | null>(marathon ? 2 : null);
   const [options, setOptions] = useState<GameOptions>(() => defaultOptions(BRISCOLA_OPTIONS));
 
   if (count === null) {
@@ -41,7 +45,7 @@ export function BriscolaLocal({ mode }: { mode: LocalMode }) {
 
   const ids = vsCpu
     ? ['tu', ...Array.from({ length: count }, (_, i) => `cpu${i + 1}`)]
-    : Array.from({ length: count }, (_, i) => `p${i + 1}`);
+    : (marathon?.seats ?? Array.from({ length: count }, (_, i) => `p${i + 1}`));
   return <BriscolaLocalGame key={ids.join()} ids={ids} vsCpu={vsCpu} options={options} onChange={() => setCount(null)} />;
 }
 
@@ -137,9 +141,9 @@ function BriscolaLocalGame({ ids, vsCpu, options, onChange }: GameProps) {
         handCover={cover}
       />
       {result && <LocalEnd result={result} name={name} you={vsCpu ? 'tu' : undefined} onRematch={rematch} />}
-      <button className="btn" onClick={onChange}>
+      <SetupButton onClick={onChange}>
         {vsCpu ? t`Cambia numero di avversari` : t`Cambia numero di giocatori`}
-      </button>
+      </SetupButton>
       {vsCpu && <p className="hint">{t`Le partite contro la CPU non assegnano punti in classifica.`}</p>}
     </div>
   );
