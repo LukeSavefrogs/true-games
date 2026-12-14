@@ -198,6 +198,7 @@ export function BriscolaTable({ view, name, you, canPlay: canMove, onPlay, handC
         current={current}
         you={you}
         paused={held}
+        settling={settling}
         name={name}
         color={(id) => teamColor(view.players.indexOf(id))}
         icon={() => <Hand size={44} />}

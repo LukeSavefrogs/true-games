@@ -1797,7 +1797,7 @@ msgstr "Theme: light"
 msgid "Tema: notte"
 msgstr "Theme: dark"
 
-#: src/components/TurnBanner.tsx:42
+#: src/components/TurnBanner.tsx:54
 #: src/games/briscola/BriscolaTable.tsx:75
 #: src/games/forza4/Forza4Table.tsx:56
 #: src/games/rubamazzo/RubamazzoTable.tsx:133
@@ -1808,12 +1808,12 @@ msgstr "Theme: dark"
 msgid "Tocca a te"
 msgstr "Your turn"
 
-#: src/components/TurnBanner.tsx:42
+#: src/components/TurnBanner.tsx:54
 #: src/games/forza4/Forza4Table.tsx:56
 msgid "Tocca a {name}"
 msgstr "{name}'s turn"
 
-#: src/components/TurnBanner.tsx:62
+#: src/components/TurnBanner.tsx:102
 msgid "Tocca per chiudere"
 msgstr "Tap to close"
 
@@ -1966,7 +1966,7 @@ msgstr "Complete a mission"
 #: src/games/ludo/LudoLocal.tsx:22
 #: src/games/rubamazzo/RubamazzoLocal.tsx:26
 #: src/games/scartino/ScartinoLocal.tsx:32
-#: src/games/scopa/ScopaLocal.tsx:31
+#: src/games/scopa/ScopaLocal.tsx:32
 msgid "Quanti giocatori?"
 msgstr "How many players?"
 
@@ -2001,7 +2001,7 @@ msgstr "With 4 players you play in pairs: 1st with 3rd, 2nd with 4th."
 #: src/games/scartino/ScartinoLocal.tsx:78
 #: src/games/scartino/ScartinoTable.tsx:43
 #: src/games/scartino/ScartinoTable.tsx:157
-#: src/games/scopa/ScopaLocal.tsx:68
+#: src/games/scopa/ScopaLocal.tsx:69
 #: src/games/tris/TrisLocal.tsx:20
 msgid "Tu"
 msgstr "You"
@@ -2015,7 +2015,7 @@ msgstr "Partner"
 #: src/games/forza4/Forza4Local.tsx:75
 #: src/games/rubamazzo/RubamazzoLocal.tsx:67
 #: src/games/scartino/ScartinoLocal.tsx:80
-#: src/games/scopa/ScopaLocal.tsx:70
+#: src/games/scopa/ScopaLocal.tsx:71
 #: src/games/tris/TrisLocal.tsx:21
 #: src/games/tris/TrisLocal.tsx:21
 msgid "Giocatore {n}"
@@ -2024,7 +2024,7 @@ msgstr "Player {n}"
 #: src/games/briscola/BriscolaLocal.tsx:108
 #: src/games/rubamazzo/RubamazzoLocal.tsx:110
 #: src/games/scartino/ScartinoLocal.tsx:221
-#: src/games/scopa/ScopaLocal.tsx:127
+#: src/games/scopa/ScopaLocal.tsx:129
 msgid "Passa il dispositivo a {name}"
 msgstr "Pass the device to {name}"
 
@@ -2055,7 +2055,7 @@ msgstr "Change number of players"
 #: src/games/ludo/LudoLocal.tsx:91
 #: src/games/rubamazzo/RubamazzoLocal.tsx:143
 #: src/games/scartino/ScartinoLocal.tsx:181
-#: src/games/scopa/ScopaLocal.tsx:147
+#: src/games/scopa/ScopaLocal.tsx:150
 #: src/games/tris/TrisLocal.tsx:105
 msgid "Le partite contro la CPU non assegnano punti in classifica."
 msgstr "Games against the CPU do not count towards the leaderboard."
@@ -2608,7 +2608,7 @@ msgstr "Three in a row and you win."
 #: src/games/index.ts:165
 #: src/games/index.ts:191
 #: src/games/index.ts:205
-#: src/games/scopa/ScopaLocal.tsx:27
+#: src/games/scopa/ScopaLocal.tsx:28
 msgid "2 giocatori"
 msgstr "2 players"
 
@@ -2766,14 +2766,14 @@ msgstr "You have 4 face-down cards: look at 2 at the start and remember them. Sw
 #: src/games/kaboo/KabooLocal.tsx:91
 #: src/games/rubamazzo/RubamazzoLocal.tsx:66
 #: src/games/scartino/ScartinoLocal.tsx:79
-#: src/games/scopa/ScopaLocal.tsx:69
+#: src/games/scopa/ScopaLocal.tsx:70
 msgid "CPU {n}"
 msgstr "CPU {n}"
 
 #: src/games/kaboo/KabooLocal.tsx:91
 #: src/games/rubamazzo/RubamazzoLocal.tsx:66
 #: src/games/scartino/ScartinoLocal.tsx:79
-#: src/games/scopa/ScopaLocal.tsx:69
+#: src/games/scopa/ScopaLocal.tsx:70
 msgid "CPU"
 msgstr "CPU"
 
@@ -3396,12 +3396,12 @@ msgid "Tocca qui per vedere le carte"
 msgstr "Tap here to see the cards"
 
 #: src/games/rubamazzo/RubamazzoLocal.tsx:141
-#: src/games/scopa/ScopaLocal.tsx:145
+#: src/games/scopa/ScopaLocal.tsx:148
 msgid "Cambia avversari o regole"
 msgstr "Change opponents or rules"
 
 #: src/games/rubamazzo/RubamazzoLocal.tsx:141
-#: src/games/scopa/ScopaLocal.tsx:145
+#: src/games/scopa/ScopaLocal.tsx:148
 msgid "Cambia giocatori o regole"
 msgstr "Change players or rules"
 
@@ -3859,31 +3859,31 @@ msgstr "N"
 msgid "R"
 msgstr "K"
 
-#: src/games/scopa/ScopaLocal.tsx:26
+#: src/games/scopa/ScopaLocal.tsx:27
 msgid "1 avversario"
 msgstr "1 opponent"
 
-#: src/games/scopa/ScopaLocal.tsx:26
+#: src/games/scopa/ScopaLocal.tsx:27
 msgid "3 CPU (in coppia con una)"
 msgstr "3 CPUs (teamed with one)"
 
-#: src/games/scopa/ScopaLocal.tsx:27
+#: src/games/scopa/ScopaLocal.tsx:28
 msgid "4 giocatori (a coppie)"
 msgstr "4 players (in pairs)"
 
-#: src/games/scopa/ScopaLocal.tsx:31
+#: src/games/scopa/ScopaLocal.tsx:32
 msgid "Contro chi giochi?"
 msgstr "Who are you playing against?"
 
-#: src/games/scopa/ScopaLocal.tsx:39
+#: src/games/scopa/ScopaLocal.tsx:40
 msgid "Prendi le carte dalla tavola con una carta di pari valore o con una somma. Scope, carte, denari, settebello e primiera danno punti: vince chi arriva a 11."
 msgstr "Capture cards from the table with a card of equal value or with a sum. Sweeps, cards, coins, settebello and primiera score points: the first to reach 11 wins."
 
-#: src/games/scopa/ScopaLocal.tsx:111
+#: src/games/scopa/ScopaLocal.tsx:113
 msgid "Partite vinte"
 msgstr "Games won"
 
-#: src/games/scopa/ScopaLocal.tsx:128
+#: src/games/scopa/ScopaLocal.tsx:130
 msgid "Tocca qui quando sei pronto per vedere le tue carte"
 msgstr "Tap here when you are ready to see your cards"
 

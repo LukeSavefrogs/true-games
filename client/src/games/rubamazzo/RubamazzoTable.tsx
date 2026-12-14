@@ -276,7 +276,7 @@ export function RubamazzoTable({ view, name, you, viewer: viewerId = you, canPla
 
       {flight && <StealFlight key={flight.key} flight={flight} onDone={() => setFlight(null)} />}
 
-      <TurnBanner current={current} you={you ?? undefined} name={name} color={colorOf} icon={() => <HandGrab size={44} />} />
+      <TurnBanner current={current} you={you ?? undefined} settling={settling} name={name} color={colorOf} icon={() => <HandGrab size={44} />} />
     </CardMotion>
   );
 }

@@ -39,6 +39,7 @@ services:
       SERVER_URL: http://server:3001
       VITE_POLLING: "true"
       VITE_TURN_GAP_MS: ${VITE_TURN_GAP_MS:-}
+      VITE_TURN_REMINDER_MS: ${VITE_TURN_REMINDER_MS:-}
     depends_on:
       deps: { condition: service_completed_successfully }
       server: { condition: service_started }
