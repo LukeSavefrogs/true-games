@@ -49,8 +49,8 @@ export function SudokuRules() {
           </RulesExample>
           <p>
             <Trans>
-              Ogni numero sbagliato resta in rosso e conta come <b>errore</b>: in <b>Facile</b> e <b>Medio</b> se ne
-              possono fare 5, in <b>Difficile</b> e <b>Master</b> solo 3. Al limite la partita finisce.
+              Ogni numero sbagliato resta in rosso e conta come <b>errore</b>: in <b>Facile</b> e <b>Medio</b> la
+              partita finisce al 5° errore, in <b>Difficile</b> e <b>Master</b> già al 3°.
             </Trans>
           </p>
           <RulesExample caption={t`L'8 c'è già nel riquadro: errore.`}>
