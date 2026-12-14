@@ -7,6 +7,8 @@
  * A grid is 81 numbers, row by row: 1-9, or 0 for an empty cell.
  */
 
+import type { Rng } from './snake';
+
 export type SudokuLevel = 'easy' | 'medium' | 'hard' | 'master';
 export const SUDOKU_LEVELS: readonly SudokuLevel[] = ['easy', 'medium', 'hard', 'master'];
 
@@ -15,8 +17,6 @@ export const isSudokuLevel = (v: unknown): v is SudokuLevel => SUDOKU_LEVELS.inc
 /** Mistakes allowed: the game is lost when they reach this number. */
 export const SUDOKU_MAX_MISTAKES: Record<SudokuLevel, number> = { easy: 5, medium: 5, hard: 3, master: 3 };
 
-/** A number in [0, 1), like Math.random (tests pass a seeded one). */
-export type Rng = () => number;
 
 export interface SudokuPuzzle {
   level: SudokuLevel;
