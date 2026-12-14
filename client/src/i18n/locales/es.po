@@ -2107,7 +2107,7 @@ msgid "Sfida {name}"
 msgstr "Desafía a {name}"
 
 #: src/components/ChallengeDialog.tsx:80
-#: src/components/InviteToasts.tsx:53
+#: src/components/InviteToasts.tsx:58
 #: src/components/RoomInvites.tsx:44
 #: src/components/RulesButton.tsx:34
 #: src/games/scopa/ScopaTable.tsx:333
@@ -2180,32 +2180,36 @@ msgstr "Ahora no"
 msgid "Installa"
 msgstr "Instalar"
 
-#: src/components/InviteToasts.tsx:24
+#: src/components/InviteToasts.tsx:26
+msgid "{name} ti sfida a una maratona"
+msgstr "{name} te desafía a un maratón"
+
+#: src/components/InviteToasts.tsx:28
 msgid "{name} ti vuole in squadra a {game}"
 msgstr "{name} te quiere en su equipo en {game}"
 
-#: src/components/InviteToasts.tsx:24
+#: src/components/InviteToasts.tsx:29
 msgid "{name} ti sfida a {game}"
 msgstr "{name} te desafía a {game}"
 
-#: src/components/InviteToasts.tsx:31
+#: src/components/InviteToasts.tsx:36
 msgid "Finisci prima la partita in corso"
 msgstr "Termina primero la partida en curso"
 
-#: src/components/InviteToasts.tsx:37
+#: src/components/InviteToasts.tsx:42
 #: src/games/dama/DamaTable.tsx:110
 #: src/pages/FriendsPage.tsx:81
 #: src/pages/FriendsPage.tsx:130
 msgid "Accetta"
 msgstr "Aceptar"
 
-#: src/components/InviteToasts.tsx:40
+#: src/components/InviteToasts.tsx:45
 #: src/games/dama/DamaTable.tsx:113
 #: src/pages/FriendsPage.tsx:133
 msgid "Rifiuta"
 msgstr "Rechazar"
 
-#: src/components/InviteToasts.tsx:50
+#: src/components/InviteToasts.tsx:55
 msgid "{name} ha rifiutato l'invito"
 msgstr "{name} rechazó la invitación"
 
