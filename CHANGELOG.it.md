@@ -81,6 +81,10 @@ e questo progetto segue il [Versionamento Semantico](https://semver.org/lang/it/
 
 ### Modificato
 
+- L'esito di fine partita ora compare sopra il tavolo, senza scorrere,
+  in tutti i giochi. La sua freccia lo riduce a una pillola in basso per
+  guardare il tavolo, e un tocco sulla pillola lo riapre. In Scopa i
+  punti finali sono nel suo pulsante "Dettagli".
 - Gli amici ti vedono **In partita** anche mentre giochi contro il
   computer, da solo (Snake, Sudoku, Solitario) o sullo stesso
   dispositivo, non solo nelle stanze online, fino alla schermata di fine
@@ -88,7 +92,6 @@ e questo progetto segue il [Versionamento Semantico](https://semver.org/lang/it/
   una partita online.
 - L'app viene pubblicata su Render solo quando esce una nuova release
   su GitHub, non più a ogni push su `main`.
-
 - Una partita di Sudoku o Solitario lasciata a metà finisce come persa
   quando giochi a un altro gioco (dopo averti chiesto conferma), e conta
   subito per le missioni:
@@ -101,6 +104,10 @@ e questo progetto segue il [Versionamento Semantico](https://semver.org/lang/it/
 
 ### Corretto
 
+- Toccare il messaggio "Tocca a te" passava il tocco alla plancia
+  sotto (a Battaglia Navale sparava un colpo). Ora un tocco sul
+  messaggio lo chiude soltanto, in tutti i giochi; i tocchi intorno
+  arrivano ancora al gioco.
 - L'Impiccato sul telefono: le parole lunghe non allargano più la
   pagina e non lasciano una striscia vuota a destra. Le lettere si
   rimpiccioliscono per starci, e una parola troppo lunga anche così va

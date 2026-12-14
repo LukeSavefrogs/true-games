@@ -2110,7 +2110,7 @@ msgstr "Desafía a {name}"
 #: src/components/InviteToasts.tsx:58
 #: src/components/RoomInvites.tsx:44
 #: src/components/RulesButton.tsx:34
-#: src/games/scopa/ScopaTable.tsx:333
+#: src/games/scopa/ScopaTable.tsx:348
 #: src/games/snake/SnakeCollection.tsx:82
 msgid "Chiudi"
 msgstr "Cerrar"
@@ -2131,21 +2131,34 @@ msgstr "Sois compañeros en la partida por parejas: luego invitad a los rivales.
 msgid "Invia l'invito"
 msgstr "Enviar la invitación"
 
-#: src/components/EndScreen.tsx:44
+#: src/components/EndScreen.tsx:56
+msgid "Mostra il risultato"
+msgstr "Mostrar el resultado"
+
+#: src/components/EndScreen.tsx:70
+#: src/components/EndScreen.tsx:71
+msgid "Riduci per vedere il tavolo"
+msgstr "Reducir para ver la mesa"
+
+#: src/components/EndScreen.tsx:83
 msgid "Rivincita"
 msgstr "Revancha"
 
-#: src/components/EndScreen.tsx:50
+#: src/components/EndScreen.tsx:90
+msgid "Dettagli"
+msgstr "Detalles"
+
+#: src/components/EndScreen.tsx:94
 #: src/marathon/MarathonLocal.tsx:145
 msgid "Torna ai giochi"
 msgstr "Volver a los juegos"
 
 #. placeholder {0}: w.length
-#: src/components/EndScreen.tsx:72
+#: src/components/EndScreen.tsx:123
 msgid "{0, plural, one {Vince {names}!} other {Vincono {names}!}}"
 msgstr "{0, plural, one {¡Gana {names}!} other {¡Ganan {names}!}}"
 
-#: src/components/EndScreen.tsx:96
+#: src/components/EndScreen.tsx:147
 msgid "Continua la maratona"
 msgstr "Continuar el maratón"
 
@@ -2336,7 +2349,7 @@ msgid "Come ti chiami?"
 msgstr "¿Cómo te llamas?"
 
 #: src/components/NameForm.tsx:18
-#: src/games/scopa/ScopaTable.tsx:333
+#: src/games/scopa/ScopaTable.tsx:348
 msgid "Continua"
 msgstr "Continuar"
 
@@ -2524,7 +2537,7 @@ msgstr "Tema: claro"
 msgid "Tema: notte"
 msgstr "Tema: oscuro"
 
-#: src/components/TurnBanner.tsx:55
+#: src/components/TurnBanner.tsx:99
 #: src/games/briscola/BriscolaTable.tsx:75
 #: src/games/dama/DamaTable.tsx:95
 #: src/games/forza4/Forza4Table.tsx:56
@@ -2537,7 +2550,7 @@ msgstr "Tema: oscuro"
 msgid "Tocca a te"
 msgstr "Te toca"
 
-#: src/components/TurnBanner.tsx:55
+#: src/components/TurnBanner.tsx:99
 #: src/games/battleship/BattleshipTable.tsx:98
 #: src/games/dama/DamaTable.tsx:95
 #: src/games/forza4/Forza4Table.tsx:56
@@ -2545,7 +2558,7 @@ msgstr "Te toca"
 msgid "Tocca a {name}"
 msgstr "Le toca a {name}"
 
-#: src/components/TurnBanner.tsx:115
+#: src/components/TurnBanner.tsx:161
 msgid "Tocca per chiudere"
 msgstr "Toca para cerrar"
 
@@ -3428,7 +3441,7 @@ msgid "Coppe"
 msgstr "Copas"
 
 #: src/games/briscola/cards.tsx:10
-#: src/games/scopa/ScopaTable.tsx:291
+#: src/games/scopa/ScopaTable.tsx:306
 msgid "Denari"
 msgstr "Oros"
 
@@ -4757,7 +4770,7 @@ msgid "Mano"
 msgstr "Mano"
 
 #: src/games/kaboo/KabooTable.tsx:367
-#: src/games/scopa/ScopaTable.tsx:299
+#: src/games/scopa/ScopaTable.tsx:314
 msgid "Totale"
 msgstr "Total"
 
@@ -5291,7 +5304,7 @@ msgid "{0, plural, one {Mazzetto: # carta} other {Mazzetto: # carte}}"
 msgstr "{0, plural, one {Montón: # carta} other {Montón: # cartas}}"
 
 #: src/games/rubamazzo/RubamazzoTable.tsx:206
-#: src/games/scopa/ScopaTable.tsx:146
+#: src/games/scopa/ScopaTable.tsx:147
 msgid "Carte nel mazzo"
 msgstr "Cartas en el mazo"
 
@@ -5304,14 +5317,14 @@ msgid "Tavolo vuoto"
 msgstr "Mesa vacía"
 
 #: src/games/rubamazzo/RubamazzoTable.tsx:260
-#: src/games/snake/SnakeLocal.tsx:334
+#: src/games/snake/SnakeLocal.tsx:335
 #: src/games/solitaire/SolitaireSolo.tsx:222
-#: src/games/sudoku/SudokuLocal.tsx:310
+#: src/games/sudoku/SudokuLocal.tsx:311
 msgid "Partita finita"
 msgstr "Partida terminada"
 
 #: src/games/rubamazzo/RubamazzoTable.tsx:260
-#: src/games/scopa/ScopaTable.tsx:186
+#: src/games/scopa/ScopaTable.tsx:187
 msgid "Nessuna carta"
 msgstr "Sin cartas"
 
@@ -5587,7 +5600,7 @@ msgid "Scegli il colore"
 msgstr "Elige el color"
 
 #: src/games/scartino/ScartinoTable.tsx:269
-#: src/games/scopa/ScopaTable.tsx:220
+#: src/games/scopa/ScopaTable.tsx:221
 #: src/pages/AccountPage.tsx:219
 #: src/pages/FriendsPage.tsx:187
 msgid "Annulla"
@@ -5689,142 +5702,142 @@ msgstr "El siete de oros vale un punto por sí solo."
 msgid "Vince chi arriva ad almeno {target} punti ed è da solo in testa; altrimenti si gioca un'altra mano. Prima della partita puoi attivare varianti come Asso piglia tutto e Napola."
 msgstr "Gana quien llega a {target} puntos como mínimo y va solo en cabeza; si no, se juega otra mano. Antes de la partida puedes activar variantes como El as se lo lleva todo y Napola."
 
-#: src/games/scopa/ScopaTable.tsx:79
+#: src/games/scopa/ScopaTable.tsx:80
 msgid "Scegli di non prendere: cali {card}"
 msgstr "Eliges no tomar: bajas {card}"
 
-#: src/games/scopa/ScopaTable.tsx:79
+#: src/games/scopa/ScopaTable.tsx:80
 msgid "Nessuna presa: cali {card}"
 msgstr "Sin captura: bajas {card}"
 
-#: src/games/scopa/ScopaTable.tsx:82
+#: src/games/scopa/ScopaTable.tsx:83
 msgid "Scegli la presa e conferma: prendi {cards}"
 msgstr "Elige la captura y confirma: tomas {cards}"
 
-#: src/games/scopa/ScopaTable.tsx:82
+#: src/games/scopa/ScopaTable.tsx:83
 msgid "Prendi {cards}"
 msgstr "Tomas {cards}"
 
-#: src/games/scopa/ScopaTable.tsx:84
-#: src/games/scopa/ScopaTable.tsx:274
+#: src/games/scopa/ScopaTable.tsx:85
+#: src/games/scopa/ScopaTable.tsx:275
 msgid "Scopa!"
 msgstr "¡Escoba!"
 
-#: src/games/scopa/ScopaTable.tsx:86
+#: src/games/scopa/ScopaTable.tsx:87
 msgid "(asso piglia tutto)"
 msgstr "(el as se lo lleva todo)"
 
-#: src/games/scopa/ScopaTable.tsx:129
+#: src/games/scopa/ScopaTable.tsx:130
 msgid "prese {captures} · scope {sweeps}"
 msgstr "capturas {captures} · escobas {sweeps}"
 
-#: src/games/scopa/ScopaTable.tsx:134
+#: src/games/scopa/ScopaTable.tsx:135
 msgid "Smazzata {round} · si gioca a {target}"
 msgstr "Mano {round} · se juega a {target}"
 
-#: src/games/scopa/ScopaTable.tsx:153
+#: src/games/scopa/ScopaTable.tsx:154
 msgid "Tavola vuota"
 msgstr "Mesa vacía"
 
-#: src/games/scopa/ScopaTable.tsx:172
+#: src/games/scopa/ScopaTable.tsx:173
 msgid "in coppia con {name}"
 msgstr "en pareja con {name}"
 
-#: src/games/scopa/ScopaTable.tsx:189
+#: src/games/scopa/ScopaTable.tsx:190
 msgid "Tocca una carta da giocare."
 msgstr "Toca una carta para jugarla."
 
-#: src/games/scopa/ScopaTable.tsx:195
+#: src/games/scopa/ScopaTable.tsx:196
 msgid "Scegli la presa"
 msgstr "Elige la captura"
 
-#: src/games/scopa/ScopaTable.tsx:204
-#: src/games/scopa/ScopaTable.tsx:223
+#: src/games/scopa/ScopaTable.tsx:205
+#: src/games/scopa/ScopaTable.tsx:224
 msgid "Cala"
 msgstr "Bajar"
 
-#: src/games/scopa/ScopaTable.tsx:223
+#: src/games/scopa/ScopaTable.tsx:224
 msgid "Prendi"
 msgstr "Tomar"
 
-#: src/games/scopa/ScopaTable.tsx:240
+#: src/games/scopa/ScopaTable.tsx:241
 msgid "compagno"
 msgstr "compañero"
 
-#: src/games/scopa/ScopaTable.tsx:253
+#: src/games/scopa/ScopaTable.tsx:254
 msgid "Nuova smazzata: inizia {name}."
 msgstr "Nueva mano: empieza {name}."
 
-#: src/games/scopa/ScopaTable.tsx:257
+#: src/games/scopa/ScopaTable.tsx:258
 msgid "Hai preso"
 msgstr "Has tomado"
 
-#: src/games/scopa/ScopaTable.tsx:257
+#: src/games/scopa/ScopaTable.tsx:258
 msgid "Hai calato"
 msgstr "Has bajado"
 
-#: src/games/scopa/ScopaTable.tsx:260
+#: src/games/scopa/ScopaTable.tsx:261
 msgid "prende"
 msgstr "toma"
 
-#: src/games/scopa/ScopaTable.tsx:260
+#: src/games/scopa/ScopaTable.tsx:261
 msgid "cala"
 msgstr "baja"
 
-#: src/games/scopa/ScopaTable.tsx:270
+#: src/games/scopa/ScopaTable.tsx:271
 msgid "con"
 msgstr "con"
 
-#: src/games/scopa/ScopaTable.tsx:290
+#: src/games/scopa/ScopaTable.tsx:305
 msgid "Carte"
 msgstr "Cartas"
 
-#: src/games/scopa/ScopaTable.tsx:292
+#: src/games/scopa/ScopaTable.tsx:307
 msgid "Settebello"
 msgstr "Siete de oros"
 
-#: src/games/scopa/ScopaTable.tsx:292
+#: src/games/scopa/ScopaTable.tsx:307
 msgid "sì"
 msgstr "sí"
 
-#: src/games/scopa/ScopaTable.tsx:293
+#: src/games/scopa/ScopaTable.tsx:308
 msgid "Primiera"
 msgstr "Primera"
 
-#: src/games/scopa/ScopaTable.tsx:294
+#: src/games/scopa/ScopaTable.tsx:309
 msgid "Scope"
 msgstr "Escobas"
 
-#: src/games/scopa/ScopaTable.tsx:296
+#: src/games/scopa/ScopaTable.tsx:311
 msgid "Napola"
 msgstr "Napola"
 
-#: src/games/scopa/ScopaTable.tsx:296
+#: src/games/scopa/ScopaTable.tsx:311
 msgid "tutti i denari!"
 msgstr "¡todos los oros!"
 
-#: src/games/scopa/ScopaTable.tsx:296
+#: src/games/scopa/ScopaTable.tsx:311
 msgid "fino al {n}"
 msgstr "hasta el {n}"
 
-#: src/games/scopa/ScopaTable.tsx:298
+#: src/games/scopa/ScopaTable.tsx:313
 msgid "Punti smazzata"
 msgstr "Puntos de la mano"
 
-#: src/games/scopa/ScopaTable.tsx:303
-#: src/games/scopa/ScopaTable.tsx:305
+#: src/games/scopa/ScopaTable.tsx:318
+#: src/games/scopa/ScopaTable.tsx:320
 msgid "Fine smazzata {round}"
 msgstr "Fin de la mano {round}"
 
-#: src/games/scopa/ScopaTable.tsx:305
+#: src/games/scopa/ScopaTable.tsx:320
 msgid "Fine partita"
 msgstr "Fin de la partida"
 
-#: src/games/scopa/ScopaTable.tsx:329
+#: src/games/scopa/ScopaTable.tsx:344
 msgid "Punti: più di 20 carte, più di 5 denari, settebello, primiera (serve almeno una carta per seme), napola e ogni scopa. Vince chi arriva per primo a {target}; se si è pari si continua."
 msgstr "Puntos: más de 20 cartas, más de 5 oros, siete de oros, primera (hace falta al menos una carta de cada palo), napola y cada escoba. Gana quien llega primero a {target}; si hay empate, se sigue jugando."
 
-#: src/games/scopa/ScopaTable.tsx:330
+#: src/games/scopa/ScopaTable.tsx:345
 msgid "Punti: più di 20 carte, più di 5 denari, settebello, primiera (serve almeno una carta per seme) e ogni scopa. Vince chi arriva per primo a {target}; se si è pari si continua."
 msgstr "Puntos: más de 20 cartas, más de 5 oros, siete de oros, primera (hace falta al menos una carta de cada palo) y cada escoba. Gana quien llega primero a {target}; si hay empate, se sigue jugando."
 
@@ -5932,57 +5945,57 @@ msgstr "Fruta"
 msgid "Record"
 msgstr "Récord"
 
-#: src/games/snake/SnakeLocal.tsx:334
+#: src/games/snake/SnakeLocal.tsx:335
 #: src/games/solitaire/SolitaireSolo.tsx:222
-#: src/games/sudoku/SudokuLocal.tsx:310
+#: src/games/sudoku/SudokuLocal.tsx:311
 msgid "Nuovo record!"
 msgstr "¡Nuevo récord!"
 
 #. placeholder {0}: state.eaten
-#: src/games/snake/SnakeLocal.tsx:335
+#: src/games/snake/SnakeLocal.tsx:336
 msgid "{0, plural, one {Hai mangiato # frutto} other {Hai mangiato # frutti}}"
 msgstr "{0, plural, one {Has comido # fruta} other {Has comido # frutas}}"
 
 #. placeholder {0}: newSkins.length
-#: src/games/snake/SnakeLocal.tsx:341
+#: src/games/snake/SnakeLocal.tsx:342
 msgid "{0, plural, one {Nuova skin sbloccata} other {Nuove skin sbloccate}}"
 msgstr "{0, plural, one {Nuevo aspecto desbloqueado} other {Nuevos aspectos desbloqueados}}"
 
-#: src/games/snake/SnakeLocal.tsx:346
+#: src/games/snake/SnakeLocal.tsx:347
 msgid "Cambia velocità"
 msgstr "Cambiar velocidad"
 
-#: src/games/snake/SnakeLocal.tsx:355
+#: src/games/snake/SnakeLocal.tsx:356
 msgid "Direzione"
 msgstr "Dirección"
 
-#: src/games/snake/SnakeLocal.tsx:356
+#: src/games/snake/SnakeLocal.tsx:357
 msgid "Su"
 msgstr "Arriba"
 
-#: src/games/snake/SnakeLocal.tsx:357
+#: src/games/snake/SnakeLocal.tsx:358
 msgid "Sinistra"
 msgstr "Izquierda"
 
-#: src/games/snake/SnakeLocal.tsx:358
+#: src/games/snake/SnakeLocal.tsx:359
 msgid "Destra"
 msgstr "Derecha"
 
-#: src/games/snake/SnakeLocal.tsx:359
+#: src/games/snake/SnakeLocal.tsx:360
 msgid "Giù"
 msgstr "Abajo"
 
-#: src/games/snake/SnakeLocal.tsx:366
+#: src/games/snake/SnakeLocal.tsx:367
 #: src/games/solitaire/SolitaireSolo.tsx:239
-#: src/games/sudoku/SudokuLocal.tsx:364
+#: src/games/sudoku/SudokuLocal.tsx:365
 msgid "1 giocatore · Punti solo con le missioni"
 msgstr "1 jugador · Puntos solo con las misiones"
 
-#: src/games/snake/SnakeLocal.tsx:368
+#: src/games/snake/SnakeLocal.tsx:369
 msgid "Scorri sull'arena o usa le frecce per partire"
 msgstr "Desliza sobre la arena o usa las flechas para empezar"
 
-#: src/games/snake/SnakeLocal.tsx:369
+#: src/games/snake/SnakeLocal.tsx:370
 msgid "Premi una freccia per partire"
 msgstr "Pulsa una flecha para empezar"
 
@@ -6262,7 +6275,7 @@ msgstr "¡Solitario completado!"
 #. placeholder {0}: formatTime(seconds)
 #. placeholder {0}: formatTime(seconds.current)
 #: src/games/solitaire/SolitaireSolo.tsx:225
-#: src/games/sudoku/SudokuLocal.tsx:313
+#: src/games/sudoku/SudokuLocal.tsx:314
 msgid "Tempo: {0}"
 msgstr "Tiempo: {0}"
 
@@ -6392,65 +6405,65 @@ msgstr "Errores"
 msgid "Tempo"
 msgstr "Tiempo"
 
-#: src/games/sudoku/SudokuLocal.tsx:310
+#: src/games/sudoku/SudokuLocal.tsx:311
 msgid "Sudoku risolto!"
 msgstr "¡Sudoku resuelto!"
 
 #. placeholder {0}: state.mistakes
-#: src/games/sudoku/SudokuLocal.tsx:314
+#: src/games/sudoku/SudokuLocal.tsx:315
 msgid "{0, plural, one {Hai fatto # errore} other {Hai fatto # errori}}"
 msgstr "{0, plural, one {Has cometido # error} other {Has cometido # errores}}"
 
-#: src/games/sudoku/SudokuLocal.tsx:319
+#: src/games/sudoku/SudokuLocal.tsx:320
 msgid "Cambia difficoltà"
 msgstr "Cambiar dificultad"
 
-#: src/games/sudoku/SudokuLocal.tsx:329
+#: src/games/sudoku/SudokuLocal.tsx:330
 msgid "Cancella"
 msgstr "Borrar"
 
-#: src/games/sudoku/SudokuLocal.tsx:333
+#: src/games/sudoku/SudokuLocal.tsx:334
 msgid "Matita"
 msgstr "Lápiz"
 
-#: src/games/sudoku/SudokuLocal.tsx:334
+#: src/games/sudoku/SudokuLocal.tsx:335
 msgid "ON"
 msgstr "SÍ"
 
-#: src/games/sudoku/SudokuLocal.tsx:334
+#: src/games/sudoku/SudokuLocal.tsx:335
 msgid "OFF"
 msgstr "NO"
 
-#: src/games/sudoku/SudokuLocal.tsx:340
+#: src/games/sudoku/SudokuLocal.tsx:341
 msgid "Rivela il numero della casella selezionata"
 msgstr "Revela el número de la casilla seleccionada"
 
-#: src/games/sudoku/SudokuLocal.tsx:340
+#: src/games/sudoku/SudokuLocal.tsx:341
 msgid "Completa un riquadro 3×3 per sbloccare un aiuto"
 msgstr "Completa un recuadro 3×3 para desbloquear una ayuda"
 
-#: src/games/sudoku/SudokuLocal.tsx:343
+#: src/games/sudoku/SudokuLocal.tsx:344
 msgid "Aiuto"
 msgstr "Ayuda"
 
-#: src/games/sudoku/SudokuLocal.tsx:350
+#: src/games/sudoku/SudokuLocal.tsx:351
 msgid "Appunti"
 msgstr "Notas"
 
-#: src/games/sudoku/SudokuLocal.tsx:350
+#: src/games/sudoku/SudokuLocal.tsx:351
 msgid "Numeri"
 msgstr "Números"
 
-#: src/games/sudoku/SudokuLocal.tsx:354
+#: src/games/sudoku/SudokuLocal.tsx:355
 msgid "Appunto {d}"
 msgstr "Nota {d}"
 
 #. placeholder {0}: state.hints
-#: src/games/sudoku/SudokuLocal.tsx:366
+#: src/games/sudoku/SudokuLocal.tsx:367
 msgid "{0, plural, one {# aiuto disponibile: seleziona una casella e premi Aiuto} other {# aiuti disponibili: seleziona una casella e premi Aiuto}}"
 msgstr "{0, plural, one {# ayuda disponible: selecciona una casilla y pulsa Ayuda} other {# ayudas disponibles: selecciona una casilla y pulsa Ayuda}}"
 
-#: src/games/sudoku/SudokuLocal.tsx:367
+#: src/games/sudoku/SudokuLocal.tsx:368
 msgid "Completa un riquadro 3×3 per sbloccare un aiuto · Punti solo con le missioni"
 msgstr "Completa un recuadro 3×3 para desbloquear una ayuda · Puntos solo con las misiones"
 
