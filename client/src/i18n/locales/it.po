@@ -461,21 +461,90 @@ msgid "Drago"
 msgstr "Drago"
 
 #. js-lingui-explicit-id
-#: ../shared/src/games/briscola.ts:103
-msgid "La Briscola si gioca in 2 oppure in 4 (a coppie)"
-msgstr "La Briscola si gioca in 2 oppure in 4 (a coppie)"
+#: ../shared/src/games/battleship.ts:74
+msgid "Mare aperto"
+msgstr "Mare aperto"
 
 #. js-lingui-explicit-id
-#: ../shared/src/games/briscola.ts:108
-msgid "Punti visibili"
-msgstr "Punti visibili"
+#: ../shared/src/games/battleship.ts:75
+msgid "Isola centrale"
+msgstr "Isola centrale"
 
 #. js-lingui-explicit-id
-#: ../shared/src/games/briscola.ts:109
-msgid "Mostra i punti presi durante la partita."
-msgstr "Mostra i punti presi durante la partita."
+#: ../shared/src/games/battleship.ts:76
+msgid "Arcipelago"
+msgstr "Arcipelago"
 
 #. js-lingui-explicit-id
+#: ../shared/src/games/battleship.ts:77
+msgid "Lo stretto"
+msgstr "Lo stretto"
+
+#. js-lingui-explicit-id
+#: ../shared/src/games/battleship.ts:78
+msgid "Atollo"
+msgstr "Atollo"
+
+#. js-lingui-explicit-id
+#: ../shared/src/games/battleship.ts:85
+msgid "Mappa"
+msgstr "Mappa"
+
+#. js-lingui-explicit-id
+#: ../shared/src/games/battleship.ts:89
+msgid "Casuale"
+msgstr "Casuale"
+
+#. js-lingui-explicit-id
+#: ../shared/src/games/battleship.ts:94
+#: ../shared/src/games/forza4.ts:41
+#: ../shared/src/games/hangman.ts:48
+#: ../shared/src/games/kaboo.ts:64
+#: ../shared/src/games/rps.ts:71
+msgid "Tempo"
+msgstr "Tempo"
+
+#. js-lingui-explicit-id
+#: ../shared/src/games/battleship.ts:97
+#: ../shared/src/games/forza4.ts:44
+#: ../shared/src/games/hangman.ts:52
+#: ../shared/src/games/kaboo.ts:67
+#: ../shared/src/games/rps.ts:75
+msgid "Senza limiti"
+msgstr "Senza limiti"
+
+#. js-lingui-explicit-id
+#: ../shared/src/games/battleship.ts:98
+msgid "A tempo: 15 secondi per tiro"
+msgstr "A tempo: 15 secondi per tiro"
+
+#. js-lingui-explicit-id
+#: ../shared/src/games/battleship.ts:99
+msgid "A tempo: 30 secondi per tiro"
+msgstr "A tempo: 30 secondi per tiro"
+
+#. js-lingui-explicit-id
+#: ../shared/src/games/battleship.ts:104
+msgid "Tiro extra su colpo a segno"
+msgstr "Tiro extra su colpo a segno"
+
+#. js-lingui-explicit-id
+#: ../shared/src/games/battleship.ts:105
+msgid "Chi colpisce una nave continua a sparare finché non fa acqua."
+msgstr "Chi colpisce una nave continua a sparare finché non fa acqua."
+
+#. js-lingui-explicit-id
+#: ../shared/src/games/battleship.ts:110
+msgid "Nascondi le navi rimaste"
+msgstr "Nascondi le navi rimaste"
+
+#. js-lingui-explicit-id
+#: ../shared/src/games/battleship.ts:111
+msgid "L'avversario vede solo quante navi ti restano, non quanto sono grandi."
+msgstr "L'avversario vede solo quante navi ti restano, non quanto sono grandi."
+
+#. js-lingui-explicit-id
+#: ../shared/src/games/battleship.ts:297
 #: ../shared/src/games/briscola.ts:146
 #: ../shared/src/games/forza4.ts:248
 #: ../shared/src/games/hangman.ts:248
@@ -490,6 +559,29 @@ msgid "La partita è finita"
 msgstr "La partita è finita"
 
 #. js-lingui-explicit-id
+#: ../shared/src/games/battleship.ts:299
+#: ../shared/src/games/hangman.ts:250
+#: ../shared/src/games/rps.ts:192
+msgid "Non sei in questa partita"
+msgstr "Non sei in questa partita"
+
+#. js-lingui-explicit-id
+#: ../shared/src/games/battleship.ts:303
+msgid "Hai già schierato la flotta"
+msgstr "Hai già schierato la flotta"
+
+#. js-lingui-explicit-id
+#: ../shared/src/games/battleship.ts:304
+msgid "Prima schiera la flotta"
+msgstr "Prima schiera la flotta"
+
+#. js-lingui-explicit-id
+#: ../shared/src/games/battleship.ts:309
+msgid "Posizione delle navi non valida"
+msgstr "Posizione delle navi non valida"
+
+#. js-lingui-explicit-id
+#: ../shared/src/games/battleship.ts:312
 #: ../shared/src/games/briscola.ts:147
 #: ../shared/src/games/forza4.ts:249
 #: ../shared/src/games/kaboo.ts:380
@@ -502,6 +594,7 @@ msgid "Non è il tuo turno"
 msgstr "Non è il tuo turno"
 
 #. js-lingui-explicit-id
+#: ../shared/src/games/battleship.ts:315
 #: ../shared/src/games/briscola.ts:149
 #: ../shared/src/games/forza4.ts:254
 #: ../shared/src/games/hangman.ts:256
@@ -518,6 +611,31 @@ msgstr "Non è il tuo turno"
 #: ../shared/src/games/tris.ts:53
 msgid "Mossa non valida"
 msgstr "Mossa non valida"
+
+#. js-lingui-explicit-id
+#: ../shared/src/games/battleship.ts:317
+msgid "Non si può sparare sulla terraferma"
+msgstr "Non si può sparare sulla terraferma"
+
+#. js-lingui-explicit-id
+#: ../shared/src/games/battleship.ts:318
+msgid "Hai già sparato qui"
+msgstr "Hai già sparato qui"
+
+#. js-lingui-explicit-id
+#: ../shared/src/games/briscola.ts:103
+msgid "La Briscola si gioca in 2 oppure in 4 (a coppie)"
+msgstr "La Briscola si gioca in 2 oppure in 4 (a coppie)"
+
+#. js-lingui-explicit-id
+#: ../shared/src/games/briscola.ts:108
+msgid "Punti visibili"
+msgstr "Punti visibili"
+
+#. js-lingui-explicit-id
+#: ../shared/src/games/briscola.ts:109
+msgid "Mostra i punti presi durante la partita."
+msgstr "Mostra i punti presi durante la partita."
 
 #. js-lingui-explicit-id
 #: ../shared/src/games/briscola.ts:152
@@ -573,22 +691,6 @@ msgstr "8 colonne × 7 righe"
 #: ../shared/src/games/forza4.ts:35
 msgid "9 colonne × 7 righe"
 msgstr "9 colonne × 7 righe"
-
-#. js-lingui-explicit-id
-#: ../shared/src/games/forza4.ts:41
-#: ../shared/src/games/hangman.ts:48
-#: ../shared/src/games/kaboo.ts:64
-#: ../shared/src/games/rps.ts:71
-msgid "Tempo"
-msgstr "Tempo"
-
-#. js-lingui-explicit-id
-#: ../shared/src/games/forza4.ts:44
-#: ../shared/src/games/hangman.ts:52
-#: ../shared/src/games/kaboo.ts:67
-#: ../shared/src/games/rps.ts:75
-msgid "Senza limiti"
-msgstr "Senza limiti"
 
 #. js-lingui-explicit-id
 #: ../shared/src/games/forza4.ts:45
@@ -726,12 +828,6 @@ msgstr "Servono almeno 3 lettere"
 #: ../shared/src/games/hangman.ts:157
 msgid "Con prima e ultima lettera scoperte non resterebbe niente da indovinare"
 msgstr "Con prima e ultima lettera scoperte non resterebbe niente da indovinare"
-
-#. js-lingui-explicit-id
-#: ../shared/src/games/hangman.ts:250
-#: ../shared/src/games/rps.ts:192
-msgid "Non sei in questa partita"
-msgstr "Non sei in questa partita"
 
 #. js-lingui-explicit-id
 #: ../shared/src/games/hangman.ts:254
@@ -1809,6 +1905,7 @@ msgid "Tocca a te"
 msgstr "Tocca a te"
 
 #: src/components/TurnBanner.tsx:54
+#: src/games/battleship/BattleshipTable.tsx:93
 #: src/games/forza4/Forza4Table.tsx:56
 msgid "Tocca a {name}"
 msgstr "Tocca a {name}"
@@ -1962,6 +2059,278 @@ msgstr "Missione: {mission}"
 msgid "Completa una missione"
 msgstr "Completa una missione"
 
+#: src/games/battleship/BattleshipLocal.tsx:25
+#: src/games/forza4/Forza4Local.tsx:28
+#: src/games/tris/TrisLocal.tsx:14
+msgid "facile"
+msgstr "facile"
+
+#: src/games/battleship/BattleshipLocal.tsx:26
+#: src/games/forza4/Forza4Local.tsx:29
+#: src/games/tris/TrisLocal.tsx:14
+msgid "media"
+msgstr "media"
+
+#: src/games/battleship/BattleshipLocal.tsx:27
+#: src/games/forza4/Forza4Local.tsx:30
+msgid "difficile"
+msgstr "difficile"
+
+#: src/games/battleship/BattleshipLocal.tsx:40
+#: src/games/forza4/Forza4Local.tsx:43
+#: src/games/hangman/HangmanLocal.tsx:34
+#: src/games/kaboo/KabooLocal.tsx:42
+#: src/games/rps/RpsLocal.tsx:22
+msgid "Allenamento contro il computer"
+msgstr "Allenamento contro il computer"
+
+#: src/games/battleship/BattleshipLocal.tsx:41
+#: src/games/forza4/Forza4Local.tsx:45
+#: src/games/kaboo/KabooLocal.tsx:44
+msgid "Difficoltà"
+msgstr "Difficoltà"
+
+#: src/games/battleship/BattleshipLocal.tsx:50
+#: src/games/forza4/Forza4Local.tsx:55
+#: src/games/hangman/HangmanLocal.tsx:38
+#: src/games/rps/RpsLocal.tsx:25
+msgid "Inizia"
+msgstr "Inizia"
+
+#: src/games/battleship/BattleshipLocal.tsx:68
+#: src/games/briscola/BriscolaLocal.tsx:64
+#: src/games/briscola/BriscolaTable.tsx:54
+#: src/games/briscola/BriscolaTable.tsx:97
+#: src/games/forza4/Forza4Local.tsx:74
+#: src/games/kaboo/KabooLocal.tsx:90
+#: src/games/kaboo/KabooTable.tsx:90
+#: src/games/kaboo/KabooTable.tsx:271
+#: src/games/ludo/LudoLocal.tsx:48
+#: src/games/ludo/LudoTable.tsx:90
+#: src/games/rps/RpsLocal.tsx:78
+#: src/games/rubamazzo/RubamazzoLocal.tsx:65
+#: src/games/rubamazzo/RubamazzoTable.tsx:49
+#: src/games/scartino/ScartinoLocal.tsx:78
+#: src/games/scartino/ScartinoTable.tsx:43
+#: src/games/scartino/ScartinoTable.tsx:157
+#: src/games/scopa/ScopaLocal.tsx:69
+#: src/games/tris/TrisLocal.tsx:20
+msgid "Tu"
+msgstr "Tu"
+
+#: src/games/battleship/BattleshipLocal.tsx:135
+#: src/games/forza4/Forza4Local.tsx:156
+#: src/games/hangman/HangmanLocal.tsx:105
+#: src/games/kaboo/KabooLocal.tsx:162
+#: src/games/rps/RpsLocal.tsx:81
+msgid "Cambia opzioni"
+msgstr "Cambia opzioni"
+
+#: src/games/battleship/BattleshipLocal.tsx:137
+#: src/games/forza4/Forza4Local.tsx:158
+#: src/games/hangman/HangmanLocal.tsx:107
+#: src/games/kaboo/KabooLocal.tsx:164
+#: src/games/rps/RpsLocal.tsx:83
+msgid "Le partite contro il computer non assegnano punti in classifica."
+msgstr "Le partite contro il computer non assegnano punti in classifica."
+
+#: src/games/battleship/BattleshipRules.tsx:24
+msgid "Affondare tutte le navi dell'avversario prima che lui affondi le tue."
+msgstr "Affondare tutte le navi dell'avversario prima che lui affondi le tue."
+
+#: src/games/battleship/BattleshipRules.tsx:28
+msgid "Ognuno ha un mare di <0>10×10</0> caselle, con le colonne da A a J e le righe da 1 a 10, e una flotta di cinque navi lunghe {fleet} caselle."
+msgstr "Ognuno ha un mare di <0>10×10</0> caselle, con le colonne da A a J e le righe da 1 a 10, e una flotta di cinque navi lunghe {fleet} caselle."
+
+#: src/games/battleship/BattleshipRules.tsx:34
+msgid "Prima della battaglia ognuno <0>schiera la flotta</0> di nascosto: scegli una nave, tocca la casella dove va la prua; il pulsante <1>Orizzontale</1>/<2>Verticale</2> la ruota. Le navi non possono uscire dalla griglia né sovrapporsi. Chi ha fretta usa <3>Posizionamento casuale</3>."
+msgstr "Prima della battaglia ognuno <0>schiera la flotta</0> di nascosto: scegli una nave, tocca la casella dove va la prua; il pulsante <1>Orizzontale</1>/<2>Verticale</2> la ruota. Le navi non possono uscire dalla griglia né sovrapporsi. Chi ha fretta usa <3>Posizionamento casuale</3>."
+
+#: src/games/battleship/BattleshipRules.tsx:40
+msgid "Una flotta schierata: le navi stanno in orizzontale o in verticale."
+msgstr "Una flotta schierata: le navi stanno in orizzontale o in verticale."
+
+#: src/games/battleship/BattleshipRules.tsx:44
+msgid "Oltre al <0>mare aperto</0> ci sono mappe con delle <1>isole</1>: sulla terraferma non si possono mettere navi né sparare. La mappa si sceglie prima della partita, oppure si lascia scegliere al caso."
+msgstr "Oltre al <0>mare aperto</0> ci sono mappe con delle <1>isole</1>: sulla terraferma non si possono mettere navi né sparare. La mappa si sceglie prima della partita, oppure si lascia scegliere al caso."
+
+#: src/games/battleship/BattleshipRules.tsx:49
+msgid "Due mappe con isole: la terraferma (in giallo) è uguale per tutti e due i giocatori."
+msgstr "Due mappe con isole: la terraferma (in giallo) è uguale per tutti e due i giocatori."
+
+#: src/games/battleship/BattleshipRules.tsx:54
+msgid "Poi, a turno, si spara toccando una casella del mare avversario: se c'è una nave è <0>colpito</0> (✕), altrimenti è <1>acqua</1> (•). Quando tutte le caselle di una nave sono colpite, la nave è <2>affondata</2>."
+msgstr "Poi, a turno, si spara toccando una casella del mare avversario: se c'è una nave è <0>colpito</0> (✕), altrimenti è <1>acqua</1> (•). Quando tutte le caselle di una nave sono colpite, la nave è <2>affondata</2>."
+
+#: src/games/battleship/BattleshipRules.tsx:60
+msgid "Colpito, colpito... e affondata!"
+msgstr "Colpito, colpito... e affondata!"
+
+#: src/games/battleship/BattleshipRules.tsx:65
+msgid "Prima della partita si scelgono anche le regole:"
+msgstr "Prima della partita si scelgono anche le regole:"
+
+#: src/games/battleship/BattleshipRules.tsx:68
+msgid "<0>Tiro extra su colpo a segno</0> (attivo di base): chi colpisce una nave spara ancora, finché non fa acqua. Se è spento, si spara un colpo a testa."
+msgstr "<0>Tiro extra su colpo a segno</0> (attivo di base): chi colpisce una nave spara ancora, finché non fa acqua. Se è spento, si spara un colpo a testa."
+
+#: src/games/battleship/BattleshipRules.tsx:74
+msgid "<0>Nascondi le navi rimaste</0>: di solito si vede quali navi dell'avversario sono ancora a galla; con questa regola si vede solo quante sono."
+msgstr "<0>Nascondi le navi rimaste</0>: di solito si vede quali navi dell'avversario sono ancora a galla; con questa regola si vede solo quante sono."
+
+#: src/games/battleship/BattleshipRules.tsx:80
+msgid "<0>Tempo</0>: senza limiti, oppure pochi secondi per ogni tiro. Se finiscono, si spara in una casella a caso; anche per schierare la flotta ci sono {placeSeconds} secondi, poi le navi vengono messe a caso."
+msgstr "<0>Tempo</0>: senza limiti, oppure pochi secondi per ogni tiro. Se finiscono, si spara in una casella a caso; anche per schierare la flotta ci sono {placeSeconds} secondi, poi le navi vengono messe a caso."
+
+#: src/games/battleship/BattleshipRules.tsx:90
+msgid "Vince chi affonda per primo tutte e cinque le navi dell'avversario."
+msgstr "Vince chi affonda per primo tutte e cinque le navi dell'avversario."
+
+#: src/games/battleship/BattleshipRules.tsx:91
+msgid "Online la vittoria fa guadagnare punti in classifica; le partite contro il computer sono solo allenamento."
+msgstr "Online la vittoria fa guadagnare punti in classifica; le partite contro il computer sono solo allenamento."
+
+#: src/games/battleship/BattleshipTable.tsx:36
+#: src/games/forza4/Forza4Table.tsx:35
+#: src/games/hangman/HangmanOnline.tsx:19
+#: src/games/rps/RpsTable.tsx:85
+msgid "{name} (tu)"
+msgstr "{name} (tu)"
+
+#: src/games/battleship/BattleshipTable.tsx:47
+msgid "Mappa: {map}"
+msgstr "Mappa: {map}"
+
+#: src/games/battleship/BattleshipTable.tsx:57
+msgid "Tempo per schierare la flotta"
+msgstr "Tempo per schierare la flotta"
+
+#: src/games/battleship/BattleshipTable.tsx:63
+msgid "{name} sta schierando la flotta…"
+msgstr "{name} sta schierando la flotta…"
+
+#: src/games/battleship/BattleshipTable.tsx:64
+msgid "I giocatori stanno schierando la flotta…"
+msgstr "I giocatori stanno schierando la flotta…"
+
+#. placeholder {0}: last.sunk
+#: src/games/battleship/BattleshipTable.tsx:80
+msgid "{0, plural, one {Colpita e affondata! (nave da # casella)} other {Colpita e affondata! (nave da # caselle)}}"
+msgstr "{0, plural, one {Colpita e affondata! (nave da # casella)} other {Colpita e affondata! (nave da # caselle)}}"
+
+#: src/games/battleship/BattleshipTable.tsx:82
+msgid "Colpito!"
+msgstr "Colpito!"
+
+#: src/games/battleship/BattleshipTable.tsx:83
+msgid "Acqua."
+msgstr "Acqua."
+
+#: src/games/battleship/BattleshipTable.tsx:84
+msgid "Tempo scaduto: {name} spara a caso in {where}. {what}"
+msgstr "Tempo scaduto: {name} spara a caso in {where}. {what}"
+
+#: src/games/battleship/BattleshipTable.tsx:84
+msgid "{name} spara in {where}: {what}"
+msgstr "{name} spara in {where}: {what}"
+
+#: src/games/battleship/BattleshipTable.tsx:93
+msgid "Tocca a te: spara!"
+msgstr "Tocca a te: spara!"
+
+#: src/games/battleship/BattleshipTable.tsx:94
+msgid "Tempo per il tiro"
+msgstr "Tempo per il tiro"
+
+#: src/games/battleship/BattleshipTable.tsx:102
+#: src/games/battleship/BattleshipTable.tsx:110
+msgid "Mare avversario"
+msgstr "Mare avversario"
+
+#: src/games/battleship/BattleshipTable.tsx:102
+#: src/games/battleship/BattleshipTable.tsx:116
+#: src/games/battleship/BattleshipTable.tsx:122
+msgid "Mare di {name}"
+msgstr "Mare di {name}"
+
+#: src/games/battleship/BattleshipTable.tsx:116
+#: src/games/battleship/BattleshipTable.tsx:122
+msgid "La tua flotta"
+msgstr "La tua flotta"
+
+#: src/games/battleship/FleetPlacement.tsx:89
+msgid "Schiera la tua flotta"
+msgstr "Schiera la tua flotta"
+
+#: src/games/battleship/FleetPlacement.tsx:92
+msgid "Tocca una nave per spostarla, poi conferma."
+msgstr "Tocca una nave per spostarla, poi conferma."
+
+#: src/games/battleship/FleetPlacement.tsx:93
+msgid "Scegli una nave e tocca la casella dove va la prua. Non si può mettere sulle isole."
+msgstr "Scegli una nave e tocca la casella dove va la prua. Non si può mettere sulle isole."
+
+#: src/games/battleship/FleetPlacement.tsx:95
+msgid "Le tue navi"
+msgstr "Le tue navi"
+
+#: src/games/battleship/FleetPlacement.tsx:102
+msgid "{size, plural, one {Nave da # casella} other {Nave da # caselle}}"
+msgstr "{size, plural, one {Nave da # casella} other {Nave da # caselle}}"
+
+#: src/games/battleship/FleetPlacement.tsx:117
+msgid "Il tuo mare"
+msgstr "Il tuo mare"
+
+#: src/games/battleship/FleetPlacement.tsx:121
+msgid "Verticale"
+msgstr "Verticale"
+
+#: src/games/battleship/FleetPlacement.tsx:121
+msgid "Orizzontale"
+msgstr "Orizzontale"
+
+#: src/games/battleship/FleetPlacement.tsx:124
+msgid "Posizionamento casuale"
+msgstr "Posizionamento casuale"
+
+#: src/games/battleship/FleetPlacement.tsx:127
+msgid "Svuota"
+msgstr "Svuota"
+
+#: src/games/battleship/FleetPlacement.tsx:131
+msgid "Conferma la flotta"
+msgstr "Conferma la flotta"
+
+#: src/games/battleship/SeaGrid.tsx:75
+msgid "terraferma"
+msgstr "terraferma"
+
+#: src/games/battleship/SeaGrid.tsx:78
+msgid "affondata"
+msgstr "affondata"
+
+#: src/games/battleship/SeaGrid.tsx:79
+msgid "colpito"
+msgstr "colpito"
+
+#: src/games/battleship/SeaGrid.tsx:81
+msgid "acqua"
+msgstr "acqua"
+
+#: src/games/battleship/SeaGrid.tsx:83
+msgid "nave"
+msgstr "nave"
+
+#: src/games/battleship/SeaGrid.tsx:85
+msgid "{name}: {state}"
+msgstr "{name}: {state}"
+
+#: src/games/battleship/SeaGrid.tsx:106
+#: src/games/battleship/SeaGrid.tsx:108
+msgid "Navi rimaste: {n}"
+msgstr "Navi rimaste: {n}"
+
 #: src/games/briscola/BriscolaLocal.tsx:23
 #: src/games/ludo/LudoLocal.tsx:22
 #: src/games/rubamazzo/RubamazzoLocal.tsx:26
@@ -1985,26 +2354,6 @@ msgstr "Con 3 CPU giochi in coppia con quella di fronte a te."
 #: src/games/briscola/BriscolaLocal.tsx:34
 msgid "In 4 si gioca a coppie: il 1° col 3°, il 2° col 4°."
 msgstr "In 4 si gioca a coppie: il 1° col 3°, il 2° col 4°."
-
-#: src/games/briscola/BriscolaLocal.tsx:64
-#: src/games/briscola/BriscolaTable.tsx:54
-#: src/games/briscola/BriscolaTable.tsx:97
-#: src/games/forza4/Forza4Local.tsx:74
-#: src/games/kaboo/KabooLocal.tsx:90
-#: src/games/kaboo/KabooTable.tsx:90
-#: src/games/kaboo/KabooTable.tsx:271
-#: src/games/ludo/LudoLocal.tsx:48
-#: src/games/ludo/LudoTable.tsx:90
-#: src/games/rps/RpsLocal.tsx:78
-#: src/games/rubamazzo/RubamazzoLocal.tsx:65
-#: src/games/rubamazzo/RubamazzoTable.tsx:49
-#: src/games/scartino/ScartinoLocal.tsx:78
-#: src/games/scartino/ScartinoTable.tsx:43
-#: src/games/scartino/ScartinoTable.tsx:157
-#: src/games/scopa/ScopaLocal.tsx:69
-#: src/games/tris/TrisLocal.tsx:20
-msgid "Tu"
-msgstr "Tu"
 
 #: src/games/briscola/BriscolaLocal.tsx:67
 msgid "Compagno"
@@ -2215,60 +2564,14 @@ msgstr "Colonna {n}: piena"
 msgid "Colonna {n}"
 msgstr "Colonna {n}"
 
-#: src/games/forza4/Forza4Local.tsx:28
-#: src/games/tris/TrisLocal.tsx:14
-msgid "facile"
-msgstr "facile"
-
-#: src/games/forza4/Forza4Local.tsx:29
-#: src/games/tris/TrisLocal.tsx:14
-msgid "media"
-msgstr "media"
-
-#: src/games/forza4/Forza4Local.tsx:30
-msgid "difficile"
-msgstr "difficile"
-
-#: src/games/forza4/Forza4Local.tsx:43
-#: src/games/hangman/HangmanLocal.tsx:34
-#: src/games/kaboo/KabooLocal.tsx:42
-#: src/games/rps/RpsLocal.tsx:22
-msgid "Allenamento contro il computer"
-msgstr "Allenamento contro il computer"
-
 #: src/games/forza4/Forza4Local.tsx:43
 msgid "Partita a due sullo stesso dispositivo"
 msgstr "Partita a due sullo stesso dispositivo"
-
-#: src/games/forza4/Forza4Local.tsx:45
-#: src/games/kaboo/KabooLocal.tsx:44
-msgid "Difficoltà"
-msgstr "Difficoltà"
-
-#: src/games/forza4/Forza4Local.tsx:55
-#: src/games/hangman/HangmanLocal.tsx:38
-#: src/games/rps/RpsLocal.tsx:25
-msgid "Inizia"
-msgstr "Inizia"
 
 #: src/games/forza4/Forza4Local.tsx:152
 #: src/games/hangman/HangmanLocal.tsx:96
 msgid "Tempo scaduto"
 msgstr "Tempo scaduto"
-
-#: src/games/forza4/Forza4Local.tsx:156
-#: src/games/hangman/HangmanLocal.tsx:105
-#: src/games/kaboo/KabooLocal.tsx:162
-#: src/games/rps/RpsLocal.tsx:81
-msgid "Cambia opzioni"
-msgstr "Cambia opzioni"
-
-#: src/games/forza4/Forza4Local.tsx:158
-#: src/games/hangman/HangmanLocal.tsx:107
-#: src/games/kaboo/KabooLocal.tsx:164
-#: src/games/rps/RpsLocal.tsx:83
-msgid "Le partite contro il computer non assegnano punti in classifica."
-msgstr "Le partite contro il computer non assegnano punti in classifica."
 
 #: src/games/forza4/Forza4Rules.tsx:28
 msgid "Mettere in fila quattro dischi del tuo colore prima dell'avversario."
@@ -2333,12 +2636,6 @@ msgstr "Se la griglia si riempie senza nessuna fila di quattro, la partita finis
 #: src/games/forza4/Forza4Rules.tsx:85
 msgid "Con la rimozione della riga la griglia non si riempie mai: dopo {limit} mosse senza un vincitore (il doppio delle caselle) è pareggio."
 msgstr "Con la rimozione della riga la griglia non si riempie mai: dopo {limit} mosse senza un vincitore (il doppio delle caselle) è pareggio."
-
-#: src/games/forza4/Forza4Table.tsx:35
-#: src/games/hangman/HangmanOnline.tsx:19
-#: src/games/rps/RpsTable.tsx:85
-msgid "{name} (tu)"
-msgstr "{name} (tu)"
 
 #: src/games/forza4/Forza4Table.tsx:38
 msgid "Tempo scaduto: disco in una colonna a caso"
@@ -2596,111 +2893,120 @@ msgstr "Tempo per la parola"
 msgid "{found}/{total} lettere · {misses} errori"
 msgstr "{found}/{total} lettere · {misses} errori"
 
-#: src/games/index.ts:83
+#: src/games/index.ts:87
 msgid "Tris"
 msgstr "Tris"
 
-#: src/games/index.ts:86
+#: src/games/index.ts:90
 msgid "Tre in fila e hai vinto."
 msgstr "Tre in fila e hai vinto."
 
-#: src/games/index.ts:87
-#: src/games/index.ts:165
-#: src/games/index.ts:191
-#: src/games/index.ts:205
+#: src/games/index.ts:91
+#: src/games/index.ts:169
+#: src/games/index.ts:195
+#: src/games/index.ts:209
+#: src/games/index.ts:222
 #: src/games/scopa/ScopaLocal.tsx:28
 msgid "2 giocatori"
 msgstr "2 giocatori"
 
-#: src/games/index.ts:96
+#: src/games/index.ts:100
 msgid "Ludo"
 msgstr "Ludo"
 
-#: src/games/index.ts:99
+#: src/games/index.ts:103
 msgid "Tira il dado e porta a casa le tue pedine."
 msgstr "Tira il dado e porta a casa le tue pedine."
 
-#: src/games/index.ts:100
-#: src/games/index.ts:113
-#: src/games/index.ts:178
+#: src/games/index.ts:104
+#: src/games/index.ts:117
+#: src/games/index.ts:182
 msgid "2–4 giocatori"
 msgstr "2–4 giocatori"
 
-#: src/games/index.ts:109
+#: src/games/index.ts:113
 msgid "Rubamazzo"
 msgstr "Rubamazzo"
 
-#: src/games/index.ts:112
+#: src/games/index.ts:116
 msgid "Gioca la carta giusta e ruba il mazzetto agli altri."
 msgstr "Gioca la carta giusta e ruba il mazzetto agli altri."
 
-#: src/games/index.ts:122
+#: src/games/index.ts:126
 msgid "Scopa"
 msgstr "Scopa"
 
-#: src/games/index.ts:125
+#: src/games/index.ts:129
 msgid "Prendi le carte dalla tavola e fai scopa."
 msgstr "Prendi le carte dalla tavola e fai scopa."
 
-#: src/games/index.ts:126
+#: src/games/index.ts:130
 msgid "2 o 4 giocatori"
 msgstr "2 o 4 giocatori"
 
-#: src/games/index.ts:135
+#: src/games/index.ts:139
 msgid "Briscola"
 msgstr "Briscola"
 
-#: src/games/index.ts:138
+#: src/games/index.ts:142
 msgid "Il classico con le carte italiane: supera i 60 punti."
 msgstr "Il classico con le carte italiane: supera i 60 punti."
 
-#: src/games/index.ts:139
+#: src/games/index.ts:143
 msgid "2 o 4 giocatori (a coppie)"
 msgstr "2 o 4 giocatori (a coppie)"
 
-#: src/games/index.ts:148
+#: src/games/index.ts:152
 msgid "Scartino"
 msgstr "Scartino"
 
-#: src/games/index.ts:151
+#: src/games/index.ts:155
 msgid "Scarta per colore o numero e grida «Scartino!»."
 msgstr "Scarta per colore o numero e grida «Scartino!»."
 
-#: src/games/index.ts:152
+#: src/games/index.ts:156
 msgid "2–6 giocatori"
 msgstr "2–6 giocatori"
 
-#: src/games/index.ts:161
+#: src/games/index.ts:165
 msgid "L'Impiccato"
 msgstr "L'Impiccato"
 
-#: src/games/index.ts:164
+#: src/games/index.ts:168
 msgid "Indovina la parola prima che l’omino sia completo."
 msgstr "Indovina la parola prima che l’omino sia completo."
 
-#: src/games/index.ts:174
+#: src/games/index.ts:178
 msgid "Kaboo"
 msgstr "Kaboo"
 
-#: src/games/index.ts:177
+#: src/games/index.ts:181
 msgid "Ricorda le tue carte coperte e grida «Kaboo!» col totale più basso."
 msgstr "Ricorda le tue carte coperte e grida «Kaboo!» col totale più basso."
 
-#: src/games/index.ts:187
+#: src/games/index.ts:191
 msgid "Sasso, Carta, Forbice"
 msgstr "Sasso, Carta, Forbice"
 
-#: src/games/index.ts:190
+#: src/games/index.ts:194
 msgid "Sfida lampo: scegli in segreto e scopri chi vince."
 msgstr "Sfida lampo: scegli in segreto e scopri chi vince."
 
-#: src/games/index.ts:201
+#: src/games/index.ts:205
 msgid "Forza Quattro"
 msgstr "Forza Quattro"
 
-#: src/games/index.ts:204
+#: src/games/index.ts:208
 msgid "Fai cadere i dischi e mettine quattro in fila."
 msgstr "Fai cadere i dischi e mettine quattro in fila."
+
+#: src/games/index.ts:218
+msgid "Battaglia Navale"
+msgstr "Battaglia Navale"
+
+#: src/games/index.ts:221
+msgid "Schiera la flotta tra le isole e affonda quella avversaria."
+msgstr "Schiera la flotta tra le isole e affonda quella avversaria."
 
 #: src/games/kaboo/KabooCard.tsx:10
 msgid "cuori"
