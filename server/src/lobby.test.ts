@@ -1,5 +1,5 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
-import type { AirHockeyState, HangmanState, TrisState } from '@veroplay/shared';
+import type { AirHockeyState, BurracoState, HangmanState, TrisState } from '@veroplay/shared';
 import { cleanName, Lobby, type Room } from './lobby';
 
 const setup = () => {
@@ -387,5 +387,32 @@ describe('real-time games', () => {
     const s = room.state as AirHockeyState;
     expect(s.serveAt).toBeNull();
     expect(s.puck.vy).not.toBe(0);
+  });
+});
+
+describe('computer players', () => {
+  it('fills the empty seats of a Burraco in pairs and plays their turns', () => {
+    const { lobby } = setup();
+    const room = created(lobby, 'burraco');
+    join(lobby, room, 'b');
+    expect(lobby.setOptions('host', { format: '2v2', pairing: 'together' })).toBeNull();
+    expect(lobby.start('host')).toBeNull();
+    let s = room.state as BurracoState;
+    expect(s.seats).toEqual(['host', 'cpu1', 'b', 'cpu2']);
+    expect(lobby.move('host', { type: 'draw' })).toBeNull();
+    s = room.state as BurracoState;
+    expect(lobby.move('host', { type: 'discard', card: s.hands[0][0].id })).toBeNull();
+    expect((room.state as BurracoState).turn).toBe(1);
+    // The computer's turn goes on by itself, step by step.
+    vi.advanceTimersByTime(20_000);
+    expect((room.state as BurracoState).turn).toBe(2);
+  });
+
+  it("refuses 1 against 1 with more than 2 players", () => {
+    const { lobby } = setup();
+    const room = created(lobby, 'burraco');
+    join(lobby, room, 'b');
+    join(lobby, room, 'c');
+    expect(lobby.start('host')).toBe('Nel formato 1 contro 1 si gioca in 2: scegli 2 contro 2');
   });
 });

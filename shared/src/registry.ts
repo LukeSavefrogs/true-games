@@ -2,6 +2,7 @@ import type { TurnBasedGame } from './game';
 import { airhockey } from './games/airhockey';
 import { battleship } from './games/battleship';
 import { briscola } from './games/briscola';
+import { burraco } from './games/burraco';
 import { forza4 } from './games/forza4';
 import { hangman } from './games/hangman';
 import { kaboo } from './games/kaboo';
@@ -13,7 +14,7 @@ import { scopa } from './games/scopa';
 import { tris } from './games/tris';
 
 // Every new game must be registered here.
-export const games = { tris, ludo, rubamazzo, scopa, briscola, scartino, hangman, kaboo, forza4, rps, memory, battleship, airhockey } satisfies Record<string, TurnBasedGame<any, any>>;
+export const games = { tris, ludo, rubamazzo, scopa, briscola, scartino, hangman, kaboo, forza4, rps, memory, battleship, airhockey, burraco } satisfies Record<string, TurnBasedGame<any, any>>;
 import { scartino } from './games/scartino';
 
 export type GameId = keyof typeof games;

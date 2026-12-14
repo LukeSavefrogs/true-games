@@ -84,6 +84,7 @@ export const GAME_PACE: Record<GameId, { typicalSeconds: number; fastSeconds: nu
   scartino: { typicalSeconds: 6 * 60, fastSeconds: 3 * 60 },
   scopa: { typicalSeconds: 18 * 60, fastSeconds: 11 * 60 },
   ludo: { typicalSeconds: 20 * 60, fastSeconds: 12 * 60 },
+  burraco: { typicalSeconds: 25 * 60, fastSeconds: 15 * 60 },
 };
 
 /** Wins in one game to become its master. */
