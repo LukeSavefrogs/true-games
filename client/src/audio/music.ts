@@ -7,11 +7,6 @@ import { getAudioSettings, onAudioSettings } from './settings';
  * downloaded the first time the music is turned on.
  */
 
-/**
- * Level of the music at full volume: the file is about -15 LUFS, this brings
- * it to about -32, well under the effects (-26), as a background.
- */
-const LEVEL = 0.15;
 /** MP3 adds a little silence at both ends: the loop skips it. */
 const TRIM = 0.05;
 
@@ -35,7 +30,8 @@ async function start() {
   const now = e.ctx.currentTime;
   const out = e.ctx.createGain();
   out.gain.setValueAtTime(0, now);
-  out.gain.linearRampToValueAtTime(LEVEL, now + 2);
+  // The file is already at its level (about -32 LUFS), well under the effects.
+  out.gain.linearRampToValueAtTime(1, now + 2);
   out.connect(e.music);
   const src = e.ctx.createBufferSource();
   src.buffer = audio;

@@ -1,6 +1,6 @@
 # Sound credits
 
-Every sound here is in the public domain ([CC0 1.0](https://creativecommons.org/publicdomain/zero/1.0/)), converted to MP3 (and the long ones shortened). The effects are normalized to the same loudness, about -26 LUFS (EBU R128), with a limiter at -1 dBFS.
+Every sound here is in the public domain ([CC0 1.0](https://creativecommons.org/publicdomain/zero/1.0/)), converted to MP3 (and the long ones shortened). The effects are normalized to the same loudness, about -26 LUFS (EBU R128), with a limiter at -1 dBFS; the music to about -32 LUFS. `npm run check:sounds` checks both (and that every file is listed here).
 
 | File | Source |
 | --- | --- |
