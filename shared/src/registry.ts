@@ -9,6 +9,7 @@ import { hangman } from './games/hangman';
 import { kaboo } from './games/kaboo';
 import { ludo } from './games/ludo';
 import { memory } from './games/memory';
+import { oca } from './games/oca';
 import { rps } from './games/rps';
 import { rubamazzo } from './games/rubamazzo';
 import { scopa } from './games/scopa';
@@ -16,7 +17,7 @@ import { solitaire } from './games/solitaire';
 import { tris } from './games/tris';
 
 // Every new game must be registered here.
-export const games = { tris, ludo, rubamazzo, scopa, briscola, scartino, hangman, kaboo, forza4, rps, memory, battleship, airhockey, farkle, solitaire, dama } satisfies Record<string, TurnBasedGame<any, any>>;
+export const games = { tris, ludo, rubamazzo, scopa, briscola, scartino, hangman, kaboo, forza4, rps, memory, battleship, airhockey, farkle, solitaire, dama, oca } satisfies Record<string, TurnBasedGame<any, any>>;
 import { scartino } from './games/scartino';
 
 export type GameId = keyof typeof games;
@@ -71,4 +72,5 @@ export const ADDED_AT: Record<GameId | SoloGameId, string> = {
   farkle: '2026-12-14T18:46:58+01:00',
   solitaire: '2026-12-14T19:17:55+01:00',
   dama: '2026-12-14T20:19:10+01:00',
+  oca: '2026-12-14T23:30:00+01:00',
 };
