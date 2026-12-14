@@ -1,16 +1,12 @@
-import { fileURLToPath } from 'node:url';
 import { lingui } from '@lingui/vite-plugin';
 import react from '@vitejs/plugin-react';
 import Icons from 'unplugin-icons/vite';
 import { defineConfig } from 'vite';
 import { VitePWA } from 'vite-plugin-pwa';
-import { gameDates } from './vite/gameDates';
 
 export default defineConfig({
   plugins: [
     react(),
-    // "Più recenti": when each game was added, from git.
-    gameDates(fileURLToPath(new URL('./src/games', import.meta.url))),
     // Compiles the .po catalogs and the Lingui macros (see lingui.config.ts).
     lingui({ macroTransform: true }),
     // Avatar drawings (Noto Emoji): only the imported ones end up in the build.

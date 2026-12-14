@@ -6,6 +6,3 @@ interface ImportMetaEnv {
   /** Idle time before the "Tocca a te" reminder, in milliseconds (default 5000). */
   readonly VITE_TURN_REMINDER_MS?: string;
 }
-
-/** When each game was added (`id` → ISO date), from git at build time (vite/gameDates.ts). */
-declare const __GAME_ADDED_AT__: Record<string, string> | undefined;

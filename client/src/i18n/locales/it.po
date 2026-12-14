@@ -3156,127 +3156,127 @@ msgid "Tre in fila e hai vinto."
 msgstr "Tre in fila e hai vinto."
 
 #: src/games/index.ts:105
-#: src/games/index.ts:183
-#: src/games/index.ts:209
-#: src/games/index.ts:223
-#: src/games/index.ts:236
-#: src/games/index.ts:249
-#: src/games/index.ts:264
+#: src/games/index.ts:177
+#: src/games/index.ts:201
+#: src/games/index.ts:214
+#: src/games/index.ts:226
+#: src/games/index.ts:238
+#: src/games/index.ts:252
 #: src/games/scopa/ScopaLocal.tsx:28
 msgid "2 giocatori"
 msgstr "2 giocatori"
 
-#: src/games/index.ts:114
+#: src/games/index.ts:113
 msgid "Ludo"
 msgstr "Ludo"
 
-#: src/games/index.ts:117
+#: src/games/index.ts:116
 msgid "Tira il dado e porta a casa le tue pedine."
 msgstr "Tira il dado e porta a casa le tue pedine."
 
-#: src/games/index.ts:118
-#: src/games/index.ts:131
-#: src/games/index.ts:196
+#: src/games/index.ts:117
+#: src/games/index.ts:129
+#: src/games/index.ts:189
 msgid "2–4 giocatori"
 msgstr "2–4 giocatori"
 
-#: src/games/index.ts:127
+#: src/games/index.ts:125
 msgid "Rubamazzo"
 msgstr "Rubamazzo"
 
-#: src/games/index.ts:130
+#: src/games/index.ts:128
 msgid "Gioca la carta giusta e ruba il mazzetto agli altri."
 msgstr "Gioca la carta giusta e ruba il mazzetto agli altri."
 
-#: src/games/index.ts:140
+#: src/games/index.ts:137
 msgid "Scopa"
 msgstr "Scopa"
 
-#: src/games/index.ts:143
+#: src/games/index.ts:140
 msgid "Prendi le carte dalla tavola e fai scopa."
 msgstr "Prendi le carte dalla tavola e fai scopa."
 
-#: src/games/index.ts:144
+#: src/games/index.ts:141
 msgid "2 o 4 giocatori"
 msgstr "2 o 4 giocatori"
 
-#: src/games/index.ts:153
+#: src/games/index.ts:149
 msgid "Briscola"
 msgstr "Briscola"
 
-#: src/games/index.ts:156
+#: src/games/index.ts:152
 msgid "Il classico con le carte italiane: supera i 60 punti."
 msgstr "Il classico con le carte italiane: supera i 60 punti."
 
-#: src/games/index.ts:157
+#: src/games/index.ts:153
 msgid "2 o 4 giocatori (a coppie)"
 msgstr "2 o 4 giocatori (a coppie)"
 
-#: src/games/index.ts:166
+#: src/games/index.ts:161
 msgid "Scartino"
 msgstr "Scartino"
 
-#: src/games/index.ts:169
+#: src/games/index.ts:164
 msgid "Scarta per colore o numero e grida «Scartino!»."
 msgstr "Scarta per colore o numero e grida «Scartino!»."
 
-#: src/games/index.ts:170
+#: src/games/index.ts:165
 msgid "2–6 giocatori"
 msgstr "2–6 giocatori"
 
-#: src/games/index.ts:179
+#: src/games/index.ts:173
 msgid "L'Impiccato"
 msgstr "L'Impiccato"
 
-#: src/games/index.ts:182
+#: src/games/index.ts:176
 msgid "Indovina la parola prima che l’omino sia completo."
 msgstr "Indovina la parola prima che l’omino sia completo."
 
-#: src/games/index.ts:192
+#: src/games/index.ts:185
 msgid "Kaboo"
 msgstr "Kaboo"
 
-#: src/games/index.ts:195
+#: src/games/index.ts:188
 msgid "Ricorda le tue carte coperte e grida «Kaboo!» col totale più basso."
 msgstr "Ricorda le tue carte coperte e grida «Kaboo!» col totale più basso."
 
-#: src/games/index.ts:205
+#: src/games/index.ts:197
 msgid "Sasso, Carta, Forbice"
 msgstr "Sasso, Carta, Forbice"
 
-#: src/games/index.ts:208
+#: src/games/index.ts:200
 msgid "Sfida lampo: scegli in segreto e scopri chi vince."
 msgstr "Sfida lampo: scegli in segreto e scopri chi vince."
 
-#: src/games/index.ts:219
+#: src/games/index.ts:210
 msgid "Forza Quattro"
 msgstr "Forza Quattro"
 
-#: src/games/index.ts:222
+#: src/games/index.ts:213
 msgid "Fai cadere i dischi e mettine quattro in fila."
 msgstr "Fai cadere i dischi e mettine quattro in fila."
 
-#: src/games/index.ts:232
+#: src/games/index.ts:222
 msgid "Battaglia Navale"
 msgstr "Battaglia Navale"
 
-#: src/games/index.ts:235
+#: src/games/index.ts:225
 msgid "Schiera la flotta tra le isole e affonda quella avversaria."
 msgstr "Schiera la flotta tra le isole e affonda quella avversaria."
 
-#: src/games/index.ts:245
+#: src/games/index.ts:234
 msgid "Memory"
 msgstr "Memory"
 
-#: src/games/index.ts:248
+#: src/games/index.ts:237
 msgid "Scopri due carte alla volta e trova più coppie dell'avversario."
 msgstr "Scopri due carte alla volta e trova più coppie dell'avversario."
 
-#: src/games/index.ts:260
+#: src/games/index.ts:248
 msgid "Air Hockey"
 msgstr "Air Hockey"
 
-#: src/games/index.ts:263
+#: src/games/index.ts:251
 msgid "Sfida lampo in tempo reale: tira forte e difendi la porta."
 msgstr "Sfida lampo in tempo reale: tira forte e difendi la porta."
 
@@ -5056,31 +5056,31 @@ msgstr "Ordine alfabetico"
 msgid "Più giocati"
 msgstr "Più giocati"
 
-#: src/pages/Home.tsx:68
+#: src/pages/Home.tsx:70
 msgid "A cosa giochiamo?"
 msgstr "A cosa giochiamo?"
 
-#: src/pages/Home.tsx:89
+#: src/pages/Home.tsx:91
 msgid "Togli {game} dai preferiti"
 msgstr "Togli {game} dai preferiti"
 
-#: src/pages/Home.tsx:90
+#: src/pages/Home.tsx:92
 msgid "Aggiungi {game} ai preferiti"
 msgstr "Aggiungi {game} ai preferiti"
 
-#: src/pages/Home.tsx:92
+#: src/pages/Home.tsx:94
 msgid "Togli dai preferiti"
 msgstr "Togli dai preferiti"
 
-#: src/pages/Home.tsx:92
+#: src/pages/Home.tsx:94
 msgid "Aggiungi ai preferiti"
 msgstr "Aggiungi ai preferiti"
 
-#: src/pages/Home.tsx:102
+#: src/pages/Home.tsx:104
 msgid "Prossimamente"
 msgstr "Prossimamente"
 
-#: src/pages/Home.tsx:103
+#: src/pages/Home.tsx:105
 msgid "Altri giochi in arrivo"
 msgstr "Altri giochi in arrivo"
 
