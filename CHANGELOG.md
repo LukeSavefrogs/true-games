@@ -33,7 +33,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Changed
 
-- **Snake**: after 25 fruits the snake goes through the walls and comes
+- **Snake**: after 20 fruits the snake goes through the walls and comes
   out on the other side; the arena's frame turns dashed to show it.
 
 ## [0.2.0] - 2026-12-14

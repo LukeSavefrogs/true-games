@@ -36,7 +36,7 @@ e questo progetto segue il [Versionamento Semantico](https://semver.org/lang/it/
 
 ### Modificato
 
-- **Snake**: dopo 25 frutti il serpente attraversa i muri e riappare dal
+- **Snake**: dopo 20 frutti il serpente attraversa i muri e riappare dal
   lato opposto; la cornice dell'arena diventa tratteggiata per segnalarlo.
 
 ## [0.2.0] - 2026-12-14

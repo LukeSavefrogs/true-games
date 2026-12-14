@@ -38,7 +38,7 @@ y este proyecto sigue el [Versionado Semántico](https://semver.org/lang/es/spec
 
 ### Cambiado
 
-- **Snake**: tras 25 frutas la serpiente atraviesa las paredes y sale por
+- **Snake**: tras 20 frutas la serpiente atraviesa las paredes y sale por
   el lado opuesto; el marco de la arena pasa a ser discontinuo para
   indicarlo.
 
