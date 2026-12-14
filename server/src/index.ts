@@ -283,7 +283,7 @@ io.on('connection', (socket) => {
   });
 
   socket.on('marathon:pick', (p, ack) => {
-    const error = lobby.pick(playerId, p?.gameId);
+    const error = lobby.pick(playerId, p?.gameId, p?.options);
     reply<object>(ack, error ? { ok: false, error } : { ok: true });
   });
 
