@@ -79,6 +79,9 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - The server uses much less memory (about 85 MB instead of 220 MB at
   rest), so it stays well under the 512 MB of Render's free plan: it
   runs compiled with node, without npm and tsx.
+- The app is deployed on Render only when a new release is published on
+  GitHub, no longer on every push to `main`.
+
 - A Sudoku or Solitaire game left halfway ends as lost when you play
   another game (after asking you to confirm), and counts at once for the
   missions: a game resumed much

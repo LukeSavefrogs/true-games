@@ -84,6 +84,9 @@ e questo progetto segue il [Versionamento Semantico](https://semver.org/lang/it/
 - Il server usa molta meno memoria (circa 85 MB invece di 220 MB a
   riposo) e resta ben sotto i 512 MB del piano gratuito di Render: gira
   compilato con node, senza npm e tsx.
+- L'app viene pubblicata su Render solo quando esce una nuova release
+  su GitHub, non più a ogni push su `main`.
+
 - Una partita di Sudoku o Solitario lasciata a metà finisce come persa
   quando giochi a un altro gioco (dopo averti chiesto conferma), e conta
   subito per le missioni:
