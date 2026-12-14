@@ -4,7 +4,9 @@
   --bs-sea: light-dark(#cdeef0, #1f3b4a);
   --bs-sea-line: light-dark(#a9dde2, #2c5163);
   --bs-land: light-dark(#e8d6a8, #6d5f3e);
-  --bs-ship: light-dark(#8e8aa3, #a6a0bf);
+  --bs-ship: light-dark(#9a9bab, #a3a4b8);
+  --bs-ship-deck: light-dark(#c4c5cf, #cbccd8);
+  --bs-ship-line: light-dark(#55566a, #3a3b4c);
   --bs-hit: light-dark(#e0533f, #ff8f7a);
 }
 
@@ -39,26 +41,26 @@ button.bs-cell:focus-visible { outline: 3px solid var(--ink); outline-offset: 1p
     radial-gradient(circle at 70% 65%, rgb(80 120 60 / 0.35) 0 16%, transparent 17%);
 }
 
-/* Ships: rounded at bow and stern. */
-.bs-ship::before {
-  content: ''; position: absolute; inset: 14%; background: var(--bs-ship);
-  box-shadow: inset 0 -2px 0 rgb(0 0 0 / 0.15);
+/* Ships: one drawing over their cells, under the hit marks. */
+.bs-ship-wrap { position: relative; z-index: 1; pointer-events: none; padding: 2px; }
+.bs-ship-svg { display: block; width: 100%; height: 100%; overflow: visible; filter: drop-shadow(0 1px 1px rgb(0 0 0 / 0.25)); }
+.bs-hull { fill: var(--bs-ship); stroke: var(--bs-ship-line); stroke-width: 3; vector-effect: non-scaling-stroke; }
+.bs-deck { fill: var(--bs-ship-deck); }
+.bs-detail { fill: var(--bs-ship-deck); stroke: var(--bs-ship-line); stroke-width: 1; vector-effect: non-scaling-stroke; }
+.bs-turret { fill: var(--bs-ship); stroke: var(--bs-ship-line); stroke-width: 1.5; vector-effect: non-scaling-stroke; }
+.bs-dark { fill: var(--bs-ship-line); }
+.bs-runway { stroke: rgb(255 255 255 / 0.7); stroke-width: 4; stroke-dasharray: 18 12; }
+.bs-ship-wrap.sunk .bs-ship-svg { filter: grayscale(0.4) sepia(0.5) hue-rotate(-30deg) saturate(2.2) brightness(0.8); opacity: 0.85; }
+.bs-mark {
+  position: relative; z-index: 2; display: grid; place-items: center; pointer-events: none;
+  color: var(--bs-hit); font-weight: 900; font-size: calc(var(--cell) * 0.62); line-height: 1;
+  text-shadow: 0 0 3px var(--card), 0 0 2px var(--card);
 }
-.bs-ship.h::before { left: 0; right: 0; }
-.bs-ship.v::before { top: 0; bottom: 0; }
-.bs-ship.h.start::before { left: 14%; border-radius: 50% 0 0 50%; }
-.bs-ship.h.end::before { right: 14%; border-radius: 0 30% 30% 0; }
-.bs-ship.v.start::before { top: 14%; border-radius: 50% 50% 0 0; }
-.bs-ship.v.end::before { bottom: 14%; border-radius: 0 0 30% 30%; }
-.bs-ship.sunk::before { background: color-mix(in srgb, var(--bs-hit) 35%, var(--bs-ship)); opacity: 0.8; }
+.bs-mark.last { outline: 2px solid var(--ink); outline-offset: -2px; border-radius: 3px; animation: bs-splash 0.45s ease-out; }
 
 /* Shots: a dot in the water, a cross on a ship. */
 .bs-cell.miss::after {
   content: ''; position: absolute; inset: 38%; border-radius: 50%; background: var(--muted); opacity: 0.6;
-}
-.bs-cell.hit::after {
-  content: '✕'; position: absolute; inset: 0; display: grid; place-items: center;
-  color: var(--bs-hit); font-weight: 900; font-size: calc(var(--cell) * 0.62); line-height: 1;
 }
 .bs-cell.last { outline: 2px solid var(--ink); outline-offset: -2px; z-index: 1; }
 .bs-cell.last::after { animation: bs-splash 0.45s ease-out; }
@@ -70,23 +72,23 @@ button.bs-cell:focus-visible { outline: 3px solid var(--ink); outline-offset: 1p
 
 /* Ships still afloat. */
 .bs-afloat { display: flex; flex-wrap: wrap; gap: 0.5rem; justify-content: center; min-height: 12px; }
-.bs-afloat-ship { display: inline-flex; gap: 2px; }
-.bs-afloat-ship i { width: 10px; height: 10px; border-radius: 2px; background: var(--bs-ship); }
+.bs-afloat { align-items: center; }
+.bs-afloat-ship { display: inline-block; height: 16px; }
 
 /* Placement. */
 .bs-placement { width: min(96vw, 460px); }
 .bs-fleet { display: flex; flex-wrap: wrap; gap: 0.5rem; justify-content: center; }
 .bs-fleet-ship {
-  display: inline-flex; gap: 2px; padding: 0.45rem 0.55rem; border-radius: 10px;
+  display: inline-flex; padding: 0.35rem 0.5rem; border-radius: 10px;
   border: 1.5px solid var(--line); background: var(--bg-2); cursor: pointer;
 }
-.bs-fleet-ship i { width: 12px; height: 12px; border-radius: 2px; background: var(--bs-ship); }
+.bs-fleet-shape { display: inline-block; height: 18px; }
 .bs-fleet-ship.placed { opacity: 0.45; }
 .bs-fleet-ship.active { border-color: var(--ink); background: color-mix(in srgb, var(--mint) 35%, var(--card)); opacity: 1; }
 .bs-actions { display: flex; flex-wrap: wrap; gap: 0.5rem; justify-content: center; }
 
 @media (prefers-reduced-motion: reduce) {
-  .bs-cell.last::after { animation: none; }
+  .bs-cell.last::after, .bs-mark.last { animation: none; }
 }
 
 /* Rules */

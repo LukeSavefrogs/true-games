@@ -1,5 +1,6 @@
 import { t, ph } from '@lingui/core/macro';
-import { BATTLESHIP_SIZE, type BattleshipSeaShip } from '@veroplay/shared';
+import { BATTLESHIP_FLEET, BATTLESHIP_SIZE, type BattleshipSea, type BattleshipSeaShip } from '@veroplay/shared';
+import { ShipShape } from './ShipShape';
 
 const N = BATTLESHIP_SIZE;
 export const COLS = 'ABCDEFGHIJ';
@@ -9,7 +10,7 @@ export const cellName = (cell: number) => `${COLS[cell % N]}${Math.floor(cell / 
 interface Props {
   land: boolean[];
   /** Ships to draw (the sunk ones are marked). */
-  ships: readonly Pick<BattleshipSeaShip, 'cells' | 'sunk'>[];
+  ships: readonly Pick<BattleshipSeaShip, 'cells' | 'sunk' | 'index'>[];
   shots: readonly { cell: number; hit: boolean }[];
   /** Cells of the ship being placed, valid or not. */
   preview?: { cells: number[]; ok: boolean } | null;
@@ -26,13 +27,11 @@ interface Props {
   small?: boolean;
 }
 
-/** Which side of a ship a cell is on, to round its ends. */
-function shipPart(ship: { cells: number[] }, cell: number) {
-  const i = ship.cells.indexOf(cell);
-  const vertical = ship.cells.length > 1 && ship.cells[1] - ship.cells[0] === N;
-  const end = i === 0 ? 'start' : i === ship.cells.length - 1 ? 'end' : 'mid';
-  return `bs-ship ${vertical ? 'v' : 'h'} ${end}`;
-}
+/** Grid position of a cell: the first row and column hold the letters and numbers. */
+const at = (cell: number, span = 1, vertical = false) => ({
+  gridRow: `${Math.floor(cell / N) + 2} / span ${vertical ? span : 1}`,
+  gridColumn: `${(cell % N) + 2} / span ${vertical ? 1 : span}`,
+});
 
 /** A 10×10 sea with its islands, ships and shots, with letters and numbers on the edges. */
 export function SeaGrid({ land, ships, shots, preview, last, onCell, canTap, onHover, label, halo, small }: Props) {
@@ -47,14 +46,13 @@ export function SeaGrid({ land, ships, shots, preview, last, onCell, canTap, onH
       aria-label={label}
       onMouseLeave={() => onHover?.(null)}
     >
-      <span />
-      {COLS.split('').map((c) => (
-        <span key={c} className="bs-edge" aria-hidden>
+      {COLS.split('').map((c, i) => (
+        <span key={c} className="bs-edge" style={{ gridRow: 1, gridColumn: i + 2 }} aria-hidden>
           {c}
         </span>
       ))}
       {Array.from({ length: N }, (_, r) => [
-        <span key={`r${r}`} className="bs-edge" aria-hidden>
+        <span key={`r${r}`} className="bs-edge" style={{ gridRow: r + 2, gridColumn: 1 }} aria-hidden>
           {r + 1}
         </span>,
         ...Array.from({ length: N }, (_, c) => {
@@ -64,11 +62,9 @@ export function SeaGrid({ land, ships, shots, preview, last, onCell, canTap, onH
           const cls = [
             'bs-cell',
             land[cell] ? 'land' : 'sea',
-            ship ? shipPart(ship, cell) : '',
-            ship?.sunk ? 'sunk' : '',
-            shot === true ? 'hit' : shot === false ? 'miss' : '',
+            shot === false ? 'miss' : '',
             previewAt.has(cell) ? (preview!.ok ? 'preview' : 'preview bad') : '',
-            cell === last ? 'last' : '',
+            cell === last && shot === false ? 'last' : '',
           ].join(' ');
           const name = cellName(cell);
           const state = land[cell]
@@ -83,11 +79,12 @@ export function SeaGrid({ land, ships, shots, preview, last, onCell, canTap, onH
                   ? t`nave`
                   : '';
           const aria = state ? t`${ph({ name })}: ${ph({ state })}` : name;
-          if (!onCell) return <span key={cell} className={cls} role="img" aria-label={aria} />;
+          if (!onCell) return <span key={cell} className={cls} style={at(cell)} role="img" aria-label={aria} />;
           return (
             <button
               key={cell}
               className={cls}
+              style={at(cell)}
               aria-label={aria}
               disabled={canTap ? !canTap(cell) : false}
               onClick={() => onCell(cell)}
@@ -97,22 +94,41 @@ export function SeaGrid({ land, ships, shots, preview, last, onCell, canTap, onH
           );
         }),
       ])}
+      {/* Ships and hits are drawn over the cells, which stay tappable underneath. */}
+      {ships.map((ship) => {
+        const vertical = ship.cells.length > 1 && ship.cells[1] - ship.cells[0] === N;
+        return (
+          <span key={ship.cells[0]} className={`bs-ship-wrap ${ship.sunk ? 'sunk' : ''}`} style={at(ship.cells[0], ship.cells.length, vertical)}>
+            <ShipShape index={ship.index} size={ship.cells.length} vertical={vertical} />
+          </span>
+        );
+      })}
+      {shots
+        .filter((s) => s.hit)
+        .map((s) => (
+          <span key={`hit${s.cell}`} className={`bs-mark ${s.cell === last ? 'last' : ''}`} style={at(s.cell)} aria-hidden>
+            ✕
+          </span>
+        ))}
     </div>
   );
 }
 
-/** Ships still afloat as rows of small squares, or just how many when their sizes are hidden. */
-export function Afloat({ afloat, count }: { afloat: number[] | null; count: number }) {
-  if (!afloat) return <p className="hint">{t`Navi rimaste: ${ph({ n: count })}`}</p>;
+/** Ships still afloat as small drawings, or just how many when their sizes are hidden. */
+export function Afloat({ sea }: { sea: Pick<BattleshipSea, 'ships' | 'afloat' | 'afloatCount'> }) {
+  const label = t`Navi rimaste: ${ph({ n: sea.afloatCount })}`;
+  if (!sea.afloat) return <p className="hint">{label}</p>;
+  // The sunk ships are always shown, so the others are the ones afloat.
+  const sunk = new Set(sea.ships.filter((s) => s.sunk).map((s) => s.index));
   return (
-    <div className="bs-afloat" aria-label={t`Navi rimaste: ${ph({ n: count })}`}>
-      {afloat.map((size, i) => (
-        <span key={i} className="bs-afloat-ship" aria-hidden>
-          {Array.from({ length: size }, (_, k) => (
-            <i key={k} />
-          ))}
-        </span>
-      ))}
+    <div className="bs-afloat" aria-label={label}>
+      {BATTLESHIP_FLEET.map((size, i) =>
+        sunk.has(i) ? null : (
+          <span key={i} className="bs-afloat-ship" style={{ width: size * 16 }}>
+            <ShipShape index={i} size={size} />
+          </span>
+        ),
+      )}
     </div>
   );
 }

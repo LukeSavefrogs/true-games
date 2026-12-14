@@ -110,7 +110,7 @@ export function BattleshipTable({ view, name, you, tagYou = false, canFire, onFi
             label={t`Mare avversario`}
             halo={current === view.players[own] ? COLORS[own] : undefined}
           />
-          <Afloat afloat={view.seas[target].afloat} count={view.seas[target].afloatCount} />
+          <Afloat sea={view.seas[target]} />
         </section>
         <section className="bs-sea">
           <h3>{me >= 0 ? t`La tua flotta` : t`Mare di ${ph({ name: name(view.players[own]) })}`}</h3>
@@ -123,7 +123,7 @@ export function BattleshipTable({ view, name, you, tagYou = false, canFire, onFi
             halo={current === view.players[target] ? COLORS[target] : undefined}
             small={me >= 0}
           />
-          <Afloat afloat={view.seas[own].afloat} count={view.seas[own].afloatCount} />
+          <Afloat sea={view.seas[own]} />
         </section>
       </div>
       {mapLine}

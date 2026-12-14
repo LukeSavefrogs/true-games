@@ -11,6 +11,7 @@ import {
 import { Check, Eraser, RotateCw, Shuffle } from 'lucide-react';
 import { useState } from 'react';
 import { SeaGrid } from './SeaGrid';
+import { ShipShape } from './ShipShape';
 
 const N = BATTLESHIP_SIZE;
 type Slots = (BattleshipPlacement | null)[];
@@ -22,10 +23,8 @@ function bowAt(cell: number, size: number, vertical: boolean) {
   return vertical ? Math.min(row, N - size) * N + col : row * N + Math.min(col, N - size);
 }
 
-const shipsOf = (slots: Slots, except?: number): BattleshipShip[] =>
-  slots.flatMap((p, i) =>
-    p && i !== except ? [{ size: BATTLESHIP_FLEET[i], cells: battleshipShipCells(p.cell, BATTLESHIP_FLEET[i], p.vertical)! }] : [],
-  );
+const shipsOf = (slots: Slots): (BattleshipShip & { index: number })[] =>
+  slots.flatMap((p, i) => (p ? [{ index: i, size: BATTLESHIP_FLEET[i], cells: battleshipShipCells(p.cell, BATTLESHIP_FLEET[i], p.vertical)! }] : []));
 
 /**
  * Placement of the fleet before the battle: pick a ship, tap where its bow
@@ -56,9 +55,9 @@ export function FleetPlacement({ land, onDone }: { land: boolean[]; onDone: (pla
   }
 
   function tap(cell: number) {
-    const owner = placed.findIndex((s) => s.cells.includes(cell));
-    if (owner >= 0) {
-      pickUp(slots.findIndex((p, i) => p && battleshipShipCells(p.cell, BATTLESHIP_FLEET[i], p.vertical)!.includes(cell)));
+    const owner = placed.find((s) => s.cells.includes(cell));
+    if (owner) {
+      pickUp(owner.index);
       return;
     }
     if (selected === null) return;
@@ -101,9 +100,9 @@ export function FleetPlacement({ land, onDone }: { land: boolean[]; onDone: (pla
             aria-pressed={selected === i}
             aria-label={plural(size, { one: 'Nave da # casella', other: 'Nave da # caselle' })}
           >
-            {Array.from({ length: size }, (_, k) => (
-              <i key={k} />
-            ))}
+            <span className="bs-fleet-shape" style={{ width: size * 18 }}>
+              <ShipShape index={i} size={size} />
+            </span>
           </button>
         ))}
       </div>
