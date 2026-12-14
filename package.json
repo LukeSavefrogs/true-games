@@ -1,6 +1,6 @@
 {
   "name": "veroplay",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "private": true,
   "type": "module",
   "workspaces": [
@@ -11,7 +11,8 @@
   "scripts": {
     "typecheck": "npm run typecheck --workspaces --if-present",
     "test": "vitest run",
-    "test:watch": "vitest"
+    "test:watch": "vitest",
+    "check:sounds": "node client/scripts/check-sounds.mjs"
   },
   "devDependencies": {
     "typescript": "^7.0.2",

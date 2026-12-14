@@ -11,6 +11,23 @@ y este proyecto sigue el [Versionado Semántico](https://semver.org/lang/es/spec
 
 ### Añadido
 
+- Sonido: grabaciones reales (de dominio público), con un clic en los
+  botones, un aviso cuando empieza tu turno, un jingle al final de la
+  partida y las jugadas de cada juego (cartas, fichas, dado, letras,
+  disco, disparos en el mar…). Música de fondo opcional. Una sección
+  "Audio" en el perfil activa o desactiva los efectos y la música, con
+  su volumen, y un altavoz en la barra superior lo silencia todo.
+
+## [0.2.0] - 2026-12-14
+
+### Añadido
+
+- Snake: el primer juego para un jugador, solo en el dispositivo. Arena
+  de acuarela con como máximo tres frutas a la vez (cereza, manzana roja,
+  manzana verde, fresa, plátano); velocidad clásica que aumenta con cada
+  fruta, o fija fácil, media y difícil. Controles deslizando, con la arena
+  que llena la pantalla, o pequeños botones de flecha; récord personal y
+  botón de silencio. Sin puntos: llegan solo de las misiones.
 - Air Hockey: 1 contra 1 en tiempo real, online (con puntos y misiones) o
   contra el ordenador (fácil, medio, difícil; sin puntos), con ratón o
   pantalla táctil. Gana quien marque primero 5, 7 o 10 goles; mesa a
@@ -78,6 +95,19 @@ y este proyecto sigue el [Versionado Semántico](https://semver.org/lang/es/spec
 
 ### Cambiado
 
+- Battaglia Navale: colocación de la flota más cómoda. Los barcos se
+  pueden arrastrar al mar y mover arrastrándolos; un doble toque (o doble
+  clic) en un barco, o el botón de orientación tras elegirlo, lo gira
+  incluso cuando ya está en la cuadrícula. Un barco que no cabe se desliza
+  al hueco libre más cercano o, si no lo hay, tiembla con un borde rojo.
+  El barco elegido se resalta en la cuadrícula. Con el teclado, las
+  flechas mueven un barco y la R lo gira.
+- Battaglia Navale: nuevo estilo de acuarela. Mar con aguadas celestes y
+  líneas de tinta en un marco pintado rosa (mar enemigo) o lavanda (tu
+  flota), islas de arena con arbustos, barcos en gris pizarra, crema y
+  coral, cruces de pincel color coral en los impactos y gotas gris
+  azulado en el agua. Nueva ilustración de portada en el catálogo y en la
+  página del juego.
 - Perfil: las secciones Misiones y Avatar se pliegan bajo su título y se
   quedan como las dejaste en la siguiente visita.
 - Perfil: los avatares desbloqueados siguen mostrando cómo se
@@ -109,6 +139,10 @@ y este proyecto sigue el [Versionado Semántico](https://semver.org/lang/es/spec
 
 ### Corregido
 
+- Desplazamiento más fluido en todas las páginas: el fondo ya no se
+  vuelve a pintar a cada movimiento.
+- Orden «Más recientes»: la fecha en que se añadió un juego ahora viene de
+  git, así que el último juego aparece primero.
 - Si no se podía contactar con el servidor al abrir el sitio, las páginas
   del perfil y de los amigos se quedaban en blanco en lugar de mostrar la
   vista de invitado.
@@ -255,5 +289,6 @@ y este proyecto sigue el [Versionado Semántico](https://semver.org/lang/es/spec
 - En el Rubamazzo la mano y la mesa mantienen su altura cuando se vacían,
   así la disposición ya no salta.
 
-[unreleased]: https://github.com/LukeSavefrogs/true-games/compare/v0.1.0...HEAD
+[unreleased]: https://github.com/LukeSavefrogs/true-games/compare/v0.2.0...HEAD
+[0.2.0]: https://github.com/LukeSavefrogs/true-games/compare/v0.1.0...v0.2.0
 [0.1.0]: https://github.com/LukeSavefrogs/true-games/releases/tag/v0.1.0

@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import { cleanOptions, defaultOptions, seatTeams, type GameOption } from './game';
-import { games, getGame, isGameId } from './registry';
+import { games, getGame, isCatalogGameId, isGameId } from './registry';
 
 const defs: GameOption[] = [
   { id: 'a', label: 'A', default: true },
@@ -36,7 +36,16 @@ describe('registry', () => {
   });
 
   it('rejects unknown ids', () => {
-    for (const id of ['nope', 'toString', '__proto__', '', 1, null]) expect(isGameId(id)).toBe(false);
+    for (const id of ['nope', 'toString', '__proto__', '', 1, null]) {
+      expect(isGameId(id)).toBe(false);
+      expect(isCatalogGameId(id)).toBe(false);
+    }
+  });
+
+  it('keeps single-player games out of the online ones', () => {
+    expect(isGameId('snake')).toBe(false);
+    expect(isCatalogGameId('snake')).toBe(true);
+    expect(isCatalogGameId('tris')).toBe(true);
   });
 
   it('gives each option a unique id', () => {

@@ -11,6 +11,23 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Added
 
+- Sound: real recordings (public domain), with a tick on the buttons, a
+  chime when your turn starts, a jingle when a game ends and the moves
+  of every game (cards, discs, die, letters, puck, shots at sea…).
+  Optional background music. An "Audio" section in the profile turns
+  effects and music on or off, with their volume, and a speaker in the
+  top bar mutes everything.
+
+## [0.2.0] - 2026-12-14
+
+### Added
+
+- Snake: the first single-player game, on the device only. Watercolor
+  arena with up to three fruits at a time (cherry, red apple, green apple,
+  strawberry, banana); classic speed that grows with every fruit, or fixed
+  easy, medium and hard. Swipe controls, with an arena that fills the
+  screen, or small arrow buttons; personal record and mute button. No
+  points: they come only from missions.
 - Air Hockey: real-time 1 vs 1, online (with points and missions) or
   against the computer (easy, medium, hard; no points), with mouse or
   touch controls. First to 5, 7 or 10 goals, and a choice of table: classic
@@ -72,6 +89,17 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Changed
 
+- Battaglia Navale: easier fleet placement. Ships can be dragged onto
+  the sea and moved by dragging; a double tap (or double click) on a ship,
+  or the orientation button after selecting it, rotates it, even once
+  placed. A ship that doesn't fit slides to the nearest free spot or, if
+  there is none, shakes with a red outline. The selected ship is outlined
+  on the grid. With a keyboard, the arrows move a ship and R rotates it.
+- Battaglia Navale: watercolor restyle. Aqua sea washes with ink grid
+  lines in a rose (enemy sea) or lavender (your fleet) brushed frame,
+  sandy islands with shrubs, ships painted in slate, cream and coral,
+  coral brush crosses on hits and soft blue-grey drops on misses. New
+  cover illustration in the catalog and on the game page.
 - Profile: the Missions and Avatar sections fold under their title, and
   stay as you left them on your next visit.
 - Profile: unlocked avatars keep showing how they were unlocked.
@@ -99,6 +127,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Fixed
 
+- Smoother scrolling on every page: the background no longer gets
+  repainted at each scroll frame.
+- "Newest" order: the date a game was added now comes from git,
+  so the latest game is shown first.
 - If the server couldn't be reached when the site opened, the profile and
   friends pages stayed blank instead of showing the guest view.
 - Blank page in development on Windows, where the missions component and its
@@ -224,5 +256,6 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - In Rubamazzo the hand and the table keep their height when they empty,
   so the layout no longer jumps.
 
-[unreleased]: https://github.com/LukeSavefrogs/true-games/compare/v0.1.0...HEAD
+[unreleased]: https://github.com/LukeSavefrogs/true-games/compare/v0.2.0...HEAD
+[0.2.0]: https://github.com/LukeSavefrogs/true-games/compare/v0.1.0...v0.2.0
 [0.1.0]: https://github.com/LukeSavefrogs/true-games/releases/tag/v0.1.0

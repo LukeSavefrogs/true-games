@@ -1,4 +1,5 @@
 import { useEffect, useLayoutEffect, useRef, type ReactNode } from 'react';
+import { playSound } from '../../audio';
 import './motion.css';
 
 /** How long a card takes to fly from one place to another. */
@@ -142,7 +143,12 @@ export function CardMotion({ trigger, reset, from, to, extra, className = '', ch
     const rotated = last.current.reset !== reset;
     seen.current = now;
     last.current = { trigger, reset };
-    if (!before || rotated || reduced()) return;
+    if (!before || rotated) return;
+    if (reduced()) {
+      // No flights, but still the sound of the move.
+      if (moved) playSound('card');
+      return;
+    }
 
     const spot = (name: string | null | undefined) => {
       if (!name) return null;
@@ -215,6 +221,8 @@ export function CardMotion({ trigger, reset, from, to, extra, className = '', ch
         // It lands in place: its own entry animation would play again under the copy.
         ownAnimations(real).forEach((x) => x.cancel());
       }
+      // The rustle of the card leaving its place.
+      playSound('card', delay);
       const g = s.el.cloneNode(true) as HTMLElement;
       g.removeAttribute('data-card');
       g.removeAttribute('data-spot');
