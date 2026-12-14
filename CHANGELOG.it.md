@@ -40,6 +40,13 @@ e questo progetto segue il [Versionamento Semantico](https://semver.org/lang/it/
   Tre modalità (classica 7×6, griglia grande 8×7 o 9×7, rimozione di righe)
   e una scelta del tempo: senza limite, un limite per mossa o un orologio
   per ogni giocatore.
+- Memory: online 1 contro 1 (con punti e missioni), contro il computer
+  (tre livelli, senza punti) o in due sullo stesso dispositivo. Griglia
+  rapida 4×4, classica 6×6 o lunga 8×6, sei temi di figure (animali,
+  emoji, bandiere, cibi, sport, monumenti), turno extra dopo una coppia o
+  turni alternati, e tempo senza limiti o 15/30 secondi per turno. Le
+  carte si girano con un'animazione e una coppia sbagliata resta scoperta
+  per un attimo.
 - Sasso, Carta, Forbice: 1 contro 1 online (con punti) o contro il
   computer (allenamento), con scelte segrete rivelate insieme. Opzioni per
   Lucertola e Spock, vittorie consecutive, niente ripetizioni, al meglio

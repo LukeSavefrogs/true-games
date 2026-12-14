@@ -41,6 +41,13 @@ y este proyecto sigue el [Versionado Semántico](https://semver.org/lang/es/spec
   modos (clásico 7×6, cuadrícula grande 8×7 o 9×7, eliminación de filas) y
   una elección de tiempo: sin límite, un límite por jugada o un reloj para
   cada jugador.
+- Memory: online 1 contra 1 (con puntos y misiones), contra el ordenador
+  (tres niveles, sin puntos) o dos en el mismo dispositivo. Cuadrícula
+  rápida 4×4, clásica 6×6 o larga 8×6, seis temas de figuras (animales,
+  emojis, banderas, comida, deportes, monumentos), turno extra tras una
+  pareja o turnos alternos, y sin límite de tiempo o 15/30 segundos por
+  turno. Las cartas se giran con una animación y una pareja fallida queda
+  descubierta un momento.
 - Piedra, Papel o Tijera: 1 contra 1 online (con puntos) o contra el
   ordenador (entrenamiento), con elecciones secretas reveladas a la vez.
   Opciones para Lagarto y Spock, victorias consecutivas, sin repeticiones,

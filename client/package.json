@@ -24,6 +24,7 @@
     "socket.io-client": "^4.8.4"
   },
   "devDependencies": {
+    "@iconify-json/flag": "^1.2.17",
     "@iconify-json/noto": "^1.2.10",
     "@lingui/cli": "^6.13.0",
     "@lingui/conf": "^6.13.0",

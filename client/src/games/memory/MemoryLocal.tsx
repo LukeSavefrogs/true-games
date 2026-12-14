@@ -1,0 +1,172 @@
+import type { MessageDescriptor } from '@lingui/core';
+import { msg, ph, t } from '@lingui/core/macro';
+import {
+  defaultOptions,
+  memory,
+  memoryCpuMove,
+  memoryRemember,
+  memoryView,
+  MEMORY_OPTIONS,
+  MEMORY_REVEAL_MS,
+  type GameOptions,
+  type MemoryRecall,
+  type MemoryState,
+  type PlayerId,
+} from '@veroplay/shared';
+import { useEffect, useMemo, useRef, useState } from 'react';
+import type { LocalMode } from '..';
+import { LocalEnd } from '../../components/EndScreen';
+import { GameOptionsForm } from '../../components/GameOptionsForm';
+import { tr } from '../../i18n';
+import { MemoryTable } from './MemoryTable';
+
+/** How likely the computer is to remember each card it sees. */
+const DIFFICULTY = {
+  facile: 0.25,
+  media: 0.6,
+  difficile: 0.9,
+} as const;
+type Difficulty = keyof typeof DIFFICULTY;
+const DIFFICULTY_NAMES: Record<Difficulty, MessageDescriptor> = {
+  facile: msg`facile`,
+  media: msg`media`,
+  difficile: msg`difficile`,
+};
+/** Pause of the computer before turning a card. */
+const CPU_PAUSE_MS = 700;
+
+export function MemoryLocal({ mode }: { mode: LocalMode }) {
+  const [options, setOptions] = useState<GameOptions>(() => defaultOptions(MEMORY_OPTIONS));
+  const [difficulty, setDifficulty] = useState<Difficulty>('media');
+  const [playing, setPlaying] = useState(false);
+  const vsCpu = mode === 'cpu';
+
+  if (!playing) {
+    return (
+      <div className="game-area">
+        <div className="card stack center mem-setup">
+          <h2>{vsCpu ? t`Allenamento contro il computer` : t`Partita a due sullo stesso dispositivo`}</h2>
+          {vsCpu && (
+            <div className="segmented" role="group" aria-label={t`Difficoltà`}>
+              {(Object.keys(DIFFICULTY) as Difficulty[]).map((d) => (
+                <button key={d} className={d === difficulty ? 'active' : ''} onClick={() => setDifficulty(d)}>
+                  {tr(DIFFICULTY_NAMES[d])}
+                </button>
+              ))}
+            </div>
+          )}
+          <GameOptionsForm defs={MEMORY_OPTIONS} values={options} onChange={setOptions} />
+          <button className="btn primary" onClick={() => setPlaying(true)}>
+            {t`Inizia`}
+          </button>
+        </div>
+      </div>
+    );
+  }
+  return <MemoryGame vsCpu={vsCpu} options={options} difficulty={difficulty} onChange={() => setPlaying(false)} />;
+}
+
+interface GameProps {
+  vsCpu: boolean;
+  options: GameOptions;
+  difficulty: Difficulty;
+  onChange: () => void;
+}
+
+function MemoryGame({ vsCpu, options, difficulty, onChange }: GameProps) {
+  const ids = vsCpu ? ['tu', 'cpu'] : ['p1', 'p2'];
+  const names: Record<PlayerId, string> = vsCpu
+    ? { tu: t`Tu`, cpu: 'CPU' }
+    : { p1: t`Giocatore ${ph({ n: 1 })}`, p2: t`Giocatore ${ph({ n: 2 })}` };
+
+  const [round, setRound] = useState(0);
+  const [state, setState] = useState<MemoryState>(() => memory.setup(ids, options));
+  const [score, setScore] = useState<Record<string, number>>({});
+  const view = useMemo(() => memoryView(state), [state]);
+  const result = memory.result(state);
+  const current = memory.currentPlayer(state);
+  // What the computer remembers of the cards it has seen.
+  const recall = useRef<MemoryRecall>(new Map());
+  // The end screen waits for the last pair to be shown.
+  const [endShown, setEndShown] = useState(false);
+  const over = result !== null;
+  useEffect(() => {
+    setEndShown(false);
+    if (!over) return;
+    const timer = setTimeout(() => setEndShown(true), MEMORY_REVEAL_MS);
+    return () => clearTimeout(timer);
+  }, [over]);
+
+  useEffect(() => {
+    recall.current = memoryRemember(recall.current, view, DIFFICULTY[difficulty]);
+  }, [view, difficulty]);
+
+  function advance(next: MemoryState) {
+    setState(next);
+    const r = memory.result(next);
+    if (r) {
+      const key = r.winners[0] ?? 'pari';
+      setScore((s) => ({ ...s, [key]: (s[key] ?? 0) + 1 }));
+    }
+  }
+
+  function play(cell: number) {
+    if (!current || (vsCpu && current === 'cpu')) return;
+    const check = memory.checkMove(state, { cell }, current);
+    if (check.ok) advance(memory.applyMove(state, check.move, current));
+  }
+
+  // The computer waits for the last attempt to be shown, then turns its cards one by one.
+  useEffect(() => {
+    if (!vsCpu || current !== 'cpu') return;
+    const wait = (state.flipped.length === 0 && state.last ? MEMORY_REVEAL_MS : 0) + CPU_PAUSE_MS;
+    const timer = setTimeout(() => advance(memory.applyMove(state, { cell: memoryCpuMove(view, recall.current) }, 'cpu')), wait);
+    return () => clearTimeout(timer);
+  }, [state, current, vsCpu]);
+
+  // Time limits.
+  useEffect(() => {
+    const at = memory.deadline!(state);
+    if (at === null) return;
+    const timer = setTimeout(() => advance(memory.expire!(state, Date.now())), Math.max(0, at - Date.now()));
+    return () => clearTimeout(timer);
+  }, [state]);
+
+  function rematch() {
+    const r = round + 1;
+    setRound(r);
+    recall.current = new Map();
+    // Who starts alternates.
+    setState(memory.setup(r % 2 ? [...ids].reverse() : ids, options));
+  }
+
+  return (
+    <div className="game-area">
+      <MemoryTable
+        view={view}
+        name={(id) => names[id]}
+        you={vsCpu ? 'tu' : undefined}
+        canPlay={!result && !(vsCpu && current === 'cpu')}
+        onPlay={play}
+        tick={state}
+        extra={
+          <div className="scoreline">
+            {ids.map((id) => (
+              <span key={id}>
+                {names[id]}: <b>{score[id] ?? 0}</b>
+              </span>
+            ))}
+            <span>
+              {t`Pari`}: <b>{score.pari ?? 0}</b>
+            </span>
+          </div>
+        }
+      />
+      {result && endShown && <LocalEnd result={result} name={(id) => names[id]} you={vsCpu ? 'tu' : undefined} onRematch={rematch} />}
+      <button className="btn" onClick={onChange}>
+        {t`Cambia opzioni`}
+      </button>
+      {vsCpu && <p className="hint">{t`Le partite contro il computer non assegnano punti in classifica.`}</p>}
+    </div>
+  );
+}

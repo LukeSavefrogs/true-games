@@ -39,6 +39,8 @@ Nei giochi a mosse simultanee (Impiccato in sfida, Sasso, Carta, Forbice) `curre
 
 Nei giochi di carte (Briscola, Scopa, Rubamazzo, Scartino) le carte volano da un posto all'altro del tavolo (`CardMotion`, `client/src/components/cards/CardMotion.tsx`) e, quando il turno passa a un altro giocatore, questi può giocare solo dopo una pausa (anche la CPU aspetta), per capire cosa è successo. La pausa si imposta con la variabile d'ambiente `VITE_TURN_GAP_MS` (in millisecondi), letta quando si costruisce il client: ad esempio `VITE_TURN_GAP_MS=3000 docker compose up`, `docker build --build-arg VITE_TURN_GAP_MS=3000 .` o una variabile del servizio su Render. Se manca, è vuota o non è un numero valido vale 2000 ms. Kaboo ha una pausa sua, fissata dalle regole (`KABOO_TURN_GAP_MS`).
 
+Le figure di Memory sono le [Noto Emoji](https://github.com/googlefonts/noto-emoji) e, per le bandiere, le [flag-icons](https://github.com/lipis/flag-icons) (licenza MIT, copia in `client/public/licenses/flag-icons.txt`), importate con `unplugin-icons` come gli avatar. Ogni tema (`client/src/games/memory/themes/`) ha 24 figure, quante servono per la griglia più grande, ed è un file a parte caricato solo quando serve, così le figure non pesano sul resto dell'app.
+
 ## Test
 
 ```sh

@@ -39,6 +39,12 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   computer (three levels, no points) or two on one device. Three modes
   (classic 7×6, big 8×7 or 9×7 grid, row removal) and a choice of time:
   no limit, a limit per move or a clock for each player.
+- Memory: online 1 vs 1 (with points and missions), against the computer
+  (three levels, no points) or two on one device. Quick 4×4, classic 6×6
+  or long 8×6 grid, six picture themes (animals, emoji, flags, food,
+  sports, monuments), extra turn after a pair or alternate turns, and no
+  time limit or 15/30 seconds per turn. Cards flip with an animation and
+  a missed pair stays face up for a moment.
 - Sasso, Carta, Forbice: 1 vs 1 online (with points) or against the
   computer (practice), with secret choices revealed together. Options for
   Lizard & Spock, consecutive wins, no repeats, best of 3/5/7 rounds and a

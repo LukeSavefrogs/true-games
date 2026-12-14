@@ -64,6 +64,7 @@ export const GAME_PACE: Record<GameId, { typicalSeconds: number; fastSeconds: nu
   hangman: { typicalSeconds: 3 * 60, fastSeconds: 90 },
   kaboo: { typicalSeconds: 5 * 60, fastSeconds: 3 * 60 },
   forza4: { typicalSeconds: 4 * 60, fastSeconds: 2 * 60 },
+  memory: { typicalSeconds: 4 * 60, fastSeconds: 2 * 60 },
   briscola: { typicalSeconds: 7 * 60, fastSeconds: 4 * 60 },
   rubamazzo: { typicalSeconds: 6 * 60, fastSeconds: 4 * 60 },
   scartino: { typicalSeconds: 6 * 60, fastSeconds: 3 * 60 },
