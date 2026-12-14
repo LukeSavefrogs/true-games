@@ -31,12 +31,13 @@ import {
 } from './db';
 import { cleanName, Lobby } from './lobby';
 import { Presence } from './presence';
+import { DB_RETRIES, delaysFromEnv, withRetry } from './retry';
 
 const PORT = Number(process.env.PORT ?? 3001);
 
 const app = express();
 const httpServer = createServer(app);
-const io = new Server<ClientToServer, ServerToClient, object, { playerId: string }>(httpServer);
+const io = new Server<ClientToServer, ServerToClient, object, { playerId: string; fallback?: boolean }>(httpServer);
 
 // Number of reverse proxies in front of the server (1 on Render or behind the
 // tunnel), so req.ip is the client's address for rate limiting. Off by default:
@@ -126,6 +127,9 @@ const lobby = new Lobby({
   },
 });
 
+// After a fallback to guest, when to look up the player again (ms).
+const RECHECK_DELAYS = delaysFromEnv('DB_RECHECK_DELAYS', [5_000, 15_000, 30_000, 60_000, 120_000]);
+
 /**
  * The client sends a secret token (stored in the browser). The player id is
  * its account if logged in, otherwise derived from the token's hash (guest),
@@ -135,12 +139,15 @@ io.use(async (socket, next) => {
   const token: unknown = socket.handshake.auth?.token;
   if (!isValidToken(token)) return next(new Error('Token mancante'));
   try {
-    socket.data.playerId = await resolvePlayer(token);
+    // A database waking up may fail the first queries (e.g. opening the app
+    // after a while): falling back to a guest at once would hide the account.
+    socket.data.playerId = await withRetry(() => resolvePlayer(token), DB_RETRIES);
     next();
   } catch (e) {
-    // Database down: keep the game playable, as a guest.
+    // Database down: keep the game playable, as a guest, and check again later.
     console.error('Resolving player failed', e);
     socket.data.playerId = guestId(token);
+    socket.data.fallback = true;
     next();
   }
 });
@@ -186,6 +193,37 @@ io.on('connection', (socket) => {
       return { ok: true, name: cleanName(raw), look: null };
     }
   };
+
+  /**
+   * Connected as a guest because the database was down: once it answers
+   * again, if the token belongs to an account, tells the client to
+   * reconnect with it (unless it's in a game, which would lose its seat).
+   */
+  const recheck = (attempt: number) => {
+    const delay = RECHECK_DELAYS[attempt];
+    // Out of checks: stay a guest, and let the client stop waiting.
+    if (delay === undefined) return void socket.emit('session:confirmed');
+    setTimeout(async () => {
+      if (!socket.connected) return;
+      let id: string;
+      try {
+        id = await resolvePlayer(String(socket.handshake.auth.token));
+      } catch {
+        return recheck(attempt + 1);
+      }
+      if (!socket.connected) return;
+      // A real guest: nothing to switch to.
+      if (id === playerId) return void socket.emit('session:confirmed');
+      const inGame = [...socket.rooms].some((r) => r !== socket.id && r !== personal(playerId));
+      if (inGame) return recheck(attempt + 1);
+      socket.emit('session:stale');
+    }, delay);
+  };
+  if (socket.data.fallback) {
+    // The client keeps its loading screen until the identity is settled.
+    socket.emit('session:fallback');
+    recheck(0);
+  }
 
   socket.join(personal(playerId));
   presence.connect(playerId, socket.id);

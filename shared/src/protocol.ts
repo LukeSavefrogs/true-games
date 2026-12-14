@@ -209,4 +209,10 @@ export interface ServerToClient {
   'room:reaction': (p: { code: string; playerId: PlayerId; reaction: Reaction }) => void;
   /** The player finished a game (online or single-player): their missions may have moved on (`completed` were just completed). */
   'missions:changed': (p: { completed: string[] }) => void;
+  /** The connection was made as a guest because the database was down: the identity is checked again later. */
+  'session:fallback': () => void;
+  /** After a fallback, the token turned out to be a guest's indeed, or the checks are over: stay as you are. */
+  'session:confirmed': () => void;
+  /** After a fallback, the token turned out to be an account's: reconnect. */
+  'session:stale': () => void;
 }

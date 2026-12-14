@@ -17,6 +17,7 @@ import {
   setLang,
   sessionUser,
 } from './db';
+import { DB_RETRIES, withRetry } from './retry';
 
 /*
  * Accounts are optional: every browser has a secret token, and without an
@@ -140,8 +141,11 @@ authRouter.use(express.json({ limit: '10kb' }));
 authRouter.get('/me', async (req, res) => {
   const token = bearer(req);
   if (!token) return fail(res, 401, msg('Token mancante'));
-  const userId = await sessionUser(sha256(token));
-  const account: Account | null = userId ? await accountById(userId) : null;
+  // Retried like the socket's player lookup: a database waking up must not show an account as a guest.
+  const account: Account | null = await withRetry(async () => {
+    const userId = await sessionUser(sha256(token));
+    return userId ? accountById(userId) : null;
+  }, DB_RETRIES);
   res.json({ ok: true, account });
 });
 
