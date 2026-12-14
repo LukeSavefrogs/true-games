@@ -233,95 +233,95 @@ msgid "Il tuo amico sta già giocando"
 msgstr "Tu amigo ya está jugando"
 
 #. js-lingui-explicit-id
-#: ../server/src/lobby.ts:172
+#: ../server/src/lobby.ts:176
 msgid "Finisci prima la partita in corso"
 msgstr "Termina primero la partida en curso"
 
 #. js-lingui-explicit-id
-#: ../server/src/lobby.ts:176
+#: ../server/src/lobby.ts:180
 msgid "Gioco sconosciuto"
 msgstr "Juego desconocido"
 
 #. js-lingui-explicit-id
-#: ../server/src/lobby.ts:187
-#: ../server/src/lobby.ts:210
+#: ../server/src/lobby.ts:191
+#: ../server/src/lobby.ts:214
 msgid "Codice non valido"
 msgstr "Código no válido"
 
 #. js-lingui-explicit-id
-#: ../server/src/lobby.ts:189
-#: ../server/src/lobby.ts:212
+#: ../server/src/lobby.ts:193
+#: ../server/src/lobby.ts:216
 msgid "Stanza non trovata"
 msgstr "Sala no encontrada"
 
 #. js-lingui-explicit-id
-#: ../server/src/lobby.ts:199
-#: ../server/src/lobby.ts:240
-#: ../server/src/lobby.ts:269
+#: ../server/src/lobby.ts:203
+#: ../server/src/lobby.ts:244
+#: ../server/src/lobby.ts:273
 msgid "Partita già in corso"
 msgstr "Partida ya en curso"
 
 #. js-lingui-explicit-id
-#: ../server/src/lobby.ts:200
-#: ../server/src/lobby.ts:242
+#: ../server/src/lobby.ts:204
+#: ../server/src/lobby.ts:246
 msgid "La stanza è piena"
 msgstr "La sala está llena"
 
 #. js-lingui-explicit-id
-#: ../server/src/lobby.ts:239
-#: ../server/src/lobby.ts:258
-#: ../server/src/lobby.ts:268
-#: ../server/src/lobby.ts:312
+#: ../server/src/lobby.ts:243
+#: ../server/src/lobby.ts:262
+#: ../server/src/lobby.ts:272
+#: ../server/src/lobby.ts:319
 msgid "Non sei in una stanza"
 msgstr "No estás en una sala"
 
 #. js-lingui-explicit-id
-#: ../server/src/lobby.ts:241
+#: ../server/src/lobby.ts:245
 msgid "È già nella stanza"
 msgstr "Ya está en la sala"
 
 #. js-lingui-explicit-id
-#: ../server/src/lobby.ts:259
+#: ../server/src/lobby.ts:263
 msgid "Solo l'host può cambiare le regole"
 msgstr "Solo el anfitrión puede cambiar las reglas"
 
 #. js-lingui-explicit-id
-#: ../server/src/lobby.ts:260
+#: ../server/src/lobby.ts:264
 msgid "Partita in corso"
 msgstr "Partida en curso"
 
 #. js-lingui-explicit-id
-#: ../server/src/lobby.ts:271
+#: ../server/src/lobby.ts:275
 msgid "Solo l'host può avviare la partita"
 msgstr "Solo el anfitrión puede empezar la partida"
 
 #. js-lingui-explicit-id
-#: ../server/src/lobby.ts:274
+#: ../server/src/lobby.ts:278
 msgid "Servono almeno 2 giocatori"
 msgstr "Se necesitan al menos 2 jugadores"
 
 #. js-lingui-explicit-id
-#: ../server/src/lobby.ts:274
+#: ../server/src/lobby.ts:278
 msgid "Non ci sono abbastanza giocatori"
 msgstr "No hay suficientes jugadores"
 
 #. js-lingui-explicit-id
-#: ../server/src/lobby.ts:285
+#: ../server/src/lobby.ts:289
 msgid "Impossibile avviare la partita"
 msgstr "No se puede empezar la partida"
 
 #. js-lingui-explicit-id
-#: ../server/src/lobby.ts:298
+#: ../server/src/lobby.ts:304
 msgid "Nessuna partita in corso"
 msgstr "No hay ninguna partida en curso"
 
 #. js-lingui-explicit-id
-#: ../server/src/lobby.ts:313
+#: ../server/src/lobby.ts:320
 msgid "Reazione non valida"
 msgstr "Reacción no válida"
 
 #. js-lingui-explicit-id
-#: ../server/src/lobby.ts:314
+#: ../server/src/lobby.ts:321
 msgid "Aspetta un attimo"
 msgstr "Espera un momento"
 
@@ -2248,7 +2248,7 @@ msgstr "Empezar"
 
 #: src/games/airhockey/AirHockeyLocal.tsx:100
 #: src/games/airhockey/AirHockeyLocal.tsx:100
-#: src/games/airhockey/AirHockeyTable.tsx:26
+#: src/games/airhockey/AirHockeyTable.tsx:28
 #: src/games/battleship/BattleshipLocal.tsx:68
 #: src/games/briscola/BriscolaLocal.tsx:64
 #: src/games/briscola/BriscolaTable.tsx:54
@@ -2305,6 +2305,11 @@ msgstr "Cambiar opciones"
 msgid "Le partite contro il computer non assegnano punti in classifica."
 msgstr "Las partidas contra el ordenador no suman puntos en la clasificación."
 
+#: src/games/airhockey/AirHockeyOnline.tsx:140
+#: src/games/rps/RpsTable.tsx:77
+msgid "In attesa di {name}…"
+msgstr "Esperando a {name}…"
+
 #: src/games/airhockey/AirHockeyRules.tsx:39
 msgid "Mandare il dischetto nella porta dell'avversario, difendendo la tua."
 msgstr "Meter el disco en la portería del rival defendiendo la tuya."
@@ -2357,23 +2362,23 @@ msgstr "Gana quien marque primero el número de goles elegido."
 msgid "Le partite online assegnano i punti in classifica. Quelle contro il computer sono solo allenamento."
 msgstr "Las partidas en línea suman puntos en la clasificación. Las de contra el ordenador son solo entrenamiento."
 
-#: src/games/airhockey/AirHockeyTable.tsx:34
+#: src/games/airhockey/AirHockeyTable.tsx:36
 msgid "Gol!"
 msgstr "¡Gol!"
 
-#: src/games/airhockey/AirHockeyTable.tsx:34
+#: src/games/airhockey/AirHockeyTable.tsx:36
 msgid "Gol subito!"
 msgstr "¡Gol en contra!"
 
-#: src/games/airhockey/AirHockeyTable.tsx:34
+#: src/games/airhockey/AirHockeyTable.tsx:36
 msgid "Gol di {name}!"
 msgstr "¡Gol de {name}!"
 
-#: src/games/airhockey/AirHockeyTable.tsx:40
+#: src/games/airhockey/AirHockeyTable.tsx:42
 msgid "a {n} gol"
 msgstr "a {n} goles"
 
-#: src/games/airhockey/AirHockeyTable.tsx:44
+#: src/games/airhockey/AirHockeyTable.tsx:46
 msgid "Tavolo da air hockey"
 msgstr "Mesa de air hockey"
 
@@ -3970,10 +3975,6 @@ msgstr "Empate: se repite la ronda"
 #: src/games/rps/RpsTable.tsx:76
 msgid "I giocatori stanno scegliendo…"
 msgstr "Los jugadores están eligiendo…"
-
-#: src/games/rps/RpsTable.tsx:77
-msgid "In attesa di {name}…"
-msgstr "Esperando a {name}…"
 
 #: src/games/rps/RpsTable.tsx:78
 msgid "Scegli la tua mossa"

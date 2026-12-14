@@ -49,7 +49,8 @@ export function useRoom(code: string, name: string) {
   const sendMove = useCallback((move: unknown) => run((s) => s.emitWithAck('game:move', move)), [run]);
   // Real-time games: many moves a second, dropped while offline, errors ignored.
   const streamMove = useCallback((move: unknown) => {
-    if (socket.connected) socket.volatile.emit('game:move', move, () => {});
+    // No reply asked: a dropped packet leaves nothing waiting behind.
+    if (socket.connected) socket.volatile.emit('game:move', move);
   }, []);
 
   const setOptions = useCallback((options: unknown) => run((s) => s.emitWithAck('room:options', { options })), [run]);

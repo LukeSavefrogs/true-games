@@ -13,10 +13,12 @@ interface Props {
   score: [number, number];
   target: number;
   onAim?: (x: number, y: number) => void;
+  /** Shown over the table while the game stands still (e.g. a player is away). */
+  notice?: string;
 }
 
 /** Scoreboard, table and the "Gol!" that flashes on every goal. */
-export function AirHockeyTable({ frame, me, table, names, score, target, onAim }: Props) {
+export function AirHockeyTable({ frame, me, table, names, score, target, onAim, notice }: Props) {
   const seat = me === 1 ? 1 : 0;
   const flash = useGoalFlash(score);
   const look = LOOKS[table];
@@ -42,6 +44,11 @@ export function AirHockeyTable({ frame, me, table, names, score, target, onAim }
       </div>
       <div className="ah-stage">
         <AirHockeyBoard frame={frame} seat={seat} table={table} onAim={onAim} label={t`Tavolo da air hockey`} />
+        {notice && (
+          <div className="ah-notice" role="status">
+            {notice}
+          </div>
+        )}
         {flash && (
           <div key={flash.key} className={`ah-flash ${flash.seat === me || me < 0 ? 'good' : 'bad'}`} role="status">
             {goalText}

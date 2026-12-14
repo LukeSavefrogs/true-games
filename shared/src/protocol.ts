@@ -130,7 +130,8 @@ export interface ClientToServer {
   /** The host changes the rule variants (not during the game). */
   'room:options': (p: { options: unknown }, ack: (r: Ack) => void) => void;
   'game:start': (ack: (r: Ack) => void) => void;
-  'game:move': (move: unknown, ack: (r: Ack) => void) => void;
+  /** Without `ack` for real-time games: the server doesn't reply. */
+  'game:move': (move: unknown, ack?: (r: Ack) => void) => void;
   /** Sends an emoji or a preset phrase to the other players in the room. */
   'room:react': (p: { reaction: string }, ack: (r: Ack) => void) => void;
   /** With `friends`, only the player and their friends. */

@@ -1,3 +1,4 @@
+import { ph, t } from '@lingui/core/macro';
 import {
   airHockeyAdvance,
   airHockeyAim,
@@ -12,6 +13,12 @@ import './airhockey.css';
 
 /** How often the mallet's position goes to the server (ms). */
 const SEND_MS = 30;
+/**
+ * Moves can be dropped on a weak connection: the last one goes out again
+ * this many times, this far apart (ms), so the server ends up with it.
+ */
+const RESENDS = 2;
+const RESEND_MS = 200;
 /** How fast a correction from the server fades in (ms). */
 const SMOOTH_MS = 90;
 /** Corrections bigger than this are applied at once (e.g. the puck back to the centre). */
@@ -38,6 +45,11 @@ export function AirHockeyOnline({ room, me, sendMove, streamMove }: OnlineGamePr
     at: 0,
   });
   const pending = useRef<{ x: number; y: number } | null>(null);
+  const resend = useRef({ move: null as { x: number; y: number } | null, left: 0, at: 0 });
+  // Someone is disconnected: the server holds the game still, and so does the table.
+  const away = room.players.find((p) => !p.connected && view?.players.includes(p.id));
+  const paused = useRef(false);
+  paused.current = !!away && view?.winner === null;
   const send = streamMove ?? sendMove;
   if (!sim.current && view) sim.current = airHockeyFromView(view, Date.now());
 
@@ -72,7 +84,7 @@ export function AirHockeyOnline({ room, me, sendMove, streamMove }: OnlineGamePr
   const frame = useCallback(
     (now: number) => {
       // Goals are the server's: until it says so the puck waits in the net.
-      const s = airHockeyAdvance(sim.current!, now, false);
+      const s = paused.current ? { ...sim.current!, at: now } : airHockeyAdvance(sim.current!, now, false);
       sim.current = s;
       const o = blended(offset.current, now);
       const other = seat === 1 ? 0 : 1;
@@ -87,9 +99,16 @@ export function AirHockeyOnline({ room, me, sendMove, streamMove }: OnlineGamePr
   useEffect(() => {
     if (seat < 0) return;
     const timer = setInterval(() => {
-      if (!pending.current) return;
-      send(pending.current);
-      pending.current = null;
+      const now = Date.now();
+      const r = resend.current;
+      if (pending.current) {
+        send(pending.current);
+        resend.current = { move: pending.current, left: RESENDS, at: now };
+        pending.current = null;
+      } else if (r.move && r.left > 0 && now - r.at >= RESEND_MS) {
+        send(r.move);
+        resend.current = { ...r, left: r.left - 1, at: now };
+      }
     }, SEND_MS);
     return () => clearInterval(timer);
   }, [seat, send]);
@@ -106,7 +125,7 @@ export function AirHockeyOnline({ room, me, sendMove, streamMove }: OnlineGamePr
 
   if (!view) return null;
   const name = (i: number) => room.players.find((p) => p.id === view.players[i])?.name ?? '?';
-  const playing = me !== null && seat >= 0 && view.winner === null;
+  const playing = me !== null && seat >= 0 && view.winner === null && !away;
 
   return (
     <div className="game-area">
@@ -118,6 +137,7 @@ export function AirHockeyOnline({ room, me, sendMove, streamMove }: OnlineGamePr
         score={view.score}
         target={view.target}
         onAim={playing ? aim : undefined}
+        notice={away && view.winner === null ? t`In attesa di ${ph({ name: away.name })}…` : undefined}
       />
     </div>
   );
