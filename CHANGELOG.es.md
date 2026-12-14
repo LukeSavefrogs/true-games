@@ -11,6 +11,14 @@ y este proyecto sigue el [Versionado Semántico](https://semver.org/lang/es/spec
 
 ### Añadido
 
+- Dominó: las 28 fichas del 0-0 al 6-6, entre 2 o 4 jugadores (todos
+  contra todos o por parejas), online o contra el ordenador. Las fichas
+  jugables y los extremos libres se resaltan, la fila gira sola en el
+  borde de la mesa y quien se queda sin fichas (o tiene menos puntos
+  cuando nadie puede jugar) se lleva los puntos de los rivales. A mano
+  única o a 50 o 100 puntos, con o sin tiempo por jugada. La última
+  mano, con las fichas de todos, está en el botón "Detalles" de la
+  pantalla final.
 - Misiones individuales ligadas a una dificultad, con recompensas
   mayores: Sudokus resueltos en Medio o superior, Difícil o superior y
   Master, partidas y mejor puntuación en Snake a velocidad Medio o

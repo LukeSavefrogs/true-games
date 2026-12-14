@@ -190,7 +190,7 @@ export class Room {
       state: this.state !== null && playerView ? playerView(this.state, viewer) : this.state,
       result: this.result,
       awarded: this.awarded,
-      teams: this.game.teams?.(this.players.length) ?? null,
+      teams: this.game.teams?.(this.players.length, this.options) ?? null,
       marathon: this.marathon && {
         length: this.marathon.length,
         picks: this.marathon.picks,
@@ -326,7 +326,7 @@ export class Lobby {
     if (room.status === 'playing') return fail(msg('Partita già in corso'));
     if (room.player(to)) return fail(msg('È già nella stanza'));
     if (room.players.length >= room.maxPlayers) return fail(msg('La stanza è piena'));
-    room.invites.set(to, { from, team: team && !room.marathon && !!room.game.teams?.(room.game.maxPlayers) });
+    room.invites.set(to, { from, team: team && !room.marathon && !!room.game.teams?.(room.game.maxPlayers, room.options) });
     return ok(room);
   }
 
@@ -346,6 +346,8 @@ export class Lobby {
     if (room.status === 'playing') return msg('Partita in corso');
     if (room.marathon) return msg('Nella maratona le regole si scelgono insieme al gioco');
     room.options = cleanOptions(room.game.options, raw);
+    // The variants can turn the teams on or off (e.g. Domino in 4).
+    this.seat(room);
     this.hooks.changed(room);
     return null;
   }
@@ -565,7 +567,7 @@ export class Lobby {
 
   /** In team games, seats partners in the same team (before the game starts). */
   private seat(room: Room) {
-    const pattern = room.game.teams?.(room.players.length);
+    const pattern = room.game.teams?.(room.players.length, room.options);
     if (!pattern || room.status === 'playing') return;
     const order = seatTeams(room.players.map((p) => p.id), pattern, room.partners);
     room.players = order.map((id) => room.player(id)!);
