@@ -643,3 +643,11 @@ body:has(.reactions) .toasts { bottom: calc(5.5rem + env(safe-area-inset-bottom)
 .timer-chip.paused { opacity: 0.6; }
 .timer-chip.urgent { color: var(--on-accent); background: var(--bad); animation: timer-pulse 1s infinite; }
 @keyframes timer-pulse { 50% { transform: scale(1.08); } }
+
+/* What's new (changelog) */
+.changelog-release h2 { margin-top: 0; }
+.changelog-release time { display: block; font-size: 0.9rem; margin-top: -0.3rem; }
+.changelog-release h3 { font-size: 1rem; margin: 1rem 0 0.3rem; color: var(--accent); }
+.changelog-release ul { margin: 0.3rem 0; padding-left: 1.2rem; line-height: 1.45; }
+.changelog-release li + li { margin-top: 0.35rem; }
+.changelog-release code { font-size: 0.88em; padding: 0.05rem 0.3rem; border-radius: 4px; background: var(--bg-2); overflow-wrap: anywhere; }

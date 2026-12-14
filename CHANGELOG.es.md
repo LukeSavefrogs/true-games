@@ -1,0 +1,237 @@
+# Changelog
+
+[English](CHANGELOG.md) · [Italiano](CHANGELOG.it.md) · **Español**
+
+Todos los cambios relevantes de este proyecto se documentan en este archivo.
+
+El formato se basa en [Keep a Changelog](https://keepachangelog.com/es-ES/1.1.0/),
+y este proyecto sigue el [Versionado Semántico](https://semver.org/lang/es/spec/v2.0.0.html).
+
+## [Unreleased]
+
+### Añadido
+
+- Página «Novedades», desde el menú del avatar: este changelog, en el
+  idioma del jugador.
+- El README y este changelog en inglés, italiano y español; el README
+  ahora está en inglés por defecto.
+- Briscola, Scopa, Rubamazzo y Scartino: las cartas vuelan por la mesa
+  como en Kaboo, cuando se reparten, se roban, se juegan, se capturan o se
+  recogen. Cuando pasa el turno, el siguiente jugador (también el
+  ordenador) espera un momento antes de jugar, para ver lo que ha pasado:
+  2 segundos, configurables con `VITE_TURN_GAP_MS`.
+- Scartino: la última carta debe ser un número; la nueva variante «Cierre
+  especial» permite cerrar también con una carta especial.
+- Volver atrás durante una partida online pide confirmación, como hace
+  «Salir»: salir interrumpe la partida para todos.
+- Una partida en curso sigue abierta mientras miras otras páginas (p. ej.
+  la clasificación): un banner te lleva de vuelta a ella, o a su resultado
+  si mientras tanto ha terminado.
+- Kaboo, el juego de cartas de memoria y farol con cartas francesas y
+  comodines, de 2 a 4 jugadores online o contra 1–3 jugadores del
+  ordenador (fácil, medio, difícil). Mira 2 de tus 4 cartas boca abajo, usa
+  los poderes de 7–8, 9–10 y J–Q, descarta cartas iguales con el descarte
+  rápido y canta «¡Kaboo!» con el total más bajo. Mano única o a 50 o 100
+  puntos, con o sin límite de tiempo por jugada, y un poder opcional del
+  Rey negro (mira cualquier carta y luego intercambia dos). Cada
+  movimiento de carta está animado, con una breve pausa entre turnos para
+  seguirlo.
+- Cuatro en Raya: online 1 contra 1 (con puntos y misiones), contra el
+  ordenador (tres niveles, sin puntos) o dos en un mismo dispositivo. Tres
+  modos (clásico 7×6, cuadrícula grande 8×7 o 9×7, eliminación de filas) y
+  una elección de tiempo: sin límite, un límite por jugada o un reloj para
+  cada jugador.
+- Piedra, Papel o Tijera: 1 contra 1 online (con puntos) o contra el
+  ordenador (entrenamiento), con elecciones secretas reveladas a la vez.
+  Opciones para Lagarto y Spock, victorias consecutivas, sin repeticiones,
+  al mejor de 3/5/7 rondas y un temporizador de 10 segundos.
+- Ilustración en acuarela para cada juego, en las fichas del catálogo y en
+  la página del juego.
+- Reglas ilustradas para cada juego, en tres secciones (objetivo, cómo se
+  juega, cómo se gana) con ejemplos de cartas, tableros e iconos. Un botón
+  «Reglas» las abre antes de la partida; durante la partida lo hace un
+  pequeño enlace en la esquina.
+- Vistas previas de enlaces: los enlaces compartidos muestran una ficha con
+  el logo, el texto TRUESAVE y el lema (etiquetas Open Graph y Twitter).
+
+### Cambiado
+
+- Perfil: las secciones Misiones y Avatar se pliegan bajo su título y se
+  quedan como las dejaste en la siguiente visita.
+- Perfil: los avatares desbloqueados siguen mostrando cómo se
+  desbloquearon.
+- «Te toca» ahora aparece solo si no tocas el juego durante 5 segundos en
+  tu turno, contados tras la pausa entre turnos, y ya no bloquea los toques
+  (configurable con `VITE_TURN_REMINDER_MS`); en un dispositivo compartido
+  «Le toca a …» sigue apareciendo en cada cambio de turno.
+- Una nueva versión de la app se instala sola fuera de las partidas (en el
+  siguiente cambio de página o mientras la app está en segundo plano) en
+  lugar de pedirlo con un banner «Actualizar».
+- Nuevo logo pastel y un tema de acuarela: fondo de papel con aguadas rosa,
+  lavanda y menta, texto y contornos en tinta, botones, reversos de cartas
+  y tableros pastel, tanto en modo claro como oscuro.
+- El texto TRUESAVE siempre usa Montserrat, como en el logo; los títulos
+  usan la Shantell Sans manuscrita. Ambas fuentes están incluidas y
+  funcionan sin conexión.
+- Los botones reaccionan al pasar el ratón, al pulsarlos y al foco del
+  teclado; los botones principales desactivados muestran un contorno
+  discontinuo.
+- Los botones principales pierden el contorno de tinta; «Explora nuestros
+  juegos» en la pantalla de bienvenida es una píldora con un suave halo
+  lavanda.
+- La pantalla de bienvenida pone «Bienvenido a», el logo y el texto
+  TRUESAVE en líneas separadas.
+- La barra superior conserva solo la clasificación y el avatar. El avatar
+  abre un menú con el perfil, los amigos (con las solicitudes pendientes),
+  el idioma y un selector de tema día / sistema / noche.
+
+### Corregido
+
+- Si no se podía contactar con el servidor al abrir el sitio, las páginas
+  del perfil y de los amigos se quedaban en blanco en lugar de mostrar la
+  vista de invitado.
+- Página en blanco en desarrollo en Windows, donde el componente de las
+  misiones y el módulo de sus reglas tenían nombres de archivo que solo
+  se diferenciaban en mayúsculas y minúsculas.
+- La lista de amigos mostraba un nivel más bajo que la clasificación y el
+  perfil, porque no contaba los puntos de las misiones.
+- Crear una sala desde una página de juego abierta directamente (aún sin
+  conexión) llevaba a «Sala no encontrada»: se abandonaba la sala antigua
+  después de crear la nueva, borrándola.
+
+## [0.1.0] - 2026-12-13
+
+### Añadido
+
+- PWA instalable con un catálogo de juegos, que se pueden jugar sin
+  conexión contra la CPU o en el mismo dispositivo.
+- Salas online con un código de 4 letras, enlace para compartir y
+  revanchas; el servidor es autoritativo y cada jugador recibe solo su
+  propia vista de la partida.
+- Puntos por las partidas online con una clasificación general,
+  clasificaciones por juego y estadísticas personales.
+- Pantalla de espectador en `/watch/:code` con un código QR para unirse,
+  pantalla completa y bloqueo de reposo, para mostrar una partida en una TV.
+- Banner de turno («Te toca») con un halo de color alrededor del tablero.
+- Variantes de las reglas que el anfitrión puede elegir en la sala y los
+  jugadores antes de una partida local.
+- Tema claro y oscuro, que por defecto sigue al sistema.
+- Tres en raya con un rival CPU.
+- Ludo de 2 a 4 jugadores con un rival CPU.
+- Rubamazzo de 2 a 4 jugadores, con las variantes «Robo obligatorio»,
+  «Captura obligatoria», «Juega sobre tu montón» y «Mesa repartida de
+  nuevo».
+- Scopa de 2 o 4 jugadores por equipos, a 11, con las variantes «El as se
+  lo lleva todo», «Escoba de ases», «Napola» y «Captura opcional».
+- Briscola de 2 o 4 jugadores por equipos, con la variante «Puntos
+  visibles».
+- Scartino, un juego de cartas original de combinar colores para 2–6
+  jugadores, con las variantes «Robo libre», «Acumulación» y «Carta
+  gemela».
+- Configuración de Docker para el desarrollo y un perfil `share` que
+  publica la app mediante un túnel de Cloudflare.
+- Soporte para las bases de datos SQLite, Turso y PostgreSQL, elegidas con
+  `DATABASE_URL`, más un script `db:copy` para mover datos entre ellas.
+- Migraciones de la base de datos generadas a partir del esquema con
+  Drizzle y aplicadas automáticamente al arrancar.
+- Blueprint de Render (`render.yaml`) para desplegar la app en el plan
+  gratuito.
+- Cuentas opcionales con nombre de usuario, email y contraseña: los
+  invitados siguen jugando como antes, y al registrarse conservan los
+  puntos conseguidos en ese dispositivo.
+- Nombres de usuario modificables y únicos; los invitados no pueden jugar
+  con el nombre de usuario de una cuenta.
+- Página de perfil con posición, puntos, partidas, porcentaje de victorias
+  y juego favorito.
+- Avatares de perfil dibujados con Noto Emoji: 5 libres para todos y 18
+  más que se desbloquean con partidas online jugadas, victorias y tiempo de
+  juego, mostrados en el perfil, la clasificación y las salas.
+- La página de inicio propone instalar la app (en iOS explica cómo);
+  «Ahora no» oculta la propuesta durante un mes.
+- Juegos favoritos: la estrella de cada juego lo fija arriba en el
+  catálogo de inicio, guardada en el servidor para invitados y cuentas.
+- Menú «Ordenar» en la página de inicio: más recientes primero
+  (predeterminado), A–Z o más jugados online.
+- El ahorcado con un dibujo a lápiz y 6 errores: online como desafío
+  simultáneo sobre una palabra del sistema (por categoría) o con una
+  palabra escrita por el rival, y como entrenamiento contra el ordenador.
+  Opciones para un límite de tiempo y para mostrar la primera y la última
+  letra.
+- Las variantes de las reglas pueden ofrecer una lista de opciones, y los
+  juegos pueden fijar límites de tiempo que aplica el servidor.
+- Ventana de reglas de los juegos, antes y durante la partida.
+- Pantallas de fin de partida con una corona, una cara triste o un apretón
+  de manos, y «Volver a los juegos».
+- Niveles infinitos a partir de los puntos totales, mostrados en el perfil
+  con el avance hacia el siguiente y junto a cada jugador en la
+  clasificación.
+- Inglés y español además del italiano (predeterminado): un selector de
+  idioma en la barra superior y en el perfil, guardado en el navegador y en
+  la cuenta. Las palabras de El ahorcado existen en cada idioma: contra la
+  CPU en el idioma del jugador, online en el idioma que elige el anfitrión
+  (el suyo por defecto).
+- Reacciones rápidas en las salas online: un botón de chat abre 8 emojis y
+  14 frases predefinidas (sin texto libre), mostradas unos segundos en un
+  bocadillo sobre quien las envía, en el idioma de cada jugador. Una
+  reacción cada 2,5 segundos, y un interruptor para silenciar las
+  reacciones de los demás jugadores. La pantalla de espectador también las
+  muestra. Durante una partida los jugadores quedan fijos arriba en la
+  pantalla, así las reacciones se ven mientras se desplaza el tablero.
+- Pruebas automáticas (Vitest) para las reglas de los juegos, los
+  jugadores CPU y las salas del servidor, ejecutadas por GitHub Actions
+  junto con el typecheck en cada push y pull request.
+- Un workflow de GitHub Actions rellena las notas de una release a partir
+  de CHANGELOG.md cuando se crea.
+- Misiones en el perfil: tres misiones diarias que cambian a medianoche
+  UTC, logros a largo plazo (victorias, partidas, tiempo de juego, 10
+  victorias en cada juego) y desafíos contrarreloj («gana en menos de X»),
+  calibrados según la duración habitual de cada juego. Cada una da puntos
+  extra para el nivel y la clasificación general, y cuatro avatares nuevos
+  se desbloquean con las más difíciles. El avance se actualiza en directo
+  cuando termina una partida.
+- Pantalla de bienvenida con el logo, «Bienvenido a TRUESAVE» y un botón
+  para explorar los juegos, ahora en `/games`.
+- Cada partida local también termina con la pantalla de fin de partida, con
+  «Revancha» y «Volver a los juegos».
+- Amigos para las cuentas: busca por apodo, envía, acepta, rechaza y
+  elimina solicitudes, y ve a los amigos en línea, en partida o
+  desconectados en tiempo real (solo lo ven los amigos confirmados).
+  «Invitar / Desafiar» invita a un amigo en línea a cualquier juego con sus
+  reglas, también como compañero en los juegos por equipos; las
+  invitaciones llegan como notificación en cualquier página, y desde una
+  sala puedes invitar a más amigos.
+- Clasificación de amigos, junto a la general y la personal.
+
+### Cambiado
+
+- Los puntos crecen con el tiempo realmente jugado: 2–50 por una victoria,
+  1–25 por un empate y 0–10 por una derrota, de 1 a 30 minutos. El reloj se
+  detiene tras 2 minutos sin jugadas. Los resultados pasados se
+  convirtieron con su duración registrada, sin bajarlos nunca.
+- La clasificación solo muestra a los jugadores registrados.
+- Cualquier jugador puede iniciar la revancha de una partida online, no
+  solo el anfitrión.
+- Las rutas están en inglés (`/game`, `/room`, `/leaderboard`); las rutas
+  antiguas en italiano redirigen a las nuevas.
+- Los iconos sustituyen a los emojis en toda la interfaz.
+- La app ahora se llama TRUESAVE, con un nuevo logo (peón y carta) en la
+  barra superior, la pestaña del navegador y los iconos de la app, y una
+  imagen principal en la página de inicio.
+- Briscola, Scopa y Rubamazzo usan las auténticas cartas piacentinas (un
+  escaneo de dominio público de Wikimedia Commons) con un reverso rojo de
+  estilo italiano; las imágenes de las cartas se guardan para jugar sin
+  conexión.
+
+### Corregido
+
+- La app instalada mostraba una versión antigua hasta que se reiniciaba:
+  ahora busca actualizaciones y ofrece recargar (no durante una partida).
+- Tocar el banner de turno lo cierra en lugar de hacer una jugada en el
+  tablero de debajo.
+- Las cartas de la Scopa ya no toman los estilos de las cartas de
+  Scartino.
+- En el Rubamazzo la mano y la mesa mantienen su altura cuando se vacían,
+  así la disposición ya no salta.
+
+[unreleased]: https://github.com/LukeSavefrogs/true-games/compare/v0.1.0...HEAD
+[0.1.0]: https://github.com/LukeSavefrogs/true-games/releases/tag/v0.1.0
