@@ -84,6 +84,13 @@ y este proyecto sigue el [Versionado Semántico](https://semver.org/lang/es/spec
 
 ### Cambiado
 
+- Battaglia Navale: colocación de la flota más cómoda. Los barcos se
+  pueden arrastrar al mar y mover arrastrándolos; un doble toque (o doble
+  clic) en un barco, o el botón de orientación tras elegirlo, lo gira
+  incluso cuando ya está en la cuadrícula. Un barco que no cabe se desliza
+  al hueco libre más cercano o, si no lo hay, tiembla con un borde rojo.
+  El barco elegido se resalta en la cuadrícula. Con el teclado, las
+  flechas mueven un barco y la R lo gira.
 - Battaglia Navale: nuevo estilo de acuarela. Mar con aguadas celestes y
   líneas de tinta en un marco pintado rosa (mar enemigo) o lavanda (tu
   flota), islas de arena con arbustos, barcos en gris pizarra, crema y
