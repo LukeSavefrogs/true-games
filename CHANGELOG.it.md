@@ -11,6 +11,8 @@ e questo progetto segue il [Versionamento Semantico](https://semver.org/lang/it/
 
 ### Aggiunto
 
+- Solitario Sfida: una gara a Klondike in due con lo stesso mazzo, online
+  o contro il computer, a tempo o fino a completare le 4 scale.
 - Snake: missioni proprie, separate da quelle del profilo e senza punti
   (partite giocate, frutti in totale e in una partita, resistere 2
   minuti, 30 frutti alla velocità difficile…), ognuna sblocca una skin
