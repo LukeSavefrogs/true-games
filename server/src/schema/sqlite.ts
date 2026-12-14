@@ -98,6 +98,30 @@ export const missionRewards = sqliteTable(
 );
 
 /**
+ * Finished single-player games, as reported by the client (see
+ * shared/src/solo.ts): they count only for their missions. `id` is the
+ * client's, so a result sent twice is saved once.
+ */
+export const soloResults = sqliteTable(
+  'solo_results',
+  {
+    playerId: text('player_id')
+      .notNull()
+      .references(() => players.id),
+    id: text('id').notNull(),
+    gameId: text('game_id').notNull(),
+    /** Difficulty or variant, if the game has any. */
+    level: text('level'),
+    won: integer('won', { mode: 'boolean' }).notNull(),
+    score: integer('score').notNull(),
+    /** Active play time. */
+    seconds: integer('seconds').notNull(),
+    playedAt: text('played_at').notNull(),
+  },
+  (t) => [primaryKey({ columns: [t.playerId, t.id] })],
+);
+
+/**
  * Friendships between accounts: a request from `requester` to `addressee`,
  * pending until the addressee accepts it (then it works both ways).
  */
