@@ -115,5 +115,3 @@ export async function logout() {
   reconnect();
   set({ status: 'ready', account: null });
 }
-
-void loadAccount();
