@@ -212,13 +212,19 @@ io.on('connection', (socket) => {
       } catch {
         return recheck(attempt + 1);
       }
-      if (id === playerId || !socket.connected) return;
+      if (!socket.connected) return;
+      // A real guest: nothing to switch to.
+      if (id === playerId) return void socket.emit('session:confirmed');
       const inGame = [...socket.rooms].some((r) => r !== socket.id && r !== personal(playerId));
       if (inGame) return recheck(attempt + 1);
       socket.emit('session:stale');
     }, delay);
   };
-  if (socket.data.fallback) recheck(0);
+  if (socket.data.fallback) {
+    // The client keeps its loading screen until the identity is settled.
+    socket.emit('session:fallback');
+    recheck(0);
+  }
 
   socket.join(personal(playerId));
   presence.connect(playerId, socket.id);
