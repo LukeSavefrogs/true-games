@@ -54,6 +54,9 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Changed
 
+- The end-of-game result now shows over the table, without scrolling,
+  in every game. Its arrow shrinks it to a pill at the bottom to look at
+  the table, and a tap on the pill opens it again.
 - Snake: from the 20th fruit eaten the walls are no longer deadly, the
   snake goes through them and comes back in on the opposite side; from
   then on you lose only by hitting its own body. No notice appears: the

@@ -57,6 +57,9 @@ e questo progetto segue il [Versionamento Semantico](https://semver.org/lang/it/
 
 ### Modificato
 
+- L'esito di fine partita ora compare sopra il tavolo, senza scorrere,
+  in tutti i giochi. La sua freccia lo riduce a una pillola in basso per
+  guardare il tavolo, e un tocco sulla pillola lo riapre.
 - Snake: dal 20° frutto mangiato i muri non sono più letali, il
   serpente li attraversa e rientra dal lato opposto; da lì si perde solo
   urtando il proprio corpo. Nessun avviso: la cornice dell'arena

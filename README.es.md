@@ -63,7 +63,7 @@ El changelog también se puede leer en el sitio, en la página **Novedades** (`/
 
 ## Catálogo
 
-Al abrirse, el sitio muestra la pantalla de bienvenida (`/`), con el logo y el botón **Explora nuestros juegos** que lleva al catálogo (`/games`). Al final de cada partida, online o local, la pantalla del resultado (corona, cara triste o apretón de manos) ofrece **Revancha** y **Volver a los juegos**; online cualquier jugador puede iniciar la revancha, con los mismos jugadores y las mismas reglas.
+Al abrirse, el sitio muestra la pantalla de bienvenida (`/`), con el logo y el botón **Explora nuestros juegos** que lleva al catálogo (`/games`). Al final de cada partida, online o local, la pantalla del resultado (corona, cara triste o apretón de manos) ofrece **Revancha** y **Volver a los juegos**; online cualquier jugador puede iniciar la revancha, con los mismos jugadores y las mismas reglas. La pantalla del resultado aparece sobre la página, así se ve sin desplazarse; su flecha (o un toque fuera, o Esc) la reduce a una píldora abajo para mirar la mesa, y un toque en la píldora la vuelve a abrir. Snake y Sudoku la mantienen sobre su propio tablero.
 
 Durante una partida online, **Salir** o el botón atrás del navegador piden confirmación, porque salir interrumpe la partida para todos. Las demás páginas (clasificación, catálogo, perfil) en cambio no la interrumpen: un banner arriba lleva de nuevo a la partida en curso, incluso tras recargar la página; si mientras tanto termina, lleva al resultado, y si se interrumpe el banner desaparece. La partida en curso se recuerda por pestaña (`client/src/net/activeGame.ts`).
 

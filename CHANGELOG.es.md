@@ -57,6 +57,9 @@ y este proyecto sigue el [Versionado Semántico](https://semver.org/lang/es/spec
 
 ### Cambiado
 
+- El resultado de fin de partida ahora aparece sobre la mesa, sin
+  desplazarse, en todos los juegos. Su flecha lo reduce a una píldora
+  abajo para mirar la mesa, y un toque en la píldora lo vuelve a abrir.
 - Snake: desde la 20.ª fruta comida los muros ya no son mortales, la
   serpiente los atraviesa y vuelve a entrar por el lado opuesto; desde
   ahí solo se pierde chocando con su propio cuerpo. Ningún aviso: el
