@@ -31,7 +31,7 @@ import {
 } from './db';
 import { cleanName, Lobby } from './lobby';
 import { Presence } from './presence';
-import { withRetry } from './retry';
+import { delaysFromEnv, withRetry } from './retry';
 
 const PORT = Number(process.env.PORT ?? 3001);
 
@@ -127,9 +127,10 @@ const lobby = new Lobby({
   },
 });
 
-const RESOLVE_RETRIES = [300, 1000, 2000];
+// Waits (ms) between the attempts to find the player when the database fails.
+const RESOLVE_RETRIES = delaysFromEnv('DB_RETRY_DELAYS', [300, 1000, 2000]);
 // After a fallback to guest, when to look up the player again (ms).
-const RECHECK_DELAYS = [5_000, 15_000, 30_000, 60_000, 120_000];
+const RECHECK_DELAYS = delaysFromEnv('DB_RECHECK_DELAYS', [5_000, 15_000, 30_000, 60_000, 120_000]);
 
 /**
  * The client sends a secret token (stored in the browser). The player id is

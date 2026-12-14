@@ -15,3 +15,18 @@ export async function withRetry<T>(run: () => Promise<T>, delays: readonly numbe
   }
   return run();
 }
+
+/**
+ * Delays (ms) from an environment variable: a comma-separated list such as
+ * `300,1000,2000`, `0` for no retries, or unset/empty for `fallback`.
+ */
+export function delaysFromEnv(name: string, fallback: readonly number[], env = process.env): readonly number[] {
+  const value = env[name]?.trim();
+  if (!value) return fallback;
+  const parts = value.split(',').map((d) => d.trim());
+  const delays = parts.map(Number);
+  if (!parts.every((d, i) => d !== '' && Number.isInteger(delays[i]) && delays[i] >= 0)) {
+    throw new Error(`Invalid ${name}: "${value}" (milliseconds separated by commas, e.g. 300,1000,2000)`);
+  }
+  return value === '0' ? [] : delays;
+}
