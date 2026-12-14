@@ -57,7 +57,7 @@ y este proyecto sigue el [Versionado Semántico](https://semver.org/lang/es/spec
 
 ### Cambiado
 
-- Snake: desde la 25.ª fruta comida los muros ya no son mortales, la
+- Snake: desde la 20.ª fruta comida los muros ya no son mortales, la
   serpiente los atraviesa y vuelve a entrar por el lado opuesto; desde
   ahí solo se pierde chocando con su propio cuerpo. Ningún aviso: el
   marco de la arena se vuelve poco a poco discontinuo.
