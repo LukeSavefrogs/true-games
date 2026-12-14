@@ -139,6 +139,8 @@ export interface ClientToServer {
   'stats:me': (ack: (r: Ack<{ stats: PlayerStats }>) => void) => void;
   /** Today's daily missions and the long-term ones, with their progress. */
   'missions:me': (ack: (r: Ack<{ missions: MissionStatus[] }>) => void) => void;
+  /** A single-player game ended on the device (a SoloResult); `name` is the guest's. */
+  'solo:finished': (p: { result: unknown; name?: string }, ack: (r: Ack) => void) => void;
   'catalog:prefs': (ack: (r: Ack<{ prefs: CatalogPrefs }>) => void) => void;
   /** Stars or unstars a game for the current player. */
   'catalog:favorite': (p: { gameId: string; favorite: boolean }, ack: (r: Ack) => void) => void;
@@ -169,6 +171,6 @@ export interface ServerToClient {
   'friends:declined': (p: { name: string }) => void;
   /** A player in the room sent a reaction. */
   'room:reaction': (p: { code: string; playerId: PlayerId; reaction: Reaction }) => void;
-  /** The player finished an online game: their missions may have moved on (`completed` were just completed). */
+  /** The player finished a game (online or single-player): their missions may have moved on (`completed` were just completed). */
   'missions:changed': (p: { completed: string[] }) => void;
 }

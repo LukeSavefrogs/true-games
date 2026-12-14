@@ -25,7 +25,8 @@ export interface SoloResult {
 }
 
 /** A single-player game, as saved by the server. */
-export interface SoloRecord extends Omit<SoloResult, 'id'> {
+export interface SoloRecord extends Omit<SoloResult, 'id' | 'gameId'> {
+  gameId: string;
   /** UTC, `YYYY-MM-DD HH:MM:SS`. */
   playedAt: string;
 }

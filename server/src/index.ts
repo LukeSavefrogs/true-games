@@ -4,7 +4,7 @@ import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import express from 'express';
 import { Server } from 'socket.io';
-import { isCatalogGameId, msg, type Ack, type ClientToServer, type FriendsView, type ServerToClient } from '@veroplay/shared';
+import { checkSoloResult, isCatalogGameId, msg, type Ack, type ClientToServer, type FriendsView, type ServerToClient } from '@veroplay/shared';
 import { authRouter, guestId, isValidToken, resolvePlayer } from './auth';
 import { ENVIRONMENT } from './env';
 import {
@@ -18,6 +18,7 @@ import {
   leaderboard,
   playerStats,
   recordGame,
+  recordSolo,
   removeFriend,
   requestFriend,
   respondFriend,
@@ -272,6 +273,24 @@ io.on('connection', (socket) => {
       console.error('Missions unavailable', e);
       reply(ack, { ok: false, error: msg('Missioni non disponibili') });
     }
+  });
+
+  socket.on('solo:finished', async (p, ack) => {
+    const result = checkSoloResult(p?.result);
+    if (!result) return reply(ack, { ok: false, error: msg('Partita non valida') });
+    const named = await playerName(p?.name);
+    let playedAt: string;
+    try {
+      // A guest using an account's name is saved with the default one.
+      playedAt = await recordSolo(playerId, named.ok ? named.name : cleanName(undefined), result);
+    } catch (e) {
+      console.error('Saving single-player game failed', e);
+      return reply(ack, { ok: false, error: msg('Partita non salvata') });
+    }
+    reply(ack, { ok: true });
+    syncMissions(playerId, playedAt.slice(0, 10))
+      .then(({ completed }) => io.to(personal(playerId)).emit('missions:changed', { completed }))
+      .catch((e) => console.error('Updating missions failed', e));
   });
 
   socket.on('catalog:prefs', async (ack) => {
