@@ -1,100 +1,188 @@
-// Fails if a sound is too loud or has no source in its credits (see CLAUDE.md, "Sounds").
-// Needs ffmpeg. Usage: npm run check:sounds [-- options], or --help for the options.
+/**
+ * Checks the sound files (see CLAUDE.md, "Sounds"):
+ * - no effect louder than the others, and the music well below them;
+ * - no peak close to clipping;
+ * - every file listed in the credits.
+ *
+ * Needs ffmpeg. Usage: npm run check:sounds [-- options] (--help lists them).
+ * Exits with 1 if a file fails a check, 2 on a wrong option.
+ */
 import { spawnSync } from 'node:child_process';
 import { readdirSync, readFileSync } from 'node:fs';
 import { resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { parseArgs } from 'node:util';
 
-/** Each option: its default, and the environment variable that can set it too. */
+// ---------------------------------------------------------------------------
+// Options: each one can be set by a flag or an environment variable.
+// ---------------------------------------------------------------------------
+
 const OPTIONS = {
-  'dir': { default: fileURLToPath(new URL('../src/assets/sounds/', import.meta.url)), env: 'SOUNDS_DIR', help: 'folder of the sounds' },
-  'credits': { default: 'CREDITS.md', env: 'SOUNDS_CREDITS', help: 'credits file, relative to the folder ("" to skip the check)' },
-  'max-lufs': { default: '-25', env: 'SOUNDS_MAX_LUFS', help: 'loudest effect allowed (LUFS; they are normalized to about -26)' },
-  'music': { default: 'music.mp3', env: 'SOUNDS_MUSIC', help: 'music files, comma-separated, held to --max-music-lufs' },
-  'max-music-lufs': { default: '-31', env: 'SOUNDS_MAX_MUSIC_LUFS', help: 'loudest music allowed (LUFS; normalized to about -32)' },
-  'max-peak': { default: '-0.5', env: 'SOUNDS_MAX_PEAK', help: 'highest sample peak (dBFS; -1 with room for the MP3 decoder)' },
-  'ext': { default: '.mp3', env: 'SOUNDS_EXT', help: 'extensions of the files to check, comma-separated' },
+  'dir': {
+    default: fileURLToPath(new URL('../src/assets/sounds/', import.meta.url)),
+    env: 'SOUNDS_DIR',
+    help: 'folder of the sounds',
+  },
+  'credits': {
+    default: 'CREDITS.md',
+    env: 'SOUNDS_CREDITS',
+    help: 'credits file, relative to the folder ("" to skip the check)',
+  },
+  'max-lufs': {
+    default: '-25',
+    env: 'SOUNDS_MAX_LUFS',
+    help: 'loudest effect allowed (LUFS; they are normalized to about -26)',
+  },
+  'music': {
+    default: 'music.mp3',
+    env: 'SOUNDS_MUSIC',
+    help: 'music files, comma-separated, held to --max-music-lufs',
+  },
+  'max-music-lufs': {
+    default: '-31',
+    env: 'SOUNDS_MAX_MUSIC_LUFS',
+    help: 'loudest music allowed (LUFS; normalized to about -32)',
+  },
+  'max-peak': {
+    default: '-0.5',
+    env: 'SOUNDS_MAX_PEAK',
+    help: 'highest sample peak (dBFS; -1 with room for the MP3 decoder)',
+  },
+  'ext': {
+    default: '.mp3',
+    env: 'SOUNDS_EXT',
+    help: 'extensions of the files to check, comma-separated',
+  },
 };
 
-const { values } = parseArgs({
-  options: {
-    ...Object.fromEntries(Object.keys(OPTIONS).map((k) => [k, { type: 'string' }])),
-    help: { type: 'boolean', short: 'h' },
-  },
-});
-
-if (values.help) {
-  console.log('Usage: node client/scripts/check-sounds.mjs [options]\n\nOptions (or environment variables):');
-  for (const [k, o] of Object.entries(OPTIONS)) console.log(`  --${k.padEnd(16)} ${o.help}\n  ${' '.repeat(18)} ${o.env}, default: ${JSON.stringify(o.default)}`);
-  process.exit(0);
+function printHelp() {
+  console.log('Usage: node client/scripts/check-sounds.mjs [options]\n');
+  console.log('Options (or environment variables):');
+  for (const [name, option] of Object.entries(OPTIONS)) {
+    console.log(`  --${name.padEnd(16)} ${option.help}`);
+    console.log(`  ${''.padEnd(18)} ${option.env}, default: ${JSON.stringify(option.default)}`);
+  }
 }
 
-/** Option value: the flag, then the environment variable, then the default. */
-const opt = (k) => values[k] ?? process.env[OPTIONS[k].env] ?? OPTIONS[k].default;
-const num = (k) => {
-  const n = Number(opt(k));
-  if (!Number.isFinite(n)) {
-    console.error(`--${k}: not a number (${opt(k)})`);
-    process.exit(2);
+function fail(message) {
+  console.error(message);
+  process.exit(2);
+}
+
+/** Reads the options: the flag wins over the environment variable, which wins over the default. */
+function readConfig() {
+  const { values } = parseArgs({
+    options: {
+      ...Object.fromEntries(Object.keys(OPTIONS).map((name) => [name, { type: 'string' }])),
+      help: { type: 'boolean', short: 'h' },
+    },
+  });
+  if (values.help) {
+    printHelp();
+    process.exit(0);
   }
-  return n;
-};
-const list = (k) => opt(k).split(',').map((x) => x.trim()).filter(Boolean);
 
-const DIR = resolve(opt('dir'));
-const MAX_LUFS = num('max-lufs');
-const MAX_MUSIC_LUFS = num('max-music-lufs');
-const MAX_PEAK_DB = num('max-peak');
-const MUSIC = new Set(list('music'));
-const EXTS = list('ext');
+  const text = (name) => values[name] ?? process.env[OPTIONS[name].env] ?? OPTIONS[name].default;
+  const number = (name) => {
+    const value = Number(text(name));
+    if (!Number.isFinite(value)) fail(`--${name}: not a number (${text(name)})`);
+    return value;
+  };
+  const list = (name) =>
+    text(name)
+      .split(',')
+      .map((item) => item.trim())
+      .filter(Boolean);
 
-/** Integrated loudness (LUFS) and sample peak (dBFS) of a file. */
-function measure(file) {
-  // Padded with silence: EBU R128 needs at least 400 ms to measure a short sound.
-  const res = spawnSync(
-    'ffmpeg',
-    ['-nostdin', '-hide_banner', '-i', file, '-af', 'apad=pad_dur=1,ebur128=peak=sample', '-f', 'null', '-'],
-    { encoding: 'utf8' },
-  );
-  if (res.error) throw res.error;
-  if (res.status !== 0) throw new Error(`ffmpeg failed on ${file}:\n${res.stderr}`);
-  // ffmpeg writes its report on stderr.
-  const summary = res.stderr.slice(res.stderr.lastIndexOf('Summary:'));
   return {
-    lufs: Number(/I:\s+(-?[\d.]+) LUFS/.exec(summary)?.[1] ?? -Infinity),
-    peak: Number(/Peak:\s+(-?[\d.]+) dBFS/.exec(summary)?.[1] ?? -Infinity),
+    dir: resolve(text('dir')),
+    credits: text('credits'),
+    maxLufs: number('max-lufs'),
+    music: new Set(list('music')),
+    maxMusicLufs: number('max-music-lufs'),
+    maxPeak: number('max-peak'),
+    extensions: list('ext'),
   };
 }
 
-/** Listed in CREDITS.md, by name or in a range (`card-1.mp3` … `card-4.mp3`). */
-function credited(credits, name) {
-  if (credits.includes(`\`${name}\``)) return true;
-  const m = /^(.*)-(\d+)(\.\w+)$/.exec(name);
-  if (!m) return false;
-  const [, base, n, ext] = m;
-  const file = (x) => `\`${base}-${x}\\${ext}\``;
-  const range = new RegExp(`${file('(\\d+)')} … ${file('(\\d+)')}`).exec(credits);
-  return !!range && Number(range[1]) <= Number(n) && Number(n) <= Number(range[2]);
+// ---------------------------------------------------------------------------
+// Checks
+// ---------------------------------------------------------------------------
+
+/** Integrated loudness (LUFS) and sample peak (dBFS) of a file, measured by ffmpeg. */
+function measure(file) {
+  // Padded with silence: EBU R128 needs at least 400 ms to measure a short sound.
+  const filter = 'apad=pad_dur=1,ebur128=peak=sample';
+  const result = spawnSync('ffmpeg', ['-nostdin', '-hide_banner', '-i', file, '-af', filter, '-f', 'null', '-'], {
+    encoding: 'utf8',
+  });
+  if (result.error) throw result.error;
+  if (result.status !== 0) throw new Error(`ffmpeg failed on ${file}:\n${result.stderr}`);
+
+  // ffmpeg writes its report on stderr; the totals come after "Summary:".
+  const summary = result.stderr.slice(result.stderr.lastIndexOf('Summary:'));
+  const read = (pattern) => Number(pattern.exec(summary)?.[1] ?? -Infinity);
+  return {
+    lufs: read(/I:\s+(-?[\d.]+) LUFS/),
+    peak: read(/Peak:\s+(-?[\d.]+) dBFS/),
+  };
 }
 
-const creditsFile = opt('credits');
-const credits = creditsFile ? readFileSync(resolve(DIR, creditsFile), 'utf8') : null;
-let bad = 0;
-const files = readdirSync(DIR).filter((f) => EXTS.some((e) => f.endsWith(e))).sort();
-if (!files.length) console.warn(`No ${EXTS.join('/')} files in ${DIR}`);
-for (const name of files) {
-  const { lufs, peak } = measure(resolve(DIR, name));
-  const max = MUSIC.has(name) ? MAX_MUSIC_LUFS : MAX_LUFS;
+/** Listed in the credits, by name or in a range such as `card-1.mp3` … `card-4.mp3`. */
+function isCredited(credits, name) {
+  if (credits.includes(`\`${name}\``)) return true;
+
+  const numbered = /^(.*)-(\d+)(\.\w+)$/.exec(name);
+  if (!numbered) return false;
+  const [, base, number, extension] = numbered;
+  const file = (n) => `\`${base}-${n}\\${extension}\``;
+  const range = new RegExp(`${file('(\\d+)')} … ${file('(\\d+)')}`).exec(credits);
+  if (!range) return false;
+  const [, first, last] = range.map(Number);
+  return first <= Number(number) && Number(number) <= last;
+}
+
+/** What's wrong with a file (empty if nothing), and its measures. */
+function checkFile(config, credits, name) {
+  const { lufs, peak } = measure(resolve(config.dir, name));
+  const maxLufs = config.music.has(name) ? config.maxMusicLufs : config.maxLufs;
+
   const problems = [];
-  if (lufs > max) problems.push(`louder than ${max} LUFS`);
-  if (peak > MAX_PEAK_DB) problems.push(`peak over ${MAX_PEAK_DB} dBFS`);
-  if (credits !== null && !credited(credits, name)) problems.push(`missing from ${creditsFile}`);
-  const line = `${name.padEnd(14)} ${lufs.toFixed(1).padStart(6)} LUFS  peak ${peak.toFixed(1).padStart(5)} dBFS`;
-  console.log(problems.length ? `✗ ${line}  ${problems.join(', ')}` : `✓ ${line}`);
-  if (problems.length) bad++;
+  if (lufs > maxLufs) problems.push(`louder than ${maxLufs} LUFS`);
+  if (peak > config.maxPeak) problems.push(`peak over ${config.maxPeak} dBFS`);
+  if (credits !== null && !isCredited(credits, name)) problems.push(`missing from ${config.credits}`);
+  return { lufs, peak, problems };
 }
-if (bad) {
-  console.error(`\n${bad} sound(s) to fix: normalize them as described in CLAUDE.md ("Sounds").`);
-  process.exit(1);
+
+// ---------------------------------------------------------------------------
+// Main
+// ---------------------------------------------------------------------------
+
+function main() {
+  const config = readConfig();
+  const credits = config.credits ? readFileSync(resolve(config.dir, config.credits), 'utf8') : null;
+  const files = readdirSync(config.dir)
+    .filter((file) => config.extensions.some((extension) => file.endsWith(extension)))
+    .sort();
+  if (!files.length) console.warn(`No ${config.extensions.join('/')} files in ${config.dir}`);
+
+  let failed = 0;
+  for (const name of files) {
+    const { lufs, peak, problems } = checkFile(config, credits, name);
+    const measures = `${lufs.toFixed(1).padStart(6)} LUFS  peak ${peak.toFixed(1).padStart(5)} dBFS`;
+    const line = `${name.padEnd(14)} ${measures}`;
+    if (problems.length) {
+      failed++;
+      console.log(`✗ ${line}  ${problems.join(', ')}`);
+    } else {
+      console.log(`✓ ${line}`);
+    }
+  }
+
+  if (failed) {
+    console.error(`\n${failed} sound(s) to fix: normalize them as described in CLAUDE.md ("Sounds").`);
+    process.exit(1);
+  }
 }
+
+main();
