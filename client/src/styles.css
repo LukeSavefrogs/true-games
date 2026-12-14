@@ -543,6 +543,16 @@ main:has(.reactions) { padding-bottom: 5rem; }
 }
 .players li:has(.avatar) { padding-left: 0.35rem; }
 .player-cell { display: inline-flex; align-items: center; gap: 0.5rem; }
+/* Collapsible cards */
+.collapse-toggle {
+  display: flex; align-items: center; justify-content: space-between; gap: 0.6rem; width: 100%;
+  padding: 0; border: 0; background: none; font-weight: inherit; text-align: left;
+}
+.collapse-title { display: flex; align-items: center; gap: 0.4rem; flex-wrap: wrap; }
+.collapse-chevron { color: var(--muted); transition: transform 0.2s; }
+.collapsible.collapsed .collapse-chevron { transform: rotate(-90deg); }
+.collapsible-body[hidden] { display: none; }
+
 .avatar-section h2 { margin: 0; }
 .avatar-picker { display: grid; grid-template-columns: repeat(auto-fill, minmax(92px, 1fr)); gap: 0.6rem; }
 .avatar-option {
