@@ -11,7 +11,7 @@ export function ScopaOnline({ room, me, sendMove }: OnlineGameProps) {
 }
 
 function ScopaOnlineGame({ view, room, me, sendMove }: OnlineGameProps & { view: ScopaView }) {
-  const summary = useSummary(view.summary, view.winner !== null);
+  const summary = useSummary(view.summary, view.winner !== null, view.winner !== null);
   const nameOf = (id: string) => room.players.find((p) => p.id === id)?.name ?? '?';
   const name = (seat: number) => nameOf(view.players[seat]);
   const current = scopaCurrent(view);

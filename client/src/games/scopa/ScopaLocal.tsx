@@ -80,7 +80,7 @@ function ScopaLocalGame({ ids, rules, vsCpu, onChange }: GameProps) {
   const viewer = vsCpu ? 'tu' : (current ?? revealed ?? state.players[0]);
   const view = scopaView(state, viewer);
   const finished = state.winner !== null;
-  const summary = useSummary(view.summary, true);
+  const summary = useSummary(view.summary, true, finished);
   const covered = !vsCpu && !finished && current !== revealed;
   const settling = useTurnGap(view.turn);
 
