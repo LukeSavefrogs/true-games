@@ -640,7 +640,7 @@ export function burracoCpuMove(s: BurracoState, seat: number): BurracoMove {
       if (canAttach(m, c) && ok(move)) return move;
     }
   }
-  if (hand.length > 5 || s.took[team]) {
+  if (hand.length <= 4 || s.took[team]) {
     for (const cards of wildMelds(hand)) {
       const move: BurracoMove = { type: 'meld', cards: cards.map((c) => c.id) };
       if (ok(move)) return move;
