@@ -172,6 +172,8 @@ export function CardMotion({ trigger, reset, from, to, extra, className = '', ch
       const old = before.get(key);
       if (old) {
         const sameZone = old.zone === s.zone;
+        // Inside a zone only a move reflows the cards: anything else (hover, selection) stays put.
+        if (sameZone && !moved) return;
         const dist = sameZone ? Math.hypot(s.zx - old.zx, s.zy - old.zy) : Math.hypot(s.x - old.x, s.y - old.y);
         if (dist < (sameZone ? NUDGE_PX : 2)) return;
         // Inside a zone, the zone itself may have moved: start from the same offset.
