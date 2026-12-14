@@ -1,6 +1,6 @@
 import { t, ph } from '@lingui/core/macro';
 import { BATTLESHIP_FLEET, BATTLESHIP_SIZE, type BattleshipSea, type BattleshipSeaShip } from '@veroplay/shared';
-import { ShipShape, WatercolorFilter, useSvgId } from './ShipShape';
+import { ShipShape } from './ShipShape';
 
 const N = BATTLESHIP_SIZE;
 export const COLS = 'ABCDEFGHIJ';
@@ -63,14 +63,10 @@ function landStyle(land: boolean[], cell: number) {
 
 /** A coral cross painted over a hit. */
 function HitMark({ cell, last }: { cell: number; last: boolean }) {
-  const filter = useSvgId();
   return (
     <span className={`bs-mark ${last ? 'last' : ''}`} style={at(cell)} aria-hidden>
       <svg viewBox="0 0 100 100">
-        <defs>
-          <WatercolorFilter id={filter} seed={cell} scale={6} />
-        </defs>
-        <g filter={`url(#${filter})`}>
+        <g>
           <path className="bs-hit-paint" d="M 14 22 Q 18 12 27 16 L 86 74 Q 90 84 79 86 L 18 30 Q 12 27 14 22 Z" />
           <path className="bs-hit-paint" d="M 80 14 Q 89 16 86 26 L 28 84 Q 19 90 15 81 L 74 18 Q 76 14 80 14 Z" />
         </g>

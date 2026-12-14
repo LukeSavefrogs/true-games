@@ -1,5 +1,3 @@
-import { useId } from 'react';
-
 /**
  * Top view of a warship, bow on the left (or on top when vertical), painted in
  * watercolor and ink: one drawing for each ship of the fleet, by its position in
@@ -147,28 +145,7 @@ function Details({ kind, L }: { kind: Kind; L: number }) {
   }
 }
 
-/** Soft, slightly wobbly edges and a light grain, as paint on paper. */
-export function WatercolorFilter({ id, seed = 1, scale = 4 }: { id: string; seed?: number; scale?: number }) {
-  return (
-    <filter id={id} x="-8%" y="-20%" width="116%" height="140%">
-      <feTurbulence type="fractalNoise" baseFrequency="0.035" numOctaves={2} seed={seed} result="wobble" />
-      <feDisplacementMap in="SourceGraphic" in2="wobble" scale={scale} xChannelSelector="R" yChannelSelector="G" result="paint" />
-      <feTurbulence type="fractalNoise" baseFrequency="0.5" numOctaves={2} seed={seed + 7} result="grain" />
-      <feColorMatrix in="grain" values="0 0 0 0 0.25  0 0 0 0 0.22  0 0 0 0 0.3  0 0 0 0.45 -0.12" result="dots" />
-      <feComposite in="dots" in2="paint" operator="in" result="granulation" />
-      <feMerge>
-        <feMergeNode in="paint" />
-        <feMergeNode in="granulation" />
-      </feMerge>
-    </filter>
-  );
-}
-
-/** An id usable in `url(#…)`: React's ids may hold characters that need escaping. */
-export const useSvgId = () => `bs${useId().replace(/[^a-zA-Z0-9_-]/g, '')}`;
-
 export function ShipShape({ index, size, vertical = false }: { index: number; size: number; vertical?: boolean }) {
-  const filter = useSvgId();
   const kind = KINDS[index] ?? 'destroyer';
   const L = size * 100;
   const outline = kind === 'submarine' ? submarineHull(L) : hull(L, WIDTH[kind], kind === 'carrier' ? L * 0.12 : L * 0.24);
@@ -179,12 +156,11 @@ export function ShipShape({ index, size, vertical = false }: { index: number; si
       preserveAspectRatio="none"
       aria-hidden
     >
-      <defs>
-        <WatercolorFilter id={filter} seed={index + 1} />
-      </defs>
       {/* Rotated a quarter turn: x along the ship becomes y, the bow goes on top. */}
       <g transform={vertical ? 'translate(100 0) rotate(90)' : undefined}>
-        <g filter={`url(#${filter})`}>
+        {/* A soft shadow on the water, drawn rather than filtered: filters repaint on every scroll. */}
+        <path className="bs-shadow" d={outline} transform="translate(0 7)" />
+        <g>
           {/* The coral rim shows around the hull, as a boot topping. */}
           <path className="bs-rim" d={outline} />
           <path className="bs-hull" d={outline} transform={`translate(0 50) scale(1 0.88) translate(0 -50)`} />

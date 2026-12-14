@@ -2575,31 +2575,31 @@ msgstr "Clear"
 msgid "Conferma la flotta"
 msgstr "Confirm the fleet"
 
-#: src/games/battleship/SeaGrid.tsx:121
+#: src/games/battleship/SeaGrid.tsx:117
 msgid "terraferma"
 msgstr "land"
 
-#: src/games/battleship/SeaGrid.tsx:124
+#: src/games/battleship/SeaGrid.tsx:120
 msgid "affondata"
 msgstr "sunk"
 
-#: src/games/battleship/SeaGrid.tsx:125
+#: src/games/battleship/SeaGrid.tsx:121
 msgid "colpito"
 msgstr "hit"
 
-#: src/games/battleship/SeaGrid.tsx:127
+#: src/games/battleship/SeaGrid.tsx:123
 msgid "acqua"
 msgstr "miss"
 
-#: src/games/battleship/SeaGrid.tsx:129
+#: src/games/battleship/SeaGrid.tsx:125
 msgid "nave"
 msgstr "ship"
 
-#: src/games/battleship/SeaGrid.tsx:131
+#: src/games/battleship/SeaGrid.tsx:127
 msgid "{name}: {state}"
 msgstr "{name}: {state}"
 
-#: src/games/battleship/SeaGrid.tsx:168
+#: src/games/battleship/SeaGrid.tsx:164
 msgid "Navi rimaste: {n}"
 msgstr "Ships left: {n}"
 
