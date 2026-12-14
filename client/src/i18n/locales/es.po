@@ -2238,19 +2238,19 @@ msgstr "Completa una misión"
 
 #: src/games/airhockey/AirHockeyLocal.tsx:23
 #: src/games/kaboo/KabooLocal.tsx:25
-#: src/games/snake/SnakeLocal.tsx:32
+#: src/games/snake/SnakeLocal.tsx:33
 msgid "Facile"
 msgstr "Fácil"
 
 #: src/games/airhockey/AirHockeyLocal.tsx:24
 #: src/games/kaboo/KabooLocal.tsx:25
-#: src/games/snake/SnakeLocal.tsx:33
+#: src/games/snake/SnakeLocal.tsx:34
 msgid "Medio"
 msgstr "Medio"
 
 #: src/games/airhockey/AirHockeyLocal.tsx:25
 #: src/games/kaboo/KabooLocal.tsx:25
-#: src/games/snake/SnakeLocal.tsx:34
+#: src/games/snake/SnakeLocal.tsx:35
 msgid "Difficile"
 msgstr "Difícil"
 
@@ -2278,7 +2278,7 @@ msgstr "Dificultad"
 #: src/games/hangman/HangmanLocal.tsx:38
 #: src/games/memory/MemoryLocal.tsx:60
 #: src/games/rps/RpsLocal.tsx:25
-#: src/games/snake/SnakeLocal.tsx:94
+#: src/games/snake/SnakeLocal.tsx:95
 msgid "Inizia"
 msgstr "Empezar"
 
@@ -4277,7 +4277,7 @@ msgid "Tavolo vuoto"
 msgstr "Mesa vacía"
 
 #: src/games/rubamazzo/RubamazzoTable.tsx:260
-#: src/games/snake/SnakeLocal.tsx:271
+#: src/games/snake/SnakeLocal.tsx:272
 msgid "Partita finita"
 msgstr "Partida terminada"
 
@@ -4799,98 +4799,98 @@ msgstr "Puntos: más de 20 cartas, más de 5 oros, siete de oros, primera (hace 
 msgid "Punti: più di 20 carte, più di 5 denari, settebello, primiera (serve almeno una carta per seme) e ogni scopa. Vince chi arriva per primo a {target}; se si è pari si continua."
 msgstr "Puntos: más de 20 cartas, más de 5 oros, siete de oros, primera (hace falta al menos una carta de cada palo) y cada escoba. Gana quien llega primero a {target}; si hay empate, se sigue jugando."
 
-#: src/games/snake/SnakeLocal.tsx:31
+#: src/games/snake/SnakeLocal.tsx:32
 msgid "Classica"
 msgstr "Clásica"
 
-#: src/games/snake/SnakeLocal.tsx:38
+#: src/games/snake/SnakeLocal.tsx:39
 msgid "Si parte piano e il serpente accelera a ogni frutto."
 msgstr "Empieza despacio y la serpiente acelera con cada fruta."
 
-#: src/games/snake/SnakeLocal.tsx:39
+#: src/games/snake/SnakeLocal.tsx:40
 msgid "Velocità lenta e costante per tutta la partita."
 msgstr "Velocidad lenta y constante durante toda la partida."
 
-#: src/games/snake/SnakeLocal.tsx:40
+#: src/games/snake/SnakeLocal.tsx:41
 msgid "Velocità media e costante per tutta la partita."
 msgstr "Velocidad media y constante durante toda la partida."
 
-#: src/games/snake/SnakeLocal.tsx:41
+#: src/games/snake/SnakeLocal.tsx:42
 msgid "Velocità alta e costante per tutta la partita."
 msgstr "Velocidad alta y constante durante toda la partida."
 
-#: src/games/snake/SnakeLocal.tsx:78
+#: src/games/snake/SnakeLocal.tsx:79
 msgid "Partita in solitaria"
 msgstr "Partida en solitario"
 
-#: src/games/snake/SnakeLocal.tsx:79
 #: src/games/snake/SnakeLocal.tsx:80
+#: src/games/snake/SnakeLocal.tsx:81
 msgid "Velocità"
 msgstr "Velocidad"
 
-#: src/games/snake/SnakeLocal.tsx:88
-#: src/games/snake/SnakeLocal.tsx:106
+#: src/games/snake/SnakeLocal.tsx:89
+#: src/games/snake/SnakeLocal.tsx:107
 msgid "Comandi"
 msgstr "Controles"
 
-#: src/games/snake/SnakeLocal.tsx:104
+#: src/games/snake/SnakeLocal.tsx:105
 msgid "Swipe"
 msgstr "Deslizar"
 
-#: src/games/snake/SnakeLocal.tsx:104
+#: src/games/snake/SnakeLocal.tsx:105
 msgid "Tasti"
 msgstr "Botones"
 
-#: src/games/snake/SnakeLocal.tsx:251
+#: src/games/snake/SnakeLocal.tsx:252
 msgid "Frutta"
 msgstr "Fruta"
 
-#: src/games/snake/SnakeLocal.tsx:254
+#: src/games/snake/SnakeLocal.tsx:255
 msgid "Record"
 msgstr "Récord"
 
-#: src/games/snake/SnakeLocal.tsx:271
+#: src/games/snake/SnakeLocal.tsx:272
 msgid "Nuovo record!"
 msgstr "¡Nuevo récord!"
 
 #. placeholder {0}: state.eaten
-#: src/games/snake/SnakeLocal.tsx:272
+#: src/games/snake/SnakeLocal.tsx:273
 msgid "{0, plural, one {Hai mangiato # frutto} other {Hai mangiato # frutti}}"
 msgstr "{0, plural, one {Has comido # fruta} other {Has comido # frutas}}"
 
-#: src/games/snake/SnakeLocal.tsx:276
+#: src/games/snake/SnakeLocal.tsx:277
 msgid "Cambia velocità"
 msgstr "Cambiar velocidad"
 
-#: src/games/snake/SnakeLocal.tsx:285
+#: src/games/snake/SnakeLocal.tsx:286
 msgid "Direzione"
 msgstr "Dirección"
 
-#: src/games/snake/SnakeLocal.tsx:286
+#: src/games/snake/SnakeLocal.tsx:287
 msgid "Su"
 msgstr "Arriba"
 
-#: src/games/snake/SnakeLocal.tsx:287
+#: src/games/snake/SnakeLocal.tsx:288
 msgid "Sinistra"
 msgstr "Izquierda"
 
-#: src/games/snake/SnakeLocal.tsx:288
+#: src/games/snake/SnakeLocal.tsx:289
 msgid "Destra"
 msgstr "Derecha"
 
-#: src/games/snake/SnakeLocal.tsx:289
+#: src/games/snake/SnakeLocal.tsx:290
 msgid "Giù"
 msgstr "Abajo"
 
-#: src/games/snake/SnakeLocal.tsx:296
+#: src/games/snake/SnakeLocal.tsx:297
 msgid "1 giocatore · Punti solo con le missioni"
 msgstr "1 jugador · Puntos solo con las misiones"
 
-#: src/games/snake/SnakeLocal.tsx:298
+#: src/games/snake/SnakeLocal.tsx:299
 msgid "Scorri sull'arena o usa le frecce per partire"
 msgstr "Desliza sobre la arena o usa las flechas para empezar"
 
-#: src/games/snake/SnakeLocal.tsx:299
+#: src/games/snake/SnakeLocal.tsx:300
 msgid "Premi una freccia per partire"
 msgstr "Pulsa una flecha para empezar"
 
@@ -4931,8 +4931,8 @@ msgid "La testa sbatte contro il bordo: partita finita."
 msgstr "La cabeza choca con el borde: fin de la partida."
 
 #: src/games/snake/SnakeRules.tsx:83
-msgid "Dal {SNAKE_WRAP_AFTER}° frutto mangiato in poi i bordi si possono attraversare: il serpente esce da un lato e rientra da quello opposto, con la stessa direzione e la stessa velocità. Da quel momento si perde solo se la testa urta il corpo del serpente. Durante la partita non compare nessun avviso: il contatore della frutta dice a che punto sei."
-msgstr "A partir de la {SNAKE_WRAP_AFTER}.ª fruta comida los bordes se pueden atravesar: la serpiente sale por un lado y vuelve a entrar por el opuesto, con la misma dirección y la misma velocidad. Desde ese momento solo se pierde si la cabeza choca con el cuerpo de la serpiente. Durante la partida no aparece ningún aviso: el contador de fruta te dice por dónde vas."
+msgid "Dal {SNAKE_WRAP_AFTER}° frutto mangiato in poi i bordi si possono attraversare: il serpente esce da un lato e rientra da quello opposto, con la stessa direzione e la stessa velocità. Da quel momento si perde solo se la testa urta il corpo del serpente. Non compare nessun avviso: il bordo dell'arena diventa piano piano tratteggiato."
+msgstr "A partir de la {SNAKE_WRAP_AFTER}.ª fruta comida los bordes se pueden atravesar: la serpiente sale por un lado y vuelve a entrar por el opuesto, con la misma dirección y la misma velocidad. Desde ese momento solo se pierde si la cabeza choca con el cuerpo de la serpiente. No aparece ningún aviso: el borde de la arena se vuelve poco a poco discontinuo."
 
 #: src/games/snake/SnakeRules.tsx:90
 msgid "Dal {SNAKE_WRAP_AFTER}° frutto la testa esce da destra e rientra da sinistra."

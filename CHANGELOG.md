@@ -22,8 +22,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 - Snake: from the 25th fruit eaten the walls are no longer deadly, the
   snake goes through them and comes back in on the opposite side; from
-  then on you lose only by hitting its own body. No notice appears in
-  the game, the rules explain it.
+  then on you lose only by hitting its own body. No notice appears: the
+  frame of the arena slowly turns dashed.
 
 ## [0.2.0] - 2026-12-14
 
