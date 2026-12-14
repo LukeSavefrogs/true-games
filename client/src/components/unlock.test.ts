@@ -56,6 +56,9 @@ describe('missionText', () => {
     expect(missionText({ kind: 'soloBest', gameId: 'snake', count: 30, level: 'hard' })).toBe(
       'Snake: mangia 30 frutti in una partita (Difficile)',
     );
+    expect(missionText({ kind: 'soloGames', gameId: 'sudoku', count: 10, won: true, minLevel: 'medium' })).toBe(
+      'Sudoku: vinci 10 partite (Medio o superiore)',
+    );
     i18n.activate('en');
     expect(missionText({ kind: 'soloPlaytime', gameId: 'snake', minutes: 120 })).toBe('Snake: play for 2 hours');
   });
