@@ -87,7 +87,8 @@ e questo progetto segue il [Versionamento Semantico](https://semver.org/lang/it/
   doppio clic) su una nave, o il pulsante dell'orientamento dopo averla
   scelta, la ruota anche quando è già sulla griglia. Una nave che non ci
   sta scivola nel posto libero più vicino o, se non c'è, trema con un bordo
-  rosso. La nave scelta è evidenziata sulla griglia.
+  rosso. La nave scelta è evidenziata sulla griglia. Da tastiera, le
+  frecce spostano una nave e R la ruota.
 - Battaglia Navale: nuova grafica ad acquerello. Mare con velature
   azzurre e righe a inchiostro in una cornice dipinta rosa antico (mare
   avversario) o lavanda (la tua flotta), isole di sabbia con cespugli,

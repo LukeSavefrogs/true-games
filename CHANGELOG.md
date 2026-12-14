@@ -83,7 +83,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   or the orientation button after selecting it, rotates it, even once
   placed. A ship that doesn't fit slides to the nearest free spot or, if
   there is none, shakes with a red outline. The selected ship is outlined
-  on the grid.
+  on the grid. With a keyboard, the arrows move a ship and R rotates it.
 - Battaglia Navale: watercolor restyle. Aqua sea washes with ink grid
   lines in a rose (enemy sea) or lavender (your fleet) brushed frame,
   sandy islands with shrubs, ships painted in slate, cream and coral,
