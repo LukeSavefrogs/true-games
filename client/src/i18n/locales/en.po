@@ -4273,7 +4273,7 @@ msgid "Tavolo vuoto"
 msgstr "Empty table"
 
 #: src/games/rubamazzo/RubamazzoTable.tsx:260
-#: src/games/snake/SnakeLocal.tsx:271
+#: src/games/snake/SnakeLocal.tsx:273
 msgid "Partita finita"
 msgstr "Game over"
 
@@ -4837,56 +4837,56 @@ msgstr "Swipe"
 msgid "Tasti"
 msgstr "Buttons"
 
-#: src/games/snake/SnakeLocal.tsx:251
+#: src/games/snake/SnakeLocal.tsx:253
 msgid "Frutta"
 msgstr "Fruit"
 
-#: src/games/snake/SnakeLocal.tsx:254
+#: src/games/snake/SnakeLocal.tsx:256
 msgid "Record"
 msgstr "Record"
 
-#: src/games/snake/SnakeLocal.tsx:271
+#: src/games/snake/SnakeLocal.tsx:273
 msgid "Nuovo record!"
 msgstr "New record!"
 
 #. placeholder {0}: state.eaten
-#: src/games/snake/SnakeLocal.tsx:272
+#: src/games/snake/SnakeLocal.tsx:274
 msgid "{0, plural, one {Hai mangiato # frutto} other {Hai mangiato # frutti}}"
 msgstr "{0, plural, one {You ate # fruit} other {You ate # fruits}}"
 
-#: src/games/snake/SnakeLocal.tsx:276
+#: src/games/snake/SnakeLocal.tsx:278
 msgid "Cambia velocità"
 msgstr "Change speed"
 
-#: src/games/snake/SnakeLocal.tsx:285
+#: src/games/snake/SnakeLocal.tsx:287
 msgid "Direzione"
 msgstr "Direction"
 
-#: src/games/snake/SnakeLocal.tsx:286
+#: src/games/snake/SnakeLocal.tsx:288
 msgid "Su"
 msgstr "Up"
 
-#: src/games/snake/SnakeLocal.tsx:287
+#: src/games/snake/SnakeLocal.tsx:289
 msgid "Sinistra"
 msgstr "Left"
 
-#: src/games/snake/SnakeLocal.tsx:288
+#: src/games/snake/SnakeLocal.tsx:290
 msgid "Destra"
 msgstr "Right"
 
-#: src/games/snake/SnakeLocal.tsx:289
+#: src/games/snake/SnakeLocal.tsx:291
 msgid "Giù"
 msgstr "Down"
 
-#: src/games/snake/SnakeLocal.tsx:296
+#: src/games/snake/SnakeLocal.tsx:298
 msgid "1 giocatore · Punti solo con le missioni"
 msgstr "1 player · Points only from missions"
 
-#: src/games/snake/SnakeLocal.tsx:298
+#: src/games/snake/SnakeLocal.tsx:300
 msgid "Scorri sull'arena o usa le frecce per partire"
 msgstr "Swipe on the arena or use the arrow keys to start"
 
-#: src/games/snake/SnakeLocal.tsx:299
+#: src/games/snake/SnakeLocal.tsx:301
 msgid "Premi una freccia per partire"
 msgstr "Press an arrow to start"
 
