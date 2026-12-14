@@ -222,4 +222,6 @@ export interface ServerToClient {
   'session:confirmed': () => void;
   /** After a fallback, the token turned out to be an account's: reconnect. */
   'session:stale': () => void;
+  /** The server is shutting down for an update: rooms are saved, reconnect to find them again. */
+  'server:restarting': () => void;
 }

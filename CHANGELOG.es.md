@@ -27,6 +27,10 @@ y este proyecto sigue el [Versionado Semántico](https://semver.org/lang/es/spec
   única o a 50 o 100 puntos, con o sin tiempo por jugada. La última
   mano, con las fichas de todos, está en el botón "Detalles" de la
   pantalla final.
+- Las partidas en curso sobreviven a las actualizaciones del servidor:
+  el servidor guarda las salas al detenerse y el nuevo las restaura,
+  mientras los jugadores ven "Actualización del servidor: la partida se
+  reanuda en breve…" y vuelven solos a su sitio.
 - Misiones individuales ligadas a una dificultad, con recompensas
   mayores: Sudokus resueltos en Medio o superior, Difícil o superior y
   Master, partidas y mejor puntuación en Snake a velocidad Medio o

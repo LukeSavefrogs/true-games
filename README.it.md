@@ -227,6 +227,8 @@ Con Turso il token di destinazione va in `TO_AUTH_TOKEN` (quello di origine in `
 
 Sul piano gratuito il servizio si addormenta dopo un periodo senza visite: il primo accesso successivo impiega circa un minuto.
 
+Le partite in corso sopravvivono a un deploy. Al `SIGTERM` (che Render manda al vecchio server quando il nuovo ha preso il traffico) il server smette di accettare mosse, salva ogni stanza nella tabella `room_snapshots` e chiude le connessioni; i client si riconnettono da soli e intanto mostrano "aggiornamento del server". Il nuovo server ripristina le stanze all'avvio e, visto che durante un deploy parte prima che il vecchio si fermi, anche quando un giocatore si connette nei suoi primi 10 minuti (poi cancella le righe; le stanze salvate più di 30 minuti prima vengono scartate). I giocatori ritrovano il loro posto come dopo una disconnessione, e i tempi limite lasciano almeno 20 secondi per riconnettersi. Un crash o un `SIGKILL` fanno ancora perdere le partite. Il container avvia `tsx` direttamente, non tramite npm, che non inoltra il `SIGTERM`.
+
 Ogni pull request ha un'anteprima su Render con un database SQLite temporaneo (`/tmp/veroplay-preview.db`), che sparisce con l'istanza: i dati di prova non finiscono mai nel database di produzione. Il server lo garantisce anche da sé: con `ENVIRONMENT=preview` ignora `DATABASE_URL`.
 
 La variabile `ENVIRONMENT` vale `production` (default) o `preview`. Le anteprime delle pull request sono sempre `preview`, anche se ereditano `ENVIRONMENT=production` dal servizio principale: il server lo deduce da `IS_PULL_REQUEST=true`, che Render imposta su di esse. Nel codice si legge da `server/src/env.ts`.

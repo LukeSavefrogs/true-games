@@ -41,6 +41,8 @@ const GRACE_PLAYING_MS = 10 * 60_000;
 const MAX_GAME_SECONDS = 2 * 60 * 60;
 /** Leeway on the reaction cooldown, for network delays (the client waits the full time). */
 const REACTION_SLACK_MS = 500;
+/** After a restart, time limits wait at least this long: players need to reconnect first. */
+const RESUME_GRACE_MS = 20_000;
 
 /** Outcome and points of a participant in a finished game. */
 export interface Award {
@@ -58,8 +60,18 @@ export class GameClock {
   private lastAt = 0;
 
   start(now = Date.now()) {
-    this.activeMs = 0;
+    this.resume(0, now);
+  }
+
+  /** Goes on from `activeMs` already played (a game restored after a restart). */
+  resume(activeMs: number, now = Date.now()) {
+    this.activeMs = activeMs;
     this.lastAt = now;
+  }
+
+  /** Active time so far, to save the game. */
+  get ms() {
+    return this.activeMs;
   }
 
   /** A move was played. */
@@ -96,6 +108,26 @@ interface RoomMarathon extends Marathon {
 /** Guests: no avatar, title or frame. */
 const NO_LOOK: PlayerLook = { avatar: null, title: null, frame: null };
 
+/**
+ * A room saved when the server shuts down (e.g. a deploy), to be restored
+ * by the next one. Plain JSON: game states are plain data.
+ */
+export interface RoomSnapshot {
+  code: string;
+  gameId: GameId;
+  hostId: PlayerId;
+  players: (PlayerLook & { id: PlayerId; name: string })[];
+  status: RoomStatus;
+  state: unknown;
+  result: GameResult | null;
+  awarded: Record<PlayerId, number> | null;
+  round: number;
+  activeMs: number;
+  options: unknown;
+  partners: [PlayerId, PlayerId][];
+  marathon: RoomMarathon | null;
+}
+
 interface Player extends PlayerLook {
   id: PlayerId;
   name: string;
@@ -122,6 +154,8 @@ export class Room {
   movedAt = 0;
   /** A real-time game standing still while a player is disconnected. */
   paused = false;
+  /** Restored after a restart: time limits don't expire before this. */
+  resumeAt = 0;
   options;
   /** Pending invites from friends: invitee -> who invited them. */
   invites = new Map<PlayerId, { from: PlayerId; team: boolean }>();
@@ -167,6 +201,24 @@ export class Room {
     return this.players.find((p) => p.id === id);
   }
 
+  snapshot(): RoomSnapshot {
+    return {
+      code: this.code,
+      gameId: this.gameId,
+      hostId: this.hostId,
+      players: this.players.map(({ id, name, avatar, title, frame }) => ({ id, name, avatar, title, frame })),
+      status: this.status,
+      state: this.state,
+      result: this.result,
+      awarded: this.awarded,
+      round: this.round,
+      activeMs: this.clock.ms,
+      options: this.options,
+      partners: this.partners,
+      marathon: this.marathon,
+    };
+  }
+
   /** Room view for a player (null = spectator). */
   view(viewer: PlayerId | null): RoomView {
     const { playerView } = this.game;
@@ -208,6 +260,9 @@ function marathonView(m: RoomMarathon): { winner: PlayerId | null; bonus: number
   return outcome && { winner: outcome.winner, bonus: outcome.winner ? marathonBonus(m.length, m.results.length, m.seconds) : 0 };
 }
 
+/** Refusal while the server shuts down: the next one takes over in a moment. */
+const UPDATING = msg('Server in aggiornamento, riprova tra poco');
+
 export type Result<T> = { ok: true; value: T } | { ok: false; error: string };
 const ok = <T>(value: T): Result<T> => ({ ok: true, value });
 const fail = <T>(error: string): Result<T> => ({ ok: false, error });
@@ -236,11 +291,73 @@ export class Lobby {
   private rooms = new Map<string, Room>();
   private playerRoom = new Map<PlayerId, Room>();
   private spectatorRoom = new Map<string, Room>(); // socket id -> room
+  /** Shutting down: rooms are saved and nothing may change them any more. */
+  private frozen = false;
 
   constructor(private hooks: LobbyHooks) {}
 
   roomOf(playerId: PlayerId) {
     return this.playerRoom.get(playerId);
+  }
+
+  has(code: unknown) {
+    return typeof code === 'string' && this.rooms.has(code.trim().toUpperCase());
+  }
+
+  /**
+   * Stops every room for a shutdown (timers off, changes refused) and
+   * returns them, to be saved and restored by the next server.
+   */
+  freeze(): RoomSnapshot[] {
+    this.frozen = true;
+    for (const room of this.rooms.values()) {
+      clearTimeout(room.deadline);
+      room.deadline = undefined;
+      for (const p of room.players) {
+        clearTimeout(p.timer);
+        p.timer = undefined;
+      }
+    }
+    return [...this.rooms.values()].map((room) => room.snapshot());
+  }
+
+  /**
+   * Brings back a room saved by a previous server. Its players are away
+   * until they reconnect, as after a disconnection. Refused (false) if the
+   * code is already in use here, or one of its players is in a game here.
+   * A player only waiting in another room (e.g. opened during the deploy)
+   * leaves it: the game in progress comes first.
+   */
+  restore(s: RoomSnapshot, now = Date.now()): boolean {
+    if (this.frozen || !isGameId(s.gameId) || s.players.length === 0 || this.rooms.has(s.code)) return false;
+    if (s.players.some((p) => this.playerRoom.get(p.id)?.status === 'playing')) return false;
+    const room = new Room(s.code, s.gameId, s.hostId);
+    room.players = s.players.map((p) => ({ ...p, socketId: null }));
+    room.status = s.status;
+    room.state = s.state;
+    room.result = s.result;
+    room.awarded = s.awarded;
+    room.round = s.round;
+    room.options = cleanOptions(room.game.options, s.options);
+    room.partners = s.partners;
+    room.marathon = s.marathon;
+    try {
+      // A state the rules no longer understand (they changed in the update): drop it.
+      if (room.state !== null) room.game.result(room.state);
+    } catch {
+      return false;
+    }
+    for (const p of s.players) this.leave(p.id);
+    room.clock.resume(s.activeMs, now);
+    room.movedAt = now;
+    room.resumeAt = now + RESUME_GRACE_MS;
+    this.rooms.set(room.code, room);
+    for (const p of room.players) {
+      this.playerRoom.set(p.id, room);
+      this.away(room, p);
+    }
+    this.arm(room);
+    return true;
   }
 
   /** Refuses to pull a player out of a game they are playing. */
@@ -257,6 +374,7 @@ export class Lobby {
       gameId = marathonGames()[0];
     }
     if (!isGameId(gameId)) return fail(msg('Gioco sconosciuto'));
+    if (this.frozen) return fail(UPDATING);
     const busy = this.busy(playerId);
     if (busy) return fail(busy);
     this.leave(playerId);
@@ -273,6 +391,7 @@ export class Lobby {
     if (typeof code !== 'string') return fail(msg('Codice non valido'));
     const room = this.rooms.get(code.trim().toUpperCase());
     if (!room) return fail(msg('Stanza non trovata'));
+    if (this.frozen) return fail(UPDATING);
 
     const existing = room.player(playerId);
     if (existing) {
@@ -312,6 +431,7 @@ export class Lobby {
   }
 
   leave(playerId: PlayerId) {
+    if (this.frozen) return;
     const room = this.playerRoom.get(playerId);
     if (room) this.removePlayer(room, playerId);
   }
@@ -321,6 +441,7 @@ export class Lobby {
    * will play as partners. Whether they are friends is checked by the caller.
    */
   invite(from: PlayerId, to: PlayerId, team = false): Result<Room> {
+    if (this.frozen) return fail(UPDATING);
     const room = this.playerRoom.get(from);
     if (!room) return fail(msg('Non sei in una stanza'));
     if (room.status === 'playing') return fail(msg('Partita già in corso'));
@@ -340,6 +461,7 @@ export class Lobby {
   }
 
   setOptions(playerId: PlayerId, raw: unknown): string | null {
+    if (this.frozen) return UPDATING;
     const room = this.playerRoom.get(playerId);
     if (!room) return msg('Non sei in una stanza');
     if (room.hostId !== playerId) return msg("Solo l'host può cambiare le regole");
@@ -357,6 +479,7 @@ export class Lobby {
    * its rules (`options`, untrusted): the standard ones where missing.
    */
   pick(playerId: PlayerId, gameId: unknown, options?: unknown): string | null {
+    if (this.frozen) return UPDATING;
     const room = this.playerRoom.get(playerId);
     if (!room) return msg('Non sei in una stanza');
     const m = room.marathon;
@@ -376,6 +499,7 @@ export class Lobby {
   }
 
   start(playerId: PlayerId): string | null {
+    if (this.frozen) return UPDATING;
     const room = this.playerRoom.get(playerId);
     if (!room) return msg('Non sei in una stanza');
     if (room.status === 'playing') return msg('Partita già in corso');
@@ -426,6 +550,7 @@ export class Lobby {
   }
 
   move(playerId: PlayerId, move: unknown): string | null {
+    if (this.frozen) return UPDATING;
     const room = this.playerRoom.get(playerId);
     if (!room || room.status !== 'playing') return msg('Nessuna partita in corso');
     const check = room.game.checkMove(room.state, move, playerId);
@@ -485,12 +610,12 @@ export class Lobby {
     // A time limit passing isn't a move: it doesn't count as active time.
     room.deadline = setTimeout(() => {
       room.deadline = undefined;
-      if (room.status !== 'playing' || !this.rooms.has(room.code)) return;
+      if (this.frozen || room.status !== 'playing' || !this.rooms.has(room.code)) return;
       const now = Date.now();
       if (room.game.realtime && this.idle(room, now)) return;
       room.state = expire(room.state, now);
       this.settle(room);
-    }, Math.max(0, at - Date.now()));
+    }, Math.max(0, at - Date.now(), room.resumeAt - Date.now()));
   }
 
   /**
@@ -528,6 +653,7 @@ export class Lobby {
   }
 
   connect(playerId: PlayerId, socketId: string): Room | undefined {
+    if (this.frozen) return undefined;
     const room = this.playerRoom.get(playerId);
     const p = room?.player(playerId);
     if (!room || !p) return undefined;
@@ -539,14 +665,20 @@ export class Lobby {
   disconnect(playerId: PlayerId, socketId: string) {
     const room = this.playerRoom.get(playerId);
     const p = room?.player(playerId);
-    if (!room || !p || p.socketId !== socketId) return;
+    if (this.frozen || !room || !p || p.socketId !== socketId) return;
     p.socketId = null;
+    this.away(room, p);
+    this.hooks.changed(room);
+  }
+
+  /** A disconnected player keeps their seat for a while. */
+  private away(room: Room, p: Player) {
     // A marathon under way waits as long as a game: leaving would wipe it out.
     const m = room.marathon;
     const busy = room.status === 'playing' || (!!m && m.picks.length > 0 && !marathonOutcome(m));
     const delay = busy ? GRACE_PLAYING_MS : GRACE_MS;
-    p.timer = setTimeout(() => this.removePlayer(room, playerId), delay);
-    this.hooks.changed(room);
+    clearTimeout(p.timer);
+    p.timer = setTimeout(() => this.removePlayer(room, p.id), delay);
   }
 
   private attach(p: Player, socketId: string) {

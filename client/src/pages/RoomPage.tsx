@@ -46,7 +46,7 @@ export function RoomPage() {
 function Room({ code, name, changeName }: { code: string; name: string; changeName?: () => void }) {
   const navigate = useNavigate();
   const account = useAccount();
-  const { room, me, error, connected, reactions, start, sendMove, streamMove, setOptions, react, pick } = useRoom(code, name);
+  const { room, me, error, connected, updating, reactions, start, sendMove, streamMove, setOptions, react, pick } = useRoom(code, name);
   const [copied, setCopied] = useState(false);
   const playing = !!me && room?.status === 'playing' && room.players.some((p) => p.id === me);
   // Kept while you look at other pages, to come back here; dropped once you
@@ -172,7 +172,11 @@ function Room({ code, name, changeName }: { code: string; name: string; changeNa
           </button>
         </span>
       </div>
-      {!connected && <p className="error">{t`Connessione persa, riconnessione…`}</p>}
+      {updating ? (
+        <p className="error">{t`Aggiornamento del server: la partita riprende tra poco…`}</p>
+      ) : (
+        !connected && <p className="error">{t`Connessione persa, riconnessione…`}</p>
+      )}
 
       {/* Pinned during a game, so reactions stay in view while scrolling the board. */}
       <ul className={room.status === 'lobby' ? 'players' : 'players pinned'}>

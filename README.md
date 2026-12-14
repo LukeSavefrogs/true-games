@@ -227,6 +227,8 @@ With Turso the destination token goes in `TO_AUTH_TOKEN` (the source one in `FRO
 
 On the free plan the service falls asleep after a period without visits: the next first access takes about a minute.
 
+Games in progress survive a deploy. On `SIGTERM` (which Render sends to the old server once the new one takes over) the server stops accepting moves, saves every room in the `room_snapshots` table and closes the connections; clients reconnect on their own and show "server update" meanwhile. The new server restores the rooms at start and, since during a deploy it starts before the old one stops, also when a player connects in its first 10 minutes (then it deletes the rows; rooms saved more than 30 minutes earlier are dropped). Players get their seat back as after a disconnection, and time limits give at least 20 seconds to reconnect. A crash or a `SIGKILL` still loses the games. The container starts `tsx` directly, not through npm, which doesn't pass `SIGTERM` on.
+
 Every pull request has a preview on Render with a temporary SQLite database (`/tmp/veroplay-preview.db`), which disappears with the instance: test data never ends up in the production database. The server guarantees it on its own too: with `ENVIRONMENT=preview` it ignores `DATABASE_URL`.
 
 The `ENVIRONMENT` variable is `production` (default) or `preview`. Pull request previews are always `preview`, even if they inherit `ENVIRONMENT=production` from the main service: the server infers it from `IS_PULL_REQUEST=true`, which Render sets on them. In the code it's read from `server/src/env.ts`.
