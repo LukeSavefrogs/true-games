@@ -430,6 +430,24 @@ describe('marathon', () => {
     expect(join(lobby, room, 'third')).toEqual({ ok: false, error: 'La stanza è piena' });
   });
 
+  it('plays each game with the rules chosen by whoever picked it', () => {
+    const { lobby } = setup();
+    const room = marathonRoom(lobby);
+    expect(lobby.pick('host', 'tris')).toBeNull();
+    expect(lobby.pick('guest', 'forza4', { mode: 'big', size: 'bogus', timer: 'turn15' })).toBeNull();
+    expect(lobby.pick('host', 'hangman', { mode: 'custom' })).toBeNull();
+    const { options } = room.view(null).marathon!;
+    expect(options[1]).toMatchObject({ mode: 'big', size: '9x7', timer: 'turn15' });
+    // Words in the marathon's language, unless the picker chose another.
+    expect(options[2]).toMatchObject({ mode: 'custom', lang: 'en' });
+
+    lobby.start('host');
+    winTris(lobby, room);
+    expect(lobby.start('guest')).toBeNull();
+    expect(room.gameId).toBe('forza4');
+    expect(room.options).toMatchObject({ mode: 'big', timer: 'turn15' });
+  });
+
   it('drafts in turns, then plays the queue and pays the bonus', () => {
     const hooks = { changed: vi.fn(), finished: vi.fn(), closed: vi.fn(), reacted: vi.fn(), marathonWon: vi.fn() };
     const lobby = new Lobby(hooks);
@@ -441,7 +459,7 @@ describe('marathon', () => {
     expect(lobby.pick('guest', 'tris')).toBe('Questo gioco è già stato scelto');
     expect(lobby.pick('guest', 'hangman')).toBeNull();
     expect(lobby.pick('host', 'forza4')).toBeNull();
-    expect(lobby.setOptions('host', {})).toBe('Nella maratona si gioca con le regole standard');
+    expect(lobby.setOptions('host', {})).toBe('Nella maratona le regole si scelgono insieme al gioco');
 
     expect(lobby.start('guest')).toBeNull();
     expect(room.gameId).toBe('tris');

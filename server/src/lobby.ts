@@ -19,6 +19,7 @@ import {
   type Lang,
   type Marathon,
   type GameId,
+  type GameOptions,
   IDLE_SECONDS,
   pointsFor,
   seatTeams,
@@ -100,6 +101,8 @@ interface RoomMarathon extends Marathon {
   lang: Lang | null;
   /** Active play time of its games so far: the bonus needs enough of it. */
   seconds: number;
+  /** Rules of each game in `picks`, set by whoever picked it. */
+  options: GameOptions[];
 }
 
 /** Guests: no avatar, title or frame. */
@@ -182,17 +185,16 @@ export class Room {
     return this.marathon ? MARATHON_PLAYERS : this.game.maxPlayers;
   }
 
-  /** Switches the room to a marathon's next game, with its standard rules. */
-  useGame(gameId: GameId) {
+  /** Switches the room to a marathon's next game, with the rules its picker chose. */
+  useGame(gameId: GameId, options: GameOptions) {
     this.gameId = gameId;
-    const lang = this.marathon?.lang;
-    this.options = cleanOptions(this.game.options, { ...defaultOptions(this.game.options), ...(lang ? { lang } : {}) });
+    this.options = cleanOptions(this.game.options, options);
   }
 
   /** Back to an empty draft, e.g. when a player leaves or to play another marathon. */
   resetMarathon() {
     if (!this.marathon) return;
-    this.marathon = { ...newMarathon(this.marathon.length), points: {}, lang: this.marathon.lang, seconds: 0 };
+    this.marathon = { ...newMarathon(this.marathon.length), points: {}, lang: this.marathon.lang, seconds: 0, options: [] };
   }
 
   player(id: PlayerId) {
@@ -246,6 +248,7 @@ export class Room {
         picks: this.marathon.picks,
         results: this.marathon.results,
         points: this.marathon.points,
+        options: this.marathon.options,
         outcome: marathonView(this.marathon),
       },
     };
@@ -377,7 +380,7 @@ export class Lobby {
     this.leave(playerId);
     const room = new Room(this.newCode(), gameId, playerId);
     if (m && isMarathonLength(m.length)) {
-      room.marathon = { ...newMarathon(m.length), points: {}, lang: isLang(m.lang) ? m.lang : null, seconds: 0 };
+      room.marathon = { ...newMarathon(m.length), points: {}, lang: isLang(m.lang) ? m.lang : null, seconds: 0, options: [] };
     }
     this.rooms.set(room.code, room);
     this.addPlayer(room, playerId, socketId, name, look);
@@ -463,14 +466,17 @@ export class Lobby {
     if (!room) return msg('Non sei in una stanza');
     if (room.hostId !== playerId) return msg("Solo l'host può cambiare le regole");
     if (room.status === 'playing') return msg('Partita in corso');
-    if (room.marathon) return msg('Nella maratona si gioca con le regole standard');
+    if (room.marathon) return msg('Nella maratona le regole si scelgono insieme al gioco');
     room.options = cleanOptions(room.game.options, raw);
     this.hooks.changed(room);
     return null;
   }
 
-  /** In a marathon room, the drafting player adds `gameId` to the queue. */
-  pick(playerId: PlayerId, gameId: unknown): string | null {
+  /**
+   * In a marathon room, the drafting player adds `gameId` to the queue, with
+   * its rules (`options`, untrusted): the standard ones where missing.
+   */
+  pick(playerId: PlayerId, gameId: unknown, options?: unknown): string | null {
     if (this.frozen) return UPDATING;
     const room = this.playerRoom.get(playerId);
     if (!room) return msg('Non sei in una stanza');
@@ -481,7 +487,11 @@ export class Lobby {
     if (!isGameId(gameId)) return msg('Gioco sconosciuto');
     const next = pickGame(m, gameId, marathonGames());
     if (typeof next === 'string') return next;
-    room.marathon = { ...m, picks: next.picks };
+    const defs = getGame(gameId).options;
+    const raw = options && typeof options === 'object' ? options : {};
+    // Games with words default to the marathon's language.
+    const rules = cleanOptions(defs, { ...defaultOptions(defs), ...(m.lang ? { lang: m.lang } : {}), ...raw });
+    room.marathon = { ...m, picks: next.picks, options: [...m.options, rules] };
     this.hooks.changed(room);
     return null;
   }
@@ -506,7 +516,7 @@ export class Lobby {
       const next = marathonNext(m);
       if (!next) return msg('Prima scegliete i giochi della maratona');
       // Both players drafted the queue: either one can go on.
-      room.useGame(next);
+      room.useGame(next, m.options[m.results.length] ?? {});
     } else if (room.hostId !== playerId && room.status !== 'finished') {
       // The first game is started by the host, a rematch by anyone.
       return msg("Solo l'host può avviare la partita");
