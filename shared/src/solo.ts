@@ -1,4 +1,5 @@
 import { SNAKE_COLS, SNAKE_MAX_ROWS, SNAKE_SPEEDS } from './games/snake';
+import { SUDOKU_LEVELS } from './games/sudoku';
 import { SOLO_GAMES, type SoloGameId } from './registry';
 
 /*
@@ -19,7 +20,7 @@ export interface SoloResult {
   level: string | null;
   /** Won (e.g. a Sudoku solved); games that can't be won report false. */
   won: boolean;
-  /** Game-specific score: fruits eaten in Snake. */
+  /** Game-specific score: fruits eaten in Snake, cells found in Sudoku. */
   score: number;
   /** Active play time, without pauses. */
   seconds: number;
@@ -48,6 +49,12 @@ export const SOLO_RULES: Record<SoloGameId, { levels: readonly string[]; canWin:
     canWin: false,
     // A fruit takes at least one step (70 ms at the fastest) and one cell of the grid.
     plausible: (r) => r.score <= SNAKE_COLS * SNAKE_MAX_ROWS && r.score * 0.07 <= r.seconds + 1,
+  },
+  sudoku: {
+    levels: SUDOKU_LEVELS,
+    canWin: true,
+    // At most the 81 cells, and no one fills a cell in less than half a second.
+    plausible: (r) => r.score <= 81 && r.score * 0.5 <= r.seconds + 1,
   },
 };
 

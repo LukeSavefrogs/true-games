@@ -1,10 +1,11 @@
 import { ph, t } from '@lingui/core/macro';
-import { levelProgress } from '@veroplay/shared';
+import { levelProgress, rewardTier } from '@veroplay/shared';
 
-/** Small "Liv. N" pill, next to a player's name. */
+/** Small "Liv. N" pill, next to a player's name, coloured by the milestone reached. */
 export function LevelBadge({ level }: { level: number }) {
+  const tier = rewardTier(level);
   return (
-    <span className="level-badge" title={t`Livello ${level}`}>
+    <span className={tier ? `level-badge tier-${tier}` : 'level-badge'} title={t`Livello ${level}`}>
       {t`Liv. ${level}`}
     </span>
   );

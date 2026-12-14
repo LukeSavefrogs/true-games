@@ -32,6 +32,11 @@ const SOLO_TEXTS: Record<
     best: (n) => plural(n, { one: 'mangia # frutto in una partita', other: 'mangia # frutti in una partita' }),
     levels: { classic: msg`Classica`, easy: msg`Facile`, medium: msg`Medio`, hard: msg`Difficile` },
   },
+  sudoku: {
+    total: (n) => plural(n, { one: 'trova # numero in totale', other: 'trova # numeri in totale' }),
+    best: (n) => plural(n, { one: 'trova # numero in una partita', other: 'trova # numeri in una partita' }),
+    levels: { easy: msg`Facile`, medium: msg`Medio`, hard: msg`Difficile`, master: msg`Master` },
+  },
 };
 
 /** " (Difficile)": the level a mission asks for, if any. */

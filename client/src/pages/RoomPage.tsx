@@ -5,6 +5,7 @@ import { ArrowLeft, Check, Crown, Eye, Share2, Tv } from 'lucide-react';
 import { useEffect, useRef, useState, type ReactNode } from 'react';
 import { Link, useNavigate, useParams } from 'react-router';
 import { Avatar } from '../components/Avatar';
+import { PlayerTitle } from '../components/PlayerTitle';
 import { GameOptionsForm } from '../components/GameOptionsForm';
 import { LeaveGameDialog } from '../components/LeaveGameDialog';
 import { NameForm } from '../components/NameForm';
@@ -154,8 +155,9 @@ function Room({ code, name, changeName }: { code: string; name: string; changeNa
       <ul className={room.status === 'lobby' ? 'players' : 'players pinned'}>
         {room.players.map((p, i) => (
           <li key={p.id} className={p.connected ? '' : 'offline'}>
-            <Avatar id={p.avatar} name={p.name} size={26} />
+            <Avatar id={p.avatar} name={p.name} size={26} frame={p.frame} />
             {p.name}
+            <PlayerTitle id={p.title} />
             {p.id === me && ` (${t`tu`})`}
             {p.id === room.hostId && <Crown size={14} className="crown" aria-label={t`Host`} />}
             {room.teams && <span className={`team-tag team-${room.teams[i]}`}>{t`Squadra ${ph({ n: room.teams[i] + 1 })}`}</span>}

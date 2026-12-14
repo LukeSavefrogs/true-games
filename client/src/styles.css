@@ -562,6 +562,82 @@ main:has(.reactions) { padding-bottom: 5rem; }
 }
 .players li:has(.avatar) { padding-left: 0.35rem; }
 .player-cell { display: inline-flex; align-items: center; gap: 0.5rem; }
+
+/* Frames around the avatar (shared/src/rewards.ts): richer as the level grows */
+@property --frame-turn { syntax: '<angle>'; inherits: false; initial-value: 0deg; }
+.avatar-frame {
+  --avatar-size: 32px;
+  --ring: max(2px, calc(var(--avatar-size) * 0.08));
+  --glow: transparent;
+  position: relative; display: inline-grid; flex: none; border-radius: 50%; isolation: isolate;
+}
+/* The ring, just outside the picture so the layout doesn't change. */
+.avatar-frame::after {
+  content: ''; position: absolute; inset: calc(var(--ring) * -0.6); border-radius: 50%; pointer-events: none;
+  background: var(--frame);
+  -webkit-mask: radial-gradient(farthest-side, transparent calc(100% - var(--ring)), #000 calc(100% - var(--ring) + 0.5px));
+  mask: radial-gradient(farthest-side, transparent calc(100% - var(--ring)), #000 calc(100% - var(--ring) + 0.5px));
+}
+/* Halo of the highest frames, behind the picture. */
+.avatar-frame::before {
+  content: ''; position: absolute; inset: 0; border-radius: 50%; z-index: -1; pointer-events: none;
+  box-shadow: 0 0 calc(var(--avatar-size) * 0.22) calc(var(--avatar-size) * 0.03) var(--glow);
+}
+.profile-head .avatar-frame .avatar { box-shadow: none; }
+.frame-legno { --frame: repeating-linear-gradient(115deg, #8a5a2b 0 3px, #a8733d 3px 5px, #6f4520 5px 7px); }
+.frame-bronzo { --frame: conic-gradient(from 30deg, #8c4f24, #d99a62, #7a3f17, #c98245, #8c4f24); }
+.frame-argento { --frame: conic-gradient(from 30deg, #8f98a3, #f1f4f7, #7c8591, #dfe4ea, #8f98a3); }
+.frame-oro { --frame: conic-gradient(from 30deg, #b07d12, #ffe38a, #a06a00, #f7c948, #b07d12); --glow: rgb(247 201 72 / 0.35); }
+.frame-smeraldo {
+  --ring: max(2.5px, calc(var(--avatar-size) * 0.1));
+  --frame: conic-gradient(from 30deg, #046c4e, #6ee7b7, #065f46, #34d399, #046c4e); --glow: rgb(16 185 129 / 0.4);
+}
+.frame-zaffiro {
+  --ring: max(2.5px, calc(var(--avatar-size) * 0.1));
+  --frame: conic-gradient(from 30deg, #1e3a8a, #93c5fd, #1d4ed8, #60a5fa, #1e3a8a); --glow: rgb(59 130 246 / 0.45);
+}
+.frame-rubino {
+  --ring: max(2.5px, calc(var(--avatar-size) * 0.1));
+  --frame: conic-gradient(from 30deg, #7f1d1d, #fca5a5, #b91c1c, #f87171, #7f1d1d); --glow: rgb(239 68 68 / 0.45);
+}
+/* From Ametista on, the ring turns slowly. */
+.frame-ametista, .frame-diamante, .frame-cosmo {
+  --ring: max(3px, calc(var(--avatar-size) * 0.12));
+}
+.frame-ametista::after, .frame-diamante::after, .frame-cosmo::after { animation: frame-turn 6s linear infinite; }
+.frame-ametista {
+  --frame: conic-gradient(from var(--frame-turn), #581c87, #e9d5ff, #7e22ce, #c084fc, #581c87); --glow: rgb(168 85 247 / 0.5);
+}
+.frame-diamante {
+  --frame: conic-gradient(from var(--frame-turn), #e0f2fe, #a5f3fc, #ffffff, #c7d2fe, #fbcfe8, #e0f2fe); --glow: rgb(165 243 252 / 0.6);
+}
+.frame-cosmo {
+  --frame: conic-gradient(from var(--frame-turn), #f43f5e, #f59e0b, #84cc16, #06b6d4, #6366f1, #d946ef, #f43f5e);
+  --glow: rgb(217 70 239 / 0.55);
+}
+.frame-cosmo::after { animation-duration: 3s; }
+@keyframes frame-turn { to { --frame-turn: 360deg; } }
+@media (prefers-reduced-motion: reduce) { .avatar-frame::after { animation: none !important; } }
+
+/* Titles next to the name, and the level badge from the first milestone on:
+   a filled pill whose colour follows the milestone (1-10), showier as it grows. */
+.player-title {
+  display: inline-block; padding: 0.08rem 0.5rem; border-radius: 999px; white-space: nowrap;
+  font-size: 0.75rem; font-weight: 700; line-height: 1.4; color: var(--muted); border: 1px solid var(--line);
+}
+.tier-1 { --tier-bg: #f7b98a; --tier-ink: #5a2d0c; }
+.tier-2 { --tier-bg: #e8637f; --tier-ink: #fff; }
+.tier-3 { --tier-bg: #a9b8e8; --tier-ink: #232a4d; }
+.tier-4 { --tier-bg: #f2c14e; --tier-ink: #4a3305; }
+.tier-5 { --tier-bg: #5fd4b4; --tier-ink: #063d2f; }
+.tier-6 { --tier-bg: #5b8def; --tier-ink: #0d1b45; }
+.tier-7 { --tier-bg: #e0577e; --tier-ink: #3f0718; }
+.tier-8 { --tier-bg: #8b5cf6; --tier-ink: #fff; }
+.tier-9 { --tier-bg: linear-gradient(90deg, #6aa8e8, #e57fb0); --tier-ink: #fff; }
+.tier-10 { --tier-bg: linear-gradient(90deg, #f472b6, #a78bfa, #5eead4); --tier-ink: #fff; }
+.player-title[class*='tier-'], .level-badge[class*='tier-'] { background: var(--tier-bg); color: var(--tier-ink); border-color: transparent; }
+.tier-9, .tier-10 { text-shadow: 0 1px 1px rgb(0 0 0 / 0.25); }
+.player-title.tier-10 { box-shadow: 0 0 8px rgb(244 114 182 / 0.5); }
 /* Collapsible cards */
 .collapse-toggle {
   display: flex; align-items: center; justify-content: space-between; gap: 0.6rem; width: 100%;
@@ -589,6 +665,10 @@ main:has(.reactions) { padding-bottom: 5rem; }
   width: 1.3rem; height: 1.3rem; border-radius: 50%; background: var(--bg-2); color: var(--muted);
 }
 .avatar-option.selected .avatar-badge { background: var(--accent); color: var(--on-accent); }
+.avatar-option.locked .player-title, .avatar-option.locked .avatar-frame::after { opacity: 0.5; }
+.reward-heading { font-size: 0.95rem; margin: 0.9rem 0 0.5rem; }
+.title-picker { grid-template-columns: repeat(auto-fill, minmax(118px, 1fr)); }
+.title-picker .avatar-option { justify-content: center; min-height: 4.2rem; }
 .avatar-progress { width: 100%; height: 4px; border-radius: 2px; background: var(--bg-2); overflow: hidden; }
 .avatar-progress span { display: block; height: 100%; background: var(--accent); }
 
