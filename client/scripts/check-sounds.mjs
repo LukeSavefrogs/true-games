@@ -121,7 +121,12 @@ function measure(file) {
 
   // ffmpeg writes its report on stderr; the totals come after "Summary:".
   const summary = result.stderr.slice(result.stderr.lastIndexOf('Summary:'));
-  const read = (pattern) => Number(pattern.exec(summary)?.[1] ?? -Infinity);
+  const read = (pattern) => {
+    const value = Number(pattern.exec(summary)?.[1]);
+    // An unreadable report must fail the check, never let a file pass unmeasured.
+    if (!Number.isFinite(value)) throw new Error(`Could not read ${pattern} from ffmpeg's report on ${file}`);
+    return value;
+  };
   return {
     lufs: read(/I:\s+(-?[\d.]+) LUFS/),
     peak: read(/Peak:\s+(-?[\d.]+) dBFS/),
