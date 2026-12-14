@@ -9,6 +9,7 @@ import { useAccount } from '../net/account';
 import { leaveIdleRoom } from '../net/activeGame';
 import { request } from '../net/socket';
 import { getName, saveName } from '../net/storage';
+import { useSuspendedConfirm } from '../components/SuspendedGuard';
 import './marathon.css';
 
 /** Marathon setup: how many games, then on this device or online. */
@@ -21,6 +22,8 @@ export function MarathonPage() {
   const [code, setCode] = useState('');
   const [error, setError] = useState<string | null>(null);
   const [busy, setBusy] = useState(false);
+  // Creating a room ends the single-player games left halfway, once confirmed.
+  const suspended = useSuspendedConfirm();
 
   useEffect(leaveIdleRoom, []);
 
@@ -93,7 +96,7 @@ export function MarathonPage() {
             <input id="name" value={guestName} maxLength={20} onChange={(e) => setName(e.target.value)} />
           </>
         )}
-        <button className="btn primary" onClick={create} disabled={!name.trim() || busy}>
+        <button className="btn primary" onClick={() => suspended.ask(() => void create())} disabled={!name.trim() || busy}>
           {t`Crea una stanza`}
         </button>
         <form className="row" onSubmit={join}>
@@ -110,6 +113,7 @@ export function MarathonPage() {
         </form>
         {error && <p className="error">{error}</p>}
       </section>
+      {suspended.dialog}
     </>
   );
 }
