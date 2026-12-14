@@ -11,14 +11,8 @@ y este proyecto sigue el [Versionado Semántico](https://semver.org/lang/es/spec
 
 ### Añadido
 
-- Solitario Sfida: una carrera de Klondike para dos con el mismo mazo
-  barajado, online o contra el ordenador (velocidad fácil, media o
-  difícil, sin puntos). Robo de 1 o 3 cartas; desafío contrarreloj de 3 o
-  5 minutos que gana la puntuación más alta, o tiempo libre que gana
-  quien complete primero las 4 escaleras. Una barra muestra en directo
-  las cartas en las escaleras y la puntuación del rival. Arrastrar y
-  soltar, doble toque para enviar una carta a su escalera, deshacer y
-  completar automáticamente cuando todas las cartas están descubiertas.
+- Solitario Sfida: una carrera de Klondike para dos con el mismo mazo,
+  online o contra el ordenador, contrarreloj o hasta completar las 4 escaleras.
 - Títulos y marcos para el avatar desbloqueados en los niveles 5, 10, 25,
   50, 100, 250, 500, 1000, 2500 y 5000, más vistosos a medida que sube el
   nivel. En el perfil eliges cualquier título y marco desbloqueados:

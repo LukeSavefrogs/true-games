@@ -11,14 +11,8 @@ e questo progetto segue il [Versionamento Semantico](https://semver.org/lang/it/
 
 ### Aggiunto
 
-- Solitario Sfida: una gara a Klondike in due con lo stesso mazzo
-  mescolato, online o contro il computer (velocità facile, media o
-  difficile, senza punti). Pescata da 1 o 3 carte; sfida a tempo da 3 o 5
-  minuti vinta dal punteggio più alto, oppure tempo libero vinto da chi
-  completa per primo le 4 scale. Una barra mostra in tempo reale le carte
-  sulle scale e il punteggio dell'avversario. Trascinamento, doppio tocco
-  per mandare una carta sulla sua scala, annulla mossa e completamento
-  automatico quando tutte le carte sono scoperte.
+- Solitario Sfida: una gara a Klondike in due con lo stesso mazzo, online
+  o contro il computer, a tempo o fino a completare le 4 scale.
 - Titoli e cornici per l'avatar sbloccati ai livelli 5, 10, 25, 50, 100,
   250, 500, 1000, 2500 e 5000, più vistosi man mano che il livello sale.
   Nel profilo scegli qualsiasi titolo e cornice sbloccati: compaiono nel
