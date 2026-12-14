@@ -90,6 +90,10 @@ export class Room {
   clock = new GameClock();
   /** Pending game deadline (e.g. a turn time limit). */
   deadline?: ReturnType<typeof setTimeout>;
+  /** When the last move was played (real-time games stop when idle). */
+  movedAt = 0;
+  /** A real-time game standing still while a player is disconnected. */
+  paused = false;
   options;
   /** Pending invites from friends: invitee -> who invited them. */
   invites = new Map<PlayerId, { from: PlayerId; team: boolean }>();
@@ -286,6 +290,8 @@ export class Lobby {
     }
     room.round++;
     room.clock.start();
+    room.movedAt = Date.now();
+    room.paused = false;
     room.status = 'playing';
     room.result = null;
     room.awarded = null;
@@ -300,6 +306,7 @@ export class Lobby {
     if (!check.ok) return check.error;
     room.state = room.game.applyMove(room.state, check.move, playerId);
     room.clock.tick();
+    room.movedAt = Date.now();
     // Real time: the next tick sends the move along with the rest.
     if (room.game.realtime && !room.game.result(room.state)) return null;
     this.settle(room);
@@ -342,9 +349,45 @@ export class Lobby {
     room.deadline = setTimeout(() => {
       room.deadline = undefined;
       if (room.status !== 'playing' || !this.rooms.has(room.code)) return;
-      room.state = expire(room.state, Date.now());
+      const now = Date.now();
+      if (room.game.realtime && this.idle(room, now)) return;
+      room.state = expire(room.state, now);
       this.settle(room);
     }, Math.max(0, at - Date.now()));
+  }
+
+  /**
+   * Real time: interrupts a game nobody plays any more, and holds it still
+   * while a player is disconnected. True when the tick is over.
+   */
+  private idle(room: Room, now: number): boolean {
+    if (now - room.movedAt > IDLE_SECONDS * 1000) {
+      this.interrupt(room);
+      this.hooks.changed(room);
+      return true;
+    }
+    const away = room.players.some((p) => p.socketId === null);
+    if (!away || !room.game.pause) {
+      room.paused = false;
+      return false;
+    }
+    room.state = room.game.pause(room.state, now);
+    // Sent once when it stops, then quiet until the player is back.
+    if (!room.paused) this.hooks.changed(room);
+    room.paused = true;
+    this.arm(room);
+    return true;
+  }
+
+  /** Back to the room without a result: nobody gets points. */
+  private interrupt(room: Room) {
+    clearTimeout(room.deadline);
+    room.deadline = undefined;
+    room.status = 'lobby';
+    room.state = null;
+    room.result = null;
+    room.awarded = null;
+    room.paused = false;
   }
 
   connect(playerId: PlayerId, socketId: string): Room | undefined {
@@ -406,13 +449,7 @@ export class Lobby {
       return;
     }
     if (room.hostId === id) room.hostId = room.players[0].id;
-    if (room.status === 'playing') {
-      clearTimeout(room.deadline);
-      room.status = 'lobby';
-      room.state = null;
-      room.result = null;
-      room.awarded = null;
-    }
+    if (room.status === 'playing') this.interrupt(room);
     this.seat(room);
     this.hooks.changed(room);
   }

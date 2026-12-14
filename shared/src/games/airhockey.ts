@@ -326,6 +326,9 @@ export const airhockey: TurnBasedGame<AirHockeyState, AirHockeyMove> = {
   deadline: (s) => (s.winner === null ? s.at + AH_TICK_MS : null),
 
   expire: (s, now) => airHockeyAdvance(s, now),
+
+  // Back at the centre, ready to serve once everyone is back.
+  pause: (s, now) => (s.winner !== null ? s : { ...s, at: now, puck: centre(), serveAt: now + AH_SERVE_MS }),
 };
 
 export interface AirHockeyView extends AirHockeyState {
