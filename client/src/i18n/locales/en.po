@@ -8,335 +8,355 @@ msgstr ""
 "Language: en\n"
 
 #. js-lingui-explicit-id
-#: ../server/src/auth.ts:80
+#: ../server/src/auth.ts:82
 msgid "Il nome utente deve avere 3-20 caratteri tra lettere, numeri e _"
 msgstr "The username must be 3-20 characters long: letters, numbers and _"
 
 #. js-lingui-explicit-id
-#: ../server/src/auth.ts:87
+#: ../server/src/auth.ts:89
 msgid "Email non valida"
 msgstr "Invalid email"
 
 #. js-lingui-explicit-id
-#: ../server/src/auth.ts:88
+#: ../server/src/auth.ts:90
 msgid "La password deve avere almeno 8 caratteri"
 msgstr "The password must be at least 8 characters long"
 
 #. js-lingui-explicit-id
-#: ../server/src/auth.ts:89
+#: ../server/src/auth.ts:91
 msgid "Password troppo lunga"
 msgstr "Password too long"
 
 #. js-lingui-explicit-id
-#: ../server/src/auth.ts:139
-#: ../server/src/auth.ts:148
+#: ../server/src/auth.ts:142
+#: ../server/src/auth.ts:151
 msgid "Token mancante"
 msgstr "Missing token"
 
 #. js-lingui-explicit-id
-#: ../server/src/auth.ts:151
+#: ../server/src/auth.ts:154
 msgid "Hai già un account: esci prima di crearne un altro"
 msgstr "You already have an account: log out before creating another one"
 
 #. js-lingui-explicit-id
-#: ../server/src/auth.ts:155
+#: ../server/src/auth.ts:158
 msgid "Ricarica la pagina e riprova"
 msgstr "Reload the page and try again"
 
 #. js-lingui-explicit-id
-#: ../server/src/auth.ts:157
+#: ../server/src/auth.ts:160
 msgid "Troppe registrazioni: riprova più tardi"
 msgstr "Too many sign-ups: try again later"
 
 #. js-lingui-explicit-id
-#: ../server/src/auth.ts:160
-#: ../server/src/auth.ts:217
-#: ../server/src/auth.ts:223
+#: ../server/src/auth.ts:163
+#: ../server/src/auth.ts:220
+#: ../server/src/auth.ts:226
 msgid "Nome utente già in uso"
 msgstr "Username already taken"
 
 #. js-lingui-explicit-id
-#: ../server/src/auth.ts:161
+#: ../server/src/auth.ts:164
 msgid "Email già registrata"
 msgstr "Email already registered"
 
 #. js-lingui-explicit-id
-#: ../server/src/auth.ts:172
+#: ../server/src/auth.ts:175
 msgid "Nome utente o email già in uso"
 msgstr "Username or email already taken"
 
 #. js-lingui-explicit-id
-#: ../server/src/auth.ts:182
+#: ../server/src/auth.ts:185
 msgid "Inserisci nome utente o email e password"
 msgstr "Enter your username or email and password"
 
 #. js-lingui-explicit-id
-#: ../server/src/auth.ts:188
+#: ../server/src/auth.ts:191
 msgid "Troppi tentativi: riprova tra qualche minuto"
 msgstr "Too many attempts: try again in a few minutes"
 
 #. js-lingui-explicit-id
-#: ../server/src/auth.ts:196
+#: ../server/src/auth.ts:199
 msgid "Credenziali non valide"
 msgstr "Invalid credentials"
 
 #. js-lingui-explicit-id
-#: ../server/src/auth.ts:211
+#: ../server/src/auth.ts:214
 msgid "Devi accedere per cambiare nome utente"
 msgstr "You must log in to change your username"
 
 #. js-lingui-explicit-id
-#: ../server/src/auth.ts:233
+#: ../server/src/auth.ts:236
 msgid "Devi accedere per scegliere l'avatar"
 msgstr "You must log in to choose an avatar"
 
 #. js-lingui-explicit-id
-#: ../server/src/auth.ts:237
+#: ../server/src/auth.ts:240
 msgid "Avatar sconosciuto"
 msgstr "Unknown avatar"
 
 #. js-lingui-explicit-id
-#: ../server/src/auth.ts:239
+#: ../server/src/auth.ts:242
 msgid "Avatar non ancora sbloccato"
 msgstr "Avatar not unlocked yet"
 
 #. js-lingui-explicit-id
-#: ../server/src/auth.ts:250
+#: ../server/src/auth.ts:254
+msgid "Devi accedere per personalizzare il profilo"
+msgstr "You need to log in to customize your profile"
+
+#. js-lingui-explicit-id
+#: ../server/src/auth.ts:259
+msgid "Titolo sconosciuto"
+msgstr "Unknown title"
+
+#. js-lingui-explicit-id
+#: ../server/src/auth.ts:259
+msgid "Cornice sconosciuta"
+msgstr "Unknown frame"
+
+#. js-lingui-explicit-id
+#: ../server/src/auth.ts:261
+msgid "Raggiungi il livello {level} per sbloccarlo"
+msgstr "Reach level {level} to unlock it"
+
+#. js-lingui-explicit-id
+#: ../server/src/auth.ts:273
 msgid "Devi accedere per salvare la lingua"
 msgstr "You must log in to save the language"
 
 #. js-lingui-explicit-id
-#: ../server/src/auth.ts:252
+#: ../server/src/auth.ts:275
 msgid "Lingua non supportata"
 msgstr "Language not supported"
 
 #. js-lingui-explicit-id
-#: ../server/src/auth.ts:267
+#: ../server/src/auth.ts:290
 msgid "Servizio non disponibile, riprova"
 msgstr "Service unavailable, try again"
 
 #. js-lingui-explicit-id
-#: ../server/src/db.ts:437
+#: ../server/src/db.ts:449
 msgid "Non puoi aggiungere te stesso"
 msgstr "You can't add yourself"
 
 #. js-lingui-explicit-id
-#: ../server/src/db.ts:438
-#: ../server/src/index.ts:368
-#: ../server/src/index.ts:390
+#: ../server/src/db.ts:450
+#: ../server/src/index.ts:371
+#: ../server/src/index.ts:393
 msgid "Giocatore non trovato"
 msgstr "Player not found"
 
 #. js-lingui-explicit-id
-#: ../server/src/db.ts:441
+#: ../server/src/db.ts:453
 msgid "Siete già amici"
 msgstr "You are already friends"
 
 #. js-lingui-explicit-id
-#: ../server/src/db.ts:442
+#: ../server/src/db.ts:454
 msgid "Richiesta già inviata"
 msgstr "Request already sent"
 
 #. js-lingui-explicit-id
-#: ../server/src/db.ts:447
+#: ../server/src/db.ts:459
 msgid "Hai raggiunto il limite di amici"
 msgstr "You have reached the friends limit"
 
 #. js-lingui-explicit-id
-#: ../server/src/index.ts:170
+#: ../server/src/index.ts:173
 msgid "\"{name}\" è il nome di un account: accedi o scegli un altro nome"
 msgstr "\"{name}\" is the name of an account: log in or choose another name"
 
 #. js-lingui-explicit-id
-#: ../server/src/index.ts:258
+#: ../server/src/index.ts:261
 msgid "Classifica non disponibile"
 msgstr "Leaderboard unavailable"
 
 #. js-lingui-explicit-id
-#: ../server/src/index.ts:267
+#: ../server/src/index.ts:270
 msgid "Statistiche non disponibili"
 msgstr "Statistics unavailable"
 
 #. js-lingui-explicit-id
-#: ../server/src/index.ts:277
+#: ../server/src/index.ts:280
 msgid "Missioni non disponibili"
 msgstr "Missions unavailable"
 
 #. js-lingui-explicit-id
-#: ../server/src/index.ts:283
+#: ../server/src/index.ts:286
 msgid "Partita non valida"
 msgstr "Invalid game"
 
 #. js-lingui-explicit-id
-#: ../server/src/index.ts:285
+#: ../server/src/index.ts:288
 msgid "Troppe partite inviate, riprova più tardi"
 msgstr "Too many games sent, try again later"
 
 #. js-lingui-explicit-id
-#: ../server/src/index.ts:301
+#: ../server/src/index.ts:304
 msgid "Partita non salvata"
 msgstr "Game not saved"
 
 #. js-lingui-explicit-id
-#: ../server/src/index.ts:316
+#: ../server/src/index.ts:319
 msgid "Preferiti non disponibili"
 msgstr "Favorites unavailable"
 
 #. js-lingui-explicit-id
-#: ../server/src/index.ts:321
+#: ../server/src/index.ts:324
 msgid "Gioco non valido"
 msgstr "Invalid game"
 
 #. js-lingui-explicit-id
-#: ../server/src/index.ts:327
+#: ../server/src/index.ts:330
 msgid "Preferito non salvato, riprova"
 msgstr "Favorite not saved, try again"
 
 #. js-lingui-explicit-id
-#: ../server/src/index.ts:336
+#: ../server/src/index.ts:339
 msgid "Accedi per avere degli amici"
 msgstr "Log in to have friends"
 
 #. js-lingui-explicit-id
-#: ../server/src/index.ts:351
+#: ../server/src/index.ts:354
 msgid "Amici non disponibili"
 msgstr "Friends unavailable"
 
 #. js-lingui-explicit-id
-#: ../server/src/index.ts:359
+#: ../server/src/index.ts:362
 msgid "Ricerca non disponibile"
 msgstr "Search unavailable"
 
 #. js-lingui-explicit-id
-#: ../server/src/index.ts:366
+#: ../server/src/index.ts:369
 msgid "Richiesta non inviata, riprova"
 msgstr "Request not sent, try again"
 
 #. js-lingui-explicit-id
-#: ../server/src/index.ts:377
+#: ../server/src/index.ts:380
 msgid "Risposta non salvata, riprova"
 msgstr "Answer not saved, try again"
 
 #. js-lingui-explicit-id
-#: ../server/src/index.ts:380
+#: ../server/src/index.ts:383
 msgid "Richiesta non trovata"
 msgstr "Request not found"
 
 #. js-lingui-explicit-id
-#: ../server/src/index.ts:388
+#: ../server/src/index.ts:391
 msgid "Amico non rimosso, riprova"
 msgstr "Friend not removed, try again"
 
 #. js-lingui-explicit-id
-#: ../server/src/index.ts:398
+#: ../server/src/index.ts:401
 msgid "Invito non inviato, riprova"
 msgstr "Invite not sent, try again"
 
 #. js-lingui-explicit-id
-#: ../server/src/index.ts:400
+#: ../server/src/index.ts:403
 msgid "Puoi invitare solo i tuoi amici"
 msgstr "You can only invite your friends"
 
 #. js-lingui-explicit-id
-#: ../server/src/index.ts:402
+#: ../server/src/index.ts:405
 msgid "Il tuo amico non è online"
 msgstr "Your friend isn't online"
 
 #. js-lingui-explicit-id
-#: ../server/src/index.ts:403
+#: ../server/src/index.ts:406
 msgid "Il tuo amico sta già giocando"
 msgstr "Your friend is already playing"
 
 #. js-lingui-explicit-id
-#: ../server/src/lobby.ts:176
+#: ../server/src/lobby.ts:186
 msgid "Finisci prima la partita in corso"
 msgstr "Finish the game in progress first"
 
 #. js-lingui-explicit-id
-#: ../server/src/lobby.ts:180
+#: ../server/src/lobby.ts:190
 msgid "Gioco sconosciuto"
 msgstr "Unknown game"
 
 #. js-lingui-explicit-id
-#: ../server/src/lobby.ts:191
-#: ../server/src/lobby.ts:214
+#: ../server/src/lobby.ts:201
+#: ../server/src/lobby.ts:224
 msgid "Codice non valido"
 msgstr "Invalid code"
 
 #. js-lingui-explicit-id
-#: ../server/src/lobby.ts:193
-#: ../server/src/lobby.ts:216
+#: ../server/src/lobby.ts:203
+#: ../server/src/lobby.ts:226
 msgid "Stanza non trovata"
 msgstr "Room not found"
 
 #. js-lingui-explicit-id
-#: ../server/src/lobby.ts:203
-#: ../server/src/lobby.ts:244
-#: ../server/src/lobby.ts:275
+#: ../server/src/lobby.ts:213
+#: ../server/src/lobby.ts:254
+#: ../server/src/lobby.ts:285
 msgid "Partita già in corso"
 msgstr "Game already in progress"
 
 #. js-lingui-explicit-id
-#: ../server/src/lobby.ts:204
-#: ../server/src/lobby.ts:246
+#: ../server/src/lobby.ts:214
+#: ../server/src/lobby.ts:256
 msgid "La stanza è piena"
 msgstr "The room is full"
 
 #. js-lingui-explicit-id
-#: ../server/src/lobby.ts:243
-#: ../server/src/lobby.ts:262
-#: ../server/src/lobby.ts:274
-#: ../server/src/lobby.ts:321
+#: ../server/src/lobby.ts:253
+#: ../server/src/lobby.ts:272
+#: ../server/src/lobby.ts:284
+#: ../server/src/lobby.ts:331
 msgid "Non sei in una stanza"
 msgstr "You're not in a room"
 
 #. js-lingui-explicit-id
-#: ../server/src/lobby.ts:245
+#: ../server/src/lobby.ts:255
 msgid "È già nella stanza"
 msgstr "Already in the room"
 
 #. js-lingui-explicit-id
-#: ../server/src/lobby.ts:263
+#: ../server/src/lobby.ts:273
 msgid "Solo l'host può cambiare le regole"
 msgstr "Only the host can change the rules"
 
 #. js-lingui-explicit-id
-#: ../server/src/lobby.ts:264
+#: ../server/src/lobby.ts:274
 msgid "Partita in corso"
 msgstr "Game in progress"
 
 #. js-lingui-explicit-id
-#: ../server/src/lobby.ts:277
+#: ../server/src/lobby.ts:287
 msgid "Solo l'host può avviare la partita"
 msgstr "Only the host can start the game"
 
 #. js-lingui-explicit-id
-#: ../server/src/lobby.ts:280
+#: ../server/src/lobby.ts:290
 msgid "Servono almeno 2 giocatori"
 msgstr "At least 2 players are needed"
 
 #. js-lingui-explicit-id
-#: ../server/src/lobby.ts:280
+#: ../server/src/lobby.ts:290
 msgid "Non ci sono abbastanza giocatori"
 msgstr "Not enough players"
 
 #. js-lingui-explicit-id
-#: ../server/src/lobby.ts:291
+#: ../server/src/lobby.ts:301
 msgid "Impossibile avviare la partita"
 msgstr "Unable to start the game"
 
 #. js-lingui-explicit-id
-#: ../server/src/lobby.ts:306
+#: ../server/src/lobby.ts:316
 msgid "Nessuna partita in corso"
 msgstr "No game in progress"
 
 #. js-lingui-explicit-id
-#: ../server/src/lobby.ts:322
+#: ../server/src/lobby.ts:332
 msgid "Reazione non valida"
 msgstr "Invalid reaction"
 
 #. js-lingui-explicit-id
-#: ../server/src/lobby.ts:323
+#: ../server/src/lobby.ts:333
 msgid "Aspetta un attimo"
 msgstr "Wait a moment"
 
@@ -1697,9 +1717,109 @@ msgstr "In game"
 msgid "Fine partita"
 msgstr "Game over"
 
+#. js-lingui-explicit-id
+#: ../shared/src/rewards.ts:23
+msgid "Apprendista"
+msgstr "Apprentice"
+
+#. js-lingui-explicit-id
+#: ../shared/src/rewards.ts:24
+msgid "Sfidante"
+msgstr "Challenger"
+
+#. js-lingui-explicit-id
+#: ../shared/src/rewards.ts:25
+msgid "Veterano"
+msgstr "Veteran"
+
+#. js-lingui-explicit-id
+#: ../shared/src/rewards.ts:26
+msgid "Stratega"
+msgstr "Strategist"
+
+#. js-lingui-explicit-id
+#: ../shared/src/rewards.ts:27
+msgid "Campione"
+msgstr "Champion"
+
+#. js-lingui-explicit-id
+#: ../shared/src/rewards.ts:28
+msgid "Maestro"
+msgstr "Master"
+
+#. js-lingui-explicit-id
+#: ../shared/src/rewards.ts:29
+msgid "Gran Maestro"
+msgstr "Grandmaster"
+
+#. js-lingui-explicit-id
+#: ../shared/src/rewards.ts:30
+msgid "Leggenda"
+msgstr "Legend"
+
+#. js-lingui-explicit-id
+#: ../shared/src/rewards.ts:31
+msgid "Mito"
+msgstr "Myth"
+
+#. js-lingui-explicit-id
+#: ../shared/src/rewards.ts:32
+msgid "Immortale"
+msgstr "Immortal"
+
+#. js-lingui-explicit-id
+#: ../shared/src/rewards.ts:36
+msgid "Legno"
+msgstr "Wood"
+
+#. js-lingui-explicit-id
+#: ../shared/src/rewards.ts:37
+msgid "Bronzo"
+msgstr "Bronze"
+
+#. js-lingui-explicit-id
+#: ../shared/src/rewards.ts:38
+msgid "Argento"
+msgstr "Silver"
+
+#. js-lingui-explicit-id
+#: ../shared/src/rewards.ts:39
+msgid "Oro"
+msgstr "Gold"
+
+#. js-lingui-explicit-id
+#: ../shared/src/rewards.ts:40
+msgid "Smeraldo"
+msgstr "Emerald"
+
+#. js-lingui-explicit-id
+#: ../shared/src/rewards.ts:41
+msgid "Zaffiro"
+msgstr "Sapphire"
+
+#. js-lingui-explicit-id
+#: ../shared/src/rewards.ts:42
+msgid "Rubino"
+msgstr "Ruby"
+
+#. js-lingui-explicit-id
+#: ../shared/src/rewards.ts:43
+msgid "Ametista"
+msgstr "Amethyst"
+
+#. js-lingui-explicit-id
+#: ../shared/src/rewards.ts:44
+msgid "Diamante"
+msgstr "Diamond"
+
+#. js-lingui-explicit-id
+#: ../shared/src/rewards.ts:45
+msgid "Cosmo"
+msgstr "Cosmos"
+
 #: src/App.tsx:35
 #: src/App.tsx:36
-#: src/pages/LeaderboardPage.tsx:44
+#: src/pages/LeaderboardPage.tsx:45
 msgid "Classifica"
 msgstr "Leaderboard"
 
@@ -1732,7 +1852,7 @@ msgstr "View profile"
 #: src/pages/FriendsPage.tsx:58
 #: src/pages/FriendsPage.tsx:75
 #: src/pages/FriendsPage.tsx:96
-#: src/pages/LeaderboardPage.tsx:48
+#: src/pages/LeaderboardPage.tsx:49
 msgid "Amici"
 msgstr "Friends"
 
@@ -1743,7 +1863,7 @@ msgstr "What's new"
 
 #: src/components/AccountMenu.tsx:72
 #: src/components/LanguagePicker.tsx:24
-#: src/pages/AccountPage.tsx:154
+#: src/pages/AccountPage.tsx:159
 msgid "Lingua"
 msgstr "Language"
 
@@ -1808,12 +1928,17 @@ msgstr "Background music"
 msgid "Volume: {label}"
 msgstr "Volume: {label}"
 
-#: src/components/Avatar.tsx:86
+#: src/components/Avatar.tsx:88
+msgid "Cornice {frame}"
+msgstr "{frame} frame"
+
+#: src/components/Avatar.tsx:103
 #: src/components/Missions.tsx:130
 msgid "Avatar {name}"
 msgstr "Avatar {name}"
 
 #: src/components/AvatarPicker.tsx:43
+#: src/components/RewardPicker.tsx:43
 msgid "{n}/{total} sbloccati"
 msgstr "{n}/{total} unlocked"
 
@@ -1879,7 +2004,7 @@ msgid "Installa TRUESAVE per aprirlo come un'app, anche a schermo intero."
 msgstr "Install TRUESAVE to open it like an app, even in full screen."
 
 #: src/components/InstallBanner.tsx:17
-#: src/pages/RoomPage.tsx:145
+#: src/pages/RoomPage.tsx:146
 msgid "Condividi"
 msgstr "Share"
 
@@ -1948,24 +2073,25 @@ msgid "Continua a giocare"
 msgstr "Keep playing"
 
 #: src/components/LeaveGameDialog.tsx:38
-#: src/pages/RoomPage.tsx:135
+#: src/pages/RoomPage.tsx:136
 msgid "Esci"
 msgstr "Leave"
 
-#: src/components/Level.tsx:7
-#: src/components/Level.tsx:19
+#: src/components/Level.tsx:8
+#: src/components/Level.tsx:20
+#: src/components/RewardPicker.tsx:34
 msgid "Livello {level}"
 msgstr "Level {level}"
 
-#: src/components/Level.tsx:8
+#: src/components/Level.tsx:9
 msgid "Liv. {level}"
 msgstr "Lv. {level}"
 
-#: src/components/Level.tsx:21
+#: src/components/Level.tsx:22
 msgid "{current}/{needed} punti al livello {next}"
 msgstr "{current}/{needed} points to level {next}"
 
-#: src/components/Level.tsx:27
+#: src/components/Level.tsx:28
 msgid "Progresso verso il livello {next}"
 msgstr "Progress towards level {next}"
 
@@ -2002,7 +2128,7 @@ msgid "Traguardi permanenti dei giochi in singolo, separati da quelli online."
 msgstr "Permanent milestones of single-player games, separate from the online ones."
 
 #: src/components/Missions.tsx:84
-#: src/pages/AccountPage.tsx:24
+#: src/pages/AccountPage.tsx:26
 #: src/pages/ChangelogPage.tsx:51
 msgid "Caricamento…"
 msgstr "Loading…"
@@ -2088,6 +2214,38 @@ msgstr "Others' reactions muted"
 msgid "Silenzia le reazioni degli altri"
 msgstr "Mute others' reactions"
 
+#: src/components/RewardPicker.tsx:42
+msgid "Titoli e cornici"
+msgstr "Titles and frames"
+
+#: src/components/RewardPicker.tsx:49
+msgid "Hai sbloccato tutto: sei una leggenda!"
+msgstr "You unlocked everything: you're a legend!"
+
+#: src/components/RewardPicker.tsx:50
+msgid "Salendo di livello sblocchi un titolo e una cornice ogni traguardo: puoi abbinarli come vuoi."
+msgstr "Level up to unlock a title and a frame at each milestone: mix and match them as you like."
+
+#: src/components/RewardPicker.tsx:51
+msgid "Il prossimo al livello {level}."
+msgstr "The next one at level {level}."
+
+#: src/components/RewardPicker.tsx:55
+msgid "Titolo"
+msgstr "Title"
+
+#: src/components/RewardPicker.tsx:58
+msgid "Nessuno"
+msgstr "None"
+
+#: src/components/RewardPicker.tsx:77
+msgid "Cornice"
+msgstr "Frame"
+
+#: src/components/RewardPicker.tsx:81
+msgid "Nessuna"
+msgstr "None"
+
 #: src/components/RoomInvites.tsx:34
 #: src/components/RoomInvites.tsx:39
 #: src/components/RoomInvites.tsx:43
@@ -2099,7 +2257,7 @@ msgid "Nelle partite a coppie, «In squadra» mette l'amico nella tua squadra."
 msgstr "In team games, “On my team” puts your friend on your team."
 
 #: src/components/RoomInvites.tsx:51
-#: src/pages/LeaderboardPage.tsx:61
+#: src/pages/LeaderboardPage.tsx:62
 msgid "Aggiungi amici"
 msgstr "Add friends"
 
@@ -2265,91 +2423,110 @@ msgid "{n, plural, one {mangia # frutto in una partita} other {mangia # frutti i
 msgstr "{n, plural, one {eat # fruit in one game} other {eat # fruits in one game}}"
 
 #: src/components/missionRules.ts:33
-#: src/games/snake/SnakeLocal.tsx:33
-msgid "Classica"
-msgstr "Classic"
-
-#: src/components/missionRules.ts:33
+#: src/components/missionRules.ts:38
 #: src/games/airhockey/AirHockeyLocal.tsx:23
 #: src/games/kaboo/KabooLocal.tsx:25
 #: src/games/snake/SnakeLocal.tsx:34
+#: src/games/sudoku/SudokuLocal.tsx:33
 msgid "Facile"
 msgstr "Easy"
 
 #: src/components/missionRules.ts:33
+#: src/components/missionRules.ts:38
 #: src/games/airhockey/AirHockeyLocal.tsx:24
 #: src/games/kaboo/KabooLocal.tsx:25
 #: src/games/snake/SnakeLocal.tsx:35
+#: src/games/sudoku/SudokuLocal.tsx:34
 msgid "Medio"
 msgstr "Medium"
 
 #: src/components/missionRules.ts:33
+#: src/components/missionRules.ts:38
 #: src/games/airhockey/AirHockeyLocal.tsx:25
 #: src/games/kaboo/KabooLocal.tsx:25
 #: src/games/snake/SnakeLocal.tsx:36
+#: src/games/sudoku/SudokuLocal.tsx:35
 msgid "Difficile"
 msgstr "Hard"
 
+#: src/components/missionRules.ts:33
+#: src/games/snake/SnakeLocal.tsx:33
+msgid "Classica"
+msgstr "Classic"
+
+#: src/components/missionRules.ts:36
+msgid "{n, plural, one {trova # numero in totale} other {trova # numeri in totale}}"
+msgstr "{n, plural, one {find # number in total} other {find # numbers in total}}"
+
+#: src/components/missionRules.ts:37
+msgid "{n, plural, one {trova # numero in una partita} other {trova # numeri in una partita}}"
+msgstr "{n, plural, one {find # number in one game} other {find # numbers in one game}}"
+
+#: src/components/missionRules.ts:38
+#: src/games/sudoku/SudokuLocal.tsx:36
+msgid "Master"
+msgstr "Master"
+
 #. placeholder {0}: goal.count
-#: src/components/missionRules.ts:48
-#: src/components/missionRules.ts:72
+#: src/components/missionRules.ts:53
+#: src/components/missionRules.ts:77
 msgid "{game}: {0, plural, one {gioca # partita} other {gioca # partite}}"
 msgstr "{game}: {0, plural, one {play # game} other {play # games}}"
 
 #. placeholder {0}: goal.count
 #. placeholder {0}: unlock.count
-#: src/components/missionRules.ts:49
+#: src/components/missionRules.ts:54
 #: src/components/unlock.ts:20
 msgid "{0, plural, one {Gioca # partita online} other {Gioca # partite online}}"
 msgstr "{0, plural, one {Play # online game} other {Play # online games}}"
 
 #. placeholder {0}: goal.count
-#: src/components/missionRules.ts:52
-#: src/components/missionRules.ts:71
+#: src/components/missionRules.ts:57
+#: src/components/missionRules.ts:76
 msgid "{game}: {0, plural, one {vinci # partita} other {vinci # partite}}"
 msgstr "{game}: {0, plural, one {win # game} other {win # games}}"
 
 #. placeholder {0}: goal.count
 #. placeholder {0}: unlock.count
-#: src/components/missionRules.ts:53
+#: src/components/missionRules.ts:58
 #: src/components/unlock.ts:22
 msgid "{0, plural, one {Vinci # partita online} other {Vinci # partite online}}"
 msgstr "{0, plural, one {Win # online game} other {Win # online games}}"
 
-#: src/components/missionRules.ts:55
+#: src/components/missionRules.ts:60
 #: src/components/unlock.ts:24
 msgid "Gioca online per {time}"
 msgstr "Play online for {time}"
 
 #. placeholder {0}: goal.count
-#: src/components/missionRules.ts:57
+#: src/components/missionRules.ts:62
 msgid "{0, plural, one {Gioca a # gioco} other {Gioca a # giochi diversi}}"
 msgstr "{0, plural, one {Play # game} other {Play # different games}}"
 
-#: src/components/missionRules.ts:59
+#: src/components/missionRules.ts:64
 msgid "{game}: vinci una partita entro {time}"
 msgstr "{game}: win a game within {time}"
 
 #. placeholder {0}: goal.count
-#: src/components/missionRules.ts:61
+#: src/components/missionRules.ts:66
 msgid "{0, plural, one {Completa # sfida a tempo} other {Completa # sfide a tempo}}"
 msgstr "{0, plural, one {Complete # timed challenge} other {Complete # timed challenges}}"
 
 #. placeholder {0}: goal.count
-#: src/components/missionRules.ts:63
+#: src/components/missionRules.ts:68
 msgid "{0, plural, one {Diventa maestro di # gioco (10 vittorie)} other {Diventa maestro di # giochi (10 vittorie ciascuno)}}"
 msgstr "{0, plural, one {Master # game (10 wins)} other {Master # games (10 wins each)}}"
 
 #. placeholder {0}: goal.count
-#: src/components/missionRules.ts:68
+#: src/components/missionRules.ts:73
 msgid "{0, plural, one {Completa # missione giornaliera} other {Completa # missioni giornaliere}}"
 msgstr "{0, plural, one {Complete # daily mission} other {Complete # daily missions}}"
 
-#: src/components/missionRules.ts:74
+#: src/components/missionRules.ts:79
 msgid "{game}: gioca per {time}"
 msgstr "{game}: play for {time}"
 
-#: src/components/missionRules.ts:80
+#: src/components/missionRules.ts:85
 msgid "{game}: vinci una partita entro {time}{level}"
 msgstr "{game}: win a game within {time}{level}"
 
@@ -2393,6 +2570,8 @@ msgstr "Practice against the computer"
 #: src/games/forza4/Forza4Local.tsx:45
 #: src/games/kaboo/KabooLocal.tsx:44
 #: src/games/memory/MemoryLocal.tsx:50
+#: src/games/sudoku/SudokuLocal.tsx:133
+#: src/games/sudoku/SudokuLocal.tsx:134
 msgid "Difficoltà"
 msgstr "Difficulty"
 
@@ -2404,6 +2583,7 @@ msgstr "Difficulty"
 #: src/games/memory/MemoryLocal.tsx:60
 #: src/games/rps/RpsLocal.tsx:25
 #: src/games/snake/SnakeLocal.tsx:96
+#: src/games/sudoku/SudokuLocal.tsx:148
 msgid "Inizia"
 msgstr "Start"
 
@@ -3553,157 +3733,166 @@ msgstr "Time for the word"
 msgid "{found}/{total} lettere · {misses} errori"
 msgstr "{found}/{total} letters · {misses} mistakes"
 
-#: src/games/index.ts:122
+#: src/games/index.ts:125
 msgid "Tris"
 msgstr "Tic-Tac-Toe"
 
-#: src/games/index.ts:125
+#: src/games/index.ts:128
 msgid "Tre in fila e hai vinto."
 msgstr "Three in a row and you win."
 
-#: src/games/index.ts:126
-#: src/games/index.ts:204
-#: src/games/index.ts:230
-#: src/games/index.ts:244
-#: src/games/index.ts:257
-#: src/games/index.ts:270
-#: src/games/index.ts:285
+#: src/games/index.ts:129
+#: src/games/index.ts:207
+#: src/games/index.ts:233
+#: src/games/index.ts:247
+#: src/games/index.ts:260
+#: src/games/index.ts:273
+#: src/games/index.ts:288
 #: src/games/scopa/ScopaLocal.tsx:28
 msgid "2 giocatori"
 msgstr "2 players"
 
-#: src/games/index.ts:135
+#: src/games/index.ts:138
 msgid "Ludo"
 msgstr "Ludo"
 
-#: src/games/index.ts:138
+#: src/games/index.ts:141
 msgid "Tira il dado e porta a casa le tue pedine."
 msgstr "Roll the die and bring your pawns home."
 
-#: src/games/index.ts:139
-#: src/games/index.ts:152
-#: src/games/index.ts:217
+#: src/games/index.ts:142
+#: src/games/index.ts:155
+#: src/games/index.ts:220
 msgid "2–4 giocatori"
 msgstr "2–4 players"
 
-#: src/games/index.ts:148
+#: src/games/index.ts:151
 msgid "Rubamazzo"
 msgstr "Rubamazzo"
 
-#: src/games/index.ts:151
+#: src/games/index.ts:154
 msgid "Gioca la carta giusta e ruba il mazzetto agli altri."
 msgstr "Play the right card and steal the others’ piles."
 
-#: src/games/index.ts:161
+#: src/games/index.ts:164
 msgid "Scopa"
 msgstr "Scopa"
 
-#: src/games/index.ts:164
+#: src/games/index.ts:167
 msgid "Prendi le carte dalla tavola e fai scopa."
 msgstr "Capture the cards on the table and sweep it clean."
 
-#: src/games/index.ts:165
-#: src/games/index.ts:311
+#: src/games/index.ts:168
+#: src/games/index.ts:327
 msgid "2 o 4 giocatori"
 msgstr "2 or 4 players"
 
-#: src/games/index.ts:174
+#: src/games/index.ts:177
 msgid "Briscola"
 msgstr "Briscola"
 
-#: src/games/index.ts:177
+#: src/games/index.ts:180
 msgid "Il classico con le carte italiane: supera i 60 punti."
 msgstr "The classic with Italian cards: score over 60 points."
 
-#: src/games/index.ts:178
+#: src/games/index.ts:181
 msgid "2 o 4 giocatori (a coppie)"
 msgstr "2 or 4 players (in pairs)"
 
-#: src/games/index.ts:187
+#: src/games/index.ts:190
 msgid "Scartino"
 msgstr "Scartino"
 
-#: src/games/index.ts:190
+#: src/games/index.ts:193
 msgid "Scarta per colore o numero e grida «Scartino!»."
 msgstr "Discard by colour or number and shout “Scartino!”."
 
-#: src/games/index.ts:191
+#: src/games/index.ts:194
 msgid "2–6 giocatori"
 msgstr "2–6 players"
 
-#: src/games/index.ts:200
+#: src/games/index.ts:203
 msgid "L'Impiccato"
 msgstr "Hangman"
 
-#: src/games/index.ts:203
+#: src/games/index.ts:206
 msgid "Indovina la parola prima che l’omino sia completo."
 msgstr "Guess the word before the little man is complete."
 
-#: src/games/index.ts:213
+#: src/games/index.ts:216
 msgid "Kaboo"
 msgstr "Kaboo"
 
-#: src/games/index.ts:216
+#: src/games/index.ts:219
 msgid "Ricorda le tue carte coperte e grida «Kaboo!» col totale più basso."
 msgstr "Remember your face-down cards and shout “Kaboo!” with the lowest total."
 
-#: src/games/index.ts:226
+#: src/games/index.ts:229
 msgid "Sasso, Carta, Forbice"
 msgstr "Rock, Paper, Scissors"
 
-#: src/games/index.ts:229
+#: src/games/index.ts:232
 msgid "Sfida lampo: scegli in segreto e scopri chi vince."
 msgstr "Lightning duel: choose in secret and see who wins."
 
-#: src/games/index.ts:240
+#: src/games/index.ts:243
 msgid "Forza Quattro"
 msgstr "Four in a Row"
 
-#: src/games/index.ts:243
+#: src/games/index.ts:246
 msgid "Fai cadere i dischi e mettine quattro in fila."
 msgstr "Drop the discs and line up four of them."
 
-#: src/games/index.ts:253
+#: src/games/index.ts:256
 msgid "Battaglia Navale"
 msgstr "Battleship"
 
-#: src/games/index.ts:256
+#: src/games/index.ts:259
 msgid "Schiera la flotta tra le isole e affonda quella avversaria."
 msgstr "Deploy your fleet among the islands and sink the enemy's."
 
-#: src/games/index.ts:266
+#: src/games/index.ts:269
 msgid "Memory"
 msgstr "Memory"
 
-#: src/games/index.ts:269
+#: src/games/index.ts:272
 msgid "Scopri due carte alla volta e trova più coppie dell'avversario."
 msgstr "Turn two cards at a time and find more pairs than your opponent."
 
-#: src/games/index.ts:281
+#: src/games/index.ts:284
 msgid "Air Hockey"
 msgstr "Air Hockey"
 
-#: src/games/index.ts:284
+#: src/games/index.ts:287
 msgid "Sfida lampo in tempo reale: tira forte e difendi la porta."
 msgstr "A lightning real-time duel: shoot hard and guard your goal."
 
-#: src/games/index.ts:295
+#: src/games/index.ts:298
 msgid "Snake"
 msgstr "Snake"
 
-#: src/games/index.ts:298
+#: src/games/index.ts:301
 msgid "Guida il serpente, mangia la frutta e batti il record."
 msgstr "Guide the snake, eat the fruit and beat your record."
 
-#: src/games/index.ts:299
+#: src/games/index.ts:302
+#: src/games/index.ts:315
 msgid "1 giocatore"
 msgstr "1 player"
 
-#: src/games/index.ts:307
+#: src/games/index.ts:311
+msgid "Sudoku"
+msgstr "Sudoku"
+
+#: src/games/index.ts:314
+msgid "Riempi la griglia con i numeri da 1 a 9, senza ripetizioni."
+msgstr "Fill the grid with the numbers 1 to 9, with no repeats."
+
+#: src/games/index.ts:323
 msgid "Domino"
 msgstr "Dominoes"
 
-#: src/games/index.ts:310
+#: src/games/index.ts:326
 msgid "Attacca le tessere con lo stesso numero e resta senza per primo."
 msgstr "Match the numbers on the tiles and be the first to run out."
 
@@ -4015,7 +4204,7 @@ msgid "Carta coperta {n} di {name}"
 msgstr "Face-down card {n} of {name}"
 
 #: src/games/kaboo/KabooTable.tsx:272
-#: src/pages/LeaderboardPage.tsx:82
+#: src/pages/LeaderboardPage.tsx:83
 msgid "Punti"
 msgstr "Points"
 
@@ -4070,7 +4259,7 @@ msgid "Prossima mano"
 msgstr "Next hand"
 
 #: src/games/kaboo/KabooTable.tsx:365
-#: src/pages/LeaderboardPage.tsx:81
+#: src/pages/LeaderboardPage.tsx:82
 msgid "Giocatore"
 msgstr "Player"
 
@@ -4552,7 +4741,7 @@ msgstr "{name} leaves the {card} on the table"
 
 #: src/games/rubamazzo/RubamazzoTable.tsx:114
 #: src/games/tris/TrisLocal.tsx:65
-#: src/pages/WatchPage.tsx:61
+#: src/pages/WatchPage.tsx:62
 msgid "Pareggio!"
 msgstr "It's a draw!"
 
@@ -4565,7 +4754,7 @@ msgid "Vince {name} con {n} carte!"
 msgstr "{name} wins with {n} cards!"
 
 #: src/games/rubamazzo/RubamazzoTable.tsx:123
-#: src/pages/RoomPage.tsx:158
+#: src/pages/RoomPage.tsx:160
 msgid "tu"
 msgstr "you"
 
@@ -4626,6 +4815,7 @@ msgstr "Leave the card on the table"
 
 #: src/games/rubamazzo/RubamazzoTable.tsx:260
 #: src/games/snake/SnakeLocal.tsx:278
+#: src/games/sudoku/SudokuLocal.tsx:326
 msgid "Partita finita"
 msgstr "Game over"
 
@@ -4903,7 +5093,7 @@ msgstr "Choose the colour"
 
 #: src/games/scartino/ScartinoTable.tsx:269
 #: src/games/scopa/ScopaTable.tsx:220
-#: src/pages/AccountPage.tsx:214
+#: src/pages/AccountPage.tsx:219
 #: src/pages/FriendsPage.tsx:187
 msgid "Annulla"
 msgstr "Cancel"
@@ -5144,6 +5334,7 @@ msgid "Velocità alta e costante per tutta la partita."
 msgstr "Fast, steady speed for the whole game."
 
 #: src/games/snake/SnakeLocal.tsx:80
+#: src/games/sudoku/SudokuLocal.tsx:127
 msgid "Partita in solitaria"
 msgstr "Solo game"
 
@@ -5170,10 +5361,13 @@ msgid "Frutta"
 msgstr "Fruit"
 
 #: src/games/snake/SnakeLocal.tsx:261
+#: src/games/sudoku/SudokuLocal.tsx:144
+#: src/games/sudoku/SudokuLocal.tsx:314
 msgid "Record"
 msgstr "Record"
 
 #: src/games/snake/SnakeLocal.tsx:278
+#: src/games/sudoku/SudokuLocal.tsx:326
 msgid "Nuovo record!"
 msgstr "New record!"
 
@@ -5207,6 +5401,7 @@ msgid "Giù"
 msgstr "Down"
 
 #: src/games/snake/SnakeLocal.tsx:303
+#: src/games/sudoku/SudokuLocal.tsx:380
 msgid "1 giocatore · Punti solo con le missioni"
 msgstr "1 player · Points only from missions"
 
@@ -5266,6 +5461,166 @@ msgstr "From the {SNAKE_WRAP_AFTER}th fruit the head leaves on the right and com
 msgid "Ogni frutto vale un punto: se ne mangi più del tuo <0>record</0>, il nuovo record resta salvato su questo dispositivo. È un gioco per un giocatore: le partite non danno punti in classifica, ma fanno avanzare le missioni in singolo del profilo, che danno punti extra."
 msgstr "Every fruit is worth one point: if you eat more than your <0>record</0>, the new record stays saved on this device. It's a one-player game: games give no leaderboard points, but they advance the single-player missions in your profile, which give extra points."
 
+#: src/games/sudoku/SudokuBoard.tsx:21
+msgid "Riga {row}, colonna {col}, vuota"
+msgstr "Row {row}, column {col}, empty"
+
+#: src/games/sudoku/SudokuBoard.tsx:22
+msgid "Riga {row}, colonna {col}: {v}, sbagliato"
+msgstr "Row {row}, column {col}: {v}, wrong"
+
+#: src/games/sudoku/SudokuBoard.tsx:23
+msgid "Riga {row}, colonna {col}: {v}"
+msgstr "Row {row}, column {col}: {v}"
+
+#: src/games/sudoku/SudokuBoard.tsx:38
+msgid "Griglia del Sudoku"
+msgstr "Sudoku grid"
+
+#: src/games/sudoku/SudokuLocal.tsx:40
+msgid "Tanti numeri già scritti, si risolve passo dopo passo. Al 5° errore la partita finisce."
+msgstr "Lots of numbers already written, solved step by step. The game ends at the 5th mistake."
+
+#: src/games/sudoku/SudokuLocal.tsx:41
+msgid "Meno numeri di partenza, serve più attenzione. Al 5° errore la partita finisce."
+msgstr "Fewer starting numbers, it takes more care. The game ends at the 5th mistake."
+
+#: src/games/sudoku/SudokuLocal.tsx:42
+msgid "Servono gli appunti e qualche tecnica in più. Al 3° errore la partita finisce."
+msgstr "You'll need notes and a few more techniques. The game ends at the 3rd mistake."
+
+#: src/games/sudoku/SudokuLocal.tsx:43
+msgid "Schemi per esperti, con tecniche avanzate. Al 3° errore la partita finisce."
+msgstr "Puzzles for experts, with advanced techniques. The game ends at the 3rd mistake."
+
+#: src/games/sudoku/SudokuLocal.tsx:130
+msgid "Continua la partita"
+msgstr "Resume the game"
+
+#: src/games/sudoku/SudokuLocal.tsx:148
+msgid "Nuova partita"
+msgstr "New game"
+
+#: src/games/sudoku/SudokuLocal.tsx:295
+msgid "Preparo lo schema…"
+msgstr "Preparing the puzzle…"
+
+#: src/games/sudoku/SudokuLocal.tsx:307
+#: src/games/sudoku/SudokuLocal.tsx:308
+msgid "Errori"
+msgstr "Mistakes"
+
+#: src/games/sudoku/SudokuLocal.tsx:310
+msgid "Tempo"
+msgstr "Time"
+
+#: src/games/sudoku/SudokuLocal.tsx:326
+msgid "Sudoku risolto!"
+msgstr "Sudoku solved!"
+
+#. placeholder {0}: formatTime(seconds)
+#: src/games/sudoku/SudokuLocal.tsx:329
+msgid "Tempo: {0}"
+msgstr "Time: {0}"
+
+#. placeholder {0}: state.mistakes
+#: src/games/sudoku/SudokuLocal.tsx:330
+msgid "{0, plural, one {Hai fatto # errore} other {Hai fatto # errori}}"
+msgstr "{0, plural, one {You made # mistake} other {You made # mistakes}}"
+
+#: src/games/sudoku/SudokuLocal.tsx:335
+msgid "Cambia difficoltà"
+msgstr "Change difficulty"
+
+#: src/games/sudoku/SudokuLocal.tsx:345
+msgid "Cancella"
+msgstr "Erase"
+
+#: src/games/sudoku/SudokuLocal.tsx:349
+msgid "Matita"
+msgstr "Pencil"
+
+#: src/games/sudoku/SudokuLocal.tsx:350
+msgid "ON"
+msgstr "ON"
+
+#: src/games/sudoku/SudokuLocal.tsx:350
+msgid "OFF"
+msgstr "OFF"
+
+#: src/games/sudoku/SudokuLocal.tsx:356
+msgid "Rivela il numero della casella selezionata"
+msgstr "Reveals the number of the selected cell"
+
+#: src/games/sudoku/SudokuLocal.tsx:356
+msgid "Completa un riquadro 3×3 per sbloccare un aiuto"
+msgstr "Complete a 3×3 box to unlock a hint"
+
+#: src/games/sudoku/SudokuLocal.tsx:359
+msgid "Aiuto"
+msgstr "Hint"
+
+#: src/games/sudoku/SudokuLocal.tsx:366
+msgid "Appunti"
+msgstr "Notes"
+
+#: src/games/sudoku/SudokuLocal.tsx:366
+msgid "Numeri"
+msgstr "Numbers"
+
+#: src/games/sudoku/SudokuLocal.tsx:370
+msgid "Appunto {d}"
+msgstr "Note {d}"
+
+#. placeholder {0}: state.hints
+#: src/games/sudoku/SudokuLocal.tsx:382
+msgid "{0, plural, one {# aiuto disponibile: seleziona una casella e premi Aiuto} other {# aiuti disponibili: seleziona una casella e premi Aiuto}}"
+msgstr "{0, plural, one {# hint available: select a cell and press Hint} other {# hints available: select a cell and press Hint}}"
+
+#: src/games/sudoku/SudokuLocal.tsx:383
+msgid "Completa un riquadro 3×3 per sbloccare un aiuto · Punti solo con le missioni"
+msgstr "Complete a 3×3 box to unlock a hint · Points only from missions"
+
+#: src/games/sudoku/SudokuRules.tsx:32
+msgid "Riempire la griglia 9×9 in modo che ogni riga, ogni colonna e ogni riquadro 3×3 contenga tutti i numeri da 1 a 9, senza ripetizioni."
+msgstr "Fill the 9×9 grid so that every row, every column and every 3×3 box holds all the numbers from 1 to 9, with no repeats."
+
+#: src/games/sudoku/SudokuRules.tsx:35
+msgid "Tocca una casella vuota e poi un numero. Le caselle della stessa riga, colonna e riquadro, e i numeri uguali, si colorano per aiutarti a vedere cosa manca."
+msgstr "Tap an empty cell, then a number. The cells of the same row, column and box, and the matching numbers, are highlighted to help you see what's missing."
+
+#: src/games/sudoku/SudokuRules.tsx:36
+msgid "Nel riquadro manca solo il 3: va nella casella vuota."
+msgstr "Only the 3 is missing from the box: it goes in the empty cell."
+
+#: src/games/sudoku/SudokuRules.tsx:42
+msgid "Con la <0>Matita</0> attiva i numeri diventano appunti: piccoli candidati da segnare nelle caselle vuote. Quando scrivi un numero giusto, lo stesso appunto sparisce da riga, colonna e riquadro."
+msgstr "With the <0>Pencil</0> on, numbers become notes: small candidates to mark in empty cells. When you write a right number, the same note disappears from its row, column and box."
+
+#: src/games/sudoku/SudokuRules.tsx:47
+msgid "Appunti: qui può andare il 2, il 5 o il 7."
+msgstr "Notes: a 2, a 5 or a 7 can go here."
+
+#: src/games/sudoku/SudokuRules.tsx:51
+msgid "Ogni numero sbagliato resta in rosso e conta come <0>errore</0>: in <1>Facile</1> e <2>Medio</2> la partita finisce al 5° errore, in <3>Difficile</3> e <4>Master</4> già al 3°."
+msgstr "Every wrong number stays in red and counts as a <0>mistake</0>: in <1>Easy</1> and <2>Medium</2> the game ends at the 5th mistake, in <3>Hard</3> and <4>Master</4> already at the 3rd."
+
+#: src/games/sudoku/SudokuRules.tsx:56
+msgid "L'8 c'è già nel riquadro: errore."
+msgstr "The 8 is already in the box: mistake."
+
+#: src/games/sudoku/SudokuRules.tsx:60
+msgid "Il pulsante <0>Aiuto</0> <1/> rivela il numero giusto della casella selezionata. All'inizio è scarico: ogni riquadro 3×3 completato ti dà un aiuto."
+msgstr "The <0>Hint</0> <1/> button reveals the right number of the selected cell. It starts empty: every 3×3 box you complete gives you a hint."
+
+#: src/games/sudoku/SudokuRules.tsx:69
+msgid "Vinci quando tutte le caselle sono giuste. Il cronometro misura quanto ci metti: il tempo migliore di ogni difficoltà resta salvato su questo dispositivo come record."
+msgstr "You win when every cell is right. The timer measures how long you take: the best time of each difficulty is saved on this device as your record."
+
+#: src/games/sudoku/SudokuRules.tsx:70
+msgid "Una partita interrotta resta salvata e si può continuare più tardi. È un gioco per un giocatore: le partite non danno punti in classifica, che si guadagnano solo con le missioni."
+msgstr "An unfinished game stays saved and can be resumed later. It's a one-player game: games give no leaderboard points, which are earned only through missions."
+
 #: src/games/tris/TrisBoard.tsx:8
 msgid "croce"
 msgstr "cross"
@@ -5319,104 +5674,104 @@ msgstr "If the grid fills up with no row, the game is a draw."
 msgid "Server non raggiungibile"
 msgstr "Server unreachable"
 
-#: src/pages/AccountPage.tsx:31
+#: src/pages/AccountPage.tsx:33
 msgid "Account"
 msgstr "Account"
 
-#: src/pages/AccountPage.tsx:34
+#: src/pages/AccountPage.tsx:36
 msgid "L'account è facoltativo: puoi giocare anche come ospite. Serve per ritrovare i tuoi punti su altri dispositivi."
 msgstr "An account is optional: you can also play as a guest. It lets you keep your points on other devices."
 
-#: src/pages/AccountPage.tsx:38
-#: src/pages/AccountPage.tsx:276
+#: src/pages/AccountPage.tsx:40
+#: src/pages/AccountPage.tsx:281
 msgid "Accedi"
 msgstr "Log in"
 
-#: src/pages/AccountPage.tsx:41
-#: src/pages/LeaderboardPage.tsx:54
+#: src/pages/AccountPage.tsx:43
+#: src/pages/LeaderboardPage.tsx:55
 msgid "Registrati"
 msgstr "Sign up"
 
-#: src/pages/AccountPage.tsx:91
-#: src/pages/AccountPage.tsx:200
+#: src/pages/AccountPage.tsx:93
+#: src/pages/AccountPage.tsx:205
 msgid "Cambia nome utente"
 msgstr "Change username"
 
 #. placeholder {0}: total.points
-#: src/pages/AccountPage.tsx:99
+#: src/pages/AccountPage.tsx:102
 msgid "#{rank} in classifica · {0, plural, one {# punto} other {# punti}}"
 msgstr "#{rank} on the leaderboard · {0, plural, one {# point} other {# points}}"
 
-#: src/pages/AccountPage.tsx:100
+#: src/pages/AccountPage.tsx:103
 msgid "Gioca una partita online per entrare in classifica"
 msgstr "Play an online game to join the leaderboard"
 
-#: src/pages/AccountPage.tsx:107
+#: src/pages/AccountPage.tsx:110
 msgid "partite"
 msgstr "games"
 
-#: src/pages/AccountPage.tsx:111
-#: src/pages/LeaderboardPage.tsx:113
+#: src/pages/AccountPage.tsx:114
+#: src/pages/LeaderboardPage.tsx:115
 msgid "vittorie"
 msgstr "wins"
 
-#: src/pages/AccountPage.tsx:115
+#: src/pages/AccountPage.tsx:118
 msgid "vinte"
 msgstr "won"
 
-#: src/pages/AccountPage.tsx:124
+#: src/pages/AccountPage.tsx:127
 msgid "Gioco preferito"
 msgstr "Favourite game"
 
-#: src/pages/AccountPage.tsx:140
+#: src/pages/AccountPage.tsx:145
 msgid "{email} · su TRUESAVE dal {date}"
 msgstr "{email} · on TRUESAVE since {date}"
 
-#: src/pages/AccountPage.tsx:144
+#: src/pages/AccountPage.tsx:149
 msgid "Esci dall'account"
 msgstr "Log out"
 
-#: src/pages/AccountPage.tsx:201
+#: src/pages/AccountPage.tsx:206
 msgid "Nuovo nome utente"
 msgstr "New username"
 
-#: src/pages/AccountPage.tsx:217
+#: src/pages/AccountPage.tsx:222
 msgid "Salva"
 msgstr "Save"
 
-#: src/pages/AccountPage.tsx:259
+#: src/pages/AccountPage.tsx:264
 msgid "Nome utente o email"
 msgstr "Username or email"
 
-#: src/pages/AccountPage.tsx:267
+#: src/pages/AccountPage.tsx:272
 msgid "Password"
 msgstr "Password"
 
-#: src/pages/AccountPage.tsx:280
+#: src/pages/AccountPage.tsx:285
 msgid "{guestGames, plural, one {Hai giocato # partita come ospite su questo dispositivo: accedendo a un account esistente non verrà trasferita. Per tenerla, registrati.} other {Hai giocato # partite come ospite su questo dispositivo: accedendo a un account esistente non verranno trasferite. Per tenerle, registrati.}}"
 msgstr "{guestGames, plural, one {You played # game as a guest on this device: it will not be transferred if you log in to an existing account. To keep it, sign up.} other {You played # games as a guest on this device: they will not be transferred if you log in to an existing account. To keep them, sign up.}}"
 
-#: src/pages/AccountPage.tsx:283
+#: src/pages/AccountPage.tsx:288
 msgid "I punti fatti come ospite su questo dispositivo restano all'ospite."
 msgstr "Points scored as a guest on this device stay with the guest."
 
-#: src/pages/AccountPage.tsx:296
+#: src/pages/AccountPage.tsx:301
 msgid "Nome utente"
 msgstr "Username"
 
-#: src/pages/AccountPage.tsx:305
+#: src/pages/AccountPage.tsx:310
 msgid "Email"
 msgstr "Email"
 
-#: src/pages/AccountPage.tsx:307
+#: src/pages/AccountPage.tsx:312
 msgid "Password (almeno 8 caratteri)"
 msgstr "Password (at least 8 characters)"
 
-#: src/pages/AccountPage.tsx:316
+#: src/pages/AccountPage.tsx:321
 msgid "Crea account"
 msgstr "Create account"
 
-#: src/pages/AccountPage.tsx:318
+#: src/pages/AccountPage.tsx:323
 msgid "I punti già fatti su questo dispositivo passano al tuo account."
 msgstr "Points already scored on this device move to your account."
 
@@ -5559,7 +5914,7 @@ msgid "Crea una stanza"
 msgstr "Create a room"
 
 #: src/pages/GamePage.tsx:111
-#: src/pages/WatchPage.tsx:124
+#: src/pages/WatchPage.tsx:126
 msgid "CODICE"
 msgstr "CODE"
 
@@ -5572,7 +5927,7 @@ msgid "Guarda la partita su questo schermo, senza giocare"
 msgstr "Watch the game on this screen, without playing"
 
 #: src/pages/GamePage.tsx:127
-#: src/pages/WatchPage.tsx:129
+#: src/pages/WatchPage.tsx:131
 msgid "Guarda"
 msgstr "Watch"
 
@@ -5616,79 +5971,79 @@ msgstr "Coming soon"
 msgid "Altri giochi in arrivo"
 msgstr "More games on the way"
 
-#: src/pages/LeaderboardPage.tsx:47
+#: src/pages/LeaderboardPage.tsx:48
 msgid "Globale"
 msgstr "Global"
 
-#: src/pages/LeaderboardPage.tsx:49
+#: src/pages/LeaderboardPage.tsx:50
 msgid "Personale"
 msgstr "Personal"
 
-#: src/pages/LeaderboardPage.tsx:54
+#: src/pages/LeaderboardPage.tsx:55
 msgid "In classifica ci sono solo i giocatori registrati."
 msgstr "Only registered players appear on the leaderboard."
 
-#: src/pages/LeaderboardPage.tsx:55
+#: src/pages/LeaderboardPage.tsx:56
 msgid "per entrarci: i punti che hai già fatto su questo dispositivo restano tuoi."
 msgstr "to join it: the points you already scored on this device stay yours."
 
-#: src/pages/LeaderboardPage.tsx:61
+#: src/pages/LeaderboardPage.tsx:62
 msgid "Qui ti confronti solo con i tuoi amici."
 msgstr "Here you compare yourself with your friends only."
 
-#: src/pages/LeaderboardPage.tsx:68
+#: src/pages/LeaderboardPage.tsx:69
 msgid "Tutti"
 msgstr "All"
 
-#: src/pages/LeaderboardPage.tsx:75
+#: src/pages/LeaderboardPage.tsx:76
 msgid "Nessuna partita online ancora. Sii il primo!"
 msgstr "No online games yet. Be the first!"
 
-#: src/pages/LeaderboardPage.tsx:83
+#: src/pages/LeaderboardPage.tsx:84
 msgid "Vittorie / Pareggi / Sconfitte"
 msgstr "Wins / Draws / Losses"
 
-#: src/pages/LeaderboardPage.tsx:83
+#: src/pages/LeaderboardPage.tsx:84
 msgid "V/P/S"
 msgstr "W/D/L"
 
-#: src/pages/LeaderboardPage.tsx:111
+#: src/pages/LeaderboardPage.tsx:113
 msgid "punti"
 msgstr "points"
 
-#: src/pages/LeaderboardPage.tsx:112
+#: src/pages/LeaderboardPage.tsx:114
 msgid "posizione"
 msgstr "rank"
 
-#: src/pages/LeaderboardPage.tsx:114
+#: src/pages/LeaderboardPage.tsx:116
 msgid "pareggi"
 msgstr "draws"
 
-#: src/pages/LeaderboardPage.tsx:115
+#: src/pages/LeaderboardPage.tsx:117
 msgid "sconfitte"
 msgstr "losses"
 
-#: src/pages/LeaderboardPage.tsx:119
+#: src/pages/LeaderboardPage.tsx:121
 msgid "Per gioco"
 msgstr "By game"
 
-#: src/pages/LeaderboardPage.tsx:144
+#: src/pages/LeaderboardPage.tsx:146
 msgid "Ultime partite"
 msgstr "Recent games"
 
-#: src/pages/LeaderboardPage.tsx:146
+#: src/pages/LeaderboardPage.tsx:148
 msgid "Gioca una partita online per guadagnare punti."
 msgstr "Play an online game to earn points."
 
-#: src/pages/LeaderboardPage.tsx:152
+#: src/pages/LeaderboardPage.tsx:154
 msgid "Vittoria"
 msgstr "Win"
 
-#: src/pages/LeaderboardPage.tsx:152
+#: src/pages/LeaderboardPage.tsx:154
 msgid "Pareggio"
 msgstr "Draw"
 
-#: src/pages/LeaderboardPage.tsx:152
+#: src/pages/LeaderboardPage.tsx:154
 msgid "Sconfitta"
 msgstr "Loss"
 
@@ -5696,112 +6051,112 @@ msgstr "Loss"
 msgid "Modalità non disponibile."
 msgstr "Mode not available."
 
-#: src/pages/RoomPage.tsx:29
+#: src/pages/RoomPage.tsx:30
 msgid "Entra nella stanza"
 msgstr "Join the room"
 
-#: src/pages/RoomPage.tsx:71
+#: src/pages/RoomPage.tsx:72
 msgid "Gioca con me! Stanza {code}"
 msgstr "Play with me! Room {code}"
 
-#: src/pages/RoomPage.tsx:82
+#: src/pages/RoomPage.tsx:83
 msgid "Connessione alla stanza…"
 msgstr "Connecting to the room…"
 
-#: src/pages/RoomPage.tsx:84
+#: src/pages/RoomPage.tsx:85
 msgid "Cambia nome"
 msgstr "Change name"
 
-#: src/pages/RoomPage.tsx:86
+#: src/pages/RoomPage.tsx:87
 msgid "Torna indietro"
 msgstr "Go back"
 
-#: src/pages/RoomPage.tsx:111
+#: src/pages/RoomPage.tsx:112
 msgid "{pts, plural, one {+# punto} other {+# punti}}"
 msgstr "{pts, plural, one {+# point} other {+# points}}"
 
 #. placeholder {0}: w.length
-#: src/pages/RoomPage.tsx:116
+#: src/pages/RoomPage.tsx:117
 msgid "{0, plural, one {Ha vinto {names}} other {Hanno vinto {names}}}"
 msgstr "{0, plural, one {{names} won} other {{names} won}}"
 
-#: src/pages/RoomPage.tsx:126
+#: src/pages/RoomPage.tsx:127
 msgid "Non ci sono più abbastanza giocatori per la rivincita."
 msgstr "There aren't enough players left for a rematch."
 
-#: src/pages/RoomPage.tsx:142
+#: src/pages/RoomPage.tsx:143
 msgid "Apri lo schermo spettatore"
 msgstr "Open the spectator screen"
 
-#: src/pages/RoomPage.tsx:150
+#: src/pages/RoomPage.tsx:151
 msgid "Connessione persa, riconnessione…"
 msgstr "Connection lost, reconnecting…"
 
-#: src/pages/RoomPage.tsx:159
-#: src/pages/WatchPage.tsx:105
+#: src/pages/RoomPage.tsx:161
+#: src/pages/WatchPage.tsx:107
 msgid "Host"
 msgstr "Host"
 
-#: src/pages/RoomPage.tsx:160
+#: src/pages/RoomPage.tsx:162
 msgid "Squadra {n}"
 msgstr "Team {n}"
 
-#: src/pages/RoomPage.tsx:167
+#: src/pages/RoomPage.tsx:169
 msgid "In attesa…"
 msgstr "Waiting…"
 
 #. placeholder {0}: room.spectators
-#: src/pages/RoomPage.tsx:172
+#: src/pages/RoomPage.tsx:174
 msgid "{0, plural, one {# schermo spettatore} other {# schermi spettatore}}"
 msgstr "{0, plural, one {# spectator screen} other {# spectator screens}}"
 
-#: src/pages/RoomPage.tsx:184
+#: src/pages/RoomPage.tsx:186
 msgid "Inizia la partita"
 msgstr "Start the game"
 
-#: src/pages/RoomPage.tsx:186
-#: src/pages/WatchPage.tsx:48
+#: src/pages/RoomPage.tsx:188
+#: src/pages/WatchPage.tsx:49
 msgid "In attesa che l'host avvii la partita…"
 msgstr "Waiting for the host to start the game…"
 
-#: src/pages/RoomPage.tsx:190
+#: src/pages/RoomPage.tsx:192
 msgid "Condividi il codice <0>{code}</0> per invitare qualcuno."
 msgstr "Share the code <0>{code}</0> to invite someone."
 
-#: src/pages/WatchPage.tsx:29
+#: src/pages/WatchPage.tsx:30
 msgid "La stanza è stata chiusa."
 msgstr "The room has been closed."
 
-#: src/pages/WatchPage.tsx:34
+#: src/pages/WatchPage.tsx:35
 msgid "Connessione…"
 msgstr "Connecting…"
 
-#: src/pages/WatchPage.tsx:41
+#: src/pages/WatchPage.tsx:42
 msgid "Inquadra il QR o entra con il codice"
 msgstr "Scan the QR code or join with the code"
 
-#: src/pages/WatchPage.tsx:47
+#: src/pages/WatchPage.tsx:48
 msgid "{missing, plural, one {Manca # giocatore…} other {Mancano # giocatori…}}"
 msgstr "{missing, plural, one {# more player needed…} other {# more players needed…}}"
 
 #. placeholder {0}: w.length
-#: src/pages/WatchPage.tsx:61
+#: src/pages/WatchPage.tsx:62
 msgid "{0, plural, one {Ha vinto {names}!} other {Hanno vinto {names}!}}"
 msgstr "{0, plural, one {{names} won!} other {{names} won!}}"
 
-#: src/pages/WatchPage.tsx:85
+#: src/pages/WatchPage.tsx:86
 msgid "Spettatori"
 msgstr "Spectators"
 
-#: src/pages/WatchPage.tsx:89
+#: src/pages/WatchPage.tsx:90
 msgid "Riconnessione…"
 msgstr "Reconnecting…"
 
-#: src/pages/WatchPage.tsx:145
+#: src/pages/WatchPage.tsx:147
 msgid "Esci da schermo intero"
 msgstr "Exit full screen"
 
-#: src/pages/WatchPage.tsx:145
+#: src/pages/WatchPage.tsx:147
 msgid "Schermo intero"
 msgstr "Full screen"
 

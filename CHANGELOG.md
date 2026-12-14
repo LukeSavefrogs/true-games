@@ -17,6 +17,19 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   edge of the table, and whoever goes out (or has the fewest pips when
   nobody can play) scores the opponents' pips. Single hand or to 50 or 100
   points, with or without a time limit per move.
+- Titles and avatar frames unlocked at levels 5, 10, 25, 50, 100, 250,
+  500, 1000, 2500 and 5000, showier as the level grows. Pick any unlocked
+  title and frame in the profile: they show in the profile, in the
+  leaderboard and next to your name in games.
+- Sudoku: single-player, on the device only, with four levels (easy,
+  medium, hard, master) and puzzles made on the spot with a unique
+  solution. Highlights for row, column, box and equal numbers; pencil
+  mode for notes, cleared by themselves when a number is placed; the game
+  ends at the 5th mistake (easy, medium) or the 3rd (hard, master); a
+  hint that reveals a cell, earned by completing a 3×3 box. Timer with
+  the best time of each level, and the game in progress is saved. No
+  points by itself, but its own missions: games played and solved, play
+  time, numbers found and a solve within a time for each level.
 - Sound: real recordings (public domain), with a tick on the buttons, a
   chime when your turn starts, a jingle when a game ends and the moves
   of every game (cards, discs, die, letters, puck, shots at sea…).
