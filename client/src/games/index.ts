@@ -1,11 +1,12 @@
 import type { MessageDescriptor } from '@lingui/core';
 import { msg } from '@lingui/core/macro';
 import { MEMORY_REVEAL_MS, RPS_REVEAL_MS, type GameId, type PlayerId, type RoomView, type SoloGameId } from '@veroplay/shared';
-import { Brain, CircleDot, Disc3, Dices, GalleryHorizontalEnd, Grid3x3, HandGrab, Layers, LayoutGrid, PencilLine, Scissors, Ship, Spade, Worm, type LucideIcon } from 'lucide-react';
+import { Brain, CircleDot, Dice5, Disc3, Dices, GalleryHorizontalEnd, Grid3x3, HandGrab, Layers, LayoutGrid, PencilLine, Scissors, Ship, Spade, Worm, type LucideIcon } from 'lucide-react';
 import type { ComponentType } from 'react';
 import airhockeyArt from '../assets/games/airhockey.webp';
 import battleshipArt from '../assets/games/battleship.webp';
 import briscolaArt from '../assets/games/briscola.webp';
+import farkleArt from '../assets/games/farkle.webp';
 import forza4Art from '../assets/games/forza4.webp';
 import hangmanArt from '../assets/games/hangman.webp';
 import kabooArt from '../assets/games/kaboo.webp';
@@ -26,6 +27,9 @@ import { BattleshipRules } from './battleship/BattleshipRules';
 import { BriscolaLocal } from './briscola/BriscolaLocal';
 import { BriscolaOnline } from './briscola/BriscolaOnline';
 import { BriscolaRules } from './briscola/BriscolaRules';
+import { FarkleLocal } from './farkle/FarkleLocal';
+import { FarkleOnline } from './farkle/FarkleOnline';
+import { FarkleRules } from './farkle/FarkleRules';
 import { Forza4Local } from './forza4/Forza4Local';
 import { Forza4Online } from './forza4/Forza4Online';
 import { Forza4Rules } from './forza4/Forza4Rules';
@@ -284,6 +288,19 @@ const games: GameUi[] = [
     Local: AirHockeyLocal,
     Online: AirHockeyOnline,
     Rules: AirHockeyRules,
+  },
+  {
+    id: 'farkle',
+    name: msg`Farkle`,
+    icon: Dice5,
+    art: farkleArt,
+    tagline: msg`Lancia sei dadi, metti da parte i punti e sappi quando fermarti.`,
+    players: msg`2 o 4 giocatori`,
+    addedAt: '2026-12-14T18:30:00+01:00',
+    localModes: ['local', 'cpu'],
+    Local: FarkleLocal,
+    Online: FarkleOnline,
+    Rules: FarkleRules,
   },
   {
     id: 'snake',
