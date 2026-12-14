@@ -1,0 +1,92 @@
+:root {
+  --snake-cell-a: light-dark(#f7efe6, #3a3352);
+  --snake-cell-b: light-dark(#fdf9f3, #332d49);
+  --snake-frame: light-dark(#e9cfc4, #5b4f72);
+}
+
+.snake-setup { width: min(94vw, 460px); }
+.snake-setup .segmented { justify-content: center; margin-bottom: 0.2rem; }
+
+.snake-area { width: min(100%, 520px); margin-inline: auto; gap: 0.6rem; }
+
+/* Thin bar: fruits, record and sound, nothing else. */
+.snake-bar {
+  display: flex; align-items: center; gap: 1rem; width: 100%;
+  padding: 0.4rem 0.6rem 0.4rem 0.9rem; font-size: 0.95rem;
+}
+.snake-bar .with-icon { gap: 0.35rem; }
+.snake-trophy { color: var(--gold); }
+.snake-mute { margin-left: auto; }
+
+.snake-arena {
+  position: relative; width: 100%;
+  padding: clamp(6px, 2vw, 12px);
+  border-radius: var(--radius);
+  background:
+    radial-gradient(circle at 15% 10%, var(--bloom-rose), transparent 45%),
+    radial-gradient(circle at 90% 95%, var(--bloom-mint), transparent 45%),
+    var(--card);
+  border: 1px solid var(--line);
+  box-shadow: inset 0 0 0 clamp(4px, 1.2vw, 7px) var(--snake-frame), 0 4px 14px rgb(45 40 67 / 0.08);
+  /* Swipes steer the snake instead of scrolling the page. */
+  touch-action: none;
+  user-select: none;
+}
+.snake-board { display: block; width: 100%; height: auto; border-radius: 10px; overflow: hidden; }
+.snake-board.over { filter: saturate(0.6); }
+.snake-cell-a { fill: var(--snake-cell-a); }
+.snake-cell-b { fill: var(--snake-cell-b); }
+.snake-seg { stroke: #2f7a6a; stroke-width: 0.04; stroke-opacity: 0.55; }
+.snake-eye { fill: #fff; stroke: #2d2843; stroke-width: 0.02; }
+.snake-pupil { fill: #2d2843; }
+.snake-blush { fill: #f5a3b8; opacity: 0.55; }
+.snake-tongue { stroke: #e0607f; stroke-width: 0.05; stroke-linecap: round; fill: none; }
+.snake-fruit { animation: snake-pop 0.25s ease-out; transform-box: fill-box; transform-origin: center; }
+@keyframes snake-pop { from { transform: scale(0.3); opacity: 0; } }
+
+.snake-end {
+  position: absolute; inset: 0; display: grid; place-items: center; padding: 0.8rem;
+  background: color-mix(in srgb, var(--bg) 45%, transparent); border-radius: var(--radius);
+  animation: snake-fade 0.3s ease-out;
+}
+.snake-end .end-screen { max-width: 360px; }
+@keyframes snake-fade { from { opacity: 0; } }
+
+.snake-foot {
+  display: grid; grid-template-columns: 1fr auto 1fr; align-items: center;
+  gap: 0.4rem; width: 100%;
+}
+.snake-foot .snake-controls { grid-column: 3; justify-self: end; margin: 0; }
+.snake-foot .snake-controls button { padding: 0.25rem 0.6rem; font-size: 0.85rem; }
+.snake-hint { grid-column: 1 / -1; justify-self: center; text-align: center; }
+.snake-swipe .snake-foot { grid-template-columns: 1fr auto; }
+.snake-swipe .snake-foot .snake-controls { grid-column: 2; }
+.snake-swipe .snake-hint { grid-column: 1; grid-row: 1; justify-self: start; text-align: left; }
+
+/* Small cross of arrows under the arena. */
+.snake-pad {
+  grid-column: 2; display: grid; gap: 0.25rem;
+  grid-template: 'a up b' 'left c right' 'd down e' / 40px 40px 40px;
+}
+.snake-key {
+  display: grid; place-items: center; width: 40px; height: 40px; padding: 0;
+  border: 1px solid var(--line); border-radius: 10px; background: var(--card); color: var(--text);
+  box-shadow: 0 2px 0 var(--line); cursor: pointer; touch-action: manipulation;
+}
+.snake-key:active { transform: translateY(2px); box-shadow: none; background: color-mix(in srgb, var(--lavender) 40%, var(--card)); }
+.snake-key-up { grid-area: up; }
+.snake-key-down { grid-area: down; }
+.snake-key-left { grid-area: left; }
+.snake-key-right { grid-area: right; }
+
+/* Rules: a tiny arena. */
+.rules-snake {
+  display: grid; grid-template-columns: repeat(var(--cols), 18px); gap: 2px;
+  padding: 4px; border-radius: 8px; background: var(--snake-frame);
+}
+.rules-snake > span { width: 18px; height: 18px; border-radius: 4px; background: var(--snake-cell-b); display: grid; place-items: center; }
+.rules-snake > span.body { background: #82cf8f; }
+.rules-snake > span.head { background: #4fa592; border-radius: 7px; }
+.rules-snake > span.crash { background: var(--bad); }
+.rules-snake svg { width: 16px; height: 16px; }
+.rules-snake-fruits { display: flex; justify-content: center; gap: 0.5rem; }
