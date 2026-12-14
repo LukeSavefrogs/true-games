@@ -1,19 +1,13 @@
-import clickUrl from '../assets/sounds/click.mp3';
-import turnUrl from '../assets/sounds/turn.mp3';
-import winUrl from '../assets/sounds/win.mp3';
-import lossUrl from '../assets/sounds/loss.mp3';
-import drawUrl from '../assets/sounds/draw.mp3';
-import card1Url from '../assets/sounds/card-1.mp3';
-import card2Url from '../assets/sounds/card-2.mp3';
-import card3Url from '../assets/sounds/card-3.mp3';
-import card4Url from '../assets/sounds/card-4.mp3';
-import eatUrl from '../assets/sounds/eat.mp3';
-import crashUrl from '../assets/sounds/crash.mp3';
-import splashUrl from '../assets/sounds/splash.mp3';
-import hitUrl from '../assets/sounds/hit.mp3';
-import sunkUrl from '../assets/sounds/sunk.mp3';
 import { loadBuffer, onAudioState, running } from './engine';
 import { getAudioSettings } from './settings';
+
+/** URL of every file in assets/sounds, by name (e.g. `card-1`). */
+const FILES = Object.fromEntries(
+  Object.entries(import.meta.glob<string>('../assets/sounds/*.mp3', { eager: true, query: '?url', import: 'default' })).map(
+    ([path, url]) => [path.slice(path.lastIndexOf('/') + 1, -4), url],
+  ),
+);
+const files = (...names: string[]) => names.map((n) => FILES[n]);
 
 /**
  * Recorded sound effects (CC0, see `assets/sounds/CREDITS.md`): each has one
@@ -21,21 +15,41 @@ import { getAudioSettings } from './settings';
  */
 const SOUNDS = {
   /** Light tick on the main buttons. */
-  click: { urls: [clickUrl], gain: 0.35 },
+  click: { urls: files('click'), gain: 0.35 },
   /** It's your turn. */
-  turn: { urls: [turnUrl], gain: 0.5 },
-  win: { urls: [winUrl], gain: 0.9 },
-  loss: { urls: [lossUrl], gain: 0.8 },
-  draw: { urls: [drawUrl], gain: 0.5 },
+  turn: { urls: files('turn'), gain: 0.5 },
+  win: { urls: files('win'), gain: 0.9 },
+  loss: { urls: files('loss'), gain: 0.8 },
+  draw: { urls: files('draw'), gain: 0.5 },
   /** A card sliding on the table. */
-  card: { urls: [card1Url, card2Url, card3Url, card4Url], gain: 0.8 },
+  card: { urls: files('card-1', 'card-2', 'card-3', 'card-4'), gain: 0.8 },
+  /** Memory: a card turned over; a pair found. */
+  flip: { urls: files('flip-1', 'flip-2'), gain: 1 },
+  match: { urls: files('match'), gain: 0.5 },
+  /** Tris: a mark placed. */
+  place: { urls: files('place-1', 'place-2', 'place-3'), gain: 1 },
+  /** Forza Quattro: a disc landing. */
+  disc: { urls: files('disc-1', 'disc-2', 'disc-3'), gain: 1 },
+  /** Ludo: the die thrown, a pawn's step, a pawn captured. */
+  dice: { urls: files('dice-1', 'dice-2', 'dice-3'), gain: 1 },
+  step: { urls: files('place-1', 'place-2', 'place-3'), gain: 0.45 },
+  capture: { urls: files('capture'), gain: 1 },
+  /** Impiccato: a right letter, a wrong one. */
+  right: { urls: files('right'), gain: 0.5 },
+  wrong: { urls: files('wrong'), gain: 0.45 },
+  /** Morra cinese: the fist beating the chant, the hands shown. */
+  knock: { urls: files('knock'), gain: 0.6 },
+  swish: { urls: files('swish'), gain: 0.5 },
+  /** Air Hockey: the puck hitting a mallet or the rail; a goal. */
+  puck: { urls: files('puck-1', 'puck-2', 'puck-3', 'puck-4'), gain: 0.8 },
+  goal: { urls: files('goal'), gain: 0.6 },
   /** Snake eats a fruit, Snake crashes. */
-  eat: { urls: [eatUrl], gain: 0.6 },
-  crash: { urls: [crashUrl], gain: 0.6 },
+  eat: { urls: files('eat'), gain: 0.6 },
+  crash: { urls: files('crash'), gain: 0.6 },
   /** Battaglia Navale: missed shot, hit, sunk. */
-  splash: { urls: [splashUrl], gain: 0.9 },
-  hit: { urls: [hitUrl], gain: 0.6 },
-  sunk: { urls: [sunkUrl], gain: 0.55 },
+  splash: { urls: files('splash'), gain: 0.9 },
+  hit: { urls: files('hit'), gain: 0.6 },
+  sunk: { urls: files('sunk'), gain: 0.55 },
 } satisfies Record<string, { urls: string[]; gain: number }>;
 
 export type SoundName = keyof typeof SOUNDS;
@@ -61,11 +75,11 @@ const lastAt = new Map<SoundName, number>();
 const MIN_GAP = 0.035;
 
 /**
- * Plays a sound effect, `delayMs` from now. Does nothing before the first
+ * Plays a sound effect, `delayMs` from now, at `volume` (0 to 1) of its level. Does nothing before the first
  * tap (the browser wouldn't play it), while it's still loading, when muted
  * or with the effects off.
  */
-export function playSound(name: SoundName, delayMs = 0) {
+export function playSound(name: SoundName, delayMs = 0, volume = 1) {
   const e = running();
   const s = getAudioSettings();
   if (!e || s.muted || !s.sfx || s.sfxVolume === 0) return;
@@ -78,10 +92,10 @@ export function playSound(name: SoundName, delayMs = 0) {
   lastAt.set(name, t);
   const src = e.ctx.createBufferSource();
   src.buffer = buffer;
-  // Cards: a slightly different pitch every time, so a deal doesn't sound mechanical.
-  if (name === 'card') src.playbackRate.value = 0.92 + Math.random() * 0.16;
+  // Repeated sounds: a slightly different pitch every time, so they don't sound mechanical.
+  if (name === 'card' || name === 'step' || name === 'puck') src.playbackRate.value = 0.92 + Math.random() * 0.16;
   const gain = e.ctx.createGain();
-  gain.gain.value = sound.gain;
+  gain.gain.value = sound.gain * volume;
   src.connect(gain).connect(e.sfx);
   src.start(t);
 }
