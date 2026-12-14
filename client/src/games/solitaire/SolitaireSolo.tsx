@@ -16,6 +16,7 @@ import {
 import { Flag, Play, RotateCcw, Trophy } from 'lucide-react';
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { EndScreen } from '../../components/EndScreen';
+import { LeaveGameDialog } from '../../components/LeaveGameDialog';
 import { tr } from '../../i18n';
 import { reportSolo } from '../../net/solo';
 import { SolitaireTable } from './SolitaireTable';
@@ -165,6 +166,7 @@ function SolitaireSoloGame({ draw, resume, onChange }: GameProps) {
   );
   const [error, setError] = useState<string | null>(null);
   const [newRecord, setNewRecord] = useState(false);
+  const [confirmGiveUp, setConfirmGiveUp] = useState(false);
   // Play time, for the missions and the record: no clock is shown while playing.
   const seconds = useRef(resume?.seconds ?? 0);
   const view = useMemo(() => solSoloView(state, 'tu'), [state]);
@@ -247,7 +249,7 @@ function SolitaireSoloGame({ draw, resume, onChange }: GameProps) {
         onMove={play}
         tick={state}
         actions={
-          <button className="btn" onClick={giveUp}>
+          <button className="btn" onClick={() => setConfirmGiveUp(true)}>
             <Flag size={18} /> {t`Abbandona`}
           </button>
         }
@@ -274,6 +276,14 @@ function SolitaireSoloGame({ draw, resume, onChange }: GameProps) {
         </EndScreen>
       )}
       <p className="hint">{t`1 giocatore · Punti solo con le missioni`}</p>
+      <LeaveGameDialog
+        open={confirmGiveUp}
+        onLeave={giveUp}
+        onStay={() => setConfirmGiveUp(false)}
+        message={t`La partita finisce e conta come persa: non potrai riprenderla.`}
+        hint={t`Per continuarla più tardi, esci con la freccia in alto invece di abbandonare: resta salvata.`}
+        leaveLabel={t`Abbandona`}
+      />
     </div>
   );
 }
