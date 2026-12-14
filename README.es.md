@@ -128,7 +128,7 @@ La cuenta es opcional: sin iniciar sesión se juega como invitado, con una ident
 
 ## Amigos
 
-Los amigos son para quien tiene una cuenta (página **Amigos**, `/friends`): se buscan por apodo, se envían, aceptan o rechazan las solicitudes y se elimina a un amigo. Junto a cada amigo confirmado está su estado en tiempo real (**En línea**, **En partida**, **Desconectado**), que solo ven los amigos; una cuenta sigue conectada mientras el sitio está abierto, así los amigos la ven en línea y las invitaciones llegan en cualquier página.
+Los amigos son para quien tiene una cuenta (página **Amigos**, `/friends`): se buscan por apodo, se envían, aceptan o rechazan las solicitudes y se elimina a un amigo. Junto a cada amigo confirmado está su estado en tiempo real (**En línea**, **En partida**, **Desconectado**), que solo ven los amigos; **En partida** vale para las salas online y también para las partidas en el dispositivo (contra el ordenador, solo o en la misma pantalla), que la página comunica al servidor (`presence:local`, `client/src/net/localPlay.ts`) mientras la pestaña está visible, hasta la pantalla final o al salir; a un amigo que juega en el dispositivo se le puede invitar igualmente, a uno en una sala online no; una cuenta sigue conectada mientras el sitio está abierto, así los amigos la ven en línea y las invitaciones llegan en cualquier página.
 
 **Invitar / Desafiar** (para los amigos en línea) hace elegir un juego y sus reglas, crea la sala y envía la invitación, que el amigo acepta o rechaza desde una notificación. Desde la sala, **Invitar amigos** llama a otros amigos; en los juegos por parejas (Briscola y Scopa a 4) **En equipo** los pone en el propio equipo (`teams` y `seatTeams` en `shared/src/game.ts`). Las partidas entre amigos son partidas online como las demás: dan puntos, niveles y avatares.
 
@@ -221,7 +221,7 @@ Con Turso el token de destino va en `TO_AUTH_TOKEN` (el de origen en `FROM_AUTH_
 
 ## Deploy en Render
 
-`render.yaml` describe un servicio web Docker en el plan gratuito. En Render: **New → Blueprint**, elige el repositorio y luego define `DATABASE_URL` (y `DATABASE_AUTH_TOKEN` para Turso). Cada push a `main` hace un nuevo deploy.
+`render.yaml` describe un servicio web Docker en el plan gratuito. En Render: **New → Blueprint**, elige el repositorio y luego define `DATABASE_URL` (y `DATABASE_AUTH_TOKEN` para Turso). Un push a `main` no hace el deploy (`autoDeployTrigger: off`): lo hace publicar una release en GitHub, con un workflow (`.github/workflows/deploy.yml`) que llama al deploy hook del servicio con el commit de la release. Las pre-releases no van a producción (sí cuando pasan a release completa); para un deploy manual está **Run workflow** en Actions → Deploy, desde `main` o una etiqueta de release (las demás ramas se rechazan). Configuración, una sola vez: copia el **Deploy Hook** de los Settings del servicio en Render en un secret llamado `RENDER_DEPLOY_HOOK_URL` del environment `production` (Settings → Environments → New environment; en las ramas y etiquetas de despliegue permite solo `main` y las etiquetas `v*`, y añádete como revisor obligatorio si quieres aprobar cada despliegue) y comprueba que el **Auto-Deploy** del servicio esté en **Off** (el Blueprint lo pone al sincronizarse).
 
 En el plan gratuito el servicio se duerme tras un periodo sin visitas: el primer acceso siguiente tarda alrededor de un minuto.
 

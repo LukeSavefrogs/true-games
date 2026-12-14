@@ -142,8 +142,8 @@ msgstr "No puedes añadirte a ti mismo"
 
 #. js-lingui-explicit-id
 #: ../server/src/db.ts:464
-#: ../server/src/index.ts:483
-#: ../server/src/index.ts:505
+#: ../server/src/index.ts:485
+#: ../server/src/index.ts:507
 msgid "Giocatore non trovato"
 msgstr "Jugador no encontrado"
 
@@ -163,107 +163,107 @@ msgid "Hai raggiunto il limite di amici"
 msgstr "Has alcanzado el límite de amigos"
 
 #. js-lingui-explicit-id
-#: ../server/src/index.ts:246
+#: ../server/src/index.ts:248
 msgid "\"{name}\" è il nome di un account: accedi o scegli un altro nome"
 msgstr "\"{name}\" es el nombre de una cuenta: inicia sesión o elige otro nombre"
 
 #. js-lingui-explicit-id
-#: ../server/src/index.ts:373
+#: ../server/src/index.ts:375
 msgid "Classifica non disponibile"
 msgstr "Clasificación no disponible"
 
 #. js-lingui-explicit-id
-#: ../server/src/index.ts:382
+#: ../server/src/index.ts:384
 msgid "Statistiche non disponibili"
 msgstr "Estadísticas no disponibles"
 
 #. js-lingui-explicit-id
-#: ../server/src/index.ts:392
+#: ../server/src/index.ts:394
 msgid "Missioni non disponibili"
 msgstr "Misiones no disponibles"
 
 #. js-lingui-explicit-id
-#: ../server/src/index.ts:398
+#: ../server/src/index.ts:400
 msgid "Partita non valida"
 msgstr "Partida no válida"
 
 #. js-lingui-explicit-id
-#: ../server/src/index.ts:400
+#: ../server/src/index.ts:402
 msgid "Troppe partite inviate, riprova più tardi"
 msgstr "Demasiadas partidas enviadas, inténtalo más tarde"
 
 #. js-lingui-explicit-id
-#: ../server/src/index.ts:416
+#: ../server/src/index.ts:418
 msgid "Partita non salvata"
 msgstr "Partida no guardada"
 
 #. js-lingui-explicit-id
-#: ../server/src/index.ts:431
+#: ../server/src/index.ts:433
 msgid "Preferiti non disponibili"
 msgstr "Favoritos no disponibles"
 
 #. js-lingui-explicit-id
-#: ../server/src/index.ts:436
+#: ../server/src/index.ts:438
 msgid "Gioco non valido"
 msgstr "Juego no válido"
 
 #. js-lingui-explicit-id
-#: ../server/src/index.ts:442
+#: ../server/src/index.ts:444
 msgid "Preferito non salvato, riprova"
 msgstr "Favorito no guardado, inténtalo de nuevo"
 
 #. js-lingui-explicit-id
-#: ../server/src/index.ts:451
+#: ../server/src/index.ts:453
 msgid "Accedi per avere degli amici"
 msgstr "Inicia sesión para tener amigos"
 
 #. js-lingui-explicit-id
-#: ../server/src/index.ts:466
+#: ../server/src/index.ts:468
 msgid "Amici non disponibili"
 msgstr "Amigos no disponibles"
 
 #. js-lingui-explicit-id
-#: ../server/src/index.ts:474
+#: ../server/src/index.ts:476
 msgid "Ricerca non disponibile"
 msgstr "Búsqueda no disponible"
 
 #. js-lingui-explicit-id
-#: ../server/src/index.ts:481
+#: ../server/src/index.ts:483
 msgid "Richiesta non inviata, riprova"
 msgstr "Solicitud no enviada, inténtalo de nuevo"
 
 #. js-lingui-explicit-id
-#: ../server/src/index.ts:492
+#: ../server/src/index.ts:494
 msgid "Risposta non salvata, riprova"
 msgstr "Respuesta no guardada, inténtalo de nuevo"
 
 #. js-lingui-explicit-id
-#: ../server/src/index.ts:495
+#: ../server/src/index.ts:497
 msgid "Richiesta non trovata"
 msgstr "Solicitud no encontrada"
 
 #. js-lingui-explicit-id
-#: ../server/src/index.ts:503
+#: ../server/src/index.ts:505
 msgid "Amico non rimosso, riprova"
 msgstr "Amigo no eliminado, inténtalo de nuevo"
 
 #. js-lingui-explicit-id
-#: ../server/src/index.ts:513
+#: ../server/src/index.ts:515
 msgid "Invito non inviato, riprova"
 msgstr "Invitación no enviada, inténtalo de nuevo"
 
 #. js-lingui-explicit-id
-#: ../server/src/index.ts:515
+#: ../server/src/index.ts:517
 msgid "Puoi invitare solo i tuoi amici"
 msgstr "Solo puedes invitar a tus amigos"
 
 #. js-lingui-explicit-id
-#: ../server/src/index.ts:517
+#: ../server/src/index.ts:519
 msgid "Il tuo amico non è online"
 msgstr "Tu amigo no está en línea"
 
 #. js-lingui-explicit-id
-#: ../server/src/index.ts:518
+#: ../server/src/index.ts:520
 msgid "Il tuo amico sta già giocando"
 msgstr "Tu amigo ya está jugando"
 
@@ -2112,7 +2112,7 @@ msgid "Sfida {name}"
 msgstr "Desafía a {name}"
 
 #: src/components/ChallengeDialog.tsx:80
-#: src/components/InviteToasts.tsx:53
+#: src/components/InviteToasts.tsx:58
 #: src/components/RoomInvites.tsx:44
 #: src/components/RulesButton.tsx:34
 #: src/games/scopa/ScopaTable.tsx:333
@@ -2136,21 +2136,21 @@ msgstr "Sois compañeros en la partida por parejas: luego invitad a los rivales.
 msgid "Invia l'invito"
 msgstr "Enviar la invitación"
 
-#: src/components/EndScreen.tsx:41
+#: src/components/EndScreen.tsx:44
 msgid "Rivincita"
 msgstr "Revancha"
 
-#: src/components/EndScreen.tsx:47
-#: src/marathon/MarathonLocal.tsx:142
+#: src/components/EndScreen.tsx:50
+#: src/marathon/MarathonLocal.tsx:145
 msgid "Torna ai giochi"
 msgstr "Volver a los juegos"
 
 #. placeholder {0}: w.length
-#: src/components/EndScreen.tsx:69
+#: src/components/EndScreen.tsx:72
 msgid "{0, plural, one {Vince {names}!} other {Vincono {names}!}}"
 msgstr "{0, plural, one {¡Gana {names}!} other {¡Ganan {names}!}}"
 
-#: src/components/EndScreen.tsx:93
+#: src/components/EndScreen.tsx:96
 msgid "Continua la maratona"
 msgstr "Continuar el maratón"
 
@@ -2185,32 +2185,36 @@ msgstr "Ahora no"
 msgid "Installa"
 msgstr "Instalar"
 
-#: src/components/InviteToasts.tsx:24
+#: src/components/InviteToasts.tsx:26
+msgid "{name} ti sfida a una maratona"
+msgstr "{name} te desafía a un maratón"
+
+#: src/components/InviteToasts.tsx:28
 msgid "{name} ti vuole in squadra a {game}"
 msgstr "{name} te quiere en su equipo en {game}"
 
-#: src/components/InviteToasts.tsx:24
+#: src/components/InviteToasts.tsx:29
 msgid "{name} ti sfida a {game}"
 msgstr "{name} te desafía a {game}"
 
-#: src/components/InviteToasts.tsx:31
+#: src/components/InviteToasts.tsx:36
 msgid "Finisci prima la partita in corso"
 msgstr "Termina primero la partida en curso"
 
-#: src/components/InviteToasts.tsx:37
+#: src/components/InviteToasts.tsx:42
 #: src/games/dama/DamaTable.tsx:110
 #: src/pages/FriendsPage.tsx:81
 #: src/pages/FriendsPage.tsx:130
 msgid "Accetta"
 msgstr "Aceptar"
 
-#: src/components/InviteToasts.tsx:40
+#: src/components/InviteToasts.tsx:45
 #: src/games/dama/DamaTable.tsx:113
 #: src/pages/FriendsPage.tsx:133
 msgid "Rifiuta"
 msgstr "Rechazar"
 
-#: src/components/InviteToasts.tsx:50
+#: src/components/InviteToasts.tsx:55
 msgid "{name} ha rifiutato l'invito"
 msgstr "{name} rechazó la invitación"
 
@@ -2366,15 +2370,16 @@ msgstr "Ocultar contraseña"
 msgid "Mostra password"
 msgstr "Mostrar contraseña"
 
-#: src/components/PresenceTag.tsx:11
+#: src/components/PresenceTag.tsx:14
 msgid "Online"
 msgstr "En línea"
 
-#: src/components/PresenceTag.tsx:11
+#: src/components/PresenceTag.tsx:14
+#: src/components/PresenceTag.tsx:14
 msgid "In partita"
 msgstr "En partida"
 
-#: src/components/PresenceTag.tsx:11
+#: src/components/PresenceTag.tsx:14
 msgid "Offline"
 msgstr "Desconectado"
 
@@ -3254,8 +3259,8 @@ msgstr "Compañero"
 #: src/games/scopa/ScopaLocal.tsx:75
 #: src/games/tris/TrisLocal.tsx:23
 #: src/games/tris/TrisLocal.tsx:23
-#: src/marathon/MarathonLocal.tsx:50
-#: src/marathon/MarathonLocal.tsx:50
+#: src/marathon/MarathonLocal.tsx:52
+#: src/marathon/MarathonLocal.tsx:52
 msgid "Giocatore {n}"
 msgstr "Jugador {n}"
 
@@ -4085,19 +4090,23 @@ msgstr "Confirmar la palabra"
 msgid "Parola a caso"
 msgstr "Palabra al azar"
 
-#: src/games/hangman/HangmanParts.tsx:16
+#: src/games/hangman/HangmanParts.tsx:20
 msgid "Parola da indovinare"
 msgstr "Palabra por adivinar"
 
-#: src/games/hangman/HangmanParts.tsx:67
+#: src/games/hangman/HangmanParts.tsx:35
+msgid "La parola continua sotto"
+msgstr "La palabra sigue abajo"
+
+#: src/games/hangman/HangmanParts.tsx:113
 msgid "{l}, presente"
 msgstr "{l}, está"
 
-#: src/games/hangman/HangmanParts.tsx:67
+#: src/games/hangman/HangmanParts.tsx:113
 msgid "{l}, assente"
 msgstr "{l}, no está"
 
-#: src/games/hangman/HangmanParts.tsx:83
+#: src/games/hangman/HangmanParts.tsx:129
 msgid "Errori {misses} su {max}"
 msgstr "Errores {misses} de {max}"
 
@@ -6542,44 +6551,44 @@ msgstr "Tres líneas ganadoras: horizontal, vertical y diagonal."
 msgid "Se la griglia si riempie senza nessuna fila, la partita finisce in pareggio."
 msgstr "Si la cuadrícula se llena sin ninguna línea, la partida acaba en empate."
 
-#: src/marathon/MarathonLocal.tsx:36
-#: src/pages/LocalPage.tsx:14
+#: src/marathon/MarathonLocal.tsx:38
+#: src/pages/LocalPage.tsx:16
 msgid "Modalità non disponibile."
 msgstr "Modo no disponible."
 
-#: src/marathon/MarathonLocal.tsx:80
+#: src/marathon/MarathonLocal.tsx:82
 #: src/marathon/MarathonPage.tsx:56
 #: src/pages/Home.tsx:73
 #: src/pages/RoomPage.tsx:155
 msgid "Maratona"
 msgstr "Maratón"
 
-#: src/marathon/MarathonLocal.tsx:111
-#: src/marathon/MarathonLocal.tsx:146
+#: src/marathon/MarathonLocal.tsx:113
+#: src/marathon/MarathonLocal.tsx:149
 msgid "Sullo stesso dispositivo le partite non assegnano punti né bonus."
 msgstr "En el mismo dispositivo las partidas no dan puntos ni bonificación."
 
-#: src/marathon/MarathonLocal.tsx:124
+#: src/marathon/MarathonLocal.tsx:127
 #: src/marathon/MarathonRoom.tsx:130
 msgid "{name} vince la maratona!"
 msgstr "¡{name} gana el maratón!"
 
-#: src/marathon/MarathonLocal.tsx:124
+#: src/marathon/MarathonLocal.tsx:127
 #: src/marathon/MarathonRoom.tsx:130
 msgid "Maratona in parità"
 msgstr "Maratón empatado"
 
-#: src/marathon/MarathonLocal.tsx:132
+#: src/marathon/MarathonLocal.tsx:135
 #: src/marathon/MarathonRoom.tsx:146
 msgid "Nuova maratona"
 msgstr "Nuevo maratón"
 
-#: src/marathon/MarathonLocal.tsx:137
+#: src/marathon/MarathonLocal.tsx:140
 #: src/marathon/MarathonRoom.tsx:117
 msgid "Prossima partita: {game}"
 msgstr "Siguiente partida: {game}"
 
-#: src/marathon/MarathonLocal.tsx:137
+#: src/marathon/MarathonLocal.tsx:140
 #: src/marathon/MarathonRoom.tsx:73
 msgid "Inizia con {game}"
 msgstr "Empezar con {game}"

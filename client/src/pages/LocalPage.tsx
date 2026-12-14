@@ -6,11 +6,13 @@ import { SuspendedGuard } from '../components/SuspendedGuard';
 import { findGame, type LocalMode } from '../games';
 import { isResumable } from '../games/suspended';
 import { tr } from '../i18n';
+import { usePlayingHere } from '../net/localPlay';
 
 export function LocalPage() {
   const { gameId, mode } = useParams();
   const game = findGame(gameId);
   const navigate = useNavigate();
+  usePlayingHere();
   if (!game || !game.localModes.includes(mode as LocalMode)) return <p>{t`Modalità non disponibile.`}</p>;
   return (
     <>

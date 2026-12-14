@@ -6,7 +6,7 @@ import { Link } from 'react-router';
 import { inviteFriend, useFriends } from '../net/friends';
 import { Avatar } from './Avatar';
 import { hasTeams } from './ChallengeDialog';
-import { byPresence, PresenceTag } from './PresenceTag';
+import { byPresence, invitable, PresenceTag } from './PresenceTag';
 
 /** "Invita amici" in a room's lobby: online friends get an invite to this room. */
 export function RoomInvites({ room }: { room: RoomView }) {
@@ -68,14 +68,14 @@ export function RoomInvites({ room }: { room: RoomView }) {
                     <>
                       <button
                         className="btn small primary"
-                        disabled={f.status !== 'online'}
+                        disabled={!invitable(f.status)}
                         aria-label={t`Invita ${ph({ name: f.name })}`}
                         onClick={() => invite(f.id, false)}
                       >
                         <Send size={16} /> {t`Invita`}
                       </button>
                       {teams && (
-                        <button className="btn small" disabled={f.status !== 'online'} onClick={() => invite(f.id, true)}>
+                        <button className="btn small" disabled={!invitable(f.status)} onClick={() => invite(f.id, true)}>
                           <Users size={16} /> {t`In squadra`}
                         </button>
                       )}
