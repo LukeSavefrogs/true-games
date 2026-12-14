@@ -2688,74 +2688,78 @@ msgstr "robando 1 carta"
 msgid "pescando 3 carte"
 msgstr "robando 3 cartas"
 
+#: src/components/missionRules.ts:52
+msgid "{level} o superiore"
+msgstr "{level} o superior"
+
 #. placeholder {0}: goal.count
-#: src/components/missionRules.ts:58
+#: src/components/missionRules.ts:60
 msgid "{game}: {0, plural, one {gioca # partita} other {gioca # partite}}"
 msgstr "{game}: {0, plural, one {juega # partida} other {juega # partidas}}"
 
 #. placeholder {0}: goal.count
 #. placeholder {0}: unlock.count
-#: src/components/missionRules.ts:59
+#: src/components/missionRules.ts:61
 #: src/components/unlock.ts:20
 msgid "{0, plural, one {Gioca # partita online} other {Gioca # partite online}}"
 msgstr "{0, plural, one {Juega # partida online} other {Juega # partidas online}}"
 
 #. placeholder {0}: goal.count
-#: src/components/missionRules.ts:62
+#: src/components/missionRules.ts:64
 msgid "{game}: {0, plural, one {vinci # partita} other {vinci # partite}}"
 msgstr "{game}: {0, plural, one {gana # partida} other {gana # partidas}}"
 
 #. placeholder {0}: goal.count
 #. placeholder {0}: unlock.count
-#: src/components/missionRules.ts:63
+#: src/components/missionRules.ts:65
 #: src/components/unlock.ts:22
 msgid "{0, plural, one {Vinci # partita online} other {Vinci # partite online}}"
 msgstr "{0, plural, one {Gana # partida online} other {Gana # partidas online}}"
 
-#: src/components/missionRules.ts:65
+#: src/components/missionRules.ts:67
 #: src/components/unlock.ts:24
 msgid "Gioca online per {time}"
 msgstr "Juega online durante {time}"
 
 #. placeholder {0}: goal.count
-#: src/components/missionRules.ts:67
+#: src/components/missionRules.ts:69
 msgid "{0, plural, one {Gioca a # gioco} other {Gioca a # giochi diversi}}"
 msgstr "{0, plural, one {Juega a # juego} other {Juega a # juegos distintos}}"
 
-#: src/components/missionRules.ts:69
+#: src/components/missionRules.ts:71
 msgid "{game}: vinci una partita entro {time}"
 msgstr "{game}: gana una partida en {time} o menos"
 
 #. placeholder {0}: goal.count
-#: src/components/missionRules.ts:71
+#: src/components/missionRules.ts:73
 msgid "{0, plural, one {Completa # sfida a tempo} other {Completa # sfide a tempo}}"
 msgstr "{0, plural, one {Completa # desafío contrarreloj} other {Completa # desafíos contrarreloj}}"
 
 #. placeholder {0}: goal.count
-#: src/components/missionRules.ts:73
+#: src/components/missionRules.ts:75
 msgid "{0, plural, one {Diventa maestro di # gioco (10 vittorie)} other {Diventa maestro di # giochi (10 vittorie ciascuno)}}"
 msgstr "{0, plural, one {Domina # juego (10 victorias)} other {Domina # juegos (10 victorias en cada uno)}}"
 
 #. placeholder {0}: goal.count
-#: src/components/missionRules.ts:78
+#: src/components/missionRules.ts:80
 msgid "{0, plural, one {Completa # missione giornaliera} other {Completa # missioni giornaliere}}"
 msgstr "{0, plural, one {Completa # misión diaria} other {Completa # misiones diarias}}"
 
 #. placeholder {0}: goal.count
-#: src/components/missionRules.ts:81
+#: src/components/missionRules.ts:83
 msgid "{game}: {0, plural, one {vinci # partita} other {vinci # partite}}{level}"
 msgstr "{game}: {0, plural, one {gana # partida} other {gana # partidas}}{level}"
 
 #. placeholder {0}: goal.count
-#: src/components/missionRules.ts:82
+#: src/components/missionRules.ts:84
 msgid "{game}: {0, plural, one {gioca # partita} other {gioca # partite}}{level}"
 msgstr "{game}: {0, plural, one {juega # partida} other {juega # partidas}}{level}"
 
-#: src/components/missionRules.ts:84
+#: src/components/missionRules.ts:86
 msgid "{game}: gioca per {time}"
 msgstr "{game}: juega durante {time}"
 
-#: src/components/missionRules.ts:90
+#: src/components/missionRules.ts:92
 msgid "{game}: vinci una partita entro {time}{level}"
 msgstr "{game}: gana una partida en {time} o menos{level}"
 
