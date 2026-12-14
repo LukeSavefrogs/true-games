@@ -1,5 +1,6 @@
 import { t, ph } from '@lingui/core/macro';
 import { useEffect, useRef, useState, type ReactNode } from 'react';
+import { playSound } from '../audio';
 
 const DURATION = 1900;
 /**
@@ -56,6 +57,18 @@ export function TurnBanner({ current, you, name, color, icon, paused = false, se
       icon: icon?.(id),
     });
   };
+
+  // A chime when your turn starts (on a shared device, at every turn change),
+  // held while paused (e.g. the dice rolling).
+  const chime = useRef<{ for: string | null; due: boolean }>({ for: null, due: false });
+  useEffect(() => {
+    const c = chime.current;
+    if (current !== c.for) chime.current = { for: current, due: !!current && (!you || current === you) };
+    if (chime.current.due && !paused) {
+      chime.current.due = false;
+      playSound('turn');
+    }
+  });
 
   // Shared device: every turn change, at once.
   useEffect(() => {

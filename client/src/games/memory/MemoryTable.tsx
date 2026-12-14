@@ -1,6 +1,7 @@
 import { plural, ph, t } from '@lingui/core/macro';
 import type { MemoryView, PlayerId, Seat } from '@veroplay/shared';
 import type { ReactNode } from 'react';
+import { playSound, useOnIncrease } from '../../audio';
 import { TimerChip, useCountdown } from '../../components/TimerChip';
 import { TurnBanner } from '../../components/TurnBanner';
 import { MemoryBoard } from './MemoryBoard';
@@ -30,6 +31,14 @@ interface Props {
 export function MemoryTable({ view, name, you, tagYou = false, canPlay, onPlay, tick, extra }: Props) {
   const over = view.winners !== null;
   const revealing = useReveal(view.attempts, view.last !== null);
+  // A card turned: the first of an attempt, then the second (with a chime for a pair).
+  useOnIncrease(view.flipped.length, () => playSound('flip'));
+  useOnIncrease(view.attempts, () => {
+    // An attempt also ends when time runs out: no card turned then.
+    if (view.auto) return;
+    playSound('flip');
+    if (view.last?.match) playSound('match', 350);
+  });
   const current = over ? null : view.players[view.turn];
   const turnLeft = useCountdown(view.turnLeft, tick);
   const label = (id: PlayerId) => (tagYou && id === you ? t`${ph({ name: name(id) })} (tu)` : name(id));

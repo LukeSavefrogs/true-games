@@ -9,6 +9,15 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Added
+
+- Sound: real recordings (public domain), with a tick on the buttons, a
+  chime when your turn starts, a jingle when a game ends and the moves
+  of every game (cards, discs, die, letters, puck, shots at sea…).
+  Optional background music. An "Audio" section in the profile turns
+  effects and music on or off, with their volume, and a speaker in the
+  top bar mutes everything.
+
 ## [0.2.0] - 2026-12-14
 
 ### Added

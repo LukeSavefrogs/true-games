@@ -4,6 +4,7 @@ import { Link, Navigate, NavLink, Route, Routes, useLocation, useParams } from '
 import { Trophy } from 'lucide-react';
 import { AccountMenu } from './components/AccountMenu';
 import { ActiveGameBanner } from './components/ActiveGameBanner';
+import { MuteButton } from './components/AudioSettings';
 import { InviteToasts } from './components/InviteToasts';
 import { useLang } from './i18n';
 import { leaveIdleRoom } from './net/activeGame';
@@ -34,6 +35,7 @@ export function App() {
           <NavLink to="/leaderboard" className="with-icon" aria-label={t`Classifica`}>
             <Trophy size={18} /> <span className="nav-label">{t`Classifica`}</span>
           </NavLink>
+          <MuteButton />
           <AccountMenu />
         </nav>
       </header>
