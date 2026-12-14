@@ -598,7 +598,8 @@ msgstr "Acuarela"
 #: ../shared/src/games/rubamazzo.ts:192
 #: ../shared/src/games/scartino.ts:333
 #: ../shared/src/games/scopa.ts:286
-#: ../shared/src/games/solitaire.ts:519
+#: ../shared/src/games/solitaire.ts:521
+#: ../shared/src/games/solitaire.ts:652
 #: ../shared/src/games/tris.ts:49
 msgid "La partita è finita"
 msgstr "La partida ha terminado"
@@ -608,7 +609,7 @@ msgstr "La partida ha terminado"
 #: ../shared/src/games/battleship.ts:302
 #: ../shared/src/games/hangman.ts:250
 #: ../shared/src/games/rps.ts:192
-#: ../shared/src/games/solitaire.ts:521
+#: ../shared/src/games/solitaire.ts:523
 msgid "Non sei in questa partita"
 msgstr "No estás en esta partida"
 
@@ -631,9 +632,9 @@ msgstr "No estás en esta partida"
 #: ../shared/src/games/scartino.ts:336
 #: ../shared/src/games/scartino.ts:396
 #: ../shared/src/games/scopa.ts:288
-#: ../shared/src/games/solitaire.ts:470
-#: ../shared/src/games/solitaire.ts:471
-#: ../shared/src/games/solitaire.ts:482
+#: ../shared/src/games/solitaire.ts:472
+#: ../shared/src/games/solitaire.ts:473
+#: ../shared/src/games/solitaire.ts:484
 #: ../shared/src/games/tris.ts:53
 msgid "Mossa non valida"
 msgstr "Jugada no válida"
@@ -1641,62 +1642,62 @@ msgid "Devi prendere la carta di pari valore"
 msgstr "Debes capturar la carta del mismo valor"
 
 #. js-lingui-explicit-id
-#: ../shared/src/games/solitaire.ts:92
+#: ../shared/src/games/solitaire.ts:94
 msgid "Pescata dal mazzo"
 msgstr "Robo del mazo"
 
 #. js-lingui-explicit-id
-#: ../shared/src/games/solitaire.ts:95
+#: ../shared/src/games/solitaire.ts:97
 msgid "1 carta alla volta"
 msgstr "1 carta cada vez"
 
 #. js-lingui-explicit-id
-#: ../shared/src/games/solitaire.ts:96
+#: ../shared/src/games/solitaire.ts:98
 msgid "3 carte alla volta"
 msgstr "3 cartas cada vez"
 
 #. js-lingui-explicit-id
-#: ../shared/src/games/solitaire.ts:101
+#: ../shared/src/games/solitaire.ts:103
 msgid "Modalità di vittoria"
 msgstr "Cómo se gana"
 
 #. js-lingui-explicit-id
-#: ../shared/src/games/solitaire.ts:104
+#: ../shared/src/games/solitaire.ts:106
 msgid "Sfida a tempo: 3 minuti, vince il punteggio più alto"
 msgstr "Desafío contrarreloj: 3 minutos, gana la puntuación más alta"
 
 #. js-lingui-explicit-id
-#: ../shared/src/games/solitaire.ts:105
+#: ../shared/src/games/solitaire.ts:107
 msgid "Sfida a tempo: 5 minuti, vince il punteggio più alto"
 msgstr "Desafío contrarreloj: 5 minutos, gana la puntuación más alta"
 
 #. js-lingui-explicit-id
-#: ../shared/src/games/solitaire.ts:106
+#: ../shared/src/games/solitaire.ts:108
 msgid "Tempo libero: vince chi completa per primo le 4 scale"
 msgstr "Tiempo libre: gana quien complete primero las 4 escaleras"
 
 #. js-lingui-explicit-id
-#: ../shared/src/games/solitaire.ts:468
+#: ../shared/src/games/solitaire.ts:470
 msgid "Il mazzo è vuoto"
 msgstr "El mazo está vacío"
 
 #. js-lingui-explicit-id
-#: ../shared/src/games/solitaire.ts:475
+#: ../shared/src/games/solitaire.ts:477
 msgid "Ci sono ancora carte coperte"
 msgstr "Todavía hay cartas boca abajo"
 
 #. js-lingui-explicit-id
-#: ../shared/src/games/solitaire.ts:477
+#: ../shared/src/games/solitaire.ts:479
 msgid "Nessuna mossa da annullare"
 msgstr "No hay ninguna jugada que deshacer"
 
 #. js-lingui-explicit-id
-#: ../shared/src/games/solitaire.ts:479
+#: ../shared/src/games/solitaire.ts:481
 msgid "Hai già detto di non avere mosse"
 msgstr "Ya has dicho que no tienes jugadas"
 
 #. js-lingui-explicit-id
-#: ../shared/src/games/solitaire.ts:480
+#: ../shared/src/games/solitaire.ts:482
 msgid "Hai ancora delle mosse da fare"
 msgstr "Todavía tienes jugadas por hacer"
 
@@ -2157,24 +2158,24 @@ msgstr "{name} rechazó la invitación"
 msgid "QR code per {url}"
 msgstr "Código QR para {url}"
 
-#: src/components/LeaveGameDialog.tsx:24
 #: src/components/LeaveGameDialog.tsx:30
+#: src/components/LeaveGameDialog.tsx:36
 msgid "Abbandonare la partita?"
 msgstr "¿Abandonar la partida?"
 
-#: src/components/LeaveGameDialog.tsx:31
+#: src/components/LeaveGameDialog.tsx:37
 msgid "Se esci, la partita viene interrotta per tutti i giocatori."
 msgstr "Si sales, la partida se interrumpe para todos los jugadores."
 
-#: src/components/LeaveGameDialog.tsx:32
+#: src/components/LeaveGameDialog.tsx:39
 msgid "Puoi aprire la classifica o le altre pagine dal menu in alto senza interromperla: potrai sempre tornarci."
 msgstr "Puedes abrir la clasificación u otras páginas desde el menú de arriba sin interrumpirla: siempre podrás volver."
 
-#: src/components/LeaveGameDialog.tsx:35
+#: src/components/LeaveGameDialog.tsx:43
 msgid "Continua a giocare"
 msgstr "Seguir jugando"
 
-#: src/components/LeaveGameDialog.tsx:38
+#: src/components/LeaveGameDialog.tsx:46
 #: src/pages/RoomPage.tsx:141
 msgid "Esci"
 msgstr "Salir"
@@ -2531,7 +2532,7 @@ msgstr "{n, plural, one {come # fruta en una partida} other {come # frutas en un
 #: src/games/kaboo/KabooLocal.tsx:25
 #: src/games/snake/SnakeCollection.tsx:18
 #: src/games/snake/SnakeLocal.tsx:39
-#: src/games/solitaire/SolitaireLocal.tsx:25
+#: src/games/solitaire/SolitaireLocal.tsx:26
 #: src/games/sudoku/SudokuLocal.tsx:33
 msgid "Facile"
 msgstr "Fácil"
@@ -2542,7 +2543,7 @@ msgstr "Fácil"
 #: src/games/kaboo/KabooLocal.tsx:25
 #: src/games/snake/SnakeCollection.tsx:19
 #: src/games/snake/SnakeLocal.tsx:40
-#: src/games/solitaire/SolitaireLocal.tsx:26
+#: src/games/solitaire/SolitaireLocal.tsx:27
 #: src/games/sudoku/SudokuLocal.tsx:34
 msgid "Medio"
 msgstr "Medio"
@@ -2553,7 +2554,7 @@ msgstr "Medio"
 #: src/games/kaboo/KabooLocal.tsx:25
 #: src/games/snake/SnakeCollection.tsx:20
 #: src/games/snake/SnakeLocal.tsx:41
-#: src/games/solitaire/SolitaireLocal.tsx:27
+#: src/games/solitaire/SolitaireLocal.tsx:28
 #: src/games/sudoku/SudokuLocal.tsx:35
 msgid "Difficile"
 msgstr "Difícil"
@@ -2577,66 +2578,90 @@ msgstr "{n, plural, one {encuentra # número en una partida} other {encuentra # 
 msgid "Master"
 msgstr "Maestro"
 
+#: src/components/missionRules.ts:41
+msgid "{n, plural, one {metti # carta sulle scale in totale} other {metti # carte sulle scale in totale}}"
+msgstr "{n, plural, one {coloca # carta en las escaleras en total} other {coloca # cartas en las escaleras en total}}"
+
+#: src/components/missionRules.ts:42
+msgid "{n, plural, one {metti # carta sulle scale in una partita} other {metti # carte sulle scale in una partita}}"
+msgstr "{n, plural, one {coloca # carta en las escaleras en una partida} other {coloca # cartas en las escaleras en una partida}}"
+
+#: src/components/missionRules.ts:43
+msgid "pescando 1 carta"
+msgstr "robando 1 carta"
+
+#: src/components/missionRules.ts:43
+msgid "pescando 3 carte"
+msgstr "robando 3 cartas"
+
 #. placeholder {0}: goal.count
-#: src/components/missionRules.ts:53
-#: src/components/missionRules.ts:77
+#: src/components/missionRules.ts:58
 msgid "{game}: {0, plural, one {gioca # partita} other {gioca # partite}}"
 msgstr "{game}: {0, plural, one {juega # partida} other {juega # partidas}}"
 
 #. placeholder {0}: goal.count
 #. placeholder {0}: unlock.count
-#: src/components/missionRules.ts:54
+#: src/components/missionRules.ts:59
 #: src/components/unlock.ts:20
 msgid "{0, plural, one {Gioca # partita online} other {Gioca # partite online}}"
 msgstr "{0, plural, one {Juega # partida online} other {Juega # partidas online}}"
 
 #. placeholder {0}: goal.count
-#: src/components/missionRules.ts:57
-#: src/components/missionRules.ts:76
+#: src/components/missionRules.ts:62
 msgid "{game}: {0, plural, one {vinci # partita} other {vinci # partite}}"
 msgstr "{game}: {0, plural, one {gana # partida} other {gana # partidas}}"
 
 #. placeholder {0}: goal.count
 #. placeholder {0}: unlock.count
-#: src/components/missionRules.ts:58
+#: src/components/missionRules.ts:63
 #: src/components/unlock.ts:22
 msgid "{0, plural, one {Vinci # partita online} other {Vinci # partite online}}"
 msgstr "{0, plural, one {Gana # partida online} other {Gana # partidas online}}"
 
-#: src/components/missionRules.ts:60
+#: src/components/missionRules.ts:65
 #: src/components/unlock.ts:24
 msgid "Gioca online per {time}"
 msgstr "Juega online durante {time}"
 
 #. placeholder {0}: goal.count
-#: src/components/missionRules.ts:62
+#: src/components/missionRules.ts:67
 msgid "{0, plural, one {Gioca a # gioco} other {Gioca a # giochi diversi}}"
 msgstr "{0, plural, one {Juega a # juego} other {Juega a # juegos distintos}}"
 
-#: src/components/missionRules.ts:64
+#: src/components/missionRules.ts:69
 msgid "{game}: vinci una partita entro {time}"
 msgstr "{game}: gana una partida en {time} o menos"
 
 #. placeholder {0}: goal.count
-#: src/components/missionRules.ts:66
+#: src/components/missionRules.ts:71
 msgid "{0, plural, one {Completa # sfida a tempo} other {Completa # sfide a tempo}}"
 msgstr "{0, plural, one {Completa # desafío contrarreloj} other {Completa # desafíos contrarreloj}}"
 
 #. placeholder {0}: goal.count
-#: src/components/missionRules.ts:68
+#: src/components/missionRules.ts:73
 msgid "{0, plural, one {Diventa maestro di # gioco (10 vittorie)} other {Diventa maestro di # giochi (10 vittorie ciascuno)}}"
 msgstr "{0, plural, one {Domina # juego (10 victorias)} other {Domina # juegos (10 victorias en cada uno)}}"
 
 #. placeholder {0}: goal.count
-#: src/components/missionRules.ts:73
+#: src/components/missionRules.ts:78
 msgid "{0, plural, one {Completa # missione giornaliera} other {Completa # missioni giornaliere}}"
 msgstr "{0, plural, one {Completa # misión diaria} other {Completa # misiones diarias}}"
 
-#: src/components/missionRules.ts:79
+#. placeholder {0}: goal.count
+#: src/components/missionRules.ts:81
+msgid "{game}: {0, plural, one {vinci # partita} other {vinci # partite}}{level}"
+msgstr "{game}: {0, plural, one {gana # partida} other {gana # partidas}}{level}"
+
+#. placeholder {0}: goal.count
+#: src/components/missionRules.ts:82
+msgid "{game}: {0, plural, one {gioca # partita} other {gioca # partite}}{level}"
+msgstr "{game}: {0, plural, one {juega # partida} other {juega # partidas}}{level}"
+
+#: src/components/missionRules.ts:84
 msgid "{game}: gioca per {time}"
 msgstr "{game}: juega durante {time}"
 
-#: src/components/missionRules.ts:85
+#: src/components/missionRules.ts:90
 msgid "{game}: vinci una partita entro {time}{level}"
 msgstr "{game}: gana una partida en {time} o menos{level}"
 
@@ -2672,7 +2697,7 @@ msgstr "Completa una misión"
 #: src/games/kaboo/KabooLocal.tsx:42
 #: src/games/memory/MemoryLocal.tsx:51
 #: src/games/rps/RpsLocal.tsx:22
-#: src/games/solitaire/SolitaireLocal.tsx:40
+#: src/games/solitaire/SolitaireLocal.tsx:45
 msgid "Allenamento contro il computer"
 msgstr "Entrenamiento contra el ordenador"
 
@@ -2695,7 +2720,8 @@ msgstr "Dificultad"
 #: src/games/memory/MemoryLocal.tsx:63
 #: src/games/rps/RpsLocal.tsx:25
 #: src/games/snake/SnakeLocal.tsx:133
-#: src/games/solitaire/SolitaireLocal.tsx:50
+#: src/games/solitaire/SolitaireLocal.tsx:55
+#: src/games/solitaire/SolitaireSolo.tsx:149
 #: src/games/sudoku/SudokuLocal.tsx:148
 msgid "Inizia"
 msgstr "Empezar"
@@ -2722,7 +2748,8 @@ msgstr "Empezar"
 #: src/games/scartino/ScartinoTable.tsx:43
 #: src/games/scartino/ScartinoTable.tsx:157
 #: src/games/scopa/ScopaLocal.tsx:73
-#: src/games/solitaire/SolitaireLocal.tsx:70
+#: src/games/solitaire/SolitaireLocal.tsx:75
+#: src/games/solitaire/SolitaireSolo.tsx:250
 #: src/games/tris/TrisLocal.tsx:22
 msgid "Tu"
 msgstr "Tú"
@@ -2749,7 +2776,7 @@ msgstr "Perdidas:"
 #: src/games/kaboo/KabooLocal.tsx:162
 #: src/games/memory/MemoryLocal.tsx:171
 #: src/games/rps/RpsLocal.tsx:81
-#: src/games/solitaire/SolitaireLocal.tsx:145
+#: src/games/solitaire/SolitaireLocal.tsx:150
 msgid "Cambia opzioni"
 msgstr "Cambiar opciones"
 
@@ -2761,7 +2788,7 @@ msgstr "Cambiar opciones"
 #: src/games/kaboo/KabooLocal.tsx:164
 #: src/games/memory/MemoryLocal.tsx:173
 #: src/games/rps/RpsLocal.tsx:83
-#: src/games/solitaire/SolitaireLocal.tsx:147
+#: src/games/solitaire/SolitaireLocal.tsx:152
 msgid "Le partite contro il computer non assegnano punti in classifica."
 msgstr "Las partidas contra el ordenador no suman puntos en la clasificación."
 
@@ -2820,7 +2847,6 @@ msgstr "Gana quien marque primero el número de goles elegido."
 #: src/games/airhockey/AirHockeyRules.tsx:88
 #: src/games/hangman/HangmanRules.tsx:70
 #: src/games/rps/RpsRules.tsx:68
-#: src/games/solitaire/SolitaireRules.tsx:150
 msgid "Le partite online assegnano i punti in classifica. Quelle contro il computer sono solo allenamento."
 msgstr "Las partidas en línea suman puntos en la clasificación. Las de contra el ordenador son solo entrenamiento."
 
@@ -2933,7 +2959,7 @@ msgstr "En línea, ganar da puntos en la clasificación; las partidas contra el 
 #: src/games/hangman/HangmanOnline.tsx:19
 #: src/games/memory/MemoryTable.tsx:44
 #: src/games/rps/RpsTable.tsx:85
-#: src/games/solitaire/SolitaireTable.tsx:77
+#: src/games/solitaire/SolitaireTable.tsx:81
 msgid "{name} (tu)"
 msgstr "{name} (tú)"
 
@@ -3133,7 +3159,7 @@ msgstr "Toca para ver las cartas"
 #: src/games/forza4/Forza4Local.tsx:145
 #: src/games/memory/MemoryLocal.tsx:164
 #: src/games/rubamazzo/RubamazzoLocal.tsx:130
-#: src/games/solitaire/SolitaireLocal.tsx:137
+#: src/games/solitaire/SolitaireLocal.tsx:142
 #: src/games/tris/TrisLocal.tsx:89
 msgid "Pari"
 msgstr "Empates"
@@ -3891,7 +3917,6 @@ msgstr "Tres en línea y has ganado."
 #: src/games/index.ts:264
 #: src/games/index.ts:277
 #: src/games/index.ts:292
-#: src/games/index.ts:318
 #: src/games/scopa/ScopaLocal.tsx:32
 msgid "2 giocatori"
 msgstr "2 jugadores"
@@ -4026,6 +4051,10 @@ msgstr "Solitario Desafío"
 #: src/games/index.ts:317
 msgid "Stesso mazzo, stesso tempo: chi chiude prima le 4 scale?"
 msgstr "Mismo mazo, mismo tiempo: ¿quién completa antes las 4 escaleras?"
+
+#: src/games/index.ts:318
+msgid "1 o 2 giocatori"
+msgstr "1 o 2 jugadores"
 
 #: src/games/index.ts:328
 msgid "Snake"
@@ -4991,6 +5020,7 @@ msgstr "Mesa vacía"
 
 #: src/games/rubamazzo/RubamazzoTable.tsx:260
 #: src/games/snake/SnakeLocal.tsx:335
+#: src/games/solitaire/SolitaireSolo.tsx:264
 #: src/games/sudoku/SudokuLocal.tsx:327
 msgid "Partita finita"
 msgstr "Partida terminada"
@@ -5611,12 +5641,14 @@ msgid "Frutta"
 msgstr "Fruta"
 
 #: src/games/snake/SnakeLocal.tsx:317
+#: src/games/solitaire/SolitaireSolo.tsx:145
 #: src/games/sudoku/SudokuLocal.tsx:144
 #: src/games/sudoku/SudokuLocal.tsx:314
 msgid "Record"
 msgstr "Récord"
 
 #: src/games/snake/SnakeLocal.tsx:335
+#: src/games/solitaire/SolitaireSolo.tsx:264
 #: src/games/sudoku/SudokuLocal.tsx:327
 msgid "Nuovo record!"
 msgstr "¡Nuevo récord!"
@@ -5656,6 +5688,7 @@ msgid "Giù"
 msgstr "Abajo"
 
 #: src/games/snake/SnakeLocal.tsx:367
+#: src/games/solitaire/SolitaireSolo.tsx:281
 #: src/games/sudoku/SudokuLocal.tsx:381
 msgid "1 giocatore · Punti solo con le missioni"
 msgstr "1 jugador · Puntos solo con las misiones"
@@ -5760,15 +5793,16 @@ msgstr "Arcoíris"
 msgid "Oro"
 msgstr "Oro"
 
-#: src/games/solitaire/SolitaireLocal.tsx:41
+#: src/games/solitaire/SolitaireLocal.tsx:46
 msgid "Velocità del computer"
 msgstr "Velocidad del ordenador"
 
-#: src/games/solitaire/SolitaireLocal.tsx:131
+#: src/games/solitaire/SolitaireLocal.tsx:136
+#: src/games/solitaire/SolitaireSolo.tsx:144
 msgid "Vinte"
 msgstr "Ganadas"
 
-#: src/games/solitaire/SolitaireLocal.tsx:134
+#: src/games/solitaire/SolitaireLocal.tsx:139
 msgid "Perse"
 msgstr "Perdidas"
 
@@ -5878,68 +5912,148 @@ msgstr "<0>Desafío contrarreloj</0>: al acabarse el tiempo gana la puntuación 
 msgid "<0>Tempo libero</0>: se non trovi più mosse premi «Non ho più mosse» (vale solo se davvero non ce ne sono più). L'avversario ha ancora {grace} minuti per completare le scale; poi, o se anche l'avversario si ferma, vince chi ha più carte sulle scale (a parità, il punteggio più alto)."
 msgstr "<0>Tiempo libre</0>: si no encuentras más jugadas, pulsa «No tengo más jugadas» (solo vale si de verdad no quedan). Tu rival tiene todavía {grace} minutos para completar las escaleras; después, o si también se detiene, gana quien tenga más cartas en las escaleras (en caso de empate, la puntuación más alta)."
 
-#: src/games/solitaire/SolitaireTable.tsx:81
+#: src/games/solitaire/SolitaireRules.tsx:151
+msgid "<0>Da solo</0>: un solitario classico, senza limiti di tempo, pescando 1 o 3 carte. Vinci completando le 4 scale; se ti blocchi puoi abbandonare. Puoi lasciare la partita e riprenderla più tardi."
+msgstr "<0>Solo</0>: un solitario clásico, sin límite de tiempo, robando 1 o 3 cartas. Ganas completando las 4 escaleras; si te bloqueas puedes abandonar. Puedes dejar la partida y retomarla más tarde."
+
+#: src/games/solitaire/SolitaireRules.tsx:156
+msgid "Le partite online assegnano i punti in classifica. Quelle contro il computer sono solo allenamento, quelle da solo contano per le missioni in singolo."
+msgstr "Las partidas online dan puntos en la clasificación. Las partidas contra el ordenador son solo entrenamiento, las individuales cuentan para las misiones individuales."
+
+#: src/games/solitaire/SolitaireSolo.tsx:28
+msgid "1 carta"
+msgstr "1 carta"
+
+#: src/games/solitaire/SolitaireSolo.tsx:29
+msgid "3 carte"
+msgstr "3 cartas"
+
+#: src/games/solitaire/SolitaireSolo.tsx:124
+msgid "Partita in singolo"
+msgstr "Partida individual"
+
+#: src/games/solitaire/SolitaireSolo.tsx:127
+#: src/games/sudoku/SudokuLocal.tsx:130
+msgid "Continua la partita"
+msgstr "Continuar la partida"
+
+#: src/games/solitaire/SolitaireSolo.tsx:130
+#: src/games/solitaire/SolitaireSolo.tsx:131
+msgid "Pescata dal mazzo"
+msgstr "Robo del mazo"
+
+#: src/games/solitaire/SolitaireSolo.tsx:141
+msgid "Più facile: ogni carta del mazzo è sempre a portata."
+msgstr "Más fácil: todas las cartas del mazo están siempre al alcance."
+
+#: src/games/solitaire/SolitaireSolo.tsx:141
+msgid "Più difficile: si gioca solo la carta in cima alle tre pescate."
+msgstr "Más difícil: solo se juega la carta de arriba de las tres robadas."
+
+#: src/games/solitaire/SolitaireSolo.tsx:149
+#: src/games/solitaire/SolitaireSolo.tsx:272
+#: src/games/sudoku/SudokuLocal.tsx:148
+msgid "Nuova partita"
+msgstr "Nueva partida"
+
+#: src/games/solitaire/SolitaireSolo.tsx:151
+msgid "Nessun limite di tempo. Le partite in singolo non danno punti in classifica e contano solo per le missioni in singolo."
+msgstr "Sin límite de tiempo. Las partidas individuales no dan puntos en la clasificación y solo cuentan para las misiones individuales."
+
+#: src/games/solitaire/SolitaireSolo.tsx:256
+#: src/games/solitaire/SolitaireSolo.tsx:288
+msgid "Abbandona"
+msgstr "Abandonar"
+
+#: src/games/solitaire/SolitaireSolo.tsx:264
+msgid "Solitario completato!"
+msgstr "¡Solitario completado!"
+
+#. placeholder {0}: formatTime(seconds)
+#. placeholder {0}: formatTime(seconds.current)
+#: src/games/solitaire/SolitaireSolo.tsx:267
+#: src/games/sudoku/SudokuLocal.tsx:330
+msgid "Tempo: {0}"
+msgstr "Tiempo: {0}"
+
+#: src/games/solitaire/SolitaireSolo.tsx:268
+msgid "{cards, plural, one {# carta sulle scale} other {# carte sulle scale}}"
+msgstr "{cards, plural, one {# carta en las escaleras} other {# cartas en las escaleras}}"
+
+#: src/games/solitaire/SolitaireSolo.tsx:277
+msgid "Cambia pescata"
+msgstr "Cambiar robo"
+
+#: src/games/solitaire/SolitaireSolo.tsx:286
+msgid "La partita finisce e conta come persa: non potrai riprenderla."
+msgstr "La partida termina y cuenta como perdida: no podrás retomarla."
+
+#: src/games/solitaire/SolitaireSolo.tsx:287
+msgid "Per continuarla più tardi, esci con la freccia in alto invece di abbandonare: resta salvata."
+msgstr "Para continuarla más tarde, sal con la flecha de arriba en lugar de abandonar: queda guardada."
+
+#: src/games/solitaire/SolitaireTable.tsx:85
 msgid "Avanzamento"
 msgstr "Progreso"
 
-#: src/games/solitaire/SolitaireTable.tsx:88
+#: src/games/solitaire/SolitaireTable.tsx:92
 msgid "Senza mosse"
 msgstr "Sin jugadas"
 
 #. placeholder {0}: p.score
-#: src/games/solitaire/SolitaireTable.tsx:94
+#: src/games/solitaire/SolitaireTable.tsx:98
 msgid "{0, plural, one {# punto} other {# punti}}"
 msgstr "{0, plural, one {# punto} other {# puntos}}"
 
-#: src/games/solitaire/SolitaireTable.tsx:102
+#: src/games/solitaire/SolitaireTable.tsx:106
 msgid "Pescata: 1 carta"
 msgstr "Robo: 1 carta"
 
-#: src/games/solitaire/SolitaireTable.tsx:102
+#: src/games/solitaire/SolitaireTable.tsx:106
 msgid "Pescata: 3 carte"
 msgstr "Robo: 3 cartas"
 
-#: src/games/solitaire/SolitaireTable.tsx:103
+#: src/games/solitaire/SolitaireTable.tsx:107
 msgid "Tempo rimasto"
 msgstr "Tiempo restante"
 
-#: src/games/solitaire/SolitaireTable.tsx:103
+#: src/games/solitaire/SolitaireTable.tsx:107
 msgid "Tempo per completare le scale"
 msgstr "Tiempo para completar las escaleras"
 
-#: src/games/solitaire/SolitaireTable.tsx:109
+#: src/games/solitaire/SolitaireTable.tsx:113
 msgid "Le carte dei giocatori restano nascoste a chi guarda: segui la gara dalle barre."
 msgstr "Las cartas de los jugadores quedan ocultas para quien mira: sigue la carrera con las barras."
 
-#: src/games/solitaire/SolitaireTable.tsx:238
+#: src/games/solitaire/SolitaireTable.tsx:243
 msgid "Hai detto di non avere più mosse: se ne trovi una, giocala pure."
 msgstr "Has dicho que no tienes más jugadas: si encuentras una, juégala."
 
-#: src/games/solitaire/SolitaireTable.tsx:239
+#: src/games/solitaire/SolitaireTable.tsx:244
 msgid "{name} non ha più mosse: continua a giocare!"
 msgstr "{name} no tiene más jugadas: ¡sigue jugando!"
 
-#: src/games/solitaire/SolitaireTable.tsx:252
+#: src/games/solitaire/SolitaireTable.tsx:257
 msgid "Pesca dal mazzo ({n} carte)"
 msgstr "Robar del mazo ({n} cartas)"
 
-#: src/games/solitaire/SolitaireTable.tsx:252
+#: src/games/solitaire/SolitaireTable.tsx:257
 msgid "Rigira gli scarti"
 msgstr "Dar la vuelta a los descartes"
 
-#: src/games/solitaire/SolitaireTable.tsx:283
+#: src/games/solitaire/SolitaireTable.tsx:288
 msgid "Scala vuota"
 msgstr "Escalera vacía"
 
-#: src/games/solitaire/SolitaireTable.tsx:330
+#: src/games/solitaire/SolitaireTable.tsx:335
 msgid "Annulla mossa"
 msgstr "Deshacer jugada"
 
-#: src/games/solitaire/SolitaireTable.tsx:334
+#: src/games/solitaire/SolitaireTable.tsx:339
 msgid "Completamento automatico"
 msgstr "Completar automáticamente"
 
-#: src/games/solitaire/SolitaireTable.tsx:338
+#: src/games/solitaire/SolitaireTable.tsx:345
 msgid "Non ho più mosse"
 msgstr "No tengo más jugadas"
 
@@ -5975,14 +6089,6 @@ msgstr "Necesitarás las notas y alguna técnica más. La partida termina al 3.e
 msgid "Schemi per esperti, con tecniche avanzate. Al 3° errore la partita finisce."
 msgstr "Tableros para expertos, con técnicas avanzadas. La partida termina al 3.er error."
 
-#: src/games/sudoku/SudokuLocal.tsx:130
-msgid "Continua la partita"
-msgstr "Continuar la partida"
-
-#: src/games/sudoku/SudokuLocal.tsx:148
-msgid "Nuova partita"
-msgstr "Nueva partida"
-
 #: src/games/sudoku/SudokuLocal.tsx:295
 msgid "Preparo lo schema…"
 msgstr "Preparando el tablero…"
@@ -5999,11 +6105,6 @@ msgstr "Tiempo"
 #: src/games/sudoku/SudokuLocal.tsx:327
 msgid "Sudoku risolto!"
 msgstr "¡Sudoku resuelto!"
-
-#. placeholder {0}: formatTime(seconds)
-#: src/games/sudoku/SudokuLocal.tsx:330
-msgid "Tempo: {0}"
-msgstr "Tiempo: {0}"
 
 #. placeholder {0}: state.mistakes
 #: src/games/sudoku/SudokuLocal.tsx:331
@@ -6233,34 +6334,34 @@ msgid "Sullo stesso dispositivo"
 msgstr "En el mismo dispositivo"
 
 #: src/marathon/MarathonPage.tsx:84
-#: src/pages/GamePage.tsx:91
+#: src/pages/GamePage.tsx:104
 msgid "Gioca online"
 msgstr "Jugar en línea"
 
 #. placeholder {0}: account.username
 #: src/marathon/MarathonPage.tsx:88
-#: src/pages/GamePage.tsx:98
+#: src/pages/GamePage.tsx:111
 msgid "Giochi come <0>{0}</0>"
 msgstr "Juegas como <0>{0}</0>"
 
 #: src/marathon/MarathonPage.tsx:92
-#: src/pages/GamePage.tsx:102
+#: src/pages/GamePage.tsx:115
 msgid "Il tuo nome"
 msgstr "Tu nombre"
 
 #: src/marathon/MarathonPage.tsx:97
-#: src/pages/GamePage.tsx:107
+#: src/pages/GamePage.tsx:120
 msgid "Crea una stanza"
 msgstr "Crear una sala"
 
 #: src/marathon/MarathonPage.tsx:101
-#: src/pages/GamePage.tsx:111
+#: src/pages/GamePage.tsx:124
 #: src/pages/WatchPage.tsx:128
 msgid "CODICE"
 msgstr "CÓDIGO"
 
 #: src/marathon/MarathonPage.tsx:108
-#: src/pages/GamePage.tsx:118
+#: src/pages/GamePage.tsx:131
 msgid "Entra"
 msgstr "Entrar"
 
@@ -6548,19 +6649,27 @@ msgstr "Juego no encontrado."
 msgid "Gioca da solo"
 msgstr "Jugar solo"
 
-#: src/pages/GamePage.tsx:83
+#: src/pages/GamePage.tsx:79
+msgid "Da solo"
+msgstr "Solo"
+
+#: src/pages/GamePage.tsx:91
+msgid "Da solo: le partite non assegnano punti in classifica e contano solo per le missioni in singolo."
+msgstr "Solo: las partidas no dan puntos en la clasificación y solo cuentan para las misiones individuales."
+
+#: src/pages/GamePage.tsx:96
 msgid "Gioco per un giocatore: le partite non assegnano punti, che si guadagnano solo con le missioni."
 msgstr "Juego para un jugador: las partidas no dan puntos, que se ganan solo con las misiones."
 
-#: src/pages/GamePage.tsx:94
+#: src/pages/GamePage.tsx:107
 msgid "Le partite online assegnano punti in base alla durata: vittoria da {winMin} a {winMax}, pareggio da {drawMin} a {drawMax}, sconfitta fino a {lossMax}."
 msgstr "Las partidas en línea dan puntos según su duración: victoria de {winMin} a {winMax}, empate de {drawMin} a {drawMax}, derrota hasta {lossMax}."
 
-#: src/pages/GamePage.tsx:123
+#: src/pages/GamePage.tsx:136
 msgid "Guarda la partita su questo schermo, senza giocare"
 msgstr "Mira la partida en esta pantalla, sin jugar"
 
-#: src/pages/GamePage.tsx:127
+#: src/pages/GamePage.tsx:140
 #: src/pages/WatchPage.tsx:133
 msgid "Guarda"
 msgstr "Mirar"

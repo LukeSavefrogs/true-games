@@ -20,6 +20,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   (5 games) if the games last at least a minute on average.
 - Solitario Sfida: a Klondike race for two on the same shuffled deck,
   online or against the computer, timed or until the 4 foundations are done.
+  It can also be played alone, with no time limit, drawing 1 or 3 cards:
+  those games count only for its new single-player missions.
 - Snake: its own missions, apart from the profile's and with no points
   (games played, fruits in total and in one game, surviving 2 minutes,
   30 fruits at the hard speed…), each unlocking a skin for the snake.
