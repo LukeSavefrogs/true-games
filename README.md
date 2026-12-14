@@ -225,6 +225,8 @@ With Turso the destination token goes in `TO_AUTH_TOKEN` (the source one in `FRO
 
 On the free plan the service falls asleep after a period without visits: the next first access takes about a minute.
 
+The free instance has 512 MB of memory and Render may restart it at any time, even without a deploy (it shows nothing in Events). So the image doesn't run the server through npm and tsx, which alone would take over 100 MB: the build bundles it to plain JavaScript (`npm run build -w server`, esbuild, `server/dist/index.js`) and `node` runs it, under `tini`, which passes Render's SIGTERM on.
+
 Every pull request has a preview on Render with a temporary SQLite database (`/tmp/veroplay-preview.db`), which disappears with the instance: test data never ends up in the production database. The server guarantees it on its own too: with `ENVIRONMENT=preview` it ignores `DATABASE_URL`.
 
 The `ENVIRONMENT` variable is `production` (default) or `preview`. Pull request previews are always `preview`, even if they inherit `ENVIRONMENT=production` from the main service: the server infers it from `IS_PULL_REQUEST=true`, which Render sets on them. In the code it's read from `server/src/env.ts`.

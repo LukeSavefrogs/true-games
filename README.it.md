@@ -225,6 +225,8 @@ Con Turso il token di destinazione va in `TO_AUTH_TOKEN` (quello di origine in `
 
 Sul piano gratuito il servizio si addormenta dopo un periodo senza visite: il primo accesso successivo impiega circa un minuto.
 
+L'istanza gratuita ha 512 MB di memoria e Render può riavviarla in qualsiasi momento, anche senza un deploy (negli Events non compare nulla). Per questo l'immagine non avvia il server con npm e tsx, che da soli occuperebbero oltre 100 MB: la build lo impacchetta in JavaScript semplice (`npm run build -w server`, esbuild, `server/dist/index.js`) e lo esegue `node`, sotto `tini`, che gli passa il SIGTERM di Render.
+
 Ogni pull request ha un'anteprima su Render con un database SQLite temporaneo (`/tmp/veroplay-preview.db`), che sparisce con l'istanza: i dati di prova non finiscono mai nel database di produzione. Il server lo garantisce anche da sé: con `ENVIRONMENT=preview` ignora `DATABASE_URL`.
 
 La variabile `ENVIRONMENT` vale `production` (default) o `preview`. Le anteprime delle pull request sono sempre `preview`, anche se ereditano `ENVIRONMENT=production` dal servizio principale: il server lo deduce da `IS_PULL_REQUEST=true`, che Render imposta su di esse. Nel codice si legge da `server/src/env.ts`.
