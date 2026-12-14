@@ -14,6 +14,7 @@ import { RoomInvites } from '../components/RoomInvites';
 import { ReactionBubble, ReactionPicker } from '../components/Reactions';
 import { RulesButton } from '../components/RulesButton';
 import { findOnlineGame } from '../games';
+import { endSuspendedGames } from '../games/suspended';
 import { listNames, tr } from '../i18n';
 import { MarathonBanner, MarathonEnd, MarathonLobby } from '../marathon/MarathonRoom';
 import { useAccount } from '../net/account';
@@ -43,6 +44,10 @@ function Room({ code, name, changeName }: { code: string; name: string; changeNa
   // see the game over (or can't get back in).
   const gameId = room?.gameId;
   const settled = !!error || (!!room && !!me);
+  // Playing online ends the single-player games left halfway.
+  useEffect(() => {
+    if (playing) endSuspendedGames();
+  }, [playing]);
   useEffect(() => {
     if (playing && gameId && me) setActiveGame({ code, gameId, me });
     else if (settled && currentActiveGame()?.code === code) setActiveGame(null);

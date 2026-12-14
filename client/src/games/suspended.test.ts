@@ -1,0 +1,58 @@
+import { solSoloSetup, sudokuGenerate, sudokuStart } from '@veroplay/shared';
+import { beforeEach, expect, it, vi } from 'vitest';
+
+const reported = vi.hoisted(() => [] as { gameId: string; level: string | null; won: boolean; score: number; seconds: number }[]);
+vi.mock('../net/solo', () => ({ reportSolo: (r: (typeof reported)[number]) => reported.push(r) }));
+
+const store = new Map<string, string>();
+vi.stubGlobal('localStorage', {
+  getItem: (k: string) => store.get(k) ?? null,
+  setItem: (k: string, v: string) => store.set(k, v),
+  removeItem: (k: string) => store.delete(k),
+});
+
+const { endSuspendedGames, isResumable } = await import('./suspended');
+
+const SUDOKU = 'veroplay:sudoku-game';
+const SOLITAIRE = 'veroplay:solitaire-game';
+const sudoku = sudokuStart(sudokuGenerate('easy'));
+const board = solSoloSetup(3).player.board;
+
+beforeEach(() => {
+  store.clear();
+  reported.length = 0;
+  store.set(SUDOKU, JSON.stringify({ state: sudoku, seconds: 120 }));
+  store.set(SOLITAIRE, JSON.stringify({ board, seconds: 300 }));
+});
+
+it('ends every saved game as lost and reports it', () => {
+  endSuspendedGames();
+  expect(store.has(SUDOKU)).toBe(false);
+  expect(store.has(SOLITAIRE)).toBe(false);
+  expect(reported).toEqual([
+    { gameId: 'sudoku', level: 'easy', won: false, score: 0, seconds: 120 },
+    { gameId: 'solitaire', level: '3', won: false, score: 0, seconds: 300 },
+  ]);
+  expect(JSON.parse(store.get('veroplay:solitaire-stats')!)).toEqual({ 3: { played: 1, won: 0 } });
+});
+
+it('keeps the game being played', () => {
+  endSuspendedGames('sudoku');
+  expect(store.has(SUDOKU)).toBe(true);
+  expect(store.has(SOLITAIRE)).toBe(false);
+  expect(reported.map((r) => r.gameId)).toEqual(['solitaire']);
+});
+
+it('reports nothing without saved games', () => {
+  store.clear();
+  endSuspendedGames();
+  expect(reported).toEqual([]);
+  expect(store.size).toBe(0);
+});
+
+it('knows which modes keep a game left halfway', () => {
+  expect(isResumable('sudoku', 'solo')).toBe(true);
+  expect(isResumable('solitaire', 'solo')).toBe(true);
+  expect(isResumable('solitaire', 'cpu')).toBe(false);
+  expect(isResumable('snake', 'solo')).toBe(false);
+});
