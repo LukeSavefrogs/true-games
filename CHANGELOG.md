@@ -22,25 +22,24 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   the computer, with forced or optional captures and an optional time
   limit.
 - **Marathon**: a best-of-3 or best-of-5 series of different games between
-  two players, picked in turn (online, with their rules), on one device or
-  online, with a bonus for the winner.
-- **Solitario Sfida**: a Klondike race for two on the same shuffled deck,
-  online or against the computer, timed or until the 4 foundations are
-  done. Also playable alone, drawing 1 or 3 cards, with its own missions.
+  two players, picked in turn with their rules, on one device or online,
+  with a bonus for the winner.
+- **Solitario Sfida**: a Klondike race for two on the same deck, online or
+  against the computer. Also playable alone, drawing 1 or 3 cards, with
+  its own missions.
 - **Snake skins**: ten skins for the snake, each unlocked by one of
   Snake's own missions (no points), and picked from the new "Skin" button.
 - **Farkle**: new dice game for 2–4 players, online, on one device or
-  against the computer. Bank your points or roll again and risk a Farkle;
-  Quick (4,000) or Classic (10,000) mode, with an optional time limit.
+  against the computer: bank your points or roll again and risk a Farkle.
 - **Titles and frames**: unlocked at level milestones (5 to 5000), fancier
   at each step. Choose them in the profile; they show in the leaderboard
   and next to your name in games.
-- **Sudoku**: new single-player game with four levels, fresh puzzles,
-  notes, hints earned by completing a box, a mistake limit and a best time
-  per level. The game in progress is saved.
-- **Sound**: effects for buttons, turns, game ends and every game's moves,
-  plus optional background music. Set them in the profile's "Audio"
-  section, or mute everything from the top bar.
+- **Sudoku**: new single-player game with four levels, notes, hints earned
+  by completing a box and a best time per level; the game in progress is
+  saved.
+- **Sound**: effects for buttons, turns and every game's moves, plus
+  optional music. Set them in the profile's "Audio" section or mute them
+  from the top bar.
 - **Single-player missions**: for Snake, Sudoku and Solitario Sfida, in a
   new profile tab, worth bonus points. Games played offline count once
   you're back online.

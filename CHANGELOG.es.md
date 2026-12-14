@@ -23,30 +23,26 @@ y este proyecto sigue el [Versionado Semántico](https://semver.org/lang/es/spec
   contra el ordenador, con captura obligatoria u opcional y límite de
   tiempo opcional.
 - **Maratón**: una serie al mejor de 3 o de 5 juegos distintos entre dos
-  jugadores, elegidos por turnos (online, con sus reglas), en el mismo
-  dispositivo o en línea, con una bonificación para quien gana.
+  jugadores, elegidos por turnos con sus reglas, en el mismo dispositivo o
+  en línea, con una bonificación para quien gana.
 - **Solitario Sfida**: una carrera de Klondike para dos con el mismo mazo,
-  online o contra el ordenador, contrarreloj o hasta completar las 4
-  escaleras. También se juega solo, robando 1 o 3 cartas, con misiones
-  propias.
+  online o contra el ordenador. También se juega solo, robando 1 o 3
+  cartas, con misiones propias.
 - **Aspectos de Snake**: diez aspectos para la serpiente, cada uno
   desbloqueado por una misión propia de Snake (sin puntos), que se eligen
   con el nuevo botón «Aspectos».
 - **Farkle**: nuevo juego de dados de 2 a 4 jugadores, en línea, en el
-  mismo dispositivo o contra el ordenador. Guarda los puntos o vuelve a
-  tirar arriesgándote a un Farkle; modo Rápido (4.000) o Clásico (10.000),
-  con límite de tiempo opcional.
+  mismo dispositivo o contra el ordenador: guarda los puntos o vuelve a
+  tirar arriesgándote a un Farkle.
 - **Títulos y marcos**: se desbloquean en hitos de nivel (de 5 a 5000),
   más vistosos en cada paso. Se eligen en el perfil y aparecen en la
   clasificación y junto a tu nombre en las partidas.
-- **Sudoku**: nuevo juego para un jugador con cuatro niveles, tableros
-  siempre nuevos, notas, pistas que se ganan completando una caja, un
-  límite de errores y el mejor tiempo por nivel. La partida en curso se
-  guarda.
-- **Sonido**: efectos para botones, turnos, final de partida y los
-  movimientos de cada juego, más música de fondo opcional. Se ajustan en
-  la sección «Audio» del perfil, o se silencia todo desde la barra
-  superior.
+- **Sudoku**: nuevo juego para un jugador con cuatro niveles, notas,
+  pistas que se ganan completando una caja y el mejor tiempo por nivel; la
+  partida en curso se guarda.
+- **Sonido**: efectos para botones, turnos y los movimientos de cada
+  juego, más música opcional. Se ajustan en la sección «Audio» del perfil
+  o se silencian desde la barra superior.
 - **Misiones para un jugador**: de Snake, Sudoku y Solitario Sfida, en una
   nueva pestaña del perfil, dan puntos extra. Las partidas sin conexión
   cuentan en cuanto vuelves a estar online.

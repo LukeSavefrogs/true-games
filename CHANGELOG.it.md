@@ -22,28 +22,26 @@ e questo progetto segue il [Versionamento Semantico](https://semver.org/lang/it/
 - **Dama Italiana**: online, sullo stesso dispositivo o contro il
   computer, con presa obbligatoria o facoltativa e tempo limite a scelta.
 - **Maratona**: una serie al meglio di 3 o di 5 giochi diversi tra due
-  giocatori, scelti a turno (online, con le loro regole), sullo stesso
-  dispositivo o online, con un bonus per chi vince.
+  giocatori, scelti a turno con le loro regole, sullo stesso dispositivo o
+  online, con un bonus per chi vince.
 - **Solitario Sfida**: una gara a Klondike in due con lo stesso mazzo,
-  online o contro il computer, a tempo o fino a completare le 4 scale. Si
-  gioca anche da soli, pescando 1 o 3 carte, con missioni proprie.
+  online o contro il computer. Si gioca anche da soli, pescando 1 o 3
+  carte, con missioni proprie.
 - **Skin di Snake**: dieci skin per il serpente, ognuna sbloccata da una
   missione propria di Snake (senza punti), da scegliere con il nuovo
   pulsante "Skin".
 - **Farkle**: nuovo gioco di dadi da 2 a 4 giocatori, online, sullo stesso
-  dispositivo o contro il computer. Incassa i punti o tira ancora
-  rischiando un Farkle; modalità Rapida (4.000) o Classica (10.000), con
-  tempo limite facoltativo.
+  dispositivo o contro il computer: incassa i punti o tira ancora
+  rischiando un Farkle.
 - **Titoli e cornici**: sbloccati ai traguardi di livello (da 5 a 5000),
   più elaborati a ogni passo. Si scelgono nel profilo e compaiono in
   classifica e accanto al nome nelle partite.
-- **Sudoku**: nuovo gioco per un giocatore con quattro livelli, schemi
-  sempre nuovi, note, aiuti guadagnati completando un riquadro, un limite
-  di errori e il tempo migliore per livello. La partita in corso viene
-  salvata.
-- **Audio**: effetti per pulsanti, turni, fine partita e le mosse di ogni
-  gioco, più una musica di sottofondo facoltativa. Si regolano nella
-  sezione "Audio" del profilo, o si silenzia tutto dalla barra in alto.
+- **Sudoku**: nuovo gioco per un giocatore con quattro livelli, note,
+  aiuti guadagnati completando un riquadro e il tempo migliore per
+  livello; la partita in corso viene salvata.
+- **Audio**: effetti per pulsanti, turni e le mosse di ogni gioco, più una
+  musica facoltativa. Si regolano nella sezione "Audio" del profilo o si
+  silenziano dalla barra in alto.
 - **Missioni in singolo**: per Snake, Sudoku e Solitario Sfida, in una
   nuova scheda del profilo, danno punti bonus. Le partite offline contano
   appena torni online.
