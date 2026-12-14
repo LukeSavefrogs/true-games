@@ -569,7 +569,7 @@ msgstr "Acuarela"
 #: ../shared/src/games/rubamazzo.ts:192
 #: ../shared/src/games/scartino.ts:333
 #: ../shared/src/games/scopa.ts:286
-#: ../shared/src/games/solitaire.ts:484
+#: ../shared/src/games/solitaire.ts:487
 #: ../shared/src/games/tris.ts:49
 msgid "La partita è finita"
 msgstr "La partida ha terminado"
@@ -579,7 +579,7 @@ msgstr "La partida ha terminado"
 #: ../shared/src/games/battleship.ts:302
 #: ../shared/src/games/hangman.ts:250
 #: ../shared/src/games/rps.ts:192
-#: ../shared/src/games/solitaire.ts:486
+#: ../shared/src/games/solitaire.ts:489
 msgid "Non sei in questa partita"
 msgstr "No estás en esta partida"
 
@@ -600,9 +600,9 @@ msgstr "No estás en esta partida"
 #: ../shared/src/games/scartino.ts:336
 #: ../shared/src/games/scartino.ts:396
 #: ../shared/src/games/scopa.ts:288
-#: ../shared/src/games/solitaire.ts:436
-#: ../shared/src/games/solitaire.ts:437
-#: ../shared/src/games/solitaire.ts:447
+#: ../shared/src/games/solitaire.ts:439
+#: ../shared/src/games/solitaire.ts:440
+#: ../shared/src/games/solitaire.ts:450
 #: ../shared/src/games/tris.ts:53
 msgid "Mossa non valida"
 msgstr "Jugada no válida"
@@ -1561,57 +1561,57 @@ msgid "Devi prendere la carta di pari valore"
 msgstr "Debes capturar la carta del mismo valor"
 
 #. js-lingui-explicit-id
-#: ../shared/src/games/solitaire.ts:89
+#: ../shared/src/games/solitaire.ts:92
 msgid "Pescata dal mazzo"
 msgstr "Robo del mazo"
 
 #. js-lingui-explicit-id
-#: ../shared/src/games/solitaire.ts:92
+#: ../shared/src/games/solitaire.ts:95
 msgid "1 carta alla volta"
 msgstr "1 carta cada vez"
 
 #. js-lingui-explicit-id
-#: ../shared/src/games/solitaire.ts:93
+#: ../shared/src/games/solitaire.ts:96
 msgid "3 carte alla volta"
 msgstr "3 cartas cada vez"
 
 #. js-lingui-explicit-id
-#: ../shared/src/games/solitaire.ts:98
+#: ../shared/src/games/solitaire.ts:101
 msgid "Modalità di vittoria"
 msgstr "Cómo se gana"
 
 #. js-lingui-explicit-id
-#: ../shared/src/games/solitaire.ts:101
+#: ../shared/src/games/solitaire.ts:104
 msgid "Sfida a tempo: 3 minuti, vince il punteggio più alto"
 msgstr "Desafío contrarreloj: 3 minutos, gana la puntuación más alta"
 
 #. js-lingui-explicit-id
-#: ../shared/src/games/solitaire.ts:102
+#: ../shared/src/games/solitaire.ts:105
 msgid "Sfida a tempo: 5 minuti, vince il punteggio più alto"
 msgstr "Desafío contrarreloj: 5 minutos, gana la puntuación más alta"
 
 #. js-lingui-explicit-id
-#: ../shared/src/games/solitaire.ts:103
+#: ../shared/src/games/solitaire.ts:106
 msgid "Tempo libero: vince chi completa per primo le 4 scale"
 msgstr "Tiempo libre: gana quien complete primero las 4 escaleras"
 
 #. js-lingui-explicit-id
-#: ../shared/src/games/solitaire.ts:434
+#: ../shared/src/games/solitaire.ts:437
 msgid "Il mazzo è vuoto"
 msgstr "El mazo está vacío"
 
 #. js-lingui-explicit-id
-#: ../shared/src/games/solitaire.ts:441
+#: ../shared/src/games/solitaire.ts:444
 msgid "Ci sono ancora carte coperte"
 msgstr "Todavía hay cartas boca abajo"
 
 #. js-lingui-explicit-id
-#: ../shared/src/games/solitaire.ts:443
+#: ../shared/src/games/solitaire.ts:446
 msgid "Nessuna mossa da annullare"
 msgstr "No hay ninguna jugada que deshacer"
 
 #. js-lingui-explicit-id
-#: ../shared/src/games/solitaire.ts:445
+#: ../shared/src/games/solitaire.ts:448
 msgid "Hai già detto di non avere mosse"
 msgstr "Ya has dicho que no tienes jugadas"
 
