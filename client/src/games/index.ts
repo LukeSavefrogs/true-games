@@ -51,6 +51,8 @@ export interface OnlineGameProps {
   /** null = spectator screen: no moves possible. */
   me: PlayerId | null;
   sendMove: (move: unknown) => void;
+  /** Sends moves of real-time games, many a second, without waiting for replies. */
+  streamMove?: (move: unknown) => void;
 }
 
 /** `name`, `tagline` and `players` are Italian keys: show them with `t()`. */
