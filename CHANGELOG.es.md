@@ -80,6 +80,8 @@ y este proyecto sigue el [Versionado Semántico](https://semver.org/lang/es/spec
   de rendirse, y recupera la cuenta más tarde si no lo consigue; los
   favoritos se vuelven a cargar tras un error y al volver a la app. Las
   esperas se configuran con `DB_RETRY_DELAYS` y `DB_RECHECK_DELAYS`.
+  Ahora una pantalla de carga cubre la app hasta que llegan la cuenta
+  y los favoritos.
 
 ## [0.2.0] - 2026-12-14
 
