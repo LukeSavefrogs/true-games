@@ -181,8 +181,11 @@ export interface FarkleState {
   turnPoints: number;
   /** Rolls made: changes with every roll, to animate the dice. */
   rolls: number;
-  /** What just happened, to show it. */
-  last: { player: number; event: FarkleEvent; points: number } | null;
+  /**
+   * What just happened, to show it: `at` is the roll it belongs to, so a
+   * notice can be hidden once the dice are rolled again.
+   */
+  last: { player: number; event: FarkleEvent; points: number; at: number } | null;
   /** Who reached the target first: everyone else plays one last turn. */
   finalBy: number | null;
   winners: number[] | null;
@@ -219,11 +222,11 @@ function endTurn(s: FarkleState, now: number): FarkleState {
 function roll(s: FarkleState, n: number, now: number, hot: boolean): FarkleState {
   const dice = rollDice(n);
   const rolled = { ...s, dice, rolls: s.rolls + 1 };
-  if (farkleIsFarkle(dice)) return endTurn({ ...rolled, last: { player: s.turn, event: 'farkle', points: s.turnPoints } }, now);
+  if (farkleIsFarkle(dice)) return endTurn({ ...rolled, last: { player: s.turn, event: 'farkle', points: s.turnPoints, at: rolled.rolls } }, now);
   return {
     ...rolled,
     phase: 'pick',
-    last: hot ? { player: s.turn, event: 'hot-dice', points: s.turnPoints } : s.last,
+    last: hot ? { player: s.turn, event: 'hot-dice', points: s.turnPoints, at: rolled.rolls } : s.last,
     deadline: deadlineFor(s.timer, now),
   };
 }
@@ -231,7 +234,7 @@ function roll(s: FarkleState, n: number, now: number, hot: boolean): FarkleState
 function bank(s: FarkleState, now: number, event: FarkleEvent): FarkleState {
   const banked = s.banked.map((b, i) => (i === s.turn ? b + s.turnPoints : b));
   const finalBy = s.finalBy ?? (banked[s.turn] >= s.target ? s.turn : null);
-  return endTurn({ ...s, banked, finalBy, last: { player: s.turn, event, points: s.turnPoints } }, now);
+  return endTurn({ ...s, banked, finalBy, last: { player: s.turn, event, points: s.turnPoints, at: s.rolls } }, now);
 }
 
 function keep(s: FarkleState, picks: number[], then: 'roll' | 'bank', now: number, event: FarkleEvent = 'bank'): FarkleState {
@@ -329,7 +332,7 @@ export const farkle: TurnBasedGame<FarkleState, FarkleMove> = {
     // Out of time while choosing: the best dice are set aside and banked, if allowed.
     const best = farkleSelections(s.dice).sort((a, b) => b.points - a.points)[0];
     if (farkleCanBank(s, s.turnPoints + best.points)) return keep(s, best.picks, 'bank', now, 'timeout');
-    return endTurn({ ...s, last: { player: s.turn, event: 'timeout', points: 0 } }, now);
+    return endTurn({ ...s, last: { player: s.turn, event: 'timeout', points: 0, at: s.rolls } }, now);
   },
 };
 
