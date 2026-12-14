@@ -317,9 +317,11 @@ export const SOL_CPU: Record<SolCpuLevel, { pauseMs: number; miss: number }> = {
 };
 
 /**
- * The computer's next move on its board: only what a player sees (face-up
- * cards and the top of the waste). After two passes of the deck without
- * moving a card it gives up (`stuck`).
+ * The computer's next move on its board (the real one, not hidden). It plays
+ * only on what a player sees (face-up cards and the top of the waste); the
+ * deck is read only to know when it may give up. After two passes of the
+ * deck without moving a card it plays any move it overlooked, and gives up
+ * (`stuck`) only when the rules would accept it.
  */
 export function solCpuMove(b: SolBoard, level: SolCpuLevel, rng: Rng = Math.random): SolMove {
   if (solCanFinish(b)) return { type: 'finish' };
@@ -328,8 +330,37 @@ export function solCpuMove(b: SolBoard, level: SolCpuLevel, rng: Rng = Math.rand
   if (moves.length > 0) return moves[0];
   const deck = b.stock.length + b.waste.length;
   const pass = Math.ceil(deck / b.draw) + 1;
-  if (!solCanDraw(b) || b.idleDraws > 2 * pass) return { type: 'stuck' };
-  return { type: 'draw' };
+  if (solCanDraw(b) && b.idleDraws <= 2 * pass) return { type: 'draw' };
+  const overlooked = solCpuCandidates(b, 'hard');
+  if (overlooked.length > 0) return overlooked[0];
+  return solHasMoves(b) && solCanDraw(b) ? { type: 'draw' } : { type: 'stuck' };
+}
+
+/** The cards of the deck that drawing can bring on top of the waste, the current top first. */
+function reachableDeck(board: SolBoard): SolCard[] {
+  const seen: SolCard[] = board.waste.length ? [board.waste[board.waste.length - 1]] : [];
+  let b = board;
+  const draws = 2 * (Math.ceil((b.stock.length + b.waste.length) / b.draw) + 1);
+  for (let i = 0; i < draws && solCanDraw(b); i++) {
+    b = solDrawCards(b);
+    if (b.waste.length) seen.push(b.waste[b.waste.length - 1]);
+  }
+  // Hidden cards (a player's view) can't tell.
+  return seen.filter((c) => c !== SOL_HIDDEN);
+}
+
+/**
+ * Is there still a useful move: a card for the foundations, a run that
+ * uncovers a card, a card of the deck that fits somewhere, auto-complete?
+ * Shuffling cards between columns without uncovering anything doesn't count.
+ * "Non ho più mosse" is refused while there is one.
+ */
+export function solHasMoves(b: SolBoard): boolean {
+  if (solCanFinish(b) || solCpuCandidates(b, 'hard').length > 0) return true;
+  const tops = b.tableau.map((c) => (c.up.length ? c.up[c.up.length - 1] : c.down.length ? undefined : null));
+  return reachableDeck(b).some(
+    (card) => solFitsFoundation(b, card) || tops.some((top) => top !== undefined && solFitsTableau(card, top)),
+  );
 }
 
 /** Useful card moves, best first. */
@@ -445,7 +476,8 @@ export function solCheckMove(p: SolPlayer, raw: unknown): MoveCheck<SolMove> {
     case 'undo':
       return p.undo.length > 0 ? { ok: true, move: { type: 'undo' } } : fail(msg('Nessuna mossa da annullare'));
     case 'stuck':
-      return p.stuck ? fail(msg('Hai già detto di non avere mosse')) : { ok: true, move: { type: 'stuck' } };
+      if (p.stuck) return fail(msg('Hai già detto di non avere mosse'));
+      return solHasMoves(b) ? fail(msg('Hai ancora delle mosse da fare')) : { ok: true, move: { type: 'stuck' } };
     default:
       return fail(msg('Mossa non valida'));
   }
@@ -540,15 +572,17 @@ export interface SolOpponentView {
 
 export interface SolitaireView {
   players: PlayerId[];
-  /** The viewer's index, -1 for spectators (who see the first player's board). */
+  /** The viewer's index, -1 for spectators (who see only the progress). */
   me: number;
   draw: SolDraw;
   minutes: number | null;
   /**
    * The viewer's board: face-down cards and the stock are SOL_HIDDEN, so the
-   * shared rules (`solCanMove`, `solAutoTarget`…) still work on it.
+   * shared rules (`solCanMove`, `solAutoTarget`…) still work on it. Null for
+   * spectators: with the same deal, either board would tell the other player
+   * their hidden cards (e.g. a player watching their own room from another tab).
    */
-  board: SolBoard;
+  board: SolBoard | null;
   canUndo: boolean;
   canFinish: boolean;
   stuck: boolean;
@@ -584,7 +618,7 @@ export function solitaireView(s: SolitaireState, viewer: PlayerId | null, now = 
     me,
     draw: s.draw,
     minutes: s.minutes,
-    board: solHide(own.board),
+    board: me >= 0 ? solHide(own.board) : null,
     canUndo: me >= 0 && own.undo.length > 0,
     canFinish: me >= 0 && solCanFinish(own.board),
     stuck: own.stuck,
