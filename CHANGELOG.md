@@ -9,6 +9,17 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Added
+
+- Sudoku: single-player, on the device only, with four levels (easy,
+  medium, hard, master) and puzzles made on the spot with a unique
+  solution. Highlights for row, column, box and equal numbers; pencil
+  mode for notes, cleared by themselves when a number is placed; up to 5
+  mistakes (easy, medium) or 3 (hard, master); a hint that reveals a cell,
+  earned by completing a 3×3 box. Timer with the best time of each level,
+  and the game in progress is saved. No points: they come only from
+  missions.
+
 ## [0.2.0] - 2026-12-14
 
 ### Added

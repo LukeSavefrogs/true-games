@@ -9,6 +9,17 @@ y este proyecto sigue el [Versionado Semántico](https://semver.org/lang/es/spec
 
 ## [Unreleased]
 
+### Añadido
+
+- Sudoku: para un jugador, solo en el dispositivo, con cuatro niveles
+  (fácil, medio, difícil, maestro) y tableros creados al momento con
+  solución única. Resaltado de fila, columna, recuadro y números iguales;
+  modo lápiz para las notas, que se borran solas al poner un número; hasta
+  5 errores (fácil, medio) o 3 (difícil, maestro); una ayuda que revela
+  una casilla, ganada al completar un recuadro 3×3. Cronómetro con el
+  mejor tiempo de cada nivel, y la partida en curso queda guardada. Sin
+  puntos: llegan solo de las misiones.
+
 ## [0.2.0] - 2026-12-14
 
 ### Añadido
