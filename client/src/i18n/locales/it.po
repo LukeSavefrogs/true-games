@@ -4273,7 +4273,7 @@ msgid "Tavolo vuoto"
 msgstr "Tavolo vuoto"
 
 #: src/games/rubamazzo/RubamazzoTable.tsx:260
-#: src/games/snake/SnakeLocal.tsx:273
+#: src/games/snake/SnakeLocal.tsx:271
 msgid "Partita finita"
 msgstr "Partita finita"
 
@@ -4837,56 +4837,56 @@ msgstr "Swipe"
 msgid "Tasti"
 msgstr "Tasti"
 
-#: src/games/snake/SnakeLocal.tsx:253
+#: src/games/snake/SnakeLocal.tsx:251
 msgid "Frutta"
 msgstr "Frutta"
 
-#: src/games/snake/SnakeLocal.tsx:256
+#: src/games/snake/SnakeLocal.tsx:254
 msgid "Record"
 msgstr "Record"
 
-#: src/games/snake/SnakeLocal.tsx:273
+#: src/games/snake/SnakeLocal.tsx:271
 msgid "Nuovo record!"
 msgstr "Nuovo record!"
 
 #. placeholder {0}: state.eaten
-#: src/games/snake/SnakeLocal.tsx:274
+#: src/games/snake/SnakeLocal.tsx:272
 msgid "{0, plural, one {Hai mangiato # frutto} other {Hai mangiato # frutti}}"
 msgstr "{0, plural, one {Hai mangiato # frutto} other {Hai mangiato # frutti}}"
 
-#: src/games/snake/SnakeLocal.tsx:278
+#: src/games/snake/SnakeLocal.tsx:276
 msgid "Cambia velocità"
 msgstr "Cambia velocità"
 
-#: src/games/snake/SnakeLocal.tsx:287
+#: src/games/snake/SnakeLocal.tsx:285
 msgid "Direzione"
 msgstr "Direzione"
 
-#: src/games/snake/SnakeLocal.tsx:288
+#: src/games/snake/SnakeLocal.tsx:286
 msgid "Su"
 msgstr "Su"
 
-#: src/games/snake/SnakeLocal.tsx:289
+#: src/games/snake/SnakeLocal.tsx:287
 msgid "Sinistra"
 msgstr "Sinistra"
 
-#: src/games/snake/SnakeLocal.tsx:290
+#: src/games/snake/SnakeLocal.tsx:288
 msgid "Destra"
 msgstr "Destra"
 
-#: src/games/snake/SnakeLocal.tsx:291
+#: src/games/snake/SnakeLocal.tsx:289
 msgid "Giù"
 msgstr "Giù"
 
-#: src/games/snake/SnakeLocal.tsx:298
+#: src/games/snake/SnakeLocal.tsx:296
 msgid "1 giocatore · Punti solo con le missioni"
 msgstr "1 giocatore · Punti solo con le missioni"
 
-#: src/games/snake/SnakeLocal.tsx:300
+#: src/games/snake/SnakeLocal.tsx:298
 msgid "Scorri sull'arena o usa le frecce per partire"
 msgstr "Scorri sull'arena o usa le frecce per partire"
 
-#: src/games/snake/SnakeLocal.tsx:301
+#: src/games/snake/SnakeLocal.tsx:299
 msgid "Premi una freccia per partire"
 msgstr "Premi una freccia per partire"
 

@@ -44,10 +44,9 @@ const SOUNDS = {
   /** Air Hockey: the puck hitting a mallet or the rail; a goal. */
   puck: files('puck-1', 'puck-2', 'puck-3', 'puck-4'),
   goal: files('goal'),
-  /** Snake: a bite into a fruit, a thump against a wall or itself, a hiss at the start. */
+  /** Snake: a bite into a fruit, a thump against a wall or itself. */
   eat: files('bite-1', 'bite-2', 'bite-3', 'bite-4', 'bite-5', 'bite-6', 'bite-7'),
   crash: files('thump-1', 'thump-2', 'thump-3'),
-  hiss: files('hiss'),
   /** Battaglia Navale: missed shot, hit, sunk. */
   splash: files('splash'),
   hit: files('hit'),

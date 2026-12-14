@@ -172,8 +172,6 @@ function SnakeGame({ speed, controls, onControls, onChange }: GameProps) {
       else if (dir !== s.dir) queue.current = [dir];
       startedRef.current = true;
       setStarted(true);
-      // A soft hiss: the snake sets off.
-      playSound('hiss', 0, 0.6);
       return;
     }
     const last = queue.current.at(-1) ?? s.dir;
