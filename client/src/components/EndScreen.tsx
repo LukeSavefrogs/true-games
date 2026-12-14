@@ -6,6 +6,7 @@ import { Link } from 'react-router';
 import { playSound } from '../audio';
 import { listNames } from '../i18n';
 import { useMarathon } from '../marathon/context';
+import { useGameOverHere } from '../net/localPlay';
 import { OutcomeTitle } from './OutcomeTitle';
 
 interface Props {
@@ -29,6 +30,8 @@ interface Props {
 export function EndScreen({ outcome, title, detail, children, onRematch, rematchDisabled, rematch, onBack }: Props) {
   // A jingle when the game ends: a fanfare, a sad tune or a neutral one.
   useEffect(() => playSound(outcome), [outcome]);
+  // Friends stop seeing a game on the device as in progress.
+  useGameOverHere();
   return (
     <div className={`card stack center end-screen end-${outcome}`} role="status">
       <OutcomeTitle outcome={outcome} title={title}>
