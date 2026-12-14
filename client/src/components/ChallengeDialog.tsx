@@ -10,10 +10,10 @@ import { leaveRoom, request } from '../net/socket';
 import { GameOptionsForm } from './GameOptionsForm';
 import { useSuspendedConfirm } from './SuspendedGuard';
 
-/** True if the game can be played in couples (e.g. Briscola in 4). */
-export const hasTeams = (gameId: GameId) => {
+/** True if the game can be played in couples (e.g. Briscola in 4), with these variants. */
+export const hasTeams = (gameId: GameId, options?: GameOptions) => {
   const game = getGame(gameId);
-  return !!game.teams?.(game.maxPlayers);
+  return !!game.teams?.(game.maxPlayers, options);
 };
 
 /** Starting values of a game's variants: words in your language (L'Impiccato). */
@@ -90,7 +90,7 @@ export function ChallengeDialog({ friend, you, onClose }: { friend: UserCard; yo
           ))}
         </div>
         <GameOptionsForm defs={game.options ?? []} values={options} onChange={setOptions} />
-        {hasTeams(gameId) && (
+        {hasTeams(gameId, options) && (
           <label className="game-option">
             <input type="checkbox" checked={team} onChange={(e) => setTeam(e.target.checked)} />
             <span>

@@ -4,6 +4,7 @@ import { battleship } from './games/battleship';
 import { dama } from './games/dama';
 import { farkle } from './games/farkle';
 import { briscola } from './games/briscola';
+import { domino } from './games/domino';
 import { forza4 } from './games/forza4';
 import { hangman } from './games/hangman';
 import { kaboo } from './games/kaboo';
@@ -16,7 +17,7 @@ import { solitaire } from './games/solitaire';
 import { tris } from './games/tris';
 
 // Every new game must be registered here.
-export const games = { tris, ludo, rubamazzo, scopa, briscola, scartino, hangman, kaboo, forza4, rps, memory, battleship, airhockey, farkle, solitaire, dama } satisfies Record<string, TurnBasedGame<any, any>>;
+export const games = { tris, ludo, rubamazzo, scopa, briscola, scartino, hangman, kaboo, forza4, rps, memory, battleship, airhockey, farkle, solitaire, dama, domino } satisfies Record<string, TurnBasedGame<any, any>>;
 import { scartino } from './games/scartino';
 import addedAt from './added-at.json';
 

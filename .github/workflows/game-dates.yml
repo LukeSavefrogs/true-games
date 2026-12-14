@@ -1,7 +1,7 @@
 name: Game dates
 
 # Records when each new game was merged (shared/src/added-at.json), for the
-# "Più recenti" order and the daily missions. The push redeploys the site.
+# "Più recenti" order and the daily missions, in time for the next release.
 on:
   push:
     branches: [main]

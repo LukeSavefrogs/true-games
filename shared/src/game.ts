@@ -60,9 +60,10 @@ export interface TurnBasedGame<S, M> {
   checkPlayers?(count: number): string | null;
   /**
    * Team of each seat when `count` players play in teams (e.g. `[0, 1, 0, 1]`
-   * for two couples), null when everyone plays for themselves.
+   * for two couples), null when everyone plays for themselves. Without
+   * `options`, as with the default variants.
    */
-  teams?(count: number): number[] | null;
+  teams?(count: number, options?: GameOptions): number[] | null;
   /** `options` always holds a value for every declared variant. */
   setup(players: PlayerId[], options?: GameOptions): S;
   currentPlayer(state: S): PlayerId | null;

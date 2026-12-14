@@ -11,6 +11,14 @@ y este proyecto sigue el [Versionado Semántico](https://semver.org/lang/es/spec
 
 ### Añadido
 
+- Dominó: las 28 fichas del 0-0 al 6-6, entre 2 o 4 jugadores (todos
+  contra todos o por parejas), online o contra el ordenador. Las fichas
+  jugables y los extremos libres se resaltan, la fila gira sola en el
+  borde de la mesa y quien se queda sin fichas (o tiene menos puntos
+  cuando nadie puede jugar) se lleva los puntos de los rivales. A mano
+  única o a 50 o 100 puntos, con o sin tiempo por jugada. La última
+  mano, con las fichas de todos, está en el botón "Detalles" de la
+  pantalla final.
 - Misiones individuales ligadas a una dificultad, con recompensas
   mayores: Sudokus resueltos en Medio o superior, Difícil o superior y
   Master, partidas y mejor puntuación en Snake a velocidad Medio o
@@ -33,7 +41,7 @@ y este proyecto sigue el [Versionado Semántico](https://semver.org/lang/es/spec
   el marcador de la serie. En el mismo dispositivo o en línea, donde
   cada partida da sus puntos y quien gana recibe una bonificación de +15
   (3 juegos) o +25 (5 juegos) si las partidas duran de media al menos un
-  minuto.
+  minuto. En línea, quien elige un juego también decide sus reglas.
 - Solitario Sfida: una carrera de Klondike para dos con el mismo mazo,
   online o contra el ordenador, contrarreloj o hasta completar las 4 escaleras.
   También se puede jugar solo, sin límite de tiempo, robando 1 o 3 cartas:
@@ -82,6 +90,17 @@ y este proyecto sigue el [Versionado Semántico](https://semver.org/lang/es/spec
 
 ### Cambiado
 
+- El resultado de fin de partida ahora aparece sobre la mesa, sin
+  desplazarse, en todos los juegos. Su flecha lo reduce a una píldora
+  abajo para mirar la mesa, y un toque en la píldora lo vuelve a abrir.
+  En Scopa los puntos finales están en su botón "Detalles".
+- Los amigos te ven **En partida** también mientras juegas contra el
+  ordenador, solo (Snake, Sudoku, Solitario) o en el mismo dispositivo,
+  no solo en las salas online, hasta la pantalla final o al salir del
+  juego. Mientras tanto puedes seguir recibiendo invitaciones a una
+  partida online.
+- La app se despliega en Render solo cuando se publica una nueva release
+  en GitHub, ya no con cada push a `main`.
 - Una partida de Sudoku o Solitario dejada a medias termina como perdida
   al jugar a otro juego (tras pedirte confirmación), y cuenta enseguida
   para las misiones: si no,
@@ -93,6 +112,15 @@ y este proyecto sigue el [Versionado Semántico](https://semver.org/lang/es/spec
 
 ### Corregido
 
+- Tocar el mensaje "Te toca" pasaba el toque al tablero de debajo
+  (en Batalla Naval disparaba). Ahora un toque en el mensaje solo lo
+  cierra, en todos los juegos; los toques alrededor siguen llegando
+  al juego.
+- El ahorcado en el móvil: las palabras largas ya no ensanchan la
+  página ni dejan una franja vacía a la derecha. Las letras se encogen
+  para caber, y una palabra demasiado larga incluso así pasa a la
+  línea siguiente, con un ↵ al final de la línea para no confundirla
+  con dos palabras.
 - Ventana «Invitar amigos» (#125): los nombres de los amigos aparecían
   centrados en lugar de junto al avatar, encima de su estado. Ahora las
   ventanas mantienen el texto alineado a la izquierda dondequiera que se
