@@ -1,0 +1,169 @@
+import type { MessageDescriptor } from '@lingui/core';
+import { msg, ph, t } from '@lingui/core/macro';
+import {
+  defaultOptions,
+  farkle,
+  farkleCpuMove,
+  FARKLE_OPTIONS,
+  farkleView,
+  type FarkleLevel,
+  type FarkleMove,
+  type FarkleState,
+  type GameOptions,
+  type PlayerId,
+} from '@veroplay/shared';
+import { useEffect, useMemo, useState } from 'react';
+import type { LocalMode } from '..';
+import { LocalEnd } from '../../components/EndScreen';
+import { GameOptionsForm } from '../../components/GameOptionsForm';
+import { tr } from '../../i18n';
+import { FARKLE_ROLL_MS } from './FarkleDice';
+import { FarkleTable } from './FarkleTable';
+import './farkle.css';
+
+const LEVEL_NAMES: Record<FarkleLevel, MessageDescriptor> = {
+  facile: msg`facile`,
+  media: msg`media`,
+  difficile: msg`difficile`,
+};
+
+/** The computer waits for the dice to stop, then thinks a moment. */
+const CPU_DELAY = { roll: 800, pick: FARKLE_ROLL_MS + 1100 };
+
+export function FarkleLocal({ mode }: { mode: LocalMode }) {
+  const vsCpu = mode === 'cpu';
+  const [options, setOptions] = useState<GameOptions>(() => defaultOptions(FARKLE_OPTIONS));
+  const [level, setLevel] = useState<FarkleLevel>('media');
+  const [players, setPlayers] = useState<2 | 4>(2);
+  const [playing, setPlaying] = useState(false);
+
+  if (!playing) {
+    return (
+      <div className="game-area">
+        <div className="card stack center">
+          <h2>{vsCpu ? t`Allenamento contro il computer` : t`Partita sullo stesso dispositivo`}</h2>
+          <div className="segmented" role="group" aria-label={t`Giocatori`}>
+            {([2, 4] as const).map((n) => (
+              <button key={n} className={n === players ? 'active' : ''} onClick={() => setPlayers(n)}>
+                {vsCpu
+                  ? n === 2
+                    ? t`1 contro 1`
+                    : t`Tu e 3 computer`
+                  : t`${ph({ n })} giocatori`}
+              </button>
+            ))}
+          </div>
+          {vsCpu && (
+            <div className="segmented" role="group" aria-label={t`Difficoltà`}>
+              {(Object.keys(LEVEL_NAMES) as FarkleLevel[]).map((d) => (
+                <button key={d} className={d === level ? 'active' : ''} onClick={() => setLevel(d)}>
+                  {tr(LEVEL_NAMES[d])}
+                </button>
+              ))}
+            </div>
+          )}
+          <GameOptionsForm defs={FARKLE_OPTIONS} values={options} onChange={setOptions} />
+          <button className="btn primary" onClick={() => setPlaying(true)}>
+            {t`Inizia`}
+          </button>
+        </div>
+      </div>
+    );
+  }
+  const ids = vsCpu
+    ? ['tu', ...Array.from({ length: players - 1 }, (_, i) => `cpu${i + 1}`)]
+    : Array.from({ length: players }, (_, i) => `p${i + 1}`);
+  return <FarkleGame key={ids.join()} ids={ids} vsCpu={vsCpu} level={level} options={options} onChange={() => setPlaying(false)} />;
+}
+
+interface GameProps {
+  ids: PlayerId[];
+  vsCpu: boolean;
+  level: FarkleLevel;
+  options: GameOptions;
+  onChange: () => void;
+}
+
+function FarkleGame({ ids, vsCpu, level, options, onChange }: GameProps) {
+  const isCpu = (id: PlayerId) => id.startsWith('cpu');
+  const name = (id: PlayerId) => {
+    if (id === 'tu') return t`Tu`;
+    if (isCpu(id)) return ids.length > 2 ? `CPU ${id.slice(3)}` : 'CPU';
+    return t`Giocatore ${ph({ n: id.slice(1) })}`;
+  };
+
+  const [round, setRound] = useState(0);
+  const [state, setState] = useState<FarkleState>(() => farkle.setup(ids, options));
+  const [score, setScore] = useState<Record<string, number>>({});
+  const view = useMemo(() => farkleView(state), [state]);
+  const result = farkle.result(state);
+  const current = farkle.currentPlayer(state);
+
+  function advance(next: FarkleState) {
+    setState(next);
+    const r = farkle.result(next);
+    if (r) {
+      const keys = r.winners.length ? r.winners : ['pari'];
+      setScore((s) => ({ ...s, ...Object.fromEntries(keys.map((k) => [k, (s[k] ?? 0) + 1])) }));
+    }
+  }
+
+  function play(move: FarkleMove) {
+    if (!current || (vsCpu && isCpu(current))) return;
+    const check = farkle.checkMove(state, move, current);
+    if (check.ok) advance(farkle.applyMove(state, check.move, current));
+  }
+
+  useEffect(() => {
+    if (!vsCpu || !current || !isCpu(current)) return;
+    const timer = setTimeout(
+      () => advance(farkle.applyMove(state, farkleCpuMove(state, level), current)),
+      state.phase === 'roll' ? CPU_DELAY.roll : CPU_DELAY.pick,
+    );
+    return () => clearTimeout(timer);
+  }, [state, current, vsCpu, level]);
+
+  // Time limits.
+  useEffect(() => {
+    const at = farkle.deadline!(state);
+    if (at === null) return;
+    const timer = setTimeout(() => advance(farkle.expire!(state, Date.now())), Math.max(0, at - Date.now()));
+    return () => clearTimeout(timer);
+  }, [state]);
+
+  function rematch() {
+    const r = round + 1;
+    setRound(r);
+    // Who starts goes round the table.
+    setState(farkle.setup([...ids.slice(r % ids.length), ...ids.slice(0, r % ids.length)], options));
+  }
+
+  return (
+    <div className="game-area">
+      <FarkleTable
+        view={view}
+        name={name}
+        you={vsCpu ? 'tu' : undefined}
+        controls={(id) => !isCpu(id)}
+        onMove={play}
+        tick={state}
+        extra={
+          round > 0 || Object.keys(score).length > 0 ? (
+            <div className="scoreline">
+              {ids.map((id) => (
+                <span key={id}>
+                  {name(id)}: <b>{score[id] ?? 0}</b>
+                </span>
+              ))}
+            </div>
+          ) : undefined
+        }
+      />
+      {result && <LocalEnd result={result} name={name} you={vsCpu ? 'tu' : undefined} onRematch={rematch} />}
+      <button className="btn" onClick={onChange}>
+        {t`Cambia opzioni`}
+      </button>
+      {vsCpu && <p className="hint">{t`Le partite contro il computer non assegnano punti in classifica.`}</p>}
+    </div>
+  );
+}

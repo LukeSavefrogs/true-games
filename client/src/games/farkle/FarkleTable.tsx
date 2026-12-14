@@ -1,0 +1,257 @@
+import { plural, ph, t } from '@lingui/core/macro';
+import {
+  farkleCanBank,
+  farkleCombos,
+  farkleScore,
+  farkleSelections,
+  FARKLE_DICE,
+  type FarkleMove,
+  type FarkleView,
+  type PlayerId,
+} from '@veroplay/shared';
+import { Dices, Flame, Landmark, PiggyBank, RotateCcw } from 'lucide-react';
+import { useEffect, useMemo, useState, type ReactNode } from 'react';
+import { playSound, useOnIncrease } from '../../audio';
+import { TimerChip, useCountdown } from '../../components/TimerChip';
+import { TurnBanner } from '../../components/TurnBanner';
+import { FarkleCombos, formatPoints } from './FarkleCombos';
+import { Die, DieFace, useRolling, useTumble } from './FarkleDice';
+import './farkle.css';
+
+export const farkleColor = (seat: number) => `var(--fk-${seat})`;
+
+interface Props {
+  view: FarkleView;
+  name: (id: PlayerId) => string;
+  /**
+   * The player using this device: null for spectators, undefined when
+   * several people share the device (every turn is announced).
+   */
+  you?: PlayerId | null;
+  /** Adds "(tu)" next to your name (online, where everyone has a real name). */
+  tagYou?: boolean;
+  /** Players whose moves are made on this device. */
+  controls: (id: PlayerId) => boolean;
+  onMove: (move: FarkleMove) => void;
+  /** Changes with every new state, to restart the countdown. */
+  tick: unknown;
+  /** Extra line under the players (e.g. the score of local games). */
+  extra?: ReactNode;
+}
+
+/** Scores, dice, the choice of the dice to set aside and the table of combinations. */
+export function FarkleTable({ view, name, you, tagYou = false, controls, onMove, tick, extra }: Props) {
+  const over = view.winners !== null;
+  const current = over ? null : view.players[view.turn];
+  const rolling = useRolling(view.rolls);
+  const mine = current !== null && controls(current) && !rolling;
+  const turnLeft = useCountdown(view.turnLeft, tick);
+  const label = (id: PlayerId) => (tagYou && id === you ? t`${ph({ name: name(id) })} (tu)` : name(id));
+  const isYou = (seat: number) => view.players[seat] === you;
+
+  // The dice chosen, by position: cleared at every roll and turn.
+  const [picks, setPicks] = useState<number[]>([]);
+  useEffect(() => setPicks([]), [view.rolls, view.turn, view.phase]);
+
+  const picking = view.phase === 'pick' && !over;
+  const lastNow = view.last && view.last.at === view.rolls ? view.last : null;
+  const farkled = !rolling && lastNow?.event === 'farkle';
+  const tumble = useTumble(rolling, view.dice.length || FARKLE_DICE);
+
+  const chosen = picks.map((i) => view.dice[i]);
+  const score = useMemo(() => (picks.length ? farkleScore(chosen) : null), [picks.join(), view.dice.join()]);
+  const available = useMemo(() => (picking || farkled ? farkleCombos(view.dice) : []), [view.dice.join(), picking, farkled]);
+  // Dice that score in some group: the others are dimmed.
+  const useful = useMemo(() => new Set(picking ? farkleSelections(view.dice).flatMap((o) => o.picks) : []), [view.dice.join(), picking]);
+  const total = view.turnPoints + (score?.points ?? 0);
+  const canBank = !!score && farkleCanBank(view, total);
+  const left = view.dice.length - picks.length;
+
+  // Sounds: the dice thrown, a farkle or Hot Dice once they stop, the points banked.
+  useOnIncrease(view.rolls, () => playSound('dice'));
+  useEffect(() => {
+    if (rolling || !lastNow) return;
+    if (lastNow.event === 'farkle') playSound('wrong');
+    if (lastNow.event === 'hot-dice') playSound('right');
+  }, [rolling, lastNow?.at, lastNow?.event]);
+  useOnIncrease(
+    view.banked.reduce((a, b) => a + b, 0),
+    () => playSound('match'),
+  );
+
+  function toggle(i: number) {
+    setPicks((p) => (p.includes(i) ? p.filter((x) => x !== i) : [...p, i]));
+  }
+
+  const keep = (then: 'roll' | 'bank') => score && onMove({ type: 'keep', picks, then });
+
+  // What just happened.
+  let notice: ReactNode = null;
+  if (view.last && !rolling) {
+    const { player, event, points } = view.last;
+    const who = name(view.players[player]);
+    const p = formatPoints(points);
+    if (event === 'farkle' && lastNow) {
+      notice = (
+        <span className="fk-bad">
+          {isYou(player)
+            ? t`Farkle! Nessuna combinazione: perdi ${ph({ p })} punti del turno`
+            : t`Farkle! ${ph({ who })} perde ${ph({ p })} punti del turno`}
+        </span>
+      );
+    } else if (event === 'hot-dice' && lastNow) {
+      notice = (
+        <span className="fk-good with-icon">
+          <Flame size={16} /> {t`Hot Dice! Tutti e 6 i dadi hanno fatto punti: si rilanciano tutti`}
+        </span>
+      );
+    } else if (event === 'bank' && view.phase === 'roll') {
+      notice = isYou(player) ? t`Hai messo in banca ${ph({ p })} punti` : t`${ph({ who })} mette in banca ${ph({ p })} punti`;
+    } else if (event === 'timeout' && view.phase === 'roll') {
+      notice = points
+        ? t`Tempo scaduto: ${ph({ who })} mette in banca ${ph({ p })} punti`
+        : t`Tempo scaduto: ${ph({ who })} perde i punti del turno`;
+    }
+  }
+
+  let status: ReactNode;
+  if (over) status = null;
+  else if (rolling) status = t`I dadi rotolano…`;
+  else {
+    const action = view.phase === 'roll' ? t`tira i dadi` : t`scegli i dadi da mettere da parte`;
+    status =
+      current === you
+        ? t`Tocca a te: ${ph({ action })}`
+        : mine
+          ? t`${ph({ name: name(current!) })}: ${ph({ action })}`
+          : t`Tocca a ${ph({ name: name(current!) })}…`;
+  }
+
+  // The dice to draw: rolling, the ones to choose from, those of a farkle.
+  const shown = rolling ? tumble : picking || farkled ? view.dice : [];
+
+  return (
+    <div className="fk-table">
+      <div className="fk-players">
+        {view.players.map((id, i) => (
+          <div
+            key={id}
+            className={`fk-player ${i === view.turn && !over ? 'active' : ''}`}
+            style={{ ['--c' as string]: farkleColor(i) }}
+          >
+            <span className="fk-name">{label(id)}</span>
+            <b>{formatPoints(view.banked[i])}</b>
+            <span className="fk-bar" aria-hidden>
+              <span style={{ width: `${Math.min(100, (view.banked[i] / view.target) * 100)}%` }} />
+            </span>
+            {view.finalBy === i && <small className="fk-tag">{t`Traguardo!`}</small>}
+          </div>
+        ))}
+      </div>
+      <p className="hint fk-goal">
+        {view.entry
+          ? t`Traguardo: ${ph({ target: formatPoints(view.target) })} punti · per entrare servono ${ph({ entry: formatPoints(view.entry) })} punti in un turno`
+          : t`Traguardo: ${ph({ target: formatPoints(view.target) })} punti`}
+      </p>
+      {extra}
+      {view.finalBy !== null && !over && (
+        <p className="fk-final">
+          {t`Turno finale: ${ph({ name: name(view.players[view.finalBy]) })} ha raggiunto il traguardo, gli altri hanno un ultimo turno`}
+        </p>
+      )}
+      {status && (
+        <p className="status with-icon">
+          {status}
+          <TimerChip seconds={turnLeft} label={t`Tempo per la scelta`} />
+        </p>
+      )}
+      <p className="fk-notice" aria-live="polite">
+        {notice}
+      </p>
+
+      <div className="fk-main">
+        <div className="fk-play turn-halo" style={{ ['--turn-color' as string]: current ? farkleColor(view.turn) : undefined }}>
+          <div className="fk-kept" aria-label={t`Dadi messi da parte`}>
+            <span>
+              {t`Punti del turno`}: <b>{formatPoints(view.turnPoints)}</b>
+            </span>
+            {view.kept.map((g, i) => (
+              <span key={i} className="fk-group">
+                {g.dice.map((v, j) => (
+                  <DieFace key={j} value={v} small />
+                ))}
+                <small>+{formatPoints(g.points)}</small>
+              </span>
+            ))}
+          </div>
+
+          <div className={`fk-tray ${farkled ? 'farkle' : ''}`}>
+            {shown.map((v, i) => (
+              <Die
+                key={i}
+                value={v}
+                rolling={rolling}
+                selected={picks.includes(i)}
+                useful={useful.has(i)}
+                disabled={!mine || !picking || rolling || !useful.has(i)}
+                onToggle={() => toggle(i)}
+              />
+            ))}
+            {!shown.length && <p className="hint">{over ? '' : t`I dadi aspettano il lancio`}</p>}
+          </div>
+
+          {picking && !rolling && (
+            <p className={`fk-pick ${picks.length && !score ? 'fk-bad' : ''}`}>
+              {!picks.length
+                ? mine
+                  ? t`Tocca i dadi che fanno punti per metterli da parte`
+                  : ''
+                : score
+                  ? t`Selezionati: +${ph({ p: formatPoints(score.points) })} · turno: ${ph({ total: formatPoints(total) })}`
+                  : t`Ogni dado messo da parte deve fare punti`}
+            </p>
+          )}
+
+          {mine && !over && (
+            <div className="fk-actions">
+              {view.phase === 'roll' ? (
+                <button className="btn primary" onClick={() => onMove({ type: 'roll' })}>
+                  <Dices size={18} /> {t`Tira i dadi`}
+                </button>
+              ) : (
+                <>
+                  <button className="btn" disabled={!score} onClick={() => keep('roll')}>
+                    {left === 0 ? <Flame size={18} /> : <RotateCcw size={18} />}{' '}
+                    {left === 0
+                      ? t`Hot Dice: rilancia 6 dadi`
+                      : plural(left, { one: 'Rilancia # dado', other: 'Rilancia # dadi' })}
+                  </button>
+                  <button className="btn primary" disabled={!canBank} onClick={() => keep('bank')}>
+                    <PiggyBank size={18} /> {t`Metti in banca ${ph({ p: formatPoints(score ? total : view.turnPoints) })}`}
+                  </button>
+                </>
+              )}
+            </div>
+          )}
+          {mine && picking && score && !canBank && (
+            <p className="hint with-icon">
+              <Landmark size={14} />{' '}
+              {t`Per entrare in gioco servono almeno ${ph({ entry: formatPoints(view.entry) })} punti in un turno`}
+            </p>
+          )}
+        </div>
+
+        <FarkleCombos available={rolling ? [] : available} picked={score} />
+      </div>
+
+      <TurnBanner
+        current={current}
+        you={you}
+        paused={rolling}
+        name={name}
+        color={(id) => farkleColor(view.players.indexOf(id))}
+        icon={() => <Dices size={44} />}
+      />
+    </div>
+  );
+}
