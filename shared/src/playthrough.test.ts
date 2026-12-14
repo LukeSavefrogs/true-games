@@ -8,6 +8,7 @@ import { briscola, briscolaCpuMove, briscolaView, type BriscolaState } from './g
 import { kaboo, kabooCpuMove, type KabooState } from './games/kaboo';
 import { forza4, forza4CpuMove, type Forza4State } from './games/forza4';
 import { ludo, ludoCpuMove, type LudoState } from './games/ludo';
+import { memory, memoryCpuMove, memoryView, type MemoryState } from './games/memory';
 import { rubamazzo, rubamazzoCpuMove, type RubamazzoState, type RubamazzoView } from './games/rubamazzo';
 import { scartino, scartinoCpuMove, scartinoView, type ScartinoState } from './games/scartino';
 import { scopa, scopaCpuMove, scopaView, type ScopaState } from './games/scopa';
@@ -103,6 +104,13 @@ const cases = [
     options: [{}, { mode: 'big', size: '8x7' }, { mode: 'big', size: '9x7' }, { mode: 'remove' }],
     cpu: (s: Forza4State) => ({ col: forza4CpuMove(s, 2, 0.3) }),
   } satisfies Case<Forza4State>,
+  {
+    game: memory,
+    players: [2],
+    options: [{}, { size: '6x6', turns: 'alternate' }, { size: '8x6' }],
+    // Without memory: it turns cards it hasn't tried yet, at random.
+    cpu: (s: MemoryState) => ({ cell: memoryCpuMove(memoryView(s), new Map()) }),
+  } satisfies Case<MemoryState>,
 ] as Case<unknown>[];
 
 describe.each(cases.map((c) => [c.game.id, c] as const))('%s played to the end', (_, c) => {
