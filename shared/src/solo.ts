@@ -44,26 +44,47 @@ export const SOLO_MAX_SECONDS = 2 * 60 * 60;
  * What each single-player game can report: its levels, if any, and whether a
  * score fits the play time. Every game in SOLO_RESULT_GAMES needs a line here.
  */
-export const SOLO_RULES: Record<SoloResultGameId, { levels: readonly string[]; canWin: boolean; plausible: (r: SoloResult) => boolean }> = {
+export const SOLO_RULES: Record<
+  SoloResultGameId,
+  {
+    levels: readonly string[];
+    /** Levels from the easiest to the hardest, for missions asking for a minimum one; others (e.g. Snake's classic speed) never meet it. */
+    difficulty: readonly string[];
+    canWin: boolean;
+    plausible: (r: SoloResult) => boolean;
+  }
+> = {
   snake: {
     levels: SNAKE_SPEEDS,
+    // Classic starts slow and speeds up: it's a mode apart, not a difficulty.
+    difficulty: ['easy', 'medium', 'hard'],
     canWin: false,
     // A fruit takes at least one step (70 ms at the fastest) and one cell of the grid.
     plausible: (r) => r.score <= SNAKE_COLS * SNAKE_MAX_ROWS && r.score * 0.07 <= r.seconds + 1,
   },
   sudoku: {
     levels: SUDOKU_LEVELS,
+    difficulty: SUDOKU_LEVELS,
     canWin: true,
     // At most the 81 cells, and no one fills a cell in less than half a second.
     plausible: (r) => r.score <= 81 && r.score * 0.5 <= r.seconds + 1,
   },
   solitaire: {
     levels: SOL_DRAWS,
+    // Drawing three cards at a time is harder.
+    difficulty: SOL_DRAWS,
     canWin: true,
     // Cards put on the foundations; a win puts all of them, and no deal is won in less than half a minute.
     plausible: (r) => r.score <= SOL_CARDS && (!r.won || (r.score === SOL_CARDS && r.seconds >= 30)),
   },
 };
+
+/** Whether a game played at `level` meets a mission asking for `minLevel` or harder. */
+export function meetsMinLevel(gameId: SoloResultGameId, level: string | null, minLevel: string) {
+  const order = SOLO_RULES[gameId].difficulty;
+  const at = level === null ? -1 : order.indexOf(level);
+  return at >= 0 && at >= order.indexOf(minLevel);
+}
 
 const isSoloResultGameId = (id: unknown): id is SoloResultGameId => SOLO_RESULT_GAMES.includes(id as SoloResultGameId);
 const isCount = (n: unknown, max: number): n is number => Number.isInteger(n) && (n as number) >= 0 && (n as number) <= max;

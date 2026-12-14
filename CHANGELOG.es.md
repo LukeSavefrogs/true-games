@@ -42,6 +42,9 @@ y este proyecto sigue el [Versionado Semántico](https://semver.org/lang/es/spec
 - **Misiones para un jugador**: de Snake, Sudoku y Solitario Sfida, en una
   nueva pestaña del perfil, dan puntos extra. Las partidas sin conexión
   cuentan en cuanto vuelves a estar online.
+- **Misiones más difíciles**: misiones para un jugador ligadas a un nivel
+  de dificultad, con recompensas mayores; las partidas a un nivel
+  inferior no cuentan.
 
 ### Cambiado
 

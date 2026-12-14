@@ -39,6 +39,9 @@ e questo progetto segue il [Versionamento Semantico](https://semver.org/lang/it/
 - **Missioni in singolo**: per Snake, Sudoku e Solitario Sfida, in una
   nuova scheda del profilo, danno punti bonus. Le partite offline contano
   appena torni online.
+- **Missioni più difficili**: missioni in singolo legate a un livello di
+  difficoltà, con premi maggiori; le partite a un livello inferiore non
+  contano.
 
 ### Modificato
 

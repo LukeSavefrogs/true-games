@@ -37,6 +37,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - **Single-player missions**: for Snake, Sudoku and Solitario Sfida, in a
   new profile tab, worth bonus points. Games played offline count once
   you're back online.
+- **Harder missions**: single-player missions tied to a difficulty level,
+  with bigger rewards; games at a lower level don't count.
 
 ### Changed
 
