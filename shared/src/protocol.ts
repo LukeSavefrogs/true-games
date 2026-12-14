@@ -209,4 +209,6 @@ export interface ServerToClient {
   'room:reaction': (p: { code: string; playerId: PlayerId; reaction: Reaction }) => void;
   /** The player finished a game (online or single-player): their missions may have moved on (`completed` were just completed). */
   'missions:changed': (p: { completed: string[] }) => void;
+  /** The connection was made as a guest while the database was down, but the token is an account's: reconnect. */
+  'session:stale': () => void;
 }
