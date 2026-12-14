@@ -130,9 +130,11 @@ export function MarathonEnd({
     outcome === 'win' ? t`Hai vinto la maratona!` : outcome === 'loss' ? t`${ph({ name: name(winner!) })} vince la maratona!` : t`Maratona in parità`;
   const total = (m.points[me] ?? 0) + (outcome === 'win' ? bonus : 0);
   const detail =
-    outcome === 'win'
+    outcome === 'win' && bonus > 0
       ? t`${ph({ games: m.points[me] ?? 0 })} punti dalle partite + ${ph({ bonus })} di bonus = ${ph({ total })} punti`
       : plural(total, { one: '# punto dalle partite della maratona', other: '# punti dalle partite della maratona' });
+  // Lightning games: the winner gets no bonus, say why.
+  const noBonus = winner !== null && bonus === 0;
   return (
     <EndScreen
       outcome={outcome}
@@ -146,6 +148,7 @@ export function MarathonEnd({
       }
     >
       {queue}
+      {noBonus && <p className="hint">{t`Niente bonus: le partite sono state troppo brevi (in media meno di un minuto).`}</p>}
     </EndScreen>
   );
 }

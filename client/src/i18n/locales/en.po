@@ -268,123 +268,123 @@ msgid "Il tuo amico sta già giocando"
 msgstr "Your friend is already playing"
 
 #. js-lingui-explicit-id
-#: ../server/src/lobby.ts:244
+#: ../server/src/lobby.ts:246
 msgid "Finisci prima la partita in corso"
 msgstr "Finish the game in progress first"
 
 #. js-lingui-explicit-id
-#: ../server/src/lobby.ts:251
+#: ../server/src/lobby.ts:253
 msgid "Maratona non valida"
 msgstr "Invalid marathon"
 
 #. js-lingui-explicit-id
-#: ../server/src/lobby.ts:254
-#: ../server/src/lobby.ts:356
+#: ../server/src/lobby.ts:256
+#: ../server/src/lobby.ts:358
 msgid "Gioco sconosciuto"
 msgstr "Unknown game"
 
 #. js-lingui-explicit-id
-#: ../server/src/lobby.ts:268
-#: ../server/src/lobby.ts:291
+#: ../server/src/lobby.ts:270
+#: ../server/src/lobby.ts:293
 msgid "Codice non valido"
 msgstr "Invalid code"
 
 #. js-lingui-explicit-id
-#: ../server/src/lobby.ts:270
-#: ../server/src/lobby.ts:293
+#: ../server/src/lobby.ts:272
+#: ../server/src/lobby.ts:295
 msgid "Stanza non trovata"
 msgstr "Room not found"
 
 #. js-lingui-explicit-id
-#: ../server/src/lobby.ts:280
-#: ../server/src/lobby.ts:321
-#: ../server/src/lobby.ts:367
+#: ../server/src/lobby.ts:282
+#: ../server/src/lobby.ts:323
+#: ../server/src/lobby.ts:369
 msgid "Partita già in corso"
 msgstr "Game already in progress"
 
 #. js-lingui-explicit-id
-#: ../server/src/lobby.ts:281
-#: ../server/src/lobby.ts:323
+#: ../server/src/lobby.ts:283
+#: ../server/src/lobby.ts:325
 msgid "La stanza è piena"
 msgstr "The room is full"
 
 #. js-lingui-explicit-id
-#: ../server/src/lobby.ts:320
-#: ../server/src/lobby.ts:339
-#: ../server/src/lobby.ts:351
-#: ../server/src/lobby.ts:366
-#: ../server/src/lobby.ts:431
+#: ../server/src/lobby.ts:322
+#: ../server/src/lobby.ts:341
+#: ../server/src/lobby.ts:353
+#: ../server/src/lobby.ts:368
+#: ../server/src/lobby.ts:433
 msgid "Non sei in una stanza"
 msgstr "You're not in a room"
 
 #. js-lingui-explicit-id
-#: ../server/src/lobby.ts:322
+#: ../server/src/lobby.ts:324
 msgid "È già nella stanza"
 msgstr "Already in the room"
 
 #. js-lingui-explicit-id
-#: ../server/src/lobby.ts:340
+#: ../server/src/lobby.ts:342
 msgid "Solo l'host può cambiare le regole"
 msgstr "Only the host can change the rules"
 
 #. js-lingui-explicit-id
-#: ../server/src/lobby.ts:341
+#: ../server/src/lobby.ts:343
 msgid "Partita in corso"
 msgstr "Game in progress"
 
 #. js-lingui-explicit-id
-#: ../server/src/lobby.ts:342
+#: ../server/src/lobby.ts:344
 msgid "Nella maratona si gioca con le regole standard"
 msgstr "Marathons are played with the standard rules"
 
 #. js-lingui-explicit-id
-#: ../server/src/lobby.ts:353
+#: ../server/src/lobby.ts:355
 msgid "Non è una maratona"
 msgstr "This isn't a marathon"
 
 #. js-lingui-explicit-id
-#: ../server/src/lobby.ts:354
-#: ../server/src/lobby.ts:390
+#: ../server/src/lobby.ts:356
+#: ../server/src/lobby.ts:392
 msgid "Servono almeno 2 giocatori"
 msgstr "At least 2 players are needed"
 
 #. js-lingui-explicit-id
-#: ../server/src/lobby.ts:355
+#: ../server/src/lobby.ts:357
 msgid "Non è il tuo turno di scegliere"
 msgstr "It's not your turn to pick"
 
 #. js-lingui-explicit-id
-#: ../server/src/lobby.ts:381
+#: ../server/src/lobby.ts:383
 msgid "Prima scegliete i giochi della maratona"
 msgstr "Pick the marathon's games first"
 
 #. js-lingui-explicit-id
-#: ../server/src/lobby.ts:386
+#: ../server/src/lobby.ts:388
 msgid "Solo l'host può avviare la partita"
 msgstr "Only the host can start the game"
 
 #. js-lingui-explicit-id
-#: ../server/src/lobby.ts:390
+#: ../server/src/lobby.ts:392
 msgid "Non ci sono abbastanza giocatori"
 msgstr "Not enough players"
 
 #. js-lingui-explicit-id
-#: ../server/src/lobby.ts:401
+#: ../server/src/lobby.ts:403
 msgid "Impossibile avviare la partita"
 msgstr "Unable to start the game"
 
 #. js-lingui-explicit-id
-#: ../server/src/lobby.ts:416
+#: ../server/src/lobby.ts:418
 msgid "Nessuna partita in corso"
 msgstr "No game in progress"
 
 #. js-lingui-explicit-id
-#: ../server/src/lobby.ts:432
+#: ../server/src/lobby.ts:434
 msgid "Reazione non valida"
 msgstr "Invalid reaction"
 
 #. js-lingui-explicit-id
-#: ../server/src/lobby.ts:433
+#: ../server/src/lobby.ts:435
 msgid "Aspetta un attimo"
 msgstr "Wait a moment"
 
@@ -1706,17 +1706,17 @@ msgid "Casella già occupata"
 msgstr "Square already taken"
 
 #. js-lingui-explicit-id
-#: ../shared/src/marathon.ts:50
+#: ../shared/src/marathon.ts:60
 msgid "I giochi della maratona sono già stati scelti"
 msgstr "The marathon's games have already been picked"
 
 #. js-lingui-explicit-id
-#: ../shared/src/marathon.ts:51
+#: ../shared/src/marathon.ts:61
 msgid "Questo gioco non si può scegliere"
 msgstr "This game can't be picked"
 
 #. js-lingui-explicit-id
-#: ../shared/src/marathon.ts:52
+#: ../shared/src/marathon.ts:62
 msgid "Questo gioco è già stato scelto"
 msgstr "This game has already been picked"
 
@@ -6170,7 +6170,7 @@ msgid "Maratona in parità"
 msgstr "The marathon is a draw"
 
 #: src/marathon/MarathonLocal.tsx:125
-#: src/marathon/MarathonRoom.tsx:144
+#: src/marathon/MarathonRoom.tsx:146
 msgid "Nuova maratona"
 msgstr "New marathon"
 
@@ -6210,8 +6210,8 @@ msgid "I giochi si fanno in ordine: chi vince la maggioranza delle partite vince
 msgstr "The games are played in order: whoever wins most of them wins the marathon."
 
 #: src/marathon/MarathonPage.tsx:70
-msgid "Online ogni partita dà i suoi punti, e chi vince la maratona guadagna un bonus: +{bonus3} su 3 giochi, +{bonus5} su 5."
-msgstr "Online every game gives its points, and the marathon's winner earns a bonus: +{bonus3} for 3 games, +{bonus5} for 5."
+msgid "Online ogni partita dà i suoi punti, e chi vince la maratona guadagna un bonus: +{bonus3} su 3 giochi, +{bonus5} su 5, se le partite durano in media almeno un minuto."
+msgstr "Online every game gives its points, and the marathon's winner earns a bonus: +{bonus3} for 3 games, +{bonus5} for 5, if the games last at least a minute on average."
 
 #: src/marathon/MarathonPage.tsx:76
 #: src/pages/GamePage.tsx:72
@@ -6323,6 +6323,10 @@ msgstr "{games} points from the games + {bonus} bonus = {total} points"
 #: src/marathon/MarathonRoom.tsx:135
 msgid "{total, plural, one {# punto dalle partite della maratona} other {# punti dalle partite della maratona}}"
 msgstr "{total, plural, one {# point from the marathon's games} other {# points from the marathon's games}}"
+
+#: src/marathon/MarathonRoom.tsx:151
+msgid "Niente bonus: le partite sono state troppo brevi (in media meno di un minuto)."
+msgstr "No bonus: the games were too short (under a minute on average)."
 
 #: src/net/account.ts:50
 #: src/net/socket.ts:39

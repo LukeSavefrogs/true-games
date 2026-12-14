@@ -67,7 +67,7 @@ export function MarathonPage() {
           <li>{t`Ognuno sceglie un gioco a turno, finché la coda non è completa.`}</li>
           <li>{t`I giochi si fanno in ordine: chi vince la maggioranza delle partite vince la maratona.`}</li>
           <li>
-            {t`Online ogni partita dà i suoi punti, e chi vince la maratona guadagna un bonus: +${ph({ bonus3: MARATHON_BONUS[3] })} su 3 giochi, +${ph({ bonus5: MARATHON_BONUS[5] })} su 5.`}
+            {t`Online ogni partita dà i suoi punti, e chi vince la maratona guadagna un bonus: +${ph({ bonus3: MARATHON_BONUS[3] })} su 3 giochi, +${ph({ bonus5: MARATHON_BONUS[5] })} su 5, se le partite durano in media almeno un minuto.`}
           </li>
         </ul>
       </section>
