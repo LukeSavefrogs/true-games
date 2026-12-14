@@ -11,6 +11,15 @@ e questo progetto segue il [Versionamento Semantico](https://semver.org/lang/it/
 
 ### Aggiunto
 
+- Nuovo gioco: Farkle, il gioco di dadi per 2 o 4 giocatori, online o
+  sullo stesso dispositivo, anche contro il computer (tre livelli, fino
+  a tre avversari). Lanci sei dadi, metti da parte quelli che fanno
+  punti e scegli se mettere in banca i punti o rilanciare, rischiando
+  il Farkle. Hot Dice, un ultimo turno per tutti quando qualcuno
+  raggiunge il traguardo, modalità Rapida (4.000 punti) e Classica
+  (10.000 punti, 500 in un turno per entrare in gioco), con o senza
+  limite di tempo. La tabella delle combinazioni accanto ai dadi
+  illumina quelle presenti nel lancio e mostra i punti dei dadi scelti.
 - Audio: registrazioni reali (di pubblico dominio), con un tic sui
   pulsanti, un rintocco quando inizia il tuo turno, un jingle a fine
   partita e le mosse di ogni gioco (carte, pedine, dado, lettere,

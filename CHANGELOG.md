@@ -11,6 +11,15 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Added
 
+- New game: Farkle, the dice game for 2 or 4 players, online or on
+  the same device, also against the computer (three levels, up to three
+  opponents). Roll six dice, set aside the ones that score and choose
+  whether to bank the points or roll again, risking a Farkle. Hot Dice,
+  a last turn for everyone once someone reaches the target, a Quick
+  mode (4,000 points) and a Classic one (10,000 points, 500 in one turn
+  to get on the board), with or without a time limit. The table of
+  combinations beside the dice lights up the ones in the roll and shows
+  the points of the dice you pick.
 - Sound: real recordings (public domain), with a tick on the buttons, a
   chime when your turn starts, a jingle when a game ends and the moves
   of every game (cards, discs, die, letters, puck, shots at sea…).

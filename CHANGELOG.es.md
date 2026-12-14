@@ -11,6 +11,15 @@ y este proyecto sigue el [Versionado Semántico](https://semver.org/lang/es/spec
 
 ### Añadido
 
+- Nuevo juego: Farkle, el juego de dados para 2 o 4 jugadores, en línea
+  o en el mismo dispositivo, también contra el ordenador (tres niveles,
+  hasta tres rivales). Tiras seis dados, apartas los que puntúan y
+  eliges si guardar los puntos o volver a tirar, arriesgándote a un
+  Farkle. Hot Dice, un último turno para todos cuando alguien alcanza la
+  meta, modo Rápido (4.000 puntos) y Clásico (10.000 puntos, 500 en un
+  turno para entrar en juego), con o sin límite de tiempo. La tabla de
+  combinaciones junto a los dados ilumina las de la tirada y muestra los
+  puntos de los dados elegidos.
 - Sonido: grabaciones reales (de dominio público), con un clic en los
   botones, un aviso cuando empieza tu turno, un jingle al final de la
   partida y las jugadas de cada juego (cartas, fichas, dado, letras,
