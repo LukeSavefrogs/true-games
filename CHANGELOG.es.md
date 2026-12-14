@@ -14,7 +14,8 @@ y este proyecto sigue el [Versionado Semántico](https://semver.org/lang/es/spec
 - Air Hockey: 1 contra 1 en tiempo real, online (con puntos y misiones) o
   contra el ordenador (fácil, medio, difícil; sin puntos), con ratón o
   pantalla táctil. Gana quien marque primero 5, 7 o 10 goles; mesa a
-  elegir entre hielo clásico, neón / sala recreativa, rojo y azul o
+  elegir entre hielo clásico, neón / sala recreativa, rojo y azul, campo
+  de fútbol (con un balón en lugar del disco), espacio, acuarela o
   aleatoria. La velocidad del disco es igual para todos.
 - Batalla Naval: en línea 1 contra 1 (con puntos y misiones) o contra el
   ordenador (tres niveles, sin puntos). Cuadrícula de 10×10 con la flota
