@@ -93,6 +93,9 @@ e questo progetto segue il [Versionamento Semantico](https://semver.org/lang/it/
 
 ### Corretto
 
+- Finestra «Invita amici» (#125): i nomi degli amici erano centrati
+  invece che accanto all'avatar, sopra il loro stato. Ora le finestre
+  tengono il testo allineato a sinistra ovunque si aprano.
 - Preferiti a volte assenti all'apertura dell'app (#120): se il
   database si stava ancora risvegliando, l'app si collegava come ospite,
   senza giochi con la stella. Ora il server riprova prima di arrendersi,

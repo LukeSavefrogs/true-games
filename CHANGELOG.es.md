@@ -93,6 +93,10 @@ y este proyecto sigue el [Versionado Semántico](https://semver.org/lang/es/spec
 
 ### Corregido
 
+- Ventana «Invitar amigos» (#125): los nombres de los amigos aparecían
+  centrados en lugar de junto al avatar, encima de su estado. Ahora las
+  ventanas mantienen el texto alineado a la izquierda dondequiera que se
+  abran.
 - Favoritos a veces ausentes al abrir la app (#120): si la base de
   datos aún se estaba despertando, la app se conectaba como invitado,
   sin juegos con estrella. Ahora el servidor lo vuelve a intentar antes
