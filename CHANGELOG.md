@@ -9,8 +9,6 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
-## [0.2.0] - 2026-12-14
-
 ### Added
 
 - Sound: real recordings (public domain), with a tick on the buttons, a
@@ -19,6 +17,11 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   Optional background music. An "Audio" section in the profile turns
   effects and music on or off, with their volume, and a speaker in the
   top bar mutes everything.
+
+## [0.2.0] - 2026-12-14
+
+### Added
+
 - Snake: the first single-player game, on the device only. Watercolor
   arena with up to three fruits at a time (cherry, red apple, green apple,
   strawberry, banana); classic speed that grows with every fruit, or fixed

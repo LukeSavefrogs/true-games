@@ -9,8 +9,6 @@ y este proyecto sigue el [Versionado Semántico](https://semver.org/lang/es/spec
 
 ## [Unreleased]
 
-## [0.2.0] - 2026-12-14
-
 ### Añadido
 
 - Sonido: grabaciones reales (de dominio público), con un clic en los
@@ -19,6 +17,11 @@ y este proyecto sigue el [Versionado Semántico](https://semver.org/lang/es/spec
   disco, disparos en el mar…). Música de fondo opcional. Una sección
   "Audio" en el perfil activa o desactiva los efectos y la música, con
   su volumen, y un altavoz en la barra superior lo silencia todo.
+
+## [0.2.0] - 2026-12-14
+
+### Añadido
+
 - Snake: el primer juego para un jugador, solo en el dispositivo. Arena
   de acuarela con como máximo tres frutas a la vez (cereza, manzana roja,
   manzana verde, fresa, plátano); velocidad clásica que aumenta con cada
