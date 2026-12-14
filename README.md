@@ -69,6 +69,12 @@ During an online game, **Leave** or the browser's back button ask for confirmati
 
 In the catalogue every game has a star: favorites always stay at the top, with any sort order. They're saved on the server per player (`favorites` table), so guests find them again too, and they move to the account on registering. The **Sort** button picks the order of the other games: **Newest** (default every time the site opens), **Alphabetical** or **Most played** (the player's online games).
 
+## Marathon
+
+The **Marathon** button under the catalogue's title (`/marathon`) starts a challenge across several games between two players, best of 3 or of 5. The players pick a game each in turn (the host first), all different, until the queue is full; then the games are played in that order with their standard rules, and who starts changes at every game. Whoever wins the most games wins the marathon: it ends as soon as the leader can't be caught any more (2-0 out of 3), a draw counts for nobody, and with as many wins after the last game the marathon is drawn. Between two games a summary shows the score of the series (e.g. *Game 2 of 3*, 1 – 0) and the queue with each game's winner, and either player starts the next one.
+
+It can be played on the same device (only the games with a two-player mode on one device; no points) or online, in a room for two. Online every game gives its usual [points](#points), and the winner of the marathon also gets a bonus of **+15** points (3 games) or **+25** (5 games), shown on the final screen, if its games lasted at least a minute each on average (actual play time, as for points), so a series of lightning games doesn't earn it. The rules are in `shared/src/marathon.ts`, used by the server (`Lobby`, where a marathon room changes `gameId` from game to game) and by the local marathon (`client/src/marathon/`), whose games get a React context so they start at once with two players and hand their result back instead of offering a rematch. The bonus is saved in `mission_rewards` with a `marathon:<uuid>` id, so it adds up like the missions' bonus with no table of its own. A player who drops out between two games has 10 minutes to come back, as during a game; if a player leaves, the marathon starts over from the draft.
+
 ## Points
 
 Online games only (verified by the server). Points grow with the actual length of the game, linearly from 1 to 30 minutes:
@@ -81,7 +87,7 @@ Online games only (verified by the server). Points grow with the actual length o
 
 Anti-AFK: if nobody moves for 2 minutes, the count stops until the next move, so leaving a game open doesn't earn points (nor play time for avatars).
 
-Completed [missions](#missions) give bonus points, which count for the level and the overall leaderboard.
+Completed [missions](#missions) and won [marathons](#marathon) give bonus points, which count for the level and the overall leaderboard.
 
 Points raise the **level**, with no limit: level L needs 25 × (L − 1)² points in total (level 2 at 25, 3 at 100, 5 at 400, 10 at 2025). The level shows in the profile, with the progress to the next one, and next to each player in the leaderboard (in a single game's leaderboard too, it's the overall level).
 

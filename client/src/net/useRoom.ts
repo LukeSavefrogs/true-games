@@ -53,6 +53,8 @@ export function useRoom(code: string, name: string) {
     if (socket.connected) socket.volatile.emit('game:move', move);
   }, []);
 
+  const pick = useCallback((gameId: string) => run((s) => s.emitWithAck('marathon:pick', { gameId })), [run]);
+
   const setOptions = useCallback((options: unknown) => run((s) => s.emitWithAck('room:options', { options })), [run]);
 
   // A refused reaction (e.g. too soon) is just dropped: no error under the game.
@@ -60,5 +62,5 @@ export function useRoom(code: string, name: string) {
     void request((s) => s.emitWithAck('room:react', { reaction }));
   }, []);
 
-  return { room, me, error, connected, reactions, start, sendMove, streamMove, setOptions, react };
+  return { room, me, error, connected, reactions, start, sendMove, streamMove, setOptions, react, pick };
 }
