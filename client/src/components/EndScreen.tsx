@@ -1,10 +1,11 @@
 import { t, plural, ph } from '@lingui/core/macro';
 import type { GameResult, Outcome, PlayerId } from '@veroplay/shared';
-import { ChevronDown, ChevronUp, LayoutGrid, RotateCcw } from 'lucide-react';
+import { ChevronDown, ChevronRight, ChevronUp, LayoutGrid, RotateCcw } from 'lucide-react';
 import { useEffect, useState, type ReactNode } from 'react';
 import { Link } from 'react-router';
 import { playSound } from '../audio';
 import { listNames } from '../i18n';
+import { useMarathon } from '../marathon/context';
 import { OutcomeIcon, OutcomeTitle, outcomeText } from './OutcomeTitle';
 
 interface Props {
@@ -122,5 +123,15 @@ export function LocalEnd({
   detail?: ReactNode;
 }) {
   const { outcome, title } = localOutcome(result, name, you);
+  const marathon = useMarathon();
+  if (marathon) {
+    // In a marathon there's no rematch: the result counts and the next game follows.
+    const next = (
+      <button className="btn primary" onClick={() => marathon.done(result)}>
+        {t`Continua la maratona`} <ChevronRight size={18} />
+      </button>
+    );
+    return <EndScreen outcome={outcome} title={title} detail={detail} rematch={next} />;
+  }
   return <EndScreen outcome={outcome} title={title} detail={detail} onRematch={onRematch} />;
 }

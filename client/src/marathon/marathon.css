@@ -1,0 +1,47 @@
+/* Marathon: rules list, draft grid, series score and queue of games. */
+.marathon-rules { margin: 0; padding-left: 1.2rem; display: grid; gap: 0.35rem; color: var(--muted); font-size: 0.9rem; }
+
+.marathon-pick-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(118px, 1fr)); gap: 0.6rem; }
+.marathon-pick {
+  position: relative; display: flex; flex-direction: column; gap: 0.35rem; padding: 0 0 0.5rem; overflow: hidden;
+  border: 1px solid var(--line); border-radius: var(--radius); background: var(--card); color: inherit;
+  font-weight: 600; font-size: 0.85rem; text-align: center; transition: transform 0.15s, border-color 0.15s;
+}
+.marathon-pick img { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; border-bottom: 1px solid var(--line); }
+.marathon-pick:not(:disabled):hover { transform: translateY(-2px); border-color: var(--accent); }
+.marathon-pick:disabled { cursor: default; }
+/* While the other player picks, the catalog is only dimmed a little: it's still worth a look. */
+.marathon-pick:disabled:not(.picked) { opacity: 0.7; }
+.marathon-pick.picked { border: 2px solid var(--accent); }
+.marathon-pick.picked img { filter: saturate(0.6); }
+.marathon-badge {
+  position: absolute; top: 0.4rem; left: 0.4rem; display: grid; place-items: center; width: 1.8rem; height: 1.8rem;
+  border-radius: 999px; background: var(--accent); color: var(--card); font-weight: 800;
+}
+
+.marathon-score {
+  display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0.4rem 1rem;
+  width: 100%; padding: 0.55rem 0.9rem; margin-bottom: 0.8rem; border-radius: 999px;
+  border: 1px solid color-mix(in srgb, var(--gold) 45%, var(--line)); background: color-mix(in srgb, var(--gold) 10%, var(--card));
+}
+.marathon-step { font-weight: 700; }
+.marathon-series { display: inline-flex; align-items: center; gap: 0.5rem; }
+.marathon-series b { font-size: 1.15rem; font-variant-numeric: tabular-nums; }
+.marathon-summary .marathon-score, .end-screen .marathon-score { margin-bottom: 0; }
+
+.marathon-queue { list-style: none; margin: 0; padding: 0; width: 100%; display: grid; gap: 0.35rem; }
+.marathon-queue li {
+  display: flex; align-items: center; gap: 0.55rem; padding: 0.45rem 0.7rem;
+  border-radius: 12px; background: var(--bg-2); text-align: left;
+}
+.marathon-queue li.current { outline: 2px solid var(--accent); }
+.marathon-num {
+  display: grid; place-items: center; flex: none; width: 1.5rem; height: 1.5rem; border-radius: 999px;
+  background: var(--card); font-size: 0.8rem; font-weight: 700;
+}
+.marathon-queue li.played .marathon-num { background: var(--accent); color: var(--card); }
+.marathon-game { flex: 1; font-weight: 600; }
+.marathon-state { color: var(--muted); font-size: 0.85rem; }
+/* "Al meglio di 3" is a sentence: no capitals on every word. */
+.marathon-length button { text-transform: none; }
+.marathon-queue li.skipped { opacity: 0.55; }

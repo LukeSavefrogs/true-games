@@ -146,6 +146,17 @@ export async function recordGame(
   return playedAt;
 }
 
+/**
+ * Records bonus points that aren't a mission's (e.g. a marathon won) in the
+ * missions' ledger, so they add up the same way; `id` must be new (e.g.
+ * `marathon:<uuid>`), it can't be a mission's.
+ */
+export async function recordBonus(playerId: PlayerId, name: string, id: string, points: number) {
+  const completedAt = now();
+  await db.insert(players).values({ id: playerId, name, createdAt: completedAt }).onConflictDoNothing({ target: players.id });
+  await db.insert(missionRewards).values({ playerId, missionId: id, points, completedAt }).onConflictDoNothing();
+}
+
 /** Total points of some players: their games plus their missions' bonus. */
 async function totalPoints(ids: PlayerId[]): Promise<Map<PlayerId, number>> {
   if (ids.length === 0) return new Map();
