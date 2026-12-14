@@ -1,8 +1,9 @@
 import type { MessageDescriptor } from '@lingui/core';
 import { msg } from '@lingui/core/macro';
 import { RPS_REVEAL_MS, type GameId, type PlayerId, type RoomView } from '@veroplay/shared';
-import { Brain, CircleDot, Dices, GalleryHorizontalEnd, Grid3x3, HandGrab, Layers, PencilLine, Scissors, Spade, type LucideIcon } from 'lucide-react';
+import { Brain, CircleDot, Disc3, Dices, GalleryHorizontalEnd, Grid3x3, HandGrab, Layers, PencilLine, Scissors, Spade, type LucideIcon } from 'lucide-react';
 import type { ComponentType } from 'react';
+import airhockeyArt from '../assets/games/airhockey.webp';
 import briscolaArt from '../assets/games/briscola.webp';
 import forza4Art from '../assets/games/forza4.webp';
 import hangmanArt from '../assets/games/hangman.webp';
@@ -13,6 +14,9 @@ import rubamazzoArt from '../assets/games/rubamazzo.webp';
 import scartinoArt from '../assets/games/scartino.webp';
 import scopaArt from '../assets/games/scopa.webp';
 import trisArt from '../assets/games/tris.webp';
+import { AirHockeyLocal } from './airhockey/AirHockeyLocal';
+import { AirHockeyOnline } from './airhockey/AirHockeyOnline';
+import { AirHockeyRules } from './airhockey/AirHockeyRules';
 import { BriscolaLocal } from './briscola/BriscolaLocal';
 import { BriscolaOnline } from './briscola/BriscolaOnline';
 import { BriscolaRules } from './briscola/BriscolaRules';
@@ -210,6 +214,19 @@ export const gameList: GameUi[] = [
     Local: Forza4Local,
     Online: Forza4Online,
     Rules: Forza4Rules,
+  },
+  {
+    id: 'airhockey',
+    name: msg`Air Hockey`,
+    icon: Disc3,
+    art: airhockeyArt,
+    tagline: msg`Sfida lampo in tempo reale: tira forte e difendi la porta.`,
+    players: msg`2 giocatori`,
+    addedAt: '2026-12-14T10:00:00+01:00',
+    localModes: ['cpu'],
+    Local: AirHockeyLocal,
+    Online: AirHockeyOnline,
+    Rules: AirHockeyRules,
   },
 ];
 
