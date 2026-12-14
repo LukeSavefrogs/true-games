@@ -9,6 +9,11 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Added
 
+- Battaglia Navale: online 1 vs 1 (with points and missions) or against
+  the computer (three levels, no points). 10×10 grid with the standard
+  fleet, placed by hand or at random; open sea or one of four maps with
+  islands, chosen or random; optional extra shot on a hit, hidden sizes
+  of the remaining ships and a time limit per shot.
 - Briscola, Scopa, Rubamazzo and Scartino: cards fly across the table as
   in Kaboo, when they are dealt, drawn, played, captured or collected.
   When the turn passes, the next player (computer included) waits a
