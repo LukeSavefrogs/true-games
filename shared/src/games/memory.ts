@@ -95,6 +95,8 @@ export interface MemoryState {
   winners: Seat[] | null;
   /** When the current attempt times out (ms since the epoch). */
   deadline: number | null;
+  /** When the missed pair of `last` turns back over: its pictures are secret again. */
+  hideAt: number | null;
 }
 
 export interface MemoryMove {
@@ -135,7 +137,7 @@ function finish(s: MemoryState): MemoryState {
 
 /** Turns a card (move already checked). */
 function flip(s: MemoryState, cell: number, now: number): MemoryState {
-  if (!s.flipped.length) return { ...s, flipped: [cell], last: null, auto: false };
+  if (!s.flipped.length) return { ...s, flipped: [cell], last: null, auto: false, hideAt: null };
   const first = s.flipped[0];
   const match = s.cards[first] === s.cards[cell];
   const owner = match ? s.owner.map((o, i) => (i === first || i === cell ? s.turn : o)) : s.owner;
@@ -151,6 +153,7 @@ function flip(s: MemoryState, cell: number, now: number): MemoryState {
     attempts: s.attempts + 1,
     auto: false,
     deadline: deadlineFor(s.timer, now, true),
+    hideAt: match ? null : now + MEMORY_REVEAL_MS,
   });
 }
 
@@ -184,6 +187,7 @@ export const memory: TurnBasedGame<MemoryState, MemoryMove> = {
       auto: false,
       winners: null,
       deadline: deadlineFor(timer, Date.now(), false),
+      hideAt: null,
     };
   },
 
@@ -208,10 +212,13 @@ export const memory: TurnBasedGame<MemoryState, MemoryMove> = {
 
   playerView: (s) => memoryView(s),
 
-  deadline: (s) => (s.winners ? null : s.deadline),
+  deadline: (s) => (s.winners ? null : nextDeadline(s)),
 
   expire(s, now) {
-    if (s.winners || s.deadline === null || s.deadline > now) return s;
+    if (s.winners) return s;
+    // The missed pair closes: its pictures are no longer sent to anyone.
+    if (s.hideAt !== null && s.hideAt <= now) s = { ...s, last: null, hideAt: null };
+    if (s.deadline === null || s.deadline > now) return s;
     // Out of time: the card turned (if any) closes and the turn passes.
     return {
       ...s,
@@ -221,9 +228,16 @@ export const memory: TurnBasedGame<MemoryState, MemoryMove> = {
       attempts: s.attempts + 1,
       auto: true,
       deadline: deadlineFor(s.timer, now, false),
+      hideAt: null,
     };
   },
 };
+
+/** The first of the turn's time limit and the end of the reveal of a missed pair. */
+function nextDeadline(s: MemoryState): number | null {
+  const times = [s.deadline, s.hideAt].filter((t): t is number => t !== null);
+  return times.length ? Math.min(...times) : null;
+}
 
 export interface MemoryView extends Omit<MemoryState, 'cards'> {
   /** Picture of the cards that can be seen (found, turned, or in the last attempt); null = face down. */

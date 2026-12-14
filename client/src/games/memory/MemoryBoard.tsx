@@ -42,7 +42,8 @@ export function MemoryBoard({ view, revealing, disabled, onPlay, name, halo }: P
             aria-label={label}
           >
             <MemoryFace
-              picture={picture}
+              // A closed card never draws its face, even hidden behind the back.
+              picture={up || taken !== null ? picture : null}
               drawings={drawings}
               up={up || taken !== null}
               taken={taken}

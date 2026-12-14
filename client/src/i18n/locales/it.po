@@ -481,7 +481,7 @@ msgstr "Mostra i punti presi durante la partita."
 #: ../shared/src/games/hangman.ts:248
 #: ../shared/src/games/kaboo.ts:353
 #: ../shared/src/games/ludo.ts:111
-#: ../shared/src/games/memory.ts:193
+#: ../shared/src/games/memory.ts:197
 #: ../shared/src/games/rps.ts:190
 #: ../shared/src/games/rubamazzo.ts:192
 #: ../shared/src/games/scartino.ts:333
@@ -495,7 +495,7 @@ msgstr "La partita è finita"
 #: ../shared/src/games/forza4.ts:249
 #: ../shared/src/games/kaboo.ts:380
 #: ../shared/src/games/ludo.ts:112
-#: ../shared/src/games/memory.ts:194
+#: ../shared/src/games/memory.ts:198
 #: ../shared/src/games/rubamazzo.ts:193
 #: ../shared/src/games/scartino.ts:366
 #: ../shared/src/games/scopa.ts:287
@@ -511,7 +511,7 @@ msgstr "Non è il tuo turno"
 #: ../shared/src/games/kaboo.ts:433
 #: ../shared/src/games/ludo.ts:113
 #: ../shared/src/games/ludo.ts:128
-#: ../shared/src/games/memory.ts:197
+#: ../shared/src/games/memory.ts:201
 #: ../shared/src/games/rps.ts:195
 #: ../shared/src/games/rubamazzo.ts:194
 #: ../shared/src/games/scartino.ts:285
@@ -1001,7 +1001,7 @@ msgid "A tempo: 30 secondi per turno"
 msgstr "A tempo: 30 secondi per turno"
 
 #. js-lingui-explicit-id
-#: ../shared/src/games/memory.ts:199
+#: ../shared/src/games/memory.ts:203
 msgid "Carta già scoperta"
 msgstr "Carta già scoperta"
 

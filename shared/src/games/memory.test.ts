@@ -156,6 +156,27 @@ describe('memory', () => {
     }
   });
 
+  it('hides a missed pair again once it has been shown', () => {
+    vi.useFakeTimers();
+    try {
+      vi.setSystemTime(1_000_000);
+      const s = play(known(), 0, 2);
+      expect(memory.deadline!(s)).toBe(1_000_000 + MEMORY_REVEAL_MS);
+      expect(memory.expire!(s, 1_000_000 + 100)).toBe(s);
+      const hidden = memory.expire!(s, 1_000_000 + MEMORY_REVEAL_MS);
+      expect(memoryView(hidden).cards.every((c) => c === null)).toBe(true);
+      expect(memory.currentPlayer(hidden)).toBe('b');
+      expect(memory.deadline!(hidden)).toBeNull();
+      // With a turn timer, the reveal comes first, then the turn's own limit.
+      const timed = play(known({ timer: 'turn15' }), 0, 2);
+      const shown = memory.expire!(timed, memory.deadline!(timed)!);
+      expect(shown.last).toBeNull();
+      expect(memory.deadline!(shown)).toBe(1_000_000 + MEMORY_REVEAL_MS + MEMORY_TURN_SECONDS.turn15 * 1000);
+    } finally {
+      vi.useRealTimers();
+    }
+  });
+
   it('remembers what it sees and plays the pairs it knows', () => {
     const s = play(known(), 0, 2);
     const v = memoryView(s);
