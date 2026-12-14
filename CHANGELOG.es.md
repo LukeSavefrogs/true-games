@@ -9,6 +9,14 @@ y este proyecto sigue el [Versionado Semántico](https://semver.org/lang/es/spec
 
 ## [Unreleased]
 
+### Añadido
+
+- Misiones para un jugador: nueva pestaña **Un jugador** en las misiones
+  del perfil, con logros permanentes para Snake (partidas, tiempo de juego,
+  frutas comidas en total y en una partida, también a velocidad difícil),
+  que valen de 10 a 150 puntos extra según la dificultad. Las partidas
+  jugadas sin conexión cuentan en cuanto vuelve la conexión.
+
 ## [0.2.0] - 2026-12-14
 
 ### Añadido

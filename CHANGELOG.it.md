@@ -9,6 +9,14 @@ e questo progetto segue il [Versionamento Semantico](https://semver.org/lang/it/
 
 ## [Unreleased]
 
+### Aggiunto
+
+- Missioni in singolo: nuova scheda **In singolo** nelle missioni del
+  profilo, con traguardi permanenti per Snake (partite, tempo di gioco,
+  frutti mangiati in totale e in una partita, anche a velocità difficile),
+  che valgono da 10 a 150 punti extra secondo la difficoltà. Le partite
+  giocate offline contano appena torna la connessione.
+
 ## [0.2.0] - 2026-12-14
 
 ### Aggiunto

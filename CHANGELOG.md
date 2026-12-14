@@ -9,6 +9,14 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Added
+
+- Single-player missions: a new **Single-player** tab in the profile's
+  missions, with permanent milestones for Snake (games, play time, fruits
+  eaten in total and in one game, also at hard speed), worth 10 to 150
+  bonus points by difficulty. Games played offline count once the
+  connection is back.
+
 ## [0.2.0] - 2026-12-14
 
 ### Added
