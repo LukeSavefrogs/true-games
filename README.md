@@ -128,7 +128,7 @@ The account is optional: without logging in you play as a guest, with an identit
 
 ## Friends
 
-Friends are for those with an account (**Friends** page, `/friends`): you search them by nickname, send, accept or refuse requests and remove a friend. Next to each confirmed friend is their real-time status (**Online**, **In a game**, **Offline**), which only friends see; an account stays connected while the site is open, so friends see it online and invites arrive on any page.
+Friends are for those with an account (**Friends** page, `/friends`): you search them by nickname, send, accept or refuse requests and remove a friend. Next to each confirmed friend is their real-time status (**Online**, **In a game**, **Offline**), which only friends see; **In a game** covers online rooms and also games on the device (against the computer, alone or on the same screen), which the page reports to the server (`presence:local`, `client/src/net/localPlay.ts`) while the tab is visible, until the end screen or leaving it; a friend playing on the device can still be invited, one in an online room can't; an account stays connected while the site is open, so friends see it online and invites arrive on any page.
 
 **Invite / Challenge** (for online friends) has you choose a game and its rules, creates the room and sends the invite, which the friend accepts or refuses from a notification. From the room, **Invite friends** calls more friends; in team games (Briscola and Scopa with 4) **On my team** puts them in your own team (`teams` and `seatTeams` in `shared/src/game.ts`). Games between friends are online games like the others: they give points, levels and avatars.
 
@@ -221,7 +221,7 @@ With Turso the destination token goes in `TO_AUTH_TOKEN` (the source one in `FRO
 
 ## Deploy on Render
 
-`render.yaml` describes a Docker web service on the free plan. On Render: **New → Blueprint**, choose the repository, then set `DATABASE_URL` (and `DATABASE_AUTH_TOKEN` for Turso). Every push to `main` makes a new deploy.
+`render.yaml` describes a Docker web service on the free plan. On Render: **New → Blueprint**, choose the repository, then set `DATABASE_URL` (and `DATABASE_AUTH_TOKEN` for Turso). A push to `main` doesn't deploy (`autoDeployTrigger: off`): publishing a release on GitHub does, through a workflow (`.github/workflows/deploy.yml`) that calls the service's deploy hook with the release's commit. Pre-releases aren't deployed (a pre-release is, once promoted to a full release); to deploy by hand use **Run workflow** under Actions → Deploy, from `main` or a release tag (other branches are refused). Setup, once: copy the **Deploy Hook** from the service's Settings on Render into a secret named `RENDER_DEPLOY_HOOK_URL` of the `production` environment (Settings → Environments → New environment; under deployment branches and tags allow only `main` and the `v*` tags, and add yourself as a required reviewer if you want to approve each deploy), and make sure the service's **Auto-Deploy** is **Off** (the Blueprint sets it when it syncs).
 
 On the free plan the service falls asleep after a period without visits: the next first access takes about a minute.
 

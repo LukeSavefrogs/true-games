@@ -5,8 +5,9 @@ import { messages as it_ } from '../i18n/locales/it.po';
 import { missionText } from './missionRules';
 import { formatMinutes, unlockHint } from './unlock';
 
-// The games (through missionRules) send single-player results: no socket here.
+// The games (through missionRules) send single-player results and presence: no socket here.
 vi.mock('../net/solo', () => ({ reportSolo: () => {} }));
+vi.mock('../net/localPlay', () => ({ usePlayingHere: () => {}, useGameOverHere: () => {} }));
 
 beforeAll(() => {
   i18n.load({ it: it_, en });
