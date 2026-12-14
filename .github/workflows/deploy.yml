@@ -4,7 +4,8 @@ name: Deploy
 # main, see autoDeployTrigger in render.yaml), or by hand from the Actions tab.
 on:
   release:
-    types: [published]
+    # Published as a full release, or a pre-release promoted to one.
+    types: [released]
   workflow_dispatch:
 
 permissions: {}
@@ -15,14 +16,14 @@ concurrency:
 
 jobs:
   render:
-    # Pre-releases stay off production.
-    if: github.event_name == 'workflow_dispatch' || !github.event.release.prerelease
+    # By hand only from main or a tag: never a feature branch to production.
+    if: github.event_name == 'release' || github.ref == 'refs/heads/main' || startsWith(github.ref, 'refs/tags/')
     runs-on: ubuntu-latest
     steps:
       - name: Trigger the Render deploy hook
         env:
           HOOK: ${{ secrets.RENDER_DEPLOY_HOOK_URL }}
-          # The release's tagged commit (or the chosen branch's head).
+          # The release's tagged commit (or the head of main / the chosen tag).
           REF: ${{ github.sha }}
         run: |
           if [ -z "$HOOK" ]; then
