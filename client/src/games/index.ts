@@ -71,7 +71,7 @@ import { TrisLocal } from './tris/TrisLocal';
 import { TrisOnline } from './tris/TrisOnline';
 import { TrisRules } from './tris/TrisRules';
 
-/** `solo`: the only mode of single-player games. */
+/** `solo`: the only mode of single-player games, or a game alone in an online one (e.g. Solitario Sfida). */
 export type LocalMode = 'local' | 'cpu' | 'solo';
 
 export interface OnlineGameProps {
@@ -301,8 +301,8 @@ const games: GameUi[] = [
     icon: Club,
     art: solitaireArt,
     tagline: msg`Stesso mazzo, stesso tempo: chi chiude prima le 4 scale?`,
-    players: msg`2 giocatori`,
-    localModes: ['cpu'],
+    players: msg`1 o 2 giocatori`,
+    localModes: ['solo', 'cpu'],
     Local: SolitaireLocal,
     Online: SolitaireOnline,
     Rules: SolitaireRules,
