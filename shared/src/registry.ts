@@ -72,5 +72,5 @@ export const ADDED_AT: Record<GameId | SoloGameId, string> = {
   farkle: '2026-12-14T18:46:58+01:00',
   solitaire: '2026-12-14T19:17:55+01:00',
   dama: '2026-12-14T20:19:10+01:00',
-  domino: '2026-12-14T21:10:00+01:00',
+  domino: '2026-12-14T22:59:39+01:00',
 };
