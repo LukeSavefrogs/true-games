@@ -1,7 +1,7 @@
 import type { MessageDescriptor } from '@lingui/core';
 import { msg } from '@lingui/core/macro';
 import { MEMORY_REVEAL_MS, RPS_REVEAL_MS, type GameId, type PlayerId, type RoomView, type SoloGameId } from '@veroplay/shared';
-import { Brain, CircleDot, Dice5, Disc3, Dices, GalleryHorizontalEnd, Grid3x3, HandGrab, Layers, LayoutGrid, PencilLine, Scissors, Ship, Spade, Worm, type LucideIcon } from 'lucide-react';
+import { Brain, CircleDot, Dice5, Disc3, Dices, GalleryHorizontalEnd, Grid3x3, HandGrab, Layers, LayoutGrid, PencilLine, Scissors, Ship, Hash, Spade, Worm, type LucideIcon } from 'lucide-react';
 import type { ComponentType } from 'react';
 import airhockeyArt from '../assets/games/airhockey.webp';
 import battleshipArt from '../assets/games/battleship.webp';
@@ -17,6 +17,7 @@ import rubamazzoArt from '../assets/games/rubamazzo.webp';
 import scartinoArt from '../assets/games/scartino.webp';
 import scopaArt from '../assets/games/scopa.webp';
 import snakeArt from '../assets/games/snake.webp';
+import sudokuArt from '../assets/games/sudoku.webp';
 import trisArt from '../assets/games/tris.webp';
 import { AirHockeyLocal } from './airhockey/AirHockeyLocal';
 import { AirHockeyOnline } from './airhockey/AirHockeyOnline';
@@ -59,6 +60,8 @@ import { ScartinoOnline } from './scartino/ScartinoOnline';
 import { ScartinoRules } from './scartino/ScartinoRules';
 import { SnakeLocal } from './snake/SnakeLocal';
 import { SnakeRules } from './snake/SnakeRules';
+import { SudokuLocal } from './sudoku/SudokuLocal';
+import { SudokuRules } from './sudoku/SudokuRules';
 import { TrisLocal } from './tris/TrisLocal';
 import { TrisOnline } from './tris/TrisOnline';
 import { TrisRules } from './tris/TrisRules';
@@ -314,6 +317,19 @@ const games: GameUi[] = [
     localModes: ['solo'],
     Local: SnakeLocal,
     Rules: SnakeRules,
+  },
+  {
+    id: 'sudoku',
+    solo: true,
+    name: msg`Sudoku`,
+    icon: Hash,
+    art: sudokuArt,
+    tagline: msg`Riempi la griglia con i numeri da 1 a 9, senza ripetizioni.`,
+    players: msg`1 giocatore`,
+    addedAt: '2026-12-14T18:15:55+01:00',
+    localModes: ['solo'],
+    Local: SudokuLocal,
+    Rules: SudokuRules,
   },
 ];
 

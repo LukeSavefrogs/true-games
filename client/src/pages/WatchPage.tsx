@@ -3,6 +3,7 @@ import { Crown, Eye, Maximize, Minimize, PartyPopper } from 'lucide-react';
 import { useEffect, useState, type FormEvent, type ReactNode } from 'react';
 import { Link, useNavigate, useParams } from 'react-router';
 import { Avatar } from '../components/Avatar';
+import { PlayerTitle } from '../components/PlayerTitle';
 import { ReactionBubble } from '../components/Reactions';
 import { JoinQr } from '../components/JoinQr';
 import { findOnlineGame } from '../games';
@@ -100,8 +101,9 @@ function Players({ room, reactions }: { room: NonNullable<ReturnType<typeof useS
     <ul className="players watch-players">
       {room.players.map((p) => (
         <li key={p.id} className={p.connected ? '' : 'offline'}>
-          <Avatar id={p.avatar} name={p.name} size={36} />
+          <Avatar id={p.avatar} name={p.name} size={36} frame={p.frame} />
           {p.name}
+          <PlayerTitle id={p.title} />
           {p.id === room.hostId && <Crown size={16} className="crown" aria-label={t`Host`} />}
           {reactions[p.id] && <ReactionBubble key={reactions[p.id].key} reaction={reactions[p.id].reaction} />}
         </li>

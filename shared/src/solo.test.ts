@@ -27,6 +27,14 @@ describe('checkSoloResult', () => {
     expect(checkSoloResult({ ...result, seconds: 1.5 })).toBeNull();
   });
 
+  it('accepts a solved Sudoku, but not an impossible one', () => {
+    const sudoku = { ...result, gameId: 'sudoku', level: 'master', won: true, score: 55, seconds: 900 };
+    expect(checkSoloResult(sudoku)).toEqual(sudoku);
+    expect(checkSoloResult({ ...sudoku, level: 'classic' })).toBeNull();
+    expect(checkSoloResult({ ...sudoku, score: 82 })).toBeNull();
+    expect(checkSoloResult({ ...sudoku, seconds: 10 })).toBeNull();
+  });
+
   it('rejects impossible results', () => {
     // Snake can't be won, and can't eat a fruit faster than its quickest step.
     expect(checkSoloResult({ ...result, won: true })).toBeNull();

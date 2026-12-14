@@ -130,6 +130,18 @@ describe('single-player missions', () => {
     expect(byId([], 0, [snake(30, 300, 'hard')]).get('solo-snake-hard-30')?.done).toBe(true);
   });
 
+  it('counts solved Sudoku and fast solves at their level', () => {
+    const sudoku = (won: boolean, seconds: number, level: string): SoloRecord => ({ gameId: 'sudoku', level, won, score: 45, seconds, playedAt: `${DAY} 10:00:00` });
+    const m = byId([], 0, [sudoku(true, 7 * 60, 'easy'), sudoku(false, 5 * 60, 'master'), sudoku(true, 25 * 60, 'hard')]);
+    expect(m.get('solo-sudoku-games-10')).toMatchObject({ current: 3 });
+    expect(m.get('solo-sudoku-solved-10')).toMatchObject({ current: 2 });
+    expect(m.get('solo-sudoku-fast-easy')?.done).toBe(true);
+    // Too slow for hard; a lost master game doesn't count.
+    expect(m.get('solo-sudoku-fast-hard')?.done).toBe(false);
+    expect(m.get('solo-sudoku-fast-master')?.done).toBe(false);
+    expect(m.get('solo-sudoku-cells-500')).toMatchObject({ current: 135 });
+  });
+
   it("doesn't mix with online games", () => {
     const m = byId([], 0, Array.from({ length: 60 }, () => snake(40, 600)));
     expect(m.get('games-50')?.current).toBe(0);
