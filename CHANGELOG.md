@@ -11,6 +11,12 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Added
 
+- Domino: the 28 tiles from 0-0 to 6-6, for 2 or 4 players (everyone for
+  themselves or in pairs), online or against the computer. The playable
+  tiles and the free ends are highlighted, the line turns by itself at the
+  edge of the table, and whoever goes out (or has the fewest pips when
+  nobody can play) scores the opponents' pips. Single hand or to 50 or 100
+  points, with or without a time limit per move.
 - Sound: real recordings (public domain), with a tick on the buttons, a
   chime when your turn starts, a jingle when a game ends and the moves
   of every game (cards, discs, die, letters, puck, shots at sea…).
