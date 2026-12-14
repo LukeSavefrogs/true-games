@@ -4,8 +4,8 @@ import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import express from 'express';
 import { Server } from 'socket.io';
-import { checkSoloResult, isCatalogGameId, msg, type Ack, type ClientToServer, type FriendsView, type ServerToClient } from '@veroplay/shared';
-import { authRouter, guestId, isValidToken, resolvePlayer } from './auth';
+import { checkSoloResult, isCatalogGameId, msg, SOLO_BATCH, type SoloResult, type Ack, type ClientToServer, type FriendsView, type ServerToClient } from '@veroplay/shared';
+import { authRouter, guestId, isValidToken, limiter, resolvePlayer } from './auth';
 import { ENVIRONMENT } from './env';
 import {
   accountById,
@@ -142,6 +142,9 @@ const reply = <T extends object>(ack: unknown, r: Ack<T>) => {
   if (typeof ack === 'function') ack(r);
 };
 
+// Single-player games: 20 sends (each up to SOLO_BATCH games) per player every 10 minutes.
+const soloSends = limiter(20, 10 * 60 * 1000);
+
 io.on('connection', (socket) => {
   const playerId = socket.data.playerId;
 
@@ -276,19 +279,31 @@ io.on('connection', (socket) => {
   });
 
   socket.on('solo:finished', async (p, ack) => {
-    const result = checkSoloResult(p?.result);
-    if (!result) return reply(ack, { ok: false, error: msg('Partita non valida') });
+    if (!Array.isArray(p?.results) || p.results.length === 0 || p.results.length > SOLO_BATCH) {
+      return reply(ack, { ok: false, error: msg('Partita non valida') });
+    }
+    if (soloSends.blocked(playerId)) return reply(ack, { ok: false, error: msg('Troppe partite inviate, riprova più tardi') });
+    soloSends.hit(playerId);
+    const valid: SoloResult[] = [];
+    const invalid: string[] = [];
+    for (const raw of p.results) {
+      const result = checkSoloResult(raw);
+      if (result) valid.push(result);
+      else if (typeof (raw as { id?: unknown })?.id === 'string') invalid.push((raw as { id: string }).id);
+    }
     const named = await playerName(p?.name);
-    let playedAt: string;
+    let saved: Awaited<ReturnType<typeof recordSolo>>;
     try {
       // A guest using an account's name is saved with the default one.
-      playedAt = await recordSolo(playerId, named.ok ? named.name : cleanName(undefined), result);
+      saved = await recordSolo(playerId, named.ok ? named.name : cleanName(undefined), valid);
     } catch (e) {
-      console.error('Saving single-player game failed', e);
+      console.error('Saving single-player games failed', e);
       return reply(ack, { ok: false, error: msg('Partita non salvata') });
     }
-    reply(ack, { ok: true });
-    syncMissions(playerId, playedAt.slice(0, 10))
+    reply(ack, { ok: true, saved: saved.saved, refused: [...saved.refused, ...invalid] });
+    // Games sent again (their reply got lost) change nothing.
+    if (saved.added === 0) return;
+    syncMissions(playerId, saved.playedAt.slice(0, 10))
       .then(({ completed }) => io.to(personal(playerId)).emit('missions:changed', { completed }))
       .catch((e) => console.error('Updating missions failed', e));
   });

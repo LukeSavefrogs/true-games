@@ -11,9 +11,11 @@ import pg from 'pg';
 import {
   dayOf,
   evaluateMissions,
+  fitSoloBudget,
   isDailyId,
   levelFor,
   msg,
+  SOLO_MAX_SECONDS,
   type Account,
   type CatalogPrefs,
   type Lang,
@@ -265,18 +267,36 @@ export async function playerProgress(id: PlayerId): Promise<Progress> {
 
 // --- Missions ---
 
+/** Real time (seconds) granted to a player's first single-player games. */
+const FIRST_SOLO_BUDGET = SOLO_MAX_SECONDS;
+/** Clock drift and network delays allowed between two sends. */
+const SOLO_SLACK = 60;
+
 /**
- * Saves a finished single-player game (once per id), first making sure the
- * player exists. Returns when it was played.
+ * Saves finished single-player games (once per id), first making sure the
+ * player exists. Their play time can't add up to more than the real time
+ * since the player's previous games reached the server: the ones beyond it
+ * are refused. `added` is how many weren't saved before.
  */
-export async function recordSolo(id: PlayerId, name: string, result: SoloResult) {
+export async function recordSolo(id: PlayerId, name: string, games: readonly SoloResult[]) {
   const playedAt = now();
-  await db.insert(players).values({ id, name, createdAt: playedAt }).onConflictDoNothing({ target: players.id });
-  await db
-    .insert(soloResults)
-    .values({ ...result, playerId: id, playedAt })
-    .onConflictDoNothing();
-  return playedAt;
+  const [last] = await db
+    .select({ at: sql<string | null>`MAX(${soloResults.playedAt})` })
+    .from(soloResults)
+    .where(eq(soloResults.playerId, id));
+  const budget = last?.at ? (Date.parse(`${playedAt.replace(' ', 'T')}Z`) - Date.parse(`${last.at.replace(' ', 'T')}Z`)) / 1000 : FIRST_SOLO_BUDGET;
+  const { accepted, rejected } = fitSoloBudget(games, budget + SOLO_SLACK);
+  let added = 0;
+  if (accepted.length > 0) {
+    await db.insert(players).values({ id, name, createdAt: playedAt }).onConflictDoNothing({ target: players.id });
+    const rows = await db
+      .insert(soloResults)
+      .values(accepted.map((g) => ({ ...g, playerId: id, playedAt })))
+      .onConflictDoNothing()
+      .returning({ id: soloResults.id });
+    added = rows.length;
+  }
+  return { saved: accepted.map((g) => g.id), refused: rejected.map((g) => g.id), added, playedAt };
 }
 
 /**
