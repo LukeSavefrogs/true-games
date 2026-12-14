@@ -14,11 +14,12 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Sudoku: single-player, on the device only, with four levels (easy,
   medium, hard, master) and puzzles made on the spot with a unique
   solution. Highlights for row, column, box and equal numbers; pencil
-  mode for notes, cleared by themselves when a number is placed; up to 5
-  mistakes (easy, medium) or 3 (hard, master); a hint that reveals a cell,
-  earned by completing a 3×3 box. Timer with the best time of each level,
-  and the game in progress is saved. No points: they come only from
-  missions.
+  mode for notes, cleared by themselves when a number is placed; the game
+  ends at the 5th mistake (easy, medium) or the 3rd (hard, master); a
+  hint that reveals a cell, earned by completing a 3×3 box. Timer with
+  the best time of each level, and the game in progress is saved. No
+  points by itself, but its own missions: games played and solved, play
+  time, numbers found and a solve within a time for each level.
 - Sound: real recordings (public domain), with a tick on the buttons, a
   chime when your turn starts, a jingle when a game ends and the moves
   of every game (cards, discs, die, letters, puck, shots at sea…).
