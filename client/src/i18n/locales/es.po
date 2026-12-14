@@ -1797,7 +1797,7 @@ msgstr "Tema: claro"
 msgid "Tema: notte"
 msgstr "Tema: oscuro"
 
-#: src/components/TurnBanner.tsx:42
+#: src/components/TurnBanner.tsx:46
 #: src/games/briscola/BriscolaTable.tsx:70
 #: src/games/forza4/Forza4Table.tsx:56
 #: src/games/rubamazzo/RubamazzoTable.tsx:128
@@ -1807,12 +1807,12 @@ msgstr "Tema: oscuro"
 msgid "Tocca a te"
 msgstr "Te toca"
 
-#: src/components/TurnBanner.tsx:42
+#: src/components/TurnBanner.tsx:46
 #: src/games/forza4/Forza4Table.tsx:56
 msgid "Tocca a {name}"
 msgstr "Le toca a {name}"
 
-#: src/components/TurnBanner.tsx:62
+#: src/components/TurnBanner.tsx:81
 msgid "Tocca per chiudere"
 msgstr "Toca para cerrar"
 
