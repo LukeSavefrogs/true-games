@@ -94,7 +94,8 @@ y este proyecto sigue el [Versionado Semántico](https://semver.org/lang/es/spec
   líneas de tinta en un marco pintado rosa (mar enemigo) o lavanda (tu
   flota), islas de arena con arbustos, barcos en gris pizarra, crema y
   coral, cruces de pincel color coral en los impactos y gotas gris
-  azulado en el agua.
+  azulado en el agua. Nueva ilustración de portada en el catálogo y en la
+  página del juego.
 - Perfil: las secciones Misiones y Avatar se pliegan bajo su título y se
   quedan como las dejaste en la siguiente visita.
 - Perfil: los avatares desbloqueados siguen mostrando cómo se
