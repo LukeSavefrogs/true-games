@@ -147,7 +147,13 @@ export function SolitaireRules() {
               </Trans>
             </li>
           </ul>
-          <p>{t`Le partite online assegnano i punti in classifica. Quelle contro il computer sono solo allenamento.`}</p>
+          <p>
+            <Trans>
+              <b>Da solo</b>: un solitario classico, senza limiti di tempo, pescando 1 o 3 carte. Vinci completando le 4 scale; se ti
+              blocchi puoi abbandonare. Puoi lasciare la partita e riprenderla più tardi.
+            </Trans>
+          </p>
+          <p>{t`Le partite online assegnano i punti in classifica. Quelle contro il computer sono solo allenamento, quelle da solo contano per le missioni in singolo.`}</p>
         </>
       }
     />
