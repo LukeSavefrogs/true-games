@@ -69,7 +69,7 @@ The changelog can also be read in the site, on the **What's new** page (`/change
 
 ## Catalogue
 
-On opening, the site shows the welcome screen (`/`), with the logo and the **Browse our games** button leading to the catalogue (`/games`). At the end of every game, online or local, the result screen (crown, sad face or handshake) offers **Rematch** and **Back to the games**; online any player can start the rematch, with the same players and the same rules.
+On opening, the site shows the welcome screen (`/`), with the logo and the **Browse our games** button leading to the catalogue (`/games`). At the end of every game, online or local, the result screen (crown, sad face or handshake) offers **Rematch** and **Back to the games**; online any player can start the rematch, with the same players and the same rules. The result screen lies over the page, so it shows without scrolling; its arrow (or a tap outside it, or Esc) shrinks it to a pill at the bottom to look at the table, and a tap on the pill opens it again. Snake and Sudoku keep it over their own board. A game can add a **Details** button to it with `useEndDetails` (`client/src/components/endDetails.ts`): Scopa uses it for the points of the last deal, which are no longer shown before the result.
 
 During an online game, **Leave** or the browser's back button ask for confirmation, because leaving interrupts the game for everyone. The other pages (leaderboard, catalogue, profile) don't interrupt it: a banner at the top takes you back to the game in progress, even after reloading the page; if it ends meanwhile, it takes you to the result, and if it's interrupted the banner disappears. The game in progress is remembered per tab (`client/src/net/activeGame.ts`).
 
@@ -128,7 +128,7 @@ The account is optional: without logging in you play as a guest, with an identit
 
 ## Friends
 
-Friends are for those with an account (**Friends** page, `/friends`): you search them by nickname, send, accept or refuse requests and remove a friend. Next to each confirmed friend is their real-time status (**Online**, **In a game**, **Offline**), which only friends see; an account stays connected while the site is open, so friends see it online and invites arrive on any page.
+Friends are for those with an account (**Friends** page, `/friends`): you search them by nickname, send, accept or refuse requests and remove a friend. Next to each confirmed friend is their real-time status (**Online**, **In a game**, **Offline**), which only friends see; **In a game** covers online rooms and also games on the device (against the computer, alone or on the same screen), which the page reports to the server (`presence:local`, `client/src/net/localPlay.ts`) while the tab is visible, until the end screen or leaving it; a friend playing on the device can still be invited, one in an online room can't; an account stays connected while the site is open, so friends see it online and invites arrive on any page.
 
 **Invite / Challenge** (for online friends) has you choose a game and its rules, creates the room and sends the invite, which the friend accepts or refuses from a notification. From the room, **Invite friends** calls more friends; in team games (Briscola and Scopa with 4) **On my team** puts them in your own team (`teams` and `seatTeams` in `shared/src/game.ts`). Games between friends are online games like the others: they give points, levels and avatars.
 

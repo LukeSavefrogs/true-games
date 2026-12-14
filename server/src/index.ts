@@ -158,6 +158,8 @@ const reply = <T extends object>(ack: unknown, r: Ack<T>) => {
 
 // Single-player games: 20 sends (each up to SOLO_BATCH games) per player every 10 minutes.
 const soloSends = limiter(20, 10 * 60 * 1000);
+// Games on the device: each start tells the friends, so 60 starts per player every 10 minutes.
+const localStarts = limiter(60, 10 * 60 * 1000);
 
 io.on('connection', (socket) => {
   const playerId = socket.data.playerId;
@@ -467,6 +469,16 @@ io.on('connection', (socket) => {
       return { ok: true };
     }),
   );
+
+  socket.on('presence:local', (p) => {
+    const playing = p?.playing === true;
+    // Stopping is always accepted, so a status can't stay stuck on playing.
+    if (playing) {
+      if (localStarts.blocked(playerId)) return;
+      localStarts.hit(playerId);
+    }
+    presence.setLocal(playerId, socket.id, playing);
+  });
 
   socket.on('friends:decline', (p) => {
     const inviter = lobby.decline(playerId, p?.code);

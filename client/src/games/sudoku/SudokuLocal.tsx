@@ -306,6 +306,7 @@ function SudokuGame({ level, resume, onChange }: GameProps) {
         {state.over && (
           <div className="sudoku-end">
             <EndScreen
+              inline
               outcome={state.over === 'won' ? 'win' : 'loss'}
               title={state.over === 'lost' ? t`Partita finita` : newRecord ? t`Nuovo record!` : t`Sudoku risolto!`}
               detail={
