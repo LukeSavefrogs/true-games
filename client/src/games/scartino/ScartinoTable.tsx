@@ -273,8 +273,8 @@ export function ScartinoTable({ view: v, name, canAct, you, onMove }: Props) {
 
       <TurnBanner
         current={current}
-        activity={v}
         you={you}
+        settling={settling}
         name={(id) => name(id)}
         color={(id) => seatColor(v.players.indexOf(id))}
         icon={() => <Spin size={44} />}

@@ -19,17 +19,17 @@ interface Props {
   /**
    * The player using this device. If set, the message only shows
    * on their turn ("Tocca a te"), and only after IDLE ms without a
-   * move; otherwise at once on every turn change.
+   * tap or key press; otherwise at once on every turn change.
    */
   you?: string | null;
-  /** Any value that changes on every move: restarts the idle wait. */
-  activity?: unknown;
   name: (id: string) => string;
   /** Current player's color (CSS value). */
   color: (id: string) => string;
   icon?: (id: string) => ReactNode;
-  /** Ignores turn changes (and stops the idle wait) while true. */
+  /** Ignores turn changes (and holds the idle wait) while true. */
   paused?: boolean;
+  /** The player can't move yet (pause between turns): holds the idle wait. */
+  settling?: boolean;
 }
 
 interface Shown {
@@ -40,7 +40,7 @@ interface Shown {
 }
 
 /** "Tocca a …" message in the center of the screen when the turn changes. */
-export function TurnBanner({ current, you, activity, name, color, icon, paused = false }: Props) {
+export function TurnBanner({ current, you, name, color, icon, paused = false, settling = false }: Props) {
   const [shown, setShown] = useState<Shown | null>(null);
   const last = useRef<string | null>(null);
   // Latest callbacks: callers pass inline functions, which must not restart the waits.
@@ -64,13 +64,25 @@ export function TurnBanner({ current, you, activity, name, color, icon, paused =
     if (current) show(current);
   });
 
-  // This device's player: only if they don't move for IDLE ms.
-  const waiting = !!you && current === you && !paused;
+  // This device's player: only if they don't touch the game for IDLE ms.
+  // Every tap or key press (a move, or a step of one) restarts the wait.
+  const waiting = !!you && current === you && !paused && !settling;
   useEffect(() => {
     if (!waiting) return;
-    const timer = setTimeout(() => show(you!), IDLE);
-    return () => clearTimeout(timer);
-  }, [waiting, you, activity]);
+    let timer = setTimeout(() => show(you!), IDLE);
+    const restart = () => {
+      clearTimeout(timer);
+      setShown(null);
+      timer = setTimeout(() => show(you!), IDLE);
+    };
+    window.addEventListener('pointerdown', restart, true);
+    window.addEventListener('keydown', restart, true);
+    return () => {
+      clearTimeout(timer);
+      window.removeEventListener('pointerdown', restart, true);
+      window.removeEventListener('keydown', restart, true);
+    };
+  }, [waiting, you]);
 
   // Hides the message after the animation (restarts if a new one arrives).
   useEffect(() => {
@@ -81,9 +93,10 @@ export function TurnBanner({ current, you, activity, name, color, icon, paused =
 
   if (!shown || (you && current !== you)) return null;
   return (
-    // Covers the board: a tap closes it without reaching the game below.
+    // Shared device: covers the board, and a tap closes it without reaching
+    // the game below. Reminder: taps go through to the game (and hide it).
     <div
-      className="turn-banner"
+      className={you ? 'turn-banner turn-reminder' : 'turn-banner'}
       key={shown.key}
       role="status"
       title={t`Tocca per chiudere`}
