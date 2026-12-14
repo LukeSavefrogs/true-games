@@ -11,12 +11,12 @@ y este proyecto sigue el [Versionado Semántico](https://semver.org/lang/es/spec
 
 ### Añadido
 
-- Sonido, sintetizado en el navegador: un clic en los botones, un aviso
-  cuando empieza tu turno, un jingle al final de la partida, el roce de
-  las cartas, y agua, tocado y hundido en Battaglia Navale. Música de
-  fondo opcional. Una sección "Audio" en el perfil activa o desactiva los
-  efectos y la música, con su volumen, y un altavoz en la barra superior
-  lo silencia todo.
+- Sonido: grabaciones reales (de dominio público), con un clic en los
+  botones, un aviso cuando empieza tu turno, un jingle al final de la
+  partida, el deslizar de las cartas, y agua, tocado y hundido en
+  Battaglia Navale. Música de fondo opcional. Una sección "Audio" en el
+  perfil activa o desactiva los efectos y la música, con su volumen, y un
+  altavoz en la barra superior lo silencia todo.
 - Snake: el primer juego para un jugador, solo en el dispositivo. Arena
   de acuarela con como máximo tres frutas a la vez (cereza, manzana roja,
   manzana verde, fresa, plátano); velocidad clásica que aumenta con cada
