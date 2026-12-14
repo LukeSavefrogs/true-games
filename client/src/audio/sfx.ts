@@ -76,11 +76,12 @@ const lastAt = new Map<SoundName, number>();
 const MIN_GAP = 0.035;
 
 /**
- * Plays a sound effect, `delayMs` from now. Does nothing before the first
+ * Plays a sound effect, `delayMs` from now, at `volume` of the common level:
+ * only lower (0 to 1), for variety (e.g. a soft step), never louder. Does nothing before the first
  * tap (the browser wouldn't play it), while it's still loading, when muted
  * or with the effects off.
  */
-export function playSound(name: SoundName, delayMs = 0) {
+export function playSound(name: SoundName, delayMs = 0, volume = 1) {
   const e = running();
   const s = getAudioSettings();
   if (!e || s.muted || !s.sfx || s.sfxVolume === 0) return;
@@ -95,6 +96,8 @@ export function playSound(name: SoundName, delayMs = 0) {
   src.buffer = buffer;
   // Repeated sounds: a slightly different pitch every time, so they don't sound mechanical.
   if (name === 'card' || name === 'step' || name === 'puck') src.playbackRate.value = 0.92 + Math.random() * 0.16;
-  src.connect(e.sfx);
+  const gain = e.ctx.createGain();
+  gain.gain.value = Math.min(1, Math.max(0, volume));
+  src.connect(gain).connect(e.sfx);
   src.start(t);
 }
