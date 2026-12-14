@@ -66,8 +66,11 @@ export const SOL_POINTS = {
   toFoundation: 10,
   reveal: 5,
   foundationToTableau: -15,
-  /** Turning the waste over to draw again: harsher drawing one card at a time. */
-  recycle: { 1: -100, 3: -20 } as Record<SolDraw, number>,
+  /**
+   * Turning the waste over to draw again: harsher drawing one card at a time.
+   * Milder than in Windows (-100), which in a short race would wipe out minutes of play.
+   */
+  recycle: { 1: -20, 3: -10 } as Record<SolDraw, number>,
 } as const;
 
 export const SOL_COLUMNS = 7;
