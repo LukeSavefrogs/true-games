@@ -11,6 +11,39 @@ y este proyecto sigue el [Versionado Semántico](https://semver.org/lang/es/spec
 
 ### Añadido
 
+- Sudoku: para un jugador, solo en el dispositivo, con cuatro niveles
+  (fácil, medio, difícil, maestro) y tableros creados al momento con
+  solución única. Resaltado de fila, columna, recuadro y números iguales;
+  modo lápiz para las notas, que se borran solas al poner un número; la
+  partida termina al 5.º error (fácil, medio) o al 3.º (difícil,
+  maestro); una ayuda que revela una casilla, ganada al completar un
+  recuadro 3×3. Cronómetro con el mejor tiempo de cada nivel, y la
+  partida en curso queda guardada. Sin puntos por sí mismo, pero con sus
+  propias misiones: partidas jugadas y resueltas, tiempo de juego,
+  números encontrados y una resolución en un tiempo para cada nivel.
+- Sonido: grabaciones reales (de dominio público), con un clic en los
+  botones, un aviso cuando empieza tu turno, un jingle al final de la
+  partida y las jugadas de cada juego (cartas, fichas, dado, letras,
+  disco, disparos en el mar…). Música de fondo opcional. Una sección
+  "Audio" en el perfil activa o desactiva los efectos y la música, con
+  su volumen, y un altavoz en la barra superior lo silencia todo.
+- Misiones para un jugador: nueva pestaña **Un jugador** en las misiones
+  del perfil, con logros permanentes para Snake (partidas, tiempo de juego,
+  frutas comidas en total y en una partida, también a velocidad difícil),
+  que valen de 10 a 150 puntos extra según la dificultad. Las partidas
+  jugadas sin conexión cuentan en cuanto vuelve la conexión.
+
+### Cambiado
+
+- Snake: desde la 25.ª fruta comida los muros ya no son mortales, la
+  serpiente los atraviesa y vuelve a entrar por el lado opuesto; desde
+  ahí solo se pierde chocando con su propio cuerpo. Ningún aviso: el
+  marco de la arena se vuelve poco a poco discontinuo.
+
+## [0.2.0] - 2026-12-14
+
+### Añadido
+
 - Snake: el primer juego para un jugador, solo en el dispositivo. Arena
   de acuarela con como máximo tres frutas a la vez (cereza, manzana roja,
   manzana verde, fresa, plátano); velocidad clásica que aumenta con cada
@@ -84,11 +117,19 @@ y este proyecto sigue el [Versionado Semántico](https://semver.org/lang/es/spec
 
 ### Cambiado
 
+- Battaglia Navale: colocación de la flota más cómoda. Los barcos se
+  pueden arrastrar al mar y mover arrastrándolos; un doble toque (o doble
+  clic) en un barco, o el botón de orientación tras elegirlo, lo gira
+  incluso cuando ya está en la cuadrícula. Un barco que no cabe se desliza
+  al hueco libre más cercano o, si no lo hay, tiembla con un borde rojo.
+  El barco elegido se resalta en la cuadrícula. Con el teclado, las
+  flechas mueven un barco y la R lo gira.
 - Battaglia Navale: nuevo estilo de acuarela. Mar con aguadas celestes y
   líneas de tinta en un marco pintado rosa (mar enemigo) o lavanda (tu
   flota), islas de arena con arbustos, barcos en gris pizarra, crema y
   coral, cruces de pincel color coral en los impactos y gotas gris
-  azulado en el agua.
+  azulado en el agua. Nueva ilustración de portada en el catálogo y en la
+  página del juego.
 - Perfil: las secciones Misiones y Avatar se pliegan bajo su título y se
   quedan como las dejaste en la siguiente visita.
 - Perfil: los avatares desbloqueados siguen mostrando cómo se
@@ -270,5 +311,6 @@ y este proyecto sigue el [Versionado Semántico](https://semver.org/lang/es/spec
 - En el Rubamazzo la mano y la mesa mantienen su altura cuando se vacían,
   así la disposición ya no salta.
 
-[unreleased]: https://github.com/LukeSavefrogs/true-games/compare/v0.1.0...HEAD
+[unreleased]: https://github.com/LukeSavefrogs/true-games/compare/v0.2.0...HEAD
+[0.2.0]: https://github.com/LukeSavefrogs/true-games/compare/v0.1.0...v0.2.0
 [0.1.0]: https://github.com/LukeSavefrogs/true-games/releases/tag/v0.1.0

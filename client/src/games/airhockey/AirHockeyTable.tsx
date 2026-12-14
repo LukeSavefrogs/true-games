@@ -1,6 +1,7 @@
 import { ph, t } from '@lingui/core/macro';
 import type { AirHockeyState, AirHockeyTable as TableStyle } from '@veroplay/shared';
 import { useEffect, useRef, useState } from 'react';
+import { playSound } from '../../audio';
 import { AirHockeyBoard, LOOKS } from './AirHockeyBoard';
 import './airhockey.css';
 
@@ -69,6 +70,7 @@ function useGoalFlash(score: [number, number]) {
     last.current = [a, b];
     const seat = a > pa ? 0 : b > pb ? 1 : null;
     if (seat === null) return;
+    playSound('goal');
     setFlash({ seat, key: a + b });
     const timer = setTimeout(() => setFlash(null), 1300);
     return () => clearTimeout(timer);

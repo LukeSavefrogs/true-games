@@ -1,7 +1,8 @@
 import { describe, expect, it } from 'vitest';
 import { AVATARS, getMission } from './index';
-import { GAME_PACE, MISSIONS, dailyMissions, evaluateMissions, type GameRecord } from './missions';
-import { games } from './registry';
+import { GAME_PACE, MISSIONS, SOLO_MISSIONS, dailyMissions, evaluateMissions, type GameRecord } from './missions';
+import { games, SOLO_GAMES } from './registry';
+import type { SoloRecord } from './solo';
 
 const DAY = '2026-12-13';
 const game = (gameId: string, outcome: GameRecord['outcome'], seconds = 300, playedAt = `${DAY} 10:00:00`): GameRecord => ({
@@ -10,8 +11,16 @@ const game = (gameId: string, outcome: GameRecord['outcome'], seconds = 300, pla
   seconds,
   playedAt,
 });
-const byId = (records: GameRecord[], pastDailies = 0) =>
-  new Map(evaluateMissions(records, pastDailies, DAY).map((m) => [m.id.replace(`daily:${DAY}:`, 'daily:'), m]));
+const snake = (score: number, seconds = 120, level = 'classic'): SoloRecord => ({
+  gameId: 'snake',
+  level,
+  won: false,
+  score,
+  seconds,
+  playedAt: `${DAY} 10:00:00`,
+});
+const byId = (records: GameRecord[], pastDailies = 0, solo: SoloRecord[] = []) =>
+  new Map(evaluateMissions(records, pastDailies, DAY, solo).map((m) => [m.id.replace(`daily:${DAY}:`, 'daily:'), m]));
 
 describe('catalogue', () => {
   it('has unique ids', () => {
@@ -94,5 +103,49 @@ describe('timed challenges', () => {
     expect(byId(quick.slice(0, 2)).get('fast-3')).toMatchObject({ current: 2, done: false });
     expect(byId(quick.slice(0, 3)).get('fast-3')?.done).toBe(true);
     expect(byId(quick).get('fast-all')?.done).toBe(true);
+  });
+});
+
+describe('single-player missions', () => {
+  it('has goals for every single-player game', () => {
+    for (const id of SOLO_GAMES) {
+      expect(SOLO_MISSIONS[id].length).toBeGreaterThan(0);
+      for (const m of SOLO_MISSIONS[id]) expect(getMission(`solo-${id}-${m.id}`)?.category).toBe('solo');
+    }
+  });
+
+  it('sums score and play time across games', () => {
+    const m = byId([], 0, [snake(60, 20 * 60), snake(50, 15 * 60)]);
+    expect(m.get('solo-snake-fruits-100')).toMatchObject({ current: 100, done: true });
+    expect(m.get('solo-snake-fruits-500')).toMatchObject({ current: 110, done: false });
+    expect(m.get('solo-snake-time-30')).toMatchObject({ current: 30, done: true });
+    expect(m.get('solo-snake-games-10')).toMatchObject({ current: 2, done: false });
+  });
+
+  it('takes the best single game, at the level asked', () => {
+    const m = byId([], 0, [snake(45, 300, 'classic'), snake(29, 300, 'hard')]);
+    expect(m.get('solo-snake-best-20')?.done).toBe(true);
+    expect(m.get('solo-snake-best-50')).toMatchObject({ current: 45, done: false });
+    expect(m.get('solo-snake-hard-30')).toMatchObject({ current: 29, done: false });
+    expect(byId([], 0, [snake(30, 300, 'hard')]).get('solo-snake-hard-30')?.done).toBe(true);
+  });
+
+  it('counts solved Sudoku and fast solves at their level', () => {
+    const sudoku = (won: boolean, seconds: number, level: string): SoloRecord => ({ gameId: 'sudoku', level, won, score: 45, seconds, playedAt: `${DAY} 10:00:00` });
+    const m = byId([], 0, [sudoku(true, 7 * 60, 'easy'), sudoku(false, 5 * 60, 'master'), sudoku(true, 25 * 60, 'hard')]);
+    expect(m.get('solo-sudoku-games-10')).toMatchObject({ current: 3 });
+    expect(m.get('solo-sudoku-solved-10')).toMatchObject({ current: 2 });
+    expect(m.get('solo-sudoku-fast-easy')?.done).toBe(true);
+    // Too slow for hard; a lost master game doesn't count.
+    expect(m.get('solo-sudoku-fast-hard')?.done).toBe(false);
+    expect(m.get('solo-sudoku-fast-master')?.done).toBe(false);
+    expect(m.get('solo-sudoku-cells-500')).toMatchObject({ current: 135 });
+  });
+
+  it("doesn't mix with online games", () => {
+    const m = byId([], 0, Array.from({ length: 60 }, () => snake(40, 600)));
+    expect(m.get('games-50')?.current).toBe(0);
+    expect(m.get('time-10h')?.current).toBe(0);
+    for (const [id, mission] of m) if (id.startsWith('daily:')) expect(mission.current).toBe(0);
   });
 });

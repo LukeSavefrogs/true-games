@@ -9,22 +9,24 @@ import {
   snakeSetup,
   snakeStep,
   snakeStepMs,
+  snakeWraps,
   type SnakeDir,
   type SnakeSpeed,
   type SnakeState,
 } from '@veroplay/shared';
-import { ChevronDown, ChevronLeft, ChevronRight, ChevronUp, Trophy, Volume2, VolumeX } from 'lucide-react';
+import { ChevronDown, ChevronLeft, ChevronRight, ChevronUp, Trophy } from 'lucide-react';
 import { useCallback, useEffect, useLayoutEffect, useRef, useState, type TouchEvent } from 'react';
+import { playSound } from '../../audio';
+import { MuteButton } from '../../components/AudioSettings';
 import { EndScreen } from '../../components/EndScreen';
 import { tr } from '../../i18n';
+import { reportSolo } from '../../net/solo';
 import { FRUIT_ICONS, SnakeBoard } from './SnakeBoard';
-import { playSnakeSound, unlockSnakeSound } from './sound';
 import './snake.css';
 
 type Controls = 'swipe' | 'buttons';
 
 const RECORD_KEY = 'veroplay:snake-record';
-const MUTED_KEY = 'veroplay:snake-muted';
 const CONTROLS_KEY = 'veroplay:snake-controls';
 
 const SPEED_NAMES: Record<SnakeSpeed, MessageDescriptor> = {
@@ -89,10 +91,7 @@ export function SnakeLocal() {
           <ControlsSwitch value={controls} onChange={changeControls} />
           <button
             className="btn primary"
-            onClick={() => {
-              unlockSnakeSound();
-              setPlaying(true);
-            }}
+            onClick={() => setPlaying(true)}
           >
             {t`Inizia`}
           </button>
@@ -128,14 +127,13 @@ function SnakeGame({ speed, controls, onControls, onChange }: GameProps) {
   const current = useRef(state);
   /** Turns asked but not made yet, so quick double turns aren't lost. */
   const queue = useRef<SnakeDir[]>([]);
+  /** Active play time, in milliseconds: the steps made, without pauses. */
+  const played = useRef(0);
   const [started, setStarted] = useState(false);
   const startedRef = useRef(started);
   startedRef.current = started;
   const [record, setRecord] = useState(() => readNumber(RECORD_KEY));
   const [newRecord, setNewRecord] = useState(false);
-  const [muted, setMuted] = useState(() => localStorage.getItem(MUTED_KEY) === '1');
-  const mutedRef = useRef(muted);
-  mutedRef.current = muted;
 
   const arena = useRef<HTMLDivElement>(null);
   const foot = useRef<HTMLDivElement>(null);
@@ -145,7 +143,6 @@ function SnakeGame({ speed, controls, onControls, onChange }: GameProps) {
     current.current = next;
     setState(next);
   };
-  const sound = (s: Parameters<typeof playSnakeSound>[0]) => !mutedRef.current && playSnakeSound(s);
 
   /**
    * Rows of the grid: square with the buttons; with swipes the arena takes
@@ -192,8 +189,7 @@ function SnakeGame({ speed, controls, onControls, onChange }: GameProps) {
       const dir = KEYS[e.key.length === 1 ? e.key.toLowerCase() : e.key];
       if (!isSnakeDir(dir) || e.ctrlKey || e.metaKey || e.altKey || dialogOpen()) return;
       e.preventDefault();
-      unlockSnakeSound();
-      turn(dir);
+        turn(dir);
     };
     window.addEventListener('keydown', onKey);
     return () => window.removeEventListener('keydown', onKey);
@@ -208,19 +204,20 @@ function SnakeGame({ speed, controls, onControls, onChange }: GameProps) {
       if (document.hidden || dialogOpen()) return;
       const before = current.current;
       const next = snakeStep(before, queue.current.shift());
+      played.current += stepMs;
       show(next);
       if (next.over) {
+        reportSolo({ gameId: 'snake', level: speed, won: false, score: next.eaten, seconds: Math.round(played.current / 1000) });
         const best = readNumber(RECORD_KEY);
         if (next.eaten > best) {
           localStorage.setItem(RECORD_KEY, String(next.eaten));
           setRecord(next.eaten);
           setNewRecord(true);
-          sound('record');
-        } else {
-          sound('crash');
         }
+        // Then the end screen plays its jingle (a fanfare for a new record).
+        playSound('crash');
       } else if (next.eaten > before.eaten) {
-        sound('eat');
+        playSound('eat');
       }
     }, stepMs);
     return () => clearInterval(timer);
@@ -228,19 +225,14 @@ function SnakeGame({ speed, controls, onControls, onChange }: GameProps) {
 
   function restart() {
     queue.current = [];
+    played.current = 0;
     setNewRecord(false);
     startedRef.current = false;
     setStarted(false);
     show(snakeSetup(current.current.rows));
   }
 
-  function toggleMute() {
-    localStorage.setItem(MUTED_KEY, muted ? '0' : '1');
-    setMuted(!muted);
-  }
-
   function onTouchStart(e: TouchEvent) {
-    unlockSnakeSound();
     const p = e.touches[0];
     touch.current = { x: p.clientX, y: p.clientY };
   }
@@ -268,14 +260,12 @@ function SnakeGame({ speed, controls, onControls, onChange }: GameProps) {
         <span className="with-icon">
           <Trophy size={18} className="snake-trophy" aria-hidden /> {t`Record`}: <b>{best}</b>
         </span>
-        <button className="icon-btn snake-mute" onClick={toggleMute} aria-pressed={muted} aria-label={muted ? t`Attiva l'audio` : t`Disattiva l'audio`} title={muted ? t`Attiva l'audio` : t`Disattiva l'audio`}>
-          {muted ? <VolumeX size={18} /> : <Volume2 size={18} />}
-        </button>
+        <MuteButton className="snake-mute" />
       </div>
 
       <div
         ref={arena}
-        className="snake-arena"
+        className={snakeWraps(state) ? 'snake-arena wraps' : 'snake-arena'}
         onTouchStart={onTouchStart}
         onTouchMove={onTouchMove}
         onTouchEnd={() => (touch.current = null)}
@@ -331,8 +321,7 @@ function PadButton({ dir, label, onTurn }: { dir: SnakeDir; label: string; onTur
       // On press, not on release: a turn must be quick.
       onPointerDown={(e) => {
         e.preventDefault();
-        unlockSnakeSound();
-        onTurn(dir);
+            onTurn(dir);
       }}
       // Keyboard (Enter or Space on the button).
       onClick={(e) => e.detail === 0 && onTurn(dir)}

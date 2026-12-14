@@ -11,6 +11,38 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Added
 
+- Sudoku: single-player, on the device only, with four levels (easy,
+  medium, hard, master) and puzzles made on the spot with a unique
+  solution. Highlights for row, column, box and equal numbers; pencil
+  mode for notes, cleared by themselves when a number is placed; the game
+  ends at the 5th mistake (easy, medium) or the 3rd (hard, master); a
+  hint that reveals a cell, earned by completing a 3×3 box. Timer with
+  the best time of each level, and the game in progress is saved. No
+  points by itself, but its own missions: games played and solved, play
+  time, numbers found and a solve within a time for each level.
+- Sound: real recordings (public domain), with a tick on the buttons, a
+  chime when your turn starts, a jingle when a game ends and the moves
+  of every game (cards, discs, die, letters, puck, shots at sea…).
+  Optional background music. An "Audio" section in the profile turns
+  effects and music on or off, with their volume, and a speaker in the
+  top bar mutes everything.
+- Single-player missions: a new **Single-player** tab in the profile's
+  missions, with permanent milestones for Snake (games, play time, fruits
+  eaten in total and in one game, also at hard speed), worth 10 to 150
+  bonus points by difficulty. Games played offline count once the
+  connection is back.
+
+### Changed
+
+- Snake: from the 25th fruit eaten the walls are no longer deadly, the
+  snake goes through them and comes back in on the opposite side; from
+  then on you lose only by hitting its own body. No notice appears: the
+  frame of the arena slowly turns dashed.
+
+## [0.2.0] - 2026-12-14
+
+### Added
+
 - Snake: the first single-player game, on the device only. Watercolor
   arena with up to three fruits at a time (cherry, red apple, green apple,
   strawberry, banana); classic speed that grows with every fruit, or fixed
@@ -78,10 +110,17 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Changed
 
+- Battaglia Navale: easier fleet placement. Ships can be dragged onto
+  the sea and moved by dragging; a double tap (or double click) on a ship,
+  or the orientation button after selecting it, rotates it, even once
+  placed. A ship that doesn't fit slides to the nearest free spot or, if
+  there is none, shakes with a red outline. The selected ship is outlined
+  on the grid. With a keyboard, the arrows move a ship and R rotates it.
 - Battaglia Navale: watercolor restyle. Aqua sea washes with ink grid
   lines in a rose (enemy sea) or lavender (your fleet) brushed frame,
   sandy islands with shrubs, ships painted in slate, cream and coral,
-  coral brush crosses on hits and soft blue-grey drops on misses.
+  coral brush crosses on hits and soft blue-grey drops on misses. New
+  cover illustration in the catalog and on the game page.
 - Profile: the Missions and Avatar sections fold under their title, and
   stay as you left them on your next visit.
 - Profile: unlocked avatars keep showing how they were unlocked.
@@ -238,5 +277,6 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - In Rubamazzo the hand and the table keep their height when they empty,
   so the layout no longer jumps.
 
-[unreleased]: https://github.com/LukeSavefrogs/true-games/compare/v0.1.0...HEAD
+[unreleased]: https://github.com/LukeSavefrogs/true-games/compare/v0.2.0...HEAD
+[0.2.0]: https://github.com/LukeSavefrogs/true-games/compare/v0.1.0...v0.2.0
 [0.1.0]: https://github.com/LukeSavefrogs/true-games/releases/tag/v0.1.0

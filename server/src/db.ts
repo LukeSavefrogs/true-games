@@ -11,9 +11,11 @@ import pg from 'pg';
 import {
   dayOf,
   evaluateMissions,
+  fitSoloBudget,
   isDailyId,
   levelFor,
   msg,
+  SOLO_MAX_SECONDS,
   type Account,
   type CatalogPrefs,
   type Lang,
@@ -22,6 +24,7 @@ import {
   type Outcome,
   type PlayerId,
   type PlayerStats,
+  type SoloResult,
   type Progress,
   type StatLine,
   type UserCard,
@@ -86,7 +89,7 @@ export function connect(
 
 const conn = connect();
 const { db } = conn;
-const { players, results, users, sessions, favorites, friendships, missionRewards } = conn.tables;
+const { players, results, soloResults, users, sessions, favorites, friendships, missionRewards } = conn.tables;
 
 /** UTC date and time in SQLite format (`YYYY-MM-DD HH:MM:SS`), the same for all databases. */
 const now = () => new Date().toISOString().replace('T', ' ').slice(0, 19);
@@ -264,6 +267,38 @@ export async function playerProgress(id: PlayerId): Promise<Progress> {
 
 // --- Missions ---
 
+/** Real time (seconds) granted to a player's first single-player games. */
+const FIRST_SOLO_BUDGET = SOLO_MAX_SECONDS;
+/** Clock drift and network delays allowed between two sends. */
+const SOLO_SLACK = 60;
+
+/**
+ * Saves finished single-player games (once per id), first making sure the
+ * player exists. Their play time can't add up to more than the real time
+ * since the player's previous games reached the server: the ones beyond it
+ * are refused. `added` is how many weren't saved before.
+ */
+export async function recordSolo(id: PlayerId, name: string, games: readonly SoloResult[]) {
+  const playedAt = now();
+  const [last] = await db
+    .select({ at: sql<string | null>`MAX(${soloResults.playedAt})` })
+    .from(soloResults)
+    .where(eq(soloResults.playerId, id));
+  const budget = last?.at ? (Date.parse(`${playedAt.replace(' ', 'T')}Z`) - Date.parse(`${last.at.replace(' ', 'T')}Z`)) / 1000 : FIRST_SOLO_BUDGET;
+  const { accepted, rejected } = fitSoloBudget(games, budget + SOLO_SLACK);
+  let added = 0;
+  if (accepted.length > 0) {
+    await db.insert(players).values({ id, name, createdAt: playedAt }).onConflictDoNothing({ target: players.id });
+    const rows = await db
+      .insert(soloResults)
+      .values(accepted.map((g) => ({ ...g, playerId: id, playedAt })))
+      .onConflictDoNothing()
+      .returning({ id: soloResults.id });
+    added = rows.length;
+  }
+  return { saved: accepted.map((g) => g.id), refused: rejected.map((g) => g.id), added, playedAt };
+}
+
 /**
  * Evaluates the player's missions on `day` (UTC, `YYYY-MM-DD`) and records
  * the newly completed ones with their bonus. Returns all the missions and
@@ -274,6 +309,17 @@ export async function syncMissions(id: PlayerId, day = dayOf(new Date())): Promi
     .select({ gameId: results.gameId, outcome: results.outcome, seconds: results.seconds, playedAt: results.playedAt })
     .from(results)
     .where(eq(results.playerId, id));
+  const solo = await db
+    .select({
+      gameId: soloResults.gameId,
+      level: soloResults.level,
+      won: soloResults.won,
+      score: soloResults.score,
+      seconds: soloResults.seconds,
+      playedAt: soloResults.playedAt,
+    })
+    .from(soloResults)
+    .where(eq(soloResults.playerId, id));
   const ledger = await db
     .select({ missionId: missionRewards.missionId })
     .from(missionRewards)
@@ -282,7 +328,7 @@ export async function syncMissions(id: PlayerId, day = dayOf(new Date())): Promi
   const today = `daily:${day}:`;
   const pastDailies = ledger.filter((r) => isDailyId(r.missionId) && !r.missionId.startsWith(today)).length;
 
-  const missions = evaluateMissions(records, pastDailies, day);
+  const missions = evaluateMissions(records, pastDailies, day, solo);
   const fresh = missions.filter((m) => m.done && !recorded.has(m.id));
   if (fresh.length > 0) {
     const completedAt = now();

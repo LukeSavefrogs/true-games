@@ -11,6 +11,40 @@ e questo progetto segue il [Versionamento Semantico](https://semver.org/lang/it/
 
 ### Aggiunto
 
+- Sudoku: per un giocatore, solo sul dispositivo, con quattro livelli
+  (facile, medio, difficile, master) e schemi creati al momento con
+  soluzione unica. Evidenziazione di riga, colonna, riquadro e numeri
+  uguali; modalità matita per gli appunti, che spariscono da soli quando
+  si inserisce un numero; la partita finisce al 5° errore (facile, medio)
+  o al 3° (difficile, master); un aiuto che rivela una casella,
+  guadagnato completando un riquadro 3×3. Cronometro con il tempo
+  migliore di ogni livello, e la partita in corso resta salvata. Nessun
+  punto di per sé, ma missioni proprie: partite giocate e risolte, tempo
+  di gioco, numeri trovati e una soluzione entro un tempo per ogni
+  livello.
+- Audio: registrazioni reali (di pubblico dominio), con un tic sui
+  pulsanti, un rintocco quando inizia il tuo turno, un jingle a fine
+  partita e le mosse di ogni gioco (carte, pedine, dado, lettere,
+  dischetto, colpi in mare…). Musica di sottofondo facoltativa. Una
+  sezione "Audio" nel profilo attiva o disattiva effetti e musica, con
+  il loro volume, e un altoparlante nella barra in alto silenzia tutto.
+- Missioni in singolo: nuova scheda **In singolo** nelle missioni del
+  profilo, con traguardi permanenti per Snake (partite, tempo di gioco,
+  frutti mangiati in totale e in una partita, anche a velocità difficile),
+  che valgono da 10 a 150 punti extra secondo la difficoltà. Le partite
+  giocate offline contano appena torna la connessione.
+
+### Modificato
+
+- Snake: dal 25° frutto mangiato i muri non sono più letali, il
+  serpente li attraversa e rientra dal lato opposto; da lì si perde solo
+  urtando il proprio corpo. Nessun avviso: la cornice dell'arena
+  diventa piano piano tratteggiata.
+
+## [0.2.0] - 2026-12-14
+
+### Aggiunto
+
 - Snake: il primo gioco per un giocatore, solo sul dispositivo. Arena ad
   acquerello con al massimo tre frutti alla volta (ciliegia, mela rossa,
   mela verde, fragola, banana); velocità classica che cresce a ogni frutto,
@@ -82,11 +116,19 @@ e questo progetto segue il [Versionamento Semantico](https://semver.org/lang/it/
 
 ### Modificato
 
+- Battaglia Navale: schieramento della flotta più comodo. Le navi si
+  possono trascinare sul mare e spostare trascinandole; un doppio tocco (o
+  doppio clic) su una nave, o il pulsante dell'orientamento dopo averla
+  scelta, la ruota anche quando è già sulla griglia. Una nave che non ci
+  sta scivola nel posto libero più vicino o, se non c'è, trema con un bordo
+  rosso. La nave scelta è evidenziata sulla griglia. Da tastiera, le
+  frecce spostano una nave e R la ruota.
 - Battaglia Navale: nuova grafica ad acquerello. Mare con velature
   azzurre e righe a inchiostro in una cornice dipinta rosa antico (mare
   avversario) o lavanda (la tua flotta), isole di sabbia con cespugli,
   navi in grigio ardesia, crema e corallo, croci a pennello color corallo
-  sui colpi a segno e gocce grigio-azzurre sui colpi in acqua.
+  sui colpi a segno e gocce grigio-azzurre sui colpi in acqua. Nuova
+  illustrazione di copertina nel catalogo e nella pagina del gioco.
 - Profilo: le sezioni Missioni e Avatar si chiudono sotto il loro titolo e
   restano come le hai lasciate alla visita successiva.
 - Profilo: gli avatar sbloccati continuano a mostrare come sono stati
@@ -263,5 +305,6 @@ e questo progetto segue il [Versionamento Semantico](https://semver.org/lang/it/
 - Nel Rubamazzo la mano e il tavolo mantengono la loro altezza quando si
   svuotano, così la disposizione non salta più.
 
-[unreleased]: https://github.com/LukeSavefrogs/true-games/compare/v0.1.0...HEAD
+[unreleased]: https://github.com/LukeSavefrogs/true-games/compare/v0.2.0...HEAD
+[0.2.0]: https://github.com/LukeSavefrogs/true-games/compare/v0.1.0...v0.2.0
 [0.1.0]: https://github.com/LukeSavefrogs/true-games/releases/tag/v0.1.0

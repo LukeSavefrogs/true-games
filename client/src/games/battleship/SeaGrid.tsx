@@ -9,8 +9,8 @@ export const cellName = (cell: number) => `${COLS[cell % N]}${Math.floor(cell / 
 
 interface Props {
   land: boolean[];
-  /** Ships to draw (the sunk ones are marked). */
-  ships: readonly Pick<BattleshipSeaShip, 'cells' | 'sunk' | 'index'>[];
+  /** Ships to draw (the sunk ones are marked), with an optional extra class (e.g. "selected"). */
+  ships: readonly (Pick<BattleshipSeaShip, 'cells' | 'sunk' | 'index'> & { mark?: string })[];
   shots: readonly { cell: number; hit: boolean }[];
   /** Cells of the ship being placed, valid or not. */
   preview?: { cells: number[]; ok: boolean } | null;
@@ -108,6 +108,7 @@ export function SeaGrid({ land, ships, shots, preview, last, onCell, canTap, onH
           const cls = [
             'bs-cell',
             shore ? `land ${shore.sides}` : 'sea',
+            ship ? 'occupied' : '',
             shot === false ? 'miss' : '',
             previewAt.has(cell) ? (preview!.ok ? 'preview' : 'preview bad') : '',
             cell === last && shot === false ? 'last' : '',
@@ -133,6 +134,7 @@ export function SeaGrid({ land, ships, shots, preview, last, onCell, canTap, onH
               className={cls}
               style={style}
               aria-label={aria}
+              data-cell={cell}
               disabled={canTap ? !canTap(cell) : false}
               onClick={() => onCell(cell)}
               onMouseEnter={() => onHover?.(cell)}
@@ -145,7 +147,7 @@ export function SeaGrid({ land, ships, shots, preview, last, onCell, canTap, onH
       {ships.map((ship) => {
         const vertical = ship.cells.length > 1 && ship.cells[1] - ship.cells[0] === N;
         return (
-          <span key={ship.cells[0]} className={`bs-ship-wrap ${ship.sunk ? 'sunk' : ''}`} style={at(ship.cells[0], ship.cells.length, vertical)}>
+          <span key={ship.cells[0]} className={`bs-ship-wrap ${ship.sunk ? 'sunk' : ''} ${ship.mark ?? ''}`} style={at(ship.cells[0], ship.cells.length, vertical)}>
             <ShipShape index={ship.index} size={ship.cells.length} vertical={vertical} />
           </span>
         );
