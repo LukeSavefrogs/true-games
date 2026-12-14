@@ -76,6 +76,10 @@ y este proyecto sigue el [Versionado Semántico](https://semver.org/lang/es/spec
 
 ### Cambiado
 
+- Una partida de Sudoku o Solitario dejada a medias termina como perdida
+  al jugar a otro juego (tras pedirte confirmación), y cuenta enseguida
+  para las misiones: si no,
+  retomada mucho después, podía ser rechazada y su victoria no contar.
 - Snake: desde la 20.ª fruta comida los muros ya no son mortales, la
   serpiente los atraviesa y vuelve a entrar por el lado opuesto; desde
   ahí solo se pierde chocando con su propio cuerpo. Ningún aviso: el
