@@ -76,8 +76,8 @@ export function SnakeRules() {
           <p>
             <Trans>
               Ogni frutto vale un punto: se ne mangi più del tuo <b>record</b>, il nuovo record resta salvato su questo
-              dispositivo. È un gioco per un giocatore: le partite non danno punti in classifica, che si guadagnano solo
-              con le missioni.
+              dispositivo. È un gioco per un giocatore: le partite non danno punti in classifica, ma fanno avanzare le
+              missioni in singolo del profilo, che danno punti extra.
             </Trans>
           </p>
         </>
