@@ -1,5 +1,7 @@
 # Production: a single container serving the PWA and the game server
 FROM node:26-alpine AS build
+# git: the build reads from the history when each game was added.
+RUN apk add --no-cache git
 WORKDIR /app
 COPY package.json package-lock.json ./
 COPY shared/package.json shared/
@@ -11,7 +13,7 @@ COPY . .
 ARG VITE_TURN_GAP_MS
 # Idle time before "Tocca a te", in milliseconds (empty: default).
 ARG VITE_TURN_REMINDER_MS
-RUN npm run build -w client
+RUN npm run build -w client && rm -rf .git
 
 FROM node:26-alpine
 WORKDIR /app
