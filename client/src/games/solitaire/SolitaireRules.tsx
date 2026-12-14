@@ -141,7 +141,7 @@ export function SolitaireRules() {
             </li>
             <li>
               <Trans>
-                <b>Tempo libero</b>: se non trovi più mosse premi «Non ho più mosse». L'avversario ha ancora {grace} minuti
+                <b>Tempo libero</b>: se non trovi più mosse premi «Non ho più mosse» (vale solo se davvero non ce ne sono più). L'avversario ha ancora {grace} minuti
                 per completare le scale; poi, o se anche l'avversario si ferma, vince chi ha più carte sulle scale (a parità, il
                 punteggio più alto).
               </Trans>

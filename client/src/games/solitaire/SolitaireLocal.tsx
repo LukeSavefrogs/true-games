@@ -3,7 +3,6 @@ import { msg, t } from '@lingui/core/macro';
 import {
   defaultOptions,
   solCpuMove,
-  solHide,
   solitaire,
   solitaireSetup,
   solitaireView,
@@ -70,9 +69,18 @@ function SolitaireCpuGame({ options, level, onChange }: GameProps) {
   const result = solitaire.result(state);
   const names: Record<string, string> = { tu: t`Tu`, cpu: 'CPU' };
 
+  const [error, setError] = useState<string | null>(null);
+
   function play(move: SolMove) {
-    const check = solitaire.checkMove(state, move, 'tu');
-    if (check.ok) setState(solitaire.applyMove(state, check.move, 'tu'));
+    // Your own board can't change in between, so `state` is enough to check (e.g. "Non ho più mosse" refused).
+    const refused = solitaire.checkMove(state, move, 'tu');
+    setError(refused.ok ? null : refused.error);
+    if (!refused.ok) return;
+    // Applied to the latest state: the computer may have just moved.
+    setState((s) => {
+      const check = solitaire.checkMove(s, move, 'tu');
+      return check.ok ? solitaire.applyMove(s, check.move, 'tu') : s;
+    });
   }
 
   // The computer plays its own board at its pace, whatever you do on yours.
@@ -83,7 +91,7 @@ function SolitaireCpuGame({ options, level, onChange }: GameProps) {
     const timer = setTimeout(() => {
       setState((s) => {
         if (s.winners !== null) return s;
-        const check = solitaire.checkMove(s, solCpuMove(solHide(s.boards[1].board), level), 'cpu');
+        const check = solitaire.checkMove(s, solCpuMove(s.boards[1].board, level), 'cpu');
         return check.ok ? solitaire.applyMove(s, check.move, 'cpu') : s;
       });
     }, pause);
@@ -131,6 +139,7 @@ function SolitaireCpuGame({ options, level, onChange }: GameProps) {
           </div>
         }
       />
+      {error && !result && <p className="error">{tr(error)}</p>}
       {result && <LocalEnd result={result} name={(id) => names[id]} you="tu" onRematch={rematch} />}
       <button className="btn" onClick={onChange}>
         {t`Cambia opzioni`}

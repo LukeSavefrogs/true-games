@@ -67,14 +67,65 @@ function pileAt(x: number, y: number): SolPile | null {
   return null;
 }
 
-/** Your board (stock, waste, foundations, tableau), the race and the quick commands. */
+/** The race at the top, then your board (spectators see only the race: the boards would give the deal away). */
 export function SolitaireTable({ view, name, tagYou = false, disabled, onMove, tick, extra }: Props) {
-  const b = view.board;
+  const timeLeft = useCountdown(view.timeLeft, tick);
+  const me = Math.max(0, view.me);
+  const other = 1 - me;
+  const label = (i: number) => {
+    const id = view.players[i];
+    return tagYou && i === view.me ? t`${ph({ name: name(id) })} (tu)` : name(id);
+  };
+  return (
+    <div className="sol-area">
+      <div className="sol-race" aria-label={t`Avanzamento`}>
+        {[me, other].map((i) => {
+          const p = view.progress[i];
+          return (
+            <div key={i} className={`sol-racer ${i === me && view.me >= 0 ? 'you' : ''} ${view.winners?.includes(i) ? 'won' : ''}`}>
+              <span className="sol-racer-name">
+                {label(i)}
+                {p.stuck && <Flag size={14} aria-label={t`Senza mosse`} />}
+              </span>
+              <span className="sol-bar" role="progressbar" aria-valuemin={0} aria-valuemax={SOL_CARDS} aria-valuenow={p.foundations}>
+                <span style={{ width: `${(p.foundations / SOL_CARDS) * 100}%` }} />
+              </span>
+              <span className="sol-racer-stats">
+                <b>{p.foundations}</b>/{SOL_CARDS} · {plural(p.score, { one: '# punto', other: '# punti' })}
+              </span>
+            </div>
+          );
+        })}
+      </div>
+      {extra}
+      <p className="status with-icon sol-status">
+        {view.draw === 1 ? t`Pescata: 1 carta` : t`Pescata: 3 carte`}
+        <TimerChip seconds={timeLeft} label={view.minutes !== null ? t`Tempo rimasto` : t`Tempo per completare le scale`} />
+      </p>
+
+      {view.board ? (
+        <SolitaireBoard view={view} board={view.board} name={name} disabled={disabled} onMove={onMove} />
+      ) : (
+        <p className="sol-notice">{t`Le carte dei giocatori restano nascoste a chi guarda: segui la gara dalle barre.`}</p>
+      )}
+    </div>
+  );
+}
+
+interface BoardProps {
+  view: SolitaireView;
+  board: SolBoard;
+  name: (id: PlayerId) => string;
+  disabled: boolean;
+  onMove: (move: SolMove) => void;
+}
+
+/** Your board (stock, waste, foundations, tableau) and the quick commands. */
+function SolitaireBoard({ view, board: b, name, disabled, onMove }: BoardProps) {
   const [picked, setPicked] = useState<Pick | null>(null);
   const [drag, setDrag] = useState<Drag | null>(null);
   const press = useRef<(Pick & { x: number; y: number; id: number; offX: number; offY: number; moved: boolean }) | null>(null);
   const lastTap = useRef<{ key: string; at: number } | null>(null);
-  const timeLeft = useCountdown(view.timeLeft, tick);
   const over = view.winners !== null;
   const locked = disabled || over;
 
@@ -178,12 +229,7 @@ export function SolitaireTable({ view, name, tagYou = false, disabled, onMove, t
   const dragging = (from: SolPile, index: number, length: number) =>
     drag !== null && drag.from === from && index >= length - drag.count;
 
-  const me = Math.max(0, view.me);
-  const other = 1 - me;
-  const label = (i: number) => {
-    const id = view.players[i];
-    return tagYou && i === view.me ? t`${ph({ name: name(id) })} (tu)` : name(id);
-  };
+  const other = 1 - Math.max(0, view.me);
   const wasteShown = b.waste.slice(-view.draw);
   const upGap = (n: number) => (n > 9 ? 0.22 : 0.3);
 
@@ -194,32 +240,7 @@ export function SolitaireTable({ view, name, tagYou = false, disabled, onMove, t
   }
 
   return (
-    <div className="sol-area">
-      <div className="sol-race" aria-label={t`Avanzamento`}>
-        {[me, other].map((i) => {
-          const p = view.progress[i];
-          return (
-            <div key={i} className={`sol-racer ${i === me && view.me >= 0 ? 'you' : ''} ${view.winners?.includes(i) ? 'won' : ''}`}>
-              <span className="sol-racer-name">
-                {label(i)}
-                {p.stuck && <Flag size={14} aria-label={t`Senza mosse`} />}
-              </span>
-              <span className="sol-bar" role="progressbar" aria-valuemin={0} aria-valuemax={SOL_CARDS} aria-valuenow={p.foundations}>
-                <span style={{ width: `${(p.foundations / SOL_CARDS) * 100}%` }} />
-              </span>
-              <span className="sol-racer-stats">
-                <b>{p.foundations}</b>/{SOL_CARDS} · {plural(p.score, { one: '# punto', other: '# punti' })}
-              </span>
-            </div>
-          );
-        })}
-      </div>
-      {extra}
-      <p className="status with-icon sol-status">
-        {view.draw === 1 ? t`Pescata: 1 carta` : t`Pescata: 3 carte`}
-        <TimerChip seconds={timeLeft} label={view.minutes !== null ? t`Tempo rimasto` : t`Tempo per completare le scale`} />
-      </p>
-
+    <>
       <div className={`sol-table ${locked ? 'locked' : ''}`}>
         <div className="sol-top">
           <button
@@ -329,6 +350,6 @@ export function SolitaireTable({ view, name, tagYou = false, disabled, onMove, t
           ))}
         </div>
       )}
-    </div>
+    </>
   );
 }
