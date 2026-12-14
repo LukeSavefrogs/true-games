@@ -73,7 +73,7 @@ export function BattleshipRules() {
             <li>
               <Trans>
                 <b>Nascondi le navi rimaste</b>: di solito si vede quali navi dell'avversario sono ancora a galla; con
-                questa regola si vede solo quante sono.
+                questa regola si vede solo quante sono, e quando una nave affonda non si sa quale.
               </Trans>
             </li>
             <li>

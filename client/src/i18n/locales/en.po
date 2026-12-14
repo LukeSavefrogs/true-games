@@ -546,7 +546,7 @@ msgid "L'avversario vede solo quante navi ti restano, non quanto sono grandi."
 msgstr "Your opponent only sees how many ships you have left, not how big they are."
 
 #. js-lingui-explicit-id
-#: ../shared/src/games/battleship.ts:297
+#: ../shared/src/games/battleship.ts:300
 #: ../shared/src/games/briscola.ts:146
 #: ../shared/src/games/forza4.ts:248
 #: ../shared/src/games/hangman.ts:248
@@ -562,29 +562,29 @@ msgid "La partita è finita"
 msgstr "The game is over"
 
 #. js-lingui-explicit-id
-#: ../shared/src/games/battleship.ts:299
+#: ../shared/src/games/battleship.ts:302
 #: ../shared/src/games/hangman.ts:250
 #: ../shared/src/games/rps.ts:192
 msgid "Non sei in questa partita"
 msgstr "You're not in this game"
 
 #. js-lingui-explicit-id
-#: ../shared/src/games/battleship.ts:303
+#: ../shared/src/games/battleship.ts:306
 msgid "Hai già schierato la flotta"
 msgstr "You have already deployed your fleet"
 
 #. js-lingui-explicit-id
-#: ../shared/src/games/battleship.ts:304
+#: ../shared/src/games/battleship.ts:307
 msgid "Prima schiera la flotta"
 msgstr "Deploy your fleet first"
 
 #. js-lingui-explicit-id
-#: ../shared/src/games/battleship.ts:309
+#: ../shared/src/games/battleship.ts:312
 msgid "Posizione delle navi non valida"
 msgstr "Invalid ship placement"
 
 #. js-lingui-explicit-id
-#: ../shared/src/games/battleship.ts:312
+#: ../shared/src/games/battleship.ts:315
 #: ../shared/src/games/briscola.ts:147
 #: ../shared/src/games/forza4.ts:249
 #: ../shared/src/games/kaboo.ts:380
@@ -598,7 +598,7 @@ msgid "Non è il tuo turno"
 msgstr "It's not your turn"
 
 #. js-lingui-explicit-id
-#: ../shared/src/games/battleship.ts:315
+#: ../shared/src/games/battleship.ts:318
 #: ../shared/src/games/briscola.ts:149
 #: ../shared/src/games/forza4.ts:254
 #: ../shared/src/games/hangman.ts:256
@@ -618,12 +618,12 @@ msgid "Mossa non valida"
 msgstr "Invalid move"
 
 #. js-lingui-explicit-id
-#: ../shared/src/games/battleship.ts:317
+#: ../shared/src/games/battleship.ts:320
 msgid "Non si può sparare sulla terraferma"
 msgstr "You can't fire on land"
 
 #. js-lingui-explicit-id
-#: ../shared/src/games/battleship.ts:318
+#: ../shared/src/games/battleship.ts:321
 msgid "Hai già sparato qui"
 msgstr "You have already fired here"
 
@@ -1990,7 +1990,7 @@ msgid "Tocca a te"
 msgstr "Your turn"
 
 #: src/components/TurnBanner.tsx:54
-#: src/games/battleship/BattleshipTable.tsx:93
+#: src/games/battleship/BattleshipTable.tsx:96
 #: src/games/forza4/Forza4Table.tsx:56
 #: src/games/memory/MemoryTable.tsx:58
 msgid "Tocca a {name}"
@@ -2270,8 +2270,8 @@ msgid "<0>Tiro extra su colpo a segno</0> (attivo di base): chi colpisce una nav
 msgstr "<0>Extra shot on a hit</0> (on by default): whoever hits a ship fires again, until they miss. When it's off, players fire one shot each."
 
 #: src/games/battleship/BattleshipRules.tsx:74
-msgid "<0>Nascondi le navi rimaste</0>: di solito si vede quali navi dell'avversario sono ancora a galla; con questa regola si vede solo quante sono."
-msgstr "<0>Hide the remaining ships</0>: usually you see which enemy ships are still afloat; with this rule you only see how many."
+msgid "<0>Nascondi le navi rimaste</0>: di solito si vede quali navi dell'avversario sono ancora a galla; con questa regola si vede solo quante sono, e quando una nave affonda non si sa quale."
+msgstr "<0>Hide the remaining ships</0>: usually you see which enemy ships are still afloat; with this rule you only see how many, and when a ship sinks you don't know which one."
 
 #: src/games/battleship/BattleshipRules.tsx:80
 msgid "<0>Tempo</0>: senza limiti, oppure pochi secondi per ogni tiro. Se finiscono, si spara in una casella a caso; anche per schierare la flotta ci sono {placeSeconds} secondi, poi le navi vengono messe a caso."
@@ -2309,48 +2309,52 @@ msgstr "{name} is deploying their fleet…"
 msgid "I giocatori stanno schierando la flotta…"
 msgstr "The players are deploying their fleets…"
 
+#: src/games/battleship/BattleshipTable.tsx:81
+msgid "Colpita e affondata!"
+msgstr "Hit and sunk!"
+
 #. placeholder {0}: last.sunk
-#: src/games/battleship/BattleshipTable.tsx:80
+#: src/games/battleship/BattleshipTable.tsx:83
 msgid "{0, plural, one {Colpita e affondata! (nave da # casella)} other {Colpita e affondata! (nave da # caselle)}}"
 msgstr "{0, plural, one {Hit and sunk! (# cell ship)} other {Hit and sunk! (# cell ship)}}"
 
-#: src/games/battleship/BattleshipTable.tsx:82
+#: src/games/battleship/BattleshipTable.tsx:85
 msgid "Colpito!"
 msgstr "Hit!"
 
-#: src/games/battleship/BattleshipTable.tsx:83
+#: src/games/battleship/BattleshipTable.tsx:86
 msgid "Acqua."
 msgstr "Miss."
 
-#: src/games/battleship/BattleshipTable.tsx:84
+#: src/games/battleship/BattleshipTable.tsx:87
 msgid "Tempo scaduto: {name} spara a caso in {where}. {what}"
 msgstr "Time's up: {name} fires at random at {where}. {what}"
 
-#: src/games/battleship/BattleshipTable.tsx:84
+#: src/games/battleship/BattleshipTable.tsx:87
 msgid "{name} spara in {where}: {what}"
 msgstr "{name} fires at {where}: {what}"
 
-#: src/games/battleship/BattleshipTable.tsx:93
+#: src/games/battleship/BattleshipTable.tsx:96
 msgid "Tocca a te: spara!"
 msgstr "Your turn: fire!"
 
-#: src/games/battleship/BattleshipTable.tsx:94
+#: src/games/battleship/BattleshipTable.tsx:97
 msgid "Tempo per il tiro"
 msgstr "Time for the shot"
 
-#: src/games/battleship/BattleshipTable.tsx:102
-#: src/games/battleship/BattleshipTable.tsx:110
+#: src/games/battleship/BattleshipTable.tsx:105
+#: src/games/battleship/BattleshipTable.tsx:113
 msgid "Mare avversario"
 msgstr "Enemy sea"
 
-#: src/games/battleship/BattleshipTable.tsx:102
-#: src/games/battleship/BattleshipTable.tsx:116
-#: src/games/battleship/BattleshipTable.tsx:122
+#: src/games/battleship/BattleshipTable.tsx:105
+#: src/games/battleship/BattleshipTable.tsx:119
+#: src/games/battleship/BattleshipTable.tsx:125
 msgid "Mare di {name}"
 msgstr "{name}'s sea"
 
-#: src/games/battleship/BattleshipTable.tsx:116
-#: src/games/battleship/BattleshipTable.tsx:122
+#: src/games/battleship/BattleshipTable.tsx:119
+#: src/games/battleship/BattleshipTable.tsx:125
 msgid "La tua flotta"
 msgstr "Your fleet"
 
