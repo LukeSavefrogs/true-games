@@ -11,6 +11,11 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Added
 
+- Snake: its own missions, apart from the profile's and with no points
+  (games played, fruits in total and in one game, surviving 2 minutes,
+  30 fruits at the hard speed…), each unlocking a skin for the snake.
+  Ten skins to win (Coral, Ocean, Lavender, Bee, Tiger, Starry night,
+  Dragon, Ghost, Rainbow, Gold), picked from the new "Skin" button.
 - Titles and avatar frames unlocked at levels 5, 10, 25, 50, 100, 250,
   500, 1000, 2500 and 5000, showier as the level grows. Pick any unlocked
   title and frame in the profile: they show in the profile, in the

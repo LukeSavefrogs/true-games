@@ -11,6 +11,12 @@ e questo progetto segue il [Versionamento Semantico](https://semver.org/lang/it/
 
 ### Aggiunto
 
+- Snake: missioni proprie, separate da quelle del profilo e senza punti
+  (partite giocate, frutti in totale e in una partita, resistere 2
+  minuti, 30 frutti alla velocità difficile…), ognuna sblocca una skin
+  per il serpente. Dieci skin da conquistare (Corallo, Oceano, Lavanda,
+  Ape, Tigre, Notte stellata, Drago, Fantasma, Arcobaleno, Oro), da
+  scegliere con il nuovo pulsante "Skin".
 - Titoli e cornici per l'avatar sbloccati ai livelli 5, 10, 25, 50, 100,
   250, 500, 1000, 2500 e 5000, più vistosi man mano che il livello sale.
   Nel profilo scegli qualsiasi titolo e cornice sbloccati: compaiono nel

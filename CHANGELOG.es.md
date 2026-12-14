@@ -11,6 +11,12 @@ y este proyecto sigue el [Versionado Semántico](https://semver.org/lang/es/spec
 
 ### Añadido
 
+- Snake: misiones propias, aparte de las del perfil y sin puntos
+  (partidas jugadas, frutas en total y en una partida, aguantar 2
+  minutos, 30 frutas a velocidad difícil…), cada una desbloquea un
+  aspecto para la serpiente. Diez aspectos por ganar (Coral, Océano,
+  Lavanda, Abeja, Tigre, Noche estrellada, Dragón, Fantasma, Arcoíris,
+  Oro), que se eligen con el nuevo botón "Aspectos".
 - Títulos y marcos para el avatar desbloqueados en los niveles 5, 10, 25,
   50, 100, 250, 500, 1000, 2500 y 5000, más vistosos a medida que sube el
   nivel. En el perfil eliges cualquier título y marco desbloqueados:
