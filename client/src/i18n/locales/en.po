@@ -588,6 +588,7 @@ msgstr "Watercolor"
 #: ../shared/src/games/airhockey.ts:309
 #: ../shared/src/games/battleship.ts:300
 #: ../shared/src/games/briscola.ts:146
+#: ../shared/src/games/farkle.ts:284
 #: ../shared/src/games/forza4.ts:248
 #: ../shared/src/games/hangman.ts:248
 #: ../shared/src/games/kaboo.ts:353
@@ -613,6 +614,8 @@ msgstr "You're not in this game"
 #: ../shared/src/games/airhockey.ts:313
 #: ../shared/src/games/battleship.ts:318
 #: ../shared/src/games/briscola.ts:149
+#: ../shared/src/games/farkle.ts:286
+#: ../shared/src/games/farkle.ts:292
 #: ../shared/src/games/forza4.ts:254
 #: ../shared/src/games/hangman.ts:256
 #: ../shared/src/games/kaboo.ts:356
@@ -662,6 +665,7 @@ msgstr "Map"
 
 #. js-lingui-explicit-id
 #: ../shared/src/games/battleship.ts:94
+#: ../shared/src/games/farkle.ts:32
 #: ../shared/src/games/forza4.ts:41
 #: ../shared/src/games/hangman.ts:48
 #: ../shared/src/games/kaboo.ts:64
@@ -672,6 +676,7 @@ msgstr "Time"
 
 #. js-lingui-explicit-id
 #: ../shared/src/games/battleship.ts:97
+#: ../shared/src/games/farkle.ts:35
 #: ../shared/src/games/forza4.ts:44
 #: ../shared/src/games/hangman.ts:52
 #: ../shared/src/games/kaboo.ts:67
@@ -728,6 +733,7 @@ msgstr "Invalid ship placement"
 #. js-lingui-explicit-id
 #: ../shared/src/games/battleship.ts:315
 #: ../shared/src/games/briscola.ts:147
+#: ../shared/src/games/farkle.ts:285
 #: ../shared/src/games/forza4.ts:249
 #: ../shared/src/games/kaboo.ts:380
 #: ../shared/src/games/ludo.ts:112
@@ -784,10 +790,56 @@ msgid "Non hai questa carta"
 msgstr "You don't have this card"
 
 #. js-lingui-explicit-id
+#: ../shared/src/games/farkle.ts:23
 #: ../shared/src/games/forza4.ts:21
 #: ../shared/src/games/hangman.ts:68
 msgid "Modalità"
 msgstr "Mode"
+
+#. js-lingui-explicit-id
+#: ../shared/src/games/farkle.ts:26
+msgid "Rapida: 4.000 punti"
+msgstr "Quick: 4,000 points"
+
+#. js-lingui-explicit-id
+#: ../shared/src/games/farkle.ts:27
+msgid "Classica: 10.000 punti, ingresso a 500"
+msgstr "Classic: 10,000 points, 500 to get on the board"
+
+#. js-lingui-explicit-id
+#: ../shared/src/games/farkle.ts:36
+msgid "A tempo: 20 secondi per ogni lancio"
+msgstr "Timed: 20 seconds per roll"
+
+#. js-lingui-explicit-id
+#: ../shared/src/games/farkle.ts:37
+msgid "A tempo: 40 secondi per ogni lancio"
+msgstr "Timed: 40 seconds per roll"
+
+#. js-lingui-explicit-id
+#: ../shared/src/games/farkle.ts:289
+msgid "Prima metti da parte dei dadi"
+msgstr "Set some dice aside first"
+
+#. js-lingui-explicit-id
+#: ../shared/src/games/farkle.ts:293
+msgid "Prima tira i dadi"
+msgstr "Roll the dice first"
+
+#. js-lingui-explicit-id
+#: ../shared/src/games/farkle.ts:301
+msgid "Scegli almeno un dado"
+msgstr "Choose at least one die"
+
+#. js-lingui-explicit-id
+#: ../shared/src/games/farkle.ts:304
+msgid "Ogni dado messo da parte deve fare punti"
+msgstr "Every die you set aside must score"
+
+#. js-lingui-explicit-id
+#: ../shared/src/games/farkle.ts:306
+msgid "Per entrare in gioco servono almeno 500 punti in un turno"
+msgstr "You need at least 500 points in one turn to get on the board"
 
 #. js-lingui-explicit-id
 #: ../shared/src/games/forza4.ts:24
@@ -2531,6 +2583,7 @@ msgstr "Complete a mission"
 
 #: src/games/airhockey/AirHockeyLocal.tsx:38
 #: src/games/battleship/BattleshipLocal.tsx:40
+#: src/games/farkle/FarkleLocal.tsx:48
 #: src/games/forza4/Forza4Local.tsx:46
 #: src/games/hangman/HangmanLocal.tsx:34
 #: src/games/kaboo/KabooLocal.tsx:42
@@ -2541,6 +2594,7 @@ msgstr "Practice against the computer"
 
 #: src/games/airhockey/AirHockeyLocal.tsx:39
 #: src/games/battleship/BattleshipLocal.tsx:41
+#: src/games/farkle/FarkleLocal.tsx:57
 #: src/games/forza4/Forza4Local.tsx:48
 #: src/games/kaboo/KabooLocal.tsx:44
 #: src/games/memory/MemoryLocal.tsx:53
@@ -2551,6 +2605,7 @@ msgstr "Difficulty"
 
 #: src/games/airhockey/AirHockeyLocal.tsx:48
 #: src/games/battleship/BattleshipLocal.tsx:50
+#: src/games/farkle/FarkleLocal.tsx:67
 #: src/games/forza4/Forza4Local.tsx:58
 #: src/games/hangman/HangmanLocal.tsx:38
 #: src/games/memory/MemoryLocal.tsx:63
@@ -2567,6 +2622,7 @@ msgstr "Start"
 #: src/games/briscola/BriscolaLocal.tsx:68
 #: src/games/briscola/BriscolaTable.tsx:54
 #: src/games/briscola/BriscolaTable.tsx:97
+#: src/games/farkle/FarkleLocal.tsx:90
 #: src/games/forza4/Forza4Local.tsx:78
 #: src/games/kaboo/KabooLocal.tsx:90
 #: src/games/kaboo/KabooTable.tsx:90
@@ -2601,6 +2657,7 @@ msgstr "Lost:"
 
 #: src/games/airhockey/AirHockeyLocal.tsx:131
 #: src/games/battleship/BattleshipLocal.tsx:135
+#: src/games/farkle/FarkleLocal.tsx:164
 #: src/games/forza4/Forza4Local.tsx:160
 #: src/games/hangman/HangmanLocal.tsx:105
 #: src/games/kaboo/KabooLocal.tsx:162
@@ -2611,6 +2668,7 @@ msgstr "Change options"
 
 #: src/games/airhockey/AirHockeyLocal.tsx:133
 #: src/games/battleship/BattleshipLocal.tsx:137
+#: src/games/farkle/FarkleLocal.tsx:166
 #: src/games/forza4/Forza4Local.tsx:162
 #: src/games/hangman/HangmanLocal.tsx:107
 #: src/games/kaboo/KabooLocal.tsx:164
@@ -2697,6 +2755,7 @@ msgid "Tavolo da air hockey"
 msgstr "Air hockey table"
 
 #: src/games/battleship/BattleshipLocal.tsx:25
+#: src/games/farkle/FarkleLocal.tsx:27
 #: src/games/forza4/Forza4Local.tsx:30
 #: src/games/memory/MemoryLocal.tsx:33
 #: src/games/tris/TrisLocal.tsx:15
@@ -2704,6 +2763,7 @@ msgid "facile"
 msgstr "easy"
 
 #: src/games/battleship/BattleshipLocal.tsx:26
+#: src/games/farkle/FarkleLocal.tsx:28
 #: src/games/forza4/Forza4Local.tsx:31
 #: src/games/memory/MemoryLocal.tsx:34
 #: src/games/tris/TrisLocal.tsx:15
@@ -2711,6 +2771,7 @@ msgid "media"
 msgstr "medium"
 
 #: src/games/battleship/BattleshipLocal.tsx:27
+#: src/games/farkle/FarkleLocal.tsx:29
 #: src/games/forza4/Forza4Local.tsx:32
 #: src/games/memory/MemoryLocal.tsx:35
 msgid "difficile"
@@ -2777,6 +2838,7 @@ msgid "Online la vittoria fa guadagnare punti in classifica; le partite contro i
 msgstr "Online, winning earns leaderboard points; games against the computer are just practice."
 
 #: src/games/battleship/BattleshipTable.tsx:38
+#: src/games/farkle/FarkleTable.tsx:49
 #: src/games/forza4/Forza4Table.tsx:35
 #: src/games/hangman/HangmanOnline.tsx:19
 #: src/games/memory/MemoryTable.tsx:44
@@ -2950,6 +3012,7 @@ msgid "Compagno"
 msgstr "Partner"
 
 #: src/games/briscola/BriscolaLocal.tsx:73
+#: src/games/farkle/FarkleLocal.tsx:92
 #: src/games/forza4/Forza4Local.tsx:79
 #: src/games/forza4/Forza4Local.tsx:79
 #: src/games/memory/MemoryLocal.tsx:84
@@ -3072,6 +3135,7 @@ msgid "{name} prende"
 msgstr "{name} takes the trick"
 
 #: src/games/briscola/BriscolaTable.tsx:75
+#: src/games/farkle/FarkleTable.tsx:127
 #: src/games/kaboo/KabooTable.tsx:214
 #: src/games/ludo/LudoTable.tsx:76
 #: src/games/rubamazzo/RubamazzoTable.tsx:133
@@ -3142,6 +3206,267 @@ msgstr "Swords"
 msgid "Bastoni"
 msgstr "Clubs"
 
+#: src/games/farkle/FarkleCombos.tsx:14
+msgid "Singolo 1"
+msgstr "Single 1"
+
+#: src/games/farkle/FarkleCombos.tsx:15
+msgid "Singolo 5"
+msgstr "Single 5"
+
+#: src/games/farkle/FarkleCombos.tsx:17
+#: src/games/index.ts:125
+msgid "Tris"
+msgstr "Tic-Tac-Toe"
+
+#: src/games/farkle/FarkleCombos.tsx:21
+msgid "faccia × {factor}"
+msgstr "face × {factor}"
+
+#: src/games/farkle/FarkleCombos.tsx:23
+msgid "1-1-1: {ones}"
+msgstr "1-1-1: {ones}"
+
+#: src/games/farkle/FarkleCombos.tsx:27
+msgid "Poker"
+msgstr "Four of a kind"
+
+#: src/games/farkle/FarkleCombos.tsx:28
+msgid "Cinque uguali"
+msgstr "Five of a kind"
+
+#: src/games/farkle/FarkleCombos.tsx:29
+msgid "Sei uguali"
+msgstr "Six of a kind"
+
+#: src/games/farkle/FarkleCombos.tsx:30
+msgid "Scala 1-6"
+msgstr "Straight 1-6"
+
+#: src/games/farkle/FarkleCombos.tsx:31
+msgid "Tre coppie"
+msgstr "Three pairs"
+
+#: src/games/farkle/FarkleCombos.tsx:32
+msgid "Due tris"
+msgstr "Two triplets"
+
+#: src/games/farkle/FarkleCombos.tsx:51
+msgid "Combinazioni"
+msgstr "Combinations"
+
+#: src/games/farkle/FarkleDice.tsx:70
+msgid "Dado {n}: messo da parte"
+msgstr "Die {n}: set aside"
+
+#: src/games/farkle/FarkleDice.tsx:70
+msgid "Dado {n}"
+msgstr "Die {n}"
+
+#: src/games/farkle/FarkleLocal.tsx:48
+msgid "Partita sullo stesso dispositivo"
+msgstr "Game on the same device"
+
+#: src/games/farkle/FarkleLocal.tsx:49
+msgid "Giocatori"
+msgstr "Players"
+
+#: src/games/farkle/FarkleLocal.tsx:52
+#: src/games/kaboo/KabooLocal.tsx:56
+msgid "1 contro 1"
+msgstr "1 vs 1"
+
+#: src/games/farkle/FarkleLocal.tsx:52
+msgid "Tu e {cpus} computer"
+msgstr "You and {cpus} computers"
+
+#: src/games/farkle/FarkleLocal.tsx:52
+msgid "{n} giocatori"
+msgstr "{n} players"
+
+#: src/games/farkle/FarkleRules.tsx:27
+msgid "Arrivare per primo al traguardo di punti lanciando 6 dadi e mettendo da parte le combinazioni che fanno punti."
+msgstr "Be the first to reach the target score by rolling 6 dice and setting aside the combinations that score."
+
+#: src/games/farkle/FarkleRules.tsx:31
+msgid "Si gioca da 2 a 4. Nel tuo turno lanci i 6 dadi, poi metti da parte almeno un dado (o una combinazione) che fa punti. A quel punto scegli:"
+msgstr "Play with 2 to 4 players. On your turn you roll the 6 dice, then set aside at least one die (or combination) that scores. Then you choose:"
+
+#: src/games/farkle/FarkleRules.tsx:35
+msgid "<0>Rilancia</0> i dadi rimasti per aggiungere altri punti, rischiando di perderli;"
+msgstr "<0>Roll again</0> the remaining dice to add more points, at the risk of losing them;"
+
+#: src/games/farkle/FarkleRules.tsx:40
+msgid "<0>Metti in banca</0> i punti del turno: sono tuoi per sempre e il turno passa."
+msgstr "<0>Bank</0> the turn points: they are yours for good and the turn passes."
+
+#: src/games/farkle/FarkleRules.tsx:45
+msgid "Metti da parte l'1 e il 5 (150 punti) e rilanci gli altri 4 dadi."
+msgstr "Set aside the 1 and the 5 (150 points) and roll the other 4 dice."
+
+#: src/games/farkle/FarkleRules.tsx:48
+msgid "Mentre scegli i dadi, nella tabella si illuminano le combinazioni presenti nel lancio e vedi subito quanti punti valgono quelli selezionati."
+msgstr "While you choose the dice, the table lights up the combinations in the roll and shows at once how many points the selected ones are worth."
+
+#: src/games/farkle/FarkleRules.tsx:50
+msgid "Ogni dado messo da parte deve far parte di una combinazione: un 2 o un 3 da solo non vale niente. Le combinazioni contano solo se escono nello stesso lancio."
+msgstr "Every die you set aside must be part of a combination: a 2 or a 3 on its own is worth nothing. Combinations only count if they come up in the same roll."
+
+#: src/games/farkle/FarkleRules.tsx:51
+msgid "Farkle!"
+msgstr "Farkle!"
+
+#: src/games/farkle/FarkleRules.tsx:52
+msgid "Nessun 1, nessun 5 e nessun tris: è Farkle, i punti del turno sono persi."
+msgstr "No 1, no 5 and no three of a kind: it's a Farkle, the turn points are lost."
+
+#: src/games/farkle/FarkleRules.tsx:55
+msgid "Hot Dice"
+msgstr "Hot Dice"
+
+#: src/games/farkle/FarkleRules.tsx:56
+msgid "Se tutti e 6 i dadi hanno fatto punti, li rilanci tutti tenendo i punti accumulati."
+msgstr "If all 6 dice have scored, you roll them all again and keep the points collected."
+
+#: src/games/farkle/FarkleRules.tsx:62
+#: src/games/forza4/Forza4Rules.tsx:42
+msgid "Prima della partita si sceglie la modalità:"
+msgstr "Before the game you choose the mode:"
+
+#: src/games/farkle/FarkleRules.tsx:65
+msgid "<0>Rapida</0>: traguardo a {quick} punti, si segna fin dal primo turno."
+msgstr "<0>Quick</0>: target of {quick} points, you score from the very first turn."
+
+#: src/games/farkle/FarkleRules.tsx:70
+msgid "<0>Classica</0>: traguardo a {classic} punti; per entrare in gioco devi mettere in banca almeno {entry} punti in un solo turno."
+msgstr "<0>Classic</0>: target of {classic} points; to get on the board you must bank at least {entry} points in a single turn."
+
+#: src/games/farkle/FarkleRules.tsx:76
+msgid "Si sceglie anche il tempo: senza limiti, oppure {a} o {b} secondi per ogni lancio. Se il tempo finisce, il gioco mette da parte i dadi migliori e li mette in banca da solo (se ancora non puoi entrare in gioco, perdi i punti del turno)."
+msgstr "You also choose the time: no limit, or {a} or {b} seconds per roll. If time runs out, the game sets aside the best dice and banks them for you (if you can't get on the board yet, you lose the turn points)."
+
+#: src/games/farkle/FarkleRules.tsx:82
+msgid "Quando un giocatore raggiunge o supera il traguardo, tutti gli altri hanno un ultimo turno per provare a superarlo."
+msgstr "When a player reaches or passes the target, everyone else gets one last turn to try to beat them."
+
+#: src/games/farkle/FarkleRules.tsx:83
+msgid "Alla fine vince chi ha più punti in banca. Se in testa ci sono più giocatori a pari punti vincono insieme; se sono tutti pari è parità."
+msgstr "In the end, whoever has the most points banked wins. If several players are tied at the top they win together; if everyone is tied it's a draw."
+
+#: src/games/farkle/FarkleTable.tsx:98
+msgid "Farkle! Nessuna combinazione: perdi {p} punti del turno"
+msgstr "Farkle! No combination: you lose {p} turn points"
+
+#: src/games/farkle/FarkleTable.tsx:99
+msgid "Farkle! {who} perde {p} punti del turno"
+msgstr "Farkle! {who} loses {p} turn points"
+
+#: src/games/farkle/FarkleTable.tsx:105
+msgid "Hot Dice! Tutti e 6 i dadi hanno fatto punti: si rilanciano tutti"
+msgstr "Hot Dice! All 6 dice scored: they are all rolled again"
+
+#: src/games/farkle/FarkleTable.tsx:109
+msgid "Hai messo in banca {p} punti"
+msgstr "You banked {p} points"
+
+#: src/games/farkle/FarkleTable.tsx:109
+msgid "{who} mette in banca {p} punti"
+msgstr "{who} banks {p} points"
+
+#: src/games/farkle/FarkleTable.tsx:112
+msgid "Tempo scaduto: {who} mette in banca {p} punti"
+msgstr "Time's up: {who} banks {p} points"
+
+#: src/games/farkle/FarkleTable.tsx:113
+msgid "Tempo scaduto: {who} perde i punti del turno"
+msgstr "Time's up: {who} loses the turn points"
+
+#: src/games/farkle/FarkleTable.tsx:119
+msgid "I dadi rotolano…"
+msgstr "The dice are rolling…"
+
+#: src/games/farkle/FarkleTable.tsx:121
+msgid "tira i dadi"
+msgstr "roll the dice"
+
+#: src/games/farkle/FarkleTable.tsx:121
+msgid "scegli i dadi da mettere da parte"
+msgstr "choose the dice to set aside"
+
+#: src/games/farkle/FarkleTable.tsx:124
+#: src/games/ludo/LudoTable.tsx:73
+msgid "Tocca a te: {action}"
+msgstr "Your turn: {action}"
+
+#: src/games/farkle/FarkleTable.tsx:126
+#: src/games/ludo/LudoTable.tsx:75
+msgid "{name}: {action}"
+msgstr "{name}: {action}"
+
+#: src/games/farkle/FarkleTable.tsx:147
+msgid "Traguardo!"
+msgstr "Target reached!"
+
+#: src/games/farkle/FarkleTable.tsx:153
+msgid "Traguardo: {target} punti · per entrare servono {entry} punti in un turno"
+msgstr "Target: {target} points · {entry} points in one turn to get on the board"
+
+#: src/games/farkle/FarkleTable.tsx:154
+msgid "Traguardo: {target} punti"
+msgstr "Target: {target} points"
+
+#: src/games/farkle/FarkleTable.tsx:159
+msgid "Turno finale: {name} ha raggiunto il traguardo, gli altri hanno un ultimo turno"
+msgstr "Final round: {name} reached the target, the others get one last turn"
+
+#: src/games/farkle/FarkleTable.tsx:165
+msgid "Tempo per la scelta"
+msgstr "Time to choose"
+
+#: src/games/farkle/FarkleTable.tsx:174
+msgid "Dadi messi da parte"
+msgstr "Dice set aside"
+
+#: src/games/farkle/FarkleTable.tsx:176
+msgid "Punti del turno"
+msgstr "Turn points"
+
+#: src/games/farkle/FarkleTable.tsx:200
+msgid "I dadi aspettano il lancio"
+msgstr "The dice are waiting to be rolled"
+
+#: src/games/farkle/FarkleTable.tsx:207
+msgid "Tocca i dadi che fanno punti per metterli da parte"
+msgstr "Tap the dice that score to set them aside"
+
+#: src/games/farkle/FarkleTable.tsx:210
+msgid "Selezionati: +{p} · turno: {total}"
+msgstr "Selected: +{p} · turn: {total}"
+
+#: src/games/farkle/FarkleTable.tsx:211
+msgid "Ogni dado messo da parte deve fare punti"
+msgstr "Every die you set aside must score"
+
+#: src/games/farkle/FarkleTable.tsx:219
+msgid "Tira i dadi"
+msgstr "Roll the dice"
+
+#: src/games/farkle/FarkleTable.tsx:226
+msgid "Hot Dice: rilancia 6 dadi"
+msgstr "Hot Dice: roll 6 dice"
+
+#: src/games/farkle/FarkleTable.tsx:227
+msgid "{left, plural, one {Rilancia # dado} other {Rilancia # dadi}}"
+msgstr "{left, plural, one {Roll # die} other {Roll # dice}}"
+
+#: src/games/farkle/FarkleTable.tsx:230
+msgid "Metti in banca {p}"
+msgstr "Bank {p}"
+
+#: src/games/farkle/FarkleTable.tsx:239
+msgid "Per entrare in gioco servono almeno {entry} punti in un turno"
+msgstr "You need at least {entry} points in one turn to get on the board"
+
 #: src/games/forza4/Forza4Board.tsx:7
 #: src/games/scartino/ScartinoCard.tsx:9
 msgid "rosa"
@@ -3180,10 +3505,6 @@ msgstr "Two players share an upright grid: one has the <0>pink</0> discs, the ot
 #: src/games/forza4/Forza4Rules.tsx:37
 msgid "Il disco scende sempre fino in fondo alla colonna, sopra quelli già caduti."
 msgstr "The disc always falls to the bottom of the column, on top of those already there."
-
-#: src/games/forza4/Forza4Rules.tsx:42
-msgid "Prima della partita si sceglie la modalità:"
-msgstr "Before the game you choose the mode:"
 
 #: src/games/forza4/Forza4Rules.tsx:45
 msgid "<0>Classica</0>: la griglia di sempre, 7 colonne per 6 righe."
@@ -3467,157 +3788,162 @@ msgstr "Time for the word"
 msgid "{found}/{total} lettere · {misses} errori"
 msgstr "{found}/{total} letters · {misses} mistakes"
 
-#: src/games/index.ts:121
-msgid "Tris"
-msgstr "Tic-Tac-Toe"
-
-#: src/games/index.ts:124
+#: src/games/index.ts:128
 msgid "Tre in fila e hai vinto."
 msgstr "Three in a row and you win."
 
-#: src/games/index.ts:125
-#: src/games/index.ts:203
-#: src/games/index.ts:229
-#: src/games/index.ts:243
-#: src/games/index.ts:256
-#: src/games/index.ts:269
-#: src/games/index.ts:284
+#: src/games/index.ts:129
+#: src/games/index.ts:207
+#: src/games/index.ts:233
+#: src/games/index.ts:247
+#: src/games/index.ts:260
+#: src/games/index.ts:273
+#: src/games/index.ts:288
 #: src/games/scopa/ScopaLocal.tsx:32
 msgid "2 giocatori"
 msgstr "2 players"
 
-#: src/games/index.ts:134
+#: src/games/index.ts:138
 msgid "Ludo"
 msgstr "Ludo"
 
-#: src/games/index.ts:137
+#: src/games/index.ts:141
 msgid "Tira il dado e porta a casa le tue pedine."
 msgstr "Roll the die and bring your pawns home."
 
-#: src/games/index.ts:138
-#: src/games/index.ts:151
-#: src/games/index.ts:216
+#: src/games/index.ts:142
+#: src/games/index.ts:155
+#: src/games/index.ts:220
+#: src/games/index.ts:301
 msgid "2–4 giocatori"
 msgstr "2–4 players"
 
-#: src/games/index.ts:147
+#: src/games/index.ts:151
 msgid "Rubamazzo"
 msgstr "Rubamazzo"
 
-#: src/games/index.ts:150
+#: src/games/index.ts:154
 msgid "Gioca la carta giusta e ruba il mazzetto agli altri."
 msgstr "Play the right card and steal the others’ piles."
 
-#: src/games/index.ts:160
+#: src/games/index.ts:164
 msgid "Scopa"
 msgstr "Scopa"
 
-#: src/games/index.ts:163
+#: src/games/index.ts:167
 msgid "Prendi le carte dalla tavola e fai scopa."
 msgstr "Capture the cards on the table and sweep it clean."
 
-#: src/games/index.ts:164
+#: src/games/index.ts:168
 msgid "2 o 4 giocatori"
 msgstr "2 or 4 players"
 
-#: src/games/index.ts:173
+#: src/games/index.ts:177
 msgid "Briscola"
 msgstr "Briscola"
 
-#: src/games/index.ts:176
+#: src/games/index.ts:180
 msgid "Il classico con le carte italiane: supera i 60 punti."
 msgstr "The classic with Italian cards: score over 60 points."
 
-#: src/games/index.ts:177
+#: src/games/index.ts:181
 msgid "2 o 4 giocatori (a coppie)"
 msgstr "2 or 4 players (in pairs)"
 
-#: src/games/index.ts:186
+#: src/games/index.ts:190
 msgid "Scartino"
 msgstr "Scartino"
 
-#: src/games/index.ts:189
+#: src/games/index.ts:193
 msgid "Scarta per colore o numero e grida «Scartino!»."
 msgstr "Discard by colour or number and shout “Scartino!”."
 
-#: src/games/index.ts:190
+#: src/games/index.ts:194
 msgid "2–6 giocatori"
 msgstr "2–6 players"
 
-#: src/games/index.ts:199
+#: src/games/index.ts:203
 msgid "L'Impiccato"
 msgstr "Hangman"
 
-#: src/games/index.ts:202
+#: src/games/index.ts:206
 msgid "Indovina la parola prima che l’omino sia completo."
 msgstr "Guess the word before the little man is complete."
 
-#: src/games/index.ts:212
+#: src/games/index.ts:216
 msgid "Kaboo"
 msgstr "Kaboo"
 
-#: src/games/index.ts:215
+#: src/games/index.ts:219
 msgid "Ricorda le tue carte coperte e grida «Kaboo!» col totale più basso."
 msgstr "Remember your face-down cards and shout “Kaboo!” with the lowest total."
 
-#: src/games/index.ts:225
+#: src/games/index.ts:229
 msgid "Sasso, Carta, Forbice"
 msgstr "Rock, Paper, Scissors"
 
-#: src/games/index.ts:228
+#: src/games/index.ts:232
 msgid "Sfida lampo: scegli in segreto e scopri chi vince."
 msgstr "Lightning duel: choose in secret and see who wins."
 
-#: src/games/index.ts:239
+#: src/games/index.ts:243
 msgid "Forza Quattro"
 msgstr "Four in a Row"
 
-#: src/games/index.ts:242
+#: src/games/index.ts:246
 msgid "Fai cadere i dischi e mettine quattro in fila."
 msgstr "Drop the discs and line up four of them."
 
-#: src/games/index.ts:252
+#: src/games/index.ts:256
 msgid "Battaglia Navale"
 msgstr "Battleship"
 
-#: src/games/index.ts:255
+#: src/games/index.ts:259
 msgid "Schiera la flotta tra le isole e affonda quella avversaria."
 msgstr "Deploy your fleet among the islands and sink the enemy's."
 
-#: src/games/index.ts:265
+#: src/games/index.ts:269
 msgid "Memory"
 msgstr "Memory"
 
-#: src/games/index.ts:268
+#: src/games/index.ts:272
 msgid "Scopri due carte alla volta e trova più coppie dell'avversario."
 msgstr "Turn two cards at a time and find more pairs than your opponent."
 
-#: src/games/index.ts:280
+#: src/games/index.ts:284
 msgid "Air Hockey"
 msgstr "Air Hockey"
 
-#: src/games/index.ts:283
+#: src/games/index.ts:287
 msgid "Sfida lampo in tempo reale: tira forte e difendi la porta."
 msgstr "A lightning real-time duel: shoot hard and guard your goal."
 
-#: src/games/index.ts:294
+#: src/games/index.ts:297
+msgid "Farkle"
+msgstr "Farkle"
+
+#: src/games/index.ts:300
+msgid "Lancia sei dadi, metti da parte i punti e sappi quando fermarti."
+msgstr "Roll six dice, set the points aside and know when to stop."
+
+#: src/games/index.ts:311
 msgid "Snake"
 msgstr "Snake"
 
-#: src/games/index.ts:297
+#: src/games/index.ts:314
 msgid "Guida il serpente, mangia la frutta e batti il record."
 msgstr "Guide the snake, eat the fruit and beat your record."
 
-#: src/games/index.ts:298
-#: src/games/index.ts:311
+#: src/games/index.ts:315
+#: src/games/index.ts:328
 msgid "1 giocatore"
 msgstr "1 player"
 
-#: src/games/index.ts:307
+#: src/games/index.ts:324
 msgid "Sudoku"
 msgstr "Sudoku"
 
-#: src/games/index.ts:310
+#: src/games/index.ts:327
 msgid "Riempi la griglia con i numeri da 1 a 9, senza ripetizioni."
 msgstr "Fill the grid with the numbers 1 to 9, with no repeats."
 
@@ -3661,10 +3987,6 @@ msgstr "King of {suit}"
 #: src/games/kaboo/KabooCard.tsx:22
 msgid "{n} di {suit}"
 msgstr "{n} of {suit}"
-
-#: src/games/kaboo/KabooLocal.tsx:56
-msgid "1 contro 1"
-msgstr "1 vs 1"
 
 #: src/games/kaboo/KabooLocal.tsx:61
 msgid "Hai 4 carte coperte: guardane 2 all'inizio e ricordale. Cambia le carte alte con quelle basse e chiama «Kaboo!» quando pensi di avere il totale più basso."
@@ -4134,14 +4456,6 @@ msgstr "roll the die"
 #: src/games/ludo/LudoTable.tsx:71
 msgid "scegli una pedina"
 msgstr "choose a pawn"
-
-#: src/games/ludo/LudoTable.tsx:73
-msgid "Tocca a te: {action}"
-msgstr "Your turn: {action}"
-
-#: src/games/ludo/LudoTable.tsx:75
-msgid "{name}: {action}"
-msgstr "{name}: {action}"
 
 #: src/games/ludo/geometry.ts:8
 msgid "Rosso"
