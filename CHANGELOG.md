@@ -146,7 +146,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - **Online rooms**: a 4-letter code, a shareable link and rematches.
 - **Games**: Tris (tic-tac-toe), Ludo, Rubamazzo, Scopa, Briscola,
   L'Impiccato (hangman) and Scartino, an original card game; computer
-  opponents and rule variants for each.
+  opponents for each, and rule variants for the card games and Hangman.
 - **Spectator screen**: shows a game on a TV, joinable with a QR code.
 - **Accounts**: optional; guests keep playing, and registering keeps their
   points.

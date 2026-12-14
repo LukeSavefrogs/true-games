@@ -156,8 +156,8 @@ e questo progetto segue il [Versionamento Semantico](https://semver.org/lang/it/
 - **Stanze online**: un codice di 4 lettere, un link da condividere e le
   rivincite.
 - **Giochi**: Tris, Ludo, Rubamazzo, Scopa, Briscola, L'Impiccato e
-  Scartino, un gioco di carte originale; avversari computer e varianti
-  delle regole per ognuno.
+  Scartino, un gioco di carte originale; avversari computer per ognuno, e
+  varianti delle regole per i giochi di carte e L'Impiccato.
 - **Schermo spettatore**: mostra una partita in TV, con un QR code per
   entrare.
 - **Account**: facoltativi; gli ospiti continuano a giocare, e chi si

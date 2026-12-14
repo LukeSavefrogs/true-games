@@ -159,8 +159,8 @@ y este proyecto sigue el [Versionado Semántico](https://semver.org/lang/es/spec
 - **Salas online**: un código de 4 letras, un enlace para compartir y
   revanchas.
 - **Juegos**: Tres en raya, Ludo, Rubamazzo, Scopa, Briscola, El ahorcado
-  y Scartino, un juego de cartas original; rivales del ordenador y
-  variantes de reglas para cada uno.
+  y Scartino, un juego de cartas original; rivales del ordenador para cada
+  uno, y variantes de reglas para los juegos de cartas y El ahorcado.
 - **Pantalla de espectador**: muestra una partida en la TV, con un código
   QR para unirse.
 - **Cuentas**: opcionales; los invitados siguen jugando, y al registrarse
