@@ -5561,47 +5561,47 @@ msgstr "Dal {SNAKE_WRAP_AFTER}° frutto la testa esce da destra e rientra da sin
 msgid "Ogni frutto vale un punto: se ne mangi più del tuo <0>record</0>, il nuovo record resta salvato su questo dispositivo. È un gioco per un giocatore: le partite non danno punti in classifica, ma fanno avanzare le missioni in singolo del profilo, che danno punti extra."
 msgstr "Ogni frutto vale un punto: se ne mangi più del tuo <0>record</0>, il nuovo record resta salvato su questo dispositivo. È un gioco per un giocatore: le partite non danno punti in classifica, ma fanno avanzare le missioni in singolo del profilo, che danno punti extra."
 
-#: src/games/snake/skins.ts:46
+#: src/games/snake/skins.ts:48
 msgid "Menta"
 msgstr "Menta"
 
-#: src/games/snake/skins.ts:52
+#: src/games/snake/skins.ts:54
 msgid "Corallo"
 msgstr "Corallo"
 
-#: src/games/snake/skins.ts:60
+#: src/games/snake/skins.ts:62
 msgid "Oceano"
 msgstr "Oceano"
 
-#: src/games/snake/skins.ts:69
+#: src/games/snake/skins.ts:71
 msgid "Lavanda"
 msgstr "Lavanda"
 
-#: src/games/snake/skins.ts:76
+#: src/games/snake/skins.ts:78
 msgid "Ape"
 msgstr "Ape"
 
-#: src/games/snake/skins.ts:86
+#: src/games/snake/skins.ts:95
 msgid "Tigre"
 msgstr "Tigre"
 
-#: src/games/snake/skins.ts:96
+#: src/games/snake/skins.ts:113
 msgid "Notte stellata"
 msgstr "Notte stellata"
 
-#: src/games/snake/skins.ts:104
+#: src/games/snake/skins.ts:121
 msgid "Drago"
 msgstr "Drago"
 
-#: src/games/snake/skins.ts:113
+#: src/games/snake/skins.ts:130
 msgid "Fantasma"
 msgstr "Fantasma"
 
-#: src/games/snake/skins.ts:121
+#: src/games/snake/skins.ts:138
 msgid "Arcobaleno"
 msgstr "Arcobaleno"
 
-#: src/games/snake/skins.ts:131
+#: src/games/snake/skins.ts:148
 msgid "Oro"
 msgstr "Oro"
 
