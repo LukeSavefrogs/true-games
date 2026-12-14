@@ -98,7 +98,7 @@ export function MarathonEnd({
   const queue = (
     <>
       <MarathonBanner room={room} />
-      <MarathonQueue picks={m.picks} results={m.results} name={name} />
+      <MarathonQueue picks={m.picks} results={m.results} name={name} over={!!m.outcome} />
     </>
   );
 

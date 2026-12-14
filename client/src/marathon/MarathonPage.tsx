@@ -56,7 +56,7 @@ export function MarathonPage() {
 
       <section className="card stack">
         <h2>{t`Quante partite?`}</h2>
-        <div className="segmented" role="group" aria-label={t`Quante partite?`}>
+        <div className="segmented marathon-length" role="group" aria-label={t`Quante partite?`}>
           {MARATHON_LENGTHS.map((n) => (
             <button key={n} className={n === length ? 'active' : ''} aria-pressed={n === length} onClick={() => setLength(n)}>
               {t`Al meglio di ${ph({ n })}`}

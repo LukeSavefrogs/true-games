@@ -47,12 +47,15 @@ export function MarathonQueue({
   results,
   name,
   playing,
+  over,
 }: {
   picks: readonly string[];
   results: readonly (PlayerId | null)[];
   name: (id: PlayerId) => string;
   /** The game at `results.length` is being played now. */
   playing?: boolean;
+  /** Ended early: the games left are not played. */
+  over?: boolean;
 }) {
   return (
     <ol className="marathon-queue">
@@ -64,11 +67,14 @@ export function MarathonQueue({
           ? winner
             ? t`Vince ${ph({ name: name(winner) })}`
             : t`Pareggio`
-          : i === results.length && playing
-            ? t`In corso`
-            : t`Da giocare`;
+          : over
+            ? t`Non giocata`
+            : i === results.length && playing
+              ? t`In corso`
+              : t`Da giocare`;
+        const current = !played && !over && i === results.length;
         return (
-          <li key={id} className={played ? 'played' : i === results.length ? 'current' : ''}>
+          <li key={id} className={played ? 'played' : current ? 'current' : over ? 'skipped' : ''}>
             <span className="marathon-num">{played ? <Check size={14} /> : i + 1}</span>
             {game && <game.icon size={18} />}
             <span className="marathon-game">{game ? tr(game.name) : id}</span>

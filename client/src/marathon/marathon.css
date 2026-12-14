@@ -42,3 +42,6 @@
 .marathon-queue li.played .marathon-num { background: var(--accent); color: var(--card); }
 .marathon-game { flex: 1; font-weight: 600; }
 .marathon-state { color: var(--muted); font-size: 0.85rem; }
+/* "Al meglio di 3" is a sentence: no capitals on every word. */
+.marathon-length button { text-transform: none; }
+.marathon-queue li.skipped { opacity: 0.55; }
