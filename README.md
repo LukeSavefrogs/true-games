@@ -110,7 +110,7 @@ In the profile, **Missions** section (like **Avatar**, it folds when tapping its
 - **Daily**: three a day, one per type (play, win, vary), the same for everyone and chosen from the date; they change at midnight UTC and only that day's games count.
 - **Milestones**: wins (20, 30, 50, 100), games, play time, daily missions completed and 10 wins in each game.
 - **Timed challenges**: win a game within a time (of actual play) calibrated on each game, about 60% of its usual length (`GAME_PACE`); results saved before the duration was recorded don't count.
-- **Single-player**: permanent milestones of the single-player games, grouped by game: games played, play time, total score (e.g. Snake's fruits), best score in one game (also at a given level) and, for games that can be won, wins within a time.
+- **Single-player**: permanent milestones of the single-player games, grouped by game: games played, play time, total score (e.g. Snake's fruits), best score in one game (also at a given level) and, for games that can be won, wins within a time. Some ask for a level, exact or at least (`level` or `minLevel` in the goal, with the order from easiest to hardest in `SOLO_RULES`' `difficulty`; Snake's classic speed is a mode apart and never counts as a minimum), named in the text ("Medium or harder"), and pay more than the same goal at any level: games below it don't advance them.
 
 Every completed mission gives bonus points (from 10 to 200, by difficulty) that count for the level and the overall leaderboard, not for the single games' ones. The hardest also unlock an avatar (Lightning, Rocket, Owl, Dragon).
 

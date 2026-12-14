@@ -18,6 +18,12 @@ e questo progetto segue il [Versionamento Semantico](https://semver.org/lang/it/
   tempo per turno. Online i posti liberi nel 2 contro 2 possono andare
   al computer; le partite con il computer non danno punti. Anche da soli
   contro il computer, con le regole illustrate.
+- Missioni in singolo legate a una difficoltà, con ricompense più alte:
+  Sudoku risolti a livello Medio o superiore, Difficile o superiore e
+  Master, partite e miglior punteggio a Snake a velocità Medio o
+  superiore, e 25 Solitari vinti pescando 3 carte. Le partite a un
+  livello inferiore non contano, e il testo della missione indica il
+  livello richiesto.
 - Nuovo gioco: Dama Italiana, online 1 contro 1 (con punti e missioni),
   sullo stesso dispositivo o contro il computer (tre livelli, senza
   punti). Prima della partita si sceglie la presa obbligatoria, con le
