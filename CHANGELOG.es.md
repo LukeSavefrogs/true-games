@@ -70,6 +70,14 @@ y este proyecto sigue el [Versionado Semántico](https://semver.org/lang/es/spec
   ahí solo se pierde chocando con su propio cuerpo. Ningún aviso: el
   marco de la arena se vuelve poco a poco discontinuo.
 
+### Corregido
+
+- Favoritos a veces ausentes al abrir la app (#120): si la base de
+  datos aún se estaba despertando, la app se conectaba como invitado,
+  sin juegos con estrella. Ahora el servidor lo vuelve a intentar antes
+  de rendirse, y recupera la cuenta más tarde si no lo consigue; los
+  favoritos se vuelven a cargar tras un error y al volver a la app.
+
 ## [0.2.0] - 2026-12-14
 
 ### Añadido

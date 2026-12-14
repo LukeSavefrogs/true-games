@@ -116,6 +116,7 @@ The account is optional: without logging in you play as a guest, with an identit
 - Passwords are stored with scrypt. Login locks for 15 minutes after 10 wrong attempts on the same account or 50 from the same IP; at most 5 accounts an hour can be created from one IP.
 - Behind a proxy (Render, the sharing tunnel) set `TRUST_PROXY=1`, so the limits use the client's real IP; without a proxy leave it empty.
 - Every connected device has a session (`sessions` table); "Log out" deletes it and the browser goes back to being a guest with a new identity.
+- If the database doesn't answer when a device connects (e.g. a free database waking up), the server tries again for a few seconds, then lets it play as a guest and, as soon as the database answers, has it reconnect with its account (not during a game, so it doesn't lose its seat).
 - API: `GET /api/auth/me`, `POST /api/auth/register`, `POST /api/auth/login`, `POST /api/auth/logout`, `POST /api/auth/username`, `POST /api/auth/avatar`, `POST /api/auth/title`, `POST /api/auth/frame`, `POST /api/auth/lang` (in `server/src/auth.ts`).
 
 ## Friends

@@ -66,6 +66,14 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   then on you lose only by hitting its own body. No notice appears: the
   frame of the arena slowly turns dashed.
 
+### Fixed
+
+- Favorites sometimes missing when opening the app (#120): if the
+  database was still waking up, the app connected as a guest, with no
+  starred games. The server now tries again before giving up, and finds
+  the account later if it can't; the favorites are loaded again on
+  errors and when going back to the app.
+
 ## [0.2.0] - 2026-12-14
 
 ### Added

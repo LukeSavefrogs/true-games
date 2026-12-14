@@ -116,6 +116,7 @@ La cuenta es opcional: sin iniciar sesión se juega como invitado, con una ident
 - Las contraseñas se guardan con scrypt. El inicio de sesión se bloquea durante 15 minutos tras 10 intentos fallidos en la misma cuenta o 50 desde la misma IP; desde una IP se pueden crear como máximo 5 cuentas por hora.
 - Detrás de un proxy (Render, el túnel para compartir) define `TRUST_PROXY=1`, así los límites usan la IP real del cliente; sin proxy déjala vacía.
 - Cada dispositivo conectado tiene una sesión (tabla `sessions`); «Salir» la borra y el navegador vuelve a ser invitado con una identidad nueva.
+- Si la base de datos no responde cuando un dispositivo se conecta (por ejemplo, una base de datos gratuita que se está despertando), el servidor lo reintenta unos segundos, luego lo deja jugar como invitado y, en cuanto la base de datos responde, lo vuelve a conectar con su cuenta (no durante una partida, para que no pierda su sitio).
 - API: `GET /api/auth/me`, `POST /api/auth/register`, `POST /api/auth/login`, `POST /api/auth/logout`, `POST /api/auth/username`, `POST /api/auth/avatar`, `POST /api/auth/title`, `POST /api/auth/frame`, `POST /api/auth/lang` (en `server/src/auth.ts`).
 
 ## Amigos
