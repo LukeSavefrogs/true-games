@@ -7,6 +7,8 @@ import { createContext, useContext } from 'react';
  * result to the marathon instead of offering a rematch.
  */
 export interface MarathonGame {
+  /** The two players (`p1`, `p2`) in seat order: who starts changes from game to game. */
+  seats: string[];
   /** The game is over: go on with the marathon. */
   done: (result: GameResult) => void;
 }

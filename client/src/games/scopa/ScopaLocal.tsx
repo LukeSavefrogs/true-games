@@ -22,7 +22,8 @@ const teamKey = (s: ScopaState, side: number) =>
 export function ScopaLocal({ mode }: { mode: LocalMode }) {
   const vsCpu = mode === 'cpu';
   // In a marathon: two players, straight to the game.
-  const [count, setCount] = useState<number | null>(useMarathon() ? 2 : null);
+  const marathon = useMarathon();
+  const [count, setCount] = useState<number | null>(marathon ? 2 : null);
   const [rules, setRules] = useState<GameOptions>(() => scopaOptions());
 
   if (count === null) {
@@ -49,7 +50,7 @@ export function ScopaLocal({ mode }: { mode: LocalMode }) {
 
   const ids = vsCpu
     ? ['tu', ...Array.from({ length: count - 1 }, (_, i) => `cpu${i + 1}`)]
-    : Array.from({ length: count }, (_, i) => `p${i + 1}`);
+    : (marathon?.seats ?? Array.from({ length: count }, (_, i) => `p${i + 1}`));
   return <ScopaLocalGame key={ids.join()} ids={ids} rules={rules} vsCpu={vsCpu} onChange={() => setCount(null)} />;
 }
 

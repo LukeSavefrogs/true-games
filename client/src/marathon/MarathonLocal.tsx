@@ -49,14 +49,17 @@ function LocalMarathon({ length }: { length: 3 | 5 }) {
   const nextGame = findGame(next ?? undefined);
   const picker = marathonPicker(marathon, IDS);
 
+  // Who starts alternates from game to game, as online.
+  const played = marathon.results.length;
   const context = useMemo(
     () => ({
+      seats: played % 2 ? [...IDS].reverse() : IDS,
       done: (result: GameResult) => {
         setMarathon((m) => recordMarathonGame(m, result.winners));
         setPlaying(false);
       },
     }),
-    [],
+    [played],
   );
 
   function pick(id: string) {
@@ -115,7 +118,7 @@ function LocalMarathon({ length }: { length: 3 | 5 }) {
           />
         )}
         <MarathonScore length={length} game={outcome ? length : marathon.results.length} players={players} wins={wins} />
-        <MarathonQueue picks={marathon.picks} results={marathon.results} name={name} />
+        <MarathonQueue picks={marathon.picks} results={marathon.results} name={name} over={!!outcome} />
         <div className="end-actions">
           {outcome ? (
             <button className="btn primary" onClick={() => setMarathon(newMarathon(length))}>

@@ -77,7 +77,8 @@ interface GameProps {
 }
 
 function MemoryGame({ vsCpu, options, difficulty, onChange }: GameProps) {
-  const ids = vsCpu ? ['tu', 'cpu'] : ['p1', 'p2'];
+  const seats = useMarathon()?.seats;
+  const ids = vsCpu ? ['tu', 'cpu'] : (seats ?? ['p1', 'p2']);
   const names: Record<PlayerId, string> = vsCpu
     ? { tu: t`Tu`, cpu: 'CPU' }
     : { p1: t`Giocatore ${ph({ n: 1 })}`, p2: t`Giocatore ${ph({ n: 2 })}` };

@@ -16,7 +16,8 @@ const CPU_DELAY = CPU_DELAY_MS;
 export function BriscolaLocal({ mode }: { mode: LocalMode }) {
   const vsCpu = mode === 'cpu';
   // In a marathon: two players, straight to the game.
-  const [count, setCount] = useState<number | null>(useMarathon() ? 2 : null);
+  const marathon = useMarathon();
+  const [count, setCount] = useState<number | null>(marathon ? 2 : null);
   const [options, setOptions] = useState<GameOptions>(() => defaultOptions(BRISCOLA_OPTIONS));
 
   if (count === null) {
@@ -44,7 +45,7 @@ export function BriscolaLocal({ mode }: { mode: LocalMode }) {
 
   const ids = vsCpu
     ? ['tu', ...Array.from({ length: count }, (_, i) => `cpu${i + 1}`)]
-    : Array.from({ length: count }, (_, i) => `p${i + 1}`);
+    : (marathon?.seats ?? Array.from({ length: count }, (_, i) => `p${i + 1}`));
   return <BriscolaLocalGame key={ids.join()} ids={ids} vsCpu={vsCpu} options={options} onChange={() => setCount(null)} />;
 }
 

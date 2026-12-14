@@ -24,7 +24,8 @@ export function ScartinoLocal({ mode }: { mode: LocalMode }) {
   const vsCpu = mode === 'cpu';
   const counts = vsCpu ? [1, 2, 3, 4, 5] : [2, 3, 4, 5, 6];
   // In a marathon: two players, straight to the game.
-  const [count, setCount] = useState<number | null>(useMarathon() ? 2 : null);
+  const marathon = useMarathon();
+  const [count, setCount] = useState<number | null>(marathon ? 2 : null);
   const [options, setOptions] = useState<GameOptions>(() => defaultOptions(SCARTINO_OPTIONS));
 
   if (count === null) {
@@ -50,7 +51,7 @@ export function ScartinoLocal({ mode }: { mode: LocalMode }) {
 
   const ids = vsCpu
     ? ['tu', ...Array.from({ length: count }, (_, i) => `cpu${i + 1}`)]
-    : Array.from({ length: count }, (_, i) => `p${i + 1}`);
+    : (marathon?.seats ?? Array.from({ length: count }, (_, i) => `p${i + 1}`));
   return (
     <ScartinoLocalGame
       key={ids.join()}
