@@ -66,6 +66,8 @@ export interface RoomView {
 export interface MarathonView {
   length: MarathonLength;
   picks: GameId[];
+  /** Rules of each game in `picks`, chosen by whoever picked it. */
+  options: GameOptions[];
   /** Winner of each game played so far, null for a draw. */
   results: (PlayerId | null)[];
   /** Points each player earned in the marathon's games. */
@@ -161,7 +163,7 @@ export interface ClientToServer {
   'room:options': (p: { options: unknown }, ack: (r: Ack) => void) => void;
   'game:start': (ack: (r: Ack) => void) => void;
   /** Marathon rooms: adds a game to the queue, in your turn to pick. */
-  'marathon:pick': (p: { gameId: string }, ack: (r: Ack) => void) => void;
+  'marathon:pick': (p: { gameId: string; options?: GameOptions }, ack: (r: Ack) => void) => void;
   /** Without `ack` for real-time games: the server doesn't reply. */
   'game:move': (move: unknown, ack?: (r: Ack) => void) => void;
   /** Sends an emoji or a preset phrase to the other players in the room. */

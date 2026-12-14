@@ -1,12 +1,13 @@
 import type { MessageDescriptor } from '@lingui/core';
 import { msg } from '@lingui/core/macro';
 import { ADDED_AT, MEMORY_REVEAL_MS, RPS_REVEAL_MS, type GameId, type PlayerId, type RoomView, type SoloGameId } from '@veroplay/shared';
-import { Brain, CircleDot, Club, Crown, Diamond, Dice5, Disc3, Dices, GalleryHorizontalEnd, Grid3x3, HandGrab, Layers, LayoutGrid, PencilLine, Scissors, Ship, Hash, Spade, Worm, type LucideIcon } from 'lucide-react';
+import { Brain, CircleDot, Club, Crown, Diamond, Dice5, Disc3, Dices, GalleryHorizontalEnd, Grid3x3, GripHorizontal, HandGrab, Layers, LayoutGrid, PencilLine, Scissors, Ship, Hash, Spade, Worm, type LucideIcon } from 'lucide-react';
 import type { ComponentType } from 'react';
 import airhockeyArt from '../assets/games/airhockey.webp';
 import battleshipArt from '../assets/games/battleship.webp';
 import briscolaArt from '../assets/games/briscola.webp';
 import burracoArt from '../assets/games/burraco.webp';
+import dominoArt from '../assets/games/domino.webp';
 import damaArt from '../assets/games/dama.webp';
 import farkleArt from '../assets/games/farkle.webp';
 import forza4Art from '../assets/games/forza4.webp';
@@ -34,6 +35,9 @@ import { BriscolaRules } from './briscola/BriscolaRules';
 import { BurracoLocal } from './burraco/BurracoLocal';
 import { BurracoOnline } from './burraco/BurracoOnline';
 import { BurracoRules } from './burraco/BurracoRules';
+import { DominoLocal } from './domino/DominoLocal';
+import { DominoOnline } from './domino/DominoOnline';
+import { DominoRules } from './domino/DominoRules';
 import { DamaLocal } from './dama/DamaLocal';
 import { DamaOnline } from './dama/DamaOnline';
 import { DamaRules } from './dama/DamaRules';
@@ -364,6 +368,18 @@ const games: Entry<GameUi>[] = [
     localModes: ['solo'],
     Local: SudokuLocal,
     Rules: SudokuRules,
+  },
+  {
+    id: 'domino',
+    name: msg`Domino`,
+    icon: GripHorizontal,
+    art: dominoArt,
+    tagline: msg`Attacca le tessere con lo stesso numero e resta senza per primo.`,
+    players: msg`2 o 4 giocatori`,
+    localModes: ['cpu'],
+    Local: DominoLocal,
+    Online: DominoOnline,
+    Rules: DominoRules,
   },
 ];
 

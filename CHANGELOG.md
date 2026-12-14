@@ -18,6 +18,13 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   time limit per turn. Online, empty seats in 2 vs 2 can go to the
   computer; games with the computer give no points. Also against the
   computer alone, with illustrated rules.
+- Domino: the 28 tiles from 0-0 to 6-6, for 2 or 4 players (everyone for
+  themselves or in pairs), online or against the computer. The playable
+  tiles and the free ends are highlighted, the line turns by itself at the
+  edge of the table, and whoever goes out (or has the fewest pips when
+  nobody can play) scores the opponents' pips. Single hand or to 50 or 100
+  points, with or without a time limit per move. The last hand, with
+  everyone's tiles, is under the end screen's "Details" button.
 - Single-player missions tied to a difficulty, with bigger rewards:
   Sudoku solved at Medium or harder, Hard or harder and Master, Snake
   games and a best score at Medium speed or harder, and 25 Solitario
@@ -37,7 +44,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   whoever wins the most games wins. A summary between games shows the
   score of the series. On the same device or online, where every game
   gives its points and the winner gets a bonus of +15 (3 games) or +25
-  (5 games) if the games last at least a minute on average.
+  (5 games) if the games last at least a minute on average. Online,
+  whoever picks a game also chooses its rules.
 - Solitario Sfida: a Klondike race for two on the same shuffled deck,
   online or against the computer, timed or until the 4 foundations are done.
   It can also be played alone, with no time limit, drawing 1 or 3 cards:
@@ -104,6 +112,9 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Fixed
 
+- Tapping the "Your turn" message passed the tap to the board below
+  (in Battleship it fired a shot). Now a tap on the message only
+  closes it, in every game; taps around it still reach the game.
 - Hangman on phones: long words no longer widen the page or leave a
   blank strip on the right. The letters shrink to fit the space, and
   a word too long even then goes on to the next line, with a ↵ at the
