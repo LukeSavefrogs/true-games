@@ -316,7 +316,7 @@ const games: GameUi[] = [
     art: solitaireArt,
     tagline: msg`Stesso mazzo, stesso tempo: chi chiude prima le 4 scale?`,
     players: msg`2 giocatori`,
-    addedAt: '2026-12-14T19:00:00+01:00',
+    addedAt: '2026-12-14T19:17:55+01:00',
     localModes: ['cpu'],
     Local: SolitaireLocal,
     Online: SolitaireOnline,
