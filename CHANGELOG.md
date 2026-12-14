@@ -12,10 +12,11 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ### Added
 
 - Sound: real recordings (public domain), with a tick on the buttons, a
-  chime when your turn starts, a jingle when a game ends, the slide of the
-  cards, and splash, hit and sunk in Battaglia Navale. Optional background
-  music. An "Audio" section in the profile turns effects and music on or
-  off, with their volume, and a speaker in the top bar mutes everything.
+  chime when your turn starts, a jingle when a game ends and the moves
+  of every game (cards, discs, die, letters, puck, shots at sea…).
+  Optional background music. An "Audio" section in the profile turns
+  effects and music on or off, with their volume, and a speaker in the
+  top bar mutes everything.
 - Snake: the first single-player game, on the device only. Watercolor
   arena with up to three fruits at a time (cherry, red apple, green apple,
   strawberry, banana); classic speed that grows with every fruit, or fixed

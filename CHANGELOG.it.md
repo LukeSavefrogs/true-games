@@ -13,10 +13,10 @@ e questo progetto segue il [Versionamento Semantico](https://semver.org/lang/it/
 
 - Audio: registrazioni reali (di pubblico dominio), con un tic sui
   pulsanti, un rintocco quando inizia il tuo turno, un jingle a fine
-  partita, lo scorrere delle carte, e acqua, colpito e affondato in
-  Battaglia Navale. Musica di sottofondo facoltativa. Una sezione "Audio"
-  nel profilo attiva o disattiva effetti e musica, con il loro volume, e
-  un altoparlante nella barra in alto silenzia tutto.
+  partita e le mosse di ogni gioco (carte, pedine, dado, lettere,
+  dischetto, colpi in mare…). Musica di sottofondo facoltativa. Una
+  sezione "Audio" nel profilo attiva o disattiva effetti e musica, con
+  il loro volume, e un altoparlante nella barra in alto silenzia tutto.
 - Snake: il primo gioco per un giocatore, solo sul dispositivo. Arena ad
   acquerello con al massimo tre frutti alla volta (ciliegia, mela rossa,
   mela verde, fragola, banana); velocità classica che cresce a ogni frutto,
