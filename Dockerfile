@@ -21,4 +21,7 @@ ENV NODE_ENV=production PORT=3001 DB_FILE=/data/veroplay.db
 VOLUME /data
 COPY --from=build /app /app
 EXPOSE 3001
-CMD ["npm", "run", "start", "-w", "server"]
+# tsx itself, not npm: npm doesn't pass SIGTERM on, and the server needs it
+# to save its games before a deploy replaces it.
+WORKDIR /app/server
+CMD ["/app/node_modules/.bin/tsx", "src/index.ts"]
