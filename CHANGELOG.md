@@ -11,6 +11,12 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Added
 
+- Sound: real recordings (public domain), with a tick on the buttons, a
+  chime when your turn starts, a jingle when a game ends and the moves
+  of every game (cards, discs, die, letters, puck, shots at sea…).
+  Optional background music. An "Audio" section in the profile turns
+  effects and music on or off, with their volume, and a speaker in the
+  top bar mutes everything.
 - Single-player missions: a new **Single-player** tab in the profile's
   missions, with permanent milestones for Snake (games, play time, fruits
   eaten in total and in one game, also at hard speed), worth 10 to 150

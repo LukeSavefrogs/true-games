@@ -3,6 +3,7 @@ import { t, ph } from '@lingui/core/macro';
 import { LUDO_BASE, ludoIsSafe, type LudoState } from '@veroplay/shared';
 import { useEffect, useState } from 'react';
 
+import { playSound } from '../../audio';
 import { BASE_ORIGIN, COLOR_NAMES, HOME_COLUMN, TRACK, tokenPoint } from './geometry';
 import './ludo.css';
 
@@ -21,18 +22,26 @@ function useSteppedTokens(target: number[][]) {
   useEffect(() => {
     if (!pending) return;
     const id = setTimeout(() => {
-      setShown((prev) => {
-        const forward = (p: number, to: number) => p !== LUDO_BASE && to > p;
-        const moving = prev.some((row, i) => row.some((p, j) => forward(p, target[i][j])));
-        return prev.map((row, i) =>
-          row.map((p, j) => {
-            const to = target[i][j];
-            if (p === to) return p;
-            if (forward(p, to)) return p + 1;
-            return moving ? p : to; // leaving the base and captured pawns
-          }),
-        );
-      });
+      const forward = (p: number, to: number) => p !== LUDO_BASE && to > p;
+      const moving = shown.some((row, i) => row.some((p, j) => forward(p, target[i][j])));
+      let captured = false;
+      const next = shown.map((row, i) =>
+        row.map((p, j) => {
+          const to = target[i][j];
+          if (p === to) return p;
+          if (forward(p, to)) return p + 1;
+          if (moving) return p;
+          // Leaving the base, or captured and sent back there.
+          if (to === LUDO_BASE) captured = true;
+          return to;
+        }),
+      );
+      // A tap for every square, a thud for a pawn sent home. Every pawn going
+      // back to base at once is a new game (e.g. a rematch), not a capture.
+      const newGame = target.every((row) => row.every((p) => p === LUDO_BASE));
+      if (!captured) playSound('step', 0, 0.5);
+      else if (!newGame) playSound('capture');
+      setShown(next);
     }, STEP_MS);
     return () => clearTimeout(id);
   }, [pending, shown, target]);
@@ -162,6 +171,7 @@ export function LudoDice({ value, rolling, color, canRoll, onRoll }: DiceProps) 
 
   useEffect(() => {
     if (!rolling) return;
+    playSound('dice');
     const spin = setInterval(() => setFace(1 + Math.floor(Math.random() * 6)), 70);
     return () => clearInterval(spin);
   }, [rolling]);
