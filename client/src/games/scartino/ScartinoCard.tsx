@@ -57,9 +57,12 @@ interface Props {
   onClick?: () => void;
   className?: string;
   style?: CSSProperties;
+  /** Animated when it moves (CardMotion). */
+  tracked?: boolean;
 }
 
-export function CardFace({ card, chosen, playable, dim, onClick, className = '', style }: Props) {
+export function CardFace({ card, chosen, playable, dim, onClick, className = '', style, tracked }: Props) {
+  const key = tracked ? `${card.id}` : undefined;
   const wild = card.color === null;
   const cls = `sc-card ${wild ? 'wild' : `k${card.color}`} ${playable ? 'playable' : ''} ${dim ? 'dim' : ''} ${className}`;
   const inner = (
@@ -81,13 +84,13 @@ export function CardFace({ card, chosen, playable, dim, onClick, className = '',
   );
   if (onClick) {
     return (
-      <button type="button" className={cls} style={style} onClick={onClick} aria-label={cardName(card)}>
+      <button type="button" className={cls} style={style} onClick={onClick} aria-label={cardName(card)} data-card={key}>
         {inner}
       </button>
     );
   }
   return (
-    <div className={cls} style={style} role="img" aria-label={cardName(card)}>
+    <div className={cls} style={style} role="img" aria-label={cardName(card)} data-card={key}>
       {inner}
     </div>
   );

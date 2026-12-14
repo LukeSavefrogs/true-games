@@ -7,10 +7,11 @@ import { LocalEnd } from '../../components/EndScreen';
 import { GameOptionsForm } from '../../components/GameOptionsForm';
 
 import { RubamazzoTable } from './RubamazzoTable';
+import { CPU_DELAY_MS } from '../../components/cards/turnGap';
 
-const CPU_DELAY = 1000;
+const CPU_DELAY = CPU_DELAY_MS;
 /** After a steal the CPU waits longer, so the animation can be seen. */
-const CPU_DELAY_STEAL = 1600;
+const CPU_DELAY_STEAL = CPU_DELAY_MS + 600;
 
 export function RubamazzoLocal({ mode }: { mode: LocalMode }) {
   const vsCpu = mode === 'cpu';
