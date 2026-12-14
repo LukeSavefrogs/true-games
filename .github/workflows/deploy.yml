@@ -19,6 +19,8 @@ jobs:
     # By hand only from main or a tag: never a feature branch to production.
     if: github.event_name == 'release' || github.ref == 'refs/heads/main' || startsWith(github.ref, 'refs/tags/')
     runs-on: ubuntu-latest
+    # The hook URL is a secret of this environment, restricted to main and tags.
+    environment: production
     steps:
       - name: Trigger the Render deploy hook
         env:
@@ -27,7 +29,7 @@ jobs:
           REF: ${{ github.sha }}
         run: |
           if [ -z "$HOOK" ]; then
-            echo "::error::Set the RENDER_DEPLOY_HOOK_URL secret (Render → service → Settings → Deploy Hook)."
+            echo "::error::Set the RENDER_DEPLOY_HOOK_URL secret of the production environment (Render → service → Settings → Deploy Hook)."
             exit 1
           fi
           # The hook URL already has a query string (?key=...): add ref to it.

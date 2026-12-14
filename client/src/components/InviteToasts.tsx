@@ -21,7 +21,12 @@ export function InviteToasts() {
             <Avatar id={invite.from.avatar} name={name} size={36} />
             <span className="toast-text">
               <b className="with-icon">
-                <Swords size={16} /> {invite.team ? t`${ph({ name })} ti vuole in squadra a ${ph({ game })}` : t`${ph({ name })} ti sfida a ${ph({ game })}`}
+                <Swords size={16} />{' '}
+                {invite.marathon
+                  ? t`${ph({ name })} ti sfida a una maratona`
+                  : invite.team
+                    ? t`${ph({ name })} ti vuole in squadra a ${ph({ game })}`
+                    : t`${ph({ name })} ti sfida a ${ph({ game })}`}
               </b>
             </span>
             <span className="toast-actions">

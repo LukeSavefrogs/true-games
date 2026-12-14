@@ -76,6 +76,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Changed
 
+- Friends see you **In a game** also while you play against the
+  computer, alone (Snake, Sudoku, Solitaire) or on the same device,
+  not only in online rooms, until the end screen or leaving the game.
+  You can still be invited to an online game meanwhile.
 - The app is deployed on Render only when a new release is published on
   GitHub, no longer on every push to `main`.
 - A new game enters the daily missions from the day after it really goes
@@ -92,6 +96,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Fixed
 
+- Hangman on phones: long words no longer widen the page or leave a
+  blank strip on the right. The letters shrink to fit the space, and
+  a word too long even then goes on to the next line, with a ↵ at the
+  end of the line so it doesn't look like two words.
 - "Invite friends" window (#125): friends' names were centered instead
   of sitting next to the avatar, above their status. Windows now keep
   their text aligned to the left wherever they open.

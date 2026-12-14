@@ -82,6 +82,11 @@ y este proyecto sigue el [Versionado Semántico](https://semver.org/lang/es/spec
 
 ### Cambiado
 
+- Los amigos te ven **En partida** también mientras juegas contra el
+  ordenador, solo (Snake, Sudoku, Solitario) o en el mismo dispositivo,
+  no solo en las salas online, hasta la pantalla final o al salir del
+  juego. Mientras tanto puedes seguir recibiendo invitaciones a una
+  partida online.
 - La app se despliega en Render solo cuando se publica una nueva release
   en GitHub, ya no con cada push a `main`.
 - Un juego nuevo entra en las misiones diarias desde el día siguiente a su
@@ -98,6 +103,11 @@ y este proyecto sigue el [Versionado Semántico](https://semver.org/lang/es/spec
 
 ### Corregido
 
+- El ahorcado en el móvil: las palabras largas ya no ensanchan la
+  página ni dejan una franja vacía a la derecha. Las letras se encogen
+  para caber, y una palabra demasiado larga incluso así pasa a la
+  línea siguiente, con un ↵ al final de la línea para no confundirla
+  con dos palabras.
 - Ventana «Invitar amigos» (#125): los nombres de los amigos aparecían
   centrados en lugar de junto al avatar, encima de su estado. Ahora las
   ventanas mantienen el texto alineado a la izquierda dondequiera que se
