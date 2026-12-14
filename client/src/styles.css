@@ -43,7 +43,13 @@
 .lucide { flex-shrink: 0; }
 .with-icon { display: inline-flex; align-items: center; gap: 0.4rem; }
 .with-icon.status, h1.with-icon, h2.with-icon { display: flex; }
-body { margin: 0; min-height: 100dvh; background: var(--paper), var(--blooms), var(--bg); background-attachment: fixed; }
+body { margin: 0; min-height: 100dvh; }
+/* The background stays still on its own layer: with background-attachment: fixed
+   the browser repaints the whole page at every scroll frame. */
+body::before {
+  content: ''; position: fixed; inset: 0; z-index: -1; pointer-events: none; will-change: transform;
+  background: var(--paper), var(--blooms), var(--bg);
+}
 h1 { font-size: 1.8rem; margin: 0.5rem 0 1rem; }
 h2 { font-size: 1.15rem; margin: 1.2rem 0 0.6rem; }
 a { color: inherit; text-decoration: none; }
