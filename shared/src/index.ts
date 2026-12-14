@@ -23,4 +23,5 @@ export * from './games/memory';
 export * from './games/airhockey';
 export * from './games/solitaire';
 export * from './games/snake';
+export * from './games/farkle';
 export * from './games/sudoku';
