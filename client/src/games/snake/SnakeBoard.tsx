@@ -91,13 +91,18 @@ export function SnakeBoard({ state, glideMs, skin: skinId = 'mint' }: Props) {
 
 const fillOf = (skin: SnakeSkin, uid: string, i: number) => `url(#${uid}skin${i % skin.bands.length})`;
 
+/** A colour of the skin, swapped in the dark theme when the skin has one for it. */
+const themed = (color: string, dark?: string) => (dark && dark !== color ? `light-dark(${color}, ${dark})` : color);
+
+const strokeOf = (skin: SnakeSkin) => ({ stroke: themed(skin.stroke, skin.dark?.stroke) });
+
 /** One shading gradient per colour band of the skin. */
 function SkinGradients({ skin, uid }: { skin: SnakeSkin; uid: string }) {
-  return skin.bands.map(([light, mid, dark], b) => (
+  return skin.bands.map((shade, b) => (
     <radialGradient key={b} id={`${uid}skin${b}`} cx="0.35" cy="0.3" r="0.8">
-      <stop offset="0" stopColor={light} />
-      <stop offset="0.55" stopColor={mid} />
-      <stop offset="1" stopColor={dark} />
+      {shade.map((color, k) => (
+        <stop key={k} offset={[0, 0.55, 1][k]} style={{ stopColor: themed(color, skin.dark?.bands[b][k]) }} />
+      ))}
     </radialGradient>
   ));
 }
@@ -120,7 +125,7 @@ function Head({ skin, uid, angle }: { skin: SnakeSkin; uid: string; angle: numbe
         height={0.88}
         rx={0.38}
         fill={fillOf(skin, uid, 0)}
-        stroke={skin.stroke}
+        style={strokeOf(skin)}
         className="snake-seg"
       />
       <circle cx={0.6} cy={0.3} r={0.11} className="snake-eye" />
@@ -178,7 +183,7 @@ function Segment({ skin, uid, i, length }: { skin: SnakeSkin; uid: string; i: nu
         height={size}
         rx={size / 3}
         fill={fillOf(skin, uid, i)}
-        stroke={skin.stroke}
+        style={strokeOf(skin)}
         className="snake-seg"
       />
       {skin.marks && <Marks kind={skin.marks} i={i} />}

@@ -30,6 +30,8 @@ export interface SnakeSkin {
   bands: readonly SnakeShade[];
   /** Outline of the segments. */
   stroke: string;
+  /** Other bands and outline for the dark theme, where dark colours would vanish. */
+  dark?: { bands: readonly SnakeShade[]; stroke: string };
   /** Small marks inside the body segments. */
   marks?: 'stars' | 'scales' | 'sparkles';
   /** Segments fade towards the tail. */
@@ -79,6 +81,13 @@ export const SNAKE_SKINS: readonly SnakeSkin[] = [
       ['#6b5d7a', '#433a52', '#2b2438'],
     ],
     stroke: '#2b2438',
+    dark: {
+      bands: [
+        ['#fff2a8', '#ffd54d', '#e8a91c'],
+        ['#a596b8', '#75668c', '#54476a'],
+      ],
+      stroke: '#ffe27a',
+    },
     blush: '#ff9d6b',
   },
   {
@@ -90,6 +99,14 @@ export const SNAKE_SKINS: readonly SnakeSkin[] = [
       ['#7a5240', '#4d3128', '#33201b'],
     ],
     stroke: '#7a3f17',
+    dark: {
+      bands: [
+        ['#ffd9a8', '#f7a24b', '#dd7424'],
+        ['#ffd9a8', '#f7a24b', '#dd7424'],
+        ['#b98a72', '#8a5e4a', '#664236'],
+      ],
+      stroke: '#ffc98a',
+    },
   },
   {
     id: 'night',
