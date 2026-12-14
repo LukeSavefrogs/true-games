@@ -11,6 +11,9 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Added
 
+- **Farkle**: new dice game for 2–4 players, online, on one device or
+  against the computer. Bank your points or roll again and risk a Farkle;
+  Quick (4,000) or Classic (10,000) mode, with an optional time limit.
 - **Sudoku**: new single-player game with four levels, fresh puzzles,
   notes, hints earned by completing a box, a mistake limit and a best time
   per level. The game in progress is saved.

@@ -11,6 +11,10 @@ e questo progetto segue il [Versionamento Semantico](https://semver.org/lang/it/
 
 ### Aggiunto
 
+- **Farkle**: nuovo gioco di dadi da 2 a 4 giocatori, online, sullo
+  stesso dispositivo o contro il computer. Incassa i punti o tira ancora
+  rischiando un Farkle; modalità Rapida (4.000) o Classica (10.000), con
+  tempo limite facoltativo.
 - **Sudoku**: nuovo gioco per un giocatore con quattro livelli, schemi
   sempre nuovi, note, aiuti guadagnati completando un riquadro, un limite
   di errori e il tempo migliore per livello. La partita in corso viene

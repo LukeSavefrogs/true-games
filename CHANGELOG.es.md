@@ -11,6 +11,10 @@ y este proyecto sigue el [Versionado Semántico](https://semver.org/lang/es/spec
 
 ### Añadido
 
+- **Farkle**: nuevo juego de dados de 2 a 4 jugadores, en línea, en el
+  mismo dispositivo o contra el ordenador. Guarda los puntos o vuelve a
+  tirar arriesgándote a un Farkle; modo Rápido (4.000) o Clásico
+  (10.000), con límite de tiempo opcional.
 - **Sudoku**: nuevo juego para un jugador con cuatro niveles, tableros
   siempre nuevos, notas, pistas que se ganan completando una caja, un
   límite de errores y el mejor tiempo por nivel. La partida en curso se
