@@ -133,6 +133,8 @@ export interface FriendsView {
 export interface GameInvite {
   from: UserCard;
   gameId: GameId;
+  /** A marathon room: `gameId` is not the game you will play. */
+  marathon: boolean;
   code: string;
   /** Invited to play in their team (games in couples). */
   team: boolean;

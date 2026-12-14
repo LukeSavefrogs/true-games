@@ -460,6 +460,7 @@ io.on('connection', (socket) => {
       io.to(personal(other)).emit('friends:invited', {
         from: { id: playerId, name: me.name, avatar: me.avatar },
         gameId: res.value.gameId,
+        marathon: res.value.marathon !== null,
         code: res.value.code,
         team: res.value.invites.get(other)?.team ?? false,
       });
