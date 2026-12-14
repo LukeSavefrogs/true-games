@@ -42,6 +42,8 @@ interface Props {
   /** The viewer can play now. */
   canPlay: boolean;
   onMove: (move: DominoMove) => void;
+  /** Changes when the clock restarts without a move (the local game after a summary). */
+  clock?: number;
 }
 
 /** Room for the line on each side of the center (half tiles), from the board's width. */
@@ -60,7 +62,7 @@ function useHalfWidth() {
   return { ref, half };
 }
 
-export function DominoTable({ view, name, canPlay: canMove, onMove }: Props) {
+export function DominoTable({ view, name, canPlay: canMove, onMove, clock = 0 }: Props) {
   // A short pause after each move, before the next player can play.
   const settling = useTurnGap(view.turn);
   const canPlay = canMove && !settling;
@@ -80,7 +82,7 @@ export function DominoTable({ view, name, canPlay: canMove, onMove }: Props) {
 
   useOnIncrease(lineLength, () => playSound('place'));
   useOnIncrease(-view.stockCount, () => playSound('card'));
-  const seconds = useCountdown(view.timeLeft, `${situation}|${view.stockCount}`);
+  const seconds = useCountdown(view.timeLeft, `${situation}|${view.stockCount}|${clock}`);
 
   function play(tile: DominoTile, end: DominoEnd) {
     setPicked(null);

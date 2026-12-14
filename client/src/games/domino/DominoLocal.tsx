@@ -65,6 +65,7 @@ function DominoLocalGame({ ids, rules, onChange }: { ids: PlayerId[]; rules: Gam
   const [round, setRound] = useState(0);
   const [state, setState] = useState<DominoState>(() => domino.setup(ids, rules));
   const [wins, setWins] = useState<Record<string, number>>({});
+  const [clock, setClock] = useState(0);
 
   const isCpu = (id: PlayerId) => id.startsWith('cpu');
   const nameOf = (id: PlayerId) => {
@@ -111,6 +112,7 @@ function DominoLocalGame({ ids, rules, onChange }: { ids: PlayerId[]; rules: Gam
   function closeSummary() {
     summary.close();
     setState((s) => dominoRestartClock(s, Date.now()));
+    setClock((c) => c + 1);
   }
 
   function rematch() {
@@ -132,7 +134,7 @@ function DominoLocalGame({ ids, rules, onChange }: { ids: PlayerId[]; rules: Gam
           </span>
         ))}
       </div>
-      <DominoTable view={view} name={name} canPlay={current === 'tu' && !summary.open} onMove={(m) => play(m, 'tu')} />
+      <DominoTable view={view} name={name} canPlay={current === 'tu' && !summary.open} onMove={(m) => play(m, 'tu')} clock={clock} />
       {!summary.open && (
         <TurnBanner
           current={current}
