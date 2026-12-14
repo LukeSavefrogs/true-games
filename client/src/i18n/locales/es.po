@@ -5309,8 +5309,8 @@ msgid "Tocca il mazzo per pescare. Quando finisce, toccalo ancora per rigirare g
 msgstr "Toca el mazo para robar. Cuando se acabe, tócalo otra vez para dar la vuelta a los descartes."
 
 #: src/games/solitaire/SolitaireRules.tsx:57
-msgid "Il 6 di fiori va sul 7 di cuori: nero su rosso, uno in meno."
-msgstr "El 6 de tréboles va sobre el 7 de corazones: negro sobre rojo, uno menos."
+msgid "Il 6 di fiori va sul 7 di cuori: nero su rosso, uno in meno. Le scale invece salgono per seme: Asso, 2, 3…"
+msgstr "El 6 de tréboles va sobre el 7 de corazones: negro sobre rojo, uno menos. Las escaleras, en cambio, suben por palo: As, 2, 3…"
 
 #: src/games/solitaire/SolitaireRules.tsx:71
 msgid "Comandi rapidi"

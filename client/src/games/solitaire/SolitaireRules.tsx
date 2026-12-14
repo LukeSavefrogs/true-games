@@ -54,7 +54,7 @@ export function SolitaireRules() {
               </Trans>
             </li>
           </ul>
-          <RulesExample caption={t`Il 6 di fiori va sul 7 di cuori: nero su rosso, uno in meno.`}>
+          <RulesExample caption={t`Il 6 di fiori va sul 7 di cuori: nero su rosso, uno in meno. Le scale invece salgono per seme: Asso, 2, 3…`}>
             <span className="sol-rules-col">
               <CardBack style={{ '--y': 0 } as CSSProperties} />
               <CardFace card={card(7, 0)} style={{ '--y': 0.18 } as CSSProperties} />

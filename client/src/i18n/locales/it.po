@@ -5309,8 +5309,8 @@ msgid "Tocca il mazzo per pescare. Quando finisce, toccalo ancora per rigirare g
 msgstr "Tocca il mazzo per pescare. Quando finisce, toccalo ancora per rigirare gli scarti."
 
 #: src/games/solitaire/SolitaireRules.tsx:57
-msgid "Il 6 di fiori va sul 7 di cuori: nero su rosso, uno in meno."
-msgstr "Il 6 di fiori va sul 7 di cuori: nero su rosso, uno in meno."
+msgid "Il 6 di fiori va sul 7 di cuori: nero su rosso, uno in meno. Le scale invece salgono per seme: Asso, 2, 3…"
+msgstr "Il 6 di fiori va sul 7 di cuori: nero su rosso, uno in meno. Le scale invece salgono per seme: Asso, 2, 3…"
 
 #: src/games/solitaire/SolitaireRules.tsx:71
 msgid "Comandi rapidi"
