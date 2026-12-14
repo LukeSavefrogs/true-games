@@ -24,25 +24,27 @@ export type OcaKind = OcaSquare['kind'];
 export const OCA_SQUARES: Readonly<Record<number, OcaSquare>> = {
   5: { kind: 'oca' },
   6: { kind: 'ponte', to: 12 },
-  11: { kind: 'scala', to: 20 },
+  9: { kind: 'oca' },
   14: { kind: 'oca' },
-  16: { kind: 'avanti', to: 21 },
+  16: { kind: 'avanti', to: 20 },
   19: { kind: 'locanda', turns: 1 },
-  22: { kind: 'oca' },
-  24: { kind: 'scala', to: 33 },
-  26: { kind: 'indietro', to: 23 },
-  29: { kind: 'oca' },
+  23: { kind: 'oca' },
+  26: { kind: 'indietro', to: 24 },
+  27: { kind: 'oca' },
+  30: { kind: 'scala', to: 49 },
   31: { kind: 'pozzo' },
+  32: { kind: 'oca' },
   34: { kind: 'avanti', to: 40 },
-  37: { kind: 'oca' },
-  39: { kind: 'scala', to: 48 },
-  42: { kind: 'labirinto', to: 30 },
-  43: { kind: 'indietro', to: 41 },
-  46: { kind: 'oca' },
+  41: { kind: 'scala', to: 56 },
+  43: { kind: 'labirinto', to: 33 },
+  45: { kind: 'oca' },
+  47: { kind: 'indietro', to: 44 },
+  50: { kind: 'oca' },
   52: { kind: 'prigione', turns: 2 },
   54: { kind: 'oca' },
-  57: { kind: 'indietro', to: 53 },
+  57: { kind: 'indietro', to: 55 },
   58: { kind: 'scheletro', to: 1 },
+  59: { kind: 'oca' },
 };
 
 /** What happened during a move, in order, to tell it in the UI. */
@@ -55,6 +57,8 @@ export interface OcaEffect {
 
 export interface OcaLast {
   player: number;
+  /** Square the move started from. */
+  from: number;
   dice: [number, number];
   /** Squares crossed one by one (jumps included), to animate the pawn. */
   path: number[];
@@ -165,7 +169,7 @@ export function ocaRoll(s: OcaState, dice: [number, number]): OcaState {
   const base = { ...s, pos, rolls: s.rolls + 1 };
   if (at === OCA_GOAL) {
     effects.push({ square: at, kind: 'arrivo' });
-    return { ...base, wait, well, winner: me, last: { player: me, dice, path, effects, skipped: [] } };
+    return { ...base, wait, well, winner: me, last: { player: me, from: s.pos[me], dice, path, effects, skipped: [] } };
   }
   const next = nextTurn({ ...s, wait, well });
   return {
@@ -173,7 +177,7 @@ export function ocaRoll(s: OcaState, dice: [number, number]): OcaState {
     turn: next.turn,
     wait: next.wait,
     well: next.well,
-    last: { player: me, dice, path, effects, skipped: next.skipped },
+    last: { player: me, from: s.pos[me], dice, path, effects, skipped: next.skipped },
   };
 }
 

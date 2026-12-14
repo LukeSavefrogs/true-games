@@ -35,16 +35,16 @@ describe('oca moves', () => {
   it('doubles the move on a goose, chaining geese', () => {
     // 0 + 5 = 5 (goose) → 10.
     expect(ocaRoll(state(), [2, 3]).pos[0]).toBe(10);
-    // 21 + 8 = 29 (goose) → 37 (goose) → 45.
-    const s = ocaRoll(state({ pos: [21, 0] }), [4, 4]);
-    expect(s.pos[0]).toBe(45);
-    expect(s.last?.effects.map((e) => e.kind)).toEqual(['oca', 'oca']);
+    // 19 + 4 = 23 (goose) → 27 (goose) → 31 (well).
+    const s = ocaRoll(state({ pos: [19, 0] }), [2, 2]);
+    expect(s.pos[0]).toBe(31);
+    expect(s.last?.effects.map((e) => e.kind)).toEqual(['oca', 'oca', 'pozzo']);
   });
 
   it('applies bridge, ladders, jumps and the skeleton', () => {
     expect(ocaRoll(state({ pos: [3, 0] }), [1, 2]).pos[0]).toBe(12);
-    expect(ocaRoll(state({ pos: [8, 0] }), [1, 2]).pos[0]).toBe(20);
-    expect(ocaRoll(state({ pos: [40, 0] }), [1, 1]).pos[0]).toBe(30);
+    expect(ocaRoll(state({ pos: [28, 0] }), [1, 1]).pos[0]).toBe(49);
+    expect(ocaRoll(state({ pos: [40, 0] }), [1, 2]).pos[0]).toBe(33);
     const s = ocaRoll(state({ pos: [55, 0] }), [1, 2]);
     expect(s.pos[0]).toBe(1);
     expect(s.last?.path.at(-1)).toBe(1);
