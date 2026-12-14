@@ -40,6 +40,38 @@ interface Shown {
   icon: ReactNode;
 }
 
+function onBanner(target: EventTarget | null): boolean {
+  return target instanceof Element && !!target.closest('.turn-banner');
+}
+
+/**
+ * Keeps the rest of a tap that started on the message (its pointerup and
+ * click) away from the game, even if the message disappears meanwhile
+ * (end of the animation): otherwise it lands on the board below, e.g.
+ * firing a shot. Then calls close.
+ */
+function swallowTap(close: () => void) {
+  const stop = (e: Event) => {
+    e.stopPropagation();
+    e.preventDefault();
+  };
+  const click = (e: Event) => {
+    stop(e);
+    window.removeEventListener('click', click, true);
+  };
+  const end = (e: Event) => {
+    stop(e);
+    window.removeEventListener('pointerup', end, true);
+    window.removeEventListener('pointercancel', end, true);
+    close();
+    // The click (if any) follows the pointerup; touch may delay it a bit.
+    setTimeout(() => window.removeEventListener('click', click, true), 500);
+  };
+  window.addEventListener('pointerup', end, true);
+  window.addEventListener('pointercancel', end, true);
+  window.addEventListener('click', click, true);
+}
+
 /** "Tocca a …" message in the center of the screen when the turn changes. */
 export function TurnBanner({ current, you, name, color, icon, paused = false, settling = false }: Props) {
   const [shown, setShown] = useState<Shown | null>(null);
@@ -83,9 +115,10 @@ export function TurnBanner({ current, you, name, color, icon, paused = false, se
   useEffect(() => {
     if (!waiting) return;
     let timer = setTimeout(() => show(you!), IDLE);
-    const restart = () => {
+    const restart = (e: Event) => {
       clearTimeout(timer);
-      setShown(null);
+      // A tap on the message itself closes it at its end (see swallowTap).
+      if (!onBanner(e.target)) setShown(null);
       timer = setTimeout(() => show(you!), IDLE);
     };
     window.addEventListener('pointerdown', restart, true);
@@ -107,17 +140,15 @@ export function TurnBanner({ current, you, name, color, icon, paused = false, se
   if (!shown || (you && current !== you)) return null;
   return (
     // Shared device: covers the board, and a tap closes it without reaching
-    // the game below. Reminder: taps go through to the game (and hide it).
+    // the game below. Reminder: taps around the card go through to the game
+    // (and hide it), a tap on the card only closes it.
     <div
       className={you ? 'turn-banner turn-reminder' : 'turn-banner'}
       key={shown.key}
       role="status"
       title={t`Tocca per chiudere`}
       style={{ ['--turn-color' as string]: shown.color }}
-      onClick={(e) => {
-        e.stopPropagation();
-        setShown(null);
-      }}
+      onPointerDown={() => swallowTap(() => setShown(null))}
     >
       <div className="turn-card">
         {shown.icon}
