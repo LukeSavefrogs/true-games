@@ -2131,21 +2131,21 @@ msgstr "Nella partita a coppie siete compagni: invitate poi gli avversari."
 msgid "Invia l'invito"
 msgstr "Invia l'invito"
 
-#: src/components/EndScreen.tsx:41
+#: src/components/EndScreen.tsx:44
 msgid "Rivincita"
 msgstr "Rivincita"
 
-#: src/components/EndScreen.tsx:47
-#: src/marathon/MarathonLocal.tsx:142
+#: src/components/EndScreen.tsx:50
+#: src/marathon/MarathonLocal.tsx:144
 msgid "Torna ai giochi"
 msgstr "Torna ai giochi"
 
 #. placeholder {0}: w.length
-#: src/components/EndScreen.tsx:69
+#: src/components/EndScreen.tsx:72
 msgid "{0, plural, one {Vince {names}!} other {Vincono {names}!}}"
 msgstr "{0, plural, one {Vince {names}!} other {Vincono {names}!}}"
 
-#: src/components/EndScreen.tsx:93
+#: src/components/EndScreen.tsx:96
 msgid "Continua la maratona"
 msgstr "Continua la maratona"
 
@@ -3249,8 +3249,8 @@ msgstr "Compagno"
 #: src/games/scopa/ScopaLocal.tsx:75
 #: src/games/tris/TrisLocal.tsx:23
 #: src/games/tris/TrisLocal.tsx:23
-#: src/marathon/MarathonLocal.tsx:50
-#: src/marathon/MarathonLocal.tsx:50
+#: src/marathon/MarathonLocal.tsx:52
+#: src/marathon/MarathonLocal.tsx:52
 msgid "Giocatore {n}"
 msgstr "Giocatore {n}"
 
@@ -6537,44 +6537,44 @@ msgstr "Tre file vincenti: in orizzontale, in verticale e in diagonale."
 msgid "Se la griglia si riempie senza nessuna fila, la partita finisce in pareggio."
 msgstr "Se la griglia si riempie senza nessuna fila, la partita finisce in pareggio."
 
-#: src/marathon/MarathonLocal.tsx:36
-#: src/pages/LocalPage.tsx:14
+#: src/marathon/MarathonLocal.tsx:38
+#: src/pages/LocalPage.tsx:16
 msgid "Modalità non disponibile."
 msgstr "Modalità non disponibile."
 
-#: src/marathon/MarathonLocal.tsx:80
+#: src/marathon/MarathonLocal.tsx:82
 #: src/marathon/MarathonPage.tsx:56
 #: src/pages/Home.tsx:73
 #: src/pages/RoomPage.tsx:155
 msgid "Maratona"
 msgstr "Maratona"
 
-#: src/marathon/MarathonLocal.tsx:111
-#: src/marathon/MarathonLocal.tsx:146
+#: src/marathon/MarathonLocal.tsx:113
+#: src/marathon/MarathonLocal.tsx:148
 msgid "Sullo stesso dispositivo le partite non assegnano punti né bonus."
 msgstr "Sullo stesso dispositivo le partite non assegnano punti né bonus."
 
-#: src/marathon/MarathonLocal.tsx:124
+#: src/marathon/MarathonLocal.tsx:126
 #: src/marathon/MarathonRoom.tsx:130
 msgid "{name} vince la maratona!"
 msgstr "{name} vince la maratona!"
 
-#: src/marathon/MarathonLocal.tsx:124
+#: src/marathon/MarathonLocal.tsx:126
 #: src/marathon/MarathonRoom.tsx:130
 msgid "Maratona in parità"
 msgstr "Maratona in parità"
 
-#: src/marathon/MarathonLocal.tsx:132
+#: src/marathon/MarathonLocal.tsx:134
 #: src/marathon/MarathonRoom.tsx:146
 msgid "Nuova maratona"
 msgstr "Nuova maratona"
 
-#: src/marathon/MarathonLocal.tsx:137
+#: src/marathon/MarathonLocal.tsx:139
 #: src/marathon/MarathonRoom.tsx:117
 msgid "Prossima partita: {game}"
 msgstr "Prossima partita: {game}"
 
-#: src/marathon/MarathonLocal.tsx:137
+#: src/marathon/MarathonLocal.tsx:139
 #: src/marathon/MarathonRoom.tsx:73
 msgid "Inizia con {game}"
 msgstr "Inizia con {game}"
