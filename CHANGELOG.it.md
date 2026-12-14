@@ -23,6 +23,13 @@ e questo progetto segue il [Versionamento Semantico](https://semver.org/lang/it/
   che valgono da 10 a 150 punti extra secondo la difficoltà. Le partite
   giocate offline contano appena torna la connessione.
 
+### Modificato
+
+- Snake: dal 25° frutto mangiato i muri non sono più letali, il
+  serpente li attraversa e rientra dal lato opposto; da lì si perde solo
+  urtando il proprio corpo. Nessun avviso: la cornice dell'arena
+  diventa piano piano tratteggiata.
+
 ## [0.2.0] - 2026-12-14
 
 ### Aggiunto

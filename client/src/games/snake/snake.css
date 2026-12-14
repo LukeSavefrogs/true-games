@@ -31,7 +31,20 @@
   /* Swipes steer the snake instead of scrolling the page. */
   touch-action: none;
   user-select: none;
+  --snake-ring: clamp(4px, 1.2vw, 7px);
+  transition: box-shadow 1.6s ease;
 }
+/*
+ * Once the walls can be crossed the solid frame slowly fades into a dashed
+ * one, like a fence with gaps: visible, but with no flash or notice.
+ */
+.snake-arena::before {
+  content: ''; position: absolute; inset: 0; pointer-events: none;
+  border-radius: inherit; border: var(--snake-ring) dashed var(--snake-frame);
+  opacity: 0; transition: opacity 1.6s ease;
+}
+.snake-arena.wraps { box-shadow: inset 0 0 0 var(--snake-ring) transparent, 0 4px 14px rgb(45 40 67 / 0.08); }
+.snake-arena.wraps::before { opacity: 1; }
 .snake-board { display: block; width: 100%; height: auto; border-radius: 10px; overflow: hidden; }
 .snake-board.over { filter: saturate(0.6); }
 .snake-cell-a { fill: var(--snake-cell-a); }
@@ -84,6 +97,7 @@
   display: grid; grid-template-columns: repeat(var(--cols), 18px); gap: 2px;
   padding: 4px; border-radius: 8px; background: var(--snake-frame);
 }
+.rules-snake.wraps { padding: 2px; border: 2px dashed var(--snake-frame); background: var(--snake-cell-a); }
 .rules-snake > span { width: 18px; height: 18px; border-radius: 4px; background: var(--snake-cell-b); display: grid; place-items: center; }
 .rules-snake > span.body { background: #82cf8f; }
 .rules-snake > span.head { background: #4fa592; border-radius: 7px; }

@@ -23,6 +23,13 @@ y este proyecto sigue el [Versionado Semántico](https://semver.org/lang/es/spec
   que valen de 10 a 150 puntos extra según la dificultad. Las partidas
   jugadas sin conexión cuentan en cuanto vuelve la conexión.
 
+### Cambiado
+
+- Snake: desde la 25.ª fruta comida los muros ya no son mortales, la
+  serpiente los atraviesa y vuelve a entrar por el lado opuesto; desde
+  ahí solo se pierde chocando con su propio cuerpo. Ningún aviso: el
+  marco de la arena se vuelve poco a poco discontinuo.
+
 ## [0.2.0] - 2026-12-14
 
 ### Añadido
