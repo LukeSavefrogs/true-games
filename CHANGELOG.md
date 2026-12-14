@@ -73,7 +73,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 - The end-of-game result now shows over the table, without scrolling,
   in every game. Its arrow shrinks it to a pill at the bottom to look at
-  the table, and a tap on the pill opens it again.
+  the table, and a tap on the pill opens it again. In Scopa the final
+  points are under its "Details" button.
 - A Sudoku or Solitaire game left halfway ends as lost when you play
   another game (after asking you to confirm), and counts at once for the
   missions: a game resumed much

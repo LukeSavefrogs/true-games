@@ -79,6 +79,7 @@ y este proyecto sigue el [Versionado Semántico](https://semver.org/lang/es/spec
 - El resultado de fin de partida ahora aparece sobre la mesa, sin
   desplazarse, en todos los juegos. Su flecha lo reduce a una píldora
   abajo para mirar la mesa, y un toque en la píldora lo vuelve a abrir.
+  En Scopa los puntos finales están en su botón "Detalles".
 - Una partida de Sudoku o Solitario dejada a medias termina como perdida
   al jugar a otro juego (tras pedirte confirmación), y cuenta enseguida
   para las misiones: si no,

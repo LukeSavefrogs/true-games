@@ -77,7 +77,8 @@ e questo progetto segue il [Versionamento Semantico](https://semver.org/lang/it/
 
 - L'esito di fine partita ora compare sopra il tavolo, senza scorrere,
   in tutti i giochi. La sua freccia lo riduce a una pillola in basso per
-  guardare il tavolo, e un tocco sulla pillola lo riapre.
+  guardare il tavolo, e un tocco sulla pillola lo riapre. In Scopa i
+  punti finali sono nel suo pulsante "Dettagli".
 - Una partita di Sudoku o Solitario lasciata a metà finisce come persa
   quando giochi a un altro gioco (dopo averti chiesto conferma), e conta
   subito per le missioni:
