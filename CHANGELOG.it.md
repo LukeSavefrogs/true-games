@@ -45,6 +45,8 @@ e questo progetto segue il [Versionamento Semantico](https://semver.org/lang/it/
 - **Missioni in singolo**: per Snake, Sudoku e Solitario Sfida, in una
   nuova scheda del profilo, danno punti bonus. Le partite offline contano
   appena torni online.
+- **Versione dell'app**: accanto a "Novità" nel menu dell'avatar e nella
+  pagina "Novità".
 
 ### Modificato
 

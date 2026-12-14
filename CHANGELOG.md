@@ -43,6 +43,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - **Single-player missions**: for Snake, Sudoku and Solitario Sfida, in a
   new profile tab, worth bonus points. Games played offline count once
   you're back online.
+- **App version**: shown next to "What's new" in the avatar menu and on
+  the "What's new" page.
 
 ### Changed
 

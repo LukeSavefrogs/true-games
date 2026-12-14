@@ -46,6 +46,8 @@ y este proyecto sigue el [Versionado Semántico](https://semver.org/lang/es/spec
 - **Misiones para un jugador**: de Snake, Sudoku y Solitario Sfida, en una
   nueva pestaña del perfil, dan puntos extra. Las partidas sin conexión
   cuentan en cuanto vuelves a estar online.
+- **Versión de la app**: junto a "Novedades" en el menú del avatar y en la
+  página "Novedades".
 
 ### Cambiado
 
