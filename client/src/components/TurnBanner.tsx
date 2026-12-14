@@ -1,5 +1,5 @@
 import { t, ph } from '@lingui/core/macro';
-import { useEffect, useRef, useState, type ReactNode } from 'react';
+import { useEffect, useRef, useState, type PointerEvent as ReactPointerEvent, type ReactNode } from 'react';
 import { playSound } from '../audio';
 
 const DURATION = 1900;
@@ -48,9 +48,12 @@ function onBanner(target: EventTarget | null): boolean {
  * Keeps the rest of a tap that started on the message (its pointerup and
  * click) away from the game, even if the message disappears meanwhile
  * (end of the animation): otherwise it lands on the board below, e.g.
- * firing a shot. Then calls close.
+ * firing a shot. Then calls close. Only the main button or finger counts,
+ * and a lost pointerup (e.g. a context menu) can't swallow a later click.
  */
-function swallowTap(close: () => void) {
+function swallowTap(down: ReactPointerEvent, close: () => void) {
+  if (down.button !== 0 || !down.isPrimary) return;
+  const id = down.pointerId;
   const stop = (e: Event) => {
     e.stopPropagation();
     e.preventDefault();
@@ -59,14 +62,23 @@ function swallowTap(close: () => void) {
     stop(e);
     window.removeEventListener('click', click, true);
   };
-  const end = (e: Event) => {
-    stop(e);
+  const off = () => {
+    clearTimeout(safety);
     window.removeEventListener('pointerup', end, true);
     window.removeEventListener('pointercancel', end, true);
+  };
+  const end = (e: PointerEvent) => {
+    if (e.pointerId !== id) return;
+    stop(e);
+    off();
     close();
     // The click (if any) follows the pointerup; touch may delay it a bit.
     setTimeout(() => window.removeEventListener('click', click, true), 500);
   };
+  const safety = setTimeout(() => {
+    off();
+    window.removeEventListener('click', click, true);
+  }, 5000);
   window.addEventListener('pointerup', end, true);
   window.addEventListener('pointercancel', end, true);
   window.addEventListener('click', click, true);
@@ -148,7 +160,7 @@ export function TurnBanner({ current, you, name, color, icon, paused = false, se
       role="status"
       title={t`Tocca per chiudere`}
       style={{ ['--turn-color' as string]: shown.color }}
-      onPointerDown={() => swallowTap(() => setShown(null))}
+      onPointerDown={(e) => swallowTap(e, () => setShown(null))}
     >
       <div className="turn-card">
         {shown.icon}
