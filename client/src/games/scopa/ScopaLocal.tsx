@@ -3,6 +3,8 @@ import { scopa, SCOPA_OPTIONS, scopaCpuMove, scopaOptions, scopaCurrent, scopaSi
 import { Hand } from 'lucide-react';
 import { useEffect, useState } from 'react';
 import type { LocalMode } from '..';
+import { useMarathon } from '../../marathon/context';
+import { SetupButton } from '../../marathon/SetupButton';
 import { LocalEnd } from '../../components/EndScreen';
 import { GameOptionsForm } from '../../components/GameOptionsForm';
 import { useTurnGap } from '../../components/cards/turnGap';
@@ -19,7 +21,8 @@ const teamKey = (s: ScopaState, side: number) =>
 
 export function ScopaLocal({ mode }: { mode: LocalMode }) {
   const vsCpu = mode === 'cpu';
-  const [count, setCount] = useState<number | null>(null);
+  // In a marathon: two players, straight to the game.
+  const [count, setCount] = useState<number | null>(useMarathon() ? 2 : null);
   const [rules, setRules] = useState<GameOptions>(() => scopaOptions());
 
   if (count === null) {
@@ -144,9 +147,9 @@ function ScopaLocalGame({ ids, rules, vsCpu, onChange }: GameProps) {
       )}
       {summary.open && <SummaryDialog view={view} name={name} onClose={summary.close} />}
       {result && <LocalEnd result={result} name={nameOf} you={vsCpu ? 'tu' : undefined} onRematch={rematch} />}
-      <button className="btn" onClick={onChange}>
+      <SetupButton onClick={onChange}>
         {vsCpu ? t`Cambia avversari o regole` : t`Cambia giocatori o regole`}
-      </button>
+      </SetupButton>
       {vsCpu && <p className="hint">{t`Le partite contro la CPU non assegnano punti in classifica.`}</p>}
     </div>
   );

@@ -3,6 +3,8 @@ import { defaultOptions, scartino, SCARTINO_OPTIONS, scartinoCatchable, scartino
 import { Copy, Eye, Megaphone } from 'lucide-react';
 import { useEffect, useRef, useState } from 'react';
 import type { LocalMode } from '..';
+import { useMarathon } from '../../marathon/context';
+import { SetupButton } from '../../marathon/SetupButton';
 import { LocalEnd } from '../../components/EndScreen';
 import { GameOptionsForm } from '../../components/GameOptionsForm';
 import { tr } from '../../i18n';
@@ -21,7 +23,8 @@ const CPU_CATCH_DELAY = 2200;
 export function ScartinoLocal({ mode }: { mode: LocalMode }) {
   const vsCpu = mode === 'cpu';
   const counts = vsCpu ? [1, 2, 3, 4, 5] : [2, 3, 4, 5, 6];
-  const [count, setCount] = useState<number | null>(null);
+  // In a marathon: two players, straight to the game.
+  const [count, setCount] = useState<number | null>(useMarathon() ? 2 : null);
   const [options, setOptions] = useState<GameOptions>(() => defaultOptions(SCARTINO_OPTIONS));
 
   if (count === null) {
@@ -175,9 +178,9 @@ function ScartinoLocalGame({ ids, vsCpu, options, onChange }: GameProps) {
       )}
 
       {state.winner !== null && <LocalEnd result={scartino.result(state)!} name={name} you={vsCpu ? 'tu' : undefined} onRematch={rematch} />}
-      <button className="btn" onClick={onChange}>
+      <SetupButton onClick={onChange}>
         {vsCpu ? t`Cambia numero di avversari` : t`Cambia numero di giocatori`}
-      </button>
+      </SetupButton>
       {vsCpu && <p className="hint">{t`Le partite contro la CPU non assegnano punti in classifica.`}</p>}
     </div>
   );

@@ -2,6 +2,8 @@ import { t } from '@lingui/core/macro';
 import { ludo, ludoCpuMove, type LudoMove, type LudoState, type PlayerId } from '@veroplay/shared';
 import { useEffect, useState } from 'react';
 import type { LocalMode } from '..';
+import { useMarathon } from '../../marathon/context';
+import { SetupButton } from '../../marathon/SetupButton';
 import { LocalEnd } from '../../components/EndScreen';
 import { tr } from '../../i18n';
 import { DICE_MS } from './LudoBoard';
@@ -13,7 +15,8 @@ const CPU_DELAY = { roll: 700, move: DICE_MS + 500 };
 export function LudoLocal({ mode }: { mode: LocalMode }) {
   const vsCpu = mode === 'cpu';
   const options = vsCpu ? [1, 2, 3] : [2, 3, 4];
-  const [count, setCount] = useState<number | null>(null);
+  // In a marathon: two players, straight to the game.
+  const [count, setCount] = useState<number | null>(useMarathon() ? 2 : null);
 
   if (count === null) {
     return (
@@ -85,9 +88,9 @@ function LudoLocalGame({ ids, vsCpu, onChange }: { ids: PlayerId[]; vsCpu: boole
         onMove={(m) => current && play(m, current)}
       />
       {done && <LocalEnd result={ludo.result(state)!} name={name} you={vsCpu ? 'tu' : undefined} onRematch={() => setState(ludo.setup(ids))} />}
-      <button className="btn" onClick={onChange}>
+      <SetupButton onClick={onChange}>
         {vsCpu ? t`Cambia numero di avversari` : t`Cambia numero di giocatori`}
-      </button>
+      </SetupButton>
       {vsCpu && <p className="hint">{t`Le partite contro la CPU non assegnano punti in classifica.`}</p>}
     </div>
   );

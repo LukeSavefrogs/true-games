@@ -12,6 +12,8 @@ import {
 } from '@veroplay/shared';
 import { useEffect, useMemo, useState } from 'react';
 import type { LocalMode } from '..';
+import { useMarathon } from '../../marathon/context';
+import { SetupButton } from '../../marathon/SetupButton';
 import { LocalEnd } from '../../components/EndScreen';
 import { GameOptionsForm } from '../../components/GameOptionsForm';
 import { tr } from '../../i18n';
@@ -33,7 +35,8 @@ const DIFFICULTY_NAMES: Record<Difficulty, MessageDescriptor> = {
 export function Forza4Local({ mode }: { mode: LocalMode }) {
   const [options, setOptions] = useState<GameOptions>(() => defaultOptions(FORZA4_OPTIONS));
   const [difficulty, setDifficulty] = useState<Difficulty>('media');
-  const [playing, setPlaying] = useState(false);
+  // In a marathon: standard rules, straight to the game.
+  const [playing, setPlaying] = useState(!!useMarathon());
   const vsCpu = mode === 'cpu';
 
   if (!playing) {
@@ -152,9 +155,9 @@ function Forza4Game({ vsCpu, options, difficulty, onChange }: GameProps) {
           detail={state.timedOut ? t`Tempo scaduto` : undefined}
         />
       )}
-      <button className="btn" onClick={onChange}>
+      <SetupButton onClick={onChange}>
         {t`Cambia opzioni`}
-      </button>
+      </SetupButton>
       {vsCpu && <p className="hint">{t`Le partite contro il computer non assegnano punti in classifica.`}</p>}
     </div>
   );
