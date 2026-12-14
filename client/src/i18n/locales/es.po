@@ -2131,34 +2131,34 @@ msgstr "Sois compañeros en la partida por parejas: luego invitad a los rivales.
 msgid "Invia l'invito"
 msgstr "Enviar la invitación"
 
-#: src/components/EndScreen.tsx:48
+#: src/components/EndScreen.tsx:53
 msgid "Mostra il risultato"
 msgstr "Mostrar el resultado"
 
-#: src/components/EndScreen.tsx:62
-#: src/components/EndScreen.tsx:63
+#: src/components/EndScreen.tsx:67
+#: src/components/EndScreen.tsx:68
 msgid "Riduci per vedere il tavolo"
 msgstr "Reducir para ver la mesa"
 
-#: src/components/EndScreen.tsx:75
+#: src/components/EndScreen.tsx:80
 msgid "Rivincita"
 msgstr "Revancha"
 
-#: src/components/EndScreen.tsx:82
+#: src/components/EndScreen.tsx:87
 msgid "Dettagli"
 msgstr "Detalles"
 
-#: src/components/EndScreen.tsx:86
+#: src/components/EndScreen.tsx:91
 #: src/marathon/MarathonLocal.tsx:142
 msgid "Torna ai giochi"
 msgstr "Volver a los juegos"
 
 #. placeholder {0}: w.length
-#: src/components/EndScreen.tsx:115
+#: src/components/EndScreen.tsx:120
 msgid "{0, plural, one {Vince {names}!} other {Vincono {names}!}}"
 msgstr "{0, plural, one {¡Gana {names}!} other {¡Ganan {names}!}}"
 
-#: src/components/EndScreen.tsx:139
+#: src/components/EndScreen.tsx:144
 msgid "Continua la maratona"
 msgstr "Continuar el maratón"
 

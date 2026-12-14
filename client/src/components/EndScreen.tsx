@@ -38,7 +38,12 @@ export function EndScreen({ outcome, title, detail, children, onRematch, rematch
   const details = useEndDetailsAction();
   useEffect(() => {
     if (inline || !open) return;
-    const onKey = (e: KeyboardEvent) => e.key === 'Escape' && setOpen(false);
+    const onKey = (e: KeyboardEvent) => {
+      // Esc belongs to a dialog open over it (invites, a game's details), not to the result.
+      if (e.key !== 'Escape' || e.defaultPrevented) return;
+      if (document.querySelector('dialog[open], [role="dialog"][aria-modal]')) return;
+      setOpen(false);
+    };
     document.addEventListener('keydown', onKey);
     return () => document.removeEventListener('keydown', onKey);
   }, [inline, open]);
