@@ -109,7 +109,13 @@ export function OcaTable({ state, name, controls, you, onMove, onBusy }: Props) 
   return (
     <>
       <div className="turn-halo oca-halo" style={{ ['--turn-color' as string]: current ? colorOf(current) : undefined }}>
-        <OcaBoard state={state} shown={shown} active={active} colorOf={(i) => i} />
+        <OcaBoard
+          state={state}
+          shown={shown}
+          active={active}
+          colorOf={(i) => i}
+          labels={state.players.map((_, i) => (isYou(i) ? t`Tu` : nameOf(i).slice(0, 8)))}
+        />
       </div>
       <div className="oca-controls card">
         <p className={`status with-icon ${state.winner !== null && !busy ? 'done' : ''}`}>{status}</p>

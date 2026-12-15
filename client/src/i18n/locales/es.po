@@ -636,7 +636,7 @@ msgstr "Acuarela"
 #: ../shared/src/games/kaboo.ts:353
 #: ../shared/src/games/ludo.ts:111
 #: ../shared/src/games/memory.ts:197
-#: ../shared/src/games/oca.ts:211
+#: ../shared/src/games/oca.ts:213
 #: ../shared/src/games/rps.ts:190
 #: ../shared/src/games/rubamazzo.ts:192
 #: ../shared/src/games/scartino.ts:333
@@ -677,7 +677,7 @@ msgstr "No estás en esta partida"
 #: ../shared/src/games/ludo.ts:113
 #: ../shared/src/games/ludo.ts:128
 #: ../shared/src/games/memory.ts:201
-#: ../shared/src/games/oca.ts:214
+#: ../shared/src/games/oca.ts:216
 #: ../shared/src/games/rps.ts:195
 #: ../shared/src/games/rubamazzo.ts:194
 #: ../shared/src/games/scartino.ts:285
@@ -807,7 +807,7 @@ msgstr "Posición de los barcos no válida"
 #: ../shared/src/games/kaboo.ts:380
 #: ../shared/src/games/ludo.ts:112
 #: ../shared/src/games/memory.ts:198
-#: ../shared/src/games/oca.ts:212
+#: ../shared/src/games/oca.ts:214
 #: ../shared/src/games/rubamazzo.ts:193
 #: ../shared/src/games/scartino.ts:366
 #: ../shared/src/games/scopa.ts:287
@@ -3029,7 +3029,8 @@ msgstr "Empezar"
 #: src/games/ludo/LudoTable.tsx:90
 #: src/games/memory/MemoryLocal.tsx:83
 #: src/games/oca/OcaLocal.tsx:50
-#: src/games/oca/OcaTable.tsx:121
+#: src/games/oca/OcaTable.tsx:117
+#: src/games/oca/OcaTable.tsx:127
 #: src/games/rps/RpsLocal.tsx:78
 #: src/games/rubamazzo/RubamazzoLocal.tsx:69
 #: src/games/rubamazzo/RubamazzoTable.tsx:49
@@ -3574,7 +3575,7 @@ msgstr "{name}: juega una carta"
 #: src/games/briscola/BriscolaTable.tsx:97
 #: src/games/kaboo/KabooTable.tsx:271
 #: src/games/ludo/LudoTable.tsx:90
-#: src/games/oca/OcaTable.tsx:121
+#: src/games/oca/OcaTable.tsx:127
 #: src/games/scartino/ScartinoTable.tsx:157
 #: src/games/tris/TrisOnline.tsx:21
 msgid "(tu)"
@@ -3933,6 +3934,7 @@ msgid "{n} tessere"
 msgstr "{n} fichas"
 
 #: src/games/domino/DominoTable.tsx:171
+#: src/games/oca/OcaBoard.tsx:89
 msgid "Pozzo"
 msgstr "Pozo"
 
@@ -4767,7 +4769,7 @@ msgid "Muovi in diagonale, cattura le pedine avversarie e fai dama."
 msgstr "Mueve en diagonal, captura los peones del rival y corona dama."
 
 #: src/games/index.ts:340
-#: src/games/oca/OcaTable.tsx:144
+#: src/games/oca/OcaTable.tsx:150
 msgid "Gioco dell'Oca"
 msgstr "Juego de la Oca"
 
@@ -5432,7 +5434,7 @@ msgid "Partenza"
 msgstr "Salida"
 
 #: src/games/oca/OcaBoard.tsx:43
-#: src/games/oca/OcaBoard.tsx:226
+#: src/games/oca/OcaBoard.tsx:268
 msgid "Arrivo"
 msgstr "Llegada"
 
@@ -5480,11 +5482,43 @@ msgstr "Cárcel: {n} turnos sin jugar"
 msgid "Pozzo: fermo finché non arriva un altro giocatore"
 msgstr "Pozo: quieto hasta que llegue otro jugador"
 
-#: src/games/oca/OcaBoard.tsx:166
+#: src/games/oca/OcaBoard.tsx:73
+msgid "Oca"
+msgstr "Oca"
+
+#: src/games/oca/OcaBoard.tsx:75
+msgid "Ponte"
+msgstr "Puente"
+
+#: src/games/oca/OcaBoard.tsx:77
+msgid "Avanti"
+msgstr "Avanza"
+
+#: src/games/oca/OcaBoard.tsx:79
+msgid "Indietro"
+msgstr "Atrás"
+
+#: src/games/oca/OcaBoard.tsx:81
+msgid "Labirinto"
+msgstr "Laberinto"
+
+#: src/games/oca/OcaBoard.tsx:83
+msgid "Scheletro"
+msgstr "Calavera"
+
+#: src/games/oca/OcaBoard.tsx:85
+msgid "Locanda"
+msgstr "Posada"
+
+#: src/games/oca/OcaBoard.tsx:87
+msgid "Prigione"
+msgstr "Cárcel"
+
+#: src/games/oca/OcaBoard.tsx:202
 msgid "Tabellone del Gioco dell'Oca"
 msgstr "Tablero del Juego de la Oca"
 
-#: src/games/oca/OcaBoard.tsx:191
+#: src/games/oca/OcaBoard.tsx:228
 msgid "Via"
 msgstr "Salida"
 
@@ -5591,19 +5625,19 @@ msgstr "{name}: tira los dados"
 msgid "{name} salta il turno"
 msgstr "{name} pierde el turno"
 
-#: src/games/oca/OcaTable.tsx:123
+#: src/games/oca/OcaTable.tsx:129
 msgid "Turni da saltare"
 msgstr "Turnos sin jugar"
 
-#: src/games/oca/OcaTable.tsx:137
+#: src/games/oca/OcaTable.tsx:143
 msgid "Lancia i dadi"
 msgstr "Tirar los dados"
 
-#: src/games/oca/OcaTable.tsx:137
+#: src/games/oca/OcaTable.tsx:143
 msgid "Dadi: {a} e {b}"
 msgstr "Dados: {a} y {b}"
 
-#: src/games/oca/OcaTable.tsx:142
+#: src/games/oca/OcaTable.tsx:148
 msgid "Tocca i dadi per lanciarli"
 msgstr "Toca los dados para tirarlos"
 

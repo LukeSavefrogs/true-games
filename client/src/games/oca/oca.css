@@ -30,11 +30,11 @@
 .oca-board svg { display: block; width: 100%; height: 100%; }
 .oca-halo { border-radius: 24px; }
 
-.oca-bg { fill: var(--oca-paper); stroke: var(--oca-wood); stroke-width: 3; }
 /* Mint, rose and lavender: fainter on the dark paper. */
 .oca-wash.w1 stop { stop-color: light-dark(rgb(149 228 220 / 0.5), rgb(149 228 220 / 0.14)); }
 .oca-wash.w2 stop { stop-color: light-dark(rgb(245 179 211 / 0.5), rgb(245 179 211 / 0.14)); }
 .oca-wash.w3 stop { stop-color: light-dark(rgb(211 179 244 / 0.5), rgb(211 179 244 / 0.14)); }
+.oca-road { fill: none; stroke: var(--oca-paper); stroke-linejoin: round; filter: drop-shadow(0 1px 2px rgb(45 40 67 / 0.12)); }
 .oca-track { fill: none; stroke: var(--oca-line); stroke-linejoin: round; }
 
 .oca-cell > path { fill: var(--oca-plain); stroke: var(--oca-line); stroke-width: 0.8; stroke-linejoin: round; }
@@ -47,6 +47,8 @@
 .oca-num { font-size: 9.5px; font-weight: 700; fill: var(--oca-ink); text-anchor: middle; dominant-baseline: middle; }
 .oca-num.small { font-size: 6.5px; }
 .oca-to { font-size: 6px; font-weight: 800; fill: var(--oca-ink); text-anchor: middle; dominant-baseline: middle; opacity: 0.8; }
+.oca-caption rect { fill: light-dark(#fffaf0, #2f2a44); stroke: var(--oca-line); stroke-width: 0.5; opacity: 0.92; }
+.oca-caption text { font-size: 4.6px; font-weight: 800; fill: var(--oca-ink); text-anchor: middle; dominant-baseline: middle; }
 .oca-start { font-size: 9px; font-weight: 800; fill: var(--oca-ink); text-anchor: middle; dominant-baseline: middle; }
 
 .oca-island rect { fill: var(--oca-goal); stroke: var(--oca-wood); stroke-width: 2; }
@@ -62,6 +64,10 @@
 .oca-pawn-neck { fill: none; stroke: var(--c); stroke-width: 3.6; stroke-linecap: round; }
 .oca-pawn-beak { fill: #f0a03a; stroke: #b86d1c; stroke-width: 0.5; }
 .oca-pawn-eye { fill: #2d2843; }
+.oca-pawn-label {
+  font-size: 6px; font-weight: 900; text-anchor: middle; text-transform: uppercase; letter-spacing: 0.3px;
+  fill: color-mix(in srgb, var(--c) 55%, var(--ink)); paint-order: stroke; stroke: var(--oca-paper); stroke-width: 2px;
+}
 .oca-pawn-base { fill: rgb(45 40 67 / 0.35); }
 .oca-pawn-shape { filter: drop-shadow(0 1px 0.6px rgb(45 40 67 / 0.4)); }
 .oca-pawn.active .oca-pawn-shape { animation: oca-bob 1s ease-in-out infinite; }
@@ -94,11 +100,13 @@
 .oca-die {
   width: 54px; height: 54px; padding: 7px; border-radius: 11px; display: grid;
   grid-template-columns: repeat(3, 1fr); grid-template-rows: repeat(3, 1fr); place-items: center;
-  background: light-dark(#fffaf0, #f3ead8); border: 3px solid var(--c);
-  box-shadow: 0 3px 0 color-mix(in srgb, var(--c) 60%, var(--ink));
+  background: radial-gradient(circle at 30% 25%, #fffdf6, #f1e2c4); border: 2px solid color-mix(in srgb, var(--c) 70%, #c9ab80);
+  box-shadow: 2px 4px 0 #d2b98f, 0 6px 10px rgb(45 40 67 / 0.18);
+  rotate: -7deg;
 }
+.oca-die + .oca-die { rotate: 6deg; }
 .oca-die span { width: 8px; height: 8px; border-radius: 50%; }
-.oca-die .pip { background: #3b3148; }
+.oca-die .pip { background: radial-gradient(circle at 35% 35%, #6b4a32, #2e2018); }
 .oca-dice.idle .pip { opacity: 0.25; }
 .oca-die.rolling { animation: oca-roll 0.65s ease-out; }
 .oca-die.rolling + .oca-die.rolling { animation-direction: reverse; }
