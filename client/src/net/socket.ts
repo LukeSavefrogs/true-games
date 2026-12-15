@@ -28,7 +28,9 @@ function connected(): Promise<boolean> {
     const onConnect = () => done(true);
     const timer = setTimeout(() => done(false), TIMEOUT);
     socket.on('connect', onConnect);
-    socket.connect();
+    // Only once: calling connect() again while the engine is open but the
+    // namespace isn't yet sends another CONNECT packet, and the server drops the session.
+    if (!socket.active) socket.connect();
   });
 }
 
