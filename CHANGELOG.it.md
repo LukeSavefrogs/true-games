@@ -14,7 +14,8 @@ e questo progetto segue il [Versionamento Semantico](https://semver.org/lang/it/
 - **Burraco**: regole italiane, 1 contro 1 o 2 contro 2, online o contro
   il computer, a 1005 o 2005 punti, con punteggi automatici e tempo per
   turno facoltativo. Online il computer può occupare i posti liberi
-  (senza punti).
+  (senza punti). Le carte si trascinano per ordinare la mano, calare,
+  attaccare o scartare, e toccando gli scarti si scarta la carta scelta.
 
 ## [0.4.1] - 2026-12-15
 
