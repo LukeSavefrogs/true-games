@@ -4938,47 +4938,47 @@ msgstr "Dadi messi da parte"
 msgid "Punti del turno"
 msgstr "Punti del turno"
 
-#: src/games/farkle/FarkleTable.tsx:197
+#: src/games/farkle/FarkleTable.tsx:201
 msgid "Tira i dadi"
 msgstr "Tira i dadi"
 
-#: src/games/farkle/FarkleTable.tsx:197
+#: src/games/farkle/FarkleTable.tsx:201
 msgid "I dadi aspettano il lancio"
 msgstr "I dadi aspettano il lancio"
 
-#: src/games/farkle/FarkleTable.tsx:197
+#: src/games/farkle/FarkleTable.tsx:201
 msgid "Farkle: {dice}"
 msgstr "Farkle: {dice}"
 
-#: src/games/farkle/FarkleTable.tsx:204
+#: src/games/farkle/FarkleTable.tsx:208
 msgid "Tocca i dadi per tirarli"
 msgstr "Tocca i dadi per tirarli"
 
-#: src/games/farkle/FarkleTable.tsx:227
+#: src/games/farkle/FarkleTable.tsx:232
 msgid "Tocca i dadi che fanno punti per metterli da parte"
 msgstr "Tocca i dadi che fanno punti per metterli da parte"
 
-#: src/games/farkle/FarkleTable.tsx:230
+#: src/games/farkle/FarkleTable.tsx:234
 msgid "Selezionati: +{p} · turno: {total}"
 msgstr "Selezionati: +{p} · turno: {total}"
 
-#: src/games/farkle/FarkleTable.tsx:231
+#: src/games/farkle/FarkleTable.tsx:235
 msgid "Ogni dado messo da parte deve fare punti"
 msgstr "Ogni dado messo da parte deve fare punti"
 
-#: src/games/farkle/FarkleTable.tsx:240
+#: src/games/farkle/FarkleTable.tsx:243
 msgid "Hot Dice: rilancia 6 dadi"
 msgstr "Hot Dice: rilancia 6 dadi"
 
-#: src/games/farkle/FarkleTable.tsx:241
+#: src/games/farkle/FarkleTable.tsx:244
 msgid "{left, plural, one {Rilancia # dado} other {Rilancia # dadi}}"
 msgstr "{left, plural, one {Rilancia # dado} other {Rilancia # dadi}}"
 
-#: src/games/farkle/FarkleTable.tsx:244
+#: src/games/farkle/FarkleTable.tsx:247
 msgid "Metti in banca {p}"
 msgstr "Metti in banca {p}"
 
-#: src/games/farkle/FarkleTable.tsx:251
+#: src/games/farkle/FarkleTable.tsx:253
 msgid "Per entrare in gioco servono almeno {entry} punti in un turno"
 msgstr "Per entrare in gioco servono almeno {entry} punti in un turno"
 
