@@ -5,7 +5,7 @@ import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import express from 'express';
 import { Server } from 'socket.io';
-import { checkSoloResult, isCatalogGameId, msg, SOLO_BATCH, type SoloResult, type Ack, type ClientToServer, type FriendsView, type PlayerLook, type ServerToClient } from '@veroplay/shared';
+import { checkSoloResult, isCatalogGameId, msg, SOLO_BATCH, SOLO_RESULT_GAMES, SOLO_RULES, type SoloResultGameId, type SoloResult, type Ack, type ClientToServer, type FriendsView, type PlayerLook, type ServerToClient } from '@veroplay/shared';
 import { authRouter, guestId, isValidToken, limiter, onSessionsRevoked, resolvePlayer } from './auth';
 import { ENVIRONMENT } from './env';
 import {
@@ -17,6 +17,7 @@ import {
   initDb,
   isUsername,
   leaderboard,
+  soloRecords,
   playerStats,
   recordBonus,
   recordGame,
@@ -379,6 +380,23 @@ io.on('connection', (socket) => {
       reply(ack, { ok: true, rows: await leaderboard(gameId) });
     } catch (e) {
       console.error('Leaderboard unavailable', e);
+      reply(ack, { ok: false, error: msg('Classifica non disponibile') });
+    }
+  });
+
+  socket.on('stats:records', async (p, ack) => {
+    const gameId = p?.gameId as SoloResultGameId;
+    const level = p?.level ?? null;
+    const levels: readonly string[] | undefined = SOLO_RESULT_GAMES.includes(gameId) ? SOLO_RULES[gameId].levels : undefined;
+    if (!levels || (level === null ? levels.length > 0 : !levels.includes(level))) {
+      return reply(ack, { ok: false, error: msg('Classifica non disponibile') });
+    }
+    try {
+      // Guests have no friends: only their own record.
+      const only = p.friends === true ? ((await accountById(playerId)) ? [playerId, ...(await friendIds(playerId))] : []) : undefined;
+      reply(ack, { ok: true, ...(await soloRecords(gameId, level, playerId, 50, only)) });
+    } catch (e) {
+      console.error('Records unavailable', e);
       reply(ack, { ok: false, error: msg('Classifica non disponibile') });
     }
   });
