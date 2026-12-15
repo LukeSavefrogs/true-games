@@ -50,7 +50,9 @@ export type Goal =
   /** Single-player: score `count` in one game (at `level` or `minLevel`, as for soloGames). */
   | { kind: 'soloBest'; gameId: SoloResultGameId; count: number; level?: string; minLevel?: string }
   /** Single-player: win a game (at `level` or `minLevel`, as for soloGames) within `seconds`. */
-  | { kind: 'soloFast'; gameId: SoloResultGameId; seconds: number; level?: string; minLevel?: string };
+  | { kind: 'soloFast'; gameId: SoloResultGameId; seconds: number; level?: string; minLevel?: string }
+  /** Single-player: win a game (at `level` or `minLevel`, as for soloGames) with a score of `count` or less (e.g. moves). */
+  | { kind: 'soloFewest'; gameId: SoloResultGameId; count: number; level?: string; minLevel?: string };
 
 export type MissionCategory = 'daily' | 'achievement' | 'challenge' | 'solo';
 
@@ -162,6 +164,19 @@ export const SOLO_MISSIONS: Record<SoloResultGameId, readonly { id: string; goal
     { id: 'tile-4096', goal: { kind: 'soloBest', gameId: '2048', count: 4096 }, reward: 200 },
     { id: 'time-60', goal: { kind: 'soloPlaytime', gameId: '2048', minutes: 60 }, reward: 30 },
     { id: 'time-300', goal: { kind: 'soloPlaytime', gameId: '2048', minutes: 300 }, reward: 100 },
+  ],
+  // The score is the moves played; a game is won with the tiles in order.
+  fifteen: [
+    { id: 'won-1', goal: { kind: 'soloGames', gameId: 'fifteen', count: 1, won: true }, reward: 10 },
+    { id: 'won-5', goal: { kind: 'soloGames', gameId: 'fifteen', count: 5, won: true }, reward: 20 },
+    { id: 'won-25', goal: { kind: 'soloGames', gameId: 'fifteen', count: 25, won: true }, reward: 60 },
+    { id: 'won-100', goal: { kind: 'soloGames', gameId: 'fifteen', count: 100, won: true }, reward: 150 },
+    { id: 'fast-180', goal: { kind: 'soloFast', gameId: 'fifteen', seconds: 3 * 60 }, reward: 20 },
+    { id: 'fast-120', goal: { kind: 'soloFast', gameId: 'fifteen', seconds: 2 * 60 }, reward: 40 },
+    { id: 'fast-60', goal: { kind: 'soloFast', gameId: 'fifteen', seconds: 60 }, reward: 100 },
+    { id: 'moves-150', goal: { kind: 'soloFewest', gameId: 'fifteen', count: 150 }, reward: 30 },
+    { id: 'moves-80', goal: { kind: 'soloFewest', gameId: 'fifteen', count: 80 }, reward: 120 },
+    { id: 'time-60', goal: { kind: 'soloPlaytime', gameId: 'fifteen', minutes: 60 }, reward: 30 },
   ],
 };
 
@@ -318,6 +333,8 @@ function measure(goal: Goal, { records, solo }: Played, done: { challenges: numb
       return soloOf(goal.gameId, goal).reduce((best, r) => Math.max(best, r.score), 0);
     case 'soloFast':
       return soloOf(goal.gameId, goal).some((r) => r.won && r.seconds > 0 && r.seconds <= goal.seconds) ? 1 : 0;
+    case 'soloFewest':
+      return soloOf(goal.gameId, goal).some((r) => r.won && r.score <= goal.count) ? 1 : 0;
   }
 }
 
@@ -328,6 +345,7 @@ function target(goal: Goal) {
       return goal.minutes;
     case 'fastWin':
     case 'soloFast':
+    case 'soloFewest':
       return 1;
     default:
       return goal.count;
