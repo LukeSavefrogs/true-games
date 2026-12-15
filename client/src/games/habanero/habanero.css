@@ -176,6 +176,21 @@ button.hb-pile:not(:disabled) .hb-card { outline: 3px solid var(--accent, var(--
 .hb-slot.picked { transform: translateY(-0.6rem); }
 .hb-slot.picked .hb-card { outline: 3px solid var(--text); outline-offset: 2px; }
 
+/* Dragging cards: vertical moves drag, horizontal ones still scroll the hand. */
+.hb-slot, .hb-grab { touch-action: pan-x; }
+.hb-grab { display: inline-flex; cursor: grab; touch-action: none; }
+.hb-slot.dragging, .hb-grab.dragging { opacity: 0.35; }
+.hb-ghost {
+  position: fixed; z-index: 50; pointer-events: none; --hb-w: 84px;
+  transform: translate(-50%, -60%) rotate(4deg); filter: drop-shadow(0 8px 14px rgb(0 0 0 / 0.3));
+}
+.hb-table.dragging { outline-style: dashed; outline-color: color-mix(in srgb, var(--gold) 60%, transparent); }
+.hb-table.drop { outline-style: solid; outline-color: var(--gold); background: color-mix(in srgb, var(--gold) 18%, var(--card)); }
+.hb-seat.can-drop { border-style: dashed; border-color: var(--seat); }
+.hb-seat.drop { border-style: solid; background: color-mix(in srgb, var(--seat) 25%, var(--card)); color: var(--text); }
+.hb-arrange.drop .hb-card { outline: 3px solid var(--gold); outline-offset: 3px; }
+.hb-hint { margin: 0; text-align: center; font-size: 0.8rem; }
+
 /* A Habanero drawn: the big card over the table. */
 .hb-shout {
   position: fixed; inset: 0; z-index: 40; display: flex; flex-direction: column; align-items: center; justify-content: center;

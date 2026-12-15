@@ -17,6 +17,7 @@ import { TurnBanner } from '../../components/TurnBanner';
 import { useCountdown } from '../../components/TimerChip';
 import { tr } from '../../i18n';
 import { CardBack, CardFace, cardName } from './HabaneroCard';
+import { useCardDrag } from './drag';
 
 /** Color of each seat at the table. */
 const SEAT_COLORS = ['var(--x)', 'var(--o)', 'var(--ok)', 'var(--gold)'];
@@ -36,6 +37,9 @@ interface Props {
   /** Changes with every update, to restart the countdown. */
   tick: unknown;
 }
+
+/** Where a card of the hand can be dropped: on the table, or on an opponent (Ruba ingrediente). */
+type HandTarget = { kind: 'table' } | { kind: 'seat'; seat: number };
 
 interface Shout {
   seq: number;
@@ -218,6 +222,53 @@ export function HabaneroTable({ view: v, name, canAct, you, onMove, tick }: Prop
   const timed = counted !== null && v.phase !== 'pending' && v.phase !== 'over';
   const top = v.discard[v.discard.length - 1];
 
+  /** Plays a card of the hand dropped on the table or on an opponent. */
+  function dropHand(target: HandTarget, id: number) {
+    const card = v.hand.find((c) => c.id === id);
+    if (!card) return;
+    if (card.kind === 'sputa') {
+      onMove({ type: 'sputa', card: id });
+      return;
+    }
+    if (card.kind === 'ruba') {
+      const victim = target.kind === 'seat' ? target.seat : targets.length === 1 ? targets[0] : null;
+      // More than one opponent to rob: the card opens, to choose whom.
+      if (victim === null) setSelected(id);
+      else onMove({ type: 'play', card: id, target: victim });
+      return;
+    }
+    onMove({ type: 'play', card: id });
+  }
+
+  const handDrag = useCardDrag<HandTarget>({
+    resolve(x, y, id) {
+      const card = v.hand.find((c) => c.id === id);
+      const el = document.elementFromPoint(x, y);
+      if (!card || !el) return null;
+      const onTable = !!el.closest('.hb-table');
+      if (card.kind === 'sputa') return canSputa && onTable ? { kind: 'table' } : null;
+      if (!playing || !isHabaneroAction(card.kind)) return null;
+      const seat = el.closest<HTMLElement>('[data-seat]');
+      if (card.kind === 'ruba' && seat && targets.includes(Number(seat.dataset.seat))) return { kind: 'seat', seat: Number(seat.dataset.seat) };
+      return onTable ? { kind: 'table' } : null;
+    },
+    drop: dropHand,
+  });
+  const dragged = handDrag.drag ? v.hand.find((c) => c.id === handDrag.drag!.id) : undefined;
+  // Only a card that can be played now lights up the places to drop it.
+  const droppable = !!dragged && (dragged.kind === 'sputa' ? canSputa : playing && isHabaneroAction(dragged.kind));
+
+  /** Impiattamento: a card dragged onto another place swaps with it. */
+  const arrangeDrag = useCardDrag<number>({
+    resolve(x, y) {
+      const el = document.elementFromPoint(x, y)?.closest<HTMLElement>('[data-arrange]');
+      return el ? Number(el.dataset.arrange) : null;
+    },
+    drop(to, from) {
+      if (to !== from) moveArranged(from, to - from);
+    },
+  });
+
   function moveArranged(from: number, by: number) {
     const to = from + by;
     if (to < 0 || to >= order.length) return;
@@ -238,7 +289,8 @@ export function HabaneroTable({ view: v, name, canAct, you, onMove, tick }: Prop
         {v.players.map((id, i) => (
           <span
             key={id}
-            className={`hb-seat ${i === v.turn && v.phase !== 'over' ? 'active' : ''} ${v.alive[i] ? '' : 'out'} ${v.winner === i ? 'won' : ''}`}
+            data-seat={i}
+            className={`hb-seat ${i === v.turn && v.phase !== 'over' ? 'active' : ''} ${v.alive[i] ? '' : 'out'} ${v.winner === i ? 'won' : ''} ${handDrag.drag?.target?.kind === 'seat' && handDrag.drag.target.seat === i ? 'drop' : ''} ${droppable && dragged?.kind === 'ruba' && targets.includes(i) ? 'can-drop' : ''}`}
             style={{ ['--seat' as string]: seatColor(i) }}
           >
             {v.alive[i] ? null : <Skull size={14} aria-label={t`Fuori dalla partita`} />}
@@ -263,7 +315,7 @@ export function HabaneroTable({ view: v, name, canAct, you, onMove, tick }: Prop
         )}
       </p>
 
-      <div className="hb-table turn-halo" style={{ ['--turn-color' as string]: current ? seatColor(v.turn) : undefined }}>
+      <div className={`hb-table turn-halo ${droppable ? 'dragging' : ''} ${handDrag.drag?.target?.kind === 'table' ? 'drop' : ''}`} style={{ ['--turn-color' as string]: current ? seatColor(v.turn) : undefined }}>
         <div className="hb-center">
           <button
             type="button"
@@ -332,9 +384,14 @@ export function HabaneroTable({ view: v, name, canAct, you, onMove, tick }: Prop
         <div className="hb-sheet card">
           <div className="hb-row">
             {order3.map((c, i) => (
-              <div key={c.id} className="hb-arrange">
+              <div key={c.id} className={`hb-arrange ${arrangeDrag.drag?.target === i ? 'drop' : ''}`} data-arrange={i}>
                 <span className="hb-pos">{i === 0 ? t`In cima` : `${i + 1}ª`}</span>
-                <CardFace kind={c.kind} compact />
+                <span
+                  className={`hb-grab ${arrangeDrag.drag?.id === i ? 'dragging' : ''}`}
+                  onPointerDown={(e) => arrangeDrag.start(e, i)}
+                >
+                  <CardFace kind={c.kind} compact />
+                </span>
                 <span className="row">
                   <button type="button" className="btn icon" disabled={i === 0} onClick={() => moveArranged(i, -1)} aria-label={t`Sposta a sinistra`}>
                     <ArrowLeft size={18} />
@@ -435,14 +492,28 @@ export function HabaneroTable({ view: v, name, canAct, you, onMove, tick }: Prop
               key={c.id}
               type="button"
               role="listitem"
-              className={`hb-slot ${selected === c.id ? 'picked' : ''} ${playing && isHabaneroAction(c.kind) ? 'playable' : ''} ${canSputa && c.kind === 'sputa' ? 'playable' : ''}`}
-              onClick={() => setSelected(selected === c.id ? null : c.id)}
+              data-card={c.id}
+              onPointerDown={(e) => handDrag.start(e, c.id)}
+              className={`hb-slot ${handDrag.drag?.id === c.id ? 'dragging' : ''} ${selected === c.id ? 'picked' : ''} ${playing && isHabaneroAction(c.kind) ? 'playable' : ''} ${canSputa && c.kind === 'sputa' ? 'playable' : ''}`}
+              onClick={() => !handDrag.justDragged() && setSelected(selected === c.id ? null : c.id)}
               aria-label={cardName(c.kind)}
             >
               <CardFace kind={c.kind} compact />
             </button>
           ))}
           {v.hand.length === 0 && <p className="hint">{t`Non hai carte in mano`}</p>}
+        </div>
+      )}
+      {mine && v.hand.length > 0 && <p className="hint hb-hint">{t`Tocca una carta per leggerla, trascinala sul tavolo per giocarla`}</p>}
+
+      {handDrag.drag && dragged && (
+        <div className="hb-ghost" style={{ left: handDrag.drag.x, top: handDrag.drag.y }} aria-hidden>
+          <CardFace kind={dragged.kind} compact />
+        </div>
+      )}
+      {arrangeDrag.drag && order3[arrangeDrag.drag.id] && (
+        <div className="hb-ghost" style={{ left: arrangeDrag.drag.x, top: arrangeDrag.drag.y }} aria-hidden>
+          <CardFace kind={order3[arrangeDrag.drag.id].kind} compact />
         </div>
       )}
 
