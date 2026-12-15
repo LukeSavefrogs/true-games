@@ -35,18 +35,28 @@
 .ludo-token.movable { animation: ludo-pulse 0.9s ease-in-out infinite; outline: 3px solid var(--text); outline-offset: 1px; }
 @keyframes ludo-pulse { 50% { transform: translate(-50%, -62%); } }
 
-.ludo-panel { display: flex; align-items: center; gap: 1rem; min-height: 64px; }
+.ludo-panel { display: flex; flex-direction: column; align-items: center; gap: 0.35rem; margin-top: 0.5rem; }
 .ludo-dice {
-  width: 58px; height: 58px; padding: 9px; border-radius: 14px; display: grid;
+  width: 64px; height: 64px; padding: 10px; border-radius: 15px; display: grid;
   grid-template-columns: repeat(3, 1fr); grid-template-rows: repeat(3, 1fr); place-items: center;
   background: var(--card); border: 3px solid var(--c); box-shadow: 0 3px 0 color-mix(in srgb, var(--c) 60%, var(--ink));
+  transition: opacity 0.2s, filter 0.2s;
 }
-.ludo-dice span { width: 9px; height: 9px; border-radius: 50%; }
+.ludo-dice span { width: 10px; height: 10px; border-radius: 50%; }
 .ludo-dice .pip { background: var(--text); }
 .ludo-dice.idle .pip { opacity: 0.25; }
-.ludo-dice.ready { animation: ludo-wiggle 1.4s ease-in-out infinite; }
+/* Ready: raised, glowing and wiggling. Otherwise flat and faded. */
+.ludo-dice.ready {
+  cursor: pointer;
+  box-shadow: 0 4px 0 color-mix(in srgb, var(--c) 60%, var(--ink)), 0 0 0 0 color-mix(in srgb, var(--c) 60%, transparent);
+  animation: ludo-wiggle 1.4s ease-in-out infinite, ludo-glow 1.4s ease-out infinite;
+}
+.ludo-dice.ready:active { transform: translateY(3px); box-shadow: 0 1px 0 color-mix(in srgb, var(--c) 60%, var(--ink)); }
 .ludo-dice.rolling { animation: ludo-roll 0.6s ease-out; }
-.ludo-dice:disabled { cursor: default; }
+.ludo-dice:disabled:not(.rolling) { cursor: default; opacity: 0.5; filter: saturate(0.6); box-shadow: none; }
+.ludo-dice-hint { margin: 0; font-size: 0.9rem; font-weight: 700; color: var(--text); }
+.ludo-dice-hint.hidden { visibility: hidden; }
+@keyframes ludo-glow { 70%, 100% { box-shadow: 0 4px 0 color-mix(in srgb, var(--c) 60%, var(--ink)), 0 0 0 12px transparent; } }
 @keyframes ludo-roll {
   0% { transform: rotate(0) scale(1); }
   40% { transform: rotate(200deg) scale(1.15); }
@@ -66,4 +76,5 @@
 
 @media (prefers-reduced-motion: reduce) {
   .ludo-token, .ludo-token.movable, .ludo-dice.ready, .ludo-dice.rolling { animation: none; transition: none; }
+  .ludo-dice.ready { box-shadow: 0 4px 0 color-mix(in srgb, var(--c) 60%, var(--ink)), 0 0 0 4px color-mix(in srgb, var(--c) 45%, transparent); }
 }

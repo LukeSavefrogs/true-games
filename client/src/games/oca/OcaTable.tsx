@@ -135,7 +135,7 @@ export function OcaTable({ state, name, controls, you, onMove, onBusy }: Props) 
           {/* As in Farkle, the dice themselves are tapped: no separate button. */}
           <div className="oca-dice-wrap">
             <button
-              className={`oca-dice c${canRoll ? state.turn : (last?.player ?? state.turn)} ${canRoll ? 'ready' : ''} ${last ? '' : 'idle'}`}
+              className={`oca-dice c${canRoll ? state.turn : (last?.player ?? state.turn)} ${canRoll ? 'ready' : busy ? '' : 'waiting'} ${last ? '' : 'idle'}`}
               disabled={!canRoll}
               onClick={() => onMove({ type: 'roll' })}
               aria-label={canRoll ? t`Lancia i dadi` : t`Dadi: ${ph({ a: dice[0] })} e ${ph({ b: dice[1] })}`}
