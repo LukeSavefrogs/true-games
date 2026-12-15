@@ -187,6 +187,18 @@ describe('single-player missions', () => {
     expect(m.get('solo-sudoku-cells-500')).toMatchObject({ current: 135 });
   });
 
+  it('counts Gioco del 15 solves in few moves', () => {
+    const fifteen = (won: boolean, moves: number, seconds: number): SoloRecord => ({ gameId: 'fifteen', level: null, won, score: moves, seconds, playedAt: `${DAY} 10:00:00` });
+    const m = byId([], 0, [fifteen(true, 140, 150), fifteen(false, 40, 30), fifteen(true, 300, 100)]);
+    expect(m.get('solo-fifteen-won-5')).toMatchObject({ current: 2 });
+    expect(m.get('solo-fifteen-moves-150')?.done).toBe(true);
+    // The short game wasn't solved.
+    expect(m.get('solo-fifteen-moves-80')?.done).toBe(false);
+    expect(m.get('solo-fifteen-fast-120')?.done).toBe(true);
+    expect(m.get('solo-fifteen-fast-60')?.done).toBe(false);
+    expect(byId([], 0, [fifteen(true, 80, 90)]).get('solo-fifteen-moves-80')?.done).toBe(true);
+  });
+
   it('counts Solitario games alone, by cards drawn at a time', () => {
     const sol = (won: boolean, seconds: number, level: string): SoloRecord => ({ gameId: 'solitaire', level, won, score: won ? 52 : 30, seconds, playedAt: `${DAY} 10:00:00` });
     const m = byId([], 0, [sol(true, 4 * 60, '1'), sol(true, 7 * 60, '3'), sol(false, 10 * 60, '3')]);

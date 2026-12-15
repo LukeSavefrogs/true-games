@@ -49,6 +49,17 @@ describe('checkSoloResult', () => {
     expect(checkSoloResult({ ...sol, won: false, score: 53 })).toBeNull();
   });
 
+  it('accepts a Gioco del 15 game, but not an impossible solve', () => {
+    const fifteen = { ...result, gameId: 'fifteen', level: null, won: true, score: 180, seconds: 150 };
+    expect(checkSoloResult(fifteen)).toEqual(fifteen);
+    expect(checkSoloResult({ ...fifteen, won: false, score: 0, seconds: 0 })).not.toBeNull();
+    expect(checkSoloResult({ ...fifteen, level: 'hard' })).toBeNull();
+    // No shuffle is solved in fewer moves, nor in no time.
+    expect(checkSoloResult({ ...fifteen, score: 10 })).toBeNull();
+    expect(checkSoloResult({ ...fifteen, score: 30, seconds: 2 })).toBeNull();
+    expect(checkSoloResult({ ...fifteen, score: 5000, seconds: 100 })).toBeNull();
+  });
+
   it('rejects impossible results', () => {
     // Snake can't be won, and can't eat a fruit faster than its quickest step.
     expect(checkSoloResult({ ...result, won: true })).toBeNull();

@@ -3156,80 +3156,93 @@ msgstr "add up {n} with the biggest tile of each game"
 msgid "crea la tessera {n}"
 msgstr "make the {n} tile"
 
-#: src/components/missionRules.ts:58
+#: src/components/missionRules.ts:53
+msgid "{n, plural, one {fai # mossa in totale} other {fai # mosse in totale}}"
+msgstr "{n, plural, one {make # move in total} other {make # moves in total}}"
+
+#: src/components/missionRules.ts:54
+msgid "{n, plural, one {fai # mossa in una partita} other {fai # mosse in una partita}}"
+msgstr "{n, plural, one {make # move in one game} other {make # moves in one game}}"
+
+#: src/components/missionRules.ts:64
 msgid "{level} o superiore"
 msgstr "{level} or harder"
 
 #. placeholder {0}: goal.count
-#: src/components/missionRules.ts:66
+#: src/components/missionRules.ts:72
 msgid "{game}: {0, plural, one {gioca # partita} other {gioca # partite}}"
 msgstr "{game}: {0, plural, one {play # game} other {play # games}}"
 
 #. placeholder {0}: goal.count
 #. placeholder {0}: unlock.count
-#: src/components/missionRules.ts:67
+#: src/components/missionRules.ts:73
 #: src/components/unlock.ts:20
 msgid "{0, plural, one {Gioca # partita online} other {Gioca # partite online}}"
 msgstr "{0, plural, one {Play # online game} other {Play # online games}}"
 
 #. placeholder {0}: goal.count
-#: src/components/missionRules.ts:70
+#: src/components/missionRules.ts:76
 msgid "{game}: {0, plural, one {vinci # partita} other {vinci # partite}}"
 msgstr "{game}: {0, plural, one {win # game} other {win # games}}"
 
 #. placeholder {0}: goal.count
 #. placeholder {0}: unlock.count
-#: src/components/missionRules.ts:71
+#: src/components/missionRules.ts:77
 #: src/components/unlock.ts:22
 msgid "{0, plural, one {Vinci # partita online} other {Vinci # partite online}}"
 msgstr "{0, plural, one {Win # online game} other {Win # online games}}"
 
-#: src/components/missionRules.ts:73
+#: src/components/missionRules.ts:79
 #: src/components/unlock.ts:24
 msgid "Gioca online per {time}"
 msgstr "Play online for {time}"
 
 #. placeholder {0}: goal.count
-#: src/components/missionRules.ts:75
+#: src/components/missionRules.ts:81
 msgid "{0, plural, one {Gioca a # gioco} other {Gioca a # giochi diversi}}"
 msgstr "{0, plural, one {Play # game} other {Play # different games}}"
 
-#: src/components/missionRules.ts:77
+#: src/components/missionRules.ts:83
 msgid "{game}: vinci una partita entro {time}"
 msgstr "{game}: win a game within {time}"
 
 #. placeholder {0}: goal.count
-#: src/components/missionRules.ts:79
+#: src/components/missionRules.ts:85
 msgid "{0, plural, one {Completa # sfida a tempo} other {Completa # sfide a tempo}}"
 msgstr "{0, plural, one {Complete # timed challenge} other {Complete # timed challenges}}"
 
 #. placeholder {0}: goal.count
-#: src/components/missionRules.ts:81
+#: src/components/missionRules.ts:87
 msgid "{0, plural, one {Diventa maestro di # gioco (10 vittorie)} other {Diventa maestro di # giochi (10 vittorie ciascuno)}}"
 msgstr "{0, plural, one {Master # game (10 wins)} other {Master # games (10 wins each)}}"
 
 #. placeholder {0}: goal.count
-#: src/components/missionRules.ts:86
+#: src/components/missionRules.ts:92
 msgid "{0, plural, one {Completa # missione giornaliera} other {Completa # missioni giornaliere}}"
 msgstr "{0, plural, one {Complete # daily mission} other {Complete # daily missions}}"
 
 #. placeholder {0}: goal.count
-#: src/components/missionRules.ts:89
+#: src/components/missionRules.ts:95
 msgid "{game}: {0, plural, one {vinci # partita} other {vinci # partite}}{level}"
 msgstr "{game}: {0, plural, one {win # game} other {win # games}}{level}"
 
 #. placeholder {0}: goal.count
-#: src/components/missionRules.ts:90
+#: src/components/missionRules.ts:96
 msgid "{game}: {0, plural, one {gioca # partita} other {gioca # partite}}{level}"
 msgstr "{game}: {0, plural, one {play # game} other {play # games}}{level}"
 
-#: src/components/missionRules.ts:92
+#: src/components/missionRules.ts:98
 msgid "{game}: gioca per {time}"
 msgstr "{game}: play for {time}"
 
-#: src/components/missionRules.ts:98
+#: src/components/missionRules.ts:104
 msgid "{game}: vinci una partita entro {time}{level}"
 msgstr "{game}: win a game within {time}{level}"
+
+#. placeholder {0}: goal.count
+#: src/components/missionRules.ts:106
+msgid "{game}: {0, plural, one {vinci una partita in # mossa o meno} other {vinci una partita in # mosse o meno}}{level}"
+msgstr "{game}: {0, plural, one {win a game in # move or fewer} other {win a game in # moves or fewer}}{level}"
 
 #: src/components/unlock.ts:9
 msgid "{h, plural, one {# ora} other {# ore}}"
@@ -3283,6 +3296,9 @@ msgstr "You made the {G2048_GOAL} tile: you win! You can keep playing to beat yo
 #: src/games/2048/Local2048.tsx:235
 #: src/games/2048/Local2048.tsx:249
 #: src/games/2048/Local2048.tsx:266
+#: src/games/fifteen/LocalFifteen.tsx:167
+#: src/games/fifteen/LocalFifteen.tsx:188
+#: src/games/fifteen/LocalFifteen.tsx:214
 #: src/games/solitaire/SolitaireSolo.tsx:92
 #: src/games/solitaire/SolitaireSolo.tsx:230
 #: src/games/sudoku/SudokuLocal.tsx:115
@@ -3290,6 +3306,7 @@ msgid "Nuova partita"
 msgstr "New game"
 
 #: src/games/2048/Local2048.tsx:231
+#: src/games/fifteen/LocalFifteen.tsx:184
 #: src/games/snake/SnakeLocal.tsx:345
 #: src/games/solitaire/SolitaireSolo.tsx:222
 #: src/games/sudoku/SudokuLocal.tsx:311
@@ -3322,6 +3339,7 @@ msgid "Scorri in qualsiasi direzione (o usa le frecce) per fondere le tessere ug
 msgstr "Swipe in any direction (or use the arrow keys) to merge equal tiles!"
 
 #: src/games/2048/Local2048.tsx:257
+#: src/games/fifteen/LocalFifteen.tsx:205
 #: src/games/snake/SnakeLocal.tsx:377
 #: src/games/solitaire/SolitaireSolo.tsx:239
 #: src/games/sudoku/SudokuLocal.tsx:365
@@ -3329,6 +3347,7 @@ msgid "1 giocatore · Punti solo con le missioni"
 msgstr "1 player · Points only from missions"
 
 #: src/games/2048/Local2048.tsx:263
+#: src/games/fifteen/LocalFifteen.tsx:211
 msgid "Iniziare una nuova partita?"
 msgstr "Start a new game?"
 
@@ -4846,7 +4865,7 @@ msgid "Singolo 5"
 msgstr "Single 5"
 
 #: src/games/farkle/FarkleCombos.tsx:17
-#: src/games/index.ts:157
+#: src/games/index.ts:160
 msgid "Tris"
 msgstr "Tic-Tac-Toe"
 
@@ -5098,6 +5117,91 @@ msgstr "{left, plural, one {Roll # die} other {Roll # dice}}"
 msgid "Metti in banca"
 msgstr "Bank"
 
+#. placeholder {0}: formatClock(seconds)
+#. placeholder {0}: formatTime(seconds)
+#. placeholder {0}: formatTime(seconds.current)
+#: src/games/fifteen/LocalFifteen.tsx:156
+#: src/games/solitaire/SolitaireSolo.tsx:225
+#: src/games/sudoku/SudokuLocal.tsx:314
+msgid "Tempo: {0}"
+msgstr "Time: {0}"
+
+#: src/games/fifteen/LocalFifteen.tsx:158
+#: src/games/sudoku/SudokuLocal.tsx:294
+#: src/games/sudoku/SudokuOnline.tsx:124
+#: src/pages/RecordsBoard.tsx:118
+msgid "Tempo"
+msgstr "Time"
+
+#. placeholder {0}: state.moves
+#: src/games/fifteen/LocalFifteen.tsx:161
+msgid "Mosse: {0}"
+msgstr "Moves: {0}"
+
+#: src/games/fifteen/LocalFifteen.tsx:163
+msgid "Mosse"
+msgstr "Moves"
+
+#: src/games/fifteen/LocalFifteen.tsx:177
+msgid "Gioco del 15 risolto"
+msgstr "15 Puzzle solved"
+
+#: src/games/fifteen/LocalFifteen.tsx:177
+msgid "Gioco del 15: riordina le tessere da 1 a 15"
+msgstr "15 Puzzle: put the tiles in order from 1 to 15"
+
+#: src/games/fifteen/LocalFifteen.tsx:184
+msgid "Risolto!"
+msgstr "Solved!"
+
+#. placeholder {0}: state.moves
+#. placeholder {1}: formatClock(seconds)
+#: src/games/fifteen/LocalFifteen.tsx:185
+msgid "{0} mosse in {1}"
+msgstr "{0} moves in {1}"
+
+#: src/games/fifteen/LocalFifteen.tsx:197
+msgid "Trascina o tocca una tessera per muoverla!"
+msgstr "Drag or tap a tile to move it!"
+
+#. placeholder {0}: formatClock(best.seconds)
+#. placeholder {1}: best.moves
+#: src/games/fifteen/LocalFifteen.tsx:201
+msgid "Record: {0} · {1} mosse"
+msgstr "Record: {0} · {1} moves"
+
+#: src/games/fifteen/LocalFifteen.tsx:212
+msgid "La partita in corso finisce senza essere risolta, e conta per le missioni solo con il tempo giocato."
+msgstr "The game in progress ends unsolved, and counts for the missions only with the time played."
+
+#: src/games/fifteen/RulesFifteen.tsx:25
+msgid "Rimettere in ordine le 15 tessere numerate della griglia 4×4, da 1 a 15, dall'alto a sinistra fino in basso a destra, con la casella vuota in fondo."
+msgstr "Put the 15 numbered tiles of the 4×4 grid back in order, from 1 to 15, from the top left to the bottom right, with the empty square at the end."
+
+#: src/games/fifteen/RulesFifteen.tsx:28
+msgid "Tocca una tessera accanto alla casella vuota (sopra, sotto, a destra o a sinistra) e scivola al suo posto. Puoi anche trascinarla verso la casella vuota, o scorrere sulla griglia; su un computer vanno bene anche le frecce o WASD."
+msgstr "Tap a tile next to the empty square (above, below, right or left) and it slides into it. You can also drag it towards the empty square, or swipe on the grid; on a computer the arrow keys or WASD work too."
+
+#: src/games/fifteen/RulesFifteen.tsx:29
+msgid "Se tocchi una tessera più lontana ma sulla stessa riga o colonna della casella vuota, scivolano insieme anche quelle in mezzo: ogni tessera spostata conta come una mossa."
+msgstr "If you tap a tile further away but on the same row or column as the empty square, the ones in between slide along with it: every tile moved counts as one move."
+
+#: src/games/fifteen/RulesFifteen.tsx:30
+msgid "Toccando il 3 scivolano 1, 2 e 3: sono 3 mosse."
+msgstr "Tapping the 3 slides 1, 2 and 3: that's 3 moves."
+
+#: src/games/fifteen/RulesFifteen.tsx:35
+msgid "Le tessere vengono mescolate a caso a ogni nuova partita, ma sempre in modo che si possano rimettere in ordine."
+msgstr "The tiles are shuffled at random in every new game, but always so that they can be put back in order."
+
+#: src/games/fifteen/RulesFifteen.tsx:40
+msgid "Vinci quando tutte le tessere sono in ordine. Il cronometro parte con la prima mossa: meno tempo e meno mosse ti servono, meglio è."
+msgstr "You win when all the tiles are in order. The timer starts with your first move: the less time and the fewer moves you need, the better."
+
+#: src/games/fifteen/RulesFifteen.tsx:41
+msgid "Il tempo migliore e il minor numero di mosse restano salvati su questo dispositivo come record, e la partita in corso si salva da sola: la ritrovi quando torni. È un gioco per un giocatore: le partite non danno punti in classifica, che si guadagnano solo con le missioni."
+msgstr "The best time and the fewest moves stay saved on this device as records, and the game in progress saves itself: you'll find it when you come back. It's a single-player game: games give no leaderboard points, which are earned only with missions."
+
 #: src/games/forza4/Forza4Board.tsx:7
 #: src/games/scartino/ScartinoCard.tsx:9
 msgid "rosa"
@@ -5182,7 +5286,7 @@ msgid "{left, plural, one {Ultima mossa prima del pareggio} other {# mosse prima
 msgstr "{left, plural, one {Last move before the draw} other {# moves before the draw}}"
 
 #: src/games/habanero/HabaneroCard.tsx:31
-#: src/games/index.ts:426
+#: src/games/index.ts:441
 msgid "Habanero"
 msgstr "Habanero"
 
@@ -5847,226 +5951,236 @@ msgstr "Time for the word"
 msgid "{found}/{total} lettere · {misses} errori"
 msgstr "{found}/{total} letters · {misses} mistakes"
 
-#: src/games/index.ts:160
+#: src/games/index.ts:163
 msgid "Tre in fila e hai vinto."
 msgstr "Three in a row and you win."
 
-#: src/games/index.ts:161
-#: src/games/index.ts:233
-#: src/games/index.ts:257
-#: src/games/index.ts:270
-#: src/games/index.ts:282
-#: src/games/index.ts:294
-#: src/games/index.ts:308
-#: src/games/index.ts:344
-#: src/games/index.ts:356
+#: src/games/index.ts:164
+#: src/games/index.ts:236
+#: src/games/index.ts:260
+#: src/games/index.ts:273
+#: src/games/index.ts:285
+#: src/games/index.ts:297
+#: src/games/index.ts:311
+#: src/games/index.ts:347
+#: src/games/index.ts:359
 #: src/games/scopa/ScopaLocal.tsx:32
 msgid "2 giocatori"
 msgstr "2 players"
 
-#: src/games/index.ts:169
+#: src/games/index.ts:172
 msgid "Ludo"
 msgstr "Ludo"
 
-#: src/games/index.ts:172
+#: src/games/index.ts:175
 msgid "Tira il dado e porta a casa le tue pedine."
 msgstr "Roll the die and bring your pawns home."
 
-#: src/games/index.ts:173
-#: src/games/index.ts:185
-#: src/games/index.ts:245
-#: src/games/index.ts:320
-#: src/games/index.ts:368
-#: src/games/index.ts:430
+#: src/games/index.ts:176
+#: src/games/index.ts:188
+#: src/games/index.ts:248
+#: src/games/index.ts:323
+#: src/games/index.ts:371
+#: src/games/index.ts:445
 msgid "2–4 giocatori"
 msgstr "2–4 players"
 
-#: src/games/index.ts:181
+#: src/games/index.ts:184
 msgid "Rubamazzo"
 msgstr "Rubamazzo"
 
-#: src/games/index.ts:184
+#: src/games/index.ts:187
 msgid "Gioca la carta giusta e ruba il mazzetto agli altri."
 msgstr "Play the right card and steal the others’ piles."
 
-#: src/games/index.ts:193
+#: src/games/index.ts:196
 msgid "Scopa"
 msgstr "Scopa"
 
-#: src/games/index.ts:196
+#: src/games/index.ts:199
 msgid "Prendi le carte dalla tavola e fai scopa."
 msgstr "Capture the cards on the table and sweep it clean."
 
-#: src/games/index.ts:197
-#: src/games/index.ts:418
+#: src/games/index.ts:200
+#: src/games/index.ts:433
 msgid "2 o 4 giocatori"
 msgstr "2 or 4 players"
 
-#: src/games/index.ts:205
+#: src/games/index.ts:208
 msgid "Briscola"
 msgstr "Briscola"
 
-#: src/games/index.ts:208
+#: src/games/index.ts:211
 msgid "Il classico con le carte italiane: supera i 60 punti."
 msgstr "The classic with Italian cards: score over 60 points."
 
-#: src/games/index.ts:209
+#: src/games/index.ts:212
 msgid "2 o 4 giocatori (a coppie)"
 msgstr "2 or 4 players (in pairs)"
 
-#: src/games/index.ts:217
+#: src/games/index.ts:220
 msgid "Scartino"
 msgstr "Scartino"
 
-#: src/games/index.ts:220
+#: src/games/index.ts:223
 msgid "Scarta per colore o numero e grida «Scartino!»."
 msgstr "Discard by colour or number and shout “Scartino!”."
 
-#: src/games/index.ts:221
+#: src/games/index.ts:224
 msgid "2–6 giocatori"
 msgstr "2–6 players"
 
-#: src/games/index.ts:229
+#: src/games/index.ts:232
 msgid "L'Impiccato"
 msgstr "Hangman"
 
-#: src/games/index.ts:232
+#: src/games/index.ts:235
 msgid "Indovina la parola prima che l’omino sia completo."
 msgstr "Guess the word before the little man is complete."
 
-#: src/games/index.ts:241
+#: src/games/index.ts:244
 msgid "Kaboo"
 msgstr "Kaboo"
 
-#: src/games/index.ts:244
+#: src/games/index.ts:247
 msgid "Ricorda le tue carte coperte e grida «Kaboo!» col totale più basso."
 msgstr "Remember your face-down cards and shout “Kaboo!” with the lowest total."
 
-#: src/games/index.ts:253
+#: src/games/index.ts:256
 msgid "Sasso, Carta, Forbice"
 msgstr "Rock, Paper, Scissors"
 
-#: src/games/index.ts:256
+#: src/games/index.ts:259
 msgid "Sfida lampo: scegli in segreto e scopri chi vince."
 msgstr "Lightning duel: choose in secret and see who wins."
 
-#: src/games/index.ts:266
+#: src/games/index.ts:269
 msgid "Forza Quattro"
 msgstr "Four in a Row"
 
-#: src/games/index.ts:269
+#: src/games/index.ts:272
 msgid "Fai cadere i dischi e mettine quattro in fila."
 msgstr "Drop the discs and line up four of them."
 
-#: src/games/index.ts:278
+#: src/games/index.ts:281
 msgid "Battaglia Navale"
 msgstr "Battleship"
 
-#: src/games/index.ts:281
+#: src/games/index.ts:284
 msgid "Schiera la flotta tra le isole e affonda quella avversaria."
 msgstr "Deploy your fleet among the islands and sink the enemy's."
 
-#: src/games/index.ts:290
+#: src/games/index.ts:293
 msgid "Memory"
 msgstr "Memory"
 
-#: src/games/index.ts:293
+#: src/games/index.ts:296
 msgid "Scopri due carte alla volta e trova più coppie dell'avversario."
 msgstr "Turn two cards at a time and find more pairs than your opponent."
 
-#: src/games/index.ts:304
+#: src/games/index.ts:307
 msgid "Air Hockey"
 msgstr "Air Hockey"
 
-#: src/games/index.ts:307
+#: src/games/index.ts:310
 msgid "Sfida lampo in tempo reale: tira forte e difendi la porta."
 msgstr "A lightning real-time duel: shoot hard and guard your goal."
 
-#: src/games/index.ts:316
+#: src/games/index.ts:319
 msgid "Farkle"
 msgstr "Farkle"
 
-#: src/games/index.ts:319
+#: src/games/index.ts:322
 msgid "Lancia sei dadi, metti da parte i punti e sappi quando fermarti."
 msgstr "Roll six dice, set the points aside and know when to stop."
 
-#: src/games/index.ts:328
+#: src/games/index.ts:331
 msgid "Solitario Sfida"
 msgstr "Solitaire Challenge"
 
-#: src/games/index.ts:331
+#: src/games/index.ts:334
 msgid "Stesso mazzo, stesso tempo: chi chiude prima le 4 scale?"
 msgstr "Same deck, same time: who completes the 4 foundations first?"
 
-#: src/games/index.ts:332
-#: src/games/index.ts:394
+#: src/games/index.ts:335
+#: src/games/index.ts:397
 msgid "1 o 2 giocatori"
 msgstr "1 or 2 players"
 
-#: src/games/index.ts:340
+#: src/games/index.ts:343
 msgid "Dama Italiana"
 msgstr "Italian Checkers"
 
-#: src/games/index.ts:343
+#: src/games/index.ts:346
 msgid "Muovi in diagonale, cattura le pedine avversarie e fai dama."
 msgstr "Move diagonally, capture the opponent's men and get crowned."
 
-#: src/games/index.ts:352
+#: src/games/index.ts:355
 msgid "Scacchi"
 msgstr "Chess"
 
-#: src/games/index.ts:355
+#: src/games/index.ts:358
 msgid "Arrocco, en passant e promozione: dai scacco matto al re avversario."
 msgstr "Castling, en passant and promotion: checkmate the opponent's king."
 
-#: src/games/index.ts:364
+#: src/games/index.ts:367
 msgid "Gioco dell'Oca"
 msgstr "Game of the Goose"
 
-#: src/games/index.ts:367
+#: src/games/index.ts:370
 msgid "Lancia i dadi, sali sulle scale e arriva per primo alla casella 63."
 msgstr "Roll the dice, climb the ladders and be the first to reach square 63."
 
-#: src/games/index.ts:379
+#: src/games/index.ts:382
 msgid "Snake"
 msgstr "Snake"
 
-#: src/games/index.ts:382
+#: src/games/index.ts:385
 msgid "Guida il serpente, mangia la frutta e batti il record."
 msgstr "Guide the snake, eat the fruit and beat your record."
 
-#: src/games/index.ts:383
-#: src/games/index.ts:407
+#: src/games/index.ts:386
+#: src/games/index.ts:410
+#: src/games/index.ts:422
 msgid "1 giocatore"
 msgstr "1 player"
 
-#: src/games/index.ts:390
-#: src/games/suspended.ts:36
+#: src/games/index.ts:393
+#: src/games/suspended.ts:37
 msgid "Sudoku"
 msgstr "Sudoku"
 
-#: src/games/index.ts:393
+#: src/games/index.ts:396
 msgid "Riempi la griglia con i numeri da 1 a 9, senza ripetizioni."
 msgstr "Fill the grid with the numbers 1 to 9, with no repeats."
 
-#: src/games/index.ts:403
-#: src/games/suspended.ts:65
+#: src/games/index.ts:406
+#: src/games/suspended.ts:66
 msgid "2048"
 msgstr "2048"
 
-#: src/games/index.ts:406
+#: src/games/index.ts:409
 msgid "Fai scorrere le tessere, unisci quelle uguali e arriva a 2048."
 msgstr "Slide the tiles, merge equal ones and reach 2048."
 
-#: src/games/index.ts:414
+#: src/games/index.ts:418
+#: src/games/suspended.ts:79
+msgid "Gioco del 15"
+msgstr "15 Puzzle"
+
+#: src/games/index.ts:421
+msgid "Fai scorrere le tessere e rimettile in ordine da 1 a 15."
+msgstr "Slide the tiles and put them back in order from 1 to 15."
+
+#: src/games/index.ts:429
 msgid "Domino"
 msgstr "Dominoes"
 
-#: src/games/index.ts:417
+#: src/games/index.ts:432
 msgid "Attacca le tessere con lo stesso numero e resta senza per primo."
 msgstr "Match the numbers on the tiles and be the first to run out."
 
-#: src/games/index.ts:429
+#: src/games/index.ts:444
 msgid "Gioca le carte, pesca e non restare col peperoncino in bocca."
 msgstr "Play your cards, draw, and don't get left with the chili in your mouth."
 
@@ -8128,13 +8242,6 @@ msgstr "No time limit. Single-player games give no leaderboard points and count 
 msgid "Solitario completato!"
 msgstr "Solitaire completed!"
 
-#. placeholder {0}: formatTime(seconds)
-#. placeholder {0}: formatTime(seconds.current)
-#: src/games/solitaire/SolitaireSolo.tsx:225
-#: src/games/sudoku/SudokuLocal.tsx:314
-msgid "Tempo: {0}"
-msgstr "Time: {0}"
-
 #: src/games/solitaire/SolitaireSolo.tsx:226
 msgid "{cards, plural, one {# carta sulle scale} other {# carte sulle scale}}"
 msgstr "{cards, plural, one {# card on the foundations} other {# cards on the foundations}}"
@@ -8212,15 +8319,15 @@ msgstr "Auto-complete"
 msgid "Non ho più mosse"
 msgstr "No more moves"
 
-#: src/games/soloRecords.ts:20
+#: src/games/soloRecords.ts:21
 msgid "{n, plural, one {# frutto} other {# frutti}}"
 msgstr "{n, plural, one {# fruit} other {# fruits}}"
 
-#: src/games/soloRecords.ts:28
+#: src/games/soloRecords.ts:30
 msgid "La tessera più alta fatta in una partita."
 msgstr "The biggest tile made in a game."
 
-#: src/games/soloRecords.ts:33
+#: src/games/soloRecords.ts:35
 msgid "Tessera"
 msgstr "Tile"
 
@@ -8273,12 +8380,6 @@ msgstr "Preparing the puzzle…"
 #: src/games/sudoku/SudokuOnline.tsx:140
 msgid "Errori"
 msgstr "Mistakes"
-
-#: src/games/sudoku/SudokuLocal.tsx:294
-#: src/games/sudoku/SudokuOnline.tsx:124
-#: src/pages/RecordsBoard.tsx:118
-msgid "Tempo"
-msgstr "Time"
 
 #: src/games/sudoku/SudokuLocal.tsx:311
 msgid "Sudoku risolto!"
@@ -8418,7 +8519,7 @@ msgstr "An interrupted game stays saved and can be continued later. Played alone
 msgid "<0>Sfida 1 contro 1 online</0>: quando la griglia è completa vince chi ha trovato più caselle (con lo stesso numero è pareggio), e chi arriva al {SUDOKU_DUEL_MAX_MISTAKES}° errore perde subito. Come ogni partita online, assegna punti in base alla durata e conta per le missioni."
 msgstr "<0>1 vs 1 online challenge</0>: when the grid is complete, whoever found more cells wins (the same number is a draw), and whoever reaches mistake number {SUDOKU_DUEL_MAX_MISTAKES} loses at once. Like every online game, it awards points based on its length and counts for missions."
 
-#: src/games/suspended.ts:50
+#: src/games/suspended.ts:51
 msgid "Solitario"
 msgstr "Solitaire"
 
