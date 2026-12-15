@@ -42,6 +42,12 @@ const SOLO_TEXTS: Record<
     best: (n) => plural(n, { one: 'metti # carta sulle scale in una partita', other: 'metti # carte sulle scale in una partita' }),
     levels: { 1: msg`pescando 1 carta`, 3: msg`pescando 3 carte` },
   },
+  // The score of a game is its biggest tile.
+  '2048': {
+    total: (n) => t`somma ${ph({ n })} con le tessere più alte di ogni partita`,
+    best: (n) => t`crea la tessera ${ph({ n })}`,
+    levels: {},
+  },
 };
 
 /** " (Difficile)" or " (Medio o superiore)": the level a mission asks for, if any. */

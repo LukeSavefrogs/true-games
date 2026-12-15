@@ -33,7 +33,7 @@ export const getGame = (id: GameId) => games[id] as unknown as TurnBasedGame<unk
  * Single-player games, played only on the device (e.g. Snake): they have no
  * rooms, results or points, so they aren't in `games`.
  */
-export const SOLO_GAMES = ['snake'] as const;
+export const SOLO_GAMES = ['snake', '2048'] as const;
 export type SoloGameId = (typeof SOLO_GAMES)[number];
 
 /**

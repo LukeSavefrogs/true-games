@@ -2268,6 +2268,7 @@ msgstr "Challenge {name}"
 #: src/components/InviteToasts.tsx:58
 #: src/components/RoomInvites.tsx:44
 #: src/components/RulesButton.tsx:34
+#: src/games/2048/Tutorial2048.tsx:127
 #: src/games/domino/DominoTable.tsx:343
 #: src/games/scopa/ScopaTable.tsx:348
 #: src/games/snake/SnakeCollection.tsx:82
@@ -2308,6 +2309,7 @@ msgid "Dettagli"
 msgstr "Details"
 
 #: src/components/EndScreen.tsx:94
+#: src/games/2048/Local2048.tsx:220
 #: src/marathon/MarathonLocal.tsx:145
 msgid "Torna ai giochi"
 msgstr "Back to the games"
@@ -2389,24 +2391,25 @@ msgstr "{name} declined the invite"
 msgid "QR code per {url}"
 msgstr "QR code for {url}"
 
-#: src/components/LeaveGameDialog.tsx:30
-#: src/components/LeaveGameDialog.tsx:36
+#: src/components/LeaveGameDialog.tsx:32
+#: src/components/LeaveGameDialog.tsx:38
 msgid "Abbandonare la partita?"
 msgstr "Leave the game?"
 
-#: src/components/LeaveGameDialog.tsx:37
+#: src/components/LeaveGameDialog.tsx:39
 msgid "Se esci, la partita viene interrotta per tutti i giocatori."
 msgstr "If you leave, the game is interrupted for every player."
 
-#: src/components/LeaveGameDialog.tsx:39
+#: src/components/LeaveGameDialog.tsx:41
 msgid "Puoi aprire la classifica o le altre pagine dal menu in alto senza interromperla: potrai sempre tornarci."
 msgstr "You can open the leaderboard or other pages from the menu at the top without interrupting it: you can always come back."
 
-#: src/components/LeaveGameDialog.tsx:43
+#: src/components/LeaveGameDialog.tsx:45
+#: src/games/2048/Local2048.tsx:214
 msgid "Continua a giocare"
 msgstr "Keep playing"
 
-#: src/components/LeaveGameDialog.tsx:46
+#: src/components/LeaveGameDialog.tsx:48
 #: src/pages/RoomPage.tsx:151
 msgid "Esci"
 msgstr "Leave"
@@ -2866,78 +2869,86 @@ msgstr "drawing 1 card"
 msgid "pescando 3 carte"
 msgstr "drawing 3 cards"
 
-#: src/components/missionRules.ts:52
+#: src/components/missionRules.ts:47
+msgid "somma {n} con le tessere più alte di ogni partita"
+msgstr "add up {n} with the biggest tile of each game"
+
+#: src/components/missionRules.ts:48
+msgid "crea la tessera {n}"
+msgstr "make the {n} tile"
+
+#: src/components/missionRules.ts:58
 msgid "{level} o superiore"
 msgstr "{level} or harder"
 
 #. placeholder {0}: goal.count
-#: src/components/missionRules.ts:60
+#: src/components/missionRules.ts:66
 msgid "{game}: {0, plural, one {gioca # partita} other {gioca # partite}}"
 msgstr "{game}: {0, plural, one {play # game} other {play # games}}"
 
 #. placeholder {0}: goal.count
 #. placeholder {0}: unlock.count
-#: src/components/missionRules.ts:61
+#: src/components/missionRules.ts:67
 #: src/components/unlock.ts:20
 msgid "{0, plural, one {Gioca # partita online} other {Gioca # partite online}}"
 msgstr "{0, plural, one {Play # online game} other {Play # online games}}"
 
 #. placeholder {0}: goal.count
-#: src/components/missionRules.ts:64
+#: src/components/missionRules.ts:70
 msgid "{game}: {0, plural, one {vinci # partita} other {vinci # partite}}"
 msgstr "{game}: {0, plural, one {win # game} other {win # games}}"
 
 #. placeholder {0}: goal.count
 #. placeholder {0}: unlock.count
-#: src/components/missionRules.ts:65
+#: src/components/missionRules.ts:71
 #: src/components/unlock.ts:22
 msgid "{0, plural, one {Vinci # partita online} other {Vinci # partite online}}"
 msgstr "{0, plural, one {Win # online game} other {Win # online games}}"
 
-#: src/components/missionRules.ts:67
+#: src/components/missionRules.ts:73
 #: src/components/unlock.ts:24
 msgid "Gioca online per {time}"
 msgstr "Play online for {time}"
 
 #. placeholder {0}: goal.count
-#: src/components/missionRules.ts:69
+#: src/components/missionRules.ts:75
 msgid "{0, plural, one {Gioca a # gioco} other {Gioca a # giochi diversi}}"
 msgstr "{0, plural, one {Play # game} other {Play # different games}}"
 
-#: src/components/missionRules.ts:71
+#: src/components/missionRules.ts:77
 msgid "{game}: vinci una partita entro {time}"
 msgstr "{game}: win a game within {time}"
 
 #. placeholder {0}: goal.count
-#: src/components/missionRules.ts:73
+#: src/components/missionRules.ts:79
 msgid "{0, plural, one {Completa # sfida a tempo} other {Completa # sfide a tempo}}"
 msgstr "{0, plural, one {Complete # timed challenge} other {Complete # timed challenges}}"
 
 #. placeholder {0}: goal.count
-#: src/components/missionRules.ts:75
+#: src/components/missionRules.ts:81
 msgid "{0, plural, one {Diventa maestro di # gioco (10 vittorie)} other {Diventa maestro di # giochi (10 vittorie ciascuno)}}"
 msgstr "{0, plural, one {Master # game (10 wins)} other {Master # games (10 wins each)}}"
 
 #. placeholder {0}: goal.count
-#: src/components/missionRules.ts:80
+#: src/components/missionRules.ts:86
 msgid "{0, plural, one {Completa # missione giornaliera} other {Completa # missioni giornaliere}}"
 msgstr "{0, plural, one {Complete # daily mission} other {Complete # daily missions}}"
 
 #. placeholder {0}: goal.count
-#: src/components/missionRules.ts:83
+#: src/components/missionRules.ts:89
 msgid "{game}: {0, plural, one {vinci # partita} other {vinci # partite}}{level}"
 msgstr "{game}: {0, plural, one {win # game} other {win # games}}{level}"
 
 #. placeholder {0}: goal.count
-#: src/components/missionRules.ts:84
+#: src/components/missionRules.ts:90
 msgid "{game}: {0, plural, one {gioca # partita} other {gioca # partite}}{level}"
 msgstr "{game}: {0, plural, one {play # game} other {play # games}}{level}"
 
-#: src/components/missionRules.ts:86
+#: src/components/missionRules.ts:92
 msgid "{game}: gioca per {time}"
 msgstr "{game}: play for {time}"
 
-#: src/components/missionRules.ts:92
+#: src/components/missionRules.ts:98
 msgid "{game}: vinci una partita entro {time}{level}"
 msgstr "{game}: win a game within {time}{level}"
 
@@ -2964,6 +2975,167 @@ msgstr "Mission: {mission}"
 #: src/components/unlock.ts:27
 msgid "Completa una missione"
 msgstr "Complete a mission"
+
+#: src/games/2048/Local2048.tsx:189
+#: src/games/solitaire/SolitaireRules.tsx:97
+msgid "Punteggio"
+msgstr "Score"
+
+#: src/games/2048/Local2048.tsx:199
+#: src/games/snake/SnakeLocal.tsx:317
+#: src/games/solitaire/SolitaireSolo.tsx:88
+#: src/games/sudoku/SudokuLocal.tsx:111
+#: src/games/sudoku/SudokuLocal.tsx:298
+msgid "Record"
+msgstr "Record"
+
+#: src/games/2048/Local2048.tsx:206
+msgid "Griglia di 2048: tessera più alta {top}"
+msgstr "2048 grid: biggest tile {top}"
+
+#: src/games/2048/Local2048.tsx:211
+msgid "Hai creato la tessera {G2048_GOAL}: hai vinto! Puoi continuare a giocare per battere il record."
+msgstr "You made the {G2048_GOAL} tile: you win! You can keep playing to beat your record."
+
+#: src/games/2048/Local2048.tsx:217
+#: src/games/2048/Local2048.tsx:235
+#: src/games/2048/Local2048.tsx:249
+#: src/games/2048/Local2048.tsx:266
+#: src/games/solitaire/SolitaireSolo.tsx:92
+#: src/games/solitaire/SolitaireSolo.tsx:230
+#: src/games/sudoku/SudokuLocal.tsx:115
+msgid "Nuova partita"
+msgstr "New game"
+
+#: src/games/2048/Local2048.tsx:231
+#: src/games/snake/SnakeLocal.tsx:335
+#: src/games/solitaire/SolitaireSolo.tsx:222
+#: src/games/sudoku/SudokuLocal.tsx:311
+msgid "Nuovo record!"
+msgstr "New record!"
+
+#: src/games/2048/Local2048.tsx:231
+#: src/games/dama/DamaTable.tsx:63
+msgid "Nessuna mossa possibile"
+msgstr "No moves left"
+
+#. placeholder {0}: formatScore(state.score)
+#: src/games/2048/Local2048.tsx:232
+msgid "Punteggio: {0} · Tessera più alta: {top}"
+msgstr "Score: {0} · Biggest tile: {top}"
+
+#: src/games/2048/Local2048.tsx:246
+#: src/games/solitaire/SolitaireTable.tsx:335
+msgid "Annulla mossa"
+msgstr "Undo move"
+
+#: src/games/2048/Local2048.tsx:252
+#: src/games/2048/Tutorial2048.tsx:121
+#: src/games/2048/Tutorial2048.tsx:126
+msgid "Tutorial"
+msgstr "Tutorial"
+
+#: src/games/2048/Local2048.tsx:255
+msgid "Scorri in qualsiasi direzione (o usa le frecce) per fondere le tessere uguali!"
+msgstr "Swipe in any direction (or use the arrow keys) to merge equal tiles!"
+
+#: src/games/2048/Local2048.tsx:257
+#: src/games/snake/SnakeLocal.tsx:367
+#: src/games/solitaire/SolitaireSolo.tsx:239
+#: src/games/sudoku/SudokuLocal.tsx:365
+msgid "1 giocatore · Punti solo con le missioni"
+msgstr "1 player · Points only from missions"
+
+#: src/games/2048/Local2048.tsx:263
+msgid "Iniziare una nuova partita?"
+msgstr "Start a new game?"
+
+#: src/games/2048/Local2048.tsx:264
+msgid "La partita in corso finisce e conta per le missioni con la tessera più alta che hai fatto ({top})."
+msgstr "The game in progress ends and counts for the missions with the biggest tile you made ({top})."
+
+#: src/games/2048/Rules2048.tsx:27
+msgid "Far scorrere le tessere numerate sulla griglia 4×4 e fondere quelle uguali fino a creare la tessera 2048."
+msgstr "Slide the numbered tiles on the 4×4 grid and merge equal ones until you make the 2048 tile."
+
+#: src/games/2048/Rules2048.tsx:30
+msgid "Scorri sulla griglia in una delle quattro direzioni (su un computer, frecce o WASD): tutte le tessere scivolano da quella parte finché non trovano il bordo o un'altra tessera."
+msgstr "Swipe on the grid in one of the four directions (on a computer, arrow keys or WASD): every tile slides that way until it meets the edge or another tile."
+
+#: src/games/2048/Rules2048.tsx:31
+msgid "Due tessere uguali che si scontrano si fondono in una sola con il valore doppio, e il nuovo valore si aggiunge al punteggio. In una mossa ogni tessera si fonde una volta sola."
+msgstr "Two equal tiles that collide merge into one with double the value, and the new value is added to the score. In one move each tile merges only once."
+
+#: src/games/2048/Rules2048.tsx:32
+msgid "Verso sinistra: i due 2 diventano un 4, i due 4 un 8."
+msgstr "To the left: the two 2s become a 4, the two 4s an 8."
+
+#: src/games/2048/Rules2048.tsx:37
+msgid "Dopo ogni mossa compare una nuova tessera, un 2 o (più di rado) un 4, in una casella vuota."
+msgstr "After every move a new tile appears in an empty cell: a 2 or (more rarely) a 4."
+
+#: src/games/2048/Rules2048.tsx:39
+msgid "<0>Annulla mossa</0> <1/> toglie l'ultima mossa, una volta sola: rifacendola compare la stessa tessera, quindi non serve a cambiare la fortuna. Il pulsante <2>Tutorial</2> ti guida nelle prime mosse."
+msgstr "<0>Undo move</0> <1/> takes back the last move, only once: playing it again brings the same tile, so it can't change your luck. The <2>Tutorial</2> button guides you through the first moves."
+
+#: src/games/2048/Rules2048.tsx:49
+msgid "Vinci quando crei la tessera 2048, e puoi continuare a giocare per alzare il punteggio. La partita finisce quando la griglia è piena e nessuna mossa può fondere più niente."
+msgstr "You win when you make the 2048 tile, and you can keep playing to raise your score. The game ends when the grid is full and no move can merge anything."
+
+#: src/games/2048/Rules2048.tsx:50
+msgid "Il punteggio migliore resta salvato su questo dispositivo come record, e la partita in corso si salva da sola: la ritrovi quando torni. È un gioco per un giocatore: le partite non danno punti in classifica, che si guadagnano solo con le missioni (la tessera più alta di ogni partita conta per i traguardi)."
+msgstr "Your best score stays saved on this device as your record, and the game in progress saves itself: you'll find it when you come back. It's a single-player game: games give no leaderboard points, which you earn only with missions (the biggest tile of each game counts for the milestones)."
+
+#: src/games/2048/Tutorial2048.tsx:22
+msgid "Scorri verso destra (o premi →): tutte le tessere scivolano fino al bordo."
+msgstr "Swipe right (or press →): every tile slides to the edge."
+
+#: src/games/2048/Tutorial2048.tsx:23
+msgid "Visto? Dopo ogni mossa compare una nuova tessera, un 2 o a volte un 4."
+msgstr "See? After every move a new tile appears, a 2 or sometimes a 4."
+
+#: src/games/2048/Tutorial2048.tsx:28
+msgid "Due tessere uguali che si scontrano si fondono in una sola: scorri verso sinistra per unire i due 2."
+msgstr "Two equal tiles that collide merge into one: swipe left to join the two 2s."
+
+#: src/games/2048/Tutorial2048.tsx:29
+msgid "2 + 2 = 4: il valore della nuova tessera si aggiunge al punteggio."
+msgstr "2 + 2 = 4: the value of the new tile is added to your score."
+
+#: src/games/2048/Tutorial2048.tsx:34
+msgid "Ora scorri verso l'alto per unire i due 8."
+msgstr "Now swipe up to join the two 8s."
+
+#: src/games/2048/Tutorial2048.tsx:35
+msgid "Ottimo! Continua a fondere: 16, 32, 64… fino a 2048. Tieni la tessera più grande in un angolo e non riempire la griglia."
+msgstr "Great! Keep merging: 16, 32, 64… up to 2048. Keep the biggest tile in a corner and don't fill up the grid."
+
+#. placeholder {0}: step + 1
+#. placeholder {1}: LESSONS.length
+#: src/games/2048/Tutorial2048.tsx:133
+msgid "Passo {0} di {1}"
+msgstr "Step {0} of {1}"
+
+#: src/games/2048/Tutorial2048.tsx:138
+msgid "Griglia del tutorial"
+msgstr "Tutorial grid"
+
+#: src/games/2048/Tutorial2048.tsx:145
+msgid "Non in quella direzione: segui la freccia."
+msgstr "Not that way: follow the arrow."
+
+#: src/games/2048/Tutorial2048.tsx:148
+msgid "Avanti"
+msgstr "Next"
+
+#: src/games/2048/Tutorial2048.tsx:155
+msgid "Hai capito tutto! Se una mossa non ti convince, Annulla mossa la toglie (solo l'ultima). La partita finisce quando la griglia è piena e non si può più fondere niente."
+msgstr "You've got it! If you don't like a move, Undo move takes it back (only the last one). The game ends when the grid is full and nothing can merge anymore."
+
+#: src/games/2048/Tutorial2048.tsx:158
+#: src/pages/GamePage.tsx:20
+msgid "Gioca"
+msgstr "Play"
 
 #: src/games/airhockey/AirHockeyLocal.tsx:38
 #: src/games/battleship/BattleshipLocal.tsx:40
@@ -3763,10 +3935,6 @@ msgstr "You must capture"
 msgid "Nessun pezzo rimasto"
 msgstr "No pieces left"
 
-#: src/games/dama/DamaTable.tsx:63
-msgid "Nessuna mossa possibile"
-msgstr "No moves left"
-
 #: src/games/dama/DamaTable.tsx:64
 #: src/games/forza4/Forza4Table.tsx:40
 #: src/games/hangman/HangmanOnline.tsx:96
@@ -4054,7 +4222,7 @@ msgid "Singolo 5"
 msgstr "Single 5"
 
 #: src/games/farkle/FarkleCombos.tsx:17
-#: src/games/index.ts:139
+#: src/games/index.ts:142
 msgid "Tris"
 msgstr "Tic-Tac-Toe"
 
@@ -4591,193 +4759,203 @@ msgstr "Time for the word"
 msgid "{found}/{total} lettere · {misses} errori"
 msgstr "{found}/{total} letters · {misses} mistakes"
 
-#: src/games/index.ts:142
+#: src/games/index.ts:145
 msgid "Tre in fila e hai vinto."
 msgstr "Three in a row and you win."
 
-#: src/games/index.ts:143
-#: src/games/index.ts:215
-#: src/games/index.ts:239
-#: src/games/index.ts:252
-#: src/games/index.ts:264
-#: src/games/index.ts:276
-#: src/games/index.ts:290
-#: src/games/index.ts:326
+#: src/games/index.ts:146
+#: src/games/index.ts:218
+#: src/games/index.ts:242
+#: src/games/index.ts:255
+#: src/games/index.ts:267
+#: src/games/index.ts:279
+#: src/games/index.ts:293
+#: src/games/index.ts:329
 #: src/games/scopa/ScopaLocal.tsx:32
 msgid "2 giocatori"
 msgstr "2 players"
 
-#: src/games/index.ts:151
+#: src/games/index.ts:154
 msgid "Ludo"
 msgstr "Ludo"
 
-#: src/games/index.ts:154
+#: src/games/index.ts:157
 msgid "Tira il dado e porta a casa le tue pedine."
 msgstr "Roll the die and bring your pawns home."
 
-#: src/games/index.ts:155
-#: src/games/index.ts:167
-#: src/games/index.ts:227
-#: src/games/index.ts:302
+#: src/games/index.ts:158
+#: src/games/index.ts:170
+#: src/games/index.ts:230
+#: src/games/index.ts:305
 msgid "2–4 giocatori"
 msgstr "2–4 players"
 
-#: src/games/index.ts:163
+#: src/games/index.ts:166
 msgid "Rubamazzo"
 msgstr "Rubamazzo"
 
-#: src/games/index.ts:166
+#: src/games/index.ts:169
 msgid "Gioca la carta giusta e ruba il mazzetto agli altri."
 msgstr "Play the right card and steal the others’ piles."
 
-#: src/games/index.ts:175
+#: src/games/index.ts:178
 msgid "Scopa"
 msgstr "Scopa"
 
-#: src/games/index.ts:178
+#: src/games/index.ts:181
 msgid "Prendi le carte dalla tavola e fai scopa."
 msgstr "Capture the cards on the table and sweep it clean."
 
-#: src/games/index.ts:179
-#: src/games/index.ts:362
+#: src/games/index.ts:182
+#: src/games/index.ts:377
 msgid "2 o 4 giocatori"
 msgstr "2 or 4 players"
 
-#: src/games/index.ts:187
+#: src/games/index.ts:190
 msgid "Briscola"
 msgstr "Briscola"
 
-#: src/games/index.ts:190
+#: src/games/index.ts:193
 msgid "Il classico con le carte italiane: supera i 60 punti."
 msgstr "The classic with Italian cards: score over 60 points."
 
-#: src/games/index.ts:191
+#: src/games/index.ts:194
 msgid "2 o 4 giocatori (a coppie)"
 msgstr "2 or 4 players (in pairs)"
 
-#: src/games/index.ts:199
+#: src/games/index.ts:202
 msgid "Scartino"
 msgstr "Scartino"
 
-#: src/games/index.ts:202
+#: src/games/index.ts:205
 msgid "Scarta per colore o numero e grida «Scartino!»."
 msgstr "Discard by colour or number and shout “Scartino!”."
 
-#: src/games/index.ts:203
+#: src/games/index.ts:206
 msgid "2–6 giocatori"
 msgstr "2–6 players"
 
-#: src/games/index.ts:211
+#: src/games/index.ts:214
 msgid "L'Impiccato"
 msgstr "Hangman"
 
-#: src/games/index.ts:214
+#: src/games/index.ts:217
 msgid "Indovina la parola prima che l’omino sia completo."
 msgstr "Guess the word before the little man is complete."
 
-#: src/games/index.ts:223
+#: src/games/index.ts:226
 msgid "Kaboo"
 msgstr "Kaboo"
 
-#: src/games/index.ts:226
+#: src/games/index.ts:229
 msgid "Ricorda le tue carte coperte e grida «Kaboo!» col totale più basso."
 msgstr "Remember your face-down cards and shout “Kaboo!” with the lowest total."
 
-#: src/games/index.ts:235
+#: src/games/index.ts:238
 msgid "Sasso, Carta, Forbice"
 msgstr "Rock, Paper, Scissors"
 
-#: src/games/index.ts:238
+#: src/games/index.ts:241
 msgid "Sfida lampo: scegli in segreto e scopri chi vince."
 msgstr "Lightning duel: choose in secret and see who wins."
 
-#: src/games/index.ts:248
+#: src/games/index.ts:251
 msgid "Forza Quattro"
 msgstr "Four in a Row"
 
-#: src/games/index.ts:251
+#: src/games/index.ts:254
 msgid "Fai cadere i dischi e mettine quattro in fila."
 msgstr "Drop the discs and line up four of them."
 
-#: src/games/index.ts:260
+#: src/games/index.ts:263
 msgid "Battaglia Navale"
 msgstr "Battleship"
 
-#: src/games/index.ts:263
+#: src/games/index.ts:266
 msgid "Schiera la flotta tra le isole e affonda quella avversaria."
 msgstr "Deploy your fleet among the islands and sink the enemy's."
 
-#: src/games/index.ts:272
+#: src/games/index.ts:275
 msgid "Memory"
 msgstr "Memory"
 
-#: src/games/index.ts:275
+#: src/games/index.ts:278
 msgid "Scopri due carte alla volta e trova più coppie dell'avversario."
 msgstr "Turn two cards at a time and find more pairs than your opponent."
 
-#: src/games/index.ts:286
+#: src/games/index.ts:289
 msgid "Air Hockey"
 msgstr "Air Hockey"
 
-#: src/games/index.ts:289
+#: src/games/index.ts:292
 msgid "Sfida lampo in tempo reale: tira forte e difendi la porta."
 msgstr "A lightning real-time duel: shoot hard and guard your goal."
 
-#: src/games/index.ts:298
+#: src/games/index.ts:301
 msgid "Farkle"
 msgstr "Farkle"
 
-#: src/games/index.ts:301
+#: src/games/index.ts:304
 msgid "Lancia sei dadi, metti da parte i punti e sappi quando fermarti."
 msgstr "Roll six dice, set the points aside and know when to stop."
 
-#: src/games/index.ts:310
+#: src/games/index.ts:313
 msgid "Solitario Sfida"
 msgstr "Solitaire Challenge"
 
-#: src/games/index.ts:313
+#: src/games/index.ts:316
 msgid "Stesso mazzo, stesso tempo: chi chiude prima le 4 scale?"
 msgstr "Same deck, same time: who completes the 4 foundations first?"
 
-#: src/games/index.ts:314
-#: src/games/index.ts:350
+#: src/games/index.ts:317
+#: src/games/index.ts:353
 msgid "1 o 2 giocatori"
 msgstr "1 or 2 players"
 
-#: src/games/index.ts:322
+#: src/games/index.ts:325
 msgid "Dama Italiana"
 msgstr "Italian Checkers"
 
-#: src/games/index.ts:325
+#: src/games/index.ts:328
 msgid "Muovi in diagonale, cattura le pedine avversarie e fai dama."
 msgstr "Move diagonally, capture the opponent's men and get crowned."
 
-#: src/games/index.ts:335
+#: src/games/index.ts:338
 msgid "Snake"
 msgstr "Snake"
 
-#: src/games/index.ts:338
+#: src/games/index.ts:341
 msgid "Guida il serpente, mangia la frutta e batti il record."
 msgstr "Guide the snake, eat the fruit and beat your record."
 
-#: src/games/index.ts:339
+#: src/games/index.ts:342
+#: src/games/index.ts:366
 msgid "1 giocatore"
 msgstr "1 player"
 
-#: src/games/index.ts:346
-#: src/games/suspended.ts:33
+#: src/games/index.ts:349
+#: src/games/suspended.ts:34
 msgid "Sudoku"
 msgstr "Sudoku"
 
-#: src/games/index.ts:349
+#: src/games/index.ts:352
 msgid "Riempi la griglia con i numeri da 1 a 9, senza ripetizioni."
 msgstr "Fill the grid with the numbers 1 to 9, with no repeats."
 
-#: src/games/index.ts:358
+#: src/games/index.ts:362
+#: src/games/suspended.ts:63
+msgid "2048"
+msgstr "2048"
+
+#: src/games/index.ts:365
+msgid "Fai scorrere le tessere, unisci quelle uguali e arriva a 2048."
+msgstr "Slide the tiles, merge equal ones and reach 2048."
+
+#: src/games/index.ts:373
 msgid "Domino"
 msgstr "Dominoes"
 
-#: src/games/index.ts:361
+#: src/games/index.ts:376
 msgid "Attacca le tessere con lo stesso numero e resta senza per primo."
 msgstr "Match the numbers on the tiles and be the first to run out."
 
@@ -6302,19 +6480,6 @@ msgstr "Buttons"
 msgid "Frutta"
 msgstr "Fruit"
 
-#: src/games/snake/SnakeLocal.tsx:317
-#: src/games/solitaire/SolitaireSolo.tsx:88
-#: src/games/sudoku/SudokuLocal.tsx:111
-#: src/games/sudoku/SudokuLocal.tsx:298
-msgid "Record"
-msgstr "Record"
-
-#: src/games/snake/SnakeLocal.tsx:335
-#: src/games/solitaire/SolitaireSolo.tsx:222
-#: src/games/sudoku/SudokuLocal.tsx:311
-msgid "Nuovo record!"
-msgstr "New record!"
-
 #. placeholder {0}: state.eaten
 #: src/games/snake/SnakeLocal.tsx:336
 msgid "{0, plural, one {Hai mangiato # frutto} other {Hai mangiato # frutti}}"
@@ -6348,12 +6513,6 @@ msgstr "Right"
 #: src/games/snake/SnakeLocal.tsx:360
 msgid "Giù"
 msgstr "Down"
-
-#: src/games/snake/SnakeLocal.tsx:367
-#: src/games/solitaire/SolitaireSolo.tsx:239
-#: src/games/sudoku/SudokuLocal.tsx:365
-msgid "1 giocatore · Punti solo con le missioni"
-msgstr "1 player · Points only from missions"
 
 #: src/games/snake/SnakeLocal.tsx:369
 msgid "Scorri sull'arena o usa le frecce per partire"
@@ -6516,10 +6675,6 @@ msgstr "<0>Undo move</0> goes back one move, even several times, and restores th
 msgid "<0>Completamento automatico</0> compare quando tutte le carte del tavolo sono scoperte (pescando 3 carte, anche il mazzo deve essere finito): chiude le scale in un colpo."
 msgstr "<0>Auto-complete</0> appears when every card on the table is face up (drawing 3 cards, the deck must be used up too): it completes the foundations in one go."
 
-#: src/games/solitaire/SolitaireRules.tsx:97
-msgid "Punteggio"
-msgstr "Score"
-
 #. placeholder {0}: p.toFoundation
 #: src/games/solitaire/SolitaireRules.tsx:99
 msgid "Carta su una scala: +{0}"
@@ -6617,12 +6772,6 @@ msgstr "Easier: every card of the stock is always within reach."
 msgid "Più difficile: si gioca solo la carta in cima alle tre pescate."
 msgstr "Harder: only the top card of the three drawn can be played."
 
-#: src/games/solitaire/SolitaireSolo.tsx:92
-#: src/games/solitaire/SolitaireSolo.tsx:230
-#: src/games/sudoku/SudokuLocal.tsx:115
-msgid "Nuova partita"
-msgstr "New game"
-
 #: src/games/solitaire/SolitaireSolo.tsx:94
 msgid "Nessun limite di tempo. Le partite in singolo non danno punti in classifica e contano solo per le missioni in singolo."
 msgstr "No time limit. Single-player games give no leaderboard points and count only for the single-player missions."
@@ -6711,10 +6860,6 @@ msgstr "Turn the waste over"
 #: src/games/solitaire/SolitaireTable.tsx:288
 msgid "Scala vuota"
 msgstr "Empty foundation"
-
-#: src/games/solitaire/SolitaireTable.tsx:335
-msgid "Annulla mossa"
-msgstr "Undo move"
 
 #: src/games/solitaire/SolitaireTable.tsx:339
 msgid "Completamento automatico"
@@ -6917,7 +7062,7 @@ msgstr "An interrupted game stays saved and can be continued later. Played alone
 msgid "<0>Sfida 1 contro 1 online</0>: quando la griglia è completa vince chi ha trovato più caselle (con lo stesso numero è pareggio), e chi arriva al {SUDOKU_DUEL_MAX_MISTAKES}° errore perde subito. Come ogni partita online, assegna punti in base alla durata e conta per le missioni."
 msgstr "<0>1 vs 1 online challenge</0>: when the grid is complete, whoever found more cells wins (the same number is a draw), and whoever reaches mistake number {SUDOKU_DUEL_MAX_MISTAKES} loses at once. Like every online game, it awards points based on its length and counts for missions."
 
-#: src/games/suspended.ts:47
+#: src/games/suspended.ts:48
 msgid "Solitario"
 msgstr "Solitaire"
 
@@ -7427,10 +7572,6 @@ msgstr "Requests sent"
 #: src/pages/GamePage.tsx:19
 msgid "Contro il computer"
 msgstr "Against the computer"
-
-#: src/pages/GamePage.tsx:20
-msgid "Gioca"
-msgstr "Play"
 
 #: src/pages/GamePage.tsx:39
 msgid "Gioco non trovato."
