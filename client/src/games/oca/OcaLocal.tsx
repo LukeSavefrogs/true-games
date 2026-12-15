@@ -1,0 +1,98 @@
+import { t } from '@lingui/core/macro';
+import { oca, ocaCpuMove, type OcaMove, type OcaState, type PlayerId } from '@veroplay/shared';
+import { useEffect, useState } from 'react';
+import type { LocalMode } from '..';
+import { LocalEnd } from '../../components/EndScreen';
+import { tr } from '../../i18n';
+import { useMarathon } from '../../marathon/context';
+import { SetupButton } from '../../marathon/SetupButton';
+import { COLOR_NAMES } from '../ludo/geometry';
+import { OcaTable } from './OcaTable';
+
+/** Pause of the computer before rolling, once the last move has been shown. */
+const CPU_DELAY = 700;
+
+export function OcaLocal({ mode }: { mode: LocalMode }) {
+  const vsCpu = mode === 'cpu';
+  // In a marathon, or against the computer (one opponent): straight to the game.
+  const marathon = useMarathon();
+  const [count, setCount] = useState<number | null>(marathon || vsCpu ? 2 : null);
+
+  if (count === null) {
+    return (
+      <div className="game-area oca-area">
+        <div className="card stack center">
+          <h2>{t`Quanti giocatori?`}</h2>
+          <div className="row">
+            {[2, 3, 4].map((n) => (
+              <button key={n} className="btn" style={{ minWidth: 64 }} onClick={() => setCount(n)}>
+                {n}
+              </button>
+            ))}
+          </div>
+          <p className="hint">{t`Lancia i due dadi e arriva per primo alla casella 63, con il numero esatto.`}</p>
+        </div>
+      </div>
+    );
+  }
+
+  const ids = vsCpu ? ['tu', 'cpu1'] : (marathon?.seats ?? Array.from({ length: count }, (_, i) => `p${i + 1}`));
+  return <OcaLocalGame key={ids.join()} ids={ids} vsCpu={vsCpu} onChange={vsCpu ? undefined : () => setCount(null)} />;
+}
+
+function OcaLocalGame({ ids, vsCpu, onChange }: { ids: PlayerId[]; vsCpu: boolean; onChange?: () => void }) {
+  const [state, setState] = useState<OcaState>(() => oca.setup(ids));
+  const [busy, setBusy] = useState(false);
+  const [score, setScore] = useState<Record<string, number>>({});
+
+  const isCpu = (id: PlayerId) => id.startsWith('cpu');
+  const name = (id: PlayerId) => {
+    if (id === 'tu') return t`Tu`;
+    if (isCpu(id)) return 'CPU';
+    return tr(COLOR_NAMES[state.players.indexOf(id)]);
+  };
+  const current = oca.currentPlayer(state);
+
+  function play(move: OcaMove, player: PlayerId) {
+    const check = oca.checkMove(state, move, player);
+    if (!check.ok) return;
+    const next = oca.applyMove(state, check.move, player);
+    setState(next);
+    // The move is being shown from now on (avoids a second roll before the dice start).
+    setBusy(true);
+    const winner = oca.result(next)?.winners[0];
+    if (winner) setScore((sc) => ({ ...sc, [winner]: (sc[winner] ?? 0) + 1 }));
+  }
+
+  useEffect(() => {
+    if (!vsCpu || busy || !current || !isCpu(current)) return;
+    const timer = setTimeout(() => play(ocaCpuMove(), current), CPU_DELAY);
+    return () => clearTimeout(timer);
+  }, [state, current, vsCpu, busy]);
+
+  const done = state.winner !== null && !busy;
+  return (
+    <div className="game-area oca-area">
+      <div className="scoreline">
+        {ids.map((id) => (
+          <span key={id}>
+            {name(id)}: <b>{score[id] ?? 0}</b>
+          </span>
+        ))}
+      </div>
+      <OcaTable
+        state={state}
+        name={name}
+        controls={(id) => !isCpu(id) && !busy}
+        you={vsCpu ? 'tu' : undefined}
+        onMove={(m) => current && !busy && play(m, current)}
+        onBusy={setBusy}
+      />
+      {done && (
+        <LocalEnd result={oca.result(state)!} name={name} you={vsCpu ? 'tu' : undefined} onRematch={() => setState(oca.setup(ids))} />
+      )}
+      {onChange && <SetupButton onClick={onChange}>{t`Cambia numero di giocatori`}</SetupButton>}
+      {vsCpu && <p className="hint">{t`Le partite contro la CPU non assegnano punti in classifica.`}</p>}
+    </div>
+  );
+}
