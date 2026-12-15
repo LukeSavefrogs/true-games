@@ -6,6 +6,9 @@ Every sound here is in the public domain ([CC0 1.0](https://creativecommons.org/
 | --- | --- |
 | `click.mp3`, `turn.mp3`, `draw.mp3`, `right.mp3`, `wrong.mp3`, `match.mp3`, `goal.mp3`, `knock.mp3` | [Interface Sounds](https://opengameart.org/content/interface-sounds) by Kenney (`click_002`, `confirmation_001`, `question_001`, `confirmation_002`, `error_002`, `confirmation_003`, `confirmation_004`, `drop_001`) |
 | `card-1.mp3` … `card-4.mp3`, `flip-1.mp3`, `flip-2.mp3`, `place-1.mp3` … `place-3.mp3`, `disc-1.mp3` … `disc-3.mp3`, `dice-1.mp3` … `dice-3.mp3`, `puck-1.mp3` … `puck-4.mp3`, `capture.mp3` | [Casino Audio](https://opengameart.org/content/54-casino-sound-effects-cards-dice-chips) by Kenney (`card-slide-1` … `4`, `card-place-1` … `2`, `chip-lay-1` … `3`, `chips-stack-1` … `3`, `dice-throw-1` … `3`, `chips-collide-1` … `4`, `chips-handle-1`) |
+| `shuffle.mp3`, `fan.mp3` | [Casino Audio](https://opengameart.org/content/54-casino-sound-effects-cards-dice-chips) by Kenney (`card-shuffle`, shortened, `card-fan-1`) |
+| `flame.mp3` | [Catching fire](https://opengameart.org/content/catching-fire) (`flame`) |
+| `gulp.mp3` | [Liquid, bottle & drink set](https://opengameart.org/content/liquid-bottle-drink-set) by qubodup (`swallow-01`) |
 | `swish.mp3` | [Swishes Sound Pack](https://opengameart.org/content/swishes-sound-pack) (`swish-7`) |
 | `win.mp3` | [Win Jingle](https://opengameart.org/content/win-jingle) (`winfretless`) |
 | `loss.mp3` | [Game Over Trumpet SFX](https://opengameart.org/content/game-over-trumpet-sfx) (`losetrumpet`) |
