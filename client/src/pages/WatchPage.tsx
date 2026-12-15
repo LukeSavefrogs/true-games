@@ -22,7 +22,8 @@ export function WatchPage() {
 
   const joinUrl = `${location.origin}/room/${upper}`;
   const game = room && findOnlineGame(room.gameId);
-  const name = (id: string) => room?.players.find((p) => p.id === id)?.name ?? '?';
+  // Seats of the computer (e.g. Burraco in pairs) aren't players of the room.
+  const name = (id: string) => room?.players.find((p) => p.id === id)?.name ?? (/^cpu\d+$/.test(id) ? t`Computer` : '?');
 
   let body: ReactNode;
   if (closed || (!room && error)) {

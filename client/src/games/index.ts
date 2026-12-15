@@ -1,13 +1,14 @@
 import type { MessageDescriptor } from '@lingui/core';
 import { msg } from '@lingui/core/macro';
 import { ADDED_AT, MEMORY_REVEAL_MS, RPS_REVEAL_MS, type GameId, type PlayerId, type RoomView, type SoloGameId } from '@veroplay/shared';
-import { Bird, Brain, ChessKnight, CircleDot, Club, Crown, Dice5, Disc3, Dices, GalleryHorizontalEnd, Grid2x2, Grid3x3, GripHorizontal, HandGrab, Layers, LayoutGrid, PencilLine, Puzzle, Scissors, Ship, Hash, Spade, Worm, type LucideIcon } from 'lucide-react';
+import { Bird, Brain, ChessKnight, CircleDot, Club, Crown, Diamond, Dice5, Disc3, Dices, GalleryHorizontalEnd, Grid2x2, Grid3x3, GripHorizontal, HandGrab, Layers, LayoutGrid, PencilLine, Puzzle, Scissors, Ship, Hash, Spade, Worm, type LucideIcon } from 'lucide-react';
 import type { ComponentType } from 'react';
 import g2048Art from '../assets/games/2048.webp';
 import fifteenArt from '../assets/games/fifteen.webp';
 import airhockeyArt from '../assets/games/airhockey.webp';
 import battleshipArt from '../assets/games/battleship.webp';
 import briscolaArt from '../assets/games/briscola.webp';
+import burracoArt from '../assets/games/burraco.webp';
 import chessArt from '../assets/games/chess.webp';
 import dominoArt from '../assets/games/domino.webp';
 import damaArt from '../assets/games/dama.webp';
@@ -39,6 +40,9 @@ import { BattleshipRules } from './battleship/BattleshipRules';
 import { BriscolaLocal } from './briscola/BriscolaLocal';
 import { BriscolaOnline } from './briscola/BriscolaOnline';
 import { BriscolaRules } from './briscola/BriscolaRules';
+import { BurracoLocal } from './burraco/BurracoLocal';
+import { BurracoOnline } from './burraco/BurracoOnline';
+import { BurracoRules } from './burraco/BurracoRules';
 import { ChessLocal } from './chess/ChessLocal';
 import { ChessOnline } from './chess/ChessOnline';
 import { ChessRules } from './chess/ChessRules';
@@ -344,6 +348,18 @@ const games: Entry<GameUi>[] = [
     Local: DamaLocal,
     Online: DamaOnline,
     Rules: DamaRules,
+  },
+  {
+    id: 'burraco',
+    name: msg`Burraco`,
+    icon: Diamond,
+    art: burracoArt,
+    tagline: msg`Cala scale e tris, fai burraco e chiudi con il pozzetto.`,
+    players: msg`2 o 4 giocatori (a coppie)`,
+    localModes: ['cpu'],
+    Local: BurracoLocal,
+    Online: BurracoOnline,
+    Rules: BurracoRules,
   },
   {
     id: 'chess',
