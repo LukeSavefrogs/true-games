@@ -95,7 +95,7 @@ export function connect(
 
 const conn = connect();
 const { db } = conn;
-const { players, results, soloResults, users, sessions, favorites, friendships, missionRewards, roomSnapshots, gameReleases, passwordResets } =
+const { players, results, soloResults, users, sessions, favorites, friendships, missionRewards, roomSnapshots, gameReleases, passwordResets, emailVerifications } =
   conn.tables;
 
 /** UTC date and time in SQLite format (`YYYY-MM-DD HH:MM:SS`), the same for all databases. */
@@ -575,40 +575,35 @@ export async function sessionUser(tokenHash: string): Promise<string | null> {
   return row?.userId ?? null;
 }
 
+/** Account columns, with the verification date turned into a flag. */
+const accountColumns = {
+  username: users.username,
+  email: users.email,
+  avatar: users.avatar,
+  title: users.title,
+  frame: users.frame,
+  lang: users.lang,
+  createdAt: users.createdAt,
+  emailVerifiedAt: users.emailVerifiedAt,
+};
+const toAccount = <T extends { emailVerifiedAt: string | null }>({ emailVerifiedAt, ...rest }: T) => ({
+  ...rest,
+  emailVerified: emailVerifiedAt !== null,
+});
+
 export async function accountById(id: string): Promise<Account | null> {
-  const [row] = await db
-    .select({
-      username: users.username,
-      email: users.email,
-      avatar: users.avatar,
-      title: users.title,
-      frame: users.frame,
-      lang: users.lang,
-      createdAt: users.createdAt,
-    })
-    .from(users)
-    .where(eq(users.id, id));
-  return row ?? null;
+  const [row] = await db.select(accountColumns).from(users).where(eq(users.id, id));
+  return row ? toAccount(row) : null;
 }
 
 /** Looks an account up by username (any case) or email. */
 export async function accountByLogin(login: string): Promise<AccountRecord | null> {
   const key = login.trim().toLowerCase();
   const [row] = await db
-    .select({
-      id: users.id,
-      username: users.username,
-      email: users.email,
-      avatar: users.avatar,
-      title: users.title,
-      frame: users.frame,
-      lang: users.lang,
-      createdAt: users.createdAt,
-      passwordHash: users.passwordHash,
-    })
+    .select({ id: users.id, passwordHash: users.passwordHash, ...accountColumns })
     .from(users)
     .where(or(eq(users.usernameKey, key), eq(users.email, key)));
-  return row ?? null;
+  return row ? toAccount(row) : null;
 }
 
 /** True if `name` is an account's username (any case). */
@@ -630,7 +625,7 @@ export async function accountTaken(username: string, email: string) {
 }
 
 /** Creates the account and logs this device in. */
-export async function createAccount(account: Omit<AccountRecord, 'avatar' | 'title' | 'frame' | 'createdAt'>, tokenHash: string): Promise<Account> {
+export async function createAccount(account: Omit<AccountRecord, 'avatar' | 'title' | 'frame' | 'createdAt' | 'emailVerified'>, tokenHash: string): Promise<Account> {
   const createdAt = now();
   // All or nothing: a lost race on the username must not rename the guest.
   await db.transaction(async (tx) => {
@@ -649,7 +644,7 @@ export async function createAccount(account: Omit<AccountRecord, 'avatar' | 'tit
     });
     await tx.insert(sessions).values({ tokenHash, userId: account.id, createdAt });
   });
-  return { username: account.username, email: account.email, avatar: null, title: null, frame: null, lang: account.lang, createdAt };
+  return { username: account.username, email: account.email, avatar: null, title: null, frame: null, lang: account.lang, createdAt, emailVerified: false };
 }
 
 /** Changes the username (also the player name shown in rooms and stats). */
@@ -725,6 +720,38 @@ export async function resetPassword(tokenHash: string, passwordHash: string, new
 /** Drops expired reset tokens. */
 export async function cleanPasswordResets() {
   await db.delete(passwordResets).where(sql`${passwordResets.expiresAt} <= ${now()}`);
+  await db.delete(emailVerifications).where(sql`${emailVerifications.expiresAt} <= ${now()}`);
+}
+
+// --- Email confirmation ---
+
+/** Stores a confirmation token for the account's current email, replacing any earlier one. */
+export async function addEmailVerification(tokenHash: string, userId: string, email: string, ttlMs: number) {
+  const expiresAt = new Date(Date.now() + ttlMs).toISOString().replace('T', ' ').slice(0, 19);
+  await db.transaction(async (tx) => {
+    await tx.delete(emailVerifications).where(eq(emailVerifications.userId, userId));
+    await tx.insert(emailVerifications).values({ tokenHash, userId, email, expiresAt, createdAt: now() });
+  });
+}
+
+/**
+ * Confirms the email with a token, once. Returns the account, or null if the
+ * token is unknown, expired, or for an address the account no longer has.
+ */
+export async function verifyEmail(tokenHash: string): Promise<string | null> {
+  return db.transaction(async (tx) => {
+    const [row] = await tx
+      .delete(emailVerifications)
+      .where(eq(emailVerifications.tokenHash, tokenHash))
+      .returning({ userId: emailVerifications.userId, email: emailVerifications.email, expiresAt: emailVerifications.expiresAt });
+    if (!row || row.expiresAt <= now()) return null;
+    const updated = await tx
+      .update(users)
+      .set({ emailVerifiedAt: now() })
+      .where(and(eq(users.id, row.userId), eq(users.email, row.email)))
+      .returning({ id: users.id });
+    return updated.length ? row.userId : null;
+  });
 }
 
 /** Rooms saved longer ago than this are left over from an old shutdown: not restored. */

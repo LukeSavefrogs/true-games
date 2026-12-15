@@ -53,3 +53,23 @@ describe('ipKey', async () => {
     expect(ipKey('::1')).toBe('0:0:0:0::/64');
   });
 });
+
+describe('email confirmation', () => {
+  it('confirms the current address once', async () => {
+    await db.createAccount({ id: 'bea', username: 'Bea', email: 'bea@example.com', passwordHash: 'x', lang: null }, 'bea-phone');
+    expect((await db.accountById('bea'))?.emailVerified).toBe(false);
+    await db.addEmailVerification('v1', 'bea', 'bea@example.com', 60_000);
+    expect(await db.verifyEmail('v1')).toBe('bea');
+    expect((await db.accountById('bea'))?.emailVerified).toBe(true);
+    expect(await db.verifyEmail('v1')).toBeNull();
+  });
+
+  it('refuses expired tokens and old addresses', async () => {
+    await db.createAccount({ id: 'cris', username: 'Cris', email: 'cris@example.com', passwordHash: 'x', lang: null }, 'cris-phone');
+    await db.addEmailVerification('v2', 'cris', 'cris@example.com', -1000);
+    expect(await db.verifyEmail('v2')).toBeNull();
+    await db.addEmailVerification('v3', 'cris', 'old@example.com', 60_000);
+    expect(await db.verifyEmail('v3')).toBeNull();
+    expect((await db.accountById('cris'))?.emailVerified).toBe(false);
+  });
+});

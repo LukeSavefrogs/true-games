@@ -92,6 +92,13 @@
       "when": 1797320892487,
       "tag": "0012_add_password_resets",
       "breakpoints": true
+    },
+    {
+      "idx": 13,
+      "version": "7",
+      "when": 1797332435463,
+      "tag": "0013_add_email_verification",
+      "breakpoints": true
     }
   ]
 }

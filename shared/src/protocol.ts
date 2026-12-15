@@ -22,6 +22,8 @@ export interface Account {
   lang: Lang | null;
   /** Registration date, `YYYY-MM-DD HH:MM:SS` UTC. */
   createdAt: string;
+  /** Whether the email was confirmed with the link sent at registration. */
+  emailVerified: boolean;
 }
 
 export interface PlayerInfo {
