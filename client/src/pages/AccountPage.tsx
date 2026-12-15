@@ -1,6 +1,6 @@
 import { t, plural, ph } from '@lingui/core/macro';
 import { levelFor, type Account, type MissionStatus, type MsgParams, type PlayerStats } from '@veroplay/shared';
-import { LogOut, Pencil, Trophy, UserRound } from 'lucide-react';
+import { LogOut, MailCheck, MailWarning, Pencil, Trophy, UserRound } from 'lucide-react';
 import { useCallback, useEffect, useRef, useState, type FormEvent } from 'react';
 import { useNavigate } from 'react-router';
 import { Avatar } from '../components/Avatar';
@@ -14,7 +14,7 @@ import { RewardPicker } from '../components/RewardPicker';
 import { PasswordInput } from '../components/PasswordInput';
 import { findGame } from '../games';
 import { locale, tError, tr } from '../i18n';
-import { changeUsername, forgotPassword, login, logout, register, useAccount } from '../net/account';
+import { changeUsername, forgotPassword, login, logout, register, resendConfirmation, useAccount } from '../net/account';
 import { request, socket } from '../net/socket';
 
 type Tab = 'login' | 'register' | 'forgot';
@@ -126,6 +126,8 @@ function Profile({ account }: { account: Account }) {
         </div>
       </section>
 
+      {!account.emailVerified && <EmailNotice />}
+
       {favorite && (
         <section className="card profile-favorite">
           {favoriteUi ? <favoriteUi.icon size={28} /> : <Trophy size={28} />}
@@ -149,6 +151,11 @@ function Profile({ account }: { account: Account }) {
 
       <p className="hint profile-meta">
         {t`${ph({ email: account.email })} · su TRUESAVE dal ${ph({ date: formatDate(account.createdAt) })}`}
+        {account.emailVerified && (
+          <span className="email-verified" title={t`Email confermata`} aria-label={t`Email confermata`}>
+            <MailCheck size={14} />
+          </span>
+        )}
       </p>
       {editing && <RenameDialog current={account.username} onClose={() => setEditing(false)} />}
       <button className="btn danger" onClick={() => void logout()}>
@@ -388,5 +395,36 @@ function ForgotForm({ onBack }: { onBack: () => void }) {
         </button>
       </div>
     </form>
+  );
+}
+
+/** Reminder to confirm the email, with a button to send the link again. */
+function EmailNotice() {
+  const [state, setState] = useState<'idle' | 'busy' | 'sent'>('idle');
+  const [error, setError] = useState<string | null>(null);
+
+  async function resend() {
+    setState('busy');
+    setError(null);
+    const res = await resendConfirmation();
+    setState(res.ok ? 'sent' : 'idle');
+    if (!res.ok) setError(tError(res));
+  }
+
+  return (
+    <section className="notice stack email-notice">
+      <p className="with-icon">
+        <MailWarning size={18} /> <b>{t`Email da confermare`}</b>
+      </p>
+      <p>{t`Apri il link che ti abbiamo mandato alla registrazione: serve a essere sicuri di poter recuperare la password se la dimentichi.`}</p>
+      {state === 'sent' ? (
+        <p className="muted">{t`Ti abbiamo mandato un nuovo link: controlla anche nello spam.`}</p>
+      ) : (
+        <button className="btn small" disabled={state === 'busy'} onClick={() => void resend()}>
+          {t`Invia di nuovo il link`}
+        </button>
+      )}
+      {error && <p className="error">{error}</p>}
+    </section>
   );
 }

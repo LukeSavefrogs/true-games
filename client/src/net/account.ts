@@ -108,6 +108,28 @@ export async function login(loginName: string, password: string): Promise<Result
   return { ok: true };
 }
 
+// One request per token: opening the page twice (or React's dev double effects)
+// must not use the link up and then report it as invalid.
+const verifying = new Map<string, Promise<Result>>();
+
+/** Confirms the email with the emailed token; refreshes the account if it's this one. */
+export function verifyEmail(token: string): Promise<Result> {
+  let pending = verifying.get(token);
+  if (!pending) {
+    pending = api('verify', { token }).then(async (res) => {
+      if (res.ok && state.status === 'ready' && state.account) await loadAccount();
+      return res;
+    });
+    verifying.set(token, pending);
+  }
+  return pending;
+}
+
+/** Sends the confirmation email again. */
+export async function resendConfirmation(): Promise<Result> {
+  return api('verify/resend', {});
+}
+
 /** Asks for an email with a link to reset the password (always ok, unless rate limited). */
 export async function forgotPassword(loginName: string): Promise<Result> {
   return api('forgot', { login: loginName });
