@@ -33,6 +33,10 @@ e questo progetto segue il [Versionamento Semantico](https://semver.org/lang/it/
 
 ### Corretto
 
+- **Tema chiaro**: con il "Tema scuro" per i siti di Chrome attivo
+  (Android), i dadi e gli altri dettagli chiari non diventano più scuri e
+  illeggibili: l'app mantiene il tema scelto nel menu.
+
 - **Rubamazzo**: il tavolo ha sempre spazio per due file di carte, così
   non si allunga più quando arriva la quinta carta; una fila sola sta al
   centro.

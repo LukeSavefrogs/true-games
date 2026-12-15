@@ -1,7 +1,9 @@
 /* Pastel watercolor on paper: rose, lavender and aqua-mint washes (as in the logo), ink lines and text. */
 :root {
-  /* light-dark(light, dark): follows color-scheme, set by the theme */
-  color-scheme: light dark;
+  /* light-dark(light, dark): follows color-scheme, set by the theme.
+     "only" opts out of Chrome's Auto Dark Theme, which would darken the light
+     theme and its hard-coded light colors (e.g. the dice). */
+  color-scheme: light dark only;
   --bg: light-dark(#fbf7f1, #1c1929);
   --bg-2: light-dark(#f4edf5, #272238);
   --card: light-dark(#fffdf9, #2c2741);
@@ -37,7 +39,7 @@
   color: var(--text);
   background: var(--bg);
 }
-:root[data-theme='light'] { color-scheme: light; }
+:root[data-theme='light'] { color-scheme: only light; }
 :root[data-theme='dark'] { color-scheme: dark; }
 
 * { box-sizing: border-box; }
