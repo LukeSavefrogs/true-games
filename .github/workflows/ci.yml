@@ -1,6 +1,21 @@
 name: CI
 
-on: [push, pull_request]
+# Pushes to main and pull requests only: a push to a branch with an open
+# pull request would otherwise run everything twice.
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.event.pull_request.number || github.ref }}
+  # A new push to a pull request makes the run of the previous one useless;
+  # on main every commit keeps its own run.
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
 
 jobs:
   test:
@@ -14,14 +29,7 @@ jobs:
       - run: npm ci
       - run: npm run typecheck
       - run: npm test
-
-  sounds:
-    runs-on: ubuntu-latest
-    steps:
-      - uses: actions/checkout@v7
-      - uses: actions/setup-node@v7
-        with:
-          node-version: 26
-      - run: sudo apt-get update && sudo apt-get install -y --no-install-recommends ffmpeg
-      # No effect louder than the others (see CLAUDE.md, "Sounds").
-      - run: npm run check:sounds
+      # The same builds as the Dockerfile, so a broken build shows up here
+      # and not only on the Render preview or deploy.
+      - run: npm run build -w client
+      - run: npm run build -w server

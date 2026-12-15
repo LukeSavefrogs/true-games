@@ -1,0 +1,37 @@
+name: Sounds
+
+# No effect louder than the others (see CLAUDE.md, "Sounds"): only when the
+# sounds, their credits or the check itself change.
+on:
+  push:
+    branches: [main]
+    paths: &paths
+      - client/src/assets/sounds/**
+      - client/scripts/check-sounds.mjs
+      - .github/workflows/sounds.yml
+  pull_request:
+    paths: *paths
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
+jobs:
+  sounds:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 26
+      # ffmpeg comes from Ubuntu: the runner's Microsoft repository, not
+      # needed here, sometimes answers 403 and fails apt-get update.
+      - run: |
+          grep -rl packages.microsoft.com /etc/apt/sources.list.d/ | xargs -r sudo rm -f
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends ffmpeg
+      - run: npm run check:sounds
