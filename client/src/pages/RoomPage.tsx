@@ -10,6 +10,7 @@ import { GameOptionsForm } from '../components/GameOptionsForm';
 import { LeaveGameDialog } from '../components/LeaveGameDialog';
 import { NameForm } from '../components/NameForm';
 import { EndScreen } from '../components/EndScreen';
+import { ErrorState } from '../components/ErrorState';
 import { RoomInvites } from '../components/RoomInvites';
 import { ReactionBubble, ReactionPicker } from '../components/Reactions';
 import { RulesButton } from '../components/RulesButton';
@@ -21,6 +22,7 @@ import { useAccount } from '../net/account';
 import { currentActiveGame, leaveGame, leaveIdleRoom, setActiveGame } from '../net/activeGame';
 import { getName } from '../net/storage';
 import { useRoom } from '../net/useRoom';
+import Door from '~icons/noto/door';
 
 export function RoomPage() {
   const { code = '' } = useParams();
@@ -74,7 +76,7 @@ function Room({ code, name, changeName }: { code: string; name: string; changeNa
     // Not in this room (e.g. it wasn't found): don't leave a game elsewhere.
     if (me) leaveGame();
     else leaveIdleRoom();
-    navigate(room ? (room.marathon ? '/marathon' : `/game/${room.gameId}`) : '/', { replace: playing });
+    navigate(room ? (room.marathon ? '/marathon' : `/game/${room.gameId}`) : '/games', { replace: playing });
   }
 
   async function share() {
@@ -88,13 +90,19 @@ function Room({ code, name, changeName }: { code: string; name: string; changeNa
     }
   }
 
+  if (error && (!room || !me)) {
+    return (
+      <ErrorState icon={<Door />} title={error}>
+        <button className="btn primary" onClick={exit}>{room ? t`Torna indietro` : t`Vai ai giochi`}</button>
+        {changeName && <button className="btn" onClick={changeName}>{t`Cambia nome`}</button>}
+      </ErrorState>
+    );
+  }
+
   if (!room || !me) {
     return (
       <div className="card stack">
-        <p>{error ?? t`Connessione alla stanza…`}</p>
-        {error && changeName && (
-          <button className="btn primary" onClick={changeName}>{t`Cambia nome`}</button>
-        )}
+        <p>{t`Connessione alla stanza…`}</p>
         <button className="btn" onClick={exit}>{t`Torna indietro`}</button>
       </div>
     );
