@@ -2420,41 +2420,41 @@ msgstr "{0, plural, one {¡Gana {names}!} other {¡Ganan {names}!}}"
 msgid "Continua la maratona"
 msgstr "Continuar el maratón"
 
-#: src/components/ErrorState.tsx:36
+#: src/components/ErrorState.tsx:40
 #: src/components/SuspendedGuard.tsx:56
 #: src/pages/RoomPage.tsx:96
 #: src/pages/RoomPage.tsx:106
 msgid "Torna indietro"
 msgstr "Volver"
 
-#: src/components/ErrorState.tsx:44
-#: src/components/ErrorState.tsx:75
+#: src/components/ErrorState.tsx:48
+#: src/components/ErrorState.tsx:79
 #: src/pages/RoomPage.tsx:96
 #: src/pages/VerifyEmailPage.tsx:41
 msgid "Vai ai giochi"
 msgstr "Ir a los juegos"
 
-#: src/components/ErrorState.tsx:53
+#: src/components/ErrorState.tsx:57
 msgid "Pagina non trovata"
 msgstr "Página no encontrada"
 
-#: src/components/ErrorState.tsx:54
+#: src/components/ErrorState.tsx:58
 msgid "Il link potrebbe essere sbagliato, o la pagina non esiste più."
 msgstr "Puede que el enlace esté mal o que la página ya no exista."
 
-#: src/components/ErrorState.tsx:68
+#: src/components/ErrorState.tsx:72
 msgid "Qualcosa è andato storto"
 msgstr "Algo ha salido mal"
 
-#: src/components/ErrorState.tsx:69
+#: src/components/ErrorState.tsx:73
 msgid "Si è verificato un errore imprevisto. Riprova, o torna alla lista dei giochi."
 msgstr "Se ha producido un error inesperado. Vuelve a intentarlo o vuelve a la lista de juegos."
 
-#: src/components/ErrorState.tsx:72
+#: src/components/ErrorState.tsx:76
 msgid "Riprova"
 msgstr "Reintentar"
 
-#: src/components/ErrorState.tsx:79
+#: src/components/ErrorState.tsx:83
 msgid "Dettagli tecnici"
 msgstr "Detalles técnicos"
 

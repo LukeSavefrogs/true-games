@@ -1,5 +1,5 @@
 import { t } from '@lingui/core/macro';
-import type { ReactNode } from 'react';
+import { useId, type ReactNode } from 'react';
 import { getErrorMessage, type FallbackProps } from 'react-error-boundary';
 import { Link, useNavigate } from 'react-router';
 import Compass from '~icons/noto/compass';
@@ -16,11 +16,15 @@ type Props = {
 
 /** A centered page for errors and dead ends: drawing, title, explanation and ways out. */
 export function ErrorState({ icon, title, message, children }: Props) {
+  const id = useId();
   return (
-    <section className="error-page" role="alert">
+    <section className="error-page" aria-labelledby={id}>
       <div className="error-art" aria-hidden="true">{icon}</div>
-      <h1>{title}</h1>
-      {message && <p className="muted">{message}</p>}
+      {/* Only the title and the explanation are announced, not the buttons. */}
+      <div className="error-text" role="alert">
+        <h1 id={id}>{title}</h1>
+        {message && <p className="muted">{message}</p>}
+      </div>
       {children && <div className="error-actions">{children}</div>}
     </section>
   );
