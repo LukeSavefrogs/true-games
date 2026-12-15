@@ -60,6 +60,15 @@ function reconnect() {
 // Connected as a guest while the database was down: the server found the account again.
 socket.on('session:stale', reconnect);
 
+// The password was reset on another device: this one is logged out.
+socket.on('session:revoked', () => {
+  setToken();
+  set({ status: 'ready', account: null });
+  socket.auth = { token: getToken() };
+  // The server closes the old connection: open a new one with the guest token.
+  socket.disconnect().connect();
+});
+
 // The last load of the account failed (server or database unreachable):
 // shown as a guest meanwhile, and loaded again once the server answers.
 let failed = false;

@@ -41,3 +41,15 @@ describe('password reset', () => {
     expect((await db.accountByLogin('anna'))?.passwordHash).toBe('new');
   });
 });
+
+describe('ipKey', async () => {
+  const { ipKey } = await import('./auth');
+  it('groups IPv6 addresses by /64', () => {
+    expect(ipKey('203.0.113.7')).toBe('203.0.113.7');
+    expect(ipKey('::ffff:203.0.113.7')).toBe('::ffff:203.0.113.7');
+    expect(ipKey('2001:db8:1:2:aaaa::1')).toBe('2001:db8:1:2::/64');
+    expect(ipKey('2001:0DB8:0001:0002:ffff:1:2:3')).toBe('2001:db8:1:2::/64');
+    expect(ipKey('2001:db8::5')).toBe('2001:db8:0:0::/64');
+    expect(ipKey('::1')).toBe('0:0:0:0::/64');
+  });
+});

@@ -8,6 +8,7 @@ import {
   addPasswordReset,
   addSession,
   cleanPasswordResets,
+  passwordResetUser,
   createAccount,
   deleteSession,
   isUsername,
@@ -132,9 +133,26 @@ const loginFailures = limiter(10, 15 * MINUTE);
 const ipFailures = limiter(50, 15 * MINUTE);
 // New accounts: 5 per IP per hour, against mass username squatting.
 const registrations = limiter(5, 60 * MINUTE);
-// Password reset emails: 5 per IP every 15 minutes, 3 per account every hour.
+// Password reset emails: 5 per IP (or IPv6 /64) every 15 minutes, 3 per account
+// every hour, and 250 a day in all, under the provider's free quota (Brevo: 300).
 const resetRequests = limiter(5, 15 * MINUTE);
 const resetEmails = limiter(3, 60 * MINUTE);
+const dailyEmails = limiter(250, 24 * 60 * MINUTE);
+// Wrong reset links: 20 per IP every 15 minutes (each attempt would cost a scrypt).
+const resetFailures = limiter(20, 15 * MINUTE);
+
+/**
+ * Rate limiting key of an address: IPv6 users usually own a whole /64, so
+ * it counts as one address.
+ */
+export function ipKey(ip: string) {
+  if (!ip.includes(':') || ip.startsWith('::ffff:')) return ip;
+  const [head, tail = ''] = ip.split('::');
+  const left = head ? head.split(':') : [];
+  const right = tail ? tail.split(':') : [];
+  const groups = [...left, ...Array(Math.max(0, 8 - left.length - right.length)).fill('0'), ...right];
+  return `${groups.slice(0, 4).map((g) => g.toLowerCase().replace(/^0+(?=.)/, '')).join(':')}::/64`;
+}
 
 // --- HTTP API ---
 
@@ -249,7 +267,7 @@ function appUrl(req: Request) {
 authRouter.post('/forgot', async (req, res) => {
   const login = typeof req.body?.login === 'string' ? req.body.login.trim() : '';
   if (!login || login.length > 254) return fail(res, 400, msg('Inserisci nome utente o email'));
-  const ip = req.ip ?? '';
+  const ip = ipKey(req.ip ?? '');
   if (resetRequests.blocked(ip)) return fail(res, 429, msg('Troppe richieste: riprova tra qualche minuto'));
   resetRequests.hit(ip);
   res.json({ ok: true });
@@ -259,7 +277,9 @@ authRouter.post('/forgot', async (req, res) => {
     if (!account || resetEmails.blocked(account.id)) return;
     const base = appUrl(req);
     if (!base) return console.error('Password reset: APP_URL is not set, email not sent');
+    if (dailyEmails.blocked('all')) return console.error('Password reset: daily email cap reached, email not sent');
     resetEmails.hit(account.id);
+    dailyEmails.hit('all');
     const token = randomBytes(32).toString('base64url');
     await addPasswordReset(sha256(token), account.id, RESET_TTL_MINUTES * MINUTE);
     // The token goes in the fragment, which browsers never send to the server.
@@ -277,13 +297,30 @@ authRouter.post('/reset', async (req, res) => {
   if (!/^[A-Za-z0-9_-]{43}$/.test(token)) return fail(res, 400, msg('Link non valido o scaduto: chiedine uno nuovo'));
   const passwordError = checkNewPassword(password);
   if (passwordError) return fail(res, 400, passwordError);
+  const ip = ipKey(req.ip ?? '');
+  if (resetFailures.blocked(ip)) return fail(res, 429, msg('Troppi tentativi: riprova tra qualche minuto'));
 
+  // The token is checked before hashing, so wrong links don't cost a scrypt;
+  // resetPassword checks it again, atomically.
+  const invalid = () => {
+    resetFailures.hit(ip);
+    return fail(res, 400, msg('Link non valido o scaduto: chiedine uno nuovo'));
+  };
+  if (!(await passwordResetUser(sha256(token)))) return invalid();
   const session = randomBytes(32).toString('hex');
   const userId = await resetPassword(sha256(token), await hashPassword(password), sha256(session));
   const account = userId ? await accountById(userId) : null;
-  if (!account) return fail(res, 400, msg('Link non valido o scaduto: chiedine uno nuovo'));
+  if (!userId || !account) return invalid();
+  sessionsRevoked(userId);
   res.json({ ok: true, token: session, account });
 });
+
+let sessionsRevoked: (userId: string) => void = () => {};
+
+/** Called after a password reset, to drop the account's live connections. */
+export function onSessionsRevoked(listener: (userId: string) => void) {
+  sessionsRevoked = listener;
+}
 
 /** Changes the username of the logged-in account; the new one must be free. */
 authRouter.post('/username', async (req, res) => {
