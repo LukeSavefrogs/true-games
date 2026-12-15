@@ -14,10 +14,11 @@ import { rps } from './games/rps';
 import { rubamazzo } from './games/rubamazzo';
 import { scopa } from './games/scopa';
 import { solitaire } from './games/solitaire';
+import { sudoku } from './games/sudoku';
 import { tris } from './games/tris';
 
 // Every new game must be registered here.
-export const games = { tris, ludo, rubamazzo, scopa, briscola, scartino, hangman, kaboo, forza4, rps, memory, battleship, airhockey, farkle, solitaire, dama, domino } satisfies Record<string, TurnBasedGame<any, any>>;
+export const games = { tris, ludo, rubamazzo, scopa, briscola, scartino, hangman, kaboo, forza4, rps, memory, battleship, airhockey, farkle, solitaire, dama, domino, sudoku } satisfies Record<string, TurnBasedGame<any, any>>;
 import { scartino } from './games/scartino';
 
 export type GameId = keyof typeof games;
@@ -31,14 +32,14 @@ export const getGame = (id: GameId) => games[id] as unknown as TurnBasedGame<unk
  * Single-player games, played only on the device (e.g. Snake): they have no
  * rooms, results or points, so they aren't in `games`.
  */
-export const SOLO_GAMES = ['snake', 'sudoku'] as const;
+export const SOLO_GAMES = ['snake'] as const;
 export type SoloGameId = (typeof SOLO_GAMES)[number];
 
 /**
- * Online games with a single-player mode too (e.g. Solitario Sfida): played
+ * Online games with a single-player mode too (e.g. Solitario Sfida, Sudoku): played
  * alone, their games count only for the single-player missions.
  */
-export const SOLO_MODE_GAMES = ['solitaire'] as const satisfies readonly GameId[];
+export const SOLO_MODE_GAMES = ['solitaire', 'sudoku'] as const satisfies readonly GameId[];
 
 /** Games whose single-player results count for the missions. */
 export const SOLO_RESULT_GAMES = [...SOLO_GAMES, ...SOLO_MODE_GAMES] as const;
@@ -73,4 +74,13 @@ export const ADDED_AT: Record<GameId | SoloGameId, string> = {
   solitaire: '2026-12-14T19:17:55+01:00',
   dama: '2026-12-14T20:19:10+01:00',
   domino: '2026-12-14T22:59:39+01:00',
+};
+
+/**
+ * When a game first played alone got its online mode (merge time, as in
+ * ADDED_AT): online, it counts as added then (e.g. for the daily missions).
+ * Set the line right before merging, like ADDED_AT.
+ */
+export const ONLINE_SINCE: Partial<Record<GameId, string>> = {
+  sudoku: '2026-12-15T12:00:00+01:00',
 };
