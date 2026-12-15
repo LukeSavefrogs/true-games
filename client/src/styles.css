@@ -517,7 +517,9 @@ main:has(.reactions) { padding-bottom: 5rem; }
 .sound-toggle[aria-pressed='true'] { color: var(--muted); }
 
 /* Audio settings: a toggle and a volume slider for each sound */
-.audio-channel { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.2fr); gap: 12px; align-items: center; }
+/* A fixed label column: names stay on one line and the sliders line up. */
+.audio-channel { display: grid; grid-template-columns: minmax(0, 14rem) minmax(0, 1fr); gap: 12px; align-items: center; }
+.audio-channel .game-option .with-icon { white-space: nowrap; }
 .audio-channel input[type='range'] { width: 100%; padding: 0; border: none; background: none; accent-color: var(--accent); }
 .audio-channel input[type='range']:focus { outline: none; }
 .audio-channel input[type='range']:focus-visible { outline: 2px solid var(--accent); }
