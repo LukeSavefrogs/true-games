@@ -29,6 +29,8 @@ describe('mail provider', () => {
 
   it('takes the SMTP credentials from MAIL_KEY', () => {
     expect(configure({ MAIL_PROVIDER: 'smtp', MAIL_FROM: 'a@example.com', MAIL_URL: 'https://x' }).problem).toMatch(/MAIL_URL/);
+    expect(configure({ MAIL_PROVIDER: 'smtp', MAIL_FROM: 'a@example.com', MAIL_URL: 'smtp://[h]' }).problem).toMatch(/not a valid/);
+    expect(configure({ MAIL_PROVIDER: 'smtp', MAIL_FROM: 'a@example.com', MAIL_URL: 'smtp://h:99999', MAIL_KEY: 'u:p' }).problem).toMatch(/not a valid/);
     expect(smtpUrl('smtp://mailpit:1025')).toBe('smtp://mailpit:1025');
     expect(smtpUrl('smtps://smtp.example.com:465', 'me@example.com:p:w@/#')).toBe('smtps://me%40example.com:p%3Aw%40%2F%23@smtp.example.com:465');
   });

@@ -156,7 +156,12 @@ export function configure(env: NodeJS.ProcessEnv = process.env): { name: string;
   const address = env.MAIL_URL?.trim();
   if (name === 'smtp') {
     if (!address || !/^smtps?:\/\/\S+$/i.test(address)) return fallback('MAIL_PROVIDER=smtp needs MAIL_URL (smtp or smtps)');
-    const transport = nodemailer.createTransport(smtpUrl(address, env.MAIL_KEY));
+    let transport: ReturnType<typeof nodemailer.createTransport>;
+    try {
+      transport = nodemailer.createTransport(smtpUrl(address, env.MAIL_KEY));
+    } catch {
+      return fallback('MAIL_URL is not a valid smtp or smtps address');
+    }
     return {
       name,
       send: async (mail, from) => {
