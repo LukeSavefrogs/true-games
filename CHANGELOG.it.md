@@ -20,6 +20,14 @@ e questo progetto segue il [Versionamento Semantico](https://semver.org/lang/it/
   errore di battitura) e filtrali per numero di giocatori (1 per i giochi
   in singolo, fino a 6).
 
+### Modificato
+
+- **Rivincita**: online la rivincita parte solo quando la chiedono tutti i
+  giocatori, e la schermata di fine partita mostra chi l'ha già chiesta
+  (toccando di nuovo si annulla). Se un giocatore esce dopo la partita,
+  gli altri restano sul risultato, con il suo nome ancora sul tavolo e la
+  rivincita bloccata.
+
 ## [0.5.0] - 2026-12-15
 
 ### Aggiunto

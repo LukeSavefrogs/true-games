@@ -19,6 +19,13 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - **Game catalog**: search games by title (even with a few typos) and
   filter them by number of players (1 for single-player games, up to 6).
 
+### Changed
+
+- **Rematch**: online, the rematch starts only once every player asks for
+  it, and the end screen shows who already did (pressing again takes it
+  back). If a player leaves after the game, the others stay on the result,
+  with that player's name still on the table and the rematch disabled.
+
 ## [0.5.0] - 2026-12-15
 
 ### Added

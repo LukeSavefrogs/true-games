@@ -20,6 +20,14 @@ y este proyecto sigue el [Versionado Semántico](https://semver.org/lang/es/spec
   error de escritura) y fíltralos por número de jugadores (1 para los
   juegos individuales, hasta 6).
 
+### Cambiado
+
+- **Revancha**: online la revancha empieza solo cuando la piden todos los
+  jugadores, y la pantalla de fin de partida muestra quién ya la ha pedido
+  (tocando de nuevo se cancela). Si un jugador sale tras la partida, los
+  demás se quedan en el resultado, con su nombre aún en la mesa y la
+  revancha bloqueada.
+
 ## [0.5.0] - 2026-12-15
 
 ### Añadido
