@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import { AVATARS, getMission } from './index';
-import { GAME_PACE, MISSIONS, SOLO_MISSIONS, dailyMissions, evaluateMissions, type GameRecord } from './missions';
-import { ADDED_AT, games, SOLO_RESULT_GAMES, type GameId } from './registry';
+import { GAME_PACE, MISSIONS, ONLINE_ADDED_AT, SOLO_MISSIONS, dailyMissions, evaluateMissions, type GameRecord } from './missions';
+import { ADDED_AT, games, ONLINE_SINCE, SOLO_RESULT_GAMES, type GameId } from './registry';
 import { SOLO_RULES, type SoloRecord } from './solo';
 
 const DAY = '2026-12-13';
@@ -44,7 +44,13 @@ describe('catalogue', () => {
 });
 
 describe('daily missions', () => {
-  const ONLINE = Object.fromEntries(Object.keys(games).map((g) => [g, ADDED_AT[g as GameId]])) as Record<GameId, string>;
+  const ONLINE = Object.fromEntries(Object.keys(games).map((g) => [g, ONLINE_SINCE[g as GameId] ?? ADDED_AT[g as GameId]])) as Record<GameId, string>;
+
+  it('counts a game first played alone as added online when its online mode came', () => {
+    expect(ONLINE_ADDED_AT.sudoku).toBe(ONLINE_SINCE.sudoku);
+    expect(Date.parse(ONLINE_SINCE.sudoku!)).toBeGreaterThan(Date.parse(ADDED_AT.sudoku));
+    expect(ONLINE_ADDED_AT.tris).toBe(ADDED_AT.tris);
+  });
 
   it('gives three missions, the same all day', () => {
     const today = dailyMissions(DAY);

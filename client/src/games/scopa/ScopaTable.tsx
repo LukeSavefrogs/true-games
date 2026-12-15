@@ -3,7 +3,7 @@ import { sameCard, SCOPA_TARGET, scopaCaptureOptions, scopaCountsAsScopa, scopaI
 import { Brush, Check, Layers, X } from 'lucide-react';
 import { useEffect, useRef, useState, type ReactNode } from 'react';
 import { useTurnGap } from '../../components/cards/turnGap';
-import { useEndDetails } from '../../components/endDetails';
+import { useHandSummary } from '../../components/cards/match';
 import { CardMotion } from '../../components/cards/CardMotion';
 import { CardBack, cardKey, cardName, RANK_LABEL, ScopaCardView, SuitIcon } from './ScopaCard';
 import { listNames, tr } from '../../i18n';
@@ -277,26 +277,9 @@ function LastMove({ view, name }: { view: ScopaView; name: (seat: number) => str
   );
 }
 
-/**
- * Shows the summary when a deal ends; tap to hide it. When the game is over the
- * result comes first, and its "Dettagli" button opens the last summary.
- */
-export function useSummary(summary: ScopaSummary | null, showCurrent: boolean, over: boolean) {
-  const key = summary ? JSON.stringify(summary) : null;
-  const [seen, setSeen] = useState<string | null>(showCurrent ? null : key);
-  const [details, setDetails] = useState(false);
-  useEffect(() => {
-    if (!over) setDetails(false);
-  }, [over]);
-  useEndDetails(over && key !== null ? () => setDetails(true) : null);
-  return {
-    open: over ? details : key !== null && key !== seen,
-    close: () => {
-      setSeen(key);
-      setDetails(false);
-    },
-  };
-}
+/** Shows the summary when a deal ends (see `useHandSummary`). */
+export const useSummary = (summary: ScopaSummary | null, showCurrent: boolean, over: boolean) =>
+  useHandSummary(summary ? JSON.stringify(summary) : null, showCurrent, over);
 
 export function SummaryDialog({ view, name, onClose }: { view: ScopaView; name: (seat: number) => string; onClose: () => void }) {
   const s = view.summary!;

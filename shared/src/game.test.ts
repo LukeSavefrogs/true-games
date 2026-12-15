@@ -45,8 +45,8 @@ describe('registry', () => {
   it('keeps single-player games out of the online ones', () => {
     expect(isGameId('snake')).toBe(false);
     expect(isCatalogGameId('snake')).toBe(true);
-    expect(isGameId('sudoku')).toBe(false);
-    expect(isCatalogGameId('sudoku')).toBe(true);
+    // Sudoku is played alone and online (1 vs 1).
+    expect(isGameId('sudoku')).toBe(true);
     expect(isCatalogGameId('tris')).toBe(true);
   });
 
