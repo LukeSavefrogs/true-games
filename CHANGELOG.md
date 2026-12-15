@@ -45,6 +45,9 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - **Best of 3** in Briscola and Rubamazzo: before the game choose a single
   hand or a match won by the first to win 2 hands (a tied hand doesn't
   count).
+- **Ludo**: the die sits below the board, within thumb reach, and
+  shows clearly when you can tap it to roll.
+- **Farkle**: the dice are tapped to roll, instead of a separate button.
 
 ## [0.3.0] - 2026-12-15
 
