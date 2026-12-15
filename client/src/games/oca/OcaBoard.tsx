@@ -18,8 +18,8 @@ import './oca.css';
 /** Duration of the dice animation. */
 export const OCA_DICE_MS = 650;
 /** One square of the walk; a jump (bridge, ladder…) takes longer. */
-const STEP_MS = 170;
-const JUMP_MS = 480;
+const STEP_MS = 300;
+const JUMP_MS = 750;
 
 /** Time a winning move takes to show (dice, walk with a goose, a bounce). */
 export const OCA_MOVE_MS = OCA_DICE_MS + 16 * STEP_MS + JUMP_MS;
@@ -48,7 +48,7 @@ export function ocaSquareLabel(square: number): string {
     case 'ponte':
       return t`Ponte: vai alla casella ${ph({ to: sq.to })}`;
     case 'scala':
-      return t`Scala: sali alla casella ${ph({ to: sq.to })}`;
+      return sq.to > square ? t`Scala: sali alla casella ${ph({ to: sq.to })}` : t`Scala: scendi alla casella ${ph({ to: sq.to })}`;
     case 'avanti':
       return t`Avanti fino alla casella ${ph({ to: sq.to })}`;
     case 'indietro':
@@ -154,7 +154,7 @@ const WASHES: [number, number, number, number][] = [
 export function OcaBoard({ state, shown, active, colorOf }: Props) {
   const id = useId();
   const ladders = Object.entries(OCA_SQUARES).flatMap(([from, sq]) =>
-    sq.kind === 'scala' ? [{ from: ocaCenter(Number(from)), to: ocaCenter(sq.to) }] : [],
+    sq.kind === 'scala' && sq.to > Number(from) ? [{ from: ocaCenter(Number(from)), to: ocaCenter(sq.to) }] : [],
   );
   const groups = new Map<number, number[]>();
   shown.forEach((sq, i) => groups.set(sq, [...(groups.get(sq) ?? []), i]));

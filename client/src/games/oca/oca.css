@@ -56,7 +56,7 @@
 .oca-ladder .rung { stroke-width: 1.5; }
 .oca-ladder { pointer-events: none; filter: drop-shadow(0 1px 0.5px rgb(45 40 67 / 0.3)); }
 
-.oca-pawn { transition: transform 0.15s ease-out; }
+.oca-pawn { transition: transform 0.26s ease-in-out; }
 .oca-pawn.small .oca-pawn-shape { transform: scale(0.78); }
 .oca-pawn-body { fill: var(--c); stroke: color-mix(in srgb, var(--c) 45%, var(--ink)); stroke-width: 0.9; }
 .oca-pawn-neck { fill: none; stroke: var(--c); stroke-width: 3.6; stroke-linecap: round; }
@@ -80,9 +80,16 @@
 .oca-players small { opacity: 0.85; gap: 0.15rem; }
 
 .oca-roll { display: flex; align-items: center; justify-content: center; gap: 0.8rem; flex-wrap: wrap; }
-.oca-dice { display: flex; gap: 0.5rem; --c: var(--line); }
+.oca-dice { display: flex; gap: 0.5rem; padding: 0.35rem; border: 0; border-radius: 16px; background: none; }
+.oca-dice:disabled { cursor: default; opacity: 1; }
+.oca-dice.ready { cursor: pointer; background: color-mix(in srgb, var(--c) 18%, transparent); }
+.oca-dice.ready .oca-die { animation: oca-wiggle 1.4s ease-in-out infinite; }
+.oca-dice.ready .oca-die + .oca-die { animation-delay: 0.12s; }
+.oca-dice.ready:hover .oca-die { transform: translateY(-2px); }
+@keyframes oca-wiggle { 0%, 78%, 100% { transform: rotate(0); } 84% { transform: rotate(-9deg); } 91% { transform: rotate(9deg); } }
+.oca-roll-hint { font-size: 0.85rem; color: var(--muted); }
 .oca-die {
-  width: 48px; height: 48px; padding: 7px; border-radius: 11px; display: grid;
+  width: 54px; height: 54px; padding: 7px; border-radius: 11px; display: grid;
   grid-template-columns: repeat(3, 1fr); grid-template-rows: repeat(3, 1fr); place-items: center;
   background: light-dark(#fffaf0, #f3ead8); border: 3px solid var(--c);
   box-shadow: 0 3px 0 color-mix(in srgb, var(--c) 60%, var(--ink));
@@ -97,8 +104,7 @@
   40% { transform: rotate(200deg) scale(1.15); }
   100% { transform: rotate(360deg) scale(1); }
 }
-.oca-roll-btn { min-width: 10rem; font-weight: 800; letter-spacing: 0.02em; }
 
 @media (prefers-reduced-motion: reduce) {
-  .oca-pawn, .oca-pawn.active .oca-pawn-shape, .oca-die.rolling { animation: none; transition: none; }
+  .oca-pawn, .oca-pawn.active .oca-pawn-shape, .oca-die.rolling, .oca-dice.ready .oca-die { animation: none; transition: none; }
 }
