@@ -24,6 +24,11 @@ e questo progetto segue il [Versionamento Semantico](https://semver.org/lang/it/
 
 ### Modificato
 
+- **Partite sul dispositivo**: uscire da una partita in corso (la
+  freccia, il tasto indietro del browser o "Cambia avversari o regole")
+  chiede prima conferma, così una partita contro il computer o sullo
+  stesso schermo non si perde per sbaglio.
+
 - **Rivincita**: online la rivincita va chiesta da tutti i giocatori, e la
   schermata di fine partita mostra chi l'ha già chiesta (toccando di nuovo
   si annulla). Poi si torna alla stanza, dove l'host può cambiare le
