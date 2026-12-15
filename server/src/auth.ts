@@ -253,12 +253,12 @@ const RESET_TTL_MINUTES = 30;
 setInterval(() => void cleanPasswordResets().catch((e) => console.error('Reset cleanup failed', e)), 60 * MINUTE).unref();
 
 /**
- * Address of the site in emailed links. Taken from APP_URL: the Host header
+ * Address of the site in emailed links. Taken from MAIL_APP_URL: the Host header
  * can be forged, and a link to another site would leak the token. Without
- * APP_URL the request's host is used only while emails are just logged.
+ * MAIL_APP_URL the request's host is used only while emails are just logged.
  */
 function appUrl(req: Request) {
-  const configured = process.env.APP_URL?.replace(/\/+$/, '');
+  const configured = process.env.MAIL_APP_URL?.replace(/\/+$/, '');
   if (configured) return configured;
   return mailEnabled ? null : `${req.protocol}://${req.get('host')}`;
 }
@@ -280,7 +280,7 @@ authRouter.post('/forgot', async (req, res) => {
     const account = await accountByLogin(login);
     if (!account || resetEmails.blocked(account.id)) return;
     const base = appUrl(req);
-    if (!base) return console.error('Password reset: APP_URL is not set, email not sent');
+    if (!base) return console.error('Password reset: MAIL_APP_URL is not set, email not sent');
     if (dailyEmails.blocked('all')) return console.error('Password reset: daily email cap reached, email not sent');
     resetEmails.hit(account.id);
     dailyEmails.hit('all');
@@ -348,7 +348,7 @@ const confirmEmails = limiter(3, 60 * MINUTE);
  */
 async function sendConfirmation(req: Request, userId: string, account: Account, again = false) {
   const base = appUrl(req);
-  if (!base) return console.error('Email confirmation: APP_URL is not set, email not sent');
+  if (!base) return console.error('Email confirmation: MAIL_APP_URL is not set, email not sent');
   if (dailyEmails.blocked('all')) return console.error('Email confirmation: daily email cap reached, email not sent');
   dailyEmails.hit('all');
   const token = randomBytes(32).toString('base64url');

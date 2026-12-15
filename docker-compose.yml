@@ -23,9 +23,9 @@ services:
       DB_FILE: /data/dev.db
       # Emails go to Mailpit: open http://localhost:8025 to read them.
       MAIL_PROVIDER: smtp
-      SMTP_URL: smtp://mailpit:1025
+      MAIL_SMTP_URL: smtp://mailpit:1025
       MAIL_FROM: noreply@truesave.localhost
-      APP_URL: http://localhost:5173
+      MAIL_APP_URL: http://localhost:5173
     volumes:
       - .:/app
       - node_modules:/app/node_modules

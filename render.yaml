@@ -43,5 +43,5 @@ services:
         previewValue: ""
       - key: MAIL_FROM
         sync: false
-      - key: APP_URL
+      - key: MAIL_APP_URL
         sync: false

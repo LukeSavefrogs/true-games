@@ -8,7 +8,7 @@ import nodemailer from 'nodemailer';
  *   API, with the key in MAIL_API_KEY (Mailjet: `<api key>:<secret key>`).
  *   HTTP works where SMTP is blocked, as on Render's free plan.
  * - `smtp`: any SMTP server (Gmail, Mailpit in development, ...) through
- *   Nodemailer, at SMTP_URL (e.g. `smtps://user:password@smtp.example.com:465`).
+ *   Nodemailer, at MAIL_SMTP_URL (e.g. `smtps://user:password@smtp.example.com:465`).
  * MAIL_FROM is the sender address (verified with the provider), MAIL_FROM_NAME
  * its name (default TRUESAVE). A provider missing its settings falls back to
  * `log`, with a warning, rather than stopping the server.
@@ -108,8 +108,8 @@ export function configure(env: NodeJS.ProcessEnv = process.env): { name: string;
   }
   if (!env.MAIL_FROM) return fallback(`MAIL_PROVIDER=${name} needs MAIL_FROM`);
   if (name === 'smtp') {
-    if (!env.SMTP_URL) return fallback('MAIL_PROVIDER=smtp needs SMTP_URL');
-    const transport = nodemailer.createTransport(env.SMTP_URL);
+    if (!env.MAIL_SMTP_URL) return fallback('MAIL_PROVIDER=smtp needs MAIL_SMTP_URL');
+    const transport = nodemailer.createTransport(env.MAIL_SMTP_URL);
     return {
       name,
       send: async (mail, from) => {
