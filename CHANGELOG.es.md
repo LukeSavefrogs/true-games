@@ -14,6 +14,9 @@ y este proyecto sigue el [Versionado Semántico](https://semver.org/lang/es/spec
 - **Scacchi** (ajedrez): online, en el mismo dispositivo o contra el
   ordenador (tres niveles, sin puntos), con todas las reglas, relojes
   Bullet, Blitz o Rápidas y la sugerencia opcional de jugadas válidas.
+- **Gioco dell'Oca** (el Juego de la Oca): de 2 a 4 jugadores online o
+  en un dispositivo, o 1 contra 1 contra el ordenador, en carrera hacia
+  la casilla 63 entre ocas, escaleras, pozo, cárcel y calavera.
 - **Sudoku 1 contra 1 online**: dos jugadores rellenan la misma cuadrícula
   a la vez, cada casilla es para quien la encuentra primero y gana quien
   encuentra más; 5 errores cada uno, y la partida da puntos como toda
@@ -24,10 +27,23 @@ y este proyecto sigue el [Versionado Semántico](https://semver.org/lang/es/spec
 - **Confirmación del correo**: un correo de bienvenida al registrarse con
   un enlace para confirmar la dirección; el perfil muestra si está
   confirmada.
+- **Scopa**: antes de jugar se elige la duración: quien llegue antes a 11
+  puntos (como antes), una sola mano (con los mismos puntos acaba en
+  empate) o al mejor de 3 (gana quien gane 2 manos; una mano empatada no
+  cuenta).
 - **2048**: un nuevo rompecabezas para un jugador con fichas de acuarela,
   controles por deslizamiento, flechas o WASD, deshacer jugada, un
   tutorial guiado, la partida guardada para retomar y misiones en
   solitario.
+- **Récords por dificultad**: una nueva pestaña Récord en la
+  clasificación ordena los mejores resultados de Snake, Sudoku, Solitario
+  y 2048, una clasificación por nivel, entre todos los jugadores o solo
+  los amigos.
+
+### Cambiado
+
+- **Snake**: un récord por cada velocidad, mostrado antes y durante la
+  partida; el antiguo récord único cuenta como el de Clásica.
 - **Al mejor de 3** en Briscola y Rubamazzo: antes de la partida elige una
   mano única o un duelo que gana quien gane primero 2 manos (una mano
   empatada no cuenta).

@@ -1,5 +1,5 @@
 import { t, ph } from '@lingui/core/macro';
-import { scopa, SCOPA_OPTIONS, scopaCpuMove, scopaOptions, scopaCurrent, scopaSide, scopaView, type PlayerId, type GameOptions, type ScopaMove, type ScopaState } from '@veroplay/shared';
+import { scopa, SCOPA_OPTIONS, scopaCpuMove, scopaOptions, scopaOver, scopaCurrent, scopaSide, scopaView, type PlayerId, type GameOptions, type ScopaMove, type ScopaState } from '@veroplay/shared';
 import { Hand } from 'lucide-react';
 import { useEffect, useState } from 'react';
 import type { LocalMode } from '..';
@@ -41,7 +41,7 @@ export function ScopaLocal({ mode }: { mode: LocalMode }) {
             </button>
           ))}
           <p className="hint">
-            {t`Prendi le carte dalla tavola con una carta di pari valore o con una somma. Scope, carte, denari, settebello e primiera danno punti: vince chi arriva a 11.`}
+            {t`Prendi le carte dalla tavola con una carta di pari valore o con una somma. Scope, carte, denari, settebello e primiera danno punti. Scegli sopra la durata: fino a 11 punti, una sola smazzata o al meglio di 3.`}
           </p>
         </div>
       </div>
@@ -79,7 +79,7 @@ function ScopaLocalGame({ ids, rules, vsCpu, onChange }: GameProps) {
   const current = scopaCurrent(state);
   const viewer = vsCpu ? 'tu' : (current ?? revealed ?? state.players[0]);
   const view = scopaView(state, viewer);
-  const finished = state.winner !== null;
+  const finished = scopaOver(state);
   const summary = useSummary(view.summary, true, finished);
   const covered = !vsCpu && !finished && current !== revealed;
   const settling = useTurnGap(view.turn);

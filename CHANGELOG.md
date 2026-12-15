@@ -14,6 +14,9 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - **Scacchi** (chess): online, on one device or against the computer
   (three levels, no points), with the full rules, Bullet, Blitz or Rapid
   clocks and optional hints for the legal moves.
+- **Gioco dell'Oca** (Game of the Goose): 2 to 4 players online or on
+  one device, or 1 vs 1 against the computer, racing to square 63 past
+  geese, ladders, the well, the prison and the skeleton.
 - **Sudoku 1 vs 1 online**: two players fill the same grid at the same
   time, each cell goes to whoever finds it first and whoever finds more
   wins; 5 mistakes each, and the game earns points like every online one.
@@ -21,9 +24,20 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   emails a link, valid for 30 minutes, to choose a new password.
 - **Email confirmation**: a welcome email at registration with a link to
   confirm the address; the profile shows whether it's confirmed.
+- **Scopa**: choose the game length before playing: first to 11 points
+  (as before), a single hand (equal points end in a draw) or best of 3
+  (the first to win 2 hands; a tied hand doesn't count).
 - **2048**: a new single-player puzzle with watercolor tiles, swipe,
   arrow or WASD controls, undo, a guided tutorial, a saved game to resume
   and single-player missions.
+- **Records by difficulty**: a new Record tab in the leaderboard ranks
+  the best results of Snake, Sudoku, Solitaire and 2048, one ranking per
+  level, among all players or just friends.
+
+### Changed
+
+- **Snake**: a record for each speed, shown before and during the game;
+  the old single record counts as Classic's.
 - **Best of 3** in Briscola and Rubamazzo: before the game choose a single
   hand or a match won by the first to win 2 hands (a tied hand doesn't
   count).

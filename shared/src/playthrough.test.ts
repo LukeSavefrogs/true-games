@@ -21,6 +21,7 @@ import { farkle, farkleCpuMove, type FarkleLevel, type FarkleState } from './gam
 import { kaboo, kabooCpuMove, type KabooState } from './games/kaboo';
 import { forza4, forza4CpuMove, type Forza4State } from './games/forza4';
 import { ludo, ludoCpuMove, type LudoState } from './games/ludo';
+import { oca, ocaCpuMove, type OcaState } from './games/oca';
 import { memory, memoryCpuMove, memoryView, type MemoryState } from './games/memory';
 import { rubamazzo, rubamazzoCpuMove, type RubamazzoState, type RubamazzoView } from './games/rubamazzo';
 import { scartino, scartinoCpuMove, scartinoView, type ScartinoState } from './games/scartino';
@@ -174,6 +175,11 @@ const cases = [
       return { from: chessCell(m.from), to: chessCell(m.to), ...(m.promotion ? { promo: m.promotion as 'q' } : {}) };
     },
   } satisfies Case<ChessState>,
+  {
+    game: oca,
+    players: [2, 3, 4],
+    cpu: () => ocaCpuMove(),
+  } satisfies Case<OcaState>,
 ] as Case<unknown>[];
 
 describe.each(cases.map((c) => [c.game.id, c] as const))('%s played to the end', (_, c) => {

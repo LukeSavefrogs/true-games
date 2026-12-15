@@ -32,6 +32,7 @@ const state = (over: Partial<ScopaState>): ScopaState => ({
   last: null,
   summary: null,
   winner: null,
+  draw: false,
   deck: [],
   hands: [[], []],
   captures: [[], []],
@@ -173,6 +174,66 @@ describe('scopa rules', () => {
     expect(next.winner).toBe(0);
     expect(scopa.result(next)).toEqual({ winners: ['a'] });
     expect(scopa.currentPlayer(next)).toBeNull();
+  });
+
+  // Last card of the hand: 'a' captures and gets the settebello (1 point to 0).
+  const lastHand = (over: Partial<ScopaState>) =>
+    state({ hands: [[c(2)], []], table: [c(2, 'spade')], captures: [[c(7, 'denari')], []], ...over });
+  const play = (s: ScopaState) => scopa.applyMove(s, { card: c(2), take: [c(2, 'spade')] }, 'a');
+  // Last card of the hand with nothing captured: 0 points each.
+  const tiedHand = (over: Partial<ScopaState>) => state({ hands: [[c(2)], []], ...over });
+  const playTied = (s: ScopaState) => scopa.applyMove(s, { card: c(2), take: [] }, 'a');
+
+  it('ends a single-hand game after one hand', () => {
+    const next = play(lastHand({ options: scopaOptions({ mode: 'single' }) }));
+    expect(next.winner).toBe(0);
+    expect(scopa.result(next)).toEqual({ winners: ['a'] });
+  });
+
+  it('ends a tied single-hand game in a draw', () => {
+    const next = playTied(tiedHand({ options: scopaOptions({ mode: 'single' }) }));
+    expect(next.draw).toBe(true);
+    expect(next.winner).toBeNull();
+    expect(scopa.result(next)).toEqual({ winners: [] });
+    expect(scopa.currentPlayer(next)).toBeNull();
+    expect(scopa.checkMove(next, { card: c(2), take: [] }, 'b').ok).toBe(false);
+  });
+
+  it('counts the hands won in a best of 3', () => {
+    const bo3 = scopaOptions({ mode: 'best3' });
+    const next = play(lastHand({ options: bo3, match: { wins: [0, 0], hands: [] } }));
+    expect(next.winner).toBeNull();
+    expect(next.match?.wins).toEqual([1, 0]);
+    expect(next.summary?.handWinner).toBe(0);
+    expect(next.round).toBe(2);
+    const won = play(lastHand({ options: bo3, match: { wins: [1, 1], hands: [] }, round: 3 }));
+    expect(won.winner).toBe(0);
+    expect(won.summary?.handsWon).toEqual([2, 1]);
+  });
+
+  it('voids a tied hand in a best of 3', () => {
+    const next = playTied(tiedHand({ options: scopaOptions({ mode: 'best3' }), match: { wins: [1, 1], hands: [] }, round: 3 }));
+    expect(next.winner).toBeNull();
+    expect(next.draw).toBe(false);
+    expect(next.match?.wins).toEqual([1, 1]);
+    expect(next.summary?.handWinner).toBeNull();
+    expect(next.round).toBe(4);
+  });
+
+  it('ignores the score to 11 outside the classic mode', () => {
+    const next = play(lastHand({ options: scopaOptions({ mode: 'best3' }), match: { wins: [0, 0], hands: [] }, scores: [10, 3] }));
+    expect(next.winner).toBeNull();
+    expect(next.scores).toEqual([11, 3]);
+  });
+
+  it('starts a best of 3 with no hands won', () => {
+    expect(scopa.setup(['a', 'b'], { mode: 'best3' }).match).toEqual({ wins: [0, 0], hands: [] });
+    expect(scopa.setup(['a', 'b'], { mode: 'single' }).match).toBeUndefined();
+    expect(scopa.setup(['a', 'b']).match).toBeUndefined();
+  });
+
+  it('falls back to the classic mode with an unknown mode', () => {
+    expect(scopaOptions({ mode: 'bestOf5' }).mode).toBe('target');
   });
 
   it('gives the win to the whole team', () => {

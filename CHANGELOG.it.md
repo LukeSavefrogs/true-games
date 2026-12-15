@@ -14,6 +14,9 @@ e questo progetto segue il [Versionamento Semantico](https://semver.org/lang/it/
 - **Scacchi**: online, sullo stesso dispositivo o contro il computer
   (tre livelli, senza punti), con tutte le regole, orologi Bullet, Blitz
   o Rapid e il suggerimento facoltativo delle mosse valide.
+- **Gioco dell'Oca**: da 2 a 4 giocatori online o sullo stesso
+  dispositivo, o 1 contro 1 contro il computer, in corsa verso la
+  casella 63 tra oche, scale, pozzo, prigione e scheletro.
 - **Sudoku 1 contro 1 online**: due giocatori riempiono la stessa griglia
   insieme, ogni casella va a chi la trova per primo e vince chi ne trova di
   più; 5 errori a testa, e la partita dà punti come ogni partita online.
@@ -22,9 +25,20 @@ e questo progetto segue il [Versionamento Semantico](https://semver.org/lang/it/
   password.
 - **Conferma email**: un'email di benvenuto alla registrazione con un link
   per confermare l'indirizzo; il profilo mostra se è confermato.
+- **Scopa**: prima della partita si sceglie la durata: chi arriva prima a
+  11 punti (come prima), partita secca (a pari punti finisce pari) o al
+  meglio di 3 (vince chi vince 2 smazzate; una smazzata pari non conta).
 - **2048**: un nuovo rompicapo per un giocatore con tessere ad acquerello,
   comandi a swipe, frecce o WASD, annulla mossa, un tutorial guidato, la
   partita salvata da riprendere e le missioni in singolo.
+- **Record per difficoltà**: una nuova scheda Record nella classifica
+  mette in fila i migliori risultati di Snake, Sudoku, Solitario e 2048,
+  una classifica per livello, tra tutti i giocatori o solo gli amici.
+
+### Modificato
+
+- **Snake**: un record per ogni velocità, mostrato prima e durante la
+  partita; il vecchio record unico vale come quello della Classica.
 - **Al meglio di 3** in Briscola e Rubamazzo: prima della partita scegli
   una mano secca o una sfida vinta da chi vince per primo 2 mani (una
   mano pari non conta).
