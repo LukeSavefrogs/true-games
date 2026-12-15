@@ -19,6 +19,7 @@ import { LocalEnd } from '../../components/EndScreen';
 import { GameOptionsForm } from '../../components/GameOptionsForm';
 import { tr } from '../../i18n';
 import { BattleshipTable } from './BattleshipTable';
+import { useTableHere } from '../../net/localPlay';
 
 const LEVELS: BattleshipLevel[] = ['facile', 'media', 'difficile'];
 const LEVEL_NAMES: Record<BattleshipLevel, MessageDescriptor> = {
@@ -65,6 +66,8 @@ function start(players: PlayerId[], options: GameOptions): BattleshipState {
 }
 
 function BattleshipGame({ options, level, onChange }: { options: GameOptions; level: BattleshipLevel; onChange: () => void }) {
+  // Leaving the page now loses the game: LocalPage asks first.
+  useTableHere();
   const names: Record<PlayerId, string> = { tu: t`Tu`, cpu: 'CPU' };
   const [round, setRound] = useState(0);
   const [state, setState] = useState<BattleshipState>(() => start(IDS, options));

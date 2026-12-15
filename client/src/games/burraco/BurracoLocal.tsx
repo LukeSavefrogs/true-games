@@ -16,6 +16,7 @@ import { GameOptionsForm } from '../../components/GameOptionsForm';
 import { tr } from '../../i18n';
 import { BurracoTable } from './BurracoTable';
 import { cpuName } from './names';
+import { useTableHere } from '../../net/localPlay';
 
 /** Alone at the table the other seats are the computer's: no choice of partner. */
 const LOCAL_OPTIONS = BURRACO_OPTIONS.filter((o) => o.id !== 'pairing');
@@ -47,6 +48,8 @@ export function BurracoLocal(_: { mode: LocalMode }) {
 }
 
 function BurracoCpuGame({ options, onChange }: { options: GameOptions; onChange: () => void }) {
+  // Leaving the page now loses the game: LocalPage asks first.
+  useTableHere();
   const [state, setState] = useState<BurracoState>(() => burraco.setup(['tu'], options));
   const [error, setError] = useState<string | null>(null);
   const [score, setScore] = useState({ win: 0, loss: 0 });

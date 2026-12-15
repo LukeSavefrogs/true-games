@@ -21,6 +21,7 @@ import { LocalEnd } from '../../components/EndScreen';
 import { GameOptionsForm } from '../../components/GameOptionsForm';
 import { tr } from '../../i18n';
 import { KabooTable } from './KabooTable';
+import { useTableHere } from '../../net/localPlay';
 
 const LEVELS: Record<KabooLevel, MessageDescriptor> = { facile: msg`Facile`, medio: msg`Medio`, difficile: msg`Difficile` };
 /** How long a CPU thinks before a move. */
@@ -79,6 +80,8 @@ interface GameProps {
 const isCpu = (id: PlayerId) => id.startsWith('cpu');
 
 function KabooCpuGame({ ids, level, options, onChange }: GameProps) {
+  // Leaving the page now loses the game: LocalPage asks first.
+  useTableHere();
   const [state, setState] = useState<KabooState>(() => kaboo.setup(ids, options));
   const [round, setRound] = useState(0);
   const [score, setScore] = useState({ win: 0, loss: 0 });
