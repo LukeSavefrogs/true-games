@@ -12,6 +12,10 @@ export const STOCKFISH_LEVELS: Record<ChessLevel, { skill: number; ms: number }>
   difficile: { skill: 15, ms: 900 },
 };
 
+/** How long the engine may take to download and start, and to answer beyond its thinking time. */
+const START_TIMEOUT_MS = 30_000;
+const MOVE_TIMEOUT_MS = 5_000;
+
 export interface EngineMove {
   from: number;
   to: number;
@@ -29,6 +33,7 @@ class Stockfish {
   /** One search at a time: the next waits for the previous one. */
   private queue: Promise<unknown> = Promise.resolve();
   readonly ready: Promise<void>;
+  started = false;
 
   constructor() {
     // The engine loads the .wasm with its own name (see vite.config.ts): the import only puts it in the build.
@@ -37,26 +42,44 @@ class Stockfish {
     this.worker.onmessage = (e: MessageEvent) => {
       for (const l of [...this.listeners]) l(String(e.data));
     };
-    this.ready = this.until('uci', (line) => line === 'uciok').then(() => undefined);
+    this.ready = this.until('uci', (line) => line === 'uciok', START_TIMEOUT_MS).then(() => {
+      this.started = true;
+    });
   }
 
-  /** Sends `command` and resolves with the first line passing `done`. */
-  private until(command: string, done: (line: string) => boolean): Promise<string> {
+  /**
+   * Sends `command` and resolves with the first line passing `done`. Rejects
+   * on a worker error or after `timeout` ms: a failed .wasm download (e.g.
+   * offline) raises no error event, the engine just never answers.
+   */
+  private until(command: string, done: (line: string) => boolean, timeout: number): Promise<string> {
     return new Promise((resolve, reject) => {
-      const onLine = (line: string) => {
-        if (!done(line)) return;
+      const stop = () => {
         this.listeners.delete(onLine);
         this.worker.removeEventListener('error', onError);
+        clearTimeout(timer);
+      };
+      const onLine = (line: string) => {
+        if (!done(line)) return;
+        stop();
         resolve(line);
       };
       const onError = (e: ErrorEvent) => {
-        this.listeners.delete(onLine);
+        stop();
         reject(e.error ?? new Error(e.message));
       };
+      const timer = setTimeout(() => {
+        stop();
+        reject(new Error(`Stockfish didn't answer "${command}" in ${timeout} ms`));
+      }, timeout);
       this.listeners.add(onLine);
       this.worker.addEventListener('error', onError);
       this.worker.postMessage(command);
     });
+  }
+
+  terminate() {
+    this.worker.terminate();
   }
 
   /** The best move of the position `fen` (as "e2e4" or "e7e8q"), at the given strength. */
@@ -65,7 +88,7 @@ class Stockfish {
       await this.ready;
       this.worker.postMessage(`setoption name Skill Level value ${skill}`);
       this.worker.postMessage(`position fen ${fen}`);
-      const line = await this.until(`go movetime ${ms}`, (l) => l.startsWith('bestmove'));
+      const line = await this.until(`go movetime ${ms}`, (l) => l.startsWith('bestmove'), ms + MOVE_TIMEOUT_MS);
       return line.split(' ')[1];
     };
     const next = this.queue.then(run, run);
@@ -75,6 +98,11 @@ class Stockfish {
 }
 
 let engine: Stockfish | null = null;
+/** After a failure, random moves until then, so an offline game doesn't wait at every move. */
+let retryAt = 0;
+
+/** Whether Stockfish is downloaded and running, so its moves come at once. */
+export const stockfishReady = () => engine?.started ?? false;
 
 /**
  * The computer's move in the position `fen`. If Stockfish can't run (an old
@@ -83,6 +111,7 @@ let engine: Stockfish | null = null;
  */
 export async function stockfishMove(fen: string, level: ChessLevel): Promise<EngineMove> {
   try {
+    if (Date.now() < retryAt) throw new Error('Stockfish failed recently');
     engine ??= new Stockfish();
     const { skill, ms } = STOCKFISH_LEVELS[level];
     const best = await engine.bestMove(fen, skill, ms);
@@ -91,6 +120,8 @@ export async function stockfishMove(fen: string, level: ChessLevel): Promise<Eng
     }
   } catch (e) {
     console.warn('Stockfish unavailable, playing a random move', e);
+    if (Date.now() >= retryAt) retryAt = Date.now() + 60_000;
+    engine?.terminate();
     engine = null;
   }
   const legal = chessMoves({ fen });
