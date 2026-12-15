@@ -1387,14 +1387,19 @@ msgid "Questa pedina non può muoversi"
 msgstr "This token can't move"
 
 #. js-lingui-explicit-id
-#: ../shared/src/games/match.ts:16
+#: ../shared/src/games/match.ts:14
+msgid "Al meglio di 3: vince chi vince per primo 2 mani; una mano pari non conta."
+msgstr "Best of 3: the first to win 2 hands wins; a tied hand doesn't count."
+
+#. js-lingui-explicit-id
+#: ../shared/src/games/match.ts:17
 msgid "Partita secca (1 mano)"
 msgstr "Single game (1 hand)"
 
 #. js-lingui-explicit-id
-#: ../shared/src/games/match.ts:17
-msgid "Al meglio di 3 (vince chi vince 2 mani)"
-msgstr "Best of 3 (first to win 2 hands)"
+#: ../shared/src/games/match.ts:18
+msgid "Al meglio di 3"
+msgstr "Best of 3"
 
 #. js-lingui-explicit-id
 #: ../shared/src/games/memory.ts:25
