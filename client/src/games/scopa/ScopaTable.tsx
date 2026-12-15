@@ -1,5 +1,5 @@
 import { t, ph } from '@lingui/core/macro';
-import { sameCard, SCOPA_TARGET, scopaCaptureOptions, scopaCountsAsScopa, scopaIsAceSweep, SCOPA_OPTIONS, scopaCurrent, scopaSide, type ScopaCard, type ScopaMove, type ScopaSummary, type ScopaView } from '@veroplay/shared';
+import { sameCard, MATCH_WINS, SCOPA_TARGET, scopaOver, scopaCaptureOptions, scopaCountsAsScopa, scopaIsAceSweep, SCOPA_OPTIONS, scopaCurrent, scopaSide, type ScopaCard, type ScopaMove, type ScopaSummary, type ScopaView } from '@veroplay/shared';
 import { Brush, Check, Layers, X } from 'lucide-react';
 import { useEffect, useRef, useState, type ReactNode } from 'react';
 import { useTurnGap } from '../../components/cards/turnGap';
@@ -57,7 +57,8 @@ export function ScopaTable({ view, name, canPlay: canMove, onMove, handCover }: 
   const take = options[picked?.option ?? 0] ?? [];
   const inTake = (c: ScopaCard) => take.some((t) => sameCard(t, c));
   const lastPlay = view.deckCount === 0 && view.handCounts.reduce((a, b) => a + b, 0) === 1;
-  const variants = SCOPA_OPTIONS.filter((o) => view.options[o.id]).map((o) => tr(o.label));
+  const variants = SCOPA_OPTIONS.filter((o) => o.id !== 'mode' && view.options[o.id]).map((o) => tr(o.label));
+  const mode = view.options.mode;
 
   function pickHand(card: ScopaCard) {
     if (!canPlay) return;
@@ -125,14 +126,25 @@ export function ScopaTable({ view, name, canPlay: canMove, onMove, handCover }: 
         {[0, 1].map((side) => (
           <div key={side} className="sp-score" style={{ ['--side' as string]: sideColor(side) }}>
             <span className="sp-score-name">{sideName(view, name, side)}</span>
-            <b>{view.scores[side]}</b>
+            {mode === 'best3' ? (
+              <>
+                <b>{view.match?.wins[side] ?? 0}</b>
+                <span className="muted">{t`smazzate vinte`}</span>
+              </>
+            ) : (
+              <b>{view.scores[side]}</b>
+            )}
             <span className="muted">
               {t`prese ${ph({ captures: view.captureCounts[side] })} · scope ${ph({ sweeps: view.scope[side] })}`}
             </span>
           </div>
         ))}
         <span className="sp-round muted">
-          {t`Smazzata ${ph({ round: view.round })} · si gioca a ${ph({ target: SCOPA_TARGET })}`}
+          {mode === 'single'
+            ? t`Partita secca: vince chi fa più punti in questa smazzata`
+            : mode === 'best3'
+              ? t`Smazzata ${ph({ round: view.round })} · al meglio di 3, vince chi ne vince ${ph({ wins: MATCH_WINS })}`
+              : t`Smazzata ${ph({ round: view.round })} · si gioca a ${ph({ target: SCOPA_TARGET })}`}
           {variants.length > 0 && <> · {variants.join(', ')}</>}
         </span>
       </div>
@@ -283,6 +295,7 @@ export const useSummary = (summary: ScopaSummary | null, showCurrent: boolean, o
 
 export function SummaryDialog({ view, name, onClose }: { view: ScopaView; name: (seat: number) => string; onClose: () => void }) {
   const s = view.summary!;
+  const mode = view.options.mode;
   const award = (k: keyof ScopaSummary['awards'], side: number) => (s.awards[k] === side ? 1 : 0);
   const rows: [string, (side: number) => ReactNode][] = [
     [t`Carte`, (i) => <>{s.sides[i].cards} <Pt n={award('carte', i)} /></>],
@@ -293,14 +306,25 @@ export function SummaryDialog({ view, name, onClose }: { view: ScopaView; name: 
     ...(view.options.napola
       ? [[t`Napola`, (i: number) => <>{s.sides[i].napola ? (s.sides[i].napola === 10 ? t`tutti i denari!` : t`fino al ${ph({ n: s.sides[i].napola })}`) : '—'} <Pt n={s.sides[i].napola} /></>] as [string, (side: number) => ReactNode]]
       : []),
-    [t`Punti smazzata`, (i) => <b>{s.sides[i].points}</b>],
-    [t`Totale`, (i) => <b className="sp-total">{s.scores[i]}</b>],
+    [t`Punti smazzata`, (i) => <b className={mode === 'single' ? 'sp-total' : undefined}>{s.sides[i].points}</b>],
+    ...(mode === 'best3'
+      ? [[t`Smazzate vinte`, (i: number) => <b className="sp-total">{s.handsWon?.[i] ?? 0}</b>] as [string, (side: number) => ReactNode]]
+      : mode === 'single'
+        ? []
+        : [[t`Totale`, (i: number) => <b className="sp-total">{s.scores[i]}</b>] as [string, (side: number) => ReactNode]]),
   ];
-  const done = view.winner !== null;
+  const done = scopaOver(view);
+  const tiedHand = mode === 'best3' && s.handWinner === null;
   return (
     <div className="sp-overlay" role="dialog" aria-modal aria-label={t`Fine smazzata ${ph({ round: s.round })}`}>
       <div className="card sp-summary stack">
         <h2>{done ? t`Fine partita` : t`Fine smazzata ${ph({ round: s.round })}`}</h2>
+        {tiedHand && <p className="sp-hand-result">{t`Smazzata pari: non la vince nessuno, se ne gioca un'altra.`}</p>}
+        {mode === 'best3' && !done && s.handWinner != null && (
+          <p className="sp-hand-result" style={{ color: sideColor(s.handWinner) }}>
+            {t`Smazzata vinta da ${ph({ side: sideName(view, name, s.handWinner) })}`}
+          </p>
+        )}
         <table>
           <thead>
             <tr>
@@ -324,8 +348,13 @@ export function SummaryDialog({ view, name, onClose }: { view: ScopaView; name: 
         </table>
         <p className="hint">
           {view.options.napola
-            ? t`Punti: più di 20 carte, più di 5 denari, settebello, primiera (serve almeno una carta per seme), napola e ogni scopa. Vince chi arriva per primo a ${ph({ target: SCOPA_TARGET })}; se si è pari si continua.`
-            : t`Punti: più di 20 carte, più di 5 denari, settebello, primiera (serve almeno una carta per seme) e ogni scopa. Vince chi arriva per primo a ${ph({ target: SCOPA_TARGET })}; se si è pari si continua.`}
+            ? t`Punti: più di 20 carte, più di 5 denari, settebello, primiera (serve almeno una carta per seme), napola e ogni scopa.`
+            : t`Punti: più di 20 carte, più di 5 denari, settebello, primiera (serve almeno una carta per seme) e ogni scopa.`}{' '}
+          {mode === 'single'
+            ? t`Vince chi fa più punti; a pari punti la partita finisce pari.`
+            : mode === 'best3'
+              ? t`Vince la smazzata chi fa più punti; vince la partita chi ne vince ${ph({ wins: MATCH_WINS })}. Una smazzata pari non conta.`
+              : t`Vince chi arriva per primo a ${ph({ target: SCOPA_TARGET })}; se si è pari si continua.`}
         </p>
         <button className="btn primary" onClick={onClose} autoFocus>
           {done ? t`Chiudi` : t`Continua`}
