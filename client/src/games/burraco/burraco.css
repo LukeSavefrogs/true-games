@@ -56,11 +56,29 @@ button.bu-meld { cursor: pointer; border-color: var(--text); animation: kb-nudge
   margin-left: calc(var(--card-w) * -0.42); transition: transform 0.15s;
 }
 .bu-card:first-child { margin-left: 0; }
-.bu-card:not(:disabled) { cursor: pointer; }
-.bu-card:not(:disabled):hover { transform: translateY(-4px); }
+.bu-card { touch-action: none; cursor: grab; -webkit-user-select: none; user-select: none; }
+.bu-card.can { cursor: pointer; }
+.bu-card.can:hover { transform: translateY(-4px); }
 .bu-card.on { transform: translateY(-10px); }
 .bu-card.on .kb-card { box-shadow: 0 0 0 3px var(--gold), 0 4px 8px rgb(45 40 67 / 0.3); }
 .bu-card.picked .kb-card { outline: 2px dashed var(--muted); outline-offset: 1px; }
+
+/* Dragging cards */
+.bu-hand.dragging, .bu-hand.dragging * { cursor: grabbing; }
+.bu-card.lifted { opacity: 0.35; }
+.bu-card { position: relative; }
+.bu-card.slot::before, .bu-card.slot-after::after {
+  content: ''; position: absolute; top: -4px; bottom: -4px; width: 4px; border-radius: 2px; background: var(--gold); z-index: 1;
+}
+.bu-card.slot::before { left: -5px; }
+.bu-card.slot-after::after { right: -5px; }
+.bu-ghost {
+  position: fixed; z-index: 45; pointer-events: none; --card-w: 54px;
+  transform: translate(-50%, -70%) rotate(-4deg); filter: drop-shadow(0 6px 10px rgb(45 40 67 / 0.35));
+}
+.bu-ghost .bu-fan > .kb-card + .kb-card { margin-left: calc(var(--card-w) * -0.42); }
+.bu-drop { outline: 3px solid var(--gold) !important; outline-offset: 3px; border-radius: 10px; }
+.bu-discards.bu-drop .bu-fan { outline-color: var(--gold); }
 
 /* Scores of the hand */
 .bu-summary { display: flex; flex-direction: column; align-items: center; gap: 0.6rem; }

@@ -21,6 +21,8 @@ import { TurnBanner } from '../../components/TurnBanner';
 import { useCountdown } from '../../components/TimerChip';
 import { listNames, tr } from '../../i18n';
 import { CardBack, CardFace, cardName } from './BurracoCard';
+import { handSlot, useCardDrag, type DropTarget } from './drag';
+import { arrangeHand, moveCards } from './hand';
 import './burraco.css';
 
 /** Color of each team at the table. */
@@ -52,6 +54,9 @@ const byRank = (a: BurracoCard, b: BurracoCard) =>
 export function BurracoTable({ view: v, name, canAct, you, onMove, error, tick }: Props) {
   const [selected, setSelected] = useState<number[]>([]);
   const [sort, setSort] = useState<'suit' | 'rank'>('suit');
+  /** The player's own order of the hand, once they move a card. */
+  const [order, setOrder] = useState<number[] | null>(null);
+  const handRef = useRef<HTMLDivElement>(null);
   const [details, setDetails] = useState(false);
   const left = useCountdown(v.timeLeft, tick);
   const nextIn = useCountdown(v.summaryLeft, tick);
@@ -81,12 +86,50 @@ export function BurracoTable({ view: v, name, canAct, you, onMove, error, tick }
     playSound('card', 0, 0.8);
   }, [v.seq]);
 
-  const hand = useMemo(() => [...v.hand].sort(sort === 'suit' ? bySuit : byRank), [v.hand, sort]);
+  const hand = useMemo(() => arrangeHand(v.hand, order, sort === 'suit' ? bySuit : byRank), [v.hand, order, sort]);
   const chosen = hand.filter((c) => selected.includes(c.id));
   const canMeld = myTurn && v.phase === 'play' && chosen.length >= 3 && burracoArrange(chosen) !== null;
   const canDiscard = myTurn && v.phase === 'play' && chosen.length === 1;
-  const attachable = (m: BurracoMeld) =>
-    myTurn && v.phase === 'play' && chosen.length > 0 && m.team === myTeam && burracoArrange([...m.cards, ...chosen], m.kind) !== null;
+  const fits = (m: BurracoMeld, cards: BurracoCard[]) =>
+    myTurn && v.phase === 'play' && cards.length > 0 && m.team === myTeam && burracoArrange([...m.cards, ...cards], m.kind) !== null;
+  const attachable = (m: BurracoMeld) => fits(m, chosen);
+  const cardsOf = (ids: number[]) => hand.filter((c) => ids.includes(c.id));
+
+  // Dragging cards: to reorder the hand, meld, attach or discard.
+  const { drag, start, justDragged } = useCardDrag({
+    // A selected card brings the other selected ones along.
+    pick: (id) => (selected.includes(id) ? hand.filter((c) => selected.includes(c.id)).map((c) => c.id) : [id]),
+    resolve(x, y, ids) {
+      const el = document.elementFromPoint(x, y)?.closest<HTMLElement>('[data-drop]');
+      const cards = cardsOf(ids);
+      const act = myTurn && v.phase === 'play';
+      switch (el?.dataset.drop) {
+        case 'hand':
+          return { kind: 'hand', before: handSlot(handRef.current!, x, y, ids) };
+        case 'discard':
+          return act && ids.length === 1 ? { kind: 'discard' } : null;
+        case 'meld': {
+          const meld = v.melds.find((m) => m.id === Number(el.dataset.meld));
+          if (meld && fits(meld, cards)) return { kind: 'meld', meld: meld.id };
+        }
+        // Not onto that meld: maybe a new one, on the team's area.
+        // falls through
+        case 'table':
+          return act && cards.length >= 3 && burracoArrange(cards) !== null ? { kind: 'table' } : null;
+        default:
+          return null;
+      }
+    },
+    drop(target, ids) {
+      if (!ids.every((id) => v.hand.some((c) => c.id === id))) return;
+      if (target.kind === 'hand') setOrder(moveCards(hand.map((c) => c.id), ids, target.before));
+      else if (target.kind === 'discard') send({ type: 'discard', card: ids[0] });
+      else if (target.kind === 'meld') send({ type: 'attach', meld: target.meld, cards: ids });
+      else send({ type: 'meld', cards: ids });
+    },
+  });
+  const dropOn = (t: DropTarget['kind'], meld?: number) =>
+    drag?.target?.kind === t && (t !== 'meld' || (drag.target.kind === 'meld' && drag.target.meld === meld)) ? 'bu-drop' : '';
 
   const isYou = (seat: number) => you != null && v.seats[seat] === you;
   const who = (seat: number) => (isYou(seat) ? t`Tu` : name(v.seats[seat]));
@@ -99,6 +142,7 @@ export function BurracoTable({ view: v, name, canAct, you, onMove, error, tick }
   };
 
   function toggle(id: number) {
+    if (justDragged() || !myTurn || v.phase !== 'play') return;
     setSelected((sel) => (sel.includes(id) ? sel.filter((x) => x !== id) : [...sel, id]));
   }
 
@@ -167,11 +211,11 @@ export function BurracoTable({ view: v, name, canAct, you, onMove, error, tick }
       </>
     );
     return can ? (
-      <button key={m.id} type="button" className={`bu-meld can ${touched ? 'touched' : ''}`} onClick={() => send({ type: 'attach', meld: m.id, cards: selected })} aria-label={t`Attacca a: ${ph({ label })}`}>
+      <button key={m.id} type="button" className={`bu-meld can ${touched ? 'touched' : ''} ${dropOn('meld', m.id)}`} data-drop="meld" data-meld={m.id} onClick={() => send({ type: 'attach', meld: m.id, cards: selected })} aria-label={t`Attacca a: ${ph({ label })}`}>
         {body}
       </button>
     ) : (
-      <span key={m.id} className={`bu-meld ${touched ? 'touched' : ''}`} aria-label={label} role="img">
+      <span key={m.id} className={`bu-meld ${touched ? 'touched' : ''} ${dropOn('meld', m.id)}`} data-drop={m.team === myTeam ? 'meld' : undefined} data-meld={m.id} aria-label={label} role="img">
         {body}
       </span>
     );
@@ -180,7 +224,11 @@ export function BurracoTable({ view: v, name, canAct, you, onMove, error, tick }
   function teamArea(team: number) {
     const melds = v.melds.filter((m) => m.team === team);
     return (
-      <section key={team} className={`bu-team ${team === myTeam && me >= 0 ? 'mine' : ''}`} style={{ ['--team' as string]: teamColor(team) }}>
+      <section
+        key={team}
+        className={`bu-team ${team === myTeam && me >= 0 ? 'mine' : ''} ${team === myTeam ? dropOn('table') : ''}`}
+        data-drop={team === myTeam && me >= 0 ? 'table' : undefined}
+        style={{ ['--team' as string]: teamColor(team) }}>
         <header className="bu-team-head">
           <b>{teamName(team)}</b>
           <span>{plural(v.scores[team], { one: '# punto', other: '# punti' })}</span>
@@ -282,10 +330,16 @@ export function BurracoTable({ view: v, name, canAct, you, onMove, error, tick }
           </button>
           <button
             type="button"
-            className="bu-discards"
-            disabled={!(myTurn && v.phase === 'draw' && v.discard.length > 0)}
-            onClick={() => send({ type: 'pickup' })}
-            aria-label={plural(v.discard.length, { one: 'Prendi gli scarti (# carta)', other: 'Prendi gli scarti (# carte)' })}
+            className={`bu-discards ${dropOn('discard')}`}
+            data-drop="discard"
+            disabled={!(myTurn && v.phase === 'draw' && v.discard.length > 0) && !canDiscard}
+            // Taking the pile when drawing, discarding the chosen card afterwards.
+            onClick={() => send(v.phase === 'draw' ? { type: 'pickup' } : { type: 'discard', card: selected[0] })}
+            aria-label={
+              v.phase === 'play' && canDiscard
+                ? t`Scarta ${ph({ card: cardName(chosen[0]) })}`
+                : plural(v.discard.length, { one: 'Prendi gli scarti (# carta)', other: 'Prendi gli scarti (# carte)' })
+            }
           >
             <span className="bu-fan">
               {v.discard.length ? v.discard.map((c, i) => <CardFace key={c.id} card={c} className={i === v.discard.length - 1 ? 'kb-landed' : ''} />) : <span className="kb-card kb-empty" />}
@@ -307,15 +361,19 @@ export function BurracoTable({ view: v, name, canAct, you, onMove, error, tick }
 
       {me >= 0 && (
         <div className="bu-hand-area">
-          <div className="bu-hand" role="group" aria-label={t`Le tue carte`}>
+          <div ref={handRef} className={`bu-hand ${drag ? 'dragging' : ''}`} data-drop="hand" role="group" aria-label={t`Le tue carte`}>
             {hand.map((c) => {
               const on = selected.includes(c.id);
+              const slot = drag?.target?.kind === 'hand' && drag.target.before === c.id && !drag.ids.includes(c.id);
+              const slotAfter = drag?.target?.kind === 'hand' && drag.target.before === null && c.id === hand.filter((h) => !drag.ids.includes(h.id)).at(-1)?.id;
               return (
                 <button
                   key={c.id}
                   type="button"
-                  className={`bu-card ${on ? 'on' : ''} ${c.id === v.pickedSingle ? 'picked' : ''}`}
-                  disabled={!myTurn || v.phase !== 'play'}
+                  className={`bu-card ${on ? 'on' : ''} ${myTurn && v.phase === 'play' ? 'can' : ''} ${c.id === v.pickedSingle ? 'picked' : ''} ${drag?.ids.includes(c.id) ? 'lifted' : ''} ${slot ? 'slot' : ''} ${slotAfter ? 'slot-after' : ''}`}
+                  data-card={c.id}
+                  aria-disabled={!myTurn || v.phase !== 'play'}
+                  onPointerDown={(e) => start(e, c.id)}
                   onClick={() => toggle(c.id)}
                   aria-pressed={on}
                   aria-label={cardName(c)}
@@ -332,19 +390,36 @@ export function BurracoTable({ view: v, name, canAct, you, onMove, error, tick }
             <button type="button" className="btn" disabled={!canDiscard} onClick={() => send({ type: 'discard', card: selected[0] })}>
               <Trash2 size={18} /> {t`Scarta`}
             </button>
-            <button type="button" className="btn" onClick={() => setSort(sort === 'suit' ? 'rank' : 'suit')} title={t`Ordina le carte`}>
+            <button
+              type="button"
+              className="btn"
+              onClick={() => {
+                setOrder(null);
+                setSort(sort === 'suit' ? 'rank' : 'suit');
+              }}
+              title={t`Ordina le carte`}>
               <ArrowDownUp size={18} /> {sort === 'suit' ? t`Per valore` : t`Per seme`}
             </button>
           </div>
           {myTurn && v.phase === 'play' && (
             <p className="hint">
               {chosen.length === 0
-                ? t`Tocca le carte per sceglierle: 3 o più per calare, una per scartare, o tocca una tua combinazione per attaccarle.`
+                ? t`Tocca le carte per sceglierle: 3 o più per calare, una per scartare (anche toccando gli scarti), o tocca una tua combinazione per attaccarle. Puoi anche trascinarle.`
                 : plural(chosen.length, { one: '# carta scelta', other: '# carte scelte' })}
               {chosen.length > 0 && ` · ${chosen.reduce((a, c) => a + burracoValue(c), 0)} ${t`punti`}`}
             </p>
           )}
           {error && <p className="error">{error}</p>}
+        </div>
+      )}
+
+      {drag && (
+        <div className="bu-ghost" style={{ left: drag.x, top: drag.y }} aria-hidden>
+          <span className="bu-fan">
+            {cardsOf(drag.ids).map((c) => (
+              <CardFace key={c.id} card={c} />
+            ))}
+          </span>
         </div>
       )}
 
