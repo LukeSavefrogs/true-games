@@ -11,6 +11,35 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Added
 
+- **Burraco**: Italian rules, 1 vs 1 or 2 vs 2, online or against the
+  computer, to 1005 or 2005 points, with automatic scores and an optional
+  time limit. Online, the computer can fill the empty seats (no points).
+  Cards can be dragged to sort the hand, meld, add to melds or discard,
+  and tapping the discard pile discards the chosen card.
+- **Game catalog**: search games by title (even with a few typos) and
+  filter them by number of players (1 for single-player games, up to 6).
+- **Hangman**: choose the on-screen keyboard, in alphabetical order or
+  QWERTY like a computer keyboard; the choice is remembered.
+
+### Changed
+
+- **Rematch**: online, the rematch needs every player to ask for it, and
+  the end screen shows who already did (pressing again takes it back).
+  Then the room goes back to the lobby, where the host can change the
+  rules and start; the end screen no longer shows the rules. If a player
+  leaves after the game, the others stay on the result, with that player's
+  name still on the table and the rematch disabled.
+
+### Fixed
+
+- **Rubamazzo**: the table always has room for two rows of cards, so it
+  no longer grows when the fifth card arrives; a single row sits in the
+  middle.
+
+## [0.5.0] - 2026-12-15
+
+### Added
+
 - **Gioco del 15** (15 Puzzle): a new single-player sliding puzzle with
   pastel tiles in a wooden tray. Tap, drag or swipe the tiles (or use the
   arrow keys) to put them back in order from 1 to 15; every shuffle can be
@@ -256,7 +285,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - **Rubamazzo**: the layout no longer jumps when the hand or table
   empties.
 
-[unreleased]: https://github.com/LukeSavefrogs/true-games/compare/v0.4.1...HEAD
+[unreleased]: https://github.com/LukeSavefrogs/true-games/compare/v0.5.0...HEAD
+[0.5.0]: https://github.com/LukeSavefrogs/true-games/compare/v0.4.1...v0.5.0
 [0.4.1]: https://github.com/LukeSavefrogs/true-games/compare/v0.4.0...v0.4.1
 [0.4.0]: https://github.com/LukeSavefrogs/true-games/compare/v0.3.0...v0.4.0
 [0.3.0]: https://github.com/LukeSavefrogs/true-games/compare/v0.2.0...v0.3.0

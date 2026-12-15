@@ -1,6 +1,6 @@
 {
   "name": "@veroplay/client",
-  "version": "0.4.1",
+  "version": "0.5.0",
   "private": true,
   "type": "module",
   "scripts": {
@@ -16,6 +16,7 @@
     "@lingui/core": "^6.13.0",
     "@lingui/react": "^6.13.0",
     "@veroplay/shared": "*",
+    "fuse.js": "^7.5.0",
     "lucide-react": "^1.91.0",
     "qrcode": "^1.5.4",
     "react": "^19.3.1",

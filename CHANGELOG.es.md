@@ -11,6 +11,37 @@ y este proyecto sigue el [Versionado Semántico](https://semver.org/lang/es/spec
 
 ### Añadido
 
+- **Burraco**: reglas italianas, 1 contra 1 o 2 contra 2, online o contra
+  el ordenador, a 1005 o 2005 puntos, con puntuación automática y tiempo
+  por turno opcional. Online el ordenador puede ocupar los puestos libres
+  (sin puntos). Las cartas se arrastran para ordenar la mano, bajar,
+  añadir o descartar, y tocando los descartes se descarta la carta elegida.
+- **Catálogo de juegos**: busca los juegos por título (incluso con algún
+  error de escritura) y fíltralos por número de jugadores (1 para los
+  juegos individuales, hasta 6).
+- **El ahorcado**: elige el teclado en pantalla, en orden alfabético o
+  QWERTY como el del ordenador; la elección se recuerda.
+
+### Cambiado
+
+- **Revancha**: online la revancha la tienen que pedir todos los
+  jugadores, y la pantalla de fin de partida muestra quién ya la ha pedido
+  (tocando de nuevo se cancela). Luego se vuelve a la sala, donde el
+  anfitrión puede cambiar las reglas y empezar; el fin de partida ya no
+  muestra las reglas. Si un jugador sale tras la partida, los demás se
+  quedan en el resultado, con su nombre aún en la mesa y la revancha
+  bloqueada.
+
+### Corregido
+
+- **Rubamazzo**: la mesa siempre tiene espacio para dos filas de cartas,
+  así que ya no crece cuando llega la quinta carta; una sola fila queda en
+  el centro.
+
+## [0.5.0] - 2026-12-15
+
+### Añadido
+
 - **Gioco del 15** (rompecabezas del 15): un nuevo rompecabezas para
   un jugador con fichas pastel en una bandeja de madera. Toca, arrastra o
   desliza las fichas (o usa las flechas) para volver a ordenarlas del 1 al
@@ -278,7 +309,8 @@ y este proyecto sigue el [Versionado Semántico](https://semver.org/lang/es/spec
 - **Scopa**: sus cartas ya no usan los estilos de las cartas de Scartino.
 - **Rubamazzo**: el diseño ya no salta cuando la mano o la mesa se vacían.
 
-[unreleased]: https://github.com/LukeSavefrogs/true-games/compare/v0.4.1...HEAD
+[unreleased]: https://github.com/LukeSavefrogs/true-games/compare/v0.5.0...HEAD
+[0.5.0]: https://github.com/LukeSavefrogs/true-games/compare/v0.4.1...v0.5.0
 [0.4.1]: https://github.com/LukeSavefrogs/true-games/compare/v0.4.0...v0.4.1
 [0.4.0]: https://github.com/LukeSavefrogs/true-games/compare/v0.3.0...v0.4.0
 [0.3.0]: https://github.com/LukeSavefrogs/true-games/compare/v0.2.0...v0.3.0

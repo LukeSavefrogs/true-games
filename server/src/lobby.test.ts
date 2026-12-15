@@ -1,5 +1,5 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
-import type { AirHockeyState, HangmanState, TrisState } from '@veroplay/shared';
+import type { AirHockeyState, BurracoState, HangmanState, TrisState } from '@veroplay/shared';
 import { defaultOptions, games, getGame, type GameId } from '@veroplay/shared';
 import { cleanName, Lobby, type Room } from './lobby';
 
@@ -15,6 +15,16 @@ const created = (lobby: Lobby, gameId = 'tris', player = 'host') => {
 };
 
 const join = (lobby: Lobby, room: Room, player: string) => lobby.join(player, `s-${player}`, player, null, room.code);
+
+/** A game of Tris between `host` and `b`, won by `host`. */
+const finished = (lobby: Lobby) => {
+  const room = created(lobby);
+  join(lobby, room, 'b');
+  lobby.start('host');
+  for (const [player, cell] of [['host', 0], ['b', 3], ['host', 1], ['b', 4], ['host', 2]] as const) lobby.move(player, { cell });
+  expect(room.status).toBe('finished');
+  return room;
+};
 
 beforeEach(() => vi.useFakeTimers());
 afterEach(() => vi.useRealTimers());
@@ -178,9 +188,58 @@ describe('games', () => {
     expect(room.view('host').awarded).toEqual({ host: 2, b: 0 });
     expect(lobby.move('b', { cell: 5 })).toBe('Nessuna partita in corso');
 
-    // Anyone can start the rematch.
+    // The rematch starts once everyone asked for it, whoever asks first.
     expect(lobby.start('b')).toBeNull();
+    expect(room.status).toBe('finished');
+    expect(room.view('host').rematch).toEqual(['b']);
+    // Everyone asked: back to the lobby, where the host can change the rules.
+    expect(lobby.rematch('host', true)).toBeNull();
+    expect(room.status).toBe('lobby');
+    expect(room.result).toBeNull();
+    expect(room.view('host').rematch).toEqual([]);
+    expect(lobby.start('b')).toBe("Solo l'host può avviare la partita");
+    expect(lobby.start('host')).toBeNull();
     expect((room.state as TrisState).players).toEqual(['b', 'host']);
+  });
+
+  it('lets a player take back the rematch request', () => {
+    const { lobby } = setup();
+    const room = finished(lobby);
+    expect(lobby.rematch('b', true)).toBeNull();
+    expect(lobby.rematch('b', false)).toBeNull();
+    expect(room.view('b').rematch).toEqual([]);
+    expect(lobby.rematch('host', true)).toBeNull();
+    expect(room.status).toBe('finished');
+    expect(lobby.rematch('b', true)).toBeNull();
+    expect(room.status).toBe('lobby');
+    expect(lobby.rematch('b', true)).toBe('Nessuna partita finita');
+  });
+
+  it('keeps the others on the result when a player leaves after the game', () => {
+    const { lobby } = setup();
+    const room = finished(lobby);
+    lobby.rematch('host', true);
+    lobby.leave('b');
+    expect(room.status).toBe('finished');
+    expect(room.result).not.toBeNull();
+    expect(room.view('host').rematch).toEqual([]);
+    expect(room.view('host').gone).toEqual([expect.objectContaining({ id: 'b', name: 'b', connected: false })]);
+    expect(lobby.rematch('host', true)).toBe('Servono almeno 2 giocatori');
+    // Someone who didn't play and leaves again isn't listed.
+    join(lobby, room, 'x');
+    lobby.leave('x');
+    expect(room.view('host').gone.map((p) => p.id)).toEqual(['b']);
+    // A restart keeps who left.
+    const copy = new Lobby(setup().hooks);
+    expect(copy.restore(room.snapshot())).toBe(true);
+    expect(copy.roomOf('host')!.view('host').gone.map((p) => p.id)).toEqual(['b']);
+    // Someone new takes the seat: everyone asks again.
+    join(lobby, room, 'c');
+    expect(room.view('host').rematch).toEqual([]);
+    expect(lobby.rematch('c', true)).toBeNull();
+    expect(lobby.rematch('host', true)).toBeNull();
+    expect(room.status).toBe('lobby');
+    expect(room.view('host').gone).toEqual([]);
   });
 
   it('pauses the game clock while nobody moves (anti-AFK)', () => {
@@ -196,8 +255,10 @@ describe('games', () => {
     vi.advanceTimersByTime(60 * 60_000);
     expect(lobby.move('host', { cell: 2 })).toBeNull();
     expect(hooks.finished).toHaveBeenCalledWith(room, expect.any(Array), 4 * 60 + 120);
-    lobby.start('host');
+    lobby.rematch('host', true);
+    lobby.rematch('b', true);
     expect(room.view('host').awarded).toBeNull();
+    lobby.start('host');
   });
 
   it('applies the time limits of a game', () => {
@@ -415,6 +476,33 @@ describe('real-time games', () => {
     const s = room.state as AirHockeyState;
     expect(s.serveAt).toBeNull();
     expect(s.puck.vy).not.toBe(0);
+  });
+});
+
+describe('computer players', () => {
+  it('fills the empty seats of a Burraco in pairs and plays their turns', () => {
+    const { lobby } = setup();
+    const room = created(lobby, 'burraco');
+    join(lobby, room, 'b');
+    expect(lobby.setOptions('host', { format: '2v2', pairing: 'together' })).toBeNull();
+    expect(lobby.start('host')).toBeNull();
+    let s = room.state as BurracoState;
+    expect(s.seats).toEqual(['host', 'cpu1', 'b', 'cpu2']);
+    expect(lobby.move('host', { type: 'draw' })).toBeNull();
+    s = room.state as BurracoState;
+    expect(lobby.move('host', { type: 'discard', card: s.hands[0][0].id })).toBeNull();
+    expect((room.state as BurracoState).turn).toBe(1);
+    // The computer's turn goes on by itself, step by step.
+    vi.advanceTimersByTime(20_000);
+    expect((room.state as BurracoState).turn).toBe(2);
+  });
+
+  it("refuses 1 against 1 with more than 2 players", () => {
+    const { lobby } = setup();
+    const room = created(lobby, 'burraco');
+    join(lobby, room, 'b');
+    join(lobby, room, 'c');
+    expect(lobby.start('host')).toBe('Nel formato 1 contro 1 si gioca in 2: scegli 2 contro 2');
   });
 });
 

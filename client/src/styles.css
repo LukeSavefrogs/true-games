@@ -240,6 +240,20 @@ h1, h2, .game-card strong, .outcome-text, .status, .turn-card, .watch-big { font
   border-radius: 999px; border: 1px solid var(--line); background: var(--card); font-weight: 600; color: inherit; text-decoration: none;
 }
 .pill-link:hover { border-color: var(--accent); }
+/* Search by title and number of players, above the games. */
+.catalog-filters { display: flex; flex-wrap: wrap; align-items: center; gap: 0.5rem 0.8rem; margin: 0 0 0.9rem; }
+.catalog-search { position: relative; flex: 1 1 14rem; display: flex; align-items: center; }
+.catalog-search svg { position: absolute; left: 0.8rem; color: var(--muted); pointer-events: none; }
+.catalog-search input { padding: 0.55rem 0.9rem 0.55rem 2.4rem; border-radius: 999px; background: var(--card); }
+.player-filter { display: flex; align-items: center; gap: 0.4rem; flex: 0 1 auto; }
+.player-filter .segmented { margin: 0; flex-wrap: nowrap; padding: 0.2rem; }
+.player-filter .segmented button { flex: 0 0 auto; min-width: 2.2rem; padding: 0.35rem 0.6rem; font-weight: 600; text-transform: none; }
+@media (max-width: 480px) {
+  .player-filter { flex: 1 1 100%; }
+  .player-filter .segmented { flex: 1; }
+  .player-filter .segmented button { flex: 1; min-width: 0; padding-inline: 0.3rem; }
+}
+.catalog-empty { display: flex; flex-direction: column; align-items: center; gap: 0.6rem; margin: 1.5rem 0; }
 /* Above the pinned players (15) and the chat button (20). */
 .sort-list {
   position: absolute; right: 0; top: calc(100% + 0.4rem); z-index: 30; min-width: 12rem;
@@ -313,6 +327,29 @@ h1, h2, .game-card strong, .outcome-text, .status, .turn-card, .watch-big { font
 @keyframes end-fade { from { opacity: 0; } }
 @keyframes end-rise { from { transform: translateY(24px); opacity: 0; } }
 @media (prefers-reduced-motion: reduce) { .end-overlay, .end-overlay .end-screen, .end-pill { animation: none; } }
+/* Rematch: starts once every player asks; who did shows with a check. */
+.rematch-btn .rematch-count { margin-left: 0.15rem; font-variant-numeric: tabular-nums; opacity: 0.85; }
+.btn.primary.rematch-btn.asked, .btn.primary.rematch-btn.asked:hover:not(:disabled) {
+  background: color-mix(in srgb, var(--ok) 18%, var(--card)); color: var(--text); border-color: var(--ok); box-shadow: none; filter: none;
+}
+.rematch-btn.asked svg { color: var(--ok); }
+.end-pill .rematch-count svg:first-child { color: inherit; }
+.end-pill .rematch-count { flex: none; gap: 0.2rem; font-variant-numeric: tabular-nums; font-size: 0.9em; color: var(--muted); }
+.rematch-status { display: grid; gap: 0.45rem; justify-items: center; width: 100%; }
+.rematch-votes { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; justify-content: center; gap: 0.4rem; }
+.rematch-votes li {
+  display: inline-flex; align-items: center; gap: 0.35rem; padding: 0.25rem 0.65rem 0.25rem 0.3rem;
+  border-radius: 999px; border: 1.5px solid var(--line); background: var(--card); font-weight: 600;
+  transition: border-color 0.2s, background-color 0.2s;
+}
+.rematch-votes li .name { max-width: 9rem; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.rematch-votes li.yes { border-color: var(--ok); background: color-mix(in srgb, var(--ok) 14%, var(--card)); }
+.rematch-votes li.yes svg:last-child { color: var(--ok); }
+.rematch-votes li.waiting svg:last-child { color: var(--muted); }
+.rematch-votes li.gone { border-style: dashed; color: var(--muted); }
+.rematch-votes li.gone .name { text-decoration: line-through; }
+.rematch-hint { margin: 0; min-height: 2.6em; color: var(--muted); font-size: 0.92rem; text-align: center; }
+.rematch-hint.blocked { color: var(--warn); }
 
 .tris-board {
   display: grid; grid-template-columns: repeat(3, 1fr); grid-template-rows: repeat(3, 1fr); gap: 8px;

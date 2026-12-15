@@ -73,19 +73,19 @@
 /* Table */
 .rm-halo { width: 100%; }
 .rm-felt {
-  display: flex; gap: 0.8rem; align-items: flex-start; padding: 0.8rem; border-radius: 16px; min-height: calc(var(--rm-w) * 1.6 + 2rem);
+  display: flex; gap: 0.8rem; align-items: center; padding: 0.8rem; border-radius: 16px;
   /* A mint watercolor wash instead of green felt. */
   background: radial-gradient(circle at 30% 20%, light-dark(#e3f6f2, #2c4547), light-dark(#c4ebe4, #223638));
   box-shadow: inset 0 0 0 1.5px color-mix(in srgb, var(--x) 40%, transparent);
 }
 .rm-deck { position: relative; flex: 0 0 auto; width: var(--rm-w); aspect-ratio: 5 / 8; }
 .rm-deck .rm-slot { border-color: color-mix(in srgb, var(--text) 25%, transparent); }
+/* Always as tall as two rows of cards, so the table doesn't grow when they wrap; one row sits in the middle. */
 .rm-table {
-  flex: 1; display: flex; flex-wrap: wrap; gap: 0.45rem; align-content: flex-start; min-height: calc(var(--rm-w) * 1.6 + 0.4rem);
+  flex: 1; display: flex; flex-wrap: wrap; gap: 0.45rem; align-content: center; min-height: calc(var(--rm-w) * 3.2 + 0.85rem);
   border-radius: 12px; padding: 0.2rem; outline: 2px dashed transparent; transition: outline-color 0.2s, background 0.2s;
 }
 .rm-table .hint { color: var(--muted); margin: auto; }
-.rm-table:has(> .hint) { align-content: center; }
 .rm-table.target { cursor: pointer; outline-color: var(--gold); background: color-mix(in srgb, var(--gold) 10%, transparent); }
 
 .rm-note { min-height: 1.3em; margin: 0; color: var(--muted); justify-content: center; text-align: center; }

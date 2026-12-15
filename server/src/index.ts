@@ -358,6 +358,11 @@ io.on('connection', (socket) => {
     reply<object>(ack, error ? { ok: false, error } : { ok: true });
   });
 
+  socket.on('game:rematch', (p, ack) => {
+    const error = lobby.rematch(playerId, p?.want);
+    reply<object>(ack, error ? { ok: false, error } : { ok: true });
+  });
+
   socket.on('marathon:pick', (p, ack) => {
     const error = lobby.pick(playerId, p?.gameId, p?.options);
     reply<object>(ack, error ? { ok: false, error } : { ok: true });
