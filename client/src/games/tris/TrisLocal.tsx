@@ -12,7 +12,7 @@ import { MarkIcon, markColor, TrisBoard } from './TrisBoard';
 
 const DIFFICULTY = { facile: 0.4, media: 0.15, impossibile: 0 } as const;
 type Difficulty = keyof typeof DIFFICULTY;
-const DIFFICULTY_NAMES: Record<Difficulty, MessageDescriptor> = { facile: msg`facile`, media: msg`media`, impossibile: msg`impossibile` };
+const DIFFICULTY_NAMES: Record<Difficulty, MessageDescriptor> = { facile: msg`Facile`, media: msg`Media`, impossibile: msg`Impossibile` };
 
 export function TrisLocal({ mode }: { mode: LocalMode }) {
   const vsCpu = mode === 'cpu';

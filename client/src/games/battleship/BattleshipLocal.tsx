@@ -22,9 +22,9 @@ import { BattleshipTable } from './BattleshipTable';
 
 const LEVELS: BattleshipLevel[] = ['facile', 'media', 'difficile'];
 const LEVEL_NAMES: Record<BattleshipLevel, MessageDescriptor> = {
-  facile: msg`facile`,
-  media: msg`media`,
-  difficile: msg`difficile`,
+  facile: msg`Facile`,
+  media: msg`Media`,
+  difficile: msg`Difficile`,
 };
 
 /** Training against the computer (only this: the fleets must stay secret, so not two on one device). */

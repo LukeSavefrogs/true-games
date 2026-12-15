@@ -277,7 +277,7 @@ h1, h2, .game-card strong, .outcome-text, .status, .turn-card, .watch-big { font
 .segmented button, .chips button {
   display: inline-flex; align-items: center; justify-content: center; gap: 0.35rem;
   flex: 1; border: none; background: transparent; padding: 0.5rem 0.8rem; border-radius: 9px;
-  text-transform: capitalize; color: var(--muted);
+  color: var(--muted);
 }
 .chips button { flex: 0 0 auto; background: var(--card); border-radius: 999px; }
 .segmented button.active, .chips button.active { background: var(--lavender); color: var(--ink); }
