@@ -14,6 +14,11 @@ e questo progetto segue il [Versionamento Semantico](https://semver.org/lang/it/
 - **Sudoku 1 contro 1 online**: due giocatori riempiono la stessa griglia
   insieme, ogni casella va a chi la trova per primo e vince chi ne trova di
   più; 5 errori a testa, e la partita dà punti come ogni partita online.
+- **Recupero password**: "Password dimenticata?" nella pagina di accesso
+  manda per email un link, valido 30 minuti, per scegliere una nuova
+  password.
+- **Conferma email**: un'email di benvenuto alla registrazione con un link
+  per confermare l'indirizzo; il profilo mostra se è confermato.
 
 ## [0.3.0] - 2026-12-15
 

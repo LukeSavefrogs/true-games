@@ -21,6 +21,11 @@ services:
     ports: ["3001:3001"]
     environment:
       DB_FILE: /data/dev.db
+      # Emails go to Mailpit: open http://localhost:8025 to read them.
+      MAIL_PROVIDER: smtp
+      MAIL_URL: smtp://mailpit:1025
+      MAIL_FROM: noreply@truesave.localhost
+      MAIL_APP_URL: http://localhost:5173
     volumes:
       - .:/app
       - node_modules:/app/node_modules
@@ -30,6 +35,12 @@ services:
       - ./data:/data
     depends_on:
       deps: { condition: service_completed_successfully }
+      mailpit: { condition: service_started }
+
+  # Catches the emails of development: http://localhost:8025
+  mailpit:
+    image: axllent/mailpit:latest
+    ports: ["8025:8025"]
 
   client:
     <<: *node

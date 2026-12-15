@@ -8,130 +8,165 @@ msgstr ""
 "Language: es\n"
 
 #. js-lingui-explicit-id
-#: ../server/src/auth.ts:83
+#: ../server/src/auth.ts:91
 msgid "Il nome utente deve avere 3-20 caratteri tra lettere, numeri e _"
 msgstr "El nombre de usuario debe tener 3-20 caracteres entre letras, números y _"
 
 #. js-lingui-explicit-id
-#: ../server/src/auth.ts:90
+#: ../server/src/auth.ts:98
 msgid "Email non valida"
 msgstr "Correo electrónico no válido"
 
 #. js-lingui-explicit-id
-#: ../server/src/auth.ts:91
+#: ../server/src/auth.ts:105
 msgid "La password deve avere almeno 8 caratteri"
 msgstr "La contraseña debe tener al menos 8 caracteres"
 
 #. js-lingui-explicit-id
-#: ../server/src/auth.ts:92
+#: ../server/src/auth.ts:106
 msgid "Password troppo lunga"
 msgstr "Contraseña demasiado larga"
 
 #. js-lingui-explicit-id
-#: ../server/src/auth.ts:143
-#: ../server/src/auth.ts:155
+#: ../server/src/auth.ts:177
+#: ../server/src/auth.ts:189
 msgid "Token mancante"
 msgstr "Falta el token"
 
 #. js-lingui-explicit-id
-#: ../server/src/auth.ts:158
+#: ../server/src/auth.ts:192
 msgid "Hai già un account: esci prima di crearne un altro"
 msgstr "Ya tienes una cuenta: cierra sesión antes de crear otra"
 
 #. js-lingui-explicit-id
-#: ../server/src/auth.ts:162
+#: ../server/src/auth.ts:196
 msgid "Ricarica la pagina e riprova"
 msgstr "Recarga la página e inténtalo de nuevo"
 
 #. js-lingui-explicit-id
-#: ../server/src/auth.ts:164
+#: ../server/src/auth.ts:198
 msgid "Troppe registrazioni: riprova più tardi"
 msgstr "Demasiados registros: inténtalo más tarde"
 
 #. js-lingui-explicit-id
-#: ../server/src/auth.ts:167
-#: ../server/src/auth.ts:224
-#: ../server/src/auth.ts:230
+#: ../server/src/auth.ts:201
+#: ../server/src/auth.ts:402
+#: ../server/src/auth.ts:408
 msgid "Nome utente già in uso"
 msgstr "Nombre de usuario ya en uso"
 
 #. js-lingui-explicit-id
-#: ../server/src/auth.ts:168
+#: ../server/src/auth.ts:202
 msgid "Email già registrata"
 msgstr "Correo electrónico ya registrado"
 
 #. js-lingui-explicit-id
-#: ../server/src/auth.ts:179
+#: ../server/src/auth.ts:213
 msgid "Nome utente o email già in uso"
 msgstr "Nombre de usuario o correo ya en uso"
 
 #. js-lingui-explicit-id
-#: ../server/src/auth.ts:189
+#: ../server/src/auth.ts:224
 msgid "Inserisci nome utente o email e password"
 msgstr "Introduce nombre de usuario o correo y contraseña"
 
 #. js-lingui-explicit-id
-#: ../server/src/auth.ts:195
+#: ../server/src/auth.ts:230
+#: ../server/src/auth.ts:301
+#: ../server/src/auth.ts:315
+#: ../server/src/auth.ts:364
 msgid "Troppi tentativi: riprova tra qualche minuto"
 msgstr "Demasiados intentos: inténtalo dentro de unos minutos"
 
 #. js-lingui-explicit-id
-#: ../server/src/auth.ts:203
+#: ../server/src/auth.ts:238
 msgid "Credenziali non valide"
 msgstr "Credenciales no válidas"
 
 #. js-lingui-explicit-id
-#: ../server/src/auth.ts:218
+#: ../server/src/auth.ts:273
+msgid "Inserisci nome utente o email"
+msgstr "Escribe tu nombre de usuario o correo"
+
+#. js-lingui-explicit-id
+#: ../server/src/auth.ts:275
+#: ../server/src/auth.ts:380
+msgid "Troppe richieste: riprova tra qualche minuto"
+msgstr "Demasiadas solicitudes: vuelve a intentarlo en unos minutos"
+
+#. js-lingui-explicit-id
+#: ../server/src/auth.ts:311
+#: ../server/src/auth.ts:321
+msgid "Link non valido o scaduto: chiedine uno nuovo"
+msgstr "Enlace no válido o caducado: pide uno nuevo"
+
+#. js-lingui-explicit-id
+#: ../server/src/auth.ts:368
+msgid "Link di conferma non valido o scaduto"
+msgstr "Enlace de confirmación no válido o caducado"
+
+#. js-lingui-explicit-id
+#: ../server/src/auth.ts:378
+msgid "Devi accedere per confermare l'email"
+msgstr "Debes iniciar sesión para confirmar el correo"
+
+#. js-lingui-explicit-id
+#: ../server/src/auth.ts:386
+msgid "Invio dell'email non riuscito: riprova più tardi"
+msgstr "No se pudo enviar el correo: inténtalo más tarde"
+
+#. js-lingui-explicit-id
+#: ../server/src/auth.ts:396
 msgid "Devi accedere per cambiare nome utente"
 msgstr "Debes iniciar sesión para cambiar el nombre de usuario"
 
 #. js-lingui-explicit-id
-#: ../server/src/auth.ts:240
+#: ../server/src/auth.ts:418
 msgid "Devi accedere per scegliere l'avatar"
 msgstr "Debes iniciar sesión para elegir el avatar"
 
 #. js-lingui-explicit-id
-#: ../server/src/auth.ts:244
+#: ../server/src/auth.ts:422
 msgid "Avatar sconosciuto"
 msgstr "Avatar desconocido"
 
 #. js-lingui-explicit-id
-#: ../server/src/auth.ts:246
+#: ../server/src/auth.ts:424
 msgid "Avatar non ancora sbloccato"
 msgstr "Avatar aún no desbloqueado"
 
 #. js-lingui-explicit-id
-#: ../server/src/auth.ts:258
+#: ../server/src/auth.ts:436
 msgid "Devi accedere per personalizzare il profilo"
 msgstr "Tienes que iniciar sesión para personalizar el perfil"
 
 #. js-lingui-explicit-id
-#: ../server/src/auth.ts:263
+#: ../server/src/auth.ts:441
 msgid "Titolo sconosciuto"
 msgstr "Título desconocido"
 
 #. js-lingui-explicit-id
-#: ../server/src/auth.ts:263
+#: ../server/src/auth.ts:441
 msgid "Cornice sconosciuta"
 msgstr "Marco desconocido"
 
 #. js-lingui-explicit-id
-#: ../server/src/auth.ts:265
+#: ../server/src/auth.ts:443
 msgid "Raggiungi il livello {level} per sbloccarlo"
 msgstr "Alcanza el nivel {level} para desbloquearlo"
 
 #. js-lingui-explicit-id
-#: ../server/src/auth.ts:277
+#: ../server/src/auth.ts:455
 msgid "Devi accedere per salvare la lingua"
 msgstr "Debes iniciar sesión para guardar el idioma"
 
 #. js-lingui-explicit-id
-#: ../server/src/auth.ts:279
+#: ../server/src/auth.ts:457
 msgid "Lingua non supportata"
 msgstr "Idioma no admitido"
 
 #. js-lingui-explicit-id
-#: ../server/src/auth.ts:294
+#: ../server/src/auth.ts:472
 msgid "Servizio non disponibile, riprova"
 msgstr "Servicio no disponible, inténtalo de nuevo"
 
@@ -142,8 +177,8 @@ msgstr "No puedes añadirte a ti mismo"
 
 #. js-lingui-explicit-id
 #: ../server/src/db.ts:495
-#: ../server/src/index.ts:485
-#: ../server/src/index.ts:507
+#: ../server/src/index.ts:492
+#: ../server/src/index.ts:514
 msgid "Giocatore non trovato"
 msgstr "Jugador no encontrado"
 
@@ -163,107 +198,107 @@ msgid "Hai raggiunto il limite di amici"
 msgstr "Has alcanzado el límite de amigos"
 
 #. js-lingui-explicit-id
-#: ../server/src/index.ts:248
+#: ../server/src/index.ts:255
 msgid "\"{name}\" è il nome di un account: accedi o scegli un altro nome"
 msgstr "\"{name}\" es el nombre de una cuenta: inicia sesión o elige otro nombre"
 
 #. js-lingui-explicit-id
-#: ../server/src/index.ts:375
+#: ../server/src/index.ts:382
 msgid "Classifica non disponibile"
 msgstr "Clasificación no disponible"
 
 #. js-lingui-explicit-id
-#: ../server/src/index.ts:384
+#: ../server/src/index.ts:391
 msgid "Statistiche non disponibili"
 msgstr "Estadísticas no disponibles"
 
 #. js-lingui-explicit-id
-#: ../server/src/index.ts:394
+#: ../server/src/index.ts:401
 msgid "Missioni non disponibili"
 msgstr "Misiones no disponibles"
 
 #. js-lingui-explicit-id
-#: ../server/src/index.ts:400
+#: ../server/src/index.ts:407
 msgid "Partita non valida"
 msgstr "Partida no válida"
 
 #. js-lingui-explicit-id
-#: ../server/src/index.ts:402
+#: ../server/src/index.ts:409
 msgid "Troppe partite inviate, riprova più tardi"
 msgstr "Demasiadas partidas enviadas, inténtalo más tarde"
 
 #. js-lingui-explicit-id
-#: ../server/src/index.ts:418
+#: ../server/src/index.ts:425
 msgid "Partita non salvata"
 msgstr "Partida no guardada"
 
 #. js-lingui-explicit-id
-#: ../server/src/index.ts:433
+#: ../server/src/index.ts:440
 msgid "Preferiti non disponibili"
 msgstr "Favoritos no disponibles"
 
 #. js-lingui-explicit-id
-#: ../server/src/index.ts:438
+#: ../server/src/index.ts:445
 msgid "Gioco non valido"
 msgstr "Juego no válido"
 
 #. js-lingui-explicit-id
-#: ../server/src/index.ts:444
+#: ../server/src/index.ts:451
 msgid "Preferito non salvato, riprova"
 msgstr "Favorito no guardado, inténtalo de nuevo"
 
 #. js-lingui-explicit-id
-#: ../server/src/index.ts:453
+#: ../server/src/index.ts:460
 msgid "Accedi per avere degli amici"
 msgstr "Inicia sesión para tener amigos"
 
 #. js-lingui-explicit-id
-#: ../server/src/index.ts:468
+#: ../server/src/index.ts:475
 msgid "Amici non disponibili"
 msgstr "Amigos no disponibles"
 
 #. js-lingui-explicit-id
-#: ../server/src/index.ts:476
+#: ../server/src/index.ts:483
 msgid "Ricerca non disponibile"
 msgstr "Búsqueda no disponible"
 
 #. js-lingui-explicit-id
-#: ../server/src/index.ts:483
+#: ../server/src/index.ts:490
 msgid "Richiesta non inviata, riprova"
 msgstr "Solicitud no enviada, inténtalo de nuevo"
 
 #. js-lingui-explicit-id
-#: ../server/src/index.ts:494
+#: ../server/src/index.ts:501
 msgid "Risposta non salvata, riprova"
 msgstr "Respuesta no guardada, inténtalo de nuevo"
 
 #. js-lingui-explicit-id
-#: ../server/src/index.ts:497
+#: ../server/src/index.ts:504
 msgid "Richiesta non trovata"
 msgstr "Solicitud no encontrada"
 
 #. js-lingui-explicit-id
-#: ../server/src/index.ts:505
+#: ../server/src/index.ts:512
 msgid "Amico non rimosso, riprova"
 msgstr "Amigo no eliminado, inténtalo de nuevo"
 
 #. js-lingui-explicit-id
-#: ../server/src/index.ts:515
+#: ../server/src/index.ts:522
 msgid "Invito non inviato, riprova"
 msgstr "Invitación no enviada, inténtalo de nuevo"
 
 #. js-lingui-explicit-id
-#: ../server/src/index.ts:517
+#: ../server/src/index.ts:524
 msgid "Puoi invitare solo i tuoi amici"
 msgstr "Solo puedes invitar a tus amigos"
 
 #. js-lingui-explicit-id
-#: ../server/src/index.ts:519
+#: ../server/src/index.ts:526
 msgid "Il tuo amico non è online"
 msgstr "Tu amigo no está en línea"
 
 #. js-lingui-explicit-id
-#: ../server/src/index.ts:520
+#: ../server/src/index.ts:527
 msgid "Il tuo amico sta già giocando"
 msgstr "Tu amigo ya está jugando"
 
@@ -2091,13 +2126,13 @@ msgstr "Diamante"
 msgid "Cosmo"
 msgstr "Cosmos"
 
-#: src/App.tsx:42
-#: src/App.tsx:43
+#: src/App.tsx:44
+#: src/App.tsx:45
 #: src/pages/LeaderboardPage.tsx:45
 msgid "Classifica"
 msgstr "Clasificación"
 
-#: src/App.tsx:71
+#: src/App.tsx:75
 msgid "Pagina non trovata."
 msgstr "Página no encontrada."
 
@@ -2137,7 +2172,7 @@ msgstr "Novedades"
 
 #: src/components/AccountMenu.tsx:73
 #: src/components/LanguagePicker.tsx:24
-#: src/pages/AccountPage.tsx:159
+#: src/pages/AccountPage.tsx:172
 msgid "Lingua"
 msgstr "Idioma"
 
@@ -5945,7 +5980,8 @@ msgstr "Elige el color"
 
 #: src/games/scartino/ScartinoTable.tsx:269
 #: src/games/scopa/ScopaTable.tsx:221
-#: src/pages/AccountPage.tsx:219
+#: src/pages/AccountPage.tsx:232
+#: src/pages/AccountPage.tsx:391
 #: src/pages/FriendsPage.tsx:187
 msgid "Annulla"
 msgstr "Cancelar"
@@ -7153,7 +7189,7 @@ msgid "L'account è facoltativo: puoi giocare anche come ospite. Serve per ritro
 msgstr "La cuenta es opcional: también puedes jugar como invitado. Sirve para conservar tus puntos en otros dispositivos."
 
 #: src/pages/AccountPage.tsx:40
-#: src/pages/AccountPage.tsx:281
+#: src/pages/AccountPage.tsx:297
 msgid "Accedi"
 msgstr "Iniciar sesión"
 
@@ -7162,88 +7198,138 @@ msgstr "Iniciar sesión"
 msgid "Registrati"
 msgstr "Regístrate"
 
-#: src/pages/AccountPage.tsx:93
-#: src/pages/AccountPage.tsx:205
+#: src/pages/AccountPage.tsx:99
+#: src/pages/AccountPage.tsx:218
 msgid "Cambia nome utente"
 msgstr "Cambiar nombre de usuario"
 
 #. placeholder {0}: total.points
-#: src/pages/AccountPage.tsx:102
+#: src/pages/AccountPage.tsx:108
 msgid "#{rank} in classifica · {0, plural, one {# punto} other {# punti}}"
 msgstr "#{rank} en la clasificación · {0, plural, one {# punto} other {# puntos}}"
 
-#: src/pages/AccountPage.tsx:103
+#: src/pages/AccountPage.tsx:109
 msgid "Gioca una partita online per entrare in classifica"
 msgstr "Juega una partida online para entrar en la clasificación"
 
-#: src/pages/AccountPage.tsx:110
+#: src/pages/AccountPage.tsx:116
 msgid "partite"
 msgstr "partidas"
 
-#: src/pages/AccountPage.tsx:114
+#: src/pages/AccountPage.tsx:120
 #: src/pages/LeaderboardPage.tsx:115
 msgid "vittorie"
 msgstr "victorias"
 
-#: src/pages/AccountPage.tsx:118
+#: src/pages/AccountPage.tsx:124
 msgid "vinte"
 msgstr "ganadas"
 
-#: src/pages/AccountPage.tsx:127
+#: src/pages/AccountPage.tsx:135
 msgid "Gioco preferito"
 msgstr "Juego favorito"
 
-#: src/pages/AccountPage.tsx:145
+#: src/pages/AccountPage.tsx:153
 msgid "{email} · su TRUESAVE dal {date}"
 msgstr "{email} · en TRUESAVE desde el {date}"
 
-#: src/pages/AccountPage.tsx:149
+#: src/pages/AccountPage.tsx:155
+#: src/pages/AccountPage.tsx:155
+msgid "Email confermata"
+msgstr "Correo confirmado"
+
+#: src/pages/AccountPage.tsx:162
 msgid "Esci dall'account"
 msgstr "Cerrar sesión"
 
-#: src/pages/AccountPage.tsx:206
+#: src/pages/AccountPage.tsx:219
 msgid "Nuovo nome utente"
 msgstr "Nuevo nombre de usuario"
 
-#: src/pages/AccountPage.tsx:222
+#: src/pages/AccountPage.tsx:235
 msgid "Salva"
 msgstr "Guardar"
 
-#: src/pages/AccountPage.tsx:264
+#: src/pages/AccountPage.tsx:277
+#: src/pages/AccountPage.tsx:379
 msgid "Nome utente o email"
 msgstr "Nombre de usuario o correo"
 
-#: src/pages/AccountPage.tsx:272
+#: src/pages/AccountPage.tsx:285
 msgid "Password"
 msgstr "Contraseña"
 
-#: src/pages/AccountPage.tsx:285
+#: src/pages/AccountPage.tsx:293
+msgid "Password dimenticata?"
+msgstr "¿Has olvidado tu contraseña?"
+
+#: src/pages/AccountPage.tsx:301
 msgid "{guestGames, plural, one {Hai giocato # partita come ospite su questo dispositivo: accedendo a un account esistente non verrà trasferita. Per tenerla, registrati.} other {Hai giocato # partite come ospite su questo dispositivo: accedendo a un account esistente non verranno trasferite. Per tenerle, registrati.}}"
 msgstr "{guestGames, plural, one {Has jugado # partida como invitado en este dispositivo: si inicias sesión en una cuenta existente, no se transferirá. Para conservarla, regístrate.} other {Has jugado # partidas como invitado en este dispositivo: si inicias sesión en una cuenta existente, no se transferirán. Para conservarlas, regístrate.}}"
 
-#: src/pages/AccountPage.tsx:288
+#: src/pages/AccountPage.tsx:304
 msgid "I punti fatti come ospite su questo dispositivo restano all'ospite."
 msgstr "Los puntos conseguidos como invitado en este dispositivo se quedan en el invitado."
 
-#: src/pages/AccountPage.tsx:301
+#: src/pages/AccountPage.tsx:317
 msgid "Nome utente"
 msgstr "Nombre de usuario"
 
-#: src/pages/AccountPage.tsx:310
+#: src/pages/AccountPage.tsx:326
 msgid "Email"
 msgstr "Correo electrónico"
 
-#: src/pages/AccountPage.tsx:312
+#: src/pages/AccountPage.tsx:328
 msgid "Password (almeno 8 caratteri)"
 msgstr "Contraseña (al menos 8 caracteres)"
 
-#: src/pages/AccountPage.tsx:321
+#: src/pages/AccountPage.tsx:337
 msgid "Crea account"
 msgstr "Crear cuenta"
 
-#: src/pages/AccountPage.tsx:323
+#: src/pages/AccountPage.tsx:339
 msgid "I punti già fatti su questo dispositivo passano al tuo account."
 msgstr "Los puntos ya conseguidos en este dispositivo pasan a tu cuenta."
+
+#: src/pages/AccountPage.tsx:364
+msgid "Controlla la tua email"
+msgstr "Revisa tu correo"
+
+#: src/pages/AccountPage.tsx:366
+msgid "Se esiste un account con questo nome utente o email, ti abbiamo mandato un link per scegliere una nuova password. Vale 30 minuti: se non lo trovi, guarda anche nello spam."
+msgstr "Si existe una cuenta con este nombre de usuario o correo, te hemos enviado un enlace para elegir una nueva contraseña. Es válido durante 30 minutos: si no lo encuentras, mira también en la carpeta de spam."
+
+#: src/pages/AccountPage.tsx:369
+msgid "Torna all'accesso"
+msgstr "Volver al inicio de sesión"
+
+#: src/pages/AccountPage.tsx:377
+msgid "Password dimenticata"
+msgstr "Contraseña olvidada"
+
+#: src/pages/AccountPage.tsx:378
+msgid "Scrivi il tuo nome utente o l'email dell'account: ti mandiamo un link per scegliere una nuova password."
+msgstr "Escribe tu nombre de usuario o el correo de la cuenta: te enviaremos un enlace para elegir una nueva contraseña."
+
+#: src/pages/AccountPage.tsx:394
+msgid "Invia il link"
+msgstr "Enviar el enlace"
+
+#: src/pages/AccountPage.tsx:417
+msgid "Email da confermare"
+msgstr "Correo por confirmar"
+
+#: src/pages/AccountPage.tsx:419
+msgid "Apri il link che ti abbiamo mandato alla registrazione: serve a essere sicuri di poter recuperare la password se la dimentichi."
+msgstr "Abre el enlace que te enviamos al registrarte: sirve para asegurarnos de que puedas recuperar la contraseña si la olvidas."
+
+#: src/pages/AccountPage.tsx:421
+msgid "Ti abbiamo mandato un nuovo link: controlla anche nello spam."
+msgstr "Te hemos enviado un nuevo enlace: mira también en la carpeta de spam."
+
+#: src/pages/AccountPage.tsx:424
+msgid "Invia di nuovo il link"
+msgstr "Enviar de nuevo el enlace"
 
 #: src/pages/ChangelogPage.tsx:49
 msgid "Cosa è cambiato nel sito, dalle modifiche più recenti."
@@ -7491,6 +7577,47 @@ msgstr "Victoria"
 msgid "Sconfitta"
 msgstr "Derrota"
 
+#: src/pages/ResetPasswordPage.tsx:38
+msgid "Le due password non coincidono"
+msgstr "Las dos contraseñas no coinciden"
+
+#: src/pages/ResetPasswordPage.tsx:51
+msgid "Nuova password"
+msgstr "Nueva contraseña"
+
+#: src/pages/ResetPasswordPage.tsx:54
+#: src/pages/VerifyEmailPage.tsx:36
+msgid "Controllo il link…"
+msgstr "Comprobando el enlace…"
+
+#: src/pages/ResetPasswordPage.tsx:59
+msgid "Questo link è scaduto o è già stato usato. Chiedine uno nuovo da \"Password dimenticata?\"."
+msgstr "Este enlace ha caducado o ya se ha usado. Pide uno nuevo desde \"¿Has olvidado tu contraseña?\"."
+
+#: src/pages/ResetPasswordPage.tsx:60
+msgid "Questo link non è valido. Aprilo di nuovo dall'email, oppure chiedine uno nuovo."
+msgstr "Este enlace no es válido. Ábrelo de nuevo desde el correo o pide uno nuevo."
+
+#: src/pages/ResetPasswordPage.tsx:63
+msgid "Vai all'accesso"
+msgstr "Ir al inicio de sesión"
+
+#: src/pages/ResetPasswordPage.tsx:68
+msgid "Nuova password (almeno 8 caratteri)"
+msgstr "Nueva contraseña (al menos 8 caracteres)"
+
+#: src/pages/ResetPasswordPage.tsx:76
+msgid "Ripeti la password"
+msgstr "Repite la contraseña"
+
+#: src/pages/ResetPasswordPage.tsx:80
+msgid "Salva e accedi"
+msgstr "Guardar e iniciar sesión"
+
+#: src/pages/ResetPasswordPage.tsx:82
+msgid "Gli altri dispositivi collegati all'account verranno disconnessi."
+msgstr "Los demás dispositivos conectados a la cuenta cerrarán sesión."
+
 #: src/pages/RoomPage.tsx:33
 msgid "Entra nella stanza"
 msgstr "Entrar en la sala"
@@ -7562,6 +7689,30 @@ msgstr "Esperando a que el anfitrión empiece la partida…"
 #: src/pages/RoomPage.tsx:230
 msgid "Condividi il codice <0>{code}</0> per invitare qualcuno."
 msgstr "Comparte el código <0>{code}</0> para invitar a alguien."
+
+#: src/pages/VerifyEmailPage.tsx:28
+msgid "Questo link non è valido. Aprilo di nuovo dall'email."
+msgstr "Este enlace no es válido. Ábrelo de nuevo desde el correo."
+
+#: src/pages/VerifyEmailPage.tsx:33
+msgid "Conferma email"
+msgstr "Confirmar correo"
+
+#: src/pages/VerifyEmailPage.tsx:39
+msgid "Fatto! La tua email è confermata: potrai usarla per recuperare la password se la dimentichi."
+msgstr "¡Listo! Tu correo está confirmado: podrás usarlo para recuperar la contraseña si la olvidas."
+
+#: src/pages/VerifyEmailPage.tsx:41
+msgid "Vai ai giochi"
+msgstr "Ir a los juegos"
+
+#: src/pages/VerifyEmailPage.tsx:48
+msgid "Dal tuo profilo puoi chiedere un nuovo link di conferma."
+msgstr "Desde tu perfil puedes pedir un nuevo enlace de confirmación."
+
+#: src/pages/VerifyEmailPage.tsx:50
+msgid "Vai al profilo"
+msgstr "Ir al perfil"
 
 #: src/pages/WatchPage.tsx:31
 msgid "La stanza è stata chiusa."
