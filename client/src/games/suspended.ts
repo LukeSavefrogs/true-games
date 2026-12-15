@@ -23,6 +23,8 @@ interface Resumable {
   name: MessageDescriptor;
   /** Is a game left halfway saved? */
   saved: () => boolean;
+  /** The saved game counts as won when ended (e.g. 2048 after its 2048 tile); lost otherwise. */
+  won?: () => boolean;
   /** Ends the saved game, if there is one: reports it as lost and forgets it. */
   end: () => void;
 }
@@ -62,6 +64,7 @@ const RESUMABLE: Resumable[] = [
     mode: 'solo',
     name: msg`2048`,
     saved: () => g2048.readSaved() !== null,
+    won: () => g2048.readSaved()?.state.won === true,
     end() {
       const saved = g2048.readSaved();
       // It counts with the biggest tile made, won if it's 2048 or more.
@@ -79,5 +82,6 @@ export function endSuspendedGames(gameId?: string) {
   for (const r of RESUMABLE) if (r.gameId !== gameId) r.end();
 }
 
-/** The names of the games left halfway, except the one of `gameId`. */
-export const suspendedGames = (gameId?: string) => RESUMABLE.filter((r) => r.gameId !== gameId && r.saved()).map((r) => r.name);
+/** The games left halfway (name, and whether ending it counts as won), except the one of `gameId`. */
+export const suspendedGames = (gameId?: string) =>
+  RESUMABLE.filter((r) => r.gameId !== gameId && r.saved()).map((r) => ({ name: r.name, won: r.won?.() ?? false }));
