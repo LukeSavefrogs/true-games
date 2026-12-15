@@ -164,7 +164,7 @@ I cataloghi sono `client/src/i18n/locales/{it,en,es}.po` (formato gettext, modif
 docker compose run --rm deps npm run i18n:extract -w client
 ```
 
-poi si compilano le traduzioni (`msgstr`) in `en.po` ed `es.po`. `npm run typecheck -w client` fallisce se i cataloghi non sono aggiornati o manca una traduzione. Per aggiungere una lingua: il codice in `LANGS` (`shared/src/i18n.ts`) e in `locales` di `client/lingui.config.ts`, il nome e il locale in `client/src/i18n/index.ts`, poi `i18n:extract` e le traduzioni nel nuovo `.po`.
+poi si compilano le traduzioni (`msgstr`) in `en.po` ed `es.po`. `npm run typecheck -w client` fallisce se i cataloghi non sono aggiornati o manca una traduzione. Le voci sono raggruppate per file nell'ordine del sorgente e i riferimenti non hanno numeri di riga, quindi spostare codice non cambia i cataloghi (solo aggiungere, cambiare o togliere un testo). Per aggiungere una lingua: il codice in `LANGS` (`shared/src/i18n.ts`) e in `locales` di `client/lingui.config.ts`, il nome e il locale in `client/src/i18n/index.ts`, poi `i18n:extract` e le traduzioni nel nuovo `.po`.
 
 Anche questo README e il changelog sono tradotti: [`README.md`](README.md) e [`CHANGELOG.md`](CHANGELOG.md), in inglese, sono gli originali, e `README.<lingua>.md` e `CHANGELOG.<lingua>.md` vanno aggiornati insieme a loro.
 
