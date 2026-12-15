@@ -32,3 +32,16 @@ services:
       - key: DATABASE_AUTH_TOKEN
         sync: false
         previewValue: ""
+      # Emails (see README, Account): the provider (brevo, resend, smtp, ...),
+      # its API key, the verified sender address and the site's address for
+      # the links. Previews only log the emails.
+      - key: MAIL_PROVIDER
+        sync: false
+        previewValue: log
+      - key: MAIL_KEY
+        sync: false
+        previewValue: ""
+      - key: MAIL_FROM
+        sync: false
+      - key: MAIL_APP_URL
+        sync: false

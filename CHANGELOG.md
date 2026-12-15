@@ -14,6 +14,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - **Scacchi** (chess): online, on one device or against the computer
   (three levels, no points), with the full rules, Bullet, Blitz or Rapid
   clocks and optional hints for the legal moves.
+- **Password recovery**: "Forgot your password?" on the login page
+  emails a link, valid for 30 minutes, to choose a new password.
+- **Email confirmation**: a welcome email at registration with a link to
+  confirm the address; the profile shows whether it's confirmed.
 
 ## [0.3.0] - 2026-12-15
 
