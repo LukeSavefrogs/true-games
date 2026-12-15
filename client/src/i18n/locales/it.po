@@ -643,6 +643,7 @@ msgstr "Acquerello"
 #: ../shared/src/games/scopa.ts:286
 #: ../shared/src/games/solitaire.ts:521
 #: ../shared/src/games/solitaire.ts:652
+#: ../shared/src/games/sudoku.ts:492
 #: ../shared/src/games/tris.ts:49
 msgid "La partita è finita"
 msgstr "La partita è finita"
@@ -655,6 +656,7 @@ msgstr "La partita è finita"
 #: ../shared/src/games/hangman.ts:250
 #: ../shared/src/games/rps.ts:192
 #: ../shared/src/games/solitaire.ts:523
+#: ../shared/src/games/sudoku.ts:494
 msgid "Non sei in questa partita"
 msgstr "Non sei in questa partita"
 
@@ -689,6 +691,10 @@ msgstr "Non sei in questa partita"
 #: ../shared/src/games/solitaire.ts:472
 #: ../shared/src/games/solitaire.ts:473
 #: ../shared/src/games/solitaire.ts:484
+#: ../shared/src/games/sudoku.ts:496
+#: ../shared/src/games/sudoku.ts:502
+#: ../shared/src/games/sudoku.ts:507
+#: ../shared/src/games/sudoku.ts:513
 #: ../shared/src/games/tris.ts:53
 msgid "Mossa non valida"
 msgstr "Mossa non valida"
@@ -1941,6 +1947,46 @@ msgstr "Hai già detto di non avere mosse"
 #: ../shared/src/games/solitaire.ts:482
 msgid "Hai ancora delle mosse da fare"
 msgstr "Hai ancora delle mosse da fare"
+
+#. js-lingui-explicit-id
+#: ../shared/src/games/sudoku.ts:428
+msgid "Difficoltà"
+msgstr "Difficoltà"
+
+#. js-lingui-explicit-id
+#: ../shared/src/games/sudoku.ts:431
+msgid "Facile"
+msgstr "Facile"
+
+#. js-lingui-explicit-id
+#: ../shared/src/games/sudoku.ts:432
+msgid "Medio"
+msgstr "Medio"
+
+#. js-lingui-explicit-id
+#: ../shared/src/games/sudoku.ts:433
+msgid "Difficile"
+msgstr "Difficile"
+
+#. js-lingui-explicit-id
+#: ../shared/src/games/sudoku.ts:434
+msgid "Master"
+msgstr "Master"
+
+#. js-lingui-explicit-id
+#: ../shared/src/games/sudoku.ts:498
+msgid "Questa casella è già risolta"
+msgstr "Questa casella è già risolta"
+
+#. js-lingui-explicit-id
+#: ../shared/src/games/sudoku.ts:504
+msgid "Hai già scritto questo numero"
+msgstr "Hai già scritto questo numero"
+
+#. js-lingui-explicit-id
+#: ../shared/src/games/sudoku.ts:510
+msgid "Non c’è niente da cancellare"
+msgstr "Non c’è niente da cancellare"
 
 #. js-lingui-explicit-id
 #: ../shared/src/games/tris.ts:55
@@ -3285,6 +3331,7 @@ msgstr "Online la vittoria fa guadagnare punti in classifica; le partite contro 
 #: src/games/memory/MemoryTable.tsx:44
 #: src/games/rps/RpsTable.tsx:85
 #: src/games/solitaire/SolitaireTable.tsx:81
+#: src/games/sudoku/SudokuOnline.tsx:118
 msgid "{name} (tu)"
 msgstr "{name} (tu)"
 
@@ -4365,7 +4412,7 @@ msgid "Singolo 5"
 msgstr "Singolo 5"
 
 #: src/games/farkle/FarkleCombos.tsx:17
-#: src/games/index.ts:143
+#: src/games/index.ts:144
 msgid "Tris"
 msgstr "Tris"
 
@@ -4902,185 +4949,185 @@ msgstr "Tempo per la parola"
 msgid "{found}/{total} lettere · {misses} errori"
 msgstr "{found}/{total} lettere · {misses} errori"
 
-#: src/games/index.ts:146
+#: src/games/index.ts:147
 msgid "Tre in fila e hai vinto."
 msgstr "Tre in fila e hai vinto."
 
-#: src/games/index.ts:147
-#: src/games/index.ts:219
-#: src/games/index.ts:243
-#: src/games/index.ts:256
-#: src/games/index.ts:268
-#: src/games/index.ts:280
-#: src/games/index.ts:294
-#: src/games/index.ts:330
-#: src/games/index.ts:342
+#: src/games/index.ts:148
+#: src/games/index.ts:220
+#: src/games/index.ts:244
+#: src/games/index.ts:257
+#: src/games/index.ts:269
+#: src/games/index.ts:281
+#: src/games/index.ts:295
+#: src/games/index.ts:331
+#: src/games/index.ts:343
 #: src/games/scopa/ScopaLocal.tsx:32
 msgid "2 giocatori"
 msgstr "2 giocatori"
 
-#: src/games/index.ts:155
+#: src/games/index.ts:156
 msgid "Ludo"
 msgstr "Ludo"
 
-#: src/games/index.ts:158
+#: src/games/index.ts:159
 msgid "Tira il dado e porta a casa le tue pedine."
 msgstr "Tira il dado e porta a casa le tue pedine."
 
-#: src/games/index.ts:159
-#: src/games/index.ts:171
-#: src/games/index.ts:231
-#: src/games/index.ts:306
+#: src/games/index.ts:160
+#: src/games/index.ts:172
+#: src/games/index.ts:232
+#: src/games/index.ts:307
 msgid "2–4 giocatori"
 msgstr "2–4 giocatori"
 
-#: src/games/index.ts:167
+#: src/games/index.ts:168
 msgid "Rubamazzo"
 msgstr "Rubamazzo"
 
-#: src/games/index.ts:170
+#: src/games/index.ts:171
 msgid "Gioca la carta giusta e ruba il mazzetto agli altri."
 msgstr "Gioca la carta giusta e ruba il mazzetto agli altri."
 
-#: src/games/index.ts:179
+#: src/games/index.ts:180
 msgid "Scopa"
 msgstr "Scopa"
 
-#: src/games/index.ts:182
+#: src/games/index.ts:183
 msgid "Prendi le carte dalla tavola e fai scopa."
 msgstr "Prendi le carte dalla tavola e fai scopa."
 
-#: src/games/index.ts:183
-#: src/games/index.ts:378
+#: src/games/index.ts:184
+#: src/games/index.ts:379
 msgid "2 o 4 giocatori"
 msgstr "2 o 4 giocatori"
 
-#: src/games/index.ts:191
+#: src/games/index.ts:192
 msgid "Briscola"
 msgstr "Briscola"
 
-#: src/games/index.ts:194
+#: src/games/index.ts:195
 msgid "Il classico con le carte italiane: supera i 60 punti."
 msgstr "Il classico con le carte italiane: supera i 60 punti."
 
-#: src/games/index.ts:195
+#: src/games/index.ts:196
 msgid "2 o 4 giocatori (a coppie)"
 msgstr "2 o 4 giocatori (a coppie)"
 
-#: src/games/index.ts:203
+#: src/games/index.ts:204
 msgid "Scartino"
 msgstr "Scartino"
 
-#: src/games/index.ts:206
+#: src/games/index.ts:207
 msgid "Scarta per colore o numero e grida «Scartino!»."
 msgstr "Scarta per colore o numero e grida «Scartino!»."
 
-#: src/games/index.ts:207
+#: src/games/index.ts:208
 msgid "2–6 giocatori"
 msgstr "2–6 giocatori"
 
-#: src/games/index.ts:215
+#: src/games/index.ts:216
 msgid "L'Impiccato"
 msgstr "L'Impiccato"
 
-#: src/games/index.ts:218
+#: src/games/index.ts:219
 msgid "Indovina la parola prima che l’omino sia completo."
 msgstr "Indovina la parola prima che l’omino sia completo."
 
-#: src/games/index.ts:227
+#: src/games/index.ts:228
 msgid "Kaboo"
 msgstr "Kaboo"
 
-#: src/games/index.ts:230
+#: src/games/index.ts:231
 msgid "Ricorda le tue carte coperte e grida «Kaboo!» col totale più basso."
 msgstr "Ricorda le tue carte coperte e grida «Kaboo!» col totale più basso."
 
-#: src/games/index.ts:239
+#: src/games/index.ts:240
 msgid "Sasso, Carta, Forbice"
 msgstr "Sasso, Carta, Forbice"
 
-#: src/games/index.ts:242
+#: src/games/index.ts:243
 msgid "Sfida lampo: scegli in segreto e scopri chi vince."
 msgstr "Sfida lampo: scegli in segreto e scopri chi vince."
 
-#: src/games/index.ts:252
+#: src/games/index.ts:253
 msgid "Forza Quattro"
 msgstr "Forza Quattro"
 
-#: src/games/index.ts:255
+#: src/games/index.ts:256
 msgid "Fai cadere i dischi e mettine quattro in fila."
 msgstr "Fai cadere i dischi e mettine quattro in fila."
 
-#: src/games/index.ts:264
+#: src/games/index.ts:265
 msgid "Battaglia Navale"
 msgstr "Battaglia Navale"
 
-#: src/games/index.ts:267
+#: src/games/index.ts:268
 msgid "Schiera la flotta tra le isole e affonda quella avversaria."
 msgstr "Schiera la flotta tra le isole e affonda quella avversaria."
 
-#: src/games/index.ts:276
+#: src/games/index.ts:277
 msgid "Memory"
 msgstr "Memory"
 
-#: src/games/index.ts:279
+#: src/games/index.ts:280
 msgid "Scopri due carte alla volta e trova più coppie dell'avversario."
 msgstr "Scopri due carte alla volta e trova più coppie dell'avversario."
 
-#: src/games/index.ts:290
+#: src/games/index.ts:291
 msgid "Air Hockey"
 msgstr "Air Hockey"
 
-#: src/games/index.ts:293
+#: src/games/index.ts:294
 msgid "Sfida lampo in tempo reale: tira forte e difendi la porta."
 msgstr "Sfida lampo in tempo reale: tira forte e difendi la porta."
 
-#: src/games/index.ts:302
+#: src/games/index.ts:303
 msgid "Farkle"
 msgstr "Farkle"
 
-#: src/games/index.ts:305
+#: src/games/index.ts:306
 msgid "Lancia sei dadi, metti da parte i punti e sappi quando fermarti."
 msgstr "Lancia sei dadi, metti da parte i punti e sappi quando fermarti."
 
-#: src/games/index.ts:314
+#: src/games/index.ts:315
 msgid "Solitario Sfida"
 msgstr "Solitario Sfida"
 
-#: src/games/index.ts:317
+#: src/games/index.ts:318
 msgid "Stesso mazzo, stesso tempo: chi chiude prima le 4 scale?"
 msgstr "Stesso mazzo, stesso tempo: chi chiude prima le 4 scale?"
 
-#: src/games/index.ts:318
+#: src/games/index.ts:319
+#: src/games/index.ts:367
 msgid "1 o 2 giocatori"
 msgstr "1 o 2 giocatori"
 
-#: src/games/index.ts:326
+#: src/games/index.ts:327
 msgid "Dama Italiana"
 msgstr "Dama Italiana"
 
-#: src/games/index.ts:329
+#: src/games/index.ts:330
 msgid "Muovi in diagonale, cattura le pedine avversarie e fai dama."
 msgstr "Muovi in diagonale, cattura le pedine avversarie e fai dama."
 
-#: src/games/index.ts:338
+#: src/games/index.ts:339
 msgid "Scacchi"
 msgstr "Scacchi"
 
-#: src/games/index.ts:341
+#: src/games/index.ts:342
 msgid "Arrocco, en passant e promozione: dai scacco matto al re avversario."
 msgstr "Arrocco, en passant e promozione: dai scacco matto al re avversario."
 
-#: src/games/index.ts:351
+#: src/games/index.ts:352
 msgid "Snake"
 msgstr "Snake"
 
-#: src/games/index.ts:354
+#: src/games/index.ts:355
 msgid "Guida il serpente, mangia la frutta e batti il record."
 msgstr "Guida il serpente, mangia la frutta e batti il record."
 
-#: src/games/index.ts:355
-#: src/games/index.ts:367
+#: src/games/index.ts:356
 msgid "1 giocatore"
 msgstr "1 giocatore"
 
@@ -5093,11 +5140,11 @@ msgstr "Sudoku"
 msgid "Riempi la griglia con i numeri da 1 a 9, senza ripetizioni."
 msgstr "Riempi la griglia con i numeri da 1 a 9, senza ripetizioni."
 
-#: src/games/index.ts:374
+#: src/games/index.ts:375
 msgid "Domino"
 msgstr "Domino"
 
-#: src/games/index.ts:377
+#: src/games/index.ts:378
 msgid "Attacca le tessere con lo stesso numero e resta senza per primo."
 msgstr "Attacca le tessere con lo stesso numero e resta senza per primo."
 
@@ -7031,19 +7078,27 @@ msgstr "Completamento automatico"
 msgid "Non ho più mosse"
 msgstr "Non ho più mosse"
 
-#: src/games/sudoku/SudokuBoard.tsx:21
+#: src/games/sudoku/SudokuBoard.tsx:54
 msgid "Riga {row}, colonna {col}, vuota"
 msgstr "Riga {row}, colonna {col}, vuota"
 
-#: src/games/sudoku/SudokuBoard.tsx:22
+#: src/games/sudoku/SudokuBoard.tsx:55
 msgid "Riga {row}, colonna {col}: {v}, sbagliato"
 msgstr "Riga {row}, colonna {col}: {v}, sbagliato"
 
-#: src/games/sudoku/SudokuBoard.tsx:23
+#: src/games/sudoku/SudokuBoard.tsx:56
+msgid "Riga {row}, colonna {col}: {v}, trovato da te"
+msgstr "Riga {row}, colonna {col}: {v}, trovato da te"
+
+#: src/games/sudoku/SudokuBoard.tsx:57
+msgid "Riga {row}, colonna {col}: {v}, trovato dall'avversario"
+msgstr "Riga {row}, colonna {col}: {v}, trovato dall'avversario"
+
+#: src/games/sudoku/SudokuBoard.tsx:58
 msgid "Riga {row}, colonna {col}: {v}"
 msgstr "Riga {row}, colonna {col}: {v}"
 
-#: src/games/sudoku/SudokuBoard.tsx:38
+#: src/games/sudoku/SudokuBoard.tsx:73
 msgid "Griglia del Sudoku"
 msgstr "Griglia del Sudoku"
 
@@ -7069,10 +7124,12 @@ msgstr "Preparo lo schema…"
 
 #: src/games/sudoku/SudokuLocal.tsx:291
 #: src/games/sudoku/SudokuLocal.tsx:292
+#: src/games/sudoku/SudokuOnline.tsx:140
 msgid "Errori"
 msgstr "Errori"
 
 #: src/games/sudoku/SudokuLocal.tsx:294
+#: src/games/sudoku/SudokuOnline.tsx:124
 msgid "Tempo"
 msgstr "Tempo"
 
@@ -7090,18 +7147,22 @@ msgid "Cambia difficoltà"
 msgstr "Cambia difficoltà"
 
 #: src/games/sudoku/SudokuLocal.tsx:330
+#: src/games/sudoku/SudokuOnline.tsx:157
 msgid "Cancella"
 msgstr "Cancella"
 
 #: src/games/sudoku/SudokuLocal.tsx:334
+#: src/games/sudoku/SudokuOnline.tsx:161
 msgid "Matita"
 msgstr "Matita"
 
 #: src/games/sudoku/SudokuLocal.tsx:335
+#: src/games/sudoku/SudokuOnline.tsx:162
 msgid "ON"
 msgstr "ON"
 
 #: src/games/sudoku/SudokuLocal.tsx:335
+#: src/games/sudoku/SudokuOnline.tsx:162
 msgid "OFF"
 msgstr "OFF"
 
@@ -7118,14 +7179,17 @@ msgid "Aiuto"
 msgstr "Aiuto"
 
 #: src/games/sudoku/SudokuLocal.tsx:351
+#: src/games/sudoku/SudokuOnline.tsx:166
 msgid "Appunti"
 msgstr "Appunti"
 
 #: src/games/sudoku/SudokuLocal.tsx:351
+#: src/games/sudoku/SudokuOnline.tsx:166
 msgid "Numeri"
 msgstr "Numeri"
 
 #: src/games/sudoku/SudokuLocal.tsx:355
+#: src/games/sudoku/SudokuOnline.tsx:170
 msgid "Appunto {d}"
 msgstr "Appunto {d}"
 
@@ -7138,45 +7202,74 @@ msgstr "{0, plural, one {# aiuto disponibile: seleziona una casella e premi Aiut
 msgid "Completa un riquadro 3×3 per sbloccare un aiuto · Punti solo con le missioni"
 msgstr "Completa un riquadro 3×3 per sbloccare un aiuto · Punti solo con le missioni"
 
-#: src/games/sudoku/SudokuRules.tsx:32
+#: src/games/sudoku/SudokuOnline.tsx:137
+msgid "Caselle trovate"
+msgstr "Caselle trovate"
+
+#. placeholder {0}: prog.found
+#: src/games/sudoku/SudokuOnline.tsx:138
+msgid "{0, plural, one {# casella} other {# caselle}}"
+msgstr "{0, plural, one {# casella} other {# caselle}}"
+
+#: src/games/sudoku/SudokuOnline.tsx:182
+msgid "Partita finita: troppi errori"
+msgstr "Partita finita: troppi errori"
+
+#: src/games/sudoku/SudokuOnline.tsx:183
+msgid "Vince chi trova più caselle · Al {max}° errore si perde"
+msgstr "Vince chi trova più caselle · Al {max}° errore si perde"
+
+#: src/games/sudoku/SudokuRules.tsx:35
 msgid "Riempire la griglia 9×9 in modo che ogni riga, ogni colonna e ogni riquadro 3×3 contenga tutti i numeri da 1 a 9, senza ripetizioni."
 msgstr "Riempire la griglia 9×9 in modo che ogni riga, ogni colonna e ogni riquadro 3×3 contenga tutti i numeri da 1 a 9, senza ripetizioni."
 
-#: src/games/sudoku/SudokuRules.tsx:35
+#: src/games/sudoku/SudokuRules.tsx:38
 msgid "Tocca una casella vuota e poi un numero. Le caselle della stessa riga, colonna e riquadro, e i numeri uguali, si colorano per aiutarti a vedere cosa manca."
 msgstr "Tocca una casella vuota e poi un numero. Le caselle della stessa riga, colonna e riquadro, e i numeri uguali, si colorano per aiutarti a vedere cosa manca."
 
-#: src/games/sudoku/SudokuRules.tsx:36
+#: src/games/sudoku/SudokuRules.tsx:39
 msgid "Nel riquadro manca solo il 3: va nella casella vuota."
 msgstr "Nel riquadro manca solo il 3: va nella casella vuota."
 
-#: src/games/sudoku/SudokuRules.tsx:42
+#: src/games/sudoku/SudokuRules.tsx:45
 msgid "Con la <0>Matita</0> attiva i numeri diventano appunti: piccoli candidati da segnare nelle caselle vuote. Quando scrivi un numero giusto, lo stesso appunto sparisce da riga, colonna e riquadro."
 msgstr "Con la <0>Matita</0> attiva i numeri diventano appunti: piccoli candidati da segnare nelle caselle vuote. Quando scrivi un numero giusto, lo stesso appunto sparisce da riga, colonna e riquadro."
 
-#: src/games/sudoku/SudokuRules.tsx:47
+#: src/games/sudoku/SudokuRules.tsx:50
 msgid "Appunti: qui può andare il 2, il 5 o il 7."
 msgstr "Appunti: qui può andare il 2, il 5 o il 7."
 
-#: src/games/sudoku/SudokuRules.tsx:51
+#: src/games/sudoku/SudokuRules.tsx:54
 msgid "Ogni numero sbagliato resta in rosso e conta come <0>errore</0>: in <1>Facile</1> e <2>Medio</2> la partita finisce al 5° errore, in <3>Difficile</3> e <4>Master</4> già al 3°."
 msgstr "Ogni numero sbagliato resta in rosso e conta come <0>errore</0>: in <1>Facile</1> e <2>Medio</2> la partita finisce al 5° errore, in <3>Difficile</3> e <4>Master</4> già al 3°."
 
-#: src/games/sudoku/SudokuRules.tsx:56
+#: src/games/sudoku/SudokuRules.tsx:59
 msgid "L'8 c'è già nel riquadro: errore."
 msgstr "L'8 c'è già nel riquadro: errore."
 
-#: src/games/sudoku/SudokuRules.tsx:60
+#: src/games/sudoku/SudokuRules.tsx:63
 msgid "Il pulsante <0>Aiuto</0> <1/> rivela il numero giusto della casella selezionata. All'inizio è scarico: ogni riquadro 3×3 completato ti dà un aiuto."
 msgstr "Il pulsante <0>Aiuto</0> <1/> rivela il numero giusto della casella selezionata. All'inizio è scarico: ogni riquadro 3×3 completato ti dà un aiuto."
 
 #: src/games/sudoku/SudokuRules.tsx:69
-msgid "Vinci quando tutte le caselle sono giuste. Il cronometro misura quanto ci metti: il tempo migliore di ogni difficoltà resta salvato su questo dispositivo come record."
-msgstr "Vinci quando tutte le caselle sono giuste. Il cronometro misura quanto ci metti: il tempo migliore di ogni difficoltà resta salvato su questo dispositivo come record."
+msgid "Nella <0>sfida 1 contro 1 online</0> due giocatori riempiono la stessa griglia nello stesso momento, senza turni: una casella va a chi scrive per primo il numero giusto, e prende il suo colore. Errori e appunti sono di ciascuno e l'avversario non li vede. Non ci sono aiuti, e gli errori concessi sono {SUDOKU_DUEL_MAX_MISTAKES} a ogni difficoltà."
+msgstr "Nella <0>sfida 1 contro 1 online</0> due giocatori riempiono la stessa griglia nello stesso momento, senza turni: una casella va a chi scrive per primo il numero giusto, e prende il suo colore. Errori e appunti sono di ciascuno e l'avversario non li vede. Non ci sono aiuti, e gli errori concessi sono {SUDOKU_DUEL_MAX_MISTAKES} a ogni difficoltà."
 
-#: src/games/sudoku/SudokuRules.tsx:70
-msgid "Una partita interrotta resta salvata e si può continuare più tardi. È un gioco per un giocatore: le partite non danno punti in classifica, che si guadagnano solo con le missioni."
-msgstr "Una partita interrotta resta salvata e si può continuare più tardi. È un gioco per un giocatore: le partite non danno punti in classifica, che si guadagnano solo con le missioni."
+#: src/games/sudoku/SudokuRules.tsx:76
+msgid "Le caselle trovate da te e dall'avversario, in due colori."
+msgstr "Le caselle trovate da te e dall'avversario, in due colori."
+
+#: src/games/sudoku/SudokuRules.tsx:83
+msgid "Da solo vinci quando tutte le caselle sono giuste. Il cronometro misura quanto ci metti: il tempo migliore di ogni difficoltà resta salvato su questo dispositivo come record."
+msgstr "Da solo vinci quando tutte le caselle sono giuste. Il cronometro misura quanto ci metti: il tempo migliore di ogni difficoltà resta salvato su questo dispositivo come record."
+
+#: src/games/sudoku/SudokuRules.tsx:84
+msgid "Una partita interrotta resta salvata e si può continuare più tardi. Da solo le partite non danno punti in classifica, che si guadagnano solo con le missioni."
+msgstr "Una partita interrotta resta salvata e si può continuare più tardi. Da solo le partite non danno punti in classifica, che si guadagnano solo con le missioni."
+
+#: src/games/sudoku/SudokuRules.tsx:86
+msgid "<0>Sfida 1 contro 1 online</0>: quando la griglia è completa vince chi ha trovato più caselle (con lo stesso numero è pareggio), e chi arriva al {SUDOKU_DUEL_MAX_MISTAKES}° errore perde subito. Come ogni partita online, assegna punti in base alla durata e conta per le missioni."
+msgstr "<0>Sfida 1 contro 1 online</0>: quando la griglia è completa vince chi ha trovato più caselle (con lo stesso numero è pareggio), e chi arriva al {SUDOKU_DUEL_MAX_MISTAKES}° errore perde subito. Come ogni partita online, assegna punti in base alla durata e conta per le missioni."
 
 #: src/games/suspended.ts:47
 msgid "Solitario"

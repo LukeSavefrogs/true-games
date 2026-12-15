@@ -6,6 +6,9 @@
   --sudoku-thin: light-dark(#e6dcea, #3f3858);
   --sudoku-thick: light-dark(#8f84a8, #8a7fae);
   --sudoku-found: light-dark(#5a3fa0, #d9c2f7);
+  /* Duel: the cells of each seat. */
+  --sudoku-s0: var(--x);
+  --sudoku-s1: var(--o);
 }
 
 .sudoku-setup { width: min(94vw, 460px); }
@@ -17,9 +20,11 @@
 
 .sudoku-bar {
   display: flex; align-items: center; flex-wrap: wrap; gap: 0.4rem 1rem; width: 100%;
-  margin-bottom: 0; padding: 0.4rem 0.9rem; font-size: 0.95rem;
+  padding: 0.4rem 0.9rem; font-size: 0.95rem;
 }
 .sudoku-bar .with-icon { gap: 0.3rem; }
+/* Over the margin of `.card`, whatever order the stylesheets load in. */
+.sudoku-area .sudoku-bar { margin-bottom: 0; }
 .sudoku-level { font-weight: 700; }
 .sudoku-mistakes.some { color: var(--bad); }
 .sudoku-time { margin-left: auto; font-variant-numeric: tabular-nums; }
@@ -63,6 +68,9 @@
   content: ''; position: absolute; inset: 12%; border-radius: 50%;
   background: color-mix(in srgb, var(--bad) 14%, transparent);
 }
+.sudoku-cell.found.own0 { color: var(--sudoku-s0); }
+.sudoku-cell.found.own1 { color: var(--sudoku-s1); }
+.sudoku-cell.flash { animation: sudoku-flash 0.9s ease-out; }
 .sudoku-cell.shake .sudoku-value { animation: sudoku-shake 0.4s ease-in-out; }
 .sudoku-cell.glow { animation: sudoku-glow 0.9s ease-out; }
 
@@ -77,6 +85,13 @@
 @keyframes sudoku-shake {
   20%, 60% { transform: translateX(-12%); }
   40%, 80% { transform: translateX(12%); }
+}
+@keyframes sudoku-flash {
+  30% { background: color-mix(in srgb, var(--sudoku-s0) 35%, var(--sudoku-cell)); }
+}
+.sudoku-cell.own1.flash { animation-name: sudoku-flash-1; }
+@keyframes sudoku-flash-1 {
+  30% { background: color-mix(in srgb, var(--sudoku-s1) 35%, var(--sudoku-cell)); }
 }
 @keyframes sudoku-glow {
   30% { background: color-mix(in srgb, var(--mint) 70%, var(--sudoku-cell)); }
@@ -127,6 +142,21 @@
 
 .sudoku-hint { text-align: center; }
 
+/* Duel: the two players, side by side. */
+.sudoku-duel-players { display: grid; grid-template-columns: 1fr 1fr; gap: 0.5rem; width: 100%; }
+.sudoku-duel-player {
+  display: flex; flex-direction: column; gap: 0.15rem; min-width: 0; padding: 0.45rem 0.7rem;
+  border: 1px solid var(--line); border-left: 4px solid var(--sudoku-s0); border-radius: 12px;
+  background: var(--card); font-size: 0.9rem;
+}
+.sudoku-duel-player.s1 { border-left-color: var(--sudoku-s1); }
+.sudoku-duel-name { gap: 0.35rem; font-weight: 700; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }
+.sudoku-duel-found { font-variant-numeric: tabular-nums; }
+.sudoku-dot { flex: none; width: 0.7rem; height: 0.7rem; border-radius: 50%; background: var(--sudoku-s0); }
+.sudoku-dot.s1 { background: var(--sudoku-s1); }
+.rules-sudoku span.own0 { color: var(--sudoku-s0); font-weight: 400; }
+.rules-sudoku span.own1 { color: var(--sudoku-s1); font-weight: 400; }
+
 /* Rules: tiny grids. */
 .rules-sudoku {
   display: grid; grid-template-columns: repeat(var(--cols), 1.7rem);
@@ -144,5 +174,5 @@
 .rules-sudoku span.notes { font-size: 0.5rem; font-weight: 400; color: var(--muted); line-height: 1; text-align: center; }
 
 @media (prefers-reduced-motion: reduce) {
-  .sudoku-cell.shake .sudoku-value, .sudoku-cell.glow, .sudoku-badge, .sudoku-end { animation: none; }
+  .sudoku-cell.shake .sudoku-value, .sudoku-cell.glow, .sudoku-cell.flash, .sudoku-badge, .sudoku-end { animation: none; }
 }

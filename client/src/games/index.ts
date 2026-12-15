@@ -77,6 +77,7 @@ import { SolitaireRules } from './solitaire/SolitaireRules';
 import { SnakeLocal } from './snake/SnakeLocal';
 import { SnakeRules } from './snake/SnakeRules';
 import { SudokuLocal } from './sudoku/SudokuLocal';
+import { SudokuOnline } from './sudoku/SudokuOnline';
 import { SudokuRules } from './sudoku/SudokuRules';
 import { TrisLocal } from './tris/TrisLocal';
 import { TrisOnline } from './tris/TrisOnline';
@@ -359,14 +360,14 @@ const games: Entry<GameUi>[] = [
   },
   {
     id: 'sudoku',
-    solo: true,
     name: msg`Sudoku`,
     icon: Hash,
     art: sudokuArt,
     tagline: msg`Riempi la griglia con i numeri da 1 a 9, senza ripetizioni.`,
-    players: msg`1 giocatore`,
+    players: msg`1 o 2 giocatori`,
     localModes: ['solo'],
     Local: SudokuLocal,
+    Online: SudokuOnline,
     Rules: SudokuRules,
   },
   {

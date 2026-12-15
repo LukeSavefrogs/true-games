@@ -14,6 +14,9 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - **Scacchi** (chess): online, on one device or against the computer
   (three levels, no points), with the full rules, Bullet, Blitz or Rapid
   clocks and optional hints for the legal moves.
+- **Sudoku 1 vs 1 online**: two players fill the same grid at the same
+  time, each cell goes to whoever finds it first and whoever finds more
+  wins; 5 mistakes each, and the game earns points like every online one.
 - **Password recovery**: "Forgot your password?" on the login page
   emails a link, valid for 30 minutes, to choose a new password.
 - **Email confirmation**: a welcome email at registration with a link to

@@ -25,7 +25,7 @@ import { tr } from '../../i18n';
 import { SuspendedGuard } from '../../components/SuspendedGuard';
 import { reportSolo } from '../../net/solo';
 import { readSaved, SAVED_KEY, sudokuFound, store, type Saved } from './saved';
-import { SudokuBoard } from './SudokuBoard';
+import { soloGrid, SudokuBoard } from './SudokuBoard';
 import './sudoku.css';
 
 const RECORDS_KEY = 'veroplay:sudoku-records';
@@ -302,7 +302,7 @@ function SudokuGame({ level, resume, onChange }: GameProps) {
       </div>
 
       <div className="sudoku-wrap">
-        <SudokuBoard state={state} selected={selected} onSelect={setSelected} shake={shake} glow={glow} />
+        <SudokuBoard grid={soloGrid(state)} selected={selected} onSelect={setSelected} shake={shake} glow={glow} />
         {state.over && (
           <div className="sudoku-end">
             <EndScreen
