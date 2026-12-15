@@ -129,6 +129,9 @@ export function FarkleTable({ view, name, you, tagYou = false, controls, onMove,
 
   // The dice to draw: rolling, the ones to choose from, those of a farkle.
   const shown = rolling ? tumble : picking || farkled ? view.dice : [];
+  // Before a roll the tray itself is the button: tap the dice to roll them.
+  const toRoll = view.phase === 'roll' && !over && !rolling;
+  const canRoll = toRoll && mine;
 
   return (
     <div className="fk-table">
@@ -185,20 +188,37 @@ export function FarkleTable({ view, name, you, tagYou = false, controls, onMove,
             ))}
           </div>
 
-          <div className={`fk-tray ${farkled ? 'farkle' : ''}`}>
-            {shown.map((v, i) => (
-              <Die
-                key={i}
-                value={v}
-                rolling={rolling}
-                selected={picks.includes(i)}
-                useful={useful.has(i)}
-                disabled={!mine || !picking || rolling || !useful.has(i)}
-                onToggle={() => toggle(i)}
-              />
-            ))}
-            {!shown.length && <p className="hint">{over ? '' : t`I dadi aspettano il lancio`}</p>}
-          </div>
+          {toRoll ? (
+            <div className="fk-roll-wrap">
+              <button
+                className={`fk-tray fk-roll ${farkled ? 'farkle' : ''} ${canRoll ? 'ready' : ''} ${shown.length ? '' : 'idle'}`}
+                disabled={!canRoll}
+                onClick={() => onMove({ type: 'roll' })}
+                aria-label={canRoll ? t`Tira i dadi` : t`I dadi aspettano il lancio`}
+              >
+                {(shown.length ? shown : Array<number>(FARKLE_DICE).fill(1)).map((v, i) => (
+                  <DieFace key={i} value={v} />
+                ))}
+              </button>
+              <p className={`fk-roll-hint ${canRoll ? '' : 'off'}`} aria-hidden="true">
+                {t`Tocca i dadi per tirarli`}
+              </p>
+            </div>
+          ) : (
+            <div className={`fk-tray ${farkled ? 'farkle' : ''}`}>
+              {shown.map((v, i) => (
+                <Die
+                  key={i}
+                  value={v}
+                  rolling={rolling}
+                  selected={picks.includes(i)}
+                  useful={useful.has(i)}
+                  disabled={!mine || !picking || rolling || !useful.has(i)}
+                  onToggle={() => toggle(i)}
+                />
+              ))}
+            </div>
+          )}
 
           {picking && !rolling && (
             <p className={`fk-pick ${picks.length && !score ? 'fk-bad' : ''}`}>
@@ -212,25 +232,17 @@ export function FarkleTable({ view, name, you, tagYou = false, controls, onMove,
             </p>
           )}
 
-          {mine && !over && (
+          {mine && picking && (
             <div className="fk-actions">
-              {view.phase === 'roll' ? (
-                <button className="btn primary" onClick={() => onMove({ type: 'roll' })}>
-                  <Dices size={18} /> {t`Tira i dadi`}
-                </button>
-              ) : (
-                <>
-                  <button className="btn" disabled={!score} onClick={() => keep('roll')}>
-                    {left === 0 ? <Flame size={18} /> : <RotateCcw size={18} />}{' '}
-                    {left === 0
-                      ? t`Hot Dice: rilancia 6 dadi`
-                      : plural(left, { one: 'Rilancia # dado', other: 'Rilancia # dadi' })}
-                  </button>
-                  <button className="btn primary" disabled={!canBank} onClick={() => keep('bank')}>
-                    <PiggyBank size={18} /> {t`Metti in banca ${ph({ p: formatPoints(score ? total : view.turnPoints) })}`}
-                  </button>
-                </>
-              )}
+              <button className="btn" disabled={!score} onClick={() => keep('roll')}>
+                {left === 0 ? <Flame size={18} /> : <RotateCcw size={18} />}{' '}
+                {left === 0
+                  ? t`Hot Dice: rilancia 6 dadi`
+                  : plural(left, { one: 'Rilancia # dado', other: 'Rilancia # dadi' })}
+              </button>
+              <button className="btn primary" disabled={!canBank} onClick={() => keep('bank')}>
+                <PiggyBank size={18} /> {t`Metti in banca ${ph({ p: formatPoints(score ? total : view.turnPoints) })}`}
+              </button>
             </div>
           )}
           {mine && picking && score && !canBank && (
