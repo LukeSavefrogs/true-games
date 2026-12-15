@@ -42,6 +42,11 @@ e questo progetto segue il [Versionamento Semantico](https://semver.org/lang/it/
 - **Al meglio di 3** in Briscola e Rubamazzo: prima della partita scegli
   una mano secca o una sfida vinta da chi vince per primo 2 mani (una
   mano pari non conta).
+- **Ludo**: il dado sta sotto il tabellone, a portata di pollice, e
+  mostra chiaramente quando puoi toccarlo per tirare.
+- **Farkle**: si tira toccando i dadi, al posto di un pulsante a parte.
+- **Aggiornamenti**: una nuova versione aspetta, fino a 30 minuti, che in
+  partita online ci siano pochi giocatori.
 
 ## [0.3.0] - 2026-12-15
 

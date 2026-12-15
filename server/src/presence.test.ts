@@ -71,3 +71,18 @@ describe('presence of games on the device', () => {
     expect(presence.status('a')).toBe('playing');
   });
 });
+
+describe('presence list', () => {
+  it('lists the players online with their status', () => {
+    const presence = new Presence((id) => id === 'b', () => {});
+    presence.connect('a', 's1');
+    presence.connect('b', 's2');
+    presence.connect('c', 's3');
+    presence.setLocal('c', 's3', true);
+    presence.disconnect('a', 's1');
+    expect(presence.list()).toEqual([
+      { id: 'b', status: 'playing' },
+      { id: 'c', status: 'playingLocal' },
+    ]);
+  });
+});

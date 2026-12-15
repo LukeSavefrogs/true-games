@@ -7,6 +7,15 @@ on:
     # Published as a full release, or a pre-release promoted to one.
     types: [released]
   workflow_dispatch:
+    inputs:
+      force:
+        description: Deploy at once, even with players in an online game
+        type: boolean
+        default: false
+      max_users_playing:
+        description: Most players in an online game to deploy (empty = MAX_USERS_PLAYING variable, else 3)
+        type: string
+        default: ''
 
 permissions: {}
 
@@ -21,7 +30,46 @@ jobs:
     runs-on: ubuntu-latest
     # The hook URL is a secret of this environment, restricted to main and tags.
     environment: production
+    # Up to 30 minutes waiting for players, plus the deploy itself.
+    timeout-minutes: 40
     steps:
+      # Waits until few players are in an online game (see docs/en/online-players.md).
+      # Skipped, with a warning, until APP_URL is set.
+      - name: Wait until few players are in an online game
+        if: ${{ !inputs.force }}
+        env:
+          APP_URL: ${{ vars.APP_URL }}
+          MAX_USERS_PLAYING: ${{ inputs.max_users_playing || vars.MAX_USERS_PLAYING || '3' }}
+        run: |
+          if [ -z "$APP_URL" ]; then
+            echo "::warning::Not checking players in an online game: set the APP_URL variable of the production environment."
+            exit 0
+          fi
+          case "$MAX_USERS_PLAYING" in ''|*[!0-9]*) echo "::error::MAX_USERS_PLAYING must be a whole number, not \"$MAX_USERS_PLAYING\"."; exit 1 ;; esac
+          for i in $(seq 1 30); do
+            # The first request may wake the sleeping server (about a minute).
+            type=$(curl -fsS --retry 3 --max-time 120 -o online.json -w '%{content_type}' "${APP_URL%/}/api/online") || {
+              echo "::error::The site didn't answer on /api/online: check APP_URL."
+              exit 1
+            }
+            # A version older than /api/online answers with the app's page: nothing to check yet.
+            case "$type" in text/html*)
+              echo "::warning::The running version has no /api/online yet: deploying without checking."
+              exit 0 ;;
+            esac
+            n=$(jq -e .counts.playing online.json) || {
+              echo "::error::/api/online didn't answer with the counts: check APP_URL."
+              exit 1
+            }
+            if [ "$n" -le "$MAX_USERS_PLAYING" ]; then
+              echo "$n players in an online game (at most $MAX_USERS_PLAYING): deploying."
+              exit 0
+            fi
+            echo "$n players in an online game (more than $MAX_USERS_PLAYING): checking again in a minute ($i/30)."
+            sleep 60
+          done
+          echo "::error::Still $n players in an online game after 30 minutes: run the workflow again later, or with force."
+          exit 1
       - name: Trigger the Render deploy hook
         env:
           HOOK: ${{ secrets.RENDER_DEPLOY_HOOK_URL }}

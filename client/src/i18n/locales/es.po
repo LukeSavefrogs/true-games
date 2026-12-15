@@ -177,8 +177,8 @@ msgstr "No puedes añadirte a ti mismo"
 
 #. js-lingui-explicit-id
 #: ../server/src/db.ts:573
-#: ../server/src/index.ts:510
-#: ../server/src/index.ts:532
+#: ../server/src/index.ts:514
+#: ../server/src/index.ts:536
 msgid "Giocatore non trovato"
 msgstr "Jugador no encontrado"
 
@@ -198,109 +198,109 @@ msgid "Hai raggiunto il limite di amici"
 msgstr "Has alcanzado el límite de amigos"
 
 #. js-lingui-explicit-id
-#: ../server/src/index.ts:256
+#: ../server/src/index.ts:260
 msgid "\"{name}\" è il nome di un account: accedi o scegli un altro nome"
 msgstr "\"{name}\" es el nombre de una cuenta: inicia sesión o elige otro nombre"
 
 #. js-lingui-explicit-id
-#: ../server/src/index.ts:383
-#: ../server/src/index.ts:392
-#: ../server/src/index.ts:400
+#: ../server/src/index.ts:387
+#: ../server/src/index.ts:396
+#: ../server/src/index.ts:404
 msgid "Classifica non disponibile"
 msgstr "Clasificación no disponible"
 
 #. js-lingui-explicit-id
-#: ../server/src/index.ts:409
+#: ../server/src/index.ts:413
 msgid "Statistiche non disponibili"
 msgstr "Estadísticas no disponibles"
 
 #. js-lingui-explicit-id
-#: ../server/src/index.ts:419
+#: ../server/src/index.ts:423
 msgid "Missioni non disponibili"
 msgstr "Misiones no disponibles"
 
 #. js-lingui-explicit-id
-#: ../server/src/index.ts:425
+#: ../server/src/index.ts:429
 msgid "Partita non valida"
 msgstr "Partida no válida"
 
 #. js-lingui-explicit-id
-#: ../server/src/index.ts:427
+#: ../server/src/index.ts:431
 msgid "Troppe partite inviate, riprova più tardi"
 msgstr "Demasiadas partidas enviadas, inténtalo más tarde"
 
 #. js-lingui-explicit-id
-#: ../server/src/index.ts:443
+#: ../server/src/index.ts:447
 msgid "Partita non salvata"
 msgstr "Partida no guardada"
 
 #. js-lingui-explicit-id
-#: ../server/src/index.ts:458
+#: ../server/src/index.ts:462
 msgid "Preferiti non disponibili"
 msgstr "Favoritos no disponibles"
 
 #. js-lingui-explicit-id
-#: ../server/src/index.ts:463
+#: ../server/src/index.ts:467
 msgid "Gioco non valido"
 msgstr "Juego no válido"
 
 #. js-lingui-explicit-id
-#: ../server/src/index.ts:469
+#: ../server/src/index.ts:473
 msgid "Preferito non salvato, riprova"
 msgstr "Favorito no guardado, inténtalo de nuevo"
 
 #. js-lingui-explicit-id
-#: ../server/src/index.ts:478
+#: ../server/src/index.ts:482
 msgid "Accedi per avere degli amici"
 msgstr "Inicia sesión para tener amigos"
 
 #. js-lingui-explicit-id
-#: ../server/src/index.ts:493
+#: ../server/src/index.ts:497
 msgid "Amici non disponibili"
 msgstr "Amigos no disponibles"
 
 #. js-lingui-explicit-id
-#: ../server/src/index.ts:501
+#: ../server/src/index.ts:505
 msgid "Ricerca non disponibile"
 msgstr "Búsqueda no disponible"
 
 #. js-lingui-explicit-id
-#: ../server/src/index.ts:508
+#: ../server/src/index.ts:512
 msgid "Richiesta non inviata, riprova"
 msgstr "Solicitud no enviada, inténtalo de nuevo"
 
 #. js-lingui-explicit-id
-#: ../server/src/index.ts:519
+#: ../server/src/index.ts:523
 msgid "Risposta non salvata, riprova"
 msgstr "Respuesta no guardada, inténtalo de nuevo"
 
 #. js-lingui-explicit-id
-#: ../server/src/index.ts:522
+#: ../server/src/index.ts:526
 msgid "Richiesta non trovata"
 msgstr "Solicitud no encontrada"
 
 #. js-lingui-explicit-id
-#: ../server/src/index.ts:530
+#: ../server/src/index.ts:534
 msgid "Amico non rimosso, riprova"
 msgstr "Amigo no eliminado, inténtalo de nuevo"
 
 #. js-lingui-explicit-id
-#: ../server/src/index.ts:540
+#: ../server/src/index.ts:544
 msgid "Invito non inviato, riprova"
 msgstr "Invitación no enviada, inténtalo de nuevo"
 
 #. js-lingui-explicit-id
-#: ../server/src/index.ts:542
+#: ../server/src/index.ts:546
 msgid "Puoi invitare solo i tuoi amici"
 msgstr "Solo puedes invitar a tus amigos"
 
 #. js-lingui-explicit-id
-#: ../server/src/index.ts:544
+#: ../server/src/index.ts:548
 msgid "Il tuo amico non è online"
 msgstr "Tu amigo no está en línea"
 
 #. js-lingui-explicit-id
-#: ../server/src/index.ts:545
+#: ../server/src/index.ts:549
 msgid "Il tuo amico sta già giocando"
 msgstr "Tu amigo ya está jugando"
 
@@ -2623,7 +2623,7 @@ msgstr "Continuar"
 #: src/components/OutcomeTitle.tsx:9
 #: src/games/briscola/BriscolaTable.tsx:95
 #: src/games/kaboo/KabooTable.tsx:205
-#: src/games/ludo/LudoTable.tsx:66
+#: src/games/ludo/LudoTable.tsx:67
 #: src/games/oca/OcaTable.tsx:80
 #: src/games/scartino/ScartinoTable.tsx:103
 #: src/games/tris/TrisLocal.tsx:66
@@ -3383,7 +3383,7 @@ msgstr "Empezar"
 #: src/games/kaboo/KabooTable.tsx:90
 #: src/games/kaboo/KabooTable.tsx:271
 #: src/games/ludo/LudoLocal.tsx:52
-#: src/games/ludo/LudoTable.tsx:90
+#: src/games/ludo/LudoTable.tsx:93
 #: src/games/memory/MemoryLocal.tsx:83
 #: src/games/oca/OcaLocal.tsx:50
 #: src/games/oca/OcaTable.tsx:115
@@ -3931,7 +3931,7 @@ msgid "Avete vinto!"
 msgstr "¡Habéis ganado!"
 
 #: src/games/briscola/BriscolaTable.tsx:96
-#: src/games/ludo/LudoTable.tsx:66
+#: src/games/ludo/LudoTable.tsx:67
 #: src/games/oca/OcaTable.tsx:80
 #: src/games/scartino/ScartinoTable.tsx:103
 #: src/games/tris/TrisLocal.tsx:66
@@ -3953,7 +3953,7 @@ msgstr "{name} se lleva la baza"
 #: src/games/briscola/BriscolaTable.tsx:101
 #: src/games/farkle/FarkleTable.tsx:127
 #: src/games/kaboo/KabooTable.tsx:214
-#: src/games/ludo/LudoTable.tsx:76
+#: src/games/ludo/LudoTable.tsx:77
 #: src/games/oca/OcaTable.tsx:91
 #: src/games/rubamazzo/RubamazzoTable.tsx:162
 #: src/games/scartino/ScartinoTable.tsx:114
@@ -3967,7 +3967,7 @@ msgstr "{name}: juega una carta"
 
 #: src/games/briscola/BriscolaTable.tsx:123
 #: src/games/kaboo/KabooTable.tsx:271
-#: src/games/ludo/LudoTable.tsx:90
+#: src/games/ludo/LudoTable.tsx:93
 #: src/games/oca/OcaTable.tsx:125
 #: src/games/scartino/ScartinoTable.tsx:157
 #: src/games/tris/TrisOnline.tsx:21
@@ -4893,76 +4893,84 @@ msgid "scegli i dadi da mettere da parte"
 msgstr "elige los dados que apartar"
 
 #: src/games/farkle/FarkleTable.tsx:124
-#: src/games/ludo/LudoTable.tsx:73
+#: src/games/ludo/LudoTable.tsx:74
 msgid "Tocca a te: {action}"
 msgstr "Te toca: {action}"
 
 #: src/games/farkle/FarkleTable.tsx:126
-#: src/games/ludo/LudoTable.tsx:75
+#: src/games/ludo/LudoTable.tsx:76
 msgid "{name}: {action}"
 msgstr "{name}: {action}"
 
-#: src/games/farkle/FarkleTable.tsx:147
+#: src/games/farkle/FarkleTable.tsx:150
 msgid "Traguardo!"
 msgstr "¡Meta!"
 
-#: src/games/farkle/FarkleTable.tsx:153
+#: src/games/farkle/FarkleTable.tsx:156
 msgid "Traguardo: {target} punti · per entrare servono {entry} punti in un turno"
 msgstr "Meta: {target} puntos · para entrar hacen falta {entry} puntos en un turno"
 
-#: src/games/farkle/FarkleTable.tsx:154
+#: src/games/farkle/FarkleTable.tsx:157
 msgid "Traguardo: {target} punti"
 msgstr "Meta: {target} puntos"
 
-#: src/games/farkle/FarkleTable.tsx:159
+#: src/games/farkle/FarkleTable.tsx:162
 msgid "Turno finale: {name} ha raggiunto il traguardo, gli altri hanno un ultimo turno"
 msgstr "Ronda final: {name} ha alcanzado la meta, los demás tienen un último turno"
 
-#: src/games/farkle/FarkleTable.tsx:165
+#: src/games/farkle/FarkleTable.tsx:168
 msgid "Tempo per la scelta"
 msgstr "Tiempo para elegir"
 
-#: src/games/farkle/FarkleTable.tsx:174
+#: src/games/farkle/FarkleTable.tsx:177
 msgid "Dadi messi da parte"
 msgstr "Dados apartados"
 
-#: src/games/farkle/FarkleTable.tsx:176
+#: src/games/farkle/FarkleTable.tsx:179
 msgid "Punti del turno"
 msgstr "Puntos del turno"
 
-#: src/games/farkle/FarkleTable.tsx:200
-msgid "I dadi aspettano il lancio"
-msgstr "Los dados esperan la tirada"
-
-#: src/games/farkle/FarkleTable.tsx:207
-msgid "Tocca i dadi che fanno punti per metterli da parte"
-msgstr "Toca los dados que puntúan para apartarlos"
-
-#: src/games/farkle/FarkleTable.tsx:210
-msgid "Selezionati: +{p} · turno: {total}"
-msgstr "Seleccionados: +{p} · turno: {total}"
-
-#: src/games/farkle/FarkleTable.tsx:211
-msgid "Ogni dado messo da parte deve fare punti"
-msgstr "Cada dado apartado debe puntuar"
-
-#: src/games/farkle/FarkleTable.tsx:219
+#: src/games/farkle/FarkleTable.tsx:197
 msgid "Tira i dadi"
 msgstr "Tira los dados"
 
-#: src/games/farkle/FarkleTable.tsx:226
+#: src/games/farkle/FarkleTable.tsx:197
+msgid "I dadi aspettano il lancio"
+msgstr "Los dados esperan la tirada"
+
+#: src/games/farkle/FarkleTable.tsx:197
+msgid "Farkle: {dice}"
+msgstr "Farkle: {dice}"
+
+#: src/games/farkle/FarkleTable.tsx:204
+msgid "Tocca i dadi per tirarli"
+msgstr "Toca los dados para tirarlos"
+
+#: src/games/farkle/FarkleTable.tsx:227
+msgid "Tocca i dadi che fanno punti per metterli da parte"
+msgstr "Toca los dados que puntúan para apartarlos"
+
+#: src/games/farkle/FarkleTable.tsx:230
+msgid "Selezionati: +{p} · turno: {total}"
+msgstr "Seleccionados: +{p} · turno: {total}"
+
+#: src/games/farkle/FarkleTable.tsx:231
+msgid "Ogni dado messo da parte deve fare punti"
+msgstr "Cada dado apartado debe puntuar"
+
+#: src/games/farkle/FarkleTable.tsx:240
 msgid "Hot Dice: rilancia 6 dadi"
 msgstr "Hot Dice: tira 6 dados"
 
-#: src/games/farkle/FarkleTable.tsx:227
+#: src/games/farkle/FarkleTable.tsx:241
 msgid "{left, plural, one {Rilancia # dado} other {Rilancia # dadi}}"
 msgstr "{left, plural, one {Tira # dado} other {Tira # dados}}"
 
-#: src/games/farkle/FarkleTable.tsx:230
+#: src/games/farkle/FarkleTable.tsx:244
 msgid "Metti in banca {p}"
 msgstr "Guardar {p}"
 
-#: src/games/farkle/FarkleTable.tsx:239
+#: src/games/farkle/FarkleTable.tsx:251
 msgid "Per entrare in gioco servono almeno {entry} punti in un turno"
 msgstr "Para entrar en juego necesitas al menos {entry} puntos en un turno"
 
@@ -5864,15 +5872,15 @@ msgstr "Mano"
 msgid "Totale"
 msgstr "Total"
 
-#: src/games/ludo/LudoBoard.tsx:130
+#: src/games/ludo/LudoBoard.tsx:131
 msgid "Pedina {n} {color}"
 msgstr "Ficha {n} ({color})"
 
-#: src/games/ludo/LudoBoard.tsx:185
+#: src/games/ludo/LudoBoard.tsx:186
 msgid "Tira il dado"
 msgstr "Tira el dado"
 
-#: src/games/ludo/LudoBoard.tsx:185
+#: src/games/ludo/LudoBoard.tsx:186
 msgid "Dado: {n}"
 msgstr "Dado: {n}"
 
@@ -5916,73 +5924,77 @@ msgstr "Si ninguna ficha puede moverse, pierdes el turno (con un 6 vuelves a tir
 msgid "Vince chi porta a casa per primo tutte le sue pedine."
 msgstr "Gana quien lleva primero todas sus fichas a casa."
 
-#: src/games/ludo/LudoTable.tsx:37
+#: src/games/ludo/LudoTable.tsx:38
 msgid "Hai fatto {value}: nessuna mossa possibile, ritira!"
 msgstr "Has sacado {value}: ningún movimiento posible, ¡vuelve a tirar!"
 
-#: src/games/ludo/LudoTable.tsx:38
+#: src/games/ludo/LudoTable.tsx:39
 msgid "{name} ha fatto {value}: nessuna mossa possibile, ritira!"
 msgstr "{name} ha sacado {value}: ningún movimiento posible, ¡vuelve a tirar!"
 
-#: src/games/ludo/LudoTable.tsx:41
+#: src/games/ludo/LudoTable.tsx:42
 msgid "Hai fatto {value}: nessuna mossa possibile"
 msgstr "Has sacado {value}: ningún movimiento posible"
 
-#: src/games/ludo/LudoTable.tsx:42
+#: src/games/ludo/LudoTable.tsx:43
 msgid "{name} ha fatto {value}: nessuna mossa possibile"
 msgstr "{name} ha sacado {value}: ningún movimiento posible"
 
-#: src/games/ludo/LudoTable.tsx:46
+#: src/games/ludo/LudoTable.tsx:47
 msgid "Tre 6 di fila: perdi il turno"
 msgstr "Tres 6 seguidos: pierdes el turno"
 
-#: src/games/ludo/LudoTable.tsx:46
+#: src/games/ludo/LudoTable.tsx:47
 msgid "Tre 6 di fila: {name} perde il turno"
 msgstr "Tres 6 seguidos: {name} pierde el turno"
 
-#: src/games/ludo/LudoTable.tsx:49
+#: src/games/ludo/LudoTable.tsx:50
 msgid "Hai mangiato una pedina!"
 msgstr "¡Has comido una ficha!"
 
-#: src/games/ludo/LudoTable.tsx:49
+#: src/games/ludo/LudoTable.tsx:50
 msgid "{name} ha mangiato una pedina!"
 msgstr "¡{name} ha comido una ficha!"
 
-#: src/games/ludo/LudoTable.tsx:52
+#: src/games/ludo/LudoTable.tsx:53
 msgid "Una tua pedina è arrivata a casa"
 msgstr "Una de tus fichas ha llegado a casa"
 
-#: src/games/ludo/LudoTable.tsx:52
+#: src/games/ludo/LudoTable.tsx:53
 msgid "Una pedina di {name} è arrivata a casa"
 msgstr "Una ficha de {name} ha llegado a casa"
 
-#: src/games/ludo/LudoTable.tsx:55
+#: src/games/ludo/LudoTable.tsx:56
 msgid "Esci dalla base"
 msgstr "Sales de la base"
 
-#: src/games/ludo/LudoTable.tsx:55
+#: src/games/ludo/LudoTable.tsx:56
 msgid "{name} esce dalla base"
 msgstr "{name} sale de la base"
 
-#: src/games/ludo/LudoTable.tsx:59
+#: src/games/ludo/LudoTable.tsx:60
 msgid "Hai fatto 6: ritira!"
 msgstr "Has sacado un 6: ¡vuelve a tirar!"
 
-#: src/games/ludo/LudoTable.tsx:59
+#: src/games/ludo/LudoTable.tsx:60
 msgid "{name} ha fatto 6: ritira!"
 msgstr "{name} ha sacado un 6: ¡vuelve a tirar!"
 
-#: src/games/ludo/LudoTable.tsx:68
+#: src/games/ludo/LudoTable.tsx:69
 msgid "Il dado gira…"
 msgstr "El dado está girando…"
 
-#: src/games/ludo/LudoTable.tsx:71
+#: src/games/ludo/LudoTable.tsx:72
 msgid "tira il dado"
 msgstr "tira el dado"
 
-#: src/games/ludo/LudoTable.tsx:71
+#: src/games/ludo/LudoTable.tsx:72
 msgid "scegli una pedina"
 msgstr "elige una ficha"
+
+#: src/games/ludo/LudoTable.tsx:113
+msgid "Tocca il dado per tirare"
+msgstr "Toca el dado para tirar"
 
 #: src/games/ludo/geometry.ts:8
 msgid "Rosso"
