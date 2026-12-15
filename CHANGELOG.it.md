@@ -14,6 +14,8 @@ e questo progetto segue il [Versionamento Semantico](https://semver.org/lang/it/
 - **Recupero password**: "Password dimenticata?" nella pagina di accesso
   manda per email un link, valido 30 minuti, per scegliere una nuova
   password.
+- **Conferma email**: un'email di benvenuto alla registrazione con un link
+  per confermare l'indirizzo; il profilo mostra se è confermato.
 
 ## [0.3.0] - 2026-12-15
 
