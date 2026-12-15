@@ -632,6 +632,7 @@ msgstr "Acquerello"
 #: ../shared/src/games/domino.ts:308
 #: ../shared/src/games/farkle.ts:284
 #: ../shared/src/games/forza4.ts:248
+#: ../shared/src/games/habanero.ts:389
 #: ../shared/src/games/hangman.ts:248
 #: ../shared/src/games/kaboo.ts:353
 #: ../shared/src/games/ludo.ts:111
@@ -670,6 +671,8 @@ msgstr "Non sei in questa partita"
 #: ../shared/src/games/farkle.ts:286
 #: ../shared/src/games/farkle.ts:292
 #: ../shared/src/games/forza4.ts:254
+#: ../shared/src/games/habanero.ts:393
+#: ../shared/src/games/habanero.ts:437
 #: ../shared/src/games/hangman.ts:256
 #: ../shared/src/games/kaboo.ts:356
 #: ../shared/src/games/kaboo.ts:433
@@ -729,6 +732,7 @@ msgstr "Mappa"
 #: ../shared/src/games/domino.ts:40
 #: ../shared/src/games/farkle.ts:32
 #: ../shared/src/games/forza4.ts:41
+#: ../shared/src/games/habanero.ts:62
 #: ../shared/src/games/hangman.ts:48
 #: ../shared/src/games/kaboo.ts:64
 #: ../shared/src/games/memory.ts:57
@@ -742,6 +746,7 @@ msgstr "Tempo"
 #: ../shared/src/games/domino.ts:43
 #: ../shared/src/games/farkle.ts:35
 #: ../shared/src/games/forza4.ts:44
+#: ../shared/src/games/habanero.ts:65
 #: ../shared/src/games/hangman.ts:52
 #: ../shared/src/games/kaboo.ts:67
 #: ../shared/src/games/memory.ts:60
@@ -802,6 +807,7 @@ msgstr "Posizione delle navi non valida"
 #: ../shared/src/games/domino.ts:309
 #: ../shared/src/games/farkle.ts:285
 #: ../shared/src/games/forza4.ts:249
+#: ../shared/src/games/habanero.ts:405
 #: ../shared/src/games/kaboo.ts:380
 #: ../shared/src/games/ludo.ts:112
 #: ../shared/src/games/memory.ts:198
@@ -849,6 +855,8 @@ msgstr "Carta non valida"
 
 #. js-lingui-explicit-id
 #: ../shared/src/games/briscola.ts:155
+#: ../shared/src/games/habanero.ts:399
+#: ../shared/src/games/habanero.ts:410
 #: ../shared/src/games/rubamazzo.ts:196
 #: ../shared/src/games/scartino.ts:357
 #: ../shared/src/games/scartino.ts:385
@@ -1109,6 +1117,75 @@ msgid "Colonna piena"
 msgstr "Colonna piena"
 
 #. js-lingui-explicit-id
+#: ../shared/src/games/habanero.ts:66
+#: ../shared/src/games/kaboo.ts:69
+msgid "A tempo: 20 secondi per mossa"
+msgstr "A tempo: 20 secondi per mossa"
+
+#. js-lingui-explicit-id
+#: ../shared/src/games/habanero.ts:67
+msgid "A tempo: 40 secondi per mossa"
+msgstr "A tempo: 40 secondi per mossa"
+
+#. js-lingui-explicit-id
+#: ../shared/src/games/habanero.ts:391
+#: ../shared/src/games/kaboo.ts:355
+#: ../shared/src/games/scartino.ts:335
+msgid "Non partecipi a questa partita"
+msgstr "Non partecipi a questa partita"
+
+#. js-lingui-explicit-id
+#: ../shared/src/games/habanero.ts:392
+msgid "Sei fuori dalla partita"
+msgstr "Sei fuori dalla partita"
+
+#. js-lingui-explicit-id
+#: ../shared/src/games/habanero.ts:400
+msgid "Non c’è niente da annullare"
+msgstr "Non c’è niente da annullare"
+
+#. js-lingui-explicit-id
+#: ../shared/src/games/habanero.ts:401
+msgid "Non puoi annullare la tua stessa carta"
+msgstr "Non puoi annullare la tua stessa carta"
+
+#. js-lingui-explicit-id
+#: ../shared/src/games/habanero.ts:408
+#: ../shared/src/games/habanero.ts:421
+msgid "Aspetta che la carta giocata faccia effetto"
+msgstr "Aspetta che la carta giocata faccia effetto"
+
+#. js-lingui-explicit-id
+#: ../shared/src/games/habanero.ts:411
+msgid "Questa carta non si gioca così"
+msgstr "Questa carta non si gioca così"
+
+#. js-lingui-explicit-id
+#: ../shared/src/games/habanero.ts:414
+msgid "Scegli un avversario con delle carte"
+msgstr "Scegli un avversario con delle carte"
+
+#. js-lingui-explicit-id
+#: ../shared/src/games/habanero.ts:424
+msgid "Non puoi riordinare il mazzo adesso"
+msgstr "Non puoi riordinare il mazzo adesso"
+
+#. js-lingui-explicit-id
+#: ../shared/src/games/habanero.ts:428
+msgid "Ordine non valido"
+msgstr "Ordine non valido"
+
+#. js-lingui-explicit-id
+#: ../shared/src/games/habanero.ts:433
+msgid "Non hai un Habanero da rimettere nel mazzo"
+msgstr "Non hai un Habanero da rimettere nel mazzo"
+
+#. js-lingui-explicit-id
+#: ../shared/src/games/habanero.ts:434
+msgid "Posizione non valida"
+msgstr "Posizione non valida"
+
+#. js-lingui-explicit-id
 #: ../shared/src/games/hangman.ts:21
 msgid "Tutte"
 msgstr "Tutte"
@@ -1238,11 +1315,6 @@ msgid "Lettera già usata"
 msgstr "Lettera già usata"
 
 #. js-lingui-explicit-id
-#: ../shared/src/games/kaboo.ts:69
-msgid "A tempo: 20 secondi per mossa"
-msgstr "A tempo: 20 secondi per mossa"
-
-#. js-lingui-explicit-id
 #: ../shared/src/games/kaboo.ts:75
 msgid "Re nero"
 msgstr "Re nero"
@@ -1256,12 +1328,6 @@ msgstr "Senza potere"
 #: ../shared/src/games/kaboo.ts:79
 msgid "Guarda una carta e scambia"
 msgstr "Guarda una carta e scambia"
-
-#. js-lingui-explicit-id
-#: ../shared/src/games/kaboo.ts:355
-#: ../shared/src/games/scartino.ts:335
-msgid "Non partecipi a questa partita"
-msgstr "Non partecipi a questa partita"
 
 #. js-lingui-explicit-id
 #: ../shared/src/games/kaboo.ts:362
@@ -2270,6 +2336,7 @@ msgstr "Sfida {name}"
 #: src/components/RulesButton.tsx:34
 #: src/games/2048/Tutorial2048.tsx:127
 #: src/games/domino/DominoTable.tsx:343
+#: src/games/habanero/HabaneroTable.tsx:406
 #: src/games/scopa/ScopaTable.tsx:348
 #: src/games/snake/SnakeCollection.tsx:82
 msgid "Chiudi"
@@ -2518,6 +2585,7 @@ msgstr "Continua"
 
 #: src/components/OutcomeTitle.tsx:9
 #: src/games/briscola/BriscolaTable.tsx:69
+#: src/games/habanero/HabaneroTable.tsx:194
 #: src/games/kaboo/KabooTable.tsx:205
 #: src/games/ludo/LudoTable.tsx:66
 #: src/games/scartino/ScartinoTable.tsx:103
@@ -2804,6 +2872,7 @@ msgstr "{n, plural, one {mangia # frutto in una partita} other {mangia # frutti 
 #: src/components/missionRules.ts:33
 #: src/components/missionRules.ts:38
 #: src/games/airhockey/AirHockeyLocal.tsx:23
+#: src/games/habanero/HabaneroLocal.tsx:24
 #: src/games/kaboo/KabooLocal.tsx:25
 #: src/games/snake/SnakeCollection.tsx:18
 #: src/games/snake/SnakeLocal.tsx:39
@@ -2815,6 +2884,7 @@ msgstr "Facile"
 #: src/components/missionRules.ts:33
 #: src/components/missionRules.ts:38
 #: src/games/airhockey/AirHockeyLocal.tsx:24
+#: src/games/habanero/HabaneroLocal.tsx:24
 #: src/games/kaboo/KabooLocal.tsx:25
 #: src/games/snake/SnakeCollection.tsx:19
 #: src/games/snake/SnakeLocal.tsx:40
@@ -2826,6 +2896,7 @@ msgstr "Medio"
 #: src/components/missionRules.ts:33
 #: src/components/missionRules.ts:38
 #: src/games/airhockey/AirHockeyLocal.tsx:25
+#: src/games/habanero/HabaneroLocal.tsx:24
 #: src/games/kaboo/KabooLocal.tsx:25
 #: src/games/snake/SnakeCollection.tsx:20
 #: src/games/snake/SnakeLocal.tsx:41
@@ -3143,6 +3214,7 @@ msgstr "Gioca"
 #: src/games/domino/DominoLocal.tsx:36
 #: src/games/farkle/FarkleLocal.tsx:48
 #: src/games/forza4/Forza4Local.tsx:46
+#: src/games/habanero/HabaneroLocal.tsx:42
 #: src/games/hangman/HangmanLocal.tsx:34
 #: src/games/kaboo/KabooLocal.tsx:42
 #: src/games/memory/MemoryLocal.tsx:51
@@ -3156,6 +3228,7 @@ msgstr "Allenamento contro il computer"
 #: src/games/dama/DamaLocal.tsx:50
 #: src/games/farkle/FarkleLocal.tsx:57
 #: src/games/forza4/Forza4Local.tsx:48
+#: src/games/habanero/HabaneroLocal.tsx:44
 #: src/games/kaboo/KabooLocal.tsx:44
 #: src/games/memory/MemoryLocal.tsx:53
 #: src/games/sudoku/SudokuLocal.tsx:100
@@ -3190,6 +3263,9 @@ msgstr "Inizia"
 #: src/games/domino/DominoLocal.tsx:72
 #: src/games/farkle/FarkleLocal.tsx:90
 #: src/games/forza4/Forza4Local.tsx:78
+#: src/games/habanero/HabaneroLocal.tsx:92
+#: src/games/habanero/HabaneroTable.tsx:51
+#: src/games/habanero/HabaneroTable.tsx:246
 #: src/games/kaboo/KabooLocal.tsx:90
 #: src/games/kaboo/KabooTable.tsx:90
 #: src/games/kaboo/KabooTable.tsx:271
@@ -3210,6 +3286,7 @@ msgid "Tu"
 msgstr "Tu"
 
 #: src/games/airhockey/AirHockeyLocal.tsx:107
+#: src/games/habanero/HabaneroLocal.tsx:154
 #: src/games/hangman/HangmanLocal.tsx:86
 #: src/games/kaboo/KabooLocal.tsx:155
 #: src/games/rps/RpsLocal.tsx:72
@@ -3217,6 +3294,7 @@ msgid "Vinte:"
 msgstr "Vinte:"
 
 #: src/games/airhockey/AirHockeyLocal.tsx:110
+#: src/games/habanero/HabaneroLocal.tsx:155
 #: src/games/hangman/HangmanLocal.tsx:89
 #: src/games/kaboo/KabooLocal.tsx:156
 #: src/games/rps/RpsLocal.tsx:75
@@ -3228,6 +3306,7 @@ msgstr "Perse:"
 #: src/games/dama/DamaLocal.tsx:172
 #: src/games/farkle/FarkleLocal.tsx:164
 #: src/games/forza4/Forza4Local.tsx:160
+#: src/games/habanero/HabaneroLocal.tsx:161
 #: src/games/hangman/HangmanLocal.tsx:105
 #: src/games/kaboo/KabooLocal.tsx:162
 #: src/games/memory/MemoryLocal.tsx:171
@@ -3242,6 +3321,7 @@ msgstr "Cambia opzioni"
 #: src/games/domino/DominoLocal.tsx:152
 #: src/games/farkle/FarkleLocal.tsx:166
 #: src/games/forza4/Forza4Local.tsx:162
+#: src/games/habanero/HabaneroLocal.tsx:163
 #: src/games/hangman/HangmanLocal.tsx:107
 #: src/games/kaboo/KabooLocal.tsx:164
 #: src/games/memory/MemoryLocal.tsx:173
@@ -3572,6 +3652,7 @@ msgid "Quanti giocatori?"
 msgstr "Quanti giocatori?"
 
 #: src/games/briscola/BriscolaLocal.tsx:27
+#: src/games/habanero/HabaneroLocal.tsx:52
 #: src/games/kaboo/KabooLocal.tsx:52
 #: src/games/ludo/LudoLocal.tsx:26
 #: src/games/rubamazzo/RubamazzoLocal.tsx:30
@@ -3700,6 +3781,7 @@ msgid "Avete vinto!"
 msgstr "Avete vinto!"
 
 #: src/games/briscola/BriscolaTable.tsx:70
+#: src/games/habanero/HabaneroTable.tsx:195
 #: src/games/ludo/LudoTable.tsx:66
 #: src/games/scartino/ScartinoTable.tsx:103
 #: src/games/tris/TrisLocal.tsx:66
@@ -3720,6 +3802,7 @@ msgstr "{name} prende"
 
 #: src/games/briscola/BriscolaTable.tsx:75
 #: src/games/farkle/FarkleTable.tsx:127
+#: src/games/habanero/HabaneroTable.tsx:210
 #: src/games/kaboo/KabooTable.tsx:214
 #: src/games/ludo/LudoTable.tsx:76
 #: src/games/rubamazzo/RubamazzoTable.tsx:133
@@ -3733,6 +3816,7 @@ msgid "{name}: gioca una carta"
 msgstr "{name}: gioca una carta"
 
 #: src/games/briscola/BriscolaTable.tsx:97
+#: src/games/habanero/HabaneroTable.tsx:246
 #: src/games/kaboo/KabooTable.tsx:271
 #: src/games/ludo/LudoTable.tsx:90
 #: src/games/scartino/ScartinoTable.tsx:157
@@ -3980,6 +4064,7 @@ msgstr "Giocatori"
 
 #: src/games/domino/DominoLocal.tsx:39
 #: src/games/farkle/FarkleLocal.tsx:52
+#: src/games/habanero/HabaneroLocal.tsx:56
 #: src/games/kaboo/KabooLocal.tsx:56
 msgid "1 contro 1"
 msgstr "1 contro 1"
@@ -3993,6 +4078,7 @@ msgid "Attacca le tessere con lo stesso numero delle estremità libere. Chi rest
 msgstr "Attacca le tessere con lo stesso numero delle estremità libere. Chi resta senza tessere vince la mano e prende i pallini degli avversari."
 
 #: src/games/domino/DominoLocal.tsx:73
+#: src/games/habanero/HabaneroLocal.tsx:93
 #: src/games/kaboo/KabooLocal.tsx:91
 #: src/games/rubamazzo/RubamazzoLocal.tsx:70
 #: src/games/scartino/ScartinoLocal.tsx:83
@@ -4001,6 +4087,7 @@ msgid "CPU {n}"
 msgstr "CPU {n}"
 
 #: src/games/domino/DominoLocal.tsx:73
+#: src/games/habanero/HabaneroLocal.tsx:93
 #: src/games/kaboo/KabooLocal.tsx:91
 #: src/games/rubamazzo/RubamazzoLocal.tsx:70
 #: src/games/scartino/ScartinoLocal.tsx:83
@@ -4222,7 +4309,7 @@ msgid "Singolo 5"
 msgstr "Singolo 5"
 
 #: src/games/farkle/FarkleCombos.tsx:17
-#: src/games/index.ts:143
+#: src/games/index.ts:148
 msgid "Tris"
 msgstr "Tris"
 
@@ -4483,6 +4570,7 @@ msgid "Colonna {n}"
 msgstr "Colonna {n}"
 
 #: src/games/forza4/Forza4Local.tsx:156
+#: src/games/habanero/HabaneroTable.tsx:185
 #: src/games/hangman/HangmanLocal.tsx:96
 msgid "Tempo scaduto"
 msgstr "Tempo scaduto"
@@ -4546,6 +4634,460 @@ msgstr "Riga completa: eliminata!"
 #: src/games/forza4/Forza4Table.tsx:62
 msgid "{left, plural, one {Ultima mossa prima del pareggio} other {# mosse prima del pareggio}}"
 msgstr "{left, plural, one {Ultima mossa prima del pareggio} other {# mosse prima del pareggio}}"
+
+#: src/games/habanero/HabaneroCard.tsx:31
+#: src/games/index.ts:391
+msgid "Habanero"
+msgstr "Habanero"
+
+#: src/games/habanero/HabaneroCard.tsx:31
+msgid "Se non hai il Latte, vieni eliminato!"
+msgstr "Se non hai il Latte, vieni eliminato!"
+
+#: src/games/habanero/HabaneroCard.tsx:32
+msgid "Bicchiere di Latte"
+msgstr "Bicchiere di Latte"
+
+#: src/games/habanero/HabaneroCard.tsx:32
+msgid "Ti salva dall’Habanero e lo rimetti nel mazzo."
+msgstr "Ti salva dall’Habanero e lo rimetti nel mazzo."
+
+#: src/games/habanero/HabaneroCard.tsx:33
+msgid "Digiuno"
+msgstr "Digiuno"
+
+#: src/games/habanero/HabaneroCard.tsx:33
+msgid "Salta il turno senza pescare."
+msgstr "Salta il turno senza pescare."
+
+#: src/games/habanero/HabaneroCard.tsx:34
+msgid "Assaggia tu"
+msgstr "Assaggia tu"
+
+#: src/games/habanero/HabaneroCard.tsx:34
+msgid "Passa il turno. Il prossimo gioca 2 turni."
+msgstr "Passa il turno. Il prossimo gioca 2 turni."
+
+#: src/games/habanero/HabaneroCard.tsx:35
+msgid "Sbirciata in pentola"
+msgstr "Sbirciata in pentola"
+
+#: src/games/habanero/HabaneroCard.tsx:35
+msgid "Guarda le prime 3 carte del mazzo."
+msgstr "Guarda le prime 3 carte del mazzo."
+
+#: src/games/habanero/HabaneroCard.tsx:36
+msgid "Impiattamento"
+msgstr "Impiattamento"
+
+#: src/games/habanero/HabaneroCard.tsx:36
+msgid "Guarda le prime 3 carte e riordinale."
+msgstr "Guarda le prime 3 carte e riordinale."
+
+#: src/games/habanero/HabaneroCard.tsx:37
+msgid "Raschia il fondo"
+msgstr "Raschia il fondo"
+
+#: src/games/habanero/HabaneroCard.tsx:37
+msgid "Pesca l’ultima carta dal fondo del mazzo."
+msgstr "Pesca l’ultima carta dal fondo del mazzo."
+
+#: src/games/habanero/HabaneroCard.tsx:38
+msgid "Rimescola"
+msgstr "Rimescola"
+
+#: src/games/habanero/HabaneroCard.tsx:38
+msgid "Mescola il mazzo di pesca."
+msgstr "Mescola il mazzo di pesca."
+
+#: src/games/habanero/HabaneroCard.tsx:39
+msgid "Ruba ingrediente"
+msgstr "Ruba ingrediente"
+
+#: src/games/habanero/HabaneroCard.tsx:39
+msgid "Prendi una carta a caso dalla mano di un avversario."
+msgstr "Prendi una carta a caso dalla mano di un avversario."
+
+#: src/games/habanero/HabaneroCard.tsx:40
+msgid "Sputa"
+msgstr "Sputa"
+
+#: src/games/habanero/HabaneroCard.tsx:40
+msgid "Annulla l’azione appena giocata da un avversario."
+msgstr "Annulla l’azione appena giocata da un avversario."
+
+#: src/games/habanero/HabaneroLocal.tsx:61
+msgid "Gioca le tue carte, poi pesca: chi pesca un Habanero senza un Bicchiere di Latte è fuori. Vince l’ultimo che resta in gioco."
+msgstr "Gioca le tue carte, poi pesca: chi pesca un Habanero senza un Bicchiere di Latte è fuori. Vince l’ultimo che resta in gioco."
+
+#: src/games/habanero/HabaneroLocal.tsx:156
+#: src/games/kaboo/KabooLocal.tsx:157
+msgid "Difficoltà: {level}"
+msgstr "Difficoltà: {level}"
+
+#: src/games/habanero/HabaneroRules.tsx:16
+msgid "Restare l’ultimo in gioco, senza mai pescare un Habanero quando non hai più latte per spegnerlo."
+msgstr "Restare l’ultimo in gioco, senza mai pescare un Habanero quando non hai più latte per spegnerlo."
+
+#: src/games/habanero/HabaneroRules.tsx:20
+msgid "Si gioca da 2 a 4. Ognuno riceve {hand} carte e un <0>Bicchiere di Latte</0>; nel mazzo si mescolano tanti<1> Habanero</1> quanti sono i giocatori meno uno."
+msgstr "Si gioca da 2 a 4. Ognuno riceve {hand} carte e un <0>Bicchiere di Latte</0>; nel mazzo si mescolano tanti<1> Habanero</1> quanti sono i giocatori meno uno."
+
+#: src/games/habanero/HabaneroRules.tsx:26
+msgid "Al tuo turno puoi giocare <0>quante carte azione vuoi</0> (anche nessuna), poi chiudi il turno <1>pescando</1> la carta in cima al mazzo."
+msgstr "Al tuo turno puoi giocare <0>quante carte azione vuoi</0> (anche nessuna), poi chiudi il turno <1>pescando</1> la carta in cima al mazzo."
+
+#: src/games/habanero/HabaneroRules.tsx:31
+msgid "Peschi un Habanero: il latte ti salva e lo rimetti nel mazzo dove vuoi, di nascosto."
+msgstr "Peschi un Habanero: il latte ti salva e lo rimetti nel mazzo dove vuoi, di nascosto."
+
+#: src/games/habanero/HabaneroRules.tsx:39
+msgid "Se peschi un Habanero e non hai un Bicchiere di Latte, sei <0>fuori</0>. Se ce l’hai, lo scarti e rimetti l’Habanero nel mazzo nel punto che scegli (solo tu sai dove)."
+msgstr "Se peschi un Habanero e non hai un Bicchiere di Latte, sei <0>fuori</0>. Se ce l’hai, lo scarti e rimetti l’Habanero nel mazzo nel punto che scegli (solo tu sai dove)."
+
+#: src/games/habanero/HabaneroRules.tsx:52
+msgid "Le vedi solo tu, nello stesso ordine ({peek} carte)."
+msgstr "Le vedi solo tu, nello stesso ordine ({peek} carte)."
+
+#: src/games/habanero/HabaneroRules.tsx:53
+msgid "Se l’avevi subito, i turni si sommano: chi segue ne gioca 2 in più."
+msgstr "Se l’avevi subito, i turni si sommano: chi segue ne gioca 2 in più."
+
+#: src/games/habanero/HabaneroRules.tsx:54
+msgid "Si gioca anche fuori dal tuo turno, nei pochi secondi dopo la carta; uno Sputa annulla anche un altro Sputa. Non ferma Habanero e Latte."
+msgstr "Si gioca anche fuori dal tuo turno, nei pochi secondi dopo la carta; uno Sputa annulla anche un altro Sputa. Non ferma Habanero e Latte."
+
+#: src/games/habanero/HabaneroRules.tsx:63
+msgid "Ogni Habanero pescato senza latte elimina un giocatore: quando ne resta uno solo, ha vinto. Contare le carte giocate e sbirciare il mazzo al momento giusto fa la differenza!"
+msgstr "Ogni Habanero pescato senza latte elimina un giocatore: quando ne resta uno solo, ha vinto. Contare le carte giocate e sbirciare il mazzo al momento giusto fa la differenza!"
+
+#: src/games/habanero/HabaneroTable.tsx:123
+msgid "Tu giochi {card}"
+msgstr "Tu giochi {card}"
+
+#: src/games/habanero/HabaneroTable.tsx:123
+msgid "{name} gioca {card}"
+msgstr "{name} gioca {card}"
+
+#: src/games/habanero/HabaneroTable.tsx:124
+msgid "{name} gioca {card} contro di te"
+msgstr "{name} gioca {card} contro di te"
+
+#: src/games/habanero/HabaneroTable.tsx:125
+msgid "Tu giochi {card} contro {target}"
+msgstr "Tu giochi {card} contro {target}"
+
+#: src/games/habanero/HabaneroTable.tsx:125
+msgid "{name} gioca {card} contro {target}"
+msgstr "{name} gioca {card} contro {target}"
+
+#: src/games/habanero/HabaneroTable.tsx:135
+msgid "Tu sputi: la carta è annullata!"
+msgstr "Tu sputi: la carta è annullata!"
+
+#: src/games/habanero/HabaneroTable.tsx:135
+msgid "{name} sputa: la carta è annullata!"
+msgstr "{name} sputa: la carta è annullata!"
+
+#: src/games/habanero/HabaneroTable.tsx:136
+msgid "Tu sputi sullo Sputa: la carta torna valida!"
+msgstr "Tu sputi sullo Sputa: la carta torna valida!"
+
+#: src/games/habanero/HabaneroTable.tsx:136
+msgid "{name} sputa sullo Sputa: la carta torna valida!"
+msgstr "{name} sputa sullo Sputa: la carta torna valida!"
+
+#: src/games/habanero/HabaneroTable.tsx:140
+msgid "{card} non ha effetto"
+msgstr "{card} non ha effetto"
+
+#: src/games/habanero/HabaneroTable.tsx:142
+msgid "Tu digiuni: niente pesca"
+msgstr "Tu digiuni: niente pesca"
+
+#: src/games/habanero/HabaneroTable.tsx:142
+msgid "{name} digiuna: niente pesca"
+msgstr "{name} digiuna: niente pesca"
+
+#: src/games/habanero/HabaneroTable.tsx:145
+msgid "Assaggia tu! Ora devi giocare {n} turni"
+msgstr "Assaggia tu! Ora devi giocare {n} turni"
+
+#: src/games/habanero/HabaneroTable.tsx:146
+msgid "Assaggia tu! {name} deve giocare {n} turni"
+msgstr "Assaggia tu! {name} deve giocare {n} turni"
+
+#: src/games/habanero/HabaneroTable.tsx:152
+msgid "Tu guardi le prime carte del mazzo per riordinarle"
+msgstr "Tu guardi le prime carte del mazzo per riordinarle"
+
+#: src/games/habanero/HabaneroTable.tsx:152
+msgid "{name} guarda le prime carte del mazzo per riordinarle"
+msgstr "{name} guarda le prime carte del mazzo per riordinarle"
+
+#: src/games/habanero/HabaneroTable.tsx:153
+msgid "Tu sbirci le prime 3 carte del mazzo"
+msgstr "Tu sbirci le prime 3 carte del mazzo"
+
+#: src/games/habanero/HabaneroTable.tsx:153
+msgid "{name} sbircia le prime 3 carte del mazzo"
+msgstr "{name} sbircia le prime 3 carte del mazzo"
+
+#: src/games/habanero/HabaneroTable.tsx:157
+msgid "Tu riordini le prime carte del mazzo"
+msgstr "Tu riordini le prime carte del mazzo"
+
+#: src/games/habanero/HabaneroTable.tsx:157
+msgid "{name} riordina le prime carte del mazzo"
+msgstr "{name} riordina le prime carte del mazzo"
+
+#: src/games/habanero/HabaneroTable.tsx:159
+msgid "Rubi {card} a {target}"
+msgstr "Rubi {card} a {target}"
+
+#: src/games/habanero/HabaneroTable.tsx:160
+msgid "{name} ti ruba {card}"
+msgstr "{name} ti ruba {card}"
+
+#: src/games/habanero/HabaneroTable.tsx:161
+msgid "{name} ruba una carta a {target}"
+msgstr "{name} ruba una carta a {target}"
+
+#: src/games/habanero/HabaneroTable.tsx:163
+msgid "{target}: nessuna carta da rubare"
+msgstr "{target}: nessuna carta da rubare"
+
+#: src/games/habanero/HabaneroTable.tsx:165
+msgid "Tu rimescoli il mazzo"
+msgstr "Tu rimescoli il mazzo"
+
+#: src/games/habanero/HabaneroTable.tsx:165
+msgid "{name} rimescola il mazzo"
+msgstr "{name} rimescola il mazzo"
+
+#: src/games/habanero/HabaneroTable.tsx:168
+msgid "Tu peschi un Habanero!"
+msgstr "Tu peschi un Habanero!"
+
+#: src/games/habanero/HabaneroTable.tsx:168
+msgid "{name} pesca un Habanero!"
+msgstr "{name} pesca un Habanero!"
+
+#: src/games/habanero/HabaneroTable.tsx:171
+msgid "Peschi dal fondo: {card}"
+msgstr "Peschi dal fondo: {card}"
+
+#: src/games/habanero/HabaneroTable.tsx:171
+msgid "Peschi: {card}"
+msgstr "Peschi: {card}"
+
+#: src/games/habanero/HabaneroTable.tsx:174
+msgid "{name} pesca dal fondo del mazzo"
+msgstr "{name} pesca dal fondo del mazzo"
+
+#: src/games/habanero/HabaneroTable.tsx:175
+#: src/games/scartino/ScartinoTable.tsx:81
+msgid "{name} pesca una carta"
+msgstr "{name} pesca una carta"
+
+#: src/games/habanero/HabaneroTable.tsx:177
+msgid "Tu bevi il latte e ti salvi!"
+msgstr "Tu bevi il latte e ti salvi!"
+
+#: src/games/habanero/HabaneroTable.tsx:177
+msgid "{name} beve il latte e si salva!"
+msgstr "{name} beve il latte e si salva!"
+
+#: src/games/habanero/HabaneroTable.tsx:180
+msgid "Hai rimesso l’Habanero nel mazzo: è la carta n. {n}"
+msgstr "Hai rimesso l’Habanero nel mazzo: è la carta n. {n}"
+
+#: src/games/habanero/HabaneroTable.tsx:181
+msgid "{name} rimette l’Habanero nel mazzo, di nascosto"
+msgstr "{name} rimette l’Habanero nel mazzo, di nascosto"
+
+#: src/games/habanero/HabaneroTable.tsx:183
+msgid "Sei fuori dalla partita!"
+msgstr "Sei fuori dalla partita!"
+
+#: src/games/habanero/HabaneroTable.tsx:183
+msgid "{name} è fuori dalla partita!"
+msgstr "{name} è fuori dalla partita!"
+
+#: src/games/habanero/HabaneroTable.tsx:185
+msgid "Tempo scaduto per {name}"
+msgstr "Tempo scaduto per {name}"
+
+#: src/games/habanero/HabaneroTable.tsx:190
+msgid "(turni da giocare: {n})"
+msgstr "(turni da giocare: {n})"
+
+#: src/games/habanero/HabaneroTable.tsx:199
+msgid "{name}: {card}. Vuoi annullarla con uno Sputa?"
+msgstr "{name}: {card}. Vuoi annullarla con uno Sputa?"
+
+#: src/games/habanero/HabaneroTable.tsx:200
+msgid "{card} sta per fare effetto…"
+msgstr "{card} sta per fare effetto…"
+
+#: src/games/habanero/HabaneroTable.tsx:202
+msgid "Riordina le prime carte del mazzo: la prima a sinistra è quella in cima"
+msgstr "Riordina le prime carte del mazzo: la prima a sinistra è quella in cima"
+
+#: src/games/habanero/HabaneroTable.tsx:204
+msgid "Scegli dove rimettere l’Habanero nel mazzo"
+msgstr "Scegli dove rimettere l’Habanero nel mazzo"
+
+#: src/games/habanero/HabaneroTable.tsx:206
+msgid "Gioca le carte che vuoi, poi pesca"
+msgstr "Gioca le carte che vuoi, poi pesca"
+
+#: src/games/habanero/HabaneroTable.tsx:208
+msgid "Sei fuori: guarda come va a finire"
+msgstr "Sei fuori: guarda come va a finire"
+
+#: src/games/habanero/HabaneroTable.tsx:244
+msgid "Fuori dalla partita"
+msgstr "Fuori dalla partita"
+
+#: src/games/habanero/HabaneroTable.tsx:248
+#: src/games/rubamazzo/RubamazzoTable.tsx:163
+msgid "Carte in mano"
+msgstr "Carte in mano"
+
+#: src/games/habanero/HabaneroTable.tsx:260
+msgid "Tempo per la mossa: {n}s"
+msgstr "Tempo per la mossa: {n}s"
+
+#. placeholder {0}: v.deckCount
+#: src/games/habanero/HabaneroTable.tsx:273
+#: src/games/kaboo/KabooTable.tsx:306
+msgid "{0, plural, one {Pesca dal mazzo (# carta)} other {Pesca dal mazzo (# carte)}}"
+msgstr "{0, plural, one {Pesca dal mazzo (# carta)} other {Pesca dal mazzo (# carte)}}"
+
+#: src/games/habanero/HabaneroTable.tsx:279
+#: src/games/kaboo/KabooTable.tsx:309
+msgid "Mazzo"
+msgstr "Mazzo"
+
+#: src/games/habanero/HabaneroTable.tsx:281
+msgid "Habanero nel mazzo: {n}"
+msgstr "Habanero nel mazzo: {n}"
+
+#: src/games/habanero/HabaneroTable.tsx:282
+msgid "Rischio {n}%"
+msgstr "Rischio {n}%"
+
+#: src/games/habanero/HabaneroTable.tsx:288
+#: src/games/kaboo/KabooTable.tsx:322
+#: src/games/kaboo/KabooTable.tsx:326
+msgid "Scarti"
+msgstr "Scarti"
+
+#: src/games/habanero/HabaneroTable.tsx:308
+msgid "In cima al mazzo (lo sai solo tu):"
+msgstr "In cima al mazzo (lo sai solo tu):"
+
+#: src/games/habanero/HabaneroTable.tsx:316
+msgid "Habanero alla carta n. {n}"
+msgstr "Habanero alla carta n. {n}"
+
+#: src/games/habanero/HabaneroTable.tsx:336
+#: src/games/habanero/HabaneroTable.tsx:371
+msgid "In cima"
+msgstr "In cima"
+
+#: src/games/habanero/HabaneroTable.tsx:339
+msgid "Sposta a sinistra"
+msgstr "Sposta a sinistra"
+
+#: src/games/habanero/HabaneroTable.tsx:342
+msgid "Sposta a destra"
+msgstr "Sposta a destra"
+
+#: src/games/habanero/HabaneroTable.tsx:350
+msgid "Conferma l’ordine"
+msgstr "Conferma l’ordine"
+
+#: src/games/habanero/HabaneroTable.tsx:359
+msgid "In cima al mazzo"
+msgstr "In cima al mazzo"
+
+#: src/games/habanero/HabaneroTable.tsx:359
+msgid "In fondo al mazzo"
+msgstr "In fondo al mazzo"
+
+#: src/games/habanero/HabaneroTable.tsx:359
+msgid "Carta n. {n} dall’alto"
+msgstr "Carta n. {n} dall’alto"
+
+#: src/games/habanero/HabaneroTable.tsx:368
+msgid "Posizione nel mazzo"
+msgstr "Posizione nel mazzo"
+
+#: src/games/habanero/HabaneroTable.tsx:372
+msgid "A caso"
+msgstr "A caso"
+
+#: src/games/habanero/HabaneroTable.tsx:373
+msgid "In fondo"
+msgstr "In fondo"
+
+#: src/games/habanero/HabaneroTable.tsx:376
+msgid "Rimetti nel mazzo"
+msgstr "Rimetti nel mazzo"
+
+#: src/games/habanero/HabaneroTable.tsx:387
+msgid "Gioca {card}"
+msgstr "Gioca {card}"
+
+#: src/games/habanero/HabaneroTable.tsx:393
+msgid "Da chi rubi?"
+msgstr "Da chi rubi?"
+
+#: src/games/habanero/HabaneroTable.tsx:401
+msgid "Nessun avversario ha carte da rubare"
+msgstr "Nessun avversario ha carte da rubare"
+
+#: src/games/habanero/HabaneroTable.tsx:403
+msgid "Si gioca quando un avversario gioca una carta, anche fuori dal tuo turno"
+msgstr "Si gioca quando un avversario gioca una carta, anche fuori dal tuo turno"
+
+#: src/games/habanero/HabaneroTable.tsx:404
+msgid "Si usa da sola se peschi un Habanero"
+msgstr "Si usa da sola se peschi un Habanero"
+
+#: src/games/habanero/HabaneroTable.tsx:421
+msgid "Sputa!"
+msgstr "Sputa!"
+
+#: src/games/habanero/HabaneroTable.tsx:425
+msgid "Pesca e chiudi il turno"
+msgstr "Pesca e chiudi il turno"
+
+#: src/games/habanero/HabaneroTable.tsx:432
+msgid "Le tue carte"
+msgstr "Le tue carte"
+
+#: src/games/habanero/HabaneroTable.tsx:445
+msgid "Non hai carte in mano"
+msgstr "Non hai carte in mano"
+
+#: src/games/habanero/HabaneroTable.tsx:454
+msgid "Il latte ti salva!"
+msgstr "Il latte ti salva!"
+
+#: src/games/habanero/HabaneroTable.tsx:454
+msgid "{name} si salva col latte!"
+msgstr "{name} si salva col latte!"
+
+#: src/games/habanero/HabaneroTable.tsx:455
+msgid "Sei fuori!"
+msgstr "Sei fuori!"
+
+#: src/games/habanero/HabaneroTable.tsx:455
+msgid "{name} è fuori!"
+msgstr "{name} è fuori!"
 
 #: src/games/hangman/HangmanDrawing.tsx:9
 msgid "Testa"
@@ -4759,205 +5301,210 @@ msgstr "Tempo per la parola"
 msgid "{found}/{total} lettere · {misses} errori"
 msgstr "{found}/{total} lettere · {misses} errori"
 
-#: src/games/index.ts:146
+#: src/games/index.ts:151
 msgid "Tre in fila e hai vinto."
 msgstr "Tre in fila e hai vinto."
 
-#: src/games/index.ts:147
-#: src/games/index.ts:219
-#: src/games/index.ts:243
-#: src/games/index.ts:256
-#: src/games/index.ts:268
-#: src/games/index.ts:280
-#: src/games/index.ts:294
-#: src/games/index.ts:330
+#: src/games/index.ts:152
+#: src/games/index.ts:224
+#: src/games/index.ts:248
+#: src/games/index.ts:261
+#: src/games/index.ts:273
+#: src/games/index.ts:285
+#: src/games/index.ts:299
+#: src/games/index.ts:335
 #: src/games/scopa/ScopaLocal.tsx:32
 msgid "2 giocatori"
 msgstr "2 giocatori"
 
-#: src/games/index.ts:155
+#: src/games/index.ts:160
 msgid "Ludo"
 msgstr "Ludo"
 
-#: src/games/index.ts:158
+#: src/games/index.ts:163
 msgid "Tira il dado e porta a casa le tue pedine."
 msgstr "Tira il dado e porta a casa le tue pedine."
 
-#: src/games/index.ts:159
-#: src/games/index.ts:171
-#: src/games/index.ts:231
-#: src/games/index.ts:306
+#: src/games/index.ts:164
+#: src/games/index.ts:176
+#: src/games/index.ts:236
+#: src/games/index.ts:311
+#: src/games/index.ts:395
 msgid "2–4 giocatori"
 msgstr "2–4 giocatori"
 
-#: src/games/index.ts:167
+#: src/games/index.ts:172
 msgid "Rubamazzo"
 msgstr "Rubamazzo"
 
-#: src/games/index.ts:170
+#: src/games/index.ts:175
 msgid "Gioca la carta giusta e ruba il mazzetto agli altri."
 msgstr "Gioca la carta giusta e ruba il mazzetto agli altri."
 
-#: src/games/index.ts:179
+#: src/games/index.ts:184
 msgid "Scopa"
 msgstr "Scopa"
 
-#: src/games/index.ts:182
+#: src/games/index.ts:187
 msgid "Prendi le carte dalla tavola e fai scopa."
 msgstr "Prendi le carte dalla tavola e fai scopa."
 
-#: src/games/index.ts:183
-#: src/games/index.ts:378
+#: src/games/index.ts:188
+#: src/games/index.ts:383
 msgid "2 o 4 giocatori"
 msgstr "2 o 4 giocatori"
 
-#: src/games/index.ts:191
+#: src/games/index.ts:196
 msgid "Briscola"
 msgstr "Briscola"
 
-#: src/games/index.ts:194
+#: src/games/index.ts:199
 msgid "Il classico con le carte italiane: supera i 60 punti."
 msgstr "Il classico con le carte italiane: supera i 60 punti."
 
-#: src/games/index.ts:195
+#: src/games/index.ts:200
 msgid "2 o 4 giocatori (a coppie)"
 msgstr "2 o 4 giocatori (a coppie)"
 
-#: src/games/index.ts:203
+#: src/games/index.ts:208
 msgid "Scartino"
 msgstr "Scartino"
 
-#: src/games/index.ts:206
+#: src/games/index.ts:211
 msgid "Scarta per colore o numero e grida «Scartino!»."
 msgstr "Scarta per colore o numero e grida «Scartino!»."
 
-#: src/games/index.ts:207
+#: src/games/index.ts:212
 msgid "2–6 giocatori"
 msgstr "2–6 giocatori"
 
-#: src/games/index.ts:215
+#: src/games/index.ts:220
 msgid "L'Impiccato"
 msgstr "L'Impiccato"
 
-#: src/games/index.ts:218
+#: src/games/index.ts:223
 msgid "Indovina la parola prima che l’omino sia completo."
 msgstr "Indovina la parola prima che l’omino sia completo."
 
-#: src/games/index.ts:227
+#: src/games/index.ts:232
 msgid "Kaboo"
 msgstr "Kaboo"
 
-#: src/games/index.ts:230
+#: src/games/index.ts:235
 msgid "Ricorda le tue carte coperte e grida «Kaboo!» col totale più basso."
 msgstr "Ricorda le tue carte coperte e grida «Kaboo!» col totale più basso."
 
-#: src/games/index.ts:239
+#: src/games/index.ts:244
 msgid "Sasso, Carta, Forbice"
 msgstr "Sasso, Carta, Forbice"
 
-#: src/games/index.ts:242
+#: src/games/index.ts:247
 msgid "Sfida lampo: scegli in segreto e scopri chi vince."
 msgstr "Sfida lampo: scegli in segreto e scopri chi vince."
 
-#: src/games/index.ts:252
+#: src/games/index.ts:257
 msgid "Forza Quattro"
 msgstr "Forza Quattro"
 
-#: src/games/index.ts:255
+#: src/games/index.ts:260
 msgid "Fai cadere i dischi e mettine quattro in fila."
 msgstr "Fai cadere i dischi e mettine quattro in fila."
 
-#: src/games/index.ts:264
+#: src/games/index.ts:269
 msgid "Battaglia Navale"
 msgstr "Battaglia Navale"
 
-#: src/games/index.ts:267
+#: src/games/index.ts:272
 msgid "Schiera la flotta tra le isole e affonda quella avversaria."
 msgstr "Schiera la flotta tra le isole e affonda quella avversaria."
 
-#: src/games/index.ts:276
+#: src/games/index.ts:281
 msgid "Memory"
 msgstr "Memory"
 
-#: src/games/index.ts:279
+#: src/games/index.ts:284
 msgid "Scopri due carte alla volta e trova più coppie dell'avversario."
 msgstr "Scopri due carte alla volta e trova più coppie dell'avversario."
 
-#: src/games/index.ts:290
+#: src/games/index.ts:295
 msgid "Air Hockey"
 msgstr "Air Hockey"
 
-#: src/games/index.ts:293
+#: src/games/index.ts:298
 msgid "Sfida lampo in tempo reale: tira forte e difendi la porta."
 msgstr "Sfida lampo in tempo reale: tira forte e difendi la porta."
 
-#: src/games/index.ts:302
+#: src/games/index.ts:307
 msgid "Farkle"
 msgstr "Farkle"
 
-#: src/games/index.ts:305
+#: src/games/index.ts:310
 msgid "Lancia sei dadi, metti da parte i punti e sappi quando fermarti."
 msgstr "Lancia sei dadi, metti da parte i punti e sappi quando fermarti."
 
-#: src/games/index.ts:314
+#: src/games/index.ts:319
 msgid "Solitario Sfida"
 msgstr "Solitario Sfida"
 
-#: src/games/index.ts:317
+#: src/games/index.ts:322
 msgid "Stesso mazzo, stesso tempo: chi chiude prima le 4 scale?"
 msgstr "Stesso mazzo, stesso tempo: chi chiude prima le 4 scale?"
 
-#: src/games/index.ts:318
-#: src/games/index.ts:354
+#: src/games/index.ts:323
+#: src/games/index.ts:359
 msgid "1 o 2 giocatori"
 msgstr "1 o 2 giocatori"
 
-#: src/games/index.ts:326
+#: src/games/index.ts:331
 msgid "Dama Italiana"
 msgstr "Dama Italiana"
 
-#: src/games/index.ts:329
+#: src/games/index.ts:334
 msgid "Muovi in diagonale, cattura le pedine avversarie e fai dama."
 msgstr "Muovi in diagonale, cattura le pedine avversarie e fai dama."
 
-#: src/games/index.ts:339
+#: src/games/index.ts:344
 msgid "Snake"
 msgstr "Snake"
 
-#: src/games/index.ts:342
+#: src/games/index.ts:347
 msgid "Guida il serpente, mangia la frutta e batti il record."
 msgstr "Guida il serpente, mangia la frutta e batti il record."
 
-#: src/games/index.ts:343
-#: src/games/index.ts:367
+#: src/games/index.ts:348
+#: src/games/index.ts:372
 msgid "1 giocatore"
 msgstr "1 giocatore"
 
-#: src/games/index.ts:350
+#: src/games/index.ts:355
 #: src/games/suspended.ts:34
 msgid "Sudoku"
 msgstr "Sudoku"
 
-#: src/games/index.ts:353
+#: src/games/index.ts:358
 msgid "Riempi la griglia con i numeri da 1 a 9, senza ripetizioni."
 msgstr "Riempi la griglia con i numeri da 1 a 9, senza ripetizioni."
 
-#: src/games/index.ts:363
+#: src/games/index.ts:368
 #: src/games/suspended.ts:63
 msgid "2048"
 msgstr "2048"
 
-#: src/games/index.ts:366
+#: src/games/index.ts:371
 msgid "Fai scorrere le tessere, unisci quelle uguali e arriva a 2048."
 msgstr "Fai scorrere le tessere, unisci quelle uguali e arriva a 2048."
 
-#: src/games/index.ts:374
+#: src/games/index.ts:379
 msgid "Domino"
 msgstr "Domino"
 
-#: src/games/index.ts:377
+#: src/games/index.ts:382
 msgid "Attacca le tessere con lo stesso numero e resta senza per primo."
 msgstr "Attacca le tessere con lo stesso numero e resta senza per primo."
+
+#: src/games/index.ts:394
+msgid "Gioca le carte, pesca e non restare col peperoncino in bocca."
+msgstr "Gioca le carte, pesca e non restare col peperoncino in bocca."
 
 #: src/games/kaboo/KabooCard.tsx:10
 #: src/games/solitaire/SolitaireCard.tsx:8
@@ -5012,10 +5559,6 @@ msgstr "{n} di {suit}"
 #: src/games/kaboo/KabooLocal.tsx:61
 msgid "Hai 4 carte coperte: guardane 2 all'inizio e ricordale. Cambia le carte alte con quelle basse e chiama «Kaboo!» quando pensi di avere il totale più basso."
 msgstr "Hai 4 carte coperte: guardane 2 all'inizio e ricordale. Cambia le carte alte con quelle basse e chiama «Kaboo!» quando pensi di avere il totale più basso."
-
-#: src/games/kaboo/KabooLocal.tsx:157
-msgid "Difficoltà: {level}"
-msgstr "Difficoltà: {level}"
 
 #: src/games/kaboo/KabooRules.tsx:44
 msgid "Avere il totale più basso con le tue carte coperte, ricordando dove sono quelle buone."
@@ -5288,15 +5831,6 @@ msgstr "A punti: {target} · mano {n}"
 msgid "{n} secondi per mossa"
 msgstr "{n} secondi per mossa"
 
-#. placeholder {0}: v.deckCount
-#: src/games/kaboo/KabooTable.tsx:306
-msgid "{0, plural, one {Pesca dal mazzo (# carta)} other {Pesca dal mazzo (# carte)}}"
-msgstr "{0, plural, one {Pesca dal mazzo (# carta)} other {Pesca dal mazzo (# carte)}}"
-
-#: src/games/kaboo/KabooTable.tsx:309
-msgid "Mazzo"
-msgstr "Mazzo"
-
 #: src/games/kaboo/KabooTable.tsx:319
 msgid "Scarta la carta pescata"
 msgstr "Scarta la carta pescata"
@@ -5304,11 +5838,6 @@ msgstr "Scarta la carta pescata"
 #: src/games/kaboo/KabooTable.tsx:321
 msgid "Prendi {card} dagli scarti"
 msgstr "Prendi {card} dagli scarti"
-
-#: src/games/kaboo/KabooTable.tsx:322
-#: src/games/kaboo/KabooTable.tsx:326
-msgid "Scarti"
-msgstr "Scarti"
 
 #: src/games/kaboo/KabooTable.tsx:332
 msgid "In mano a te"
@@ -5855,10 +6384,6 @@ msgstr "Mettila sul tuo mazzetto"
 msgid "Lascia in tavola"
 msgstr "Lascia in tavola"
 
-#: src/games/rubamazzo/RubamazzoTable.tsx:163
-msgid "Carte in mano"
-msgstr "Carte in mano"
-
 #: src/games/rubamazzo/RubamazzoTable.tsx:178
 msgid "Ruba questo mazzetto"
 msgstr "Ruba questo mazzetto"
@@ -6034,10 +6559,6 @@ msgstr "{name} pesca {n} carte e salta il turno"
 #: src/games/scartino/ScartinoTable.tsx:81
 msgid "Tu peschi una carta"
 msgstr "Tu peschi una carta"
-
-#: src/games/scartino/ScartinoTable.tsx:81
-msgid "{name} pesca una carta"
-msgstr "{name} pesca una carta"
 
 #: src/games/scartino/ScartinoTable.tsx:81
 msgid "(scarti rimescolati)"
