@@ -32,10 +32,13 @@ services:
       - key: DATABASE_AUTH_TOKEN
         sync: false
         previewValue: ""
-      # Password recovery emails (see README, Account): Brevo's API key, the
-      # verified sender address and the site's address for the links.
-      # Previews only log the emails.
-      - key: BREVO_API_KEY
+      # Emails (see README, Account): the provider (brevo, resend, smtp, ...),
+      # its API key, the verified sender address and the site's address for
+      # the links. Previews only log the emails.
+      - key: MAIL_PROVIDER
+        sync: false
+        previewValue: log
+      - key: MAIL_API_KEY
         sync: false
         previewValue: ""
       - key: MAIL_FROM
