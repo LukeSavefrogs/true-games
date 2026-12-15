@@ -237,3 +237,5 @@ Games in progress survive a deploy. On `SIGTERM` (which Render sends to the old 
 Every pull request has a preview on Render with a temporary SQLite database (`/tmp/veroplay-preview.db`), which disappears with the instance: test data never ends up in the production database. The server guarantees it on its own too: with `ENVIRONMENT=preview` it ignores `DATABASE_URL`.
 
 The `ENVIRONMENT` variable is `production` (default) or `preview`. Pull request previews are always `preview`, even if they inherit `ENVIRONMENT=production` from the main service: the server infers it from `IS_PULL_REQUEST=true`, which Render sets on them. In the code it's read from `server/src/env.ts`.
+
+`GET /api/online` gives anyone only how many players are online and in a game, total and split into accounts and guests (no names), and the deploy workflow uses it to wait, up to 30 minutes, until at most `MAX_USERS_PLAYING` players (default 3) are in an online game (see [Players online](docs/en/online-players.md)).

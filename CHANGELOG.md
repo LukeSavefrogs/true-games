@@ -41,6 +41,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - **Ludo**: the die sits below the board, within thumb reach, and
   shows clearly when you can tap it to roll.
 - **Farkle**: the dice are tapped to roll, instead of a separate button.
+- **Updates**: a new version waits, up to 30 minutes, until few players
+  are in an online game.
 
 ## [0.3.0] - 2026-12-15
 

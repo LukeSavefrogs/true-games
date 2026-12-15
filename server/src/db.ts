@@ -674,6 +674,13 @@ export async function accountById(id: string): Promise<Account | null> {
   return row ? toAccount(row) : null;
 }
 
+/** Usernames of the given ids that are accounts (guests are left out). */
+export async function usernames(ids: readonly string[]): Promise<Map<string, string>> {
+  if (ids.length === 0) return new Map();
+  const rows = await db.select({ id: users.id, username: users.username }).from(users).where(inArray(users.id, [...ids]));
+  return new Map(rows.map((r) => [r.id, r.username]));
+}
+
 /** Looks an account up by username (any case) or email. */
 export async function accountByLogin(login: string): Promise<AccountRecord | null> {
   const key = login.trim().toLowerCase();

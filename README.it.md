@@ -237,3 +237,5 @@ Le partite in corso sopravvivono a un deploy. Al `SIGTERM` (che Render manda al 
 Ogni pull request ha un'anteprima su Render con un database SQLite temporaneo (`/tmp/veroplay-preview.db`), che sparisce con l'istanza: i dati di prova non finiscono mai nel database di produzione. Il server lo garantisce anche da sé: con `ENVIRONMENT=preview` ignora `DATABASE_URL`.
 
 La variabile `ENVIRONMENT` vale `production` (default) o `preview`. Le anteprime delle pull request sono sempre `preview`, anche se ereditano `ENVIRONMENT=production` dal servizio principale: il server lo deduce da `IS_PULL_REQUEST=true`, che Render imposta su di esse. Nel codice si legge da `server/src/env.ts`.
+
+`GET /api/online` dà a chiunque solo quanti giocatori sono online e in partita, in totale e divisi tra autenticati e ospiti (nessun nome), e il workflow di deploy lo usa per aspettare, fino a 30 minuti, che in partita online ci siano al massimo `MAX_USERS_PLAYING` giocatori (predefinito 3) (vedi [Giocatori online](docs/it/online-players.md)).

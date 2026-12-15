@@ -42,6 +42,8 @@ e questo progetto segue il [Versionamento Semantico](https://semver.org/lang/it/
 - **Ludo**: il dado sta sotto il tabellone, a portata di pollice, e
   mostra chiaramente quando puoi toccarlo per tirare.
 - **Farkle**: si tira toccando i dadi, al posto di un pulsante a parte.
+- **Aggiornamenti**: una nuova versione aspetta, fino a 30 minuti, che in
+  partita online ci siano pochi giocatori.
 
 ## [0.3.0] - 2026-12-15
 
