@@ -32,6 +32,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Fixed
 
+- **Light theme**: with Chrome's "Dark theme" for websites on (Android),
+  the dice and other light details no longer turn dark and unreadable:
+  the app keeps the theme chosen in the menu.
+
 - **Rubamazzo**: the table always has room for two rows of cards, so it
   no longer grows when the fifth card arrives; a single row sits in the
   middle.

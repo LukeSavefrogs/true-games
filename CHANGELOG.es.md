@@ -34,6 +34,10 @@ y este proyecto sigue el [Versionado Semántico](https://semver.org/lang/es/spec
 
 ### Corregido
 
+- **Tema claro**: con el "Tema oscuro" para sitios de Chrome activado
+  (Android), los dados y otros detalles claros ya no se vuelven oscuros e
+  ilegibles: la app mantiene el tema elegido en el menú.
+
 - **Rubamazzo**: la mesa siempre tiene espacio para dos filas de cartas,
   así que ya no crece cuando llega la quinta carta; una sola fila queda en
   el centro.
