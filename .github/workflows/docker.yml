@@ -1,0 +1,42 @@
+name: Docker
+
+# Builds the production image and starts it: the image holds only some
+# folders (see Dockerfile), so a file the server reads from disk and the
+# image lacks would otherwise show up only on the Render preview.
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
+jobs:
+  image:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - run: docker build -t veroplay .
+      - name: Start the image and check it answers
+        run: |
+          docker run -d --name app -p 3001:3001 veroplay
+          # At startup the server applies the migrations, loads the email
+          # templates and reads the client's index.html.
+          for i in $(seq 1 30); do
+            curl -fsS http://localhost:3001/health && break
+            sleep 1
+          done
+          curl -fsS http://localhost:3001/health
+          curl -fsS http://localhost:3001/ | grep -q '<div id="root">'
+          curl -fsS http://localhost:3001/api/online | grep -q '"ok":true'
+      - name: Stop it as Render does
+        run: |
+          docker stop app
+          docker logs app 2>&1 | grep -q 'SIGTERM: saving'
+      - if: always()
+        run: docker logs app || true
