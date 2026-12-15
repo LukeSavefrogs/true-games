@@ -11,6 +11,13 @@ e questo progetto segue il [Versionamento Semantico](https://semver.org/lang/it/
 
 ### Aggiunto
 
+- **Habanero**: un nuovo gioco di carte da 2 a 4 giocatori, online o
+  contro il computer (tre livelli, fino a tre avversari), in una cucina
+  piccante. Gioca le carte azione, poi pesca: chi pesca un Habanero senza
+  un Bicchiere di Latte è fuori, e vince l'ultimo che resta. Dieci carte ad
+  acquerello (Digiuno, Assaggia tu, Sbirciata in pentola, Impiattamento,
+  Raschia il fondo, Rimescola, Ruba ingrediente e altre), e Sputa per
+  annullare una carta anche fuori dal proprio turno.
 - **Sudoku 1 contro 1 online**: due giocatori riempiono la stessa griglia
   insieme, ogni casella va a chi la trova per primo e vince chi ne trova di
   più; 5 errori a testa, e la partita dà punti come ogni partita online.
