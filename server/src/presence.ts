@@ -25,6 +25,11 @@ export class Presence {
     return [...(this.sockets.get(id) ?? [])].some((s) => this.local.has(s)) ? 'playingLocal' : 'online';
   }
 
+  /** Every player online, with their status. */
+  list(): { id: PlayerId; status: Status }[] {
+    return [...this.sockets.keys()].map((id) => ({ id, status: this.status(id) }));
+  }
+
   /** A tab started or stopped playing a game on the device. */
   setLocal(id: PlayerId, socketId: string, playing: boolean) {
     if (!this.sockets.get(id)?.has(socketId)) return;
