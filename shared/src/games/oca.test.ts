@@ -6,9 +6,13 @@ const state = (over: Partial<OcaState> = {}): OcaState => ({ ...oca.setup(['a', 
 afterEach(() => vi.restoreAllMocks());
 
 describe('oca board', () => {
-  it('sends every jump to a plain square', () => {
-    for (const sq of Object.values(OCA_SQUARES)) {
+  it('sends every jump to a plain square, and ladders to their other end', () => {
+    for (const [at, sq] of Object.entries(OCA_SQUARES)) {
       if (!('to' in sq)) continue;
+      if (sq.kind === 'scala') {
+        expect(OCA_SQUARES[sq.to]).toEqual({ kind: 'scala', to: Number(at) });
+        continue;
+      }
       expect(OCA_SQUARES[sq.to]).toBeUndefined();
       expect(sq.to).toBeGreaterThan(0);
       expect(sq.to).toBeLessThan(OCA_GOAL);
@@ -17,8 +21,8 @@ describe('oca board', () => {
 
   it('moves forward with jumps and backward with penalties', () => {
     for (const [at, sq] of Object.entries(OCA_SQUARES)) {
-      if (!('to' in sq)) continue;
-      const forward = sq.kind === 'ponte' || sq.kind === 'scala' || sq.kind === 'avanti';
+      if (!('to' in sq) || sq.kind === 'scala') continue;
+      const forward = sq.kind === 'ponte' || sq.kind === 'avanti';
       expect(sq.to > Number(at)).toBe(forward);
     }
   });
@@ -44,6 +48,8 @@ describe('oca moves', () => {
   it('applies bridge, ladders, jumps and the skeleton', () => {
     expect(ocaRoll(state({ pos: [3, 0] }), [1, 2]).pos[0]).toBe(12);
     expect(ocaRoll(state({ pos: [23, 0] }), [1, 1]).pos[0]).toBe(49);
+    // The top of a ladder takes you down.
+    expect(ocaRoll(state({ pos: [47, 0] }), [1, 1]).pos[0]).toBe(25);
     expect(ocaRoll(state({ pos: [40, 0] }), [1, 2]).pos[0]).toBe(33);
     const s = ocaRoll(state({ pos: [55, 0] }), [1, 2]);
     expect(s.pos[0]).toBe(1);

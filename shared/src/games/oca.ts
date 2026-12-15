@@ -18,8 +18,9 @@ export type OcaSquare =
 export type OcaKind = OcaSquare['kind'];
 
 /**
- * Special squares of the board. Every jump lands on a plain square, so
- * effects never chain except through the geese.
+ * Special squares of the board. Ladders work both ways: up from their foot,
+ * down from their top. Every other jump lands on a plain square, so effects
+ * never chain except through the geese.
  */
 export const OCA_SQUARES: Readonly<Record<number, OcaSquare>> = {
   5: { kind: 'oca' },
@@ -39,8 +40,10 @@ export const OCA_SQUARES: Readonly<Record<number, OcaSquare>> = {
   43: { kind: 'labirinto', to: 33 },
   45: { kind: 'oca' },
   47: { kind: 'indietro', to: 44 },
+  49: { kind: 'scala', to: 25 },
   50: { kind: 'oca' },
   52: { kind: 'prigione', turns: 2 },
+  53: { kind: 'scala', to: 30 },
   54: { kind: 'oca' },
   57: { kind: 'indietro', to: 55 },
   58: { kind: 'scheletro', to: 1 },
