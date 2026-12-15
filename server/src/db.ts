@@ -95,7 +95,7 @@ export function connect(
 
 const conn = connect();
 const { db } = conn;
-const { players, results, soloResults, users, sessions, favorites, friendships, missionRewards, roomSnapshots, gameReleases } =
+const { players, results, soloResults, users, sessions, favorites, friendships, missionRewards, roomSnapshots, gameReleases, passwordResets } =
   conn.tables;
 
 /** UTC date and time in SQLite format (`YYYY-MM-DD HH:MM:SS`), the same for all databases. */
@@ -681,6 +681,50 @@ export async function addSession(tokenHash: string, userId: string) {
 
 export async function deleteSession(tokenHash: string) {
   await db.delete(sessions).where(eq(sessions.tokenHash, tokenHash));
+}
+
+// --- Password resets ---
+
+/** Stores a reset token for the account, replacing any earlier one. */
+export async function addPasswordReset(tokenHash: string, userId: string, ttlMs: number) {
+  const expiresAt = new Date(Date.now() + ttlMs).toISOString().replace('T', ' ').slice(0, 19);
+  await db.transaction(async (tx) => {
+    await tx.delete(passwordResets).where(eq(passwordResets.userId, userId));
+    await tx.insert(passwordResets).values({ tokenHash, userId, expiresAt, createdAt: now() });
+  });
+}
+
+/** Account of a reset token that is still valid. */
+export async function passwordResetUser(tokenHash: string): Promise<string | null> {
+  const [row] = await db
+    .select({ userId: passwordResets.userId, expiresAt: passwordResets.expiresAt })
+    .from(passwordResets)
+    .where(eq(passwordResets.tokenHash, tokenHash));
+  return row && row.expiresAt > now() ? row.userId : null;
+}
+
+/**
+ * Sets a new password with a reset token, once: the token is used up and
+ * every device logged in to the account is logged out, except the one given.
+ * Returns the account, or null if the token is unknown or expired.
+ */
+export async function resetPassword(tokenHash: string, passwordHash: string, newSession: string): Promise<string | null> {
+  return db.transaction(async (tx) => {
+    const [row] = await tx
+      .delete(passwordResets)
+      .where(eq(passwordResets.tokenHash, tokenHash))
+      .returning({ userId: passwordResets.userId, expiresAt: passwordResets.expiresAt });
+    if (!row || row.expiresAt <= now()) return null;
+    await tx.update(users).set({ passwordHash }).where(eq(users.id, row.userId));
+    await tx.delete(sessions).where(eq(sessions.userId, row.userId));
+    await tx.insert(sessions).values({ tokenHash: newSession, userId: row.userId, createdAt: now() });
+    return row.userId;
+  });
+}
+
+/** Drops expired reset tokens. */
+export async function cleanPasswordResets() {
+  await db.delete(passwordResets).where(sql`${passwordResets.expiresAt} <= ${now()}`);
 }
 
 /** Rooms saved longer ago than this are left over from an old shutdown: not restored. */

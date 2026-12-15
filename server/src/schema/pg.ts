@@ -68,6 +68,20 @@ export const sessions = pgTable(
   (t) => [index('sessions_user').on(t.userId)],
 );
 
+/** Pending password resets: SHA-256 of the emailed token -> account, until it expires or is used. */
+export const passwordResets = pgTable(
+  'password_resets',
+  {
+    tokenHash: text('token_hash').primaryKey(),
+    userId: text('user_id')
+      .notNull()
+      .references(() => users.id),
+    expiresAt: text('expires_at').notNull(),
+    createdAt: text('created_at').notNull(),
+  },
+  (t) => [index('password_resets_user').on(t.userId)],
+);
+
 /**
  * Games starred by a player (guest or account), pinned at the top of the
  * catalog. No foreign key: a guest can star a game before playing online.
