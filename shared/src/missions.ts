@@ -1,5 +1,5 @@
 import type { Outcome } from './points';
-import { ADDED_AT, games, type GameId, type SoloResultGameId } from './registry';
+import { ADDED_AT, games, ONLINE_SINCE, type GameId, type SoloResultGameId } from './registry';
 import { meetsMinLevel, type SoloRecord } from './solo';
 
 /*
@@ -91,6 +91,7 @@ export const GAME_PACE: Record<GameId, { typicalSeconds: number; fastSeconds: nu
   scopa: { typicalSeconds: 18 * 60, fastSeconds: 11 * 60 },
   ludo: { typicalSeconds: 20 * 60, fastSeconds: 12 * 60 },
   solitaire: { typicalSeconds: 5 * 60, fastSeconds: 150 },
+  sudoku: { typicalSeconds: 8 * 60, fastSeconds: 5 * 60 },
   burraco: { typicalSeconds: 25 * 60, fastSeconds: 15 * 60 },
 };
 
@@ -209,8 +210,11 @@ function dailyGames(day: string, addedAt: Partial<Record<GameId, string>>): Game
     .map(([g]) => g);
 }
 
-/** When each online game was added (merge time), the fallback for when it went live. */
-export const ONLINE_ADDED_AT = Object.fromEntries(GAME_IDS.map((g) => [g, ADDED_AT[g]])) as Record<GameId, string>;
+/**
+ * When each online game was added (merge time, or when its online mode was,
+ * for games first played alone), the fallback for when it went live.
+ */
+export const ONLINE_ADDED_AT = Object.fromEntries(GAME_IDS.map((g) => [g, ONLINE_SINCE[g] ?? ADDED_AT[g]])) as Record<GameId, string>;
 
 /*
  * Daily missions: one from each slot, picked by the date, so everyone gets
