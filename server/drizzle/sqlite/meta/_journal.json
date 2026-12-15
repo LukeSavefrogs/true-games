@@ -85,6 +85,20 @@
       "when": 1797286043085,
       "tag": "0011_add_game_releases",
       "breakpoints": true
+    },
+    {
+      "idx": 12,
+      "version": "6",
+      "when": 1797320891865,
+      "tag": "0012_add_password_resets",
+      "breakpoints": true
+    },
+    {
+      "idx": 13,
+      "version": "6",
+      "when": 1797332434848,
+      "tag": "0013_add_email_verification",
+      "breakpoints": true
     }
   ]
 }

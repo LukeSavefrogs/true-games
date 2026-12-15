@@ -18,7 +18,9 @@ import { LeaderboardPage } from './pages/LeaderboardPage';
 import { LocalPage } from './pages/LocalPage';
 import { MarathonLocal } from './marathon/MarathonLocal';
 import { MarathonPage } from './marathon/MarathonPage';
+import { ResetPasswordPage } from './pages/ResetPasswordPage';
 import { RoomPage } from './pages/RoomPage';
+import { VerifyEmailPage } from './pages/VerifyEmailPage';
 import { WatchPage } from './pages/WatchPage';
 import { WelcomePage } from './pages/WelcomePage';
 import { AutoUpdate } from './components/AutoUpdate';
@@ -55,6 +57,8 @@ export function App() {
             <Route path="/games" element={<Home />} />
             <Route path="/leaderboard" element={<LeaderboardPage />} />
             <Route path="/account" element={<AccountPage />} />
+            <Route path="/reset-password" element={<ResetPasswordPage />} />
+            <Route path="/verify-email" element={<VerifyEmailPage />} />
             <Route path="/friends" element={<FriendsPage />} />
             <Route path="/changelog" element={<ChangelogPage />} />
             <Route path="/game/:gameId" element={<GamePage />} />

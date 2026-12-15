@@ -14,6 +14,11 @@ e questo progetto segue il [Versionamento Semantico](https://semver.org/lang/it/
 - **Gioco dell'Oca**: da 2 a 4 giocatori online o sullo stesso
   dispositivo, o 1 contro 1 contro il computer, in corsa verso la
   casella 63 tra oche, scale, pozzo, prigione e scheletro.
+- **Recupero password**: "Password dimenticata?" nella pagina di accesso
+  manda per email un link, valido 30 minuti, per scegliere una nuova
+  password.
+- **Conferma email**: un'email di benvenuto alla registrazione con un link
+  per confermare l'indirizzo; il profilo mostra se è confermato.
 
 ## [0.3.0] - 2026-12-15
 

@@ -1,0 +1,43 @@
+{
+  "common": {
+    "tagline": "Games to play together, online or on the same device.",
+    "never": "TRUESAVE will never ask for your password by email.",
+    "fallback": "If the button doesn't work, copy and paste this address into your browser:"
+  },
+  "reset": {
+    "subject": "Reset your TRUESAVE password",
+    "preheader": "Choose a new password: the link is valid for {{minutes}} minutes.",
+    "title": "Reset your password",
+    "hello": "Hi {{name}},",
+    "body": "we received a request to reset the password of your TRUESAVE account. Press the button below to choose a new one.",
+    "button": "Choose a new password",
+    "expires": "The link is valid for {{minutes}} minutes and works only once.",
+    "ignoreTitle": "Wasn't you?",
+    "ignore": "Ignore this email: your password stays the same, and nobody can change it without this link.",
+    "why": "You are receiving this email because someone asked to reset the password of the account {{name}} on {{host}}."
+  },
+  "welcome": {
+    "subject": "Welcome to TRUESAVE",
+    "preheader": "Your account {{name}} is ready.",
+    "title": "Hi {{name}}, welcome!",
+    "body": "Your account is ready: points, missions, friends and favorites now follow you on every device you log in on.",
+    "confirmBody": "Confirm that it's really your address, so you can always recover your password if you forget it.",
+    "button": "Confirm your email",
+    "expires": "The confirmation link is valid for {{days}} days.",
+    "notYouTitle": "Didn't sign up?",
+    "notYou": "Ignore this email: without confirmation the address isn't verified.",
+    "why": "You are receiving this email because the account {{name}} was created on {{host}} with this address."
+  },
+  "confirm": {
+    "subject": "Confirm the email of your TRUESAVE account",
+    "preheader": "The confirmation link is valid for {{days}} days.",
+    "title": "Confirm your email",
+    "hello": "Hi {{name}},",
+    "body": "please confirm that this is really your address, so you can always recover your password if you forget it.",
+    "button": "Confirm your email",
+    "expires": "The confirmation link is valid for {{days}} days.",
+    "notYouTitle": "Didn't sign up?",
+    "notYou": "Ignore this email: without confirmation the address isn't verified.",
+    "why": "You are receiving this email because the account {{name}} was created on {{host}} with this address."
+  }
+}
