@@ -1,0 +1,43 @@
+{
+  "common": {
+    "tagline": "Juegos para jugar juntos, online o en el mismo dispositivo.",
+    "never": "TRUESAVE nunca te pedirá la contraseña por correo.",
+    "fallback": "Si el botón no funciona, copia y pega esta dirección en tu navegador:"
+  },
+  "reset": {
+    "subject": "Restablece tu contraseña de TRUESAVE",
+    "preheader": "Elige una nueva contraseña: el enlace es válido durante {{minutes}} minutos.",
+    "title": "Restablece tu contraseña",
+    "hello": "Hola {{name}}:",
+    "body": "hemos recibido una solicitud para restablecer la contraseña de tu cuenta de TRUESAVE. Pulsa el botón de abajo para elegir una nueva.",
+    "button": "Elegir una nueva contraseña",
+    "expires": "El enlace es válido durante {{minutes}} minutos y solo se puede usar una vez.",
+    "ignoreTitle": "¿No has sido tú?",
+    "ignore": "Ignora este correo: tu contraseña no cambia y nadie puede cambiarla sin este enlace.",
+    "why": "Recibes este correo porque alguien pidió restablecer la contraseña de la cuenta {{name}} en {{host}}."
+  },
+  "welcome": {
+    "subject": "Te damos la bienvenida a TRUESAVE",
+    "preheader": "Tu cuenta {{name}} está lista.",
+    "title": "¡Hola {{name}}, te damos la bienvenida!",
+    "body": "Tu cuenta está lista: puntos, misiones, amigos y favoritos ahora te siguen en todos los dispositivos en los que inicies sesión.",
+    "confirmBody": "Confirma que es realmente tu dirección, así siempre podrás recuperar la contraseña si la olvidas.",
+    "button": "Confirmar el correo",
+    "expires": "El enlace de confirmación es válido durante {{days}} días.",
+    "notYouTitle": "¿No te has registrado tú?",
+    "notYou": "Ignora este correo: sin confirmación la dirección no queda verificada.",
+    "why": "Recibes este correo porque se creó la cuenta {{name}} en {{host}} con esta dirección."
+  },
+  "confirm": {
+    "subject": "Confirma el correo de tu cuenta de TRUESAVE",
+    "preheader": "El enlace de confirmación es válido durante {{days}} días.",
+    "title": "Confirma tu correo",
+    "hello": "Hola {{name}}:",
+    "body": "confirma que esta es realmente tu dirección, así siempre podrás recuperar la contraseña si la olvidas.",
+    "button": "Confirmar el correo",
+    "expires": "El enlace de confirmación es válido durante {{days}} días.",
+    "notYouTitle": "¿No te has registrado tú?",
+    "notYou": "Ignora este correo: sin confirmación la dirección no queda verificada.",
+    "why": "Recibes este correo porque se creó la cuenta {{name}} en {{host}} con esta dirección."
+  }
+}
