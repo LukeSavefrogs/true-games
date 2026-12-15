@@ -184,7 +184,7 @@ Anyone with the link can join.
 
 ## Production
 
-`docker build -t veroplay .` → a single container on port 3001 (PWA + server), database in `/data`.
+`docker build -t veroplay .` → a single container on port 3001 (PWA + server), database in `/data`. The image holds only what runs: the built client (`client/dist`), the server bundled by esbuild (`server/dist`) with its migrations and email templates, and the server's runtime packages (`npm ci --omit=dev -w server`); the client's packages and the devDependencies stay in the build stage.
 
 After a deploy the installed app downloads the new version in the background: it checks every hour and when it comes back to the foreground, then updates by itself, never during a game (room, local game or TV screen): on the first page change outside games, or when the app goes to the background, but not if a field has text typed in it. It never reloads while a page is being used. With several tabs open, a tab in a game keeps playing and updates when it leaves. The logic is in `client/src/pwa.ts` and `client/src/components/AutoUpdate.tsx`.
 

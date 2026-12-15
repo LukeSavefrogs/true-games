@@ -184,7 +184,7 @@ Chiunque abbia il link può entrare.
 
 ## Produzione
 
-`docker build -t veroplay .` → un solo container sulla porta 3001 (PWA + server), database in `/data`.
+`docker build -t veroplay .` → un solo container sulla porta 3001 (PWA + server), database in `/data`. L'immagine contiene solo ciò che gira: il client compilato (`client/dist`), il server impacchettato da esbuild (`server/dist`) con le sue migrazioni e i template delle email, e i pacchetti che il server usa a runtime (`npm ci --omit=dev -w server`); i pacchetti del client e le devDependencies restano nello stage di build.
 
 Dopo un deploy l'app installata scarica la nuova versione in sottofondo: controlla ogni ora e quando torna in primo piano, poi si aggiorna da solo, mai durante una partita (stanza, partita locale o schermo TV): al primo cambio di pagina fuori dalle partite, o quando l'app passa in secondo piano, ma non se in un campo c'è del testo scritto. Non ricarica mai mentre si sta usando una pagina. Con più schede aperte, una scheda in partita continua a giocare e si aggiorna quando ne esce. La logica è in `client/src/pwa.ts` e `client/src/components/AutoUpdate.tsx`.
 
