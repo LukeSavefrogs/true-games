@@ -290,6 +290,16 @@ authRouter.post('/forgot', async (req, res) => {
   }
 });
 
+/** Whether a reset link is still valid, so the page can say so before asking for a password. */
+authRouter.post('/reset/check', async (req, res) => {
+  const token = typeof req.body?.token === 'string' ? req.body.token : '';
+  const ip = ipKey(req.ip ?? '');
+  if (resetFailures.blocked(ip)) return fail(res, 429, msg('Troppi tentativi: riprova tra qualche minuto'));
+  const valid = /^[A-Za-z0-9_-]{43}$/.test(token) && !!(await passwordResetUser(sha256(token)));
+  if (!valid) resetFailures.hit(ip);
+  res.json({ ok: true, valid });
+});
+
 /** Sets a new password with an emailed token and logs this browser in. */
 authRouter.post('/reset', async (req, res) => {
   const token = typeof req.body?.token === 'string' ? req.body.token : '';

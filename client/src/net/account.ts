@@ -113,6 +113,12 @@ export async function forgotPassword(loginName: string): Promise<Result> {
   return api('forgot', { login: loginName });
 }
 
+/** Whether a reset link is still valid (null if the server can't be reached). */
+export async function checkResetToken(token: string): Promise<boolean | null> {
+  const res = await api<{ valid: boolean }>('reset/check', { token });
+  return res.ok ? res.valid : null;
+}
+
 /** Sets a new password with the emailed token and logs this browser in. */
 export async function resetPassword(token: string, password: string): Promise<Result> {
   const res = await api<{ token: string; account: Account }>('reset', { token, password });

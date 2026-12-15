@@ -50,8 +50,8 @@ msgstr "Demasiados registros: inténtalo más tarde"
 
 #. js-lingui-explicit-id
 #: ../server/src/auth.ts:198
-#: ../server/src/auth.ts:336
-#: ../server/src/auth.ts:342
+#: ../server/src/auth.ts:346
+#: ../server/src/auth.ts:352
 msgid "Nome utente già in uso"
 msgstr "Nombre de usuario ya en uso"
 
@@ -72,7 +72,8 @@ msgstr "Introduce nombre de usuario o correo y contraseña"
 
 #. js-lingui-explicit-id
 #: ../server/src/auth.ts:226
-#: ../server/src/auth.ts:301
+#: ../server/src/auth.ts:297
+#: ../server/src/auth.ts:311
 msgid "Troppi tentativi: riprova tra qualche minuto"
 msgstr "Demasiados intentos: inténtalo dentro de unos minutos"
 
@@ -92,63 +93,63 @@ msgid "Troppe richieste: riprova tra qualche minuto"
 msgstr "Demasiadas solicitudes: vuelve a intentarlo en unos minutos"
 
 #. js-lingui-explicit-id
-#: ../server/src/auth.ts:297
 #: ../server/src/auth.ts:307
+#: ../server/src/auth.ts:317
 msgid "Link non valido o scaduto: chiedine uno nuovo"
 msgstr "Enlace no válido o caducado: pide uno nuevo"
 
 #. js-lingui-explicit-id
-#: ../server/src/auth.ts:330
+#: ../server/src/auth.ts:340
 msgid "Devi accedere per cambiare nome utente"
 msgstr "Debes iniciar sesión para cambiar el nombre de usuario"
 
 #. js-lingui-explicit-id
-#: ../server/src/auth.ts:352
+#: ../server/src/auth.ts:362
 msgid "Devi accedere per scegliere l'avatar"
 msgstr "Debes iniciar sesión para elegir el avatar"
 
 #. js-lingui-explicit-id
-#: ../server/src/auth.ts:356
+#: ../server/src/auth.ts:366
 msgid "Avatar sconosciuto"
 msgstr "Avatar desconocido"
 
 #. js-lingui-explicit-id
-#: ../server/src/auth.ts:358
+#: ../server/src/auth.ts:368
 msgid "Avatar non ancora sbloccato"
 msgstr "Avatar aún no desbloqueado"
 
 #. js-lingui-explicit-id
-#: ../server/src/auth.ts:370
+#: ../server/src/auth.ts:380
 msgid "Devi accedere per personalizzare il profilo"
 msgstr "Tienes que iniciar sesión para personalizar el perfil"
 
 #. js-lingui-explicit-id
-#: ../server/src/auth.ts:375
+#: ../server/src/auth.ts:385
 msgid "Titolo sconosciuto"
 msgstr "Título desconocido"
 
 #. js-lingui-explicit-id
-#: ../server/src/auth.ts:375
+#: ../server/src/auth.ts:385
 msgid "Cornice sconosciuta"
 msgstr "Marco desconocido"
 
 #. js-lingui-explicit-id
-#: ../server/src/auth.ts:377
+#: ../server/src/auth.ts:387
 msgid "Raggiungi il livello {level} per sbloccarlo"
 msgstr "Alcanza el nivel {level} para desbloquearlo"
 
 #. js-lingui-explicit-id
-#: ../server/src/auth.ts:389
+#: ../server/src/auth.ts:399
 msgid "Devi accedere per salvare la lingua"
 msgstr "Debes iniciar sesión para guardar el idioma"
 
 #. js-lingui-explicit-id
-#: ../server/src/auth.ts:391
+#: ../server/src/auth.ts:401
 msgid "Lingua non supportata"
 msgstr "Idioma no admitido"
 
 #. js-lingui-explicit-id
-#: ../server/src/auth.ts:406
+#: ../server/src/auth.ts:416
 msgid "Servizio non disponibile, riprova"
 msgstr "Servicio no disponible, inténtalo de nuevo"
 
@@ -7445,35 +7446,43 @@ msgstr "Victoria"
 msgid "Sconfitta"
 msgstr "Derrota"
 
-#: src/pages/ResetPasswordPage.tsx:24
+#: src/pages/ResetPasswordPage.tsx:38
 msgid "Le due password non coincidono"
 msgstr "Las dos contraseñas no coinciden"
 
-#: src/pages/ResetPasswordPage.tsx:37
+#: src/pages/ResetPasswordPage.tsx:51
 msgid "Nuova password"
 msgstr "Nueva contraseña"
 
-#: src/pages/ResetPasswordPage.tsx:41
+#: src/pages/ResetPasswordPage.tsx:54
+msgid "Controllo il link…"
+msgstr "Comprobando el enlace…"
+
+#: src/pages/ResetPasswordPage.tsx:59
+msgid "Questo link è scaduto o è già stato usato. Chiedine uno nuovo da \"Password dimenticata?\"."
+msgstr "Este enlace ha caducado o ya se ha usado. Pide uno nuevo desde \"¿Has olvidado tu contraseña?\"."
+
+#: src/pages/ResetPasswordPage.tsx:60
 msgid "Questo link non è valido. Aprilo di nuovo dall'email, oppure chiedine uno nuovo."
 msgstr "Este enlace no es válido. Ábrelo de nuevo desde el correo o pide uno nuevo."
 
-#: src/pages/ResetPasswordPage.tsx:43
+#: src/pages/ResetPasswordPage.tsx:63
 msgid "Vai all'accesso"
 msgstr "Ir al inicio de sesión"
 
-#: src/pages/ResetPasswordPage.tsx:48
+#: src/pages/ResetPasswordPage.tsx:68
 msgid "Nuova password (almeno 8 caratteri)"
 msgstr "Nueva contraseña (al menos 8 caracteres)"
 
-#: src/pages/ResetPasswordPage.tsx:56
+#: src/pages/ResetPasswordPage.tsx:76
 msgid "Ripeti la password"
 msgstr "Repite la contraseña"
 
-#: src/pages/ResetPasswordPage.tsx:60
+#: src/pages/ResetPasswordPage.tsx:80
 msgid "Salva e accedi"
 msgstr "Guardar e iniciar sesión"
 
-#: src/pages/ResetPasswordPage.tsx:62
+#: src/pages/ResetPasswordPage.tsx:82
 msgid "Gli altri dispositivi collegati all'account verranno disconnessi."
 msgstr "Los demás dispositivos conectados a la cuenta cerrarán sesión."
 
