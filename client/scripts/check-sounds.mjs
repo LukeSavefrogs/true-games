@@ -4,7 +4,7 @@
  * - no peak close to clipping;
  * - every file listed in the credits.
  *
- * Needs ffmpeg. Usage: npm run check:sounds [-- options] (--help lists them).
+ * Uses the ffmpeg of ffmpeg-static (or FFMPEG_BIN). Usage: npm run check:sounds [-- options] (--help lists them).
  * Exits with 1 if a file fails a check, 2 on a wrong option.
  */
 import { spawnSync } from 'node:child_process';
@@ -12,6 +12,10 @@ import { readdirSync, readFileSync } from 'node:fs';
 import { resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { parseArgs } from 'node:util';
+import ffmpegStatic from 'ffmpeg-static';
+
+/** The binary downloaded by ffmpeg-static (FFMPEG_BIN overrides it), or the system's. */
+const FFMPEG = ffmpegStatic ?? 'ffmpeg';
 
 // ---------------------------------------------------------------------------
 // Options: each one can be set by a flag or an environment variable.
@@ -113,7 +117,7 @@ function readConfig() {
 function measure(file) {
   // Padded with silence: EBU R128 needs at least 400 ms to measure a short sound.
   const filter = 'apad=pad_dur=1,ebur128=peak=sample';
-  const result = spawnSync('ffmpeg', ['-nostdin', '-hide_banner', '-i', file, '-af', filter, '-f', 'null', '-'], {
+  const result = spawnSync(FFMPEG, ['-nostdin', '-hide_banner', '-i', file, '-af', filter, '-f', 'null', '-'], {
     encoding: 'utf8',
   });
   if (result.error) throw result.error;
