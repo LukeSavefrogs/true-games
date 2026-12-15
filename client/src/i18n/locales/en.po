@@ -50,8 +50,8 @@ msgstr "Too many sign-ups: try again later"
 
 #. js-lingui-explicit-id
 #: ../server/src/auth.ts:201
-#: ../server/src/auth.ts:397
-#: ../server/src/auth.ts:403
+#: ../server/src/auth.ts:402
+#: ../server/src/auth.ts:408
 msgid "Nome utente già in uso"
 msgstr "Username already taken"
 
@@ -111,57 +111,62 @@ msgid "Devi accedere per confermare l'email"
 msgstr "You must log in to confirm your email"
 
 #. js-lingui-explicit-id
-#: ../server/src/auth.ts:391
+#: ../server/src/auth.ts:386
+msgid "Invio dell'email non riuscito: riprova più tardi"
+msgstr "Sending the email failed: try again later"
+
+#. js-lingui-explicit-id
+#: ../server/src/auth.ts:396
 msgid "Devi accedere per cambiare nome utente"
 msgstr "You must log in to change your username"
 
 #. js-lingui-explicit-id
-#: ../server/src/auth.ts:413
+#: ../server/src/auth.ts:418
 msgid "Devi accedere per scegliere l'avatar"
 msgstr "You must log in to choose an avatar"
 
 #. js-lingui-explicit-id
-#: ../server/src/auth.ts:417
+#: ../server/src/auth.ts:422
 msgid "Avatar sconosciuto"
 msgstr "Unknown avatar"
 
 #. js-lingui-explicit-id
-#: ../server/src/auth.ts:419
+#: ../server/src/auth.ts:424
 msgid "Avatar non ancora sbloccato"
 msgstr "Avatar not unlocked yet"
 
 #. js-lingui-explicit-id
-#: ../server/src/auth.ts:431
+#: ../server/src/auth.ts:436
 msgid "Devi accedere per personalizzare il profilo"
 msgstr "You need to log in to customize your profile"
 
 #. js-lingui-explicit-id
-#: ../server/src/auth.ts:436
+#: ../server/src/auth.ts:441
 msgid "Titolo sconosciuto"
 msgstr "Unknown title"
 
 #. js-lingui-explicit-id
-#: ../server/src/auth.ts:436
+#: ../server/src/auth.ts:441
 msgid "Cornice sconosciuta"
 msgstr "Unknown frame"
 
 #. js-lingui-explicit-id
-#: ../server/src/auth.ts:438
+#: ../server/src/auth.ts:443
 msgid "Raggiungi il livello {level} per sbloccarlo"
 msgstr "Reach level {level} to unlock it"
 
 #. js-lingui-explicit-id
-#: ../server/src/auth.ts:450
+#: ../server/src/auth.ts:455
 msgid "Devi accedere per salvare la lingua"
 msgstr "You must log in to save the language"
 
 #. js-lingui-explicit-id
-#: ../server/src/auth.ts:452
+#: ../server/src/auth.ts:457
 msgid "Lingua non supportata"
 msgstr "Language not supported"
 
 #. js-lingui-explicit-id
-#: ../server/src/auth.ts:467
+#: ../server/src/auth.ts:472
 msgid "Servizio non disponibile, riprova"
 msgstr "Service unavailable, try again"
 

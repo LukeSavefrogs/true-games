@@ -379,7 +379,12 @@ authRouter.post('/verify/resend', async (req, res) => {
   if (account.emailVerified) return res.json({ ok: true });
   if (confirmEmails.blocked(userId)) return fail(res, 429, msg('Troppe richieste: riprova tra qualche minuto'));
   confirmEmails.hit(userId);
-  await sendConfirmation(req, userId, account, true);
+  try {
+    await sendConfirmation(req, userId, account, true);
+  } catch (err) {
+    console.error('Email confirmation: sending failed', err);
+    return fail(res, 502, msg("Invio dell'email non riuscito: riprova più tardi"));
+  }
   res.json({ ok: true });
 });
 
