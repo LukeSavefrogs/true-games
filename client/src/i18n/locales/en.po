@@ -2687,26 +2687,44 @@ msgid "Ordina i giochi"
 msgstr "Sort the games"
 
 #. placeholder {0}: names.length
-#: src/components/SuspendedGuard.tsx:18
+#: src/components/SuspendedGuard.tsx:29
 msgid "{0, plural, one {Partita in sospeso} other {Partite in sospeso}}"
 msgstr "{0, plural, one {Unfinished game} other {Unfinished games}}"
 
 #. placeholder {0}: names.length
-#: src/components/SuspendedGuard.tsx:20
+#: src/components/SuspendedGuard.tsx:32
 msgid "{0, plural, one {Hai una partita di {games} lasciata a metà: se giochi a questo gioco finisce come persa e non potrai riprenderla.} other {Hai delle partite lasciate a metà ({games}): se giochi a questo gioco finiscono come perse e non potrai riprenderle.}}"
 msgstr "{0, plural, one {You have a {games} game left halfway: if you play this game it ends as lost and you can't resume it.} other {You have games left halfway ({games}): if you play this game they end as lost and you can't resume them.}}"
 
-#: src/components/SuspendedGuard.tsx:27
+#: src/components/SuspendedGuard.tsx:38
+msgid "Hai una partita di {games} lasciata a metà e già vinta: se giochi a questo gioco finisce, conta come vinta e non potrai riprenderla."
+msgstr "You have a {games} game left halfway that you've already won: if you play this game it ends, counts as won and you can't resume it."
+
+#: src/components/SuspendedGuard.tsx:41
+msgid "Hai delle partite lasciate a metà ({games}): se giochi a questo gioco finiscono e non potrai riprenderle."
+msgstr "You have games left halfway ({games}): if you play this game they end and you can't resume them."
+
+#. placeholder {0}: won.length
+#: src/components/SuspendedGuard.tsx:42
+msgid "{0, plural, one {Quella di {wonGames} l'hai già vinta e conta come vinta.} other {Quelle di {wonGames} le hai già vinte e contano come vinte.}}"
+msgstr "{0, plural, one {You've already won the {wonGames} one, so it counts as won.} other {You've already won the {wonGames} ones, so they count as won.}}"
+
+#. placeholder {0}: lost.length
+#: src/components/SuspendedGuard.tsx:48
+msgid "{0, plural, one {Quella di {lostGames} conta come persa.} other {Quelle di {lostGames} contano come perse.}}"
+msgstr "{0, plural, one {The {lostGames} one counts as lost.} other {The {lostGames} ones count as lost.}}"
+
+#: src/components/SuspendedGuard.tsx:56
 #: src/pages/RoomPage.tsx:98
 msgid "Torna indietro"
 msgstr "Go back"
 
-#: src/components/SuspendedGuard.tsx:30
+#: src/components/SuspendedGuard.tsx:59
 msgid "Gioca comunque"
 msgstr "Play anyway"
 
-#: src/components/SuspendedGuard.tsx:58
-#: src/components/SuspendedGuard.tsx:95
+#: src/components/SuspendedGuard.tsx:87
+#: src/components/SuspendedGuard.tsx:124
 msgid "Partita in sospeso"
 msgstr "Unfinished game"
 
@@ -5032,7 +5050,7 @@ msgid "1 giocatore"
 msgstr "1 player"
 
 #: src/games/index.ts:350
-#: src/games/suspended.ts:34
+#: src/games/suspended.ts:36
 msgid "Sudoku"
 msgstr "Sudoku"
 
@@ -5041,7 +5059,7 @@ msgid "Riempi la griglia con i numeri da 1 a 9, senza ripetizioni."
 msgstr "Fill the grid with the numbers 1 to 9, with no repeats."
 
 #: src/games/index.ts:363
-#: src/games/suspended.ts:63
+#: src/games/suspended.ts:65
 msgid "2048"
 msgstr "2048"
 
@@ -7184,7 +7202,7 @@ msgstr "An interrupted game stays saved and can be continued later. Played alone
 msgid "<0>Sfida 1 contro 1 online</0>: quando la griglia è completa vince chi ha trovato più caselle (con lo stesso numero è pareggio), e chi arriva al {SUDOKU_DUEL_MAX_MISTAKES}° errore perde subito. Come ogni partita online, assegna punti in base alla durata e conta per le missioni."
 msgstr "<0>1 vs 1 online challenge</0>: when the grid is complete, whoever found more cells wins (the same number is a draw), and whoever reaches mistake number {SUDOKU_DUEL_MAX_MISTAKES} loses at once. Like every online game, it awards points based on its length and counts for missions."
 
-#: src/games/suspended.ts:48
+#: src/games/suspended.ts:50
 msgid "Solitario"
 msgstr "Solitaire"
 
