@@ -45,6 +45,8 @@ interface Props {
   tick: unknown;
   /** Extra line under the players (e.g. the score of local games). */
   extra?: ReactNode;
+  /** Shown instead of whose turn it is (e.g. while the computer's engine loads). */
+  status?: string;
 }
 
 const ORDER: ChessPieceType[] = ['q', 'r', 'b', 'n', 'p'];
@@ -64,7 +66,7 @@ const material = (board: ChessView['board'], side: ChessSide) =>
   board.reduce((sum, p) => sum + (p && chessSide(p) === side ? CHESS_POINTS[chessType(p)] : 0), 0);
 
 /** Players with their clocks and captures, the turn, the board, draw offers, resigning and the moves played. */
-export function ChessTable({ view, name, you, tagYou = false, canPlay, onPlay, onDraw, onResign, cpu, tick, extra }: Props) {
+export function ChessTable({ view, name, you, tagYou = false, canPlay, onPlay, onDraw, onResign, cpu, tick, extra, status }: Props) {
   const over = view.winners !== null;
   const current = over ? null : view.players[view.turn];
   const clockLeft = useCountdown(view.clockLeft && !over ? view.clockLeft[view.turn] : null, tick);
@@ -138,7 +140,7 @@ export function ChessTable({ view, name, you, tagYou = false, canPlay, onPlay, o
       {extra}
       {!over && (
         <p className="status with-icon">
-          {current === you ? t`Tocca a te` : t`Tocca a ${ph({ name: name(current!) })}`}
+          {status ?? (current === you ? t`Tocca a te` : t`Tocca a ${ph({ name: name(current!) })}`)}
           <PieceImg piece={pieceOf('k', view.turn)} className="chess-badge" />
         </p>
       )}

@@ -20,7 +20,7 @@ import { tr } from '../../i18n';
 import { useMarathon } from '../../marathon/context';
 import { SetupButton } from '../../marathon/SetupButton';
 import { ChessTable } from './ChessTable';
-import { stockfishMove, type ChessLevel } from './stockfish';
+import { stockfishMove, stockfishReady, type ChessLevel } from './stockfish';
 
 const LEVELS: ChessLevel[] = ['facile', 'media', 'difficile'];
 const LEVEL_NAMES: Record<ChessLevel, MessageDescriptor> = {
@@ -98,15 +98,19 @@ function ChessGame({ vsCpu, options, level, onChange }: GameProps) {
   }
 
   // The computer (Stockfish) thinks after a short pause, so the last move can be seen.
+  // The first time it is also downloaded, which can take a few seconds on a slow connection: a notice says so.
+  const [preparing, setPreparing] = useState(false);
   useEffect(() => {
     if (!vsCpu || current !== 'cpu') return;
     let stale = false;
+    if (!stockfishReady()) setPreparing(true);
     const timer = setTimeout(() => {
       void stockfishMove(state.fen, level).then((move) => !stale && apply(move, 'cpu'));
     }, 300);
     return () => {
       stale = true;
       clearTimeout(timer);
+      setPreparing(false);
     };
   }, [state, current, vsCpu, level]);
 
@@ -146,6 +150,7 @@ function ChessGame({ vsCpu, options, level, onChange }: GameProps) {
         onResign={(side) => apply({ resign: true }, state.players[side])}
         cpu={vsCpu ? 'cpu' : undefined}
         tick={state}
+        status={preparing ? t`Il computer si sta preparando…` : undefined}
         extra={
           <div className="scoreline">
             {ids.map((id) => (
