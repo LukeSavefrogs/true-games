@@ -81,6 +81,7 @@ export function useRoom(code: string, name: string) {
   }, []);
 
   const start = useCallback(() => run((s) => s.emitWithAck('game:start')), [run]);
+  const rematch = useCallback((want: boolean) => run((s) => s.emitWithAck('game:rematch', { want })), [run]);
   const sendMove = useCallback((move: unknown) => run((s) => s.emitWithAck('game:move', move)), [run]);
   // Real-time games: many moves a second, dropped while offline, errors ignored.
   const streamMove = useCallback((move: unknown) => {
@@ -100,5 +101,5 @@ export function useRoom(code: string, name: string) {
     void request((s) => s.emitWithAck('room:react', { reaction }));
   }, []);
 
-  return { room, me, error, connected, updating, reactions, start, sendMove, streamMove, setOptions, react, pick };
+  return { room, me, error, connected, updating, reactions, start, rematch, sendMove, streamMove, setOptions, react, pick };
 }

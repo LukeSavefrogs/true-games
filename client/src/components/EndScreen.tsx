@@ -1,6 +1,6 @@
 import { t, plural, ph } from '@lingui/core/macro';
 import type { GameResult, Outcome, PlayerId } from '@veroplay/shared';
-import { ChevronDown, ChevronRight, ChevronUp, LayoutGrid, ListOrdered, RotateCcw } from 'lucide-react';
+import { Check, ChevronDown, ChevronRight, ChevronUp, LayoutGrid, ListOrdered, RotateCcw } from 'lucide-react';
 import { useEffect, useState, type ReactNode } from 'react';
 import { Link } from 'react-router';
 import { playSound } from '../audio';
@@ -21,6 +21,10 @@ interface Props {
   /** Starts a new game against the same players; without it, `rematch` is shown instead. */
   onRematch?: () => void;
   rematchDisabled?: boolean;
+  /** Online: you asked for the rematch and wait for the others (pressing again takes it back). */
+  rematchAsked?: boolean;
+  /** Online: how many asked for the rematch, e.g. "1/2", also on the minimized result. */
+  rematchCount?: string;
   /** Replaces the rematch button (e.g. "the host can start the rematch"). */
   rematch?: ReactNode;
   /** Called before going back to the catalog (e.g. to leave the room). */
@@ -30,7 +34,19 @@ interface Props {
 }
 
 /** End of game: the outcome, "Rivincita" and "Torna ai giochi". */
-export function EndScreen({ outcome, title, detail, children, onRematch, rematchDisabled, rematch, onBack, inline }: Props) {
+export function EndScreen({
+  outcome,
+  title,
+  detail,
+  children,
+  onRematch,
+  rematchDisabled,
+  rematchAsked,
+  rematchCount,
+  rematch,
+  onBack,
+  inline,
+}: Props) {
   // A jingle when the game ends: a fanfare, a sad tune or a neutral one.
   useEffect(() => playSound(outcome), [outcome]);
   // Friends stop seeing a game on the device as in progress.
@@ -56,6 +72,11 @@ export function EndScreen({ outcome, title, detail, children, onRematch, rematch
       <button type="button" className={`end-pill end-${outcome}`} onClick={() => setOpen(true)} aria-label={t`Mostra il risultato`}>
         <OutcomeIcon outcome={outcome} size={20} />
         <span>{title ?? outcomeText(outcome)}</span>
+        {rematchCount && (
+          <span className="rematch-count with-icon" title={t`Hanno chiesto la rivincita`}>
+            <RotateCcw size={14} /> {rematchCount}
+          </span>
+        )}
         <ChevronUp size={18} />
       </button>
     );
@@ -79,8 +100,15 @@ export function EndScreen({ outcome, title, detail, children, onRematch, rematch
       {children}
       <div className="end-actions">
         {onRematch ? (
-          <button className="btn primary" onClick={onRematch} disabled={rematchDisabled}>
-            <RotateCcw size={18} /> {t`Rivincita`}
+          <button
+            className={`btn primary rematch-btn${rematchAsked ? ' asked' : ''}`}
+            onClick={onRematch}
+            disabled={rematchDisabled}
+            aria-pressed={rematchAsked}
+            title={rematchAsked ? t`Tocca di nuovo per annullare` : undefined}
+          >
+            {rematchAsked ? <Check size={18} /> : <RotateCcw size={18} />} {t`Rivincita`}
+            {rematchCount && <span className="rematch-count">{rematchCount}</span>}
           </button>
         ) : (
           rematch
