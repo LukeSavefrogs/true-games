@@ -29,6 +29,7 @@ import './snake.css';
 
 type Controls = 'swipe' | 'buttons';
 
+/** The single record kept before each speed had its own (now Classica's). */
 const RECORD_KEY = 'veroplay:snake-record';
 const CONTROLS_KEY = 'veroplay:snake-controls';
 const STATS_KEY = 'veroplay:snake-stats';
@@ -123,6 +124,11 @@ export function SnakeLocal() {
             ))}
           </div>
           <p className="hint">{tr(SPEED_HINTS[speed])}</p>
+          {stats.best[speed] > 0 && (
+            <p className="hint with-icon">
+              <Trophy size={16} className="snake-trophy" aria-hidden /> {t`Record`}: {stats.best[speed]}
+            </p>
+          )}
           <p className="hint">{t`Comandi`}</p>
           <ControlsSwitch value={controls} onChange={changeControls} />
           <SnakeCollection stats={stats} skin={skin} onSkin={changeSkin} />
@@ -139,6 +145,7 @@ export function SnakeLocal() {
   return (
     <SnakeGame
       speed={speed}
+      record={stats.best[speed]}
       controls={controls}
       skin={skin}
       onControls={changeControls}
@@ -163,6 +170,8 @@ function ControlsSwitch({ value, onChange }: { value: Controls; onChange: (c: Co
 
 interface GameProps {
   speed: SnakeSpeed;
+  /** Best score at this speed before this game. */
+  record: number;
   controls: Controls;
   skin: SnakeSkinId;
   onControls: (c: Controls) => void;
@@ -171,7 +180,7 @@ interface GameProps {
   onChange: () => void;
 }
 
-function SnakeGame({ speed, controls, skin, onControls, onFinish, onChange }: GameProps) {
+function SnakeGame({ speed, record: initialRecord, controls, skin, onControls, onFinish, onChange }: GameProps) {
   const [state, setState] = useState<SnakeState>(() => snakeSetup(SNAKE_COLS));
   const current = useRef(state);
   /** Turns asked but not made yet, so quick double turns aren't lost. */
@@ -181,7 +190,9 @@ function SnakeGame({ speed, controls, skin, onControls, onFinish, onChange }: Ga
   const [started, setStarted] = useState(false);
   const startedRef = useRef(started);
   startedRef.current = started;
-  const [record, setRecord] = useState(() => readNumber(RECORD_KEY));
+  // Each speed has its own record: a fast game never beats a slow one's.
+  const [record, setRecord] = useState(initialRecord);
+  const recordRef = useRef(record);
   const [newRecord, setNewRecord] = useState(false);
   /** Skins unlocked by the game just ended. */
   const [newSkins, setNewSkins] = useState<SnakeSkinId[]>([]);
@@ -263,9 +274,8 @@ function SnakeGame({ speed, controls, skin, onControls, onFinish, onChange }: Ga
         const seconds = Math.round(played.current / 1000);
         reportSolo({ gameId: 'snake', level: speed, won: false, score: next.eaten, seconds });
         setNewSkins(finishRef.current({ speed, eaten: next.eaten, seconds }));
-        const best = readNumber(RECORD_KEY);
-        if (next.eaten > best) {
-          localStorage.setItem(RECORD_KEY, String(next.eaten));
+        if (next.eaten > recordRef.current) {
+          recordRef.current = next.eaten;
           setRecord(next.eaten);
           setNewRecord(true);
         }

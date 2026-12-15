@@ -1,5 +1,6 @@
 import { msg } from '../i18n';
 import type { GameOption, GameResult, MoveCheck, PlayerId, TurnBasedGame } from '../game';
+import { MATCH_OPTION, matchWinner, newMatch, recordHand, type MatchProgress } from './match';
 
 export const BRISCOLA_SUITS = ['coppe', 'denari', 'spade', 'bastoni'] as const;
 export type BriscolaSuit = (typeof BRISCOLA_SUITS)[number];
@@ -30,6 +31,8 @@ export interface BriscolaState {
   tricks: number;
   /** Variant: points of the taken cards visible during the game. */
   showPoints: boolean;
+  /** "Best of 3" match (per team); missing for a single hand. */
+  match?: MatchProgress;
 }
 
 export interface BriscolaMove {
@@ -56,6 +59,7 @@ export interface BriscolaView {
   over: boolean;
   /** Points per team (index = team): at the end of the game or with `showPoints`. */
   points: number[] | null;
+  match?: MatchProgress;
 }
 
 export const BRISCOLA_VALUES: Record<BriscolaRank, number> = { 1: 11, 2: 0, 3: 10, 4: 0, 5: 0, 6: 0, 7: 0, 8: 2, 9: 3, 10: 4 };
@@ -98,11 +102,19 @@ export function teamPoints(taken: BriscolaCard[][]): number[] {
   return pts;
 }
 
+/** Deals a new hand; the `played`-th hand (from 0) is started by the next player in turn. */
+function deal(players: number, played: number): Omit<BriscolaState, 'players' | 'showPoints' | 'match'> {
+  const deck = shuffle(newBriscolaDeck());
+  const hands = Array.from({ length: players }, () => deck.splice(deck.length - 3, 3));
+  return { hands, deck, briscola: deck[0], table: [], turn: played % players, taken: hands.map(() => []), lastTrick: null, tricks: 0 };
+}
+
 const isOver = (s: BriscolaState) => s.table.length === 0 && s.hands.every((h) => h.length === 0);
 
 export const BRISCOLA_PLAYERS_ERROR = msg('La Briscola si gioca in 2 oppure in 4 (a coppie)');
 
 export const BRISCOLA_OPTIONS: readonly GameOption[] = [
+  MATCH_OPTION,
   {
     id: 'showPoints',
     label: msg('Punti visibili'),
@@ -124,20 +136,8 @@ export const briscola: TurnBasedGame<BriscolaState, BriscolaMove> = {
 
   setup(players, options) {
     if (players.length !== 2 && players.length !== 4) throw new Error(BRISCOLA_PLAYERS_ERROR);
-    const deck = shuffle(newBriscolaDeck());
-    const hands = players.map(() => deck.splice(deck.length - 3, 3));
-    return {
-      players: [...players],
-      hands,
-      deck,
-      briscola: deck[0],
-      table: [],
-      turn: 0,
-      taken: players.map(() => []),
-      lastTrick: null,
-      tricks: 0,
-      showPoints: options?.showPoints === true,
-    };
+    const match = newMatch(options, teamCount(players.length));
+    return { players: [...players], ...deal(players.length, 0), showPoints: options?.showPoints === true, ...(match && { match }) };
   },
 
   currentPlayer: (s) => (isOver(s) ? null : s.players[s.turn]),
@@ -170,11 +170,21 @@ export const briscola: TurnBasedGame<BriscolaState, BriscolaMove> = {
       const p = (winner + k) % n;
       hands[p] = [...hands[p], deck.pop()!];
     }
-    return { ...s, hands, deck, table: [], turn: winner, taken, lastTrick: { plays: table, winner }, tricks: s.tricks + 1 };
+    const next = { ...s, hands, deck, table: [], turn: winner, taken, lastTrick: { plays: table, winner }, tricks: s.tricks + 1 };
+    if (!s.match || !isOver(next)) return next;
+
+    // "Best of 3": record the hand, then deal the next one (started by the next player) until a team wins 2.
+    const match = recordHand(s.match, teamPoints(taken));
+    if (matchWinner(match) !== null) return { ...next, match };
+    return { ...next, ...deal(n, match.hands.length), match };
   },
 
   result(s): GameResult | null {
     if (!isOver(s)) return null;
+    if (s.match) {
+      const team = matchWinner(s.match);
+      return team === null ? null : { winners: s.players.filter((_, i) => teamOf(i) === team) };
+    }
     const pts = teamPoints(s.taken);
     const best = pts.findIndex((p) => p > 60);
     if (best < 0) return { winners: [] };
@@ -203,6 +213,7 @@ export function briscolaView(s: BriscolaState, viewer: PlayerId | null): Briscol
     tricks: s.tricks,
     over,
     points: over || s.showPoints ? teamPoints(s.taken) : null,
+    ...(s.match && { match: s.match }),
   };
 }
 
