@@ -11,11 +11,13 @@ e questo progetto segue il [Versionamento Semantico](https://semver.org/lang/it/
 
 ### Aggiunto
 
-- **Burraco**: regole italiane, 1 contro 1 o 2 contro 2, online o contro
-  il computer, a 1005 o 2005 punti, con punteggi automatici e tempo per
-  turno facoltativo. Online il computer può occupare i posti liberi
-  (senza punti). Le carte si trascinano per ordinare la mano, calare,
-  attaccare o scartare, e toccando gli scarti si scarta la carta scelta.
+- **Burraco**: regole italiane, 1 contro 1, 2 contro 2 o in 3 (pozzetti da
+  18 e 11: chi prende il 18 gioca da solo contro gli altri due in coppia,
+  tutti contro tutti da 1000 punti), online o contro il computer, a 1505
+  (classica) o 2005 punti (lunga), con punteggi automatici e tempo per
+  turno facoltativo. Online il computer può occupare i posti liberi (senza
+  punti). Le carte si trascinano per ordinare la mano, calare, attaccare o
+  scartare, e toccando gli scarti si scarta la carta scelta.
 - **Catalogo dei giochi**: cerca i giochi per titolo (anche con qualche
   errore di battitura) e filtrali per numero di giocatori (1 per i giochi
   in singolo, fino a 6).
