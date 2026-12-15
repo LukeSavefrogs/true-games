@@ -4585,6 +4585,10 @@ msgstr "Tira los dados"
 msgid "I dadi aspettano il lancio"
 msgstr "Los dados esperan la tirada"
 
+#: src/games/farkle/FarkleTable.tsx:197
+msgid "Farkle: {dice}"
+msgstr "Farkle: {dice}"
+
 #: src/games/farkle/FarkleTable.tsx:204
 msgid "Tocca i dadi per tirarli"
 msgstr "Toca los dados para tirarlos"

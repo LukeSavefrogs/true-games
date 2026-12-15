@@ -194,7 +194,7 @@ export function FarkleTable({ view, name, you, tagYou = false, controls, onMove,
                 className={`fk-tray fk-roll ${farkled ? 'farkle' : ''} ${canRoll ? 'ready' : ''} ${shown.length ? '' : 'idle'}`}
                 disabled={!canRoll}
                 onClick={() => onMove({ type: 'roll' })}
-                aria-label={canRoll ? t`Tira i dadi` : t`I dadi aspettano il lancio`}
+                aria-label={[canRoll ? t`Tira i dadi` : t`I dadi aspettano il lancio`, farkled ? t`Farkle: ${ph({ dice: view.dice.join(', ') })}` : ''].filter(Boolean).join('. ')}
               >
                 {(shown.length ? shown : Array<number>(FARKLE_DICE).fill(1)).map((v, i) => (
                   <DieFace key={i} value={v} />

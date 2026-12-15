@@ -4585,6 +4585,10 @@ msgstr "Roll the dice"
 msgid "I dadi aspettano il lancio"
 msgstr "The dice are waiting to be rolled"
 
+#: src/games/farkle/FarkleTable.tsx:197
+msgid "Farkle: {dice}"
+msgstr "Farkle: {dice}"
+
 #: src/games/farkle/FarkleTable.tsx:204
 msgid "Tocca i dadi per tirarli"
 msgstr "Tap the dice to roll them"
