@@ -9,6 +9,15 @@ y este proyecto sigue el [Versionado Semántico](https://semver.org/lang/es/spec
 
 ## [Unreleased]
 
+### Añadido
+
+- **Recuperación de contraseña**: "¿Has olvidado tu contraseña?" en la
+  página de inicio de sesión envía por correo un enlace, válido 30
+  minutos, para elegir una nueva.
+- **Confirmación del correo**: un correo de bienvenida al registrarse con
+  un enlace para confirmar la dirección; el perfil muestra si está
+  confirmada.
+
 ### Cambiado
 
 - **Ludo**: el dado está debajo del tablero, al alcance del pulgar, y

@@ -9,6 +9,14 @@ e questo progetto segue il [Versionamento Semantico](https://semver.org/lang/it/
 
 ## [Unreleased]
 
+### Aggiunto
+
+- **Recupero password**: "Password dimenticata?" nella pagina di accesso
+  manda per email un link, valido 30 minuti, per scegliere una nuova
+  password.
+- **Conferma email**: un'email di benvenuto alla registrazione con un link
+  per confermare l'indirizzo; il profilo mostra se è confermato.
+
 ### Modificato
 
 - **Ludo**: il dado sta sotto il tabellone, a portata di pollice, e

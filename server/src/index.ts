@@ -6,7 +6,7 @@ import { fileURLToPath } from 'node:url';
 import express from 'express';
 import { Server } from 'socket.io';
 import { checkSoloResult, isCatalogGameId, msg, SOLO_BATCH, type SoloResult, type Ack, type ClientToServer, type FriendsView, type PlayerLook, type ServerToClient } from '@veroplay/shared';
-import { authRouter, guestId, isValidToken, limiter, resolvePlayer } from './auth';
+import { authRouter, guestId, isValidToken, limiter, onSessionsRevoked, resolvePlayer } from './auth';
 import { ENVIRONMENT } from './env';
 import {
   accountById,
@@ -72,6 +72,13 @@ if (existsSync(dist)) {
 
 /** Socket.IO room with all the sockets of a player (their tabs and devices). */
 const personal = (id: string) => `player:${id}`;
+
+// A password reset logs out every other device: they continue as guests. The
+// server also drops their connections, in case a client ignores the event.
+onSessionsRevoked((id) => {
+  io.to(personal(id)).emit('session:revoked');
+  io.in(personal(id)).disconnectSockets(true);
+});
 
 // Friends see each other's status in real time (and only friends).
 const presence = new Presence(
