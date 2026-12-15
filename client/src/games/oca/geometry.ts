@@ -15,7 +15,7 @@ const GAP = 5;
 const STEP = BAND + GAP;
 /** Space around the board and corner radius of the outer turn. */
 const MARGIN = 8;
-const RADIUS = 78;
+const RADIUS = 100;
 /** Smallest half-width of the goal island. */
 const ISLAND = 30;
 
@@ -49,65 +49,26 @@ function roundRectPoint(hw: number, hh: number, r: number, s: number): Pt {
 
 const perimeter = (hw: number, hh: number, r: number) => 4 * (hw - r) + 4 * (hh - r) + 2 * Math.PI * r;
 
-/** Length of the straight stretch, down the left side, where the track moves in to the next turn. */
-const SHIFT = 150;
+/** Part of each turn (its end, down the left side) where the track moves in to the next turn. */
+const SHIFT = 0.14;
 
 /**
- * Half sizes and corner radius of turn `n` (0 = the outer one) of the
- * track's center line: concentric rounded rectangles with straight sides.
- * Inner corners stay wide (the gap between turns opens a bit there), so
- * the curved squares aren't squeezed.
+ * Half sizes and radius of the turn at `turns` (0 = outer edge of the track's
+ * center line). The turns are concentric, with straight sides: the track
+ * moves inward only at the end of each turn, so the board isn't skewed.
  */
-function turnShape(n: number) {
-  const inset = MARGIN + BAND / 2 + STEP * n;
+function turnShape(turns: number) {
+  const whole = Math.floor(turns);
+  const k = Math.max(0, (turns - whole - (1 - SHIFT)) / SHIFT);
+  turns = whole + k * k * (3 - 2 * k);
+  const inset = MARGIN + BAND / 2 + STEP * turns;
   const hw = OCA_W / 2 - inset;
   const hh = OCA_H / 2 - inset;
-  return { hw, hh, r: Math.min(Math.max(RADIUS - STEP * n * 0.6, 36), hw) };
+  return { hw, hh, r: Math.min(Math.max(RADIUS - STEP * turns, 30), hw) };
 }
 
-/** Fraction of turn `n` where it starts moving in to the next turn. */
-function blendStart(n: number) {
-  const { hw, hh, r } = turnShape(n);
-  const len = perimeter(hw, hh, r);
-  return (len - (Math.PI * r) / 2 - SHIFT) / len;
-}
-
-/**
- * Point of the center line at `turns` (whole turns plus the fraction of the
- * next one). Each turn runs along its own rectangle; near the end of its left
- * side it changes lane smoothly into the next turn, whose last corner it then
- * follows, so the curves keep the track's width.
- */
-function spiralPoint(turns: number): Pt {
-  const n = Math.floor(turns);
-  const cur = turnShape(n);
-  const len = perimeter(cur.hw, cur.hh, cur.r);
-  const s = (turns - n) * len;
-  const corner = (Math.PI * cur.r) / 2;
-  const from = len - corner - SHIFT;
-  if (s < from) return roundRectPoint(cur.hw, cur.hh, cur.r, s);
-  const next = turnShape(n + 1);
-  if (s < len - corner) {
-    const k = (s - from) / SHIFT;
-    const e = k * k * (3 - 2 * k);
-    const y0 = roundRectPoint(cur.hw, cur.hh, cur.r, from)[1];
-    const y1 = next.hh - next.r;
-    return [-cur.hw + (cur.hw - next.hw) * e, y0 + (y1 - y0) * k];
-  }
-  const nextCorner = (Math.PI * next.r) / 2;
-  const t = (s - (len - corner)) / corner;
-  return roundRectPoint(next.hw, next.hh, next.r, perimeter(next.hw, next.hh, next.r) - nextCorner * (1 - t));
-}
-
-/**
- * How many turns fit before the island gets too narrow, ending on a straight
- * stretch rather than halfway into the next turn.
- */
-const TURNS = (() => {
-  const turns = (OCA_W / 2 - MARGIN - BAND - GAP - ISLAND) / STEP;
-  const n = Math.floor(turns);
-  return Math.min(turns, n + blendStart(n));
-})();
+/** How many turns fit before the island gets too narrow. */
+const TURNS = (OCA_W / 2 - MARGIN - BAND - GAP - ISLAND) / STEP;
 
 /** Center line of the spiral, densely sampled, with the arc length at each point. */
 const LINE: { p: Pt; at: number }[] = (() => {
@@ -115,7 +76,9 @@ const LINE: { p: Pt; at: number }[] = (() => {
   const samples = 3000;
   let at = 0;
   for (let i = 0; i <= samples; i++) {
-    const [x, y] = spiralPoint((TURNS * i) / samples);
+    const turns = (TURNS * i) / samples;
+    const { hw, hh, r } = turnShape(turns);
+    const [x, y] = roundRectPoint(hw, hh, r, (turns % 1) * perimeter(hw, hh, r));
     const p: Pt = [x + OCA_W / 2, y + OCA_H / 2];
     if (out.length) at += Math.hypot(p[0] - out.at(-1)!.p[0], p[1] - out.at(-1)!.p[1]);
     out.push({ p, at });
