@@ -284,7 +284,7 @@ authRouter.post('/forgot', async (req, res) => {
     await addPasswordReset(sha256(token), account.id, RESET_TTL_MINUTES * MINUTE);
     // The token goes in the fragment, which browsers never send to the server.
     const link = `${base}/reset-password#${token}`;
-    await sendMail(resetMail(account.email, account.username, link, RESET_TTL_MINUTES, account.lang));
+    await sendMail(resetMail(account.email, account.username, link, base, RESET_TTL_MINUTES, account.lang));
   } catch (e) {
     console.error('Password reset email failed', e);
   }
