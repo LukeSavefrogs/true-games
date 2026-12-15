@@ -1,0 +1,54 @@
+# Emails
+
+**English** · [Italiano](emails.it.md) · [Español](emails.es.md)
+
+The server sends three emails: password recovery (`reset`), the welcome email with the address confirmation link (`welcome`) and the confirmation link sent again from the profile (`confirm`). See [Account](../README.md#account) for how recovery and confirmation work.
+
+## Seeing the emails in development
+
+`docker compose up` already starts [Mailpit](https://mailpit.axllent.org), a local mailbox that catches every email: nothing leaves your machine, whatever the address.
+
+1. Start the stack with `docker compose up`.
+2. Open the app at http://localhost:5173 and register an account (any email will do), or use **Forgot your password?** under the login form.
+3. Open http://localhost:8025: the email is there, in HTML and text, with working links back to http://localhost:5173.
+
+The settings come from `docker-compose.yml`:
+
+```yaml
+MAIL_PROVIDER: smtp
+MAIL_SMTP_URL: smtp://mailpit:1025
+MAIL_FROM: noreply@truesave.localhost
+MAIL_APP_URL: http://localhost:5173
+```
+
+Running the server without Docker, with no `MAIL_*` variables, emails are only printed in the server log (`MAIL_PROVIDER=log`).
+
+## Settings
+
+| Variable | Meaning |
+| --- | --- |
+| `MAIL_PROVIDER` | `log` (default), `smtp`, `brevo`, `resend`, `mailjet`, `sendgrid` or `postmark` |
+| `MAIL_API_KEY` | API key of the HTTP providers (Mailjet: `<api key>:<secret key>`) |
+| `MAIL_SMTP_URL` | SMTP server for `smtp`, e.g. `smtps://user:password@smtp.example.com:465` |
+| `MAIL_FROM` | Sender address (must be verified on the provider) |
+| `MAIL_FROM_NAME` | Sender name, default `TRUESAVE` |
+| `MAIL_APP_URL` | Site address used in the links, e.g. `https://truesave.onrender.com`; without it no email is sent |
+
+The provider changes with no code changes (`server/src/mailer.ts`). A provider missing its settings falls back to `log`, with a warning in the log. `smtp` goes through [Nodemailer](https://nodemailer.com); the other providers are called directly through their HTTP API.
+
+## Production and PR previews (Render)
+
+Render's free plan blocks outbound SMTP, so production needs an HTTP provider. [Brevo](https://www.brevo.com) works with just a verified sender address (no own domain); Resend, SendGrid and Postmark need a verified domain.
+
+1. On Brevo, verify the sender address and create an API key (SMTP & API → API Keys).
+2. On the Render service, set `MAIL_PROVIDER=brevo`, `MAIL_API_KEY`, `MAIL_FROM` and `MAIL_APP_URL`.
+
+PR previews use `MAIL_PROVIDER=log` (`render.yaml`); to try real emails on one, set the same variables on the preview service, with `MAIL_APP_URL` pointing to the preview's address. The preview database is a temporary SQLite file, emptied on every deploy.
+
+## Templates
+
+Each email is a pair of [Handlebars](https://handlebarsjs.com) templates in `server/emails/`: `<name>.html.hbs` and `<name>.txt.hbs`. The HTML ones share the layout and the pieces in `partials/` (button, paragraph, colors of the site). The texts are in `server/emails/locales/<lang>.json` (`it`, `en`, `es`), since the server has no Lingui catalogs; they can use `{{name}}`, `{{minutes}}`, `{{days}}` and `{{host}}`. `server/src/mail.ts` renders them.
+
+- To change a text, edit it in all three locale files.
+- To add an email, add its two templates and a section in each locale file, then a function in `mail.ts` like `resetMail`.
+- `server/src/mail.test.ts` renders every email in every language and fails on missing texts or leftover `{{…}}`; after a change, also check the result in Mailpit.
