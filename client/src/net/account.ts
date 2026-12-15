@@ -99,6 +99,22 @@ export async function login(loginName: string, password: string): Promise<Result
   return { ok: true };
 }
 
+/** Asks for an email with a link to reset the password (always ok, unless rate limited). */
+export async function forgotPassword(loginName: string): Promise<Result> {
+  return api('forgot', { login: loginName });
+}
+
+/** Sets a new password with the emailed token and logs this browser in. */
+export async function resetPassword(token: string, password: string): Promise<Result> {
+  const res = await api<{ token: string; account: Account }>('reset', { token, password });
+  if (!res.ok) return res;
+  setToken(res.token);
+  saveName(res.account.username);
+  reconnect();
+  set({ status: 'ready', account: res.account });
+  return { ok: true };
+}
+
 export async function changeUsername(username: string): Promise<Result> {
   const res = await api<{ account: Account }>('username', { username });
   if (!res.ok) return res;
