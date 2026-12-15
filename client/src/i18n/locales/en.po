@@ -6380,7 +6380,7 @@ msgstr "From the {SNAKE_WRAP_AFTER}th fruit the head leaves on the right and com
 
 #: src/games/snake/SnakeRules.tsx:96
 msgid "Ogni frutto vale un punto: se ne mangi più del tuo <0>record</0> a quella velocità, il nuovo record resta salvato, uno per ogni velocità. Nella pagina Classifica, sotto Record, puoi confrontarlo con quello degli altri giocatori. Le partite non danno punti in classifica, ma fanno avanzare le missioni in singolo del profilo, che danno punti extra."
-msgstr "Each fruit is worth one point: if you eat more than your <0>record</0> at that speed, the new record is saved, one for each speed. On the Leaderboard page, under Records, you can compare it with other players'. Games give no leaderboard points, but they move forward the single-player missions on your profile, which give extra points."
+msgstr "Each fruit is worth one point: if you eat more than your <0>record</0> at that speed, the new record is saved, one for each speed. On the Leaderboard page, under Record, you can compare it with other players'. Games give no leaderboard points, but they move forward the single-player missions on your profile, which give extra points."
 
 #: src/games/snake/skins.ts:48
 msgid "Menta"
