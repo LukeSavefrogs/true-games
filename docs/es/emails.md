@@ -14,7 +14,7 @@ La configuración está en `docker-compose.yml`:
 
 ```yaml
 MAIL_PROVIDER: smtp
-MAIL_SMTP_URL: smtp://mailpit:1025
+MAIL_URL: smtp://mailpit:1025
 MAIL_FROM: noreply@truesave.localhost
 MAIL_APP_URL: http://localhost:5173
 ```
@@ -26,16 +26,15 @@ Si arrancas el servidor sin Docker y sin variables `MAIL_*`, los correos solo se
 | Variable | Significado |
 | --- | --- |
 | `MAIL_PROVIDER` | `log` (por defecto), `smtp`, `http`, `brevo`, `resend`, `mailjet`, `sendgrid` o `postmark` |
-| `MAIL_API_URL` | Dirección a la que `http` envía el correo; con los demás proveedores HTTP sustituye su dirección (un proxy, otra región, un servicio compatible), manteniendo su formato |
-| `MAIL_API_KEY` | Clave API de los proveedores HTTP (Mailjet: `<api key>:<secret key>`) |
-| `MAIL_SMTP_URL` | Servidor SMTP para `smtp`, p. ej. `smtps://usuario:contraseña@smtp.example.com:465` |
+| `MAIL_URL` | Dirección del proveedor: el servidor SMTP para `smtp` (p. ej. `smtps://smtp.example.com:465`), la dirección a la que `http` envía el correo; con los demás proveedores HTTP sustituye su dirección (un proxy, otra región, un servicio compatible), manteniendo su formato |
+| `MAIL_KEY` | El único secreto: clave API de los proveedores HTTP (Mailjet: `<api key>:<secret key>`), token Bearer opcional para `http`, `<usuario>:<contraseña>` para `smtp` |
 | `MAIL_FROM` | Dirección del remitente (verificada en el proveedor) |
 | `MAIL_FROM_NAME` | Nombre del remitente, por defecto `TRUESAVE` |
 | `MAIL_APP_URL` | Dirección del sitio usada en los enlaces, p. ej. `https://truesave.onrender.com`; sin ella no se envía ningún correo |
 
 El proveedor se cambia sin tocar el código (`server/src/mailer.ts`). Un proveedor al que le falta su configuración pasa a `log`, con un aviso en el log. `smtp` usa [Nodemailer](https://nodemailer.com); los demás proveedores se llaman directamente por su API HTTP.
 
-Con `MAIL_PROVIDER=http` el servidor envía cada correo con un POST a `MAIL_API_URL` (un servicio propio, un webhook, una función serverless...), con `MAIL_API_KEY`, si existe, como `Authorization: Bearer <clave>`, y este cuerpo JSON:
+Con `MAIL_PROVIDER=http` el servidor envía cada correo con un POST a `MAIL_URL` (un servicio propio, un webhook, una función serverless...), con `MAIL_KEY`, si existe, como `Authorization: Bearer <clave>`, y este cuerpo JSON:
 
 ```json
 {
@@ -54,7 +53,7 @@ Cualquier respuesta 2xx cuenta como enviada; si no, el error queda en el log.
 El plan gratuito de Render bloquea el SMTP saliente, así que en producción hace falta un proveedor HTTP. [Brevo](https://www.brevo.com) funciona solo con la dirección del remitente verificada (sin dominio propio); Resend, SendGrid y Postmark necesitan un dominio verificado.
 
 1. En Brevo, verifica la dirección del remitente y crea una clave API (SMTP & API → API Keys).
-2. En el servicio de Render, define `MAIL_PROVIDER=brevo`, `MAIL_API_KEY`, `MAIL_FROM` y `MAIL_APP_URL`.
+2. En el servicio de Render, define `MAIL_PROVIDER=brevo`, `MAIL_KEY`, `MAIL_FROM` y `MAIL_APP_URL`.
 
 Las vistas previas de las PR usan `MAIL_PROVIDER=log` (`render.yaml`); para probar correos reales en una, define las mismas variables en el servicio de la vista previa, con `MAIL_APP_URL` apuntando a su dirección. La base de datos de la vista previa es un archivo SQLite temporal, que se vacía en cada deploy.
 
