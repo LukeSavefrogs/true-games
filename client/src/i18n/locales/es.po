@@ -9137,6 +9137,10 @@ msgid "Gioca con me! Stanza {code}"
 msgstr "¡Juega conmigo! Sala {code}"
 
 #: src/pages/RoomPage.tsx
+msgid "Il codice potrebbe essere sbagliato, o la partita è già finita."
+msgstr "Puede que el código esté mal, o que la partida ya haya terminado."
+
+#: src/pages/RoomPage.tsx
 msgid "Cambia nome"
 msgstr "Cambiar nombre"
 

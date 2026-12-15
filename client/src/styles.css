@@ -118,7 +118,10 @@ h1, h2, .game-card strong, .outcome-text, .status, .turn-card, .watch-big { font
 @media (min-width: 560px) {
   .error-actions { flex-direction: row; flex-wrap: wrap; justify-content: center; max-width: none; }
   .error-actions .btn { min-width: 10rem; }
+  .error-actions form { flex: 0 1 20rem; }
 }
+.error-actions form .code-input { flex: 1; min-width: 0; }
+.error-actions form .btn { min-width: 0; }
 .error-details { width: 100%; font-size: 0.85rem; color: var(--muted); }
 .error-details summary { cursor: pointer; padding: 0.3rem; }
 .error-details code {
