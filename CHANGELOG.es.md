@@ -21,7 +21,8 @@ y este proyecto sigue el [Versionado Semántico](https://semver.org/lang/es/spec
 
 - **Farkle**: la mesa mantiene el mismo tamaño tanto al tirar los
   dados como al elegirlos, así la página ya no salta cuando aparecen
-  los botones.
+  los botones. "Volver a tirar" y "Guardar" ahora están uno al lado
+  del otro y siempre visibles, desactivados cuando no te toca.
 
 ## [0.4.0] - 2026-12-15
 
