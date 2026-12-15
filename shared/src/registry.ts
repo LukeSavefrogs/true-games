@@ -90,3 +90,16 @@ export const ADDED_AT: Record<GameId | SoloGameId, string> = {
 export const ONLINE_SINCE: Partial<Record<GameId, string>> = {
   sudoku: '2026-12-15T13:01:41+01:00',
 };
+
+/**
+ * How many players can play a game (sorted), e.g. `[2, 4]` for Briscola or
+ * `[1, 2]` for Sudoku: 1 for single-player games and modes, then the online
+ * counts its rules accept.
+ */
+export function playerCounts(id: GameId | SoloGameId): number[] {
+  if (!isGameId(id)) return [1];
+  const game = getGame(id);
+  const counts: number[] = (SOLO_MODE_GAMES as readonly GameId[]).includes(id) ? [1] : [];
+  for (let n = game.minPlayers; n <= game.maxPlayers; n++) if (!game.checkPlayers?.(n)) counts.push(n);
+  return counts;
+}
