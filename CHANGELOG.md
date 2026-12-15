@@ -9,6 +9,12 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Added
+
+- **2048**: a new single-player puzzle with watercolor tiles, swipe,
+  arrow or WASD controls, undo, a guided tutorial, a saved game to resume
+  and single-player missions.
+
 ## [0.3.0] - 2026-12-15
 
 ### Added

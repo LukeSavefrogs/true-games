@@ -9,6 +9,13 @@ y este proyecto sigue el [Versionado Semántico](https://semver.org/lang/es/spec
 
 ## [Unreleased]
 
+### Añadido
+
+- **2048**: un nuevo rompecabezas para un jugador con fichas de acuarela,
+  controles por deslizamiento, flechas o WASD, deshacer jugada, un
+  tutorial guiado, la partida guardada para retomar y misiones en
+  solitario.
+
 ## [0.3.0] - 2026-12-15
 
 ### Añadido

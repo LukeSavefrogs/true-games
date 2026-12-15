@@ -9,6 +9,12 @@ e questo progetto segue il [Versionamento Semantico](https://semver.org/lang/it/
 
 ## [Unreleased]
 
+### Aggiunto
+
+- **2048**: un nuovo rompicapo per un giocatore con tessere ad acquerello,
+  comandi a swipe, frecce o WASD, annulla mossa, un tutorial guidato, la
+  partita salvata da riprendere e le missioni in singolo.
+
 ## [0.3.0] - 2026-12-15
 
 ### Aggiunto
