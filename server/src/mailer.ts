@@ -5,15 +5,17 @@ import nodemailer from 'nodemailer';
  * without touching the code:
  * - `log` (default): emails are only printed in the log (development, previews)
  * - `brevo`, `resend`, `mailjet`, `sendgrid`, `postmark`: the provider's HTTP
- *   API, with the key in MAIL_API_KEY (Mailjet: `<api key>:<secret key>`).
- *   MAIL_API_URL, if given, replaces the provider's own address (a proxy, a
+ *   API, with the key in MAIL_KEY (Mailjet: `<api key>:<secret key>`).
+ *   MAIL_URL, if given, replaces the provider's own address (a proxy, a
  *   region, a compatible service) keeping its format.
  *   HTTP works where SMTP is blocked, as on Render's free plan.
- * - `http`: a POST of the email as JSON to MAIL_API_URL (an own service, a
- *   webhook, a serverless function...), with MAIL_API_KEY as a Bearer token
+ * - `http`: a POST of the email as JSON to MAIL_URL (an own service, a
+ *   webhook, a serverless function...), with MAIL_KEY as a Bearer token
  *   if given: `{ from: { email, name }, to, subject, text, html }`.
  * - `smtp`: any SMTP server (Gmail, Mailpit in development, ...) through
- *   Nodemailer, at MAIL_SMTP_URL (e.g. `smtps://user:password@smtp.example.com:465`).
+ *   Nodemailer, at MAIL_URL (e.g. `smtps://smtp.example.com:465`), with the
+ *   credentials, if any, in MAIL_KEY as `<user>:<password>`.
+ * MAIL_URL is only an address, so only MAIL_KEY is secret.
  * MAIL_FROM is the sender address (verified with the provider), MAIL_FROM_NAME
  * its name (default TRUESAVE). A provider missing its settings falls back to
  * `log`, with a warning, rather than stopping the server.
@@ -132,6 +134,16 @@ const logOnly: Send = async (mail) => {
 
 const isHttp = (url: string) => /^https?:\/\/\S+$/i.test(url);
 
+/** The SMTP address with the `<user>:<password>` of MAIL_KEY, if given. */
+export function smtpUrl(address: string, key?: string) {
+  if (!key) return address;
+  const split = key.indexOf(':');
+  const url = new URL(address);
+  url.username = encodeURIComponent(split < 0 ? key : key.slice(0, split));
+  url.password = split < 0 ? '' : encodeURIComponent(key.slice(split + 1));
+  return url.toString();
+}
+
 /** The configured provider, or `log` with the reason it couldn't be used. */
 export function configure(env: NodeJS.ProcessEnv = process.env): { name: string; send: Send; problem?: string } {
   const name = (env.MAIL_PROVIDER || 'log').trim().toLowerCase();
@@ -141,9 +153,10 @@ export function configure(env: NodeJS.ProcessEnv = process.env): { name: string;
     return fallback(`unknown MAIL_PROVIDER "${name}" (allowed: ${MAIL_PROVIDERS.join(', ')})`);
   }
   if (!env.MAIL_FROM) return fallback(`MAIL_PROVIDER=${name} needs MAIL_FROM`);
+  const address = env.MAIL_URL?.trim();
   if (name === 'smtp') {
-    if (!env.MAIL_SMTP_URL) return fallback('MAIL_PROVIDER=smtp needs MAIL_SMTP_URL');
-    const transport = nodemailer.createTransport(env.MAIL_SMTP_URL);
+    if (!address || !/^smtps?:\/\/\S+$/i.test(address)) return fallback('MAIL_PROVIDER=smtp needs MAIL_URL (smtp or smtps)');
+    const transport = nodemailer.createTransport(smtpUrl(address, env.MAIL_KEY));
     return {
       name,
       send: async (mail, from) => {
@@ -152,15 +165,14 @@ export function configure(env: NodeJS.ProcessEnv = process.env): { name: string;
     };
   }
   if (name === 'http') {
-    const url = env.MAIL_API_URL?.trim();
-    if (!url || !isHttp(url)) return fallback('MAIL_PROVIDER=http needs MAIL_API_URL (http or https)');
-    return { name, send: genericHttp(url, env.MAIL_API_KEY || undefined) };
+    if (!address || !isHttp(address)) return fallback('MAIL_PROVIDER=http needs MAIL_URL (http or https)');
+    return { name, send: genericHttp(address, env.MAIL_KEY || undefined) };
   }
-  if (!env.MAIL_API_KEY) return fallback(`MAIL_PROVIDER=${name} needs MAIL_API_KEY`);
+  if (!env.MAIL_KEY) return fallback(`MAIL_PROVIDER=${name} needs MAIL_KEY`);
   const api = HTTP_PROVIDERS[name];
-  const url = env.MAIL_API_URL?.trim() || api.url;
-  if (!isHttp(url)) return fallback('MAIL_API_URL must be an http or https address');
-  return { name, send: api.send(env.MAIL_API_KEY, url) };
+  const url = address || api.url;
+  if (!isHttp(url)) return fallback('MAIL_URL must be an http or https address');
+  return { name, send: api.send(env.MAIL_KEY, url) };
 }
 
 const provider = configure();
