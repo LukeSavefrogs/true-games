@@ -28,9 +28,9 @@ y este proyecto sigue el [Versionado Semántico](https://semver.org/lang/es/spec
   jugadores, y la pantalla de fin de partida muestra quién ya la ha pedido
   (tocando de nuevo se cancela). Luego se vuelve a la sala, donde el
   anfitrión puede cambiar las reglas y empezar; el fin de partida ya no
-  muestra las reglas. Si un jugador sale tras la partida, los
-  demás se quedan en el resultado, con su nombre aún en la mesa y la
-  revancha bloqueada.
+  muestra las reglas. Si un jugador sale tras la partida, los demás se
+  quedan en el resultado, con su nombre aún en la mesa y la revancha
+  bloqueada.
 
 ## [0.5.0] - 2026-12-15
 
