@@ -6,15 +6,18 @@ export interface Tile {
   id: number;
   value: number;
   cell: number;
-  /** `new` appears, `merged` pops over the two `gone` tiles that slid under it. */
-  kind: 'still' | 'new' | 'merged' | 'gone';
+  /**
+   * `placed` is drawn where it is, `still` slides to its cell, `new` appears,
+   * `merged` pops over the two `gone` tiles that slid under it.
+   */
+  kind: 'placed' | 'still' | 'new' | 'merged' | 'gone';
 }
 
 let nextId = 1;
 
 /** The tiles of a grid, drawn where they are (e.g. at the start or after an undo). */
 export const tilesOf = (cells: number[]): Tile[] =>
-  cells.flatMap((value, cell) => (value ? [{ id: nextId++, value, cell, kind: 'still' as const }] : []));
+  cells.flatMap((value, cell) => (value ? [{ id: nextId++, value, cell, kind: 'placed' as const }] : []));
 
 /** The tiles after a move: they slide from their cells, then merge and a new one appears. */
 export function tilesAfter(tiles: Tile[], step: G2048Step, cells: number[]): Tile[] {
