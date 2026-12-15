@@ -92,3 +92,10 @@ describe('crossed requests', () => {
     expect(await db.removeFriend('dario', 'elena')).toBe(false);
   });
 });
+
+describe('usernames', () => {
+  it('names the accounts and leaves guests out', async () => {
+    expect(await db.usernames(['anna', 'guest', 'bruno'])).toEqual(new Map([['anna', 'Anna'], ['bruno', 'Bruno_99']]));
+    expect(await db.usernames([])).toEqual(new Map());
+  });
+});

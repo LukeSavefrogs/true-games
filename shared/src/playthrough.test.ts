@@ -12,6 +12,8 @@ import {
   type BattleshipLevel,
   type BattleshipState,
 } from './games/battleship';
+import { Chess } from 'chess.js';
+import { chess, chessCell, type ChessState } from './games/chess';
 import { dama, damaCpuMove, type DamaState } from './games/dama';
 import { briscola, briscolaCpuMove, briscolaView, type BriscolaState } from './games/briscola';
 import { domino, dominoCpuMove, dominoView, type DominoState } from './games/domino';
@@ -169,6 +171,18 @@ const cases = [
     // Nobody answers with a Sputa here: the time to answer runs out.
     cpu: (s: HabaneroState, p: PlayerId) => habaneroCpuMove(s, p, (['facile', 'medio', 'difficile'] as HabaneroLevel[])[s.turn % 3]),
   } satisfies Case<HabaneroState>,
+  {
+    game: chess,
+    players: [2],
+    options: [{}, { hints: false }, { timer: 'blitz3' }],
+    // The computer is Stockfish, in the client: here random legal moves.
+    cpu: (s: ChessState) => {
+      const game = new Chess(s.fen);
+      const sans = game.moves();
+      const m = game.move(sans[Math.floor(Math.random() * sans.length)]);
+      return { from: chessCell(m.from), to: chessCell(m.to), ...(m.promotion ? { promo: m.promotion as 'q' } : {}) };
+    },
+  } satisfies Case<ChessState>,
   {
     game: oca,
     players: [2, 3, 4],

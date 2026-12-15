@@ -8,6 +8,11 @@
 - Use the [Conventional Commits](https://www.conventionalcommits.org/en/v1.0.0/) format
 - Name branches with Conventional Branching: `feature/xxx`, `bugfix/xxx`, `hotfix/xxx`, `docs/xxx`, `refactor/xxx`, `chore/xxx`, `test/xxx` (kebab-case, e.g. `feature/briscola`)
 
+## Dependencies
+
+- Always prefer existing packages, when well tested and maintained, over writing the same logic by hand
+- Always leave that choice to the user: propose the options (a package or our own code) and don't decide on your own unless the user explicitly asks you to
+
 ## Sessions
 
 - Always use git worktrees for every new session (background or parallel work)

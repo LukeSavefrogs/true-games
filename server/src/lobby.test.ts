@@ -35,7 +35,7 @@ describe('rooms', () => {
     expect(room.code).toMatch(/^[A-Z]{4}$/);
     expect(room.hostId).toBe('host');
     expect(lobby.roomOf('host')).toBe(room);
-    expect(lobby.create('x', 's', 'X', null, 'chess')).toEqual({ ok: false, error: 'Gioco sconosciuto' });
+    expect(lobby.create('x', 's', 'X', null, 'go')).toEqual({ ok: false, error: 'Gioco sconosciuto' });
   });
 
   it('joins with the code in any case', () => {
@@ -664,7 +664,7 @@ describe('restart', () => {
     join(next.lobby, busy, 'c');
     next.lobby.start('host');
     expect(next.lobby.restore(saved)).toBe(false);
-    expect(setup().lobby.restore({ ...saved, gameId: 'chess' as never })).toBe(false);
+    expect(setup().lobby.restore({ ...saved, gameId: 'go' as never })).toBe(false);
     const taken = setup();
     taken.lobby.restore({ ...saved, code: 'ABCD' });
     expect(taken.lobby.restore({ ...saved, players: [{ ...saved.players[0], id: 'z' }], code: 'ABCD' })).toBe(false);

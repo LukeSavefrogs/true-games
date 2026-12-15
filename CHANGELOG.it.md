@@ -18,6 +18,9 @@ e questo progetto segue il [Versionamento Semantico](https://semver.org/lang/it/
   acquerello (Digiuno, Assaggia tu, Sbirciata in pentola, Impiattamento,
   Raschia il fondo, Rimescola, Ruba ingrediente e altre), e Sputa per
   annullare una carta anche fuori dal proprio turno.
+- **Scacchi**: online, sullo stesso dispositivo o contro il computer
+  (tre livelli, senza punti), con tutte le regole, orologi Bullet, Blitz
+  o Rapid e il suggerimento facoltativo delle mosse valide.
 - **Gioco dell'Oca**: da 2 a 4 giocatori online o sullo stesso
   dispositivo, o 1 contro 1 contro il computer, in corsa verso la
   casella 63 tra oche, scale, pozzo, prigione e scheletro.
@@ -49,6 +52,8 @@ e questo progetto segue il [Versionamento Semantico](https://semver.org/lang/it/
 - **Ludo**: il dado sta sotto il tabellone, a portata di pollice, e
   mostra chiaramente quando puoi toccarlo per tirare.
 - **Farkle**: si tira toccando i dadi, al posto di un pulsante a parte.
+- **Aggiornamenti**: una nuova versione aspetta, fino a 30 minuti, che in
+  partita online ci siano pochi giocatori.
 
 ## [0.3.0] - 2026-12-15
 

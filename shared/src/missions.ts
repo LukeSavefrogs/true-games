@@ -81,6 +81,7 @@ export const GAME_PACE: Record<GameId, { typicalSeconds: number; fastSeconds: nu
   kaboo: { typicalSeconds: 5 * 60, fastSeconds: 3 * 60 },
   forza4: { typicalSeconds: 4 * 60, fastSeconds: 2 * 60 },
   dama: { typicalSeconds: 10 * 60, fastSeconds: 6 * 60 },
+  chess: { typicalSeconds: 15 * 60, fastSeconds: 9 * 60 },
   battleship: { typicalSeconds: 8 * 60, fastSeconds: 5 * 60 },
   memory: { typicalSeconds: 4 * 60, fastSeconds: 2 * 60 },
   farkle: { typicalSeconds: 6 * 60, fastSeconds: 4 * 60 },
