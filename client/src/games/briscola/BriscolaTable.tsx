@@ -5,6 +5,7 @@ import { useEffect, useRef, useState, type ReactNode } from 'react';
 import { useTurnGap } from '../../components/cards/turnGap';
 import { CardMotion } from '../../components/cards/CardMotion';
 import { TurnBanner } from '../../components/TurnBanner';
+import { MatchBar, MatchDialog, type MatchSide } from '../../components/cards/match';
 import { listNames, tr } from '../../i18n';
 import { CardBack, cardKey, PlayingCard, SUIT_NAMES, SuitIcon } from './cards';
 
@@ -37,10 +38,32 @@ interface Props {
   onPlay: (card: BriscolaCard) => void;
   /** Shown instead of the hand (e.g. "Passa il dispositivo"). */
   handCover?: ReactNode;
+  /** Something covers the table (e.g. the end-of-hand summary): no turn reminder. */
+  paused?: boolean;
+}
+
+/** The teams (or the two players) as sides of a "best of 3" match. */
+export function briscolaSides(view: BriscolaView, name: (id: PlayerId) => string, you?: PlayerId | null): MatchSide[] {
+  return [0, 1].map((team) => ({
+    name: listNames(view.players.flatMap((id, i) => (teamOf(i) === team ? [id === you ? t`Tu` : name(id)] : []))),
+    color: teamColor(team),
+  }));
+}
+
+/** End of a hand of a "best of 3" match. */
+export function BriscolaMatchDialog({ view, name, you, onClose }: { view: BriscolaView; name: (id: PlayerId) => string; you?: PlayerId | null; onClose: () => void }) {
+  return (
+    <MatchDialog
+      match={view.match!}
+      sides={briscolaSides(view, name, you)}
+      hint={t`Punti presi in ogni mano: vince la mano chi supera 60.`}
+      onClose={onClose}
+    />
+  );
 }
 
 /** Table, trump card, deck and hand: shared by local and online games. */
-export function BriscolaTable({ view, name, you, canPlay: canMove, onPlay, handCover }: Props) {
+export function BriscolaTable({ view, name, you, canPlay: canMove, onPlay, handCover, paused = false }: Props) {
   const held = useTrickHold(view.tricks);
   // A short pause after each card, before the next player can play.
   const settling = useTurnGap(view.turn);
@@ -64,9 +87,12 @@ export function BriscolaTable({ view, name, you, canPlay: canMove, onPlay, handC
     const best = a > 60 ? 0 : b > 60 ? 1 : -1;
     const winners = view.players.flatMap((_, i) => (teamOf(i) === best ? [i] : []));
     const names = listNames(winners.map((i) => name(view.players[i])));
+    const won = winners.some((i) => view.players[i] === you);
+    // A "best of 3" match is won by whoever wins its last hand.
     status =
       best < 0 ? t`Pareggio: 60 a 60!` :
-      winners.some((i) => view.players[i] === you) ? <>{n === 4 ? t`Avete vinto!` : t`Hai vinto!`} <PartyPopper size={20} /></> :
+      view.match ? <>{won ? (n === 4 ? t`Avete vinto la partita al meglio di 3!` : t`Hai vinto la partita al meglio di 3!`) : n === 4 ? t`Vincono ${names} al meglio di 3!` : t`Vince ${ph({ name: names })} al meglio di 3!`} <PartyPopper size={20} /></> :
+      won ? <>{n === 4 ? t`Avete vinto!` : t`Hai vinto!`} <PartyPopper size={20} /></> :
       <>{n === 4 ? t`Vincono ${names}!` : t`Vince ${ph({ name: names })}!`} <PartyPopper size={20} /></>;
   } else if (held && winner !== undefined) {
     status = view.players[winner] === you ? t`Prendi tu` : t`${ph({ name: name(view.players[winner]) })} prende`;
@@ -101,6 +127,7 @@ export function BriscolaTable({ view, name, you, canPlay: canMove, onPlay, handC
           </span>
         ))}
       </div>
+      {view.match && <MatchBar match={view.match} sides={briscolaSides(view, name, you)} />}
       <p className={`status with-icon ${view.over ? 'done' : ''}`}>{status}</p>
       {!view.over && view.points && (
         <div className="bc-live" aria-label={t`Punti presi`}>
@@ -197,7 +224,7 @@ export function BriscolaTable({ view, name, you, canPlay: canMove, onPlay, handC
       <TurnBanner
         current={current}
         you={you}
-        paused={held}
+        paused={held || paused}
         settling={settling}
         name={name}
         color={(id) => teamColor(view.players.indexOf(id))}

@@ -14,6 +14,7 @@ export * from './games/ludo';
 export * from './games/rubamazzo';
 export * from './games/scopa';
 export * from './games/briscola';
+export * from './games/match';
 export * from './games/scartino';
 export * from './games/hangman';
 export * from './games/kaboo';

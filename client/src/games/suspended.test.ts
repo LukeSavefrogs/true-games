@@ -55,7 +55,7 @@ it('ends a 2048 game with its biggest tile, won from 2048 on', () => {
   const cells = [2048, 4, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 2];
   const state = { cells, score: 21000, moves: 900, won: true, over: false, seed: 5 };
   store.set('veroplay:2048-game', JSON.stringify({ state, prev: null, seconds: 1500, keepGoing: true }));
-  expect(suspendedGames()).toHaveLength(1);
+  expect(suspendedGames().map((g) => g.won)).toEqual([true]);
   endSuspendedGames();
   expect(reported).toEqual([{ gameId: '2048', level: null, won: true, score: 2048, seconds: 1500 }]);
   expect(store.has('veroplay:2048-game')).toBe(false);
@@ -71,6 +71,8 @@ it('knows which modes keep a game left halfway', () => {
 
 it('lists the games left halfway, except the one being played', () => {
   expect(suspendedGames()).toHaveLength(2);
+  // Sudoku and Solitaire always end as lost.
+  expect(suspendedGames().every((g) => !g.won)).toBe(true);
   expect(suspendedGames('sudoku')).toHaveLength(1);
   endSuspendedGames();
   expect(suspendedGames()).toEqual([]);

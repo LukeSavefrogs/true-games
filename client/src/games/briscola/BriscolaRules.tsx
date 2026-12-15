@@ -51,6 +51,9 @@ export function BriscolaRules() {
             })}
           </RulesExample>
           <p>{t`Vince chi supera i 60 punti (in 4, sommando quelli della coppia). Con 60 a 60 è pareggio.`}</p>
+          <p>
+            {t`Con la durata "Al meglio di 3" si giocano più mani: vince la partita chi ne vince per primo 2. Una mano finita 60 a 60 non conta per nessuno e se ne gioca un'altra.`}
+          </p>
         </>
       }
     />
