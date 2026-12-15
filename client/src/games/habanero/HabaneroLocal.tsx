@@ -17,7 +17,9 @@ import { useEffect, useMemo, useState } from 'react';
 import type { LocalMode } from '..';
 import { LocalEnd } from '../../components/EndScreen';
 import { GameOptionsForm } from '../../components/GameOptionsForm';
+import { RulesButton } from '../../components/RulesButton';
 import { tr } from '../../i18n';
+import { HabaneroRules } from './HabaneroRules';
 import { HabaneroTable, SHOUT_MS } from './HabaneroTable';
 import './habanero.css';
 
@@ -66,20 +68,19 @@ export function HabaneroLocal(_: { mode: LocalMode }) {
   }
 
   const ids = ['tu', ...Array.from({ length: count }, (_, i) => `cpu${i + 1}`)];
-  return <HabaneroCpuGame key={ids.join()} ids={ids} level={level} options={options} onChange={() => setCount(null)} />;
+  return <HabaneroCpuGame key={ids.join()} ids={ids} level={level} options={options} />;
 }
 
 interface GameProps {
   ids: PlayerId[];
   level: HabaneroLevel;
   options: GameOptions;
-  onChange: () => void;
 }
 
 const isCpu = (id: PlayerId) => id.startsWith('cpu');
 const between = ([a, b]: [number, number]) => a + Math.random() * (b - a);
 
-function HabaneroCpuGame({ ids, level, options, onChange }: GameProps) {
+function HabaneroCpuGame({ ids, level, options }: GameProps) {
   const [state, setState] = useState<HabaneroState>(() => habanero.setup(ids, options));
   const [score, setScore] = useState({ win: 0, loss: 0 });
   const view = useMemo(() => habaneroView(state, 'tu'), [state]);
@@ -157,9 +158,7 @@ function HabaneroCpuGame({ ids, level, options, onChange }: GameProps) {
       </div>
       <HabaneroTable view={view} name={name} canAct you="tu" onMove={(m) => play(m, 'tu')} tick={state} />
       {result && ended && <LocalEnd result={result} name={name} you="tu" onRematch={rematch} />}
-      <button className="btn" onClick={onChange}>
-        {t`Cambia opzioni`}
-      </button>
+      <RulesButton Rules={HabaneroRules} title="Habanero" />
       <p className="hint">{t`Le partite contro il computer non assegnano punti in classifica.`}</p>
     </div>
   );
