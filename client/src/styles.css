@@ -113,6 +113,11 @@ h1, h2, .game-card strong, .outcome-text, .status, .turn-card, .watch-big { font
 .muted { color: var(--muted); }
 .hint { color: var(--muted); font-size: 0.85rem; margin: 0; }
 .error { color: var(--bad); }
+.notice.email-notice { margin-bottom: 1rem; }
+.email-notice p { margin: 0; }
+.email-notice .btn { align-self: flex-start; }
+.email-verified { display: inline-flex; vertical-align: -2px; margin-left: 0.35rem; color: var(--ok); }
+.link-btn { align-self: flex-start; padding: 0; border: 0; background: none; color: var(--accent); font-size: 0.9rem; text-decoration: underline; }
 .back { background: none; border: none; color: var(--muted); padding: 0.3rem 0; display: inline-flex; align-items: center; gap: 0.3rem; margin-bottom: 0.5rem; }
 
 .card { background: var(--card); border: 1px solid var(--line); border-radius: var(--radius); padding: 1rem; margin-bottom: 1rem; }

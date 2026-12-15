@@ -11,6 +11,21 @@ y este proyecto sigue el [Versionado Semántico](https://semver.org/lang/es/spec
 
 ### Añadido
 
+- **Sudoku 1 contra 1 online**: dos jugadores rellenan la misma cuadrícula
+  a la vez, cada casilla es para quien la encuentra primero y gana quien
+  encuentra más; 5 errores cada uno, y la partida da puntos como toda
+  partida online.
+- **Recuperación de contraseña**: "¿Has olvidado tu contraseña?" en la
+  página de inicio de sesión envía por correo un enlace, válido 30
+  minutos, para elegir una nueva.
+- **Confirmación del correo**: un correo de bienvenida al registrarse con
+  un enlace para confirmar la dirección; el perfil muestra si está
+  confirmada.
+
+## [0.3.0] - 2026-12-15
+
+### Añadido
+
 - **Dominó**: entre 2 o 4 jugadores, todos contra todos o por parejas,
   online o contra el ordenador, con las fichas jugables resaltadas y una
   sola mano o una partida a 50 o 100.
@@ -204,6 +219,7 @@ y este proyecto sigue el [Versionado Semántico](https://semver.org/lang/es/spec
 - **Scopa**: sus cartas ya no usan los estilos de las cartas de Scartino.
 - **Rubamazzo**: el diseño ya no salta cuando la mano o la mesa se vacían.
 
-[unreleased]: https://github.com/LukeSavefrogs/true-games/compare/v0.2.0...HEAD
+[unreleased]: https://github.com/LukeSavefrogs/true-games/compare/v0.3.0...HEAD
+[0.3.0]: https://github.com/LukeSavefrogs/true-games/compare/v0.2.0...v0.3.0
 [0.2.0]: https://github.com/LukeSavefrogs/true-games/compare/v0.1.0...v0.2.0
 [0.1.0]: https://github.com/LukeSavefrogs/true-games/releases/tag/v0.1.0

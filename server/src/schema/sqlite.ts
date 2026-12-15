@@ -51,6 +51,8 @@ export const users = sqliteTable(
     /** Language of the site (see shared/src/i18n.ts), null until chosen. */
     lang: text('lang').$type<Lang>(),
     createdAt: text('created_at').notNull(),
+    /** When the email was confirmed, null until then. */
+    emailVerifiedAt: text('email_verified_at'),
   },
   (t) => [uniqueIndex('users_username').on(t.usernameKey), uniqueIndex('users_email').on(t.email)],
 );
@@ -66,6 +68,35 @@ export const sessions = sqliteTable(
     createdAt: text('created_at').notNull(),
   },
   (t) => [index('sessions_user').on(t.userId)],
+);
+
+/** Pending password resets: SHA-256 of the emailed token -> account, until it expires or is used. */
+export const passwordResets = sqliteTable(
+  'password_resets',
+  {
+    tokenHash: text('token_hash').primaryKey(),
+    userId: text('user_id')
+      .notNull()
+      .references(() => users.id),
+    expiresAt: text('expires_at').notNull(),
+    createdAt: text('created_at').notNull(),
+  },
+  (t) => [index('password_resets_user').on(t.userId)],
+);
+
+/** Pending email confirmations: SHA-256 of the emailed token -> account and the address to confirm. */
+export const emailVerifications = sqliteTable(
+  'email_verifications',
+  {
+    tokenHash: text('token_hash').primaryKey(),
+    userId: text('user_id')
+      .notNull()
+      .references(() => users.id),
+    email: text('email').notNull(),
+    expiresAt: text('expires_at').notNull(),
+    createdAt: text('created_at').notNull(),
+  },
+  (t) => [index('email_verifications_user').on(t.userId)],
 );
 
 /**
