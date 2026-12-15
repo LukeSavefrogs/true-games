@@ -18,6 +18,9 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   (Fasting, You Taste It, Peek in the Pot, Plating, Scrape the Bottom,
   Stir It Up, Steal an Ingredient and more), and Spit to cancel a card
   even outside your turn.
+- **Gioco dell'Oca** (Game of the Goose): 2 to 4 players online or on
+  one device, or 1 vs 1 against the computer, racing to square 63 past
+  geese, ladders, the well, the prison and the skeleton.
 - **Sudoku 1 vs 1 online**: two players fill the same grid at the same
   time, each cell goes to whoever finds it first and whoever finds more
   wins; 5 mistakes each, and the game earns points like every online one.

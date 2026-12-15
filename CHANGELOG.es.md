@@ -18,6 +18,9 @@ y este proyecto sigue el [Versionado Semántico](https://semver.org/lang/es/spec
   cartas en acuarela (Ayuno, Pruébalo tú, Ojeada a la olla, Emplatado,
   Raspa el fondo, Remueve, Roba un ingrediente y más), y Escupe para
   anular una carta incluso fuera de tu turno.
+- **Gioco dell'Oca** (el Juego de la Oca): de 2 a 4 jugadores online o
+  en un dispositivo, o 1 contra 1 contra el ordenador, en carrera hacia
+  la casilla 63 entre ocas, escaleras, pozo, cárcel y calavera.
 - **Sudoku 1 contra 1 online**: dos jugadores rellenan la misma cuadrícula
   a la vez, cada casilla es para quien la encuentra primero y gana quien
   encuentra más; 5 errores cada uno, y la partida da puntos como toda

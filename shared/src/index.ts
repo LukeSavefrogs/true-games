@@ -31,3 +31,4 @@ export * from './games/dama';
 export * from './games/sudoku';
 export * from './games/2048';
 export * from './games/habanero';
+export * from './games/oca';
