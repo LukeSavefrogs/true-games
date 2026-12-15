@@ -20,7 +20,8 @@ concurrency:
 jobs:
   comment:
     # Only Render's PR previews ("<branch> - veroplay PR #<N>"), not production.
-    if: contains(github.event.deployment.environment, ' PR #')
+    # Quoted: unquoted, YAML reads " #" as the start of a comment.
+    if: "contains(github.event.deployment.environment, ' PR #')"
     runs-on: ubuntu-latest
     steps:
       - uses: actions/github-script@v9

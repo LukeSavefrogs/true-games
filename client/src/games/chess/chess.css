@@ -1,0 +1,116 @@
+:root {
+  /* Cream and walnut, on a board of maple and light walnut in a wooden frame (as in the cover). */
+  --chess-0: light-dark(#f4e9d3, #efe2c6);
+  --chess-1: light-dark(#4a362b, #2f231c);
+  --chess-light: light-dark(#f2e4c9, #d8c6a6);
+  --chess-dark: light-dark(#bf946b, #8a6647);
+  --chess-wood: light-dark(#a87b52, #6e4f34);
+  --chess-mark: #6b8f71;
+}
+
+.chess-setup { width: min(94vw, 460px); }
+.chess-players { align-items: center; }
+.chess-players > span { gap: 0.35rem; flex-wrap: wrap; justify-content: center; }
+.chess-badge { width: 20px; height: 20px; }
+.chess-taken { display: inline-flex; align-items: center; min-height: 18px; }
+.chess-taken .chess-piece { width: 15px; height: 15px; margin-right: -5px; }
+.chess-taken small { margin-left: 8px; color: var(--muted); font-weight: 700; }
+.chess-notice { min-height: 1.4em; margin: 0; color: var(--muted); font-weight: 600; text-align: center; }
+.chess-actions { justify-content: center; gap: 0.5rem; margin-top: 0.25rem; }
+
+.chess-offer {
+  display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 0.5rem;
+  padding: 0.45rem 0.8rem; border-radius: 12px; font-weight: 600;
+  background: color-mix(in srgb, var(--lavender) 30%, var(--card)); border: 1px solid var(--line);
+}
+
+.chess-frame {
+  position: relative; width: min(94vw, 540px); padding: clamp(6px, 2vw, 12px);
+  background: var(--chess-wood); border-radius: 14px;
+  box-shadow: inset 0 0 0 2px color-mix(in srgb, black 12%, transparent), 0 6px 18px rgb(0 0 0 / 0.12);
+}
+.chess-board {
+  display: grid; grid-template-columns: repeat(8, 1fr); aspect-ratio: 1;
+  border-radius: 6px; overflow: hidden; box-shadow: 0 0 0 1px rgb(0 0 0 / 0.15);
+}
+.chess-cell {
+  position: relative; aspect-ratio: 1; padding: 0; border: none; border-radius: 0;
+  display: grid; place-items: center; cursor: default; container-type: inline-size;
+}
+.chess-cell.light { background: var(--chess-light); }
+.chess-cell.dark { background: var(--chess-dark); }
+.chess-cell:disabled { opacity: 1; }
+.chess-cell.movable { cursor: pointer; }
+.chess-cell.last { background-image: linear-gradient(rgb(240 200 80 / 0.42), rgb(240 200 80 / 0.42)); }
+.chess-cell.selected { background-image: linear-gradient(rgb(110 150 110 / 0.6), rgb(110 150 110 / 0.6)); }
+.chess-cell.check { background-image: radial-gradient(circle, rgb(230 60 50 / 0.9) 0 25%, rgb(230 60 50 / 0.45) 50%, transparent 72%); }
+.chess-cell.mated { background-image: radial-gradient(circle, rgb(200 30 30) 0 30%, rgb(200 30 30 / 0.55) 60%, transparent 80%); }
+.chess-cell.target { cursor: pointer; }
+.chess-cell.target::after {
+  content: ''; position: absolute; width: 30%; aspect-ratio: 1; border-radius: 50%;
+  background: color-mix(in srgb, var(--chess-mark) 70%, transparent); pointer-events: none;
+}
+.chess-cell.target.take::after {
+  width: 88%; background: none; box-shadow: inset 0 0 0 5px color-mix(in srgb, var(--chess-mark) 75%, transparent);
+}
+.chess-cell:focus-visible { outline: 3px solid var(--ink); outline-offset: -3px; z-index: 1; }
+
+.chess-coord {
+  position: absolute; font-size: clamp(8px, 16cqi, 12px); font-weight: 700; line-height: 1; pointer-events: none;
+  color: color-mix(in srgb, var(--chess-wood) 85%, black);
+}
+.chess-cell.dark .chess-coord { color: var(--chess-light); }
+.chess-coord.file { right: 6%; bottom: 5%; }
+.chess-coord.rank { left: 6%; top: 5%; }
+
+.chess-piece { display: block; user-select: none; -webkit-user-drag: none; }
+.chess-cell .chess-piece { position: relative; width: 90%; height: 90%; filter: drop-shadow(0 2px 1.5px rgb(0 0 0 / 0.28)); transition: transform 0.15s; }
+.chess-cell.selected .chess-piece { transform: scale(1.08) translateY(-3%); }
+
+/* The piece that just moved slides from its start cell; the captured one fades. */
+.chess-piece.arrived { z-index: 1; animation: chess-slide 0.25s ease-out; }
+.chess-piece.promoted { animation: chess-slide 0.25s ease-out, chess-promote 0.45s 0.25s ease-out; }
+.chess-cell .chess-piece.gone { position: absolute; inset: 0; margin: auto; animation: chess-gone 0.4s 0.15s ease-in forwards; pointer-events: none; }
+@keyframes chess-slide { from { transform: translate(calc(var(--dx) * 111%), calc(var(--dy) * 111%)); } }
+@keyframes chess-promote { 50% { transform: scale(1.2); } }
+@keyframes chess-gone { to { opacity: 0; transform: scale(0.6); } }
+
+@media (prefers-reduced-motion: reduce) {
+  .chess-piece.arrived, .chess-piece.promoted { animation: none; }
+  .chess-cell .chess-piece.gone { animation-duration: 0.01s; animation-delay: 0s; }
+}
+
+/* Promotion: the four pieces over the board. */
+.chess-promo {
+  position: absolute; inset: 0; z-index: 2; display: grid; place-content: center; justify-items: center; gap: 0.6rem;
+  border-radius: 14px; background: rgb(0 0 0 / 0.45); font-weight: 700;
+}
+.chess-promo p { margin: 0; color: #fff; text-shadow: 0 1px 2px rgb(0 0 0 / 0.5); }
+.chess-promo .row { gap: 0.5rem; }
+.chess-promo-choice { width: clamp(52px, 14vw, 72px); aspect-ratio: 1; padding: 6px; background: var(--chess-light); }
+.chess-promo-choice .chess-piece { width: 100%; height: 100%; }
+
+.chess-log { width: min(94vw, 540px); text-align: start; }
+.chess-log summary { cursor: pointer; color: var(--muted); font-weight: 600; }
+.chess-log ol {
+  display: grid; grid-template-columns: repeat(auto-fill, minmax(118px, 1fr)); gap: 2px 12px;
+  max-height: 9.5em; overflow-y: auto; margin: 0.4rem 0 0; padding-inline-start: 2.2em;
+  font-variant-numeric: tabular-nums;
+}
+
+.chess-banner-piece { width: 44px; height: 44px; }
+
+/* Rules */
+.rules-chess {
+  display: grid; grid-template-columns: repeat(var(--cols), 22px); padding: 3px;
+  border-radius: 5px; background: var(--chess-wood);
+}
+.rules-chess span { position: relative; width: 22px; height: 22px; display: grid; place-items: center; background: var(--chess-light); }
+.rules-chess span.dark { background: var(--chess-dark); }
+.rules-chess .chess-piece { width: 20px; height: 20px; }
+.rules-chess span.to::after {
+  content: ''; position: absolute; width: 8px; height: 8px; border-radius: 50%; background: color-mix(in srgb, var(--chess-mark) 85%, transparent);
+}
+.rules-chess span.hit { box-shadow: inset 0 0 0 2px color-mix(in srgb, var(--chess-mark) 85%, transparent); }
+.rules-chess span.check { background-image: radial-gradient(circle, rgb(230 60 50 / 0.85) 0 30%, transparent 70%); }
+.rules-chess .chess-piece.gone { opacity: 0.35; }

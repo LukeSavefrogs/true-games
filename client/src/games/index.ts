@@ -1,13 +1,14 @@
 import type { MessageDescriptor } from '@lingui/core';
 import { msg } from '@lingui/core/macro';
 import { ADDED_AT, MEMORY_REVEAL_MS, RPS_REVEAL_MS, type GameId, type PlayerId, type RoomView, type SoloGameId } from '@veroplay/shared';
-import { Bird, Brain, CircleDot, Club, Crown, Diamond, Dice5, Disc3, Dices, GalleryHorizontalEnd, Grid2x2, Grid3x3, GripHorizontal, HandGrab, Layers, LayoutGrid, PencilLine, Scissors, Ship, Hash, Spade, Worm, type LucideIcon } from 'lucide-react';
+import { Bird, Brain, ChessKnight, CircleDot, Club, Crown, Diamond, Dice5, Disc3, Dices, GalleryHorizontalEnd, Grid2x2, Grid3x3, GripHorizontal, HandGrab, Layers, LayoutGrid, PencilLine, Scissors, Ship, Hash, Spade, Worm, type LucideIcon } from 'lucide-react';
 import type { ComponentType } from 'react';
 import g2048Art from '../assets/games/2048.webp';
 import airhockeyArt from '../assets/games/airhockey.webp';
 import battleshipArt from '../assets/games/battleship.webp';
 import briscolaArt from '../assets/games/briscola.webp';
 import burracoArt from '../assets/games/burraco.webp';
+import chessArt from '../assets/games/chess.webp';
 import dominoArt from '../assets/games/domino.webp';
 import damaArt from '../assets/games/dama.webp';
 import farkleArt from '../assets/games/farkle.webp';
@@ -39,6 +40,9 @@ import { BriscolaRules } from './briscola/BriscolaRules';
 import { BurracoLocal } from './burraco/BurracoLocal';
 import { BurracoOnline } from './burraco/BurracoOnline';
 import { BurracoRules } from './burraco/BurracoRules';
+import { ChessLocal } from './chess/ChessLocal';
+import { ChessOnline } from './chess/ChessOnline';
+import { ChessRules } from './chess/ChessRules';
 import { DominoLocal } from './domino/DominoLocal';
 import { DominoOnline } from './domino/DominoOnline';
 import { DominoRules } from './domino/DominoRules';
@@ -353,6 +357,18 @@ const games: Entry<GameUi>[] = [
     Local: BurracoLocal,
     Online: BurracoOnline,
     Rules: BurracoRules,
+  },
+  {
+    id: 'chess',
+    name: msg`Scacchi`,
+    icon: ChessKnight,
+    art: chessArt,
+    tagline: msg`Arrocco, en passant e promozione: dai scacco matto al re avversario.`,
+    players: msg`2 giocatori`,
+    localModes: ['local', 'cpu'],
+    Local: ChessLocal,
+    Online: ChessOnline,
+    Rules: ChessRules,
   },
   {
     id: 'oca',

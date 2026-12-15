@@ -15,6 +15,9 @@ e questo progetto segue il [Versionamento Semantico](https://semver.org/lang/it/
   il computer, a 1005 o 2005 punti, con punteggi automatici e tempo per
   turno facoltativo. Online il computer può occupare i posti liberi
   (senza punti).
+- **Scacchi**: online, sullo stesso dispositivo o contro il computer
+  (tre livelli, senza punti), con tutte le regole, orologi Bullet, Blitz
+  o Rapid e il suggerimento facoltativo delle mosse valide.
 - **Gioco dell'Oca**: da 2 a 4 giocatori online o sullo stesso
   dispositivo, o 1 contro 1 contro il computer, in corsa verso la
   casella 63 tra oche, scale, pozzo, prigione e scheletro.
@@ -46,6 +49,8 @@ e questo progetto segue il [Versionamento Semantico](https://semver.org/lang/it/
 - **Ludo**: il dado sta sotto il tabellone, a portata di pollice, e
   mostra chiaramente quando puoi toccarlo per tirare.
 - **Farkle**: si tira toccando i dadi, al posto di un pulsante a parte.
+- **Aggiornamenti**: una nuova versione aspetta, fino a 30 minuti, che in
+  partita online ci siano pochi giocatori.
 
 ## [0.3.0] - 2026-12-15
 

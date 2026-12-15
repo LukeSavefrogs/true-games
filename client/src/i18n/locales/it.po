@@ -177,8 +177,8 @@ msgstr "Non puoi aggiungere te stesso"
 
 #. js-lingui-explicit-id
 #: ../server/src/db.ts:573
-#: ../server/src/index.ts:510
-#: ../server/src/index.ts:532
+#: ../server/src/index.ts:514
+#: ../server/src/index.ts:536
 msgid "Giocatore non trovato"
 msgstr "Giocatore non trovato"
 
@@ -198,109 +198,109 @@ msgid "Hai raggiunto il limite di amici"
 msgstr "Hai raggiunto il limite di amici"
 
 #. js-lingui-explicit-id
-#: ../server/src/index.ts:256
+#: ../server/src/index.ts:260
 msgid "\"{name}\" è il nome di un account: accedi o scegli un altro nome"
 msgstr "\"{name}\" è il nome di un account: accedi o scegli un altro nome"
 
 #. js-lingui-explicit-id
-#: ../server/src/index.ts:383
-#: ../server/src/index.ts:392
-#: ../server/src/index.ts:400
+#: ../server/src/index.ts:387
+#: ../server/src/index.ts:396
+#: ../server/src/index.ts:404
 msgid "Classifica non disponibile"
 msgstr "Classifica non disponibile"
 
 #. js-lingui-explicit-id
-#: ../server/src/index.ts:409
+#: ../server/src/index.ts:413
 msgid "Statistiche non disponibili"
 msgstr "Statistiche non disponibili"
 
 #. js-lingui-explicit-id
-#: ../server/src/index.ts:419
+#: ../server/src/index.ts:423
 msgid "Missioni non disponibili"
 msgstr "Missioni non disponibili"
 
 #. js-lingui-explicit-id
-#: ../server/src/index.ts:425
+#: ../server/src/index.ts:429
 msgid "Partita non valida"
 msgstr "Partita non valida"
 
 #. js-lingui-explicit-id
-#: ../server/src/index.ts:427
+#: ../server/src/index.ts:431
 msgid "Troppe partite inviate, riprova più tardi"
 msgstr "Troppe partite inviate, riprova più tardi"
 
 #. js-lingui-explicit-id
-#: ../server/src/index.ts:443
+#: ../server/src/index.ts:447
 msgid "Partita non salvata"
 msgstr "Partita non salvata"
 
 #. js-lingui-explicit-id
-#: ../server/src/index.ts:458
+#: ../server/src/index.ts:462
 msgid "Preferiti non disponibili"
 msgstr "Preferiti non disponibili"
 
 #. js-lingui-explicit-id
-#: ../server/src/index.ts:463
+#: ../server/src/index.ts:467
 msgid "Gioco non valido"
 msgstr "Gioco non valido"
 
 #. js-lingui-explicit-id
-#: ../server/src/index.ts:469
+#: ../server/src/index.ts:473
 msgid "Preferito non salvato, riprova"
 msgstr "Preferito non salvato, riprova"
 
 #. js-lingui-explicit-id
-#: ../server/src/index.ts:478
+#: ../server/src/index.ts:482
 msgid "Accedi per avere degli amici"
 msgstr "Accedi per avere degli amici"
 
 #. js-lingui-explicit-id
-#: ../server/src/index.ts:493
+#: ../server/src/index.ts:497
 msgid "Amici non disponibili"
 msgstr "Amici non disponibili"
 
 #. js-lingui-explicit-id
-#: ../server/src/index.ts:501
+#: ../server/src/index.ts:505
 msgid "Ricerca non disponibile"
 msgstr "Ricerca non disponibile"
 
 #. js-lingui-explicit-id
-#: ../server/src/index.ts:508
+#: ../server/src/index.ts:512
 msgid "Richiesta non inviata, riprova"
 msgstr "Richiesta non inviata, riprova"
 
 #. js-lingui-explicit-id
-#: ../server/src/index.ts:519
+#: ../server/src/index.ts:523
 msgid "Risposta non salvata, riprova"
 msgstr "Risposta non salvata, riprova"
 
 #. js-lingui-explicit-id
-#: ../server/src/index.ts:522
+#: ../server/src/index.ts:526
 msgid "Richiesta non trovata"
 msgstr "Richiesta non trovata"
 
 #. js-lingui-explicit-id
-#: ../server/src/index.ts:530
+#: ../server/src/index.ts:534
 msgid "Amico non rimosso, riprova"
 msgstr "Amico non rimosso, riprova"
 
 #. js-lingui-explicit-id
-#: ../server/src/index.ts:540
+#: ../server/src/index.ts:544
 msgid "Invito non inviato, riprova"
 msgstr "Invito non inviato, riprova"
 
 #. js-lingui-explicit-id
-#: ../server/src/index.ts:542
+#: ../server/src/index.ts:546
 msgid "Puoi invitare solo i tuoi amici"
 msgstr "Puoi invitare solo i tuoi amici"
 
 #. js-lingui-explicit-id
-#: ../server/src/index.ts:544
+#: ../server/src/index.ts:548
 msgid "Il tuo amico non è online"
 msgstr "Il tuo amico non è online"
 
 #. js-lingui-explicit-id
-#: ../server/src/index.ts:545
+#: ../server/src/index.ts:549
 msgid "Il tuo amico sta già giocando"
 msgstr "Il tuo amico sta già giocando"
 
@@ -631,6 +631,7 @@ msgstr "Acquerello"
 #: ../shared/src/games/battleship.ts:300
 #: ../shared/src/games/briscola.ts:146
 #: ../shared/src/games/burraco.ts:410
+#: ../shared/src/games/chess.ts:306
 #: ../shared/src/games/dama.ts:323
 #: ../shared/src/games/domino.ts:308
 #: ../shared/src/games/farkle.ts:284
@@ -654,6 +655,7 @@ msgstr "La partita è finita"
 #. js-lingui-explicit-id
 #: ../shared/src/games/airhockey.ts:310
 #: ../shared/src/games/battleship.ts:302
+#: ../shared/src/games/chess.ts:308
 #: ../shared/src/games/dama.ts:325
 #: ../shared/src/games/hangman.ts:250
 #: ../shared/src/games/rps.ts:192
@@ -668,6 +670,10 @@ msgstr "Non sei in questa partita"
 #: ../shared/src/games/briscola.ts:149
 #: ../shared/src/games/burraco.ts:412
 #: ../shared/src/games/burraco.ts:462
+#: ../shared/src/games/chess.ts:312
+#: ../shared/src/games/chess.ts:324
+#: ../shared/src/games/chess.ts:329
+#: ../shared/src/games/chess.ts:343
 #: ../shared/src/games/dama.ts:340
 #: ../shared/src/games/dama.ts:345
 #: ../shared/src/games/dama.ts:352
@@ -732,6 +738,7 @@ msgstr "Mappa"
 
 #. js-lingui-explicit-id
 #: ../shared/src/games/battleship.ts:94
+#: ../shared/src/games/chess.ts:53
 #: ../shared/src/games/dama.ts:48
 #: ../shared/src/games/domino.ts:40
 #: ../shared/src/games/farkle.ts:32
@@ -806,6 +813,8 @@ msgstr "Posizione delle navi non valida"
 #: ../shared/src/games/battleship.ts:315
 #: ../shared/src/games/briscola.ts:147
 #: ../shared/src/games/burraco.ts:416
+#: ../shared/src/games/chess.ts:316
+#: ../shared/src/games/chess.ts:326
 #: ../shared/src/games/dama.ts:332
 #: ../shared/src/games/dama.ts:342
 #: ../shared/src/games/domino.ts:309
@@ -1027,6 +1036,75 @@ msgid "Per chiudere serve almeno un burraco"
 msgstr "Per chiudere serve almeno un burraco"
 
 #. js-lingui-explicit-id
+#: ../shared/src/games/chess.ts:56
+msgid "Senza limiti di tempo"
+msgstr "Senza limiti di tempo"
+
+#. js-lingui-explicit-id
+#: ../shared/src/games/chess.ts:57
+msgid "Bullet: 1 minuto a testa"
+msgstr "Bullet: 1 minuto a testa"
+
+#. js-lingui-explicit-id
+#: ../shared/src/games/chess.ts:58
+msgid "Blitz: 3 minuti a testa"
+msgstr "Blitz: 3 minuti a testa"
+
+#. js-lingui-explicit-id
+#: ../shared/src/games/chess.ts:59
+msgid "Blitz: 5 minuti a testa"
+msgstr "Blitz: 5 minuti a testa"
+
+#. js-lingui-explicit-id
+#: ../shared/src/games/chess.ts:60
+msgid "Rapid: 10 minuti a testa"
+msgstr "Rapid: 10 minuti a testa"
+
+#. js-lingui-explicit-id
+#: ../shared/src/games/chess.ts:61
+msgid "Rapid: 15 minuti a testa"
+msgstr "Rapid: 15 minuti a testa"
+
+#. js-lingui-explicit-id
+#: ../shared/src/games/chess.ts:66
+msgid "Suggerimento delle mosse"
+msgstr "Suggerimento delle mosse"
+
+#. js-lingui-explicit-id
+#: ../shared/src/games/chess.ts:67
+msgid "Toccando un pezzo si vedono le caselle dove può andare."
+msgstr "Toccando un pezzo si vedono le caselle dove può andare."
+
+#. js-lingui-explicit-id
+#: ../shared/src/games/chess.ts:310
+#: ../shared/src/games/dama.ts:327
+#: ../shared/src/games/forza4.ts:251
+msgid "Tempo scaduto"
+msgstr "Tempo scaduto"
+
+#. js-lingui-explicit-id
+#: ../shared/src/games/chess.ts:317
+#: ../shared/src/games/dama.ts:333
+msgid "Hai già proposto la patta"
+msgstr "Hai già proposto la patta"
+
+#. js-lingui-explicit-id
+#: ../shared/src/games/chess.ts:321
+#: ../shared/src/games/dama.ts:337
+msgid "Nessuna proposta di patta"
+msgstr "Nessuna proposta di patta"
+
+#. js-lingui-explicit-id
+#: ../shared/src/games/chess.ts:342
+msgid "Scegli il pezzo della promozione"
+msgstr "Scegli il pezzo della promozione"
+
+#. js-lingui-explicit-id
+#: ../shared/src/games/chess.ts:343
+msgid "Devi parare lo scacco"
+msgstr "Devi parare lo scacco"
+
+#. js-lingui-explicit-id
 #: ../shared/src/games/dama.ts:33
 msgid "Presa"
 msgstr "Presa"
@@ -1073,22 +1151,6 @@ msgstr "A tempo: 5 minuti a testa"
 #: ../shared/src/games/dama.ts:55
 msgid "A tempo: 10 minuti a testa"
 msgstr "A tempo: 10 minuti a testa"
-
-#. js-lingui-explicit-id
-#: ../shared/src/games/dama.ts:327
-#: ../shared/src/games/forza4.ts:251
-msgid "Tempo scaduto"
-msgstr "Tempo scaduto"
-
-#. js-lingui-explicit-id
-#: ../shared/src/games/dama.ts:333
-msgid "Hai già proposto la patta"
-msgstr "Hai già proposto la patta"
-
-#. js-lingui-explicit-id
-#: ../shared/src/games/dama.ts:337
-msgid "Nessuna proposta di patta"
-msgstr "Nessuna proposta di patta"
 
 #. js-lingui-explicit-id
 #: ../shared/src/games/dama.ts:351
@@ -2564,6 +2626,7 @@ msgid "Finisci prima la partita in corso"
 msgstr "Finisci prima la partita in corso"
 
 #: src/components/InviteToasts.tsx:42
+#: src/games/chess/ChessTable.tsx:157
 #: src/games/dama/DamaTable.tsx:110
 #: src/pages/FriendsPage.tsx:81
 #: src/pages/FriendsPage.tsx:130
@@ -2571,6 +2634,7 @@ msgid "Accetta"
 msgstr "Accetta"
 
 #: src/components/InviteToasts.tsx:45
+#: src/games/chess/ChessTable.tsx:160
 #: src/games/dama/DamaTable.tsx:113
 #: src/pages/FriendsPage.tsx:133
 msgid "Rifiuta"
@@ -2916,6 +2980,7 @@ msgstr "Tema: notte"
 
 #: src/components/TurnBanner.tsx:99
 #: src/games/briscola/BriscolaTable.tsx:101
+#: src/games/chess/ChessTable.tsx:143
 #: src/games/dama/DamaTable.tsx:95
 #: src/games/forza4/Forza4Table.tsx:56
 #: src/games/memory/MemoryTable.tsx:67
@@ -2929,6 +2994,7 @@ msgstr "Tocca a te"
 
 #: src/components/TurnBanner.tsx:99
 #: src/games/battleship/BattleshipTable.tsx:98
+#: src/games/chess/ChessTable.tsx:143
 #: src/games/dama/DamaTable.tsx:95
 #: src/games/forza4/Forza4Table.tsx:56
 #: src/games/memory/MemoryTable.tsx:67
@@ -3413,6 +3479,7 @@ msgstr "Gioca"
 #: src/games/airhockey/AirHockeyLocal.tsx:38
 #: src/games/battleship/BattleshipLocal.tsx:40
 #: src/games/burraco/BurracoLocal.tsx:32
+#: src/games/chess/ChessLocal.tsx:44
 #: src/games/dama/DamaLocal.tsx:48
 #: src/games/domino/DominoLocal.tsx:36
 #: src/games/farkle/FarkleLocal.tsx:48
@@ -3427,6 +3494,7 @@ msgstr "Allenamento contro il computer"
 
 #: src/games/airhockey/AirHockeyLocal.tsx:39
 #: src/games/battleship/BattleshipLocal.tsx:41
+#: src/games/chess/ChessLocal.tsx:46
 #: src/games/dama/DamaLocal.tsx:50
 #: src/games/farkle/FarkleLocal.tsx:57
 #: src/games/forza4/Forza4Local.tsx:48
@@ -3441,6 +3509,7 @@ msgstr "Difficoltà"
 #: src/games/airhockey/AirHockeyLocal.tsx:48
 #: src/games/battleship/BattleshipLocal.tsx:50
 #: src/games/burraco/BurracoLocal.tsx:40
+#: src/games/chess/ChessLocal.tsx:56
 #: src/games/dama/DamaLocal.tsx:60
 #: src/games/domino/DominoLocal.tsx:47
 #: src/games/farkle/FarkleLocal.tsx:67
@@ -3465,6 +3534,7 @@ msgstr "Inizia"
 #: src/games/briscola/BriscolaTable.tsx:123
 #: src/games/burraco/BurracoLocal.tsx:56
 #: src/games/burraco/BurracoTable.tsx:92
+#: src/games/chess/ChessLocal.tsx:76
 #: src/games/dama/DamaLocal.tsx:80
 #: src/games/domino/DominoLocal.tsx:72
 #: src/games/farkle/FarkleLocal.tsx:90
@@ -3511,6 +3581,7 @@ msgstr "Perse:"
 #: src/games/airhockey/AirHockeyLocal.tsx:131
 #: src/games/battleship/BattleshipLocal.tsx:135
 #: src/games/burraco/BurracoLocal.tsx:91
+#: src/games/chess/ChessLocal.tsx:181
 #: src/games/dama/DamaLocal.tsx:172
 #: src/games/farkle/FarkleLocal.tsx:164
 #: src/games/forza4/Forza4Local.tsx:160
@@ -3525,6 +3596,7 @@ msgstr "Cambia opzioni"
 #: src/games/airhockey/AirHockeyLocal.tsx:133
 #: src/games/battleship/BattleshipLocal.tsx:137
 #: src/games/burraco/BurracoLocal.tsx:93
+#: src/games/chess/ChessLocal.tsx:182
 #: src/games/dama/DamaLocal.tsx:173
 #: src/games/domino/DominoLocal.tsx:152
 #: src/games/farkle/FarkleLocal.tsx:166
@@ -3616,6 +3688,7 @@ msgid "Tavolo da air hockey"
 msgstr "Tavolo da air hockey"
 
 #: src/games/battleship/BattleshipLocal.tsx:25
+#: src/games/chess/ChessLocal.tsx:28
 #: src/games/dama/DamaLocal.tsx:32
 #: src/games/farkle/FarkleLocal.tsx:27
 #: src/games/forza4/Forza4Local.tsx:30
@@ -3625,6 +3698,7 @@ msgid "facile"
 msgstr "facile"
 
 #: src/games/battleship/BattleshipLocal.tsx:26
+#: src/games/chess/ChessLocal.tsx:29
 #: src/games/dama/DamaLocal.tsx:33
 #: src/games/farkle/FarkleLocal.tsx:28
 #: src/games/forza4/Forza4Local.tsx:31
@@ -3634,6 +3708,7 @@ msgid "media"
 msgstr "media"
 
 #: src/games/battleship/BattleshipLocal.tsx:27
+#: src/games/chess/ChessLocal.tsx:30
 #: src/games/dama/DamaLocal.tsx:34
 #: src/games/farkle/FarkleLocal.tsx:29
 #: src/games/forza4/Forza4Local.tsx:32
@@ -3702,6 +3777,7 @@ msgid "Online la vittoria fa guadagnare punti in classifica; le partite contro i
 msgstr "Online la vittoria fa guadagnare punti in classifica; le partite contro il computer sono solo allenamento."
 
 #: src/games/battleship/BattleshipTable.tsx:38
+#: src/games/chess/ChessTable.tsx:75
 #: src/games/dama/DamaTable.tsx:42
 #: src/games/farkle/FarkleTable.tsx:49
 #: src/games/forza4/Forza4Table.tsx:35
@@ -3880,6 +3956,8 @@ msgid "Compagno"
 msgstr "Compagno"
 
 #: src/games/briscola/BriscolaLocal.tsx:74
+#: src/games/chess/ChessLocal.tsx:77
+#: src/games/chess/ChessLocal.tsx:77
 #: src/games/dama/DamaLocal.tsx:81
 #: src/games/dama/DamaLocal.tsx:81
 #: src/games/farkle/FarkleLocal.tsx:92
@@ -3909,6 +3987,7 @@ msgid "Tocca per vedere le carte"
 msgstr "Tocca per vedere le carte"
 
 #: src/games/briscola/BriscolaLocal.tsx:134
+#: src/games/chess/ChessLocal.tsx:169
 #: src/games/dama/DamaLocal.tsx:166
 #: src/games/forza4/Forza4Local.tsx:145
 #: src/games/memory/MemoryLocal.tsx:164
@@ -4336,7 +4415,7 @@ msgid "Carte calate"
 msgstr "Carte calate"
 
 #: src/games/burraco/BurracoTable.tsx:213
-#: src/games/index.ts:347
+#: src/games/index.ts:351
 msgid "Burraco"
 msgstr "Burraco"
 
@@ -4476,9 +4555,332 @@ msgstr "Compagno (computer)"
 msgid "Computer {n}"
 msgstr "Computer {n}"
 
+#: src/games/chess/ChessBoard.tsx:102
+msgid "Scacchiera"
+msgstr "Scacchiera"
+
+#: src/games/chess/ChessBoard.tsx:126
+#: src/games/dama/DamaBoard.tsx:128
+msgid "{name}: muovi qui"
+msgstr "{name}: muovi qui"
+
+#: src/games/chess/ChessBoard.tsx:149
+msgid "Promozione del pedone"
+msgstr "Promozione del pedone"
+
+#: src/games/chess/ChessBoard.tsx:150
+msgid "Promuovi il pedone a:"
+msgstr "Promuovi il pedone a:"
+
+#: src/games/chess/ChessBoard.tsx:170
+#: src/games/scartino/ScartinoTable.tsx:269
+#: src/games/scopa/ScopaTable.tsx:233
+#: src/pages/AccountPage.tsx:232
+#: src/pages/AccountPage.tsx:391
+#: src/pages/FriendsPage.tsx:187
+msgid "Annulla"
+msgstr "Annulla"
+
+#: src/games/chess/ChessLocal.tsx:44
+#: src/games/dama/DamaLocal.tsx:48
+#: src/games/forza4/Forza4Local.tsx:46
+#: src/games/memory/MemoryLocal.tsx:51
+msgid "Partita a due sullo stesso dispositivo"
+msgstr "Partita a due sullo stesso dispositivo"
+
+#: src/games/chess/ChessLocal.tsx:160
+msgid "Il computer si sta preparando…"
+msgstr "Il computer si sta preparando…"
+
+#: src/games/chess/ChessLocal.tsx:178
+msgid "Non è stato possibile scaricare il motore del computer (sei offline?): per ora gioca mosse a caso, quindi è molto più debole del livello scelto."
+msgstr "Non è stato possibile scaricare il motore del computer (sei offline?): per ora gioca mosse a caso, quindi è molto più debole del livello scelto."
+
+#: src/games/chess/ChessRules.tsx:45
+msgid "Dare scacco matto al re avversario: attaccarlo in modo che non abbia più scampo."
+msgstr "Dare scacco matto al re avversario: attaccarlo in modo che non abbia più scampo."
+
+#: src/games/chess/ChessRules.tsx:49
+msgid "Si gioca in due su una scacchiera 8×8, con la casella chiara in basso a destra. Ognuno ha <0>16 pezzi</0>: un re, una donna, due torri, due alfieri, due cavalli e otto pedoni. Uno ha i <1>bianchi</1>, l'altro i <2>neri</2>; muove per primo il bianco, poi si gioca a turno, una mossa a testa."
+msgstr "Si gioca in due su una scacchiera 8×8, con la casella chiara in basso a destra. Ognuno ha <0>16 pezzi</0>: un re, una donna, due torri, due alfieri, due cavalli e otto pedoni. Uno ha i <1>bianchi</1>, l'altro i <2>neri</2>; muove per primo il bianco, poi si gioca a turno, una mossa a testa."
+
+#: src/games/chess/ChessRules.tsx:55
+msgid "La posizione di partenza: la donna sta sulla casella del suo colore."
+msgstr "La posizione di partenza: la donna sta sulla casella del suo colore."
+
+#: src/games/chess/ChessRules.tsx:59
+msgid "Un pezzo non può passare sopra gli altri (tranne il cavallo) e si ferma sulla casella di un pezzo avversario per <0>catturarlo</0>: il pezzo catturato esce dalla scacchiera."
+msgstr "Un pezzo non può passare sopra gli altri (tranne il cavallo) e si ferma sulla casella di un pezzo avversario per <0>catturarlo</0>: il pezzo catturato esce dalla scacchiera."
+
+#: src/games/chess/ChessRules.tsx:66
+msgid "<0>Re</0>: una casella in qualsiasi direzione."
+msgstr "<0>Re</0>: una casella in qualsiasi direzione."
+
+#: src/games/chess/ChessRules.tsx:71
+msgid "<0>Donna</0>: quante caselle vuole, in orizzontale, in verticale e in diagonale."
+msgstr "<0>Donna</0>: quante caselle vuole, in orizzontale, in verticale e in diagonale."
+
+#: src/games/chess/ChessRules.tsx:76
+msgid "<0>Torre</0>: quante caselle vuole, in orizzontale e in verticale."
+msgstr "<0>Torre</0>: quante caselle vuole, in orizzontale e in verticale."
+
+#: src/games/chess/ChessRules.tsx:81
+msgid "<0>Alfiere</0>: quante caselle vuole, in diagonale (resta sempre sullo stesso colore)."
+msgstr "<0>Alfiere</0>: quante caselle vuole, in diagonale (resta sempre sullo stesso colore)."
+
+#: src/games/chess/ChessRules.tsx:86
+msgid "<0>Cavallo</0>: a «L», due caselle in una direzione e una di lato; è l'unico che salta gli altri pezzi."
+msgstr "<0>Cavallo</0>: a «L», due caselle in una direzione e una di lato; è l'unico che salta gli altri pezzi."
+
+#: src/games/chess/ChessRules.tsx:91
+msgid "<0>Pedone</0>: una casella in avanti (due alla sua prima mossa), ma cattura in diagonale in avanti."
+msgstr "<0>Pedone</0>: una casella in avanti (due alla sua prima mossa), ma cattura in diagonale in avanti."
+
+#: src/games/chess/ChessRules.tsx:96
+msgid "Re, torre e alfiere: dove possono andare."
+msgstr "Re, torre e alfiere: dove possono andare."
+
+#: src/games/chess/ChessRules.tsx:101
+msgid "Cavallo e pedone: il pedone avanza dritto ma cattura in diagonale."
+msgstr "Cavallo e pedone: il pedone avanza dritto ma cattura in diagonale."
+
+#: src/games/chess/ChessRules.tsx:106
+msgid "Quando il re è attaccato è <0>sotto scacco</0> e va subito salvato: spostandolo, catturando chi lo attacca o mettendo un pezzo in mezzo. Non si può mai fare una mossa che lascia il proprio re sotto scacco."
+msgstr "Quando il re è attaccato è <0>sotto scacco</0> e va subito salvato: spostandolo, catturando chi lo attacca o mettendo un pezzo in mezzo. Non si può mai fare una mossa che lascia il proprio re sotto scacco."
+
+#: src/games/chess/ChessRules.tsx:111
+msgid "Scacco: la torre attacca il re nero, che deve spostarsi."
+msgstr "Scacco: la torre attacca il re nero, che deve spostarsi."
+
+#: src/games/chess/ChessRules.tsx:114
+msgid "Ci sono tre mosse speciali:"
+msgstr "Ci sono tre mosse speciali:"
+
+#: src/games/chess/ChessRules.tsx:117
+msgid "<0>Arrocco</0>: il re si sposta di due caselle verso una torre e la torre lo scavalca. Si può fare solo se re e torre non si sono mai mossi, se tra loro non ci sono pezzi e se il re non è sotto scacco, né passa o arriva su una casella attaccata. Per arroccare si tocca il re e poi la casella dove arriva."
+msgstr "<0>Arrocco</0>: il re si sposta di due caselle verso una torre e la torre lo scavalca. Si può fare solo se re e torre non si sono mai mossi, se tra loro non ci sono pezzi e se il re non è sotto scacco, né passa o arriva su una casella attaccata. Per arroccare si tocca il re e poi la casella dove arriva."
+
+#: src/games/chess/ChessRules.tsx:124
+msgid "<0>Presa en passant</0>: se un pedone avanza di due caselle e finisce accanto a un pedone avversario, quello può catturarlo come se fosse avanzato di una sola, ma solo alla mossa subito dopo."
+msgstr "<0>Presa en passant</0>: se un pedone avanza di due caselle e finisce accanto a un pedone avversario, quello può catturarlo come se fosse avanzato di una sola, ma solo alla mossa subito dopo."
+
+#: src/games/chess/ChessRules.tsx:130
+msgid "<0>Promozione</0>: un pedone che arriva sull'ultima riga diventa, a scelta, donna, torre, alfiere o cavallo."
+msgstr "<0>Promozione</0>: un pedone che arriva sull'ultima riga diventa, a scelta, donna, torre, alfiere o cavallo."
+
+#: src/games/chess/ChessRules.tsx:136
+msgid "Arrocco corto: il re va di due caselle, la torre lo scavalca."
+msgstr "Arrocco corto: il re va di due caselle, la torre lo scavalca."
+
+#: src/games/chess/ChessRules.tsx:141
+msgid "En passant: il pedone nero avanza di due, il bianco lo cattura passando dietro."
+msgstr "En passant: il pedone nero avanza di due, il bianco lo cattura passando dietro."
+
+#: src/games/chess/ChessRules.tsx:148
+msgid "Prima della partita si sceglie:"
+msgstr "Prima della partita si sceglie:"
+
+#: src/games/chess/ChessRules.tsx:151
+msgid "il <0>tempo</0>: senza limiti, oppure alcuni minuti a testa (Bullet 1 minuto, Blitz 3 o 5, Rapid 10 o 15). Il tuo orologio scorre solo nel tuo turno e chi resta senza tempo perde;"
+msgstr "il <0>tempo</0>: senza limiti, oppure alcuni minuti a testa (Bullet 1 minuto, Blitz 3 o 5, Rapid 10 o 15). Il tuo orologio scorre solo nel tuo turno e chi resta senza tempo perde;"
+
+#: src/games/chess/ChessRules.tsx:157
+msgid "il <0>suggerimento delle mosse</0>: se è attivo, toccando un pezzo si vedono le caselle dove può andare (un pallino, o un cerchio sui pezzi che può catturare)."
+msgstr "il <0>suggerimento delle mosse</0>: se è attivo, toccando un pezzo si vedono le caselle dove può andare (un pallino, o un cerchio sui pezzi che può catturare)."
+
+#: src/games/chess/ChessRules.tsx:167
+msgid "Vince chi dà scacco matto: il re avversario è sotto scacco e non c'è nessuna mossa per salvarlo."
+msgstr "Vince chi dà scacco matto: il re avversario è sotto scacco e non c'è nessuna mossa per salvarlo."
+
+#: src/games/chess/ChessRules.tsx:168
+msgid "Scacco matto: la torre attacca il re, che non ha caselle libere."
+msgstr "Scacco matto: la torre attacca il re, che non ha caselle libere."
+
+#: src/games/chess/ChessRules.tsx:171
+msgid "Si vince anche se l'avversario abbandona («Abbandona») o finisce il tempo."
+msgstr "Si vince anche se l'avversario abbandona («Abbandona») o finisce il tempo."
+
+#: src/games/chess/ChessRules.tsx:172
+msgid "La partita finisce in patta (pareggio):"
+msgstr "La partita finisce in patta (pareggio):"
+
+#: src/games/chess/ChessRules.tsx:174
+msgid "per stallo: chi deve muovere non è sotto scacco ma non ha mosse possibili;"
+msgstr "per stallo: chi deve muovere non è sotto scacco ma non ha mosse possibili;"
+
+#: src/games/chess/ChessRules.tsx:175
+msgid "se nessuno ha più pezzi per dare scacco matto (per esempio re contro re, o re e cavallo contro re);"
+msgstr "se nessuno ha più pezzi per dare scacco matto (per esempio re contro re, o re e cavallo contro re);"
+
+#: src/games/chess/ChessRules.tsx:176
+msgid "se la stessa posizione si ripete {CHESS_REPETITIONS} volte;"
+msgstr "se la stessa posizione si ripete {CHESS_REPETITIONS} volte;"
+
+#: src/games/chess/ChessRules.tsx:177
+msgid "dopo {CHESS_QUIET_MOVES} mosse a testa senza catture né pedoni mossi;"
+msgstr "dopo {CHESS_QUIET_MOVES} mosse a testa senza catture né pedoni mossi;"
+
+#: src/games/chess/ChessRules.tsx:178
+msgid "se finisce il tempo ma l'avversario non ha più pezzi per dare scacco matto;"
+msgstr "se finisce il tempo ma l'avversario non ha più pezzi per dare scacco matto;"
+
+#: src/games/chess/ChessRules.tsx:179
+msgid "per accordo: nel tuo turno puoi proporla con «Proponi la patta» e l'altro la accetta o la rifiuta (muovere vale come rifiuto)."
+msgstr "per accordo: nel tuo turno puoi proporla con «Proponi la patta» e l'altro la accetta o la rifiuta (muovere vale come rifiuto)."
+
+#: src/games/chess/ChessRules.tsx:181
+#: src/games/dama/DamaRules.tsx:128
+msgid "Contro il computer la partita è un allenamento: non assegna punti né progressi."
+msgstr "Contro il computer la partita è un allenamento: non assegna punti né progressi."
+
+#: src/games/chess/ChessTable.tsx:85
+msgid "Scacco!"
+msgstr "Scacco!"
+
+#: src/games/chess/ChessTable.tsx:86
+msgid "Mossa non valida"
+msgstr "Mossa non valida"
+
+#: src/games/chess/ChessTable.tsx:87
+msgid "Pedone promosso!"
+msgstr "Pedone promosso!"
+
+#: src/games/chess/ChessTable.tsx:88
+msgid "Arrocco"
+msgstr "Arrocco"
+
+#: src/games/chess/ChessTable.tsx:91
+msgid "Scacco matto!"
+msgstr "Scacco matto!"
+
+#: src/games/chess/ChessTable.tsx:92
+msgid "Patta per stallo: nessuna mossa possibile senza essere sotto scacco"
+msgstr "Patta per stallo: nessuna mossa possibile senza essere sotto scacco"
+
+#: src/games/chess/ChessTable.tsx:93
+#: src/games/dama/DamaTable.tsx:66
+msgid "Patta: stessa posizione ripetuta tre volte"
+msgstr "Patta: stessa posizione ripetuta tre volte"
+
+#: src/games/chess/ChessTable.tsx:94
+msgid "Patta: {CHESS_QUIET_MOVES} mosse a testa senza catture né pedoni mossi"
+msgstr "Patta: {CHESS_QUIET_MOVES} mosse a testa senza catture né pedoni mossi"
+
+#: src/games/chess/ChessTable.tsx:95
+msgid "Patta: pezzi insufficienti per dare scacco matto"
+msgstr "Patta: pezzi insufficienti per dare scacco matto"
+
+#: src/games/chess/ChessTable.tsx:96
+#: src/games/dama/DamaTable.tsx:64
+#: src/games/forza4/Forza4Table.tsx:40
+#: src/games/hangman/HangmanOnline.tsx:96
+msgid "Tempo scaduto!"
+msgstr "Tempo scaduto!"
+
+#: src/games/chess/ChessTable.tsx:97
+msgid "Tempo scaduto, ma l'avversario non può dare scacco matto: patta"
+msgstr "Tempo scaduto, ma l'avversario non può dare scacco matto: patta"
+
+#: src/games/chess/ChessTable.tsx:98
+#: src/games/dama/DamaTable.tsx:65
+msgid "Patta per accordo"
+msgstr "Patta per accordo"
+
+#: src/games/chess/ChessTable.tsx:99
+msgid "{name} abbandona"
+msgstr "{name} abbandona"
+
+#: src/games/chess/ChessTable.tsx:129
+msgid "Pezzi catturati"
+msgstr "Pezzi catturati"
+
+#: src/games/chess/ChessTable.tsx:135
+#: src/games/dama/DamaTable.tsx:88
+#: src/games/forza4/Forza4Table.tsx:49
+msgid "Tempo di {name}"
+msgstr "Tempo di {name}"
+
+#: src/games/chess/ChessTable.tsx:153
+#: src/games/dama/DamaTable.tsx:106
+msgid "{name} propone la patta"
+msgstr "{name} propone la patta"
+
+#: src/games/chess/ChessTable.tsx:179
+#: src/games/dama/DamaTable.tsx:129
+msgid "Proponi la patta"
+msgstr "Proponi la patta"
+
+#: src/games/chess/ChessTable.tsx:184
+#: src/games/chess/ChessTable.tsx:214
+#: src/games/solitaire/SolitaireSolo.tsx:214
+#: src/games/solitaire/SolitaireSolo.tsx:246
+msgid "Abbandona"
+msgstr "Abbandona"
+
+#: src/games/chess/ChessTable.tsx:191
+msgid "Mosse giocate ({n})"
+msgstr "Mosse giocate ({n})"
+
+#: src/games/chess/ChessTable.tsx:211
+msgid "Abbandonando, la vittoria va a {name}."
+msgstr "Abbandonando, la vittoria va a {name}."
+
+#: src/games/chess/pieces.tsx:22
+msgid "re bianco"
+msgstr "re bianco"
+
+#: src/games/chess/pieces.tsx:22
+msgid "donna bianca"
+msgstr "donna bianca"
+
+#: src/games/chess/pieces.tsx:22
+msgid "torre bianca"
+msgstr "torre bianca"
+
+#: src/games/chess/pieces.tsx:22
+msgid "alfiere bianco"
+msgstr "alfiere bianco"
+
+#: src/games/chess/pieces.tsx:22
+msgid "cavallo bianco"
+msgstr "cavallo bianco"
+
+#: src/games/chess/pieces.tsx:22
+msgid "pedone bianco"
+msgstr "pedone bianco"
+
+#: src/games/chess/pieces.tsx:23
+msgid "re nero"
+msgstr "re nero"
+
+#: src/games/chess/pieces.tsx:23
+msgid "donna nera"
+msgstr "donna nera"
+
+#: src/games/chess/pieces.tsx:23
+msgid "torre nera"
+msgstr "torre nera"
+
+#: src/games/chess/pieces.tsx:23
+msgid "alfiere nero"
+msgstr "alfiere nero"
+
+#: src/games/chess/pieces.tsx:23
+msgid "cavallo nero"
+msgstr "cavallo nero"
+
+#: src/games/chess/pieces.tsx:23
+msgid "pedone nero"
+msgstr "pedone nero"
+
+#: src/games/chess/pieces.tsx:26
 #: src/games/dama/DamaBoard.tsx:21
 msgid "bianco"
 msgstr "bianco"
+
+#: src/games/chess/pieces.tsx:26
+msgid "nero"
+msgstr "nero"
 
 #: src/games/dama/DamaBoard.tsx:21
 msgid "rosso"
@@ -4503,16 +4905,6 @@ msgstr "pedina rossa"
 #: src/games/dama/DamaBoard.tsx:107
 msgid "Damiera"
 msgstr "Damiera"
-
-#: src/games/dama/DamaBoard.tsx:128
-msgid "{name}: muovi qui"
-msgstr "{name}: muovi qui"
-
-#: src/games/dama/DamaLocal.tsx:48
-#: src/games/forza4/Forza4Local.tsx:46
-#: src/games/memory/MemoryLocal.tsx:51
-msgid "Partita a due sullo stesso dispositivo"
-msgstr "Partita a due sullo stesso dispositivo"
 
 #: src/games/dama/DamaRules.tsx:47
 msgid "Catturare tutti i pezzi dell'avversario, o lasciarlo senza mosse possibili."
@@ -4593,10 +4985,6 @@ msgstr "La partita finisce in patta (pareggio) se i giocatori sono d'accordo: ne
 msgid "È patta anche quando la stessa posizione si ripete {DAMA_REPETITIONS} volte, o dopo {DAMA_QUIET_MOVES} mosse a testa senza prese né pedine mosse."
 msgstr "È patta anche quando la stessa posizione si ripete {DAMA_REPETITIONS} volte, o dopo {DAMA_QUIET_MOVES} mosse a testa senza prese né pedine mosse."
 
-#: src/games/dama/DamaRules.tsx:128
-msgid "Contro il computer la partita è un allenamento: non assegna punti né progressi."
-msgstr "Contro il computer la partita è un allenamento: non assegna punti né progressi."
-
 #: src/games/dama/DamaTable.tsx:53
 msgid "Tempo scaduto: mossa a caso"
 msgstr "Tempo scaduto: mossa a caso"
@@ -4621,28 +5009,9 @@ msgstr "Devi prendere"
 msgid "Nessun pezzo rimasto"
 msgstr "Nessun pezzo rimasto"
 
-#: src/games/dama/DamaTable.tsx:64
-#: src/games/forza4/Forza4Table.tsx:40
-#: src/games/hangman/HangmanOnline.tsx:96
-msgid "Tempo scaduto!"
-msgstr "Tempo scaduto!"
-
-#: src/games/dama/DamaTable.tsx:65
-msgid "Patta per accordo"
-msgstr "Patta per accordo"
-
-#: src/games/dama/DamaTable.tsx:66
-msgid "Patta: stessa posizione ripetuta tre volte"
-msgstr "Patta: stessa posizione ripetuta tre volte"
-
 #: src/games/dama/DamaTable.tsx:67
 msgid "Patta: troppe mosse senza prese né pedine mosse"
 msgstr "Patta: troppe mosse senza prese né pedine mosse"
-
-#: src/games/dama/DamaTable.tsx:88
-#: src/games/forza4/Forza4Table.tsx:49
-msgid "Tempo di {name}"
-msgstr "Tempo di {name}"
 
 #: src/games/dama/DamaTable.tsx:97
 #: src/games/domino/DominoTable.tsx:137
@@ -4650,14 +5019,6 @@ msgstr "Tempo di {name}"
 #: src/games/kaboo/KabooTable.tsx:222
 msgid "Tempo per la mossa"
 msgstr "Tempo per la mossa"
-
-#: src/games/dama/DamaTable.tsx:106
-msgid "{name} propone la patta"
-msgstr "{name} propone la patta"
-
-#: src/games/dama/DamaTable.tsx:129
-msgid "Proponi la patta"
-msgstr "Proponi la patta"
 
 #: src/games/domino/DominoLocal.tsx:37
 #: src/games/farkle/FarkleLocal.tsx:49
@@ -4900,7 +5261,7 @@ msgid "Singolo 5"
 msgstr "Singolo 5"
 
 #: src/games/farkle/FarkleCombos.tsx:17
-#: src/games/index.ts:152
+#: src/games/index.ts:156
 msgid "Tris"
 msgstr "Tris"
 
@@ -5446,217 +5807,226 @@ msgstr "Tempo per la parola"
 msgid "{found}/{total} lettere · {misses} errori"
 msgstr "{found}/{total} lettere · {misses} errori"
 
-#: src/games/index.ts:155
+#: src/games/index.ts:159
 msgid "Tre in fila e hai vinto."
 msgstr "Tre in fila e hai vinto."
 
-#: src/games/index.ts:156
-#: src/games/index.ts:228
-#: src/games/index.ts:252
-#: src/games/index.ts:265
-#: src/games/index.ts:277
-#: src/games/index.ts:289
-#: src/games/index.ts:303
-#: src/games/index.ts:339
+#: src/games/index.ts:160
+#: src/games/index.ts:232
+#: src/games/index.ts:256
+#: src/games/index.ts:269
+#: src/games/index.ts:281
+#: src/games/index.ts:293
+#: src/games/index.ts:307
+#: src/games/index.ts:343
+#: src/games/index.ts:367
 #: src/games/scopa/ScopaLocal.tsx:32
 msgid "2 giocatori"
 msgstr "2 giocatori"
 
-#: src/games/index.ts:164
+#: src/games/index.ts:168
 msgid "Ludo"
 msgstr "Ludo"
 
-#: src/games/index.ts:167
+#: src/games/index.ts:171
 msgid "Tira il dado e porta a casa le tue pedine."
 msgstr "Tira il dado e porta a casa le tue pedine."
 
-#: src/games/index.ts:168
-#: src/games/index.ts:180
-#: src/games/index.ts:240
-#: src/games/index.ts:315
-#: src/games/index.ts:363
+#: src/games/index.ts:172
+#: src/games/index.ts:184
+#: src/games/index.ts:244
+#: src/games/index.ts:319
+#: src/games/index.ts:379
 msgid "2–4 giocatori"
 msgstr "2–4 giocatori"
 
-#: src/games/index.ts:176
+#: src/games/index.ts:180
 msgid "Rubamazzo"
 msgstr "Rubamazzo"
 
-#: src/games/index.ts:179
+#: src/games/index.ts:183
 msgid "Gioca la carta giusta e ruba il mazzetto agli altri."
 msgstr "Gioca la carta giusta e ruba il mazzetto agli altri."
 
-#: src/games/index.ts:188
+#: src/games/index.ts:192
 msgid "Scopa"
 msgstr "Scopa"
 
-#: src/games/index.ts:191
+#: src/games/index.ts:195
 msgid "Prendi le carte dalla tavola e fai scopa."
 msgstr "Prendi le carte dalla tavola e fai scopa."
 
-#: src/games/index.ts:192
-#: src/games/index.ts:413
+#: src/games/index.ts:196
+#: src/games/index.ts:429
 msgid "2 o 4 giocatori"
 msgstr "2 o 4 giocatori"
 
-#: src/games/index.ts:200
+#: src/games/index.ts:204
 msgid "Briscola"
 msgstr "Briscola"
 
-#: src/games/index.ts:203
+#: src/games/index.ts:207
 msgid "Il classico con le carte italiane: supera i 60 punti."
 msgstr "Il classico con le carte italiane: supera i 60 punti."
 
-#: src/games/index.ts:204
-#: src/games/index.ts:351
+#: src/games/index.ts:208
+#: src/games/index.ts:355
 msgid "2 o 4 giocatori (a coppie)"
 msgstr "2 o 4 giocatori (a coppie)"
 
-#: src/games/index.ts:212
+#: src/games/index.ts:216
 msgid "Scartino"
 msgstr "Scartino"
 
-#: src/games/index.ts:215
+#: src/games/index.ts:219
 msgid "Scarta per colore o numero e grida «Scartino!»."
 msgstr "Scarta per colore o numero e grida «Scartino!»."
 
-#: src/games/index.ts:216
+#: src/games/index.ts:220
 msgid "2–6 giocatori"
 msgstr "2–6 giocatori"
 
-#: src/games/index.ts:224
+#: src/games/index.ts:228
 msgid "L'Impiccato"
 msgstr "L'Impiccato"
 
-#: src/games/index.ts:227
+#: src/games/index.ts:231
 msgid "Indovina la parola prima che l’omino sia completo."
 msgstr "Indovina la parola prima che l’omino sia completo."
 
-#: src/games/index.ts:236
+#: src/games/index.ts:240
 msgid "Kaboo"
 msgstr "Kaboo"
 
-#: src/games/index.ts:239
+#: src/games/index.ts:243
 msgid "Ricorda le tue carte coperte e grida «Kaboo!» col totale più basso."
 msgstr "Ricorda le tue carte coperte e grida «Kaboo!» col totale più basso."
 
-#: src/games/index.ts:248
+#: src/games/index.ts:252
 msgid "Sasso, Carta, Forbice"
 msgstr "Sasso, Carta, Forbice"
 
-#: src/games/index.ts:251
+#: src/games/index.ts:255
 msgid "Sfida lampo: scegli in segreto e scopri chi vince."
 msgstr "Sfida lampo: scegli in segreto e scopri chi vince."
 
-#: src/games/index.ts:261
+#: src/games/index.ts:265
 msgid "Forza Quattro"
 msgstr "Forza Quattro"
 
-#: src/games/index.ts:264
+#: src/games/index.ts:268
 msgid "Fai cadere i dischi e mettine quattro in fila."
 msgstr "Fai cadere i dischi e mettine quattro in fila."
 
-#: src/games/index.ts:273
+#: src/games/index.ts:277
 msgid "Battaglia Navale"
 msgstr "Battaglia Navale"
 
-#: src/games/index.ts:276
+#: src/games/index.ts:280
 msgid "Schiera la flotta tra le isole e affonda quella avversaria."
 msgstr "Schiera la flotta tra le isole e affonda quella avversaria."
 
-#: src/games/index.ts:285
+#: src/games/index.ts:289
 msgid "Memory"
 msgstr "Memory"
 
-#: src/games/index.ts:288
+#: src/games/index.ts:292
 msgid "Scopri due carte alla volta e trova più coppie dell'avversario."
 msgstr "Scopri due carte alla volta e trova più coppie dell'avversario."
 
-#: src/games/index.ts:299
+#: src/games/index.ts:303
 msgid "Air Hockey"
 msgstr "Air Hockey"
 
-#: src/games/index.ts:302
+#: src/games/index.ts:306
 msgid "Sfida lampo in tempo reale: tira forte e difendi la porta."
 msgstr "Sfida lampo in tempo reale: tira forte e difendi la porta."
 
-#: src/games/index.ts:311
+#: src/games/index.ts:315
 msgid "Farkle"
 msgstr "Farkle"
 
-#: src/games/index.ts:314
+#: src/games/index.ts:318
 msgid "Lancia sei dadi, metti da parte i punti e sappi quando fermarti."
 msgstr "Lancia sei dadi, metti da parte i punti e sappi quando fermarti."
 
-#: src/games/index.ts:323
+#: src/games/index.ts:327
 msgid "Solitario Sfida"
 msgstr "Solitario Sfida"
 
-#: src/games/index.ts:326
+#: src/games/index.ts:330
 msgid "Stesso mazzo, stesso tempo: chi chiude prima le 4 scale?"
 msgstr "Stesso mazzo, stesso tempo: chi chiude prima le 4 scale?"
 
-#: src/games/index.ts:327
-#: src/games/index.ts:389
+#: src/games/index.ts:331
+#: src/games/index.ts:405
 msgid "1 o 2 giocatori"
 msgstr "1 o 2 giocatori"
 
-#: src/games/index.ts:335
+#: src/games/index.ts:339
 msgid "Dama Italiana"
 msgstr "Dama Italiana"
 
-#: src/games/index.ts:338
+#: src/games/index.ts:342
 msgid "Muovi in diagonale, cattura le pedine avversarie e fai dama."
 msgstr "Muovi in diagonale, cattura le pedine avversarie e fai dama."
 
-#: src/games/index.ts:350
+#: src/games/index.ts:354
 msgid "Cala scale e tris, fai burraco e chiudi con il pozzetto."
 msgstr "Cala scale e tris, fai burraco e chiudi con il pozzetto."
 
-#: src/games/index.ts:359
+#: src/games/index.ts:363
+msgid "Scacchi"
+msgstr "Scacchi"
+
+#: src/games/index.ts:366
+msgid "Arrocco, en passant e promozione: dai scacco matto al re avversario."
+msgstr "Arrocco, en passant e promozione: dai scacco matto al re avversario."
+
+#: src/games/index.ts:375
 msgid "Gioco dell'Oca"
 msgstr "Gioco dell'Oca"
 
-#: src/games/index.ts:362
+#: src/games/index.ts:378
 msgid "Lancia i dadi, sali sulle scale e arriva per primo alla casella 63."
 msgstr "Lancia i dadi, sali sulle scale e arriva per primo alla casella 63."
 
-#: src/games/index.ts:374
+#: src/games/index.ts:390
 msgid "Snake"
 msgstr "Snake"
 
-#: src/games/index.ts:377
+#: src/games/index.ts:393
 msgid "Guida il serpente, mangia la frutta e batti il record."
 msgstr "Guida il serpente, mangia la frutta e batti il record."
 
-#: src/games/index.ts:378
-#: src/games/index.ts:402
+#: src/games/index.ts:394
+#: src/games/index.ts:418
 msgid "1 giocatore"
 msgstr "1 giocatore"
 
-#: src/games/index.ts:385
+#: src/games/index.ts:401
 #: src/games/suspended.ts:36
 msgid "Sudoku"
 msgstr "Sudoku"
 
-#: src/games/index.ts:388
+#: src/games/index.ts:404
 msgid "Riempi la griglia con i numeri da 1 a 9, senza ripetizioni."
 msgstr "Riempi la griglia con i numeri da 1 a 9, senza ripetizioni."
 
-#: src/games/index.ts:398
+#: src/games/index.ts:414
 #: src/games/suspended.ts:65
 msgid "2048"
 msgstr "2048"
 
-#: src/games/index.ts:401
+#: src/games/index.ts:417
 msgid "Fai scorrere le tessere, unisci quelle uguali e arriva a 2048."
 msgstr "Fai scorrere le tessere, unisci quelle uguali e arriva a 2048."
 
-#: src/games/index.ts:409
+#: src/games/index.ts:425
 msgid "Domino"
 msgstr "Domino"
 
-#: src/games/index.ts:412
+#: src/games/index.ts:428
 msgid "Attacca le tessere con lo stesso numero e resta senza per primo."
 msgstr "Attacca le tessere con lo stesso numero e resta senza per primo."
 
@@ -7027,14 +7397,6 @@ msgstr "Tieni la carta e passa"
 msgid "Scegli il colore"
 msgstr "Scegli il colore"
 
-#: src/games/scartino/ScartinoTable.tsx:269
-#: src/games/scopa/ScopaTable.tsx:233
-#: src/pages/AccountPage.tsx:232
-#: src/pages/AccountPage.tsx:391
-#: src/pages/FriendsPage.tsx:187
-msgid "Annulla"
-msgstr "Annulla"
-
 #: src/games/scopa/ScopaCard.tsx:6
 msgid "F"
 msgstr "F"
@@ -7695,11 +8057,6 @@ msgstr "Più difficile: si gioca solo la carta in cima alle tre pescate."
 #: src/games/solitaire/SolitaireSolo.tsx:94
 msgid "Nessun limite di tempo. Le partite in singolo non danno punti in classifica e contano solo per le missioni in singolo."
 msgstr "Nessun limite di tempo. Le partite in singolo non danno punti in classifica e contano solo per le missioni in singolo."
-
-#: src/games/solitaire/SolitaireSolo.tsx:214
-#: src/games/solitaire/SolitaireSolo.tsx:246
-msgid "Abbandona"
-msgstr "Abbandona"
 
 #: src/games/solitaire/SolitaireSolo.tsx:222
 msgid "Solitario completato!"

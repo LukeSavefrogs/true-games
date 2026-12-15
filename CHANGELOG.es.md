@@ -15,6 +15,9 @@ y este proyecto sigue el [Versionado Semántico](https://semver.org/lang/es/spec
   el ordenador, a 1005 o 2005 puntos, con puntuación automática y tiempo
   por turno opcional. Online el ordenador puede ocupar los puestos libres
   (sin puntos).
+- **Scacchi** (ajedrez): online, en el mismo dispositivo o contra el
+  ordenador (tres niveles, sin puntos), con todas las reglas, relojes
+  Bullet, Blitz o Rápidas y la sugerencia opcional de jugadas válidas.
 - **Gioco dell'Oca** (el Juego de la Oca): de 2 a 4 jugadores online o
   en un dispositivo, o 1 contra 1 contra el ordenador, en carrera hacia
   la casilla 63 entre ocas, escaleras, pozo, cárcel y calavera.
@@ -51,6 +54,8 @@ y este proyecto sigue el [Versionado Semántico](https://semver.org/lang/es/spec
 - **Ludo**: el dado está debajo del tablero, al alcance del pulgar, y
   muestra claramente cuándo puedes tocarlo para tirar.
 - **Farkle**: se tira tocando los dados, en lugar de un botón aparte.
+- **Actualizaciones**: una nueva versión espera, hasta 30 minutos, a que
+  haya pocos jugadores en una partida en línea.
 
 ## [0.3.0] - 2026-12-15
 

@@ -14,6 +14,9 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - **Burraco**: Italian rules, 1 vs 1 or 2 vs 2, online or against the
   computer, to 1005 or 2005 points, with automatic scores and an optional
   time limit. Online, the computer can fill the empty seats (no points).
+- **Scacchi** (chess): online, on one device or against the computer
+  (three levels, no points), with the full rules, Bullet, Blitz or Rapid
+  clocks and optional hints for the legal moves.
 - **Gioco dell'Oca** (Game of the Goose): 2 to 4 players online or on
   one device, or 1 vs 1 against the computer, racing to square 63 past
   geese, ladders, the well, the prison and the skeleton.
@@ -44,6 +47,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - **Ludo**: the die sits below the board, within thumb reach, and
   shows clearly when you can tap it to roll.
 - **Farkle**: the dice are tapped to roll, instead of a separate button.
+- **Updates**: a new version waits, up to 30 minutes, until few players
+  are in an online game.
 
 ## [0.3.0] - 2026-12-15
 
