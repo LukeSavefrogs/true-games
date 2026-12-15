@@ -9,6 +9,12 @@ y este proyecto sigue el [Versionado Semántico](https://semver.org/lang/es/spec
 
 ## [Unreleased]
 
+### Corregido
+
+- **Farkle**: la mesa mantiene el mismo tamaño tanto al tirar los
+  dados como al elegirlos, así la página ya no salta cuando aparecen
+  los botones.
+
 ## [0.4.0] - 2026-12-15
 
 ### Añadido

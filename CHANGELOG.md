@@ -9,6 +9,11 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Fixed
+
+- **Farkle**: the table keeps the same size whether you roll the dice
+  or choose them, so the page no longer jumps when the buttons appear.
+
 ## [0.4.0] - 2026-12-15
 
 ### Added

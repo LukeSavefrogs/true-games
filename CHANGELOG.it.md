@@ -9,6 +9,12 @@ e questo progetto segue il [Versionamento Semantico](https://semver.org/lang/it/
 
 ## [Unreleased]
 
+### Corretto
+
+- **Farkle**: il tavolo resta della stessa misura sia quando tiri i
+  dadi sia quando li scegli, così la pagina non salta più quando
+  compaiono i pulsanti.
+
 ## [0.4.0] - 2026-12-15
 
 ### Aggiunto
