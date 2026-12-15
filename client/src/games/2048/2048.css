@@ -1,0 +1,154 @@
+/* 2048: pastel watercolor tiles on a paper board, one tint per value (ink text in both themes). */
+:root {
+  --g2048-board: light-dark(#fbf1e3, #2f2944);
+  --g2048-board-edge: light-dark(#e0cdb4, #4b4266);
+  --g2048-cell: light-dark(#f1e4d3, #3a3352);
+  --g2048-cell-edge: light-dark(#e6d4bf, #463e60);
+  --g2048-wash: url('../../assets/2048/wash.png');
+  /* Over the wash on board and scores: the white blooms only show on paper. */
+  --g2048-veil: light-dark(transparent, rgb(44 39 65 / 0.82));
+}
+
+.g2048-area { width: min(100%, 460px); margin-inline: auto; gap: 0.9rem; }
+
+.g2048-scores { display: grid; grid-template-columns: 1fr 1fr; gap: 0.8rem; width: 100%; }
+.g2048-score {
+  position: relative; display: flex; flex-direction: column; align-items: center; gap: 0.1rem;
+  padding: 0.6rem 0.5rem; border: 1.5px solid var(--line); border-radius: var(--radius);
+  background: linear-gradient(var(--g2048-veil), var(--g2048-veil)), var(--g2048-wash) 30% 40% / 260px, linear-gradient(135deg, color-mix(in srgb, var(--lavender) 18%, var(--card)), var(--card) 60%, color-mix(in srgb, var(--rose) 14%, var(--card)));
+  box-shadow: 0 3px 10px rgb(45 40 67 / 0.06);
+}
+.g2048-score > span:first-child { color: var(--muted); font-size: 0.95rem; }
+.g2048-score b { font-size: clamp(1.5rem, 7vw, 2.1rem); line-height: 1.1; font-variant-numeric: tabular-nums; }
+.g2048-trophy { color: var(--gold); }
+.g2048-gain {
+  position: absolute; right: 0.7rem; top: 0.4rem; color: var(--accent); font-weight: 700; font-size: 0.95rem;
+  pointer-events: none; animation: g2048-gain 0.8s ease-out forwards;
+}
+@keyframes g2048-gain {
+  from { opacity: 0; transform: translateY(0.4rem); }
+  25% { opacity: 1; }
+  to { opacity: 0; transform: translateY(-1rem); }
+}
+
+.g2048-wrap { position: relative; width: 100%; }
+
+/* The board is the container of its grid: sizes are in cqi of the board. */
+.g2048-board {
+  container-type: inline-size; width: 100%; padding: 0;
+  border: 2px solid var(--g2048-board-edge); border-radius: 18px;
+  background: linear-gradient(var(--g2048-veil), var(--g2048-veil)), var(--g2048-wash) 0 0 / 220px, var(--g2048-board);
+  box-shadow: 0 6px 18px rgb(45 40 67 / 0.1), inset 0 0 18px color-mix(in srgb, var(--g2048-board-edge) 45%, transparent);
+  touch-action: none; user-select: none; -webkit-user-select: none; cursor: grab;
+}
+.g2048-board.small { width: min(100%, 260px); margin-inline: auto; }
+.g2048-board.over .g2048-tile { filter: saturate(0.7); }
+.g2048-grid {
+  --gap: 3.2cqi; --cell: calc((100cqi - 5 * var(--gap)) / 4);
+  position: relative; width: 100%; aspect-ratio: 1;
+}
+
+.g2048-cell, .g2048-tile {
+  position: absolute; left: 0; top: 0; width: var(--cell); height: var(--cell); border-radius: 2.6cqi;
+  transform: translate(calc(var(--gap) + var(--c) * (var(--cell) + var(--gap))), calc(var(--gap) + var(--r) * (var(--cell) + var(--gap))));
+}
+.g2048-cell { background: var(--g2048-cell); border: 1.5px solid var(--g2048-cell-edge); }
+
+/* Tile tints: --t the wash, --e the pigment pooled at its edges. */
+.g2048-tile, .g2048-mini {
+  --t: #f3ebe2; --e: #d9c9b8;
+  display: grid; place-items: center; color: var(--ink); font-weight: 700;
+  background:
+    radial-gradient(120% 90% at 30% 20%, rgb(255 255 255 / 0.5), transparent 55%),
+    var(--g2048-wash) calc(var(--c, 0) * -37px) calc(var(--r, 0) * -53px) / 160px,
+    var(--t);
+  border: 1.5px solid var(--e);
+  box-shadow: inset 0 0 0 0.25rem rgb(255 255 255 / 0.22), inset 0 -0.35rem 0.7rem color-mix(in srgb, var(--e) 55%, transparent), 0 2px 5px rgb(45 40 67 / 0.12);
+}
+:is(.g2048-tile, .g2048-mini)[data-v='2'] { --t: #f4ede4; --e: #d8c8b7; }
+:is(.g2048-tile, .g2048-mini)[data-v='4'] { --t: #fbf0b5; --e: #e2cf7c; }
+:is(.g2048-tile, .g2048-mini)[data-v='8'] { --t: #f7a596; --e: #e07c6a; }
+:is(.g2048-tile, .g2048-mini)[data-v='16'] { --t: #f9b787; --e: #e59460; }
+:is(.g2048-tile, .g2048-mini)[data-v='32'] { --t: #f5a8bb; --e: #dd7f98; }
+:is(.g2048-tile, .g2048-mini)[data-v='64'] { --t: #f08597; --e: #d65e74; }
+:is(.g2048-tile, .g2048-mini)[data-v='128'] { --t: #cbaef0; --e: #a585d6; }
+:is(.g2048-tile, .g2048-mini)[data-v='256'] { --t: #86dcc8; --e: #55b9a2; }
+:is(.g2048-tile, .g2048-mini)[data-v='512'] { --t: #94cdf2; --e: #5fa7d8; }
+:is(.g2048-tile, .g2048-mini)[data-v='1024'] { --t: #a4a2ec; --e: #7b78cf; }
+:is(.g2048-tile, .g2048-mini)[data-v='2048'] { --t: #f6d46e; --e: #d6aa36; }
+:is(.g2048-tile, .g2048-mini):is([data-v='4096'], [data-v='8192']) {
+  --e: #a585d6;
+  background:
+    radial-gradient(120% 90% at 30% 20%, rgb(255 255 255 / 0.5), transparent 55%),
+    var(--g2048-wash) 0 0 / 160px,
+    linear-gradient(135deg, var(--rose), var(--lavender) 50%, var(--mint));
+}
+/* Sparkles in the corners of the big ones, as on the 512 of the mockup. */
+.g2048-tile:is([data-v='512'], [data-v='2048'], [data-v='4096'], [data-v='8192'])::before,
+.g2048-tile:is([data-v='512'], [data-v='2048'], [data-v='4096'], [data-v='8192'])::after {
+  position: absolute; color: rgb(255 255 255 / 0.9); font-size: 3.2cqi; line-height: 1; pointer-events: none;
+}
+.g2048-tile:is([data-v='512'], [data-v='2048'], [data-v='4096'], [data-v='8192'])::before { content: '✦'; top: 8%; right: 10%; }
+.g2048-tile:is([data-v='512'], [data-v='2048'], [data-v='4096'], [data-v='8192'])::after { content: '✧ ✦'; bottom: 7%; left: 9%; font-size: 2.4cqi; }
+
+.g2048-tile { transition: transform 0.11s ease-out; z-index: 1; }
+.g2048-tile.gone { z-index: 0; }
+.g2048-tile.merged { z-index: 2; animation: g2048-pop 0.2s 0.09s ease-out backwards; }
+.g2048-tile.new { z-index: 2; animation: g2048-appear 0.18s 0.1s ease-out backwards; }
+@keyframes g2048-pop {
+  from { scale: 0.4; }
+  60% { scale: 1.12; }
+}
+@keyframes g2048-appear {
+  from { scale: 0; opacity: 0; }
+}
+
+.g2048-num { font-size: 9.5cqi; line-height: 1; }
+.g2048-num.d3 { font-size: 7.8cqi; }
+.g2048-num.d4 { font-size: 6.2cqi; }
+.g2048-num.d5 { font-size: 5cqi; }
+.g2048-num.d6 { font-size: 4.2cqi; }
+
+.g2048-end {
+  position: absolute; inset: 0; z-index: 3; display: grid; place-items: center; padding: 0.8rem;
+  background: color-mix(in srgb, var(--bg) 50%, transparent); border-radius: 18px;
+  animation: g2048-fade 0.3s ease-out;
+}
+.g2048-end .end-screen { max-width: 360px; margin: 0; }
+.g2048-goal { margin: 0; font-size: 2.4rem; color: var(--gold); }
+@keyframes g2048-fade { from { opacity: 0; } }
+
+.g2048-controls { display: flex; flex-direction: column; align-items: center; gap: 0.6rem; width: 100%; margin: 0; }
+.g2048-buttons { display: flex; justify-content: center; gap: 0.4rem; width: 100%; }
+.g2048-buttons .btn {
+  flex: 1 1 auto; min-width: 0; justify-content: center; gap: 0.3rem; padding: 0.5rem 0.45rem;
+  font-size: clamp(0.78rem, 3.5vw, 0.95rem); white-space: nowrap;
+}
+.g2048-buttons .btn .lucide { width: 1.05em; height: 1.05em; }
+.g2048-controls .hint { text-align: center; }
+
+.g2048-tutorial { width: min(94vw, 420px); }
+.g2048-tutorial-text { margin: 0; text-align: center; min-height: 3em; }
+.g2048-tutorial-step { margin: 0; }
+.g2048-tutorial-board { position: relative; width: 100%; }
+.g2048-tutorial-arrow {
+  position: absolute; left: 50%; top: 50%; translate: -50% -50%; display: grid; place-items: center;
+  width: 3.4rem; height: 3.4rem; border-radius: 50%; pointer-events: none;
+  background: color-mix(in srgb, var(--card) 80%, transparent); color: var(--accent);
+  box-shadow: 0 2px 8px rgb(45 40 67 / 0.15);
+}
+.g2048-tutorial-arrow.to-right { animation: g2048-nudge-x 1.1s ease-in-out infinite; }
+.g2048-tutorial-arrow.to-left { animation: g2048-nudge-x 1.1s ease-in-out infinite reverse; }
+.g2048-tutorial-arrow.to-up { animation: g2048-nudge-y 1.1s ease-in-out infinite reverse; }
+.g2048-tutorial-arrow.to-down { animation: g2048-nudge-y 1.1s ease-in-out infinite; }
+@keyframes g2048-nudge-x { 0%, 100% { transform: translateX(-0.6rem); } 50% { transform: translateX(0.6rem); } }
+@keyframes g2048-nudge-y { 0%, 100% { transform: translateY(-0.6rem); } 50% { transform: translateY(0.6rem); } }
+
+/* Rules: a row of small tiles. */
+.rules-2048 { display: flex; gap: 0.25rem; padding: 0.25rem; border-radius: 8px; background: var(--g2048-board); border: 1.5px solid var(--g2048-board-edge); }
+.g2048-mini { width: 1.9rem; height: 1.9rem; border-radius: 6px; font-size: 0.9rem; }
+.g2048-mini.empty { background: var(--g2048-cell); border-color: var(--g2048-cell-edge); box-shadow: none; }
+
+@media (prefers-reduced-motion: reduce) {
+  .g2048-tile, .g2048-tile.merged, .g2048-tile.new, .g2048-gain, .g2048-end, .g2048-tutorial-arrow { transition: none; animation: none; }
+}
