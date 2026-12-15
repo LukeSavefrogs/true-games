@@ -305,134 +305,134 @@ msgid "Il tuo amico sta già giocando"
 msgstr "Il tuo amico sta già giocando"
 
 #. js-lingui-explicit-id
-#: ../server/src/lobby.ts:270
+#: ../server/src/lobby.ts:275
 msgid "Server in aggiornamento, riprova tra poco"
 msgstr "Server in aggiornamento, riprova tra poco"
 
 #. js-lingui-explicit-id
-#: ../server/src/lobby.ts:372
+#: ../server/src/lobby.ts:379
 msgid "Finisci prima la partita in corso"
 msgstr "Finisci prima la partita in corso"
 
 #. js-lingui-explicit-id
-#: ../server/src/lobby.ts:379
+#: ../server/src/lobby.ts:386
 msgid "Maratona non valida"
 msgstr "Maratona non valida"
 
 #. js-lingui-explicit-id
-#: ../server/src/lobby.ts:382
-#: ../server/src/lobby.ts:495
+#: ../server/src/lobby.ts:389
+#: ../server/src/lobby.ts:502
 msgid "Gioco sconosciuto"
 msgstr "Gioco sconosciuto"
 
 #. js-lingui-explicit-id
-#: ../server/src/lobby.ts:397
-#: ../server/src/lobby.ts:421
+#: ../server/src/lobby.ts:404
+#: ../server/src/lobby.ts:428
 msgid "Codice non valido"
 msgstr "Codice non valido"
 
 #. js-lingui-explicit-id
-#: ../server/src/lobby.ts:399
-#: ../server/src/lobby.ts:423
+#: ../server/src/lobby.ts:406
+#: ../server/src/lobby.ts:430
 msgid "Stanza non trovata"
 msgstr "Stanza non trovata"
 
 #. js-lingui-explicit-id
-#: ../server/src/lobby.ts:410
-#: ../server/src/lobby.ts:453
-#: ../server/src/lobby.ts:511
+#: ../server/src/lobby.ts:417
+#: ../server/src/lobby.ts:460
+#: ../server/src/lobby.ts:518
 msgid "Partita già in corso"
 msgstr "Partita già in corso"
 
 #. js-lingui-explicit-id
-#: ../server/src/lobby.ts:411
-#: ../server/src/lobby.ts:455
+#: ../server/src/lobby.ts:418
+#: ../server/src/lobby.ts:462
 msgid "La stanza è piena"
 msgstr "La stanza è piena"
 
 #. js-lingui-explicit-id
-#: ../server/src/lobby.ts:452
-#: ../server/src/lobby.ts:472
-#: ../server/src/lobby.ts:490
-#: ../server/src/lobby.ts:510
-#: ../server/src/lobby.ts:546
-#: ../server/src/lobby.ts:613
+#: ../server/src/lobby.ts:459
+#: ../server/src/lobby.ts:479
+#: ../server/src/lobby.ts:497
+#: ../server/src/lobby.ts:517
+#: ../server/src/lobby.ts:553
+#: ../server/src/lobby.ts:620
 msgid "Non sei in una stanza"
 msgstr "Non sei in una stanza"
 
 #. js-lingui-explicit-id
-#: ../server/src/lobby.ts:454
+#: ../server/src/lobby.ts:461
 msgid "È già nella stanza"
 msgstr "È già nella stanza"
 
 #. js-lingui-explicit-id
-#: ../server/src/lobby.ts:473
+#: ../server/src/lobby.ts:480
 msgid "Solo l'host può cambiare le regole"
 msgstr "Solo l'host può cambiare le regole"
 
 #. js-lingui-explicit-id
-#: ../server/src/lobby.ts:474
+#: ../server/src/lobby.ts:481
 msgid "Partita in corso"
 msgstr "Partita in corso"
 
 #. js-lingui-explicit-id
-#: ../server/src/lobby.ts:475
+#: ../server/src/lobby.ts:482
 msgid "Nella maratona le regole si scelgono insieme al gioco"
 msgstr "Nella maratona le regole si scelgono insieme al gioco"
 
 #. js-lingui-explicit-id
-#: ../server/src/lobby.ts:492
+#: ../server/src/lobby.ts:499
 msgid "Non è una maratona"
 msgstr "Non è una maratona"
 
 #. js-lingui-explicit-id
-#: ../server/src/lobby.ts:493
-#: ../server/src/lobby.ts:565
+#: ../server/src/lobby.ts:500
+#: ../server/src/lobby.ts:572
 msgid "Servono almeno 2 giocatori"
 msgstr "Servono almeno 2 giocatori"
 
 #. js-lingui-explicit-id
-#: ../server/src/lobby.ts:494
+#: ../server/src/lobby.ts:501
 msgid "Non è il tuo turno di scegliere"
 msgstr "Non è il tuo turno di scegliere"
 
 #. js-lingui-explicit-id
-#: ../server/src/lobby.ts:525
+#: ../server/src/lobby.ts:532
 msgid "Prima scegliete i giochi della maratona"
 msgstr "Prima scegliete i giochi della maratona"
 
 #. js-lingui-explicit-id
-#: ../server/src/lobby.ts:532
+#: ../server/src/lobby.ts:539
 msgid "Solo l'host può avviare la partita"
 msgstr "Solo l'host può avviare la partita"
 
 #. js-lingui-explicit-id
-#: ../server/src/lobby.ts:547
+#: ../server/src/lobby.ts:554
 msgid "Nessuna partita finita"
 msgstr "Nessuna partita finita"
 
 #. js-lingui-explicit-id
-#: ../server/src/lobby.ts:565
+#: ../server/src/lobby.ts:572
 msgid "Non ci sono abbastanza giocatori"
 msgstr "Non ci sono abbastanza giocatori"
 
 #. js-lingui-explicit-id
-#: ../server/src/lobby.ts:580
+#: ../server/src/lobby.ts:587
 msgid "Impossibile avviare la partita"
 msgstr "Impossibile avviare la partita"
 
 #. js-lingui-explicit-id
-#: ../server/src/lobby.ts:598
+#: ../server/src/lobby.ts:605
 msgid "Nessuna partita in corso"
 msgstr "Nessuna partita in corso"
 
 #. js-lingui-explicit-id
-#: ../server/src/lobby.ts:614
+#: ../server/src/lobby.ts:621
 msgid "Reazione non valida"
 msgstr "Reazione non valida"
 
 #. js-lingui-explicit-id
-#: ../server/src/lobby.ts:615
+#: ../server/src/lobby.ts:622
 msgid "Aspetta un attimo"
 msgstr "Aspetta un attimo"
 

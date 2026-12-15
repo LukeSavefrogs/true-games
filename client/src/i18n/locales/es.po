@@ -305,134 +305,134 @@ msgid "Il tuo amico sta già giocando"
 msgstr "Tu amigo ya está jugando"
 
 #. js-lingui-explicit-id
-#: ../server/src/lobby.ts:270
+#: ../server/src/lobby.ts:275
 msgid "Server in aggiornamento, riprova tra poco"
 msgstr "Servidor actualizándose, inténtalo de nuevo en breve"
 
 #. js-lingui-explicit-id
-#: ../server/src/lobby.ts:372
+#: ../server/src/lobby.ts:379
 msgid "Finisci prima la partita in corso"
 msgstr "Termina primero la partida en curso"
 
 #. js-lingui-explicit-id
-#: ../server/src/lobby.ts:379
+#: ../server/src/lobby.ts:386
 msgid "Maratona non valida"
 msgstr "Maratón no válido"
 
 #. js-lingui-explicit-id
-#: ../server/src/lobby.ts:382
-#: ../server/src/lobby.ts:495
+#: ../server/src/lobby.ts:389
+#: ../server/src/lobby.ts:502
 msgid "Gioco sconosciuto"
 msgstr "Juego desconocido"
 
 #. js-lingui-explicit-id
-#: ../server/src/lobby.ts:397
-#: ../server/src/lobby.ts:421
+#: ../server/src/lobby.ts:404
+#: ../server/src/lobby.ts:428
 msgid "Codice non valido"
 msgstr "Código no válido"
 
 #. js-lingui-explicit-id
-#: ../server/src/lobby.ts:399
-#: ../server/src/lobby.ts:423
+#: ../server/src/lobby.ts:406
+#: ../server/src/lobby.ts:430
 msgid "Stanza non trovata"
 msgstr "Sala no encontrada"
 
 #. js-lingui-explicit-id
-#: ../server/src/lobby.ts:410
-#: ../server/src/lobby.ts:453
-#: ../server/src/lobby.ts:511
+#: ../server/src/lobby.ts:417
+#: ../server/src/lobby.ts:460
+#: ../server/src/lobby.ts:518
 msgid "Partita già in corso"
 msgstr "Partida ya en curso"
 
 #. js-lingui-explicit-id
-#: ../server/src/lobby.ts:411
-#: ../server/src/lobby.ts:455
+#: ../server/src/lobby.ts:418
+#: ../server/src/lobby.ts:462
 msgid "La stanza è piena"
 msgstr "La sala está llena"
 
 #. js-lingui-explicit-id
-#: ../server/src/lobby.ts:452
-#: ../server/src/lobby.ts:472
-#: ../server/src/lobby.ts:490
-#: ../server/src/lobby.ts:510
-#: ../server/src/lobby.ts:546
-#: ../server/src/lobby.ts:613
+#: ../server/src/lobby.ts:459
+#: ../server/src/lobby.ts:479
+#: ../server/src/lobby.ts:497
+#: ../server/src/lobby.ts:517
+#: ../server/src/lobby.ts:553
+#: ../server/src/lobby.ts:620
 msgid "Non sei in una stanza"
 msgstr "No estás en una sala"
 
 #. js-lingui-explicit-id
-#: ../server/src/lobby.ts:454
+#: ../server/src/lobby.ts:461
 msgid "È già nella stanza"
 msgstr "Ya está en la sala"
 
 #. js-lingui-explicit-id
-#: ../server/src/lobby.ts:473
+#: ../server/src/lobby.ts:480
 msgid "Solo l'host può cambiare le regole"
 msgstr "Solo el anfitrión puede cambiar las reglas"
 
 #. js-lingui-explicit-id
-#: ../server/src/lobby.ts:474
+#: ../server/src/lobby.ts:481
 msgid "Partita in corso"
 msgstr "Partida en curso"
 
 #. js-lingui-explicit-id
-#: ../server/src/lobby.ts:475
+#: ../server/src/lobby.ts:482
 msgid "Nella maratona le regole si scelgono insieme al gioco"
 msgstr "En la maratón, las reglas se eligen junto con el juego"
 
 #. js-lingui-explicit-id
-#: ../server/src/lobby.ts:492
+#: ../server/src/lobby.ts:499
 msgid "Non è una maratona"
 msgstr "No es un maratón"
 
 #. js-lingui-explicit-id
-#: ../server/src/lobby.ts:493
-#: ../server/src/lobby.ts:565
+#: ../server/src/lobby.ts:500
+#: ../server/src/lobby.ts:572
 msgid "Servono almeno 2 giocatori"
 msgstr "Se necesitan al menos 2 jugadores"
 
 #. js-lingui-explicit-id
-#: ../server/src/lobby.ts:494
+#: ../server/src/lobby.ts:501
 msgid "Non è il tuo turno di scegliere"
 msgstr "No es tu turno de elegir"
 
 #. js-lingui-explicit-id
-#: ../server/src/lobby.ts:525
+#: ../server/src/lobby.ts:532
 msgid "Prima scegliete i giochi della maratona"
 msgstr "Primero elegid los juegos del maratón"
 
 #. js-lingui-explicit-id
-#: ../server/src/lobby.ts:532
+#: ../server/src/lobby.ts:539
 msgid "Solo l'host può avviare la partita"
 msgstr "Solo el anfitrión puede empezar la partida"
 
 #. js-lingui-explicit-id
-#: ../server/src/lobby.ts:547
+#: ../server/src/lobby.ts:554
 msgid "Nessuna partita finita"
 msgstr "Ninguna partida terminada"
 
 #. js-lingui-explicit-id
-#: ../server/src/lobby.ts:565
+#: ../server/src/lobby.ts:572
 msgid "Non ci sono abbastanza giocatori"
 msgstr "No hay suficientes jugadores"
 
 #. js-lingui-explicit-id
-#: ../server/src/lobby.ts:580
+#: ../server/src/lobby.ts:587
 msgid "Impossibile avviare la partita"
 msgstr "No se puede empezar la partida"
 
 #. js-lingui-explicit-id
-#: ../server/src/lobby.ts:598
+#: ../server/src/lobby.ts:605
 msgid "Nessuna partita in corso"
 msgstr "No hay ninguna partida en curso"
 
 #. js-lingui-explicit-id
-#: ../server/src/lobby.ts:614
+#: ../server/src/lobby.ts:621
 msgid "Reazione non valida"
 msgstr "Reacción no válida"
 
 #. js-lingui-explicit-id
-#: ../server/src/lobby.ts:615
+#: ../server/src/lobby.ts:622
 msgid "Aspetta un attimo"
 msgstr "Espera un momento"
 
