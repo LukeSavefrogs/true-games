@@ -45,3 +45,7 @@ services:
         sync: false
       - key: MAIL_APP_URL
         sync: false
+      # Token of the admin API (docs/en/admin-api.md): off when empty, as in previews.
+      - key: ADMIN_TOKEN
+        sync: false
+        previewValue: ""
