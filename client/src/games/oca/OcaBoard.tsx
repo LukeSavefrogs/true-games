@@ -19,11 +19,14 @@ import './oca.css';
 /** Duration of the dice animation. */
 export const OCA_DICE_MS = 650;
 /** One square of the walk; a jump (bridge, ladder…) takes longer. */
-const STEP_MS = 300;
-const JUMP_MS = 750;
+export const OCA_STEP_MS = 300;
+export const OCA_JUMP_MS = 750;
 
-/** Time a winning move takes to show (dice, walk with a goose, a bounce). */
-export const OCA_MOVE_MS = OCA_DICE_MS + 16 * STEP_MS + JUMP_MS;
+/**
+ * Time a winning move takes to show, so the end screen waits for it: the
+ * longest win walks 27 squares (36, then 9 through the geese at 45 and 54).
+ */
+export const OCA_MOVE_MS = OCA_DICE_MS + 26 * OCA_STEP_MS + OCA_JUMP_MS;
 
 const ICONS: Partial<Record<OcaKind, ComponentType<SVGProps<SVGSVGElement>>>> = {
   oca: GooseIcon,
@@ -122,7 +125,7 @@ export function useOcaAnimation(state: OcaState) {
         playSound(jump ? 'swish' : 'step', 0, jump ? 0.7 : 0.5);
         setSeen((s) => ({ ...s, step: s.step + 1 }));
       },
-      seen.step === 0 ? 0 : jump ? JUMP_MS : STEP_MS,
+      seen.step === 0 ? 0 : jump ? OCA_JUMP_MS : OCA_STEP_MS,
     );
     return () => clearTimeout(id);
   }, [walking, seen, path, state.last]);
