@@ -11,6 +11,10 @@ y este proyecto sigue el [Versionado Semántico](https://semver.org/lang/es/spec
 
 ### Añadido
 
+- **Sudoku 1 contra 1 online**: dos jugadores rellenan la misma cuadrícula
+  a la vez, cada casilla es para quien la encuentra primero y gana quien
+  encuentra más; 5 errores cada uno, y la partida da puntos como toda
+  partida online.
 - **Recuperación de contraseña**: "¿Has olvidado tu contraseña?" en la
   página de inicio de sesión envía por correo un enlace, válido 30
   minutos, para elegir una nueva.

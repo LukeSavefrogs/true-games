@@ -1,11 +1,13 @@
 import { t } from '@lingui/core/macro';
 import { Trans } from '@lingui/react/macro';
+import { SUDOKU_DUEL_MAX_MISTAKES } from '@veroplay/shared';
 import { Lightbulb } from 'lucide-react';
 import { RulesArrow, RulesExample, RulesSections } from '../../components/RulesLayout';
 import './sudoku.css';
 
 /**
  * Tiny grid from cells: "5" = given, "+5" = found, "!5" = wrong,
+ * "a5"/"b5" = found by the first or second player of a duel,
  * "n27" = pencil marks, "" = empty; a leading ">" selects the cell.
  */
 function MiniGrid({ cells, cols = 3 }: { cells: string[]; cols?: number }) {
@@ -14,7 +16,8 @@ function MiniGrid({ cells, cols = 3 }: { cells: string[]; cols?: number }) {
       {cells.map((raw, i) => {
         const sel = raw.startsWith('>');
         const c = sel ? raw.slice(1) : raw;
-        const kind = c[0] === '+' ? 'found' : c[0] === '!' ? 'wrong' : c[0] === 'n' ? 'notes' : '';
+        const kinds: Record<string, string> = { '+': 'found', '!': 'wrong', n: 'notes', a: 'own0', b: 'own1' };
+        const kind = kinds[c[0]] ?? '';
         const text = kind ? c.slice(1) : c;
         return (
           <span key={i} className={[kind, sel ? 'sel' : ''].join(' ')}>
@@ -62,12 +65,30 @@ export function SudokuRules() {
               selezionata. All'inizio è scarico: ogni riquadro 3×3 completato ti dà un aiuto.
             </Trans>
           </p>
+          <p>
+            <Trans>
+              Nella <b>sfida 1 contro 1 online</b> due giocatori riempiono la stessa griglia nello stesso momento,
+              senza turni: una casella va a chi scrive per primo il numero giusto, e prende il suo colore. Errori e
+              appunti sono di ciascuno e l'avversario non li vede. Non ci sono aiuti, e gli errori concessi sono{' '}
+              {SUDOKU_DUEL_MAX_MISTAKES} a ogni difficoltà.
+            </Trans>
+          </p>
+          <RulesExample caption={t`Le caselle trovate da te e dall'avversario, in due colori.`}>
+            <MiniGrid cells={['1', 'a3', '2', 'b4', '5', '', 'a7', '8', 'b9']} />
+          </RulesExample>
         </>
       }
       win={
         <>
-          <p>{t`Vinci quando tutte le caselle sono giuste. Il cronometro misura quanto ci metti: il tempo migliore di ogni difficoltà resta salvato come record, da confrontare con gli altri giocatori nella pagina Classifica.`}</p>
-          <p>{t`Una partita interrotta resta salvata e si può continuare più tardi. È un gioco per un giocatore: le partite non danno punti in classifica, che si guadagnano solo con le missioni.`}</p>
+          <p>{t`Da solo vinci quando tutte le caselle sono giuste. Il cronometro misura quanto ci metti: il tempo migliore di ogni difficoltà resta salvato come record, da confrontare con gli altri giocatori nella pagina Classifica.`}</p>
+          <p>{t`Una partita interrotta resta salvata e si può continuare più tardi. Da solo le partite non danno punti in classifica, che si guadagnano solo con le missioni.`}</p>
+          <p>
+            <Trans>
+              <b>Sfida 1 contro 1 online</b>: quando la griglia è completa vince chi ha trovato più caselle (con lo
+              stesso numero è pareggio), e chi arriva al {SUDOKU_DUEL_MAX_MISTAKES}° errore perde subito. Come ogni
+              partita online, assegna punti in base alla durata e conta per le missioni.
+            </Trans>
+          </p>
         </>
       }
     />
