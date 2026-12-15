@@ -19,6 +19,9 @@ e questo progetto segue il [Versionamento Semantico](https://semver.org/lang/it/
   password.
 - **Conferma email**: un'email di benvenuto alla registrazione con un link
   per confermare l'indirizzo; il profilo mostra se è confermato.
+- **2048**: un nuovo rompicapo per un giocatore con tessere ad acquerello,
+  comandi a swipe, frecce o WASD, annulla mossa, un tutorial guidato, la
+  partita salvata da riprendere e le missioni in singolo.
 - **Al meglio di 3** in Briscola e Rubamazzo: prima della partita scegli
   una mano secca o una sfida vinta da chi vince per primo 2 mani (una
   mano pari non conta).

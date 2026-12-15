@@ -50,10 +50,22 @@ it('reports nothing without saved games', () => {
   expect(store.size).toBe(0);
 });
 
+it('ends a 2048 game with its biggest tile, won from 2048 on', () => {
+  store.clear();
+  const cells = [2048, 4, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 2];
+  const state = { cells, score: 21000, moves: 900, won: true, over: false, seed: 5 };
+  store.set('veroplay:2048-game', JSON.stringify({ state, prev: null, seconds: 1500, keepGoing: true }));
+  expect(suspendedGames()).toHaveLength(1);
+  endSuspendedGames();
+  expect(reported).toEqual([{ gameId: '2048', level: null, won: true, score: 2048, seconds: 1500 }]);
+  expect(store.has('veroplay:2048-game')).toBe(false);
+});
+
 it('knows which modes keep a game left halfway', () => {
   expect(isResumable('sudoku', 'solo')).toBe(true);
   expect(isResumable('solitaire', 'solo')).toBe(true);
   expect(isResumable('solitaire', 'cpu')).toBe(false);
+  expect(isResumable('2048', 'solo')).toBe(true);
   expect(isResumable('snake', 'solo')).toBe(false);
 });
 

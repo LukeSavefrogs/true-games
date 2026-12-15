@@ -32,7 +32,7 @@ export const getGame = (id: GameId) => games[id] as unknown as TurnBasedGame<unk
  * Single-player games, played only on the device (e.g. Snake): they have no
  * rooms, results or points, so they aren't in `games`.
  */
-export const SOLO_GAMES = ['snake'] as const;
+export const SOLO_GAMES = ['snake', '2048'] as const;
 export type SoloGameId = (typeof SOLO_GAMES)[number];
 
 /**
@@ -74,6 +74,7 @@ export const ADDED_AT: Record<GameId | SoloGameId, string> = {
   solitaire: '2026-12-14T19:17:55+01:00',
   dama: '2026-12-14T20:19:10+01:00',
   domino: '2026-12-14T22:59:39+01:00',
+  '2048': '2026-12-15T14:24:36+01:00',
 };
 
 /**
