@@ -1,5 +1,6 @@
 import { extractor as babelExtractor } from '@lingui/cli/api';
 import { defineConfig, type ExtractorType } from '@lingui/conf';
+import { formatter } from '@lingui/format-po';
 
 /*
  * Translations (see src/i18n). The client uses the Lingui macros; shared and
@@ -33,5 +34,7 @@ export default defineConfig({
     },
   ],
   extractors: [plainMsgExtractor, babelExtractor],
+  // Origins without line numbers: moving code doesn't change the catalogs.
+  format: formatter({ lineNumbers: false }),
   orderBy: 'origin',
 });
