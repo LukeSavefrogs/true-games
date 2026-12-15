@@ -8,14 +8,23 @@ import type { GameOption, GameOptions, MoveCheck, PlayerId, TurnBasedGame } from
  * cards takes a pozzetto; a team that took it and has a burraco (a meld of 7
  * or more cards) can close. Hands go on until a team reaches the target.
  *
- * Computer players fill the empty seats (1 against 1 alone, or 2 against 2
- * with fewer than 4 players): the rules play their moves through `deadline`
+ * In 3 the pozzetti have 18 and 11 cards: everyone plays alone until the
+ * first one takes the 18, then the other two play as a pair (with the 11) and
+ * split their points. From a hand where someone has 1000 points there are
+ * three pozzetti of 11 and everyone plays alone to the end.
+ *
+ * Computer players fill the empty seats (1 against 1 alone, 3 or 2 against 2
+ * with fewer players): the rules play their moves through `deadline`
  * and `expire`, so the server and the local game run them the same way.
  * Games with a computer player award no points.
  */
 
 export const BURRACO_HAND = 11;
 export const BURRACO_POZZETTO = 11;
+/** In 3, the pozzetto of whoever gets there first and then plays alone. */
+export const BURRACO_POZZETTO_ALONE = 18;
+/** In 3, from this score on everyone plays alone, with three pozzetti of 11. */
+export const BURRACO_ALL_ALONE = 1000;
 export const BURRACO_MIN_MELD = 3;
 export const BURRACO_BURRACO = 7;
 /** The hand ends when the deck is down to this many cards. */
@@ -25,7 +34,7 @@ export const BURRACO_DIRTY = 100;
 export const BURRACO_CLOSE = 100;
 /** Penalty for a team that never took its pozzetto. */
 export const BURRACO_NO_POZZETTO = 100;
-export const BURRACO_TARGETS = { rapida: 1005, classica: 2005 } as const;
+export const BURRACO_TARGETS = { classica: 1505, lunga: 2005 } as const;
 export const BURRACO_TURN_SECONDS = { turn60: 60, turn90: 90, turn120: 120 } as const;
 /** Pause of a computer player before each step of its turn. */
 export const BURRACO_CPU_MS = 1100;
@@ -36,7 +45,7 @@ export const BURRACO_SUMMARY_MS = 25_000;
 
 export type BurracoTarget = keyof typeof BURRACO_TARGETS;
 export type BurracoTimer = 'none' | keyof typeof BURRACO_TURN_SECONDS;
-export type BurracoFormat = '1v1' | '2v2';
+export type BurracoFormat = '1v1' | '3' | '2v2';
 
 /** Ranks: 0 = joker, 1 = ace, 2 = "pinella", 11 = J, 12 = Q, 13 = K. */
 export interface BurracoCard {
@@ -71,14 +80,16 @@ export type BurracoEvent =
   | { kind: 'pickup'; seat: number; count: number }
   | { kind: 'meld'; seat: number; meld: number }
   | { kind: 'attach'; seat: number; meld: number; count: number }
-  | { kind: 'discard'; seat: number; card: BurracoCard; pozzetto: boolean }
-  | { kind: 'pozzetto'; seat: number; flying: boolean }
+  | { kind: 'discard'; seat: number; card: BurracoCard; pozzetto: boolean; alone?: boolean }
+  | { kind: 'pozzetto'; seat: number; flying: boolean; alone?: boolean }
   | { kind: 'close'; seat: number }
   | { kind: 'deckEnd' }
   | { kind: 'deal' };
 
 /** Points of one team in a hand. */
 export interface BurracoHandScore {
+  /** Seats of the team. */
+  seats: number[];
   /** Value of the cards laid on the table. */
   table: number;
   /** Bonuses of the burracos. */
@@ -91,11 +102,20 @@ export interface BurracoHandScore {
   /** -100 if the team never took its pozzetto. */
   pozzetto: number;
   total: number;
+  /** Points added to each player's score: in 3, a pair splits its total (rounded up to 10). */
+  each: number;
 }
 
 export interface BurracoState {
   /** Seats in turn order, computer players included; in 2 against 2, seats 0 and 2 are a team. */
   seats: PlayerId[];
+  /**
+   * Team of each seat in this hand: seat % 2 in 2 against 2, the seat itself
+   * otherwise; in 3 the pair takes the team of its first seat.
+   */
+  sides: number[];
+  /** In 3: in this hand everyone plays alone to the end (three pozzetti of 11). */
+  allAlone: boolean;
   cpu: boolean[];
   target: number;
   timer: BurracoTimer;
@@ -113,7 +133,7 @@ export interface BurracoState {
   dealer: number;
   /** Hands played, from 1. */
   round: number;
-  /** Total points by team. */
+  /** Total points by team (by player in 3). */
   scores: number[];
   /** Points of the last hand, by team. */
   lastHand: BurracoHandScore[] | null;
@@ -139,6 +159,7 @@ export const BURRACO_OPTIONS: readonly GameOption[] = [
     default: '1v1',
     choices: [
       { value: '1v1', label: msg('1 contro 1') },
+      { value: '3', label: msg('In 3 (2 contro 1)') },
       { value: '2v2', label: msg('2 contro 2 (a coppie)') },
     ],
   },
@@ -156,10 +177,10 @@ export const BURRACO_OPTIONS: readonly GameOption[] = [
   {
     id: 'target',
     label: msg('Traguardo'),
-    default: 'rapida',
+    default: 'classica',
     choices: [
-      { value: 'rapida', label: msg('Rapida (1005 punti)') },
-      { value: 'classica', label: msg('Classica (2005 punti)') },
+      { value: 'classica', label: msg('Classica (1505 punti)') },
+      { value: 'lunga', label: msg('Lunga (2005 punti)') },
     ],
   },
   {
@@ -279,8 +300,15 @@ export const burracoIsClean = (m: BurracoMeld) => burracoIsBurraco(m) && m.wild 
 
 /* ---------- Seats ---------- */
 
+/** Number of scores: 2 teams in 2 against 2, one per player otherwise. */
 export const burracoTeams = (s: Pick<BurracoState, 'seats'>) => (s.seats.length === 4 ? 2 : s.seats.length);
-export const burracoTeamOf = (s: Pick<BurracoState, 'seats'>, seat: number) => seat % burracoTeams(s);
+/** Team of a seat in the current hand (in 3 it changes when a pair forms). */
+export const burracoTeamOf = (s: Pick<BurracoState, 'sides'>, seat: number) => s.sides[seat];
+/** Index of a seat's total in `scores`. */
+const scoreOf = (s: Pick<BurracoState, 'seats'>, seat: number) => seat % burracoTeams(s);
+/** Teams in play in this hand, in order. */
+export const burracoSides = (s: Pick<BurracoState, 'sides'>) => [...new Set(s.sides)].sort((a, b) => a - b);
+const startSides = (n: number) => Array.from({ length: n }, (_, seat) => (n === 4 ? seat % 2 : seat));
 
 /** Seats for the chosen format, filling the empty ones with computer players. */
 function seatPlayers(players: PlayerId[], format: BurracoFormat, pairing: string): { seats: PlayerId[]; cpu: boolean[] } {
@@ -290,6 +318,10 @@ function seatPlayers(players: PlayerId[], format: BurracoFormat, pairing: string
   if (format === '1v1') {
     if (players.length > 2) throw new Error(msg('Nel formato 1 contro 1 si gioca in 2: scegli 2 contro 2'));
     seats = players.length === 2 ? players : [players[0], bot()];
+  } else if (format === '3') {
+    if (players.length > 3) throw new Error(msg('Nel formato a 3 si gioca al massimo in 3: scegli 2 contro 2'));
+    seats = [...players];
+    while (seats.length < 3) seats.push(bot());
   } else if (players.length === 4) {
     seats = players;
   } else if (players.length === 3) {
@@ -309,11 +341,15 @@ function deal(s: BurracoState, now: number): BurracoState {
   const deck = shuffle(burracoDeck());
   const n = s.seats.length;
   const hands = s.seats.map(() => deck.splice(0, BURRACO_HAND));
-  const pozzetti = [deck.splice(0, BURRACO_POZZETTO), deck.splice(0, BURRACO_POZZETTO)];
+  const allAlone = n === 3 && Math.max(...s.scores) >= BURRACO_ALL_ALONE;
+  const sizes = n !== 3 ? [BURRACO_POZZETTO, BURRACO_POZZETTO] : allAlone ? [BURRACO_POZZETTO, BURRACO_POZZETTO, BURRACO_POZZETTO] : [BURRACO_POZZETTO_ALONE, BURRACO_POZZETTO];
+  const pozzetti = sizes.map((size) => deck.splice(0, size));
   const discard = deck.splice(0, 1);
   const turn = (s.dealer + 1) % n;
   return {
     ...s,
+    sides: startSides(n),
+    allAlone,
     hands,
     deck,
     discard,
@@ -336,9 +372,13 @@ function turnLimit(s: Pick<BurracoState, 'timer' | 'cpu'>, turn: number, now: nu
 
 const teamHasBurraco = (s: BurracoState, team: number) => s.melds.some((m) => m.team === team && burracoIsBurraco(m));
 
+/** A pair in 3 splits its points: rounded up to 10, then halved. */
+const half = (total: number) => (Math.ceil(total / 10) * 10) / 2;
+
 /** Points of each team at the end of a hand. */
-export function burracoScoreHand(s: Pick<BurracoState, 'seats' | 'melds' | 'hands' | 'took' | 'closedBy'>): BurracoHandScore[] {
-  return Array.from({ length: burracoTeams(s) }, (_, team) => {
+export function burracoScoreHand(s: Pick<BurracoState, 'seats' | 'sides' | 'melds' | 'hands' | 'took' | 'closedBy'>): BurracoHandScore[] {
+  return burracoSides(s).map((team) => {
+    const seats = s.seats.flatMap((_, seat) => (s.sides[seat] === team ? [seat] : []));
     const melds = s.melds.filter((m) => m.team === team);
     const table = melds.reduce((sum, m) => sum + m.cards.reduce((a, c) => a + burracoValue(c), 0), 0);
     const clean = melds.filter(burracoIsClean).length;
@@ -349,19 +389,25 @@ export function burracoScoreHand(s: Pick<BurracoState, 'seats' | 'melds' | 'hand
       .filter((_, seat) => burracoTeamOf(s, seat) === team)
       .reduce((sum, h) => sum + h.reduce((a, c) => a + burracoValue(c), 0), 0);
     const pozzetto = s.took[team] ? 0 : -BURRACO_NO_POZZETTO;
-    return { table, burracos, clean, dirty, close, hand, pozzetto, total: table + burracos + close + hand + pozzetto };
+    const total = table + burracos + close + hand + pozzetto;
+    const each = s.seats.length === 3 && seats.length === 2 ? half(total) : total;
+    return { seats, table, burracos, clean, dirty, close, hand, pozzetto, total, each };
   });
 }
 
 /** Ends the hand: scores it, then the game ends or waits for the next hand. */
 function endHand(s: BurracoState, closedBy: number | null, now: number): BurracoState {
   const lastHand = burracoScoreHand({ ...s, closedBy });
-  const scores = s.scores.map((v, team) => v + lastHand[team].total);
+  const scores = [...s.scores];
+  for (const team of lastHand) {
+    for (const i of new Set(team.seats.map((seat) => scoreOf(s, seat)))) scores[i] += team.each;
+  }
   const best = Math.max(...scores);
   let winners: PlayerId[] | null = null;
   if (best >= s.target) {
-    const top = scores.flatMap((v, team) => (v === best ? [team] : []));
-    winners = top.length > 1 ? [] : s.seats.filter((_, seat) => burracoTeamOf(s, seat) === top[0]);
+    // In 3 the two of a pair can win together; players of different teams on a par draw.
+    const top = s.seats.flatMap((_, seat) => (scores[scoreOf(s, seat)] === best ? [seat] : []));
+    winners = new Set(top.map((seat) => s.sides[seat])).size > 1 ? [] : top.map((seat) => s.seats[seat]);
   }
   return {
     ...s,
@@ -463,18 +509,36 @@ function check(s: BurracoState, move: unknown, player: PlayerId): MoveCheck<Burr
   }
 }
 
-/** A hand ran out while laying cards down: the team takes its pozzetto and plays on. */
-function takeFlying(s: BurracoState, seat: number): BurracoState {
+/**
+ * The seat takes the next pozzetto for its team. In 3, the first one to take
+ * it (the 18 cards) stays alone and the other two become a pair: their melds
+ * go to the team of the first of them.
+ */
+function takePozzetto(s: BurracoState, seat: number): { s: BurracoState; alone: boolean } {
   const team = burracoTeamOf(s, seat);
-  if (s.hands[seat].length > 0 || s.took[team]) return s;
   const [pozzetto, ...pozzetti] = s.pozzetti;
-  return {
+  const alone = s.seats.length === 3 && !s.allAlone && !s.took.some(Boolean);
+  let next: BurracoState = {
     ...s,
     hands: s.hands.map((h, i) => (i === seat ? pozzetto : h)),
     pozzetti,
     took: s.took.map((t, i) => (i === team ? true : t)),
-    last: { kind: 'pozzetto', seat, flying: true },
   };
+  if (alone) {
+    const pair = s.seats.flatMap((_, i) => (i === seat ? [] : [s.sides[i]]));
+    const joined = Math.min(...pair);
+    const sides = s.sides.map((x) => (pair.includes(x) ? joined : x));
+    next = { ...next, sides, melds: next.melds.map((m) => (pair.includes(m.team) ? { ...m, team: joined } : m)) };
+  }
+  return { s: next, alone };
+}
+
+/** A hand ran out while laying cards down: the team takes its pozzetto and plays on. */
+function takeFlying(s: BurracoState, seat: number): BurracoState {
+  const team = burracoTeamOf(s, seat);
+  if (s.hands[seat].length > 0 || s.took[team]) return s;
+  const taken = takePozzetto(s, seat);
+  return { ...taken.s, last: { kind: 'pozzetto', seat, flying: true, alone: taken.alone } };
 }
 
 function apply(s: BurracoState, move: BurracoMove, seat: number, now: number): BurracoState {
@@ -525,14 +589,8 @@ function apply(s: BurracoState, move: BurracoMove, seat: number, now: number): B
       if (left.length === 0) {
         if (s.took[team]) return endHand(next, seat, now);
         // Out of cards with the discard: the pozzetto is played from the next turn.
-        const [pozzetto, ...pozzetti] = s.pozzetti;
-        next = {
-          ...next,
-          hands: next.hands.map((h, i) => (i === seat ? pozzetto : h)),
-          pozzetti,
-          took: s.took.map((t, i) => (i === team ? true : t)),
-          last: { kind: 'discard', seat, card, pozzetto: true },
-        };
+        const taken = takePozzetto(next, seat);
+        next = { ...taken.s, last: { kind: 'discard', seat, card, pozzetto: true, alone: taken.alone } };
       }
       if (next.deck.length <= BURRACO_DECK_END) return endHand(next, null, now);
       return nextTurn(next, now);
@@ -674,6 +732,10 @@ function timeout(s: BurracoState, now: number): BurracoState {
 
 export interface BurracoView {
   seats: PlayerId[];
+  sides: number[];
+  allAlone: boolean;
+  /** Cards in each pozzetto not taken yet. */
+  pozzettoSizes: number[];
   cpu: boolean[];
   /** The viewer's seat, -1 for spectators. */
   me: number;
@@ -708,6 +770,9 @@ export function burracoView(s: BurracoState, viewer: PlayerId | null, now = Date
   const me = viewer === null ? -1 : s.seats.indexOf(viewer);
   return {
     seats: s.seats,
+    sides: s.sides,
+    allAlone: s.allAlone,
+    pozzettoSizes: s.pozzetti.map((p) => p.length),
     cpu: s.cpu,
     me,
     hand: me >= 0 ? s.hands[me] : [],
@@ -754,12 +819,14 @@ export const burraco: TurnBasedGame<BurracoState, BurracoMove> = {
   options: BURRACO_OPTIONS,
   teams: (count) => (count === 4 ? [0, 1, 0, 1] : null),
   setup(players, options?: GameOptions) {
-    const format = pick<BurracoFormat>(options?.format, ['1v1', '2v2'], '1v1');
+    const format = pick<BurracoFormat>(options?.format, ['1v1', '3', '2v2'], '1v1');
     const { seats, cpu } = seatPlayers(players, format, String(options?.pairing ?? 'together'));
-    const target = BURRACO_TARGETS[pick<BurracoTarget>(options?.target, ['rapida', 'classica'], 'rapida')];
+    const target = BURRACO_TARGETS[pick<BurracoTarget>(options?.target, ['classica', 'lunga'], 'classica')];
     const timer = pick<BurracoTimer>(options?.timer, ['none', 'turn60', 'turn90', 'turn120'], 'none');
     const empty: BurracoState = {
       seats,
+      sides: startSides(seats.length),
+      allAlone: false,
       cpu,
       target,
       timer,
