@@ -67,6 +67,7 @@ export function AccountMenu() {
           </Link>
           <Link to="/changelog" className="account-row" onClick={() => setOpen(false)}>
             <Sparkles size={18} /> {t`Novità`}
+            <span className="account-version">v{__APP_VERSION__}</span>
           </Link>
           <div className="account-setting">
             <span className="with-icon"><Languages size={18} /> {t`Lingua`}</span>

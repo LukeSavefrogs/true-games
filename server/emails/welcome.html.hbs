@@ -1,0 +1,5 @@
+{{#> layout subject=t.subject preheader=t.preheader title=t.title why=t.why note=(obj title=t.notYouTitle text=t.notYou)}}
+{{> paragraph text=t.body}}
+{{> paragraph text=t.confirmBody last=true}}
+{{> button url=link label=t.button note=t.expires fallback=common.fallback}}
+{{/layout}}

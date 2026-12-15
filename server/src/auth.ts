@@ -5,18 +5,26 @@ import {
   accountById,
   accountByLogin,
   accountTaken,
+  addEmailVerification,
+  addPasswordReset,
   addSession,
+  cleanPasswordResets,
+  passwordResetUser,
   createAccount,
   deleteSession,
   isUsername,
   playerProgress,
   renameAccount,
+  resetPassword,
   setAvatar,
   setReward,
   playerLevel,
   setLang,
+  verifyEmail,
   sessionUser,
 } from './db';
+import { resetMail, welcomeMail } from './mail';
+import { mailEnabled, sendMail } from './mailer';
 import { DB_RETRIES, withRetry } from './retry';
 
 /*
@@ -88,9 +96,15 @@ function validate(body: Record<string, unknown>) {
   const password = typeof body.password === 'string' ? body.password : '';
   if (!USERNAME.test(username)) return { error: USERNAME_ERROR };
   if (email.length > 254 || !EMAIL.test(email)) return { error: msg('Email non valida') };
-  if (password.length < 8) return { error: msg('La password deve avere almeno 8 caratteri') };
-  if (password.length > 200) return { error: msg('Password troppo lunga') };
+  const passwordError = checkNewPassword(password);
+  if (passwordError) return { error: passwordError };
   return { username, email, password };
+}
+
+function checkNewPassword(password: string) {
+  if (password.length < 8) return msg('La password deve avere almeno 8 caratteri');
+  if (password.length > 200) return msg('Password troppo lunga');
+  return null;
 }
 
 // --- Rate limiting (in memory, per server instance) ---
@@ -122,6 +136,26 @@ const loginFailures = limiter(10, 15 * MINUTE);
 const ipFailures = limiter(50, 15 * MINUTE);
 // New accounts: 5 per IP per hour, against mass username squatting.
 const registrations = limiter(5, 60 * MINUTE);
+// Password reset emails: 5 per IP (or IPv6 /64) every 15 minutes, 3 per account
+// every hour, and 250 a day in all, under the provider's free quota (Brevo: 300).
+const resetRequests = limiter(5, 15 * MINUTE);
+const resetEmails = limiter(3, 60 * MINUTE);
+const dailyEmails = limiter(250, 24 * 60 * MINUTE);
+// Wrong reset links: 20 per IP every 15 minutes (each attempt would cost a scrypt).
+const resetFailures = limiter(20, 15 * MINUTE);
+
+/**
+ * Rate limiting key of an address: IPv6 users usually own a whole /64, so
+ * it counts as one address.
+ */
+export function ipKey(ip: string) {
+  if (!ip.includes(':') || ip.startsWith('::ffff:')) return ip;
+  const [head, tail = ''] = ip.split('::');
+  const left = head ? head.split(':') : [];
+  const right = tail ? tail.split(':') : [];
+  const groups = [...left, ...Array(Math.max(0, 8 - left.length - right.length)).fill('0'), ...right];
+  return `${groups.slice(0, 4).map((g) => g.toLowerCase().replace(/^0+(?=.)/, '')).join(':')}::/64`;
+}
 
 // --- HTTP API ---
 
@@ -179,6 +213,7 @@ authRouter.post('/register', async (req, res) => {
     return fail(res, 409, msg('Nome utente o email già in uso'));
   }
   res.json({ ok: true, account });
+  void sendConfirmation(req, id, account).catch((e) => console.error('Welcome email failed', e));
 });
 
 /** Logs in with username or email; returns a new token for this browser. */
@@ -206,8 +241,151 @@ authRouter.post('/login', async (req, res) => {
 
   const token = randomBytes(32).toString('hex');
   await addSession(sha256(token), account.id);
-  const { username, email, avatar, title, frame, lang, createdAt } = account;
-  res.json({ ok: true, token, account: { username, email, avatar, title, frame, lang, createdAt } satisfies Account });
+  const { username, email, avatar, title, frame, lang, createdAt, emailVerified } = account;
+  res.json({ ok: true, token, account: { username, email, avatar, title, frame, lang, createdAt, emailVerified } satisfies Account });
+});
+
+// --- Password recovery ---
+
+const RESET_TTL_MINUTES = 30;
+
+// Expired reset tokens are dropped every hour.
+setInterval(() => void cleanPasswordResets().catch((e) => console.error('Reset cleanup failed', e)), 60 * MINUTE).unref();
+
+/**
+ * Address of the site in emailed links. Taken from MAIL_APP_URL: the Host header
+ * can be forged, and a link to another site would leak the token. Without
+ * MAIL_APP_URL the request's host is used only while emails are just logged.
+ */
+function appUrl(req: Request) {
+  const configured = process.env.MAIL_APP_URL?.replace(/\/+$/, '');
+  if (configured) return configured;
+  return mailEnabled ? null : `${req.protocol}://${req.get('host')}`;
+}
+
+/**
+ * Emails a reset link to the account with this username or email. Always
+ * answers ok, so it doesn't reveal which accounts exist; the email is sent
+ * after answering, so the response time doesn't either.
+ */
+authRouter.post('/forgot', async (req, res) => {
+  const login = typeof req.body?.login === 'string' ? req.body.login.trim() : '';
+  if (!login || login.length > 254) return fail(res, 400, msg('Inserisci nome utente o email'));
+  const ip = ipKey(req.ip ?? '');
+  if (resetRequests.blocked(ip)) return fail(res, 429, msg('Troppe richieste: riprova tra qualche minuto'));
+  resetRequests.hit(ip);
+  res.json({ ok: true });
+
+  try {
+    const account = await accountByLogin(login);
+    if (!account || resetEmails.blocked(account.id)) return;
+    const base = appUrl(req);
+    if (!base) return console.error('Password reset: MAIL_APP_URL is not set, email not sent');
+    if (dailyEmails.blocked('all')) return console.error('Password reset: daily email cap reached, email not sent');
+    resetEmails.hit(account.id);
+    dailyEmails.hit('all');
+    const token = randomBytes(32).toString('base64url');
+    await addPasswordReset(sha256(token), account.id, RESET_TTL_MINUTES * MINUTE);
+    // The token goes in the fragment, which browsers never send to the server.
+    const link = `${base}/reset-password#${token}`;
+    await sendMail(resetMail(account.email, account.username, link, base, RESET_TTL_MINUTES, account.lang));
+  } catch (e) {
+    console.error('Password reset email failed', e);
+  }
+});
+
+/** Whether a reset link is still valid, so the page can say so before asking for a password. */
+authRouter.post('/reset/check', async (req, res) => {
+  const token = typeof req.body?.token === 'string' ? req.body.token : '';
+  const ip = ipKey(req.ip ?? '');
+  if (resetFailures.blocked(ip)) return fail(res, 429, msg('Troppi tentativi: riprova tra qualche minuto'));
+  const valid = /^[A-Za-z0-9_-]{43}$/.test(token) && !!(await passwordResetUser(sha256(token)));
+  if (!valid) resetFailures.hit(ip);
+  res.json({ ok: true, valid });
+});
+
+/** Sets a new password with an emailed token and logs this browser in. */
+authRouter.post('/reset', async (req, res) => {
+  const token = typeof req.body?.token === 'string' ? req.body.token : '';
+  const password = typeof req.body?.password === 'string' ? req.body.password : '';
+  if (!/^[A-Za-z0-9_-]{43}$/.test(token)) return fail(res, 400, msg('Link non valido o scaduto: chiedine uno nuovo'));
+  const passwordError = checkNewPassword(password);
+  if (passwordError) return fail(res, 400, passwordError);
+  const ip = ipKey(req.ip ?? '');
+  if (resetFailures.blocked(ip)) return fail(res, 429, msg('Troppi tentativi: riprova tra qualche minuto'));
+
+  // The token is checked before hashing, so wrong links don't cost a scrypt;
+  // resetPassword checks it again, atomically.
+  const invalid = () => {
+    resetFailures.hit(ip);
+    return fail(res, 400, msg('Link non valido o scaduto: chiedine uno nuovo'));
+  };
+  if (!(await passwordResetUser(sha256(token)))) return invalid();
+  const session = randomBytes(32).toString('hex');
+  const userId = await resetPassword(sha256(token), await hashPassword(password), sha256(session));
+  const account = userId ? await accountById(userId) : null;
+  if (!userId || !account) return invalid();
+  sessionsRevoked(userId);
+  res.json({ ok: true, token: session, account });
+});
+
+let sessionsRevoked: (userId: string) => void = () => {};
+
+/** Called after a password reset, to drop the account's live connections. */
+export function onSessionsRevoked(listener: (userId: string) => void) {
+  sessionsRevoked = listener;
+}
+
+// --- Email confirmation ---
+
+const VERIFY_TTL_DAYS = 7;
+// Confirmation emails asked again from the profile: 3 per account every hour.
+const confirmEmails = limiter(3, 60 * MINUTE);
+
+/**
+ * Emails a link to confirm the account's address: inside the welcome email
+ * at registration, alone when asked again from the profile.
+ */
+async function sendConfirmation(req: Request, userId: string, account: Account, again = false) {
+  const base = appUrl(req);
+  if (!base) return console.error('Email confirmation: MAIL_APP_URL is not set, email not sent');
+  if (dailyEmails.blocked('all')) return console.error('Email confirmation: daily email cap reached, email not sent');
+  dailyEmails.hit('all');
+  const token = randomBytes(32).toString('base64url');
+  await addEmailVerification(sha256(token), userId, account.email, VERIFY_TTL_DAYS * 24 * 60 * MINUTE);
+  const confirm = { link: `${base}/verify-email#${token}`, days: VERIFY_TTL_DAYS };
+  await sendMail(welcomeMail(account.email, account.username, base, account.lang, confirm, again));
+}
+
+/** Confirms the email with the emailed token (no login needed: the link may open on another device). */
+authRouter.post('/verify', async (req, res) => {
+  const token = typeof req.body?.token === 'string' ? req.body.token : '';
+  const ip = ipKey(req.ip ?? '');
+  if (resetFailures.blocked(ip)) return fail(res, 429, msg('Troppi tentativi: riprova tra qualche minuto'));
+  const userId = /^[A-Za-z0-9_-]{43}$/.test(token) ? await verifyEmail(sha256(token)) : null;
+  if (!userId) {
+    resetFailures.hit(ip);
+    return fail(res, 400, msg('Link di conferma non valido o scaduto'));
+  }
+  res.json({ ok: true });
+});
+
+/** Sends the confirmation email again to the logged-in account. */
+authRouter.post('/verify/resend', async (req, res) => {
+  const token = bearer(req);
+  const userId = token ? await sessionUser(sha256(token)) : null;
+  const account = userId ? await accountById(userId) : null;
+  if (!userId || !account) return fail(res, 401, msg("Devi accedere per confermare l'email"));
+  if (account.emailVerified) return res.json({ ok: true });
+  if (confirmEmails.blocked(userId)) return fail(res, 429, msg('Troppe richieste: riprova tra qualche minuto'));
+  confirmEmails.hit(userId);
+  try {
+    await sendConfirmation(req, userId, account, true);
+  } catch (err) {
+    console.error('Email confirmation: sending failed', err);
+    return fail(res, 502, msg("Invio dell'email non riuscito: riprova più tardi"));
+  }
+  res.json({ ok: true });
 });
 
 /** Changes the username of the logged-in account; the new one must be free. */

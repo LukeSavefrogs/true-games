@@ -15,6 +15,16 @@ e questo progetto segue il [Versionamento Semantico](https://semver.org/lang/it/
   il computer, a 1005 o 2005 punti, con punteggi automatici e tempo per
   turno facoltativo. Online il computer può occupare i posti liberi
   (senza punti).
+- **Recupero password**: "Password dimenticata?" nella pagina di accesso
+  manda per email un link, valido 30 minuti, per scegliere una nuova
+  password.
+- **Conferma email**: un'email di benvenuto alla registrazione con un link
+  per confermare l'indirizzo; il profilo mostra se è confermato.
+
+## [0.3.0] - 2026-12-15
+
+### Aggiunto
+
 - **Domino**: in 2 o in 4, tutti contro tutti o a coppie, online o contro
   il computer, con le tessere giocabili evidenziate e una mano singola o
   una partita a 50 o 100.
@@ -49,6 +59,8 @@ e questo progetto segue il [Versionamento Semantico](https://semver.org/lang/it/
 - **Missioni in singolo**: per Snake, Sudoku e Solitario Sfida, in una
   nuova scheda del profilo, danno punti bonus. Le partite offline contano
   appena torni online.
+- **Versione dell'app**: accanto a "Novità" nel menu dell'avatar e nella
+  pagina "Novità".
 
 ### Modificato
 
@@ -204,6 +216,7 @@ e questo progetto segue il [Versionamento Semantico](https://semver.org/lang/it/
 - **Rubamazzo**: il layout non salta più quando la mano o il tavolo si
   svuotano.
 
-[unreleased]: https://github.com/LukeSavefrogs/true-games/compare/v0.2.0...HEAD
+[unreleased]: https://github.com/LukeSavefrogs/true-games/compare/v0.3.0...HEAD
+[0.3.0]: https://github.com/LukeSavefrogs/true-games/compare/v0.2.0...v0.3.0
 [0.2.0]: https://github.com/LukeSavefrogs/true-games/compare/v0.1.0...v0.2.0
 [0.1.0]: https://github.com/LukeSavefrogs/true-games/releases/tag/v0.1.0

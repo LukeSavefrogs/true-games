@@ -14,6 +14,15 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - **Burraco**: Italian rules, 1 vs 1 or 2 vs 2, online or against the
   computer, to 1005 or 2005 points, with automatic scores and an optional
   time limit. Online, the computer can fill the empty seats (no points).
+- **Password recovery**: "Forgot your password?" on the login page
+  emails a link, valid for 30 minutes, to choose a new password.
+- **Email confirmation**: a welcome email at registration with a link to
+  confirm the address; the profile shows whether it's confirmed.
+
+## [0.3.0] - 2026-12-15
+
+### Added
+
 - **Domino**: 2 or 4 players, alone or in pairs, online or against the
   computer, with playable tiles highlighted and a single hand or a match
   to 50 or 100.
@@ -46,6 +55,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - **Single-player missions**: for Snake, Sudoku and Solitario Sfida, in a
   new profile tab, worth bonus points. Games played offline count once
   you're back online.
+- **App version**: shown next to "What's new" in the avatar menu and on
+  the "What's new" page.
 
 ### Changed
 
@@ -189,6 +200,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - **Rubamazzo**: the layout no longer jumps when the hand or table
   empties.
 
-[unreleased]: https://github.com/LukeSavefrogs/true-games/compare/v0.2.0...HEAD
+[unreleased]: https://github.com/LukeSavefrogs/true-games/compare/v0.3.0...HEAD
+[0.3.0]: https://github.com/LukeSavefrogs/true-games/compare/v0.2.0...v0.3.0
 [0.2.0]: https://github.com/LukeSavefrogs/true-games/compare/v0.1.0...v0.2.0
 [0.1.0]: https://github.com/LukeSavefrogs/true-games/releases/tag/v0.1.0
