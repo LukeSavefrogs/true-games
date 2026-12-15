@@ -8,160 +8,160 @@ msgstr ""
 "Language: en\n"
 
 #. js-lingui-explicit-id
-#: ../server/src/auth.ts:90
+#: ../server/src/auth.ts:91
 msgid "Il nome utente deve avere 3-20 caratteri tra lettere, numeri e _"
 msgstr "The username must be 3-20 characters long: letters, numbers and _"
 
 #. js-lingui-explicit-id
-#: ../server/src/auth.ts:97
+#: ../server/src/auth.ts:98
 msgid "Email non valida"
 msgstr "Invalid email"
 
 #. js-lingui-explicit-id
-#: ../server/src/auth.ts:104
+#: ../server/src/auth.ts:105
 msgid "La password deve avere almeno 8 caratteri"
 msgstr "The password must be at least 8 characters long"
 
 #. js-lingui-explicit-id
-#: ../server/src/auth.ts:105
+#: ../server/src/auth.ts:106
 msgid "Password troppo lunga"
 msgstr "Password too long"
 
 #. js-lingui-explicit-id
-#: ../server/src/auth.ts:176
-#: ../server/src/auth.ts:188
+#: ../server/src/auth.ts:177
+#: ../server/src/auth.ts:189
 msgid "Token mancante"
 msgstr "Missing token"
 
 #. js-lingui-explicit-id
-#: ../server/src/auth.ts:191
+#: ../server/src/auth.ts:192
 msgid "Hai già un account: esci prima di crearne un altro"
 msgstr "You already have an account: log out before creating another one"
 
 #. js-lingui-explicit-id
-#: ../server/src/auth.ts:195
+#: ../server/src/auth.ts:196
 msgid "Ricarica la pagina e riprova"
 msgstr "Reload the page and try again"
 
 #. js-lingui-explicit-id
-#: ../server/src/auth.ts:197
+#: ../server/src/auth.ts:198
 msgid "Troppe registrazioni: riprova più tardi"
 msgstr "Too many sign-ups: try again later"
 
 #. js-lingui-explicit-id
-#: ../server/src/auth.ts:200
-#: ../server/src/auth.ts:396
-#: ../server/src/auth.ts:402
+#: ../server/src/auth.ts:201
+#: ../server/src/auth.ts:397
+#: ../server/src/auth.ts:403
 msgid "Nome utente già in uso"
 msgstr "Username already taken"
 
 #. js-lingui-explicit-id
-#: ../server/src/auth.ts:201
+#: ../server/src/auth.ts:202
 msgid "Email già registrata"
 msgstr "Email already registered"
 
 #. js-lingui-explicit-id
-#: ../server/src/auth.ts:212
+#: ../server/src/auth.ts:213
 msgid "Nome utente o email già in uso"
 msgstr "Username or email already taken"
 
 #. js-lingui-explicit-id
-#: ../server/src/auth.ts:223
+#: ../server/src/auth.ts:224
 msgid "Inserisci nome utente o email e password"
 msgstr "Enter your username or email and password"
 
 #. js-lingui-explicit-id
-#: ../server/src/auth.ts:229
-#: ../server/src/auth.ts:300
-#: ../server/src/auth.ts:314
-#: ../server/src/auth.ts:363
+#: ../server/src/auth.ts:230
+#: ../server/src/auth.ts:301
+#: ../server/src/auth.ts:315
+#: ../server/src/auth.ts:364
 msgid "Troppi tentativi: riprova tra qualche minuto"
 msgstr "Too many attempts: try again in a few minutes"
 
 #. js-lingui-explicit-id
-#: ../server/src/auth.ts:237
+#: ../server/src/auth.ts:238
 msgid "Credenziali non valide"
 msgstr "Invalid credentials"
 
 #. js-lingui-explicit-id
-#: ../server/src/auth.ts:272
+#: ../server/src/auth.ts:273
 msgid "Inserisci nome utente o email"
 msgstr "Enter your username or email"
 
 #. js-lingui-explicit-id
-#: ../server/src/auth.ts:274
-#: ../server/src/auth.ts:379
+#: ../server/src/auth.ts:275
+#: ../server/src/auth.ts:380
 msgid "Troppe richieste: riprova tra qualche minuto"
 msgstr "Too many requests: try again in a few minutes"
 
 #. js-lingui-explicit-id
-#: ../server/src/auth.ts:310
-#: ../server/src/auth.ts:320
+#: ../server/src/auth.ts:311
+#: ../server/src/auth.ts:321
 msgid "Link non valido o scaduto: chiedine uno nuovo"
 msgstr "Invalid or expired link: ask for a new one"
 
 #. js-lingui-explicit-id
-#: ../server/src/auth.ts:367
+#: ../server/src/auth.ts:368
 msgid "Link di conferma non valido o scaduto"
 msgstr "Invalid or expired confirmation link"
 
 #. js-lingui-explicit-id
-#: ../server/src/auth.ts:377
+#: ../server/src/auth.ts:378
 msgid "Devi accedere per confermare l'email"
 msgstr "You must log in to confirm your email"
 
 #. js-lingui-explicit-id
-#: ../server/src/auth.ts:390
+#: ../server/src/auth.ts:391
 msgid "Devi accedere per cambiare nome utente"
 msgstr "You must log in to change your username"
 
 #. js-lingui-explicit-id
-#: ../server/src/auth.ts:412
+#: ../server/src/auth.ts:413
 msgid "Devi accedere per scegliere l'avatar"
 msgstr "You must log in to choose an avatar"
 
 #. js-lingui-explicit-id
-#: ../server/src/auth.ts:416
+#: ../server/src/auth.ts:417
 msgid "Avatar sconosciuto"
 msgstr "Unknown avatar"
 
 #. js-lingui-explicit-id
-#: ../server/src/auth.ts:418
+#: ../server/src/auth.ts:419
 msgid "Avatar non ancora sbloccato"
 msgstr "Avatar not unlocked yet"
 
 #. js-lingui-explicit-id
-#: ../server/src/auth.ts:430
+#: ../server/src/auth.ts:431
 msgid "Devi accedere per personalizzare il profilo"
 msgstr "You need to log in to customize your profile"
 
 #. js-lingui-explicit-id
-#: ../server/src/auth.ts:435
+#: ../server/src/auth.ts:436
 msgid "Titolo sconosciuto"
 msgstr "Unknown title"
 
 #. js-lingui-explicit-id
-#: ../server/src/auth.ts:435
+#: ../server/src/auth.ts:436
 msgid "Cornice sconosciuta"
 msgstr "Unknown frame"
 
 #. js-lingui-explicit-id
-#: ../server/src/auth.ts:437
+#: ../server/src/auth.ts:438
 msgid "Raggiungi il livello {level} per sbloccarlo"
 msgstr "Reach level {level} to unlock it"
 
 #. js-lingui-explicit-id
-#: ../server/src/auth.ts:449
+#: ../server/src/auth.ts:450
 msgid "Devi accedere per salvare la lingua"
 msgstr "You must log in to save the language"
 
 #. js-lingui-explicit-id
-#: ../server/src/auth.ts:451
+#: ../server/src/auth.ts:452
 msgid "Lingua non supportata"
 msgstr "Language not supported"
 
 #. js-lingui-explicit-id
-#: ../server/src/auth.ts:466
+#: ../server/src/auth.ts:467
 msgid "Servizio non disponibile, riprova"
 msgstr "Service unavailable, try again"
 

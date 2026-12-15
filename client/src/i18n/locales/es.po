@@ -8,160 +8,160 @@ msgstr ""
 "Language: es\n"
 
 #. js-lingui-explicit-id
-#: ../server/src/auth.ts:90
+#: ../server/src/auth.ts:91
 msgid "Il nome utente deve avere 3-20 caratteri tra lettere, numeri e _"
 msgstr "El nombre de usuario debe tener 3-20 caracteres entre letras, números y _"
 
 #. js-lingui-explicit-id
-#: ../server/src/auth.ts:97
+#: ../server/src/auth.ts:98
 msgid "Email non valida"
 msgstr "Correo electrónico no válido"
 
 #. js-lingui-explicit-id
-#: ../server/src/auth.ts:104
+#: ../server/src/auth.ts:105
 msgid "La password deve avere almeno 8 caratteri"
 msgstr "La contraseña debe tener al menos 8 caracteres"
 
 #. js-lingui-explicit-id
-#: ../server/src/auth.ts:105
+#: ../server/src/auth.ts:106
 msgid "Password troppo lunga"
 msgstr "Contraseña demasiado larga"
 
 #. js-lingui-explicit-id
-#: ../server/src/auth.ts:176
-#: ../server/src/auth.ts:188
+#: ../server/src/auth.ts:177
+#: ../server/src/auth.ts:189
 msgid "Token mancante"
 msgstr "Falta el token"
 
 #. js-lingui-explicit-id
-#: ../server/src/auth.ts:191
+#: ../server/src/auth.ts:192
 msgid "Hai già un account: esci prima di crearne un altro"
 msgstr "Ya tienes una cuenta: cierra sesión antes de crear otra"
 
 #. js-lingui-explicit-id
-#: ../server/src/auth.ts:195
+#: ../server/src/auth.ts:196
 msgid "Ricarica la pagina e riprova"
 msgstr "Recarga la página e inténtalo de nuevo"
 
 #. js-lingui-explicit-id
-#: ../server/src/auth.ts:197
+#: ../server/src/auth.ts:198
 msgid "Troppe registrazioni: riprova più tardi"
 msgstr "Demasiados registros: inténtalo más tarde"
 
 #. js-lingui-explicit-id
-#: ../server/src/auth.ts:200
-#: ../server/src/auth.ts:396
-#: ../server/src/auth.ts:402
+#: ../server/src/auth.ts:201
+#: ../server/src/auth.ts:397
+#: ../server/src/auth.ts:403
 msgid "Nome utente già in uso"
 msgstr "Nombre de usuario ya en uso"
 
 #. js-lingui-explicit-id
-#: ../server/src/auth.ts:201
+#: ../server/src/auth.ts:202
 msgid "Email già registrata"
 msgstr "Correo electrónico ya registrado"
 
 #. js-lingui-explicit-id
-#: ../server/src/auth.ts:212
+#: ../server/src/auth.ts:213
 msgid "Nome utente o email già in uso"
 msgstr "Nombre de usuario o correo ya en uso"
 
 #. js-lingui-explicit-id
-#: ../server/src/auth.ts:223
+#: ../server/src/auth.ts:224
 msgid "Inserisci nome utente o email e password"
 msgstr "Introduce nombre de usuario o correo y contraseña"
 
 #. js-lingui-explicit-id
-#: ../server/src/auth.ts:229
-#: ../server/src/auth.ts:300
-#: ../server/src/auth.ts:314
-#: ../server/src/auth.ts:363
+#: ../server/src/auth.ts:230
+#: ../server/src/auth.ts:301
+#: ../server/src/auth.ts:315
+#: ../server/src/auth.ts:364
 msgid "Troppi tentativi: riprova tra qualche minuto"
 msgstr "Demasiados intentos: inténtalo dentro de unos minutos"
 
 #. js-lingui-explicit-id
-#: ../server/src/auth.ts:237
+#: ../server/src/auth.ts:238
 msgid "Credenziali non valide"
 msgstr "Credenciales no válidas"
 
 #. js-lingui-explicit-id
-#: ../server/src/auth.ts:272
+#: ../server/src/auth.ts:273
 msgid "Inserisci nome utente o email"
 msgstr "Escribe tu nombre de usuario o correo"
 
 #. js-lingui-explicit-id
-#: ../server/src/auth.ts:274
-#: ../server/src/auth.ts:379
+#: ../server/src/auth.ts:275
+#: ../server/src/auth.ts:380
 msgid "Troppe richieste: riprova tra qualche minuto"
 msgstr "Demasiadas solicitudes: vuelve a intentarlo en unos minutos"
 
 #. js-lingui-explicit-id
-#: ../server/src/auth.ts:310
-#: ../server/src/auth.ts:320
+#: ../server/src/auth.ts:311
+#: ../server/src/auth.ts:321
 msgid "Link non valido o scaduto: chiedine uno nuovo"
 msgstr "Enlace no válido o caducado: pide uno nuevo"
 
 #. js-lingui-explicit-id
-#: ../server/src/auth.ts:367
+#: ../server/src/auth.ts:368
 msgid "Link di conferma non valido o scaduto"
 msgstr "Enlace de confirmación no válido o caducado"
 
 #. js-lingui-explicit-id
-#: ../server/src/auth.ts:377
+#: ../server/src/auth.ts:378
 msgid "Devi accedere per confermare l'email"
 msgstr "Debes iniciar sesión para confirmar el correo"
 
 #. js-lingui-explicit-id
-#: ../server/src/auth.ts:390
+#: ../server/src/auth.ts:391
 msgid "Devi accedere per cambiare nome utente"
 msgstr "Debes iniciar sesión para cambiar el nombre de usuario"
 
 #. js-lingui-explicit-id
-#: ../server/src/auth.ts:412
+#: ../server/src/auth.ts:413
 msgid "Devi accedere per scegliere l'avatar"
 msgstr "Debes iniciar sesión para elegir el avatar"
 
 #. js-lingui-explicit-id
-#: ../server/src/auth.ts:416
+#: ../server/src/auth.ts:417
 msgid "Avatar sconosciuto"
 msgstr "Avatar desconocido"
 
 #. js-lingui-explicit-id
-#: ../server/src/auth.ts:418
+#: ../server/src/auth.ts:419
 msgid "Avatar non ancora sbloccato"
 msgstr "Avatar aún no desbloqueado"
 
 #. js-lingui-explicit-id
-#: ../server/src/auth.ts:430
+#: ../server/src/auth.ts:431
 msgid "Devi accedere per personalizzare il profilo"
 msgstr "Tienes que iniciar sesión para personalizar el perfil"
 
 #. js-lingui-explicit-id
-#: ../server/src/auth.ts:435
+#: ../server/src/auth.ts:436
 msgid "Titolo sconosciuto"
 msgstr "Título desconocido"
 
 #. js-lingui-explicit-id
-#: ../server/src/auth.ts:435
+#: ../server/src/auth.ts:436
 msgid "Cornice sconosciuta"
 msgstr "Marco desconocido"
 
 #. js-lingui-explicit-id
-#: ../server/src/auth.ts:437
+#: ../server/src/auth.ts:438
 msgid "Raggiungi il livello {level} per sbloccarlo"
 msgstr "Alcanza el nivel {level} para desbloquearlo"
 
 #. js-lingui-explicit-id
-#: ../server/src/auth.ts:449
+#: ../server/src/auth.ts:450
 msgid "Devi accedere per salvare la lingua"
 msgstr "Debes iniciar sesión para guardar el idioma"
 
 #. js-lingui-explicit-id
-#: ../server/src/auth.ts:451
+#: ../server/src/auth.ts:452
 msgid "Lingua non supportata"
 msgstr "Idioma no admitido"
 
 #. js-lingui-explicit-id
-#: ../server/src/auth.ts:466
+#: ../server/src/auth.ts:467
 msgid "Servizio non disponibile, riprova"
 msgstr "Servicio no disponible, inténtalo de nuevo"
 
