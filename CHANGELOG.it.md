@@ -14,6 +14,9 @@ e questo progetto segue il [Versionamento Semantico](https://semver.org/lang/it/
 - **Gioco dell'Oca**: da 2 a 4 giocatori online o sullo stesso
   dispositivo, o 1 contro 1 contro il computer, in corsa verso la
   casella 63 tra oche, scale, pozzo, prigione e scheletro.
+- **Sudoku 1 contro 1 online**: due giocatori riempiono la stessa griglia
+  insieme, ogni casella va a chi la trova per primo e vince chi ne trova di
+  più; 5 errori a testa, e la partita dà punti come ogni partita online.
 - **Recupero password**: "Password dimenticata?" nella pagina di accesso
   manda per email un link, valido 30 minuti, per scegliere una nuova
   password.
