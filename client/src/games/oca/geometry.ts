@@ -49,8 +49,18 @@ function roundRectPoint(hw: number, hh: number, r: number, s: number): Pt {
 
 const perimeter = (hw: number, hh: number, r: number) => 4 * (hw - r) + 4 * (hh - r) + 2 * Math.PI * r;
 
-/** Half sizes and radius of the turn at `turns` (0 = outer edge of the track's center line). */
+/** Part of each turn (its end, down the left side) where the track moves in to the next turn. */
+const SHIFT = 0.14;
+
+/**
+ * Half sizes and radius of the turn at `turns` (0 = outer edge of the track's
+ * center line). The turns are concentric, with straight sides: the track
+ * moves inward only at the end of each turn, so the board isn't skewed.
+ */
 function turnShape(turns: number) {
+  const whole = Math.floor(turns);
+  const k = Math.max(0, (turns - whole - (1 - SHIFT)) / SHIFT);
+  turns = whole + k * k * (3 - 2 * k);
   const inset = MARGIN + BAND / 2 + STEP * turns;
   const hw = OCA_W / 2 - inset;
   const hh = OCA_H / 2 - inset;
