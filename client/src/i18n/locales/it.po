@@ -2520,7 +2520,7 @@ msgstr "Continua"
 #: src/games/briscola/BriscolaTable.tsx:69
 #: src/games/kaboo/KabooTable.tsx:205
 #: src/games/ludo/LudoTable.tsx:66
-#: src/games/oca/OcaTable.tsx:82
+#: src/games/oca/OcaTable.tsx:80
 #: src/games/scartino/ScartinoTable.tsx:103
 #: src/games/tris/TrisLocal.tsx:66
 msgid "Hai vinto!"
@@ -3029,8 +3029,8 @@ msgstr "Inizia"
 #: src/games/ludo/LudoTable.tsx:90
 #: src/games/memory/MemoryLocal.tsx:83
 #: src/games/oca/OcaLocal.tsx:50
-#: src/games/oca/OcaTable.tsx:117
-#: src/games/oca/OcaTable.tsx:127
+#: src/games/oca/OcaTable.tsx:115
+#: src/games/oca/OcaTable.tsx:125
 #: src/games/rps/RpsLocal.tsx:78
 #: src/games/rubamazzo/RubamazzoLocal.tsx:69
 #: src/games/rubamazzo/RubamazzoTable.tsx:49
@@ -3539,7 +3539,7 @@ msgstr "Avete vinto!"
 
 #: src/games/briscola/BriscolaTable.tsx:70
 #: src/games/ludo/LudoTable.tsx:66
-#: src/games/oca/OcaTable.tsx:82
+#: src/games/oca/OcaTable.tsx:80
 #: src/games/scartino/ScartinoTable.tsx:103
 #: src/games/tris/TrisLocal.tsx:66
 msgid "Vince {name}!"
@@ -3561,7 +3561,7 @@ msgstr "{name} prende"
 #: src/games/farkle/FarkleTable.tsx:127
 #: src/games/kaboo/KabooTable.tsx:214
 #: src/games/ludo/LudoTable.tsx:76
-#: src/games/oca/OcaTable.tsx:93
+#: src/games/oca/OcaTable.tsx:91
 #: src/games/rubamazzo/RubamazzoTable.tsx:133
 #: src/games/scartino/ScartinoTable.tsx:114
 #: src/games/tris/TrisOnline.tsx:32
@@ -3575,7 +3575,7 @@ msgstr "{name}: gioca una carta"
 #: src/games/briscola/BriscolaTable.tsx:97
 #: src/games/kaboo/KabooTable.tsx:271
 #: src/games/ludo/LudoTable.tsx:90
-#: src/games/oca/OcaTable.tsx:127
+#: src/games/oca/OcaTable.tsx:125
 #: src/games/scartino/ScartinoTable.tsx:157
 #: src/games/tris/TrisOnline.tsx:21
 msgid "(tu)"
@@ -4226,7 +4226,7 @@ msgid "Tempo scaduto: {who} perde i punti del turno"
 msgstr "Tempo scaduto: {who} perde i punti del turno"
 
 #: src/games/farkle/FarkleTable.tsx:119
-#: src/games/oca/OcaTable.tsx:84
+#: src/games/oca/OcaTable.tsx:82
 msgid "I dadi rotolano…"
 msgstr "I dadi rotolano…"
 
@@ -4769,7 +4769,6 @@ msgid "Muovi in diagonale, cattura le pedine avversarie e fai dama."
 msgstr "Muovi in diagonale, cattura le pedine avversarie e fai dama."
 
 #: src/games/index.ts:340
-#: src/games/oca/OcaTable.tsx:150
 msgid "Gioco dell'Oca"
 msgstr "Gioco dell'Oca"
 
@@ -5590,54 +5589,54 @@ msgstr "Gli effetti valgono anche quando ci arrivi con un'oca o rimbalzando."
 msgid "Vince chi arriva per primo esattamente sulla casella {goal}. Non ci sono punti: conta solo arrivare."
 msgstr "Vince chi arriva per primo esattamente sulla casella {goal}. Non ci sono punti: conta solo arrivare."
 
-#: src/games/oca/OcaTable.tsx:58
+#: src/games/oca/OcaTable.tsx:56
 msgid "Troppo lungo: rimbalza indietro dall'arrivo"
 msgstr "Troppo lungo: rimbalza indietro dall'arrivo"
 
-#: src/games/oca/OcaTable.tsx:59
+#: src/games/oca/OcaTable.tsx:57
 msgid "Arrivo!"
 msgstr "Arrivo!"
 
-#: src/games/oca/OcaTable.tsx:61
+#: src/games/oca/OcaTable.tsx:59
 msgid "{square}: {name} è libero"
 msgstr "{square}: {name} è libero"
 
-#: src/games/oca/OcaTable.tsx:87
-#: src/games/oca/OcaTable.tsx:100
+#: src/games/oca/OcaTable.tsx:85
+#: src/games/oca/OcaTable.tsx:98
 msgid "Hai fatto {total}"
 msgstr "Hai fatto {total}"
 
-#: src/games/oca/OcaTable.tsx:87
-#: src/games/oca/OcaTable.tsx:100
+#: src/games/oca/OcaTable.tsx:85
+#: src/games/oca/OcaTable.tsx:98
 msgid "{name} ha fatto {total}"
 msgstr "{name} ha fatto {total}"
 
-#: src/games/oca/OcaTable.tsx:90
+#: src/games/oca/OcaTable.tsx:88
 msgid "Tocca a te: lancia i dadi"
 msgstr "Tocca a te: lancia i dadi"
 
-#: src/games/oca/OcaTable.tsx:92
+#: src/games/oca/OcaTable.tsx:90
 msgid "{name}: lancia i dadi"
 msgstr "{name}: lancia i dadi"
 
-#: src/games/oca/OcaTable.tsx:102
+#: src/games/oca/OcaTable.tsx:100
 #: src/games/scartino/ScartinoTable.tsx:68
 msgid "{name} salta il turno"
 msgstr "{name} salta il turno"
 
-#: src/games/oca/OcaTable.tsx:129
+#: src/games/oca/OcaTable.tsx:127
 msgid "Turni da saltare"
 msgstr "Turni da saltare"
 
-#: src/games/oca/OcaTable.tsx:143
+#: src/games/oca/OcaTable.tsx:141
 msgid "Lancia i dadi"
 msgstr "Lancia i dadi"
 
-#: src/games/oca/OcaTable.tsx:143
+#: src/games/oca/OcaTable.tsx:141
 msgid "Dadi: {a} e {b}"
 msgstr "Dadi: {a} e {b}"
 
-#: src/games/oca/OcaTable.tsx:148
+#: src/games/oca/OcaTable.tsx:146
 msgid "Tocca i dadi per lanciarli"
 msgstr "Tocca i dadi per lanciarli"
 

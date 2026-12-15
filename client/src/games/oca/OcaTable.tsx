@@ -3,10 +3,8 @@ import { type OcaEffect, type OcaMove, type OcaState, type PlayerId } from '@ver
 import { Bird, Hourglass, PartyPopper } from 'lucide-react';
 import { useEffect, useState, type ReactNode } from 'react';
 import { playSound } from '../../audio';
-import { RulesButton } from '../../components/RulesButton';
 import { TurnBanner } from '../../components/TurnBanner';
 import { OcaBoard, ocaSquareLabel, useOcaAnimation } from './OcaBoard';
-import { OcaRules } from './OcaRules';
 
 interface Props {
   state: OcaState;
@@ -147,7 +145,6 @@ export function OcaTable({ state, name, controls, you, onMove, onBusy }: Props) 
             </button>
             <span className={`oca-roll-hint ${canRoll ? '' : 'off'}`}>{t`Tocca i dadi per lanciarli`}</span>
           </div>
-          <RulesButton Rules={OcaRules} title={t`Gioco dell'Oca`} />
         </div>
       </div>
       <TurnBanner
