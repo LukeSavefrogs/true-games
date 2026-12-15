@@ -22,6 +22,12 @@ e questo progetto segue il [Versionamento Semantico](https://semver.org/lang/it/
 - **L'Impiccato**: scegli la tastiera sullo schermo, in ordine alfabetico
   o QWERTY come quella del computer; la scelta viene ricordata.
 
+### Corretto
+
+- **Rubamazzo**: il tavolo ha sempre spazio per due file di carte, così
+  non si allunga più quando arriva la quinta carta; una fila sola sta al
+  centro.
+
 ## [0.5.0] - 2026-12-15
 
 ### Aggiunto

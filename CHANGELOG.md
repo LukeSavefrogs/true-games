@@ -21,6 +21,12 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - **Hangman**: choose the on-screen keyboard, in alphabetical order or
   QWERTY like a computer keyboard; the choice is remembered.
 
+### Fixed
+
+- **Rubamazzo**: the table always has room for two rows of cards, so it
+  no longer grows when the fifth card arrives; a single row sits in the
+  middle.
+
 ## [0.5.0] - 2026-12-15
 
 ### Added

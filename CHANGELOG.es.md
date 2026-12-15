@@ -22,6 +22,12 @@ y este proyecto sigue el [Versionado Semántico](https://semver.org/lang/es/spec
 - **El ahorcado**: elige el teclado en pantalla, en orden alfabético o
   QWERTY como el del ordenador; la elección se recuerda.
 
+### Corregido
+
+- **Rubamazzo**: la mesa siempre tiene espacio para dos filas de cartas,
+  así que ya no crece cuando llega la quinta carta; una sola fila queda en
+  el centro.
+
 ## [0.5.0] - 2026-12-15
 
 ### Añadido
