@@ -17,17 +17,21 @@ import {
   msg,
   ONLINE_ADDED_AT,
   SOLO_MAX_SECONDS,
+  SOLO_RULES,
   type Account,
   type CatalogPrefs,
   type GameId,
   type Lang,
   type LeaderboardRow,
+  type MyRecord,
   type MissionStatus,
   type Outcome,
   type PlayerId,
   type PlayerStats,
   type SoloResult,
   type Progress,
+  type RecordRow,
+  type SoloResultGameId,
   type StatLine,
   type UserCard,
   type UserHit,
@@ -248,6 +252,80 @@ export async function leaderboard(gameId: string | null, limit = 50, only?: stri
   // The level comes from all the player's points, also in a game's ranking.
   const totals = gameId === null ? new Map(rows.map((r) => [r.playerId, r.points])) : await totalPoints(rows.map((r) => r.playerId));
   return rows.map((r) => ({ ...r, level: levelFor(totals.get(r.playerId) ?? r.points) }));
+}
+
+/**
+ * Best single-player results of `gameId` at `level`, one per player: the
+ * highest score or the shortest won game (SOLO_RULES' `record`), ties to
+ * whoever got there first. Like the leaderboard, registered players only,
+ * or just `only`; `mine` is `me`'s record, also a guest's.
+ */
+export async function soloRecords(
+  gameId: SoloResultGameId,
+  level: string | null,
+  me: PlayerId,
+  limit = 50,
+  only?: string[],
+): Promise<{ rows: RecordRow[]; mine: MyRecord | null }> {
+  const byScore = SOLO_RULES[gameId].record === 'score';
+  const column = byScore ? soloResults.score : soloResults.seconds;
+  const games = and(
+    eq(soloResults.gameId, gameId),
+    level === null ? sql`${soloResults.level} IS NULL` : eq(soloResults.level, level),
+    // A score counts in any game; a time only in a won one.
+    byScore ? undefined : eq(soloResults.won, true),
+  );
+  const pick = (expr: SQL) => (byScore ? sql<number>`MAX(${expr})` : sql<number>`MIN(${expr})`);
+  const best = db
+    .select({ playerId: soloResults.playerId, value: pick(sql`${column}`).as('value') })
+    .from(soloResults)
+    .where(games)
+    .groupBy(soloResults.playerId)
+    .as('best');
+  const better = (value: number) => (byScore ? sql`${best.value} > ${value}` : sql`${best.value} < ${value}`);
+
+  let rows: Omit<RecordRow, 'level'>[] = [];
+  if (only?.length !== 0) {
+    const firstAt = sql<string>`MIN(${soloResults.playedAt})`;
+    rows = await db
+      .select({ playerId: users.id, name: users.username, avatar: users.avatar, title: users.title, frame: users.frame, value: best.value, playedAt: firstAt })
+      .from(best)
+      .innerJoin(users, eq(users.id, best.playerId))
+      // The games that reached the record, for when it was first reached.
+      .innerJoin(soloResults, and(eq(soloResults.playerId, best.playerId), games, sql`${column} = ${best.value}`))
+      .where(only ? inArray(users.id, only) : undefined)
+      .groupBy(users.id, users.username, users.avatar, users.title, users.frame, sql`${best.value}`)
+      .orderBy(byScore ? desc(best.value) : asc(best.value), asc(firstAt), asc(users.username))
+      .limit(limit);
+    rows = rows.map((r) => ({ ...r, value: Number(r.value) }));
+  }
+
+  const [own] = await db
+    .select({ value: pick(sql`${column}`).mapWith(Number), playedAt: sql<string | null>`MIN(${soloResults.playedAt})` })
+    .from(soloResults)
+    .where(and(games, eq(soloResults.playerId, me)));
+  let mine: MyRecord | null = null;
+  if (own && own.value !== null && Number.isFinite(own.value)) {
+    // When it was first reached, not the first game at this level.
+    const [first] = await db
+      .select({ at: sql<string>`MIN(${soloResults.playedAt})` })
+      .from(soloResults)
+      .where(and(games, eq(soloResults.playerId, me), eq(column, own.value)));
+    let rank: number | null = null;
+    if (await accountById(me)) {
+      // Ties share the place; ranked among accounts, as the rows.
+      const [ahead] = await db
+        .select({ n: count() })
+        .from(best)
+        .innerJoin(users, eq(users.id, best.playerId))
+        .where(and(better(own.value), only ? inArray(users.id, only) : undefined));
+      rank = (ahead?.n ?? 0) + 1;
+    }
+    mine = { value: own.value, playedAt: first?.at ?? own.playedAt ?? '', rank };
+  }
+
+  const totals = await totalPoints(rows.map((r) => r.playerId));
+  return { rows: rows.map((r) => ({ ...r, level: levelFor(totals.get(r.playerId) ?? 0) })), mine };
 }
 
 export async function playerStats(id: PlayerId): Promise<PlayerStats> {
