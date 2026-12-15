@@ -16,6 +16,9 @@ y este proyecto sigue el [Versionado Semántico](https://semver.org/lang/es/spec
   por turno opcional. Online el ordenador puede ocupar los puestos libres
   (sin puntos). Las cartas se arrastran para ordenar la mano, bajar,
   añadir o descartar, y tocando los descartes se descarta la carta elegida.
+- **Catálogo de juegos**: busca los juegos por título (incluso con algún
+  error de escritura) y fíltralos por número de jugadores (1 para los
+  juegos individuales, hasta 6).
 
 ## [0.5.0] - 2026-12-15
 

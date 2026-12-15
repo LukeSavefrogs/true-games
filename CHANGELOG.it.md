@@ -16,6 +16,9 @@ e questo progetto segue il [Versionamento Semantico](https://semver.org/lang/it/
   turno facoltativo. Online il computer può occupare i posti liberi
   (senza punti). Le carte si trascinano per ordinare la mano, calare,
   attaccare o scartare, e toccando gli scarti si scarta la carta scelta.
+- **Catalogo dei giochi**: cerca i giochi per titolo (anche con qualche
+  errore di battitura) e filtrali per numero di giocatori (1 per i giochi
+  in singolo, fino a 6).
 
 ## [0.5.0] - 2026-12-15
 

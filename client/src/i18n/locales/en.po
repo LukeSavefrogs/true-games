@@ -8545,7 +8545,7 @@ msgstr "This game mode doesn't exist, or the link is wrong."
 
 #: src/marathon/MarathonLocal.tsx:90
 #: src/marathon/MarathonPage.tsx:56
-#: src/pages/Home.tsx:73
+#: src/pages/Home.tsx:114
 #: src/pages/RoomPage.tsx:164
 msgid "Maratona"
 msgstr "Marathon"
@@ -9034,43 +9034,70 @@ msgstr "Watch the game on this screen, without playing"
 msgid "Guarda"
 msgstr "Watch"
 
-#: src/pages/Home.tsx:18
+#: src/pages/Home.tsx:20
 msgid "Più recenti"
 msgstr "Newest"
 
-#: src/pages/Home.tsx:19
+#: src/pages/Home.tsx:21
 msgid "Ordine alfabetico"
 msgstr "Alphabetical"
 
-#: src/pages/Home.tsx:20
+#: src/pages/Home.tsx:22
 msgid "Più giocati"
 msgstr "Most played"
 
-#: src/pages/Home.tsx:68
+#: src/pages/Home.tsx:109
 msgid "A cosa giochiamo?"
 msgstr "What shall we play?"
 
-#: src/pages/Home.tsx:94
+#: src/pages/Home.tsx:124
+#: src/pages/Home.tsx:125
+msgid "Cerca un gioco"
+msgstr "Search for a game"
+
+#: src/pages/Home.tsx:132
+msgid "Numero di giocatori"
+msgstr "Number of players"
+
+#: src/pages/Home.tsx:139
+#: src/pages/LeaderboardPage.tsx:74
+#: src/pages/RecordsBoard.tsx:86
+msgid "Tutti"
+msgstr "All"
+
+#: src/pages/Home.tsx:147
+msgid "{n, plural, one {# giocatore} other {# giocatori}}"
+msgstr "{n, plural, one {# player} other {# players}}"
+
+#: src/pages/Home.tsx:159
+msgid "Nessun gioco trovato."
+msgstr "No games found."
+
+#: src/pages/Home.tsx:168
+msgid "Mostra tutti i giochi"
+msgstr "Show all games"
+
+#: src/pages/Home.tsx:189
 msgid "Togli {game} dai preferiti"
 msgstr "Remove {game} from favourites"
 
-#: src/pages/Home.tsx:95
+#: src/pages/Home.tsx:190
 msgid "Aggiungi {game} ai preferiti"
 msgstr "Add {game} to favourites"
 
-#: src/pages/Home.tsx:97
+#: src/pages/Home.tsx:192
 msgid "Togli dai preferiti"
 msgstr "Remove from favourites"
 
-#: src/pages/Home.tsx:97
+#: src/pages/Home.tsx:192
 msgid "Aggiungi ai preferiti"
 msgstr "Add to favourites"
 
-#: src/pages/Home.tsx:107
+#: src/pages/Home.tsx:203
 msgid "Prossimamente"
 msgstr "Coming soon"
 
-#: src/pages/Home.tsx:108
+#: src/pages/Home.tsx:204
 msgid "Altri giochi in arrivo"
 msgstr "More games on the way"
 
@@ -9094,11 +9121,6 @@ msgstr "to join it: the points you already scored on this device stay yours."
 #: src/pages/RecordsBoard.tsx:108
 msgid "Qui ti confronti solo con i tuoi amici."
 msgstr "Here you compare yourself with your friends only."
-
-#: src/pages/LeaderboardPage.tsx:74
-#: src/pages/RecordsBoard.tsx:86
-msgid "Tutti"
-msgstr "All"
 
 #: src/pages/LeaderboardPage.tsx:81
 msgid "Nessuna partita online ancora. Sii il primo!"
