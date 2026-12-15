@@ -20,9 +20,11 @@
 
 .sudoku-bar {
   display: flex; align-items: center; flex-wrap: wrap; gap: 0.4rem 1rem; width: 100%;
-  margin-bottom: 0; padding: 0.4rem 0.9rem; font-size: 0.95rem;
+  padding: 0.4rem 0.9rem; font-size: 0.95rem;
 }
 .sudoku-bar .with-icon { gap: 0.3rem; }
+/* Over the margin of `.card`, whatever order the stylesheets load in. */
+.sudoku-area .sudoku-bar { margin-bottom: 0; }
 .sudoku-level { font-weight: 700; }
 .sudoku-mistakes.some { color: var(--bad); }
 .sudoku-time { margin-left: auto; font-variant-numeric: tabular-nums; }
