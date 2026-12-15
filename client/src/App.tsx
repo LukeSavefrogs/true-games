@@ -2,6 +2,7 @@ import { t } from '@lingui/core/macro';
 import { useEffect, useRef } from 'react';
 import { Link, Navigate, NavLink, Route, Routes, useLocation, useParams } from 'react-router';
 import { Trophy } from 'lucide-react';
+import { ErrorBoundary } from 'react-error-boundary';
 import { AccountMenu } from './components/AccountMenu';
 import { ActiveGameBanner } from './components/ActiveGameBanner';
 import { MuteButton } from './components/AudioSettings';
@@ -24,6 +25,7 @@ import { VerifyEmailPage } from './pages/VerifyEmailPage';
 import { WatchPage } from './pages/WatchPage';
 import { WelcomePage } from './pages/WelcomePage';
 import { AutoUpdate } from './components/AutoUpdate';
+import { CrashFallback, NotFoundPage } from './components/ErrorState';
 import { LoadingScreen } from './components/LoadingScreen';
 import { useSessionLoading } from './net/session';
 
@@ -32,6 +34,7 @@ export function App() {
   // Renders the whole site again when the language changes.
   useLang();
   const loading = useSessionLoading();
+  const { pathname } = useLocation();
   return (
     <>
       {loading && <LoadingScreen />}
@@ -52,28 +55,32 @@ export function App() {
         <InviteToasts />
         <main>
           <ActiveGameBanner />
-          <Routes>
-            <Route path="/" element={<WelcomePage />} />
-            <Route path="/games" element={<Home />} />
-            <Route path="/leaderboard" element={<LeaderboardPage />} />
-            <Route path="/account" element={<AccountPage />} />
-            <Route path="/reset-password" element={<ResetPasswordPage />} />
-            <Route path="/verify-email" element={<VerifyEmailPage />} />
-            <Route path="/friends" element={<FriendsPage />} />
-            <Route path="/changelog" element={<ChangelogPage />} />
-            <Route path="/game/:gameId" element={<GamePage />} />
-            <Route path="/game/:gameId/:mode" element={<LocalPage />} />
-            <Route path="/marathon" element={<MarathonPage />} />
-            <Route path="/marathon/local/:length" element={<MarathonLocal />} />
-            <Route path="/room/:code" element={<RoomPage />} />
-            <Route path="/watch/:code" element={<WatchPage />} />
-            {/* Old Italian URLs, for links already shared */}
-            <Route path="/classifica" element={<Navigate to="/leaderboard" replace />} />
-            <Route path="/gioco/:gameId" element={<Redirect to="/game/:gameId" />} />
-            <Route path="/gioco/:gameId/:mode" element={<Redirect to="/game/:gameId/:mode" rename={{ locale: 'local' }} />} />
-            <Route path="/stanza/:code" element={<Redirect to="/room/:code" />} />
-            <Route path="*" element={<p>{t`Pagina non trovata.`}</p>} />
-          </Routes>
+          {/* A page that crashes shows an error with a way out, instead of blanking the whole app;
+              moving to another page clears it. */}
+          <ErrorBoundary FallbackComponent={CrashFallback} resetKeys={[pathname]}>
+            <Routes>
+              <Route path="/" element={<WelcomePage />} />
+              <Route path="/games" element={<Home />} />
+              <Route path="/leaderboard" element={<LeaderboardPage />} />
+              <Route path="/account" element={<AccountPage />} />
+              <Route path="/reset-password" element={<ResetPasswordPage />} />
+              <Route path="/verify-email" element={<VerifyEmailPage />} />
+              <Route path="/friends" element={<FriendsPage />} />
+              <Route path="/changelog" element={<ChangelogPage />} />
+              <Route path="/game/:gameId" element={<GamePage />} />
+              <Route path="/game/:gameId/:mode" element={<LocalPage />} />
+              <Route path="/marathon" element={<MarathonPage />} />
+              <Route path="/marathon/local/:length" element={<MarathonLocal />} />
+              <Route path="/room/:code" element={<RoomPage />} />
+              <Route path="/watch/:code" element={<WatchPage />} />
+              {/* Old Italian URLs, for links already shared */}
+              <Route path="/classifica" element={<Navigate to="/leaderboard" replace />} />
+              <Route path="/gioco/:gameId" element={<Redirect to="/game/:gameId" />} />
+              <Route path="/gioco/:gameId/:mode" element={<Redirect to="/game/:gameId/:mode" rename={{ locale: 'local' }} />} />
+              <Route path="/stanza/:code" element={<Redirect to="/room/:code" />} />
+              <Route path="*" element={<NotFoundPage />} />
+            </Routes>
+          </ErrorBoundary>
         </main>
       </div>
     </>

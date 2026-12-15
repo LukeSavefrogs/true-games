@@ -2291,15 +2291,11 @@ msgstr "Diamante"
 msgid "Cosmo"
 msgstr "Cosmos"
 
-#: src/App.tsx:44
-#: src/App.tsx:45
+#: src/App.tsx:47
+#: src/App.tsx:48
 #: src/pages/LeaderboardPage.tsx:47
 msgid "Classifica"
 msgstr "Clasificación"
-
-#: src/App.tsx:75
-msgid "Pagina non trovata."
-msgstr "Página no encontrada."
 
 #: src/components/AccountMenu.tsx:35
 msgid "Ospite"
@@ -2478,7 +2474,7 @@ msgstr "Detalles"
 
 #: src/components/EndScreen.tsx:94
 #: src/games/2048/Local2048.tsx:220
-#: src/marathon/MarathonLocal.tsx:145
+#: src/marathon/MarathonLocal.tsx:153
 msgid "Torna ai giochi"
 msgstr "Volver a los juegos"
 
@@ -2491,6 +2487,44 @@ msgstr "{0, plural, one {¡Gana {names}!} other {¡Ganan {names}!}}"
 msgid "Continua la maratona"
 msgstr "Continuar el maratón"
 
+#: src/components/ErrorState.tsx:40
+#: src/components/SuspendedGuard.tsx:56
+#: src/pages/RoomPage.tsx:96
+#: src/pages/RoomPage.tsx:106
+msgid "Torna indietro"
+msgstr "Volver"
+
+#: src/components/ErrorState.tsx:48
+#: src/components/ErrorState.tsx:79
+#: src/pages/RoomPage.tsx:96
+#: src/pages/VerifyEmailPage.tsx:41
+msgid "Vai ai giochi"
+msgstr "Ir a los juegos"
+
+#: src/components/ErrorState.tsx:57
+msgid "Pagina non trovata"
+msgstr "Página no encontrada"
+
+#: src/components/ErrorState.tsx:58
+msgid "Il link potrebbe essere sbagliato, o la pagina non esiste più."
+msgstr "Puede que el enlace esté mal o que la página ya no exista."
+
+#: src/components/ErrorState.tsx:72
+msgid "Qualcosa è andato storto"
+msgstr "Algo ha salido mal"
+
+#: src/components/ErrorState.tsx:73
+msgid "Si è verificato un errore imprevisto. Riprova, o torna alla lista dei giochi."
+msgstr "Se ha producido un error inesperado. Vuelve a intentarlo o vuelve a la lista de juegos."
+
+#: src/components/ErrorState.tsx:76
+msgid "Riprova"
+msgstr "Reintentar"
+
+#: src/components/ErrorState.tsx:83
+msgid "Dettagli tecnici"
+msgstr "Detalles técnicos"
+
 #: src/components/GameOptionsForm.tsx:18
 #: src/components/RulesButton.tsx:19
 #: src/components/RulesButton.tsx:23
@@ -2502,7 +2536,7 @@ msgid "Installa TRUESAVE per aprirlo come un'app, anche a schermo intero."
 msgstr "Instala TRUESAVE para abrirlo como una app, incluso a pantalla completa."
 
 #: src/components/InstallBanner.tsx:17
-#: src/pages/RoomPage.tsx:169
+#: src/pages/RoomPage.tsx:177
 msgid "Condividi"
 msgstr "Compartir"
 
@@ -2580,7 +2614,7 @@ msgid "Continua a giocare"
 msgstr "Seguir jugando"
 
 #: src/components/LeaveGameDialog.tsx:48
-#: src/pages/RoomPage.tsx:151
+#: src/pages/RoomPage.tsx:159
 msgid "Esci"
 msgstr "Salir"
 
@@ -2865,11 +2899,6 @@ msgstr "{0, plural, one {La de {wonGames} ya la has ganado y cuenta como ganada.
 #: src/components/SuspendedGuard.tsx:48
 msgid "{0, plural, one {Quella di {lostGames} conta come persa.} other {Quelle di {lostGames} contano come perse.}}"
 msgstr "{0, plural, one {La de {lostGames} cuenta como perdida.} other {Las de {lostGames} cuentan como perdidas.}}"
-
-#: src/components/SuspendedGuard.tsx:56
-#: src/pages/RoomPage.tsx:98
-msgid "Torna indietro"
-msgstr "Volver"
 
 #: src/components/SuspendedGuard.tsx:59
 msgid "Gioca comunque"
@@ -3387,7 +3416,7 @@ msgid "Hai capito tutto! Se una mossa non ti convince, Annulla mossa la toglie (
 msgstr "¡Lo has entendido todo! Si un movimiento no te convence, Deshacer jugada lo quita (solo el último). La partida termina cuando la cuadrícula está llena y ya no se puede fusionar nada."
 
 #: src/games/2048/Tutorial2048.tsx:158
-#: src/pages/GamePage.tsx:20
+#: src/pages/GamePage.tsx:22
 msgid "Gioca"
 msgstr "Jugar"
 
@@ -3887,8 +3916,8 @@ msgstr "Compañero"
 #: src/games/scopa/ScopaLocal.tsx:75
 #: src/games/tris/TrisLocal.tsx:23
 #: src/games/tris/TrisLocal.tsx:23
-#: src/marathon/MarathonLocal.tsx:52
-#: src/marathon/MarathonLocal.tsx:52
+#: src/marathon/MarathonLocal.tsx:60
+#: src/marathon/MarathonLocal.tsx:60
 msgid "Giocatore {n}"
 msgstr "Jugador {n}"
 
@@ -4033,7 +4062,7 @@ msgid "{name} prende"
 msgstr "{name} se lleva la baza"
 
 #: src/games/briscola/BriscolaTable.tsx:101
-#: src/games/farkle/FarkleTable.tsx:127
+#: src/games/farkle/FarkleTable.tsx:132
 #: src/games/habanero/HabaneroTable.tsx:210
 #: src/games/kaboo/KabooTable.tsx:214
 #: src/games/ludo/LudoTable.tsx:77
@@ -4946,128 +4975,128 @@ msgstr "Cuando un jugador alcanza o supera la meta, todos los demás tienen un �
 msgid "Alla fine vince chi ha più punti in banca. Se in testa ci sono più giocatori a pari punti vincono insieme; se sono tutti pari è parità."
 msgstr "Al final gana quien tenga más puntos guardados. Si varios jugadores empatan en cabeza ganan juntos; si empatan todos es empate."
 
-#: src/games/farkle/FarkleTable.tsx:98
+#: src/games/farkle/FarkleTable.tsx:103
 msgid "Farkle! Nessuna combinazione: perdi {p} punti del turno"
 msgstr "¡Farkle! Ninguna combinación: pierdes {p} puntos del turno"
 
-#: src/games/farkle/FarkleTable.tsx:99
+#: src/games/farkle/FarkleTable.tsx:104
 msgid "Farkle! {who} perde {p} punti del turno"
 msgstr "¡Farkle! {who} pierde {p} puntos del turno"
 
-#: src/games/farkle/FarkleTable.tsx:105
+#: src/games/farkle/FarkleTable.tsx:110
 msgid "Hot Dice! Tutti e 6 i dadi hanno fatto punti: si rilanciano tutti"
 msgstr "¡Hot Dice! Los 6 dados han puntuado: se vuelven a tirar todos"
 
-#: src/games/farkle/FarkleTable.tsx:109
+#: src/games/farkle/FarkleTable.tsx:114
 msgid "Hai messo in banca {p} punti"
 msgstr "Has guardado {p} puntos"
 
-#: src/games/farkle/FarkleTable.tsx:109
+#: src/games/farkle/FarkleTable.tsx:114
 msgid "{who} mette in banca {p} punti"
 msgstr "{who} guarda {p} puntos"
 
-#: src/games/farkle/FarkleTable.tsx:112
+#: src/games/farkle/FarkleTable.tsx:117
 msgid "Tempo scaduto: {who} mette in banca {p} punti"
 msgstr "Tiempo agotado: {who} guarda {p} puntos"
 
-#: src/games/farkle/FarkleTable.tsx:113
+#: src/games/farkle/FarkleTable.tsx:118
 msgid "Tempo scaduto: {who} perde i punti del turno"
 msgstr "Tiempo agotado: {who} pierde los puntos del turno"
 
-#: src/games/farkle/FarkleTable.tsx:119
+#: src/games/farkle/FarkleTable.tsx:124
 #: src/games/oca/OcaTable.tsx:82
 msgid "I dadi rotolano…"
 msgstr "Los dados ruedan…"
 
-#: src/games/farkle/FarkleTable.tsx:121
+#: src/games/farkle/FarkleTable.tsx:126
 msgid "tira i dadi"
 msgstr "tira los dados"
 
-#: src/games/farkle/FarkleTable.tsx:121
+#: src/games/farkle/FarkleTable.tsx:126
 msgid "scegli i dadi da mettere da parte"
 msgstr "elige los dados que apartar"
 
-#: src/games/farkle/FarkleTable.tsx:124
+#: src/games/farkle/FarkleTable.tsx:129
 #: src/games/ludo/LudoTable.tsx:74
 msgid "Tocca a te: {action}"
 msgstr "Te toca: {action}"
 
-#: src/games/farkle/FarkleTable.tsx:126
+#: src/games/farkle/FarkleTable.tsx:131
 #: src/games/ludo/LudoTable.tsx:76
 msgid "{name}: {action}"
 msgstr "{name}: {action}"
 
-#: src/games/farkle/FarkleTable.tsx:150
+#: src/games/farkle/FarkleTable.tsx:155
 msgid "Traguardo!"
 msgstr "¡Meta!"
 
-#: src/games/farkle/FarkleTable.tsx:156
+#: src/games/farkle/FarkleTable.tsx:161
 msgid "Traguardo: {target} punti · per entrare servono {entry} punti in un turno"
 msgstr "Meta: {target} puntos · para entrar hacen falta {entry} puntos en un turno"
 
-#: src/games/farkle/FarkleTable.tsx:157
+#: src/games/farkle/FarkleTable.tsx:162
 msgid "Traguardo: {target} punti"
 msgstr "Meta: {target} puntos"
 
-#: src/games/farkle/FarkleTable.tsx:162
+#: src/games/farkle/FarkleTable.tsx:167
 msgid "Turno finale: {name} ha raggiunto il traguardo, gli altri hanno un ultimo turno"
 msgstr "Ronda final: {name} ha alcanzado la meta, los demás tienen un último turno"
 
-#: src/games/farkle/FarkleTable.tsx:168
+#: src/games/farkle/FarkleTable.tsx:173
 msgid "Tempo per la scelta"
 msgstr "Tiempo para elegir"
 
-#: src/games/farkle/FarkleTable.tsx:177
+#: src/games/farkle/FarkleTable.tsx:182
 msgid "Dadi messi da parte"
 msgstr "Dados apartados"
 
-#: src/games/farkle/FarkleTable.tsx:179
+#: src/games/farkle/FarkleTable.tsx:184
 msgid "Punti del turno"
 msgstr "Puntos del turno"
 
-#: src/games/farkle/FarkleTable.tsx:197
+#: src/games/farkle/FarkleTable.tsx:206
 msgid "Tira i dadi"
 msgstr "Tira los dados"
 
-#: src/games/farkle/FarkleTable.tsx:197
+#: src/games/farkle/FarkleTable.tsx:206
 msgid "I dadi aspettano il lancio"
 msgstr "Los dados esperan la tirada"
 
-#: src/games/farkle/FarkleTable.tsx:197
+#: src/games/farkle/FarkleTable.tsx:206
 msgid "Farkle: {dice}"
 msgstr "Farkle: {dice}"
 
-#: src/games/farkle/FarkleTable.tsx:204
+#: src/games/farkle/FarkleTable.tsx:213
 msgid "Tocca i dadi per tirarli"
 msgstr "Toca los dados para tirarlos"
 
-#: src/games/farkle/FarkleTable.tsx:227
+#: src/games/farkle/FarkleTable.tsx:237
 msgid "Tocca i dadi che fanno punti per metterli da parte"
 msgstr "Toca los dados que puntúan para apartarlos"
 
-#: src/games/farkle/FarkleTable.tsx:230
+#: src/games/farkle/FarkleTable.tsx:239
 msgid "Selezionati: +{p} · turno: {total}"
 msgstr "Seleccionados: +{p} · turno: {total}"
 
-#: src/games/farkle/FarkleTable.tsx:231
+#: src/games/farkle/FarkleTable.tsx:240
 msgid "Ogni dado messo da parte deve fare punti"
 msgstr "Cada dado apartado debe puntuar"
 
-#: src/games/farkle/FarkleTable.tsx:240
-msgid "Hot Dice: rilancia 6 dadi"
-msgstr "Hot Dice: tira 6 dados"
+#: src/games/farkle/FarkleTable.tsx:246
+msgid "Per entrare in gioco servono almeno {entry} punti in un turno"
+msgstr "Para entrar en juego necesitas al menos {entry} puntos en un turno"
 
-#: src/games/farkle/FarkleTable.tsx:241
+#: src/games/farkle/FarkleTable.tsx:255
+msgid "Rilancia"
+msgstr "Volver a tirar"
+
+#: src/games/farkle/FarkleTable.tsx:255
 msgid "{left, plural, one {Rilancia # dado} other {Rilancia # dadi}}"
 msgstr "{left, plural, one {Tira # dado} other {Tira # dados}}"
 
-#: src/games/farkle/FarkleTable.tsx:244
-msgid "Metti in banca {p}"
-msgstr "Guardar {p}"
-
-#: src/games/farkle/FarkleTable.tsx:251
-msgid "Per entrare in gioco servono almeno {entry} punti in un turno"
-msgstr "Para entrar en juego necesitas al menos {entry} puntos en un turno"
+#: src/games/farkle/FarkleTable.tsx:258
+msgid "Metti in banca"
+msgstr "Guardar"
 
 #: src/games/forza4/Forza4Board.tsx:7
 #: src/games/scartino/ScartinoCard.tsx:9
@@ -7103,7 +7132,7 @@ msgid "Vince {name} con {n} carte!"
 msgstr "¡Gana {name} con {n} cartas!"
 
 #: src/games/rubamazzo/RubamazzoTable.tsx:152
-#: src/pages/RoomPage.tsx:187
+#: src/pages/RoomPage.tsx:195
 msgid "tu"
 msgstr "tú"
 
@@ -8441,44 +8470,49 @@ msgstr "Tres líneas ganadoras: horizontal, vertical y diagonal."
 msgid "Se la griglia si riempie senza nessuna fila, la partita finisce in pareggio."
 msgstr "Si la cuadrícula se llena sin ninguna línea, la partida acaba en empate."
 
-#: src/marathon/MarathonLocal.tsx:38
-#: src/pages/LocalPage.tsx:16
-msgid "Modalità non disponibile."
-msgstr "Modo no disponible."
+#: src/marathon/MarathonLocal.tsx:42
+#: src/pages/LocalPage.tsx:20
+msgid "Modalità non disponibile"
+msgstr "Modo no disponible"
 
-#: src/marathon/MarathonLocal.tsx:82
+#: src/marathon/MarathonLocal.tsx:42
+#: src/pages/LocalPage.tsx:20
+msgid "Questa modalità di gioco non esiste, o il link è sbagliato."
+msgstr "Este modo de juego no existe o el enlace está mal."
+
+#: src/marathon/MarathonLocal.tsx:90
 #: src/marathon/MarathonPage.tsx:56
 #: src/pages/Home.tsx:73
-#: src/pages/RoomPage.tsx:155
+#: src/pages/RoomPage.tsx:163
 msgid "Maratona"
 msgstr "Maratón"
 
-#: src/marathon/MarathonLocal.tsx:113
-#: src/marathon/MarathonLocal.tsx:149
+#: src/marathon/MarathonLocal.tsx:121
+#: src/marathon/MarathonLocal.tsx:157
 msgid "Sullo stesso dispositivo le partite non assegnano punti né bonus."
 msgstr "En el mismo dispositivo las partidas no dan puntos ni bonificación."
 
-#: src/marathon/MarathonLocal.tsx:127
+#: src/marathon/MarathonLocal.tsx:135
 #: src/marathon/MarathonRoom.tsx:182
 msgid "{name} vince la maratona!"
 msgstr "¡{name} gana el maratón!"
 
-#: src/marathon/MarathonLocal.tsx:127
+#: src/marathon/MarathonLocal.tsx:135
 #: src/marathon/MarathonRoom.tsx:182
 msgid "Maratona in parità"
 msgstr "Maratón empatado"
 
-#: src/marathon/MarathonLocal.tsx:135
+#: src/marathon/MarathonLocal.tsx:143
 #: src/marathon/MarathonRoom.tsx:198
 msgid "Nuova maratona"
 msgstr "Nuevo maratón"
 
-#: src/marathon/MarathonLocal.tsx:140
+#: src/marathon/MarathonLocal.tsx:148
 #: src/marathon/MarathonRoom.tsx:168
 msgid "Prossima partita: {game}"
 msgstr "Siguiente partida: {game}"
 
-#: src/marathon/MarathonLocal.tsx:140
+#: src/marathon/MarathonLocal.tsx:148
 #: src/marathon/MarathonRoom.tsx:124
 msgid "Inizia con {game}"
 msgstr "Empezar con {game}"
@@ -8517,44 +8551,44 @@ msgid "Online ogni partita dà i suoi punti, e chi vince la maratona guadagna un
 msgstr "En línea cada partida da sus puntos, y quien gana el maratón obtiene una bonificación: +{bonus3} con 3 juegos, +{bonus5} con 5, si las partidas duran de media al menos un minuto."
 
 #: src/marathon/MarathonPage.tsx:80
-#: src/pages/GamePage.tsx:75
+#: src/pages/GamePage.tsx:83
 msgid "Gioca offline"
 msgstr "Jugar sin conexión"
 
 #: src/marathon/MarathonPage.tsx:82
-#: src/pages/GamePage.tsx:18
+#: src/pages/GamePage.tsx:20
 msgid "Sullo stesso dispositivo"
 msgstr "En el mismo dispositivo"
 
 #: src/marathon/MarathonPage.tsx:88
-#: src/pages/GamePage.tsx:107
+#: src/pages/GamePage.tsx:115
 msgid "Gioca online"
 msgstr "Jugar en línea"
 
 #. placeholder {0}: account.username
 #: src/marathon/MarathonPage.tsx:92
-#: src/pages/GamePage.tsx:114
+#: src/pages/GamePage.tsx:122
 msgid "Giochi come <0>{0}</0>"
 msgstr "Juegas como <0>{0}</0>"
 
 #: src/marathon/MarathonPage.tsx:96
-#: src/pages/GamePage.tsx:118
+#: src/pages/GamePage.tsx:126
 msgid "Il tuo nome"
 msgstr "Tu nombre"
 
 #: src/marathon/MarathonPage.tsx:101
-#: src/pages/GamePage.tsx:123
+#: src/pages/GamePage.tsx:131
 msgid "Crea una stanza"
 msgstr "Crear una sala"
 
 #: src/marathon/MarathonPage.tsx:105
-#: src/pages/GamePage.tsx:127
+#: src/pages/GamePage.tsx:135
 #: src/pages/WatchPage.tsx:128
 msgid "CODICE"
 msgstr "CÓDIGO"
 
 #: src/marathon/MarathonPage.tsx:112
-#: src/pages/GamePage.tsx:134
+#: src/pages/GamePage.tsx:142
 msgid "Entra"
 msgstr "Entrar"
 
@@ -8896,39 +8930,43 @@ msgstr "¿Quieres eliminar a {name} de tus amigos?"
 msgid "Richieste inviate"
 msgstr "Solicitudes enviadas"
 
-#: src/pages/GamePage.tsx:19
+#: src/pages/GamePage.tsx:21
 msgid "Contro il computer"
 msgstr "Contra el ordenador"
 
-#: src/pages/GamePage.tsx:39
-msgid "Gioco non trovato."
-msgstr "Juego no encontrado."
+#: src/pages/GamePage.tsx:43
+msgid "Gioco non trovato"
+msgstr "Juego no encontrado"
 
-#: src/pages/GamePage.tsx:75
+#: src/pages/GamePage.tsx:43
+msgid "Questo gioco non esiste, o il link è sbagliato."
+msgstr "Este juego no existe o el enlace está mal."
+
+#: src/pages/GamePage.tsx:83
 msgid "Gioca da solo"
 msgstr "Jugar solo"
 
-#: src/pages/GamePage.tsx:82
+#: src/pages/GamePage.tsx:90
 msgid "Da solo"
 msgstr "Solo"
 
-#: src/pages/GamePage.tsx:94
+#: src/pages/GamePage.tsx:102
 msgid "Da solo: le partite non assegnano punti in classifica e contano solo per le missioni in singolo."
 msgstr "Solo: las partidas no dan puntos en la clasificación y solo cuentan para las misiones individuales."
 
-#: src/pages/GamePage.tsx:99
+#: src/pages/GamePage.tsx:107
 msgid "Gioco per un giocatore: le partite non assegnano punti, che si guadagnano solo con le missioni."
 msgstr "Juego para un jugador: las partidas no dan puntos, que se ganan solo con las misiones."
 
-#: src/pages/GamePage.tsx:110
+#: src/pages/GamePage.tsx:118
 msgid "Le partite online assegnano punti in base alla durata: vittoria da {winMin} a {winMax}, pareggio da {drawMin} a {drawMax}, sconfitta fino a {lossMax}."
 msgstr "Las partidas en línea dan puntos según su duración: victoria de {winMin} a {winMax}, empate de {drawMin} a {drawMax}, derrota hasta {lossMax}."
 
-#: src/pages/GamePage.tsx:139
+#: src/pages/GamePage.tsx:147
 msgid "Guarda la partita su questo schermo, senza giocare"
 msgstr "Mira la partida en esta pantalla, sin jugar"
 
-#: src/pages/GamePage.tsx:143
+#: src/pages/GamePage.tsx:151
 #: src/pages/WatchPage.tsx:133
 msgid "Guarda"
 msgstr "Mirar"
@@ -9112,75 +9150,75 @@ msgstr "Guardar e iniciar sesión"
 msgid "Gli altri dispositivi collegati all'account verranno disconnessi."
 msgstr "Los demás dispositivos conectados a la cuenta cerrarán sesión."
 
-#: src/pages/RoomPage.tsx:33
+#: src/pages/RoomPage.tsx:35
 msgid "Entra nella stanza"
 msgstr "Entrar en la sala"
 
-#: src/pages/RoomPage.tsx:83
+#: src/pages/RoomPage.tsx:85
 msgid "Gioca con me! Stanza {code}"
 msgstr "¡Juega conmigo! Sala {code}"
 
-#: src/pages/RoomPage.tsx:94
-msgid "Connessione alla stanza…"
-msgstr "Conectando a la sala…"
-
-#: src/pages/RoomPage.tsx:96
+#: src/pages/RoomPage.tsx:97
 msgid "Cambia nome"
 msgstr "Cambiar nombre"
 
-#: src/pages/RoomPage.tsx:125
+#: src/pages/RoomPage.tsx:105
+msgid "Connessione alla stanza…"
+msgstr "Conectando a la sala…"
+
+#: src/pages/RoomPage.tsx:133
 msgid "{pts, plural, one {+# punto} other {+# punti}}"
 msgstr "{pts, plural, one {+# punto} other {+# puntos}}"
 
 #. placeholder {0}: w.length
-#: src/pages/RoomPage.tsx:130
+#: src/pages/RoomPage.tsx:138
 msgid "{0, plural, one {Ha vinto {names}} other {Hanno vinto {names}}}"
 msgstr "{0, plural, one {Ha ganado {names}} other {Han ganado {names}}}"
 
-#: src/pages/RoomPage.tsx:142
+#: src/pages/RoomPage.tsx:150
 msgid "Non ci sono più abbastanza giocatori per la rivincita."
 msgstr "Ya no hay suficientes jugadores para la revancha."
 
-#: src/pages/RoomPage.tsx:166
+#: src/pages/RoomPage.tsx:174
 msgid "Apri lo schermo spettatore"
 msgstr "Abrir la pantalla de espectador"
 
-#: src/pages/RoomPage.tsx:175
+#: src/pages/RoomPage.tsx:183
 msgid "Aggiornamento del server: la partita riprende tra poco…"
 msgstr "Actualización del servidor: la partida se reanuda en breve…"
 
-#: src/pages/RoomPage.tsx:177
+#: src/pages/RoomPage.tsx:185
 msgid "Connessione persa, riconnessione…"
 msgstr "Conexión perdida, reconectando…"
 
-#: src/pages/RoomPage.tsx:188
+#: src/pages/RoomPage.tsx:196
 #: src/pages/WatchPage.tsx:109
 msgid "Host"
 msgstr "Anfitrión"
 
-#: src/pages/RoomPage.tsx:189
+#: src/pages/RoomPage.tsx:197
 msgid "Squadra {n}"
 msgstr "Equipo {n}"
 
-#: src/pages/RoomPage.tsx:196
+#: src/pages/RoomPage.tsx:204
 msgid "In attesa…"
 msgstr "Esperando…"
 
 #. placeholder {0}: room.spectators
-#: src/pages/RoomPage.tsx:201
+#: src/pages/RoomPage.tsx:209
 msgid "{0, plural, one {# schermo spettatore} other {# schermi spettatore}}"
 msgstr "{0, plural, one {# pantalla de espectador} other {# pantallas de espectador}}"
 
-#: src/pages/RoomPage.tsx:224
+#: src/pages/RoomPage.tsx:232
 msgid "Inizia la partita"
 msgstr "Empezar la partida"
 
-#: src/pages/RoomPage.tsx:226
+#: src/pages/RoomPage.tsx:234
 #: src/pages/WatchPage.tsx:50
 msgid "In attesa che l'host avvii la partita…"
 msgstr "Esperando a que el anfitrión empiece la partida…"
 
-#: src/pages/RoomPage.tsx:230
+#: src/pages/RoomPage.tsx:238
 msgid "Condividi il codice <0>{code}</0> per invitare qualcuno."
 msgstr "Comparte el código <0>{code}</0> para invitar a alguien."
 
@@ -9195,10 +9233,6 @@ msgstr "Confirmar correo"
 #: src/pages/VerifyEmailPage.tsx:39
 msgid "Fatto! La tua email è confermata: potrai usarla per recuperare la password se la dimentichi."
 msgstr "¡Listo! Tu correo está confirmado: podrás usarlo para recuperar la contraseña si la olvidas."
-
-#: src/pages/VerifyEmailPage.tsx:41
-msgid "Vai ai giochi"
-msgstr "Ir a los juegos"
 
 #: src/pages/VerifyEmailPage.tsx:48
 msgid "Dal tuo profilo puoi chiedere un nuovo link di conferma."

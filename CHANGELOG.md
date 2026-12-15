@@ -18,6 +18,26 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   (Fasting, You Taste It, Peek in the Pot, Plating, Scrape the Bottom,
   Stir It Up, Steal an Ingredient and more), and Spit to cancel a card
   even outside your turn.
+
+### Changed
+
+- **Error pages**: "page not found", a missing game, mode or room, and
+  unexpected crashes now show a centered page with a drawing, a short
+  explanation and buttons to go back to the games, on phones and desktop.
+  A crash no longer blanks the whole app: the top bar stays and "Try
+  again" reloads just the page.
+
+### Fixed
+
+- **Farkle**: the table keeps the same size whether you roll the dice
+  or choose them, so the page no longer jumps when the buttons appear.
+  "Roll again" and "Bank" now sit side by side and stay visible, off
+  when it isn't your choice.
+
+## [0.4.0] - 2026-12-15
+
+### Added
+
 - **Scacchi** (chess): online, on one device or against the computer
   (three levels, no points), with the full rules, Bullet, Blitz or Rapid
   clocks and optional hints for the legal moves.
@@ -235,7 +255,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - **Rubamazzo**: the layout no longer jumps when the hand or table
   empties.
 
-[unreleased]: https://github.com/LukeSavefrogs/true-games/compare/v0.3.0...HEAD
+[unreleased]: https://github.com/LukeSavefrogs/true-games/compare/v0.4.0...HEAD
+[0.4.0]: https://github.com/LukeSavefrogs/true-games/compare/v0.3.0...v0.4.0
 [0.3.0]: https://github.com/LukeSavefrogs/true-games/compare/v0.2.0...v0.3.0
 [0.2.0]: https://github.com/LukeSavefrogs/true-games/compare/v0.1.0...v0.2.0
 [0.1.0]: https://github.com/LukeSavefrogs/true-games/releases/tag/v0.1.0
