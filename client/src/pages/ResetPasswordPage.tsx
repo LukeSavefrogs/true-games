@@ -1,18 +1,18 @@
 import { t } from '@lingui/core/macro';
 import { KeyRound } from 'lucide-react';
 import { useState, type FormEvent } from 'react';
-import { Link, useNavigate } from 'react-router';
+import { Link, useLocation, useNavigate } from 'react-router';
 import { PasswordInput } from '../components/PasswordInput';
 import { tError } from '../i18n';
 import { resetPassword } from '../net/account';
 
-/** Token of the emailed link: in the fragment, so it never reaches the server's logs. */
-const readToken = () => (/^#[A-Za-z0-9_-]{43}$/.test(location.hash) ? location.hash.slice(1) : null);
 
 /** Page opened from the password reset email: chooses a new password and logs in. */
 export function ResetPasswordPage() {
   const navigate = useNavigate();
-  const [token] = useState(readToken);
+  // Token of the emailed link: in the fragment, so it never reaches the server's logs.
+  const { hash } = useLocation();
+  const token = /^#[A-Za-z0-9_-]{43}$/.test(hash) ? hash.slice(1) : null;
   const [password, setPassword] = useState('');
   const [repeat, setRepeat] = useState('');
   const [busy, setBusy] = useState(false);
