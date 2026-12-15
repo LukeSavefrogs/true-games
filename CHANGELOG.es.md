@@ -40,11 +40,9 @@ y este proyecto sigue el [Versionado Semántico](https://semver.org/lang/es/spec
 - **Al mejor de 3** en Briscola y Rubamazzo: antes de la partida elige una
   mano única o un duelo que gana quien gane primero 2 manos (una mano
   empatada no cuenta).
-
-### Cambiado
-
 - **Ludo**: el dado está debajo del tablero, al alcance del pulgar, y
   muestra claramente cuándo puedes tocarlo para tirar.
+- **Farkle**: se tira tocando los dados, en lugar de un botón aparte.
 
 ## [0.3.0] - 2026-12-15
 
