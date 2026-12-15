@@ -47,6 +47,8 @@ y este proyecto sigue el [Versionado Semántico](https://semver.org/lang/es/spec
 - **Ludo**: el dado está debajo del tablero, al alcance del pulgar, y
   muestra claramente cuándo puedes tocarlo para tirar.
 - **Farkle**: se tira tocando los dados, en lugar de un botón aparte.
+- **Actualizaciones**: una nueva versión espera, hasta 30 minutos, a que
+  haya pocos jugadores en una partida.
 
 ## [0.3.0] - 2026-12-15
 
