@@ -11,6 +11,9 @@ e questo progetto segue il [Versionamento Semantico](https://semver.org/lang/it/
 
 ### Aggiunto
 
+- **Scacchi**: online, sullo stesso dispositivo o contro il computer
+  (tre livelli, senza punti), con tutte le regole, orologi Bullet, Blitz
+  o Rapid e il suggerimento facoltativo delle mosse valide.
 - **Gioco dell'Oca**: da 2 a 4 giocatori online o sullo stesso
   dispositivo, o 1 contro 1 contro il computer, in corsa verso la
   casella 63 tra oche, scale, pozzo, prigione e scheletro.

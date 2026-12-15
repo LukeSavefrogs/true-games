@@ -11,6 +11,9 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Added
 
+- **Scacchi** (chess): online, on one device or against the computer
+  (three levels, no points), with the full rules, Bullet, Blitz or Rapid
+  clocks and optional hints for the legal moves.
 - **Gioco dell'Oca** (Game of the Goose): 2 to 4 players online or on
   one device, or 1 vs 1 against the computer, racing to square 63 past
   geese, ladders, the well, the prison and the skeleton.

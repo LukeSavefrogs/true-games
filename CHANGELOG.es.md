@@ -11,6 +11,9 @@ y este proyecto sigue el [Versionado Semántico](https://semver.org/lang/es/spec
 
 ### Añadido
 
+- **Scacchi** (ajedrez): online, en el mismo dispositivo o contra el
+  ordenador (tres niveles, sin puntos), con todas las reglas, relojes
+  Bullet, Blitz o Rápidas y la sugerencia opcional de jugadas válidas.
 - **Gioco dell'Oca** (el Juego de la Oca): de 2 a 4 jugadores online o
   en un dispositivo, o 1 contra 1 contra el ordenador, en carrera hacia
   la casilla 63 entre ocas, escaleras, pozo, cárcel y calavera.
