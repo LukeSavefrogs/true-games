@@ -17,6 +17,9 @@ y este proyecto sigue el [Versionado Semántico](https://semver.org/lang/es/spec
 - **Confirmación del correo**: un correo de bienvenida al registrarse con
   un enlace para confirmar la dirección; el perfil muestra si está
   confirmada.
+- **Al mejor de 3** en Briscola y Rubamazzo: antes de la partida elige una
+  mano única o un duelo que gana quien gane primero 2 manos (una mano
+  empatada no cuenta).
 
 ## [0.3.0] - 2026-12-15
 

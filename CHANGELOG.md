@@ -15,6 +15,9 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   emails a link, valid for 30 minutes, to choose a new password.
 - **Email confirmation**: a welcome email at registration with a link to
   confirm the address; the profile shows whether it's confirmed.
+- **Best of 3** in Briscola and Rubamazzo: before the game choose a single
+  hand or a match won by the first to win 2 hands (a tied hand doesn't
+  count).
 
 ## [0.3.0] - 2026-12-15
 

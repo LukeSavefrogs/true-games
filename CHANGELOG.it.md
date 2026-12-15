@@ -16,6 +16,9 @@ e questo progetto segue il [Versionamento Semantico](https://semver.org/lang/it/
   password.
 - **Conferma email**: un'email di benvenuto alla registrazione con un link
   per confermare l'indirizzo; il profilo mostra se è confermato.
+- **Al meglio di 3** in Briscola e Rubamazzo: prima della partita scegli
+  una mano secca o una sfida vinta da chi vince per primo 2 mani (una
+  mano pari non conta).
 
 ## [0.3.0] - 2026-12-15
 
