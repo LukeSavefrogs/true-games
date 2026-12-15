@@ -1,8 +1,8 @@
 # Email
 
-[English](emails.md) · **Italiano** · [Español](emails.es.md)
+[English](../en/emails.md) · **Italiano** · [Español](../es/emails.md)
 
-Il server invia tre email: il recupero password (`reset`), l'email di benvenuto con il link per confermare l'indirizzo (`welcome`) e il link di conferma inviato di nuovo dal profilo (`confirm`). Vedi [Account](../README.it.md#account) per come funzionano recupero e conferma.
+Il server invia tre email: il recupero password (`reset`), l'email di benvenuto con il link per confermare l'indirizzo (`welcome`) e il link di conferma inviato di nuovo dal profilo (`confirm`). Vedi [Account](../../README.it.md#account) per come funzionano recupero e conferma.
 
 ## Vedere le email in sviluppo
 
