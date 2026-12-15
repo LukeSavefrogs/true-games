@@ -15,6 +15,14 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   emails a link, valid for 30 minutes, to choose a new password.
 - **Email confirmation**: a welcome email at registration with a link to
   confirm the address; the profile shows whether it's confirmed.
+- **Records by difficulty**: a new Record tab in the leaderboard ranks
+  the best results of Snake, Sudoku and Solitaire, one ranking per level,
+  among all players or just friends.
+
+### Changed
+
+- **Snake**: a record for each speed, shown before and during the game;
+  the old single record counts as Classic's.
 
 ## [0.3.0] - 2026-12-15
 

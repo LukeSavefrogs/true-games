@@ -16,6 +16,14 @@ e questo progetto segue il [Versionamento Semantico](https://semver.org/lang/it/
   password.
 - **Conferma email**: un'email di benvenuto alla registrazione con un link
   per confermare l'indirizzo; il profilo mostra se è confermato.
+- **Record per difficoltà**: una nuova scheda Record nella classifica
+  mette in fila i migliori risultati di Snake, Sudoku e Solitario, una
+  classifica per livello, tra tutti i giocatori o solo gli amici.
+
+### Modificato
+
+- **Snake**: un record per ogni velocità, mostrato prima e durante la
+  partita; il vecchio record unico vale come quello della Classica.
 
 ## [0.3.0] - 2026-12-15
 
