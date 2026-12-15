@@ -19,6 +19,8 @@ e questo progetto segue il [Versionamento Semantico](https://semver.org/lang/it/
 - **Catalogo dei giochi**: cerca i giochi per titolo (anche con qualche
   errore di battitura) e filtrali per numero di giocatori (1 per i giochi
   in singolo, fino a 6).
+- **L'Impiccato**: scegli la tastiera sullo schermo, in ordine alfabetico
+  o QWERTY come quella del computer; la scelta viene ricordata.
 
 ### Modificato
 

@@ -19,6 +19,8 @@ y este proyecto sigue el [Versionado Semántico](https://semver.org/lang/es/spec
 - **Catálogo de juegos**: busca los juegos por título (incluso con algún
   error de escritura) y fíltralos por número de jugadores (1 para los
   juegos individuales, hasta 6).
+- **El ahorcado**: elige el teclado en pantalla, en orden alfabético o
+  QWERTY como el del ordenador; la elección se recuerda.
 
 ### Cambiado
 

@@ -5892,23 +5892,39 @@ msgstr "Confirmar la palabra"
 msgid "Parola a caso"
 msgstr "Palabra al azar"
 
-#: src/games/hangman/HangmanParts.tsx:20
+#: src/games/hangman/HangmanParts.tsx:21
 msgid "Parola da indovinare"
 msgstr "Palabra por adivinar"
 
-#: src/games/hangman/HangmanParts.tsx:35
+#: src/games/hangman/HangmanParts.tsx:36
 msgid "La parola continua sotto"
 msgstr "La palabra sigue abajo"
 
-#: src/games/hangman/HangmanParts.tsx:113
+#: src/games/hangman/HangmanParts.tsx:120
 msgid "{l}, presente"
 msgstr "{l}, está"
 
-#: src/games/hangman/HangmanParts.tsx:113
+#: src/games/hangman/HangmanParts.tsx:120
 msgid "{l}, assente"
 msgstr "{l}, no está"
 
-#: src/games/hangman/HangmanParts.tsx:129
+#: src/games/hangman/HangmanParts.tsx:142
+msgid "Tastiera"
+msgstr "Teclado"
+
+#: src/games/hangman/HangmanParts.tsx:143
+msgid "Disposizione delle lettere"
+msgstr "Disposición de las letras"
+
+#: src/games/hangman/HangmanParts.tsx:150
+msgid "In ordine alfabetico"
+msgstr "En orden alfabético"
+
+#: src/games/hangman/HangmanParts.tsx:150
+msgid "Come la tastiera del computer"
+msgstr "Como el teclado del ordenador"
+
+#: src/games/hangman/HangmanParts.tsx:167
 msgid "Errori {misses} su {max}"
 msgstr "Errores {misses} de {max}"
 

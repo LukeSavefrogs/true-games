@@ -18,6 +18,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   and tapping the discard pile discards the chosen card.
 - **Game catalog**: search games by title (even with a few typos) and
   filter them by number of players (1 for single-player games, up to 6).
+- **Hangman**: choose the on-screen keyboard, in alphabetical order or
+  QWERTY like a computer keyboard; the choice is remembered.
 
 ### Changed
 
