@@ -32,6 +32,12 @@ y este proyecto sigue el [Versionado Semántico](https://semver.org/lang/es/spec
   quedan en el resultado, con su nombre aún en la mesa y la revancha
   bloqueada.
 
+### Corregido
+
+- **Rubamazzo**: la mesa siempre tiene espacio para dos filas de cartas,
+  así que ya no crece cuando llega la quinta carta; una sola fila queda en
+  el centro.
+
 ## [0.5.0] - 2026-12-15
 
 ### Añadido

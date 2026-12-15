@@ -31,6 +31,12 @@ e questo progetto segue il [Versionamento Semantico](https://semver.org/lang/it/
   giocatore esce dopo la partita, gli altri restano sul risultato, con il
   suo nome ancora sul tavolo e la rivincita bloccata.
 
+### Corretto
+
+- **Rubamazzo**: il tavolo ha sempre spazio per due file di carte, così
+  non si allunga più quando arriva la quinta carta; una fila sola sta al
+  centro.
+
 ## [0.5.0] - 2026-12-15
 
 ### Aggiunto

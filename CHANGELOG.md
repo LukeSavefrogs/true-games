@@ -30,6 +30,12 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   leaves after the game, the others stay on the result, with that player's
   name still on the table and the rematch disabled.
 
+### Fixed
+
+- **Rubamazzo**: the table always has room for two rows of cards, so it
+  no longer grows when the fifth card arrives; a single row sits in the
+  middle.
+
 ## [0.5.0] - 2026-12-15
 
 ### Added
