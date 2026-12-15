@@ -11,8 +11,9 @@ y este proyecto sigue el [Versionado Semántico](https://semver.org/lang/es/spec
 
 ### Añadido
 
-- **Catálogo de juegos**: busca los juegos por título y fíltralos por número
-  de jugadores (1 para los juegos individuales, hasta 6).
+- **Catálogo de juegos**: busca los juegos por título (incluso con algún
+  error de escritura) y fíltralos por número de jugadores (1 para los
+  juegos individuales, hasta 6).
 
 ## [0.5.0] - 2026-12-15
 
