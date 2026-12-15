@@ -113,7 +113,7 @@ h1, h2, .game-card strong, .outcome-text, .status, .turn-card, .watch-big { font
 .muted { color: var(--muted); }
 .hint { color: var(--muted); font-size: 0.85rem; margin: 0; }
 .error { color: var(--bad); }
-.email-notice { margin-bottom: 1rem; }
+.notice.email-notice { margin-bottom: 1rem; }
 .email-notice p { margin: 0; }
 .email-notice .btn { align-self: flex-start; }
 .email-verified { display: inline-flex; vertical-align: -2px; margin-left: 0.35rem; color: var(--ok); }
