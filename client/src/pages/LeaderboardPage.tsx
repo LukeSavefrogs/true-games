@@ -10,8 +10,9 @@ import { findGame, onlineGameList } from '../games';
 import { tError, tr } from '../i18n';
 import { useAccount } from '../net/account';
 import { request } from '../net/socket';
+import { RecordsBoard } from './RecordsBoard';
 
-type Tab = 'globale' | 'amici' | 'personale';
+type Tab = 'globale' | 'amici' | 'personale' | 'record';
 
 export function LeaderboardPage() {
   const account = useAccount();
@@ -23,6 +24,7 @@ export function LeaderboardPage() {
   const friends = tab === 'amici';
 
   useEffect(() => {
+    if (tab === 'record') return;
     let alive = true;
     (async () => {
       const [lb, me] = await Promise.all([
@@ -37,19 +39,20 @@ export function LeaderboardPage() {
     return () => {
       alive = false;
     };
-  }, [gameId, account, friends]);
+  }, [gameId, account, friends, tab]);
 
   return (
     <>
       <h1 className="with-icon">
         <Trophy size={30} /> {t`Classifica`}
       </h1>
-      <div className="segmented">
+      <div className="segmented leaderboard-tabs">
         <button className={tab === 'globale' ? 'active' : ''} onClick={() => setTab('globale')}>{t`Globale`}</button>
         <button className={tab === 'amici' ? 'active' : ''} onClick={() => setTab('amici')}>{t`Amici`}</button>
         <button className={tab === 'personale' ? 'active' : ''} onClick={() => setTab('personale')}>{t`Personale`}</button>
+        <button className={tab === 'record' ? 'active' : ''} onClick={() => setTab('record')}>{t`Record`}</button>
       </div>
-      {error && <p className="error">{error}</p>}
+      {error && tab !== 'record' && <p className="error">{error}</p>}
       {account === null && (
         <p className="muted">
           {t`In classifica ci sono solo i giocatori registrati.`} <Link to="/account">{t`Registrati`}</Link>{' '}
@@ -63,7 +66,9 @@ export function LeaderboardPage() {
         </p>
       )}
 
-      {tab !== 'personale' && (
+      {tab === 'record' && <RecordsBoard />}
+
+      {(tab === 'globale' || tab === 'amici') && (
         <>
           <div className="chips">
             <button className={gameId === null ? 'active' : ''} onClick={() => setGameId(null)}>{t`Tutti`}</button>

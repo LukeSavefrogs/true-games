@@ -95,6 +95,28 @@ export interface LeaderboardRow extends StatLine {
   level: number;
 }
 
+/** A player's best single-player game at one level (see SOLO_RULES' `record`). */
+export interface RecordRow {
+  playerId: PlayerId;
+  name: string;
+  avatar: string | null;
+  title: string | null;
+  frame: string | null;
+  /** Level from the player's total points, as in LeaderboardRow (not the game's difficulty). */
+  level: number;
+  /** The best score, or the shortest time (seconds) to win. */
+  value: number;
+  /** When it was first reached: UTC, `YYYY-MM-DD HH:MM:SS`. */
+  playedAt: string;
+}
+
+/** The current player's record, also a guest's; `rank` only for accounts. */
+export interface MyRecord {
+  value: number;
+  playedAt: string;
+  rank: number | null;
+}
+
 export interface PlayerStats {
   playerId: PlayerId;
   /** Points include the missions' bonus (`bonus`). */
@@ -172,6 +194,15 @@ export interface ClientToServer {
   'room:react': (p: { reaction: string }, ack: (r: Ack) => void) => void;
   /** With `friends`, only the player and their friends. */
   'stats:leaderboard': (p: { gameId: string | null; friends?: boolean }, ack: (r: Ack<{ rows: LeaderboardRow[] }>) => void) => void;
+  /**
+   * Best single-player results of one game at one level (`level` null for
+   * games without levels): accounts only, or with `friends` the player and
+   * their friends; `mine` is the current player's, if any.
+   */
+  'stats:records': (
+    p: { gameId: string; level: string | null; friends?: boolean },
+    ack: (r: Ack<{ rows: RecordRow[]; mine: MyRecord | null }>) => void,
+  ) => void;
   'stats:me': (ack: (r: Ack<{ stats: PlayerStats }>) => void) => void;
   /** Today's daily missions and the long-term ones, with their progress. */
   'missions:me': (ack: (r: Ack<{ missions: MissionStatus[] }>) => void) => void;
