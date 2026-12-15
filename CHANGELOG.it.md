@@ -9,6 +9,15 @@ e questo progetto segue il [Versionamento Semantico](https://semver.org/lang/it/
 
 ## [Unreleased]
 
+### Aggiunto
+
+- **Il Gioco del 15**: un nuovo rompicapo per un giocatore con tessere
+  pastello in un vassoio di legno. Tocca, trascina o fai scorrere le
+  tessere (o usa le frecce) per rimetterle in ordine da 1 a 15; ogni
+  mescolata si può risolvere. Tempo e mosse sempre visibili, i tuoi record,
+  la partita salvata da riprendere e le missioni in singolo, come
+  risolverlo in 80 mosse o in meno di un minuto.
+
 ### Modificato
 
 - **Pagine di errore**: "pagina non trovata", gioco, modalità o stanza
