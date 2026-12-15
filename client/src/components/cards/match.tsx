@@ -22,6 +22,10 @@ export function useHandSummary(key: string | null, showCurrent: boolean, over: b
   useEffect(() => {
     if (!over) setDetails(false);
   }, [over]);
+  // A new game (e.g. a rematch) starts with no hand played: forget the summaries seen, as its keys start over.
+  useEffect(() => {
+    if (key === null) setSeen(null);
+  }, [key]);
   useEndDetails(over && key !== null ? () => setDetails(true) : null);
   return {
     open: over ? details : key !== null && key !== seen,

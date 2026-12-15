@@ -2284,7 +2284,7 @@ msgstr "Challenge {name}"
 #: src/components/InviteToasts.tsx:58
 #: src/components/RoomInvites.tsx:44
 #: src/components/RulesButton.tsx:34
-#: src/components/cards/match.tsx:119
+#: src/components/cards/match.tsx:123
 #: src/games/domino/DominoTable.tsx:343
 #: src/games/scopa/ScopaTable.tsx:331
 #: src/games/snake/SnakeCollection.tsx:82
@@ -2525,7 +2525,7 @@ msgid "Come ti chiami?"
 msgstr "What's your name?"
 
 #: src/components/NameForm.tsx:18
-#: src/components/cards/match.tsx:119
+#: src/components/cards/match.tsx:123
 #: src/games/domino/DominoTable.tsx:343
 #: src/games/scopa/ScopaTable.tsx:331
 msgid "Continua"
@@ -2740,48 +2740,48 @@ msgstr "{name}'s turn"
 msgid "Tocca per chiudere"
 msgstr "Tap to close"
 
-#: src/components/cards/match.tsx:43
+#: src/components/cards/match.tsx:47
 msgid "Mano {round} · al meglio di 3"
 msgstr "Hand {round} · best of 3"
 
-#: src/components/cards/match.tsx:43
+#: src/components/cards/match.tsx:47
 msgid "Al meglio di 3"
 msgstr "Best of 3"
 
-#: src/components/cards/match.tsx:48
+#: src/components/cards/match.tsx:52
 msgid "Mani vinte: {n}"
 msgstr "Hands won: {n}"
 
-#: src/components/cards/match.tsx:73
-#: src/components/cards/match.tsx:75
+#: src/components/cards/match.tsx:77
+#: src/components/cards/match.tsx:79
 #: src/games/domino/DominoTable.tsx:308
 #: src/games/domino/DominoTable.tsx:310
 msgid "Fine mano {round}"
 msgstr "End of hand {round}"
 
-#: src/components/cards/match.tsx:75
+#: src/components/cards/match.tsx:79
 #: src/games/domino/DominoTable.tsx:310
 #: src/games/scopa/ScopaTable.tsx:303
 msgid "Fine partita"
 msgstr "Game over"
 
-#: src/components/cards/match.tsx:79
+#: src/components/cards/match.tsx:83
 msgid "Mano pari: non conta per nessuno."
 msgstr "Tied hand: it counts for nobody."
 
-#: src/components/cards/match.tsx:80
+#: src/components/cards/match.tsx:84
 msgid "Mano a {name}."
 msgstr "Hand to {name}."
 
-#: src/components/cards/match.tsx:97
+#: src/components/cards/match.tsx:101
 msgid "Mano {round}"
 msgstr "Hand {round}"
 
-#: src/components/cards/match.tsx:106
+#: src/components/cards/match.tsx:110
 msgid "Mani vinte"
 msgstr "Hands won"
 
-#: src/components/cards/match.tsx:116
+#: src/components/cards/match.tsx:120
 msgid "Vince la partita chi vince per primo {n} mani; una mano pari non conta."
 msgstr "The first to win {n} hands wins the game; a tied hand doesn't count."
 
