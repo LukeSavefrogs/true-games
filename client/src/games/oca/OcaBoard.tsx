@@ -228,7 +228,7 @@ export function OcaBoard({ state, shown, active, colorOf, labels }: Props) {
                 <text x={x} y={y + 0.5} className="oca-start">{t`Via`}</text>
               ) : Icon && special && special.kind !== 'scala' ? (
                 <>
-                  <Icon x={x - 7.5} y={y - 11} width="15" height="15" aria-hidden="true" />
+                  <Icon x={x - 7.5} y={y - 11} width="15" height="15" className="oca-icon" aria-hidden="true" />
                   <text x={x - 11} y={y - 9} className="oca-num small">{sq}</text>
                   {to !== null && <text x={x + 11} y={y - 9} className="oca-to">→{to}</text>}
                   <Caption x={x} y={y + 9.5} text={ocaCaption(special.kind)} />

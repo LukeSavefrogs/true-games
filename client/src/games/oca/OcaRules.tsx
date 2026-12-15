@@ -25,7 +25,7 @@ const squaresOf = (kind: OcaKind) =>
 function Tile({ icon: Icon, children }: { icon: ComponentType<SVGProps<SVGSVGElement>>; children: ReactNode }) {
   return (
     <li>
-      <Icon width={26} height={26} aria-hidden="true" />
+      <Icon width={26} height={26} className="oca-icon" aria-hidden="true" />
       <span>{children}</span>
     </li>
   );
