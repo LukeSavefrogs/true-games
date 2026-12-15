@@ -4767,7 +4767,7 @@ msgid "Muovi in diagonale, cattura le pedine avversarie e fai dama."
 msgstr "Move diagonally, capture the opponent's men and get crowned."
 
 #: src/games/index.ts:340
-#: src/games/oca/OcaTable.tsx:142
+#: src/games/oca/OcaTable.tsx:144
 msgid "Gioco dell'Oca"
 msgstr "Game of the Goose"
 
@@ -5595,15 +5595,15 @@ msgstr "{name} misses a turn"
 msgid "Turni da saltare"
 msgstr "Turns to miss"
 
-#: src/games/oca/OcaTable.tsx:136
+#: src/games/oca/OcaTable.tsx:137
 msgid "Lancia i dadi"
 msgstr "Roll the dice"
 
-#: src/games/oca/OcaTable.tsx:136
+#: src/games/oca/OcaTable.tsx:137
 msgid "Dadi: {a} e {b}"
 msgstr "Dice: {a} and {b}"
 
-#: src/games/oca/OcaTable.tsx:141
+#: src/games/oca/OcaTable.tsx:142
 msgid "Tocca i dadi per lanciarli"
 msgstr "Tap the dice to roll them"
 

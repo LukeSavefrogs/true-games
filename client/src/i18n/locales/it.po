@@ -4767,7 +4767,7 @@ msgid "Muovi in diagonale, cattura le pedine avversarie e fai dama."
 msgstr "Muovi in diagonale, cattura le pedine avversarie e fai dama."
 
 #: src/games/index.ts:340
-#: src/games/oca/OcaTable.tsx:142
+#: src/games/oca/OcaTable.tsx:144
 msgid "Gioco dell'Oca"
 msgstr "Gioco dell'Oca"
 
@@ -5595,15 +5595,15 @@ msgstr "{name} salta il turno"
 msgid "Turni da saltare"
 msgstr "Turni da saltare"
 
-#: src/games/oca/OcaTable.tsx:136
+#: src/games/oca/OcaTable.tsx:137
 msgid "Lancia i dadi"
 msgstr "Lancia i dadi"
 
-#: src/games/oca/OcaTable.tsx:136
+#: src/games/oca/OcaTable.tsx:137
 msgid "Dadi: {a} e {b}"
 msgstr "Dadi: {a} e {b}"
 
-#: src/games/oca/OcaTable.tsx:141
+#: src/games/oca/OcaTable.tsx:142
 msgid "Tocca i dadi per lanciarli"
 msgstr "Tocca i dadi per lanciarli"
 

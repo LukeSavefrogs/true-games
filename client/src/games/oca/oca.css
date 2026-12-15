@@ -87,7 +87,10 @@
 .oca-dice.ready .oca-die + .oca-die { animation-delay: 0.12s; }
 .oca-dice.ready:hover .oca-die { transform: translateY(-2px); }
 @keyframes oca-wiggle { 0%, 78%, 100% { transform: rotate(0); } 84% { transform: rotate(-9deg); } 91% { transform: rotate(9deg); } }
-.oca-roll-hint { font-size: 0.85rem; color: var(--muted); }
+.oca-dice-wrap { display: flex; flex-direction: column; align-items: center; gap: 0.1rem; }
+/* A quiet hint under the dice; its room is kept so nothing moves. */
+.oca-roll-hint { font-size: 0.72rem; color: var(--muted); opacity: 0.75; }
+.oca-roll-hint.off { visibility: hidden; }
 .oca-die {
   width: 54px; height: 54px; padding: 7px; border-radius: 11px; display: grid;
   grid-template-columns: repeat(3, 1fr); grid-template-rows: repeat(3, 1fr); place-items: center;
