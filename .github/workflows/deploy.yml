@@ -48,8 +48,17 @@ jobs:
           case "$MAX_USERS_PLAYING" in ''|*[!0-9]*) echo "::error::MAX_USERS_PLAYING must be a whole number, not \"$MAX_USERS_PLAYING\"."; exit 1 ;; esac
           for i in $(seq 1 30); do
             # The first request may wake the sleeping server (about a minute).
-            n=$(curl -fsS --retry 3 --max-time 120 "${APP_URL%/}/api/online" | jq -e .counts.inGame.total) || {
+            type=$(curl -fsS --retry 3 --max-time 120 -o online.json -w '%{content_type}' "${APP_URL%/}/api/online") || {
               echo "::error::The site didn't answer on /api/online: check APP_URL."
+              exit 1
+            }
+            # A version older than /api/online answers with the app's page: nothing to check yet.
+            case "$type" in text/html*)
+              echo "::warning::The running version has no /api/online yet: deploying without checking."
+              exit 0 ;;
+            esac
+            n=$(jq -e .counts.inGame.total online.json) || {
+              echo "::error::/api/online didn't answer with the counts: check APP_URL."
               exit 1
             }
             if [ "$n" -le "$MAX_USERS_PLAYING" ]; then
