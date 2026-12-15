@@ -3225,7 +3225,7 @@ msgid "Non in quella direzione: segui la freccia."
 msgstr "Not that way: follow the arrow."
 
 #: src/games/2048/Tutorial2048.tsx:148
-#: src/games/oca/OcaBoard.tsx:78
+#: src/games/oca/OcaBoard.tsx:81
 msgid "Avanti"
 msgstr "Next"
 
@@ -4229,7 +4229,7 @@ msgid "{n} tessere"
 msgstr "{n} tiles"
 
 #: src/games/domino/DominoTable.tsx:171
-#: src/games/oca/OcaBoard.tsx:90
+#: src/games/oca/OcaBoard.tsx:93
 msgid "Pozzo"
 msgstr "Boneyard"
 
@@ -5724,92 +5724,92 @@ msgstr "{0, plural, one {# pair} other {# pairs}}"
 msgid "Tempo per il turno"
 msgstr "Time for the turn"
 
-#: src/games/oca/OcaBoard.tsx:43
+#: src/games/oca/OcaBoard.tsx:46
 msgid "Partenza"
 msgstr "Start"
 
-#: src/games/oca/OcaBoard.tsx:44
-#: src/games/oca/OcaBoard.tsx:269
+#: src/games/oca/OcaBoard.tsx:47
+#: src/games/oca/OcaBoard.tsx:272
 msgid "Arrivo"
 msgstr "Finish"
 
-#: src/games/oca/OcaBoard.tsx:48
+#: src/games/oca/OcaBoard.tsx:51
 msgid "Oca: raddoppia il lancio"
 msgstr "Goose: double your roll"
 
-#: src/games/oca/OcaBoard.tsx:50
+#: src/games/oca/OcaBoard.tsx:53
 msgid "Ponte: vai alla casella {to}"
 msgstr "Bridge: go to square {to}"
 
-#: src/games/oca/OcaBoard.tsx:52
+#: src/games/oca/OcaBoard.tsx:55
 msgid "Scala: sali alla casella {to}"
 msgstr "Ladder: climb to square {to}"
 
-#: src/games/oca/OcaBoard.tsx:52
+#: src/games/oca/OcaBoard.tsx:55
 msgid "Scala: scendi alla casella {to}"
 msgstr "Ladder: slide down to square {to}"
 
-#: src/games/oca/OcaBoard.tsx:54
+#: src/games/oca/OcaBoard.tsx:57
 msgid "Avanti fino alla casella {to}"
 msgstr "Forward to square {to}"
 
-#: src/games/oca/OcaBoard.tsx:56
+#: src/games/oca/OcaBoard.tsx:59
 msgid "Indietro fino alla casella {to}"
 msgstr "Back to square {to}"
 
-#: src/games/oca/OcaBoard.tsx:58
+#: src/games/oca/OcaBoard.tsx:61
 msgid "Labirinto: torna alla casella {to}"
 msgstr "Maze: back to square {to}"
 
-#: src/games/oca/OcaBoard.tsx:60
+#: src/games/oca/OcaBoard.tsx:63
 msgid "Scheletro: torna alla casella {to}"
 msgstr "Skeleton: back to square {to}"
 
-#: src/games/oca/OcaBoard.tsx:62
+#: src/games/oca/OcaBoard.tsx:65
 msgid "Locanda: fermo 1 turno"
 msgstr "Inn: miss 1 turn"
 
-#: src/games/oca/OcaBoard.tsx:64
+#: src/games/oca/OcaBoard.tsx:67
 msgid "Prigione: fermo {n} turni"
 msgstr "Prison: miss {n} turns"
 
-#: src/games/oca/OcaBoard.tsx:66
+#: src/games/oca/OcaBoard.tsx:69
 msgid "Pozzo: fermo finché non arriva un altro giocatore"
 msgstr "Well: stuck until another player arrives"
 
-#: src/games/oca/OcaBoard.tsx:74
+#: src/games/oca/OcaBoard.tsx:77
 msgid "Oca"
 msgstr "Goose"
 
-#: src/games/oca/OcaBoard.tsx:76
+#: src/games/oca/OcaBoard.tsx:79
 msgid "Ponte"
 msgstr "Bridge"
 
-#: src/games/oca/OcaBoard.tsx:80
+#: src/games/oca/OcaBoard.tsx:83
 msgid "Indietro"
 msgstr "Back"
 
-#: src/games/oca/OcaBoard.tsx:82
+#: src/games/oca/OcaBoard.tsx:85
 msgid "Labirinto"
 msgstr "Maze"
 
-#: src/games/oca/OcaBoard.tsx:84
+#: src/games/oca/OcaBoard.tsx:87
 msgid "Scheletro"
 msgstr "Skeleton"
 
-#: src/games/oca/OcaBoard.tsx:86
+#: src/games/oca/OcaBoard.tsx:89
 msgid "Locanda"
 msgstr "Inn"
 
-#: src/games/oca/OcaBoard.tsx:88
+#: src/games/oca/OcaBoard.tsx:91
 msgid "Prigione"
 msgstr "Prison"
 
-#: src/games/oca/OcaBoard.tsx:203
+#: src/games/oca/OcaBoard.tsx:206
 msgid "Tabellone del Gioco dell'Oca"
 msgstr "Game of the Goose board"
 
-#: src/games/oca/OcaBoard.tsx:229
+#: src/games/oca/OcaBoard.tsx:232
 msgid "Via"
 msgstr "Go"
 
