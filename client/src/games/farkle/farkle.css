@@ -39,10 +39,14 @@
 .fk-group { display: inline-flex; align-items: center; gap: 2px; padding: 2px 6px; border-radius: 8px; background: var(--bg-2); }
 .fk-group small { margin-left: 4px; color: var(--ok); font-weight: 700; }
 
+.fk-stage { display: grid; width: 100%; }
+/* The rolling and the choosing layers overlap: the cell is as tall as the taller one. */
+.fk-layer { grid-area: 1 / 1; display: flex; flex-direction: column; align-items: center; gap: 0.7rem; min-width: 0; }
+.fk-layer.off, .fk-entry.off { visibility: hidden; }
+.fk-layer.off * { animation: none !important; }
 .fk-tray { display: grid; grid-template-columns: repeat(3, auto); gap: 0.7rem; justify-content: center; min-height: 9.6rem; align-content: center; }
 .fk-tray .hint { grid-column: 1 / -1; }
 /* Before a roll the dice are one button. Ready: lit up and wiggling. Otherwise faded. */
-.fk-roll-wrap { display: flex; flex-direction: column; align-items: center; gap: 0.35rem; }
 .fk-roll { padding: 0.6rem; border: 0; border-radius: 18px; background: none; transition: opacity 0.2s, filter 0.2s; }
 .fk-roll.idle .pip { opacity: 0.25; }
 .fk-roll.ready {
@@ -53,7 +57,7 @@
 .fk-roll.ready .fk-die:nth-child(even) { animation-delay: 0.12s; }
 .fk-roll:disabled { cursor: default; opacity: 0.5; filter: saturate(0.6); }
 .fk-roll.farkle:disabled { opacity: 0.8; }
-.fk-roll-hint { margin: 0; font-size: 0.9rem; font-weight: 700; color: var(--text); }
+.fk-roll-hint { margin: -0.35rem 0 0; font-size: 0.9rem; font-weight: 700; color: var(--text); }
 .fk-roll-hint.off { visibility: hidden; }
 @keyframes fk-wiggle { 0%, 80%, 100% { transform: rotate(0); } 85% { transform: rotate(-8deg); } 92% { transform: rotate(8deg); } }
 @keyframes fk-glow {
@@ -85,8 +89,12 @@
 .fk-die .pip { background: var(--fk-pip); }
 .fk-die.small { --s: 15px; padding: 2px; border-width: 1px; box-shadow: 0 1px 0 #d8ccb4; }
 
-.fk-actions { display: flex; gap: 0.5rem; flex-wrap: wrap; justify-content: center; }
-.fk-pick { margin: 0; min-height: 1.3em; text-align: center; }
+.fk-actions { display: grid; grid-template-columns: 1fr 1fr; gap: 0.5rem; width: 100%; max-width: 26rem; }
+.fk-actions .btn { padding-inline: 0.6rem; }
+.fk-hot { color: var(--gold); }
+/* Room for two lines, so a longer message doesn't stretch the table. */
+.fk-pick { display: flex; align-items: center; justify-content: center; margin: 0; min-height: 2.6em; line-height: 1.3; text-align: center; }
+.fk-entry { margin: 0; text-align: center; justify-content: center; }
 
 .fk-combos { flex: 1 1 0; border-collapse: collapse; background: var(--card); border-radius: var(--radius); overflow: hidden; font-size: 0.85rem; }
 .fk-combos caption { font-weight: 700; padding: 0.4rem; color: var(--muted); }
@@ -107,6 +115,8 @@
 .fk-rules .fk-example { max-width: none; }
 
 @media (max-width: 600px) {
+  /* "Choose the dice" takes two lines here: keep them for "roll the dice" too, so the table doesn't move. */
+  .fk-table > .status { min-height: 2lh; }
   .fk-main { flex-direction: column; align-items: stretch; }
   .fk-combos { flex: none; }
   .fk-example { max-width: none; }

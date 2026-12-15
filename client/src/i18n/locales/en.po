@@ -4145,7 +4145,7 @@ msgstr "{name} takes the trick"
 
 #: src/games/briscola/BriscolaTable.tsx:101
 #: src/games/burraco/BurracoTable.tsx:152
-#: src/games/farkle/FarkleTable.tsx:127
+#: src/games/farkle/FarkleTable.tsx:132
 #: src/games/kaboo/KabooTable.tsx:214
 #: src/games/ludo/LudoTable.tsx:77
 #: src/games/oca/OcaTable.tsx:91
@@ -5419,128 +5419,128 @@ msgstr "When a player reaches or passes the target, everyone else gets one last 
 msgid "Alla fine vince chi ha più punti in banca. Se in testa ci sono più giocatori a pari punti vincono insieme; se sono tutti pari è parità."
 msgstr "In the end, whoever has the most points banked wins. If several players are tied at the top they win together; if everyone is tied it's a draw."
 
-#: src/games/farkle/FarkleTable.tsx:98
+#: src/games/farkle/FarkleTable.tsx:103
 msgid "Farkle! Nessuna combinazione: perdi {p} punti del turno"
 msgstr "Farkle! No combination: you lose {p} turn points"
 
-#: src/games/farkle/FarkleTable.tsx:99
+#: src/games/farkle/FarkleTable.tsx:104
 msgid "Farkle! {who} perde {p} punti del turno"
 msgstr "Farkle! {who} loses {p} turn points"
 
-#: src/games/farkle/FarkleTable.tsx:105
+#: src/games/farkle/FarkleTable.tsx:110
 msgid "Hot Dice! Tutti e 6 i dadi hanno fatto punti: si rilanciano tutti"
 msgstr "Hot Dice! All 6 dice scored: they are all rolled again"
 
-#: src/games/farkle/FarkleTable.tsx:109
+#: src/games/farkle/FarkleTable.tsx:114
 msgid "Hai messo in banca {p} punti"
 msgstr "You banked {p} points"
 
-#: src/games/farkle/FarkleTable.tsx:109
+#: src/games/farkle/FarkleTable.tsx:114
 msgid "{who} mette in banca {p} punti"
 msgstr "{who} banks {p} points"
 
-#: src/games/farkle/FarkleTable.tsx:112
+#: src/games/farkle/FarkleTable.tsx:117
 msgid "Tempo scaduto: {who} mette in banca {p} punti"
 msgstr "Time's up: {who} banks {p} points"
 
-#: src/games/farkle/FarkleTable.tsx:113
+#: src/games/farkle/FarkleTable.tsx:118
 msgid "Tempo scaduto: {who} perde i punti del turno"
 msgstr "Time's up: {who} loses the turn points"
 
-#: src/games/farkle/FarkleTable.tsx:119
+#: src/games/farkle/FarkleTable.tsx:124
 #: src/games/oca/OcaTable.tsx:82
 msgid "I dadi rotolano…"
 msgstr "The dice are rolling…"
 
-#: src/games/farkle/FarkleTable.tsx:121
+#: src/games/farkle/FarkleTable.tsx:126
 msgid "tira i dadi"
 msgstr "roll the dice"
 
-#: src/games/farkle/FarkleTable.tsx:121
+#: src/games/farkle/FarkleTable.tsx:126
 msgid "scegli i dadi da mettere da parte"
 msgstr "choose the dice to set aside"
 
-#: src/games/farkle/FarkleTable.tsx:124
+#: src/games/farkle/FarkleTable.tsx:129
 #: src/games/ludo/LudoTable.tsx:74
 msgid "Tocca a te: {action}"
 msgstr "Your turn: {action}"
 
-#: src/games/farkle/FarkleTable.tsx:126
+#: src/games/farkle/FarkleTable.tsx:131
 #: src/games/ludo/LudoTable.tsx:76
 msgid "{name}: {action}"
 msgstr "{name}: {action}"
 
-#: src/games/farkle/FarkleTable.tsx:150
+#: src/games/farkle/FarkleTable.tsx:155
 msgid "Traguardo!"
 msgstr "Target reached!"
 
-#: src/games/farkle/FarkleTable.tsx:156
+#: src/games/farkle/FarkleTable.tsx:161
 msgid "Traguardo: {target} punti · per entrare servono {entry} punti in un turno"
 msgstr "Target: {target} points · {entry} points in one turn to get on the board"
 
-#: src/games/farkle/FarkleTable.tsx:157
+#: src/games/farkle/FarkleTable.tsx:162
 msgid "Traguardo: {target} punti"
 msgstr "Target: {target} points"
 
-#: src/games/farkle/FarkleTable.tsx:162
+#: src/games/farkle/FarkleTable.tsx:167
 msgid "Turno finale: {name} ha raggiunto il traguardo, gli altri hanno un ultimo turno"
 msgstr "Final round: {name} reached the target, the others get one last turn"
 
-#: src/games/farkle/FarkleTable.tsx:168
+#: src/games/farkle/FarkleTable.tsx:173
 msgid "Tempo per la scelta"
 msgstr "Time to choose"
 
-#: src/games/farkle/FarkleTable.tsx:177
+#: src/games/farkle/FarkleTable.tsx:182
 msgid "Dadi messi da parte"
 msgstr "Dice set aside"
 
-#: src/games/farkle/FarkleTable.tsx:179
+#: src/games/farkle/FarkleTable.tsx:184
 msgid "Punti del turno"
 msgstr "Turn points"
 
-#: src/games/farkle/FarkleTable.tsx:197
+#: src/games/farkle/FarkleTable.tsx:206
 msgid "Tira i dadi"
 msgstr "Roll the dice"
 
-#: src/games/farkle/FarkleTable.tsx:197
+#: src/games/farkle/FarkleTable.tsx:206
 msgid "I dadi aspettano il lancio"
 msgstr "The dice are waiting to be rolled"
 
-#: src/games/farkle/FarkleTable.tsx:197
+#: src/games/farkle/FarkleTable.tsx:206
 msgid "Farkle: {dice}"
 msgstr "Farkle: {dice}"
 
-#: src/games/farkle/FarkleTable.tsx:204
+#: src/games/farkle/FarkleTable.tsx:213
 msgid "Tocca i dadi per tirarli"
 msgstr "Tap the dice to roll them"
 
-#: src/games/farkle/FarkleTable.tsx:227
+#: src/games/farkle/FarkleTable.tsx:237
 msgid "Tocca i dadi che fanno punti per metterli da parte"
 msgstr "Tap the dice that score to set them aside"
 
-#: src/games/farkle/FarkleTable.tsx:230
+#: src/games/farkle/FarkleTable.tsx:239
 msgid "Selezionati: +{p} · turno: {total}"
 msgstr "Selected: +{p} · turn: {total}"
 
-#: src/games/farkle/FarkleTable.tsx:231
+#: src/games/farkle/FarkleTable.tsx:240
 msgid "Ogni dado messo da parte deve fare punti"
 msgstr "Every die you set aside must score"
 
-#: src/games/farkle/FarkleTable.tsx:240
-msgid "Hot Dice: rilancia 6 dadi"
-msgstr "Hot Dice: roll 6 dice"
+#: src/games/farkle/FarkleTable.tsx:246
+msgid "Per entrare in gioco servono almeno {entry} punti in un turno"
+msgstr "You need at least {entry} points in one turn to get on the board"
 
-#: src/games/farkle/FarkleTable.tsx:241
+#: src/games/farkle/FarkleTable.tsx:255
+msgid "Rilancia"
+msgstr "Roll again"
+
+#: src/games/farkle/FarkleTable.tsx:255
 msgid "{left, plural, one {Rilancia # dado} other {Rilancia # dadi}}"
 msgstr "{left, plural, one {Roll # die} other {Roll # dice}}"
 
-#: src/games/farkle/FarkleTable.tsx:244
-msgid "Metti in banca {p}"
-msgstr "Bank {p}"
-
-#: src/games/farkle/FarkleTable.tsx:251
-msgid "Per entrare in gioco servono almeno {entry} punti in un turno"
-msgstr "You need at least {entry} points in one turn to get on the board"
+#: src/games/farkle/FarkleTable.tsx:258
+msgid "Metti in banca"
+msgstr "Bank"
 
 #: src/games/forza4/Forza4Board.tsx:7
 #: src/games/scartino/ScartinoCard.tsx:9

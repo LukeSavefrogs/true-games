@@ -24,6 +24,13 @@ y este proyecto sigue el [Versionado Semántico](https://semver.org/lang/es/spec
   los juegos, en el móvil y en el ordenador. Un error ya no vacía toda la
   app: la barra superior se mantiene y "Reintentar" recarga solo la página.
 
+### Corregido
+
+- **Farkle**: la mesa mantiene el mismo tamaño tanto al tirar los
+  dados como al elegirlos, así la página ya no salta cuando aparecen
+  los botones. "Volver a tirar" y "Guardar" ahora están uno al lado
+  del otro y siempre visibles, desactivados cuando no te toca.
+
 ## [0.4.0] - 2026-12-15
 
 ### Añadido

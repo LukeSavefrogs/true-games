@@ -4145,7 +4145,7 @@ msgstr "{name} se lleva la baza"
 
 #: src/games/briscola/BriscolaTable.tsx:101
 #: src/games/burraco/BurracoTable.tsx:152
-#: src/games/farkle/FarkleTable.tsx:127
+#: src/games/farkle/FarkleTable.tsx:132
 #: src/games/kaboo/KabooTable.tsx:214
 #: src/games/ludo/LudoTable.tsx:77
 #: src/games/oca/OcaTable.tsx:91
@@ -5419,128 +5419,128 @@ msgstr "Cuando un jugador alcanza o supera la meta, todos los demás tienen un �
 msgid "Alla fine vince chi ha più punti in banca. Se in testa ci sono più giocatori a pari punti vincono insieme; se sono tutti pari è parità."
 msgstr "Al final gana quien tenga más puntos guardados. Si varios jugadores empatan en cabeza ganan juntos; si empatan todos es empate."
 
-#: src/games/farkle/FarkleTable.tsx:98
+#: src/games/farkle/FarkleTable.tsx:103
 msgid "Farkle! Nessuna combinazione: perdi {p} punti del turno"
 msgstr "¡Farkle! Ninguna combinación: pierdes {p} puntos del turno"
 
-#: src/games/farkle/FarkleTable.tsx:99
+#: src/games/farkle/FarkleTable.tsx:104
 msgid "Farkle! {who} perde {p} punti del turno"
 msgstr "¡Farkle! {who} pierde {p} puntos del turno"
 
-#: src/games/farkle/FarkleTable.tsx:105
+#: src/games/farkle/FarkleTable.tsx:110
 msgid "Hot Dice! Tutti e 6 i dadi hanno fatto punti: si rilanciano tutti"
 msgstr "¡Hot Dice! Los 6 dados han puntuado: se vuelven a tirar todos"
 
-#: src/games/farkle/FarkleTable.tsx:109
+#: src/games/farkle/FarkleTable.tsx:114
 msgid "Hai messo in banca {p} punti"
 msgstr "Has guardado {p} puntos"
 
-#: src/games/farkle/FarkleTable.tsx:109
+#: src/games/farkle/FarkleTable.tsx:114
 msgid "{who} mette in banca {p} punti"
 msgstr "{who} guarda {p} puntos"
 
-#: src/games/farkle/FarkleTable.tsx:112
+#: src/games/farkle/FarkleTable.tsx:117
 msgid "Tempo scaduto: {who} mette in banca {p} punti"
 msgstr "Tiempo agotado: {who} guarda {p} puntos"
 
-#: src/games/farkle/FarkleTable.tsx:113
+#: src/games/farkle/FarkleTable.tsx:118
 msgid "Tempo scaduto: {who} perde i punti del turno"
 msgstr "Tiempo agotado: {who} pierde los puntos del turno"
 
-#: src/games/farkle/FarkleTable.tsx:119
+#: src/games/farkle/FarkleTable.tsx:124
 #: src/games/oca/OcaTable.tsx:82
 msgid "I dadi rotolano…"
 msgstr "Los dados ruedan…"
 
-#: src/games/farkle/FarkleTable.tsx:121
+#: src/games/farkle/FarkleTable.tsx:126
 msgid "tira i dadi"
 msgstr "tira los dados"
 
-#: src/games/farkle/FarkleTable.tsx:121
+#: src/games/farkle/FarkleTable.tsx:126
 msgid "scegli i dadi da mettere da parte"
 msgstr "elige los dados que apartar"
 
-#: src/games/farkle/FarkleTable.tsx:124
+#: src/games/farkle/FarkleTable.tsx:129
 #: src/games/ludo/LudoTable.tsx:74
 msgid "Tocca a te: {action}"
 msgstr "Te toca: {action}"
 
-#: src/games/farkle/FarkleTable.tsx:126
+#: src/games/farkle/FarkleTable.tsx:131
 #: src/games/ludo/LudoTable.tsx:76
 msgid "{name}: {action}"
 msgstr "{name}: {action}"
 
-#: src/games/farkle/FarkleTable.tsx:150
+#: src/games/farkle/FarkleTable.tsx:155
 msgid "Traguardo!"
 msgstr "¡Meta!"
 
-#: src/games/farkle/FarkleTable.tsx:156
+#: src/games/farkle/FarkleTable.tsx:161
 msgid "Traguardo: {target} punti · per entrare servono {entry} punti in un turno"
 msgstr "Meta: {target} puntos · para entrar hacen falta {entry} puntos en un turno"
 
-#: src/games/farkle/FarkleTable.tsx:157
+#: src/games/farkle/FarkleTable.tsx:162
 msgid "Traguardo: {target} punti"
 msgstr "Meta: {target} puntos"
 
-#: src/games/farkle/FarkleTable.tsx:162
+#: src/games/farkle/FarkleTable.tsx:167
 msgid "Turno finale: {name} ha raggiunto il traguardo, gli altri hanno un ultimo turno"
 msgstr "Ronda final: {name} ha alcanzado la meta, los demás tienen un último turno"
 
-#: src/games/farkle/FarkleTable.tsx:168
+#: src/games/farkle/FarkleTable.tsx:173
 msgid "Tempo per la scelta"
 msgstr "Tiempo para elegir"
 
-#: src/games/farkle/FarkleTable.tsx:177
+#: src/games/farkle/FarkleTable.tsx:182
 msgid "Dadi messi da parte"
 msgstr "Dados apartados"
 
-#: src/games/farkle/FarkleTable.tsx:179
+#: src/games/farkle/FarkleTable.tsx:184
 msgid "Punti del turno"
 msgstr "Puntos del turno"
 
-#: src/games/farkle/FarkleTable.tsx:197
+#: src/games/farkle/FarkleTable.tsx:206
 msgid "Tira i dadi"
 msgstr "Tira los dados"
 
-#: src/games/farkle/FarkleTable.tsx:197
+#: src/games/farkle/FarkleTable.tsx:206
 msgid "I dadi aspettano il lancio"
 msgstr "Los dados esperan la tirada"
 
-#: src/games/farkle/FarkleTable.tsx:197
+#: src/games/farkle/FarkleTable.tsx:206
 msgid "Farkle: {dice}"
 msgstr "Farkle: {dice}"
 
-#: src/games/farkle/FarkleTable.tsx:204
+#: src/games/farkle/FarkleTable.tsx:213
 msgid "Tocca i dadi per tirarli"
 msgstr "Toca los dados para tirarlos"
 
-#: src/games/farkle/FarkleTable.tsx:227
+#: src/games/farkle/FarkleTable.tsx:237
 msgid "Tocca i dadi che fanno punti per metterli da parte"
 msgstr "Toca los dados que puntúan para apartarlos"
 
-#: src/games/farkle/FarkleTable.tsx:230
+#: src/games/farkle/FarkleTable.tsx:239
 msgid "Selezionati: +{p} · turno: {total}"
 msgstr "Seleccionados: +{p} · turno: {total}"
 
-#: src/games/farkle/FarkleTable.tsx:231
+#: src/games/farkle/FarkleTable.tsx:240
 msgid "Ogni dado messo da parte deve fare punti"
 msgstr "Cada dado apartado debe puntuar"
 
-#: src/games/farkle/FarkleTable.tsx:240
-msgid "Hot Dice: rilancia 6 dadi"
-msgstr "Hot Dice: tira 6 dados"
+#: src/games/farkle/FarkleTable.tsx:246
+msgid "Per entrare in gioco servono almeno {entry} punti in un turno"
+msgstr "Para entrar en juego necesitas al menos {entry} puntos en un turno"
 
-#: src/games/farkle/FarkleTable.tsx:241
+#: src/games/farkle/FarkleTable.tsx:255
+msgid "Rilancia"
+msgstr "Volver a tirar"
+
+#: src/games/farkle/FarkleTable.tsx:255
 msgid "{left, plural, one {Rilancia # dado} other {Rilancia # dadi}}"
 msgstr "{left, plural, one {Tira # dado} other {Tira # dados}}"
 
-#: src/games/farkle/FarkleTable.tsx:244
-msgid "Metti in banca {p}"
-msgstr "Guardar {p}"
-
-#: src/games/farkle/FarkleTable.tsx:251
-msgid "Per entrare in gioco servono almeno {entry} punti in un turno"
-msgstr "Para entrar en juego necesitas al menos {entry} puntos en un turno"
+#: src/games/farkle/FarkleTable.tsx:258
+msgid "Metti in banca"
+msgstr "Guardar"
 
 #: src/games/forza4/Forza4Board.tsx:7
 #: src/games/scartino/ScartinoCard.tsx:9
