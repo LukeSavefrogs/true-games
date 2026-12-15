@@ -1,12 +1,15 @@
 /*
- * Sudoku: a single-player game, played only on the device (like Snake), so
- * it isn't a `TurnBasedGame`. These pure rules (generator, grader and moves)
- * run in the client; they take a random source so that the same seed gives
- * the same puzzle, e.g. for a future 1 vs 1 on the same grid.
+ * Sudoku: played alone on the device (the `sudoku*` rules below, run in the
+ * client), or as a 1 vs 1 online duel on one shared grid (`sudoku`, at the
+ * end), where both players fill cells at the same time and the most cells
+ * found wins. The generator takes a random source so that the same seed
+ * gives the same puzzle.
  *
  * A grid is 81 numbers, row by row: 1-9, or 0 for an empty cell.
  */
 
+import type { GameOption, GameOptions, GameResult, MoveCheck, PlayerId, TurnBasedGame } from '../game';
+import { msg } from '../i18n';
 import type { Rng } from './snake';
 
 export type SudokuLevel = 'easy' | 'medium' | 'hard' | 'master';
@@ -413,3 +416,222 @@ export const sudokuNotes = (s: SudokuState, cell: number) => digitsOf(s.notes[ce
 /** How many times a number is placed right on the grid (9 = all done). */
 export const sudokuPlaced = (s: SudokuState, digit: number) =>
   s.values.reduce((n, v, i) => n + (v === digit && v === s.solution[i] ? 1 : 0), 0);
+
+// --- Duel (1 vs 1 online) ----------------------------------------------------
+
+/** Mistakes allowed to each player of a duel: at this number they lose. */
+export const SUDOKU_DUEL_MAX_MISTAKES = 5;
+
+export const SUDOKU_OPTIONS: readonly GameOption[] = [
+  {
+    id: 'level',
+    label: msg('Difficoltà'),
+    default: 'easy',
+    choices: [
+      { value: 'easy', label: msg('Facile') },
+      { value: 'medium', label: msg('Medio') },
+      { value: 'hard', label: msg('Difficile') },
+      { value: 'master', label: msg('Master') },
+    ],
+  },
+];
+
+export type SudokuDuelMove =
+  | { type: 'place'; cell: number; digit: number }
+  | { type: 'note'; cell: number; digit: number }
+  | { type: 'erase'; cell: number };
+
+export interface SudokuDuelPlayer {
+  mistakes: number;
+  /** Cells this player found (the right number written first). */
+  found: number;
+  /** This player's wrong numbers (0 = none), seen only by them. */
+  wrong: number[];
+  /** This player's pencil marks, as bits (bit d = number d). */
+  notes: number[];
+}
+
+export interface SudokuDuelState extends SudokuPuzzle {
+  players: PlayerId[];
+  /** The right numbers on the shared grid: givens and cells found. */
+  values: number[];
+  /** Who found each cell (index in `players`), -1 for givens and empty cells. */
+  owners: number[];
+  boards: [SudokuDuelPlayer, SudokuDuelPlayer];
+  startedAt: number;
+  /** Indices of the winners when it's over (empty = draw). */
+  winners: number[] | null;
+  /** `solved`: the grid is complete; `mistakes`: a player made too many. */
+  reason: 'solved' | 'mistakes' | null;
+}
+
+const duelFail = (error: string): MoveCheck<SudokuDuelMove> => ({ ok: false, error });
+
+/** A new duel: one puzzle of the level for both. `rng` makes it (tests pass a seeded one). */
+export function sudokuDuelSetup(players: PlayerId[], options?: GameOptions, now = Date.now(), rng: Rng = Math.random): SudokuDuelState {
+  const level = isSudokuLevel(options?.level) ? options.level : 'easy';
+  const puzzle = sudokuGenerate(level, rng);
+  const player = (): SudokuDuelPlayer => ({ mistakes: 0, found: 0, wrong: new Array(81).fill(0), notes: new Array(81).fill(0) });
+  return {
+    ...puzzle,
+    players: players.slice(0, 2),
+    values: [...puzzle.givens],
+    owners: new Array(81).fill(-1),
+    boards: [player(), player()],
+    startedAt: now,
+    winners: null,
+    reason: null,
+  };
+}
+
+const isCell = (v: unknown): v is number => Number.isInteger(v) && (v as number) >= 0 && (v as number) < 81;
+const isDigit = (v: unknown): v is number => Number.isInteger(v) && (v as number) >= 1 && (v as number) <= 9;
+
+/** Validates a move from outside (untrusted). */
+export function sudokuDuelCheck(s: SudokuDuelState, raw: unknown, player: PlayerId): MoveCheck<SudokuDuelMove> {
+  if (s.winners !== null) return duelFail(msg('La partita è finita'));
+  const me = s.players.indexOf(player);
+  if (me < 0) return duelFail(msg('Non sei in questa partita'));
+  const m = (typeof raw === 'object' && raw !== null ? raw : {}) as Record<string, unknown>;
+  if (!isCell(m.cell)) return duelFail(msg('Mossa non valida'));
+  const cell = m.cell;
+  if (s.values[cell]) return duelFail(msg('Questa casella è già risolta'));
+  const mine = s.boards[me];
+  switch (m.type) {
+    case 'place':
+      if (!isDigit(m.digit)) return duelFail(msg('Mossa non valida'));
+      // Writing the same wrong number again isn't a new mistake.
+      if (mine.wrong[cell] === m.digit) return duelFail(msg('Hai già scritto questo numero'));
+      return { ok: true, move: { type: 'place', cell, digit: m.digit } };
+    case 'note':
+      if (!isDigit(m.digit)) return duelFail(msg('Mossa non valida'));
+      return { ok: true, move: { type: 'note', cell, digit: m.digit } };
+    case 'erase':
+      if (!mine.wrong[cell] && !mine.notes[cell]) return duelFail(msg('Non c’è niente da cancellare'));
+      return { ok: true, move: { type: 'erase', cell } };
+    default:
+      return duelFail(msg('Mossa non valida'));
+  }
+}
+
+/** Compares the cells found at the end: more wins, the same is a draw. */
+function duelRanking(s: SudokuDuelState): number[] {
+  const [a, b] = s.boards.map((p) => p.found);
+  return a === b ? [] : [a > b ? 0 : 1];
+}
+
+/** Applies a checked move of `player`. */
+export function sudokuDuelApply(s: SudokuDuelState, move: SudokuDuelMove, player: PlayerId): SudokuDuelState {
+  const me = s.players.indexOf(player);
+  const { cell } = move;
+  const boards = s.boards.map((p) => ({ ...p })) as SudokuDuelState['boards'];
+  const mine = boards[me];
+  if (move.type === 'note') {
+    // The pencil never writes a number: over a wrong one, it clears it first.
+    mine.wrong = [...mine.wrong];
+    mine.wrong[cell] = 0;
+    mine.notes = [...mine.notes];
+    mine.notes[cell] ^= bit(move.digit);
+    return { ...s, boards };
+  }
+  if (move.type === 'erase') {
+    if (mine.wrong[cell]) {
+      mine.wrong = [...mine.wrong];
+      mine.wrong[cell] = 0;
+    } else {
+      mine.notes = [...mine.notes];
+      mine.notes[cell] = 0;
+    }
+    return { ...s, boards };
+  }
+  if (move.digit !== s.solution[cell]) {
+    mine.wrong = [...mine.wrong];
+    mine.wrong[cell] = move.digit;
+    mine.mistakes++;
+    if (mine.mistakes >= SUDOKU_DUEL_MAX_MISTAKES) return { ...s, boards, winners: [1 - me], reason: 'mistakes' };
+    return { ...s, boards };
+  }
+  // Found: the cell is the player's, and nobody's notes or mistakes stay there.
+  const values = [...s.values];
+  values[cell] = move.digit;
+  const owners = [...s.owners];
+  owners[cell] = me;
+  mine.found++;
+  for (const p of boards) {
+    p.wrong = [...p.wrong];
+    p.wrong[cell] = 0;
+    p.notes = [...p.notes];
+    p.notes[cell] = 0;
+    for (const peer of SUDOKU_PEERS[cell]) p.notes[peer] &= ~bit(move.digit);
+  }
+  const next: SudokuDuelState = { ...s, values, owners, boards };
+  if (values.every((v) => v)) return { ...next, winners: duelRanking(next), reason: 'solved' };
+  return next;
+}
+
+/** What a player sees: never the solution, and only their own mistakes and notes. */
+export interface SudokuDuelView {
+  players: PlayerId[];
+  /** The viewer's index, -1 for spectators. */
+  me: number;
+  level: SudokuLevel;
+  givens: number[];
+  /** The shared grid with the viewer's wrong numbers on top. */
+  values: number[];
+  /** Cells holding one of the viewer's wrong numbers. */
+  wrong: boolean[];
+  notes: number[];
+  owners: number[];
+  /** Mistakes and cells found of every player, by index. */
+  progress: { mistakes: number; found: number }[];
+  startedAt: number;
+  winners: number[] | null;
+  reason: SudokuDuelState['reason'];
+}
+
+export function sudokuDuelView(s: SudokuDuelState, viewer: PlayerId | null): SudokuDuelView {
+  const me = viewer === null ? -1 : s.players.indexOf(viewer);
+  const own = me >= 0 ? s.boards[me] : null;
+  return {
+    players: s.players,
+    me,
+    level: s.level,
+    givens: s.givens,
+    values: s.values.map((v, c) => v || own?.wrong[c] || 0),
+    wrong: s.values.map((v, c) => !v && !!own?.wrong[c]),
+    notes: own ? own.notes : new Array(81).fill(0),
+    owners: s.owners,
+    progress: s.boards.map((p) => ({ mistakes: p.mistakes, found: p.found })),
+    startedAt: s.startedAt,
+    winners: s.winners,
+    reason: s.reason,
+  };
+}
+
+/**
+ * Sudoku 1 vs 1: one grid shared by two players, who fill it at the same
+ * time (no turns). A cell goes to whoever writes its right number first;
+ * when the grid is complete, whoever found more cells wins. Mistakes are
+ * each player's own: at SUDOKU_DUEL_MAX_MISTAKES a player loses.
+ */
+export const sudoku: TurnBasedGame<SudokuDuelState, SudokuDuelMove> = {
+  id: 'sudoku',
+  minPlayers: 2,
+  maxPlayers: 2,
+  options: SUDOKU_OPTIONS,
+
+  setup: (players, options) => sudokuDuelSetup(players, options),
+
+  // Both play at the same time, on the same grid.
+  currentPlayer: () => null,
+
+  checkMove: sudokuDuelCheck,
+
+  applyMove: sudokuDuelApply,
+
+  result: (s): GameResult | null => (s.winners === null ? null : { winners: s.winners.map((i) => s.players[i]) }),
+
+  participants: (s) => s.players,
+
+  playerView: (s, viewer) => sudokuDuelView(s, viewer),
+};
