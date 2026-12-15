@@ -12,8 +12,8 @@ on:
         description: Deploy at once, even with players in a game
         type: boolean
         default: false
-      max_in_game:
-        description: Most players in a game to deploy (empty = MAX_IN_GAME variable, else 3)
+      max_users_playing:
+        description: Most players in a game to deploy (empty = MAX_USERS_PLAYING variable, else 3)
         type: string
         default: ''
 
@@ -33,30 +33,30 @@ jobs:
     # Up to 30 minutes waiting for players, plus the deploy itself.
     timeout-minutes: 40
     steps:
-      # Waits until few players are in a game (see docs/en/admin-api.md).
+      # Waits until few players are in a game (see docs/en/online-players.md).
       # Skipped, with a warning, until APP_URL is set.
       - name: Wait until few players are in a game
         if: ${{ !inputs.force }}
         env:
           APP_URL: ${{ vars.APP_URL }}
-          MAX_IN_GAME: ${{ inputs.max_in_game || vars.MAX_IN_GAME || '3' }}
+          MAX_USERS_PLAYING: ${{ inputs.max_users_playing || vars.MAX_USERS_PLAYING || '3' }}
         run: |
           if [ -z "$APP_URL" ]; then
             echo "::warning::Not checking players in a game: set the APP_URL variable of the production environment."
             exit 0
           fi
-          case "$MAX_IN_GAME" in ''|*[!0-9]*) echo "::error::MAX_IN_GAME must be a whole number, not \"$MAX_IN_GAME\"."; exit 1 ;; esac
+          case "$MAX_USERS_PLAYING" in ''|*[!0-9]*) echo "::error::MAX_USERS_PLAYING must be a whole number, not \"$MAX_USERS_PLAYING\"."; exit 1 ;; esac
           for i in $(seq 1 30); do
             # The first request may wake the sleeping server (about a minute).
             n=$(curl -fsS --retry 3 --max-time 120 "${APP_URL%/}/api/online" | jq -e .counts.inGame.total) || {
-              echo "::error::The admin API didn't answer: check APP_URL."
+              echo "::error::The site didn't answer on /api/online: check APP_URL."
               exit 1
             }
-            if [ "$n" -le "$MAX_IN_GAME" ]; then
-              echo "$n players in a game (at most $MAX_IN_GAME): deploying."
+            if [ "$n" -le "$MAX_USERS_PLAYING" ]; then
+              echo "$n players in a game (at most $MAX_USERS_PLAYING): deploying."
               exit 0
             fi
-            echo "$n players in a game (more than $MAX_IN_GAME): checking again in a minute ($i/30)."
+            echo "$n players in a game (more than $MAX_USERS_PLAYING): checking again in a minute ($i/30)."
             sleep 60
           done
           echo "::error::Still $n players in a game after 30 minutes: run the workflow again later, or with force."
