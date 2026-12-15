@@ -94,6 +94,8 @@ export const SOLO_RULES: Record<
     difficulty: [],
     // Making the 2048 tile, even going on after it.
     canWin: true,
+    // The biggest tile, the score reported.
+    record: 'score',
     // A tile of the grid, won from the goal on. Every move adds at most 4 to
     // the tiles' sum (merging keeps it), and even holding a key down a move
     // takes 30 ms.

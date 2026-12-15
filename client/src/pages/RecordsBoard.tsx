@@ -7,7 +7,7 @@ import { Avatar } from '../components/Avatar';
 import { LevelBadge } from '../components/Level';
 import { PlayerTitle } from '../components/PlayerTitle';
 import { findGame } from '../games';
-import { formatRecord, SOLO_LEVEL_NAMES } from '../games/soloRecords';
+import { formatRecord, RECORD_COLUMNS, RECORD_HINTS, SOLO_LEVEL_NAMES } from '../games/soloRecords';
 import { locale, tError, tr } from '../i18n';
 import { useAccount } from '../net/account';
 import { request } from '../net/socket';
@@ -76,7 +76,11 @@ export function RecordsBoard() {
       )}
       <div className="records-head">
         <p className="muted records-what">
-          {byTime ? t`Il tempo più breve per vincere una partita.` : t`Il punteggio più alto in una partita.`}
+          {RECORD_HINTS[gameId]
+            ? tr(RECORD_HINTS[gameId])
+            : byTime
+              ? t`Il tempo più breve per vincere una partita.`
+              : t`Il punteggio più alto in una partita.`}
         </p>
         <div className="segmented records-scope" role="group" aria-label={t`Giocatori`}>
           <button className={friends ? '' : 'active'} aria-pressed={!friends} onClick={() => setFriends(false)}>{t`Tutti`}</button>
@@ -95,7 +99,7 @@ export function RecordsBoard() {
               <small className="muted"> · {formatDay(mine.playedAt)}</small>
             </span>
           ) : (
-            <span className="muted">{t`Non hai ancora un record a questo livello: gioca una partita per stabilirlo.`}</span>
+            <span className="muted">{t`Non hai ancora un record qui: gioca una partita per stabilirlo.`}</span>
           )}
         </section>
       )}
@@ -104,14 +108,14 @@ export function RecordsBoard() {
           {t`Qui ti confronti solo con i tuoi amici.`} <Link to="/friends">{t`Aggiungi amici`}</Link>
         </p>
       )}
-      {rows && rows.length === 0 && !friends && <p className="muted">{t`Nessun record ancora a questo livello. Sii il primo!`}</p>}
+      {rows && rows.length === 0 && !friends && <p className="muted">{t`Nessun record ancora qui. Sii il primo!`}</p>}
       {rows && rows.length > 0 && (
         <table className="board">
           <thead>
             <tr>
               <th>#</th>
               <th>{t`Giocatore`}</th>
-              <th>{byTime ? t`Tempo` : t`Record`}</th>
+              <th>{RECORD_COLUMNS[gameId] ? tr(RECORD_COLUMNS[gameId]) : byTime ? t`Tempo` : t`Record`}</th>
               <th className="records-date">{t`Data`}</th>
             </tr>
           </thead>

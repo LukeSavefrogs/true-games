@@ -20,6 +20,8 @@ const sudoku = (level: string, won: boolean, seconds: number): SoloResult => ({
   seconds,
 });
 
+const tiles = (score: number): SoloResult => ({ id: `game-${++n}`.padEnd(8, '0'), gameId: '2048', level: null, won: score >= 2048, score, seconds: 300 });
+
 const account = (id: string, username: string) =>
   db.createAccount({ id, username, email: `${id}@example.com`, passwordHash: 'x', lang: null }, `token-${id}`);
 
@@ -36,9 +38,10 @@ beforeAll(async () => {
     sudoku('easy', true, 400),
     sudoku('easy', false, 100),
     sudoku('hard', true, 900),
+    tiles(1024),
   ]);
   await db.recordSolo('bruno', 'Bruno', [snake('easy', 55), snake('hard', 9), sudoku('easy', true, 300)]);
-  await db.recordSolo('carla', 'Carla', [snake('easy', 40)]);
+  await db.recordSolo('carla', 'Carla', [snake('easy', 40), tiles(512), tiles(256)]);
   await db.recordSolo('guest-1', 'Ospite', [snake('easy', 99)]);
 });
 
@@ -85,5 +88,14 @@ describe('single-player records', () => {
     expect(res.rows.map((r) => r.name)).toEqual(['Anna', 'Carla']);
     expect(res.mine).toMatchObject({ value: 40, rank: 1 });
     expect((await db.soloRecords('snake', 'easy', 'carla', 50, [])).rows).toEqual([]);
+  });
+
+  it('ranks games without levels', async () => {
+    const res = await db.soloRecords('2048', null, 'carla');
+    expect(res.rows.map((r) => [r.name, r.value])).toEqual([
+      ['Anna', 1024],
+      ['Carla', 512],
+    ]);
+    expect(res.mine).toMatchObject({ value: 512, rank: 2 });
   });
 });

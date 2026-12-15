@@ -12,6 +12,7 @@ export const SOLO_LEVEL_NAMES: Record<SoloResultGameId, Record<string, MessageDe
   snake: { classic: msg`Classica`, easy: msg`Facile`, medium: msg`Medio`, hard: msg`Difficile` },
   sudoku: { easy: msg`Facile`, medium: msg`Medio`, hard: msg`Difficile`, master: msg`Master` },
   solitaire: { 1: msg`1 carta`, 3: msg`3 carte` },
+  '2048': {},
 };
 
 /** What a score counts, for the games whose record is a score. */
@@ -19,6 +20,17 @@ const SCORE_UNITS: Record<SoloResultGameId, ((n: number) => string) | null> = {
   snake: (n) => plural(n, { one: '# frutto', other: '# frutti' }),
   sudoku: null,
   solitaire: null,
+  '2048': null,
+};
+
+/** What a record is, for the games whose score needs saying. */
+export const RECORD_HINTS: Partial<Record<SoloResultGameId, MessageDescriptor>> = {
+  '2048': msg`La tessera più alta fatta in una partita.`,
+};
+
+/** Name of the record column, for the games whose score needs saying. */
+export const RECORD_COLUMNS: Partial<Record<SoloResultGameId, MessageDescriptor>> = {
+  '2048': msg`Tessera`,
 };
 
 /** 4:05, or 1:02:03 past an hour. */
