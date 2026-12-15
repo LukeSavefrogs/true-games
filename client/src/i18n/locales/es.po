@@ -639,7 +639,7 @@ msgstr "Acuarela"
 #: ../shared/src/games/rps.ts:190
 #: ../shared/src/games/rubamazzo.ts:206
 #: ../shared/src/games/scartino.ts:333
-#: ../shared/src/games/scopa.ts:320
+#: ../shared/src/games/scopa.ts:322
 #: ../shared/src/games/solitaire.ts:521
 #: ../shared/src/games/solitaire.ts:652
 #: ../shared/src/games/sudoku.ts:492
@@ -681,7 +681,7 @@ msgstr "No estás en esta partida"
 #: ../shared/src/games/scartino.ts:285
 #: ../shared/src/games/scartino.ts:336
 #: ../shared/src/games/scartino.ts:396
-#: ../shared/src/games/scopa.ts:322
+#: ../shared/src/games/scopa.ts:324
 #: ../shared/src/games/solitaire.ts:472
 #: ../shared/src/games/solitaire.ts:473
 #: ../shared/src/games/solitaire.ts:484
@@ -807,7 +807,7 @@ msgstr "Posición de los barcos no válida"
 #: ../shared/src/games/memory.ts:198
 #: ../shared/src/games/rubamazzo.ts:207
 #: ../shared/src/games/scartino.ts:366
-#: ../shared/src/games/scopa.ts:321
+#: ../shared/src/games/scopa.ts:323
 #: ../shared/src/games/tris.ts:50
 msgid "Non è il tuo turno"
 msgstr "No es tu turno"
@@ -843,7 +843,7 @@ msgstr "Muestra los puntos ganados durante la partida."
 #: ../shared/src/games/kaboo.ts:375
 #: ../shared/src/games/kaboo.ts:403
 #: ../shared/src/games/kaboo.ts:418
-#: ../shared/src/games/scopa.ts:325
+#: ../shared/src/games/scopa.ts:327
 msgid "Carta non valida"
 msgstr "Carta no válida"
 
@@ -852,7 +852,7 @@ msgstr "Carta no válida"
 #: ../shared/src/games/rubamazzo.ts:210
 #: ../shared/src/games/scartino.ts:357
 #: ../shared/src/games/scartino.ts:385
-#: ../shared/src/games/scopa.ts:326
+#: ../shared/src/games/scopa.ts:328
 msgid "Non hai questa carta"
 msgstr "No tienes esta carta"
 
@@ -929,7 +929,7 @@ msgstr "Debes capturar según las reglas de captura"
 #: ../shared/src/games/domino.ts:20
 #: ../shared/src/games/kaboo.ts:53
 #: ../shared/src/games/match.ts:13
-#: ../shared/src/games/scopa.ts:26
+#: ../shared/src/games/scopa.ts:27
 msgid "Durata"
 msgstr "Duración"
 
@@ -1651,7 +1651,7 @@ msgstr "Con esta carta debes robar un montón"
 
 #. js-lingui-explicit-id
 #: ../shared/src/games/rubamazzo.ts:221
-#: ../shared/src/games/scopa.ts:336
+#: ../shared/src/games/scopa.ts:338
 msgid "Con questa carta devi prendere"
 msgstr "Con esta carta debes capturar"
 
@@ -1782,74 +1782,74 @@ msgid "Questa carta non si può scartare"
 msgstr "Esta carta no se puede descartar"
 
 #. js-lingui-explicit-id
-#: ../shared/src/games/scopa.ts:29
+#: ../shared/src/games/scopa.ts:30
 msgid "Chi arriva prima a 11 punti"
 msgstr "Quien llegue antes a 11 puntos"
 
 #. js-lingui-explicit-id
-#: ../shared/src/games/scopa.ts:30
+#: ../shared/src/games/scopa.ts:31
 msgid "Partita secca: una sola smazzata"
 msgstr "Partida única: una sola mano"
 
 #. js-lingui-explicit-id
-#: ../shared/src/games/scopa.ts:31
+#: ../shared/src/games/scopa.ts:32
 msgid "Al meglio di 3: vince chi vince 2 smazzate"
 msgstr "Al mejor de 3: gana quien gane 2 manos"
 
 #. js-lingui-explicit-id
-#: ../shared/src/games/scopa.ts:36
+#: ../shared/src/games/scopa.ts:37
 msgid "Asso piglia tutto"
 msgstr "El as se lo lleva todo"
 
 #. js-lingui-explicit-id
-#: ../shared/src/games/scopa.ts:37
+#: ../shared/src/games/scopa.ts:38
 msgid "L'asso prende tutte le carte in tavola (se c'è già un asso, prende solo quello). Non conta come scopa."
 msgstr "El as se lleva todas las cartas de la mesa (si ya hay un as, se lleva solo ese). No cuenta como escoba."
 
 #. js-lingui-explicit-id
-#: ../shared/src/games/scopa.ts:42
+#: ../shared/src/games/scopa.ts:43
 msgid "Scopa d'assi"
 msgstr "Escoba de ases"
 
 #. js-lingui-explicit-id
-#: ../shared/src/games/scopa.ts:43
+#: ../shared/src/games/scopa.ts:44
 msgid "La presa dell'asso piglia tutto vale anche come scopa. Senza Asso piglia tutto non ha effetto."
 msgstr "La captura de El as se lo lleva todo también cuenta como escoba. Sin El as se lo lleva todo no tiene efecto."
 
 #. js-lingui-explicit-id
-#: ../shared/src/games/scopa.ts:48
+#: ../shared/src/games/scopa.ts:49
 msgid "Napola"
 msgstr "Napola"
 
 #. js-lingui-explicit-id
-#: ../shared/src/games/scopa.ts:49
+#: ../shared/src/games/scopa.ts:50
 msgid "Asso, 2 e 3 di denari valgono tanti punti quanti i denari in fila (3, 4, 5…). Con tutti e 10 si vince subito."
 msgstr "As, 2 y 3 de oros valen tantos puntos como oros seguidos (3, 4, 5…). Con los 10 se gana enseguida."
 
 #. js-lingui-explicit-id
-#: ../shared/src/games/scopa.ts:54
+#: ../shared/src/games/scopa.ts:55
 msgid "Presa facoltativa"
 msgstr "Captura opcional"
 
 #. js-lingui-explicit-id
-#: ../shared/src/games/scopa.ts:55
+#: ../shared/src/games/scopa.ts:56
 msgid "Puoi calare una carta anche se potresti prendere. Se prendi, vale sempre la carta di pari valore."
 msgstr "Puedes dejar una carta aunque puedas capturar. Si capturas, siempre vale la carta del mismo valor."
 
 #. js-lingui-explicit-id
-#: ../shared/src/games/scopa.ts:287
+#: ../shared/src/games/scopa.ts:288
 msgid "Scopa si gioca in 2 o in 4 (a coppie)"
 msgstr "La Scopa se juega entre 2 o 4 (por parejas)"
 
 #. js-lingui-explicit-id
-#: ../shared/src/games/scopa.ts:327
-#: ../shared/src/games/scopa.ts:331
-#: ../shared/src/games/scopa.ts:339
+#: ../shared/src/games/scopa.ts:329
+#: ../shared/src/games/scopa.ts:333
+#: ../shared/src/games/scopa.ts:341
 msgid "Presa non valida"
 msgstr "Captura no válida"
 
 #. js-lingui-explicit-id
-#: ../shared/src/games/scopa.ts:339
+#: ../shared/src/games/scopa.ts:341
 msgid "Devi prendere la carta di pari valore"
 msgstr "Debes capturar la carta del mismo valor"
 

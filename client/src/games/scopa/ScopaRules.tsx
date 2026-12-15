@@ -1,6 +1,6 @@
 import { t } from '@lingui/core/macro';
 import { Trans } from '@lingui/react/macro';
-import { SCOPA_BEST_OF_WINS, SCOPA_TARGET, type ScopaCard } from '@veroplay/shared';
+import { MATCH_WINS, SCOPA_TARGET, type ScopaCard } from '@veroplay/shared';
 import { RulesArrow, RulesExample, RulesSections } from '../../components/RulesLayout';
 import { ScopaCardView } from './ScopaCard';
 import './scopa.css';
@@ -9,7 +9,7 @@ const card = (rank: number, suit: ScopaCard['suit']): ScopaCard => ({ rank, suit
 
 export function ScopaRules() {
   const target = SCOPA_TARGET;
-  const wins = SCOPA_BEST_OF_WINS;
+  const wins = MATCH_WINS;
   return (
     <RulesSections
       goal={<p>{t`Fare più punti degli avversari prendendo carte dalla tavola: di solito vince chi arriva per primo a ${target}.`}</p>}

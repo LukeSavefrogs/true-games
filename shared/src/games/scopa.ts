@@ -1,4 +1,5 @@
 import { msg } from '../i18n';
+import { matchWinner, newMatch, recordHand, type MatchProgress } from './match';
 import { cleanOptions, type GameOption, type GameResult, type MoveCheck, type PlayerId, type TurnBasedGame } from '../game';
 
 export const SCOPA_SUITS = ['denari', 'coppe', 'spade', 'bastoni'] as const;
@@ -13,13 +14,13 @@ export interface ScopaCard {
 export const SCOPA_TARGET = 11;
 
 /** How the game ends: first to 11, a single hand (deal), or the first to win 2 hands. */
-export const SCOPA_MODES = ['target', 'single', 'bestOf3'] as const;
+export const SCOPA_MODES = ['target', 'single', 'best3'] as const;
 export type ScopaMode = (typeof SCOPA_MODES)[number];
 
-/** Hands to win in the "best of 3" mode. */
-export const SCOPA_BEST_OF_WINS = 2;
-
-/** Game length, then the rule variants (all off by default). */
+/**
+ * Game length, then the rule variants (all off by default). The length adds
+ * "first to 11" to the values of the shared `MATCH_OPTION` (match.ts).
+ */
 export const SCOPA_OPTIONS = [
   {
     id: 'mode',
@@ -28,7 +29,7 @@ export const SCOPA_OPTIONS = [
     choices: [
       { value: 'target', label: msg('Chi arriva prima a 11 punti') },
       { value: 'single', label: msg('Partita secca: una sola smazzata') },
-      { value: 'bestOf3', label: msg('Al meglio di 3: vince chi vince 2 smazzate') },
+      { value: 'best3', label: msg('Al meglio di 3: vince chi vince 2 smazzate') },
     ],
   },
   {
@@ -119,8 +120,8 @@ interface ScopaPublic {
   last: ScopaLast | null;
   /** Summary of the last completed hand. */
   summary: ScopaSummary | null;
-  /** Hands won per team ("best of 3" mode). */
-  handsWon: number[];
+  /** Hands won and played, in the "best of 3" mode only. */
+  match?: MatchProgress;
   /** Winning team. */
   winner: number | null;
   /** The game ended in a draw (single hand with equal points). */
@@ -297,9 +298,10 @@ export const scopa: TurnBasedGame<ScopaState, ScopaMove> = {
   setup(players, options) {
     const list = players.length >= 4 ? players.slice(0, 4) : players.slice(0, 2);
     const sides = 2;
+    const o = scopaOptions(options);
     return {
       players: list,
-      options: scopaOptions(options),
+      options: o,
       ...deal(list.length, 1),
       scope: Array(sides).fill(0),
       scores: Array(sides).fill(0),
@@ -308,7 +310,7 @@ export const scopa: TurnBasedGame<ScopaState, ScopaMove> = {
       lastTaker: null,
       last: null,
       summary: null,
-      handsWon: Array(sides).fill(0),
+      match: newMatch({ match: o.mode }, sides),
       winner: null,
       draw: false,
     };
@@ -386,26 +388,25 @@ export const scopa: TurnBasedGame<ScopaState, ScopaMove> = {
     const { sides, awards } = scopaScoreRound(captures, scope, s.options);
     const scores = s.scores.map((v, i) => v + sides[i].points);
     const summary: ScopaSummary = { round: s.round, sides, awards, scores };
-    const handWinner = scopaHandWinner(sides.map((x) => x.points));
-    let handsWon = s.handsWon;
+    let match = s.match;
     let winner: number | null;
     let draw = false;
     if (s.options.mode === 'single') {
-      winner = handWinner;
+      winner = scopaHandWinner(sides.map((x) => x.points));
       draw = winner === null;
-    } else if (s.options.mode === 'bestOf3') {
+    } else if (match) {
       // A tied hand is void: nobody gets it and another one is played.
-      handsWon = handsWon.map((n, i) => (i === handWinner ? n + 1 : n));
-      summary.handWinner = handWinner;
-      summary.handsWon = handsWon;
-      winner = uniqueBest(handsWon, SCOPA_BEST_OF_WINS - 1);
+      match = recordHand(match, sides.map((x) => x.points));
+      summary.handWinner = match.hands[match.hands.length - 1].winner;
+      summary.handsWon = match.wins;
+      winner = matchWinner(match);
     } else {
       winner = scopaWinner(scores);
     }
     // Napola with all 10 coins: instant win, whatever the mode.
     const fullNapola = sides.findIndex((x) => x.napola === 10);
     if (fullNapola >= 0) [winner, draw] = [fullNapola, false];
-    if (winner !== null || draw) return { ...next, table, captures, scores, summary, handsWon, winner, draw };
+    if (winner !== null || draw) return { ...next, table, captures, scores, summary, match, winner, draw };
     const round = s.round + 1;
     return {
       ...next,
@@ -413,7 +414,7 @@ export const scopa: TurnBasedGame<ScopaState, ScopaMove> = {
       captures: captures.map(() => []),
       scope: scope.map(() => 0),
       scores,
-      handsWon,
+      match,
       round,
       lastTaker: null,
       summary,

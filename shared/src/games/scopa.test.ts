@@ -31,7 +31,6 @@ const state = (over: Partial<ScopaState>): ScopaState => ({
   lastTaker: null,
   last: null,
   summary: null,
-  handsWon: [0, 0],
   winner: null,
   draw: false,
   deck: [],
@@ -201,30 +200,36 @@ describe('scopa rules', () => {
   });
 
   it('counts the hands won in a best of 3', () => {
-    const bo3 = scopaOptions({ mode: 'bestOf3' });
-    const next = play(lastHand({ options: bo3 }));
+    const bo3 = scopaOptions({ mode: 'best3' });
+    const next = play(lastHand({ options: bo3, match: { wins: [0, 0], hands: [] } }));
     expect(next.winner).toBeNull();
-    expect(next.handsWon).toEqual([1, 0]);
+    expect(next.match?.wins).toEqual([1, 0]);
     expect(next.summary?.handWinner).toBe(0);
     expect(next.round).toBe(2);
-    const won = play(lastHand({ options: bo3, handsWon: [1, 1], round: 3 }));
+    const won = play(lastHand({ options: bo3, match: { wins: [1, 1], hands: [] }, round: 3 }));
     expect(won.winner).toBe(0);
     expect(won.summary?.handsWon).toEqual([2, 1]);
   });
 
   it('voids a tied hand in a best of 3', () => {
-    const next = playTied(tiedHand({ options: scopaOptions({ mode: 'bestOf3' }), handsWon: [1, 1], round: 3 }));
+    const next = playTied(tiedHand({ options: scopaOptions({ mode: 'best3' }), match: { wins: [1, 1], hands: [] }, round: 3 }));
     expect(next.winner).toBeNull();
     expect(next.draw).toBe(false);
-    expect(next.handsWon).toEqual([1, 1]);
+    expect(next.match?.wins).toEqual([1, 1]);
     expect(next.summary?.handWinner).toBeNull();
     expect(next.round).toBe(4);
   });
 
   it('ignores the score to 11 outside the classic mode', () => {
-    const next = play(lastHand({ options: scopaOptions({ mode: 'bestOf3' }), scores: [10, 3] }));
+    const next = play(lastHand({ options: scopaOptions({ mode: 'best3' }), match: { wins: [0, 0], hands: [] }, scores: [10, 3] }));
     expect(next.winner).toBeNull();
     expect(next.scores).toEqual([11, 3]);
+  });
+
+  it('starts a best of 3 with no hands won', () => {
+    expect(scopa.setup(['a', 'b'], { mode: 'best3' }).match).toEqual({ wins: [0, 0], hands: [] });
+    expect(scopa.setup(['a', 'b'], { mode: 'single' }).match).toBeUndefined();
+    expect(scopa.setup(['a', 'b']).match).toBeUndefined();
   });
 
   it('falls back to the classic mode with an unknown mode', () => {
