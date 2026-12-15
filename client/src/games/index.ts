@@ -1,9 +1,10 @@
 import type { MessageDescriptor } from '@lingui/core';
 import { msg } from '@lingui/core/macro';
 import { ADDED_AT, MEMORY_REVEAL_MS, RPS_REVEAL_MS, type GameId, type PlayerId, type RoomView, type SoloGameId } from '@veroplay/shared';
-import { Bird, Brain, ChessKnight, CircleDot, Club, Crown, Dice5, Disc3, Dices, GalleryHorizontalEnd, Grid2x2, Grid3x3, GripHorizontal, HandGrab, Layers, LayoutGrid, PencilLine, Scissors, Ship, Hash, Spade, Worm, type LucideIcon } from 'lucide-react';
+import { Bird, Brain, ChessKnight, CircleDot, Club, Crown, Dice5, Disc3, Dices, GalleryHorizontalEnd, Grid2x2, Grid3x3, GripHorizontal, HandGrab, Layers, LayoutGrid, PencilLine, Puzzle, Scissors, Ship, Hash, Spade, Worm, type LucideIcon } from 'lucide-react';
 import type { ComponentType } from 'react';
 import g2048Art from '../assets/games/2048.webp';
+import fifteenArt from '../assets/games/fifteen.webp';
 import airhockeyArt from '../assets/games/airhockey.webp';
 import battleshipArt from '../assets/games/battleship.webp';
 import briscolaArt from '../assets/games/briscola.webp';
@@ -27,6 +28,8 @@ import sudokuArt from '../assets/games/sudoku.webp';
 import trisArt from '../assets/games/tris.webp';
 import { Local2048 } from './2048/Local2048';
 import { Rules2048 } from './2048/Rules2048';
+import { LocalFifteen } from './fifteen/LocalFifteen';
+import { RulesFifteen } from './fifteen/RulesFifteen';
 import { AirHockeyLocal } from './airhockey/AirHockeyLocal';
 import { AirHockeyOnline } from './airhockey/AirHockeyOnline';
 import { AirHockeyRules } from './airhockey/AirHockeyRules';
@@ -403,6 +406,18 @@ const games: Entry<GameUi>[] = [
     localModes: ['solo'],
     Local: Local2048,
     Rules: Rules2048,
+  },
+  {
+    id: 'fifteen',
+    solo: true,
+    name: msg`Gioco del 15`,
+    icon: Puzzle,
+    art: fifteenArt,
+    tagline: msg`Fai scorrere le tessere e rimettile in ordine da 1 a 15.`,
+    players: msg`1 giocatore`,
+    localModes: ['solo'],
+    Local: LocalFifteen,
+    Rules: RulesFifteen,
   },
   {
     id: 'domino',

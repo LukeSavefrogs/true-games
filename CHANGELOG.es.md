@@ -9,6 +9,15 @@ y este proyecto sigue el [Versionado Semántico](https://semver.org/lang/es/spec
 
 ## [Unreleased]
 
+### Añadido
+
+- **Gioco del 15** (rompecabezas del 15): un nuevo rompecabezas para
+  un jugador con fichas pastel en una bandeja de madera. Toca, arrastra o
+  desliza las fichas (o usa las flechas) para volver a ordenarlas del 1 al
+  15; cada mezcla se puede resolver. Tiempo y movimientos a la vista, tus
+  récords, la partida guardada para retomar y misiones en solitario, como
+  resolverlo en 80 movimientos o en menos de un minuto.
+
 ## [0.4.1] - 2026-12-15
 
 ### Cambiado

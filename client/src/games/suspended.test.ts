@@ -61,11 +61,22 @@ it('ends a 2048 game with its biggest tile, won from 2048 on', () => {
   expect(store.has('veroplay:2048-game')).toBe(false);
 });
 
+it('ends a Gioco del 15 game as lost, with its moves', () => {
+  store.clear();
+  const tiles = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 0, 15];
+  store.set('veroplay:fifteen-game', JSON.stringify({ state: { tiles, moves: 75, solved: false }, seconds: 200 }));
+  expect(suspendedGames().map((g) => g.won)).toEqual([false]);
+  endSuspendedGames();
+  expect(reported).toEqual([{ gameId: 'fifteen', level: null, won: false, score: 75, seconds: 200 }]);
+  expect(store.has('veroplay:fifteen-game')).toBe(false);
+});
+
 it('knows which modes keep a game left halfway', () => {
   expect(isResumable('sudoku', 'solo')).toBe(true);
   expect(isResumable('solitaire', 'solo')).toBe(true);
   expect(isResumable('solitaire', 'cpu')).toBe(false);
   expect(isResumable('2048', 'solo')).toBe(true);
+  expect(isResumable('fifteen', 'solo')).toBe(true);
   expect(isResumable('snake', 'solo')).toBe(false);
 });
 
