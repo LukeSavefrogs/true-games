@@ -1,0 +1,43 @@
+{
+  "common": {
+    "tagline": "Giochi da fare insieme, online o sullo stesso dispositivo.",
+    "never": "TRUESAVE non ti chiederà mai la password via email.",
+    "fallback": "Se il bottone non funziona, copia e incolla questo indirizzo nel browser:"
+  },
+  "reset": {
+    "subject": "Reimposta la password di TRUESAVE",
+    "preheader": "Scegli una nuova password: il link vale {{minutes}} minuti.",
+    "title": "Reimposta la password",
+    "hello": "Ciao {{name}},",
+    "body": "abbiamo ricevuto una richiesta di reimpostare la password del tuo account TRUESAVE. Premi il bottone qui sotto per sceglierne una nuova.",
+    "button": "Scegli una nuova password",
+    "expires": "Il link vale {{minutes}} minuti e si può usare una sola volta.",
+    "ignoreTitle": "Non l'hai chiesto tu?",
+    "ignore": "Ignora questa email: la tua password resta quella di prima e nessuno può cambiarla senza questo link.",
+    "why": "Ricevi questa email perché qualcuno ha chiesto di reimpostare la password dell'account {{name}} su {{host}}."
+  },
+  "welcome": {
+    "subject": "Ti diamo il benvenuto su TRUESAVE",
+    "preheader": "Il tuo account {{name}} è pronto.",
+    "title": "Ciao {{name}}, ti diamo il benvenuto!",
+    "body": "Il tuo account è pronto: punti, missioni, amici e preferiti ora ti seguono su ogni dispositivo in cui accedi.",
+    "confirmBody": "Conferma che è proprio il tuo indirizzo, così potrai sempre recuperare la password se la dimentichi.",
+    "button": "Conferma l'email",
+    "expires": "Il link di conferma vale {{days}} giorni.",
+    "notYouTitle": "Non hai creato tu questo account?",
+    "notYou": "Ignora questa email: senza conferma l'indirizzo non risulta verificato.",
+    "why": "Ricevi questa email perché è stato creato l'account {{name}} su {{host}} con questo indirizzo."
+  },
+  "confirm": {
+    "subject": "Conferma l'email del tuo account TRUESAVE",
+    "preheader": "Il link di conferma vale {{days}} giorni.",
+    "title": "Conferma l'email",
+    "hello": "Ciao {{name}},",
+    "body": "conferma che questo è proprio il tuo indirizzo, così potrai sempre recuperare la password se la dimentichi.",
+    "button": "Conferma l'email",
+    "expires": "Il link di conferma vale {{days}} giorni.",
+    "notYouTitle": "Non hai creato tu questo account?",
+    "notYou": "Ignora questa email: senza conferma l'indirizzo non risulta verificato.",
+    "why": "Ricevi questa email perché è stato creato l'account {{name}} su {{host}} con questo indirizzo."
+  }
+}
