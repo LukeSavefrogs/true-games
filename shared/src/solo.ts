@@ -78,7 +78,9 @@ export const SOLO_RULES: Record<
     canWin: true,
     record: 'time',
     // At most the 81 cells, and no one fills a cell in less than half a second.
-    plausible: (r) => r.score <= 81 && r.score * 0.5 <= r.seconds + 1,
+    // A win fills every empty cell (at least 20 even when easy) and takes at
+    // least a second each: a solved grid in no time would top the records.
+    plausible: (r) => r.score <= 81 && r.score * 0.5 <= r.seconds + 1 && (!r.won || (r.score >= 20 && r.seconds >= r.score)),
   },
   solitaire: {
     levels: SOL_DRAWS,
