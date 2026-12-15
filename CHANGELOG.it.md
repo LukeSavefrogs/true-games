@@ -9,13 +9,16 @@ e questo progetto segue il [Versionamento Semantico](https://semver.org/lang/it/
 
 ## [Unreleased]
 
-## [0.3.0] - 2026-12-15
-
 ### Aggiunto
 
 - **Gioco dell'Oca**: da 2 a 4 giocatori online o sullo stesso
   dispositivo, o 1 contro 1 contro il computer, in corsa verso la
   casella 63 tra oche, scale, pozzo, prigione e scheletro.
+
+## [0.3.0] - 2026-12-15
+
+### Aggiunto
+
 - **Domino**: in 2 o in 4, tutti contro tutti o a coppie, online o contro
   il computer, con le tessere giocabili evidenziate e una mano singola o
   una partita a 50 o 100.

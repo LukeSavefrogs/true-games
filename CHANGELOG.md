@@ -9,13 +9,16 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
-## [0.3.0] - 2026-12-15
-
 ### Added
 
 - **Gioco dell'Oca** (Game of the Goose): 2 to 4 players online or on
   one device, or 1 vs 1 against the computer, racing to square 63 past
   geese, ladders, the well, the prison and the skeleton.
+
+## [0.3.0] - 2026-12-15
+
+### Added
+
 - **Domino**: 2 or 4 players, alone or in pairs, online or against the
   computer, with playable tiles highlighted and a single hand or a match
   to 50 or 100.

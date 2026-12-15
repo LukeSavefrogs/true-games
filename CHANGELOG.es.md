@@ -9,13 +9,16 @@ y este proyecto sigue el [Versionado Semántico](https://semver.org/lang/es/spec
 
 ## [Unreleased]
 
-## [0.3.0] - 2026-12-15
-
 ### Añadido
 
 - **Gioco dell'Oca** (el Juego de la Oca): de 2 a 4 jugadores online o
   en un dispositivo, o 1 contra 1 contra el ordenador, en carrera hacia
   la casilla 63 entre ocas, escaleras, pozo, cárcel y calavera.
+
+## [0.3.0] - 2026-12-15
+
+### Añadido
+
 - **Dominó**: entre 2 o 4 jugadores, todos contra todos o por parejas,
   online o contra el ordenador, con las fichas jugables resaltadas y una
   sola mano o una partida a 50 o 100.
