@@ -9,6 +9,14 @@ e questo progetto segue il [Versionamento Semantico](https://semver.org/lang/it/
 
 ## [Unreleased]
 
+### Modificato
+
+- **Pagine di errore**: "pagina non trovata", gioco, modalità o stanza
+  inesistenti e gli errori imprevisti mostrano ora una pagina centrata con
+  un disegno, una breve spiegazione e i pulsanti per tornare ai giochi, su
+  telefono e computer. Un errore non svuota più tutta l'app: la barra in
+  alto resta e "Riprova" ricarica solo la pagina.
+
 ### Corretto
 
 - **Farkle**: il tavolo resta della stessa misura sia quando tiri i

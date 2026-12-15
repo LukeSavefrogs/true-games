@@ -5,7 +5,9 @@ import { Bot, Globe, Play, Tv, User, Users, type LucideIcon } from 'lucide-react
 import { useEffect, useState, type FormEvent } from 'react';
 import { defaultOptions, getGame, POINTS } from '@veroplay/shared';
 import { Link, useNavigate, useParams } from 'react-router';
+import { ErrorState, GamesLink } from '../components/ErrorState';
 import { RulesButton } from '../components/RulesButton';
+import GameDie from '~icons/noto/game-die';
 import { findGame } from '../games';
 import { getLang, tError, tr } from '../i18n';
 import { useAccount } from '../net/account';
@@ -36,7 +38,13 @@ export function GamePage() {
 
   useEffect(leaveIdleRoom, []);
 
-  if (!game) return <p>{t`Gioco non trovato.`}</p>;
+  if (!game) {
+    return (
+      <ErrorState icon={<GameDie />} title={t`Gioco non trovato`} message={t`Questo gioco non esiste, o il link è sbagliato.`}>
+        <GamesLink />
+      </ErrorState>
+    );
+  }
 
   async function create() {
     if (!game || game.solo || !name.trim()) return;

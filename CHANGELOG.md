@@ -9,6 +9,14 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Changed
+
+- **Error pages**: "page not found", a missing game, mode or room, and
+  unexpected crashes now show a centered page with a drawing, a short
+  explanation and buttons to go back to the games, on phones and desktop.
+  A crash no longer blanks the whole app: the top bar stays and "Try
+  again" reloads just the page.
+
 ### Fixed
 
 - **Farkle**: the table keeps the same size whether you roll the dice
