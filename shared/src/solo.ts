@@ -1,3 +1,4 @@
+import { G2048_GOAL, G2048_MAX_TILE } from './games/2048';
 import { SOL_CARDS, SOL_DRAWS } from './games/solitaire';
 import { SNAKE_COLS, SNAKE_MAX_ROWS, SNAKE_SPEEDS } from './games/snake';
 import { SUDOKU_LEVELS } from './games/sudoku';
@@ -21,7 +22,7 @@ export interface SoloResult {
   level: string | null;
   /** Won (e.g. a Sudoku solved); games that can't be won report false. */
   won: boolean;
-  /** Game-specific score: fruits eaten in Snake, cells found in Sudoku, cards on the foundations in Solitario. */
+  /** Game-specific score: fruits eaten in Snake, cells found in Sudoku, cards on the foundations in Solitario, the biggest tile in 2048. */
   score: number;
   /** Active play time, without pauses. */
   seconds: number;
@@ -87,6 +88,21 @@ export const SOLO_RULES: Record<
     record: 'time',
     // Cards put on the foundations; a win puts all of them, and no deal is won in less than half a minute.
     plausible: (r) => r.score <= SOL_CARDS && (!r.won || (r.score === SOL_CARDS && r.seconds >= 30)),
+  },
+  '2048': {
+    levels: [],
+    difficulty: [],
+    // Making the 2048 tile, even going on after it.
+    canWin: true,
+    // A tile of the grid, won from the goal on. Every move adds at most 4 to
+    // the tiles' sum (merging keeps it), and even holding a key down a move
+    // takes 30 ms.
+    plausible: (r) =>
+      r.score >= 2 &&
+      r.score <= G2048_MAX_TILE &&
+      (r.score & (r.score - 1)) === 0 &&
+      r.won === r.score >= G2048_GOAL &&
+      (r.score / 4 - 2) * 0.03 <= r.seconds + 1,
   },
 };
 

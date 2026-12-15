@@ -148,6 +148,19 @@ export const SOLO_MISSIONS: Record<SoloResultGameId, readonly { id: string; goal
     { id: 'fast-1', goal: { kind: 'soloFast', gameId: 'solitaire', seconds: 5 * 60, level: '1' }, reward: 50 },
     { id: 'fast-3', goal: { kind: 'soloFast', gameId: 'solitaire', seconds: 6 * 60, level: '3' }, reward: 80 },
   ],
+  // The score is the biggest tile made; a game is won with the 2048 tile.
+  '2048': [
+    { id: 'games-10', goal: { kind: 'soloGames', gameId: '2048', count: 10 }, reward: 10 },
+    { id: 'games-50', goal: { kind: 'soloGames', gameId: '2048', count: 50 }, reward: 40 },
+    { id: 'tile-256', goal: { kind: 'soloBest', gameId: '2048', count: 256 }, reward: 10 },
+    { id: 'tile-512', goal: { kind: 'soloBest', gameId: '2048', count: 512 }, reward: 20 },
+    { id: 'tile-1024', goal: { kind: 'soloBest', gameId: '2048', count: 1024 }, reward: 50 },
+    { id: 'won-1', goal: { kind: 'soloGames', gameId: '2048', count: 1, won: true }, reward: 80 },
+    { id: 'won-5', goal: { kind: 'soloGames', gameId: '2048', count: 5, won: true }, reward: 150 },
+    { id: 'tile-4096', goal: { kind: 'soloBest', gameId: '2048', count: 4096 }, reward: 200 },
+    { id: 'time-60', goal: { kind: 'soloPlaytime', gameId: '2048', minutes: 60 }, reward: 30 },
+    { id: 'time-300', goal: { kind: 'soloPlaytime', gameId: '2048', minutes: 300 }, reward: 100 },
+  ],
 };
 
 const mission = (id: string, category: MissionCategory, goal: Goal, reward: number): MissionDef => ({

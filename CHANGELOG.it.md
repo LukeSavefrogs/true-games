@@ -19,9 +19,12 @@ e questo progetto segue il [Versionamento Semantico](https://semver.org/lang/it/
   password.
 - **Conferma email**: un'email di benvenuto alla registrazione con un link
   per confermare l'indirizzo; il profilo mostra se è confermato.
+- **2048**: un nuovo rompicapo per un giocatore con tessere ad acquerello,
+  comandi a swipe, frecce o WASD, annulla mossa, un tutorial guidato, la
+  partita salvata da riprendere e le missioni in singolo.
 - **Record per difficoltà**: una nuova scheda Record nella classifica
-  mette in fila i migliori risultati di Snake, Sudoku e Solitario, una
-  classifica per livello, tra tutti i giocatori o solo gli amici.
+  mette in fila i migliori risultati di Snake, Sudoku, Solitario e 2048,
+  una classifica per livello, tra tutti i giocatori o solo gli amici.
 
 ### Modificato
 

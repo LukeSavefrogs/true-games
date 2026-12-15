@@ -21,10 +21,14 @@ y este proyecto sigue el [Versionado Semántico](https://semver.org/lang/es/spec
 - **Confirmación del correo**: un correo de bienvenida al registrarse con
   un enlace para confirmar la dirección; el perfil muestra si está
   confirmada.
+- **2048**: un nuevo rompecabezas para un jugador con fichas de acuarela,
+  controles por deslizamiento, flechas o WASD, deshacer jugada, un
+  tutorial guiado, la partida guardada para retomar y misiones en
+  solitario.
 - **Récords por dificultad**: una nueva pestaña Récord en la
-  clasificación ordena los mejores resultados de Snake, Sudoku y
-  Solitario, una clasificación por nivel, entre todos los jugadores o
-  solo los amigos.
+  clasificación ordena los mejores resultados de Snake, Sudoku, Solitario
+  y 2048, una clasificación por nivel, entre todos los jugadores o solo
+  los amigos.
 
 ### Cambiado
 
