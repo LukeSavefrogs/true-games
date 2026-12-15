@@ -31,13 +31,18 @@ const RIGHT = OCA_W - LEFT;
 const TOP = LEFT;
 const BOTTOM = OCA_H - LEFT;
 
-/** The goal island, inside the last turn. */
+/** Inset of the island from the center line of the outer turn. */
 const ISLAND_IN = (TURNS - 1) * STEP + BAND / 2 + GAP;
+/** The last turn ends with a U-turn under the island, leading into it from below. */
+const U_RADIUS = (OCA_W / 2 - LEFT - (TURNS - 1) * STEP) / 2;
+const U_TOP = BOTTOM - (TURNS - 1) * STEP - BAND / 2 - GAP - U_RADIUS - BAND / 2;
+
+/** The goal island, inside the last turn; the track's end slips under its round bottom. */
 export const OCA_ISLAND = (() => {
   const x = LEFT + ISLAND_IN;
   const y = TOP + ISLAND_IN;
   const w = RIGHT - ISLAND_IN - x;
-  const h = BOTTOM - ISLAND_IN - y;
+  const h = U_TOP + 6 - y;
   return { x, y, w, h, r: w / 2 };
 })();
 
@@ -72,9 +77,11 @@ const LINE: { p: Pt; at: number }[] = (() => {
     line([r - rt, t], [l + rt, t]);
     arc(l + rt, t + rt, rt, -Math.PI / 2);
     if (k === TURNS - 1) {
-      // The last turn ends beside the bottom of the island.
-      line([l, t + rt], [l, OCA_ISLAND.y + OCA_ISLAND.h]);
-      pts.push([l, OCA_ISLAND.y + OCA_ISLAND.h]);
+      // The last turn goes down, turns under the island and ends going up into it.
+      line([l, t + rt], [l, U_TOP]);
+      arc(l + U_RADIUS, U_TOP, U_RADIUS, Math.PI);
+      arc(l + U_RADIUS, U_TOP, U_RADIUS, Math.PI / 2);
+      pts.push([l + 2 * U_RADIUS, U_TOP]);
       break;
     }
     // Down the left side and into the next turn, inside this one.
@@ -151,4 +158,4 @@ export const OCA_CELL = CELL;
 
 /** Where a pawn on `square` stands. */
 export const ocaCenter = (square: number): Pt =>
-  square >= OCA_GOAL ? [OCA_ISLAND.x + OCA_ISLAND.w / 2, OCA_ISLAND.y + OCA_ISLAND.h * 0.7] : OCA_CELLS[square].c;
+  square >= OCA_GOAL ? [OCA_ISLAND.x + OCA_ISLAND.w / 2, OCA_ISLAND.y + OCA_ISLAND.h * 0.8] : OCA_CELLS[square].c;

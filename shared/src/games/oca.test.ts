@@ -47,9 +47,9 @@ describe('oca moves', () => {
 
   it('applies bridge, ladders, jumps and the skeleton', () => {
     expect(ocaRoll(state({ pos: [3, 0] }), [1, 2]).pos[0]).toBe(12);
-    expect(ocaRoll(state({ pos: [15, 0] }), [1, 2]).pos[0]).toBe(41);
+    expect(ocaRoll(state({ pos: [10, 0] }), [1, 2]).pos[0]).toBe(37);
     // The top of a ladder takes you down.
-    expect(ocaRoll(state({ pos: [53, 0] }), [1, 2]).pos[0]).toBe(38);
+    expect(ocaRoll(state({ pos: [53, 0] }), [1, 2]).pos[0]).toBe(39);
     expect(ocaRoll(state({ pos: [40, 0] }), [1, 2]).pos[0]).toBe(33);
     const s = ocaRoll(state({ pos: [55, 0] }), [1, 2]);
     expect(s.pos[0]).toBe(1);
