@@ -2629,6 +2629,7 @@ msgid "QR code per {url}"
 msgstr "Código QR para {url}"
 
 #: src/components/LeaveGameDialog.tsx
+#: src/marathon/SetupButton.tsx
 msgid "Abbandonare la partita?"
 msgstr "¿Abandonar la partida?"
 
@@ -4788,6 +4789,7 @@ msgstr "Ofrecer tablas"
 
 #: src/games/chess/ChessTable.tsx
 #: src/games/solitaire/SolitaireSolo.tsx
+#: src/marathon/SetupButton.tsx
 msgid "Abbandona"
 msgstr "Abandonar"
 
@@ -8649,6 +8651,11 @@ msgstr "{total, plural, one {# punto de las partidas del maratón} other {# punt
 #: src/marathon/MarathonRoom.tsx
 msgid "Niente bonus: le partite sono state troppo brevi (in media meno di un minuto)."
 msgstr "Sin bonificación: las partidas fueron demasiado cortas (menos de un minuto de media)."
+
+#: src/marathon/SetupButton.tsx
+#: src/pages/LocalPage.tsx
+msgid "La partita in corso andrà persa."
+msgstr "La partida en curso se perderá."
 
 #: src/net/account.ts
 #: src/net/socket.ts
