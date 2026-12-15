@@ -1,6 +1,6 @@
 import { t, ph } from '@lingui/core/macro';
 import { OCA_GOAL, OCA_SQUARES, type OcaKind, type OcaState } from '@veroplay/shared';
-import { useEffect, useState, type ComponentType, type SVGProps } from 'react';
+import { useEffect, useId, useState, type ComponentType, type SVGProps } from 'react';
 import Bridge from '~icons/noto/bridge-at-night';
 import Bucket from '~icons/noto/bucket';
 import Chains from '~icons/noto/chains';
@@ -8,11 +8,11 @@ import Cyclone from '~icons/noto/cyclone';
 import Forward from '~icons/noto/fast-forward-button';
 import Reverse from '~icons/noto/fast-reverse-button';
 import Goose from '~icons/noto/goose';
+import Herb from '~icons/noto/herb';
 import Inn from '~icons/noto/beer-mug';
 import Skull from '~icons/noto/skull';
-import Trophy from '~icons/noto/trophy';
 import { playSound } from '../../audio';
-import { OCA_CELLS, ocaCenter } from './geometry';
+import { OCA_BAND, OCA_CELLS, OCA_H, OCA_ISLAND, OCA_TRACK, OCA_W, ocaCenter } from './geometry';
 import './oca.css';
 
 /** Duration of the dice animation. */
@@ -113,10 +113,25 @@ export function useOcaAnimation(state: OcaState) {
 /** Pawns on the same square sit side by side. */
 const OFFSETS: Record<number, [number, number][]> = {
   1: [[0, 0]],
-  2: [[-0.17, 0], [0.17, 0]],
-  3: [[-0.17, -0.14], [0.17, -0.14], [0, 0.16]],
-  4: [[-0.17, -0.16], [0.17, -0.16], [-0.17, 0.16], [0.17, 0.16]],
+  2: [[-5, 0], [5, 0]],
+  3: [[-6, -2], [6, -2], [0, 4]],
+  4: [[-6, -3], [6, -3], [-6, 4], [6, 4]],
 };
+
+/** A goose-shaped pawn, standing on (0, 0). */
+function GoosePawn() {
+  return (
+    <>
+      <ellipse cx="0" cy="0" rx="7.5" ry="2.4" className="oca-pawn-base" />
+      <path d="M-8.5,-6.5 L-12,-9.5 L-7,-8.6 Z" className="oca-pawn-body" />
+      <path d="M1.5,-7 C1,-11 1.6,-14.5 3.8,-16.5" className="oca-pawn-neck" />
+      <ellipse cx="-1.5" cy="-5.3" rx="7.8" ry="4.6" className="oca-pawn-body" />
+      <circle cx="4.4" cy="-17" r="2.9" className="oca-pawn-body" />
+      <path d="M6.8,-18 L10.6,-16.7 L6.8,-15.4 Z" className="oca-pawn-beak" />
+      <circle cx="5" cy="-17.6" r="0.75" className="oca-pawn-eye" />
+    </>
+  );
+}
 
 interface Props {
   state: OcaState;
@@ -127,36 +142,61 @@ interface Props {
   colorOf: (player: number) => number;
 }
 
+/** Soft watercolor patches on the paper: [cx, cy, rx, ry]. */
+const WASHES: [number, number, number, number][] = [
+  [30, 30, 48, 36],
+  [OCA_W - 20, OCA_H - 34, 56, 44],
+  [OCA_W - 30, 36, 44, 32],
+  [26, OCA_H - 40, 40, 34],
+  [OCA_W / 2, OCA_H / 2, 40, 90],
+];
+
 export function OcaBoard({ state, shown, active, colorOf }: Props) {
-  const track = OCA_CELLS.map((_, sq) => ocaCenter(sq).join(',')).join(' ');
+  const id = useId();
   const ladders = Object.entries(OCA_SQUARES).flatMap(([from, sq]) =>
     sq.kind === 'scala' ? [{ from: ocaCenter(Number(from)), to: ocaCenter(sq.to) }] : [],
   );
   const groups = new Map<number, number[]>();
   shown.forEach((sq, i) => groups.set(sq, [...(groups.get(sq) ?? []), i]));
+  const island = OCA_ISLAND;
+  const ix = island.x + island.w / 2;
 
   return (
     <div className="oca-board">
-      <svg viewBox="0 0 8 8" role="img" aria-label={t`Tabellone del Gioco dell'Oca`}>
-        <rect width="8" height="8" rx="0.3" className="oca-bg" />
-        <polyline points={track} className="oca-track" />
-        {OCA_CELLS.map(([r, c], sq) => {
+      <svg viewBox={`0 0 ${OCA_W} ${OCA_H}`} role="img" aria-label={t`Tabellone del Gioco dell'Oca`}>
+        <rect x="1.5" y="1.5" width={OCA_W - 3} height={OCA_H - 3} rx="22" className="oca-bg" />
+        {/* Soft watercolor patches in the corners. */}
+        <defs>
+          {[1, 2, 3].map((w) => (
+            <radialGradient key={w} id={`${id}-w${w}`} className={`oca-wash w${w}`}>
+              <stop offset="0" stopOpacity="1" />
+              <stop offset="1" stopOpacity="0" />
+            </radialGradient>
+          ))}
+        </defs>
+        {WASHES.map(([cx, cy, rx, ry], i) => (
+          <ellipse key={i} cx={cx} cy={cy} rx={rx} ry={ry} fill={`url(#${id}-w${(i % 3) + 1})`} className="oca-wash" />
+        ))}
+        <path d={OCA_TRACK} className="oca-track" style={{ strokeWidth: OCA_BAND + 2.5 }} />
+        {OCA_CELLS.map(({ d, c: [x, y] }, sq) => {
           const special = OCA_SQUARES[sq];
-          const kind = sq === 0 ? 'start' : sq === OCA_GOAL ? 'goal' : (special?.kind ?? 'plain');
-          const Icon = sq === OCA_GOAL ? Trophy : special ? ICONS[special.kind] : undefined;
+          const kind = sq === 0 ? 'start' : (special?.kind ?? 'plain');
+          const Icon = special ? ICONS[special.kind] : undefined;
           const to = special && 'to' in special && special.kind !== 'scala' ? special.to : null;
           return (
             <g key={sq} className={`oca-cell k-${kind}`}>
               <title>{ocaSquareLabel(sq)}</title>
-              <rect x={c + 0.09} y={r + 0.09} width="0.82" height="0.82" rx="0.14" />
+              <path d={d} />
               {sq === 0 ? (
-                <text x={c + 0.5} y={r + 0.53} className="oca-start">{t`Via`}</text>
+                <text x={x} y={y + 0.5} className="oca-start">{t`Via`}</text>
+              ) : Icon ? (
+                <>
+                  <Icon x={x - 8} y={y - 7.5} width="16" height="16" aria-hidden="true" />
+                  <text x={x - 9} y={y - 7} className="oca-num small">{sq}</text>
+                  {to !== null && <text x={x + 10} y={y + 10.5} className="oca-to">→{to}</text>}
+                </>
               ) : (
-                <text x={c + 0.16} y={r + 0.27} className="oca-num">{sq}</text>
-              )}
-              {Icon && <Icon x={c + 0.27} y={r + 0.27} width="0.46" height="0.46" aria-hidden="true" />}
-              {to !== null && (
-                <text x={c + 0.85} y={r + 0.83} className="oca-to">→{to}</text>
+                <text x={x} y={y + 0.5} className="oca-num">{sq}</text>
               )}
             </g>
           );
@@ -164,18 +204,27 @@ export function OcaBoard({ state, shown, active, colorOf }: Props) {
         {ladders.map(({ from: [x1, y1], to: [x2, y2] }, i) => {
           const len = Math.hypot(x2 - x1, y2 - y1);
           const angle = (Math.atan2(y2 - y1, x2 - x1) * 180) / Math.PI;
-          const rungs = Math.max(2, Math.round(len / 0.16));
+          const rungs = Math.max(3, Math.round(len / 5));
           return (
             <g key={i} className="oca-ladder" transform={`translate(${x1} ${y1}) rotate(${angle})`}>
-              <line x1="0" y1="-0.12" x2={len} y2="-0.12" />
-              <line x1="0" y1="0.12" x2={len} y2="0.12" />
               {Array.from({ length: rungs }, (_, k) => {
                 const x = ((k + 0.5) / rungs) * len;
-                return <line key={k} x1={x} y1="-0.12" x2={x} y2="0.12" className="rung" />;
+                return <line key={k} x1={x} y1="-4.5" x2={x} y2="4.5" className="rung" />;
               })}
+              <line x1="-2" y1="-4.5" x2={len + 2} y2="-4.5" />
+              <line x1="-2" y1="4.5" x2={len + 2} y2="4.5" />
             </g>
           );
         })}
+        <g className="oca-island">
+          <title>{ocaSquareLabel(OCA_GOAL)}</title>
+          <rect x={island.x} y={island.y} width={island.w} height={island.h} rx={island.r} />
+          <text x={ix} y={island.y + 22} className="oca-num">{OCA_GOAL}</text>
+          <Herb x={ix - 27} y={island.y + island.h * 0.38} width="16" height="16" aria-hidden="true" />
+          <Herb x={ix + 11} y={island.y + island.h * 0.38} width="16" height="16" aria-hidden="true" />
+          <Goose x={ix - 16} y={island.y + island.h * 0.3} width="32" height="32" aria-hidden="true" />
+          <text x={ix} y={island.y + island.h * 0.3 + 46} className="oca-goal">{t`Arrivo`}</text>
+        </g>
         {shown.map((sq, i) => {
           const group = groups.get(sq)!;
           const [dx, dy] = OFFSETS[Math.min(group.length, 4)][group.indexOf(i)];
@@ -183,10 +232,12 @@ export function OcaBoard({ state, shown, active, colorOf }: Props) {
           return (
             <g
               key={i}
-              className={`oca-pawn c${colorOf(i)} ${i === active ? 'active' : ''}`}
-              style={{ transform: `translate(${x + dx}px, ${y + dy}px)` }}
+              className={`oca-pawn c${colorOf(i)} ${i === active ? 'active' : ''} ${group.length > 1 ? 'small' : ''}`}
+              style={{ transform: `translate(${x + dx}px, ${y + dy + 7}px)` }}
             >
-              <circle r={group.length > 1 ? 0.15 : 0.2} />
+              <g className="oca-pawn-shape">
+                <GoosePawn />
+              </g>
             </g>
           );
         })}

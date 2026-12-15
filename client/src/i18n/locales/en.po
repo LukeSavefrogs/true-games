@@ -5350,6 +5350,7 @@ msgid "Partenza"
 msgstr "Start"
 
 #: src/games/oca/OcaBoard.tsx:43
+#: src/games/oca/OcaBoard.tsx:226
 msgid "Arrivo"
 msgstr "Finish"
 
@@ -5393,11 +5394,11 @@ msgstr "Prison: miss {n} turns"
 msgid "Pozzo: fermo finché non arriva un altro giocatore"
 msgstr "Well: stuck until another player arrives"
 
-#: src/games/oca/OcaBoard.tsx:140
+#: src/games/oca/OcaBoard.tsx:166
 msgid "Tabellone del Gioco dell'Oca"
 msgstr "Game of the Goose board"
 
-#: src/games/oca/OcaBoard.tsx:153
+#: src/games/oca/OcaBoard.tsx:191
 msgid "Via"
 msgstr "Go"
 

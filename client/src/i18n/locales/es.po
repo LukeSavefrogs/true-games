@@ -5350,6 +5350,7 @@ msgid "Partenza"
 msgstr "Salida"
 
 #: src/games/oca/OcaBoard.tsx:43
+#: src/games/oca/OcaBoard.tsx:226
 msgid "Arrivo"
 msgstr "Llegada"
 
@@ -5393,11 +5394,11 @@ msgstr "Cárcel: {n} turnos sin jugar"
 msgid "Pozzo: fermo finché non arriva un altro giocatore"
 msgstr "Pozo: quieto hasta que llegue otro jugador"
 
-#: src/games/oca/OcaBoard.tsx:140
+#: src/games/oca/OcaBoard.tsx:166
 msgid "Tabellone del Gioco dell'Oca"
 msgstr "Tablero del Juego de la Oca"
 
-#: src/games/oca/OcaBoard.tsx:153
+#: src/games/oca/OcaBoard.tsx:191
 msgid "Via"
 msgstr "Salida"
 
