@@ -12,10 +12,10 @@ name: Preview cleanup
 # and Deployments (read and write) on this repository. Without it the
 # environments stay, with a warning (see docs/en/preview-cleanup.md).
 on:
-  # pull_request_target, not pull_request: it gets a writable token and the
-  # secret also for PRs from forks and Dependabot. Safe, as nothing from the
-  # PR is checked out or run.
-  pull_request_target:
+  # Not pull_request_target: GitHub blocks it in public repositories since
+  # 2026-12-02 (startup_failure). PRs from forks or Dependabot get no secret
+  # and a read-only token here: the manual run cleans up after them.
+  pull_request:
     types: [closed]
   workflow_dispatch:
     inputs:
@@ -56,7 +56,7 @@ jobs:
             };
 
             let isTarget;
-            if (context.eventName === 'pull_request_target') {
+            if (context.eventName === 'pull_request') {
               const { number } = context.payload.pull_request;
               isTarget = (pr) => pr === number;
             } else {
