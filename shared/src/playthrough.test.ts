@@ -12,6 +12,7 @@ import {
   type BattleshipLevel,
   type BattleshipState,
 } from './games/battleship';
+import { chess, chessCpuMove, type ChessState } from './games/chess';
 import { dama, damaCpuMove, type DamaState } from './games/dama';
 import { briscola, briscolaCpuMove, briscolaView, type BriscolaState } from './games/briscola';
 import { domino, dominoCpuMove, dominoView, type DominoState } from './games/domino';
@@ -160,6 +161,12 @@ const cases = [
     options: [{}, { capture: 'free' }, { menTakeKings: true }, { timer: 'turn30' }],
     cpu: (s: DamaState) => ({ path: damaCpuMove(s, s.turn ? 1 : 3, 0.2) }),
   } satisfies Case<DamaState>,
+  {
+    game: chess,
+    players: [2],
+    options: [{}, { hints: false }, { timer: 'blitz3' }],
+    cpu: (s: ChessState) => chessCpuMove(s, { depth: s.turn ? 1 : 2, ms: 50, mistakes: 0.3 }),
+  } satisfies Case<ChessState>,
 ] as Case<unknown>[];
 
 describe.each(cases.map((c) => [c.game.id, c] as const))('%s played to the end', (_, c) => {
