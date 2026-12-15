@@ -65,7 +65,7 @@ The first `docker compose up` (or `docker compose run --rm deps`) also installs 
 
 When a release is created on GitHub (draft or published), a workflow (`.github/workflows/release-notes.yml`) fills in its notes from `CHANGELOG.md` by itself, using two Marketplace actions: [`mindsers/changelog-reader-action`](https://github.com/mindsers/changelog-reader-action) looks for the `## [<version>]` section matching the tag (or, if there isn't one yet, the `[Unreleased]` section) and [`irongut/EditRelease`](https://github.com/irongut/EditRelease) sets it as the release notes.
 
-The changelog can also be read in the site, on the **What's new** page (`/changelog`, from the avatar menu), in the player's language: `client/src/changelog.ts` reads `CHANGELOG.md` and its translations when the client is built and loads only the one needed. A test (`client/src/changelog.test.ts`) checks that the translations have the same releases and entries as `CHANGELOG.md`.
+The changelog can also be read in the site, on the **What's new** page (`/changelog`, from the avatar menu, next to the app version), in the player's language: `client/src/changelog.ts` reads `CHANGELOG.md` and its translations when the client is built and loads only the one needed. A test (`client/src/changelog.test.ts`) checks that the translations have the same releases and entries as `CHANGELOG.md`. The version shown (`__APP_VERSION__`, from the root `package.json`, set in `client/vite.config.ts`) changes with each release.
 
 ## Catalogue
 

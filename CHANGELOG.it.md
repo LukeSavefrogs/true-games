@@ -9,6 +9,8 @@ e questo progetto segue il [Versionamento Semantico](https://semver.org/lang/it/
 
 ## [Unreleased]
 
+## [0.3.0] - 2026-12-15
+
 ### Aggiunto
 
 - **Gioco dell'Oca**: da 2 a 4 giocatori online o sullo stesso
@@ -48,6 +50,8 @@ e questo progetto segue il [Versionamento Semantico](https://semver.org/lang/it/
 - **Missioni in singolo**: per Snake, Sudoku e Solitario Sfida, in una
   nuova scheda del profilo, danno punti bonus. Le partite offline contano
   appena torni online.
+- **Versione dell'app**: accanto a "Novità" nel menu dell'avatar e nella
+  pagina "Novità".
 
 ### Modificato
 
@@ -203,6 +207,7 @@ e questo progetto segue il [Versionamento Semantico](https://semver.org/lang/it/
 - **Rubamazzo**: il layout non salta più quando la mano o il tavolo si
   svuotano.
 
-[unreleased]: https://github.com/LukeSavefrogs/true-games/compare/v0.2.0...HEAD
+[unreleased]: https://github.com/LukeSavefrogs/true-games/compare/v0.3.0...HEAD
+[0.3.0]: https://github.com/LukeSavefrogs/true-games/compare/v0.2.0...v0.3.0
 [0.2.0]: https://github.com/LukeSavefrogs/true-games/compare/v0.1.0...v0.2.0
 [0.1.0]: https://github.com/LukeSavefrogs/true-games/releases/tag/v0.1.0

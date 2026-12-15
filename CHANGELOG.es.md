@@ -9,6 +9,8 @@ y este proyecto sigue el [Versionado Semántico](https://semver.org/lang/es/spec
 
 ## [Unreleased]
 
+## [0.3.0] - 2026-12-15
+
 ### Añadido
 
 - **Gioco dell'Oca** (el Juego de la Oca): de 2 a 4 jugadores online o
@@ -49,6 +51,8 @@ y este proyecto sigue el [Versionado Semántico](https://semver.org/lang/es/spec
 - **Misiones para un jugador**: de Snake, Sudoku y Solitario Sfida, en una
   nueva pestaña del perfil, dan puntos extra. Las partidas sin conexión
   cuentan en cuanto vuelves a estar online.
+- **Versión de la app**: junto a "Novedades" en el menú del avatar y en la
+  página "Novedades".
 
 ### Cambiado
 
@@ -205,6 +209,7 @@ y este proyecto sigue el [Versionado Semántico](https://semver.org/lang/es/spec
 - **Scopa**: sus cartas ya no usan los estilos de las cartas de Scartino.
 - **Rubamazzo**: el diseño ya no salta cuando la mano o la mesa se vacían.
 
-[unreleased]: https://github.com/LukeSavefrogs/true-games/compare/v0.2.0...HEAD
+[unreleased]: https://github.com/LukeSavefrogs/true-games/compare/v0.3.0...HEAD
+[0.3.0]: https://github.com/LukeSavefrogs/true-games/compare/v0.2.0...v0.3.0
 [0.2.0]: https://github.com/LukeSavefrogs/true-games/compare/v0.1.0...v0.2.0
 [0.1.0]: https://github.com/LukeSavefrogs/true-games/releases/tag/v0.1.0
