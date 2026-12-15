@@ -34,7 +34,9 @@ export function BurracoLocal(_: { mode: LocalMode }) {
           <p className="hint">
             {options.format === '2v2'
               ? t`Giochi in coppia con il computer contro altri due computer.`
-              : t`Sfida a due contro il computer.`}
+              : options.format === '3'
+                ? t`Giochi in tre con due computer: chi prende per primo il pozzetto da 18 resta da solo, gli altri due fanno coppia.`
+                : t`Sfida a due contro il computer.`}
           </p>
           <button className="btn primary" onClick={() => setStarted(true)}>
             {t`Inizia`}
