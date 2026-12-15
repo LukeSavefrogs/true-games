@@ -9,6 +9,12 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Added
+
+- **Scacchi** (chess): online, on one device or against the computer
+  (three levels, no points), with the full rules, Bullet, Blitz or Rapid
+  clocks and optional hints for the legal moves.
+
 ## [0.3.0] - 2026-12-15
 
 ### Added

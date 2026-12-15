@@ -9,6 +9,12 @@ y este proyecto sigue el [Versionado Semántico](https://semver.org/lang/es/spec
 
 ## [Unreleased]
 
+### Añadido
+
+- **Scacchi** (ajedrez): online, en el mismo dispositivo o contra el
+  ordenador (tres niveles, sin puntos), con todas las reglas, relojes
+  Bullet, Blitz o Rápidas y la sugerencia opcional de jugadas válidas.
+
 ## [0.3.0] - 2026-12-15
 
 ### Añadido

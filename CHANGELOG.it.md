@@ -9,6 +9,12 @@ e questo progetto segue il [Versionamento Semantico](https://semver.org/lang/it/
 
 ## [Unreleased]
 
+### Aggiunto
+
+- **Scacchi**: online, sullo stesso dispositivo o contro il computer
+  (tre livelli, senza punti), con tutte le regole, orologi Bullet, Blitz
+  o Rapid e il suggerimento facoltativo delle mosse valide.
+
 ## [0.3.0] - 2026-12-15
 
 ### Aggiunto
