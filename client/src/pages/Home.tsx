@@ -28,7 +28,7 @@ let lastPlayers: number | null = null;
 let lastQuery = '';
 
 /** Finds games by title even with a few typos ("scacci", "sudocu"), ignoring accents. */
-const SEARCH_OPTIONS = { keys: ['name'], threshold: 0.3, ignoreLocation: true, ignoreDiacritics: true };
+const SEARCH_OPTIONS = { keys: ['name'], threshold: 0.24, ignoreLocation: true, ignoreDiacritics: true };
 
 /** Ids of the games whose (translated) title matches the query. */
 const searchGames = (query: string) =>
