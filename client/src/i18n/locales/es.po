@@ -5622,7 +5622,7 @@ msgstr "Desliza las fichas, une las iguales y llega a 2048."
 
 #: src/games/index.ts:413
 #: src/games/suspended.ts:79
-msgid "Il Gioco del 15"
+msgid "Gioco del 15"
 msgstr "Rompecabezas del 15"
 
 #: src/games/index.ts:416

@@ -410,7 +410,7 @@ const games: Entry<GameUi>[] = [
   {
     id: 'fifteen',
     solo: true,
-    name: msg`Il Gioco del 15`,
+    name: msg`Gioco del 15`,
     icon: Puzzle,
     art: fifteenArt,
     tagline: msg`Fai scorrere le tessere e rimettile in ordine da 1 a 15.`,

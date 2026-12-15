@@ -5622,8 +5622,8 @@ msgstr "Fai scorrere le tessere, unisci quelle uguali e arriva a 2048."
 
 #: src/games/index.ts:413
 #: src/games/suspended.ts:79
-msgid "Il Gioco del 15"
-msgstr "Il Gioco del 15"
+msgid "Gioco del 15"
+msgstr "Gioco del 15"
 
 #: src/games/index.ts:416
 msgid "Fai scorrere le tessere e rimettile in ordine da 1 a 15."

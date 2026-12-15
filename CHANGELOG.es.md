@@ -11,7 +11,7 @@ y este proyecto sigue el [Versionado Semántico](https://semver.org/lang/es/spec
 
 ### Añadido
 
-- **Il Gioco del 15** (rompecabezas del 15): un nuevo rompecabezas para
+- **Gioco del 15** (rompecabezas del 15): un nuevo rompecabezas para
   un jugador con fichas pastel en una bandeja de madera. Toca, arrastra o
   desliza las fichas (o usa las flechas) para volver a ordenarlas del 1 al
   15; cada mezcla se puede resolver. Tiempo y movimientos a la vista, tus

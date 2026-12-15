@@ -1,7 +1,7 @@
 import type { Rng } from './snake';
 
 /*
- * Il Gioco del 15: a single-player sliding puzzle, played only on the device
+ * Gioco del 15: a single-player sliding puzzle, played only on the device
  * (like 2048), so it isn't a `TurnBasedGame`. Fifteen numbered tiles and one
  * gap on a 4×4 grid: a tile next to the gap slides into it, and the puzzle is
  * solved when the tiles read 1 to 15, row by row, with the gap at the end.

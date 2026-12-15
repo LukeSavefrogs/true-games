@@ -11,7 +11,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Added
 
-- **Il Gioco del 15** (15 Puzzle): a new single-player sliding puzzle with
+- **Gioco del 15** (15 Puzzle): a new single-player sliding puzzle with
   pastel tiles in a wooden tray. Tap, drag or swipe the tiles (or use the
   arrow keys) to put them back in order from 1 to 15; every shuffle can be
   solved. Time and moves on screen, your records, the game saved to resume

@@ -76,7 +76,7 @@ const RESUMABLE: Resumable[] = [
   {
     gameId: 'fifteen',
     mode: 'solo',
-    name: msg`Il Gioco del 15`,
+    name: msg`Gioco del 15`,
     saved: () => fifteen.readSaved() !== null,
     end() {
       const saved = fifteen.readSaved();

@@ -5622,7 +5622,7 @@ msgstr "Slide the tiles, merge equal ones and reach 2048."
 
 #: src/games/index.ts:413
 #: src/games/suspended.ts:79
-msgid "Il Gioco del 15"
+msgid "Gioco del 15"
 msgstr "15 Puzzle"
 
 #: src/games/index.ts:416
