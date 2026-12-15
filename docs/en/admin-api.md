@@ -1,6 +1,16 @@
 # Admin API
 
-Read-only HTTP endpoints for the maintainers, e.g. to see who is playing before a deploy. They live under `/api/admin` and answer only with the secret token in `ADMIN_TOKEN`.
+Read-only HTTP endpoints to see who is playing, e.g. before a deploy: `/api/online` gives anyone the counts only, while the endpoints under `/api/admin`, which name the players, answer only with the secret token in `ADMIN_TOKEN`.
+
+## `GET /api/online` (public)
+
+Only how many players are online, with no names or ids, so it needs no token and is always on:
+
+```json
+{ "ok": true, "counts": { "online": 4, "inGame": 3, "playing": 2, "playingLocal": 1 } }
+```
+
+`inGame` is `playing` (online rooms in play) plus `playingLocal` (games on the device). The deploy workflow reads it (see below).
 
 ## Setup
 
@@ -48,16 +58,15 @@ A player with several tabs or devices counts once. The data is in the server's m
 
 ## Holding a deploy while people play
 
-Before calling the deploy hook, the deploy workflow (`.github/workflows/deploy.yml`) asks this API how many players are in a game (`counts.inGame`). Above the threshold it checks again every minute; once they are at or below it, it deploys. After 30 minutes it gives up and fails: run it again later, or with **force**.
+Before calling the deploy hook, the deploy workflow (`.github/workflows/deploy.yml`) asks `GET /api/online` how many players are in a game (`counts.inGame`). Above the threshold it checks again every minute; once they are at or below it, it deploys. After 30 minutes it gives up and fails: run it again later, or with **force**.
 
 Setup, in the `production` environment of the repository (Settings → Environments → production):
 
 | Name | Kind | Value |
 | --- | --- | --- |
-| `ADMIN_TOKEN` | secret | the same token set on the server |
 | `APP_URL` | variable | the site's address, e.g. `https://truesave.onrender.com` |
 | `MAX_IN_GAME` | variable | most players in a game to deploy (optional, default `3`) |
 
-Until `ADMIN_TOKEN` and `APP_URL` are set the check is skipped with a warning, and deploys go as before. If the API doesn't answer (wrong token or address) the deploy fails. Running the workflow by hand (Actions → Deploy → **Run workflow**) also offers **force**, to deploy at once, and **max_in_game**, a threshold for that run only.
+Until `APP_URL` is set the check is skipped with a warning, and deploys go as before. If the site doesn't answer (e.g. a wrong address) the deploy fails. Running the workflow by hand (Actions → Deploy → **Run workflow**) also offers **force**, to deploy at once, and **max_in_game**, a threshold for that run only.
 
 Games already survive a deploy (see [Deploy](../../README.md#deploy-on-render)), so the check only spares players the short "server update" pause.

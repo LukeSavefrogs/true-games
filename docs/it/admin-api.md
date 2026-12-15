@@ -1,6 +1,16 @@
 # API di amministrazione
 
-Endpoint HTTP di sola lettura per chi gestisce il sito, ad esempio per vedere chi sta giocando prima di un deploy. Stanno sotto `/api/admin` e rispondono solo con il token segreto in `ADMIN_TOKEN`.
+Endpoint HTTP di sola lettura per vedere chi sta giocando, ad esempio prima di un deploy: `/api/online` dà a chiunque solo i conteggi, mentre gli endpoint sotto `/api/admin`, che dicono chi sono i giocatori, rispondono solo con il token segreto in `ADMIN_TOKEN`.
+
+## `GET /api/online` (pubblico)
+
+Solo quanti giocatori sono online, senza nomi né id, quindi non serve il token ed è sempre attivo:
+
+```json
+{ "ok": true, "counts": { "online": 4, "inGame": 3, "playing": 2, "playingLocal": 1 } }
+```
+
+`inGame` è `playing` (stanze online in gioco) più `playingLocal` (partite sul dispositivo). Lo legge il workflow di deploy (vedi sotto).
 
 ## Configurazione
 
@@ -48,16 +58,15 @@ Un giocatore con più schede o dispositivi conta una volta. I dati stanno nella 
 
 ## Rimandare un deploy mentre si gioca
 
-Prima di chiamare il deploy hook, il workflow di deploy (`.github/workflows/deploy.yml`) chiede a questa API quanti giocatori sono in partita (`counts.inGame`). Sopra la soglia ricontrolla ogni minuto; quando sono pari o sotto, fa il deploy. Dopo 30 minuti rinuncia e fallisce: rilancialo più tardi, o con **force**.
+Prima di chiamare il deploy hook, il workflow di deploy (`.github/workflows/deploy.yml`) chiede a `GET /api/online` quanti giocatori sono in partita (`counts.inGame`). Sopra la soglia ricontrolla ogni minuto; quando sono pari o sotto, fa il deploy. Dopo 30 minuti rinuncia e fallisce: rilancialo più tardi, o con **force**.
 
 Configurazione, nell'environment `production` del repository (Settings → Environments → production):
 
 | Nome | Tipo | Valore |
 | --- | --- | --- |
-| `ADMIN_TOKEN` | secret | lo stesso token impostato sul server |
 | `APP_URL` | variable | l'indirizzo del sito, es. `https://truesave.onrender.com` |
 | `MAX_IN_GAME` | variable | massimo di giocatori in partita per fare il deploy (facoltativo, predefinito `3`) |
 
-Finché `ADMIN_TOKEN` e `APP_URL` non sono impostati il controllo viene saltato con un avviso, e i deploy vanno come prima. Se l'API non risponde (token o indirizzo sbagliati) il deploy fallisce. Lanciando il workflow a mano (Actions → Deploy → **Run workflow**) ci sono anche **force**, per fare subito il deploy, e **max_in_game**, una soglia solo per quella volta.
+Finché `APP_URL` non è impostata il controllo viene saltato con un avviso, e i deploy vanno come prima. Se il sito non risponde (ad esempio per un indirizzo sbagliato) il deploy fallisce. Lanciando il workflow a mano (Actions → Deploy → **Run workflow**) ci sono anche **force**, per fare subito il deploy, e **max_in_game**, una soglia solo per quella volta.
 
 Le partite sopravvivono già a un deploy (vedi [Deploy](../../README.it.md#deploy-su-render)), quindi il controllo risparmia ai giocatori solo la breve pausa "aggiornamento del server".
