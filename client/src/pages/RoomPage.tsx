@@ -141,7 +141,7 @@ function Room({ code, name, changeName }: { code: string; name: string; changeNa
           {pts ? ` · ${earned}` : ''}
         </>
       );
-    // The rematch, with the same players and rules, starts once everyone asks for it.
+    // Once everyone asks for the rematch, the room goes back to the lobby (rules, then the host starts).
     const asked = room.rematch.includes(me);
     const goneNames = listNames(room.gone.map((p) => p.name));
     const blocked = invalidPlayers
@@ -166,7 +166,6 @@ function Room({ code, name, changeName }: { code: string; name: string; changeNa
         rematchCount={room.rematch.length > 0 && !blocked ? `${room.rematch.length}/${room.players.length}` : undefined}
         onBack={leaveGame}
       >
-        {optionsForm}
         {canInvite && <RoomInvites room={room} />}
         <RematchStatus room={room} me={me} blocked={blocked} />
       </EndScreen>

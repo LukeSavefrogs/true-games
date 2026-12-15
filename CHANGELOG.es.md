@@ -22,9 +22,11 @@ y este proyecto sigue el [Versionado Semántico](https://semver.org/lang/es/spec
 
 ### Cambiado
 
-- **Revancha**: online la revancha empieza solo cuando la piden todos los
+- **Revancha**: online la revancha la tienen que pedir todos los
   jugadores, y la pantalla de fin de partida muestra quién ya la ha pedido
-  (tocando de nuevo se cancela). Si un jugador sale tras la partida, los
+  (tocando de nuevo se cancela). Luego se vuelve a la sala, donde el
+  anfitrión puede cambiar las reglas y empezar; el fin de partida ya no
+  muestra las reglas. Si un jugador sale tras la partida, los
   demás se quedan en el resultado, con su nombre aún en la mesa y la
   revancha bloqueada.
 

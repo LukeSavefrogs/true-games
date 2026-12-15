@@ -355,8 +355,8 @@ msgstr "La sala está llena"
 #: ../server/src/lobby.ts:472
 #: ../server/src/lobby.ts:490
 #: ../server/src/lobby.ts:510
-#: ../server/src/lobby.ts:545
-#: ../server/src/lobby.ts:612
+#: ../server/src/lobby.ts:546
+#: ../server/src/lobby.ts:613
 msgid "Non sei in una stanza"
 msgstr "No estás en una sala"
 
@@ -387,7 +387,7 @@ msgstr "No es un maratón"
 
 #. js-lingui-explicit-id
 #: ../server/src/lobby.ts:493
-#: ../server/src/lobby.ts:564
+#: ../server/src/lobby.ts:565
 msgid "Servono almeno 2 giocatori"
 msgstr "Se necesitan al menos 2 jugadores"
 
@@ -407,32 +407,32 @@ msgid "Solo l'host può avviare la partita"
 msgstr "Solo el anfitrión puede empezar la partida"
 
 #. js-lingui-explicit-id
-#: ../server/src/lobby.ts:546
+#: ../server/src/lobby.ts:547
 msgid "Nessuna partita finita"
 msgstr "Ninguna partida terminada"
 
 #. js-lingui-explicit-id
-#: ../server/src/lobby.ts:564
+#: ../server/src/lobby.ts:565
 msgid "Non ci sono abbastanza giocatori"
 msgstr "No hay suficientes jugadores"
 
 #. js-lingui-explicit-id
-#: ../server/src/lobby.ts:579
+#: ../server/src/lobby.ts:580
 msgid "Impossibile avviare la partita"
 msgstr "No se puede empezar la partida"
 
 #. js-lingui-explicit-id
-#: ../server/src/lobby.ts:597
+#: ../server/src/lobby.ts:598
 msgid "Nessuna partita in corso"
 msgstr "No hay ninguna partida en curso"
 
 #. js-lingui-explicit-id
-#: ../server/src/lobby.ts:613
+#: ../server/src/lobby.ts:614
 msgid "Reazione non valida"
 msgstr "Reacción no válida"
 
 #. js-lingui-explicit-id
-#: ../server/src/lobby.ts:614
+#: ../server/src/lobby.ts:615
 msgid "Aspetta un attimo"
 msgstr "Espera un momento"
 
@@ -2638,7 +2638,7 @@ msgid "Installa TRUESAVE per aprirlo come un'app, anche a schermo intero."
 msgstr "Instala TRUESAVE para abrirlo como una app, incluso a pantalla completa."
 
 #: src/components/InstallBanner.tsx:17
-#: src/pages/RoomPage.tsx:198
+#: src/pages/RoomPage.tsx:197
 msgid "Condividi"
 msgstr "Compartir"
 
@@ -2716,7 +2716,7 @@ msgid "Continua a giocare"
 msgstr "Seguir jugando"
 
 #: src/components/LeaveGameDialog.tsx:48
-#: src/pages/RoomPage.tsx:180
+#: src/pages/RoomPage.tsx:179
 msgid "Esci"
 msgstr "Salir"
 
@@ -2876,8 +2876,8 @@ msgid "Silenzia le reazioni degli altri"
 msgstr "Silenciar las reacciones de los demás"
 
 #: src/components/RematchStatus.tsx:23
-msgid "Hai chiesto la rivincita: inizia quando la chiedono tutti. Tocca di nuovo per annullare."
-msgstr "Has pedido la revancha: empieza cuando todos la pidan. Toca de nuevo para cancelar."
+msgid "Hai chiesto la rivincita: quando la chiedono tutti, si torna alla stanza per scegliere le regole. Tocca di nuovo per annullare."
+msgstr "Has pedido la revancha: cuando todos la pidan, se vuelve a la sala para elegir las reglas. Toca de nuevo para cancelar."
 
 #. placeholder {0}: others.length
 #: src/components/RematchStatus.tsx:26
@@ -2885,8 +2885,8 @@ msgid "{0, plural, one {{names} vuole la rivincita!} other {{names} vogliono la 
 msgstr "{0, plural, one {¡{names} quiere la revancha!} other {¡{names} quieren la revancha!}}"
 
 #: src/components/RematchStatus.tsx:27
-msgid "La rivincita inizia quando la chiedono tutti i giocatori."
-msgstr "La revancha empieza cuando todos los jugadores la piden."
+msgid "Quando tutti chiedono la rivincita, si torna alla stanza per scegliere le regole."
+msgstr "Cuando todos piden la revancha, se vuelve a la sala para elegir las reglas."
 
 #: src/components/RematchStatus.tsx:36
 #: src/games/airhockey/AirHockeyLocal.tsx:100
@@ -2937,8 +2937,8 @@ msgstr "Aún no ha respondido"
 
 #: src/components/RematchStatus.tsx:46
 #: src/components/RematchStatus.tsx:49
-#: src/pages/RoomPage.tsx:225
-#: src/pages/RoomPage.tsx:228
+#: src/pages/RoomPage.tsx:224
+#: src/pages/RoomPage.tsx:227
 msgid "Ha lasciato la stanza"
 msgstr "Ha salido de la sala"
 
@@ -7265,7 +7265,7 @@ msgid "Vince {name} con {n} carte!"
 msgstr "¡Gana {name} con {n} cartas!"
 
 #: src/games/rubamazzo/RubamazzoTable.tsx:152
-#: src/pages/RoomPage.tsx:216
+#: src/pages/RoomPage.tsx:215
 msgid "tu"
 msgstr "tú"
 
@@ -8590,7 +8590,7 @@ msgstr "Este modo de juego no existe o el enlace está mal."
 #: src/marathon/MarathonLocal.tsx:90
 #: src/marathon/MarathonPage.tsx:56
 #: src/pages/Home.tsx:114
-#: src/pages/RoomPage.tsx:184
+#: src/pages/RoomPage.tsx:183
 msgid "Maratona"
 msgstr "Maratón"
 
@@ -9309,46 +9309,46 @@ msgstr "{0, plural, one {{goneNames} ha salido de la sala: ya no es posible la r
 msgid "Non ci sono più abbastanza giocatori per la rivincita."
 msgstr "Ya no hay suficientes jugadores para la revancha."
 
-#: src/pages/RoomPage.tsx:195
+#: src/pages/RoomPage.tsx:194
 msgid "Apri lo schermo spettatore"
 msgstr "Abrir la pantalla de espectador"
 
-#: src/pages/RoomPage.tsx:204
+#: src/pages/RoomPage.tsx:203
 msgid "Aggiornamento del server: la partita riprende tra poco…"
 msgstr "Actualización del servidor: la partida se reanuda en breve…"
 
-#: src/pages/RoomPage.tsx:206
+#: src/pages/RoomPage.tsx:205
 msgid "Connessione persa, riconnessione…"
 msgstr "Conexión perdida, reconectando…"
 
-#: src/pages/RoomPage.tsx:217
+#: src/pages/RoomPage.tsx:216
 #: src/pages/WatchPage.tsx:110
 msgid "Host"
 msgstr "Anfitrión"
 
-#: src/pages/RoomPage.tsx:218
+#: src/pages/RoomPage.tsx:217
 msgid "Squadra {n}"
 msgstr "Equipo {n}"
 
-#: src/pages/RoomPage.tsx:232
+#: src/pages/RoomPage.tsx:231
 msgid "In attesa…"
 msgstr "Esperando…"
 
 #. placeholder {0}: room.spectators
-#: src/pages/RoomPage.tsx:237
+#: src/pages/RoomPage.tsx:236
 msgid "{0, plural, one {# schermo spettatore} other {# schermi spettatore}}"
 msgstr "{0, plural, one {# pantalla de espectador} other {# pantallas de espectador}}"
 
-#: src/pages/RoomPage.tsx:260
+#: src/pages/RoomPage.tsx:259
 msgid "Inizia la partita"
 msgstr "Empezar la partida"
 
-#: src/pages/RoomPage.tsx:262
+#: src/pages/RoomPage.tsx:261
 #: src/pages/WatchPage.tsx:51
 msgid "In attesa che l'host avvii la partita…"
 msgstr "Esperando a que el anfitrión empiece la partida…"
 
-#: src/pages/RoomPage.tsx:266
+#: src/pages/RoomPage.tsx:265
 msgid "Condividi il codice <0>{code}</0> per invitare qualcuno."
 msgstr "Comparte el código <0>{code}</0> para invitar a alguien."
 

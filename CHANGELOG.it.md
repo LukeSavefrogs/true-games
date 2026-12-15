@@ -22,9 +22,10 @@ e questo progetto segue il [Versionamento Semantico](https://semver.org/lang/it/
 
 ### Modificato
 
-- **Rivincita**: online la rivincita parte solo quando la chiedono tutti i
-  giocatori, e la schermata di fine partita mostra chi l'ha già chiesta
-  (toccando di nuovo si annulla). Se un giocatore esce dopo la partita,
+- **Rivincita**: online la rivincita va chiesta da tutti i giocatori, e
+  la schermata di fine partita mostra chi l'ha già chiesta (toccando di
+  nuovo si annulla). Poi si torna alla stanza, dove l'host può cambiare
+  le regole e avviare; la fine partita non mostra più le regole. Se un giocatore esce dopo la partita,
   gli altri restano sul risultato, con il suo nome ancora sul tavolo e la
   rivincita bloccata.
 
