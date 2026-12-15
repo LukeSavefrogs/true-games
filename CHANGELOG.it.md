@@ -18,6 +18,8 @@ e questo progetto segue il [Versionamento Semantico](https://semver.org/lang/it/
   la partita salvata da riprendere e le missioni in singolo, come
   risolverlo in 80 mosse o in meno di un minuto.
 
+## [0.4.1] - 2026-12-15
+
 ### Modificato
 
 - **Pagine di errore**: "pagina non trovata", gioco, modalità o stanza
@@ -25,6 +27,13 @@ e questo progetto segue il [Versionamento Semantico](https://semver.org/lang/it/
   un disegno, una breve spiegazione e i pulsanti per tornare ai giochi, su
   telefono e computer. Un errore non svuota più tutta l'app: la barra in
   alto resta e "Riprova" ricarica solo la pagina.
+
+### Corretto
+
+- **Farkle**: il tavolo resta della stessa misura sia quando tiri i
+  dadi sia quando li scegli, così la pagina non salta più quando
+  compaiono i pulsanti. "Rilancia" e "Metti in banca" ora sono
+  affiancati e sempre visibili, disattivati quando non tocca a te.
 
 ## [0.4.0] - 2026-12-15
 
@@ -262,7 +271,8 @@ e questo progetto segue il [Versionamento Semantico](https://semver.org/lang/it/
 - **Rubamazzo**: il layout non salta più quando la mano o il tavolo si
   svuotano.
 
-[unreleased]: https://github.com/LukeSavefrogs/true-games/compare/v0.4.0...HEAD
+[unreleased]: https://github.com/LukeSavefrogs/true-games/compare/v0.4.1...HEAD
+[0.4.1]: https://github.com/LukeSavefrogs/true-games/compare/v0.4.0...v0.4.1
 [0.4.0]: https://github.com/LukeSavefrogs/true-games/compare/v0.3.0...v0.4.0
 [0.3.0]: https://github.com/LukeSavefrogs/true-games/compare/v0.2.0...v0.3.0
 [0.2.0]: https://github.com/LukeSavefrogs/true-games/compare/v0.1.0...v0.2.0

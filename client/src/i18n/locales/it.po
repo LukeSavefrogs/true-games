@@ -3999,7 +3999,7 @@ msgid "{name} prende"
 msgstr "{name} prende"
 
 #: src/games/briscola/BriscolaTable.tsx:101
-#: src/games/farkle/FarkleTable.tsx:127
+#: src/games/farkle/FarkleTable.tsx:132
 #: src/games/kaboo/KabooTable.tsx:214
 #: src/games/ludo/LudoTable.tsx:77
 #: src/games/oca/OcaTable.tsx:91
@@ -4907,128 +4907,128 @@ msgstr "Quando un giocatore raggiunge o supera il traguardo, tutti gli altri han
 msgid "Alla fine vince chi ha più punti in banca. Se in testa ci sono più giocatori a pari punti vincono insieme; se sono tutti pari è parità."
 msgstr "Alla fine vince chi ha più punti in banca. Se in testa ci sono più giocatori a pari punti vincono insieme; se sono tutti pari è parità."
 
-#: src/games/farkle/FarkleTable.tsx:98
+#: src/games/farkle/FarkleTable.tsx:103
 msgid "Farkle! Nessuna combinazione: perdi {p} punti del turno"
 msgstr "Farkle! Nessuna combinazione: perdi {p} punti del turno"
 
-#: src/games/farkle/FarkleTable.tsx:99
+#: src/games/farkle/FarkleTable.tsx:104
 msgid "Farkle! {who} perde {p} punti del turno"
 msgstr "Farkle! {who} perde {p} punti del turno"
 
-#: src/games/farkle/FarkleTable.tsx:105
+#: src/games/farkle/FarkleTable.tsx:110
 msgid "Hot Dice! Tutti e 6 i dadi hanno fatto punti: si rilanciano tutti"
 msgstr "Hot Dice! Tutti e 6 i dadi hanno fatto punti: si rilanciano tutti"
 
-#: src/games/farkle/FarkleTable.tsx:109
+#: src/games/farkle/FarkleTable.tsx:114
 msgid "Hai messo in banca {p} punti"
 msgstr "Hai messo in banca {p} punti"
 
-#: src/games/farkle/FarkleTable.tsx:109
+#: src/games/farkle/FarkleTable.tsx:114
 msgid "{who} mette in banca {p} punti"
 msgstr "{who} mette in banca {p} punti"
 
-#: src/games/farkle/FarkleTable.tsx:112
+#: src/games/farkle/FarkleTable.tsx:117
 msgid "Tempo scaduto: {who} mette in banca {p} punti"
 msgstr "Tempo scaduto: {who} mette in banca {p} punti"
 
-#: src/games/farkle/FarkleTable.tsx:113
+#: src/games/farkle/FarkleTable.tsx:118
 msgid "Tempo scaduto: {who} perde i punti del turno"
 msgstr "Tempo scaduto: {who} perde i punti del turno"
 
-#: src/games/farkle/FarkleTable.tsx:119
+#: src/games/farkle/FarkleTable.tsx:124
 #: src/games/oca/OcaTable.tsx:82
 msgid "I dadi rotolano…"
 msgstr "I dadi rotolano…"
 
-#: src/games/farkle/FarkleTable.tsx:121
+#: src/games/farkle/FarkleTable.tsx:126
 msgid "tira i dadi"
 msgstr "tira i dadi"
 
-#: src/games/farkle/FarkleTable.tsx:121
+#: src/games/farkle/FarkleTable.tsx:126
 msgid "scegli i dadi da mettere da parte"
 msgstr "scegli i dadi da mettere da parte"
 
-#: src/games/farkle/FarkleTable.tsx:124
+#: src/games/farkle/FarkleTable.tsx:129
 #: src/games/ludo/LudoTable.tsx:74
 msgid "Tocca a te: {action}"
 msgstr "Tocca a te: {action}"
 
-#: src/games/farkle/FarkleTable.tsx:126
+#: src/games/farkle/FarkleTable.tsx:131
 #: src/games/ludo/LudoTable.tsx:76
 msgid "{name}: {action}"
 msgstr "{name}: {action}"
 
-#: src/games/farkle/FarkleTable.tsx:150
+#: src/games/farkle/FarkleTable.tsx:155
 msgid "Traguardo!"
 msgstr "Traguardo!"
 
-#: src/games/farkle/FarkleTable.tsx:156
+#: src/games/farkle/FarkleTable.tsx:161
 msgid "Traguardo: {target} punti · per entrare servono {entry} punti in un turno"
 msgstr "Traguardo: {target} punti · per entrare servono {entry} punti in un turno"
 
-#: src/games/farkle/FarkleTable.tsx:157
+#: src/games/farkle/FarkleTable.tsx:162
 msgid "Traguardo: {target} punti"
 msgstr "Traguardo: {target} punti"
 
-#: src/games/farkle/FarkleTable.tsx:162
+#: src/games/farkle/FarkleTable.tsx:167
 msgid "Turno finale: {name} ha raggiunto il traguardo, gli altri hanno un ultimo turno"
 msgstr "Turno finale: {name} ha raggiunto il traguardo, gli altri hanno un ultimo turno"
 
-#: src/games/farkle/FarkleTable.tsx:168
+#: src/games/farkle/FarkleTable.tsx:173
 msgid "Tempo per la scelta"
 msgstr "Tempo per la scelta"
 
-#: src/games/farkle/FarkleTable.tsx:177
+#: src/games/farkle/FarkleTable.tsx:182
 msgid "Dadi messi da parte"
 msgstr "Dadi messi da parte"
 
-#: src/games/farkle/FarkleTable.tsx:179
+#: src/games/farkle/FarkleTable.tsx:184
 msgid "Punti del turno"
 msgstr "Punti del turno"
 
-#: src/games/farkle/FarkleTable.tsx:197
+#: src/games/farkle/FarkleTable.tsx:206
 msgid "Tira i dadi"
 msgstr "Tira i dadi"
 
-#: src/games/farkle/FarkleTable.tsx:197
+#: src/games/farkle/FarkleTable.tsx:206
 msgid "I dadi aspettano il lancio"
 msgstr "I dadi aspettano il lancio"
 
-#: src/games/farkle/FarkleTable.tsx:197
+#: src/games/farkle/FarkleTable.tsx:206
 msgid "Farkle: {dice}"
 msgstr "Farkle: {dice}"
 
-#: src/games/farkle/FarkleTable.tsx:204
+#: src/games/farkle/FarkleTable.tsx:213
 msgid "Tocca i dadi per tirarli"
 msgstr "Tocca i dadi per tirarli"
 
-#: src/games/farkle/FarkleTable.tsx:227
+#: src/games/farkle/FarkleTable.tsx:237
 msgid "Tocca i dadi che fanno punti per metterli da parte"
 msgstr "Tocca i dadi che fanno punti per metterli da parte"
 
-#: src/games/farkle/FarkleTable.tsx:230
+#: src/games/farkle/FarkleTable.tsx:239
 msgid "Selezionati: +{p} · turno: {total}"
 msgstr "Selezionati: +{p} · turno: {total}"
 
-#: src/games/farkle/FarkleTable.tsx:231
+#: src/games/farkle/FarkleTable.tsx:240
 msgid "Ogni dado messo da parte deve fare punti"
 msgstr "Ogni dado messo da parte deve fare punti"
 
-#: src/games/farkle/FarkleTable.tsx:240
-msgid "Hot Dice: rilancia 6 dadi"
-msgstr "Hot Dice: rilancia 6 dadi"
+#: src/games/farkle/FarkleTable.tsx:246
+msgid "Per entrare in gioco servono almeno {entry} punti in un turno"
+msgstr "Per entrare in gioco servono almeno {entry} punti in un turno"
 
-#: src/games/farkle/FarkleTable.tsx:241
+#: src/games/farkle/FarkleTable.tsx:255
+msgid "Rilancia"
+msgstr "Rilancia"
+
+#: src/games/farkle/FarkleTable.tsx:255
 msgid "{left, plural, one {Rilancia # dado} other {Rilancia # dadi}}"
 msgstr "{left, plural, one {Rilancia # dado} other {Rilancia # dadi}}"
 
-#: src/games/farkle/FarkleTable.tsx:244
-msgid "Metti in banca {p}"
-msgstr "Metti in banca {p}"
-
-#: src/games/farkle/FarkleTable.tsx:251
-msgid "Per entrare in gioco servono almeno {entry} punti in un turno"
-msgstr "Per entrare in gioco servono almeno {entry} punti in un turno"
+#: src/games/farkle/FarkleTable.tsx:258
+msgid "Metti in banca"
+msgstr "Metti in banca"
 
 #. placeholder {0}: formatClock(seconds)
 #. placeholder {0}: formatTime(seconds)
