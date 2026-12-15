@@ -822,3 +822,6 @@ body:has(.reactions) .toasts { bottom: calc(5.5rem + env(safe-area-inset-bottom)
 .records-mine { display: flex; align-items: center; gap: 0.6rem; margin-bottom: 1rem; }
 .records-trophy { color: var(--gold); flex: none; }
 @media (max-width: 480px) { .records-date { display: none; } }
+/* Four tabs on one line, also on phones. */
+.leaderboard-tabs { flex-wrap: nowrap; }
+@media (max-width: 480px) { .leaderboard-tabs button { padding-inline: 0.3rem; } }

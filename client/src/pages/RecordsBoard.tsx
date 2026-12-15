@@ -116,19 +116,23 @@ export function RecordsBoard() {
             </tr>
           </thead>
           <tbody>
-            {rows.map((r, i) => (
-              <tr key={r.playerId} className={r.name === account?.username ? 'me' : ''}>
-                <td>{i < 3 ? <Medal size={20} className={`medal medal-${i + 1}`} /> : i + 1}</td>
-                <td>
-                  <span className="player-cell">
-                    <Avatar id={r.avatar} name={r.name} size={28} frame={r.frame} /> {r.name} <LevelBadge level={r.level} />{' '}
-                    <PlayerTitle id={r.title} />
-                  </span>
-                </td>
-                <td><b>{formatRecord(gameId, r.value)}</b></td>
-                <td className="muted records-date">{formatDay(r.playedAt)}</td>
-              </tr>
-            ))}
+            {rows.map((r) => {
+              // Equal records share the place, as in "Il tuo record".
+              const place = rows.findIndex((o) => o.value === r.value) + 1;
+              return (
+                <tr key={r.playerId} className={r.name === account?.username ? 'me' : ''}>
+                  <td>{place <= 3 ? <Medal size={20} className={`medal medal-${place}`} /> : place}</td>
+                  <td>
+                    <span className="player-cell">
+                      <Avatar id={r.avatar} name={r.name} size={28} frame={r.frame} /> {r.name} <LevelBadge level={r.level} />{' '}
+                      <PlayerTitle id={r.title} />
+                    </span>
+                  </td>
+                  <td><b>{formatRecord(gameId, r.value)}</b></td>
+                  <td className="muted records-date">{formatDay(r.playedAt)}</td>
+                </tr>
+              );
+            })}
           </tbody>
         </table>
       )}

@@ -46,7 +46,7 @@ export function LeaderboardPage() {
       <h1 className="with-icon">
         <Trophy size={30} /> {t`Classifica`}
       </h1>
-      <div className="segmented">
+      <div className="segmented leaderboard-tabs">
         <button className={tab === 'globale' ? 'active' : ''} onClick={() => setTab('globale')}>{t`Globale`}</button>
         <button className={tab === 'amici' ? 'active' : ''} onClick={() => setTab('amici')}>{t`Amici`}</button>
         <button className={tab === 'personale' ? 'active' : ''} onClick={() => setTab('personale')}>{t`Personale`}</button>
