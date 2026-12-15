@@ -124,7 +124,8 @@ function Room({ code, name, changeName }: { code: string; name: string; changeNa
   );
   // Accounts can call their friends in, while there are free seats.
   const canInvite = !!account && room.status !== 'playing' && room.players.length < room.maxPlayers;
-  const playerName = (id: string) => room.players.find((p) => p.id === id)?.name ?? '?';
+  // Seats of the computer (e.g. Burraco in pairs) aren't players of the room.
+  const playerName = (id: string) => room.players.find((p) => p.id === id)?.name ?? (/^cpu\d+$/.test(id) ? t`Computer` : '?');
 
   let end: ReactNode = null;
   if (room.result && ended) {

@@ -96,6 +96,7 @@ export const GAME_PACE: Record<GameId, { typicalSeconds: number; fastSeconds: nu
   ludo: { typicalSeconds: 20 * 60, fastSeconds: 12 * 60 },
   solitaire: { typicalSeconds: 5 * 60, fastSeconds: 150 },
   sudoku: { typicalSeconds: 8 * 60, fastSeconds: 5 * 60 },
+  burraco: { typicalSeconds: 25 * 60, fastSeconds: 15 * 60 },
 };
 
 /** Wins in one game to become its master. */

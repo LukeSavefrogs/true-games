@@ -11,6 +11,11 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Added
 
+- **Burraco**: Italian rules, 1 vs 1 or 2 vs 2, online or against the
+  computer, to 1005 or 2005 points, with automatic scores and an optional
+  time limit. Online, the computer can fill the empty seats (no points).
+  Cards can be dragged to sort the hand, meld, add to melds or discard,
+  and tapping the discard pile discards the chosen card.
 - **Game catalog**: search games by title (even with a few typos) and
   filter them by number of players (1 for single-player games, up to 6).
 

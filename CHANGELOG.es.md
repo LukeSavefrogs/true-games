@@ -11,6 +11,11 @@ y este proyecto sigue el [Versionado Semántico](https://semver.org/lang/es/spec
 
 ### Añadido
 
+- **Burraco**: reglas italianas, 1 contra 1 o 2 contra 2, online o contra
+  el ordenador, a 1005 o 2005 puntos, con puntuación automática y tiempo
+  por turno opcional. Online el ordenador puede ocupar los puestos libres
+  (sin puntos). Las cartas se arrastran para ordenar la mano, bajar,
+  añadir o descartar, y tocando los descartes se descarta la carta elegida.
 - **Catálogo de juegos**: busca los juegos por título (incluso con algún
   error de escritura) y fíltralos por número de jugadores (1 para los
   juegos individuales, hasta 6).
