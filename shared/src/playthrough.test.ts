@@ -12,7 +12,8 @@ import {
   type BattleshipLevel,
   type BattleshipState,
 } from './games/battleship';
-import { chess, chessCpuMove, type ChessState } from './games/chess';
+import { Chess } from 'chess.js';
+import { chess, chessCell, type ChessState } from './games/chess';
 import { dama, damaCpuMove, type DamaState } from './games/dama';
 import { briscola, briscolaCpuMove, briscolaView, type BriscolaState } from './games/briscola';
 import { domino, dominoCpuMove, dominoView, type DominoState } from './games/domino';
@@ -165,7 +166,13 @@ const cases = [
     game: chess,
     players: [2],
     options: [{}, { hints: false }, { timer: 'blitz3' }],
-    cpu: (s: ChessState) => chessCpuMove(s, { depth: s.turn ? 1 : 2, ms: 50, mistakes: 0.3 }),
+    // The computer is Stockfish, in the client: here random legal moves.
+    cpu: (s: ChessState) => {
+      const game = new Chess(s.fen);
+      const sans = game.moves();
+      const m = game.move(sans[Math.floor(Math.random() * sans.length)]);
+      return { from: chessCell(m.from), to: chessCell(m.to), ...(m.promotion ? { promo: m.promotion as 'q' } : {}) };
+    },
   } satisfies Case<ChessState>,
 ] as Case<unknown>[];
 
