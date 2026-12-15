@@ -67,6 +67,25 @@
   display: grid; grid-template-columns: repeat(13, minmax(0, 1fr)); gap: 5px;
 }
 @media (max-width: 420px) { .hm-keys { grid-template-columns: repeat(9, minmax(0, 1fr)); } }
+/* QWERTY: rows of 10, 9 and 7 keys on half-key columns, each row centered (staggered like a
+   real keyboard), with keys as big as the alphabet's. */
+.hm-keys.qwerty { grid-template-columns: repeat(26, minmax(0, 1fr)); }
+.hm-keys.qwerty .hm-key { grid-column-end: span 2; }
+.hm-keys.qwerty .row-0 { grid-column-start: 4; }
+.hm-keys.qwerty .row-1 { grid-column-start: 5; }
+.hm-keys.qwerty .row-2 { grid-column-start: 7; }
+@media (max-width: 420px) {
+  .hm-keys.qwerty { grid-template-columns: repeat(20, minmax(0, 1fr)); }
+  .hm-keys.qwerty .row-0 { grid-column-start: 1; }
+  .hm-keys.qwerty .row-1 { grid-column-start: 2; }
+  .hm-keys.qwerty .row-2 { grid-column-start: 4; }
+}
+.hm-layout {
+  grid-column: 1 / -1; justify-self: end;
+  display: flex; align-items: center; gap: 0.5rem; font-size: 0.85rem;
+}
+.hm-layout .segmented { margin: 0; padding: 0.2rem; flex-wrap: nowrap; }
+.hm-layout .segmented button { flex: 0 0 auto; padding: 0.3rem 0.7rem; font-weight: 700; text-transform: none; }
 .hm-key {
   aspect-ratio: 1 / 1.15; border-radius: 9px; border: 1px solid var(--line);
   background: var(--card); font-weight: 800; font-size: clamp(0.85rem, 3.4vw, 1.1rem);

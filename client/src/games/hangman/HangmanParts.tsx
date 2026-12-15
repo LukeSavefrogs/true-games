@@ -1,6 +1,7 @@
 import { ph, t } from '@lingui/core/macro';
-import { hangmanLetter, HANGMAN_ALPHABET, HANGMAN_MAX_MISSES } from '@veroplay/shared';
+import { hangmanLetter, HANGMAN_MAX_MISSES } from '@veroplay/shared';
 import { useEffect, useLayoutEffect, useRef, useState, type CSSProperties, type RefObject } from 'react';
+import { layoutRows, setKeyboardLayout, useKeyboardLayout, type KeyboardLayout } from './keyboardLayout';
 
 type Cell = { ch: string | null; full: string | null };
 
@@ -85,8 +86,12 @@ interface KeyboardProps {
   onLetter: (letter: string) => void;
 }
 
-/** The alphabet, over the whole width, marking the letters already used. */
+/**
+ * The letters, over the whole width, marking the ones already used: in alphabetical order
+ * or like a QWERTY keyboard, as the player chose (remembered in this browser).
+ */
 export function HangmanKeyboard({ guessed, hits, disabled, onLetter }: KeyboardProps) {
+  const layout = useKeyboardLayout();
   // Physical keyboard too.
   useEffect(() => {
     if (disabled) return;
@@ -100,22 +105,55 @@ export function HangmanKeyboard({ guessed, hits, disabled, onLetter }: KeyboardP
   }, [disabled, guessed, onLetter]);
 
   return (
-    <div className="hm-keys">
-      {HANGMAN_ALPHABET.map((l) => {
-        const used = guessed.includes(l);
-        const state = used ? (hits.has(l) ? 'hit' : 'miss') : '';
-        return (
+    <>
+      <div className={`hm-keys ${layout}`}>
+        {layoutRows(layout).flatMap((row, r) =>
+          row.map((l, i) => {
+            const used = guessed.includes(l);
+            const state = used ? (hits.has(l) ? 'hit' : 'miss') : '';
+            return (
+              <button
+                key={l}
+                className={`hm-key ${state} ${i === 0 ? `row-${r}` : ''}`}
+                disabled={disabled || used}
+                onClick={() => onLetter(l)}
+                aria-label={used ? (hits.has(l) ? t`${l}, presente` : t`${l}, assente`) : l}
+              >
+                {l}
+              </button>
+            );
+          }),
+        )}
+      </div>
+      <KeyboardLayoutPicker layout={layout} />
+    </>
+  );
+}
+
+const LAYOUTS: { id: KeyboardLayout; label: string }[] = [
+  { id: 'abc', label: 'ABC' },
+  { id: 'qwerty', label: 'QWERTY' },
+];
+
+/** Small switch under the keys: alphabetical or QWERTY. */
+function KeyboardLayoutPicker({ layout }: { layout: KeyboardLayout }) {
+  return (
+    <div className="hm-layout">
+      <span className="muted">{t`Tastiera`}</span>
+      <div className="segmented" role="group" aria-label={t`Disposizione delle lettere`}>
+        {LAYOUTS.map(({ id, label }) => (
           <button
-            key={l}
-            className={`hm-key ${state}`}
-            disabled={disabled || used}
-            onClick={() => onLetter(l)}
-            aria-label={used ? (hits.has(l) ? t`${l}, presente` : t`${l}, assente`) : l}
+            key={id}
+            type="button"
+            className={layout === id ? 'active' : ''}
+            aria-pressed={layout === id}
+            title={id === 'abc' ? t`In ordine alfabetico` : t`Come la tastiera del computer`}
+            onClick={() => setKeyboardLayout(id)}
           >
-            {l}
+            {label}
           </button>
-        );
-      })}
+        ))}
+      </div>
     </div>
   );
 }
