@@ -126,6 +126,9 @@ export interface RoomSnapshot {
   options: unknown;
   partners: [PlayerId, PlayerId][];
   marathon: RoomMarathon | null;
+  /** Missing in snapshots of older servers. */
+  rematch?: PlayerId[];
+  gone?: (PlayerLook & { id: PlayerId; name: string })[];
 }
 
 interface Player extends PlayerLook {
@@ -220,6 +223,8 @@ export class Room {
       options: this.options,
       partners: this.partners,
       marathon: this.marathon,
+      rematch: [...this.rematch],
+      gone: this.gone,
     };
   }
 
@@ -347,6 +352,8 @@ export class Lobby {
     room.options = cleanOptions(room.game.options, s.options);
     room.partners = s.partners;
     room.marathon = s.marathon;
+    room.rematch = new Set(s.rematch ?? []);
+    room.gone = s.gone ?? [];
     try {
       // A state the rules no longer understand (they changed in the update): drop it.
       if (room.state !== null) room.game.result(room.state);
@@ -761,7 +768,8 @@ export class Lobby {
     // The others stay on the result, with their name on the table; whoever
     // asked for the rematch asked to play with them.
     room.rematch.clear();
-    if (room.status === 'finished' && !room.marathon) {
+    // Only who played the game: someone who joined after it and left again isn't listed.
+    if (room.status === 'finished' && !room.marathon && room.game.participants(room.state).includes(id)) {
       room.gone.push({ id, name: p.name, avatar: p.avatar, title: p.title, frame: p.frame });
     }
     room.partners = room.partners.filter((pair) => !pair.includes(id));

@@ -225,6 +225,14 @@ describe('games', () => {
     expect(room.view('host').rematch).toEqual([]);
     expect(room.view('host').gone).toEqual([expect.objectContaining({ id: 'b', name: 'b', connected: false })]);
     expect(lobby.rematch('host', true)).toBe('Servono almeno 2 giocatori');
+    // Someone who didn't play and leaves again isn't listed.
+    join(lobby, room, 'x');
+    lobby.leave('x');
+    expect(room.view('host').gone.map((p) => p.id)).toEqual(['b']);
+    // A restart keeps who left.
+    const copy = new Lobby(setup().hooks);
+    expect(copy.restore(room.snapshot())).toBe(true);
+    expect(copy.roomOf('host')!.view('host').gone.map((p) => p.id)).toEqual(['b']);
     // Someone new takes the seat: everyone asks again.
     join(lobby, room, 'c');
     expect(room.view('host').rematch).toEqual([]);
