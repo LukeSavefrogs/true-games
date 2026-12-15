@@ -5,6 +5,7 @@ import {
   accountById,
   accountByLogin,
   accountTaken,
+  addEmailVerification,
   addPasswordReset,
   addSession,
   cleanPasswordResets,
@@ -19,9 +20,10 @@ import {
   setReward,
   playerLevel,
   setLang,
+  verifyEmail,
   sessionUser,
 } from './db';
-import { mailEnabled, resetMail, sendMail } from './mail';
+import { mailEnabled, resetMail, sendMail, welcomeMail } from './mail';
 import { DB_RETRIES, withRetry } from './retry';
 
 /*
@@ -210,6 +212,7 @@ authRouter.post('/register', async (req, res) => {
     return fail(res, 409, msg('Nome utente o email già in uso'));
   }
   res.json({ ok: true, account });
+  void sendConfirmation(req, id, account).catch((e) => console.error('Welcome email failed', e));
 });
 
 /** Logs in with username or email; returns a new token for this browser. */
@@ -237,8 +240,8 @@ authRouter.post('/login', async (req, res) => {
 
   const token = randomBytes(32).toString('hex');
   await addSession(sha256(token), account.id);
-  const { username, email, avatar, title, frame, lang, createdAt } = account;
-  res.json({ ok: true, token, account: { username, email, avatar, title, frame, lang, createdAt } satisfies Account });
+  const { username, email, avatar, title, frame, lang, createdAt, emailVerified } = account;
+  res.json({ ok: true, token, account: { username, email, avatar, title, frame, lang, createdAt, emailVerified } satisfies Account });
 });
 
 // --- Password recovery ---
@@ -331,6 +334,53 @@ let sessionsRevoked: (userId: string) => void = () => {};
 export function onSessionsRevoked(listener: (userId: string) => void) {
   sessionsRevoked = listener;
 }
+
+// --- Email confirmation ---
+
+const VERIFY_TTL_DAYS = 7;
+// Confirmation emails asked again from the profile: 3 per account every hour.
+const confirmEmails = limiter(3, 60 * MINUTE);
+
+/**
+ * Emails a link to confirm the account's address: inside the welcome email
+ * at registration, alone when asked again from the profile.
+ */
+async function sendConfirmation(req: Request, userId: string, account: Account, again = false) {
+  const base = appUrl(req);
+  if (!base) return console.error('Email confirmation: APP_URL is not set, email not sent');
+  if (dailyEmails.blocked('all')) return console.error('Email confirmation: daily email cap reached, email not sent');
+  dailyEmails.hit('all');
+  const token = randomBytes(32).toString('base64url');
+  await addEmailVerification(sha256(token), userId, account.email, VERIFY_TTL_DAYS * 24 * 60 * MINUTE);
+  const confirm = { link: `${base}/verify-email#${token}`, days: VERIFY_TTL_DAYS };
+  await sendMail(welcomeMail(account.email, account.username, base, account.lang, confirm, again));
+}
+
+/** Confirms the email with the emailed token (no login needed: the link may open on another device). */
+authRouter.post('/verify', async (req, res) => {
+  const token = typeof req.body?.token === 'string' ? req.body.token : '';
+  const ip = ipKey(req.ip ?? '');
+  if (resetFailures.blocked(ip)) return fail(res, 429, msg('Troppi tentativi: riprova tra qualche minuto'));
+  const userId = /^[A-Za-z0-9_-]{43}$/.test(token) ? await verifyEmail(sha256(token)) : null;
+  if (!userId) {
+    resetFailures.hit(ip);
+    return fail(res, 400, msg('Link di conferma non valido o scaduto'));
+  }
+  res.json({ ok: true });
+});
+
+/** Sends the confirmation email again to the logged-in account. */
+authRouter.post('/verify/resend', async (req, res) => {
+  const token = bearer(req);
+  const userId = token ? await sessionUser(sha256(token)) : null;
+  const account = userId ? await accountById(userId) : null;
+  if (!userId || !account) return fail(res, 401, msg("Devi accedere per confermare l'email"));
+  if (account.emailVerified) return res.json({ ok: true });
+  if (confirmEmails.blocked(userId)) return fail(res, 429, msg('Troppe richieste: riprova tra qualche minuto'));
+  confirmEmails.hit(userId);
+  await sendConfirmation(req, userId, account, true);
+  res.json({ ok: true });
+});
 
 /** Changes the username of the logged-in account; the new one must be free. */
 authRouter.post('/username', async (req, res) => {
