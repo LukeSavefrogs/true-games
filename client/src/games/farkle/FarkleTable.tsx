@@ -188,15 +188,19 @@ export function FarkleTable({ view, name, you, tagYou = false, controls, onMove,
             ))}
           </div>
 
-          {toRoll ? (
-            <div className="fk-roll-wrap">
+          {/*
+            Both layers share one grid cell and the hidden one keeps its room,
+            so the table keeps the same height whether you roll or choose.
+          */}
+          <div className="fk-stage">
+            <div className={`fk-layer ${toRoll ? '' : 'off'}`} aria-hidden={!toRoll} inert={!toRoll}>
               <button
                 className={`fk-tray fk-roll ${farkled ? 'farkle' : ''} ${canRoll ? 'ready' : ''} ${shown.length ? '' : 'idle'}`}
                 disabled={!canRoll}
                 onClick={() => onMove({ type: 'roll' })}
                 aria-label={[canRoll ? t`Tira i dadi` : t`I dadi aspettano il lancio`, farkled ? t`Farkle: ${ph({ dice: view.dice.join(', ') })}` : ''].filter(Boolean).join('. ')}
               >
-                {(shown.length ? shown : Array<number>(FARKLE_DICE).fill(1)).map((v, i) => (
+                {(toRoll && shown.length ? shown : Array<number>(FARKLE_DICE).fill(1)).map((v, i) => (
                   <DieFace key={i} value={v} />
                 ))}
               </button>
@@ -204,53 +208,53 @@ export function FarkleTable({ view, name, you, tagYou = false, controls, onMove,
                 {t`Tocca i dadi per tirarli`}
               </p>
             </div>
-          ) : (
-            <div className={`fk-tray ${farkled ? 'farkle' : ''}`}>
-              {shown.map((v, i) => (
-                <Die
-                  key={i}
-                  value={v}
-                  rolling={rolling}
-                  selected={picks.includes(i)}
-                  useful={useful.has(i)}
-                  disabled={!mine || !picking || rolling || !useful.has(i)}
-                  onToggle={() => toggle(i)}
-                />
-              ))}
-            </div>
-          )}
 
-          {picking && !rolling && (
-            <p className={`fk-pick ${picks.length && !score ? 'fk-bad' : ''}`}>
-              {!picks.length
-                ? mine
-                  ? t`Tocca i dadi che fanno punti per metterli da parte`
-                  : ''
-                : score
-                  ? t`Selezionati: +${ph({ p: formatPoints(score.points) })} · turno: ${ph({ total: formatPoints(total) })}`
-                  : t`Ogni dado messo da parte deve fare punti`}
-            </p>
-          )}
+            <div className={`fk-layer ${toRoll ? 'off' : ''}`} aria-hidden={toRoll} inert={toRoll}>
+              <div className={`fk-tray ${farkled ? 'farkle' : ''}`}>
+                {!toRoll &&
+                  shown.map((v, i) => (
+                    <Die
+                      key={i}
+                      value={v}
+                      rolling={rolling}
+                      selected={picks.includes(i)}
+                      useful={useful.has(i)}
+                      disabled={!mine || !picking || rolling || !useful.has(i)}
+                      onToggle={() => toggle(i)}
+                    />
+                  ))}
+              </div>
 
-          {mine && picking && (
-            <div className="fk-actions">
-              <button className="btn" disabled={!score} onClick={() => keep('roll')}>
-                {left === 0 ? <Flame size={18} /> : <RotateCcw size={18} />}{' '}
-                {left === 0
-                  ? t`Hot Dice: rilancia 6 dadi`
-                  : plural(left, { one: 'Rilancia # dado', other: 'Rilancia # dadi' })}
-              </button>
-              <button className="btn primary" disabled={!canBank} onClick={() => keep('bank')}>
-                <PiggyBank size={18} /> {t`Metti in banca ${ph({ p: formatPoints(score ? total : view.turnPoints) })}`}
-              </button>
+              <p className={`fk-pick ${picks.length && !score ? 'fk-bad' : ''}`}>
+                {!picking || rolling || (!picks.length && !mine)
+                  ? ''
+                  : !picks.length
+                    ? t`Tocca i dadi che fanno punti per metterli da parte`
+                    : score
+                      ? t`Selezionati: +${ph({ p: formatPoints(score.points) })} · turno: ${ph({ total: formatPoints(total) })}`
+                      : t`Ogni dado messo da parte deve fare punti`}
+              </p>
+
+              {/* Kept in place (hidden) when it isn't your choice, to save their room. */}
+              <div className={`fk-actions ${mine && picking ? '' : 'off'}`} aria-hidden={!(mine && picking)} inert={!(mine && picking)}>
+                <button className="btn" disabled={!score} onClick={() => keep('roll')}>
+                  {left === 0 ? <Flame size={18} /> : <RotateCcw size={18} />}{' '}
+                  {left === 0
+                    ? t`Hot Dice: rilancia 6 dadi`
+                    : plural(left, { one: 'Rilancia # dado', other: 'Rilancia # dadi' })}
+                </button>
+                <button className="btn primary" disabled={!canBank} onClick={() => keep('bank')}>
+                  <PiggyBank size={18} /> {t`Metti in banca ${ph({ p: formatPoints(score ? total : view.turnPoints) })}`}
+                </button>
+              </div>
+              {view.entry > 0 && (
+                <p className={`hint with-icon fk-entry ${mine && picking && score && !canBank ? '' : 'off'}`}>
+                  <Landmark size={14} />{' '}
+                  {t`Per entrare in gioco servono almeno ${ph({ entry: formatPoints(view.entry) })} punti in un turno`}
+                </p>
+              )}
             </div>
-          )}
-          {mine && picking && score && !canBank && (
-            <p className="hint with-icon">
-              <Landmark size={14} />{' '}
-              {t`Per entrare in gioco servono almeno ${ph({ entry: formatPoints(view.entry) })} punti in un turno`}
-            </p>
-          )}
+          </div>
         </div>
 
         <FarkleCombos available={rolling ? [] : available} picked={score} />
