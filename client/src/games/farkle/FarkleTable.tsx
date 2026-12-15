@@ -65,7 +65,10 @@ export function FarkleTable({ view, name, you, tagYou = false, controls, onMove,
   const useful = useMemo(() => new Set(picking ? farkleSelections(view.dice).flatMap((o) => o.picks) : []), [view.dice.join(), picking]);
   const total = view.turnPoints + (score?.points ?? 0);
   const canBank = !!score && farkleCanBank(view, total);
-  const left = view.dice.length - picks.length;
+  // Dice to roll again: all 6 after Hot Dice (the notice above says why).
+  const left = view.dice.length - picks.length || FARKLE_DICE;
+  // Your choice of the dice: the action buttons work.
+  const active = mine && picking;
 
   // Sounds: the dice thrown, a farkle or Hot Dice once they stop, the points banked.
   useOnIncrease(view.rolls, () => playSound('dice'));
@@ -235,25 +238,23 @@ export function FarkleTable({ view, name, you, tagYou = false, controls, onMove,
                       : t`Ogni dado messo da parte deve fare punti`}
               </p>
 
-              {/* Kept in place (hidden) when it isn't your choice, to save their room. */}
-              <div className={`fk-actions ${mine && picking ? '' : 'off'}`} aria-hidden={!(mine && picking)} inert={!(mine && picking)}>
-                <button className="btn" disabled={!score} onClick={() => keep('roll')}>
-                  {left === 0 ? <Flame size={18} /> : <RotateCcw size={18} />}{' '}
-                  {left === 0
-                    ? t`Hot Dice: rilancia 6 dadi`
-                    : plural(left, { one: 'Rilancia # dado', other: 'Rilancia # dadi' })}
-                </button>
-                <button className="btn primary" disabled={!canBank} onClick={() => keep('bank')}>
-                  <PiggyBank size={18} /> {t`Metti in banca ${ph({ p: formatPoints(score ? total : view.turnPoints) })}`}
-                </button>
-              </div>
               {view.entry > 0 && (
-                <p className={`hint with-icon fk-entry ${mine && picking && score && !canBank ? '' : 'off'}`}>
+                <p className={`hint with-icon fk-entry ${active && score && !canBank ? '' : 'off'}`}>
                   <Landmark size={14} />{' '}
                   {t`Per entrare in gioco servono almeno ${ph({ entry: formatPoints(view.entry) })} punti in un turno`}
                 </p>
               )}
             </div>
+          </div>
+          {/* Always in place, side by side: off when it isn't your choice. */}
+          <div className="fk-actions">
+            <button className="btn" disabled={!active || !score} onClick={() => keep('roll')}>
+              <RotateCcw size={18} />{' '}
+              {!active ? t`Rilancia` : plural(left, { one: 'Rilancia # dado', other: 'Rilancia # dadi' })}
+            </button>
+            <button className="btn primary" disabled={!active || !canBank} onClick={() => keep('bank')}>
+              <PiggyBank size={18} /> {t`Metti in banca`}
+            </button>
           </div>
         </div>
 
