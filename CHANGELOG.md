@@ -9,6 +9,11 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Changed
+
+- **Ludo**: the die sits below the board, within thumb reach, and
+  shows clearly when you can tap it to roll.
+
 ## [0.3.0] - 2026-12-15
 
 ### Added

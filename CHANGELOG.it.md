@@ -9,6 +9,11 @@ e questo progetto segue il [Versionamento Semantico](https://semver.org/lang/it/
 
 ## [Unreleased]
 
+### Modificato
+
+- **Ludo**: il dado sta sotto il tabellone, a portata di pollice, e
+  mostra chiaramente quando puoi toccarlo per tirare.
+
 ## [0.3.0] - 2026-12-15
 
 ### Aggiunto

@@ -9,6 +9,11 @@ y este proyecto sigue el [Versionado Semántico](https://semver.org/lang/es/spec
 
 ## [Unreleased]
 
+### Cambiado
+
+- **Ludo**: el dado está debajo del tablero, al alcance del pulgar, y
+  muestra claramente cuándo puedes tocarlo para tirar.
+
 ## [0.3.0] - 2026-12-15
 
 ### Añadido
