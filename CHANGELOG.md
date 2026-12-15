@@ -11,6 +11,9 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Added
 
+- **Sudoku 1 vs 1 online**: two players fill the same grid at the same
+  time, each cell goes to whoever finds it first and whoever finds more
+  wins; 5 mistakes each, and the game earns points like every online one.
 - **Password recovery**: "Forgot your password?" on the login page
   emails a link, valid for 30 minutes, to choose a new password.
 - **Email confirmation**: a welcome email at registration with a link to
@@ -18,6 +21,9 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - **Scopa**: choose the game length before playing: first to 11 points
   (as before), a single hand (equal points end in a draw) or best of 3
   (the first to win 2 hands; a tied hand doesn't count).
+- **2048**: a new single-player puzzle with watercolor tiles, swipe,
+  arrow or WASD controls, undo, a guided tutorial, a saved game to resume
+  and single-player missions.
 
 ## [0.3.0] - 2026-12-15
 

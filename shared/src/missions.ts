@@ -1,5 +1,5 @@
 import type { Outcome } from './points';
-import { ADDED_AT, games, type GameId, type SoloResultGameId } from './registry';
+import { ADDED_AT, games, ONLINE_SINCE, type GameId, type SoloResultGameId } from './registry';
 import { meetsMinLevel, type SoloRecord } from './solo';
 
 /*
@@ -91,6 +91,7 @@ export const GAME_PACE: Record<GameId, { typicalSeconds: number; fastSeconds: nu
   scopa: { typicalSeconds: 18 * 60, fastSeconds: 11 * 60 },
   ludo: { typicalSeconds: 20 * 60, fastSeconds: 12 * 60 },
   solitaire: { typicalSeconds: 5 * 60, fastSeconds: 150 },
+  sudoku: { typicalSeconds: 8 * 60, fastSeconds: 5 * 60 },
 };
 
 /** Wins in one game to become its master. */
@@ -146,6 +147,19 @@ export const SOLO_MISSIONS: Record<SoloResultGameId, readonly { id: string; goal
     { id: 'cards-500', goal: { kind: 'soloScore', gameId: 'solitaire', count: 500 }, reward: 30 },
     { id: 'fast-1', goal: { kind: 'soloFast', gameId: 'solitaire', seconds: 5 * 60, level: '1' }, reward: 50 },
     { id: 'fast-3', goal: { kind: 'soloFast', gameId: 'solitaire', seconds: 6 * 60, level: '3' }, reward: 80 },
+  ],
+  // The score is the biggest tile made; a game is won with the 2048 tile.
+  '2048': [
+    { id: 'games-10', goal: { kind: 'soloGames', gameId: '2048', count: 10 }, reward: 10 },
+    { id: 'games-50', goal: { kind: 'soloGames', gameId: '2048', count: 50 }, reward: 40 },
+    { id: 'tile-256', goal: { kind: 'soloBest', gameId: '2048', count: 256 }, reward: 10 },
+    { id: 'tile-512', goal: { kind: 'soloBest', gameId: '2048', count: 512 }, reward: 20 },
+    { id: 'tile-1024', goal: { kind: 'soloBest', gameId: '2048', count: 1024 }, reward: 50 },
+    { id: 'won-1', goal: { kind: 'soloGames', gameId: '2048', count: 1, won: true }, reward: 80 },
+    { id: 'won-5', goal: { kind: 'soloGames', gameId: '2048', count: 5, won: true }, reward: 150 },
+    { id: 'tile-4096', goal: { kind: 'soloBest', gameId: '2048', count: 4096 }, reward: 200 },
+    { id: 'time-60', goal: { kind: 'soloPlaytime', gameId: '2048', minutes: 60 }, reward: 30 },
+    { id: 'time-300', goal: { kind: 'soloPlaytime', gameId: '2048', minutes: 300 }, reward: 100 },
   ],
 };
 
@@ -208,8 +222,11 @@ function dailyGames(day: string, addedAt: Partial<Record<GameId, string>>): Game
     .map(([g]) => g);
 }
 
-/** When each online game was added (merge time), the fallback for when it went live. */
-export const ONLINE_ADDED_AT = Object.fromEntries(GAME_IDS.map((g) => [g, ADDED_AT[g]])) as Record<GameId, string>;
+/**
+ * When each online game was added (merge time, or when its online mode was,
+ * for games first played alone), the fallback for when it went live.
+ */
+export const ONLINE_ADDED_AT = Object.fromEntries(GAME_IDS.map((g) => [g, ONLINE_SINCE[g] ?? ADDED_AT[g]])) as Record<GameId, string>;
 
 /*
  * Daily missions: one from each slot, picked by the date, so everyone gets

@@ -11,6 +11,9 @@ e questo progetto segue il [Versionamento Semantico](https://semver.org/lang/it/
 
 ### Aggiunto
 
+- **Sudoku 1 contro 1 online**: due giocatori riempiono la stessa griglia
+  insieme, ogni casella va a chi la trova per primo e vince chi ne trova di
+  più; 5 errori a testa, e la partita dà punti come ogni partita online.
 - **Recupero password**: "Password dimenticata?" nella pagina di accesso
   manda per email un link, valido 30 minuti, per scegliere una nuova
   password.
@@ -19,6 +22,9 @@ e questo progetto segue il [Versionamento Semantico](https://semver.org/lang/it/
 - **Scopa**: prima della partita si sceglie la durata: chi arriva prima a
   11 punti (come prima), partita secca (a pari punti finisce pari) o al
   meglio di 3 (vince chi vince 2 smazzate; una smazzata pari non conta).
+- **2048**: un nuovo rompicapo per un giocatore con tessere ad acquerello,
+  comandi a swipe, frecce o WASD, annulla mossa, un tutorial guidato, la
+  partita salvata da riprendere e le missioni in singolo.
 
 ## [0.3.0] - 2026-12-15
 

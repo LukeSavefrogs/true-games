@@ -11,6 +11,10 @@ y este proyecto sigue el [Versionado Semántico](https://semver.org/lang/es/spec
 
 ### Añadido
 
+- **Sudoku 1 contra 1 online**: dos jugadores rellenan la misma cuadrícula
+  a la vez, cada casilla es para quien la encuentra primero y gana quien
+  encuentra más; 5 errores cada uno, y la partida da puntos como toda
+  partida online.
 - **Recuperación de contraseña**: "¿Has olvidado tu contraseña?" en la
   página de inicio de sesión envía por correo un enlace, válido 30
   minutos, para elegir una nueva.
@@ -21,6 +25,10 @@ y este proyecto sigue el [Versionado Semántico](https://semver.org/lang/es/spec
   puntos (como antes), una sola mano (con los mismos puntos acaba en
   empate) o al mejor de 3 (gana quien gane 2 manos; una mano empatada no
   cuenta).
+- **2048**: un nuevo rompecabezas para un jugador con fichas de acuarela,
+  controles por deslizamiento, flechas o WASD, deshacer jugada, un
+  tutorial guiado, la partida guardada para retomar y misiones en
+  solitario.
 
 ## [0.3.0] - 2026-12-15
 
