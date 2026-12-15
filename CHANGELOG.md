@@ -24,6 +24,14 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - **2048**: a new single-player puzzle with watercolor tiles, swipe,
   arrow or WASD controls, undo, a guided tutorial, a saved game to resume
   and single-player missions.
+- **Records by difficulty**: a new Record tab in the leaderboard ranks
+  the best results of Snake, Sudoku, Solitaire and 2048, one ranking per
+  level, among all players or just friends.
+
+### Changed
+
+- **Snake**: a record for each speed, shown before and during the game;
+  the old single record counts as Classic's.
 - **Best of 3** in Briscola and Rubamazzo: before the game choose a single
   hand or a match won by the first to win 2 hands (a tied hand doesn't
   count).

@@ -26,6 +26,14 @@ e questo progetto segue il [Versionamento Semantico](https://semver.org/lang/it/
 - **2048**: un nuovo rompicapo per un giocatore con tessere ad acquerello,
   comandi a swipe, frecce o WASD, annulla mossa, un tutorial guidato, la
   partita salvata da riprendere e le missioni in singolo.
+- **Record per difficoltà**: una nuova scheda Record nella classifica
+  mette in fila i migliori risultati di Snake, Sudoku, Solitario e 2048,
+  una classifica per livello, tra tutti i giocatori o solo gli amici.
+
+### Modificato
+
+- **Snake**: un record per ogni velocità, mostrato prima e durante la
+  partita; il vecchio record unico vale come quello della Classica.
 - **Al meglio di 3** in Briscola e Rubamazzo: prima della partita scegli
   una mano secca o una sfida vinta da chi vince per primo 2 mani (una
   mano pari non conta).

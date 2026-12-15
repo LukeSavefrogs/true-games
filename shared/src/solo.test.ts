@@ -33,6 +33,10 @@ describe('checkSoloResult', () => {
     expect(checkSoloResult({ ...sudoku, level: 'classic' })).toBeNull();
     expect(checkSoloResult({ ...sudoku, score: 82 })).toBeNull();
     expect(checkSoloResult({ ...sudoku, seconds: 10 })).toBeNull();
+    // A win fills the grid, and not in no time (it would top the records).
+    expect(checkSoloResult({ ...sudoku, score: 0, seconds: 0 })).toBeNull();
+    expect(checkSoloResult({ ...sudoku, seconds: 40 })).toBeNull();
+    expect(checkSoloResult({ ...sudoku, won: false, score: 0, seconds: 0 })).not.toBeNull();
   });
 
   it('accepts a Solitario game alone, but not an impossible win', () => {
