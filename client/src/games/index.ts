@@ -1,7 +1,7 @@
 import type { MessageDescriptor } from '@lingui/core';
 import { msg } from '@lingui/core/macro';
 import { ADDED_AT, MEMORY_REVEAL_MS, RPS_REVEAL_MS, type GameId, type PlayerId, type RoomView, type SoloGameId } from '@veroplay/shared';
-import { Brain, CircleDot, Club, Crown, Dice5, Disc3, Dices, GalleryHorizontalEnd, Grid2x2, Grid3x3, GripHorizontal, HandGrab, Layers, LayoutGrid, PencilLine, Scissors, Ship, Hash, Spade, Worm, type LucideIcon } from 'lucide-react';
+import { Brain, CircleDot, Club, Crown, Dice5, Disc3, Dices, Flame, GalleryHorizontalEnd, Grid2x2, Grid3x3, GripHorizontal, HandGrab, Layers, LayoutGrid, PencilLine, Scissors, Ship, Hash, Spade, Worm, type LucideIcon } from 'lucide-react';
 import type { ComponentType } from 'react';
 import g2048Art from '../assets/games/2048.webp';
 import airhockeyArt from '../assets/games/airhockey.webp';
@@ -11,6 +11,7 @@ import dominoArt from '../assets/games/domino.webp';
 import damaArt from '../assets/games/dama.webp';
 import farkleArt from '../assets/games/farkle.webp';
 import forza4Art from '../assets/games/forza4.webp';
+import habaneroArt from '../assets/games/habanero.webp';
 import hangmanArt from '../assets/games/hangman.webp';
 import kabooArt from '../assets/games/kaboo.webp';
 import ludoArt from '../assets/games/ludo.webp';
@@ -46,6 +47,10 @@ import { FarkleRules } from './farkle/FarkleRules';
 import { Forza4Local } from './forza4/Forza4Local';
 import { Forza4Online } from './forza4/Forza4Online';
 import { Forza4Rules } from './forza4/Forza4Rules';
+import { HabaneroLocal } from './habanero/HabaneroLocal';
+import { HabaneroOnline } from './habanero/HabaneroOnline';
+import { HabaneroRules } from './habanero/HabaneroRules';
+import { SHOUT_MS as HABANERO_SHOUT_MS } from './habanero/HabaneroTable';
 import { HangmanLocal } from './hangman/HangmanLocal';
 import { HangmanOnline } from './hangman/HangmanOnline';
 import { HangmanRules } from './hangman/HangmanRules';
@@ -380,6 +385,19 @@ const games: Entry<GameUi>[] = [
     Local: DominoLocal,
     Online: DominoOnline,
     Rules: DominoRules,
+  },
+  {
+    id: 'habanero',
+    name: msg`Habanero`,
+    icon: Flame,
+    art: habaneroArt,
+    tagline: msg`Gioca le carte, pesca e non restare col peperoncino in bocca.`,
+    players: msg`2–4 giocatori`,
+    localModes: ['cpu'],
+    Local: HabaneroLocal,
+    Online: HabaneroOnline,
+    Rules: HabaneroRules,
+    endDelayMs: HABANERO_SHOUT_MS,
   },
 ];
 

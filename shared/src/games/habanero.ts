@@ -389,7 +389,7 @@ export const habanero: TurnBasedGame<HabaneroState, HabaneroMove> = {
     if (s.phase === 'over') return fail(msg('La partita è finita'));
     const me = s.players.indexOf(player);
     if (me < 0) return fail(msg('Non partecipi a questa partita'));
-    if (!s.alive[me]) return fail(msg('Sei stato eliminato'));
+    if (!s.alive[me]) return fail(msg('Sei fuori dalla partita'));
     if (typeof move !== 'object' || move === null) return fail(msg('Mossa non valida'));
     const m = move as Record<string, unknown>;
     const hand = s.hands[me];
