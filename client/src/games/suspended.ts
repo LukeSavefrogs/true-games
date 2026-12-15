@@ -3,6 +3,7 @@ import { msg } from '@lingui/core/macro';
 import { solFoundationCount, type SoloResultGameId } from '@veroplay/shared';
 import { reportSolo } from '../net/solo';
 import * as g2048 from './2048/saved';
+import * as fifteen from './fifteen/saved';
 import * as solitaire from './solitaire/saved';
 import * as sudoku from './sudoku/saved';
 
@@ -70,6 +71,17 @@ const RESUMABLE: Resumable[] = [
       // It counts with the biggest tile made, won if it's 2048 or more.
       if (saved) reportSolo(g2048.g2048Result(saved.state, saved.seconds));
       g2048.store(g2048.SAVED_KEY, null);
+    },
+  },
+  {
+    gameId: 'fifteen',
+    mode: 'solo',
+    name: msg`Gioco del 15`,
+    saved: () => fifteen.readSaved() !== null,
+    end() {
+      const saved = fifteen.readSaved();
+      if (saved) reportSolo(fifteen.fifteenResult(saved.state, saved.seconds));
+      fifteen.store(fifteen.SAVED_KEY, null);
     },
   },
 ];

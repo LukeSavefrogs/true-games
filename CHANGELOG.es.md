@@ -16,6 +16,12 @@ y este proyecto sigue el [Versionado Semántico](https://semver.org/lang/es/spec
   por turno opcional. Online el ordenador puede ocupar los puestos libres
   (sin puntos). Las cartas se arrastran para ordenar la mano, bajar,
   añadir o descartar, y tocando los descartes se descarta la carta elegida.
+- **Gioco del 15** (rompecabezas del 15): un nuevo rompecabezas para
+  un jugador con fichas pastel en una bandeja de madera. Toca, arrastra o
+  desliza las fichas (o usa las flechas) para volver a ordenarlas del 1 al
+  15; cada mezcla se puede resolver. Tiempo y movimientos a la vista, tus
+  récords, la partida guardada para retomar y misiones en solitario, como
+  resolverlo en 80 movimientos o en menos de un minuto.
 
 ## [0.4.1] - 2026-12-15
 
