@@ -9,8 +9,6 @@ y este proyecto sigue el [Versionado Semántico](https://semver.org/lang/es/spec
 
 ## [Unreleased]
 
-## [0.5.0] - 2026-12-15
-
 ### Añadido
 
 - **Burraco**: reglas italianas, 1 contra 1 o 2 contra 2, online o contra
@@ -18,6 +16,11 @@ y este proyecto sigue el [Versionado Semántico](https://semver.org/lang/es/spec
   por turno opcional. Online el ordenador puede ocupar los puestos libres
   (sin puntos). Las cartas se arrastran para ordenar la mano, bajar,
   añadir o descartar, y tocando los descartes se descarta la carta elegida.
+
+## [0.5.0] - 2026-12-15
+
+### Añadido
+
 - **Gioco del 15** (rompecabezas del 15): un nuevo rompecabezas para
   un jugador con fichas pastel en una bandeja de madera. Toca, arrastra o
   desliza las fichas (o usa las flechas) para volver a ordenarlas del 1 al

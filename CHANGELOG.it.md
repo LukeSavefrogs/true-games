@@ -9,8 +9,6 @@ e questo progetto segue il [Versionamento Semantico](https://semver.org/lang/it/
 
 ## [Unreleased]
 
-## [0.5.0] - 2026-12-15
-
 ### Aggiunto
 
 - **Burraco**: regole italiane, 1 contro 1 o 2 contro 2, online o contro
@@ -18,6 +16,11 @@ e questo progetto segue il [Versionamento Semantico](https://semver.org/lang/it/
   turno facoltativo. Online il computer può occupare i posti liberi
   (senza punti). Le carte si trascinano per ordinare la mano, calare,
   attaccare o scartare, e toccando gli scarti si scarta la carta scelta.
+
+## [0.5.0] - 2026-12-15
+
+### Aggiunto
+
 - **Gioco del 15**: un nuovo rompicapo per un giocatore con tessere
   pastello in un vassoio di legno. Tocca, trascina o fai scorrere le
   tessere (o usa le frecce) per rimetterle in ordine da 1 a 15; ogni

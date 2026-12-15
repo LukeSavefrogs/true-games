@@ -9,8 +9,6 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
-## [0.5.0] - 2026-12-15
-
 ### Added
 
 - **Burraco**: Italian rules, 1 vs 1 or 2 vs 2, online or against the
@@ -18,6 +16,11 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   time limit. Online, the computer can fill the empty seats (no points).
   Cards can be dragged to sort the hand, meld, add to melds or discard,
   and tapping the discard pile discards the chosen card.
+
+## [0.5.0] - 2026-12-15
+
+### Added
+
 - **Gioco del 15** (15 Puzzle): a new single-player sliding puzzle with
   pastel tiles in a wooden tray. Tap, drag or swipe the tiles (or use the
   arrow keys) to put them back in order from 1 to 15; every shuffle can be
