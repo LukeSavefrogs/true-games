@@ -3,12 +3,9 @@ import { msg, ph, t } from '@lingui/core/macro';
 import {
   chess,
   chessCpuAcceptsDraw,
-  chessCpuMove,
   chessView,
-  CHESS_CPU,
   CHESS_OPTIONS,
   defaultOptions,
-  type ChessLevel,
   type ChessMove,
   type ChessSide,
   type ChessState,
@@ -23,6 +20,7 @@ import { tr } from '../../i18n';
 import { useMarathon } from '../../marathon/context';
 import { SetupButton } from '../../marathon/SetupButton';
 import { ChessTable } from './ChessTable';
+import { stockfishMove, type ChessLevel } from './stockfish';
 
 const LEVELS: ChessLevel[] = ['facile', 'media', 'difficile'];
 const LEVEL_NAMES: Record<ChessLevel, MessageDescriptor> = {
@@ -99,11 +97,17 @@ function ChessGame({ vsCpu, options, level, onChange }: GameProps) {
     if (check.ok) advance(chess.applyMove(state, check.move, player));
   }
 
-  // The computer thinks after a short pause, so the last move can be seen.
+  // The computer (Stockfish) thinks after a short pause, so the last move can be seen.
   useEffect(() => {
     if (!vsCpu || current !== 'cpu') return;
-    const timer = setTimeout(() => apply(chessCpuMove(state, CHESS_CPU[level]), 'cpu'), 500);
-    return () => clearTimeout(timer);
+    let stale = false;
+    const timer = setTimeout(() => {
+      void stockfishMove(state.fen, level).then((move) => !stale && apply(move, 'cpu'));
+    }, 300);
+    return () => {
+      stale = true;
+      clearTimeout(timer);
+    };
   }, [state, current, vsCpu, level]);
 
   // The computer answers a draw offer after a moment: yes if it isn't ahead.

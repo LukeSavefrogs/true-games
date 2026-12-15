@@ -628,7 +628,7 @@ msgstr "Acquerello"
 #: ../shared/src/games/airhockey.ts:309
 #: ../shared/src/games/battleship.ts:300
 #: ../shared/src/games/briscola.ts:146
-#: ../shared/src/games/chess.ts:483
+#: ../shared/src/games/chess.ts:302
 #: ../shared/src/games/dama.ts:323
 #: ../shared/src/games/domino.ts:308
 #: ../shared/src/games/farkle.ts:284
@@ -651,7 +651,7 @@ msgstr "La partita è finita"
 #. js-lingui-explicit-id
 #: ../shared/src/games/airhockey.ts:310
 #: ../shared/src/games/battleship.ts:302
-#: ../shared/src/games/chess.ts:485
+#: ../shared/src/games/chess.ts:304
 #: ../shared/src/games/dama.ts:325
 #: ../shared/src/games/hangman.ts:250
 #: ../shared/src/games/rps.ts:192
@@ -664,10 +664,10 @@ msgstr "Non sei in questa partita"
 #: ../shared/src/games/airhockey.ts:313
 #: ../shared/src/games/battleship.ts:318
 #: ../shared/src/games/briscola.ts:149
-#: ../shared/src/games/chess.ts:489
-#: ../shared/src/games/chess.ts:501
-#: ../shared/src/games/chess.ts:506
-#: ../shared/src/games/chess.ts:516
+#: ../shared/src/games/chess.ts:308
+#: ../shared/src/games/chess.ts:320
+#: ../shared/src/games/chess.ts:325
+#: ../shared/src/games/chess.ts:339
 #: ../shared/src/games/dama.ts:340
 #: ../shared/src/games/dama.ts:345
 #: ../shared/src/games/dama.ts:352
@@ -731,7 +731,7 @@ msgstr "Mappa"
 
 #. js-lingui-explicit-id
 #: ../shared/src/games/battleship.ts:94
-#: ../shared/src/games/chess.ts:48
+#: ../shared/src/games/chess.ts:53
 #: ../shared/src/games/dama.ts:48
 #: ../shared/src/games/domino.ts:40
 #: ../shared/src/games/farkle.ts:32
@@ -804,8 +804,8 @@ msgstr "Posizione delle navi non valida"
 #. js-lingui-explicit-id
 #: ../shared/src/games/battleship.ts:315
 #: ../shared/src/games/briscola.ts:147
-#: ../shared/src/games/chess.ts:493
-#: ../shared/src/games/chess.ts:503
+#: ../shared/src/games/chess.ts:312
+#: ../shared/src/games/chess.ts:322
 #: ../shared/src/games/dama.ts:332
 #: ../shared/src/games/dama.ts:342
 #: ../shared/src/games/domino.ts:309
@@ -866,78 +866,73 @@ msgid "Non hai questa carta"
 msgstr "Non hai questa carta"
 
 #. js-lingui-explicit-id
-#: ../shared/src/games/chess.ts:51
+#: ../shared/src/games/chess.ts:56
 msgid "Senza limiti di tempo"
 msgstr "Senza limiti di tempo"
 
 #. js-lingui-explicit-id
-#: ../shared/src/games/chess.ts:52
+#: ../shared/src/games/chess.ts:57
 msgid "Bullet: 1 minuto a testa"
 msgstr "Bullet: 1 minuto a testa"
 
 #. js-lingui-explicit-id
-#: ../shared/src/games/chess.ts:53
+#: ../shared/src/games/chess.ts:58
 msgid "Blitz: 3 minuti a testa"
 msgstr "Blitz: 3 minuti a testa"
 
 #. js-lingui-explicit-id
-#: ../shared/src/games/chess.ts:54
+#: ../shared/src/games/chess.ts:59
 msgid "Blitz: 5 minuti a testa"
 msgstr "Blitz: 5 minuti a testa"
 
 #. js-lingui-explicit-id
-#: ../shared/src/games/chess.ts:55
+#: ../shared/src/games/chess.ts:60
 msgid "Rapid: 10 minuti a testa"
 msgstr "Rapid: 10 minuti a testa"
 
 #. js-lingui-explicit-id
-#: ../shared/src/games/chess.ts:56
+#: ../shared/src/games/chess.ts:61
 msgid "Rapid: 15 minuti a testa"
 msgstr "Rapid: 15 minuti a testa"
 
 #. js-lingui-explicit-id
-#: ../shared/src/games/chess.ts:61
+#: ../shared/src/games/chess.ts:66
 msgid "Suggerimento delle mosse"
 msgstr "Suggerimento delle mosse"
 
 #. js-lingui-explicit-id
-#: ../shared/src/games/chess.ts:62
+#: ../shared/src/games/chess.ts:67
 msgid "Toccando un pezzo si vedono le caselle dove può andare."
 msgstr "Toccando un pezzo si vedono le caselle dove può andare."
 
 #. js-lingui-explicit-id
-#: ../shared/src/games/chess.ts:487
+#: ../shared/src/games/chess.ts:306
 #: ../shared/src/games/dama.ts:327
 #: ../shared/src/games/forza4.ts:251
 msgid "Tempo scaduto"
 msgstr "Tempo scaduto"
 
 #. js-lingui-explicit-id
-#: ../shared/src/games/chess.ts:494
+#: ../shared/src/games/chess.ts:313
 #: ../shared/src/games/dama.ts:333
 msgid "Hai già proposto la patta"
 msgstr "Hai già proposto la patta"
 
 #. js-lingui-explicit-id
-#: ../shared/src/games/chess.ts:498
+#: ../shared/src/games/chess.ts:317
 #: ../shared/src/games/dama.ts:337
 msgid "Nessuna proposta di patta"
 msgstr "Nessuna proposta di patta"
 
 #. js-lingui-explicit-id
-#: ../shared/src/games/chess.ts:512
+#: ../shared/src/games/chess.ts:338
 msgid "Scegli il pezzo della promozione"
 msgstr "Scegli il pezzo della promozione"
 
 #. js-lingui-explicit-id
-#: ../shared/src/games/chess.ts:514
+#: ../shared/src/games/chess.ts:339
 msgid "Devi parare lo scacco"
 msgstr "Devi parare lo scacco"
-
-#. js-lingui-explicit-id
-#: ../shared/src/games/chess.ts:514
-msgid "Il re resterebbe sotto scacco"
-msgstr "Il re resterebbe sotto scacco"
 
 #. js-lingui-explicit-id
 #: ../shared/src/games/dama.ts:33
@@ -3273,7 +3268,7 @@ msgstr "Gioca"
 
 #: src/games/airhockey/AirHockeyLocal.tsx:38
 #: src/games/battleship/BattleshipLocal.tsx:40
-#: src/games/chess/ChessLocal.tsx:45
+#: src/games/chess/ChessLocal.tsx:43
 #: src/games/dama/DamaLocal.tsx:48
 #: src/games/domino/DominoLocal.tsx:36
 #: src/games/farkle/FarkleLocal.tsx:48
@@ -3288,7 +3283,7 @@ msgstr "Allenamento contro il computer"
 
 #: src/games/airhockey/AirHockeyLocal.tsx:39
 #: src/games/battleship/BattleshipLocal.tsx:41
-#: src/games/chess/ChessLocal.tsx:47
+#: src/games/chess/ChessLocal.tsx:45
 #: src/games/dama/DamaLocal.tsx:50
 #: src/games/farkle/FarkleLocal.tsx:57
 #: src/games/forza4/Forza4Local.tsx:48
@@ -3301,7 +3296,7 @@ msgstr "Difficoltà"
 
 #: src/games/airhockey/AirHockeyLocal.tsx:48
 #: src/games/battleship/BattleshipLocal.tsx:50
-#: src/games/chess/ChessLocal.tsx:57
+#: src/games/chess/ChessLocal.tsx:55
 #: src/games/dama/DamaLocal.tsx:60
 #: src/games/domino/DominoLocal.tsx:47
 #: src/games/farkle/FarkleLocal.tsx:67
@@ -3324,7 +3319,7 @@ msgstr "Inizia"
 #: src/games/briscola/BriscolaTable.tsx:48
 #: src/games/briscola/BriscolaTable.tsx:77
 #: src/games/briscola/BriscolaTable.tsx:123
-#: src/games/chess/ChessLocal.tsx:77
+#: src/games/chess/ChessLocal.tsx:75
 #: src/games/dama/DamaLocal.tsx:80
 #: src/games/domino/DominoLocal.tsx:72
 #: src/games/farkle/FarkleLocal.tsx:90
@@ -3365,7 +3360,7 @@ msgstr "Perse:"
 
 #: src/games/airhockey/AirHockeyLocal.tsx:131
 #: src/games/battleship/BattleshipLocal.tsx:135
-#: src/games/chess/ChessLocal.tsx:159
+#: src/games/chess/ChessLocal.tsx:163
 #: src/games/dama/DamaLocal.tsx:172
 #: src/games/farkle/FarkleLocal.tsx:164
 #: src/games/forza4/Forza4Local.tsx:160
@@ -3379,7 +3374,7 @@ msgstr "Cambia opzioni"
 
 #: src/games/airhockey/AirHockeyLocal.tsx:133
 #: src/games/battleship/BattleshipLocal.tsx:137
-#: src/games/chess/ChessLocal.tsx:160
+#: src/games/chess/ChessLocal.tsx:164
 #: src/games/dama/DamaLocal.tsx:173
 #: src/games/domino/DominoLocal.tsx:152
 #: src/games/farkle/FarkleLocal.tsx:166
@@ -3471,7 +3466,7 @@ msgid "Tavolo da air hockey"
 msgstr "Tavolo da air hockey"
 
 #: src/games/battleship/BattleshipLocal.tsx:25
-#: src/games/chess/ChessLocal.tsx:29
+#: src/games/chess/ChessLocal.tsx:27
 #: src/games/dama/DamaLocal.tsx:32
 #: src/games/farkle/FarkleLocal.tsx:27
 #: src/games/forza4/Forza4Local.tsx:30
@@ -3481,7 +3476,7 @@ msgid "facile"
 msgstr "facile"
 
 #: src/games/battleship/BattleshipLocal.tsx:26
-#: src/games/chess/ChessLocal.tsx:30
+#: src/games/chess/ChessLocal.tsx:28
 #: src/games/dama/DamaLocal.tsx:33
 #: src/games/farkle/FarkleLocal.tsx:28
 #: src/games/forza4/Forza4Local.tsx:31
@@ -3491,7 +3486,7 @@ msgid "media"
 msgstr "media"
 
 #: src/games/battleship/BattleshipLocal.tsx:27
-#: src/games/chess/ChessLocal.tsx:31
+#: src/games/chess/ChessLocal.tsx:29
 #: src/games/dama/DamaLocal.tsx:34
 #: src/games/farkle/FarkleLocal.tsx:29
 #: src/games/forza4/Forza4Local.tsx:32
@@ -3738,8 +3733,8 @@ msgid "Compagno"
 msgstr "Compagno"
 
 #: src/games/briscola/BriscolaLocal.tsx:74
-#: src/games/chess/ChessLocal.tsx:78
-#: src/games/chess/ChessLocal.tsx:78
+#: src/games/chess/ChessLocal.tsx:76
+#: src/games/chess/ChessLocal.tsx:76
 #: src/games/dama/DamaLocal.tsx:81
 #: src/games/dama/DamaLocal.tsx:81
 #: src/games/farkle/FarkleLocal.tsx:92
@@ -3769,7 +3764,7 @@ msgid "Tocca per vedere le carte"
 msgstr "Tocca per vedere le carte"
 
 #: src/games/briscola/BriscolaLocal.tsx:134
-#: src/games/chess/ChessLocal.tsx:153
+#: src/games/chess/ChessLocal.tsx:157
 #: src/games/dama/DamaLocal.tsx:166
 #: src/games/forza4/Forza4Local.tsx:145
 #: src/games/memory/MemoryLocal.tsx:164
@@ -3991,7 +3986,7 @@ msgstr "Promuovi il pedone a:"
 msgid "Annulla"
 msgstr "Annulla"
 
-#: src/games/chess/ChessLocal.tsx:45
+#: src/games/chess/ChessLocal.tsx:43
 #: src/games/dama/DamaLocal.tsx:48
 #: src/games/forza4/Forza4Local.tsx:46
 #: src/games/memory/MemoryLocal.tsx:51
