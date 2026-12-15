@@ -1,0 +1,57 @@
+import { t } from '@lingui/core/macro';
+import { MailCheck } from 'lucide-react';
+import { useEffect, useState } from 'react';
+import { Link, useLocation } from 'react-router';
+import { tError } from '../i18n';
+import { verifyEmail } from '../net/account';
+
+type State = { status: 'checking' } | { status: 'done' } | { status: 'error'; error: string };
+
+/** Page opened from the confirmation link in the welcome email. */
+export function VerifyEmailPage() {
+  // Token in the fragment, so it never reaches the server's logs.
+  const { hash } = useLocation();
+  const token = /^#[A-Za-z0-9_-]{43}$/.test(hash) ? hash.slice(1) : null;
+  const [state, setState] = useState<State>({ status: 'checking' });
+
+  useEffect(() => {
+    if (!token) return;
+    let alive = true;
+    void verifyEmail(token).then((res) => {
+      if (alive) setState(res.ok ? { status: 'done' } : { status: 'error', error: tError(res) });
+    });
+    return () => {
+      alive = false;
+    };
+  }, [token]);
+
+  const shown: State = token ? state : { status: 'error', error: t`Questo link non è valido. Aprilo di nuovo dall'email.` };
+
+  return (
+    <>
+      <h1 className="with-icon">
+        <MailCheck size={30} /> {t`Conferma email`}
+      </h1>
+      <section className="card stack">
+        {shown.status === 'checking' && <p className="muted">{t`Controllo il link…`}</p>}
+        {shown.status === 'done' && (
+          <>
+            <p>{t`Fatto! La tua email è confermata: potrai usarla per recuperare la password se la dimentichi.`}</p>
+            <Link className="btn primary" to="/games" replace>
+              {t`Vai ai giochi`}
+            </Link>
+          </>
+        )}
+        {shown.status === 'error' && (
+          <>
+            <p className="error">{shown.error}</p>
+            <p className="muted">{t`Dal tuo profilo puoi chiedere un nuovo link di conferma.`}</p>
+            <Link className="btn" to="/account" replace>
+              {t`Vai al profilo`}
+            </Link>
+          </>
+        )}
+      </section>
+    </>
+  );
+}
