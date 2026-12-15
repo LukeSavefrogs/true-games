@@ -34,4 +34,4 @@
 - Never add an effect louder than the others: normalize every new file to about -26 LUFS with peaks under -1 dBFS before committing (`ffmpeg -i in.wav -af "volume=<gain>dB,alimiter=limit=0.89:level=false" -ac 1 -c:a libmp3lame -b:a 96k out.mp3`, checking with `ffmpeg -i out.mp3 -af "apad=pad_dur=1,ebur128" -f null -`)
 - Vary a sound only downwards, with the `volume` argument of `playSound` (0 to 1), never by making the file or its gain louder
 - Keep the background music well under the effects: normalize its file to about -32 LUFS
-- Run `npm run check:sounds` (needs ffmpeg; CI runs it too): it fails on a file that is too loud or missing from `CREDITS.md` (options: `npm run check:sounds -- --help`)
+- Run `npm run check:sounds` (it uses the ffmpeg of the `ffmpeg-static` devDependency; CI runs it too when the sounds change): it fails on a file that is too loud or missing from `CREDITS.md` (options: `npm run check:sounds -- --help`)

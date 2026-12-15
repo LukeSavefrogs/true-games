@@ -27,7 +27,7 @@ jobs:
           docker run -d --name app -p 3001:3001 veroplay
           # At startup the server applies the migrations, loads the email
           # templates and reads the client's index.html.
-          for i in $(seq 1 30); do
+          for _ in $(seq 1 30); do
             curl -fsS http://localhost:3001/health && break
             sleep 1
           done
