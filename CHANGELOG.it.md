@@ -9,6 +9,16 @@ e questo progetto segue il [Versionamento Semantico](https://semver.org/lang/it/
 
 ## [Unreleased]
 
+### Modificato
+
+- **Pagine di errore**: "pagina non trovata", gioco, modalità o stanza
+  inesistenti e gli errori imprevisti mostrano ora una pagina centrata con
+  un disegno, una breve spiegazione e i pulsanti per tornare ai giochi, su
+  telefono e computer. Un errore non svuota più tutta l'app: la barra in
+  alto resta e "Riprova" ricarica solo la pagina.
+
+## [0.4.0] - 2026-12-15
+
 ### Aggiunto
 
 - **Scacchi**: online, sullo stesso dispositivo o contro il computer
@@ -243,7 +253,8 @@ e questo progetto segue il [Versionamento Semantico](https://semver.org/lang/it/
 - **Rubamazzo**: il layout non salta più quando la mano o il tavolo si
   svuotano.
 
-[unreleased]: https://github.com/LukeSavefrogs/true-games/compare/v0.3.0...HEAD
+[unreleased]: https://github.com/LukeSavefrogs/true-games/compare/v0.4.0...HEAD
+[0.4.0]: https://github.com/LukeSavefrogs/true-games/compare/v0.3.0...v0.4.0
 [0.3.0]: https://github.com/LukeSavefrogs/true-games/compare/v0.2.0...v0.3.0
 [0.2.0]: https://github.com/LukeSavefrogs/true-games/compare/v0.1.0...v0.2.0
 [0.1.0]: https://github.com/LukeSavefrogs/true-games/releases/tag/v0.1.0

@@ -17,7 +17,9 @@ import { Link, useNavigate, useParams } from 'react-router';
 import { OutcomeTitle } from '../components/OutcomeTitle';
 import { RulesButton } from '../components/RulesButton';
 import { SuspendedGuard } from '../components/SuspendedGuard';
+import { ErrorState, GamesLink } from '../components/ErrorState';
 import { findGame, gameList } from '../games';
+import GameDie from '~icons/noto/game-die';
 import { tr } from '../i18n';
 import { useGameOverHere, usePlayingHere } from '../net/localPlay';
 import { MarathonContext } from './context';
@@ -35,7 +37,13 @@ export function MarathonLocal() {
   const navigate = useNavigate();
   usePlayingHere();
   const n = Number(length);
-  if (!isMarathonLength(n)) return <p>{t`Modalità non disponibile.`}</p>;
+  if (!isMarathonLength(n)) {
+    return (
+      <ErrorState icon={<GameDie />} title={t`Modalità non disponibile`} message={t`Questa modalità di gioco non esiste, o il link è sbagliato.`}>
+        <GamesLink />
+      </ErrorState>
+    );
+  }
   // Playing ends the single-player games left halfway, once confirmed.
   return (
     <SuspendedGuard key={n} onCancel={() => navigate('/marathon')}>

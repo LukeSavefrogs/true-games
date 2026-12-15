@@ -9,6 +9,16 @@ y este proyecto sigue el [Versionado Semántico](https://semver.org/lang/es/spec
 
 ## [Unreleased]
 
+### Cambiado
+
+- **Páginas de error**: "página no encontrada", un juego, modo o sala
+  inexistentes y los errores inesperados muestran ahora una página
+  centrada con un dibujo, una breve explicación y botones para volver a
+  los juegos, en el móvil y en el ordenador. Un error ya no vacía toda la
+  app: la barra superior se mantiene y "Reintentar" recarga solo la página.
+
+## [0.4.0] - 2026-12-15
+
 ### Añadido
 
 - **Scacchi** (ajedrez): online, en el mismo dispositivo o contra el
@@ -250,7 +260,8 @@ y este proyecto sigue el [Versionado Semántico](https://semver.org/lang/es/spec
 - **Scopa**: sus cartas ya no usan los estilos de las cartas de Scartino.
 - **Rubamazzo**: el diseño ya no salta cuando la mano o la mesa se vacían.
 
-[unreleased]: https://github.com/LukeSavefrogs/true-games/compare/v0.3.0...HEAD
+[unreleased]: https://github.com/LukeSavefrogs/true-games/compare/v0.4.0...HEAD
+[0.4.0]: https://github.com/LukeSavefrogs/true-games/compare/v0.3.0...v0.4.0
 [0.3.0]: https://github.com/LukeSavefrogs/true-games/compare/v0.2.0...v0.3.0
 [0.2.0]: https://github.com/LukeSavefrogs/true-games/compare/v0.1.0...v0.2.0
 [0.1.0]: https://github.com/LukeSavefrogs/true-games/releases/tag/v0.1.0

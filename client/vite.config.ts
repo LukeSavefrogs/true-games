@@ -36,7 +36,8 @@ export default defineConfig({
         globPatterns: ['**/*.{js,css,html,svg,png,ico,webp,woff2,mp3}'],
         // The background music is big and off by default: downloaded only when turned on.
         globIgnores: ['**/music-*.mp3'],
-        navigateFallbackDenylist: [/^\/socket\.io/, /^\/health/],
+        // Server routes: a link or a typed address must reach the server, not the app.
+        navigateFallbackDenylist: [/^\/socket\.io/, /^\/health/, /^\/api(\/|$)/],
       },
     }),
   ],
