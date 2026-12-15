@@ -10,6 +10,7 @@ import { hangman } from './games/hangman';
 import { kaboo } from './games/kaboo';
 import { ludo } from './games/ludo';
 import { memory } from './games/memory';
+import { oca } from './games/oca';
 import { rps } from './games/rps';
 import { rubamazzo } from './games/rubamazzo';
 import { scopa } from './games/scopa';
@@ -18,7 +19,7 @@ import { sudoku } from './games/sudoku';
 import { tris } from './games/tris';
 
 // Every new game must be registered here.
-export const games = { tris, ludo, rubamazzo, scopa, briscola, scartino, hangman, kaboo, forza4, rps, memory, battleship, airhockey, farkle, solitaire, dama, domino, sudoku } satisfies Record<string, TurnBasedGame<any, any>>;
+export const games = { tris, ludo, rubamazzo, scopa, briscola, scartino, hangman, kaboo, forza4, rps, memory, battleship, airhockey, farkle, solitaire, dama, domino, sudoku, oca } satisfies Record<string, TurnBasedGame<any, any>>;
 import { scartino } from './games/scartino';
 import addedAt from './added-at.json';
 
