@@ -9,6 +9,11 @@ e questo progetto segue il [Versionamento Semantico](https://semver.org/lang/it/
 
 ## [Unreleased]
 
+### Aggiunto
+
+- **Catalogo dei giochi**: cerca i giochi per titolo e filtrali per numero
+  di giocatori (1 per i giochi in singolo, fino a 6).
+
 ## [0.5.0] - 2026-12-15
 
 ### Aggiunto

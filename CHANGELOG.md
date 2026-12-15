@@ -9,6 +9,11 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Added
+
+- **Game catalog**: search games by title and filter them by number of
+  players (1 for single-player games, up to 6).
+
 ## [0.5.0] - 2026-12-15
 
 ### Added
