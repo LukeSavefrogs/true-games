@@ -24,6 +24,15 @@ e questo progetto segue il [Versionamento Semantico](https://semver.org/lang/it/
 
 ### Modificato
 
+- **Piccole correzioni in tutto il sito**: le etichette delle schede
+  mantengono le loro maiuscole ("Gioco del 15", non "Gioco Del 15");
+  la scheda Record mostra un solo messaggio quando è vuota; sul telefono
+  i giochi della classifica stanno su una riga da scorrere; le statistiche
+  personali aggiungono la percentuale di vittorie; le illustrazioni dei
+  giochi sono un po' meno luminose nel tema scuro; le impostazioni audio
+  stanno su una riga; un codice stanza non trovato spiega perché e
+  permette di inserirne un altro.
+
 - **Rivincita**: online la rivincita va chiesta da tutti i giocatori, e la
   schermata di fine partita mostra chi l'ha già chiesta (toccando di nuovo
   si annulla). Poi si torna alla stanza, dove l'host può cambiare le

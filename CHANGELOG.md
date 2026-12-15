@@ -23,6 +23,13 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Changed
 
+- **Small fixes around the site**: tab labels keep their own capitals
+  ("Gioco del 15", not "Gioco Del 15"); the Records tab shows one
+  message when empty; on phones the leaderboard's games sit in one row to
+  swipe; personal stats add the win rate; game pictures are a little
+  dimmer in the dark theme; audio settings stay on one line; a room code
+  that isn't found explains why and lets you type another one.
+
 - **Rematch**: online, the rematch needs every player to ask for it, and
   the end screen shows who already did (pressing again takes it back).
   Then the room goes back to the lobby, where the host can change the
