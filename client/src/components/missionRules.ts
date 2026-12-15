@@ -48,6 +48,12 @@ const SOLO_TEXTS: Record<
     best: (n) => t`crea la tessera ${ph({ n })}`,
     levels: {},
   },
+  // The score of a game is its moves.
+  fifteen: {
+    total: (n) => plural(n, { one: 'fai # mossa in totale', other: 'fai # mosse in totale' }),
+    best: (n) => plural(n, { one: 'fai # mossa in una partita', other: 'fai # mosse in una partita' }),
+    levels: {},
+  },
 };
 
 /** " (Difficile)" or " (Medio o superiore)": the level a mission asks for, if any. */
@@ -96,5 +102,7 @@ export function missionText(goal: Goal): string {
       return `${gameName(goal.gameId)}: ${SOLO_TEXTS[goal.gameId].best(goal.count)}${levelSuffix(goal.gameId, goal)}`;
     case 'soloFast':
       return t`${ph({ game: gameName(goal.gameId) })}: vinci una partita entro ${ph({ time: formatSeconds(goal.seconds) })}${ph({ level: levelSuffix(goal.gameId, goal) })}`;
+    case 'soloFewest':
+      return t`${ph({ game: gameName(goal.gameId) })}: ${plural(goal.count, { one: 'vinci una partita in # mossa o meno', other: 'vinci una partita in # mosse o meno' })}${ph({ level: levelSuffix(goal.gameId, goal) })}`;
   }
 }
