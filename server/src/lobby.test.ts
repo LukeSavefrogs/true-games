@@ -16,6 +16,16 @@ const created = (lobby: Lobby, gameId = 'tris', player = 'host') => {
 
 const join = (lobby: Lobby, room: Room, player: string) => lobby.join(player, `s-${player}`, player, null, room.code);
 
+/** A game of Tris between `host` and `b`, won by `host`. */
+const finished = (lobby: Lobby) => {
+  const room = created(lobby);
+  join(lobby, room, 'b');
+  lobby.start('host');
+  for (const [player, cell] of [['host', 0], ['b', 3], ['host', 1], ['b', 4], ['host', 2]] as const) lobby.move(player, { cell });
+  expect(room.status).toBe('finished');
+  return room;
+};
+
 beforeEach(() => vi.useFakeTimers());
 afterEach(() => vi.useRealTimers());
 
@@ -178,9 +188,46 @@ describe('games', () => {
     expect(room.view('host').awarded).toEqual({ host: 2, b: 0 });
     expect(lobby.move('b', { cell: 5 })).toBe('Nessuna partita in corso');
 
-    // Anyone can start the rematch.
+    // The rematch starts once everyone asked for it, whoever asks first.
     expect(lobby.start('b')).toBeNull();
+    expect(room.status).toBe('finished');
+    expect(room.view('host').rematch).toEqual(['b']);
+    expect(lobby.rematch('host', true)).toBeNull();
+    expect(room.status).toBe('playing');
+    expect(room.view('host').rematch).toEqual([]);
     expect((room.state as TrisState).players).toEqual(['b', 'host']);
+  });
+
+  it('lets a player take back the rematch request', () => {
+    const { lobby } = setup();
+    const room = finished(lobby);
+    expect(lobby.rematch('b', true)).toBeNull();
+    expect(lobby.rematch('b', false)).toBeNull();
+    expect(room.view('b').rematch).toEqual([]);
+    expect(lobby.rematch('host', true)).toBeNull();
+    expect(room.status).toBe('finished');
+    expect(lobby.rematch('b', true)).toBeNull();
+    expect(room.status).toBe('playing');
+    expect(lobby.rematch('b', true)).toBe('Nessuna partita finita');
+  });
+
+  it('keeps the others on the result when a player leaves after the game', () => {
+    const { lobby } = setup();
+    const room = finished(lobby);
+    lobby.rematch('host', true);
+    lobby.leave('b');
+    expect(room.status).toBe('finished');
+    expect(room.result).not.toBeNull();
+    expect(room.view('host').rematch).toEqual([]);
+    expect(room.view('host').gone).toEqual([expect.objectContaining({ id: 'b', name: 'b', connected: false })]);
+    expect(lobby.rematch('host', true)).toBe('Servono almeno 2 giocatori');
+    // Someone new takes the seat: everyone asks again.
+    join(lobby, room, 'c');
+    expect(room.view('host').rematch).toEqual([]);
+    expect(lobby.rematch('c', true)).toBeNull();
+    expect(lobby.rematch('host', true)).toBeNull();
+    expect(room.status).toBe('playing');
+    expect(room.view('host').gone).toEqual([]);
   });
 
   it('pauses the game clock while nobody moves (anti-AFK)', () => {
@@ -196,7 +243,8 @@ describe('games', () => {
     vi.advanceTimersByTime(60 * 60_000);
     expect(lobby.move('host', { cell: 2 })).toBeNull();
     expect(hooks.finished).toHaveBeenCalledWith(room, expect.any(Array), 4 * 60 + 120);
-    lobby.start('host');
+    lobby.rematch('host', true);
+    lobby.rematch('b', true);
     expect(room.view('host').awarded).toBeNull();
   });
 

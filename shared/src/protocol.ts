@@ -62,6 +62,10 @@ export interface RoomView {
   teams: number[] | null;
   /** Set in marathon rooms, where `gameId` is the game being played (or the next one). */
   marathon: MarathonView | null;
+  /** After a game: players who asked for the rematch, which starts once all of them do. */
+  rematch: PlayerId[];
+  /** After a game: players who left the room since it ended (their names stay on the table). */
+  gone: PlayerInfo[];
 }
 
 /** A marathon room: the games drafted, how they went and, at the end, who won. */
@@ -186,6 +190,8 @@ export interface ClientToServer {
   /** The host changes the rule variants (not during the game). */
   'room:options': (p: { options: unknown }, ack: (r: Ack) => void) => void;
   'game:start': (ack: (r: Ack) => void) => void;
+  /** After a game: asks for the rematch (`want`), or takes the request back. */
+  'game:rematch': (p: { want: boolean }, ack: (r: Ack) => void) => void;
   /** Marathon rooms: adds a game to the queue, in your turn to pick. */
   'marathon:pick': (p: { gameId: string; options?: GameOptions }, ack: (r: Ack) => void) => void;
   /** Without `ack` for real-time games: the server doesn't reply. */
