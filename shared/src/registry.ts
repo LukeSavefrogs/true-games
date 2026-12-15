@@ -79,8 +79,7 @@ export const ADDED_AT: Record<GameId | SoloGameId, string> = {
   chess: '2026-12-15T16:40:00+01:00',
   '2048': '2026-12-15T14:24:36+01:00',
   oca: '2026-12-15T14:52:34+01:00',
-  // Placeholder: set to the merge time right before merging.
-  fifteen: '2026-12-15T23:30:00+01:00',
+  fifteen: '2026-12-15T19:05:52+01:00',
 };
 
 /**
