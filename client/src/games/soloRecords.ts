@@ -1,0 +1,36 @@
+import type { MessageDescriptor } from '@lingui/core';
+import { msg, plural } from '@lingui/core/macro';
+import { SOLO_RULES, type SoloResultGameId } from '@veroplay/shared';
+
+/*
+ * How the records of single-player games are shown in the leaderboard.
+ * Every game in SOLO_RESULT_GAMES needs a line in each map.
+ */
+
+/** Short names of each game's levels, in the order of SOLO_RULES' `levels`. */
+export const SOLO_LEVEL_NAMES: Record<SoloResultGameId, Record<string, MessageDescriptor>> = {
+  snake: { classic: msg`Classica`, easy: msg`Facile`, medium: msg`Medio`, hard: msg`Difficile` },
+  sudoku: { easy: msg`Facile`, medium: msg`Medio`, hard: msg`Difficile`, master: msg`Master` },
+  solitaire: { 1: msg`1 carta`, 3: msg`3 carte` },
+};
+
+/** What a score counts, for the games whose record is a score. */
+const SCORE_UNITS: Record<SoloResultGameId, ((n: number) => string) | null> = {
+  snake: (n) => plural(n, { one: '# frutto', other: '# frutti' }),
+  sudoku: null,
+  solitaire: null,
+};
+
+/** 4:05, or 1:02:03 past an hour. */
+export function formatClock(seconds: number) {
+  const h = Math.floor(seconds / 3600);
+  const m = Math.floor((seconds % 3600) / 60);
+  const s = String(seconds % 60).padStart(2, '0');
+  return h ? `${h}:${String(m).padStart(2, '0')}:${s}` : `${m}:${s}`;
+}
+
+/** "42 frutti" or "4:05", as the game's records go. */
+export function formatRecord(gameId: SoloResultGameId, value: number) {
+  if (SOLO_RULES[gameId].record === 'time') return formatClock(value);
+  return SCORE_UNITS[gameId]?.(value) ?? String(value);
+}
