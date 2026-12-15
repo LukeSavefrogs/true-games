@@ -9,6 +9,12 @@ y este proyecto sigue el [Versionado Semántico](https://semver.org/lang/es/spec
 
 ## [Unreleased]
 
+### Añadido
+
+- **Recuperación de contraseña**: "¿Has olvidado tu contraseña?" en la
+  página de inicio de sesión envía por correo un enlace, válido 30
+  minutos, para elegir una nueva.
+
 ## [0.3.0] - 2026-12-15
 
 ### Añadido

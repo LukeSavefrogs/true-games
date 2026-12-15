@@ -9,6 +9,12 @@ e questo progetto segue il [Versionamento Semantico](https://semver.org/lang/it/
 
 ## [Unreleased]
 
+### Aggiunto
+
+- **Recupero password**: "Password dimenticata?" nella pagina di accesso
+  manda per email un link, valido 30 minuti, per scegliere una nuova
+  password.
+
 ## [0.3.0] - 2026-12-15
 
 ### Aggiunto

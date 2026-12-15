@@ -9,6 +9,11 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Added
+
+- **Password recovery**: "Forgot your password?" on the login page
+  emails a link, valid for 30 minutes, to choose a new password.
+
 ## [0.3.0] - 2026-12-15
 
 ### Added
