@@ -8,7 +8,8 @@ import { SetupButton } from '../../marathon/SetupButton';
 import { LocalEnd } from '../../components/EndScreen';
 import { GameOptionsForm } from '../../components/GameOptionsForm';
 import { listNames } from '../../i18n';
-import { BriscolaTable, TRICK_HOLD_MS } from './BriscolaTable';
+import { matchKey, useHandSummary } from '../../components/cards/match';
+import { BriscolaMatchDialog, BriscolaTable, TRICK_HOLD_MS } from './BriscolaTable';
 import { CPU_DELAY_MS, TURN_GAP_MS } from '../../components/cards/turnGap';
 
 const CPU_DELAY = CPU_DELAY_MS;
@@ -74,6 +75,7 @@ function BriscolaLocalGame({ ids, vsCpu, options, onChange }: GameProps) {
   };
   const current = briscola.currentPlayer(state);
   const result = briscola.result(state);
+  const summary = useHandSummary(matchKey(state.match), true, result !== null);
 
   function play(card: BriscolaCard, player: PlayerId) {
     const check = briscola.checkMove(state, { card }, player);
@@ -88,12 +90,12 @@ function BriscolaLocalGame({ ids, vsCpu, options, onChange }: GameProps) {
   }
 
   useEffect(() => {
-    if (!vsCpu || !current || !isCpu(current)) return;
+    if (!vsCpu || !current || !isCpu(current) || summary.open) return;
     // After a trick, wait for the table to be collected.
     const delay = state.table.length === 0 && state.tricks > 0 ? TRICK_HOLD_MS + TURN_GAP_MS : CPU_DELAY;
     const timer = setTimeout(() => play(briscolaCpuMove(briscolaView(state, current)), current), delay);
     return () => clearTimeout(timer);
-  }, [state, current, vsCpu]);
+  }, [state, current, vsCpu, summary.open]);
 
   function rematch() {
     const r = round + 1;
@@ -139,7 +141,9 @@ function BriscolaLocalGame({ ids, vsCpu, options, onChange }: GameProps) {
         canPlay={!!current && !isCpu(current) && !hidden}
         onPlay={(card) => current && play(card, current)}
         handCover={cover}
+        paused={summary.open}
       />
+      {summary.open && <BriscolaMatchDialog view={view} name={name} you={vsCpu ? 'tu' : undefined} onClose={summary.close} />}
       {result && <LocalEnd result={result} name={name} you={vsCpu ? 'tu' : undefined} onRematch={rematch} />}
       <SetupButton onClick={onChange}>
         {vsCpu ? t`Cambia numero di avversari` : t`Cambia numero di giocatori`}
