@@ -630,7 +630,7 @@ msgstr "Watercolor"
 #: ../shared/src/games/airhockey.ts:309
 #: ../shared/src/games/battleship.ts:300
 #: ../shared/src/games/briscola.ts:146
-#: ../shared/src/games/burraco.ts:456
+#: ../shared/src/games/burraco.ts:457
 #: ../shared/src/games/chess.ts:306
 #: ../shared/src/games/dama.ts:323
 #: ../shared/src/games/domino.ts:308
@@ -668,8 +668,8 @@ msgstr "You're not in this game"
 #: ../shared/src/games/airhockey.ts:313
 #: ../shared/src/games/battleship.ts:318
 #: ../shared/src/games/briscola.ts:149
-#: ../shared/src/games/burraco.ts:458
-#: ../shared/src/games/burraco.ts:508
+#: ../shared/src/games/burraco.ts:459
+#: ../shared/src/games/burraco.ts:509
 #: ../shared/src/games/chess.ts:312
 #: ../shared/src/games/chess.ts:324
 #: ../shared/src/games/chess.ts:329
@@ -752,7 +752,7 @@ msgstr "Time"
 
 #. js-lingui-explicit-id
 #: ../shared/src/games/battleship.ts:97
-#: ../shared/src/games/burraco.ts:191
+#: ../shared/src/games/burraco.ts:192
 #: ../shared/src/games/dama.ts:51
 #: ../shared/src/games/domino.ts:43
 #: ../shared/src/games/farkle.ts:35
@@ -812,7 +812,7 @@ msgstr "Invalid ship placement"
 #. js-lingui-explicit-id
 #: ../shared/src/games/battleship.ts:315
 #: ../shared/src/games/briscola.ts:147
-#: ../shared/src/games/burraco.ts:462
+#: ../shared/src/games/burraco.ts:463
 #: ../shared/src/games/chess.ts:316
 #: ../shared/src/games/chess.ts:326
 #: ../shared/src/games/dama.ts:332
@@ -858,7 +858,7 @@ msgstr "Shows the points taken during the game."
 
 #. js-lingui-explicit-id
 #: ../shared/src/games/briscola.ts:152
-#: ../shared/src/games/burraco.ts:499
+#: ../shared/src/games/burraco.ts:500
 #: ../shared/src/games/kaboo.ts:368
 #: ../shared/src/games/kaboo.ts:375
 #: ../shared/src/games/kaboo.ts:403
@@ -923,125 +923,130 @@ msgstr "Target"
 
 #. js-lingui-explicit-id
 #: ../shared/src/games/burraco.ts:182
+msgid "Rapida (1005 punti)"
+msgstr "Quick (1005 points)"
+
+#. js-lingui-explicit-id
+#: ../shared/src/games/burraco.ts:183
 msgid "Classica (1505 punti)"
 msgstr "Classic (1505 points)"
 
 #. js-lingui-explicit-id
-#: ../shared/src/games/burraco.ts:183
+#: ../shared/src/games/burraco.ts:184
 msgid "Lunga (2005 punti)"
 msgstr "Long (2005 points)"
 
 #. js-lingui-explicit-id
-#: ../shared/src/games/burraco.ts:188
+#: ../shared/src/games/burraco.ts:189
 msgid "Tempo per turno"
 msgstr "Time per turn"
 
 #. js-lingui-explicit-id
-#: ../shared/src/games/burraco.ts:192
+#: ../shared/src/games/burraco.ts:193
 msgid "60 secondi"
 msgstr "60 seconds"
 
 #. js-lingui-explicit-id
-#: ../shared/src/games/burraco.ts:193
+#: ../shared/src/games/burraco.ts:194
 msgid "90 secondi"
 msgstr "90 seconds"
 
 #. js-lingui-explicit-id
-#: ../shared/src/games/burraco.ts:194
+#: ../shared/src/games/burraco.ts:195
 msgid "2 minuti"
 msgstr "2 minutes"
 
 #. js-lingui-explicit-id
-#: ../shared/src/games/burraco.ts:319
+#: ../shared/src/games/burraco.ts:320
 msgid "Nel formato 1 contro 1 si gioca in 2: scegli 2 contro 2"
 msgstr "1 vs 1 is for 2 players: choose 2 vs 2"
 
 #. js-lingui-explicit-id
-#: ../shared/src/games/burraco.ts:322
+#: ../shared/src/games/burraco.ts:323
 msgid "Nel formato a 3 si gioca al massimo in 3: scegli 2 contro 2"
 msgstr "The 3-player format takes at most 3 players: choose 2 vs 2"
 
 #. js-lingui-explicit-id
-#: ../shared/src/games/burraco.ts:447
+#: ../shared/src/games/burraco.ts:448
 msgid "Tieni almeno una carta da scartare"
 msgstr "Keep at least one card to discard"
 
 #. js-lingui-explicit-id
-#: ../shared/src/games/burraco.ts:449
+#: ../shared/src/games/burraco.ts:450
 msgid "Per chiudere serve almeno un burraco: tieni almeno 2 carte"
 msgstr "Closing takes at least one burraco: keep at least 2 cards"
 
 #. js-lingui-explicit-id
-#: ../shared/src/games/burraco.ts:450
-#: ../shared/src/games/burraco.ts:503
+#: ../shared/src/games/burraco.ts:451
+#: ../shared/src/games/burraco.ts:504
 msgid "Non puoi chiudere scartando un jolly o una pinella"
 msgstr "You can't close by discarding a joker or a 2"
 
 #. js-lingui-explicit-id
-#: ../shared/src/games/burraco.ts:460
+#: ../shared/src/games/burraco.ts:461
 msgid "Non sei al tavolo"
 msgstr "You're not at the table"
 
 #. js-lingui-explicit-id
-#: ../shared/src/games/burraco.ts:461
+#: ../shared/src/games/burraco.ts:462
 msgid "La smazzata è finita"
 msgstr "The hand is over"
 
 #. js-lingui-explicit-id
-#: ../shared/src/games/burraco.ts:467
-#: ../shared/src/games/burraco.ts:470
+#: ../shared/src/games/burraco.ts:468
+#: ../shared/src/games/burraco.ts:471
 #: ../shared/src/games/kaboo.ts:385
 #: ../shared/src/games/kaboo.ts:390
 msgid "Hai già pescato"
 msgstr "You already drew"
 
 #. js-lingui-explicit-id
-#: ../shared/src/games/burraco.ts:471
+#: ../shared/src/games/burraco.ts:472
 msgid "Non ci sono scarti"
 msgstr "There are no discards"
 
 #. js-lingui-explicit-id
-#: ../shared/src/games/burraco.ts:474
-#: ../shared/src/games/burraco.ts:484
-#: ../shared/src/games/burraco.ts:497
+#: ../shared/src/games/burraco.ts:475
+#: ../shared/src/games/burraco.ts:485
+#: ../shared/src/games/burraco.ts:498
 #: ../shared/src/games/kaboo.ts:402
 #: ../shared/src/games/kaboo.ts:407
 msgid "Prima pesca una carta"
 msgstr "Draw a card first"
 
 #. js-lingui-explicit-id
-#: ../shared/src/games/burraco.ts:476
-#: ../shared/src/games/burraco.ts:489
+#: ../shared/src/games/burraco.ts:477
+#: ../shared/src/games/burraco.ts:490
 msgid "Carte non valide"
 msgstr "Invalid cards"
 
 #. js-lingui-explicit-id
-#: ../shared/src/games/burraco.ts:478
+#: ../shared/src/games/burraco.ts:479
 msgid "Queste carte non formano una scala o un tris"
 msgstr "These cards don't make a run or a set"
 
 #. js-lingui-explicit-id
-#: ../shared/src/games/burraco.ts:486
+#: ../shared/src/games/burraco.ts:487
 msgid "Combinazione non valida"
 msgstr "Invalid meld"
 
 #. js-lingui-explicit-id
-#: ../shared/src/games/burraco.ts:487
+#: ../shared/src/games/burraco.ts:488
 msgid "Puoi attaccare solo alle combinazioni della tua squadra"
 msgstr "You can only add to your team's melds"
 
 #. js-lingui-explicit-id
-#: ../shared/src/games/burraco.ts:491
+#: ../shared/src/games/burraco.ts:492
 msgid "Queste carte non si attaccano a questa combinazione"
 msgstr "These cards don't fit this meld"
 
 #. js-lingui-explicit-id
-#: ../shared/src/games/burraco.ts:500
+#: ../shared/src/games/burraco.ts:501
 msgid "Non puoi scartare subito la carta presa dagli scarti"
 msgstr "You can't discard right away the card taken from the discards"
 
 #. js-lingui-explicit-id
-#: ../shared/src/games/burraco.ts:502
+#: ../shared/src/games/burraco.ts:503
 msgid "Per chiudere serve almeno un burraco"
 msgstr "Closing takes at least one burraco"
 
@@ -4263,85 +4268,85 @@ msgstr "One-on-one against the computer."
 msgid "Punti: {score}"
 msgstr "Points: {score}"
 
-#: src/games/burraco/BurracoRules.tsx:51
-msgid "Calare le carte in <0>scale</0> e <1>tris</1>, fare <2>burraco</2> (combinazioni di almeno 7 carte) e arrivare per primi al traguardo: {classica} punti nella partita Classica, {lunga} nella Lunga."
-msgstr "Lay down cards in <0>sequences</0> and <1>sets</1>, make <2>burracos</2> (melds of at least 7 cards) and be the first to reach the target: {classica} points in the Classic game, {lunga} in the Long one."
+#: src/games/burraco/BurracoRules.tsx:52
+msgid "Calare le carte in <0>scale</0> e <1>tris</1>, fare <2>burraco</2> (combinazioni di almeno 7 carte) e arrivare per primi al traguardo: {classica} punti nella partita Classica, {rapida} nella Rapida e {lunga} nella Lunga."
+msgstr "Lay down cards in <0>sequences</0> and <1>sets</1>, make <2>burracos</2> (melds of at least 7 cards) and be the first to reach the target: {classica} points in the Classic game, {rapida} in the Quick one and {lunga} in the Long one."
 
-#: src/games/burraco/BurracoRules.tsx:60
+#: src/games/burraco/BurracoRules.tsx:61
 msgid "Si gioca in 2 (uno contro uno), in 3 o in 4 (a coppie, col compagno di fronte), con due mazzi di carte francesi e 4 jolly: 108 carte. Ognuno riceve {hand} carte e a parte si preparano due <0>pozzetti</0> coperti da {hand} carte. Nelle partite online i posti liberi possono andare al computer."
 msgstr "It's played by 2 (one against one), 3 or 4 (in pairs, with your partner opposite you), with two French decks and 4 jokers: 108 cards. Everyone gets {hand} cards and two face-down <0>pozzetti</0> of {hand} cards are set aside. In online games the empty seats can go to the computer."
 
-#: src/games/burraco/BurracoRules.tsx:67
+#: src/games/burraco/BurracoRules.tsx:68
 msgid "Al tuo turno <0>peschi una carta dal mazzo</0> oppure <1>prendi tutti gli scarti</1>. Poi puoi calare nuove combinazioni o attaccare carte a quelle della tua squadra, e finisci il turno <2>scartando una carta</2>."
 msgstr "On your turn you <0>draw a card from the deck</0> or <1>take all the discards</1>. Then you can lay down new melds or add cards to your team's ones, and you end the turn by <2>discarding a card</2>."
 
-#: src/games/burraco/BurracoRules.tsx:72
+#: src/games/burraco/BurracoRules.tsx:73
 msgid "Scala: almeno 3 carte in fila dello stesso seme (l'asso va prima del 2 o dopo il Re)."
 msgstr "Run: at least 3 cards in a row of the same suit (the ace goes before the 2 or after the King)."
 
-#: src/games/burraco/BurracoRules.tsx:75
+#: src/games/burraco/BurracoRules.tsx:76
 msgid "Tris: almeno 3 carte dello stesso valore, di qualsiasi seme."
 msgstr "Set: at least 3 cards of the same rank, of any suit."
 
-#: src/games/burraco/BurracoRules.tsx:79
+#: src/games/burraco/BurracoRules.tsx:80
 msgid "Il <0>jolly</0> e la <1>pinella</1> (il 2) sostituiscono qualsiasi carta, ma ce ne può essere solo una per combinazione. Un 2 messo al suo posto nella scala del suo seme conta come carta normale."
 msgstr "The <0>joker</0> and the <1>pinella</1> (the 2) stand for any card, but there can be only one per meld. A 2 in its own place in a run of its suit counts as a normal card."
 
-#: src/games/burraco/BurracoRules.tsx:84
+#: src/games/burraco/BurracoRules.tsx:85
 msgid "Il jolly prende il posto del Jack mancante."
 msgstr "The joker takes the place of the missing Jack."
 
-#: src/games/burraco/BurracoRules.tsx:88
+#: src/games/burraco/BurracoRules.tsx:89
 msgid "Quando finisci le carte prendi il <0>pozzetto</0>: se le hai finite calando lo prendi «al volo» e continui a giocare, se le hai finite scartando lo giochi dal turno dopo. Ogni squadra prende un solo pozzetto."
 msgstr "When you run out of cards you take the <0>pozzetto</0>: if you ran out laying down you take it on the fly and keep playing, if you ran out discarding you play it from your next turn. Each team takes only one pozzetto."
 
-#: src/games/burraco/BurracoRules.tsx:93
+#: src/games/burraco/BurracoRules.tsx:94
 msgid "Finite le carte, arriva il pozzetto: altre 11 carte."
 msgstr "Out of cards, here comes the pozzetto: 11 more cards."
 
-#: src/games/burraco/BurracoRules.tsx:101
+#: src/games/burraco/BurracoRules.tsx:102
 msgid "Puoi <0>chiudere</0> la smazzata scartando la tua ultima carta solo se la tua squadra ha preso il pozzetto e ha almeno un burraco, e l'ultima carta non può essere un jolly o una pinella. Se il mazzo arriva a 2 carte la smazzata finisce senza chiusura."
 msgstr "You can <0>close</0> the hand by discarding your last card only if your team took its pozzetto and has at least one burraco, and the last card can't be a joker or a 2. If the deck gets down to 2 cards the hand ends without a close."
 
-#: src/games/burraco/BurracoRules.tsx:108
+#: src/games/burraco/BurracoRules.tsx:109
 msgid "<0>In 3 giocatori</0> i pozzetti sono due, da {big} e da {hand} carte. All'inizio ognuno gioca per conto suo: chi finisce per primo le carte prende il pozzetto da {big} e resta <1>da solo</1>, gli altri due diventano una <2>coppia</2>, si possono attaccare carte a vicenda e prendono insieme il pozzetto da {hand}."
 msgstr "<0>With 3 players</0> there are two pozzetti, of {big} and {hand} cards. At first everyone plays on their own: whoever runs out of cards first takes the {big}-card pozzetto and stays <1>alone</1>, the other two become a <2>pair</2>, can add cards to each other's melds and share the {hand}-card pozzetto."
 
-#: src/games/burraco/BurracoRules.tsx:115
+#: src/games/burraco/BurracoRules.tsx:116
 msgid "A fine smazzata chi gioca da solo prende tutti i suoi punti, mentre la coppia li divide a metà (arrotondati per eccesso alla decina). Appena un giocatore arriva a {allAlone} punti, dalla smazzata dopo si usano tre pozzetti da {hand} carte e si gioca tutti contro tutti fino alla fine."
 msgstr "At the end of the hand the player alone gets all their points, while the pair splits theirs in half (rounded up to the ten). As soon as a player reaches {allAlone} points, from the next hand there are three pozzetti of {hand} cards and it's everyone for themselves until the end."
 
-#: src/games/burraco/BurracoRules.tsx:125
+#: src/games/burraco/BurracoRules.tsx:126
 msgid "Burraco pulito: 7 carte senza jolly né pinelle, {clean} punti."
 msgstr "Clean burraco: 7 cards with no jokers or 2s, {clean} points."
 
-#: src/games/burraco/BurracoRules.tsx:128
+#: src/games/burraco/BurracoRules.tsx:129
 msgid "Burraco sporco: 7 carte o più con un jolly o una pinella, {dirty} punti."
 msgstr "Dirty burraco: 7 or more cards with a joker or a 2, {dirty} points."
 
-#: src/games/burraco/BurracoRules.tsx:131
+#: src/games/burraco/BurracoRules.tsx:132
 msgid "A fine smazzata ogni squadra somma:"
 msgstr "At the end of a hand each team adds up:"
 
-#: src/games/burraco/BurracoRules.tsx:133
+#: src/games/burraco/BurracoRules.tsx:134
 msgid "il valore delle carte calate: jolly 30, pinella 20, asso 15, dall'8 al Re 10, dal 3 al 7 5;"
 msgstr "the value of the cards laid down: joker 30, 2 20, ace 15, 8 to King 10, 3 to 7 5;"
 
-#: src/games/burraco/BurracoRules.tsx:134
+#: src/games/burraco/BurracoRules.tsx:135
 msgid "{clean} punti per ogni burraco pulito e {dirty} per ogni burraco sporco;"
 msgstr "{clean} points for each clean burraco and {dirty} for each dirty one;"
 
-#: src/games/burraco/BurracoRules.tsx:135
+#: src/games/burraco/BurracoRules.tsx:136
 msgid "{close} punti per la chiusura;"
 msgstr "{close} points for closing;"
 
-#: src/games/burraco/BurracoRules.tsx:136
+#: src/games/burraco/BurracoRules.tsx:137
 msgid "meno il valore delle carte rimaste in mano, e {pozzetto} punti in meno se non ha preso il pozzetto."
 msgstr "minus the value of the cards left in hand, and {pozzetto} points less if it didn't take its pozzetto."
 
-#: src/games/burraco/BurracoRules.tsx:139
-msgid "Vince chi arriva per primo al traguardo ({classica} o {lunga} punti); se più squadre lo superano nella stessa smazzata vince chi ha più punti. Le partite con il computer non assegnano punti in classifica."
-msgstr "The first to reach the target ({classica} or {lunga} points) wins; if more than one team passes it in the same hand, whoever has more points wins. Games with the computer award no leaderboard points."
+#: src/games/burraco/BurracoRules.tsx:140
+msgid "Vince chi arriva per primo al traguardo ({rapida}, {classica} o {lunga} punti); se più squadre lo superano nella stessa smazzata vince chi ha più punti. Le partite con il computer non assegnano punti in classifica."
+msgstr "The first to reach the target ({rapida}, {classica} or {lunga} points) wins; if more than one team passes it in the same hand, whoever has more points wins. Games with the computer award no leaderboard points."
 
 #: src/games/burraco/BurracoTable.tsx:146
 msgid "Noi"
