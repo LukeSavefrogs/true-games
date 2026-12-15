@@ -208,7 +208,13 @@ h1, h2, .game-card strong, .outcome-text, .status, .turn-card, .watch-big { font
   display: block; width: calc(100% + 2.2rem); max-width: none; margin: -1.1rem -1.1rem 0.5rem; aspect-ratio: 4 / 3; object-fit: cover;
   border-radius: var(--radius) var(--radius) 0 0; border-bottom: 1px solid var(--line);
 }
-.game-card:hover .game-art { filter: saturate(1.15); }
+.game-card:hover .game-art { filter: brightness(var(--art-dim)) saturate(1.15); }
+/* The watercolor art sits on white paper: a little dimmer at night, so it doesn't dazzle. */
+.game-art, .game-hero { --art-dim: 1; filter: brightness(var(--art-dim)); }
+:root[data-theme='dark'] :is(.game-art, .game-hero) { --art-dim: 0.85; }
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme]) :is(.game-art, .game-hero) { --art-dim: 0.85; }
+}
 .game-hero {
   display: block; width: 100%; max-width: 300px; aspect-ratio: 4 / 3; object-fit: cover; margin: 0.5rem auto 0;
   border-radius: var(--radius); border: 1px solid var(--line);
