@@ -34,7 +34,9 @@ function Tile({ icon: Icon, children }: { icon: ComponentType<SVGProps<SVGSVGEle
 export function OcaRules() {
   const goal = OCA_GOAL;
   const geese = squaresOf('oca');
-  const ladders = squaresOf('scala');
+  const ladders = Object.entries(OCA_SQUARES)
+    .flatMap(([n, sq]) => (sq.kind === 'scala' && sq.to > Number(n) ? [`${n}↔${sq.to}`] : []))
+    .join(', ');
   const well = OCA_WELL_TURNS;
   return (
     <RulesSections
@@ -58,7 +60,7 @@ export function OcaRules() {
             </Tile>
             <Tile icon={Ladder}>
               <Trans>
-                <b>Scala</b> ({ladders}): sali subito alla casella dove arriva la scala.
+                <b>Scala</b> ({ladders}): ai piedi sali subito in cima, ma se ti fermi in cima scendi giù.
               </Trans>
             </Tile>
             <Tile icon={Bridge}>

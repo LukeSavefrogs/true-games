@@ -636,7 +636,7 @@ msgstr "Acuarela"
 #: ../shared/src/games/kaboo.ts:353
 #: ../shared/src/games/ludo.ts:111
 #: ../shared/src/games/memory.ts:197
-#: ../shared/src/games/oca.ts:208
+#: ../shared/src/games/oca.ts:211
 #: ../shared/src/games/rps.ts:190
 #: ../shared/src/games/rubamazzo.ts:192
 #: ../shared/src/games/scartino.ts:333
@@ -677,7 +677,7 @@ msgstr "No estás en esta partida"
 #: ../shared/src/games/ludo.ts:113
 #: ../shared/src/games/ludo.ts:128
 #: ../shared/src/games/memory.ts:201
-#: ../shared/src/games/oca.ts:211
+#: ../shared/src/games/oca.ts:214
 #: ../shared/src/games/rps.ts:195
 #: ../shared/src/games/rubamazzo.ts:194
 #: ../shared/src/games/scartino.ts:285
@@ -807,7 +807,7 @@ msgstr "Posición de los barcos no válida"
 #: ../shared/src/games/kaboo.ts:380
 #: ../shared/src/games/ludo.ts:112
 #: ../shared/src/games/memory.ts:198
-#: ../shared/src/games/oca.ts:209
+#: ../shared/src/games/oca.ts:212
 #: ../shared/src/games/rubamazzo.ts:193
 #: ../shared/src/games/scartino.ts:366
 #: ../shared/src/games/scopa.ts:287
@@ -4767,7 +4767,7 @@ msgid "Muovi in diagonale, cattura le pedine avversarie e fai dama."
 msgstr "Mueve en diagonal, captura los peones del rival y corona dama."
 
 #: src/games/index.ts:340
-#: src/games/oca/OcaTable.tsx:138
+#: src/games/oca/OcaTable.tsx:142
 msgid "Gioco dell'Oca"
 msgstr "Juego de la Oca"
 
@@ -5448,6 +5448,10 @@ msgstr "Puente: ve a la casilla {to}"
 msgid "Scala: sali alla casella {to}"
 msgstr "Escalera: sube a la casilla {to}"
 
+#: src/games/oca/OcaBoard.tsx:51
+msgid "Scala: scendi alla casella {to}"
+msgstr "Escalera: baja a la casilla {to}"
+
 #: src/games/oca/OcaBoard.tsx:53
 msgid "Avanti fino alla casella {to}"
 msgstr "Avanza hasta la casilla {to}"
@@ -5488,67 +5492,67 @@ msgstr "Salida"
 msgid "Lancia i due dadi e arriva per primo alla casella 63, con il numero esatto."
 msgstr "Tira los dos dados y llega primero a la casilla 63, con el número exacto."
 
-#: src/games/oca/OcaRules.tsx:41
+#: src/games/oca/OcaRules.tsx:43
 msgid "Arrivare per primo alla casella {goal}, in fondo al percorso a spirale."
 msgstr "Llegar primero a la casilla {goal}, al final del recorrido en espiral."
 
-#: src/games/oca/OcaRules.tsx:45
+#: src/games/oca/OcaRules.tsx:47
 msgid "Si gioca da 2 a 4, ognuno con la sua pedina. A turno lanci i due dadi e avanzi di tante caselle quanto è la loro somma. Alcune caselle hanno un effetto:"
 msgstr "Se juega de 2 a 4, cada uno con su ficha. Por turnos tiras los dos dados y avanzas tantas casillas como su suma. Algunas casillas tienen un efecto:"
 
-#: src/games/oca/OcaRules.tsx:51
+#: src/games/oca/OcaRules.tsx:53
 msgid "Per arrivare serve il numero <0>esatto</0>: i passi in più li fai all'indietro, rimbalzando dall'arrivo."
 msgstr "Para llegar necesitas el número <0>exacto</0>: los pasos de más los haces hacia atrás, rebotando en la llegada."
 
-#: src/games/oca/OcaRules.tsx:55
+#: src/games/oca/OcaRules.tsx:57
 msgid "<0>Oca</0> ({geese}): avanzi di nuovo dello stesso numero, raddoppiando il lancio."
 msgstr "<0>Oca</0> ({geese}): avanzas otra vez el mismo número, duplicando la tirada."
 
-#: src/games/oca/OcaRules.tsx:60
-msgid "<0>Scala</0> ({ladders}): sali subito alla casella dove arriva la scala."
-msgstr "<0>Escalera</0> ({ladders}): subes enseguida a la casilla donde llega la escalera."
+#: src/games/oca/OcaRules.tsx:62
+msgid "<0>Scala</0> ({ladders}): ai piedi sali subito in cima, ma se ti fermi in cima scendi giù."
+msgstr "<0>Escalera</0> ({ladders}): al pie subes enseguida arriba, pero si te paras arriba bajas."
 
-#: src/games/oca/OcaRules.tsx:65
+#: src/games/oca/OcaRules.tsx:67
 msgid "<0>Ponte</0>: passi il fiume e vai avanti fino alla casella indicata."
 msgstr "<0>Puente</0>: cruzas el río y avanzas hasta la casilla indicada."
 
-#: src/games/oca/OcaRules.tsx:68
+#: src/games/oca/OcaRules.tsx:70
 msgid "<0>Avanti</0>: vai alla casella indicata dalla freccia."
 msgstr "<0>Avanza</0>: ve a la casilla indicada por la flecha."
 
-#: src/games/oca/OcaRules.tsx:71
+#: src/games/oca/OcaRules.tsx:73
 msgid "<0>Indietro</0>: torni alla casella indicata dalla freccia."
 msgstr "<0>Retrocede</0>: vuelves a la casilla indicada por la flecha."
 
-#: src/games/oca/OcaRules.tsx:74
+#: src/games/oca/OcaRules.tsx:76
 msgid "<0>Labirinto</0>: ti perdi e torni indietro."
 msgstr "<0>Laberinto</0>: te pierdes y vuelves atrás."
 
-#: src/games/oca/OcaRules.tsx:77
+#: src/games/oca/OcaRules.tsx:79
 msgid "<0>Scheletro</0>: ricominci dalla casella 1."
 msgstr "<0>Calavera</0>: vuelves a empezar desde la casilla 1."
 
-#: src/games/oca/OcaRules.tsx:80
+#: src/games/oca/OcaRules.tsx:82
 msgid "<0>Locanda</0>: resti fermo 1 turno."
 msgstr "<0>Posada</0>: te quedas quieto 1 turno."
 
-#: src/games/oca/OcaRules.tsx:83
+#: src/games/oca/OcaRules.tsx:85
 msgid "<0>Prigione</0>: resti fermo 2 turni."
 msgstr "<0>Cárcel</0>: te quedas quieto 2 turnos."
 
-#: src/games/oca/OcaRules.tsx:86
+#: src/games/oca/OcaRules.tsx:88
 msgid "<0>Pozzo</0>: resti fermo finché un altro giocatore non ci cade e ti libera, al massimo {well} turni."
 msgstr "<0>Pozo</0>: te quedas quieto hasta que otro jugador cae y te libera, {well} turnos como máximo."
 
-#: src/games/oca/OcaRules.tsx:92
+#: src/games/oca/OcaRules.tsx:94
 msgid "Chi deve stare fermo salta il turno: i dadi passano al giocatore dopo."
 msgstr "Quien debe quedarse quieto pierde el turno: los dados pasan al siguiente jugador."
 
-#: src/games/oca/OcaRules.tsx:95
+#: src/games/oca/OcaRules.tsx:97
 msgid "Gli effetti valgono anche quando ci arrivi con un'oca o rimbalzando."
 msgstr "Los efectos valen también cuando llegas con una oca o rebotando."
 
-#: src/games/oca/OcaRules.tsx:98
+#: src/games/oca/OcaRules.tsx:100
 msgid "Vince chi arriva per primo esattamente sulla casella {goal}. Non ci sono punti: conta solo arrivare."
 msgstr "Gana quien llega primero exactamente a la casilla {goal}. No hay puntos: solo cuenta llegar."
 
@@ -5594,6 +5598,14 @@ msgstr "Turnos sin jugar"
 #: src/games/oca/OcaTable.tsx:136
 msgid "Lancia i dadi"
 msgstr "Tirar los dados"
+
+#: src/games/oca/OcaTable.tsx:136
+msgid "Dadi: {a} e {b}"
+msgstr "Dados: {a} y {b}"
+
+#: src/games/oca/OcaTable.tsx:141
+msgid "Tocca i dadi per lanciarli"
+msgstr "Toca los dados para tirarlos"
 
 #: src/games/rps/RpsRules.tsx:12
 msgid "Battere l'avversario scegliendo il simbolo giusto, round dopo round."

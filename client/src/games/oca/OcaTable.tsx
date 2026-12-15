@@ -128,13 +128,17 @@ export function OcaTable({ state, name, controls, you, onMove, onBusy }: Props) 
           ))}
         </div>
         <div className="oca-roll">
-          <div className={`oca-dice ${last ? `c${last.player}` : 'idle'}`}>
+          {/* As in Farkle, the dice themselves are tapped: no separate button. */}
+          <button
+            className={`oca-dice c${canRoll ? state.turn : (last?.player ?? state.turn)} ${canRoll ? 'ready' : ''} ${last ? '' : 'idle'}`}
+            disabled={!canRoll}
+            onClick={() => onMove({ type: 'roll' })}
+            aria-label={canRoll ? t`Lancia i dadi` : t`Dadi: ${ph({ a: dice[0] })} e ${ph({ b: dice[1] })}`}
+          >
             <Die value={dice[0]} rolling={rolling} />
             <Die value={dice[1]} rolling={rolling} />
-          </div>
-          <button className="btn oca-roll-btn" disabled={!canRoll} onClick={() => onMove({ type: 'roll' })}>
-            {t`Lancia i dadi`}
           </button>
+          {canRoll && <span className="oca-roll-hint">{t`Tocca i dadi per lanciarli`}</span>}
           <RulesButton Rules={OcaRules} title={t`Gioco dell'Oca`} />
         </div>
       </div>
