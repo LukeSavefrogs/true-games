@@ -34,6 +34,9 @@ export interface SoloRecord extends Omit<SoloResult, 'id' | 'gameId'> {
   playedAt: string;
 }
 
+/** A record is the best score, or the shortest time to win. */
+export type SoloRecordKind = 'score' | 'time';
+
 /** Most games sent together (e.g. the ones played offline). */
 export const SOLO_BATCH = 50;
 
@@ -51,6 +54,11 @@ export const SOLO_RULES: Record<
     /** Levels from the easiest to the hardest, for missions asking for a minimum one; others (e.g. Snake's classic speed) never meet it. */
     difficulty: readonly string[];
     canWin: boolean;
+    /**
+     * What a record is, for each level apart: the highest `score` of any game
+     * (e.g. fruits in Snake), or the shortest `time` of a won game.
+     */
+    record: SoloRecordKind;
     plausible: (r: SoloResult) => boolean;
   }
 > = {
@@ -59,6 +67,7 @@ export const SOLO_RULES: Record<
     // Classic starts slow and speeds up: it's a mode apart, not a difficulty.
     difficulty: ['easy', 'medium', 'hard'],
     canWin: false,
+    record: 'score',
     // A fruit takes at least one step (70 ms at the fastest) and one cell of the grid.
     plausible: (r) => r.score <= SNAKE_COLS * SNAKE_MAX_ROWS && r.score * 0.07 <= r.seconds + 1,
   },
@@ -66,6 +75,7 @@ export const SOLO_RULES: Record<
     levels: SUDOKU_LEVELS,
     difficulty: SUDOKU_LEVELS,
     canWin: true,
+    record: 'time',
     // At most the 81 cells, and no one fills a cell in less than half a second.
     plausible: (r) => r.score <= 81 && r.score * 0.5 <= r.seconds + 1,
   },
@@ -74,6 +84,7 @@ export const SOLO_RULES: Record<
     // Drawing three cards at a time is harder.
     difficulty: SOL_DRAWS,
     canWin: true,
+    record: 'time',
     // Cards put on the foundations; a win puts all of them, and no deal is won in less than half a minute.
     plausible: (r) => r.score <= SOL_CARDS && (!r.won || (r.score === SOL_CARDS && r.seconds >= 30)),
   },
