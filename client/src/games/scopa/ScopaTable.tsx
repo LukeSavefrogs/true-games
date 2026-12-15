@@ -336,7 +336,12 @@ export function SummaryDialog({ view, name, onClose }: { view: ScopaView; name: 
     <div className="sp-overlay" role="dialog" aria-modal aria-label={t`Fine smazzata ${ph({ round: s.round })}`}>
       <div className="card sp-summary stack">
         <h2>{done ? t`Fine partita` : t`Fine smazzata ${ph({ round: s.round })}`}</h2>
-        {tiedHand && <p className="sp-tied">{t`Smazzata pari: non la vince nessuno, se ne gioca un'altra.`}</p>}
+        {tiedHand && <p className="sp-hand-result">{t`Smazzata pari: non la vince nessuno, se ne gioca un'altra.`}</p>}
+        {mode === 'bestOf3' && !done && s.handWinner != null && (
+          <p className="sp-hand-result" style={{ color: sideColor(s.handWinner) }}>
+            {t`Smazzata vinta da ${ph({ side: sideName(view, name, s.handWinner) })}`}
+          </p>
+        )}
         <table>
           <thead>
             <tr>

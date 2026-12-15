@@ -2239,7 +2239,7 @@ msgstr "Desafía a {name}"
 #: src/components/RoomInvites.tsx:44
 #: src/components/RulesButton.tsx:34
 #: src/games/domino/DominoTable.tsx:343
-#: src/games/scopa/ScopaTable.tsx:372
+#: src/games/scopa/ScopaTable.tsx:377
 #: src/games/snake/SnakeCollection.tsx:82
 msgid "Chiudi"
 msgstr "Cerrar"
@@ -2479,7 +2479,7 @@ msgstr "¿Cómo te llamas?"
 
 #: src/components/NameForm.tsx:18
 #: src/games/domino/DominoTable.tsx:343
-#: src/games/scopa/ScopaTable.tsx:372
+#: src/games/scopa/ScopaTable.tsx:377
 msgid "Continua"
 msgstr "Continuar"
 
@@ -6202,23 +6202,27 @@ msgstr "Fin de la mano {round}"
 msgid "Smazzata pari: non la vince nessuno, se ne gioca un'altra."
 msgstr "Mano empatada: no la gana nadie, se juega otra."
 
-#: src/games/scopa/ScopaTable.tsx:363
+#: src/games/scopa/ScopaTable.tsx:342
+msgid "Smazzata vinta da {side}"
+msgstr "Mano ganada por {side}"
+
+#: src/games/scopa/ScopaTable.tsx:368
 msgid "Punti: più di 20 carte, più di 5 denari, settebello, primiera (serve almeno una carta per seme), napola e ogni scopa."
 msgstr "Puntos: más de 20 cartas, más de 5 oros, settebello, primiera (hace falta al menos una carta por palo), napola y cada escoba."
 
-#: src/games/scopa/ScopaTable.tsx:364
+#: src/games/scopa/ScopaTable.tsx:369
 msgid "Punti: più di 20 carte, più di 5 denari, settebello, primiera (serve almeno una carta per seme) e ogni scopa."
 msgstr "Puntos: más de 20 cartas, más de 5 oros, settebello, primiera (hace falta al menos una carta por palo) y cada escoba."
 
-#: src/games/scopa/ScopaTable.tsx:366
+#: src/games/scopa/ScopaTable.tsx:371
 msgid "Vince chi fa più punti; a pari punti la partita finisce pari."
 msgstr "Gana quien hace más puntos; con los mismos puntos la partida acaba en empate."
 
-#: src/games/scopa/ScopaTable.tsx:368
+#: src/games/scopa/ScopaTable.tsx:373
 msgid "Vince la smazzata chi fa più punti; vince la partita chi ne vince {wins}. Una smazzata pari non conta."
 msgstr "Gana la mano quien hace más puntos; gana la partida quien gane {wins}. Una mano empatada no cuenta."
 
-#: src/games/scopa/ScopaTable.tsx:369
+#: src/games/scopa/ScopaTable.tsx:374
 msgid "Vince chi arriva per primo a {target}; se si è pari si continua."
 msgstr "Gana quien llega primero a {target}; si hay empate se sigue."
 

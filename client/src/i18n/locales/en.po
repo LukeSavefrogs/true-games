@@ -2239,7 +2239,7 @@ msgstr "Challenge {name}"
 #: src/components/RoomInvites.tsx:44
 #: src/components/RulesButton.tsx:34
 #: src/games/domino/DominoTable.tsx:343
-#: src/games/scopa/ScopaTable.tsx:372
+#: src/games/scopa/ScopaTable.tsx:377
 #: src/games/snake/SnakeCollection.tsx:82
 msgid "Chiudi"
 msgstr "Close"
@@ -2479,7 +2479,7 @@ msgstr "What's your name?"
 
 #: src/components/NameForm.tsx:18
 #: src/games/domino/DominoTable.tsx:343
-#: src/games/scopa/ScopaTable.tsx:372
+#: src/games/scopa/ScopaTable.tsx:377
 msgid "Continua"
 msgstr "Continue"
 
@@ -6202,23 +6202,27 @@ msgstr "End of hand {round}"
 msgid "Smazzata pari: non la vince nessuno, se ne gioca un'altra."
 msgstr "Tied hand: nobody wins it, another one is played."
 
-#: src/games/scopa/ScopaTable.tsx:363
+#: src/games/scopa/ScopaTable.tsx:342
+msgid "Smazzata vinta da {side}"
+msgstr "Hand won by {side}"
+
+#: src/games/scopa/ScopaTable.tsx:368
 msgid "Punti: più di 20 carte, più di 5 denari, settebello, primiera (serve almeno una carta per seme), napola e ogni scopa."
 msgstr "Points: more than 20 cards, more than 5 coins, settebello, primiera (at least one card per suit needed), napola and each sweep."
 
-#: src/games/scopa/ScopaTable.tsx:364
+#: src/games/scopa/ScopaTable.tsx:369
 msgid "Punti: più di 20 carte, più di 5 denari, settebello, primiera (serve almeno una carta per seme) e ogni scopa."
 msgstr "Points: more than 20 cards, more than 5 coins, settebello, primiera (at least one card per suit needed) and each sweep."
 
-#: src/games/scopa/ScopaTable.tsx:366
+#: src/games/scopa/ScopaTable.tsx:371
 msgid "Vince chi fa più punti; a pari punti la partita finisce pari."
 msgstr "Whoever scores more points wins; with equal points the game is a draw."
 
-#: src/games/scopa/ScopaTable.tsx:368
+#: src/games/scopa/ScopaTable.tsx:373
 msgid "Vince la smazzata chi fa più punti; vince la partita chi ne vince {wins}. Una smazzata pari non conta."
 msgstr "Whoever scores more points wins the hand; the first to win {wins} hands wins the game. A tied hand doesn't count."
 
-#: src/games/scopa/ScopaTable.tsx:369
+#: src/games/scopa/ScopaTable.tsx:374
 msgid "Vince chi arriva per primo a {target}; se si è pari si continua."
 msgstr "The first to reach {target} wins; if tied, play goes on."
 
