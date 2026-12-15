@@ -82,5 +82,5 @@ export const ADDED_AT: Record<GameId | SoloGameId, string> = {
  * Set the line right before merging, like ADDED_AT.
  */
 export const ONLINE_SINCE: Partial<Record<GameId, string>> = {
-  sudoku: '2026-12-15T12:00:00+01:00',
+  sudoku: '2026-12-15T13:01:41+01:00',
 };
