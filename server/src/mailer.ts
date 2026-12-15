@@ -7,6 +7,9 @@ import nodemailer from 'nodemailer';
  * - `brevo`, `resend`, `mailjet`, `sendgrid`, `postmark`: the provider's HTTP
  *   API, with the key in MAIL_API_KEY (Mailjet: `<api key>:<secret key>`).
  *   HTTP works where SMTP is blocked, as on Render's free plan.
+ * - `http`: a POST of the email as JSON to MAIL_API_URL (an own service, a
+ *   webhook, a serverless function...), with MAIL_API_KEY as a Bearer token
+ *   if given: `{ from: { email, name }, to, subject, text, html }`.
  * - `smtp`: any SMTP server (Gmail, Mailpit in development, ...) through
  *   Nodemailer, at MAIL_SMTP_URL (e.g. `smtps://user:password@smtp.example.com:465`).
  * MAIL_FROM is the sender address (verified with the provider), MAIL_FROM_NAME
@@ -92,7 +95,19 @@ const HTTP_PROVIDERS: Record<string, (key: string) => Send> = {
     ),
 };
 
-export const MAIL_PROVIDERS = ['log', 'smtp', ...Object.keys(HTTP_PROVIDERS)];
+/** Any endpoint, given its URL and an optional Bearer token. */
+const genericHttp =
+  (url: string, key?: string): Send =>
+  (mail, from) =>
+    post(url, key ? { authorization: `Bearer ${key}` } : {}, {
+      from,
+      to: mail.to,
+      subject: mail.subject,
+      text: mail.text,
+      html: mail.html,
+    });
+
+export const MAIL_PROVIDERS = ['log', 'smtp', 'http', ...Object.keys(HTTP_PROVIDERS)];
 
 const logOnly: Send = async (mail) => {
   console.log(`Email (not sent) to ${mail.to}: ${mail.subject}\n${mail.text}`);
@@ -116,6 +131,11 @@ export function configure(env: NodeJS.ProcessEnv = process.env): { name: string;
         await transport.sendMail({ from: { name: from.name, address: from.email }, to: mail.to, subject: mail.subject, text: mail.text, html: mail.html });
       },
     };
+  }
+  if (name === 'http') {
+    const url = env.MAIL_API_URL?.trim();
+    if (!url || !/^https?:\/\//i.test(url)) return fallback('MAIL_PROVIDER=http needs MAIL_API_URL (http or https)');
+    return { name, send: genericHttp(url, env.MAIL_API_KEY || undefined) };
   }
   if (!env.MAIL_API_KEY) return fallback(`MAIL_PROVIDER=${name} needs MAIL_API_KEY`);
   return { name, send: HTTP_PROVIDERS[name](env.MAIL_API_KEY) };
