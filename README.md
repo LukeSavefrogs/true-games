@@ -234,4 +234,6 @@ Games in progress survive a deploy. On `SIGTERM` (which Render sends to the old 
 
 Every pull request has a preview on Render with a temporary SQLite database (`/tmp/veroplay-preview.db`), which disappears with the instance: test data never ends up in the production database. The server guarantees it on its own too: with `ENVIRONMENT=preview` it ignores `DATABASE_URL`.
 
+A workflow (`.github/workflows/preview-comment.yml`) keeps one comment on the pull request with the preview's link (`https://veroplay-pr-<N>.onrender.com`) and its state: deploy in progress, ready or failed, with the commit and the Render logs. It reacts to the deployment statuses that Render's GitHub App reports, so it needs no setup; a pull request opened before this workflow reached `main` gets the comment once it merges `main`.
+
 The `ENVIRONMENT` variable is `production` (default) or `preview`. Pull request previews are always `preview`, even if they inherit `ENVIRONMENT=production` from the main service: the server infers it from `IS_PULL_REQUEST=true`, which Render sets on them. In the code it's read from `server/src/env.ts`.
