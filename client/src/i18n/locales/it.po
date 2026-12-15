@@ -639,6 +639,7 @@ msgstr "Acquerello"
 #: ../shared/src/games/kaboo.ts:353
 #: ../shared/src/games/ludo.ts:111
 #: ../shared/src/games/memory.ts:197
+#: ../shared/src/games/oca.ts:213
 #: ../shared/src/games/rps.ts:190
 #: ../shared/src/games/rubamazzo.ts:206
 #: ../shared/src/games/scartino.ts:333
@@ -681,6 +682,7 @@ msgstr "Non sei in questa partita"
 #: ../shared/src/games/ludo.ts:113
 #: ../shared/src/games/ludo.ts:128
 #: ../shared/src/games/memory.ts:201
+#: ../shared/src/games/oca.ts:216
 #: ../shared/src/games/rps.ts:195
 #: ../shared/src/games/rubamazzo.ts:208
 #: ../shared/src/games/scartino.ts:285
@@ -812,6 +814,7 @@ msgstr "Posizione delle navi non valida"
 #: ../shared/src/games/kaboo.ts:380
 #: ../shared/src/games/ludo.ts:112
 #: ../shared/src/games/memory.ts:198
+#: ../shared/src/games/oca.ts:214
 #: ../shared/src/games/rubamazzo.ts:207
 #: ../shared/src/games/scartino.ts:366
 #: ../shared/src/games/scopa.ts:287
@@ -2695,6 +2698,7 @@ msgstr "Continua"
 #: src/games/briscola/BriscolaTable.tsx:95
 #: src/games/kaboo/KabooTable.tsx:205
 #: src/games/ludo/LudoTable.tsx:66
+#: src/games/oca/OcaTable.tsx:80
 #: src/games/scartino/ScartinoTable.tsx:103
 #: src/games/tris/TrisLocal.tsx:66
 msgid "Hai vinto!"
@@ -3377,6 +3381,7 @@ msgid "Non in quella direzione: segui la freccia."
 msgstr "Non in quella direzione: segui la freccia."
 
 #: src/games/2048/Tutorial2048.tsx:148
+#: src/games/oca/OcaBoard.tsx:81
 msgid "Avanti"
 msgstr "Avanti"
 
@@ -3454,6 +3459,9 @@ msgstr "Inizia"
 #: src/games/ludo/LudoLocal.tsx:52
 #: src/games/ludo/LudoTable.tsx:90
 #: src/games/memory/MemoryLocal.tsx:83
+#: src/games/oca/OcaLocal.tsx:50
+#: src/games/oca/OcaTable.tsx:115
+#: src/games/oca/OcaTable.tsx:125
 #: src/games/rps/RpsLocal.tsx:78
 #: src/games/rubamazzo/RubamazzoLocal.tsx:70
 #: src/games/rubamazzo/RubamazzoTable.tsx:33
@@ -3828,6 +3836,7 @@ msgstr "Navi rimaste: {n}"
 
 #: src/games/briscola/BriscolaLocal.tsx:28
 #: src/games/ludo/LudoLocal.tsx:26
+#: src/games/oca/OcaLocal.tsx:25
 #: src/games/rubamazzo/RubamazzoLocal.tsx:31
 #: src/games/scartino/ScartinoLocal.tsx:36
 #: src/games/scopa/ScopaLocal.tsx:36
@@ -3901,12 +3910,14 @@ msgstr "Cambia numero di avversari"
 
 #: src/games/briscola/BriscolaLocal.tsx:149
 #: src/games/ludo/LudoLocal.tsx:93
+#: src/games/oca/OcaLocal.tsx:94
 #: src/games/scartino/ScartinoLocal.tsx:183
 msgid "Cambia numero di giocatori"
 msgstr "Cambia numero di giocatori"
 
 #: src/games/briscola/BriscolaLocal.tsx:151
 #: src/games/ludo/LudoLocal.tsx:95
+#: src/games/oca/OcaLocal.tsx:95
 #: src/games/rubamazzo/RubamazzoLocal.tsx:151
 #: src/games/scartino/ScartinoLocal.tsx:185
 #: src/games/scopa/ScopaLocal.tsx:154
@@ -3990,6 +4001,7 @@ msgstr "Avete vinto!"
 
 #: src/games/briscola/BriscolaTable.tsx:96
 #: src/games/ludo/LudoTable.tsx:66
+#: src/games/oca/OcaTable.tsx:80
 #: src/games/scartino/ScartinoTable.tsx:103
 #: src/games/tris/TrisLocal.tsx:66
 msgid "Vince {name}!"
@@ -4012,6 +4024,7 @@ msgstr "{name} prende"
 #: src/games/farkle/FarkleTable.tsx:127
 #: src/games/kaboo/KabooTable.tsx:214
 #: src/games/ludo/LudoTable.tsx:76
+#: src/games/oca/OcaTable.tsx:91
 #: src/games/rubamazzo/RubamazzoTable.tsx:162
 #: src/games/scartino/ScartinoTable.tsx:114
 #: src/games/tris/TrisOnline.tsx:32
@@ -4025,6 +4038,7 @@ msgstr "{name}: gioca una carta"
 #: src/games/briscola/BriscolaTable.tsx:123
 #: src/games/kaboo/KabooTable.tsx:271
 #: src/games/ludo/LudoTable.tsx:90
+#: src/games/oca/OcaTable.tsx:125
 #: src/games/scartino/ScartinoTable.tsx:157
 #: src/games/tris/TrisOnline.tsx:21
 msgid "(tu)"
@@ -4306,7 +4320,7 @@ msgid "Carte calate"
 msgstr "Carte calate"
 
 #: src/games/burraco/BurracoTable.tsx:213
-#: src/games/index.ts:342
+#: src/games/index.ts:347
 msgid "Burraco"
 msgstr "Burraco"
 
@@ -4746,6 +4760,7 @@ msgid "{n} tessere"
 msgstr "{n} tessere"
 
 #: src/games/domino/DominoTable.tsx:171
+#: src/games/oca/OcaBoard.tsx:93
 msgid "Pozzo"
 msgstr "Pozzo"
 
@@ -4869,7 +4884,7 @@ msgid "Singolo 5"
 msgstr "Singolo 5"
 
 #: src/games/farkle/FarkleCombos.tsx:17
-#: src/games/index.ts:147
+#: src/games/index.ts:152
 msgid "Tris"
 msgstr "Tris"
 
@@ -5027,6 +5042,7 @@ msgid "Tempo scaduto: {who} perde i punti del turno"
 msgstr "Tempo scaduto: {who} perde i punti del turno"
 
 #: src/games/farkle/FarkleTable.tsx:119
+#: src/games/oca/OcaTable.tsx:82
 msgid "I dadi rotolano…"
 msgstr "I dadi rotolano…"
 
@@ -5406,208 +5422,217 @@ msgstr "Tempo per la parola"
 msgid "{found}/{total} lettere · {misses} errori"
 msgstr "{found}/{total} lettere · {misses} errori"
 
-#: src/games/index.ts:150
+#: src/games/index.ts:155
 msgid "Tre in fila e hai vinto."
 msgstr "Tre in fila e hai vinto."
 
-#: src/games/index.ts:151
-#: src/games/index.ts:223
-#: src/games/index.ts:247
-#: src/games/index.ts:260
-#: src/games/index.ts:272
-#: src/games/index.ts:284
-#: src/games/index.ts:298
-#: src/games/index.ts:334
+#: src/games/index.ts:156
+#: src/games/index.ts:228
+#: src/games/index.ts:252
+#: src/games/index.ts:265
+#: src/games/index.ts:277
+#: src/games/index.ts:289
+#: src/games/index.ts:303
+#: src/games/index.ts:339
 #: src/games/scopa/ScopaLocal.tsx:32
 msgid "2 giocatori"
 msgstr "2 giocatori"
 
-#: src/games/index.ts:159
+#: src/games/index.ts:164
 msgid "Ludo"
 msgstr "Ludo"
 
-#: src/games/index.ts:162
+#: src/games/index.ts:167
 msgid "Tira il dado e porta a casa le tue pedine."
 msgstr "Tira il dado e porta a casa le tue pedine."
 
-#: src/games/index.ts:163
-#: src/games/index.ts:175
-#: src/games/index.ts:235
-#: src/games/index.ts:310
+#: src/games/index.ts:168
+#: src/games/index.ts:180
+#: src/games/index.ts:240
+#: src/games/index.ts:315
+#: src/games/index.ts:363
 msgid "2–4 giocatori"
 msgstr "2–4 giocatori"
 
-#: src/games/index.ts:171
+#: src/games/index.ts:176
 msgid "Rubamazzo"
 msgstr "Rubamazzo"
 
-#: src/games/index.ts:174
+#: src/games/index.ts:179
 msgid "Gioca la carta giusta e ruba il mazzetto agli altri."
 msgstr "Gioca la carta giusta e ruba il mazzetto agli altri."
 
-#: src/games/index.ts:183
+#: src/games/index.ts:188
 msgid "Scopa"
 msgstr "Scopa"
 
-#: src/games/index.ts:186
+#: src/games/index.ts:191
 msgid "Prendi le carte dalla tavola e fai scopa."
 msgstr "Prendi le carte dalla tavola e fai scopa."
 
-#: src/games/index.ts:187
-#: src/games/index.ts:394
+#: src/games/index.ts:192
+#: src/games/index.ts:413
 msgid "2 o 4 giocatori"
 msgstr "2 o 4 giocatori"
 
-#: src/games/index.ts:195
+#: src/games/index.ts:200
 msgid "Briscola"
 msgstr "Briscola"
 
-#: src/games/index.ts:198
+#: src/games/index.ts:203
 msgid "Il classico con le carte italiane: supera i 60 punti."
 msgstr "Il classico con le carte italiane: supera i 60 punti."
 
-#: src/games/index.ts:199
-#: src/games/index.ts:346
+#: src/games/index.ts:204
+#: src/games/index.ts:351
 msgid "2 o 4 giocatori (a coppie)"
 msgstr "2 o 4 giocatori (a coppie)"
 
-#: src/games/index.ts:207
+#: src/games/index.ts:212
 msgid "Scartino"
 msgstr "Scartino"
 
-#: src/games/index.ts:210
+#: src/games/index.ts:215
 msgid "Scarta per colore o numero e grida «Scartino!»."
 msgstr "Scarta per colore o numero e grida «Scartino!»."
 
-#: src/games/index.ts:211
+#: src/games/index.ts:216
 msgid "2–6 giocatori"
 msgstr "2–6 giocatori"
 
-#: src/games/index.ts:219
+#: src/games/index.ts:224
 msgid "L'Impiccato"
 msgstr "L'Impiccato"
 
-#: src/games/index.ts:222
+#: src/games/index.ts:227
 msgid "Indovina la parola prima che l’omino sia completo."
 msgstr "Indovina la parola prima che l’omino sia completo."
 
-#: src/games/index.ts:231
+#: src/games/index.ts:236
 msgid "Kaboo"
 msgstr "Kaboo"
 
-#: src/games/index.ts:234
+#: src/games/index.ts:239
 msgid "Ricorda le tue carte coperte e grida «Kaboo!» col totale più basso."
 msgstr "Ricorda le tue carte coperte e grida «Kaboo!» col totale più basso."
 
-#: src/games/index.ts:243
+#: src/games/index.ts:248
 msgid "Sasso, Carta, Forbice"
 msgstr "Sasso, Carta, Forbice"
 
-#: src/games/index.ts:246
+#: src/games/index.ts:251
 msgid "Sfida lampo: scegli in segreto e scopri chi vince."
 msgstr "Sfida lampo: scegli in segreto e scopri chi vince."
 
-#: src/games/index.ts:256
+#: src/games/index.ts:261
 msgid "Forza Quattro"
 msgstr "Forza Quattro"
 
-#: src/games/index.ts:259
+#: src/games/index.ts:264
 msgid "Fai cadere i dischi e mettine quattro in fila."
 msgstr "Fai cadere i dischi e mettine quattro in fila."
 
-#: src/games/index.ts:268
+#: src/games/index.ts:273
 msgid "Battaglia Navale"
 msgstr "Battaglia Navale"
 
-#: src/games/index.ts:271
+#: src/games/index.ts:276
 msgid "Schiera la flotta tra le isole e affonda quella avversaria."
 msgstr "Schiera la flotta tra le isole e affonda quella avversaria."
 
-#: src/games/index.ts:280
+#: src/games/index.ts:285
 msgid "Memory"
 msgstr "Memory"
 
-#: src/games/index.ts:283
+#: src/games/index.ts:288
 msgid "Scopri due carte alla volta e trova più coppie dell'avversario."
 msgstr "Scopri due carte alla volta e trova più coppie dell'avversario."
 
-#: src/games/index.ts:294
+#: src/games/index.ts:299
 msgid "Air Hockey"
 msgstr "Air Hockey"
 
-#: src/games/index.ts:297
+#: src/games/index.ts:302
 msgid "Sfida lampo in tempo reale: tira forte e difendi la porta."
 msgstr "Sfida lampo in tempo reale: tira forte e difendi la porta."
 
-#: src/games/index.ts:306
+#: src/games/index.ts:311
 msgid "Farkle"
 msgstr "Farkle"
 
-#: src/games/index.ts:309
+#: src/games/index.ts:314
 msgid "Lancia sei dadi, metti da parte i punti e sappi quando fermarti."
 msgstr "Lancia sei dadi, metti da parte i punti e sappi quando fermarti."
 
-#: src/games/index.ts:318
+#: src/games/index.ts:323
 msgid "Solitario Sfida"
 msgstr "Solitario Sfida"
 
-#: src/games/index.ts:321
+#: src/games/index.ts:326
 msgid "Stesso mazzo, stesso tempo: chi chiude prima le 4 scale?"
 msgstr "Stesso mazzo, stesso tempo: chi chiude prima le 4 scale?"
 
-#: src/games/index.ts:322
-#: src/games/index.ts:370
+#: src/games/index.ts:327
+#: src/games/index.ts:389
 msgid "1 o 2 giocatori"
 msgstr "1 o 2 giocatori"
 
-#: src/games/index.ts:330
+#: src/games/index.ts:335
 msgid "Dama Italiana"
 msgstr "Dama Italiana"
 
-#: src/games/index.ts:333
+#: src/games/index.ts:338
 msgid "Muovi in diagonale, cattura le pedine avversarie e fai dama."
 msgstr "Muovi in diagonale, cattura le pedine avversarie e fai dama."
 
-#: src/games/index.ts:345
+#: src/games/index.ts:350
 msgid "Cala scale e tris, fai burraco e chiudi con il pozzetto."
 msgstr "Cala scale e tris, fai burraco e chiudi con il pozzetto."
 
-#: src/games/index.ts:355
+#: src/games/index.ts:359
+msgid "Gioco dell'Oca"
+msgstr "Gioco dell'Oca"
+
+#: src/games/index.ts:362
+msgid "Lancia i dadi, sali sulle scale e arriva per primo alla casella 63."
+msgstr "Lancia i dadi, sali sulle scale e arriva per primo alla casella 63."
+
+#: src/games/index.ts:374
 msgid "Snake"
 msgstr "Snake"
 
-#: src/games/index.ts:358
+#: src/games/index.ts:377
 msgid "Guida il serpente, mangia la frutta e batti il record."
 msgstr "Guida il serpente, mangia la frutta e batti il record."
 
-#: src/games/index.ts:359
-#: src/games/index.ts:383
+#: src/games/index.ts:378
+#: src/games/index.ts:402
 msgid "1 giocatore"
 msgstr "1 giocatore"
 
-#: src/games/index.ts:366
+#: src/games/index.ts:385
 #: src/games/suspended.ts:36
 msgid "Sudoku"
 msgstr "Sudoku"
 
-#: src/games/index.ts:369
+#: src/games/index.ts:388
 msgid "Riempi la griglia con i numeri da 1 a 9, senza ripetizioni."
 msgstr "Riempi la griglia con i numeri da 1 a 9, senza ripetizioni."
 
-#: src/games/index.ts:379
+#: src/games/index.ts:398
 #: src/games/suspended.ts:65
 msgid "2048"
 msgstr "2048"
 
-#: src/games/index.ts:382
+#: src/games/index.ts:401
 msgid "Fai scorrere le tessere, unisci quelle uguali e arriva a 2048."
 msgstr "Fai scorrere le tessere, unisci quelle uguali e arriva a 2048."
 
-#: src/games/index.ts:390
+#: src/games/index.ts:409
 msgid "Domino"
 msgstr "Domino"
 
-#: src/games/index.ts:393
+#: src/games/index.ts:412
 msgid "Attacca le tessere con lo stesso numero e resta senza per primo."
 msgstr "Attacca le tessere con lo stesso numero e resta senza per primo."
 
@@ -6199,6 +6224,214 @@ msgstr "Coppia! Si continua"
 msgid "{0, plural, one {# coppia} other {# coppie}}"
 msgstr "{0, plural, one {# coppia} other {# coppie}}"
 
+#: src/games/oca/OcaBoard.tsx:46
+msgid "Partenza"
+msgstr "Partenza"
+
+#: src/games/oca/OcaBoard.tsx:47
+#: src/games/oca/OcaBoard.tsx:272
+msgid "Arrivo"
+msgstr "Arrivo"
+
+#: src/games/oca/OcaBoard.tsx:51
+msgid "Oca: raddoppia il lancio"
+msgstr "Oca: raddoppia il lancio"
+
+#: src/games/oca/OcaBoard.tsx:53
+msgid "Ponte: vai alla casella {to}"
+msgstr "Ponte: vai alla casella {to}"
+
+#: src/games/oca/OcaBoard.tsx:55
+msgid "Scala: sali alla casella {to}"
+msgstr "Scala: sali alla casella {to}"
+
+#: src/games/oca/OcaBoard.tsx:55
+msgid "Scala: scendi alla casella {to}"
+msgstr "Scala: scendi alla casella {to}"
+
+#: src/games/oca/OcaBoard.tsx:57
+msgid "Avanti fino alla casella {to}"
+msgstr "Avanti fino alla casella {to}"
+
+#: src/games/oca/OcaBoard.tsx:59
+msgid "Indietro fino alla casella {to}"
+msgstr "Indietro fino alla casella {to}"
+
+#: src/games/oca/OcaBoard.tsx:61
+msgid "Labirinto: torna alla casella {to}"
+msgstr "Labirinto: torna alla casella {to}"
+
+#: src/games/oca/OcaBoard.tsx:63
+msgid "Scheletro: torna alla casella {to}"
+msgstr "Scheletro: torna alla casella {to}"
+
+#: src/games/oca/OcaBoard.tsx:65
+msgid "Locanda: fermo 1 turno"
+msgstr "Locanda: fermo 1 turno"
+
+#: src/games/oca/OcaBoard.tsx:67
+msgid "Prigione: fermo {n} turni"
+msgstr "Prigione: fermo {n} turni"
+
+#: src/games/oca/OcaBoard.tsx:69
+msgid "Pozzo: fermo finché non arriva un altro giocatore"
+msgstr "Pozzo: fermo finché non arriva un altro giocatore"
+
+#: src/games/oca/OcaBoard.tsx:77
+msgid "Oca"
+msgstr "Oca"
+
+#: src/games/oca/OcaBoard.tsx:79
+msgid "Ponte"
+msgstr "Ponte"
+
+#: src/games/oca/OcaBoard.tsx:83
+msgid "Indietro"
+msgstr "Indietro"
+
+#: src/games/oca/OcaBoard.tsx:85
+msgid "Labirinto"
+msgstr "Labirinto"
+
+#: src/games/oca/OcaBoard.tsx:87
+msgid "Scheletro"
+msgstr "Scheletro"
+
+#: src/games/oca/OcaBoard.tsx:89
+msgid "Locanda"
+msgstr "Locanda"
+
+#: src/games/oca/OcaBoard.tsx:91
+msgid "Prigione"
+msgstr "Prigione"
+
+#: src/games/oca/OcaBoard.tsx:206
+msgid "Tabellone del Gioco dell'Oca"
+msgstr "Tabellone del Gioco dell'Oca"
+
+#: src/games/oca/OcaBoard.tsx:232
+msgid "Via"
+msgstr "Via"
+
+#: src/games/oca/OcaLocal.tsx:33
+msgid "Lancia i due dadi e arriva per primo alla casella 63, con il numero esatto."
+msgstr "Lancia i due dadi e arriva per primo alla casella 63, con il numero esatto."
+
+#: src/games/oca/OcaRules.tsx:46
+msgid "Arrivare per primo alla casella {goal}, in fondo al percorso a spirale."
+msgstr "Arrivare per primo alla casella {goal}, in fondo al percorso a spirale."
+
+#: src/games/oca/OcaRules.tsx:50
+msgid "Si gioca da 2 a 4, ognuno con la sua pedina. A turno lanci i due dadi e avanzi di tante caselle quanto è la loro somma. Alcune caselle hanno un effetto:"
+msgstr "Si gioca da 2 a 4, ognuno con la sua pedina. A turno lanci i due dadi e avanzi di tante caselle quanto è la loro somma. Alcune caselle hanno un effetto:"
+
+#: src/games/oca/OcaRules.tsx:56
+msgid "Per arrivare serve il numero <0>esatto</0>: i passi in più li fai all'indietro, rimbalzando dall'arrivo."
+msgstr "Per arrivare serve il numero <0>esatto</0>: i passi in più li fai all'indietro, rimbalzando dall'arrivo."
+
+#: src/games/oca/OcaRules.tsx:60
+msgid "<0>Oca</0> ({geese}): avanzi di nuovo dello stesso numero, raddoppiando il lancio."
+msgstr "<0>Oca</0> ({geese}): avanzi di nuovo dello stesso numero, raddoppiando il lancio."
+
+#: src/games/oca/OcaRules.tsx:65
+msgid "<0>Scala</0> ({ladders}): ai piedi sali subito in cima, ma se ti fermi in cima scendi giù."
+msgstr "<0>Scala</0> ({ladders}): ai piedi sali subito in cima, ma se ti fermi in cima scendi giù."
+
+#: src/games/oca/OcaRules.tsx:70
+msgid "<0>Ponte</0>: passi il fiume e vai avanti fino alla casella indicata."
+msgstr "<0>Ponte</0>: passi il fiume e vai avanti fino alla casella indicata."
+
+#: src/games/oca/OcaRules.tsx:73
+msgid "<0>Avanti</0>: vai alla casella indicata dalla freccia."
+msgstr "<0>Avanti</0>: vai alla casella indicata dalla freccia."
+
+#: src/games/oca/OcaRules.tsx:76
+msgid "<0>Indietro</0>: torni alla casella indicata dalla freccia."
+msgstr "<0>Indietro</0>: torni alla casella indicata dalla freccia."
+
+#: src/games/oca/OcaRules.tsx:79
+msgid "<0>Labirinto</0>: ti perdi e torni indietro."
+msgstr "<0>Labirinto</0>: ti perdi e torni indietro."
+
+#: src/games/oca/OcaRules.tsx:82
+msgid "<0>Scheletro</0>: ricominci dalla casella 1."
+msgstr "<0>Scheletro</0>: ricominci dalla casella 1."
+
+#: src/games/oca/OcaRules.tsx:85
+msgid "<0>Locanda</0>: resti fermo 1 turno."
+msgstr "<0>Locanda</0>: resti fermo 1 turno."
+
+#: src/games/oca/OcaRules.tsx:88
+msgid "<0>Prigione</0>: resti fermo 2 turni."
+msgstr "<0>Prigione</0>: resti fermo 2 turni."
+
+#: src/games/oca/OcaRules.tsx:91
+msgid "<0>Pozzo</0>: resti fermo finché un altro giocatore non ci cade e ti libera, al massimo {well} turni."
+msgstr "<0>Pozzo</0>: resti fermo finché un altro giocatore non ci cade e ti libera, al massimo {well} turni."
+
+#: src/games/oca/OcaRules.tsx:97
+msgid "Chi deve stare fermo salta il turno: i dadi passano al giocatore dopo."
+msgstr "Chi deve stare fermo salta il turno: i dadi passano al giocatore dopo."
+
+#: src/games/oca/OcaRules.tsx:100
+msgid "Gli effetti valgono anche quando ci arrivi con un'oca o rimbalzando."
+msgstr "Gli effetti valgono anche quando ci arrivi con un'oca o rimbalzando."
+
+#: src/games/oca/OcaRules.tsx:103
+msgid "Vince chi arriva per primo esattamente sulla casella {goal}. Non ci sono punti: conta solo arrivare."
+msgstr "Vince chi arriva per primo esattamente sulla casella {goal}. Non ci sono punti: conta solo arrivare."
+
+#: src/games/oca/OcaTable.tsx:56
+msgid "Troppo lungo: rimbalza indietro dall'arrivo"
+msgstr "Troppo lungo: rimbalza indietro dall'arrivo"
+
+#: src/games/oca/OcaTable.tsx:57
+msgid "Arrivo!"
+msgstr "Arrivo!"
+
+#: src/games/oca/OcaTable.tsx:59
+msgid "{square}: {name} è libero"
+msgstr "{square}: {name} è libero"
+
+#: src/games/oca/OcaTable.tsx:85
+#: src/games/oca/OcaTable.tsx:98
+msgid "Hai fatto {total}"
+msgstr "Hai fatto {total}"
+
+#: src/games/oca/OcaTable.tsx:85
+#: src/games/oca/OcaTable.tsx:98
+msgid "{name} ha fatto {total}"
+msgstr "{name} ha fatto {total}"
+
+#: src/games/oca/OcaTable.tsx:88
+msgid "Tocca a te: lancia i dadi"
+msgstr "Tocca a te: lancia i dadi"
+
+#: src/games/oca/OcaTable.tsx:90
+msgid "{name}: lancia i dadi"
+msgstr "{name}: lancia i dadi"
+
+#: src/games/oca/OcaTable.tsx:100
+#: src/games/scartino/ScartinoTable.tsx:68
+msgid "{name} salta il turno"
+msgstr "{name} salta il turno"
+
+#: src/games/oca/OcaTable.tsx:127
+msgid "Turni da saltare"
+msgstr "Turni da saltare"
+
+#: src/games/oca/OcaTable.tsx:141
+msgid "Lancia i dadi"
+msgstr "Lancia i dadi"
+
+#: src/games/oca/OcaTable.tsx:141
+msgid "Dadi: {a} e {b}"
+msgstr "Dadi: {a} e {b}"
+
+#: src/games/oca/OcaTable.tsx:146
+msgid "Tocca i dadi per lanciarli"
+msgstr "Tocca i dadi per lanciarli"
+
 #: src/games/rps/RpsRules.tsx:12
 msgid "Battere l'avversario scegliendo il simbolo giusto, round dopo round."
 msgstr "Battere l'avversario scegliendo il simbolo giusto, round dopo round."
@@ -6628,10 +6861,6 @@ msgstr "{name} pesca {n} e salta il turno"
 #: src/games/scartino/ScartinoTable.tsx:68
 msgid "Tu salti il turno"
 msgstr "Tu salti il turno"
-
-#: src/games/scartino/ScartinoTable.tsx:68
-msgid "{name} salta il turno"
-msgstr "{name} salta il turno"
 
 #: src/games/scartino/ScartinoTable.tsx:72
 msgid "Accumulo: +{n}"

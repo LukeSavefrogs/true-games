@@ -1,7 +1,7 @@
 import type { MessageDescriptor } from '@lingui/core';
 import { msg } from '@lingui/core/macro';
 import { ADDED_AT, MEMORY_REVEAL_MS, RPS_REVEAL_MS, type GameId, type PlayerId, type RoomView, type SoloGameId } from '@veroplay/shared';
-import { Brain, CircleDot, Club, Crown, Diamond, Dice5, Disc3, Dices, GalleryHorizontalEnd, Grid2x2, Grid3x3, GripHorizontal, HandGrab, Layers, LayoutGrid, PencilLine, Scissors, Ship, Hash, Spade, Worm, type LucideIcon } from 'lucide-react';
+import { Bird, Brain, CircleDot, Club, Crown, Diamond, Dice5, Disc3, Dices, GalleryHorizontalEnd, Grid2x2, Grid3x3, GripHorizontal, HandGrab, Layers, LayoutGrid, PencilLine, Scissors, Ship, Hash, Spade, Worm, type LucideIcon } from 'lucide-react';
 import type { ComponentType } from 'react';
 import g2048Art from '../assets/games/2048.webp';
 import airhockeyArt from '../assets/games/airhockey.webp';
@@ -16,6 +16,7 @@ import hangmanArt from '../assets/games/hangman.webp';
 import kabooArt from '../assets/games/kaboo.webp';
 import ludoArt from '../assets/games/ludo.webp';
 import memoryArt from '../assets/games/memory.webp';
+import ocaArt from '../assets/games/oca.webp';
 import rpsArt from '../assets/games/rps.webp';
 import rubamazzoArt from '../assets/games/rubamazzo.webp';
 import scartinoArt from '../assets/games/scartino.webp';
@@ -62,6 +63,10 @@ import { LudoRules } from './ludo/LudoRules';
 import { MemoryLocal } from './memory/MemoryLocal';
 import { MemoryOnline } from './memory/MemoryOnline';
 import { MemoryRules } from './memory/MemoryRules';
+import { OCA_MOVE_MS } from './oca/OcaBoard';
+import { OcaLocal } from './oca/OcaLocal';
+import { OcaOnline } from './oca/OcaOnline';
+import { OcaRules } from './oca/OcaRules';
 import { RpsLocal } from './rps/RpsLocal';
 import { RpsOnline } from './rps/RpsOnline';
 import { RpsRules } from './rps/RpsRules';
@@ -348,6 +353,20 @@ const games: Entry<GameUi>[] = [
     Local: BurracoLocal,
     Online: BurracoOnline,
     Rules: BurracoRules,
+  },
+  {
+    id: 'oca',
+    name: msg`Gioco dell'Oca`,
+    icon: Bird,
+    art: ocaArt,
+    tagline: msg`Lancia i dadi, sali sulle scale e arriva per primo alla casella 63.`,
+    players: msg`2–4 giocatori`,
+    localModes: ['local', 'cpu'],
+    Local: OcaLocal,
+    Online: OcaOnline,
+    Rules: OcaRules,
+    // The winning pawn walks to the goal before the end screen.
+    endDelayMs: OCA_MOVE_MS,
   },
   {
     id: 'snake',
