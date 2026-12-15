@@ -21,6 +21,15 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - **Hangman**: choose the on-screen keyboard, in alphabetical order or
   QWERTY like a computer keyboard; the choice is remembered.
 
+### Changed
+
+- **Rematch**: online, the rematch needs every player to ask for it, and
+  the end screen shows who already did (pressing again takes it back).
+  Then the room goes back to the lobby, where the host can change the
+  rules and start; the end screen no longer shows the rules. If a player
+  leaves after the game, the others stay on the result, with that player's
+  name still on the table and the rematch disabled.
+
 ### Fixed
 
 - **Rubamazzo**: the table always has room for two rows of cards, so it

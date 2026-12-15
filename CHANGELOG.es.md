@@ -22,6 +22,16 @@ y este proyecto sigue el [Versionado Semántico](https://semver.org/lang/es/spec
 - **El ahorcado**: elige el teclado en pantalla, en orden alfabético o
   QWERTY como el del ordenador; la elección se recuerda.
 
+### Cambiado
+
+- **Revancha**: online la revancha la tienen que pedir todos los
+  jugadores, y la pantalla de fin de partida muestra quién ya la ha pedido
+  (tocando de nuevo se cancela). Luego se vuelve a la sala, donde el
+  anfitrión puede cambiar las reglas y empezar; el fin de partida ya no
+  muestra las reglas. Si un jugador sale tras la partida, los demás se
+  quedan en el resultado, con su nombre aún en la mesa y la revancha
+  bloqueada.
+
 ### Corregido
 
 - **Rubamazzo**: la mesa siempre tiene espacio para dos filas de cartas,

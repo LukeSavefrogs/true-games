@@ -1,7 +1,7 @@
 import { Trans } from '@lingui/react/macro';
 import { t, plural, ph } from '@lingui/core/macro';
 import { getGame } from '@veroplay/shared';
-import { ArrowLeft, Check, Crown, Eye, Share2, Trophy, Tv } from 'lucide-react';
+import { ArrowLeft, Check, Crown, Eye, LogOut, Share2, Trophy, Tv } from 'lucide-react';
 import { useEffect, useRef, useState, type ReactNode } from 'react';
 import { Link, useNavigate, useParams } from 'react-router';
 import { Avatar } from '../components/Avatar';
@@ -10,6 +10,7 @@ import { GameOptionsForm } from '../components/GameOptionsForm';
 import { LeaveGameDialog } from '../components/LeaveGameDialog';
 import { NameForm } from '../components/NameForm';
 import { EndScreen } from '../components/EndScreen';
+import { RematchStatus } from '../components/RematchStatus';
 import { ErrorState } from '../components/ErrorState';
 import { RoomInvites } from '../components/RoomInvites';
 import { ReactionBubble, ReactionPicker } from '../components/Reactions';
@@ -48,7 +49,7 @@ export function RoomPage() {
 function Room({ code, name, changeName }: { code: string; name: string; changeName?: () => void }) {
   const navigate = useNavigate();
   const account = useAccount();
-  const { room, me, error, connected, updating, reactions, start, sendMove, streamMove, setOptions, react, pick } = useRoom(code, name);
+  const { room, me, error, connected, updating, reactions, start, rematch, sendMove, streamMove, setOptions, react, pick } = useRoom(code, name);
   const [copied, setCopied] = useState(false);
   const playing = !!me && room?.status === 'playing' && room.players.some((p) => p.id === me);
   // Kept while you look at other pages, to come back here; dropped once you
@@ -125,7 +126,7 @@ function Room({ code, name, changeName }: { code: string; name: string; changeNa
   // Accounts can call their friends in, while there are free seats.
   const canInvite = !!account && room.status !== 'playing' && room.players.length < room.maxPlayers;
   // Seats of the computer (e.g. Burraco in pairs) aren't players of the room.
-  const playerName = (id: string) => room.players.find((p) => p.id === id)?.name ?? (/^cpu\d+$/.test(id) ? t`Computer` : '?');
+  const playerName = (id: string) => [...room.players, ...room.gone].find((p) => p.id === id)?.name ?? (/^cpu\d+$/.test(id) ? t`Computer` : '?');
 
   let end: ReactNode = null;
   if (room.result && ended) {
@@ -140,15 +141,33 @@ function Room({ code, name, changeName }: { code: string; name: string; changeNa
           {pts ? ` · ${earned}` : ''}
         </>
       );
-    // Anyone can ask for the rematch, with the same players and rules.
+    // Once everyone asks for the rematch, the room goes back to the lobby (rules, then the host starts).
+    const asked = room.rematch.includes(me);
+    const goneNames = listNames(room.gone.map((p) => p.name));
+    const blocked = invalidPlayers
+      ? tr(invalidPlayers)
+      : enough
+        ? null
+        : room.gone.length > 0
+          ? plural(room.gone.length, {
+              one: `${ph({ goneNames })} ha lasciato la stanza: la rivincita non è più possibile.`,
+              other: `${ph({ goneNames })} hanno lasciato la stanza: la rivincita non è più possibile.`,
+            })
+          : t`Non ci sono più abbastanza giocatori per la rivincita.`;
     end = marathon ? (
       <MarathonEnd room={marathon} me={me} points={detail} onStart={start} onBack={leaveGame} />
     ) : (
-      <EndScreen outcome={outcome} detail={detail} onRematch={start} rematchDisabled={!enough || !!invalidPlayers} onBack={leaveGame}>
-        {optionsForm}
+      <EndScreen
+        outcome={outcome}
+        detail={detail}
+        onRematch={() => rematch(!asked)}
+        rematchDisabled={!!blocked}
+        rematchAsked={asked}
+        rematchCount={room.rematch.length > 0 && !blocked ? `${room.rematch.length}/${room.players.length}` : undefined}
+        onBack={leaveGame}
+      >
         {canInvite && <RoomInvites room={room} />}
-        {invalidPlayers && <p className="error">{tr(invalidPlayers)}</p>}
-        {!enough && <p className="muted">{t`Non ci sono più abbastanza giocatori per la rivincita.`}</p>}
+        <RematchStatus room={room} me={me} blocked={blocked} />
       </EndScreen>
     );
   }
@@ -201,7 +220,14 @@ function Room({ code, name, changeName }: { code: string; name: string; changeNa
             )}
           </li>
         ))}
-        {Array.from({ length: Math.max(0, room.minPlayers - room.players.length) }, (_, i) => (
+        {room.gone.map((p) => (
+          <li key={p.id} className="offline gone" title={t`Ha lasciato la stanza`}>
+            <Avatar id={p.avatar} name={p.name} size={26} frame={p.frame} />
+            {p.name}
+            <LogOut size={14} aria-label={t`Ha lasciato la stanza`} />
+          </li>
+        ))}
+        {Array.from({ length: Math.max(0, room.minPlayers - room.players.length - room.gone.length) }, (_, i) => (
           <li key={`empty-${i}`} className="empty">{t`In attesa…`}</li>
         ))}
       </ul>
@@ -242,7 +268,10 @@ function Room({ code, name, changeName }: { code: string; name: string; changeNa
         </div>
       )}
 
-      {room.status !== 'lobby' && game && <game.Online room={room} me={me} sendMove={sendMove} streamMove={streamMove} />}
+      {room.status !== 'lobby' && game && (
+        // The table keeps the names of who left after the game.
+        <game.Online room={room.gone.length ? { ...room, players: [...room.players, ...room.gone] } : room} me={me} sendMove={sendMove} streamMove={streamMove} />
+      )}
 
       {end}
 
