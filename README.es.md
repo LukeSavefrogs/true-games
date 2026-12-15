@@ -237,3 +237,5 @@ Las partidas en curso sobreviven a un deploy. Al recibir `SIGTERM` (que Render e
 Cada pull request tiene una vista previa en Render con una base de datos SQLite temporal (`/tmp/veroplay-preview.db`), que desaparece con la instancia: los datos de prueba nunca acaban en la base de datos de producción. El servidor también lo garantiza por sí mismo: con `ENVIRONMENT=preview` ignora `DATABASE_URL`.
 
 La variable `ENVIRONMENT` vale `production` (predeterminado) o `preview`. Las vistas previas de las pull request son siempre `preview`, aunque hereden `ENVIRONMENT=production` del servicio principal: el servidor lo deduce de `IS_PULL_REQUEST=true`, que Render define en ellas. En el código se lee desde `server/src/env.ts`.
+
+Con `ADMIN_TOKEN` definido (al menos 24 caracteres) el servidor responde a `GET /api/admin/online`, los jugadores en línea, también solo los que están en una partida (`?inGame=true`), con el token como `Authorization: Bearer`: consulta [API de administración](docs/es/admin-api.md), que también muestra cómo aplazar un deploy mientras mucha gente juega.
