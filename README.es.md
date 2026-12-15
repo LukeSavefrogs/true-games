@@ -234,6 +234,4 @@ Las partidas en curso sobreviven a un deploy. Al recibir `SIGTERM` (que Render e
 
 Cada pull request tiene una vista previa en Render con una base de datos SQLite temporal (`/tmp/veroplay-preview.db`), que desaparece con la instancia: los datos de prueba nunca acaban en la base de datos de producción. El servidor también lo garantiza por sí mismo: con `ENVIRONMENT=preview` ignora `DATABASE_URL`.
 
-Un workflow (`.github/workflows/preview-comment.yml`) mantiene en la pull request un único comentario con el enlace de la vista previa (`https://veroplay-pr-<N>.onrender.com`) y su estado: deploy en curso, lista o fallida, con el commit y los logs de Render. Reacciona a los estados de los deployments que informa la app de GitHub de Render, así que no necesita configuración; una pull request abierta antes de que este workflow llegara a `main` recibe el comentario tras fusionar `main`.
-
 La variable `ENVIRONMENT` vale `production` (predeterminado) o `preview`. Las vistas previas de las pull request son siempre `preview`, aunque hereden `ENVIRONMENT=production` del servicio principal: el servidor lo deduce de `IS_PULL_REQUEST=true`, que Render define en ellas. En el código se lee desde `server/src/env.ts`.
