@@ -28,6 +28,10 @@ y este proyecto sigue el [Versionado Semántico](https://semver.org/lang/es/spec
 - **Confirmación del correo**: un correo de bienvenida al registrarse con
   un enlace para confirmar la dirección; el perfil muestra si está
   confirmada.
+- **Scopa**: antes de jugar se elige la duración: quien llegue antes a 11
+  puntos (como antes), una sola mano (con los mismos puntos acaba en
+  empate) o al mejor de 3 (gana quien gane 2 manos; una mano empatada no
+  cuenta).
 - **2048**: un nuevo rompecabezas para un jugador con fichas de acuarela,
   controles por deslizamiento, flechas o WASD, deshacer jugada, un
   tutorial guiado, la partida guardada para retomar y misiones en

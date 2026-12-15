@@ -643,7 +643,7 @@ msgstr "Watercolor"
 #: ../shared/src/games/rps.ts:190
 #: ../shared/src/games/rubamazzo.ts:206
 #: ../shared/src/games/scartino.ts:333
-#: ../shared/src/games/scopa.ts:286
+#: ../shared/src/games/scopa.ts:322
 #: ../shared/src/games/solitaire.ts:521
 #: ../shared/src/games/solitaire.ts:652
 #: ../shared/src/games/sudoku.ts:492
@@ -688,7 +688,7 @@ msgstr "You're not in this game"
 #: ../shared/src/games/scartino.ts:285
 #: ../shared/src/games/scartino.ts:336
 #: ../shared/src/games/scartino.ts:396
-#: ../shared/src/games/scopa.ts:288
+#: ../shared/src/games/scopa.ts:324
 #: ../shared/src/games/solitaire.ts:472
 #: ../shared/src/games/solitaire.ts:473
 #: ../shared/src/games/solitaire.ts:484
@@ -817,7 +817,7 @@ msgstr "Invalid ship placement"
 #: ../shared/src/games/oca.ts:214
 #: ../shared/src/games/rubamazzo.ts:207
 #: ../shared/src/games/scartino.ts:366
-#: ../shared/src/games/scopa.ts:287
+#: ../shared/src/games/scopa.ts:323
 #: ../shared/src/games/tris.ts:50
 msgid "Non è il tuo turno"
 msgstr "It's not your turn"
@@ -854,7 +854,7 @@ msgstr "Shows the points taken during the game."
 #: ../shared/src/games/kaboo.ts:375
 #: ../shared/src/games/kaboo.ts:403
 #: ../shared/src/games/kaboo.ts:418
-#: ../shared/src/games/scopa.ts:291
+#: ../shared/src/games/scopa.ts:327
 msgid "Carta non valida"
 msgstr "Invalid card"
 
@@ -863,7 +863,7 @@ msgstr "Invalid card"
 #: ../shared/src/games/rubamazzo.ts:210
 #: ../shared/src/games/scartino.ts:357
 #: ../shared/src/games/scartino.ts:385
-#: ../shared/src/games/scopa.ts:292
+#: ../shared/src/games/scopa.ts:328
 msgid "Non hai questa carta"
 msgstr "You don't have this card"
 
@@ -1099,6 +1099,7 @@ msgstr "You must capture, following the capture rules"
 #: ../shared/src/games/domino.ts:20
 #: ../shared/src/games/kaboo.ts:53
 #: ../shared/src/games/match.ts:13
+#: ../shared/src/games/scopa.ts:27
 msgid "Durata"
 msgstr "Length"
 
@@ -1808,7 +1809,7 @@ msgstr "With this card you must steal a pile"
 
 #. js-lingui-explicit-id
 #: ../shared/src/games/rubamazzo.ts:221
-#: ../shared/src/games/scopa.ts:302
+#: ../shared/src/games/scopa.ts:338
 msgid "Con questa carta devi prendere"
 msgstr "With this card you must capture"
 
@@ -1939,59 +1940,74 @@ msgid "Questa carta non si può scartare"
 msgstr "This card can't be discarded"
 
 #. js-lingui-explicit-id
-#: ../shared/src/games/scopa.ts:19
+#: ../shared/src/games/scopa.ts:30
+msgid "Chi arriva prima a 11 punti"
+msgstr "First to 11 points"
+
+#. js-lingui-explicit-id
+#: ../shared/src/games/scopa.ts:31
+msgid "Partita secca: una sola smazzata"
+msgstr "Single game: one hand only"
+
+#. js-lingui-explicit-id
+#: ../shared/src/games/scopa.ts:32
+msgid "Al meglio di 3: vince chi vince 2 smazzate"
+msgstr "Best of 3: first to win 2 hands"
+
+#. js-lingui-explicit-id
+#: ../shared/src/games/scopa.ts:37
 msgid "Asso piglia tutto"
 msgstr "Ace takes all"
 
 #. js-lingui-explicit-id
-#: ../shared/src/games/scopa.ts:20
+#: ../shared/src/games/scopa.ts:38
 msgid "L'asso prende tutte le carte in tavola (se c'è già un asso, prende solo quello). Non conta come scopa."
 msgstr "The ace takes every card on the table (if there's already an ace there, it takes only that). It doesn't count as a sweep."
 
 #. js-lingui-explicit-id
-#: ../shared/src/games/scopa.ts:25
+#: ../shared/src/games/scopa.ts:43
 msgid "Scopa d'assi"
 msgstr "Ace sweep"
 
 #. js-lingui-explicit-id
-#: ../shared/src/games/scopa.ts:26
+#: ../shared/src/games/scopa.ts:44
 msgid "La presa dell'asso piglia tutto vale anche come scopa. Senza Asso piglia tutto non ha effetto."
 msgstr "The Ace takes all capture also counts as a sweep. Without Ace takes all it has no effect."
 
 #. js-lingui-explicit-id
-#: ../shared/src/games/scopa.ts:31
+#: ../shared/src/games/scopa.ts:49
 msgid "Napola"
 msgstr "Napola"
 
 #. js-lingui-explicit-id
-#: ../shared/src/games/scopa.ts:32
+#: ../shared/src/games/scopa.ts:50
 msgid "Asso, 2 e 3 di denari valgono tanti punti quanti i denari in fila (3, 4, 5…). Con tutti e 10 si vince subito."
 msgstr "Ace, 2 and 3 of Coins score as many points as the Coins in a row (3, 4, 5…). With all 10 you win at once."
 
 #. js-lingui-explicit-id
-#: ../shared/src/games/scopa.ts:37
+#: ../shared/src/games/scopa.ts:55
 msgid "Presa facoltativa"
 msgstr "Optional capture"
 
 #. js-lingui-explicit-id
-#: ../shared/src/games/scopa.ts:38
+#: ../shared/src/games/scopa.ts:56
 msgid "Puoi calare una carta anche se potresti prendere. Se prendi, vale sempre la carta di pari valore."
 msgstr "You can lay a card down even if you could capture. If you capture, the card of equal value always takes precedence."
 
 #. js-lingui-explicit-id
-#: ../shared/src/games/scopa.ts:255
+#: ../shared/src/games/scopa.ts:288
 msgid "Scopa si gioca in 2 o in 4 (a coppie)"
 msgstr "Scopa is played by 2 or 4 (in pairs)"
 
 #. js-lingui-explicit-id
-#: ../shared/src/games/scopa.ts:293
-#: ../shared/src/games/scopa.ts:297
-#: ../shared/src/games/scopa.ts:305
+#: ../shared/src/games/scopa.ts:329
+#: ../shared/src/games/scopa.ts:333
+#: ../shared/src/games/scopa.ts:341
 msgid "Presa non valida"
 msgstr "Invalid capture"
 
 #. js-lingui-explicit-id
-#: ../shared/src/games/scopa.ts:305
+#: ../shared/src/games/scopa.ts:341
 msgid "Devi prendere la carta di pari valore"
 msgstr "You must take the card of equal value"
 
@@ -2447,7 +2463,7 @@ msgstr "Challenge {name}"
 #: src/games/2048/Tutorial2048.tsx:127
 #: src/games/burraco/BurracoTable.tsx:269
 #: src/games/domino/DominoTable.tsx:343
-#: src/games/scopa/ScopaTable.tsx:331
+#: src/games/scopa/ScopaTable.tsx:360
 #: src/games/snake/SnakeCollection.tsx:82
 msgid "Chiudi"
 msgstr "Close"
@@ -2690,7 +2706,7 @@ msgstr "What's your name?"
 #: src/components/NameForm.tsx:18
 #: src/components/cards/match.tsx:123
 #: src/games/domino/DominoTable.tsx:343
-#: src/games/scopa/ScopaTable.tsx:331
+#: src/games/scopa/ScopaTable.tsx:360
 msgid "Continua"
 msgstr "Continue"
 
@@ -2946,7 +2962,7 @@ msgstr "End of hand {round}"
 #: src/games/burraco/BurracoTable.tsx:264
 #: src/games/burraco/BurracoTable.tsx:266
 #: src/games/domino/DominoTable.tsx:310
-#: src/games/scopa/ScopaTable.tsx:303
+#: src/games/scopa/ScopaTable.tsx:321
 msgid "Fine partita"
 msgstr "Game over"
 
@@ -4082,7 +4098,7 @@ msgid "Coppe"
 msgstr "Cups"
 
 #: src/games/briscola/cards.tsx:10
-#: src/games/scopa/ScopaTable.tsx:289
+#: src/games/scopa/ScopaTable.tsx:302
 msgid "Denari"
 msgstr "Coins"
 
@@ -4347,7 +4363,7 @@ msgstr "Hand"
 
 #: src/games/burraco/BurracoTable.tsx:218
 #: src/games/kaboo/KabooTable.tsx:367
-#: src/games/scopa/ScopaTable.tsx:297
+#: src/games/scopa/ScopaTable.tsx:314
 msgid "Totale"
 msgstr "Total"
 
@@ -4417,8 +4433,8 @@ msgid "Le tue carte"
 msgstr "Your cards"
 
 #: src/games/burraco/BurracoTable.tsx:330
-#: src/games/scopa/ScopaTable.tsx:205
-#: src/games/scopa/ScopaTable.tsx:224
+#: src/games/scopa/ScopaTable.tsx:217
+#: src/games/scopa/ScopaTable.tsx:236
 msgid "Cala"
 msgstr "Lay"
 
@@ -4751,7 +4767,7 @@ msgid "a coppie"
 msgstr "in pairs"
 
 #: src/games/domino/DominoTable.tsx:150
-#: src/games/scopa/ScopaTable.tsx:241
+#: src/games/scopa/ScopaTable.tsx:253
 msgid "compagno"
 msgstr "partner"
 
@@ -4791,7 +4807,7 @@ msgid "Attacca a destra"
 msgstr "Place on the right"
 
 #: src/games/domino/DominoTable.tsx:225
-#: src/games/scopa/ScopaTable.tsx:173
+#: src/games/scopa/ScopaTable.tsx:185
 msgid "in coppia con {name}"
 msgstr "teamed with {name}"
 
@@ -6723,7 +6739,7 @@ msgid "{0, plural, one {Mazzetto: # carta} other {Mazzetto: # carte}}"
 msgstr "{0, plural, one {Pile: # card} other {Pile: # cards}}"
 
 #: src/games/rubamazzo/RubamazzoTable.tsx:236
-#: src/games/scopa/ScopaTable.tsx:147
+#: src/games/scopa/ScopaTable.tsx:159
 msgid "Carte nel mazzo"
 msgstr "Cards in the deck"
 
@@ -6732,7 +6748,7 @@ msgid "Lascia la carta in tavola"
 msgstr "Leave the card on the table"
 
 #: src/games/rubamazzo/RubamazzoTable.tsx:290
-#: src/games/scopa/ScopaTable.tsx:187
+#: src/games/scopa/ScopaTable.tsx:199
 msgid "Nessuna carta"
 msgstr "No cards"
 
@@ -7000,7 +7016,7 @@ msgid "Scegli il colore"
 msgstr "Choose the colour"
 
 #: src/games/scartino/ScartinoTable.tsx:269
-#: src/games/scopa/ScopaTable.tsx:221
+#: src/games/scopa/ScopaTable.tsx:233
 #: src/pages/AccountPage.tsx:232
 #: src/pages/AccountPage.tsx:391
 #: src/pages/FriendsPage.tsx:187
@@ -7036,190 +7052,242 @@ msgid "Contro chi giochi?"
 msgstr "Who are you playing against?"
 
 #: src/games/scopa/ScopaLocal.tsx:44
-msgid "Prendi le carte dalla tavola con una carta di pari valore o con una somma. Scope, carte, denari, settebello e primiera danno punti: vince chi arriva a 11."
-msgstr "Capture cards from the table with a card of equal value or with a sum. Sweeps, cards, coins, settebello and primiera score points: the first to reach 11 wins."
+msgid "Prendi le carte dalla tavola con una carta di pari valore o con una somma. Scope, carte, denari, settebello e primiera danno punti. Scegli sopra la durata: fino a 11 punti, una sola smazzata o al meglio di 3."
+msgstr "Take cards from the table with a card of equal value or with a sum. Sweeps, cards, coins, settebello and primiera score points. Choose the length above: up to 11 points, a single hand or best of 3."
 
 #: src/games/scopa/ScopaLocal.tsx:134
 msgid "Tocca qui quando sei pronto per vedere le tue carte"
 msgstr "Tap here when you are ready to see your cards"
 
-#: src/games/scopa/ScopaRules.tsx:14
-msgid "Arrivare per primi a {target} punti, prendendo carte dalla tavola mano dopo mano."
-msgstr "Be the first to reach {target} points, capturing cards from the table hand after hand."
+#: src/games/scopa/ScopaRules.tsx:15
+msgid "Fare più punti degli avversari prendendo carte dalla tavola: di solito vince chi arriva per primo a {target}."
+msgstr "Score more points than your opponents by taking cards from the table: usually the first to {target} wins."
 
-#: src/games/scopa/ScopaRules.tsx:18
+#: src/games/scopa/ScopaRules.tsx:19
 msgid "Si gioca in 2 oppure in 4 a coppie, con le 40 carte italiane: 3 carte a testa e 4 scoperte in tavola. Le carte valgono il loro numero; Fante 8, Cavallo 9 e Re 10. A turno giochi una carta:"
 msgstr "Played by 2, or by 4 in pairs, with the 40 Italian cards: 3 cards each and 4 face up on the table. Cards are worth their number; Jack 8, Knight 9 and King 10. In turn you play a card:"
 
-#: src/games/scopa/ScopaRules.tsx:22
+#: src/games/scopa/ScopaRules.tsx:23
 msgid "prendi una carta di <0>pari valore</0> oppure più carte la cui <1>somma</1> è uguale. Se c'è una carta di pari valore devi prendere quella;"
 msgstr "capture a card of <0>equal value</0> or several cards whose <1>sum</1> is the same. If there is a card of equal value you must take that one;"
 
-#: src/games/scopa/ScopaRules.tsx:27
+#: src/games/scopa/ScopaRules.tsx:28
 msgid "se non puoi prendere, la carta resta in tavola."
 msgstr "if you can't capture, the card stays on the table."
 
-#: src/games/scopa/ScopaRules.tsx:29
+#: src/games/scopa/ScopaRules.tsx:30
 msgid "Il 7 prende il 3 e il 4 insieme (3 + 4 = 7)."
 msgstr "The 7 captures the 3 and the 4 together (3 + 4 = 7)."
 
-#: src/games/scopa/ScopaRules.tsx:37
+#: src/games/scopa/ScopaRules.tsx:38
 msgid "Se prendi tutte le carte in tavola fai <0>scopa</0> e guadagni un punto (non vale all'ultima giocata della mano). Finite le carte se ne distribuiscono altre 3; a fine mano le carte rimaste in tavola vanno a chi ha preso per ultimo."
 msgstr "If you capture all the cards on the table you make a <0>sweep</0> and score a point (not on the last play of the hand). When the cards run out, 3 more are dealt; at the end of the hand the cards left on the table go to whoever captured last."
 
-#: src/games/scopa/ScopaRules.tsx:47
+#: src/games/scopa/ScopaRules.tsx:48
 msgid "A fine mano si contano i punti:"
 msgstr "At the end of each hand points are counted:"
 
-#: src/games/scopa/ScopaRules.tsx:49
+#: src/games/scopa/ScopaRules.tsx:50
 msgid "1 punto per ogni scopa;"
 msgstr "1 point for each sweep;"
 
-#: src/games/scopa/ScopaRules.tsx:50
+#: src/games/scopa/ScopaRules.tsx:51
 msgid "1 punto a chi ha preso più carte (più di 20);"
 msgstr "1 point to whoever took the most cards (more than 20);"
 
-#: src/games/scopa/ScopaRules.tsx:51
+#: src/games/scopa/ScopaRules.tsx:52
 msgid "1 punto a chi ha preso più denari (più di 5);"
 msgstr "1 point to whoever took the most coins (more than 5);"
 
-#: src/games/scopa/ScopaRules.tsx:52
+#: src/games/scopa/ScopaRules.tsx:53
 msgid "1 punto a chi ha il settebello, il 7 di denari;"
 msgstr "1 point to whoever has the settebello, the 7 of coins;"
 
-#: src/games/scopa/ScopaRules.tsx:53
+#: src/games/scopa/ScopaRules.tsx:54
 msgid "1 punto per la primiera migliore: si somma la carta più alta di ogni seme (prima il 7, poi 6, asso, 5…); serve almeno una carta per seme."
 msgstr "1 point for the best primiera: add up the highest card of each suit (7 first, then 6, ace, 5…); you need at least one card of each suit."
 
-#: src/games/scopa/ScopaRules.tsx:55
+#: src/games/scopa/ScopaRules.tsx:56
 msgid "Il settebello vale un punto da solo."
 msgstr "The settebello is worth a point on its own."
 
 #: src/games/scopa/ScopaRules.tsx:59
-msgid "Vince chi arriva ad almeno {target} punti ed è da solo in testa; altrimenti si gioca un'altra mano. Prima della partita puoi attivare varianti come Asso piglia tutto e Napola."
-msgstr "Whoever reaches at least {target} points and is alone in the lead wins; otherwise another hand is played. Before the game you can turn on variants such as Ace takes all and Napola."
+msgid "Prima della partita scegli la durata:"
+msgstr "Before the game, choose its length:"
 
-#: src/games/scopa/ScopaTable.tsx:80
+#: src/games/scopa/ScopaRules.tsx:62
+msgid "<0>fino a {target} punti</0> (normale): vince chi arriva ad almeno {target} punti ed è da solo in testa; altrimenti si gioca un'altra mano;"
+msgstr "<0>up to {target} points</0> (standard): whoever reaches at least {target} points and is alone in the lead wins; otherwise another hand is played;"
+
+#: src/games/scopa/ScopaRules.tsx:68
+msgid "<0>partita secca</0>: si gioca una sola mano e vince chi fa più punti; a pari punti la partita finisce pari;"
+msgstr "<0>single game</0>: only one hand is played and whoever scores more points wins; with equal points the game is a draw;"
+
+#: src/games/scopa/ScopaRules.tsx:74
+msgid "<0>al meglio di 3</0>: ogni mano la vince chi fa più punti, e vince la partita chi ne vince {wins}. Una mano finita pari non conta e se ne gioca un'altra."
+msgstr "<0>best of 3</0>: each hand goes to whoever scores more points, and the first to win {wins} hands wins the game. A tied hand doesn't count and another one is played."
+
+#: src/games/scopa/ScopaRules.tsx:80
+msgid "Puoi anche attivare varianti come Asso piglia tutto e Napola."
+msgstr "You can also turn on variants such as Asso piglia tutto and Napola."
+
+#: src/games/scopa/ScopaTable.tsx:81
 msgid "Scegli di non prendere: cali {card}"
 msgstr "You choose not to capture: you lay {card}"
 
-#: src/games/scopa/ScopaTable.tsx:80
+#: src/games/scopa/ScopaTable.tsx:81
 msgid "Nessuna presa: cali {card}"
 msgstr "No capture: you lay {card}"
 
-#: src/games/scopa/ScopaTable.tsx:83
+#: src/games/scopa/ScopaTable.tsx:84
 msgid "Scegli la presa e conferma: prendi {cards}"
 msgstr "Choose the capture and confirm: you take {cards}"
 
-#: src/games/scopa/ScopaTable.tsx:83
+#: src/games/scopa/ScopaTable.tsx:84
 msgid "Prendi {cards}"
 msgstr "You take {cards}"
 
-#: src/games/scopa/ScopaTable.tsx:85
-#: src/games/scopa/ScopaTable.tsx:275
+#: src/games/scopa/ScopaTable.tsx:86
+#: src/games/scopa/ScopaTable.tsx:287
 msgid "Scopa!"
 msgstr "Scopa!"
 
-#: src/games/scopa/ScopaTable.tsx:87
+#: src/games/scopa/ScopaTable.tsx:88
 msgid "(asso piglia tutto)"
 msgstr "(ace takes all)"
 
-#: src/games/scopa/ScopaTable.tsx:130
+#: src/games/scopa/ScopaTable.tsx:132
+msgid "smazzate vinte"
+msgstr "hands won"
+
+#: src/games/scopa/ScopaTable.tsx:138
 msgid "prese {captures} · scope {sweeps}"
 msgstr "captures {captures} · sweeps {sweeps}"
 
-#: src/games/scopa/ScopaTable.tsx:135
+#: src/games/scopa/ScopaTable.tsx:144
+msgid "Partita secca: vince chi fa più punti in questa smazzata"
+msgstr "Single game: whoever scores more points in this hand wins"
+
+#: src/games/scopa/ScopaTable.tsx:146
+msgid "Smazzata {round} · al meglio di 3, vince chi ne vince {wins}"
+msgstr "Hand {round} · best of 3, first to win {wins} wins"
+
+#: src/games/scopa/ScopaTable.tsx:147
 msgid "Smazzata {round} · si gioca a {target}"
 msgstr "Hand {round} · playing to {target}"
 
-#: src/games/scopa/ScopaTable.tsx:154
+#: src/games/scopa/ScopaTable.tsx:166
 msgid "Tavola vuota"
 msgstr "Empty table"
 
-#: src/games/scopa/ScopaTable.tsx:190
+#: src/games/scopa/ScopaTable.tsx:202
 msgid "Tocca una carta da giocare."
 msgstr "Tap a card to play."
 
-#: src/games/scopa/ScopaTable.tsx:196
+#: src/games/scopa/ScopaTable.tsx:208
 msgid "Scegli la presa"
 msgstr "Choose the capture"
 
-#: src/games/scopa/ScopaTable.tsx:224
+#: src/games/scopa/ScopaTable.tsx:236
 msgid "Prendi"
 msgstr "Take"
 
-#: src/games/scopa/ScopaTable.tsx:254
+#: src/games/scopa/ScopaTable.tsx:266
 msgid "Nuova smazzata: inizia {name}."
 msgstr "New hand: {name} starts."
 
-#: src/games/scopa/ScopaTable.tsx:258
+#: src/games/scopa/ScopaTable.tsx:270
 msgid "Hai preso"
 msgstr "You took"
 
-#: src/games/scopa/ScopaTable.tsx:258
+#: src/games/scopa/ScopaTable.tsx:270
 msgid "Hai calato"
 msgstr "You laid"
 
-#: src/games/scopa/ScopaTable.tsx:261
+#: src/games/scopa/ScopaTable.tsx:273
 msgid "prende"
 msgstr "takes"
 
-#: src/games/scopa/ScopaTable.tsx:261
+#: src/games/scopa/ScopaTable.tsx:273
 msgid "cala"
 msgstr "lays"
 
-#: src/games/scopa/ScopaTable.tsx:271
+#: src/games/scopa/ScopaTable.tsx:283
 msgid "con"
 msgstr "with"
 
-#: src/games/scopa/ScopaTable.tsx:288
+#: src/games/scopa/ScopaTable.tsx:301
 msgid "Carte"
 msgstr "Cards"
 
-#: src/games/scopa/ScopaTable.tsx:290
+#: src/games/scopa/ScopaTable.tsx:303
 msgid "Settebello"
 msgstr "Settebello"
 
-#: src/games/scopa/ScopaTable.tsx:290
+#: src/games/scopa/ScopaTable.tsx:303
 msgid "sì"
 msgstr "yes"
 
-#: src/games/scopa/ScopaTable.tsx:291
+#: src/games/scopa/ScopaTable.tsx:304
 msgid "Primiera"
 msgstr "Primiera"
 
-#: src/games/scopa/ScopaTable.tsx:292
+#: src/games/scopa/ScopaTable.tsx:305
 msgid "Scope"
 msgstr "Sweeps"
 
-#: src/games/scopa/ScopaTable.tsx:294
+#: src/games/scopa/ScopaTable.tsx:307
 msgid "Napola"
 msgstr "Napola"
 
-#: src/games/scopa/ScopaTable.tsx:294
+#: src/games/scopa/ScopaTable.tsx:307
 msgid "tutti i denari!"
 msgstr "all the coins!"
 
-#: src/games/scopa/ScopaTable.tsx:294
+#: src/games/scopa/ScopaTable.tsx:307
 msgid "fino al {n}"
 msgstr "up to {n}"
 
-#: src/games/scopa/ScopaTable.tsx:296
+#: src/games/scopa/ScopaTable.tsx:309
 msgid "Punti smazzata"
 msgstr "Hand points"
 
-#: src/games/scopa/ScopaTable.tsx:301
-#: src/games/scopa/ScopaTable.tsx:303
+#: src/games/scopa/ScopaTable.tsx:311
+msgid "Smazzate vinte"
+msgstr "Hands won"
+
+#: src/games/scopa/ScopaTable.tsx:319
+#: src/games/scopa/ScopaTable.tsx:321
 msgid "Fine smazzata {round}"
 msgstr "End of hand {round}"
 
-#: src/games/scopa/ScopaTable.tsx:327
-msgid "Punti: più di 20 carte, più di 5 denari, settebello, primiera (serve almeno una carta per seme), napola e ogni scopa. Vince chi arriva per primo a {target}; se si è pari si continua."
-msgstr "Points: more than 20 cards, more than 5 coins, settebello, primiera (you need at least one card of each suit), napola and every sweep. The first to reach {target} wins; on a tie, play goes on."
+#: src/games/scopa/ScopaTable.tsx:322
+msgid "Smazzata pari: non la vince nessuno, se ne gioca un'altra."
+msgstr "Tied hand: nobody wins it, another one is played."
 
-#: src/games/scopa/ScopaTable.tsx:328
-msgid "Punti: più di 20 carte, più di 5 denari, settebello, primiera (serve almeno una carta per seme) e ogni scopa. Vince chi arriva per primo a {target}; se si è pari si continua."
-msgstr "Points: more than 20 cards, more than 5 coins, settebello, primiera (you need at least one card of each suit) and every sweep. The first to reach {target} wins; on a tie, play goes on."
+#: src/games/scopa/ScopaTable.tsx:325
+msgid "Smazzata vinta da {side}"
+msgstr "Hand won by {side}"
+
+#: src/games/scopa/ScopaTable.tsx:351
+msgid "Punti: più di 20 carte, più di 5 denari, settebello, primiera (serve almeno una carta per seme), napola e ogni scopa."
+msgstr "Points: more than 20 cards, more than 5 coins, settebello, primiera (at least one card per suit needed), napola and each sweep."
+
+#: src/games/scopa/ScopaTable.tsx:352
+msgid "Punti: più di 20 carte, più di 5 denari, settebello, primiera (serve almeno una carta per seme) e ogni scopa."
+msgstr "Points: more than 20 cards, more than 5 coins, settebello, primiera (at least one card per suit needed) and each sweep."
+
+#: src/games/scopa/ScopaTable.tsx:354
+msgid "Vince chi fa più punti; a pari punti la partita finisce pari."
+msgstr "Whoever scores more points wins; with equal points the game is a draw."
+
+#: src/games/scopa/ScopaTable.tsx:356
+msgid "Vince la smazzata chi fa più punti; vince la partita chi ne vince {wins}. Una smazzata pari non conta."
+msgstr "Whoever scores more points wins the hand; the first to win {wins} hands wins the game. A tied hand doesn't count."
+
+#: src/games/scopa/ScopaTable.tsx:357
+msgid "Vince chi arriva per primo a {target}; se si è pari si continua."
+msgstr "The first to reach {target} wins; if tied, play goes on."
 
 #. placeholder {0}: goal.count
 #: src/games/snake/SnakeCollection.tsx:27

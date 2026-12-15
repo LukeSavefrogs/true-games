@@ -26,6 +26,9 @@ e questo progetto segue il [Versionamento Semantico](https://semver.org/lang/it/
   password.
 - **Conferma email**: un'email di benvenuto alla registrazione con un link
   per confermare l'indirizzo; il profilo mostra se è confermato.
+- **Scopa**: prima della partita si sceglie la durata: chi arriva prima a
+  11 punti (come prima), partita secca (a pari punti finisce pari) o al
+  meglio di 3 (vince chi vince 2 smazzate; una smazzata pari non conta).
 - **2048**: un nuovo rompicapo per un giocatore con tessere ad acquerello,
   comandi a swipe, frecce o WASD, annulla mossa, un tutorial guidato, la
   partita salvata da riprendere e le missioni in singolo.

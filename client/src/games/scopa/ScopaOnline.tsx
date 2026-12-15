@@ -1,4 +1,4 @@
-import { scopaCurrent, scopaSide, type ScopaView } from '@veroplay/shared';
+import { scopaCurrent, scopaOver, scopaSide, type ScopaView } from '@veroplay/shared';
 import type { OnlineGameProps } from '..';
 import { useTurnGap } from '../../components/cards/turnGap';
 import { TurnBanner } from '../../components/TurnBanner';
@@ -11,7 +11,7 @@ export function ScopaOnline({ room, me, sendMove }: OnlineGameProps) {
 }
 
 function ScopaOnlineGame({ view, room, me, sendMove }: OnlineGameProps & { view: ScopaView }) {
-  const over = view.winner !== null;
+  const over = scopaOver(view);
   // Spectators have no end screen (and no "Dettagli"), so they get the last summary at once.
   const summary = useSummary(view.summary, over, over && me !== null);
   const nameOf = (id: string) => room.players.find((p) => p.id === id)?.name ?? '?';
