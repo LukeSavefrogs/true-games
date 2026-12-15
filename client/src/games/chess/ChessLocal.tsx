@@ -12,6 +12,7 @@ import {
   type GameOptions,
   type PlayerId,
 } from '@veroplay/shared';
+import { TriangleAlert } from 'lucide-react';
 import { useEffect, useMemo, useState } from 'react';
 import type { LocalMode } from '..';
 import { LocalEnd } from '../../components/EndScreen';
@@ -172,7 +173,8 @@ function ChessGame({ vsCpu, options, level, onChange }: GameProps) {
       />
       {result && <LocalEnd result={result} name={(id) => names[id]} you={vsCpu ? 'tu' : undefined} onRematch={rematch} />}
       {weak && (
-        <p className="notice" role="status">
+        <p className="notice warning" role="status">
+          <TriangleAlert size={18} aria-hidden />
           {t`Non è stato possibile scaricare il motore del computer (sei offline?): per ora gioca mosse a caso, quindi è molto più debole del livello scelto.`}
         </p>
       )}
