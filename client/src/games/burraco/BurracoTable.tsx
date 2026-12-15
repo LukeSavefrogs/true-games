@@ -73,6 +73,9 @@ export function BurracoTable({ view: v, name, canAct, you, onMove, error, tick }
   }, [over]);
   useEndDetails(over && v.lastHand ? () => setDetails(true) : null);
 
+  // Every hand is dealt sorted: card ids repeat from hand to hand.
+  useEffect(() => setOrder(null), [v.round]);
+
   // Cards no longer in hand can't stay selected.
   useEffect(() => {
     setSelected((sel) => sel.filter((id) => v.hand.some((c) => c.id === id)));

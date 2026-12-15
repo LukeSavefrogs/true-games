@@ -2519,7 +2519,7 @@ msgstr "Challenge {name}"
 #: src/components/RulesButton.tsx:34
 #: src/components/cards/match.tsx:123
 #: src/games/2048/Tutorial2048.tsx:127
-#: src/games/burraco/BurracoTable.tsx:317
+#: src/games/burraco/BurracoTable.tsx:320
 #: src/games/domino/DominoTable.tsx:343
 #: src/games/scopa/ScopaTable.tsx:360
 #: src/games/snake/SnakeCollection.tsx:82
@@ -3054,8 +3054,8 @@ msgid "Fine mano {round}"
 msgstr "End of hand {round}"
 
 #: src/components/cards/match.tsx:79
-#: src/games/burraco/BurracoTable.tsx:312
-#: src/games/burraco/BurracoTable.tsx:314
+#: src/games/burraco/BurracoTable.tsx:315
+#: src/games/burraco/BurracoTable.tsx:317
 #: src/games/domino/DominoTable.tsx:310
 #: src/games/scopa/ScopaTable.tsx:321
 msgid "Fine partita"
@@ -3581,7 +3581,7 @@ msgstr "Start"
 #: src/games/briscola/BriscolaTable.tsx:77
 #: src/games/briscola/BriscolaTable.tsx:123
 #: src/games/burraco/BurracoLocal.tsx:56
-#: src/games/burraco/BurracoTable.tsx:135
+#: src/games/burraco/BurracoTable.tsx:138
 #: src/games/chess/ChessLocal.tsx:76
 #: src/games/dama/DamaLocal.tsx:80
 #: src/games/domino/DominoLocal.tsx:72
@@ -4163,7 +4163,7 @@ msgid "{name} prende"
 msgstr "{name} takes the trick"
 
 #: src/games/briscola/BriscolaTable.tsx:101
-#: src/games/burraco/BurracoTable.tsx:196
+#: src/games/burraco/BurracoTable.tsx:199
 #: src/games/farkle/FarkleTable.tsx:132
 #: src/games/kaboo/KabooTable.tsx:214
 #: src/games/ludo/LudoTable.tsx:77
@@ -4321,93 +4321,93 @@ msgstr "minus the value of the cards left in hand, and {pozzetto} points less if
 msgid "Vince chi arriva per primo al traguardo ({rapida} o {classica} punti); se entrambe le squadre lo superano nella stessa smazzata vince chi ha più punti. Le partite con il computer non assegnano punti in classifica."
 msgstr "The first to reach the target ({rapida} or {classica} points) wins; if both teams pass it in the same hand, the one with more points wins. Games with the computer award no leaderboard points."
 
-#: src/games/burraco/BurracoTable.tsx:140
+#: src/games/burraco/BurracoTable.tsx:143
 msgid "Noi"
 msgstr "Us"
 
-#: src/games/burraco/BurracoTable.tsx:140
+#: src/games/burraco/BurracoTable.tsx:143
 msgid "Loro"
 msgstr "Them"
 
-#: src/games/burraco/BurracoTable.tsx:160
+#: src/games/burraco/BurracoTable.tsx:163
 msgid "Smazzata {n}: carte distribuite"
 msgstr "Hand {n}: cards dealt"
 
-#: src/games/burraco/BurracoTable.tsx:163
+#: src/games/burraco/BurracoTable.tsx:166
 #: src/games/kaboo/KabooTable.tsx:151
 msgid "Tu peschi dal mazzo"
 msgstr "You draw from the deck"
 
-#: src/games/burraco/BurracoTable.tsx:163
+#: src/games/burraco/BurracoTable.tsx:166
 #: src/games/kaboo/KabooTable.tsx:151
 msgid "{name} pesca dal mazzo"
 msgstr "{name} draws from the deck"
 
-#: src/games/burraco/BurracoTable.tsx:166
+#: src/games/burraco/BurracoTable.tsx:169
 msgid "Tu prendi gli scarti ({count})"
 msgstr "You take the discards ({count})"
 
-#: src/games/burraco/BurracoTable.tsx:166
+#: src/games/burraco/BurracoTable.tsx:169
 msgid "{name} prende gli scarti ({count})"
 msgstr "{name} takes the discards ({count})"
 
-#: src/games/burraco/BurracoTable.tsx:169
+#: src/games/burraco/BurracoTable.tsx:172
 msgid "Tu cali una combinazione"
 msgstr "You lay down a meld"
 
-#: src/games/burraco/BurracoTable.tsx:169
+#: src/games/burraco/BurracoTable.tsx:172
 msgid "{name} cala una combinazione"
 msgstr "{name} lays down a meld"
 
-#: src/games/burraco/BurracoTable.tsx:172
+#: src/games/burraco/BurracoTable.tsx:175
 msgid "Tu attacchi a una combinazione"
 msgstr "You add to a meld"
 
-#: src/games/burraco/BurracoTable.tsx:172
+#: src/games/burraco/BurracoTable.tsx:175
 msgid "{name} attacca a una combinazione"
 msgstr "{name} adds to a meld"
 
-#: src/games/burraco/BurracoTable.tsx:176
+#: src/games/burraco/BurracoTable.tsx:179
 msgid "Tu scarti {card} e prendi il pozzetto"
 msgstr "You discard {card} and take the pozzetto"
 
-#: src/games/burraco/BurracoTable.tsx:176
+#: src/games/burraco/BurracoTable.tsx:179
 msgid "{name} scarta {card} e prende il pozzetto"
 msgstr "{name} discards {card} and takes the pozzetto"
 
-#: src/games/burraco/BurracoTable.tsx:177
+#: src/games/burraco/BurracoTable.tsx:180
 #: src/games/kaboo/KabooTable.tsx:160
 #: src/games/scartino/ScartinoTable.tsx:62
 msgid "Tu scarti {card}"
 msgstr "You discard the {card}"
 
-#: src/games/burraco/BurracoTable.tsx:177
+#: src/games/burraco/BurracoTable.tsx:180
 #: src/games/kaboo/KabooTable.tsx:160
 #: src/games/scartino/ScartinoTable.tsx:62
 msgid "{name} scarta {card}"
 msgstr "{name} discards the {card}"
 
-#: src/games/burraco/BurracoTable.tsx:180
+#: src/games/burraco/BurracoTable.tsx:183
 msgid "Tu prendi il pozzetto al volo!"
 msgstr "You take the pozzetto on the fly!"
 
-#: src/games/burraco/BurracoTable.tsx:180
+#: src/games/burraco/BurracoTable.tsx:183
 msgid "{name} prende il pozzetto al volo!"
 msgstr "{name} takes the pozzetto on the fly!"
 
-#: src/games/burraco/BurracoTable.tsx:183
+#: src/games/burraco/BurracoTable.tsx:186
 msgid "Tu chiudi la smazzata!"
 msgstr "You close the hand!"
 
-#: src/games/burraco/BurracoTable.tsx:183
+#: src/games/burraco/BurracoTable.tsx:186
 msgid "{name} chiude la smazzata!"
 msgstr "{name} closes the hand!"
 
-#: src/games/burraco/BurracoTable.tsx:186
+#: src/games/burraco/BurracoTable.tsx:189
 msgid "Il mazzo è finito: smazzata chiusa senza bonus"
 msgstr "The deck ran out: hand over with no bonus"
 
-#: src/games/burraco/BurracoTable.tsx:192
+#: src/games/burraco/BurracoTable.tsx:195
 #: src/games/rubamazzo/RubamazzoTable.tsx:290
 #: src/games/snake/SnakeLocal.tsx:345
 #: src/games/solitaire/SolitaireSolo.tsx:222
@@ -4415,99 +4415,99 @@ msgstr "The deck ran out: hand over with no bonus"
 msgid "Partita finita"
 msgstr "Game over"
 
-#: src/games/burraco/BurracoTable.tsx:193
+#: src/games/burraco/BurracoTable.tsx:196
 msgid "Smazzata finita: ecco i punti"
 msgstr "Hand over: here are the points"
 
-#: src/games/burraco/BurracoTable.tsx:194
+#: src/games/burraco/BurracoTable.tsx:197
 msgid "Pesca dal mazzo o prendi tutti gli scarti"
 msgstr "Draw from the deck or take all the discards"
 
-#: src/games/burraco/BurracoTable.tsx:195
+#: src/games/burraco/BurracoTable.tsx:198
 msgid "Cala, attacca o scarta una carta per finire il turno"
 msgstr "Lay down, add on, or discard a card to end your turn"
 
-#: src/games/burraco/BurracoTable.tsx:200
+#: src/games/burraco/BurracoTable.tsx:203
 msgid "Burraco pulito"
 msgstr "Clean burraco"
 
-#: src/games/burraco/BurracoTable.tsx:200
+#: src/games/burraco/BurracoTable.tsx:203
 msgid "Burraco sporco"
 msgstr "Dirty burraco"
 
-#: src/games/burraco/BurracoTable.tsx:214
+#: src/games/burraco/BurracoTable.tsx:217
 msgid "Attacca a: {label}"
 msgstr "Add to: {label}"
 
 #. placeholder {0}: p.score
 #. placeholder {0}: v.scores[team]
-#: src/games/burraco/BurracoTable.tsx:234
+#: src/games/burraco/BurracoTable.tsx:237
 #: src/games/solitaire/SolitaireTable.tsx:98
 msgid "{0, plural, one {# punto} other {# punti}}"
 msgstr "{0, plural, one {# point} other {# points}}"
 
-#: src/games/burraco/BurracoTable.tsx:236
+#: src/games/burraco/BurracoTable.tsx:239
 msgid "Ha preso il pozzetto"
 msgstr "Took the pozzetto"
 
-#: src/games/burraco/BurracoTable.tsx:237
+#: src/games/burraco/BurracoTable.tsx:240
 msgid "Pozzetto"
 msgstr "Pozzetto"
 
-#: src/games/burraco/BurracoTable.tsx:241
+#: src/games/burraco/BurracoTable.tsx:244
 msgid "Nessuna combinazione"
 msgstr "No melds"
 
-#: src/games/burraco/BurracoTable.tsx:260
+#: src/games/burraco/BurracoTable.tsx:263
 msgid "Carte calate"
 msgstr "Cards laid down"
 
-#: src/games/burraco/BurracoTable.tsx:261
+#: src/games/burraco/BurracoTable.tsx:264
 #: src/games/index.ts:354
 msgid "Burraco"
 msgstr "Burraco"
 
-#: src/games/burraco/BurracoTable.tsx:261
+#: src/games/burraco/BurracoTable.tsx:264
 msgid "{clean} puliti, {dirty} sporchi"
 msgstr "{clean} clean, {dirty} dirty"
 
-#: src/games/burraco/BurracoTable.tsx:262
+#: src/games/burraco/BurracoTable.tsx:265
 msgid "Chiusura"
 msgstr "Close"
 
-#: src/games/burraco/BurracoTable.tsx:263
+#: src/games/burraco/BurracoTable.tsx:266
 #: src/games/rubamazzo/RubamazzoTable.tsx:192
 msgid "Carte in mano"
 msgstr "Cards in hand"
 
-#: src/games/burraco/BurracoTable.tsx:264
+#: src/games/burraco/BurracoTable.tsx:267
 msgid "Pozzetto non preso"
 msgstr "Pozzetto not taken"
 
-#: src/games/burraco/BurracoTable.tsx:265
+#: src/games/burraco/BurracoTable.tsx:268
 msgid "Smazzata"
 msgstr "Hand"
 
-#: src/games/burraco/BurracoTable.tsx:266
+#: src/games/burraco/BurracoTable.tsx:269
 #: src/games/kaboo/KabooTable.tsx:367
 #: src/games/scopa/ScopaTable.tsx:314
 msgid "Totale"
 msgstr "Total"
 
-#: src/games/burraco/BurracoTable.tsx:273
+#: src/games/burraco/BurracoTable.tsx:276
 msgid "Prossima smazzata"
 msgstr "Next hand"
 
-#: src/games/burraco/BurracoTable.tsx:276
+#: src/games/burraco/BurracoTable.tsx:279
 msgid "Si riparte da sola tra {n}s"
 msgstr "Starts by itself in {n}s"
 
-#: src/games/burraco/BurracoTable.tsx:283
+#: src/games/burraco/BurracoTable.tsx:286
 #: src/games/memory/MemoryTable.tsx:69
 msgid "Tempo per il turno"
 msgstr "Time for the turn"
 
-#: src/games/burraco/BurracoTable.tsx:290
+#: src/games/burraco/BurracoTable.tsx:293
 #: src/games/burraco/names.ts:9
 #: src/pages/RoomPage.tsx:128
 #: src/pages/WatchPage.tsx:26
@@ -4515,86 +4515,86 @@ msgid "Computer"
 msgstr "Computer"
 
 #. placeholder {0}: v.handCounts[i]
-#: src/games/burraco/BurracoTable.tsx:292
+#: src/games/burraco/BurracoTable.tsx:295
 msgid "{0, plural, one {# carta} other {# carte}}"
 msgstr "{0, plural, one {# card} other {# cards}}"
 
-#: src/games/burraco/BurracoTable.tsx:297
+#: src/games/burraco/BurracoTable.tsx:300
 msgid "Traguardo {target} punti · smazzata {n}"
 msgstr "Target {target} points · hand {n}"
 
-#: src/games/burraco/BurracoTable.tsx:298
+#: src/games/burraco/BurracoTable.tsx:301
 msgid "con il computer: nessun punto in classifica"
 msgstr "with the computer: no leaderboard points"
 
-#: src/games/burraco/BurracoTable.tsx:327
+#: src/games/burraco/BurracoTable.tsx:330
 msgid "Pesca dal mazzo"
 msgstr "Draw from the deck"
 
-#: src/games/burraco/BurracoTable.tsx:329
+#: src/games/burraco/BurracoTable.tsx:332
 #: src/games/kaboo/KabooTable.tsx:309
 msgid "Mazzo"
 msgstr "Deck"
 
-#: src/games/burraco/BurracoTable.tsx:340
+#: src/games/burraco/BurracoTable.tsx:343
 msgid "Scarta {card}"
 msgstr "Discard {card}"
 
 #. placeholder {0}: v.discard.length
-#: src/games/burraco/BurracoTable.tsx:341
+#: src/games/burraco/BurracoTable.tsx:344
 msgid "{0, plural, one {Prendi gli scarti (# carta)} other {Prendi gli scarti (# carte)}}"
 msgstr "{0, plural, one {Take the discards (# card)} other {Take the discards (# cards)}}"
 
-#: src/games/burraco/BurracoTable.tsx:347
+#: src/games/burraco/BurracoTable.tsx:350
 #: src/games/kaboo/KabooTable.tsx:322
 #: src/games/kaboo/KabooTable.tsx:326
 msgid "Scarti"
 msgstr "Discards"
 
-#: src/games/burraco/BurracoTable.tsx:349
+#: src/games/burraco/BurracoTable.tsx:352
 msgid "Pozzetti ancora da prendere"
 msgstr "Pozzetti still to take"
 
-#: src/games/burraco/BurracoTable.tsx:353
+#: src/games/burraco/BurracoTable.tsx:356
 msgid "Pozzetti"
 msgstr "Pozzetti"
 
-#: src/games/burraco/BurracoTable.tsx:364
+#: src/games/burraco/BurracoTable.tsx:367
 msgid "Le tue carte"
 msgstr "Your cards"
 
-#: src/games/burraco/BurracoTable.tsx:388
+#: src/games/burraco/BurracoTable.tsx:391
 #: src/games/scopa/ScopaTable.tsx:217
 #: src/games/scopa/ScopaTable.tsx:236
 msgid "Cala"
 msgstr "Lay"
 
-#: src/games/burraco/BurracoTable.tsx:391
+#: src/games/burraco/BurracoTable.tsx:394
 msgid "Scarta"
 msgstr "Discard"
 
-#: src/games/burraco/BurracoTable.tsx:400
+#: src/games/burraco/BurracoTable.tsx:403
 msgid "Ordina le carte"
 msgstr "Sort the cards"
 
-#: src/games/burraco/BurracoTable.tsx:401
+#: src/games/burraco/BurracoTable.tsx:404
 msgid "Per valore"
 msgstr "By rank"
 
-#: src/games/burraco/BurracoTable.tsx:401
+#: src/games/burraco/BurracoTable.tsx:404
 msgid "Per seme"
 msgstr "By suit"
 
-#: src/games/burraco/BurracoTable.tsx:407
+#: src/games/burraco/BurracoTable.tsx:410
 msgid "Tocca le carte per sceglierle: 3 o più per calare, una per scartare (anche toccando gli scarti), o tocca una tua combinazione per attaccarle. Puoi anche trascinarle."
 msgstr "Tap cards to pick them: 3 or more to lay down, one to discard (also by tapping the discard pile), or tap one of your melds to add them to it. You can also drag them."
 
 #. placeholder {0}: chosen.length
-#: src/games/burraco/BurracoTable.tsx:408
+#: src/games/burraco/BurracoTable.tsx:411
 msgid "{0, plural, one {# carta scelta} other {# carte scelte}}"
 msgstr "{0, plural, one {# card picked} other {# cards picked}}"
 
-#: src/games/burraco/BurracoTable.tsx:409
+#: src/games/burraco/BurracoTable.tsx:412
 #: src/pages/LeaderboardPage.tsx:118
 msgid "punti"
 msgstr "points"
