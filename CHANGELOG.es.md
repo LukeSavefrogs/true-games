@@ -9,6 +9,14 @@ y este proyecto sigue el [Versionado Semántico](https://semver.org/lang/es/spec
 
 ## [Unreleased]
 
+### Cambiado
+
+- **Páginas de error**: "página no encontrada", un juego, modo o sala
+  inexistentes y los errores inesperados muestran ahora una página
+  centrada con un dibujo, una breve explicación y botones para volver a
+  los juegos, en el móvil y en el ordenador. Un error ya no vacía toda la
+  app: la barra superior se mantiene y "Reintentar" recarga solo la página.
+
 ## [0.4.0] - 2026-12-15
 
 ### Añadido
