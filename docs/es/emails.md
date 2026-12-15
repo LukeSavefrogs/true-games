@@ -26,7 +26,7 @@ Si arrancas el servidor sin Docker y sin variables `MAIL_*`, los correos solo se
 | Variable | Significado |
 | --- | --- |
 | `MAIL_PROVIDER` | `log` (por defecto), `smtp`, `http`, `brevo`, `resend`, `mailjet`, `sendgrid` o `postmark` |
-| `MAIL_API_URL` | Dirección a la que `http` envía el correo |
+| `MAIL_API_URL` | Dirección a la que `http` envía el correo; con los demás proveedores HTTP sustituye su dirección (un proxy, otra región, un servicio compatible), manteniendo su formato |
 | `MAIL_API_KEY` | Clave API de los proveedores HTTP (Mailjet: `<api key>:<secret key>`) |
 | `MAIL_SMTP_URL` | Servidor SMTP para `smtp`, p. ej. `smtps://usuario:contraseña@smtp.example.com:465` |
 | `MAIL_FROM` | Dirección del remitente (verificada en el proveedor) |

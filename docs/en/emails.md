@@ -26,7 +26,7 @@ Running the server without Docker, with no `MAIL_*` variables, emails are only p
 | Variable | Meaning |
 | --- | --- |
 | `MAIL_PROVIDER` | `log` (default), `smtp`, `http`, `brevo`, `resend`, `mailjet`, `sendgrid` or `postmark` |
-| `MAIL_API_URL` | Address the email is posted to with `http` |
+| `MAIL_API_URL` | Address the email is posted to with `http`; with the other HTTP providers it replaces their own address (a proxy, another region, a compatible service), keeping their format |
 | `MAIL_API_KEY` | API key of the HTTP providers (Mailjet: `<api key>:<secret key>`) |
 | `MAIL_SMTP_URL` | SMTP server for `smtp`, e.g. `smtps://user:password@smtp.example.com:465` |
 | `MAIL_FROM` | Sender address (must be verified on the provider) |
