@@ -9,6 +9,12 @@ e questo progetto segue il [Versionamento Semantico](https://semver.org/lang/it/
 
 ## [Unreleased]
 
+### Aggiunto
+
+- **Sudoku 1 contro 1 online**: due giocatori riempiono la stessa griglia
+  insieme, ogni casella va a chi la trova per primo e vince chi ne trova di
+  più; 5 errori a testa, e la partita dà punti come ogni partita online.
+
 ## [0.3.0] - 2026-12-15
 
 ### Aggiunto

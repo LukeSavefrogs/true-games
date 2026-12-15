@@ -9,6 +9,13 @@ y este proyecto sigue el [Versionado Semántico](https://semver.org/lang/es/spec
 
 ## [Unreleased]
 
+### Añadido
+
+- **Sudoku 1 contra 1 online**: dos jugadores rellenan la misma cuadrícula
+  a la vez, cada casilla es para quien la encuentra primero y gana quien
+  encuentra más; 5 errores cada uno, y la partida da puntos como toda
+  partida online.
+
 ## [0.3.0] - 2026-12-15
 
 ### Añadido
