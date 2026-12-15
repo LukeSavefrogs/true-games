@@ -34,23 +34,22 @@ jobs:
     timeout-minutes: 40
     steps:
       # Waits until few players are in a game (see docs/en/admin-api.md).
-      # Skipped, with a warning, until ADMIN_TOKEN and APP_URL are set.
+      # Skipped, with a warning, until APP_URL is set.
       - name: Wait until few players are in a game
         if: ${{ !inputs.force }}
         env:
-          ADMIN_TOKEN: ${{ secrets.ADMIN_TOKEN }}
           APP_URL: ${{ vars.APP_URL }}
           MAX_IN_GAME: ${{ inputs.max_in_game || vars.MAX_IN_GAME || '3' }}
         run: |
-          if [ -z "$ADMIN_TOKEN" ] || [ -z "$APP_URL" ]; then
-            echo "::warning::Not checking players in a game: set the ADMIN_TOKEN secret and the APP_URL variable of the production environment."
+          if [ -z "$APP_URL" ]; then
+            echo "::warning::Not checking players in a game: set the APP_URL variable of the production environment."
             exit 0
           fi
           case "$MAX_IN_GAME" in ''|*[!0-9]*) echo "::error::MAX_IN_GAME must be a whole number, not \"$MAX_IN_GAME\"."; exit 1 ;; esac
           for i in $(seq 1 30); do
             # The first request may wake the sleeping server (about a minute).
-            n=$(curl -fsS --retry 3 --max-time 120 -H "Authorization: Bearer $ADMIN_TOKEN" "${APP_URL%/}/api/admin/online" | jq -e .counts.inGame) || {
-              echo "::error::The admin API didn't answer: check ADMIN_TOKEN and APP_URL."
+            n=$(curl -fsS --retry 3 --max-time 120 "${APP_URL%/}/api/online" | jq -e .counts.inGame) || {
+              echo "::error::The admin API didn't answer: check APP_URL."
               exit 1
             }
             if [ "$n" -le "$MAX_IN_GAME" ]; then
