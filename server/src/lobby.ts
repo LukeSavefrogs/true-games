@@ -536,8 +536,9 @@ export class Lobby {
 
   /**
    * After a game (not in marathons), `playerId` asks for the rematch
-   * (`want`, untrusted) or takes the request back. It starts once every
-   * player in the room has asked; the computer's seats don't need to.
+   * (`want`, untrusted) or takes the request back. Once every player in
+   * the room has asked (the computer's seats don't need to), the room goes
+   * back to the lobby, where the host can change the rules and start.
    */
   rematch(playerId: PlayerId, want: unknown): string | null {
     if (this.frozen) return UPDATING;
@@ -552,7 +553,7 @@ export class Lobby {
     const error = this.unplayable(room);
     if (error) return error;
     room.rematch.add(playerId);
-    if (room.players.every((p) => room.rematch.has(p.id))) return this.begin(room);
+    if (room.players.every((p) => room.rematch.has(p.id))) this.interrupt(room);
     this.hooks.changed(room);
     return null;
   }
@@ -683,7 +684,7 @@ export class Lobby {
     return true;
   }
 
-  /** Back to the room without a result: nobody gets points. */
+  /** Back to the lobby, without a result: nobody gets points (the rotation goes on). */
   private interrupt(room: Room) {
     clearTimeout(room.deadline);
     room.deadline = undefined;

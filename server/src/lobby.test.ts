@@ -192,9 +192,13 @@ describe('games', () => {
     expect(lobby.start('b')).toBeNull();
     expect(room.status).toBe('finished');
     expect(room.view('host').rematch).toEqual(['b']);
+    // Everyone asked: back to the lobby, where the host can change the rules.
     expect(lobby.rematch('host', true)).toBeNull();
-    expect(room.status).toBe('playing');
+    expect(room.status).toBe('lobby');
+    expect(room.result).toBeNull();
     expect(room.view('host').rematch).toEqual([]);
+    expect(lobby.start('b')).toBe("Solo l'host può avviare la partita");
+    expect(lobby.start('host')).toBeNull();
     expect((room.state as TrisState).players).toEqual(['b', 'host']);
   });
 
@@ -207,7 +211,7 @@ describe('games', () => {
     expect(lobby.rematch('host', true)).toBeNull();
     expect(room.status).toBe('finished');
     expect(lobby.rematch('b', true)).toBeNull();
-    expect(room.status).toBe('playing');
+    expect(room.status).toBe('lobby');
     expect(lobby.rematch('b', true)).toBe('Nessuna partita finita');
   });
 
@@ -226,7 +230,7 @@ describe('games', () => {
     expect(room.view('host').rematch).toEqual([]);
     expect(lobby.rematch('c', true)).toBeNull();
     expect(lobby.rematch('host', true)).toBeNull();
-    expect(room.status).toBe('playing');
+    expect(room.status).toBe('lobby');
     expect(room.view('host').gone).toEqual([]);
   });
 
@@ -246,6 +250,7 @@ describe('games', () => {
     lobby.rematch('host', true);
     lobby.rematch('b', true);
     expect(room.view('host').awarded).toBeNull();
+    lobby.start('host');
   });
 
   it('applies the time limits of a game', () => {
