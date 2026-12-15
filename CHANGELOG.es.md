@@ -11,6 +11,9 @@ y este proyecto sigue el [Versionado Semántico](https://semver.org/lang/es/spec
 
 ### Añadido
 
+- **Scacchi** (ajedrez): online, en el mismo dispositivo o contra el
+  ordenador (tres niveles, sin puntos), con todas las reglas, relojes
+  Bullet, Blitz o Rápidas y la sugerencia opcional de jugadas válidas.
 - **Gioco dell'Oca** (el Juego de la Oca): de 2 a 4 jugadores online o
   en un dispositivo, o 1 contra 1 contra el ordenador, en carrera hacia
   la casilla 63 entre ocas, escaleras, pozo, cárcel y calavera.
@@ -24,6 +27,10 @@ y este proyecto sigue el [Versionado Semántico](https://semver.org/lang/es/spec
 - **Confirmación del correo**: un correo de bienvenida al registrarse con
   un enlace para confirmar la dirección; el perfil muestra si está
   confirmada.
+- **Scopa**: antes de jugar se elige la duración: quien llegue antes a 11
+  puntos (como antes), una sola mano (con los mismos puntos acaba en
+  empate) o al mejor de 3 (gana quien gane 2 manos; una mano empatada no
+  cuenta).
 - **2048**: un nuevo rompecabezas para un jugador con fichas de acuarela,
   controles por deslizamiento, flechas o WASD, deshacer jugada, un
   tutorial guiado, la partida guardada para retomar y misiones en
@@ -40,6 +47,11 @@ y este proyecto sigue el [Versionado Semántico](https://semver.org/lang/es/spec
 - **Al mejor de 3** en Briscola y Rubamazzo: antes de la partida elige una
   mano única o un duelo que gana quien gane primero 2 manos (una mano
   empatada no cuenta).
+- **Ludo**: el dado está debajo del tablero, al alcance del pulgar, y
+  muestra claramente cuándo puedes tocarlo para tirar.
+- **Farkle**: se tira tocando los dados, en lugar de un botón aparte.
+- **Actualizaciones**: una nueva versión espera, hasta 30 minutos, a que
+  haya pocos jugadores en una partida en línea.
 
 ## [0.3.0] - 2026-12-15
 

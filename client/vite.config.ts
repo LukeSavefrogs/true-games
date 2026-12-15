@@ -40,6 +40,15 @@ export default defineConfig({
       },
     }),
   ],
+  build: {
+    rollupOptions: {
+      output: {
+        // Stockfish looks for its .wasm next to its .js, with the same name: no hash (the version is in the name).
+        assetFileNames: (asset) =>
+          asset.names.some((n) => n.startsWith('stockfish-')) ? 'assets/[name][extname]' : 'assets/[name]-[hash][extname]',
+      },
+    },
+  },
   server: {
     host: true,
     port: 5173,

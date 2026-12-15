@@ -13,7 +13,7 @@ const STEP_MS = 120;
  * Pawns advance one square at a time toward their actual position; captured
  * ones go back to base after the capturing pawn has arrived.
  */
-function useSteppedTokens(target: number[][]) {
+export function useSteppedTokens(target: number[][]) {
   const [shown, setShown] = useState(target);
   const sameShape =
     shown.length === target.length && shown.every((row, i) => row.length === target[i].length);
@@ -46,18 +46,19 @@ function useSteppedTokens(target: number[][]) {
     return () => clearTimeout(id);
   }, [pending, shown, target]);
 
-  return sameShape ? shown : target;
+  return { tokens: sameShape ? shown : target, moving: pending };
 }
 
 interface Props {
   state: LudoState;
+  /** Pawn positions on screen, from `useSteppedTokens`. */
+  tokens: number[][];
   /** Movable pawns of the current player. */
   movable: number[];
   onToken: (token: number) => void;
 }
 
-export function LudoBoard({ state, movable, onToken }: Props) {
-  const tokens = useSteppedTokens(state.tokens);
+export function LudoBoard({ state, tokens, movable, onToken }: Props) {
   const turnColor = state.colors[state.turn];
 
   // Pawns on the same square: placed side by side and shrunk.

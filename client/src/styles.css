@@ -15,6 +15,7 @@
   --o: light-dark(#cc4f8c, #f4a6c9);
   --ok: light-dark(#2b9864, #8fdcae);
   --bad: light-dark(#d14343, #ff8f8f);
+  --warn: light-dark(#b45309, #fbbf5c);
   --on-accent: light-dark(#fff, #221d33);
   /* Watercolor pastels, the same in both themes: on them text is always ink. */
   --rose: #f5b3d3;
@@ -585,6 +586,13 @@ main:has(.reactions) { padding-bottom: 5rem; }
   border: 1px solid color-mix(in srgb, var(--accent) 40%, var(--line));
   background: color-mix(in srgb, var(--accent) 10%, var(--card));
 }
+/* A warning: something works worse than expected (e.g. a fallback), not an error. */
+.notice.warning {
+  display: flex; align-items: flex-start; gap: 0.55rem;
+  border-color: color-mix(in srgb, var(--warn) 55%, var(--line));
+  background: color-mix(in srgb, var(--warn) 12%, var(--card));
+}
+.notice.warning > svg { flex: none; margin-top: 0.1rem; color: var(--warn); }
 .banner {
   display: flex; flex-wrap: wrap; align-items: center; gap: 0.6rem; margin-bottom: 1rem;
   padding: 0.8rem 1rem; border-radius: var(--radius); background: var(--card);

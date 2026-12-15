@@ -11,6 +11,9 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Added
 
+- **Scacchi** (chess): online, on one device or against the computer
+  (three levels, no points), with the full rules, Bullet, Blitz or Rapid
+  clocks and optional hints for the legal moves.
 - **Gioco dell'Oca** (Game of the Goose): 2 to 4 players online or on
   one device, or 1 vs 1 against the computer, racing to square 63 past
   geese, ladders, the well, the prison and the skeleton.
@@ -21,6 +24,9 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   emails a link, valid for 30 minutes, to choose a new password.
 - **Email confirmation**: a welcome email at registration with a link to
   confirm the address; the profile shows whether it's confirmed.
+- **Scopa**: choose the game length before playing: first to 11 points
+  (as before), a single hand (equal points end in a draw) or best of 3
+  (the first to win 2 hands; a tied hand doesn't count).
 - **2048**: a new single-player puzzle with watercolor tiles, swipe,
   arrow or WASD controls, undo, a guided tutorial, a saved game to resume
   and single-player missions.
@@ -35,6 +41,11 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - **Best of 3** in Briscola and Rubamazzo: before the game choose a single
   hand or a match won by the first to win 2 hands (a tied hand doesn't
   count).
+- **Ludo**: the die sits below the board, within thumb reach, and
+  shows clearly when you can tap it to roll.
+- **Farkle**: the dice are tapped to roll, instead of a separate button.
+- **Updates**: a new version waits, up to 30 minutes, until few players
+  are in an online game.
 
 ## [0.3.0] - 2026-12-15
 
