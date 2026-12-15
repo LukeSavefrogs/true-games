@@ -87,15 +87,22 @@
 
 .oca-roll { display: flex; align-items: center; justify-content: center; gap: 0.8rem; flex-wrap: wrap; }
 .oca-dice { display: flex; gap: 0.5rem; padding: 0.35rem; border: 0; border-radius: 16px; background: none; }
+.oca-dice { transition: opacity 0.2s, filter 0.2s; }
 .oca-dice:disabled { cursor: default; opacity: 1; }
-.oca-dice.ready { cursor: pointer; background: color-mix(in srgb, var(--c) 18%, transparent); }
+/* Ready: lit up, glowing and wiggling. Someone else's turn: faded. */
+.oca-dice.ready { cursor: pointer; background: color-mix(in srgb, var(--c) 18%, transparent); animation: oca-glow 1.4s ease-out infinite; }
+.oca-dice.waiting { opacity: 0.5; filter: saturate(0.6); }
+@keyframes oca-glow {
+  0% { box-shadow: 0 0 0 0 color-mix(in srgb, var(--c) 50%, transparent); }
+  70%, 100% { box-shadow: 0 0 0 12px transparent; }
+}
 .oca-dice.ready .oca-die { animation: oca-wiggle 1.4s ease-in-out infinite; }
 .oca-dice.ready .oca-die + .oca-die { animation-delay: 0.12s; }
 .oca-dice.ready:hover .oca-die { transform: translateY(-2px); }
 @keyframes oca-wiggle { 0%, 78%, 100% { transform: rotate(0); } 84% { transform: rotate(-9deg); } 91% { transform: rotate(9deg); } }
 .oca-dice-wrap { display: flex; flex-direction: column; align-items: center; gap: 0.1rem; }
-/* A quiet hint under the dice; its room is kept so nothing moves. */
-.oca-roll-hint { font-size: 0.72rem; color: var(--muted); opacity: 0.75; }
+/* A hint under the dice; its room is kept so nothing moves. */
+.oca-roll-hint { font-size: 0.9rem; font-weight: 700; color: var(--text); }
 .oca-roll-hint.off { visibility: hidden; }
 .oca-die {
   width: 54px; height: 54px; padding: 7px; border-radius: 11px; display: grid;
@@ -117,5 +124,5 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .oca-pawn, .oca-pawn.active .oca-pawn-shape, .oca-die.rolling, .oca-dice.ready .oca-die { animation: none; transition: none; }
+  .oca-pawn, .oca-pawn.active .oca-pawn-shape, .oca-die.rolling, .oca-dice.ready, .oca-dice.ready .oca-die { animation: none; transition: none; }
 }
