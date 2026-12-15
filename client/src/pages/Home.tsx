@@ -1,7 +1,8 @@
 import type { MessageDescriptor } from '@lingui/core';
-import { t, ph, msg } from '@lingui/core/macro';
+import { t, ph, msg, plural } from '@lingui/core/macro';
 
-import { Star, Trophy } from 'lucide-react';
+import { playerCounts } from '@veroplay/shared';
+import { Search, Star, Trophy, Users } from 'lucide-react';
 import { useEffect, useState } from 'react';
 import { Link } from 'react-router';
 import soonArt from '../assets/games/soon.webp';
@@ -20,8 +21,21 @@ const SORTS: { value: Sort; label: MessageDescriptor }[] = [
   { value: 'played', label: msg`Più giocati` },
 ];
 
-// Kept while navigating, back to "Più recenti" when the site is opened again.
+// Kept while navigating, reset when the site is opened again.
 let lastSort: Sort = 'recent';
+let lastPlayers: number | null = null;
+let lastQuery = '';
+
+/** Lowercase, without accents: "Società" matches "societa". */
+const fold = (text: string) =>
+  text
+    .normalize('NFD')
+    .replace(/\p{M}/gu, '')
+    .toLowerCase()
+    .trim();
+
+/** Every number of players some game supports, for the filter. */
+const PLAYER_COUNTS = [...new Set(gameList.flatMap((g) => playerCounts(g.id)))].sort((a, b) => a - b);
 
 const byRecent = (a: GameUi, b: GameUi) => Date.parse(b.addedAt) - Date.parse(a.addedAt);
 const byName = (a: GameUi, b: GameUi) => tr(a.name).localeCompare(tr(b.name), locale());
@@ -47,13 +61,32 @@ export function Home() {
   }, []);
   const prefs = useCatalogPrefs();
   const [sort, setSort] = useState(lastSort);
+  const [players, setPlayers] = useState(lastPlayers);
+  const [query, setQuery] = useState(lastQuery);
   const [error, setError] = useState<string | null>(null);
   const favorites = prefs?.favorites ?? [];
-  const games = sortGames(gameList, sort, favorites, prefs?.plays ?? {});
+  const search = fold(query);
+  const filtering = players !== null || search !== '';
+  const games = sortGames(
+    gameList.filter(
+      (g) => (players === null || playerCounts(g.id).includes(players)) && fold(tr(g.name)).includes(search),
+    ),
+    sort,
+    favorites,
+    prefs?.plays ?? {},
+  );
 
   const changeSort = (s: Sort) => {
     lastSort = s;
     setSort(s);
+  };
+  const changePlayers = (n: number | null) => {
+    lastPlayers = n;
+    setPlayers(n);
+  };
+  const changeQuery = (q: string) => {
+    lastQuery = q;
+    setQuery(q);
   };
 
   const star = async (id: string) => {
@@ -73,7 +106,61 @@ export function Home() {
           <Trophy size={16} /> {t`Maratona`}
         </Link>
       </div>
+      <div className="catalog-filters">
+        <label className="catalog-search">
+          <Search size={18} aria-hidden />
+          <input
+            type="search"
+            autoComplete="off"
+            enterKeyHint="search"
+            aria-label={t`Cerca un gioco`}
+            placeholder={t`Cerca un gioco`}
+            value={query}
+            onChange={(e) => changeQuery(e.target.value)}
+          />
+        </label>
+        <div className="player-filter">
+          <Users size={18} className="muted" aria-hidden />
+          <div className="segmented" role="group" aria-label={t`Numero di giocatori`}>
+            <button
+              type="button"
+              className={players === null ? 'active' : ''}
+              aria-pressed={players === null}
+              onClick={() => changePlayers(null)}
+            >
+              {t`Tutti`}
+            </button>
+            {PLAYER_COUNTS.map((n) => (
+              <button
+                key={n}
+                type="button"
+                className={players === n ? 'active' : ''}
+                aria-pressed={players === n}
+                aria-label={plural(n, { one: '# giocatore', other: '# giocatori' })}
+                onClick={() => changePlayers(n)}
+              >
+                {n}
+              </button>
+            ))}
+          </div>
+        </div>
+      </div>
       {error && <p className="error">{error}</p>}
+      {games.length === 0 && (
+        <div className="catalog-empty">
+          <p className="muted">{t`Nessun gioco trovato.`}</p>
+          <button
+            type="button"
+            className="pill-link"
+            onClick={() => {
+              changeQuery('');
+              changePlayers(null);
+            }}
+          >
+            {t`Mostra tutti i giochi`}
+          </button>
+        </div>
+      )}
       <div className="game-grid">
         {games.map((g) => {
           const starred = favorites.includes(g.id);
@@ -102,11 +189,13 @@ export function Home() {
             </div>
           );
         })}
-        <div className="game-card soon">
-          <img className="game-art" src={soonArt} alt="" loading="lazy" />
-          <strong>{t`Prossimamente`}</strong>
-          <small className="muted">{t`Altri giochi in arrivo`}</small>
-        </div>
+        {!filtering && (
+          <div className="game-card soon">
+            <img className="game-art" src={soonArt} alt="" loading="lazy" />
+            <strong>{t`Prossimamente`}</strong>
+            <small className="muted">{t`Altri giochi in arrivo`}</small>
+          </div>
+        )}
       </div>
     </>
   );
