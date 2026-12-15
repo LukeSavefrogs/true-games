@@ -23,7 +23,8 @@ import {
   verifyEmail,
   sessionUser,
 } from './db';
-import { mailEnabled, resetMail, sendMail, welcomeMail } from './mail';
+import { resetMail, welcomeMail } from './mail';
+import { mailEnabled, sendMail } from './mailer';
 import { DB_RETRIES, withRetry } from './retry';
 
 /*

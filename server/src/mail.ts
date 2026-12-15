@@ -2,68 +2,7 @@ import { readdirSync, readFileSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 import { DEFAULT_LANG, LANGS, type Lang } from '@veroplay/shared';
 import Handlebars from 'handlebars';
-
-/*
- * Outgoing email, through a provider's HTTP API: Render's free plan blocks
- * SMTP. The provider is picked by which key is set:
- * - BREVO_API_KEY  → Brevo (a verified sender address is enough)
- * - RESEND_API_KEY → Resend (needs a verified domain)
- * Without a key (development, PR previews) emails are only logged.
- * MAIL_FROM is the sender address, MAIL_FROM_NAME its name (default TRUESAVE).
- */
-
-export interface Mail {
-  to: string;
-  subject: string;
-  text: string;
-  html: string;
-}
-
-const FROM = process.env.MAIL_FROM ?? '';
-const FROM_NAME = process.env.MAIL_FROM_NAME || 'TRUESAVE';
-const BREVO_KEY = process.env.BREVO_API_KEY;
-const RESEND_KEY = process.env.RESEND_API_KEY;
-
-/** True when emails really leave the server (otherwise they are only logged). */
-export const mailEnabled = !!FROM && !!(BREVO_KEY || RESEND_KEY);
-
-if ((BREVO_KEY || RESEND_KEY) && !FROM) console.warn('Email: MAIL_FROM is not set, emails are only logged');
-
-async function post(url: string, headers: Record<string, string>, body: object) {
-  const res = await fetch(url, {
-    method: 'POST',
-    headers: { 'content-type': 'application/json', accept: 'application/json', ...headers },
-    body: JSON.stringify(body),
-    signal: AbortSignal.timeout(10_000),
-  });
-  if (!res.ok) throw new Error(`${url} answered ${res.status}: ${(await res.text()).slice(0, 300)}`);
-}
-
-export async function sendMail(mail: Mail) {
-  if (!mailEnabled) {
-    console.log(`Email (not sent) to ${mail.to}: ${mail.subject}\n${mail.text}`);
-    return;
-  }
-  if (BREVO_KEY) {
-    await post(
-      'https://api.brevo.com/v3/smtp/email',
-      { 'api-key': BREVO_KEY },
-      {
-        sender: { name: FROM_NAME, email: FROM },
-        to: [{ email: mail.to }],
-        subject: mail.subject,
-        textContent: mail.text,
-        htmlContent: mail.html,
-      },
-    );
-  } else {
-    await post(
-      'https://api.resend.com/emails',
-      { authorization: `Bearer ${RESEND_KEY}` },
-      { from: `${FROM_NAME} <${FROM}>`, to: [mail.to], subject: mail.subject, text: mail.text, html: mail.html },
-    );
-  }
-}
+import type { Mail } from './mailer';
 
 // --- Templates ---
 
