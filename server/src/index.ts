@@ -6,7 +6,7 @@ import { fileURLToPath } from 'node:url';
 import express from 'express';
 import { Server } from 'socket.io';
 import { checkSoloResult, isCatalogGameId, msg, SOLO_BATCH, SOLO_RESULT_GAMES, SOLO_RULES, type SoloResultGameId, type SoloResult, type Ack, type ClientToServer, type FriendsView, type PlayerLook, type ServerToClient } from '@veroplay/shared';
-import { adminRouter } from './admin';
+import { adminRouter, onlineRouter } from './admin';
 import { authRouter, guestId, isValidToken, limiter, onSessionsRevoked, resolvePlayer } from './auth';
 import { ENVIRONMENT } from './env';
 import {
@@ -56,7 +56,9 @@ app.get('/health', (_req, res) => {
 });
 
 app.use('/api/auth', authRouter);
-// Players online, for the maintainers (see docs/en/admin-api.md).
+// How many players are online, for anyone; who they are, for the maintainers
+// only (see docs/en/admin-api.md).
+app.use('/api/online', onlineRouter(() => presence.list()));
 app.use(
   '/api/admin',
   adminRouter(process.env.ADMIN_TOKEN, {

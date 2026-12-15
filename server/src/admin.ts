@@ -27,6 +27,26 @@ export interface OnlineUser {
   gameId: string | null;
 }
 
+/** How many players are online and in a game: nothing that names them. */
+export function onlineCounts(players: readonly { status: Presence }[]) {
+  const online = players.filter((p) => p.status !== 'offline');
+  const playing = online.filter((p) => p.status === 'playing').length;
+  const playingLocal = online.filter((p) => p.status === 'playingLocal').length;
+  return { online: online.length, inGame: playing + playingLocal, playing, playingLocal };
+}
+
+/**
+ * Public counts of the players online, with no names or ids: safe without
+ * a token, e.g. for the deploy workflow.
+ */
+export function onlineRouter(players: OnlineSource['players']) {
+  const router = express.Router();
+  router.get('/', (_req, res) => {
+    res.set('Cache-Control', 'no-store').json({ ok: true, counts: onlineCounts(players()) });
+  });
+  return router;
+}
+
 const sha256 = (value: string) => createHash('sha256').update(value).digest();
 
 /**
@@ -82,12 +102,7 @@ export function adminRouter(token: string | undefined, source: OnlineSource) {
     });
     res.json({
       ok: true,
-      counts: {
-        online: all.length,
-        inGame: all.filter((p) => inGame(p.status)).length,
-        playing: all.filter((p) => p.status === 'playing').length,
-        playingLocal: all.filter((p) => p.status === 'playingLocal').length,
-      },
+      counts: onlineCounts(all),
       users,
     });
   });

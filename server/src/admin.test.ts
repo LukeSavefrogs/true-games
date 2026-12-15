@@ -2,7 +2,7 @@ import type { AddressInfo } from 'node:net';
 import express from 'express';
 import { afterAll, beforeAll, describe, expect, it } from 'vitest';
 import type { Presence } from '@veroplay/shared';
-import { adminRouter, type OnlineSource, type OnlineUser } from './admin';
+import { adminRouter, onlineRouter, type OnlineSource, type OnlineUser } from './admin';
 
 interface Body {
   counts: Record<string, number>;
@@ -31,13 +31,14 @@ const source: OnlineSource = {
 const servers: ReturnType<express.Express['listen']>[] = [];
 async function start(token: string | undefined) {
   const app = express();
+  app.use('/api/online', onlineRouter(source.players));
   app.use('/api/admin', adminRouter(token, source));
   const server = app.listen(0);
   servers.push(server);
   await new Promise((resolve) => server.once('listening', resolve));
   const { port } = server.address() as AddressInfo;
   return (path: string, auth?: string) =>
-    fetch(`http://127.0.0.1:${port}/api/admin${path}`, { headers: auth ? { Authorization: auth } : {} });
+    fetch(`http://127.0.0.1:${port}${path.startsWith('/api/') ? '' : '/api/admin'}${path}`, { headers: auth ? { Authorization: auth } : {} });
 }
 
 let get: Awaited<ReturnType<typeof start>>;
@@ -45,6 +46,15 @@ beforeAll(async () => {
   get = await start(TOKEN);
 });
 afterAll(() => servers.forEach((s) => s.close()));
+
+describe('public counts', () => {
+  it('answers with the counts only, without a token', async () => {
+    const res = await get('/api/online');
+    expect(res.status).toBe(200);
+    expect(res.headers.get('cache-control')).toBe('no-store');
+    expect(await res.json()).toEqual({ ok: true, counts: { online: 4, inGame: 3, playing: 2, playingLocal: 1 } });
+  });
+});
 
 describe('admin API', () => {
   it('lists the players online with the counts', async () => {
