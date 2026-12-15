@@ -16,6 +16,8 @@ e questo progetto segue il [Versionamento Semantico](https://semver.org/lang/it/
   turno facoltativo. Online il computer può occupare i posti liberi
   (senza punti).
 
+## [0.4.1] - 2026-12-15
+
 ### Modificato
 
 - **Pagine di errore**: "pagina non trovata", gioco, modalità o stanza
@@ -267,7 +269,8 @@ e questo progetto segue il [Versionamento Semantico](https://semver.org/lang/it/
 - **Rubamazzo**: il layout non salta più quando la mano o il tavolo si
   svuotano.
 
-[unreleased]: https://github.com/LukeSavefrogs/true-games/compare/v0.4.0...HEAD
+[unreleased]: https://github.com/LukeSavefrogs/true-games/compare/v0.4.1...HEAD
+[0.4.1]: https://github.com/LukeSavefrogs/true-games/compare/v0.4.0...v0.4.1
 [0.4.0]: https://github.com/LukeSavefrogs/true-games/compare/v0.3.0...v0.4.0
 [0.3.0]: https://github.com/LukeSavefrogs/true-games/compare/v0.2.0...v0.3.0
 [0.2.0]: https://github.com/LukeSavefrogs/true-games/compare/v0.1.0...v0.2.0
