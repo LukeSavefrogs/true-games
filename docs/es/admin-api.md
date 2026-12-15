@@ -48,21 +48,16 @@ Un jugador con varias pestañas o dispositivos cuenta una vez. Los datos están 
 
 ## Aplazar un deploy mientras se juega
 
-El workflow de deploy (`.github/workflows/deploy.yml`) todavía no usa esta API. Una forma de hacerlo, antes del paso que llama al deploy hook:
+Antes de llamar al deploy hook, el workflow de deploy (`.github/workflows/deploy.yml`) pregunta a esta API cuántos jugadores están en una partida (`counts.inGame`). Por encima del umbral vuelve a comprobar cada minuto; cuando están en el umbral o por debajo, hace el deploy. Tras 30 minutos se rinde y falla: vuelve a lanzarlo más tarde, o con **force**.
 
-```yaml
-      - name: Wait until few players are in a game
-        env:
-          ADMIN_TOKEN: ${{ secrets.ADMIN_TOKEN }}
-          URL: https://<tu-host>/api/admin/online
-          MAX_IN_GAME: 3
-        run: |
-          for i in $(seq 1 30); do
-            n=$(curl -fsS --retry 3 -H "Authorization: Bearer $ADMIN_TOKEN" "$URL" | jq .counts.inGame)
-            [ "$n" -le "$MAX_IN_GAME" ] && exit 0
-            echo "$n players in a game, waiting..."; sleep 60
-          done
-          echo "::error::Still $n players in a game after 30 minutes"; exit 1
-```
+Configuración, en el environment `production` del repositorio (Settings → Environments → production):
+
+| Nombre | Tipo | Valor |
+| --- | --- | --- |
+| `ADMIN_TOKEN` | secret | el mismo token definido en el servidor |
+| `APP_URL` | variable | la dirección del sitio, p. ej. `https://truesave.onrender.com` |
+| `MAX_IN_GAME` | variable | máximo de jugadores en una partida para hacer el deploy (opcional, por defecto `3`) |
+
+Mientras `ADMIN_TOKEN` y `APP_URL` no estén definidos, el control se omite con un aviso y los deploys van como antes. Si la API no responde (token o dirección erróneos) el deploy falla. Al lanzar el workflow a mano (Actions → Deploy → **Run workflow**) también están **force**, para hacer el deploy enseguida, y **max_in_game**, un umbral solo para esa vez.
 
 Las partidas ya sobreviven a un deploy (consulta [Deploy](../../README.es.md#deploy-en-render)), así que el control solo ahorra a los jugadores la breve pausa de "actualización del servidor".

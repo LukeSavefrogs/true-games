@@ -48,21 +48,16 @@ Un giocatore con più schede o dispositivi conta una volta. I dati stanno nella 
 
 ## Rimandare un deploy mentre si gioca
 
-Il workflow di deploy (`.github/workflows/deploy.yml`) non usa ancora questa API. Un modo per farlo, prima del passo che chiama il deploy hook:
+Prima di chiamare il deploy hook, il workflow di deploy (`.github/workflows/deploy.yml`) chiede a questa API quanti giocatori sono in partita (`counts.inGame`). Sopra la soglia ricontrolla ogni minuto; quando sono pari o sotto, fa il deploy. Dopo 30 minuti rinuncia e fallisce: rilancialo più tardi, o con **force**.
 
-```yaml
-      - name: Wait until few players are in a game
-        env:
-          ADMIN_TOKEN: ${{ secrets.ADMIN_TOKEN }}
-          URL: https://<tuo-host>/api/admin/online
-          MAX_IN_GAME: 3
-        run: |
-          for i in $(seq 1 30); do
-            n=$(curl -fsS --retry 3 -H "Authorization: Bearer $ADMIN_TOKEN" "$URL" | jq .counts.inGame)
-            [ "$n" -le "$MAX_IN_GAME" ] && exit 0
-            echo "$n players in a game, waiting..."; sleep 60
-          done
-          echo "::error::Still $n players in a game after 30 minutes"; exit 1
-```
+Configurazione, nell'environment `production` del repository (Settings → Environments → production):
+
+| Nome | Tipo | Valore |
+| --- | --- | --- |
+| `ADMIN_TOKEN` | secret | lo stesso token impostato sul server |
+| `APP_URL` | variable | l'indirizzo del sito, es. `https://truesave.onrender.com` |
+| `MAX_IN_GAME` | variable | massimo di giocatori in partita per fare il deploy (facoltativo, predefinito `3`) |
+
+Finché `ADMIN_TOKEN` e `APP_URL` non sono impostati il controllo viene saltato con un avviso, e i deploy vanno come prima. Se l'API non risponde (token o indirizzo sbagliati) il deploy fallisce. Lanciando il workflow a mano (Actions → Deploy → **Run workflow**) ci sono anche **force**, per fare subito il deploy, e **max_in_game**, una soglia solo per quella volta.
 
 Le partite sopravvivono già a un deploy (vedi [Deploy](../../README.it.md#deploy-su-render)), quindi il controllo risparmia ai giocatori solo la breve pausa "aggiornamento del server".

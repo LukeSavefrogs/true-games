@@ -48,21 +48,16 @@ A player with several tabs or devices counts once. The data is in the server's m
 
 ## Holding a deploy while people play
 
-The deploy workflow (`.github/workflows/deploy.yml`) doesn't use this API yet. One way to do it, before the step that calls the deploy hook:
+Before calling the deploy hook, the deploy workflow (`.github/workflows/deploy.yml`) asks this API how many players are in a game (`counts.inGame`). Above the threshold it checks again every minute; once they are at or below it, it deploys. After 30 minutes it gives up and fails: run it again later, or with **force**.
 
-```yaml
-      - name: Wait until few players are in a game
-        env:
-          ADMIN_TOKEN: ${{ secrets.ADMIN_TOKEN }}
-          URL: https://<your-host>/api/admin/online
-          MAX_IN_GAME: 3
-        run: |
-          for i in $(seq 1 30); do
-            n=$(curl -fsS --retry 3 -H "Authorization: Bearer $ADMIN_TOKEN" "$URL" | jq .counts.inGame)
-            [ "$n" -le "$MAX_IN_GAME" ] && exit 0
-            echo "$n players in a game, waiting..."; sleep 60
-          done
-          echo "::error::Still $n players in a game after 30 minutes"; exit 1
-```
+Setup, in the `production` environment of the repository (Settings → Environments → production):
 
-Games already survive a deploy (see [Deploy](../../README.md#deploy-on-render)), so the gate only spares players the short "server update" pause.
+| Name | Kind | Value |
+| --- | --- | --- |
+| `ADMIN_TOKEN` | secret | the same token set on the server |
+| `APP_URL` | variable | the site's address, e.g. `https://truesave.onrender.com` |
+| `MAX_IN_GAME` | variable | most players in a game to deploy (optional, default `3`) |
+
+Until `ADMIN_TOKEN` and `APP_URL` are set the check is skipped with a warning, and deploys go as before. If the API doesn't answer (wrong token or address) the deploy fails. Running the workflow by hand (Actions → Deploy → **Run workflow**) also offers **force**, to deploy at once, and **max_in_game**, a threshold for that run only.
+
+Games already survive a deploy (see [Deploy](../../README.md#deploy-on-render)), so the check only spares players the short "server update" pause.

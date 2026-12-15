@@ -238,4 +238,4 @@ Ogni pull request ha un'anteprima su Render con un database SQLite temporaneo (`
 
 La variabile `ENVIRONMENT` vale `production` (default) o `preview`. Le anteprime delle pull request sono sempre `preview`, anche se ereditano `ENVIRONMENT=production` dal servizio principale: il server lo deduce da `IS_PULL_REQUEST=true`, che Render imposta su di esse. Nel codice si legge da `server/src/env.ts`.
 
-Con `ADMIN_TOKEN` impostato (almeno 24 caratteri) il server risponde a `GET /api/admin/online`, i giocatori online, anche solo quelli in partita (`?inGame=true`), con il token come `Authorization: Bearer`: vedi [API di amministrazione](docs/it/admin-api.md), che mostra anche come rimandare un deploy mentre molti giocano.
+Con `ADMIN_TOKEN` impostato (almeno 24 caratteri) il server risponde a `GET /api/admin/online`, i giocatori online, anche solo quelli in partita (`?inGame=true`), con il token come `Authorization: Bearer`: vedi [API di amministrazione](docs/it/admin-api.md), che il workflow di deploy usa per aspettare, fino a 30 minuti, che in partita ci siano al massimo `MAX_IN_GAME` giocatori (predefinito 3).

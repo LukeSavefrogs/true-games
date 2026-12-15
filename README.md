@@ -238,4 +238,4 @@ Every pull request has a preview on Render with a temporary SQLite database (`/t
 
 The `ENVIRONMENT` variable is `production` (default) or `preview`. Pull request previews are always `preview`, even if they inherit `ENVIRONMENT=production` from the main service: the server infers it from `IS_PULL_REQUEST=true`, which Render sets on them. In the code it's read from `server/src/env.ts`.
 
-With `ADMIN_TOKEN` set (at least 24 characters) the server answers `GET /api/admin/online`, the players online, also only those in a game (`?inGame=true`), with the token as `Authorization: Bearer`: see [Admin API](docs/en/admin-api.md), which also shows how to hold a deploy while many people play.
+With `ADMIN_TOKEN` set (at least 24 characters) the server answers `GET /api/admin/online`, the players online, also only those in a game (`?inGame=true`), with the token as `Authorization: Bearer`: see [Admin API](docs/en/admin-api.md), which the deploy workflow uses to wait, up to 30 minutes, until at most `MAX_IN_GAME` players (default 3) are in a game.
