@@ -6,7 +6,7 @@ import { fileURLToPath } from 'node:url';
 import express from 'express';
 import { Server } from 'socket.io';
 import { checkSoloResult, isCatalogGameId, msg, SOLO_BATCH, SOLO_RESULT_GAMES, SOLO_RULES, type SoloResultGameId, type SoloResult, type Ack, type ClientToServer, type FriendsView, type PlayerLook, type ServerToClient } from '@veroplay/shared';
-import { adminRouter, onlineRouter } from './admin';
+import { onlineRouter } from './online';
 import { authRouter, guestId, isValidToken, limiter, onSessionsRevoked, resolvePlayer } from './auth';
 import { ENVIRONMENT } from './env';
 import {
@@ -56,20 +56,8 @@ app.get('/health', (_req, res) => {
 });
 
 app.use('/api/auth', authRouter);
-// How many players are online, for anyone; who they are, for the maintainers
-// only (see docs/en/admin-api.md).
+// How many players are online and in a game, with no names (see docs/en/online-players.md).
 app.use('/api/online', onlineRouter({ players: () => presence.list(), usernames }));
-app.use(
-  '/api/admin',
-  adminRouter(process.env.ADMIN_TOKEN, {
-    players: () => presence.list(),
-    room: (id) => {
-      const room = lobby.roomOf(id);
-      return room ? { gameId: room.gameId, name: room.player(id)?.name ?? '' } : null;
-    },
-    usernames,
-  }),
-);
 
 // In production the server also serves the built PWA.
 const dist = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../../client/dist');
