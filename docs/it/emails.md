@@ -25,7 +25,8 @@ Avviando il server senza Docker e senza variabili `MAIL_*`, le email vengono sol
 
 | Variabile | Significato |
 | --- | --- |
-| `MAIL_PROVIDER` | `log` (predefinito), `smtp`, `brevo`, `resend`, `mailjet`, `sendgrid` o `postmark` |
+| `MAIL_PROVIDER` | `log` (predefinito), `smtp`, `http`, `brevo`, `resend`, `mailjet`, `sendgrid` o `postmark` |
+| `MAIL_API_URL` | Indirizzo a cui `http` invia l'email |
 | `MAIL_API_KEY` | Chiave API dei provider HTTP (Mailjet: `<api key>:<secret key>`) |
 | `MAIL_SMTP_URL` | Server SMTP per `smtp`, es. `smtps://utente:password@smtp.example.com:465` |
 | `MAIL_FROM` | Indirizzo del mittente (verificato sul provider) |
@@ -33,6 +34,20 @@ Avviando il server senza Docker e senza variabili `MAIL_*`, le email vengono sol
 | `MAIL_APP_URL` | Indirizzo del sito usato nei link, es. `https://truesave.onrender.com`; senza, nessuna email viene inviata |
 
 Il provider si cambia senza toccare il codice (`server/src/mailer.ts`). Un provider a cui mancano le impostazioni ripiega su `log`, con un avviso nel log. `smtp` passa da [Nodemailer](https://nodemailer.com); gli altri provider sono chiamati direttamente tramite la loro API HTTP.
+
+Con `MAIL_PROVIDER=http` il server invia ogni email con un POST a `MAIL_API_URL` (un tuo servizio, un webhook, una funzione serverless...), con `MAIL_API_KEY`, se c'è, come `Authorization: Bearer <chiave>`, e questo corpo JSON:
+
+```json
+{
+  "from": { "email": "noreply@example.com", "name": "TRUESAVE" },
+  "to": "giocatore@example.com",
+  "subject": "…",
+  "text": "…",
+  "html": "…"
+}
+```
+
+Qualsiasi risposta 2xx vale come inviata; altrimenti l'errore finisce nel log.
 
 ## Produzione e anteprime delle PR (Render)
 

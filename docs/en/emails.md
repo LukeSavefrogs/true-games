@@ -25,7 +25,8 @@ Running the server without Docker, with no `MAIL_*` variables, emails are only p
 
 | Variable | Meaning |
 | --- | --- |
-| `MAIL_PROVIDER` | `log` (default), `smtp`, `brevo`, `resend`, `mailjet`, `sendgrid` or `postmark` |
+| `MAIL_PROVIDER` | `log` (default), `smtp`, `http`, `brevo`, `resend`, `mailjet`, `sendgrid` or `postmark` |
+| `MAIL_API_URL` | Address the email is posted to with `http` |
 | `MAIL_API_KEY` | API key of the HTTP providers (Mailjet: `<api key>:<secret key>`) |
 | `MAIL_SMTP_URL` | SMTP server for `smtp`, e.g. `smtps://user:password@smtp.example.com:465` |
 | `MAIL_FROM` | Sender address (must be verified on the provider) |
@@ -33,6 +34,20 @@ Running the server without Docker, with no `MAIL_*` variables, emails are only p
 | `MAIL_APP_URL` | Site address used in the links, e.g. `https://truesave.onrender.com`; without it no email is sent |
 
 The provider changes with no code changes (`server/src/mailer.ts`). A provider missing its settings falls back to `log`, with a warning in the log. `smtp` goes through [Nodemailer](https://nodemailer.com); the other providers are called directly through their HTTP API.
+
+With `MAIL_PROVIDER=http` the server sends each email with a POST to `MAIL_API_URL` (your own service, a webhook, a serverless function...), with `MAIL_API_KEY`, if set, as `Authorization: Bearer <key>`, and this JSON body:
+
+```json
+{
+  "from": { "email": "noreply@example.com", "name": "TRUESAVE" },
+  "to": "player@example.com",
+  "subject": "…",
+  "text": "…",
+  "html": "…"
+}
+```
+
+Any 2xx answer counts as sent; otherwise the error is logged.
 
 ## Production and PR previews (Render)
 
