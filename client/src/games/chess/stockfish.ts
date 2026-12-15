@@ -100,16 +100,19 @@ class Stockfish {
 }
 
 let engine: Stockfish | null = null;
+/** After Stockfish fails to start, how long the computer plays random moves before trying again. */
+const RETRY_MS = 2 * 60_000;
 /**
- * Stockfish failed to start: random moves from then on, so the game doesn't
- * wait at every move. It is tried again once the device is back online.
+ * When Stockfish last failed to start: until RETRY_MS later the computer
+ * plays random moves, so the game doesn't wait at every move. It is tried
+ * again sooner once the device is back online.
  */
-let failed = false;
-addEventListener('online', () => (failed = false));
+let failedAt: number | null = null;
+globalThis.addEventListener?.('online', () => (failedAt = null));
+const failedRecently = () => failedAt !== null && Date.now() - failedAt < RETRY_MS;
 
 /** Whether the next move waits for Stockfish to download and start (it isn't running, nor known to fail). */
-export const stockfishLoading = () => !failed && !engine?.started;
-
+export const stockfishLoading = () => !failedRecently() && !engine?.started;
 
 /**
  * The computer's move in the position `fen`. If Stockfish can't run (an old
@@ -117,19 +120,21 @@ export const stockfishLoading = () => !failed && !engine?.started;
  * game goes on.
  */
 export async function stockfishMove(fen: string, level: ChessLevel): Promise<EngineMove> {
-  try {
-    if (failed) throw new Error('Stockfish failed to start before');
-    engine ??= new Stockfish();
-    const { skill, ms } = STOCKFISH_LEVELS[level];
-    const best = await engine.bestMove(fen, skill, ms);
-    if (/^[a-h][1-8][a-h][1-8][qrbn]?$/.test(best)) {
-      return { from: chessCell(best.slice(0, 2)), to: chessCell(best.slice(2, 4)), ...(best[4] ? { promo: best[4] as ChessPromotion } : {}) };
+  if (!failedRecently()) {
+    const current = (engine ??= new Stockfish());
+    try {
+      const { skill, ms } = STOCKFISH_LEVELS[level];
+      const best = await current.bestMove(fen, skill, ms);
+      if (/^[a-h][1-8][a-h][1-8][qrbn]?$/.test(best)) {
+        return { from: chessCell(best.slice(0, 2)), to: chessCell(best.slice(2, 4)), ...(best[4] ? { promo: best[4] as ChessPromotion } : {}) };
+      }
+    } catch (e) {
+      console.warn('Stockfish unavailable, playing a random move', e);
+      // A failed start waits before the next try; a slow move just gets a fresh engine next time.
+      if (!current.started) failedAt = Date.now();
+      current.terminate();
+      if (engine === current) engine = null;
     }
-  } catch (e) {
-    console.warn('Stockfish unavailable, playing a random move', e);
-    failed = true;
-    engine?.terminate();
-    engine = null;
   }
   const legal = chessMoves({ fen });
   const { from, to, promo } = legal[Math.floor(Math.random() * legal.length)];
