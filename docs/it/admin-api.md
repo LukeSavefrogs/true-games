@@ -7,10 +7,18 @@ Endpoint HTTP di sola lettura per vedere chi sta giocando, ad esempio prima di u
 Solo quanti giocatori sono online, senza nomi né id, quindi non serve il token ed è sempre attivo:
 
 ```json
-{ "ok": true, "counts": { "online": 4, "inGame": 3, "playing": 2, "playingLocal": 1 } }
+{
+  "ok": true,
+  "counts": {
+    "online": { "total": 4, "accounts": 2, "guests": 2 },
+    "inGame": { "total": 3, "accounts": 2, "guests": 1 },
+    "playing": 2,
+    "playingLocal": 1
+  }
+}
 ```
 
-`inGame` è `playing` (stanze online in gioco) più `playingLocal` (partite sul dispositivo). Lo legge il workflow di deploy (vedi sotto).
+`online` conta tutti i collegati e `inGame` quelli in partita, ciascuno come totale diviso tra `accounts` (autenticati) e `guests` (ospiti); `inGame.total` è `playing` (stanze online in gioco) più `playingLocal` (partite sul dispositivo). Se il database non risponde, `accounts` e `guests` sono `null` ma i totali restano giusti. I conteggi si ricalcolano al massimo ogni 5 secondi. Il workflow di deploy legge `inGame.total` (vedi sotto).
 
 ## Configurazione
 
@@ -39,7 +47,7 @@ I conteggi sono sempre di tutti quelli online, qualunque sia il filtro.
 ```json
 {
   "ok": true,
-  "counts": { "online": 4, "inGame": 3, "playing": 2, "playingLocal": 1 },
+  "counts": { "online": { "total": 4, "accounts": 2, "guests": 2 }, "inGame": { "total": 3, "accounts": 2, "guests": 1 }, "playing": 2, "playingLocal": 1 },
   "users": [
     { "id": "u_8f…", "name": "Anna", "account": true, "status": "playing", "gameId": "scopa" },
     { "id": "3fa9…", "name": "Ospite", "account": false, "status": "playing", "gameId": "scopa" },
@@ -58,7 +66,7 @@ Un giocatore con più schede o dispositivi conta una volta. I dati stanno nella 
 
 ## Rimandare un deploy mentre si gioca
 
-Prima di chiamare il deploy hook, il workflow di deploy (`.github/workflows/deploy.yml`) chiede a `GET /api/online` quanti giocatori sono in partita (`counts.inGame`). Sopra la soglia ricontrolla ogni minuto; quando sono pari o sotto, fa il deploy. Dopo 30 minuti rinuncia e fallisce: rilancialo più tardi, o con **force**.
+Prima di chiamare il deploy hook, il workflow di deploy (`.github/workflows/deploy.yml`) chiede a `GET /api/online` quanti giocatori sono in partita (`counts.inGame.total`). Sopra la soglia ricontrolla ogni minuto; quando sono pari o sotto, fa il deploy. Dopo 30 minuti rinuncia e fallisce: rilancialo più tardi, o con **force**.
 
 Configurazione, nell'environment `production` del repository (Settings → Environments → production):
 

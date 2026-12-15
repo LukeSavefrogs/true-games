@@ -7,10 +7,18 @@ Endpoints HTTP de solo lectura para ver quién está jugando, por ejemplo antes 
 Solo cuántos jugadores están en línea, sin nombres ni ids, así que no necesita token y está siempre activo:
 
 ```json
-{ "ok": true, "counts": { "online": 4, "inGame": 3, "playing": 2, "playingLocal": 1 } }
+{
+  "ok": true,
+  "counts": {
+    "online": { "total": 4, "accounts": 2, "guests": 2 },
+    "inGame": { "total": 3, "accounts": 2, "guests": 1 },
+    "playing": 2,
+    "playingLocal": 1
+  }
+}
 ```
 
-`inGame` es `playing` (salas en línea en juego) más `playingLocal` (partidas en el dispositivo). Lo lee el workflow de deploy (ver más abajo).
+`online` cuenta a todos los conectados e `inGame` a los que están en una partida, cada uno como total dividido entre `accounts` (con sesión iniciada) y `guests` (invitados); `inGame.total` es `playing` (salas en línea en juego) más `playingLocal` (partidas en el dispositivo). Si la base de datos no responde, `accounts` y `guests` son `null` pero los totales siguen siendo correctos. Los recuentos se recalculan como mucho cada 5 segundos. El workflow de deploy lee `inGame.total` (ver más abajo).
 
 ## Configuración
 
@@ -39,7 +47,7 @@ Los recuentos son siempre de todos los que están en línea, sea cual sea el fil
 ```json
 {
   "ok": true,
-  "counts": { "online": 4, "inGame": 3, "playing": 2, "playingLocal": 1 },
+  "counts": { "online": { "total": 4, "accounts": 2, "guests": 2 }, "inGame": { "total": 3, "accounts": 2, "guests": 1 }, "playing": 2, "playingLocal": 1 },
   "users": [
     { "id": "u_8f…", "name": "Anna", "account": true, "status": "playing", "gameId": "scopa" },
     { "id": "3fa9…", "name": "Ospite", "account": false, "status": "playing", "gameId": "scopa" },
@@ -58,7 +66,7 @@ Un jugador con varias pestañas o dispositivos cuenta una vez. Los datos están 
 
 ## Aplazar un deploy mientras se juega
 
-Antes de llamar al deploy hook, el workflow de deploy (`.github/workflows/deploy.yml`) pregunta a `GET /api/online` cuántos jugadores están en una partida (`counts.inGame`). Por encima del umbral vuelve a comprobar cada minuto; cuando están en el umbral o por debajo, hace el deploy. Tras 30 minutos se rinde y falla: vuelve a lanzarlo más tarde, o con **force**.
+Antes de llamar al deploy hook, el workflow de deploy (`.github/workflows/deploy.yml`) pregunta a `GET /api/online` cuántos jugadores están en una partida (`counts.inGame.total`). Por encima del umbral vuelve a comprobar cada minuto; cuando están en el umbral o por debajo, hace el deploy. Tras 30 minutos se rinde y falla: vuelve a lanzarlo más tarde, o con **force**.
 
 Configuración, en el environment `production` del repositorio (Settings → Environments → production):
 

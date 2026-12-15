@@ -7,10 +7,18 @@ Read-only HTTP endpoints to see who is playing, e.g. before a deploy: `/api/onli
 Only how many players are online, with no names or ids, so it needs no token and is always on:
 
 ```json
-{ "ok": true, "counts": { "online": 4, "inGame": 3, "playing": 2, "playingLocal": 1 } }
+{
+  "ok": true,
+  "counts": {
+    "online": { "total": 4, "accounts": 2, "guests": 2 },
+    "inGame": { "total": 3, "accounts": 2, "guests": 1 },
+    "playing": 2,
+    "playingLocal": 1
+  }
+}
 ```
 
-`inGame` is `playing` (online rooms in play) plus `playingLocal` (games on the device). The deploy workflow reads it (see below).
+`online` counts everyone connected and `inGame` those in a game, each as a total split into logged-in `accounts` and `guests`; `inGame.total` is `playing` (online rooms in play) plus `playingLocal` (games on the device). If the database doesn't answer, `accounts` and `guests` are `null` but the totals stay right. The counts are recomputed at most every 5 seconds. The deploy workflow reads `inGame.total` (see below).
 
 ## Setup
 
@@ -39,7 +47,7 @@ The counts are always of everyone online, whatever the filter.
 ```json
 {
   "ok": true,
-  "counts": { "online": 4, "inGame": 3, "playing": 2, "playingLocal": 1 },
+  "counts": { "online": { "total": 4, "accounts": 2, "guests": 2 }, "inGame": { "total": 3, "accounts": 2, "guests": 1 }, "playing": 2, "playingLocal": 1 },
   "users": [
     { "id": "u_8f…", "name": "Anna", "account": true, "status": "playing", "gameId": "scopa" },
     { "id": "3fa9…", "name": "Ospite", "account": false, "status": "playing", "gameId": "scopa" },
@@ -58,7 +66,7 @@ A player with several tabs or devices counts once. The data is in the server's m
 
 ## Holding a deploy while people play
 
-Before calling the deploy hook, the deploy workflow (`.github/workflows/deploy.yml`) asks `GET /api/online` how many players are in a game (`counts.inGame`). Above the threshold it checks again every minute; once they are at or below it, it deploys. After 30 minutes it gives up and fails: run it again later, or with **force**.
+Before calling the deploy hook, the deploy workflow (`.github/workflows/deploy.yml`) asks `GET /api/online` how many players are in a game (`counts.inGame.total`). Above the threshold it checks again every minute; once they are at or below it, it deploys. After 30 minutes it gives up and fails: run it again later, or with **force**.
 
 Setup, in the `production` environment of the repository (Settings → Environments → production):
 
