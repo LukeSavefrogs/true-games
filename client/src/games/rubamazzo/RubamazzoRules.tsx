@@ -56,9 +56,14 @@ export function RubamazzoRules() {
         </>
       }
       win={
-        <p>
-          {t`Quando mazzo e mani sono finiti, vince chi ha il mazzetto con più carte. In caso di parità vincono tutti quelli in testa; se sono tutti pari, nessuno vince.`}
-        </p>
+        <>
+          <p>
+            {t`Quando mazzo e mani sono finiti, vince chi ha il mazzetto con più carte. In caso di parità vincono tutti quelli in testa; se sono tutti pari, nessuno vince.`}
+          </p>
+          <p>
+            {t`Con la durata "Al meglio di 3" si giocano più mani: vince la partita chi ne vince per primo 2. Una mano senza un solo vincitore (per esempio 20 carte a 20) non conta per nessuno e se ne gioca un'altra.`}
+          </p>
+        </>
       }
     />
   );
