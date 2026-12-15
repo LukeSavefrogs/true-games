@@ -5,7 +5,7 @@ import type { Presence } from '@veroplay/shared';
 import { adminRouter, onlineRouter, type OnlineSource, type OnlineUser } from './admin';
 
 interface Body {
-  counts: Record<string, number>;
+  counts: typeof COUNTS;
   users: OnlineUser[];
 }
 
@@ -28,10 +28,17 @@ const source: OnlineSource = {
   },
 };
 
+const COUNTS = {
+  online: { total: 4, accounts: 2, guests: 2 },
+  inGame: { total: 3, accounts: 2, guests: 1 },
+  playing: 2,
+  playingLocal: 1,
+};
+
 const servers: ReturnType<express.Express['listen']>[] = [];
 async function start(token: string | undefined) {
   const app = express();
-  app.use('/api/online', onlineRouter(source.players));
+  app.use('/api/online', onlineRouter(source, 0));
   app.use('/api/admin', adminRouter(token, source));
   const server = app.listen(0);
   servers.push(server);
@@ -52,7 +59,28 @@ describe('public counts', () => {
     const res = await get('/api/online');
     expect(res.status).toBe(200);
     expect(res.headers.get('cache-control')).toBe('no-store');
-    expect(await res.json()).toEqual({ ok: true, counts: { online: 4, inGame: 3, playing: 2, playingLocal: 1 } });
+    expect(await res.json()).toEqual({ ok: true, counts: COUNTS });
+  });
+
+  it('keeps the totals when the database is down', async () => {
+    usernamesFail = true;
+    const body = (await (await get('/api/online')).json()) as { counts: typeof COUNTS };
+    usernamesFail = false;
+    expect(body.counts.online).toEqual({ total: 4, accounts: null, guests: null });
+    expect(body.counts.inGame.total).toBe(3);
+  });
+
+  it('reuses the counts for a while', async () => {
+    let calls = 0;
+    const app = express();
+    app.use('/c', onlineRouter({ players: () => players, usernames: async () => (calls++, new Map()) }, 60_000));
+    const server = app.listen(0);
+    servers.push(server);
+    await new Promise((resolve) => server.once('listening', resolve));
+    const url = `http://127.0.0.1:${(server.address() as AddressInfo).port}/c`;
+    await fetch(url);
+    await fetch(url);
+    expect(calls).toBe(1);
   });
 });
 
@@ -62,7 +90,7 @@ describe('admin API', () => {
     expect(res.status).toBe(200);
     expect(res.headers.get('cache-control')).toBe('no-store');
     const body = (await res.json()) as Body;
-    expect(body.counts).toEqual({ online: 4, inGame: 3, playing: 2, playingLocal: 1 });
+    expect(body.counts).toEqual(COUNTS);
     expect(body.users).toEqual([
       { id: 'anna', name: 'Anna', account: true, status: 'playing', gameId: 'scopa' },
       { id: 'guest1', name: 'Ospite', account: false, status: 'playing', gameId: 'scopa' },
@@ -74,7 +102,7 @@ describe('admin API', () => {
   it('filters by being in a game, keeping the counts of everyone', async () => {
     const playing = (await (await get('/online?inGame=true', `Bearer ${TOKEN}`)).json()) as Body;
     expect(playing.users.map((u) => u.id)).toEqual(['anna', 'guest1', 'bruno']);
-    expect(playing.counts.online).toBe(4);
+    expect(playing.counts).toEqual(COUNTS);
     const idle = (await (await get('/online?inGame=false', `Bearer ${TOKEN}`)).json()) as Body;
     expect(idle.users.map((u) => u.id)).toEqual(['guest2']);
     expect((await get('/online?inGame=maybe', `Bearer ${TOKEN}`)).status).toBe(400);
@@ -84,7 +112,7 @@ describe('admin API', () => {
     usernamesFail = true;
     const body = (await (await get('/online?inGame=true', `Bearer ${TOKEN}`)).json()) as Body;
     usernamesFail = false;
-    expect(body.counts.inGame).toBe(3);
+    expect(body.counts.inGame).toEqual({ total: 3, accounts: null, guests: null });
     expect(body.users[0]).toEqual({ id: 'anna', name: 'Anna', account: null, status: 'playing', gameId: 'scopa' });
   });
 

@@ -58,7 +58,7 @@ app.get('/health', (_req, res) => {
 app.use('/api/auth', authRouter);
 // How many players are online, for anyone; who they are, for the maintainers
 // only (see docs/en/admin-api.md).
-app.use('/api/online', onlineRouter(() => presence.list()));
+app.use('/api/online', onlineRouter({ players: () => presence.list(), usernames }));
 app.use(
   '/api/admin',
   adminRouter(process.env.ADMIN_TOKEN, {

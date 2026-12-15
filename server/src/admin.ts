@@ -27,22 +27,65 @@ export interface OnlineUser {
   gameId: string | null;
 }
 
-/** How many players are online and in a game: nothing that names them. */
-export function onlineCounts(players: readonly { status: Presence }[]) {
-  const online = players.filter((p) => p.status !== 'offline');
-  const playing = online.filter((p) => p.status === 'playing').length;
-  const playingLocal = online.filter((p) => p.status === 'playingLocal').length;
-  return { online: online.length, inGame: playing + playingLocal, playing, playingLocal };
+/** Players in a group, split by accounts and guests (null when the database didn't answer). */
+export interface Tally {
+  total: number;
+  accounts: number | null;
+  guests: number | null;
 }
+
+export interface OnlineCounts {
+  online: Tally;
+  /** In a game: an online room in play (`playing`) or a game on the device (`playingLocal`). */
+  inGame: Tally;
+  playing: number;
+  playingLocal: number;
+}
+
+type Online = { id: PlayerId; status: Exclude<Presence, 'offline'> };
+const isInGame = (s: Presence) => s === 'playing' || s === 'playingLocal';
+
+/** Players online with their usernames (null names when the database is down). */
+async function lookUp(source: Pick<OnlineSource, 'players' | 'usernames'>) {
+  const players = source.players().filter((p): p is Online => p.status !== 'offline');
+  try {
+    return { players, names: await source.usernames(players.map((p) => p.id)) };
+  } catch (e) {
+    // The counts matter most (e.g. to the deploy workflow): answer without the split.
+    console.error('Looking up usernames failed', e);
+    return { players, names: null };
+  }
+}
+
+/** How many players are online and in a game: nothing that names them. */
+export function onlineCounts(players: readonly Online[], names: Map<PlayerId, string> | null): OnlineCounts {
+  const tally = (group: readonly Online[]): Tally => {
+    const accounts = names ? group.filter((p) => names.has(p.id)).length : null;
+    return { total: group.length, accounts, guests: accounts === null ? null : group.length - accounts };
+  };
+  return {
+    online: tally(players),
+    inGame: tally(players.filter((p) => isInGame(p.status))),
+    playing: players.filter((p) => p.status === 'playing').length,
+    playingLocal: players.filter((p) => p.status === 'playingLocal').length,
+  };
+}
+
+/** How long the public counts are reused, so that requests can't load the database. */
+const COUNTS_TTL_MS = 5_000;
 
 /**
  * Public counts of the players online, with no names or ids: safe without
  * a token, e.g. for the deploy workflow.
  */
-export function onlineRouter(players: OnlineSource['players']) {
+export function onlineRouter(source: Pick<OnlineSource, 'players' | 'usernames'>, ttlMs = COUNTS_TTL_MS) {
   const router = express.Router();
-  router.get('/', (_req, res) => {
-    res.set('Cache-Control', 'no-store').json({ ok: true, counts: onlineCounts(players()) });
+  let cached: { at: number; counts: Promise<OnlineCounts> } | null = null;
+  router.get('/', async (_req, res) => {
+    if (!cached || Date.now() - cached.at >= ttlMs) {
+      cached = { at: Date.now(), counts: lookUp(source).then(({ players, names }) => onlineCounts(players, names)) };
+    }
+    res.set('Cache-Control', 'no-store').json({ ok: true, counts: await cached.counts });
   });
   return router;
 }
@@ -84,17 +127,8 @@ export function adminRouter(token: string | undefined, source: OnlineSource) {
     if (filter !== undefined && filter !== 'true' && filter !== 'false') {
       return res.status(400).json({ ok: false, error: 'inGame must be true or false' });
     }
-    const all = source.players().filter((p): p is { id: PlayerId; status: OnlineUser['status'] } => p.status !== 'offline');
-    const inGame = (s: Presence) => s === 'playing' || s === 'playingLocal';
-    const listed = filter === undefined ? all : all.filter((p) => inGame(p.status) === (filter === 'true'));
-
-    let names: Map<PlayerId, string> | null = null;
-    try {
-      names = await source.usernames(listed.map((p) => p.id));
-    } catch (e) {
-      // The counts matter most (e.g. to a deploy gate): answer without names.
-      console.error('Looking up usernames failed', e);
-    }
+    const { players, names } = await lookUp(source);
+    const listed = filter === undefined ? players : players.filter((p) => isInGame(p.status) === (filter === 'true'));
     const users: OnlineUser[] = listed.map(({ id, status }) => {
       const room = source.room(id);
       const username = names?.get(id) ?? null;
@@ -102,7 +136,7 @@ export function adminRouter(token: string | undefined, source: OnlineSource) {
     });
     res.json({
       ok: true,
-      counts: onlineCounts(all),
+      counts: onlineCounts(players, names),
       users,
     });
   });
