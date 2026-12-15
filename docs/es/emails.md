@@ -1,7 +1,5 @@
 # Correos
 
-[English](../en/emails.md) · [Italiano](../it/emails.md) · **Español**
-
 El servidor envía tres correos: la recuperación de la contraseña (`reset`), el correo de bienvenida con el enlace para confirmar la dirección (`welcome`) y el enlace de confirmación enviado de nuevo desde el perfil (`confirm`). Consulta [Cuenta](../../README.es.md#cuenta) para ver cómo funcionan la recuperación y la confirmación.
 
 ## Ver los correos en desarrollo

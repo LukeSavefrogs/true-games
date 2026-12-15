@@ -1,7 +1,5 @@
 # Emails
 
-**English** · [Italiano](../it/emails.md) · [Español](../es/emails.md)
-
 The server sends three emails: password recovery (`reset`), the welcome email with the address confirmation link (`welcome`) and the confirmation link sent again from the profile (`confirm`). See [Account](../../README.md#account) for how recovery and confirmation work.
 
 ## Seeing the emails in development
