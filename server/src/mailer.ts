@@ -6,6 +6,8 @@ import nodemailer from 'nodemailer';
  * - `log` (default): emails are only printed in the log (development, previews)
  * - `brevo`, `resend`, `mailjet`, `sendgrid`, `postmark`: the provider's HTTP
  *   API, with the key in MAIL_API_KEY (Mailjet: `<api key>:<secret key>`).
+ *   MAIL_API_URL, if given, replaces the provider's own address (a proxy, a
+ *   region, a compatible service) keeping its format.
  *   HTTP works where SMTP is blocked, as on Render's free plan.
  * - `http`: a POST of the email as JSON to MAIL_API_URL (an own service, a
  *   webhook, a serverless function...), with MAIL_API_KEY as a Bearer token
@@ -43,56 +45,71 @@ async function post(url: string, headers: Record<string, string>, body: object) 
 
 const formatted = (from: Sender) => `${JSON.stringify(from.name)} <${from.email}>`;
 
-/** HTTP APIs, each given the API key. */
-const HTTP_PROVIDERS: Record<string, (key: string) => Send> = {
-  brevo: (key) => (mail, from) =>
-    post(
-      'https://api.brevo.com/v3/smtp/email',
-      { 'api-key': key },
-      { sender: from, to: [{ email: mail.to }], subject: mail.subject, textContent: mail.text, htmlContent: mail.html },
-    ),
-  resend: (key) => (mail, from) =>
-    post(
-      'https://api.resend.com/emails',
-      { authorization: `Bearer ${key}` },
-      { from: formatted(from), to: [mail.to], subject: mail.subject, text: mail.text, html: mail.html },
-    ),
-  mailjet: (key) => (mail, from) =>
-    post(
-      'https://api.mailjet.com/v3.1/send',
-      { authorization: `Basic ${Buffer.from(key).toString('base64')}` },
-      {
-        Messages: [
-          {
-            From: { Email: from.email, Name: from.name },
-            To: [{ Email: mail.to }],
-            Subject: mail.subject,
-            TextPart: mail.text,
-            HTMLPart: mail.html,
-          },
-        ],
-      },
-    ),
-  sendgrid: (key) => (mail, from) =>
-    post(
-      'https://api.sendgrid.com/v3/mail/send',
-      { authorization: `Bearer ${key}` },
-      {
-        personalizations: [{ to: [{ email: mail.to }] }],
-        from,
-        subject: mail.subject,
-        content: [
-          { type: 'text/plain', value: mail.text },
-          { type: 'text/html', value: mail.html },
-        ],
-      },
-    ),
-  postmark: (key) => (mail, from) =>
-    post(
-      'https://api.postmarkapp.com/email',
-      { 'x-postmark-server-token': key },
-      { From: formatted(from), To: mail.to, Subject: mail.subject, TextBody: mail.text, HtmlBody: mail.html, MessageStream: 'outbound' },
-    ),
+/** HTTP APIs, each given the API key and the address (its own by default). */
+const HTTP_PROVIDERS: Record<string, { url: string; send: (key: string, url: string) => Send }> = {
+  brevo: {
+    url: 'https://api.brevo.com/v3/smtp/email',
+    send: (key, url) => (mail, from) =>
+      post(
+        url,
+        { 'api-key': key },
+        { sender: from, to: [{ email: mail.to }], subject: mail.subject, textContent: mail.text, htmlContent: mail.html },
+      ),
+  },
+  resend: {
+    url: 'https://api.resend.com/emails',
+    send: (key, url) => (mail, from) =>
+      post(
+        url,
+        { authorization: `Bearer ${key}` },
+        { from: formatted(from), to: [mail.to], subject: mail.subject, text: mail.text, html: mail.html },
+      ),
+  },
+  mailjet: {
+    url: 'https://api.mailjet.com/v3.1/send',
+    send: (key, url) => (mail, from) =>
+      post(
+        url,
+        { authorization: `Basic ${Buffer.from(key).toString('base64')}` },
+        {
+          Messages: [
+            {
+              From: { Email: from.email, Name: from.name },
+              To: [{ Email: mail.to }],
+              Subject: mail.subject,
+              TextPart: mail.text,
+              HTMLPart: mail.html,
+            },
+          ],
+        },
+      ),
+  },
+  sendgrid: {
+    url: 'https://api.sendgrid.com/v3/mail/send',
+    send: (key, url) => (mail, from) =>
+      post(
+        url,
+        { authorization: `Bearer ${key}` },
+        {
+          personalizations: [{ to: [{ email: mail.to }] }],
+          from,
+          subject: mail.subject,
+          content: [
+            { type: 'text/plain', value: mail.text },
+            { type: 'text/html', value: mail.html },
+          ],
+        },
+      ),
+  },
+  postmark: {
+    url: 'https://api.postmarkapp.com/email',
+    send: (key, url) => (mail, from) =>
+      post(
+        url,
+        { 'x-postmark-server-token': key },
+        { From: formatted(from), To: mail.to, Subject: mail.subject, TextBody: mail.text, HtmlBody: mail.html, MessageStream: 'outbound' },
+      ),
+  },
 };
 
 /** Any endpoint, given its URL and an optional Bearer token. */
@@ -112,6 +129,8 @@ export const MAIL_PROVIDERS = ['log', 'smtp', 'http', ...Object.keys(HTTP_PROVID
 const logOnly: Send = async (mail) => {
   console.log(`Email (not sent) to ${mail.to}: ${mail.subject}\n${mail.text}`);
 };
+
+const isHttp = (url: string) => /^https?:\/\/\S+$/i.test(url);
 
 /** The configured provider, or `log` with the reason it couldn't be used. */
 export function configure(env: NodeJS.ProcessEnv = process.env): { name: string; send: Send; problem?: string } {
@@ -134,11 +153,14 @@ export function configure(env: NodeJS.ProcessEnv = process.env): { name: string;
   }
   if (name === 'http') {
     const url = env.MAIL_API_URL?.trim();
-    if (!url || !/^https?:\/\//i.test(url)) return fallback('MAIL_PROVIDER=http needs MAIL_API_URL (http or https)');
+    if (!url || !isHttp(url)) return fallback('MAIL_PROVIDER=http needs MAIL_API_URL (http or https)');
     return { name, send: genericHttp(url, env.MAIL_API_KEY || undefined) };
   }
   if (!env.MAIL_API_KEY) return fallback(`MAIL_PROVIDER=${name} needs MAIL_API_KEY`);
-  return { name, send: HTTP_PROVIDERS[name](env.MAIL_API_KEY) };
+  const api = HTTP_PROVIDERS[name];
+  const url = env.MAIL_API_URL?.trim() || api.url;
+  if (!isHttp(url)) return fallback('MAIL_API_URL must be an http or https address');
+  return { name, send: api.send(env.MAIL_API_KEY, url) };
 }
 
 const provider = configure();

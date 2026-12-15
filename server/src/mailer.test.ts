@@ -27,6 +27,34 @@ describe('mail provider', () => {
     expect(configure({ MAIL_PROVIDER: 'http', MAIL_FROM: 'a@example.com', MAIL_API_URL: 'ftp://x' }).problem).toMatch(/MAIL_API_URL/);
   });
 
+  describe('custom address', () => {
+    afterEach(() => vi.unstubAllGlobals());
+    const mail = { to: 'b@example.com', subject: 'Hi', text: 'text', html: '<p>html</p>' };
+    const from = { email: 'a@example.com', name: 'TRUESAVE' };
+    const env = { MAIL_PROVIDER: 'brevo', MAIL_FROM: from.email, MAIL_API_KEY: 'k' };
+
+    it("uses the provider's own address by default", async () => {
+      const fetch = vi.fn(async () => new Response('{}', { status: 201 }));
+      vi.stubGlobal('fetch', fetch);
+      await configure(env).send(mail, from);
+      expect((fetch.mock.calls[0] as unknown as [string])[0]).toBe('https://api.brevo.com/v3/smtp/email');
+    });
+
+    it('sends to MAIL_API_URL in the same format', async () => {
+      const fetch = vi.fn(async () => new Response('{}', { status: 201 }));
+      vi.stubGlobal('fetch', fetch);
+      await configure({ ...env, MAIL_API_URL: 'https://proxy.example.com/brevo' }).send(mail, from);
+      const [url, init] = fetch.mock.calls[0] as unknown as [string, RequestInit];
+      expect(url).toBe('https://proxy.example.com/brevo');
+      expect((init.headers as Record<string, string>)['api-key']).toBe('k');
+      expect(JSON.parse(init.body as string)).toMatchObject({ sender: from, subject: 'Hi', htmlContent: '<p>html</p>' });
+    });
+
+    it('rejects an address that is not http', () => {
+      expect(configure({ ...env, MAIL_API_URL: 'ftp://x' }).problem).toMatch(/MAIL_API_URL/);
+    });
+  });
+
   describe('generic http', () => {
     afterEach(() => vi.unstubAllGlobals());
     const mail = { to: 'b@example.com', subject: 'Hi', text: 'text', html: '<p>html</p>' };
