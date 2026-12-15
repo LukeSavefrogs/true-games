@@ -18,6 +18,9 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   emails a link, valid for 30 minutes, to choose a new password.
 - **Email confirmation**: a welcome email at registration with a link to
   confirm the address; the profile shows whether it's confirmed.
+- **2048**: a new single-player puzzle with watercolor tiles, swipe,
+  arrow or WASD controls, undo, a guided tutorial, a saved game to resume
+  and single-player missions.
 
 ## [0.3.0] - 2026-12-15
 
