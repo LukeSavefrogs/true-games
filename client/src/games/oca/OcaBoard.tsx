@@ -1,18 +1,19 @@
 import { t, ph } from '@lingui/core/macro';
 import { OCA_GOAL, OCA_SQUARES, type OcaKind, type OcaState } from '@veroplay/shared';
 import { useEffect, useId, useState, type ComponentType, type SVGProps } from 'react';
-import Bridge from '~icons/noto/bridge-at-night';
-import Bucket from '~icons/noto/bucket';
-import Chains from '~icons/noto/chains';
-import Cyclone from '~icons/noto/cyclone';
-import Forward from '~icons/noto/fast-forward-button';
-import Reverse from '~icons/noto/fast-reverse-button';
-import Goose from '~icons/noto/goose';
-import Herb from '~icons/noto/herb';
-import Inn from '~icons/noto/beer-mug';
-import Skull from '~icons/noto/skull';
 import { playSound } from '../../audio';
 import { OCA_BAND, OCA_CELLS, OCA_GAP, OCA_H, OCA_ISLAND, OCA_TRACK, OCA_W, ocaCenter } from './geometry';
+import {
+  ArrowIcon,
+  BridgeIcon,
+  GooseIcon,
+  InnIcon,
+  LaurelIcon,
+  MazeIcon,
+  PrisonIcon,
+  SkullIcon,
+  WellIcon,
+} from './OcaIcons';
 import './oca.css';
 
 /** Duration of the dice animation. */
@@ -25,15 +26,15 @@ const JUMP_MS = 750;
 export const OCA_MOVE_MS = OCA_DICE_MS + 16 * STEP_MS + JUMP_MS;
 
 const ICONS: Partial<Record<OcaKind, ComponentType<SVGProps<SVGSVGElement>>>> = {
-  oca: Goose,
-  ponte: Bridge,
-  avanti: Forward,
-  indietro: Reverse,
-  labirinto: Cyclone,
-  scheletro: Skull,
-  locanda: Inn,
-  prigione: Chains,
-  pozzo: Bucket,
+  oca: GooseIcon,
+  ponte: BridgeIcon,
+  avanti: ArrowIcon,
+  indietro: (props) => <ArrowIcon back {...props} />,
+  labirinto: MazeIcon,
+  scheletro: SkullIcon,
+  locanda: InnIcon,
+  prigione: PrisonIcon,
+  pozzo: WellIcon,
 };
 
 /** Long name of a special square (tooltip and rules). */
@@ -228,7 +229,7 @@ export function OcaBoard({ state, shown, active, colorOf, labels }: Props) {
                 <text x={x} y={y + 0.5} className="oca-start">{t`Via`}</text>
               ) : Icon && special && special.kind !== 'scala' ? (
                 <>
-                  <Icon x={x - 7.5} y={y - 11} width="15" height="15" className="oca-icon" aria-hidden="true" />
+                  <Icon x={x - 8.5} y={y - 12.5} width="17" height="17" aria-hidden="true" />
                   <text x={x - 11} y={y - 9} className="oca-num small">{sq}</text>
                   {to !== null && <text x={x + 11} y={y - 9} className="oca-to">→{to}</text>}
                   <Caption x={x} y={y + 9.5} text={ocaCaption(special.kind)} />
@@ -262,9 +263,9 @@ export function OcaBoard({ state, shown, active, colorOf, labels }: Props) {
           <title>{ocaSquareLabel(OCA_GOAL)}</title>
           <rect x={island.x} y={island.y} width={island.w} height={island.h} rx={island.r} />
           <text x={ix} y={island.y + 20} className="oca-num">{OCA_GOAL}</text>
-          <Goose x={ix - 18} y={island.y + island.h * 0.3} width="36" height="36" aria-hidden="true" />
-          <Herb x={ix - 26} y={island.y + island.h * 0.3 + 22} width="14" height="14" aria-hidden="true" />
-          <Herb x={ix + 12} y={island.y + island.h * 0.3 + 22} width="14" height="14" aria-hidden="true" />
+          <LaurelIcon x={ix - 29} y={island.y + island.h * 0.3 + 4} width="24" height="30" aria-hidden="true" />
+          <LaurelIcon flip x={ix + 5} y={island.y + island.h * 0.3 + 4} width="24" height="30" aria-hidden="true" />
+          <GooseIcon x={ix - 17} y={island.y + island.h * 0.3} width="34" height="34" aria-hidden="true" />
           <text x={ix} y={island.y + island.h * 0.3 + 50} className="oca-goal">{t`Arrivo`}</text>
         </g>
         {shown.map((sq, i) => {

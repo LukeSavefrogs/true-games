@@ -44,12 +44,6 @@
 .oca-cell.k-scheletro > path { fill: light-dark(#d9a5c6, #a5718f); }
 .oca-cell:is(.k-locanda, .k-prigione, .k-pozzo) > path { fill: var(--oca-stop); }
 .oca-cell.k-start > path { fill: color-mix(in srgb, var(--mint) 60%, var(--oca-plain)); }
-/*
- * Noto's skull is filled with a gradient whose id is the same in every copy;
- * when the first copy sits in the closed rules dialog the others draw nothing,
- * so paint the bone with its flat color instead.
- */
-.oca-icon > path[fill^='url(#'] { fill: #dfe6e9; }
 .oca-num { font-size: 9.5px; font-weight: 700; fill: var(--oca-ink); text-anchor: middle; dominant-baseline: middle; }
 .oca-num.small { font-size: 6.5px; }
 .oca-to { font-size: 6px; font-weight: 800; fill: var(--oca-ink); text-anchor: middle; dominant-baseline: middle; opacity: 0.8; }
