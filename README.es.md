@@ -184,7 +184,7 @@ Cualquiera que tenga el enlace puede entrar.
 
 ## Producción
 
-`docker build -t veroplay .` → un solo contenedor en el puerto 3001 (PWA + servidor), base de datos en `/data`. La imagen contiene solo lo que se ejecuta: el cliente compilado (`client/dist`), el servidor empaquetado por esbuild (`server/dist`) con sus migraciones y plantillas de email, y los paquetes que el servidor usa en ejecución (`npm ci --omit=dev -w server`); los paquetes del cliente y las devDependencies se quedan en la etapa de build.
+`docker build -t veroplay .` → un solo contenedor en el puerto 3001 (PWA + servidor), base de datos en `/data`. La imagen contiene solo lo que se ejecuta: el cliente compilado (`client/dist`), el servidor empaquetado por esbuild (`server/dist`) con sus migraciones y plantillas de email, y los paquetes que el servidor usa en ejecución (`npm ci --omit=dev -w server`); los paquetes del cliente y las devDependencies se quedan en la etapa de build. Un archivo que el servidor lee del disco en ejecución debe copiarse a la imagen en el Dockerfile: la CI (`.github/workflows/docker.yml`) construye la imagen y la arranca en cada pull request, así que uno que falte se ve ahí.
 
 Tras un deploy la app instalada descarga la nueva versión en segundo plano: comprueba cada hora y cuando vuelve a primer plano, luego se actualiza sola, nunca durante una partida (sala, partida local o pantalla de TV): en el primer cambio de página fuera de las partidas, o cuando la app pasa a segundo plano, pero no si hay texto escrito en un campo. Nunca recarga mientras se está usando una página. Con varias pestañas abiertas, una pestaña en partida sigue jugando y se actualiza cuando sale. La lógica está en `client/src/pwa.ts` y `client/src/components/AutoUpdate.tsx`.
 
