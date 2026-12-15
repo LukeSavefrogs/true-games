@@ -9076,12 +9076,12 @@ msgid "Il tuo record"
 msgstr "Tu récord"
 
 #: src/pages/RecordsBoard.tsx
-msgid "Non hai ancora un record qui: gioca una partita per stabilirlo."
-msgstr "Aún no tienes un récord aquí: juega una partida para establecerlo."
+msgid "Nessun record ancora qui: gioca una partita e sii il primo!"
+msgstr "Aún no hay récords aquí: juega una partida y sé el primero."
 
 #: src/pages/RecordsBoard.tsx
-msgid "Nessun record ancora qui. Sii il primo!"
-msgstr "Aún no hay récords aquí. ¡Sé el primero!"
+msgid "Non hai ancora un record qui: gioca una partita per stabilirlo."
+msgstr "Aún no tienes un récord aquí: juega una partida para establecerlo."
 
 #: src/pages/RecordsBoard.tsx
 msgid "Data"

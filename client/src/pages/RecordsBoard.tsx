@@ -99,7 +99,11 @@ export function RecordsBoard() {
               <small className="muted"> · {formatDay(mine.playedAt)}</small>
             </span>
           ) : (
-            <span className="muted">{t`Non hai ancora un record qui: gioca una partita per stabilirlo.`}</span>
+            <span className="muted">
+              {rows.length === 0 && !friends
+                ? t`Nessun record ancora qui: gioca una partita e sii il primo!`
+                : t`Non hai ancora un record qui: gioca una partita per stabilirlo.`}
+            </span>
           )}
         </section>
       )}
@@ -108,7 +112,6 @@ export function RecordsBoard() {
           {t`Qui ti confronti solo con i tuoi amici.`} <Link to="/friends">{t`Aggiungi amici`}</Link>
         </p>
       )}
-      {rows && rows.length === 0 && !friends && <p className="muted">{t`Nessun record ancora qui. Sii il primo!`}</p>}
       {rows && rows.length > 0 && (
         <table className="board">
           <thead>
