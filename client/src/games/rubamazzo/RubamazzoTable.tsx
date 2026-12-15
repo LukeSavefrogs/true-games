@@ -5,6 +5,7 @@ import { useEffect, useLayoutEffect, useRef, useState, type ReactNode } from 're
 import { useTurnGap } from '../../components/cards/turnGap';
 import { CardMotion } from '../../components/cards/CardMotion';
 import { TurnBanner } from '../../components/TurnBanner';
+import { MatchBar, MatchDialog, type MatchSide } from '../../components/cards/match';
 import { cardName, PlayingCard } from './RubamazzoCard';
 import { listNames } from '../../i18n';
 import './rubamazzo.css';
@@ -21,9 +22,28 @@ interface Props {
   onMove: (move: RubamazzoMove) => void;
   /** Shown instead of the hand (e.g. "Passa il dispositivo"). */
   handCover?: ReactNode;
+  /** Something covers the table (e.g. the end-of-hand summary): no turn reminder. */
+  paused?: boolean;
 }
 
 export const seatColor = (i: number) => `var(--rm-${i % 4})`;
+
+/** The players as sides of a "best of 3" match. */
+export function rubamazzoSides(view: RubamazzoView, name: (id: PlayerId) => string, you?: PlayerId | null): MatchSide[] {
+  return view.players.map((id, i) => ({ name: id === you ? t`Tu` : name(id), color: seatColor(i) }));
+}
+
+/** End of a hand of a "best of 3" match. */
+export function RubamazzoMatchDialog({ view, name, you, onClose }: { view: RubamazzoView; name: (id: PlayerId) => string; you?: PlayerId | null; onClose: () => void }) {
+  return (
+    <MatchDialog
+      match={view.match!}
+      sides={rubamazzoSides(view, name, you)}
+      hint={t`Carte nel mazzetto a fine mano: vince la mano chi ne ha di più.`}
+      onClose={onClose}
+    />
+  );
+}
 
 interface Flight {
   key: number;
@@ -33,7 +53,7 @@ interface Flight {
 }
 
 /** Table, piles and hand: shared by local and online games. */
-export function RubamazzoTable({ view, name, you, viewer: viewerId = you, canPlay: canMove, onMove, handCover }: Props) {
+export function RubamazzoTable({ view, name, you, viewer: viewerId = you, canPlay: canMove, onMove, handCover, paused = false }: Props) {
   // A short pause after each play, before the next player can play.
   const settling = useTurnGap(view.turn);
   const canPlay = canMove && !settling;
@@ -112,6 +132,15 @@ export function RubamazzoTable({ view, name, you, viewer: viewerId = you, canPla
     const best = Math.max(...view.piles.map((p) => p.count));
     status =
       winners.length === 0 ? t`Pareggio!` :
+      // A "best of 3" match is won by whoever wins its last hand.
+      winners.length === 1 && view.match ? (
+        <>
+          {winners[0] === you
+            ? t`Hai vinto la partita al meglio di 3!`
+            : t`Vince ${ph({ name: name(winners[0]) })} al meglio di 3!`}{' '}
+          <PartyPopper size={20} />
+        </>
+      ) :
       winners.length === 1 ? (
         <>
           {winners[0] === you
@@ -199,6 +228,7 @@ export function RubamazzoTable({ view, name, you, viewer: viewerId = you, canPla
   return (
     <CardMotion trigger={view.moves} reset={viewer} from={motionFrom} to={motionTo}>
       <div className="rm-seats">{others.filter((i) => i !== viewer).map((i) => seat(i))}</div>
+      {view.match && <MatchBar match={view.match} sides={rubamazzoSides(view, name, you)} />}
       <p className={`status with-icon ${view.finished ? 'done' : ''}`}>{status}</p>
 
       <div className="turn-halo rm-halo" style={{ ['--turn-color' as string]: current ? colorOf(current) : undefined }}>
@@ -276,7 +306,7 @@ export function RubamazzoTable({ view, name, you, viewer: viewerId = you, canPla
 
       {flight && <StealFlight key={flight.key} flight={flight} onDone={() => setFlight(null)} />}
 
-      <TurnBanner current={current} you={you ?? undefined} settling={settling} name={name} color={colorOf} icon={() => <HandGrab size={44} />} />
+      <TurnBanner current={current} you={you ?? undefined} settling={settling} paused={paused} name={name} color={colorOf} icon={() => <HandGrab size={44} />} />
     </CardMotion>
   );
 }

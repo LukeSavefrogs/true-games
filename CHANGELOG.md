@@ -29,6 +29,9 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 - **Snake**: a record for each speed, shown before and during the game;
   the old single record counts as Classic's.
+- **Best of 3** in Briscola and Rubamazzo: before the game choose a single
+  hand or a match won by the first to win 2 hands (a tied hand doesn't
+  count).
 
 ## [0.3.0] - 2026-12-15
 

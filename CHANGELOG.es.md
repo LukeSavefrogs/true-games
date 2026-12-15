@@ -34,6 +34,9 @@ y este proyecto sigue el [Versionado Semántico](https://semver.org/lang/es/spec
 
 - **Snake**: un récord por cada velocidad, mostrado antes y durante la
   partida; el antiguo récord único cuenta como el de Clásica.
+- **Al mejor de 3** en Briscola y Rubamazzo: antes de la partida elige una
+  mano única o un duelo que gana quien gane primero 2 manos (una mano
+  empatada no cuenta).
 
 ## [0.3.0] - 2026-12-15
 

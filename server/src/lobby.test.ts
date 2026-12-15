@@ -125,10 +125,10 @@ describe('options', () => {
     const { lobby } = setup();
     const room = created(lobby, 'briscola');
     join(lobby, room, 'b');
-    expect(room.options).toEqual({ showPoints: false });
+    expect(room.options).toEqual({ match: 'single', showPoints: false });
     expect(lobby.setOptions('b', { showPoints: true })).toBe("Solo l'host può cambiare le regole");
     expect(lobby.setOptions('host', { showPoints: true, cheat: true })).toBeNull();
-    expect(room.options).toEqual({ showPoints: true });
+    expect(room.options).toEqual({ match: 'single', showPoints: true });
     expect(lobby.setOptions('nobody', {})).toBe('Non sei in una stanza');
   });
 });
