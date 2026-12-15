@@ -16,6 +16,11 @@ import {
   sudokuStart,
   sudokuToggleNote,
   sudokuWrong,
+  sudoku,
+  SUDOKU_DUEL_MAX_MISTAKES,
+  sudokuDuelSetup,
+  sudokuDuelView,
+  type SudokuDuelState,
   type SudokuState,
 } from './sudoku';
 
@@ -144,5 +149,108 @@ describe('sudoku moves', () => {
     for (let c = 0; c < 81; c++) if (s.values[c] === 0) s = sudokuPlace(s, c, s.solution[c]);
     expect(s.over).toBe('won');
     for (let d = 1; d <= 9; d++) expect(sudokuPlaced(s, d)).toBe(9);
+  });
+});
+
+describe('sudoku duel', () => {
+  const start = () => sudokuDuelSetup(['a', 'b'], { level: 'easy' }, 1000, seeded(5));
+  const empty = (s: SudokuDuelState) => s.values.map((v, c) => (v ? -1 : c)).filter((c) => c >= 0);
+  const play = (s: SudokuDuelState, move: unknown, player: string) => {
+    const check = sudoku.checkMove(s, move, player);
+    if (!check.ok) throw new Error(check.error);
+    return sudoku.applyMove(s, check.move, player);
+  };
+  const wrongDigit = (s: SudokuDuelState, c: number) => (s.solution[c] % 9) + 1;
+
+  it('starts from the level chosen, with nobody to move', () => {
+    const s = start();
+    expect(s.level).toBe('easy');
+    expect(s.values).toEqual(s.givens);
+    expect(sudoku.currentPlayer(s)).toBeNull();
+    expect(sudokuDuelSetup(['a', 'b'], { level: 'master' }, 0, seeded(5)).level).toBe('master');
+  });
+
+  it('gives a cell to whoever finds it first', () => {
+    let s = start();
+    const [c] = empty(s);
+    s = play(s, { type: 'place', cell: c, digit: s.solution[c] }, 'b');
+    expect(s.owners[c]).toBe(1);
+    expect(s.boards[1].found).toBe(1);
+    const late = sudoku.checkMove(s, { type: 'place', cell: c, digit: s.solution[c] }, 'a');
+    expect(late.ok).toBe(false);
+  });
+
+  it('keeps mistakes and notes to each player', () => {
+    let s = start();
+    const [c, d] = empty(s);
+    s = play(s, { type: 'place', cell: c, digit: wrongDigit(s, c) }, 'a');
+    s = play(s, { type: 'note', cell: d, digit: 3 }, 'a');
+    expect(s.boards[0].mistakes).toBe(1);
+    expect(s.boards[1].mistakes).toBe(0);
+    // The same wrong number again isn't a second mistake.
+    expect(sudoku.checkMove(s, { type: 'place', cell: c, digit: wrongDigit(s, c) }, 'a').ok).toBe(false);
+    const mine = sudokuDuelView(s, 'a');
+    const theirs = sudokuDuelView(s, 'b');
+    expect(mine.wrong[c]).toBe(true);
+    expect(mine.values[c]).toBe(wrongDigit(s, c));
+    expect(mine.notes[d]).toBe(1 << 3);
+    expect(theirs.wrong[c]).toBe(false);
+    expect(theirs.values[c]).toBe(0);
+    expect(theirs.notes[d]).toBe(0);
+    // The other player can still find the cell, which clears the mistake shown.
+    s = play(s, { type: 'place', cell: c, digit: s.solution[c] }, 'b');
+    expect(sudokuDuelView(s, 'a').wrong[c]).toBe(false);
+    s = play(s, { type: 'erase', cell: d }, 'a');
+    expect(s.boards[0].notes[d]).toBe(0);
+  });
+
+  it('never shows the solution', () => {
+    const view = sudokuDuelView(start(), 'a') as unknown as Record<string, unknown>;
+    expect(view.solution).toBeUndefined();
+    expect(sudokuDuelView(start(), null).me).toBe(-1);
+  });
+
+  it(`ends at the ${SUDOKU_DUEL_MAX_MISTAKES}th mistake, won by the other player`, () => {
+    let s = start();
+    const cells = empty(s);
+    for (let i = 0; i < SUDOKU_DUEL_MAX_MISTAKES; i++) {
+      expect(sudoku.result(s)).toBeNull();
+      s = play(s, { type: 'place', cell: cells[i], digit: wrongDigit(s, cells[i]) }, 'b');
+    }
+    expect(sudoku.result(s)).toEqual({ winners: ['a'] });
+    expect(s.reason).toBe('mistakes');
+    expect(sudoku.checkMove(s, { type: 'place', cell: cells[9], digit: 1 }, 'a').ok).toBe(false);
+  });
+
+  it('is won by whoever found more cells when the grid is full', () => {
+    let s = start();
+    const cells = empty(s);
+    cells.forEach((c, i) => {
+      s = play(s, { type: 'place', cell: c, digit: s.solution[c] }, i % 3 === 0 ? 'b' : 'a');
+    });
+    expect(s.reason).toBe('solved');
+    expect(sudoku.result(s)).toEqual({ winners: ['a'] });
+  });
+
+  it('is a draw with the same cells found', () => {
+    let s = start();
+    const cells = empty(s);
+    // An even number of cells, split in half: the last one goes to a given.
+    if (cells.length % 2) s = { ...s, values: s.values.map((v, c) => (c === cells[0] ? s.solution[c] : v)) };
+    cells.slice(cells.length % 2).forEach((c, i) => {
+      s = play(s, { type: 'place', cell: c, digit: s.solution[c] }, i % 2 ? 'b' : 'a');
+    });
+    expect(sudoku.result(s)).toEqual({ winners: [] });
+  });
+
+  it('refuses malformed moves and outsiders', () => {
+    const s = start();
+    const [c] = empty(s);
+    for (const move of [null, {}, { type: 'place', cell: 81, digit: 1 }, { type: 'place', cell: c, digit: 0 }, { type: 'note', cell: c, digit: 10 }, { type: 'erase', cell: c }]) {
+      expect(sudoku.checkMove(s, move, 'a').ok).toBe(false);
+    }
+    expect(sudoku.checkMove(s, { type: 'place', cell: c, digit: 1 }, 'x').ok).toBe(false);
+    const given = s.givens.findIndex(Boolean);
+    expect(sudoku.checkMove(s, { type: 'note', cell: given, digit: 1 }, 'a').ok).toBe(false);
   });
 });
