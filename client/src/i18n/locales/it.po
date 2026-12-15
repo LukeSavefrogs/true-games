@@ -177,8 +177,8 @@ msgstr "Non puoi aggiungere te stesso"
 
 #. js-lingui-explicit-id
 #: ../server/src/db.ts:573
-#: ../server/src/index.ts:510
-#: ../server/src/index.ts:532
+#: ../server/src/index.ts:524
+#: ../server/src/index.ts:546
 msgid "Giocatore non trovato"
 msgstr "Giocatore non trovato"
 
@@ -198,109 +198,109 @@ msgid "Hai raggiunto il limite di amici"
 msgstr "Hai raggiunto il limite di amici"
 
 #. js-lingui-explicit-id
-#: ../server/src/index.ts:256
+#: ../server/src/index.ts:270
 msgid "\"{name}\" è il nome di un account: accedi o scegli un altro nome"
 msgstr "\"{name}\" è il nome di un account: accedi o scegli un altro nome"
 
 #. js-lingui-explicit-id
-#: ../server/src/index.ts:383
-#: ../server/src/index.ts:392
-#: ../server/src/index.ts:400
+#: ../server/src/index.ts:397
+#: ../server/src/index.ts:406
+#: ../server/src/index.ts:414
 msgid "Classifica non disponibile"
 msgstr "Classifica non disponibile"
 
 #. js-lingui-explicit-id
-#: ../server/src/index.ts:409
+#: ../server/src/index.ts:423
 msgid "Statistiche non disponibili"
 msgstr "Statistiche non disponibili"
 
 #. js-lingui-explicit-id
-#: ../server/src/index.ts:419
+#: ../server/src/index.ts:433
 msgid "Missioni non disponibili"
 msgstr "Missioni non disponibili"
 
 #. js-lingui-explicit-id
-#: ../server/src/index.ts:425
+#: ../server/src/index.ts:439
 msgid "Partita non valida"
 msgstr "Partita non valida"
 
 #. js-lingui-explicit-id
-#: ../server/src/index.ts:427
+#: ../server/src/index.ts:441
 msgid "Troppe partite inviate, riprova più tardi"
 msgstr "Troppe partite inviate, riprova più tardi"
 
 #. js-lingui-explicit-id
-#: ../server/src/index.ts:443
+#: ../server/src/index.ts:457
 msgid "Partita non salvata"
 msgstr "Partita non salvata"
 
 #. js-lingui-explicit-id
-#: ../server/src/index.ts:458
+#: ../server/src/index.ts:472
 msgid "Preferiti non disponibili"
 msgstr "Preferiti non disponibili"
 
 #. js-lingui-explicit-id
-#: ../server/src/index.ts:463
+#: ../server/src/index.ts:477
 msgid "Gioco non valido"
 msgstr "Gioco non valido"
 
 #. js-lingui-explicit-id
-#: ../server/src/index.ts:469
+#: ../server/src/index.ts:483
 msgid "Preferito non salvato, riprova"
 msgstr "Preferito non salvato, riprova"
 
 #. js-lingui-explicit-id
-#: ../server/src/index.ts:478
+#: ../server/src/index.ts:492
 msgid "Accedi per avere degli amici"
 msgstr "Accedi per avere degli amici"
 
 #. js-lingui-explicit-id
-#: ../server/src/index.ts:493
+#: ../server/src/index.ts:507
 msgid "Amici non disponibili"
 msgstr "Amici non disponibili"
 
 #. js-lingui-explicit-id
-#: ../server/src/index.ts:501
+#: ../server/src/index.ts:515
 msgid "Ricerca non disponibile"
 msgstr "Ricerca non disponibile"
 
 #. js-lingui-explicit-id
-#: ../server/src/index.ts:508
+#: ../server/src/index.ts:522
 msgid "Richiesta non inviata, riprova"
 msgstr "Richiesta non inviata, riprova"
 
 #. js-lingui-explicit-id
-#: ../server/src/index.ts:519
+#: ../server/src/index.ts:533
 msgid "Risposta non salvata, riprova"
 msgstr "Risposta non salvata, riprova"
 
 #. js-lingui-explicit-id
-#: ../server/src/index.ts:522
+#: ../server/src/index.ts:536
 msgid "Richiesta non trovata"
 msgstr "Richiesta non trovata"
 
 #. js-lingui-explicit-id
-#: ../server/src/index.ts:530
+#: ../server/src/index.ts:544
 msgid "Amico non rimosso, riprova"
 msgstr "Amico non rimosso, riprova"
 
 #. js-lingui-explicit-id
-#: ../server/src/index.ts:540
+#: ../server/src/index.ts:554
 msgid "Invito non inviato, riprova"
 msgstr "Invito non inviato, riprova"
 
 #. js-lingui-explicit-id
-#: ../server/src/index.ts:542
+#: ../server/src/index.ts:556
 msgid "Puoi invitare solo i tuoi amici"
 msgstr "Puoi invitare solo i tuoi amici"
 
 #. js-lingui-explicit-id
-#: ../server/src/index.ts:544
+#: ../server/src/index.ts:558
 msgid "Il tuo amico non è online"
 msgstr "Il tuo amico non è online"
 
 #. js-lingui-explicit-id
-#: ../server/src/index.ts:545
+#: ../server/src/index.ts:559
 msgid "Il tuo amico sta già giocando"
 msgstr "Il tuo amico sta già giocando"
 
