@@ -12,7 +12,7 @@ export default defineProject({
   ],
   test: {
     name: 'client',
-    include: ['src/**/*.test.ts', 'vite/**/*.test.ts'],
+    include: ['src/**/*.test.ts', 'scripts/**/*.test.ts'],
     restoreMocks: true,
   },
 });

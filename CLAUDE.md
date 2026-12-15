@@ -20,7 +20,7 @@
 
 ## Games
 
-- When a PR adds a game, set its `ADDED_AT` in `shared/src/registry.ts` to the current time (ISO, Rome offset, e.g. `2026-12-14T10:35:05+01:00`) in a last commit right before merging it, so the fallback for "Più recenti" matches the merge time (the build prefers the date from git, see README); daily missions don't depend on it, as the server records when each game goes live (`game_releases`)
+- Don't write a new game's date by hand: after the merge, a GitHub Action adds it to `ADDED_AT` (`shared/src/added-at.json`, see README) for the "Più recenti" order; daily missions don't depend on it, as the server records when each game goes live (`game_releases`)
 
 ## Language
 

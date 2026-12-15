@@ -23,7 +23,9 @@ const SORTS: { value: Sort; label: MessageDescriptor }[] = [
 // Kept while navigating, back to "Più recenti" when the site is opened again.
 let lastSort: Sort = 'recent';
 
-const byRecent = (a: GameUi, b: GameUi) => Date.parse(b.addedAt) - Date.parse(a.addedAt);
+// A game not merged yet has no date: it's the newest.
+const addedTime = (g: GameUi) => (g.addedAt ? Date.parse(g.addedAt) : Infinity);
+const byRecent = (a: GameUi, b: GameUi) => addedTime(b) - addedTime(a) || 0;
 const byName = (a: GameUi, b: GameUi) => tr(a.name).localeCompare(tr(b.name), locale());
 
 /** Favorites first (in the same order), then the other games. */

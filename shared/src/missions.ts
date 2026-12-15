@@ -226,9 +226,15 @@ function dailyGames(day: string, addedAt: Partial<Record<GameId, string>>): Game
 
 /**
  * When each online game was added (merge time, or when its online mode was,
- * for games first played alone), the fallback for when it went live.
+ * for games first played alone), the fallback for when it went live; a game
+ * whose date the GitHub Action hasn't recorded yet has none.
  */
-export const ONLINE_ADDED_AT = Object.fromEntries(GAME_IDS.map((g) => [g, ONLINE_SINCE[g] ?? ADDED_AT[g]])) as Record<GameId, string>;
+export const ONLINE_ADDED_AT = Object.fromEntries(
+  GAME_IDS.flatMap((g) => {
+    const at = ONLINE_SINCE[g] ?? ADDED_AT[g];
+    return at ? [[g, at] as const] : [];
+  }),
+);
 
 /*
  * Daily missions: one from each slot, picked by the date, so everyone gets

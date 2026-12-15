@@ -112,11 +112,10 @@ interface BaseGameUi {
   tagline: MessageDescriptor;
   players: MessageDescriptor;
   /**
-   * When the game was added to the platform (ISO date), for "Più recenti".
-   * Read from git at build time, falling back to `ADDED_AT` (shared) when the
-   * history isn't there (shallow clone, uncommitted game).
+   * When the game was added (ISO date), for "Più recenti": `ADDED_AT` (shared),
+   * filled in by a GitHub Action after the merge. Missing for a game not merged yet.
    */
-  addedAt: string;
+  addedAt?: string;
   localModes: LocalMode[];
   Local: ComponentType<{ mode: LocalMode }>;
   /** Illustrated rules (goal, how to play, how to win), shown before and during the game. */
@@ -418,10 +417,7 @@ const games: Entry<GameUi>[] = [
   },
 ];
 
-// Not defined outside Vite builds (e.g. in tests).
-const gitDates = typeof __GAME_ADDED_AT__ === 'undefined' ? {} : __GAME_ADDED_AT__;
-
-export const gameList = games.map((g) => ({ ...g, addedAt: gitDates[g.id] ?? ADDED_AT[g.id] }) as GameUi);
+export const gameList = games.map((g) => ({ ...g, addedAt: ADDED_AT[g.id] }) as GameUi);
 
 /** Games that can be played online (rooms, invites, leaderboard). */
 export const onlineGameList = gameList.filter((g): g is OnlineGameUi => !g.solo);

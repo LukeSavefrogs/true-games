@@ -48,7 +48,7 @@ describe('daily missions', () => {
 
   it('counts a game first played alone as added online when its online mode came', () => {
     expect(ONLINE_ADDED_AT.sudoku).toBe(ONLINE_SINCE.sudoku);
-    expect(Date.parse(ONLINE_SINCE.sudoku!)).toBeGreaterThan(Date.parse(ADDED_AT.sudoku));
+    expect(Date.parse(ONLINE_SINCE.sudoku!)).toBeGreaterThan(Date.parse(ADDED_AT.sudoku!));
     expect(ONLINE_ADDED_AT.tris).toBe(ADDED_AT.tris);
   });
 
