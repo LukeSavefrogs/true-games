@@ -171,134 +171,136 @@ msgid "Servizio non disponibile, riprova"
 msgstr "Servicio no disponible, inténtalo de nuevo"
 
 #. js-lingui-explicit-id
-#: ../server/src/db.ts:494
+#: ../server/src/db.ts:572
 msgid "Non puoi aggiungere te stesso"
 msgstr "No puedes añadirte a ti mismo"
 
 #. js-lingui-explicit-id
-#: ../server/src/db.ts:495
-#: ../server/src/index.ts:492
-#: ../server/src/index.ts:514
+#: ../server/src/db.ts:573
+#: ../server/src/index.ts:510
+#: ../server/src/index.ts:532
 msgid "Giocatore non trovato"
 msgstr "Jugador no encontrado"
 
 #. js-lingui-explicit-id
-#: ../server/src/db.ts:498
+#: ../server/src/db.ts:576
 msgid "Siete già amici"
 msgstr "Ya sois amigos"
 
 #. js-lingui-explicit-id
-#: ../server/src/db.ts:499
+#: ../server/src/db.ts:577
 msgid "Richiesta già inviata"
 msgstr "Solicitud ya enviada"
 
 #. js-lingui-explicit-id
-#: ../server/src/db.ts:504
+#: ../server/src/db.ts:582
 msgid "Hai raggiunto il limite di amici"
 msgstr "Has alcanzado el límite de amigos"
 
 #. js-lingui-explicit-id
-#: ../server/src/index.ts:255
+#: ../server/src/index.ts:256
 msgid "\"{name}\" è il nome di un account: accedi o scegli un altro nome"
 msgstr "\"{name}\" es el nombre de una cuenta: inicia sesión o elige otro nombre"
 
 #. js-lingui-explicit-id
-#: ../server/src/index.ts:382
+#: ../server/src/index.ts:383
+#: ../server/src/index.ts:392
+#: ../server/src/index.ts:400
 msgid "Classifica non disponibile"
 msgstr "Clasificación no disponible"
 
 #. js-lingui-explicit-id
-#: ../server/src/index.ts:391
+#: ../server/src/index.ts:409
 msgid "Statistiche non disponibili"
 msgstr "Estadísticas no disponibles"
 
 #. js-lingui-explicit-id
-#: ../server/src/index.ts:401
+#: ../server/src/index.ts:419
 msgid "Missioni non disponibili"
 msgstr "Misiones no disponibles"
 
 #. js-lingui-explicit-id
-#: ../server/src/index.ts:407
+#: ../server/src/index.ts:425
 msgid "Partita non valida"
 msgstr "Partida no válida"
 
 #. js-lingui-explicit-id
-#: ../server/src/index.ts:409
+#: ../server/src/index.ts:427
 msgid "Troppe partite inviate, riprova più tardi"
 msgstr "Demasiadas partidas enviadas, inténtalo más tarde"
 
 #. js-lingui-explicit-id
-#: ../server/src/index.ts:425
+#: ../server/src/index.ts:443
 msgid "Partita non salvata"
 msgstr "Partida no guardada"
 
 #. js-lingui-explicit-id
-#: ../server/src/index.ts:440
+#: ../server/src/index.ts:458
 msgid "Preferiti non disponibili"
 msgstr "Favoritos no disponibles"
 
 #. js-lingui-explicit-id
-#: ../server/src/index.ts:445
+#: ../server/src/index.ts:463
 msgid "Gioco non valido"
 msgstr "Juego no válido"
 
 #. js-lingui-explicit-id
-#: ../server/src/index.ts:451
+#: ../server/src/index.ts:469
 msgid "Preferito non salvato, riprova"
 msgstr "Favorito no guardado, inténtalo de nuevo"
 
 #. js-lingui-explicit-id
-#: ../server/src/index.ts:460
+#: ../server/src/index.ts:478
 msgid "Accedi per avere degli amici"
 msgstr "Inicia sesión para tener amigos"
 
 #. js-lingui-explicit-id
-#: ../server/src/index.ts:475
+#: ../server/src/index.ts:493
 msgid "Amici non disponibili"
 msgstr "Amigos no disponibles"
 
 #. js-lingui-explicit-id
-#: ../server/src/index.ts:483
+#: ../server/src/index.ts:501
 msgid "Ricerca non disponibile"
 msgstr "Búsqueda no disponible"
 
 #. js-lingui-explicit-id
-#: ../server/src/index.ts:490
+#: ../server/src/index.ts:508
 msgid "Richiesta non inviata, riprova"
 msgstr "Solicitud no enviada, inténtalo de nuevo"
 
 #. js-lingui-explicit-id
-#: ../server/src/index.ts:501
+#: ../server/src/index.ts:519
 msgid "Risposta non salvata, riprova"
 msgstr "Respuesta no guardada, inténtalo de nuevo"
 
 #. js-lingui-explicit-id
-#: ../server/src/index.ts:504
+#: ../server/src/index.ts:522
 msgid "Richiesta non trovata"
 msgstr "Solicitud no encontrada"
 
 #. js-lingui-explicit-id
-#: ../server/src/index.ts:512
+#: ../server/src/index.ts:530
 msgid "Amico non rimosso, riprova"
 msgstr "Amigo no eliminado, inténtalo de nuevo"
 
 #. js-lingui-explicit-id
-#: ../server/src/index.ts:522
+#: ../server/src/index.ts:540
 msgid "Invito non inviato, riprova"
 msgstr "Invitación no enviada, inténtalo de nuevo"
 
 #. js-lingui-explicit-id
-#: ../server/src/index.ts:524
+#: ../server/src/index.ts:542
 msgid "Puoi invitare solo i tuoi amici"
 msgstr "Solo puedes invitar a tus amigos"
 
 #. js-lingui-explicit-id
-#: ../server/src/index.ts:526
+#: ../server/src/index.ts:544
 msgid "Il tuo amico non è online"
 msgstr "Tu amigo no está en línea"
 
 #. js-lingui-explicit-id
-#: ../server/src/index.ts:527
+#: ../server/src/index.ts:545
 msgid "Il tuo amico sta già giocando"
 msgstr "Tu amigo ya está jugando"
 
@@ -2144,7 +2146,7 @@ msgstr "Cosmos"
 
 #: src/App.tsx:44
 #: src/App.tsx:45
-#: src/pages/LeaderboardPage.tsx:45
+#: src/pages/LeaderboardPage.tsx:47
 msgid "Classifica"
 msgstr "Clasificación"
 
@@ -2177,7 +2179,8 @@ msgstr "Ver perfil"
 #: src/pages/FriendsPage.tsx:58
 #: src/pages/FriendsPage.tsx:75
 #: src/pages/FriendsPage.tsx:96
-#: src/pages/LeaderboardPage.tsx:49
+#: src/pages/LeaderboardPage.tsx:51
+#: src/pages/RecordsBoard.tsx:87
 msgid "Amici"
 msgstr "Amigos"
 
@@ -2628,7 +2631,8 @@ msgid "Nelle partite a coppie, «In squadra» mette l'amico nella tua squadra."
 msgstr "En las partidas por parejas, «En equipo» pone a tu amigo en tu equipo."
 
 #: src/components/RoomInvites.tsx:51
-#: src/pages/LeaderboardPage.tsx:62
+#: src/pages/LeaderboardPage.tsx:65
+#: src/pages/RecordsBoard.tsx:108
 msgid "Aggiungi amici"
 msgstr "Añadir amigos"
 
@@ -2883,12 +2887,21 @@ msgid "{n, plural, one {mangia # frutto in una partita} other {mangia # frutti i
 msgstr "{n, plural, one {come # fruta en una partida} other {come # frutas en una partida}}"
 
 #: src/components/missionRules.ts:33
+#: src/games/snake/SnakeCollection.tsx:17
+#: src/games/snake/SnakeLocal.tsx:39
+#: src/games/soloRecords.ts:12
+msgid "Classica"
+msgstr "Clásica"
+
+#: src/components/missionRules.ts:33
 #: src/components/missionRules.ts:38
 #: src/games/airhockey/AirHockeyLocal.tsx:23
 #: src/games/kaboo/KabooLocal.tsx:25
 #: src/games/snake/SnakeCollection.tsx:18
-#: src/games/snake/SnakeLocal.tsx:39
+#: src/games/snake/SnakeLocal.tsx:40
 #: src/games/solitaire/SolitaireLocal.tsx:26
+#: src/games/soloRecords.ts:12
+#: src/games/soloRecords.ts:13
 #: src/games/sudoku/SudokuLocal.tsx:34
 msgid "Facile"
 msgstr "Fácil"
@@ -2898,8 +2911,10 @@ msgstr "Fácil"
 #: src/games/airhockey/AirHockeyLocal.tsx:24
 #: src/games/kaboo/KabooLocal.tsx:25
 #: src/games/snake/SnakeCollection.tsx:19
-#: src/games/snake/SnakeLocal.tsx:40
+#: src/games/snake/SnakeLocal.tsx:41
 #: src/games/solitaire/SolitaireLocal.tsx:27
+#: src/games/soloRecords.ts:12
+#: src/games/soloRecords.ts:13
 #: src/games/sudoku/SudokuLocal.tsx:35
 msgid "Medio"
 msgstr "Medio"
@@ -2909,17 +2924,13 @@ msgstr "Medio"
 #: src/games/airhockey/AirHockeyLocal.tsx:25
 #: src/games/kaboo/KabooLocal.tsx:25
 #: src/games/snake/SnakeCollection.tsx:20
-#: src/games/snake/SnakeLocal.tsx:41
+#: src/games/snake/SnakeLocal.tsx:42
 #: src/games/solitaire/SolitaireLocal.tsx:28
+#: src/games/soloRecords.ts:12
+#: src/games/soloRecords.ts:13
 #: src/games/sudoku/SudokuLocal.tsx:36
 msgid "Difficile"
 msgstr "Difícil"
-
-#: src/components/missionRules.ts:33
-#: src/games/snake/SnakeCollection.tsx:17
-#: src/games/snake/SnakeLocal.tsx:38
-msgid "Classica"
-msgstr "Clásica"
 
 #: src/components/missionRules.ts:36
 msgid "{n, plural, one {trova # numero in totale} other {trova # numeri in totale}}"
@@ -2930,6 +2941,7 @@ msgid "{n, plural, one {trova # numero in una partita} other {trova # numeri in 
 msgstr "{n, plural, one {encuentra # número en una partida} other {encuentra # números en una partida}}"
 
 #: src/components/missionRules.ts:38
+#: src/games/soloRecords.ts:13
 #: src/games/sudoku/SudokuLocal.tsx:37
 msgid "Master"
 msgstr "Maestro"
@@ -3063,10 +3075,13 @@ msgid "Punteggio"
 msgstr "Puntuación"
 
 #: src/games/2048/Local2048.tsx:199
-#: src/games/snake/SnakeLocal.tsx:317
+#: src/games/snake/SnakeLocal.tsx:129
+#: src/games/snake/SnakeLocal.tsx:327
 #: src/games/solitaire/SolitaireSolo.tsx:88
 #: src/games/sudoku/SudokuLocal.tsx:111
 #: src/games/sudoku/SudokuLocal.tsx:298
+#: src/pages/LeaderboardPage.tsx:53
+#: src/pages/RecordsBoard.tsx:118
 msgid "Record"
 msgstr "Récord"
 
@@ -3089,7 +3104,7 @@ msgid "Nuova partita"
 msgstr "Nueva partida"
 
 #: src/games/2048/Local2048.tsx:231
-#: src/games/snake/SnakeLocal.tsx:335
+#: src/games/snake/SnakeLocal.tsx:345
 #: src/games/solitaire/SolitaireSolo.tsx:222
 #: src/games/sudoku/SudokuLocal.tsx:311
 msgid "Nuovo record!"
@@ -3121,7 +3136,7 @@ msgid "Scorri in qualsiasi direzione (o usa le frecce) per fondere le tessere ug
 msgstr "¡Desliza en cualquier dirección (o usa las flechas) para fusionar las fichas iguales!"
 
 #: src/games/2048/Local2048.tsx:257
-#: src/games/snake/SnakeLocal.tsx:367
+#: src/games/snake/SnakeLocal.tsx:377
 #: src/games/solitaire/SolitaireSolo.tsx:239
 #: src/games/sudoku/SudokuLocal.tsx:365
 msgid "1 giocatore · Punti solo con le missioni"
@@ -3241,6 +3256,7 @@ msgstr "Entrenamiento contra el ordenador"
 #: src/games/memory/MemoryLocal.tsx:53
 #: src/games/sudoku/SudokuLocal.tsx:100
 #: src/games/sudoku/SudokuLocal.tsx:101
+#: src/pages/RecordsBoard.tsx:69
 msgid "Difficoltà"
 msgstr "Dificultad"
 
@@ -3253,7 +3269,7 @@ msgstr "Dificultad"
 #: src/games/hangman/HangmanLocal.tsx:38
 #: src/games/memory/MemoryLocal.tsx:63
 #: src/games/rps/RpsLocal.tsx:25
-#: src/games/snake/SnakeLocal.tsx:133
+#: src/games/snake/SnakeLocal.tsx:139
 #: src/games/solitaire/SolitaireLocal.tsx:55
 #: src/games/solitaire/SolitaireSolo.tsx:92
 #: src/games/sudoku/SudokuLocal.tsx:115
@@ -4084,6 +4100,7 @@ msgstr "Ofrecer tablas"
 
 #: src/games/domino/DominoLocal.tsx:37
 #: src/games/farkle/FarkleLocal.tsx:49
+#: src/pages/RecordsBoard.tsx:85
 msgid "Giocatori"
 msgstr "Jugadores"
 
@@ -5375,7 +5392,7 @@ msgid "Carta coperta {n} di {name}"
 msgstr "Carta boca abajo {n} de {name}"
 
 #: src/games/kaboo/KabooTable.tsx:272
-#: src/pages/LeaderboardPage.tsx:83
+#: src/pages/LeaderboardPage.tsx:88
 msgid "Punti"
 msgstr "Puntos"
 
@@ -5430,7 +5447,8 @@ msgid "Prossima mano"
 msgstr "Siguiente mano"
 
 #: src/games/kaboo/KabooTable.tsx:365
-#: src/pages/LeaderboardPage.tsx:82
+#: src/pages/LeaderboardPage.tsx:87
+#: src/pages/RecordsBoard.tsx:117
 msgid "Giocatore"
 msgstr "Jugador"
 
@@ -5985,7 +6003,7 @@ msgid "Lascia la carta in tavola"
 msgstr "Deja la carta en la mesa"
 
 #: src/games/rubamazzo/RubamazzoTable.tsx:290
-#: src/games/snake/SnakeLocal.tsx:335
+#: src/games/snake/SnakeLocal.tsx:345
 #: src/games/solitaire/SolitaireSolo.tsx:222
 #: src/games/sudoku/SudokuLocal.tsx:311
 msgid "Partita finita"
@@ -6544,88 +6562,88 @@ msgstr "Aspectos de la serpiente"
 msgid "Completa le missioni di Snake per sbloccare nuove skin."
 msgstr "Completa las misiones de Snake para desbloquear nuevos aspectos."
 
-#: src/games/snake/SnakeLocal.tsx:45
+#: src/games/snake/SnakeLocal.tsx:46
 msgid "Si parte piano e il serpente accelera a ogni frutto."
 msgstr "Empieza despacio y la serpiente acelera con cada fruta."
 
-#: src/games/snake/SnakeLocal.tsx:46
+#: src/games/snake/SnakeLocal.tsx:47
 msgid "Velocità lenta e costante per tutta la partita."
 msgstr "Velocidad lenta y constante durante toda la partida."
 
-#: src/games/snake/SnakeLocal.tsx:47
+#: src/games/snake/SnakeLocal.tsx:48
 msgid "Velocità media e costante per tutta la partita."
 msgstr "Velocidad media y constante durante toda la partida."
 
-#: src/games/snake/SnakeLocal.tsx:48
+#: src/games/snake/SnakeLocal.tsx:49
 msgid "Velocità alta e costante per tutta la partita."
 msgstr "Velocidad alta y constante durante toda la partida."
 
-#: src/games/snake/SnakeLocal.tsx:116
+#: src/games/snake/SnakeLocal.tsx:117
 #: src/games/sudoku/SudokuLocal.tsx:93
 msgid "Partita in solitaria"
 msgstr "Partida en solitario"
 
-#: src/games/snake/SnakeLocal.tsx:117
 #: src/games/snake/SnakeLocal.tsx:118
+#: src/games/snake/SnakeLocal.tsx:119
 msgid "Velocità"
 msgstr "Velocidad"
 
-#: src/games/snake/SnakeLocal.tsx:126
-#: src/games/snake/SnakeLocal.tsx:154
+#: src/games/snake/SnakeLocal.tsx:132
+#: src/games/snake/SnakeLocal.tsx:161
 msgid "Comandi"
 msgstr "Controles"
 
-#: src/games/snake/SnakeLocal.tsx:152
+#: src/games/snake/SnakeLocal.tsx:159
 msgid "Swipe"
 msgstr "Deslizar"
 
-#: src/games/snake/SnakeLocal.tsx:152
+#: src/games/snake/SnakeLocal.tsx:159
 msgid "Tasti"
 msgstr "Botones"
 
-#: src/games/snake/SnakeLocal.tsx:314
+#: src/games/snake/SnakeLocal.tsx:324
 msgid "Frutta"
 msgstr "Fruta"
 
 #. placeholder {0}: state.eaten
-#: src/games/snake/SnakeLocal.tsx:336
+#: src/games/snake/SnakeLocal.tsx:346
 msgid "{0, plural, one {Hai mangiato # frutto} other {Hai mangiato # frutti}}"
 msgstr "{0, plural, one {Has comido # fruta} other {Has comido # frutas}}"
 
 #. placeholder {0}: newSkins.length
-#: src/games/snake/SnakeLocal.tsx:342
+#: src/games/snake/SnakeLocal.tsx:352
 msgid "{0, plural, one {Nuova skin sbloccata} other {Nuove skin sbloccate}}"
 msgstr "{0, plural, one {Nuevo aspecto desbloqueado} other {Nuevos aspectos desbloqueados}}"
 
-#: src/games/snake/SnakeLocal.tsx:347
+#: src/games/snake/SnakeLocal.tsx:357
 msgid "Cambia velocità"
 msgstr "Cambiar velocidad"
 
-#: src/games/snake/SnakeLocal.tsx:356
+#: src/games/snake/SnakeLocal.tsx:366
 msgid "Direzione"
 msgstr "Dirección"
 
-#: src/games/snake/SnakeLocal.tsx:357
+#: src/games/snake/SnakeLocal.tsx:367
 msgid "Su"
 msgstr "Arriba"
 
-#: src/games/snake/SnakeLocal.tsx:358
+#: src/games/snake/SnakeLocal.tsx:368
 msgid "Sinistra"
 msgstr "Izquierda"
 
-#: src/games/snake/SnakeLocal.tsx:359
+#: src/games/snake/SnakeLocal.tsx:369
 msgid "Destra"
 msgstr "Derecha"
 
-#: src/games/snake/SnakeLocal.tsx:360
+#: src/games/snake/SnakeLocal.tsx:370
 msgid "Giù"
 msgstr "Abajo"
 
-#: src/games/snake/SnakeLocal.tsx:369
+#: src/games/snake/SnakeLocal.tsx:379
 msgid "Scorri sull'arena o usa le frecce per partire"
 msgstr "Desliza sobre la arena o usa las flechas para empezar"
 
-#: src/games/snake/SnakeLocal.tsx:370
+#: src/games/snake/SnakeLocal.tsx:380
 msgid "Premi una freccia per partire"
 msgstr "Pulsa una flecha para empezar"
 
@@ -6674,8 +6692,8 @@ msgid "Dal {SNAKE_WRAP_AFTER}° frutto la testa esce da destra e rientra da sini
 msgstr "Desde la {SNAKE_WRAP_AFTER}.ª fruta la cabeza sale por la derecha y vuelve a entrar por la izquierda."
 
 #: src/games/snake/SnakeRules.tsx:96
-msgid "Ogni frutto vale un punto: se ne mangi più del tuo <0>record</0>, il nuovo record resta salvato su questo dispositivo. È un gioco per un giocatore: le partite non danno punti in classifica, ma fanno avanzare le missioni in singolo del profilo, che danno punti extra."
-msgstr "Cada fruta vale un punto: si comes más que tu <0>récord</0>, el nuevo récord se guarda en este dispositivo. Es un juego para un jugador: las partidas no dan puntos en la clasificación, pero hacen avanzar las misiones para un jugador del perfil, que dan puntos extra."
+msgid "Ogni frutto vale un punto: se ne mangi più del tuo <0>record</0> a quella velocità, il nuovo record resta salvato, uno per ogni velocità. Nella pagina Classifica, sotto Record, puoi confrontarlo con quello degli altri giocatori. Le partite non danno punti in classifica, ma fanno avanzare le missioni in singolo del profilo, che danno punti extra."
+msgstr "Cada fruta vale un punto: si comes más que tu <0>récord</0> a esa velocidad, el nuevo récord queda guardado, uno por cada velocidad. En la página Clasificación, en Récord, puedes compararlo con el de los demás jugadores. Las partidas no dan puntos en la clasificación, pero hacen avanzar las misiones individuales del perfil, que dan puntos extra."
 
 #: src/games/snake/skins.ts:48
 msgid "Menta"
@@ -6845,10 +6863,12 @@ msgid "Le partite online assegnano i punti in classifica. Quelle contro il compu
 msgstr "Las partidas online dan puntos en la clasificación. Las partidas contra el ordenador son solo entrenamiento, las individuales cuentan para las misiones individuales."
 
 #: src/games/solitaire/SolitaireSolo.tsx:27
+#: src/games/soloRecords.ts:14
 msgid "1 carta"
 msgstr "1 carta"
 
 #: src/games/solitaire/SolitaireSolo.tsx:28
+#: src/games/soloRecords.ts:14
 msgid "3 carte"
 msgstr "3 cartas"
 
@@ -6976,6 +6996,18 @@ msgstr "Completar automáticamente"
 msgid "Non ho più mosse"
 msgstr "No tengo más jugadas"
 
+#: src/games/soloRecords.ts:20
+msgid "{n, plural, one {# frutto} other {# frutti}}"
+msgstr "{n, plural, one {# fruta} other {# frutas}}"
+
+#: src/games/soloRecords.ts:28
+msgid "La tessera più alta fatta in una partita."
+msgstr "La ficha más alta conseguida en una partida."
+
+#: src/games/soloRecords.ts:33
+msgid "Tessera"
+msgstr "Ficha"
+
 #: src/games/sudoku/SudokuBoard.tsx:54
 msgid "Riga {row}, colonna {col}, vuota"
 msgstr "Fila {row}, columna {col}, vacía"
@@ -7028,6 +7060,7 @@ msgstr "Errores"
 
 #: src/games/sudoku/SudokuLocal.tsx:294
 #: src/games/sudoku/SudokuOnline.tsx:124
+#: src/pages/RecordsBoard.tsx:118
 msgid "Tempo"
 msgstr "Tiempo"
 
@@ -7158,8 +7191,8 @@ msgid "Le caselle trovate da te e dall'avversario, in due colori."
 msgstr "Las casillas encontradas por ti y por tu rival, en dos colores."
 
 #: src/games/sudoku/SudokuRules.tsx:83
-msgid "Da solo vinci quando tutte le caselle sono giuste. Il cronometro misura quanto ci metti: il tempo migliore di ogni difficoltà resta salvato su questo dispositivo come record."
-msgstr "Jugando solo, ganas cuando todas las casillas son correctas. El cronómetro mide cuánto tardas: el mejor tiempo de cada dificultad queda guardado en este dispositivo como récord."
+msgid "Da solo vinci quando tutte le caselle sono giuste. Il cronometro misura quanto ci metti: il tempo migliore di ogni difficoltà resta salvato come record, da confrontare con gli altri giocatori nella pagina Classifica."
+msgstr "En solitario, ganas cuando todas las casillas son correctas. El cronómetro mide cuánto tardas: el mejor tiempo de cada dificultad queda guardado como récord, para compararlo con los demás jugadores en la página Clasificación."
 
 #: src/games/sudoku/SudokuRules.tsx:84
 msgid "Una partita interrotta resta salvata e si può continuare più tardi. Da solo le partite non danno punti in classifica, che si guadagnano solo con le missioni."
@@ -7351,7 +7384,7 @@ msgid "Vince {name}"
 msgstr "Gana {name}"
 
 #: src/marathon/MarathonParts.tsx:69
-#: src/pages/LeaderboardPage.tsx:154
+#: src/pages/LeaderboardPage.tsx:159
 msgid "Pareggio"
 msgstr "Empate"
 
@@ -7446,7 +7479,7 @@ msgid "Accedi"
 msgstr "Iniciar sesión"
 
 #: src/pages/AccountPage.tsx:43
-#: src/pages/LeaderboardPage.tsx:55
+#: src/pages/LeaderboardPage.tsx:58
 msgid "Registrati"
 msgstr "Regístrate"
 
@@ -7469,7 +7502,7 @@ msgid "partite"
 msgstr "partidas"
 
 #: src/pages/AccountPage.tsx:120
-#: src/pages/LeaderboardPage.tsx:115
+#: src/pages/LeaderboardPage.tsx:120
 msgid "vittorie"
 msgstr "victorias"
 
@@ -7753,77 +7786,103 @@ msgstr "Próximamente"
 msgid "Altri giochi in arrivo"
 msgstr "Más juegos en camino"
 
-#: src/pages/LeaderboardPage.tsx:48
+#: src/pages/LeaderboardPage.tsx:50
 msgid "Globale"
 msgstr "Global"
 
-#: src/pages/LeaderboardPage.tsx:50
+#: src/pages/LeaderboardPage.tsx:52
 msgid "Personale"
 msgstr "Personal"
 
-#: src/pages/LeaderboardPage.tsx:55
+#: src/pages/LeaderboardPage.tsx:58
 msgid "In classifica ci sono solo i giocatori registrati."
 msgstr "En la clasificación solo aparecen los jugadores registrados."
 
-#: src/pages/LeaderboardPage.tsx:56
+#: src/pages/LeaderboardPage.tsx:59
 msgid "per entrarci: i punti che hai già fatto su questo dispositivo restano tuoi."
 msgstr "para entrar: los puntos que ya has conseguido en este dispositivo siguen siendo tuyos."
 
-#: src/pages/LeaderboardPage.tsx:62
+#: src/pages/LeaderboardPage.tsx:65
+#: src/pages/RecordsBoard.tsx:108
 msgid "Qui ti confronti solo con i tuoi amici."
 msgstr "Aquí te comparas solo con tus amigos."
 
-#: src/pages/LeaderboardPage.tsx:69
+#: src/pages/LeaderboardPage.tsx:74
+#: src/pages/RecordsBoard.tsx:86
 msgid "Tutti"
 msgstr "Todos"
 
-#: src/pages/LeaderboardPage.tsx:76
+#: src/pages/LeaderboardPage.tsx:81
 msgid "Nessuna partita online ancora. Sii il primo!"
 msgstr "Todavía no hay partidas online. ¡Sé el primero!"
 
-#: src/pages/LeaderboardPage.tsx:84
+#: src/pages/LeaderboardPage.tsx:89
 msgid "Vittorie / Pareggi / Sconfitte"
 msgstr "Victorias / Empates / Derrotas"
 
-#: src/pages/LeaderboardPage.tsx:84
+#: src/pages/LeaderboardPage.tsx:89
 msgid "V/P/S"
 msgstr "V/E/D"
 
-#: src/pages/LeaderboardPage.tsx:113
+#: src/pages/LeaderboardPage.tsx:118
 msgid "punti"
 msgstr "puntos"
 
-#: src/pages/LeaderboardPage.tsx:114
+#: src/pages/LeaderboardPage.tsx:119
 msgid "posizione"
 msgstr "posición"
 
-#: src/pages/LeaderboardPage.tsx:116
+#: src/pages/LeaderboardPage.tsx:121
 msgid "pareggi"
 msgstr "empates"
 
-#: src/pages/LeaderboardPage.tsx:117
+#: src/pages/LeaderboardPage.tsx:122
 msgid "sconfitte"
 msgstr "derrotas"
 
-#: src/pages/LeaderboardPage.tsx:121
+#: src/pages/LeaderboardPage.tsx:126
 msgid "Per gioco"
 msgstr "Por juego"
 
-#: src/pages/LeaderboardPage.tsx:146
+#: src/pages/LeaderboardPage.tsx:151
 msgid "Ultime partite"
 msgstr "Últimas partidas"
 
-#: src/pages/LeaderboardPage.tsx:148
+#: src/pages/LeaderboardPage.tsx:153
 msgid "Gioca una partita online per guadagnare punti."
 msgstr "Juega una partida online para ganar puntos."
 
-#: src/pages/LeaderboardPage.tsx:154
+#: src/pages/LeaderboardPage.tsx:159
 msgid "Vittoria"
 msgstr "Victoria"
 
-#: src/pages/LeaderboardPage.tsx:154
+#: src/pages/LeaderboardPage.tsx:159
 msgid "Sconfitta"
 msgstr "Derrota"
+
+#: src/pages/RecordsBoard.tsx:82
+msgid "Il tempo più breve per vincere una partita."
+msgstr "El tiempo más corto para ganar una partida."
+
+#: src/pages/RecordsBoard.tsx:83
+msgid "Il punteggio più alto in una partita."
+msgstr "La puntuación más alta en una partida."
+
+#: src/pages/RecordsBoard.tsx:97
+msgid "Il tuo record"
+msgstr "Tu récord"
+
+#: src/pages/RecordsBoard.tsx:102
+msgid "Non hai ancora un record qui: gioca una partita per stabilirlo."
+msgstr "Aún no tienes un récord aquí: juega una partida para establecerlo."
+
+#: src/pages/RecordsBoard.tsx:111
+msgid "Nessun record ancora qui. Sii il primo!"
+msgstr "Aún no hay récords aquí. ¡Sé el primero!"
+
+#: src/pages/RecordsBoard.tsx:119
+msgid "Data"
+msgstr "Fecha"
 
 #: src/pages/ResetPasswordPage.tsx:38
 msgid "Le due password non coincidono"
