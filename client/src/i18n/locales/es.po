@@ -8062,7 +8062,7 @@ msgstr "Este modo de juego no existe o el enlace está mal."
 
 #: src/marathon/MarathonLocal.tsx:90
 #: src/marathon/MarathonPage.tsx:56
-#: src/pages/Home.tsx:106
+#: src/pages/Home.tsx:114
 #: src/pages/RoomPage.tsx:163
 msgid "Maratona"
 msgstr "Maratón"
@@ -8551,70 +8551,70 @@ msgstr "Mira la partida en esta pantalla, sin jugar"
 msgid "Guarda"
 msgstr "Mirar"
 
-#: src/pages/Home.tsx:19
+#: src/pages/Home.tsx:20
 msgid "Più recenti"
 msgstr "Más recientes"
 
-#: src/pages/Home.tsx:20
+#: src/pages/Home.tsx:21
 msgid "Ordine alfabetico"
 msgstr "Orden alfabético"
 
-#: src/pages/Home.tsx:21
+#: src/pages/Home.tsx:22
 msgid "Più giocati"
 msgstr "Más jugados"
 
-#: src/pages/Home.tsx:101
+#: src/pages/Home.tsx:109
 msgid "A cosa giochiamo?"
 msgstr "¿A qué jugamos?"
 
-#: src/pages/Home.tsx:116
-#: src/pages/Home.tsx:117
+#: src/pages/Home.tsx:124
+#: src/pages/Home.tsx:125
 msgid "Cerca un gioco"
 msgstr "Busca un juego"
 
-#: src/pages/Home.tsx:124
+#: src/pages/Home.tsx:132
 msgid "Numero di giocatori"
 msgstr "Número de jugadores"
 
-#: src/pages/Home.tsx:131
+#: src/pages/Home.tsx:139
 #: src/pages/LeaderboardPage.tsx:74
 #: src/pages/RecordsBoard.tsx:86
 msgid "Tutti"
 msgstr "Todos"
 
-#: src/pages/Home.tsx:139
+#: src/pages/Home.tsx:147
 msgid "{n, plural, one {# giocatore} other {# giocatori}}"
 msgstr "{n, plural, one {# jugador} other {# jugadores}}"
 
-#: src/pages/Home.tsx:151
+#: src/pages/Home.tsx:159
 msgid "Nessun gioco trovato."
 msgstr "No se encontró ningún juego."
 
-#: src/pages/Home.tsx:160
+#: src/pages/Home.tsx:168
 msgid "Mostra tutti i giochi"
 msgstr "Mostrar todos los juegos"
 
-#: src/pages/Home.tsx:181
+#: src/pages/Home.tsx:189
 msgid "Togli {game} dai preferiti"
 msgstr "Quitar {game} de favoritos"
 
-#: src/pages/Home.tsx:182
+#: src/pages/Home.tsx:190
 msgid "Aggiungi {game} ai preferiti"
 msgstr "Añadir {game} a favoritos"
 
-#: src/pages/Home.tsx:184
+#: src/pages/Home.tsx:192
 msgid "Togli dai preferiti"
 msgstr "Quitar de favoritos"
 
-#: src/pages/Home.tsx:184
+#: src/pages/Home.tsx:192
 msgid "Aggiungi ai preferiti"
 msgstr "Añadir a favoritos"
 
-#: src/pages/Home.tsx:195
+#: src/pages/Home.tsx:203
 msgid "Prossimamente"
 msgstr "Próximamente"
 
-#: src/pages/Home.tsx:196
+#: src/pages/Home.tsx:204
 msgid "Altri giochi in arrivo"
 msgstr "Más juegos en camino"
 

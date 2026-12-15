@@ -2,6 +2,7 @@ import type { MessageDescriptor } from '@lingui/core';
 import { t, ph, msg, plural } from '@lingui/core/macro';
 
 import { playerCounts } from '@veroplay/shared';
+import Fuse from 'fuse.js';
 import { Search, Star, Trophy, Users } from 'lucide-react';
 import { useEffect, useState } from 'react';
 import { Link } from 'react-router';
@@ -26,13 +27,19 @@ let lastSort: Sort = 'recent';
 let lastPlayers: number | null = null;
 let lastQuery = '';
 
-/** Lowercase, without accents: "Società" matches "societa". */
-const fold = (text: string) =>
-  text
-    .normalize('NFD')
-    .replace(/\p{M}/gu, '')
-    .toLowerCase()
-    .trim();
+/** Finds games by title even with a few typos ("scacci", "sudocu"), ignoring accents. */
+const SEARCH_OPTIONS = { keys: ['name'], threshold: 0.3, ignoreLocation: true, ignoreDiacritics: true };
+
+/** Ids of the games whose (translated) title matches the query. */
+const searchGames = (query: string) =>
+  new Set(
+    new Fuse(
+      gameList.map((g) => ({ id: g.id, name: tr(g.name) })),
+      SEARCH_OPTIONS,
+    )
+      .search(query)
+      .map((r) => r.item.id),
+  );
 
 /** Every number of players some game supports, for the filter. */
 const PLAYER_COUNTS = [...new Set(gameList.flatMap((g) => playerCounts(g.id)))].sort((a, b) => a - b);
@@ -65,11 +72,12 @@ export function Home() {
   const [query, setQuery] = useState(lastQuery);
   const [error, setError] = useState<string | null>(null);
   const favorites = prefs?.favorites ?? [];
-  const search = fold(query);
-  const filtering = players !== null || search !== '';
+  const search = query.trim();
+  const found = search ? searchGames(search) : null;
+  const filtering = players !== null || found !== null;
   const games = sortGames(
     gameList.filter(
-      (g) => (players === null || playerCounts(g.id).includes(players)) && fold(tr(g.name)).includes(search),
+      (g) => (players === null || playerCounts(g.id).includes(players)) && (found === null || found.has(g.id)),
     ),
     sort,
     favorites,
