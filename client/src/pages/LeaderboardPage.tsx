@@ -70,7 +70,7 @@ export function LeaderboardPage() {
 
       {(tab === 'globale' || tab === 'amici') && (
         <>
-          <div className="chips">
+          <div className="chips game-chips">
             <button className={gameId === null ? 'active' : ''} onClick={() => setGameId(null)}>{t`Tutti`}</button>
             {onlineGameList.map((g) => (
               <button key={g.id} className={gameId === g.id ? 'active' : ''} onClick={() => setGameId(g.id)}>

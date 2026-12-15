@@ -283,6 +283,11 @@ h1, h2, .game-card strong, .outcome-text, .status, .turn-card, .watch-big { font
   color: var(--muted);
 }
 .chips button { flex: 0 0 auto; background: var(--card); border-radius: 999px; }
+/* Many games: one row to swipe on phones, instead of a wall of chips. */
+@media (max-width: 600px) {
+  .game-chips { flex-wrap: nowrap; overflow-x: auto; margin-inline: -1rem; padding: 0 1rem 0.3rem; scrollbar-width: none; }
+  .game-chips::-webkit-scrollbar { display: none; }
+}
 .segmented button.active, .chips button.active { background: var(--lavender); color: var(--ink); }
 
 .game-area { display: flex; flex-direction: column; align-items: center; gap: 0.8rem; }
