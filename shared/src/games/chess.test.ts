@@ -153,9 +153,10 @@ describe('chess', () => {
       expect(flag('7k/8/8/8/8/8/8/R6K b - - 0 1')).toBe('time');
       // Black has only a pawn, which can still promote and mate.
       expect(flag('7k/7p/8/8/8/8/8/6NK w - - 0 1')).toBe('time');
-      // Only a knight, or a bare king, can't mate: draw.
-      expect(flag('7k/8/8/8/8/8/8/6NK b - - 0 1')).toBe('timeDraw');
+      // A bare king can't mate: draw.
       expect(flag('7k/8/8/8/8/8/8/6NK w - - 0 1')).toBe('timeDraw');
+      // A lone knight can, if the other side's pieces block its king (FIDE 6.9).
+      expect(flag('6rk/8/8/8/8/8/8/6NK b - - 0 1')).toBe('time');
     } finally {
       vi.useRealTimers();
     }

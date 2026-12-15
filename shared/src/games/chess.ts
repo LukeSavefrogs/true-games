@@ -198,10 +198,14 @@ export function chessFromFen(players: PlayerId[], fen: string, options?: GameOpt
   return { ...s, start: game.fen(), fen: game.fen(), board: cellsOf(game), turn, check: game.inCheck(), deadline: deadlineFor(s.clocks, turn, s.turnStart) };
 }
 
-/** `side` can't checkmate at all (only the king, or the king with one bishop or knight): a flag fall is then a draw. */
+/**
+ * `side` can't checkmate by any series of legal moves, so its opponent's flag
+ * fall is a draw (FIDE 6.9). Only a bare king can't: a lone knight or bishop
+ * can still mate if the other side has pieces to block its own king (the
+ * cases where neither side can mate already end as insufficient material).
+ */
 function cannotMate(board: ChessCell[], side: ChessSide): boolean {
-  const own = board.filter((p) => p && chessSide(p) === side && chessType(p) !== 'k') as ChessPiece[];
-  return own.length === 0 || (own.length === 1 && 'bn'.includes(chessType(own[0])));
+  return !board.some((p) => p && chessSide(p) === side && chessType(p) !== 'k');
 }
 
 const pick = <T extends string>(value: unknown, allowed: readonly T[], fallback: T): T =>
