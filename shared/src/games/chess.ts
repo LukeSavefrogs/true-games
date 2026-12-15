@@ -730,7 +730,7 @@ export type ChessLevel = 'facile' | 'media' | 'difficile';
 export const CHESS_CPU: Record<ChessLevel, { depth: number; ms: number; mistakes: number }> = {
   facile: { depth: 1, ms: 300, mistakes: 0.3 },
   media: { depth: 2, ms: 800, mistakes: 0.05 },
-  difficile: { depth: 4, ms: 2000, mistakes: 0 },
+  difficile: { depth: 5, ms: 2500, mistakes: 0 },
 };
 
 /**
