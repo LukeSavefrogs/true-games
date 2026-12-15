@@ -41,6 +41,8 @@ export function LeaderboardPage() {
     };
   }, [gameId, account, friends, tab]);
 
+  const played = stats ? stats.total.wins + stats.total.draws + stats.total.losses : 0;
+
   return (
     <>
       <h1 className="with-icon">
@@ -120,6 +122,7 @@ export function LeaderboardPage() {
             <div className="stat"><b>{stats.total.wins}</b><small>{t`vittorie`}</small></div>
             <div className="stat"><b>{stats.total.draws}</b><small>{t`pareggi`}</small></div>
             <div className="stat"><b>{stats.total.losses}</b><small>{t`sconfitte`}</small></div>
+            <div className="stat"><b>{played > 0 ? `${Math.round((stats.total.wins / played) * 100)}%` : '–'}</b><small>{t`vinte`}</small></div>
           </div>
           {stats.perGame.length > 0 && (
             <>

@@ -8691,6 +8691,7 @@ msgid "vittorie"
 msgstr "victorias"
 
 #: src/pages/AccountPage.tsx
+#: src/pages/LeaderboardPage.tsx
 msgid "vinte"
 msgstr "ganadas"
 
