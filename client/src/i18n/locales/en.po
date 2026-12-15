@@ -3418,7 +3418,7 @@ msgstr "Lost:"
 
 #: src/games/airhockey/AirHockeyLocal.tsx:131
 #: src/games/battleship/BattleshipLocal.tsx:135
-#: src/games/chess/ChessLocal.tsx:168
+#: src/games/chess/ChessLocal.tsx:179
 #: src/games/dama/DamaLocal.tsx:172
 #: src/games/farkle/FarkleLocal.tsx:164
 #: src/games/forza4/Forza4Local.tsx:160
@@ -3432,7 +3432,7 @@ msgstr "Change options"
 
 #: src/games/airhockey/AirHockeyLocal.tsx:133
 #: src/games/battleship/BattleshipLocal.tsx:137
-#: src/games/chess/ChessLocal.tsx:169
+#: src/games/chess/ChessLocal.tsx:180
 #: src/games/dama/DamaLocal.tsx:173
 #: src/games/domino/DominoLocal.tsx:152
 #: src/games/farkle/FarkleLocal.tsx:166
@@ -3823,7 +3823,7 @@ msgid "Tocca per vedere le carte"
 msgstr "Tap to see the cards"
 
 #: src/games/briscola/BriscolaLocal.tsx:134
-#: src/games/chess/ChessLocal.tsx:162
+#: src/games/chess/ChessLocal.tsx:168
 #: src/games/dama/DamaLocal.tsx:166
 #: src/games/forza4/Forza4Local.tsx:145
 #: src/games/memory/MemoryLocal.tsx:164
@@ -4057,9 +4057,13 @@ msgstr "Cancel"
 msgid "Partita a due sullo stesso dispositivo"
 msgstr "Two players on the same device"
 
-#: src/games/chess/ChessLocal.tsx:153
+#: src/games/chess/ChessLocal.tsx:159
 msgid "Il computer si sta preparando…"
 msgstr "The computer is getting ready…"
+
+#: src/games/chess/ChessLocal.tsx:176
+msgid "Non è stato possibile scaricare il motore del computer (sei offline?): per ora gioca mosse a caso, quindi è molto più debole del livello scelto."
+msgstr "The computer's engine couldn't be downloaded (are you offline?): for now it plays random moves, so it is much weaker than the chosen level."
 
 #: src/games/chess/ChessRules.tsx:45
 msgid "Dare scacco matto al re avversario: attaccarlo in modo che non abbia più scampo."

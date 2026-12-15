@@ -20,7 +20,7 @@ import { tr } from '../../i18n';
 import { useMarathon } from '../../marathon/context';
 import { SetupButton } from '../../marathon/SetupButton';
 import { ChessTable } from './ChessTable';
-import { stockfishMove, stockfishReady, type ChessLevel } from './stockfish';
+import { stockfishMove, stockfishLoading, type ChessLevel } from './stockfish';
 
 const LEVELS: ChessLevel[] = ['facile', 'media', 'difficile'];
 const LEVEL_NAMES: Record<ChessLevel, MessageDescriptor> = {
@@ -100,12 +100,18 @@ function ChessGame({ vsCpu, options, level, onChange }: GameProps) {
   // The computer (Stockfish) thinks after a short pause, so the last move can be seen.
   // The first time it is also downloaded, which can take a few seconds on a slow connection: a notice says so.
   const [preparing, setPreparing] = useState(false);
+  // Stockfish couldn't be downloaded or started: the computer plays random moves, and says so.
+  const [weak, setWeak] = useState(false);
   useEffect(() => {
     if (!vsCpu || current !== 'cpu') return;
     let stale = false;
-    if (!stockfishReady()) setPreparing(true);
+    if (stockfishLoading()) setPreparing(true);
     const timer = setTimeout(() => {
-      void stockfishMove(state.fen, level).then((move) => !stale && apply(move, 'cpu'));
+      void stockfishMove(state.fen, level).then(({ random, ...move }) => {
+        if (stale) return;
+        setWeak(!!random);
+        apply(move, 'cpu');
+      });
     }, 300);
     return () => {
       stale = true;
@@ -165,6 +171,11 @@ function ChessGame({ vsCpu, options, level, onChange }: GameProps) {
         }
       />
       {result && <LocalEnd result={result} name={(id) => names[id]} you={vsCpu ? 'tu' : undefined} onRematch={rematch} />}
+      {weak && (
+        <p className="notice" role="status">
+          {t`Non è stato possibile scaricare il motore del computer (sei offline?): per ora gioca mosse a caso, quindi è molto più debole del livello scelto.`}
+        </p>
+      )}
       <SetupButton onClick={onChange}>{t`Cambia opzioni`}</SetupButton>
       {vsCpu && <p className="hint">{t`Le partite contro il computer non assegnano punti in classifica.`}</p>}
     </div>

@@ -20,6 +20,8 @@ export interface EngineMove {
   from: number;
   to: number;
   promo?: ChessPromotion;
+  /** Stockfish couldn't run: a random legal move. */
+  random?: boolean;
 }
 
 /**
@@ -98,11 +100,16 @@ class Stockfish {
 }
 
 let engine: Stockfish | null = null;
-/** After a failure, random moves until then, so an offline game doesn't wait at every move. */
-let retryAt = 0;
+/**
+ * Stockfish failed to start: random moves from then on, so the game doesn't
+ * wait at every move. It is tried again once the device is back online.
+ */
+let failed = false;
+addEventListener('online', () => (failed = false));
 
-/** Whether Stockfish is downloaded and running, so its moves come at once. */
-export const stockfishReady = () => engine?.started ?? false;
+/** Whether the next move waits for Stockfish to download and start (it isn't running, nor known to fail). */
+export const stockfishLoading = () => !failed && !engine?.started;
+
 
 /**
  * The computer's move in the position `fen`. If Stockfish can't run (an old
@@ -111,7 +118,7 @@ export const stockfishReady = () => engine?.started ?? false;
  */
 export async function stockfishMove(fen: string, level: ChessLevel): Promise<EngineMove> {
   try {
-    if (Date.now() < retryAt) throw new Error('Stockfish failed recently');
+    if (failed) throw new Error('Stockfish failed to start before');
     engine ??= new Stockfish();
     const { skill, ms } = STOCKFISH_LEVELS[level];
     const best = await engine.bestMove(fen, skill, ms);
@@ -120,11 +127,11 @@ export async function stockfishMove(fen: string, level: ChessLevel): Promise<Eng
     }
   } catch (e) {
     console.warn('Stockfish unavailable, playing a random move', e);
-    if (Date.now() >= retryAt) retryAt = Date.now() + 60_000;
+    failed = true;
     engine?.terminate();
     engine = null;
   }
   const legal = chessMoves({ fen });
   const { from, to, promo } = legal[Math.floor(Math.random() * legal.length)];
-  return { from, to, ...(promo ? { promo } : {}) };
+  return { from, to, ...(promo ? { promo } : {}), random: true };
 }
