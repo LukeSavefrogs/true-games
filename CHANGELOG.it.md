@@ -33,6 +33,10 @@ e questo progetto segue il [Versionamento Semantico](https://semver.org/lang/it/
 
 ### Corretto
 
+- **Classifica**: aperta direttamente (link o ricarica), non dice più
+  "Server non raggiungibile" con il server attivo; se il caricamento
+  non riesce, il pulsante "Riprova" ci prova di nuovo.
+
 - **Tema chiaro**: con il "Tema scuro" per i siti di Chrome attivo
   (Android), i dadi e gli altri dettagli chiari non diventano più scuri e
   illeggibili: l'app mantiene il tema scelto nel menu.

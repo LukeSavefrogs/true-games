@@ -32,6 +32,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Fixed
 
+- **Leaderboard**: opened directly (link or reload), it no longer says
+  "Server unreachable" with the server up; if loading fails, a
+  "Try again" button reloads it.
+
 - **Light theme**: with Chrome's "Dark theme" for websites on (Android),
   the dice and other light details no longer turn dark and unreadable:
   the app keeps the theme chosen in the menu.
