@@ -2435,7 +2435,7 @@ msgstr "Continue"
 #: src/components/OutcomeTitle.tsx:9
 #: src/games/briscola/BriscolaTable.tsx:69
 #: src/games/kaboo/KabooTable.tsx:205
-#: src/games/ludo/LudoTable.tsx:66
+#: src/games/ludo/LudoTable.tsx:67
 #: src/games/scartino/ScartinoTable.tsx:103
 #: src/games/tris/TrisLocal.tsx:66
 msgid "Hai vinto!"
@@ -2941,7 +2941,7 @@ msgstr "Start"
 #: src/games/kaboo/KabooTable.tsx:90
 #: src/games/kaboo/KabooTable.tsx:271
 #: src/games/ludo/LudoLocal.tsx:52
-#: src/games/ludo/LudoTable.tsx:90
+#: src/games/ludo/LudoTable.tsx:93
 #: src/games/memory/MemoryLocal.tsx:83
 #: src/games/rps/RpsLocal.tsx:78
 #: src/games/rubamazzo/RubamazzoLocal.tsx:69
@@ -3446,7 +3446,7 @@ msgid "Avete vinto!"
 msgstr "You won!"
 
 #: src/games/briscola/BriscolaTable.tsx:70
-#: src/games/ludo/LudoTable.tsx:66
+#: src/games/ludo/LudoTable.tsx:67
 #: src/games/scartino/ScartinoTable.tsx:103
 #: src/games/tris/TrisLocal.tsx:66
 msgid "Vince {name}!"
@@ -3467,7 +3467,7 @@ msgstr "{name} takes the trick"
 #: src/games/briscola/BriscolaTable.tsx:75
 #: src/games/farkle/FarkleTable.tsx:127
 #: src/games/kaboo/KabooTable.tsx:214
-#: src/games/ludo/LudoTable.tsx:76
+#: src/games/ludo/LudoTable.tsx:77
 #: src/games/rubamazzo/RubamazzoTable.tsx:133
 #: src/games/scartino/ScartinoTable.tsx:114
 #: src/games/tris/TrisOnline.tsx:32
@@ -3480,7 +3480,7 @@ msgstr "{name}: play a card"
 
 #: src/games/briscola/BriscolaTable.tsx:97
 #: src/games/kaboo/KabooTable.tsx:271
-#: src/games/ludo/LudoTable.tsx:90
+#: src/games/ludo/LudoTable.tsx:93
 #: src/games/scartino/ScartinoTable.tsx:157
 #: src/games/tris/TrisOnline.tsx:21
 msgid "(tu)"
@@ -4142,12 +4142,12 @@ msgid "scegli i dadi da mettere da parte"
 msgstr "choose the dice to set aside"
 
 #: src/games/farkle/FarkleTable.tsx:124
-#: src/games/ludo/LudoTable.tsx:73
+#: src/games/ludo/LudoTable.tsx:74
 msgid "Tocca a te: {action}"
 msgstr "Your turn: {action}"
 
 #: src/games/farkle/FarkleTable.tsx:126
-#: src/games/ludo/LudoTable.tsx:75
+#: src/games/ludo/LudoTable.tsx:76
 msgid "{name}: {action}"
 msgstr "{name}: {action}"
 
@@ -5084,15 +5084,15 @@ msgstr "Hand"
 msgid "Totale"
 msgstr "Total"
 
-#: src/games/ludo/LudoBoard.tsx:130
+#: src/games/ludo/LudoBoard.tsx:131
 msgid "Pedina {n} {color}"
 msgstr "{color} pawn {n}"
 
-#: src/games/ludo/LudoBoard.tsx:185
+#: src/games/ludo/LudoBoard.tsx:186
 msgid "Tira il dado"
 msgstr "Roll the die"
 
-#: src/games/ludo/LudoBoard.tsx:185
+#: src/games/ludo/LudoBoard.tsx:186
 msgid "Dado: {n}"
 msgstr "Die: {n}"
 
@@ -5136,73 +5136,77 @@ msgstr "If no pawn can move, your turn passes (with a 6 you roll again)."
 msgid "Vince chi porta a casa per primo tutte le sue pedine."
 msgstr "The first to bring all their pawns home wins."
 
-#: src/games/ludo/LudoTable.tsx:37
+#: src/games/ludo/LudoTable.tsx:38
 msgid "Hai fatto {value}: nessuna mossa possibile, ritira!"
 msgstr "You rolled {value}: no move possible, roll again!"
 
-#: src/games/ludo/LudoTable.tsx:38
+#: src/games/ludo/LudoTable.tsx:39
 msgid "{name} ha fatto {value}: nessuna mossa possibile, ritira!"
 msgstr "{name} rolled {value}: no move possible, roll again!"
 
-#: src/games/ludo/LudoTable.tsx:41
+#: src/games/ludo/LudoTable.tsx:42
 msgid "Hai fatto {value}: nessuna mossa possibile"
 msgstr "You rolled {value}: no move possible"
 
-#: src/games/ludo/LudoTable.tsx:42
+#: src/games/ludo/LudoTable.tsx:43
 msgid "{name} ha fatto {value}: nessuna mossa possibile"
 msgstr "{name} rolled {value}: no move possible"
 
-#: src/games/ludo/LudoTable.tsx:46
+#: src/games/ludo/LudoTable.tsx:47
 msgid "Tre 6 di fila: perdi il turno"
 msgstr "Three 6s in a row: you lose your turn"
 
-#: src/games/ludo/LudoTable.tsx:46
+#: src/games/ludo/LudoTable.tsx:47
 msgid "Tre 6 di fila: {name} perde il turno"
 msgstr "Three 6s in a row: {name} loses the turn"
 
-#: src/games/ludo/LudoTable.tsx:49
+#: src/games/ludo/LudoTable.tsx:50
 msgid "Hai mangiato una pedina!"
 msgstr "You captured a pawn!"
 
-#: src/games/ludo/LudoTable.tsx:49
+#: src/games/ludo/LudoTable.tsx:50
 msgid "{name} ha mangiato una pedina!"
 msgstr "{name} captured a pawn!"
 
-#: src/games/ludo/LudoTable.tsx:52
+#: src/games/ludo/LudoTable.tsx:53
 msgid "Una tua pedina è arrivata a casa"
 msgstr "One of your pawns reached home"
 
-#: src/games/ludo/LudoTable.tsx:52
+#: src/games/ludo/LudoTable.tsx:53
 msgid "Una pedina di {name} è arrivata a casa"
 msgstr "One of {name}'s pawns reached home"
 
-#: src/games/ludo/LudoTable.tsx:55
+#: src/games/ludo/LudoTable.tsx:56
 msgid "Esci dalla base"
 msgstr "You leave the base"
 
-#: src/games/ludo/LudoTable.tsx:55
+#: src/games/ludo/LudoTable.tsx:56
 msgid "{name} esce dalla base"
 msgstr "{name} leaves the base"
 
-#: src/games/ludo/LudoTable.tsx:59
+#: src/games/ludo/LudoTable.tsx:60
 msgid "Hai fatto 6: ritira!"
 msgstr "You rolled a 6: roll again!"
 
-#: src/games/ludo/LudoTable.tsx:59
+#: src/games/ludo/LudoTable.tsx:60
 msgid "{name} ha fatto 6: ritira!"
 msgstr "{name} rolled a 6: roll again!"
 
-#: src/games/ludo/LudoTable.tsx:68
+#: src/games/ludo/LudoTable.tsx:69
 msgid "Il dado gira…"
 msgstr "The die is rolling…"
 
-#: src/games/ludo/LudoTable.tsx:71
+#: src/games/ludo/LudoTable.tsx:72
 msgid "tira il dado"
 msgstr "roll the die"
 
-#: src/games/ludo/LudoTable.tsx:71
+#: src/games/ludo/LudoTable.tsx:72
 msgid "scegli una pedina"
 msgstr "choose a pawn"
+
+#: src/games/ludo/LudoTable.tsx:113
+msgid "Tocca il dado per tirare"
+msgstr "Tap the die to roll"
 
 #: src/games/ludo/geometry.ts:8
 msgid "Rosso"
