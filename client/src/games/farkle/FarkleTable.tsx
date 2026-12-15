@@ -65,8 +65,10 @@ export function FarkleTable({ view, name, you, tagYou = false, controls, onMove,
   const useful = useMemo(() => new Set(picking ? farkleSelections(view.dice).flatMap((o) => o.picks) : []), [view.dice.join(), picking]);
   const total = view.turnPoints + (score?.points ?? 0);
   const canBank = !!score && farkleCanBank(view, total);
-  // Dice to roll again: all 6 after Hot Dice (the notice above says why).
-  const left = view.dice.length - picks.length || FARKLE_DICE;
+  // Every die kept scores: Hot Dice, all 6 are rolled again.
+  const hotDice = picks.length > 0 && picks.length === view.dice.length;
+  // Dice to roll again.
+  const left = hotDice ? FARKLE_DICE : view.dice.length - picks.length;
   // Your choice of the dice: the action buttons work.
   const active = mine && picking;
 
@@ -249,7 +251,7 @@ export function FarkleTable({ view, name, you, tagYou = false, controls, onMove,
           {/* Always in place, side by side: off when it isn't your choice. */}
           <div className="fk-actions">
             <button className="btn" disabled={!active || !score} onClick={() => keep('roll')}>
-              <RotateCcw size={18} />{' '}
+              {active && hotDice ? <Flame size={18} className="fk-hot" /> : <RotateCcw size={18} />}{' '}
               {!active ? t`Rilancia` : plural(left, { one: 'Rilancia # dado', other: 'Rilancia # dadi' })}
             </button>
             <button className="btn primary" disabled={!active || !canBank} onClick={() => keep('bank')}>
