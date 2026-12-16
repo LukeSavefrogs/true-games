@@ -35,10 +35,10 @@ export function FiveDiceRules() {
   return (
     <div className="fd-rules-body">
       <RulesSections
-        goal={<p>{t`Fare più punti dell'avversario riempiendo tutte le ${ph({ rounds: FIVEDICE_ROUNDS })} caselle della tabella con le migliori combinazioni di 5 dadi.`}</p>}
+        goal={<p>{t`Fare più punti degli avversari riempiendo tutte le ${ph({ rounds: FIVEDICE_ROUNDS })} caselle della tabella con le migliori combinazioni di 5 dadi.`}</p>}
         play={
           <>
-            <p>{t`Si gioca in due, online. A ogni turno hai fino a 3 lanci:`}</p>
+            <p>{t`Si gioca da 2 a 4, online o contro il computer. A ogni turno hai fino a 3 lanci:`}</p>
             <ul>
               <li>{t`tocca i dadi per il primo lancio;`}</li>
               <li>

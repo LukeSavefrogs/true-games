@@ -56,6 +56,7 @@ import { DamaRules } from './dama/DamaRules';
 import { FarkleLocal } from './farkle/FarkleLocal';
 import { FarkleOnline } from './farkle/FarkleOnline';
 import { FarkleRules } from './farkle/FarkleRules';
+import { FiveDiceLocal } from './fivedice/FiveDiceLocal';
 import { FiveDiceOnline } from './fivedice/FiveDiceOnline';
 import { FiveDiceRules } from './fivedice/FiveDiceRules';
 import { Forza4Local } from './forza4/Forza4Local';
@@ -333,11 +334,10 @@ const games: Entry<GameUi>[] = [
     name: msg`5 Dice`,
     icon: Dices,
     art: fivediceArt,
-    tagline: msg`Cinque dadi, tre lanci e tredici caselle: sfida online chi fa più punti.`,
-    players: msg`2 giocatori, solo online`,
-    // Online only: no game on the device.
-    localModes: [],
-    Local: () => null,
+    tagline: msg`Cinque dadi, tre lanci e tredici caselle: chi fa più punti vince.`,
+    players: msg`2–4 giocatori`,
+    localModes: ['cpu'],
+    Local: FiveDiceLocal,
     Online: FiveDiceOnline,
     Rules: FiveDiceRules,
   },

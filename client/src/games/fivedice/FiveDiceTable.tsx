@@ -33,7 +33,7 @@ type Seat = Pick<PlayerInfo, 'id' | 'name' | 'avatar' | 'frame'>;
 
 interface Props {
   view: FiveDiceState;
-  /** The two players, in seat order. */
+  /** The players (2 to 4), with their names and avatars. */
   players: Seat[];
   /** The player using this device: null for spectators. */
   you: string | null;
@@ -42,15 +42,16 @@ interface Props {
   Rules: ComponentType;
 }
 
-/** Header with both players, the score sheet side by side and the dice tray. */
+/** Header with the players, their score sheets side by side and the dice tray. */
 export function FiveDiceTable({ view, players, you, onMove, Rules }: Props) {
   const over = view.winners !== null;
   const rolling = useRolling(view.thrown);
   const current = over ? null : view.players[view.turn];
   const mine = current !== null && current === you && !rolling;
-  // Your column first; spectators see the seats in order.
+  // Your column first, then the others in turn order; spectators see the seats in order.
   const mySeat = view.players.indexOf(you ?? '');
-  const columns = mySeat === 1 ? [1, 0] : [0, 1];
+  const n = view.players.length;
+  const columns = Array.from({ length: n }, (_, i) => (Math.max(0, mySeat) + i) % n);
   const nameOf = (seat: number) => players.find((p) => p.id === view.players[seat])?.name ?? '?';
   const label = (seat: number) => (seat === mySeat ? t`Tu` : nameOf(seat));
   const totals = view.sheets.map((s, i) => fiveDiceTotals(s, view.extraFives[i]));
@@ -139,16 +140,16 @@ export function FiveDiceTable({ view, players, you, onMove, Rules }: Props) {
 
   return (
     <div className="fd-table">
-      <div className="fd-head">
+      <div className={`fd-head ${n > 2 ? 'many' : ''}`}>
         {columns.map((seat, k) => {
           const p = players.find((x) => x.id === view.players[seat]);
           return (
             <div
               key={seat}
-              className={`fd-who ${k ? 'right' : ''} ${seat === view.turn && !over ? 'active' : ''}`}
+              className={`fd-who ${k && n === 2 ? 'right' : ''} ${seat === view.turn && !over ? 'active' : ''}`}
               style={{ ['--c' as string]: fiveDiceColor(seat) }}
             >
-              <Avatar id={p?.avatar} name={p?.name ?? '?'} frame={p?.frame} size={40} />
+              <Avatar id={p?.avatar} name={p?.name ?? '?'} frame={p?.frame} size={n > 2 ? 32 : 40} />
               <span className="fd-who-text">
                 <b>{seat === mySeat ? t`Tu` : nameOf(seat)}</b>
                 <small>{t`Punteggio: ${ph({ total: totals[seat].total })}`}</small>
@@ -172,7 +173,7 @@ export function FiveDiceTable({ view, players, you, onMove, Rules }: Props) {
       </div>
 
       <div className="fd-sheet-wrap">
-        <table className="fd-sheet">
+        <table className={`fd-sheet cols-${n}`}>
           <thead>
             <tr>
               <th scope="col">{t`Combinazione`}</th>
