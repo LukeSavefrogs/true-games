@@ -1,7 +1,7 @@
 name: Release notes
 
 # Fills in a GitHub release's notes from CHANGELOG.md when it's created.
-# Run it by hand to refresh the notes of an existing release from the
+# Run it by hand to refresh the notes of existing releases from the
 # changelog of the branch it runs from (e.g. after fixing an entry).
 on:
   release:
@@ -10,14 +10,24 @@ on:
     inputs:
       tag:
         description: Release tag to update (e.g. v0.6.0)
-        required: true
+        required: false
         type: string
+      all:
+        description: Update every release that has a changelog section
+        required: false
+        type: boolean
+        default: false
+      dry_run:
+        description: Only show the new notes, without changing the releases
+        type: boolean
+        default: false
 
 permissions:
   contents: write
 
 jobs:
   update-notes:
+    if: github.event_name == 'release'
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v7
@@ -25,29 +35,18 @@ jobs:
           # target_commitish, not the tag itself: for a draft release with a
           # brand-new tag name, GitHub doesn't create that git tag until the
           # release is published, so checking it out here would fail.
-          # When run by hand, the branch it runs from (its current changelog).
-          ref: ${{ github.event.release.target_commitish || github.sha }}
+          ref: ${{ github.event.release.target_commitish }}
 
-      - name: Find the release
+      - name: Determine the version from the release tag
         id: release
-        run: |
-          if [ -n "$RELEASE_ID" ]; then
-            id="$RELEASE_ID"
-          else
-            id=$(gh api "repos/$GITHUB_REPOSITORY/releases/tags/$TAG" --jq .id)
-          fi
-          echo "id=$id" >> "$GITHUB_OUTPUT"
-          echo "version=${TAG#v}" >> "$GITHUB_OUTPUT"
+        run: echo "version=${TAG#v}" >> "$GITHUB_OUTPUT"
         env:
-          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-          RELEASE_ID: ${{ github.event.release.id }}
-          TAG: ${{ github.event.release.tag_name || inputs.tag }}
+          TAG: ${{ github.event.release.tag_name }}
 
       - name: Read the matching changelog entry
         id: version_entry
         uses: mindsers/changelog-reader-action@v2
-        # A manual run must find the version: no Unreleased fallback.
-        continue-on-error: ${{ github.event_name == 'release' }}
+        continue-on-error: true
         with:
           version: ${{ steps.release.outputs.version }}
           path: ./CHANGELOG.md
@@ -56,7 +55,7 @@ jobs:
         id: unreleased_entry
         # Only until releases get their own changelog section (`## [x.y.z]`);
         # for now everything sits under `## [Unreleased]`.
-        if: github.event_name == 'release' && (steps.version_entry.outcome == 'failure' || steps.version_entry.outputs.changes == '')
+        if: steps.version_entry.outcome == 'failure' || steps.version_entry.outputs.changes == ''
         uses: mindsers/changelog-reader-action@v2
         with:
           version: Unreleased
@@ -66,6 +65,61 @@ jobs:
         uses: irongut/EditRelease@v1.2.0
         with:
           token: ${{ secrets.GITHUB_TOKEN }}
-          id: ${{ steps.release.outputs.id }}
+          id: ${{ github.event.release.id }}
           replacebody: true
           body: ${{ steps.version_entry.outputs.changes || steps.unreleased_entry.outputs.changes }}
+
+  # Manual run: rewrites the notes of one release (tag) or of all of them
+  # (all) from the changelog of the branch it runs from; dry_run only shows
+  # the differences.
+  refresh-notes:
+    if: github.event_name == 'workflow_dispatch'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+
+      - name: Update the releases
+        run: |
+          if [ "$ALL" = "true" ]; then
+            tags=$(gh api "repos/$GITHUB_REPOSITORY/releases?per_page=100" --jq '.[].tag_name')
+          elif [ -n "$TAG" ]; then
+            tags="$TAG"
+          else
+            echo "::error::Give a tag or tick all"; exit 1
+          fi
+          for tag in $tags; do
+            version="${tag#v}"
+            # The section's lines, without its heading, up to the next
+            # version heading or the links at the end of the file.
+            notes=$(awk -v h="## [$version]" '
+              index($0, h) == 1 { found = 1; next }
+              found && (/^## \[/ || /^\[[^]]+\]: /) { exit }
+              found { print }
+            ' CHANGELOG.md)
+            if [ -z "$(echo "$notes" | tr -d '[:space:]')" ]; then
+              if [ "$ALL" = "true" ]; then
+                echo "::warning::$tag: no section in CHANGELOG.md, skipped"
+                continue
+              fi
+              echo "::error::$tag: no section in CHANGELOG.md"; exit 1
+            fi
+            id=$(gh api "repos/$GITHUB_REPOSITORY/releases/tags/$tag" --jq .id)
+            if [ "$DRY_RUN" = "true" ]; then
+              # Show the new notes and how they differ from the current ones.
+              current=$(gh api "repos/$GITHUB_REPOSITORY/releases/$id" --jq .body)
+              {
+                echo "## $tag"
+                echo '```diff'
+                diff <(echo "$current") <(echo "$notes") -u --label current --label new || true
+                echo '```'
+              } | tee -a "$GITHUB_STEP_SUMMARY"
+              continue
+            fi
+            gh api -X PATCH "repos/$GITHUB_REPOSITORY/releases/$id" -f body="$notes" > /dev/null
+            echo "$tag: notes updated"
+          done
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          TAG: ${{ inputs.tag }}
+          ALL: ${{ inputs.all }}
+          DRY_RUN: ${{ inputs.dry_run }}
