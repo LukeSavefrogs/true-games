@@ -19,6 +19,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - **Game names**: Four in a Row is now called Line 4, Memory is now At a
   Glance and Kaboo is now Change! Rules, records and missions stay the
   same.
+- **Snake**: in Classic mode the snake stops speeding up once it reaches
+  the Hard speed, so long games stay playable.
 
 ### Fixed
 

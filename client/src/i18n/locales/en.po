@@ -7868,8 +7868,8 @@ msgid "Completa le missioni di Snake per sbloccare nuove skin."
 msgstr "Complete Snake's missions to unlock new skins."
 
 #: src/games/snake/SnakeLocal.tsx
-msgid "Si parte piano e il serpente accelera a ogni frutto."
-msgstr "It starts slow and the snake speeds up with every fruit."
+msgid "Si parte piano e il serpente accelera a ogni frutto, fino alla velocità di Difficile."
+msgstr "It starts slow and the snake speeds up with every fruit, up to the Hard speed."
 
 #: src/games/snake/SnakeLocal.tsx
 msgid "Velocità lenta e costante per tutta la partita."
@@ -7967,8 +7967,8 @@ msgid "Prima della partita si sceglie la velocità:"
 msgstr "Before the game you choose the speed:"
 
 #: src/games/snake/SnakeRules.tsx
-msgid "<0>Classica</0>: si parte piano e il serpente accelera a ogni frutto."
-msgstr "<0>Classic</0>: it starts slow and the snake speeds up with every fruit."
+msgid "<0>Classica</0>: si parte piano e il serpente accelera a ogni frutto, fino alla velocità di <1>Difficile</1>."
+msgstr "<0>Classic</0>: it starts slow and the snake speeds up with every fruit, up to the <1>Hard</1> speed."
 
 #: src/games/snake/SnakeRules.tsx
 msgid "<0>Facile</0>, <1>Medio</1> e <2>Difficile</2>: la velocità resta la stessa per tutta la partita."

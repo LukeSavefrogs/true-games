@@ -133,9 +133,11 @@ describe('snake', () => {
     expect(s.body[0]).toEqual({ x: 5, y: 6 });
   });
 
-  it('speeds up only in the classic mode', () => {
+  it('speeds up only in the classic mode, up to the hard pace', () => {
     expect(snakeStepMs('classic', 10)).toBeLessThan(snakeStepMs('classic', 0));
-    expect(snakeStepMs('classic', 1000)).toBe(70);
+    expect(snakeStepMs('classic', 26)).toBeGreaterThan(snakeStepMs('hard', 0));
+    expect(snakeStepMs('classic', 27)).toBe(snakeStepMs('hard', 0));
+    expect(snakeStepMs('classic', 1000)).toBe(snakeStepMs('hard', 0));
     expect(snakeStepMs('hard', 10)).toBe(snakeStepMs('hard', 0));
     expect(snakeStepMs('easy', 0)).toBeGreaterThan(snakeStepMs('medium', 0));
     expect(snakeStepMs('medium', 0)).toBeGreaterThan(snakeStepMs('hard', 0));

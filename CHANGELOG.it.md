@@ -20,6 +20,9 @@ e questo progetto segue il [Versionamento Semantico](https://semver.org/lang/it/
 - **Nomi dei giochi**: Forza Quattro ora si chiama Linea 4, Memory ora è
   Colpo d'occhio e Kaboo ora è Change! Regole, record e missioni restano
   gli stessi.
+- **Snake**: nella modalità Classica il serpente smette di accelerare
+  quando arriva alla velocità di Difficile, così le partite lunghe
+  restano giocabili.
 
 ### Corretto
 

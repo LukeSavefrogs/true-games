@@ -27,12 +27,17 @@ export const SNAKE_START_LENGTH = 3;
 export type SnakeSpeed = 'classic' | 'easy' | 'medium' | 'hard';
 export const SNAKE_SPEEDS: readonly SnakeSpeed[] = ['classic', 'easy', 'medium', 'hard'];
 
-/** Milliseconds per step: fixed, or (classic) from `start` faster by `step` per fruit, down to `min`. */
+const HARD_MS = 85;
+
+/**
+ * Milliseconds per step: fixed, or (classic) from `start` faster by `step`
+ * per fruit, down to `min`. Classic stops at Hard's pace.
+ */
 const PACE: Record<SnakeSpeed, { start: number; step: number; min: number }> = {
-  classic: { start: 190, step: 4, min: 70 },
+  classic: { start: 190, step: 4, min: HARD_MS },
   easy: { start: 190, step: 0, min: 190 },
   medium: { start: 130, step: 0, min: 130 },
-  hard: { start: 85, step: 0, min: 85 },
+  hard: { start: HARD_MS, step: 0, min: HARD_MS },
 };
 
 export interface SnakeCell {

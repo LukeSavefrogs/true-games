@@ -20,6 +20,9 @@ y este proyecto sigue el [Versionado Semántico](https://semver.org/lang/es/spec
 - **Nombres de los juegos**: Cuatro en Raya ahora se llama Línea 4,
   Memory ahora es De un vistazo y Kaboo ahora es Change! Las reglas, los
   récords y las misiones no cambian.
+- **Snake**: en el modo Clásico la serpiente deja de acelerar cuando
+  llega a la velocidad de Difícil, así las partidas largas siguen siendo
+  jugables.
 
 ### Corregido
 

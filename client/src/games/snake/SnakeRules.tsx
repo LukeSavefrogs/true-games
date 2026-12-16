@@ -51,7 +51,7 @@ export function SnakeRules() {
           <ul>
             <li>
               <Trans>
-                <b>Classica</b>: si parte piano e il serpente accelera a ogni frutto.
+                <b>Classica</b>: si parte piano e il serpente accelera a ogni frutto, fino alla velocità di <b>Difficile</b>.
               </Trans>
             </li>
             <li>
