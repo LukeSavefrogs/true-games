@@ -2589,6 +2589,30 @@ msgstr "Sois compañeros en la partida por parejas: luego invitad a los rivales.
 msgid "Invia l'invito"
 msgstr "Enviar la invitación"
 
+#: src/components/ConnectionNotice.tsx
+msgid "Aggiornamento del server"
+msgstr "Actualización del servidor"
+
+#: src/components/ConnectionNotice.tsx
+msgid "La partita riprende tra poco…"
+msgstr "La partida se reanuda en breve…"
+
+#: src/components/ConnectionNotice.tsx
+msgid "Connessione persa"
+msgstr "Conexión perdida"
+
+#: src/components/ConnectionNotice.tsx
+msgid "Riconnessione in corso…"
+msgstr "Reconectando…"
+
+#: src/components/ConnectionNotice.tsx
+msgid "Il server non risponde"
+msgstr "El servidor no responde"
+
+#: src/components/ConnectionNotice.tsx
+msgid "Attendi: le mosse sono in pausa"
+msgstr "Espera: las jugadas están en pausa"
+
 #: src/components/EndScreen.tsx
 msgid "Mostra il risultato"
 msgstr "Mostrar el resultado"
@@ -9641,18 +9665,6 @@ msgstr "Ya no hay suficientes jugadores para la revancha."
 #: src/pages/RoomPage.tsx
 msgid "Apri lo schermo spettatore"
 msgstr "Abrir la pantalla de espectador"
-
-#: src/pages/RoomPage.tsx
-msgid "Aggiornamento del server: la partita riprende tra poco…"
-msgstr "Actualización del servidor: la partida se reanuda en breve…"
-
-#: src/pages/RoomPage.tsx
-msgid "Connessione persa, riconnessione…"
-msgstr "Conexión perdida, reconectando…"
-
-#: src/pages/RoomPage.tsx
-msgid "Il server non risponde, attendi…"
-msgstr "El servidor no responde, espera…"
 
 #: src/pages/RoomPage.tsx
 #: src/pages/WatchPage.tsx

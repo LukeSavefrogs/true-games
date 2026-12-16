@@ -5,6 +5,7 @@ import { ArrowLeft, Check, Crown, Eye, LogOut, Share2, Trophy, Tv } from 'lucide
 import { useEffect, useMemo, useState, type FormEvent, type ReactNode } from 'react';
 import { Link, useNavigate, useParams } from 'react-router';
 import { Avatar } from '../components/Avatar';
+import { ConnectionNotice } from '../components/ConnectionNotice';
 import { useBackGuard } from '../components/backGuard';
 import { PlayerTitle } from '../components/PlayerTitle';
 import { GameOptionsForm } from '../components/GameOptionsForm';
@@ -214,15 +215,7 @@ function Room({ code, name, changeName }: { code: string; name: string; changeNa
           </button>
         </span>
       </div>
-      {updating ? (
-        <p className="error">{t`Aggiornamento del server: la partita riprende tra poco…`}</p>
-      ) : (
-        !connected ? (
-          <p className="error">{t`Connessione persa, riconnessione…`}</p>
-        ) : (
-          stalled && <p className="error">{t`Il server non risponde, attendi…`}</p>
-        )
-      )}
+      <ConnectionNotice problem={updating ? 'updating' : !connected ? 'lost' : stalled ? 'stalled' : null} />
 
       {/* Pinned during a game, so reactions stay in view while scrolling the board. */}
       <ul className={room.status === 'lobby' ? 'players' : 'players pinned'}>
