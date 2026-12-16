@@ -17,6 +17,9 @@ y este proyecto sigue el [Versionado Semántico](https://semver.org/lang/es/spec
   los tableros (Ajedrez, Damas italianas, Cuatro en Raya, Sudoku, Memory y
   otros) crecen con la altura de la ventana. Las mesas de cartas, los
   formularios y los móviles se ven como antes.
+- **Snake**: en el modo Clásico la serpiente deja de acelerar cuando
+  llega a la velocidad de Difícil, así las partidas largas siguen siendo
+  jugables.
 
 ### Corregido
 

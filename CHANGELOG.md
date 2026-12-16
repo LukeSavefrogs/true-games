@@ -16,6 +16,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   puts the picture beside the ways to play, and boards (Chess, Italian
   Checkers, Four in a Row, Sudoku, Memory and others) grow with the
   window's height. Card tables, forms and phones look as before.
+- **Snake**: in Classic mode the snake stops speeding up once it reaches
+  the Hard speed, so long games stay playable.
 
 ### Fixed
 

@@ -17,6 +17,9 @@ e questo progetto segue il [Versionamento Semantico](https://semver.org/lang/it/
   tavoli (Scacchi, Dama Italiana, Forza Quattro, Sudoku, Memory e altri)
   crescono con l'altezza della finestra. Tavoli di carte, moduli e
   telefoni restano come prima.
+- **Snake**: nella modalità Classica il serpente smette di accelerare
+  quando arriva alla velocità di Difficile, così le partite lunghe
+  restano giocabili.
 
 ### Corretto
 
