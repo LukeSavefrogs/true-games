@@ -26,6 +26,8 @@ El servicio gratuito se duerme cuando nadie lo usa: la primera visita después t
 
 Para desplegar a mano: Actions → Deploy → **Run workflow**, desde `main` o una etiqueta de release.
 
+Para actualizar las notas de una release después de cambiar el changelog: Actions → Release notes → **Run workflow** desde `main`, con la **tag** de la release (p. ej. `v0.6.0`).
+
 ### Configuración, una vez
 
 En el repositorio, Settings → Environments → `production`:

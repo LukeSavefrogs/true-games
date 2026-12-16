@@ -26,6 +26,8 @@ The free service sleeps when nobody uses it: the first visit after that takes ab
 
 To deploy by hand: Actions → Deploy → **Run workflow**, from `main` or a release tag.
 
+To refresh a release's notes after changing the changelog: Actions → Release notes → **Run workflow** from `main`, with the release **tag** (e.g. `v0.6.0`).
+
 ### Setup, once
 
 In the repository, Settings → Environments → `production`:
