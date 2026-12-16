@@ -316,10 +316,14 @@ h1, h2, .game-card strong, .outcome-text, .status, .turn-card, .watch-big { font
 .segmented button.active, .chips button.active { background: var(--lavender); color: var(--ink); }
 
 .game-area { display: flex; flex-direction: column; align-items: center; gap: 0.8rem; }
-/* Wraps the online board without a box of its own; faded while moves can't reach the server. */
+/* Wraps the online board without a box of its own (inert while moves can't reach the server). */
 .room-game { display: contents; }
-.room-game.offline > * { opacity: 0.5; filter: grayscale(0.6); transition: opacity 0.2s, filter 0.2s; }
-/* While moves can't reach the server: in the middle of the screen, over the faded board. */
+/* While moves can't reach the server: a veil over the page (no filter on the
+   board, which would trap its fixed overlays), and a card in the middle. */
+.connection-veil {
+  position: fixed; inset: 0; z-index: 44; pointer-events: none;
+  background: color-mix(in srgb, var(--bg) 55%, transparent); animation: end-fade 0.2s ease-out;
+}
 .connection-notice {
   position: fixed; left: 50%; top: 42%; transform: translate(-50%, -50%); z-index: 45; pointer-events: none;
   display: flex; flex-direction: column; align-items: center; gap: 0.35rem; width: min(80vw, 300px);
@@ -337,7 +341,7 @@ h1, h2, .game-card strong, .outcome-text, .status, .turn-card, .watch-big { font
   animation: connection-spin 0.9s linear infinite;
 }
 @keyframes connection-spin { to { transform: rotate(360deg); } }
-@media (prefers-reduced-motion: reduce) { .connection-notice { animation: none; } .connection-spinner::before { animation-duration: 2.5s; } }
+@media (prefers-reduced-motion: reduce) { .connection-veil, .connection-notice { animation: none; } .connection-spinner::before { animation-duration: 2.5s; } }
 /* Card tables, Hangman and Farkle keep a phone-like width on a computer: stretched, they'd fall apart. */
 .app.wide .game-area:not(.watch *):has(.sp-board, .bc-table, .rm-table, .sc-table, .bu-table, .kb-table, .dm-board, .hm-table, .fk-table) {
   max-width: 760px; margin-inline: auto;

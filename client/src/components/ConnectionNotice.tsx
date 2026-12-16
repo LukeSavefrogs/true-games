@@ -9,9 +9,9 @@ export type ConnectionProblem = 'lost' | 'stalled' | 'updating';
 const SHOW_AFTER_MS = 500;
 
 /**
- * A card in the middle of the screen while moves can't reach the server, so
- * it's seen wherever the page is scrolled. It lets taps through to nothing:
- * the board under it is faded and inert.
+ * A card in the middle of the screen, over a veil, while moves can't reach the
+ * server, so it's seen wherever the page is scrolled. Taps pass through to the
+ * page (e.g. to leave), but the board under it is inert.
  */
 export function ConnectionNotice({ problem }: { problem: ConnectionProblem | null }) {
   const [shown, setShown] = useState<ConnectionProblem | null>(null);
@@ -32,12 +32,15 @@ export function ConnectionNotice({ problem }: { problem: ConnectionProblem | nul
         ? [WifiOff, t`Connessione persa`, t`Riconnessione in corso…`]
         : [Hourglass, t`Il server non risponde`, t`Attendi: le mosse sono in pausa`];
   return (
-    <div className="connection-notice" role="status" aria-live="polite">
-      <span className="connection-spinner" aria-hidden="true">
-        <Icon size={22} />
-      </span>
-      <strong>{title}</strong>
-      <span>{text}</span>
-    </div>
+    <>
+      <div className="connection-veil" />
+      <div className="connection-notice" role="status" aria-live="polite">
+        <span className="connection-spinner" aria-hidden="true">
+          <Icon size={22} />
+        </span>
+        <strong>{title}</strong>
+        <span>{text}</span>
+      </div>
+    </>
   );
 }
