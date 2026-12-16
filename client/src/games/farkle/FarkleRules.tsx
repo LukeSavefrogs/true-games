@@ -3,7 +3,7 @@ import { Trans } from '@lingui/react/macro';
 import { FARKLE_MODES, FARKLE_TURN_SECONDS } from '@veroplay/shared';
 import { RulesArrow, RulesExample, RulesSections } from '../../components/RulesLayout';
 import { FarkleCombos, formatPoints } from './FarkleCombos';
-import { DieFace } from './FarkleDice';
+import { DieFace } from '../../components/dice';
 import './farkle.css';
 
 const Dice = ({ values, dim = [] }: { values: number[]; dim?: number[] }) => (

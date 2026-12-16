@@ -3,7 +3,7 @@ import { msg, ph, t } from '@lingui/core/macro';
 import { FARKLE_COMBOS, FARKLE_POINTS, type FarkleCombo, type FarkleScore } from '@veroplay/shared';
 import type { ReactNode } from 'react';
 import { locale, tr } from '../../i18n';
-import { DieFace } from './FarkleDice';
+import { DieFace } from '../../components/dice';
 
 export const formatPoints = (n: number) => new Intl.NumberFormat(locale()).format(n);
 
