@@ -9,7 +9,7 @@
   --g2048-veil: light-dark(transparent, rgb(44 39 65 / 0.82));
 }
 
-.g2048-area { width: min(100%, 460px); margin-inline: auto; gap: 0.9rem; }
+.g2048-area { width: min(100%, max(460px, var(--board-max) - 10rem)); margin-inline: auto; gap: 0.9rem; }
 
 .g2048-scores { display: grid; grid-template-columns: 1fr 1fr; gap: 0.8rem; width: 100%; }
 .g2048-score {

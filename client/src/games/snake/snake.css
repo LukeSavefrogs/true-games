@@ -7,7 +7,7 @@
 .snake-setup { width: min(94vw, 460px); }
 .snake-setup .segmented { justify-content: center; margin-bottom: 0.2rem; }
 
-.snake-area { width: min(100%, 520px); margin-inline: auto; gap: 0.6rem; }
+.snake-area { width: min(100%, max(520px, var(--board-max) - 4rem)); margin-inline: auto; gap: 0.6rem; }
 
 /* Thin bar: fruits, record and sound, nothing else. */
 .snake-bar {

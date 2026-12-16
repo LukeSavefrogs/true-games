@@ -29,6 +29,10 @@ import { CrashFallback, NotFoundPage } from './components/ErrorState';
 import { LoadingScreen } from './components/LoadingScreen';
 import { useSessionLoading } from './net/session';
 
+/** Pages with game boards or the catalogue use the screen's width on a computer; reading pages stay narrow. */
+const WIDE = /^\/(games|game|room|watch|marathon)(\/|$)/i;
+const isWide = (pathname: string) => WIDE.test(pathname);
+
 export function App() {
   useLeaveOutsideRooms();
   // Renders the whole site again when the language changes.
@@ -38,7 +42,7 @@ export function App() {
   return (
     <>
       {loading && <LoadingScreen />}
-      <div className="app" inert={loading}>
+      <div className={isWide(pathname) ? 'app wide' : 'app'} inert={loading}>
         <header className="topbar">
           <Link to="/" className="brand">
             <img src="/logo.png" alt="TRUESAVE" /> <span className="brand-name">TRUESAVE</span>

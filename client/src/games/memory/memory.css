@@ -26,7 +26,7 @@
 .mem-board {
   --gap: clamp(4px, 1.2vw, 8px);
   display: grid; grid-template-columns: repeat(var(--cols), 1fr); gap: var(--gap);
-  width: min(94vw, calc(var(--cols) * 86px)); padding: var(--gap);
+  width: min(94vw, max(var(--cols) * 86px, (var(--board-big) - 4rem) * var(--cols) / var(--rows))); padding: var(--gap);
   border-radius: var(--radius);
   background: color-mix(in srgb, var(--mint) 18%, var(--card));
 }

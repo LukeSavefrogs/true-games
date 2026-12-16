@@ -18,7 +18,7 @@
 .f4-board {
   --gap: clamp(3px, 1vw, 6px);
   display: grid; grid-template-columns: repeat(var(--cols), 1fr); gap: var(--gap);
-  width: min(94vw, calc(var(--cols) * 58px)); padding: var(--gap);
+  width: min(94vw, max(var(--cols) * 58px, (var(--board-big) - 4rem) * var(--cols) / var(--rows))); padding: var(--gap);
   background: color-mix(in srgb, var(--lavender) 55%, var(--card));
   border-radius: var(--radius);
 }

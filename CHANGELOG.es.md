@@ -9,6 +9,15 @@ y este proyecto sigue el [Versionado Semántico](https://semver.org/lang/es/spec
 
 ## [Unreleased]
 
+### Cambiado
+
+- **Pantallas de ordenador**: el catálogo, las páginas de los juegos y los
+  tableros aprovechan más la pantalla. El catálogo muestra más juegos por
+  fila, la página de un juego pone la imagen junto a las formas de jugar y
+  los tableros (Ajedrez, Damas italianas, Cuatro en Raya, Sudoku, Memory y
+  otros) crecen con la altura de la ventana. Las mesas de cartas, los
+  formularios y los móviles se ven como antes.
+
 ## [0.6.0] - 2026-12-16
 
 ### Añadido

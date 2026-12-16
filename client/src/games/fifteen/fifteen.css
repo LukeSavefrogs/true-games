@@ -8,7 +8,7 @@
   --fifteen-wash: url('../../assets/2048/wash.png');
 }
 
-.fifteen-area { width: min(100%, 460px); margin-inline: auto; gap: 0.9rem; }
+.fifteen-area { width: min(100%, max(460px, var(--board-max) - 6rem)); margin-inline: auto; gap: 0.9rem; }
 
 /* Time, moves and the new game button, as small wooden plaques. */
 .fifteen-bar { display: flex; gap: 0.5rem; width: 100%; align-items: stretch; }

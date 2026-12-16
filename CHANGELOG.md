@@ -9,6 +9,14 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Changed
+
+- **Computer screens**: the game catalogue, game pages and tables use more
+  of the screen. The catalogue shows more games per row, a game's page
+  puts the picture beside the ways to play, and boards (Chess, Italian
+  Checkers, Four in a Row, Sudoku, Memory and others) grow with the
+  window's height. Card tables, forms and phones look as before.
+
 ## [0.6.0] - 2026-12-16
 
 ### Added

@@ -16,7 +16,7 @@
 .sudoku-resume { width: 100%; justify-content: center; }
 .sudoku-trophy { color: var(--gold); }
 
-.sudoku-area { width: min(100%, 480px); margin-inline: auto; gap: 0.6rem; }
+.sudoku-area { width: min(100%, max(480px, var(--board-max) - 9rem)); margin-inline: auto; gap: 0.6rem; }
 
 .sudoku-bar {
   display: flex; align-items: center; flex-wrap: wrap; gap: 0.4rem 1rem; width: 100%;
