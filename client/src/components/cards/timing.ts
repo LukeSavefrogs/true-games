@@ -37,6 +37,8 @@ export const BRISCOLA = {
   trickHoldMs: TRICK_HOLD_MS,
   /** Cards drawn after a trick leave the deck once the trick is collected. */
   drawDelayMs: TRICK_HOLD_MS + FLIGHT.durationMs,
+  /** When the last of up to 4 drawn cards has landed: the next card can be played. */
+  drawLandMs: TRICK_HOLD_MS + 2 * FLIGHT.durationMs + 3 * FLIGHT.arrivalStaggerMs,
 } as const;
 
 export const SCOPA = {
