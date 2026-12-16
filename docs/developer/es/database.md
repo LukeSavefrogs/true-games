@@ -22,7 +22,7 @@ Las tablas se describen dos veces, y los dos archivos deben coincidir: `server/s
    docker compose run --rm deps npm run db:generate -w server -- add_player_avatar
    ```
 
-3. Revisa el SQL y haz commit del esquema, las migraciones y los archivos `meta/` juntos.
+3. Revisa el SQL y haz commit del esquema, las migraciones y los archivos `meta/` juntos. Los archivos de las migraciones se llaman por su hora de creación (UTC), p. ej. `20261216131220_add_push_off.sql`.
 
 El servidor aplica las migraciones nuevas al arrancar. Para actualizar una base de datos sin arrancar el servidor, ejecuta `npm run db:migrate -w server`. El typecheck falla si los dos esquemas son distintos o falta una migración.
 

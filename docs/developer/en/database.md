@@ -22,7 +22,7 @@ The tables are described twice, and the two files must match: `server/src/schema
    docker compose run --rm deps npm run db:generate -w server -- add_player_avatar
    ```
 
-3. Check the SQL and commit the schema, the migrations and the `meta/` files together.
+3. Check the SQL and commit the schema, the migrations and the `meta/` files together. Migration files are named by their creation time (UTC), e.g. `20261216131220_add_push_off.sql`.
 
 The server applies new migrations when it starts. To update a database without starting the server, run `npm run db:migrate -w server`. The typecheck fails if the two schemas differ or a migration is missing.
 
