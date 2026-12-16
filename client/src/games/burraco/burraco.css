@@ -25,11 +25,6 @@
 }
 /* With cards chosen for a new meld, the own board can be tapped to lay them down. */
 .bu-team.can-meld { cursor: pointer; }
-.bu-meld-slot {
-  display: inline-flex; align-items: center; gap: 0.35rem; align-self: stretch; min-height: calc(var(--card-w) * 1.4);
-  padding: 0 0.8rem; border: 2px dashed var(--team); border-radius: 10px; background: color-mix(in srgb, var(--team) 10%, transparent);
-  color: var(--team); font: inherit; font-weight: 700; cursor: pointer; animation: kb-nudge 1.4s ease-in-out infinite;
-}
 
 /* The card just drawn from the deck, shown big in the middle of the screen for a moment. */
 .bu-reveal {
@@ -149,5 +144,5 @@ button.bu-meld { cursor: pointer; border-color: var(--text); animation: kb-nudge
   .bu-center { --card-w: 40px; }
 }
 @media (prefers-reduced-motion: reduce) {
-  button.bu-meld, .bu-discards .bu-fan, .bu-team.turn, .bu-meld-slot, .bu-reveal { animation: none !important; }
+  button.bu-meld, .bu-discards .bu-fan, .bu-team.turn, .bu-reveal { animation: none !important; }
 }

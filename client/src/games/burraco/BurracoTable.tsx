@@ -309,16 +309,7 @@ export function BurracoTable({ view: v, name, canAct, you, onMove, error, tick }
             </span>
           )}
         </header>
-        <div className="bu-melds">
-          {melds.map(meldView)}
-          {meldHere ? (
-            <button type="button" className="bu-meld-slot" onClick={() => send({ type: 'meld', cards: selected })}>
-              <Layers size={16} /> {t`Cala qui`}
-            </button>
-          ) : (
-            !melds.length && <span className="hint">{t`Nessuna combinazione`}</span>
-          )}
-        </div>
+        <div className="bu-melds">{melds.length ? melds.map(meldView) : <span className="hint">{t`Nessuna combinazione`}</span>}</div>
       </section>
     );
   }

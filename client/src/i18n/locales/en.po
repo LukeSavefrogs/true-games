@@ -4449,10 +4449,6 @@ msgid "Pozzetto"
 msgstr "Pozzetto"
 
 #: src/games/burraco/BurracoTable.tsx
-msgid "Cala qui"
-msgstr "Meld here"
-
-#: src/games/burraco/BurracoTable.tsx
 msgid "Nessuna combinazione"
 msgstr "No melds"
 
