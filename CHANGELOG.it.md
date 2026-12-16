@@ -37,6 +37,9 @@ e questo progetto segue il [Versionamento Semantico](https://semver.org/lang/it/
 - **Snake**: nella modalità Classica il serpente smette di accelerare
   quando arriva alla velocità di Difficile, così le partite lunghe
   restano giocabili.
+- **"Tocca a te"**: un tocco in qualsiasi punto dello schermo chiude
+  l'avviso senza fare una mossa. Ora compare dopo 10 secondi invece di 5,
+  e dopo 30 in Burraco, Scacchi e Dama Italiana, per non distrarti.
 
 ### Corretto
 
