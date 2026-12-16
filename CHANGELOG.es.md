@@ -11,6 +11,10 @@ y este proyecto sigue el [Versionado Semántico](https://semver.org/lang/es/spec
 
 ### Corregido
 
+- **Amigos**: se puede invitar de nuevo a un amigo a la sala 30
+  segundos después de la primera invitación, con **Invitar de nuevo**,
+  por si no la vio o la cerró. La notificación le avisa otra vez.
+
 - **Partidas en línea**: los toques hechos mientras el servidor no
   responde ya no se juegan después, cuando vuelve la conexión. La mesa se
   atenúa y un recuadro en el centro de la pantalla avisa que la conexión

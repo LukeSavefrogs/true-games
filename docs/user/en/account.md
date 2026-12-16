@@ -16,6 +16,7 @@ Open **Friends** to search players by name and send requests. You see whether yo
 
 - **Invite / Challenge**: pick a game and its rules; your friend gets an invite.
 - In a room, **Invite friends** calls more friends. In team games you can put them on your team.
+- If a friend missed or dismissed your invite, send it again after 30 seconds with **Invite again**.
 
 ## Notifications
 
