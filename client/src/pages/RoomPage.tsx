@@ -54,7 +54,7 @@ export function RoomPage() {
 function Room({ code, name, changeName }: { code: string; name: string; changeName?: () => void }) {
   const navigate = useNavigate();
   const account = useAccount();
-  const { room, me, error, notFound, connected, updating, reactions, start, rematch, sendMove, streamMove, setOptions, react, pick } = useRoom(code, name);
+  const { room, me, error, notFound, connected, stalled, updating, reactions, start, rematch, sendMove, streamMove, setOptions, react, pick } = useRoom(code, name);
   const [copied, setCopied] = useState(false);
   const playing = !!me && room?.status === 'playing' && room.players.some((p) => p.id === me);
   // Kept while you look at other pages, to come back here; dropped once you
@@ -126,6 +126,7 @@ function Room({ code, name, changeName }: { code: string; name: string; changeNa
   const game = findOnlineGame(room.gameId);
   // Marathon rooms: the draft before the games, the series around them.
   const marathon = room.marathon ? { ...room, marathon: room.marathon } : null;
+  const offline = !connected || stalled;
   const isHost = room.hostId === me;
   const enough = room.players.length >= room.minPlayers;
   // Player count the game doesn't allow (e.g. Scopa with 3).
@@ -216,7 +217,11 @@ function Room({ code, name, changeName }: { code: string; name: string; changeNa
       {updating ? (
         <p className="error">{t`Aggiornamento del server: la partita riprende tra poco…`}</p>
       ) : (
-        !connected && <p className="error">{t`Connessione persa, riconnessione…`}</p>
+        !connected ? (
+          <p className="error">{t`Connessione persa, riconnessione…`}</p>
+        ) : (
+          stalled && <p className="error">{t`Il server non risponde, attendi…`}</p>
+        )
       )}
 
       {/* Pinned during a game, so reactions stay in view while scrolling the board. */}
@@ -284,7 +289,10 @@ function Room({ code, name, changeName }: { code: string; name: string; changeNa
 
       {room.status !== 'lobby' && game && (
         // The table keeps the names of who left after the game.
-        <game.Online room={room.gone.length ? { ...room, players: [...room.players, ...room.gone] } : room} me={me} sendMove={sendMove} streamMove={streamMove} />
+        // Offline or stalling, moves are dropped: the board says so and takes no taps.
+        <div className={offline ? 'room-game offline' : 'room-game'} inert={offline}>
+          <game.Online room={room.gone.length ? { ...room, players: [...room.players, ...room.gone] } : room} me={me} sendMove={sendMove} streamMove={streamMove} />
+        </div>
       )}
 
       {end}

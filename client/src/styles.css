@@ -316,6 +316,9 @@ h1, h2, .game-card strong, .outcome-text, .status, .turn-card, .watch-big { font
 .segmented button.active, .chips button.active { background: var(--lavender); color: var(--ink); }
 
 .game-area { display: flex; flex-direction: column; align-items: center; gap: 0.8rem; }
+/* Wraps the online board without a box of its own; faded while moves can't reach the server. */
+.room-game { display: contents; }
+.room-game.offline > * { opacity: 0.5; filter: grayscale(0.6); transition: opacity 0.2s, filter 0.2s; }
 /* Card tables, Hangman and Farkle keep a phone-like width on a computer: stretched, they'd fall apart. */
 .app.wide .game-area:not(.watch *):has(.sp-board, .bc-table, .rm-table, .sc-table, .bu-table, .kb-table, .dm-board, .hm-table, .fk-table) {
   max-width: 760px; margin-inline: auto;

@@ -9651,6 +9651,10 @@ msgid "Connessione persa, riconnessione…"
 msgstr "Conexión perdida, reconectando…"
 
 #: src/pages/RoomPage.tsx
+msgid "Il server non risponde, attendi…"
+msgstr "El servidor no responde, espera…"
+
+#: src/pages/RoomPage.tsx
 #: src/pages/WatchPage.tsx
 msgid "Host"
 msgstr "Anfitrión"
