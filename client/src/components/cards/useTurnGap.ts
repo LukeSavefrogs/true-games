@@ -1,11 +1,12 @@
-import { useEffect, useRef, useState } from 'react';
+import { useLayoutEffect, useRef, useState } from 'react';
 import { TURN_GAP_MS } from './timing';
 
 /** True for TURN_GAP_MS after `turn` changes: the new player waits before moving. */
 export function useTurnGap(turn: unknown) {
   const [settling, setSettling] = useState(false);
   const seen = useRef(turn);
-  useEffect(() => {
+  // A layout effect: the hand must not look playable for a frame when the turn changes.
+  useLayoutEffect(() => {
     if (seen.current === turn) return;
     seen.current = turn;
     setSettling(true);

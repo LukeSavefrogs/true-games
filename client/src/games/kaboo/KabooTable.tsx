@@ -11,7 +11,7 @@ import {
   type PlayerId,
 } from '@veroplay/shared';
 import { Eye, Megaphone, PartyPopper, Repeat2, Timer, Zap } from 'lucide-react';
-import { useEffect, useRef, useState, type ReactNode } from 'react';
+import { useEffect, useLayoutEffect, useRef, useState, type ReactNode } from 'react';
 import { TurnBanner } from '../../components/TurnBanner';
 import { listNames, tr } from '../../i18n';
 import { useCountdown } from '../../components/TimerChip';
@@ -65,7 +65,8 @@ export function KabooTable({ view: v, name, canAct, you, onMove, tick }: Props) 
   // A new turn starts only after a pause, to follow the last move.
   const [settling, setSettling] = useState(false);
   const turnRef = useRef({ turn: v.turn, hand: v.hand });
-  useEffect(() => {
+  // A layout effect: the table must not look playable for a frame when the turn changes.
+  useLayoutEffect(() => {
     const was = turnRef.current;
     turnRef.current = { turn: v.turn, hand: v.hand };
     if (v.phase !== 'play' || (was.turn === v.turn && was.hand === v.hand)) return;
@@ -92,7 +93,8 @@ export function KabooTable({ view: v, name, canAct, you, onMove, tick }: Props) 
 
   // Cards seen for a moment, and the "Kaboo!" shout.
   const l = v.last;
-  useEffect(() => {
+  // A layout effect: the card looked at must not show face down for a frame first.
+  useLayoutEffect(() => {
     if (l?.kind === 'peek' && l.card) setFlash({ owner: l.owner, slot: l.slot, card: l.card, seq: v.seq });
     else if (l?.kind === 'snap' && !l.ok) setFlash({ owner: l.player, slot: l.slot, card: l.card, seq: v.seq });
     // Any other move (e.g. the exchange after a black King) may move the card shown.
