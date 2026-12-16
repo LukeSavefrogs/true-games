@@ -1,5 +1,5 @@
 import { msg } from '@lingui/core/macro';
-import { type ScopaCard as Card, type ScopaSuit } from '@veroplay/shared';
+import type { ScopaCard as Card, ScopaSuit } from '@veroplay/shared';
 import { cardImage, piacentinaName } from '../../components/cards/piacentine';
 
 /** Short rank labels: Fante, Cavallo and Re are translated at render. */

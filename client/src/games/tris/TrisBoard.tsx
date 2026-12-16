@@ -1,5 +1,5 @@
 import { t, ph, msg } from '@lingui/core/macro';
-import { type Cell, type Mark } from '@veroplay/shared';
+import type { Cell, Mark } from '@veroplay/shared';
 import { Circle, X } from 'lucide-react';
 import { playSound, useOnIncrease } from '../../audio';
 import { tr } from '../../i18n';

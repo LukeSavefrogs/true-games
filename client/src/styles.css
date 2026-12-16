@@ -455,7 +455,7 @@ main:has(.reactions) { padding-bottom: 5rem; }
   display: flex; flex-direction: column; align-items: flex-end; gap: 0.5rem;
 }
 .reaction-toggle {
-  width: 3rem; height: 3rem; border-radius: 999px; border: none; display: grid; place-items: center;
+  width: 3rem; height: 3rem; border-radius: 999px; display: grid; place-items: center;
   background: var(--wash); color: var(--ink);
   border: 1.5px solid light-dark(color-mix(in srgb, var(--ink) 70%, transparent), color-mix(in srgb, var(--text) 55%, transparent));
   box-shadow: 0 4px 14px rgb(45 40 67 / 0.2); cursor: pointer;
