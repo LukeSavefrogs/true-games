@@ -145,6 +145,8 @@ export interface UserCard {
 export interface Friend extends UserCard {
   status: Presence;
   level: number;
+  /** Gets push notifications: can be invited even when offline. */
+  notifiable: boolean;
 }
 
 /** A search result: no status, only the relation with whoever searched. */
@@ -169,6 +171,22 @@ export interface GameInvite {
   code: string;
   /** Invited to play in their team (games in couples). */
   team: boolean;
+}
+
+/** A push notification, as the service worker shows it (texts already translated). */
+export interface PushMessage {
+  title: string;
+  body: string;
+  /** Page opened by a tap on it. */
+  url: string;
+  /** Notifications with the same tag replace each other. */
+  tag: string;
+}
+
+/** A device's push subscription, as `PushSubscription.toJSON()` gives it. */
+export interface PushSubscriptionJSON {
+  endpoint: string;
+  keys: { p256dh: string; auth: string };
 }
 
 /** Per-player data used to order the home catalog. */
@@ -232,10 +250,16 @@ export interface ClientToServer {
   'friends:respond': (p: { userId: string; accept: boolean }, ack: (r: Ack) => void) => void;
   /** Removes a friend, or withdraws a request. */
   'friends:remove': (p: { userId: string }, ack: (r: Ack) => void) => void;
-  /** Invites an online friend to your room; `team` to play as partners. */
+  /** Invites a friend to your room (online, or reachable by push notification); `team` to play as partners. */
   'friends:invite': (p: { userId: string; team?: boolean }, ack: (r: Ack) => void) => void;
   /** Turns down an invite to a room. */
   'friends:decline': (p: { code: string }) => void;
+  /** Push notifications: the server's public key (null if they're off) and whether this device (`endpoint`) gets them. */
+  'push:status': (p: { endpoint: string | null }, ack: (r: Ack<{ publicKey: string | null; subscribed: boolean }>) => void) => void;
+  /** Turns on notifications of the account on this device. */
+  'push:subscribe': (p: { subscription: PushSubscriptionJSON }, ack: (r: Ack) => void) => void;
+  /** Turns them off on this device. */
+  'push:unsubscribe': (p: { endpoint: string }, ack: (r: Ack) => void) => void;
   /** This tab started or stopped a game played on the device (CPU, alone, same screen): friends see you "in partita". */
   'presence:local': (p: { playing: boolean }) => void;
 }
