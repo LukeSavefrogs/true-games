@@ -13,7 +13,7 @@
     "test": "vitest run",
     "test:watch": "vitest",
     "check:sounds": "node client/scripts/check-sounds.mjs",
-    "e2e": "npm run build -w client && npm run build -w server && playwright test"
+    "e2e": "npm run build -w client -- --mode e2e && npm run build -w server && playwright test"
   },
   "devDependencies": {
     "@playwright/test": "^1.66.0",
