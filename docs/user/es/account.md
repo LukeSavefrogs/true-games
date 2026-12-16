@@ -19,7 +19,7 @@ Abre **Amigos** para buscar jugadores por nombre y enviar solicitudes. Ves si tu
 
 ## Notificaciones
 
-En el perfil, en **Notificaciones**, activa **Notificaciones en este dispositivo** para recibir invitaciones a jugar y solicitudes de amistad incluso con la app cerrada. Actívalas en cada dispositivo que uses. Así tus amigos pueden invitarte aunque estés desconectado.
+En el perfil, en **Notificaciones**, activa **Notificaciones en este dispositivo** para recibir invitaciones a jugar y solicitudes de amistad incluso con la app cerrada. Actívalas en cada dispositivo que uses. Así tus amigos pueden invitarte aunque estés desconectado. Mientras no lo hagas, la página de juegos y **Amigos** te lo sugieren: **Ahora no** oculta la sugerencia durante dos semanas.
 
 En iPhone y iPad, primero añade la app a la pantalla de inicio y luego actívalas desde la app.
 

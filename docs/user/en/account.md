@@ -19,7 +19,7 @@ Open **Friends** to search players by name and send requests. You see whether yo
 
 ## Notifications
 
-In the profile, under **Notifications**, turn on **Notifications on this device** to get game invitations and friend requests even with the app closed. Turn them on on each device you use. Friends can then invite you even when you're offline.
+In the profile, under **Notifications**, turn on **Notifications on this device** to get game invitations and friend requests even with the app closed. Turn them on on each device you use. Friends can then invite you even when you're offline. Until you do, the games page and **Friends** suggest it: **Not now** hides the suggestion for two weeks.
 
 On iPhone and iPad, first add the app to the Home Screen, then turn them on from the app.
 
