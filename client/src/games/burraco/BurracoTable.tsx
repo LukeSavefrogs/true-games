@@ -479,7 +479,6 @@ export function BurracoTable({ view: v, name, canAct, you, onMove, error, tick }
                   aria-label={cardName(c)}
                 >
                   <CardFace card={c} />
-                  {fresh.includes(c.id) && fresh.length === 1 && <span className="bu-fresh-tag">{t`Nuova`}</span>}
                 </button>
               );
             })}

@@ -19,8 +19,8 @@ y este proyecto sigue el [Versionado Semántico](https://semver.org/lang/es/spec
   puede ocupar los puestos libres (sin puntos). Las cartas se arrastran
   para ordenar la mano, bajar, añadir o descartar, y tocando los descartes
   se descarta la carta elegida. El tablero de quien tiene el turno se
-  ilumina, las cartas vuelan a su sitio y la carta recién robada se marca
-  como nueva.
+  ilumina, las cartas vuelan a su sitio y la carta robada del mazo se ve
+  un momento en el centro.
 - **Catálogo de juegos**: busca los juegos por título (incluso con algún
   error de escritura) y fíltralos por número de jugadores (1 para los
   juegos individuales, hasta 6).

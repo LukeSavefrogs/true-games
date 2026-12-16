@@ -19,7 +19,7 @@ e questo progetto segue il [Versionamento Semantico](https://semver.org/lang/it/
   liberi (senza punti). Le carte si trascinano per ordinare la mano,
   calare, attaccare o scartare, e toccando gli scarti si scarta la carta
   scelta. La plancia di chi è di turno si illumina, le carte volano al
-  loro posto e la carta appena pescata è segnata come nuova.
+  loro posto e la carta pescata dal mazzo si vede per un attimo al centro.
 - **Catalogo dei giochi**: cerca i giochi per titolo (anche con qualche
   errore di battitura) e filtrali per numero di giocatori (1 per i giochi
   in singolo, fino a 6).

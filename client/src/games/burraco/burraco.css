@@ -103,10 +103,6 @@ button.bu-meld { cursor: pointer; border-color: var(--text); animation: kb-nudge
 /* Cards just drawn or taken from the discards, until the turn ends. */
 .bu-card.fresh .kb-card { box-shadow: 0 0 0 3px var(--accent), 0 4px 12px color-mix(in srgb, var(--accent) 45%, transparent); }
 .bu-card.fresh.on .kb-card { box-shadow: 0 0 0 3px var(--gold), 0 0 0 6px var(--accent), 0 4px 8px rgb(45 40 67 / 0.3); }
-.bu-fresh-tag {
-  position: absolute; top: -0.85rem; left: 50%; transform: translateX(-50%); z-index: 2; white-space: nowrap; pointer-events: none;
-  padding: 0.05rem 0.4rem; border-radius: 999px; background: var(--accent); color: var(--on-accent); font-size: 0.68rem; font-weight: 800;
-}
 
 /* Dragging cards */
 .bu-hand.dragging, .bu-hand.dragging * { cursor: grabbing; }

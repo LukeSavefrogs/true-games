@@ -4576,10 +4576,6 @@ msgid "Le tue carte"
 msgstr "Your cards"
 
 #: src/games/burraco/BurracoTable.tsx
-msgid "Nuova"
-msgstr "New"
-
-#: src/games/burraco/BurracoTable.tsx
 #: src/games/scopa/ScopaTable.tsx
 msgid "Cala"
 msgstr "Lay"
