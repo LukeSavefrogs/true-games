@@ -1,8 +1,9 @@
 import type { MessageDescriptor } from '@lingui/core';
 import { msg, ph, t } from '@lingui/core/macro';
 import { fivedice, fiveDiceCpuMove, type FiveDiceLevel, type FiveDiceMove, type FiveDiceState, type PlayerId } from '@veroplay/shared';
-import { useEffect, useState } from 'react';
+import { useEffect } from 'react';
 import type { LocalMode } from '..';
+import { SaveScope, useSaved } from '../saveLocal';
 import { LocalEnd } from '../../components/EndScreen';
 import { tr } from '../../i18n';
 import { SetupButton } from '../../marathon/SetupButton';
@@ -22,9 +23,9 @@ const CPU_DELAY = { roll: 800, think: FARKLE_ROLL_MS + 1000 };
 
 /** Against the computer only: 5 Dice has no game for several people on one device. */
 export function FiveDiceLocal(_: { mode: LocalMode }) {
-  const [level, setLevel] = useState<FiveDiceLevel>('media');
-  const [players, setPlayers] = useState<2 | 3 | 4>(2);
-  const [playing, setPlaying] = useState(false);
+  const [level, setLevel] = useSaved<FiveDiceLevel>('level', 'media');
+  const [players, setPlayers] = useSaved<2 | 3 | 4>('players', 2);
+  const [playing, setPlaying] = useSaved('playing', false);
 
   if (!playing) {
     return (
@@ -53,7 +54,11 @@ export function FiveDiceLocal(_: { mode: LocalMode }) {
     );
   }
   const ids = ['tu', ...Array.from({ length: players - 1 }, (_, i) => `cpu${i + 1}`)];
-  return <FiveDiceGame key={ids.join()} ids={ids} level={level} onChange={() => setPlaying(false)} />;
+  return (
+    <SaveScope key={ids.join()} name="game">
+      <FiveDiceGame ids={ids} level={level} onChange={() => setPlaying(false)} />
+    </SaveScope>
+  );
 }
 
 function FiveDiceGame({ ids, level, onChange }: { ids: PlayerId[]; level: FiveDiceLevel; onChange: () => void }) {
@@ -61,9 +66,9 @@ function FiveDiceGame({ ids, level, onChange }: { ids: PlayerId[]; level: FiveDi
   const name = (id: PlayerId) => (id === 'tu' ? t`Tu` : ids.length > 2 ? `CPU ${id.slice(3)}` : 'CPU');
   const seats = ids.map((id) => ({ id, name: name(id), avatar: null, frame: null }));
 
-  const [round, setRound] = useState(0);
-  const [state, setState] = useState<FiveDiceState>(() => fivedice.setup(ids));
-  const [score, setScore] = useState<Record<string, number>>({});
+  const [round, setRound] = useSaved('round', 0);
+  const [state, setState] = useSaved<FiveDiceState>('state', () => fivedice.setup(ids));
+  const [score, setScore] = useSaved<Record<string, number>>('score', {});
   const result = fivedice.result(state);
   const current = fivedice.currentPlayer(state);
 
