@@ -173,6 +173,10 @@ export interface GameInvite {
   team: boolean;
 }
 
+/** Kinds of push notification a player can turn on or off. */
+export const PUSH_KINDS = ['invite', 'friend-request', 'friend-accepted'] as const;
+export type PushKind = (typeof PUSH_KINDS)[number];
+
 /** A push notification, as the service worker shows it (texts already translated). */
 export interface PushMessage {
   title: string;
@@ -255,7 +259,12 @@ export interface ClientToServer {
   /** Turns down an invite to a room. */
   'friends:decline': (p: { code: string }) => void;
   /** Push notifications: the server's public key (null if they're off) and whether this device (`endpoint`) gets them. */
-  'push:status': (p: { endpoint: string | null }, ack: (r: Ack<{ publicKey: string | null; subscribed: boolean }>) => void) => void;
+  'push:status': (
+    p: { endpoint: string | null },
+    ack: (r: Ack<{ publicKey: string | null; subscribed: boolean; off: PushKind[] }>) => void,
+  ) => void;
+  /** Turns one kind of notification on or off for the account (on every device); returns the kinds now off. */
+  'push:kind': (p: { kind: PushKind; on: boolean }, ack: (r: Ack<{ off: PushKind[] }>) => void) => void;
   /** Turns on notifications of the account on this device. */
   'push:subscribe': (p: { subscription: PushSubscriptionJSON }, ack: (r: Ack) => void) => void;
   /** Turns them off on this device. */

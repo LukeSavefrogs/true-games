@@ -16,6 +16,7 @@ import {
   levelFor,
   msg,
   ONLINE_ADDED_AT,
+  PUSH_KINDS,
   SOLO_MAX_SECONDS,
   SOLO_RULES,
   type Account,
@@ -30,6 +31,7 @@ import {
   type PlayerStats,
   type SoloResult,
   type Progress,
+  type PushKind,
   type RecordRow,
   type SoloResultGameId,
   type StatLine,
@@ -882,6 +884,9 @@ export async function takeRooms(restore: (room: unknown) => boolean): Promise<{ 
 
 // --- Push notifications ---
 
+/** Devices per account that get notifications. */
+export const MAX_PUSH_DEVICES = 10;
+
 export interface PushTarget {
   endpoint: string;
   p256dh: string;
@@ -898,6 +903,14 @@ export async function addPushSubscription(userId: string, sessionHash: string, s
     .insert(pushSubscriptions)
     .values({ endpoint: sub.endpoint, ...row })
     .onConflictDoUpdate({ target: pushSubscriptions.endpoint, set: row });
+  // At most MAX_PUSH_DEVICES devices per account: the oldest ones stop.
+  const devices = await db
+    .select({ endpoint: pushSubscriptions.endpoint })
+    .from(pushSubscriptions)
+    .where(eq(pushSubscriptions.userId, userId))
+    .orderBy(desc(pushSubscriptions.createdAt));
+  const extra = devices.filter((d) => d.endpoint !== sub.endpoint).slice(MAX_PUSH_DEVICES - 1);
+  if (extra.length > 0) await db.delete(pushSubscriptions).where(inArray(pushSubscriptions.endpoint, extra.map((r) => r.endpoint)));
 }
 
 /** Stops notifications to a device of this account; false if it wasn't subscribed. */
@@ -914,25 +927,52 @@ export async function dropPushSubscription(endpoint: string) {
   await db.delete(pushSubscriptions).where(eq(pushSubscriptions.endpoint, endpoint));
 }
 
-/** The devices of an account that receive notifications, with its language. */
-export async function pushTargets(userId: string): Promise<{ lang: Lang | null; targets: PushTarget[] }> {
+const parseOff = (value: string | null): PushKind[] =>
+  (value ?? '').split(',').filter((k): k is PushKind => (PUSH_KINDS as readonly string[]).includes(k));
+
+/** Kinds of notification the account turned off. */
+export async function pushKindsOff(userId: string): Promise<PushKind[]> {
+  const [user] = await db.select({ pushOff: users.pushOff }).from(users).where(eq(users.id, userId));
+  return parseOff(user?.pushOff ?? null);
+}
+
+/**
+ * Turns one kind on or off, keeping the others as stored (another device may
+ * have just changed them); returns the kinds now off.
+ */
+export async function setPushKind(userId: string, kind: PushKind, on: boolean): Promise<PushKind[]> {
+  return db.transaction(async (tx) => {
+    const [user] = await tx.select({ pushOff: users.pushOff }).from(users).where(eq(users.id, userId));
+    const before = parseOff(user?.pushOff ?? null);
+    const off = PUSH_KINDS.filter((k) => (k === kind ? !on : before.includes(k)));
+    await tx.update(users).set({ pushOff: off.length > 0 ? off.join(',') : null }).where(eq(users.id, userId));
+    return off;
+  });
+}
+
+/**
+ * The devices of an account that receive this kind of notification (none if
+ * the account turned it off), with its language.
+ */
+export async function pushTargets(userId: string, kind: PushKind): Promise<{ lang: Lang | null; targets: PushTarget[] }> {
+  const [user] = await db.select({ lang: users.lang, pushOff: users.pushOff }).from(users).where(eq(users.id, userId));
+  if (!user || parseOff(user.pushOff).includes(kind)) return { lang: null, targets: [] };
   const targets = await db
     .select({ endpoint: pushSubscriptions.endpoint, p256dh: pushSubscriptions.p256dh, auth: pushSubscriptions.auth })
     .from(pushSubscriptions)
     .where(eq(pushSubscriptions.userId, userId));
-  if (targets.length === 0) return { lang: null, targets };
-  const [user] = await db.select({ lang: users.lang }).from(users).where(eq(users.id, userId));
-  return { lang: user?.lang ?? null, targets };
+  return { lang: user.lang, targets };
 }
 
-/** Which of these accounts get notifications on at least one device. */
-export async function notifiable(ids: readonly string[]): Promise<Set<string>> {
+/** Which of these accounts get this kind of notification on at least one device. */
+export async function notifiable(ids: readonly string[], kind: PushKind): Promise<Set<string>> {
   if (ids.length === 0) return new Set();
   const rows = await db
-    .selectDistinct({ userId: pushSubscriptions.userId })
+    .selectDistinct({ userId: pushSubscriptions.userId, pushOff: users.pushOff })
     .from(pushSubscriptions)
+    .innerJoin(users, eq(users.id, pushSubscriptions.userId))
     .where(inArray(pushSubscriptions.userId, [...ids]));
-  return new Set(rows.map((r) => r.userId));
+  return new Set(rows.filter((r) => !parseOff(r.pushOff).includes(kind)).map((r) => r.userId));
 }
 
 /** True if this device (endpoint) gets this account's notifications. */

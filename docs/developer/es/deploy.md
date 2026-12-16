@@ -73,7 +73,7 @@ Sin él, el workflow solo borra los deployments. El token caduca: renuévalo cua
 | --- | --- |
 | `TRUST_PROXY` | `1` detrás de un proxy (Render, el túnel), para que los límites usen la IP real del jugador |
 | `PUSH_PUBLIC_KEY`, `PUSH_PRIVATE_KEY` | Claves de las notificaciones push. Créalas una vez con `npx web-push generate-vapid-keys` y no las cambies: claves nuevas apagan las notificaciones en todos los dispositivos. Sin ellas, en producción no se envía ninguna notificación; desarrollo y vistas previas usan claves temporales |
-| `PUSH_SUBJECT` | Contacto para los servicios push de los navegadores: `mailto:tu@example.com` o la dirección del sitio (predeterminado: `MAIL_APP_URL`) |
+| `PUSH_SUBJECT` | Contacto para los servicios push de los navegadores: `mailto:tu@example.com` o la dirección del sitio (predeterminado: `MAIL_APP_URL` si empieza por `https://`) |
 | `ENVIRONMENT` | `production` (por defecto) o `preview`; las vistas previas siempre son `preview` |
 
 ## Actualizaciones de la app

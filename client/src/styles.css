@@ -718,6 +718,8 @@ main:has(.reactions) { padding-bottom: 5rem; }
 .banner-actions { display: flex; gap: 0.5rem; margin-left: auto; }
 .banner-actions .btn { margin-left: 0; }
 .banner-error { display: block; margin-top: 0.25rem; }
+/* Kinds of notification, under the device switch. */
+.push-kinds { border: 0; margin: 0; padding: 0 0 0 2rem; display: grid; gap: 8px; }
 .inline-icon { vertical-align: -3px; }
 
 /* Avatars */

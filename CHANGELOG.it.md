@@ -15,8 +15,8 @@ e questo progetto segue il [Versionamento Semantico](https://semver.org/lang/it/
   il computer: tre lanci a turno, blocca i dadi che vuoi tenere e riempi
   le 13 caselle della tabella.
 - **Notifiche**: attivale nel profilo per ricevere inviti a giocare e
-  richieste di amicizia anche con l'app chiusa. Così gli amici possono
-  invitarti anche quando sei offline.
+  richieste di amicizia anche con l'app chiusa, e scegli quali ricevere.
+  Così gli amici possono invitarti anche quando sei offline.
 - **Partite sul dispositivo**: ricaricando la pagina, una partita contro
   il computer o con amici sullo stesso schermo non va più persa: riprende
   da dove l'avevi lasciata.

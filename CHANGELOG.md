@@ -15,8 +15,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   computer: three rolls a turn, lock the dice you want to keep and fill
   the 13 boxes of the score sheet.
 - **Notifications**: turn them on in the profile to get game invitations
-  and friend requests even with the app closed. Friends can then invite
-  you even when you're offline.
+  and friend requests even with the app closed, and choose which ones you
+  want. Friends can then invite you even when you're offline.
 - **Games on this device**: reloading the page no longer loses a game
   against the computer or with friends on the same screen: it goes on
   where you left it.

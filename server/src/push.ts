@@ -27,11 +27,47 @@ function vapidKeys(): { publicKey: string; privateKey: string } | null {
   return null;
 }
 
-const keys = vapidKeys();
-if (keys) setVapidDetails(process.env.PUSH_SUBJECT || process.env.MAIL_APP_URL || 'mailto:admin@localhost', keys.publicKey, keys.privateKey);
+/** Contact for the push services: PUSH_SUBJECT, else the site if it's https (web-push accepts only https: and mailto:). */
+function subject() {
+  if (process.env.PUSH_SUBJECT) return process.env.PUSH_SUBJECT;
+  const site = process.env.MAIL_APP_URL;
+  return site?.startsWith('https://') ? site : 'mailto:admin@localhost';
+}
+
+/** Sets up the keys; a wrong setting turns notifications off instead of stopping the server. */
+function setup() {
+  const keys = vapidKeys();
+  if (!keys) return null;
+  try {
+    setVapidDetails(subject(), keys.publicKey, keys.privateKey);
+    return keys;
+  } catch (e) {
+    console.error('Push: wrong settings, notifications are off', e);
+    return null;
+  }
+}
+
+const keys = setup();
 
 /** Public key the browsers subscribe with, null if notifications are off. */
 export const pushPublicKey = keys?.publicKey ?? null;
+
+/**
+ * Push services of the browsers (Chrome, Firefox, Safari, Edge): the server
+ * sends only there, so a subscription can't make it call any other address.
+ */
+const PUSH_HOSTS = [/^fcm\.googleapis\.com$/, /(^|\.)push\.services\.mozilla\.com$/, /(^|\.)push\.apple\.com$/, /(^|\.)notify\.windows\.com$/];
+
+/** The endpoint if it's an https address of a known push service, else null. */
+export function pushEndpoint(value: unknown): string | null {
+  if (typeof value !== 'string' || value.length > 1000) return null;
+  try {
+    const url = new URL(value);
+    return url.protocol === 'https:' && !url.port && PUSH_HOSTS.some((h) => h.test(url.hostname)) ? value : null;
+  } catch {
+    return null;
+  }
+}
 
 /** What happened, for the notification's text. */
 export type PushEvent =
@@ -48,14 +84,14 @@ export async function pushMessage(event: PushEvent, lang: Parameters<typeof tran
         title: await translate(lang, msg('Nuova richiesta di amicizia')),
         body: await translate(lang, msg('{name} vuole aggiungerti agli amici'), { name }),
         url: '/friends',
-        tag: 'friends',
+        tag: `friend-request-${name}`,
       };
     case 'friend-accepted':
       return {
         title: await translate(lang, msg('Nuovo amico')),
         body: await translate(lang, msg('{name} ha accettato la tua richiesta di amicizia'), { name }),
         url: '/friends',
-        tag: 'friends',
+        tag: `friend-accepted-${name}`,
       };
     case 'invite': {
       const game = await translate(lang, GAME_NAMES[event.gameId]);
@@ -85,14 +121,21 @@ const TTL: Record<PushEvent['kind'], number> = { 'friend-request': 24 * 3600, 'f
 export async function notify(userId: string, event: PushEvent): Promise<number> {
   if (!keys) return 0;
   try {
-    const { lang, targets } = await pushTargets(userId);
+    const { lang, targets } = await pushTargets(userId, event.kind);
     if (targets.length === 0) return 0;
     const payload = JSON.stringify(await pushMessage(event, lang));
     const sent = await Promise.all(
       targets.map(async (t) => {
+        // Saved before only push services were accepted.
+        if (!pushEndpoint(t.endpoint)) {
+          await dropPushSubscription(t.endpoint);
+          return false;
+        }
         try {
           await sendNotification({ endpoint: t.endpoint, keys: { p256dh: t.p256dh, auth: t.auth } }, payload, {
             TTL: TTL[event.kind],
+            // A push service that doesn't answer must not hold the server's connections.
+            timeout: 10_000,
             urgency: event.kind === 'invite' ? 'high' : 'normal',
           });
           return true;

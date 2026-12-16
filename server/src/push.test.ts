@@ -10,7 +10,7 @@ vi.mock('web-push', async (original) => {
   return {
     ...real,
     sendNotification: vi.fn(async (sub: { endpoint: string }, payload: string) => {
-      if (sub.endpoint.includes('gone')) throw new real.WebPushError('Gone', 410, {}, '', sub.endpoint);
+      if (sub.endpoint.endsWith('gone')) throw new real.WebPushError('Gone', 410, {}, '', sub.endpoint);
       sent.push({ endpoint: sub.endpoint, payload });
       return { statusCode: 201, body: '', headers: {} };
     }),
@@ -20,8 +20,10 @@ vi.mock('web-push', async (original) => {
 // The database module connects when imported: point it to a temporary file first.
 const dir = mkdtempSync(join(tmpdir(), 'truesave-push-'));
 process.env.DATABASE_URL = `file:${join(dir, 'test.db')}`;
+// Like docker-compose: an http site must not stop the server (push subjects are https: or mailto:).
+process.env.MAIL_APP_URL = 'http://localhost:5173';
 const db = await import('./db');
-const { notify, pushMessage } = await import('./push');
+const { notify, pushEndpoint, pushMessage } = await import('./push');
 
 const keys = { p256dh: 'key', auth: 'secret' };
 
@@ -47,22 +49,54 @@ describe('push notifications', () => {
   });
 
   it('reaches every device of the account and drops the expired ones', async () => {
-    await db.addPushSubscription('anna', 'session-anna', { endpoint: 'https://push.example/phone', ...keys });
-    await db.addPushSubscription('anna', 'session-anna', { endpoint: 'https://push.example/gone', ...keys });
+    await db.addPushSubscription('anna', 'session-anna', { endpoint: 'https://fcm.googleapis.com/fcm/send/phone', ...keys });
+    await db.addPushSubscription('anna', 'session-anna', { endpoint: 'https://fcm.googleapis.com/fcm/send/gone', ...keys });
     expect(await notify('anna', { kind: 'friend-accepted', name: 'Bruno' })).toBe(1);
-    expect(sent.map((s) => s.endpoint)).toEqual(['https://push.example/phone']);
+    expect(sent.map((s) => s.endpoint)).toEqual(['https://fcm.googleapis.com/fcm/send/phone']);
     expect(JSON.parse(sent[0].payload).body).toBe('Bruno accepted your friend request');
-    expect((await db.pushTargets('anna')).targets.map((t) => t.endpoint)).toEqual(['https://push.example/phone']);
+    expect((await db.pushTargets('anna', 'invite')).targets.map((t) => t.endpoint)).toEqual(['https://fcm.googleapis.com/fcm/send/phone']);
     expect(await notify('bruno', { kind: 'friend-request', name: 'Anna' })).toBe(0);
   });
 
   it('moves a device to the account that subscribed last, and stops at logout', async () => {
-    await db.addPushSubscription('bruno', 'session-bruno', { endpoint: 'https://push.example/phone', ...keys });
-    expect(await db.hasPushSubscription('anna', 'https://push.example/phone')).toBe(false);
-    expect(await db.hasPushSubscription('bruno', 'https://push.example/phone')).toBe(true);
+    await db.addPushSubscription('bruno', 'session-bruno', { endpoint: 'https://fcm.googleapis.com/fcm/send/phone', ...keys });
+    expect(await db.hasPushSubscription('anna', 'https://fcm.googleapis.com/fcm/send/phone')).toBe(false);
+    expect(await db.hasPushSubscription('bruno', 'https://fcm.googleapis.com/fcm/send/phone')).toBe(true);
     // Only the owner can turn it off.
-    expect(await db.removePushSubscription('anna', 'https://push.example/phone')).toBe(false);
+    expect(await db.removePushSubscription('anna', 'https://fcm.googleapis.com/fcm/send/phone')).toBe(false);
     await db.deleteSession('session-bruno');
-    expect((await db.pushTargets('bruno')).targets).toEqual([]);
+    expect((await db.pushTargets('bruno', 'invite')).targets).toEqual([]);
+  });
+
+  it('sends only to the browsers push services', () => {
+    expect(pushEndpoint('https://fcm.googleapis.com/fcm/send/abc')).not.toBeNull();
+    expect(pushEndpoint('https://updates.push.services.mozilla.com/wpush/v2/abc')).not.toBeNull();
+    expect(pushEndpoint('https://web.push.apple.com/abc')).not.toBeNull();
+    expect(pushEndpoint('https://wns2-db5p.notify.windows.com/w/?token=abc')).not.toBeNull();
+    expect(pushEndpoint('https://example.com/push')).toBeNull();
+    expect(pushEndpoint('https://fcm.googleapis.com.evil.com/x')).toBeNull();
+    expect(pushEndpoint('https://fcm.googleapis.com:8443/x')).toBeNull();
+    expect(pushEndpoint('http://fcm.googleapis.com/x')).toBeNull();
+  });
+
+  it('skips the kinds the player turned off', async () => {
+    await db.addPushSubscription('anna', 'session-anna', { endpoint: 'https://fcm.googleapis.com/fcm/send/tablet', ...keys });
+    expect(await db.setPushKind('anna', 'invite', false)).toEqual(['invite']);
+    expect(await db.setPushKind('anna', 'friend-accepted', false)).toEqual(['invite', 'friend-accepted']);
+    expect(await db.setPushKind('anna', 'friend-accepted', true)).toEqual(['invite']);
+    expect(await db.pushKindsOff('anna')).toEqual(['invite']);
+    expect((await db.pushTargets('anna', 'invite')).targets).toEqual([]);
+    expect((await db.pushTargets('anna', 'friend-request')).targets).toHaveLength(1);
+    expect(await db.notifiable(['anna'], 'invite')).toEqual(new Set());
+    expect(await db.notifiable(['anna'], 'friend-request')).toEqual(new Set(['anna']));
+    await db.setPushKind('anna', 'invite', true);
+    expect(await db.notifiable(['anna'], 'invite')).toEqual(new Set(['anna']));
+  });
+
+  it('keeps at most MAX_PUSH_DEVICES devices per account', async () => {
+    for (let i = 0; i < db.MAX_PUSH_DEVICES + 3; i++) {
+      await db.addPushSubscription('bruno', 'session-bruno-2', { endpoint: `https://fcm.googleapis.com/fcm/send/b${i}`, ...keys });
+    }
+    expect((await db.pushTargets('bruno', 'invite')).targets).toHaveLength(db.MAX_PUSH_DEVICES);
   });
 });

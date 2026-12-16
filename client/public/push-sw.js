@@ -19,14 +19,18 @@ self.addEventListener('push', (event) => {
   }
   event.waitUntil(
     (async () => {
-      // The app is open in front of the player: it already shows the news itself.
-      if (await visibleWindow()) return;
       await self.registration.showNotification(message.title, {
         body: message.body,
         tag: message.tag,
         icon: '/pwa-192x192.png',
         data: { url: message.url },
       });
+      // The app is open in front of the player: it already shows the news
+      // itself. Every push must still show a notification (Safari stops
+      // sending to sites that skip it), so this one closes at once.
+      if (await visibleWindow()) {
+        for (const n of await self.registration.getNotifications({ tag: message.tag })) n.close();
+      }
     })(),
   );
 });

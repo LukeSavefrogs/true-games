@@ -1,5 +1,5 @@
 import { t } from '@lingui/core/macro';
-import type { PushSubscriptionJSON } from '@veroplay/shared';
+import type { PushKind, PushSubscriptionJSON } from '@veroplay/shared';
 import { useSyncExternalStore } from 'react';
 import { tError } from '../i18n';
 import { request } from './socket';
@@ -25,20 +25,33 @@ export type PushStatus =
   | 'on';
 
 let status: PushStatus = 'loading';
+/** Kinds the account turned off (the same on every device). */
+let kindsOff: readonly PushKind[] = [];
 const listeners = new Set<() => void>();
+const notifyListeners = () => {
+  for (const l of listeners) l();
+};
 function set(next: PushStatus) {
   status = next;
-  for (const l of listeners) l();
+  notifyListeners();
 }
+const subscribeStore = (l: () => void) => {
+  listeners.add(l);
+  return () => listeners.delete(l);
+};
 
-export const usePushStatus = () =>
-  useSyncExternalStore(
-    (l) => {
-      listeners.add(l);
-      return () => listeners.delete(l);
-    },
-    () => status,
-  );
+export const usePushStatus = () => useSyncExternalStore(subscribeStore, () => status);
+export const usePushKindsOff = () => useSyncExternalStore(subscribeStore, () => kindsOff);
+
+/** Turns a kind of notification on or off for the account; returns the error to show, if any. */
+export async function setPushKind(kind: PushKind, on: boolean): Promise<string | null> {
+  const res = await request((s) => s.emitWithAck('push:kind', { kind, on }));
+  if (!res.ok) return tError(res);
+  // The server's list: it includes changes made meanwhile on other devices.
+  kindsOff = res.off;
+  notifyListeners();
+  return null;
+}
 
 /** iPhone and iPad: notifications only in the app added to the home screen. */
 export const needsInstall = () =>
@@ -73,6 +86,12 @@ function subscribe(reg: ServiceWorkerRegistration, key: string) {
   ]);
 }
 
+/** Drops a subscription made with old keys, here and on the server. */
+async function forget(sub: PushSubscription) {
+  await request((s) => s.emitWithAck('push:unsubscribe', { endpoint: sub.endpoint }));
+  await sub.unsubscribe().catch(() => false);
+}
+
 const send = (sub: PushSubscription) =>
   request((s) => s.emitWithAck('push:subscribe', { subscription: sub.toJSON() as PushSubscriptionJSON }));
 
@@ -92,12 +111,13 @@ async function refresh() {
   let sub = await reg.pushManager.getSubscription();
   const res = await request((s) => s.emitWithAck('push:status', { endpoint: sub?.endpoint ?? null }));
   if (!res.ok) return set('off');
+  kindsOff = res.off;
   if (!res.publicKey) return set('unavailable');
   if (Notification.permission === 'denied') return set('denied');
   if (!sub || !res.subscribed) return set('off');
   // The server changed its keys: subscribe again with the new one.
   if (!sameKey(sub, res.publicKey)) {
-    await sub.unsubscribe();
+    await forget(sub);
     sub = await subscribe(reg, res.publicKey);
     if (!(await send(sub)).ok) return set('off');
   }
@@ -135,7 +155,7 @@ async function enable(): Promise<string | null> {
   }
   let sub = await reg.pushManager.getSubscription();
   if (sub && !sameKey(sub, res.publicKey)) {
-    await sub.unsubscribe();
+    await forget(sub);
     sub = null;
   }
   sub ??= await subscribe(reg, res.publicKey);

@@ -2,11 +2,18 @@ import { t } from '@lingui/core/macro';
 import { Bell } from 'lucide-react';
 import { useEffect, useState } from 'react';
 import { useNavigate } from 'react-router';
-import { disablePush, enablePush, needsInstall, onPushOpen, refreshPush, usePushStatus } from '../net/push';
+import type { PushKind } from '@veroplay/shared';
+import { disablePush, enablePush, needsInstall, onPushOpen, refreshPush, setPushKind, usePushKindsOff, usePushStatus } from '../net/push';
 
 /** Notifications section of the profile: invites and friend requests on this device, even with the app closed. */
 export function PushSection() {
   const status = usePushStatus();
+  const off = usePushKindsOff();
+  const kinds: [PushKind, string][] = [
+    ['invite', t`Inviti a giocare`],
+    ['friend-request', t`Richieste di amicizia`],
+    ['friend-accepted', t`Richieste accettate`],
+  ];
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState<string | null>(null);
   useEffect(() => void refreshPush(), []);
@@ -48,6 +55,20 @@ export function PushSection() {
           </small>
         </span>
       </label>
+      {status === 'on' && (
+        <fieldset className="push-kinds" aria-label={t`Cosa ricevere`}>
+          {kinds.map(([kind, label]) => (
+            <label key={kind} className="game-option">
+              <input
+                type="checkbox"
+                checked={!off.includes(kind)}
+                onChange={async (e) => setError(await setPushKind(kind, e.target.checked))}
+              />
+              <span>{label}</span>
+            </label>
+          ))}
+        </fieldset>
+      )}
       {note && <p className="hint">{note}</p>}
       {error && <p className="error">{error}</p>}
     </section>
