@@ -20,7 +20,7 @@ import { useMarathon } from '../../marathon/context';
 import { SetupButton } from '../../marathon/SetupButton';
 import { GameOptionsForm } from '../../components/GameOptionsForm';
 import { tr } from '../../i18n';
-import { FARKLE_ROLL_MS } from './FarkleDice';
+import { DICE_ROLL_MS } from '../../components/dice';
 import { FarkleTable } from './FarkleTable';
 import './farkle.css';
 
@@ -31,7 +31,7 @@ const LEVEL_NAMES: Record<FarkleLevel, MessageDescriptor> = {
 };
 
 /** The computer waits for the dice to stop, then thinks a moment. */
-const CPU_DELAY = { roll: 800, pick: FARKLE_ROLL_MS + 1100 };
+const CPU_DELAY = { roll: 800, pick: DICE_ROLL_MS + 1100 };
 
 export function FarkleLocal({ mode }: { mode: LocalMode }) {
   const vsCpu = mode === 'cpu';

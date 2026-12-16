@@ -7,11 +7,11 @@ import { useMarathon } from '../../marathon/context';
 import { SetupButton } from '../../marathon/SetupButton';
 import { LocalEnd } from '../../components/EndScreen';
 import { tr } from '../../i18n';
-import { DICE_MS } from './LudoBoard';
+import { DICE_ROLL_MS } from '../../components/dice';
 import { LudoTable } from './LudoTable';
 import { COLOR_NAMES } from './geometry';
 
-const CPU_DELAY = { roll: 700, move: DICE_MS + 500 };
+const CPU_DELAY = { roll: 700, move: DICE_ROLL_MS + 500 };
 
 export function LudoLocal({ mode }: { mode: LocalMode }) {
   const vsCpu = mode === 'cpu';

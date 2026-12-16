@@ -4,7 +4,8 @@ import { CircleDot, House, PartyPopper, Swords } from 'lucide-react';
 import type { ReactNode } from 'react';
 import { TurnBanner } from '../../components/TurnBanner';
 
-import { LudoBoard, LudoDice, useRolling, useSteppedTokens } from './LudoBoard';
+import { useRolling } from '../../components/dice';
+import { LudoBoard, LudoDice, useSteppedTokens } from './LudoBoard';
 
 interface Props {
   state: LudoState;
@@ -107,10 +108,11 @@ export function LudoTable({ state, name, controls, you, onMove }: Props) {
           rolling={rolling}
           color={diceColor}
           canRoll={canRoll}
+          waiting={!mine}
           onRoll={() => onMove({ type: 'roll' })}
         />
-        <p className={`ludo-dice-hint ${canRoll ? '' : 'hidden'}`} aria-hidden="true">
-          {t`Tocca il dado per tirare`}
+        <p className={`dice-hint ${canRoll ? '' : 'off'}`} aria-hidden="true">
+          {t`Tocca il dado per lanciarlo`}
         </p>
       </div>
       <TurnBanner

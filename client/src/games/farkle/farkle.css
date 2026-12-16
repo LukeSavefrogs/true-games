@@ -4,8 +4,8 @@
   --fk-1: light-dark(#2a9a8e, #8ee3d8);
   --fk-2: light-dark(#7b55c2, #c9a6f2);
   --fk-3: light-dark(#b07d1e, #f2d28a);
-  --fk-ivory: #fbf6ea;
-  --fk-pip: #2d2843;
+  /* Small dice: kept groups and the table of combinations. */
+  --die-small-size: 15px;
 }
 .fk-table { display: flex; flex-direction: column; align-items: center; gap: 0.6rem; width: 100%; }
 
@@ -46,48 +46,15 @@
 .fk-layer.off * { animation: none !important; }
 .fk-tray { display: grid; grid-template-columns: repeat(3, auto); gap: 0.7rem; justify-content: center; min-height: 9.6rem; align-content: center; }
 .fk-tray .hint { grid-column: 1 / -1; }
-/* Before a roll the dice are one button. Ready: lit up and wiggling. Otherwise faded. */
-.fk-roll { padding: 0.6rem; border: 0; border-radius: 18px; background: none; transition: opacity 0.2s, filter 0.2s; }
-.fk-roll.idle .pip { opacity: 0.25; }
-.fk-roll.ready {
-  cursor: pointer; background: color-mix(in srgb, var(--turn-color, var(--accent)) 16%, transparent);
-  animation: fk-glow 1.4s ease-out infinite;
-}
-.fk-roll.ready .fk-die { animation: fk-wiggle 1.4s ease-in-out infinite; }
-.fk-roll.ready .fk-die:nth-child(even) { animation-delay: 0.12s; }
-.fk-roll:disabled { cursor: default; opacity: 0.5; filter: saturate(0.6); }
-.fk-roll.farkle:disabled { opacity: 0.8; }
-.fk-roll-hint { margin: -0.35rem 0 0; font-size: 0.9rem; font-weight: 700; color: var(--text); }
-.fk-roll-hint.off { visibility: hidden; }
-@keyframes fk-wiggle { 0%, 80%, 100% { transform: rotate(0); } 85% { transform: rotate(-8deg); } 92% { transform: rotate(8deg); } }
-@keyframes fk-glow {
-  0% { box-shadow: 0 0 0 0 color-mix(in srgb, var(--turn-color, var(--accent)) 50%, transparent); }
-  70%, 100% { box-shadow: 0 0 0 12px transparent; }
-}
+/* Before a roll the dice are one button (states in components/dice/dice.css). */
+.fk-roll { padding: 0.6rem; border: 0; border-radius: 18px; background: none; }
+.fk-layer .dice-hint { margin-top: -0.35rem; }
 .fk-slot { padding: 0; border: 0; background: none; border-radius: 14px; cursor: pointer; transition: transform 0.15s; }
 .fk-slot:disabled { cursor: default; opacity: 1; }
-.fk-slot:not(.useful):not(.rolling) .fk-die { opacity: 0.55; }
+.fk-slot:not(.useful):not(.rolling) .die { opacity: 0.55; }
 .fk-slot.selected { transform: translateY(-6px); }
-.fk-slot.selected .fk-die { outline: 3px solid var(--accent); outline-offset: 2px; box-shadow: 0 8px 12px rgb(45 40 67 / 0.25); }
-.fk-slot.rolling .fk-die { animation: fk-tumble 0.65s ease-out; }
-.fk-tray.farkle .fk-die { filter: grayscale(0.6); outline: 2px solid var(--bad); outline-offset: 1px; }
-@keyframes fk-tumble {
-  0% { transform: translateY(-14px) rotate(-30deg) scale(0.9); }
-  50% { transform: translateY(4px) rotate(200deg) scale(1.08); }
-  100% { transform: translateY(0) rotate(360deg) scale(1); }
-}
-
-/* An ivory die with dark pips, as in the illustration. */
-.fk-die {
-  --s: 58px;
-  display: inline-grid; width: var(--s); height: var(--s); padding: calc(var(--s) * 0.16); box-sizing: border-box;
-  grid-template: repeat(3, 1fr) / repeat(3, 1fr); place-items: center; border-radius: calc(var(--s) * 0.22);
-  background: radial-gradient(circle at 30% 25%, #fff, var(--fk-ivory) 60%, #efe6d2);
-  border: 1.5px solid #d8ccb4; box-shadow: 0 3px 0 #d8ccb4, 0 4px 8px rgb(45 40 67 / 0.18);
-}
-.fk-die span { width: 72%; height: 72%; border-radius: 50%; }
-.fk-die .pip { background: var(--fk-pip); }
-.fk-die.small { --s: 15px; padding: 2px; border-width: 1px; box-shadow: 0 1px 0 #d8ccb4; }
+.fk-slot.selected .die { outline: 3px solid var(--accent); outline-offset: 2px; box-shadow: 0 8px 12px rgb(45 40 67 / 0.25); }
+.fk-tray.farkle .die { filter: grayscale(0.6); outline: 2px solid var(--bad); outline-offset: 1px; }
 
 .fk-actions { display: grid; grid-template-columns: 1fr 1fr; gap: 0.5rem; width: 100%; max-width: 26rem; }
 .fk-actions .btn { padding-inline: 0.6rem; }
@@ -108,8 +75,7 @@
 .fk-combos tr.picked { background: color-mix(in srgb, var(--ok) 28%, var(--card)); }
 .fk-combos tr.picked .fk-points { color: var(--ok); font-weight: 700; font-size: 0.95rem; }
 
-.fk-rules-dice { display: inline-flex; gap: 4px; }
-.fk-rules-dice .fk-die { --s: 30px; }
+.fk-rules-dice { display: inline-flex; gap: 4px; --die-size: 30px; }
 .fk-rules-dice .dim { opacity: 0.4; }
 .fk-rules .fk-combos { margin: 0.5rem auto; }
 .fk-rules .fk-example { max-width: none; }
@@ -121,11 +87,7 @@
   .fk-combos { flex: none; }
   .fk-example { max-width: none; }
 }
-@media (max-width: 420px) {
-  .fk-die:not(.small) { --s: 50px; }
-}
 
 @media (prefers-reduced-motion: reduce) {
-  .fk-slot.rolling .fk-die, .fk-roll.ready, .fk-roll.ready .fk-die { animation: none; }
   .fk-slot, .fk-bar span { transition: none; }
 }

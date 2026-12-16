@@ -22,10 +22,10 @@ import { Avatar } from '../../components/Avatar';
 import { RulesButton } from '../../components/RulesButton';
 import { TurnBanner } from '../../components/TurnBanner';
 import { tr } from '../../i18n';
-import { useRolling, useTumble } from '../farkle/FarkleDice';
+import { DieFace, useRolling, useTumble } from '../../components/dice';
 import { BOX_NAMES } from './boxes';
 import { BoxDialog } from './BoxHelp';
-import { Die, DieFace } from './FiveDiceDie';
+import { Die } from './FiveDiceDie';
 import './fivedice.css';
 
 export const fiveDiceColor = (seat: number) => `var(--fd-p${seat})`;
@@ -243,7 +243,7 @@ export function FiveDiceTable({ view, players, you, onMove, Rules }: Props) {
       </div>
 
       <div
-        className={`fd-tray ${canRoll ? 'ready' : ''} ${mine ? '' : 'waiting'}`}
+        className={`fd-tray dice-roll ${canRoll ? 'ready' : ''} ${current === you ? '' : 'waiting'} ${dice ? '' : 'idle'}`}
         style={{ ['--turn-color' as string]: current ? fiveDiceColor(view.turn) : undefined }}
         onClick={roll}
       >
@@ -264,9 +264,9 @@ export function FiveDiceTable({ view, players, you, onMove, Rules }: Props) {
                 />
               ))
             : Array.from({ length: FIVEDICE_DICE }, (_, i) => (
-                <span key={i} className={`fd-slot idle`}>
+                <span key={i} className="fd-slot">
                   <span className="fd-ribbon off" aria-hidden />
-                  <DieFace value={i + 1} />
+                  <DieFace value={1} />
                 </span>
               ))}
         </div>

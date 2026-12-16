@@ -4,7 +4,7 @@ import { X } from 'lucide-react';
 import { forwardRef } from 'react';
 import { tr } from '../../i18n';
 import { BOX_NAMES } from './boxes';
-import { DieFace } from './FiveDiceDie';
+import { DieFace } from '../../components/dice';
 
 const P = FIVEDICE_POINTS;
 

@@ -2,7 +2,6 @@
   /* Players: rose and mint, as in the watercolor palette. */
   --fd-p0: light-dark(#cc4f8c, #f4a6c9);
   --fd-p1: light-dark(#1f8f84, #8ee3d8);
-  --fd-pip: #3a3150;
   /* Header and total rows: pale lavender; three of a kind, four of a kind, chance: pale gold; bonus: pale mint. */
   --fd-head: light-dark(#efe8f7, #3a3254);
   --fd-sum: light-dark(#fbefd6, #4a3f35);
@@ -70,55 +69,26 @@
 .fd-tray {
   position: relative; display: flex; flex-direction: column; align-items: center; gap: 0.5rem; width: 100%;
   padding: 0.6rem 0.5rem 0.8rem; border-radius: var(--radius); background: var(--card); border: 1px solid var(--line);
-  transition: box-shadow 0.2s, background 0.2s;
+  transition: box-shadow 0.2s, background 0.2s; --dice-bg: var(--card);
 }
-.fd-tray.ready {
-  cursor: pointer; background: color-mix(in srgb, var(--turn-color, var(--accent)) 10%, var(--card));
-  animation: fd-glow 1.6s ease-out infinite;
-}
-.fd-tray.ready .fd-slot:not(.held) .fd-die { animation: fd-wiggle 1.6s ease-in-out infinite; }
-.fd-tray.ready .fd-slot:nth-child(even) .fd-die { animation-delay: 0.12s; }
-.fd-tray.waiting .fd-dice { opacity: 0.85; }
-@keyframes fd-glow {
-  0% { box-shadow: 0 0 0 0 color-mix(in srgb, var(--turn-color, var(--accent)) 45%, transparent); }
-  70%, 100% { box-shadow: 0 0 0 10px transparent; }
-}
-@keyframes fd-wiggle { 0%, 80%, 100% { transform: rotate(0); } 85% { transform: rotate(-7deg); } 92% { transform: rotate(7deg); } }
+/* Ready, waiting and idle: see components/dice/dice.css. Locked dice stay still. */
+.fd-tray.ready .fd-slot.held .die { animation: none; }
+.fd-tray.ready .fd-slot:nth-child(even) .die { animation-delay: 0.12s; }
 /* Room for two lines, so the tray keeps its height. */
 .fd-hint { display: flex; align-items: center; justify-content: center; min-height: 2.6em; margin: 0; line-height: 1.3; text-align: center; color: var(--muted); font-size: 0.92rem; }
-.fd-tray.ready .fd-hint { color: var(--text); font-weight: 600; }
+.fd-tray.ready .fd-hint { color: var(--text); font-weight: 700; }
 .fd-extra { margin: 0; color: var(--ok); font-weight: 700; text-align: center; }
 .fd-dice { display: flex; gap: 0.75rem; justify-content: center; flex-wrap: nowrap; }
 .fd-slot { position: relative; display: block; padding: 0.85rem 0 0; border: 0; background: none; border-radius: 14px; }
-.fd-slot:not(:disabled):not(.idle) { cursor: pointer; }
+button.fd-slot:not(:disabled) { cursor: pointer; }
 .fd-slot:disabled { opacity: 1; }
-.fd-slot.idle .fd-die { opacity: 0.45; }
-.fd-slot.idle .pip { opacity: 0.4; }
-.fd-slot.rolling .fd-die { animation: fd-tumble 0.65s ease-out; }
-.fd-slot.held .fd-die { box-shadow: 0 0 0 3px var(--card), 0 0 0 5px var(--accent); }
-@keyframes fd-tumble {
-  0% { transform: translateY(-14px) rotate(-30deg) scale(0.9); }
-  50% { transform: translateY(4px) rotate(200deg) scale(1.08); }
-  100% { transform: translateY(0) rotate(360deg) scale(1); }
-}
+.fd-slot.held .die { box-shadow: 0 0 0 3px var(--card), 0 0 0 5px var(--accent); }
 .fd-ribbon {
   position: absolute; top: 0; left: 50%; translate: -50% 0; display: inline-flex; align-items: center; gap: 2px;
   height: 0.95rem; padding: 0 0.25rem; border-radius: 5px; white-space: nowrap;
   background: light-dark(#d9efe9, #2f4a4a); color: light-dark(#23665c, #b9efe3); font-size: 0.5rem; font-weight: 800; letter-spacing: 0.01em;
 }
 .fd-ribbon.off { visibility: hidden; }
-
-/* Ivory dice with dark pips, like the other dice games. */
-.fd-die {
-  --s: 58px; --fd-edge: #d8ccb4;
-  display: inline-grid; width: var(--s); height: var(--s); padding: calc(var(--s) * 0.16); box-sizing: border-box;
-  grid-template: repeat(3, 1fr) / repeat(3, 1fr); place-items: center; border-radius: calc(var(--s) * 0.22);
-  background: radial-gradient(circle at 30% 25%, #fff, #fbf6ea 60%, #efe6d2);
-  border: 1.5px solid var(--fd-edge); box-shadow: 0 3px 0 var(--fd-edge), 0 4px 8px rgb(45 40 67 / 0.16);
-}
-.fd-die span { width: 72%; height: 72%; border-radius: 50%; }
-.fd-die .pip { background: var(--fd-pip); }
-.fd-die.small { --s: 22px; padding: 3px; border-width: 1px; box-shadow: 0 1px 0 var(--fd-edge); }
 
 .fd-rules { display: flex; justify-content: center; }
 .fd-sr { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; border: 0; }
@@ -132,14 +102,13 @@
 
 /* Example of a box (dialog and rules): the dice outside the combination are faded. */
 .fd-example { display: flex; gap: 6px; justify-content: center; }
-.fd-example .fd-die:not(.small) { --s: 44px; }
+.fd-example { --die-size: 44px; }
 .fd-example .dim { opacity: 0.35; }
 .fd-box-dialog p { margin: 0 0 0.8rem; }
 .fd-box-dialog .fd-example-points { margin: 0.8rem 0 0; text-align: center; font-weight: 700; }
-.fd-rules-body .fd-example .fd-die:not(.small) { --s: 30px; padding: 5px; }
+.fd-rules-body .fd-example { --die-size: 30px; }
 
 @media (max-width: 480px) {
-  .fd-die:not(.small) { --s: 50px; }
   .fd-dice { gap: 0.6rem; }
   .fd-sheet { font-size: 0.88rem; }
   .fd-sheet th, .fd-sheet td { padding: 0.24rem 0.35rem; }
@@ -148,10 +117,7 @@
   .fd-sheet.cols-4 th, .fd-sheet.cols-4 td { padding: 0.22rem 0.2rem; }
   .fd-sheet.cols-4 .fd-pick, .fd-sheet.cols-4 .fd-free { min-width: 0; letter-spacing: 0; padding-inline: 0.15rem; }
 }
-@media (max-width: 360px) {
-  .fd-die:not(.small) { --s: 44px; }
-}
 
 @media (prefers-reduced-motion: reduce) {
-  .fd-tray.ready, .fd-tray.ready .fd-die, .fd-slot.rolling .fd-die, .fd-sheet td.fresh { animation: none; }
+  .fd-sheet td.fresh { animation: none; }
 }

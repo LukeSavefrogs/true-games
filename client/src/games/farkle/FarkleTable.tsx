@@ -15,7 +15,8 @@ import { playSound, useOnIncrease } from '../../audio';
 import { TimerChip, useCountdown } from '../../components/TimerChip';
 import { TurnBanner } from '../../components/TurnBanner';
 import { FarkleCombos, formatPoints } from './FarkleCombos';
-import { Die, DieFace, useRolling, useTumble } from './FarkleDice';
+import { DieFace, useRolling, useTumble } from '../../components/dice';
+import { Die } from './FarkleDice';
 import './farkle.css';
 
 export const farkleColor = (seat: number) => `var(--fk-${seat})`;
@@ -200,17 +201,17 @@ export function FarkleTable({ view, name, you, tagYou = false, controls, onMove,
           <div className="fk-stage">
             <div className={`fk-layer ${toRoll ? '' : 'off'}`} aria-hidden={!toRoll} inert={!toRoll}>
               <button
-                className={`fk-tray fk-roll ${farkled ? 'farkle' : ''} ${canRoll ? 'ready' : ''} ${shown.length ? '' : 'idle'}`}
+                className={`fk-tray fk-roll dice-roll ${farkled ? 'farkle' : ''} ${canRoll ? 'ready' : farkled ? '' : 'waiting'} ${shown.length ? '' : 'idle'}`}
                 disabled={!canRoll}
                 onClick={() => onMove({ type: 'roll' })}
-                aria-label={[canRoll ? t`Tira i dadi` : t`I dadi aspettano il lancio`, farkled ? t`Farkle: ${ph({ dice: view.dice.join(', ') })}` : ''].filter(Boolean).join('. ')}
+                aria-label={[canRoll ? t`Lancia i dadi` : t`I dadi aspettano il lancio`, farkled ? t`Farkle: ${ph({ dice: view.dice.join(', ') })}` : ''].filter(Boolean).join('. ')}
               >
                 {(toRoll && shown.length ? shown : Array<number>(FARKLE_DICE).fill(1)).map((v, i) => (
                   <DieFace key={i} value={v} />
                 ))}
               </button>
-              <p className={`fk-roll-hint ${canRoll ? '' : 'off'}`} aria-hidden="true">
-                {t`Tocca i dadi per tirarli`}
+              <p className={`dice-hint ${canRoll ? '' : 'off'}`} aria-hidden="true">
+                {t`Tocca i dadi per lanciarli`}
               </p>
             </div>
 
