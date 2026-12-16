@@ -1,7 +1,7 @@
 import { t, ph } from '@lingui/core/macro';
 import { useEffect, useRef, useState, type PointerEvent as ReactPointerEvent, type ReactNode } from 'react';
 import { playSound } from '../audio';
-import { numberFromEnv } from '../numberFromEnv';
+import { parseNonNegative } from '../parseNonNegative';
 
 const DURATION = 1900;
 /** Default idle time (ms) before the reminder. */
@@ -9,7 +9,7 @@ const IDLE = 10000;
 /** Idle time (ms) for slow, thoughtful games (e.g. Burraco, Chess). */
 export const SLOW_IDLE = 30000;
 /** VITE_TURN_REMINDER_MS at build time overrides every game's wait (e.g. in tests). */
-const FORCED_IDLE = numberFromEnv(import.meta.env.VITE_TURN_REMINDER_MS);
+const FORCED_IDLE = parseNonNegative(import.meta.env.VITE_TURN_REMINDER_MS);
 
 interface Props {
   /** Current player (null = none, e.g. game over). */
