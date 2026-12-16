@@ -9,17 +9,15 @@ y este proyecto sigue el [Versionado Semántico](https://semver.org/lang/es/spec
 
 ## [Unreleased]
 
+## [0.7.1] - 2026-12-17
+
 ### Corregido
 
-- **Amigos**: se puede invitar de nuevo a un amigo a la sala 30
-  segundos después de la primera invitación, con **Invitar de nuevo**,
-  por si no la vio o la cerró. La notificación le avisa otra vez.
-
+- **Amigos**: 30 segundos después de una invitación, **Invitar de nuevo**
+  la reenvía, por si el amigo no la vio o la cerró.
 - **Partidas en línea**: los toques hechos mientras el servidor no
-  responde ya no se juegan después, cuando vuelve la conexión. La mesa se
-  atenúa y un recuadro en el centro de la pantalla avisa que la conexión
-  se perdió o que el servidor no responde, y la conexión se rehace a los
-  pocos segundos en lugar de hasta un minuto.
+  responde ya no se juegan después; un recuadro avisa que se perdió la
+  conexión y vuelve en pocos segundos.
 
 ## [0.7.0] - 2026-12-16
 
@@ -381,7 +379,8 @@ y este proyecto sigue el [Versionado Semántico](https://semver.org/lang/es/spec
 - **Scopa**: sus cartas ya no usan los estilos de las cartas de Scartino.
 - **Rubamazzo**: el diseño ya no salta cuando la mano o la mesa se vacían.
 
-[unreleased]: https://github.com/LukeSavefrogs/true-games/compare/v0.7.0...HEAD
+[unreleased]: https://github.com/LukeSavefrogs/true-games/compare/v0.7.1...HEAD
+[0.7.1]: https://github.com/LukeSavefrogs/true-games/compare/v0.7.0...v0.7.1
 [0.7.0]: https://github.com/LukeSavefrogs/true-games/compare/v0.6.0...v0.7.0
 [0.6.0]: https://github.com/LukeSavefrogs/true-games/compare/v0.5.0...v0.6.0
 [0.5.0]: https://github.com/LukeSavefrogs/true-games/compare/v0.4.1...v0.5.0
