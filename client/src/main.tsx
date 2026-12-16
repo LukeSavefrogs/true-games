@@ -14,8 +14,10 @@ import { i18n, initI18n } from './i18n';
 import { loadAccount } from './net/account';
 import { loadCatalogPrefs } from './net/catalog';
 import { applyTheme, getThemePref } from './theme';
+import { applyCardTiming } from './components/cards/timing';
 
 applyTheme(getThemePref());
+applyCardTiming();
 startAudio();
 await initI18n();
 // After the language, so errors (e.g. server unreachable) can be translated.

@@ -29,7 +29,7 @@
 .s-bastoni.bc-suit { color: var(--s-bastoni); }
 
 .bc-card.highlight { outline: 3px solid var(--gold); outline-offset: 2px; transform: scale(1.06); }
-button.bc-card { cursor: pointer; transition: transform 0.15s, box-shadow 0.15s; }
+button.bc-card { cursor: pointer; transition: transform var(--card-hover), box-shadow var(--card-hover); }
 button.bc-card:disabled { cursor: default; }
 .bc-card.playable:hover, .bc-card.playable:focus-visible { transform: translateY(-8px); box-shadow: 0 8px 14px rgb(45 40 67 / 0.3); }
 
@@ -75,7 +75,7 @@ button.bc-card:disabled { cursor: default; }
   grid-area: trick; display: grid; gap: 0.3rem; min-width: 150px; min-height: 150px;
   grid-template-areas: '. top .' 'left . right' '. bottom .'; place-items: center;
 }
-.bc-played { animation: bc-in 0.25s ease-out; }
+.bc-played { animation: bc-in var(--card-played) ease-out; }
 .bc-played.top { grid-area: top; }
 .bc-played.left { grid-area: left; }
 .bc-played.right { grid-area: right; }

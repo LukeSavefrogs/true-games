@@ -1,6 +1,6 @@
 /* Rules Scartino used to inherit from Scopa, back when both games shared
    the sc- prefix: kept here so Scartino looks exactly as before. */
-.sc-card { position: relative; display: inline-block; flex: 0 0 auto; padding: 0; width: var(--card-w); aspect-ratio: 5 / 8; border-radius: calc(var(--card-w) * 0.1); background: var(--sc-face); color: var(--sc-ink); border: 1px solid color-mix(in srgb, var(--sc-ink) 25%, transparent); box-shadow: 0 2px 4px rgb(45 40 67 / 0.2); font-family: Georgia, 'Times New Roman', serif; transition: transform 0.15s, box-shadow 0.15s, opacity 0.15s, outline-color 0.15s; outline: 3px solid transparent; outline-offset: 1px; }
+.sc-card { position: relative; display: inline-block; flex: 0 0 auto; padding: 0; width: var(--card-w); aspect-ratio: 5 / 8; border-radius: calc(var(--card-w) * 0.1); background: var(--sc-face); color: var(--sc-ink); border: 1px solid color-mix(in srgb, var(--sc-ink) 25%, transparent); box-shadow: 0 2px 4px rgb(45 40 67 / 0.2); font-family: Georgia, 'Times New Roman', serif; transition: transform var(--card-hover), box-shadow var(--card-hover), opacity var(--card-hover), outline-color var(--card-hover); outline: 3px solid transparent; outline-offset: 1px; }
 .sc-card.small { --card-w: 30px; }
 .sc-card .suit { color: var(--suit); display: block; }
 .sc-corner { position: absolute; display: flex; flex-direction: column; align-items: center; line-height: 1; font-weight: 700; font-size: calc(var(--card-w) * 0.2); color: var(--suit); }
@@ -132,7 +132,7 @@ button.sc-card:disabled { opacity: 1; }
 .sc-deck:not(:disabled) .sc-card { animation: sc-nudge 1.4s ease-in-out infinite; outline: 3px solid var(--text); outline-offset: 2px; }
 .sc-pile-label { font-size: 0.8rem; color: var(--muted); display: inline-flex; align-items: center; gap: 0.3rem; }
 .sc-active { color: var(--k); font-weight: 800; text-transform: capitalize; }
-.sc-landed { animation: sc-land 0.35s ease-out; }
+.sc-landed { animation: sc-land var(--card-land) ease-out; }
 .sc-direction {
   display: flex; flex-direction: column; align-items: center; gap: 0.2rem;
   color: var(--muted); font-size: 0.75rem;
@@ -168,7 +168,7 @@ button.sc-card:disabled { opacity: 1; }
   margin-left: calc(var(--card-w) * -0.38);
   transform: translateY(var(--y)) rotate(var(--r));
   transform-origin: 50% 120%;
-  transition: transform 0.15s, opacity 0.15s, filter 0.15s;
+  transition: transform var(--card-hover), opacity var(--card-hover), filter var(--card-hover);
 }
 .sc-fan .sc-card:first-child { margin-left: 0; }
 .sc-fan button.sc-card { cursor: default; }
