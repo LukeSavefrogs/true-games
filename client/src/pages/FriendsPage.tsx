@@ -156,8 +156,8 @@ export function FriendsPage() {
             >
               <button
                 className="btn small primary"
-                disabled={!invitable(f.status)}
-                title={invitable(f.status) ? undefined : f.status === 'playing' ? t`Sta già giocando` : t`Non è online`}
+                disabled={!invitable(f)}
+                title={invitable(f) ? undefined : f.status === 'playing' ? t`Sta già giocando` : t`Non è online`}
                 onClick={() => setChallenge(f)}
               >
                 <Swords size={16} /> {t`Invita / Sfida`}

@@ -294,6 +294,21 @@ msgid "Il tuo amico sta già giocando"
 msgstr "Your friend is already playing"
 
 #. js-lingui-explicit-id
+#: ../server/src/index.ts
+msgid "Notifiche non disponibili"
+msgstr "Notifications not available"
+
+#. js-lingui-explicit-id
+#: ../server/src/index.ts
+msgid "Notifiche non attivate, riprova"
+msgstr "Notifications not turned on, try again"
+
+#. js-lingui-explicit-id
+#: ../server/src/index.ts
+msgid "Notifiche non disattivate, riprova"
+msgstr "Notifications not turned off, try again"
+
+#. js-lingui-explicit-id
 #: ../server/src/lobby.ts
 msgid "Server in aggiornamento, riprova tra poco"
 msgstr "Server updating, try again shortly"
@@ -412,6 +427,46 @@ msgstr "Invalid reaction"
 #: ../server/src/lobby.ts
 msgid "Aspetta un attimo"
 msgstr "Wait a moment"
+
+#. js-lingui-explicit-id
+#: ../server/src/push.ts
+msgid "Nuova richiesta di amicizia"
+msgstr "New friend request"
+
+#. js-lingui-explicit-id
+#: ../server/src/push.ts
+msgid "{name} vuole aggiungerti agli amici"
+msgstr "{name} wants to add you as a friend"
+
+#. js-lingui-explicit-id
+#: ../server/src/push.ts
+msgid "Nuovo amico"
+msgstr "New friend"
+
+#. js-lingui-explicit-id
+#: ../server/src/push.ts
+msgid "{name} ha accettato la tua richiesta di amicizia"
+msgstr "{name} accepted your friend request"
+
+#. js-lingui-explicit-id
+#: ../server/src/push.ts
+msgid "{name} ti invita a giocare una maratona"
+msgstr "{name} invites you to play a marathon"
+
+#. js-lingui-explicit-id
+#: ../server/src/push.ts
+msgid "{name} ti invita a giocare in coppia a {game}"
+msgstr "{name} invites you to play {game} as partners"
+
+#. js-lingui-explicit-id
+#: ../server/src/push.ts
+msgid "{name} ti invita a giocare a {game}"
+msgstr "{name} invites you to play {game}"
+
+#. js-lingui-explicit-id
+#: ../server/src/push.ts
+msgid "Invito a giocare"
+msgstr "Invitation to play"
 
 #. js-lingui-explicit-id
 #: ../shared/src/avatars.ts
@@ -2806,6 +2861,34 @@ msgstr "In a game"
 #: src/components/PresenceTag.tsx
 msgid "Offline"
 msgstr "Offline"
+
+#: src/components/PushSettings.tsx
+msgid "Su iPhone e iPad aggiungi prima TRUESAVE alla schermata Home, poi attivale dall'app."
+msgstr "On iPhone and iPad, first add TRUESAVE to the Home Screen, then turn them on from the app."
+
+#: src/components/PushSettings.tsx
+msgid "Questo browser non può ricevere notifiche."
+msgstr "This browser can't receive notifications."
+
+#: src/components/PushSettings.tsx
+msgid "Le notifiche non sono disponibili in questo momento."
+msgstr "Notifications aren't available right now."
+
+#: src/components/PushSettings.tsx
+msgid "Hai bloccato le notifiche di TRUESAVE: riattivale dalle impostazioni del browser."
+msgstr "You blocked TRUESAVE's notifications: allow them again in your browser settings."
+
+#: src/components/PushSettings.tsx
+msgid "Notifiche"
+msgstr "Notifications"
+
+#: src/components/PushSettings.tsx
+msgid "Notifiche su questo dispositivo"
+msgstr "Notifications on this device"
+
+#: src/components/PushSettings.tsx
+msgid "Inviti a giocare e richieste di amicizia, anche con l'app chiusa. Gli amici possono invitarti anche quando sei offline."
+msgstr "Game invitations and friend requests, even with the app closed. Friends can invite you even when you're offline."
 
 #: src/components/Reactions.tsx
 msgid "Reazioni"
@@ -8752,6 +8835,10 @@ msgstr "The game in progress will be lost."
 #: src/net/socket.ts
 msgid "Server non raggiungibile"
 msgstr "Server unreachable"
+
+#: src/net/push.ts
+msgid "Non è stato possibile attivare le notifiche su questo browser"
+msgstr "Couldn't turn on notifications in this browser"
 
 #: src/pages/AccountPage.tsx
 msgid "Account"

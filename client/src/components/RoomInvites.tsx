@@ -68,14 +68,14 @@ export function RoomInvites({ room }: { room: RoomView }) {
                     <>
                       <button
                         className="btn small primary"
-                        disabled={!invitable(f.status)}
+                        disabled={!invitable(f)}
                         aria-label={t`Invita ${ph({ name: f.name })}`}
                         onClick={() => invite(f.id, false)}
                       >
                         <Send size={16} /> {t`Invita`}
                       </button>
                       {teams && (
-                        <button className="btn small" disabled={!invitable(f.status)} onClick={() => invite(f.id, true)}>
+                        <button className="btn small" disabled={!invitable(f)} onClick={() => invite(f.id, true)}>
                           <Users size={16} /> {t`In squadra`}
                         </button>
                       )}
