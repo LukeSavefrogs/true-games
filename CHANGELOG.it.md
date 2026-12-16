@@ -9,6 +9,12 @@ e questo progetto segue il [Versionamento Semantico](https://semver.org/lang/it/
 
 ## [Unreleased]
 
+### Aggiunto
+
+- **5 Dice**: nuovo gioco di dadi per 2 giocatori, solo online: tre
+  lanci a turno, blocca i dadi che vuoi tenere e riempi le 13 caselle
+  della tabella.
+
 ### Modificato
 
 - **Schermi del computer**: il catalogo, le pagine dei giochi e i tavoli

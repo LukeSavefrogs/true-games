@@ -9,6 +9,12 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Added
+
+- **5 Dice**: new dice game for 2 players, online only: three rolls a
+  turn, lock the dice you want to keep and fill the 13 boxes of the
+  score sheet.
+
 ### Changed
 
 - **Computer screens**: the game catalogue, game pages and tables use more

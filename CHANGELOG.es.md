@@ -9,6 +9,12 @@ y este proyecto sigue el [Versionado Semántico](https://semver.org/lang/es/spec
 
 ## [Unreleased]
 
+### Añadido
+
+- **5 Dice**: nuevo juego de dados para 2 jugadores, solo online: tres
+  tiradas por turno, bloquea los dados que quieres guardar y llena las 13
+  casillas de la tabla.
+
 ### Cambiado
 
 - **Pantallas de ordenador**: el catálogo, las páginas de los juegos y los

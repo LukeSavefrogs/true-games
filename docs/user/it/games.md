@@ -17,6 +17,8 @@ Ogni gioco ha le sue **Regole**, prima della partita e durante.
 - **Sullo stesso dispositivo**: due giocatori a turno su un solo schermo.
 - **Da solo**: giochi in singolo come Snake, Sudoku, 2048 e Gioco del 15.
 
+Alcuni giochi, come 5 Dice, si giocano solo online.
+
 Può restare a metà una sola partita in singolo. Se inizi un'altra partita, l'app chiede prima conferma, poi chiude quella a metà come persa.
 
 Durante una partita online, uscire interrompe la partita per tutti, quindi l'app chiede conferma. Puoi comunque aprire altre pagine: un banner ti riporta alla partita.
