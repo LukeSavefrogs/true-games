@@ -4,8 +4,9 @@ import { CardFace as FrenchFace, cardName as frenchName } from '../kaboo/KabooCa
 /** Same French cards as Kaboo: rank 0 is the joker. */
 export const cardName = (c: BurracoCard) => frenchName(c);
 
-export function CardFace({ card, className }: { card: BurracoCard; className?: string }) {
-  return <FrenchFace card={card} className={className} />;
+/** With `motion`, the card flies when it changes place (CardMotion). */
+export function CardFace({ card, className, motion }: { card: BurracoCard; className?: string; motion?: boolean }) {
+  return <FrenchFace card={card} className={className} data-card={motion ? String(card.id) : undefined} />;
 }
 
 /** Card back, with the "B" monogram. */

@@ -27,13 +27,15 @@ interface FaceProps {
   card: KabooCard;
   className?: string;
   style?: CSSProperties;
+  /** Key for the card animations (CardMotion). */
+  'data-card'?: string;
 }
 
 /** French card drawn in CSS: rank and suit in the corners, the suit in the middle. */
-export function CardFace({ card, className = '', style }: FaceProps) {
+export function CardFace({ card, className = '', style, 'data-card': key }: FaceProps) {
   if (card.rank === 0) {
     return (
-      <span className={`kb-card kb-face joker ${className}`} style={style} role="img" aria-label={cardName(card)}>
+      <span className={`kb-card kb-face joker ${className}`} style={style} role="img" aria-label={cardName(card)} data-card={key}>
         <span className="kb-corner tl">★</span>
         <Star className="kb-pip" aria-hidden />
         <span className="kb-joker">{t`Jolly`}</span>
@@ -44,7 +46,7 @@ export function CardFace({ card, className = '', style }: FaceProps) {
   const suit = SUITS[card.suit!];
   const rank = rankLabel(card.rank);
   return (
-    <span className={`kb-card kb-face ${red ? 'red' : 'black'} ${className}`} style={style} role="img" aria-label={cardName(card)}>
+    <span className={`kb-card kb-face ${red ? 'red' : 'black'} ${className}`} style={style} role="img" aria-label={cardName(card)} data-card={key}>
       <span className="kb-corner tl">
         {rank}
         <small>{suit}</small>

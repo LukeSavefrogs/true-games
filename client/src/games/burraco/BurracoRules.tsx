@@ -1,11 +1,13 @@
 import { t } from '@lingui/core/macro';
 import { Trans } from '@lingui/react/macro';
 import {
+  BURRACO_ALL_ALONE,
   BURRACO_CLEAN,
   BURRACO_CLOSE,
   BURRACO_DIRTY,
   BURRACO_HAND,
   BURRACO_NO_POZZETTO,
+  BURRACO_POZZETTO_ALONE,
   BURRACO_TARGETS,
   type BurracoCard,
 } from '@veroplay/shared';
@@ -36,6 +38,9 @@ export function BurracoRules() {
   const hand = BURRACO_HAND;
   const rapida = BURRACO_TARGETS.rapida;
   const classica = BURRACO_TARGETS.classica;
+  const lunga = BURRACO_TARGETS.lunga;
+  const big = BURRACO_POZZETTO_ALONE;
+  const allAlone = BURRACO_ALL_ALONE;
   const clean = BURRACO_CLEAN;
   const dirty = BURRACO_DIRTY;
   const close = BURRACO_CLOSE;
@@ -46,7 +51,7 @@ export function BurracoRules() {
         <p>
           <Trans>
             Calare le carte in <b>scale</b> e <b>tris</b>, fare <b>burraco</b> (combinazioni di almeno 7 carte) e
-            arrivare per primi al traguardo: {rapida} punti nella partita Rapida, {classica} nella Classica.
+            arrivare per primi al traguardo: {classica} punti nella partita Classica, {rapida} nella Rapida e {lunga} nella Lunga.
           </Trans>
         </p>
       }
@@ -54,9 +59,9 @@ export function BurracoRules() {
         <>
           <p>
             <Trans>
-              Si gioca in 2 (uno contro uno) o in 4 (a coppie, col compagno di fronte), con due mazzi di carte francesi e
-              4 jolly: 108 carte. Ognuno riceve {hand} carte e a parte si preparano due <b>pozzetti</b> coperti da {hand}{' '}
-              carte. Nelle partite online i posti liberi possono andare al computer.
+              Si gioca in 2 (uno contro uno), in 3 o in 4 (a coppie, col compagno di fronte), con due mazzi di carte
+              francesi e 4 jolly: 108 carte. Ognuno riceve {hand} carte e a parte si preparano due <b>pozzetti</b> coperti
+              da {hand} carte. Nelle partite online i posti liberi possono andare al computer.
             </Trans>
           </p>
           <p>
@@ -100,6 +105,20 @@ export function BurracoRules() {
               carte la smazzata finisce senza chiusura.
             </Trans>
           </p>
+          <p>
+            <Trans>
+              <b>In 3 giocatori</b> i pozzetti sono due, da {big} e da {hand} carte. All'inizio ognuno gioca per conto suo: chi finisce per primo
+              le carte prende il pozzetto da {big} e resta <b>da solo</b>, gli altri due diventano una <b>coppia</b>, si
+              possono attaccare carte a vicenda e prendono insieme il pozzetto da {hand}.
+            </Trans>
+          </p>
+          <p>
+            <Trans>
+              A fine smazzata chi gioca da solo prende tutti i suoi punti, mentre la coppia li divide a metà (arrotondati
+              per eccesso alla decina). Appena un giocatore arriva a {allAlone} punti, dalla smazzata dopo si usano tre
+              pozzetti da {hand} carte e si gioca tutti contro tutti fino alla fine.
+            </Trans>
+          </p>
         </>
       }
       win={
@@ -119,8 +138,8 @@ export function BurracoRules() {
           </ul>
           <p>
             <Trans>
-              Vince chi arriva per primo al traguardo ({rapida} o {classica} punti); se entrambe le squadre lo
-              superano nella stessa smazzata vince chi ha più punti. Le partite con il computer non assegnano punti in
+              Vince chi arriva per primo al traguardo ({rapida}, {classica} o {lunga} punti); se più squadre lo superano nella
+              stessa smazzata vince chi ha più punti. Le partite con il computer non assegnano punti in
               classifica.
             </Trans>
           </p>

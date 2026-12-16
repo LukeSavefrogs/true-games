@@ -847,6 +847,11 @@ msgstr "1 vs 1"
 
 #. js-lingui-explicit-id
 #: ../shared/src/games/burraco.ts
+msgid "In 3 (2 contro 1)"
+msgstr "In 3 (2 vs 1)"
+
+#. js-lingui-explicit-id
+#: ../shared/src/games/burraco.ts
 msgid "2 contro 2 (a coppie)"
 msgstr "2 vs 2 (in pairs)"
 
@@ -882,8 +887,13 @@ msgstr "Quick (1005 points)"
 
 #. js-lingui-explicit-id
 #: ../shared/src/games/burraco.ts
-msgid "Classica (2005 punti)"
-msgstr "Classic (2005 points)"
+msgid "Classica (1505 punti)"
+msgstr "Classic (1505 points)"
+
+#. js-lingui-explicit-id
+#: ../shared/src/games/burraco.ts
+msgid "Lunga (2005 punti)"
+msgstr "Long (2005 points)"
 
 #. js-lingui-explicit-id
 #: ../shared/src/games/burraco.ts
@@ -909,6 +919,11 @@ msgstr "2 minutes"
 #: ../shared/src/games/burraco.ts
 msgid "Nel formato 1 contro 1 si gioca in 2: scegli 2 contro 2"
 msgstr "1 vs 1 is for 2 players: choose 2 vs 2"
+
+#. js-lingui-explicit-id
+#: ../shared/src/games/burraco.ts
+msgid "Nel formato a 3 si gioca al massimo in 3: scegli 2 contro 2"
+msgstr "The 3-player format takes at most 3 players: choose 2 vs 2"
 
 #. js-lingui-explicit-id
 #: ../shared/src/games/burraco.ts
@@ -3006,6 +3021,7 @@ msgstr "Theme: dark"
 
 #: src/components/TurnBanner.tsx
 #: src/games/briscola/BriscolaTable.tsx
+#: src/games/burraco/BurracoTable.tsx
 #: src/games/chess/ChessTable.tsx
 #: src/games/dama/DamaTable.tsx
 #: src/games/forza4/Forza4Table.tsx
@@ -3019,6 +3035,7 @@ msgstr "Your turn"
 
 #: src/components/TurnBanner.tsx
 #: src/games/battleship/BattleshipTable.tsx
+#: src/games/burraco/BurracoTable.tsx
 #: src/games/chess/ChessTable.tsx
 #: src/games/dama/DamaTable.tsx
 #: src/games/forza4/Forza4Table.tsx
@@ -4165,6 +4182,10 @@ msgid "Giochi in coppia con il computer contro altri due computer."
 msgstr "You play in a pair with the computer against two other computers."
 
 #: src/games/burraco/BurracoLocal.tsx
+msgid "Giochi in tre con due computer: chi prende per primo il pozzetto da 18 resta da solo, gli altri due fanno coppia."
+msgstr "You play in three with two computers: whoever takes the 18-card pozzetto first stays alone, the other two pair up."
+
+#: src/games/burraco/BurracoLocal.tsx
 msgid "Sfida a due contro il computer."
 msgstr "One-on-one against the computer."
 
@@ -4173,12 +4194,12 @@ msgid "Punti: {score}"
 msgstr "Points: {score}"
 
 #: src/games/burraco/BurracoRules.tsx
-msgid "Calare le carte in <0>scale</0> e <1>tris</1>, fare <2>burraco</2> (combinazioni di almeno 7 carte) e arrivare per primi al traguardo: {rapida} punti nella partita Rapida, {classica} nella Classica."
-msgstr "Lay down cards in <0>runs</0> and <1>sets</1>, make <2>burracos</2> (melds of at least 7 cards) and be the first to reach the target: {rapida} points in a Quick game, {classica} in a Classic one."
+msgid "Calare le carte in <0>scale</0> e <1>tris</1>, fare <2>burraco</2> (combinazioni di almeno 7 carte) e arrivare per primi al traguardo: {classica} punti nella partita Classica, {rapida} nella Rapida e {lunga} nella Lunga."
+msgstr "Lay down cards in <0>sequences</0> and <1>sets</1>, make <2>burracos</2> (melds of at least 7 cards) and be the first to reach the target: {classica} points in the Classic game, {rapida} in the Quick one and {lunga} in the Long one."
 
 #: src/games/burraco/BurracoRules.tsx
-msgid "Si gioca in 2 (uno contro uno) o in 4 (a coppie, col compagno di fronte), con due mazzi di carte francesi e 4 jolly: 108 carte. Ognuno riceve {hand} carte e a parte si preparano due <0>pozzetti</0> coperti da {hand} carte. Nelle partite online i posti liberi possono andare al computer."
-msgstr "Played by 2 (one on one) or 4 (in pairs, partners facing each other), with two decks of French cards and 4 jokers: 108 cards. Everyone gets {hand} cards, and two face-down <0>pozzetti</0> of {hand} cards are set aside. In online games empty seats can go to the computer."
+msgid "Si gioca in 2 (uno contro uno), in 3 o in 4 (a coppie, col compagno di fronte), con due mazzi di carte francesi e 4 jolly: 108 carte. Ognuno riceve {hand} carte e a parte si preparano due <0>pozzetti</0> coperti da {hand} carte. Nelle partite online i posti liberi possono andare al computer."
+msgstr "It's played by 2 (one against one), 3 or 4 (in pairs, with your partner opposite you), with two French decks and 4 jokers: 108 cards. Everyone gets {hand} cards and two face-down <0>pozzetti</0> of {hand} cards are set aside. In online games the empty seats can go to the computer."
 
 #: src/games/burraco/BurracoRules.tsx
 msgid "Al tuo turno <0>peschi una carta dal mazzo</0> oppure <1>prendi tutti gli scarti</1>. Poi puoi calare nuove combinazioni o attaccare carte a quelle della tua squadra, e finisci il turno <2>scartando una carta</2>."
@@ -4213,6 +4234,14 @@ msgid "Puoi <0>chiudere</0> la smazzata scartando la tua ultima carta solo se la
 msgstr "You can <0>close</0> the hand by discarding your last card only if your team took its pozzetto and has at least one burraco, and the last card can't be a joker or a 2. If the deck gets down to 2 cards the hand ends without a close."
 
 #: src/games/burraco/BurracoRules.tsx
+msgid "<0>In 3 giocatori</0> i pozzetti sono due, da {big} e da {hand} carte. All'inizio ognuno gioca per conto suo: chi finisce per primo le carte prende il pozzetto da {big} e resta <1>da solo</1>, gli altri due diventano una <2>coppia</2>, si possono attaccare carte a vicenda e prendono insieme il pozzetto da {hand}."
+msgstr "<0>With 3 players</0> there are two pozzetti, of {big} and {hand} cards. At first everyone plays on their own: whoever runs out of cards first takes the {big}-card pozzetto and stays <1>alone</1>, the other two become a <2>pair</2>, can add cards to each other's melds and share the {hand}-card pozzetto."
+
+#: src/games/burraco/BurracoRules.tsx
+msgid "A fine smazzata chi gioca da solo prende tutti i suoi punti, mentre la coppia li divide a metà (arrotondati per eccesso alla decina). Appena un giocatore arriva a {allAlone} punti, dalla smazzata dopo si usano tre pozzetti da {hand} carte e si gioca tutti contro tutti fino alla fine."
+msgstr "At the end of the hand the player alone gets all their points, while the pair splits theirs in half (rounded up to the ten). As soon as a player reaches {allAlone} points, from the next hand there are three pozzetti of {hand} cards and it's everyone for themselves until the end."
+
+#: src/games/burraco/BurracoRules.tsx
 msgid "Burraco pulito: 7 carte senza jolly né pinelle, {clean} punti."
 msgstr "Clean burraco: 7 cards with no jokers or 2s, {clean} points."
 
@@ -4241,8 +4270,8 @@ msgid "meno il valore delle carte rimaste in mano, e {pozzetto} punti in meno se
 msgstr "minus the value of the cards left in hand, and {pozzetto} points less if it didn't take its pozzetto."
 
 #: src/games/burraco/BurracoRules.tsx
-msgid "Vince chi arriva per primo al traguardo ({rapida} o {classica} punti); se entrambe le squadre lo superano nella stessa smazzata vince chi ha più punti. Le partite con il computer non assegnano punti in classifica."
-msgstr "The first to reach the target ({rapida} or {classica} points) wins; if both teams pass it in the same hand, the one with more points wins. Games with the computer award no leaderboard points."
+msgid "Vince chi arriva per primo al traguardo ({rapida}, {classica} o {lunga} punti); se più squadre lo superano nella stessa smazzata vince chi ha più punti. Le partite con il computer non assegnano punti in classifica."
+msgstr "The first to reach the target ({rapida}, {classica} or {lunga} points) wins; if more than one team passes it in the same hand, whoever has more points wins. Games with the computer award no leaderboard points."
 
 #: src/games/burraco/BurracoTable.tsx
 msgid "Noi"
@@ -4252,9 +4281,24 @@ msgstr "Us"
 msgid "Loro"
 msgstr "Them"
 
+#. placeholder {0}: p.score
+#. placeholder {0}: v.scores[keys[0]]
+#: src/games/burraco/BurracoTable.tsx
+#: src/games/solitaire/SolitaireTable.tsx
+msgid "{0, plural, one {# punto} other {# punti}}"
+msgstr "{0, plural, one {# point} other {# points}}"
+
 #: src/games/burraco/BurracoTable.tsx
 msgid "Smazzata {n}: carte distribuite"
 msgstr "Hand {n}: cards dealt"
+
+#: src/games/burraco/BurracoTable.tsx
+msgid "Smazzata {n}: tre pozzetti da 11, tutti contro tutti"
+msgstr "Hand {n}: three pozzetti of 11, everyone for themselves"
+
+#: src/games/burraco/BurracoTable.tsx
+msgid "Smazzata {n}: pozzetti da 18 e 11 carte"
+msgstr "Hand {n}: pozzetti of 18 and 11 cards"
 
 #: src/games/burraco/BurracoTable.tsx
 #: src/games/kaboo/KabooTable.tsx
@@ -4291,6 +4335,14 @@ msgid "{name} attacca a una combinazione"
 msgstr "{name} adds to a meld"
 
 #: src/games/burraco/BurracoTable.tsx
+msgid "Tu scarti {card} e prendi il pozzetto da 18: giochi da solo!"
+msgstr "You discard {card} and take the 18-card pozzetto: you play alone!"
+
+#: src/games/burraco/BurracoTable.tsx
+msgid "{name} scarta {card} e prende il pozzetto da 18: gioca da solo!"
+msgstr "{name} discards {card} and takes the 18-card pozzetto: they play alone!"
+
+#: src/games/burraco/BurracoTable.tsx
 msgid "Tu scarti {card} e prendi il pozzetto"
 msgstr "You discard {card} and take the pozzetto"
 
@@ -4309,6 +4361,14 @@ msgstr "You discard the {card}"
 #: src/games/scartino/ScartinoTable.tsx
 msgid "{name} scarta {card}"
 msgstr "{name} discards the {card}"
+
+#: src/games/burraco/BurracoTable.tsx
+msgid "Tu prendi al volo il pozzetto da 18: giochi da solo!"
+msgstr "You take the 18-card pozzetto on the fly: you play alone!"
+
+#: src/games/burraco/BurracoTable.tsx
+msgid "{name} prende al volo il pozzetto da 18: gioca da solo!"
+msgstr "{name} takes the 18-card pozzetto on the fly: they play alone!"
 
 #: src/games/burraco/BurracoTable.tsx
 msgid "Tu prendi il pozzetto al volo!"
@@ -4362,12 +4422,23 @@ msgstr "Dirty burraco"
 msgid "Attacca a: {label}"
 msgstr "Add to: {label}"
 
-#. placeholder {0}: p.score
-#. placeholder {0}: v.scores[team]
 #: src/games/burraco/BurracoTable.tsx
-#: src/games/solitaire/SolitaireTable.tsx
-msgid "{0, plural, one {# punto} other {# punti}}"
-msgstr "{0, plural, one {# point} other {# points}}"
+msgid "Carte in mano di {name}"
+msgstr "Cards in {name}'s hand"
+
+#: src/games/burraco/BurracoTable.tsx
+msgid "{name}: {n}"
+msgstr "{name}: {n}"
+
+#. placeholder {0}: v.handCounts[i]
+#. placeholder {0}: v.handCounts[seat]
+#: src/games/burraco/BurracoTable.tsx
+msgid "{0, plural, one {# carta} other {# carte}}"
+msgstr "{0, plural, one {# card} other {# cards}}"
+
+#: src/games/burraco/BurracoTable.tsx
+msgid "Di turno"
+msgstr "Their turn"
 
 #: src/games/burraco/BurracoTable.tsx
 msgid "Ha preso il pozzetto"
@@ -4412,6 +4483,14 @@ msgid "Smazzata"
 msgstr "Hand"
 
 #: src/games/burraco/BurracoTable.tsx
+msgid "A testa"
+msgstr "Each"
+
+#: src/games/burraco/BurracoTable.tsx
+msgid "La coppia divide i punti a metà, arrotondati per eccesso alla decina"
+msgstr "The pair splits the points in half, rounded up to the ten"
+
+#: src/games/burraco/BurracoTable.tsx
 #: src/games/kaboo/KabooTable.tsx
 #: src/games/scopa/ScopaTable.tsx
 msgid "Totale"
@@ -4426,6 +4505,18 @@ msgid "Si riparte da sola tra {n}s"
 msgstr "Starts by itself in {n}s"
 
 #: src/games/burraco/BurracoTable.tsx
+msgid "da {n} punti tutti contro tutti"
+msgstr "from {n} points everyone for themselves"
+
+#: src/games/burraco/BurracoTable.tsx
+msgid "{name} da solo contro la coppia"
+msgstr "{name} alone against the pair"
+
+#: src/games/burraco/BurracoTable.tsx
+msgid "chi prende per primo il pozzetto da 18 gioca da solo"
+msgstr "whoever takes the 18-card pozzetto first plays alone"
+
+#: src/games/burraco/BurracoTable.tsx
 #: src/games/memory/MemoryTable.tsx
 msgid "Tempo per il turno"
 msgstr "Time for the turn"
@@ -4436,11 +4527,6 @@ msgstr "Time for the turn"
 #: src/pages/WatchPage.tsx
 msgid "Computer"
 msgstr "Computer"
-
-#. placeholder {0}: v.handCounts[i]
-#: src/games/burraco/BurracoTable.tsx
-msgid "{0, plural, one {# carta} other {# carte}}"
-msgstr "{0, plural, one {# card} other {# cards}}"
 
 #: src/games/burraco/BurracoTable.tsx
 msgid "Traguardo {target} punti · smazzata {n}"
@@ -4476,6 +4562,10 @@ msgstr "Discards"
 #: src/games/burraco/BurracoTable.tsx
 msgid "Pozzetti ancora da prendere"
 msgstr "Pozzetti still to take"
+
+#: src/games/burraco/BurracoTable.tsx
+msgid "Pozzetti · {sizes} carte"
+msgstr "Pozzetti · {sizes} cards"
 
 #: src/games/burraco/BurracoTable.tsx
 msgid "Pozzetti"
@@ -4519,6 +4609,10 @@ msgstr "{0, plural, one {# card picked} other {# cards picked}}"
 #: src/pages/LeaderboardPage.tsx
 msgid "punti"
 msgstr "points"
+
+#: src/games/burraco/BurracoTable.tsx
+msgid "Hai pescato"
+msgstr "You drew"
 
 #: src/games/burraco/names.ts
 msgid "Compagno (computer)"

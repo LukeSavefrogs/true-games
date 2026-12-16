@@ -355,7 +355,7 @@ const games: Entry<GameUi>[] = [
     icon: Diamond,
     art: burracoArt,
     tagline: msg`Cala scale e tris, fai burraco e chiudi con il pozzetto.`,
-    players: msg`2 o 4 giocatori (a coppie)`,
+    players: msg`2–4 giocatori`,
     localModes: ['cpu'],
     Local: BurracoLocal,
     Online: BurracoOnline,
