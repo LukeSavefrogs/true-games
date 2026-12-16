@@ -11,7 +11,7 @@ import { parseNonNegative } from '../../parseNonNegative';
  * there is time to see what happened before the next move. Can be set at
  * build time with VITE_TURN_GAP_MS.
  */
-export const TURN_GAP_MS = parseNonNegative(import.meta.env.VITE_TURN_GAP_MS) ?? 2000;
+export const TURN_GAP_MS = parseNonNegative(import.meta.env.VITE_TURN_GAP_MS) ?? 500;
 
 /** The computer moves once the pause is over and the cards have landed. */
 export const CPU_DELAY_MS = TURN_GAP_MS + 300;
