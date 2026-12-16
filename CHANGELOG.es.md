@@ -11,6 +11,9 @@ y este proyecto sigue el [Versionado Semántico](https://semver.org/lang/es/spec
 
 ### Añadido
 
+- **5 Dice**: nuevo juego de dados de 2 a 4 jugadores, online o contra
+  el ordenador: tres tiradas por turno, bloquea los dados que quieres
+  guardar y llena las 13 casillas de la tabla.
 - **Notificaciones**: actívalas en el perfil para recibir invitaciones a
   jugar y solicitudes de amistad incluso con la app cerrada, y elige
   cuáles quieres. Así tus amigos pueden invitarte aunque estés desconectado.
