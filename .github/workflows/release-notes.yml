@@ -80,14 +80,19 @@ jobs:
 
       - name: Update the releases
         run: |
+          # Published releases only: drafts have no tag yet and are filled
+          # in when they're created.
+          releases=$(gh api --paginate "repos/$GITHUB_REPOSITORY/releases?per_page=100" \
+            --jq '.[] | select(.draft | not) | "\(.tag_name) \(.id)"')
           if [ "$ALL" = "true" ]; then
-            tags=$(gh api "repos/$GITHUB_REPOSITORY/releases?per_page=100" --jq '.[].tag_name')
+            [ -n "$TAG" ] && echo "::warning::all is ticked: tag $TAG ignored"
           elif [ -n "$TAG" ]; then
-            tags="$TAG"
+            releases=$(echo "$releases" | awk -v t="$TAG" '$1 == t')
+            [ -n "$releases" ] || { echo "::error::No published release $TAG"; exit 1; }
           else
             echo "::error::Give a tag or tick all"; exit 1
           fi
-          for tag in $tags; do
+          echo "$releases" | while read -r tag id; do
             version="${tag#v}"
             # The section's lines, without its heading, up to the next
             # version heading or the links at the end of the file.
@@ -103,15 +108,14 @@ jobs:
               fi
               echo "::error::$tag: no section in CHANGELOG.md"; exit 1
             fi
-            id=$(gh api "repos/$GITHUB_REPOSITORY/releases/tags/$tag" --jq .id)
             if [ "$DRY_RUN" = "true" ]; then
               # Show the new notes and how they differ from the current ones.
               current=$(gh api "repos/$GITHUB_REPOSITORY/releases/$id" --jq .body)
               {
                 echo "## $tag"
-                echo '```diff'
+                echo '````diff'
                 diff <(echo "$current") <(echo "$notes") -u --label current --label new || true
-                echo '```'
+                echo '````'
               } | tee -a "$GITHUB_STEP_SUMMARY"
               continue
             fi
