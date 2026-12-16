@@ -3,7 +3,7 @@ import { defaultOptions, scartino, SCARTINO_OPTIONS, scartinoCatchable, scartino
 import { Copy, Eye, Megaphone } from 'lucide-react';
 import { useEffect, useRef, useState } from 'react';
 import type { LocalMode } from '..';
-import { SaveScope, useSaved } from '../saveLocal';
+import { SaveScope, useCountOnce, useSaved } from '../saveLocal';
 import { useMarathon } from '../../marathon/context';
 import { SetupButton } from '../../marathon/SetupButton';
 import { LocalEnd } from '../../components/EndScreen';
@@ -91,11 +91,10 @@ function ScartinoLocalGame({ ids, vsCpu, options, onChange }: GameProps) {
 
   // Scoring at the end of the hand.
   const winner = state.winner;
-  useEffect(() => {
-    if (winner === null) return;
-    const id = state.players[winner];
+  useCountOnce(winner !== null, () => {
+    const id = state.players[winner!];
     setScore((sc) => ({ ...sc, [id]: (sc[id] ?? 0) + 1 }));
-  }, [winner, state.players]);
+  });
 
   // CPU turn.
   useEffect(() => {

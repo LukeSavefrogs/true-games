@@ -50,6 +50,21 @@ const pagePrefix = (path: string) => {
   forget((key) => key.startsWith(BASE) && !(keep && key.startsWith(keep)));
 }
 
+/**
+ * Can the tab keep values? When it can't (e.g. site data blocked), the
+ * package would keep them in memory, under the same keys for every game:
+ * a new game would get back the last one.
+ */
+const usable = (() => {
+  try {
+    sessionStorage.setItem(`${BASE}probe`, '1');
+    sessionStorage.removeItem(`${BASE}probe`);
+    return true;
+  } catch {
+    return false;
+  }
+})();
+
 const holders = new Map<string, number>();
 
 /**
@@ -88,9 +103,25 @@ export function SaveScope({ name, page = false, children }: { name: string; page
  * `name` must be unique in its scope; the value must be plain JSON.
  */
 export function useSaved<T>(name: string, initial: T | (() => T)): [T, Dispatch<SetStateAction<T>>] {
+  // The same choice for the whole life of the page, so the hooks called stay the same.
+  if (!usable) return useState(initial);
   const scope = useContext(Scope);
   const [own] = useState(() => (scope ? null : `${THROWAWAY}${++throwaways}:`));
   useEffect(() => (own ? hold(own) : undefined), [own]);
   const [value, setValue] = useSessionStorageState<T>(`${scope ?? own}${name}`, { defaultValue: initial, storageSync: false });
   return [value, setValue];
+}
+
+/**
+ * Runs `count` once when a game ends (e.g. adding it to the score), and not
+ * again when the finished game comes back after a reload. One per scope.
+ */
+export function useCountOnce(over: boolean, count: () => void) {
+  const [counted, setCounted] = useSaved('counted', false);
+  useEffect(() => {
+    if (over && !counted) {
+      count();
+      setCounted(true);
+    } else if (!over && counted) setCounted(false);
+  }, [over]);
 }

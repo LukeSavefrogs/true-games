@@ -17,7 +17,7 @@ import {
 import { useEffect, useMemo } from 'react';
 import { TURN_GAP_MS } from './KabooFlights';
 import type { LocalMode } from '..';
-import { SaveScope, useSaved } from '../saveLocal';
+import { SaveScope, useCountOnce, useSaved } from '../saveLocal';
 import { LocalEnd } from '../../components/EndScreen';
 import { GameOptionsForm } from '../../components/GameOptionsForm';
 import { tr } from '../../i18n';
@@ -106,10 +106,9 @@ function KabooCpuGame({ ids, level, options, onChange }: GameProps) {
   }
 
   // Wins and losses, once per game.
-  useEffect(() => {
-    if (!result) return;
-    setScore((s) => (result.winners.includes('tu') ? { ...s, win: s.win + 1 } : { ...s, loss: s.loss + 1 }));
-  }, [!!result]);
+  useCountOnce(!!result, () =>
+    setScore((s) => (result!.winners.includes('tu') ? { ...s, win: s.win + 1 } : { ...s, loss: s.loss + 1 })),
+  );
 
   // Time limits: end of the peek, of a move, of the pause on the scores.
   useEffect(() => {

@@ -15,7 +15,7 @@ import {
 } from '@veroplay/shared';
 import { useEffect, useMemo, useState } from 'react';
 import type { LocalMode } from '..';
-import { SaveScope, useSaved } from '../saveLocal';
+import { SaveScope, useCountOnce, useSaved } from '../saveLocal';
 import { LocalEnd } from '../../components/EndScreen';
 import { GameOptionsForm } from '../../components/GameOptionsForm';
 import { tr } from '../../i18n';
@@ -117,11 +117,10 @@ function SolitaireCpuGame({ options, level, onChange }: GameProps) {
   }, [state.deadline, state.winners]);
 
   // Counts every game once, however it ended (your move, the computer's, the clock).
-  useEffect(() => {
-    if (!result) return;
-    const key = result.winners.length === 0 ? 'draw' : result.winners.includes('tu') ? 'win' : 'loss';
+  useCountOnce(!!result, () => {
+    const key = result!.winners.length === 0 ? 'draw' : result!.winners.includes('tu') ? 'win' : 'loss';
     setScore((s) => ({ ...s, [key]: s[key] + 1 }));
-  }, [state.winners]);
+  });
 
   function rematch() {
     setState(solitaireSetup(IDS, options));
