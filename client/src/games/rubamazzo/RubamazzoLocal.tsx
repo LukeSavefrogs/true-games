@@ -11,11 +11,7 @@ import { GameOptionsForm } from '../../components/GameOptionsForm';
 
 import { matchKey, useHandSummary } from '../../components/cards/match';
 import { RubamazzoMatchDialog, RubamazzoTable } from './RubamazzoTable';
-import { CPU_DELAY_MS } from '../../components/cards/turnGap';
-
-const CPU_DELAY = CPU_DELAY_MS;
-/** After a steal the CPU waits longer, so the animation can be seen. */
-const CPU_DELAY_STEAL = CPU_DELAY_MS + 600;
+import { CPU_DELAY_MS, RUBAMAZZO } from '../../components/cards/timing';
 
 export function RubamazzoLocal({ mode }: { mode: LocalMode }) {
   const vsCpu = mode === 'cpu';
@@ -100,7 +96,7 @@ function RubamazzoLocalGame({ ids, rules, vsCpu, onChange }: GameProps) {
   useEffect(() => {
     if (!vsCpu || !current || !isCpu(current) || summary.open) return;
     const cpuView = rubamazzo.playerView!(state, current) as RubamazzoView;
-    const delay = state.last?.action === 'steal' ? CPU_DELAY_STEAL : CPU_DELAY;
+    const delay = state.last?.action === 'steal' ? RUBAMAZZO.cpuAfterSteal : CPU_DELAY_MS;
     const timer = setTimeout(() => play(rubamazzoCpuMove(cpuView), current), delay);
     return () => clearTimeout(timer);
   }, [state, current, vsCpu, summary.open]);

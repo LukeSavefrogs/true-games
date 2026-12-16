@@ -1,11 +1,8 @@
 import { useEffect, useLayoutEffect, useRef, type ReactNode } from 'react';
 import { playSound } from '../../audio';
 import './motion.css';
+import { FLIGHT } from './timing';
 
-/** How long a card takes to fly from one place to another. */
-const FLIGHT_MS = 680;
-/** Pause between cards flying from the same move (e.g. a deal). */
-const STAGGER_MS = 70;
 /** Moves inside the same zone shorter than this are ignored (hover, selection…). */
 const NUDGE_PX = 20;
 
@@ -188,7 +185,7 @@ export function CardMotion({ trigger, reset, from, to, extra, className = '', ch
         return;
       }
       const r = spot(s.el.dataset.from ?? (moved ? from?.(key) : null));
-      if (r) launch(s.el, s, at(r, s.h, 0.2), pose(s, s.w), arrivals++ * STAGGER_MS);
+      if (r) launch(s.el, s, at(r, s.h, 0.2), pose(s, s.w), arrivals++ * FLIGHT.stagger);
     });
 
     let exits = 0;
@@ -197,7 +194,7 @@ export function CardMotion({ trigger, reset, from, to, extra, className = '', ch
       const t = s.el.dataset.to ?? (moved ? to?.(key) : null);
       const target = typeof t === 'string' ? { spot: t } : t;
       const r = spot(target?.spot);
-      if (r) launch(null, s, pose(s, s.w), at(r, s.h, 0), (target!.delay ?? 0) + exits++ * 40);
+      if (r) launch(null, s, pose(s, s.w), at(r, s.h, 0), (target!.delay ?? 0) + exits++ * FLIGHT.exitStagger);
     });
 
     if (moved && extra) {
@@ -254,7 +251,7 @@ export function CardMotion({ trigger, reset, from, to, extra, className = '', ch
           },
           { transform: `rotate(${b.angle}deg) scale(${b.scale})`, opacity: b.opacity },
         ],
-        { duration: FLIGHT_MS, delay, easing: 'cubic-bezier(0.3, 0.7, 0.3, 1)', fill: 'backwards' },
+        { duration: FLIGHT.duration, delay, easing: FLIGHT.easing, fill: 'backwards' },
       );
       if (real) real.style.visibility = 'hidden';
       let done = false;
@@ -271,7 +268,7 @@ export function CardMotion({ trigger, reset, from, to, extra, className = '', ch
       };
       anim.onfinish = stop;
       // In a background tab animations can stall: never leave a card hidden.
-      const safety = setTimeout(stop, FLIGHT_MS + delay + 800);
+      const safety = setTimeout(stop, FLIGHT.duration + delay + 800);
       if (real) running.current.set(real, stop);
     }
   });

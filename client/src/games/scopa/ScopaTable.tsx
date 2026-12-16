@@ -2,6 +2,7 @@ import { t, ph } from '@lingui/core/macro';
 import { sameCard, MATCH_WINS, SCOPA_TARGET, scopaOver, scopaCaptureOptions, scopaCountsAsScopa, scopaIsAceSweep, SCOPA_OPTIONS, scopaCurrent, scopaSide, type ScopaCard, type ScopaMove, type ScopaSummary, type ScopaView } from '@veroplay/shared';
 import { Brush, Check, Layers, X } from 'lucide-react';
 import { useEffect, useRef, useState, type ReactNode } from 'react';
+import { SCOPA } from '../../components/cards/timing';
 import { useTurnGap } from '../../components/cards/turnGap';
 import { useHandSummary } from '../../components/cards/match';
 import { CardMotion } from '../../components/cards/CardMotion';
@@ -107,7 +108,7 @@ export function ScopaTable({ view, name, canPlay: canMove, onMove, handCover }: 
     last && key === cardKey(last.card) && view.table.some((c) => cardKey(c) === key) ? `seat-${last.seat}` : 'deck';
   const motionTo = (key: string) =>
     last && last.taken.length && (key === cardKey(last.card) || last.taken.some((c) => cardKey(c) === key))
-      ? { spot: `seat-${last.seat}`, delay: byOther ? 300 : 0 }
+      ? { spot: `seat-${last.seat}`, delay: byOther ? SCOPA.captureDelay : 0 }
       : null;
   // A capture by someone else: their card first flies to the table.
   const motionExtra = () =>

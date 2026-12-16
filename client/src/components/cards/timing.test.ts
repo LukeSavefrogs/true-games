@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { parseGap } from './turnGap';
+import { parseGap } from './timing';
 
 describe('parseGap', () => {
   it('reads milliseconds', () => {
