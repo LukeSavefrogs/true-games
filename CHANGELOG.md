@@ -11,6 +11,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Fixed
 
+- **Friends**: a friend can be invited to the room again 30 seconds
+  after the first invite, with **Invite again**, in case they missed
+  or dismissed it. The notification alerts them again.
+
 - **Online games**: taps made while the server isn't answering are no
   longer played later, when the connection comes back. The board fades
   and a card in the middle of the screen says the connection is lost or

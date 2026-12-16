@@ -296,6 +296,11 @@ msgstr "Tu amigo ya está jugando"
 
 #. js-lingui-explicit-id
 #: ../server/src/index.ts
+msgid "Hai appena invitato questo amico: riprova tra poco"
+msgstr "Acabas de invitar a este amigo: inténtalo de nuevo en un momento"
+
+#. js-lingui-explicit-id
+#: ../server/src/index.ts
 msgid "Notifiche non disponibili"
 msgstr "Notificaciones no disponibles"
 
@@ -3099,16 +3104,20 @@ msgid "Nessun amico da invitare."
 msgstr "No hay amigos para invitar."
 
 #: src/components/RoomInvites.tsx
-msgid "Invitato in squadra"
-msgstr "Invitado a tu equipo"
-
-#: src/components/RoomInvites.tsx
 msgid "Invitato"
 msgstr "Invitado"
 
 #: src/components/RoomInvites.tsx
+msgid "Invita di nuovo {name}"
+msgstr "Invitar de nuevo a {name}"
+
+#: src/components/RoomInvites.tsx
 msgid "Invita {name}"
 msgstr "Invitar a {name}"
+
+#: src/components/RoomInvites.tsx
+msgid "Invita di nuovo"
+msgstr "Invitar de nuevo"
 
 #: src/components/RoomInvites.tsx
 msgid "Invita"

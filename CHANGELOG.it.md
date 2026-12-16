@@ -11,6 +11,10 @@ e questo progetto segue il [Versionamento Semantico](https://semver.org/lang/it/
 
 ### Corretto
 
+- **Amici**: un amico può essere invitato di nuovo nella stanza 30
+  secondi dopo il primo invito, con **Invita di nuovo**, nel caso non
+  l'abbia visto o l'abbia chiuso. La notifica lo avvisa di nuovo.
+
 - **Partite online**: i tocchi fatti mentre il server non risponde non
   vengono più giocati dopo, quando torna la connessione. Il tavolo si
   sbiadisce e un riquadro al centro dello schermo avvisa che la

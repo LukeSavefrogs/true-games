@@ -22,6 +22,7 @@ self.addEventListener('push', (event) => {
       await self.registration.showNotification(message.title, {
         body: message.body,
         tag: message.tag,
+        renotify: message.renotify === true,
         icon: '/pwa-192x192.png',
         data: { url: message.url },
       });

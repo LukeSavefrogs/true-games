@@ -5,7 +5,7 @@ import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import express from 'express';
 import { Server } from 'socket.io';
-import { checkSoloResult, isCatalogGameId, msg, PUSH_KINDS, SOLO_BATCH, SOLO_RESULT_GAMES, SOLO_RULES, type SoloResultGameId, type SoloResult, type Ack, type ClientToServer, type FriendsView, type PlayerLook, type PushKind, type ServerToClient } from '@veroplay/shared';
+import { checkSoloResult, isCatalogGameId, msg, PUSH_KINDS, REINVITE_MS, SOLO_BATCH, SOLO_RESULT_GAMES, SOLO_RULES, type SoloResultGameId, type SoloResult, type Ack, type ClientToServer, type FriendsView, type PlayerLook, type PushKind, type ServerToClient } from '@veroplay/shared';
 import { onlineRouter } from './online';
 import { authRouter, guestId, isValidToken, limiter, onSessionsRevoked, resolvePlayer, sha256 } from './auth';
 import { ENVIRONMENT } from './env';
@@ -242,6 +242,8 @@ const soloSends = limiter(20, 10 * 60 * 1000);
 const localStarts = limiter(60, 10 * 60 * 1000);
 // Friend notifications: one per kind, player and recipient every 6 hours.
 const friendPushes = limiter(1, 6 * 60 * 60 * 1000);
+// Game invites: the same friend to the same room once every REINVITE_MS, so a re-invite can't flood their phone.
+const reinvites = limiter(1, REINVITE_MS);
 // Turning notifications on: 20 per player every 10 minutes.
 const pushSubscribes = limiter(20, 10 * 60 * 1000);
 
@@ -572,8 +574,12 @@ io.on('connection', (socket) => {
         return { ok: false, error: msg('Il tuo amico non è online') };
       }
       if (status === 'playing') return { ok: false, error: msg('Il tuo amico sta già giocando') };
+      // Per room: a new challenge (new room) can be sent at once.
+      const pair = `${playerId}:${other}:${lobby.roomOf(playerId)?.code}`;
+      if (reinvites.blocked(pair)) return { ok: false, error: msg('Hai appena invitato questo amico: riprova tra poco') };
       const res = lobby.invite(playerId, other, p?.team === true);
       if (!res.ok) return res;
+      reinvites.hit(pair);
       const me = res.value.player(playerId)!;
       const invite = {
         from: { id: playerId, name: me.name, avatar: me.avatar },

@@ -173,6 +173,9 @@ export interface GameInvite {
   team: boolean;
 }
 
+/** How long before the same friend can be invited again (the first invite may have been missed). */
+export const REINVITE_MS = 30 * 1000;
+
 /** Kinds of push notification a player can turn on or off. */
 export const PUSH_KINDS = ['invite', 'friend-request', 'friend-accepted'] as const;
 export type PushKind = (typeof PUSH_KINDS)[number];
@@ -185,6 +188,8 @@ export interface PushMessage {
   url: string;
   /** Notifications with the same tag replace each other. */
   tag: string;
+  /** Alerts again when it replaces a notification still shown (same tag). */
+  renotify?: boolean;
 }
 
 /** A device's push subscription, as `PushSubscription.toJSON()` gives it. */
