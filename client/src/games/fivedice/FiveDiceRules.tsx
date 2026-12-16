@@ -10,7 +10,7 @@ import './fivedice.css';
 const Dice = ({ values }: { values: number[] }) => (
   <span className="fd-rules-dice">
     {values.map((v, i) => (
-      <DieFace key={i} value={v} color={i} />
+      <DieFace key={i} value={v} />
     ))}
   </span>
 );

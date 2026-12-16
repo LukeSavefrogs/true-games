@@ -95,7 +95,7 @@
 .fd-slot.idle .fd-die { opacity: 0.45; }
 .fd-slot.idle .pip { opacity: 0.4; }
 .fd-slot.rolling .fd-die { animation: fd-tumble 0.65s ease-out; }
-.fd-slot.held .fd-die { box-shadow: 0 0 0 3px var(--card), 0 0 0 5px color-mix(in srgb, var(--fd-pip) 55%, transparent); }
+.fd-slot.held .fd-die { box-shadow: 0 0 0 3px var(--card), 0 0 0 5px var(--accent); }
 @keyframes fd-tumble {
   0% { transform: translateY(-14px) rotate(-30deg) scale(0.9); }
   50% { transform: translateY(4px) rotate(200deg) scale(1.08); }
@@ -108,18 +108,14 @@
 }
 .fd-ribbon.off { visibility: hidden; }
 
-/* Pastel dice, one color per position, as in the cover: rose, butter, mint, sky, lavender. */
+/* Ivory dice with dark pips, like the other dice games. */
 .fd-die {
-  --s: 58px; --fd-face: #f6c2b4; --fd-edge: #e09b89;
+  --s: 58px; --fd-edge: #d8ccb4;
   display: inline-grid; width: var(--s); height: var(--s); padding: calc(var(--s) * 0.16); box-sizing: border-box;
   grid-template: repeat(3, 1fr) / repeat(3, 1fr); place-items: center; border-radius: calc(var(--s) * 0.22);
-  background: radial-gradient(circle at 30% 25%, #fff 0%, var(--fd-face) 55%);
+  background: radial-gradient(circle at 30% 25%, #fff, #fbf6ea 60%, #efe6d2);
   border: 1.5px solid var(--fd-edge); box-shadow: 0 3px 0 var(--fd-edge), 0 4px 8px rgb(45 40 67 / 0.16);
 }
-.fd-die.c1 { --fd-face: #f8df9a; --fd-edge: #dbb75c; }
-.fd-die.c2 { --fd-face: #b5e3cf; --fd-edge: #7fc1a5; }
-.fd-die.c3 { --fd-face: #b6d3f2; --fd-edge: #82aee0; }
-.fd-die.c4 { --fd-face: #d3c2f0; --fd-edge: #a891d8; }
 .fd-die span { width: 72%; height: 72%; border-radius: 50%; }
 .fd-die .pip { background: var(--fd-pip); }
 .fd-die.small { --s: 22px; padding: 3px; border-width: 1px; box-shadow: 0 1px 0 var(--fd-edge); }

@@ -10,10 +10,10 @@ const PIPS: Record<number, number[]> = {
   6: [0, 2, 3, 5, 6, 8],
 };
 
-/** The face of a die; `color` picks one of the five pastel colors (by position). */
-export function DieFace({ value, color, small = false }: { value: number; color: number; small?: boolean }) {
+/** The face of a die. */
+export function DieFace({ value, small = false }: { value: number; small?: boolean }) {
   return (
-    <i className={`fd-die c${color % 5} ${small ? 'small' : ''}`} role="img" aria-label={String(value)}>
+    <i className={`fd-die ${small ? 'small' : ''}`} role="img" aria-label={String(value)}>
       {Array.from({ length: 9 }, (_, i) => (
         <span key={i} className={PIPS[value]?.includes(i) ? 'pip' : ''} />
       ))}
@@ -23,7 +23,6 @@ export function DieFace({ value, color, small = false }: { value: number; color:
 
 interface DieProps {
   value: number;
-  index: number;
   held: boolean;
   rolling: boolean;
   /** The die can be locked or unlocked now. */
@@ -32,7 +31,7 @@ interface DieProps {
 }
 
 /** A die on the tray: tap it to lock it (or unlock it). */
-export function Die({ value, index, held, rolling, canHold, onToggle }: DieProps) {
+export function Die({ value, held, rolling, canHold, onToggle }: DieProps) {
   return (
     <button
       type="button"
@@ -49,7 +48,7 @@ export function Die({ value, index, held, rolling, canHold, onToggle }: DieProps
       <span className={`fd-ribbon ${held ? '' : 'off'}`} aria-hidden>
         {t`BLOCCATO`}
       </span>
-      <DieFace value={value} color={index} />
+      <DieFace value={value} />
     </button>
   );
 }

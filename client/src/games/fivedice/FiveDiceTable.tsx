@@ -240,7 +240,6 @@ export function FiveDiceTable({ view, players, you, onMove, Rules }: Props) {
             ? dice.map((v, i) => (
                 <Die
                   key={i}
-                  index={i}
                   value={v}
                   held={shownHeld(i)}
                   rolling={rolling}
@@ -251,7 +250,7 @@ export function FiveDiceTable({ view, players, you, onMove, Rules }: Props) {
             : Array.from({ length: FIVEDICE_DICE }, (_, i) => (
                 <span key={i} className={`fd-slot idle`}>
                   <span className="fd-ribbon off" aria-hidden />
-                  <DieFace value={i + 1} color={i} />
+                  <DieFace value={i + 1} />
                 </span>
               ))}
         </div>
