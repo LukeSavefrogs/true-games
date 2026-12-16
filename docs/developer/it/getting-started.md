@@ -36,7 +36,7 @@ docker compose run --rm deps npm run typecheck
 
 I test stanno accanto al codice (`*.test.ts`) e usano [Vitest](https://vitest.dev). `npm run test:watch` li riesegue a ogni modifica.
 
-I test end-to-end (`tests/e2e/`) aprono l'app compilata in un browser vero con [Playwright](https://playwright.dev): il catalogo, una partita contro il computer, una partita da soli e una stanza online con due giocatori. Si lanciano sul tuo computer, fuori da Docker:
+I test end-to-end (`tests/e2e/`) aprono l'app compilata in un browser vero con [Playwright](https://playwright.dev): tutte le pagine dei giochi, partite contro il computer e da soli, stanze online con due giocatori e uno spettatore, gli account con le loro email (raccolte da una casella finta), le lingue e il gioco offline. Si lanciano sul tuo computer, fuori da Docker:
 
 ```sh
 npx playwright install chromium   # una volta
