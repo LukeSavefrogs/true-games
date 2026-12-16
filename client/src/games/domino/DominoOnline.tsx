@@ -1,6 +1,6 @@
 import { dominoCurrent, dominoSide, type DominoView } from '@veroplay/shared';
 import type { OnlineGameProps } from '..';
-import { useTurnGap } from '../../components/cards/turnGap';
+import { useTurnGap } from '../../components/cards/useTurnGap';
 import { TurnBanner } from '../../components/TurnBanner';
 import { DominoTable, sideColor, SummaryDialog, useSummary } from './DominoTable';
 

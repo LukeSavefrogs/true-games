@@ -8,7 +8,7 @@ import { useMarathon } from '../../marathon/context';
 import { SetupButton } from '../../marathon/SetupButton';
 import { LocalEnd } from '../../components/EndScreen';
 import { GameOptionsForm } from '../../components/GameOptionsForm';
-import { useTurnGap } from '../../components/cards/turnGap';
+import { useTurnGap } from '../../components/cards/useTurnGap';
 import { TurnBanner } from '../../components/TurnBanner';
 
 import { ScopaTable, sideColor, sideName, SummaryDialog, useSummary } from './ScopaTable';

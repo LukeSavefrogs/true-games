@@ -185,7 +185,7 @@ export function CardMotion({ trigger, reset, from, to, extra, className = '', ch
         return;
       }
       const r = spot(s.el.dataset.from ?? (moved ? from?.(key) : null));
-      if (r) launch(s.el, s, at(r, s.h, 0.2), pose(s, s.w), arrivals++ * FLIGHT.stagger);
+      if (r) launch(s.el, s, at(r, s.h, 0.2), pose(s, s.w), arrivals++ * FLIGHT.arrivalStagger);
     });
 
     let exits = 0;

@@ -15,7 +15,7 @@ import {
   type PlayerId,
 } from '@veroplay/shared';
 import { useEffect, useMemo } from 'react';
-import { CHANGE } from '../../components/cards/timing';
+import { KABOO } from '../../components/cards/timing';
 import type { LocalMode } from '..';
 import { SaveScope, useCountOnce, useSaved } from '../saveLocal';
 import { LocalEnd } from '../../components/EndScreen';
@@ -117,7 +117,7 @@ function KabooCpuGame({ ids, level, options, onChange }: GameProps) {
   useEffect(() => {
     const cpu = state.players.find((id) => isCpu(id) && kabooCpuLook(state, id));
     if (!cpu) return;
-    const timer = setTimeout(() => play(kabooCpuLook(state, cpu)!, cpu), CHANGE.cpuLook);
+    const timer = setTimeout(() => play(kabooCpuLook(state, cpu)!, cpu), KABOO.cpuPeekStart);
     return () => clearTimeout(timer);
   }, [state]);
 
@@ -126,7 +126,7 @@ function KabooCpuGame({ ids, level, options, onChange }: GameProps) {
     if (!current || !isCpu(current)) return;
     // The first move of a turn waits for the previous turn's cards to settle.
     const start = state.drawn === null && state.power === null;
-    const timer = setTimeout(() => play(kabooCpuMove(state, current, level), current), start ? CHANGE.turnGap : CHANGE.cpu);
+    const timer = setTimeout(() => play(kabooCpuMove(state, current, level), current), start ? KABOO.turnGap : KABOO.cpu);
     return () => clearTimeout(timer);
   }, [state, current, level]);
 
@@ -139,7 +139,7 @@ function KabooCpuGame({ ids, level, options, onChange }: GameProps) {
     });
     if (!snaps.length) return;
     const { id, move } = snaps[Math.floor(Math.random() * snaps.length)];
-    const timer = setTimeout(() => play(move, id), CHANGE.cpuSnap[level]);
+    const timer = setTimeout(() => play(move, id), KABOO.cpuQuickDiscard[level]);
     return () => clearTimeout(timer);
   }, [state, level]);
 

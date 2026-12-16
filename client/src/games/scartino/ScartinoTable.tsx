@@ -4,7 +4,7 @@ import { scartinoCanDraw, scartinoPlayable, scartinoTwins, type PlayerId, type S
 import { ChevronLeft, ChevronRight, Copy, Hand, Layers, Megaphone, PartyPopper, RotateCcw, RotateCw } from 'lucide-react';
 import { useState, type ReactNode } from 'react';
 import { SCARTINO } from '../../components/cards/timing';
-import { useTurnGap } from '../../components/cards/turnGap';
+import { useTurnGap } from '../../components/cards/useTurnGap';
 import { CardMotion, type ExtraFlight } from '../../components/cards/CardMotion';
 import { TurnBanner } from '../../components/TurnBanner';
 import { tr } from '../../i18n';

@@ -17,7 +17,7 @@ import { useEffect, useState } from 'react';
 import type { LocalMode } from '..';
 import { SaveScope, useSaved } from '../saveLocal';
 import { CPU_DELAY_MS } from '../../components/cards/timing';
-import { useTurnGap } from '../../components/cards/turnGap';
+import { useTurnGap } from '../../components/cards/useTurnGap';
 import { LocalEnd } from '../../components/EndScreen';
 import { GameOptionsForm } from '../../components/GameOptionsForm';
 import { TurnBanner } from '../../components/TurnBanner';

@@ -19,7 +19,7 @@ import {
 import { Layers } from 'lucide-react';
 import { useEffect, useLayoutEffect, useRef, useState } from 'react';
 import { playSound, useOnIncrease } from '../../audio';
-import { useTurnGap } from '../../components/cards/turnGap';
+import { useTurnGap } from '../../components/cards/useTurnGap';
 import { useEndDetails } from '../../components/endDetails';
 import { TimerChip, useCountdown } from '../../components/TimerChip';
 import { listNames } from '../../i18n';

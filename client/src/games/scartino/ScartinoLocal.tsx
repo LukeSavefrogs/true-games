@@ -91,7 +91,7 @@ function ScartinoLocalGame({ ids, vsCpu, options, onChange }: GameProps) {
   // CPU turn.
   useEffect(() => {
     if (!vsCpu || !current || !isCpu(current)) return;
-    const delay = state.rules.twinCard ? SCARTINO.cpuWithTwin : CPU_DELAY_MS;
+    const delay = state.rules.twinCard ? SCARTINO.cpuMoveWithTwinRule : CPU_DELAY_MS;
     const timer = setTimeout(() => play(scartinoCpuMove(scartinoView(state, current)), current), delay);
     return () => clearTimeout(timer);
   }, [state, current, vsCpu]);
@@ -104,7 +104,7 @@ function ScartinoLocalGame({ ids, vsCpu, options, onChange }: GameProps) {
     const timer = setTimeout(() => {
       const move = scartinoCpuTwin(scartinoView(state, cpu));
       if (move) play(move, cpu);
-    }, SCARTINO.cpuTwin);
+    }, SCARTINO.cpuPlayTwin);
     return () => clearTimeout(timer);
   }, [state, vsCpu]);
 
@@ -120,7 +120,7 @@ function ScartinoLocalGame({ ids, vsCpu, options, onChange }: GameProps) {
       const cpu = cpus[Math.floor(Math.random() * cpus.length)];
       const target = scartinoCatchable(scartinoView(s, cpu));
       if (target !== null) play({ type: 'catch', target }, cpu);
-    }, SCARTINO.cpuCatch);
+    }, SCARTINO.cpuCatchMissedCall);
     return () => clearTimeout(timer);
   }, [youExposed]);
 

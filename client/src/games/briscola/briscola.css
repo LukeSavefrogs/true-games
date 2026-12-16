@@ -75,7 +75,7 @@ button.bc-card:disabled { cursor: default; }
   grid-area: trick; display: grid; gap: 0.3rem; min-width: 150px; min-height: 150px;
   grid-template-areas: '. top .' 'left . right' '. bottom .'; place-items: center;
 }
-.bc-played { animation: bc-in var(--card-played) ease-out; }
+.bc-played { animation: bc-in var(--briscola-played) ease-out; }
 .bc-played.top { grid-area: top; }
 .bc-played.left { grid-area: left; }
 .bc-played.right { grid-area: right; }

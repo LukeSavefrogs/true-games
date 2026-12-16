@@ -22,7 +22,7 @@ export const FLIGHT = {
   /** How long a card takes to fly from one place to another. */
   duration: 680,
   /** Pause between cards flying from the same move (e.g. a deal). */
-  stagger: 70,
+  arrivalStagger: 70,
   /** Pause between cards leaving the table together (e.g. a capture). */
   exitStagger: 40,
   easing: 'cubic-bezier(0.3, 0.7, 0.3, 1)',
@@ -35,7 +35,7 @@ export const BRISCOLA = {
 
 export const SCOPA = {
   /** Cards taken by another player wait before flying to their seat. */
-  captureDelay: 300,
+  captureFlightDelay: 300,
 } as const;
 
 export const RUBAMAZZO = {
@@ -45,11 +45,11 @@ export const RUBAMAZZO = {
 
 export const SCARTINO = {
   /** With the twin card rule the CPU waits longer: there is time to respond. */
-  cpuWithTwin: CPU_DELAY_MS + 500,
+  cpuMoveWithTwinRule: CPU_DELAY_MS + 500,
   /** How long a CPU waits before playing a twin. */
-  cpuTwin: 800,
+  cpuPlayTwin: 800,
   /** How long a CPU waits before catching someone who didn't say Scartino!. */
-  cpuCatch: 2200,
+  cpuCatchMissedCall: 2200,
   /** Pause between the cards drawn by another player flying to their seat. */
   drawStagger: 90,
 } as const;
@@ -60,13 +60,13 @@ export const BURRACO = {
   /** The CPU's first move of its turn. */
   cpuFirst: BURRACO_CPU_FIRST_MS,
   /** How long the card drawn from the deck stays in the middle of the table. */
-  reveal: 2000,
+  drawnCardReveal: 2000,
   /** The card taken with the pozzetto waits before flying to the player. */
-  pozzettoDelay: 200,
+  pozzettoFlightDelay: 200,
 } as const;
 
-/** Change! (kaboo) flies its own cards (KabooFlights). */
-export const CHANGE = {
+/** Change! (game id kaboo) flies its own cards (KabooFlights). */
+export const KABOO = {
   /** How long a card takes to fly: slow enough to follow. */
   flight: 850,
   /** Cards dealt fly faster: the deal must fit in `deal`. */
@@ -86,17 +86,17 @@ export const CHANGE = {
    */
   turnGap: KABOO_TURN_GAP_MS,
   /** How long the cards touched by a move stay highlighted. */
-  touch: 2600,
+  touchedHighlight: 2600,
   /** How long a card looked at (or shown by a wrong quick discard) stays face up. */
-  flash: 2600,
+  peekFaceUp: 2600,
   /** How long the «Change!» shout stays on screen. */
   shout: 1800,
   /** How long a CPU thinks before a move. */
   cpu: 1500,
   /** How long a CPU waits before looking at its cards. */
-  cpuLook: 500,
+  cpuPeekStart: 500,
   /** How quick a CPU is at a quick discard, by level. */
-  cpuSnap: { facile: 1300, medio: 1000, difficile: 700 },
+  cpuQuickDiscard: { facile: 1300, medio: 1000, difficile: 700 },
 } as const;
 
 /** Durations used by the games' CSS: set as variables on the page by `applyCardTiming`. */
@@ -104,15 +104,15 @@ export const CSS_TIMING = {
   /** A card reacting to the pointer (hover, selection). */
   '--card-hover': 150,
   /** A card played on the Briscola table. */
-  '--card-played': 250,
+  '--briscola-played': 250,
   /** A card settling in place (Rubamazzo, Scartino, Change!). */
   '--card-land': 350,
   /** The card drawn in Burraco, shown in the middle. */
-  '--card-reveal': 300,
+  '--burraco-reveal': 300,
   /** A pile robbed in Rubamazzo. */
-  '--card-steal': 700,
-  '--change-touch': CHANGE.touch,
-  '--change-shout': CHANGE.shout,
+  '--rubamazzo-steal': 700,
+  '--kaboo-touched': KABOO.touchedHighlight,
+  '--kaboo-shout': KABOO.shout,
 } as const;
 
 /** Sets the CSS durations above on the page. */

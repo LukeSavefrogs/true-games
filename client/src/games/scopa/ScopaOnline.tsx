@@ -1,6 +1,6 @@
 import { scopaCurrent, scopaOver, scopaSide, type ScopaView } from '@veroplay/shared';
 import type { OnlineGameProps } from '..';
-import { useTurnGap } from '../../components/cards/turnGap';
+import { useTurnGap } from '../../components/cards/useTurnGap';
 import { TurnBanner } from '../../components/TurnBanner';
 import { ScopaTable, sideColor, SummaryDialog, useSummary } from './ScopaTable';
 

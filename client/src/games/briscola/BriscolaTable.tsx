@@ -3,7 +3,7 @@ import { teamOf, type BriscolaView, type BriscolaCard, type PlayerId } from '@ve
 import { Hand, Layers, PartyPopper, Spade } from 'lucide-react';
 import { useEffect, useRef, useState, type ReactNode } from 'react';
 import { BRISCOLA } from '../../components/cards/timing';
-import { useTurnGap } from '../../components/cards/turnGap';
+import { useTurnGap } from '../../components/cards/useTurnGap';
 import { CardMotion } from '../../components/cards/CardMotion';
 import { TurnBanner } from '../../components/TurnBanner';
 import { MatchBar, MatchDialog, type MatchSide } from '../../components/cards/match';

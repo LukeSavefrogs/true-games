@@ -16,7 +16,7 @@ import { TurnBanner } from '../../components/TurnBanner';
 import { listNames, tr } from '../../i18n';
 import { useCountdown } from '../../components/TimerChip';
 import { CardBack, CardFace, cardName } from './KabooCard';
-import { CHANGE } from '../../components/cards/timing';
+import { KABOO } from '../../components/cards/timing';
 import { Flights, slotKey, useFlights } from './KabooFlights';
 
 /** Color of each seat at the table. */
@@ -70,7 +70,7 @@ export function KabooTable({ view: v, name, canAct, you, onMove, tick }: Props) 
     turnRef.current = { turn: v.turn, hand: v.hand };
     if (v.phase !== 'play' || (was.turn === v.turn && was.hand === v.hand)) return;
     setSettling(true);
-    const timer = setTimeout(() => setSettling(false), CHANGE.turnGap);
+    const timer = setTimeout(() => setSettling(false), KABOO.turnGap);
     return () => {
       clearTimeout(timer);
       setSettling(false);
@@ -101,12 +101,12 @@ export function KabooTable({ view: v, name, canAct, you, onMove, tick }: Props) 
   }, [v.seq]);
   useEffect(() => {
     if (!flash) return;
-    const timer = setTimeout(() => setFlash(null), CHANGE.flash);
+    const timer = setTimeout(() => setFlash(null), KABOO.peekFaceUp);
     return () => clearTimeout(timer);
   }, [flash]);
   useEffect(() => {
     if (shout === null) return;
-    const timer = setTimeout(() => setShout(null), CHANGE.shout);
+    const timer = setTimeout(() => setShout(null), KABOO.shout);
     return () => clearTimeout(timer);
   }, [shout]);
   useEffect(() => {
