@@ -1,11 +1,11 @@
 import { defineConfig, devices } from '@playwright/test';
 
-// End-to-end tests (e2e/): the built app and server, in a real browser.
+// End-to-end tests (tests/e2e/): the built app and server, in a real browser.
 // Build first: npm run build -w client && npm run build -w server
 const PORT = 3101;
 
 export default defineConfig({
-  testDir: 'e2e',
+  testDir: 'tests/e2e',
   timeout: 60_000,
   retries: process.env.CI ? 1 : 0,
   reporter: process.env.CI ? [['list'], ['html', { open: 'never' }]] : 'list',
@@ -20,7 +20,7 @@ export default defineConfig({
     { name: 'phone', use: { ...devices['Pixel 7'] } },
   ],
   webServer: {
-    command: 'node e2e/server.mjs',
+    command: 'node tests/e2e/server.mjs',
     url: `http://localhost:${PORT}/health`,
     env: { PORT: String(PORT) },
     reuseExistingServer: !process.env.CI,

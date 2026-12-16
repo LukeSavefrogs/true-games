@@ -6,4 +6,4 @@ rmSync(dir, { recursive: true, force: true });
 mkdirSync(dir, { recursive: true });
 process.env.DB_FILE = new URL('e2e.db', dir).pathname;
 process.env.PORT ??= '3101';
-await import('../server/dist/index.js');
+await import('../../server/dist/index.js');

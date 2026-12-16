@@ -34,7 +34,7 @@ jobs:
       - run: npm run build -w client
       - run: npm run build -w server
 
-  # The built app and server in a real browser (e2e/, Playwright): home,
+  # The built app and server in a real browser (tests/e2e/, Playwright): home,
   # a game against the computer, a game alone and an online room.
   e2e:
     runs-on: ubuntu-latest
