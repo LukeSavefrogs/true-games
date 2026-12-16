@@ -1,0 +1,277 @@
+import { ph, t } from '@lingui/core/macro';
+import {
+  FIVEDICE_DICE,
+  FIVEDICE_LOWER,
+  FIVEDICE_POINTS,
+  FIVEDICE_ROLLS,
+  FIVEDICE_ROUNDS,
+  FIVEDICE_UPPER,
+  fiveDiceExtra,
+  fiveDiceFilled,
+  fiveDiceScore,
+  fiveDiceTotals,
+  type FiveDiceBox,
+  type FiveDiceMove,
+  type FiveDiceState,
+  type PlayerInfo,
+} from '@veroplay/shared';
+import { Dices } from 'lucide-react';
+import { Fragment, useEffect, useState, type ComponentType } from 'react';
+import { playSound, useOnIncrease } from '../../audio';
+import { Avatar } from '../../components/Avatar';
+import { RulesButton } from '../../components/RulesButton';
+import { TurnBanner } from '../../components/TurnBanner';
+import { tr } from '../../i18n';
+import { useRolling, useTumble } from '../farkle/FarkleDice';
+import { BOX_NAMES } from './boxes';
+import { Die, DieFace } from './FiveDiceDie';
+import './fivedice.css';
+
+export const fiveDiceColor = (seat: number) => `var(--fd-p${seat})`;
+
+type Seat = Pick<PlayerInfo, 'id' | 'name' | 'avatar' | 'frame'>;
+
+interface Props {
+  view: FiveDiceState;
+  /** The two players, in seat order. */
+  players: Seat[];
+  /** The player using this device: null for spectators. */
+  you: string | null;
+  onMove: (move: FiveDiceMove) => void;
+  /** The game's rules, opened by the button under the dice. */
+  Rules: ComponentType;
+}
+
+/** Header with both players, the score sheet side by side and the dice tray. */
+export function FiveDiceTable({ view, players, you, onMove, Rules }: Props) {
+  const over = view.winners !== null;
+  const rolling = useRolling(view.thrown);
+  const current = over ? null : view.players[view.turn];
+  const mine = current !== null && current === you && !rolling;
+  // Your column first; spectators see the seats in order.
+  const mySeat = view.players.indexOf(you ?? '');
+  const columns = mySeat === 1 ? [1, 0] : [0, 1];
+  const nameOf = (seat: number) => players.find((p) => p.id === view.players[seat])?.name ?? '?';
+  const label = (seat: number) => (seat === mySeat ? t`Tu` : nameOf(seat));
+  const totals = view.sheets.map((s, i) => fiveDiceTotals(s, view.extraFives[i]));
+
+  // Locked dice, by position: yours to choose, cleared at every turn.
+  const [held, setHeld] = useState<number[]>([]);
+  useEffect(() => setHeld([]), [view.turn, view.winners]);
+  // Others' locks come from the last roll.
+  const shownHeld = (i: number) => (mine ? held.includes(i) : !!view.held[i]);
+
+  const tumble = useTumble(rolling, FIVEDICE_DICE);
+  const dice = view.dice.length ? view.dice.map((d, i) => (rolling && !view.held[i] ? tumble[i] : d)) : null;
+  const rollsLeft = FIVEDICE_ROLLS - view.rolls;
+  const canRoll = mine && rollsLeft > 0 && held.length < FIVEDICE_DICE;
+  const canScore = mine && view.rolls > 0;
+  const extra = !rolling && view.dice.length > 0 && fiveDiceExtra(view.sheets[view.turn], view.dice);
+
+  useOnIncrease(view.thrown, () => playSound('dice'));
+  useEffect(() => {
+    if (!view.last) return;
+    playSound(view.last.box === 'five' && view.last.points > 0 ? 'match' : 'place');
+  }, [view.sheets.map(fiveDiceFilled).join()]);
+
+  const roll = () => canRoll && onMove({ type: 'roll', hold: view.rolls ? held : [] });
+  const toggle = (i: number) => setHeld((h) => (h.includes(i) ? h.filter((x) => x !== i) : [...h, i]));
+  const score = (box: FiveDiceBox) => {
+    if (!canScore) return;
+    setHeld([]);
+    onMove({ type: 'score', box });
+  };
+
+  const round = Math.min(FIVEDICE_ROUNDS, fiveDiceFilled(view.sheets[view.turn]) + (over ? 0 : 1));
+
+  let hint: string;
+  if (over) hint = t`Partita finita`;
+  else if (rolling) hint = t`I dadi rotolano…`;
+  else if (!mine) hint = t`Tocca a ${ph({ name: nameOf(view.turn) })}…`;
+  else if (!view.rolls) hint = t`Tocca i dadi per lanciarli`;
+  else if (!rollsLeft) hint = t`Lanci finiti: tocca una casella per segnare i punti`;
+  else if (held.length === FIVEDICE_DICE) hint = t`Sblocca un dado per lanciare, oppure tocca una casella`;
+  else hint = t`Tocca i dadi per bloccarli, il vassoio per rilanciare gli altri (lanci rimasti: ${ph({ n: rollsLeft })})`;
+
+  /** One cell of the sheet: the points, or the free box (with a preview on the turn of its owner). */
+  const cell = (seat: number, box: FiveDiceBox) => {
+    const value = view.sheets[seat][box];
+    if (value !== null) {
+      const fresh = view.last?.player === seat && view.last.box === box;
+      return <td className={fresh ? 'fresh' : ''}>{value}</td>;
+    }
+    const preview = seat === view.turn && !over && view.rolls > 0 && !rolling;
+    if (!preview) {
+      return (
+        <td>
+          <span className="fd-free" aria-label={t`Libera`}>
+            --
+          </span>
+        </td>
+      );
+    }
+    const points = fiveDiceScore(box, view.dice);
+    const name = tr(BOX_NAMES[box]);
+    return (
+      <td className="preview">
+        <button
+          type="button"
+          className={`fd-pick ${points ? '' : 'zero'}`}
+          disabled={!canScore}
+          onClick={() => score(box)}
+          aria-label={t`Segna ${ph({ points })} punti in ${ph({ name })}`}
+        >
+          [ {points} ]
+        </button>
+      </td>
+    );
+  };
+
+  const rows = (boxes: readonly FiveDiceBox[]) =>
+    boxes.map((box) => (
+      <tr key={box} className={box === 'three-kind' || box === 'four-kind' || box === 'chance' ? 'sum' : ''}>
+        <th scope="row">{tr(BOX_NAMES[box])}</th>
+        {columns.map((seat) => (
+          <Fragment key={seat}>{cell(seat, box)}</Fragment>
+        ))}
+      </tr>
+    ));
+
+  return (
+    <div className="fd-table">
+      <div className="fd-head">
+        {columns.map((seat, k) => {
+          const p = players.find((x) => x.id === view.players[seat]);
+          return (
+            <div
+              key={seat}
+              className={`fd-who ${k ? 'right' : ''} ${seat === view.turn && !over ? 'active' : ''}`}
+              style={{ ['--c' as string]: fiveDiceColor(seat) }}
+            >
+              <Avatar id={p?.avatar} name={p?.name ?? '?'} frame={p?.frame} size={40} />
+              <span className="fd-who-text">
+                <b>{seat === mySeat ? t`Tu` : nameOf(seat)}</b>
+                <small>{t`Punteggio: ${ph({ total: totals[seat].total })}`}</small>
+              </span>
+            </div>
+          );
+        })}
+        <div className="fd-round">
+          <span>
+            {t`Turno`} <b>{t`${ph({ round })} / ${ph({ rounds: FIVEDICE_ROUNDS })}`}</b>
+          </span>
+          <small className="with-icon">
+            {t`Lanci: ${ph({ rolls: view.rolls })} di ${ph({ max: FIVEDICE_ROLLS })}`}
+            <span className="fd-dots" aria-hidden>
+              {Array.from({ length: FIVEDICE_ROLLS }, (_, i) => (
+                <i key={i} className={i < view.rolls ? 'on' : ''} />
+              ))}
+            </span>
+          </small>
+        </div>
+      </div>
+
+      <div className="fd-sheet-wrap">
+        <table className="fd-sheet">
+          <thead>
+            <tr>
+              <th scope="col">{t`Combinazione`}</th>
+              {columns.map((seat) => (
+                <th
+                  key={seat}
+                  scope="col"
+                  className={seat === view.turn && !over ? 'active' : ''}
+                  style={{ ['--c' as string]: fiveDiceColor(seat) }}
+                >
+                  {label(seat)}
+                </th>
+              ))}
+            </tr>
+          </thead>
+          <tbody>
+            {rows(FIVEDICE_UPPER)}
+            <tr className="bonus">
+              <th scope="row">{t`Bonus (+${ph({ bonus: FIVEDICE_POINTS.upperBonus })})`}</th>
+              {columns.map((seat) => (
+                <td key={seat}>
+                  {totals[seat].bonus ? (
+                    <b className="fd-got">+{totals[seat].bonus}</b>
+                  ) : (
+                    <>
+                      {totals[seat].upper} <span className="muted">/ {FIVEDICE_POINTS.upperTarget}</span>
+                    </>
+                  )}
+                </td>
+              ))}
+            </tr>
+            {rows(FIVEDICE_LOWER)}
+            {view.extraFives.some(Boolean) && (
+              <tr className="bonus">
+                <th scope="row">{t`Altri 5 Dice (+${ph({ extra: FIVEDICE_POINTS.extraFive })})`}</th>
+                {columns.map((seat) => (
+                  <td key={seat}>{totals[seat].extra ? `+${totals[seat].extra}` : ''}</td>
+                ))}
+              </tr>
+            )}
+          </tbody>
+          <tfoot>
+            <tr>
+              <th scope="row">{t`TOTALE`}</th>
+              {columns.map((seat) => (
+                <td key={seat}>{totals[seat].total}</td>
+              ))}
+            </tr>
+          </tfoot>
+        </table>
+      </div>
+
+      <div
+        className={`fd-tray ${canRoll ? 'ready' : ''} ${mine ? '' : 'waiting'}`}
+        style={{ ['--turn-color' as string]: current ? fiveDiceColor(view.turn) : undefined }}
+        onClick={roll}
+      >
+        <p className="fd-hint" aria-live="polite">
+          {hint}
+        </p>
+        {extra && <p className="fd-extra">{t`Un altro 5 Dice: +${ph({ extra: FIVEDICE_POINTS.extraFive })} punti, in qualunque casella lo segni`}</p>}
+        <div className="fd-dice">
+          {dice
+            ? dice.map((v, i) => (
+                <Die
+                  key={i}
+                  index={i}
+                  value={v}
+                  held={shownHeld(i)}
+                  rolling={rolling}
+                  canHold={mine && rollsLeft > 0}
+                  onToggle={() => toggle(i)}
+                />
+              ))
+            : Array.from({ length: FIVEDICE_DICE }, (_, i) => (
+                <span key={i} className={`fd-slot idle`}>
+                  <span className="fd-ribbon off" aria-hidden />
+                  <DieFace value={i + 1} color={i} />
+                </span>
+              ))}
+        </div>
+        {/* The tray is the button; this one is for the keyboard and screen readers. */}
+        <button type="button" className="fd-sr" disabled={!canRoll} onClick={(e) => (e.stopPropagation(), roll())}>
+          {view.rolls ? t`Rilancia i dadi non bloccati` : t`Lancia i dadi`}
+        </button>
+      </div>
+
+      <div className="fd-rules">
+        <RulesButton Rules={Rules} title={t`5 Dice`} />
+      </div>
+
+      <TurnBanner
+        current={current}
+        you={you}
+        paused={rolling}
+        name={(id) => nameOf(view.players.indexOf(id))}
+        color={(id) => fiveDiceColor(view.players.indexOf(id))}
+        icon={() => <Dices size={44} />}
+      />
+    </div>
+  );
+}

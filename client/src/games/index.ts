@@ -13,6 +13,7 @@ import chessArt from '../assets/games/chess.webp';
 import dominoArt from '../assets/games/domino.webp';
 import damaArt from '../assets/games/dama.webp';
 import farkleArt from '../assets/games/farkle.webp';
+import fivediceArt from '../assets/games/fivedice.webp';
 import forza4Art from '../assets/games/forza4.webp';
 import hangmanArt from '../assets/games/hangman.webp';
 import kabooArt from '../assets/games/kaboo.webp';
@@ -55,6 +56,8 @@ import { DamaRules } from './dama/DamaRules';
 import { FarkleLocal } from './farkle/FarkleLocal';
 import { FarkleOnline } from './farkle/FarkleOnline';
 import { FarkleRules } from './farkle/FarkleRules';
+import { FiveDiceOnline } from './fivedice/FiveDiceOnline';
+import { FiveDiceRules } from './fivedice/FiveDiceRules';
 import { Forza4Local } from './forza4/Forza4Local';
 import { Forza4Online } from './forza4/Forza4Online';
 import { Forza4Rules } from './forza4/Forza4Rules';
@@ -324,6 +327,19 @@ const games: Entry<GameUi>[] = [
     Local: FarkleLocal,
     Online: FarkleOnline,
     Rules: FarkleRules,
+  },
+  {
+    id: 'fivedice',
+    name: msg`5 Dice`,
+    icon: Dices,
+    art: fivediceArt,
+    tagline: msg`Cinque dadi, tre lanci e tredici caselle: sfida online chi fa più punti.`,
+    players: msg`2 giocatori, solo online`,
+    // Online only: no game on the device.
+    localModes: [],
+    Local: () => null,
+    Online: FiveDiceOnline,
+    Rules: FiveDiceRules,
   },
   {
     id: 'solitaire',
