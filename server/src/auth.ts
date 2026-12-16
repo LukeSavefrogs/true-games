@@ -34,7 +34,7 @@ import { DB_RETRIES, withRetry } from './retry';
  * device stores a new token in `sessions`, mapped to the account.
  */
 
-const sha256 = (s: string) => createHash('sha256').update(s).digest('hex');
+export const sha256 = (s: string) => createHash('sha256').update(s).digest('hex');
 
 /** Player id of a guest token (the first 16 hex chars of its hash, as before accounts). */
 export const guestId = (token: string) => sha256(token).slice(0, 16);
