@@ -2659,6 +2659,7 @@ msgstr "Se ha producido un error inesperado. Vuelve a intentarlo o vuelve a la l
 
 #: src/components/ErrorState.tsx
 #: src/components/RetryError.tsx
+#: src/games/lazyGame.tsx
 msgid "Riprova"
 msgstr "Reintentar"
 
@@ -6914,6 +6915,10 @@ msgstr "Jugador"
 #: src/games/kaboo/KabooTable.tsx
 msgid "Mano"
 msgstr "Mano"
+
+#: src/games/lazyGame.tsx
+msgid "Non è stato possibile caricare il gioco. Controlla la connessione."
+msgstr "No se ha podido cargar el juego. Comprueba la conexión."
 
 #: src/games/ludo/LudoBoard.tsx
 msgid "Pedina {n} {color}"
