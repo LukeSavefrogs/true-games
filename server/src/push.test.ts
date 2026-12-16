@@ -81,13 +81,15 @@ describe('push notifications', () => {
 
   it('skips the kinds the player turned off', async () => {
     await db.addPushSubscription('anna', 'session-anna', { endpoint: 'https://fcm.googleapis.com/fcm/send/tablet', ...keys });
-    await db.setPushKindsOff('anna', ['invite']);
+    expect(await db.setPushKind('anna', 'invite', false)).toEqual(['invite']);
+    expect(await db.setPushKind('anna', 'friend-accepted', false)).toEqual(['invite', 'friend-accepted']);
+    expect(await db.setPushKind('anna', 'friend-accepted', true)).toEqual(['invite']);
     expect(await db.pushKindsOff('anna')).toEqual(['invite']);
     expect((await db.pushTargets('anna', 'invite')).targets).toEqual([]);
     expect((await db.pushTargets('anna', 'friend-request')).targets).toHaveLength(1);
     expect(await db.notifiable(['anna'], 'invite')).toEqual(new Set());
     expect(await db.notifiable(['anna'], 'friend-request')).toEqual(new Set(['anna']));
-    await db.setPushKindsOff('anna', []);
+    await db.setPushKind('anna', 'invite', true);
     expect(await db.notifiable(['anna'], 'invite')).toEqual(new Set(['anna']));
   });
 

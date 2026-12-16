@@ -936,9 +936,18 @@ export async function pushKindsOff(userId: string): Promise<PushKind[]> {
   return parseOff(user?.pushOff ?? null);
 }
 
-export async function setPushKindsOff(userId: string, off: readonly PushKind[]) {
-  const kinds = PUSH_KINDS.filter((k) => off.includes(k));
-  await db.update(users).set({ pushOff: kinds.length > 0 ? kinds.join(',') : null }).where(eq(users.id, userId));
+/**
+ * Turns one kind on or off, keeping the others as stored (another device may
+ * have just changed them); returns the kinds now off.
+ */
+export async function setPushKind(userId: string, kind: PushKind, on: boolean): Promise<PushKind[]> {
+  return db.transaction(async (tx) => {
+    const [user] = await tx.select({ pushOff: users.pushOff }).from(users).where(eq(users.id, userId));
+    const before = parseOff(user?.pushOff ?? null);
+    const off = PUSH_KINDS.filter((k) => (k === kind ? !on : before.includes(k)));
+    await tx.update(users).set({ pushOff: off.length > 0 ? off.join(',') : null }).where(eq(users.id, userId));
+    return off;
+  });
 }
 
 /**

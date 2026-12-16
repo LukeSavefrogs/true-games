@@ -263,8 +263,8 @@ export interface ClientToServer {
     p: { endpoint: string | null },
     ack: (r: Ack<{ publicKey: string | null; subscribed: boolean; off: PushKind[] }>) => void,
   ) => void;
-  /** Chooses which kinds of notification the account gets (on every device). */
-  'push:kinds': (p: { off: PushKind[] }, ack: (r: Ack) => void) => void;
+  /** Turns one kind of notification on or off for the account (on every device); returns the kinds now off. */
+  'push:kind': (p: { kind: PushKind; on: boolean }, ack: (r: Ack<{ off: PushKind[] }>) => void) => void;
   /** Turns on notifications of the account on this device. */
   'push:subscribe': (p: { subscription: PushSubscriptionJSON }, ack: (r: Ack) => void) => void;
   /** Turns them off on this device. */

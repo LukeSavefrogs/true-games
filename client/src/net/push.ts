@@ -45,14 +45,12 @@ export const usePushKindsOff = () => useSyncExternalStore(subscribeStore, () => 
 
 /** Turns a kind of notification on or off for the account; returns the error to show, if any. */
 export async function setPushKind(kind: PushKind, on: boolean): Promise<string | null> {
-  const before = kindsOff;
-  kindsOff = on ? kindsOff.filter((k) => k !== kind) : [...kindsOff.filter((k) => k !== kind), kind];
+  const res = await request((s) => s.emitWithAck('push:kind', { kind, on }));
+  if (!res.ok) return tError(res);
+  // The server's list: it includes changes made meanwhile on other devices.
+  kindsOff = res.off;
   notifyListeners();
-  const res = await request((s) => s.emitWithAck('push:kinds', { off: [...kindsOff] }));
-  if (res.ok) return null;
-  kindsOff = before;
-  notifyListeners();
-  return tError(res);
+  return null;
 }
 
 /** iPhone and iPad: notifications only in the app added to the home screen. */

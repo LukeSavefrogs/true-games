@@ -30,7 +30,7 @@ import {
   recordSolo,
   removeFriend,
   removePushSubscription,
-  setPushKindsOff,
+  setPushKind,
   requestFriend,
   saveRooms,
   respondFriend,
@@ -612,12 +612,11 @@ io.on('connection', (socket) => {
     }),
   );
 
-  socket.on('push:kinds', (p, ack) =>
-    friendly<object>(ack, msg('Scelta non salvata, riprova'), async () => {
-      const off: unknown = p?.off;
-      if (!Array.isArray(off)) return { ok: false, error: msg('Scelta non salvata, riprova') };
-      await setPushKindsOff(playerId, PUSH_KINDS.filter((k) => off.includes(k)));
-      return { ok: true };
+  socket.on('push:kind', (p, ack) =>
+    friendly<{ off: PushKind[] }>(ack, msg('Scelta non salvata, riprova'), async () => {
+      const kind = PUSH_KINDS.find((k) => k === p?.kind);
+      if (!kind || typeof p?.on !== 'boolean') return { ok: false, error: msg('Scelta non salvata, riprova') };
+      return { ok: true, off: await setPushKind(playerId, kind, p.on) };
     }),
   );
 
