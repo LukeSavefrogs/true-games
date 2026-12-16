@@ -22,6 +22,7 @@ export function BriscolaRules() {
           </RulesExample>
           <p>
             <Trans>
+              {/* biome-ignore lint/suspicious/noSuspiciousSemicolonInJsx: a semicolon in the Italian text */}
               A turno ognuno gioca una carta, senza obbligo di rispondere al seme. Prende la <b>briscola più alta</b>;
               se non ce ne sono, la carta più alta del <b>seme giocato per primo</b>. Chi prende raccoglie le carte,
               gioca per primo la mano dopo e tutti pescano una carta.

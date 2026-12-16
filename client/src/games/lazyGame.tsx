@@ -21,6 +21,7 @@ export function lazyGame<P extends object>(load: () => Promise<ComponentType<P>>
       },
     ));
   const Lazy = lazy(preload) as unknown as ComponentType<P>;
+  // biome-ignore lint/correctness/noComponentHookFactories: built once per game at module level, never during a render
   const Screen = (props: P) => (
     <ErrorBoundary FallbackComponent={LoadFailed}>
       <Suspense fallback={<GameLoading />}>
