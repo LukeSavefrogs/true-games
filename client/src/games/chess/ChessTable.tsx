@@ -16,7 +16,7 @@ import { Flag, Handshake } from 'lucide-react';
 import { useMemo, useState, type ReactNode } from 'react';
 import { LeaveGameDialog } from '../../components/LeaveGameDialog';
 import { TimerChip, useCountdown } from '../../components/TimerChip';
-import { TurnBanner } from '../../components/TurnBanner';
+import { SLOW_IDLE, TurnBanner } from '../../components/TurnBanner';
 import { ChessBoard, type ChessChoice } from './ChessBoard';
 import { pieceOf, PieceImg, sideColor } from './pieces';
 import './chess.css';
@@ -214,6 +214,7 @@ export function ChessTable({ view, name, you, tagYou = false, canPlay, onPlay, o
         leaveLabel={t`Abbandona`}
       />
       <TurnBanner
+        idle={SLOW_IDLE}
         current={current}
         you={you}
         name={name}
