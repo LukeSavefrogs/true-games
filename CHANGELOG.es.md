@@ -9,6 +9,13 @@ y este proyecto sigue el [Versionado Semántico](https://semver.org/lang/es/spec
 
 ## [Unreleased]
 
+### Corregido
+
+- **Partidas en línea**: los toques hechos mientras el servidor no
+  responde ya no se juegan después, cuando vuelve la conexión. La mesa se
+  atenúa y avisa que espera al servidor, y la conexión se rehace a los
+  pocos segundos en lugar de hasta un minuto.
+
 ## [0.7.0] - 2026-12-16
 
 ### Añadido
