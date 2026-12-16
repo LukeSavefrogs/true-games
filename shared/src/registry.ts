@@ -4,6 +4,7 @@ import { battleship } from './games/battleship';
 import { chess } from './games/chess';
 import { dama } from './games/dama';
 import { farkle } from './games/farkle';
+import { fivedice } from './games/fivedice';
 import { briscola } from './games/briscola';
 import { domino } from './games/domino';
 import { burraco } from './games/burraco';
@@ -21,7 +22,7 @@ import { sudoku } from './games/sudoku';
 import { tris } from './games/tris';
 
 // Every new game must be registered here.
-export const games = { tris, ludo, rubamazzo, scopa, briscola, scartino, hangman, kaboo, forza4, rps, memory, battleship, airhockey, farkle, solitaire, dama, domino, sudoku, burraco, oca, chess } satisfies Record<string, TurnBasedGame<any, any>>;
+export const games = { tris, ludo, rubamazzo, scopa, briscola, scartino, hangman, kaboo, forza4, rps, memory, battleship, airhockey, farkle, solitaire, dama, domino, sudoku, burraco, oca, chess, fivedice } satisfies Record<string, TurnBasedGame<any, any>>;
 import { scartino } from './games/scartino';
 
 export type GameId = keyof typeof games;
@@ -82,6 +83,8 @@ export const ADDED_AT: Record<GameId | SoloGameId, string> = {
   burraco: '2026-12-15T20:56:50+01:00',
   oca: '2026-12-15T14:52:34+01:00',
   fifteen: '2026-12-15T19:05:52+01:00',
+  // Placeholder: set to the merge time right before merging.
+  fivedice: '2026-12-16T23:59:00+01:00',
 };
 
 /**

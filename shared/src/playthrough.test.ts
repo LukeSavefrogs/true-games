@@ -18,6 +18,7 @@ import { dama, damaCpuMove, type DamaState } from './games/dama';
 import { briscola, briscolaCpuMove, briscolaView, type BriscolaState } from './games/briscola';
 import { domino, dominoCpuMove, dominoView, type DominoState } from './games/domino';
 import { farkle, farkleCpuMove, type FarkleLevel, type FarkleState } from './games/farkle';
+import { fivedice, fiveDiceCpuMove, type FiveDiceState } from './games/fivedice';
 import { kaboo, kabooCpuMove, type KabooState } from './games/kaboo';
 import { forza4, forza4CpuMove, type Forza4State } from './games/forza4';
 import { ludo, ludoCpuMove, type LudoState } from './games/ludo';
@@ -157,6 +158,11 @@ const cases = [
     options: [{}, { mode: 'classic' }, { timer: 'turn20' }],
     cpu: (s: FarkleState) => farkleCpuMove(s, (['facile', 'media', 'difficile'] as FarkleLevel[])[s.turn % 3]),
   } satisfies Case<FarkleState>,
+  {
+    game: fivedice,
+    players: [2],
+    cpu: (s: FiveDiceState) => fiveDiceCpuMove(s),
+  } satisfies Case<FiveDiceState>,
   {
     game: dama,
     players: [2],
