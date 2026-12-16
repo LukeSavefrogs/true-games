@@ -9,6 +9,12 @@ y este proyecto sigue el [Versionado Semántico](https://semver.org/lang/es/spec
 
 ## [Unreleased]
 
+### Cambiado
+
+- **Juegos de cartas y Dominó**: el ordenador y el siguiente jugador ya
+  no esperan 2 segundos después de cada jugada: la pausa entre turnos
+  ahora es de medio segundo.
+
 ### Corregido
 
 - **Partidas en línea**: los toques hechos mientras el servidor no

@@ -9,6 +9,12 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Changed
+
+- **Card games and Dominoes**: the computer and the next player no longer
+  wait 2 seconds after each move: the pause between turns is now half a
+  second.
+
 ### Fixed
 
 - **Online games**: taps made while the server isn't answering are no

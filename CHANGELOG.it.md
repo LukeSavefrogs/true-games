@@ -9,6 +9,12 @@ e questo progetto segue il [Versionamento Semantico](https://semver.org/lang/it/
 
 ## [Unreleased]
 
+### Modificato
+
+- **Giochi di carte e Domino**: il computer e il giocatore successivo non
+  aspettano più 2 secondi dopo ogni mossa: la pausa tra un turno e
+  l'altro ora è di mezzo secondo.
+
 ### Corretto
 
 - **Partite online**: i tocchi fatti mentre il server non risponde non
