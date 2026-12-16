@@ -14,7 +14,7 @@ import { GameOptionsForm } from '../../components/GameOptionsForm';
 import { getLang } from '../../i18n';
 import { EndScreen } from '../../components/EndScreen';
 import { HangmanTable } from './HangmanTable';
-import { useTableHere } from '../../net/localPlay';
+import { SetupButton } from '../../marathon/SetupButton';
 
 /** The computer is the one who writes the word. */
 const IDS = ['cpu', 'tu'];
@@ -52,7 +52,6 @@ function newGame(options: GameOptions): HangmanState {
 
 function HangmanCpuGame({ options, onChange }: { options: GameOptions; onChange: () => void }) {
   // Leaving the page now loses the game: LocalPage asks first.
-  useTableHere();
   const [state, setState] = useState(() => newGame(options));
   const [score, setScore] = useState({ win: 0, loss: 0 });
   const view = useMemo(() => hangmanView(state, 'tu'), [state]);
@@ -104,9 +103,9 @@ function HangmanCpuGame({ options, onChange }: { options: GameOptions; onChange:
           </p>
         </EndScreen>
       )}
-      <button className="btn" onClick={onChange}>
+      <SetupButton onClick={onChange}>
         {t`Cambia opzioni`}
-      </button>
+      </SetupButton>
       <p className="hint">{t`Le partite contro il computer non assegnano punti in classifica.`}</p>
     </div>
   );
