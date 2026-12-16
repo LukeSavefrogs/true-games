@@ -1,6 +1,6 @@
 import { oca, ocaRoll, type OcaState } from '@veroplay/shared';
 import { describe, expect, it } from 'vitest';
-import { OCA_DICE_MS, OCA_JUMP_MS, OCA_MOVE_MS, OCA_STEP_MS } from './OcaBoard';
+import { OCA_DICE_MS, OCA_JUMP_MS, OCA_MOVE_MS, OCA_STEP_MS } from './timing';
 
 describe('oca animation timing', () => {
   it('lets every winning move finish before the end screen', () => {

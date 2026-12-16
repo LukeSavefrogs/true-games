@@ -2659,6 +2659,7 @@ msgstr "An unexpected error occurred. Try again, or go back to the list of games
 
 #: src/components/ErrorState.tsx
 #: src/components/RetryError.tsx
+#: src/games/lazyGame.tsx
 msgid "Riprova"
 msgstr "Try again"
 
@@ -2777,6 +2778,7 @@ msgstr "Progress towards level {next}"
 
 #: src/components/LoadingScreen.tsx
 #: src/components/Missions.tsx
+#: src/games/lazyGame.tsx
 #: src/pages/AccountPage.tsx
 #: src/pages/ChangelogPage.tsx
 msgid "Caricamento…"
@@ -6913,6 +6915,10 @@ msgstr "Player"
 #: src/games/kaboo/KabooTable.tsx
 msgid "Mano"
 msgstr "Hand"
+
+#: src/games/lazyGame.tsx
+msgid "Non è stato possibile caricare il gioco. Controlla la connessione."
+msgstr "The game couldn't be loaded. Check your connection."
 
 #: src/games/ludo/LudoBoard.tsx
 msgid "Pedina {n} {color}"

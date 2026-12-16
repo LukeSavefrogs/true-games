@@ -9,6 +9,7 @@ Juegos de cartas, de mesa y rompecabezas para jugar con amigos en línea, contra
 - [Jugar](docs/user/es/games.md): catálogo, modos de juego, revancha, maratón
 - [Puntos, niveles y misiones](docs/user/es/points.md)
 - [Cuenta y ajustes](docs/user/es/account.md): amigos, idioma, audio
+- [Novedades](CHANGELOG.es.md): qué cambió en cada versión
 
 ## Para desarrolladores
 
@@ -25,8 +26,6 @@ Abre http://localhost:5173. Solo necesitas Docker.
 - [Base de datos](docs/developer/es/database.md)
 - [Correos](docs/developer/es/emails.md)
 - [Despliegue y versiones](docs/developer/es/deploy.md)
-
-Qué cambió en cada versión: [CHANGELOG.es.md](CHANGELOG.es.md).
 
 ## Créditos
 

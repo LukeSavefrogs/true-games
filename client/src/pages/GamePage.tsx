@@ -9,6 +9,7 @@ import { ErrorState, GamesLink } from '../components/ErrorState';
 import { RulesButton } from '../components/RulesButton';
 import GameDie from '~icons/noto/game-die';
 import { findGame } from '../games';
+import { preloadGame } from '../games/lazyGame';
 import { getLang, tError, tr } from '../i18n';
 import { useAccount } from '../net/account';
 import { leaveIdleRoom } from '../net/activeGame';
@@ -37,6 +38,10 @@ export function GamePage() {
   const [busy, setBusy] = useState(false);
 
   useEffect(leaveIdleRoom, []);
+  // Fetch the game's screens while the player reads the page.
+  useEffect(() => {
+    if (game) preloadGame(game);
+  }, [game]);
 
   if (!game) {
     return (

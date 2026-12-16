@@ -23,6 +23,8 @@ y este proyecto sigue el [Versionado Semántico](https://semver.org/lang/es/spec
 
 ### Cambiado
 
+- **Inicio más rápido**: el sitio se abre antes, porque cada juego se
+  descarga solo cuando lo abres.
 - **Pantallas de ordenador**: el catálogo, las páginas de los juegos y los
   tableros aprovechan más la pantalla. El catálogo muestra más juegos por
   fila, la página de un juego pone la imagen junto a las formas de jugar y
@@ -40,6 +42,9 @@ y este proyecto sigue el [Versionado Semántico](https://semver.org/lang/es/spec
 
 - **Barra superior**: el icono de la Clasificación muestra su nombre al
   pasar por encima, como los iconos del sonido y del perfil.
+- **Partidas online**: el botón atrás del móvil o del navegador ahora
+  pregunta antes de salir de una partida en curso, como ya pasaba en las
+  partidas en el dispositivo.
 
 ## [0.6.0] - 2026-12-16
 

@@ -23,6 +23,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Changed
 
+- **Faster start**: the site opens sooner, because each game downloads
+  only when you open it.
 - **Computer screens**: the game catalogue, game pages and tables use more
   of the screen. The catalogue shows more games per row, a game's page
   puts the picture beside the ways to play, and boards (Chess, Italian
@@ -38,6 +40,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 - **Top bar**: the Leaderboard icon shows its name when you hover over
   it, like the sound and profile icons.
+- **Online games**: the phone's or browser's back button now asks before
+  leaving a game in progress, as it already did in games on this device.
 
 ## [0.6.0] - 2026-12-16
 
