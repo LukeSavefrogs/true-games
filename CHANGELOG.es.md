@@ -69,12 +69,12 @@ y este proyecto sigue el [Versionado Semántico](https://semver.org/lang/es/spec
 
 ### Añadido
 
-- **Gioco del 15** (rompecabezas del 15): un nuevo rompecabezas para
-  un jugador con fichas pastel en una bandeja de madera. Toca, arrastra o
-  desliza las fichas (o usa las flechas) para volver a ordenarlas del 1 al
-  15; cada mezcla se puede resolver. Tiempo y movimientos a la vista, tus
-  récords, la partida guardada para retomar y misiones en solitario, como
-  resolverlo en 80 movimientos o en menos de un minuto.
+- **Rompecabezas del 15**: un nuevo rompecabezas para un jugador con
+  fichas pastel en una bandeja de madera. Toca, arrastra o desliza las
+  fichas (o usa las flechas) para volver a ordenarlas del 1 al 15; cada
+  mezcla se puede resolver. Tiempo y movimientos a la vista, tus
+  récords, la partida guardada para retomar y misiones en solitario,
+  como resolverlo en 80 movimientos o en menos de un minuto.
 
 ## [0.4.1] - 2026-12-15
 
@@ -97,12 +97,12 @@ y este proyecto sigue el [Versionado Semántico](https://semver.org/lang/es/spec
 
 ### Añadido
 
-- **Scacchi** (ajedrez): online, en el mismo dispositivo o contra el
-  ordenador (tres niveles, sin puntos), con todas las reglas, relojes
-  Bullet, Blitz o Rápidas y la sugerencia opcional de jugadas válidas.
-- **Gioco dell'Oca** (el Juego de la Oca): de 2 a 4 jugadores online o
-  en un dispositivo, o 1 contra 1 contra el ordenador, en carrera hacia
-  la casilla 63 entre ocas, escaleras, pozo, cárcel y calavera.
+- **Ajedrez**: online, en el mismo dispositivo o contra el ordenador
+  (tres niveles, sin puntos), con todas las reglas, relojes Bullet,
+  Blitz o Rápidas y la sugerencia opcional de jugadas válidas.
+- **Juego de la Oca**: de 2 a 4 jugadores online o en un dispositivo, o
+  1 contra 1 contra el ordenador, en carrera hacia la casilla 63 entre
+  ocas, escaleras, pozo, cárcel y calavera.
 - **Sudoku 1 contra 1 online**: dos jugadores rellenan la misma cuadrícula
   a la vez, cada casilla es para quien la encuentra primero y gana quien
   encuentra más; 5 errores cada uno, y la partida da puntos como toda
@@ -151,15 +151,15 @@ y este proyecto sigue el [Versionado Semántico](https://semver.org/lang/es/spec
 - **Misiones más difíciles**: misiones para un jugador ligadas a un nivel
   de dificultad, con recompensas mayores; las partidas a un nivel inferior
   no cuentan.
-- **Dama Italiana** (damas italianas): online, en el mismo dispositivo o
-  contra el ordenador, con captura obligatoria u opcional y límite de
-  tiempo opcional.
+- **Damas italianas**: online, en el mismo dispositivo o contra el
+  ordenador, con captura obligatoria u opcional y límite de tiempo
+  opcional.
 - **Maratón**: una serie al mejor de 3 o de 5 juegos distintos entre dos
   jugadores, elegidos por turnos con sus reglas, en el mismo dispositivo o
   en línea, con una bonificación para quien gana.
-- **Solitario Sfida**: una carrera de Klondike para dos con el mismo mazo,
-  online o contra el ordenador. También se juega solo, robando 1 o 3
-  cartas, con misiones propias.
+- **Solitario Desafío**: una carrera de Klondike para dos con el mismo
+  mazo, online o contra el ordenador. También se juega solo, robando
+  1 o 3 cartas, con misiones propias.
 - **Aspectos de Snake**: diez aspectos para la serpiente, cada uno
   desbloqueado por una misión propia de Snake (sin puntos), que se eligen
   con el nuevo botón «Aspectos».
@@ -175,9 +175,9 @@ y este proyecto sigue el [Versionado Semántico](https://semver.org/lang/es/spec
 - **Sonido**: efectos para botones, turnos y los movimientos de cada
   juego, más música opcional. Se ajustan en la sección «Audio» del perfil
   o se silencian desde la barra superior.
-- **Misiones para un jugador**: de Snake, Sudoku y Solitario Sfida, en una
-  nueva pestaña del perfil, dan puntos extra. Las partidas sin conexión
-  cuentan en cuanto vuelves a estar online.
+- **Misiones para un jugador**: de Snake, Sudoku y Solitario Desafío, en
+  una nueva pestaña del perfil, dan puntos extra. Las partidas sin
+  conexión cuentan en cuanto vuelves a estar online.
 - **Versión de la app**: junto a "Novedades" en el menú del avatar y en la
   página "Novedades".
 
