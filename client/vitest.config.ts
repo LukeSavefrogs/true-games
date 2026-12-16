@@ -10,6 +10,8 @@ export default defineProject({
     // Noto Emoji imported by the games (e.g. Snake's fruits).
     Icons({ compiler: 'jsx', jsx: 'react' }),
   ],
+  // Defined by vite.config.ts in the app.
+  define: { __APP_VERSION__: JSON.stringify('test') },
   test: {
     name: 'client',
     include: ['src/**/*.test.ts', 'vite/**/*.test.ts'],
