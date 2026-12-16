@@ -26,7 +26,8 @@ export function useBackGuard(on: boolean, path: string, onBack: () => void) {
     return () => removeEventListener('popstate', onPop);
   }, [on, path]);
   // Once the game is over, the extra entry would only make "back" do nothing once.
-  const was = useRef(on);
+  // Also on arrival: back from a page left mid-game, or a reload, lands on that entry.
+  const was = useRef(true);
   useEffect(() => {
     if (was.current && !on && guarded()) history.back();
     was.current = on;
