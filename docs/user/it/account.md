@@ -1,0 +1,34 @@
+# Account e impostazioni
+
+## Account
+
+Puoi giocare senza account, come ospite. Con un account compari in classifica, ritrovi i tuoi punti su ogni dispositivo e puoi aggiungere amici.
+
+Tocca **Accedi** per registrarti con nome utente, email e password. I punti fatti come ospite su quel dispositivo passano al nuovo account.
+
+- **Password dimenticata?**: ti mandiamo per email un link, valido 30 minuti. Scegliendo la nuova password esci da tutti gli altri dispositivi.
+- Dopo la registrazione, conferma l'email con il link che ti mandiamo. Puoi giocare lo stesso.
+- Puoi cambiare il nome utente dal profilo, se il nuovo è libero.
+
+## Amici
+
+Apri **Amici** per cercare i giocatori per nome e mandare richieste. Vedi se i tuoi amici sono online o in partita.
+
+- **Invita / Sfida**: scegli un gioco e le regole; il tuo amico riceve un invito.
+- In una stanza, **Invita amici** chiama altri amici. Nei giochi a squadre puoi metterli nella tua squadra.
+
+## Lingua
+
+Il sito è in italiano, inglese e spagnolo. Cambia lingua dal menu sotto il tuo avatar o dal profilo. Con un account, la scelta ti segue su ogni dispositivo.
+
+## Audio
+
+Regola effetti sonori e musica, ognuno con il suo volume, nel profilo, in **Audio**. L'altoparlante nella barra in alto toglie tutto l'audio. All'inizio la musica è spenta.
+
+## Installare l'app
+
+La pagina iniziale propone di installare l'app. Su iPhone e iPad spiega come farlo dal menu Condividi. L'app installata si aggiorna da sola, mai durante una partita.
+
+## Novità
+
+La pagina **Novità**, nel menu sotto il tuo avatar, elenca le modifiche di ogni versione.

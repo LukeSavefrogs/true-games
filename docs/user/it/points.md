@@ -1,0 +1,42 @@
+# Punti, livelli e missioni
+
+Solo le partite online danno punti. I giochi in singolo contano per le loro missioni.
+
+## Punti
+
+Più dura la partita, più punti:
+
+| Risultato | Partita di 1 minuto | Partita di 30 minuti o più |
+| --- | --- | --- |
+| Vittoria | 2 | 50 |
+| Pareggio | 1 | 25 |
+| Sconfitta | 0 | 10 |
+
+Se nessuno muove per 2 minuti, il tempo smette di contare fino alla mossa successiva.
+
+## Livelli, titoli e cornici
+
+I punti fanno salire di livello. Il livello 2 chiede 25 punti, il 5 ne chiede 400, il 10 ne chiede 2025.
+
+I livelli 5, 10, 25, 50, 100, 250, 500, 1000, 2500 e 5000 sbloccano ciascuno un titolo e una cornice per l'avatar. Scegli quali usare nel profilo, in **Titoli e cornici**. Gli altri li vedono in classifica e nelle stanze.
+
+## Missioni
+
+Apri il profilo, **Missioni**:
+
+- **Giornaliere**: tre missioni nuove ogni giorno, uguali per tutti.
+- **Traguardi**: vittorie, partite, tempo di gioco.
+- **Sfide a tempo**: vinci una partita in fretta.
+- **In singolo**: obiettivi per ogni gioco in singolo, alcuni a un certo livello.
+
+Ogni missione dà punti bonus. Le più difficili sbloccano anche un avatar.
+
+I giochi in singolo contano anche offline: vengono inviati appena torni online.
+
+## Avatar
+
+Scegli l'avatar nel profilo. Cinque sono liberi; gli altri si sbloccano giocando online, vincendo e completando missioni. Ogni avatar dice come sbloccarlo.
+
+## Classifica
+
+La **Classifica** mette in ordine i giocatori con un account, in generale o per gioco. La scheda **Amici** mostra solo te e i tuoi amici. La scheda **Record** mostra i migliori risultati in singolo, per gioco e livello.

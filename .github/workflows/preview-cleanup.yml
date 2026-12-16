@@ -10,7 +10,7 @@ name: Preview cleanup
 # GITHUB_TOKEN can delete deployments but not environments: that takes the
 # PREVIEW_CLEANUP_TOKEN secret, a fine-grained token with Administration
 # and Deployments (read and write) on this repository. Without it the
-# environments stay, with a warning (see docs/en/preview-cleanup.md).
+# environments stay, with a warning (see docs/developer/en/deploy.md).
 on:
   # Not pull_request_target: GitHub blocks it in public repositories since
   # 2026-12-02 (startup_failure). PRs from forks or Dependabot get no secret
@@ -114,7 +114,7 @@ jobs:
             if (!admin) {
               if (environments.size) {
                 core.warning(`${deleted} deployments deleted, but ${environments.size} environments kept: `
-                  + 'add the PREVIEW_CLEANUP_TOKEN secret to delete them (see docs/en/preview-cleanup.md)');
+                  + 'add the PREVIEW_CLEANUP_TOKEN secret to delete them (see docs/developer/en/deploy.md)');
               }
               return;
             }
