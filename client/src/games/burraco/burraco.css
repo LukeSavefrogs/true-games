@@ -23,6 +23,15 @@
 @keyframes bu-turn-glow {
   50% { box-shadow: 0 0 22px color-mix(in srgb, var(--team) 50%, transparent); }
 }
+.bu-count {
+  display: inline-flex; align-items: center; gap: 0.3rem; padding: 0.05rem 0.45rem; border-radius: 999px;
+  background: var(--card); color: var(--muted); font-size: 0.78rem; font-variant-numeric: tabular-nums;
+}
+/* A tiny card back before the number of cards in hand. */
+.bu-count::before {
+  content: ''; width: 0.55rem; height: 0.78rem; border-radius: 2px; flex: none;
+  background: linear-gradient(135deg, var(--rose), var(--lavender) 55%, var(--mint)); box-shadow: 0 0 0 1px color-mix(in srgb, var(--text) 25%, transparent);
+}
 .bu-turn-pill {
   display: inline-flex; align-items: center; gap: 0.25rem; margin-left: auto; padding: 0.1rem 0.55rem; border-radius: 999px;
   background: var(--team); color: var(--on-accent); font-weight: 700; font-size: 0.78rem;

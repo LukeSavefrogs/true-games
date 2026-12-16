@@ -260,6 +260,11 @@ export function BurracoTable({ view: v, name, canAct, you, onMove, error, tick }
         <header className="bu-team-head">
           <b>{teamName(team)}</b>
           <span>{pointsOf(teamSeats(team))}</span>
+          {teamSeats(team).map((seat, _, all) => (
+            <span key={seat} className="bu-count" title={t`Carte in mano di ${ph({ name: who(seat) })}`}>
+              {all.length > 1 ? t`${ph({ name: who(seat) })}: ${ph({ n: v.handCounts[seat] })}` : plural(v.handCounts[seat], { one: '# carta', other: '# carte' })}
+            </span>
+          ))}
           {inTurn && (
             <span className="bu-turn-pill">
               <Hourglass size={13} /> {isYou(v.turn) ? t`Tocca a te` : teamSeats(team).length > 1 ? t`Tocca a ${ph({ name: who(v.turn) })}` : t`Di turno`}
