@@ -6,6 +6,7 @@ import { Link } from 'react-router';
 import { Avatar } from '../components/Avatar';
 import { LevelBadge } from '../components/Level';
 import { PlayerTitle } from '../components/PlayerTitle';
+import { RetryError } from '../components/RetryError';
 import { findGame } from '../games';
 import { formatRecord, RECORD_COLUMNS, RECORD_HINTS, SOLO_LEVEL_NAMES } from '../games/soloRecords';
 import { locale, tError, tr } from '../i18n';
@@ -31,6 +32,7 @@ export function RecordsBoard() {
   const [rows, setRows] = useState<RecordRow[] | null>(null);
   const [mine, setMine] = useState<MyRecord | null>(null);
   const [error, setError] = useState<string | null>(null);
+  const [attempt, setAttempt] = useState(0);
   const levels = SOLO_RULES[gameId].levels;
   const byTime = SOLO_RULES[gameId].record === 'time';
 
@@ -46,7 +48,7 @@ export function RecordsBoard() {
     return () => {
       alive = false;
     };
-  }, [gameId, level, friends, account]);
+  }, [gameId, level, friends, account, attempt]);
 
   const pickGame = (id: SoloResultGameId) => {
     setGameId(id);
@@ -87,7 +89,7 @@ export function RecordsBoard() {
           <button className={friends ? 'active' : ''} aria-pressed={friends} onClick={() => setFriends(true)}>{t`Amici`}</button>
         </div>
       </div>
-      {error && <p className="error">{error}</p>}
+      {error && <RetryError error={error} onRetry={() => setAttempt((n) => n + 1)} />}
 
       {rows && (
         <section className="card records-mine">

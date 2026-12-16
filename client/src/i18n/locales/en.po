@@ -2553,6 +2553,7 @@ msgid "Si è verificato un errore imprevisto. Riprova, o torna alla lista dei gi
 msgstr "An unexpected error occurred. Try again, or go back to the list of games."
 
 #: src/components/ErrorState.tsx
+#: src/components/RetryError.tsx
 msgid "Riprova"
 msgstr "Try again"
 
@@ -2629,6 +2630,7 @@ msgid "QR code per {url}"
 msgstr "QR code for {url}"
 
 #: src/components/LeaveGameDialog.tsx
+#: src/marathon/SetupButton.tsx
 msgid "Abbandonare la partita?"
 msgstr "Leave the game?"
 
@@ -4782,6 +4784,7 @@ msgstr "Offer a draw"
 
 #: src/games/chess/ChessTable.tsx
 #: src/games/solitaire/SolitaireSolo.tsx
+#: src/marathon/SetupButton.tsx
 msgid "Abbandona"
 msgstr "Give up"
 
@@ -8645,6 +8648,11 @@ msgstr "{total, plural, one {# point from the marathon's games} other {# points 
 #: src/marathon/MarathonRoom.tsx
 msgid "Niente bonus: le partite sono state troppo brevi (in media meno di un minuto)."
 msgstr "No bonus: the games were too short (under a minute on average)."
+
+#: src/marathon/SetupButton.tsx
+#: src/pages/LocalPage.tsx
+msgid "La partita in corso andrà persa."
+msgstr "The game in progress will be lost."
 
 #: src/net/account.ts
 #: src/net/socket.ts

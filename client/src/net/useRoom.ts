@@ -1,7 +1,7 @@
 import type { Ack, GameOptions, PlayerId, Reaction, RoomView } from '@veroplay/shared';
 import { useCallback, useEffect, useState } from 'react';
 import { tError } from '../i18n';
-import { request, socket } from './socket';
+import { connectOnce, request, socket } from './socket';
 import { getSeated, saveSeated } from './storage';
 import { useReactions } from './useReactions';
 
@@ -69,7 +69,7 @@ export function useRoom(code: string, name: string) {
     socket.on('disconnect', onDisconnect);
     socket.on('server:restarting', onRestarting);
     if (socket.connected) join();
-    else socket.connect();
+    else connectOnce();
 
     return () => {
       clearTimeout(retry);

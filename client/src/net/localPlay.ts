@@ -1,4 +1,4 @@
-import { useEffect } from 'react';
+import { useEffect, useSyncExternalStore } from 'react';
 import { socket } from './socket';
 
 /**
@@ -11,6 +11,9 @@ import { socket } from './socket';
 let pages = 0;
 let ended = 0;
 let sent: boolean | null = null;
+/** Tables of a game in progress on screen (a setup menu doesn't count). */
+let tables = 0;
+const listeners = new Set<() => void>();
 
 const visible = () => typeof document === 'undefined' || document.visibilityState !== 'hidden';
 const playing = () => pages > 0 && ended === 0 && visible();
@@ -31,11 +34,15 @@ if (typeof document !== 'undefined') document.addEventListener('visibilitychange
 
 /** Adds one to a counter; the returned function takes it back. */
 function count(add: (n: number) => void): () => void {
+  const changed = () => {
+    send();
+    for (const l of listeners) l();
+  };
   add(1);
-  send();
+  changed();
   return () => {
     add(-1);
-    send();
+    changed();
   };
 }
 
@@ -50,3 +57,20 @@ export const usePlayingHere = () => useEffect(startPlaying, []);
 
 /** An end screen is showing: the game is over (until a rematch). */
 export const useGameOverHere = () => useEffect(showGameOver, []);
+
+/** A game is being played on this page: its table is on screen and it isn't over. */
+export const isMidGame = () => tables > 0 && ended === 0;
+
+/** The table of a game in progress is on screen (not its setup menu), until the returned function is called. */
+export const showTable = () => count((n) => void (tables += n));
+
+/** The table of a game in progress is on screen: leaving the page would lose it. */
+export const useTableHere = () => useEffect(showTable, []);
+
+const subscribe = (l: () => void) => {
+  listeners.add(l);
+  return () => void listeners.delete(l);
+};
+
+/** Whether leaving the page now would throw away a game in progress. */
+export const useMidGame = () => useSyncExternalStore(subscribe, isMidGame);

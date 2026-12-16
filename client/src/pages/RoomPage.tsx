@@ -2,9 +2,10 @@ import { Trans } from '@lingui/react/macro';
 import { t, plural, ph } from '@lingui/core/macro';
 import { getGame } from '@veroplay/shared';
 import { ArrowLeft, Check, Crown, Eye, LogOut, Share2, Trophy, Tv } from 'lucide-react';
-import { useEffect, useRef, useState, type FormEvent, type ReactNode } from 'react';
+import { useEffect, useState, type FormEvent, type ReactNode } from 'react';
 import { Link, useNavigate, useParams } from 'react-router';
 import { Avatar } from '../components/Avatar';
+import { useBackGuard } from '../components/backGuard';
 import { PlayerTitle } from '../components/PlayerTitle';
 import { GameOptionsForm } from '../components/GameOptionsForm';
 import { LeaveGameDialog } from '../components/LeaveGameDialog';
@@ -62,7 +63,7 @@ function Room({ code, name, changeName }: { code: string; name: string; changeNa
   }, [playing, settled, code, gameId, me]);
   // Going back (or "Esci") asks first, while the game is on.
   const [confirmLeave, setConfirmLeave] = useState(false);
-  useBackGuard(playing, code, () => setConfirmLeave(true));
+  useBackGuard(playing, `/room/${code}`, () => setConfirmLeave(true));
   // The game ended meanwhile: don't ask again at the rematch.
   useEffect(() => {
     if (!playing) setConfirmLeave(false);
@@ -286,38 +287,6 @@ function Room({ code, name, changeName }: { code: string; name: string; changeNa
       <LeaveGameDialog open={confirmLeave && playing} onLeave={exit} onStay={() => setConfirmLeave(false)} />
     </>
   );
-}
-
-/** Marks the history entries this page adds to catch "back". */
-const GUARD = 'veroplay:back-guard';
-const guarded = () => !!(history.state as Record<string, unknown> | null)?.[GUARD];
-const pushGuard = () => history.pushState({ ...(history.state as object | null), [GUARD]: true }, '');
-
-/**
- * While `on`, the browser's back button calls `onBack` instead of leaving
- * the page: an extra history entry for the same page takes the first "back".
- */
-function useBackGuard(on: boolean, code: string, onBack: () => void) {
-  const callback = useRef(onBack);
-  callback.current = onBack;
-  useEffect(() => {
-    if (!on) return;
-    if (!guarded()) pushGuard();
-    const onPop = () => {
-      // Forward onto the guard, or a jump of several entries away from the room.
-      if (guarded() || location.pathname.toUpperCase() !== `/ROOM/${code}`) return;
-      pushGuard();
-      callback.current();
-    };
-    addEventListener('popstate', onPop);
-    return () => removeEventListener('popstate', onPop);
-  }, [on, code]);
-  // Once the game is over, the extra entry would only make "back" do nothing once.
-  const was = useRef(on);
-  useEffect(() => {
-    if (was.current && !on && guarded()) history.back();
-    was.current = on;
-  }, [on]);
 }
 
 /** Joins another room, for when the code didn't match one. */

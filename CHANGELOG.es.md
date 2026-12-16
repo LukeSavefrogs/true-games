@@ -24,14 +24,18 @@ y este proyecto sigue el [Versionado Semántico](https://semver.org/lang/es/spec
 
 ### Cambiado
 
+- **Partidas en el dispositivo**: salir de una partida en curso (la
+  flecha, el botón atrás del navegador o "Cambiar rivales o reglas")
+  pide confirmación primero, para no perder por error una partida contra
+  el ordenador o en la misma pantalla.
 - **Pequeños arreglos en todo el sitio**: las etiquetas de las pestañas
   conservan sus mayúsculas ("Gioco del 15", no "Gioco Del 15"); la
   pestaña de récords muestra un solo mensaje cuando está vacía; en el
   móvil los juegos de la clasificación quedan en una fila para deslizar;
   las estadísticas personales añaden el porcentaje de victorias; las
   ilustraciones de los juegos son algo menos brillantes en el tema oscuro;
-  los ajustes de audio caben en una línea; un código de sala no encontrado
-  explica por qué y deja escribir otro.
+  los nombres de los ajustes de audio ya no se parten; un código de sala
+  no encontrado explica por qué y deja escribir otro.
 
 - **Revancha**: online la revancha la tienen que pedir todos los
   jugadores, y la pantalla de fin de partida muestra quién ya la ha pedido
@@ -42,6 +46,10 @@ y este proyecto sigue el [Versionado Semántico](https://semver.org/lang/es/spec
   bloqueada.
 
 ### Corregido
+
+- **Clasificación**: abierta directamente (enlace o recarga), ya no dice
+  "Servidor no disponible" con el servidor activo; si la carga falla,
+  el botón "Reintentar" lo intenta de nuevo.
 
 - **Tema claro**: con el "Tema oscuro" para sitios de Chrome activado
   (Android), los dados y otros detalles claros ya no se vuelven oscuros e

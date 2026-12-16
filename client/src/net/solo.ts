@@ -1,5 +1,5 @@
 import { SOLO_BATCH, type SoloResult } from '@veroplay/shared';
-import { socket } from './socket';
+import { connectOnce, socket } from './socket';
 import { getName, getToken } from './storage';
 
 /*
@@ -95,7 +95,7 @@ export function reportSolo(result: Omit<SoloResult, 'id'>) {
   writePending([...readPending(), { ...result, id: randomId(), token: getToken() }]);
   // A send in progress picks it up in its next batch.
   if (socket.connected) void flush();
-  else socket.connect();
+  else connectOnce();
 }
 
 socket.on('connect', () => void flush());
