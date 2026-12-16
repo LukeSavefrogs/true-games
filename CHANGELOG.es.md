@@ -9,6 +9,12 @@ y este proyecto sigue el [Versionado Semántico](https://semver.org/lang/es/spec
 
 ## [Unreleased]
 
+### Añadido
+
+- **Notificaciones**: actívalas en el perfil para recibir invitaciones a
+  jugar y solicitudes de amistad incluso con la app cerrada. Así tus
+  amigos pueden invitarte aunque estés desconectado.
+
 ### Cambiado
 
 - **Pantallas de ordenador**: el catálogo, las páginas de los juegos y los

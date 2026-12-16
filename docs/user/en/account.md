@@ -17,6 +17,12 @@ Open **Friends** to search players by name and send requests. You see whether yo
 - **Invite / Challenge**: pick a game and its rules; your friend gets an invite.
 - In a room, **Invite friends** calls more friends. In team games you can put them on your team.
 
+## Notifications
+
+In the profile, under **Notifications**, turn on **Notifications on this device** to get game invitations and friend requests even with the app closed. Turn them on on each device you use. Friends can then invite you even when you're offline.
+
+On iPhone and iPad, first add the app to the Home Screen, then turn them on from the app.
+
 ## Language
 
 The site is in Italian, English and Spanish. Change it from the menu under your avatar or from the profile. With an account, the choice follows you on every device.

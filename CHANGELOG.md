@@ -9,6 +9,12 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Added
+
+- **Notifications**: turn them on in the profile to get game invitations
+  and friend requests even with the app closed. Friends can then invite
+  you even when you're offline.
+
 ### Changed
 
 - **Computer screens**: the game catalogue, game pages and tables use more

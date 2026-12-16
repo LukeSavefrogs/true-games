@@ -9,6 +9,12 @@ e questo progetto segue il [Versionamento Semantico](https://semver.org/lang/it/
 
 ## [Unreleased]
 
+### Aggiunto
+
+- **Notifiche**: attivale nel profilo per ricevere inviti a giocare e
+  richieste di amicizia anche con l'app chiusa. Così gli amici possono
+  invitarti anche quando sei offline.
+
 ### Modificato
 
 - **Schermi del computer**: il catalogo, le pagine dei giochi e i tavoli
