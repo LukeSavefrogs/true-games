@@ -17,6 +17,9 @@ y este proyecto sigue el [Versionado Semántico](https://semver.org/lang/es/spec
 - **Notificaciones**: actívalas en el perfil para recibir invitaciones a
   jugar y solicitudes de amistad incluso con la app cerrada, y elige
   cuáles quieres. Así tus amigos pueden invitarte aunque estés desconectado.
+- **Partidas en el dispositivo**: al recargar la página, una partida
+  contra el ordenador o con amigos en la misma pantalla ya no se pierde:
+  sigue donde la dejaste.
 
 ### Cambiado
 

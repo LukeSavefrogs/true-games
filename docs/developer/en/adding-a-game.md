@@ -29,6 +29,8 @@ The `TurnBasedGame` interface covers all of these. Look at the example game to s
 
 Show the time left with `TimerChip` and `useCountdown` (`client/src/components/TimerChip.tsx`). A game can add a **Details** button to the end screen with `useEndDetails` (`client/src/components/endDetails.ts`), e.g. for the points of the last hand.
 
+In the local modes, keep the game's state (setup choices, the game, the score) with `useSaved` instead of `useState`, and wrap the table in `<SaveScope name="game">` (`client/src/games/saveLocal.tsx`). A reload then brings the game back; leaving the page forgets it.
+
 ## Single-player games
 
 Single-player games (Snake, 2048, Gioco del 15) run only on the device: no rooms and no points, only their own missions.

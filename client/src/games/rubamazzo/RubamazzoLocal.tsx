@@ -3,6 +3,7 @@ import { defaultOptions, rubamazzo, rubamazzoCpuMove, type GameOptions, type Pla
 import { Hand } from 'lucide-react';
 import { useEffect, useState } from 'react';
 import type { LocalMode } from '..';
+import { SaveScope, useSaved } from '../saveLocal';
 import { useMarathon } from '../../marathon/context';
 import { SetupButton } from '../../marathon/SetupButton';
 import { LocalEnd } from '../../components/EndScreen';
@@ -21,8 +22,8 @@ export function RubamazzoLocal({ mode }: { mode: LocalMode }) {
   const options = vsCpu ? [1, 2, 3] : [2, 3, 4];
   // In a marathon: two players, straight to the game.
   const marathon = useMarathon();
-  const [count, setCount] = useState<number | null>(marathon ? 2 : null);
-  const [rules, setRules] = useState<GameOptions>(() => defaultOptions(rubamazzo.options));
+  const [count, setCount] = useSaved<number | null>('count', marathon ? 2 : null);
+  const [rules, setRules] = useSaved<GameOptions>('rules', () => defaultOptions(rubamazzo.options));
 
   if (count === null) {
     return (
@@ -48,7 +49,11 @@ export function RubamazzoLocal({ mode }: { mode: LocalMode }) {
   const ids = vsCpu
     ? ['tu', ...Array.from({ length: count }, (_, i) => `cpu${i + 1}`)]
     : (marathon?.seats ?? Array.from({ length: count }, (_, i) => `p${i + 1}`));
-  return <RubamazzoLocalGame key={ids.join()} ids={ids} rules={rules} vsCpu={vsCpu} onChange={() => setCount(null)} />;
+  return (
+    <SaveScope key={ids.join()} name="game">
+      <RubamazzoLocalGame ids={ids} rules={rules} vsCpu={vsCpu} onChange={() => setCount(null)} />
+    </SaveScope>
+  );
 }
 
 interface GameProps {
@@ -59,9 +64,9 @@ interface GameProps {
 }
 
 function RubamazzoLocalGame({ ids, rules, vsCpu, onChange }: GameProps) {
-  const [round, setRound] = useState(0);
-  const [state, setState] = useState<RubamazzoState>(() => rubamazzo.setup(ids, rules));
-  const [score, setScore] = useState<Record<string, number>>({});
+  const [round, setRound] = useSaved('round', 0);
+  const [state, setState] = useSaved<RubamazzoState>('state', () => rubamazzo.setup(ids, rules));
+  const [score, setScore] = useSaved<Record<string, number>>('score', {});
   /** On the same device: whose hand is currently revealed. */
   const [revealed, setRevealed] = useState<PlayerId | null>(null);
 

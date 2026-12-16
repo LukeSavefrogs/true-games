@@ -2,8 +2,9 @@ import type { MessageDescriptor } from '@lingui/core';
 import { t, ph, msg } from '@lingui/core/macro';
 import { tris, trisCpuMove, type Mark, type PlayerId, type TrisState } from '@veroplay/shared';
 import { PartyPopper } from 'lucide-react';
-import { useEffect, useState, type ReactNode } from 'react';
+import { useEffect, type ReactNode } from 'react';
 import type { LocalMode } from '..';
+import { useSaved } from '../saveLocal';
 import { useMarathon } from '../../marathon/context';
 import { LocalEnd } from '../../components/EndScreen';
 import { TurnBanner } from '../../components/TurnBanner';
@@ -22,10 +23,10 @@ export function TrisLocal({ mode }: { mode: LocalMode }) {
     ? { tu: t`Tu`, cpu: 'CPU' }
     : { p1: t`Giocatore ${ph({ n: 1 })}`, p2: t`Giocatore ${ph({ n: 2 })}` };
 
-  const [difficulty, setDifficulty] = useState<Difficulty>('media');
-  const [round, setRound] = useState(0);
-  const [state, setState] = useState<TrisState>(() => tris.setup(ids));
-  const [score, setScore] = useState<Record<string, number>>({});
+  const [difficulty, setDifficulty] = useSaved<Difficulty>('difficulty', 'media');
+  const [round, setRound] = useSaved('round', 0);
+  const [state, setState] = useSaved<TrisState>('state', () => tris.setup(ids));
+  const [score, setScore] = useSaved<Record<string, number>>('score', {});
 
   const result = tris.result(state);
   const current = tris.currentPlayer(state);

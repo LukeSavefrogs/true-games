@@ -15,6 +15,7 @@ import {
 } from '@veroplay/shared';
 import { useEffect, useState } from 'react';
 import type { LocalMode } from '..';
+import { SaveScope, useSaved } from '../saveLocal';
 import { CPU_DELAY_MS, useTurnGap } from '../../components/cards/turnGap';
 import { LocalEnd } from '../../components/EndScreen';
 import { GameOptionsForm } from '../../components/GameOptionsForm';
@@ -23,9 +24,9 @@ import { DominoTable, sideColor, sideName, SummaryDialog, useSummary } from './D
 
 /** Against the computer only: the hands are secret, so there is no game on one device. */
 export function DominoLocal(_: { mode: LocalMode }) {
-  const [count, setCount] = useState<2 | 4>(2);
-  const [rules, setRules] = useState<GameOptions>(() => ({ ...dominoOptions() }));
-  const [playing, setPlaying] = useState(false);
+  const [count, setCount] = useSaved<2 | 4>('count', 2);
+  const [rules, setRules] = useSaved<GameOptions>('rules', () => ({ ...dominoOptions() }));
+  const [playing, setPlaying] = useSaved('playing', false);
 
   if (!playing) {
     // "In 4 giocatori" only matters at a table of four.
@@ -54,7 +55,11 @@ export function DominoLocal(_: { mode: LocalMode }) {
     );
   }
   const ids = ['tu', ...Array.from({ length: count - 1 }, (_, i) => `cpu${i + 1}`)];
-  return <DominoLocalGame key={ids.join()} ids={ids} rules={rules} onChange={() => setPlaying(false)} />;
+  return (
+    <SaveScope key={ids.join()} name="game">
+      <DominoLocalGame ids={ids} rules={rules} onChange={() => setPlaying(false)} />
+    </SaveScope>
+  );
 }
 
 /** The side doesn't change between games, even if the seat does. */
@@ -62,9 +67,9 @@ const sideKey = (s: DominoState, side: number) =>
   s.players.filter((_, i) => dominoSide(s, i) === side).sort().join();
 
 function DominoLocalGame({ ids, rules, onChange }: { ids: PlayerId[]; rules: GameOptions; onChange: () => void }) {
-  const [round, setRound] = useState(0);
-  const [state, setState] = useState<DominoState>(() => domino.setup(ids, rules));
-  const [wins, setWins] = useState<Record<string, number>>({});
+  const [round, setRound] = useSaved('round', 0);
+  const [state, setState] = useSaved<DominoState>('state', () => domino.setup(ids, rules));
+  const [wins, setWins] = useSaved<Record<string, number>>('wins', {});
   const [clock, setClock] = useState(0);
 
   const isCpu = (id: PlayerId) => id.startsWith('cpu');

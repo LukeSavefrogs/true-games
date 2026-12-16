@@ -3,6 +3,7 @@ import { scopa, SCOPA_OPTIONS, scopaCpuMove, scopaOptions, scopaOver, scopaCurre
 import { Hand } from 'lucide-react';
 import { useEffect, useState } from 'react';
 import type { LocalMode } from '..';
+import { SaveScope, useSaved } from '../saveLocal';
 import { useMarathon } from '../../marathon/context';
 import { SetupButton } from '../../marathon/SetupButton';
 import { LocalEnd } from '../../components/EndScreen';
@@ -23,8 +24,8 @@ export function ScopaLocal({ mode }: { mode: LocalMode }) {
   const vsCpu = mode === 'cpu';
   // In a marathon: two players, straight to the game.
   const marathon = useMarathon();
-  const [count, setCount] = useState<number | null>(marathon ? 2 : null);
-  const [rules, setRules] = useState<GameOptions>(() => scopaOptions());
+  const [count, setCount] = useSaved<number | null>('count', marathon ? 2 : null);
+  const [rules, setRules] = useSaved<GameOptions>('rules', () => scopaOptions());
 
   if (count === null) {
     const options = vsCpu
@@ -51,7 +52,11 @@ export function ScopaLocal({ mode }: { mode: LocalMode }) {
   const ids = vsCpu
     ? ['tu', ...Array.from({ length: count - 1 }, (_, i) => `cpu${i + 1}`)]
     : (marathon?.seats ?? Array.from({ length: count }, (_, i) => `p${i + 1}`));
-  return <ScopaLocalGame key={ids.join()} ids={ids} rules={rules} vsCpu={vsCpu} onChange={() => setCount(null)} />;
+  return (
+    <SaveScope key={ids.join()} name="game">
+      <ScopaLocalGame ids={ids} rules={rules} vsCpu={vsCpu} onChange={() => setCount(null)} />
+    </SaveScope>
+  );
 }
 
 interface GameProps {
@@ -62,11 +67,11 @@ interface GameProps {
 }
 
 function ScopaLocalGame({ ids, rules, vsCpu, onChange }: GameProps) {
-  const [round, setRound] = useState(0);
-  const [state, setState] = useState<ScopaState>(() => scopa.setup(ids, rules));
+  const [round, setRound] = useSaved('round', 0);
+  const [state, setState] = useSaved<ScopaState>('state', () => scopa.setup(ids, rules));
   /** Player the hand was shown to (device handoff). */
   const [revealed, setRevealed] = useState<PlayerId | null>(null);
-  const [wins, setWins] = useState<Record<string, number>>({});
+  const [wins, setWins] = useSaved<Record<string, number>>('wins', {});
 
   const isCpu = (id: PlayerId) => id.startsWith('cpu');
   const nameOf = (id: PlayerId) => {

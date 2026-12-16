@@ -12,8 +12,9 @@ import {
   type GameOptions,
   type PlayerId,
 } from '@veroplay/shared';
-import { useEffect, useMemo, useState } from 'react';
+import { useEffect, useMemo } from 'react';
 import type { LocalMode } from '..';
+import { SaveScope, useSaved } from '../saveLocal';
 import { LocalEnd } from '../../components/EndScreen';
 import { GameOptionsForm } from '../../components/GameOptionsForm';
 import { tr } from '../../i18n';
@@ -35,10 +36,10 @@ const DIFFICULTY_NAMES: Record<Difficulty, MessageDescriptor> = {
 };
 
 export function DamaLocal({ mode }: { mode: LocalMode }) {
-  const [options, setOptions] = useState<GameOptions>(() => defaultOptions(DAMA_OPTIONS));
-  const [difficulty, setDifficulty] = useState<Difficulty>('media');
+  const [options, setOptions] = useSaved<GameOptions>('options', () => defaultOptions(DAMA_OPTIONS));
+  const [difficulty, setDifficulty] = useSaved<Difficulty>('difficulty', 'media');
   // In a marathon: standard rules, straight to the game.
-  const [playing, setPlaying] = useState(!!useMarathon());
+  const [playing, setPlaying] = useSaved('playing', !!useMarathon());
   const vsCpu = mode === 'cpu';
 
   if (!playing) {
@@ -63,7 +64,11 @@ export function DamaLocal({ mode }: { mode: LocalMode }) {
       </div>
     );
   }
-  return <DamaGame vsCpu={vsCpu} options={options} difficulty={difficulty} onChange={() => setPlaying(false)} />;
+  return (
+    <SaveScope name="game">
+      <DamaGame vsCpu={vsCpu} options={options} difficulty={difficulty} onChange={() => setPlaying(false)} />
+    </SaveScope>
+  );
 }
 
 interface GameProps {
@@ -80,9 +85,9 @@ function DamaGame({ vsCpu, options, difficulty, onChange }: GameProps) {
     ? { tu: t`Tu`, cpu: 'CPU' }
     : { p1: t`Giocatore ${ph({ n: 1 })}`, p2: t`Giocatore ${ph({ n: 2 })}` };
 
-  const [round, setRound] = useState(0);
-  const [state, setState] = useState<DamaState>(() => dama.setup(ids, options));
-  const [score, setScore] = useState<Record<string, number>>({});
+  const [round, setRound] = useSaved('round', 0);
+  const [state, setState] = useSaved<DamaState>('state', () => dama.setup(ids, options));
+  const [score, setScore] = useSaved<Record<string, number>>('score', {});
   const view = useMemo(() => damaView(state), [state]);
   const result = dama.result(state);
   const current = dama.currentPlayer(state);

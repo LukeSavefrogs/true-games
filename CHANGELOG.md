@@ -17,6 +17,9 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - **Notifications**: turn them on in the profile to get game invitations
   and friend requests even with the app closed, and choose which ones you
   want. Friends can then invite you even when you're offline.
+- **Games on this device**: reloading the page no longer loses a game
+  against the computer or with friends on the same screen: it goes on
+  where you left it.
 
 ### Changed
 

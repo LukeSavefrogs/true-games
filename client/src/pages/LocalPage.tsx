@@ -8,6 +8,7 @@ import { LeaveGameDialog } from '../components/LeaveGameDialog';
 import { RulesButton } from '../components/RulesButton';
 import { SuspendedGuard } from '../components/SuspendedGuard';
 import { findGame, type LocalMode } from '../games';
+import { SaveScope } from '../games/saveLocal';
 import { isResumable } from '../games/suspended';
 import { tr } from '../i18n';
 import { useMidGame, usePlayingHere } from '../net/localPlay';
@@ -55,7 +56,10 @@ export function LocalPage() {
       ) : (
         // Playing another game ends the ones left halfway, once confirmed.
         <SuspendedGuard key={`${game.id}/${mode}`} onCancel={() => navigate(`/game/${game.id}`)}>
-          <game.Local mode={mode as LocalMode} />
+          {/* A reload brings the game back; leaving the page forgets it. */}
+          <SaveScope key={`${game.id}/${mode}`} name={`${game.id}/${mode}`} page>
+            <game.Local mode={mode as LocalMode} />
+          </SaveScope>
         </SuspendedGuard>
       )}
       <LeaveGameDialog
