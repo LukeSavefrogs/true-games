@@ -12,13 +12,14 @@ import {
   type Marathon,
 } from '@veroplay/shared';
 import { ArrowLeft, LayoutGrid, Play, RotateCcw } from 'lucide-react';
-import { useMemo, useState } from 'react';
+import { useEffect, useMemo, useState } from 'react';
 import { Link, useNavigate, useParams } from 'react-router';
 import { OutcomeTitle } from '../components/OutcomeTitle';
 import { RulesButton } from '../components/RulesButton';
 import { SuspendedGuard } from '../components/SuspendedGuard';
 import { ErrorState, GamesLink } from '../components/ErrorState';
 import { findGame, gameList } from '../games';
+import { preloadGame } from '../games/lazyGame';
 import GameDie from '~icons/noto/game-die';
 import { tr } from '../i18n';
 import { useGameOverHere, usePlayingHere } from '../net/localPlay';
@@ -64,6 +65,10 @@ function LocalMarathon({ length }: { length: 3 | 5 }) {
   const outcome = marathonOutcome(marathon);
   const next = marathonNext(marathon);
   const nextGame = findGame(next ?? undefined);
+  // Fetch the next game's screens while the players look at the score.
+  useEffect(() => {
+    if (nextGame) preloadGame(nextGame);
+  }, [nextGame]);
   const picker = marathonPicker(marathon, IDS);
 
   // Who starts alternates from game to game, as online.

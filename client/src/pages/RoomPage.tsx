@@ -18,6 +18,7 @@ import { ReactionBubble, ReactionPicker } from '../components/Reactions';
 import { RulesButton } from '../components/RulesButton';
 import { SuspendedGuard } from '../components/SuspendedGuard';
 import { findOnlineGame } from '../games';
+import { preloadGame } from '../games/lazyGame';
 import { listNames, tr } from '../i18n';
 import { MarathonBanner, MarathonEnd, MarathonLobby } from '../marathon/MarathonRoom';
 import { useAccount } from '../net/account';
@@ -61,6 +62,11 @@ function Room({ code, name, changeName }: { code: string; name: string; changeNa
     if (playing && gameId && me) setActiveGame({ code, gameId, me });
     else if (settled && currentActiveGame()?.code === code) setActiveGame(null);
   }, [playing, settled, code, gameId, me]);
+  // Fetch the game's screens while the room waits in the lobby.
+  useEffect(() => {
+    const game = findOnlineGame(gameId);
+    if (game) preloadGame(game);
+  }, [gameId]);
   // Going back (or "Esci") asks first, while the game is on.
   const [confirmLeave, setConfirmLeave] = useState(false);
   useBackGuard(playing, `/room/${code}`, () => setConfirmLeave(true));
