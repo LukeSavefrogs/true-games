@@ -9,18 +9,13 @@ y este proyecto sigue el [Versionado Semántico](https://semver.org/lang/es/spec
 
 ## [Unreleased]
 
+## [0.6.0] - 2026-12-16
+
 ### Añadido
 
-- **Burraco**: reglas italianas, 1 contra 1, 2 contra 2 o de a 3 (pozzetti
-  de 18 y 11: quien toma el de 18 juega solo contra los otros dos en
-  pareja, todos contra todos desde 1000 puntos), online o contra el
-  ordenador, a 1505 (clásica), 1005 (rápida) o 2005 puntos (larga), con
-  puntuación automática y tiempo por turno opcional. Online el ordenador
-  puede ocupar los puestos libres (sin puntos). Las cartas se arrastran
-  para ordenar la mano, bajar, añadir o descartar, y tocando los descartes
-  se descarta la carta elegida. El tablero de quien tiene el turno se
-  ilumina, las cartas vuelan a su sitio y la carta robada del mazo se ve
-  un momento en el centro.
+- **Burraco**: reglas italianas para 2, 3 o 4 jugadores (1 contra 1, solos
+  o en pareja), online o contra el ordenador, a 1005, 1505 o 2005 puntos,
+  con puntuación automática y cartas que se arrastran para bajar o descartar.
 - **Catálogo de juegos**: busca los juegos por título (incluso con algún
   error de escritura) y fíltralos por número de jugadores (1 para los
   juegos individuales, hasta 6).
@@ -41,7 +36,6 @@ y este proyecto sigue el [Versionado Semántico](https://semver.org/lang/es/spec
   ilustraciones de los juegos son algo menos brillantes en el tema oscuro;
   los nombres de los ajustes de audio ya no se parten; un código de sala
   no encontrado explica por qué y deja escribir otro.
-
 - **Revancha**: online la revancha la tienen que pedir todos los
   jugadores, y la pantalla de fin de partida muestra quién ya la ha pedido
   (tocando de nuevo se cancela). Luego se vuelve a la sala, donde el
@@ -55,11 +49,9 @@ y este proyecto sigue el [Versionado Semántico](https://semver.org/lang/es/spec
 - **Clasificación**: abierta directamente (enlace o recarga), ya no dice
   "Servidor no disponible" con el servidor activo; si la carga falla,
   el botón "Reintentar" lo intenta de nuevo.
-
 - **Tema claro**: con el "Tema oscuro" para sitios de Chrome activado
   (Android), los dados y otros detalles claros ya no se vuelven oscuros e
   ilegibles: la app mantiene el tema elegido en el menú.
-
 - **Rubamazzo**: la mesa siempre tiene espacio para dos filas de cartas,
   así que ya no crece cuando llega la quinta carta; una sola fila queda en
   el centro.
@@ -335,7 +327,8 @@ y este proyecto sigue el [Versionado Semántico](https://semver.org/lang/es/spec
 - **Scopa**: sus cartas ya no usan los estilos de las cartas de Scartino.
 - **Rubamazzo**: el diseño ya no salta cuando la mano o la mesa se vacían.
 
-[unreleased]: https://github.com/LukeSavefrogs/true-games/compare/v0.5.0...HEAD
+[unreleased]: https://github.com/LukeSavefrogs/true-games/compare/v0.6.0...HEAD
+[0.6.0]: https://github.com/LukeSavefrogs/true-games/compare/v0.5.0...v0.6.0
 [0.5.0]: https://github.com/LukeSavefrogs/true-games/compare/v0.4.1...v0.5.0
 [0.4.1]: https://github.com/LukeSavefrogs/true-games/compare/v0.4.0...v0.4.1
 [0.4.0]: https://github.com/LukeSavefrogs/true-games/compare/v0.3.0...v0.4.0
