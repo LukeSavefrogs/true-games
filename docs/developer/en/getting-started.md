@@ -50,7 +50,7 @@ On GitHub, CI runs the typecheck, the tests, the builds and the end-to-end tests
 | Variable | What it does | Default |
 | --- | --- | --- |
 | `VITE_TURN_GAP_MS` | Pause in card games before the next player can move | `2000` |
-| `VITE_TURN_REMINDER_MS` | How long a player can stay idle before "Your turn" shows, in every game (unset: 5 s, 20 s in slow games) | none |
+| `VITE_TURN_REMINDER_MS` | How long a player can stay idle before "Your turn" shows, in every game (unset: 10 s, 30 s in slow games) | none |
 
 Both are read when the client is built, e.g. `VITE_TURN_GAP_MS=3000 docker compose up`. In production pass them to `docker build --build-arg` (on Render, set them on the service).
 
