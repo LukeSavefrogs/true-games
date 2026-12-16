@@ -42,6 +42,9 @@ y este proyecto sigue el [Versionado Semántico](https://semver.org/lang/es/spec
 
 - **Barra superior**: el icono de la Clasificación muestra su nombre al
   pasar por encima, como los iconos del sonido y del perfil.
+- **Partidas online**: el botón atrás del móvil o del navegador ahora
+  pregunta antes de salir de una partida en curso, como ya pasaba en las
+  partidas en el dispositivo.
 
 ## [0.6.0] - 2026-12-16
 
