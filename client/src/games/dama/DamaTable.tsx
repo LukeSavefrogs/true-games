@@ -3,7 +3,7 @@ import { damaMoves, type DamaSide, type DamaView, type PlayerId } from '@veropla
 import { Handshake } from 'lucide-react';
 import { useMemo, type ReactNode } from 'react';
 import { TimerChip, useCountdown } from '../../components/TimerChip';
-import { TurnBanner } from '../../components/TurnBanner';
+import { SLOW_IDLE, TurnBanner } from '../../components/TurnBanner';
 import { DamaBoard, PieceIcon, sideColor } from './DamaBoard';
 import './dama.css';
 
@@ -130,6 +130,7 @@ export function DamaTable({ view, name, you, tagYou = false, canPlay, onPlay, on
         </button>
       )}
       <TurnBanner
+        idle={SLOW_IDLE}
         current={current}
         you={you}
         name={name}
