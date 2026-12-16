@@ -9,6 +9,15 @@ e questo progetto segue il [Versionamento Semantico](https://semver.org/lang/it/
 
 ## [Unreleased]
 
+### Modificato
+
+- **Schermi del computer**: il catalogo, le pagine dei giochi e i tavoli
+  usano più spazio dello schermo. Il catalogo mostra più giochi per riga,
+  la pagina di un gioco mette l'immagine accanto ai modi di giocare e i
+  tavoli (Scacchi, Dama Italiana, Forza Quattro, Sudoku, Memory e altri)
+  crescono con l'altezza della finestra. Tavoli di carte, moduli e
+  telefoni restano come prima.
+
 ## [0.6.0] - 2026-12-16
 
 ### Aggiunto
