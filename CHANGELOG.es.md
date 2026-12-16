@@ -37,6 +37,9 @@ y este proyecto sigue el [Versionado Semántico](https://semver.org/lang/es/spec
 - **Snake**: en el modo Clásico la serpiente deja de acelerar cuando
   llega a la velocidad de Difícil, así las partidas largas siguen siendo
   jugables.
+- **"Te toca"**: tocar en cualquier parte de la pantalla cierra el aviso
+  sin hacer una jugada. En Burraco, Ajedrez y Damas italianas aparece a
+  los 20 segundos en vez de 5, para no distraerte mientras piensas.
 
 ### Corregido
 

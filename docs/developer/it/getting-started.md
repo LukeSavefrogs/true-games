@@ -50,7 +50,7 @@ Su GitHub la CI esegue typecheck, test, build e test end-to-end a ogni pull requ
 | Variabile | Cosa fa | Predefinito |
 | --- | --- | --- |
 | `VITE_TURN_GAP_MS` | Pausa nei giochi di carte prima che il giocatore successivo possa muovere | `2000` |
-| `VITE_TURN_REMINDER_MS` | Quanto può restare fermo un giocatore prima che compaia "Tocca a te" | `5000` |
+| `VITE_TURN_REMINDER_MS` | Quanto può restare fermo un giocatore prima che compaia "Tocca a te", in tutti i giochi (se assente: 5 s, 20 s nei giochi lenti) | nessuno |
 
 Si leggono quando si costruisce il client, es. `VITE_TURN_GAP_MS=3000 docker compose up`. In produzione si passano a `docker build --build-arg` (su Render, come variabili del servizio).
 
