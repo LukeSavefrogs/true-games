@@ -28,6 +28,8 @@ Il server applica le nuove migrazioni all'avvio. Per aggiornare un database senz
 
 Non modificare mai una migrazione già su `main`. Per annullare qualcosa, cambia lo schema e generane una nuova.
 
+Se su `main` è arrivata una nuova migrazione mentre la tua PR era aperta, un test fallisce (`server/src/migrations.test.ts`): le migrazioni devono restare in ordine, altrimenti in produzione il server ne salta una. Fai il merge di `main`, prendi la sua cartella `server/drizzle/`, cancella la tua migrazione e generala di nuovo.
+
 ## Copiare i dati
 
 Per copiare giocatori, risultati, missioni e account in un altro database vuoto:

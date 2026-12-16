@@ -28,6 +28,8 @@ The server applies new migrations when it starts. To update a database without s
 
 Never edit a migration that is already on `main`. To undo something, change the schema and generate a new one.
 
+If `main` got a new migration while your PR was open, a test fails (`server/src/migrations.test.ts`): the migrations must stay in order, or the server skips one in production. Merge `main`, take its `server/drizzle/` folder, delete your own migration and generate it again.
+
 ## Copying the data
 
 To copy players, results, missions and accounts into another, empty database:

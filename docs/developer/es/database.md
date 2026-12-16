@@ -28,6 +28,8 @@ El servidor aplica las migraciones nuevas al arrancar. Para actualizar una base 
 
 Nunca modifiques una migración que ya está en `main`. Para deshacer algo, cambia el esquema y genera una nueva.
 
+Si en `main` ha llegado una migración nueva mientras tu PR estaba abierta, un test falla (`server/src/migrations.test.ts`): las migraciones deben seguir en orden, o en producción el servidor se salta una. Haz merge de `main`, toma su carpeta `server/drizzle/`, borra tu migración y genérala de nuevo.
+
 ## Copiar los datos
 
 Para copiar jugadores, resultados, misiones y cuentas a otra base de datos vacía:
