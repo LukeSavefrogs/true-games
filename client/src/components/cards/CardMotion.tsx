@@ -185,7 +185,7 @@ export function CardMotion({ trigger, reset, from, to, extra, className = '', ch
         return;
       }
       const r = spot(s.el.dataset.from ?? (moved ? from?.(key) : null));
-      if (r) launch(s.el, s, at(r, s.h, 0.2), pose(s, s.w), arrivals++ * FLIGHT.arrivalStagger);
+      if (r) launch(s.el, s, at(r, s.h, 0.2), pose(s, s.w), arrivals++ * FLIGHT.arrivalStaggerMs);
     });
 
     let exits = 0;
@@ -194,7 +194,7 @@ export function CardMotion({ trigger, reset, from, to, extra, className = '', ch
       const t = s.el.dataset.to ?? (moved ? to?.(key) : null);
       const target = typeof t === 'string' ? { spot: t } : t;
       const r = spot(target?.spot);
-      if (r) launch(null, s, pose(s, s.w), at(r, s.h, 0), (target!.delay ?? 0) + exits++ * FLIGHT.exitStagger);
+      if (r) launch(null, s, pose(s, s.w), at(r, s.h, 0), (target!.delay ?? 0) + exits++ * FLIGHT.exitStaggerMs);
     });
 
     if (moved && extra) {
@@ -251,7 +251,7 @@ export function CardMotion({ trigger, reset, from, to, extra, className = '', ch
           },
           { transform: `rotate(${b.angle}deg) scale(${b.scale})`, opacity: b.opacity },
         ],
-        { duration: FLIGHT.duration, delay, easing: FLIGHT.easing, fill: 'backwards' },
+        { duration: FLIGHT.durationMs, delay, easing: FLIGHT.easing, fill: 'backwards' },
       );
       if (real) real.style.visibility = 'hidden';
       let done = false;
@@ -268,7 +268,7 @@ export function CardMotion({ trigger, reset, from, to, extra, className = '', ch
       };
       anim.onfinish = stop;
       // In a background tab animations can stall: never leave a card hidden.
-      const safety = setTimeout(stop, FLIGHT.duration + delay + 800);
+      const safety = setTimeout(stop, FLIGHT.durationMs + delay + 800);
       if (real) running.current.set(real, stop);
     }
   });

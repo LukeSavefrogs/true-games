@@ -11,7 +11,7 @@ import { GameOptionsForm } from '../../components/GameOptionsForm';
 
 import { matchKey, useHandSummary } from '../../components/cards/match';
 import { RubamazzoMatchDialog, RubamazzoTable } from './RubamazzoTable';
-import { CPU_DELAY, RUBAMAZZO } from '../../components/cards/timing';
+import { CPU_DELAY_MS, RUBAMAZZO } from '../../components/cards/timing';
 
 export function RubamazzoLocal({ mode }: { mode: LocalMode }) {
   const vsCpu = mode === 'cpu';
@@ -96,7 +96,7 @@ function RubamazzoLocalGame({ ids, rules, vsCpu, onChange }: GameProps) {
   useEffect(() => {
     if (!vsCpu || !current || !isCpu(current) || summary.open) return;
     const cpuView = rubamazzo.playerView!(state, current) as RubamazzoView;
-    const delay = state.last?.action === 'steal' ? RUBAMAZZO.cpuAfterSteal : CPU_DELAY;
+    const delay = state.last?.action === 'steal' ? RUBAMAZZO.cpuAfterStealMs : CPU_DELAY_MS;
     const timer = setTimeout(() => play(rubamazzoCpuMove(cpuView), current), delay);
     return () => clearTimeout(timer);
   }, [state, current, vsCpu, summary.open]);

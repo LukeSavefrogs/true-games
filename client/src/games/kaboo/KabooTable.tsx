@@ -70,7 +70,7 @@ export function KabooTable({ view: v, name, canAct, you, onMove, tick }: Props) 
     turnRef.current = { turn: v.turn, hand: v.hand };
     if (v.phase !== 'play' || (was.turn === v.turn && was.hand === v.hand)) return;
     setSettling(true);
-    const timer = setTimeout(() => setSettling(false), KABOO.turnGap);
+    const timer = setTimeout(() => setSettling(false), KABOO.turnGapMs);
     return () => {
       clearTimeout(timer);
       setSettling(false);
@@ -101,12 +101,12 @@ export function KabooTable({ view: v, name, canAct, you, onMove, tick }: Props) 
   }, [v.seq]);
   useEffect(() => {
     if (!flash) return;
-    const timer = setTimeout(() => setFlash(null), KABOO.peekFaceUp);
+    const timer = setTimeout(() => setFlash(null), KABOO.peekFaceUpMs);
     return () => clearTimeout(timer);
   }, [flash]);
   useEffect(() => {
     if (shout === null) return;
-    const timer = setTimeout(() => setShout(null), KABOO.shout);
+    const timer = setTimeout(() => setShout(null), KABOO.shoutMs);
     return () => clearTimeout(timer);
   }, [shout]);
   useEffect(() => {

@@ -20,7 +20,7 @@ export function useTrickHold(tricks: number) {
     if (tricks === first.current || tricks === 0) return;
     first.current = -1;
     setHeld(tricks);
-    const timer = setTimeout(() => setHeld(null), BRISCOLA.trickHold);
+    const timer = setTimeout(() => setHeld(null), BRISCOLA.trickHoldMs);
     return () => clearTimeout(timer);
   }, [tricks]);
   return held === tricks;

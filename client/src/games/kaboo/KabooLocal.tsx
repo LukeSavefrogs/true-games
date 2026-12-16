@@ -117,7 +117,7 @@ function KabooCpuGame({ ids, level, options, onChange }: GameProps) {
   useEffect(() => {
     const cpu = state.players.find((id) => isCpu(id) && kabooCpuLook(state, id));
     if (!cpu) return;
-    const timer = setTimeout(() => play(kabooCpuLook(state, cpu)!, cpu), KABOO.cpuPeekStart);
+    const timer = setTimeout(() => play(kabooCpuLook(state, cpu)!, cpu), KABOO.cpuPeekStartMs);
     return () => clearTimeout(timer);
   }, [state]);
 
@@ -126,7 +126,7 @@ function KabooCpuGame({ ids, level, options, onChange }: GameProps) {
     if (!current || !isCpu(current)) return;
     // The first move of a turn waits for the previous turn's cards to settle.
     const start = state.drawn === null && state.power === null;
-    const timer = setTimeout(() => play(kabooCpuMove(state, current, level), current), start ? KABOO.turnGap : KABOO.cpu);
+    const timer = setTimeout(() => play(kabooCpuMove(state, current, level), current), start ? KABOO.turnGapMs : KABOO.cpuMs);
     return () => clearTimeout(timer);
   }, [state, current, level]);
 
@@ -139,7 +139,7 @@ function KabooCpuGame({ ids, level, options, onChange }: GameProps) {
     });
     if (!snaps.length) return;
     const { id, move } = snaps[Math.floor(Math.random() * snaps.length)];
-    const timer = setTimeout(() => play(move, id), KABOO.cpuQuickDiscard[level]);
+    const timer = setTimeout(() => play(move, id), KABOO.cpuQuickDiscardMs[level]);
     return () => clearTimeout(timer);
   }, [state, level]);
 

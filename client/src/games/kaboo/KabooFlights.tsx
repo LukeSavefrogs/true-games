@@ -53,7 +53,7 @@ export function useFlights(root: RefObject<HTMLElement | null>, v: KabooView) {
       return (n.matches('.kb-card') ? n : (n.querySelector('.kb-card') ?? n)).getBoundingClientRect();
     };
     const list: Omit<Flight, 'id'>[] = [];
-    const fly = (from: string, to: string, card: KabooCard | null, delay = 0, duration: number = KABOO.flight) => {
+    const fly = (from: string, to: string, card: KabooCard | null, delay = 0, duration: number = KABOO.flightMs) => {
       const a = box(from);
       const b = box(to);
       if (a && b) list.push({ from: a, to: b, card, delay, duration, target: to });
@@ -66,7 +66,7 @@ export function useFlights(root: RefObject<HTMLElement | null>, v: KabooView) {
       const most = Math.max(...v.slots.map((s) => s.length));
       for (let s = 0; s < most; s++) {
         v.slots.forEach((cards, o) => {
-          if (s < cards.length) fly('deck', slotKey(o, s), null, i++ * KABOO.dealStagger, KABOO.dealFlight);
+          if (s < cards.length) fly('deck', slotKey(o, s), null, i++ * KABOO.dealStaggerMs, KABOO.dealFlightMs);
         });
       }
     } else if (v.last) {
@@ -81,7 +81,7 @@ export function useFlights(root: RefObject<HTMLElement | null>, v: KabooView) {
         case 'swap':
           // The old card goes to the discards, the one in hand takes its place.
           fly(slotKey(l.player, l.slot), 'discard', l.card);
-          fly('held', slotKey(l.player, l.slot), null, KABOO.swapDelay);
+          fly('held', slotKey(l.player, l.slot), null, KABOO.swapDelayMs);
           touch = { keys: [slotKey(l.player, l.slot)], seat: l.player, peek: false };
           break;
         case 'discard':
@@ -101,7 +101,7 @@ export function useFlights(root: RefObject<HTMLElement | null>, v: KabooView) {
         case 'snap': {
           const key = slotKey(l.player, l.slot);
           if (l.ok) fly(key, 'discard', l.card);
-          else if (l.penalty) fly('deck', slotKey(l.player, v.slots[l.player].length - 1), null, KABOO.penaltyDelay);
+          else if (l.penalty) fly('deck', slotKey(l.player, v.slots[l.player].length - 1), null, KABOO.penaltyDelayMs);
           touch = { keys: [key], seat: l.player, peek: false };
           break;
         }
@@ -122,7 +122,7 @@ export function useFlights(root: RefObject<HTMLElement | null>, v: KabooView) {
 
   useEffect(() => {
     if (!touched) return;
-    const timer = setTimeout(() => setTouched(null), KABOO.touchedHighlight);
+    const timer = setTimeout(() => setTouched(null), KABOO.touchedHighlightMs);
     return () => clearTimeout(timer);
   }, [touched]);
 

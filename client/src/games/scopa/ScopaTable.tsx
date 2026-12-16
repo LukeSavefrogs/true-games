@@ -108,7 +108,7 @@ export function ScopaTable({ view, name, canPlay: canMove, onMove, handCover }: 
     last && key === cardKey(last.card) && view.table.some((c) => cardKey(c) === key) ? `seat-${last.seat}` : 'deck';
   const motionTo = (key: string) =>
     last && last.taken.length && (key === cardKey(last.card) || last.taken.some((c) => cardKey(c) === key))
-      ? { spot: `seat-${last.seat}`, delay: byOther ? SCOPA.captureFlightDelay : 0 }
+      ? { spot: `seat-${last.seat}`, delay: byOther ? SCOPA.captureFlightDelayMs : 0 }
       : null;
   // A capture by someone else: their card first flies to the table.
   const motionExtra = () =>
