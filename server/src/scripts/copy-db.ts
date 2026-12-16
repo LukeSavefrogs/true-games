@@ -32,6 +32,7 @@ try {
       points: from.tables.results.points,
       seconds: from.tables.results.seconds,
       playedAt: from.tables.results.playedAt,
+      options: from.tables.results.options,
     })
     .from(from.tables.results)
     .orderBy(from.tables.results.id);

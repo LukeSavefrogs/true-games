@@ -123,6 +123,7 @@ const lobby = new Lobby({
       room.gameId,
       awards.map((a) => ({ ...a, name: room.player(a.playerId)?.name ?? 'Giocatore' })),
       seconds,
+      room.options,
     )
       .then((playedAt) => {
         // Missions of the day the game was played, even if it ended just past midnight.

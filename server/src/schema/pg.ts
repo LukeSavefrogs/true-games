@@ -24,6 +24,8 @@ export const results = pgTable(
     /** How long the game lasted, for the play time. */
     seconds: integer('seconds').notNull().default(0),
     playedAt: text('played_at').notNull(),
+    /** Rules chosen for the game, as JSON (null for older games): see countsForChallenge. */
+    options: text('options'),
   },
   (t) => [
     index('results_player').on(t.playerId),

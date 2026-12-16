@@ -20,6 +20,7 @@ import {
   SOLO_RULES,
   type Account,
   type CatalogPrefs,
+  type GameOptions,
   type GameId,
   type Lang,
   type LeaderboardRow,
@@ -162,24 +163,37 @@ export async function upsertPlayer(id: PlayerId, name: string) {
     .onConflictDoUpdate({ target: players.id, set: { name } });
 }
 
+/** Rules of a saved game, from the JSON in `results.options` (null if missing or broken). */
+function parseOptions(json: string | null): GameOptions | null {
+  if (!json) return null;
+  try {
+    const value: unknown = JSON.parse(json);
+    return value && typeof value === 'object' && !Array.isArray(value) ? (value as GameOptions) : null;
+  } catch {
+    return null;
+  }
+}
+
 /**
- * Records a game's results with a single INSERT (all or nothing).
- * First it makes sure the players exist: saving them when they joined the
+ * Records a game's results and the rules it was played with, with a single
+ * INSERT (all or nothing). First it makes sure the players exist: saving them when they joined the
  * room might not have finished yet. Returns when it was played.
  */
 export async function recordGame(
   gameId: string,
   outcomes: { playerId: PlayerId; name: string; outcome: Outcome; points: number }[],
   seconds: number,
+  options: GameOptions = {},
 ) {
   const playedAt = now();
+  const rules = JSON.stringify(options);
   if (outcomes.length === 0) return playedAt;
   await db
     .insert(players)
     .values(outcomes.map(({ playerId, name }) => ({ id: playerId, name, createdAt: playedAt })))
     .onConflictDoNothing({ target: players.id });
   await db.insert(results).values(
-    outcomes.map(({ playerId, outcome, points }) => ({ gameId, playerId, outcome, points, seconds, playedAt })),
+    outcomes.map(({ playerId, outcome, points }) => ({ gameId, playerId, outcome, points, seconds, playedAt, options: rules })),
   );
   return playedAt;
 }
@@ -440,10 +454,11 @@ export async function recordSolo(id: PlayerId, name: string, games: readonly Sol
  * the ids of the ones just completed.
  */
 export async function syncMissions(id: PlayerId, day = dayOf(new Date())): Promise<{ missions: MissionStatus[]; completed: string[] }> {
-  const records = await db
-    .select({ gameId: results.gameId, outcome: results.outcome, seconds: results.seconds, playedAt: results.playedAt })
+  const rows = await db
+    .select({ gameId: results.gameId, outcome: results.outcome, seconds: results.seconds, playedAt: results.playedAt, options: results.options })
     .from(results)
     .where(eq(results.playerId, id));
+  const records = rows.map((r) => ({ ...r, options: parseOptions(r.options) }));
   const solo = await db
     .select({
       gameId: soloResults.gameId,
