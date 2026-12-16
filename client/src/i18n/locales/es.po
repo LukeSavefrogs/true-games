@@ -5699,8 +5699,10 @@ msgid "Punti del turno"
 msgstr "Puntos del turno"
 
 #: src/games/farkle/FarkleTable.tsx
-msgid "Tira i dadi"
-msgstr "Tira los dados"
+#: src/games/fivedice/FiveDiceTable.tsx
+#: src/games/oca/OcaTable.tsx
+msgid "Lancia i dadi"
+msgstr "Tirar los dados"
 
 #: src/games/farkle/FarkleTable.tsx
 msgid "I dadi aspettano il lancio"
@@ -5711,7 +5713,9 @@ msgid "Farkle: {dice}"
 msgstr "Farkle: {dice}"
 
 #: src/games/farkle/FarkleTable.tsx
-msgid "Tocca i dadi per tirarli"
+#: src/games/fivedice/FiveDiceTable.tsx
+#: src/games/oca/OcaTable.tsx
+msgid "Tocca i dadi per lanciarli"
 msgstr "Toca los dados para tirarlos"
 
 #: src/games/farkle/FarkleTable.tsx
@@ -5912,11 +5916,6 @@ msgid "Dopo {rounds} turni a testa, quando la tabella è piena, vince chi ha il 
 msgstr "Tras {rounds} turnos cada uno, cuando la tabla está llena, gana quien tiene el total más alto. Con los mismos puntos es empate."
 
 #: src/games/fivedice/FiveDiceTable.tsx
-#: src/games/oca/OcaTable.tsx
-msgid "Tocca i dadi per lanciarli"
-msgstr "Toca los dados para tirarlos"
-
-#: src/games/fivedice/FiveDiceTable.tsx
 msgid "Lanci finiti: tocca una casella per segnare i punti"
 msgstr "Sin tiradas: toca una casilla para anotar los puntos"
 
@@ -5975,11 +5974,6 @@ msgstr "TOTAL"
 #: src/games/fivedice/FiveDiceTable.tsx
 msgid "Un altro 5 Dice: +{extra} punti, in qualunque casella lo segni"
 msgstr "Otro 5 Dice: +{extra} puntos, en cualquier casilla que lo anotes"
-
-#: src/games/fivedice/FiveDiceTable.tsx
-#: src/games/oca/OcaTable.tsx
-msgid "Lancia i dadi"
-msgstr "Tirar los dados"
 
 #: src/games/fivedice/FiveDiceTable.tsx
 msgid "Rilancia i dadi non bloccati"
@@ -6925,8 +6919,8 @@ msgid "Pedina {n} {color}"
 msgstr "Ficha {n} ({color})"
 
 #: src/games/ludo/LudoBoard.tsx
-msgid "Tira il dado"
-msgstr "Tira el dado"
+msgid "Lancia il dado"
+msgstr "Tirar el dado"
 
 #: src/games/ludo/LudoBoard.tsx
 msgid "Dado: {n}"
@@ -7041,8 +7035,8 @@ msgid "scegli una pedina"
 msgstr "elige una ficha"
 
 #: src/games/ludo/LudoTable.tsx
-msgid "Tocca il dado per tirare"
-msgstr "Toca el dado para tirar"
+msgid "Tocca il dado per lanciarlo"
+msgstr "Toca el dado para tirarlo"
 
 #: src/games/ludo/geometry.ts
 msgid "Rosso"

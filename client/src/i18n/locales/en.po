@@ -5699,7 +5699,9 @@ msgid "Punti del turno"
 msgstr "Turn points"
 
 #: src/games/farkle/FarkleTable.tsx
-msgid "Tira i dadi"
+#: src/games/fivedice/FiveDiceTable.tsx
+#: src/games/oca/OcaTable.tsx
+msgid "Lancia i dadi"
 msgstr "Roll the dice"
 
 #: src/games/farkle/FarkleTable.tsx
@@ -5711,7 +5713,9 @@ msgid "Farkle: {dice}"
 msgstr "Farkle: {dice}"
 
 #: src/games/farkle/FarkleTable.tsx
-msgid "Tocca i dadi per tirarli"
+#: src/games/fivedice/FiveDiceTable.tsx
+#: src/games/oca/OcaTable.tsx
+msgid "Tocca i dadi per lanciarli"
 msgstr "Tap the dice to roll them"
 
 #: src/games/farkle/FarkleTable.tsx
@@ -5912,11 +5916,6 @@ msgid "Dopo {rounds} turni a testa, quando la tabella è piena, vince chi ha il 
 msgstr "After {rounds} turns each, when the sheet is full, the highest total wins. Equal points make a draw."
 
 #: src/games/fivedice/FiveDiceTable.tsx
-#: src/games/oca/OcaTable.tsx
-msgid "Tocca i dadi per lanciarli"
-msgstr "Tap the dice to roll them"
-
-#: src/games/fivedice/FiveDiceTable.tsx
 msgid "Lanci finiti: tocca una casella per segnare i punti"
 msgstr "No rolls left: tap a box to score"
 
@@ -5975,11 +5974,6 @@ msgstr "TOTAL"
 #: src/games/fivedice/FiveDiceTable.tsx
 msgid "Un altro 5 Dice: +{extra} punti, in qualunque casella lo segni"
 msgstr "Another 5 Dice: +{extra} points, whatever box you put it in"
-
-#: src/games/fivedice/FiveDiceTable.tsx
-#: src/games/oca/OcaTable.tsx
-msgid "Lancia i dadi"
-msgstr "Roll the dice"
 
 #: src/games/fivedice/FiveDiceTable.tsx
 msgid "Rilancia i dadi non bloccati"
@@ -6925,7 +6919,7 @@ msgid "Pedina {n} {color}"
 msgstr "{color} pawn {n}"
 
 #: src/games/ludo/LudoBoard.tsx
-msgid "Tira il dado"
+msgid "Lancia il dado"
 msgstr "Roll the die"
 
 #: src/games/ludo/LudoBoard.tsx
@@ -7041,8 +7035,8 @@ msgid "scegli una pedina"
 msgstr "choose a pawn"
 
 #: src/games/ludo/LudoTable.tsx
-msgid "Tocca il dado per tirare"
-msgstr "Tap the die to roll"
+msgid "Tocca il dado per lanciarlo"
+msgstr "Tap the die to roll it"
 
 #: src/games/ludo/geometry.ts
 msgid "Rosso"
