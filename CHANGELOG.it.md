@@ -23,6 +23,8 @@ e questo progetto segue il [Versionamento Semantico](https://semver.org/lang/it/
 
 ### Modificato
 
+- **Avvio più veloce**: il sito si apre prima, perché ogni gioco si
+  scarica solo quando lo apri.
 - **Schermi del computer**: il catalogo, le pagine dei giochi e i tavoli
   usano più spazio dello schermo. Il catalogo mostra più giochi per riga,
   la pagina di un gioco mette l'immagine accanto ai modi di giocare e i

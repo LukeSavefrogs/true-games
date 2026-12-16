@@ -23,6 +23,8 @@ y este proyecto sigue el [Versionado Semántico](https://semver.org/lang/es/spec
 
 ### Cambiado
 
+- **Inicio más rápido**: el sitio se abre antes, porque cada juego se
+  descarga solo cuando lo abres.
 - **Pantallas de ordenador**: el catálogo, las páginas de los juegos y los
   tableros aprovechan más la pantalla. El catálogo muestra más juegos por
   fila, la página de un juego pone la imagen junto a las formas de jugar y
