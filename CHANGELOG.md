@@ -123,7 +123,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Added
 
-- **Domino**: 2 or 4 players, alone or in pairs, online or against the
+- **Dominoes**: 2 or 4 players, alone or in pairs, online or against the
   computer, with playable tiles highlighted and a single hand or a match
   to 50 or 100.
 - **Server updates**: games in progress are saved and resume by themselves
