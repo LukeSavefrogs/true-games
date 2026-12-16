@@ -2,7 +2,15 @@ import { afterEach, beforeEach, expect, it, vi } from 'vitest';
 
 type Reply = { resolve: (r: { ok: true }) => void; reject: (e: Error) => void };
 
-const fake = vi.hoisted(() => ({ connected: true, sent: [] as unknown[], replies: [] as Reply[], closed: 0 }));
+const fake = vi.hoisted(() => ({
+  connected: true,
+  sent: [] as unknown[],
+  replies: [] as Reply[],
+  closed: 0,
+  /** The ping has expired: Socket.IO buffers instead of sending. */
+  expired: false,
+  sendBuffer: [] as unknown[],
+}));
 
 vi.mock('./socket', () => ({
   socket: {
@@ -12,11 +20,15 @@ vi.mock('./socket', () => ({
     timeout: (ms: number) => ({
       emitWithAck: (_event: string, move: unknown) =>
         new Promise((resolve, reject) => {
-          fake.sent.push(move);
+          if (fake.expired) fake.sendBuffer.push(move);
+          else fake.sent.push(move);
           fake.replies.push({ resolve, reject });
           setTimeout(() => reject(new Error('operation has timed out')), ms);
         }),
     }),
+    get sendBuffer() {
+      return fake.sendBuffer;
+    },
     io: { engine: { close: () => fake.closed++ } },
   },
 }));
@@ -25,7 +37,7 @@ const { moveSender, STALL_MS, MOVE_TIMEOUT_MS } = await import('./moves');
 
 beforeEach(() => {
   vi.useFakeTimers();
-  Object.assign(fake, { connected: true, sent: [], replies: [], closed: 0 });
+  Object.assign(fake, { connected: true, sent: [], replies: [], closed: 0, expired: false, sendBuffer: [] });
 });
 afterEach(() => vi.useRealTimers());
 
@@ -71,4 +83,14 @@ it('drops the connection when a move gets no reply at all', async () => {
   void moves.send({ roll: true });
   await vi.advanceTimersByTimeAsync(MOVE_TIMEOUT_MS);
   expect(fake.closed).toBe(1);
+});
+
+it('takes back a move Socket.IO would buffer and send after reconnecting', async () => {
+  const stalls: boolean[] = [];
+  fake.expired = true;
+  void moveSender((on) => stalls.push(on), () => {}).send({ roll: true });
+  expect(fake.sendBuffer).toEqual([]);
+  await vi.advanceTimersByTimeAsync(MOVE_TIMEOUT_MS);
+  expect(stalls).toEqual([]);
+  expect(fake.closed).toBe(0);
 });

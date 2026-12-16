@@ -27,17 +27,31 @@ export function moveSender(onStall: (on: boolean) => void, onReply: (res: Ack) =
 
   const send = async (move: unknown) => {
     if (!socket.connected || stalled) return;
+    // Each reconnection makes a new engine: what an older one left behind
+    // must not stall or drop the new connection.
+    const engine = socket.io.engine;
+    const buffered = socket.sendBuffer.length;
+    const reply = socket.timeout(MOVE_TIMEOUT_MS).emitWithAck('game:move', move);
+    // A connection whose ping just expired looks connected, but Socket.IO
+    // buffers the move and sends it after reconnecting: take it back.
+    if (socket.sendBuffer.length > buffered) {
+      socket.sendBuffer.splice(buffered);
+      reply.catch(() => {});
+      return;
+    }
     pending++;
-    const timer = setTimeout(() => stall(true), STALL_MS);
+    const timer = setTimeout(() => {
+      if (socket.io.engine === engine) stall(true);
+    }, STALL_MS);
     try {
-      onReply(await socket.timeout(MOVE_TIMEOUT_MS).emitWithAck('game:move', move));
+      onReply(await reply);
     } catch {
       // No reply: drop the stalled connection rather than wait for Socket.IO
       // to notice. It reconnects at once, and rejoining reloads the table.
-      if (socket.connected) socket.io.engine.close();
+      if (socket.connected && socket.io.engine === engine) engine.close();
     } finally {
       clearTimeout(timer);
-      if (--pending === 0 && socket.connected) stall(false);
+      if (--pending === 0 && socket.connected && socket.io.engine === engine) stall(false);
     }
   };
   /** A new connection: nothing is stalling any more. */
