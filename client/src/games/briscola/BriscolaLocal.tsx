@@ -3,6 +3,7 @@ import { BRISCOLA_OPTIONS, briscola, briscolaCpuMove, briscolaView, defaultOptio
 import { Hand } from 'lucide-react';
 import { useEffect, useState } from 'react';
 import type { LocalMode } from '..';
+import { SaveScope, useSaved } from '../saveLocal';
 import { useMarathon } from '../../marathon/context';
 import { SetupButton } from '../../marathon/SetupButton';
 import { LocalEnd } from '../../components/EndScreen';
@@ -18,8 +19,8 @@ export function BriscolaLocal({ mode }: { mode: LocalMode }) {
   const vsCpu = mode === 'cpu';
   // In a marathon: two players, straight to the game.
   const marathon = useMarathon();
-  const [count, setCount] = useState<number | null>(marathon ? 2 : null);
-  const [options, setOptions] = useState<GameOptions>(() => defaultOptions(BRISCOLA_OPTIONS));
+  const [count, setCount] = useSaved<number | null>('count', marathon ? 2 : null);
+  const [options, setOptions] = useSaved<GameOptions>('options', () => defaultOptions(BRISCOLA_OPTIONS));
 
   if (count === null) {
     return (
@@ -47,7 +48,11 @@ export function BriscolaLocal({ mode }: { mode: LocalMode }) {
   const ids = vsCpu
     ? ['tu', ...Array.from({ length: count }, (_, i) => `cpu${i + 1}`)]
     : (marathon?.seats ?? Array.from({ length: count }, (_, i) => `p${i + 1}`));
-  return <BriscolaLocalGame key={ids.join()} ids={ids} vsCpu={vsCpu} options={options} onChange={() => setCount(null)} />;
+  return (
+    <SaveScope key={ids.join()} name="game">
+      <BriscolaLocalGame ids={ids} vsCpu={vsCpu} options={options} onChange={() => setCount(null)} />
+    </SaveScope>
+  );
 }
 
 interface GameProps {
@@ -58,9 +63,9 @@ interface GameProps {
 }
 
 function BriscolaLocalGame({ ids, vsCpu, options, onChange }: GameProps) {
-  const [round, setRound] = useState(0);
-  const [state, setState] = useState<BriscolaState>(() => briscola.setup(ids, options));
-  const [score, setScore] = useState<Record<string, number>>({});
+  const [round, setRound] = useSaved('round', 0);
+  const [state, setState] = useSaved<BriscolaState>('state', () => briscola.setup(ids, options));
+  const [score, setScore] = useSaved<Record<string, number>>('score', {});
   /** On the same device: whose hand is currently revealed. */
   const [revealed, setRevealed] = useState<PlayerId | null>(null);
 

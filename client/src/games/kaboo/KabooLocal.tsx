@@ -14,9 +14,10 @@ import {
   type KabooState,
   type PlayerId,
 } from '@veroplay/shared';
-import { useEffect, useMemo, useState } from 'react';
+import { useEffect, useMemo } from 'react';
 import { TURN_GAP_MS } from './KabooFlights';
 import type { LocalMode } from '..';
+import { SaveScope, useSaved } from '../saveLocal';
 import { LocalEnd } from '../../components/EndScreen';
 import { GameOptionsForm } from '../../components/GameOptionsForm';
 import { tr } from '../../i18n';
@@ -32,9 +33,9 @@ const SNAP_DELAY: Record<KabooLevel, number> = { facile: 1300, medio: 1000, diff
 
 /** Training against 1–3 computer players: no points awarded. */
 export function KabooLocal(_: { mode: LocalMode }) {
-  const [options, setOptions] = useState<GameOptions>(() => defaultOptions(KABOO_OPTIONS));
-  const [level, setLevel] = useState<KabooLevel>('medio');
-  const [count, setCount] = useState<number | null>(null);
+  const [options, setOptions] = useSaved<GameOptions>('options', () => defaultOptions(KABOO_OPTIONS));
+  const [level, setLevel] = useSaved<KabooLevel>('level', 'medio');
+  const [count, setCount] = useSaved<number | null>('count', null);
 
   if (count === null) {
     return (
@@ -67,7 +68,11 @@ export function KabooLocal(_: { mode: LocalMode }) {
   }
 
   const ids = ['tu', ...Array.from({ length: count }, (_, i) => `cpu${i + 1}`)];
-  return <KabooCpuGame key={ids.join()} ids={ids} level={level} options={options} onChange={() => setCount(null)} />;
+  return (
+    <SaveScope key={ids.join()} name="game">
+      <KabooCpuGame ids={ids} level={level} options={options} onChange={() => setCount(null)} />
+    </SaveScope>
+  );
 }
 
 interface GameProps {
@@ -81,9 +86,9 @@ const isCpu = (id: PlayerId) => id.startsWith('cpu');
 
 function KabooCpuGame({ ids, level, options, onChange }: GameProps) {
   // Leaving the page now loses the game: LocalPage asks first.
-  const [state, setState] = useState<KabooState>(() => kaboo.setup(ids, options));
-  const [round, setRound] = useState(0);
-  const [score, setScore] = useState({ win: 0, loss: 0 });
+  const [state, setState] = useSaved<KabooState>('state', () => kaboo.setup(ids, options));
+  const [round, setRound] = useSaved('round', 0);
+  const [score, setScore] = useSaved('score', { win: 0, loss: 0 });
   const view = useMemo(() => kabooView(state, 'tu'), [state]);
   const result = kaboo.result(state);
   const current = kaboo.currentPlayer(state);

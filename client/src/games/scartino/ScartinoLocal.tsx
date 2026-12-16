@@ -3,6 +3,7 @@ import { defaultOptions, scartino, SCARTINO_OPTIONS, scartinoCatchable, scartino
 import { Copy, Eye, Megaphone } from 'lucide-react';
 import { useEffect, useRef, useState } from 'react';
 import type { LocalMode } from '..';
+import { SaveScope, useSaved } from '../saveLocal';
 import { useMarathon } from '../../marathon/context';
 import { SetupButton } from '../../marathon/SetupButton';
 import { LocalEnd } from '../../components/EndScreen';
@@ -25,8 +26,8 @@ export function ScartinoLocal({ mode }: { mode: LocalMode }) {
   const counts = vsCpu ? [1, 2, 3, 4, 5] : [2, 3, 4, 5, 6];
   // In a marathon: two players, straight to the game.
   const marathon = useMarathon();
-  const [count, setCount] = useState<number | null>(marathon ? 2 : null);
-  const [options, setOptions] = useState<GameOptions>(() => defaultOptions(SCARTINO_OPTIONS));
+  const [count, setCount] = useSaved<number | null>('count', marathon ? 2 : null);
+  const [options, setOptions] = useSaved<GameOptions>('options', () => defaultOptions(SCARTINO_OPTIONS));
 
   if (count === null) {
     return (
@@ -53,13 +54,9 @@ export function ScartinoLocal({ mode }: { mode: LocalMode }) {
     ? ['tu', ...Array.from({ length: count }, (_, i) => `cpu${i + 1}`)]
     : (marathon?.seats ?? Array.from({ length: count }, (_, i) => `p${i + 1}`));
   return (
-    <ScartinoLocalGame
-      key={ids.join()}
-      ids={ids}
-      vsCpu={vsCpu}
-      options={options}
-      onChange={() => setCount(null)}
-    />
+    <SaveScope key={ids.join()} name="game">
+      <ScartinoLocalGame ids={ids} vsCpu={vsCpu} options={options} onChange={() => setCount(null)} />
+    </SaveScope>
   );
 }
 
@@ -71,9 +68,9 @@ interface GameProps {
 }
 
 function ScartinoLocalGame({ ids, vsCpu, options, onChange }: GameProps) {
-  const [state, setState] = useState<ScartinoState>(() => scartino.setup(ids, options));
-  const [score, setScore] = useState<Record<string, number>>({});
-  const [round, setRound] = useState(0);
+  const [state, setState] = useSaved<ScartinoState>('state', () => scartino.setup(ids, options));
+  const [score, setScore] = useSaved<Record<string, number>>('score', {});
+  const [round, setRound] = useSaved('round', 0);
   /** On the same device: whom the hand was revealed for. */
   const [shownFor, setShownFor] = useState<PlayerId | null>(null);
 

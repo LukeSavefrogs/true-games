@@ -2,6 +2,7 @@ import { t } from '@lingui/core/macro';
 import { oca, ocaCpuMove, type OcaMove, type OcaState, type PlayerId } from '@veroplay/shared';
 import { useEffect, useState } from 'react';
 import type { LocalMode } from '..';
+import { SaveScope, useSaved } from '../saveLocal';
 import { LocalEnd } from '../../components/EndScreen';
 import { tr } from '../../i18n';
 import { useMarathon } from '../../marathon/context';
@@ -16,7 +17,7 @@ export function OcaLocal({ mode }: { mode: LocalMode }) {
   const vsCpu = mode === 'cpu';
   // In a marathon, or against the computer (one opponent): straight to the game.
   const marathon = useMarathon();
-  const [count, setCount] = useState<number | null>(marathon || vsCpu ? 2 : null);
+  const [count, setCount] = useSaved<number | null>('count', marathon || vsCpu ? 2 : null);
 
   if (count === null) {
     return (
@@ -37,13 +38,17 @@ export function OcaLocal({ mode }: { mode: LocalMode }) {
   }
 
   const ids = vsCpu ? ['tu', 'cpu1'] : (marathon?.seats ?? Array.from({ length: count }, (_, i) => `p${i + 1}`));
-  return <OcaLocalGame key={ids.join()} ids={ids} vsCpu={vsCpu} onChange={vsCpu ? undefined : () => setCount(null)} />;
+  return (
+    <SaveScope key={ids.join()} name="game">
+      <OcaLocalGame ids={ids} vsCpu={vsCpu} onChange={vsCpu ? undefined : () => setCount(null)} />
+    </SaveScope>
+  );
 }
 
 function OcaLocalGame({ ids, vsCpu, onChange }: { ids: PlayerId[]; vsCpu: boolean; onChange?: () => void }) {
-  const [state, setState] = useState<OcaState>(() => oca.setup(ids));
+  const [state, setState] = useSaved<OcaState>('state', () => oca.setup(ids));
   const [busy, setBusy] = useState(false);
-  const [score, setScore] = useState<Record<string, number>>({});
+  const [score, setScore] = useSaved<Record<string, number>>('score', {});
 
   const isCpu = (id: PlayerId) => id.startsWith('cpu');
   const name = (id: PlayerId) => {
