@@ -243,7 +243,7 @@ export function FiveDiceTable({ view, players, you, onMove, Rules }: Props) {
       </div>
 
       <div
-        className={`fd-tray dice-roll ${canRoll ? 'ready' : ''} ${mine ? '' : 'waiting'} ${dice ? '' : 'idle'}`}
+        className={`fd-tray dice-roll ${canRoll ? 'ready' : ''} ${current === you ? '' : 'waiting'} ${dice ? '' : 'idle'}`}
         style={{ ['--turn-color' as string]: current ? fiveDiceColor(view.turn) : undefined }}
         onClick={roll}
       >
