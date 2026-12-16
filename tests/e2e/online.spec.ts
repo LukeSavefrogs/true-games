@@ -74,6 +74,8 @@ test('online room: taps made while the server is silent are not played later', a
   await expect(first.getByText('Il server non risponde')).toBeVisible();
   for (const cell of [2, 3]) await first.getByRole('button', { name: `Casella ${cell}`, exact: true }).click({ force: true });
 
+  // Frames reach the route a moment after the tap: wait before counting.
+  await first.waitForTimeout(500);
   // The connection comes back: only the first tap was sent.
   expect(moves).toBe(1);
   for (const send of held as (() => void)[]) send();
