@@ -1,5 +1,5 @@
 import { BURRACO_CPU_FIRST_MS, BURRACO_CPU_MS, KABOO_DEAL_MS, KABOO_TURN_GAP_MS } from '@veroplay/shared';
-import { envMs } from '../../envMs';
+import { msFromEnv } from '../../msFromEnv';
 
 /**
  * Every timing of the card games, in milliseconds, in one place to tune them
@@ -12,7 +12,7 @@ import { envMs } from '../../envMs';
  * there is time to see what happened before the next move. Can be set at
  * build time with VITE_TURN_GAP_MS.
  */
-export const TURN_GAP_MS = envMs(import.meta.env.VITE_TURN_GAP_MS) ?? 2000;
+export const TURN_GAP_MS = msFromEnv(import.meta.env.VITE_TURN_GAP_MS) ?? 2000;
 
 /** The computer moves once the pause is over and the cards have landed. */
 export const CPU_DELAY_MS = TURN_GAP_MS + 300;
