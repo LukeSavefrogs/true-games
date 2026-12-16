@@ -242,7 +242,7 @@ const soloSends = limiter(20, 10 * 60 * 1000);
 const localStarts = limiter(60, 10 * 60 * 1000);
 // Friend notifications: one per kind, player and recipient every 6 hours.
 const friendPushes = limiter(1, 6 * 60 * 60 * 1000);
-// Game invites: the same friend once every REINVITE_MS, so a re-invite can't flood their phone.
+// Game invites: the same friend to the same room once every REINVITE_MS, so a re-invite can't flood their phone.
 const reinvites = limiter(1, REINVITE_MS);
 // Turning notifications on: 20 per player every 10 minutes.
 const pushSubscribes = limiter(20, 10 * 60 * 1000);
@@ -574,7 +574,8 @@ io.on('connection', (socket) => {
         return { ok: false, error: msg('Il tuo amico non è online') };
       }
       if (status === 'playing') return { ok: false, error: msg('Il tuo amico sta già giocando') };
-      const pair = `${playerId}:${other}`;
+      // Per room: a new challenge (new room) can be sent at once.
+      const pair = `${playerId}:${other}:${lobby.roomOf(playerId)?.code}`;
       if (reinvites.blocked(pair)) return { ok: false, error: msg('Hai appena invitato questo amico: riprova tra poco') };
       const res = lobby.invite(playerId, other, p?.team === true);
       if (!res.ok) return res;
