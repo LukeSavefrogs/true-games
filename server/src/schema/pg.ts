@@ -199,3 +199,23 @@ export const gameReleases = pgTable('game_releases', {
   gameId: text('game_id').primaryKey(),
   liveAt: text('live_at').notNull(),
 });
+
+/**
+ * Devices that receive push notifications for an account: the browser's push
+ * subscription (its address and encryption keys), see src/push.ts.
+ */
+export const pushSubscriptions = pgTable(
+  'push_subscriptions',
+  {
+    endpoint: text('endpoint').primaryKey(),
+    userId: text('user_id')
+      .notNull()
+      .references(() => users.id),
+    /** SHA-256 of the session that subscribed: logging out stops its notifications. */
+    sessionHash: text('session_hash').notNull(),
+    p256dh: text('p256dh').notNull(),
+    auth: text('auth').notNull(),
+    createdAt: text('created_at').notNull(),
+  },
+  (t) => [index('push_subscriptions_user').on(t.userId)],
+);

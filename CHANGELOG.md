@@ -14,6 +14,9 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - **5 Dice**: new dice game for 2–4 players, online or against the
   computer: three rolls a turn, lock the dice you want to keep and fill
   the 13 boxes of the score sheet.
+- **Notifications**: turn them on in the profile to get game invitations
+  and friend requests even with the app closed. Friends can then invite
+  you even when you're offline.
 
 ### Changed
 

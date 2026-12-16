@@ -39,6 +39,8 @@ COPY server/package.json server/
 # Read by the server at run time, next to its bundle.
 COPY server/drizzle server/drizzle
 COPY server/emails server/emails
+# The client's catalogs translate the push notifications.
+COPY client/src/i18n/locales client/src/i18n/locales
 COPY --from=build /app/server/dist server/dist
 COPY --from=build /app/client/dist client/dist
 EXPOSE 3001
