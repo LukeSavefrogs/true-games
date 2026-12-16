@@ -1,0 +1,41 @@
+import { expect, type Browser, type Page } from '@playwright/test';
+import { open } from './helpers';
+
+/** Two guests in a started online Tris room: `first` has the first move. */
+export async function startTris(browser: Browser) {
+  const anna = await (await browser.newContext()).newPage();
+  const bruno = await (await browser.newContext()).newPage();
+
+  await open(anna, '/game/tris');
+  await anna.getByLabel('Il tuo nome').fill('Anna');
+  await anna.getByRole('button', { name: 'Crea una stanza' }).click();
+  await expect(anna).toHaveURL(/\/room\/\w{4}$/);
+  const code = anna.url().split('/').pop()!;
+
+  await open(bruno, '/game/tris');
+  await bruno.getByLabel('Il tuo nome').fill('Bruno');
+  await bruno.getByPlaceholder('CODICE').fill(code);
+  await bruno.getByRole('button', { name: 'Entra', exact: true }).click();
+  await expect(bruno).toHaveURL(new RegExp(`/room/${code}$`));
+  await expect(anna.getByText('Bruno')).toBeVisible();
+
+  await anna.getByRole('button', { name: 'Inizia la partita' }).click();
+  for (const page of [anna, bruno]) await expect(page.locator('.tris-cell')).toHaveCount(9);
+  let first: Page | undefined;
+  await expect
+    .poll(async () => {
+      if (await anna.getByText('Tocca a te').isVisible()) first = anna;
+      else if (await bruno.getByText('Tocca a te').isVisible()) first = bruno;
+      return !!first;
+    })
+    .toBe(true);
+  const second = first! === anna ? bruno : anna;
+  return { anna, bruno, code, first: first!, second };
+}
+
+/** Plays a Tris cell (1–9) and waits for the other player to see it. */
+export async function play(page: Page, other: Page, cell: number) {
+  const marks = await other.locator('.tris-cell:not(.mark-none)').count();
+  await page.getByRole('button', { name: `Casella ${cell}`, exact: true }).click();
+  await expect(other.locator('.tris-cell:not(.mark-none)')).toHaveCount(marks + 1);
+}
