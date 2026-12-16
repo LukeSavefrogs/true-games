@@ -14,8 +14,11 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - **Computer screens**: the game catalogue, game pages and tables use more
   of the screen. The catalogue shows more games per row, a game's page
   puts the picture beside the ways to play, and boards (Chess, Italian
-  Checkers, Four in a Row, Sudoku, Memory and others) grow with the
+  Checkers, Line 4, Sudoku, At a Glance and others) grow with the
   window's height. Card tables, forms and phones look as before.
+- **Game names**: Four in a Row is now called Line 4, Memory is now At a
+  Glance and Kaboo is now Change! Rules, records and missions stay the
+  same.
 - **Snake**: in Classic mode the snake stops speeding up once it reaches
   the Hard speed, so long games stay playable.
 
@@ -212,11 +215,11 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - **Battleship**: online or against the computer, with the fleet placed
   by hand or at random, maps with islands, and optional extra shot on a
   hit and time limit.
-- **Kaboo**: a memory and bluff card game for 2–4 players, with card
-  powers, quick discard and "Kaboo!" to close with the lowest total.
-- **Four in a Row**: online, against the computer or two on one device,
+- **Change!**: a memory and bluff card game for 2–4 players, with card
+  powers, quick discard and "Change!" to close with the lowest total.
+- **Line 4**: online, against the computer or two on one device,
   with bigger grids, a row-removal mode and timers.
-- **Memory**: online, against the computer or two on one device, with
+- **At a Glance**: online, against the computer or two on one device, with
   three grid sizes, six picture themes and an optional timer.
 - **Rock, Paper, Scissors**: online or against the computer, with Lizard
   & Spock, best of 3/5/7 and a timer.

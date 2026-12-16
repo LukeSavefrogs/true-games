@@ -185,7 +185,7 @@ export function KabooTable({ view: v, name, canAct, you, onMove, tick }: Props) 
           : say(l.player, msg({ message: '{card} non è uguale: tu peschi una carta di penalità' }), msg({ message: '{card} non è uguale: {name} pesca una carta di penalità' }), { card: cardName(l.card) });
         break;
       case 'kaboo':
-        note = <><Megaphone size={16} /> {say(l.player, msg`Tu chiami Kaboo!`, msg({ message: '{name} chiama Kaboo!' }))}</>;
+        note = <><Megaphone size={16} /> {say(l.player, msg`Tu chiami «Change!»`, msg({ message: '{name} chiama «Change!»' }))}</>;
         break;
       case 'timeout':
         note = <><Timer size={16} /> {say(l.player, msg`Tempo scaduto: tu passi il turno`, msg({ message: 'Tempo scaduto: {name} passa il turno' }))}</>;
@@ -209,7 +209,7 @@ export function KabooTable({ view: v, name, canAct, you, onMove, tick }: Props) 
     else if (v.power === 'other') status = t`Potere: guarda una carta di un avversario`;
     else if (v.power === 'look') status = t`Potere del Re nero: guarda una carta qualsiasi`;
     else if (v.power === 'swap') status = sel ? t`Scegli la seconda carta da scambiare` : t`Potere: scegli due carte da scambiare`;
-    else status = v.caller !== null ? t`Ultimo turno: pesca una carta` : t`Pesca dal mazzo, prendi dagli scarti o chiama Kaboo!`;
+    else status = v.caller !== null ? t`Ultimo turno: pesca una carta` : t`Pesca dal mazzo, prendi dagli scarti o chiama «Change!»`;
   } else if (!(mine && v.turn === me)) {
     status = t`Tocca a ${ph({ name: who(v.turn) })}…`;
   } else {
@@ -270,7 +270,7 @@ export function KabooTable({ view: v, name, canAct, you, onMove, tick }: Props) 
             {name(id)}
             {id === you && name(id) !== t`Tu` && <small>{t`(tu)`}</small>}
             {target !== null && <b className="kb-total" title={t`Punti`}>{v.totals[i]}</b>}
-            {i === v.caller && <em className="kb-called">Kaboo!</em>}
+            {i === v.caller && <em className="kb-called">Change!</em>}
           </span>
         ))}
       </div>
@@ -343,7 +343,7 @@ export function KabooTable({ view: v, name, canAct, you, onMove, tick }: Props) 
       <div className="kb-actions">
         {idle && v.caller === null && (
           <button type="button" className="btn kb-kaboo" onClick={() => onMove({ type: 'kaboo' })}>
-            <Megaphone size={22} /> Kaboo!
+            <Megaphone size={22} /> Change!
           </button>
         )}
         {myTurn && v.power && (
@@ -371,7 +371,7 @@ export function KabooTable({ view: v, name, canAct, you, onMove, tick }: Props) 
             {v.players.map((id, i) => (
               <tr key={id} className={v.winners?.includes(i) ? 'won' : ''}>
                 <td style={{ ['--seat' as string]: seatColor(i) }} className="kb-who">
-                  {name(id)} {i === v.caller && <em className="kb-called">Kaboo!</em>}
+                  {name(id)} {i === v.caller && <em className="kb-called">Change!</em>}
                 </td>
                 <td>{v.scores![i]}</td>
                 {target !== null && <td><b>{v.totals[i]}</b></td>}
@@ -383,7 +383,7 @@ export function KabooTable({ view: v, name, canAct, you, onMove, tick }: Props) 
 
       {shout !== null && (
         <div className="kb-shout" key={shout} role="status" onClick={() => setShout(null)}>
-          <span>Kaboo!</span>
+          <span>Change!</span>
         </div>
       )}
 

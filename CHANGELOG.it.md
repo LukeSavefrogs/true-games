@@ -14,9 +14,12 @@ e questo progetto segue il [Versionamento Semantico](https://semver.org/lang/it/
 - **Schermi del computer**: il catalogo, le pagine dei giochi e i tavoli
   usano più spazio dello schermo. Il catalogo mostra più giochi per riga,
   la pagina di un gioco mette l'immagine accanto ai modi di giocare e i
-  tavoli (Scacchi, Dama Italiana, Forza Quattro, Sudoku, Memory e altri)
+  tavoli (Scacchi, Dama Italiana, Linea 4, Sudoku, Colpo d'occhio e altri)
   crescono con l'altezza della finestra. Tavoli di carte, moduli e
   telefoni restano come prima.
+- **Nomi dei giochi**: Forza Quattro ora si chiama Linea 4, Memory ora è
+  Colpo d'occhio e Kaboo ora è Change! Regole, record e missioni restano
+  gli stessi.
 - **Snake**: nella modalità Classica il serpente smette di accelerare
   quando arriva alla velocità di Difficile, così le partite lunghe
   restano giocabili.
@@ -222,13 +225,13 @@ e questo progetto segue il [Versionamento Semantico](https://semver.org/lang/it/
 - **Battaglia Navale**: online o contro il computer, con la flotta
   schierata a mano o a caso, mappe con isole, e a scelta un tiro extra a
   ogni colpo e un tempo limite.
-- **Kaboo**: gioco di carte di memoria e bluff da 2 a 4 giocatori, con
-  poteri delle carte, scarto rapido e "Kaboo!" per chiudere col totale più
+- **Change!**: gioco di carte di memoria e bluff da 2 a 4 giocatori, con
+  poteri delle carte, scarto rapido e "Change!" per chiudere col totale più
   basso.
-- **Forza Quattro**: online, contro il computer o in due sullo stesso
+- **Linea 4**: online, contro il computer o in due sullo stesso
   dispositivo, con griglie più grandi, una modalità a rimozione di righe e
   tempi limite.
-- **Memory**: online, contro il computer o in due sullo stesso
+- **Colpo d'occhio**: online, contro il computer o in due sullo stesso
   dispositivo, con tre dimensioni di griglia, sei temi di immagini e un
   timer facoltativo.
 - **Sasso, Carta, Forbice**: online o contro il computer, con Lucertola e

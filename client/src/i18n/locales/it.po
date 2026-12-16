@@ -1485,8 +1485,8 @@ msgstr "Aspetta che inizi il gioco"
 
 #. js-lingui-explicit-id
 #: ../shared/src/games/kaboo.ts
-msgid "Hai chiamato Kaboo: le tue carte sono bloccate"
-msgstr "Hai chiamato Kaboo: le tue carte sono bloccate"
+msgid "Hai chiamato «Change!»: le tue carte sono bloccate"
+msgstr "Hai chiamato «Change!»: le tue carte sono bloccate"
 
 #. js-lingui-explicit-id
 #: ../shared/src/games/kaboo.ts
@@ -1510,13 +1510,13 @@ msgstr "Non hai carte da scambiare"
 
 #. js-lingui-explicit-id
 #: ../shared/src/games/kaboo.ts
-msgid "Puoi chiamare Kaboo solo al posto di pescare"
-msgstr "Puoi chiamare Kaboo solo al posto di pescare"
+msgid "Puoi chiamare «Change!» solo al posto di pescare"
+msgstr "Puoi chiamare «Change!» solo al posto di pescare"
 
 #. js-lingui-explicit-id
 #: ../shared/src/games/kaboo.ts
-msgid "Kaboo è già stato chiamato"
-msgstr "Kaboo è già stato chiamato"
+msgid "«Change!» è già stato chiamato"
+msgstr "«Change!» è già stato chiamato"
 
 #. js-lingui-explicit-id
 #: ../shared/src/games/kaboo.ts
@@ -1555,8 +1555,8 @@ msgstr "Scegli due carte diverse"
 
 #. js-lingui-explicit-id
 #: ../shared/src/games/kaboo.ts
-msgid "Le carte di chi ha chiamato Kaboo sono bloccate"
-msgstr "Le carte di chi ha chiamato Kaboo sono bloccate"
+msgid "Le carte di chi ha chiamato «Change!» sono bloccate"
+msgstr "Le carte di chi ha chiamato «Change!» sono bloccate"
 
 #. js-lingui-explicit-id
 #: ../shared/src/games/ludo.ts
@@ -6046,12 +6046,12 @@ msgid "Indovina la parola prima che l’omino sia completo."
 msgstr "Indovina la parola prima che l’omino sia completo."
 
 #: src/games/index.ts
-msgid "Kaboo"
-msgstr "Kaboo"
+msgid "Change!"
+msgstr "Change!"
 
 #: src/games/index.ts
-msgid "Ricorda le tue carte coperte e grida «Kaboo!» col totale più basso."
-msgstr "Ricorda le tue carte coperte e grida «Kaboo!» col totale più basso."
+msgid "Ricorda le tue carte coperte e grida «Change!» col totale più basso."
+msgstr "Ricorda le tue carte coperte e grida «Change!» col totale più basso."
 
 #: src/games/index.ts
 msgid "Sasso, Carta, Forbice"
@@ -6062,8 +6062,8 @@ msgid "Sfida lampo: scegli in segreto e scopri chi vince."
 msgstr "Sfida lampo: scegli in segreto e scopri chi vince."
 
 #: src/games/index.ts
-msgid "Forza Quattro"
-msgstr "Forza Quattro"
+msgid "Linea 4"
+msgstr "Linea 4"
 
 #: src/games/index.ts
 msgid "Fai cadere i dischi e mettine quattro in fila."
@@ -6078,8 +6078,8 @@ msgid "Schiera la flotta tra le isole e affonda quella avversaria."
 msgstr "Schiera la flotta tra le isole e affonda quella avversaria."
 
 #: src/games/index.ts
-msgid "Memory"
-msgstr "Memory"
+msgid "Colpo d'occhio"
+msgstr "Colpo d'occhio"
 
 #: src/games/index.ts
 msgid "Scopri due carte alla volta e trova più coppie dell'avversario."
@@ -6238,8 +6238,8 @@ msgid "{n} di {suit}"
 msgstr "{n} di {suit}"
 
 #: src/games/kaboo/KabooLocal.tsx
-msgid "Hai 4 carte coperte: guardane 2 all'inizio e ricordale. Cambia le carte alte con quelle basse e chiama «Kaboo!» quando pensi di avere il totale più basso."
-msgstr "Hai 4 carte coperte: guardane 2 all'inizio e ricordale. Cambia le carte alte con quelle basse e chiama «Kaboo!» quando pensi di avere il totale più basso."
+msgid "Hai 4 carte coperte: guardane 2 all'inizio e ricordale. Cambia le carte alte con quelle basse e chiama «Change!» quando pensi di avere il totale più basso."
+msgstr "Hai 4 carte coperte: guardane 2 all'inizio e ricordale. Cambia le carte alte con quelle basse e chiama «Change!» quando pensi di avere il totale più basso."
 
 #: src/games/kaboo/KabooLocal.tsx
 msgid "Difficoltà: {level}"
@@ -6286,8 +6286,8 @@ msgid "Sul 4 scartato butti il tuo 4: una carta in meno!"
 msgstr "Sul 4 scartato butti il tuo 4: una carta in meno!"
 
 #: src/games/kaboo/KabooRules.tsx
-msgid "Quando pensi di avere il totale più basso, al posto di pescare premi <0>«Kaboo!»</0>: le tue carte restano bloccate (nessuno può scambiarle) e gli altri giocano un ultimo turno a testa. Poi si scoprono tutte le carte."
-msgstr "Quando pensi di avere il totale più basso, al posto di pescare premi <0>«Kaboo!»</0>: le tue carte restano bloccate (nessuno può scambiarle) e gli altri giocano un ultimo turno a testa. Poi si scoprono tutte le carte."
+msgid "Quando pensi di avere il totale più basso, al posto di pescare premi <0>«Change!»</0>: le tue carte restano bloccate (nessuno può scambiarle) e gli altri giocano un ultimo turno a testa. Poi si scoprono tutte le carte."
+msgstr "Quando pensi di avere il totale più basso, al posto di pescare premi <0>«Change!»</0>: le tue carte restano bloccate (nessuno può scambiarle) e gli altri giocano un ultimo turno a testa. Poi si scoprono tutte le carte."
 
 #: src/games/kaboo/KabooRules.tsx
 msgid "Prima della partita si sceglie la durata e se giocare senza limiti o a tempo (15 o 20 secondi per mossa: allo scadere il turno passa)."
@@ -6394,12 +6394,12 @@ msgid "{card} non è uguale: {name} pesca una carta di penalità"
 msgstr "{card} non è uguale: {name} pesca una carta di penalità"
 
 #: src/games/kaboo/KabooTable.tsx
-msgid "Tu chiami Kaboo!"
-msgstr "Tu chiami Kaboo!"
+msgid "Tu chiami «Change!»"
+msgstr "Tu chiami «Change!»"
 
 #: src/games/kaboo/KabooTable.tsx
-msgid "{name} chiama Kaboo!"
-msgstr "{name} chiama Kaboo!"
+msgid "{name} chiama «Change!»"
+msgstr "{name} chiama «Change!»"
 
 #: src/games/kaboo/KabooTable.tsx
 msgid "Tempo scaduto: tu passi il turno"
@@ -6466,8 +6466,8 @@ msgid "Ultimo turno: pesca una carta"
 msgstr "Ultimo turno: pesca una carta"
 
 #: src/games/kaboo/KabooTable.tsx
-msgid "Pesca dal mazzo, prendi dagli scarti o chiama Kaboo!"
-msgstr "Pesca dal mazzo, prendi dagli scarti o chiama Kaboo!"
+msgid "Pesca dal mazzo, prendi dagli scarti o chiama «Change!»"
+msgstr "Pesca dal mazzo, prendi dagli scarti o chiama «Change!»"
 
 #: src/games/kaboo/KabooTable.tsx
 msgid "Tocca a te!"

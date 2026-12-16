@@ -87,7 +87,7 @@ export function KabooRules() {
           </RulesExample>
           <p>
             <Trans>
-              Quando pensi di avere il totale più basso, al posto di pescare premi <b>«Kaboo!»</b>: le tue carte restano
+              Quando pensi di avere il totale più basso, al posto di pescare premi <b>«Change!»</b>: le tue carte restano
               bloccate (nessuno può scambiarle) e gli altri giocano un ultimo turno a testa. Poi si scoprono tutte le carte.
             </Trans>
           </p>
