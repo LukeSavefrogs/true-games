@@ -21,6 +21,7 @@ import { LocalEnd } from '../../components/EndScreen';
 import { GameOptionsForm } from '../../components/GameOptionsForm';
 import { tr } from '../../i18n';
 import { KabooTable } from './KabooTable';
+import { SetupButton } from '../../marathon/SetupButton';
 
 const LEVELS: Record<KabooLevel, MessageDescriptor> = { facile: msg`Facile`, medio: msg`Medio`, difficile: msg`Difficile` };
 /** How long a CPU thinks before a move. */
@@ -79,6 +80,7 @@ interface GameProps {
 const isCpu = (id: PlayerId) => id.startsWith('cpu');
 
 function KabooCpuGame({ ids, level, options, onChange }: GameProps) {
+  // Leaving the page now loses the game: LocalPage asks first.
   const [state, setState] = useState<KabooState>(() => kaboo.setup(ids, options));
   const [round, setRound] = useState(0);
   const [score, setScore] = useState({ win: 0, loss: 0 });
@@ -158,9 +160,9 @@ function KabooCpuGame({ ids, level, options, onChange }: GameProps) {
       </div>
       <KabooTable view={view} name={name} canAct you="tu" onMove={(m) => play(m, 'tu')} tick={state} />
       {result && <LocalEnd result={result} name={name} you="tu" onRematch={rematch} />}
-      <button className="btn" onClick={onChange}>
+      <SetupButton onClick={onChange}>
         {t`Cambia opzioni`}
-      </button>
+      </SetupButton>
       <p className="hint">{t`Le partite contro il computer non assegnano punti in classifica.`}</p>
     </div>
   );

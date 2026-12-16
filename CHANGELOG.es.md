@@ -24,6 +24,11 @@ y este proyecto sigue el [Versionado Semántico](https://semver.org/lang/es/spec
 
 ### Cambiado
 
+- **Partidas en el dispositivo**: salir de una partida en curso (la
+  flecha, el botón atrás del navegador o "Cambiar rivales o reglas")
+  pide confirmación primero, para no perder por error una partida contra
+  el ordenador o en la misma pantalla.
+
 - **Revancha**: online la revancha la tienen que pedir todos los
   jugadores, y la pantalla de fin de partida muestra quién ya la ha pedido
   (tocando de nuevo se cancela). Luego se vuelve a la sala, donde el
