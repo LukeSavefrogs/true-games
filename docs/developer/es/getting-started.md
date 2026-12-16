@@ -36,7 +36,14 @@ docker compose run --rm deps npm run typecheck
 
 Las pruebas están junto al código (`*.test.ts`) y usan [Vitest](https://vitest.dev). `npm run test:watch` las repite con cada cambio.
 
-En GitHub, la CI ejecuta typecheck, pruebas y builds en cada pull request. La comprobación de los sonidos y la de los workflows solo se ejecutan cuando cambian esos archivos.
+Las pruebas end-to-end (`tests/e2e/`) abren la app compilada en un navegador real con [Playwright](https://playwright.dev): todas las páginas de los juegos, partidas contra el ordenador y en solitario, salas online con dos jugadores y un espectador, las cuentas con sus emails (recogidos por un buzón falso), los idiomas y el juego sin conexión. Se ejecutan en tu ordenador, fuera de Docker:
+
+```sh
+npx playwright install chromium   # una vez
+npm run e2e                       # compila, arranca un servidor con una base de datos vacía y ejecuta las pruebas
+```
+
+En GitHub, la CI ejecuta typecheck, pruebas, builds y pruebas end-to-end en cada pull request. La comprobación de los sonidos y la de los workflows solo se ejecutan cuando cambian esos archivos.
 
 ## Ajustes para el desarrollo
 

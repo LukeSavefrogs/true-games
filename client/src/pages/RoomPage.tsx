@@ -2,7 +2,7 @@ import { Trans } from '@lingui/react/macro';
 import { t, plural, ph } from '@lingui/core/macro';
 import { getGame } from '@veroplay/shared';
 import { ArrowLeft, Check, Crown, Eye, LogOut, Share2, Trophy, Tv } from 'lucide-react';
-import { useEffect, useState, type FormEvent, type ReactNode } from 'react';
+import { useEffect, useMemo, useState, type FormEvent, type ReactNode } from 'react';
 import { Link, useNavigate, useParams } from 'react-router';
 import { Avatar } from '../components/Avatar';
 import { useBackGuard } from '../components/backGuard';
@@ -32,6 +32,9 @@ export function RoomPage() {
   const account = useAccount();
   const [guestName, setName] = useState(getName());
   const navigate = useNavigate();
+  // Decided on arrival only: switching the wrapper later (e.g. once the game
+  // starts and becomes the active one) would remount the room mid-game.
+  const rejoining = useMemo(() => currentActiveGame()?.code === code.toUpperCase(), [code]);
   if (account === undefined) return null;
   // With an account the server always uses the username.
   const name = account ? account.username : guestName;
@@ -39,7 +42,7 @@ export function RoomPage() {
   // Guests can pick another name, e.g. if theirs belongs to an account.
   const room = <Room code={code.toUpperCase()} name={name} changeName={account ? undefined : () => setName('')} />;
   // Going back to your game in progress asks nothing.
-  if (currentActiveGame()?.code === code.toUpperCase()) return room;
+  if (rejoining) return room;
   // Playing online ends the single-player games left halfway, once confirmed.
   return (
     <SuspendedGuard key={code} onCancel={() => navigate('/games')}>

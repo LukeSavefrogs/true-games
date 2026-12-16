@@ -40,6 +40,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 - **Top bar**: the Leaderboard icon shows its name when you hover over
   it, like the sound and profile icons.
+- **Online games**: the phone's or browser's back button now asks before
+  leaving a game in progress, as it already did in games on this device.
 
 ## [0.6.0] - 2026-12-16
 
