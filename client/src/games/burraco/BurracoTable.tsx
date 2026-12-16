@@ -15,7 +15,7 @@ import {
   type BurracoView,
   type PlayerId,
 } from '@veroplay/shared';
-import { ArrowDownUp, Bot, Layers, PackageOpen, Sparkles, Timer, Trash2 } from 'lucide-react';
+import { ArrowDownUp, Bot, Hourglass, Layers, PackageOpen, Sparkles, Timer, Trash2 } from 'lucide-react';
 import { useEffect, useMemo, useRef, useState, type ReactNode } from 'react';
 import { playSound } from '../../audio';
 import { useEndDetails } from '../../components/endDetails';
@@ -244,15 +244,23 @@ export function BurracoTable({ view: v, name, canAct, you, onMove, error, tick }
 
   function teamArea(team: number) {
     const melds = v.melds.filter((m) => m.team === team);
+    // The board of whoever is playing lights up in their color.
+    const inTurn = playing && burracoTeamOf(v, v.turn) === team;
     return (
       <section
         key={team}
-        className={`bu-team ${team === myTeam && me >= 0 ? 'mine' : ''} ${team === myTeam ? dropOn('table') : ''}`}
+        className={`bu-team ${team === myTeam && me >= 0 ? 'mine' : ''} ${inTurn ? 'turn' : ''} ${team === myTeam ? dropOn('table') : ''}`}
+        aria-current={inTurn ? 'true' : undefined}
         data-drop={team === myTeam && me >= 0 ? 'table' : undefined}
         style={{ ['--team' as string]: teamColor(team) }}>
         <header className="bu-team-head">
           <b>{teamName(team)}</b>
           <span>{pointsOf(teamSeats(team))}</span>
+          {inTurn && (
+            <span className="bu-turn-pill">
+              <Hourglass size={13} /> {isYou(v.turn) ? t`Tocca a te` : teamSeats(team).length > 1 ? t`Tocca a ${ph({ name: who(v.turn) })}` : t`Di turno`}
+            </span>
+          )}
           {v.took[team] && (
             <span className="bu-took" title={t`Ha preso il pozzetto`}>
               <PackageOpen size={14} /> {t`Pozzetto`}

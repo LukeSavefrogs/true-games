@@ -13,6 +13,20 @@
   background: color-mix(in srgb, var(--team) 8%, transparent); --card-w: 36px;
 }
 .bu-team.mine { --card-w: 40px; }
+/* The board of whoever is playing: full border in their color, a stronger wash and a soft glow. */
+.bu-team { transition: border-color 0.3s, background-color 0.3s, box-shadow 0.3s; }
+.bu-team.turn {
+  border-color: var(--team); background: color-mix(in srgb, var(--team) 20%, transparent);
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--team) 25%, transparent), 0 0 18px color-mix(in srgb, var(--team) 45%, transparent);
+  animation: bu-turn-glow 2s ease-in-out infinite;
+}
+@keyframes bu-turn-glow {
+  50% { box-shadow: 0 0 0 5px color-mix(in srgb, var(--team) 15%, transparent), 0 0 26px color-mix(in srgb, var(--team) 55%, transparent); }
+}
+.bu-turn-pill {
+  display: inline-flex; align-items: center; gap: 0.25rem; margin-left: auto; padding: 0.1rem 0.55rem; border-radius: 999px;
+  background: var(--team); color: var(--on-accent); font-weight: 700; font-size: 0.78rem;
+}
 .bu-team-head { display: flex; flex-wrap: wrap; align-items: center; gap: 0.6rem; margin-bottom: 0.4rem; font-size: 0.9rem; }
 .bu-team-head b { color: var(--team); }
 .bu-took {
@@ -99,5 +113,5 @@ button.bu-meld { cursor: pointer; border-color: var(--text); animation: kb-nudge
   .bu-center { --card-w: 40px; }
 }
 @media (prefers-reduced-motion: reduce) {
-  button.bu-meld, .bu-discards .bu-fan { animation: none !important; }
+  button.bu-meld, .bu-discards .bu-fan, .bu-team.turn { animation: none !important; }
 }
