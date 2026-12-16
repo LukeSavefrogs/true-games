@@ -6022,6 +6022,10 @@ msgid "Il classico con le carte italiane: supera i 60 punti."
 msgstr "The classic with Italian cards: score over 60 points."
 
 #: src/games/index.ts
+msgid "2 o 4 giocatori (a coppie)"
+msgstr "2 or 4 players (in pairs)"
+
+#: src/games/index.ts
 msgid "Scartino"
 msgstr "Scartino"
 

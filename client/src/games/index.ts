@@ -208,7 +208,7 @@ const games: Entry<GameUi>[] = [
     icon: Spade,
     art: briscolaArt,
     tagline: msg`Il classico con le carte italiane: supera i 60 punti.`,
-    players: msg`2–4 giocatori`,
+    players: msg`2 o 4 giocatori (a coppie)`,
     localModes: ['local', 'cpu'],
     Local: BriscolaLocal,
     Online: BriscolaOnline,

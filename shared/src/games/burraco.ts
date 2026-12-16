@@ -879,7 +879,11 @@ export const burraco: TurnBasedGame<BurracoState, BurracoMove> = {
   currentPlayer: (s) => (s.phase === 'draw' || s.phase === 'play' ? s.seats[s.turn] : null),
   checkMove: check,
   applyMove: (s, move, player) => apply(s, move, s.seats.indexOf(player), Date.now()),
-  result: (s) => (s.winners ? { winners: s.winners } : null),
+  result(s) {
+    // A game saved before the 3-player rules (no sides): the server drops it on restore.
+    if (!Array.isArray(s.sides) || s.sides.length !== s.seats.length) throw new Error('Burraco state without sides');
+    return s.winners ? { winners: s.winners } : null;
+  },
   // Games with a computer player award no points.
   participants: (s) => (s.cpu.some(Boolean) ? [] : s.seats),
   playerView: (s, viewer) => burracoView(s, viewer),

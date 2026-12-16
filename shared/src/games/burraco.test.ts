@@ -279,6 +279,11 @@ describe('burraco scores', () => {
     expect(burraco.result(won)).toEqual({ winners: ['a'] });
   });
 
+  it('refuses a state saved before the 3-player rules', () => {
+    const { sides: _, ...old } = playing();
+    expect(() => burraco.result(old as BurracoState)).toThrow();
+  });
+
   it('starts the next hand by itself after the summary', () => {
     const s = { ...playing(), phase: 'summary' as const, stepAt: 1000 };
     expect(burraco.deadline!(s)).toBe(1000 + BURRACO_SUMMARY_MS);
