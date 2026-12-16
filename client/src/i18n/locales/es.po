@@ -3159,12 +3159,19 @@ msgstr "Clásica"
 
 #: src/components/missionRules.ts
 #: src/games/airhockey/AirHockeyLocal.tsx
+#: src/games/battleship/BattleshipLocal.tsx
+#: src/games/chess/ChessLocal.tsx
+#: src/games/dama/DamaLocal.tsx
+#: src/games/farkle/FarkleLocal.tsx
+#: src/games/forza4/Forza4Local.tsx
 #: src/games/kaboo/KabooLocal.tsx
+#: src/games/memory/MemoryLocal.tsx
 #: src/games/snake/SnakeCollection.tsx
 #: src/games/snake/SnakeLocal.tsx
 #: src/games/solitaire/SolitaireLocal.tsx
 #: src/games/soloRecords.ts
 #: src/games/sudoku/SudokuLocal.tsx
+#: src/games/tris/TrisLocal.tsx
 msgid "Facile"
 msgstr "Fácil"
 
@@ -3181,7 +3188,13 @@ msgstr "Medio"
 
 #: src/components/missionRules.ts
 #: src/games/airhockey/AirHockeyLocal.tsx
+#: src/games/battleship/BattleshipLocal.tsx
+#: src/games/chess/ChessLocal.tsx
+#: src/games/dama/DamaLocal.tsx
+#: src/games/farkle/FarkleLocal.tsx
+#: src/games/forza4/Forza4Local.tsx
 #: src/games/kaboo/KabooLocal.tsx
+#: src/games/memory/MemoryLocal.tsx
 #: src/games/snake/SnakeCollection.tsx
 #: src/games/snake/SnakeLocal.tsx
 #: src/games/solitaire/SolitaireLocal.tsx
@@ -3681,27 +3694,8 @@ msgstr "Mesa de air hockey"
 #: src/games/forza4/Forza4Local.tsx
 #: src/games/memory/MemoryLocal.tsx
 #: src/games/tris/TrisLocal.tsx
-msgid "facile"
-msgstr "fácil"
-
-#: src/games/battleship/BattleshipLocal.tsx
-#: src/games/chess/ChessLocal.tsx
-#: src/games/dama/DamaLocal.tsx
-#: src/games/farkle/FarkleLocal.tsx
-#: src/games/forza4/Forza4Local.tsx
-#: src/games/memory/MemoryLocal.tsx
-#: src/games/tris/TrisLocal.tsx
-msgid "media"
-msgstr "media"
-
-#: src/games/battleship/BattleshipLocal.tsx
-#: src/games/chess/ChessLocal.tsx
-#: src/games/dama/DamaLocal.tsx
-#: src/games/farkle/FarkleLocal.tsx
-#: src/games/forza4/Forza4Local.tsx
-#: src/games/memory/MemoryLocal.tsx
-msgid "difficile"
-msgstr "difícil"
+msgid "Media"
+msgstr "Media"
 
 #: src/games/battleship/BattleshipRules.tsx
 msgid "Affondare tutte le navi dell'avversario prima che lui affondi le tue."
@@ -8413,8 +8407,8 @@ msgid "Casella {n}"
 msgstr "Casilla {n}"
 
 #: src/games/tris/TrisLocal.tsx
-msgid "impossibile"
-msgstr "imposible"
+msgid "Impossibile"
+msgstr "Imposible"
 
 #: src/games/tris/TrisLocal.tsx
 msgid "Turno di {name}"
@@ -8555,12 +8549,14 @@ msgstr "Crear una sala"
 
 #: src/marathon/MarathonPage.tsx
 #: src/pages/GamePage.tsx
+#: src/pages/RoomPage.tsx
 #: src/pages/WatchPage.tsx
 msgid "CODICE"
 msgstr "CÓDIGO"
 
 #: src/marathon/MarathonPage.tsx
 #: src/pages/GamePage.tsx
+#: src/pages/RoomPage.tsx
 msgid "Entra"
 msgstr "Entrar"
 
@@ -8703,6 +8699,7 @@ msgid "vittorie"
 msgstr "victorias"
 
 #: src/pages/AccountPage.tsx
+#: src/pages/LeaderboardPage.tsx
 msgid "vinte"
 msgstr "ganadas"
 
@@ -9088,12 +9085,12 @@ msgid "Il tuo record"
 msgstr "Tu récord"
 
 #: src/pages/RecordsBoard.tsx
-msgid "Non hai ancora un record qui: gioca una partita per stabilirlo."
-msgstr "Aún no tienes un récord aquí: juega una partida para establecerlo."
+msgid "Nessun record ancora qui: gioca una partita e sii il primo!"
+msgstr "Aún no hay récords aquí: juega una partida y sé el primero."
 
 #: src/pages/RecordsBoard.tsx
-msgid "Nessun record ancora qui. Sii il primo!"
-msgstr "Aún no hay récords aquí. ¡Sé el primero!"
+msgid "Non hai ancora un record qui: gioca una partita per stabilirlo."
+msgstr "Aún no tienes un récord aquí: juega una partida para establecerlo."
 
 #: src/pages/RecordsBoard.tsx
 msgid "Data"
@@ -9147,6 +9144,10 @@ msgstr "Entrar en la sala"
 #: src/pages/RoomPage.tsx
 msgid "Gioca con me! Stanza {code}"
 msgstr "¡Juega conmigo! Sala {code}"
+
+#: src/pages/RoomPage.tsx
+msgid "Il codice potrebbe essere sbagliato, o la partita è già finita."
+msgstr "Puede que el código esté mal, o que la partida ya haya terminado."
 
 #: src/pages/RoomPage.tsx
 msgid "Cambia nome"

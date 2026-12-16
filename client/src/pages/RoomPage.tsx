@@ -2,7 +2,7 @@ import { Trans } from '@lingui/react/macro';
 import { t, plural, ph } from '@lingui/core/macro';
 import { getGame } from '@veroplay/shared';
 import { ArrowLeft, Check, Crown, Eye, LogOut, Share2, Trophy, Tv } from 'lucide-react';
-import { useEffect, useState, type ReactNode } from 'react';
+import { useEffect, useState, type FormEvent, type ReactNode } from 'react';
 import { Link, useNavigate, useParams } from 'react-router';
 import { Avatar } from '../components/Avatar';
 import { useBackGuard } from '../components/backGuard';
@@ -50,7 +50,7 @@ export function RoomPage() {
 function Room({ code, name, changeName }: { code: string; name: string; changeName?: () => void }) {
   const navigate = useNavigate();
   const account = useAccount();
-  const { room, me, error, connected, updating, reactions, start, rematch, sendMove, streamMove, setOptions, react, pick } = useRoom(code, name);
+  const { room, me, error, notFound, connected, updating, reactions, start, rematch, sendMove, streamMove, setOptions, react, pick } = useRoom(code, name);
   const [copied, setCopied] = useState(false);
   const playing = !!me && room?.status === 'playing' && room.players.some((p) => p.id === me);
   // Kept while you look at other pages, to come back here; dropped once you
@@ -94,9 +94,13 @@ function Room({ code, name, changeName }: { code: string; name: string; changeNa
 
   if (error && (!room || !me)) {
     return (
-      <ErrorState icon={<Door />} title={error}>
+      <ErrorState
+        icon={<Door />}
+        title={error}
+        message={notFound ? t`Il codice potrebbe essere sbagliato, o la partita è già finita.` : undefined}
+      >
         <button className="btn primary" onClick={exit}>{room ? t`Torna indietro` : t`Vai ai giochi`}</button>
-        {changeName && <button className="btn" onClick={changeName}>{t`Cambia nome`}</button>}
+        {notFound ? <OtherCode /> : changeName && <button className="btn" onClick={changeName}>{t`Cambia nome`}</button>}
       </ErrorState>
     );
   }
@@ -282,6 +286,28 @@ function Room({ code, name, changeName }: { code: string; name: string; changeNa
 
       <LeaveGameDialog open={confirmLeave && playing} onLeave={exit} onStay={() => setConfirmLeave(false)} />
     </>
+  );
+}
+
+/** Joins another room, for when the code didn't match one. */
+function OtherCode() {
+  const navigate = useNavigate();
+  const [code, setCode] = useState('');
+  const join = (e: FormEvent) => {
+    e.preventDefault();
+    if (code.trim().length >= 4) navigate(`/room/${code.trim().toUpperCase()}`);
+  };
+  return (
+    <form className="row" onSubmit={join}>
+      <input
+        className="code-input"
+        value={code}
+        onChange={(e) => setCode(e.target.value.toUpperCase())}
+        placeholder={t`CODICE`}
+        maxLength={4}
+      />
+      <button className="btn" disabled={code.trim().length < 4}>{t`Entra`}</button>
+    </form>
   );
 }
 

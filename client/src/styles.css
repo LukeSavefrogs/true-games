@@ -118,7 +118,10 @@ h1, h2, .game-card strong, .outcome-text, .status, .turn-card, .watch-big { font
 @media (min-width: 560px) {
   .error-actions { flex-direction: row; flex-wrap: wrap; justify-content: center; max-width: none; }
   .error-actions .btn { min-width: 10rem; }
+  .error-actions form { flex: 0 1 20rem; }
 }
+.error-actions form .code-input { flex: 1; min-width: 0; }
+.error-actions form .btn { min-width: 0; }
 .error-details { width: 100%; font-size: 0.85rem; color: var(--muted); }
 .error-details summary { cursor: pointer; padding: 0.3rem; }
 .error-details code {
@@ -205,7 +208,13 @@ h1, h2, .game-card strong, .outcome-text, .status, .turn-card, .watch-big { font
   display: block; width: calc(100% + 2.2rem); max-width: none; margin: -1.1rem -1.1rem 0.5rem; aspect-ratio: 4 / 3; object-fit: cover;
   border-radius: var(--radius) var(--radius) 0 0; border-bottom: 1px solid var(--line);
 }
-.game-card:hover .game-art { filter: saturate(1.15); }
+.game-card:hover .game-art { filter: brightness(var(--art-dim)) saturate(1.15); }
+/* The watercolor art sits on white paper: a little dimmer at night, so it doesn't dazzle. */
+.game-art, .game-hero { --art-dim: 1; filter: brightness(var(--art-dim)); }
+:root[data-theme='dark'] :is(.game-art, .game-hero) { --art-dim: 0.85; }
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme]) :is(.game-art, .game-hero) { --art-dim: 0.85; }
+}
 .game-hero {
   display: block; width: 100%; max-width: 300px; aspect-ratio: 4 / 3; object-fit: cover; margin: 0.5rem auto 0;
   border-radius: var(--radius); border: 1px solid var(--line);
@@ -277,9 +286,14 @@ h1, h2, .game-card strong, .outcome-text, .status, .turn-card, .watch-big { font
 .segmented button, .chips button {
   display: inline-flex; align-items: center; justify-content: center; gap: 0.35rem;
   flex: 1; border: none; background: transparent; padding: 0.5rem 0.8rem; border-radius: 9px;
-  text-transform: capitalize; color: var(--muted);
+  color: var(--muted);
 }
 .chips button { flex: 0 0 auto; background: var(--card); border-radius: 999px; }
+/* Many games: one row to swipe on phones, instead of a wall of chips. */
+@media (max-width: 600px) {
+  .game-chips { flex-wrap: nowrap; overflow-x: auto; margin-inline: -1rem; padding: 0 1rem 0.3rem; scrollbar-width: none; }
+  .game-chips::-webkit-scrollbar { display: none; }
+}
 .segmented button.active, .chips button.active { background: var(--lavender); color: var(--ink); }
 
 .game-area { display: flex; flex-direction: column; align-items: center; gap: 0.8rem; }
@@ -449,7 +463,7 @@ main:has(.reactions) { padding-bottom: 5rem; }
 .board th, .board td { padding: 0.6rem 0.5rem; border-bottom: 1px solid var(--line); }
 .board tr.me td { background: color-mix(in srgb, var(--accent) 20%, transparent); }
 
-.stat-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(100px, 1fr)); gap: 0.6rem; }
+.stat-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0.6rem; }
 .stat { background: var(--card); border-radius: var(--radius); padding: 0.8rem; display: flex; flex-direction: column; align-items: center; }
 .stat b { font-size: 1.6rem; }
 .stat small { color: var(--muted); }
@@ -503,10 +517,16 @@ main:has(.reactions) { padding-bottom: 5rem; }
 .sound-toggle[aria-pressed='true'] { color: var(--muted); }
 
 /* Audio settings: a toggle and a volume slider for each sound */
-.audio-channel { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.2fr); gap: 12px; align-items: center; }
+/* A fixed label column: names stay on one line and the sliders line up. */
+.audio-channel { display: grid; grid-template-columns: minmax(0, 14rem) minmax(0, 1fr); gap: 12px; align-items: center; }
+.audio-channel .game-option .with-icon { white-space: nowrap; }
 .audio-channel input[type='range'] { width: 100%; padding: 0; border: none; background: none; accent-color: var(--accent); }
 .audio-channel input[type='range']:focus { outline: none; }
 .audio-channel input[type='range']:focus-visible { outline: 2px solid var(--accent); }
+/* Narrow phones: the slider gets its own full-width row under the name. */
+@media (max-width: 420px) {
+  .audio-channel { grid-template-columns: minmax(0, 1fr); gap: 4px; }
+}
 .audio-settings .game-option .with-icon { gap: 6px; }
 
 .crown { color: var(--gold); }

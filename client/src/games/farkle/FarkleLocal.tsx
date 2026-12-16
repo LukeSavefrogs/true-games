@@ -24,9 +24,9 @@ import { FarkleTable } from './FarkleTable';
 import './farkle.css';
 
 const LEVEL_NAMES: Record<FarkleLevel, MessageDescriptor> = {
-  facile: msg`facile`,
-  media: msg`media`,
-  difficile: msg`difficile`,
+  facile: msg`Facile`,
+  media: msg`Media`,
+  difficile: msg`Difficile`,
 };
 
 /** The computer waits for the dice to stop, then thinks a moment. */

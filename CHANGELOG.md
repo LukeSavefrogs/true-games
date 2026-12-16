@@ -27,6 +27,12 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   browser's back button or "Change opponents or rules") asks first, so
   a game against the computer or on the same screen isn't lost by
   mistake.
+- **Small fixes around the site**: tab labels keep their own capitals
+  ("Gioco del 15", not "Gioco Del 15"); the Records tab shows one
+  message when empty; on phones the leaderboard's games sit in one row to
+  swipe; personal stats add the win rate; game pictures are a little
+  dimmer in the dark theme; audio setting names no longer wrap; a room code
+  that isn't found explains why and lets you type another one.
 
 - **Rematch**: online, the rematch needs every player to ask for it, and
   the end screen shows who already did (pressing again takes it back).
