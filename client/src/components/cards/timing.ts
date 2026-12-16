@@ -13,9 +13,6 @@ import { parseNonNegative } from '../../parseNonNegative';
  */
 export const TURN_GAP_MS = parseNonNegative(import.meta.env.VITE_TURN_GAP_MS) ?? 500;
 
-/** The computer moves once the pause is over and the cards have landed. */
-export const CPU_DELAY_MS = TURN_GAP_MS + 300;
-
 /** Cards flying between places (CardMotion). */
 export const FLIGHT = {
   /** How long a card takes to fly from one place to another. */
@@ -26,6 +23,12 @@ export const FLIGHT = {
   exitStaggerMs: 40,
   easing: 'cubic-bezier(0.3, 0.7, 0.3, 1)',
 } as const;
+
+/** How long the computer "thinks" once the last card has landed. */
+export const CPU_THINK_MS = 1000;
+
+/** The computer moves once the last card has landed and it has thought. */
+export const CPU_DELAY_MS = FLIGHT.durationMs + CPU_THINK_MS;
 
 export const BRISCOLA = {
   /** How long a complete trick stays on the table before being collected. */
