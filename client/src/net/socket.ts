@@ -1,5 +1,5 @@
 import { t } from '@lingui/core/macro';
-import { type Ack, type ClientToServer, type ServerToClient } from '@veroplay/shared';
+import type { Ack, ClientToServer, ServerToClient } from '@veroplay/shared';
 import { io, type Socket } from 'socket.io-client';
 import { getToken } from './storage';
 
