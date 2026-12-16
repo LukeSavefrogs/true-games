@@ -36,8 +36,14 @@ Los juegos individuales (Snake, 2048, Gioco del 15) se ejecutan solo en el dispo
 - Sus reglas no son un `TurnBasedGame`. Añádelos a `SOLO_GAMES` (`shared/src/registry.ts`).
 - En `client/src/games/index.ts` pon `solo: true`, con solo el modo local `solo`.
 - Un juego en línea también puede tener un modo individual: añádelo a `SOLO_MODE_GAMES` (p. ej. Sudoku, Solitario Sfida).
+- Cuando un juego individual gana un modo en línea, pon su `ONLINE_SINCE` (`shared/src/registry.ts`) a la hora del merge, como `ADDED_AT`: las misiones diarias usan el modo en línea solo desde entonces.
 - Para misiones y récords añade el juego a `SOLO_RULES` (`shared/src/solo.ts`), `SOLO_MISSIONS` (`shared/src/missions.ts`), `SOLO_TEXTS` (`client/src/components/missionRules.ts`) y `client/src/games/soloRecords.ts`. El typecheck falla si falta uno.
 - Un juego que se puede dejar a medias va en `client/src/games/suspended.ts`, para que se cierre cuando el jugador empieza otra partida.
+
+## Avatares, títulos y marcos
+
+- **Avatar**: añade una línea en `shared/src/avatars.ts`, luego en `client/src/components/Avatar.tsx` importa su dibujo (`~icons/noto/<nombre>`, nombres en [Iconify](https://icon-sets.iconify.design/noto/)) y añádelo a `LOOKS`.
+- **Títulos y marcos**: están en `shared/src/rewards.ts`, uno por cada hito de nivel.
 
 ## Lo que no se cambia
 
