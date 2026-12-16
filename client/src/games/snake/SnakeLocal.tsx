@@ -43,7 +43,7 @@ const SPEED_NAMES: Record<SnakeSpeed, MessageDescriptor> = {
 };
 
 const SPEED_HINTS: Record<SnakeSpeed, MessageDescriptor> = {
-  classic: msg`Si parte piano e il serpente accelera a ogni frutto.`,
+  classic: msg`Si parte piano e il serpente accelera a ogni frutto, fino alla velocità di Difficile.`,
   easy: msg`Velocità lenta e costante per tutta la partita.`,
   medium: msg`Velocità media e costante per tutta la partita.`,
   hard: msg`Velocità alta e costante per tutta la partita.`,
