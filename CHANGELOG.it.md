@@ -9,6 +9,14 @@ e questo progetto segue il [Versionamento Semantico](https://semver.org/lang/it/
 
 ## [Unreleased]
 
+### Corretto
+
+- **Partite online**: i tocchi fatti mentre il server non risponde non
+  vengono più giocati dopo, quando torna la connessione. Il tavolo si
+  sbiadisce e un riquadro al centro dello schermo avvisa che la
+  connessione è persa o che il server non risponde, e la connessione riparte
+  dopo pochi secondi invece che fino a un minuto.
+
 ## [0.7.0] - 2026-12-16
 
 ### Aggiunto
