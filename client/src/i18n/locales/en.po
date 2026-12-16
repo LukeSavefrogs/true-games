@@ -2867,6 +2867,7 @@ msgstr "Once everyone asks for a rematch, you go back to the room to choose the 
 #: src/games/dama/DamaLocal.tsx
 #: src/games/domino/DominoLocal.tsx
 #: src/games/farkle/FarkleLocal.tsx
+#: src/games/fivedice/FiveDiceLocal.tsx
 #: src/games/fivedice/FiveDiceTable.tsx
 #: src/games/forza4/Forza4Local.tsx
 #: src/games/kaboo/KabooLocal.tsx
@@ -3204,6 +3205,7 @@ msgstr "Classic"
 #: src/games/chess/ChessLocal.tsx
 #: src/games/dama/DamaLocal.tsx
 #: src/games/farkle/FarkleLocal.tsx
+#: src/games/fivedice/FiveDiceLocal.tsx
 #: src/games/forza4/Forza4Local.tsx
 #: src/games/kaboo/KabooLocal.tsx
 #: src/games/memory/MemoryLocal.tsx
@@ -3233,6 +3235,7 @@ msgstr "Medium"
 #: src/games/chess/ChessLocal.tsx
 #: src/games/dama/DamaLocal.tsx
 #: src/games/farkle/FarkleLocal.tsx
+#: src/games/fivedice/FiveDiceLocal.tsx
 #: src/games/forza4/Forza4Local.tsx
 #: src/games/kaboo/KabooLocal.tsx
 #: src/games/memory/MemoryLocal.tsx
@@ -3563,6 +3566,7 @@ msgstr "Play"
 #: src/games/dama/DamaLocal.tsx
 #: src/games/domino/DominoLocal.tsx
 #: src/games/farkle/FarkleLocal.tsx
+#: src/games/fivedice/FiveDiceLocal.tsx
 #: src/games/forza4/Forza4Local.tsx
 #: src/games/hangman/HangmanLocal.tsx
 #: src/games/kaboo/KabooLocal.tsx
@@ -3577,6 +3581,7 @@ msgstr "Practice against the computer"
 #: src/games/chess/ChessLocal.tsx
 #: src/games/dama/DamaLocal.tsx
 #: src/games/farkle/FarkleLocal.tsx
+#: src/games/fivedice/FiveDiceLocal.tsx
 #: src/games/forza4/Forza4Local.tsx
 #: src/games/kaboo/KabooLocal.tsx
 #: src/games/memory/MemoryLocal.tsx
@@ -3592,6 +3597,7 @@ msgstr "Difficulty"
 #: src/games/dama/DamaLocal.tsx
 #: src/games/domino/DominoLocal.tsx
 #: src/games/farkle/FarkleLocal.tsx
+#: src/games/fivedice/FiveDiceLocal.tsx
 #: src/games/forza4/Forza4Local.tsx
 #: src/games/hangman/HangmanLocal.tsx
 #: src/games/memory/MemoryLocal.tsx
@@ -3625,6 +3631,7 @@ msgstr "Lost:"
 #: src/games/chess/ChessLocal.tsx
 #: src/games/dama/DamaLocal.tsx
 #: src/games/farkle/FarkleLocal.tsx
+#: src/games/fivedice/FiveDiceLocal.tsx
 #: src/games/forza4/Forza4Local.tsx
 #: src/games/hangman/HangmanLocal.tsx
 #: src/games/kaboo/KabooLocal.tsx
@@ -3641,6 +3648,7 @@ msgstr "Change options"
 #: src/games/dama/DamaLocal.tsx
 #: src/games/domino/DominoLocal.tsx
 #: src/games/farkle/FarkleLocal.tsx
+#: src/games/fivedice/FiveDiceLocal.tsx
 #: src/games/forza4/Forza4Local.tsx
 #: src/games/hangman/HangmanLocal.tsx
 #: src/games/kaboo/KabooLocal.tsx
@@ -3732,6 +3740,7 @@ msgstr "Air hockey table"
 #: src/games/chess/ChessLocal.tsx
 #: src/games/dama/DamaLocal.tsx
 #: src/games/farkle/FarkleLocal.tsx
+#: src/games/fivedice/FiveDiceLocal.tsx
 #: src/games/forza4/Forza4Local.tsx
 #: src/games/memory/MemoryLocal.tsx
 #: src/games/tris/TrisLocal.tsx
@@ -5113,12 +5122,14 @@ msgstr "Time for the move"
 
 #: src/games/domino/DominoLocal.tsx
 #: src/games/farkle/FarkleLocal.tsx
+#: src/games/fivedice/FiveDiceLocal.tsx
 #: src/pages/RecordsBoard.tsx
 msgid "Giocatori"
 msgstr "Players"
 
 #: src/games/domino/DominoLocal.tsx
 #: src/games/farkle/FarkleLocal.tsx
+#: src/games/fivedice/FiveDiceLocal.tsx
 #: src/games/kaboo/KabooLocal.tsx
 msgid "1 contro 1"
 msgstr "1 vs 1"
@@ -5408,6 +5419,7 @@ msgid "Partita sullo stesso dispositivo"
 msgstr "Game on the same device"
 
 #: src/games/farkle/FarkleLocal.tsx
+#: src/games/fivedice/FiveDiceLocal.tsx
 msgid "Tu e {cpus} computer"
 msgstr "You and {cpus} computers"
 
@@ -5738,12 +5750,12 @@ msgid "Qualsiasi lancio: somma di tutti i dadi (qui 20)"
 msgstr "Any roll: sum of all the dice (here 20)"
 
 #: src/games/fivedice/FiveDiceRules.tsx
-msgid "Fare più punti dell'avversario riempiendo tutte le {rounds} caselle della tabella con le migliori combinazioni di 5 dadi."
-msgstr "Score more than your opponent by filling all {rounds} boxes of the sheet with the best combinations of 5 dice."
+msgid "Fare più punti degli avversari riempiendo tutte le {rounds} caselle della tabella con le migliori combinazioni di 5 dadi."
+msgstr "Score more than your opponents by filling all {rounds} boxes of the sheet with the best combinations of 5 dice."
 
 #: src/games/fivedice/FiveDiceRules.tsx
-msgid "Si gioca in due, online. A ogni turno hai fino a 3 lanci:"
-msgstr "Two players, online. On each turn you have up to 3 rolls:"
+msgid "Si gioca da 2 a 4, online o contro il computer. A ogni turno hai fino a 3 lanci:"
+msgstr "2 to 4 players, online or against the computer. On each turn you have up to 3 rolls:"
 
 #: src/games/fivedice/FiveDiceRules.tsx
 msgid "tocca i dadi per il primo lancio;"
@@ -6335,12 +6347,8 @@ msgid "Lancia sei dadi, metti da parte i punti e sappi quando fermarti."
 msgstr "Roll six dice, set the points aside and know when to stop."
 
 #: src/games/index.ts
-msgid "Cinque dadi, tre lanci e tredici caselle: sfida online chi fa più punti."
-msgstr "Five dice, three rolls and thirteen boxes: challenge someone online to score the most."
-
-#: src/games/index.ts
-msgid "2 giocatori, solo online"
-msgstr "2 players, online only"
+msgid "Cinque dadi, tre lanci e tredici caselle: chi fa più punti vince."
+msgstr "Five dice, three rolls and thirteen boxes: the highest score wins."
 
 #: src/games/index.ts
 msgid "Solitario Sfida"
