@@ -1,4 +1,5 @@
 import { BURRACO_CPU_FIRST_MS, BURRACO_CPU_MS, KABOO_DEAL_MS, KABOO_TURN_GAP_MS } from '@veroplay/shared';
+import { envMs } from '../../envMs';
 
 /**
  * Every timing of the card games, in milliseconds, in one place to tune them
@@ -6,20 +7,12 @@ import { BURRACO_CPU_FIRST_MS, BURRACO_CPU_MS, KABOO_DEAL_MS, KABOO_TURN_GAP_MS 
  * are only read here.
  */
 
-const DEFAULT_TURN_GAP_MS = 2000;
-
-/** Milliseconds from the variable, or the default if missing or invalid. */
-export function parseGap(value: string | undefined): number {
-  const n = Number(value);
-  return value?.trim() && Number.isFinite(n) && n >= 0 ? n : DEFAULT_TURN_GAP_MS;
-}
-
 /**
  * Pause when the turn passes to another player: the last cards land, then
- * there is time to see what happened before the next move. Set at build
- * time with VITE_TURN_GAP_MS.
+ * there is time to see what happened before the next move. Can be set at
+ * build time with VITE_TURN_GAP_MS.
  */
-export const TURN_GAP_MS = parseGap(import.meta.env.VITE_TURN_GAP_MS);
+export const TURN_GAP_MS = envMs(import.meta.env.VITE_TURN_GAP_MS) ?? 2000;
 
 /** The computer moves once the pause is over and the cards have landed. */
 export const CPU_DELAY_MS = TURN_GAP_MS + 300;
