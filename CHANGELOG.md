@@ -9,6 +9,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [0.6.0] - 2026-12-16
+
 ### Added
 
 - **Burraco**: Italian rules, 1 vs 1 or 2 vs 2, online or against the
@@ -33,7 +35,6 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   swipe; personal stats add the win rate; game pictures are a little
   dimmer in the dark theme; audio setting names no longer wrap; a room code
   that isn't found explains why and lets you type another one.
-
 - **Rematch**: online, the rematch needs every player to ask for it, and
   the end screen shows who already did (pressing again takes it back).
   Then the room goes back to the lobby, where the host can change the
@@ -46,11 +47,9 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - **Leaderboard**: opened directly (link or reload), it no longer says
   "Server unreachable" with the server up; if loading fails, a
   "Try again" button reloads it.
-
 - **Light theme**: with Chrome's "Dark theme" for websites on (Android),
   the dice and other light details no longer turn dark and unreadable:
   the app keeps the theme chosen in the menu.
-
 - **Rubamazzo**: the table always has room for two rows of cards, so it
   no longer grows when the fifth card arrives; a single row sits in the
   middle.
@@ -304,7 +303,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - **Rubamazzo**: the layout no longer jumps when the hand or table
   empties.
 
-[unreleased]: https://github.com/LukeSavefrogs/true-games/compare/v0.5.0...HEAD
+[unreleased]: https://github.com/LukeSavefrogs/true-games/compare/v0.6.0...HEAD
+[0.6.0]: https://github.com/LukeSavefrogs/true-games/compare/v0.5.0...v0.6.0
 [0.5.0]: https://github.com/LukeSavefrogs/true-games/compare/v0.4.1...v0.5.0
 [0.4.1]: https://github.com/LukeSavefrogs/true-games/compare/v0.4.0...v0.4.1
 [0.4.0]: https://github.com/LukeSavefrogs/true-games/compare/v0.3.0...v0.4.0

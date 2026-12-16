@@ -9,6 +9,8 @@ e questo progetto segue il [Versionamento Semantico](https://semver.org/lang/it/
 
 ## [Unreleased]
 
+## [0.6.0] - 2026-12-16
+
 ### Aggiunto
 
 - **Burraco**: regole italiane, 1 contro 1 o 2 contro 2, online o contro
@@ -36,7 +38,6 @@ e questo progetto segue il [Versionamento Semantico](https://semver.org/lang/it/
   giochi sono un po' meno luminose nel tema scuro; i nomi nelle
   impostazioni audio non vanno più a capo; un codice stanza non trovato
   spiega perché e permette di inserirne un altro.
-
 - **Rivincita**: online la rivincita va chiesta da tutti i giocatori, e la
   schermata di fine partita mostra chi l'ha già chiesta (toccando di nuovo
   si annulla). Poi si torna alla stanza, dove l'host può cambiare le
@@ -49,11 +50,9 @@ e questo progetto segue il [Versionamento Semantico](https://semver.org/lang/it/
 - **Classifica**: aperta direttamente (link o ricarica), non dice più
   "Server non raggiungibile" con il server attivo; se il caricamento
   non riesce, il pulsante "Riprova" ci prova di nuovo.
-
 - **Tema chiaro**: con il "Tema scuro" per i siti di Chrome attivo
   (Android), i dadi e gli altri dettagli chiari non diventano più scuri e
   illeggibili: l'app mantiene il tema scelto nel menu.
-
 - **Rubamazzo**: il tavolo ha sempre spazio per due file di carte, così
   non si allunga più quando arriva la quinta carta; una fila sola sta al
   centro.
@@ -322,7 +321,8 @@ e questo progetto segue il [Versionamento Semantico](https://semver.org/lang/it/
 - **Rubamazzo**: il layout non salta più quando la mano o il tavolo si
   svuotano.
 
-[unreleased]: https://github.com/LukeSavefrogs/true-games/compare/v0.5.0...HEAD
+[unreleased]: https://github.com/LukeSavefrogs/true-games/compare/v0.6.0...HEAD
+[0.6.0]: https://github.com/LukeSavefrogs/true-games/compare/v0.5.0...v0.6.0
 [0.5.0]: https://github.com/LukeSavefrogs/true-games/compare/v0.4.1...v0.5.0
 [0.4.1]: https://github.com/LukeSavefrogs/true-games/compare/v0.4.0...v0.4.1
 [0.4.0]: https://github.com/LukeSavefrogs/true-games/compare/v0.3.0...v0.4.0

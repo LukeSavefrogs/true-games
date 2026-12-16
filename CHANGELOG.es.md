@@ -9,6 +9,8 @@ y este proyecto sigue el [Versionado Semántico](https://semver.org/lang/es/spec
 
 ## [Unreleased]
 
+## [0.6.0] - 2026-12-16
+
 ### Añadido
 
 - **Burraco**: reglas italianas, 1 contra 1 o 2 contra 2, online o contra
@@ -36,7 +38,6 @@ y este proyecto sigue el [Versionado Semántico](https://semver.org/lang/es/spec
   ilustraciones de los juegos son algo menos brillantes en el tema oscuro;
   los nombres de los ajustes de audio ya no se parten; un código de sala
   no encontrado explica por qué y deja escribir otro.
-
 - **Revancha**: online la revancha la tienen que pedir todos los
   jugadores, y la pantalla de fin de partida muestra quién ya la ha pedido
   (tocando de nuevo se cancela). Luego se vuelve a la sala, donde el
@@ -50,11 +51,9 @@ y este proyecto sigue el [Versionado Semántico](https://semver.org/lang/es/spec
 - **Clasificación**: abierta directamente (enlace o recarga), ya no dice
   "Servidor no disponible" con el servidor activo; si la carga falla,
   el botón "Reintentar" lo intenta de nuevo.
-
 - **Tema claro**: con el "Tema oscuro" para sitios de Chrome activado
   (Android), los dados y otros detalles claros ya no se vuelven oscuros e
   ilegibles: la app mantiene el tema elegido en el menú.
-
 - **Rubamazzo**: la mesa siempre tiene espacio para dos filas de cartas,
   así que ya no crece cuando llega la quinta carta; una sola fila queda en
   el centro.
@@ -330,7 +329,8 @@ y este proyecto sigue el [Versionado Semántico](https://semver.org/lang/es/spec
 - **Scopa**: sus cartas ya no usan los estilos de las cartas de Scartino.
 - **Rubamazzo**: el diseño ya no salta cuando la mano o la mesa se vacían.
 
-[unreleased]: https://github.com/LukeSavefrogs/true-games/compare/v0.5.0...HEAD
+[unreleased]: https://github.com/LukeSavefrogs/true-games/compare/v0.6.0...HEAD
+[0.6.0]: https://github.com/LukeSavefrogs/true-games/compare/v0.5.0...v0.6.0
 [0.5.0]: https://github.com/LukeSavefrogs/true-games/compare/v0.4.1...v0.5.0
 [0.4.1]: https://github.com/LukeSavefrogs/true-games/compare/v0.4.0...v0.4.1
 [0.4.0]: https://github.com/LukeSavefrogs/true-games/compare/v0.3.0...v0.4.0
