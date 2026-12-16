@@ -62,11 +62,11 @@ export function CardFace({ card, className = '', style, 'data-card': key }: Face
   );
 }
 
-/** Card back, with the "K" monogram. */
+/** Card back, with the "C" monogram (Change!). */
 export function CardBack({ className = '' }: { className?: string }) {
   return (
     <span className={`kb-card kb-back ${className}`} aria-hidden>
-      <span className="kb-mono">K</span>
+      <span className="kb-mono">C</span>
     </span>
   );
 }
