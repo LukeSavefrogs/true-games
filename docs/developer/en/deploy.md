@@ -26,7 +26,7 @@ The free service sleeps when nobody uses it: the first visit after that takes ab
 
 To deploy by hand: Actions → Deploy → **Run workflow**, from `main` or a release tag.
 
-To refresh a release's notes after changing the changelog: Actions → Release notes → **Run workflow** from `main`, with the release **tag** (e.g. `v0.6.0`).
+To refresh release notes after changing the changelog: Actions → Release notes → **Run workflow** from `main`, with a release **tag** (e.g. `v0.6.0`) or **all** for every release. Tick **dry_run** to only see the changes in the run's summary.
 
 ### Setup, once
 

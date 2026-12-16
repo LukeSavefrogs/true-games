@@ -26,7 +26,7 @@ Il servizio gratuito si addormenta quando nessuno lo usa: la prima visita dopo r
 
 Per un deploy a mano: Actions → Deploy → **Run workflow**, da `main` o da un tag di release.
 
-Per aggiornare le note di una release dopo aver cambiato il changelog: Actions → Release notes → **Run workflow** da `main`, con il **tag** della release (es. `v0.6.0`).
+Per aggiornare le note delle release dopo aver cambiato il changelog: Actions → Release notes → **Run workflow** da `main`, con il **tag** di una release (es. `v0.6.0`) o **all** per tutte. Spunta **dry_run** per vedere solo le modifiche nel riepilogo del workflow.
 
 ### Configurazione, una volta
 
