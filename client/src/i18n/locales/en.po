@@ -1508,8 +1508,8 @@ msgstr "Wait for play to start"
 
 #. js-lingui-explicit-id
 #: ../shared/src/games/kaboo.ts
-msgid "Hai chiamato Kaboo: le tue carte sono bloccate"
-msgstr "You called Kaboo: your cards are locked"
+msgid "Hai chiamato «Change!»: le tue carte sono bloccate"
+msgstr "You called “Change!”: your cards are locked"
 
 #. js-lingui-explicit-id
 #: ../shared/src/games/kaboo.ts
@@ -1533,13 +1533,13 @@ msgstr "You have no cards to swap"
 
 #. js-lingui-explicit-id
 #: ../shared/src/games/kaboo.ts
-msgid "Puoi chiamare Kaboo solo al posto di pescare"
-msgstr "You can only call Kaboo instead of drawing"
+msgid "Puoi chiamare «Change!» solo al posto di pescare"
+msgstr "You can only call “Change!” instead of drawing"
 
 #. js-lingui-explicit-id
 #: ../shared/src/games/kaboo.ts
-msgid "Kaboo è già stato chiamato"
-msgstr "Kaboo has already been called"
+msgid "«Change!» è già stato chiamato"
+msgstr "“Change!” has already been called"
 
 #. js-lingui-explicit-id
 #: ../shared/src/games/kaboo.ts
@@ -1578,8 +1578,8 @@ msgstr "Choose two different cards"
 
 #. js-lingui-explicit-id
 #: ../shared/src/games/kaboo.ts
-msgid "Le carte di chi ha chiamato Kaboo sono bloccate"
-msgstr "The cards of whoever called Kaboo are locked"
+msgid "Le carte di chi ha chiamato «Change!» sono bloccate"
+msgstr "The cards of whoever called “Change!” are locked"
 
 #. js-lingui-explicit-id
 #: ../shared/src/games/ludo.ts
@@ -6291,12 +6291,12 @@ msgid "Indovina la parola prima che l’omino sia completo."
 msgstr "Guess the word before the little man is complete."
 
 #: src/games/index.ts
-msgid "Kaboo"
-msgstr "Kaboo"
+msgid "Change!"
+msgstr "Change!"
 
 #: src/games/index.ts
-msgid "Ricorda le tue carte coperte e grida «Kaboo!» col totale più basso."
-msgstr "Remember your face-down cards and shout “Kaboo!” with the lowest total."
+msgid "Ricorda le tue carte coperte e grida «Change!» col totale più basso."
+msgstr "Remember your face-down cards and shout “Change!” with the lowest total."
 
 #: src/games/index.ts
 msgid "Sasso, Carta, Forbice"
@@ -6307,8 +6307,8 @@ msgid "Sfida lampo: scegli in segreto e scopri chi vince."
 msgstr "Lightning duel: choose in secret and see who wins."
 
 #: src/games/index.ts
-msgid "Forza Quattro"
-msgstr "Four in a Row"
+msgid "Linea 4"
+msgstr "Line 4"
 
 #: src/games/index.ts
 msgid "Fai cadere i dischi e mettine quattro in fila."
@@ -6323,8 +6323,8 @@ msgid "Schiera la flotta tra le isole e affonda quella avversaria."
 msgstr "Deploy your fleet among the islands and sink the enemy's."
 
 #: src/games/index.ts
-msgid "Memory"
-msgstr "Memory"
+msgid "Colpo d'occhio"
+msgstr "At a Glance"
 
 #: src/games/index.ts
 msgid "Scopri due carte alla volta e trova più coppie dell'avversario."
@@ -6487,8 +6487,8 @@ msgid "{n} di {suit}"
 msgstr "{n} of {suit}"
 
 #: src/games/kaboo/KabooLocal.tsx
-msgid "Hai 4 carte coperte: guardane 2 all'inizio e ricordale. Cambia le carte alte con quelle basse e chiama «Kaboo!» quando pensi di avere il totale più basso."
-msgstr "You have 4 face-down cards: look at 2 at the start and remember them. Swap high cards for low ones and call “Kaboo!” when you think you have the lowest total."
+msgid "Hai 4 carte coperte: guardane 2 all'inizio e ricordale. Cambia le carte alte con quelle basse e chiama «Change!» quando pensi di avere il totale più basso."
+msgstr "You have 4 face-down cards: look at 2 at the start and remember them. Swap high cards for low ones and call “Change!” when you think you have the lowest total."
 
 #: src/games/kaboo/KabooLocal.tsx
 msgid "Difficoltà: {level}"
@@ -6535,8 +6535,8 @@ msgid "Sul 4 scartato butti il tuo 4: una carta in meno!"
 msgstr "On the discarded 4 you throw your 4: one card fewer!"
 
 #: src/games/kaboo/KabooRules.tsx
-msgid "Quando pensi di avere il totale più basso, al posto di pescare premi <0>«Kaboo!»</0>: le tue carte restano bloccate (nessuno può scambiarle) e gli altri giocano un ultimo turno a testa. Poi si scoprono tutte le carte."
-msgstr "When you think you have the lowest total, press <0>“Kaboo!”</0> instead of drawing: your cards are locked (nobody can swap them) and everyone else plays one last turn. Then all the cards are revealed."
+msgid "Quando pensi di avere il totale più basso, al posto di pescare premi <0>«Change!»</0>: le tue carte restano bloccate (nessuno può scambiarle) e gli altri giocano un ultimo turno a testa. Poi si scoprono tutte le carte."
+msgstr "When you think you have the lowest total, press <0>“Change!”</0> instead of drawing: your cards are locked (nobody can swap them) and everyone else plays one last turn. Then all the cards are revealed."
 
 #: src/games/kaboo/KabooRules.tsx
 msgid "Prima della partita si sceglie la durata e se giocare senza limiti o a tempo (15 o 20 secondi per mossa: allo scadere il turno passa)."
@@ -6643,12 +6643,12 @@ msgid "{card} non è uguale: {name} pesca una carta di penalità"
 msgstr "The {card} doesn't match: {name} draws a penalty card"
 
 #: src/games/kaboo/KabooTable.tsx
-msgid "Tu chiami Kaboo!"
-msgstr "You call Kaboo!"
+msgid "Tu chiami «Change!»"
+msgstr "You call “Change!”"
 
 #: src/games/kaboo/KabooTable.tsx
-msgid "{name} chiama Kaboo!"
-msgstr "{name} calls Kaboo!"
+msgid "{name} chiama «Change!»"
+msgstr "{name} calls “Change!”"
 
 #: src/games/kaboo/KabooTable.tsx
 msgid "Tempo scaduto: tu passi il turno"
@@ -6715,8 +6715,8 @@ msgid "Ultimo turno: pesca una carta"
 msgstr "Last turn: draw a card"
 
 #: src/games/kaboo/KabooTable.tsx
-msgid "Pesca dal mazzo, prendi dagli scarti o chiama Kaboo!"
-msgstr "Draw from the deck, take from the discards or call Kaboo!"
+msgid "Pesca dal mazzo, prendi dagli scarti o chiama «Change!»"
+msgstr "Draw from the deck, take from the discards or call “Change!”"
 
 #: src/games/kaboo/KabooTable.tsx
 msgid "Tocca a te!"
@@ -8109,8 +8109,8 @@ msgid "Completa le missioni di Snake per sbloccare nuove skin."
 msgstr "Complete Snake's missions to unlock new skins."
 
 #: src/games/snake/SnakeLocal.tsx
-msgid "Si parte piano e il serpente accelera a ogni frutto."
-msgstr "It starts slow and the snake speeds up with every fruit."
+msgid "Si parte piano e il serpente accelera a ogni frutto, fino alla velocità di Difficile."
+msgstr "It starts slow and the snake speeds up with every fruit, up to the Hard speed."
 
 #: src/games/snake/SnakeLocal.tsx
 msgid "Velocità lenta e costante per tutta la partita."
@@ -8208,8 +8208,8 @@ msgid "Prima della partita si sceglie la velocità:"
 msgstr "Before the game you choose the speed:"
 
 #: src/games/snake/SnakeRules.tsx
-msgid "<0>Classica</0>: si parte piano e il serpente accelera a ogni frutto."
-msgstr "<0>Classic</0>: it starts slow and the snake speeds up with every fruit."
+msgid "<0>Classica</0>: si parte piano e il serpente accelera a ogni frutto, fino alla velocità di <1>Difficile</1>."
+msgstr "<0>Classic</0>: it starts slow and the snake speeds up with every fruit, up to the <1>Hard</1> speed."
 
 #: src/games/snake/SnakeRules.tsx
 msgid "<0>Facile</0>, <1>Medio</1> e <2>Difficile</2>: la velocità resta la stessa per tutta la partita."

@@ -11,7 +11,7 @@
 5. **Textos y sonidos**: ver [Traducciones](translations.md) y [Sonidos](sounds.md).
 6. **Fecha de alta**: pon `ADDED_AT` en `shared/src/registry.ts` a la hora del merge, en un último commit justo antes del merge. El orden "Más recientes" prefiere la fecha de git y usa `ADDED_AT` solo cuando falta el historial.
 
-Copia un juego existente parecido al tuyo. Forza Quattro es un buen ejemplo pequeño.
+Copia un juego existente parecido al tuyo. Línea 4 (`forza4`) es un buen ejemplo pequeño.
 
 ## Tipos de juego
 
@@ -19,7 +19,7 @@ La interfaz `TurnBasedGame` los cubre todos. Mira el juego de ejemplo para ver c
 
 | Tipo | Cómo | Ejemplo |
 | --- | --- | --- |
-| Por turnos | `currentPlayer` dice de quién es el turno | Forza Quattro |
+| Por turnos | `currentPlayer` dice de quién es el turno | Línea 4 |
 | Todos mueven a la vez | `currentPlayer` devuelve `null`, `checkMove` decide quién puede mover, `playerView` oculta las elecciones secretas | Morra cinese, Battaglia Navale |
 | Límites de tiempo | `deadline` dice cuándo acaba el tiempo, `expire` lo aplica | Impiccato |
 | Ordenador en salas en línea | `setup` llena los asientos libres con `cpu1`, `cpu2`…; juegan mediante `deadline`/`expire` | Burraco |

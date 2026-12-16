@@ -32,7 +32,7 @@ What changed in each version: [CHANGELOG.md](CHANGELOG.md).
 
 - Piacentine cards: public domain scan from Wikimedia Commons (see [its README](client/src/assets/piacentine/README.md)).
 - Game pictures and logo: made with Google Gemini for this project.
-- Avatars, Snake fruits and Memory pictures: [Noto Emoji](https://github.com/googlefonts/noto-emoji) (Apache 2.0). Flags: [flag-icons](https://github.com/lipis/flag-icons) (MIT).
+- Avatars, Snake fruits and At a Glance pictures: [Noto Emoji](https://github.com/googlefonts/noto-emoji) (Apache 2.0). Flags: [flag-icons](https://github.com/lipis/flag-icons) (MIT).
 - Chess: rules by [chess.js](https://github.com/jhlywa/chess.js) (BSD-2-Clause), computer by [Stockfish](https://github.com/nmrugg/stockfish.js) (GPL-3.0), pieces in [CREDITS.md](client/src/games/chess/pieces/CREDITS.md).
 - Sounds: listed in [CREDITS.md](client/src/assets/sounds/CREDITS.md).
 - Fonts: Montserrat and Shantell Sans from [Fontsource](https://fontsource.org/) (SIL OFL).

@@ -11,7 +11,7 @@
 5. **Texts and sounds**: see [Translations](translations.md) and [Sounds](sounds.md).
 6. **Date added**: set `ADDED_AT` in `shared/src/registry.ts` to the merge time, in a last commit right before merging. The "Newest" order prefers the date from git and uses `ADDED_AT` only when the history is missing.
 
-Copy an existing game that looks like yours. Forza Quattro is a good small example.
+Copy an existing game that looks like yours. Linea 4 (`forza4`) is a good small example.
 
 ## Kinds of games
 
@@ -19,7 +19,7 @@ The `TurnBasedGame` interface covers all of these. Look at the example game to s
 
 | Kind | How | Example |
 | --- | --- | --- |
-| Turns | `currentPlayer` returns whose turn it is | Forza Quattro |
+| Turns | `currentPlayer` returns whose turn it is | Linea 4 |
 | Everyone moves at once | `currentPlayer` returns `null`, `checkMove` decides who can move, `playerView` hides secret choices | Morra cinese, Battaglia Navale |
 | Time limits | `deadline` says when the time ends, `expire` applies it | Impiccato |
 | Computer in online rooms | `setup` fills empty seats with `cpu1`, `cpu2`…; they play through `deadline`/`expire` | Burraco |

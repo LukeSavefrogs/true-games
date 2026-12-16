@@ -244,10 +244,10 @@ const games: Entry<GameUi>[] = [
   },
   {
     id: 'kaboo',
-    name: msg`Kaboo`,
+    name: msg`Change!`,
     icon: Brain,
     art: kabooArt,
-    tagline: msg`Ricorda le tue carte coperte e grida «Kaboo!» col totale più basso.`,
+    tagline: msg`Ricorda le tue carte coperte e grida «Change!» col totale più basso.`,
     players: msg`2–4 giocatori`,
     localModes: ['cpu'],
     Local: KabooLocal,
@@ -269,7 +269,7 @@ const games: Entry<GameUi>[] = [
   },
   {
     id: 'forza4',
-    name: msg`Forza Quattro`,
+    name: msg`Linea 4`,
     icon: CircleDot,
     art: forza4Art,
     tagline: msg`Fai cadere i dischi e mettine quattro in fila.`,
@@ -293,7 +293,7 @@ const games: Entry<GameUi>[] = [
   },
   {
     id: 'memory',
-    name: msg`Memory`,
+    name: msg`Colpo d'occhio`,
     icon: LayoutGrid,
     art: memoryArt,
     tagline: msg`Scopri due carte alla volta e trova più coppie dell'avversario.`,

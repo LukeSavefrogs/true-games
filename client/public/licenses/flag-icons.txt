@@ -1,4 +1,4 @@
-Memory flags: flag-icons by Panayiotis Lipiridis
+Colpo d'occhio flags: flag-icons by Panayiotis Lipiridis
 https://github.com/lipis/flag-icons
 Licensed under the MIT License (below).
 
