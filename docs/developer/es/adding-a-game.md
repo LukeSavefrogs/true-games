@@ -9,7 +9,7 @@
    - las reglas en `Rules`, con las tres secciones de `RulesSections` (Objetivo, Cómo se juega, Cómo se gana).
 4. **Misiones**: añade el juego a `GAME_PACE` en `shared/src/missions.ts` (una prueba lo comprueba).
 5. **Textos y sonidos**: ver [Traducciones](translations.md) y [Sonidos](sounds.md).
-6. **Fecha de alta**: ejecuta `npm run stamp -- <juego>` en un último commit justo antes del merge. Escribe la hora actual (UTC) como `ADDED_AT` del juego en `shared/src/registry.ts`. Un test falla si la fecha está en el futuro. El orden "Más recientes" prefiere la fecha de git y usa `ADDED_AT` solo cuando falta el historial.
+6. **Fecha de alta**: ejecuta `npm run stamp -- <juego>` en un último commit justo antes del merge. Escribe la hora actual (UTC) como `ADDED_AT` del juego en `shared/src/registry.ts`. Un test falla si la fecha está en el futuro, y en las pull requests la CI muestra un aviso (sin fallar) si tiene más de 6 horas. El orden "Más recientes" prefiere la fecha de git y usa `ADDED_AT` solo cuando falta el historial.
 
 Copia un juego existente parecido al tuyo. Línea 4 (`forza4`) es un buen ejemplo pequeño.
 
