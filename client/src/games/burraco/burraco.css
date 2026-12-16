@@ -37,7 +37,8 @@
 .bu-reveal-label { font-size: 0.8rem; font-weight: 800; color: var(--accent); text-transform: uppercase; letter-spacing: 0.04em; }
 .bu-reveal-name { font-weight: 700; }
 @keyframes bu-reveal-in { from { opacity: 0; transform: translate(-50%, -50%) scale(0.7); } }
-.bu-card.arriving { visibility: hidden; }
+.bu-card.arriving,
+.cm-ghost.arriving { visibility: hidden !important; }
 .bu-count {
   display: inline-flex; align-items: center; gap: 0.3rem; padding: 0.05rem 0.45rem; border-radius: 999px;
   background: var(--card); color: var(--muted); font-size: 0.78rem; font-variant-numeric: tabular-nums;

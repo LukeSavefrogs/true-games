@@ -89,15 +89,19 @@ export function BurracoTable({ view: v, name, canAct, you, onMove, error, tick }
   // The card drawn from the deck is shown big in the middle for a moment, then it flies into the hand.
   const [reveal, setReveal] = useState<{ card: BurracoCard; seq: number } | null>(null);
   const revealRef = useRef<HTMLDivElement>(null);
+  // Keep this effect above the `fresh` one: it reads handBefore before that effect updates it.
   useEffect(() => {
     const l = v.last;
-    if (!(l && l.kind === 'draw' && l.seat === me)) return;
-    const card = v.hand.find((c) => !handBefore.current.includes(c.id));
-    if (card) setReveal({ card, seq: v.seq });
+    const card = l && l.kind === 'draw' && l.seat === me ? v.hand.find((c) => !handBefore.current.includes(c.id)) : undefined;
+    // Any other move ends the reveal at once, so the drawn card is never held back.
+    setReveal(card ? { card, seq: v.seq } : null);
   }, [v.seq]); // eslint-disable-line react-hooks/exhaustive-deps
   useEffect(() => {
     if (!reveal) return;
-    const timer = setTimeout(() => {
+    let done = false;
+    const finish = () => {
+      if (done) return;
+      done = true;
       const from = revealRef.current?.querySelector('.kb-card')?.getBoundingClientRect();
       const to = handRef.current?.querySelector<HTMLElement>(`[data-card="${reveal.card.id}"]`);
       setReveal(null);
@@ -109,8 +113,14 @@ export function BurracoTable({ view: v, name, canAct, you, onMove, error, tick }
         [{ transform: `translate(${dx}px, ${dy}px) scale(${from.width / r.width})` }, { transform: 'none' }],
         { duration: 450, easing: 'cubic-bezier(0.3, 0.7, 0.3, 1)' },
       );
-    }, BURRACO_REVEAL_MS);
-    return () => clearTimeout(timer);
+    };
+    const timer = setTimeout(finish, BURRACO_REVEAL_MS);
+    // The first touch anywhere sends the card to the hand, so the turn timer is never wasted.
+    addEventListener('pointerdown', finish, { capture: true });
+    return () => {
+      clearTimeout(timer);
+      removeEventListener('pointerdown', finish, { capture: true });
+    };
   }, [reveal]);
 
   // Cards just drawn or taken from the discards stand out until the turn ends.
