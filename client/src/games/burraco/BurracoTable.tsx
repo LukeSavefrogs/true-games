@@ -356,7 +356,7 @@ export function BurracoTable({ view: v, name, canAct, you, onMove, error, tick }
         </div>
       )}
 
-      <div className="bu-table turn-halo" style={{ ['--turn-color' as string]: current ? teamColor(burracoTeamOf(v, v.turn)) : undefined }}>
+      <div className="bu-table">
         {others.map(teamArea)}
 
         <div className="bu-center">

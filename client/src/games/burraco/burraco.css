@@ -9,19 +9,19 @@
 
 /* Teams and their melds */
 .bu-team {
-  padding: 0.5rem; border-radius: 12px; border: 2px solid color-mix(in srgb, var(--team) 35%, transparent);
-  background: color-mix(in srgb, var(--team) 8%, transparent); --card-w: 36px;
+  padding: 0.5rem; border-radius: 12px; border: 2px solid color-mix(in srgb, var(--team) 22%, transparent);
+  background: color-mix(in srgb, var(--team) 6%, transparent); --card-w: 36px;
 }
 .bu-team.mine { --card-w: 40px; }
 /* The board of whoever is playing: full border in their color, a stronger wash and a soft glow. */
 .bu-team { transition: border-color 0.3s, background-color 0.3s, box-shadow 0.3s; }
 .bu-team.turn {
-  border-color: var(--team); background: color-mix(in srgb, var(--team) 20%, transparent);
-  box-shadow: 0 0 0 3px color-mix(in srgb, var(--team) 25%, transparent), 0 0 18px color-mix(in srgb, var(--team) 45%, transparent);
-  animation: bu-turn-glow 2s ease-in-out infinite;
+  border-color: var(--team); background: color-mix(in srgb, var(--team) 18%, transparent);
+  box-shadow: 0 0 14px color-mix(in srgb, var(--team) 35%, transparent);
+  animation: bu-turn-glow 2.4s ease-in-out infinite;
 }
 @keyframes bu-turn-glow {
-  50% { box-shadow: 0 0 0 5px color-mix(in srgb, var(--team) 15%, transparent), 0 0 26px color-mix(in srgb, var(--team) 55%, transparent); }
+  50% { box-shadow: 0 0 22px color-mix(in srgb, var(--team) 50%, transparent); }
 }
 .bu-turn-pill {
   display: inline-flex; align-items: center; gap: 0.25rem; margin-left: auto; padding: 0.1rem 0.55rem; border-radius: 999px;
