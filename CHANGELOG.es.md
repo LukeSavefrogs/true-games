@@ -14,9 +14,12 @@ y este proyecto sigue el [Versionado Semántico](https://semver.org/lang/es/spec
 - **Pantallas de ordenador**: el catálogo, las páginas de los juegos y los
   tableros aprovechan más la pantalla. El catálogo muestra más juegos por
   fila, la página de un juego pone la imagen junto a las formas de jugar y
-  los tableros (Ajedrez, Damas italianas, Cuatro en Raya, Sudoku, Memory y
+  los tableros (Ajedrez, Damas italianas, Línea 4, Sudoku, De un vistazo y
   otros) crecen con la altura de la ventana. Las mesas de cartas, los
   formularios y los móviles se ven como antes.
+- **Nombres de los juegos**: Cuatro en Raya ahora se llama Línea 4,
+  Memory ahora es De un vistazo y Kaboo ahora es Change! Las reglas, los
+  récords y las misiones no cambian.
 
 ### Corregido
 
@@ -229,13 +232,13 @@ y este proyecto sigue el [Versionado Semántico](https://semver.org/lang/es/spec
 - **Batalla Naval**: online o contra el ordenador, con la flota colocada a
   mano o al azar, mapas con islas, y a elegir un disparo extra al acertar
   y un tiempo límite.
-- **Kaboo**: juego de cartas de memoria y farol de 2 a 4 jugadores, con
-  poderes de las cartas, descarte rápido y «¡Kaboo!» para cerrar con el
+- **Change!**: juego de cartas de memoria y farol de 2 a 4 jugadores, con
+  poderes de las cartas, descarte rápido y «Change!» para cerrar con el
   total más bajo.
-- **Cuatro en Raya**: online, contra el ordenador o dos en el mismo
+- **Línea 4**: online, contra el ordenador o dos en el mismo
   dispositivo, con tableros más grandes, un modo que elimina filas y
   límites de tiempo.
-- **Memory**: online, contra el ordenador o dos en el mismo dispositivo,
+- **De un vistazo**: online, contra el ordenador o dos en el mismo dispositivo,
   con tres tamaños de tablero, seis temas de imágenes y un temporizador
   opcional.
 - **Piedra, Papel o Tijera**: online o contra el ordenador, con Lagarto y
