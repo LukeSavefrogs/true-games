@@ -24,7 +24,7 @@ Las tablas se describen dos veces, y los dos archivos deben coincidir: `server/s
 
 3. Revisa el SQL y haz commit del esquema, las migraciones y los archivos `meta/` juntos.
 
-El servidor aplica las migraciones nuevas al arrancar. El typecheck falla si los dos esquemas son distintos o falta una migración.
+El servidor aplica las migraciones nuevas al arrancar. Para actualizar una base de datos sin arrancar el servidor, ejecuta `npm run db:migrate -w server`. El typecheck falla si los dos esquemas son distintos o falta una migración.
 
 Nunca modifiques una migración que ya está en `main`. Para deshacer algo, cambia el esquema y genera una nueva.
 

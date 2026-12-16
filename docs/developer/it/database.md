@@ -24,7 +24,7 @@ Le tabelle sono descritte due volte, e i due file devono coincidere: `server/src
 
 3. Controlla l'SQL e fai il commit di schema, migrazioni e file `meta/` insieme.
 
-Il server applica le nuove migrazioni all'avvio. Il typecheck fallisce se i due schemi sono diversi o manca una migrazione.
+Il server applica le nuove migrazioni all'avvio. Per aggiornare un database senza avviare il server, lancia `npm run db:migrate -w server`. Il typecheck fallisce se i due schemi sono diversi o manca una migrazione.
 
 Non modificare mai una migrazione già su `main`. Per annullare qualcosa, cambia lo schema e generane una nuova.
 
