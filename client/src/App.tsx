@@ -48,7 +48,7 @@ export function App() {
             <img src="/logo.png" alt="TRUESAVE" /> <span className="brand-name">TRUESAVE</span>
           </Link>
           <nav>
-            <NavLink to="/leaderboard" className="with-icon" aria-label={t`Classifica`}>
+            <NavLink to="/leaderboard" className="with-icon" aria-label={t`Classifica`} title={t`Classifica`}>
               <Trophy size={18} /> <span className="nav-label">{t`Classifica`}</span>
             </NavLink>
             <MuteButton />

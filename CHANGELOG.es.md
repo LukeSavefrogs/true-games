@@ -18,6 +18,11 @@ y este proyecto sigue el [Versionado Semántico](https://semver.org/lang/es/spec
   otros) crecen con la altura de la ventana. Las mesas de cartas, los
   formularios y los móviles se ven como antes.
 
+### Corregido
+
+- **Barra superior**: el icono de la Clasificación muestra su nombre al
+  pasar por encima, como los iconos del sonido y del perfil.
+
 ## [0.6.0] - 2026-12-16
 
 ### Añadido

@@ -18,6 +18,11 @@ e questo progetto segue il [Versionamento Semantico](https://semver.org/lang/it/
   crescono con l'altezza della finestra. Tavoli di carte, moduli e
   telefoni restano come prima.
 
+### Corretto
+
+- **Barra in alto**: l'icona della Classifica mostra il nome quando ci
+  passi sopra, come le icone dell'audio e del profilo.
+
 ## [0.6.0] - 2026-12-16
 
 ### Aggiunto

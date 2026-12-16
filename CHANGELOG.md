@@ -17,6 +17,11 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   Checkers, Four in a Row, Sudoku, Memory and others) grow with the
   window's height. Card tables, forms and phones look as before.
 
+### Fixed
+
+- **Top bar**: the Leaderboard icon shows its name when you hover over
+  it, like the sound and profile icons.
+
 ## [0.6.0] - 2026-12-16
 
 ### Added
