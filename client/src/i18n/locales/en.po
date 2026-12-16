@@ -2777,6 +2777,7 @@ msgstr "Progress towards level {next}"
 
 #: src/components/LoadingScreen.tsx
 #: src/components/Missions.tsx
+#: src/games/lazyGame.tsx
 #: src/pages/AccountPage.tsx
 #: src/pages/ChangelogPage.tsx
 msgid "Caricamento…"
