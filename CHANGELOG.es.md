@@ -39,6 +39,10 @@ y este proyecto sigue el [Versionado Semántico](https://semver.org/lang/es/spec
 
 ### Corregido
 
+- **Clasificación**: abierta directamente (enlace o recarga), ya no dice
+  "Servidor no disponible" con el servidor activo; si la carga falla,
+  el botón "Reintentar" lo intenta de nuevo.
+
 - **Tema claro**: con el "Tema oscuro" para sitios de Chrome activado
   (Android), los dados y otros detalles claros ya no se vuelven oscuros e
   ilegibles: la app mantiene el tema elegido en el menú.

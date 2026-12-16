@@ -2553,6 +2553,7 @@ msgid "Si è verificato un errore imprevisto. Riprova, o torna alla lista dei gi
 msgstr "An unexpected error occurred. Try again, or go back to the list of games."
 
 #: src/components/ErrorState.tsx
+#: src/components/RetryError.tsx
 msgid "Riprova"
 msgstr "Try again"
 

@@ -2,7 +2,7 @@ import type { Ack, FriendsView, GameInvite, Presence } from '@veroplay/shared';
 import { useSyncExternalStore } from 'react';
 import { tError } from '../i18n';
 import { currentAccount, subscribeAccount } from './account';
-import { request, socket } from './socket';
+import { connectOnce, request, socket } from './socket';
 
 /*
  * Friends of the logged-in account, kept up to date in real time: while
@@ -103,7 +103,7 @@ subscribeAccount(() => {
   if (id === wasAccount) return;
   wasAccount = id;
   if (account) {
-    socket.connect();
+    connectOnce();
     void loadFriends();
   } else {
     set({ view: null, invites: [], declined: [], playing: false });
