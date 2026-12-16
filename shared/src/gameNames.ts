@@ -27,4 +27,5 @@ export const GAME_NAMES: Record<GameId, string> = {
   oca: "Gioco dell'Oca",
   sudoku: 'Sudoku',
   domino: 'Domino',
+  fivedice: '5 Dice',
 };
