@@ -523,6 +523,10 @@ main:has(.reactions) { padding-bottom: 5rem; }
 .audio-channel input[type='range'] { width: 100%; padding: 0; border: none; background: none; accent-color: var(--accent); }
 .audio-channel input[type='range']:focus { outline: none; }
 .audio-channel input[type='range']:focus-visible { outline: 2px solid var(--accent); }
+/* Narrow phones: the slider gets its own full-width row under the name. */
+@media (max-width: 420px) {
+  .audio-channel { grid-template-columns: minmax(0, 1fr); gap: 4px; }
+}
 .audio-settings .game-option .with-icon { gap: 6px; }
 
 .crown { color: var(--gold); }
