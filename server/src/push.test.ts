@@ -43,6 +43,7 @@ describe('push notifications', () => {
       body: 'Bruno invites you to play Tic-Tac-Toe',
       url: '/room/ABCD',
       tag: 'invite-ABCD',
+      renotify: true,
     });
     expect((await pushMessage(invite, null)).body).toBe('Bruno ti invita a giocare a Tris');
     expect((await pushMessage({ kind: 'friend-request', name: 'Anna' }, 'es')).body).toBe('Anna quiere añadirte a sus amigos');
