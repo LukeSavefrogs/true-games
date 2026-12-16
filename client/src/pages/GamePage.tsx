@@ -82,35 +82,38 @@ export function GamePage() {
       </div>
 
       <div className="game-play">
-        <section className="card stack">
-          <h2>{game.solo ? t`Gioca da solo` : t`Gioca offline`}</h2>
-          {game.localModes.map((m) => {
-            const { label, icon: Icon } = MODES[m];
-            // An online game played alone (e.g. Solitario Sfida).
-            if (m === 'solo' && !game.solo) {
+        {/* Online-only games (e.g. 5 Dice) have no ways to play on the device. */}
+        {game.localModes.length > 0 && (
+          <section className="card stack">
+            <h2>{game.solo ? t`Gioca da solo` : t`Gioca offline`}</h2>
+            {game.localModes.map((m) => {
+              const { label, icon: Icon } = MODES[m];
+              // An online game played alone (e.g. Solitario Sfida).
+              if (m === 'solo' && !game.solo) {
+                return (
+                  <Link key={m} to={`/game/${game.id}/${m}`} className="btn">
+                    <User size={20} /> {t`Da solo`}
+                  </Link>
+                );
+              }
               return (
                 <Link key={m} to={`/game/${game.id}/${m}`} className="btn">
-                  <User size={20} /> {t`Da solo`}
+                  <Icon size={20} /> {tr(label)}
                 </Link>
               );
-            }
-            return (
-              <Link key={m} to={`/game/${game.id}/${m}`} className="btn">
-                <Icon size={20} /> {tr(label)}
-              </Link>
-            );
-          })}
-          {!game.solo && game.localModes.includes('solo') && (
-            <p className="hint with-icon">
-              <User size={16} /> {t`Da solo: le partite non assegnano punti in classifica e contano solo per le missioni in singolo.`}
-            </p>
-          )}
-          {game.solo && (
-            <p className="hint with-icon">
-              <User size={16} /> {t`Gioco per un giocatore: le partite non assegnano punti, che si guadagnano solo con le missioni.`}
-            </p>
-          )}
-        </section>
+            })}
+            {!game.solo && game.localModes.includes('solo') && (
+              <p className="hint with-icon">
+                <User size={16} /> {t`Da solo: le partite non assegnano punti in classifica e contano solo per le missioni in singolo.`}
+              </p>
+            )}
+            {game.solo && (
+              <p className="hint with-icon">
+                <User size={16} /> {t`Gioco per un giocatore: le partite non assegnano punti, che si guadagnano solo con le missioni.`}
+              </p>
+            )}
+          </section>
+        )}
 
         {!game.solo && (
           <section className="card stack">
