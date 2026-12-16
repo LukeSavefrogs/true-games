@@ -35,7 +35,9 @@ export async function startTris(browser: Browser) {
 
 /** Plays a Tris cell (1–9) and waits for the other player to see it. */
 export async function play(page: Page, other: Page, cell: number) {
-  const marks = await other.locator('.tris-cell:not(.mark-none)').count();
+  // Counted on the mover's screen, which already shows the other's last move
+  // (the previous `play` waited for it); the other's may still be catching up.
+  const marks = await page.locator('.tris-cell:not(.mark-none)').count();
   await page.getByRole('button', { name: `Casella ${cell}`, exact: true }).click();
   await expect(other.locator('.tris-cell:not(.mark-none)')).toHaveCount(marks + 1);
 }

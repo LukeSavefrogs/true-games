@@ -157,6 +157,7 @@ export function BurracoTable({ view: v, name, canAct, you, onMove, error, tick }
           return { kind: 'hand', before: handSlot(handRef.current!, x, y, ids) };
         case 'discard':
           return act && ids.length === 1 ? { kind: 'discard' } : null;
+        // biome-ignore lint/suspicious/noFallthroughSwitchClause: a card not fitting the meld may start a new one
         case 'meld': {
           const meld = v.melds.find((m) => m.id === Number(el.dataset.meld));
           if (meld && fits(meld, cards)) return { kind: 'meld', meld: meld.id };

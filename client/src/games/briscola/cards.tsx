@@ -1,6 +1,6 @@
 import type { MessageDescriptor } from '@lingui/core';
 import { msg } from '@lingui/core/macro';
-import { type BriscolaCard, type BriscolaSuit } from '@veroplay/shared';
+import type { BriscolaCard, BriscolaSuit } from '@veroplay/shared';
 import { cardImage, piacentinaName } from '../../components/cards/piacentine';
 import './briscola.css';
 
