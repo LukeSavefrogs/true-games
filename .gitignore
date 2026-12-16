@@ -6,3 +6,6 @@ dev-dist/
 data/
 server/.drizzle-check/
 *.tsbuildinfo
+e2e/.data/
+test-results/
+playwright-report/
