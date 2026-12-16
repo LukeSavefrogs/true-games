@@ -19,7 +19,7 @@ import { ArrowDownUp, Bot, Hourglass, Layers, PackageOpen, Sparkles, Timer, Tras
 import { useEffect, useMemo, useRef, useState, type ReactNode } from 'react';
 import { CardMotion, type ExtraFlight } from '../../components/cards/CardMotion';
 import { useEndDetails } from '../../components/endDetails';
-import { TurnBanner } from '../../components/TurnBanner';
+import { SLOW_IDLE, TurnBanner } from '../../components/TurnBanner';
 import { useCountdown } from '../../components/TimerChip';
 import { listNames, tr } from '../../i18n';
 import { CardBack, CardFace, cardName } from './BurracoCard';
@@ -157,6 +157,7 @@ export function BurracoTable({ view: v, name, canAct, you, onMove, error, tick }
           return { kind: 'hand', before: handSlot(handRef.current!, x, y, ids) };
         case 'discard':
           return act && ids.length === 1 ? { kind: 'discard' } : null;
+        // biome-ignore lint/suspicious/noFallthroughSwitchClause: a card not fitting the meld may start a new one
         case 'meld': {
           const meld = v.melds.find((m) => m.id === Number(el.dataset.meld));
           if (meld && fits(meld, cards)) return { kind: 'meld', meld: meld.id };
@@ -541,7 +542,7 @@ export function BurracoTable({ view: v, name, canAct, you, onMove, error, tick }
         </div>
       )}
 
-      <TurnBanner current={current} you={you} name={(id) => name(id)} color={(id) => teamColor(burracoTeamOf(v, v.seats.indexOf(id)))} icon={() => <Layers size={44} />} />
+      <TurnBanner current={current} you={you} idle={SLOW_IDLE} name={(id) => name(id)} color={(id) => teamColor(burracoTeamOf(v, v.seats.indexOf(id)))} icon={() => <Layers size={44} />} />
     </CardMotion>
   );
 }

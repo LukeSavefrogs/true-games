@@ -4,7 +4,7 @@
 
 1. **Rules**: `shared/src/games/<game>.ts`, implementing `TurnBasedGame` (`shared/src/game.ts`). Register it in `shared/src/registry.ts`.
 2. **Tests**: `shared/src/games/<game>.test.ts`, plus a case in `shared/src/playthrough.test.ts`, where the computer plays whole games.
-3. **Screen**: `client/src/games/<game>/`, registered in `client/src/games/index.ts`, with:
+3. **Screen**: `client/src/games/<game>/`, registered in `client/src/games/index.ts` with `lazyGame(() => import(...))`, so its code downloads only when the game opens. It has:
    - the picture in `art`: `client/src/assets/games/<game>.webp`, 640×480;
    - the rules in `Rules`, with the three sections of `RulesSections` (Goal, How to play, How to win).
 4. **Missions**: add the game to `GAME_PACE` in `shared/src/missions.ts` (a test checks it).

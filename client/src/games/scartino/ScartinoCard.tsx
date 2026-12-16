@@ -1,5 +1,5 @@
 import { t, ph, msg } from '@lingui/core/macro';
-import { type ScartinoCard as Card } from '@veroplay/shared';
+import type { ScartinoCard as Card } from '@veroplay/shared';
 import { Ban, Palette, Repeat2 } from 'lucide-react';
 import type { CSSProperties, ReactNode } from 'react';
 import { tr } from '../../i18n';

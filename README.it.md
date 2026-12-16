@@ -9,6 +9,7 @@ Giochi di carte, da tavolo e rompicapi da fare con gli amici online, contro il c
 - [Giocare](docs/user/it/games.md): catalogo, modalità di gioco, rivincita, maratona
 - [Punti, livelli e missioni](docs/user/it/points.md)
 - [Account e impostazioni](docs/user/it/account.md): amici, lingua, audio
+- [Novità](CHANGELOG.it.md): cosa è cambiato in ogni versione
 
 ## Per chi sviluppa
 
@@ -25,8 +26,6 @@ Apri http://localhost:5173. Serve solo Docker.
 - [Database](docs/developer/it/database.md)
 - [Email](docs/developer/it/emails.md)
 - [Deploy e release](docs/developer/it/deploy.md)
-
-Cosa è cambiato in ogni versione: [CHANGELOG.it.md](CHANGELOG.it.md).
 
 ## Crediti
 

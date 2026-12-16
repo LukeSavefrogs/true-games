@@ -237,6 +237,7 @@ export function KabooTable({ view: v, name, canAct, you, onMove, tick }: Props) 
             const picked = sel?.owner === owner && sel.slot === slot;
             const key = slotKey(owner, slot);
             if (sv === null) return <span key={slot} data-kb={key} className="kb-card kb-empty" aria-hidden />;
+            // biome-ignore lint/correctness/useJsxKeyInIterable: a single child of the keyed slot below, not a list item
             const face = shown ? <CardFace card={shown} className={flash?.slot === slot && flash.owner === owner ? 'kb-flash' : ''} /> : <CardBack />;
             const label = shown ? cardName(shown) : t`Carta coperta ${ph({ n: slot + 1 })} di ${ph({ name: who(owner) })}`;
             const eye = touched?.peek && touched.keys.includes(key) && <Eye className="kb-eye" size={18} aria-hidden />;

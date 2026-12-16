@@ -1,5 +1,5 @@
 import { t, ph } from '@lingui/core/macro';
-import { type OcaEffect, type OcaMove, type OcaState, type PlayerId } from '@veroplay/shared';
+import type { OcaEffect, OcaMove, OcaState, PlayerId } from '@veroplay/shared';
 import { Bird, Hourglass, PartyPopper } from 'lucide-react';
 import { useEffect, useState, type ReactNode } from 'react';
 import { playSound } from '../../audio';

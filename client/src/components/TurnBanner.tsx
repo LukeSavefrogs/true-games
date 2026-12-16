@@ -3,15 +3,16 @@ import { useEffect, useRef, useState, type PointerEvent as ReactPointerEvent, ty
 import { playSound } from '../audio';
 
 const DURATION = 1900;
-/**
- * How long (ms) the player must stay idle on their turn before the
- * reminder: VITE_TURN_REMINDER_MS at build time, 5 seconds by default.
- */
-const IDLE = parseIdle(import.meta.env.VITE_TURN_REMINDER_MS);
+/** Default idle time (ms) before the reminder. */
+const IDLE = 10000;
+/** Idle time (ms) for slow, thoughtful games (e.g. Burraco, Chess). */
+export const SLOW_IDLE = 30000;
+/** VITE_TURN_REMINDER_MS at build time overrides every game's wait (e.g. in tests). */
+const FORCED_IDLE = parseIdle(import.meta.env.VITE_TURN_REMINDER_MS);
 
-function parseIdle(value: string | undefined): number {
+function parseIdle(value: string | undefined): number | undefined {
   const ms = Number(value);
-  return value && Number.isFinite(ms) && ms >= 0 ? ms : 5000;
+  return value && Number.isFinite(ms) && ms >= 0 ? ms : undefined;
 }
 
 interface Props {
@@ -19,10 +20,12 @@ interface Props {
   current: string | null;
   /**
    * The player using this device. If set, the message only shows
-   * on their turn ("Tocca a te"), and only after IDLE ms without a
+   * on their turn ("Tocca a te"), and only after `idle` ms without a
    * tap or key press; otherwise at once on every turn change.
    */
   you?: string | null;
+  /** How long (ms) the player must stay idle before the reminder (10 s by default). */
+  idle?: number;
   name: (id: string) => string;
   /** Current player's color (CSS value). */
   color: (id: string) => string;
@@ -85,7 +88,8 @@ function swallowTap(down: ReactPointerEvent, close: () => void) {
 }
 
 /** "Tocca a …" message in the center of the screen when the turn changes. */
-export function TurnBanner({ current, you, name, color, icon, paused = false, settling = false }: Props) {
+export function TurnBanner({ current, you, name, color, icon, idle = IDLE, paused = false, settling = false }: Props) {
+  const wait = FORCED_IDLE ?? idle;
   const [shown, setShown] = useState<Shown | null>(null);
   const last = useRef<string | null>(null);
   // Latest callbacks: callers pass inline functions, which must not restart the waits.
@@ -121,17 +125,17 @@ export function TurnBanner({ current, you, name, color, icon, paused = false, se
     if (current) show(current);
   });
 
-  // This device's player: only if they don't touch the game for IDLE ms.
+  // This device's player: only if they don't touch the game for `wait` ms.
   // Every tap or key press (a move, or a step of one) restarts the wait.
   const waiting = !!you && current === you && !paused && !settling;
   useEffect(() => {
     if (!waiting) return;
-    let timer = setTimeout(() => show(you!), IDLE);
+    let timer = setTimeout(() => show(you!), wait);
     const restart = (e: Event) => {
       clearTimeout(timer);
       // A tap on the message itself closes it at its end (see swallowTap).
       if (!onBanner(e.target)) setShown(null);
-      timer = setTimeout(() => show(you!), IDLE);
+      timer = setTimeout(() => show(you!), wait);
     };
     window.addEventListener('pointerdown', restart, true);
     window.addEventListener('keydown', restart, true);
@@ -140,7 +144,7 @@ export function TurnBanner({ current, you, name, color, icon, paused = false, se
       window.removeEventListener('pointerdown', restart, true);
       window.removeEventListener('keydown', restart, true);
     };
-  }, [waiting, you]);
+  }, [waiting, you, wait]);
 
   // Hides the message after the animation (restarts if a new one arrives).
   useEffect(() => {
@@ -151,9 +155,8 @@ export function TurnBanner({ current, you, name, color, icon, paused = false, se
 
   if (!shown || (you && current !== you)) return null;
   return (
-    // Shared device: covers the board, and a tap closes it without reaching
-    // the game below. Reminder: taps around the card go through to the game
-    // (and hide it), a tap on the card only closes it.
+    // Covers the board: a tap anywhere (card or backdrop) closes it
+    // without reaching the game below.
     <div
       className={you ? 'turn-banner turn-reminder' : 'turn-banner'}
       key={shown.key}

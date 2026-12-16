@@ -104,11 +104,13 @@ export function SaveScope({ name, page = false, children }: { name: string; page
  */
 export function useSaved<T>(name: string, initial: T | (() => T)): [T, Dispatch<SetStateAction<T>>] {
   // The same choice for the whole life of the page, so the hooks called stay the same.
+  // biome-ignore-start lint/correctness/useHookAtTopLevel: `usable` never changes while the page lives
   if (!usable) return useState(initial);
   const scope = useContext(Scope);
   const [own] = useState(() => (scope ? null : `${THROWAWAY}${++throwaways}:`));
   useEffect(() => (own ? hold(own) : undefined), [own]);
   const [value, setValue] = useSessionStorageState<T>(`${scope ?? own}${name}`, { defaultValue: initial, storageSync: false });
+  // biome-ignore-end lint/correctness/useHookAtTopLevel: see above
   return [value, setValue];
 }
 

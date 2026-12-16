@@ -455,7 +455,7 @@ main:has(.reactions) { padding-bottom: 5rem; }
   display: flex; flex-direction: column; align-items: flex-end; gap: 0.5rem;
 }
 .reaction-toggle {
-  width: 3rem; height: 3rem; border-radius: 999px; border: none; display: grid; place-items: center;
+  width: 3rem; height: 3rem; border-radius: 999px; display: grid; place-items: center;
   background: var(--wash); color: var(--ink);
   border: 1.5px solid light-dark(color-mix(in srgb, var(--ink) 70%, transparent), color-mix(in srgb, var(--text) 55%, transparent));
   box-shadow: 0 4px 14px rgb(45 40 67 / 0.2); cursor: pointer;
@@ -564,8 +564,6 @@ main:has(.reactions) { padding-bottom: 5rem; }
   display: grid; place-items: center; background: rgb(45 40 67 / 0.35);
   animation: turn-fade 1.9s ease-out forwards;
 }
-.turn-reminder { pointer-events: none; }
-.turn-reminder .turn-card { pointer-events: auto; }
 .turn-card {
   position: relative; overflow: hidden; min-width: min(70vw, 280px);
   display: flex; flex-direction: column; align-items: center; gap: 0.5rem;
@@ -940,6 +938,8 @@ body:has(.reactions) .toasts { bottom: calc(5.5rem + env(safe-area-inset-bottom)
 }
 @keyframes loading-spin { to { transform: rotate(360deg); } }
 @media (prefers-reduced-motion: reduce) { .loading-spinner { animation-duration: 2.5s; } }
+/* A game screen still downloading (games/lazyGame.tsx). */
+.game-loading { display: grid; place-items: center; align-content: center; gap: 0.8rem; min-height: 12rem; text-align: center; }
 
 /* Records of single-player games (leaderboard, "Record" tab). */
 .records-head { display: flex; align-items: center; justify-content: space-between; gap: 0.6rem; flex-wrap: wrap; }

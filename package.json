@@ -10,12 +10,17 @@
   ],
   "scripts": {
     "typecheck": "npm run typecheck --workspaces --if-present",
+    "lint": "biome lint .",
+    "lint:fix": "biome lint --write .",
     "test": "vitest run",
     "test:watch": "vitest",
     "check:sounds": "node client/scripts/check-sounds.mjs",
-    "stamp": "node scripts/stamp.mjs"
+    "stamp": "node scripts/stamp.mjs",
+    "e2e": "npm run build -w client -- --mode e2e && npm run build -w server && playwright test"
   },
   "devDependencies": {
+    "@biomejs/biome": "2.6.11",
+    "@playwright/test": "^1.66.0",
     "typescript": "^7.0.2",
     "vitest": "^5.1.2"
   },
