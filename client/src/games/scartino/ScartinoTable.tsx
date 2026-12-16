@@ -3,7 +3,7 @@ import { t, ph, plural, msg } from '@lingui/core/macro';
 import { scartinoCanDraw, scartinoPlayable, scartinoTwins, type PlayerId, type ScartinoCard, type ScartinoMove, type ScartinoView } from '@veroplay/shared';
 import { ChevronLeft, ChevronRight, Copy, Hand, Layers, Megaphone, PartyPopper, RotateCcw, RotateCw } from 'lucide-react';
 import { useState, type ReactNode } from 'react';
-import { SCARTINO } from '../../components/cards/timing';
+import { FLIGHT, SCARTINO, TURN_GAP_MS } from '../../components/cards/timing';
 import { useTurnGap } from '../../components/cards/useTurnGap';
 import { CardMotion, type ExtraFlight } from '../../components/cards/CardMotion';
 import { TurnBanner } from '../../components/TurnBanner';
@@ -34,7 +34,10 @@ export function ScartinoTable({ view: v, name, canAct, you, onMove }: Props) {
   const me = v.me;
   const mine = canAct && me >= 0;
   // A short pause when the turn passes, before the next player can play.
-  const settling = useTurnGap(v.turn);
+  // After a +2/+4 the next player also waits for the drawn cards to land.
+  const drawn = v.last?.kind === 'play' && v.last.drew ? Math.min(v.last.drew, 8) : 0;
+  const penaltyLandMs = drawn ? SCARTINO.penaltyDrawDelayMs + (drawn - 1) * SCARTINO.drawStaggerMs + FLIGHT.durationMs : 0;
+  const settling = useTurnGap(v.turn, Math.max(TURN_GAP_MS, penaltyLandMs));
   const myTurn = mine && v.turn === me && v.winner === null && !settling;
   const playable = mine && !settling ? scartinoPlayable(v) : [];
   const twins = mine ? scartinoTwins(v) : [];
@@ -128,8 +131,10 @@ export function ScartinoTable({ view: v, name, canAct, you, onMove }: Props) {
   const Arrow = v.direction === 1 ? ChevronRight : ChevronLeft;
   const Spin = v.direction === 1 ? RotateCw : RotateCcw;
   // Animations: a card played comes from whoever plays it, cards drawn by the others fly to them face down.
+  // Cards drawn because of a +2/+4 wait for the card played to land.
+  const penalty = l?.kind === 'play' && l.drew ? SCARTINO.penaltyDrawDelayMs : 0;
   const motionFrom = (key: string) =>
-    l?.kind === 'play' && key === `${l.card.id}` ? `seat-${l.player}` : 'deck';
+    l?.kind === 'play' && key === `${l.card.id}` ? `seat-${l.player}` : { spot: 'deck', delay: penalty };
   const motionExtra = () => {
     const drew: [number, number][] =
       l?.kind === 'draw' ? [[l.player, l.count]]
@@ -137,7 +142,7 @@ export function ScartinoTable({ view: v, name, canAct, you, onMove }: Props) {
       : l?.kind === 'play' && l.victim !== undefined && l.drew ? [[l.victim, l.drew]]
       : [];
     return drew.flatMap(([p, n]): ExtraFlight[] =>
-      p === me ? [] : Array.from({ length: Math.min(n, 8) }, (_, k) => ({ like: '[data-spot="deck"] .sc-card', from: 'deck', to: `seat-${p}`, delay: k * SCARTINO.drawStaggerMs })),
+      p === me ? [] : Array.from({ length: Math.min(n, 8) }, (_, k) => ({ like: '[data-spot="deck"] .sc-card', from: 'deck', to: `seat-${p}`, delay: penalty + k * SCARTINO.drawStaggerMs })),
     );
   };
   const mid = (hand.length - 1) / 2;

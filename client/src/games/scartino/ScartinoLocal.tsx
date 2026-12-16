@@ -91,7 +91,11 @@ function ScartinoLocalGame({ ids, vsCpu, options, onChange }: GameProps) {
   // CPU turn.
   useEffect(() => {
     if (!vsCpu || !current || !isCpu(current)) return;
-    const delay = state.rules.twinCard ? SCARTINO.cpuMoveWithTwinRuleMs : CPU_DELAY_MS;
+    const base = state.rules.twinCard ? SCARTINO.cpuMoveWithTwinRuleMs : CPU_DELAY_MS;
+    // After a +2/+4, the drawn cards fly only once the card played has landed.
+    const l = state.last;
+    const drew = l?.kind === 'play' && l.drew ? SCARTINO.penaltyDrawDelayMs + (Math.min(l.drew, 8) - 1) * SCARTINO.drawStaggerMs : 0;
+    const delay = base + drew;
     const timer = setTimeout(() => play(scartinoCpuMove(scartinoView(state, current)), current), delay);
     return () => clearTimeout(timer);
   }, [state, current, vsCpu]);

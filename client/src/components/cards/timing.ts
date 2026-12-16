@@ -60,6 +60,8 @@ export const SCARTINO = {
   cpuCatchMissedCallMs: 2200,
   /** Pause between the cards drawn by another player flying to their seat. */
   drawStaggerMs: 90,
+  /** Cards drawn because of a +2/+4 leave the deck once the card played has landed. */
+  penaltyDrawDelayMs: FLIGHT.durationMs,
 } as const;
 
 export const BURRACO = {
