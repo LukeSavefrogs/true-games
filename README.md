@@ -9,6 +9,7 @@ Card games, board games and puzzles to play with friends online, against the com
 - [Playing](docs/user/en/games.md): catalogue, game modes, rematch, marathon
 - [Points, levels and missions](docs/user/en/points.md)
 - [Account and settings](docs/user/en/account.md): friends, language, sound
+- [What's new](CHANGELOG.md): what changed in each version
 
 ## For developers
 
@@ -25,8 +26,6 @@ Open http://localhost:5173. You only need Docker.
 - [Database](docs/developer/en/database.md)
 - [Emails](docs/developer/en/emails.md)
 - [Deploy and releases](docs/developer/en/deploy.md)
-
-What changed in each version: [CHANGELOG.md](CHANGELOG.md).
 
 ## Credits
 
