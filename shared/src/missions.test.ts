@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import { AVATARS, getMission } from './index';
-import { GAME_PACE, MISSIONS, ONLINE_ADDED_AT, SOLO_MISSIONS, dailyMissions, evaluateMissions, type GameRecord } from './missions';
+import { GAME_PACE, MISSIONS, countsForChallenge, ONLINE_ADDED_AT, SOLO_MISSIONS, dailyMissions, evaluateMissions, type GameRecord } from './missions';
 import { ADDED_AT, games, ONLINE_SINCE, SOLO_RESULT_GAMES, type GameId } from './registry';
 import { SOLO_RULES, type SoloRecord } from './solo';
 
@@ -33,6 +33,18 @@ describe('catalogue', () => {
       const pace = GAME_PACE[id as keyof typeof games];
       expect(pace.fastSeconds).toBeLessThan(pace.typicalSeconds);
       expect(getMission(`fast-${id}`)?.goal).toEqual({ kind: 'fastWin', gameId: id, seconds: pace.fastSeconds });
+    }
+  });
+
+  it('times every challenge for the standard length of its game (#164)', () => {
+    for (const [id, pace] of Object.entries(GAME_PACE)) {
+      const defs = games[id as GameId].options ?? [];
+      for (const [option, values] of Object.entries(pace.challengeRules ?? {})) {
+        const def = defs.find((o) => o.id === option);
+        expect(def?.choices, `${id}.${option}`).toBeDefined();
+        expect(values, `${id}.${option}`).toContain(def!.default);
+        for (const v of values) expect(def!.choices!.map((c) => c.value), `${id}.${option}`).toContain(v);
+      }
     }
   });
 
@@ -137,6 +149,23 @@ describe('timed challenges', () => {
     expect(byId([game('briscola', 'win', limit + 1)]).get('fast-briscola')?.done).toBe(false);
     expect(byId([game('briscola', 'loss', 30)]).get('fast-briscola')?.done).toBe(false);
     expect(byId([game('briscola', 'win', limit)]).get('fast-briscola')?.done).toBe(true);
+  });
+
+  it("doesn't count short variants (#164)", () => {
+    const fast = GAME_PACE.scopa.fastSeconds - 60;
+    const scopa = (mode: string) => ({ ...game('scopa', 'win', fast), options: { mode, napola: false } });
+    expect(byId([scopa('single')]).get('fast-scopa')?.done).toBe(false);
+    expect(byId([scopa('best3')]).get('fast-scopa')?.done).toBe(false);
+    expect(byId([scopa('target')]).get('fast-scopa')?.done).toBe(true);
+    const domino = (length: string) => ({ ...game('domino', 'win', 60), options: { length } });
+    expect(byId([domino('single')]).get('fast-domino')?.done).toBe(false);
+    expect(byId([domino('100')]).get('fast-domino')?.done).toBe(true);
+  });
+
+  it('counts games saved without their rules, and games with no length rules', () => {
+    expect(byId([{ ...game('scopa', 'win', 60), options: null }]).get('fast-scopa')?.done).toBe(true);
+    expect(countsForChallenge('tris', {})).toBe(true);
+    expect(countsForChallenge('briscola', { match: 'best3' })).toBe(true);
   });
 
   it('ignores old results without a duration', () => {
