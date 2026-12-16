@@ -56,12 +56,11 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Added
 
-- **Gioco del 15** (15 Puzzle): a new single-player sliding puzzle with
-  pastel tiles in a wooden tray. Tap, drag or swipe the tiles (or use the
-  arrow keys) to put them back in order from 1 to 15; every shuffle can be
-  solved. Time and moves on screen, your records, the game saved to resume
-  and single-player missions, like solving it in 80 moves or under a
-  minute.
+- **15 Puzzle**: a new single-player sliding puzzle with pastel tiles in
+  a wooden tray. Tap, drag or swipe the tiles (or use the arrow keys) to
+  put them back in order from 1 to 15; every shuffle can be solved. Time
+  and moves on screen, your records, the game saved to resume and
+  single-player missions, like solving it in 80 moves or under a minute.
 
 ## [0.4.1] - 2026-12-15
 
@@ -84,12 +83,12 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Added
 
-- **Scacchi** (chess): online, on one device or against the computer
-  (three levels, no points), with the full rules, Bullet, Blitz or Rapid
-  clocks and optional hints for the legal moves.
-- **Gioco dell'Oca** (Game of the Goose): 2 to 4 players online or on
-  one device, or 1 vs 1 against the computer, racing to square 63 past
-  geese, ladders, the well, the prison and the skeleton.
+- **Chess**: online, on one device or against the computer (three
+  levels, no points), with the full rules, Bullet, Blitz or Rapid clocks
+  and optional hints for the legal moves.
+- **Game of the Goose**: 2 to 4 players online or on one device, or
+  1 vs 1 against the computer, racing to square 63 past geese, ladders,
+  the well, the prison and the skeleton.
 - **Sudoku 1 vs 1 online**: two players fill the same grid at the same
   time, each cell goes to whoever finds it first and whoever finds more
   wins; 5 mistakes each, and the game earns points like every online one.
@@ -131,15 +130,14 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   after an update.
 - **Harder missions**: single-player missions tied to a difficulty level,
   with bigger rewards; games at a lower level don't count.
-- **Dama Italiana** (Italian checkers): online, on one device or against
-  the computer, with forced or optional captures and an optional time
-  limit.
+- **Italian Checkers**: online, on one device or against the computer,
+  with forced or optional captures and an optional time limit.
 - **Marathon**: a best-of-3 or best-of-5 series of different games between
   two players, picked in turn with their rules, on one device or online,
   with a bonus for the winner.
-- **Solitario Sfida**: a Klondike race for two on the same deck, online or
-  against the computer. Also playable alone, drawing 1 or 3 cards, with
-  its own missions.
+- **Solitaire Challenge**: a Klondike race for two on the same deck,
+  online or against the computer. Also playable alone, drawing 1 or 3
+  cards, with its own missions.
 - **Snake skins**: ten skins for the snake, each unlocked by one of
   Snake's own missions (no points), and picked from the new "Skin" button.
 - **Farkle**: new dice game for 2–4 players, online, on one device or
@@ -153,9 +151,9 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - **Sound**: effects for buttons, turns and every game's moves, plus
   optional music. Set them in the profile's "Audio" section or mute them
   from the top bar.
-- **Single-player missions**: for Snake, Sudoku and Solitario Sfida, in a
-  new profile tab, worth bonus points. Games played offline count once
-  you're back online.
+- **Single-player missions**: for Snake, Sudoku and Solitaire Challenge,
+  in a new profile tab, worth bonus points. Games played offline count
+  once you're back online.
 - **App version**: shown next to "What's new" in the avatar menu and on
   the "What's new" page.
 
@@ -196,18 +194,18 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   personal record.
 - **Air Hockey**: real-time 1 vs 1, online or against the computer, first
   to 5, 7 or 10 goals, on six tables or a random one.
-- **Battaglia Navale** (Battleship): online or against the computer, with
-  the fleet placed by hand or at random, maps with islands, and optional
-  extra shot on a hit and time limit.
+- **Battleship**: online or against the computer, with the fleet placed
+  by hand or at random, maps with islands, and optional extra shot on a
+  hit and time limit.
 - **Kaboo**: a memory and bluff card game for 2–4 players, with card
   powers, quick discard and "Kaboo!" to close with the lowest total.
-- **Forza Quattro** (Connect Four): online, against the computer or two on
-  one device, with bigger grids, a row-removal mode and timers.
+- **Four in a Row**: online, against the computer or two on one device,
+  with bigger grids, a row-removal mode and timers.
 - **Memory**: online, against the computer or two on one device, with
   three grid sizes, six picture themes and an optional timer.
-- **Sasso, Carta, Forbice** (Rock, Paper, Scissors): online or against the
-  computer, with Lizard & Spock, best of 3/5/7 and a timer.
-- **Scartino**: the new "Chiusura speciale" variant allows closing on a
+- **Rock, Paper, Scissors**: online or against the computer, with Lizard
+  & Spock, best of 3/5/7 and a timer.
+- **Scartino**: the new "Special finish" variant allows closing on a
   special card.
 - **Card games**: in Briscola, Scopa, Rubamazzo and Scartino cards move
   with an animation, and the next player waits a moment before moving.
@@ -221,9 +219,9 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Changed
 
-- **Battaglia Navale**: drag ships onto the sea, double tap to rotate
+- **Battleship**: drag ships onto the sea, double tap to rotate
   them, or use the arrows and R on a keyboard.
-- **Battaglia Navale**: watercolor look and a new cover.
+- **Battleship**: watercolor look and a new cover.
 - **Look**: new pastel logo and a watercolor theme, in light and dark
   mode, with bundled fonts that work offline.
 - **Top bar**: only the leaderboard and the avatar; the avatar's menu has
@@ -259,9 +257,9 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - **App**: installable (PWA), with a game catalogue playable offline
   against the computer or on the same device.
 - **Online rooms**: a 4-letter code, a shareable link and rematches.
-- **Games**: Tris (tic-tac-toe), Ludo, Rubamazzo, Scopa, Briscola,
-  L'Impiccato (hangman) and Scartino, an original card game; computer
-  opponents for each, and rule variants for the card games and Hangman.
+- **Games**: Tic-Tac-Toe, Ludo, Rubamazzo, Scopa, Briscola, Hangman and
+  Scartino, an original card game; computer opponents for each, and rule
+  variants for the card games and Hangman.
 - **Spectator screen**: shows a game on a TV, joinable with a QR code.
 - **Accounts**: optional; guests keep playing, and registering keeps their
   points.
