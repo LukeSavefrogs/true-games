@@ -22,11 +22,13 @@ The tables are described twice, and the two files must match: `server/src/schema
    docker compose run --rm deps npm run db:generate -w server -- add_player_avatar
    ```
 
-3. Check the SQL and commit the schema, the migrations and the `meta/` files together.
+3. Check the SQL and commit the schema, the migrations and the `meta/` files together. Migration files are named by their creation time (UTC), e.g. `20261216131220_add_push_off.sql`.
 
 The server applies new migrations when it starts. To update a database without starting the server, run `npm run db:migrate -w server`. The typecheck fails if the two schemas differ or a migration is missing.
 
 Never edit a migration that is already on `main`. To undo something, change the schema and generate a new one.
+
+If `main` got a new migration while your PR was open, a test fails (`server/src/migrations.test.ts`): the migrations must stay in order, or the server skips one in production. Merge `main`, take its `server/drizzle/` folder, delete your own migration and generate it again.
 
 ## Copying the data
 

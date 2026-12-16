@@ -19,7 +19,7 @@ import { ArrowDownUp, Bot, Hourglass, Layers, PackageOpen, Sparkles, Timer, Tras
 import { useEffect, useMemo, useRef, useState, type ReactNode } from 'react';
 import { CardMotion, type ExtraFlight } from '../../components/cards/CardMotion';
 import { useEndDetails } from '../../components/endDetails';
-import { TurnBanner } from '../../components/TurnBanner';
+import { SLOW_IDLE, TurnBanner } from '../../components/TurnBanner';
 import { useCountdown } from '../../components/TimerChip';
 import { listNames, tr } from '../../i18n';
 import { CardBack, CardFace, cardName } from './BurracoCard';
@@ -541,7 +541,7 @@ export function BurracoTable({ view: v, name, canAct, you, onMove, error, tick }
         </div>
       )}
 
-      <TurnBanner current={current} you={you} name={(id) => name(id)} color={(id) => teamColor(burracoTeamOf(v, v.seats.indexOf(id)))} icon={() => <Layers size={44} />} />
+      <TurnBanner current={current} you={you} idle={SLOW_IDLE} name={(id) => name(id)} color={(id) => teamColor(burracoTeamOf(v, v.seats.indexOf(id)))} icon={() => <Layers size={44} />} />
     </CardMotion>
   );
 }

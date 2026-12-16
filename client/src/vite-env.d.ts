@@ -3,7 +3,7 @@
 interface ImportMetaEnv {
   /** Pause between turns in card games, in milliseconds (default 2000). */
   readonly VITE_TURN_GAP_MS?: string;
-  /** Idle time before the "Tocca a te" reminder, in milliseconds (default 5000). */
+  /** Idle time before the "Tocca a te" reminder, in milliseconds, for every game (unset: each game's own wait). */
   readonly VITE_TURN_REMINDER_MS?: string;
 }
 

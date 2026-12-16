@@ -38,6 +38,9 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   same.
 - **Snake**: in Classic mode the snake stops speeding up once it reaches
   the Hard speed, so long games stay playable.
+- **"Your turn"**: tapping anywhere on the screen closes the reminder
+  without making a move. It now waits 10 seconds instead of 5, and 30 in
+  Burraco, Chess and Italian Checkers, so it doesn't break your thinking.
 
 ### Fixed
 
