@@ -71,7 +71,7 @@ test('online room: taps made while the server is silent are not played later', a
   held = [];
   await first.getByRole('button', { name: 'Casella 1', exact: true }).click();
   // Nothing answers: the board fades and takes no more taps.
-  await expect(first.getByText('Il server non risponde, attendi…')).toBeVisible();
+  await expect(first.getByText('Il server non risponde')).toBeVisible();
   for (const cell of [2, 3]) await first.getByRole('button', { name: `Casella ${cell}`, exact: true }).click({ force: true });
 
   // The connection comes back: only the first tap was sent.
@@ -79,5 +79,5 @@ test('online room: taps made while the server is silent are not played later', a
   for (const send of held as (() => void)[]) send();
   held = null;
   await expect(second.locator('.tris-cell:not(.mark-none)')).toHaveCount(1);
-  await expect(first.getByText('Il server non risponde, attendi…')).toHaveCount(0);
+  await expect(first.getByText('Il server non risponde')).toHaveCount(0);
 });
