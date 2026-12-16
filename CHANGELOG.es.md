@@ -15,8 +15,8 @@ y este proyecto sigue el [Versionado Semántico](https://semver.org/lang/es/spec
   el ordenador: tres tiradas por turno, bloquea los dados que quieres
   guardar y llena las 13 casillas de la tabla.
 - **Notificaciones**: actívalas en el perfil para recibir invitaciones a
-  jugar y solicitudes de amistad incluso con la app cerrada. Así tus
-  amigos pueden invitarte aunque estés desconectado.
+  jugar y solicitudes de amistad incluso con la app cerrada, y elige
+  cuáles quieres. Así tus amigos pueden invitarte aunque estés desconectado.
 
 ### Cambiado
 

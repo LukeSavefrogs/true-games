@@ -69,6 +69,7 @@ msgstr "Inserisci nome utente o email e password"
 
 #. js-lingui-explicit-id
 #: ../server/src/auth.ts
+#: ../server/src/index.ts
 msgid "Troppi tentativi: riprova tra qualche minuto"
 msgstr "Troppi tentativi: riprova tra qualche minuto"
 
@@ -300,8 +301,18 @@ msgstr "Notifiche non disponibili"
 
 #. js-lingui-explicit-id
 #: ../server/src/index.ts
+msgid "Scelta non salvata, riprova"
+msgstr "Scelta non salvata, riprova"
+
+#. js-lingui-explicit-id
+#: ../server/src/index.ts
 msgid "Notifiche non attivate, riprova"
 msgstr "Notifiche non attivate, riprova"
+
+#. js-lingui-explicit-id
+#: ../server/src/index.ts
+msgid "Accedi di nuovo per attivare le notifiche"
+msgstr "Accedi di nuovo per attivare le notifiche"
 
 #. js-lingui-explicit-id
 #: ../server/src/index.ts
@@ -2896,6 +2907,18 @@ msgid "Attiva"
 msgstr "Attiva"
 
 #: src/components/PushSettings.tsx
+msgid "Inviti a giocare"
+msgstr "Inviti a giocare"
+
+#: src/components/PushSettings.tsx
+msgid "Richieste di amicizia"
+msgstr "Richieste di amicizia"
+
+#: src/components/PushSettings.tsx
+msgid "Richieste accettate"
+msgstr "Richieste accettate"
+
+#: src/components/PushSettings.tsx
 msgid "Su iPhone e iPad aggiungi prima TRUESAVE alla schermata Home, poi attivale dall'app."
 msgstr "Su iPhone e iPad aggiungi prima TRUESAVE alla schermata Home, poi attivale dall'app."
 
@@ -2922,6 +2945,10 @@ msgstr "Notifiche su questo dispositivo"
 #: src/components/PushSettings.tsx
 msgid "Inviti a giocare e richieste di amicizia, anche con l'app chiusa. Gli amici possono invitarti anche quando sei offline."
 msgstr "Inviti a giocare e richieste di amicizia, anche con l'app chiusa. Gli amici possono invitarti anche quando sei offline."
+
+#: src/components/PushSettings.tsx
+msgid "Cosa ricevere"
+msgstr "Cosa ricevere"
 
 #: src/components/Reactions.tsx
 msgid "Reazioni"

@@ -5,7 +5,7 @@ import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import express from 'express';
 import { Server } from 'socket.io';
-import { checkSoloResult, isCatalogGameId, msg, SOLO_BATCH, SOLO_RESULT_GAMES, SOLO_RULES, type SoloResultGameId, type SoloResult, type Ack, type ClientToServer, type FriendsView, type PlayerLook, type ServerToClient } from '@veroplay/shared';
+import { checkSoloResult, isCatalogGameId, msg, PUSH_KINDS, SOLO_BATCH, SOLO_RESULT_GAMES, SOLO_RULES, type SoloResultGameId, type SoloResult, type Ack, type ClientToServer, type FriendsView, type PlayerLook, type PushKind, type ServerToClient } from '@veroplay/shared';
 import { onlineRouter } from './online';
 import { authRouter, guestId, isValidToken, limiter, onSessionsRevoked, resolvePlayer, sha256 } from './auth';
 import { ENVIRONMENT } from './env';
@@ -23,16 +23,19 @@ import {
   leaderboard,
   soloRecords,
   playerStats,
+  pushKindsOff,
   pushTargets,
   recordBonus,
   recordGame,
   recordSolo,
   removeFriend,
   removePushSubscription,
+  setPushKind,
   requestFriend,
   saveRooms,
   respondFriend,
   searchUsers,
+  sessionUser,
   setFavorite,
   syncMissions,
   takeRooms,
@@ -41,7 +44,7 @@ import {
 } from './db';
 import { cleanName, Lobby, type RoomSnapshot } from './lobby';
 import { Presence } from './presence';
-import { notify, pushPublicKey } from './push';
+import { notify, pushEndpoint, pushPublicKey } from './push';
 import { DB_RETRIES, delaysFromEnv, withRetry } from './retry';
 
 const PORT = Number(process.env.PORT ?? 3001);
@@ -237,6 +240,10 @@ const reply = <T extends object>(ack: unknown, r: Ack<T>) => {
 const soloSends = limiter(20, 10 * 60 * 1000);
 // Games on the device: each start tells the friends, so 60 starts per player every 10 minutes.
 const localStarts = limiter(60, 10 * 60 * 1000);
+// Friend notifications: one per kind, player and recipient every 6 hours.
+const friendPushes = limiter(1, 6 * 60 * 60 * 1000);
+// Turning notifications on: 20 per player every 10 minutes.
+const pushSubscribes = limiter(20, 10 * 60 * 1000);
 
 io.on('connection', (socket) => {
   const playerId = socket.data.playerId;
@@ -507,7 +514,7 @@ io.on('connection', (socket) => {
   socket.on('friends:list', (ack) =>
     friendly<{ view: FriendsView }>(ack, msg('Amici non disponibili'), async () => {
       const links = await friendLinks(playerId);
-      const push = await notifiable(links.friends.map((f) => f.id));
+      const push = await notifiable(links.friends.map((f) => f.id), 'invite');
       const friends = links.friends.map((f) => ({ ...f, status: presence.status(f.id), notifiable: push.has(f.id) }));
       return { ok: true, view: { ...links, friends } };
     }),
@@ -561,7 +568,7 @@ io.on('connection', (socket) => {
       if (!other || !(await areFriends(playerId, other))) return { ok: false, error: msg('Puoi invitare solo i tuoi amici') };
       const status = presence.status(other);
       // Offline friends can still be invited if a notification reaches them.
-      if (status === 'offline' && (await pushTargets(other)).targets.length === 0) {
+      if (status === 'offline' && (await pushTargets(other, 'invite')).targets.length === 0) {
         return { ok: false, error: msg('Il tuo amico non è online') };
       }
       if (status === 'playing') return { ok: false, error: msg('Il tuo amico sta già giocando') };
@@ -584,6 +591,10 @@ io.on('connection', (socket) => {
 
   /** Notifies `to` of something this player did, with their username. */
   const notifyFrom = async (to: string, kind: 'friend-request' | 'friend-accepted') => {
+    // Asking, withdrawing and asking again must not flood the other player's phone.
+    const pair = `${kind}:${playerId}:${to}`;
+    if (friendPushes.blocked(pair)) return;
+    friendPushes.hit(pair);
     const me = await accountById(playerId).catch(() => null);
     if (me) await notify(to, { kind, name: me.username });
   };
@@ -591,22 +602,31 @@ io.on('connection', (socket) => {
   // --- Push notifications (accounts only) ---
 
   const sessionHash = sha256(String(socket.handshake.auth.token));
-  const endpointOf = (p: unknown) => {
-    const endpoint = (p as { endpoint?: unknown } | null)?.endpoint;
-    return typeof endpoint === 'string' && endpoint.startsWith('https://') && endpoint.length <= 1000 ? endpoint : null;
-  };
+  const endpointOf = (p: unknown) => pushEndpoint((p as { endpoint?: unknown } | null)?.endpoint);
 
   socket.on('push:status', (p, ack) =>
-    friendly<{ publicKey: string | null; subscribed: boolean }>(ack, msg('Notifiche non disponibili'), async () => {
+    friendly<{ publicKey: string | null; subscribed: boolean; off: PushKind[] }>(ack, msg('Notifiche non disponibili'), async () => {
       const endpoint = endpointOf(p);
       const subscribed = !!pushPublicKey && !!endpoint && (await hasPushSubscription(playerId, endpoint));
-      return { ok: true, publicKey: pushPublicKey, subscribed };
+      return { ok: true, publicKey: pushPublicKey, subscribed, off: await pushKindsOff(playerId) };
+    }),
+  );
+
+  socket.on('push:kind', (p, ack) =>
+    friendly<{ off: PushKind[] }>(ack, msg('Scelta non salvata, riprova'), async () => {
+      const kind = PUSH_KINDS.find((k) => k === p?.kind);
+      if (!kind || typeof p?.on !== 'boolean') return { ok: false, error: msg('Scelta non salvata, riprova') };
+      return { ok: true, off: await setPushKind(playerId, kind, p.on) };
     }),
   );
 
   socket.on('push:subscribe', (p, ack) =>
     friendly<object>(ack, msg('Notifiche non attivate, riprova'), async () => {
       if (!pushPublicKey) return { ok: false, error: msg('Notifiche non disponibili') };
+      if (pushSubscribes.blocked(playerId)) return { ok: false, error: msg('Troppi tentativi: riprova tra qualche minuto') };
+      pushSubscribes.hit(playerId);
+      // A tab still open after logging out elsewhere: its session is gone.
+      if ((await sessionUser(sessionHash)) !== playerId) return { ok: false, error: msg('Accedi di nuovo per attivare le notifiche') };
       const sub = p?.subscription;
       const endpoint = endpointOf(sub);
       const key = (v: unknown) => (typeof v === 'string' && v.length > 0 && v.length <= 200 ? v : null);
