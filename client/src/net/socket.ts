@@ -11,6 +11,15 @@ export const socket: Socket<ServerToClient, ClientToServer> = io({
 const TIMEOUT = 5000;
 
 /**
+ * Starts connecting unless the socket is already connected or connecting:
+ * calling connect() again while the engine is open but the namespace isn't
+ * yet sends another CONNECT packet, and the server drops the session.
+ */
+export function connectOnce() {
+  if (!socket.active) socket.connect();
+}
+
+/**
  * Connects the socket; resolves false if it doesn't connect in time.
  * Resolves after every `connect` listener has run, so whatever they emit
  * (the `room:leave` in App) reaches the server before the caller's request.
@@ -28,9 +37,7 @@ function connected(): Promise<boolean> {
     const onConnect = () => done(true);
     const timer = setTimeout(() => done(false), TIMEOUT);
     socket.on('connect', onConnect);
-    // Only once: calling connect() again while the engine is open but the
-    // namespace isn't yet sends another CONNECT packet, and the server drops the session.
-    if (!socket.active) socket.connect();
+    connectOnce();
   });
 }
 
