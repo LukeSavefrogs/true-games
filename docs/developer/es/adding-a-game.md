@@ -29,6 +29,8 @@ La interfaz `TurnBasedGame` los cubre todos. Mira el juego de ejemplo para ver c
 
 Muestra el tiempo restante con `TimerChip` y `useCountdown` (`client/src/components/TimerChip.tsx`). Un juego puede añadir un botón **Detalles** a la pantalla final con `useEndDetails` (`client/src/components/endDetails.ts`), por ejemplo para los puntos de la última mano.
 
+En los modos en el dispositivo, guarda el estado de la partida (opciones iniciales, partida, marcador) con `useSaved` en lugar de `useState`, y pon la mesa dentro de `<SaveScope name="game">` (`client/src/games/saveLocal.tsx`). Así, al recargar la página la partida sigue; al salir de la página se olvida.
+
 ## Juegos individuales
 
 Los juegos individuales (Snake, 2048, Gioco del 15) se ejecutan solo en el dispositivo: sin salas ni puntos, solo sus propias misiones.
