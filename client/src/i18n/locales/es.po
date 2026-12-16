@@ -2654,6 +2654,7 @@ msgid "e poi «Aggiungi alla schermata Home»."
 msgstr "y luego «Añadir a pantalla de inicio»."
 
 #: src/components/InstallBanner.tsx
+#: src/components/PushBanner.tsx
 msgid "Non ora"
 msgstr "Ahora no"
 
@@ -2861,6 +2862,14 @@ msgstr "En partida"
 #: src/components/PresenceTag.tsx
 msgid "Offline"
 msgstr "Desconectado"
+
+#: src/components/PushBanner.tsx
+msgid "Attiva le notifiche: saprai subito quando un amico ti invita a giocare o ti chiede l'amicizia, anche con l'app chiusa."
+msgstr "Activa las notificaciones: sabrás enseguida cuándo un amigo te invita a jugar o te envía una solicitud de amistad, incluso con la app cerrada."
+
+#: src/components/PushBanner.tsx
+msgid "Attiva"
+msgstr "Activar"
 
 #: src/components/PushSettings.tsx
 msgid "Su iPhone e iPad aggiungi prima TRUESAVE alla schermata Home, poi attivale dall'app."
