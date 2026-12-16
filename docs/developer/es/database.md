@@ -22,11 +22,13 @@ Las tablas se describen dos veces, y los dos archivos deben coincidir: `server/s
    docker compose run --rm deps npm run db:generate -w server -- add_player_avatar
    ```
 
-3. Revisa el SQL y haz commit del esquema, las migraciones y los archivos `meta/` juntos.
+3. Revisa el SQL y haz commit del esquema, las migraciones y los archivos `meta/` juntos. Los archivos de las migraciones se llaman por su hora de creación (UTC), p. ej. `20261216131220_add_push_off.sql`.
 
 El servidor aplica las migraciones nuevas al arrancar. Para actualizar una base de datos sin arrancar el servidor, ejecuta `npm run db:migrate -w server`. El typecheck falla si los dos esquemas son distintos o falta una migración.
 
 Nunca modifiques una migración que ya está en `main`. Para deshacer algo, cambia el esquema y genera una nueva.
+
+Si en `main` ha llegado una migración nueva mientras tu PR estaba abierta, un test falla (`server/src/migrations.test.ts`): las migraciones deben seguir en orden, o en producción el servidor se salta una. Haz merge de `main`, toma su carpeta `server/drizzle/`, borra tu migración y genérala de nuevo.
 
 ## Copiar los datos
 
