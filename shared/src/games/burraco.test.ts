@@ -21,7 +21,7 @@ const ranks = (cards: BurracoCard[]) => cards.map((x) => x.rank);
 
 /** A 1 against 1 hand in play: a's turn, before drawing. */
 function playing(over: Partial<BurracoState> = {}): BurracoState {
-  const s = burraco.setup(['a', 'b'], { format: '1v1', target: 'rapida', timer: 'none' });
+  const s = burraco.setup(['a', 'b'], { format: '1v1', target: 'classica', timer: 'none' });
   return {
     ...s,
     turn: 0,
@@ -241,6 +241,7 @@ describe('burraco scores', () => {
     const small = meld([c(10, 1), c(11, 1), c(12, 1)], 1, 3);
     const [a, b] = burracoScoreHand({
       seats: ['a', 'b'],
+      sides: [0, 1],
       melds: [clean, dirty, small],
       hands: [[], [c(1), c(0)]],
       took: [true, false],
@@ -254,6 +255,7 @@ describe('burraco scores', () => {
   it('counts the hands of both partners for the team', () => {
     const [a] = burracoScoreHand({
       seats: ['a', 'b', 'c', 'd'],
+      sides: [0, 1, 0, 1],
       melds: [],
       hands: [[c(5)], [], [c(13)], []],
       took: [true, true],
@@ -272,9 +274,14 @@ describe('burraco scores', () => {
     expect(next.round).toBe(2);
     expect(next.turn).toBe(1);
     expect(next.hands[0]).toHaveLength(11);
-    const won = apply({ ...s, scores: [900, 0] }, { type: 'discard', card: s.hands[0][0].id });
+    const won = apply({ ...s, scores: [1400, 0] }, { type: 'discard', card: s.hands[0][0].id });
     expect(won.phase).toBe('over');
     expect(burraco.result(won)).toEqual({ winners: ['a'] });
+  });
+
+  it('refuses a state saved before the 3-player rules', () => {
+    const { sides: _, ...old } = playing();
+    expect(() => burraco.result(old as BurracoState)).toThrow();
   });
 
   it('starts the next hand by itself after the summary', () => {
@@ -307,9 +314,28 @@ describe('burraco time and computer', () => {
     expect(burraco.checkMove(s, pick, 'cpu1').ok).toBe(true);
   });
 
+  it('keeps pinelle and jokers rather than discarding them', () => {
+    const run = meld([c(5), c(6), c(7)], 0, 4);
+    const king = c(13, 1);
+    const s = playing({ cpu: [true, false], seats: ['cpu1', 'b'], phase: 'play', melds: [run], hands: [[c(2, 2), king, c(9, 3)], [c(4, 1)]], pickedSingle: king.id });
+    const pick = burracoCpuMove(s, 0);
+    expect(pick).toMatchObject({ type: 'discard' });
+    expect(s.hands[0].find((x) => x.id === (pick as { card: number }).card)!.rank).toBe(9);
+    // Only the pinella can go: it goes on a meld instead.
+    const stuck = { ...s, hands: [[c(2, 2), king], [c(4, 1)]] };
+    expect(burracoCpuMove(stuck, 0)).toMatchObject({ type: 'attach', meld: 4 });
+  });
+
+  it('takes a single discard only if it can lay it down', () => {
+    const s = playing({ cpu: [true, false], seats: ['cpu1', 'b'], hands: [[c(5, 1), c(6, 1), c(7, 1), c(12, 3)], [c(4, 1)]], discard: [c(13, 2)] });
+    expect(burracoCpuMove(s, 0)).toEqual({ type: 'draw' });
+    const fits = { ...s, discard: [c(8, 1)] };
+    expect(burracoCpuMove(fits, 0)).toEqual({ type: 'pickup' });
+  });
+
   it('plays whole games between computer players', () => {
-    for (const format of ['1v1', '2v2']) {
-      let s = burraco.setup(['a'], { format, target: 'rapida' });
+    for (const format of ['1v1', '3', '2v2']) {
+      let s = burraco.setup(['a'], { format, target: 'classica' });
       s = { ...s, cpu: s.cpu.map(() => true) };
       let steps = 0;
       while (!burraco.result(s) && steps < 20000) {
@@ -320,12 +346,119 @@ describe('burraco time and computer', () => {
           expect(burraco.checkMove(s, move, player)).toMatchObject({ ok: true });
         }
         s = burraco.expire!(s, at);
+        if (s.phase === 'draw' && s.last?.kind === 'deal' && s.seats.length === 3) {
+          expect(s.pozzetti.map((p) => p.length)).toEqual(s.allAlone ? [11, 11, 11] : [18, 11]);
+        }
         const cards = s.hands.flat().length + s.deck.length + s.discard.length + s.pozzetti.flat().length + s.melds.flatMap((m) => m.cards).length;
         if (s.phase === 'draw' || s.phase === 'play') expect(cards).toBe(108);
         steps++;
       }
       expect(burraco.result(s)).not.toBeNull();
-      expect(Math.max(...s.scores)).toBeGreaterThanOrEqual(1005);
+      expect(Math.max(...s.scores)).toBeGreaterThanOrEqual(1505);
     }
   });
 });
+
+describe('burraco in 3', () => {
+  /** A hand in 3 in play: a's turn, before drawing. */
+  function three(over: Partial<BurracoState> = {}): BurracoState {
+    const s = burraco.setup(['a', 'b', 'c'], { format: '3', target: 'classica', timer: 'none' });
+    return {
+      ...s,
+      turn: 0,
+      phase: 'play',
+      hands: [[c(5), c(6), c(7), c(9, 2)], [c(4, 1), c(4, 2), c(12, 3)], [c(8, 1), c(8, 2), c(13, 3)]],
+      deck: Array.from({ length: 20 }, () => c(13, 1)),
+      discard: [c(8)],
+      ...over,
+    };
+  }
+
+  it('deals pozzetti of 18 and 11 and starts everyone alone', () => {
+    const s = burraco.setup(['a', 'b', 'c'], { format: '3' });
+    expect(s.seats).toEqual(['a', 'b', 'c']);
+    expect(s.cpu).toEqual([false, false, false]);
+    expect(s.pozzetti.map((p) => p.length)).toEqual([18, 11]);
+    expect(s.sides).toEqual([0, 1, 2]);
+    expect(s.scores).toEqual([0, 0, 0]);
+    expect(burraco.setup(['a'], { format: '3' }).cpu).toEqual([false, true, true]);
+    expect(() => burraco.setup(['a', 'b', 'c', 'd'], { format: '3' })).toThrow();
+  });
+
+  it('leaves alone the first one at the pozzetto and pairs the other two', () => {
+    const theirs = meld([c(10, 1), c(11, 1), c(12, 1)], 2, 7);
+    const s = three({ melds: [theirs], nextMeld: 8 });
+    const next = apply(s, { type: 'meld', cards: s.hands[0].slice(0, 3).map((x) => x.id) });
+    expect(next.sides).toEqual([0, 1, 2]);
+    expect(next.hands[0]).toHaveLength(1);
+    const flying = apply(next, { type: 'discard', card: next.hands[0][0].id });
+    expect(flying.hands[0]).toHaveLength(18);
+    expect(flying.sides).toEqual([0, 1, 1]);
+    expect(flying.took).toEqual([true, false, false]);
+    expect(flying.melds.find((m) => m.id === 7)!.team).toBe(1);
+    expect(flying.last).toMatchObject({ kind: 'discard', pozzetto: true, alone: true });
+    expect(flying.pozzetti.map((p) => p.length)).toEqual([11]);
+  });
+
+  it('lets the pair attach to each other and take the 11', () => {
+    const s = three({ turn: 1, sides: [0, 1, 1], took: [true, false, false], pozzetti: [Array.from({ length: 11 }, () => c(6, 3))], melds: [meld([c(4, 3), c(4, 0), c(0)], 1, 5)] });
+    const next = apply(s, { type: 'attach', meld: 5, cards: [s.hands[1][0].id, s.hands[1][1].id] });
+    const out = apply(next, { type: 'discard', card: next.hands[1][0].id });
+    expect(out.hands[1]).toHaveLength(11);
+    expect(out.took).toEqual([true, true, false]);
+    expect(out.sides).toEqual([0, 1, 1]);
+    // The partner attaches to the same melds; the player alone can't.
+    const partner = { ...out, turn: 2, phase: 'play' as const, hands: [[c(4, 1), c(9)], out.hands[1], [c(4, 2), c(13, 3), c(12, 3)]] };
+    expect(error(partner, { type: 'attach', meld: 5, cards: [partner.hands[2][0].id] }, 'c')).toBeNull();
+    expect(error({ ...partner, turn: 0 }, { type: 'attach', meld: 5, cards: [partner.hands[0][0].id] }, 'a')).toMatch(/squadra/);
+  });
+
+  it('gives all the points to the player alone and splits the pair', () => {
+    const big = meld([c(3), c(4), c(5), c(6), c(7), c(8), c(9)], 0, 1);
+    const pair = meld([c(10, 1), c(11, 1), c(12, 1), c(13, 1)], 1, 2);
+    const s = three({ sides: [0, 1, 1], took: [true, true, false], melds: [big, pair], hands: [[c(10, 2)], [c(5, 3)], []], scores: [100, 200, 50] });
+    const end = apply(s, { type: 'discard', card: s.hands[0][0].id });
+    expect(end.phase).toBe('summary');
+    const [alone, two] = end.lastHand!;
+    expect(alone).toMatchObject({ seats: [0], total: 45 + 200 + 100, each: 345 });
+    // Pair: 40 on the table - 5 in hand = 35 → 40 → 20 each.
+    expect(two).toMatchObject({ seats: [1, 2], total: 35, each: 20 });
+    expect(end.scores).toEqual([445, 220, 70]);
+  });
+
+  it('splits a negative score too, and charges every pozzetto not taken', () => {
+    const s = three({ sides: [0, 1, 2], took: [false, false, false], melds: [], hands: [[c(1)], [c(5)], [c(13)]] });
+    const hands = burracoScoreHand({ ...s, closedBy: null });
+    expect(hands.map((h) => h.each)).toEqual([-115, -105, -110]);
+    const pair = burracoScoreHand({ ...s, sides: [0, 1, 1], took: [true, false, false], closedBy: null });
+    // -5 - 10 - 100 = -115 → -110 → -55 each.
+    expect(pair[1]).toMatchObject({ total: -115, each: -55 });
+  });
+
+  it('plays three pozzetti of 11, all alone, once someone has 1000 points', () => {
+    const s = { ...three(), phase: 'summary' as const, scores: [1000, 300, 200] };
+    const next = apply(s, { type: 'next' }, 'a');
+    expect(next.allAlone).toBe(true);
+    expect(next.pozzetti.map((p) => p.length)).toEqual([11, 11, 11]);
+    const taken = takeFirst(next);
+    expect(taken.sides).toEqual([0, 1, 2]);
+  });
+
+  it('lets a pair win together, and ends the game at 1505 or 2005', () => {
+    const big = meld([c(3), c(4), c(5), c(6), c(7), c(8), c(9)], 1, 1);
+    const s = three({ turn: 1, sides: [0, 1, 1], took: [true, true, false], melds: [big], hands: [[c(5)], [c(10, 2)], [c(5)]], scores: [1000, 1400, 1400] });
+    const end = apply(s, { type: 'discard', card: s.hands[1][0].id });
+    expect(end.phase).toBe('over');
+    expect(burraco.result(end)).toEqual({ winners: ['b', 'c'] });
+    const long = burraco.setup(['a', 'b', 'c'], { format: '3', target: 'lunga' });
+    expect(long.target).toBe(2005);
+  });
+});
+
+/** The player in turn takes the first pozzetto (as if they ran out of cards). */
+function takeFirst(s: BurracoState): BurracoState {
+  const seat = s.turn;
+  const one = { ...s, phase: 'play' as const, hands: s.hands.map((h, i) => (i === seat ? [c(5, 3), c(6, 3), c(7, 3), c(13, 2)] : h)) };
+  const next = apply(one, { type: 'meld', cards: one.hands[seat].slice(0, 3).map((x) => x.id) });
+  return apply(next, { type: 'discard', card: next.hands[seat][0].id });
+}
