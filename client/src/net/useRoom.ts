@@ -1,7 +1,7 @@
 import type { Ack, GameOptions, PlayerId, Reaction, RoomView } from '@veroplay/shared';
 import { useCallback, useEffect, useState } from 'react';
 import { tError } from '../i18n';
-import { request, socket } from './socket';
+import { connectOnce, request, socket } from './socket';
 import { getSeated, saveSeated } from './storage';
 import { useReactions } from './useReactions';
 
@@ -12,12 +12,15 @@ import { useReactions } from './useReactions';
 const UPDATE_RETRY_MS = 3_000;
 const UPDATE_WAIT_MS = 2 * 60_000;
 /** Errors of a room on its way: not saved by the old server yet, or the old one is stopping. */
-const MOVING = ['Stanza non trovata', 'Server in aggiornamento, riprova tra poco'];
+const NOT_FOUND = 'Stanza non trovata';
+const MOVING = [NOT_FOUND, 'Server in aggiornamento, riprova tra poco'];
 
 export function useRoom(code: string, name: string) {
   const [room, setRoom] = useState<RoomView | null>(null);
   const [me, setMe] = useState<PlayerId | null>(null);
   const [error, setError] = useState<string | null>(null);
+  /** The error is that no room has this code (a wrong code, or a game long over). */
+  const [notFound, setNotFound] = useState(false);
   const [connected, setConnected] = useState(socket.connected);
   /** The server is being updated: the game resumes on the new one. */
   const [updating, setUpdating] = useState(false);
@@ -43,6 +46,7 @@ export function useRoom(code: string, name: string) {
         waitUntil = 0;
         setMe(res.you);
         setError(null);
+        setNotFound(false);
         setUpdating(false);
         return;
       }
@@ -55,6 +59,7 @@ export function useRoom(code: string, name: string) {
         }
       }
       setUpdating(false);
+      setNotFound(res.error === NOT_FOUND);
       setError(tError(res));
     };
     const onDisconnect = () => setConnected(false);
@@ -64,7 +69,7 @@ export function useRoom(code: string, name: string) {
     socket.on('disconnect', onDisconnect);
     socket.on('server:restarting', onRestarting);
     if (socket.connected) join();
-    else socket.connect();
+    else connectOnce();
 
     return () => {
       clearTimeout(retry);
@@ -101,5 +106,5 @@ export function useRoom(code: string, name: string) {
     void request((s) => s.emitWithAck('room:react', { reaction }));
   }, []);
 
-  return { room, me, error, connected, updating, reactions, start, rematch, sendMove, streamMove, setOptions, react, pick };
+  return { room, me, error, notFound, connected, updating, reactions, start, rematch, sendMove, streamMove, setOptions, react, pick };
 }

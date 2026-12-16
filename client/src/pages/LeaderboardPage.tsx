@@ -5,6 +5,7 @@ import { useEffect, useState } from 'react';
 import { Link } from 'react-router';
 import { Avatar } from '../components/Avatar';
 import { PlayerTitle } from '../components/PlayerTitle';
+import { RetryError } from '../components/RetryError';
 import { LevelBadge, LevelBar } from '../components/Level';
 import { findGame, onlineGameList } from '../games';
 import { tError, tr } from '../i18n';
@@ -21,6 +22,7 @@ export function LeaderboardPage() {
   const [rows, setRows] = useState<LeaderboardRow[] | null>(null);
   const [stats, setStats] = useState<PlayerStats | null>(null);
   const [error, setError] = useState<string | null>(null);
+  const [attempt, setAttempt] = useState(0);
   const friends = tab === 'amici';
 
   useEffect(() => {
@@ -39,7 +41,9 @@ export function LeaderboardPage() {
     return () => {
       alive = false;
     };
-  }, [gameId, account, friends, tab]);
+  }, [gameId, account, friends, tab, attempt]);
+
+  const played = stats ? stats.total.wins + stats.total.draws + stats.total.losses : 0;
 
   return (
     <>
@@ -52,7 +56,7 @@ export function LeaderboardPage() {
         <button className={tab === 'personale' ? 'active' : ''} onClick={() => setTab('personale')}>{t`Personale`}</button>
         <button className={tab === 'record' ? 'active' : ''} onClick={() => setTab('record')}>{t`Record`}</button>
       </div>
-      {error && tab !== 'record' && <p className="error">{error}</p>}
+      {error && tab !== 'record' && <RetryError error={error} onRetry={() => setAttempt((n) => n + 1)} />}
       {account === null && (
         <p className="muted">
           {t`In classifica ci sono solo i giocatori registrati.`} <Link to="/account">{t`Registrati`}</Link>{' '}
@@ -70,7 +74,7 @@ export function LeaderboardPage() {
 
       {(tab === 'globale' || tab === 'amici') && (
         <>
-          <div className="chips">
+          <div className="chips game-chips">
             <button className={gameId === null ? 'active' : ''} onClick={() => setGameId(null)}>{t`Tutti`}</button>
             {onlineGameList.map((g) => (
               <button key={g.id} className={gameId === g.id ? 'active' : ''} onClick={() => setGameId(g.id)}>
@@ -120,6 +124,7 @@ export function LeaderboardPage() {
             <div className="stat"><b>{stats.total.wins}</b><small>{t`vittorie`}</small></div>
             <div className="stat"><b>{stats.total.draws}</b><small>{t`pareggi`}</small></div>
             <div className="stat"><b>{stats.total.losses}</b><small>{t`sconfitte`}</small></div>
+            <div className="stat"><b>{played > 0 ? `${Math.round((stats.total.wins / played) * 100)}%` : '–'}</b><small>{t`vinte`}</small></div>
           </div>
           {stats.perGame.length > 0 && (
             <>

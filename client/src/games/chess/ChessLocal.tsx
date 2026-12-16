@@ -25,9 +25,9 @@ import { stockfishMove, stockfishLoading, type ChessLevel } from './stockfish';
 
 const LEVELS: ChessLevel[] = ['facile', 'media', 'difficile'];
 const LEVEL_NAMES: Record<ChessLevel, MessageDescriptor> = {
-  facile: msg`facile`,
-  media: msg`media`,
-  difficile: msg`difficile`,
+  facile: msg`Facile`,
+  media: msg`Media`,
+  difficile: msg`Difficile`,
 };
 
 export function ChessLocal({ mode }: { mode: LocalMode }) {

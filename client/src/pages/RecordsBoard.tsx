@@ -6,6 +6,7 @@ import { Link } from 'react-router';
 import { Avatar } from '../components/Avatar';
 import { LevelBadge } from '../components/Level';
 import { PlayerTitle } from '../components/PlayerTitle';
+import { RetryError } from '../components/RetryError';
 import { findGame } from '../games';
 import { formatRecord, RECORD_COLUMNS, RECORD_HINTS, SOLO_LEVEL_NAMES } from '../games/soloRecords';
 import { locale, tError, tr } from '../i18n';
@@ -31,6 +32,7 @@ export function RecordsBoard() {
   const [rows, setRows] = useState<RecordRow[] | null>(null);
   const [mine, setMine] = useState<MyRecord | null>(null);
   const [error, setError] = useState<string | null>(null);
+  const [attempt, setAttempt] = useState(0);
   const levels = SOLO_RULES[gameId].levels;
   const byTime = SOLO_RULES[gameId].record === 'time';
 
@@ -46,7 +48,7 @@ export function RecordsBoard() {
     return () => {
       alive = false;
     };
-  }, [gameId, level, friends, account]);
+  }, [gameId, level, friends, account, attempt]);
 
   const pickGame = (id: SoloResultGameId) => {
     setGameId(id);
@@ -87,7 +89,7 @@ export function RecordsBoard() {
           <button className={friends ? 'active' : ''} aria-pressed={friends} onClick={() => setFriends(true)}>{t`Amici`}</button>
         </div>
       </div>
-      {error && <p className="error">{error}</p>}
+      {error && <RetryError error={error} onRetry={() => setAttempt((n) => n + 1)} />}
 
       {rows && (
         <section className="card records-mine">
@@ -99,7 +101,11 @@ export function RecordsBoard() {
               <small className="muted"> · {formatDay(mine.playedAt)}</small>
             </span>
           ) : (
-            <span className="muted">{t`Non hai ancora un record qui: gioca una partita per stabilirlo.`}</span>
+            <span className="muted">
+              {rows.length === 0 && !friends
+                ? t`Nessun record ancora qui: gioca una partita e sii il primo!`
+                : t`Non hai ancora un record qui: gioca una partita per stabilirlo.`}
+            </span>
           )}
         </section>
       )}
@@ -108,7 +114,6 @@ export function RecordsBoard() {
           {t`Qui ti confronti solo con i tuoi amici.`} <Link to="/friends">{t`Aggiungi amici`}</Link>
         </p>
       )}
-      {rows && rows.length === 0 && !friends && <p className="muted">{t`Nessun record ancora qui. Sii il primo!`}</p>}
       {rows && rows.length > 0 && (
         <table className="board">
           <thead>

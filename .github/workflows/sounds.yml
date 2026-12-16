@@ -1,0 +1,35 @@
+name: Sounds
+
+# No effect louder than the others (see CLAUDE.md, "Sounds"): only when the
+# sounds, their credits or the check itself change.
+on:
+  push:
+    branches: [main]
+    paths: &paths
+      - client/src/assets/sounds/**
+      - client/scripts/check-sounds.mjs
+      - package-lock.json
+      - .github/workflows/sounds.yml
+  pull_request:
+    paths: *paths
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
+jobs:
+  sounds:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 26
+          cache: npm
+      # Installs ffmpeg-static too: the check uses its ffmpeg.
+      - run: npm ci
+      - run: npm run check:sounds

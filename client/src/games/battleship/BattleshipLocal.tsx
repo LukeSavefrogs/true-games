@@ -19,12 +19,13 @@ import { LocalEnd } from '../../components/EndScreen';
 import { GameOptionsForm } from '../../components/GameOptionsForm';
 import { tr } from '../../i18n';
 import { BattleshipTable } from './BattleshipTable';
+import { SetupButton } from '../../marathon/SetupButton';
 
 const LEVELS: BattleshipLevel[] = ['facile', 'media', 'difficile'];
 const LEVEL_NAMES: Record<BattleshipLevel, MessageDescriptor> = {
-  facile: msg`facile`,
-  media: msg`media`,
-  difficile: msg`difficile`,
+  facile: msg`Facile`,
+  media: msg`Media`,
+  difficile: msg`Difficile`,
 };
 
 /** Training against the computer (only this: the fleets must stay secret, so not two on one device). */
@@ -65,6 +66,7 @@ function start(players: PlayerId[], options: GameOptions): BattleshipState {
 }
 
 function BattleshipGame({ options, level, onChange }: { options: GameOptions; level: BattleshipLevel; onChange: () => void }) {
+  // Leaving the page now loses the game: LocalPage asks first.
   const names: Record<PlayerId, string> = { tu: t`Tu`, cpu: 'CPU' };
   const [round, setRound] = useState(0);
   const [state, setState] = useState<BattleshipState>(() => start(IDS, options));
@@ -131,9 +133,9 @@ function BattleshipGame({ options, level, onChange }: { options: GameOptions; le
         }
       />
       {result && <LocalEnd result={result} name={(id) => names[id]} you="tu" onRematch={rematch} />}
-      <button className="btn" onClick={onChange}>
+      <SetupButton onClick={onChange}>
         {t`Cambia opzioni`}
-      </button>
+      </SetupButton>
       <p className="hint">{t`Le partite contro il computer non assegnano punti in classifica.`}</p>
     </div>
   );

@@ -27,6 +27,19 @@ y este proyecto sigue el [Versionado Semántico](https://semver.org/lang/es/spec
 
 ### Cambiado
 
+- **Partidas en el dispositivo**: salir de una partida en curso (la
+  flecha, el botón atrás del navegador o "Cambiar rivales o reglas")
+  pide confirmación primero, para no perder por error una partida contra
+  el ordenador o en la misma pantalla.
+- **Pequeños arreglos en todo el sitio**: las etiquetas de las pestañas
+  conservan sus mayúsculas ("Gioco del 15", no "Gioco Del 15"); la
+  pestaña de récords muestra un solo mensaje cuando está vacía; en el
+  móvil los juegos de la clasificación quedan en una fila para deslizar;
+  las estadísticas personales añaden el porcentaje de victorias; las
+  ilustraciones de los juegos son algo menos brillantes en el tema oscuro;
+  los nombres de los ajustes de audio ya no se parten; un código de sala
+  no encontrado explica por qué y deja escribir otro.
+
 - **Revancha**: online la revancha la tienen que pedir todos los
   jugadores, y la pantalla de fin de partida muestra quién ya la ha pedido
   (tocando de nuevo se cancela). Luego se vuelve a la sala, donde el
@@ -34,6 +47,20 @@ y este proyecto sigue el [Versionado Semántico](https://semver.org/lang/es/spec
   muestra las reglas. Si un jugador sale tras la partida, los demás se
   quedan en el resultado, con su nombre aún en la mesa y la revancha
   bloqueada.
+
+### Corregido
+
+- **Clasificación**: abierta directamente (enlace o recarga), ya no dice
+  "Servidor no disponible" con el servidor activo; si la carga falla,
+  el botón "Reintentar" lo intenta de nuevo.
+
+- **Tema claro**: con el "Tema oscuro" para sitios de Chrome activado
+  (Android), los dados y otros detalles claros ya no se vuelven oscuros e
+  ilegibles: la app mantiene el tema elegido en el menú.
+
+- **Rubamazzo**: la mesa siempre tiene espacio para dos filas de cartas,
+  así que ya no crece cuando llega la quinta carta; una sola fila queda en
+  el centro.
 
 ## [0.5.0] - 2026-12-15
 

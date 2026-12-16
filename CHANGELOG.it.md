@@ -27,12 +27,39 @@ e questo progetto segue il [Versionamento Semantico](https://semver.org/lang/it/
 
 ### Modificato
 
+- **Partite sul dispositivo**: uscire da una partita in corso (la
+  freccia, il tasto indietro del browser o "Cambia avversari o regole")
+  chiede prima conferma, così una partita contro il computer o sullo
+  stesso schermo non si perde per sbaglio.
+- **Piccole correzioni in tutto il sito**: le etichette delle schede
+  mantengono le loro maiuscole ("Gioco del 15", non "Gioco Del 15");
+  la scheda Record mostra un solo messaggio quando è vuota; sul telefono
+  i giochi della classifica stanno su una riga da scorrere; le statistiche
+  personali aggiungono la percentuale di vittorie; le illustrazioni dei
+  giochi sono un po' meno luminose nel tema scuro; i nomi nelle
+  impostazioni audio non vanno più a capo; un codice stanza non trovato
+  spiega perché e permette di inserirne un altro.
+
 - **Rivincita**: online la rivincita va chiesta da tutti i giocatori, e la
   schermata di fine partita mostra chi l'ha già chiesta (toccando di nuovo
   si annulla). Poi si torna alla stanza, dove l'host può cambiare le
   regole e avviare; la fine partita non mostra più le regole. Se un
   giocatore esce dopo la partita, gli altri restano sul risultato, con il
   suo nome ancora sul tavolo e la rivincita bloccata.
+
+### Corretto
+
+- **Classifica**: aperta direttamente (link o ricarica), non dice più
+  "Server non raggiungibile" con il server attivo; se il caricamento
+  non riesce, il pulsante "Riprova" ci prova di nuovo.
+
+- **Tema chiaro**: con il "Tema scuro" per i siti di Chrome attivo
+  (Android), i dadi e gli altri dettagli chiari non diventano più scuri e
+  illeggibili: l'app mantiene il tema scelto nel menu.
+
+- **Rubamazzo**: il tavolo ha sempre spazio per due file di carte, così
+  non si allunga più quando arriva la quinta carta; una fila sola sta al
+  centro.
 
 ## [0.5.0] - 2026-12-15
 

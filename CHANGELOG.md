@@ -26,12 +26,37 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Changed
 
+- **Games on the device**: leaving a game in progress (the arrow, the
+  browser's back button or "Change opponents or rules") asks first, so
+  a game against the computer or on the same screen isn't lost by
+  mistake.
+- **Small fixes around the site**: tab labels keep their own capitals
+  ("Gioco del 15", not "Gioco Del 15"); the Records tab shows one
+  message when empty; on phones the leaderboard's games sit in one row to
+  swipe; personal stats add the win rate; game pictures are a little
+  dimmer in the dark theme; audio setting names no longer wrap; a room code
+  that isn't found explains why and lets you type another one.
+
 - **Rematch**: online, the rematch needs every player to ask for it, and
   the end screen shows who already did (pressing again takes it back).
   Then the room goes back to the lobby, where the host can change the
   rules and start; the end screen no longer shows the rules. If a player
   leaves after the game, the others stay on the result, with that player's
   name still on the table and the rematch disabled.
+
+### Fixed
+
+- **Leaderboard**: opened directly (link or reload), it no longer says
+  "Server unreachable" with the server up; if loading fails, a
+  "Try again" button reloads it.
+
+- **Light theme**: with Chrome's "Dark theme" for websites on (Android),
+  the dice and other light details no longer turn dark and unreadable:
+  the app keeps the theme chosen in the menu.
+
+- **Rubamazzo**: the table always has room for two rows of cards, so it
+  no longer grows when the fifth card arrives; a single row sits in the
+  middle.
 
 ## [0.5.0] - 2026-12-15
 

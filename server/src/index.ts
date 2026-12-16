@@ -56,7 +56,7 @@ app.get('/health', (_req, res) => {
 });
 
 app.use('/api/auth', authRouter);
-// How many players are online and in a game, with no names (see docs/en/online-players.md).
+// How many players are online and in a game, with no names (see docs/developer/en/deploy.md).
 app.use('/api/online', onlineRouter({ players: () => presence.list(), usernames }));
 
 // In production the server also serves the built PWA.

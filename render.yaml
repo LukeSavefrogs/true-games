@@ -32,7 +32,7 @@ services:
       - key: DATABASE_AUTH_TOKEN
         sync: false
         previewValue: ""
-      # Emails (see README, Account): the provider (brevo, resend, smtp, ...),
+      # Emails (see docs/developer/en/emails.md): the provider (brevo, resend, smtp, ...),
       # its API key, the verified sender address and the site's address for
       # the links. Previews only log the emails.
       - key: MAIL_PROVIDER
