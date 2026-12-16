@@ -25,6 +25,7 @@ import { TimerChip, useCountdown } from '../../components/TimerChip';
 import { listNames } from '../../i18n';
 import { TileBack, TileShape, TileSvg, tileName } from './DominoTile';
 import { bounds, ghostAt, layLine, type Placed } from './layout';
+import { useSaved } from '../saveLocal';
 import './domino.css';
 
 const COLORS = ['var(--x)', 'var(--o)', 'var(--gold)', 'var(--accent)'];
@@ -282,7 +283,8 @@ function LastMove({ view, name }: { view: DominoView; name: (seat: number) => st
  */
 export function useSummary(summary: DominoSummary | null, showCurrent: boolean, over: boolean) {
   const key = summary ? `${summary.round}|${summary.scores.join()}|${summary.pips.join()}` : null;
-  const [seen, setSeen] = useState<string | null>(showCurrent ? null : key);
+  // Saved, so a reload doesn't show again a summary already closed.
+  const [seen, setSeen] = useSaved<string | null>('summary-seen', showCurrent ? null : key);
   const [details, setDetails] = useState(false);
   useEffect(() => {
     if (!over) setDetails(false);
