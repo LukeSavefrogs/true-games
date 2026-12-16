@@ -32,7 +32,7 @@ Cosa è cambiato in ogni versione: [CHANGELOG.it.md](CHANGELOG.it.md).
 
 - Carte piacentine: scansione di pubblico dominio da Wikimedia Commons (vedi [il suo README](client/src/assets/piacentine/README.md)).
 - Immagini dei giochi e logo: create con Google Gemini per questo progetto.
-- Avatar, frutti di Snake e figure di Memory: [Noto Emoji](https://github.com/googlefonts/noto-emoji) (Apache 2.0). Bandiere: [flag-icons](https://github.com/lipis/flag-icons) (MIT).
+- Avatar, frutti di Snake e figure di Colpo d'occhio: [Noto Emoji](https://github.com/googlefonts/noto-emoji) (Apache 2.0). Bandiere: [flag-icons](https://github.com/lipis/flag-icons) (MIT).
 - Scacchi: regole di [chess.js](https://github.com/jhlywa/chess.js) (BSD-2-Clause), computer di [Stockfish](https://github.com/nmrugg/stockfish.js) (GPL-3.0), pezzi in [CREDITS.md](client/src/games/chess/pieces/CREDITS.md).
 - Suoni: elencati in [CREDITS.md](client/src/assets/sounds/CREDITS.md).
 - Font: Montserrat e Shantell Sans da [Fontsource](https://fontsource.org/) (SIL OFL).

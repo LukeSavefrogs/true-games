@@ -59,7 +59,7 @@ export function KabooLocal(_: { mode: LocalMode }) {
             ))}
           </div>
           <p className="hint">
-            {t`Hai 4 carte coperte: guardane 2 all'inizio e ricordale. Cambia le carte alte con quelle basse e chiama «Kaboo!» quando pensi di avere il totale più basso.`}
+            {t`Hai 4 carte coperte: guardane 2 all'inizio e ricordale. Cambia le carte alte con quelle basse e chiama «Change!» quando pensi di avere il totale più basso.`}
           </p>
         </div>
       </div>
