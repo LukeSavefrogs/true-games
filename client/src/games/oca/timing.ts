@@ -1,8 +1,10 @@
 // Animation times of the Gioco dell'Oca, apart from the board so the game
 // list can read OCA_MOVE_MS without loading the board.
 
+import { DICE_ROLL_MS } from '../../components/dice/rolling';
+
 /** Duration of the dice animation. */
-export const OCA_DICE_MS = 650;
+export const OCA_DICE_MS = DICE_ROLL_MS;
 /** One square of the walk; a jump (bridge, ladder…) takes longer. */
 export const OCA_STEP_MS = 300;
 export const OCA_JUMP_MS = 750;

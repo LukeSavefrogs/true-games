@@ -4,6 +4,7 @@ import { Bird, Hourglass, PartyPopper } from 'lucide-react';
 import { useEffect, useState, type ReactNode } from 'react';
 import { playSound } from '../../audio';
 import { TurnBanner } from '../../components/TurnBanner';
+import { DieFace, useTumble } from '../../components/dice';
 import { OcaBoard, ocaSquareLabel, useOcaAnimation } from './OcaBoard';
 
 interface Props {
@@ -16,39 +17,6 @@ interface Props {
   onMove: (move: OcaMove) => void;
   /** Called with true while a move is being shown (dice and walk). */
   onBusy?: (busy: boolean) => void;
-}
-
-/** Cells (of a 3×3 grid) with a pip, by face. */
-const PIPS: Record<number, number[]> = {
-  1: [4],
-  2: [0, 8],
-  3: [0, 4, 8],
-  4: [0, 2, 6, 8],
-  5: [0, 2, 4, 6, 8],
-  6: [0, 2, 3, 5, 6, 8],
-};
-
-function Die({ value, rolling }: { value: number; rolling: boolean }) {
-  return (
-    <i className={`oca-die ${rolling ? 'rolling' : ''}`} role="img" aria-label={String(value)}>
-      {Array.from({ length: 9 }, (_, i) => (
-        <span key={i} className={PIPS[value].includes(i) ? 'pip' : ''} />
-      ))}
-    </i>
-  );
-}
-
-/** Random faces changing quickly while the dice roll. */
-function useTumble(rolling: boolean): [number, number] {
-  const random = (): [number, number] => [1 + Math.floor(Math.random() * 6), 1 + Math.floor(Math.random() * 6)];
-  const [faces, setFaces] = useState(random);
-  useEffect(() => {
-    if (!rolling) return;
-    playSound('dice');
-    const id = setInterval(() => setFaces(random()), 80);
-    return () => clearInterval(id);
-  }, [rolling]);
-  return faces;
 }
 
 /** One step of the last move, told in a few words. */
@@ -66,7 +34,10 @@ export function OcaTable({ state, name, controls, you, onMove, onBusy }: Props) 
   const { rolling, walking, shown } = useOcaAnimation(state);
   const busy = rolling || walking;
   useEffect(() => onBusy?.(busy), [busy, onBusy]);
-  const tumble = useTumble(rolling);
+  const tumble = useTumble(rolling, 2);
+  useEffect(() => {
+    if (rolling) playSound('dice');
+  }, [rolling]);
 
   const nameOf = (i: number) => name(state.players[i]);
   const isYou = (i: number) => state.players[i] === you;
@@ -135,15 +106,15 @@ export function OcaTable({ state, name, controls, you, onMove, onBusy }: Props) 
           {/* As in Farkle, the dice themselves are tapped: no separate button. */}
           <div className="oca-dice-wrap">
             <button
-              className={`oca-dice c${canRoll ? state.turn : (last?.player ?? state.turn)} ${canRoll ? 'ready' : busy ? '' : 'waiting'} ${last ? '' : 'idle'}`}
+              className={`oca-dice dice-roll tilted c${canRoll ? state.turn : (last?.player ?? state.turn)} ${canRoll ? 'ready' : busy ? '' : 'waiting'} ${last ? '' : 'idle'}`}
               disabled={!canRoll}
               onClick={() => onMove({ type: 'roll' })}
               aria-label={canRoll ? t`Lancia i dadi` : t`Dadi: ${ph({ a: dice[0] })} e ${ph({ b: dice[1] })}`}
             >
-              <Die value={dice[0]} rolling={rolling} />
-              <Die value={dice[1]} rolling={rolling} />
+              <DieFace value={dice[0]} rolling={rolling} tinted />
+              <DieFace value={dice[1]} rolling={rolling} tinted />
             </button>
-            <span className={`oca-roll-hint ${canRoll ? '' : 'off'}`}>{t`Tocca i dadi per lanciarli`}</span>
+            <span className={`dice-hint ${canRoll ? '' : 'off'}`}>{t`Tocca i dadi per lanciarli`}</span>
           </div>
         </div>
       </div>
