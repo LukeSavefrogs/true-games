@@ -26,7 +26,7 @@ Open your profile, **Missions**:
 
 - **Daily**: three new missions every day, the same for everyone.
 - **Milestones**: wins, games, play time.
-- **Timed challenges**: win a game quickly.
+- **Timed challenges**: win a game quickly, at its normal length or a longer one.
 - **Single-player**: goals for each single-player game, some at a given level.
 
 Every mission gives bonus points. The hardest also unlock an avatar.

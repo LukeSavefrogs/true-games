@@ -20,6 +20,11 @@ y este proyecto sigue el [Versionado Semántico](https://semver.org/lang/es/spec
 
 ### Corregido
 
+- **Desafíos contrarreloj**: las versiones cortas de un juego ya no
+  completan su desafío: una sola mano de Scopa o Dominó, el Burraco
+  rápido, Air Hockey y Piedra, Papel o Tijera en versión rápida, o el
+  Ajedrez con un reloj corto.
+
 - **Barra superior**: el icono de la Clasificación muestra su nombre al
   pasar por encima, como los iconos del sonido y del perfil.
 
