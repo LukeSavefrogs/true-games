@@ -24,6 +24,9 @@ import { useCountdown } from '../../components/TimerChip';
 import { listNames, tr } from '../../i18n';
 import { CardBack, CardFace, cardName } from './BurracoCard';
 import { handSlot, useCardDrag, type DropTarget } from './drag';
+
+/** How long the card drawn from the deck stays in the middle of the table. */
+const BURRACO_REVEAL_MS = 2000;
 import { arrangeHand, moveCards } from './hand';
 import './burraco.css';
 
@@ -82,6 +85,33 @@ export function BurracoTable({ view: v, name, canAct, you, onMove, error, tick }
   useEffect(() => {
     setSelected((sel) => sel.filter((id) => v.hand.some((c) => c.id === id)));
   }, [v.seq, v.round]);
+
+  // The card drawn from the deck is shown big in the middle for a moment, then it flies into the hand.
+  const [reveal, setReveal] = useState<{ card: BurracoCard; seq: number } | null>(null);
+  const revealRef = useRef<HTMLDivElement>(null);
+  useEffect(() => {
+    const l = v.last;
+    if (!(l && l.kind === 'draw' && l.seat === me)) return;
+    const card = v.hand.find((c) => !handBefore.current.includes(c.id));
+    if (card) setReveal({ card, seq: v.seq });
+  }, [v.seq]); // eslint-disable-line react-hooks/exhaustive-deps
+  useEffect(() => {
+    if (!reveal) return;
+    const timer = setTimeout(() => {
+      const from = revealRef.current?.querySelector('.kb-card')?.getBoundingClientRect();
+      const to = handRef.current?.querySelector<HTMLElement>(`[data-card="${reveal.card.id}"]`);
+      setReveal(null);
+      if (!from || !to || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+      const r = to.getBoundingClientRect();
+      const dx = from.left + from.width / 2 - (r.left + r.width / 2);
+      const dy = from.top + from.height / 2 - (r.top + r.height / 2);
+      to.animate(
+        [{ transform: `translate(${dx}px, ${dy}px) scale(${from.width / r.width})` }, { transform: 'none' }],
+        { duration: 450, easing: 'cubic-bezier(0.3, 0.7, 0.3, 1)' },
+      );
+    }, BURRACO_REVEAL_MS);
+    return () => clearTimeout(timer);
+  }, [reveal]);
 
   // Cards just drawn or taken from the discards stand out until the turn ends.
   const [fresh, setFresh] = useState<number[]>([]);
@@ -250,11 +280,14 @@ export function BurracoTable({ view: v, name, canAct, you, onMove, error, tick }
     const melds = v.melds.filter((m) => m.team === team);
     // The board of whoever is playing lights up in their color.
     const inTurn = playing && burracoTeamOf(v, v.turn) === team;
+    const meldHere = canMeld && team === myTeam;
     return (
       <section
         key={team}
-        className={`bu-team ${team === myTeam && me >= 0 ? 'mine' : ''} ${inTurn ? 'turn' : ''} ${team === myTeam ? dropOn('table') : ''}`}
+        className={`bu-team ${team === myTeam && me >= 0 ? 'mine' : ''} ${inTurn ? 'turn' : ''} ${meldHere ? 'can-meld' : ''} ${team === myTeam ? dropOn('table') : ''}`}
         aria-current={inTurn ? 'true' : undefined}
+        // With cards chosen for a new meld, a tap on the own board lays them down (like the "Cala" button).
+        onClick={meldHere ? (e) => !(e.target as HTMLElement).closest('button') && send({ type: 'meld', cards: selected }) : undefined}
         data-drop={team === myTeam && me >= 0 ? 'table' : undefined}
         style={{ ['--team' as string]: teamColor(team) }}>
         <header className="bu-team-head">
@@ -276,7 +309,16 @@ export function BurracoTable({ view: v, name, canAct, you, onMove, error, tick }
             </span>
           )}
         </header>
-        <div className="bu-melds">{melds.length ? melds.map(meldView) : <span className="hint">{t`Nessuna combinazione`}</span>}</div>
+        <div className="bu-melds">
+          {melds.map(meldView)}
+          {meldHere ? (
+            <button type="button" className="bu-meld-slot" onClick={() => send({ type: 'meld', cards: selected })}>
+              <Layers size={16} /> {t`Cala qui`}
+            </button>
+          ) : (
+            !melds.length && <span className="hint">{t`Nessuna combinazione`}</span>
+          )}
+        </div>
       </section>
     );
   }
@@ -324,7 +366,8 @@ export function BurracoTable({ view: v, name, canAct, you, onMove, error, tick }
   const flyFrom = (key: string) => {
     if (!l || !('seat' in l)) return null;
     if (!inHand(key)) return seatSpot(l.seat);
-    if (l.kind === 'draw') return 'deck';
+    // The card drawn by the player is shown in the middle first (reveal), then flies in by itself.
+    if (l.kind === 'draw') return null;
     if (l.kind === 'pozzetto' || (l.kind === 'discard' && l.pozzetto)) return 'pozzetti';
     return null;
   };
@@ -436,7 +479,7 @@ export function BurracoTable({ view: v, name, canAct, you, onMove, error, tick }
                 <button
                   key={c.id}
                   type="button"
-                  className={`bu-card ${on ? 'on' : ''} ${myTurn && v.phase === 'play' ? 'can' : ''} ${c.id === v.pickedSingle ? 'picked' : ''} ${fresh.includes(c.id) ? 'fresh' : ''} ${drag?.ids.includes(c.id) ? 'lifted' : ''} ${slot ? 'slot' : ''} ${slotAfter ? 'slot-after' : ''}`}
+                  className={`bu-card ${on ? 'on' : ''} ${myTurn && v.phase === 'play' ? 'can' : ''} ${c.id === v.pickedSingle ? 'picked' : ''} ${fresh.includes(c.id) ? 'fresh' : ''} ${reveal?.card.id === c.id ? 'arriving' : ''} ${drag?.ids.includes(c.id) ? 'lifted' : ''} ${slot ? 'slot' : ''} ${slotAfter ? 'slot-after' : ''}`}
                   data-card={c.id}
                   aria-disabled={!myTurn || v.phase !== 'play'}
                   onPointerDown={(e) => start(e, c.id)}
@@ -477,6 +520,14 @@ export function BurracoTable({ view: v, name, canAct, you, onMove, error, tick }
             </p>
           )}
           {error && <p className="error">{error}</p>}
+        </div>
+      )}
+
+      {reveal && (
+        <div ref={revealRef} key={reveal.seq} className="bu-reveal" role="status">
+          <span className="bu-reveal-label">{t`Hai pescato`}</span>
+          <CardFace card={reveal.card} />
+          <span className="bu-reveal-name">{cardName(reveal.card)}</span>
         </div>
       )}
 

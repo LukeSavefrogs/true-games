@@ -4449,6 +4449,10 @@ msgid "Pozzetto"
 msgstr "Pozzetto"
 
 #: src/games/burraco/BurracoTable.tsx
+msgid "Cala qui"
+msgstr "Cala qui"
+
+#: src/games/burraco/BurracoTable.tsx
 msgid "Nessuna combinazione"
 msgstr "Nessuna combinazione"
 
@@ -4613,6 +4617,10 @@ msgstr "{0, plural, one {# carta scelta} other {# carte scelte}}"
 #: src/pages/LeaderboardPage.tsx
 msgid "punti"
 msgstr "punti"
+
+#: src/games/burraco/BurracoTable.tsx
+msgid "Hai pescato"
+msgstr "Hai pescato"
 
 #: src/games/burraco/names.ts
 msgid "Compagno (computer)"

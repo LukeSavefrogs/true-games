@@ -23,6 +23,26 @@
 @keyframes bu-turn-glow {
   50% { box-shadow: 0 0 22px color-mix(in srgb, var(--team) 50%, transparent); }
 }
+/* With cards chosen for a new meld, the own board can be tapped to lay them down. */
+.bu-team.can-meld { cursor: pointer; }
+.bu-meld-slot {
+  display: inline-flex; align-items: center; gap: 0.35rem; align-self: stretch; min-height: calc(var(--card-w) * 1.4);
+  padding: 0 0.8rem; border: 2px dashed var(--team); border-radius: 10px; background: color-mix(in srgb, var(--team) 10%, transparent);
+  color: var(--team); font: inherit; font-weight: 700; cursor: pointer; animation: kb-nudge 1.4s ease-in-out infinite;
+}
+
+/* The card just drawn from the deck, shown big in the middle of the screen for a moment. */
+.bu-reveal {
+  position: fixed; left: 50%; top: 45%; z-index: 25; transform: translate(-50%, -50%); pointer-events: none;
+  display: flex; flex-direction: column; align-items: center; gap: 0.5rem; padding: 0.9rem 1.2rem 0.8rem;
+  border-radius: 16px; background: color-mix(in srgb, var(--card) 92%, transparent); box-shadow: 0 12px 40px rgb(45 40 67 / 0.35);
+  --card-w: 96px; animation: bu-reveal-in 0.3s ease-out;
+}
+.bu-reveal .kb-card { box-shadow: 0 0 0 3px var(--accent), 0 6px 16px rgb(45 40 67 / 0.3); }
+.bu-reveal-label { font-size: 0.8rem; font-weight: 800; color: var(--accent); text-transform: uppercase; letter-spacing: 0.04em; }
+.bu-reveal-name { font-weight: 700; }
+@keyframes bu-reveal-in { from { opacity: 0; transform: translate(-50%, -50%) scale(0.7); } }
+.bu-card.arriving { visibility: hidden; }
 .bu-count {
   display: inline-flex; align-items: center; gap: 0.3rem; padding: 0.05rem 0.45rem; border-radius: 999px;
   background: var(--card); color: var(--muted); font-size: 0.78rem; font-variant-numeric: tabular-nums;
@@ -129,5 +149,5 @@ button.bu-meld { cursor: pointer; border-color: var(--text); animation: kb-nudge
   .bu-center { --card-w: 40px; }
 }
 @media (prefers-reduced-motion: reduce) {
-  button.bu-meld, .bu-discards .bu-fan, .bu-team.turn { animation: none !important; }
+  button.bu-meld, .bu-discards .bu-fan, .bu-team.turn, .bu-meld-slot, .bu-reveal { animation: none !important; }
 }
