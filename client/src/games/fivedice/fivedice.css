@@ -123,8 +123,20 @@
 .fd-rules { display: flex; justify-content: center; }
 .fd-sr { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; border: 0; }
 
-.fd-rules-dice { display: inline-flex; gap: 4px; }
-.fd-rules-dice .fd-die { --s: 30px; padding: 5px; }
+.fd-box-name { display: inline-flex; align-items: center; gap: 0.3rem; }
+.fd-info {
+  display: inline-grid; place-items: center; width: 1.5rem; height: 1.5rem; margin: -0.3rem 0; padding: 0;
+  border: 0; border-radius: 50%; background: none; color: var(--muted); cursor: pointer;
+}
+.fd-info:hover, .fd-info:focus-visible { color: var(--accent); background: color-mix(in srgb, var(--accent) 12%, transparent); }
+
+/* Example of a box (dialog and rules): the dice outside the combination are faded. */
+.fd-example { display: flex; gap: 6px; justify-content: center; }
+.fd-example .fd-die:not(.small) { --s: 44px; }
+.fd-example .dim { opacity: 0.35; }
+.fd-box-dialog p { margin: 0 0 0.8rem; }
+.fd-box-dialog .fd-example-points { margin: 0.8rem 0 0; text-align: center; font-weight: 700; }
+.fd-rules-body .fd-example .fd-die:not(.small) { --s: 30px; padding: 5px; }
 
 @media (max-width: 480px) {
   .fd-die:not(.small) { --s: 50px; }

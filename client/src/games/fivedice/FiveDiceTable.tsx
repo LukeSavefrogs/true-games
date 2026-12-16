@@ -15,8 +15,8 @@ import {
   type FiveDiceState,
   type PlayerInfo,
 } from '@veroplay/shared';
-import { Dices } from 'lucide-react';
-import { Fragment, useEffect, useState, type ComponentType } from 'react';
+import { Dices, Info } from 'lucide-react';
+import { Fragment, useEffect, useRef, useState, type ComponentType } from 'react';
 import { playSound, useOnIncrease } from '../../audio';
 import { Avatar } from '../../components/Avatar';
 import { RulesButton } from '../../components/RulesButton';
@@ -24,6 +24,7 @@ import { TurnBanner } from '../../components/TurnBanner';
 import { tr } from '../../i18n';
 import { useRolling, useTumble } from '../farkle/FarkleDice';
 import { BOX_NAMES } from './boxes';
+import { BoxDialog } from './BoxHelp';
 import { Die, DieFace } from './FiveDiceDie';
 import './fivedice.css';
 
@@ -61,6 +62,14 @@ export function FiveDiceTable({ view, players, you, onMove, Rules }: Props) {
   useEffect(() => setHeld([]), [view.turn, view.winners]);
   // Others' locks come from the last roll.
   const shownHeld = (i: number) => (mine ? held.includes(i) : !!view.held[i]);
+
+  // The box shown in the help dialog.
+  const [help, setHelp] = useState<FiveDiceBox | null>(null);
+  const helpDialog = useRef<HTMLDialogElement>(null);
+  const showHelp = (box: FiveDiceBox) => {
+    setHelp(box);
+    helpDialog.current?.showModal();
+  };
 
   const tumble = useTumble(rolling, FIVEDICE_DICE);
   const dice = view.dice.length ? view.dice.map((d, i) => (rolling && !view.held[i] ? tumble[i] : d)) : null;
@@ -131,7 +140,14 @@ export function FiveDiceTable({ view, players, you, onMove, Rules }: Props) {
   const rows = (boxes: readonly FiveDiceBox[]) =>
     boxes.map((box) => (
       <tr key={box} className={box === 'three-kind' || box === 'four-kind' || box === 'chance' ? 'sum' : ''}>
-        <th scope="row">{tr(BOX_NAMES[box])}</th>
+        <th scope="row">
+          <span className="fd-box-name">
+            {tr(BOX_NAMES[box])}
+            <button type="button" className="fd-info" onClick={() => showHelp(box)} aria-label={t`Com'è fatta: ${ph({ name: tr(BOX_NAMES[box]) })}`}>
+              <Info size={14} />
+            </button>
+          </span>
+        </th>
         {columns.map((seat) => (
           <Fragment key={seat}>{cell(seat, box)}</Fragment>
         ))}
@@ -263,6 +279,8 @@ export function FiveDiceTable({ view, players, you, onMove, Rules }: Props) {
       <div className="fd-rules">
         <RulesButton Rules={Rules} title={t`5 Dice`} />
       </div>
+
+      <BoxDialog ref={helpDialog} box={help} />
 
       <TurnBanner
         current={current}

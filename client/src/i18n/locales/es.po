@@ -2501,6 +2501,7 @@ msgstr "Desafía a {name}"
 #: src/games/2048/Tutorial2048.tsx
 #: src/games/burraco/BurracoTable.tsx
 #: src/games/domino/DominoTable.tsx
+#: src/games/fivedice/BoxHelp.tsx
 #: src/games/scopa/ScopaTable.tsx
 #: src/games/snake/SnakeCollection.tsx
 msgid "Chiudi"
@@ -5705,6 +5706,42 @@ msgstr "Ganas cuando todas las fichas están en orden. El cronómetro empieza co
 msgid "Il tempo migliore e il minor numero di mosse restano salvati su questo dispositivo come record, e la partita in corso si salva da sola: la ritrovi quando torni. È un gioco per un giocatore: le partite non danno punti in classifica, che si guadagnano solo con le missioni."
 msgstr "El mejor tiempo y el menor número de movimientos quedan guardados en este dispositivo como récords, y la partida en curso se guarda sola: la encontrarás cuando vuelvas. Es un juego para un jugador: las partidas no dan puntos en la clasificación, que solo se ganan con las misiones."
 
+#: src/games/fivedice/BoxHelp.tsx
+msgid "Somma dei dadi che mostrano {face}."
+msgstr "Suma de los dados que muestran {face}."
+
+#: src/games/fivedice/BoxHelp.tsx
+msgid "Almeno 3 dadi uguali: vale la somma di tutti i dadi."
+msgstr "Al menos 3 dados iguales: vale la suma de todos los dados."
+
+#: src/games/fivedice/BoxHelp.tsx
+msgid "Almeno 4 dadi uguali: vale la somma di tutti i dadi."
+msgstr "Al menos 4 dados iguales: vale la suma de todos los dados."
+
+#: src/games/fivedice/BoxHelp.tsx
+msgid "3 dadi uguali più altri 2 uguali: vale sempre {full} punti."
+msgstr "3 dados iguales más otros 2 iguales: vale siempre {full} puntos."
+
+#: src/games/fivedice/BoxHelp.tsx
+msgid "4 numeri in fila (in qualsiasi ordine): vale sempre {small} punti."
+msgstr "4 números seguidos (en cualquier orden): vale siempre {small} puntos."
+
+#: src/games/fivedice/BoxHelp.tsx
+msgid "5 numeri in fila (in qualsiasi ordine): vale sempre {large} punti."
+msgstr "5 números seguidos (en cualquier orden): vale siempre {large} puntos."
+
+#: src/games/fivedice/BoxHelp.tsx
+msgid "5 dadi uguali: vale {five} punti."
+msgstr "5 dados iguales: vale {five} puntos."
+
+#: src/games/fivedice/BoxHelp.tsx
+msgid "Qualsiasi combinazione: vale la somma di tutti i dadi."
+msgstr "Cualquier combinación: vale la suma de todos los dados."
+
+#: src/games/fivedice/BoxHelp.tsx
+msgid "In questo esempio: {points} punti"
+msgstr "En este ejemplo: {points} puntos"
+
 #: src/games/fivedice/FiveDiceDie.tsx
 msgid "Dado {n}: bloccato"
 msgstr "Dado {n}: bloqueado"
@@ -5712,42 +5749,6 @@ msgstr "Dado {n}: bloqueado"
 #: src/games/fivedice/FiveDiceDie.tsx
 msgid "BLOCCATO"
 msgstr "BLOQUEADO"
-
-#: src/games/fivedice/FiveDiceRules.tsx
-msgid "Somma dei dadi con 1 (qui 3)"
-msgstr "Suma de los dados con 1 (aquí 3)"
-
-#: src/games/fivedice/FiveDiceRules.tsx
-msgid "Somma dei dadi con 4 (qui 12), e così per 2, 3, 5 e 6"
-msgstr "Suma de los dados con 4 (aquí 12), y lo mismo para 2, 3, 5 y 6"
-
-#: src/games/fivedice/FiveDiceRules.tsx
-msgid "3 dadi uguali: somma di tutti i dadi (qui 20)"
-msgstr "3 dados iguales: suma de todos los dados (aquí 20)"
-
-#: src/games/fivedice/FiveDiceRules.tsx
-msgid "4 dadi uguali: somma di tutti i dadi (qui 14)"
-msgstr "4 dados iguales: suma de todos los dados (aquí 14)"
-
-#: src/games/fivedice/FiveDiceRules.tsx
-msgid "3 dadi uguali più altri 2 uguali: {full} punti"
-msgstr "3 dados iguales más otros 2 iguales: {full} puntos"
-
-#: src/games/fivedice/FiveDiceRules.tsx
-msgid "4 numeri in fila: {small} punti"
-msgstr "4 números seguidos: {small} puntos"
-
-#: src/games/fivedice/FiveDiceRules.tsx
-msgid "5 numeri in fila: {large} punti"
-msgstr "5 números seguidos: {large} puntos"
-
-#: src/games/fivedice/FiveDiceRules.tsx
-msgid "5 dadi uguali: {five} punti"
-msgstr "5 dados iguales: {five} puntos"
-
-#: src/games/fivedice/FiveDiceRules.tsx
-msgid "Qualsiasi lancio: somma di tutti i dadi (qui 20)"
-msgstr "Cualquier tirada: suma de todos los dados (aquí 20)"
 
 #: src/games/fivedice/FiveDiceRules.tsx
 msgid "Fare più punti degli avversari riempiendo tutte le {rounds} caselle della tabella con le migliori combinazioni di 5 dadi."
@@ -5813,6 +5814,10 @@ msgstr "Libre"
 #: src/games/fivedice/FiveDiceTable.tsx
 msgid "Segna {points} punti in {name}"
 msgstr "Anotar {points} puntos en {name}"
+
+#: src/games/fivedice/FiveDiceTable.tsx
+msgid "Com'è fatta: {name}"
+msgstr "Cómo es: {name}"
 
 #: src/games/fivedice/FiveDiceTable.tsx
 msgid "Punteggio: {total}"
