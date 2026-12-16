@@ -20,7 +20,11 @@ export function MemoryBoard({ view, revealing, disabled, onPlay, name, halo }: P
   return (
     <div
       className={`mem-board turn-halo mem-cols-${view.cols}`}
-      style={{ ['--turn-color' as string]: halo, ['--cols' as string]: view.cols }}
+      style={{
+        ['--turn-color' as string]: halo,
+        ['--cols' as string]: view.cols,
+        ['--rows' as string]: Math.ceil(view.cards.length / view.cols),
+      }}
     >
       {view.cards.map((picture, i) => {
         const up = shown.has(i);

@@ -27,7 +27,7 @@
 
 /* The board: a cream sheet in a rounded frame painted with a brush, rose or lavender. */
 .bs-grid {
-  --cell: min(8vw, 34px);
+  --cell: min(8vw, max(34px, (var(--board-max) - 19rem) / 10.6));
   --frame: light-dark(#e9a9b6, #9c5a6c);
   --frame-ink: light-dark(#c9707f, #d98fa1);
   display: grid; grid-template-columns: calc(var(--cell) * 0.6) repeat(10, var(--cell));

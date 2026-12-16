@@ -2,7 +2,7 @@
 
 .ah-score {
   display: flex; align-items: center; justify-content: space-between; gap: 0.6rem;
-  width: min(100%, 440px); padding: 0.4rem 0.8rem; border-radius: 12px;
+  width: min(100%, 600px, calc((100dvh - 250px) / 1.6)); padding: 0.4rem 0.8rem; border-radius: 12px;
   background: var(--card); border: 1px solid var(--line);
 }
 .ah-side { display: flex; align-items: center; gap: 0.4rem; min-width: 0; }
@@ -17,7 +17,7 @@
   100% { transform: scale(1); }
 }
 
-.ah-stage { position: relative; width: min(100%, 440px, calc((100dvh - 250px) / 1.6)); min-width: 220px; }
+.ah-stage { position: relative; width: min(100%, 600px, calc((100dvh - 250px) / 1.6)); min-width: 220px; }
 
 /* Wooden rail around the table, as in the illustration. */
 .ah-board {

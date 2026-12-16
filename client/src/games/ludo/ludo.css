@@ -10,7 +10,7 @@
 .ludo-area .c2 { --c: var(--ludo-2); }
 .ludo-area .c3 { --c: var(--ludo-3); }
 
-.ludo-board { position: relative; width: min(94vw, 480px); aspect-ratio: 1; }
+.ludo-board { position: relative; width: min(94vw, max(480px, var(--board-max) - 4rem)); aspect-ratio: 1; }
 .ludo-board svg { display: block; width: 100%; height: 100%; }
 .ludo-bg { fill: var(--card); stroke: var(--line); stroke-width: 0.06; }
 .ludo-base { fill: color-mix(in srgb, var(--c) 70%, var(--card)); }
