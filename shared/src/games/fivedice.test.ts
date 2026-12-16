@@ -3,9 +3,11 @@ import {
   FIVEDICE_BOXES,
   FIVEDICE_ROUNDS,
   fivedice,
+  fiveDiceCpuMove,
   fiveDiceScore,
   fiveDiceTotals,
   type FiveDiceBox,
+  type FiveDiceLevel,
   type FiveDiceSheet,
   type FiveDiceState,
 } from './fivedice';
@@ -142,4 +144,34 @@ describe('5 Dice turns', () => {
     }
     expect(fivedice.result(s)).toEqual({ winners: [] });
   });
+});
+
+describe('5 Dice with more players and the computer', () => {
+  it('plays 3 and 4 players in turn', () => {
+    let s = fivedice.setup(['a', 'b', 'c', 'd']);
+    expect(s.sheets).toHaveLength(4);
+    for (let i = 0; i < 4; i++) s = play(play(s, { type: 'roll', hold: [] }), { type: 'score', box: 'chance' });
+    expect(s.turn).toBe(0);
+    expect(s.sheets.every((x) => x.chance !== null)).toBe(true);
+  });
+
+  it('the stronger computer scores more on average', () => {
+    // Same seeded dice for both levels, so the test always gives the same result.
+    const average = (level: FiveDiceLevel) => {
+      let seed = 7;
+      vi.spyOn(Math, 'random').mockImplementation(() => {
+        seed = (seed * 16807) % 2147483647;
+        return seed / 2147483647;
+      });
+      let sum = 0;
+      for (let g = 0; g < 8; g++) {
+        let s = fivedice.setup(['a', 'b']);
+        while (!s.winners) s = fivedice.applyMove(s, fiveDiceCpuMove(s, level), s.players[s.turn]);
+        sum += fiveDiceTotals(s.sheets[0], s.extraFives[0]).total;
+      }
+      vi.restoreAllMocks();
+      return sum / 8;
+    };
+    expect(average('difficile')).toBeGreaterThan(average('facile'));
+  }, 30_000);
 });

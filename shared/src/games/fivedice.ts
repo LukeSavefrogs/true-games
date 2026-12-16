@@ -132,10 +132,10 @@ const fail = (error: string): MoveCheck<FiveDiceMove> => ({ ok: false, error });
 export const fivedice: TurnBasedGame<FiveDiceState, FiveDiceMove> = {
   id: 'fivedice',
   minPlayers: 2,
-  maxPlayers: 2,
+  maxPlayers: 4,
 
   setup(players) {
-    const list = players.slice(0, 2);
+    const list = players.slice(0, 4);
     return {
       players: list,
       turn: 0,
@@ -209,27 +209,90 @@ export const fivedice: TurnBasedGame<FiveDiceState, FiveDiceMove> = {
   participants: (s) => s.players,
 };
 
-/* Computer (used by the tests that play whole games) */
+/* Computer */
+
+export type FiveDiceLevel = 'facile' | 'media' | 'difficile';
+
+/** About what each box scores in a normal game: filling it with less is a loss. */
+const PAR: Record<FiveDiceBox, number> = {
+  ones: 2,
+  twos: 5,
+  threes: 8,
+  fours: 11,
+  fives: 14,
+  sixes: 17,
+  'three-kind': 15,
+  'four-kind': 8,
+  full: 15,
+  small: 20,
+  large: 15,
+  five: 10,
+  chance: 22,
+};
+
+/** How good it is to fill `box` with these dice now (points against the box's par). */
+function worth(sheet: FiveDiceSheet, box: FiveDiceBox, dice: readonly number[]) {
+  const points = fiveDiceScore(box, dice);
+  const face = FIVEDICE_UPPER.indexOf(box as (typeof FIVEDICE_UPPER)[number]) + 1;
+  // Three of a face in the upper section keeps the bonus on track.
+  const bonus = face && fiveDiceUpper(sheet) < FIVEDICE_POINTS.upperTarget && points >= 3 * face ? 6 : 0;
+  return points - PAR[box] + bonus;
+}
+
+const freeBoxes = (sheet: FiveDiceSheet) => FIVEDICE_BOXES.filter((b) => sheet[b] === null);
+
+function bestBox(sheet: FiveDiceSheet, dice: readonly number[]) {
+  let best = { box: freeBoxes(sheet)[0], value: -Infinity };
+  for (const box of freeBoxes(sheet)) {
+    const value = worth(sheet, box, dice);
+    if (value > best.value) best = { box, value };
+  }
+  return best;
+}
+
+/** Most common face (the highest on a tie): the easy level keeps those. */
+function easyHold(dice: readonly number[]) {
+  const c = counts(dice);
+  let face = 6;
+  for (let f = 6; f >= 1; f--) if (c[f] > c[face]) face = f;
+  return dice.flatMap((d, i) => (d === face ? [i] : []));
+}
+
+const SAMPLES: Record<FiveDiceLevel, number> = { facile: 0, media: 8, difficile: 120 };
 
 /**
- * Keeps the most common face (the highest on a tie) and rolls the rest, then
- * scores the box worth the most (the least useful box when all are 0).
+ * Computer move. The easy level keeps its most common face and scores the
+ * box with the most points now; the others try every set of dice to keep, roll the
+ * rest many times in their head and keep the set whose rolls end best.
  */
-export function fiveDiceCpuMove(s: FiveDiceState): FiveDiceMove {
+export function fiveDiceCpuMove(s: FiveDiceState, level: FiveDiceLevel = 'media'): FiveDiceMove {
   const sheet = s.sheets[s.turn];
-  const free = FIVEDICE_BOXES.filter((b) => sheet[b] === null);
-  const best = (dice: number[]) =>
-    free.map((box) => ({ box, points: fiveDiceScore(box, dice) })).sort((a, b) => b.points - a.points)[0];
   if (s.rolls === 0) return { type: 'roll', hold: [] };
-  const top = best(s.dice);
-  if (s.rolls < FIVEDICE_ROLLS && top.points < 25) {
-    const c = counts(s.dice);
-    let face = 6;
-    for (let f = 6; f >= 1; f--) if (c[f] > c[face]) face = f;
-    const hold = s.dice.flatMap((d, i) => (d === face ? [i] : []));
-    if (hold.length < FIVEDICE_DICE) return { type: 'roll', hold };
+  if (level === 'facile') {
+    // The box with the most points right now, whatever it costs later.
+    const free = freeBoxes(sheet);
+    const box = free.reduce((a, b) => (fiveDiceScore(b, s.dice) > fiveDiceScore(a, s.dice) ? b : a));
+    const hold = easyHold(s.dice);
+    if (s.rolls < FIVEDICE_ROLLS && fiveDiceScore(box, s.dice) < 25 && hold.length < FIVEDICE_DICE) return { type: 'roll', hold };
+    return { type: 'score', box };
   }
-  if (top.points > 0) return { type: 'score', box: top.box };
-  const order: FiveDiceBox[] = ['ones', 'five', 'large', 'twos', 'four-kind', 'small', 'full', 'threes', 'three-kind', 'fours', 'fives', 'sixes', 'chance'];
-  return { type: 'score', box: order.find((b) => free.includes(b))! };
+  const now = bestBox(sheet, s.dice);
+  if (s.rolls >= FIVEDICE_ROLLS) return { type: 'score', box: now.box };
+  const samples = SAMPLES[level];
+  let best = { hold: [] as number[], value: now.value };
+  let stay = true;
+  for (let mask = 0; mask < (1 << FIVEDICE_DICE) - 1; mask++) {
+    const hold = s.dice.flatMap((_, i) => (mask & (1 << i) ? [i] : []));
+    let total = 0;
+    for (let k = 0; k < samples; k++) {
+      const dice = s.dice.map((d, i) => (mask & (1 << i) ? d : rollDie()));
+      total += bestBox(sheet, dice).value;
+    }
+    const value = total / samples;
+    if (value > best.value) {
+      best = { hold, value };
+      stay = false;
+    }
+  }
+  return stay ? { type: 'score', box: now.box } : { type: 'roll', hold: best.hold };
 }
