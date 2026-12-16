@@ -30,9 +30,13 @@ export const CPU_THINK_MS = 1000;
 /** The computer moves once the last card has landed and it has thought. */
 export const CPU_DELAY_MS = FLIGHT.durationMs + CPU_THINK_MS;
 
+const TRICK_HOLD_MS = 1500;
+
 export const BRISCOLA = {
   /** How long a complete trick stays on the table before being collected. */
-  trickHoldMs: 1500,
+  trickHoldMs: TRICK_HOLD_MS,
+  /** Cards drawn after a trick leave the deck once the trick is collected. */
+  drawDelayMs: TRICK_HOLD_MS + FLIGHT.durationMs,
 } as const;
 
 export const SCOPA = {
