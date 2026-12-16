@@ -309,6 +309,25 @@ describe('burraco time and computer', () => {
     expect(burraco.checkMove(s, pick, 'cpu1').ok).toBe(true);
   });
 
+  it('keeps pinelle and jokers rather than discarding them', () => {
+    const run = meld([c(5), c(6), c(7)], 0, 4);
+    const king = c(13, 1);
+    const s = playing({ cpu: [true, false], seats: ['cpu1', 'b'], phase: 'play', melds: [run], hands: [[c(2, 2), king, c(9, 3)], [c(4, 1)]], pickedSingle: king.id });
+    const pick = burracoCpuMove(s, 0);
+    expect(pick).toMatchObject({ type: 'discard' });
+    expect(s.hands[0].find((x) => x.id === (pick as { card: number }).card)!.rank).toBe(9);
+    // Only the pinella can go: it goes on a meld instead.
+    const stuck = { ...s, hands: [[c(2, 2), king], [c(4, 1)]] };
+    expect(burracoCpuMove(stuck, 0)).toMatchObject({ type: 'attach', meld: 4 });
+  });
+
+  it('takes a single discard only if it can lay it down', () => {
+    const s = playing({ cpu: [true, false], seats: ['cpu1', 'b'], hands: [[c(5, 1), c(6, 1), c(7, 1), c(12, 3)], [c(4, 1)]], discard: [c(13, 2)] });
+    expect(burracoCpuMove(s, 0)).toEqual({ type: 'draw' });
+    const fits = { ...s, discard: [c(8, 1)] };
+    expect(burracoCpuMove(fits, 0)).toEqual({ type: 'pickup' });
+  });
+
   it('plays whole games between computer players', () => {
     for (const format of ['1v1', '3', '2v2']) {
       let s = burraco.setup(['a'], { format, target: 'classica' });

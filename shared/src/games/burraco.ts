@@ -676,7 +676,18 @@ export function burracoCpuMove(s: BurracoState, seat: number): BurracoMove {
     // Take the discards only to lay something down at once (so the deck always runs down).
     if (s.discard.length === 0) return { type: 'draw' };
     const after = apply(s, { type: 'pickup' }, seat, s.stepAt);
-    return burracoCpuMove(after, seat).type === 'discard' ? { type: 'draw' } : { type: 'pickup' };
+    if (burracoCpuMove(after, seat).type === 'discard') return { type: 'draw' };
+    // A single card can't be discarded at once: take it only if the turn lays it down.
+    if (after.pickedSingle !== null) {
+      let t = after;
+      for (let i = 0; i < 30 && t.phase === 'play' && t.turn === seat; i++) {
+        const next = burracoCpuMove(t, seat);
+        if (next.type === 'discard') break;
+        t = apply(t, next, seat, s.stepAt);
+      }
+      if (t.hands[seat].some((c) => c.id === after.pickedSingle)) return { type: 'draw' };
+    }
+    return { type: 'pickup' };
   }
   // 1. Natural cards on the team's melds.
   for (const c of hand) {
@@ -705,7 +716,17 @@ export function burracoCpuMove(s: BurracoState, seat: number): BurracoMove {
       if (ok(move)) return move;
     }
   }
-  return { type: 'discard', card: cpuDiscard(s, seat) };
+  // 4. Rather than discarding a wild card, lay it on any meld of the team.
+  const discard = cpuDiscard(s, seat);
+  if (burracoIsWild(hand.find((c) => c.id === discard)!)) {
+    for (const c of hand.filter(burracoIsWild)) {
+      for (const m of teamMelds(s, team)) {
+        const move: BurracoMove = { type: 'attach', meld: m.id, cards: [c.id] };
+        if (canAttach(m, c) && ok(move)) return move;
+      }
+    }
+  }
+  return { type: 'discard', card: discard };
 }
 
 /** The card to discard: not useful to the opponents, nor to this hand. */
