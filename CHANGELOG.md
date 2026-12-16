@@ -23,6 +23,9 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Changed
 
+- **Dice**: Ludo, Farkle, 5 Dice and Game of the Goose now share the
+  same ivory dice, in both themes, with the same roll and the same "your
+  turn" glow. Someone else's turn always fades the dice.
 - **Faster start**: the site opens sooner, because each game downloads
   only when you open it.
 - **Computer screens**: the game catalogue, game pages and tables use more

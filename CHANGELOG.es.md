@@ -23,6 +23,9 @@ y este proyecto sigue el [Versionado Semántico](https://semver.org/lang/es/spec
 
 ### Cambiado
 
+- **Dados**: Ludo, Farkle, 5 Dice y Juego de la Oca tienen ahora los
+  mismos dados marfil, en ambos temas, con la misma tirada y el mismo brillo
+  cuando te toca. En el turno de otro los dados siempre se ven apagados.
 - **Inicio más rápido**: el sitio se abre antes, porque cada juego se
   descarga solo cuando lo abres.
 - **Pantallas de ordenador**: el catálogo, las páginas de los juegos y los

@@ -23,6 +23,9 @@ e questo progetto segue il [Versionamento Semantico](https://semver.org/lang/it/
 
 ### Modificato
 
+- **Dadi**: Ludo, Farkle, 5 Dice e Gioco dell'Oca hanno ora gli stessi
+  dadi avorio, in entrambi i temi, con lo stesso lancio e lo stesso
+  bagliore quando tocca a te. Nel turno altrui i dadi sono sempre sbiaditi.
 - **Avvio più veloce**: il sito si apre prima, perché ogni gioco si
   scarica solo quando lo apri.
 - **Schermi del computer**: il catalogo, le pagine dei giochi e i tavoli
