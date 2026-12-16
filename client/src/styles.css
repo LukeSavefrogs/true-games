@@ -75,8 +75,13 @@ input:focus { outline: 2px solid var(--accent); border-color: transparent; }
 .app { max-width: 640px; margin: 0 auto; padding: 0 1rem calc(2rem + env(safe-area-inset-bottom)); }
 /* Catalogue and game pages: wider on a computer, so boards and cards aren't lost in the middle. */
 .app.wide { max-width: 1200px; }
-/* Forms and lists on those pages (lobby, marathon, game end) keep the reading width. */
-.app.wide :is(.card, .room-head, .players) { max-width: 640px; margin-inline: auto; }
+/*
+ * Forms and lists on those pages (lobby, marathon) keep the reading width. No weight
+ * (:where), so a game's own sizes win; the bars of a board (inside .game-area) follow it.
+ */
+@media (min-width: 900px) {
+  :where(.app.wide :is(.card, .room-head, .players):not(.game-area *)) { max-width: 640px; margin-inline: auto; }
+}
 /*
  * Largest size for a square board: 540px on phones and small windows, bigger on a
  * computer as far as the window's height allows (the rest is the bar, scores and buttons).
@@ -311,8 +316,8 @@ h1, h2, .game-card strong, .outcome-text, .status, .turn-card, .watch-big { font
 .segmented button.active, .chips button.active { background: var(--lavender); color: var(--ink); }
 
 .game-area { display: flex; flex-direction: column; align-items: center; gap: 0.8rem; }
-/* Card tables keep a phone-like width on a computer: stretched, their cards would float apart. */
-.game-area:has(.sp-board, .bc-table, .rm-table, .sc-table, .bu-table, .kb-table, .dm-board) {
+/* Card tables, Hangman and Farkle keep a phone-like width on a computer: stretched, they'd fall apart. */
+.app.wide .game-area:not(.watch *):has(.sp-board, .bc-table, .rm-table, .sc-table, .bu-table, .kb-table, .dm-board, .hm-table, .fk-table) {
   max-width: 760px; margin-inline: auto;
 }
 .scoreline { display: flex; gap: 1rem; flex-wrap: wrap; justify-content: center; color: var(--muted); }
