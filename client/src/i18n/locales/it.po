@@ -3305,6 +3305,10 @@ msgid "{0, plural, one {Gioca a # gioco} other {Gioca a # giochi diversi}}"
 msgstr "{0, plural, one {Gioca a # gioco} other {Gioca a # giochi diversi}}"
 
 #: src/components/missionRules.ts
+msgid "{game}: vinci una partita entro {time} (non valgono le partite brevi)"
+msgstr "{game}: vinci una partita entro {time} (non valgono le partite brevi)"
+
+#: src/components/missionRules.ts
 msgid "{game}: vinci una partita entro {time}"
 msgstr "{game}: vinci una partita entro {time}"
 
