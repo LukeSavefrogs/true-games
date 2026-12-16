@@ -27,7 +27,7 @@ interface Props {
   /** Changes when the table is seen from another seat: nothing flies then. */
   reset?: unknown;
   /** Spot a card that just appeared comes from (default: none, it just appears). */
-  from?: (key: string) => string | null | undefined;
+  from?: (key: string) => string | Target | null | undefined;
   /** Spot a card that just disappeared goes to (default: none, it just disappears). */
   to?: (key: string) => string | Target | null | undefined;
   extra?: () => ExtraFlight[];
@@ -184,8 +184,10 @@ export function CardMotion({ trigger, reset, from, to, extra, className = '', ch
         launch(s.el, s, pose(start, s.w), pose(s, s.w), 0);
         return;
       }
-      const r = spot(s.el.dataset.from ?? (moved ? from?.(key) : null));
-      if (r) launch(s.el, s, at(r, s.h, 0.2), pose(s, s.w), arrivals++ * FLIGHT.arrivalStaggerMs);
+      const f = s.el.dataset.from ?? (moved ? from?.(key) : null);
+      const source = typeof f === 'string' ? { spot: f } : f;
+      const r = spot(source?.spot);
+      if (r) launch(s.el, s, at(r, s.h, 0.2), pose(s, s.w), (source!.delay ?? 0) + arrivals++ * FLIGHT.arrivalStaggerMs);
     });
 
     let exits = 0;
