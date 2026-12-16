@@ -16,7 +16,7 @@ import {
 import { useEffect, useState } from 'react';
 import type { LocalMode } from '..';
 import { SaveScope, useSaved } from '../saveLocal';
-import { CPU_DELAY_MS } from '../../components/cards/timing';
+import { CPU_DELAY } from '../../components/cards/timing';
 import { useTurnGap } from '../../components/cards/useTurnGap';
 import { LocalEnd } from '../../components/EndScreen';
 import { GameOptionsForm } from '../../components/GameOptionsForm';
@@ -102,7 +102,7 @@ function DominoLocalGame({ ids, rules, onChange }: { ids: PlayerId[]; rules: Gam
   // The computers play after a pause, while the summary is closed.
   useEffect(() => {
     if (!current || !isCpu(current) || summary.open) return;
-    const timer = setTimeout(() => play(dominoCpuMove(dominoView(state, current)), current), CPU_DELAY_MS);
+    const timer = setTimeout(() => play(dominoCpuMove(dominoView(state, current)), current), CPU_DELAY);
     return () => clearTimeout(timer);
   }, [state, current, summary.open]);
 

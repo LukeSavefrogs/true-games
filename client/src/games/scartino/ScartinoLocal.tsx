@@ -11,7 +11,7 @@ import { GameOptionsForm } from '../../components/GameOptionsForm';
 import { tr } from '../../i18n';
 import { COLOR_NAMES, ColorShape } from './ScartinoCard';
 import { ScartinoTable, seatColor } from './ScartinoTable';
-import { CPU_DELAY_MS, SCARTINO } from '../../components/cards/timing';
+import { CPU_DELAY, SCARTINO } from '../../components/cards/timing';
 
 export function ScartinoLocal({ mode }: { mode: LocalMode }) {
   const vsCpu = mode === 'cpu';
@@ -91,7 +91,7 @@ function ScartinoLocalGame({ ids, vsCpu, options, onChange }: GameProps) {
   // CPU turn.
   useEffect(() => {
     if (!vsCpu || !current || !isCpu(current)) return;
-    const delay = state.rules.twinCard ? SCARTINO.cpuMoveWithTwinRule : CPU_DELAY_MS;
+    const delay = state.rules.twinCard ? SCARTINO.cpuMoveWithTwinRule : CPU_DELAY;
     const timer = setTimeout(() => play(scartinoCpuMove(scartinoView(state, current)), current), delay);
     return () => clearTimeout(timer);
   }, [state, current, vsCpu]);

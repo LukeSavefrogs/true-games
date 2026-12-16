@@ -12,10 +12,10 @@ import { parseNonNegative } from '../../parseNonNegative';
  * there is time to see what happened before the next move. Can be set at
  * build time with VITE_TURN_GAP_MS.
  */
-export const TURN_GAP_MS = parseNonNegative(import.meta.env.VITE_TURN_GAP_MS) ?? 2000;
+export const TURN_GAP = parseNonNegative(import.meta.env.VITE_TURN_GAP_MS) ?? 2000;
 
 /** The computer moves once the pause is over and the cards have landed. */
-export const CPU_DELAY_MS = TURN_GAP_MS + 300;
+export const CPU_DELAY = TURN_GAP + 300;
 
 /** Cards flying between places (CardMotion). */
 export const FLIGHT = {
@@ -40,12 +40,12 @@ export const SCOPA = {
 
 export const RUBAMAZZO = {
   /** After a steal the CPU waits longer, so the animation can be seen. */
-  cpuAfterSteal: CPU_DELAY_MS + 600,
+  cpuAfterSteal: CPU_DELAY + 600,
 } as const;
 
 export const SCARTINO = {
   /** With the twin card rule the CPU waits longer: there is time to respond. */
-  cpuMoveWithTwinRule: CPU_DELAY_MS + 500,
+  cpuMoveWithTwinRule: CPU_DELAY + 500,
   /** How long a CPU waits before playing a twin. */
   cpuPlayTwin: 800,
   /** How long a CPU waits before catching someone who didn't say Scartino!. */
