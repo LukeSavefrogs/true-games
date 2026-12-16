@@ -1,0 +1,57 @@
+# Getting started
+
+## Run the app
+
+You only need Docker.
+
+```sh
+docker compose up
+```
+
+Open http://localhost:5173. The first start installs the packages. Emails sent while you develop go to Mailpit, at http://localhost:8025 (see [Emails](emails.md)).
+
+To let others play from their phone, start a public link:
+
+```sh
+docker compose up --build tunnel
+```
+
+The `https://….trycloudflare.com` address shows in the tunnel's logs and changes at every start.
+
+## Folders
+
+- `shared/`: game rules, points, missions. Used by both client and server.
+- `server/`: Node and Socket.IO. Rooms, online games, database.
+- `client/`: the React app (Vite, installable as a PWA).
+- `docs/`: this documentation.
+
+Local databases are in `data/` (not in git).
+
+## Tests and checks
+
+```sh
+docker compose run --rm deps npm test
+docker compose run --rm deps npm run typecheck
+```
+
+Tests sit next to the code (`*.test.ts`) and use [Vitest](https://vitest.dev). `npm run test:watch` runs them again on every change.
+
+On GitHub, CI runs the typecheck, the tests and the builds on every pull request. The sound check and the workflow check run only when those files change.
+
+## Settings for development
+
+| Variable | What it does | Default |
+| --- | --- | --- |
+| `VITE_TURN_GAP_MS` | Pause in card games before the next player can move | `2000` |
+| `VITE_TURN_REMINDER_MS` | How long a player can stay idle before "Your turn" shows | `5000` |
+
+Both are read when the client is built, e.g. `VITE_TURN_GAP_MS=3000 docker compose up`. In production pass them to `docker build --build-arg` (on Render, set them on the service).
+
+## Next steps
+
+- [Add a game](adding-a-game.md)
+- [Translations](translations.md)
+- [Sounds](sounds.md)
+- [Database](database.md)
+- [Emails](emails.md)
+- [Deploy and releases](deploy.md)

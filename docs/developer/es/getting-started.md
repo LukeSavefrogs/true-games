@@ -1,0 +1,57 @@
+# Primeros pasos
+
+## Arrancar la app
+
+Solo necesitas Docker.
+
+```sh
+docker compose up
+```
+
+Abre http://localhost:5173. El primer arranque instala los paquetes. Los correos enviados durante el desarrollo llegan a Mailpit, en http://localhost:8025 (ver [Correos](emails.md)).
+
+Para que otros jueguen desde su móvil, abre un enlace público:
+
+```sh
+docker compose up --build tunnel
+```
+
+La dirección `https://….trycloudflare.com` aparece en los logs del túnel y cambia en cada arranque.
+
+## Carpetas
+
+- `shared/`: reglas de los juegos, puntos, misiones. Lo usan el cliente y el servidor.
+- `server/`: Node y Socket.IO. Salas, partidas en línea, base de datos.
+- `client/`: la app React (Vite, instalable como PWA).
+- `docs/`: esta documentación.
+
+Las bases de datos locales están en `data/` (fuera de git).
+
+## Pruebas y comprobaciones
+
+```sh
+docker compose run --rm deps npm test
+docker compose run --rm deps npm run typecheck
+```
+
+Las pruebas están junto al código (`*.test.ts`) y usan [Vitest](https://vitest.dev). `npm run test:watch` las repite con cada cambio.
+
+En GitHub, la CI ejecuta typecheck, pruebas y builds en cada pull request. La comprobación de los sonidos y la de los workflows solo se ejecutan cuando cambian esos archivos.
+
+## Ajustes para el desarrollo
+
+| Variable | Qué hace | Por defecto |
+| --- | --- | --- |
+| `VITE_TURN_GAP_MS` | Pausa en los juegos de cartas antes de que el siguiente jugador pueda mover | `2000` |
+| `VITE_TURN_REMINDER_MS` | Cuánto puede estar quieto un jugador antes de que aparezca "Te toca" | `5000` |
+
+Se leen al compilar el cliente, p. ej. `VITE_TURN_GAP_MS=3000 docker compose up`. En producción se pasan a `docker build --build-arg` (en Render, como variables del servicio).
+
+## Siguientes pasos
+
+- [Añadir un juego](adding-a-game.md)
+- [Traducciones](translations.md)
+- [Sonidos](sounds.md)
+- [Base de datos](database.md)
+- [Correos](emails.md)
+- [Despliegue y versiones](deploy.md)
