@@ -4,9 +4,9 @@ import { playSound } from '../audio';
 
 const DURATION = 1900;
 /** Default idle time (ms) before the reminder. */
-const IDLE = 5000;
+const IDLE = 10000;
 /** Idle time (ms) for slow, thoughtful games (e.g. Burraco, Chess). */
-export const SLOW_IDLE = 20000;
+export const SLOW_IDLE = 30000;
 /** VITE_TURN_REMINDER_MS at build time overrides every game's wait (e.g. in tests). */
 const FORCED_IDLE = parseIdle(import.meta.env.VITE_TURN_REMINDER_MS);
 
@@ -24,7 +24,7 @@ interface Props {
    * tap or key press; otherwise at once on every turn change.
    */
   you?: string | null;
-  /** How long (ms) the player must stay idle before the reminder (5 s by default). */
+  /** How long (ms) the player must stay idle before the reminder (10 s by default). */
   idle?: number;
   name: (id: string) => string;
   /** Current player's color (CSS value). */
