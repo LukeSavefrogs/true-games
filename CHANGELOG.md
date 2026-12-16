@@ -12,8 +12,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ### Added
 
 - **Notifications**: turn them on in the profile to get game invitations
-  and friend requests even with the app closed. Friends can then invite
-  you even when you're offline.
+  and friend requests even with the app closed, and choose which ones you
+  want. Friends can then invite you even when you're offline.
 
 ### Changed
 

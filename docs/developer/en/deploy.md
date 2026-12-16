@@ -73,7 +73,7 @@ Without it, the workflow deletes only the deployments. The token expires: renew 
 | --- | --- |
 | `TRUST_PROXY` | `1` behind a proxy (Render, the tunnel), so limits use the player's real IP |
 | `PUSH_PUBLIC_KEY`, `PUSH_PRIVATE_KEY` | Keys for push notifications. Make them once with `npx web-push generate-vapid-keys` and never change them: new keys turn off notifications on every device. Without them production sends no notifications; development and previews make temporary keys |
-| `PUSH_SUBJECT` | Contact for the browsers' push services: `mailto:you@example.com` or the site's address (default: `MAIL_APP_URL`) |
+| `PUSH_SUBJECT` | Contact for the browsers' push services: `mailto:you@example.com` or the site's address (default: `MAIL_APP_URL` if it starts with `https://`) |
 | `ENVIRONMENT` | `production` (default) or `preview`; previews are always `preview` |
 
 ## App updates
