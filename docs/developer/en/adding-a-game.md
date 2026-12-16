@@ -1,0 +1,50 @@
+# Adding a game
+
+## Steps
+
+1. **Rules**: `shared/src/games/<game>.ts`, implementing `TurnBasedGame` (`shared/src/game.ts`). Register it in `shared/src/registry.ts`.
+2. **Tests**: `shared/src/games/<game>.test.ts`, plus a case in `shared/src/playthrough.test.ts`, where the computer plays whole games.
+3. **Screen**: `client/src/games/<game>/`, registered in `client/src/games/index.ts`, with:
+   - the picture in `art`: `client/src/assets/games/<game>.webp`, 640×480;
+   - the rules in `Rules`, with the three sections of `RulesSections` (Goal, How to play, How to win).
+4. **Missions**: add the game to `GAME_PACE` in `shared/src/missions.ts` (a test checks it).
+5. **Texts and sounds**: see [Translations](translations.md) and [Sounds](sounds.md).
+6. **Date added**: set `ADDED_AT` in `shared/src/registry.ts` to the merge time, in a last commit right before merging. The "Newest" order prefers the date from git and uses `ADDED_AT` only when the history is missing.
+
+Copy an existing game that looks like yours. Forza Quattro is a good small example.
+
+## Kinds of games
+
+The `TurnBasedGame` interface covers all of these. Look at the example game to see how it is done.
+
+| Kind | How | Example |
+| --- | --- | --- |
+| Turns | `currentPlayer` returns whose turn it is | Forza Quattro |
+| Everyone moves at once | `currentPlayer` returns `null`, `checkMove` decides who can move, `playerView` hides secret choices | Morra cinese, Battaglia Navale |
+| Time limits | `deadline` says when the time ends, `expire` applies it | Impiccato |
+| Computer in online rooms | `setup` fills empty seats with `cpu1`, `cpu2`…; they play through `deadline`/`expire` | Burraco |
+| Real time | `realtime: true`; the server moves the game forward with `deadline`/`expire` | Air Hockey |
+| Teams | `teams` returns each seat's team | Briscola, Scopa |
+| Options | `options`: yes/no or a choice of values | most games |
+
+Show the time left with `TimerChip` and `useCountdown` (`client/src/components/TimerChip.tsx`). A game can add a **Details** button to the end screen with `useEndDetails` (`client/src/components/endDetails.ts`), e.g. for the points of the last hand.
+
+## Single-player games
+
+Single-player games (Snake, 2048, Gioco del 15) run only on the device: no rooms and no points, only their own missions.
+
+- Their rules are not a `TurnBasedGame`. List them in `SOLO_GAMES` (`shared/src/registry.ts`).
+- In `client/src/games/index.ts` set `solo: true`, with only the local mode `solo`.
+- An online game can also have a single-player mode: list it in `SOLO_MODE_GAMES` (e.g. Sudoku, Solitario Sfida).
+- When a single-player game gets an online mode, set its `ONLINE_SINCE` (`shared/src/registry.ts`) to the merge time, like `ADDED_AT`: daily missions use the online mode only from then.
+- For missions and records add the game to `SOLO_RULES` (`shared/src/solo.ts`), `SOLO_MISSIONS` (`shared/src/missions.ts`), `SOLO_TEXTS` (`client/src/components/missionRules.ts`) and `client/src/games/soloRecords.ts`. The typecheck fails if one is missing.
+- A game left halfway must be listed in `client/src/games/suspended.ts`, so it is closed when the player starts another game.
+
+## Avatars, titles and frames
+
+- **Avatar**: add a line in `shared/src/avatars.ts`, then in `client/src/components/Avatar.tsx` import its drawing (`~icons/noto/<name>`, names on [Iconify](https://icon-sets.iconify.design/noto/)) and add it to `LOOKS`.
+- **Titles and frames**: they are in `shared/src/rewards.ts`, one per level milestone.
+
+## Things to keep stable
+
+Ids saved in the database must never be renamed or reused: game ids, mission ids, avatar ids, title and frame ids.
