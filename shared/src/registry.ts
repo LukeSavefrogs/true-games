@@ -83,8 +83,7 @@ export const ADDED_AT: Record<GameId | SoloGameId, string> = {
   burraco: '2026-12-15T20:56:50+01:00',
   oca: '2026-12-15T14:52:34+01:00',
   fifteen: '2026-12-15T19:05:52+01:00',
-  // Placeholder: set to the merge time right before merging.
-  fivedice: '2026-12-16T23:59:00+01:00',
+  fivedice: '2026-12-16T14:16:52+01:00',
 };
 
 /**
