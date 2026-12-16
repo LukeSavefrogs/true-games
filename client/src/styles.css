@@ -316,6 +316,32 @@ h1, h2, .game-card strong, .outcome-text, .status, .turn-card, .watch-big { font
 .segmented button.active, .chips button.active { background: var(--lavender); color: var(--ink); }
 
 .game-area { display: flex; flex-direction: column; align-items: center; gap: 0.8rem; }
+/* Wraps the online board without a box of its own (inert while moves can't reach the server). */
+.room-game { display: contents; }
+/* While moves can't reach the server: a veil over the page (no filter on the
+   board, which would trap its fixed overlays), and a card in the middle. */
+.connection-veil {
+  position: fixed; inset: 0; z-index: 44; pointer-events: none;
+  background: color-mix(in srgb, var(--bg) 55%, transparent); animation: end-fade 0.2s ease-out;
+}
+.connection-notice {
+  position: fixed; left: 50%; top: 42%; transform: translate(-50%, -50%); z-index: 45; pointer-events: none;
+  display: flex; flex-direction: column; align-items: center; gap: 0.35rem; width: min(80vw, 300px);
+  padding: 1.1rem 1.4rem 1.2rem; border-radius: 18px; text-align: center;
+  border: 2px solid var(--bad); background: color-mix(in srgb, var(--bad) 10%, var(--card));
+  box-shadow: 0 12px 32px rgb(0 0 0 / 0.25); animation: end-fade 0.2s ease-out;
+}
+.connection-notice strong { font-size: 1.1rem; color: var(--bad); }
+.connection-notice span:last-child { color: var(--muted); font-size: 0.95rem; }
+/* The icon inside a turning ring: something is still being tried. */
+.connection-spinner { position: relative; display: grid; place-items: center; width: 3rem; height: 3rem; color: var(--bad); }
+.connection-spinner::before {
+  content: ''; position: absolute; inset: 0; border-radius: 50%;
+  border: 3px solid color-mix(in srgb, var(--bad) 20%, transparent); border-top-color: var(--bad);
+  animation: connection-spin 0.9s linear infinite;
+}
+@keyframes connection-spin { to { transform: rotate(360deg); } }
+@media (prefers-reduced-motion: reduce) { .connection-veil, .connection-notice { animation: none; } .connection-spinner::before { animation-duration: 2.5s; } }
 /* Card tables, Hangman and Farkle keep a phone-like width on a computer: stretched, they'd fall apart. */
 .app.wide .game-area:not(.watch *):has(.sp-board, .bc-table, .rm-table, .sc-table, .bu-table, .kb-table, .dm-board, .hm-table, .fk-table) {
   max-width: 760px; margin-inline: auto;

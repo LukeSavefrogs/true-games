@@ -9,6 +9,14 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Fixed
+
+- **Online games**: taps made while the server isn't answering are no
+  longer played later, when the connection comes back. The board fades
+  and a card in the middle of the screen says the connection is lost or
+  the server isn't answering, and the connection is made again
+  after a few seconds instead of up to a minute.
+
 ## [0.7.0] - 2026-12-16
 
 ### Added

@@ -5,6 +5,7 @@ import { ArrowLeft, Check, Crown, Eye, LogOut, Share2, Trophy, Tv } from 'lucide
 import { useEffect, useMemo, useState, type FormEvent, type ReactNode } from 'react';
 import { Link, useNavigate, useParams } from 'react-router';
 import { Avatar } from '../components/Avatar';
+import { ConnectionNotice } from '../components/ConnectionNotice';
 import { useBackGuard } from '../components/backGuard';
 import { PlayerTitle } from '../components/PlayerTitle';
 import { GameOptionsForm } from '../components/GameOptionsForm';
@@ -54,7 +55,7 @@ export function RoomPage() {
 function Room({ code, name, changeName }: { code: string; name: string; changeName?: () => void }) {
   const navigate = useNavigate();
   const account = useAccount();
-  const { room, me, error, notFound, connected, updating, reactions, start, rematch, sendMove, streamMove, setOptions, react, pick } = useRoom(code, name);
+  const { room, me, error, notFound, connected, stalled, updating, reactions, start, rematch, sendMove, streamMove, setOptions, react, pick } = useRoom(code, name);
   const [copied, setCopied] = useState(false);
   const playing = !!me && room?.status === 'playing' && room.players.some((p) => p.id === me);
   // Kept while you look at other pages, to come back here; dropped once you
@@ -126,6 +127,7 @@ function Room({ code, name, changeName }: { code: string; name: string; changeNa
   const game = findOnlineGame(room.gameId);
   // Marathon rooms: the draft before the games, the series around them.
   const marathon = room.marathon ? { ...room, marathon: room.marathon } : null;
+  const offline = !connected || stalled;
   const isHost = room.hostId === me;
   const enough = room.players.length >= room.minPlayers;
   // Player count the game doesn't allow (e.g. Scopa with 3).
@@ -213,11 +215,7 @@ function Room({ code, name, changeName }: { code: string; name: string; changeNa
           </button>
         </span>
       </div>
-      {updating ? (
-        <p className="error">{t`Aggiornamento del server: la partita riprende tra poco…`}</p>
-      ) : (
-        !connected && <p className="error">{t`Connessione persa, riconnessione…`}</p>
-      )}
+      <ConnectionNotice problem={updating ? 'updating' : !connected ? 'lost' : stalled ? 'stalled' : null} />
 
       {/* Pinned during a game, so reactions stay in view while scrolling the board. */}
       <ul className={room.status === 'lobby' ? 'players' : 'players pinned'}>
@@ -284,7 +282,10 @@ function Room({ code, name, changeName }: { code: string; name: string; changeNa
 
       {room.status !== 'lobby' && game && (
         // The table keeps the names of who left after the game.
-        <game.Online room={room.gone.length ? { ...room, players: [...room.players, ...room.gone] } : room} me={me} sendMove={sendMove} streamMove={streamMove} />
+        // Offline or stalling, moves are dropped: the board says so and takes no taps.
+        <div className={offline ? 'room-game offline' : 'room-game'} inert={offline}>
+          <game.Online room={room.gone.length ? { ...room, players: [...room.players, ...room.gone] } : room} me={me} sendMove={sendMove} streamMove={streamMove} />
+        </div>
       )}
 
       {end}
