@@ -1,25 +1,5 @@
 import { ph, t } from '@lingui/core/macro';
-
-/** Cells (of a 3×3 grid) with a pip, by face. */
-const PIPS: Record<number, number[]> = {
-  1: [4],
-  2: [0, 8],
-  3: [0, 4, 8],
-  4: [0, 2, 6, 8],
-  5: [0, 2, 4, 6, 8],
-  6: [0, 2, 3, 5, 6, 8],
-};
-
-/** The face of a die. */
-export function DieFace({ value, small = false }: { value: number; small?: boolean }) {
-  return (
-    <i className={`fd-die ${small ? 'small' : ''}`} role="img" aria-label={String(value)}>
-      {Array.from({ length: 9 }, (_, i) => (
-        <span key={i} className={PIPS[value]?.includes(i) ? 'pip' : ''} />
-      ))}
-    </i>
-  );
-}
+import { DieFace } from '../../components/dice';
 
 interface DieProps {
   value: number;
@@ -35,7 +15,7 @@ export function Die({ value, held, rolling, canHold, onToggle }: DieProps) {
   return (
     <button
       type="button"
-      className={`fd-slot ${held ? 'held' : ''} ${rolling && !held ? 'rolling' : ''}`}
+      className={`fd-slot ${held ? 'held' : ''}`}
       disabled={!canHold}
       aria-pressed={held}
       onClick={(e) => {
@@ -48,7 +28,7 @@ export function Die({ value, held, rolling, canHold, onToggle }: DieProps) {
       <span className={`fd-ribbon ${held ? '' : 'off'}`} aria-hidden>
         {t`BLOCCATO`}
       </span>
-      <DieFace value={value} />
+      <DieFace value={value} rolling={rolling && !held} />
     </button>
   );
 }

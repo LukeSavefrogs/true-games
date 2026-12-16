@@ -7,7 +7,7 @@ import { SaveScope, useSaved } from '../saveLocal';
 import { LocalEnd } from '../../components/EndScreen';
 import { tr } from '../../i18n';
 import { SetupButton } from '../../marathon/SetupButton';
-import { FARKLE_ROLL_MS } from '../farkle/FarkleDice';
+import { DICE_ROLL_MS } from '../../components/dice';
 import { FiveDiceRules } from './FiveDiceRules';
 import { FiveDiceTable } from './FiveDiceTable';
 import './fivedice.css';
@@ -19,7 +19,7 @@ const LEVEL_NAMES: Record<FiveDiceLevel, MessageDescriptor> = {
 };
 
 /** The computer waits for the dice to stop, then thinks a moment. */
-const CPU_DELAY = { roll: 800, think: FARKLE_ROLL_MS + 1000 };
+const CPU_DELAY = { roll: 800, think: DICE_ROLL_MS + 1000 };
 
 /** Against the computer only: 5 Dice has no game for several people on one device. */
 export function FiveDiceLocal(_: { mode: LocalMode }) {
