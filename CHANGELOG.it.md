@@ -11,9 +11,9 @@ e questo progetto segue il [Versionamento Semantico](https://semver.org/lang/it/
 
 ### Modificato
 
-- **Giochi di carte e Domino**: il computer e il giocatore successivo non
-  aspettano più 2 secondi dopo ogni mossa: la pausa tra un turno e
-  l'altro ora è di mezzo secondo.
+- **Giochi di carte e Domino**: attese più brevi tra un turno e l'altro.
+  Puoi giocare mezzo secondo dopo che tocca a te, e il computer muove
+  circa un secondo dopo che l'ultima carta è arrivata.
 
 ### Corretto
 

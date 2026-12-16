@@ -11,9 +11,9 @@ y este proyecto sigue el [Versionado Semántico](https://semver.org/lang/es/spec
 
 ### Cambiado
 
-- **Juegos de cartas y Dominó**: el ordenador y el siguiente jugador ya
-  no esperan 2 segundos después de cada jugada: la pausa entre turnos
-  ahora es de medio segundo.
+- **Juegos de cartas y Dominó**: esperas más cortas entre turnos. Puedes
+  jugar medio segundo después de que te toque, y el ordenador mueve
+  más o menos un segundo después de que llegue la última carta.
 
 ### Corregido
 

@@ -11,9 +11,9 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Changed
 
-- **Card games and Dominoes**: the computer and the next player no longer
-  wait 2 seconds after each move: the pause between turns is now half a
-  second.
+- **Card games and Dominoes**: shorter waits between turns. You can play
+  half a second after the turn passes to you, and the computer moves
+  about a second after the last card lands.
 
 ### Fixed
 
