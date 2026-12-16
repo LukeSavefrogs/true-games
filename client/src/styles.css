@@ -73,6 +73,19 @@ input:focus { outline: 2px solid var(--accent); border-color: transparent; }
 .password-input button:hover { color: var(--text); }
 
 .app { max-width: 640px; margin: 0 auto; padding: 0 1rem calc(2rem + env(safe-area-inset-bottom)); }
+/* Catalogue and game pages: wider on a computer, so boards and cards aren't lost in the middle. */
+.app.wide { max-width: 1200px; }
+/* Forms and lists on those pages (lobby, marathon, game end) keep the reading width. */
+.app.wide :is(.card, .room-head, .players) { max-width: 640px; margin-inline: auto; }
+/*
+ * Largest size for a square board: 540px on phones and small windows, bigger on a
+ * computer as far as the window's height allows (the rest is the bar, scores and buttons).
+ * `--board-big` is the same, but 0 on small screens: for boards sized by their cells.
+ */
+:root { --board-max: 540px; --board-big: 0px; }
+@media (min-width: 900px) {
+  :root { --board-max: max(540px, min(860px, 100dvh - 15rem)); --board-big: var(--board-max); }
+}
 .topbar {
   display: flex; align-items: center; justify-content: space-between;
   padding: calc(0.8rem + env(safe-area-inset-top)) 0 0.8rem;
@@ -198,6 +211,7 @@ h1, h2, .game-card strong, .outcome-text, .status, .turn-card, .watch-big { font
 .code-input { text-transform: uppercase; letter-spacing: 0.3em; text-align: center; font-weight: 700; }
 
 .game-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(160px, 1fr)); gap: 0.8rem; }
+@media (min-width: 900px) { .game-grid { grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: 1rem; } }
 .game-card {
   display: flex; flex-direction: column; gap: 0.3rem; padding: 1.1rem; border-radius: var(--radius);
   background: var(--card); border: 1px solid var(--line); transition: transform 0.15s, border-color 0.15s;
@@ -297,6 +311,10 @@ h1, h2, .game-card strong, .outcome-text, .status, .turn-card, .watch-big { font
 .segmented button.active, .chips button.active { background: var(--lavender); color: var(--ink); }
 
 .game-area { display: flex; flex-direction: column; align-items: center; gap: 0.8rem; }
+/* Card tables keep a phone-like width on a computer: stretched, their cards would float apart. */
+.game-area:has(.sp-board, .bc-table, .rm-table, .sc-table, .bu-table, .kb-table, .dm-board) {
+  max-width: 760px; margin-inline: auto;
+}
 .scoreline { display: flex; gap: 1rem; flex-wrap: wrap; justify-content: center; color: var(--muted); }
 .scoreline .active { color: var(--text); font-weight: 700; }
 .status { font-size: 1.2rem; font-weight: 700; margin: 0; }
@@ -619,6 +637,12 @@ main:has(.reactions) { padding-bottom: 5rem; }
 }
 @media (max-width: 420px) { .room-head .rules-label { display: none; } }
 .rules-row { margin-bottom: 1rem; }
+/* Game page on a computer: the picture and description beside the ways to play. */
+@media (min-width: 900px) {
+  .game-page { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); gap: 2rem; align-items: start; }
+  .game-intro { position: sticky; top: 1rem; }
+  .game-intro .game-hero { max-width: none; margin-top: 0; }
+}
 .rules-modal { width: min(94vw, 560px); max-height: 88dvh; }
 .rules-head { display: flex; align-items: center; justify-content: space-between; gap: 0.5rem; margin-bottom: 0.5rem; }
 /* The X stays in view while scrolling long rules. */
