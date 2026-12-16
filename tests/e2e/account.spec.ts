@@ -1,0 +1,85 @@
+import { expect, test, type Page } from '@playwright/test';
+import { open } from './helpers';
+import { lastMailTo, linkIn } from './mail';
+
+/** A new user name each run, so repeated runs and retries don't clash. */
+const unique = (name: string) => name + Math.random().toString(36).slice(2, 7);
+
+async function register(page: Page, username: string, email: string, password: string) {
+  // Sign-ups are limited per IP: each test comes from its own address.
+  const ip = Array.from({ length: 4 }, () => 1 + Math.floor(Math.random() * 250)).join('.');
+  await page.setExtraHTTPHeaders({ 'x-forwarded-for': ip });
+  await open(page, '/account');
+  await page.getByRole('button', { name: 'Registrati' }).click();
+  await page.locator('#username').fill(username);
+  await page.locator('#email').fill(email);
+  await page.locator('#new-password').fill(password);
+  await page.getByRole('button', { name: 'Crea account' }).click();
+  await expect(page).toHaveURL(/\/games$/); // signed in: on to the games
+}
+
+async function login(page: Page, user: string, password: string) {
+  await open(page, '/account');
+  await page.locator('#login').fill(user);
+  await page.locator('#password').fill(password);
+  await page.getByRole('button', { name: 'Accedi', exact: true }).last().click();
+  await expect(page).toHaveURL(/\/games$/);
+}
+
+test('registration sends a welcome email whose link confirms the address', async ({ page }) => {
+  const carla = unique('carla');
+  await register(page, carla, `${carla}@example.com`, 'password-carla');
+  await open(page, '/account');
+  await expect(page.getByText('Email da confermare')).toBeVisible();
+
+  const mail = await lastMailTo(`${carla}@example.com`);
+  await page.goto(linkIn(mail, '/verify-email'));
+  await expect(page.getByText('Fatto! La tua email è confermata')).toBeVisible();
+  await open(page, '/account');
+  await expect(page.getByText('Email da confermare')).toHaveCount(0);
+});
+
+test('favorites of an account follow it to another device', async ({ page, browser }) => {
+  const dario = unique('dario');
+  await register(page, dario, `${dario}@example.com`, 'password-dario');
+  await open(page, '/games');
+  await page.getByRole('button', { name: 'Aggiungi Tris ai preferiti' }).click();
+  await expect(page.getByRole('button', { name: 'Togli Tris dai preferiti' })).toBeVisible();
+
+  // Still there after a reload, and on another device after logging in.
+  await page.reload();
+  await expect(page.getByRole('button', { name: 'Togli Tris dai preferiti' })).toBeVisible();
+  const other = await (await browser.newContext()).newPage();
+  await login(other, dario, 'password-dario');
+  await open(other, '/games');
+  await expect(other.getByRole('button', { name: 'Togli Tris dai preferiti' })).toBeVisible();
+});
+
+test('a forgotten password is reset through the emailed link', async ({ page, browser }) => {
+  const elena = unique('elena');
+  await register(page, elena, `${elena}@example.com`, 'password-elena');
+
+  const lost = await (await browser.newContext()).newPage();
+  await open(lost, '/account');
+  await lost.getByRole('button', { name: 'Password dimenticata?' }).click();
+  await lost.locator('#forgot-login').fill(`${elena}@example.com`);
+  await lost.getByRole('button', { name: 'Invia il link' }).click();
+  await expect(lost.getByText('Controlla la tua email')).toBeVisible();
+
+  const mail = await lastMailTo(`${elena}@example.com`);
+  await lost.goto(linkIn(mail, '/reset-password'));
+  await lost.locator('#reset-password').fill('nuova-password-elena');
+  await lost.locator('#reset-repeat').fill('nuova-password-elena');
+  await lost.getByRole('button', { name: 'Salva e accedi' }).click();
+  await expect(lost).not.toHaveURL(/reset-password/);
+
+  // The new password works, the old one doesn't.
+  const again = await (await browser.newContext()).newPage();
+  await login(again, elena, 'nuova-password-elena');
+  const old = await (await browser.newContext()).newPage();
+  await open(old, '/account');
+  await old.locator('#login').fill(elena);
+  await old.locator('#password').fill('password-elena');
+  await old.getByRole('button', { name: 'Accedi', exact: true }).last().click();
+  await expect(old.locator('.error')).toBeVisible();
+});
