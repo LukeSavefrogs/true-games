@@ -618,6 +618,7 @@ msgstr "Acquerello"
 #: ../shared/src/games/dama.ts
 #: ../shared/src/games/domino.ts
 #: ../shared/src/games/farkle.ts
+#: ../shared/src/games/fivedice.ts
 #: ../shared/src/games/forza4.ts
 #: ../shared/src/games/hangman.ts
 #: ../shared/src/games/kaboo.ts
@@ -655,6 +656,7 @@ msgstr "Non sei in questa partita"
 #: ../shared/src/games/dama.ts
 #: ../shared/src/games/domino.ts
 #: ../shared/src/games/farkle.ts
+#: ../shared/src/games/fivedice.ts
 #: ../shared/src/games/forza4.ts
 #: ../shared/src/games/hangman.ts
 #: ../shared/src/games/kaboo.ts
@@ -782,6 +784,7 @@ msgstr "Posizione delle navi non valida"
 #: ../shared/src/games/dama.ts
 #: ../shared/src/games/domino.ts
 #: ../shared/src/games/farkle.ts
+#: ../shared/src/games/fivedice.ts
 #: ../shared/src/games/forza4.ts
 #: ../shared/src/games/kaboo.ts
 #: ../shared/src/games/ludo.ts
@@ -1268,6 +1271,26 @@ msgstr "Ogni dado messo da parte deve fare punti"
 #: ../shared/src/games/farkle.ts
 msgid "Per entrare in gioco servono almeno 500 punti in un turno"
 msgstr "Per entrare in gioco servono almeno 500 punti in un turno"
+
+#. js-lingui-explicit-id
+#: ../shared/src/games/fivedice.ts
+msgid "Hai già fatto 3 lanci: scegli una casella"
+msgstr "Hai già fatto 3 lanci: scegli una casella"
+
+#. js-lingui-explicit-id
+#: ../shared/src/games/fivedice.ts
+msgid "Sblocca almeno un dado per lanciare"
+msgstr "Sblocca almeno un dado per lanciare"
+
+#. js-lingui-explicit-id
+#: ../shared/src/games/fivedice.ts
+msgid "Prima lancia i dadi"
+msgstr "Prima lancia i dadi"
+
+#. js-lingui-explicit-id
+#: ../shared/src/games/fivedice.ts
+msgid "Questa casella è già piena"
+msgstr "Questa casella è già piena"
 
 #. js-lingui-explicit-id
 #: ../shared/src/games/forza4.ts
@@ -2844,6 +2867,7 @@ msgstr "Quando tutti chiedono la rivincita, si torna alla stanza per scegliere l
 #: src/games/dama/DamaLocal.tsx
 #: src/games/domino/DominoLocal.tsx
 #: src/games/farkle/FarkleLocal.tsx
+#: src/games/fivedice/FiveDiceTable.tsx
 #: src/games/forza4/Forza4Local.tsx
 #: src/games/kaboo/KabooLocal.tsx
 #: src/games/kaboo/KabooTable.tsx
@@ -4105,6 +4129,7 @@ msgstr "{name} prende"
 #: src/games/briscola/BriscolaTable.tsx
 #: src/games/burraco/BurracoTable.tsx
 #: src/games/farkle/FarkleTable.tsx
+#: src/games/fivedice/FiveDiceTable.tsx
 #: src/games/kaboo/KabooTable.tsx
 #: src/games/ludo/LudoTable.tsx
 #: src/games/oca/OcaTable.tsx
@@ -4391,6 +4416,7 @@ msgid "Il mazzo è finito: smazzata chiusa senza bonus"
 msgstr "Il mazzo è finito: smazzata chiusa senza bonus"
 
 #: src/games/burraco/BurracoTable.tsx
+#: src/games/fivedice/FiveDiceTable.tsx
 #: src/games/rubamazzo/RubamazzoTable.tsx
 #: src/games/snake/SnakeLocal.tsx
 #: src/games/solitaire/SolitaireSolo.tsx
@@ -5326,6 +5352,7 @@ msgid "Singolo 5"
 msgstr "Singolo 5"
 
 #: src/games/farkle/FarkleCombos.tsx
+#: src/games/fivedice/boxes.ts
 #: src/games/index.ts
 msgid "Tris"
 msgstr "Tris"
@@ -5339,6 +5366,7 @@ msgid "1-1-1: {ones}"
 msgstr "1-1-1: {ones}"
 
 #: src/games/farkle/FarkleCombos.tsx
+#: src/games/fivedice/boxes.ts
 msgid "Poker"
 msgstr "Poker"
 
@@ -5367,12 +5395,13 @@ msgid "Combinazioni"
 msgstr "Combinazioni"
 
 #: src/games/farkle/FarkleDice.tsx
-msgid "Dado {n}: messo da parte"
-msgstr "Dado {n}: messo da parte"
-
-#: src/games/farkle/FarkleDice.tsx
+#: src/games/fivedice/FiveDiceDie.tsx
 msgid "Dado {n}"
 msgstr "Dado {n}"
+
+#: src/games/farkle/FarkleDice.tsx
+msgid "Dado {n}: messo da parte"
+msgstr "Dado {n}: messo da parte"
 
 #: src/games/farkle/FarkleLocal.tsx
 msgid "Partita sullo stesso dispositivo"
@@ -5484,6 +5513,7 @@ msgid "Tempo scaduto: {who} perde i punti del turno"
 msgstr "Tempo scaduto: {who} perde i punti del turno"
 
 #: src/games/farkle/FarkleTable.tsx
+#: src/games/fivedice/FiveDiceTable.tsx
 #: src/games/oca/OcaTable.tsx
 msgid "I dadi rotolano…"
 msgstr "I dadi rotolano…"
@@ -5662,6 +5692,209 @@ msgstr "Vinci quando tutte le tessere sono in ordine. Il cronometro parte con la
 #: src/games/fifteen/RulesFifteen.tsx
 msgid "Il tempo migliore e il minor numero di mosse restano salvati su questo dispositivo come record, e la partita in corso si salva da sola: la ritrovi quando torni. È un gioco per un giocatore: le partite non danno punti in classifica, che si guadagnano solo con le missioni."
 msgstr "Il tempo migliore e il minor numero di mosse restano salvati su questo dispositivo come record, e la partita in corso si salva da sola: la ritrovi quando torni. È un gioco per un giocatore: le partite non danno punti in classifica, che si guadagnano solo con le missioni."
+
+#: src/games/fivedice/FiveDiceDie.tsx
+msgid "Dado {n}: bloccato"
+msgstr "Dado {n}: bloccato"
+
+#: src/games/fivedice/FiveDiceDie.tsx
+msgid "BLOCCATO"
+msgstr "BLOCCATO"
+
+#: src/games/fivedice/FiveDiceRules.tsx
+msgid "Somma dei dadi con 1 (qui 3)"
+msgstr "Somma dei dadi con 1 (qui 3)"
+
+#: src/games/fivedice/FiveDiceRules.tsx
+msgid "Somma dei dadi con 4 (qui 12), e così per 2, 3, 5 e 6"
+msgstr "Somma dei dadi con 4 (qui 12), e così per 2, 3, 5 e 6"
+
+#: src/games/fivedice/FiveDiceRules.tsx
+msgid "3 dadi uguali: somma di tutti i dadi (qui 20)"
+msgstr "3 dadi uguali: somma di tutti i dadi (qui 20)"
+
+#: src/games/fivedice/FiveDiceRules.tsx
+msgid "4 dadi uguali: somma di tutti i dadi (qui 14)"
+msgstr "4 dadi uguali: somma di tutti i dadi (qui 14)"
+
+#: src/games/fivedice/FiveDiceRules.tsx
+msgid "3 dadi uguali più altri 2 uguali: {full} punti"
+msgstr "3 dadi uguali più altri 2 uguali: {full} punti"
+
+#: src/games/fivedice/FiveDiceRules.tsx
+msgid "4 numeri in fila: {small} punti"
+msgstr "4 numeri in fila: {small} punti"
+
+#: src/games/fivedice/FiveDiceRules.tsx
+msgid "5 numeri in fila: {large} punti"
+msgstr "5 numeri in fila: {large} punti"
+
+#: src/games/fivedice/FiveDiceRules.tsx
+msgid "5 dadi uguali: {five} punti"
+msgstr "5 dadi uguali: {five} punti"
+
+#: src/games/fivedice/FiveDiceRules.tsx
+msgid "Qualsiasi lancio: somma di tutti i dadi (qui 20)"
+msgstr "Qualsiasi lancio: somma di tutti i dadi (qui 20)"
+
+#: src/games/fivedice/FiveDiceRules.tsx
+msgid "Fare più punti dell'avversario riempiendo tutte le {rounds} caselle della tabella con le migliori combinazioni di 5 dadi."
+msgstr "Fare più punti dell'avversario riempiendo tutte le {rounds} caselle della tabella con le migliori combinazioni di 5 dadi."
+
+#: src/games/fivedice/FiveDiceRules.tsx
+msgid "Si gioca in due, online. A ogni turno hai fino a 3 lanci:"
+msgstr "Si gioca in due, online. A ogni turno hai fino a 3 lanci:"
+
+#: src/games/fivedice/FiveDiceRules.tsx
+msgid "tocca i dadi per il primo lancio;"
+msgstr "tocca i dadi per il primo lancio;"
+
+#: src/games/fivedice/FiveDiceRules.tsx
+msgid "tocca un dado per <0>bloccarlo</0> (o sbloccarlo): resta fermo nei lanci successivi;"
+msgstr "tocca un dado per <0>bloccarlo</0> (o sbloccarlo): resta fermo nei lanci successivi;"
+
+#: src/games/fivedice/FiveDiceRules.tsx
+msgid "tocca il vassoio intorno ai dadi per rilanciare solo quelli liberi."
+msgstr "tocca il vassoio intorno ai dadi per rilanciare solo quelli liberi."
+
+#: src/games/fivedice/FiveDiceRules.tsx
+msgid "Il turno finisce quando tocchi una casella libera della tua colonna: la tabella mostra tra parentesi quanti punti vale ogni casella con i dadi di ora. Se nessuna combinazione va bene devi comunque scegliere una casella, che vale 0 punti."
+msgstr "Il turno finisce quando tocchi una casella libera della tua colonna: la tabella mostra tra parentesi quanti punti vale ogni casella con i dadi di ora. Se nessuna combinazione va bene devi comunque scegliere una casella, che vale 0 punti."
+
+#: src/games/fivedice/FiveDiceRules.tsx
+msgid "Le caselle"
+msgstr "Le caselle"
+
+#: src/games/fivedice/FiveDiceRules.tsx
+msgid "Bonus: se le caselle da Assi a Sei arrivano insieme ad almeno {upperTarget} punti, guadagni altri {upperBonus} punti."
+msgstr "Bonus: se le caselle da Assi a Sei arrivano insieme ad almeno {upperTarget} punti, guadagni altri {upperBonus} punti."
+
+#: src/games/fivedice/FiveDiceRules.tsx
+msgid "Ogni altro 5 Dice, dopo averne già segnato uno da {five} punti, vale {extraFive} punti in più, in qualunque casella lo segni."
+msgstr "Ogni altro 5 Dice, dopo averne già segnato uno da {five} punti, vale {extraFive} punti in più, in qualunque casella lo segni."
+
+#: src/games/fivedice/FiveDiceRules.tsx
+msgid "Dopo {rounds} turni a testa, quando la tabella è piena, vince chi ha il totale più alto. A pari punti è parità."
+msgstr "Dopo {rounds} turni a testa, quando la tabella è piena, vince chi ha il totale più alto. A pari punti è parità."
+
+#: src/games/fivedice/FiveDiceTable.tsx
+#: src/games/oca/OcaTable.tsx
+msgid "Tocca i dadi per lanciarli"
+msgstr "Tocca i dadi per lanciarli"
+
+#: src/games/fivedice/FiveDiceTable.tsx
+msgid "Lanci finiti: tocca una casella per segnare i punti"
+msgstr "Lanci finiti: tocca una casella per segnare i punti"
+
+#: src/games/fivedice/FiveDiceTable.tsx
+msgid "Sblocca un dado per lanciare, oppure tocca una casella"
+msgstr "Sblocca un dado per lanciare, oppure tocca una casella"
+
+#: src/games/fivedice/FiveDiceTable.tsx
+msgid "Tocca i dadi per bloccarli, il vassoio per rilanciare gli altri (lanci rimasti: {n})"
+msgstr "Tocca i dadi per bloccarli, il vassoio per rilanciare gli altri (lanci rimasti: {n})"
+
+#: src/games/fivedice/FiveDiceTable.tsx
+msgid "Libera"
+msgstr "Libera"
+
+#: src/games/fivedice/FiveDiceTable.tsx
+msgid "Segna {points} punti in {name}"
+msgstr "Segna {points} punti in {name}"
+
+#: src/games/fivedice/FiveDiceTable.tsx
+msgid "Punteggio: {total}"
+msgstr "Punteggio: {total}"
+
+#: src/games/fivedice/FiveDiceTable.tsx
+msgid "Turno"
+msgstr "Turno"
+
+#: src/games/fivedice/FiveDiceTable.tsx
+msgid "{round} / {rounds}"
+msgstr "{round} / {rounds}"
+
+#: src/games/fivedice/FiveDiceTable.tsx
+msgid "Lanci: {rolls} di {max}"
+msgstr "Lanci: {rolls} di {max}"
+
+#: src/games/fivedice/FiveDiceTable.tsx
+msgid "Combinazione"
+msgstr "Combinazione"
+
+#: src/games/fivedice/FiveDiceTable.tsx
+msgid "Bonus (+{bonus})"
+msgstr "Bonus (+{bonus})"
+
+#: src/games/fivedice/FiveDiceTable.tsx
+msgid "Altri 5 Dice (+{extra})"
+msgstr "Altri 5 Dice (+{extra})"
+
+#: src/games/fivedice/FiveDiceTable.tsx
+msgid "TOTALE"
+msgstr "TOTALE"
+
+#: src/games/fivedice/FiveDiceTable.tsx
+msgid "Un altro 5 Dice: +{extra} punti, in qualunque casella lo segni"
+msgstr "Un altro 5 Dice: +{extra} punti, in qualunque casella lo segni"
+
+#: src/games/fivedice/FiveDiceTable.tsx
+#: src/games/oca/OcaTable.tsx
+msgid "Lancia i dadi"
+msgstr "Lancia i dadi"
+
+#: src/games/fivedice/FiveDiceTable.tsx
+msgid "Rilancia i dadi non bloccati"
+msgstr "Rilancia i dadi non bloccati"
+
+#: src/games/fivedice/FiveDiceTable.tsx
+#: src/games/index.ts
+msgid "5 Dice"
+msgstr "5 Dice"
+
+#: src/games/fivedice/boxes.ts
+msgid "Assi (1)"
+msgstr "Assi (1)"
+
+#: src/games/fivedice/boxes.ts
+msgid "Due (2)"
+msgstr "Due (2)"
+
+#: src/games/fivedice/boxes.ts
+msgid "Tre (3)"
+msgstr "Tre (3)"
+
+#: src/games/fivedice/boxes.ts
+msgid "Quattro (4)"
+msgstr "Quattro (4)"
+
+#: src/games/fivedice/boxes.ts
+msgid "Cinque (5)"
+msgstr "Cinque (5)"
+
+#: src/games/fivedice/boxes.ts
+msgid "Sei (6)"
+msgstr "Sei (6)"
+
+#: src/games/fivedice/boxes.ts
+msgid "Full (25)"
+msgstr "Full (25)"
+
+#: src/games/fivedice/boxes.ts
+msgid "Scala minima (30)"
+msgstr "Scala minima (30)"
+
+#: src/games/fivedice/boxes.ts
+msgid "Scala massima (40)"
+msgstr "Scala massima (40)"
+
+#: src/games/fivedice/boxes.ts
+msgid "5 Dice (50)"
+msgstr "5 Dice (50)"
+
+#: src/games/fivedice/boxes.ts
+msgid "Chance"
+msgstr "Chance"
 
 #: src/games/forza4/Forza4Board.tsx
 #: src/games/scartino/ScartinoCard.tsx
@@ -6100,6 +6333,14 @@ msgstr "Farkle"
 #: src/games/index.ts
 msgid "Lancia sei dadi, metti da parte i punti e sappi quando fermarti."
 msgstr "Lancia sei dadi, metti da parte i punti e sappi quando fermarti."
+
+#: src/games/index.ts
+msgid "Cinque dadi, tre lanci e tredici caselle: sfida online chi fa più punti."
+msgstr "Cinque dadi, tre lanci e tredici caselle: sfida online chi fa più punti."
+
+#: src/games/index.ts
+msgid "2 giocatori, solo online"
+msgstr "2 giocatori, solo online"
 
 #: src/games/index.ts
 msgid "Solitario Sfida"
@@ -6973,16 +7214,8 @@ msgid "Turni da saltare"
 msgstr "Turni da saltare"
 
 #: src/games/oca/OcaTable.tsx
-msgid "Lancia i dadi"
-msgstr "Lancia i dadi"
-
-#: src/games/oca/OcaTable.tsx
 msgid "Dadi: {a} e {b}"
 msgstr "Dadi: {a} e {b}"
-
-#: src/games/oca/OcaTable.tsx
-msgid "Tocca i dadi per lanciarli"
-msgstr "Tocca i dadi per lanciarli"
 
 #: src/games/rps/RpsRules.tsx
 msgid "Battere l'avversario scegliendo il simbolo giusto, round dopo round."
