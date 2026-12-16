@@ -17,8 +17,6 @@ Every game has its **Rules**, before the game and during it.
 - **On the same device**: two players take turns on one screen.
 - **Alone**: single-player games such as Snake, Sudoku, 2048 and Gioco del 15.
 
-Some games, such as 5 Dice, are played online only.
-
 Only one single-player game can stay unfinished. If you start another game, the app asks first, then closes the unfinished one as lost.
 
 During an online game, leaving stops the game for everyone, so the app asks you to confirm. You can still open other pages: a banner takes you back to your game.

@@ -26,7 +26,6 @@ The `TurnBasedGame` interface covers all of these. Look at the example game to s
 | Real time | `realtime: true`; the server moves the game forward with `deadline`/`expire` | Air Hockey |
 | Teams | `teams` returns each seat's team | Briscola, Scopa |
 | Options | `options`: yes/no or a choice of values | most games |
-| Online only | `localModes: []` in `client/src/games/index.ts`: the game page hides **Play offline** | 5 Dice |
 
 Show the time left with `TimerChip` and `useCountdown` (`client/src/components/TimerChip.tsx`). A game can add a **Details** button to the end screen with `useEndDetails` (`client/src/components/endDetails.ts`), e.g. for the points of the last hand.
 
