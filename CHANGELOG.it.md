@@ -9,6 +9,8 @@ e questo progetto segue il [Versionamento Semantico](https://semver.org/lang/it/
 
 ## [Unreleased]
 
+## [0.7.0] - 2026-12-16
+
 ### Aggiunto
 
 - **5 Dice**: nuovo gioco di dadi da 2 a 4 giocatori, online o contro
@@ -28,12 +30,9 @@ e questo progetto segue il [Versionamento Semantico](https://semver.org/lang/it/
   bagliore quando tocca a te. Nel turno altrui i dadi sono sempre sbiaditi.
 - **Avvio più veloce**: il sito si apre prima, perché ogni gioco si
   scarica solo quando lo apri.
-- **Schermi del computer**: il catalogo, le pagine dei giochi e i tavoli
-  usano più spazio dello schermo. Il catalogo mostra più giochi per riga,
-  la pagina di un gioco mette l'immagine accanto ai modi di giocare e i
-  tavoli (Scacchi, Dama Italiana, Linea 4, Sudoku, Colpo d'occhio e altri)
-  crescono con l'altezza della finestra. Tavoli di carte, moduli e
-  telefoni restano come prima.
+- **Schermi del computer**: il catalogo mostra più giochi per riga, la
+  pagina di un gioco mette l'immagine accanto ai modi di giocare e i
+  tavoli (Scacchi, Linea 4, Sudoku e altri) crescono con la finestra.
 - **Nomi dei giochi**: Forza Quattro ora si chiama Linea 4, Memory ora è
   Colpo d'occhio e Kaboo ora è Change! Regole, record e missioni restano
   gli stessi.
@@ -362,7 +361,8 @@ e questo progetto segue il [Versionamento Semantico](https://semver.org/lang/it/
 - **Rubamazzo**: il layout non salta più quando la mano o il tavolo si
   svuotano.
 
-[unreleased]: https://github.com/LukeSavefrogs/true-games/compare/v0.6.0...HEAD
+[unreleased]: https://github.com/LukeSavefrogs/true-games/compare/v0.7.0...HEAD
+[0.7.0]: https://github.com/LukeSavefrogs/true-games/compare/v0.6.0...v0.7.0
 [0.6.0]: https://github.com/LukeSavefrogs/true-games/compare/v0.5.0...v0.6.0
 [0.5.0]: https://github.com/LukeSavefrogs/true-games/compare/v0.4.1...v0.5.0
 [0.4.1]: https://github.com/LukeSavefrogs/true-games/compare/v0.4.0...v0.4.1

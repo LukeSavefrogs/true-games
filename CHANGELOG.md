@@ -9,6 +9,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [0.7.0] - 2026-12-16
+
 ### Added
 
 - **5 Dice**: new dice game for 2–4 players, online or against the
@@ -28,11 +30,9 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   turn" glow. Someone else's turn always fades the dice.
 - **Faster start**: the site opens sooner, because each game downloads
   only when you open it.
-- **Computer screens**: the game catalogue, game pages and tables use more
-  of the screen. The catalogue shows more games per row, a game's page
-  puts the picture beside the ways to play, and boards (Chess, Italian
-  Checkers, Line 4, Sudoku, At a Glance and others) grow with the
-  window's height. Card tables, forms and phones look as before.
+- **Computer screens**: the catalogue shows more games per row, a game's
+  page puts the picture beside the ways to play and boards (Chess, Line 4,
+  Sudoku and others) grow with the window. Phones look as before.
 - **Game names**: Four in a Row is now called Line 4, Memory is now At a
   Glance and Kaboo is now Change! Rules, records and missions stay the
   same.
@@ -339,7 +339,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - **Rubamazzo**: the layout no longer jumps when the hand or table
   empties.
 
-[unreleased]: https://github.com/LukeSavefrogs/true-games/compare/v0.6.0...HEAD
+[unreleased]: https://github.com/LukeSavefrogs/true-games/compare/v0.7.0...HEAD
+[0.7.0]: https://github.com/LukeSavefrogs/true-games/compare/v0.6.0...v0.7.0
 [0.6.0]: https://github.com/LukeSavefrogs/true-games/compare/v0.5.0...v0.6.0
 [0.5.0]: https://github.com/LukeSavefrogs/true-games/compare/v0.4.1...v0.5.0
 [0.4.1]: https://github.com/LukeSavefrogs/true-games/compare/v0.4.0...v0.4.1

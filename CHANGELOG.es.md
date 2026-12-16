@@ -9,6 +9,8 @@ y este proyecto sigue el [Versionado Semántico](https://semver.org/lang/es/spec
 
 ## [Unreleased]
 
+## [0.7.0] - 2026-12-16
+
 ### Añadido
 
 - **5 Dice**: nuevo juego de dados de 2 a 4 jugadores, online o contra
@@ -28,12 +30,9 @@ y este proyecto sigue el [Versionado Semántico](https://semver.org/lang/es/spec
   cuando te toca. En el turno de otro los dados siempre se ven apagados.
 - **Inicio más rápido**: el sitio se abre antes, porque cada juego se
   descarga solo cuando lo abres.
-- **Pantallas de ordenador**: el catálogo, las páginas de los juegos y los
-  tableros aprovechan más la pantalla. El catálogo muestra más juegos por
-  fila, la página de un juego pone la imagen junto a las formas de jugar y
-  los tableros (Ajedrez, Damas italianas, Línea 4, Sudoku, De un vistazo y
-  otros) crecen con la altura de la ventana. Las mesas de cartas, los
-  formularios y los móviles se ven como antes.
+- **Pantallas de ordenador**: el catálogo muestra más juegos por fila, la
+  página de un juego pone la imagen junto a las formas de jugar y los
+  tableros (Ajedrez, Línea 4, Sudoku y otros) crecen con la ventana.
 - **Nombres de los juegos**: Cuatro en Raya ahora se llama Línea 4,
   Memory ahora es De un vistazo y Kaboo ahora es Change! Las reglas, los
   récords y las misiones no cambian.
@@ -370,7 +369,8 @@ y este proyecto sigue el [Versionado Semántico](https://semver.org/lang/es/spec
 - **Scopa**: sus cartas ya no usan los estilos de las cartas de Scartino.
 - **Rubamazzo**: el diseño ya no salta cuando la mano o la mesa se vacían.
 
-[unreleased]: https://github.com/LukeSavefrogs/true-games/compare/v0.6.0...HEAD
+[unreleased]: https://github.com/LukeSavefrogs/true-games/compare/v0.7.0...HEAD
+[0.7.0]: https://github.com/LukeSavefrogs/true-games/compare/v0.6.0...v0.7.0
 [0.6.0]: https://github.com/LukeSavefrogs/true-games/compare/v0.5.0...v0.6.0
 [0.5.0]: https://github.com/LukeSavefrogs/true-games/compare/v0.4.1...v0.5.0
 [0.4.1]: https://github.com/LukeSavefrogs/true-games/compare/v0.4.0...v0.4.1
