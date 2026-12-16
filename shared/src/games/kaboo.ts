@@ -370,7 +370,7 @@ export const kaboo: TurnBasedGame<KabooState, KabooMove> = {
 
       case 'snap':
         if (s.phase !== 'play') return fail(msg('Aspetta che inizi il gioco'));
-        if (s.caller === me) return fail(msg('Hai chiamato Kaboo: le tue carte sono bloccate'));
+        if (s.caller === me) return fail(msg('Hai chiamato «Change!»: le tue carte sono bloccate'));
         if (!s.snapOpen) return fail(msg('Troppo tardi per lo scarto rapido'));
         if (!isIndex(m.slot, mine.length) || !mine[m.slot]) return fail(msg('Carta non valida'));
         return { ok: true, move: { type: 'snap', slot: m.slot } };
@@ -394,8 +394,8 @@ export const kaboo: TurnBasedGame<KabooState, KabooMove> = {
         return { ok: true, move: { type: 'take' } };
 
       case 'kaboo':
-        if (!idle) return fail(msg('Puoi chiamare Kaboo solo al posto di pescare'));
-        if (s.caller !== null) return fail(msg('Kaboo è già stato chiamato'));
+        if (!idle) return fail(msg('Puoi chiamare «Change!» solo al posto di pescare'));
+        if (s.caller !== null) return fail(msg('«Change!» è già stato chiamato'));
         return { ok: true, move: { type: 'kaboo' } };
 
       case 'swap':
@@ -426,7 +426,7 @@ export const kaboo: TurnBasedGame<KabooState, KabooMove> = {
         const a = cardAt(s, m.a);
         const b = cardAt(s, m.b);
         if (!a || !b || (a.owner === b.owner && a.slot === b.slot)) return fail(msg('Scegli due carte diverse'));
-        if (a.owner === s.caller || b.owner === s.caller) return fail(msg('Le carte di chi ha chiamato Kaboo sono bloccate'));
+        if (a.owner === s.caller || b.owner === s.caller) return fail(msg('Le carte di chi ha chiamato «Change!» sono bloccate'));
         return { ok: true, move: { type: 'exchange', a, b } };
       }
     }

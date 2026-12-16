@@ -186,7 +186,7 @@ describe('kaboo powers', () => {
     let s = apply(apply(playing({ deck: [c(11)], caller: 2 }), { type: 'draw' }), { type: 'discard' });
     expect(s.power).toBe('swap');
     expect(error(s, { type: 'exchange', a: { owner: 0, slot: 0 }, b: { owner: 2, slot: 0 } }, 'a')).toBe(
-      'Le carte di chi ha chiamato Kaboo sono bloccate',
+      'Le carte di chi ha chiamato «Change!» sono bloccate',
     );
     expect(error(s, { type: 'exchange', a: { owner: 0, slot: 0 }, b: { owner: 0, slot: 0 } }, 'a')).toBe('Scegli due carte diverse');
     const [mine, theirs] = [s.slots[0][0], s.slots[1][3]];
@@ -302,8 +302,8 @@ describe('kaboo call and scoring', () => {
   it('after Kaboo the others play one turn, then the lowest total wins', () => {
     let s = apply(playing(), { type: 'kaboo' });
     expect(s.caller).toBe(0);
-    expect(error(s, { type: 'kaboo' }, 'b')).toBe('Kaboo è già stato chiamato');
-    expect(error(s, { type: 'snap', slot: 0 }, 'a')).toBe('Hai chiamato Kaboo: le tue carte sono bloccate');
+    expect(error(s, { type: 'kaboo' }, 'b')).toBe('«Change!» è già stato chiamato');
+    expect(error(s, { type: 'snap', slot: 0 }, 'a')).toBe('Hai chiamato «Change!»: le tue carte sono bloccate');
     s = apply(apply(s, { type: 'draw' }), { type: 'discard' });
     expect(kaboo.result(s)).toBeNull();
     s = apply(apply(s, { type: 'draw' }), { type: 'discard' });
