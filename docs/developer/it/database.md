@@ -22,11 +22,13 @@ Le tabelle sono descritte due volte, e i due file devono coincidere: `server/src
    docker compose run --rm deps npm run db:generate -w server -- add_player_avatar
    ```
 
-3. Controlla l'SQL e fai il commit di schema, migrazioni e file `meta/` insieme.
+3. Controlla l'SQL e fai il commit di schema, migrazioni e file `meta/` insieme. I file delle migrazioni hanno come nome l'ora di creazione (UTC), es. `20261216131220_add_push_off.sql`.
 
 Il server applica le nuove migrazioni all'avvio. Per aggiornare un database senza avviare il server, lancia `npm run db:migrate -w server`. Il typecheck fallisce se i due schemi sono diversi o manca una migrazione.
 
 Non modificare mai una migrazione già su `main`. Per annullare qualcosa, cambia lo schema e generane una nuova.
+
+Se su `main` è arrivata una nuova migrazione mentre la tua PR era aperta, un test fallisce (`server/src/migrations.test.ts`): le migrazioni devono restare in ordine, altrimenti in produzione il server ne salta una. Fai il merge di `main`, prendi la sua cartella `server/drizzle/`, cancella la tua migrazione e generala di nuovo.
 
 ## Copiare i dati
 
