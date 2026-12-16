@@ -24,9 +24,8 @@ import { useCountdown } from '../../components/TimerChip';
 import { listNames, tr } from '../../i18n';
 import { CardBack, CardFace, cardName } from './BurracoCard';
 import { handSlot, useCardDrag, type DropTarget } from './drag';
+import { BURRACO } from '../../components/cards/timing';
 
-/** How long the card drawn from the deck stays in the middle of the table. */
-const BURRACO_REVEAL_MS = 2000;
 import { arrangeHand, moveCards } from './hand';
 import './burraco.css';
 
@@ -114,7 +113,7 @@ export function BurracoTable({ view: v, name, canAct, you, onMove, error, tick }
         { duration: 450, easing: 'cubic-bezier(0.3, 0.7, 0.3, 1)' },
       );
     };
-    const timer = setTimeout(finish, BURRACO_REVEAL_MS);
+    const timer = setTimeout(finish, BURRACO.drawnCardRevealMs);
     // The first touch anywhere sends the card to the hand, so the turn timer is never wasted.
     addEventListener('pointerdown', finish, { capture: true });
     return () => {
@@ -378,7 +377,7 @@ export function BurracoTable({ view: v, name, canAct, you, onMove, error, tick }
     if (!l || !('seat' in l) || l.seat === me) return [];
     if (l.kind === 'draw') return [{ like: '[data-spot="deck"] .kb-card', from: 'deck', to: seatSpot(l.seat) }];
     if (l.kind === 'pozzetto' || (l.kind === 'discard' && l.pozzetto)) {
-      return [{ like: '[data-spot="deck"] .kb-card', from: 'pozzetti', to: seatSpot(l.seat), delay: 200 }];
+      return [{ like: '[data-spot="deck"] .kb-card', from: 'pozzetti', to: seatSpot(l.seat), delay: BURRACO.pozzettoFlightDelayMs }];
     }
     return [];
   };

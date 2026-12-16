@@ -31,7 +31,7 @@
   position: fixed; left: 50%; top: 45%; z-index: 25; transform: translate(-50%, -50%); pointer-events: none;
   display: flex; flex-direction: column; align-items: center; gap: 0.5rem; padding: 0.9rem 1.2rem 0.8rem;
   border-radius: 16px; background: color-mix(in srgb, var(--card) 92%, transparent); box-shadow: 0 12px 40px rgb(45 40 67 / 0.35);
-  --card-w: 96px; animation: bu-reveal-in 0.3s ease-out;
+  --card-w: 96px; animation: bu-reveal-in var(--burraco-reveal) ease-out;
 }
 .bu-reveal .kb-card { box-shadow: 0 0 0 3px var(--accent), 0 6px 16px rgb(45 40 67 / 0.3); }
 .bu-reveal-label { font-size: 0.8rem; font-weight: 800; color: var(--accent); text-transform: uppercase; letter-spacing: 0.04em; }
@@ -92,7 +92,7 @@ button.bu-meld { cursor: pointer; border-color: var(--text); animation: kb-nudge
 .bu-hand { display: flex; flex-wrap: wrap; justify-content: center; row-gap: 0.4rem; padding-top: 10px; max-width: 100%; }
 .bu-card {
   padding: 0; border: 0; background: none; border-radius: calc(var(--card-w) * 0.12);
-  margin-left: calc(var(--card-w) * -0.42); transition: transform 0.15s;
+  margin-left: calc(var(--card-w) * -0.42); transition: transform var(--card-hover);
 }
 .bu-card:first-child { margin-left: 0; }
 .bu-card { touch-action: none; cursor: grab; -webkit-user-select: none; user-select: none; }

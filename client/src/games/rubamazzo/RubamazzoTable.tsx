@@ -2,7 +2,7 @@ import { t, ph, plural } from '@lingui/core/macro';
 import { rubamazzoOptions, rubamazzoViewBoard, rubamazzoViewWinners, type Card, type PlayerId, type RubamazzoMove, type RubamazzoView } from '@veroplay/shared';
 import { HandGrab, PartyPopper } from 'lucide-react';
 import { useEffect, useLayoutEffect, useRef, useState, type ReactNode } from 'react';
-import { useTurnGap } from '../../components/cards/turnGap';
+import { useTurnGap } from '../../components/cards/useTurnGap';
 import { CardMotion } from '../../components/cards/CardMotion';
 import { TurnBanner } from '../../components/TurnBanner';
 import { MatchBar, MatchDialog, type MatchSide } from '../../components/cards/match';

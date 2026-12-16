@@ -11,15 +11,7 @@ import { GameOptionsForm } from '../../components/GameOptionsForm';
 import { tr } from '../../i18n';
 import { COLOR_NAMES, ColorShape } from './ScartinoCard';
 import { ScartinoTable, seatColor } from './ScartinoTable';
-import { CPU_DELAY_MS } from '../../components/cards/turnGap';
-
-const CPU_DELAY = CPU_DELAY_MS;
-/** With the twin card rule the CPU waits longer: there is time to respond. */
-const CPU_DELAY_TWIN = CPU_DELAY_MS + 500;
-/** How long a CPU waits before playing a twin. */
-const CPU_TWIN_DELAY = 800;
-/** How long a CPU waits before catching someone who didn't say Scartino!. */
-const CPU_CATCH_DELAY = 2200;
+import { CPU_DELAY_MS, SCARTINO } from '../../components/cards/timing';
 
 export function ScartinoLocal({ mode }: { mode: LocalMode }) {
   const vsCpu = mode === 'cpu';
@@ -99,7 +91,7 @@ function ScartinoLocalGame({ ids, vsCpu, options, onChange }: GameProps) {
   // CPU turn.
   useEffect(() => {
     if (!vsCpu || !current || !isCpu(current)) return;
-    const delay = state.rules.twinCard ? CPU_DELAY_TWIN : CPU_DELAY;
+    const delay = state.rules.twinCard ? SCARTINO.cpuMoveWithTwinRuleMs : CPU_DELAY_MS;
     const timer = setTimeout(() => play(scartinoCpuMove(scartinoView(state, current)), current), delay);
     return () => clearTimeout(timer);
   }, [state, current, vsCpu]);
@@ -112,7 +104,7 @@ function ScartinoLocalGame({ ids, vsCpu, options, onChange }: GameProps) {
     const timer = setTimeout(() => {
       const move = scartinoCpuTwin(scartinoView(state, cpu));
       if (move) play(move, cpu);
-    }, CPU_TWIN_DELAY);
+    }, SCARTINO.cpuPlayTwinMs);
     return () => clearTimeout(timer);
   }, [state, vsCpu]);
 
@@ -128,7 +120,7 @@ function ScartinoLocalGame({ ids, vsCpu, options, onChange }: GameProps) {
       const cpu = cpus[Math.floor(Math.random() * cpus.length)];
       const target = scartinoCatchable(scartinoView(s, cpu));
       if (target !== null) play({ type: 'catch', target }, cpu);
-    }, CPU_CATCH_DELAY);
+    }, SCARTINO.cpuCatchMissedCallMs);
     return () => clearTimeout(timer);
   }, [youExposed]);
 

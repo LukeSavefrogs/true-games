@@ -3,7 +3,8 @@ import { t, ph, plural, msg } from '@lingui/core/macro';
 import { scartinoCanDraw, scartinoPlayable, scartinoTwins, type PlayerId, type ScartinoCard, type ScartinoMove, type ScartinoView } from '@veroplay/shared';
 import { ChevronLeft, ChevronRight, Copy, Hand, Layers, Megaphone, PartyPopper, RotateCcw, RotateCw } from 'lucide-react';
 import { useState, type ReactNode } from 'react';
-import { useTurnGap } from '../../components/cards/turnGap';
+import { SCARTINO } from '../../components/cards/timing';
+import { useTurnGap } from '../../components/cards/useTurnGap';
 import { CardMotion, type ExtraFlight } from '../../components/cards/CardMotion';
 import { TurnBanner } from '../../components/TurnBanner';
 import { tr } from '../../i18n';
@@ -136,7 +137,7 @@ export function ScartinoTable({ view: v, name, canAct, you, onMove }: Props) {
       : l?.kind === 'play' && l.victim !== undefined && l.drew ? [[l.victim, l.drew]]
       : [];
     return drew.flatMap(([p, n]): ExtraFlight[] =>
-      p === me ? [] : Array.from({ length: Math.min(n, 8) }, (_, k) => ({ like: '[data-spot="deck"] .sc-card', from: 'deck', to: `seat-${p}`, delay: k * 90 })),
+      p === me ? [] : Array.from({ length: Math.min(n, 8) }, (_, k) => ({ like: '[data-spot="deck"] .sc-card', from: 'deck', to: `seat-${p}`, delay: k * SCARTINO.drawStaggerMs })),
     );
   };
   const mid = (hand.length - 1) / 2;

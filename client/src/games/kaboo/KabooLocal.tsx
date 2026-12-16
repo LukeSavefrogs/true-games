@@ -15,7 +15,7 @@ import {
   type PlayerId,
 } from '@veroplay/shared';
 import { useEffect, useMemo } from 'react';
-import { TURN_GAP_MS } from './KabooFlights';
+import { KABOO } from '../../components/cards/timing';
 import type { LocalMode } from '..';
 import { SaveScope, useCountOnce, useSaved } from '../saveLocal';
 import { LocalEnd } from '../../components/EndScreen';
@@ -25,11 +25,6 @@ import { KabooTable } from './KabooTable';
 import { SetupButton } from '../../marathon/SetupButton';
 
 const LEVELS: Record<KabooLevel, MessageDescriptor> = { facile: msg`Facile`, medio: msg`Medio`, difficile: msg`Difficile` };
-/** How long a CPU thinks before a move. */
-const CPU_DELAY = 1500;
-const CPU_LOOK_DELAY = 500;
-/** How quick a CPU is at a quick discard, by level. */
-const SNAP_DELAY: Record<KabooLevel, number> = { facile: 1300, medio: 1000, difficile: 700 };
 
 /** Training against 1–3 computer players: no points awarded. */
 export function KabooLocal(_: { mode: LocalMode }) {
@@ -122,7 +117,7 @@ function KabooCpuGame({ ids, level, options, onChange }: GameProps) {
   useEffect(() => {
     const cpu = state.players.find((id) => isCpu(id) && kabooCpuLook(state, id));
     if (!cpu) return;
-    const timer = setTimeout(() => play(kabooCpuLook(state, cpu)!, cpu), CPU_LOOK_DELAY);
+    const timer = setTimeout(() => play(kabooCpuLook(state, cpu)!, cpu), KABOO.cpuPeekStartMs);
     return () => clearTimeout(timer);
   }, [state]);
 
@@ -131,7 +126,7 @@ function KabooCpuGame({ ids, level, options, onChange }: GameProps) {
     if (!current || !isCpu(current)) return;
     // The first move of a turn waits for the previous turn's cards to settle.
     const start = state.drawn === null && state.power === null;
-    const timer = setTimeout(() => play(kabooCpuMove(state, current, level), current), start ? TURN_GAP_MS : CPU_DELAY);
+    const timer = setTimeout(() => play(kabooCpuMove(state, current, level), current), start ? KABOO.turnGapMs : KABOO.cpuMs);
     return () => clearTimeout(timer);
   }, [state, current, level]);
 
@@ -144,7 +139,7 @@ function KabooCpuGame({ ids, level, options, onChange }: GameProps) {
     });
     if (!snaps.length) return;
     const { id, move } = snaps[Math.floor(Math.random() * snaps.length)];
-    const timer = setTimeout(() => play(move, id), SNAP_DELAY[level]);
+    const timer = setTimeout(() => play(move, id), KABOO.cpuQuickDiscardMs[level]);
     return () => clearTimeout(timer);
   }, [state, level]);
 

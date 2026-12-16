@@ -82,10 +82,10 @@ svg.kb-pip { width: calc(var(--card-w) * 0.42); height: auto; fill: currentColor
 .kb-player.me { --card-w: 64px; }
 .kb-grid { display: grid; grid-template-rows: auto auto; grid-template-columns: repeat(var(--cols), auto); grid-auto-flow: column; gap: 0.35rem; }
 .kb-slot { display: inline-grid; padding: 0; border: 0; background: none; border-radius: calc(var(--card-w) * 0.12); }
-button.kb-slot { cursor: pointer; outline: 3px solid var(--text); outline-offset: 1px; transition: transform 0.15s; }
+button.kb-slot { cursor: pointer; outline: 3px solid var(--text); outline-offset: 1px; transition: transform var(--card-hover); }
 button.kb-slot:hover, button.kb-slot:focus-visible { transform: translateY(-3px); }
 button.kb-slot.picked { outline-color: var(--gold); transform: translateY(-5px); }
-.kb-flash { animation: kb-flip 0.35s ease-out; box-shadow: 0 0 0 3px var(--gold); }
+.kb-flash { animation: kb-flip var(--card-land) ease-out; box-shadow: 0 0 0 3px var(--gold); }
 
 .kb-center { display: flex; align-items: flex-end; justify-content: center; gap: 1rem; --card-w: 60px; }
 .kb-pile, .kb-held { display: flex; flex-direction: column; align-items: center; gap: 0.3rem; }
@@ -94,7 +94,7 @@ button.kb-slot.picked { outline-color: var(--gold); transform: translateY(-5px);
 .kb-pile:not(:disabled) .kb-card, .kb-pile:not(:disabled) .kb-empty.target { outline: 3px solid var(--text); outline-offset: 2px; animation: kb-nudge 1.4s ease-in-out infinite; }
 .kb-held .kb-card { outline: 3px solid var(--seat); outline-offset: 2px; transform: rotate(4deg); }
 .kb-label { font-size: 0.78rem; color: var(--muted); }
-.kb-landed { animation: kb-land 0.35s ease-out; }
+.kb-landed { animation: kb-land var(--card-land) ease-out; }
 .kb-card.snap { box-shadow: 0 0 0 4px color-mix(in srgb, var(--gold) 55%, transparent); }
 
 .kb-note { min-height: 1.3em; margin: 0; color: var(--muted); justify-content: center; text-align: center; }
@@ -118,7 +118,7 @@ button.kb-slot.picked { outline-color: var(--gold); transform: translateY(-5px);
 .kb-shout span {
   font-family: 'Shantell Sans', system-ui, sans-serif; font-size: clamp(3rem, 16vw, 7rem); font-weight: 900; color: var(--ink);
   padding: 0.2em 0.6em; border-radius: 0.4em; background: linear-gradient(135deg, #f9e39a, #f6c08f 55%, var(--rose));
-  box-shadow: 0 10px 30px rgb(45 40 67 / 0.35); animation: kb-shout 1.8s ease-out both;
+  box-shadow: 0 10px 30px rgb(45 40 67 / 0.35); animation: kb-shout var(--kaboo-shout) ease-out both;
 }
 
 /* Moves: cards flying between deck, discards, hand and grids */
@@ -129,7 +129,7 @@ button.kb-slot.picked { outline-color: var(--gold); transform: translateY(-5px);
 .kb-slot.kb-hidden, .kb-empty.kb-hidden, .kb-pile.kb-hidden .kb-card, .kb-held.kb-hidden .kb-card { visibility: hidden; }
 .kb-held.empty .kb-card { visibility: hidden; }
 .kb-slot { position: relative; }
-.kb-slot.kb-touch { animation: kb-touch 2.6s ease-out; border-radius: calc(var(--card-w) * 0.12); }
+.kb-slot.kb-touch { animation: kb-touch var(--kaboo-touched) ease-out; border-radius: calc(var(--card-w) * 0.12); }
 .kb-eye {
   position: absolute; top: -9px; right: -9px; padding: 3px; border-radius: 50%;
   background: var(--touch, var(--accent)); color: #fff; box-shadow: 0 2px 4px rgb(45 40 67 / 0.3);

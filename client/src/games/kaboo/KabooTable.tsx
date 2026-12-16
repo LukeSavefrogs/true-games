@@ -16,15 +16,13 @@ import { TurnBanner } from '../../components/TurnBanner';
 import { listNames, tr } from '../../i18n';
 import { useCountdown } from '../../components/TimerChip';
 import { CardBack, CardFace, cardName } from './KabooCard';
-import { Flights, slotKey, TURN_GAP_MS, useFlights } from './KabooFlights';
+import { KABOO } from '../../components/cards/timing';
+import { Flights, slotKey, useFlights } from './KabooFlights';
 
 /** Color of each seat at the table. */
 const SEAT_COLORS = ['var(--x)', 'var(--o)', 'var(--ok)', 'var(--gold)'];
 export const seatColor = (i: number) => SEAT_COLORS[i % SEAT_COLORS.length];
 
-/** How long a card looked at (or shown by a wrong quick discard) stays face up. */
-const FLASH_MS = 2600;
-const KABOO_SHOUT_MS = 1800;
 
 const POWERS: Record<KabooPower, MessageDescriptor> = {
   own: msg`guarda una propria carta`,
@@ -72,7 +70,7 @@ export function KabooTable({ view: v, name, canAct, you, onMove, tick }: Props) 
     turnRef.current = { turn: v.turn, hand: v.hand };
     if (v.phase !== 'play' || (was.turn === v.turn && was.hand === v.hand)) return;
     setSettling(true);
-    const timer = setTimeout(() => setSettling(false), TURN_GAP_MS);
+    const timer = setTimeout(() => setSettling(false), KABOO.turnGapMs);
     return () => {
       clearTimeout(timer);
       setSettling(false);
@@ -103,12 +101,12 @@ export function KabooTable({ view: v, name, canAct, you, onMove, tick }: Props) 
   }, [v.seq]);
   useEffect(() => {
     if (!flash) return;
-    const timer = setTimeout(() => setFlash(null), FLASH_MS);
+    const timer = setTimeout(() => setFlash(null), KABOO.peekFaceUpMs);
     return () => clearTimeout(timer);
   }, [flash]);
   useEffect(() => {
     if (shout === null) return;
-    const timer = setTimeout(() => setShout(null), KABOO_SHOUT_MS);
+    const timer = setTimeout(() => setShout(null), KABOO.shoutMs);
     return () => clearTimeout(timer);
   }, [shout]);
   useEffect(() => {

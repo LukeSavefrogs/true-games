@@ -2,15 +2,13 @@ import { t, ph } from '@lingui/core/macro';
 import { teamOf, type BriscolaView, type BriscolaCard, type PlayerId } from '@veroplay/shared';
 import { Hand, Layers, PartyPopper, Spade } from 'lucide-react';
 import { useEffect, useRef, useState, type ReactNode } from 'react';
-import { useTurnGap } from '../../components/cards/turnGap';
+import { BRISCOLA } from '../../components/cards/timing';
+import { useTurnGap } from '../../components/cards/useTurnGap';
 import { CardMotion } from '../../components/cards/CardMotion';
 import { TurnBanner } from '../../components/TurnBanner';
 import { MatchBar, MatchDialog, type MatchSide } from '../../components/cards/match';
 import { listNames, tr } from '../../i18n';
 import { CardBack, cardKey, PlayingCard, SUIT_NAMES, SuitIcon } from './cards';
-
-/** How long a complete trick stays on the table before being collected. */
-export const TRICK_HOLD_MS = 1500;
 
 export const teamColor = (player: number) => (teamOf(player) === 0 ? 'var(--x)' : 'var(--o)');
 
@@ -22,7 +20,7 @@ export function useTrickHold(tricks: number) {
     if (tricks === first.current || tricks === 0) return;
     first.current = -1;
     setHeld(tricks);
-    const timer = setTimeout(() => setHeld(null), TRICK_HOLD_MS);
+    const timer = setTimeout(() => setHeld(null), BRISCOLA.trickHoldMs);
     return () => clearTimeout(timer);
   }, [tricks]);
   return held === tricks;

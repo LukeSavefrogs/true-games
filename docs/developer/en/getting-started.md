@@ -57,6 +57,8 @@ On GitHub, CI runs the typecheck, the lint, the tests, the builds and the end-to
 
 Both are read when the client is built, e.g. `VITE_TURN_GAP_MS=3000 docker compose up`. In production pass them to `docker build --build-arg` (on Render, set them on the service).
 
+All the other card game timings (card flights, computer pauses, highlights) are in `client/src/components/cards/timing.ts`.
+
 ## Next steps
 
 - [Add a game](adding-a-game.md)

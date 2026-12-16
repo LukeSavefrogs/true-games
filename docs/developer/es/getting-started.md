@@ -57,6 +57,8 @@ En GitHub, la CI ejecuta typecheck, lint, pruebas, builds y pruebas end-to-end e
 
 Se leen al compilar el cliente, p. ej. `VITE_TURN_GAP_MS=3000 docker compose up`. En producción se pasan a `docker build --build-arg` (en Render, como variables del servicio).
 
+Todos los demás tiempos de los juegos de cartas (vuelos de las cartas, pausas del ordenador, resaltados) están en `client/src/components/cards/timing.ts`.
+
 ## Siguientes pasos
 
 - [Añadir un juego](adding-a-game.md)
