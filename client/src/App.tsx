@@ -7,6 +7,7 @@ import { AccountMenu } from './components/AccountMenu';
 import { ActiveGameBanner } from './components/ActiveGameBanner';
 import { MuteButton } from './components/AudioSettings';
 import { InviteToasts } from './components/InviteToasts';
+import { PushNavigation } from './components/PushSettings';
 import { useLang } from './i18n';
 import { leaveIdleRoom } from './net/activeGame';
 import { socket } from './net/socket';
@@ -57,6 +58,7 @@ export function App() {
         </header>
         <AutoUpdate />
         <InviteToasts />
+        <PushNavigation />
         <main>
           <ActiveGameBanner />
           {/* A page that crashes shows an error with a way out, instead of blanking the whole app;

@@ -7,23 +7,28 @@ import express from 'express';
 import { Server } from 'socket.io';
 import { checkSoloResult, isCatalogGameId, msg, SOLO_BATCH, SOLO_RESULT_GAMES, SOLO_RULES, type SoloResultGameId, type SoloResult, type Ack, type ClientToServer, type FriendsView, type PlayerLook, type ServerToClient } from '@veroplay/shared';
 import { onlineRouter } from './online';
-import { authRouter, guestId, isValidToken, limiter, onSessionsRevoked, resolvePlayer } from './auth';
+import { authRouter, guestId, isValidToken, limiter, onSessionsRevoked, resolvePlayer, sha256 } from './auth';
 import { ENVIRONMENT } from './env';
 import {
   accountById,
+  addPushSubscription,
   areFriends,
   catalogPrefs,
   friendIds,
   friendLinks,
+  hasPushSubscription,
   initDb,
   isUsername,
+  notifiable,
   leaderboard,
   soloRecords,
   playerStats,
+  pushTargets,
   recordBonus,
   recordGame,
   recordSolo,
   removeFriend,
+  removePushSubscription,
   requestFriend,
   saveRooms,
   respondFriend,
@@ -36,6 +41,7 @@ import {
 } from './db';
 import { cleanName, Lobby, type RoomSnapshot } from './lobby';
 import { Presence } from './presence';
+import { notify, pushPublicKey } from './push';
 import { DB_RETRIES, delaysFromEnv, withRetry } from './retry';
 
 const PORT = Number(process.env.PORT ?? 3001);
@@ -501,7 +507,8 @@ io.on('connection', (socket) => {
   socket.on('friends:list', (ack) =>
     friendly<{ view: FriendsView }>(ack, msg('Amici non disponibili'), async () => {
       const links = await friendLinks(playerId);
-      const friends = links.friends.map((f) => ({ ...f, status: presence.status(f.id) }));
+      const push = await notifiable(links.friends.map((f) => f.id));
+      const friends = links.friends.map((f) => ({ ...f, status: presence.status(f.id), notifiable: push.has(f.id) }));
       return { ok: true, view: { ...links, friends } };
     }),
   );
@@ -520,6 +527,7 @@ io.on('connection', (socket) => {
       const res = await requestFriend(playerId, other);
       if ('error' in res) return { ok: false, error: res.error };
       friendsChanged(other);
+      void notifyFrom(other, res.accepted ? 'friend-accepted' : 'friend-request');
       return { ok: true };
     }),
   );
@@ -527,10 +535,12 @@ io.on('connection', (socket) => {
   socket.on('friends:respond', (p, ack) =>
     friendly<object>(ack, msg('Risposta non salvata, riprova'), async () => {
       const other = userId(p);
-      if (!other || !(await respondFriend(playerId, other, p?.accept === true))) {
+      const accept = p?.accept === true;
+      if (!other || !(await respondFriend(playerId, other, accept))) {
         return { ok: false, error: msg('Richiesta non trovata') };
       }
       friendsChanged(other);
+      if (accept) void notifyFrom(other, 'friend-accepted');
       return { ok: true };
     }),
   );
@@ -550,18 +560,68 @@ io.on('connection', (socket) => {
       const other = userId(p);
       if (!other || !(await areFriends(playerId, other))) return { ok: false, error: msg('Puoi invitare solo i tuoi amici') };
       const status = presence.status(other);
-      if (status === 'offline') return { ok: false, error: msg('Il tuo amico non è online') };
+      // Offline friends can still be invited if a notification reaches them.
+      if (status === 'offline' && (await pushTargets(other)).targets.length === 0) {
+        return { ok: false, error: msg('Il tuo amico non è online') };
+      }
       if (status === 'playing') return { ok: false, error: msg('Il tuo amico sta già giocando') };
       const res = lobby.invite(playerId, other, p?.team === true);
       if (!res.ok) return res;
       const me = res.value.player(playerId)!;
-      io.to(personal(other)).emit('friends:invited', {
+      const invite = {
         from: { id: playerId, name: me.name, avatar: me.avatar },
         gameId: res.value.gameId,
         marathon: res.value.marathon !== null,
         code: res.value.code,
         team: res.value.invites.get(other)?.team ?? false,
-      });
+      };
+      io.to(personal(other)).emit('friends:invited', invite);
+      // Also on their devices: the app may be in the background or closed.
+      void notify(other, { kind: 'invite', name: me.name, ...invite });
+      return { ok: true };
+    }),
+  );
+
+  /** Notifies `to` of something this player did, with their username. */
+  const notifyFrom = async (to: string, kind: 'friend-request' | 'friend-accepted') => {
+    const me = await accountById(playerId).catch(() => null);
+    if (me) await notify(to, { kind, name: me.username });
+  };
+
+  // --- Push notifications (accounts only) ---
+
+  const sessionHash = sha256(String(socket.handshake.auth.token));
+  const endpointOf = (p: unknown) => {
+    const endpoint = (p as { endpoint?: unknown } | null)?.endpoint;
+    return typeof endpoint === 'string' && endpoint.startsWith('https://') && endpoint.length <= 1000 ? endpoint : null;
+  };
+
+  socket.on('push:status', (p, ack) =>
+    friendly<{ publicKey: string | null; subscribed: boolean }>(ack, msg('Notifiche non disponibili'), async () => {
+      const endpoint = endpointOf(p);
+      const subscribed = !!pushPublicKey && !!endpoint && (await hasPushSubscription(playerId, endpoint));
+      return { ok: true, publicKey: pushPublicKey, subscribed };
+    }),
+  );
+
+  socket.on('push:subscribe', (p, ack) =>
+    friendly<object>(ack, msg('Notifiche non attivate, riprova'), async () => {
+      if (!pushPublicKey) return { ok: false, error: msg('Notifiche non disponibili') };
+      const sub = p?.subscription;
+      const endpoint = endpointOf(sub);
+      const key = (v: unknown) => (typeof v === 'string' && v.length > 0 && v.length <= 200 ? v : null);
+      const p256dh = key(sub?.keys?.p256dh);
+      const auth = key(sub?.keys?.auth);
+      if (!endpoint || !p256dh || !auth) return { ok: false, error: msg('Notifiche non attivate, riprova') };
+      await addPushSubscription(playerId, sessionHash, { endpoint, p256dh, auth });
+      return { ok: true };
+    }),
+  );
+
+  socket.on('push:unsubscribe', (p, ack) =>
+    friendly<object>(ack, msg('Notifiche non disattivate, riprova'), async () => {
+      const endpoint = endpointOf(p);
+      if (endpoint) await removePushSubscription(playerId, endpoint);
       return { ok: true };
     }),
   );

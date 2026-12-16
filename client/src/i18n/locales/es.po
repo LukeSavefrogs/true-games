@@ -294,6 +294,21 @@ msgid "Il tuo amico sta già giocando"
 msgstr "Tu amigo ya está jugando"
 
 #. js-lingui-explicit-id
+#: ../server/src/index.ts
+msgid "Notifiche non disponibili"
+msgstr "Notificaciones no disponibles"
+
+#. js-lingui-explicit-id
+#: ../server/src/index.ts
+msgid "Notifiche non attivate, riprova"
+msgstr "Notificaciones no activadas, inténtalo de nuevo"
+
+#. js-lingui-explicit-id
+#: ../server/src/index.ts
+msgid "Notifiche non disattivate, riprova"
+msgstr "Notificaciones no desactivadas, inténtalo de nuevo"
+
+#. js-lingui-explicit-id
 #: ../server/src/lobby.ts
 msgid "Server in aggiornamento, riprova tra poco"
 msgstr "Servidor actualizándose, inténtalo de nuevo en breve"
@@ -412,6 +427,46 @@ msgstr "Reacción no válida"
 #: ../server/src/lobby.ts
 msgid "Aspetta un attimo"
 msgstr "Espera un momento"
+
+#. js-lingui-explicit-id
+#: ../server/src/push.ts
+msgid "Nuova richiesta di amicizia"
+msgstr "Nueva solicitud de amistad"
+
+#. js-lingui-explicit-id
+#: ../server/src/push.ts
+msgid "{name} vuole aggiungerti agli amici"
+msgstr "{name} quiere añadirte a sus amigos"
+
+#. js-lingui-explicit-id
+#: ../server/src/push.ts
+msgid "Nuovo amico"
+msgstr "Nuevo amigo"
+
+#. js-lingui-explicit-id
+#: ../server/src/push.ts
+msgid "{name} ha accettato la tua richiesta di amicizia"
+msgstr "{name} ha aceptado tu solicitud de amistad"
+
+#. js-lingui-explicit-id
+#: ../server/src/push.ts
+msgid "{name} ti invita a giocare una maratona"
+msgstr "{name} te invita a jugar un maratón"
+
+#. js-lingui-explicit-id
+#: ../server/src/push.ts
+msgid "{name} ti invita a giocare in coppia a {game}"
+msgstr "{name} te invita a jugar en pareja a {game}"
+
+#. js-lingui-explicit-id
+#: ../server/src/push.ts
+msgid "{name} ti invita a giocare a {game}"
+msgstr "{name} te invita a jugar a {game}"
+
+#. js-lingui-explicit-id
+#: ../server/src/push.ts
+msgid "Invito a giocare"
+msgstr "Invitación a jugar"
 
 #. js-lingui-explicit-id
 #: ../shared/src/avatars.ts
@@ -2599,6 +2654,7 @@ msgid "e poi «Aggiungi alla schermata Home»."
 msgstr "y luego «Añadir a pantalla de inicio»."
 
 #: src/components/InstallBanner.tsx
+#: src/components/PushBanner.tsx
 msgid "Non ora"
 msgstr "Ahora no"
 
@@ -2806,6 +2862,42 @@ msgstr "En partida"
 #: src/components/PresenceTag.tsx
 msgid "Offline"
 msgstr "Desconectado"
+
+#: src/components/PushBanner.tsx
+msgid "Attiva le notifiche: saprai subito quando un amico ti invita a giocare o ti chiede l'amicizia, anche con l'app chiusa."
+msgstr "Activa las notificaciones: sabrás enseguida cuándo un amigo te invita a jugar o te envía una solicitud de amistad, incluso con la app cerrada."
+
+#: src/components/PushBanner.tsx
+msgid "Attiva"
+msgstr "Activar"
+
+#: src/components/PushSettings.tsx
+msgid "Su iPhone e iPad aggiungi prima TRUESAVE alla schermata Home, poi attivale dall'app."
+msgstr "En iPhone y iPad, primero añade TRUESAVE a la pantalla de inicio y luego actívalas desde la app."
+
+#: src/components/PushSettings.tsx
+msgid "Questo browser non può ricevere notifiche."
+msgstr "Este navegador no puede recibir notificaciones."
+
+#: src/components/PushSettings.tsx
+msgid "Le notifiche non sono disponibili in questo momento."
+msgstr "Las notificaciones no están disponibles en este momento."
+
+#: src/components/PushSettings.tsx
+msgid "Hai bloccato le notifiche di TRUESAVE: riattivale dalle impostazioni del browser."
+msgstr "Has bloqueado las notificaciones de TRUESAVE: vuelve a permitirlas en los ajustes del navegador."
+
+#: src/components/PushSettings.tsx
+msgid "Notifiche"
+msgstr "Notificaciones"
+
+#: src/components/PushSettings.tsx
+msgid "Notifiche su questo dispositivo"
+msgstr "Notificaciones en este dispositivo"
+
+#: src/components/PushSettings.tsx
+msgid "Inviti a giocare e richieste di amicizia, anche con l'app chiusa. Gli amici possono invitarti anche quando sei offline."
+msgstr "Invitaciones a jugar y solicitudes de amistad, incluso con la app cerrada. Tus amigos pueden invitarte aunque estés desconectado."
 
 #: src/components/Reactions.tsx
 msgid "Reazioni"
@@ -8752,6 +8844,10 @@ msgstr "La partida en curso se perderá."
 #: src/net/socket.ts
 msgid "Server non raggiungibile"
 msgstr "Servidor no disponible"
+
+#: src/net/push.ts
+msgid "Non è stato possibile attivare le notifiche su questo browser"
+msgstr "No se han podido activar las notificaciones en este navegador"
 
 #: src/pages/AccountPage.tsx
 msgid "Account"

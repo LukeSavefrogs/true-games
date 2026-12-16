@@ -7,6 +7,7 @@ import { Avatar } from '../components/Avatar';
 import { ChallengeDialog } from '../components/ChallengeDialog';
 import { LevelBadge } from '../components/Level';
 import { byPresence, invitable, PresenceTag } from '../components/PresenceTag';
+import { PushBanner } from '../components/PushBanner';
 import { tError } from '../i18n';
 import { useAccount } from '../net/account';
 import { answerFriend, askFriend, removeFriend, searchUsers, useFriends } from '../net/friends';
@@ -95,6 +96,7 @@ export function FriendsPage() {
       <h1 className="with-icon">
         <Users size={30} /> {t`Amici`}
       </h1>
+      <PushBanner />
 
       <section className="card stack">
         <label htmlFor="friend-search" className="with-icon">
@@ -156,8 +158,8 @@ export function FriendsPage() {
             >
               <button
                 className="btn small primary"
-                disabled={!invitable(f.status)}
-                title={invitable(f.status) ? undefined : f.status === 'playing' ? t`Sta già giocando` : t`Non è online`}
+                disabled={!invitable(f)}
+                title={invitable(f) ? undefined : f.status === 'playing' ? t`Sta già giocando` : t`Non è online`}
                 onClick={() => setChallenge(f)}
               >
                 <Swords size={16} /> {t`Invita / Sfida`}

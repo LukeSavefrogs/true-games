@@ -42,6 +42,8 @@ export default defineConfig({
         globIgnores: ['**/music-*.mp3'],
         // Server routes: a link or a typed address must reach the server, not the app.
         navigateFallbackDenylist: [/^\/socket\.io/, /^\/health/, /^\/api(\/|$)/],
+        // Push notifications: shown and opened by public/push-sw.js.
+        importScripts: ['push-sw.js'],
       },
     }),
   ],

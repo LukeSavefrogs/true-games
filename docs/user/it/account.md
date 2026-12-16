@@ -17,6 +17,12 @@ Apri **Amici** per cercare i giocatori per nome e mandare richieste. Vedi se i t
 - **Invita / Sfida**: scegli un gioco e le regole; il tuo amico riceve un invito.
 - In una stanza, **Invita amici** chiama altri amici. Nei giochi a squadre puoi metterli nella tua squadra.
 
+## Notifiche
+
+Nel profilo, in **Notifiche**, attiva **Notifiche su questo dispositivo** per ricevere inviti a giocare e richieste di amicizia anche con l'app chiusa. Attivale su ogni dispositivo che usi. Così gli amici possono invitarti anche quando sei offline. Finché non lo fai, la pagina dei giochi e **Amici** te lo propongono: **Non ora** nasconde la proposta per due settimane.
+
+Su iPhone e iPad aggiungi prima l'app alla schermata Home, poi attivale dall'app.
+
 ## Lingua
 
 Il sito è in italiano, inglese e spagnolo. Cambia lingua dal menu sotto il tuo avatar o dal profilo. Con un account, la scelta ti segue su ogni dispositivo.

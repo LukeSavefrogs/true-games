@@ -13,7 +13,7 @@ Un solo contenedor en el puerto 3001 sirve la app y el servidor de juego. La bas
 `render.yaml` describe un web service Docker gratuito.
 
 1. En Render: **New → Blueprint**, luego elige el repositorio.
-2. Define `DATABASE_URL` (y `DATABASE_AUTH_TOKEN` para Turso) y los ajustes de correo (ver [Correos](emails.md)).
+2. Define `DATABASE_URL` (y `DATABASE_AUTH_TOKEN` para Turso), los ajustes de correo (ver [Correos](emails.md)) y las claves de las notificaciones push (ver abajo).
 3. Comprueba que el **Auto-Deploy** del servicio esté en **Off**.
 
 El servicio gratuito se duerme cuando nadie lo usa: la primera visita después tarda alrededor de un minuto. Tiene 512 MB de memoria, por eso el servidor se empaqueta con esbuild y se arranca con `node` sin más.
@@ -72,6 +72,8 @@ Sin él, el workflow solo borra los deployments. El token caduca: renuévalo cua
 | Variable | Qué hace |
 | --- | --- |
 | `TRUST_PROXY` | `1` detrás de un proxy (Render, el túnel), para que los límites usen la IP real del jugador |
+| `PUSH_PUBLIC_KEY`, `PUSH_PRIVATE_KEY` | Claves de las notificaciones push. Créalas una vez con `npx web-push generate-vapid-keys` y no las cambies: claves nuevas apagan las notificaciones en todos los dispositivos. Sin ellas, en producción no se envía ninguna notificación; desarrollo y vistas previas usan claves temporales |
+| `PUSH_SUBJECT` | Contacto para los servicios push de los navegadores: `mailto:tu@example.com` o la dirección del sitio (predeterminado: `MAIL_APP_URL`) |
 | `ENVIRONMENT` | `production` (por defecto) o `preview`; las vistas previas siempre son `preview` |
 
 ## Actualizaciones de la app

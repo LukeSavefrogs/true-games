@@ -7,6 +7,7 @@ export * from './missions';
 export * from './marathon';
 export * from './solo';
 export * from './registry';
+export * from './gameNames';
 export * from './protocol';
 export * from './reactions';
 export * from './games/tris';

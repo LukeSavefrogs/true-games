@@ -5,6 +5,7 @@ import { useCallback, useEffect, useRef, useState, type FormEvent } from 'react'
 import { useNavigate } from 'react-router';
 import { Avatar } from '../components/Avatar';
 import { AudioSection } from '../components/AudioSettings';
+import { PushSection } from '../components/PushSettings';
 import { AvatarPicker } from '../components/AvatarPicker';
 import { LanguageChoice } from '../components/LanguagePicker';
 import { LevelBar } from '../components/Level';
@@ -148,6 +149,8 @@ function Profile({ account }: { account: Account }) {
       <LanguageSection />
 
       <AudioSection />
+
+      <PushSection />
 
       <p className="hint profile-meta">
         {t`${ph({ email: account.email })} · su TRUESAVE dal ${ph({ date: formatDate(account.createdAt) })}`}

@@ -99,7 +99,7 @@ export function connect(
 
 const conn = connect();
 const { db } = conn;
-const { players, results, soloResults, users, sessions, favorites, friendships, missionRewards, roomSnapshots, gameReleases, passwordResets, emailVerifications } =
+const { players, results, soloResults, users, sessions, favorites, friendships, missionRewards, roomSnapshots, gameReleases, passwordResets, emailVerifications, pushSubscriptions } =
   conn.tables;
 
 /** UTC date and time in SQLite format (`YYYY-MM-DD HH:MM:SS`), the same for all databases. */
@@ -760,6 +760,7 @@ export async function addSession(tokenHash: string, userId: string) {
 }
 
 export async function deleteSession(tokenHash: string) {
+  await db.delete(pushSubscriptions).where(eq(pushSubscriptions.sessionHash, tokenHash));
   await db.delete(sessions).where(eq(sessions.tokenHash, tokenHash));
 }
 
@@ -796,6 +797,7 @@ export async function resetPassword(tokenHash: string, passwordHash: string, new
       .returning({ userId: passwordResets.userId, expiresAt: passwordResets.expiresAt });
     if (!row || row.expiresAt <= now()) return null;
     await tx.update(users).set({ passwordHash }).where(eq(users.id, row.userId));
+    await tx.delete(pushSubscriptions).where(eq(pushSubscriptions.userId, row.userId));
     await tx.delete(sessions).where(eq(sessions.userId, row.userId));
     await tx.insert(sessions).values({ tokenHash: newSession, userId: row.userId, createdAt: now() });
     return row.userId;
@@ -876,4 +878,68 @@ export async function takeRooms(restore: (room: unknown) => boolean): Promise<{ 
   });
   if (done.length > 0) await db.delete(roomSnapshots).where(inArray(roomSnapshots.code, done.map((r) => r.code)));
   return { restored: done.filter((r) => r.savedAt >= oldest).length, saved: rows.length };
+}
+
+// --- Push notifications ---
+
+export interface PushTarget {
+  endpoint: string;
+  p256dh: string;
+  auth: string;
+}
+
+/**
+ * Saves a device's push subscription for an account. A browser keeps one
+ * subscription: subscribing again (or with another account) replaces it.
+ */
+export async function addPushSubscription(userId: string, sessionHash: string, sub: PushTarget) {
+  const row = { userId, sessionHash, p256dh: sub.p256dh, auth: sub.auth, createdAt: now() };
+  await db
+    .insert(pushSubscriptions)
+    .values({ endpoint: sub.endpoint, ...row })
+    .onConflictDoUpdate({ target: pushSubscriptions.endpoint, set: row });
+}
+
+/** Stops notifications to a device of this account; false if it wasn't subscribed. */
+export async function removePushSubscription(userId: string, endpoint: string): Promise<boolean> {
+  const deleted = await db
+    .delete(pushSubscriptions)
+    .where(and(eq(pushSubscriptions.endpoint, endpoint), eq(pushSubscriptions.userId, userId)))
+    .returning({ endpoint: pushSubscriptions.endpoint });
+  return deleted.length > 0;
+}
+
+/** Drops a subscription the push service no longer knows (expired or revoked). */
+export async function dropPushSubscription(endpoint: string) {
+  await db.delete(pushSubscriptions).where(eq(pushSubscriptions.endpoint, endpoint));
+}
+
+/** The devices of an account that receive notifications, with its language. */
+export async function pushTargets(userId: string): Promise<{ lang: Lang | null; targets: PushTarget[] }> {
+  const targets = await db
+    .select({ endpoint: pushSubscriptions.endpoint, p256dh: pushSubscriptions.p256dh, auth: pushSubscriptions.auth })
+    .from(pushSubscriptions)
+    .where(eq(pushSubscriptions.userId, userId));
+  if (targets.length === 0) return { lang: null, targets };
+  const [user] = await db.select({ lang: users.lang }).from(users).where(eq(users.id, userId));
+  return { lang: user?.lang ?? null, targets };
+}
+
+/** Which of these accounts get notifications on at least one device. */
+export async function notifiable(ids: readonly string[]): Promise<Set<string>> {
+  if (ids.length === 0) return new Set();
+  const rows = await db
+    .selectDistinct({ userId: pushSubscriptions.userId })
+    .from(pushSubscriptions)
+    .where(inArray(pushSubscriptions.userId, [...ids]));
+  return new Set(rows.map((r) => r.userId));
+}
+
+/** True if this device (endpoint) gets this account's notifications. */
+export async function hasPushSubscription(userId: string, endpoint: string) {
+  const [row] = await db
+    .select({ endpoint: pushSubscriptions.endpoint })
+    .from(pushSubscriptions)
+    .where(and(eq(pushSubscriptions.endpoint, endpoint), eq(pushSubscriptions.userId, userId)));
+  return !!row;
 }
