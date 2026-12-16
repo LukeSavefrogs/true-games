@@ -1485,8 +1485,8 @@ msgstr "Espera a que empiece el juego"
 
 #. js-lingui-explicit-id
 #: ../shared/src/games/kaboo.ts
-msgid "Hai chiamato Kaboo: le tue carte sono bloccate"
-msgstr "Has cantado Kaboo: tus cartas están bloqueadas"
+msgid "Hai chiamato «Change!»: le tue carte sono bloccate"
+msgstr "Has cantado «Change!»: tus cartas están bloqueadas"
 
 #. js-lingui-explicit-id
 #: ../shared/src/games/kaboo.ts
@@ -1510,13 +1510,13 @@ msgstr "No tienes cartas para cambiar"
 
 #. js-lingui-explicit-id
 #: ../shared/src/games/kaboo.ts
-msgid "Puoi chiamare Kaboo solo al posto di pescare"
-msgstr "Solo puedes cantar Kaboo en lugar de robar"
+msgid "Puoi chiamare «Change!» solo al posto di pescare"
+msgstr "Solo puedes cantar «Change!» en lugar de robar"
 
 #. js-lingui-explicit-id
 #: ../shared/src/games/kaboo.ts
-msgid "Kaboo è già stato chiamato"
-msgstr "Ya se ha cantado Kaboo"
+msgid "«Change!» è già stato chiamato"
+msgstr "Ya se ha cantado «Change!»"
 
 #. js-lingui-explicit-id
 #: ../shared/src/games/kaboo.ts
@@ -1555,8 +1555,8 @@ msgstr "Elige dos cartas distintas"
 
 #. js-lingui-explicit-id
 #: ../shared/src/games/kaboo.ts
-msgid "Le carte di chi ha chiamato Kaboo sono bloccate"
-msgstr "Las cartas de quien cantó Kaboo están bloqueadas"
+msgid "Le carte di chi ha chiamato «Change!» sono bloccate"
+msgstr "Las cartas de quien cantó «Change!» están bloqueadas"
 
 #. js-lingui-explicit-id
 #: ../shared/src/games/ludo.ts
@@ -6046,12 +6046,12 @@ msgid "Indovina la parola prima che l’omino sia completo."
 msgstr "Adivina la palabra antes de que el muñeco esté completo."
 
 #: src/games/index.ts
-msgid "Kaboo"
-msgstr "Kaboo"
+msgid "Change!"
+msgstr "Change!"
 
 #: src/games/index.ts
-msgid "Ricorda le tue carte coperte e grida «Kaboo!» col totale più basso."
-msgstr "Recuerda tus cartas boca abajo y grita «¡Kaboo!» con el total más bajo."
+msgid "Ricorda le tue carte coperte e grida «Change!» col totale più basso."
+msgstr "Recuerda tus cartas boca abajo y grita «Change!» con el total más bajo."
 
 #: src/games/index.ts
 msgid "Sasso, Carta, Forbice"
@@ -6062,8 +6062,8 @@ msgid "Sfida lampo: scegli in segreto e scopri chi vince."
 msgstr "Duelo relámpago: elige en secreto y descubre quién gana."
 
 #: src/games/index.ts
-msgid "Forza Quattro"
-msgstr "Cuatro en Raya"
+msgid "Linea 4"
+msgstr "Línea 4"
 
 #: src/games/index.ts
 msgid "Fai cadere i dischi e mettine quattro in fila."
@@ -6078,8 +6078,8 @@ msgid "Schiera la flotta tra le isole e affonda quella avversaria."
 msgstr "Despliega tu flota entre las islas y hunde la del rival."
 
 #: src/games/index.ts
-msgid "Memory"
-msgstr "Memory"
+msgid "Colpo d'occhio"
+msgstr "De un vistazo"
 
 #: src/games/index.ts
 msgid "Scopri due carte alla volta e trova più coppie dell'avversario."
@@ -6238,8 +6238,8 @@ msgid "{n} di {suit}"
 msgstr "{n} de {suit}"
 
 #: src/games/kaboo/KabooLocal.tsx
-msgid "Hai 4 carte coperte: guardane 2 all'inizio e ricordale. Cambia le carte alte con quelle basse e chiama «Kaboo!» quando pensi di avere il totale più basso."
-msgstr "Tienes 4 cartas boca abajo: mira 2 al principio y recuérdalas. Cambia las cartas altas por las bajas y canta «¡Kaboo!» cuando creas tener el total más bajo."
+msgid "Hai 4 carte coperte: guardane 2 all'inizio e ricordale. Cambia le carte alte con quelle basse e chiama «Change!» quando pensi di avere il totale più basso."
+msgstr "Tienes 4 cartas boca abajo: mira 2 al principio y recuérdalas. Cambia las cartas altas por las bajas y canta «Change!» cuando creas tener el total más bajo."
 
 #: src/games/kaboo/KabooLocal.tsx
 msgid "Difficoltà: {level}"
@@ -6286,8 +6286,8 @@ msgid "Sul 4 scartato butti il tuo 4: una carta in meno!"
 msgstr "Sobre el 4 descartado echas tu 4: ¡una carta menos!"
 
 #: src/games/kaboo/KabooRules.tsx
-msgid "Quando pensi di avere il totale più basso, al posto di pescare premi <0>«Kaboo!»</0>: le tue carte restano bloccate (nessuno può scambiarle) e gli altri giocano un ultimo turno a testa. Poi si scoprono tutte le carte."
-msgstr "Cuando creas tener el total más bajo, en lugar de robar pulsa <0>«¡Kaboo!»</0>: tus cartas quedan bloqueadas (nadie puede intercambiarlas) y los demás juegan un último turno cada uno. Luego se descubren todas las cartas."
+msgid "Quando pensi di avere il totale più basso, al posto di pescare premi <0>«Change!»</0>: le tue carte restano bloccate (nessuno può scambiarle) e gli altri giocano un ultimo turno a testa. Poi si scoprono tutte le carte."
+msgstr "Cuando creas tener el total más bajo, en lugar de robar pulsa <0>«Change!»</0>: tus cartas quedan bloqueadas (nadie puede intercambiarlas) y los demás juegan un último turno cada uno. Luego se descubren todas las cartas."
 
 #: src/games/kaboo/KabooRules.tsx
 msgid "Prima della partita si sceglie la durata e se giocare senza limiti o a tempo (15 o 20 secondi per mossa: allo scadere il turno passa)."
@@ -6394,12 +6394,12 @@ msgid "{card} non è uguale: {name} pesca una carta di penalità"
 msgstr "El {card} no es igual: {name} roba una carta de penalización"
 
 #: src/games/kaboo/KabooTable.tsx
-msgid "Tu chiami Kaboo!"
-msgstr "¡Cantas Kaboo!"
+msgid "Tu chiami «Change!»"
+msgstr "Cantas «Change!»"
 
 #: src/games/kaboo/KabooTable.tsx
-msgid "{name} chiama Kaboo!"
-msgstr "¡{name} canta Kaboo!"
+msgid "{name} chiama «Change!»"
+msgstr "{name} canta «Change!»"
 
 #: src/games/kaboo/KabooTable.tsx
 msgid "Tempo scaduto: tu passi il turno"
@@ -6466,8 +6466,8 @@ msgid "Ultimo turno: pesca una carta"
 msgstr "Último turno: roba una carta"
 
 #: src/games/kaboo/KabooTable.tsx
-msgid "Pesca dal mazzo, prendi dagli scarti o chiama Kaboo!"
-msgstr "¡Roba del mazo, toma de los descartes o canta Kaboo!"
+msgid "Pesca dal mazzo, prendi dagli scarti o chiama «Change!»"
+msgstr "Roba del mazo, toma de los descartes o canta «Change!»"
 
 #: src/games/kaboo/KabooTable.tsx
 msgid "Tocca a te!"
