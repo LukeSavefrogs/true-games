@@ -18,7 +18,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   scores and an optional time limit. Online, the computer can fill the
   empty seats (no points). Cards can be dragged to sort the hand, meld,
   add to melds or discard, and tapping the discard pile discards the
-  chosen card.
+  chosen card. The board of the player in turn lights up, cards fly to
+  where they go and a card just drawn is marked as new.
 - **Game catalog**: search games by title (even with a few typos) and
   filter them by number of players (1 for single-player games, up to 6).
 - **Hangman**: choose the on-screen keyboard, in alphabetical order or
