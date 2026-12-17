@@ -389,13 +389,27 @@ function BlocksGame({ level, record, controls, onFinish, onChange }: GameProps) 
 
   const swipe = useSwipe(act, controls === 'swipe');
 
-  // A swipe down mustn't pull the page down to reload it (Chrome on phones).
+  /** The band of the screen with the well and its controls. */
+  const zone = useRef<HTMLDivElement>(null);
+
+  // A swipe that starts in the band of the game, even beside the well, must
+  // not pull the page down to reload it (Chrome on phones). Above and below
+  // it the page still reloads as usual.
   useEffect(() => {
-    const root = document.documentElement;
-    const before = root.style.overscrollBehaviorY;
-    root.style.overscrollBehaviorY = 'none';
+    let inZone = false;
+    const onStart = (e: TouchEvent) => {
+      const box = zone.current?.getBoundingClientRect();
+      const y = e.touches[0]?.clientY ?? -1;
+      inZone = !!box && y >= box.top && y <= box.bottom;
+    };
+    const onMove = (e: TouchEvent) => {
+      if (inZone && e.cancelable) e.preventDefault();
+    };
+    document.addEventListener('touchstart', onStart, { passive: true });
+    document.addEventListener('touchmove', onMove, { passive: false });
     return () => {
-      root.style.overscrollBehaviorY = before;
+      document.removeEventListener('touchstart', onStart);
+      document.removeEventListener('touchmove', onMove);
     };
   }, []);
 
@@ -445,73 +459,75 @@ function BlocksGame({ level, record, controls, onFinish, onChange }: GameProps) 
         <MuteButton className="blocks-mute" />
       </div>
 
-      <div className="blocks-table">
-        <div className="blocks-frame" {...swipe}>
-          <BlocksBoard state={shown} clearing={clearing?.rows} />
-          {paused && !state.over && (
-            <div className="blocks-pause">
-              <div className="card stack center">
-                <h3>{t`In pausa`}</h3>
-                <button className="btn primary with-icon" onClick={resume}>
-                  <Play size={18} aria-hidden /> {t`Riprendi`}
-                </button>
-                <button className="btn" onClick={giveUp}>
-                  {t`Nuova partita`}
-                </button>
+      <div ref={zone} className="blocks-zone">
+        <div className="blocks-table">
+          <div className="blocks-frame" {...swipe}>
+            <BlocksBoard state={shown} clearing={clearing?.rows} />
+            {paused && !state.over && (
+              <div className="blocks-pause">
+                <div className="card stack center">
+                  <h3>{t`In pausa`}</h3>
+                  <button className="btn primary with-icon" onClick={resume}>
+                    <Play size={18} aria-hidden /> {t`Riprendi`}
+                  </button>
+                  <button className="btn" onClick={giveUp}>
+                    {t`Nuova partita`}
+                  </button>
+                </div>
               </div>
-            </div>
-          )}
-          {state.over && (
-            <div className="blocks-end">
-              <EndScreen
-                inline
-                outcome={newRecord ? 'win' : 'loss'}
-                title={newRecord ? t`Nuovo record!` : t`Partita finita`}
-                detail={`${plural(state.score, { one: '# punto', other: '# punti' })} · ${plural(state.lines, { one: '# riga', other: '# righe' })}`}
-                onRematch={restart}
-              >
-                <button className="btn" onClick={onChange}>
-                  {t`Cambia difficoltà`}
-                </button>
-              </EndScreen>
-            </div>
-          )}
-        </div>
-        <div className="blocks-side">
-          <div className="card blocks-next">
-            <span className="hint">{t`Prossimo`}</span>
-            <BlocksPieceView kind={state.queue[0]} />
+            )}
+            {state.over && (
+              <div className="blocks-end">
+                <EndScreen
+                  inline
+                  outcome={newRecord ? 'win' : 'loss'}
+                  title={newRecord ? t`Nuovo record!` : t`Partita finita`}
+                  detail={`${plural(state.score, { one: '# punto', other: '# punti' })} · ${plural(state.lines, { one: '# riga', other: '# righe' })}`}
+                  onRematch={restart}
+                >
+                  <button className="btn" onClick={onChange}>
+                    {t`Cambia difficoltà`}
+                  </button>
+                </EndScreen>
+              </div>
+            )}
           </div>
-          <button
-            className="btn blocks-pause-btn"
-            onClick={() => (paused ? resume() : pause())}
-            disabled={state.over}
-            aria-label={paused ? t`Riprendi` : t`Pausa`}
-            title={paused ? t`Riprendi` : t`Pausa`}
-          >
-            {paused ? <Play size={18} /> : <Pause size={18} />}
-          </button>
+          <div className="blocks-side">
+            <div className="card blocks-next">
+              <span className="hint">{t`Prossimo`}</span>
+              <BlocksPieceView kind={state.queue[0]} />
+            </div>
+            <button
+              className="btn blocks-pause-btn"
+              onClick={() => (paused ? resume() : pause())}
+              disabled={state.over}
+              aria-label={paused ? t`Riprendi` : t`Pausa`}
+              title={paused ? t`Riprendi` : t`Pausa`}
+            >
+              {paused ? <Play size={18} /> : <Pause size={18} />}
+            </button>
+          </div>
         </div>
-      </div>
 
-      {controls === 'buttons' ? (
-        <div className="blocks-pad" role="group" aria-label={t`Comandi`}>
-          <PadButton action="left" label={t`Sinistra`} onAct={act} repeat />
-          <PadButton action="rotate" label={t`Ruota`} onAct={act} />
-          <PadButton action="right" label={t`Destra`} onAct={act} repeat />
-          <PadButton action="down" label={t`Giù`} onAct={act} repeat />
-          <PadButton action="drop" label={t`Fai cadere`} onAct={act} />
-        </div>
-      ) : (
-        <>
-          <p className="hint blocks-hint blocks-touch-hint">
-            {t`Tocca per ruotare, trascina per spostare, scorri in giù di colpo per far cadere`}
-          </p>
-          <p className="hint blocks-hint blocks-keys-hint">
-            {t`Frecce per spostare e ruotare, barra spaziatrice per far cadere, P per la pausa`}
-          </p>
-        </>
-      )}
+        {controls === 'buttons' ? (
+          <div className="blocks-pad" role="group" aria-label={t`Comandi`}>
+            <PadButton action="left" label={t`Sinistra`} onAct={act} repeat />
+            <PadButton action="rotate" label={t`Ruota`} onAct={act} />
+            <PadButton action="right" label={t`Destra`} onAct={act} repeat />
+            <PadButton action="down" label={t`Giù`} onAct={act} repeat />
+            <PadButton action="drop" label={t`Fai cadere`} onAct={act} />
+          </div>
+        ) : (
+          <>
+            <p className="hint blocks-hint blocks-touch-hint">
+              {t`Tocca per ruotare, trascina per spostare, scorri in giù di colpo per far cadere`}
+            </p>
+            <p className="hint blocks-hint blocks-keys-hint">
+              {t`Frecce per spostare e ruotare, barra spaziatrice per far cadere, P per la pausa`}
+            </p>
+          </>
+        )}
+      </div>
     </div>
   );
 }

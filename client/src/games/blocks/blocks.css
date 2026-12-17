@@ -53,6 +53,13 @@
   margin-left: auto;
 }
 
+.blocks-zone {
+  display: flex;
+  flex-direction: column;
+  gap: 0.6rem;
+  width: 100%;
+}
+
 .blocks-table {
   /* Swipes here never scroll the page. */
   touch-action: none;
