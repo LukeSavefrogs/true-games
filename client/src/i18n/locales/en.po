@@ -6934,6 +6934,14 @@ msgid "Tempo scaduto: {name} passa il turno"
 msgstr "Time's up: {name} passes the turn"
 
 #: src/games/kaboo/KabooTable.tsx
+msgid "In mano a te"
+msgstr "In your hand"
+
+#: src/games/kaboo/KabooTable.tsx
+msgid "In mano a {name}"
+msgstr "In {name}'s hand"
+
+#: src/games/kaboo/KabooTable.tsx
 msgid "Tutti guardano 2 carte…"
 msgstr "Everyone is looking at 2 cards…"
 
@@ -7035,14 +7043,6 @@ msgstr "Discard the drawn card"
 #: src/games/kaboo/KabooTable.tsx
 msgid "Prendi {card} dagli scarti"
 msgstr "Take the {card} from the discards"
-
-#: src/games/kaboo/KabooTable.tsx
-msgid "In mano a te"
-msgstr "In your hand"
-
-#: src/games/kaboo/KabooTable.tsx
-msgid "In mano a {name}"
-msgstr "In {name}'s hand"
 
 #: src/games/kaboo/KabooTable.tsx
 msgid "Scarto rapido: tocca una tua carta uguale a quella in cima agli scarti (se sbagli, peschi una carta)"

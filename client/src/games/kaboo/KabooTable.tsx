@@ -255,6 +255,12 @@ export function KabooTable({ view: v, name, canAct, you, onMove, tick }: Props) 
     }
   }
 
+  const heldBy = !v.holding
+    ? undefined
+    : isYou(v.turn)
+      ? t`In mano a te`
+      : t`In mano a ${ph({ name: name(v.players[v.turn]) })}`;
+
   let status: ReactNode;
   if (v.phase === 'peek') {
     status = !mine
@@ -448,12 +454,9 @@ export function KabooTable({ view: v, name, canAct, you, onMove, tick }: Props) 
             style={{ ['--seat' as string]: seatColor(v.turn) }}
           >
             {v.drawn ? <CardFace card={v.drawn} /> : <CardBack />}
-            <span className="kb-label">
-              {v.holding
-                ? isYou(v.turn)
-                  ? t`In mano a te`
-                  : t`In mano a ${ph({ name: name(v.players[v.turn]) })}`
-                : ' '}
+            {/* The column is narrow: a long name is cut, the full text is in the title. */}
+            <span className="kb-label" title={heldBy}>
+              {heldBy ?? ' '}
             </span>
           </div>
         </div>
