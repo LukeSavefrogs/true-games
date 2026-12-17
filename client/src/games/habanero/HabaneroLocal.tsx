@@ -136,7 +136,7 @@ function HabaneroCpuGame({ ids, level, options }: GameProps) {
     if (!current || !isCpu(current)) return;
     const timer = setTimeout(
       () => play(habaneroCpuMove(state, current, level), current),
-      fast ? HABANERO.cpuWhenOutMs : HABANERO.cpuMs,
+      fast ? HABANERO.cpuWhenOutMs : between(HABANERO.cpuMs),
     );
     return () => clearTimeout(timer);
   }, [state, current, level]);
