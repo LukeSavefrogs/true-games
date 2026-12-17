@@ -19,6 +19,8 @@ e questo progetto segue il [Versionamento Semantico](https://semver.org/lang/it/
 - **Dama Italiana**: una presa multipla ora mostra ogni salto, uno dopo
   l'altro, così si vede perché i pezzi sono stati presi. La pedina che si
   muove scorre sopra la damiera invece che sotto le caselle chiare.
+- **Classifica**: titoli e nomi lunghi non spingono più la tabella fuori
+  dallo schermo sul telefono: livello e titolo vanno sotto il nome.
 
 ## [0.8.0] - 2026-12-17
 
