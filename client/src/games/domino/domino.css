@@ -304,6 +304,9 @@
 /* A finger on a tile drags it instead of scrolling the page. */
 .dm-hand-tile.playable {
   touch-action: none;
+  -webkit-user-select: none;
+  user-select: none;
+  -webkit-touch-callout: none;
 }
 .dm-hand-tile.lifted {
   opacity: 0.3;
