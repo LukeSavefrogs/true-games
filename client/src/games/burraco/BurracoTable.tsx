@@ -392,16 +392,15 @@ export function BurracoTable({ view: v, name, canAct, you, onMove, error, tick }
                 : plural(v.handCounts[seat], { one: '# carta', other: '# carte' })}
             </span>
           ))}
-          {inTurn && (
-            <span className="bu-turn-pill">
-              <Hourglass size={13} />{' '}
-              {isYou(v.turn)
-                ? t`Tocca a te`
-                : teamSeats(team).length > 1
-                  ? t`Tocca a ${ph({ name: who(v.turn) })}`
-                  : t`Di turno`}
-            </span>
-          )}
+          {/* Always there (hidden off turn), so the header doesn't wrap and unwrap. */}
+          <span className={`bu-turn-pill ${inTurn ? '' : 'off'}`} aria-hidden={!inTurn}>
+            <Hourglass size={13} />{' '}
+            {isYou(v.turn)
+              ? t`Tocca a te`
+              : teamSeats(team).length > 1
+                ? t`Tocca a ${ph({ name: who(v.turn) })}`
+                : t`Di turno`}
+          </span>
           {v.took[team] && (
             <span className="bu-took" title={t`Ha preso il pozzetto`}>
               <PackageOpen size={14} /> {t`Pozzetto`}
@@ -531,7 +530,7 @@ export function BurracoTable({ view: v, name, canAct, you, onMove, error, tick }
         {v.cpu.some(Boolean) && <> · {t`con il computer: nessun punto in classifica`}</>}
       </p>
 
-      <p className={`status with-icon ${v.phase === 'over' ? 'done' : ''}`}>
+      <p className={`status with-icon steady ${v.phase === 'over' ? 'done' : ''}`}>
         {status}
         {left !== null && playing && (
           <span
