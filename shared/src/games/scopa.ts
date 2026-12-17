@@ -8,6 +8,7 @@ import {
   type PlayerId,
   type TurnBasedGame,
 } from '../game';
+import { shuffle } from '../random';
 
 export const SCOPA_SUITS = ['denari', 'coppe', 'spade', 'bastoni'] as const;
 export type ScopaSuit = (typeof SCOPA_SUITS)[number];
@@ -170,12 +171,7 @@ export const sameCard = (a: ScopaCard, b: ScopaCard) => a.suit === b.suit && a.r
 export const isSettebello = (c: ScopaCard) => c.suit === 'denari' && c.rank === 7;
 
 function newDeck(): ScopaCard[] {
-  const deck = SCOPA_SUITS.flatMap((suit) => Array.from({ length: 10 }, (_, i) => ({ suit, rank: i + 1 })));
-  for (let i = deck.length - 1; i > 0; i--) {
-    const j = Math.floor(Math.random() * (i + 1));
-    [deck[i], deck[j]] = [deck[j], deck[i]];
-  }
-  return deck;
+  return shuffle(SCOPA_SUITS.flatMap((suit) => Array.from({ length: 10 }, (_, i) => ({ suit, rank: i + 1 }))));
 }
 
 /**

@@ -1,5 +1,6 @@
 import type { GameOption, GameOptions, MoveCheck, PlayerId, TurnBasedGame } from '../game';
 import { msg } from '../i18n';
+import { randomItem, shuffle } from '../random';
 
 /**
  * Kaboo: memory and bluff with 52 French cards and 2 jokers. Everyone has
@@ -186,15 +187,6 @@ export function kabooDeck(): KabooCard[] {
   for (let suit = 0; suit < 4; suit++) for (let rank = 1; rank <= 13; rank++) cards.push({ rank, suit });
   cards.push({ rank: 0, suit: null }, { rank: 0, suit: null });
   return cards.map((c, id) => ({ id, ...c }));
-}
-
-function shuffle<T>(list: T[]): T[] {
-  const a = list.slice();
-  for (let i = a.length - 1; i > 0; i--) {
-    const j = Math.floor(Math.random() * (i + 1));
-    [a[i], a[j]] = [a[j], a[i]];
-  }
-  return a;
 }
 
 export const kabooTarget = (length: KabooLength) => (length === 'single' ? null : Number(length));
@@ -688,8 +680,6 @@ function recall(s: KabooState, me: number, owner: number, level: KabooLevel): Gu
   });
 }
 
-const pick = <T>(list: T[]): T => list[Math.floor(Math.random() * list.length)];
-
 /** Initial peek of the CPU: the first cards it hasn't looked at yet. */
 export function kabooCpuLook(s: KabooState, player: PlayerId): KabooMove | null {
   const me = s.players.indexOf(player);
@@ -720,7 +710,7 @@ export function kabooCpuMove(s: KabooState, player: PlayerId, level: KabooLevel 
   const opponents = s.players.map((_, i) => i).filter((i) => i !== me);
 
   if (s.power === 'own') {
-    return unknown.length ? { type: 'peek', owner: me, slot: pick(unknown).slot } : { type: 'skip' };
+    return unknown.length ? { type: 'peek', owner: me, slot: randomItem(unknown).slot } : { type: 'skip' };
   }
   if (s.power === 'other') {
     const targets = opponents.flatMap((o) =>
@@ -728,7 +718,7 @@ export function kabooCpuMove(s: KabooState, player: PlayerId, level: KabooLevel 
         .filter((g) => g.value === null)
         .map((g) => ({ owner: o, slot: g.slot })),
     );
-    return targets.length ? { type: 'peek', ...pick(targets) } : { type: 'skip' };
+    return targets.length ? { type: 'peek', ...randomItem(targets) } : { type: 'skip' };
   }
   if (s.power === 'look') {
     // Black King: an unknown card of an opponent (to swap it if low), else one of ours.
@@ -739,9 +729,9 @@ export function kabooCpuMove(s: KabooState, player: PlayerId, level: KabooLevel 
           .filter((g) => g.value === null)
           .map((g) => ({ owner: o, slot: g.slot })),
       );
-    if (theirs.length) return { type: 'peek', ...pick(theirs) };
-    if (unknown.length) return { type: 'peek', owner: me, slot: pick(unknown).slot };
-    if (own.length) return { type: 'peek', owner: me, slot: pick(own).slot };
+    if (theirs.length) return { type: 'peek', ...randomItem(theirs) };
+    if (unknown.length) return { type: 'peek', owner: me, slot: randomItem(unknown).slot };
+    if (own.length) return { type: 'peek', owner: me, slot: randomItem(own).slot };
     return { type: 'skip' };
   }
   if (s.power === 'swap') {
@@ -754,7 +744,7 @@ export function kabooCpuMove(s: KabooState, player: PlayerId, level: KabooLevel 
     }
     const blind = theirs.filter((g) => g.value === null);
     if (worst && worst.value! >= 8 && blind.length) {
-      const b = pick(blind);
+      const b = randomItem(blind);
       return { type: 'exchange', a: { owner: me, slot: worst.slot }, b: { owner: b.owner, slot: b.slot } };
     }
     return { type: 'skip' };
@@ -763,9 +753,9 @@ export function kabooCpuMove(s: KabooState, player: PlayerId, level: KabooLevel 
   if (s.drawn) {
     const v = kabooValue(s.drawn);
     if (worst && worst.value! > v + margin) return { type: 'swap', slot: worst.slot };
-    if (unknown.length && v <= 4) return { type: 'swap', slot: pick(unknown).slot };
+    if (unknown.length && v <= 4) return { type: 'swap', slot: randomItem(unknown).slot };
     if (s.drawnFrom === 'deck') return { type: 'discard' };
-    return { type: 'swap', slot: (worst ?? pick(own)).slot };
+    return { type: 'swap', slot: (worst ?? randomItem(own)).slot };
   }
 
   // Start of the turn: call Kaboo with a low enough total, or after a long hand.

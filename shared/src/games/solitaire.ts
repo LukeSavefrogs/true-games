@@ -1,6 +1,6 @@
 import type { GameOption, GameOptions, GameResult, MoveCheck, PlayerId, TurnBasedGame } from '../game';
 import { msg } from '../i18n';
-import type { Rng } from './snake';
+import { type Rng, shuffle } from '../random';
 
 /*
  * Solitario Sfida: Klondike solitaire raced by two players on the same
@@ -114,12 +114,10 @@ export const SOLITAIRE_OPTIONS: readonly GameOption[] = [
 
 /** A shuffled deck (Fisher–Yates). */
 export function solShuffle(rng: Rng = Math.random): SolCard[] {
-  const deck = Array.from({ length: SOL_CARDS }, (_, i) => i);
-  for (let i = deck.length - 1; i > 0; i--) {
-    const j = Math.floor(rng() * (i + 1));
-    [deck[i], deck[j]] = [deck[j], deck[i]];
-  }
-  return deck;
+  return shuffle(
+    Array.from({ length: SOL_CARDS }, (_, i) => i),
+    rng,
+  );
 }
 
 /** Deals a deck: column i gets i + 1 cards, the last face up; the rest is the stock. */

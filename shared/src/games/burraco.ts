@@ -1,5 +1,6 @@
 import { msg } from '../i18n';
 import type { GameOption, GameOptions, MoveCheck, PlayerId, TurnBasedGame } from '../game';
+import { shuffle } from '../random';
 
 /**
  * Burraco (Italian rules): two French decks with 4 jokers, 11 cards each and
@@ -219,15 +220,6 @@ export function burracoValue(c: BurracoCard): number {
   if (c.rank === 2) return 20;
   if (c.rank === 1) return 15;
   return c.rank >= 8 ? 10 : 5;
-}
-
-function shuffle<T>(list: T[]): T[] {
-  const a = [...list];
-  for (let i = a.length - 1; i > 0; i--) {
-    const j = Math.floor(Math.random() * (i + 1));
-    [a[i], a[j]] = [a[j], a[i]];
-  }
-  return a;
 }
 
 /* ---------- Melds ---------- */

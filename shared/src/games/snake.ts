@@ -3,6 +3,7 @@
  * `TurnBasedGame` (there are no rooms, results or points), so it isn't in
  * the registry: these pure rules run in the client, and tests cover them.
  */
+import type { Rng } from '../random';
 
 export type SnakeDir = 'up' | 'down' | 'left' | 'right';
 
@@ -60,9 +61,6 @@ export interface SnakeState {
   eaten: number;
   over: boolean;
 }
-
-/** A number in [0, 1), like Math.random (tests pass a seeded one). */
-export type Rng = () => number;
 
 const DELTA: Record<SnakeDir, SnakeCell> = {
   up: { x: 0, y: -1 },

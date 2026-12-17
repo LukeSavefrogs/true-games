@@ -8,6 +8,7 @@ import {
   type TurnBasedGame,
 } from '../game';
 import { msg } from '../i18n';
+import { shuffle } from '../random';
 
 /** A tile: its two halves, 0 to 6 pips each. */
 export type DominoTile = readonly [number, number];
@@ -155,15 +156,6 @@ export function dominoSet(): DominoTile[] {
   return set;
 }
 
-function shuffled<T>(list: T[]): T[] {
-  const out = list.slice();
-  for (let i = out.length - 1; i > 0; i--) {
-    const j = Math.floor(Math.random() * (i + 1));
-    [out[i], out[j]] = [out[j], out[i]];
-  }
-  return out;
-}
-
 /** Open ends of the line: [left, right], null before the first tile. */
 export function dominoEnds(s: Pick<DominoPublic, 'center' | 'left' | 'right'>): [number, number] | null {
   if (!s.center) return null;
@@ -204,7 +196,7 @@ function openerOf(hands: DominoTile[][]): { tile: DominoTile; seat: number } {
 function deal(
   players: number,
 ): Pick<DominoState, 'hands' | 'stock' | 'opener' | 'turn' | 'center' | 'left' | 'right' | 'passed' | 'last'> {
-  const set = shuffled(dominoSet());
+  const set = shuffle(dominoSet());
   const hands = Array.from({ length: players }, () => set.splice(0, DOMINO_HAND));
   const { tile, seat } = openerOf(hands);
   return { hands, stock: set, opener: tile, turn: seat, center: null, left: [], right: [], passed: [], last: null };
