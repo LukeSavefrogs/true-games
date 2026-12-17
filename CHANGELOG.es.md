@@ -9,6 +9,11 @@ y este proyecto sigue el [Versionado Semántico](https://semver.org/lang/es/spec
 
 ## [Unreleased]
 
+### Cambiado
+
+- **Fin de partida**: un toque fuera del resultado ya no lo oculta; se
+  reduce con su botón de flecha (o Esc).
+
 ### Corregido
 
 - **Clasificación**: los títulos y nombres largos ya no sacan la tabla de
