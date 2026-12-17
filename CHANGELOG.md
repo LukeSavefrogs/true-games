@@ -13,7 +13,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 - **Catalog**: games are grouped into categories (cards, board, dice,
   strategy, puzzles, words, arcade, quick), a game can be in more than
-  one. The players and category filters are now in a **Filters** panel
+  one, shown on its page too. The players and category filters are now in a **Filters** panel
   next to the search, and you can pick several of each.
 
 ### Changed
