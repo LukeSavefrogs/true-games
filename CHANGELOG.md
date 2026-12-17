@@ -11,9 +11,9 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Added
 
-- **Catch the Mole**: a new single-player arcade game. Tap the moles
-  popping out of the meadow, but not the bunny: 60 seconds at three
-  difficulties, or Three lives, with combos, missions and records.
+- **Catch the Mole**: a new arcade game. Tap the moles popping out of
+  the meadow, but not the bunny. Alone (60 seconds or Three lives), or
+  1 vs 1 online on one meadow or on the same device.
 
 - **Catalog**: games are grouped into categories (cards, board, dice,
   strategy, puzzles, words, arcade, quick), a game can be in more than
