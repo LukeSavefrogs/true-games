@@ -175,7 +175,7 @@ export function CardMotion({ trigger, reset, from, to, extra, className = '', ch
      * above the real cards, so a neighbour still in flight would cover the
      * wrong side of it for a moment.
      */
-    const groups = new Map<string, { flying: number; landed: (() => void)[] }>();
+    const groups = new Map<string, { flying: number; landed: (() => void)[]; endMs: number }>();
 
     let arrivals = 0;
     now.forEach((s, key) => {
@@ -264,9 +264,10 @@ export function CardMotion({ trigger, reset, from, to, extra, className = '', ch
         { duration: FLIGHT.durationMs, delay, easing: FLIGHT.easing, fill: 'both' },
       );
       if (real) real.style.visibility = 'hidden';
-      const group = real && s.zone ? (groups.get(s.zone) ?? { flying: 0, landed: [] }) : null;
+      const group = real && s.zone ? (groups.get(s.zone) ?? { flying: 0, landed: [], endMs: 0 }) : null;
       if (group && s.zone) {
         group.flying++;
+        group.endMs = Math.max(group.endMs, delay + FLIGHT.durationMs);
         groups.set(s.zone, group);
       }
       let done = false;
@@ -291,9 +292,9 @@ export function CardMotion({ trigger, reset, from, to, extra, className = '', ch
         group.landed.push(stop);
         if (--group.flying === 0) group.landed.splice(0).forEach((f) => f());
         else {
-          // Never wait forever for a neighbour whose animation stalled.
+          // Wait for the last neighbour to land, but never forever if its animation stalled.
           clearTimeout(safety);
-          safety = setTimeout(stop, FLIGHT.maxLandWaitMs);
+          safety = setTimeout(stop, group.endMs - delay - FLIGHT.durationMs + 800);
         }
       }
       anim.onfinish = land;
