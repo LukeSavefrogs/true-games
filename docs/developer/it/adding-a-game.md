@@ -2,7 +2,7 @@
 
 ## Passi
 
-1. **Regole**: `shared/src/games/<gioco>.ts`, che implementa `TurnBasedGame` (`shared/src/game.ts`). Registralo in `shared/src/registry.ts`.
+1. **Regole**: `shared/src/games/<gioco>.ts`, che implementa `TurnBasedGame` (`shared/src/game.ts`). Registralo in `shared/src/registry.ts`. Per il caso (mescolate, dadi, scelte casuali del computer) usa `shuffle`, `randomInt` e `randomItem` di `shared/src/random.ts`: accettano un `Rng` facoltativo, così i test possono passare `seededRng(seme)` e ottenere sempre la stessa partita.
 2. **Test**: `shared/src/games/<gioco>.test.ts`, più un caso in `shared/src/playthrough.test.ts`, dove il computer gioca partite intere.
 3. **Schermata**: `client/src/games/<gioco>/`, registrata in `client/src/games/index.ts` con `lazyGame(() => import(...))`, così il suo codice si scarica solo quando apri il gioco. Ha:
    - l'immagine in `art`: `client/src/assets/games/<gioco>.webp`, 640×480;

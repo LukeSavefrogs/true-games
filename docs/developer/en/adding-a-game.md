@@ -2,7 +2,7 @@
 
 ## Steps
 
-1. **Rules**: `shared/src/games/<game>.ts`, implementing `TurnBasedGame` (`shared/src/game.ts`). Register it in `shared/src/registry.ts`.
+1. **Rules**: `shared/src/games/<game>.ts`, implementing `TurnBasedGame` (`shared/src/game.ts`). Register it in `shared/src/registry.ts`. For chance (shuffles, dice, the computer's random choices) use `shuffle`, `randomInt` and `randomItem` from `shared/src/random.ts`: they take an optional `Rng`, so tests can pass `seededRng(seed)` and always get the same game.
 2. **Tests**: `shared/src/games/<game>.test.ts`, plus a case in `shared/src/playthrough.test.ts`, where the computer plays whole games.
 3. **Screen**: `client/src/games/<game>/`, registered in `client/src/games/index.ts` with `lazyGame(() => import(...))`, so its code downloads only when the game opens. It has:
    - the picture in `art`: `client/src/assets/games/<game>.webp`, 640×480;
