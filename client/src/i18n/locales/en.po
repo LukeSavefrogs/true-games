@@ -3410,6 +3410,7 @@ msgstr "Classic"
 #: src/components/missionRules.ts
 #: src/games/airhockey/AirHockeyLocal.tsx
 #: src/games/battleship/BattleshipLocal.tsx
+#: src/games/blocks/BlocksLocal.tsx
 #: src/games/chess/ChessLocal.tsx
 #: src/games/dama/DamaLocal.tsx
 #: src/games/farkle/FarkleLocal.tsx
@@ -3430,6 +3431,7 @@ msgstr "Easy"
 
 #: src/components/missionRules.ts
 #: src/games/airhockey/AirHockeyLocal.tsx
+#: src/games/blocks/BlocksLocal.tsx
 #: src/games/kaboo/KabooLocal.tsx
 #: src/games/mole/LocalDuel.tsx
 #: src/games/mole/LocalMole.tsx
@@ -3444,6 +3446,7 @@ msgstr "Medium"
 #: src/components/missionRules.ts
 #: src/games/airhockey/AirHockeyLocal.tsx
 #: src/games/battleship/BattleshipLocal.tsx
+#: src/games/blocks/BlocksLocal.tsx
 #: src/games/chess/ChessLocal.tsx
 #: src/games/dama/DamaLocal.tsx
 #: src/games/farkle/FarkleLocal.tsx
@@ -3631,6 +3634,7 @@ msgid "Punteggio"
 msgstr "Score"
 
 #: src/games/2048/Local2048.tsx
+#: src/games/blocks/BlocksLocal.tsx
 #: src/games/mole/LocalMole.tsx
 #: src/games/snake/SnakeLocal.tsx
 #: src/games/solitaire/SolitaireSolo.tsx
@@ -3649,6 +3653,7 @@ msgid "Hai creato la tessera {G2048_GOAL}: hai vinto! Puoi continuare a giocare 
 msgstr "You made the {G2048_GOAL} tile: you win! You can keep playing to beat your record."
 
 #: src/games/2048/Local2048.tsx
+#: src/games/blocks/BlocksLocal.tsx
 #: src/games/fifteen/LocalFifteen.tsx
 #: src/games/solitaire/SolitaireSolo.tsx
 #: src/games/sudoku/SudokuLocal.tsx
@@ -3656,6 +3661,7 @@ msgid "Nuova partita"
 msgstr "New game"
 
 #: src/games/2048/Local2048.tsx
+#: src/games/blocks/BlocksLocal.tsx
 #: src/games/fifteen/LocalFifteen.tsx
 #: src/games/mole/LocalMole.tsx
 #: src/games/snake/SnakeLocal.tsx
@@ -3809,6 +3815,7 @@ msgstr "Practice against the computer"
 
 #: src/games/airhockey/AirHockeyLocal.tsx
 #: src/games/battleship/BattleshipLocal.tsx
+#: src/games/blocks/BlocksLocal.tsx
 #: src/games/chess/ChessLocal.tsx
 #: src/games/dama/DamaLocal.tsx
 #: src/games/farkle/FarkleLocal.tsx
@@ -3825,6 +3832,7 @@ msgstr "Difficulty"
 
 #: src/games/airhockey/AirHockeyLocal.tsx
 #: src/games/battleship/BattleshipLocal.tsx
+#: src/games/blocks/BlocksLocal.tsx
 #: src/games/burraco/BurracoLocal.tsx
 #: src/games/chess/ChessLocal.tsx
 #: src/games/dama/DamaLocal.tsx
@@ -4189,6 +4197,197 @@ msgstr "{name}: {state}"
 msgid "Navi rimaste: {n}"
 msgstr "Ships left: {n}"
 
+#: src/games/blocks/BlocksLocal.tsx
+#: src/games/mole/LocalMole.tsx
+#: src/games/snake/SnakeLocal.tsx
+#: src/games/sudoku/SudokuLocal.tsx
+msgid "Partita in solitaria"
+msgstr "Solo game"
+
+#. placeholder {0}: BLOCKS_START_LEVEL[level]
+#: src/games/blocks/BlocksLocal.tsx
+msgid "Si parte dal livello {0}: i pezzi scendono più veloci a ogni livello."
+msgstr "You start from level {0}: pieces fall faster at every level."
+
+#: src/games/blocks/BlocksLocal.tsx
+#: src/games/snake/SnakeLocal.tsx
+msgid "Comandi"
+msgstr "Controls"
+
+#: src/games/blocks/BlocksLocal.tsx
+#: src/games/snake/SnakeLocal.tsx
+msgid "Swipe"
+msgstr "Swipe"
+
+#: src/games/blocks/BlocksLocal.tsx
+#: src/games/snake/SnakeLocal.tsx
+msgid "Tasti"
+msgstr "Buttons"
+
+#: src/games/blocks/BlocksLocal.tsx
+#: src/games/kaboo/KabooTable.tsx
+#: src/games/mole/LocalMole.tsx
+#: src/pages/LeaderboardPage.tsx
+msgid "Punti"
+msgstr "Points"
+
+#: src/games/blocks/BlocksLocal.tsx
+msgid "Livello"
+msgstr "Level"
+
+#: src/games/blocks/BlocksLocal.tsx
+msgid "Righe"
+msgstr "Lines"
+
+#: src/games/blocks/BlocksLocal.tsx
+msgid "In pausa"
+msgstr "Paused"
+
+#: src/games/blocks/BlocksLocal.tsx
+msgid "Riprendi"
+msgstr "Resume"
+
+#: src/games/blocks/BlocksLocal.tsx
+#: src/games/burraco/BurracoTable.tsx
+#: src/games/fivedice/FiveDiceTable.tsx
+#: src/games/mole/LocalMole.tsx
+#: src/games/rubamazzo/RubamazzoTable.tsx
+#: src/games/snake/SnakeLocal.tsx
+#: src/games/solitaire/SolitaireSolo.tsx
+#: src/games/sudoku/SudokuLocal.tsx
+msgid "Partita finita"
+msgstr "Game over"
+
+#. placeholder {0}: p.score
+#. placeholder {0}: state.score
+#. placeholder {0}: v.scores[keys[0]]
+#: src/games/blocks/BlocksLocal.tsx
+#: src/games/burraco/BurracoTable.tsx
+#: src/games/solitaire/SolitaireTable.tsx
+msgid "{0, plural, one {# punto} other {# punti}}"
+msgstr "{0, plural, one {# point} other {# points}}"
+
+#. placeholder {0}: state.lines
+#: src/games/blocks/BlocksLocal.tsx
+msgid "{0, plural, one {# riga} other {# righe}}"
+msgstr "{0, plural, one {# line} other {# lines}}"
+
+#: src/games/blocks/BlocksLocal.tsx
+#: src/games/mole/LocalDuel.tsx
+#: src/games/sudoku/SudokuLocal.tsx
+msgid "Cambia difficoltà"
+msgstr "Change difficulty"
+
+#: src/games/blocks/BlocksLocal.tsx
+msgid "Prossimo"
+msgstr "Next"
+
+#: src/games/blocks/BlocksLocal.tsx
+msgid "Pausa"
+msgstr "Pause"
+
+#: src/games/blocks/BlocksLocal.tsx
+#: src/games/snake/SnakeLocal.tsx
+msgid "Sinistra"
+msgstr "Left"
+
+#: src/games/blocks/BlocksLocal.tsx
+msgid "Ruota"
+msgstr "Rotate"
+
+#: src/games/blocks/BlocksLocal.tsx
+#: src/games/snake/SnakeLocal.tsx
+msgid "Destra"
+msgstr "Right"
+
+#: src/games/blocks/BlocksLocal.tsx
+#: src/games/snake/SnakeLocal.tsx
+msgid "Giù"
+msgstr "Down"
+
+#: src/games/blocks/BlocksLocal.tsx
+msgid "Fai cadere"
+msgstr "Drop"
+
+#: src/games/blocks/BlocksLocal.tsx
+msgid "Tocca per ruotare, trascina per spostare, scorri in giù di colpo per far cadere"
+msgstr "Tap to rotate, drag to move, swipe down quickly to drop"
+
+#: src/games/blocks/BlocksLocal.tsx
+msgid "Frecce per spostare e ruotare, barra spaziatrice per far cadere, P per la pausa"
+msgstr "Arrows to move and rotate, space bar to drop, P to pause"
+
+#: src/games/blocks/BlocksRules.tsx
+msgid "Incastrare i blocchi che cadono dall'alto per riempire righe intere: ogni riga piena sparisce e dà punti. Fai più punti che puoi prima che la pila arrivi in cima."
+msgstr "Fit the falling blocks together to fill whole lines: every full line disappears and scores points. Score as many points as you can before the stack reaches the top."
+
+#: src/games/blocks/BlocksRules.tsx
+msgid "Il pozzo è largo {BLOCKS_COLS} caselle e alto {BLOCKS_ROWS}. Dall'alto cade un pezzo alla volta, scelto tra sette forme di quattro quadretti; ogni sette pezzi escono tutte e sette, in ordine casuale. Nel riquadro <0>Prossimo</0> vedi il pezzo che arriva dopo."
+msgstr "The well is {BLOCKS_COLS} squares wide and {BLOCKS_ROWS} tall. One piece at a time falls from the top, out of seven shapes made of four squares; every seven pieces all seven come out, in random order. The <0>Next</0> box shows the piece that comes after."
+
+#: src/games/blocks/BlocksRules.tsx
+msgid "Mentre scende puoi spostare il pezzo a destra e a sinistra, ruotarlo, farlo scendere più in fretta o farlo cadere di colpo. Il contorno tratteggiato in basso mostra dove si fermerà. Quando tocca il fondo o un altro blocco hai ancora un attimo per spostarlo, poi resta fermo lì."
+msgstr "While it falls you can move the piece left and right, rotate it, make it fall faster or drop it at once. The dashed outline below shows where it will stop. When it touches the bottom or another block you still have a moment to move it, then it stays there."
+
+#: src/games/blocks/BlocksRules.tsx
+msgid "<0>Swipe</0>: tocca il pozzo per ruotare, trascina il dito a destra o a sinistra per spostare il pezzo, trascinalo piano in giù per farlo scendere, scorri in giù di colpo per farlo cadere."
+msgstr "<0>Swipe</0>: tap the well to rotate, drag your finger left or right to move the piece, drag it slowly down to make it fall, swipe down quickly to drop it."
+
+#: src/games/blocks/BlocksRules.tsx
+msgid "<0>Tasti</0>: sotto il pozzo compaiono i pulsanti per spostare, ruotare, scendere e far cadere; tenendo premute le frecce il pezzo continua a muoversi."
+msgstr "<0>Buttons</0>: buttons to move, rotate, go down and drop appear under the well; holding an arrow keeps the piece moving."
+
+#: src/games/blocks/BlocksRules.tsx
+msgid "Sul computer: frecce destra e sinistra per spostare, freccia su (o X) per ruotare, Z per ruotare all'indietro, freccia giù per scendere, barra spaziatrice per far cadere, P per la pausa."
+msgstr "On a computer: left and right arrows to move, up arrow (or X) to rotate, Z to rotate back, down arrow to go down, space bar to drop, P to pause."
+
+#: src/games/blocks/BlocksRules.tsx
+msgid "Una riga piena sparisce e i blocchi sopra scendono."
+msgstr "A full line disappears and the blocks above it move down."
+
+#. placeholder {0}: BLOCKS_START_LEVEL.easy
+#. placeholder {1}: BLOCKS_START_LEVEL.medium
+#. placeholder {2}: BLOCKS_START_LEVEL.hard
+#: src/games/blocks/BlocksRules.tsx
+msgid "Prima di iniziare scegli la difficoltà: <0>Facile</0> parte dal livello {0}, <1>Medio</1> dal {1}, <2>Difficile</2> dal {2}. Ogni {BLOCKS_LINES_PER_LEVEL} righe eliminate sali di un livello e i pezzi cadono più veloci."
+msgstr "Before starting, choose the difficulty: <0>Easy</0> starts from level {0}, <1>Medium</1> from {1}, <2>Hard</2> from {2}. Every {BLOCKS_LINES_PER_LEVEL} lines cleared you go up a level and pieces fall faster."
+
+#: src/games/blocks/BlocksRules.tsx
+msgid "Con il pulsante Pausa (o aprendo le regole) il gioco si ferma; dalla pausa puoi anche ricominciare da capo."
+msgstr "The Pause button (or opening the rules) stops the game; from the pause you can also start over."
+
+#: src/games/blocks/BlocksRules.tsx
+msgid "La partita finisce quando un nuovo pezzo non ha più spazio per entrare nel pozzo."
+msgstr "The game ends when a new piece has no room left to enter the well."
+
+#: src/games/blocks/BlocksRules.tsx
+msgid "Punti per le righe eliminate con un solo pezzo, moltiplicati per il livello:"
+msgstr "Points for the lines cleared by a single piece, times the level:"
+
+#: src/games/blocks/BlocksRules.tsx
+msgid "1 riga: {single}"
+msgstr "1 line: {single}"
+
+#: src/games/blocks/BlocksRules.tsx
+msgid "2 righe insieme: {double}"
+msgstr "2 lines at once: {double}"
+
+#: src/games/blocks/BlocksRules.tsx
+msgid "3 righe insieme: {triple}"
+msgstr "3 lines at once: {triple}"
+
+#: src/games/blocks/BlocksRules.tsx
+msgid "4 righe insieme: {four}"
+msgstr "4 lines at once: {four}"
+
+#: src/games/blocks/BlocksRules.tsx
+msgid "Far scendere il pezzo a mano dà 1 punto per riga, farlo cadere di colpo 2 punti per riga."
+msgstr "Moving the piece down by hand gives 1 point per row, dropping it at once 2 points per row."
+
+#: src/games/blocks/BlocksRules.tsx
+msgid "Il punteggio più alto resta salvato come <0>record</0>, uno per ogni difficoltà. Nella pagina Classifica, sotto Record, puoi confrontarlo con quello degli altri giocatori. Le partite non danno punti in classifica, ma fanno avanzare le missioni in singolo del profilo, che danno punti extra."
+msgstr "Your highest score is saved as your <0>record</0>, one for each difficulty. On the Leaderboard page, under Record, you can compare it with other players'. Games give no leaderboard points, but they advance the single-player missions of your profile, which give bonus points."
+
 #: src/games/briscola/BriscolaLocal.tsx
 #: src/games/ludo/LudoLocal.tsx
 #: src/games/oca/OcaLocal.tsx
@@ -4552,13 +4751,6 @@ msgstr "Us"
 msgid "Loro"
 msgstr "Them"
 
-#. placeholder {0}: p.score
-#. placeholder {0}: v.scores[keys[0]]
-#: src/games/burraco/BurracoTable.tsx
-#: src/games/solitaire/SolitaireTable.tsx
-msgid "{0, plural, one {# punto} other {# punti}}"
-msgstr "{0, plural, one {# point} other {# points}}"
-
 #: src/games/burraco/BurracoTable.tsx
 msgid "Smazzata {n}: carte distribuite"
 msgstr "Hand {n}: cards dealt"
@@ -4660,16 +4852,6 @@ msgstr "{name} closes the hand!"
 #: src/games/burraco/BurracoTable.tsx
 msgid "Il mazzo è finito: smazzata chiusa senza bonus"
 msgstr "The deck ran out: hand over with no bonus"
-
-#: src/games/burraco/BurracoTable.tsx
-#: src/games/fivedice/FiveDiceTable.tsx
-#: src/games/mole/LocalMole.tsx
-#: src/games/rubamazzo/RubamazzoTable.tsx
-#: src/games/snake/SnakeLocal.tsx
-#: src/games/solitaire/SolitaireSolo.tsx
-#: src/games/sudoku/SudokuLocal.tsx
-msgid "Partita finita"
-msgstr "Game over"
 
 #: src/games/burraco/BurracoTable.tsx
 msgid "Smazzata finita: ecco i punti"
@@ -6697,6 +6879,14 @@ msgid "Fai scorrere le tessere e rimettile in ordine da 1 a 15."
 msgstr "Slide the tiles and put them back in order from 1 to 15."
 
 #: src/games/index.ts
+msgid "Pioggia di blocchi"
+msgstr "Block Rain"
+
+#: src/games/index.ts
+msgid "Incastra i blocchi che cadono, completa le righe e batti il record."
+msgstr "Fit the falling blocks together, complete lines and beat your record."
+
+#: src/games/index.ts
 msgid "Acchiappa la talpa"
 msgstr "Catch the Mole"
 
@@ -7016,12 +7206,6 @@ msgstr "Next hand in"
 #: src/games/kaboo/KabooTable.tsx
 msgid "Carta coperta {n} di {name}"
 msgstr "Face-down card {n} of {name}"
-
-#: src/games/kaboo/KabooTable.tsx
-#: src/games/mole/LocalMole.tsx
-#: src/pages/LeaderboardPage.tsx
-msgid "Punti"
-msgstr "Points"
 
 #: src/games/kaboo/KabooTable.tsx
 msgid "A punti: {target} · mano {n}"
@@ -7348,11 +7532,6 @@ msgstr "Two players on one device"
 msgid "Ognuno ha il suo prato, con le stesse talpe: vince chi fa più punti in 60 secondi."
 msgstr "Each has a meadow, with the same moles: whoever scores more in 60 seconds wins."
 
-#: src/games/mole/LocalDuel.tsx
-#: src/games/sudoku/SudokuLocal.tsx
-msgid "Cambia difficoltà"
-msgstr "Change difficulty"
-
 #. placeholder {0}: scores[p]
 #. placeholder {0}: state.score
 #. placeholder {0}: view.scores[i]
@@ -7389,12 +7568,6 @@ msgstr "60 seconds. Moles vanish in a flash, up to 3 at a time."
 #: src/games/mole/LocalMole.tsx
 msgid "A tempo"
 msgstr "Timed"
-
-#: src/games/mole/LocalMole.tsx
-#: src/games/snake/SnakeLocal.tsx
-#: src/games/sudoku/SudokuLocal.tsx
-msgid "Partita in solitaria"
-msgstr "Solo game"
 
 #: src/games/mole/LocalMole.tsx
 msgid "Modalità"
@@ -8632,18 +8805,6 @@ msgid "Velocità"
 msgstr "Speed"
 
 #: src/games/snake/SnakeLocal.tsx
-msgid "Comandi"
-msgstr "Controls"
-
-#: src/games/snake/SnakeLocal.tsx
-msgid "Swipe"
-msgstr "Swipe"
-
-#: src/games/snake/SnakeLocal.tsx
-msgid "Tasti"
-msgstr "Buttons"
-
-#: src/games/snake/SnakeLocal.tsx
 msgid "Frutta"
 msgstr "Fruit"
 
@@ -8668,18 +8829,6 @@ msgstr "Direction"
 #: src/games/snake/SnakeLocal.tsx
 msgid "Su"
 msgstr "Up"
-
-#: src/games/snake/SnakeLocal.tsx
-msgid "Sinistra"
-msgstr "Left"
-
-#: src/games/snake/SnakeLocal.tsx
-msgid "Destra"
-msgstr "Right"
-
-#: src/games/snake/SnakeLocal.tsx
-msgid "Giù"
-msgstr "Down"
 
 #: src/games/snake/SnakeLocal.tsx
 msgid "Scorri sull'arena o usa le frecce per partire"
