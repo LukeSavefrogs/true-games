@@ -15,7 +15,7 @@ import {
 import { z } from 'zod';
 import { pushEndpoint } from './push';
 
-export type Parsed<T> = { ok: true; data: T } | { ok: false; error: string };
+type Parsed<T> = { ok: true; data: T } | { ok: false; error: string };
 
 const asObject = (input: unknown) =>
   input !== null && typeof input === 'object' && !Array.isArray(input) ? input : {};
@@ -49,7 +49,7 @@ const EMAIL = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 /** Emailed tokens: 32 random bytes in base64url. */
 const EMAILED_TOKEN = /^[A-Za-z0-9_-]{43}$/;
 
-export const USERNAME_ERROR = msg('Il nome utente deve avere 3-20 caratteri tra lettere, numeri e _');
+const USERNAME_ERROR = msg('Il nome utente deve avere 3-20 caratteri tra lettere, numeri e _');
 const SHORT_PASSWORD = msg('La password deve avere almeno 8 caratteri');
 const BAD_EMAIL = msg('Email non valida');
 
@@ -89,7 +89,7 @@ export const equippedItem = z.string().max(64).nullable();
 
 const gameId = z.custom<GameId | SoloGameId>((v) => isCatalogGameId(v));
 /** Another player's id. */
-const userId = z.string().max(64);
+const userId = z.string().min(1).max(64);
 /** An https address of a known push service. */
 const endpoint = z.string().refine((v) => pushEndpoint(v) !== null);
 const pushKey = z.string().min(1).max(200);
