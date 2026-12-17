@@ -14,6 +14,7 @@ export const SOLO_LEVEL_NAMES: Record<SoloResultGameId, Record<string, MessageDe
   solitaire: { 1: msg`1 carta`, 3: msg`3 carte` },
   '2048': {},
   fifteen: {},
+  mole: { lives: msg`Tre vite`, easy: msg`Facile`, medium: msg`Medio`, hard: msg`Difficile` },
 };
 
 /** What a score counts, for the games whose record is a score. */
@@ -23,6 +24,7 @@ const SCORE_UNITS: Record<SoloResultGameId, ((n: number) => string) | null> = {
   solitaire: null,
   '2048': null,
   fifteen: null,
+  mole: (n) => plural(n, { one: '# punto', other: '# punti' }),
 };
 
 /** What a record is, for the games whose score needs saying. */
