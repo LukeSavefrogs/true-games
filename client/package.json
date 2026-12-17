@@ -11,9 +11,6 @@
     "i18n:extract": "lingui extract --clean"
   },
   "dependencies": {
-    "@dnd-kit/collision": "^0.5.4",
-    "@dnd-kit/dom": "^0.5.4",
-    "@dnd-kit/react": "^0.5.4",
     "@fontsource/montserrat": "^5.3.1",
     "@fontsource/shantell-sans": "^5.3.1",
     "@lingui/core": "^6.13.0",
