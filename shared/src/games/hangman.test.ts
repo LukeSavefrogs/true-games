@@ -56,7 +56,7 @@ describe('words', () => {
       for (const word of Object.values(words).flat()) {
         expect(hangmanCheckWord(word, false)).toEqual({ ok: true, word });
       }
-      for (const list of Object.values(words)) {
+      for (const list of Object.values<readonly string[]>(words)) {
         expect(list.length).toBeGreaterThanOrEqual(100);
         // Folded like the guesses, so 'CAFÈ' and 'CAFE' count as the same word.
         const folded = list.map((w) => w.normalize('NFD').replace(/[\u0300-\u036f]/g, ''));
