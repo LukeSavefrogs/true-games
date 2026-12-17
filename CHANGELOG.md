@@ -21,6 +21,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   piece slides over the board instead of under the light squares.
 - **Leaderboard**: long titles and names no longer push the table off
   the screen on phones: level and title wrap under the name.
+- **End screen**: the result now always shows in the middle of the
+  screen, also on short phones or when the browser bar is visible.
 
 ## [0.8.0] - 2026-12-17
 
