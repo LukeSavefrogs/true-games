@@ -3,7 +3,6 @@ import { useEffect, useRef, useState, type PointerEvent as ReactPointerEvent } f
 
 /** A pointer that moves this far (in px) drags the card instead of tapping it. */
 const DRAG_PX = 6;
-/** Clicks this soon after a drag ends belong to it and are ignored. */
 
 export interface CardDrag<T> {
   id: number;
