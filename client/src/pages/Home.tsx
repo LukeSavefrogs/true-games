@@ -1,22 +1,9 @@
 import type { MessageDescriptor } from '@lingui/core';
 import { t, ph, msg } from '@lingui/core/macro';
 
-import { CATEGORIES, CATEGORY, type GameCategory, playerCounts } from '@veroplay/shared';
+import { CATEGORY, type GameCategory, playerCounts } from '@veroplay/shared';
 import Fuse from 'fuse.js';
-import {
-  Crown,
-  Dices,
-  Gamepad2,
-  Grid2x2,
-  type LucideIcon,
-  Puzzle,
-  Search,
-  Spade,
-  Star,
-  Trophy,
-  WholeWord,
-  Zap,
-} from 'lucide-react';
+import { Search, Star, Trophy } from 'lucide-react';
 import { useEffect, useState } from 'react';
 import { Link } from 'react-router';
 import soonArt from '../assets/games/soon.webp';
@@ -25,6 +12,7 @@ import { InstallBanner } from '../components/InstallBanner';
 import { PushBanner } from '../components/PushBanner';
 import { SortMenu } from '../components/SortMenu';
 import { gameList, type GameUi } from '../games';
+import { CATEGORY_FILTERS } from '../games/categories';
 import { locale, tr } from '../i18n';
 import { leaveIdleRoom } from '../net/activeGame';
 import { loadCatalogPrefs, toggleFavorite, useCatalogPrefs } from '../net/catalog';
@@ -36,18 +24,6 @@ const SORTS: { value: Sort; label: MessageDescriptor }[] = [
   { value: 'name', label: msg`Ordine alfabetico` },
   { value: 'played', label: msg`Più giocati` },
 ];
-
-const CATEGORY_LABELS: Record<GameCategory, { label: MessageDescriptor; icon: LucideIcon }> = {
-  cards: { label: msg`Carte`, icon: Spade },
-  board: { label: msg`Tavolo`, icon: Grid2x2 },
-  dice: { label: msg`Dadi`, icon: Dices },
-  strategy: { label: msg`Strategia`, icon: Crown },
-  puzzle: { label: msg`Rompicapo`, icon: Puzzle },
-  words: { label: msg`Parole`, icon: WholeWord },
-  arcade: { label: msg`Arcade`, icon: Gamepad2 },
-  quick: { label: msg`Rapidi`, icon: Zap },
-};
-const CATEGORY_FILTERS = CATEGORIES.map((value) => ({ value, ...CATEGORY_LABELS[value] }));
 
 // Kept while navigating, reset when the site is opened again.
 let lastSort: Sort = 'recent';
