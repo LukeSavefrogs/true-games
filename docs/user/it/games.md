@@ -6,7 +6,7 @@ Tocca **Sfoglia i nostri giochi** per aprire il catalogo.
 
 - Tocca la stellina di un gioco per metterlo tra i preferiti: i preferiti restano sempre in cima.
 - **Ordina** cambia l'ordine degli altri giochi: più recenti, alfabetico o quelli che giochi di più.
-- Cerca un gioco per nome, o mostra solo i giochi per un certo numero di giocatori.
+- Cerca un gioco per nome. **Filtri** mostra solo i giochi per un certo numero di giocatori o di una categoria (carte, tavolo, dadi, strategia, rompicapo, parole, arcade, rapidi).
 
 Ogni gioco ha le sue **Regole**, prima della partita e durante.
 

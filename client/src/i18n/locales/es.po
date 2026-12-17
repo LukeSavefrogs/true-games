@@ -2696,6 +2696,52 @@ msgstr "Reintentar"
 msgid "Dettagli tecnici"
 msgstr "Detalles técnicos"
 
+#: src/components/FilterMenu.tsx
+msgid "{n, plural, one {# giocatore} other {# giocatori}}"
+msgstr "{n, plural, one {# jugador} other {# jugadores}}"
+
+#: src/components/FilterMenu.tsx
+msgid "Filtri"
+msgstr "Filtros"
+
+#: src/components/FilterMenu.tsx
+#: src/games/domino/DominoLocal.tsx
+#: src/games/farkle/FarkleLocal.tsx
+#: src/games/fivedice/FiveDiceLocal.tsx
+#: src/pages/RecordsBoard.tsx
+msgid "Giocatori"
+msgstr "Jugadores"
+
+#: src/components/FilterMenu.tsx
+msgid "Numero di giocatori"
+msgstr "Número de jugadores"
+
+#: src/components/FilterMenu.tsx
+#: src/pages/LeaderboardPage.tsx
+#: src/pages/RecordsBoard.tsx
+msgid "Tutti"
+msgstr "Todos"
+
+#: src/components/FilterMenu.tsx
+msgid "Categoria"
+msgstr "Categoría"
+
+#: src/components/FilterMenu.tsx
+msgid "Tutte"
+msgstr "Todas"
+
+#: src/components/FilterMenu.tsx
+msgid "Azzera"
+msgstr "Restablecer"
+
+#: src/components/FilterMenu.tsx
+msgid "{results, plural, one {Mostra # gioco} other {Mostra # giochi}}"
+msgstr "{results, plural, one {Mostrar # juego} other {Mostrar # juegos}}"
+
+#: src/components/FilterMenu.tsx
+msgid "Togli il filtro {filter}"
+msgstr "Quitar el filtro {filter}"
+
 #: src/components/GameOptionsForm.tsx
 #: src/components/RulesButton.tsx
 msgid "Regole"
@@ -4812,6 +4858,39 @@ msgstr "Compañero (ordenador)"
 msgid "Computer {n}"
 msgstr "Ordenador {n}"
 
+#: src/games/categories.ts
+#: src/games/scopa/ScopaTable.tsx
+msgid "Carte"
+msgstr "Cartas"
+
+#: src/games/categories.ts
+msgid "Tavolo"
+msgstr "Tablero"
+
+#: src/games/categories.ts
+msgid "Dadi"
+msgstr "Dados"
+
+#: src/games/categories.ts
+msgid "Strategia"
+msgstr "Estrategia"
+
+#: src/games/categories.ts
+msgid "Rompicapo"
+msgstr "Rompecabezas"
+
+#: src/games/categories.ts
+msgid "Parole"
+msgstr "Palabras"
+
+#: src/games/categories.ts
+msgid "Arcade"
+msgstr "Arcade"
+
+#: src/games/categories.ts
+msgid "Rapidi"
+msgstr "Rápidos"
+
 #: src/games/chess/ChessBoard.tsx
 msgid "Scacchiera"
 msgstr "Tablero de ajedrez"
@@ -5274,13 +5353,6 @@ msgstr "Tablas: demasiadas jugadas sin capturas ni peones movidos"
 #: src/games/kaboo/KabooTable.tsx
 msgid "Tempo per la mossa"
 msgstr "Tiempo para la jugada"
-
-#: src/games/domino/DominoLocal.tsx
-#: src/games/farkle/FarkleLocal.tsx
-#: src/games/fivedice/FiveDiceLocal.tsx
-#: src/pages/RecordsBoard.tsx
-msgid "Giocatori"
-msgstr "Jugadores"
 
 #: src/games/domino/DominoLocal.tsx
 #: src/games/farkle/FarkleLocal.tsx
@@ -8140,10 +8212,6 @@ msgid "con"
 msgstr "con"
 
 #: src/games/scopa/ScopaTable.tsx
-msgid "Carte"
-msgstr "Cartas"
-
-#: src/games/scopa/ScopaTable.tsx
 msgid "Settebello"
 msgstr "Siete de oros"
 
@@ -9409,6 +9477,10 @@ msgid "Questo gioco non esiste, o il link è sbagliato."
 msgstr "Este juego no existe o el enlace está mal."
 
 #: src/pages/GamePage.tsx
+msgid "Categorie"
+msgstr "Categorías"
+
+#: src/pages/GamePage.tsx
 msgid "Gioca da solo"
 msgstr "Jugar solo"
 
@@ -9456,20 +9528,6 @@ msgstr "¿A qué jugamos?"
 #: src/pages/Home.tsx
 msgid "Cerca un gioco"
 msgstr "Busca un juego"
-
-#: src/pages/Home.tsx
-msgid "Numero di giocatori"
-msgstr "Número de jugadores"
-
-#: src/pages/Home.tsx
-#: src/pages/LeaderboardPage.tsx
-#: src/pages/RecordsBoard.tsx
-msgid "Tutti"
-msgstr "Todos"
-
-#: src/pages/Home.tsx
-msgid "{n, plural, one {# giocatore} other {# giocatori}}"
-msgstr "{n, plural, one {# jugador} other {# jugadores}}"
 
 #: src/pages/Home.tsx
 msgid "Nessun gioco trovato."

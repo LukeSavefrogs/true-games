@@ -9,6 +9,14 @@ e questo progetto segue il [Versionamento Semantico](https://semver.org/lang/it/
 
 ## [Unreleased]
 
+### Aggiunto
+
+- **Catalogo**: i giochi sono divisi in categorie (carte, tavolo, dadi,
+  strategia, rompicapo, parole, arcade, rapidi), anche più di una per
+  gioco, mostrate anche nella sua pagina. I filtri per giocatori e
+  categoria sono ora nel pannello **Filtri** accanto alla ricerca, e se
+  ne possono scegliere più di uno.
+
 ### Modificato
 
 - **Impiccato**: 100 parole per categoria in ogni lingua, invece di 48,
