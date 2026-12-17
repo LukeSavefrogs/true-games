@@ -59,6 +59,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Fixed
 
+- **Timed challenges**: the short versions of a game no longer complete
+  its challenge: a single hand of Scopa or Domino, Rapid Burraco, quick
+  Air Hockey and Rock, Paper, Scissors, or Chess with a short clock.
+
 - **Top bar**: the Leaderboard icon shows its name when you hover over
   it, like the sound and profile icons.
 - **Online games**: the phone's or browser's back button now asks before

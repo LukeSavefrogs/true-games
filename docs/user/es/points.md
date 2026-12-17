@@ -26,7 +26,7 @@ Abre tu perfil, **Misiones**:
 
 - **Diarias**: tres misiones nuevas cada día, iguales para todos.
 - **Logros**: victorias, partidas, tiempo de juego.
-- **Desafíos contrarreloj**: gana una partida rápido.
+- **Desafíos contrarreloj**: gana una partida rápido, con la duración normal o una más larga.
 - **Un jugador**: objetivos para cada juego individual, algunos a cierto nivel.
 
 Cada misión da puntos extra. Las más difíciles también desbloquean un avatar.
