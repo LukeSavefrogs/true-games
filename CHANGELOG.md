@@ -14,6 +14,11 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - **Dominoes**: drag a tile onto the table to play it, or tap it as
   before.
 
+### Changed
+
+- **End screen**: a tap outside the result no longer hides it; shrink it
+  with its arrow button (or Esc).
+
 ## [0.8.0] - 2026-12-17
 
 ### Added
