@@ -256,7 +256,7 @@
 }
 
 .rm-note {
-  min-height: 1.3em;
+  min-height: 2lh;
   margin: 0;
   color: var(--muted);
   justify-content: center;

@@ -256,7 +256,7 @@ export function ScartinoTable({ view: v, name, canAct, you, onMove }: Props) {
 
       {rules.length > 0 && <p className="sc-rules">{t`Regole: ${ph({ rules: rules.join(' · ') })}`}</p>}
 
-      <p className={`status with-icon ${v.winner !== null ? 'done' : ''}`}>{status}</p>
+      <p className={`status with-icon steady ${v.winner !== null ? 'done' : ''}`}>{status}</p>
 
       <div
         className="sc-table turn-halo"
