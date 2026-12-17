@@ -16,6 +16,9 @@ y este proyecto sigue el [Versionado Semántico](https://semver.org/lang/es/spec
 
 ### Corregido
 
+- **Damas italianas**: una captura múltiple ahora muestra cada salto, uno
+  tras otro, para ver por qué se comieron tus piezas. La pieza que se
+  mueve pasa por encima del tablero y no debajo de las casillas claras.
 - **Clasificación**: los títulos y nombres largos ya no sacan la tabla de
   la pantalla en el móvil: el nivel y el título pasan debajo del nombre.
 

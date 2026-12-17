@@ -16,6 +16,9 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Fixed
 
+- **Italian Checkers**: a multiple capture now shows every jump, one
+  after the other, so you can see why your pieces were taken. The moving
+  piece slides over the board instead of under the light squares.
 - **Leaderboard**: long titles and names no longer push the table off
   the screen on phones: level and title wrap under the name.
 
