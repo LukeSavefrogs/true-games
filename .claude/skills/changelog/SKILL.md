@@ -52,6 +52,9 @@ The standard ones of [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), i
 - Write version headings as the file already does. By default they leave out the `v` and have no link definitions at the
   bottom: `## [Unreleased]`, `## [1.0.0-rc1] - 2026-01-31`. If the file does have link definitions
   (`[Unreleased]: https://…/compare/…`), keep them.
+- Never put a link in a version heading:
+  - DO: `## [1.2.3] - 2026-12-17`
+  - DON'T: `## [1.2.3](https://...) - 2026-12-17`
 
 ## Writing guidelines
 
