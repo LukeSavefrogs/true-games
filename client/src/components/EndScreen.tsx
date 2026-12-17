@@ -131,8 +131,9 @@ export function EndScreen({
   );
   if (inline) return card;
   return (
-    // A tap outside the card shrinks it, like the button.
-    <div className="end-overlay" onClick={(e) => e.target === e.currentTarget && setOpen(false)}>
+    // Only the button (or Esc) shrinks it: a stray tap at the end of the
+    // game must not hide the result.
+    <div className="end-overlay">
       {card}
     </div>
   );
