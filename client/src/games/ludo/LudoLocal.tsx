@@ -2,16 +2,14 @@ import { t } from '@lingui/core/macro';
 import { ludo, ludoCpuMove, type LudoMove, type LudoState, type PlayerId } from '@veroplay/shared';
 import { useEffect } from 'react';
 import type { LocalMode } from '..';
+import { CPU_ROLL_MS, cpuWait, DICE_GAMES } from '../cpuTiming';
 import { SaveScope, useSaved } from '../saveLocal';
 import { useMarathon } from '../../marathon/context';
 import { SetupButton } from '../../marathon/SetupButton';
 import { LocalEnd } from '../../components/EndScreen';
 import { tr } from '../../i18n';
-import { DICE_ROLL_MS } from '../../components/dice';
 import { LudoTable } from './LudoTable';
 import { COLOR_NAMES } from './geometry';
-
-const CPU_DELAY = { roll: 700, move: DICE_ROLL_MS + 500 };
 
 export function LudoLocal({ mode }: { mode: LocalMode }) {
   const vsCpu = mode === 'cpu';
@@ -73,7 +71,7 @@ function LudoLocalGame({ ids, vsCpu, onChange }: { ids: PlayerId[]; vsCpu: boole
 
   useEffect(() => {
     if (!vsCpu || !current || !isCpu(current)) return;
-    const delay = state.dice === null ? CPU_DELAY.roll : CPU_DELAY.move;
+    const delay = cpuWait(state.dice === null ? CPU_ROLL_MS : DICE_GAMES.cpuMoveMs);
     const timer = setTimeout(() => play(ludoCpuMove(state), current), delay);
     return () => clearTimeout(timer);
   }, [state, current, vsCpu]);

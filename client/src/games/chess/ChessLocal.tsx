@@ -15,6 +15,7 @@ import {
 import { TriangleAlert } from 'lucide-react';
 import { useEffect, useMemo, useState } from 'react';
 import type { LocalMode } from '..';
+import { CHESS, CPU_DRAW_ANSWER_MS, cpuWait } from '../cpuTiming';
 import { SaveScope, useSaved } from '../saveLocal';
 import { LocalEnd } from '../../components/EndScreen';
 import { GameOptionsForm } from '../../components/GameOptionsForm';
@@ -118,7 +119,7 @@ function ChessGame({ vsCpu, options, level, onChange }: GameProps) {
         setWeak(!!random);
         apply(move, 'cpu');
       });
-    }, 300);
+    }, cpuWait(CHESS.cpuPauseMs));
     return () => {
       stale = true;
       clearTimeout(timer);
@@ -131,7 +132,7 @@ function ChessGame({ vsCpu, options, level, onChange }: GameProps) {
     if (!vsCpu || cpuSide < 0 || state.drawOffer === null || state.drawOffer === cpuSide || result) return;
     const timer = setTimeout(() => {
       apply({ draw: chessCpuAcceptsDraw(state, cpuSide as ChessSide) ? 'accept' : 'decline' }, 'cpu');
-    }, 1200);
+    }, cpuWait(CPU_DRAW_ANSWER_MS));
     return () => clearTimeout(timer);
   }, [state, vsCpu, cpuSide, result]);
 

@@ -17,6 +17,7 @@ import {
 import { Copy, Eye, Megaphone } from 'lucide-react';
 import { useEffect, useRef, useState } from 'react';
 import type { LocalMode } from '..';
+import { cpuWait } from '../cpuTiming';
 import { SaveScope, useCountOnce, useSaved } from '../saveLocal';
 import { useMarathon } from '../../marathon/context';
 import { SetupButton } from '../../marathon/SetupButton';
@@ -112,7 +113,7 @@ function ScartinoLocalGame({ ids, vsCpu, options, onChange }: GameProps) {
       l?.kind === 'play' && l.drew
         ? SCARTINO.penaltyDrawDelayMs + (Math.min(l.drew, 8) - 1) * SCARTINO.drawStaggerMs
         : 0;
-    const delay = base + drew;
+    const delay = cpuWait(base) + drew;
     const timer = setTimeout(() => play(scartinoCpuMove(scartinoView(state, current)), current), delay);
     return () => clearTimeout(timer);
   }, [state, current, vsCpu]);

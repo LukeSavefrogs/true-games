@@ -4,6 +4,7 @@ import { tris, trisCpuMove, type Mark, type PlayerId, type TrisState } from '@ve
 import { PartyPopper } from 'lucide-react';
 import { useEffect, type ReactNode } from 'react';
 import type { LocalMode } from '..';
+import { cpuWait, TRIS } from '../cpuTiming';
 import { useSaved } from '../saveLocal';
 import { useMarathon } from '../../marathon/context';
 import { LocalEnd } from '../../components/EndScreen';
@@ -55,7 +56,7 @@ export function TrisLocal({ mode }: { mode: LocalMode }) {
     const timer = setTimeout(() => {
       const cell = trisCpuMove(state.board, state.turn, DIFFICULTY[difficulty]);
       advance(tris.applyMove(state, { cell }, 'cpu'));
-    }, 450);
+    }, cpuWait(TRIS.cpuMoveMs));
     return () => clearTimeout(timer);
   }, [state, current, vsCpu, difficulty]);
 

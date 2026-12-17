@@ -16,6 +16,7 @@ import {
 import { Hand } from 'lucide-react';
 import { useEffect, useState } from 'react';
 import type { LocalMode } from '..';
+import { cpuWait } from '../cpuTiming';
 import { SaveScope, useSaved } from '../saveLocal';
 import { useMarathon } from '../../marathon/context';
 import { SetupButton } from '../../marathon/SetupButton';
@@ -122,7 +123,7 @@ function ScopaLocalGame({ ids, rules, vsCpu, onChange }: GameProps) {
 
   useEffect(() => {
     if (!vsCpu || !current || !isCpu(current) || summary.open) return;
-    const timer = setTimeout(() => play(scopaCpuMove(scopaView(state, current)), current), CPU_DELAY_MS);
+    const timer = setTimeout(() => play(scopaCpuMove(scopaView(state, current)), current), cpuWait(CPU_DELAY_MS));
     return () => clearTimeout(timer);
   }, [state, current, vsCpu, summary.open]);
 

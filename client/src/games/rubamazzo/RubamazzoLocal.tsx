@@ -12,6 +12,7 @@ import {
 import { Hand } from 'lucide-react';
 import { useEffect, useState } from 'react';
 import type { LocalMode } from '..';
+import { cpuWait } from '../cpuTiming';
 import { SaveScope, useSaved } from '../saveLocal';
 import { useMarathon } from '../../marathon/context';
 import { SetupButton } from '../../marathon/SetupButton';
@@ -106,7 +107,7 @@ function RubamazzoLocalGame({ ids, rules, vsCpu, onChange }: GameProps) {
     if (!vsCpu || !current || !isCpu(current) || summary.open) return;
     const cpuView = rubamazzo.playerView!(state, current) as RubamazzoView;
     const delay = state.last?.action === 'steal' ? RUBAMAZZO.cpuAfterStealMs : CPU_DELAY_MS;
-    const timer = setTimeout(() => play(rubamazzoCpuMove(cpuView), current), delay);
+    const timer = setTimeout(() => play(rubamazzoCpuMove(cpuView), current), cpuWait(delay));
     return () => clearTimeout(timer);
   }, [state, current, vsCpu, summary.open]);
 

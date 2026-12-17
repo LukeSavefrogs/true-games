@@ -1,4 +1,5 @@
 import { BURRACO_CPU_FIRST_MS, BURRACO_CPU_MS, KABOO_DEAL_MS, KABOO_TURN_GAP_MS } from '@veroplay/shared';
+import { CPU_THINK_MS } from '../../games/cpuTiming';
 import { parseNonNegative } from '../../parseNonNegative';
 
 /**
@@ -23,9 +24,6 @@ export const FLIGHT = {
   exitStaggerMs: 40,
   easing: 'cubic-bezier(0.3, 0.7, 0.3, 1)',
 } as const;
-
-/** How long the computer "thinks" once the last card has landed. */
-export const CPU_THINK_MS = 1000;
 
 /** The computer moves once the last card has landed and it has thought. */
 export const CPU_DELAY_MS = FLIGHT.durationMs + CPU_THINK_MS;

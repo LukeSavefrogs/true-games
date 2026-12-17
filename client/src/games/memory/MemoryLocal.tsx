@@ -15,6 +15,7 @@ import {
 } from '@veroplay/shared';
 import { useEffect, useMemo, useRef, useState } from 'react';
 import type { LocalMode } from '..';
+import { cpuWait, MEMORY } from '../cpuTiming';
 import { SaveScope, useSaved } from '../saveLocal';
 import { useMarathon } from '../../marathon/context';
 import { SetupButton } from '../../marathon/SetupButton';
@@ -36,7 +37,6 @@ const DIFFICULTY_NAMES: Record<Difficulty, MessageDescriptor> = {
   difficile: msg`Difficile`,
 };
 /** Pause of the computer before turning a card. */
-const CPU_PAUSE_MS = 700;
 
 export function MemoryLocal({ mode }: { mode: LocalMode }) {
   const [options, setOptions] = useSaved<GameOptions>('options', () => defaultOptions(MEMORY_OPTIONS));
@@ -128,7 +128,7 @@ function MemoryGame({ vsCpu, options, difficulty, onChange }: GameProps) {
   // The computer waits for the last attempt to be shown, then turns its cards one by one.
   useEffect(() => {
     if (!vsCpu || current !== 'cpu') return;
-    const wait = (state.flipped.length === 0 && state.last ? MEMORY_REVEAL_MS : 0) + CPU_PAUSE_MS;
+    const wait = (state.flipped.length === 0 && state.last ? MEMORY_REVEAL_MS : 0) + cpuWait(MEMORY.cpuFlipMs);
     const timer = setTimeout(
       () => advance(memory.applyMove(state, { cell: memoryCpuMove(view, recall.current) }, 'cpu')),
       wait,

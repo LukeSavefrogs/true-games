@@ -14,13 +14,13 @@ import {
 } from '@veroplay/shared';
 import { useEffect, useMemo } from 'react';
 import type { LocalMode } from '..';
+import { CPU_ROLL_MS, cpuWait, DICE_GAMES } from '../cpuTiming';
 import { SaveScope, useSaved } from '../saveLocal';
 import { LocalEnd } from '../../components/EndScreen';
 import { useMarathon } from '../../marathon/context';
 import { SetupButton } from '../../marathon/SetupButton';
 import { GameOptionsForm } from '../../components/GameOptionsForm';
 import { tr } from '../../i18n';
-import { DICE_ROLL_MS } from '../../components/dice';
 import { FarkleTable } from './FarkleTable';
 import './farkle.css';
 
@@ -29,9 +29,6 @@ const LEVEL_NAMES: Record<FarkleLevel, MessageDescriptor> = {
   media: msg`Media`,
   difficile: msg`Difficile`,
 };
-
-/** The computer waits for the dice to stop, then thinks a moment. */
-const CPU_DELAY = { roll: 800, pick: DICE_ROLL_MS + 1100 };
 
 export function FarkleLocal({ mode }: { mode: LocalMode }) {
   const vsCpu = mode === 'cpu';
@@ -127,7 +124,7 @@ function FarkleGame({ ids, vsCpu, level, options, onChange }: GameProps) {
     if (!vsCpu || !current || !isCpu(current)) return;
     const timer = setTimeout(
       () => advance(farkle.applyMove(state, farkleCpuMove(state, level), current)),
-      state.phase === 'roll' ? CPU_DELAY.roll : CPU_DELAY.pick,
+      cpuWait(state.phase === 'roll' ? CPU_ROLL_MS : DICE_GAMES.cpuPickMs),
     );
     return () => clearTimeout(timer);
   }, [state, current, vsCpu, level]);

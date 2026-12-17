@@ -18,6 +18,7 @@ import {
 import { useEffect, useMemo } from 'react';
 import { KABOO } from '../../components/cards/timing';
 import type { LocalMode } from '..';
+import { cpuWait } from '../cpuTiming';
 import { SaveScope, useCountOnce, useSaved } from '../saveLocal';
 import { LocalEnd } from '../../components/EndScreen';
 import { GameOptionsForm } from '../../components/GameOptionsForm';
@@ -133,7 +134,7 @@ function KabooCpuGame({ ids, level, options, onChange }: GameProps) {
     const start = state.drawn === null && state.power === null;
     const timer = setTimeout(
       () => play(kabooCpuMove(state, current, level), current),
-      start ? KABOO.turnGapMs : KABOO.cpuMs,
+      start ? KABOO.turnGapMs : cpuWait(KABOO.cpuMs),
     );
     return () => clearTimeout(timer);
   }, [state, current, level]);

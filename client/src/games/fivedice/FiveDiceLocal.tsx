@@ -10,11 +10,11 @@ import {
 } from '@veroplay/shared';
 import { useEffect } from 'react';
 import type { LocalMode } from '..';
+import { CPU_ROLL_MS, cpuWait, DICE_GAMES } from '../cpuTiming';
 import { SaveScope, useSaved } from '../saveLocal';
 import { LocalEnd } from '../../components/EndScreen';
 import { tr } from '../../i18n';
 import { SetupButton } from '../../marathon/SetupButton';
-import { DICE_ROLL_MS } from '../../components/dice';
 import { FiveDiceRules } from './FiveDiceRules';
 import { FiveDiceTable } from './FiveDiceTable';
 import './fivedice.css';
@@ -24,9 +24,6 @@ const LEVEL_NAMES: Record<FiveDiceLevel, MessageDescriptor> = {
   media: msg`Media`,
   difficile: msg`Difficile`,
 };
-
-/** The computer waits for the dice to stop, then thinks a moment. */
-const CPU_DELAY = { roll: 800, think: DICE_ROLL_MS + 1000 };
 
 /** Against the computer only: 5 Dice has no game for several people on one device. */
 export function FiveDiceLocal(_: { mode: LocalMode }) {
@@ -98,7 +95,7 @@ function FiveDiceGame({ ids, level, onChange }: { ids: PlayerId[]; level: FiveDi
     if (!current || !isCpu(current)) return;
     const timer = setTimeout(
       () => advance(fivedice.applyMove(state, fiveDiceCpuMove(state, level), current)),
-      state.rolls ? CPU_DELAY.think : CPU_DELAY.roll,
+      cpuWait(state.rolls ? DICE_GAMES.cpuPickMs : CPU_ROLL_MS),
     );
     return () => clearTimeout(timer);
   }, [state, current, level]);

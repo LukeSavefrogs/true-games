@@ -15,6 +15,7 @@ import {
 } from '@veroplay/shared';
 import { useEffect, useMemo } from 'react';
 import type { LocalMode } from '..';
+import { BATTLESHIP, cpuWait } from '../cpuTiming';
 import { SaveScope, useSaved } from '../saveLocal';
 import { LocalEnd } from '../../components/EndScreen';
 import { GameOptionsForm } from '../../components/GameOptionsForm';
@@ -106,7 +107,7 @@ function BattleshipGame({
       const me = state.players.indexOf('cpu');
       const cell = battleshipCpuShot(battleshipView(state, 'cpu').seas[1 - me], state.land, level);
       advance(battleship.applyMove(state, { fire: cell }, 'cpu'));
-    }, 800);
+    }, cpuWait(BATTLESHIP.cpuShotMs));
     return () => clearTimeout(timer);
   }, [state, current, level]);
 
