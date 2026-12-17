@@ -14,7 +14,7 @@ import {
 import { FLIGHT, HABANERO } from '../../components/cards/timing';
 import { useTurnGap } from '../../components/cards/useTurnGap';
 import { ArrowLeft, ArrowRight, Check, Eye, Flame, Hand, PartyPopper, Shuffle, Skull, Timer, X } from 'lucide-react';
-import { useEffect, useLayoutEffect, useRef, useState, type ReactNode } from 'react';
+import { useEffect, useLayoutEffect, useMemo, useRef, useState, type ReactNode } from 'react';
 import { CardMotion, type ExtraFlight } from '../../components/cards/CardMotion';
 import { playSound } from '../../audio';
 import { TurnBanner } from '../../components/TurnBanner';
@@ -143,11 +143,9 @@ export function HabaneroTable({ view: v, name, canAct, you, onMove, tick, autoPa
   }, [shout]);
 
   // The card you drew (or stole) is shown big in the middle for a moment, then it flies into the hand.
-  const [reveal, setReveal] = useState<Reveal | null>(null);
-  const revealRef = useRef<HTMLDivElement>(null);
-  const handRef = useRef<HTMLDivElement>(null);
-  // A layout effect: the card must not show in the hand for a frame before the reveal.
-  useLayoutEffect(() => {
+  // Worked out while rendering, so the card is never in the hand for a frame before the reveal.
+  const [dismissed, setDismissed] = useState<number | null>(null);
+  const reveal = useMemo(() => {
     let found: Reveal | null = null;
     for (const e of v.events) {
       if (e.kind === 'draw' && e.player === me && e.card && e.card.kind !== 'habanero')
@@ -155,26 +153,24 @@ export function HabaneroTable({ view: v, name, canAct, you, onMove, tick, autoPa
       if (e.kind === 'steal' && e.player === me && e.card) found = { card: e.card, stolen: true, seq: v.seq };
     }
     // Any other move ends the reveal at once, so the card is never held back.
-    if (found && v.hand.some((c) => c.id === found.card.id)) setReveal(found);
-    else setReveal(null);
-  }, [v.seq]);
+    return found && dismissed !== v.seq && v.hand.some((c) => c.id === found.card.id) ? found : null;
+  }, [v.seq, dismissed]);
+  const revealRef = useRef<HTMLDivElement>(null);
+  const handRef = useRef<HTMLDivElement>(null);
   useEffect(() => {
     if (!reveal) return;
     let done = false;
     const finish = () => {
       if (done) return;
       done = true;
-      const from = revealRef.current?.querySelector('.hb-card')?.getBoundingClientRect();
-      const to = handRef.current?.querySelector<HTMLElement>(`[data-card="${reveal.card.id}"]`);
-      setReveal(null);
-      if (!from || !to || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-      const r = to.getBoundingClientRect();
-      const dx = from.left + from.width / 2 - (r.left + r.width / 2);
-      const dy = from.top + from.height / 2 - (r.top + r.height / 2);
-      to.animate([{ transform: `translate(${dx}px, ${dy}px) scale(${from.width / r.width})` }, { transform: 'none' }], {
-        duration: HABANERO.revealToHandMs,
-        easing: FLIGHT.easing,
+      // Where everything is now: the hand makes room for the card only as it flies in.
+      const from = revealRef.current?.querySelector('.hb-card')?.getBoundingClientRect() ?? null;
+      const before = new Map<string, DOMRect>();
+      handRef.current?.querySelectorAll<HTMLElement>('[data-card]').forEach((el) => {
+        before.set(el.dataset.card!, el.getBoundingClientRect());
       });
+      landing.current = { id: reveal.card.id, from, before };
+      setDismissed(reveal.seq);
     };
     const timer = setTimeout(finish, HABANERO.drawnCardRevealMs);
     // The first touch anywhere sends the card to the hand.
@@ -183,6 +179,27 @@ export function HabaneroTable({ view: v, name, canAct, you, onMove, tick, autoPa
       clearTimeout(timer);
       removeEventListener('pointerdown', finish, { capture: true });
     };
+  }, [reveal]);
+
+  // The revealed card flies into the hand, and the others slide to make room.
+  const landing = useRef<{ id: number; from: DOMRect | null; before: Map<string, DOMRect> } | null>(null);
+  useLayoutEffect(() => {
+    const l = landing.current;
+    landing.current = null;
+    if (!l || reveal || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    handRef.current?.querySelectorAll<HTMLElement>('[data-card]').forEach((el) => {
+      const r = el.getBoundingClientRect();
+      const old = el.dataset.card === String(l.id) ? l.from : l.before.get(el.dataset.card!);
+      if (!old) return;
+      const dx = old.left + old.width / 2 - (r.left + r.width / 2);
+      const dy = old.top + old.height / 2 - (r.top + r.height / 2);
+      if (Math.abs(dx) < 1 && Math.abs(dy) < 1) return;
+      const scale = old.width / r.width;
+      el.animate([{ transform: `translate(${dx}px, ${dy}px) scale(${scale})` }, { transform: 'none' }], {
+        duration: HABANERO.revealToHandMs,
+        easing: FLIGHT.easing,
+      });
+    });
   }, [reveal]);
 
   // The card chosen goes away once played (or stolen).
@@ -730,19 +747,21 @@ export function HabaneroTable({ view: v, name, canAct, you, onMove, tick, autoPa
 
       {me >= 0 && v.alive[me] && (
         <div ref={handRef} className="hb-hand" role="group" aria-label={t`Le tue carte`} data-zone="hand">
-          {hand.map((c) => (
-            <button
-              key={c.id}
-              type="button"
-              data-card={c.id}
-              onPointerDown={(e) => handDrag.start(e, c.id)}
-              className={`hb-slot ${handDrag.drag?.id === c.id ? 'dragging' : ''} ${selected === c.id ? 'picked' : ''} ${playing && isHabaneroAction(c.kind) ? 'playable' : ''} ${canSputa && c.kind === 'sputa' ? 'playable' : ''} ${reveal?.card.id === c.id ? 'arriving' : ''}`}
-              onClick={() => !handDrag.justDragged() && setSelected(selected === c.id ? null : c.id)}
-              aria-label={cardName(c.kind)}
-            >
-              <CardFace kind={c.kind} compact />
-            </button>
-          ))}
+          {hand
+            .filter((c) => c.id !== reveal?.card.id)
+            .map((c) => (
+              <button
+                key={c.id}
+                type="button"
+                data-card={c.id}
+                onPointerDown={(e) => handDrag.start(e, c.id)}
+                className={`hb-slot ${handDrag.drag?.id === c.id ? 'dragging' : ''} ${selected === c.id ? 'picked' : ''} ${playing && isHabaneroAction(c.kind) ? 'playable' : ''} ${canSputa && c.kind === 'sputa' ? 'playable' : ''}`}
+                onClick={() => !handDrag.justDragged() && setSelected(selected === c.id ? null : c.id)}
+                aria-label={cardName(c.kind)}
+              >
+                <CardFace kind={c.kind} compact />
+              </button>
+            ))}
           {v.hand.length === 0 && <p className="hint">{t`Non hai carte in mano`}</p>}
         </div>
       )}

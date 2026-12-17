@@ -659,10 +659,6 @@ button.hb-pile:not(:disabled) .hb-card {
     transform: translate(-50%, -50%) scale(0.7);
   }
 }
-.hb-slot.arriving,
-.cm-ghost.arriving {
-  visibility: hidden !important;
-}
 @media (prefers-reduced-motion: reduce) {
   .hb-reveal {
     animation: none;
