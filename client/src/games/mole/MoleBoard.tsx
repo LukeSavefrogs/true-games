@@ -41,14 +41,6 @@ export function MoleBoard({ holes, floats, onWhack, idle }: Props) {
   );
 }
 
-/** A few grass tufts around a hole: each hole picks one of these, so the meadow doesn't look tiled. */
-const TUFTS = [
-  'M8 92 q-2 -8 -6 -11 M8 92 q0 -9 2 -13 M8 92 q3 -7 8 -9 M88 96 q1 -8 5 -11 M88 96 q-2 -7 -6 -9',
-  'M12 96 q1 -8 -2 -12 M12 96 q3 -7 7 -9 M90 90 q-1 -9 3 -12 M90 90 q2 -7 7 -8 M90 90 q-3 -6 -7 -7',
-  'M6 88 q-1 -8 -5 -10 M6 88 q2 -8 6 -10 M80 99 q0 -7 4 -10 M80 99 q-3 -6 -7 -7 M80 99 q3 -5 8 -5',
-  'M14 99 q-2 -7 -6 -9 M14 99 q1 -8 4 -11 M93 94 q-2 -8 -5 -11 M93 94 q1 -7 5 -9',
-];
-
 function kindName(kind: MoleKind) {
   switch (kind) {
     case 'mole':
@@ -116,7 +108,6 @@ function Hole({
         )}
         {/* The front lip of the hole, over the creature. */}
         <path d="M16 80 a34 11 0 0 0 68 0 a34 13 0 0 1 -68 0Z" className="mole-mound-dark" />
-        <path d={TUFTS[index % TUFTS.length]} className="mole-tuft" />
         {shown && (
           <g className={up ? 'mole-paws up' : 'mole-paws'}>
             <Paws kind={shown.kind} />
