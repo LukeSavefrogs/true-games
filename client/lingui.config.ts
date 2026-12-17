@@ -9,7 +9,7 @@ import { formatter } from '@lingui/format-po';
  * as message id: `plainMsgExtractor` collects them.
  */
 
-const LITERAL = /\bmsg\(\s*('(?:[^'\\\n]|\\.)*'|"(?:[^"\\\n]|\\.)*")\s*\)/g;
+const LITERAL = /\bmsg\(\s*('(?:[^'\\\n]|\\.)*'|"(?:[^"\\\n]|\\.)*")\s*,?\s*\)/g; // the formatter may add a trailing comma
 
 const plainMsgExtractor: ExtractorType = {
   match: (filename) => /[\\/](shared|server)[\\/]src[\\/].*\.ts$/.test(filename),
