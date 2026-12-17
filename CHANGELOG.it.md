@@ -12,7 +12,8 @@ e questo progetto segue il [Versionamento Semantico](https://semver.org/lang/it/
 ### Aggiunto
 
 - **Catalogo**: i giochi sono divisi in categorie (carte, dadi,
-  strategia, rompicapo, arcade); scegline una per vedere solo quei giochi.
+  strategia, rompicapo, arcade). I filtri per giocatori e categoria
+  sono ora nel pannello **Filtri** accanto alla ricerca.
 
 ### Modificato
 
