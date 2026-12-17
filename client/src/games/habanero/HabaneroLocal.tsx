@@ -5,6 +5,7 @@ import {
   habanero,
   habaneroCpuMove,
   habaneroCpuSputa,
+  habaneroWaitingFor,
   habaneroView,
   HABANERO_OPTIONS,
   type GameOptions,
@@ -14,7 +15,7 @@ import {
   type PlayerId,
   randomItem,
 } from '@veroplay/shared';
-import { useEffect, useMemo, useState } from 'react';
+import { useEffect, useMemo, useRef, useState } from 'react';
 import { HABANERO } from '../../components/cards/timing';
 import { SaveScope, useCountOnce, useSaved } from '../saveLocal';
 import type { LocalMode } from '..';
@@ -140,20 +141,26 @@ function HabaneroCpuGame({ ids, level, options }: GameProps) {
     return () => clearTimeout(timer);
   }, [state, current, level]);
 
-  // The CPUs answer a card with a Sputa (decided once per card or Sputa).
+  // Everyone answers a card (or a Sputa): the CPUs with a Sputa or a pass,
+  // decided once per card or Sputa; you pass by yourself when you have no Sputa.
+  const answers = useRef<{ key: string; sputa: PlayerId | null }>({ key: '', sputa: null });
   useEffect(() => {
-    if (state.phase !== 'pending') return;
-    const answers = state.players.filter(isCpu).flatMap((id) => {
-      const move = habaneroCpuSputa(state, id, level);
-      return move ? [{ id, move }] : [];
+    const waiting = habaneroWaitingFor(state).map((i) => state.players[i]);
+    if (!state.pending || !waiting.length) return;
+    const key = `${state.pending.card.id}-${state.pending.sputa.length}`;
+    if (answers.current.key !== key) {
+      const wanting = waiting.filter((id) => isCpu(id) && habaneroCpuSputa(state, id, level));
+      answers.current = { key, sputa: wanting.length ? randomItem(wanting) : null };
+    }
+    const timers = waiting.flatMap((id) => {
+      const hasSputa = state.hands[state.players.indexOf(id)].some((c) => c.kind === 'sputa');
+      if (!isCpu(id) && hasSputa) return [];
+      const sputa = id === answers.current.sputa ? habaneroCpuSputa(state, id, level, true) : null;
+      const range = sputa ? HABANERO.cpuSputaMs[level] : isCpu(id) ? HABANERO.cpuPassMs : null;
+      const wait = fast ? HABANERO.cpuWhenOutMs / 2 : range ? between(range) : HABANERO.autoPassMs;
+      return [setTimeout(() => play(sputa ?? { type: 'pass' }, id), wait)];
     });
-    if (!answers.length) return;
-    const { id, move } = randomItem(answers);
-    const timer = setTimeout(
-      () => play(move, id),
-      fast ? HABANERO.cpuWhenOutMs / 2 : between(HABANERO.cpuSputaMs[level]),
-    );
-    return () => clearTimeout(timer);
+    return () => timers.forEach(clearTimeout);
   }, [state.seq, level]);
 
   function rematch() {
@@ -171,7 +178,7 @@ function HabaneroCpuGame({ ids, level, options }: GameProps) {
         </span>
         <span>{t`Difficoltà: ${ph({ level: tr(LEVELS[level]) })}`}</span>
       </div>
-      <HabaneroTable view={view} name={name} canAct you="tu" onMove={(m) => play(m, 'tu')} tick={state} />
+      <HabaneroTable view={view} name={name} canAct autoPass you="tu" onMove={(m) => play(m, 'tu')} tick={state} />
       {result && ended && <LocalEnd result={result} name={name} you="tu" onRematch={rematch} />}
       <RulesButton Rules={HabaneroRules} title="Habanero" />
       <p className="hint">{t`Le partite contro il computer non assegnano punti in classifica.`}</p>

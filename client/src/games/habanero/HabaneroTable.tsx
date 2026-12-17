@@ -1,10 +1,9 @@
 import type { MessageDescriptor } from '@lingui/core';
 import { t, ph, msg, plural } from '@lingui/core/macro';
 import {
-  habaneroCanSputa,
+  habaneroWaitingFor,
   habaneroTargets,
   isHabaneroAction,
-  HABANERO_SPUTA_MS,
   type HabaneroCard,
   type HabaneroEvent,
   type HabaneroMove,
@@ -19,7 +18,7 @@ import { CardMotion, type ExtraFlight } from '../../components/cards/CardMotion'
 import { playSound } from '../../audio';
 import { TurnBanner } from '../../components/TurnBanner';
 import { useCountdown } from '../../components/TimerChip';
-import { tr } from '../../i18n';
+import { listNames, tr } from '../../i18n';
 import { CardBack, CardFace, CARDS, cardName } from './HabaneroCard';
 import { useCardDrag } from './drag';
 
@@ -39,6 +38,8 @@ interface Props {
   onMove: (move: HabaneroMove) => void;
   /** Changes with every update, to restart the countdown. */
   tick: unknown;
+  /** Without a Sputa you let the cards pass by yourself (games against the computer). */
+  autoPass?: boolean;
 }
 
 /** Where a card of the hand can be dropped: on the table, or on an opponent (Ruba ingrediente). */
@@ -58,7 +59,7 @@ interface Shout {
 }
 
 /** Habanero table: shared by online games and games against the computer. */
-export function HabaneroTable({ view: v, name, canAct, you, onMove, tick }: Props) {
+export function HabaneroTable({ view: v, name, canAct, you, onMove, tick, autoPass = false }: Props) {
   const me = v.me;
   const mine = canAct && me >= 0 && v.alive[me];
   const isYou = (i: number) => you != null && v.players[i] === you;
@@ -84,7 +85,11 @@ export function HabaneroTable({ view: v, name, canAct, you, onMove, tick }: Prop
   // A new turn starts only after a pause, to follow the last move.
   const settling = useTurnGap(v.turn);
   const playing = myTurn && v.phase === 'play' && !settling;
-  const canSputa = mine && habaneroCanSputa(v, me) && v.hand.some((c) => c.kind === 'sputa');
+  const waiting = habaneroWaitingFor(v);
+  /** You still have to answer the card on the table. */
+  const canAnswer = mine && waiting.includes(me);
+  const canSputa = canAnswer && v.hand.some((c) => c.kind === 'sputa');
+  const canPass = canAnswer && (canSputa || !autoPass);
   const counted = useCountdown(v.timeLeft, tick);
   const selCard = v.hand.find((c) => c.id === selected) ?? null;
 
@@ -321,9 +326,12 @@ export function HabaneroTable({ view: v, name, canAct, you, onMove, tick }: Prop
       );
   } else if (v.phase === 'pending' && v.pending) {
     const card = cardName(v.pending.card.kind);
-    status = canSputa
-      ? t`${ph({ name: who(v.pending.sputa.length ? v.pending.sputa[v.pending.sputa.length - 1] : v.pending.player) })}: ${ph({ card: v.pending.sputa.length ? cardName('sputa') : card })}. Vuoi annullarla con uno Sputa?`
-      : t`${ph({ card })} sta per fare effetto…`;
+    const by = who(v.pending.sputa.length ? v.pending.sputa[v.pending.sputa.length - 1] : v.pending.player);
+    const last = v.pending.sputa.length ? cardName('sputa') : card;
+    if (canSputa) status = t`${ph({ name: by })}: ${ph({ card: last })}. Vuoi annullarla con uno Sputa?`;
+    else if (canPass) status = t`${ph({ name: by })}: ${ph({ card: last })}. Non hai uno Sputa: lasciala passare`;
+    else
+      status = t`${ph({ card })} sta per fare effetto: aspetta ${ph({ names: listNames(waiting.map((i) => who(i))) })}`;
   } else if (myTurn && v.phase === 'arrange') {
     status = t`Riordina le prime carte del mazzo: la prima a sinistra è quella in cima`;
   } else if (myTurn && v.phase === 'insert') {
@@ -523,9 +531,6 @@ export function HabaneroTable({ view: v, name, canAct, you, onMove, tick }: Prop
                     </span>
                   ))}
                 </span>
-                <span className="hb-window" aria-hidden>
-                  <span key={v.seq} style={{ animationDuration: `${v.timeLeft ?? HABANERO_SPUTA_MS}ms` }} />
-                </span>
               </>
             )}
           </div>
@@ -686,14 +691,21 @@ export function HabaneroTable({ view: v, name, canAct, you, onMove, tick }: Prop
       {/* Always there, so the cards below don't move when a button appears. */}
       {me >= 0 && v.alive[me] && canAct && (
         <div className="hb-bar">
-          {canSputa ? (
-            <button
-              type="button"
-              className="btn hb-sputa"
-              onClick={() => onMove({ type: 'sputa', card: v.hand.find((c) => c.kind === 'sputa')!.id })}
-            >
-              <Hand size={22} /> {t`Sputa!`}
-            </button>
+          {canPass ? (
+            <>
+              {canSputa && (
+                <button
+                  type="button"
+                  className="btn hb-sputa"
+                  onClick={() => onMove({ type: 'sputa', card: v.hand.find((c) => c.kind === 'sputa')!.id })}
+                >
+                  <Hand size={22} /> {t`Sputa!`}
+                </button>
+              )}
+              <button type="button" className="btn hb-pass" onClick={() => onMove({ type: 'pass' })}>
+                {t`Lascia passare`}
+              </button>
+            </>
           ) : playing ? (
             <button type="button" className="btn primary hb-draw" onClick={() => onMove({ type: 'draw' })}>
               {t`Pesca e chiudi il turno`}

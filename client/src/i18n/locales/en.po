@@ -1447,6 +1447,11 @@ msgstr "You can't cancel your own card"
 
 #. js-lingui-explicit-id
 #: ../shared/src/games/habanero.ts
+msgid "Non c’è niente a cui rispondere"
+msgstr "There's nothing to answer"
+
+#. js-lingui-explicit-id
+#: ../shared/src/games/habanero.ts
 msgid "Aspetta che la carta giocata faccia effetto"
 msgstr "Wait for the card played to take effect"
 
@@ -6464,8 +6469,8 @@ msgid "Se l’avevi subito, i turni si sommano: chi segue ne gioca 2 in più."
 msgstr "If it was played on you, the turns add up: the next player plays 2 more."
 
 #: src/games/habanero/HabaneroRules.tsx
-msgid "Si gioca anche fuori dal tuo turno, nei pochi secondi dopo la carta; uno Sputa annulla anche un altro Sputa. Non ferma Habanero e Latte."
-msgstr "It's played even outside your turn, in the few seconds after the card; a Spit also cancels another Spit. It doesn't stop the Habanero or the Milk."
+msgid "Si gioca anche fuori dal tuo turno: dopo ogni carta, ognuno degli altri la annulla con uno Sputa o la lascia passare. Uno Sputa annulla anche un altro Sputa. Non ferma Habanero e Latte."
+msgstr "It's played outside your turn too: after every card, each of the others cancels it with a Spit or lets it pass. A Spit also cancels another Spit. It doesn't stop Habanero and Milk."
 
 #: src/games/habanero/HabaneroRules.tsx
 msgid "Ogni Habanero pescato senza latte elimina un giocatore: quando ne resta uno solo, ha vinto. Contare le carte giocate e sbirciare il mazzo al momento giusto fa la differenza!"
@@ -6637,8 +6642,12 @@ msgid "{name}: {card}. Vuoi annullarla con uno Sputa?"
 msgstr "{name}: {card}. Cancel it with a Spit?"
 
 #: src/games/habanero/HabaneroTable.tsx
-msgid "{card} sta per fare effetto…"
-msgstr "{card} is about to take effect…"
+msgid "{name}: {card}. Non hai uno Sputa: lasciala passare"
+msgstr "{name}: {card}. You have no Spit: let it pass"
+
+#: src/games/habanero/HabaneroTable.tsx
+msgid "{card} sta per fare effetto: aspetta {names}"
+msgstr "{card} is about to take effect: waiting for {names}"
 
 #: src/games/habanero/HabaneroTable.tsx
 msgid "Riordina le prime carte del mazzo: la prima a sinistra è quella in cima"
@@ -6753,6 +6762,10 @@ msgstr "Used automatically if you draw a Habanero"
 #: src/games/habanero/HabaneroTable.tsx
 msgid "Sputa!"
 msgstr "Spit!"
+
+#: src/games/habanero/HabaneroTable.tsx
+msgid "Lascia passare"
+msgstr "Let it pass"
 
 #: src/games/habanero/HabaneroTable.tsx
 msgid "Pesca e chiudi il turno"
