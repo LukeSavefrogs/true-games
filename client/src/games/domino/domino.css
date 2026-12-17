@@ -302,22 +302,23 @@
   outline-color: var(--accent);
 }
 /* A finger on a tile drags it instead of scrolling the page. */
-.dm-hand-tile.draggable {
+.dm-hand-tile.playable {
   touch-action: none;
 }
-.dm-hand-tile.drag-source {
+.dm-hand-tile.lifted {
   opacity: 0.3;
 }
 .dm-dragged {
-  display: block;
+  position: fixed;
+  z-index: 45;
+  pointer-events: none;
   line-height: 0;
-  cursor: grabbing;
-  filter: drop-shadow(0 6px 10px rgb(0 0 0 / 0.3));
+  transform: translate(-50%, -70%) rotate(-4deg);
+  filter: drop-shadow(0 6px 10px rgb(45 40 67 / 0.35));
 }
 .dm-dragged .dm-svg {
   width: clamp(30px, 9vw, 40px);
   height: auto;
-  aspect-ratio: 1 / 2;
 }
 
 /* Summary */

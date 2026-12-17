@@ -16,16 +16,15 @@ import {
   type DominoTile,
   type DominoView,
 } from '@veroplay/shared';
-import { DragDropProvider, useDragDropMonitor } from '@dnd-kit/react';
 import { Layers } from 'lucide-react';
-import { useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react';
+import { useEffect, useLayoutEffect, useRef, useState } from 'react';
 import { playSound, useOnIncrease } from '../../audio';
 import { useTurnGap } from '../../components/cards/useTurnGap';
 import { useEndDetails } from '../../components/endDetails';
 import { TimerChip, useCountdown } from '../../components/TimerChip';
+import { usePointerDrag } from '../../components/usePointerDrag';
 import { listNames } from '../../i18n';
 import { TileBack, TileShape, TileSvg, tileName } from './DominoTile';
-import { DRAG_SENSORS, DraggedTile, EndSpot, HandTile, nearestEndOver, type TileData } from './drag';
 import { bounds, ghostAt, layLine, type Placed } from './layout';
 import { useSaved } from '../saveLocal';
 import './domino.css';
@@ -70,22 +69,12 @@ function useHalfWidth() {
   return { ref, half };
 }
 
-export function DominoTable(props: Props) {
-  return (
-    <DragDropProvider sensors={DRAG_SENSORS}>
-      <Table {...props} />
-    </DragDropProvider>
-  );
-}
-
-function Table({ view, name, canPlay: canMove, onMove, clock = 0 }: Props) {
+export function DominoTable({ view, name, canPlay: canMove, onMove, clock = 0 }: Props) {
   // A short pause after each move, before the next player can play.
   const settling = useTurnGap(view.turn);
   const canPlay = canMove && !settling;
   const [picked, setPicked] = useState<DominoTile | null>(null);
-  const [dragged, setDragged] = useState<DominoTile | null>(null);
   const { ref, half } = useHalfWidth();
-  const endDetector = useMemo(() => nearestEndOver(ref), [ref]);
   const current = dominoCurrent(view);
   const turnSeat = current ? view.turn : null;
   const me = view.seat;
@@ -97,8 +86,6 @@ function Table({ view, name, canPlay: canMove, onMove, clock = 0 }: Props) {
 
   const situation = `${view.round}|${view.turn}|${lineLength}|${hand.length}`;
   useEffect(() => setPicked(null), [situation]);
-  // The tile whose ends are shown: the one dragged, or else the one tapped.
-  const shown = dragged ?? picked;
 
   useOnIncrease(lineLength, () => playSound('place'));
   useOnIncrease(-view.stockCount, () => playSound('card'));
@@ -109,26 +96,37 @@ function Table({ view, name, canPlay: canMove, onMove, clock = 0 }: Props) {
     onMove({ type: 'play', tile, end });
   }
 
-  function drop(tile: DominoTile, end: unknown) {
-    if (!canPlay || !hand.some((h) => sameTile(h, tile))) return;
-    const fit = dominoTileEnds(view, tile).find((e) => e === end);
-    if (fit) play(tile, fit);
-  }
-
-  useDragDropMonitor({
-    onDragStart: (e) => {
+  // Dragging a tile: over the board, the nearest free end takes it.
+  const { drag, start, justDragged } = usePointerDrag<DominoTile, DominoTile, DominoEnd>({
+    pick: (tile) => {
       setPicked(null);
-      setDragged((e.operation.source?.data as TileData | undefined)?.tile ?? null);
+      return tile;
     },
-    onDragEnd: (e) => {
-      const tile = (e.operation.source?.data as TileData | undefined)?.tile;
-      setDragged(null);
-      if (tile && !e.canceled && e.operation.target) drop(tile, e.operation.target.id);
+    resolve(x, y) {
+      const board = ref.current?.getBoundingClientRect();
+      if (!board || x < board.left || x > board.right || y < board.top || y > board.bottom) return null;
+      let best: DominoEnd | null = null;
+      let bestDist = Infinity;
+      for (const el of ref.current!.querySelectorAll<SVGElement>('[data-end]')) {
+        const r = el.getBoundingClientRect();
+        const dist = Math.hypot(x - (r.left + r.right) / 2, y - (r.top + r.bottom) / 2);
+        if (dist < bestDist) {
+          best = el.dataset.end as DominoEnd;
+          bestDist = dist;
+        }
+      }
+      return best;
+    },
+    drop(end, tile) {
+      if (!canPlay || !hand.some((h) => sameTile(h, tile))) return;
+      if (dominoTileEnds(view, tile).includes(end)) play(tile, end);
     },
   });
+  // The tile whose ends are shown: the one dragged, or else the one tapped.
+  const shown = drag?.item ?? picked;
 
   function pick(tile: DominoTile) {
-    if (!canPlay) return;
+    if (!canPlay || justDragged()) return;
     const fits = dominoTileEnds(view, tile);
     if (!fits.length) return;
     if (fits.length === 1) return play(tile, fits[0]);
@@ -237,15 +235,16 @@ function Table({ view, name, canPlay: canMove, onMove, clock = 0 }: Props) {
               ))}
               {ghosts.map((g) =>
                 g.tile ? (
-                  <EndSpot
+                  <g
                     key={g.end}
-                    end={g.end}
-                    detector={endDetector}
-                    label={g.end === 'left' ? t`Attacca a sinistra` : t`Attacca a destra`}
+                    className={`dm-ghost ${drag?.target === g.end ? 'over' : ''}`}
+                    data-end={g.end}
+                    role="button"
+                    aria-label={g.end === 'left' ? t`Attacca a sinistra` : t`Attacca a destra`}
                     onClick={() => play(g.tile!, g.end)}
                   >
                     <TileShape {...g.place} />
-                  </EndSpot>
+                  </g>
                 ) : (
                   <rect
                     key={g.end}
@@ -278,15 +277,16 @@ function Table({ view, name, canPlay: canMove, onMove, clock = 0 }: Props) {
             {hand.map((tile) => {
               const ok = playable.some((p) => sameTile(p, tile));
               return (
-                <HandTile
+                <button
                   key={tileKey(tile)}
-                  tile={tile}
-                  canDrag={ok}
-                  className={`dm-hand-tile ${ok ? 'playable' : ''} ${picked && sameTile(picked, tile) ? 'picked' : ''} ${canPlay && !ok ? 'dim' : ''}`}
+                  className={`dm-hand-tile ${ok ? 'playable' : ''} ${picked && sameTile(picked, tile) ? 'picked' : ''} ${canPlay && !ok ? 'dim' : ''} ${drag && sameTile(drag.item, tile) ? 'lifted' : ''}`}
                   disabled={!ok}
+                  onPointerDown={ok ? (e) => start(e, tile) : undefined}
                   onClick={() => pick(tile)}
-                  label={tileName(tile)}
-                />
+                  aria-label={tileName(tile)}
+                >
+                  <TileSvg tile={tile} />
+                </button>
               );
             })}
             {hand.length === 0 && <span className="muted">{t`Nessuna tessera`}</span>}
@@ -304,7 +304,11 @@ function Table({ view, name, canPlay: canMove, onMove, clock = 0 }: Props) {
           )}
         </div>
       )}
-      <DraggedTile tile={dragged} />
+      {drag && (
+        <div className="dm-dragged" style={{ left: drag.x, top: drag.y }} aria-hidden>
+          <TileSvg tile={drag.item} />
+        </div>
+      )}
     </div>
   );
 }
