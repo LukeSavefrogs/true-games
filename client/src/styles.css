@@ -2149,22 +2149,6 @@ main:has(.reactions) {
 .gp-play .btn.primary {
   min-height: 3.4rem;
   font-size: 1.15rem;
-  /* The page's one big action: solid, with a pressed edge. */
-  background: var(--accent);
-  color: var(--on-accent);
-  border-color: transparent;
-  border-radius: 14px;
-  box-shadow: 0 5px 0 color-mix(in srgb, var(--accent) 60%, #000);
-}
-.gp-play .btn.primary:active:not(:disabled) {
-  transform: translateY(4px);
-  box-shadow: 0 1px 0 color-mix(in srgb, var(--accent) 60%, #000);
-}
-.gp-play .btn.primary:disabled {
-  background: var(--bg-2);
-  color: var(--muted);
-  border: 1.5px dashed var(--line);
-  box-shadow: none;
 }
 .gp-tabs {
   display: grid;
