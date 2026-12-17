@@ -14,6 +14,12 @@ y este proyecto sigue el [Versionado Semántico](https://semver.org/lang/es/spec
 - **Fin de partida**: un toque fuera del resultado ya no lo oculta; se
   reduce con su botón de flecha (o Esc).
 
+### Corregido
+
+- **Damas italianas**: una captura múltiple ahora muestra cada salto, uno
+  tras otro, para ver por qué se comieron tus piezas. La pieza que se
+  mueve pasa por encima del tablero y no debajo de las casillas claras.
+
 ## [0.8.0] - 2026-12-17
 
 ### Añadido

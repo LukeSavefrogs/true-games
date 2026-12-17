@@ -14,6 +14,12 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - **End screen**: a tap outside the result no longer hides it; shrink it
   with its arrow button (or Esc).
 
+### Fixed
+
+- **Italian Checkers**: a multiple capture now shows every jump, one
+  after the other, so you can see why your pieces were taken. The moving
+  piece slides over the board instead of under the light squares.
+
 ## [0.8.0] - 2026-12-17
 
 ### Added

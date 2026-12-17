@@ -14,6 +14,12 @@ e questo progetto segue il [Versionamento Semantico](https://semver.org/lang/it/
 - **Fine partita**: un tocco fuori dal risultato non lo nasconde più; si
   riduce con il suo pulsante a freccia (o Esc).
 
+### Corretto
+
+- **Dama Italiana**: una presa multipla ora mostra ogni salto, uno dopo
+  l'altro, così si vede perché i pezzi sono stati presi. La pedina che si
+  muove scorre sopra la damiera invece che sotto le caselle chiare.
+
 ## [0.8.0] - 2026-12-17
 
 ### Aggiunto

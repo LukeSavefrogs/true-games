@@ -21,6 +21,7 @@ import { tr } from '../../i18n';
 import { useMarathon } from '../../marathon/context';
 import { SetupButton } from '../../marathon/SetupButton';
 import { DamaTable, type DrawAnswer } from './DamaTable';
+import { damaReplayMs } from './DamaBoard';
 
 /** How far the computer looks ahead, and how often it plays at random. */
 const DIFFICULTY = {
@@ -114,13 +115,13 @@ function DamaGame({ vsCpu, options, difficulty, onChange }: GameProps) {
     if (check.ok) advance(dama.applyMove(state, check.move, player));
   }
 
-  // The computer thinks after a short pause, so the last move can be seen.
+  // The computer thinks after a short pause, once the last move has been replayed.
   useEffect(() => {
     if (!vsCpu || current !== 'cpu') return;
     const timer = setTimeout(() => {
       const { depth, mistakes } = DIFFICULTY[difficulty];
       advance(dama.applyMove(state, { path: damaCpuMove(state, depth, mistakes) }, 'cpu'));
-    }, 700);
+    }, damaReplayMs(state.last) + 700);
     return () => clearTimeout(timer);
   }, [state, current, vsCpu, difficulty]);
 
