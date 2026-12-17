@@ -16,7 +16,8 @@ import {
   randomItem,
 } from '@veroplay/shared';
 import { useEffect, useMemo, useRef, useState } from 'react';
-import { HABANERO } from '../../components/cards/timing';
+import { FLIGHT, HABANERO } from '../../components/cards/timing';
+import { CPU_THINK_MS, varyCpuPause } from '../cpuTiming';
 import { SaveScope, useCountOnce, useSaved } from '../saveLocal';
 import type { LocalMode } from '..';
 import { LocalEnd } from '../../components/EndScreen';
@@ -136,7 +137,7 @@ function HabaneroCpuGame({ ids, level, options }: GameProps) {
     if (!current || !isCpu(current)) return;
     const timer = setTimeout(
       () => play(habaneroCpuMove(state, current, level), current),
-      fast ? HABANERO.cpuWhenOutMs : between(HABANERO.cpuMs),
+      fast ? HABANERO.cpuWhenOutMs : FLIGHT.durationMs + varyCpuPause(CPU_THINK_MS),
     );
     return () => clearTimeout(timer);
   }, [state, current, level]);
