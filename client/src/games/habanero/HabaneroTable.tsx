@@ -20,8 +20,10 @@ import { playSound } from '../../audio';
 import { TurnBanner } from '../../components/TurnBanner';
 import { useCountdown } from '../../components/TimerChip';
 import { tr } from '../../i18n';
-import { CardBack, CardFace, cardName } from './HabaneroCard';
+import { CardBack, CardFace, CARDS, cardName } from './HabaneroCard';
 import { useCardDrag } from './drag';
+
+const KIND_ORDER = Object.keys(CARDS);
 
 /** Color of each seat at the table. */
 const SEAT_COLORS = ['var(--x)', 'var(--o)', 'var(--ok)', 'var(--gold)'];
@@ -76,6 +78,8 @@ export function HabaneroTable({ view: v, name, canAct, you, onMove, tick }: Prop
   /** Place chosen for the Habanero (0 = top). */
   const [pos, setPos] = useState(0);
 
+  // Equal cards side by side, in the order of the rules.
+  const hand = v.hand.slice().sort((a, b) => KIND_ORDER.indexOf(a.kind) - KIND_ORDER.indexOf(b.kind) || a.id - b.id);
   const myTurn = mine && v.turn === me;
   // A new turn starts only after a pause, to follow the last move.
   const settling = useTurnGap(v.turn);
@@ -700,7 +704,7 @@ export function HabaneroTable({ view: v, name, canAct, you, onMove, tick }: Prop
 
       {me >= 0 && v.alive[me] && (
         <div ref={handRef} className="hb-hand" role="group" aria-label={t`Le tue carte`} data-zone="hand">
-          {v.hand.map((c) => (
+          {hand.map((c) => (
             <button
               key={c.id}
               type="button"
