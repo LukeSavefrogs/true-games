@@ -22,6 +22,7 @@ import { playSound, useOnIncrease } from '../../audio';
 import { useTurnGap } from '../../components/cards/useTurnGap';
 import { useEndDetails } from '../../components/endDetails';
 import { TimerChip, useCountdown } from '../../components/TimerChip';
+import { usePointerDrag } from '../../components/usePointerDrag';
 import { listNames } from '../../i18n';
 import { TileBack, TileShape, TileSvg, tileName } from './DominoTile';
 import { bounds, ghostAt, layLine, type Placed } from './layout';
@@ -95,8 +96,37 @@ export function DominoTable({ view, name, canPlay: canMove, onMove, clock = 0 }:
     onMove({ type: 'play', tile, end });
   }
 
+  // Dragging a tile: over the board, the nearest free end takes it.
+  const { drag, start, justDragged } = usePointerDrag<DominoTile, DominoTile, DominoEnd>({
+    pick: (tile) => {
+      setPicked(null);
+      return tile;
+    },
+    resolve(x, y) {
+      const board = ref.current?.getBoundingClientRect();
+      if (!board || x < board.left || x > board.right || y < board.top || y > board.bottom) return null;
+      let best: DominoEnd | null = null;
+      let bestDist = Infinity;
+      for (const el of ref.current!.querySelectorAll<SVGElement>('[data-end]')) {
+        const r = el.getBoundingClientRect();
+        const dist = Math.hypot(x - (r.left + r.right) / 2, y - (r.top + r.bottom) / 2);
+        if (dist < bestDist) {
+          best = el.dataset.end as DominoEnd;
+          bestDist = dist;
+        }
+      }
+      return best;
+    },
+    drop(end, tile) {
+      if (!canPlay || !hand.some((h) => sameTile(h, tile))) return;
+      if (dominoTileEnds(view, tile).includes(end)) play(tile, end);
+    },
+  });
+  // The tile whose ends are shown: the one dragged, or else the one tapped.
+  const shown = drag?.item ?? picked;
+
   function pick(tile: DominoTile) {
-    if (!canPlay) return;
+    if (!canPlay || justDragged()) return;
     const fits = dominoTileEnds(view, tile);
     if (!fits.length) return;
     if (fits.length === 1) return play(tile, fits[0]);
@@ -106,9 +136,9 @@ export function DominoTable({ view, name, canPlay: canMove, onMove, clock = 0 }:
   // The line, and the free spots where a tile can go.
   const tiles = layLine(view, half);
   const ghosts: { end: DominoEnd; place: Placed; tile: DominoTile | null }[] = [];
-  if (canPlay && picked) {
-    for (const end of dominoTileEnds(view, picked))
-      ghosts.push({ end, place: ghostAt(view, half, picked, end, ends), tile: picked });
+  if (canPlay && shown) {
+    for (const end of dominoTileEnds(view, shown))
+      ghosts.push({ end, place: ghostAt(view, half, shown, end, ends), tile: shown });
   } else if (canPlay && ends) {
     for (const end of ['left', 'right'] as const) {
       const value = end === 'left' ? ends[0] : ends[1];
@@ -207,7 +237,8 @@ export function DominoTable({ view, name, canPlay: canMove, onMove, clock = 0 }:
                 g.tile ? (
                   <g
                     key={g.end}
-                    className="dm-ghost"
+                    className={`dm-ghost ${drag?.target === g.end ? 'over' : ''}`}
+                    data-end={g.end}
                     role="button"
                     aria-label={g.end === 'left' ? t`Attacca a sinistra` : t`Attacca a destra`}
                     onClick={() => play(g.tile!, g.end)}
@@ -248,8 +279,9 @@ export function DominoTable({ view, name, canPlay: canMove, onMove, clock = 0 }:
               return (
                 <button
                   key={tileKey(tile)}
-                  className={`dm-hand-tile ${ok ? 'playable' : ''} ${picked && sameTile(picked, tile) ? 'picked' : ''} ${canPlay && !ok ? 'dim' : ''}`}
+                  className={`dm-hand-tile ${ok ? 'playable' : ''} ${picked && sameTile(picked, tile) ? 'picked' : ''} ${canPlay && !ok ? 'dim' : ''} ${drag && sameTile(drag.item, tile) ? 'lifted' : ''}`}
                   disabled={!ok}
+                  onPointerDown={ok ? (e) => start(e, tile) : undefined}
                   onClick={() => pick(tile)}
                   aria-label={tileName(tile)}
                 >
@@ -267,9 +299,14 @@ export function DominoTable({ view, name, canPlay: canMove, onMove, clock = 0 }:
                   ? t`Nessuna tessera si attacca: pesca dal pozzo.`
                   : !view.center
                     ? t`Apri con la tessera evidenziata.`
-                    : t`Tocca una tessera evidenziata da giocare.`}
+                    : t`Tocca o trascina una tessera evidenziata.`}
             </p>
           )}
+        </div>
+      )}
+      {drag && (
+        <div className="dm-dragged" style={{ left: drag.x, top: drag.y }} aria-hidden>
+          <TileSvg tile={drag.item} />
         </div>
       )}
     </div>

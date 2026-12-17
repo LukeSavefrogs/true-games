@@ -54,10 +54,11 @@ On GitHub, CI runs the typecheck, the lint, the tests, the builds and the end-to
 | --- | --- | --- |
 | `VITE_TURN_GAP_MS` | Pause in card games before the next player can move | `500` |
 | `VITE_TURN_REMINDER_MS` | How long a player can stay idle before "Your turn" shows, in every game (unset: 10 s, 30 s in slow games) | none |
+| `VITE_CPU_PAUSE_LONGER_PERCENT` | How much longer, in percent, a computer's pause can be (at random) | `20` |
 
-Both are read when the client is built, e.g. `VITE_TURN_GAP_MS=3000 docker compose up`. In production pass them to `docker build --build-arg` (on Render, set them on the service).
+They are read when the client is built, e.g. `VITE_TURN_GAP_MS=3000 docker compose up`. In production pass them to `docker build --build-arg` (on Render, set them on the service).
 
-All the other card game timings (card flights, computer pauses, highlights) are in `client/src/components/cards/timing.ts`.
+All the other card game timings (card flights, highlights) are in `client/src/components/cards/timing.ts`, and the computer's pauses in every game in `client/src/games/cpuTiming.ts`.
 
 ## Next steps
 

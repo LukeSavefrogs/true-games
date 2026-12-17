@@ -18,6 +18,25 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   (Fasting, You Taste It, Peek in the Pot, Plating, Scrape the Bottom,
   Stir It Up, Steal an Ingredient and more), and Spit to cancel a card
   even outside your turn.
+- **Dominoes**: drag a tile onto the table to play it, or tap it as
+  before.
+
+### Changed
+
+- The computer takes more time to think before each move, in every
+  game, and its pauses vary a little, so its moves are easier to follow.
+- **End screen**: a tap outside the result no longer hides it; shrink it
+  with its arrow button (or Esc).
+
+### Fixed
+
+- **Italian Checkers**: a multiple capture now shows every jump, one
+  after the other, so you can see why your pieces were taken. The moving
+  piece slides over the board instead of under the light squares.
+- **Leaderboard**: long titles and names no longer push the table off
+  the screen on phones: level and title wrap under the name.
+- **End screen**: the result now always shows in the middle of the
+  screen, also on short phones or when the browser bar is visible.
 
 ## [0.8.0] - 2026-12-17
 

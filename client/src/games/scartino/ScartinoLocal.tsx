@@ -17,6 +17,7 @@ import {
 import { Copy, Eye, Megaphone } from 'lucide-react';
 import { useEffect, useRef, useState } from 'react';
 import type { LocalMode } from '..';
+import { CPU_THINK_MS, varyCpuPause } from '../cpuTiming';
 import { SaveScope, useCountOnce, useSaved } from '../saveLocal';
 import { useMarathon } from '../../marathon/context';
 import { SetupButton } from '../../marathon/SetupButton';
@@ -25,7 +26,7 @@ import { GameOptionsForm } from '../../components/GameOptionsForm';
 import { tr } from '../../i18n';
 import { COLOR_NAMES, ColorShape } from './ScartinoCard';
 import { ScartinoTable, seatColor } from './ScartinoTable';
-import { CPU_DELAY_MS, SCARTINO } from '../../components/cards/timing';
+import { FLIGHT, SCARTINO } from '../../components/cards/timing';
 
 export function ScartinoLocal({ mode }: { mode: LocalMode }) {
   const vsCpu = mode === 'cpu';
@@ -105,14 +106,14 @@ function ScartinoLocalGame({ ids, vsCpu, options, onChange }: GameProps) {
   // CPU turn.
   useEffect(() => {
     if (!vsCpu || !current || !isCpu(current)) return;
-    const base = state.rules.twinCard ? SCARTINO.cpuMoveWithTwinRuleMs : CPU_DELAY_MS;
+    const base = FLIGHT.durationMs + (state.rules.twinCard ? SCARTINO.cpuTwinRuleExtraMs : 0);
     // After a +2/+4, the drawn cards fly only once the card played has landed.
     const l = state.last;
     const drew =
       l?.kind === 'play' && l.drew
         ? SCARTINO.penaltyDrawDelayMs + (Math.min(l.drew, 8) - 1) * SCARTINO.drawStaggerMs
         : 0;
-    const delay = base + drew;
+    const delay = base + drew + varyCpuPause(CPU_THINK_MS);
     const timer = setTimeout(() => play(scartinoCpuMove(scartinoView(state, current)), current), delay);
     return () => clearTimeout(timer);
   }, [state, current, vsCpu]);

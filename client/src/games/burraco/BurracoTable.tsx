@@ -23,7 +23,8 @@ import { SLOW_IDLE, TurnBanner } from '../../components/TurnBanner';
 import { useCountdown } from '../../components/TimerChip';
 import { listNames, tr } from '../../i18n';
 import { CardBack, CardFace, cardName } from './BurracoCard';
-import { handSlot, useCardDrag, type DropTarget } from './drag';
+import { usePointerDrag } from '../../components/usePointerDrag';
+import { handSlot, type DropTarget } from './drag';
 import { BURRACO } from '../../components/cards/timing';
 
 import { arrangeHand, moveCards } from './hand';
@@ -150,7 +151,7 @@ export function BurracoTable({ view: v, name, canAct, you, onMove, error, tick }
   const cardsOf = (ids: number[]) => hand.filter((c) => ids.includes(c.id));
 
   // Dragging cards: to reorder the hand, meld, attach or discard.
-  const { drag, start, justDragged } = useCardDrag({
+  const { drag, start, justDragged } = usePointerDrag<number, number[], DropTarget>({
     // A selected card brings the other selected ones along.
     pick: (id) => (selected.includes(id) ? hand.filter((c) => selected.includes(c.id)).map((c) => c.id) : [id]),
     resolve(x, y, ids) {
@@ -633,16 +634,16 @@ export function BurracoTable({ view: v, name, canAct, you, onMove, error, tick }
           >
             {hand.map((c) => {
               const on = selected.includes(c.id);
-              const slot = drag?.target?.kind === 'hand' && drag.target.before === c.id && !drag.ids.includes(c.id);
+              const slot = drag?.target?.kind === 'hand' && drag.target.before === c.id && !drag.item.includes(c.id);
               const slotAfter =
                 drag?.target?.kind === 'hand' &&
                 drag.target.before === null &&
-                c.id === hand.filter((h) => !drag.ids.includes(h.id)).at(-1)?.id;
+                c.id === hand.filter((h) => !drag.item.includes(h.id)).at(-1)?.id;
               return (
                 <button
                   key={c.id}
                   type="button"
-                  className={`bu-card ${on ? 'on' : ''} ${myTurn && v.phase === 'play' ? 'can' : ''} ${c.id === v.pickedSingle ? 'picked' : ''} ${fresh.includes(c.id) ? 'fresh' : ''} ${reveal?.card.id === c.id ? 'arriving' : ''} ${drag?.ids.includes(c.id) ? 'lifted' : ''} ${slot ? 'slot' : ''} ${slotAfter ? 'slot-after' : ''}`}
+                  className={`bu-card ${on ? 'on' : ''} ${myTurn && v.phase === 'play' ? 'can' : ''} ${c.id === v.pickedSingle ? 'picked' : ''} ${fresh.includes(c.id) ? 'fresh' : ''} ${reveal?.card.id === c.id ? 'arriving' : ''} ${drag?.item.includes(c.id) ? 'lifted' : ''} ${slot ? 'slot' : ''} ${slotAfter ? 'slot-after' : ''}`}
                   data-card={c.id}
                   aria-disabled={!myTurn || v.phase !== 'play'}
                   onPointerDown={(e) => start(e, c.id)}
@@ -707,7 +708,7 @@ export function BurracoTable({ view: v, name, canAct, you, onMove, error, tick }
       {drag && (
         <div className="bu-ghost" style={{ left: drag.x, top: drag.y }} aria-hidden>
           <span className="bu-fan">
-            {cardsOf(drag.ids).map((c) => (
+            {cardsOf(drag.item).map((c) => (
               <CardFace key={c.id} card={c} />
             ))}
           </span>

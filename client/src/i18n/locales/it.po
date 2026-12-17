@@ -5653,8 +5653,8 @@ msgid "Apri con la tessera evidenziata."
 msgstr "Apri con la tessera evidenziata."
 
 #: src/games/domino/DominoTable.tsx
-msgid "Tocca una tessera evidenziata da giocare."
-msgstr "Tocca una tessera evidenziata da giocare."
+msgid "Tocca o trascina una tessera evidenziata."
+msgstr "Tocca o trascina una tessera evidenziata."
 
 #: src/games/domino/DominoTable.tsx
 msgid "Nuova mano: inizi tu."

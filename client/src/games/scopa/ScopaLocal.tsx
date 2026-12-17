@@ -16,6 +16,7 @@ import {
 import { Hand } from 'lucide-react';
 import { useEffect, useState } from 'react';
 import type { LocalMode } from '..';
+import { CPU_THINK_MS, varyCpuPause } from '../cpuTiming';
 import { SaveScope, useSaved } from '../saveLocal';
 import { useMarathon } from '../../marathon/context';
 import { SetupButton } from '../../marathon/SetupButton';
@@ -25,7 +26,7 @@ import { useTurnGap } from '../../components/cards/useTurnGap';
 import { TurnBanner } from '../../components/TurnBanner';
 
 import { ScopaTable, sideColor, sideName, SummaryDialog, useSummary } from './ScopaTable';
-import { CPU_DELAY_MS } from '../../components/cards/timing';
+import { FLIGHT } from '../../components/cards/timing';
 
 /** The team doesn't change between games, even if the seat does. */
 const teamKey = (s: ScopaState, side: number) =>
@@ -122,7 +123,10 @@ function ScopaLocalGame({ ids, rules, vsCpu, onChange }: GameProps) {
 
   useEffect(() => {
     if (!vsCpu || !current || !isCpu(current) || summary.open) return;
-    const timer = setTimeout(() => play(scopaCpuMove(scopaView(state, current)), current), CPU_DELAY_MS);
+    const timer = setTimeout(
+      () => play(scopaCpuMove(scopaView(state, current)), current),
+      FLIGHT.durationMs + varyCpuPause(CPU_THINK_MS),
+    );
     return () => clearTimeout(timer);
   }, [state, current, vsCpu, summary.open]);
 
