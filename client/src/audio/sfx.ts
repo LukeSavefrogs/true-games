@@ -1,5 +1,6 @@
 import { loadBuffer, onAudioState, running } from './engine';
 import { getAudioSettings } from './settings';
+import { randomItem } from '@veroplay/shared';
 
 /** URL of every file in assets/sounds, by name (e.g. `card-1`). */
 const FILES = Object.fromEntries(
@@ -93,7 +94,7 @@ export function playSound(name: SoundName, delayMs = 0, volume = 1) {
   const s = getAudioSettings();
   if (!e || s.muted || !s.sfx || s.sfxVolume === 0) return;
   const takes = SOUNDS[name];
-  const buffer = buffers.get(takes[Math.floor(Math.random() * takes.length)]);
+  const buffer = buffers.get(randomItem(takes));
   if (!buffer) {
     preload();
     return;
