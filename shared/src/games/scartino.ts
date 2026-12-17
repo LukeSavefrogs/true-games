@@ -1,5 +1,6 @@
 import { msg } from '../i18n';
 import type { GameOption, GameOptions, GameResult, MoveCheck, PlayerId, TurnBasedGame } from '../game';
+import { randomItem, shuffle } from '../random';
 
 /**
  * Scartino: discard a card of the same color or symbol as the one on top.
@@ -148,15 +149,6 @@ export function scartinoDeck(): ScartinoCard[] {
   }
   for (let i = 0; i < 4; i++) cards.push({ color: null, face: 'cambia' }, { color: null, face: 'cambia4' });
   return cards.map((c, id) => ({ id, ...c }));
-}
-
-function shuffle<T>(list: T[]): T[] {
-  const a = list.slice();
-  for (let i = a.length - 1; i > 0; i--) {
-    const j = Math.floor(Math.random() * (i + 1));
-    [a[i], a[j]] = [a[j], a[i]];
-  }
-  return a;
 }
 
 /** Can `card` be discarded on `top` with the active color `color`? */
@@ -524,7 +516,7 @@ export function scartinoBestColor(hand: ScartinoCard[]): number {
   for (const c of hand) if (c.color !== null) count[c.color]++;
   const max = Math.max(...count);
   const best = count.flatMap((n, i) => (n === max ? [i] : []));
-  return best[Math.floor(Math.random() * best.length)];
+  return randomItem(best);
 }
 
 /** Discard of `card` with color and "Scartino!" chosen by the CPU. */
@@ -568,7 +560,7 @@ export function scartinoCpuMove(v: ScartinoView, forget = 0.15): ScartinoMove {
   };
   const best = Math.max(...cards.map(score));
   const options = cards.filter((c) => score(c) === best);
-  const card = options[Math.floor(Math.random() * options.length)];
+  const card = randomItem(options);
   return { type: 'play', ...cpuDiscard(v, card, forget) };
 }
 

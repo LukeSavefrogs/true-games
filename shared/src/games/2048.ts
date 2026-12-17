@@ -9,6 +9,7 @@
  *
  * The grid is 16 numbers, row by row: a tile's value, or 0 for an empty cell.
  */
+import { randomInt, seededStep } from '../random';
 
 export const G2048_SIZE = 4;
 export const G2048_CELLS = G2048_SIZE * G2048_SIZE;
@@ -44,20 +45,12 @@ export interface G2048Step {
   spawned: number | null;
 }
 
-/** mulberry32: a small, good enough random source that fits in a number. */
-function next(seed: number): [number, number] {
-  const s = (seed + 0x6d2b79f5) | 0;
-  let t = Math.imul(s ^ (s >>> 15), 1 | s);
-  t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t;
-  return [((t ^ (t >>> 14)) >>> 0) / 4294967296, s];
-}
-
 /** A new tile in a random empty cell: a 2, or a 4 one time in ten. */
 function spawn(cells: number[], seed: number): { cells: number[]; seed: number; at: number | null } {
   const empty = cells.flatMap((v, i) => (v ? [] : [i]));
   if (!empty.length) return { cells, seed, at: null };
-  const [a, s1] = next(seed);
-  const [b, s2] = next(s1);
+  const [a, s1] = seededStep(seed);
+  const [b, s2] = seededStep(s1);
   const at = empty[Math.floor(a * empty.length)];
   const out = cells.slice();
   out[at] = b < 0.9 ? 2 : 4;
@@ -65,7 +58,7 @@ function spawn(cells: number[], seed: number): { cells: number[]; seed: number; 
 }
 
 /** A new game: two tiles on an empty grid. */
-export function g2048Start(seed: number = Math.floor(Math.random() * 2 ** 32)): G2048State {
+export function g2048Start(seed: number = randomInt(2 ** 32)): G2048State {
   let cells = Array<number>(G2048_CELLS).fill(0);
   let s = seed | 0;
   for (let i = 0; i < 2; i++) ({ cells, seed: s } = spawn(cells, s));

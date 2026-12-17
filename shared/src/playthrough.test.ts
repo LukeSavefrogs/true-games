@@ -2,7 +2,8 @@
  * Plays whole games with the CPUs, checking every move with the rules
  * (as the server does) and that no card is lost or duplicated.
  */
-import { describe, expect, it } from 'vitest';
+import * as fc from 'fast-check';
+import { afterEach, describe, expect, it, vi } from 'vitest';
 import type { PlayerId, TurnBasedGame } from './game';
 import { airhockey, airHockeyCpuAim, airHockeyCpuInit, type AirHockeyLevel } from './games/airhockey';
 import {
@@ -28,6 +29,7 @@ import { rubamazzo, rubamazzoCpuMove, type RubamazzoState, type RubamazzoView } 
 import { scartino, scartinoCpuMove, scartinoView, type ScartinoState } from './games/scartino';
 import { scopa, scopaCpuMove, scopaView, type ScopaState } from './games/scopa';
 import { tris, trisCpuMove, type TrisState } from './games/tris';
+import { seededRng } from './random';
 
 interface Case<S> {
   game: TurnBasedGame<S, unknown>;
@@ -192,16 +194,26 @@ const cases = [
   } satisfies Case<OcaState>,
 ] as Case<unknown>[];
 
+afterEach(() => {
+  vi.restoreAllMocks();
+});
+
 describe.each(cases.map((c) => [c.game.id, c] as const))('%s played to the end', (_, c) => {
   for (const n of c.players) {
     for (const options of c.options ?? [{}]) {
       it(`with ${n} players and ${JSON.stringify(options)}`, () => {
-        for (let round = 0; round < 5; round++) {
-          const players = ids(n);
-          const { result } = playOut(c, players, options);
-          for (const w of result.winners) expect(players).toContain(w);
-          expect(c.game.participants(c.game.setup(players, options))).toEqual(players);
-        }
+        // Each run plays with Math.random seeded: a failure names a seed
+        // that replays the same game.
+        fc.assert(
+          fc.property(fc.integer(), (seed) => {
+            vi.spyOn(Math, 'random').mockImplementation(seededRng(seed));
+            const players = ids(n);
+            const { result } = playOut(c, players, options);
+            for (const w of result.winners) expect(players).toContain(w);
+            expect(c.game.participants(c.game.setup(players, options))).toEqual(players);
+          }),
+          { numRuns: 5 },
+        );
       });
     }
   }

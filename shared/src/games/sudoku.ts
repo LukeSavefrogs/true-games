@@ -10,7 +10,7 @@
 
 import type { GameOption, GameOptions, GameResult, MoveCheck, PlayerId, TurnBasedGame } from '../game';
 import { msg } from '../i18n';
-import type { Rng } from './snake';
+import { type Rng, shuffle } from '../random';
 
 export type SudokuLevel = 'easy' | 'medium' | 'hard' | 'master';
 export const SUDOKU_LEVELS: readonly SudokuLevel[] = ['easy', 'medium', 'hard', 'master'];
@@ -82,14 +82,6 @@ const digitsOf = (m: number) => {
   return out;
 };
 
-function shuffle<T>(list: T[], rng: Rng) {
-  for (let i = list.length - 1; i > 0; i--) {
-    const j = Math.floor(rng() * (i + 1));
-    [list[i], list[j]] = [list[j], list[i]];
-  }
-  return list;
-}
-
 // --- Solver ------------------------------------------------------------------
 
 /** Numbers still possible in each cell (0 for filled cells), or null if a number repeats. */
@@ -142,8 +134,7 @@ export function sudokuCountSolutions(grid: readonly number[], limit = 2, rng?: R
       found++;
       return found >= limit;
     }
-    const ds = digitsOf(bestMask);
-    if (rng) shuffle(ds, rng);
+    const ds = rng ? shuffle(digitsOf(bestMask), rng) : digitsOf(bestMask);
     for (const d of ds) {
       g[best] = d;
       if (search()) return true;

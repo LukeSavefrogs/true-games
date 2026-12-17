@@ -1,4 +1,4 @@
-import type { Rng } from './snake';
+import { type Rng, shuffle } from '../random';
 
 /*
  * Gioco del 15: a single-player sliding puzzle, played only on the device
@@ -72,12 +72,7 @@ export function fifteenSolvable(tiles: readonly number[]) {
 /** A new game: a random grid that can always be solved, never too close to solved. */
 export function fifteenStart(rng: Rng = Math.random): FifteenState {
   for (;;) {
-    const tiles = FIFTEEN_SOLVED.slice();
-    // Fisher–Yates.
-    for (let i = tiles.length - 1; i > 0; i--) {
-      const j = Math.floor(rng() * (i + 1));
-      [tiles[i], tiles[j]] = [tiles[j], tiles[i]];
-    }
+    const tiles = shuffle(FIFTEEN_SOLVED, rng);
     if (!fifteenSolvable(tiles)) {
       // Swapping two tiles (not the gap) changes the inversions by an odd number.
       const [a, b] = tiles.flatMap((v, i) => (v ? [i] : [])).slice(0, 2);

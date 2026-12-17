@@ -1,5 +1,6 @@
 import type { GameOption, GameOptions, GameResult, MoveCheck, PlayerId, TurnBasedGame } from '../game';
 import { msg } from '../i18n';
+import { randomItem } from '../random';
 
 /** Side of the grid: cells are numbered row by row, index = row * size + col (row 0 at the top). */
 export const BATTLESHIP_SIZE = 10;
@@ -281,8 +282,7 @@ export const battleship: TurnBasedGame<BattleshipState, BattleshipMove> = {
 
   setup(players, options?: GameOptions) {
     const chosen = pick<BattleshipMapId | 'random'>(options?.map, [...BATTLESHIP_MAP_IDS, 'random'], 'open');
-    const map =
-      chosen === 'random' ? BATTLESHIP_MAP_IDS[Math.floor(Math.random() * BATTLESHIP_MAP_IDS.length)] : chosen;
+    const map = chosen === 'random' ? randomItem(BATTLESHIP_MAP_IDS) : chosen;
     const timer = pick<BattleshipTimer>(options?.timer, ['none', 'turn15', 'turn30'], 'none');
     const now = Date.now();
     return {
@@ -358,7 +358,7 @@ export const battleship: TurnBasedGame<BattleshipState, BattleshipMove> = {
     }
     // Out of time for the shot: it goes to a random cell.
     const targets = battleshipTargets(s, s.turn);
-    return fire(s, targets[Math.floor(Math.random() * targets.length)], now, true);
+    return fire(s, randomItem(targets), now, true);
   },
 };
 

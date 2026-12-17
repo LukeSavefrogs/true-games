@@ -1,6 +1,7 @@
 import { msg } from '../i18n';
 import type { GameOption, GameResult, MoveCheck, PlayerId, TurnBasedGame } from '../game';
 import { MATCH_OPTION, matchWinner, newMatch, recordHand, type MatchProgress } from './match';
+import { shuffle } from '../random';
 
 export const BRISCOLA_SUITS = ['coppe', 'denari', 'spade', 'bastoni'] as const;
 export type BriscolaSuit = (typeof BRISCOLA_SUITS)[number];
@@ -86,14 +87,6 @@ export function newBriscolaDeck(): BriscolaCard[] {
   return BRISCOLA_SUITS.flatMap((suit) =>
     Array.from({ length: 10 }, (_, i) => ({ suit, rank: (i + 1) as BriscolaRank })),
   );
-}
-
-function shuffle<T>(a: T[]): T[] {
-  for (let i = a.length - 1; i > 0; i--) {
-    const j = Math.floor(Math.random() * (i + 1));
-    [a[i], a[j]] = [a[j], a[i]];
-  }
-  return a;
 }
 
 /** Who takes the trick: the highest trump, otherwise the highest of the led suit. */

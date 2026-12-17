@@ -1,5 +1,6 @@
 import { msg } from '../i18n';
 import type { GameResult, MoveCheck, PlayerId, TurnBasedGame } from '../game';
+import { randomInt } from '../random';
 
 /** Last square: who lands on it with the exact roll wins. 0 is the start. */
 export const OCA_GOAL = 63;
@@ -186,7 +187,7 @@ export function ocaRoll(s: OcaState, dice: [number, number]): OcaState {
   };
 }
 
-const die = () => 1 + Math.floor(Math.random() * 6);
+const die = () => 1 + randomInt(6);
 
 export const oca: TurnBasedGame<OcaState, OcaMove> = {
   id: 'oca',

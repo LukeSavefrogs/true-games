@@ -1,5 +1,6 @@
 import { msg } from '../i18n';
 import type { GameResult, MoveCheck, PlayerId, TurnBasedGame } from '../game';
+import { randomInt } from '../random';
 
 /**
  * Progress of a token:
@@ -129,7 +130,7 @@ export const ludo: TurnBasedGame<LudoState, LudoMove> = {
 
   applyMove(s, move) {
     if (move.type === 'roll') {
-      const value = 1 + Math.floor(Math.random() * 6);
+      const value = 1 + randomInt(6);
       const sixes = value === 6 ? s.sixes + 1 : 0;
       const rolled = { ...s, dice: value, sixes, rolls: s.rolls + 1 };
       const last = (event: LudoEvent | null) => ({ player: s.turn, value, event });
