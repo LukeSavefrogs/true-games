@@ -3410,6 +3410,7 @@ msgstr "Clásica"
 #: src/games/forza4/Forza4Local.tsx
 #: src/games/kaboo/KabooLocal.tsx
 #: src/games/memory/MemoryLocal.tsx
+#: src/games/mole/LocalMole.tsx
 #: src/games/snake/SnakeCollection.tsx
 #: src/games/snake/SnakeLocal.tsx
 #: src/games/solitaire/SolitaireLocal.tsx
@@ -3422,6 +3423,7 @@ msgstr "Fácil"
 #: src/components/missionRules.ts
 #: src/games/airhockey/AirHockeyLocal.tsx
 #: src/games/kaboo/KabooLocal.tsx
+#: src/games/mole/LocalMole.tsx
 #: src/games/snake/SnakeCollection.tsx
 #: src/games/snake/SnakeLocal.tsx
 #: src/games/solitaire/SolitaireLocal.tsx
@@ -3440,6 +3442,7 @@ msgstr "Medio"
 #: src/games/forza4/Forza4Local.tsx
 #: src/games/kaboo/KabooLocal.tsx
 #: src/games/memory/MemoryLocal.tsx
+#: src/games/mole/LocalMole.tsx
 #: src/games/snake/SnakeCollection.tsx
 #: src/games/snake/SnakeLocal.tsx
 #: src/games/solitaire/SolitaireLocal.tsx
@@ -3493,6 +3496,20 @@ msgstr "{n, plural, one {haz # movimiento en total} other {haz # movimientos en 
 #: src/components/missionRules.ts
 msgid "{n, plural, one {fai # mossa in una partita} other {fai # mosse in una partita}}"
 msgstr "{n, plural, one {haz # movimiento en una partida} other {haz # movimientos en una partida}}"
+
+#: src/components/missionRules.ts
+msgid "{n, plural, one {fai # punto in totale} other {fai # punti in totale}}"
+msgstr "{n, plural, one {haz # punto en total} other {haz # puntos en total}}"
+
+#: src/components/missionRules.ts
+msgid "{n, plural, one {fai # punto in una partita} other {fai # punti in una partita}}"
+msgstr "{n, plural, one {haz # punto en una partida} other {haz # puntos en una partida}}"
+
+#: src/components/missionRules.ts
+#: src/games/mole/LocalMole.tsx
+#: src/games/soloRecords.ts
+msgid "Tre vite"
+msgstr "Tres vidas"
 
 #: src/components/missionRules.ts
 msgid "{level} o superiore"
@@ -3604,6 +3621,7 @@ msgid "Punteggio"
 msgstr "Puntuación"
 
 #: src/games/2048/Local2048.tsx
+#: src/games/mole/LocalMole.tsx
 #: src/games/snake/SnakeLocal.tsx
 #: src/games/solitaire/SolitaireSolo.tsx
 #: src/games/sudoku/SudokuLocal.tsx
@@ -3629,6 +3647,7 @@ msgstr "Nueva partida"
 
 #: src/games/2048/Local2048.tsx
 #: src/games/fifteen/LocalFifteen.tsx
+#: src/games/mole/LocalMole.tsx
 #: src/games/snake/SnakeLocal.tsx
 #: src/games/solitaire/SolitaireSolo.tsx
 #: src/games/sudoku/SudokuLocal.tsx
@@ -3661,6 +3680,7 @@ msgstr "¡Desliza en cualquier dirección (o usa las flechas) para fusionar las 
 
 #: src/games/2048/Local2048.tsx
 #: src/games/fifteen/LocalFifteen.tsx
+#: src/games/mole/LocalMole.tsx
 #: src/games/snake/SnakeLocal.tsx
 #: src/games/solitaire/SolitaireSolo.tsx
 #: src/games/sudoku/SudokuLocal.tsx
@@ -3786,6 +3806,7 @@ msgstr "Entrenamiento contra el ordenador"
 #: src/games/forza4/Forza4Local.tsx
 #: src/games/kaboo/KabooLocal.tsx
 #: src/games/memory/MemoryLocal.tsx
+#: src/games/mole/LocalMole.tsx
 #: src/games/sudoku/SudokuLocal.tsx
 #: src/pages/RecordsBoard.tsx
 msgid "Difficoltà"
@@ -3802,6 +3823,7 @@ msgstr "Dificultad"
 #: src/games/forza4/Forza4Local.tsx
 #: src/games/hangman/HangmanLocal.tsx
 #: src/games/memory/MemoryLocal.tsx
+#: src/games/mole/LocalMole.tsx
 #: src/games/rps/RpsLocal.tsx
 #: src/games/snake/SnakeLocal.tsx
 #: src/games/solitaire/SolitaireLocal.tsx
@@ -4627,6 +4649,7 @@ msgstr "Se acabó el mazo: mano terminada sin bonus"
 
 #: src/games/burraco/BurracoTable.tsx
 #: src/games/fivedice/FiveDiceTable.tsx
+#: src/games/mole/LocalMole.tsx
 #: src/games/rubamazzo/RubamazzoTable.tsx
 #: src/games/snake/SnakeLocal.tsx
 #: src/games/solitaire/SolitaireSolo.tsx
@@ -5109,6 +5132,7 @@ msgstr "Tablas: piezas insuficientes para dar jaque mate"
 #: src/games/dama/DamaTable.tsx
 #: src/games/forza4/Forza4Table.tsx
 #: src/games/hangman/HangmanOnline.tsx
+#: src/games/mole/LocalMole.tsx
 msgid "Tempo scaduto!"
 msgstr "¡Se acabó el tiempo!"
 
@@ -5700,6 +5724,7 @@ msgstr "Si los 6 dados han puntuado, los vuelves a tirar todos conservando los p
 
 #: src/games/farkle/FarkleRules.tsx
 #: src/games/forza4/Forza4Rules.tsx
+#: src/games/mole/RulesMole.tsx
 msgid "Prima della partita si sceglie la modalità:"
 msgstr "Antes de la partida se elige el modo:"
 
@@ -5851,10 +5876,11 @@ msgstr "{left, plural, one {Tira # dado} other {Tira # dados}}"
 msgid "Metti in banca"
 msgstr "Guardar"
 
+#. placeholder {0}: formatClock(left ?? 0)
 #. placeholder {0}: formatClock(seconds)
 #. placeholder {0}: formatTime(seconds)
-#. placeholder {0}: formatTime(seconds.current)
 #: src/games/fifteen/LocalFifteen.tsx
+#: src/games/mole/LocalMole.tsx
 #: src/games/solitaire/SolitaireSolo.tsx
 #: src/games/sudoku/SudokuLocal.tsx
 msgid "Tempo: {0}"
@@ -6655,6 +6681,14 @@ msgid "Fai scorrere le tessere e rimettile in ordine da 1 a 15."
 msgstr "Desliza las fichas y vuelve a ordenarlas del 1 al 15."
 
 #: src/games/index.ts
+msgid "Acchiappa la talpa"
+msgstr "Atrapa el topo"
+
+#: src/games/index.ts
+msgid "Colpisci le talpe che spuntano dalle buche, ma non il coniglio."
+msgstr "Golpea los topos que asoman de los agujeros, pero no al conejo."
+
+#: src/games/index.ts
 msgid "Domino"
 msgstr "Dominó"
 
@@ -6960,6 +6994,7 @@ msgid "Carta coperta {n} di {name}"
 msgstr "Carta boca abajo {n} de {name}"
 
 #: src/games/kaboo/KabooTable.tsx
+#: src/games/mole/LocalMole.tsx
 #: src/pages/LeaderboardPage.tsx
 msgid "Punti"
 msgstr "Puntos"
@@ -7256,6 +7291,183 @@ msgstr "¡Pareja! Sigue jugando"
 #: src/games/memory/MemoryTable.tsx
 msgid "{0, plural, one {# coppia} other {# coppie}}"
 msgstr "{0, plural, one {# pareja} other {# parejas}}"
+
+#: src/games/mole/Legend.tsx
+msgid "Talpa"
+msgstr "Topo"
+
+#: src/games/mole/Legend.tsx
+msgid "Talpa d'oro"
+msgstr "Topo dorado"
+
+#: src/games/mole/Legend.tsx
+msgid "+3, scappa presto"
+msgstr "+3, se esconde pronto"
+
+#: src/games/mole/Legend.tsx
+msgid "Col casco"
+msgstr "Con casco"
+
+#: src/games/mole/Legend.tsx
+msgid "2 colpi, +2"
+msgstr "2 golpes, +2"
+
+#: src/games/mole/Legend.tsx
+msgid "Coniglio"
+msgstr "Conejo"
+
+#: src/games/mole/Legend.tsx
+msgid "non colpirlo!"
+msgstr "¡no lo golpees!"
+
+#: src/games/mole/Legend.tsx
+msgid "Chi c'è nel prato"
+msgstr "Quién hay en el prado"
+
+#: src/games/mole/LocalMole.tsx
+msgid "Nessun limite di tempo: ogni talpa che scappa costa una vita, e ogni 10 talpe si va più veloci. Ne hai 3."
+msgstr "Sin límite de tiempo: cada topo que se escapa cuesta una vida, y cada 10 topos todo va más rápido. Tienes 3."
+
+#: src/games/mole/LocalMole.tsx
+msgid "60 secondi. Le talpe restano fuori a lungo, una alla volta."
+msgstr "60 segundos. Los topos se quedan fuera mucho rato, de uno en uno."
+
+#: src/games/mole/LocalMole.tsx
+msgid "60 secondi. Le talpe sono più svelte, fino a 2 alla volta."
+msgstr "60 segundos. Los topos son más rápidos, hasta 2 a la vez."
+
+#: src/games/mole/LocalMole.tsx
+msgid "60 secondi. Le talpe spariscono in un attimo, fino a 3 alla volta."
+msgstr "60 segundos. Los topos desaparecen en un instante, hasta 3 a la vez."
+
+#: src/games/mole/LocalMole.tsx
+msgid "A tempo"
+msgstr "Contrarreloj"
+
+#: src/games/mole/LocalMole.tsx
+#: src/games/snake/SnakeLocal.tsx
+#: src/games/sudoku/SudokuLocal.tsx
+msgid "Partita in solitaria"
+msgstr "Partida en solitario"
+
+#: src/games/mole/LocalMole.tsx
+msgid "Modalità"
+msgstr "Modo"
+
+#. placeholder {0}: best[level]
+#: src/games/mole/LocalMole.tsx
+msgid "{0, plural, one {Record: # punto} other {Record: # punti}}"
+msgstr "{0, plural, one {Récord: # punto} other {Récord: # puntos}}"
+
+#: src/games/mole/LocalMole.tsx
+msgid "Ancora nessun record"
+msgstr "Todavía sin récord"
+
+#: src/games/mole/LocalMole.tsx
+msgid "-1 vita"
+msgstr "-1 vida"
+
+#. placeholder {0}: state.score
+#: src/games/mole/LocalMole.tsx
+msgid "Punti: {0}"
+msgstr "Puntos: {0}"
+
+#. placeholder {0}: state.lives
+#: src/games/mole/LocalMole.tsx
+msgid "{0, plural, one {# vita rimasta} other {# vite rimaste}}"
+msgstr "{0, plural, one {# vida restante} other {# vidas restantes}}"
+
+#: src/games/mole/LocalMole.tsx
+msgid "Combo ×{combo}"
+msgstr "Combo ×{combo}"
+
+#. placeholder {0}: state.score
+#: src/games/mole/LocalMole.tsx
+msgid "{0, plural, one {Hai fatto # punto} other {Hai fatto # punti}}"
+msgstr "{0, plural, one {Has hecho # punto} other {Has hecho # puntos}}"
+
+#: src/games/mole/LocalMole.tsx
+msgid "Cambia modalità"
+msgstr "Cambiar modo"
+
+#: src/games/mole/LocalMole.tsx
+msgid "Tocca le talpe prima che si nascondano, ma non il coniglio!"
+msgstr "¡Toca los topos antes de que se escondan, pero no al conejo!"
+
+#: src/games/mole/LocalMole.tsx
+msgid "Ogni talpa che scappa costa una vita: non farle scappare!"
+msgstr "Cada topo que se escapa cuesta una vida: ¡no dejes que se escapen!"
+
+#: src/games/mole/MoleBoard.tsx
+msgid "Prato con 9 buche"
+msgstr "Prado con 9 agujeros"
+
+#: src/games/mole/MoleBoard.tsx
+msgid "talpa"
+msgstr "topo"
+
+#: src/games/mole/MoleBoard.tsx
+msgid "talpa d'oro"
+msgstr "topo dorado"
+
+#: src/games/mole/MoleBoard.tsx
+msgid "talpa col casco"
+msgstr "topo con casco"
+
+#: src/games/mole/MoleBoard.tsx
+msgid "coniglio"
+msgstr "conejo"
+
+#. placeholder {0}: index + 1
+#. placeholder {1}: kindName(critter.kind)
+#: src/games/mole/MoleBoard.tsx
+msgid "Buca {0}: {1}"
+msgstr "Agujero {0}: {1}"
+
+#. placeholder {0}: index + 1
+#: src/games/mole/MoleBoard.tsx
+msgid "Buca {0}: vuota"
+msgstr "Agujero {0}: vacío"
+
+#: src/games/mole/RulesMole.tsx
+msgid "Acchiappare più talpe possibile mentre spuntano dalle buche del prato, e battere il proprio record."
+msgstr "Atrapar todos los topos posibles mientras asoman de los agujeros del prado, y batir tu récord."
+
+#: src/games/mole/RulesMole.tsx
+msgid "Le talpe escono dalle 9 buche per un attimo e poi si rinascondono: toccale prima che spariscano. Su un computer puoi usare anche i tasti da 1 a 9, disposti come sul tastierino numerico."
+msgstr "Los topos salen de los 9 agujeros un momento y luego se vuelven a esconder: tócalos antes de que desaparezcan. En un ordenador también puedes usar las teclas del 1 al 9, colocadas como en el teclado numérico."
+
+#: src/games/mole/RulesMole.tsx
+msgid "La talpa vale 1 punto."
+msgstr "El topo vale 1 punto."
+
+#: src/games/mole/RulesMole.tsx
+msgid "La talpa d'oro vale 3 punti, ma resta fuori meno delle altre."
+msgstr "El topo dorado vale 3 puntos, pero se queda fuera menos que los demás."
+
+#: src/games/mole/RulesMole.tsx
+msgid "La talpa col casco va colpita due volte: al primo colpo perde il casco, al secondo vale 2 punti."
+msgstr "Al topo con casco hay que golpearlo dos veces: con el primer golpe pierde el casco, con el segundo vale 2 puntos."
+
+#: src/games/mole/RulesMole.tsx
+msgid "Il coniglio non va colpito: a tempo costa {MOLE_BUNNY_PENALTY} punti, nella modalità Tre vite costa una vita."
+msgstr "Al conejo no hay que golpearlo: contrarreloj cuesta {MOLE_BUNNY_PENALTY} puntos, en el modo Tres vidas cuesta una vida."
+
+#: src/games/mole/RulesMole.tsx
+msgid "Ogni {MOLE_COMBO_STEP} talpe colpite di fila i punti si moltiplicano: ×2, poi ×3, fino a ×{MOLE_COMBO_MAX}. La combo riparte da ×1 se tocchi una buca vuota, se colpisci il coniglio o se una talpa scappa."
+msgstr "Cada {MOLE_COMBO_STEP} topos golpeados seguidos, los puntos se multiplican: ×2, luego ×3, hasta ×{MOLE_COMBO_MAX}. El combo vuelve a ×1 si tocas un agujero vacío, golpeas al conejo o se escapa un topo."
+
+#: src/games/mole/RulesMole.tsx
+msgid "A tempo: hai 60 secondi, in tre difficoltà (Facile, Medio, Difficile). Più è difficile, più le talpe sono svelte e numerose; verso la fine del minuto vanno ancora un po' più veloci."
+msgstr "Contrarreloj: tienes 60 segundos, en tres dificultades (Fácil, Medio, Difícil). Cuanto más difícil, más rápidos y numerosos son los topos; hacia el final del minuto van aún un poco más rápido."
+
+#: src/games/mole/RulesMole.tsx
+msgid "Tre vite: nessun limite di tempo, ma hai {MOLE_LIVES} vite. Ogni talpa che scappa ne costa una (la talpa d'oro no). Ogni {MOLE_LIVES_STEP} talpe colpite si va più veloci."
+msgstr "Tres vidas: sin límite de tiempo, pero tienes {MOLE_LIVES} vidas. Cada topo que se escapa cuesta una (el topo dorado no). Cada {MOLE_LIVES_STEP} topos golpeados, todo va más rápido."
+
+#: src/games/mole/RulesMole.tsx
+msgid "Non si vince né si perde: conta il punteggio. Il migliore di ogni modalità e difficoltà resta salvato su questo dispositivo come record. È un gioco per un giocatore: le partite non danno punti in classifica, che si guadagnano solo con le missioni."
+msgstr "No se gana ni se pierde: cuenta la puntuación. La mejor de cada modo y dificultad queda guardada en este dispositivo como récord. Es un juego para un jugador: las partidas no dan puntos en la clasificación, que solo se ganan con las misiones."
 
 #: src/games/oca/OcaBoard.tsx
 msgid "Partenza"
@@ -8350,11 +8562,6 @@ msgid "Velocità alta e costante per tutta la partita."
 msgstr "Velocidad alta y constante durante toda la partida."
 
 #: src/games/snake/SnakeLocal.tsx
-#: src/games/sudoku/SudokuLocal.tsx
-msgid "Partita in solitaria"
-msgstr "Partida en solitario"
-
-#: src/games/snake/SnakeLocal.tsx
 msgid "Velocità"
 msgstr "Velocidad"
 
@@ -8750,6 +8957,10 @@ msgstr "No tengo más jugadas"
 #: src/games/soloRecords.ts
 msgid "{n, plural, one {# frutto} other {# frutti}}"
 msgstr "{n, plural, one {# fruta} other {# frutas}}"
+
+#: src/games/soloRecords.ts
+msgid "{n, plural, one {# punto} other {# punti}}"
+msgstr "{n, plural, one {# punto} other {# puntos}}"
 
 #: src/games/soloRecords.ts
 msgid "La tessera più alta fatta in una partita."
