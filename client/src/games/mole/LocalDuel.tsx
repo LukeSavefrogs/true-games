@@ -2,17 +2,15 @@ import type { MessageDescriptor } from '@lingui/core';
 import { msg, ph, t } from '@lingui/core/macro';
 import {
   MOLE_GAME_MS,
-  moleAdvance,
+  moleAdvanceShared,
   moleCombo,
   moleSecondsLeft,
   moleStart,
   moleWhack,
-  seededRng,
   type GameResult,
   type MoleDifficulty,
   type MoleEvent,
   type MoleState,
-  type Rng,
 } from '@veroplay/shared';
 import { Timer, Zap } from 'lucide-react';
 import { useEffect, useRef, useState } from 'react';
@@ -121,9 +119,8 @@ interface GameProps {
 }
 
 function DuelGame({ level, ids, onRematch, onChange }: GameProps) {
-  // Both meadows draw the same random numbers: the same moles come out for both.
-  const [seed] = useState(() => Math.floor(Math.random() * 2 ** 31));
-  const rngs = useRef<Rng[]>([seededRng(seed), seededRng(seed)]);
+  // The moles come out of a meadow nobody plays and are copied into both: the same for both players.
+  const source = useRef<MoleState>(moleStart(level));
   const [states, setStates] = useState<MoleState[]>(() => [moleStart(level), moleStart(level)]);
   const current = useRef(states);
   const [countdown, setCountdown] = useState(COUNTDOWN_MS);
@@ -172,7 +169,9 @@ function DuelGame({ level, ids, onRematch, onChange }: GameProps) {
           wait = Math.max(0, wait - dt);
           setCountdown(wait);
         } else {
-          const next = current.current.map((s, i) => moleAdvance(s, dt, rngs.current[i]).state);
+          const step = moleAdvanceShared(source.current, current.current, dt);
+          source.current = step.source;
+          const next = step.players.map((p) => p.state);
           show(next);
           if (next.every((s) => s.over)) return;
         }
