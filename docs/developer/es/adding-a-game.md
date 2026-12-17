@@ -2,7 +2,7 @@
 
 ## Pasos
 
-1. **Reglas**: `shared/src/games/<juego>.ts`, que implementa `TurnBasedGame` (`shared/src/game.ts`). Regístralo en `shared/src/registry.ts`. Para el azar (barajar, dados, elecciones al azar del ordenador) usa `shuffle`, `randomInt` y `randomItem` de `shared/src/random.ts`: aceptan un `Rng` opcional, así las pruebas pueden pasar `seededRng(semilla)` y obtener siempre la misma partida.
+1. **Reglas**: `shared/src/games/<juego>.ts`, que implementa `TurnBasedGame` (`shared/src/game.ts`). Regístralo en `shared/src/registry.ts`, y dale una categoría en `CATEGORY` (mismo archivo: cards, dice, strategy, puzzle o arcade). Para el azar (barajar, dados, elecciones al azar del ordenador) usa `shuffle`, `randomInt` y `randomItem` de `shared/src/random.ts`: aceptan un `Rng` opcional, así las pruebas pueden pasar `seededRng(semilla)` y obtener siempre la misma partida.
 2. **Pruebas**: `shared/src/games/<juego>.test.ts`, más un caso en `shared/src/playthrough.test.ts`, donde el ordenador juega partidas enteras. Cada partida usa allí una semilla distinta elegida por [fast-check](https://fast-check.dev): si una falla, el error indica la semilla, así puedes repetir justo esa partida.
 3. **Pantalla**: `client/src/games/<juego>/`, registrada en `client/src/games/index.ts` con `lazyGame(() => import(...))`, así su código se descarga solo cuando se abre el juego. Tiene:
    - la imagen en `art`: `client/src/assets/games/<juego>.webp`, 640×480;
@@ -35,7 +35,7 @@ En los modos en el dispositivo, guarda el estado de la partida (opciones inicial
 
 Los juegos individuales (Snake, 2048, Gioco del 15) se ejecutan solo en el dispositivo: sin salas ni puntos, solo sus propias misiones.
 
-- Sus reglas no son un `TurnBasedGame`. Añádelos a `SOLO_GAMES` (`shared/src/registry.ts`).
+- Sus reglas no son un `TurnBasedGame`. Añádelos a `SOLO_GAMES` y dales una categoría en `CATEGORY` (`shared/src/registry.ts`).
 - En `client/src/games/index.ts` pon `solo: true`, con solo el modo local `solo`.
 - Un juego en línea también puede tener un modo individual: añádelo a `SOLO_MODE_GAMES` (p. ej. Sudoku, Solitario Sfida).
 - Cuando un juego individual gana un modo en línea, pon su `ONLINE_SINCE` (`shared/src/registry.ts`) a la hora del merge, como `ADDED_AT`: las misiones diarias usan el modo en línea solo desde entonces.
