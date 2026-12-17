@@ -620,36 +620,6 @@ h2,
     --art-dim: 0.85;
   }
 }
-/* The game's categories under its tagline, as quiet pills. */
-.game-categories {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0.4rem;
-  margin: 0.2rem 0 1.2rem;
-  padding: 0;
-  list-style: none;
-}
-.game-categories li {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.3rem;
-  padding: 0.2rem 0.65rem;
-  border-radius: 999px;
-  background: color-mix(in srgb, var(--lavender) 35%, var(--card));
-  border: 1px solid var(--line);
-  font-size: 0.85rem;
-  font-weight: 600;
-}
-.game-hero {
-  display: block;
-  width: 100%;
-  max-width: 300px;
-  aspect-ratio: 4 / 3;
-  object-fit: cover;
-  margin: 0.5rem auto 0;
-  border-radius: var(--radius);
-  border: 1px solid var(--line);
-}
 .game-card.soon {
   opacity: 0.5;
   border-style: dashed;
@@ -2135,24 +2105,291 @@ main:has(.reactions) {
     display: none;
   }
 }
-.rules-row {
+/* Game page: a big cover fading into the page, the title over its edge, then plain sections (no cards). */
+.gp-cover {
+  position: relative;
+  margin: 0 -1rem;
+}
+.gp-cover .game-hero {
+  display: block;
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  object-fit: cover;
+}
+.gp-cover::after {
+  content: "";
+  position: absolute;
+  inset: auto 0 0;
+  height: 40%;
+  background: linear-gradient(transparent, var(--bg));
+  pointer-events: none;
+}
+.gp-title {
+  position: relative;
+  z-index: 1;
+  font-size: clamp(2.2rem, 9vw, 2.8rem);
+  line-height: 1.05;
+  margin: -2.6rem 0 0.4rem;
+}
+.gp-tagline {
+  margin: 0;
+  color: var(--muted);
+  font-size: 1.05rem;
+}
+.gp-meta {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.6rem;
+  flex-wrap: wrap;
+  margin: 0.8rem 0 1.4rem;
+  color: var(--muted);
+  font-size: 0.92rem;
+}
+.gp-play {
+  margin-bottom: 0.5rem;
+}
+.gp-play [hidden] {
+  display: none;
+}
+.gp-play .btn.primary {
+  min-height: 3.4rem;
+  font-size: 1.15rem;
+}
+.gp-tabs {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  border-bottom: 1px solid var(--line);
   margin-bottom: 1rem;
 }
-/* Game page on a computer: the picture and description beside the ways to play. */
+.gp-tabs button {
+  min-height: 44px;
+  border: 0;
+  border-bottom: 3px solid transparent;
+  margin-bottom: -1px;
+  background: none;
+  color: var(--muted);
+  font: inherit;
+  font-weight: 600;
+  cursor: pointer;
+}
+.gp-tabs button[aria-selected="true"] {
+  color: var(--text);
+  border-color: var(--accent);
+}
+.gp-tabs button:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: -2px;
+}
+.gp-note {
+  margin: 0.2rem 0 0;
+  font-size: 0.88rem;
+  color: var(--muted);
+}
+.gp-section {
+  margin-top: 2rem;
+}
+.gp-head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 1rem;
+  margin-bottom: 0.7rem;
+}
+.gp-head h2 {
+  margin: 0;
+  font-size: 1.45rem;
+}
+.gp-more {
+  font-weight: 600;
+  font-size: 0.92rem;
+}
+.gp-records,
+.gp-missions {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+.gp-records li {
+  display: grid;
+  grid-template-columns: minmax(5rem, auto) 1fr auto;
+  align-items: center;
+  gap: 0.8rem;
+  padding: 0.4rem 0;
+}
+.gp-track {
+  height: 12px;
+  border-radius: 6px;
+  background: var(--bg-2);
+  overflow: hidden;
+}
+.gp-track span {
+  display: block;
+  height: 100%;
+  border-radius: 6px;
+  background: color-mix(in srgb, var(--muted) 40%, var(--bg-2));
+}
+.gp-records b {
+  font-family: "Shantell Sans", system-ui, sans-serif;
+  font-size: 1.1rem;
+  text-align: end;
+}
+.gp-records .best .gp-track span {
+  background: var(--accent);
+}
+.gp-records .best b {
+  color: var(--accent);
+}
+.gp-big {
+  display: flex;
+  align-items: baseline;
+  gap: 0.6rem;
+  margin: 0;
+  color: var(--muted);
+}
+.gp-big b {
+  font-family: "Shantell Sans", system-ui, sans-serif;
+  font-size: 3rem;
+  line-height: 1;
+  color: var(--text);
+}
+.gp-split {
+  display: flex;
+  gap: 3px;
+  height: 14px;
+  margin: 0.9rem 0 0.5rem;
+  border-radius: 7px;
+  overflow: hidden;
+}
+.gp-split span {
+  min-width: 0;
+}
+:is(.gp-split, .gp-recent) .win {
+  background: var(--ok);
+}
+:is(.gp-split, .gp-recent) .draw {
+  background: color-mix(in srgb, var(--muted) 45%, var(--bg-2));
+}
+:is(.gp-split, .gp-recent) .loss {
+  background: var(--bad);
+}
+.gp-legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.3rem 1rem;
+  margin: 0;
+  font-size: 0.9rem;
+  color: var(--muted);
+}
+.gp-legend span::before {
+  content: "";
+  display: inline-block;
+  width: 9px;
+  height: 9px;
+  margin-inline-end: 0.4rem;
+  border-radius: 50%;
+}
+.gp-legend .win::before {
+  background: var(--ok);
+}
+.gp-legend .draw::before {
+  background: color-mix(in srgb, var(--muted) 45%, var(--bg-2));
+}
+.gp-legend .loss::before {
+  background: var(--bad);
+}
+.gp-legend span:last-child::before {
+  display: none;
+}
+.gp-recent {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0.35rem;
+  margin: 1rem 0 0;
+  font-size: 0.9rem;
+  color: var(--muted);
+}
+.gp-recent span {
+  display: grid;
+  place-items: center;
+  width: 1.7rem;
+  height: 1.7rem;
+  border-radius: 0.5rem;
+  color: var(--bg);
+  font-weight: 700;
+  font-size: 0.8rem;
+}
+.gp-recent span:first-of-type {
+  margin-inline-start: 0.3rem;
+}
+.gp-missions li {
+  display: grid;
+  grid-template-columns: 40px 1fr auto;
+  align-items: center;
+  gap: 0.8rem;
+  padding: 0.75rem 0;
+  border-top: 1px solid var(--line);
+}
+.gp-missions li:first-child {
+  border-top: 0;
+}
+.gp-missions small {
+  color: var(--muted);
+}
+.gp-missions .done > div:nth-child(2) {
+  color: var(--muted);
+}
+.gp-ring {
+  width: 40px;
+  height: 40px;
+}
+.gp-ring circle {
+  fill: none;
+  stroke-width: 5;
+}
+.gp-ring .bg {
+  stroke: var(--bg-2);
+}
+.gp-ring .fg {
+  stroke: var(--accent);
+  stroke-linecap: round;
+}
+.gp-missions .done .gp-ring .fg,
+.gp-ring svg {
+  stroke: var(--ok);
+}
+.gp-reward {
+  font-weight: 700;
+  color: var(--gold);
+}
+/* Game page on a computer: the cover and description beside the ways to play. */
 @media (min-width: 900px) {
   .game-page {
     display: grid;
     grid-template-columns: minmax(0, 5fr) minmax(0, 6fr);
-    gap: 2rem;
+    gap: 2.5rem;
     align-items: start;
   }
   .game-intro {
     position: sticky;
     top: 1rem;
   }
-  .game-intro .game-hero {
-    max-width: none;
-    margin-top: 0;
+  .gp-cover {
+    margin: 0.5rem 0 0;
+    border-radius: var(--radius);
+    overflow: hidden;
+  }
+  .gp-title {
+    margin-top: -2.2rem;
+    padding-inline: 1rem;
+  }
+  .gp-tagline,
+  .gp-meta {
+    padding-inline: 1rem;
+  }
+  .game-play {
+    padding-top: 0.5rem;
   }
 }
 .rules-modal {
