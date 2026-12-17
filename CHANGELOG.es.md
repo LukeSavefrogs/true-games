@@ -11,6 +11,10 @@ y este proyecto sigue el [Versionado Semántico](https://semver.org/lang/es/spec
 
 ### Añadido
 
+- **Atrapa el topo**: un nuevo juego arcade para un jugador. Toca los
+  topos que asoman del prado, pero no al conejo: 60 segundos en tres
+  dificultades, o Tres vidas, con combos, misiones y récords.
+
 - **Catálogo**: los juegos están divididos en categorías (cartas,
   tablero, dados, estrategia, rompecabezas, palabras, arcade, rápidos),
   también más de una por juego, que se ven también en su página. Los
