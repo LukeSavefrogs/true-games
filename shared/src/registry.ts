@@ -108,6 +108,39 @@ export const ADDED_AT: Record<GameId | SoloGameId, string> = {
   fivedice: '2026-12-16T14:16:52+01:00',
 };
 
+/** Kinds of games, to browse the catalog by category. */
+export const CATEGORIES = ['cards', 'dice', 'strategy', 'puzzle', 'arcade'] as const;
+export type GameCategory = (typeof CATEGORIES)[number];
+
+/** The category of each game of the catalog. */
+export const CATEGORY: Record<GameId | SoloGameId, GameCategory> = {
+  briscola: 'cards',
+  scopa: 'cards',
+  rubamazzo: 'cards',
+  scartino: 'cards',
+  kaboo: 'cards',
+  burraco: 'cards',
+  solitaire: 'cards',
+  ludo: 'dice',
+  oca: 'dice',
+  farkle: 'dice',
+  fivedice: 'dice',
+  chess: 'strategy',
+  dama: 'strategy',
+  tris: 'strategy',
+  forza4: 'strategy',
+  battleship: 'strategy',
+  domino: 'strategy',
+  sudoku: 'puzzle',
+  '2048': 'puzzle',
+  fifteen: 'puzzle',
+  memory: 'puzzle',
+  hangman: 'puzzle',
+  snake: 'arcade',
+  airhockey: 'arcade',
+  rps: 'arcade',
+};
+
 /**
  * When a game first played alone got its online mode (merge time, as in
  * ADDED_AT): online, it counts as added then (e.g. for the daily missions).
