@@ -129,7 +129,10 @@ function MemoryGame({ vsCpu, options, difficulty, onChange }: GameProps) {
   useEffect(() => {
     if (!vsCpu || current !== 'cpu') return;
     const wait = (state.flipped.length === 0 && state.last ? MEMORY_REVEAL_MS : 0) + CPU_PAUSE_MS;
-    const timer = setTimeout(() => advance(memory.applyMove(state, { cell: memoryCpuMove(view, recall.current) }, 'cpu')), wait);
+    const timer = setTimeout(
+      () => advance(memory.applyMove(state, { cell: memoryCpuMove(view, recall.current) }, 'cpu')),
+      wait,
+    );
     return () => clearTimeout(timer);
   }, [state, current, vsCpu]);
 
@@ -171,10 +174,10 @@ function MemoryGame({ vsCpu, options, difficulty, onChange }: GameProps) {
           </div>
         }
       />
-      {result && endShown && <LocalEnd result={result} name={(id) => names[id]} you={vsCpu ? 'tu' : undefined} onRematch={rematch} />}
-      <SetupButton onClick={onChange}>
-        {t`Cambia opzioni`}
-      </SetupButton>
+      {result && endShown && (
+        <LocalEnd result={result} name={(id) => names[id]} you={vsCpu ? 'tu' : undefined} onRematch={rematch} />
+      )}
+      <SetupButton onClick={onChange}>{t`Cambia opzioni`}</SetupButton>
       {vsCpu && <p className="hint">{t`Le partite contro il computer non assegnano punti in classifica.`}</p>}
     </div>
   );

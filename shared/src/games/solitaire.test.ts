@@ -186,7 +186,13 @@ describe('race', () => {
 
   it('refuses moves that are not valid', () => {
     const s = setup();
-    for (const bad of [null, {}, { type: 'move', from: 't9', to: 't0', count: 1 }, { type: 'move', from: 'w', to: 't0', count: 1 }, { type: 'finish' }]) {
+    for (const bad of [
+      null,
+      {},
+      { type: 'move', from: 't9', to: 't0', count: 1 },
+      { type: 'move', from: 'w', to: 't0', count: 1 },
+      { type: 'finish' },
+    ]) {
       expect(solitaire.checkMove(s, bad, 'a').ok).toBe(false);
     }
     expect(solitaire.checkMove(s, { type: 'draw' }, 'c').ok).toBe(false);
@@ -238,8 +244,17 @@ describe('race', () => {
     expect(solHasMoves({ ...b, stock: [card(2, 3), card(4, 0), card(3, 3)] })).toBe(true);
     expect(solHasMoves({ ...b, draw: 3, stock: [card(4, 0), card(2, 3), card(3, 3), card(5, 3)] })).toBe(true);
     // An ace on top of a column is a move too.
-    expect(solHasMoves({ ...b, foundations: [4, 0, 0, 0], tableau: b.tableau.map((c, i) => (i === 1 ? { down: [], up: [card(5, 0)] } : c)) })).toBe(true);
-    expect(solitaire.checkMove({ ...s, boards: [{ board: b, undo: [], stuck: false }, s.boards[1]] }, { type: 'stuck' }, 'a').ok).toBe(true);
+    expect(
+      solHasMoves({
+        ...b,
+        foundations: [4, 0, 0, 0],
+        tableau: b.tableau.map((c, i) => (i === 1 ? { down: [], up: [card(5, 0)] } : c)),
+      }),
+    ).toBe(true);
+    expect(
+      solitaire.checkMove({ ...s, boards: [{ board: b, undo: [], stuck: false }, s.boards[1]] }, { type: 'stuck' }, 'a')
+        .ok,
+    ).toBe(true);
   });
 
   it('in free time a stuck player waits a grace, then the most cards on the foundations win', () => {

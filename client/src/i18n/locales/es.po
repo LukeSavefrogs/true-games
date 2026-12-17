@@ -4249,22 +4249,22 @@ msgid "Pareggio: 60 a 60!"
 msgstr "¡Empate a 60!"
 
 #: src/games/briscola/BriscolaTable.tsx
+msgid "Avete vinto la partita al meglio di 3!"
+msgstr "¡Habéis ganado al mejor de 3!"
+
+#: src/games/briscola/BriscolaTable.tsx
 #: src/games/rubamazzo/RubamazzoTable.tsx
 msgid "Hai vinto la partita al meglio di 3!"
 msgstr "¡Has ganado al mejor de 3!"
 
 #: src/games/briscola/BriscolaTable.tsx
+msgid "Vincono {names} al meglio di 3!"
+msgstr "¡{names} ganan al mejor de 3!"
+
+#: src/games/briscola/BriscolaTable.tsx
 #: src/games/rubamazzo/RubamazzoTable.tsx
 msgid "Vince {name} al meglio di 3!"
 msgstr "¡{name} gana al mejor de 3!"
-
-#: src/games/briscola/BriscolaTable.tsx
-msgid "Avete vinto la partita al meglio di 3!"
-msgstr "¡Habéis ganado al mejor de 3!"
-
-#: src/games/briscola/BriscolaTable.tsx
-msgid "Vincono {names} al meglio di 3!"
-msgstr "¡{names} ganan al mejor de 3!"
 
 #: src/games/briscola/BriscolaTable.tsx
 msgid "Avete vinto!"
@@ -4291,6 +4291,10 @@ msgid "{name} prende"
 msgstr "{name} se lleva la baza"
 
 #: src/games/briscola/BriscolaTable.tsx
+msgid "{name}: gioca una carta"
+msgstr "{name}: juega una carta"
+
+#: src/games/briscola/BriscolaTable.tsx
 #: src/games/burraco/BurracoTable.tsx
 #: src/games/farkle/FarkleTable.tsx
 #: src/games/fivedice/FiveDiceTable.tsx
@@ -4302,10 +4306,6 @@ msgstr "{name} se lleva la baza"
 #: src/games/tris/TrisOnline.tsx
 msgid "Tocca a {name}…"
 msgstr "Le toca a {name}…"
-
-#: src/games/briscola/BriscolaTable.tsx
-msgid "{name}: gioca una carta"
-msgstr "{name}: juega una carta"
 
 #: src/games/briscola/BriscolaTable.tsx
 #: src/games/kaboo/KabooTable.tsx

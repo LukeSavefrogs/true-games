@@ -110,7 +110,8 @@ const cases = [
     players: [2, 3, 4],
     options: [{}, { length: '50' }, { king: 'look' }],
     cpu: (s: KabooState, p: PlayerId) => kabooCpuMove(s, p, s.hand % 2 ? 'facile' : 'difficile'),
-    cards: (s: KabooState) => s.deck.length + s.discard.length + s.slots.flat().filter(Boolean).length + (s.drawn ? 1 : 0),
+    cards: (s: KabooState) =>
+      s.deck.length + s.discard.length + s.slots.flat().filter(Boolean).length + (s.drawn ? 1 : 0),
     total: 54,
   } satisfies Case<KabooState>,
   {
@@ -133,7 +134,9 @@ const cases = [
     cpu: (s: BattleshipState, p: PlayerId) => {
       const me = s.players.indexOf(p);
       const levels: BattleshipLevel[] = ['facile', 'media', 'difficile'];
-      return { fire: battleshipCpuShot(battleshipView(s, p).seas[1 - me], s.land, levels[(me + s.shots[0].length) % 3]) };
+      return {
+        fire: battleshipCpuShot(battleshipView(s, p).seas[1 - me], s.land, levels[(me + s.shots[0].length) % 3]),
+      };
     },
   } satisfies Case<BattleshipState>,
   {
@@ -149,7 +152,8 @@ const cases = [
     options: [{ length: 'single' }, { length: '100' }, { length: '50', teams: 'all' }],
     cpu: (s: DominoState, p: PlayerId) => dominoCpuMove(dominoView(s, p)),
     // The tiles of a hand are all in the hands, the stock or the line.
-    cards: (s: DominoState) => s.stock.length + s.hands.flat().length + (s.center ? 1 : 0) + s.left.length + s.right.length,
+    cards: (s: DominoState) =>
+      s.stock.length + s.hands.flat().length + (s.center ? 1 : 0) + s.left.length + s.right.length,
     total: 28,
   } satisfies Case<DominoState>,
   {

@@ -82,11 +82,16 @@ export function BattleshipTable({ view, name, you, tagYou = false, canFire, onFi
       last.sunk === 0
         ? t`Colpita e affondata!`
         : last.sunk
-          ? plural(last.sunk, { one: 'Colpita e affondata! (nave da # casella)', other: 'Colpita e affondata! (nave da # caselle)' })
+          ? plural(last.sunk, {
+              one: 'Colpita e affondata! (nave da # casella)',
+              other: 'Colpita e affondata! (nave da # caselle)',
+            })
           : last.hit
             ? t`Colpito!`
             : t`Acqua.`;
-    notice = last.auto ? t`Tempo scaduto: ${ph({ name: shooter })} spara a caso in ${ph({ where })}. ${ph({ what })}` : t`${ph({ name: shooter })} spara in ${ph({ where })}: ${ph({ what })}`;
+    notice = last.auto
+      ? t`Tempo scaduto: ${ph({ name: shooter })} spara a caso in ${ph({ where })}. ${ph({ what })}`
+      : t`${ph({ name: shooter })} spara in ${ph({ where })}: ${ph({ what })}`;
   }
 
   return (

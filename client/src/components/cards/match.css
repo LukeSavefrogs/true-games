@@ -1,28 +1,80 @@
 /* "Best of 3" card games (Briscola, Rubamazzo) */
 .match-bar {
-  display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 0.3rem 0.9rem;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 0.3rem 0.9rem;
   font-size: 0.85rem;
 }
-.match-side { display: inline-flex; align-items: center; gap: 0.35rem; font-weight: 600; color: var(--c); }
-.match-dots { display: inline-flex; gap: 3px; }
+.match-side {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  font-weight: 600;
+  color: var(--c);
+}
+.match-dots {
+  display: inline-flex;
+  gap: 3px;
+}
 .match-dots i {
-  width: 0.65rem; height: 0.65rem; border-radius: 50%; border: 2px solid var(--c);
+  width: 0.65rem;
+  height: 0.65rem;
+  border-radius: 50%;
+  border: 2px solid var(--c);
   transition: background-color 0.3s;
 }
-.match-dots i.won { background: var(--c); }
+.match-dots i.won {
+  background: var(--c);
+}
 
 .match-overlay {
-  position: fixed; inset: 0; z-index: 41; display: grid; place-items: center; padding: 1rem;
+  position: fixed;
+  inset: 0;
+  z-index: 41;
+  display: grid;
+  place-items: center;
+  padding: 1rem;
   background: rgb(45 40 67 / 0.5);
 }
-.match-summary { width: min(100%, 420px); margin: 0; max-height: 92vh; overflow: auto; text-align: center; }
-.match-outcome { margin: 0; font-weight: 600; }
-.match-summary table { width: 100%; border-collapse: collapse; font-size: 0.9rem; }
-.match-summary th, .match-summary td { padding: 0.4rem 0.3rem; border-bottom: 1px solid var(--line); text-align: center; }
-.match-summary th[scope='row'] { text-align: left; color: var(--muted); font-weight: 500; }
-.match-summary td.won { color: var(--ok); font-weight: 700; }
-.match-summary .match-total td { font-size: 1.15rem; }
+.match-summary {
+  width: min(100%, 420px);
+  margin: 0;
+  max-height: 92vh;
+  overflow: auto;
+  text-align: center;
+}
+.match-outcome {
+  margin: 0;
+  font-weight: 600;
+}
+.match-summary table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.9rem;
+}
+.match-summary th,
+.match-summary td {
+  padding: 0.4rem 0.3rem;
+  border-bottom: 1px solid var(--line);
+  text-align: center;
+}
+.match-summary th[scope="row"] {
+  text-align: left;
+  color: var(--muted);
+  font-weight: 500;
+}
+.match-summary td.won {
+  color: var(--ok);
+  font-weight: 700;
+}
+.match-summary .match-total td {
+  font-size: 1.15rem;
+}
 
 @media (prefers-reduced-motion: reduce) {
-  .match-dots i { transition: none; }
+  .match-dots i {
+    transition: none;
+  }
 }

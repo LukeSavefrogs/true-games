@@ -161,9 +161,7 @@ function Forza4Game({ vsCpu, options, difficulty, onChange }: GameProps) {
           detail={state.timedOut ? t`Tempo scaduto` : undefined}
         />
       )}
-      <SetupButton onClick={onChange}>
-        {t`Cambia opzioni`}
-      </SetupButton>
+      <SetupButton onClick={onChange}>{t`Cambia opzioni`}</SetupButton>
       {vsCpu && <p className="hint">{t`Le partite contro il computer non assegnano punti in classifica.`}</p>}
     </div>
   );

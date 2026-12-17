@@ -11,7 +11,12 @@ function MiniLine({ line, spot }: { line: Line; spot?: Placed }) {
   const tiles = layLine(line, 9);
   const [x, y, w, h] = bounds(spot ? [...tiles, spot] : tiles);
   return (
-    <svg className="dm-rules-line" viewBox={`${x - 0.2} ${y - 0.2} ${w + 0.4} ${h + 0.4}`} style={{ width: `${(w + 0.4) * 22}px` }} aria-hidden>
+    <svg
+      className="dm-rules-line"
+      viewBox={`${x - 0.2} ${y - 0.2} ${w + 0.4} ${h + 0.4}`}
+      style={{ width: `${(w + 0.4) * 22}px` }}
+      aria-hidden
+    >
       {tiles.map((p, i) => (
         <TileShape key={i} {...p} />
       ))}
@@ -32,8 +37,8 @@ export function DominoRules() {
           <>
             <p>
               <Trans>
-                Si gioca con le 28 tessere, dallo 0-0 al 6-6: ogni tessera ha due metà con da 0 a 6 pallini. Si gioca
-                in 2 oppure in 4, tutti contro tutti o <b>a coppie</b> (i compagni siedono di fronte). Ognuno riceve{' '}
+                Si gioca con le 28 tessere, dallo 0-0 al 6-6: ogni tessera ha due metà con da 0 a 6 pallini. Si gioca in
+                2 oppure in 4, tutti contro tutti o <b>a coppie</b> (i compagni siedono di fronte). Ognuno riceve{' '}
                 {DOMINO_HAND} tessere coperte; in 2 le altre formano il <b>pozzo</b>.
               </Trans>
             </p>
@@ -46,7 +51,10 @@ export function DominoRules() {
             <RulesExample caption={t`Sul 6-6 si attacca il 6-3: ora le estremità libere sono 6 e 3.`}>
               <MiniLine line={{ center: [6, 6], left: [], right: [] }} />
               <RulesArrow />
-              <MiniLine line={{ center: [6, 6], left: [], right: tiles([6, 3]) }} spot={{ x: 2.5, y: -0.5, vertical: false, values: [3, 0] }} />
+              <MiniLine
+                line={{ center: [6, 6], left: [], right: tiles([6, 3]) }}
+                spot={{ x: 2.5, y: -0.5, vertical: false, values: [3, 0] }}
+              />
             </RulesExample>
             <p>{t`Quando la fila arriva al bordo del tavolo gira da sola. Nel tuo turno le tessere che puoi giocare e le estremità dove attaccarle sono evidenziate.`}</p>
             <p>

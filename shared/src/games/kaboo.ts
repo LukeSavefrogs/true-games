@@ -200,8 +200,7 @@ function shuffle<T>(list: T[]): T[] {
 export const kabooTarget = (length: KabooLength) => (length === 'single' ? null : Number(length));
 
 /** Sum of a player's cards. */
-export const kabooScore = (slots: (KabooCard | null)[]) =>
-  slots.reduce((sum, c) => sum + (c ? kabooValue(c) : 0), 0);
+export const kabooScore = (slots: (KabooCard | null)[]) => slots.reduce((sum, c) => sum + (c ? kabooValue(c) : 0), 0);
 
 /** Who has the lowest number; nobody (a draw) if everyone has the same. */
 function lowest(values: number[]): number[] {
@@ -413,7 +412,8 @@ export const kaboo: TurnBasedGame<KabooState, KabooMove> = {
         return { ok: true, move: { type: 'skip' } };
 
       case 'peek': {
-        if (s.power !== 'own' && s.power !== 'other' && s.power !== 'look') return fail(msg('Non puoi guardare carte adesso'));
+        if (s.power !== 'own' && s.power !== 'other' && s.power !== 'look')
+          return fail(msg('Non puoi guardare carte adesso'));
         const ref = cardAt(s, m);
         if (!ref) return fail(msg('Carta non valida'));
         if (s.power === 'own' && ref.owner !== me) return fail(msg('Scegli una delle tue carte'));
@@ -426,7 +426,8 @@ export const kaboo: TurnBasedGame<KabooState, KabooMove> = {
         const a = cardAt(s, m.a);
         const b = cardAt(s, m.b);
         if (!a || !b || (a.owner === b.owner && a.slot === b.slot)) return fail(msg('Scegli due carte diverse'));
-        if (a.owner === s.caller || b.owner === s.caller) return fail(msg('Le carte di chi ha chiamato «Change!» sono bloccate'));
+        if (a.owner === s.caller || b.owner === s.caller)
+          return fail(msg('Le carte di chi ha chiamato «Change!» sono bloccate'));
         return { ok: true, move: { type: 'exchange', a, b } };
       }
     }
@@ -722,14 +723,22 @@ export function kabooCpuMove(s: KabooState, player: PlayerId, level: KabooLevel 
     return unknown.length ? { type: 'peek', owner: me, slot: pick(unknown).slot } : { type: 'skip' };
   }
   if (s.power === 'other') {
-    const targets = opponents.flatMap((o) => recall(s, me, o, level).filter((g) => g.value === null).map((g) => ({ owner: o, slot: g.slot })));
+    const targets = opponents.flatMap((o) =>
+      recall(s, me, o, level)
+        .filter((g) => g.value === null)
+        .map((g) => ({ owner: o, slot: g.slot })),
+    );
     return targets.length ? { type: 'peek', ...pick(targets) } : { type: 'skip' };
   }
   if (s.power === 'look') {
     // Black King: an unknown card of an opponent (to swap it if low), else one of ours.
     const theirs = opponents
       .filter((o) => o !== s.caller)
-      .flatMap((o) => recall(s, me, o, level).filter((g) => g.value === null).map((g) => ({ owner: o, slot: g.slot })));
+      .flatMap((o) =>
+        recall(s, me, o, level)
+          .filter((g) => g.value === null)
+          .map((g) => ({ owner: o, slot: g.slot })),
+      );
     if (theirs.length) return { type: 'peek', ...pick(theirs) };
     if (unknown.length) return { type: 'peek', owner: me, slot: pick(unknown).slot };
     if (own.length) return { type: 'peek', owner: me, slot: pick(own).slot };

@@ -20,7 +20,12 @@ function MiniBoard({ rows, marks = [] }: { rows: string[]; marks?: string[] }) {
         row.split('').map((c, col) => {
           const dark = (rows.length - 1 - r + col) % 2 === 0;
           const mark = marks[r]?.[col] ?? '.';
-          const cls = [dark ? 'dark' : '', mark === '*' ? 'to' : '', mark === 'o' ? 'hit' : '', mark === '+' ? 'check' : ''];
+          const cls = [
+            dark ? 'dark' : '',
+            mark === '*' ? 'to' : '',
+            mark === 'o' ? 'hit' : '',
+            mark === '+' ? 'check' : '',
+          ];
           return (
             <span key={`${r}-${col}`} className={cls.join(' ')}>
               {c !== '.' && <PieceImg piece={c as ChessPiece} className={mark === '-' ? 'gone' : ''} />}
@@ -57,8 +62,8 @@ export function ChessRules() {
           </RulesExample>
           <p>
             <Trans>
-              Un pezzo non può passare sopra gli altri (tranne il cavallo) e si ferma sulla casella di un pezzo avversario
-              per <b>catturarlo</b>: il pezzo catturato esce dalla scacchiera.
+              Un pezzo non può passare sopra gli altri (tranne il cavallo) e si ferma sulla casella di un pezzo
+              avversario per <b>catturarlo</b>: il pezzo catturato esce dalla scacchiera.
             </Trans>
           </p>
           <ul>
@@ -94,30 +99,48 @@ export function ChessRules() {
             </li>
           </ul>
           <RulesExample caption={t`Re, torre e alfiere: dove possono andare.`}>
-            <MiniBoard rows={['.....', '.....', '..K..', '.....', '.....']} marks={['.....', '.***.', '.*.*.', '.***.', '.....']} />
-            <MiniBoard rows={['.....', '.....', '..R..', '.....', '.....']} marks={['..*..', '..*..', '**.**', '..*..', '..*..']} />
-            <MiniBoard rows={['.....', '.....', '..B..', '.....', '.....']} marks={['*...*', '.*.*.', '.....', '.*.*.', '*...*']} />
+            <MiniBoard
+              rows={['.....', '.....', '..K..', '.....', '.....']}
+              marks={['.....', '.***.', '.*.*.', '.***.', '.....']}
+            />
+            <MiniBoard
+              rows={['.....', '.....', '..R..', '.....', '.....']}
+              marks={['..*..', '..*..', '**.**', '..*..', '..*..']}
+            />
+            <MiniBoard
+              rows={['.....', '.....', '..B..', '.....', '.....']}
+              marks={['*...*', '.*.*.', '.....', '.*.*.', '*...*']}
+            />
           </RulesExample>
           <RulesExample caption={t`Cavallo e pedone: il pedone avanza dritto ma cattura in diagonale.`}>
-            <MiniBoard rows={['.....', '.....', '..N..', '.....', '.....']} marks={['.*.*.', '*...*', '.....', '*...*', '.*.*.']} />
-            <MiniBoard rows={['.....', '.n...', '.....', '..P..', '.....']} marks={['.....', '.o...', '..*..', '.....', '.....']} />
+            <MiniBoard
+              rows={['.....', '.....', '..N..', '.....', '.....']}
+              marks={['.*.*.', '*...*', '.....', '*...*', '.*.*.']}
+            />
+            <MiniBoard
+              rows={['.....', '.n...', '.....', '..P..', '.....']}
+              marks={['.....', '.o...', '..*..', '.....', '.....']}
+            />
           </RulesExample>
           <p>
             <Trans>
-              Quando il re è attaccato è <b>sotto scacco</b> e va subito salvato: spostandolo, catturando chi lo attacca o
-              mettendo un pezzo in mezzo. Non si può mai fare una mossa che lascia il proprio re sotto scacco.
+              Quando il re è attaccato è <b>sotto scacco</b> e va subito salvato: spostandolo, catturando chi lo attacca
+              o mettendo un pezzo in mezzo. Non si può mai fare una mossa che lascia il proprio re sotto scacco.
             </Trans>
           </p>
           <RulesExample caption={t`Scacco: la torre attacca il re nero, che deve spostarsi.`}>
-            <MiniBoard rows={['..k..', '.....', '.....', '.....', '..R..']} marks={['..+..', '.....', '.....', '.....', '.....']} />
+            <MiniBoard
+              rows={['..k..', '.....', '.....', '.....', '..R..']}
+              marks={['..+..', '.....', '.....', '.....', '.....']}
+            />
           </RulesExample>
           <p>{t`Ci sono tre mosse speciali:`}</p>
           <ul>
             <li>
               <Trans>
-                <b>Arrocco</b>: il re si sposta di due caselle verso una torre e la torre lo scavalca. Si può fare solo se re
-                e torre non si sono mai mossi, se tra loro non ci sono pezzi e se il re non è sotto scacco, né passa o
-                arriva su una casella attaccata. Per arroccare si tocca il re e poi la casella dove arriva.
+                <b>Arrocco</b>: il re si sposta di due caselle verso una torre e la torre lo scavalca. Si può fare solo
+                se re e torre non si sono mai mossi, se tra loro non ci sono pezzi e se il re non è sotto scacco, né
+                passa o arriva su una casella attaccata. Per arroccare si tocca il re e poi la casella dove arriva.
               </Trans>
             </li>
             <li>

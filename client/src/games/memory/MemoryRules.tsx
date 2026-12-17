@@ -72,7 +72,9 @@ export function MemoryRules() {
             <MiniCards cards={['.', '.', '.', '.']} />
           </RulesExample>
           <p>{t`Prima della partita si sceglie la griglia, cioè quanto dura la partita:`}</p>
-          <RulesExample caption={t`Rapida: 16 carte (8 coppie). Classica: 36 carte (18 coppie). Sfida lunga: 48 carte (24 coppie).`}>
+          <RulesExample
+            caption={t`Rapida: 16 carte (8 coppie). Classica: 36 carte (18 coppie). Sfida lunga: 48 carte (24 coppie).`}
+          >
             <div className="rules-mem-sizes">
               <MiniGrid size="4x4" label="4×4" />
               <MiniGrid size="6x6" label="6×6" />
@@ -88,12 +90,14 @@ export function MemoryRules() {
             </li>
             <li>
               <Trans>
-                <b>Turni alternati</b>: dopo ogni tentativo il turno passa all'altro, anche se hai fatto coppia. Un tentativo a
-                testa.
+                <b>Turni alternati</b>: dopo ogni tentativo il turno passa all'altro, anche se hai fatto coppia. Un
+                tentativo a testa.
               </Trans>
             </li>
           </ul>
-          <RulesExample caption={t`Dopo una coppia: col turno extra rigioca lo stesso giocatore, coi turni alternati tocca all'altro.`}>
+          <RulesExample
+            caption={t`Dopo una coppia: col turno extra rigioca lo stesso giocatore, coi turni alternati tocca all'altro.`}
+          >
             <span className="with-icon">
               <SeatIcon seat={0} size={22} /> {t`Coppia!`}
             </span>

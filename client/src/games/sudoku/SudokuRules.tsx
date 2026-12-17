@@ -32,7 +32,9 @@ function MiniGrid({ cells, cols = 3 }: { cells: string[]; cols?: number }) {
 export function SudokuRules() {
   return (
     <RulesSections
-      goal={<p>{t`Riempire la griglia 9×9 in modo che ogni riga, ogni colonna e ogni riquadro 3×3 contenga tutti i numeri da 1 a 9, senza ripetizioni.`}</p>}
+      goal={
+        <p>{t`Riempire la griglia 9×9 in modo che ogni riga, ogni colonna e ogni riquadro 3×3 contenga tutti i numeri da 1 a 9, senza ripetizioni.`}</p>
+      }
       play={
         <>
           <p>{t`Tocca una casella vuota e poi un numero. Le caselle della stessa riga, colonna e riquadro, e i numeri uguali, si colorano per aiutarti a vedere cosa manca.`}</p>
@@ -67,9 +69,9 @@ export function SudokuRules() {
           </p>
           <p>
             <Trans>
-              Nella <b>sfida 1 contro 1 online</b> due giocatori riempiono la stessa griglia nello stesso momento,
-              senza turni: una casella va a chi scrive per primo il numero giusto, e prende il suo colore. Errori e
-              appunti sono di ciascuno e l'avversario non li vede. Non ci sono aiuti, e gli errori concessi sono{' '}
+              Nella <b>sfida 1 contro 1 online</b> due giocatori riempiono la stessa griglia nello stesso momento, senza
+              turni: una casella va a chi scrive per primo il numero giusto, e prende il suo colore. Errori e appunti
+              sono di ciascuno e l'avversario non li vede. Non ci sono aiuti, e gli errori concessi sono{' '}
               {SUDOKU_DUEL_MAX_MISTAKES} a ogni difficoltà.
             </Trans>
           </p>

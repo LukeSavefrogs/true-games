@@ -18,9 +18,12 @@ const isCount = (n: unknown) => Number.isInteger(n) && (n as number) >= 0;
 
 /** Is it a board that can be played: every card once, foundations included? */
 function isBoard(b: Partial<SolBoard> | undefined): b is SolBoard {
-  if (!b || !isDraw(b.draw) || !Array.isArray(b.stock) || !Array.isArray(b.waste) || !Array.isArray(b.tableau)) return false;
-  if (!Array.isArray(b.foundations) || b.foundations.length !== 4 || !b.foundations.every((n) => isCount(n) && n <= 13)) return false;
-  if (b.tableau.length !== SOL_COLUMNS || !b.tableau.every((c) => Array.isArray(c?.down) && Array.isArray(c?.up))) return false;
+  if (!b || !isDraw(b.draw) || !Array.isArray(b.stock) || !Array.isArray(b.waste) || !Array.isArray(b.tableau))
+    return false;
+  if (!Array.isArray(b.foundations) || b.foundations.length !== 4 || !b.foundations.every((n) => isCount(n) && n <= 13))
+    return false;
+  if (b.tableau.length !== SOL_COLUMNS || !b.tableau.every((c) => Array.isArray(c?.down) && Array.isArray(c?.up)))
+    return false;
   if (![b.score, b.moves, b.idleDraws].every(isCount)) return false;
   const loose = [...b.stock, ...b.waste, ...b.tableau.flatMap((c) => [...c.down, ...c.up])];
   if (!loose.every(isCard)) return false;
@@ -45,7 +48,8 @@ export function readStats(): Stats {
     const out: Stats = {};
     for (const d of [1, 3] as const) {
       const s = raw[d];
-      if (s && isCount(s.played) && isCount(s.won)) out[d] = { played: s.played, won: s.won, best: isCount(s.best) && s.best! > 0 ? s.best : undefined };
+      if (s && isCount(s.played) && isCount(s.won))
+        out[d] = { played: s.played, won: s.won, best: isCount(s.best) && s.best! > 0 ? s.best : undefined };
     }
     return out;
   } catch {
@@ -68,6 +72,12 @@ export function addStats(draw: SolDraw, won: boolean, seconds: number) {
   const all = readStats();
   const mine = all[draw] ?? { played: 0, won: 0 };
   const record = won && (mine.best === undefined || seconds < mine.best);
-  store(STATS_KEY, JSON.stringify({ ...all, [draw]: { played: mine.played + 1, won: mine.won + Number(won), best: record ? seconds : mine.best } }));
+  store(
+    STATS_KEY,
+    JSON.stringify({
+      ...all,
+      [draw]: { played: mine.played + 1, won: mine.won + Number(won), best: record ? seconds : mine.best },
+    }),
+  );
   return record;
 }

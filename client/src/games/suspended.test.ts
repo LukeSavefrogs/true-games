@@ -1,7 +1,9 @@
 import { solSoloSetup, sudokuGenerate, sudokuStart } from '@veroplay/shared';
 import { beforeEach, expect, it, vi } from 'vitest';
 
-const reported = vi.hoisted(() => [] as { gameId: string; level: string | null; won: boolean; score: number; seconds: number }[]);
+const reported = vi.hoisted(
+  () => [] as { gameId: string; level: string | null; won: boolean; score: number; seconds: number }[],
+);
 vi.mock('../net/solo', () => ({ reportSolo: (r: (typeof reported)[number]) => reported.push(r) }));
 
 const store = new Map<string, string>();

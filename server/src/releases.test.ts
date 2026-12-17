@@ -13,7 +13,10 @@ describe('newReleases', () => {
   });
 
   it('records a game merged after the push deploys as live now, even on the first run', () => {
-    expect(newReleases([], { ...addedAt, domino: '2026-12-14T22:59:39+01:00' }, now)).toContainEqual({ gameId: 'domino', liveAt: now });
+    expect(newReleases([], { ...addedAt, domino: '2026-12-14T22:59:39+01:00' }, now)).toContainEqual({
+      gameId: 'domino',
+      liveAt: now,
+    });
   });
 
   it('records a new game as live now', () => {

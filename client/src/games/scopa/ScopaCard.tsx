@@ -34,7 +34,10 @@ export function SuitIcon({ suit, size = 16 }: { suit: ScopaSuit; size?: number }
       )}
       {suit === 'bastoni' && (
         <>
-          <path fill="currentColor" d="M13.6 1.5c2.4.4 3.4 2.5 2.6 4.6L11 21.6c-.5 1.4-3.2.8-2.9-.7l2.6-16.6c.3-1.8 1.3-3 2.9-2.8z" />
+          <path
+            fill="currentColor"
+            d="M13.6 1.5c2.4.4 3.4 2.5 2.6 4.6L11 21.6c-.5 1.4-3.2.8-2.9-.7l2.6-16.6c.3-1.8 1.3-3 2.9-2.8z"
+          />
           <circle cx="15.5" cy="8.6" r="1.6" fill="currentColor" />
           <circle cx="9.3" cy="11.4" r="1.4" fill="currentColor" />
           <circle cx="13.6" cy="14.6" r="1.3" fill="currentColor" />
@@ -69,7 +72,14 @@ export function ScopaCardView({ card, selected, marked, dim, small, onClick, dis
     );
   }
   return (
-    <button className={cls} onClick={onClick} disabled={disabled} aria-label={cardName(card)} aria-pressed={selected || marked} data-card={key}>
+    <button
+      className={cls}
+      onClick={onClick}
+      disabled={disabled}
+      aria-label={cardName(card)}
+      aria-pressed={selected || marked}
+      data-card={key}
+    >
       {face}
     </button>
   );

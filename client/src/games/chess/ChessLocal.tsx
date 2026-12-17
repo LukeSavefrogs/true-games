@@ -176,7 +176,9 @@ function ChessGame({ vsCpu, options, level, onChange }: GameProps) {
           </div>
         }
       />
-      {result && <LocalEnd result={result} name={(id) => names[id]} you={vsCpu ? 'tu' : undefined} onRematch={rematch} />}
+      {result && (
+        <LocalEnd result={result} name={(id) => names[id]} you={vsCpu ? 'tu' : undefined} onRematch={rematch} />
+      )}
       {weak && (
         <p className="notice warning" role="status">
           <TriangleAlert size={18} aria-hidden />

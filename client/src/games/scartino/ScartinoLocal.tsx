@@ -1,5 +1,18 @@
 import { t, ph } from '@lingui/core/macro';
-import { defaultOptions, scartino, SCARTINO_OPTIONS, scartinoCatchable, scartinoCpuMove, scartinoCpuTwin, scartinoTwins, scartinoView, type GameOptions, type PlayerId, type ScartinoMove, type ScartinoState } from '@veroplay/shared';
+import {
+  defaultOptions,
+  scartino,
+  SCARTINO_OPTIONS,
+  scartinoCatchable,
+  scartinoCpuMove,
+  scartinoCpuTwin,
+  scartinoTwins,
+  scartinoView,
+  type GameOptions,
+  type PlayerId,
+  type ScartinoMove,
+  type ScartinoState,
+} from '@veroplay/shared';
 import { Copy, Eye, Megaphone } from 'lucide-react';
 import { useEffect, useRef, useState } from 'react';
 import type { LocalMode } from '..';
@@ -166,7 +179,9 @@ function ScartinoLocalGame({ ids, vsCpu, options, onChange }: GameProps) {
         />
       )}
 
-      {state.winner !== null && <LocalEnd result={scartino.result(state)!} name={name} you={vsCpu ? 'tu' : undefined} onRematch={rematch} />}
+      {state.winner !== null && (
+        <LocalEnd result={scartino.result(state)!} name={name} you={vsCpu ? 'tu' : undefined} onRematch={rematch} />
+      )}
       <SetupButton onClick={onChange}>
         {vsCpu ? t`Cambia numero di avversari` : t`Cambia numero di giocatori`}
       </SetupButton>
@@ -221,7 +236,14 @@ function PassScreen({ state, to, name, onShow, onMove }: PassProps) {
         </button>
       ))}
       {twinners.length > 0 && twin === null && (
-        <button type="button" className="btn sc-twin" onClick={() => { setMiss(null); setTwin('who'); }}>
+        <button
+          type="button"
+          className="btn sc-twin"
+          onClick={() => {
+            setMiss(null);
+            setTwin('who');
+          }}
+        >
           <Copy size={18} /> {t`Gemella!`}
         </button>
       )}

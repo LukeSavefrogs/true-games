@@ -46,7 +46,8 @@ function run(dice: readonly number[]) {
   return best;
 }
 
-export const fiveDiceIsFive = (dice: readonly number[]) => dice.length === FIVEDICE_DICE && Math.max(...counts(dice)) === FIVEDICE_DICE;
+export const fiveDiceIsFive = (dice: readonly number[]) =>
+  dice.length === FIVEDICE_DICE && Math.max(...counts(dice)) === FIVEDICE_DICE;
 
 /** Points the dice are worth in a box (0 when the combination isn't there). */
 export function fiveDiceScore(box: FiveDiceBox, dice: readonly number[]): number {
@@ -273,7 +274,8 @@ export function fiveDiceCpuMove(s: FiveDiceState, level: FiveDiceLevel = 'media'
     const free = freeBoxes(sheet);
     const box = free.reduce((a, b) => (fiveDiceScore(b, s.dice) > fiveDiceScore(a, s.dice) ? b : a));
     const hold = easyHold(s.dice);
-    if (s.rolls < FIVEDICE_ROLLS && fiveDiceScore(box, s.dice) < 25 && hold.length < FIVEDICE_DICE) return { type: 'roll', hold };
+    if (s.rolls < FIVEDICE_ROLLS && fiveDiceScore(box, s.dice) < 25 && hold.length < FIVEDICE_DICE)
+      return { type: 'roll', hold };
     return { type: 'score', box };
   }
   const now = bestBox(sheet, s.dice);

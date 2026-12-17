@@ -90,14 +90,24 @@ function BurracoCpuGame({ options, onChange }: { options: GameOptions; onChange:
   return (
     <div className="game-area bu-area kb-area">
       <div className="scoreline">
-        <span>{t`Vinte:`} <b>{score.win}</b></span>
-        <span>{t`Perse:`} <b>{score.loss}</b></span>
+        <span>
+          {t`Vinte:`} <b>{score.win}</b>
+        </span>
+        <span>
+          {t`Perse:`} <b>{score.loss}</b>
+        </span>
       </div>
       <BurracoTable view={view} name={name} canAct you="tu" onMove={play} error={error} tick={state} />
-      {result && <LocalEnd result={result} name={name} you="tu" onRematch={() => setState(burraco.setup(['tu'], options))} detail={t`Punti: ${ph({ score: view.scores.join(' – ') })}`} />}
-      <SetupButton onClick={onChange}>
-        {t`Cambia opzioni`}
-      </SetupButton>
+      {result && (
+        <LocalEnd
+          result={result}
+          name={name}
+          you="tu"
+          onRematch={() => setState(burraco.setup(['tu'], options))}
+          detail={t`Punti: ${ph({ score: view.scores.join(' – ') })}`}
+        />
+      )}
+      <SetupButton onClick={onChange}>{t`Cambia opzioni`}</SetupButton>
       <p className="hint">{t`Le partite contro il computer non assegnano punti in classifica.`}</p>
     </div>
   );

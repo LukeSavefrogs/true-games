@@ -12,12 +12,19 @@ import './snake.css';
 function MiniArena({ rows, wraps }: { rows: string[]; wraps?: boolean }) {
   const Fruit = FRUIT_ICONS.strawberry;
   return (
-    <div className={wraps ? 'rules-snake wraps' : 'rules-snake'} style={{ ['--cols' as string]: rows[0].length }} aria-hidden>
-      {rows.join('').split('').map((c, i) => (
-        <span key={i} className={c === 'H' ? 'head' : c === 'o' ? 'body' : c === 'x' ? 'crash' : ''}>
-          {c === 'f' && <Fruit />}
-        </span>
-      ))}
+    <div
+      className={wraps ? 'rules-snake wraps' : 'rules-snake'}
+      style={{ ['--cols' as string]: rows[0].length }}
+      aria-hidden
+    >
+      {rows
+        .join('')
+        .split('')
+        .map((c, i) => (
+          <span key={i} className={c === 'H' ? 'head' : c === 'o' ? 'body' : c === 'x' ? 'crash' : ''}>
+            {c === 'f' && <Fruit />}
+          </span>
+        ))}
     </div>
   );
 }
@@ -51,7 +58,8 @@ export function SnakeRules() {
           <ul>
             <li>
               <Trans>
-                <b>Classica</b>: si parte piano e il serpente accelera a ogni frutto, fino alla velocità di <b>Difficile</b>.
+                <b>Classica</b>: si parte piano e il serpente accelera a ogni frutto, fino alla velocità di{' '}
+                <b>Difficile</b>.
               </Trans>
             </li>
             <li>
@@ -83,8 +91,8 @@ export function SnakeRules() {
             <Trans>
               Dal {SNAKE_WRAP_AFTER}° frutto mangiato in poi i bordi si possono attraversare: il serpente esce da un
               lato e rientra da quello opposto, con la stessa direzione e la stessa velocità. Da quel momento si perde
-              solo se la testa urta il corpo del serpente. Non compare nessun avviso: il bordo dell'arena
-              diventa piano piano tratteggiato.
+              solo se la testa urta il corpo del serpente. Non compare nessun avviso: il bordo dell'arena diventa piano
+              piano tratteggiato.
             </Trans>
           </p>
           <RulesExample caption={t`Dal ${SNAKE_WRAP_AFTER}° frutto la testa esce da destra e rientra da sinistra.`}>

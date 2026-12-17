@@ -101,7 +101,8 @@ export function FiveDiceTable({ view, players, you, onMove, Rules }: Props) {
   else if (!view.rolls) hint = t`Tocca i dadi per lanciarli`;
   else if (!rollsLeft) hint = t`Lanci finiti: tocca una casella per segnare i punti`;
   else if (held.length === FIVEDICE_DICE) hint = t`Sblocca un dado per lanciare, oppure tocca una casella`;
-  else hint = t`Tocca i dadi per bloccarli, il vassoio per rilanciare gli altri (lanci rimasti: ${ph({ n: rollsLeft })})`;
+  else
+    hint = t`Tocca i dadi per bloccarli, il vassoio per rilanciare gli altri (lanci rimasti: ${ph({ n: rollsLeft })})`;
 
   /** One cell of the sheet: the points, or the free box (with a preview on the turn of its owner). */
   const cell = (seat: number, box: FiveDiceBox) => {
@@ -143,7 +144,12 @@ export function FiveDiceTable({ view, players, you, onMove, Rules }: Props) {
         <th scope="row">
           <span className="fd-box-name">
             {tr(BOX_NAMES[box])}
-            <button type="button" className="fd-info" onClick={() => showHelp(box)} aria-label={t`Com'è fatta: ${ph({ name: tr(BOX_NAMES[box]) })}`}>
+            <button
+              type="button"
+              className="fd-info"
+              onClick={() => showHelp(box)}
+              aria-label={t`Com'è fatta: ${ph({ name: tr(BOX_NAMES[box]) })}`}
+            >
               <Info size={14} />
             </button>
           </span>
@@ -250,7 +256,9 @@ export function FiveDiceTable({ view, players, you, onMove, Rules }: Props) {
         <p className="fd-hint" aria-live="polite">
           {hint}
         </p>
-        {extra && <p className="fd-extra">{t`Un altro 5 Dice: +${ph({ extra: FIVEDICE_POINTS.extraFive })} punti, in qualunque casella lo segni`}</p>}
+        {extra && (
+          <p className="fd-extra">{t`Un altro 5 Dice: +${ph({ extra: FIVEDICE_POINTS.extraFive })} punti, in qualunque casella lo segni`}</p>
+        )}
         <div className="fd-dice">
           {dice
             ? dice.map((v, i) => (

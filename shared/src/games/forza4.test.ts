@@ -24,8 +24,7 @@ const play = (s: Forza4State, ...cols: number[]) =>
     return forza4.applyMove(st, check.move, player);
   }, s);
 
-const setup = (options: Record<string, string> = {}) =>
-  forza4.setup(['a', 'b'], cleanOptions(FORZA4_OPTIONS, options));
+const setup = (options: Record<string, string> = {}) => forza4.setup(['a', 'b'], cleanOptions(FORZA4_OPTIONS, options));
 
 /** Board from rows written top to bottom: x = 0, o = 1, . = empty. */
 const board = (...rows: string[]): Slot[] =>
@@ -101,7 +100,10 @@ describe('forza4', () => {
 
   it('ends in a draw when the grid is full', () => {
     // Columns filled in pairs, shifting every two columns: no line of four.
-    const order = [0, 1, 0, 1, 0, 1, 1, 0, 1, 0, 1, 0, 2, 3, 2, 3, 2, 3, 3, 2, 3, 2, 3, 2, 4, 5, 4, 5, 4, 5, 5, 4, 5, 4, 5, 4, 6, 6, 6, 6, 6, 6];
+    const order = [
+      0, 1, 0, 1, 0, 1, 1, 0, 1, 0, 1, 0, 2, 3, 2, 3, 2, 3, 3, 2, 3, 2, 3, 2, 4, 5, 4, 5, 4, 5, 5, 4, 5, 4, 5, 4, 6, 6,
+      6, 6, 6, 6,
+    ];
     const s = play(setup(), ...order);
     expect(s.board.every((x) => x !== null)).toBe(true);
     expect(forza4.result(s)).toEqual({ winners: [] });

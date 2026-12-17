@@ -32,7 +32,10 @@ export interface FifteenState {
 }
 
 /** The solved grid: 1 to 15, then the gap. */
-export const FIFTEEN_SOLVED: readonly number[] = Array.from({ length: FIFTEEN_CELLS }, (_, i) => (i + 1) % FIFTEEN_CELLS);
+export const FIFTEEN_SOLVED: readonly number[] = Array.from(
+  { length: FIFTEEN_CELLS },
+  (_, i) => (i + 1) % FIFTEEN_CELLS,
+);
 
 export const fifteenIsSolved = (tiles: readonly number[]) => tiles.every((v, i) => v === FIFTEEN_SOLVED[i]);
 
@@ -45,7 +48,9 @@ export function fifteenDistance(tiles: readonly number[]) {
   tiles.forEach((v, i) => {
     if (!v) return;
     const h = home(v);
-    d += Math.abs(Math.floor(i / FIFTEEN_SIZE) - Math.floor(h / FIFTEEN_SIZE)) + Math.abs((i % FIFTEEN_SIZE) - (h % FIFTEEN_SIZE));
+    d +=
+      Math.abs(Math.floor(i / FIFTEEN_SIZE) - Math.floor(h / FIFTEEN_SIZE)) +
+      Math.abs((i % FIFTEEN_SIZE) - (h % FIFTEEN_SIZE));
   });
   return d;
 }

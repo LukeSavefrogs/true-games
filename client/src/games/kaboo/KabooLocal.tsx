@@ -24,7 +24,11 @@ import { tr } from '../../i18n';
 import { KabooTable } from './KabooTable';
 import { SetupButton } from '../../marathon/SetupButton';
 
-const LEVELS: Record<KabooLevel, MessageDescriptor> = { facile: msg`Facile`, medio: msg`Medio`, difficile: msg`Difficile` };
+const LEVELS: Record<KabooLevel, MessageDescriptor> = {
+  facile: msg`Facile`,
+  medio: msg`Medio`,
+  difficile: msg`Difficile`,
+};
 
 /** Training against 1–3 computer players: no points awarded. */
 export function KabooLocal(_: { mode: LocalMode }) {
@@ -126,7 +130,10 @@ function KabooCpuGame({ ids, level, options, onChange }: GameProps) {
     if (!current || !isCpu(current)) return;
     // The first move of a turn waits for the previous turn's cards to settle.
     const start = state.drawn === null && state.power === null;
-    const timer = setTimeout(() => play(kabooCpuMove(state, current, level), current), start ? KABOO.turnGapMs : KABOO.cpuMs);
+    const timer = setTimeout(
+      () => play(kabooCpuMove(state, current, level), current),
+      start ? KABOO.turnGapMs : KABOO.cpuMs,
+    );
     return () => clearTimeout(timer);
   }, [state, current, level]);
 
@@ -153,15 +160,17 @@ function KabooCpuGame({ ids, level, options, onChange }: GameProps) {
   return (
     <div className="game-area kb-area">
       <div className="scoreline">
-        <span>{t`Vinte:`} <b>{score.win}</b></span>
-        <span>{t`Perse:`} <b>{score.loss}</b></span>
+        <span>
+          {t`Vinte:`} <b>{score.win}</b>
+        </span>
+        <span>
+          {t`Perse:`} <b>{score.loss}</b>
+        </span>
         <span>{t`Difficoltà: ${ph({ level: tr(LEVELS[level]) })}`}</span>
       </div>
       <KabooTable view={view} name={name} canAct you="tu" onMove={(m) => play(m, 'tu')} tick={state} />
       {result && <LocalEnd result={result} name={name} you="tu" onRematch={rematch} />}
-      <SetupButton onClick={onChange}>
-        {t`Cambia opzioni`}
-      </SetupButton>
+      <SetupButton onClick={onChange}>{t`Cambia opzioni`}</SetupButton>
       <p className="hint">{t`Le partite contro il computer non assegnano punti in classifica.`}</p>
     </div>
   );

@@ -17,7 +17,8 @@ import {
 const opts = (options: Record<string, string | boolean> = {}) => cleanOptions(CHESS_OPTIONS, options);
 const setup = (options: Record<string, string | boolean> = {}) => chess.setup(['a', 'b'], opts(options));
 const sq = chessCell;
-const withFen = (fen: string, options: Record<string, string | boolean> = {}) => chessFromFen(['a', 'b'], fen, opts(options));
+const withFen = (fen: string, options: Record<string, string | boolean> = {}) =>
+  chessFromFen(['a', 'b'], fen, opts(options));
 
 function move(s: ChessState, m: ChessMove, player = s.players[s.turn]): ChessState {
   const check = chess.checkMove(s, m, player);
@@ -95,7 +96,15 @@ describe('chess', () => {
   });
 
   it('ends with checkmate and stalemate', () => {
-    let s = playAll(setup(), [['e2', 'e4'], ['e7', 'e5'], ['f1', 'c4'], ['b8', 'c6'], ['d1', 'h5'], ['g8', 'f6'], ['h5', 'f7']]);
+    let s = playAll(setup(), [
+      ['e2', 'e4'],
+      ['e7', 'e5'],
+      ['f1', 'c4'],
+      ['b8', 'c6'],
+      ['d1', 'h5'],
+      ['g8', 'f6'],
+      ['h5', 'f7'],
+    ]);
     expect(s.end).toBe('checkmate');
     expect(chess.result(s)).toEqual({ winners: ['a'] });
     expect(s.log.at(-1)).toBe('Qxf7#');
@@ -108,7 +117,12 @@ describe('chess', () => {
   it('draws with too little material, on repetition and after fifty quiet moves', () => {
     expect(go(withFen('8/8/4k3/1r6/8/2N5/8/4K3 w - - 0 1'), 'c3', 'b5').end).toBe('material');
     expect(go(withFen('8/8/4k3/8/3r4/2N5/8/4K3 w - - 0 1'), 'c3', 'b5').end).toBeNull();
-    const loop = [['a1', 'a2'], ['h8', 'g8'], ['a2', 'a1'], ['g8', 'h8']];
+    const loop = [
+      ['a1', 'a2'],
+      ['h8', 'g8'],
+      ['a2', 'a1'],
+      ['g8', 'h8'],
+    ];
     let s = withFen('7k/8/8/8/8/8/8/R6K w - - 0 1');
     for (let i = 0; i < 12 && !s.winners; i++) s = go(s, loop[i % 4][0], loop[i % 4][1]);
     expect(s.end).toBe('repetition');
@@ -170,7 +184,16 @@ describe('chess', () => {
 
   it('rejects malformed moves', () => {
     const s = setup();
-    for (const m of [null, {}, { from: 1 }, { from: sq('e2'), to: 99 }, { from: sq('e2'), to: sq('e5') }, { draw: 'maybe' }, { resign: 1 }, { from: sq('e2'), to: sq('e4'), promo: 'k' }]) {
+    for (const m of [
+      null,
+      {},
+      { from: 1 },
+      { from: sq('e2'), to: 99 },
+      { from: sq('e2'), to: sq('e5') },
+      { draw: 'maybe' },
+      { resign: 1 },
+      { from: sq('e2'), to: sq('e4'), promo: 'k' },
+    ]) {
       expect(chess.checkMove(s, m, 'a').ok).toBe(false);
     }
     expect(chess.checkMove(s, { from: sq('e2'), to: sq('e4') }, 'b').ok).toBe(false);

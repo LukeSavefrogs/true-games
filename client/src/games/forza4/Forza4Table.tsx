@@ -46,7 +46,11 @@ export function Forza4Table({ view, name, you, tagYou = false, canPlay, onPlay, 
         {view.players.map((id, i) => (
           <span key={id} className={`with-icon ${id === current ? 'active' : ''}`}>
             <DiscIcon disc={i as Disc} size={16} /> {label(id)}
-            <TimerChip seconds={clock(i)} label={t`Tempo di ${ph({ name: name(id) })}`} active={i === view.turn && !over} />
+            <TimerChip
+              seconds={clock(i)}
+              label={t`Tempo di ${ph({ name: name(id) })}`}
+              active={i === view.turn && !over}
+            />
           </span>
         ))}
       </div>
@@ -59,7 +63,9 @@ export function Forza4Table({ view, name, you, tagYou = false, canPlay, onPlay, 
         </p>
       )}
       {view.mode === 'remove' && !over && (
-        <p className="hint">{plural(left, { one: 'Ultima mossa prima del pareggio', other: '# mosse prima del pareggio' })}</p>
+        <p className="hint">
+          {plural(left, { one: 'Ultima mossa prima del pareggio', other: '# mosse prima del pareggio' })}
+        </p>
       )}
       <p className="f4-notice" aria-live="polite">
         {notices.join(' · ')}

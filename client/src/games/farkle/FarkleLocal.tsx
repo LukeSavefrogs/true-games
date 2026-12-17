@@ -50,7 +50,11 @@ export function FarkleLocal({ mode }: { mode: LocalMode }) {
           <div className="segmented" role="group" aria-label={t`Giocatori`}>
             {([2, 3, 4] as const).map((n) => (
               <button key={n} className={n === players ? 'active' : ''} onClick={() => setPlayers(n)}>
-                {vsCpu ? (n === 2 ? t`1 contro 1` : t`Tu e ${ph({ cpus: n - 1 })} computer`) : t`${ph({ n })} giocatori`}
+                {vsCpu
+                  ? n === 2
+                    ? t`1 contro 1`
+                    : t`Tu e ${ph({ cpus: n - 1 })} computer`
+                  : t`${ph({ n })} giocatori`}
               </button>
             ))}
           </div>
@@ -165,9 +169,7 @@ function FarkleGame({ ids, vsCpu, level, options, onChange }: GameProps) {
         }
       />
       {result && <LocalEnd result={result} name={name} you={vsCpu ? 'tu' : undefined} onRematch={rematch} />}
-      <SetupButton onClick={onChange}>
-        {t`Cambia opzioni`}
-      </SetupButton>
+      <SetupButton onClick={onChange}>{t`Cambia opzioni`}</SetupButton>
       {vsCpu && <p className="hint">{t`Le partite contro il computer non assegnano punti in classifica.`}</p>}
     </div>
   );

@@ -22,13 +22,35 @@ import { sudoku } from './games/sudoku';
 import { tris } from './games/tris';
 
 // Every new game must be registered here.
-export const games = { tris, ludo, rubamazzo, scopa, briscola, scartino, hangman, kaboo, forza4, rps, memory, battleship, airhockey, farkle, solitaire, dama, domino, sudoku, burraco, oca, chess, fivedice } satisfies Record<string, TurnBasedGame<any, any>>;
+export const games = {
+  tris,
+  ludo,
+  rubamazzo,
+  scopa,
+  briscola,
+  scartino,
+  hangman,
+  kaboo,
+  forza4,
+  rps,
+  memory,
+  battleship,
+  airhockey,
+  farkle,
+  solitaire,
+  dama,
+  domino,
+  sudoku,
+  burraco,
+  oca,
+  chess,
+  fivedice,
+} satisfies Record<string, TurnBasedGame<any, any>>;
 import { scartino } from './games/scartino';
 
 export type GameId = keyof typeof games;
 
-export const isGameId = (id: unknown): id is GameId =>
-  typeof id === 'string' && Object.hasOwn(games, id);
+export const isGameId = (id: unknown): id is GameId => typeof id === 'string' && Object.hasOwn(games, id);
 
 export const getGame = (id: GameId) => games[id] as unknown as TurnBasedGame<unknown, unknown>;
 

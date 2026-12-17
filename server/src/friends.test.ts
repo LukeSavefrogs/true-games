@@ -67,12 +67,19 @@ describe('friends', () => {
   });
 
   it('ranks only the player and their friends, also without games', async () => {
-    await db.recordGame('tris', [
-      { playerId: 'carla', name: 'Carla', outcome: 'win', points: 10 },
-      { playerId: 'bruno', name: 'Bruno_99', outcome: 'loss', points: 1 },
-    ], 60);
+    await db.recordGame(
+      'tris',
+      [
+        { playerId: 'carla', name: 'Carla', outcome: 'win', points: 10 },
+        { playerId: 'bruno', name: 'Bruno_99', outcome: 'loss', points: 1 },
+      ],
+      60,
+    );
     const rows = await db.leaderboard(null, 50, ['anna', ...(await db.friendIds('anna'))]);
-    expect(rows.map((r) => [r.name, r.points])).toEqual([['Carla', 10], ['Anna', 0]]);
+    expect(rows.map((r) => [r.name, r.points])).toEqual([
+      ['Carla', 10],
+      ['Anna', 0],
+    ]);
     expect(await db.leaderboard('tris', 50, [])).toEqual([]);
   });
 });
@@ -95,7 +102,12 @@ describe('crossed requests', () => {
 
 describe('usernames', () => {
   it('names the accounts and leaves guests out', async () => {
-    expect(await db.usernames(['anna', 'guest', 'bruno'])).toEqual(new Map([['anna', 'Anna'], ['bruno', 'Bruno_99']]));
+    expect(await db.usernames(['anna', 'guest', 'bruno'])).toEqual(
+      new Map([
+        ['anna', 'Anna'],
+        ['bruno', 'Bruno_99'],
+      ]),
+    );
     expect(await db.usernames([])).toEqual(new Map());
   });
 });

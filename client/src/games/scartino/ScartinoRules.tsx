@@ -33,15 +33,16 @@ export function ScartinoRules() {
               stesso <b>numero o simbolo</b> di quella in cima agli scarti.
             </Trans>
           </p>
-          <RulesExample className="sc-area" caption={t`Sul 5 viola puoi scartare un viola qualsiasi o un 5 di un altro colore.`}>
+          <RulesExample
+            className="sc-area"
+            caption={t`Sul 5 viola puoi scartare un viola qualsiasi o un 5 di un altro colore.`}
+          >
             <CardFace card={card(0, 5)} />
             <RulesArrow />
             <CardFace card={card(0, 2)} />
             <CardFace card={card(2, 5)} />
           </RulesExample>
-          <p>
-            {t`Se non puoi scartare peschi una carta: se si può giocare puoi scartarla subito, altrimenti passi.`}
-          </p>
+          <p>{t`Se non puoi scartare peschi una carta: se si può giocare puoi scartarla subito, altrimenti passi.`}</p>
           <p>{t`Le carte speciali:`}</p>
           <ul className="rules-tiles">
             <Special c={card(1, 'salta')}>{t`Salta: il prossimo giocatore perde il turno.`}</Special>
@@ -60,7 +61,9 @@ export function ScartinoRules() {
           </p>
         </>
       }
-      win={<p>{t`Vince chi scarta per primo la sua ultima carta, che deve essere un numero (a meno che non sia attiva la variante Chiusura speciale).`}</p>}
+      win={
+        <p>{t`Vince chi scarta per primo la sua ultima carta, che deve essere un numero (a meno che non sia attiva la variante Chiusura speciale).`}</p>
+      }
     />
   );
 }

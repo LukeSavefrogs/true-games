@@ -50,7 +50,10 @@ describe('briscola best of 3', () => {
   };
 
   it('deals new hands until a team wins 2', () => {
-    for (const players of [['a', 'b'], ['a', 'b', 'c', 'd']]) {
+    for (const players of [
+      ['a', 'b'],
+      ['a', 'b', 'c', 'd'],
+    ]) {
       const { s, starters } = play(players);
       const m = s.match!;
       const team = matchWinner(m)!;
@@ -72,7 +75,10 @@ describe('briscola best of 3', () => {
 
 describe('rubamazzo best of 3', () => {
   it('deals new hands until a player wins 2', () => {
-    for (const players of [['a', 'b'], ['a', 'b', 'c']]) {
+    for (const players of [
+      ['a', 'b'],
+      ['a', 'b', 'c'],
+    ]) {
       let s: RubamazzoState = rubamazzo.setup(players, { match: 'best3' });
       expect(s.rules).toEqual({ mustSteal: true, mustTake: true, ownPile: false, redealTable: false });
       for (let i = 0; i < 5000 && !rubamazzo.result(s); i++) {

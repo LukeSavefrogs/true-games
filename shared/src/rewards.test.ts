@@ -1,5 +1,14 @@
 import { describe, expect, it } from 'vitest';
-import { FRAMES, REWARD_LEVELS, TITLES, getFrame, getTitle, isRewardUnlocked, nextRewardLevel, rewardTier } from './rewards';
+import {
+  FRAMES,
+  REWARD_LEVELS,
+  TITLES,
+  getFrame,
+  getTitle,
+  isRewardUnlocked,
+  nextRewardLevel,
+  rewardTier,
+} from './rewards';
 
 describe('level rewards', () => {
   it('gives one title and one frame at each milestone', () => {

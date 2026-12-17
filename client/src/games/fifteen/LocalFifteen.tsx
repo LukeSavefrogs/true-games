@@ -96,7 +96,10 @@ function GameFifteen() {
   function solved(s: FifteenState, secs: number) {
     reportSolo(fifteenResult(s, secs));
     const old = readBest();
-    const next: Best = { seconds: Math.min(old?.seconds ?? Infinity, secs), moves: Math.min(old?.moves ?? Infinity, s.moves) };
+    const next: Best = {
+      seconds: Math.min(old?.seconds ?? Infinity, secs),
+      moves: Math.min(old?.moves ?? Infinity, s.moves),
+    };
     store(BEST_KEY, JSON.stringify(next));
     setBest(next);
     // The first solve on the device sets the records without celebrating them.
@@ -163,7 +166,10 @@ function GameFifteen() {
           <span>{t`Mosse`}</span>
           <b>{state.moves}</b>
         </div>
-        <button className="btn fifteen-new" onClick={() => (moved.current && !state.solved ? setConfirmNew(true) : newGame())}>
+        <button
+          className="btn fifteen-new"
+          onClick={() => (moved.current && !state.solved ? setConfirmNew(true) : newGame())}
+        >
           <RotateCcw size={17} /> {t`Nuova partita`}
         </button>
       </div>

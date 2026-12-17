@@ -65,14 +65,19 @@ export function RpsTable({ view, names, onPick, tick, reveal, markYou = true }: 
     }
     if (over && last) return <SignIcon sign={last.signs[i]} className={last.winner === i ? 'win' : 'lose'} />;
     if (i === view.me && view.mine) return <SignIcon sign={view.mine} />;
-    return view.ready[i] ? <Check size={44} className="rps-ready" aria-label={t`Ha scelto`} /> : <span className="rps-emoji wait">?</span>;
+    return view.ready[i] ? (
+      <Check size={44} className="rps-ready" aria-label={t`Ha scelto`} />
+    ) : (
+      <span className="rps-emoji wait">?</span>
+    );
   }
 
   let status: string;
   if (busy && chant !== null) status = tr(CHANT[chant]);
   else if ((busy || over) && last) {
     const [a, b] = last.signs;
-    status = last.winner === null ? t`Pareggio: si ripete il round` : last.winner === 0 ? beatLine(a, b) : beatLine(b, a);
+    status =
+      last.winner === null ? t`Pareggio: si ripete il round` : last.winner === 0 ? beatLine(a, b) : beatLine(b, a);
   } else if (view.me < 0) status = t`I giocatori stanno scegliendo…`;
   else if (view.mine) status = view.ready[1 - view.me] ? '' : t`In attesa di ${ph({ name: names[1 - view.me] })}…`;
   else status = t`Scegli la tua mossa`;

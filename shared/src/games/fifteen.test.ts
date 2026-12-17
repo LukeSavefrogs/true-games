@@ -12,7 +12,11 @@ import {
 } from './fifteen';
 
 /** A state from rows like '1 2 3 4' (0 = the gap). */
-const grid = (...rows: string[]): FifteenState => ({ tiles: rows.flatMap((r) => r.split(' ').map(Number)), moves: 0, solved: false });
+const grid = (...rows: string[]): FifteenState => ({
+  tiles: rows.flatMap((r) => r.split(' ').map(Number)),
+  moves: 0,
+  solved: false,
+});
 const rows = (tiles: number[]) => [0, 1, 2, 3].map((r) => tiles.slice(r * 4, r * 4 + 4).join(' '));
 
 /** A seeded random source, to repeat the shuffles. */
@@ -28,7 +32,9 @@ function seeded(seed: number) {
 function walk(steps: number, rng: () => number) {
   let state: FifteenState = { tiles: FIFTEEN_SOLVED.slice(), moves: 0, solved: true };
   for (let i = 0; i < steps; i++) {
-    const dirs = (['up', 'down', 'left', 'right'] as const).map((d) => fifteenCellFor(state.tiles, d)).filter((c) => c !== null);
+    const dirs = (['up', 'down', 'left', 'right'] as const)
+      .map((d) => fifteenCellFor(state.tiles, d))
+      .filter((c) => c !== null);
     const cell = dirs[Math.floor(rng() * dirs.length)];
     state = fifteenMove({ ...state, solved: false }, cell)!.state;
   }

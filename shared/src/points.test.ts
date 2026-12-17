@@ -3,7 +3,9 @@ import { levelFor, levelProgress, levelThreshold, pointsFor } from './points';
 
 describe('points', () => {
   it('scales with the game duration between 1 and 30 minutes', () => {
-    expect([pointsFor('win', 0), pointsFor('win', 60), pointsFor('win', 1800), pointsFor('win', 7200)]).toEqual([2, 2, 50, 50]);
+    expect([pointsFor('win', 0), pointsFor('win', 60), pointsFor('win', 1800), pointsFor('win', 7200)]).toEqual([
+      2, 2, 50, 50,
+    ]);
     expect([pointsFor('draw', 60), pointsFor('draw', 1800)]).toEqual([1, 25]);
     expect([pointsFor('loss', 60), pointsFor('loss', 1800)]).toEqual([0, 10]);
     expect(pointsFor('win', 930)).toBe(26);

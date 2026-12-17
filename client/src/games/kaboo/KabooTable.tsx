@@ -23,7 +23,6 @@ import { Flights, slotKey, useFlights } from './KabooFlights';
 const SEAT_COLORS = ['var(--x)', 'var(--o)', 'var(--ok)', 'var(--gold)'];
 export const seatColor = (i: number) => SEAT_COLORS[i % SEAT_COLORS.length];
 
-
 const POWERS: Record<KabooPower, MessageDescriptor> = {
   own: msg`guarda una propria carta`,
   other: msg`guarda una carta di un avversario`,
@@ -87,8 +86,12 @@ export function KabooTable({ view: v, name, canAct, you, onMove, tick }: Props) 
   const isYou = (i: number) => you != null && v.players[i] === you;
   const who = (i: number) => (isYou(i) ? t`Tu` : name(v.players[i]));
   /** Second-person text for "you", third-person (with `{name}`) for the others. */
-  const say = (i: number, yours: MessageDescriptor, theirs: MessageDescriptor, params: Record<string, string | number> = {}) =>
-    isYou(i) ? tr(yours, params) : tr(theirs, { name: name(v.players[i]), ...params });
+  const say = (
+    i: number,
+    yours: MessageDescriptor,
+    theirs: MessageDescriptor,
+    params: Record<string, string | number> = {},
+  ) => (isYou(i) ? tr(yours, params) : tr(theirs, { name: name(v.players[i]), ...params }));
 
   // Cards seen for a moment, and the "Kaboo!" shout.
   const l = v.last;
@@ -118,7 +121,9 @@ export function KabooTable({ view: v, name, canAct, you, onMove, tick }: Props) 
     const sv = v.slots[owner][slot];
     if (!mine || sv === null) return null;
     if (v.phase === 'peek') {
-      return owner === me && sv === 'back' && v.peeked.length < KABOO_PEEKS ? () => onMove({ type: 'look', slot }) : null;
+      return owner === me && sv === 'back' && v.peeked.length < KABOO_PEEKS
+        ? () => onMove({ type: 'look', slot })
+        : null;
     }
     if (v.phase !== 'play') return null;
     if (myTurn && v.holding) return owner === me ? () => onMove({ type: 'swap', slot }) : null;
@@ -149,14 +154,32 @@ export function KabooTable({ view: v, name, canAct, you, onMove, tick }: Props) 
         note = say(l.player, msg`Tu peschi dal mazzo`, msg({ message: '{name} pesca dal mazzo' }));
         break;
       case 'take':
-        note = say(l.player, msg({ message: 'Tu prendi {card} dagli scarti' }), msg({ message: '{name} prende {card} dagli scarti' }), { card: cardName(l.card) });
+        note = say(
+          l.player,
+          msg({ message: 'Tu prendi {card} dagli scarti' }),
+          msg({ message: '{name} prende {card} dagli scarti' }),
+          { card: cardName(l.card) },
+        );
         break;
       case 'swap':
-        note = say(l.player, msg({ message: 'Tu tieni la carta e scarti {card}' }), msg({ message: '{name} tiene la carta e scarta {card}' }), { card: cardName(l.card) });
+        note = say(
+          l.player,
+          msg({ message: 'Tu tieni la carta e scarti {card}' }),
+          msg({ message: '{name} tiene la carta e scarta {card}' }),
+          { card: cardName(l.card) },
+        );
         break;
       case 'discard': {
-        const text = say(l.player, msg({ message: 'Tu scarti {card}' }), msg({ message: '{name} scarta {card}' }), { card: cardName(l.card) });
-        note = l.power ? <>{text} <Zap size={16} /> {tr(POWERS[l.power])}</> : text;
+        const text = say(l.player, msg({ message: 'Tu scarti {card}' }), msg({ message: '{name} scarta {card}' }), {
+          card: cardName(l.card),
+        });
+        note = l.power ? (
+          <>
+            {text} <Zap size={16} /> {tr(POWERS[l.power])}
+          </>
+        ) : (
+          text
+        );
         break;
       }
       case 'peek':
@@ -167,47 +190,105 @@ export function KabooTable({ view: v, name, canAct, you, onMove, tick }: Props) 
               ? say(l.player, msg`Tu guardi una tua carta`, msg({ message: '{name} guarda una sua carta' }))
               : isYou(l.owner)
                 ? t`${ph({ name: name(v.players[l.player]) })} guarda una tua carta`
-                : say(l.player, msg({ message: 'Tu guardi una carta di {target}' }), msg({ message: '{name} guarda una carta di {target}' }), { target: name(v.players[l.owner]) })}
+                : say(
+                    l.player,
+                    msg({ message: 'Tu guardi una carta di {target}' }),
+                    msg({ message: '{name} guarda una carta di {target}' }),
+                    { target: name(v.players[l.owner]) },
+                  )}
           </>
         );
         break;
       case 'exchange':
-        note = <><Repeat2 size={16} /> {say(l.player, msg`Tu scambi due carte`, msg({ message: '{name} scambia due carte' }))}</>;
+        note = (
+          <>
+            <Repeat2 size={16} />{' '}
+            {say(l.player, msg`Tu scambi due carte`, msg({ message: '{name} scambia due carte' }))}
+          </>
+        );
         break;
       case 'skip':
         note = say(l.player, msg`Tu non usi il potere`, msg({ message: '{name} non usa il potere' }));
         break;
       case 'snap':
-        note = l.ok
-          ? <><Zap size={16} /> {say(l.player, msg({ message: 'Scarto rapido! Tu scarti {card}' }), msg({ message: 'Scarto rapido! {name} scarta {card}' }), { card: cardName(l.card) })}</>
-          : say(l.player, msg({ message: '{card} non è uguale: tu peschi una carta di penalità' }), msg({ message: '{card} non è uguale: {name} pesca una carta di penalità' }), { card: cardName(l.card) });
+        note = l.ok ? (
+          <>
+            <Zap size={16} />{' '}
+            {say(
+              l.player,
+              msg({ message: 'Scarto rapido! Tu scarti {card}' }),
+              msg({ message: 'Scarto rapido! {name} scarta {card}' }),
+              { card: cardName(l.card) },
+            )}
+          </>
+        ) : (
+          say(
+            l.player,
+            msg({ message: '{card} non è uguale: tu peschi una carta di penalità' }),
+            msg({ message: '{card} non è uguale: {name} pesca una carta di penalità' }),
+            { card: cardName(l.card) },
+          )
+        );
         break;
       case 'kaboo':
-        note = <><Megaphone size={16} /> {say(l.player, msg`Tu chiami «Change!»`, msg({ message: '{name} chiama «Change!»' }))}</>;
+        note = (
+          <>
+            <Megaphone size={16} />{' '}
+            {say(l.player, msg`Tu chiami «Change!»`, msg({ message: '{name} chiama «Change!»' }))}
+          </>
+        );
         break;
       case 'timeout':
-        note = <><Timer size={16} /> {say(l.player, msg`Tempo scaduto: tu passi il turno`, msg({ message: 'Tempo scaduto: {name} passa il turno' }))}</>;
+        note = (
+          <>
+            <Timer size={16} />{' '}
+            {say(
+              l.player,
+              msg`Tempo scaduto: tu passi il turno`,
+              msg({ message: 'Tempo scaduto: {name} passa il turno' }),
+            )}
+          </>
+        );
         break;
     }
   }
 
   let status: ReactNode;
   if (v.phase === 'peek') {
-    status = !mine ? t`Tutti guardano 2 carte…` : v.peeked.length < KABOO_PEEKS ? t`Tocca 2 tue carte per guardarle` : t`Ricorda le tue carte!`;
+    status = !mine
+      ? t`Tutti guardano 2 carte…`
+      : v.peeked.length < KABOO_PEEKS
+        ? t`Tocca 2 tue carte per guardarle`
+        : t`Ricorda le tue carte!`;
   } else if (v.phase === 'scored') {
     status = t`Mano finita: ecco i punti`;
   } else if (v.phase === 'over') {
     const w = v.winners ?? [];
-    status = w.length === 0
-      ? t`Parità!`
-      : <>{w.some(isYou) ? t`Hai vinto!` : t`Vince ${ph({ names: listNames(w.map((i) => name(v.players[i]))) })}!`} <PartyPopper size={20} /></>;
+    status =
+      w.length === 0 ? (
+        t`Parità!`
+      ) : (
+        <>
+          {w.some(isYou) ? t`Hai vinto!` : t`Vince ${ph({ names: listNames(w.map((i) => name(v.players[i]))) })}!`}{' '}
+          <PartyPopper size={20} />
+        </>
+      );
   } else if (myTurn) {
-    if (v.holding) status = v.drawnFrom === 'deck' ? t`Tocca una tua carta per sostituirla, o gli scarti per scartare quella pescata` : t`Tocca una tua carta per sostituirla`;
+    if (v.holding)
+      status =
+        v.drawnFrom === 'deck'
+          ? t`Tocca una tua carta per sostituirla, o gli scarti per scartare quella pescata`
+          : t`Tocca una tua carta per sostituirla`;
     else if (v.power === 'own') status = t`Potere: guarda una delle tue carte`;
     else if (v.power === 'other') status = t`Potere: guarda una carta di un avversario`;
     else if (v.power === 'look') status = t`Potere del Re nero: guarda una carta qualsiasi`;
-    else if (v.power === 'swap') status = sel ? t`Scegli la seconda carta da scambiare` : t`Potere: scegli due carte da scambiare`;
-    else status = v.caller !== null ? t`Ultimo turno: pesca una carta` : t`Pesca dal mazzo, prendi dagli scarti o chiama «Change!»`;
+    else if (v.power === 'swap')
+      status = sel ? t`Scegli la seconda carta da scambiare` : t`Potere: scegli due carte da scambiare`;
+    else
+      status =
+        v.caller !== null
+          ? t`Ultimo turno: pesca una carta`
+          : t`Pesca dal mazzo, prendi dagli scarti o chiama «Change!»`;
   } else if (!(mine && v.turn === me)) {
     status = t`Tocca a ${ph({ name: who(v.turn) })}…`;
   } else {
@@ -217,7 +298,8 @@ export function KabooTable({ view: v, name, canAct, you, onMove, tick }: Props) 
   const target = kabooTarget(v.rules.length);
   const snapHint = mine && v.phase === 'play' && v.snapOpen && v.caller !== me && !(myTurn && (v.holding || v.power));
   const order = me >= 0 ? [...v.players.keys()].filter((i) => i !== me).concat(me) : [...v.players.keys()];
-  const timerLabel = v.phase === 'peek' ? t`Tempo per guardare` : v.phase === 'scored' ? t`Prossima mano tra` : t`Tempo per la mossa`;
+  const timerLabel =
+    v.phase === 'peek' ? t`Tempo per guardare` : v.phase === 'scored' ? t`Prossima mano tra` : t`Tempo per la mossa`;
 
   function grid(owner: number) {
     const cards = v.slots[owner];
@@ -230,18 +312,34 @@ export function KabooTable({ view: v, name, canAct, you, onMove, tick }: Props) 
       >
         <div className="kb-grid" style={{ ['--cols' as string]: Math.max(2, Math.ceil(cards.length / 2)) }}>
           {cards.map((sv, slot) => {
-            const shown = flash && flash.owner === owner && flash.slot === slot ? flash.card : sv !== 'back' ? sv : null;
+            const shown =
+              flash && flash.owner === owner && flash.slot === slot ? flash.card : sv !== 'back' ? sv : null;
             const act = action(owner, slot);
             const picked = sel?.owner === owner && sel.slot === slot;
             const key = slotKey(owner, slot);
             if (sv === null) return <span key={slot} data-kb={key} className="kb-card kb-empty" aria-hidden />;
-            // biome-ignore lint/correctness/useJsxKeyInIterable: a single child of the keyed slot below, not a list item
-            const face = shown ? <CardFace card={shown} className={flash?.slot === slot && flash.owner === owner ? 'kb-flash' : ''} /> : <CardBack />;
-            const label = shown ? cardName(shown) : t`Carta coperta ${ph({ n: slot + 1 })} di ${ph({ name: who(owner) })}`;
+            // biome-ignore-start lint/correctness/useJsxKeyInIterable: a single child of the keyed slot below, not a list item
+            const face = shown ? (
+              <CardFace card={shown} className={flash?.slot === slot && flash.owner === owner ? 'kb-flash' : ''} />
+            ) : (
+              <CardBack />
+            );
+            // biome-ignore-end lint/correctness/useJsxKeyInIterable: see above
+            const label = shown
+              ? cardName(shown)
+              : t`Carta coperta ${ph({ n: slot + 1 })} di ${ph({ name: who(owner) })}`;
             const eye = touched?.peek && touched.keys.includes(key) && <Eye className="kb-eye" size={18} aria-hidden />;
             const style = touched?.keys.includes(key) ? { ['--touch' as string]: seatColor(touched.seat) } : undefined;
             return act ? (
-              <button key={slot} type="button" data-kb={key} className={`kb-slot playable ${picked ? 'picked' : ''} ${fx(key)}`} style={style} onClick={act} aria-label={label}>
+              <button
+                key={slot}
+                type="button"
+                data-kb={key}
+                className={`kb-slot playable ${picked ? 'picked' : ''} ${fx(key)}`}
+                style={style}
+                onClick={act}
+                aria-label={label}
+              >
                 {face}
                 {eye}
               </button>
@@ -268,7 +366,11 @@ export function KabooTable({ view: v, name, canAct, you, onMove, tick }: Props) 
           >
             {name(id)}
             {id === you && name(id) !== t`Tu` && <small>{t`(tu)`}</small>}
-            {target !== null && <b className="kb-total" title={t`Punti`}>{v.totals[i]}</b>}
+            {target !== null && (
+              <b className="kb-total" title={t`Punti`}>
+                {v.totals[i]}
+              </b>
+            )}
             {i === v.caller && <em className="kb-called">Change!</em>}
           </span>
         ))}
@@ -279,20 +381,29 @@ export function KabooTable({ view: v, name, canAct, you, onMove, tick }: Props) 
           {[
             target !== null && t`A punti: ${ph({ target })} · mano ${ph({ n: v.hand + 1 })}`,
             v.rules.timer > 0 && t`${ph({ n: v.rules.timer })} secondi per mossa`,
-          ].filter(Boolean).join(' · ')}
+          ]
+            .filter(Boolean)
+            .join(' · ')}
         </p>
       )}
 
       <p className={`status with-icon ${v.phase === 'over' ? 'done' : ''}`}>
         {status}
         {left !== null && v.phase !== 'over' && (
-          <span className={`kb-timer ${left <= 3 ? 'urgent' : ''}`} title={timerLabel} aria-label={`${timerLabel}: ${left}s`}>
+          <span
+            className={`kb-timer ${left <= 3 ? 'urgent' : ''}`}
+            title={timerLabel}
+            aria-label={`${timerLabel}: ${left}s`}
+          >
             <Timer size={15} /> {left}s
           </span>
         )}
       </p>
 
-      <div className="kb-table turn-halo" style={{ ['--turn-color' as string]: current ? seatColor(v.turn) : undefined }}>
+      <div
+        className="kb-table turn-halo"
+        style={{ ['--turn-color' as string]: current ? seatColor(v.turn) : undefined }}
+      >
         <div className="kb-others">{order.filter((i) => i !== me).map(grid)}</div>
 
         <div className="kb-center">
@@ -305,7 +416,9 @@ export function KabooTable({ view: v, name, canAct, you, onMove, tick }: Props) 
             aria-label={plural(v.deckCount, { one: `Pesca dal mazzo (# carta)`, other: `Pesca dal mazzo (# carte)` })}
           >
             <CardBack />
-            <span className="kb-label">{t`Mazzo`} · {v.deckCount}</span>
+            <span className="kb-label">
+              {t`Mazzo`} · {v.deckCount}
+            </span>
           </button>
           <button
             type="button"
@@ -321,14 +434,26 @@ export function KabooTable({ view: v, name, canAct, you, onMove, tick }: Props) 
                   : t`Scarti`
             }
           >
-            {v.top ? <CardFace key={v.top.id} card={v.top} className={`kb-landed ${v.snapOpen ? 'snap' : ''}`} /> : <span className={`kb-card kb-empty ${canDiscard ? 'target' : ''}`} />}
+            {v.top ? (
+              <CardFace key={v.top.id} card={v.top} className={`kb-landed ${v.snapOpen ? 'snap' : ''}`} />
+            ) : (
+              <span className={`kb-card kb-empty ${canDiscard ? 'target' : ''}`} />
+            )}
             <span className="kb-label">{t`Scarti`}</span>
           </button>
           {/* Always there (empty when nobody holds a card): cards fly to and from it. */}
-          <div data-kb="held" className={`kb-held ${v.holding ? '' : 'empty'} ${fx('held')}`} style={{ ['--seat' as string]: seatColor(v.turn) }}>
+          <div
+            data-kb="held"
+            className={`kb-held ${v.holding ? '' : 'empty'} ${fx('held')}`}
+            style={{ ['--seat' as string]: seatColor(v.turn) }}
+          >
             {v.drawn ? <CardFace card={v.drawn} /> : <CardBack />}
             <span className="kb-label">
-              {v.holding ? (isYou(v.turn) ? t`In mano a te` : t`In mano a ${ph({ name: name(v.players[v.turn]) })}`) : ' '}
+              {v.holding
+                ? isYou(v.turn)
+                  ? t`In mano a te`
+                  : t`In mano a ${ph({ name: name(v.players[v.turn]) })}`
+                : ' '}
             </span>
           </div>
         </div>
@@ -337,7 +462,12 @@ export function KabooTable({ view: v, name, canAct, you, onMove, tick }: Props) 
       </div>
 
       <p className="kb-note with-icon">{note}</p>
-      {snapHint && <p className="hint kb-snap-hint"><Zap size={15} /> {t`Scarto rapido: tocca una tua carta uguale a quella in cima agli scarti (se sbagli, peschi una carta)`}</p>}
+      {snapHint && (
+        <p className="hint kb-snap-hint">
+          <Zap size={15} />{' '}
+          {t`Scarto rapido: tocca una tua carta uguale a quella in cima agli scarti (se sbagli, peschi una carta)`}
+        </p>
+      )}
 
       <div className="kb-actions">
         {idle && v.caller === null && (
@@ -373,7 +503,11 @@ export function KabooTable({ view: v, name, canAct, you, onMove, tick }: Props) 
                   {name(id)} {i === v.caller && <em className="kb-called">Change!</em>}
                 </td>
                 <td>{v.scores![i]}</td>
-                {target !== null && <td><b>{v.totals[i]}</b></td>}
+                {target !== null && (
+                  <td>
+                    <b>{v.totals[i]}</b>
+                  </td>
+                )}
               </tr>
             ))}
           </tbody>

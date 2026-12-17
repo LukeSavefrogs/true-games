@@ -126,7 +126,11 @@ export async function stockfishMove(fen: string, level: ChessLevel): Promise<Eng
       const { skill, ms } = STOCKFISH_LEVELS[level];
       const best = await current.bestMove(fen, skill, ms);
       if (/^[a-h][1-8][a-h][1-8][qrbn]?$/.test(best)) {
-        return { from: chessCell(best.slice(0, 2)), to: chessCell(best.slice(2, 4)), ...(best[4] ? { promo: best[4] as ChessPromotion } : {}) };
+        return {
+          from: chessCell(best.slice(0, 2)),
+          to: chessCell(best.slice(2, 4)),
+          ...(best[4] ? { promo: best[4] as ChessPromotion } : {}),
+        };
       }
     } catch (e) {
       console.warn('Stockfish unavailable, playing a random move', e);

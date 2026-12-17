@@ -9,7 +9,11 @@ export type MemoryTurns = 'extra' | 'alternate';
 export type MemoryTimer = 'none' | 'turn15' | 'turn30';
 
 /** Columns × rows of each grid. */
-export const MEMORY_SIZES: Record<MemorySize, readonly [number, number]> = { '4x4': [4, 4], '6x6': [6, 6], '8x6': [8, 6] };
+export const MEMORY_SIZES: Record<MemorySize, readonly [number, number]> = {
+  '4x4': [4, 4],
+  '6x6': [6, 6],
+  '8x6': [8, 6],
+};
 export const MEMORY_THEMES: readonly MemoryTheme[] = ['animals', 'emoji', 'flags', 'food', 'sport', 'monuments'];
 /** Pictures in every theme: enough for the biggest grid. */
 export const MEMORY_SYMBOLS = 24;
@@ -117,7 +121,10 @@ function shuffle<T>(items: T[], random: () => number): T[] {
 
 /** Cards for `pairs` pairs: pictures picked at random from the theme, then shuffled. */
 export function memoryDeal(pairs: number, random = Math.random): number[] {
-  const symbols = shuffle(Array.from({ length: MEMORY_SYMBOLS }, (_, i) => i), random).slice(0, pairs);
+  const symbols = shuffle(
+    Array.from({ length: MEMORY_SYMBOLS }, (_, i) => i),
+    random,
+  ).slice(0, pairs);
   return shuffle([...symbols, ...symbols], random);
 }
 
@@ -265,7 +272,12 @@ export type MemoryRecall = Map<number, number>;
  * Adds the cards face up in `view` to the computer's recall, each with
  * probability `chance`; forgets the cards that left the table.
  */
-export function memoryRemember(recall: MemoryRecall, view: Pick<MemoryView, 'cards' | 'owner'>, chance: number, random = Math.random): MemoryRecall {
+export function memoryRemember(
+  recall: MemoryRecall,
+  view: Pick<MemoryView, 'cards' | 'owner'>,
+  chance: number,
+  random = Math.random,
+): MemoryRecall {
   const next = new Map(recall);
   view.cards.forEach((c, i) => {
     if (view.owner[i] !== null) next.delete(i);
@@ -275,7 +287,11 @@ export function memoryRemember(recall: MemoryRecall, view: Pick<MemoryView, 'car
 }
 
 /** Computer move: a pair it remembers if it can, otherwise a card it hasn't seen yet. */
-export function memoryCpuMove(view: Pick<MemoryView, 'cards' | 'owner' | 'flipped'>, recall: MemoryRecall, random = Math.random): number {
+export function memoryCpuMove(
+  view: Pick<MemoryView, 'cards' | 'owner' | 'flipped'>,
+  recall: MemoryRecall,
+  random = Math.random,
+): number {
   const closed = view.owner.flatMap((o, i) => (o === null && !view.flipped.includes(i) ? [i] : []));
   const known = closed.filter((i) => recall.has(i));
   const any = (cells: number[]) => cells[Math.floor(random() * cells.length)];

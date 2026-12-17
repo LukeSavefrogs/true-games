@@ -19,7 +19,9 @@ export function ErrorState({ icon, title, message, children }: Props) {
   const id = useId();
   return (
     <section className="error-page" aria-labelledby={id}>
-      <div className="error-art" aria-hidden="true">{icon}</div>
+      <div className="error-art" aria-hidden="true">
+        {icon}
+      </div>
       {/* Only the title and the explanation are announced, not the buttons. */}
       <div className="error-text" role="alert">
         <h1 id={id}>{title}</h1>

@@ -29,7 +29,11 @@ export function LocalPage() {
   };
   if (!game || !game.localModes.includes(mode as LocalMode)) {
     return (
-      <ErrorState icon={<GameDie />} title={t`Modalità non disponibile`} message={t`Questa modalità di gioco non esiste, o il link è sbagliato.`}>
+      <ErrorState
+        icon={<GameDie />}
+        title={t`Modalità non disponibile`}
+        message={t`Questa modalità di gioco non esiste, o il link è sbagliato.`}
+      >
         <GamesLink />
       </ErrorState>
     );

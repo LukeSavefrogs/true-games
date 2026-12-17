@@ -1,5 +1,18 @@
 import { t, ph } from '@lingui/core/macro';
-import { scopa, SCOPA_OPTIONS, scopaCpuMove, scopaOptions, scopaOver, scopaCurrent, scopaSide, scopaView, type PlayerId, type GameOptions, type ScopaMove, type ScopaState } from '@veroplay/shared';
+import {
+  scopa,
+  SCOPA_OPTIONS,
+  scopaCpuMove,
+  scopaOptions,
+  scopaOver,
+  scopaCurrent,
+  scopaSide,
+  scopaView,
+  type PlayerId,
+  type GameOptions,
+  type ScopaMove,
+  type ScopaState,
+} from '@veroplay/shared';
 import { Hand } from 'lucide-react';
 import { useEffect, useState } from 'react';
 import type { LocalMode } from '..';
@@ -16,7 +29,10 @@ import { CPU_DELAY_MS } from '../../components/cards/timing';
 
 /** The team doesn't change between games, even if the seat does. */
 const teamKey = (s: ScopaState, side: number) =>
-  s.players.filter((_, i) => scopaSide(i) === side).sort().join();
+  s.players
+    .filter((_, i) => scopaSide(i) === side)
+    .sort()
+    .join();
 
 export function ScopaLocal({ mode }: { mode: LocalMode }) {
   const vsCpu = mode === 'cpu';
@@ -27,8 +43,14 @@ export function ScopaLocal({ mode }: { mode: LocalMode }) {
 
   if (count === null) {
     const options = vsCpu
-      ? [{ n: 2, label: t`1 avversario` }, { n: 4, label: t`3 CPU (in coppia con una)` }]
-      : [{ n: 2, label: t`2 giocatori` }, { n: 4, label: t`4 giocatori (a coppie)` }];
+      ? [
+          { n: 2, label: t`1 avversario` },
+          { n: 4, label: t`3 CPU (in coppia con una)` },
+        ]
+      : [
+          { n: 2, label: t`2 giocatori` },
+          { n: 4, label: t`4 giocatori (a coppie)` },
+        ];
     return (
       <div className="game-area">
         <div className="card stack center sp-setup">

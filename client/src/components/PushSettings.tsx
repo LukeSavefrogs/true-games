@@ -3,7 +3,16 @@ import { Bell } from 'lucide-react';
 import { useEffect, useState } from 'react';
 import { useNavigate } from 'react-router';
 import type { PushKind } from '@veroplay/shared';
-import { disablePush, enablePush, needsInstall, onPushOpen, refreshPush, setPushKind, usePushKindsOff, usePushStatus } from '../net/push';
+import {
+  disablePush,
+  enablePush,
+  needsInstall,
+  onPushOpen,
+  refreshPush,
+  setPushKind,
+  usePushKindsOff,
+  usePushStatus,
+} from '../net/push';
 
 /** Notifications section of the profile: invites and friend requests on this device, even with the app closed. */
 export function PushSection() {

@@ -21,15 +21,7 @@ export type ChessSide = 0 | 1;
 export type ChessPromotion = 'q' | 'r' | 'b' | 'n';
 export type ChessTimer = 'none' | 'bullet1' | 'blitz3' | 'blitz5' | 'rapid10' | 'rapid15';
 export type ChessEnd =
-  | 'checkmate'
-  | 'stalemate'
-  | 'repetition'
-  | 'fifty'
-  | 'material'
-  | 'time'
-  | 'timeDraw'
-  | 'agreement'
-  | 'resign';
+  'checkmate' | 'stalemate' | 'repetition' | 'fifty' | 'material' | 'time' | 'timeDraw' | 'agreement' | 'resign';
 
 /** Minutes on each player's clock: who runs out of time loses. */
 export const CHESS_CLOCK_MINUTES: Record<Exclude<ChessTimer, 'none'>, number> = {
@@ -81,9 +73,7 @@ export interface ChessPlay {
 }
 
 export type ChessMove =
-  | { from: number; to: number; promo?: ChessPromotion }
-  | { draw: 'offer' | 'accept' | 'decline' }
-  | { resign: true };
+  { from: number; to: number; promo?: ChessPromotion } | { draw: 'offer' | 'accept' | 'decline' } | { resign: true };
 
 export interface ChessLast {
   from: number;
@@ -139,7 +129,8 @@ export const chessFile = (cell: number) => cell % CHESS_SIZE;
 export const chessSide = (p: ChessPiece): ChessSide => (p === p.toUpperCase() ? 0 : 1);
 export const chessType = (p: ChessPiece) => p.toLowerCase() as ChessPieceType;
 /** Name of a cell: file a–h, rank 1–8 (the squares of chess.js). */
-export const chessCellName = (cell: number) => `${String.fromCharCode(97 + chessFile(cell))}${chessRank(cell) + 1}` as Square;
+export const chessCellName = (cell: number) =>
+  `${String.fromCharCode(97 + chessFile(cell))}${chessRank(cell) + 1}` as Square;
 /** Cell of a square name. */
 export const chessCell = (square: string) => (Number(square[1]) - 1) * CHESS_SIZE + square.charCodeAt(0) - 97;
 const pieceOf = (type: ChessPieceType, side: ChessSide) => (side === 0 ? type.toUpperCase() : type) as ChessPiece;
@@ -164,7 +155,11 @@ function playOf(m: Move): ChessPlay {
   const from = chessCell(m.from);
   const to = chessCell(m.to);
   const capture = !m.captured ? null : m.isEnPassant() ? chessRank(from) * 8 + chessFile(to) : to;
-  const castle: [number, number] | null = m.isKingsideCastle() ? [from + 3, from + 1] : m.isQueensideCastle() ? [from - 4, from - 1] : null;
+  const castle: [number, number] | null = m.isKingsideCastle()
+    ? [from + 3, from + 1]
+    : m.isQueensideCastle()
+      ? [from - 4, from - 1]
+      : null;
   return { from, to, ...(m.promotion ? { promo: m.promotion as ChessPromotion } : {}), capture, castle };
 }
 
@@ -173,7 +168,8 @@ export function chessMoves(pos: ChessPosition): ChessPlay[] {
   return new Chess(pos.fen).moves({ verbose: true }).map(playOf);
 }
 
-const uci = (m: { from: number; to: number; promo?: ChessPromotion }) => `${chessCellName(m.from)}${chessCellName(m.to)}${m.promo ?? ''}`;
+const uci = (m: { from: number; to: number; promo?: ChessPromotion }) =>
+  `${chessCellName(m.from)}${chessCellName(m.to)}${m.promo ?? ''}`;
 const fromUci = (text: string) => ({ from: text.slice(0, 2), to: text.slice(2, 4), promotion: text[4] });
 
 // The last game replayed, kept to add the next move without replaying it all again.
@@ -195,7 +191,15 @@ export function chessFromFen(players: PlayerId[], fen: string, options?: GameOpt
   const game = new Chess(fen);
   const s = chess.setup(players, options);
   const turn: ChessSide = game.turn() === 'w' ? 0 : 1;
-  return { ...s, start: game.fen(), fen: game.fen(), board: cellsOf(game), turn, check: game.inCheck(), deadline: deadlineFor(s.clocks, turn, s.turnStart) };
+  return {
+    ...s,
+    start: game.fen(),
+    fen: game.fen(),
+    board: cellsOf(game),
+    turn,
+    check: game.inCheck(),
+    deadline: deadlineFor(s.clocks, turn, s.turnStart),
+  };
 }
 
 /**
@@ -211,10 +215,12 @@ function cannotMate(board: ChessCell[], side: ChessSide): boolean {
 const pick = <T extends string>(value: unknown, allowed: readonly T[], fallback: T): T =>
   allowed.includes(value as T) ? (value as T) : fallback;
 
-const deadlineFor = (clocks: [number, number] | null, turn: ChessSide, now: number) => (clocks ? now + clocks[turn] : null);
+const deadlineFor = (clocks: [number, number] | null, turn: ChessSide, now: number) =>
+  clocks ? now + clocks[turn] : null;
 
 const spend = (s: ChessState, now: number) =>
-  s.clocks && (s.clocks.map((ms, i) => (i === s.turn ? Math.max(0, ms - (now - s.turnStart)) : ms)) as [number, number]);
+  s.clocks &&
+  (s.clocks.map((ms, i) => (i === s.turn ? Math.max(0, ms - (now - s.turnStart)) : ms)) as [number, number]);
 
 /** Plays a legal move. */
 function play(s: ChessState, move: { from: number; to: number; promo?: ChessPromotion }, now: number): ChessState {
@@ -309,7 +315,8 @@ export const chess: TurnBasedGame<ChessState, ChessMove> = {
     // The clock ran out but the server hasn't applied it yet (its timer can be a few ms late).
     if (s.clocks && s.deadline !== null && Date.now() > s.deadline) return fail(msg('Tempo scaduto'));
     const raw = typeof move === 'object' && move !== null ? (move as Record<string, unknown>) : {};
-    if ('resign' in raw) return raw.resign === true ? { ok: true, move: { resign: true } } : fail(msg('Mossa non valida'));
+    if ('resign' in raw)
+      return raw.resign === true ? { ok: true, move: { resign: true } } : fail(msg('Mossa non valida'));
     if ('draw' in raw) {
       const draw = raw.draw;
       if (draw === 'offer') {
@@ -338,7 +345,8 @@ export const chess: TurnBasedGame<ChessState, ChessMove> = {
     };
     const done = tryMove(promo as string | undefined);
     // chess.js ignores the promotion when the move isn't one.
-    if (done && (done.promotion ?? undefined) === promo) return { ok: true, move: { from, to, ...(done.promotion ? { promo: done.promotion as ChessPromotion } : {}) } };
+    if (done && (done.promotion ?? undefined) === promo)
+      return { ok: true, move: { from, to, ...(done.promotion ? { promo: done.promotion as ChessPromotion } : {}) } };
     if (!promo && tryMove('q')) return fail(msg('Scegli il pezzo della promozione'));
     return fail(s.check ? msg('Devi parare lo scacco') : msg('Mossa non valida'));
   },
@@ -347,7 +355,15 @@ export const chess: TurnBasedGame<ChessState, ChessMove> = {
     const side = s.players.indexOf(player) as ChessSide;
     const now = Date.now();
     if ('resign' in move) {
-      return { ...s, drawOffer: null, winners: [(1 - side) as ChessSide], end: 'resign', clocks: spend(s, now), turnStart: now, deadline: null };
+      return {
+        ...s,
+        drawOffer: null,
+        winners: [(1 - side) as ChessSide],
+        end: 'resign',
+        clocks: spend(s, now),
+        turnStart: now,
+        deadline: null,
+      };
     }
     if ('draw' in move) {
       if (move.draw === 'offer') {
@@ -355,7 +371,15 @@ export const chess: TurnBasedGame<ChessState, ChessMove> = {
         return { ...s, drawOffer: side, offeredAt };
       }
       if (move.draw === 'decline') return { ...s, drawOffer: null };
-      return { ...s, drawOffer: null, winners: [], end: 'agreement', clocks: spend(s, now), turnStart: now, deadline: null };
+      return {
+        ...s,
+        drawOffer: null,
+        winners: [],
+        end: 'agreement',
+        clocks: spend(s, now),
+        turnStart: now,
+        deadline: null,
+      };
     }
     return play(s, move, now);
   },
@@ -374,7 +398,15 @@ export const chess: TurnBasedGame<ChessState, ChessMove> = {
     // Out of time: the opponent wins, unless they couldn't checkmate anyway.
     const other = (1 - s.turn) as ChessSide;
     const draw = cannotMate(s.board, other);
-    return { ...s, clocks, winners: draw ? [] : [other], end: draw ? 'timeDraw' : 'time', drawOffer: null, deadline: null, turnStart: now };
+    return {
+      ...s,
+      clocks,
+      winners: draw ? [] : [other],
+      end: draw ? 'timeDraw' : 'time',
+      drawOffer: null,
+      deadline: null,
+      turnStart: now,
+    };
   },
 };
 
@@ -389,7 +421,8 @@ export function chessView(s: ChessState, now = Date.now()): ChessView {
   const elapsed = s.winners ? 0 : Math.max(0, now - s.turnStart);
   return {
     ...rest,
-    clockLeft: s.clocks && (s.clocks.map((ms, i) => (i === s.turn ? Math.max(0, ms - elapsed) : ms)) as [number, number]),
+    clockLeft:
+      s.clocks && (s.clocks.map((ms, i) => (i === s.turn ? Math.max(0, ms - elapsed) : ms)) as [number, number]),
   };
 }
 

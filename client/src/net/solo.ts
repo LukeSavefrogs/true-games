@@ -62,7 +62,10 @@ async function flush() {
       if (batch.length === 0) return;
       const res = await socket
         .timeout(TIMEOUT)
-        .emitWithAck('solo:finished', { results: batch.map(({ token: _, tries: __, ...result }) => result), name: getName() })
+        .emitWithAck('solo:finished', {
+          results: batch.map(({ token: _, tries: __, ...result }) => result),
+          name: getName(),
+        })
         .catch(() => null);
       if (!res) return retryLater();
       const ids = new Set(batch.map((g) => g.id));

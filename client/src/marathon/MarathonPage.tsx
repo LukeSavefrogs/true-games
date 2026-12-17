@@ -32,7 +32,9 @@ export function MarathonPage() {
     if (!account) saveName(name);
     setBusy(true);
     // Games with words (e.g. L'Impiccato) are played in the host's language.
-    const res = await request((s) => s.emitWithAck('room:create', { gameId: '', name, marathon: { length, lang: getLang() } }));
+    const res = await request((s) =>
+      s.emitWithAck('room:create', { gameId: '', name, marathon: { length, lang: getLang() } }),
+    );
     setBusy(false);
     if (res.ok) navigate(`/room/${res.code}`);
     else setError(tError(res));
@@ -61,7 +63,12 @@ export function MarathonPage() {
         <h2>{t`Quante partite?`}</h2>
         <div className="segmented marathon-length" role="group" aria-label={t`Quante partite?`}>
           {MARATHON_LENGTHS.map((n) => (
-            <button key={n} className={n === length ? 'active' : ''} aria-pressed={n === length} onClick={() => setLength(n)}>
+            <button
+              key={n}
+              className={n === length ? 'active' : ''}
+              aria-pressed={n === length}
+              onClick={() => setLength(n)}
+            >
               {t`Al meglio di ${ph({ n })}`}
             </button>
           ))}
@@ -89,7 +96,9 @@ export function MarathonPage() {
         </h2>
         {account ? (
           <p>
-            <Trans>Giochi come <strong>{account.username}</strong></Trans>
+            <Trans>
+              Giochi come <strong>{account.username}</strong>
+            </Trans>
           </p>
         ) : (
           <>
@@ -97,7 +106,11 @@ export function MarathonPage() {
             <input id="name" value={guestName} maxLength={20} onChange={(e) => setName(e.target.value)} />
           </>
         )}
-        <button className="btn primary" onClick={() => suspended.ask(() => void create())} disabled={!name.trim() || busy}>
+        <button
+          className="btn primary"
+          onClick={() => suspended.ask(() => void create())}
+          disabled={!name.trim() || busy}
+        >
           {t`Crea una stanza`}
         </button>
         <form className="row" onSubmit={join}>

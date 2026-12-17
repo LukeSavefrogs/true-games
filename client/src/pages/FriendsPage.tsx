@@ -73,7 +73,11 @@ export function FriendsPage() {
   const hitAction = (u: UserHit) => {
     switch (u.relation) {
       case 'friend':
-        return <span className="muted with-icon"><UserCheck size={16} /> {t`Amici`}</span>;
+        return (
+          <span className="muted with-icon">
+            <UserCheck size={16} /> {t`Amici`}
+          </span>
+        );
       case 'sent':
         return <span className="muted">{t`Richiesta inviata`}</span>;
       case 'received':
@@ -115,7 +119,9 @@ export function FriendsPage() {
         {hits && hits.length > 0 && (
           <ul className="people">
             {hits.map((u) => (
-              <Person key={u.id} user={u}>{hitAction(u)}</Person>
+              <Person key={u.id} user={u}>
+                {hitAction(u)}
+              </Person>
             ))}
           </ul>
         )}
@@ -131,7 +137,11 @@ export function FriendsPage() {
                 <button className="btn small primary" onClick={() => run(answerFriend(u.id, true))}>
                   <Check size={16} /> {t`Accetta`}
                 </button>
-                <button className="btn small" onClick={() => run(answerFriend(u.id, false))} aria-label={t`Rifiuta ${ph({ name: u.name })}`}>
+                <button
+                  className="btn small"
+                  onClick={() => run(answerFriend(u.id, false))}
+                  aria-label={t`Rifiuta ${ph({ name: u.name })}`}
+                >
                   <X size={16} /> <span className="action-label">{t`Rifiuta`}</span>
                 </button>
               </Person>
@@ -142,9 +152,14 @@ export function FriendsPage() {
 
       <section>
         <h2>
-          {t`I tuoi amici`} {friends.length > 0 && <small className="muted">{t`${ph({ online })} online su ${ph({ total: friends.length })}`}</small>}
+          {t`I tuoi amici`}{' '}
+          {friends.length > 0 && (
+            <small className="muted">{t`${ph({ online })} online su ${ph({ total: friends.length })}`}</small>
+          )}
         </h2>
-        {view && friends.length === 0 && <p className="muted">{t`Non hai ancora amici: cercali per nickname qui sopra.`}</p>}
+        {view && friends.length === 0 && (
+          <p className="muted">{t`Non hai ancora amici: cercali per nickname qui sopra.`}</p>
+        )}
         <ul className="people">
           {friends.map((f) => (
             <Person

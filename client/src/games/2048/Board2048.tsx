@@ -81,7 +81,12 @@ export function Board2048({ tiles, onMove, small, over, label }: Props) {
           <span key={i} className="g2048-cell" style={cellStyle(i)} />
         ))}
         {tiles.map((t) => (
-          <span key={t.id} className={`g2048-tile ${t.kind}`} data-v={Math.min(t.value, 8192)} style={cellStyle(t.cell)}>
+          <span
+            key={t.id}
+            className={`g2048-tile ${t.kind}`}
+            data-v={Math.min(t.value, 8192)}
+            style={cellStyle(t.cell)}
+          >
             <span className={`g2048-num d${String(t.value).length}`}>{t.value}</span>
           </span>
         ))}

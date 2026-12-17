@@ -168,7 +168,13 @@ export const rps: TurnBasedGame<RpsState, RpsMove> = {
     const s: RpsState = {
       players: players.slice(0, 2),
       signs: options?.lizardSpock === true ? RPS_EXTENDED : RPS_CLASSIC,
-      target: streak ? ([2, 3].includes(streakLength) ? streakLength : 2) : [3, 5, 7].includes(length) ? (length + 1) / 2 : 3,
+      target: streak
+        ? [2, 3].includes(streakLength)
+          ? streakLength
+          : 2
+        : [3, 5, 7].includes(length)
+          ? (length + 1) / 2
+          : 3,
       streak,
       noRepeat: options?.noRepeat === true,
       timed: options?.timer === 'timed',

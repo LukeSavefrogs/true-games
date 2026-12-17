@@ -184,7 +184,9 @@ function deadlineFor(timer: Forza4Timer, clocks: [number, number] | null, turn: 
 function play(s: Forza4State, col: number, now: number, auto: boolean): Forza4State {
   const drop = forza4Drop(s.board, s, col, s.turn, s.mode === 'remove');
   const moves = s.moves + 1;
-  const clocks = s.clocks && (s.clocks.map((ms, i) => (i === s.turn ? Math.max(0, ms - (now - s.turnStart)) : ms)) as [number, number]);
+  const clocks =
+    s.clocks &&
+    (s.clocks.map((ms, i) => (i === s.turn ? Math.max(0, ms - (now - s.turnStart)) : ms)) as [number, number]);
   const full = drop.board.every((x) => x !== null);
   const winners: Disc[] | null =
     drop.winner !== null ? [drop.winner] : full || (s.mode === 'remove' && moves >= forza4MoveLimit(s)) ? [] : null;
@@ -217,7 +219,9 @@ export const forza4: TurnBasedGame<Forza4State, Forza4Move> = {
     const mode = pick<Forza4Mode>(options?.mode, ['classic', 'big', 'remove'], 'classic');
     const timer = pick<Forza4Timer>(options?.timer, ['none', 'turn15', 'turn30', 'clock3', 'clock5'], 'none');
     const [cols, rows] =
-      mode === 'big' ? FORZA4_BIG_SIZES[pick(options?.size, Object.keys(FORZA4_BIG_SIZES), '9x7')] : FORZA4_CLASSIC_SIZE;
+      mode === 'big'
+        ? FORZA4_BIG_SIZES[pick(options?.size, Object.keys(FORZA4_BIG_SIZES), '9x7')]
+        : FORZA4_CLASSIC_SIZE;
     const clockMs = timer === 'clock3' || timer === 'clock5' ? FORZA4_CLOCK_MINUTES[timer] * 60_000 : null;
     const clocks: [number, number] | null = clockMs === null ? null : [clockMs, clockMs];
     const now = Date.now();
@@ -293,7 +297,8 @@ export function forza4View(s: Forza4State, now = Date.now()): Forza4View {
   const elapsed = over ? 0 : Math.max(0, now - s.turnStart);
   return {
     ...s,
-    clockLeft: s.clocks && (s.clocks.map((ms, i) => (i === s.turn ? Math.max(0, ms - elapsed) : ms)) as [number, number]),
+    clockLeft:
+      s.clocks && (s.clocks.map((ms, i) => (i === s.turn ? Math.max(0, ms - elapsed) : ms)) as [number, number]),
     turnLeft: !over && !s.clocks && s.deadline !== null ? Math.max(0, s.deadline - now) : null,
   };
 }
@@ -334,7 +339,17 @@ function evaluate(board: Slot[], { cols, rows }: Grid, me: Disc): number {
 const order = (cols: number) =>
   Array.from({ length: cols }, (_, i) => i).sort((a, b) => Math.abs(a - (cols - 1) / 2) - Math.abs(b - (cols - 1) / 2));
 
-function negamax(board: Slot[], grid: Grid, toMove: Disc, depth: number, ply: number, alpha: number, beta: number, remove: boolean, cols: number[]): number {
+function negamax(
+  board: Slot[],
+  grid: Grid,
+  toMove: Disc,
+  depth: number,
+  ply: number,
+  alpha: number,
+  beta: number,
+  remove: boolean,
+  cols: number[],
+): number {
   const moves = cols.filter((c) => forza4FreeRow(board, grid, c) >= 0);
   if (!moves.length) return 0;
   if (depth === 0) return evaluate(board, grid, toMove);

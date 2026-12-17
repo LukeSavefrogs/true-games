@@ -97,7 +97,10 @@ describe('custom word', () => {
     expect(hangman.currentPlayer(g)).toBe('b');
     expect(hangman.checkMove(g, { letter: 'A' }, 'a')).toMatchObject({ ok: false });
     expect(hangman.checkMove(g, { letter: 'a' }, 'b')).toMatchObject({ ok: false });
-    expect(hangman.checkMove(guess(g, 'b', 'A'), { letter: 'A' }, 'b')).toEqual({ ok: false, error: 'Lettera già usata' });
+    expect(hangman.checkMove(guess(g, 'b', 'A'), { letter: 'A' }, 'b')).toEqual({
+      ok: false,
+      error: 'Lettera già usata',
+    });
   });
 
   it('is won by guessing the word', () => {
@@ -146,7 +149,11 @@ describe('simultaneous challenge', () => {
 
   it('is won by the other player when one is hanged', () => {
     const s = start();
-    const wrong = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ'.split('').filter((l) => !lettersOf(s.word!).has(l)).slice(0, 6).join('');
+    const wrong = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ'
+      .split('')
+      .filter((l) => !lettersOf(s.word!).has(l))
+      .slice(0, 6)
+      .join('');
     expect(hangman.result(guess(s, 'a', wrong))).toEqual({ winners: ['b'] });
   });
 

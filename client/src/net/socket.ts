@@ -42,9 +42,7 @@ function connected(): Promise<boolean> {
 }
 
 /** Request with a timeout: returns an error if the server doesn't respond. */
-export async function request<T extends object>(
-  send: (s: typeof socket) => Promise<Ack<T>>,
-): Promise<Ack<T>> {
+export async function request<T extends object>(send: (s: typeof socket) => Promise<Ack<T>>): Promise<Ack<T>> {
   const error = { ok: false as const, error: t`Server non raggiungibile` };
   if (!(await connected())) return error;
   try {

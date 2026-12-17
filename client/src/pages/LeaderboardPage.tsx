@@ -53,7 +53,10 @@ export function LeaderboardPage() {
       <div className="segmented leaderboard-tabs">
         <button className={tab === 'globale' ? 'active' : ''} onClick={() => setTab('globale')}>{t`Globale`}</button>
         <button className={tab === 'amici' ? 'active' : ''} onClick={() => setTab('amici')}>{t`Amici`}</button>
-        <button className={tab === 'personale' ? 'active' : ''} onClick={() => setTab('personale')}>{t`Personale`}</button>
+        <button
+          className={tab === 'personale' ? 'active' : ''}
+          onClick={() => setTab('personale')}
+        >{t`Personale`}</button>
         <button className={tab === 'record' ? 'active' : ''} onClick={() => setTab('record')}>{t`Record`}</button>
       </div>
       {error && tab !== 'record' && <RetryError error={error} onRetry={() => setAttempt((n) => n + 1)} />}
@@ -82,7 +85,9 @@ export function LeaderboardPage() {
               </button>
             ))}
           </div>
-          {rows && rows.length === 0 && !friends && <p className="muted">{t`Nessuna partita online ancora. Sii il primo!`}</p>}
+          {rows && rows.length === 0 && !friends && (
+            <p className="muted">{t`Nessuna partita online ancora. Sii il primo!`}</p>
+          )}
           {rows && rows.length > 0 && (
             <table className="board">
               <thead>
@@ -99,12 +104,16 @@ export function LeaderboardPage() {
                     <td>{i < 3 ? <Medal size={20} className={`medal medal-${i + 1}`} /> : i + 1}</td>
                     <td>
                       <span className="player-cell">
-                        <Avatar id={r.avatar} name={r.name} size={28} frame={r.frame} /> {r.name} <LevelBadge level={r.level} />{' '}
-                        <PlayerTitle id={r.title} />
+                        <Avatar id={r.avatar} name={r.name} size={28} frame={r.frame} /> {r.name}{' '}
+                        <LevelBadge level={r.level} /> <PlayerTitle id={r.title} />
                       </span>
                     </td>
-                    <td><b>{r.points}</b></td>
-                    <td className="muted">{r.wins}/{r.draws}/{r.losses}</td>
+                    <td>
+                      <b>{r.points}</b>
+                    </td>
+                    <td className="muted">
+                      {r.wins}/{r.draws}/{r.losses}
+                    </td>
                   </tr>
                 ))}
               </tbody>
@@ -119,12 +128,30 @@ export function LeaderboardPage() {
             <LevelBar points={stats.total.points} />
           </section>
           <div className="stat-grid">
-            <div className="stat"><b>{stats.total.points}</b><small>{t`punti`}</small></div>
-            <div className="stat"><b>{stats.total.rank ? `#${stats.total.rank}` : '–'}</b><small>{t`posizione`}</small></div>
-            <div className="stat"><b>{stats.total.wins}</b><small>{t`vittorie`}</small></div>
-            <div className="stat"><b>{stats.total.draws}</b><small>{t`pareggi`}</small></div>
-            <div className="stat"><b>{stats.total.losses}</b><small>{t`sconfitte`}</small></div>
-            <div className="stat"><b>{played > 0 ? `${Math.round((stats.total.wins / played) * 100)}%` : '–'}</b><small>{t`vinte`}</small></div>
+            <div className="stat">
+              <b>{stats.total.points}</b>
+              <small>{t`punti`}</small>
+            </div>
+            <div className="stat">
+              <b>{stats.total.rank ? `#${stats.total.rank}` : '–'}</b>
+              <small>{t`posizione`}</small>
+            </div>
+            <div className="stat">
+              <b>{stats.total.wins}</b>
+              <small>{t`vittorie`}</small>
+            </div>
+            <div className="stat">
+              <b>{stats.total.draws}</b>
+              <small>{t`pareggi`}</small>
+            </div>
+            <div className="stat">
+              <b>{stats.total.losses}</b>
+              <small>{t`sconfitte`}</small>
+            </div>
+            <div className="stat">
+              <b>{played > 0 ? `${Math.round((stats.total.wins / played) * 100)}%` : '–'}</b>
+              <small>{t`vinte`}</small>
+            </div>
           </div>
           {stats.perGame.length > 0 && (
             <>
@@ -144,8 +171,12 @@ export function LeaderboardPage() {
                             g.gameId
                           )}
                         </td>
-                        <td><b>{g.points}</b> pt</td>
-                        <td className="muted">{g.wins}/{g.draws}/{g.losses}</td>
+                        <td>
+                          <b>{g.points}</b> pt
+                        </td>
+                        <td className="muted">
+                          {g.wins}/{g.draws}/{g.losses}
+                        </td>
                       </tr>
                     );
                   })}

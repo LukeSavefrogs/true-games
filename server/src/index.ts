@@ -5,7 +5,24 @@ import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import express from 'express';
 import { Server } from 'socket.io';
-import { checkSoloResult, isCatalogGameId, msg, PUSH_KINDS, REINVITE_MS, SOLO_BATCH, SOLO_RESULT_GAMES, SOLO_RULES, type SoloResultGameId, type SoloResult, type Ack, type ClientToServer, type FriendsView, type PlayerLook, type PushKind, type ServerToClient } from '@veroplay/shared';
+import {
+  checkSoloResult,
+  isCatalogGameId,
+  msg,
+  PUSH_KINDS,
+  REINVITE_MS,
+  SOLO_BATCH,
+  SOLO_RESULT_GAMES,
+  SOLO_RULES,
+  type SoloResultGameId,
+  type SoloResult,
+  type Ack,
+  type ClientToServer,
+  type FriendsView,
+  type PlayerLook,
+  type PushKind,
+  type ServerToClient,
+} from '@veroplay/shared';
 import { onlineRouter } from './online';
 import { authRouter, guestId, isValidToken, limiter, onSessionsRevoked, resolvePlayer, sha256 } from './auth';
 import { ENVIRONMENT } from './env';
@@ -272,7 +289,11 @@ io.on('connection', (socket) => {
       }
       const name = cleanName(raw);
       if (await isUsername(name)) {
-        return { ok: false, error: msg('"{name}" è il nome di un account: accedi o scegli un altro nome'), params: { name } };
+        return {
+          ok: false,
+          error: msg('"{name}" è il nome di un account: accedi o scegli un altro nome'),
+          params: { name },
+        };
       }
       return { ok: true, name, look: null };
     } catch (e) {
@@ -411,13 +432,20 @@ io.on('connection', (socket) => {
   socket.on('stats:records', async (p, ack) => {
     const gameId = p?.gameId as SoloResultGameId;
     const level = p?.level ?? null;
-    const levels: readonly string[] | undefined = SOLO_RESULT_GAMES.includes(gameId) ? SOLO_RULES[gameId].levels : undefined;
+    const levels: readonly string[] | undefined = SOLO_RESULT_GAMES.includes(gameId)
+      ? SOLO_RULES[gameId].levels
+      : undefined;
     if (!levels || (level === null ? levels.length > 0 : !levels.includes(level))) {
       return reply(ack, { ok: false, error: msg('Classifica non disponibile') });
     }
     try {
       // Guests have no friends: only their own record.
-      const only = p.friends === true ? ((await accountById(playerId)) ? [playerId, ...(await friendIds(playerId))] : []) : undefined;
+      const only =
+        p.friends === true
+          ? (await accountById(playerId))
+            ? [playerId, ...(await friendIds(playerId))]
+            : []
+          : undefined;
       reply(ack, { ok: true, ...(await soloRecords(gameId, level, playerId, 50, only)) });
     } catch (e) {
       console.error('Records unavailable', e);
@@ -448,7 +476,8 @@ io.on('connection', (socket) => {
     if (!Array.isArray(p?.results) || p.results.length === 0 || p.results.length > SOLO_BATCH) {
       return reply(ack, { ok: false, error: msg('Partita non valida') });
     }
-    if (soloSends.blocked(playerId)) return reply(ack, { ok: false, error: msg('Troppe partite inviate, riprova più tardi') });
+    if (soloSends.blocked(playerId))
+      return reply(ack, { ok: false, error: msg('Troppe partite inviate, riprova più tardi') });
     soloSends.hit(playerId);
     const valid: SoloResult[] = [];
     const invalid: string[] = [];
@@ -484,7 +513,8 @@ io.on('connection', (socket) => {
   });
 
   socket.on('catalog:favorite', async (p, ack) => {
-    if (!isCatalogGameId(p?.gameId) || typeof p?.favorite !== 'boolean') return reply(ack, { ok: false, error: msg('Gioco non valido') });
+    if (!isCatalogGameId(p?.gameId) || typeof p?.favorite !== 'boolean')
+      return reply(ack, { ok: false, error: msg('Gioco non valido') });
     try {
       await setFavorite(playerId, p.gameId, p.favorite);
       reply(ack, { ok: true });
@@ -516,7 +546,10 @@ io.on('connection', (socket) => {
   socket.on('friends:list', (ack) =>
     friendly<{ view: FriendsView }>(ack, msg('Amici non disponibili'), async () => {
       const links = await friendLinks(playerId);
-      const push = await notifiable(links.friends.map((f) => f.id), 'invite');
+      const push = await notifiable(
+        links.friends.map((f) => f.id),
+        'invite',
+      );
       const friends = links.friends.map((f) => ({ ...f, status: presence.status(f.id), notifiable: push.has(f.id) }));
       return { ok: true, view: { ...links, friends } };
     }),
@@ -567,7 +600,8 @@ io.on('connection', (socket) => {
   socket.on('friends:invite', (p, ack) =>
     friendly<object>(ack, msg('Invito non inviato, riprova'), async () => {
       const other = userId(p);
-      if (!other || !(await areFriends(playerId, other))) return { ok: false, error: msg('Puoi invitare solo i tuoi amici') };
+      if (!other || !(await areFriends(playerId, other)))
+        return { ok: false, error: msg('Puoi invitare solo i tuoi amici') };
       const status = presence.status(other);
       // Offline friends can still be invited if a notification reaches them.
       if (status === 'offline' && (await pushTargets(other, 'invite')).targets.length === 0) {
@@ -576,7 +610,8 @@ io.on('connection', (socket) => {
       if (status === 'playing') return { ok: false, error: msg('Il tuo amico sta già giocando') };
       // Per room: a new challenge (new room) can be sent at once.
       const pair = `${playerId}:${other}:${lobby.roomOf(playerId)?.code}`;
-      if (reinvites.blocked(pair)) return { ok: false, error: msg('Hai appena invitato questo amico: riprova tra poco') };
+      if (reinvites.blocked(pair))
+        return { ok: false, error: msg('Hai appena invitato questo amico: riprova tra poco') };
       const res = lobby.invite(playerId, other, p?.team === true);
       if (!res.ok) return res;
       reinvites.hit(pair);
@@ -611,11 +646,15 @@ io.on('connection', (socket) => {
   const endpointOf = (p: unknown) => pushEndpoint((p as { endpoint?: unknown } | null)?.endpoint);
 
   socket.on('push:status', (p, ack) =>
-    friendly<{ publicKey: string | null; subscribed: boolean; off: PushKind[] }>(ack, msg('Notifiche non disponibili'), async () => {
-      const endpoint = endpointOf(p);
-      const subscribed = !!pushPublicKey && !!endpoint && (await hasPushSubscription(playerId, endpoint));
-      return { ok: true, publicKey: pushPublicKey, subscribed, off: await pushKindsOff(playerId) };
-    }),
+    friendly<{ publicKey: string | null; subscribed: boolean; off: PushKind[] }>(
+      ack,
+      msg('Notifiche non disponibili'),
+      async () => {
+        const endpoint = endpointOf(p);
+        const subscribed = !!pushPublicKey && !!endpoint && (await hasPushSubscription(playerId, endpoint));
+        return { ok: true, publicKey: pushPublicKey, subscribed, off: await pushKindsOff(playerId) };
+      },
+    ),
   );
 
   socket.on('push:kind', (p, ack) =>
@@ -629,10 +668,12 @@ io.on('connection', (socket) => {
   socket.on('push:subscribe', (p, ack) =>
     friendly<object>(ack, msg('Notifiche non attivate, riprova'), async () => {
       if (!pushPublicKey) return { ok: false, error: msg('Notifiche non disponibili') };
-      if (pushSubscribes.blocked(playerId)) return { ok: false, error: msg('Troppi tentativi: riprova tra qualche minuto') };
+      if (pushSubscribes.blocked(playerId))
+        return { ok: false, error: msg('Troppi tentativi: riprova tra qualche minuto') };
       pushSubscribes.hit(playerId);
       // A tab still open after logging out elsewhere: its session is gone.
-      if ((await sessionUser(sessionHash)) !== playerId) return { ok: false, error: msg('Accedi di nuovo per attivare le notifiche') };
+      if ((await sessionUser(sessionHash)) !== playerId)
+        return { ok: false, error: msg('Accedi di nuovo per attivare le notifiche') };
       const sub = p?.subscription;
       const endpoint = endpointOf(sub);
       const key = (v: unknown) => (typeof v === 'string' && v.length > 0 && v.length <= 200 ? v : null);

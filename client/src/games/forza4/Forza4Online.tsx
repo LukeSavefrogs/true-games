@@ -9,7 +9,15 @@ export function Forza4Online({ room, me, sendMove }: OnlineGameProps) {
   const mine = me !== null && view.players[view.turn] === me && view.winners === null;
   return (
     <div className="game-area">
-      <Forza4Table view={view} name={name} you={me} tagYou canPlay={mine} onPlay={(col) => sendMove({ col })} tick={view} />
+      <Forza4Table
+        view={view}
+        name={name}
+        you={me}
+        tagYou
+        canPlay={mine}
+        onPlay={(col) => sendMove({ col })}
+        tick={view}
+      />
     </div>
   );
 }

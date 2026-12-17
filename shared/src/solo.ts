@@ -81,7 +81,8 @@ export const SOLO_RULES: Record<
     // At most the 81 cells, and no one fills a cell in less than half a second.
     // A win fills every empty cell (at least 20 even when easy) and takes at
     // least a second each: a solved grid in no time would top the records.
-    plausible: (r) => r.score <= 81 && r.score * 0.5 <= r.seconds + 1 && (!r.won || (r.score >= 20 && r.seconds >= r.score)),
+    plausible: (r) =>
+      r.score <= 81 && r.score * 0.5 <= r.seconds + 1 && (!r.won || (r.score >= 20 && r.seconds >= r.score)),
   },
   solitaire: {
     levels: SOL_DRAWS,
@@ -119,7 +120,8 @@ export const SOLO_RULES: Record<
     // The moves played. A tap slides at most three tiles and takes at least
     // 0.1 s, so a move takes at least 30 ms; a solve takes at least the
     // shuffle's distance from solved, and some seconds even for the fastest.
-    plausible: (r) => r.score * 0.03 <= r.seconds + 1 && (!r.won || (r.score >= FIFTEEN_MIN_DISTANCE && r.seconds >= 5)),
+    plausible: (r) =>
+      r.score * 0.03 <= r.seconds + 1 && (!r.won || (r.score >= FIFTEEN_MIN_DISTANCE && r.seconds >= 5)),
   },
 };
 
@@ -131,7 +133,8 @@ export function meetsMinLevel(gameId: SoloResultGameId, level: string | null, mi
 }
 
 const isSoloResultGameId = (id: unknown): id is SoloResultGameId => SOLO_RESULT_GAMES.includes(id as SoloResultGameId);
-const isCount = (n: unknown, max: number): n is number => Number.isInteger(n) && (n as number) >= 0 && (n as number) <= max;
+const isCount = (n: unknown, max: number): n is number =>
+  Number.isInteger(n) && (n as number) >= 0 && (n as number) <= max;
 
 /** The result if it's valid, with the time cut to SOLO_MAX_SECONDS; null otherwise. */
 export function checkSoloResult(raw: unknown): SoloResult | null {

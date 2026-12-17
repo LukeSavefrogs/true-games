@@ -94,7 +94,12 @@ function OcaLocalGame({ ids, vsCpu, onChange }: { ids: PlayerId[]; vsCpu: boolea
         onBusy={setBusy}
       />
       {done && (
-        <LocalEnd result={oca.result(state)!} name={name} you={vsCpu ? 'tu' : undefined} onRematch={() => setState(oca.setup(ids))} />
+        <LocalEnd
+          result={oca.result(state)!}
+          name={name}
+          you={vsCpu ? 'tu' : undefined}
+          onRematch={() => setState(oca.setup(ids))}
+        />
       )}
       {onChange && <SetupButton onClick={onChange}>{t`Cambia numero di giocatori`}</SetupButton>}
       {vsCpu && <p className="hint">{t`Le partite contro la CPU non assegnano punti in classifica.`}</p>}

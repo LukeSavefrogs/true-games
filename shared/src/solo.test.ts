@@ -69,7 +69,7 @@ describe('checkSoloResult', () => {
 });
 
 describe('fitSoloBudget', () => {
-  it("keeps games while their play time fits in the real time", () => {
+  it('keeps games while their play time fits in the real time', () => {
     const games = [{ seconds: 60 }, { seconds: 100 }, { seconds: 30 }];
     expect(fitSoloBudget(games, 100)).toEqual({ accepted: [games[0], games[2]], rejected: [games[1]] });
     expect(fitSoloBudget(games, 1000).rejected).toEqual([]);

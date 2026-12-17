@@ -65,7 +65,10 @@ export function DominoLocal(_: { mode: LocalMode }) {
 
 /** The side doesn't change between games, even if the seat does. */
 const sideKey = (s: DominoState, side: number) =>
-  s.players.filter((_, i) => dominoSide(s, i) === side).sort().join();
+  s.players
+    .filter((_, i) => dominoSide(s, i) === side)
+    .sort()
+    .join();
 
 function DominoLocalGame({ ids, rules, onChange }: { ids: PlayerId[]; rules: GameOptions; onChange: () => void }) {
   const [round, setRound] = useSaved('round', 0);
@@ -140,7 +143,13 @@ function DominoLocalGame({ ids, rules, onChange }: { ids: PlayerId[]; rules: Gam
           </span>
         ))}
       </div>
-      <DominoTable view={view} name={name} canPlay={current === 'tu' && !summary.open} onMove={(m) => play(m, 'tu')} clock={clock} />
+      <DominoTable
+        view={view}
+        name={name}
+        canPlay={current === 'tu' && !summary.open}
+        onMove={(m) => play(m, 'tu')}
+        clock={clock}
+      />
       {!summary.open && (
         <TurnBanner
           current={current}

@@ -1,5 +1,15 @@
 import { t, ph } from '@lingui/core/macro';
-import { BRISCOLA_OPTIONS, briscola, briscolaCpuMove, briscolaView, defaultOptions, type BriscolaState, type BriscolaCard, type GameOptions, type PlayerId } from '@veroplay/shared';
+import {
+  BRISCOLA_OPTIONS,
+  briscola,
+  briscolaCpuMove,
+  briscolaView,
+  defaultOptions,
+  type BriscolaState,
+  type BriscolaCard,
+  type GameOptions,
+  type PlayerId,
+} from '@veroplay/shared';
 import { Hand } from 'lucide-react';
 import { useEffect, useState } from 'react';
 import type { LocalMode } from '..';
@@ -146,7 +156,9 @@ function BriscolaLocalGame({ ids, vsCpu, options, onChange }: GameProps) {
         handCover={cover}
         paused={summary.open}
       />
-      {summary.open && <BriscolaMatchDialog view={view} name={name} you={vsCpu ? 'tu' : undefined} onClose={summary.close} />}
+      {summary.open && (
+        <BriscolaMatchDialog view={view} name={name} you={vsCpu ? 'tu' : undefined} onClose={summary.close} />
+      )}
       {result && <LocalEnd result={result} name={name} you={vsCpu ? 'tu' : undefined} onRematch={rematch} />}
       <SetupButton onClick={onChange}>
         {vsCpu ? t`Cambia numero di avversari` : t`Cambia numero di giocatori`}

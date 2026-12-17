@@ -246,7 +246,14 @@ describe('sudoku duel', () => {
   it('refuses malformed moves and outsiders', () => {
     const s = start();
     const [c] = empty(s);
-    for (const move of [null, {}, { type: 'place', cell: 81, digit: 1 }, { type: 'place', cell: c, digit: 0 }, { type: 'note', cell: c, digit: 10 }, { type: 'erase', cell: c }]) {
+    for (const move of [
+      null,
+      {},
+      { type: 'place', cell: 81, digit: 1 },
+      { type: 'place', cell: c, digit: 0 },
+      { type: 'note', cell: c, digit: 10 },
+      { type: 'erase', cell: c },
+    ]) {
       expect(sudoku.checkMove(s, move, 'a').ok).toBe(false);
     }
     expect(sudoku.checkMove(s, { type: 'place', cell: c, digit: 1 }, 'x').ok).toBe(false);

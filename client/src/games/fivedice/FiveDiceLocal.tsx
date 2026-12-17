@@ -1,6 +1,13 @@
 import type { MessageDescriptor } from '@lingui/core';
 import { msg, ph, t } from '@lingui/core/macro';
-import { fivedice, fiveDiceCpuMove, type FiveDiceLevel, type FiveDiceMove, type FiveDiceState, type PlayerId } from '@veroplay/shared';
+import {
+  fivedice,
+  fiveDiceCpuMove,
+  type FiveDiceLevel,
+  type FiveDiceMove,
+  type FiveDiceState,
+  type PlayerId,
+} from '@veroplay/shared';
 import { useEffect } from 'react';
 import type { LocalMode } from '..';
 import { SaveScope, useSaved } from '../saveLocal';
