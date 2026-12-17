@@ -72,7 +72,8 @@ test('online room: taps made while the server is silent are not played later', a
   await first.getByRole('button', { name: 'Casella 1', exact: true }).click();
   // Nothing answers: the board fades and takes no more taps.
   await expect(first.getByText('Il server non risponde')).toBeVisible();
-  for (const cell of [2, 3]) await first.getByRole('button', { name: `Casella ${cell}`, exact: true }).click({ force: true });
+  for (const cell of [2, 3])
+    await first.getByRole('button', { name: `Casella ${cell}`, exact: true }).click({ force: true });
 
   // Frames reach the route a moment after the tap: wait before counting.
   await first.waitForTimeout(500);

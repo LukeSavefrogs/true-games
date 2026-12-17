@@ -27,7 +27,11 @@ export function HangmanTable({ view, board, canPlay, onLetter, tick, aside }: Pr
   useLetterSounds(board);
   const letterLeft = useCountdown(board.timeLeft, tick);
   const wordLeft = useCountdown(view.timeLeft, tick);
-  const clue = view.hint ? t`Indizio: ${ph({ hint: view.hint })}` : view.category ? t`Categoria: ${ph({ category: tr(view.category) })}` : null;
+  const clue = view.hint
+    ? t`Indizio: ${ph({ hint: view.hint })}`
+    : view.category
+      ? t`Categoria: ${ph({ category: tr(view.category) })}`
+      : null;
   return (
     <div className="hm-table">
       <div className="hm-paper">
@@ -43,7 +47,12 @@ export function HangmanTable({ view, board, canPlay, onLetter, tick, aside }: Pr
         </div>
         {aside}
       </div>
-      <HangmanKeyboard guessed={board.guessed ?? []} hits={hitsOf(board.revealed)} disabled={!canPlay} onLetter={onLetter} />
+      <HangmanKeyboard
+        guessed={board.guessed ?? []}
+        hits={hitsOf(board.revealed)}
+        disabled={!canPlay}
+        onLetter={onLetter}
+      />
     </div>
   );
 }

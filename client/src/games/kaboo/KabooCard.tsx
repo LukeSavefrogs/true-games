@@ -15,11 +15,16 @@ export function cardName(c: KabooCard): string {
   if (c.rank === 0) return t`Jolly`;
   const suit = tr(SUIT_NAMES[c.suit!]);
   switch (c.rank) {
-    case 1: return t`Asso di ${ph({ suit })}`;
-    case 11: return t`Jack di ${ph({ suit })}`;
-    case 12: return t`Donna di ${ph({ suit })}`;
-    case 13: return t`Re di ${ph({ suit })}`;
-    default: return t`${ph({ n: c.rank })} di ${ph({ suit })}`;
+    case 1:
+      return t`Asso di ${ph({ suit })}`;
+    case 11:
+      return t`Jack di ${ph({ suit })}`;
+    case 12:
+      return t`Donna di ${ph({ suit })}`;
+    case 13:
+      return t`Re di ${ph({ suit })}`;
+    default:
+      return t`${ph({ n: c.rank })} di ${ph({ suit })}`;
   }
 }
 
@@ -35,7 +40,13 @@ interface FaceProps {
 export function CardFace({ card, className = '', style, 'data-card': key }: FaceProps) {
   if (card.rank === 0) {
     return (
-      <span className={`kb-card kb-face joker ${className}`} style={style} role="img" aria-label={cardName(card)} data-card={key}>
+      <span
+        className={`kb-card kb-face joker ${className}`}
+        style={style}
+        role="img"
+        aria-label={cardName(card)}
+        data-card={key}
+      >
         <span className="kb-corner tl">★</span>
         <Star className="kb-pip" aria-hidden />
         <span className="kb-joker">{t`Jolly`}</span>
@@ -46,7 +57,13 @@ export function CardFace({ card, className = '', style, 'data-card': key }: Face
   const suit = SUITS[card.suit!];
   const rank = rankLabel(card.rank);
   return (
-    <span className={`kb-card kb-face ${red ? 'red' : 'black'} ${className}`} style={style} role="img" aria-label={cardName(card)} data-card={key}>
+    <span
+      className={`kb-card kb-face ${red ? 'red' : 'black'} ${className}`}
+      style={style}
+      role="img"
+      aria-label={cardName(card)}
+      data-card={key}
+    >
       <span className="kb-corner tl">
         {rank}
         <small>{suit}</small>

@@ -55,7 +55,13 @@ const HTTP_PROVIDERS: Record<string, { url: string; send: (key: string, url: str
       post(
         url,
         { 'api-key': key },
-        { sender: from, to: [{ email: mail.to }], subject: mail.subject, textContent: mail.text, htmlContent: mail.html },
+        {
+          sender: from,
+          to: [{ email: mail.to }],
+          subject: mail.subject,
+          textContent: mail.text,
+          htmlContent: mail.html,
+        },
       ),
   },
   resend: {
@@ -109,7 +115,14 @@ const HTTP_PROVIDERS: Record<string, { url: string; send: (key: string, url: str
       post(
         url,
         { 'x-postmark-server-token': key },
-        { From: formatted(from), To: mail.to, Subject: mail.subject, TextBody: mail.text, HtmlBody: mail.html, MessageStream: 'outbound' },
+        {
+          From: formatted(from),
+          To: mail.to,
+          Subject: mail.subject,
+          TextBody: mail.text,
+          HtmlBody: mail.html,
+          MessageStream: 'outbound',
+        },
       ),
   },
 };
@@ -155,7 +168,8 @@ export function configure(env: NodeJS.ProcessEnv = process.env): { name: string;
   if (!env.MAIL_FROM) return fallback(`MAIL_PROVIDER=${name} needs MAIL_FROM`);
   const address = env.MAIL_URL?.trim();
   if (name === 'smtp') {
-    if (!address || !/^smtps?:\/\/\S+$/i.test(address)) return fallback('MAIL_PROVIDER=smtp needs MAIL_URL (smtp or smtps)');
+    if (!address || !/^smtps?:\/\/\S+$/i.test(address))
+      return fallback('MAIL_PROVIDER=smtp needs MAIL_URL (smtp or smtps)');
     let transport: ReturnType<typeof nodemailer.createTransport>;
     try {
       transport = nodemailer.createTransport(smtpUrl(address, env.MAIL_KEY));
@@ -165,7 +179,13 @@ export function configure(env: NodeJS.ProcessEnv = process.env): { name: string;
     return {
       name,
       send: async (mail, from) => {
-        await transport.sendMail({ from: { name: from.name, address: from.email }, to: mail.to, subject: mail.subject, text: mail.text, html: mail.html });
+        await transport.sendMail({
+          from: { name: from.name, address: from.email },
+          to: mail.to,
+          subject: mail.subject,
+          text: mail.text,
+          html: mail.html,
+        });
       },
     };
   }

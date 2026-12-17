@@ -25,7 +25,9 @@ export function VerifyEmailPage() {
     };
   }, [token]);
 
-  const shown: State = token ? state : { status: 'error', error: t`Questo link non è valido. Aprilo di nuovo dall'email.` };
+  const shown: State = token
+    ? state
+    : { status: 'error', error: t`Questo link non è valido. Aprilo di nuovo dall'email.` };
 
   return (
     <>

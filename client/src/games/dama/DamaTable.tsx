@@ -40,11 +40,10 @@ export function DamaTable({ view, name, you, tagYou = false, canPlay, onPlay, on
   const clock = (i: number) =>
     !view.clockLeft ? null : i === view.turn && !over ? clockLeft : Math.ceil(view.clockLeft[i] / 1000);
   const label = (id: PlayerId) => (tagYou && id === you ? t`${ph({ name: name(id) })} (tu)` : name(id));
-  const legal = useMemo(
-    () => (canPlay && !over ? damaMoves(view.board, view.turn, view) : []),
-    [canPlay, over, view],
+  const legal = useMemo(() => (canPlay && !over ? damaMoves(view.board, view.turn, view) : []), [canPlay, over, view]);
+  const counts = [0, 1].map(
+    (side) => view.board.filter((p) => p && (side === 0 ? p === 'w' || p === 'W' : p === 'b' || p === 'B')).length,
   );
-  const counts = [0, 1].map((side) => view.board.filter((p) => p && (side === 0 ? p === 'w' || p === 'W' : p === 'b' || p === 'B')).length);
   // Seen from the side of who plays on this device.
   const mySide = you ? view.players.indexOf(you) : -1;
   const flip = mySide === 1;
@@ -74,8 +73,12 @@ export function DamaTable({ view, name, you, tagYou = false, canPlay, onPlay, on
   const responder = offerer === null ? null : ((1 - offerer) as DamaSide);
   const shared = you === undefined;
   const canOffer =
-    !!onDraw && !over && offerer === null && view.offeredAt[view.turn] !== view.moves &&
-    view.players[view.turn] !== cpu && (shared ? true : mySide === view.turn);
+    !!onDraw &&
+    !over &&
+    offerer === null &&
+    view.offeredAt[view.turn] !== view.moves &&
+    view.players[view.turn] !== cpu &&
+    (shared ? true : mySide === view.turn);
   const canAnswer =
     !!onDraw && !over && responder !== null && view.players[responder] !== cpu && (shared || mySide === responder);
 
@@ -85,7 +88,11 @@ export function DamaTable({ view, name, you, tagYou = false, canPlay, onPlay, on
         {view.players.map((id, i) => (
           <span key={id} className={`with-icon ${id === current ? 'active' : ''}`}>
             <PieceIcon side={i as DamaSide} size={16} /> {label(id)} <small className="dama-count">×{counts[i]}</small>
-            <TimerChip seconds={clock(i)} label={t`Tempo di ${ph({ name: name(id) })}`} active={i === view.turn && !over} />
+            <TimerChip
+              seconds={clock(i)}
+              label={t`Tempo di ${ph({ name: name(id) })}`}
+              active={i === view.turn && !over}
+            />
           </span>
         ))}
       </div>

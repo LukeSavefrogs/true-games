@@ -37,7 +37,7 @@ docker compose run --rm deps npm run lint
 
 Tests sit next to the code (`*.test.ts`) and use [Vitest](https://vitest.dev). `npm run test:watch` runs them again on every change.
 
-[Biome](https://biomejs.dev) checks the code for common mistakes, like hooks called conditionally or a React list without keys (rules in `biome.json`). Errors stop CI; warnings (for example hook dependencies) don't, but are worth fixing. `npm run lint:fix` fixes what it can on its own.
+[Biome](https://biomejs.dev) checks the code for common mistakes, like hooks called conditionally or a React list without keys (rules in `biome.json`). Errors stop CI; warnings (for example hook dependencies) don't, but are worth fixing. `npm run lint:fix` fixes what it can on its own. Biome also formats the code (spaces, quotes, line breaks): run `npm run format` before committing, or let your editor do it with the Biome extension. CI fails on files that aren't formatted. Claude Code formats each file it edits on its own (hook in `.claude/settings.json`).
 
 End-to-end tests (`tests/e2e/`) open the built app in a real browser with [Playwright](https://playwright.dev): every game page, games against the computer and alone, online rooms with two players and a spectator, accounts with their emails (caught by a fake mailbox), languages and offline play. They run on your computer, outside Docker:
 

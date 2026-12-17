@@ -47,7 +47,10 @@ describe('scopaCaptureOptions', () => {
 
   it('finds every sum', () => {
     const table = [c(1), c(2), c(3), c(4)];
-    expect(scopaCaptureOptions(table, c(5))).toEqual([[c(1), c(4)], [c(2), c(3)]]);
+    expect(scopaCaptureOptions(table, c(5))).toEqual([
+      [c(1), c(4)],
+      [c(2), c(3)],
+    ]);
     expect(scopaCaptureOptions(table, c(10))).toEqual([[c(1), c(2), c(3), c(4)]]);
     expect(scopaCaptureOptions(table, c(9, 'spade'))).toEqual([[c(2), c(3), c(4)]]);
   });
@@ -81,7 +84,9 @@ describe('scope', () => {
 describe('scoring', () => {
   it('computes the primiera', () => {
     expect(scopaPrimiera([c(7, 'denari'), c(7, 'coppe'), c(7, 'spade'), c(7, 'bastoni')])).toBe(84);
-    expect(scopaPrimiera([c(7, 'denari'), c(6, 'denari'), c(1, 'coppe'), c(10, 'spade'), c(2, 'bastoni')])).toBe(21 + 16 + 10 + 12);
+    expect(scopaPrimiera([c(7, 'denari'), c(6, 'denari'), c(1, 'coppe'), c(10, 'spade'), c(2, 'bastoni')])).toBe(
+      21 + 16 + 10 + 12,
+    );
     expect(scopaPrimiera([c(7, 'denari'), c(7, 'coppe'), c(7, 'spade')])).toBe(0);
   });
 
@@ -95,7 +100,13 @@ describe('scoring', () => {
 
   it('awards carte, denari, settebello and primiera', () => {
     const deck = fullDeck();
-    const mine = deck.filter((x) => x.suit === 'denari' || x.suit === 'coppe' || (x.suit === 'spade' && x.rank <= 7) || (x.suit === 'bastoni' && x.rank === 7));
+    const mine = deck.filter(
+      (x) =>
+        x.suit === 'denari' ||
+        x.suit === 'coppe' ||
+        (x.suit === 'spade' && x.rank <= 7) ||
+        (x.suit === 'bastoni' && x.rank === 7),
+    );
     const theirs = deck.filter((x) => !mine.includes(x));
     const { sides, awards } = scopaScoreRound([mine, theirs], [2, 1]);
     expect(awards).toEqual({ carte: 0, denari: 0, settebello: 0, primiera: 0 });
@@ -131,10 +142,22 @@ describe('scopa rules', () => {
 
   it('checks captures', () => {
     const s = state({ hands: [[c(5), c(9)], []], table: [c(2), c(3), c(5, 'spade')] });
-    expect(scopa.checkMove(s, { card: c(5), take: [] }, 'a')).toEqual({ ok: false, error: 'Con questa carta devi prendere' });
-    expect(scopa.checkMove(s, { card: c(5), take: [c(2), c(3)] }, 'a')).toEqual({ ok: false, error: 'Devi prendere la carta di pari valore' });
-    expect(scopa.checkMove(s, { card: c(9), take: [c(2), c(3)] }, 'a')).toEqual({ ok: false, error: 'Presa non valida' });
-    expect(scopa.checkMove(s, { card: c(5), take: [c(5, 'spade'), c(5, 'spade')] }, 'a')).toEqual({ ok: false, error: 'Presa non valida' });
+    expect(scopa.checkMove(s, { card: c(5), take: [] }, 'a')).toEqual({
+      ok: false,
+      error: 'Con questa carta devi prendere',
+    });
+    expect(scopa.checkMove(s, { card: c(5), take: [c(2), c(3)] }, 'a')).toEqual({
+      ok: false,
+      error: 'Devi prendere la carta di pari valore',
+    });
+    expect(scopa.checkMove(s, { card: c(9), take: [c(2), c(3)] }, 'a')).toEqual({
+      ok: false,
+      error: 'Presa non valida',
+    });
+    expect(scopa.checkMove(s, { card: c(5), take: [c(5, 'spade'), c(5, 'spade')] }, 'a')).toEqual({
+      ok: false,
+      error: 'Presa non valida',
+    });
     expect(scopa.checkMove(s, { card: c(4), take: [] }, 'a')).toEqual({ ok: false, error: 'Non hai questa carta' });
     expect(scopa.checkMove(s, { card: c(5), take: [c(5, 'spade')] }, 'a').ok).toBe(true);
     expect(scopa.checkMove(s, { card: c(9), take: [] }, 'a').ok).toBe(true);
@@ -156,7 +179,13 @@ describe('scopa rules', () => {
   });
 
   it('gives the table to the last taker and scores the hand', () => {
-    const s = state({ hands: [[], [c(9, 'spade')]], table: [c(3, 'spade')], turn: 1, lastTaker: 0, captures: [[c(7, 'denari')], []] });
+    const s = state({
+      hands: [[], [c(9, 'spade')]],
+      table: [c(3, 'spade')],
+      turn: 1,
+      lastTaker: 0,
+      captures: [[c(7, 'denari')], []],
+    });
     const next = scopa.applyMove(s, { card: c(9, 'spade'), take: [] }, 'b');
     expect(next.summary?.round).toBe(1);
     expect(next.summary?.awards.settebello).toBe(0);
@@ -212,7 +241,9 @@ describe('scopa rules', () => {
   });
 
   it('voids a tied hand in a best of 3', () => {
-    const next = playTied(tiedHand({ options: scopaOptions({ mode: 'best3' }), match: { wins: [1, 1], hands: [] }, round: 3 }));
+    const next = playTied(
+      tiedHand({ options: scopaOptions({ mode: 'best3' }), match: { wins: [1, 1], hands: [] }, round: 3 }),
+    );
     expect(next.winner).toBeNull();
     expect(next.draw).toBe(false);
     expect(next.match?.wins).toEqual([1, 1]);
@@ -221,7 +252,9 @@ describe('scopa rules', () => {
   });
 
   it('ignores the score to 11 outside the classic mode', () => {
-    const next = play(lastHand({ options: scopaOptions({ mode: 'best3' }), match: { wins: [0, 0], hands: [] }, scores: [10, 3] }));
+    const next = play(
+      lastHand({ options: scopaOptions({ mode: 'best3' }), match: { wins: [0, 0], hands: [] }, scores: [10, 3] }),
+    );
     expect(next.winner).toBeNull();
     expect(next.scores).toEqual([11, 3]);
   });
@@ -255,12 +288,21 @@ describe('scopa rules', () => {
 
 describe('scopa CPU', () => {
   it('goes for the scopa', () => {
-    const s = state({ hands: [[], [c(5), c(4, 'spade')]], table: [c(1, 'spade'), c(3, 'denari')], turn: 1, deck: [c(10)] });
+    const s = state({
+      hands: [[], [c(5), c(4, 'spade')]],
+      table: [c(1, 'spade'), c(3, 'denari')],
+      turn: 1,
+      deck: [c(10)],
+    });
     expect(scopaCpuMove(scopaView(s, 'b'))).toEqual({ card: c(4, 'spade'), take: [c(1, 'spade'), c(3, 'denari')] });
   });
 
   it('takes the settebello', () => {
-    const s = state({ hands: [[c(7), c(2)], []], table: [c(7, 'denari'), c(2, 'spade'), c(10)], deck: [c(10, 'spade')] });
+    const s = state({
+      hands: [[c(7), c(2)], []],
+      table: [c(7, 'denari'), c(2, 'spade'), c(10)],
+      deck: [c(10, 'spade')],
+    });
     expect(scopaCpuMove(scopaView(s, 'a'))).toEqual({ card: c(7), take: [c(7, 'denari')] });
   });
 });

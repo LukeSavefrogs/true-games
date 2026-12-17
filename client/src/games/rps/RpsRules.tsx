@@ -14,8 +14,8 @@ export function RpsRules() {
         <>
           <p>
             <Trans>
-              A ogni round tutti e due scelgono <b>in segreto</b> un simbolo: dell'avversario vedi solo che ha
-              scelto. Quando avete confermato, al grido di «Sasso… Carta… Forbice!» i simboli si scoprono insieme.
+              A ogni round tutti e due scelgono <b>in segreto</b> un simbolo: dell'avversario vedi solo che ha scelto.
+              Quando avete confermato, al grido di «Sasso… Carta… Forbice!» i simboli si scoprono insieme.
             </Trans>
           </p>
           <BeatsChart signs={RPS_CLASSIC} />
@@ -43,8 +43,8 @@ export function RpsRules() {
             </li>
             <li>
               <Trans>
-                <b>Vittorie consecutive</b>: vince chi vince 2 o 3 round di fila. Se perdi un round la tua serie
-                riparte da zero; un pareggio non la interrompe.
+                <b>Vittorie consecutive</b>: vince chi vince 2 o 3 round di fila. Se perdi un round la tua serie riparte
+                da zero; un pareggio non la interrompe.
               </Trans>
             </li>
             <li>
@@ -55,8 +55,8 @@ export function RpsRules() {
             </li>
             <li>
               <Trans>
-                <b>Senza limiti</b> di tempo, oppure <b>a tempo</b>: {seconds} secondi per scegliere, poi viene
-                giocato un simbolo a caso tra quelli disponibili.
+                <b>Senza limiti</b> di tempo, oppure <b>a tempo</b>: {seconds} secondi per scegliere, poi viene giocato
+                un simbolo a caso tra quelli disponibili.
               </Trans>
             </li>
           </ul>

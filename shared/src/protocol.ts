@@ -208,7 +208,10 @@ export interface CatalogPrefs {
 
 export interface ClientToServer {
   /** With `marathon`, a marathon room (`gameId` is ignored); `lang` is for games with words. */
-  'room:create': (p: { gameId: string; name: string; marathon?: { length: unknown; lang?: unknown } }, ack: (r: Ack<{ code: string }>) => void) => void;
+  'room:create': (
+    p: { gameId: string; name: string; marathon?: { length: unknown; lang?: unknown } },
+    ack: (r: Ack<{ code: string }>) => void,
+  ) => void;
   'room:join': (p: { code: string; name: string }, ack: (r: Ack<{ code: string; you: PlayerId }>) => void) => void;
   /** Watches a room without taking a seat (spectator screen). */
   'room:watch': (p: { code: string }, ack: (r: Ack<{ code: string }>) => void) => void;
@@ -226,7 +229,10 @@ export interface ClientToServer {
   /** Sends an emoji or a preset phrase to the other players in the room. */
   'room:react': (p: { reaction: string }, ack: (r: Ack) => void) => void;
   /** With `friends`, only the player and their friends. */
-  'stats:leaderboard': (p: { gameId: string | null; friends?: boolean }, ack: (r: Ack<{ rows: LeaderboardRow[] }>) => void) => void;
+  'stats:leaderboard': (
+    p: { gameId: string | null; friends?: boolean },
+    ack: (r: Ack<{ rows: LeaderboardRow[] }>) => void,
+  ) => void;
   /**
    * Best single-player results of one game at one level (`level` null for
    * games without levels): accounts only, or with `friends` the player and

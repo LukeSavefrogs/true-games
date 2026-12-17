@@ -16,7 +16,11 @@ import { CardBack, CardFace } from './BurracoCard';
 import './burraco.css';
 
 let id = 0;
-const card = (rank: number, suit: number | null = 0): BurracoCard => ({ id: id++, rank, suit: rank === 0 ? null : suit });
+const card = (rank: number, suit: number | null = 0): BurracoCard => ({
+  id: id++,
+  rank,
+  suit: rank === 0 ? null : suit,
+});
 
 function Fan({ cards }: { cards: BurracoCard[] }) {
   return (
@@ -51,7 +55,8 @@ export function BurracoRules() {
         <p>
           <Trans>
             Calare le carte in <b>scale</b> e <b>tris</b>, fare <b>burraco</b> (combinazioni di almeno 7 carte) e
-            arrivare per primi al traguardo: {classica} punti nella partita Classica, {rapida} nella Rapida e {lunga} nella Lunga.
+            arrivare per primi al traguardo: {classica} punti nella partita Classica, {rapida} nella Rapida e {lunga}{' '}
+            nella Lunga.
           </Trans>
         </p>
       }
@@ -60,17 +65,21 @@ export function BurracoRules() {
           <p>
             <Trans>
               Si gioca in 2 (uno contro uno), in 3 o in 4 (a coppie, col compagno di fronte), con due mazzi di carte
-              francesi e 4 jolly: 108 carte. Ognuno riceve {hand} carte e a parte si preparano due <b>pozzetti</b> coperti
-              da {hand} carte. Nelle partite online i posti liberi possono andare al computer.
+              francesi e 4 jolly: 108 carte. Ognuno riceve {hand} carte e a parte si preparano due <b>pozzetti</b>{' '}
+              coperti da {hand} carte. Nelle partite online i posti liberi possono andare al computer.
             </Trans>
           </p>
           <p>
             <Trans>
-              Al tuo turno <b>peschi una carta dal mazzo</b> oppure <b>prendi tutti gli scarti</b>. Poi puoi calare nuove
-              combinazioni o attaccare carte a quelle della tua squadra, e finisci il turno <b>scartando una carta</b>.
+              Al tuo turno <b>peschi una carta dal mazzo</b> oppure <b>prendi tutti gli scarti</b>. Poi puoi calare
+              nuove combinazioni o attaccare carte a quelle della tua squadra, e finisci il turno{' '}
+              <b>scartando una carta</b>.
             </Trans>
           </p>
-          <RulesExample className="kb-area" caption={t`Scala: almeno 3 carte in fila dello stesso seme (l'asso va prima del 2 o dopo il Re).`}>
+          <RulesExample
+            className="kb-area"
+            caption={t`Scala: almeno 3 carte in fila dello stesso seme (l'asso va prima del 2 o dopo il Re).`}
+          >
             <Fan cards={SEQ} />
           </RulesExample>
           <RulesExample className="kb-area" caption={t`Tris: almeno 3 carte dello stesso valore, di qualsiasi seme.`}>
@@ -87,8 +96,8 @@ export function BurracoRules() {
           </RulesExample>
           <p>
             <Trans>
-              Quando finisci le carte prendi il <b>pozzetto</b>: se le hai finite calando lo prendi «al volo» e continui a
-              giocare, se le hai finite scartando lo giochi dal turno dopo. Ogni squadra prende un solo pozzetto.
+              Quando finisci le carte prendi il <b>pozzetto</b>: se le hai finite calando lo prendi «al volo» e continui
+              a giocare, se le hai finite scartando lo giochi dal turno dopo. Ogni squadra prende un solo pozzetto.
             </Trans>
           </p>
           <RulesExample className="kb-area" caption={t`Finite le carte, arriva il pozzetto: altre 11 carte.`}>
@@ -107,26 +116,33 @@ export function BurracoRules() {
           </p>
           <p>
             <Trans>
-              <b>In 3 giocatori</b> i pozzetti sono due, da {big} e da {hand} carte. All'inizio ognuno gioca per conto suo: chi finisce per primo
-              le carte prende il pozzetto da {big} e resta <b>da solo</b>, gli altri due diventano una <b>coppia</b>, si
-              possono attaccare carte a vicenda e prendono insieme il pozzetto da {hand}.
+              <b>In 3 giocatori</b> i pozzetti sono due, da {big} e da {hand} carte. All'inizio ognuno gioca per conto
+              suo: chi finisce per primo le carte prende il pozzetto da {big} e resta <b>da solo</b>, gli altri due
+              diventano una <b>coppia</b>, si possono attaccare carte a vicenda e prendono insieme il pozzetto da {hand}
+              .
             </Trans>
           </p>
           <p>
             <Trans>
-              A fine smazzata chi gioca da solo prende tutti i suoi punti, mentre la coppia li divide a metà (arrotondati
-              per eccesso alla decina). Appena un giocatore arriva a {allAlone} punti, dalla smazzata dopo si usano tre
-              pozzetti da {hand} carte e si gioca tutti contro tutti fino alla fine.
+              A fine smazzata chi gioca da solo prende tutti i suoi punti, mentre la coppia li divide a metà
+              (arrotondati per eccesso alla decina). Appena un giocatore arriva a {allAlone} punti, dalla smazzata dopo
+              si usano tre pozzetti da {hand} carte e si gioca tutti contro tutti fino alla fine.
             </Trans>
           </p>
         </>
       }
       win={
         <>
-          <RulesExample className="kb-area" caption={t`Burraco pulito: 7 carte senza jolly né pinelle, ${clean} punti.`}>
+          <RulesExample
+            className="kb-area"
+            caption={t`Burraco pulito: 7 carte senza jolly né pinelle, ${clean} punti.`}
+          >
             <Fan cards={CLEAN} />
           </RulesExample>
-          <RulesExample className="kb-area" caption={t`Burraco sporco: 7 carte o più con un jolly o una pinella, ${dirty} punti.`}>
+          <RulesExample
+            className="kb-area"
+            caption={t`Burraco sporco: 7 carte o più con un jolly o una pinella, ${dirty} punti.`}
+          >
             <Fan cards={[card(7, 0), card(8, 0), card(9, 0), ...SOILED]} />
           </RulesExample>
           <p>{t`A fine smazzata ogni squadra somma:`}</p>
@@ -138,8 +154,8 @@ export function BurracoRules() {
           </ul>
           <p>
             <Trans>
-              Vince chi arriva per primo al traguardo ({rapida}, {classica} o {lunga} punti); se più squadre lo superano nella
-              stessa smazzata vince chi ha più punti. Le partite con il computer non assegnano punti in
+              Vince chi arriva per primo al traguardo ({rapida}, {classica} o {lunga} punti); se più squadre lo superano
+              nella stessa smazzata vince chi ha più punti. Le partite con il computer non assegnano punti in
               classifica.
             </Trans>
           </p>

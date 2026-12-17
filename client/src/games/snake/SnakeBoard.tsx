@@ -47,7 +47,12 @@ export function SnakeBoard({ state, glideMs, skin: skinId = 'mint' }: Props) {
     return !!from && Math.abs(from.x - body[i].x) + Math.abs(from.y - body[i].y) > 1;
   };
   return (
-    <svg className={state.over ? 'snake-board over' : 'snake-board'} viewBox={`0 0 ${cols} ${rows}`} role="img" aria-hidden>
+    <svg
+      className={state.over ? 'snake-board over' : 'snake-board'}
+      viewBox={`0 0 ${cols} ${rows}`}
+      role="img"
+      aria-hidden
+    >
       <defs>
         <pattern id={`${uid}check`} width="2" height="2" patternUnits="userSpaceOnUse">
           <rect width="1" height="1" className="snake-cell-a" />
@@ -77,7 +82,10 @@ export function SnakeBoard({ state, glideMs, skin: skinId = 'mint' }: Props) {
         .map((c, i) => ({ c, i }))
         .reverse()
         .map(({ c, i }) => (
-          <g key={i} style={{ ...(jumped(i) ? { transition: 'none' } : glide), transform: `translate(${c.x}px, ${c.y}px)` }}>
+          <g
+            key={i}
+            style={{ ...(jumped(i) ? { transition: 'none' } : glide), transform: `translate(${c.x}px, ${c.y}px)` }}
+          >
             {i === 0 ? (
               <Head skin={skin} uid={uid} angle={ANGLE[state.dir]} />
             ) : (
@@ -198,7 +206,12 @@ function Marks({ kind, i }: { kind: 'stars' | 'scales' | 'sparkles'; i: number }
   }
   if (kind === 'sparkles') {
     if (i % 3 !== 1) return null;
-    return <path className="snake-sparkle" d="M0.5 0.3 Q0.53 0.47 0.7 0.5 Q0.53 0.53 0.5 0.7 Q0.47 0.53 0.3 0.5 Q0.47 0.47 0.5 0.3 Z" />;
+    return (
+      <path
+        className="snake-sparkle"
+        d="M0.5 0.3 Q0.53 0.47 0.7 0.5 Q0.53 0.53 0.5 0.7 Q0.47 0.53 0.3 0.5 Q0.47 0.47 0.5 0.3 Z"
+      />
+    );
   }
   // Stars: one or two dots, in a spot that changes along the body.
   const spots = [

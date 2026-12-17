@@ -54,7 +54,13 @@ const RESUMABLE: Resumable[] = [
       const saved = solitaire.readSaved();
       if (saved) {
         const { board, seconds } = saved;
-        reportSolo({ gameId: 'solitaire', level: String(board.draw), won: false, score: solFoundationCount(board), seconds });
+        reportSolo({
+          gameId: 'solitaire',
+          level: String(board.draw),
+          won: false,
+          score: solFoundationCount(board),
+          seconds,
+        });
         solitaire.addStats(board.draw, false, seconds);
       }
       solitaire.store(solitaire.SAVED_KEY, null);
@@ -87,7 +93,8 @@ const RESUMABLE: Resumable[] = [
 ];
 
 /** Does this mode of the game keep a game left halfway (so it asks to end the others itself, once started)? */
-export const isResumable = (gameId: string, mode: string) => RESUMABLE.some((r) => r.gameId === gameId && r.mode === mode);
+export const isResumable = (gameId: string, mode: string) =>
+  RESUMABLE.some((r) => r.gameId === gameId && r.mode === mode);
 
 /** Ends the games left halfway, except the one of `gameId` (the game being played, if it's one of them). */
 export function endSuspendedGames(gameId?: string) {

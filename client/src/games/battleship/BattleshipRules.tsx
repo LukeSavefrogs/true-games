@@ -9,9 +9,12 @@ function MiniSea({ rows }: { rows: readonly string[] }) {
   const cls: Record<string, string> = { '#': 'land', s: 'ship', x: 'ship hit', o: 'miss' };
   return (
     <div className="rules-bs" style={{ ['--cols' as string]: rows[0].length }} aria-hidden>
-      {rows.join('').split('').map((c, i) => (
-        <span key={i} className={cls[c] ?? ''} />
-      ))}
+      {rows
+        .join('')
+        .split('')
+        .map((c, i) => (
+          <span key={i} className={cls[c] ?? ''} />
+        ))}
     </div>
   );
 }
@@ -32,10 +35,10 @@ export function BattleshipRules() {
           </p>
           <p>
             <Trans>
-              Prima della battaglia ognuno <b>schiera la flotta</b> di nascosto: scegli una nave e tocca la casella
-              dove va la prua, oppure <b>trascinala</b> sul mare (anche per spostarla). Il pulsante{' '}
-              <b>Orizzontale</b>/<b>Verticale</b> o un <b>doppio tocco</b> sulla nave la ruota. Le navi non possono
-              uscire dalla griglia né sovrapporsi. Chi ha fretta usa <b>Posizionamento casuale</b>.
+              Prima della battaglia ognuno <b>schiera la flotta</b> di nascosto: scegli una nave e tocca la casella dove
+              va la prua, oppure <b>trascinala</b> sul mare (anche per spostarla). Il pulsante <b>Orizzontale</b>/
+              <b>Verticale</b> o un <b>doppio tocco</b> sulla nave la ruota. Le navi non possono uscire dalla griglia né
+              sovrapporsi. Chi ha fretta usa <b>Posizionamento casuale</b>.
             </Trans>
           </p>
           <p>
@@ -44,7 +47,20 @@ export function BattleshipRules() {
             </Trans>
           </p>
           <RulesExample caption={t`Una flotta schierata: le navi stanno in orizzontale o in verticale.`}>
-            <MiniSea rows={['ssss......', '..........', '.......s..', '.s.....s..', '.s.....s..', '.s........', '.s...sss..', '.s........', '..........', '...ss.....']} />
+            <MiniSea
+              rows={[
+                'ssss......',
+                '..........',
+                '.......s..',
+                '.s.....s..',
+                '.s.....s..',
+                '.s........',
+                '.s...sss..',
+                '.s........',
+                '..........',
+                '...ss.....',
+              ]}
+            />
           </RulesExample>
           <p>
             <Trans>
@@ -52,7 +68,9 @@ export function BattleshipRules() {
               navi né sparare. La mappa si sceglie prima della partita, oppure si lascia scegliere al caso.
             </Trans>
           </p>
-          <RulesExample caption={t`Due mappe con isole: la terraferma (in giallo) è uguale per tutti e due i giocatori.`}>
+          <RulesExample
+            caption={t`Due mappe con isole: la terraferma (in giallo) è uguale per tutti e due i giocatori.`}
+          >
             <MiniSea rows={BATTLESHIP_MAPS.island} />
             <MiniSea rows={BATTLESHIP_MAPS.atoll} />
           </RulesExample>

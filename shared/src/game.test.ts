@@ -68,13 +68,26 @@ describe('seatTeams', () => {
   });
 
   it('seats two couples against each other', () => {
-    const seats = seatTeams(['a', 'b', 'c', 'd'], couples, [['a', 'd'], ['b', 'c']]);
+    const seats = seatTeams(['a', 'b', 'c', 'd'], couples, [
+      ['a', 'd'],
+      ['b', 'c'],
+    ]);
     expect(seats).toEqual(['a', 'b', 'd', 'c']);
   });
 
   it('ignores pairs that are missing, repeated or too many', () => {
-    expect(seatTeams(['a', 'b', 'c', 'd'], couples, [['a', 'x'], ['a', 'a']])).toEqual(['a', 'b', 'c', 'd']);
-    expect(seatTeams(['a', 'b', 'c', 'd'], couples, [['a', 'b'], ['a', 'c']])).toEqual(['a', 'c', 'b', 'd']);
+    expect(
+      seatTeams(['a', 'b', 'c', 'd'], couples, [
+        ['a', 'x'],
+        ['a', 'a'],
+      ]),
+    ).toEqual(['a', 'b', 'c', 'd']);
+    expect(
+      seatTeams(['a', 'b', 'c', 'd'], couples, [
+        ['a', 'b'],
+        ['a', 'c'],
+      ]),
+    ).toEqual(['a', 'c', 'b', 'd']);
     expect(seatTeams(['a', 'b', 'c'], couples, [['a', 'b']])).toEqual(['a', 'b', 'c']);
   });
 

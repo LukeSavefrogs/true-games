@@ -312,7 +312,11 @@ export const burracoSides = (s: Pick<BurracoState, 'sides'>) => [...new Set(s.si
 const startSides = (n: number) => Array.from({ length: n }, (_, seat) => (n === 4 ? seat % 2 : seat));
 
 /** Seats for the chosen format, filling the empty ones with computer players. */
-function seatPlayers(players: PlayerId[], format: BurracoFormat, pairing: string): { seats: PlayerId[]; cpu: boolean[] } {
+function seatPlayers(
+  players: PlayerId[],
+  format: BurracoFormat,
+  pairing: string,
+): { seats: PlayerId[]; cpu: boolean[] } {
   let n = 0;
   const bot = () => `cpu${++n}`;
   let seats: PlayerId[];
@@ -343,7 +347,12 @@ function deal(s: BurracoState, now: number): BurracoState {
   const n = s.seats.length;
   const hands = s.seats.map(() => deck.splice(0, BURRACO_HAND));
   const allAlone = n === 3 && Math.max(...s.scores) >= BURRACO_ALL_ALONE;
-  const sizes = n !== 3 ? [BURRACO_POZZETTO, BURRACO_POZZETTO] : allAlone ? [BURRACO_POZZETTO, BURRACO_POZZETTO, BURRACO_POZZETTO] : [BURRACO_POZZETTO_ALONE, BURRACO_POZZETTO];
+  const sizes =
+    n !== 3
+      ? [BURRACO_POZZETTO, BURRACO_POZZETTO]
+      : allAlone
+        ? [BURRACO_POZZETTO, BURRACO_POZZETTO, BURRACO_POZZETTO]
+        : [BURRACO_POZZETTO_ALONE, BURRACO_POZZETTO];
   const pozzetti = sizes.map((size) => deck.splice(0, size));
   const discard = deck.splice(0, 1);
   const turn = (s.dealer + 1) % n;
@@ -377,7 +386,9 @@ const teamHasBurraco = (s: BurracoState, team: number) => s.melds.some((m) => m.
 const half = (total: number) => (Math.ceil(total / 10) * 10) / 2;
 
 /** Points of each team at the end of a hand. */
-export function burracoScoreHand(s: Pick<BurracoState, 'seats' | 'sides' | 'melds' | 'hands' | 'took' | 'closedBy'>): BurracoHandScore[] {
+export function burracoScoreHand(
+  s: Pick<BurracoState, 'seats' | 'sides' | 'melds' | 'hands' | 'took' | 'closedBy'>,
+): BurracoHandScore[] {
   return burracoSides(s).map((team) => {
     const seats = s.seats.flatMap((_, seat) => (s.sides[seat] === team ? [seat] : []));
     const melds = s.melds.filter((m) => m.team === team);
@@ -386,9 +397,11 @@ export function burracoScoreHand(s: Pick<BurracoState, 'seats' | 'sides' | 'meld
     const dirty = melds.filter((m) => burracoIsBurraco(m) && !burracoIsClean(m)).length;
     const burracos = clean * BURRACO_CLEAN + dirty * BURRACO_DIRTY;
     const close = s.closedBy !== null && burracoTeamOf(s, s.closedBy) === team ? BURRACO_CLOSE : 0;
-    const hand = 0 - s.hands
-      .filter((_, seat) => burracoTeamOf(s, seat) === team)
-      .reduce((sum, h) => sum + h.reduce((a, c) => a + burracoValue(c), 0), 0);
+    const hand =
+      0 -
+      s.hands
+        .filter((_, seat) => burracoTeamOf(s, seat) === team)
+        .reduce((sum, h) => sum + h.reduce((a, c) => a + burracoValue(c), 0), 0);
     const pozzetto = s.took[team] ? 0 : -BURRACO_NO_POZZETTO;
     const total = table + burracos + close + hand + pozzetto;
     const each = s.seats.length === 3 && seats.length === 2 ? half(total) : total;
@@ -447,7 +460,8 @@ function checkLeft(s: BurracoState, seat: number, left: BurracoCard[], melds: Bu
   if (!s.took[team]) return null;
   if (left.length === 0) return msg('Tieni almeno una carta da scartare');
   if (left.length === 1) {
-    if (!melds.some((m) => m.team === team && burracoIsBurraco(m))) return msg('Per chiudere serve almeno un burraco: tieni almeno 2 carte');
+    if (!melds.some((m) => m.team === team && burracoIsBurraco(m)))
+      return msg('Per chiudere serve almeno un burraco: tieni almeno 2 carte');
     if (burracoIsWild(left[0])) return msg('Non puoi chiudere scartando un jolly o una pinella');
   }
   return null;
@@ -459,7 +473,8 @@ function check(s: BurracoState, move: unknown, player: PlayerId): MoveCheck<Burr
   if (!m || typeof m !== 'object') return fail(msg('Mossa non valida'));
   const seat = s.seats.indexOf(player);
   if (seat < 0) return fail(msg('Non sei al tavolo'));
-  if (s.phase === 'summary') return m.type === 'next' ? { ok: true, move: { type: 'next' } } : fail(msg('La smazzata è finita'));
+  if (s.phase === 'summary')
+    return m.type === 'next' ? { ok: true, move: { type: 'next' } } : fail(msg('La smazzata è finita'));
   if (seat !== s.turn) return fail(msg('Non è il tuo turno'));
   const hand = s.hands[seat];
   const team = burracoTeamOf(s, seat);
@@ -478,7 +493,12 @@ function check(s: BurracoState, move: unknown, player: PlayerId): MoveCheck<Burr
       const arranged = burracoArrange(cards);
       if (!arranged) return fail(msg('Queste carte non formano una scala o un tris'));
       const melds = [...s.melds, { id: -1, team, ...arranged }];
-      const err = checkLeft(s, seat, hand.filter((c) => !cards.includes(c)), melds);
+      const err = checkLeft(
+        s,
+        seat,
+        hand.filter((c) => !cards.includes(c)),
+        melds,
+      );
       return err ? fail(err) : { ok: true, move: { type: 'meld', cards: cards.map((c) => c.id) } };
     }
     case 'attach': {
@@ -491,14 +511,20 @@ function check(s: BurracoState, move: unknown, player: PlayerId): MoveCheck<Burr
       const arranged = burracoArrange([...meld.cards, ...cards], meld.kind);
       if (!arranged) return fail(msg('Queste carte non si attaccano a questa combinazione'));
       const melds = s.melds.map((x) => (x === meld ? { ...x, ...arranged } : x));
-      const err = checkLeft(s, seat, hand.filter((c) => !cards.includes(c)), melds);
+      const err = checkLeft(
+        s,
+        seat,
+        hand.filter((c) => !cards.includes(c)),
+        melds,
+      );
       return err ? fail(err) : { ok: true, move: { type: 'attach', meld: meld.id, cards: cards.map((c) => c.id) } };
     }
     case 'discard': {
       if (s.phase !== 'play') return fail(msg('Prima pesca una carta'));
       const card = hand.find((c) => c.id === m.card);
       if (!card) return fail(msg('Carta non valida'));
-      if (card.id === s.pickedSingle && hand.length > 1) return fail(msg('Non puoi scartare subito la carta presa dagli scarti'));
+      if (card.id === s.pickedSingle && hand.length > 1)
+        return fail(msg('Non puoi scartare subito la carta presa dagli scarti'));
       if (hand.length === 1 && s.took[team]) {
         if (!teamHasBurraco(s, team)) return fail(msg('Per chiudere serve almeno un burraco'));
         if (burracoIsWild(card)) return fail(msg('Non puoi chiudere scartando un jolly o una pinella'));
@@ -551,7 +577,13 @@ function apply(s: BurracoState, move: BurracoMove, seat: number, now: number): B
     case 'next':
       return deal({ ...base, dealer: (s.dealer + 1) % s.seats.length, round: s.round + 1, lastHand: null }, now);
     case 'draw':
-      return { ...base, hands: setHand([...hand, s.deck[0]]), deck: s.deck.slice(1), phase: 'play', last: { kind: 'draw', seat } };
+      return {
+        ...base,
+        hands: setHand([...hand, s.deck[0]]),
+        deck: s.deck.slice(1),
+        phase: 'play',
+        last: { kind: 'draw', seat },
+      };
     case 'pickup':
       return {
         ...base,
@@ -578,7 +610,9 @@ function apply(s: BurracoState, move: BurracoMove, seat: number, now: number): B
       const next = {
         ...base,
         hands: setHand(hand.filter((c) => !cards.includes(c))),
-        melds: s.melds.map((x) => (x.id === move.meld ? { ...x, ...burracoArrange([...x.cards, ...cards], x.kind)! } : x)),
+        melds: s.melds.map((x) =>
+          x.id === move.meld ? { ...x, ...burracoArrange([...x.cards, ...cards], x.kind)! } : x,
+        ),
         last: { kind: 'attach', seat, meld: move.meld, count: cards.length } as BurracoEvent,
       };
       return takeFlying(next, seat);
@@ -586,7 +620,12 @@ function apply(s: BurracoState, move: BurracoMove, seat: number, now: number): B
     case 'discard': {
       const card = hand.find((c) => c.id === move.card)!;
       const left = hand.filter((c) => c !== card);
-      let next: BurracoState = { ...base, hands: setHand(left), discard: [...s.discard, card], last: { kind: 'discard', seat, card, pozzetto: false } };
+      let next: BurracoState = {
+        ...base,
+        hands: setHand(left),
+        discard: [...s.discard, card],
+        last: { kind: 'discard', seat, card, pozzetto: false },
+      };
       if (left.length === 0) {
         if (s.took[team]) return endHand(next, seat, now);
         // Out of cards with the discard: the pozzetto is played from the next turn.
@@ -655,7 +694,8 @@ function keepScore(hand: BurracoCard[], c: BurracoCard): number {
     if (o.rank === c.rank && o.suit !== c.suit) score += 3;
     if (o.suit === c.suit) {
       const d = Math.abs(o.rank - c.rank);
-      const dAce = c.rank === 1 || o.rank === 1 ? Math.abs((o.rank === 1 ? 14 : o.rank) - (c.rank === 1 ? 14 : c.rank)) : 99;
+      const dAce =
+        c.rank === 1 || o.rank === 1 ? Math.abs((o.rank === 1 ? 14 : o.rank) - (c.rank === 1 ? 14 : c.rank)) : 99;
       const near = Math.min(d, dAce);
       if (near === 1) score += 4;
       else if (near === 2) score += 2;

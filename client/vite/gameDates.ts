@@ -29,7 +29,9 @@ function git(cwd: string, args: string[]) {
 export function readGameDates(gamesDir: string): Record<string, string> {
   try {
     const shallowFile = git(gamesDir, ['rev-parse', '--path-format=absolute', '--git-path', 'shallow']);
-    const shallow = new Set(existsSync(shallowFile) ? readFileSync(shallowFile, 'utf8').split(/\s+/).filter(Boolean) : []);
+    const shallow = new Set(
+      existsSync(shallowFile) ? readFileSync(shallowFile, 'utf8').split(/\s+/).filter(Boolean) : [],
+    );
     const dates: Record<string, string> = {};
     for (const entry of readdirSync(gamesDir, { withFileTypes: true })) {
       if (!entry.isDirectory()) continue;

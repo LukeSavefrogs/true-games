@@ -12,6 +12,9 @@ test('the welcome page leads to the game catalog', async ({ page }) => {
 test('a game page shows its rules', async ({ page }) => {
   await open(page, '/game/tris');
   await expect(page.getByRole('heading', { name: 'Tris' })).toBeVisible();
-  await page.getByRole('button', { name: /Regole/ }).first().click();
+  await page
+    .getByRole('button', { name: /Regole/ })
+    .first()
+    .click();
   await expect(page.getByRole('dialog')).toBeVisible();
 });

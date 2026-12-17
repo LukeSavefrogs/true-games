@@ -9,7 +9,13 @@ import {
   type BattleshipShip,
 } from '@veroplay/shared';
 import { Check, Eraser, RotateCw, Shuffle } from 'lucide-react';
-import { useEffect, useRef, useState, type KeyboardEvent as ReactKeyboardEvent, type PointerEvent as ReactPointerEvent } from 'react';
+import {
+  useEffect,
+  useRef,
+  useState,
+  type KeyboardEvent as ReactKeyboardEvent,
+  type PointerEvent as ReactPointerEvent,
+} from 'react';
 import { SeaGrid } from './SeaGrid';
 import { bowAt, rotatedBow } from './placement';
 import { ShipShape } from './ShipShape';
@@ -22,7 +28,11 @@ const N = BATTLESHIP_SIZE;
 type Slots = (BattleshipPlacement | null)[];
 
 const shipsOf = (slots: Slots): (BattleshipShip & { index: number })[] =>
-  slots.flatMap((p, i) => (p ? [{ index: i, size: BATTLESHIP_FLEET[i], cells: battleshipShipCells(p.cell, BATTLESHIP_FLEET[i], p.vertical)! }] : []));
+  slots.flatMap((p, i) =>
+    p
+      ? [{ index: i, size: BATTLESHIP_FLEET[i], cells: battleshipShipCells(p.cell, BATTLESHIP_FLEET[i], p.vertical)! }]
+      : [],
+  );
 
 interface Drag {
   pointerId: number;
@@ -41,7 +51,13 @@ interface Drag {
  * goes, or drag it onto the sea (also to move it); the orientation button, or
  * a double tap on a ship, rotates it. Or place all of them at random.
  */
-export function FleetPlacement({ land, onDone }: { land: boolean[]; onDone: (placements: BattleshipPlacement[]) => void }) {
+export function FleetPlacement({
+  land,
+  onDone,
+}: {
+  land: boolean[];
+  onDone: (placements: BattleshipPlacement[]) => void;
+}) {
   const [slots, setSlots] = useState<Slots>(() => BATTLESHIP_FLEET.map(() => null));
   const [selected, setSelected] = useState<number | null>(0);
   /** Orientation of the selected ship, or of the next one when none is. */
@@ -61,10 +77,13 @@ export function FleetPlacement({ land, onDone }: { land: boolean[]; onDone: (pla
   const seaRef = useRef<HTMLDivElement>(null);
   const shakeTimer = useRef<ReturnType<typeof setTimeout>>(undefined);
   const stopListening = useRef<() => void>(undefined);
-  useEffect(() => () => {
-    stopListening.current?.();
-    clearTimeout(shakeTimer.current);
-  }, []);
+  useEffect(
+    () => () => {
+      stopListening.current?.();
+      clearTimeout(shakeTimer.current);
+    },
+    [],
+  );
 
   const placed = shipsOf(slots);
   const others = (index: number | null) => placed.filter((s) => s.index !== index);
@@ -197,7 +216,16 @@ export function FleetPlacement({ land, onDone }: { land: boolean[]; onDone: (pla
   function startDrag(e: ReactPointerEvent, index: number, grab: number) {
     if (!e.isPrimary || e.button !== 0) return;
     stopListening.current?.();
-    drag.current = { pointerId: e.pointerId, index, grab, vertical: slots[index]?.vertical ?? vertical, x: e.clientX, y: e.clientY, active: false, cell: null };
+    drag.current = {
+      pointerId: e.pointerId,
+      index,
+      grab,
+      vertical: slots[index]?.vertical ?? vertical,
+      x: e.clientX,
+      y: e.clientY,
+      active: false,
+      cell: null,
+    };
     // Other fingers on the screen don't move or drop the ship.
     const mine = (ev: PointerEvent) => ev.pointerId === e.pointerId;
     const move = (ev: PointerEvent) => mine(ev) && handlers.current.move(ev);
@@ -242,13 +270,16 @@ export function FleetPlacement({ land, onDone }: { land: boolean[]; onDone: (pla
       rotate(i);
       return;
     }
-    const step = ({ ArrowUp: [-1, 0], ArrowDown: [1, 0], ArrowLeft: [0, -1], ArrowRight: [0, 1] } as Record<string, number[]>)[e.key];
+    const step = (
+      { ArrowUp: [-1, 0], ArrowDown: [1, 0], ArrowLeft: [0, -1], ArrowRight: [0, 1] } as Record<string, number[]>
+    )[e.key];
     if (!step) return;
     e.preventDefault();
     const p = slots[i]!;
     const row = Math.floor(p.cell / N) + step[0];
     const col = (p.cell % N) + step[1];
-    const cells = col < 0 || col >= N || row < 0 ? null : battleshipShipCells(row * N + col, BATTLESHIP_FLEET[i], p.vertical);
+    const cells =
+      col < 0 || col >= N || row < 0 ? null : battleshipShipCells(row * N + col, BATTLESHIP_FLEET[i], p.vertical);
     if (!battleshipFits(land, others(i), cells)) {
       refuse(i);
       return;
@@ -276,7 +307,8 @@ export function FleetPlacement({ land, onDone }: { land: boolean[]; onDone: (pla
   // Footprint under the dragged ship, or under the pointer for the selected one.
   let preview: { cells: number[]; ok: boolean } | null = null;
   if (dragging) {
-    const cells = dragging.cell === null ? null : cellsFor(dragging.index, dragging.cell, dragging.vertical, dragging.grab);
+    const cells =
+      dragging.cell === null ? null : cellsFor(dragging.index, dragging.cell, dragging.vertical, dragging.grab);
     if (cells) preview = { cells, ok: battleshipFits(land, others(dragging.index), cells) };
   } else if (hover !== null && selected !== null && !placed.some((s) => s.cells.includes(hover))) {
     const cells = cellsFor(selected, hover, vertical);
@@ -284,7 +316,11 @@ export function FleetPlacement({ land, onDone }: { land: boolean[]; onDone: (pla
   }
   const complete = slots.every((p) => p !== null);
   const mark = (i: number) =>
-    [dragging?.index === i ? 'lifted' : '', shake === i ? 'shake' : '', selected === i && !dragging ? 'selected' : ''].join(' ');
+    [
+      dragging?.index === i ? 'lifted' : '',
+      shake === i ? 'shake' : '',
+      selected === i && !dragging ? 'selected' : '',
+    ].join(' ');
   const ghostSize = dragging ? BATTLESHIP_FLEET[dragging.index] : 0;
 
   return (
@@ -338,14 +374,23 @@ export function FleetPlacement({ land, onDone }: { land: boolean[]; onDone: (pla
           <Eraser size={16} /> {t`Svuota`}
         </button>
       </div>
-      <button className="btn primary with-icon" disabled={!complete} onClick={() => onDone(slots as BattleshipPlacement[])}>
+      <button
+        className="btn primary with-icon"
+        disabled={!complete}
+        onClick={() => onDone(slots as BattleshipPlacement[])}
+      >
         <Check size={16} /> {t`Conferma la flotta`}
       </button>
       {/* The ship follows the pointer while it is off the sea. */}
       {dragging && dragging.cell === null && (
         <span
           className="bs-drag-ghost"
-          style={{ left: dragging.x, top: dragging.y, width: (dragging.vertical ? 1 : ghostSize) * 26, height: (dragging.vertical ? ghostSize : 1) * 26 }}
+          style={{
+            left: dragging.x,
+            top: dragging.y,
+            width: (dragging.vertical ? 1 : ghostSize) * 26,
+            height: (dragging.vertical ? ghostSize : 1) * 26,
+          }}
           aria-hidden
         >
           <ShipShape index={dragging.index} size={ghostSize} vertical={dragging.vertical} />

@@ -60,8 +60,8 @@ export function DamaRules() {
           <p>
             <Trans>
               Le <b>pedine</b> si muovono di una casella in diagonale, <b>solo in avanti</b>. Si catturano i pezzi
-              avversari saltandoli: il pezzo da prendere deve essere vicino in diagonale, con la casella dopo libera.
-              Se dopo il salto si può prendere ancora, si continua nella stessa mossa (presa multipla).
+              avversari saltandoli: il pezzo da prendere deve essere vicino in diagonale, con la casella dopo libera. Se
+              dopo il salto si può prendere ancora, si continua nella stessa mossa (presa multipla).
             </Trans>
           </p>
           <RulesExample caption={t`La pedina avanza in diagonale; poi salta quella rossa e la cattura.`}>

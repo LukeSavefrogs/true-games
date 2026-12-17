@@ -20,15 +20,35 @@ function lines(count: number) {
 
 describe('domino layout', () => {
   it('lays a straight row while there is room', () => {
-    const tiles = layLine({ center: [6, 6], left: [[6, 2]], right: [[6, 3], [3, 1]] }, 8);
-    expect(tiles.map((t) => t.values)).toEqual([[2, 6], [6, 6], [6, 3], [3, 1]]);
+    const tiles = layLine(
+      {
+        center: [6, 6],
+        left: [[6, 2]],
+        right: [
+          [6, 3],
+          [3, 1],
+        ],
+      },
+      8,
+    );
+    expect(tiles.map((t) => t.values)).toEqual([
+      [2, 6],
+      [6, 6],
+      [6, 3],
+      [3, 1],
+    ]);
     expect(tiles[1]).toMatchObject({ vertical: true, x: -0.5 });
     expect(tiles[2]).toMatchObject({ vertical: false, x: 0.5, y: -0.5 });
     expect(tiles[0]).toMatchObject({ x: -2.5 });
   });
 
   it('turns the corner at the edge', () => {
-    const right: [number, number][] = [[1, 2], [2, 3], [3, 4], [4, 5]];
+    const right: [number, number][] = [
+      [1, 2],
+      [2, 3],
+      [3, 4],
+      [4, 5],
+    ];
     const tiles = layLine({ center: [0, 1], left: [], right }, 5);
     // 0-1 ends at 1, 1-2 at 3, 2-3 at 5: the 3-4 turns down.
     expect(tiles[3]).toMatchObject({ vertical: true, x: 4, y: 0.5, values: [3, 4] });
@@ -41,7 +61,8 @@ describe('domino layout', () => {
         const tiles = layLine(s, half);
         expect(tiles).toHaveLength(1 + s.left.length + s.right.length);
         for (let i = 0; i < tiles.length; i++) {
-          for (let j = i + 1; j < tiles.length; j++) expect(overlap(tiles[i], tiles[j]), `${half}: ${i}/${j}`).toBe(false);
+          for (let j = i + 1; j < tiles.length; j++)
+            expect(overlap(tiles[i], tiles[j]), `${half}: ${i}/${j}`).toBe(false);
         }
       }
     }

@@ -30,7 +30,8 @@ export const duelGrid = (v: SudokuDuelView): SudokuGrid => ({ ...v, over: v.winn
 export const gridLocked = (g: SudokuGrid, cell: number) => g.values[cell] !== 0 && !g.wrong[cell];
 
 /** How many times a number is placed right on the grid (9 = all done). */
-export const gridPlaced = (g: SudokuGrid, digit: number) => g.values.reduce((n, v, c) => n + (v === digit && !g.wrong[c] ? 1 : 0), 0);
+export const gridPlaced = (g: SudokuGrid, digit: number) =>
+  g.values.reduce((n, v, c) => n + (v === digit && !g.wrong[c] ? 1 : 0), 0);
 
 interface Props {
   grid: SudokuGrid;
@@ -70,7 +71,12 @@ export function SudokuBoard({ grid, selected, onSelect, shake, glow, flash, me }
     (el.children[selected] as HTMLElement | undefined)?.focus();
   }, [selected]);
   return (
-    <div ref={board} className={`sudoku-board${grid.over ? ' over' : ''}`} role="group" aria-label={t`Griglia del Sudoku`}>
+    <div
+      ref={board}
+      className={`sudoku-board${grid.over ? ' over' : ''}`}
+      role="group"
+      aria-label={t`Griglia del Sudoku`}
+    >
       {grid.values.map((v, c) => {
         const classes = ['sudoku-cell'];
         if (sudokuCol(c) % 3 === 2 && sudokuCol(c) < 8) classes.push('edge-r');
@@ -83,7 +89,12 @@ export function SudokuBoard({ grid, selected, onSelect, shake, glow, flash, me }
         if (flash?.includes(c)) classes.push('flash');
         if (selected !== null) {
           if (c === selected) classes.push('selected');
-          else if (sudokuRow(c) === sudokuRow(selected) || sudokuCol(c) === sudokuCol(selected) || sudokuBox(c) === sudokuBox(selected)) classes.push('peer');
+          else if (
+            sudokuRow(c) === sudokuRow(selected) ||
+            sudokuCol(c) === sudokuCol(selected) ||
+            sudokuBox(c) === sudokuBox(selected)
+          )
+            classes.push('peer');
           if (focus && v === focus && c !== selected) classes.push('same');
         }
         if (c === shake) classes.push('shake');

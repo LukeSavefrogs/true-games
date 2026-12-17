@@ -145,7 +145,10 @@ export function hangmanEnds(word: string): string[] {
 const solved = (word: string, guessed: string[]) => lettersOf(word).every((l) => guessed.includes(l));
 
 /** Validates a word typed by a player: its normalized form, or an error. */
-export function hangmanCheckWord(raw: string, showEnds: boolean): { ok: true; word: string } | { ok: false; error: string } {
+export function hangmanCheckWord(
+  raw: string,
+  showEnds: boolean,
+): { ok: true; word: string } | { ok: false; error: string } {
   const word = raw.trim().replace(/\s+/g, ' ').replace(/[’`]/g, "'").toUpperCase();
   if ([...word].some((ch) => ch !== ' ' && ch !== "'" && ch !== '-' && hangmanLetter(ch) === null)) {
     return { ok: false, error: msg('Usa solo lettere, spazi e apostrofi') };

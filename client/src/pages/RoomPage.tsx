@@ -55,7 +55,23 @@ export function RoomPage() {
 function Room({ code, name, changeName }: { code: string; name: string; changeName?: () => void }) {
   const navigate = useNavigate();
   const account = useAccount();
-  const { room, me, error, notFound, connected, stalled, updating, reactions, start, rematch, sendMove, streamMove, setOptions, react, pick } = useRoom(code, name);
+  const {
+    room,
+    me,
+    error,
+    notFound,
+    connected,
+    stalled,
+    updating,
+    reactions,
+    start,
+    rematch,
+    sendMove,
+    streamMove,
+    setOptions,
+    react,
+    pick,
+  } = useRoom(code, name);
   const [copied, setCopied] = useState(false);
   const playing = !!me && room?.status === 'playing' && room.players.some((p) => p.id === me);
   // Kept while you look at other pages, to come back here; dropped once you
@@ -109,8 +125,14 @@ function Room({ code, name, changeName }: { code: string; name: string; changeNa
         title={error}
         message={notFound ? t`Il codice potrebbe essere sbagliato, o la partita è già finita.` : undefined}
       >
-        <button className="btn primary" onClick={exit}>{room ? t`Torna indietro` : t`Vai ai giochi`}</button>
-        {notFound ? <OtherCode /> : changeName && <button className="btn" onClick={changeName}>{t`Cambia nome`}</button>}
+        <button className="btn primary" onClick={exit}>
+          {room ? t`Torna indietro` : t`Vai ai giochi`}
+        </button>
+        {notFound ? (
+          <OtherCode />
+        ) : (
+          changeName && <button className="btn" onClick={changeName}>{t`Cambia nome`}</button>
+        )}
       </ErrorState>
     );
   }
@@ -142,7 +164,8 @@ function Room({ code, name, changeName }: { code: string; name: string; changeNa
   // Accounts can call their friends in, while there are free seats.
   const canInvite = !!account && room.status !== 'playing' && room.players.length < room.maxPlayers;
   // Seats of the computer (e.g. Burraco in pairs) aren't players of the room.
-  const playerName = (id: string) => [...room.players, ...room.gone].find((p) => p.id === id)?.name ?? (/^cpu\d+$/.test(id) ? t`Computer` : '?');
+  const playerName = (id: string) =>
+    [...room.players, ...room.gone].find((p) => p.id === id)?.name ?? (/^cpu\d+$/.test(id) ? t`Computer` : '?');
 
   let end: ReactNode = null;
   if (room.result && ended) {
@@ -151,9 +174,14 @@ function Room({ code, name, changeName }: { code: string; name: string; changeNa
     const earned = pts === undefined ? '' : plural(pts, { one: '+# punto', other: '+# punti' });
     const outcome = w.length === 0 ? 'draw' : w.includes(me) ? 'win' : 'loss';
     const detail =
-      outcome !== 'loss' ? earned : (
+      outcome !== 'loss' ? (
+        earned
+      ) : (
         <>
-          {plural(w.length, { one: `Ha vinto ${ph({ names: listNames(w.map(playerName)) })}`, other: `Hanno vinto ${ph({ names: listNames(w.map(playerName)) })}` })}
+          {plural(w.length, {
+            one: `Ha vinto ${ph({ names: listNames(w.map(playerName)) })}`,
+            other: `Hanno vinto ${ph({ names: listNames(w.map(playerName)) })}`,
+          })}
           {pts ? ` · ${earned}` : ''}
         </>
       );
@@ -226,7 +254,9 @@ function Room({ code, name, changeName }: { code: string; name: string; changeNa
             <PlayerTitle id={p.title} />
             {p.id === me && ` (${t`tu`})`}
             {p.id === room.hostId && <Crown size={14} className="crown" aria-label={t`Host`} />}
-            {room.teams && <span className={`team-tag team-${room.teams[i]}`}>{t`Squadra ${ph({ n: room.teams[i] + 1 })}`}</span>}
+            {room.teams && (
+              <span className={`team-tag team-${room.teams[i]}`}>{t`Squadra ${ph({ n: room.teams[i] + 1 })}`}</span>
+            )}
             {reactions[p.id] && (!muted || p.id === me) && (
               <ReactionBubble key={reactions[p.id].key} reaction={reactions[p.id].reaction} />
             )}
@@ -274,7 +304,9 @@ function Room({ code, name, changeName }: { code: string; name: string; changeNa
             )
           ) : (
             <p>
-              <Trans>Condividi il codice <b>{code}</b> per invitare qualcuno.</Trans>
+              <Trans>
+                Condividi il codice <b>{code}</b> per invitare qualcuno.
+              </Trans>
             </p>
           )}
         </div>
@@ -284,7 +316,12 @@ function Room({ code, name, changeName }: { code: string; name: string; changeNa
         // The table keeps the names of who left after the game.
         // Offline or stalling, moves are dropped: the board says so and takes no taps.
         <div className={offline ? 'room-game offline' : 'room-game'} inert={offline}>
-          <game.Online room={room.gone.length ? { ...room, players: [...room.players, ...room.gone] } : room} me={me} sendMove={sendMove} streamMove={streamMove} />
+          <game.Online
+            room={room.gone.length ? { ...room, players: [...room.players, ...room.gone] } : room}
+            me={me}
+            sendMove={sendMove}
+            streamMove={streamMove}
+          />
         </div>
       )}
 

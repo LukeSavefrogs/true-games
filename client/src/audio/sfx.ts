@@ -3,9 +3,9 @@ import { getAudioSettings } from './settings';
 
 /** URL of every file in assets/sounds, by name (e.g. `card-1`). */
 const FILES = Object.fromEntries(
-  Object.entries(import.meta.glob<string>('../assets/sounds/*.mp3', { eager: true, query: '?url', import: 'default' })).map(
-    ([path, url]) => [path.slice(path.lastIndexOf('/') + 1, -4), url],
-  ),
+  Object.entries(
+    import.meta.glob<string>('../assets/sounds/*.mp3', { eager: true, query: '?url', import: 'default' }),
+  ).map(([path, url]) => [path.slice(path.lastIndexOf('/') + 1, -4), url]),
 );
 const files = (...names: string[]) => names.map((n) => FILES[n]);
 
@@ -105,7 +105,8 @@ export function playSound(name: SoundName, delayMs = 0, volume = 1) {
   const src = e.ctx.createBufferSource();
   src.buffer = buffer;
   // Repeated sounds: a slightly different pitch every time, so they don't sound mechanical.
-  if (name === 'card' || name === 'step' || name === 'puck' || name === 'eat') src.playbackRate.value = 0.92 + Math.random() * 0.16;
+  if (name === 'card' || name === 'step' || name === 'puck' || name === 'eat')
+    src.playbackRate.value = 0.92 + Math.random() * 0.16;
   const gain = e.ctx.createGain();
   gain.gain.value = Math.min(1, Math.max(0, volume));
   src.connect(gain).connect(e.sfx);

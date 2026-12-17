@@ -68,7 +68,17 @@ export function SkinSample({ skin }: { skin: SnakeSkinId }) {
   );
 }
 
-function Modal({ open, title, onClose, children }: { open: (d: HTMLDialogElement | null) => void; title: string; onClose: () => void; children: ReactNode }) {
+function Modal({
+  open,
+  title,
+  onClose,
+  children,
+}: {
+  open: (d: HTMLDialogElement | null) => void;
+  title: string;
+  onClose: () => void;
+  children: ReactNode;
+}) {
   return (
     <dialog
       ref={open}

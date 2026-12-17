@@ -44,19 +44,23 @@ export const SCARTINO_OPTIONS: readonly GameOption[] = [
   {
     id: 'stacking',
     label: msg('Accumulo'),
-    description: msg('Rispondi a un Pesca 2 con un Pesca 2 e a un +4 con un +4: chi non risponde pesca il totale e salta il turno.'),
+    description: msg(
+      'Rispondi a un Pesca 2 con un Pesca 2 e a un +4 con un +4: chi non risponde pesca il totale e salta il turno.',
+    ),
     default: false,
   },
   {
     id: 'twinCard',
     label: msg('Carta gemella'),
-    description: msg('Chi ha una carta identica a quella appena scartata può giocarla subito, anche fuori turno: il gioco riprende da lui.'),
+    description: msg(
+      'Chi ha una carta identica a quella appena scartata può giocarla subito, anche fuori turno: il gioco riprende da lui.',
+    ),
     default: false,
   },
   {
     id: 'specialFinish',
     label: msg('Chiusura speciale'),
-    description: msg("Puoi chiudere la partita anche con una carta speciale, non solo con un numero."),
+    description: msg('Puoi chiudere la partita anche con una carta speciale, non solo con un numero.'),
     default: false,
   },
 ];
@@ -207,7 +211,14 @@ function giveTurn(s: ScartinoState, from: number, next: number) {
 }
 
 /** Discards `card` from `me`'s hand and applies its effect (mutates `s`). */
-function discard(s: ScartinoState, me: number, cardId: number, color: number | undefined, call: boolean, twin: boolean) {
+function discard(
+  s: ScartinoState,
+  me: number,
+  cardId: number,
+  color: number | undefined,
+  call: boolean,
+  twin: boolean,
+) {
   const hand = s.hands[me];
   const card = hand.find((c) => c.id === cardId)!;
   s.hands[me] = hand.filter((c) => c !== card);
@@ -352,7 +363,7 @@ export const scartino: TurnBasedGame<ScartinoState, ScartinoMove> = {
       case 'twin': {
         if (!s.rules.twinCard) return fail(msg('La carta gemella non è attiva'));
         if (s.twinFrom === null) return fail(msg('Troppo tardi per la carta gemella'));
-        if (s.twinFrom === me) return fail(msg("Hai appena scartato tu"));
+        if (s.twinFrom === me) return fail(msg('Hai appena scartato tu'));
         const card = hand.find((c) => c.id === m.card);
         if (!card) return fail(msg('Non hai questa carta'));
         if (!sameCard(card, top(s))) return fail(msg('La carta non è identica a quella scartata'));
@@ -385,7 +396,9 @@ export const scartino: TurnBasedGame<ScartinoState, ScartinoMove> = {
         if (!card) return fail(msg('Non hai questa carta'));
         if (s.drawn !== null && card.id !== s.drawn) return fail(msg('Puoi giocare solo la carta pescata'));
         if (!canPlayNow(s, card, top(s))) {
-          return fail(s.pending > 0 ? msg('Rispondi con la stessa carta o pesca') : msg('Questa carta non si può scartare'));
+          return fail(
+            s.pending > 0 ? msg('Rispondi con la stessa carta o pesca') : msg('Questa carta non si può scartare'),
+          );
         }
         if (!canFinishWith(s, hand, card)) return fail(msg("L'ultima carta deve essere un numero"));
         const r = discardExtras(card, m);

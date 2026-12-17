@@ -9,80 +9,224 @@
   --dama-wood: light-dark(#cfa775, #8f6b45);
 }
 
-.dama-setup { width: min(94vw, 460px); }
-.dama-players { align-items: center; }
-.dama-players > span { gap: 0.35rem; }
-.dama-count { color: var(--muted); font-weight: 600; }
-.dama-notice { min-height: 1.4em; margin: 0; color: var(--muted); font-weight: 600; text-align: center; }
+.dama-setup {
+  width: min(94vw, 460px);
+}
+.dama-players {
+  align-items: center;
+}
+.dama-players > span {
+  gap: 0.35rem;
+}
+.dama-count {
+  color: var(--muted);
+  font-weight: 600;
+}
+.dama-notice {
+  min-height: 1.4em;
+  margin: 0;
+  color: var(--muted);
+  font-weight: 600;
+  text-align: center;
+}
 
 .dama-offer {
-  display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 0.5rem;
-  padding: 0.45rem 0.8rem; border-radius: 12px; font-weight: 600;
-  background: color-mix(in srgb, var(--lavender) 30%, var(--card)); border: 1px solid var(--line);
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  padding: 0.45rem 0.8rem;
+  border-radius: 12px;
+  font-weight: 600;
+  background: color-mix(in srgb, var(--lavender) 30%, var(--card));
+  border: 1px solid var(--line);
 }
-.dama-draw { margin-top: 0.25rem; }
+.dama-draw {
+  margin-top: 0.25rem;
+}
 
 .dama-frame {
-  width: min(94vw, max(520px, var(--board-max) - 6rem)); padding: clamp(6px, 2vw, 12px);
-  background: var(--dama-wood); border-radius: 14px;
-  box-shadow: inset 0 0 0 2px color-mix(in srgb, black 12%, transparent), 0 6px 18px rgb(0 0 0 / 0.12);
+  width: min(94vw, max(520px, var(--board-max) - 6rem));
+  padding: clamp(6px, 2vw, 12px);
+  background: var(--dama-wood);
+  border-radius: 14px;
+  box-shadow:
+    inset 0 0 0 2px color-mix(in srgb, black 12%, transparent),
+    0 6px 18px rgb(0 0 0 / 0.12);
 }
 .dama-board {
-  display: grid; grid-template-columns: repeat(8, 1fr); aspect-ratio: 1;
-  border-radius: 6px; overflow: hidden; box-shadow: 0 0 0 1px rgb(0 0 0 / 0.15);
+  display: grid;
+  grid-template-columns: repeat(8, 1fr);
+  aspect-ratio: 1;
+  border-radius: 6px;
+  overflow: hidden;
+  box-shadow: 0 0 0 1px rgb(0 0 0 / 0.15);
 }
-.dama-cell { position: relative; aspect-ratio: 1; padding: 0; border: none; border-radius: 0; display: grid; place-items: center; }
-.dama-cell.light { background: var(--dama-light); }
-.dama-cell.dark { background: var(--dama-dark); cursor: default; }
-.dama-cell.dark:disabled { opacity: 1; }
-.dama-cell.movable { cursor: pointer; }
-.dama-cell.last { background: color-mix(in srgb, var(--dama-dark) 75%, var(--lavender)); }
-.dama-cell.selected, .dama-cell.hop { background: color-mix(in srgb, var(--dama-dark) 45%, var(--lavender)); }
-.dama-cell.target { cursor: pointer; }
+.dama-cell {
+  position: relative;
+  aspect-ratio: 1;
+  padding: 0;
+  border: none;
+  border-radius: 0;
+  display: grid;
+  place-items: center;
+}
+.dama-cell.light {
+  background: var(--dama-light);
+}
+.dama-cell.dark {
+  background: var(--dama-dark);
+  cursor: default;
+}
+.dama-cell.dark:disabled {
+  opacity: 1;
+}
+.dama-cell.movable {
+  cursor: pointer;
+}
+.dama-cell.last {
+  background: color-mix(in srgb, var(--dama-dark) 75%, var(--lavender));
+}
+.dama-cell.selected,
+.dama-cell.hop {
+  background: color-mix(in srgb, var(--dama-dark) 45%, var(--lavender));
+}
+.dama-cell.target {
+  cursor: pointer;
+}
 .dama-cell.target::after {
-  content: ''; width: 34%; aspect-ratio: 1; border-radius: 50%;
+  content: "";
+  width: 34%;
+  aspect-ratio: 1;
+  border-radius: 50%;
   background: color-mix(in srgb, var(--turn-color, var(--lavender)) 80%, white);
   box-shadow: 0 0 0 3px rgb(255 255 255 / 0.5);
 }
-.dama-cell.forced .dama-piece { box-shadow: 0 0 0 3px var(--accent), var(--piece-shadow); }
-.dama-cell:focus-visible { outline: 3px solid var(--ink); outline-offset: -3px; z-index: 1; }
+.dama-cell.forced .dama-piece {
+  box-shadow:
+    0 0 0 3px var(--accent),
+    var(--piece-shadow);
+}
+.dama-cell:focus-visible {
+  outline: 3px solid var(--ink);
+  outline-offset: -3px;
+  z-index: 1;
+}
 
 .dama-piece {
   --piece-shadow: inset 0 -3px 0 var(--edge), inset 0 0 0 2px var(--edge), 0 2px 3px rgb(0 0 0 / 0.25);
-  display: inline-grid; place-items: center; flex: none; border-radius: 50%;
+  display: inline-grid;
+  place-items: center;
+  flex: none;
+  border-radius: 50%;
   background: radial-gradient(circle at 50% 42%, color-mix(in srgb, var(--face) 85%, white) 0 45%, var(--face) 47%);
   box-shadow: var(--piece-shadow);
   transition: transform 0.15s;
 }
-.dama-cell .dama-piece { width: 78%; height: 78%; }
-.dama-p0 { --face: var(--dama-0); --edge: var(--dama-0-edge); color: #8a6a2d; }
-.dama-p1 { --face: var(--dama-1); --edge: var(--dama-1-edge); color: #fff7ef; }
-.dama-piece.king svg { width: 55%; height: 55%; }
-.dama-piece.king { --piece-shadow: inset 0 -3px 0 var(--edge), inset 0 0 0 2px var(--edge), 0 3px 0 var(--edge), 0 5px 5px rgb(0 0 0 / 0.25); }
-.dama-cell.selected .dama-piece { transform: scale(1.08) translateY(-2px); }
-.dama-piece.doomed { opacity: 0.45; }
+.dama-cell .dama-piece {
+  width: 78%;
+  height: 78%;
+}
+.dama-p0 {
+  --face: var(--dama-0);
+  --edge: var(--dama-0-edge);
+  color: #8a6a2d;
+}
+.dama-p1 {
+  --face: var(--dama-1);
+  --edge: var(--dama-1-edge);
+  color: #fff7ef;
+}
+.dama-piece.king svg {
+  width: 55%;
+  height: 55%;
+}
+.dama-piece.king {
+  --piece-shadow:
+    inset 0 -3px 0 var(--edge), inset 0 0 0 2px var(--edge), 0 3px 0 var(--edge), 0 5px 5px rgb(0 0 0 / 0.25);
+}
+.dama-cell.selected .dama-piece {
+  transform: scale(1.08) translateY(-2px);
+}
+.dama-piece.doomed {
+  opacity: 0.45;
+}
 
 /* The piece that just moved slides from its start cell; the captured ones fade. */
-.dama-piece.arrived { animation: dama-slide 0.28s ease-out; }
-.dama-piece.crowned svg { animation: dama-crown 0.5s 0.25s ease-out backwards; }
-.dama-piece.gone { position: absolute; inset: 0; margin: auto; animation: dama-gone 0.45s 0.15s ease-in forwards; pointer-events: none; }
-@keyframes dama-slide { from { transform: translate(calc(var(--dx) * 128%), calc(var(--dy) * 128%)); } }
-@keyframes dama-crown { from { transform: scale(0) rotate(-30deg); } }
-@keyframes dama-gone { to { opacity: 0; transform: scale(0.6); } }
+.dama-piece.arrived {
+  animation: dama-slide 0.28s ease-out;
+}
+.dama-piece.crowned svg {
+  animation: dama-crown 0.5s 0.25s ease-out backwards;
+}
+.dama-piece.gone {
+  position: absolute;
+  inset: 0;
+  margin: auto;
+  animation: dama-gone 0.45s 0.15s ease-in forwards;
+  pointer-events: none;
+}
+@keyframes dama-slide {
+  from {
+    transform: translate(calc(var(--dx) * 128%), calc(var(--dy) * 128%));
+  }
+}
+@keyframes dama-crown {
+  from {
+    transform: scale(0) rotate(-30deg);
+  }
+}
+@keyframes dama-gone {
+  to {
+    opacity: 0;
+    transform: scale(0.6);
+  }
+}
 
 @media (prefers-reduced-motion: reduce) {
-  .dama-piece.arrived, .dama-piece.crowned svg { animation: none; }
-  .dama-piece.gone { animation-duration: 0.01s; animation-delay: 0s; }
+  .dama-piece.arrived,
+  .dama-piece.crowned svg {
+    animation: none;
+  }
+  .dama-piece.gone {
+    animation-duration: 0.01s;
+    animation-delay: 0s;
+  }
 }
 
 /* Rules */
 .rules-dama {
-  display: grid; grid-template-columns: repeat(var(--cols), 18px); padding: 3px;
-  border-radius: 5px; background: var(--dama-wood);
+  display: grid;
+  grid-template-columns: repeat(var(--cols), 18px);
+  padding: 3px;
+  border-radius: 5px;
+  background: var(--dama-wood);
 }
-.rules-dama span { width: 18px; height: 18px; display: grid; place-items: center; background: var(--dama-light); }
-.rules-dama span.dark { background: var(--dama-dark); }
-.rules-dama span.to { background: color-mix(in srgb, var(--dama-dark) 45%, var(--lavender)); }
-.rules-dama .dama-piece { width: 14px; height: 14px; --piece-shadow: inset 0 -2px 0 var(--edge), inset 0 0 0 1px var(--edge); }
-.rules-dama .dama-piece.king svg { width: 9px; height: 9px; }
-.rules-dama .dama-piece.gone { position: static; opacity: 0.35; animation: none; }
+.rules-dama span {
+  width: 18px;
+  height: 18px;
+  display: grid;
+  place-items: center;
+  background: var(--dama-light);
+}
+.rules-dama span.dark {
+  background: var(--dama-dark);
+}
+.rules-dama span.to {
+  background: color-mix(in srgb, var(--dama-dark) 45%, var(--lavender));
+}
+.rules-dama .dama-piece {
+  width: 14px;
+  height: 14px;
+  --piece-shadow: inset 0 -2px 0 var(--edge), inset 0 0 0 1px var(--edge);
+}
+.rules-dama .dama-piece.king svg {
+  width: 9px;
+  height: 9px;
+}
+.rules-dama .dama-piece.gone {
+  position: static;
+  opacity: 0.35;
+  animation: none;
+}

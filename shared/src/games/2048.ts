@@ -148,7 +148,12 @@ export function g2048Move(state: G2048State, dir: G2048Dir): { state: G2048State
   return { state: next, step: { slides: moved.slides, merged: moved.merged, spawned: at } };
 }
 
-const isTile = (v: unknown) => v === 0 || (Number.isInteger(v) && (v as number) >= 2 && (v as number) <= G2048_MAX_TILE && ((v as number) & ((v as number) - 1)) === 0);
+const isTile = (v: unknown) =>
+  v === 0 ||
+  (Number.isInteger(v) &&
+    (v as number) >= 2 &&
+    (v as number) <= G2048_MAX_TILE &&
+    ((v as number) & ((v as number) - 1)) === 0);
 
 /** The state, if it's one a game can be in (e.g. read back from the device); null otherwise. */
 export function g2048Check(raw: unknown): G2048State | null {

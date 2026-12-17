@@ -118,7 +118,12 @@ export function SnakeLocal() {
           <p className="hint">{t`Velocità`}</p>
           <div className="segmented" role="group" aria-label={t`Velocità`}>
             {SNAKE_SPEEDS.map((s) => (
-              <button key={s} className={s === speed ? 'active' : ''} aria-pressed={s === speed} onClick={() => setSpeed(s)}>
+              <button
+                key={s}
+                className={s === speed ? 'active' : ''}
+                aria-pressed={s === speed}
+                onClick={() => setSpeed(s)}
+              >
                 {tr(SPEED_NAMES[s])}
               </button>
             ))}
@@ -132,10 +137,7 @@ export function SnakeLocal() {
           <p className="hint">{t`Comandi`}</p>
           <ControlsSwitch value={controls} onChange={changeControls} />
           <SnakeCollection stats={stats} skin={skin} onSkin={changeSkin} />
-          <button
-            className="btn primary"
-            onClick={() => setPlaying(true)}
-          >
+          <button className="btn primary" onClick={() => setPlaying(true)}>
             {t`Inizia`}
           </button>
         </div>
@@ -253,7 +255,7 @@ function SnakeGame({ speed, record: initialRecord, controls, skin, onControls, o
       const dir = KEYS[e.key.length === 1 ? e.key.toLowerCase() : e.key];
       if (!isSnakeDir(dir) || e.ctrlKey || e.metaKey || e.altKey || dialogOpen()) return;
       e.preventDefault();
-        turn(dir);
+      turn(dir);
     };
     window.addEventListener('keydown', onKey);
     return () => window.removeEventListener('keydown', onKey);
@@ -395,7 +397,7 @@ function PadButton({ dir, label, onTurn }: { dir: SnakeDir; label: string; onTur
       // On press, not on release: a turn must be quick.
       onPointerDown={(e) => {
         e.preventDefault();
-            onTurn(dir);
+        onTurn(dir);
       }}
       // Keyboard (Enter or Space on the button).
       onClick={(e) => e.detail === 0 && onTurn(dir)}

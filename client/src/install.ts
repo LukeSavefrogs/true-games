@@ -51,7 +51,8 @@ let offer: InstallOffer = null;
 const listeners = new Set<() => void>();
 
 function update() {
-  const next: InstallOffer = standalone() || dismissedRecently() ? null : deferred ? 'prompt' : canAddToHomeScreen() ? 'ios' : null;
+  const next: InstallOffer =
+    standalone() || dismissedRecently() ? null : deferred ? 'prompt' : canAddToHomeScreen() ? 'ios' : null;
   if (next === offer) return;
   offer = next;
   for (const l of listeners) l();

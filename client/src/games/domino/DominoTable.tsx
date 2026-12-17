@@ -33,7 +33,12 @@ export const sideColor = (side: number) => COLORS[side % COLORS.length];
 
 /** Name of a side: the player, or the two partners. */
 export function sideName(view: DominoView, name: (seat: number) => string, side: number) {
-  return listNames(view.players.map((_, i) => i).filter((i) => dominoSide(view, i) === side).map(name));
+  return listNames(
+    view.players
+      .map((_, i) => i)
+      .filter((i) => dominoSide(view, i) === side)
+      .map(name),
+  );
 }
 
 interface Props {
@@ -102,7 +107,8 @@ export function DominoTable({ view, name, canPlay: canMove, onMove, clock = 0 }:
   const tiles = layLine(view, half);
   const ghosts: { end: DominoEnd; place: Placed; tile: DominoTile | null }[] = [];
   if (canPlay && picked) {
-    for (const end of dominoTileEnds(view, picked)) ghosts.push({ end, place: ghostAt(view, half, picked, end, ends), tile: picked });
+    for (const end of dominoTileEnds(view, picked))
+      ghosts.push({ end, place: ghostAt(view, half, picked, end, ends), tile: picked });
   } else if (canPlay && ends) {
     for (const end of ['left', 'right'] as const) {
       const value = end === 'left' ? ends[0] : ends[1];
@@ -148,7 +154,9 @@ export function DominoTable({ view, name, canPlay: canMove, onMove, clock = 0 }:
             style={{ ['--side' as string]: sideColor(dominoSide(view, seat)) }}
           >
             <span className="dm-seat-name">{name(seat)}</span>
-            {view.pairs && me !== null && dominoSide(view, me) === dominoSide(view, seat) && <span className="dm-partner muted">{t`compagno`}</span>}
+            {view.pairs && me !== null && dominoSide(view, me) === dominoSide(view, seat) && (
+              <span className="dm-partner muted">{t`compagno`}</span>
+            )}
             <span className="dm-backs" aria-label={t`${ph({ n: view.handCounts[seat] })} tessere`}>
               {Array.from({ length: view.handCounts[seat] }, (_, i) => (
                 <TileBack key={i} />
@@ -197,7 +205,13 @@ export function DominoTable({ view, name, canPlay: canMove, onMove, clock = 0 }:
               ))}
               {ghosts.map((g) =>
                 g.tile ? (
-                  <g key={g.end} className="dm-ghost" role="button" aria-label={g.end === 'left' ? t`Attacca a sinistra` : t`Attacca a destra`} onClick={() => play(g.tile!, g.end)}>
+                  <g
+                    key={g.end}
+                    className="dm-ghost"
+                    role="button"
+                    aria-label={g.end === 'left' ? t`Attacca a sinistra` : t`Attacca a destra`}
+                    onClick={() => play(g.tile!, g.end)}
+                  >
                     <TileShape {...g.place} />
                   </g>
                 ) : (
@@ -220,7 +234,10 @@ export function DominoTable({ view, name, canPlay: canMove, onMove, clock = 0 }:
       <LastMove view={view} name={name} />
 
       {me !== null && (
-        <div className={`dm-me ${me === turnSeat ? 'active' : ''}`} style={{ ['--side' as string]: sideColor(dominoSide(view, me)) }}>
+        <div
+          className={`dm-me ${me === turnSeat ? 'active' : ''}`}
+          style={{ ['--side' as string]: sideColor(dominoSide(view, me)) }}
+        >
           <span className="dm-seat-name">
             {name(me)}
             {view.pairs && <span className="muted"> · {t`in coppia con ${ph({ name: name((me + 2) % 4) })}`}</span>}
@@ -264,12 +281,24 @@ function LastMove({ view, name }: { view: DominoView; name: (seat: number) => st
   const passed = view.passed.map(name);
   let text: string;
   const mine = view.turn === view.seat;
-  if (!last && view.round > 1) text = mine ? t`Nuova mano: inizi tu.` : t`Nuova mano: inizia ${ph({ name: name(view.turn) })}.`;
-  else if (!last) text = mine ? t`Inizi tu, che hai la tessera più alta.` : t`Inizia ${ph({ name: name(view.turn) })}, che ha la tessera più alta.`;
-  else if (last.kind === 'draw') text = last.seat === view.seat ? t`Hai pescato dal pozzo.` : t`${ph({ name: name(last.seat) })} pesca dal pozzo.`;
-  else text = last.seat === view.seat ? t`Hai giocato il ${ph({ tile: tileName(last.tile!) })}.` : t`${ph({ name: name(last.seat) })} gioca il ${ph({ tile: tileName(last.tile!) })}.`;
+  if (!last && view.round > 1)
+    text = mine ? t`Nuova mano: inizi tu.` : t`Nuova mano: inizia ${ph({ name: name(view.turn) })}.`;
+  else if (!last)
+    text = mine
+      ? t`Inizi tu, che hai la tessera più alta.`
+      : t`Inizia ${ph({ name: name(view.turn) })}, che ha la tessera più alta.`;
+  else if (last.kind === 'draw')
+    text = last.seat === view.seat ? t`Hai pescato dal pozzo.` : t`${ph({ name: name(last.seat) })} pesca dal pozzo.`;
+  else
+    text =
+      last.seat === view.seat
+        ? t`Hai giocato il ${ph({ tile: tileName(last.tile!) })}.`
+        : t`${ph({ name: name(last.seat) })} gioca il ${ph({ tile: tileName(last.tile!) })}.`;
   return (
-    <p className="dm-last" key={`${view.round}|${view.stockCount}|${view.left.length}|${view.right.length}|${view.turn}`}>
+    <p
+      className="dm-last"
+      key={`${view.round}|${view.stockCount}|${view.left.length}|${view.right.length}|${view.turn}`}
+    >
       {text}
       {last?.auto && <span className="muted"> {t`(tempo scaduto)`}</span>}
       {passed.length > 0 && <span className="dm-passed"> {t`Passa: ${ph({ names: listNames(passed) })}.`}</span>}
@@ -299,13 +328,25 @@ export function useSummary(summary: DominoSummary | null, showCurrent: boolean, 
   };
 }
 
-export function SummaryDialog({ view, name, onClose }: { view: DominoView; name: (seat: number) => string; onClose: () => void }) {
+export function SummaryDialog({
+  view,
+  name,
+  onClose,
+}: {
+  view: DominoView;
+  name: (seat: number) => string;
+  onClose: () => void;
+}) {
   const s = view.summary!;
   const done = view.winners !== null;
   const sides = Array.from({ length: dominoSideCount(view) }, (_, i) => i);
   let headline: string;
   if (s.kind === 'domino') headline = t`Domino! ${ph({ name: name(s.seat!) })} ha finito le tessere.`;
-  else headline = s.side === null ? t`Chiusura: nessuno può giocare e i pallini sono pari.` : t`Chiusura: nessuno può giocare, vince chi ha meno pallini.`;
+  else
+    headline =
+      s.side === null
+        ? t`Chiusura: nessuno può giocare e i pallini sono pari.`
+        : t`Chiusura: nessuno può giocare, vince chi ha meno pallini.`;
   return (
     <div className="dm-overlay" role="dialog" aria-modal aria-label={t`Fine mano ${ph({ round: s.round })}`}>
       <div className="card dm-summary stack">

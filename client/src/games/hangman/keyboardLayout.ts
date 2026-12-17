@@ -1,22 +1,19 @@
-import { HANGMAN_ALPHABET } from "@veroplay/shared";
-import { useSyncExternalStore } from "react";
+import { HANGMAN_ALPHABET } from '@veroplay/shared';
+import { useSyncExternalStore } from 'react';
 
 /** How the on-screen letters are laid out: in alphabetical order, or like a QWERTY keyboard. */
-export type KeyboardLayout = "abc" | "qwerty";
+export type KeyboardLayout = 'abc' | 'qwerty';
 
 /** QWERTY rows, top to bottom. */
-export const QWERTY_ROWS = ["QWERTYUIOP", "ASDFGHJKL", "ZXCVBNM"].map((row) =>
-  row.split(""),
-);
+export const QWERTY_ROWS = ['QWERTYUIOP', 'ASDFGHJKL', 'ZXCVBNM'].map((row) => row.split(''));
 
 /** The letters in each layout, row by row (the alphabet is one row that wraps). */
 export const layoutRows = (layout: KeyboardLayout): string[][] =>
-  layout === "qwerty" ? QWERTY_ROWS : [HANGMAN_ALPHABET];
+  layout === 'qwerty' ? QWERTY_ROWS : [HANGMAN_ALPHABET];
 
-const KEY = "veroplay:hangman-keyboard";
+const KEY = 'veroplay:hangman-keyboard';
 
-export const parseLayout = (raw: string | null): KeyboardLayout =>
-  raw === "qwerty" ? "qwerty" : "abc";
+export const parseLayout = (raw: string | null): KeyboardLayout => (raw === 'qwerty' ? 'qwerty' : 'abc');
 
 let current: KeyboardLayout | null = null;
 const listeners = new Set<() => void>();
@@ -27,7 +24,7 @@ export function getKeyboardLayout(): KeyboardLayout {
     current = parseLayout(localStorage.getItem(KEY));
   } catch {
     // No storage: the alphabetical layout.
-    current = "abc";
+    current = 'abc';
   }
   return current;
 }

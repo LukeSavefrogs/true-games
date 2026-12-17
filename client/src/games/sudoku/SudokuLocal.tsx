@@ -49,7 +49,9 @@ type Records = Partial<Record<SudokuLevel, number>>;
 function readRecords(): Records {
   try {
     const raw = JSON.parse(localStorage.getItem(RECORDS_KEY) ?? '{}') as Record<string, unknown>;
-    return Object.fromEntries(Object.entries(raw).filter(([k, v]) => isSudokuLevel(k) && typeof v === 'number' && v > 0));
+    return Object.fromEntries(
+      Object.entries(raw).filter(([k, v]) => isSudokuLevel(k) && typeof v === 'number' && v > 0),
+    );
   } catch {
     return {};
   }
@@ -93,14 +95,20 @@ export function SudokuLocal() {
         <h2>{t`Partita in solitaria`}</h2>
         {saved && (
           <button className="btn sudoku-resume" onClick={() => setGame(saved)}>
-            <Play size={18} /> {t`Continua la partita`} · {tr(LEVEL_NAMES[saved.state.level])} · {formatTime(saved.seconds)}
+            <Play size={18} /> {t`Continua la partita`} · {tr(LEVEL_NAMES[saved.state.level])} ·{' '}
+            {formatTime(saved.seconds)}
           </button>
         )}
         {saved && <p className="hint">{t`Se giochi a un altro gioco, la partita in sospeso finisce come persa.`}</p>}
         <p className="hint">{t`Difficoltà`}</p>
         <div className="segmented" role="group" aria-label={t`Difficoltà`}>
           {SUDOKU_LEVELS.map((l) => (
-            <button key={l} className={l === level ? 'active' : ''} aria-pressed={l === level} onClick={() => setLevel(l)}>
+            <button
+              key={l}
+              className={l === level ? 'active' : ''}
+              aria-pressed={l === level}
+              onClick={() => setLevel(l)}
+            >
               {tr(LEVEL_NAMES[l])}
             </button>
           ))}
@@ -249,7 +257,12 @@ function SudokuGame({ level, resume, onChange }: GameProps) {
       if (e.ctrlKey || e.metaKey || e.altKey || dialogOpen() || !latest.current.state) return;
       const digit = /^(?:Digit|Numpad)([1-9])$/.exec(e.code)?.[1];
       const cell = latest.current.selected;
-      const moves: Record<string, [number, number]> = { ArrowUp: [-1, 0], ArrowDown: [1, 0], ArrowLeft: [0, -1], ArrowRight: [0, 1] };
+      const moves: Record<string, [number, number]> = {
+        ArrowUp: [-1, 0],
+        ArrowDown: [1, 0],
+        ArrowLeft: [0, -1],
+        ArrowRight: [0, 1],
+      };
       if (digit) input(Number(digit));
       else if (e.key === 'Backspace' || e.key === 'Delete' || e.code === 'Digit0' || e.code === 'Numpad0') erase();
       else if (e.key.toLowerCase() === 'n') setPencil((p) => !p);
@@ -289,7 +302,10 @@ function SudokuGame({ level, resume, onChange }: GameProps) {
       <div className="card sudoku-bar">
         <span className="sudoku-level">{tr(LEVEL_NAMES[level])}</span>
         <span className={`with-icon sudoku-mistakes${state.mistakes ? ' some' : ''}`} title={t`Errori`}>
-          <X size={16} aria-hidden /> {t`Errori`}: <b>{state.mistakes}/{max}</b>
+          <X size={16} aria-hidden /> {t`Errori`}:{' '}
+          <b>
+            {state.mistakes}/{max}
+          </b>
         </span>
         <span className="with-icon sudoku-time" title={t`Tempo`}>
           <Timer size={16} aria-hidden /> <b>{formatTime(seconds)}</b>
@@ -329,7 +345,12 @@ function SudokuGame({ level, resume, onChange }: GameProps) {
           <Eraser size={22} aria-hidden />
           <span>{t`Cancella`}</span>
         </button>
-        <button className={`sudoku-tool${pencil ? ' on' : ''}`} aria-pressed={pencil} onClick={() => setPencil(!pencil)} disabled={!!state.over}>
+        <button
+          className={`sudoku-tool${pencil ? ' on' : ''}`}
+          aria-pressed={pencil}
+          onClick={() => setPencil(!pencil)}
+          disabled={!!state.over}
+        >
           <Pencil size={22} aria-hidden />
           <span>{t`Matita`}</span>
           <small className="sudoku-badge">{pencil ? t`ON` : t`OFF`}</small>
@@ -338,7 +359,11 @@ function SudokuGame({ level, resume, onChange }: GameProps) {
           className={`sudoku-tool${state.hints ? ' charged' : ''}`}
           onClick={hint}
           disabled={!canHint}
-          title={state.hints ? t`Rivela il numero della casella selezionata` : t`Completa un riquadro 3×3 per sbloccare un aiuto`}
+          title={
+            state.hints
+              ? t`Rivela il numero della casella selezionata`
+              : t`Completa un riquadro 3×3 per sbloccare un aiuto`
+          }
         >
           <Lightbulb size={22} aria-hidden />
           <span>{t`Aiuto`}</span>
@@ -352,7 +377,12 @@ function SudokuGame({ level, resume, onChange }: GameProps) {
         {[1, 2, 3, 4, 5, 6, 7, 8, 9].map((d) => {
           const left = 9 - sudokuPlaced(state, d);
           return (
-            <button key={d} onClick={() => input(d)} disabled={!!state.over || left === 0} aria-label={pencil ? t`Appunto ${d}` : String(d)}>
+            <button
+              key={d}
+              onClick={() => input(d)}
+              disabled={!!state.over || left === 0}
+              aria-label={pencil ? t`Appunto ${d}` : String(d)}
+            >
               {d}
               <small aria-hidden>{left || ''}</small>
             </button>
@@ -364,8 +394,11 @@ function SudokuGame({ level, resume, onChange }: GameProps) {
         {state.over
           ? t`1 giocatore · Punti solo con le missioni`
           : state.hints
-          ? plural(state.hints, { one: '# aiuto disponibile: seleziona una casella e premi Aiuto', other: '# aiuti disponibili: seleziona una casella e premi Aiuto' })
-          : t`Completa un riquadro 3×3 per sbloccare un aiuto · Punti solo con le missioni`}
+            ? plural(state.hints, {
+                one: '# aiuto disponibile: seleziona una casella e premi Aiuto',
+                other: '# aiuti disponibili: seleziona una casella e premi Aiuto',
+              })
+            : t`Completa un riquadro 3×3 per sbloccare un aiuto · Punti solo con le missioni`}
       </p>
     </div>
   );

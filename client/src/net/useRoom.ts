@@ -115,5 +115,21 @@ export function useRoom(code: string, name: string) {
     void request((s) => s.emitWithAck('room:react', { reaction }));
   }, []);
 
-  return { room, me, error, notFound, connected, stalled, updating, reactions, start, rematch, sendMove, streamMove, setOptions, react, pick };
+  return {
+    room,
+    me,
+    error,
+    notFound,
+    connected,
+    stalled,
+    updating,
+    reactions,
+    start,
+    rematch,
+    sendMove,
+    streamMove,
+    setOptions,
+    react,
+    pick,
+  };
 }

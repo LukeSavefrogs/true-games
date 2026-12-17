@@ -16,9 +16,7 @@ export default defineConfig({
     // A Chromium already on the machine (e.g. a different Playwright version).
     launchOptions: process.env.PW_CHROMIUM_PATH ? { executablePath: process.env.PW_CHROMIUM_PATH } : {},
   },
-  projects: [
-    { name: 'phone', use: { ...devices['Pixel 7'] } },
-  ],
+  projects: [{ name: 'phone', use: { ...devices['Pixel 7'] } }],
   webServer: {
     command: 'node tests/e2e/server.mjs',
     url: `http://localhost:${PORT}/health`,

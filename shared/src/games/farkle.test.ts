@@ -18,7 +18,11 @@ function rigRolls(...rolls: number[][]) {
   vi.spyOn(Math, 'random').mockImplementation(() => (values[i++ % values.length] - 1) / 6 + 0.01);
 }
 
-const setup = (n = 2, options = {}) => farkle.setup(Array.from({ length: n }, (_, i) => `p${i}`), options);
+const setup = (n = 2, options = {}) =>
+  farkle.setup(
+    Array.from({ length: n }, (_, i) => `p${i}`),
+    options,
+  );
 
 function play(s: FarkleState, move: unknown): FarkleState {
   const player = farkle.currentPlayer(s)!;
@@ -65,7 +69,8 @@ describe('farkle scoring', () => {
   });
 
   it('labels the options with the right numbers', () => {
-    const label = (id: string, value: string) => FARKLE_OPTIONS.find((o) => o.id === id)!.choices!.find((c) => c.value === value)!.label;
+    const label = (id: string, value: string) =>
+      FARKLE_OPTIONS.find((o) => o.id === id)!.choices!.find((c) => c.value === value)!.label;
     const it = (n: number) => String(n).replace(/\B(?=(\d{3})+$)/g, '.');
     expect(label('mode', 'quick')).toContain(`${it(FARKLE_MODES.quick.target)} punti`);
     expect(label('mode', 'classic')).toContain(`${it(FARKLE_MODES.classic.target)} punti`);
@@ -122,7 +127,9 @@ describe('farkle turns', () => {
     const s = play(setup(2, { mode: 'classic' }), { type: 'roll' });
     expect(s.target).toBe(10000);
     expect(farkle.checkMove(s, { type: 'keep', picks: [0], then: 'bank' }, 'p0').ok).toBe(false);
-    expect(farkle.checkMove({ ...s, banked: [600, 0] }, { type: 'keep', picks: [0], then: 'bank' }, 'p0').ok).toBe(true);
+    expect(farkle.checkMove({ ...s, banked: [600, 0] }, { type: 'keep', picks: [0], then: 'bank' }, 'p0').ok).toBe(
+      true,
+    );
   });
 
   it('gives everyone else one last turn after the target is reached', () => {

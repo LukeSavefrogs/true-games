@@ -14,6 +14,8 @@ e questo progetto segue il [Versionamento Semantico](https://semver.org/lang/it/
 - **Giochi di carte e Domino**: attese più brevi tra un turno e l'altro.
   Puoi giocare mezzo secondo dopo che tocca a te, e il computer muove
   circa un secondo dopo che l'ultima carta è arrivata.
+- **Impiccato**: 100 parole per categoria in ogni lingua, invece di 48,
+  così le stesse parole tornano meno spesso.
 
 ## [0.7.1] - 2026-12-17
 

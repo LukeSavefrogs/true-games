@@ -14,6 +14,8 @@ y este proyecto sigue el [Versionado Semántico](https://semver.org/lang/es/spec
 - **Juegos de cartas y Dominó**: esperas más cortas entre turnos. Puedes
   jugar medio segundo después de que te toque, y el ordenador mueve
   más o menos un segundo después de que llegue la última carta.
+- **Ahorcado**: 100 palabras por categoría en cada idioma, en lugar de
+  48, así las mismas palabras se repiten menos.
 
 ## [0.7.1] - 2026-12-17
 

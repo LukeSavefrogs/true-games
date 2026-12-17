@@ -30,7 +30,10 @@ async function load(lang: Lang): Promise<I18n> {
   return setupI18n({ locale: lang, messages: { [lang]: messages } });
 }
 
-const i18ns = () => (catalogs ??= Promise.all(LANGS.map(load)).then((l) => Object.fromEntries(LANGS.map((lang, i) => [lang, l[i]])) as Record<Lang, I18n>));
+const i18ns = () =>
+  (catalogs ??= Promise.all(LANGS.map(load)).then(
+    (l) => Object.fromEntries(LANGS.map((lang, i) => [lang, l[i]])) as Record<Lang, I18n>,
+  ));
 
 /** Translates an Italian text into `lang`, falling back to Italian. */
 export async function translate(lang: Lang | null, text: string, values?: MsgParams): Promise<string> {

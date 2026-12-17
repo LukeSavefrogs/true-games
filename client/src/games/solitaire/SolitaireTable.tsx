@@ -11,7 +11,14 @@ import {
   type SolPile,
 } from '@veroplay/shared';
 import { Flag, RotateCcw, Undo2, WandSparkles } from 'lucide-react';
-import { useEffect, useRef, useState, type CSSProperties, type PointerEvent as ReactPointerEvent, type ReactNode } from 'react';
+import {
+  useEffect,
+  useRef,
+  useState,
+  type CSSProperties,
+  type PointerEvent as ReactPointerEvent,
+  type ReactNode,
+} from 'react';
 import { playSound } from '../../audio';
 import { TimerChip, useCountdown } from '../../components/TimerChip';
 import { CardBack, CardFace, SUITS } from './SolitaireCard';
@@ -86,12 +93,21 @@ export function SolitaireTable({ view, name, tagYou = false, disabled, onMove, t
         {racers.map((i) => {
           const p = view.progress[i];
           return (
-            <div key={i} className={`sol-racer ${i === me && view.me >= 0 ? 'you' : ''} ${view.winners?.includes(i) ? 'won' : ''}`}>
+            <div
+              key={i}
+              className={`sol-racer ${i === me && view.me >= 0 ? 'you' : ''} ${view.winners?.includes(i) ? 'won' : ''}`}
+            >
               <span className="sol-racer-name">
                 {label(i)}
                 {p.stuck && <Flag size={14} aria-label={t`Senza mosse`} />}
               </span>
-              <span className="sol-bar" role="progressbar" aria-valuemin={0} aria-valuemax={SOL_CARDS} aria-valuenow={p.foundations}>
+              <span
+                className="sol-bar"
+                role="progressbar"
+                aria-valuemin={0}
+                aria-valuemax={SOL_CARDS}
+                aria-valuenow={p.foundations}
+              >
                 <span style={{ width: `${(p.foundations / SOL_CARDS) * 100}%` }} />
               </span>
               <span className="sol-racer-stats">
@@ -104,11 +120,21 @@ export function SolitaireTable({ view, name, tagYou = false, disabled, onMove, t
       {extra}
       <p className="status with-icon sol-status">
         {view.draw === 1 ? t`Pescata: 1 carta` : t`Pescata: 3 carte`}
-        <TimerChip seconds={timeLeft} label={view.minutes !== null ? t`Tempo rimasto` : t`Tempo per completare le scale`} />
+        <TimerChip
+          seconds={timeLeft}
+          label={view.minutes !== null ? t`Tempo rimasto` : t`Tempo per completare le scale`}
+        />
       </p>
 
       {view.board ? (
-        <SolitaireBoard view={view} board={view.board} name={name} disabled={disabled} onMove={onMove} actions={actions} />
+        <SolitaireBoard
+          view={view}
+          board={view.board}
+          name={name}
+          disabled={disabled}
+          onMove={onMove}
+          actions={actions}
+        />
       ) : (
         <p className="sol-notice">{t`Le carte dei giocatori restano nascoste a chi guarda: segui la gara dalle barre.`}</p>
       )}
@@ -129,7 +155,9 @@ interface BoardProps {
 function SolitaireBoard({ view, board: b, name, disabled, onMove, actions }: BoardProps) {
   const [picked, setPicked] = useState<Pick | null>(null);
   const [drag, setDrag] = useState<Drag | null>(null);
-  const press = useRef<(Pick & { x: number; y: number; id: number; offX: number; offY: number; moved: boolean }) | null>(null);
+  const press = useRef<
+    (Pick & { x: number; y: number; id: number; offX: number; offY: number; moved: boolean }) | null
+  >(null);
   const lastTap = useRef<{ key: string; at: number } | null>(null);
   const over = view.winners !== null;
   const locked = disabled || over;
@@ -191,7 +219,15 @@ function SolitaireBoard({ view, board: b, name, disabled, onMove, actions }: Boa
     e.stopPropagation();
     const r = e.currentTarget.getBoundingClientRect();
     e.currentTarget.setPointerCapture(e.pointerId);
-    press.current = { ...p, x: e.clientX, y: e.clientY, id: e.pointerId, offX: e.clientX - r.left, offY: e.clientY - r.top, moved: false };
+    press.current = {
+      ...p,
+      x: e.clientX,
+      y: e.clientY,
+      id: e.pointerId,
+      offX: e.clientX - r.left,
+      offY: e.clientY - r.top,
+      moved: false,
+    };
   }
 
   function move(e: ReactPointerEvent<HTMLElement>) {
@@ -199,7 +235,15 @@ function SolitaireBoard({ view, board: b, name, disabled, onMove, actions }: Boa
     if (!p || p.id !== e.pointerId) return;
     if (!p.moved && Math.hypot(e.clientX - p.x, e.clientY - p.y) < DRAG_SLOP) return;
     p.moved = true;
-    setDrag({ from: p.from, count: p.count, cards: cardsOf(b, p), x: e.clientX, y: e.clientY, offX: p.offX, offY: p.offY });
+    setDrag({
+      from: p.from,
+      count: p.count,
+      cards: cardsOf(b, p),
+      x: e.clientX,
+      y: e.clientY,
+      offX: p.offX,
+      offY: p.offY,
+    });
   }
 
   // Taps are handled on pointerup: a double tap may come as a single click on touch screens.
@@ -241,7 +285,8 @@ function SolitaireBoard({ view, board: b, name, disabled, onMove, actions }: Boa
   let notice: string | null = null;
   if (!over && view.me >= 0) {
     if (view.stuck) notice = t`Hai detto di non avere più mosse: se ne trovi una, giocala pure.`;
-    else if (view.progress[other]?.stuck) notice = t`${ph({ name: name(view.players[other]) })} non ha più mosse: continua a giocare!`;
+    else if (view.progress[other]?.stuck)
+      notice = t`${ph({ name: name(view.players[other]) })} non ha più mosse: continua a giocare!`;
   }
 
   return (
@@ -254,7 +299,9 @@ function SolitaireBoard({ view, board: b, name, disabled, onMove, actions }: Boa
             data-pile="s"
             onClick={() => send({ type: 'draw' })}
             disabled={locked || (b.stock.length === 0 && b.waste.length === 0)}
-            aria-label={b.stock.length > 0 ? t`Pesca dal mazzo (${ph({ n: b.stock.length })} carte)` : t`Rigira gli scarti`}
+            aria-label={
+              b.stock.length > 0 ? t`Pesca dal mazzo (${ph({ n: b.stock.length })} carte)` : t`Rigira gli scarti`
+            }
           >
             {b.stock.length > 0 ? <CardBack /> : <RotateCcw className="sol-recycle" aria-hidden />}
             {b.stock.length > 0 && <span className="sol-count">{b.stock.length}</span>}
@@ -276,7 +323,12 @@ function SolitaireBoard({ view, board: b, name, disabled, onMove, actions }: Boa
           {b.foundations.map((n, suit) => {
             const pile = `f${suit}`;
             return (
-              <div key={suit} className="sol-slot sol-foundation" data-pile={pile} onClick={() => n === 0 && tapPile(pile)}>
+              <div
+                key={suit}
+                className="sol-slot sol-foundation"
+                data-pile={pile}
+                onClick={() => n === 0 && tapPile(pile)}
+              >
                 {n > 1 && <CardFace card={suit * 13 + n - 2} />}
                 {n > 0 ? (
                   <CardFace

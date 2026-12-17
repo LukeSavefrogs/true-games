@@ -16,8 +16,7 @@ const STEP_MS = 120;
  */
 export function useSteppedTokens(target: number[][]) {
   const [shown, setShown] = useState(target);
-  const sameShape =
-    shown.length === target.length && shown.every((row, i) => row.length === target[i].length);
+  const sameShape = shown.length === target.length && shown.every((row, i) => row.length === target[i].length);
   const pending = sameShape && shown.some((row, i) => row.some((p, j) => p !== target[i][j]));
 
   useEffect(() => {
@@ -93,11 +92,17 @@ export function LudoBoard({ state, tokens, movable, onToken }: Props) {
           return (
             <g key={sq} className={startOf !== null ? `c${startOf}` : ''}>
               <rect
-                x={c + 0.04} y={r + 0.04} width="0.92" height="0.92" rx="0.12"
+                x={c + 0.04}
+                y={r + 0.04}
+                width="0.92"
+                height="0.92"
+                rx="0.12"
                 className={startOf !== null ? 'ludo-cell colored' : 'ludo-cell'}
               />
               {ludoIsSafe(sq) && (
-                <text x={c + 0.5} y={r + 0.56} className="ludo-star">★</text>
+                <text x={c + 0.5} y={r + 0.56} className="ludo-star">
+                  ★
+                </text>
               )}
             </g>
           );
@@ -105,14 +110,30 @@ export function LudoBoard({ state, tokens, movable, onToken }: Props) {
         {HOME_COLUMN.map((cells, color) => (
           <g key={color} className={`c${color}`}>
             {cells.map(([r, c], i) => (
-              <rect key={i} x={c + 0.04} y={r + 0.04} width="0.92" height="0.92" rx="0.12" className="ludo-cell colored" />
+              <rect
+                key={i}
+                x={c + 0.04}
+                y={r + 0.04}
+                width="0.92"
+                height="0.92"
+                rx="0.12"
+                className="ludo-cell colored"
+              />
             ))}
           </g>
         ))}
-        <g className="c0"><polygon points="6,6 7.5,7.5 6,9" className="ludo-finish" /></g>
-        <g className="c1"><polygon points="6,6 7.5,7.5 9,6" className="ludo-finish" /></g>
-        <g className="c2"><polygon points="9,6 7.5,7.5 9,9" className="ludo-finish" /></g>
-        <g className="c3"><polygon points="6,9 7.5,7.5 9,9" className="ludo-finish" /></g>
+        <g className="c0">
+          <polygon points="6,6 7.5,7.5 6,9" className="ludo-finish" />
+        </g>
+        <g className="c1">
+          <polygon points="6,6 7.5,7.5 9,6" className="ludo-finish" />
+        </g>
+        <g className="c2">
+          <polygon points="9,6 7.5,7.5 9,9" className="ludo-finish" />
+        </g>
+        <g className="c3">
+          <polygon points="6,9 7.5,7.5 9,9" className="ludo-finish" />
+        </g>
         <g className={`c${turnColor}`}>
           <circle cx="7.5" cy="7.5" r="0.35" className="ludo-turn-dot" />
         </g>

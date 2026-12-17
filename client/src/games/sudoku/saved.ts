@@ -11,7 +11,8 @@ export interface Saved {
 /** 81 whole numbers from 0 to `max`. */
 const isGrid = (v: unknown, max: number): v is number[] =>
   Array.isArray(v) && v.length === 81 && v.every((n) => Number.isInteger(n) && n >= 0 && n <= max);
-const isCount = (n: unknown, max: number): n is number => Number.isInteger(n) && (n as number) >= 0 && (n as number) < max;
+const isCount = (n: unknown, max: number): n is number =>
+  Number.isInteger(n) && (n as number) >= 0 && (n as number) < max;
 
 /** The saved game, if it's still a game that can be played (it may be old or edited by hand). */
 export function readSaved(): Saved | null {
@@ -22,7 +23,8 @@ export function readSaved(): Saved | null {
     if (!isGrid(s.givens, 9) || !isGrid(s.solution, 9) || !isGrid(s.values, 9) || !isGrid(s.notes, 1022)) return null;
     if (s.solution.some((d) => d === 0) || s.givens.some((d, i) => d !== 0 && d !== s.solution[i])) return null;
     if (s.values.some((d, i) => s.givens[i] !== 0 && d !== s.givens[i])) return null;
-    if (!Array.isArray(s.boxesDone) || s.boxesDone.length !== 9 || !s.boxesDone.every((b) => typeof b === 'boolean')) return null;
+    if (!Array.isArray(s.boxesDone) || s.boxesDone.length !== 9 || !s.boxesDone.every((b) => typeof b === 'boolean'))
+      return null;
     if (!isCount(s.mistakes, SUDOKU_MAX_MISTAKES[s.level]) || !isCount(s.hints, 10)) return null;
     return { state: s, seconds: Math.max(0, Math.floor(Number(raw.seconds) || 0)) };
   } catch {

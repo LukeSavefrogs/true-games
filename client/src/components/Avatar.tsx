@@ -92,7 +92,17 @@ export function Avatar({ id, name, size = 32, frame, className = '' }: Props) {
   );
 }
 
-function Picture({ id, name, size, className }: { id: string | null | undefined; name: string; size: number; className: string }) {
+function Picture({
+  id,
+  name,
+  size,
+  className,
+}: {
+  id: string | null | undefined;
+  name: string;
+  size: number;
+  className: string;
+}) {
   const def = getAvatar(id);
   const look = def ? LOOKS[def.id] : undefined;
   const style = {
@@ -100,7 +110,12 @@ function Picture({ id, name, size, className }: { id: string | null | undefined;
     ...(look && { background: look.tint }),
   } as CSSProperties;
   return (
-    <span className={`avatar ${className}`} style={style} role="img" aria-label={def ? t`Avatar ${ph({ name: tr(def.name) })}` : name}>
+    <span
+      className={`avatar ${className}`}
+      style={style}
+      role="img"
+      aria-label={def ? t`Avatar ${ph({ name: tr(def.name) })}` : name}
+    >
       {look ? (
         <look.drawing width={Math.round(size * 0.68)} height={Math.round(size * 0.68)} aria-hidden />
       ) : (

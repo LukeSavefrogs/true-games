@@ -9,10 +9,17 @@ function Item({ text }: { text: string }) {
   return (
     <li>
       {parseInline(text).map((part, i) =>
-        'code' in part ? <code key={i}>{part.code}</code>
-        : 'bold' in part ? <b key={i}>{part.bold}</b>
-        : 'link' in part ? <a key={i} href={part.href} target="_blank" rel="noreferrer">{part.link}</a>
-        : part.text,
+        'code' in part ? (
+          <code key={i}>{part.code}</code>
+        ) : 'bold' in part ? (
+          <b key={i}>{part.bold}</b>
+        ) : 'link' in part ? (
+          <a key={i} href={part.href} target="_blank" rel="noreferrer">
+            {part.link}
+          </a>
+        ) : (
+          part.text
+        ),
       )}
     </li>
   );
@@ -56,12 +63,18 @@ export function ChangelogPage() {
         releases.map((release) => (
           <section key={release.version ?? 'next'} className="card changelog-release">
             <h2>{release.version ? t`Versione ${release.version}` : t`Ultime novità`}</h2>
-            {release.date && <time className="muted" dateTime={release.date}>{formatDate(release.date)}</time>}
+            {release.date && (
+              <time className="muted" dateTime={release.date}>
+                {formatDate(release.date)}
+              </time>
+            )}
             {release.sections.map((section) => (
               <div key={section.title}>
                 <h3>{section.title}</h3>
                 <ul>
-                  {section.items.map((item, i) => <Item key={i} text={item} />)}
+                  {section.items.map((item, i) => (
+                    <Item key={i} text={item} />
+                  ))}
                 </ul>
               </div>
             ))}

@@ -194,7 +194,8 @@ export function CardMotion({ trigger, reset, from, to, extra, className = '', ch
       const f = s.el.dataset.from ?? (moved ? from?.(key) : null);
       const source = typeof f === 'string' ? { spot: f } : f;
       const r = spot(source?.spot);
-      if (r) launch(s.el, s, at(r, s.h, 0.2), pose(s, s.w), (source!.delay ?? 0) + arrivals++ * FLIGHT.arrivalStaggerMs);
+      if (r)
+        launch(s.el, s, at(r, s.h, 0.2), pose(s, s.w), (source!.delay ?? 0) + arrivals++ * FLIGHT.arrivalStaggerMs);
     });
 
     let exits = 0;
@@ -263,7 +264,7 @@ export function CardMotion({ trigger, reset, from, to, extra, className = '', ch
         { duration: FLIGHT.durationMs, delay, easing: FLIGHT.easing, fill: 'both' },
       );
       if (real) real.style.visibility = 'hidden';
-      const group = real && s.zone ? groups.get(s.zone) ?? { flying: 0, landed: [] } : null;
+      const group = real && s.zone ? (groups.get(s.zone) ?? { flying: 0, landed: [] }) : null;
       if (group && s.zone) {
         group.flying++;
         groups.set(s.zone, group);

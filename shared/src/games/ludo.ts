@@ -40,8 +40,7 @@ export type LudoMove = { type: 'roll' } | { type: 'move'; token: number };
 const COLOR_SETS: Record<number, number[]> = { 2: [0, 2], 3: [0, 1, 2], 4: [0, 1, 2, 3] };
 
 /** Absolute square on the shared track (0..51) for a token on the track. */
-export const ludoSquare = (color: number, progress: number) =>
-  (color * 13 + progress) % LUDO_TRACK_LEN;
+export const ludoSquare = (color: number, progress: number) => (color * 13 + progress) % LUDO_TRACK_LEN;
 
 /** Start squares are safe. */
 export const ludoIsSafe = (square: number) => square % 13 === 0;
@@ -184,13 +183,14 @@ export function ludoCpuMove(s: LudoState): LudoMove {
     if (!onTrack(progress)) return false;
     const sq = ludoSquare(s.colors[me], progress);
     if (ludoIsSafe(sq)) return false;
-    return s.tokens.some((toks, pl) =>
-      pl !== me &&
-      toks.some((p) => {
-        if (!onTrack(p)) return false;
-        const dist = (sq - ludoSquare(s.colors[pl], p) + LUDO_TRACK_LEN) % LUDO_TRACK_LEN;
-        return dist >= 1 && dist <= 6 && p + dist <= LUDO_LAST_TRACK;
-      }),
+    return s.tokens.some(
+      (toks, pl) =>
+        pl !== me &&
+        toks.some((p) => {
+          if (!onTrack(p)) return false;
+          const dist = (sq - ludoSquare(s.colors[pl], p) + LUDO_TRACK_LEN) % LUDO_TRACK_LEN;
+          return dist >= 1 && dist <= 6 && p + dist <= LUDO_LAST_TRACK;
+        }),
     );
   };
 

@@ -53,7 +53,10 @@ export function OcaRules() {
             <li>
               <Dices size={26} />
               <span>
-                <Trans>Per arrivare serve il numero <b>esatto</b>: i passi in più li fai all'indietro, rimbalzando dall'arrivo.</Trans>
+                <Trans>
+                  Per arrivare serve il numero <b>esatto</b>: i passi in più li fai all'indietro, rimbalzando
+                  dall'arrivo.
+                </Trans>
               </span>
             </li>
             <Tile icon={GooseIcon}>
@@ -67,25 +70,39 @@ export function OcaRules() {
               </Trans>
             </Tile>
             <Tile icon={BridgeIcon}>
-              <Trans><b>Ponte</b>: passi il fiume e vai avanti fino alla casella indicata.</Trans>
+              <Trans>
+                <b>Ponte</b>: passi il fiume e vai avanti fino alla casella indicata.
+              </Trans>
             </Tile>
             <Tile icon={ArrowIcon}>
-              <Trans><b>Avanti</b>: vai alla casella indicata dalla freccia.</Trans>
+              <Trans>
+                <b>Avanti</b>: vai alla casella indicata dalla freccia.
+              </Trans>
             </Tile>
             <Tile icon={BackIcon}>
-              <Trans><b>Indietro</b>: torni alla casella indicata dalla freccia.</Trans>
+              <Trans>
+                <b>Indietro</b>: torni alla casella indicata dalla freccia.
+              </Trans>
             </Tile>
             <Tile icon={MazeIcon}>
-              <Trans><b>Labirinto</b>: ti perdi e torni indietro.</Trans>
+              <Trans>
+                <b>Labirinto</b>: ti perdi e torni indietro.
+              </Trans>
             </Tile>
             <Tile icon={SkullIcon}>
-              <Trans><b>Scheletro</b>: ricominci dalla casella 1.</Trans>
+              <Trans>
+                <b>Scheletro</b>: ricominci dalla casella 1.
+              </Trans>
             </Tile>
             <Tile icon={InnIcon}>
-              <Trans><b>Locanda</b>: resti fermo 1 turno.</Trans>
+              <Trans>
+                <b>Locanda</b>: resti fermo 1 turno.
+              </Trans>
             </Tile>
             <Tile icon={PrisonIcon}>
-              <Trans><b>Prigione</b>: resti fermo 2 turni.</Trans>
+              <Trans>
+                <b>Prigione</b>: resti fermo 2 turni.
+              </Trans>
             </Tile>
             <Tile icon={WellIcon}>
               <Trans>
@@ -100,7 +117,9 @@ export function OcaRules() {
           <p>{t`Gli effetti valgono anche quando ci arrivi con un'oca o rimbalzando.`}</p>
         </>
       }
-      win={<p>{t`Vince chi arriva per primo esattamente sulla casella ${goal}. Non ci sono punti: conta solo arrivare.`}</p>}
+      win={
+        <p>{t`Vince chi arriva per primo esattamente sulla casella ${goal}. Non ci sono punti: conta solo arrivare.`}</p>
+      }
     />
   );
 }

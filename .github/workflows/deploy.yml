@@ -15,7 +15,7 @@ on:
       max_users_playing:
         description: Most players in an online game to deploy (empty = MAX_USERS_PLAYING variable, else 3)
         type: string
-        default: ''
+        default: ""
 
 permissions: {}
 

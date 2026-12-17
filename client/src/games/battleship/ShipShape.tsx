@@ -148,7 +148,8 @@ function Details({ kind, L }: { kind: Kind; L: number }) {
 export function ShipShape({ index, size, vertical = false }: { index: number; size: number; vertical?: boolean }) {
   const kind = KINDS[index] ?? 'destroyer';
   const L = size * 100;
-  const outline = kind === 'submarine' ? submarineHull(L) : hull(L, WIDTH[kind], kind === 'carrier' ? L * 0.12 : L * 0.24);
+  const outline =
+    kind === 'submarine' ? submarineHull(L) : hull(L, WIDTH[kind], kind === 'carrier' ? L * 0.12 : L * 0.24);
   return (
     <svg
       className="bs-ship-svg"

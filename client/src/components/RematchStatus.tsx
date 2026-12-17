@@ -20,10 +20,14 @@ export function RematchStatus({ room, me, blocked }: Props) {
   const others = room.players.filter((p) => p.id !== me && asked.has(p.id)).map((p) => p.name);
   let hint: string;
   if (blocked) hint = blocked;
-  else if (asked.has(me)) hint = t`Hai chiesto la rivincita: quando la chiedono tutti, si torna alla stanza per scegliere le regole. Tocca di nuovo per annullare.`;
+  else if (asked.has(me))
+    hint = t`Hai chiesto la rivincita: quando la chiedono tutti, si torna alla stanza per scegliere le regole. Tocca di nuovo per annullare.`;
   else if (others.length > 0) {
     const names = listNames(others);
-    hint = plural(others.length, { one: `${ph({ names })} vuole la rivincita!`, other: `${ph({ names })} vogliono la rivincita!` });
+    hint = plural(others.length, {
+      one: `${ph({ names })} vuole la rivincita!`,
+      other: `${ph({ names })} vogliono la rivincita!`,
+    });
   } else hint = t`Quando tutti chiedono la rivincita, si torna alla stanza per scegliere le regole.`;
   return (
     <div className="rematch-status">

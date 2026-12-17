@@ -140,7 +140,10 @@ function Ghost({ flight: f, onDone }: { flight: Flight; onDone: (id: number) => 
     const anim = ref.current!.animate(
       [
         { transform: `translate(${dx}px, ${dy}px) scale(${scale})` },
-        { transform: `translate(${dx / 2}px, ${dy / 2 - 24}px) scale(${(scale + 1) / 2 + 0.08}) rotate(-6deg)`, offset: 0.5 },
+        {
+          transform: `translate(${dx / 2}px, ${dy / 2 - 24}px) scale(${(scale + 1) / 2 + 0.08}) rotate(-6deg)`,
+          offset: 0.5,
+        },
         { transform: 'none' },
       ],
       { duration: f.duration, delay: f.delay, easing: FLIGHT.easing, fill: 'backwards' },
