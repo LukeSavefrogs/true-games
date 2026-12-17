@@ -32,6 +32,14 @@ e questo progetto segue il [Versionamento Semantico](https://semver.org/lang/it/
 - **Snake**: le svolte rispondono più in fretta, in circa 60 ms invece
   che fino a 190 ms.
 
+### Corretto
+
+- **Giochi di carte**: il tavolo, i mazzi e la tua mano restano fermi
+  quando cambiano i testi o arrivano le carte, anche in inglese e
+  spagnolo. Le carte che arrivano insieme non si sovrappongono più per
+  un attimo nel modo sbagliato.
+
+
 ## [0.7.1] - 2026-12-17
 
 ### Corretto

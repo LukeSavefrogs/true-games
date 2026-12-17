@@ -32,6 +32,13 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - **Snake**: turns respond faster, in about 60 ms instead of up to
   190 ms.
 
+### Fixed
+
+- **Card games**: the table, the piles and your hand stay still when the
+  texts change or cards fly in, also in English and Spanish. Cards that
+  land together no longer overlap the wrong way for a moment.
+
+
 ## [0.7.1] - 2026-12-17
 
 ### Fixed

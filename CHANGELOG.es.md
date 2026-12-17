@@ -32,6 +32,14 @@ y este proyecto sigue el [Versionado Semántico](https://semver.org/lang/es/spec
 - **Snake**: los giros responden más rápido, en unos 60 ms en lugar de
   hasta 190 ms.
 
+### Corregido
+
+- **Juegos de cartas**: la mesa, los mazos y tu mano se quedan quietos
+  cuando cambian los textos o llegan cartas, también en inglés y
+  español. Las cartas que llegan juntas ya no se superponen mal por
+  un momento.
+
+
 ## [0.7.1] - 2026-12-17
 
 ### Corregido
