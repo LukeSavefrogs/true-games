@@ -98,6 +98,8 @@ export const GAME_PACE: Record<GameId, { typicalSeconds: number; fastSeconds: nu
   solitaire: { typicalSeconds: 5 * 60, fastSeconds: 150 },
   sudoku: { typicalSeconds: 8 * 60, fastSeconds: 5 * 60 },
   burraco: { typicalSeconds: 25 * 60, fastSeconds: 15 * 60 },
+  // Always a minute (plus the countdown): any win is quick enough.
+  mole: { typicalSeconds: 70, fastSeconds: 65 },
 };
 
 /** Wins in one game to become its master. */

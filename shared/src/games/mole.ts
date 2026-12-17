@@ -1,8 +1,11 @@
 /*
- * Acchiappa la talpa (whack-a-mole): a single-player game, played only on the
- * device. Like Snake it isn't a `TurnBasedGame`: these pure rules run in the
- * client, driven by its clock (`moleAdvance`) and taps (`moleWhack`).
+ * Acchiappa la talpa (whack-a-mole): played alone on the device (the `mole*`
+ * rules, run in the client, driven by its clock with `moleAdvance` and by
+ * taps with `moleWhack`), or as a 1 vs 1 online duel on one shared meadow
+ * (`mole`, at the end), where each creature goes to whoever hits it first.
  */
+import type { GameOption, GameOptions, GameResult, MoveCheck, PlayerId, TurnBasedGame } from '../game';
+import { msg } from '../i18n';
 import { randomInt, type Rng } from '../random';
 
 /** Holes in the meadow, 3 × 3. */
@@ -225,3 +228,244 @@ export function moleWhack(state: MoleState, hole: number) {
 
 /** Most points a second can give (used to reject impossible results). */
 export const MOLE_MAX_POINTS_PER_SECOND = 30;
+
+/* ------------------------------------------------------------------ */
+/* Online duel: one meadow, two players, a minute.                     */
+/* ------------------------------------------------------------------ */
+
+export type MoleDifficulty = Exclude<MoleLevel, 'lives'>;
+const isDifficulty = (v: unknown): v is MoleDifficulty => v === 'easy' || v === 'medium' || v === 'hard';
+
+export const MOLE_OPTIONS: readonly GameOption[] = [
+  {
+    id: 'level',
+    label: msg('Difficoltà'),
+    default: 'medium',
+    choices: [
+      { value: 'easy', label: msg('Facile') },
+      { value: 'medium', label: msg('Medio') },
+      { value: 'hard', label: msg('Difficile') },
+    ],
+  },
+];
+
+/** From the setup to the first mole: a countdown, so both players are ready. */
+export const MOLE_DUEL_COUNTDOWN_MS = 3000;
+
+export interface MoleDuelCritter {
+  /** Unique in the game: a tap names the creature it saw, so a late tap can't hit the next one. */
+  id: number;
+  kind: MoleKind;
+  /** When it goes back down (ms since the epoch). */
+  downAt: number;
+  hits: number;
+  dizzy: boolean;
+  /** Who whacked it (index in `players`), and the points it gave (negative for a bunny). */
+  by: number | null;
+  points: number;
+}
+
+export interface MoleDuelState {
+  players: PlayerId[];
+  level: MoleDifficulty;
+  /** When the first mole can come out and when the game ends (ms since the epoch). */
+  start: number;
+  end: number;
+  holes: (MoleDuelCritter | null)[];
+  freeAt: number[];
+  nextAt: number;
+  nextId: number;
+  scores: number[];
+  streaks: number[];
+  /** Creatures whacked by anyone (the first few are plain moles). */
+  hits: number;
+  over: boolean;
+}
+
+/** A tap on `hole`, on the creature `id` the player saw there (null: the hole looked empty). */
+export interface MoleDuelMove {
+  hole: number;
+  id: number | null;
+}
+
+/** The pace of a duel: as alone, with one more creature out at once, so both get some. */
+function duelPace(s: MoleDuelState, now: number): Pace {
+  const pace = molePace({ level: s.level, ms: now - s.start, hits: s.hits });
+  return { ...pace, maxUp: Math.min(3, pace.maxUp + 1) };
+}
+
+export function moleDuelSetup(players: PlayerId[], options?: GameOptions, now = Date.now()): MoleDuelState {
+  const start = now + MOLE_DUEL_COUNTDOWN_MS;
+  return {
+    players,
+    level: isDifficulty(options?.level) ? options.level : 'medium',
+    start,
+    end: start + MOLE_GAME_MS,
+    holes: Array(MOLE_HOLES).fill(null),
+    freeAt: Array(MOLE_HOLES).fill(0),
+    nextAt: start + 600,
+    nextId: 1,
+    scores: players.map(() => 0),
+    streaks: players.map(() => 0),
+    hits: 0,
+    over: false,
+  };
+}
+
+/** The duel at `now`: creatures going down (an escape breaks everyone's combo), new ones, the end. */
+export function moleDuelAdvance(state: MoleDuelState, now: number, rng: Rng = Math.random): MoleDuelState {
+  if (state.over) return state;
+  const s: MoleDuelState = { ...state, holes: state.holes.slice(), freeAt: state.freeAt.slice() };
+  for (let i = 0; i < MOLE_HOLES; i++) {
+    const c = s.holes[i];
+    if (!c || c.downAt > now) continue;
+    s.holes[i] = null;
+    s.freeAt[i] = c.downAt + HOLE_REST_MS;
+    if (!c.dizzy && c.kind !== 'bunny') s.streaks = s.streaks.map(() => 0);
+  }
+  if (now >= s.end) return { ...s, holes: s.holes.map(() => null), over: true };
+  // Several spawns may be due (e.g. after a slow timer): catch up, one at a time.
+  while (s.nextAt <= now) {
+    const pace = duelPace(s, s.nextAt);
+    const up = s.holes.filter((c) => c && !c.dizzy).length;
+    const free = s.holes.flatMap((c, i) => (c === null && s.freeAt[i] <= s.nextAt ? [i] : []));
+    if (up < pace.maxUp && free.length > 0) {
+      const kind = pickKind({ hits: s.hits } as MoleState, rng);
+      const hole = free[randomInt(free.length, rng)];
+      s.holes[hole] = {
+        id: s.nextId++,
+        kind,
+        downAt: s.nextAt + Math.round(pace.upMs * STAY[kind]),
+        hits: 0,
+        dizzy: false,
+        by: null,
+        points: 0,
+      };
+      s.nextAt += Math.round(pace.gapMs * (0.7 + 0.6 * rng()));
+    } else {
+      s.nextAt += 100;
+    }
+  }
+  return s;
+}
+
+function moleDuelCheck(s: MoleDuelState, raw: unknown, player: PlayerId): MoveCheck<MoleDuelMove> {
+  if (!s.players.includes(player)) return { ok: false, error: msg('Non sei in questa partita') };
+  if (s.over) return { ok: false, error: msg('La partita è finita') };
+  const m = raw as Partial<MoleDuelMove> | null;
+  if (typeof m !== 'object' || m === null || !Number.isInteger(m.hole) || m.hole! < 0 || m.hole! >= MOLE_HOLES)
+    return { ok: false, error: msg('Mossa non valida') };
+  if (m.id !== null && !Number.isInteger(m.id)) return { ok: false, error: msg('Mossa non valida') };
+  return { ok: true, move: { hole: m.hole!, id: m.id ?? null } };
+}
+
+/** A tap at `now`: the first to hit a creature gets it; a tap that came too late does nothing. */
+export function moleDuelApply(
+  state: MoleDuelState,
+  move: MoleDuelMove,
+  player: PlayerId,
+  now = Date.now(),
+  rng: Rng = Math.random,
+): MoleDuelState {
+  const s = moleDuelAdvance(state, now, rng);
+  const me = s.players.indexOf(player);
+  if (s.over || me < 0 || now < s.start) return s;
+  const c = s.holes[move.hole];
+  const streaks = s.streaks.slice();
+  const scores = s.scores.slice();
+  const holes = s.holes.slice();
+  if (move.id === null) {
+    // A hole that looked empty, and still is: a miss breaks this player's combo.
+    if (c) return s;
+    streaks[me] = 0;
+    return { ...s, streaks };
+  }
+  if (!c || c.id !== move.id || c.dizzy) return s;
+  const dizzy = { ...c, dizzy: true, hits: c.hits + 1, by: me, downAt: now + MOLE_DIZZY_MS };
+  if (c.kind === 'bunny') {
+    const points = -Math.min(MOLE_BUNNY_PENALTY, scores[me]);
+    scores[me] += points;
+    streaks[me] = 0;
+    holes[move.hole] = { ...dizzy, points };
+    return { ...s, holes, scores, streaks };
+  }
+  if (c.kind === 'helmet' && c.hits === 0) {
+    holes[move.hole] = { ...c, hits: 1, downAt: Math.max(c.downAt, now + 500) };
+    return { ...s, holes };
+  }
+  const points = MOLE_POINTS[c.kind] * moleCombo(streaks[me]);
+  scores[me] += points;
+  streaks[me]++;
+  holes[move.hole] = { ...dizzy, points };
+  return { ...s, holes, scores, streaks, hits: s.hits + 1 };
+}
+
+/** What a player sees: times as milliseconds from now, so clocks needn't agree. */
+export interface MoleDuelView {
+  players: PlayerId[];
+  /** Index of the viewer in `players`, -1 for spectators. */
+  me: number;
+  level: MoleDifficulty;
+  /** Until the first mole, and until the end. */
+  startsIn: number;
+  timeLeft: number;
+  holes: (Omit<MoleDuelCritter, 'downAt'> | null)[];
+  scores: number[];
+  streaks: number[];
+  over: boolean;
+}
+
+export function moleDuelView(s: MoleDuelState, viewer: PlayerId | null, now = Date.now()): MoleDuelView {
+  return {
+    players: s.players,
+    me: viewer === null ? -1 : s.players.indexOf(viewer),
+    level: s.level,
+    startsIn: Math.max(0, s.start - now),
+    timeLeft: Math.max(0, Math.min(MOLE_GAME_MS, s.end - now)),
+    holes: s.holes.map(
+      (c) => c && { id: c.id, kind: c.kind, hits: c.hits, dizzy: c.dizzy, by: c.by, points: c.points },
+    ),
+    scores: s.scores,
+    streaks: s.streaks,
+    over: s.over,
+  };
+}
+
+export function moleDuelResult(s: MoleDuelState): GameResult | null {
+  if (!s.over) return null;
+  const top = Math.max(...s.scores);
+  const winners = s.players.filter((_, i) => s.scores[i] === top);
+  // Same points: a draw.
+  return { winners: winners.length === 1 ? winners : [] };
+}
+
+export const mole: TurnBasedGame<MoleDuelState, MoleDuelMove> = {
+  id: 'mole',
+  minPlayers: 2,
+  maxPlayers: 2,
+  options: MOLE_OPTIONS,
+
+  setup: (players, options) => moleDuelSetup(players, options),
+
+  // Both tap at the same time, on the same meadow.
+  currentPlayer: () => null,
+
+  checkMove: moleDuelCheck,
+
+  applyMove: (s, move, player) => moleDuelApply(s, move, player),
+
+  result: moleDuelResult,
+
+  participants: (s) => s.players,
+
+  playerView: (s, viewer) => moleDuelView(s, viewer),
+
+  // The next creature to come out or go down, or the end.
+  deadline: (s) => {
+    if (s.over) return null;
+    const downs = s.holes.flatMap((c) => (c ? [c.downAt] : []));
+    return Math.min(s.end, s.nextAt, ...downs);
+  },
+
+  expire: (s, now) => moleDuelAdvance(s, now),
+};

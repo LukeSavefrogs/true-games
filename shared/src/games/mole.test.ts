@@ -11,7 +11,14 @@ import {
   molePace,
   moleStart,
   moleWhack,
+  mole,
+  MOLE_DUEL_COUNTDOWN_MS,
+  moleDuelAdvance,
+  moleDuelApply,
+  moleDuelSetup,
+  moleDuelView,
   type MoleCritter,
+  type MoleDuelState,
   type MoleKind,
   type MoleState,
 } from './mole';
@@ -127,5 +134,81 @@ describe('Acchiappa la talpa', () => {
         expect(s.score).toBeLessThan((s.ms / 1000) * MOLE_MAX_POINTS_PER_SECOND * 0.5);
       }
     }
+  });
+});
+
+describe('Acchiappa la talpa, 1 vs 1 online', () => {
+  const T0 = 1_000_000;
+  const start = T0 + MOLE_DUEL_COUNTDOWN_MS;
+  /** A duel with `kind` out in hole 4 (id 7), at the start. */
+  function duel(kind: MoleKind = 'mole'): MoleDuelState {
+    const s = moleDuelSetup(['a', 'b'], { level: 'medium' }, T0);
+    s.holes[4] = { id: 7, kind, downAt: start + 1000, hits: 0, dizzy: false, by: null, points: 0 };
+    s.nextAt = start + 5000;
+    return s;
+  }
+  const tap = (s: MoleDuelState, who: string, id: number | null, at = start + 100, hole = 4) =>
+    moleDuelApply(s, { hole, id }, who, at);
+
+  it('gives the creature to whoever hits it first, and ignores the other tap', () => {
+    const s = tap(duel(), 'b', 7);
+    expect(s.holes[4]).toMatchObject({ dizzy: true, by: 1, points: 1 });
+    expect(s.scores).toEqual([0, 1]);
+    expect(tap(s, 'a', 7, start + 120)).toEqual(s);
+  });
+
+  it('ignores taps before the countdown ends, and late taps on a creature gone or replaced', () => {
+    expect(tap(duel(), 'a', 7, start - 10).scores).toEqual([0, 0]);
+    expect(tap(duel(), 'a', 6).scores).toEqual([0, 0]);
+    // Hole 0 looked full but is empty now: no miss; it looked empty and is: a miss.
+    const streak = { ...duel(), streaks: [4, 4] };
+    expect(tap(streak, 'a', 3, start + 100, 0).streaks).toEqual([4, 4]);
+    expect(tap(streak, 'a', null, start + 100, 0).streaks).toEqual([0, 4]);
+    expect(tap(streak, 'a', null).streaks).toEqual([4, 4]);
+  });
+
+  it('a helmet needs two hits, from anyone; a bunny costs its hitter', () => {
+    const once = tap(duel('helmet'), 'a', 7);
+    expect(once.scores).toEqual([0, 0]);
+    expect(tap(once, 'b', 7, start + 200)).toMatchObject({ scores: [0, 2] });
+    const bunny = tap({ ...duel('bunny'), scores: [5, 5] }, 'a', 7);
+    expect(bunny.scores).toEqual([3, 5]);
+  });
+
+  it('an escaped mole breaks both combos; the game ends after a minute, most points winning', () => {
+    const s = moleDuelAdvance({ ...duel(), streaks: [3, 6] }, start + 1000);
+    expect(s.streaks).toEqual([0, 0]);
+    const end = moleDuelAdvance({ ...s, scores: [4, 9] }, start + 60_000);
+    expect(end.over).toBe(true);
+    expect(mole.result(end)).toEqual({ winners: ['b'] });
+    expect(mole.result({ ...end, scores: [4, 4] })).toEqual({ winners: [] });
+    expect(mole.deadline!(end)).toBeNull();
+  });
+
+  it('shows times from now, without when creatures go down', () => {
+    const v = moleDuelView(duel(), 'b', T0 + 1000);
+    expect(v).toMatchObject({ me: 1, startsIn: 2000, timeLeft: 60_000 });
+    expect(v.holes[4]).not.toHaveProperty('downAt');
+  });
+
+  it('plays a whole duel with the server clock: deadlines, taps and a result', () => {
+    const rng = seededRng(5);
+    let s = moleDuelSetup(['a', 'b'], { level: 'hard' }, T0);
+    let now = T0;
+    let ids = 0;
+    while (!mole.result(s)) {
+      now = mole.deadline!(s)!;
+      s = moleDuelAdvance(s, now, rng);
+      // Each player taps a different creature a little after it comes out.
+      s.holes.forEach((c, hole) => {
+        if (c && !c.dizzy && c.kind !== 'bunny' && c.id > ids) {
+          ids = c.id;
+          s = moleDuelApply(s, { hole, id: c.id }, c.id % 3 ? 'a' : 'b', now + 50, rng);
+        }
+      });
+    }
+    expect(now).toBe(start + 60_000);
+    expect(s.scores[0]).toBeGreaterThan(s.scores[1]);
+    expect(mole.result(s)).toEqual({ winners: ['a'] });
   });
 });

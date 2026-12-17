@@ -19,6 +19,7 @@ import { rubamazzo } from './games/rubamazzo';
 import { scopa } from './games/scopa';
 import { solitaire } from './games/solitaire';
 import { sudoku } from './games/sudoku';
+import { mole } from './games/mole';
 import { tris } from './games/tris';
 
 // Every new game must be registered here.
@@ -41,6 +42,7 @@ export const games = {
   dama,
   domino,
   sudoku,
+  mole,
   burraco,
   oca,
   chess,
@@ -58,14 +60,14 @@ export const getGame = (id: GameId) => games[id] as unknown as TurnBasedGame<unk
  * Single-player games, played only on the device (e.g. Snake): they have no
  * rooms, results or points, so they aren't in `games`.
  */
-export const SOLO_GAMES = ['snake', '2048', 'fifteen', 'mole'] as const;
+export const SOLO_GAMES = ['snake', '2048', 'fifteen'] as const;
 export type SoloGameId = (typeof SOLO_GAMES)[number];
 
 /**
  * Online games with a single-player mode too (e.g. Solitario Sfida, Sudoku): played
  * alone, their games count only for the single-player missions.
  */
-export const SOLO_MODE_GAMES = ['solitaire', 'sudoku'] as const satisfies readonly GameId[];
+export const SOLO_MODE_GAMES = ['solitaire', 'sudoku', 'mole'] as const satisfies readonly GameId[];
 
 /** Games whose single-player results count for the missions. */
 export const SOLO_RESULT_GAMES = [...SOLO_GAMES, ...SOLO_MODE_GAMES] as const;
