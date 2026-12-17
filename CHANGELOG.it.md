@@ -9,6 +9,11 @@ e questo progetto segue il [Versionamento Semantico](https://semver.org/lang/it/
 
 ## [Unreleased]
 
+### Modificato
+
+- **Fine partita**: un tocco fuori dal risultato non lo nasconde più; si
+  riduce con il suo pulsante a freccia (o Esc).
+
 ## [0.8.0] - 2026-12-17
 
 ### Aggiunto
