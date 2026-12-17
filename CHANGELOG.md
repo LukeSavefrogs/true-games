@@ -9,35 +9,31 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [0.8.0] - 2026-12-17
+
 ### Added
 
-- **Catch the Mole**: a new arcade game. Tap the moles popping out of
-  the meadow, but not the bunny. Alone (60 seconds or **Three lives**),
-  or 1 vs 1 online on one meadow or on the same device.
-
-- **Catalog**: games are grouped into categories (cards, board, dice,
-  strategy, puzzles, words, arcade, quick), a game can be in more than
-  one, shown on its page too. The players and category filters are now
-  in a **Filters** panel next to the search, and you can pick several of
-  each.
+- **Catch the Mole**: a new arcade game where you tap the moles, not the
+  bunny. Alone (60 seconds or **Three lives**) or 1 vs 1, online or on the
+  same device.
+- **Catalog**: games are grouped into categories, a game also in several,
+  shown on its page; the **Filters** panel by the search picks several
+  player counts and categories.
 
 ### Changed
 
 - **Card games and Dominoes**: shorter waits between turns. You can play
-  half a second after the turn passes to you, and the computer moves
-  about a second after the last card lands.
-- **Hangman**: 100 words per category in every language, up from 48,
-  so the same words come back less often.
-
-- **Snake**: turns respond faster, in about 60 ms instead of up to
-  190 ms.
+  half a second after the turn passes to you, and the computer moves about
+  a second after the last card lands.
+- **Hangman**: 100 words per category in every language, up from 48, so
+  the same words come back less often.
+- **Snake**: turns respond faster, in about 60 ms instead of up to 190 ms.
 
 ### Fixed
 
-- **Card games**: the table, the piles and your hand stay still when the
-  texts change or cards fly in, also in English and Spanish. Cards that
-  land together no longer overlap the wrong way for a moment.
-
+- **Card games**: the table, the piles and your hand stay still when texts
+  change or cards fly in, and cards landing together no longer overlap
+  wrongly for a moment.
 
 ## [0.7.1] - 2026-12-17
 
