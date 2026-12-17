@@ -16,14 +16,16 @@ import {
   type DominoTile,
   type DominoView,
 } from '@veroplay/shared';
+import { DragDropProvider, useDragDropMonitor } from '@dnd-kit/react';
 import { Layers } from 'lucide-react';
-import { useEffect, useLayoutEffect, useRef, useState } from 'react';
+import { useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react';
 import { playSound, useOnIncrease } from '../../audio';
 import { useTurnGap } from '../../components/cards/useTurnGap';
 import { useEndDetails } from '../../components/endDetails';
 import { TimerChip, useCountdown } from '../../components/TimerChip';
 import { listNames } from '../../i18n';
 import { TileBack, TileShape, TileSvg, tileName } from './DominoTile';
+import { DRAG_SENSORS, DraggedTile, EndSpot, HandTile, nearestEndOver, type TileData } from './drag';
 import { bounds, ghostAt, layLine, type Placed } from './layout';
 import { useSaved } from '../saveLocal';
 import './domino.css';
@@ -68,12 +70,22 @@ function useHalfWidth() {
   return { ref, half };
 }
 
-export function DominoTable({ view, name, canPlay: canMove, onMove, clock = 0 }: Props) {
+export function DominoTable(props: Props) {
+  return (
+    <DragDropProvider sensors={DRAG_SENSORS}>
+      <Table {...props} />
+    </DragDropProvider>
+  );
+}
+
+function Table({ view, name, canPlay: canMove, onMove, clock = 0 }: Props) {
   // A short pause after each move, before the next player can play.
   const settling = useTurnGap(view.turn);
   const canPlay = canMove && !settling;
   const [picked, setPicked] = useState<DominoTile | null>(null);
+  const [dragged, setDragged] = useState<DominoTile | null>(null);
   const { ref, half } = useHalfWidth();
+  const endDetector = useMemo(() => nearestEndOver(ref), [ref]);
   const current = dominoCurrent(view);
   const turnSeat = current ? view.turn : null;
   const me = view.seat;
@@ -85,6 +97,8 @@ export function DominoTable({ view, name, canPlay: canMove, onMove, clock = 0 }:
 
   const situation = `${view.round}|${view.turn}|${lineLength}|${hand.length}`;
   useEffect(() => setPicked(null), [situation]);
+  // The tile whose ends are shown: the one dragged, or else the one tapped.
+  const shown = dragged ?? picked;
 
   useOnIncrease(lineLength, () => playSound('place'));
   useOnIncrease(-view.stockCount, () => playSound('card'));
@@ -94,6 +108,24 @@ export function DominoTable({ view, name, canPlay: canMove, onMove, clock = 0 }:
     setPicked(null);
     onMove({ type: 'play', tile, end });
   }
+
+  function drop(tile: DominoTile, end: unknown) {
+    if (!canPlay || !hand.some((h) => sameTile(h, tile))) return;
+    const fit = dominoTileEnds(view, tile).find((e) => e === end);
+    if (fit) play(tile, fit);
+  }
+
+  useDragDropMonitor({
+    onDragStart: (e) => {
+      setPicked(null);
+      setDragged((e.operation.source?.data as TileData | undefined)?.tile ?? null);
+    },
+    onDragEnd: (e) => {
+      const tile = (e.operation.source?.data as TileData | undefined)?.tile;
+      setDragged(null);
+      if (tile && !e.canceled && e.operation.target) drop(tile, e.operation.target.id);
+    },
+  });
 
   function pick(tile: DominoTile) {
     if (!canPlay) return;
@@ -106,9 +138,9 @@ export function DominoTable({ view, name, canPlay: canMove, onMove, clock = 0 }:
   // The line, and the free spots where a tile can go.
   const tiles = layLine(view, half);
   const ghosts: { end: DominoEnd; place: Placed; tile: DominoTile | null }[] = [];
-  if (canPlay && picked) {
-    for (const end of dominoTileEnds(view, picked))
-      ghosts.push({ end, place: ghostAt(view, half, picked, end, ends), tile: picked });
+  if (canPlay && shown) {
+    for (const end of dominoTileEnds(view, shown))
+      ghosts.push({ end, place: ghostAt(view, half, shown, end, ends), tile: shown });
   } else if (canPlay && ends) {
     for (const end of ['left', 'right'] as const) {
       const value = end === 'left' ? ends[0] : ends[1];
@@ -205,15 +237,15 @@ export function DominoTable({ view, name, canPlay: canMove, onMove, clock = 0 }:
               ))}
               {ghosts.map((g) =>
                 g.tile ? (
-                  <g
+                  <EndSpot
                     key={g.end}
-                    className="dm-ghost"
-                    role="button"
-                    aria-label={g.end === 'left' ? t`Attacca a sinistra` : t`Attacca a destra`}
+                    end={g.end}
+                    detector={endDetector}
+                    label={g.end === 'left' ? t`Attacca a sinistra` : t`Attacca a destra`}
                     onClick={() => play(g.tile!, g.end)}
                   >
                     <TileShape {...g.place} />
-                  </g>
+                  </EndSpot>
                 ) : (
                   <rect
                     key={g.end}
@@ -246,15 +278,15 @@ export function DominoTable({ view, name, canPlay: canMove, onMove, clock = 0 }:
             {hand.map((tile) => {
               const ok = playable.some((p) => sameTile(p, tile));
               return (
-                <button
+                <HandTile
                   key={tileKey(tile)}
+                  tile={tile}
+                  canDrag={ok}
                   className={`dm-hand-tile ${ok ? 'playable' : ''} ${picked && sameTile(picked, tile) ? 'picked' : ''} ${canPlay && !ok ? 'dim' : ''}`}
                   disabled={!ok}
                   onClick={() => pick(tile)}
-                  aria-label={tileName(tile)}
-                >
-                  <TileSvg tile={tile} />
-                </button>
+                  label={tileName(tile)}
+                />
               );
             })}
             {hand.length === 0 && <span className="muted">{t`Nessuna tessera`}</span>}
@@ -267,11 +299,12 @@ export function DominoTable({ view, name, canPlay: canMove, onMove, clock = 0 }:
                   ? t`Nessuna tessera si attacca: pesca dal pozzo.`
                   : !view.center
                     ? t`Apri con la tessera evidenziata.`
-                    : t`Tocca una tessera evidenziata da giocare.`}
+                    : t`Tocca o trascina una tessera evidenziata.`}
             </p>
           )}
         </div>
       )}
+      <DraggedTile tile={dragged} />
     </div>
   );
 }
