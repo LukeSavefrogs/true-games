@@ -9,6 +9,11 @@ y este proyecto sigue el [Versionado Semántico](https://semver.org/lang/es/spec
 
 ## [Unreleased]
 
+### Cambiado
+
+- **Ahorcado**: 100 palabras por categoría en cada idioma, en lugar de
+  48, así las mismas palabras se repiten menos.
+
 ## [0.7.1] - 2026-12-17
 
 ### Corregido

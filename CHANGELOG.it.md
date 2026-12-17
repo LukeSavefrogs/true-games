@@ -9,6 +9,11 @@ e questo progetto segue il [Versionamento Semantico](https://semver.org/lang/it/
 
 ## [Unreleased]
 
+### Modificato
+
+- **Impiccato**: 100 parole per categoria in ogni lingua, invece di 48,
+  così le stesse parole tornano meno spesso.
+
 ## [0.7.1] - 2026-12-17
 
 ### Corretto

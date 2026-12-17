@@ -9,6 +9,11 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Changed
+
+- **Hangman**: 100 words per category in every language, up from 48,
+  so the same words come back less often.
+
 ## [0.7.1] - 2026-12-17
 
 ### Fixed
