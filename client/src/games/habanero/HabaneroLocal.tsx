@@ -12,30 +12,31 @@ import {
   type HabaneroMove,
   type HabaneroState,
   type PlayerId,
+  randomItem,
 } from '@veroplay/shared';
 import { useEffect, useMemo, useState } from 'react';
+import { HABANERO } from '../../components/cards/timing';
+import { SaveScope, useCountOnce, useSaved } from '../saveLocal';
 import type { LocalMode } from '..';
 import { LocalEnd } from '../../components/EndScreen';
 import { GameOptionsForm } from '../../components/GameOptionsForm';
 import { RulesButton } from '../../components/RulesButton';
 import { tr } from '../../i18n';
 import { HabaneroRules } from './HabaneroRules';
-import { HabaneroTable, SHOUT_MS } from './HabaneroTable';
+import { HabaneroTable } from './HabaneroTable';
 import './habanero.css';
 
-const LEVELS: Record<HabaneroLevel, MessageDescriptor> = { facile: msg`Facile`, medio: msg`Medio`, difficile: msg`Difficile` };
-/** How long a CPU thinks before a move. */
-const CPU_DELAY = 1300;
-/** When a CPU answers with a Sputa, after the card is played (well within the time to answer). */
-/** Pace of the computers once you're out. */
-const FAST_DELAY = 500;
-const SPUTA_DELAY: Record<HabaneroLevel, [number, number]> = { facile: [1400, 2400], medio: [900, 2000], difficile: [600, 1500] };
+const LEVELS: Record<HabaneroLevel, MessageDescriptor> = {
+  facile: msg`Facile`,
+  medio: msg`Medio`,
+  difficile: msg`Difficile`,
+};
 
 /** Training against 1–3 computer players: no points awarded. */
 export function HabaneroLocal(_: { mode: LocalMode }) {
-  const [options, setOptions] = useState<GameOptions>(() => defaultOptions(HABANERO_OPTIONS));
-  const [level, setLevel] = useState<HabaneroLevel>('medio');
-  const [count, setCount] = useState<number | null>(null);
+  const [options, setOptions] = useSaved<GameOptions>('options', () => defaultOptions(HABANERO_OPTIONS));
+  const [level, setLevel] = useSaved<HabaneroLevel>('level', 'medio');
+  const [count, setCount] = useSaved<number | null>('count', null);
 
   if (count === null) {
     return (
@@ -68,7 +69,11 @@ export function HabaneroLocal(_: { mode: LocalMode }) {
   }
 
   const ids = ['tu', ...Array.from({ length: count }, (_, i) => `cpu${i + 1}`)];
-  return <HabaneroCpuGame key={ids.join()} ids={ids} level={level} options={options} />;
+  return (
+    <SaveScope key={ids.join()} name="game">
+      <HabaneroCpuGame ids={ids} level={level} options={options} />
+    </SaveScope>
+  );
 }
 
 interface GameProps {
@@ -78,11 +83,12 @@ interface GameProps {
 }
 
 const isCpu = (id: PlayerId) => id.startsWith('cpu');
-const between = ([a, b]: [number, number]) => a + Math.random() * (b - a);
+const between = ([a, b]: readonly [number, number]) => a + Math.random() * (b - a);
 
 function HabaneroCpuGame({ ids, level, options }: GameProps) {
-  const [state, setState] = useState<HabaneroState>(() => habanero.setup(ids, options));
-  const [score, setScore] = useState({ win: 0, loss: 0 });
+  // Leaving the page now loses the game: LocalPage asks first.
+  const [state, setState] = useSaved<HabaneroState>('state', () => habanero.setup(ids, options));
+  const [score, setScore] = useSaved('score', { win: 0, loss: 0 });
   const view = useMemo(() => habaneroView(state, 'tu'), [state]);
   const result = habanero.result(state);
   const current = habanero.currentPlayer(state);
@@ -102,17 +108,16 @@ function HabaneroCpuGame({ ids, level, options }: GameProps) {
   }
 
   // Wins and losses, once per game.
-  useEffect(() => {
-    if (!result) return;
-    setScore((s) => (result.winners.includes('tu') ? { ...s, win: s.win + 1 } : { ...s, loss: s.loss + 1 }));
-  }, [!!result]);
+  useCountOnce(!!result, () =>
+    setScore((s) => (result!.winners.includes('tu') ? { ...s, win: s.win + 1 } : { ...s, loss: s.loss + 1 })),
+  );
 
   // The end screen waits for the last Habanero drawn to be shown.
   const [ended, setEnded] = useState(false);
   useEffect(() => {
     setEnded(false);
     if (!result) return;
-    const timer = setTimeout(() => setEnded(true), SHOUT_MS);
+    const timer = setTimeout(() => setEnded(true), HABANERO.shoutMs);
     return () => clearTimeout(timer);
   }, [!!result]);
 
@@ -120,7 +125,7 @@ function HabaneroCpuGame({ ids, level, options }: GameProps) {
   useEffect(() => {
     const at = habanero.deadline!(state);
     if (at === null) return;
-    const wait = fast && state.phase === 'pending' ? Math.min(FAST_DELAY, at - Date.now()) : at - Date.now();
+    const wait = fast && state.phase === 'pending' ? Math.min(HABANERO.cpuWhenOutMs, at - Date.now()) : at - Date.now();
     const timer = setTimeout(() => setState((s) => habanero.expire!(s, Math.max(Date.now(), at))), Math.max(0, wait));
     return () => clearTimeout(timer);
   }, [state]);
@@ -128,7 +133,10 @@ function HabaneroCpuGame({ ids, level, options }: GameProps) {
   // CPU turn.
   useEffect(() => {
     if (!current || !isCpu(current)) return;
-    const timer = setTimeout(() => play(habaneroCpuMove(state, current, level), current), fast ? FAST_DELAY : CPU_DELAY);
+    const timer = setTimeout(
+      () => play(habaneroCpuMove(state, current, level), current),
+      fast ? HABANERO.cpuWhenOutMs : HABANERO.cpuMs,
+    );
     return () => clearTimeout(timer);
   }, [state, current, level]);
 
@@ -140,8 +148,11 @@ function HabaneroCpuGame({ ids, level, options }: GameProps) {
       return move ? [{ id, move }] : [];
     });
     if (!answers.length) return;
-    const { id, move } = answers[Math.floor(Math.random() * answers.length)];
-    const timer = setTimeout(() => play(move, id), fast ? FAST_DELAY / 2 : between(SPUTA_DELAY[level]));
+    const { id, move } = randomItem(answers);
+    const timer = setTimeout(
+      () => play(move, id),
+      fast ? HABANERO.cpuWhenOutMs / 2 : between(HABANERO.cpuSputaMs[level]),
+    );
     return () => clearTimeout(timer);
   }, [state.seq, level]);
 
@@ -152,8 +163,12 @@ function HabaneroCpuGame({ ids, level, options }: GameProps) {
   return (
     <div className="game-area hb-area">
       <div className="scoreline">
-        <span>{t`Vinte:`} <b>{score.win}</b></span>
-        <span>{t`Perse:`} <b>{score.loss}</b></span>
+        <span>
+          {t`Vinte:`} <b>{score.win}</b>
+        </span>
+        <span>
+          {t`Perse:`} <b>{score.loss}</b>
+        </span>
         <span>{t`Difficoltà: ${ph({ level: tr(LEVELS[level]) })}`}</span>
       </div>
       <HabaneroTable view={view} name={name} canAct you="tu" onMove={(m) => play(m, 'tu')} tick={state} />
