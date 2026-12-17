@@ -66,7 +66,7 @@ export function HabaneroRules() {
                   {kind === 'sbirciata' && ` ${t`Le vedi solo tu, nello stesso ordine (${peek} carte).`}`}
                   {kind === 'assaggia' && ` ${t`Se l’avevi subito, i turni si sommano: chi segue ne gioca 2 in più.`}`}
                   {kind === 'sputa' &&
-                    ` ${t`Si gioca anche fuori dal tuo turno: dopo ogni carta, ognuno degli altri la annulla con uno Sputa o la lascia passare. Uno Sputa annulla anche un altro Sputa. Non ferma Habanero e Latte.`}`}
+                    ` ${t`Si gioca anche fuori dal tuo turno, nei 3 secondi dopo la carta: se tutti gli altri la lasciano passare, fa effetto subito. Uno Sputa annulla anche un altro Sputa e fa ripartire i 3 secondi. Non ferma Habanero e Latte.`}`}
                 </span>
               </li>
             ))}

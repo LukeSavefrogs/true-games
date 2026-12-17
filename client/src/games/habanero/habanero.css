@@ -322,6 +322,26 @@ button.hb-pile:not(:disabled) .hb-card {
   }
 }
 /* Time left to answer with a Sputa. */
+.hb-window {
+  width: 100%;
+  height: 5px;
+  border-radius: 3px;
+  background: var(--bg-2, var(--line));
+  overflow: hidden;
+}
+.hb-window span {
+  display: block;
+  height: 100%;
+  background: var(--gold);
+  animation: hb-shrink linear forwards;
+  transform-origin: left;
+}
+@keyframes hb-shrink {
+  to {
+    transform: scaleX(0);
+  }
+}
+
 .hb-known {
   display: flex;
   flex-direction: column;

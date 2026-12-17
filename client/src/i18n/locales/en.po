@@ -1447,6 +1447,11 @@ msgstr "You can't cancel your own card"
 
 #. js-lingui-explicit-id
 #: ../shared/src/games/habanero.ts
+msgid "Qualcuno ha appena sputato: aspetta un attimo"
+msgstr "Someone just spat: wait a moment"
+
+#. js-lingui-explicit-id
+#: ../shared/src/games/habanero.ts
 msgid "Non c’è niente a cui rispondere"
 msgstr "There's nothing to answer"
 
@@ -6469,8 +6474,8 @@ msgid "Se l’avevi subito, i turni si sommano: chi segue ne gioca 2 in più."
 msgstr "If it was played on you, the turns add up: the next player plays 2 more."
 
 #: src/games/habanero/HabaneroRules.tsx
-msgid "Si gioca anche fuori dal tuo turno: dopo ogni carta, ognuno degli altri la annulla con uno Sputa o la lascia passare. Uno Sputa annulla anche un altro Sputa. Non ferma Habanero e Latte."
-msgstr "It's played outside your turn too: after every card, each of the others cancels it with a Spit or lets it pass. A Spit also cancels another Spit. It doesn't stop Habanero and Milk."
+msgid "Si gioca anche fuori dal tuo turno, nei 3 secondi dopo la carta: se tutti gli altri la lasciano passare, fa effetto subito. Uno Sputa annulla anche un altro Sputa e fa ripartire i 3 secondi. Non ferma Habanero e Latte."
+msgstr "It's played outside your turn too, in the 3 seconds after the card: if all the others let it pass, it takes effect at once. A Spit also cancels another Spit and starts the 3 seconds again. It doesn't stop Habanero and Milk."
 
 #: src/games/habanero/HabaneroRules.tsx
 msgid "Ogni Habanero pescato senza latte elimina un giocatore: quando ne resta uno solo, ha vinto. Contare le carte giocate e sbirciare il mazzo al momento giusto fa la differenza!"

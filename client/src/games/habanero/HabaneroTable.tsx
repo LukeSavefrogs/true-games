@@ -2,6 +2,7 @@ import type { MessageDescriptor } from '@lingui/core';
 import { t, ph, msg, plural } from '@lingui/core/macro';
 import {
   habaneroWaitingFor,
+  HABANERO_SPUTA_MS,
   habaneroTargets,
   isHabaneroAction,
   type HabaneroCard,
@@ -88,8 +89,16 @@ export function HabaneroTable({ view: v, name, canAct, you, onMove, tick, autoPa
   const waiting = habaneroWaitingFor(v);
   /** You still have to answer the card on the table. */
   const canAnswer = mine && waiting.includes(me);
-  const canSputa = canAnswer && v.hand.some((c) => c.kind === 'sputa');
-  const canPass = canAnswer && (canSputa || !autoPass);
+  // Just after a Sputa no answer is taken for a moment: the buttons wait too.
+  const [locked, setLocked] = useState(false);
+  useLayoutEffect(() => {
+    if (!v.lockLeft) return setLocked(false);
+    setLocked(true);
+    const timer = setTimeout(() => setLocked(false), v.lockLeft);
+    return () => clearTimeout(timer);
+  }, [v.seq]);
+  const canSputa = canAnswer && !locked && v.hand.some((c) => c.kind === 'sputa');
+  const canPass = canAnswer && (v.hand.some((c) => c.kind === 'sputa') || !autoPass);
   const counted = useCountdown(v.timeLeft, tick);
   const selCard = v.hand.find((c) => c.id === selected) ?? null;
 
@@ -328,7 +337,8 @@ export function HabaneroTable({ view: v, name, canAct, you, onMove, tick, autoPa
     const card = cardName(v.pending.card.kind);
     const by = who(v.pending.sputa.length ? v.pending.sputa[v.pending.sputa.length - 1] : v.pending.player);
     const last = v.pending.sputa.length ? cardName('sputa') : card;
-    if (canSputa) status = t`${ph({ name: by })}: ${ph({ card: last })}. Vuoi annullarla con uno Sputa?`;
+    if (canAnswer && v.hand.some((c) => c.kind === 'sputa'))
+      status = t`${ph({ name: by })}: ${ph({ card: last })}. Vuoi annullarla con uno Sputa?`;
     else if (canPass) status = t`${ph({ name: by })}: ${ph({ card: last })}. Non hai uno Sputa: lasciala passare`;
     else
       status = t`${ph({ card })} sta per fare effetto: aspetta ${ph({ names: listNames(waiting.map((i) => who(i))) })}`;
@@ -531,6 +541,9 @@ export function HabaneroTable({ view: v, name, canAct, you, onMove, tick, autoPa
                     </span>
                   ))}
                 </span>
+                <span className="hb-window" aria-hidden>
+                  <span key={v.seq} style={{ animationDuration: `${v.timeLeft ?? HABANERO_SPUTA_MS}ms` }} />
+                </span>
               </>
             )}
           </div>
@@ -693,16 +706,17 @@ export function HabaneroTable({ view: v, name, canAct, you, onMove, tick, autoPa
         <div className="hb-bar">
           {canPass ? (
             <>
-              {canSputa && (
+              {v.hand.some((c) => c.kind === 'sputa') && (
                 <button
                   type="button"
+                  disabled={!canSputa}
                   className="btn hb-sputa"
                   onClick={() => onMove({ type: 'sputa', card: v.hand.find((c) => c.kind === 'sputa')!.id })}
                 >
                   <Hand size={22} /> {t`Sputa!`}
                 </button>
               )}
-              <button type="button" className="btn hb-pass" onClick={() => onMove({ type: 'pass' })}>
+              <button type="button" className="btn hb-pass" disabled={locked} onClick={() => onMove({ type: 'pass' })}>
                 {t`Lascia passare`}
               </button>
             </>

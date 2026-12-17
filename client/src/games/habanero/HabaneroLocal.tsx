@@ -157,7 +157,9 @@ function HabaneroCpuGame({ ids, level, options }: GameProps) {
       if (!isCpu(id) && hasSputa) return [];
       const sputa = id === answers.current.sputa ? habaneroCpuSputa(state, id, level, true) : null;
       const range = sputa ? HABANERO.cpuSputaMs[level] : isCpu(id) ? HABANERO.cpuPassMs : null;
-      const wait = fast ? HABANERO.cpuWhenOutMs / 2 : range ? between(range) : HABANERO.autoPassMs;
+      // Just after a Sputa no answer is taken for a moment.
+      const locked = Math.max(0, (state.pending?.lockedUntil ?? 0) - Date.now());
+      const wait = locked + (fast ? HABANERO.cpuWhenOutMs / 2 : range ? between(range) : HABANERO.autoPassMs);
       return [setTimeout(() => play(sputa ?? { type: 'pass' }, id), wait)];
     });
     return () => timers.forEach(clearTimeout);
