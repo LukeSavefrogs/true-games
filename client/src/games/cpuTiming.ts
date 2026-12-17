@@ -1,8 +1,9 @@
-import { DICE_ROLL_MS } from '../components/dice';
+import { parseNonNegative } from '../parseNonNegative';
 
 /**
  * How long the computer waits before its moves, in one place to tune them
- * together. Card games build on `CPU_THINK_MS` in components/cards/timing.ts;
+ * together. Card games add `CPU_THINK_MS` to their card flights
+ * (components/cards/timing.ts);
  * Burraco's pauses live in `shared` (online games use them too). Games where
  * the computer's speed is its difficulty (Solitario Sfida, Acchiappa la talpa,
  * Air hockey) or a reaction (quick discards, twins) keep their own values.
@@ -17,12 +18,9 @@ export const CPU_ROLL_MS = 1100;
 /** How long the computer takes to answer a draw offer (Dama, Scacchi). */
 export const CPU_DRAW_ANSWER_MS = 2000;
 
-/** The dice games: the computer waits for the dice to stop, then thinks. */
-export const DICE_GAMES = {
-  /** Farkle and 5 Dadi: choosing which dice to keep. */
-  cpuPickMs: DICE_ROLL_MS + CPU_THINK_MS,
-  /** Ludo: choosing which pawn to move (often there is only one). */
-  cpuMoveMs: DICE_ROLL_MS + 1200,
+export const LUDO = {
+  /** Choosing which pawn to move, once the dice stop (often there is only one). */
+  cpuChooseMs: 1200,
 } as const;
 
 export const TRIS = {
@@ -50,10 +48,32 @@ export const CHESS = {
 } as const;
 
 /**
- * Varies a computer's pause by up to 20% either way, so it doesn't move like
- * a clock. Only for the computer's own moves: never for pauses an animation
- * or a time limit depends on.
+ * How much shorter a computer's pause can be, in percent (0–100). Can be set
+ * at build time with VITE_CPU_PAUSE_SHORTER_PERCENT.
  */
-export function cpuWait(ms: number): number {
-  return Math.round(ms * (0.8 + Math.random() * 0.4));
+export const CPU_PAUSE_SHORTER_PERCENT = Math.min(
+  100,
+  parseNonNegative(import.meta.env.VITE_CPU_PAUSE_SHORTER_PERCENT) ?? 20,
+);
+
+/**
+ * How much longer a computer's pause can be, in percent. Can be set at build
+ * time with VITE_CPU_PAUSE_LONGER_PERCENT.
+ */
+export const CPU_PAUSE_LONGER_PERCENT = parseNonNegative(import.meta.env.VITE_CPU_PAUSE_LONGER_PERCENT) ?? 20;
+
+/**
+ * A computer's pause, varied at random between `CPU_PAUSE_SHORTER_PERCENT`
+ * shorter and `CPU_PAUSE_LONGER_PERCENT` longer, so it doesn't move like a
+ * clock. Only for the computer's thinking: the time animations need is added
+ * outside, so it never moves before the last move can be seen.
+ */
+export function varyCpuPause(
+  ms: number,
+  shorterPercent = CPU_PAUSE_SHORTER_PERCENT,
+  longerPercent = CPU_PAUSE_LONGER_PERCENT,
+): number {
+  const min = 1 - shorterPercent / 100;
+  const max = 1 + longerPercent / 100;
+  return Math.round(ms * (min + Math.random() * (max - min)));
 }

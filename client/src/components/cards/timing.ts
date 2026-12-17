@@ -1,5 +1,4 @@
 import { BURRACO_CPU_FIRST_MS, BURRACO_CPU_MS, KABOO_DEAL_MS, KABOO_TURN_GAP_MS } from '@veroplay/shared';
-import { CPU_THINK_MS } from '../../games/cpuTiming';
 import { parseNonNegative } from '../../parseNonNegative';
 
 /**
@@ -25,9 +24,6 @@ export const FLIGHT = {
   easing: 'cubic-bezier(0.3, 0.7, 0.3, 1)',
 } as const;
 
-/** The computer moves once the last card has landed and it has thought. */
-export const CPU_DELAY_MS = FLIGHT.durationMs + CPU_THINK_MS;
-
 const TRICK_HOLD_MS = 1500;
 
 export const BRISCOLA = {
@@ -45,13 +41,13 @@ export const SCOPA = {
 } as const;
 
 export const RUBAMAZZO = {
-  /** After a steal the CPU waits longer, so the animation can be seen. */
-  cpuAfterStealMs: CPU_DELAY_MS + 600,
+  /** After a steal the CPU waits this much longer, so the animation can be seen. */
+  cpuStealSeenMs: 600,
 } as const;
 
 export const SCARTINO = {
-  /** With the twin card rule the CPU waits longer: there is time to respond. */
-  cpuMoveWithTwinRuleMs: CPU_DELAY_MS + 500,
+  /** With the twin card rule the CPU waits this much longer: there is time to respond. */
+  cpuTwinRuleExtraMs: 500,
   /** How long a CPU waits before playing a twin. */
   cpuPlayTwinMs: 800,
   /** How long a CPU waits before catching someone who didn't say Scartino!. */
@@ -101,8 +97,6 @@ export const KABOO = {
   peekFaceUpMs: 2600,
   /** How long the «Change!» shout stays on screen. */
   shoutMs: 1800,
-  /** Wait before a CPU's move inside its turn: the card it drew or took lands, then it thinks. */
-  cpuMs: KABOO_FLIGHT_MS + CPU_THINK_MS,
   /** How long a CPU waits before looking at its cards. */
   cpuPeekStartMs: 500,
   /** How quick a CPU is at a quick discard, by level. */

@@ -10,7 +10,8 @@ import {
 } from '@veroplay/shared';
 import { useEffect } from 'react';
 import type { LocalMode } from '..';
-import { CPU_ROLL_MS, cpuWait, DICE_GAMES } from '../cpuTiming';
+import { CPU_ROLL_MS, CPU_THINK_MS, varyCpuPause } from '../cpuTiming';
+import { DICE_ROLL_MS } from '../../components/dice';
 import { SaveScope, useSaved } from '../saveLocal';
 import { LocalEnd } from '../../components/EndScreen';
 import { tr } from '../../i18n';
@@ -95,7 +96,7 @@ function FiveDiceGame({ ids, level, onChange }: { ids: PlayerId[]; level: FiveDi
     if (!current || !isCpu(current)) return;
     const timer = setTimeout(
       () => advance(fivedice.applyMove(state, fiveDiceCpuMove(state, level), current)),
-      cpuWait(state.rolls ? DICE_GAMES.cpuPickMs : CPU_ROLL_MS),
+      state.rolls ? DICE_ROLL_MS + varyCpuPause(CPU_THINK_MS) : varyCpuPause(CPU_ROLL_MS),
     );
     return () => clearTimeout(timer);
   }, [state, current, level]);

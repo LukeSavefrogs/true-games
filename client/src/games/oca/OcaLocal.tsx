@@ -2,7 +2,7 @@ import { t } from '@lingui/core/macro';
 import { oca, ocaCpuMove, type OcaMove, type OcaState, type PlayerId } from '@veroplay/shared';
 import { useEffect, useState } from 'react';
 import type { LocalMode } from '..';
-import { CPU_ROLL_MS, cpuWait } from '../cpuTiming';
+import { CPU_ROLL_MS, varyCpuPause } from '../cpuTiming';
 import { SaveScope, useSaved } from '../saveLocal';
 import { LocalEnd } from '../../components/EndScreen';
 import { tr } from '../../i18n';
@@ -69,7 +69,7 @@ function OcaLocalGame({ ids, vsCpu, onChange }: { ids: PlayerId[]; vsCpu: boolea
 
   useEffect(() => {
     if (!vsCpu || busy || !current || !isCpu(current)) return;
-    const timer = setTimeout(() => play(ocaCpuMove(), current), cpuWait(CPU_ROLL_MS));
+    const timer = setTimeout(() => play(ocaCpuMove(), current), varyCpuPause(CPU_ROLL_MS));
     return () => clearTimeout(timer);
   }, [state, current, vsCpu, busy]);
 

@@ -14,7 +14,8 @@ import {
 } from '@veroplay/shared';
 import { useEffect, useMemo } from 'react';
 import type { LocalMode } from '..';
-import { CPU_ROLL_MS, cpuWait, DICE_GAMES } from '../cpuTiming';
+import { CPU_ROLL_MS, CPU_THINK_MS, varyCpuPause } from '../cpuTiming';
+import { DICE_ROLL_MS } from '../../components/dice';
 import { SaveScope, useSaved } from '../saveLocal';
 import { LocalEnd } from '../../components/EndScreen';
 import { useMarathon } from '../../marathon/context';
@@ -124,7 +125,7 @@ function FarkleGame({ ids, vsCpu, level, options, onChange }: GameProps) {
     if (!vsCpu || !current || !isCpu(current)) return;
     const timer = setTimeout(
       () => advance(farkle.applyMove(state, farkleCpuMove(state, level), current)),
-      cpuWait(state.phase === 'roll' ? CPU_ROLL_MS : DICE_GAMES.cpuPickMs),
+      state.phase === 'roll' ? varyCpuPause(CPU_ROLL_MS) : DICE_ROLL_MS + varyCpuPause(CPU_THINK_MS),
     );
     return () => clearTimeout(timer);
   }, [state, current, vsCpu, level]);

@@ -12,7 +12,7 @@ import {
 } from '@veroplay/shared';
 import { useEffect, useMemo } from 'react';
 import type { LocalMode } from '..';
-import { cpuWait, FORZA4 } from '../cpuTiming';
+import { varyCpuPause, FORZA4 } from '../cpuTiming';
 import { SaveScope, useSaved } from '../saveLocal';
 import { useMarathon } from '../../marathon/context';
 import { SetupButton } from '../../marathon/SetupButton';
@@ -112,7 +112,7 @@ function Forza4Game({ vsCpu, options, difficulty, onChange }: GameProps) {
     const timer = setTimeout(() => {
       const { depth, mistakes } = DIFFICULTY[difficulty];
       advance(forza4.applyMove(state, { col: forza4CpuMove(state, depth, mistakes) }, 'cpu'));
-    }, cpuWait(FORZA4.cpuMoveMs));
+    }, varyCpuPause(FORZA4.cpuMoveMs));
     return () => clearTimeout(timer);
   }, [state, current, vsCpu, difficulty]);
 
