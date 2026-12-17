@@ -54,7 +54,7 @@ En GitHub, la CI ejecuta typecheck, lint, pruebas, builds y pruebas end-to-end e
 | --- | --- | --- |
 | `VITE_TURN_GAP_MS` | Pausa en los juegos de cartas antes de que el siguiente jugador pueda mover | `500` |
 | `VITE_TURN_REMINDER_MS` | Cuánto puede estar quieto un jugador antes de que aparezca "Te toca", en todos los juegos (sin valor: 10 s, 30 s en los juegos lentos) | ninguno |
-| `VITE_CPU_PAUSE_SHORTER_PERCENT` | Cuánto más corta, en porcentaje, puede ser una pausa del ordenador (al azar, hasta 100) | `20` |
+| `VITE_CPU_PAUSE_SHORTER_PERCENT` | Cuánto más corta, en porcentaje, puede ser una pausa del ordenador (al azar, hasta 100: con valores altos puede mover antes de que termine una animación) | `20` |
 | `VITE_CPU_PAUSE_LONGER_PERCENT` | Cuánto más larga, en porcentaje, puede ser una pausa del ordenador (al azar) | `20` |
 
 Se leen al compilar el cliente, p. ej. `VITE_TURN_GAP_MS=3000 docker compose up`. En producción se pasan a `docker build --build-arg` (en Render, como variables del servicio).
