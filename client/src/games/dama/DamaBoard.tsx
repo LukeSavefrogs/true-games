@@ -25,10 +25,11 @@ export const sideColor = (side: number) => (side === 0 ? 'var(--dama-0)' : 'var(
 /** Time of one step of the last move's slide: a whole move, or one jump of a capture. */
 export const DAMA_STEP_MS = 320;
 
-/** How long the last move takes to replay on the board. */
-export const damaReplayMs = (last: DamaState['last']) => (last ? (last.path.length - 1) * DAMA_STEP_MS : 0);
-
 const reducedMotion = () => window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+/** How long the last move takes to replay on the board (no replay with reduced motion). */
+export const damaReplayMs = (last: DamaState['last']) =>
+  last && !reducedMotion() ? (last.path.length - 1) * DAMA_STEP_MS : 0;
 
 /** Name of a cell as on a real board: column a–h, row 1–8 from white's side. */
 export const cellName = (cell: number) => `${String.fromCharCode(97 + damaCol(cell))}${damaRow(cell) + 1}`;
@@ -79,12 +80,16 @@ export function DamaBoard({ state, legal, onPlay, flip = false, halo, showForced
   const moved = useRef<HTMLElement>(null);
   const sounds = useRef<number[]>([]);
   useOnIncrease(state.moves, () => {
+    // A new move cuts short the sounds of the previous one.
+    sounds.current.forEach(clearTimeout);
+    sounds.current = [];
     if (!last) return;
     if (!last.captured.length) return playSound('place', 0.8);
+    if (reducedMotion()) return playSound('capture', 0.9);
     // One capture sound for each jump, as the piece lands past the captured one.
-    last.captured.forEach((_, i) => {
-      sounds.current.push(window.setTimeout(() => playSound('capture', 0.9), (i + 0.6) * DAMA_STEP_MS));
-    });
+    sounds.current = last.captured.map((_, i) =>
+      window.setTimeout(() => playSound('capture', 0.9), (i + 0.6) * DAMA_STEP_MS),
+    );
   });
   useLayoutEffect(() => () => sounds.current.forEach(clearTimeout), []);
 
