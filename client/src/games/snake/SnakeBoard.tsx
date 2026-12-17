@@ -36,7 +36,8 @@ export function SnakeBoard({ state, glideMs, skin: skinId = 'mint' }: Props) {
   const uid = useId();
   const glide = { transition: glideMs ? `transform ${glideMs}ms linear` : 'none' };
   // A segment that went through a wall jumps to the other side instead of
-  // gliding back across the whole arena.
+  // gliding back across the whole arena. (A head whose step was taken again
+  // towards a turn moves one cell diagonally: it still glides.)
   // The previous body is kept in state (updated during render, as React
   // suggests for values from the previous render), not read from a ref.
   const [seen, setSeen] = useState({ body, before: body });
@@ -44,7 +45,7 @@ export function SnakeBoard({ state, glideMs, skin: skinId = 'mint' }: Props) {
   const before = seen.body === body ? seen.before : seen.body;
   const jumped = (i: number) => {
     const from = before[i];
-    return !!from && Math.abs(from.x - body[i].x) + Math.abs(from.y - body[i].y) > 1;
+    return !!from && Math.max(Math.abs(from.x - body[i].x), Math.abs(from.y - body[i].y)) > 1;
   };
   return (
     <svg
