@@ -209,6 +209,32 @@ describe('habanero sputa', () => {
     expect(habanero.expire!(s, first - 1)).toBe(s);
   });
 
+  it('takes effect once everyone else lets it pass', () => {
+    let s = game([['digiuno'], ['sputa'], []], ['ruba']);
+    s = play(s, 'p0', 'digiuno');
+    // Not the one who played it.
+    expect(habanero.checkMove(s, { type: 'pass' }, 'p0').ok).toBe(false);
+    s = move(s, 'p1', { type: 'pass' });
+    expect(s.phase).toBe('pending');
+    // Once passed, no Sputa on the same card.
+    expect(habanero.checkMove(s, { type: 'sputa', card: s.hands[1][0].id }, 'p1').ok).toBe(false);
+    s = move(s, 'p2', { type: 'pass' });
+    expect(s.phase).toBe('play');
+    expect(s.turn).toBe(1);
+  });
+
+  it('asks everyone again after a Sputa', () => {
+    let s = game([['digiuno'], ['sputa'], []], ['ruba']);
+    s = play(s, 'p0', 'digiuno');
+    s = move(s, 'p2', { type: 'pass' });
+    s = sputa(s, 'p1');
+    s = move(s, 'p0', { type: 'pass' });
+    expect(s.phase).toBe('pending');
+    s = move(s, 'p2', { type: 'pass' });
+    expect(s.events).toContainEqual(expect.objectContaining({ kind: 'resolve', cancelled: true }));
+    expect(s.turn).toBe(0);
+  });
+
   it('needs a card on the table', () => {
     const s = game([[], ['sputa']], ['ruba']);
     expect(habanero.checkMove(s, { type: 'sputa', card: s.hands[1][0].id }, 'p1').ok).toBe(false);

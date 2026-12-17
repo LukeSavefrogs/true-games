@@ -58,8 +58,12 @@ export const HABANERO_HAND = 4;
 export const HABANERO_SPARE_MILK = 2;
 /** Cards seen by Sbirciata and Impiattamento. */
 export const HABANERO_PEEK = 3;
-/** Time to answer a card with a Sputa; every Sputa starts it again. */
-export const HABANERO_SPUTA_MS = 2500;
+/**
+ * A card waits until every other player answers it (Sputa or pass). This is
+ * only a safety limit, against a player who went away: then it takes effect.
+ * Every Sputa starts it again.
+ */
+export const HABANERO_ANSWER_MS = 15_000;
 
 export interface HabaneroRules {
   /** Seconds per move, 0 = no limit. */
@@ -94,6 +98,8 @@ export interface HabaneroPending {
   target: number | null;
   /** Who answered with a Sputa, in order: an odd number cancels the card. */
   sputa: number[];
+  /** Who let the last card (or Sputa) pass: once every other player did, it takes effect. */
+  passed: number[];
 }
 
 export type HabaneroEvent =
@@ -153,6 +159,8 @@ export interface HabaneroState {
 export type HabaneroMove =
   | { type: 'play'; card: number; target?: number }
   | { type: 'sputa'; card: number }
+  /** Let the card on the table (or the last Sputa) pass. */
+  | { type: 'pass' }
   | { type: 'draw' }
   /** New order of the top cards: `order[i]` is the old index of the card going to place i. */
   | { type: 'arrange'; order: number[] }
@@ -176,7 +184,7 @@ const clone = (s: HabaneroState): HabaneroState => ({
   alive: s.alive.slice(),
   out: s.out.slice(),
   known: s.known.map((k) => k.slice()),
-  pending: s.pending && { ...s.pending, sputa: s.pending.sputa.slice() },
+  pending: s.pending && { ...s.pending, sputa: s.pending.sputa.slice(), passed: s.pending.passed.slice() },
   events: [],
   seq: s.seq + 1,
 });
@@ -332,8 +340,14 @@ const isIndex = (v: unknown, n: number): v is number => typeof v === 'number' &&
 const lastAuthor = (p: HabaneroPending) => (p.sputa.length ? p.sputa[p.sputa.length - 1] : p.player);
 
 /** Who can still answer the card on the table with a Sputa. */
-export function habaneroCanSputa(s: Pick<HabaneroState, 'phase' | 'pending' | 'alive'>, player: number): boolean {
-  return s.phase === 'pending' && !!s.pending && s.alive[player] && lastAuthor(s.pending) !== player;
+export const habaneroCanSputa = (s: Pick<HabaneroState, 'phase' | 'pending' | 'alive'>, player: number) =>
+  habaneroWaitingFor(s).includes(player);
+
+/** Who still has to answer the card on the table (Sputa or pass). */
+export function habaneroWaitingFor(s: Pick<HabaneroState, 'phase' | 'pending' | 'alive'>): number[] {
+  const p = s.pending;
+  if (s.phase !== 'pending' || !p) return [];
+  return s.alive.flatMap((a, i) => (a && i !== lastAuthor(p) && !p.passed.includes(i) ? [i] : []));
 }
 
 /** Valid targets of Ruba ingrediente for `player`. */
@@ -403,6 +417,11 @@ export const habanero: TurnBasedGame<HabaneroState, HabaneroMove> = {
       return { ok: true, move: { type: 'sputa', card: card.id } };
     }
 
+    if (m.type === 'pass') {
+      if (!habaneroWaitingFor(s).includes(me)) return fail(msg('Non c’è niente a cui rispondere'));
+      return { ok: true, move: { type: 'pass' } };
+    }
+
     if (s.turn !== me) return fail(msg('Non è il tuo turno'));
     switch (m.type) {
       case 'play': {
@@ -456,9 +475,9 @@ export const habanero: TurnBasedGame<HabaneroState, HabaneroMove> = {
         const [card] = s.hands[me].splice(i, 1);
         s.discard.push(card);
         const target = move.target ?? null;
-        s.pending = { player: me, card, target, sputa: [] };
+        s.pending = { player: me, card, target, sputa: [], passed: [] };
         s.phase = 'pending';
-        s.deadline = now + HABANERO_SPUTA_MS;
+        s.deadline = now + HABANERO_ANSWER_MS;
         s.events.push({ kind: 'play', player: me, card, target });
         return s;
       }
@@ -466,10 +485,16 @@ export const habanero: TurnBasedGame<HabaneroState, HabaneroMove> = {
         const i = s.hands[me].findIndex((c) => c.id === move.card);
         s.discard.push(...s.hands[me].splice(i, 1));
         s.pending!.sputa.push(me);
-        s.deadline = now + HABANERO_SPUTA_MS;
+        // A new card to answer: everyone else answers again.
+        s.pending!.passed = [];
+        s.deadline = now + HABANERO_ANSWER_MS;
         s.events.push({ kind: 'sputa', player: me, cancels: s.pending!.sputa.length % 2 === 1 });
         return s;
       }
+      case 'pass':
+        s.pending!.passed.push(me);
+        if (habaneroWaitingFor(s).length === 0) resolve(s, now);
+        return s;
       case 'draw':
         draw(s, false, now);
         return s;
@@ -705,6 +730,8 @@ export function habaneroCpuSputa(
   s: HabaneroState,
   player: PlayerId,
   level: HabaneroLevel = 'medio',
+  /** Skip the chance of not seeing it (the CPU already decided to answer). */
+  decided = false,
 ): HabaneroMove | null {
   const me = s.players.indexOf(player);
   const p = s.pending;
@@ -726,5 +753,5 @@ export function habaneroCpuSputa(
       want = knownDeck(s, me)[0]?.kind === 'habanero';
     }
   }
-  return want && Math.random() < cfg.sputa ? { type: 'sputa', card: card.id } : null;
+  return want && (decided || Math.random() < cfg.sputa) ? { type: 'sputa', card: card.id } : null;
 }
