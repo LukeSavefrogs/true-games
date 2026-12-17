@@ -133,9 +133,7 @@ export function EndScreen({
   return (
     // Only the button (or Esc) shrinks it: a stray tap at the end of the
     // game must not hide the result.
-    <div className="end-overlay">
-      {card}
-    </div>
+    <div className="end-overlay">{card}</div>
   );
 }
 
