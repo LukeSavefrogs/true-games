@@ -1,5 +1,6 @@
 import type { GameOption, GameOptions, GameResult, MoveCheck, PlayerId, TurnBasedGame } from '../game';
 import { msg } from '../i18n';
+import { shuffle } from '../random';
 
 export type Seat = 0 | 1;
 export type MemorySize = '4x4' | '6x6' | '8x6';
@@ -109,15 +110,6 @@ export interface MemoryMove {
 
 const pick = <T extends string>(value: unknown, allowed: readonly T[], fallback: T): T =>
   allowed.includes(value as T) ? (value as T) : fallback;
-
-function shuffle<T>(items: T[], random: () => number): T[] {
-  const a = items.slice();
-  for (let i = a.length - 1; i > 0; i--) {
-    const j = Math.floor(random() * (i + 1));
-    [a[i], a[j]] = [a[j], a[i]];
-  }
-  return a;
-}
 
 /** Cards for `pairs` pairs: pictures picked at random from the theme, then shuffled. */
 export function memoryDeal(pairs: number, random = Math.random): number[] {

@@ -9,6 +9,7 @@ import {
   type TurnBasedGame,
 } from '../game';
 import { MATCH_OPTION, matchWinner, newMatch, recordHand, type MatchProgress } from './match';
+import { shuffle } from '../random';
 
 /**
  * Card of the 40-card deck: a number from 0 to 39.
@@ -172,12 +173,7 @@ export function rubamazzoOptions(b: RubamazzoBoard, card: Card): RubamazzoMove[]
 }
 
 export function shuffledDeck(): Card[] {
-  const deck = Array.from({ length: 40 }, (_, i) => i);
-  for (let i = deck.length - 1; i > 0; i--) {
-    const j = Math.floor(Math.random() * (i + 1));
-    [deck[i], deck[j]] = [deck[j], deck[i]];
-  }
-  return deck;
+  return shuffle(Array.from({ length: 40 }, (_, i) => i));
 }
 
 /** Three or more cards of the same value. */
