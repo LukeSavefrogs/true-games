@@ -15,7 +15,7 @@ Cada juego tiene sus **Reglas**, antes de la partida y durante ella.
 - **En línea**: crea una sala y comparte el enlace, o invita a tus amigos. Las partidas en línea dan puntos.
 - **Contra el ordenador**: en tu dispositivo, al nivel que elijas.
 - **En el mismo dispositivo**: dos jugadores por turnos en una sola pantalla.
-- **Solo**: juegos individuales como Snake, Sudoku, 2048 y Gioco del 15.
+- **Solo**: juegos individuales como Snake, Sudoku, 2048, Gioco del 15 y Atrapa el topo.
 
 Solo puede quedar a medias una partida individual. Si empiezas otra partida, la app pregunta antes y luego cierra la que estaba a medias como perdida.
 

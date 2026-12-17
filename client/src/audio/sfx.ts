@@ -48,6 +48,8 @@ const SOUNDS = {
   /** Snake: a bite into a fruit, a thump against a wall or itself. */
   eat: files('bite-1', 'bite-2', 'bite-3', 'bite-4', 'bite-5', 'bite-6', 'bite-7'),
   crash: files('thump-1', 'thump-2', 'thump-3'),
+  /** Acchiappa la talpa: a mole whacked. */
+  whack: files('thump-1', 'thump-2', 'thump-3'),
   /** Battaglia Navale: missed shot, hit, sunk. */
   splash: files('splash'),
   hit: files('hit'),
