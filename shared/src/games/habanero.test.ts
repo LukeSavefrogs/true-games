@@ -1,4 +1,4 @@
-import { describe, expect, it } from 'vitest';
+import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import {
   habanero,
   habaneroCpuMove,
@@ -7,6 +7,7 @@ import {
   HABANERO_COUNTS,
   HABANERO_HAND,
   HABANERO_SPARE_MILK,
+  HABANERO_SPUTA_LOCK_MS,
   type HabaneroCard,
   type HabaneroKind,
   type HabaneroLevel,
@@ -37,8 +38,22 @@ const play = (s: HabaneroState, player: string, kind: HabaneroKind, target?: num
   const c = s.hands[s.players.indexOf(player)].find((x) => x.kind === kind)!;
   return move(s, player, target === undefined ? { type: 'play', card: c.id } : { type: 'play', card: c.id, target });
 };
-const sputa = (s: HabaneroState, player: string) =>
-  move(s, player, { type: 'sputa', card: s.hands[s.players.indexOf(player)].find((x) => x.kind === 'sputa')!.id });
+/** A Sputa, then the moment in which no answer is taken goes by. */
+const sputa = (s: HabaneroState, player: string) => {
+  const next = move(s, player, {
+    type: 'sputa',
+    card: s.hands[s.players.indexOf(player)].find((x) => x.kind === 'sputa')!.id,
+  });
+  vi.advanceTimersByTime(HABANERO_SPUTA_LOCK_MS);
+  return next;
+};
+
+beforeEach(() => {
+  vi.useFakeTimers({ now: new Date('2026-12-17T12:00:00Z') });
+});
+afterEach(() => {
+  vi.useRealTimers();
+});
 
 describe('habanero setup', () => {
   it.each([2, 3, 4])('deals with %i players', (n) => {
@@ -235,6 +250,16 @@ describe('habanero sputa', () => {
     expect(s.turn).toBe(0);
   });
 
+  it('takes no answer just after a Sputa', () => {
+    let s = game([['digiuno'], ['sputa'], ['sputa']], ['ruba']);
+    s = play(s, 'p0', 'digiuno');
+    s = move(s, 'p1', { type: 'sputa', card: s.hands[1][0].id });
+    expect(habanero.checkMove(s, { type: 'sputa', card: s.hands[2][0].id }, 'p2').ok).toBe(false);
+    expect(habanero.checkMove(s, { type: 'pass' }, 'p0').ok).toBe(false);
+    vi.advanceTimersByTime(HABANERO_SPUTA_LOCK_MS);
+    expect(habanero.checkMove(s, { type: 'sputa', card: s.hands[2][0].id }, 'p2').ok).toBe(true);
+  });
+
   it('needs a card on the table', () => {
     const s = game([[], ['sputa']], ['ruba']);
     expect(habanero.checkMove(s, { type: 'sputa', card: s.hands[1][0].id }, 'p1').ok).toBe(false);
@@ -280,6 +305,7 @@ describe('habanero CPU', () => {
         if (s.phase === 'pending') {
           const answer = s.players.map((p) => [p, habaneroCpuSputa(s, p, level)] as const).find(([, m]) => m);
           s = answer ? move(s, answer[0], answer[1]!) : settle(s);
+          if (answer) vi.advanceTimersByTime(HABANERO_SPUTA_LOCK_MS);
         } else {
           const p = habanero.currentPlayer(s)!;
           s = move(s, p, habaneroCpuMove(s, p, level));

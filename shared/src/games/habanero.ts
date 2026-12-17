@@ -59,11 +59,15 @@ export const HABANERO_SPARE_MILK = 2;
 /** Cards seen by Sbirciata and Impiattamento. */
 export const HABANERO_PEEK = 3;
 /**
- * A card waits until every other player answers it (Sputa or pass). This is
- * only a safety limit, against a player who went away: then it takes effect.
- * Every Sputa starts it again.
+ * Time to answer a card with a Sputa: then it takes effect, or at once if
+ * every other player lets it pass. Every Sputa starts it again.
  */
-export const HABANERO_ANSWER_MS = 15_000;
+export const HABANERO_SPUTA_MS = 3000;
+/**
+ * After a Sputa no answer is taken for this long, so two players tapping at
+ * the same moment can't both spit: the first one wins.
+ */
+export const HABANERO_SPUTA_LOCK_MS = 500;
 
 export interface HabaneroRules {
   /** Seconds per move, 0 = no limit. */
@@ -100,6 +104,8 @@ export interface HabaneroPending {
   sputa: number[];
   /** Who let the last card (or Sputa) pass: once every other player did, it takes effect. */
   passed: number[];
+  /** No answer is taken before this time (just after a Sputa). */
+  lockedUntil?: number;
 }
 
 export type HabaneroEvent =
@@ -343,6 +349,9 @@ const lastAuthor = (p: HabaneroPending) => (p.sputa.length ? p.sputa[p.sputa.len
 export const habaneroCanSputa = (s: Pick<HabaneroState, 'phase' | 'pending' | 'alive'>, player: number) =>
   habaneroWaitingFor(s).includes(player);
 
+/** Just after a Sputa, no answer is taken for a moment. */
+const answerLocked = (s: HabaneroState, now = Date.now()) => (s.pending?.lockedUntil ?? 0) > now;
+
 /** Who still has to answer the card on the table (Sputa or pass). */
 export function habaneroWaitingFor(s: Pick<HabaneroState, 'phase' | 'pending' | 'alive'>): number[] {
   const p = s.pending;
@@ -414,11 +423,13 @@ export const habanero: TurnBasedGame<HabaneroState, HabaneroMove> = {
       if (!card || card.kind !== 'sputa') return fail(msg('Non hai questa carta'));
       if (s.phase !== 'pending' || !s.pending) return fail(msg('Non c’è niente da annullare'));
       if (!habaneroCanSputa(s, me)) return fail(msg('Non puoi annullare la tua stessa carta'));
+      if (answerLocked(s)) return fail(msg('Qualcuno ha appena sputato: aspetta un attimo'));
       return { ok: true, move: { type: 'sputa', card: card.id } };
     }
 
     if (m.type === 'pass') {
       if (!habaneroWaitingFor(s).includes(me)) return fail(msg('Non c’è niente a cui rispondere'));
+      if (answerLocked(s)) return fail(msg('Qualcuno ha appena sputato: aspetta un attimo'));
       return { ok: true, move: { type: 'pass' } };
     }
 
@@ -477,7 +488,7 @@ export const habanero: TurnBasedGame<HabaneroState, HabaneroMove> = {
         const target = move.target ?? null;
         s.pending = { player: me, card, target, sputa: [], passed: [] };
         s.phase = 'pending';
-        s.deadline = now + HABANERO_ANSWER_MS;
+        s.deadline = now + HABANERO_SPUTA_MS;
         s.events.push({ kind: 'play', player: me, card, target });
         return s;
       }
@@ -487,7 +498,8 @@ export const habanero: TurnBasedGame<HabaneroState, HabaneroMove> = {
         s.pending!.sputa.push(me);
         // A new card to answer: everyone else answers again.
         s.pending!.passed = [];
-        s.deadline = now + HABANERO_ANSWER_MS;
+        s.pending!.lockedUntil = now + HABANERO_SPUTA_LOCK_MS;
+        s.deadline = now + HABANERO_SPUTA_MS;
         s.events.push({ kind: 'sputa', player: me, cancels: s.pending!.sputa.length % 2 === 1 });
         return s;
       }
@@ -575,6 +587,8 @@ export interface HabaneroView {
   traps: number[];
   /** Time left before the deadline (ms). */
   timeLeft: number | null;
+  /** Time left before answers are taken again, just after a Sputa (ms). */
+  lockLeft: number;
   events: HabaneroEvent[];
   seq: number;
   winner: number | null;
@@ -625,6 +639,7 @@ export function habaneroView(s: HabaneroState, viewer: PlayerId | null, now = Da
     top,
     traps,
     timeLeft: s.deadline === null || s.phase === 'over' ? null : Math.max(0, s.deadline - now),
+    lockLeft: Math.max(0, (s.pending?.lockedUntil ?? 0) - now),
     events: s.events.map((e) => hideEvent(e, me)),
     seq: s.seq,
     winner: s.winner,
