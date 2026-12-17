@@ -16,6 +16,8 @@ y este proyecto sigue el [Versionado Semántico](https://semver.org/lang/es/spec
 
 ### Cambiado
 
+- El ordenador piensa más antes de cada jugada, en todos los juegos, y
+  sus pausas varían un poco, así sus jugadas se siguen mejor.
 - **Fin de partida**: un toque fuera del resultado ya no lo oculta; se
   reduce con su botón de flecha (o Esc).
 

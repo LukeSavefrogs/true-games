@@ -16,6 +16,8 @@ e questo progetto segue il [Versionamento Semantico](https://semver.org/lang/it/
 
 ### Modificato
 
+- Il computer pensa più a lungo prima di ogni mossa, in tutti i giochi,
+  e le sue pause variano un po', così le sue mosse si seguono meglio.
 - **Fine partita**: un tocco fuori dal risultato non lo nasconde più; si
   riduce con il suo pulsante a freccia (o Esc).
 
