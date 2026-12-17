@@ -9,6 +9,11 @@ y este proyecto sigue el [Versionado Semántico](https://semver.org/lang/es/spec
 
 ## [Unreleased]
 
+### Añadido
+
+- **Dominó**: arrastra una ficha a la mesa para jugarla, o tócala como
+  antes.
+
 ## [0.8.0] - 2026-12-17
 
 ### Añadido

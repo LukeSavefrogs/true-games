@@ -9,6 +9,11 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Added
+
+- **Dominoes**: drag a tile onto the table to play it, or tap it as
+  before.
+
 ## [0.8.0] - 2026-12-17
 
 ### Added

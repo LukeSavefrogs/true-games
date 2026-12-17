@@ -9,6 +9,11 @@ e questo progetto segue il [Versionamento Semantico](https://semver.org/lang/it/
 
 ## [Unreleased]
 
+### Aggiunto
+
+- **Domino**: trascina una tessera sul tavolo per giocarla, oppure
+  toccala come prima.
+
 ## [0.8.0] - 2026-12-17
 
 ### Aggiunto
