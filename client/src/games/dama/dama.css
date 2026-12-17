@@ -153,12 +153,16 @@
   opacity: 0.45;
 }
 
-/* The piece that just moved slides from its start cell; the captured ones fade. */
-.dama-piece.arrived {
-  animation: dama-slide 0.28s ease-out;
+/*
+ * The piece that just moved retraces its path (DamaBoard animates it); the
+ * captured ones fade as it jumps over them. Its cell is lifted above the
+ * others, so the piece slides over the board, not under the next cells.
+ */
+.dama-cell.moving {
+  z-index: 2;
 }
 .dama-piece.crowned svg {
-  animation: dama-crown 0.5s 0.25s ease-out backwards;
+  animation: dama-crown 0.5s var(--crown-delay, 0.25s) ease-out backwards;
 }
 .dama-piece.gone {
   position: absolute;
@@ -166,11 +170,6 @@
   margin: auto;
   animation: dama-gone 0.45s 0.15s ease-in forwards;
   pointer-events: none;
-}
-@keyframes dama-slide {
-  from {
-    transform: translate(calc(var(--dx) * 128%), calc(var(--dy) * 128%));
-  }
 }
 @keyframes dama-crown {
   from {
@@ -185,13 +184,12 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .dama-piece.arrived,
   .dama-piece.crowned svg {
     animation: none;
   }
   .dama-piece.gone {
     animation-duration: 0.01s;
-    animation-delay: 0s;
+    animation-delay: 0s !important;
   }
 }
 

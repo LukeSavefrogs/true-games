@@ -3,9 +3,7 @@ import { SOLO_RESULT_GAMES, SOLO_RULES, type MyRecord, type RecordRow, type Solo
 import { Medal, Trophy } from 'lucide-react';
 import { useEffect, useState } from 'react';
 import { Link } from 'react-router';
-import { Avatar } from '../components/Avatar';
-import { LevelBadge } from '../components/Level';
-import { PlayerTitle } from '../components/PlayerTitle';
+import { PlayerCell } from '../components/PlayerCell';
 import { RetryError } from '../components/RetryError';
 import { findGame } from '../games';
 import { formatRecord, RECORD_COLUMNS, RECORD_HINTS, SOLO_LEVEL_NAMES } from '../games/soloRecords';
@@ -154,10 +152,7 @@ export function RecordsBoard() {
                 <tr key={r.playerId} className={r.name === account?.username ? 'me' : ''}>
                   <td>{place <= 3 ? <Medal size={20} className={`medal medal-${place}`} /> : place}</td>
                   <td>
-                    <span className="player-cell">
-                      <Avatar id={r.avatar} name={r.name} size={28} frame={r.frame} /> {r.name}{' '}
-                      <LevelBadge level={r.level} /> <PlayerTitle id={r.title} />
-                    </span>
+                    <PlayerCell name={r.name} avatar={r.avatar} frame={r.frame} level={r.level} title={r.title} />
                   </td>
                   <td>
                     <b>{formatRecord(gameId, r.value)}</b>
