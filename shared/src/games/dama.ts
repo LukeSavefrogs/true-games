@@ -1,5 +1,6 @@
 import type { GameOption, GameOptions, GameResult, MoveCheck, PlayerId, TurnBasedGame } from '../game';
 import { msg } from '../i18n';
+import { randomItem } from '../random';
 
 /**
  * Dama Italiana on an 8×8 board. Cells are numbered row * 8 + col, row 0 at
@@ -418,7 +419,7 @@ export const dama: TurnBasedGame<DamaState, DamaMove> = {
     }
     // Out of time for the move: a legal one is played at random.
     const legal = damaMoves(s.board, s.turn, s);
-    return play(s, legal[Math.floor(Math.random() * legal.length)], now, true);
+    return play(s, randomItem(legal), now, true);
   },
 };
 
@@ -500,7 +501,7 @@ export function damaCpuMove(
   mistakeRate = 0,
 ): number[] {
   const legal = damaMoves(s.board, s.turn, s);
-  if (Math.random() < mistakeRate) return legal[Math.floor(Math.random() * legal.length)].path;
+  if (Math.random() < mistakeRate) return randomItem(legal).path;
   let best = -Infinity;
   let options: DamaPlay[] = [];
   for (const m of legal) {
@@ -510,7 +511,7 @@ export function damaCpuMove(
       options = [m];
     } else if (score === best) options.push(m);
   }
-  return options[Math.floor(Math.random() * options.length)].path;
+  return randomItem(options).path;
 }
 
 /** The computer accepts a draw when it isn't ahead. */

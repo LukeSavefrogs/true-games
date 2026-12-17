@@ -1,5 +1,6 @@
 import type { GameOption, GameOptions, GameResult, MoveCheck, PlayerId, TurnBasedGame } from '../game';
 import { msg } from '../i18n';
+import { randomItem } from '../random';
 
 /*
  * Air Hockey, played in real time. The table is AH_W × AH_H units, y going
@@ -282,9 +283,7 @@ export const airhockey: TurnBasedGame<AirHockeyState, AirHockeyMove> = {
   setup(players, options?: GameOptions) {
     const goals = Number(options?.goals);
     const chosen = options?.table;
-    const table = AH_TABLES.includes(chosen as AirHockeyTable)
-      ? (chosen as AirHockeyTable)
-      : AH_TABLES[Math.floor(Math.random() * AH_TABLES.length)];
+    const table = AH_TABLES.includes(chosen as AirHockeyTable) ? (chosen as AirHockeyTable) : randomItem(AH_TABLES);
     const now = Date.now();
     return {
       players: players.slice(0, 2),

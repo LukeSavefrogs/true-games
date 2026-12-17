@@ -1,5 +1,6 @@
 import type { GameOption, GameOptions, GameResult, MoveCheck, PlayerId, TurnBasedGame } from '../game';
 import { msg } from '../i18n';
+import { randomInt } from '../random';
 
 export type FarkleMode = 'quick' | 'classic';
 export type FarkleTimer = 'none' | 'turn20' | 'turn40';
@@ -205,7 +206,7 @@ export interface FarkleState {
 
 export type FarkleMove = { type: 'roll' } | { type: 'keep'; picks: number[]; then: 'roll' | 'bank' };
 
-const rollDice = (n: number) => Array.from({ length: n }, () => 1 + Math.floor(Math.random() * 6));
+const rollDice = (n: number) => Array.from({ length: n }, () => 1 + randomInt(6));
 
 const pick = <T extends string>(value: unknown, allowed: readonly T[], fallback: T): T =>
   allowed.includes(value as T) ? (value as T) : fallback;

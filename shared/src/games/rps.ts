@@ -1,5 +1,6 @@
 import type { GameOption, GameOptions, GameResult, MoveCheck, PlayerId, TurnBasedGame } from '../game';
 import { msg } from '../i18n';
+import { randomItem } from '../random';
 
 export type RpsSign = 'rock' | 'paper' | 'scissors' | 'lizard' | 'spock';
 
@@ -120,11 +121,9 @@ export function rpsAllowed(s: Pick<RpsState, 'signs' | 'noRepeat' | 'history'>, 
   return s.signs.filter((x) => x !== last);
 }
 
-const randomOf = <T>(list: readonly T[]): T => list[Math.floor(Math.random() * list.length)];
-
 /** Computer choice: at random among the allowed signs (the best you can do). */
 export function rpsCpuMove(s: RpsState, player: number): RpsSign {
-  return randomOf(rpsAllowed(s, player));
+  return randomItem(rpsAllowed(s, player));
 }
 
 const nextDeadline = (s: RpsState, now: number) => (s.timed ? now + RPS_REVEAL_MS + RPS_TIMER_SECONDS * 1000 : null);
@@ -222,7 +221,7 @@ export const rps: TurnBasedGame<RpsState, RpsMove> = {
   expire(s, now) {
     if (s.winner !== null || s.deadline === null || s.deadline > now) return s;
     // Out of time: a random sign for whoever hasn't chosen yet.
-    const picks = s.picks.map((p, i) => p ?? randomOf(rpsAllowed(s, i))) as RpsState['picks'];
+    const picks = s.picks.map((p, i) => p ?? randomItem(rpsAllowed(s, i))) as RpsState['picks'];
     return resolve({ ...s, picks }, now);
   },
 };

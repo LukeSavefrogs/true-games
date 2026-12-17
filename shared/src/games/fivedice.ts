@@ -1,5 +1,6 @@
 import type { GameResult, MoveCheck, PlayerId, TurnBasedGame } from '../game';
 import { msg } from '../i18n';
+import { randomInt } from '../random';
 
 export const FIVEDICE_DICE = 5;
 export const FIVEDICE_ROLLS = 3;
@@ -123,7 +124,7 @@ export interface FiveDiceState {
 
 export type FiveDiceMove = { type: 'roll'; hold: number[] } | { type: 'score'; box: FiveDiceBox };
 
-const rollDie = () => 1 + Math.floor(Math.random() * 6);
+const rollDie = () => 1 + randomInt(6);
 
 /** Boxes filled by a player: their round is this + 1. */
 export const fiveDiceFilled = (sheet: FiveDiceSheet) => FIVEDICE_BOXES.filter((b) => sheet[b] !== null).length;

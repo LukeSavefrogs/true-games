@@ -1,5 +1,6 @@
 import type { GameOption, GameOptions, GameResult, MoveCheck, PlayerId, TurnBasedGame } from '../game';
 import { msg } from '../i18n';
+import { randomItem } from '../random';
 
 export type Disc = 0 | 1;
 export type Slot = Disc | null;
@@ -280,7 +281,7 @@ export const forza4: TurnBasedGame<Forza4State, Forza4Move> = {
     }
     // Out of time for the move: a disc goes in a random column.
     const free = forza4Columns(s);
-    return play(s, free[Math.floor(Math.random() * free.length)], now, true);
+    return play(s, randomItem(free), now, true);
   },
 };
 
@@ -372,7 +373,7 @@ function negamax(
 /** Computer move: looks `depth` moves ahead; `mistakeRate` = probability of playing at random. */
 export function forza4CpuMove(s: Forza4State, depth = 4, mistakeRate = 0): number {
   const free = forza4Columns(s);
-  if (Math.random() < mistakeRate) return free[Math.floor(Math.random() * free.length)];
+  if (Math.random() < mistakeRate) return randomItem(free);
   const all = order(s.cols);
   const cols = all.filter((c) => free.includes(c));
   const remove = s.mode === 'remove';
@@ -391,5 +392,5 @@ export function forza4CpuMove(s: Forza4State, depth = 4, mistakeRate = 0): numbe
       options = [c];
     } else if (score === best) options.push(c);
   }
-  return options[Math.floor(Math.random() * options.length)];
+  return randomItem(options);
 }
