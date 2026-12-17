@@ -13,6 +13,9 @@ import {
   moleWhack,
   mole,
   MOLE_DUEL_COUNTDOWN_MS,
+  MOLE_MIN_REACTION_MS,
+  MOLE_MIN_TAP_GAP_MS,
+  moleAdvanceShared,
   moleDuelAdvance,
   moleDuelApply,
   moleDuelSetup,
@@ -137,13 +140,38 @@ describe('Acchiappa la talpa', () => {
   });
 });
 
+describe('Acchiappa la talpa, 1 vs 1 on one device', () => {
+  it('brings out the same creatures for both, whatever each one hits', () => {
+    const rng = seededRng(3);
+    let source = moleStart('medium');
+    let players = [moleStart('medium'), moleStart('medium')];
+    const seen: [string, string] = ['', ''];
+    for (let ms = 0; ms < MOLE_GAME_MS; ms += 16) {
+      const step = moleAdvanceShared(source, players, 16, rng);
+      source = step.source;
+      players = step.players.map((p) => p.state);
+      players.forEach((p, i) => {
+        for (const [hole, c] of p.holes.entries()) if (c && c.upAt === p.ms) seen[i] += `${hole}${c.kind}${c.upAt};`;
+      });
+      // Only the first player hits, as soon as something shows.
+      const hole = players[0].holes.findIndex((c) => c && !c.dizzy);
+      if (hole >= 0) players[0] = moleWhack(players[0], hole).state;
+    }
+    expect(players.every((p) => p.over)).toBe(true);
+    expect(seen[0].length).toBeGreaterThan(100);
+    expect(seen[0]).toBe(seen[1]);
+    expect(players[0].score).toBeGreaterThan(players[1].score);
+    expect(seen[0]).toMatch(/gold|helmet|bunny/);
+  });
+});
+
 describe('Acchiappa la talpa, 1 vs 1 online', () => {
   const T0 = 1_000_000;
   const start = T0 + MOLE_DUEL_COUNTDOWN_MS;
   /** A duel with `kind` out in hole 4 (id 7), at the start. */
   function duel(kind: MoleKind = 'mole'): MoleDuelState {
     const s = moleDuelSetup(['a', 'b'], { level: 'medium' }, T0);
-    s.holes[4] = { id: 7, kind, downAt: start + 1000, hits: 0, dizzy: false, by: null, points: 0 };
+    s.holes[4] = { id: 7, kind, upAt: start - 200, downAt: start + 1000, hits: 0, dizzy: false, by: null, points: 0 };
     s.nextAt = start + 5000;
     return s;
   }
@@ -154,7 +182,30 @@ describe('Acchiappa la talpa, 1 vs 1 online', () => {
     const s = tap(duel(), 'b', 7);
     expect(s.holes[4]).toMatchObject({ dizzy: true, by: 1, points: 1 });
     expect(s.scores).toEqual([0, 1]);
-    expect(tap(s, 'a', 7, start + 120)).toEqual(s);
+    const late = tap(s, 'a', 7, start + 120);
+    expect(late.scores).toEqual(s.scores);
+    expect(late.holes).toEqual(s.holes);
+  });
+
+  it('ignores taps faster than a person: right after a creature shows, or in a burst', () => {
+    const fresh = { ...duel(), holes: duel().holes.map((c) => c && { ...c, upAt: start + 50 }) };
+    expect(tap(fresh, 'a', 7, start + 100).scores).toEqual([0, 0]);
+    expect(tap(fresh, 'a', 7, start + 50 + MOLE_MIN_REACTION_MS).scores).toEqual([1, 0]);
+    const missed = tap(duel(), 'a', null, start + 100, 0);
+    expect(tap(missed, 'a', 7, start + 100 + MOLE_MIN_TAP_GAP_MS - 1).scores).toEqual([0, 0]);
+    expect(tap(missed, 'a', 7, start + 100 + MOLE_MIN_TAP_GAP_MS).scores).toEqual([1, 0]);
+  });
+
+  it('gives creatures ids nobody can guess', () => {
+    const rng = seededRng(9);
+    let s = moleDuelSetup(['a', 'b'], { level: 'hard' }, T0);
+    const ids: number[] = [];
+    for (let now = start; ids.length < 6; now += 50) {
+      s = moleDuelAdvance(s, now, rng);
+      for (const c of s.holes) if (c && !ids.includes(c.id)) ids.push(c.id);
+    }
+    const steps = ids.slice(1).map((id, i) => id - ids[i]);
+    expect(steps.some((d) => d !== 1)).toBe(true);
   });
 
   it('ignores taps before the countdown ends, and late taps on a creature gone or replaced', () => {
@@ -195,19 +246,19 @@ describe('Acchiappa la talpa, 1 vs 1 online', () => {
     const rng = seededRng(5);
     let s = moleDuelSetup(['a', 'b'], { level: 'hard' }, T0);
     let now = T0;
-    let ids = 0;
+    let taps = 0;
     while (!mole.result(s)) {
       now = mole.deadline!(s)!;
       s = moleDuelAdvance(s, now, rng);
-      // Each player taps a different creature a little after it comes out.
+      // A creature out long enough to be seen goes to "a" two times out of three.
       s.holes.forEach((c, hole) => {
-        if (c && !c.dizzy && c.kind !== 'bunny' && c.id > ids) {
-          ids = c.id;
-          s = moleDuelApply(s, { hole, id: c.id }, c.id % 3 ? 'a' : 'b', now + 50, rng);
+        if (c && !c.dizzy && c.kind !== 'bunny' && now - c.upAt >= MOLE_MIN_REACTION_MS) {
+          s = moleDuelApply(s, { hole, id: c.id }, taps++ % 3 ? 'a' : 'b', now, rng);
         }
       });
     }
     expect(now).toBe(start + 60_000);
+    expect(s.scores[1]).toBeGreaterThan(0);
     expect(s.scores[0]).toBeGreaterThan(s.scores[1]);
     expect(mole.result(s)).toEqual({ winners: ['a'] });
   });

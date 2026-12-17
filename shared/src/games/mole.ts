@@ -154,7 +154,7 @@ const STAY: Record<MoleKind, number> = { mole: 1, gold: 0.65, helmet: 1.35, bunn
  * unhit mole getting away breaks the combo, and costs a life in "three
  * lives"), new ones come out, a timed game ends after a minute.
  */
-export function moleAdvance(state: MoleState, dt: number, rng: Rng = Math.random) {
+export function moleAdvance(state: MoleState, dt: number, rng: Rng = Math.random, spawn = true) {
   if (state.over) return { state, events: [] as MoleEvent[] };
   const s: MoleState = { ...state, holes: state.holes.slice(), freeAt: state.freeAt.slice(), ms: state.ms + dt };
   const events: MoleEvent[] = [];
@@ -173,7 +173,7 @@ export function moleAdvance(state: MoleState, dt: number, rng: Rng = Math.random
   if ((s.level === 'lives' && s.lives <= 0) || (s.level !== 'lives' && s.ms >= MOLE_GAME_MS)) {
     return { state: { ...s, holes: s.holes.map(() => null), lives: Math.max(0, s.lives), over: true }, events };
   }
-  if (s.ms >= s.nextAt) {
+  if (spawn && s.ms >= s.nextAt) {
     const pace = molePace(s);
     const up = s.holes.filter((c) => c && !c.dizzy).length;
     const free = s.holes.flatMap((c, i) => (c === null && s.freeAt[i] <= s.ms ? [i] : []));
@@ -187,6 +187,27 @@ export function moleAdvance(state: MoleState, dt: number, rng: Rng = Math.random
     }
   }
   return { state: s, events };
+}
+
+/**
+ * Two players on one device, a meadow each: the creatures come out of a
+ * third meadow nobody plays, and are copied into both, so both get the same
+ * ones at the same time whatever they hit.
+ */
+export function moleAdvanceShared(source: MoleState, players: MoleState[], dt: number, rng: Rng = Math.random) {
+  const next = moleAdvance(source, dt, rng).state;
+  const spawned = next.holes.flatMap((c, i) => (c && source.holes[i] === null ? [[i, c] as const] : []));
+  // Nobody hits the source: count what came out, so the first plain moles end as alone.
+  const shared = { ...next, hits: next.hits + spawned.length };
+  const results = players.map((p) => {
+    const { state, events } = moleAdvance(p, dt, rng, false);
+    if (state.over || spawned.length === 0) return { state, events };
+    const holes = state.holes.slice();
+    // A hole still showing a dizzy creature (hit late) makes room for the new one.
+    for (const [i, c] of spawned) if (holes[i] === null || holes[i]!.dizzy) holes[i] = { ...c };
+    return { state: { ...state, holes }, events };
+  });
+  return { source: shared, players: results };
 }
 
 /** A tap on a hole: a hit, a helmet bonk, a bunny, or a miss (which breaks the combo). */
@@ -252,10 +273,21 @@ export const MOLE_OPTIONS: readonly GameOption[] = [
 /** From the setup to the first mole: a countdown, so both players are ready. */
 export const MOLE_DUEL_COUNTDOWN_MS = 3000;
 
+/** Taps sooner than this after a creature came out are ignored: nobody sees and taps that fast. */
+export const MOLE_MIN_REACTION_MS = 150;
+
+/** Taps by one player closer than this are ignored (a script, not fingers). */
+export const MOLE_MIN_TAP_GAP_MS = 40;
+
 export interface MoleDuelCritter {
-  /** Unique in the game: a tap names the creature it saw, so a late tap can't hit the next one. */
+  /**
+   * Random: a tap names the creature it saw, so a late tap can't hit the next
+   * one, and nobody can guess the next one before it shows.
+   */
   id: number;
   kind: MoleKind;
+  /** When it came out (ms since the epoch): faster taps than a person can make are ignored. */
+  upAt: number;
   /** When it goes back down (ms since the epoch). */
   downAt: number;
   hits: number;
@@ -274,9 +306,10 @@ export interface MoleDuelState {
   holes: (MoleDuelCritter | null)[];
   freeAt: number[];
   nextAt: number;
-  nextId: number;
   scores: number[];
   streaks: number[];
+  /** Each player's last tap (ms since the epoch), to ignore bursts no person can make. */
+  lastTap: number[];
   /** Creatures whacked by anyone (the first few are plain moles). */
   hits: number;
   over: boolean;
@@ -304,9 +337,9 @@ export function moleDuelSetup(players: PlayerId[], options?: GameOptions, now = 
     holes: Array(MOLE_HOLES).fill(null),
     freeAt: Array(MOLE_HOLES).fill(0),
     nextAt: start + 600,
-    nextId: 1,
     scores: players.map(() => 0),
     streaks: players.map(() => 0),
+    lastTap: players.map(() => 0),
     hits: 0,
     over: false,
   };
@@ -333,8 +366,9 @@ export function moleDuelAdvance(state: MoleDuelState, now: number, rng: Rng = Ma
       const kind = pickKind({ hits: s.hits } as MoleState, rng);
       const hole = free[randomInt(free.length, rng)];
       s.holes[hole] = {
-        id: s.nextId++,
+        id: 1 + randomInt(2 ** 31 - 1, rng),
         kind,
+        upAt: s.nextAt,
         downAt: s.nextAt + Math.round(pace.upMs * STAY[kind]),
         hits: 0,
         dizzy: false,
@@ -370,34 +404,37 @@ export function moleDuelApply(
   const s = moleDuelAdvance(state, now, rng);
   const me = s.players.indexOf(player);
   if (s.over || me < 0 || now < s.start) return s;
+  if (now - s.lastTap[me] < MOLE_MIN_TAP_GAP_MS) return s;
+  const lastTap = s.lastTap.slice();
+  lastTap[me] = now;
   const c = s.holes[move.hole];
   const streaks = s.streaks.slice();
   const scores = s.scores.slice();
   const holes = s.holes.slice();
   if (move.id === null) {
     // A hole that looked empty, and still is: a miss breaks this player's combo.
-    if (c) return s;
+    if (c) return { ...s, lastTap };
     streaks[me] = 0;
-    return { ...s, streaks };
+    return { ...s, streaks, lastTap };
   }
-  if (!c || c.id !== move.id || c.dizzy) return s;
+  if (!c || c.id !== move.id || c.dizzy || now - c.upAt < MOLE_MIN_REACTION_MS) return { ...s, lastTap };
   const dizzy = { ...c, dizzy: true, hits: c.hits + 1, by: me, downAt: now + MOLE_DIZZY_MS };
   if (c.kind === 'bunny') {
     const points = -Math.min(MOLE_BUNNY_PENALTY, scores[me]);
     scores[me] += points;
     streaks[me] = 0;
     holes[move.hole] = { ...dizzy, points };
-    return { ...s, holes, scores, streaks };
+    return { ...s, holes, scores, streaks, lastTap };
   }
   if (c.kind === 'helmet' && c.hits === 0) {
     holes[move.hole] = { ...c, hits: 1, downAt: Math.max(c.downAt, now + 500) };
-    return { ...s, holes };
+    return { ...s, holes, lastTap };
   }
   const points = MOLE_POINTS[c.kind] * moleCombo(streaks[me]);
   scores[me] += points;
   streaks[me]++;
   holes[move.hole] = { ...dizzy, points };
-  return { ...s, holes, scores, streaks, hits: s.hits + 1 };
+  return { ...s, holes, scores, streaks, lastTap, hits: s.hits + 1 };
 }
 
 /** What a player sees: times as milliseconds from now, so clocks needn't agree. */
@@ -409,7 +446,7 @@ export interface MoleDuelView {
   /** Until the first mole, and until the end. */
   startsIn: number;
   timeLeft: number;
-  holes: (Omit<MoleDuelCritter, 'downAt'> | null)[];
+  holes: (Omit<MoleDuelCritter, 'upAt' | 'downAt'> | null)[];
   scores: number[];
   streaks: number[];
   over: boolean;
