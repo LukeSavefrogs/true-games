@@ -14,11 +14,11 @@ y este proyecto sigue el [Versionado Semántico](https://semver.org/lang/es/spec
 ### Añadido
 
 - **Atrapa el topo**: un nuevo juego arcade en el que tocas los topos, no
-  al conejo. Solo (60 segundos o **Tres vidas**) o 1 contra 1, en línea o
+  el conejo. Solo (60 segundos o **Tres vidas**) o 1 contra 1, en línea o
   en el mismo dispositivo.
-- **Catálogo**: los juegos se dividen en categorías (cartas, tablero,
-  dados, rompecabezas y más), y el panel **Filtros** permite elegir varios
-  jugadores y categorías.
+- **Catálogo**: los juegos se dividen en categorías, también varias por
+  juego, visibles en su página; el panel **Filtros** junto a la búsqueda
+  elige varios números de jugadores y categorías.
 
 ### Cambiado
 
@@ -34,7 +34,7 @@ y este proyecto sigue el [Versionado Semántico](https://semver.org/lang/es/spec
 
 - **Juegos de cartas**: la mesa, los mazos y tu mano se quedan quietos
   cuando cambian los textos o llegan cartas, y las cartas que llegan
-  juntas ya no se superponen mal.
+  juntas ya no se superponen mal por un momento.
 
 ## [0.7.1] - 2026-12-17
 

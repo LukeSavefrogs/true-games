@@ -16,9 +16,9 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - **Catch the Mole**: a new arcade game where you tap the moles, not the
   bunny. Alone (60 seconds or **Three lives**) or 1 vs 1, online or on the
   same device.
-- **Catalog**: games are grouped into categories (cards, board, dice,
-  puzzles and more), and the **Filters** panel lets you pick several
-  players and categories.
+- **Catalog**: games are grouped into categories, a game also in several,
+  shown on its page; the **Filters** panel by the search picks several
+  player counts and categories.
 
 ### Changed
 
@@ -32,8 +32,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ### Fixed
 
 - **Card games**: the table, the piles and your hand stay still when texts
-  change or cards fly in, and cards landing together no longer overlap the
-  wrong way.
+  change or cards fly in, and cards landing together no longer overlap
+  wrongly for a moment.
 
 ## [0.7.1] - 2026-12-17
 

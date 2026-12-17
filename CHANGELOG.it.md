@@ -16,9 +16,9 @@ e questo progetto segue il [Versionamento Semantico](https://semver.org/lang/it/
 - **Acchiappa la talpa**: un nuovo gioco arcade in cui tocchi le talpe,
   non il coniglio. Da soli (60 secondi o **Tre vite**) o 1 contro 1,
   online o sullo stesso dispositivo.
-- **Catalogo**: i giochi sono divisi in categorie (carte, tavolo, dadi,
-  rompicapo e altre), e il pannello **Filtri** permette di scegliere più
-  giocatori e categorie.
+- **Catalogo**: i giochi sono divisi in categorie, anche più di una,
+  mostrate nella loro pagina; il pannello **Filtri** accanto alla ricerca
+  sceglie più numeri di giocatori e categorie.
 
 ### Modificato
 
@@ -34,7 +34,7 @@ e questo progetto segue il [Versionamento Semantico](https://semver.org/lang/it/
 
 - **Giochi di carte**: il tavolo, i mazzi e la tua mano restano fermi
   quando cambiano i testi o arrivano le carte, e le carte che arrivano
-  insieme non si sovrappongono più male.
+  insieme non si sovrappongono più male per un attimo.
 
 ## [0.7.1] - 2026-12-17
 
