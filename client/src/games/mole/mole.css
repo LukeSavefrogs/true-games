@@ -151,6 +151,7 @@
   border-radius: 20px;
   border: 2px solid var(--mole-grass-edge);
   background:
+    url("../../assets/mole/meadow.svg") center / 100% 100% no-repeat,
     radial-gradient(60% 40% at 20% 10%, rgb(255 255 255 / 0.35), transparent 70%),
     linear-gradient(180deg, var(--mole-grass), var(--mole-grass-2));
   box-shadow: 0 8px 22px rgb(45 40 67 / 0.16);
@@ -187,6 +188,14 @@
 }
 .mole-mound-dark {
   fill: var(--mole-dirt-dark);
+}
+/* Grass tufts at the sides of each hole, in front of the mound. */
+.mole-tuft {
+  fill: none;
+  stroke: light-dark(#5c9a4a, #7fb36a);
+  stroke-width: 1.8;
+  stroke-linecap: round;
+  opacity: 0.8;
 }
 
 /* Down in the hole by default; out when up. */
