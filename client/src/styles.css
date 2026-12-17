@@ -825,14 +825,13 @@ h2,
   padding-top: 0.7rem;
   border-top: 1px solid var(--line);
 }
-.link-btn {
-  border: none;
-  background: none;
+.filter-foot .link-btn {
+  align-self: center;
   padding: 0.3rem 0;
-  color: var(--accent);
+  font-size: inherit;
   font-weight: 600;
 }
-.link-btn:disabled {
+.filter-foot .link-btn:disabled {
   color: var(--muted);
 }
 /* The active filters under the search, removed with a tap. */
