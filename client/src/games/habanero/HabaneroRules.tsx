@@ -6,14 +6,25 @@ import { tr } from '../../i18n';
 import { CardBack, CardFace, CARDS } from './HabaneroCard';
 import './habanero.css';
 
-const ACTIONS: HabaneroKind[] = ['digiuno', 'assaggia', 'sbirciata', 'impiattamento', 'raschia', 'rimescola', 'ruba', 'sputa'];
+const ACTIONS: HabaneroKind[] = [
+  'digiuno',
+  'assaggia',
+  'sbirciata',
+  'impiattamento',
+  'raschia',
+  'rimescola',
+  'ruba',
+  'sputa',
+];
 
 export function HabaneroRules() {
   const hand = HABANERO_HAND;
   const peek = HABANERO_PEEK;
   return (
     <RulesSections
-      goal={<p>{t`Restare l’ultimo in gioco, senza mai pescare un Habanero quando non hai più latte per spegnerlo.`}</p>}
+      goal={
+        <p>{t`Restare l’ultimo in gioco, senza mai pescare un Habanero quando non hai più latte per spegnerlo.`}</p>
+      }
       play={
         <>
           <p>
@@ -24,11 +35,14 @@ export function HabaneroRules() {
           </p>
           <p>
             <Trans>
-              Al tuo turno puoi giocare <b>quante carte azione vuoi</b> (anche nessuna), poi chiudi il turno <b>pescando</b>{' '}
-              la carta in cima al mazzo.
+              Al tuo turno puoi giocare <b>quante carte azione vuoi</b> (anche nessuna), poi chiudi il turno{' '}
+              <b>pescando</b> la carta in cima al mazzo.
             </Trans>
           </p>
-          <RulesExample className="hb-area hb-rules-cards" caption={t`Peschi un Habanero: il latte ti salva e lo rimetti nel mazzo dove vuoi, di nascosto.`}>
+          <RulesExample
+            className="hb-area hb-rules-cards"
+            caption={t`Peschi un Habanero: il latte ti salva e lo rimetti nel mazzo dove vuoi, di nascosto.`}
+          >
             <CardBack />
             <RulesArrow />
             <CardFace kind="habanero" compact />
@@ -51,7 +65,8 @@ export function HabaneroRules() {
                   <b>{tr(CARDS[kind].name)}</b>: {tr(CARDS[kind].text)}
                   {kind === 'sbirciata' && ` ${t`Le vedi solo tu, nello stesso ordine (${peek} carte).`}`}
                   {kind === 'assaggia' && ` ${t`Se l’avevi subito, i turni si sommano: chi segue ne gioca 2 in più.`}`}
-                  {kind === 'sputa' && ` ${t`Si gioca anche fuori dal tuo turno, nei pochi secondi dopo la carta; uno Sputa annulla anche un altro Sputa. Non ferma Habanero e Latte.`}`}
+                  {kind === 'sputa' &&
+                    ` ${t`Si gioca anche fuori dal tuo turno, nei pochi secondi dopo la carta; uno Sputa annulla anche un altro Sputa. Non ferma Habanero e Latte.`}`}
                 </span>
               </li>
             ))}
