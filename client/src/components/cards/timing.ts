@@ -114,12 +114,16 @@ export const KABOO = {
 export const HABANERO = {
   /** How long the «Habanero!» shout (a Habanero drawn) stays on screen. */
   shoutMs: 2200,
-  /** Wait before a CPU's move: the card played lands (--card-land), then it thinks. */
-  cpuMs: 300 + CPU_THINK_MS,
+  /** Wait before a CPU's move: the card played lands, then it thinks. */
+  cpuMs: CPU_DELAY_MS,
   /** The CPUs' pace once you're out of the game, to see the end quickly. */
   cpuWhenOutMs: 500,
   /** When a CPU answers with a Sputa, by level: a random time in this range, well within HABANERO_SPUTA_MS. */
   cpuSputaMs: { facile: [1400, 2400], medio: [900, 2000], difficile: [600, 1500] },
+  /** How long the card you drew (or stole) stays big in the middle of the table. */
+  drawnCardRevealMs: 2000,
+  /** Then it flies into your hand this fast. */
+  revealToHandMs: 450,
   /** A tap right after dragging a card doesn't open it. */
   clickAfterDragMs: 400,
 } as const;

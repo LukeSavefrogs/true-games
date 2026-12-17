@@ -120,10 +120,12 @@ interface FaceProps {
   style?: CSSProperties;
   /** Without the effect text (small cards, e.g. in the discards). */
   compact?: boolean;
+  /** Card id, for the flights between places (CardMotion). */
+  card?: number;
 }
 
 /** A card face: title on top, the watercolor illustration, the effect below. */
-export function CardFace({ kind, className = '', style, compact }: FaceProps) {
+export function CardFace({ kind, className = '', style, compact, card }: FaceProps) {
   const c = CARDS[kind];
   const Icon = c.icon;
   const title = tr(c.name);
@@ -134,6 +136,7 @@ export function CardFace({ kind, className = '', style, compact }: FaceProps) {
       className={`hb-card hb-face ${compact ? 'compact' : ''} ${className}`}
       style={{ ['--hb-color' as string]: c.color, ['--hb-fit' as string]: Math.min(0.098, 1 / longest), ...style }}
       role="img"
+      data-card={card}
       aria-label={`${title}: ${tr(c.text)}`}
     >
       <Icon className="hb-corner" aria-hidden />
