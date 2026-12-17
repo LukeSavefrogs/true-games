@@ -40,20 +40,38 @@ export function FilterMenu<C extends string>({
 }) {
   const [open, setOpen] = useState(false);
   const wrapRef = useRef<HTMLDivElement>(null);
+  const toggleRef = useRef<HTMLButtonElement>(null);
   const panelId = useId();
   const active = players.length + selectedCategories.length;
 
+  /** Closes the panel; from inside it, focus goes back to "Filtri" instead of the page top. */
+  const close = (refocus: boolean) => {
+    setOpen(false);
+    if (refocus) toggleRef.current?.focus();
+  };
+
   useEffect(() => {
     if (!open) return;
-    const close = (e: Event) => {
-      if (e instanceof KeyboardEvent ? e.key === 'Escape' : !wrapRef.current?.contains(e.target as Node))
-        setOpen(false);
+    const outside = (target: EventTarget | null) => !wrapRef.current?.contains(target as Node);
+    const onPointer = (e: PointerEvent) => {
+      if (outside(e.target)) setOpen(false);
     };
-    document.addEventListener('pointerdown', close);
-    document.addEventListener('keydown', close);
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key !== 'Escape') return;
+      setOpen(false);
+      if (!outside(document.activeElement)) toggleRef.current?.focus();
+    };
+    // Tabbing past the panel: don't leave it covering the games that get the focus.
+    const onFocus = (e: FocusEvent) => {
+      if (outside(e.target)) setOpen(false);
+    };
+    document.addEventListener('pointerdown', onPointer);
+    document.addEventListener('keydown', onKey);
+    document.addEventListener('focusin', onFocus);
     return () => {
-      document.removeEventListener('pointerdown', close);
-      document.removeEventListener('keydown', close);
+      document.removeEventListener('pointerdown', onPointer);
+      document.removeEventListener('keydown', onKey);
+      document.removeEventListener('focusin', onFocus);
     };
   }, [open]);
 
@@ -64,6 +82,7 @@ export function FilterMenu<C extends string>({
       <div className="filter-row">
         {children}
         <button
+          ref={toggleRef}
           type="button"
           className={active ? 'filter-toggle on' : 'filter-toggle'}
           aria-expanded={open}
@@ -136,7 +155,7 @@ export function FilterMenu<C extends string>({
             >
               {t`Azzera`}
             </button>
-            <button type="button" className="btn primary" onClick={() => setOpen(false)}>
+            <button type="button" className="btn primary" onClick={() => close(true)}>
               <Check size={16} aria-hidden /> {plural(results, { one: 'Mostra # gioco', other: 'Mostra # giochi' })}
             </button>
           </div>
@@ -149,7 +168,10 @@ export function FilterMenu<C extends string>({
               key={n}
               type="button"
               aria-label={t`Togli il filtro ${ph({ filter: playersLabel(n) })}`}
-              onClick={() => onPlayers(players.filter((p) => p !== n))}
+              onClick={() => {
+                onPlayers(players.filter((p) => p !== n));
+                toggleRef.current?.focus();
+              }}
             >
               <Users size={14} aria-hidden /> {n} <X size={14} aria-hidden />
             </button>
@@ -161,7 +183,10 @@ export function FilterMenu<C extends string>({
                 key={value}
                 type="button"
                 aria-label={t`Togli il filtro ${ph({ filter: tr(label) })}`}
-                onClick={() => onCategories(selectedCategories.filter((c) => c !== value))}
+                onClick={() => {
+                  onCategories(selectedCategories.filter((c) => c !== value));
+                  toggleRef.current?.focus();
+                }}
               >
                 {tr(label)} <X size={14} aria-hidden />
               </button>
