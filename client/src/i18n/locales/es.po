@@ -695,6 +695,7 @@ msgstr "Acuarela"
 #: ../shared/src/games/kaboo.ts
 #: ../shared/src/games/ludo.ts
 #: ../shared/src/games/memory.ts
+#: ../shared/src/games/mole.ts
 #: ../shared/src/games/oca.ts
 #: ../shared/src/games/rps.ts
 #: ../shared/src/games/rubamazzo.ts
@@ -712,6 +713,7 @@ msgstr "La partida ha terminado"
 #: ../shared/src/games/chess.ts
 #: ../shared/src/games/dama.ts
 #: ../shared/src/games/hangman.ts
+#: ../shared/src/games/mole.ts
 #: ../shared/src/games/rps.ts
 #: ../shared/src/games/solitaire.ts
 #: ../shared/src/games/sudoku.ts
@@ -733,6 +735,7 @@ msgstr "No estás en esta partida"
 #: ../shared/src/games/kaboo.ts
 #: ../shared/src/games/ludo.ts
 #: ../shared/src/games/memory.ts
+#: ../shared/src/games/mole.ts
 #: ../shared/src/games/oca.ts
 #: ../shared/src/games/rps.ts
 #: ../shared/src/games/rubamazzo.ts
@@ -1758,6 +1761,30 @@ msgid "Carta già scoperta"
 msgstr "Carta ya descubierta"
 
 #. js-lingui-explicit-id
+#: ../shared/src/games/mole.ts
+#: ../shared/src/games/sudoku.ts
+msgid "Difficoltà"
+msgstr "Dificultad"
+
+#. js-lingui-explicit-id
+#: ../shared/src/games/mole.ts
+#: ../shared/src/games/sudoku.ts
+msgid "Facile"
+msgstr "Fácil"
+
+#. js-lingui-explicit-id
+#: ../shared/src/games/mole.ts
+#: ../shared/src/games/sudoku.ts
+msgid "Medio"
+msgstr "Medio"
+
+#. js-lingui-explicit-id
+#: ../shared/src/games/mole.ts
+#: ../shared/src/games/sudoku.ts
+msgid "Difficile"
+msgstr "Difícil"
+
+#. js-lingui-explicit-id
 #: ../shared/src/games/rps.ts
 msgid "taglia"
 msgstr "corta"
@@ -2187,26 +2214,6 @@ msgstr "Ya has dicho que no tienes jugadas"
 #: ../shared/src/games/solitaire.ts
 msgid "Hai ancora delle mosse da fare"
 msgstr "Todavía tienes jugadas por hacer"
-
-#. js-lingui-explicit-id
-#: ../shared/src/games/sudoku.ts
-msgid "Difficoltà"
-msgstr "Dificultad"
-
-#. js-lingui-explicit-id
-#: ../shared/src/games/sudoku.ts
-msgid "Facile"
-msgstr "Fácil"
-
-#. js-lingui-explicit-id
-#: ../shared/src/games/sudoku.ts
-msgid "Medio"
-msgstr "Medio"
-
-#. js-lingui-explicit-id
-#: ../shared/src/games/sudoku.ts
-msgid "Difficile"
-msgstr "Difícil"
 
 #. js-lingui-explicit-id
 #: ../shared/src/games/sudoku.ts
@@ -3410,6 +3417,7 @@ msgstr "Clásica"
 #: src/games/forza4/Forza4Local.tsx
 #: src/games/kaboo/KabooLocal.tsx
 #: src/games/memory/MemoryLocal.tsx
+#: src/games/mole/LocalDuel.tsx
 #: src/games/mole/LocalMole.tsx
 #: src/games/snake/SnakeCollection.tsx
 #: src/games/snake/SnakeLocal.tsx
@@ -3423,6 +3431,7 @@ msgstr "Fácil"
 #: src/components/missionRules.ts
 #: src/games/airhockey/AirHockeyLocal.tsx
 #: src/games/kaboo/KabooLocal.tsx
+#: src/games/mole/LocalDuel.tsx
 #: src/games/mole/LocalMole.tsx
 #: src/games/snake/SnakeCollection.tsx
 #: src/games/snake/SnakeLocal.tsx
@@ -3442,6 +3451,7 @@ msgstr "Medio"
 #: src/games/forza4/Forza4Local.tsx
 #: src/games/kaboo/KabooLocal.tsx
 #: src/games/memory/MemoryLocal.tsx
+#: src/games/mole/LocalDuel.tsx
 #: src/games/mole/LocalMole.tsx
 #: src/games/snake/SnakeCollection.tsx
 #: src/games/snake/SnakeLocal.tsx
@@ -3806,6 +3816,7 @@ msgstr "Entrenamiento contra el ordenador"
 #: src/games/forza4/Forza4Local.tsx
 #: src/games/kaboo/KabooLocal.tsx
 #: src/games/memory/MemoryLocal.tsx
+#: src/games/mole/LocalDuel.tsx
 #: src/games/mole/LocalMole.tsx
 #: src/games/sudoku/SudokuLocal.tsx
 #: src/pages/RecordsBoard.tsx
@@ -3823,6 +3834,7 @@ msgstr "Dificultad"
 #: src/games/forza4/Forza4Local.tsx
 #: src/games/hangman/HangmanLocal.tsx
 #: src/games/memory/MemoryLocal.tsx
+#: src/games/mole/LocalDuel.tsx
 #: src/games/mole/LocalMole.tsx
 #: src/games/rps/RpsLocal.tsx
 #: src/games/snake/SnakeLocal.tsx
@@ -4037,6 +4049,7 @@ msgstr "En línea, ganar da puntos en la clasificación; las partidas contra el 
 #: src/games/forza4/Forza4Table.tsx
 #: src/games/hangman/HangmanOnline.tsx
 #: src/games/memory/MemoryTable.tsx
+#: src/games/mole/MoleOnline.tsx
 #: src/games/rps/RpsTable.tsx
 #: src/games/solitaire/SolitaireTable.tsx
 #: src/games/sudoku/SudokuOnline.tsx
@@ -4211,6 +4224,7 @@ msgstr "Compañero"
 #: src/games/farkle/FarkleLocal.tsx
 #: src/games/forza4/Forza4Local.tsx
 #: src/games/memory/MemoryLocal.tsx
+#: src/games/mole/LocalDuel.tsx
 #: src/games/rubamazzo/RubamazzoLocal.tsx
 #: src/games/scartino/ScartinoLocal.tsx
 #: src/games/scopa/ScopaLocal.tsx
@@ -5877,10 +5891,12 @@ msgid "Metti in banca"
 msgstr "Guardar"
 
 #. placeholder {0}: formatClock(left ?? 0)
+#. placeholder {0}: formatClock(left)
 #. placeholder {0}: formatClock(seconds)
-#. placeholder {0}: formatTime(seconds)
 #: src/games/fifteen/LocalFifteen.tsx
+#: src/games/mole/LocalDuel.tsx
 #: src/games/mole/LocalMole.tsx
+#: src/games/mole/MoleOnline.tsx
 #: src/games/solitaire/SolitaireSolo.tsx
 #: src/games/sudoku/SudokuLocal.tsx
 msgid "Tempo: {0}"
@@ -7324,6 +7340,36 @@ msgstr "¡no lo golpees!"
 msgid "Chi c'è nel prato"
 msgstr "Quién hay en el prado"
 
+#: src/games/mole/LocalDuel.tsx
+msgid "Sfida a due sullo stesso dispositivo"
+msgstr "Reto a dos en el mismo dispositivo"
+
+#: src/games/mole/LocalDuel.tsx
+msgid "Ognuno ha il suo prato, con le stesse talpe: vince chi fa più punti in 60 secondi."
+msgstr "Cada uno tiene su prado, con los mismos topos: gana quien haga más puntos en 60 segundos."
+
+#: src/games/mole/LocalDuel.tsx
+#: src/games/sudoku/SudokuLocal.tsx
+msgid "Cambia difficoltà"
+msgstr "Cambiar dificultad"
+
+#. placeholder {0}: scores[p]
+#. placeholder {0}: state.score
+#. placeholder {0}: view.scores[i]
+#: src/games/mole/LocalDuel.tsx
+#: src/games/mole/LocalMole.tsx
+#: src/games/mole/MoleOnline.tsx
+msgid "Punti: {0}"
+msgstr "Puntos: {0}"
+
+#: src/games/mole/LocalDuel.tsx
+msgid "{a}: {x} · {b}: {y}"
+msgstr "{a}: {x} · {b}: {y}"
+
+#: src/games/mole/LocalDuel.tsx
+msgid "Su un computer: Q W E / A S D / Z X C per il giocatore 1, i tasti da 1 a 9 per il giocatore 2."
+msgstr "En un ordenador: Q W E / A S D / Z X C para el jugador 1, las teclas del 1 al 9 para el jugador 2."
+
 #: src/games/mole/LocalMole.tsx
 msgid "Nessun limite di tempo: ogni talpa che scappa costa una vita, e ogni 10 talpe si va più veloci. Ne hai 3."
 msgstr "Sin límite de tiempo: cada topo que se escapa cuesta una vida, y cada 10 topos todo va más rápido. Tienes 3."
@@ -7367,17 +7413,13 @@ msgstr "Todavía sin récord"
 msgid "-1 vita"
 msgstr "-1 vida"
 
-#. placeholder {0}: state.score
-#: src/games/mole/LocalMole.tsx
-msgid "Punti: {0}"
-msgstr "Puntos: {0}"
-
 #. placeholder {0}: state.lives
 #: src/games/mole/LocalMole.tsx
 msgid "{0, plural, one {# vita rimasta} other {# vite rimaste}}"
 msgstr "{0, plural, one {# vida restante} other {# vidas restantes}}"
 
 #: src/games/mole/LocalMole.tsx
+#: src/games/mole/MoleOnline.tsx
 msgid "Combo ×{combo}"
 msgstr "Combo ×{combo}"
 
@@ -7429,6 +7471,14 @@ msgstr "Agujero {0}: {1}"
 msgid "Buca {0}: vuota"
 msgstr "Agujero {0}: vacío"
 
+#: src/games/mole/MoleOnline.tsx
+msgid "La talpa va a chi la tocca per primo. Non colpire il coniglio!"
+msgstr "El topo es para quien lo toque primero. ¡No golpees al conejo!"
+
+#: src/games/mole/MoleOnline.tsx
+msgid "Stai guardando la partita."
+msgstr "Estás viendo la partida."
+
 #: src/games/mole/RulesMole.tsx
 msgid "Acchiappare più talpe possibile mentre spuntano dalle buche del prato, e battere il proprio record."
 msgstr "Atrapar todos los topos posibles mientras asoman de los agujeros del prado, y batir tu récord."
@@ -7466,8 +7516,24 @@ msgid "Tre vite: nessun limite di tempo, ma hai {MOLE_LIVES} vite. Ogni talpa ch
 msgstr "Tres vidas: sin límite de tiempo, pero tienes {MOLE_LIVES} vidas. Cada topo que se escapa cuesta una (el topo dorado no). Cada {MOLE_LIVES_STEP} topos golpeados, todo va más rápido."
 
 #: src/games/mole/RulesMole.tsx
-msgid "Non si vince né si perde: conta il punteggio. Il migliore di ogni modalità e difficoltà resta salvato su questo dispositivo come record. È un gioco per un giocatore: le partite non danno punti in classifica, che si guadagnano solo con le missioni."
-msgstr "No se gana ni se pierde: cuenta la puntuación. La mejor de cada modo y dificultad queda guardada en este dispositivo como récord. Es un juego para un jugador: las partidas no dan puntos en la clasificación, que solo se ganan con las misiones."
+msgid "In due si gioca 60 secondi, con la difficoltà scelta:"
+msgstr "A dos se juega 60 segundos, con la dificultad elegida:"
+
+#: src/games/mole/RulesMole.tsx
+msgid "Online: un solo prato per entrambi. Ogni talpa va a chi la colpisce per primo, e i punti compaiono nel suo colore."
+msgstr "Online: un solo prado para los dos. Cada topo es para quien lo golpee primero, y los puntos aparecen en su color."
+
+#: src/games/mole/RulesMole.tsx
+msgid "Sullo stesso dispositivo: un prato a testa, con le stesse talpe. Sul telefono i prati sono uno sopra l'altro e quello in alto è girato, per giocare uno di fronte all'altro."
+msgstr "En el mismo dispositivo: un prado para cada uno, con los mismos topos. En el móvil los prados están uno encima del otro y el de arriba está girado, para jugar uno frente al otro."
+
+#: src/games/mole/RulesMole.tsx
+msgid "In due vince chi ha più punti allo scadere del minuto; a pari punti è pareggio."
+msgstr "A dos gana quien tenga más puntos al acabar el minuto; con los mismos puntos es empate."
+
+#: src/games/mole/RulesMole.tsx
+msgid "Da soli non si vince né si perde: conta il punteggio. Il migliore di ogni modalità e difficoltà resta salvato su questo dispositivo come record. Le partite da soli non danno punti in classifica, che si guadagnano solo con le missioni."
+msgstr "Solo no se gana ni se pierde: cuenta la puntuación. La mejor de cada modo y dificultad queda guardada en este dispositivo como récord. Las partidas en solitario no dan puntos en la clasificación, que solo se ganan con las misiones."
 
 #: src/games/oca/OcaBoard.tsx
 msgid "Partenza"
@@ -9027,10 +9093,6 @@ msgstr "¡Sudoku resuelto!"
 #: src/games/sudoku/SudokuLocal.tsx
 msgid "{0, plural, one {Hai fatto # errore} other {Hai fatto # errori}}"
 msgstr "{0, plural, one {Has cometido # error} other {Has cometido # errores}}"
-
-#: src/games/sudoku/SudokuLocal.tsx
-msgid "Cambia difficoltà"
-msgstr "Cambiar dificultad"
 
 #: src/games/sudoku/SudokuLocal.tsx
 #: src/games/sudoku/SudokuOnline.tsx
