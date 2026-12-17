@@ -108,8 +108,7 @@ export const ADDED_AT: Record<GameId | SoloGameId, string> = {
   oca: '2026-12-15T14:52:34+01:00',
   fifteen: '2026-12-15T19:05:52+01:00',
   fivedice: '2026-12-16T14:16:52+01:00',
-  // Placeholder: set to the merge time right before merging.
-  mole: '2026-12-17T23:59:00+01:00',
+  mole: '2026-12-17T16:54:40+01:00',
 };
 
 /** Kinds of games, to browse the catalog by category. */
