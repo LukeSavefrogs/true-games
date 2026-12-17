@@ -9,6 +9,11 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Changed
+
+- **End screen**: a tap outside the result no longer hides it; shrink it
+  with its arrow button (or Esc).
+
 ### Fixed
 
 - **Italian Checkers**: a multiple capture now shows every jump, one
