@@ -49,14 +49,8 @@ export const CHESS = {
   cpuPauseWithClockMs: 300,
 } as const;
 
-/**
- * How much shorter a computer's pause can be, in percent (0–100). Can be set
- * at build time with VITE_CPU_PAUSE_SHORTER_PERCENT.
- */
-export const CPU_PAUSE_SHORTER_PERCENT = Math.min(
-  100,
-  parseNonNegative(import.meta.env.VITE_CPU_PAUSE_SHORTER_PERCENT) ?? 20,
-);
+/** How much shorter a computer's pause can be, in percent. */
+export const CPU_PAUSE_SHORTER_PERCENT = 20;
 
 /**
  * How much longer a computer's pause can be, in percent. Can be set at build
@@ -69,9 +63,7 @@ export const CPU_PAUSE_LONGER_PERCENT = parseNonNegative(import.meta.env.VITE_CP
  * shorter and `CPU_PAUSE_LONGER_PERCENT` longer, so it doesn't move like a
  * clock. Only for the computer's thinking: where a game knows how long its
  * animations take (card flights, dice, Dama replays) it adds that time
- * outside. Elsewhere the whole pause varies, so a very high
- * `CPU_PAUSE_SHORTER_PERCENT` can let the computer move before the last move
- * has landed.
+ * outside.
  */
 export function varyCpuPause(
   ms: number,

@@ -51,7 +51,6 @@ services:
       VITE_POLLING: "true"
       VITE_TURN_GAP_MS: ${VITE_TURN_GAP_MS:-}
       VITE_TURN_REMINDER_MS: ${VITE_TURN_REMINDER_MS:-}
-      VITE_CPU_PAUSE_SHORTER_PERCENT: ${VITE_CPU_PAUSE_SHORTER_PERCENT:-}
       VITE_CPU_PAUSE_LONGER_PERCENT: ${VITE_CPU_PAUSE_LONGER_PERCENT:-}
     depends_on:
       deps: { condition: service_completed_successfully }
