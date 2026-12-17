@@ -22,6 +22,9 @@ e questo progetto segue il [Versionamento Semantico](https://semver.org/lang/it/
 - **Impiccato**: 100 parole per categoria in ogni lingua, invece di 48,
   così le stesse parole tornano meno spesso.
 
+- **Snake**: le svolte rispondono più in fretta, in circa 60 ms invece
+  che fino a 190 ms.
+
 ## [0.7.1] - 2026-12-17
 
 ### Corretto

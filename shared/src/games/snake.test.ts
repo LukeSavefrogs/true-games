@@ -7,6 +7,7 @@ import {
   SNAKE_START_LENGTH,
   SNAKE_WRAP_AFTER,
   snakeCanTurn,
+  snakeRetakeStep,
   snakeRows,
   snakeSetup,
   snakeStep,
@@ -158,6 +159,27 @@ describe('snake', () => {
     const s = snakeStep({ ...start, fruits: [], body, dir: 'right' }, 'down');
     expect(s.over).toBe(false);
     expect(s.body[0]).toEqual({ x: 5, y: 6 });
+  });
+
+  it('takes a straight step again towards a turn asked early in it', () => {
+    const before = withFruits(start, []);
+    const after = snakeStep(before, 'right');
+    const again = snakeRetakeStep(before, after, 'up');
+    expect(again?.body[0]).toEqual({ x: 4, y: 5 });
+    expect(again?.dir).toBe('up');
+    expect(again?.body.slice(1)).toEqual(after.body.slice(1));
+  });
+
+  it("doesn't take again a turn, a meal, a crash or a step for no turn", () => {
+    const before = withFruits(start, []);
+    const turned = snakeStep(before, 'up');
+    expect(snakeRetakeStep(before, turned, 'down')).toBeNull();
+    expect(snakeRetakeStep(before, snakeStep(before, 'right'), 'right')).toBeNull();
+    expect(snakeRetakeStep(before, snakeStep(before, 'right'), 'left')).toBeNull();
+    const fed = withFruits(start, [{ x: 5, y: 6, kind: 'banana' }]);
+    expect(snakeRetakeStep(fed, snakeStep(fed, 'right', seededRng(3)), 'up')).toBeNull();
+    const edge = withFruits({ ...start, body: [{ x: SNAKE_COLS - 1, y: 6 }] }, []);
+    expect(snakeRetakeStep(edge, snakeStep(edge, 'right'), 'up')).toBeNull();
   });
 
   it('speeds up only in the classic mode, up to the hard pace', () => {

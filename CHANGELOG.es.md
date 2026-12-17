@@ -22,6 +22,9 @@ y este proyecto sigue el [Versionado Semántico](https://semver.org/lang/es/spec
 - **Ahorcado**: 100 palabras por categoría en cada idioma, en lugar de
   48, así las mismas palabras se repiten menos.
 
+- **Snake**: los giros responden más rápido, en unos 60 ms en lugar de
+  hasta 190 ms.
+
 ## [0.7.1] - 2026-12-17
 
 ### Corregido
