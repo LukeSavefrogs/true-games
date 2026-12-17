@@ -463,40 +463,54 @@ button.hb-pile:not(:disabled) .hb-card {
 /* Hand: a row that scrolls sideways when it doesn't fit. */
 .hb-hand {
   display: flex;
-  gap: 0.4rem;
-  justify-content: safe center;
+  flex-wrap: wrap;
+  justify-content: center;
+  row-gap: 0.5rem;
   width: 100%;
   max-width: 100%;
-  overflow-x: auto;
   padding: 0.9rem 0.5rem 0.5rem;
-  scroll-snap-type: x proximity;
 }
+/* Overlapping cards, as in Burraco: the title of each one stays readable. */
 .hb-slot {
+  position: relative;
   padding: 0;
   border: none;
   background: none;
   border-radius: calc(var(--hb-w) * 0.08);
+  margin-left: calc(var(--hb-w) * -0.25);
   cursor: pointer;
-  scroll-snap-align: center;
-  transition: transform 0.15s;
+  transition: transform var(--card-hover);
+  -webkit-user-select: none;
+  user-select: none;
+}
+.hb-slot:first-child {
+  margin-left: 0;
+}
+.hb-slot .hb-card {
+  box-shadow: -2px 1px 4px rgb(45 30 25 / 0.2);
+}
+@media (hover: hover) {
+  .hb-slot:hover {
+    transform: translateY(-6px);
+  }
 }
 .hb-slot.playable .hb-card {
   box-shadow:
     0 0 0 2px color-mix(in srgb, var(--gold) 80%, transparent),
-    0 2px 5px rgb(45 30 25 / 0.25);
+    -2px 1px 5px rgb(45 30 25 / 0.25);
 }
 .hb-slot.picked {
   transform: translateY(-0.6rem);
+  z-index: 1;
 }
 .hb-slot.picked .hb-card {
   outline: 3px solid var(--text);
   outline-offset: 2px;
 }
 
-/* Dragging cards: vertical moves drag, horizontal ones still scroll the hand. */
-.hb-slot,
-.hb-grab {
-  touch-action: pan-x;
+/* Dragging cards: the hand doesn't scroll, so every move drags. */
+.hb-slot {
+  touch-action: none;
 }
 .hb-grab {
   display: inline-flex;
@@ -652,4 +666,13 @@ button.hb-pile:not(:disabled) .hb-card {
   .hb-reveal {
     animation: none;
   }
+}
+/* Under the next card only the left part shows: the title stays there, after the icon. */
+.hb-slot:not(:last-child) .hb-title {
+  width: 70%;
+  padding: 0 0 0 14%;
+  justify-items: start;
+  text-align: start;
+  overflow-wrap: normal;
+  font-size: calc(var(--hb-w) * var(--hb-fit, 0.098) * 0.72);
 }
