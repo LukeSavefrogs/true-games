@@ -21,8 +21,6 @@ export const FLIGHT = {
   arrivalStaggerMs: 70,
   /** Pause between cards leaving the table together (e.g. a capture). */
   exitStaggerMs: 40,
-  /** Longest a landed card waits for the others landing in the same zone (safety for stalled animations). */
-  maxLandWaitMs: 2000,
   easing: 'cubic-bezier(0.3, 0.7, 0.3, 1)',
 } as const;
 
@@ -39,8 +37,8 @@ export const BRISCOLA = {
   trickHoldMs: TRICK_HOLD_MS,
   /** Cards drawn after a trick leave the deck once the trick is collected. */
   drawDelayMs: TRICK_HOLD_MS + FLIGHT.durationMs,
-  /** When the last of up to 4 drawn cards has landed: the next card can be played. */
-  drawLandMs: TRICK_HOLD_MS + 2 * FLIGHT.durationMs + 3 * FLIGHT.arrivalStaggerMs,
+  /** When the last card arriving after a trick (up to 5, drawn cards included) has landed: the next card can be played. */
+  drawLandMs: TRICK_HOLD_MS + 2 * FLIGHT.durationMs + 4 * FLIGHT.arrivalStaggerMs,
 } as const;
 
 export const SCOPA = {
