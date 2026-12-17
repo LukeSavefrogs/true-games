@@ -1,12 +1,13 @@
 import type { MessageDescriptor } from '@lingui/core';
-import { t, ph, msg, plural } from '@lingui/core/macro';
+import { t, ph, msg } from '@lingui/core/macro';
 
 import { CATEGORIES, CATEGORY, type GameCategory, playerCounts } from '@veroplay/shared';
 import Fuse from 'fuse.js';
-import { Crown, Dices, Gamepad2, type LucideIcon, Puzzle, Search, Spade, Star, Trophy, Users } from 'lucide-react';
+import { Crown, Dices, Gamepad2, type LucideIcon, Puzzle, Search, Spade, Star, Trophy } from 'lucide-react';
 import { useEffect, useState } from 'react';
 import { Link } from 'react-router';
 import soonArt from '../assets/games/soon.webp';
+import { FilterMenu } from '../components/FilterMenu';
 import { InstallBanner } from '../components/InstallBanner';
 import { PushBanner } from '../components/PushBanner';
 import { SortMenu } from '../components/SortMenu';
@@ -30,12 +31,13 @@ const CATEGORY_LABELS: Record<GameCategory, { label: MessageDescriptor; icon: Lu
   puzzle: { label: msg`Rompicapo`, icon: Puzzle },
   arcade: { label: msg`Arcade`, icon: Gamepad2 },
 };
+const CATEGORY_FILTERS = CATEGORIES.map((value) => ({ value, ...CATEGORY_LABELS[value] }));
 
 // Kept while navigating, reset when the site is opened again.
 let lastSort: Sort = 'recent';
-let lastPlayers: number | null = null;
+let lastPlayers: number[] = [];
 let lastQuery = '';
-let lastCategory: GameCategory | null = null;
+let lastCategories: GameCategory[] = [];
 
 /** Finds games by title even with a few typos ("scacci", "sudocu"), ignoring accents. */
 const SEARCH_OPTIONS = { keys: ['name'], threshold: 0.24, ignoreLocation: true, ignoreDiacritics: true };
@@ -80,18 +82,18 @@ export function Home() {
   const [sort, setSort] = useState(lastSort);
   const [players, setPlayers] = useState(lastPlayers);
   const [query, setQuery] = useState(lastQuery);
-  const [category, setCategory] = useState(lastCategory);
+  const [categories, setCategories] = useState(lastCategories);
   const [error, setError] = useState<string | null>(null);
   const favorites = prefs?.favorites ?? [];
   const search = query.trim();
   const found = search ? searchGames(search) : null;
-  const filtering = players !== null || found !== null || category !== null;
+  const filtering = players.length > 0 || found !== null || categories.length > 0;
   const games = sortGames(
     gameList.filter(
       (g) =>
-        (players === null || playerCounts(g.id).includes(players)) &&
+        (players.length === 0 || playerCounts(g.id).some((n) => players.includes(n))) &&
         (found === null || found.has(g.id)) &&
-        (category === null || CATEGORY[g.id] === category),
+        (categories.length === 0 || categories.includes(CATEGORY[g.id])),
     ),
     sort,
     favorites,
@@ -102,13 +104,13 @@ export function Home() {
     lastSort = s;
     setSort(s);
   };
-  const changePlayers = (n: number | null) => {
+  const changePlayers = (n: number[]) => {
     lastPlayers = n;
     setPlayers(n);
   };
-  const changeCategory = (c: GameCategory | null) => {
-    lastCategory = c;
-    setCategory(c);
+  const changeCategories = (c: GameCategory[]) => {
+    lastCategories = c;
+    setCategories(c);
   };
   const changeQuery = (q: string) => {
     lastQuery = q;
@@ -133,7 +135,15 @@ export function Home() {
           <Trophy size={16} /> {t`Maratona`}
         </Link>
       </div>
-      <div className="catalog-filters">
+      <FilterMenu
+        playerCounts={PLAYER_COUNTS}
+        players={players}
+        onPlayers={changePlayers}
+        categories={CATEGORY_FILTERS}
+        selectedCategories={categories}
+        onCategories={changeCategories}
+        results={games.length}
+      >
         <label className="catalog-search">
           <Search size={18} aria-hidden />
           <input
@@ -146,56 +156,7 @@ export function Home() {
             onChange={(e) => changeQuery(e.target.value)}
           />
         </label>
-        <div className="player-filter">
-          <Users size={18} className="muted" aria-hidden />
-          <div className="segmented" role="group" aria-label={t`Numero di giocatori`}>
-            <button
-              type="button"
-              className={players === null ? 'active' : ''}
-              aria-pressed={players === null}
-              onClick={() => changePlayers(null)}
-            >
-              {t`Tutti`}
-            </button>
-            {PLAYER_COUNTS.map((n) => (
-              <button
-                key={n}
-                type="button"
-                className={players === n ? 'active' : ''}
-                aria-pressed={players === n}
-                aria-label={plural(n, { one: '# giocatore', other: '# giocatori' })}
-                onClick={() => changePlayers(n)}
-              >
-                {n}
-              </button>
-            ))}
-          </div>
-        </div>
-      </div>
-      <div className="chips game-chips" role="group" aria-label={t`Categoria`}>
-        <button
-          type="button"
-          className={category === null ? 'active' : ''}
-          aria-pressed={category === null}
-          onClick={() => changeCategory(null)}
-        >
-          {t`Tutti`}
-        </button>
-        {CATEGORIES.map((c) => {
-          const { label, icon: Icon } = CATEGORY_LABELS[c];
-          return (
-            <button
-              key={c}
-              type="button"
-              className={category === c ? 'active' : ''}
-              aria-pressed={category === c}
-              onClick={() => changeCategory(category === c ? null : c)}
-            >
-              <Icon size={16} aria-hidden /> {tr(label)}
-            </button>
-          );
-        })}
-      </div>
+      </FilterMenu>
       {error && <p className="error">{error}</p>}
       {games.length === 0 && (
         <div className="catalog-empty">
@@ -205,8 +166,8 @@ export function Home() {
             className="pill-link"
             onClick={() => {
               changeQuery('');
-              changePlayers(null);
-              changeCategory(null);
+              changePlayers([]);
+              changeCategories([]);
             }}
           >
             {t`Mostra tutti i giochi`}

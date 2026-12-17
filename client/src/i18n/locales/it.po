@@ -2696,6 +2696,52 @@ msgstr "Riprova"
 msgid "Dettagli tecnici"
 msgstr "Dettagli tecnici"
 
+#: src/components/FilterMenu.tsx
+msgid "{n, plural, one {# giocatore} other {# giocatori}}"
+msgstr "{n, plural, one {# giocatore} other {# giocatori}}"
+
+#: src/components/FilterMenu.tsx
+msgid "Filtri"
+msgstr "Filtri"
+
+#: src/components/FilterMenu.tsx
+#: src/games/domino/DominoLocal.tsx
+#: src/games/farkle/FarkleLocal.tsx
+#: src/games/fivedice/FiveDiceLocal.tsx
+#: src/pages/RecordsBoard.tsx
+msgid "Giocatori"
+msgstr "Giocatori"
+
+#: src/components/FilterMenu.tsx
+msgid "Numero di giocatori"
+msgstr "Numero di giocatori"
+
+#: src/components/FilterMenu.tsx
+#: src/pages/LeaderboardPage.tsx
+#: src/pages/RecordsBoard.tsx
+msgid "Tutti"
+msgstr "Tutti"
+
+#: src/components/FilterMenu.tsx
+msgid "Categoria"
+msgstr "Categoria"
+
+#: src/components/FilterMenu.tsx
+msgid "Tutte"
+msgstr "Tutte"
+
+#: src/components/FilterMenu.tsx
+msgid "Azzera"
+msgstr "Azzera"
+
+#: src/components/FilterMenu.tsx
+msgid "{results, plural, one {Mostra # gioco} other {Mostra # giochi}}"
+msgstr "{results, plural, one {Mostra # gioco} other {Mostra # giochi}}"
+
+#: src/components/FilterMenu.tsx
+msgid "Togli il filtro {filter}"
+msgstr "Togli il filtro {filter}"
+
 #: src/components/GameOptionsForm.tsx
 #: src/components/RulesButton.tsx
 msgid "Regole"
@@ -5274,13 +5320,6 @@ msgstr "Patta: troppe mosse senza prese né pedine mosse"
 #: src/games/kaboo/KabooTable.tsx
 msgid "Tempo per la mossa"
 msgstr "Tempo per la mossa"
-
-#: src/games/domino/DominoLocal.tsx
-#: src/games/farkle/FarkleLocal.tsx
-#: src/games/fivedice/FiveDiceLocal.tsx
-#: src/pages/RecordsBoard.tsx
-msgid "Giocatori"
-msgstr "Giocatori"
 
 #: src/games/domino/DominoLocal.tsx
 #: src/games/farkle/FarkleLocal.tsx
@@ -9473,24 +9512,6 @@ msgstr "A cosa giochiamo?"
 #: src/pages/Home.tsx
 msgid "Cerca un gioco"
 msgstr "Cerca un gioco"
-
-#: src/pages/Home.tsx
-msgid "Numero di giocatori"
-msgstr "Numero di giocatori"
-
-#: src/pages/Home.tsx
-#: src/pages/LeaderboardPage.tsx
-#: src/pages/RecordsBoard.tsx
-msgid "Tutti"
-msgstr "Tutti"
-
-#: src/pages/Home.tsx
-msgid "{n, plural, one {# giocatore} other {# giocatori}}"
-msgstr "{n, plural, one {# giocatore} other {# giocatori}}"
-
-#: src/pages/Home.tsx
-msgid "Categoria"
-msgstr "Categoria"
 
 #: src/pages/Home.tsx
 msgid "Nessun gioco trovato."
