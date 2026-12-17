@@ -9,6 +9,12 @@ e questo progetto segue il [Versionamento Semantico](https://semver.org/lang/it/
 
 ## [Unreleased]
 
+### Corretto
+
+- **Dama Italiana**: una presa multipla ora mostra ogni salto, uno dopo
+  l'altro, così si vede perché i pezzi sono stati presi. La pedina che si
+  muove scorre sopra la damiera invece che sotto le caselle chiare.
+
 ## [0.8.0] - 2026-12-17
 
 ### Aggiunto
