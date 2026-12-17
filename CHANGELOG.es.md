@@ -9,6 +9,11 @@ y este proyecto sigue el [Versionado Semántico](https://semver.org/lang/es/spec
 
 ## [Unreleased]
 
+### Añadido
+
+- **Dominó**: arrastra una ficha a la mesa para jugarla, o tócala como
+  antes.
+
 ### Cambiado
 
 - **Fin de partida**: un toque fuera del resultado ya no lo oculta; se

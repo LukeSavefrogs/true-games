@@ -9,6 +9,11 @@ e questo progetto segue il [Versionamento Semantico](https://semver.org/lang/it/
 
 ## [Unreleased]
 
+### Aggiunto
+
+- **Domino**: trascina una tessera sul tavolo per giocarla, oppure
+  toccala come prima.
+
 ### Modificato
 
 - **Fine partita**: un tocco fuori dal risultato non lo nasconde più; si
