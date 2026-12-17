@@ -9,26 +9,6 @@ msgstr ""
 
 #. js-lingui-explicit-id
 #: ../server/src/auth.ts
-msgid "Il nome utente deve avere 3-20 caratteri tra lettere, numeri e _"
-msgstr "El nombre de usuario debe tener 3-20 caracteres entre letras, números y _"
-
-#. js-lingui-explicit-id
-#: ../server/src/auth.ts
-msgid "Email non valida"
-msgstr "Correo electrónico no válido"
-
-#. js-lingui-explicit-id
-#: ../server/src/auth.ts
-msgid "La password deve avere almeno 8 caratteri"
-msgstr "La contraseña debe tener al menos 8 caracteres"
-
-#. js-lingui-explicit-id
-#: ../server/src/auth.ts
-msgid "Password troppo lunga"
-msgstr "Contraseña demasiado larga"
-
-#. js-lingui-explicit-id
-#: ../server/src/auth.ts
 msgid "Token mancante"
 msgstr "Falta el token"
 
@@ -483,6 +463,26 @@ msgstr "{name} te invita a jugar a {game}"
 #: ../server/src/push.ts
 msgid "Invito a giocare"
 msgstr "Invitación a jugar"
+
+#. js-lingui-explicit-id
+#: ../server/src/schemas.ts
+msgid "Il nome utente deve avere 3-20 caratteri tra lettere, numeri e _"
+msgstr "El nombre de usuario debe tener 3-20 caracteres entre letras, números y _"
+
+#. js-lingui-explicit-id
+#: ../server/src/schemas.ts
+msgid "La password deve avere almeno 8 caratteri"
+msgstr "La contraseña debe tener al menos 8 caracteres"
+
+#. js-lingui-explicit-id
+#: ../server/src/schemas.ts
+msgid "Email non valida"
+msgstr "Correo electrónico no válido"
+
+#. js-lingui-explicit-id
+#: ../server/src/schemas.ts
+msgid "Password troppo lunga"
+msgstr "Contraseña demasiado larga"
 
 #. js-lingui-explicit-id
 #: ../shared/src/avatars.ts
