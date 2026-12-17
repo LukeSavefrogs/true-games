@@ -59,7 +59,7 @@ export const HABANERO_SPARE_MILK = 2;
 /** Cards seen by Sbirciata and Impiattamento. */
 export const HABANERO_PEEK = 3;
 /** Time to answer a card with a Sputa; every Sputa starts it again. */
-export const HABANERO_SPUTA_MS = 3500;
+export const HABANERO_SPUTA_MS = 2500;
 
 export interface HabaneroRules {
   /** Seconds per move, 0 = no limit. */

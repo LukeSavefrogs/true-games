@@ -119,7 +119,7 @@ export const HABANERO = {
   /** The CPUs' pace once you're out of the game, to see the end quickly. */
   cpuWhenOutMs: 500,
   /** When a CPU answers with a Sputa, by level: a random time in this range, well within HABANERO_SPUTA_MS. */
-  cpuSputaMs: { facile: [1400, 2400], medio: [900, 2000], difficile: [600, 1500] },
+  cpuSputaMs: { facile: [1000, 1800], medio: [700, 1500], difficile: [400, 1100] },
   /** How long the card you drew (or stole) stays big in the middle of the table. */
   drawnCardRevealMs: 2000,
   /** Then it flies into your hand this fast. */
