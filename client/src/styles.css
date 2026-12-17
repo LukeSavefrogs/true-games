@@ -2115,14 +2115,8 @@ main:has(.reactions) {
   width: 100%;
   aspect-ratio: 4 / 3;
   object-fit: cover;
-}
-.gp-cover::after {
-  content: "";
-  position: absolute;
-  inset: auto 0 0;
-  height: 40%;
-  background: linear-gradient(transparent, var(--bg));
-  pointer-events: none;
+  /* Fades into the page, whatever is behind it (the background has blooms and grain). */
+  mask-image: linear-gradient(#000 62%, transparent);
 }
 .gp-title {
   position: relative;
@@ -2155,6 +2149,22 @@ main:has(.reactions) {
 .gp-play .btn.primary {
   min-height: 3.4rem;
   font-size: 1.15rem;
+  /* The page's one big action: solid, with a pressed edge. */
+  background: var(--accent);
+  color: var(--on-accent);
+  border-color: transparent;
+  border-radius: 14px;
+  box-shadow: 0 5px 0 color-mix(in srgb, var(--accent) 60%, #000);
+}
+.gp-play .btn.primary:active:not(:disabled) {
+  transform: translateY(4px);
+  box-shadow: 0 1px 0 color-mix(in srgb, var(--accent) 60%, #000);
+}
+.gp-play .btn.primary:disabled {
+  background: var(--bg-2);
+  color: var(--muted);
+  border: 1.5px dashed var(--line);
+  box-shadow: none;
 }
 .gp-tabs {
   display: grid;
@@ -2201,6 +2211,7 @@ main:has(.reactions) {
   font-size: 1.45rem;
 }
 .gp-more {
+  color: var(--accent);
   font-weight: 600;
   font-size: 0.92rem;
 }
@@ -2220,7 +2231,7 @@ main:has(.reactions) {
 .gp-track {
   height: 12px;
   border-radius: 6px;
-  background: var(--bg-2);
+  background: color-mix(in srgb, var(--accent) 12%, var(--bg-2));
   overflow: hidden;
 }
 .gp-track span {
@@ -2349,7 +2360,7 @@ main:has(.reactions) {
   stroke-width: 5;
 }
 .gp-ring .bg {
-  stroke: var(--bg-2);
+  stroke: color-mix(in srgb, var(--accent) 18%, var(--bg-2));
 }
 .gp-ring .fg {
   stroke: var(--accent);

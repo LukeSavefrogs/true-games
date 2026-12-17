@@ -131,7 +131,8 @@ export function GamePage() {
                 const alone = m === 'solo' && !game.solo;
                 return (
                   <Link key={m} to={`/game/${game.id}/${m}`} className={`btn${i === 0 ? ' primary' : ''}`}>
-                    {alone ? <User size={20} /> : <Icon size={20} />} {alone ? t`Da solo` : tr(label)}
+                    {alone ? <User size={20} /> : <Icon size={20} fill={m === 'solo' ? 'currentColor' : 'none'} />}{' '}
+                    {alone ? t`Da solo` : tr(label)}
                   </Link>
                 );
               })}
