@@ -36,3 +36,4 @@ export * from './games/sudoku';
 export * from './games/2048';
 export * from './games/fifteen';
 export * from './games/oca';
+export * from './random';
