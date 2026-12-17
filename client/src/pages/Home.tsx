@@ -93,7 +93,7 @@ export function Home() {
       (g) =>
         (players.length === 0 || playerCounts(g.id).some((n) => players.includes(n))) &&
         (found === null || found.has(g.id)) &&
-        (categories.length === 0 || categories.includes(CATEGORY[g.id])),
+        (categories.length === 0 || CATEGORY[g.id].some((c) => categories.includes(c))),
     ),
     sort,
     favorites,
