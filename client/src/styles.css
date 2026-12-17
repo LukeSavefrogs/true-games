@@ -1122,7 +1122,7 @@ h2,
   inset: 0;
   z-index: 40;
   display: flex;
-  align-items: flex-end;
+  align-items: center;
   justify-content: center;
   padding: 1rem 0.8rem calc(1rem + env(safe-area-inset-bottom));
   background: rgb(45 40 67 / 0.3);
@@ -1136,11 +1136,6 @@ h2,
   margin: 0;
   box-shadow: 0 12px 40px rgb(45 40 67 / 0.3);
   animation: end-rise 0.3s ease-out;
-}
-@media (min-height: 700px) {
-  .end-overlay {
-    align-items: center;
-  }
 }
 .end-minimize {
   position: absolute;
@@ -1571,6 +1566,10 @@ main:has(.reactions) {
 .board td {
   padding: 0.6rem 0.5rem;
   border-bottom: 1px solid var(--line);
+}
+/* Only the player column may wrap: numbers stay on one line. */
+.board:has(.player-cell) td:not(:has(.player-cell)) {
+  white-space: nowrap;
 }
 .board tr.me td {
   background: color-mix(in srgb, var(--accent) 20%, transparent);
@@ -2639,9 +2638,23 @@ main:has(.reactions) {
   padding-left: 0.35rem;
 }
 .player-cell {
-  display: inline-flex;
+  display: flex;
   align-items: center;
   gap: 0.5rem;
+}
+.player-cell > :first-child {
+  flex-shrink: 0;
+}
+/* Name, level and title wrap under each other on narrow screens. */
+.player-cell-text {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.25rem 0.4rem;
+  min-width: 0;
+}
+.player-name {
+  overflow-wrap: anywhere;
 }
 
 /* Frames around the avatar (shared/src/rewards.ts): richer as the level grows */
