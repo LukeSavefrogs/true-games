@@ -21,6 +21,8 @@ export const FLIGHT = {
   arrivalStaggerMs: 70,
   /** Pause between cards leaving the table together (e.g. a capture). */
   exitStaggerMs: 40,
+  /** Longest a landed card waits for the others landing in the same zone (safety for stalled animations). */
+  maxLandWaitMs: 2000,
   easing: 'cubic-bezier(0.3, 0.7, 0.3, 1)',
 } as const;
 

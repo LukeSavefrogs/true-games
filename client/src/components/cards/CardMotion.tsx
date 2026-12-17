@@ -170,6 +170,13 @@ export function CardMotion({ trigger, reset, from, to, extra, className = '', ch
       opacity: 1,
     });
 
+    /**
+     * Copies landing in the same zone leave together: a copy that landed sits
+     * above the real cards, so a neighbour still in flight would cover the
+     * wrong side of it for a moment.
+     */
+    const groups = new Map<string, { flying: number; landed: (() => void)[] }>();
+
     let arrivals = 0;
     now.forEach((s, key) => {
       const old = before.get(key);
@@ -253,10 +260,16 @@ export function CardMotion({ trigger, reset, from, to, extra, className = '', ch
           },
           { transform: `rotate(${b.angle}deg) scale(${b.scale})`, opacity: b.opacity },
         ],
-        { duration: FLIGHT.durationMs, delay, easing: FLIGHT.easing, fill: 'backwards' },
+        { duration: FLIGHT.durationMs, delay, easing: FLIGHT.easing, fill: 'both' },
       );
       if (real) real.style.visibility = 'hidden';
+      const group = real && s.zone ? groups.get(s.zone) ?? { flying: 0, landed: [] } : null;
+      if (group && s.zone) {
+        group.flying++;
+        groups.set(s.zone, group);
+      }
       let done = false;
+      let landed = false;
       const stop = () => {
         if (done) return;
         done = true;
@@ -267,10 +280,24 @@ export function CardMotion({ trigger, reset, from, to, extra, className = '', ch
           real.style.visibility = '';
           if (running.current.get(real) === stop) running.current.delete(real);
         }
+        // Stopped before landing (the card moved again): the others don't wait for it.
+        if (!landed) land();
       };
-      anim.onfinish = stop;
+      function land() {
+        if (landed) return;
+        landed = true;
+        if (!group) return stop();
+        group.landed.push(stop);
+        if (--group.flying === 0) group.landed.splice(0).forEach((f) => f());
+        else {
+          // Never wait forever for a neighbour whose animation stalled.
+          clearTimeout(safety);
+          safety = setTimeout(stop, FLIGHT.maxLandWaitMs);
+        }
+      }
+      anim.onfinish = land;
       // In a background tab animations can stall: never leave a card hidden.
-      const safety = setTimeout(stop, FLIGHT.durationMs + delay + 800);
+      let safety = setTimeout(stop, FLIGHT.durationMs + delay + 800);
       if (real) running.current.set(real, stop);
     }
   });
