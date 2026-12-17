@@ -12,5 +12,8 @@
   "dependencies": {
     "chess.js": "^1.4.0",
     "pure-rand": "^8.4.2"
+  },
+  "devDependencies": {
+    "fast-check": "^5.0.0"
   }
 }

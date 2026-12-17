@@ -1,3 +1,4 @@
+import * as fc from 'fast-check';
 import { describe, expect, it } from 'vitest';
 import { randomInt, randomItem, seededRng, seededStep, shuffle } from './random';
 
@@ -35,5 +36,39 @@ describe('random', () => {
     expect([...out].sort((a, b) => a - b)).toEqual(list);
     expect(list[0]).toBe(0);
     expect(shuffle(list, seededRng(3))).toEqual(out);
+  });
+
+  it('shuffles any list into a permutation, for any seed', () => {
+    fc.assert(
+      fc.property(fc.array(fc.integer()), fc.integer(), (list, seed) => {
+        const before = [...list];
+        const out = shuffle(list, seededRng(seed));
+        expect(list).toEqual(before);
+        expect([...out].sort((a, b) => a - b)).toEqual([...list].sort((a, b) => a - b));
+      }),
+    );
+  });
+
+  it('keeps whole numbers in range, for any seed and size', () => {
+    fc.assert(
+      fc.property(fc.integer({ min: 1, max: 1_000_000 }), fc.integer(), (n, seed) => {
+        const rng = seededRng(seed);
+        for (let i = 0; i < 20; i++) {
+          const v = randomInt(n, rng);
+          expect(Number.isInteger(v) && v >= 0 && v < n).toBe(true);
+        }
+      }),
+    );
+  });
+
+  it('chains seededStep for any seed', () => {
+    fc.assert(
+      fc.property(fc.integer(), (seed) => {
+        const [value, next] = seededStep(seed);
+        expect(value >= 0 && value < 1).toBe(true);
+        expect(Number.isInteger(next)).toBe(true);
+        expect(seededStep(seed)).toEqual([value, next]);
+      }),
+    );
   });
 });
