@@ -36,7 +36,13 @@ export function BoardFifteen({ tiles, onTap, onSwipe, solved, label }: Props) {
   function down(e: PointerEvent) {
     if (!onTap || (e.pointerType === 'mouse' && e.button !== 0)) return;
     const el = (e.target as HTMLElement).closest<HTMLElement>('[data-cell]');
-    drag.current = { x: e.clientX, y: e.clientY, id: e.pointerId, cell: el ? Number(el.dataset.cell) : null, done: false };
+    drag.current = {
+      x: e.clientX,
+      y: e.clientY,
+      id: e.pointerId,
+      cell: el ? Number(el.dataset.cell) : null,
+      done: false,
+    };
     e.currentTarget.setPointerCapture?.(e.pointerId);
   }
 

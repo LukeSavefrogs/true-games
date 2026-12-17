@@ -1,5 +1,6 @@
 import type { GameOption, GameOptions, GameResult, MoveCheck, PlayerId, TurnBasedGame } from '../game';
 import { msg } from '../i18n';
+import { randomItem } from '../random';
 
 /** Side of the grid: cells are numbered row by row, index = row * size + col (row 0 at the top). */
 export const BATTLESHIP_SIZE = 10;
@@ -115,7 +116,10 @@ export const BATTLESHIP_OPTIONS: readonly GameOption[] = [
 
 /** Land cells of a map, by cell index. */
 export const battleshipLand = (map: BattleshipMapId): boolean[] =>
-  BATTLESHIP_MAPS[map].join('').split('').map((c) => c === '#');
+  BATTLESHIP_MAPS[map]
+    .join('')
+    .split('')
+    .map((c) => c === '#');
 
 export interface BattleshipShip {
   size: number;
@@ -176,7 +180,11 @@ export function battleshipShipCells(cell: number, size: number, vertical: boolea
 }
 
 /** Whether `cells` are all sea and free from the `ships` already placed. */
-export function battleshipFits(land: boolean[], ships: readonly BattleshipShip[], cells: number[] | null): cells is number[] {
+export function battleshipFits(
+  land: boolean[],
+  ships: readonly BattleshipShip[],
+  cells: number[] | null,
+): cells is number[] {
   if (!cells) return false;
   const taken = new Set(ships.flatMap((s) => s.cells));
   return cells.every((c) => !land[c] && !taken.has(c));
@@ -217,7 +225,8 @@ export function battleshipRandomPlacements(land: boolean[], random = Math.random
   }
 }
 
-export const battleshipSunk = (ship: BattleshipShip, shots: readonly number[]) => ship.cells.every((c) => shots.includes(c));
+export const battleshipSunk = (ship: BattleshipShip, shots: readonly number[]) =>
+  ship.cells.every((c) => shots.includes(c));
 
 const pick = <T extends string>(value: unknown, allowed: readonly T[], fallback: T): T =>
   allowed.includes(value as T) ? (value as T) : fallback;
@@ -273,7 +282,7 @@ export const battleship: TurnBasedGame<BattleshipState, BattleshipMove> = {
 
   setup(players, options?: GameOptions) {
     const chosen = pick<BattleshipMapId | 'random'>(options?.map, [...BATTLESHIP_MAP_IDS, 'random'], 'open');
-    const map = chosen === 'random' ? BATTLESHIP_MAP_IDS[Math.floor(Math.random() * BATTLESHIP_MAP_IDS.length)] : chosen;
+    const map = chosen === 'random' ? randomItem(BATTLESHIP_MAP_IDS) : chosen;
     const timer = pick<BattleshipTimer>(options?.timer, ['none', 'turn15', 'turn30'], 'none');
     const now = Date.now();
     return {
@@ -342,13 +351,14 @@ export const battleship: TurnBasedGame<BattleshipState, BattleshipMove> = {
       // Out of time to place: the missing fleets are placed at random.
       let next = s;
       for (const who of [0, 1] as const) {
-        if (!next.fleets[who]) next = place(next, who, battleshipFleet(s.land, battleshipRandomPlacements(s.land))!, now);
+        if (!next.fleets[who])
+          next = place(next, who, battleshipFleet(s.land, battleshipRandomPlacements(s.land))!, now);
       }
       return next;
     }
     // Out of time for the shot: it goes to a random cell.
     const targets = battleshipTargets(s, s.turn);
-    return fire(s, targets[Math.floor(Math.random() * targets.length)], now, true);
+    return fire(s, randomItem(targets), now, true);
   },
 };
 
@@ -430,7 +440,12 @@ const neighbours = (cell: number) => {
  * the ships it hits and otherwise fires at random on a checkerboard; "difficile"
  * always fires where a ship is most likely.
  */
-export function battleshipCpuShot(target: BattleshipSea, land: boolean[], level: BattleshipLevel = 'media', random = Math.random): number {
+export function battleshipCpuShot(
+  target: BattleshipSea,
+  land: boolean[],
+  level: BattleshipLevel = 'media',
+  random = Math.random,
+): number {
   const n = BATTLESHIP_SIZE;
   const fired = new Map(target.shots.map((x) => [x.cell, x.hit]));
   const sunkCells = new Set(target.ships.filter((x) => x.sunk).flatMap((x) => x.cells));
@@ -442,11 +457,13 @@ export function battleshipCpuShot(target: BattleshipSea, land: boolean[], level:
   if (level === 'facile' && (!open.length || random() < 0.5)) return any(free);
 
   // Sizes still afloat: from the view, or from the fleet minus the ships sunk.
-  const sizes = target.afloat ?? (() => {
-    const left: number[] = [...BATTLESHIP_FLEET];
-    for (const x of target.ships) if (x.sunk) left.splice(left.indexOf(x.size), 1);
-    return left;
-  })();
+  const sizes =
+    target.afloat ??
+    (() => {
+      const left: number[] = [...BATTLESHIP_FLEET];
+      for (const x of target.ships) if (x.sunk) left.splice(left.indexOf(x.size), 1);
+      return left;
+    })();
 
   const weight = new Map<number, number>();
   for (const size of new Set(sizes)) {

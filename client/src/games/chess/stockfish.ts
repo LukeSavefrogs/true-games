@@ -1,4 +1,4 @@
-import { chessCell, chessMoves, type ChessPromotion } from '@veroplay/shared';
+import { chessCell, chessMoves, type ChessPromotion, randomItem } from '@veroplay/shared';
 // The lite single-threaded build: small, and it needs no cross-origin isolation.
 import engineUrl from 'stockfish/bin/stockfish-19-lite-single.js?url';
 import wasmUrl from 'stockfish/bin/stockfish-19-lite-single.wasm?url';
@@ -126,7 +126,11 @@ export async function stockfishMove(fen: string, level: ChessLevel): Promise<Eng
       const { skill, ms } = STOCKFISH_LEVELS[level];
       const best = await current.bestMove(fen, skill, ms);
       if (/^[a-h][1-8][a-h][1-8][qrbn]?$/.test(best)) {
-        return { from: chessCell(best.slice(0, 2)), to: chessCell(best.slice(2, 4)), ...(best[4] ? { promo: best[4] as ChessPromotion } : {}) };
+        return {
+          from: chessCell(best.slice(0, 2)),
+          to: chessCell(best.slice(2, 4)),
+          ...(best[4] ? { promo: best[4] as ChessPromotion } : {}),
+        };
       }
     } catch (e) {
       console.warn('Stockfish unavailable, playing a random move', e);
@@ -137,6 +141,6 @@ export async function stockfishMove(fen: string, level: ChessLevel): Promise<Eng
     }
   }
   const legal = chessMoves({ fen });
-  const { from, to, promo } = legal[Math.floor(Math.random() * legal.length)];
+  const { from, to, promo } = randomItem(legal);
   return { from, to, ...(promo ? { promo } : {}), random: true };
 }

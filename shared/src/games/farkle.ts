@@ -1,5 +1,6 @@
 import type { GameOption, GameOptions, GameResult, MoveCheck, PlayerId, TurnBasedGame } from '../game';
 import { msg } from '../i18n';
+import { randomInt } from '../random';
 
 export type FarkleMode = 'quick' | 'classic';
 export type FarkleTimer = 'none' | 'turn20' | 'turn40';
@@ -40,7 +41,17 @@ export const FARKLE_OPTIONS: readonly GameOption[] = [
 ];
 
 /** Rows of the scoring table, in the order they are shown. */
-export const FARKLE_COMBOS = ['one', 'five', 'three', 'four', 'five-kind', 'six-kind', 'straight', 'three-pairs', 'two-triplets'] as const;
+export const FARKLE_COMBOS = [
+  'one',
+  'five',
+  'three',
+  'four',
+  'five-kind',
+  'six-kind',
+  'straight',
+  'three-pairs',
+  'two-triplets',
+] as const;
 export type FarkleCombo = (typeof FARKLE_COMBOS)[number];
 
 /** Fixed points of each combination (three of a kind depends on the face). */
@@ -195,12 +206,13 @@ export interface FarkleState {
 
 export type FarkleMove = { type: 'roll' } | { type: 'keep'; picks: number[]; then: 'roll' | 'bank' };
 
-const rollDice = (n: number) => Array.from({ length: n }, () => 1 + Math.floor(Math.random() * 6));
+const rollDice = (n: number) => Array.from({ length: n }, () => 1 + randomInt(6));
 
 const pick = <T extends string>(value: unknown, allowed: readonly T[], fallback: T): T =>
   allowed.includes(value as T) ? (value as T) : fallback;
 
-const deadlineFor = (timer: FarkleTimer, now: number) => (timer === 'none' ? null : now + FARKLE_TURN_SECONDS[timer] * 1000);
+const deadlineFor = (timer: FarkleTimer, now: number) =>
+  timer === 'none' ? null : now + FARKLE_TURN_SECONDS[timer] * 1000;
 
 /** Whether the current player may bank `points` in total this turn. */
 export const farkleCanBank = (s: Pick<FarkleState, 'banked' | 'entry' | 'turn'>, points: number) =>
@@ -222,7 +234,11 @@ function endTurn(s: FarkleState, now: number): FarkleState {
 function roll(s: FarkleState, n: number, now: number, hot: boolean): FarkleState {
   const dice = rollDice(n);
   const rolled = { ...s, dice, rolls: s.rolls + 1 };
-  if (farkleIsFarkle(dice)) return endTurn({ ...rolled, last: { player: s.turn, event: 'farkle', points: s.turnPoints, at: rolled.rolls } }, now);
+  if (farkleIsFarkle(dice))
+    return endTurn(
+      { ...rolled, last: { player: s.turn, event: 'farkle', points: s.turnPoints, at: rolled.rolls } },
+      now,
+    );
   return {
     ...rolled,
     phase: 'pick',
@@ -237,7 +253,13 @@ function bank(s: FarkleState, now: number, event: FarkleEvent): FarkleState {
   return endTurn({ ...s, banked, finalBy, last: { player: s.turn, event, points: s.turnPoints, at: s.rolls } }, now);
 }
 
-function keep(s: FarkleState, picks: number[], then: 'roll' | 'bank', now: number, event: FarkleEvent = 'bank'): FarkleState {
+function keep(
+  s: FarkleState,
+  picks: number[],
+  then: 'roll' | 'bank',
+  now: number,
+  event: FarkleEvent = 'bank',
+): FarkleState {
   const chosen = picks.map((i) => s.dice[i]);
   const points = farkleScore(chosen)!.points;
   const rest = s.dice.filter((_, i) => !picks.includes(i));

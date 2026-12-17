@@ -20,18 +20,20 @@
 
 ## Games
 
-- When a PR adds a game, set its `ADDED_AT` in `shared/src/registry.ts` to the current time (ISO, Rome offset, e.g. `2026-12-14T10:35:05+01:00`) in a last commit right before merging it, so the fallback for "Più recenti" matches the merge time (the build prefers the date from git, see README); daily missions don't depend on it, as the server records when each game goes live (`game_releases`)
+- When a PR adds a game, set its `ADDED_AT` in `shared/src/registry.ts` to the current time (ISO, Rome offset, e.g. `2026-12-14T10:35:05+01:00`) in a last commit right before merging it (see `docs/developer/en/adding-a-game.md`)
 
 ## Language
 
 - Write code, comments, logs and developer-facing messages in English
-- Keep user-facing text (UI, game messages, errors shown to players) in Italian, and translate it: Lingui macros in the client, `msg()` in shared and server, then `npm run i18n:extract -w client` and the English and Spanish translations in `client/src/i18n/locales/*.po` (see README, "Languages")
-- Keep the translated docs in sync: when changing `README.md` or `CHANGELOG.md` (English), update `README.{it,es}.md` and `CHANGELOG.{it,es}.md` too
+- Keep user-facing text (UI, game messages, errors shown to players) in Italian and translate it to English and Spanish (see `docs/developer/en/translations.md`)
+
+## Docs
+
+- Follow the `writing-docs` skill (`.claude/skills/writing-docs/SKILL.md`) when writing docs or changelog entries
+- Player docs go in `docs/user/<lang>/`, developer docs in `docs/developer/<lang>/`; English is the original: update the Italian and Spanish copies in the same PR, and the READMEs and changelogs too
 
 ## Sounds
 
-- Use real recordings with a free license (CC0 preferred, e.g. OpenGameArt/Kenney), not synthesized sounds, and list each one's source in `client/src/assets/sounds/CREDITS.md`
-- Never add an effect louder than the others: normalize every new file to about -26 LUFS with peaks under -1 dBFS before committing (`ffmpeg -i in.wav -af "volume=<gain>dB,alimiter=limit=0.89:level=false" -ac 1 -c:a libmp3lame -b:a 96k out.mp3`, checking with `ffmpeg -i out.mp3 -af "apad=pad_dur=1,ebur128" -f null -`)
-- Vary a sound only downwards, with the `volume` argument of `playSound` (0 to 1), never by making the file or its gain louder
-- Keep the background music well under the effects: normalize its file to about -32 LUFS
-- Run `npm run check:sounds` (needs ffmpeg; CI runs it too): it fails on a file that is too loud or missing from `CREDITS.md` (options: `npm run check:sounds -- --help`)
+- Use real recordings with a free license (CC0 preferred), never synthesized sounds, and list each one's source in `client/src/assets/sounds/CREDITS.md`
+- Never make a sound louder than the others: normalize effects to about -26 LUFS, music to about -32 LUFS, and lower a sound only with the `volume` argument of `playSound` (see `docs/developer/en/sounds.md`)
+- Run `npm run check:sounds` before committing new sounds

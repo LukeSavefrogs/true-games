@@ -1,11 +1,8 @@
 import { useEffect, useLayoutEffect, useRef, type ReactNode } from 'react';
 import { playSound } from '../../audio';
 import './motion.css';
+import { FLIGHT } from './timing';
 
-/** How long a card takes to fly from one place to another. */
-const FLIGHT_MS = 680;
-/** Pause between cards flying from the same move (e.g. a deal). */
-const STAGGER_MS = 70;
 /** Moves inside the same zone shorter than this are ignored (hover, selection…). */
 const NUDGE_PX = 20;
 
@@ -30,7 +27,7 @@ interface Props {
   /** Changes when the table is seen from another seat: nothing flies then. */
   reset?: unknown;
   /** Spot a card that just appeared comes from (default: none, it just appears). */
-  from?: (key: string) => string | null | undefined;
+  from?: (key: string) => string | Target | null | undefined;
   /** Spot a card that just disappeared goes to (default: none, it just disappears). */
   to?: (key: string) => string | Target | null | undefined;
   extra?: () => ExtraFlight[];
@@ -173,6 +170,13 @@ export function CardMotion({ trigger, reset, from, to, extra, className = '', ch
       opacity: 1,
     });
 
+    /**
+     * Copies landing in the same zone leave together: a copy that landed sits
+     * above the real cards, so a neighbour still in flight would cover the
+     * wrong side of it for a moment.
+     */
+    const groups = new Map<string, { flying: number; landed: (() => void)[]; endMs: number }>();
+
     let arrivals = 0;
     now.forEach((s, key) => {
       const old = before.get(key);
@@ -187,8 +191,11 @@ export function CardMotion({ trigger, reset, from, to, extra, className = '', ch
         launch(s.el, s, pose(start, s.w), pose(s, s.w), 0);
         return;
       }
-      const r = spot(s.el.dataset.from ?? (moved ? from?.(key) : null));
-      if (r) launch(s.el, s, at(r, s.h, 0.2), pose(s, s.w), arrivals++ * STAGGER_MS);
+      const f = s.el.dataset.from ?? (moved ? from?.(key) : null);
+      const source = typeof f === 'string' ? { spot: f } : f;
+      const r = spot(source?.spot);
+      if (r)
+        launch(s.el, s, at(r, s.h, 0.2), pose(s, s.w), (source!.delay ?? 0) + arrivals++ * FLIGHT.arrivalStaggerMs);
     });
 
     let exits = 0;
@@ -197,7 +204,7 @@ export function CardMotion({ trigger, reset, from, to, extra, className = '', ch
       const t = s.el.dataset.to ?? (moved ? to?.(key) : null);
       const target = typeof t === 'string' ? { spot: t } : t;
       const r = spot(target?.spot);
-      if (r) launch(null, s, pose(s, s.w), at(r, s.h, 0), (target!.delay ?? 0) + exits++ * 40);
+      if (r) launch(null, s, pose(s, s.w), at(r, s.h, 0), (target!.delay ?? 0) + exits++ * FLIGHT.exitStaggerMs);
     });
 
     if (moved && extra) {
@@ -254,10 +261,17 @@ export function CardMotion({ trigger, reset, from, to, extra, className = '', ch
           },
           { transform: `rotate(${b.angle}deg) scale(${b.scale})`, opacity: b.opacity },
         ],
-        { duration: FLIGHT_MS, delay, easing: 'cubic-bezier(0.3, 0.7, 0.3, 1)', fill: 'backwards' },
+        { duration: FLIGHT.durationMs, delay, easing: FLIGHT.easing, fill: 'both' },
       );
       if (real) real.style.visibility = 'hidden';
+      const group = real && s.zone ? (groups.get(s.zone) ?? { flying: 0, landed: [], endMs: 0 }) : null;
+      if (group && s.zone) {
+        group.flying++;
+        group.endMs = Math.max(group.endMs, delay + FLIGHT.durationMs);
+        groups.set(s.zone, group);
+      }
       let done = false;
+      let landed = false;
       const stop = () => {
         if (done) return;
         done = true;
@@ -268,10 +282,24 @@ export function CardMotion({ trigger, reset, from, to, extra, className = '', ch
           real.style.visibility = '';
           if (running.current.get(real) === stop) running.current.delete(real);
         }
+        // Stopped before landing (the card moved again): the others don't wait for it.
+        if (!landed) land();
       };
-      anim.onfinish = stop;
+      function land() {
+        if (landed) return;
+        landed = true;
+        if (!group) return stop();
+        group.landed.push(stop);
+        if (--group.flying === 0) group.landed.splice(0).forEach((f) => f());
+        else {
+          // Wait for the last neighbour to land, but never forever if its animation stalled.
+          clearTimeout(safety);
+          safety = setTimeout(stop, group.endMs - delay - FLIGHT.durationMs + 800);
+        }
+      }
+      anim.onfinish = land;
       // In a background tab animations can stall: never leave a card hidden.
-      const safety = setTimeout(stop, FLIGHT_MS + delay + 800);
+      let safety = setTimeout(stop, FLIGHT.durationMs + delay + 800);
       if (real) running.current.set(real, stop);
     }
   });

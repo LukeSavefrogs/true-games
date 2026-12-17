@@ -23,12 +23,24 @@ export function useCountdown(ms: number | null, key: unknown): number | null {
 }
 
 /** Time left as a chip; `active` = it's running (it pulses in the last 5 seconds). */
-export function TimerChip({ seconds, label, active = true }: { seconds: number | null; label: string; active?: boolean }) {
+export function TimerChip({
+  seconds,
+  label,
+  active = true,
+}: {
+  seconds: number | null;
+  label: string;
+  active?: boolean;
+}) {
   if (seconds === null) return null;
   const m = Math.floor(seconds / 60);
   const text = m > 0 ? `${m}:${String(seconds % 60).padStart(2, '0')}` : `${seconds}s`;
   return (
-    <span className={`timer-chip ${active && seconds <= 5 ? 'urgent' : ''} ${active ? '' : 'paused'}`} title={label} aria-label={`${label}: ${text}`}>
+    <span
+      className={`timer-chip ${active && seconds <= 5 ? 'urgent' : ''} ${active ? '' : 'paused'}`}
+      title={label}
+      aria-label={`${label}: ${text}`}
+    >
       <Timer size={16} /> {text}
     </span>
   );

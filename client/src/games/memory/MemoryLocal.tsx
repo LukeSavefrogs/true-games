@@ -15,6 +15,7 @@ import {
 } from '@veroplay/shared';
 import { useEffect, useMemo, useRef, useState } from 'react';
 import type { LocalMode } from '..';
+import { SaveScope, useSaved } from '../saveLocal';
 import { useMarathon } from '../../marathon/context';
 import { SetupButton } from '../../marathon/SetupButton';
 import { LocalEnd } from '../../components/EndScreen';
@@ -30,18 +31,18 @@ const DIFFICULTY = {
 } as const;
 type Difficulty = keyof typeof DIFFICULTY;
 const DIFFICULTY_NAMES: Record<Difficulty, MessageDescriptor> = {
-  facile: msg`facile`,
-  media: msg`media`,
-  difficile: msg`difficile`,
+  facile: msg`Facile`,
+  media: msg`Media`,
+  difficile: msg`Difficile`,
 };
 /** Pause of the computer before turning a card. */
 const CPU_PAUSE_MS = 700;
 
 export function MemoryLocal({ mode }: { mode: LocalMode }) {
-  const [options, setOptions] = useState<GameOptions>(() => defaultOptions(MEMORY_OPTIONS));
-  const [difficulty, setDifficulty] = useState<Difficulty>('media');
+  const [options, setOptions] = useSaved<GameOptions>('options', () => defaultOptions(MEMORY_OPTIONS));
+  const [difficulty, setDifficulty] = useSaved<Difficulty>('difficulty', 'media');
   // In a marathon: standard rules, straight to the game.
-  const [playing, setPlaying] = useState(!!useMarathon());
+  const [playing, setPlaying] = useSaved('playing', !!useMarathon());
   const vsCpu = mode === 'cpu';
 
   if (!playing) {
@@ -66,7 +67,11 @@ export function MemoryLocal({ mode }: { mode: LocalMode }) {
       </div>
     );
   }
-  return <MemoryGame vsCpu={vsCpu} options={options} difficulty={difficulty} onChange={() => setPlaying(false)} />;
+  return (
+    <SaveScope name="game">
+      <MemoryGame vsCpu={vsCpu} options={options} difficulty={difficulty} onChange={() => setPlaying(false)} />
+    </SaveScope>
+  );
 }
 
 interface GameProps {
@@ -83,9 +88,9 @@ function MemoryGame({ vsCpu, options, difficulty, onChange }: GameProps) {
     ? { tu: t`Tu`, cpu: 'CPU' }
     : { p1: t`Giocatore ${ph({ n: 1 })}`, p2: t`Giocatore ${ph({ n: 2 })}` };
 
-  const [round, setRound] = useState(0);
-  const [state, setState] = useState<MemoryState>(() => memory.setup(ids, options));
-  const [score, setScore] = useState<Record<string, number>>({});
+  const [round, setRound] = useSaved('round', 0);
+  const [state, setState] = useSaved<MemoryState>('state', () => memory.setup(ids, options));
+  const [score, setScore] = useSaved<Record<string, number>>('score', {});
   const view = useMemo(() => memoryView(state), [state]);
   const result = memory.result(state);
   const current = memory.currentPlayer(state);
@@ -124,7 +129,10 @@ function MemoryGame({ vsCpu, options, difficulty, onChange }: GameProps) {
   useEffect(() => {
     if (!vsCpu || current !== 'cpu') return;
     const wait = (state.flipped.length === 0 && state.last ? MEMORY_REVEAL_MS : 0) + CPU_PAUSE_MS;
-    const timer = setTimeout(() => advance(memory.applyMove(state, { cell: memoryCpuMove(view, recall.current) }, 'cpu')), wait);
+    const timer = setTimeout(
+      () => advance(memory.applyMove(state, { cell: memoryCpuMove(view, recall.current) }, 'cpu')),
+      wait,
+    );
     return () => clearTimeout(timer);
   }, [state, current, vsCpu]);
 
@@ -166,10 +174,10 @@ function MemoryGame({ vsCpu, options, difficulty, onChange }: GameProps) {
           </div>
         }
       />
-      {result && endShown && <LocalEnd result={result} name={(id) => names[id]} you={vsCpu ? 'tu' : undefined} onRematch={rematch} />}
-      <SetupButton onClick={onChange}>
-        {t`Cambia opzioni`}
-      </SetupButton>
+      {result && endShown && (
+        <LocalEnd result={result} name={(id) => names[id]} you={vsCpu ? 'tu' : undefined} onRematch={rematch} />
+      )}
+      <SetupButton onClick={onChange}>{t`Cambia opzioni`}</SetupButton>
       {vsCpu && <p className="hint">{t`Le partite contro il computer non assegnano punti in classifica.`}</p>}
     </div>
   );

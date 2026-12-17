@@ -27,16 +27,7 @@ import {
   type SolCpuLevel,
   type SolitaireState,
 } from './solitaire';
-
-/** Seeded random numbers (mulberry32), so the deals are always the same. */
-function seeded(seed: number) {
-  return () => {
-    seed = (seed + 0x6d2b79f5) | 0;
-    let t = Math.imul(seed ^ (seed >>> 15), 1 | seed);
-    t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t;
-    return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
-  };
-}
+import { seededRng } from '../random';
 
 /** Card by rank and suit (0 hearts, 1 diamonds, 2 spades, 3 clubs). */
 const card = (rank: number, suit: number): SolCard => suit * 13 + rank - 1;
@@ -63,7 +54,7 @@ function allCards(b: SolBoard): SolCard[] {
 
 describe('deal', () => {
   it('deals 28 cards to the tableau, one face up per column, and 24 to the stock', () => {
-    const b = solDeal(solShuffle(seeded(1)), 1);
+    const b = solDeal(solShuffle(seededRng(1)), 1);
     expect(b.tableau.map((c) => c.down.length)).toEqual([0, 1, 2, 3, 4, 5, 6]);
     expect(b.tableau.every((c) => c.up.length === 1)).toBe(true);
     expect(b.stock).toHaveLength(24);
@@ -71,7 +62,7 @@ describe('deal', () => {
   });
 
   it('gives both players the same deal', () => {
-    const s = solitaireSetup(['a', 'b'], { draw: '1', time: '5' }, 0, seeded(2));
+    const s = solitaireSetup(['a', 'b'], { draw: '1', time: '5' }, 0, seededRng(2));
     expect(s.boards[0].board).toEqual(s.boards[1].board);
     expect(s.boards[0].board).not.toBe(s.boards[1].board);
   });
@@ -160,7 +151,7 @@ describe('moves', () => {
 });
 
 describe('race', () => {
-  const setup = (time = '5') => solitaireSetup(['a', 'b'], { draw: '1', time }, Date.now(), seeded(3));
+  const setup = (time = '5') => solitaireSetup(['a', 'b'], { draw: '1', time }, Date.now(), seededRng(3));
 
   it('reads the options', () => {
     const labels = SOLITAIRE_OPTIONS.find((o) => o.id === 'time')!.choices!.map((c) => c.label);
@@ -186,7 +177,13 @@ describe('race', () => {
 
   it('refuses moves that are not valid', () => {
     const s = setup();
-    for (const bad of [null, {}, { type: 'move', from: 't9', to: 't0', count: 1 }, { type: 'move', from: 'w', to: 't0', count: 1 }, { type: 'finish' }]) {
+    for (const bad of [
+      null,
+      {},
+      { type: 'move', from: 't9', to: 't0', count: 1 },
+      { type: 'move', from: 'w', to: 't0', count: 1 },
+      { type: 'finish' },
+    ]) {
       expect(solitaire.checkMove(s, bad, 'a').ok).toBe(false);
     }
     expect(solitaire.checkMove(s, { type: 'draw' }, 'c').ok).toBe(false);
@@ -238,8 +235,17 @@ describe('race', () => {
     expect(solHasMoves({ ...b, stock: [card(2, 3), card(4, 0), card(3, 3)] })).toBe(true);
     expect(solHasMoves({ ...b, draw: 3, stock: [card(4, 0), card(2, 3), card(3, 3), card(5, 3)] })).toBe(true);
     // An ace on top of a column is a move too.
-    expect(solHasMoves({ ...b, foundations: [4, 0, 0, 0], tableau: b.tableau.map((c, i) => (i === 1 ? { down: [], up: [card(5, 0)] } : c)) })).toBe(true);
-    expect(solitaire.checkMove({ ...s, boards: [{ board: b, undo: [], stuck: false }, s.boards[1]] }, { type: 'stuck' }, 'a').ok).toBe(true);
+    expect(
+      solHasMoves({
+        ...b,
+        foundations: [4, 0, 0, 0],
+        tableau: b.tableau.map((c, i) => (i === 1 ? { down: [], up: [card(5, 0)] } : c)),
+      }),
+    ).toBe(true);
+    expect(
+      solitaire.checkMove({ ...s, boards: [{ board: b, undo: [], stuck: false }, s.boards[1]] }, { type: 'stuck' }, 'a')
+        .ok,
+    ).toBe(true);
   });
 
   it('in free time a stuck player waits a grace, then the most cards on the foundations win', () => {
@@ -274,7 +280,7 @@ describe('race', () => {
 describe('computer', () => {
   /** Plays a board alone with the computer until it completes it or gives up (accepted by the rules). */
   function playAlone(seed: number, level: SolCpuLevel, draw: 1 | 3) {
-    const rng = seeded(seed);
+    const rng = seededRng(seed);
     let s: SolitaireState = solitaireSetup(['cpu', 'x'], { draw: String(draw), time: 'free' }, 0, rng);
     for (let i = 0; i < 2000; i++) {
       const move = solCpuMove(s.boards[0].board, level, rng);
@@ -306,7 +312,7 @@ describe('computer', () => {
 
 describe('single player', () => {
   it('deals one board with the chosen draw and no clock', () => {
-    const s = solSoloSetup(3, seeded(4));
+    const s = solSoloSetup(3, seededRng(4));
     expect(s.player.board.draw).toBe(3);
     expect(allCards(s.player.board)).toEqual(Array.from({ length: 52 }, (_, i) => i));
     const v = solSoloView(s, 'tu');
@@ -316,7 +322,7 @@ describe('single player', () => {
   });
 
   it('plays the moves the rules accept, with undo', () => {
-    let s = solSoloSetup(1, seeded(5));
+    let s = solSoloSetup(1, seededRng(5));
     expect(solSoloMove(s, { type: 'move', from: 'w', to: 't0', count: 1 }).ok).toBe(false);
     const drawn = solSoloMove(s, { type: 'draw' });
     if (!drawn.ok) throw new Error(drawn.error);
@@ -341,6 +347,6 @@ describe('single player', () => {
     expect(lost.ok && lost.state.over).toBe('lost');
     expect(lost.ok && solSoloMove(lost.state, { type: 'undo' }).ok).toBe(false);
     // With moves left, giving up is refused.
-    expect(solSoloMove(solSoloSetup(1, seeded(6)), { type: 'stuck' }).ok).toBe(false);
+    expect(solSoloMove(solSoloSetup(1, seededRng(6)), { type: 'stuck' }).ok).toBe(false);
   });
 });

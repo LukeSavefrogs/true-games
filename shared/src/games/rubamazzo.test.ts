@@ -17,7 +17,9 @@ import {
 /** Card from rank (1-10) and suit index (0 denari, 1 coppe, 2 spade, 3 bastoni). */
 const card = (rank: number, suit = 0) => suit * 10 + rank - 1;
 
-const board = (over: Partial<Omit<RubamazzoBoard, 'rules'>> & { rules?: Partial<RubamazzoRules> } = {}): RubamazzoBoard => ({
+const board = (
+  over: Partial<Omit<RubamazzoBoard, 'rules'>> & { rules?: Partial<RubamazzoRules> } = {},
+): RubamazzoBoard => ({
   table: [],
   tops: [null, null],
   turn: 0,
@@ -74,7 +76,11 @@ describe('rubamazzoOptions', () => {
   });
 
   it('relaxes the obligations with the variants', () => {
-    const b = board({ table: [card(5, 1)], tops: [card(5, 3), card(5, 2)], rules: { mustSteal: false, mustTake: false, ownPile: true } });
+    const b = board({
+      table: [card(5, 1)],
+      tops: [card(5, 3), card(5, 2)],
+      rules: { mustSteal: false, mustTake: false, ownPile: true },
+    });
     expect(rubamazzoOptions(b, card(5)).map((o) => o.action)).toEqual(['steal', 'own', 'take', 'drop']);
   });
 });
@@ -96,14 +102,30 @@ describe('rubamazzo rules', () => {
 
   it('explains invalid moves', () => {
     const s = state({ hands: [[card(5), card(2)], [card(9)]], table: [card(5, 1)], piles: [[], [card(2, 3)]] });
-    expect(rubamazzo.checkMove(s, { card: card(9), action: 'drop' }, 'a')).toEqual({ ok: false, error: 'Non hai questa carta' });
-    expect(rubamazzo.checkMove(s, { card: card(5), action: 'drop' }, 'a')).toEqual({ ok: false, error: 'Con questa carta devi prendere' });
-    expect(rubamazzo.checkMove(s, { card: card(2), action: 'drop' }, 'a')).toEqual({ ok: false, error: 'Con questa carta devi rubare un mazzetto' });
-    expect(rubamazzo.checkMove(s, { card: card(5), action: 'take', target: card(5, 1) }, 'b')).toEqual({ ok: false, error: 'Non è il tuo turno' });
+    expect(rubamazzo.checkMove(s, { card: card(9), action: 'drop' }, 'a')).toEqual({
+      ok: false,
+      error: 'Non hai questa carta',
+    });
+    expect(rubamazzo.checkMove(s, { card: card(5), action: 'drop' }, 'a')).toEqual({
+      ok: false,
+      error: 'Con questa carta devi prendere',
+    });
+    expect(rubamazzo.checkMove(s, { card: card(2), action: 'drop' }, 'a')).toEqual({
+      ok: false,
+      error: 'Con questa carta devi rubare un mazzetto',
+    });
+    expect(rubamazzo.checkMove(s, { card: card(5), action: 'take', target: card(5, 1) }, 'b')).toEqual({
+      ok: false,
+      error: 'Non è il tuo turno',
+    });
   });
 
   it('steals the whole pile', () => {
-    const s = state({ hands: [[card(2)], [card(9)]], deck: [card(1), card(3)], piles: [[card(7)], [card(4, 3), card(2, 3)]] });
+    const s = state({
+      hands: [[card(2)], [card(9)]],
+      deck: [card(1), card(3)],
+      piles: [[card(7)], [card(4, 3), card(2, 3)]],
+    });
     const next = rubamazzo.applyMove(s, { card: card(2), action: 'steal', from: 1 }, 'a');
     expect(next.piles).toEqual([[card(7), card(4, 3), card(2, 3), card(2)], []]);
     expect(next.last).toMatchObject({ action: 'steal', from: 1, count: 3 });
@@ -114,13 +136,18 @@ describe('rubamazzo rules', () => {
     const s = state({ hands: [[], [card(9)]], deck: [card(1), card(3), card(4), card(6), card(7), card(8)], turn: 1 });
     const next = rubamazzo.applyMove(s, { card: card(9), action: 'drop' }, 'b');
     expect(next.table).toEqual([card(9)]);
-    expect(next.hands).toEqual([[card(1), card(3), card(4)], [card(6), card(7), card(8)]]);
+    expect(next.hands).toEqual([
+      [card(1), card(3), card(4)],
+      [card(6), card(7), card(8)],
+    ]);
     expect(next.deck).toEqual([]);
   });
 
   it('gives the win to the biggest pile, and none on a full tie', () => {
     expect(rubamazzo.result(state({ piles: [[1, 2], [3]] }))).toEqual({ winners: ['a'] });
-    expect(rubamazzo.result(state({ players: ['a', 'b', 'c'], hands: [[], [], []], piles: [[1, 2], [3, 4], [5]] }))).toEqual({ winners: ['a', 'b'] });
+    expect(
+      rubamazzo.result(state({ players: ['a', 'b', 'c'], hands: [[], [], []], piles: [[1, 2], [3, 4], [5]] })),
+    ).toEqual({ winners: ['a', 'b'] });
     expect(rubamazzo.result(state({ piles: [[1], [3]] }))).toEqual({ winners: [] });
     expect(rubamazzo.result(state({ hands: [[1], []] }))).toBeNull();
   });
@@ -130,7 +157,10 @@ describe('rubamazzo rules', () => {
     const v = rubamazzo.playerView!(s, 'a') as RubamazzoView;
     expect(v.hand).toEqual([card(1)]);
     expect(v.handCounts).toEqual([1, 1]);
-    expect(v.piles).toEqual([{ count: 2, top: card(4) }, { count: 0, top: null }]);
+    expect(v.piles).toEqual([
+      { count: 2, top: card(4) },
+      { count: 0, top: null },
+    ]);
     expect((rubamazzo.playerView!(s, null) as RubamazzoView).hand).toBeNull();
     expect(rubamazzoViewWinners(v)).toBeNull();
   });
@@ -144,6 +174,10 @@ describe('rubamazzo CPU', () => {
       table: [card(6, 1)],
       piles: [[], [card(1), card(5, 1)], [card(2), card(3), card(4), card(5, 2)]],
     });
-    expect(rubamazzoCpuMove(rubamazzo.playerView!(s, 'a') as RubamazzoView)).toEqual({ card: card(5), action: 'steal', from: 2 });
+    expect(rubamazzoCpuMove(rubamazzo.playerView!(s, 'a') as RubamazzoView)).toEqual({
+      card: card(5),
+      action: 'steal',
+      from: 2,
+    });
   });
 });

@@ -10,8 +10,9 @@ import {
   type Forza4State,
   type PlayerId,
 } from '@veroplay/shared';
-import { useEffect, useMemo, useState } from 'react';
+import { useEffect, useMemo } from 'react';
 import type { LocalMode } from '..';
+import { SaveScope, useSaved } from '../saveLocal';
 import { useMarathon } from '../../marathon/context';
 import { SetupButton } from '../../marathon/SetupButton';
 import { LocalEnd } from '../../components/EndScreen';
@@ -27,16 +28,16 @@ const DIFFICULTY = {
 } as const;
 type Difficulty = keyof typeof DIFFICULTY;
 const DIFFICULTY_NAMES: Record<Difficulty, MessageDescriptor> = {
-  facile: msg`facile`,
-  media: msg`media`,
-  difficile: msg`difficile`,
+  facile: msg`Facile`,
+  media: msg`Media`,
+  difficile: msg`Difficile`,
 };
 
 export function Forza4Local({ mode }: { mode: LocalMode }) {
-  const [options, setOptions] = useState<GameOptions>(() => defaultOptions(FORZA4_OPTIONS));
-  const [difficulty, setDifficulty] = useState<Difficulty>('media');
+  const [options, setOptions] = useSaved<GameOptions>('options', () => defaultOptions(FORZA4_OPTIONS));
+  const [difficulty, setDifficulty] = useSaved<Difficulty>('difficulty', 'media');
   // In a marathon: standard rules, straight to the game.
-  const [playing, setPlaying] = useState(!!useMarathon());
+  const [playing, setPlaying] = useSaved('playing', !!useMarathon());
   const vsCpu = mode === 'cpu';
 
   if (!playing) {
@@ -61,7 +62,11 @@ export function Forza4Local({ mode }: { mode: LocalMode }) {
       </div>
     );
   }
-  return <Forza4Game vsCpu={vsCpu} options={options} difficulty={difficulty} onChange={() => setPlaying(false)} />;
+  return (
+    <SaveScope name="game">
+      <Forza4Game vsCpu={vsCpu} options={options} difficulty={difficulty} onChange={() => setPlaying(false)} />
+    </SaveScope>
+  );
 }
 
 interface GameProps {
@@ -78,9 +83,9 @@ function Forza4Game({ vsCpu, options, difficulty, onChange }: GameProps) {
     ? { tu: t`Tu`, cpu: 'CPU' }
     : { p1: t`Giocatore ${ph({ n: 1 })}`, p2: t`Giocatore ${ph({ n: 2 })}` };
 
-  const [round, setRound] = useState(0);
-  const [state, setState] = useState<Forza4State>(() => forza4.setup(ids, options));
-  const [score, setScore] = useState<Record<string, number>>({});
+  const [round, setRound] = useSaved('round', 0);
+  const [state, setState] = useSaved<Forza4State>('state', () => forza4.setup(ids, options));
+  const [score, setScore] = useSaved<Record<string, number>>('score', {});
   const view = useMemo(() => forza4View(state), [state]);
   const result = forza4.result(state);
   const current = forza4.currentPlayer(state);
@@ -156,9 +161,7 @@ function Forza4Game({ vsCpu, options, difficulty, onChange }: GameProps) {
           detail={state.timedOut ? t`Tempo scaduto` : undefined}
         />
       )}
-      <SetupButton onClick={onChange}>
-        {t`Cambia opzioni`}
-      </SetupButton>
+      <SetupButton onClick={onChange}>{t`Cambia opzioni`}</SetupButton>
       {vsCpu && <p className="hint">{t`Le partite contro il computer non assegnano punti in classifica.`}</p>}
     </div>
   );

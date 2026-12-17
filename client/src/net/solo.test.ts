@@ -15,6 +15,10 @@ const fake = vi.hoisted(() => {
 });
 
 vi.mock('./socket', () => ({
+  connectOnce: () => {
+    fake.connected = true;
+    fake.handlers.connect?.();
+  },
   socket: {
     get connected() {
       return fake.connected;

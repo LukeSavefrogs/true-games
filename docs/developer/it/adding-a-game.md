@@ -1,0 +1,52 @@
+# Aggiungere un gioco
+
+## Passi
+
+1. **Regole**: `shared/src/games/<gioco>.ts`, che implementa `TurnBasedGame` (`shared/src/game.ts`). Registralo in `shared/src/registry.ts`, e dagli una o più categorie in `CATEGORY` (stesso file, es. cards, board, dice, strategy, puzzle, words, arcade, quick). Per il caso (mescolate, dadi, scelte casuali del computer) usa `shuffle`, `randomInt` e `randomItem` di `shared/src/random.ts`: accettano un `Rng` facoltativo, così i test possono passare `seededRng(seme)` e ottenere sempre la stessa partita.
+2. **Test**: `shared/src/games/<gioco>.test.ts`, più un caso in `shared/src/playthrough.test.ts`, dove il computer gioca partite intere. Ogni partita lì usa un seme diverso scelto da [fast-check](https://fast-check.dev): se una fallisce, l'errore indica il seme, così puoi rigiocare proprio quella partita.
+3. **Schermata**: `client/src/games/<gioco>/`, registrata in `client/src/games/index.ts` con `lazyGame(() => import(...))`, così il suo codice si scarica solo quando apri il gioco. Ha:
+   - l'immagine in `art`: `client/src/assets/games/<gioco>.webp`, 640×480;
+   - le regole in `Rules`, con le tre sezioni di `RulesSections` (Obiettivo, Come si gioca, Come si vince).
+4. **Missioni**: aggiungi il gioco a `GAME_PACE` in `shared/src/missions.ts` (un test lo controlla).
+5. **Testi e suoni**: vedi [Traduzioni](translations.md) e [Suoni](sounds.md).
+6. **Data di aggiunta**: imposta `ADDED_AT` in `shared/src/registry.ts` all'ora del merge, in un ultimo commit subito prima del merge. L'ordine "Più recenti" preferisce la data di git e usa `ADDED_AT` solo quando manca la cronologia.
+
+Copia un gioco esistente simile al tuo. Linea 4 (`forza4`) è un buon esempio piccolo.
+
+## Tipi di gioco
+
+L'interfaccia `TurnBasedGame` li copre tutti. Guarda il gioco di esempio per vedere come si fa.
+
+| Tipo | Come | Esempio |
+| --- | --- | --- |
+| A turni | `currentPlayer` dice di chi è il turno | Linea 4 |
+| Tutti muovono insieme | `currentPlayer` restituisce `null`, `checkMove` decide chi può muovere, `playerView` nasconde le scelte segrete | Morra cinese, Battaglia Navale |
+| Limiti di tempo | `deadline` dice quando scade il tempo, `expire` lo applica | Impiccato |
+| Computer nelle stanze online | `setup` riempie i posti vuoti con `cpu1`, `cpu2`…; giocano tramite `deadline`/`expire` | Burraco |
+| Tempo reale | `realtime: true`; il server fa avanzare il gioco con `deadline`/`expire` | Air Hockey |
+| Squadre | `teams` dice la squadra di ogni posto | Briscola, Scopa |
+| Opzioni | `options`: sì/no o una scelta tra valori | quasi tutti |
+
+Mostra il tempo rimasto con `TimerChip` e `useCountdown` (`client/src/components/TimerChip.tsx`). Un gioco può aggiungere un pulsante **Dettagli** alla schermata finale con `useEndDetails` (`client/src/components/endDetails.ts`), ad esempio per i punti dell'ultima mano.
+
+Nelle modalità sul dispositivo, tieni lo stato della partita (scelte iniziali, partita, punteggio) con `useSaved` invece di `useState`, e metti il tavolo dentro `<SaveScope name="game">` (`client/src/games/saveLocal.tsx`). Così ricaricando la pagina la partita riprende; uscendo dalla pagina viene dimenticata.
+
+## Giochi in singolo
+
+I giochi in singolo (Snake, 2048, Gioco del 15) girano solo sul dispositivo: niente stanze e niente punti, solo le loro missioni.
+
+- Le loro regole non sono un `TurnBasedGame`. Elencali in `SOLO_GAMES` e dagli una o più categorie in `CATEGORY` (`shared/src/registry.ts`).
+- In `client/src/games/index.ts` imposta `solo: true`, con la sola modalità locale `solo`.
+- Anche un gioco online può avere una modalità in singolo: elencalo in `SOLO_MODE_GAMES` (es. Sudoku, Solitario Sfida).
+- Quando un gioco in singolo ottiene la modalità online, imposta il suo `ONLINE_SINCE` (`shared/src/registry.ts`) all'ora del merge, come `ADDED_AT`: le missioni giornaliere usano la modalità online solo da allora.
+- Per missioni e record aggiungi il gioco a `SOLO_RULES` (`shared/src/solo.ts`), `SOLO_MISSIONS` (`shared/src/missions.ts`), `SOLO_TEXTS` (`client/src/components/missionRules.ts`) e `client/src/games/soloRecords.ts`. Il typecheck fallisce se ne manca uno.
+- Un gioco che si può lasciare a metà va elencato in `client/src/games/suspended.ts`, così viene chiuso quando il giocatore inizia un'altra partita.
+
+## Avatar, titoli e cornici
+
+- **Avatar**: aggiungi una riga in `shared/src/avatars.ts`, poi in `client/src/components/Avatar.tsx` importa il disegno (`~icons/noto/<nome>`, nomi su [Iconify](https://icon-sets.iconify.design/noto/)) e aggiungilo a `LOOKS`.
+- **Titoli e cornici**: sono in `shared/src/rewards.ts`, uno per ogni traguardo di livello.
+
+## Cose da non cambiare
+
+Gli id salvati nel database non vanno mai rinominati né riusati: id dei giochi, delle missioni, degli avatar, dei titoli e delle cornici.

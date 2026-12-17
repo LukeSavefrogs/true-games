@@ -24,9 +24,15 @@ export function GooseIcon(props: IconProps) {
       <path d="M13.5,24 L12.5,29 M18,24 L19,29" stroke="#e08a2a" strokeWidth={1.4} />
       <path d="M10.5,29.2 H14 M17.5,29.2 H21" stroke="#e08a2a" strokeWidth={1.4} />
       <path d="M5,16 L1.8,12.6 L6.6,13.8 Z" fill="#fff" />
-      <path d="M5,17 C5,12.5 10,11.2 15,13 C18.5,14.3 21,14.8 22.5,13.8 L25.6,16.5 C24.6,22 19.5,25 13.5,24.6 C8.3,24.2 5,21.3 5,17 Z" fill="#fff" />
+      <path
+        d="M5,17 C5,12.5 10,11.2 15,13 C18.5,14.3 21,14.8 22.5,13.8 L25.6,16.5 C24.6,22 19.5,25 13.5,24.6 C8.3,24.2 5,21.3 5,17 Z"
+        fill="#fff"
+      />
       <path d="M8.8,17.2 C12,15.2 17,16.2 19.2,19 C15.4,21 11.2,20.2 8.8,17.2 Z" fill="#dfe5e8" strokeWidth={0.6} />
-      <path d="M21.2,15.4 C22.2,11.4 21,8.2 23,5.6 C24.4,3.9 27.2,4.3 27.6,6.6 L26.2,7.4 C25.2,9.6 25.8,12.6 25.4,16.6 Z" fill="#fff" />
+      <path
+        d="M21.2,15.4 C22.2,11.4 21,8.2 23,5.6 C24.4,3.9 27.2,4.3 27.6,6.6 L26.2,7.4 C25.2,9.6 25.8,12.6 25.4,16.6 Z"
+        fill="#fff"
+      />
       <path d="M27.3,5.9 L31,7.1 L27.1,8.3 Z" fill="#f29a2e" />
       <circle cx="25.5" cy="6.4" r="0.75" fill={INK} stroke="none" />
     </Icon>
@@ -42,7 +48,11 @@ export function BridgeIcon(props: IconProps) {
       <path d="M1.5,15.5 Q16,7 30.5,15.5 L30.5,22 L25.5,22 Q16,13 6.5,22 L1.5,22 Z" fill="#dcbf92" />
       <path d="M11,16.2 L11,18.4 M16,15 L16,17.2 M21,16.2 L21,18.4" stroke="#a8875a" />
       <path d="M2,12.6 Q16,4.2 30,12.6" fill="none" stroke="#8a5a32" strokeWidth={1.3} />
-      <path d="M5,11.2 V14.4 M11,8.6 V11.8 M16,7.6 V10.8 M21,8.6 V11.8 M27,11.2 V14.4" stroke="#8a5a32" strokeWidth={1.1} />
+      <path
+        d="M5,11.2 V14.4 M11,8.6 V11.8 M16,7.6 V10.8 M21,8.6 V11.8 M27,11.2 V14.4"
+        stroke="#8a5a32"
+        strokeWidth={1.1}
+      />
     </Icon>
   );
 }
@@ -66,7 +76,14 @@ export function MazeIcon(props: IconProps) {
   return (
     <Icon {...props}>
       <rect x="3" y="3" width="26" height="26" rx="4" fill="#6fa85a" />
-      <path d="M7,3.6 V7 H25 V25 H11 V11 H21 V21 H15 V15" fill="none" stroke="#f1e2b8" strokeWidth={2.4} strokeLinejoin="miter" strokeLinecap="butt" />
+      <path
+        d="M7,3.6 V7 H25 V25 H11 V11 H21 V21 H15 V15"
+        fill="none"
+        stroke="#f1e2b8"
+        strokeWidth={2.4}
+        strokeLinejoin="miter"
+        strokeLinecap="butt"
+      />
       <circle cx="17.2" cy="17.4" r="1.4" fill="#e0646a" />
     </Icon>
   );
@@ -79,7 +96,10 @@ export function SkullIcon(props: IconProps) {
     <Icon {...props}>
       <path d={bones} stroke={INK} strokeWidth={4.2} />
       <path d={bones} stroke="#f6f1e6" strokeWidth={2.4} />
-      <path d="M16,3.5 C9,3.5 5,8.5 5,14 C5,17.8 6.8,20 9,21 L9,25.5 L23,25.5 L23,21 C25.2,20 27,17.8 27,14 C27,8.5 23,3.5 16,3.5 Z" fill="#f6f1e6" />
+      <path
+        d="M16,3.5 C9,3.5 5,8.5 5,14 C5,17.8 6.8,20 9,21 L9,25.5 L23,25.5 L23,21 C25.2,20 27,17.8 27,14 C27,8.5 23,3.5 16,3.5 Z"
+        fill="#f6f1e6"
+      />
       <ellipse cx="11.6" cy="14.2" rx="3" ry="3.3" fill="#3b3148" stroke="none" />
       <ellipse cx="20.4" cy="14.2" rx="3" ry="3.3" fill="#3b3148" stroke="none" />
       <path d="M16,17.6 L14.6,20.4 H17.4 Z" fill="#3b3148" stroke="none" />

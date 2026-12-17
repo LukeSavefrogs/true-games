@@ -18,31 +18,41 @@ export function LudoRules() {
             <li>
               <Dice6 size={26} />
               <span>
-                <Trans>Serve un <b>6</b> per far uscire una pedina dalla base.</Trans>
+                <Trans>
+                  Serve un <b>6</b> per far uscire una pedina dalla base.
+                </Trans>
               </span>
             </li>
             <li>
               <RotateCw size={26} />
               <span>
-                <Trans>Con un <b>6</b> tiri di nuovo; al terzo 6 di fila il turno passa.</Trans>
+                <Trans>
+                  Con un <b>6</b> tiri di nuovo; al terzo 6 di fila il turno passa.
+                </Trans>
               </span>
             </li>
             <li>
               <Swords size={26} />
               <span>
-                <Trans>Se finisci su una pedina avversaria la <b>mangi</b>: torna nella sua base.</Trans>
+                <Trans>
+                  Se finisci su una pedina avversaria la <b>mangi</b>: torna nella sua base.
+                </Trans>
               </span>
             </li>
             <li>
               <Shield size={26} />
               <span>
-                <Trans>Le caselle di <b>partenza</b> colorate sono sicure: lì non si mangia.</Trans>
+                <Trans>
+                  Le caselle di <b>partenza</b> colorate sono sicure: lì non si mangia.
+                </Trans>
               </span>
             </li>
             <li>
               <House size={26} />
               <span>
-                <Trans>Dopo il giro entri nella colonna del tuo colore: per arrivare a casa serve il numero <b>esatto</b>.</Trans>
+                <Trans>
+                  Dopo il giro entri nella colonna del tuo colore: per arrivare a casa serve il numero <b>esatto</b>.
+                </Trans>
               </span>
             </li>
             <li>

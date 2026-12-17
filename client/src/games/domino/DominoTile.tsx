@@ -4,11 +4,36 @@ import type { DominoTile } from '@veroplay/shared';
 const PIPS: Record<number, [number, number][]> = {
   0: [],
   1: [[0.5, 0.5]],
-  2: [[0.27, 0.27], [0.73, 0.73]],
-  3: [[0.27, 0.27], [0.5, 0.5], [0.73, 0.73]],
-  4: [[0.27, 0.27], [0.73, 0.27], [0.27, 0.73], [0.73, 0.73]],
-  5: [[0.27, 0.27], [0.73, 0.27], [0.5, 0.5], [0.27, 0.73], [0.73, 0.73]],
-  6: [[0.27, 0.24], [0.73, 0.24], [0.27, 0.5], [0.73, 0.5], [0.27, 0.76], [0.73, 0.76]],
+  2: [
+    [0.27, 0.27],
+    [0.73, 0.73],
+  ],
+  3: [
+    [0.27, 0.27],
+    [0.5, 0.5],
+    [0.73, 0.73],
+  ],
+  4: [
+    [0.27, 0.27],
+    [0.73, 0.27],
+    [0.27, 0.73],
+    [0.73, 0.73],
+  ],
+  5: [
+    [0.27, 0.27],
+    [0.73, 0.27],
+    [0.5, 0.5],
+    [0.27, 0.73],
+    [0.73, 0.73],
+  ],
+  6: [
+    [0.27, 0.24],
+    [0.73, 0.24],
+    [0.27, 0.5],
+    [0.73, 0.5],
+    [0.27, 0.76],
+    [0.73, 0.76],
+  ],
 };
 
 interface ShapeProps {
@@ -26,7 +51,13 @@ export function TileShape({ x, y, values, vertical, className = '' }: ShapeProps
   return (
     <g className={`dm-tile ${className}`} transform={`translate(${x} ${y})`}>
       <rect className="dm-face" x={gap} y={gap} width={w - gap * 2} height={h - gap * 2} rx={0.14} />
-      <line className="dm-split" x1={vertical ? 0.18 : 1} y1={vertical ? 1 : 0.18} x2={vertical ? 0.82 : 1} y2={vertical ? 1 : 0.82} />
+      <line
+        className="dm-split"
+        x1={vertical ? 0.18 : 1}
+        y1={vertical ? 1 : 0.18}
+        x2={vertical ? 0.82 : 1}
+        y2={vertical ? 1 : 0.82}
+      />
       {values.map((v, half) =>
         PIPS[v].map(([px, py], i) => {
           // Horizontal tiles turn the pattern, so the 6 lies in two rows.
@@ -39,7 +70,15 @@ export function TileShape({ x, y, values, vertical, className = '' }: ShapeProps
 }
 
 /** A tile on its own (in the hand, in the rules), standing up unless `horizontal`. */
-export function TileSvg({ tile, horizontal = false, className = '' }: { tile: DominoTile; horizontal?: boolean; className?: string }) {
+export function TileSvg({
+  tile,
+  horizontal = false,
+  className = '',
+}: {
+  tile: DominoTile;
+  horizontal?: boolean;
+  className?: string;
+}) {
   const [w, h] = horizontal ? [2, 1] : [1, 2];
   return (
     <svg className={`dm-svg ${className}`} viewBox={`0 0 ${w} ${h}`} aria-hidden>

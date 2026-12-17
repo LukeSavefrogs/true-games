@@ -1,11 +1,12 @@
 import { loadBuffer, onAudioState, running } from './engine';
 import { getAudioSettings } from './settings';
+import { randomItem } from '@veroplay/shared';
 
 /** URL of every file in assets/sounds, by name (e.g. `card-1`). */
 const FILES = Object.fromEntries(
-  Object.entries(import.meta.glob<string>('../assets/sounds/*.mp3', { eager: true, query: '?url', import: 'default' })).map(
-    ([path, url]) => [path.slice(path.lastIndexOf('/') + 1, -4), url],
-  ),
+  Object.entries(
+    import.meta.glob<string>('../assets/sounds/*.mp3', { eager: true, query: '?url', import: 'default' }),
+  ).map(([path, url]) => [path.slice(path.lastIndexOf('/') + 1, -4), url]),
 );
 const files = (...names: string[]) => names.map((n) => FILES[n]);
 
@@ -47,6 +48,8 @@ const SOUNDS = {
   /** Snake: a bite into a fruit, a thump against a wall or itself. */
   eat: files('bite-1', 'bite-2', 'bite-3', 'bite-4', 'bite-5', 'bite-6', 'bite-7'),
   crash: files('thump-1', 'thump-2', 'thump-3'),
+  /** Acchiappa la talpa: a mole whacked. */
+  whack: files('thump-1', 'thump-2', 'thump-3'),
   /** Battaglia Navale: missed shot, hit, sunk. */
   splash: files('splash'),
   hit: files('hit'),
@@ -98,7 +101,7 @@ export function playSound(name: SoundName, delayMs = 0, volume = 1) {
   const s = getAudioSettings();
   if (!e || s.muted || !s.sfx || s.sfxVolume === 0) return;
   const takes = SOUNDS[name];
-  const buffer = buffers.get(takes[Math.floor(Math.random() * takes.length)]);
+  const buffer = buffers.get(randomItem(takes));
   if (!buffer) {
     preload();
     return;
@@ -110,7 +113,8 @@ export function playSound(name: SoundName, delayMs = 0, volume = 1) {
   const src = e.ctx.createBufferSource();
   src.buffer = buffer;
   // Repeated sounds: a slightly different pitch every time, so they don't sound mechanical.
-  if (name === 'card' || name === 'step' || name === 'puck' || name === 'eat') src.playbackRate.value = 0.92 + Math.random() * 0.16;
+  if (name === 'card' || name === 'step' || name === 'puck' || name === 'eat')
+    src.playbackRate.value = 0.92 + Math.random() * 0.16;
   const gain = e.ctx.createGain();
   gain.gain.value = Math.min(1, Math.max(0, volume));
   src.connect(gain).connect(e.sfx);

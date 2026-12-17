@@ -1,5 +1,6 @@
 import type { GameOption, GameOptions, GameResult, MoveCheck, PlayerId, TurnBasedGame } from '../game';
 import { msg } from '../i18n';
+import { randomItem } from '../random';
 
 /**
  * Dama Italiana on an 8×8 board. Cells are numbered row * 8 + col, row 0 at
@@ -202,7 +203,13 @@ export function damaMoves(board: DamaCell[], side: DamaSide, { capture, menTakeK
       const to = step(from, dr, dc);
       if (to === null || board[to] !== null) continue;
       const king = damaIsKing(piece);
-      slides.push({ path: [from, to], captured: [], kings: [], byKing: king, promotes: !king && damaRow(to) === lastRow(side) });
+      slides.push({
+        path: [from, to],
+        captured: [],
+        kings: [],
+        byKing: king,
+        promotes: !king && damaRow(to) === lastRow(side),
+      });
     }
   }
   if (capture === 'free') return [...takes, ...slides];
@@ -236,7 +243,8 @@ function deadlineFor(timer: DamaTimer, clocks: [number, number] | null, turn: Da
 }
 
 const spend = (s: DamaState, now: number) =>
-  s.clocks && (s.clocks.map((ms, i) => (i === s.turn ? Math.max(0, ms - (now - s.turnStart)) : ms)) as [number, number]);
+  s.clocks &&
+  (s.clocks.map((ms, i) => (i === s.turn ? Math.max(0, ms - (now - s.turnStart)) : ms)) as [number, number]);
 
 /** Plays a move already checked. */
 function play(s: DamaState, move: DamaPlay, now: number, auto: boolean): DamaState {
@@ -266,7 +274,12 @@ function play(s: DamaState, move: DamaPlay, now: number, auto: boolean): DamaSta
     board,
     turn,
     moves: s.moves + 1,
-    last: { path: move.path, captured: move.captured, taken: move.captured.map((c) => s.board[c]!), promoted: move.promotes },
+    last: {
+      path: move.path,
+      captured: move.captured,
+      taken: move.captured.map((c) => s.board[c]!),
+      promoted: move.promotes,
+    },
     auto,
     quiet,
     seen,
@@ -341,14 +354,20 @@ export const dama: TurnBasedGame<DamaState, DamaMove> = {
     }
     if (side !== s.turn) return fail(msg('Non è il tuo turno'));
     const path = raw.path;
-    if (!Array.isArray(path) || path.length < 2 || path.length > 13 || !path.every((c) => Number.isInteger(c) && c >= 0 && c < 64)) {
+    if (
+      !Array.isArray(path) ||
+      path.length < 2 ||
+      path.length > 13 ||
+      !path.every((c) => Number.isInteger(c) && c >= 0 && c < 64)
+    ) {
       return fail(msg('Mossa non valida'));
     }
     const legal = damaMoves(s.board, s.turn, s);
     const found = legal.find((m) => samePath(m.path, path as number[]));
     if (found) return { ok: true, move: { path: found.path } };
     // A capture skipped, or a weaker one, when captures are forced.
-    if (s.capture === 'forced' && legal[0]?.captured.length) return fail(msg('Devi prendere secondo le regole di presa'));
+    if (s.capture === 'forced' && legal[0]?.captured.length)
+      return fail(msg('Devi prendere secondo le regole di presa'));
     return fail(msg('Mossa non valida'));
   },
 
@@ -361,7 +380,15 @@ export const dama: TurnBasedGame<DamaState, DamaMove> = {
       }
       if (move.draw === 'decline') return { ...s, drawOffer: null };
       const now = Date.now();
-      return { ...s, drawOffer: null, winners: [], end: 'agreement', clocks: spend(s, now), turnStart: now, deadline: null };
+      return {
+        ...s,
+        drawOffer: null,
+        winners: [],
+        end: 'agreement',
+        clocks: spend(s, now),
+        turnStart: now,
+        deadline: null,
+      };
     }
     const found = damaMoves(s.board, s.turn, s).find((m) => samePath(m.path, move.path))!;
     return play(s, found, Date.now(), false);
@@ -380,11 +407,19 @@ export const dama: TurnBasedGame<DamaState, DamaMove> = {
     if (s.clocks) {
       // Out of time on the clock: the opponent wins.
       const clocks = s.clocks.map((ms, i) => (i === s.turn ? 0 : ms)) as [number, number];
-      return { ...s, clocks, winners: [(1 - s.turn) as DamaSide], end: 'time', drawOffer: null, deadline: null, turnStart: now };
+      return {
+        ...s,
+        clocks,
+        winners: [(1 - s.turn) as DamaSide],
+        end: 'time',
+        drawOffer: null,
+        deadline: null,
+        turnStart: now,
+      };
     }
     // Out of time for the move: a legal one is played at random.
     const legal = damaMoves(s.board, s.turn, s);
-    return play(s, legal[Math.floor(Math.random() * legal.length)], now, true);
+    return play(s, randomItem(legal), now, true);
   },
 };
 
@@ -402,7 +437,8 @@ export function damaView(s: DamaState, now = Date.now()): DamaView {
   const elapsed = over ? 0 : Math.max(0, now - s.turnStart);
   return {
     ...rest,
-    clockLeft: s.clocks && (s.clocks.map((ms, i) => (i === s.turn ? Math.max(0, ms - elapsed) : ms)) as [number, number]),
+    clockLeft:
+      s.clocks && (s.clocks.map((ms, i) => (i === s.turn ? Math.max(0, ms - elapsed) : ms)) as [number, number]),
     turnLeft: !over && !s.clocks && s.deadline !== null ? Math.max(0, s.deadline - now) : null,
   };
 }
@@ -434,7 +470,15 @@ export function damaEvaluate(board: DamaCell[], side: DamaSide): number {
   return score;
 }
 
-function negamax(board: DamaCell[], side: DamaSide, rules: DamaRules, depth: number, ply: number, alpha: number, beta: number): number {
+function negamax(
+  board: DamaCell[],
+  side: DamaSide,
+  rules: DamaRules,
+  depth: number,
+  ply: number,
+  alpha: number,
+  beta: number,
+): number {
   const moves = damaMoves(board, side, rules);
   if (!moves.length) return ply - WIN;
   if (depth <= 0) return damaEvaluate(board, side);
@@ -451,9 +495,13 @@ function negamax(board: DamaCell[], side: DamaSide, rules: DamaRules, depth: num
 }
 
 /** Computer move: looks `depth` moves ahead; `mistakeRate` = probability of playing at random. */
-export function damaCpuMove(s: Pick<DamaState, 'board' | 'turn' | 'capture' | 'menTakeKings'>, depth = 4, mistakeRate = 0): number[] {
+export function damaCpuMove(
+  s: Pick<DamaState, 'board' | 'turn' | 'capture' | 'menTakeKings'>,
+  depth = 4,
+  mistakeRate = 0,
+): number[] {
   const legal = damaMoves(s.board, s.turn, s);
-  if (Math.random() < mistakeRate) return legal[Math.floor(Math.random() * legal.length)].path;
+  if (Math.random() < mistakeRate) return randomItem(legal).path;
   let best = -Infinity;
   let options: DamaPlay[] = [];
   for (const m of legal) {
@@ -463,7 +511,7 @@ export function damaCpuMove(s: Pick<DamaState, 'board' | 'turn' | 'capture' | 'm
       options = [m];
     } else if (score === best) options.push(m);
   }
-  return options[Math.floor(Math.random() * options.length)].path;
+  return randomItem(options).path;
 }
 
 /** The computer accepts a draw when it isn't ahead. */

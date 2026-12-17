@@ -1,6 +1,14 @@
 import { msg } from '../i18n';
 import { matchWinner, newMatch, recordHand, type MatchProgress } from './match';
-import { cleanOptions, type GameOption, type GameResult, type MoveCheck, type PlayerId, type TurnBasedGame } from '../game';
+import {
+  cleanOptions,
+  type GameOption,
+  type GameResult,
+  type MoveCheck,
+  type PlayerId,
+  type TurnBasedGame,
+} from '../game';
+import { shuffle } from '../random';
 
 export const SCOPA_SUITS = ['denari', 'coppe', 'spade', 'bastoni'] as const;
 export type ScopaSuit = (typeof SCOPA_SUITS)[number];
@@ -35,7 +43,9 @@ export const SCOPA_OPTIONS = [
   {
     id: 'assoPigliaTutto',
     label: msg('Asso piglia tutto'),
-    description: msg("L'asso prende tutte le carte in tavola (se c'è già un asso, prende solo quello). Non conta come scopa."),
+    description: msg(
+      "L'asso prende tutte le carte in tavola (se c'è già un asso, prende solo quello). Non conta come scopa.",
+    ),
     default: false,
   },
   {
@@ -47,13 +57,17 @@ export const SCOPA_OPTIONS = [
   {
     id: 'napola',
     label: msg('Napola'),
-    description: msg('Asso, 2 e 3 di denari valgono tanti punti quanti i denari in fila (3, 4, 5…). Con tutti e 10 si vince subito.'),
+    description: msg(
+      'Asso, 2 e 3 di denari valgono tanti punti quanti i denari in fila (3, 4, 5…). Con tutti e 10 si vince subito.',
+    ),
     default: false,
   },
   {
     id: 'presaFacoltativa',
     label: msg('Presa facoltativa'),
-    description: msg('Puoi calare una carta anche se potresti prendere. Se prendi, vale sempre la carta di pari valore.'),
+    description: msg(
+      'Puoi calare una carta anche se potresti prendere. Se prendi, vale sempre la carta di pari valore.',
+    ),
     default: false,
   },
 ] as const satisfies readonly GameOption[];
@@ -157,12 +171,7 @@ export const sameCard = (a: ScopaCard, b: ScopaCard) => a.suit === b.suit && a.r
 export const isSettebello = (c: ScopaCard) => c.suit === 'denari' && c.rank === 7;
 
 function newDeck(): ScopaCard[] {
-  const deck = SCOPA_SUITS.flatMap((suit) => Array.from({ length: 10 }, (_, i) => ({ suit, rank: i + 1 })));
-  for (let i = deck.length - 1; i > 0; i--) {
-    const j = Math.floor(Math.random() * (i + 1));
-    [deck[i], deck[j]] = [deck[j], deck[i]];
-  }
-  return deck;
+  return shuffle(SCOPA_SUITS.flatMap((suit) => Array.from({ length: 10 }, (_, i) => ({ suit, rank: i + 1 }))));
 }
 
 /**
@@ -192,7 +201,13 @@ export const scopaIsAceSweep = (opts: Partial<ScopaOptions>, card: ScopaCard, ta
   !!opts.assoPigliaTutto && card.rank === 1 && take.length > 0 && !take.some((c) => c.rank === 1);
 
 /** Does the capture count as a scopa? */
-export function scopaCountsAsScopa(opts: Partial<ScopaOptions>, card: ScopaCard, take: ScopaCard[], rest: ScopaCard[], lastPlay: boolean) {
+export function scopaCountsAsScopa(
+  opts: Partial<ScopaOptions>,
+  card: ScopaCard,
+  take: ScopaCard[],
+  rest: ScopaCard[],
+  lastPlay: boolean,
+) {
   if (!take.length || rest.length || lastPlay) return false;
   return !scopaIsAceSweep(opts, card, take) || !!opts.scopaDAssi;
 }
@@ -237,7 +252,11 @@ export function scopaScoreRound(captures: ScopaCard[][], scope: number[], opts?:
     carte: sides.findIndex((s) => s.cards > 20),
     denari: sides.findIndex((s) => s.denari > 5),
     settebello: sides.findIndex((s) => s.settebello),
-    primiera: uniqueBest(sides.map((s) => s.primiera), 0) ?? -1,
+    primiera:
+      uniqueBest(
+        sides.map((s) => s.primiera),
+        0,
+      ) ?? -1,
   };
   for (const side of Object.values(awards)) if (side >= 0) sides[side].points++;
   const clean = (i: number) => (i >= 0 ? i : null);
@@ -396,7 +415,10 @@ export const scopa: TurnBasedGame<ScopaState, ScopaMove> = {
       draw = winner === null;
     } else if (match) {
       // A tied hand is void: nobody gets it and another one is played.
-      match = recordHand(match, sides.map((x) => x.points));
+      match = recordHand(
+        match,
+        sides.map((x) => x.points),
+      );
       summary.handWinner = match.hands[match.hands.length - 1].winner;
       summary.handsWon = match.wins;
       winner = matchWinner(match);
@@ -449,7 +471,12 @@ export const scopaCurrent = (v: ScopaPublic) => (scopaOver(v) ? null : v.players
 
 /** Value of a card for the CPU: how much it's worth having it among the captures. */
 function worth(c: ScopaCard, opts: Partial<ScopaOptions>): number {
-  return 1 + (c.suit === 'denari' ? (opts.napola && c.rank <= 3 ? 6 : 2) : 0) + (isSettebello(c) ? 20 : 0) + (c.rank === 7 ? 4 : c.rank === 6 ? 2 : c.rank === 1 ? 1 : 0);
+  return (
+    1 +
+    (c.suit === 'denari' ? (opts.napola && c.rank <= 3 ? 6 : 2) : 0) +
+    (isSettebello(c) ? 20 : 0) +
+    (c.rank === 7 ? 4 : c.rank === 6 ? 2 : c.rank === 1 ? 1 : 0)
+  );
 }
 
 /**

@@ -15,7 +15,7 @@ on:
       max_users_playing:
         description: Most players in an online game to deploy (empty = MAX_USERS_PLAYING variable, else 3)
         type: string
-        default: ''
+        default: ""
 
 permissions: {}
 
@@ -33,7 +33,7 @@ jobs:
     # Up to 30 minutes waiting for players, plus the deploy itself.
     timeout-minutes: 40
     steps:
-      # Waits until few players are in an online game (see docs/en/online-players.md).
+      # Waits until few players are in an online game (see docs/developer/en/deploy.md).
       # Skipped, with a warning, until APP_URL is set.
       - name: Wait until few players are in an online game
         if: ${{ !inputs.force }}

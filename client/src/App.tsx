@@ -7,6 +7,7 @@ import { AccountMenu } from './components/AccountMenu';
 import { ActiveGameBanner } from './components/ActiveGameBanner';
 import { MuteButton } from './components/AudioSettings';
 import { InviteToasts } from './components/InviteToasts';
+import { PushNavigation } from './components/PushSettings';
 import { useLang } from './i18n';
 import { leaveIdleRoom } from './net/activeGame';
 import { socket } from './net/socket';
@@ -29,6 +30,10 @@ import { CrashFallback, NotFoundPage } from './components/ErrorState';
 import { LoadingScreen } from './components/LoadingScreen';
 import { useSessionLoading } from './net/session';
 
+/** Pages with game boards or the catalogue use the screen's width on a computer; reading pages stay narrow. */
+const WIDE = /^\/(games|game|room|watch|marathon)(\/|$)/i;
+const isWide = (pathname: string) => WIDE.test(pathname);
+
 export function App() {
   useLeaveOutsideRooms();
   // Renders the whole site again when the language changes.
@@ -38,13 +43,13 @@ export function App() {
   return (
     <>
       {loading && <LoadingScreen />}
-      <div className="app" inert={loading}>
+      <div className={isWide(pathname) ? 'app wide' : 'app'} inert={loading}>
         <header className="topbar">
           <Link to="/" className="brand">
             <img src="/logo.png" alt="TRUESAVE" /> <span className="brand-name">TRUESAVE</span>
           </Link>
           <nav>
-            <NavLink to="/leaderboard" className="with-icon" aria-label={t`Classifica`}>
+            <NavLink to="/leaderboard" className="with-icon" aria-label={t`Classifica`} title={t`Classifica`}>
               <Trophy size={18} /> <span className="nav-label">{t`Classifica`}</span>
             </NavLink>
             <MuteButton />
@@ -53,6 +58,7 @@ export function App() {
         </header>
         <AutoUpdate />
         <InviteToasts />
+        <PushNavigation />
         <main>
           <ActiveGameBanner />
           {/* A page that crashes shows an error with a way out, instead of blanking the whole app;
@@ -76,7 +82,10 @@ export function App() {
               {/* Old Italian URLs, for links already shared */}
               <Route path="/classifica" element={<Navigate to="/leaderboard" replace />} />
               <Route path="/gioco/:gameId" element={<Redirect to="/game/:gameId" />} />
-              <Route path="/gioco/:gameId/:mode" element={<Redirect to="/game/:gameId/:mode" rename={{ locale: 'local' }} />} />
+              <Route
+                path="/gioco/:gameId/:mode"
+                element={<Redirect to="/game/:gameId/:mode" rename={{ locale: 'local' }} />}
+              />
               <Route path="/stanza/:code" element={<Redirect to="/room/:code" />} />
               <Route path="*" element={<NotFoundPage />} />
             </Routes>

@@ -5,29 +5,65 @@ import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import express from 'express';
 import { Server } from 'socket.io';
-import { checkSoloResult, isCatalogGameId, msg, SOLO_BATCH, SOLO_RESULT_GAMES, SOLO_RULES, type SoloResultGameId, type SoloResult, type Ack, type ClientToServer, type FriendsView, type PlayerLook, type ServerToClient } from '@veroplay/shared';
+import {
+  checkSoloResult,
+  msg,
+  REINVITE_MS,
+  SOLO_RULES,
+  type SoloResult,
+  type Ack,
+  type ClientToServer,
+  type FriendsView,
+  type PlayerLook,
+  type PushKind,
+  type ServerToClient,
+} from '@veroplay/shared';
 import { onlineRouter } from './online';
-import { authRouter, guestId, isValidToken, limiter, onSessionsRevoked, resolvePlayer } from './auth';
+import {
+  endpointPayload,
+  favoritePayload,
+  invitePayload,
+  leaderboardPayload,
+  lenient,
+  payload,
+  presencePayload,
+  pushKindPayload,
+  recordsPayload,
+  respondPayload,
+  searchPayload,
+  soloPayload,
+  subscribePayload,
+  userPayload,
+} from './schemas';
+import { authRouter, guestId, isValidToken, limiter, onSessionsRevoked, resolvePlayer, sha256 } from './auth';
 import { ENVIRONMENT } from './env';
 import {
   accountById,
+  addPushSubscription,
   areFriends,
   catalogPrefs,
   friendIds,
   friendLinks,
+  hasPushSubscription,
   initDb,
   isUsername,
+  notifiable,
   leaderboard,
   soloRecords,
   playerStats,
+  pushKindsOff,
+  pushTargets,
   recordBonus,
   recordGame,
   recordSolo,
   removeFriend,
+  removePushSubscription,
+  setPushKind,
   requestFriend,
   saveRooms,
   respondFriend,
   searchUsers,
+  sessionUser,
   setFavorite,
   syncMissions,
   takeRooms,
@@ -36,6 +72,7 @@ import {
 } from './db';
 import { cleanName, Lobby, type RoomSnapshot } from './lobby';
 import { Presence } from './presence';
+import { notify, pushPublicKey } from './push';
 import { DB_RETRIES, delaysFromEnv, withRetry } from './retry';
 
 const PORT = Number(process.env.PORT ?? 3001);
@@ -56,7 +93,7 @@ app.get('/health', (_req, res) => {
 });
 
 app.use('/api/auth', authRouter);
-// How many players are online and in a game, with no names (see docs/en/online-players.md).
+// How many players are online and in a game, with no names (see docs/developer/en/deploy.md).
 app.use('/api/online', onlineRouter({ players: () => presence.list(), usernames }));
 
 // In production the server also serves the built PWA.
@@ -231,6 +268,12 @@ const reply = <T extends object>(ack: unknown, r: Ack<T>) => {
 const soloSends = limiter(20, 10 * 60 * 1000);
 // Games on the device: each start tells the friends, so 60 starts per player every 10 minutes.
 const localStarts = limiter(60, 10 * 60 * 1000);
+// Friend notifications: one per kind, player and recipient every 6 hours.
+const friendPushes = limiter(1, 6 * 60 * 60 * 1000);
+// Game invites: the same friend to the same room once every REINVITE_MS, so a re-invite can't flood their phone.
+const reinvites = limiter(1, REINVITE_MS);
+// Turning notifications on: 20 per player every 10 minutes.
+const pushSubscribes = limiter(20, 10 * 60 * 1000);
 
 io.on('connection', (socket) => {
   const playerId = socket.data.playerId;
@@ -257,7 +300,11 @@ io.on('connection', (socket) => {
       }
       const name = cleanName(raw);
       if (await isUsername(name)) {
-        return { ok: false, error: msg('"{name}" è il nome di un account: accedi o scegli un altro nome'), params: { name } };
+        return {
+          ok: false,
+          error: msg('"{name}" è il nome di un account: accedi o scegli un altro nome'),
+          params: { name },
+        };
       }
       return { ok: true, name, look: null };
     } catch (e) {
@@ -358,6 +405,11 @@ io.on('connection', (socket) => {
     reply<object>(ack, error ? { ok: false, error } : { ok: true });
   });
 
+  socket.on('game:rematch', (p, ack) => {
+    const error = lobby.rematch(playerId, p?.want);
+    reply<object>(ack, error ? { ok: false, error } : { ok: true });
+  });
+
   socket.on('marathon:pick', (p, ack) => {
     const error = lobby.pick(playerId, p?.gameId, p?.options);
     reply<object>(ack, error ? { ok: false, error } : { ok: true });
@@ -374,9 +426,9 @@ io.on('connection', (socket) => {
   });
 
   socket.on('stats:leaderboard', async (p, ack) => {
-    const gameId = typeof p?.gameId === 'string' ? p.gameId : null;
+    const { gameId, friends } = lenient(leaderboardPayload, p);
     try {
-      if (p?.friends === true) {
+      if (friends) {
         // Guests have no friends: an empty ranking.
         const only = (await accountById(playerId)) ? [playerId, ...(await friendIds(playerId))] : [];
         return reply(ack, { ok: true, rows: await leaderboard(gameId, 50, only) });
@@ -389,15 +441,19 @@ io.on('connection', (socket) => {
   });
 
   socket.on('stats:records', async (p, ack) => {
-    const gameId = p?.gameId as SoloResultGameId;
-    const level = p?.level ?? null;
-    const levels: readonly string[] | undefined = SOLO_RESULT_GAMES.includes(gameId) ? SOLO_RULES[gameId].levels : undefined;
-    if (!levels || (level === null ? levels.length > 0 : !levels.includes(level))) {
+    const input = payload(recordsPayload, p);
+    const levels: readonly string[] | undefined = input ? SOLO_RULES[input.gameId].levels : undefined;
+    if (!input || !levels || (input.level === null ? levels.length > 0 : !levels.includes(input.level))) {
       return reply(ack, { ok: false, error: msg('Classifica non disponibile') });
     }
+    const { gameId, level } = input;
     try {
       // Guests have no friends: only their own record.
-      const only = p.friends === true ? ((await accountById(playerId)) ? [playerId, ...(await friendIds(playerId))] : []) : undefined;
+      const only = input.friends
+        ? (await accountById(playerId))
+          ? [playerId, ...(await friendIds(playerId))]
+          : []
+        : undefined;
       reply(ack, { ok: true, ...(await soloRecords(gameId, level, playerId, 50, only)) });
     } catch (e) {
       console.error('Records unavailable', e);
@@ -425,19 +481,19 @@ io.on('connection', (socket) => {
   });
 
   socket.on('solo:finished', async (p, ack) => {
-    if (!Array.isArray(p?.results) || p.results.length === 0 || p.results.length > SOLO_BATCH) {
-      return reply(ack, { ok: false, error: msg('Partita non valida') });
-    }
-    if (soloSends.blocked(playerId)) return reply(ack, { ok: false, error: msg('Troppe partite inviate, riprova più tardi') });
+    const input = payload(soloPayload, p);
+    if (!input) return reply(ack, { ok: false, error: msg('Partita non valida') });
+    if (soloSends.blocked(playerId))
+      return reply(ack, { ok: false, error: msg('Troppe partite inviate, riprova più tardi') });
     soloSends.hit(playerId);
     const valid: SoloResult[] = [];
     const invalid: string[] = [];
-    for (const raw of p.results) {
+    for (const raw of input.results) {
       const result = checkSoloResult(raw);
       if (result) valid.push(result);
       else if (typeof (raw as { id?: unknown })?.id === 'string') invalid.push((raw as { id: string }).id);
     }
-    const named = await playerName(p?.name);
+    const named = await playerName(input.name);
     let saved: Awaited<ReturnType<typeof recordSolo>>;
     try {
       // A guest using an account's name is saved with the default one.
@@ -464,9 +520,10 @@ io.on('connection', (socket) => {
   });
 
   socket.on('catalog:favorite', async (p, ack) => {
-    if (!isCatalogGameId(p?.gameId) || typeof p?.favorite !== 'boolean') return reply(ack, { ok: false, error: msg('Gioco non valido') });
+    const input = payload(favoritePayload, p);
+    if (!input) return reply(ack, { ok: false, error: msg('Gioco non valido') });
     try {
-      await setFavorite(playerId, p.gameId, p.favorite);
+      await setFavorite(playerId, input.gameId, input.favorite);
       reply(ack, { ok: true });
     } catch (e) {
       console.error('Saving favorite failed', e);
@@ -486,53 +543,55 @@ io.on('connection', (socket) => {
       reply(ack, { ok: false, error: failure });
     }
   };
-  const userId = (p: unknown) => {
-    const id = (p as { userId?: unknown } | null)?.userId;
-    return typeof id === 'string' && id.length <= 64 ? id : null;
-  };
   /** Both players reload their friends list (on every tab). */
   const friendsChanged = (other: string) => io.to([personal(playerId), personal(other)]).emit('friends:changed');
 
   socket.on('friends:list', (ack) =>
     friendly<{ view: FriendsView }>(ack, msg('Amici non disponibili'), async () => {
       const links = await friendLinks(playerId);
-      const friends = links.friends.map((f) => ({ ...f, status: presence.status(f.id) }));
+      const push = await notifiable(
+        links.friends.map((f) => f.id),
+        'invite',
+      );
+      const friends = links.friends.map((f) => ({ ...f, status: presence.status(f.id), notifiable: push.has(f.id) }));
       return { ok: true, view: { ...links, friends } };
     }),
   );
 
   socket.on('friends:search', (p, ack) =>
     friendly(ack, msg('Ricerca non disponibile'), async () => {
-      const query = typeof p?.query === 'string' ? p.query.slice(0, 20) : '';
+      const { query } = lenient(searchPayload, p);
       return { ok: true, users: await searchUsers(playerId, query) };
     }),
   );
 
   socket.on('friends:request', (p, ack) =>
     friendly<object>(ack, msg('Richiesta non inviata, riprova'), async () => {
-      const other = userId(p);
+      const other = payload(userPayload, p)?.userId;
       if (!other) return { ok: false, error: msg('Giocatore non trovato') };
       const res = await requestFriend(playerId, other);
       if ('error' in res) return { ok: false, error: res.error };
       friendsChanged(other);
+      void notifyFrom(other, res.accepted ? 'friend-accepted' : 'friend-request');
       return { ok: true };
     }),
   );
 
   socket.on('friends:respond', (p, ack) =>
     friendly<object>(ack, msg('Risposta non salvata, riprova'), async () => {
-      const other = userId(p);
-      if (!other || !(await respondFriend(playerId, other, p?.accept === true))) {
+      const input = payload(respondPayload, p);
+      if (!input || !(await respondFriend(playerId, input.userId, input.accept))) {
         return { ok: false, error: msg('Richiesta non trovata') };
       }
-      friendsChanged(other);
+      friendsChanged(input.userId);
+      if (input.accept) void notifyFrom(input.userId, 'friend-accepted');
       return { ok: true };
     }),
   );
 
   socket.on('friends:remove', (p, ack) =>
     friendly<object>(ack, msg('Amico non rimosso, riprova'), async () => {
-      const other = userId(p);
+      const other = payload(userPayload, p)?.userId;
       if (!other) return { ok: false, error: msg('Giocatore non trovato') };
       // Nothing to remove: don't make the other player reload.
       if (await removeFriend(playerId, other)) friendsChanged(other);
@@ -542,27 +601,100 @@ io.on('connection', (socket) => {
 
   socket.on('friends:invite', (p, ack) =>
     friendly<object>(ack, msg('Invito non inviato, riprova'), async () => {
-      const other = userId(p);
-      if (!other || !(await areFriends(playerId, other))) return { ok: false, error: msg('Puoi invitare solo i tuoi amici') };
+      const input = payload(invitePayload, p);
+      const other = input?.userId;
+      if (!input || !other || !(await areFriends(playerId, other)))
+        return { ok: false, error: msg('Puoi invitare solo i tuoi amici') };
       const status = presence.status(other);
-      if (status === 'offline') return { ok: false, error: msg('Il tuo amico non è online') };
+      // Offline friends can still be invited if a notification reaches them.
+      if (status === 'offline' && (await pushTargets(other, 'invite')).targets.length === 0) {
+        return { ok: false, error: msg('Il tuo amico non è online') };
+      }
       if (status === 'playing') return { ok: false, error: msg('Il tuo amico sta già giocando') };
-      const res = lobby.invite(playerId, other, p?.team === true);
+      // Per room: a new challenge (new room) can be sent at once.
+      const pair = `${playerId}:${other}:${lobby.roomOf(playerId)?.code}`;
+      if (reinvites.blocked(pair))
+        return { ok: false, error: msg('Hai appena invitato questo amico: riprova tra poco') };
+      const res = lobby.invite(playerId, other, input.team);
       if (!res.ok) return res;
+      reinvites.hit(pair);
       const me = res.value.player(playerId)!;
-      io.to(personal(other)).emit('friends:invited', {
+      const invite = {
         from: { id: playerId, name: me.name, avatar: me.avatar },
         gameId: res.value.gameId,
         marathon: res.value.marathon !== null,
         code: res.value.code,
         team: res.value.invites.get(other)?.team ?? false,
-      });
+      };
+      io.to(personal(other)).emit('friends:invited', invite);
+      // Also on their devices: the app may be in the background or closed.
+      void notify(other, { kind: 'invite', name: me.name, ...invite });
+      return { ok: true };
+    }),
+  );
+
+  /** Notifies `to` of something this player did, with their username. */
+  const notifyFrom = async (to: string, kind: 'friend-request' | 'friend-accepted') => {
+    // Asking, withdrawing and asking again must not flood the other player's phone.
+    const pair = `${kind}:${playerId}:${to}`;
+    if (friendPushes.blocked(pair)) return;
+    friendPushes.hit(pair);
+    const me = await accountById(playerId).catch(() => null);
+    if (me) await notify(to, { kind, name: me.username });
+  };
+
+  // --- Push notifications (accounts only) ---
+
+  const sessionHash = sha256(String(socket.handshake.auth.token));
+  const endpointOf = (p: unknown) => payload(endpointPayload, p)?.endpoint;
+
+  socket.on('push:status', (p, ack) =>
+    friendly<{ publicKey: string | null; subscribed: boolean; off: PushKind[] }>(
+      ack,
+      msg('Notifiche non disponibili'),
+      async () => {
+        const endpoint = endpointOf(p);
+        const subscribed = !!pushPublicKey && !!endpoint && (await hasPushSubscription(playerId, endpoint));
+        return { ok: true, publicKey: pushPublicKey, subscribed, off: await pushKindsOff(playerId) };
+      },
+    ),
+  );
+
+  socket.on('push:kind', (p, ack) =>
+    friendly<{ off: PushKind[] }>(ack, msg('Scelta non salvata, riprova'), async () => {
+      const input = payload(pushKindPayload, p);
+      if (!input) return { ok: false, error: msg('Scelta non salvata, riprova') };
+      return { ok: true, off: await setPushKind(playerId, input.kind, input.on) };
+    }),
+  );
+
+  socket.on('push:subscribe', (p, ack) =>
+    friendly<object>(ack, msg('Notifiche non attivate, riprova'), async () => {
+      if (!pushPublicKey) return { ok: false, error: msg('Notifiche non disponibili') };
+      if (pushSubscribes.blocked(playerId))
+        return { ok: false, error: msg('Troppi tentativi: riprova tra qualche minuto') };
+      pushSubscribes.hit(playerId);
+      // A tab still open after logging out elsewhere: its session is gone.
+      if ((await sessionUser(sessionHash)) !== playerId)
+        return { ok: false, error: msg('Accedi di nuovo per attivare le notifiche') };
+      const sub = payload(subscribePayload, p)?.subscription;
+      if (!sub) return { ok: false, error: msg('Notifiche non attivate, riprova') };
+      const { endpoint, keys } = sub;
+      await addPushSubscription(playerId, sessionHash, { endpoint, ...keys });
+      return { ok: true };
+    }),
+  );
+
+  socket.on('push:unsubscribe', (p, ack) =>
+    friendly<object>(ack, msg('Notifiche non disattivate, riprova'), async () => {
+      const endpoint = endpointOf(p);
+      if (endpoint) await removePushSubscription(playerId, endpoint);
       return { ok: true };
     }),
   );
 
   socket.on('presence:local', (p) => {
-    const playing = p?.playing === true;
+    const { playing } = lenient(presencePayload, p);
     // Stopping is always accepted, so a status can't stay stuck on playing.
     if (playing) {
       if (localStarts.blocked(playerId)) return;

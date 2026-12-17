@@ -1,7 +1,17 @@
 import { t } from '@lingui/core/macro';
-import { defaultOptions, rps, rpsCpuMove, RPS_OPTIONS, rpsView, type GameOptions, type RpsSign, type RpsState } from '@veroplay/shared';
-import { useEffect, useMemo, useState } from 'react';
+import {
+  defaultOptions,
+  rps,
+  rpsCpuMove,
+  RPS_OPTIONS,
+  rpsView,
+  type GameOptions,
+  type RpsSign,
+  type RpsState,
+} from '@veroplay/shared';
+import { useEffect, useMemo } from 'react';
 import type { LocalMode } from '..';
+import { SaveScope, useSaved } from '../saveLocal';
 import { EndScreen } from '../../components/EndScreen';
 import { GameOptionsForm } from '../../components/GameOptionsForm';
 import { RpsTable } from './RpsTable';
@@ -12,8 +22,8 @@ const IDS = ['tu', 'cpu'];
 
 /** Practice against the computer: options first, then the match. */
 export function RpsLocal(_: { mode: LocalMode }) {
-  const [options, setOptions] = useState<GameOptions>(() => defaultOptions(RPS_OPTIONS));
-  const [playing, setPlaying] = useState(false);
+  const [options, setOptions] = useSaved<GameOptions>('options', () => defaultOptions(RPS_OPTIONS));
+  const [playing, setPlaying] = useSaved('playing', false);
 
   if (!playing) {
     return (
@@ -28,12 +38,16 @@ export function RpsLocal(_: { mode: LocalMode }) {
       </div>
     );
   }
-  return <RpsCpuGame options={options} onChange={() => setPlaying(false)} />;
+  return (
+    <SaveScope name="game">
+      <RpsCpuGame options={options} onChange={() => setPlaying(false)} />
+    </SaveScope>
+  );
 }
 
 function RpsCpuGame({ options, onChange }: { options: GameOptions; onChange: () => void }) {
-  const [state, setState] = useState(() => rps.setup(IDS, options));
-  const [score, setScore] = useState({ win: 0, loss: 0 });
+  const [state, setState] = useSaved('state', () => rps.setup(IDS, options));
+  const [score, setScore] = useSaved('score', { win: 0, loss: 0 });
   const view = useMemo(() => rpsView(state, 'tu'), [state]);
   const reveal = useReveal(state.history.length);
 
@@ -51,7 +65,10 @@ function RpsCpuGame({ options, onChange }: { options: GameOptions; onChange: () 
   // The computer chooses a moment after the reveal, so you see it "thinking".
   useEffect(() => {
     if (state.winner !== null || state.picks[1] !== null || reveal.busy) return;
-    const timer = setTimeout(() => advance(rps.applyMove(state, { sign: rpsCpuMove(state, 1) }, 'cpu')), 500 + Math.random() * 900);
+    const timer = setTimeout(
+      () => advance(rps.applyMove(state, { sign: rpsCpuMove(state, 1) }, 'cpu')),
+      500 + Math.random() * 900,
+    );
     return () => clearTimeout(timer);
   }, [state, reveal.busy]);
 
@@ -76,7 +93,9 @@ function RpsCpuGame({ options, onChange }: { options: GameOptions; onChange: () 
         </span>
       </div>
       <RpsTable view={view} names={[t`Tu`, 'CPU']} onPick={pick} tick={state} reveal={reveal} markYou={false} />
-      {over && <EndScreen outcome={view.winner === 0 ? 'win' : 'loss'} onRematch={() => setState(rps.setup(IDS, options))} />}
+      {over && (
+        <EndScreen outcome={view.winner === 0 ? 'win' : 'loss'} onRematch={() => setState(rps.setup(IDS, options))} />
+      )}
       <button className="btn" onClick={onChange}>
         {t`Cambia opzioni`}
       </button>

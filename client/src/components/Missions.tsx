@@ -9,7 +9,9 @@ import { missionText } from './missionRules';
 import { formatMinutes } from './unlock';
 
 /** Avatar unlocked by each mission. */
-const AVATAR_OF = new Map(AVATARS.flatMap((a) => (a.unlock.kind === 'mission' ? [[a.unlock.missionId, a] as const] : [])));
+const AVATAR_OF = new Map(
+  AVATARS.flatMap((a) => (a.unlock.kind === 'mission' ? [[a.unlock.missionId, a] as const] : [])),
+);
 
 const TABS: { id: MissionCategory; icon: typeof Medal }[] = [
   { id: 'daily', icon: CalendarCheck },
@@ -73,13 +75,21 @@ export function Missions({ missions, onReload }: Props) {
       <p className="hint">{t`Completa le missioni giocando online o nei giochi in singolo: ogni missione dà punti extra per il livello, le più difficili anche un avatar.`}</p>
       <div className="segmented" role="tablist">
         {TABS.map(({ id, icon: Icon }) => (
-          <button key={id} role="tab" aria-selected={tab === id} className={tab === id ? 'active' : ''} onClick={() => setTab(id)}>
+          <button
+            key={id}
+            role="tab"
+            aria-selected={tab === id}
+            className={tab === id ? 'active' : ''}
+            onClick={() => setTab(id)}
+          >
             <Icon size={16} /> {TAB_NAMES[id]()} {missions && <small>{count(id)}</small>}
           </button>
         ))}
       </div>
       {tab === 'daily' && <p className="hint">{t`Nuove missioni tra ${ph({ time: formatMinutes(reset) })}`}</p>}
-      {tab === 'solo' && <p className="hint">{t`Traguardi permanenti dei giochi in singolo, separati da quelli online.`}</p>}
+      {tab === 'solo' && (
+        <p className="hint">{t`Traguardi permanenti dei giochi in singolo, separati da quelli online.`}</p>
+      )}
       {!missions ? (
         <p className="muted">{t`Caricamento…`}</p>
       ) : (
@@ -120,7 +130,9 @@ function Mission({ mission: m }: { mission: MissionStatus }) {
       </span>
       <div className="mission-foot">
         <small className="muted">
-          {m.goal.kind === 'playtime' || m.goal.kind === 'soloPlaytime' ? t`${ph({ current: m.current })}/${ph({ target: m.target })} min` : `${m.current}/${m.target}`}
+          {m.goal.kind === 'playtime' || m.goal.kind === 'soloPlaytime'
+            ? t`${ph({ current: m.current })}/${ph({ target: m.target })} min`
+            : `${m.current}/${m.target}`}
         </small>
         <span className="mission-reward">
           {plural(m.reward, { one: '+# punto', other: '+# punti' })}

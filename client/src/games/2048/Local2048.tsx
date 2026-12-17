@@ -65,7 +65,10 @@ function Game2048() {
 
   function save(s: G2048State, p: G2048State | null, going: boolean) {
     if (!moved.current) return;
-    store(SAVED_KEY, s.over ? null : JSON.stringify({ state: s, prev: p, seconds: seconds.current, keepGoing: going } satisfies Saved));
+    store(
+      SAVED_KEY,
+      s.over ? null : JSON.stringify({ state: s, prev: p, seconds: seconds.current, keepGoing: going } satisfies Saved),
+    );
   }
 
   // The clock: one second at a time while playing, kept with the game.

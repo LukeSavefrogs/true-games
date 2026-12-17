@@ -8,7 +8,9 @@ import { VitePWA } from 'vite-plugin-pwa';
 import { gameDates } from './vite/gameDates';
 
 // App version shown in the avatar menu and on "Novità", bumped at each release.
-const { version } = JSON.parse(readFileSync(new URL('../package.json', import.meta.url), 'utf8')) as { version: string };
+const { version } = JSON.parse(readFileSync(new URL('../package.json', import.meta.url), 'utf8')) as {
+  version: string;
+};
 
 export default defineConfig({
   define: { __APP_VERSION__: JSON.stringify(version) },
@@ -42,6 +44,8 @@ export default defineConfig({
         globIgnores: ['**/music-*.mp3'],
         // Server routes: a link or a typed address must reach the server, not the app.
         navigateFallbackDenylist: [/^\/socket\.io/, /^\/health/, /^\/api(\/|$)/],
+        // Push notifications: shown and opened by public/push-sw.js.
+        importScripts: ['push-sw.js'],
       },
     }),
   ],
@@ -50,7 +54,9 @@ export default defineConfig({
       output: {
         // Stockfish looks for its .wasm next to its .js, with the same name: no hash (the version is in the name).
         assetFileNames: (asset) =>
-          asset.names.some((n) => n.startsWith('stockfish-')) ? 'assets/[name][extname]' : 'assets/[name]-[hash][extname]',
+          asset.names.some((n) => n.startsWith('stockfish-'))
+            ? 'assets/[name][extname]'
+            : 'assets/[name]-[hash][extname]',
       },
     },
   },

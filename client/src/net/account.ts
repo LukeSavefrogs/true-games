@@ -1,5 +1,5 @@
 import { t } from '@lingui/core/macro';
-import { type Account, type Lang, type MsgParams } from '@veroplay/shared';
+import type { Account, Lang, MsgParams } from '@veroplay/shared';
 import { useSyncExternalStore } from 'react';
 import { getLang, setLang } from '../i18n';
 import { socket } from './socket';
@@ -38,7 +38,10 @@ export function useAccount(): Account | null | undefined {
 
 type Result = { ok: true } | { ok: false; error: string; params?: MsgParams };
 
-async function api<T>(path: string, body?: object): Promise<({ ok: true } & T) | { ok: false; error: string; params?: MsgParams }> {
+async function api<T>(
+  path: string,
+  body?: object,
+): Promise<({ ok: true } & T) | { ok: false; error: string; params?: MsgParams }> {
   try {
     const res = await fetch(`/api/auth/${path}`, {
       method: body ? 'POST' : 'GET',

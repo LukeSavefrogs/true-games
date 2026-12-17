@@ -13,25 +13,27 @@ import {
   type GameOptions,
   type PlayerId,
 } from '@veroplay/shared';
-import { useEffect, useMemo, useState } from 'react';
+import { useEffect, useMemo } from 'react';
 import type { LocalMode } from '..';
+import { SaveScope, useSaved } from '../saveLocal';
 import { LocalEnd } from '../../components/EndScreen';
 import { GameOptionsForm } from '../../components/GameOptionsForm';
 import { tr } from '../../i18n';
 import { BattleshipTable } from './BattleshipTable';
+import { SetupButton } from '../../marathon/SetupButton';
 
 const LEVELS: BattleshipLevel[] = ['facile', 'media', 'difficile'];
 const LEVEL_NAMES: Record<BattleshipLevel, MessageDescriptor> = {
-  facile: msg`facile`,
-  media: msg`media`,
-  difficile: msg`difficile`,
+  facile: msg`Facile`,
+  media: msg`Media`,
+  difficile: msg`Difficile`,
 };
 
 /** Training against the computer (only this: the fleets must stay secret, so not two on one device). */
 export function BattleshipLocal(_: { mode: LocalMode }) {
-  const [options, setOptions] = useState<GameOptions>(() => defaultOptions(BATTLESHIP_OPTIONS));
-  const [level, setLevel] = useState<BattleshipLevel>('media');
-  const [playing, setPlaying] = useState(false);
+  const [options, setOptions] = useSaved<GameOptions>('options', () => defaultOptions(BATTLESHIP_OPTIONS));
+  const [level, setLevel] = useSaved<BattleshipLevel>('level', 'media');
+  const [playing, setPlaying] = useSaved('playing', false);
 
   if (!playing) {
     return (
@@ -53,7 +55,11 @@ export function BattleshipLocal(_: { mode: LocalMode }) {
       </div>
     );
   }
-  return <BattleshipGame options={options} level={level} onChange={() => setPlaying(false)} />;
+  return (
+    <SaveScope name="game">
+      <BattleshipGame options={options} level={level} onChange={() => setPlaying(false)} />
+    </SaveScope>
+  );
 }
 
 const IDS = ['tu', 'cpu'];
@@ -64,11 +70,20 @@ function start(players: PlayerId[], options: GameOptions): BattleshipState {
   return battleship.applyMove(s, { place: battleshipRandomPlacements(s.land) }, 'cpu');
 }
 
-function BattleshipGame({ options, level, onChange }: { options: GameOptions; level: BattleshipLevel; onChange: () => void }) {
+function BattleshipGame({
+  options,
+  level,
+  onChange,
+}: {
+  options: GameOptions;
+  level: BattleshipLevel;
+  onChange: () => void;
+}) {
+  // Leaving the page now loses the game: LocalPage asks first.
   const names: Record<PlayerId, string> = { tu: t`Tu`, cpu: 'CPU' };
-  const [round, setRound] = useState(0);
-  const [state, setState] = useState<BattleshipState>(() => start(IDS, options));
-  const [score, setScore] = useState<Record<string, number>>({});
+  const [round, setRound] = useSaved('round', 0);
+  const [state, setState] = useSaved<BattleshipState>('state', () => start(IDS, options));
+  const [score, setScore] = useSaved<Record<string, number>>('score', {});
   const view = useMemo(() => battleshipView(state, 'tu'), [state]);
   const result = battleship.result(state);
   const current = battleship.currentPlayer(state);
@@ -131,9 +146,7 @@ function BattleshipGame({ options, level, onChange }: { options: GameOptions; le
         }
       />
       {result && <LocalEnd result={result} name={(id) => names[id]} you="tu" onRematch={rematch} />}
-      <button className="btn" onClick={onChange}>
-        {t`Cambia opzioni`}
-      </button>
+      <SetupButton onClick={onChange}>{t`Cambia opzioni`}</SetupButton>
       <p className="hint">{t`Le partite contro il computer non assegnano punti in classifica.`}</p>
     </div>
   );

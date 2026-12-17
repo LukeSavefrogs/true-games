@@ -22,7 +22,9 @@ export function WatchPage() {
 
   const joinUrl = `${location.origin}/room/${upper}`;
   const game = room && findOnlineGame(room.gameId);
-  const name = (id: string) => room?.players.find((p) => p.id === id)?.name ?? '?';
+  // Seats of the computer (e.g. Burraco in pairs) aren't players of the room.
+  const name = (id: string) =>
+    room?.players.find((p) => p.id === id)?.name ?? (/^cpu\d+$/.test(id) ? t`Computer` : '?');
 
   let body: ReactNode;
   if (closed || (!room && error)) {
@@ -61,7 +63,17 @@ export function WatchPage() {
           {room.marathon && <MarathonBanner room={{ ...room, marathon: room.marathon }} />}
           {room.result && (
             <p className="watch-result with-icon">
-              {w.length === 0 ? t`Pareggio!` : <>{plural(w.length, { one: `Ha vinto ${ph({ names: listNames(w.map(name)) })}!`, other: `Hanno vinto ${ph({ names: listNames(w.map(name)) })}!` })} <PartyPopper /></>}
+              {w.length === 0 ? (
+                t`Pareggio!`
+              ) : (
+                <>
+                  {plural(w.length, {
+                    one: `Ha vinto ${ph({ names: listNames(w.map(name)) })}!`,
+                    other: `Hanno vinto ${ph({ names: listNames(w.map(name)) })}!`,
+                  })}{' '}
+                  <PartyPopper />
+                </>
+              )}
             </p>
           )}
           <Players room={room} reactions={reactions} />
@@ -98,7 +110,13 @@ export function WatchPage() {
   );
 }
 
-function Players({ room, reactions }: { room: NonNullable<ReturnType<typeof useSpectate>['room']>; reactions: ShownReactions }) {
+function Players({
+  room,
+  reactions,
+}: {
+  room: NonNullable<ReturnType<typeof useSpectate>['room']>;
+  reactions: ShownReactions;
+}) {
   return (
     <ul className="players watch-players">
       {room.players.map((p) => (
@@ -158,7 +176,10 @@ function useWakeLock() {
     let lock: WakeLockSentinel | undefined;
     const request = () => {
       if (document.visibilityState !== 'visible' || !('wakeLock' in navigator)) return;
-      navigator.wakeLock.request('screen').then((l) => (lock = l)).catch(() => {});
+      navigator.wakeLock
+        .request('screen')
+        .then((l) => (lock = l))
+        .catch(() => {});
     };
     request();
     document.addEventListener('visibilitychange', request);

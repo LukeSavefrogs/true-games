@@ -1,0 +1,37 @@
+# Jugar
+
+## Encontrar un juego
+
+Toca **Explora nuestros juegos** para abrir el catálogo.
+
+- Toca la estrella de un juego para marcarlo como favorito: los favoritos siempre quedan arriba.
+- **Ordenar** cambia el orden de los demás juegos: más recientes, alfabético o los que más juegas.
+- Busca un juego por nombre. **Filtros** muestra solo los juegos para cierto número de jugadores o de una categoría (cartas, tablero, dados, estrategia, rompecabezas, palabras, arcade, rápidos).
+
+Cada juego tiene sus **Reglas**, antes de la partida y durante ella.
+
+## Cómo jugar
+
+- **En línea**: crea una sala y comparte el enlace, o invita a tus amigos. Las partidas en línea dan puntos.
+- **Contra el ordenador**: en tu dispositivo, al nivel que elijas.
+- **En el mismo dispositivo**: dos jugadores por turnos en una sola pantalla.
+- **Solo**: juegos individuales como Snake, Sudoku, 2048, Gioco del 15 y Atrapa el topo.
+
+Solo puede quedar a medias una partida individual. Si empiezas otra partida, la app pregunta antes y luego cierra la que estaba a medias como perdida.
+
+Durante una partida en línea, salir interrumpe la partida para todos, así que la app pide confirmación. Puedes abrir otras páginas: un aviso te lleva de vuelta a tu partida.
+
+## Fin de la partida
+
+El resultado aparece sobre la mesa. Toca la flecha para hacerlo pequeño y ver la mesa.
+
+**Revancha** vuelve a empezar con los mismos jugadores. En línea, todos tienen que pedirla; luego la sala vuelve al inicio, donde quien la creó puede cambiar las reglas.
+
+## Maratón
+
+Un desafío entre dos jugadores en 3 o 5 juegos distintos. Toca **Maratón** bajo el título del catálogo.
+
+1. Por turnos, cada jugador elige un juego.
+2. Se juegan en orden. Gana el maratón quien gane más partidas.
+
+En línea, quien gana recibe un bonus de 15 puntos (3 juegos) o 25 puntos (5 juegos), si las partidas duraron de media al menos un minuto.

@@ -51,7 +51,10 @@ export const emptySnakeStats = (): SnakeStats => ({
 });
 
 /** The stats after a finished game. */
-export function addSnakeGame(stats: SnakeStats, game: { speed: SnakeSpeed; eaten: number; seconds: number }): SnakeStats {
+export function addSnakeGame(
+  stats: SnakeStats,
+  game: { speed: SnakeSpeed; eaten: number; seconds: number },
+): SnakeStats {
   return {
     games: stats.games + 1,
     fruits: stats.fruits + game.eaten,

@@ -1,4 +1,4 @@
-import type { Rng } from './snake';
+import { type Rng, shuffle } from '../random';
 
 /*
  * Gioco del 15: a single-player sliding puzzle, played only on the device
@@ -32,7 +32,10 @@ export interface FifteenState {
 }
 
 /** The solved grid: 1 to 15, then the gap. */
-export const FIFTEEN_SOLVED: readonly number[] = Array.from({ length: FIFTEEN_CELLS }, (_, i) => (i + 1) % FIFTEEN_CELLS);
+export const FIFTEEN_SOLVED: readonly number[] = Array.from(
+  { length: FIFTEEN_CELLS },
+  (_, i) => (i + 1) % FIFTEEN_CELLS,
+);
 
 export const fifteenIsSolved = (tiles: readonly number[]) => tiles.every((v, i) => v === FIFTEEN_SOLVED[i]);
 
@@ -45,7 +48,9 @@ export function fifteenDistance(tiles: readonly number[]) {
   tiles.forEach((v, i) => {
     if (!v) return;
     const h = home(v);
-    d += Math.abs(Math.floor(i / FIFTEEN_SIZE) - Math.floor(h / FIFTEEN_SIZE)) + Math.abs((i % FIFTEEN_SIZE) - (h % FIFTEEN_SIZE));
+    d +=
+      Math.abs(Math.floor(i / FIFTEEN_SIZE) - Math.floor(h / FIFTEEN_SIZE)) +
+      Math.abs((i % FIFTEEN_SIZE) - (h % FIFTEEN_SIZE));
   });
   return d;
 }
@@ -67,12 +72,7 @@ export function fifteenSolvable(tiles: readonly number[]) {
 /** A new game: a random grid that can always be solved, never too close to solved. */
 export function fifteenStart(rng: Rng = Math.random): FifteenState {
   for (;;) {
-    const tiles = FIFTEEN_SOLVED.slice();
-    // Fisher–Yates.
-    for (let i = tiles.length - 1; i > 0; i--) {
-      const j = Math.floor(rng() * (i + 1));
-      [tiles[i], tiles[j]] = [tiles[j], tiles[i]];
-    }
+    const tiles = shuffle(FIFTEEN_SOLVED, rng);
     if (!fifteenSolvable(tiles)) {
       // Swapping two tiles (not the gap) changes the inversions by an odd number.
       const [a, b] = tiles.flatMap((v, i) => (v ? [i] : [])).slice(0, 2);

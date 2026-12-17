@@ -31,6 +31,7 @@ import {
   REACTION_COOLDOWN_MS,
   type RoomStatus,
   type RoomView,
+  randomInt,
 } from '@veroplay/shared';
 
 const CODE_CHARS = 'ABCDEFGHJKLMNPQRSTUVWXYZ';
@@ -88,8 +89,7 @@ export class GameClock {
 /** Who won, drew or lost, and the points for a game played for `seconds`. */
 export function awards(result: GameResult, participants: PlayerId[], seconds: number): Award[] {
   return participants.map((playerId) => {
-    const outcome: Outcome =
-      result.winners.length === 0 ? 'draw' : result.winners.includes(playerId) ? 'win' : 'loss';
+    const outcome: Outcome = result.winners.length === 0 ? 'draw' : result.winners.includes(playerId) ? 'win' : 'loss';
     return { playerId, outcome, points: pointsFor(outcome, seconds) };
   });
 }
@@ -126,6 +126,9 @@ export interface RoomSnapshot {
   options: unknown;
   partners: [PlayerId, PlayerId][];
   marathon: RoomMarathon | null;
+  /** Missing in snapshots of older servers. */
+  rematch?: PlayerId[];
+  gone?: (PlayerLook & { id: PlayerId; name: string })[];
 }
 
 interface Player extends PlayerLook {
@@ -161,6 +164,10 @@ export class Room {
   invites = new Map<PlayerId, { from: PlayerId; team: boolean }>();
   /** Players who want to be in the same team (team invites). */
   partners: [PlayerId, PlayerId][] = [];
+  /** After a game: who asked for the rematch. It starts once every player has. */
+  rematch = new Set<PlayerId>();
+  /** After a game: players who left the room since it ended. */
+  gone: (PlayerLook & { id: PlayerId; name: string })[] = [];
 
   /** Set in marathon rooms, where `gameId` changes from game to game. */
   marathon: RoomMarathon | null = null;
@@ -194,7 +201,13 @@ export class Room {
   /** Back to an empty draft, e.g. when a player leaves or to play another marathon. */
   resetMarathon() {
     if (!this.marathon) return;
-    this.marathon = { ...newMarathon(this.marathon.length), points: {}, lang: this.marathon.lang, seconds: 0, options: [] };
+    this.marathon = {
+      ...newMarathon(this.marathon.length),
+      points: {},
+      lang: this.marathon.lang,
+      seconds: 0,
+      options: [],
+    };
   }
 
   player(id: PlayerId) {
@@ -216,6 +229,8 @@ export class Room {
       options: this.options,
       partners: this.partners,
       marathon: this.marathon,
+      rematch: [...this.rematch],
+      gone: this.gone,
     };
   }
 
@@ -251,13 +266,20 @@ export class Room {
         options: this.marathon.options,
         outcome: marathonView(this.marathon),
       },
+      rematch: [...this.rematch],
+      gone: this.gone.map((p) => ({ ...p, connected: false })),
     };
   }
 }
 
 function marathonView(m: RoomMarathon): { winner: PlayerId | null; bonus: number } | null {
   const outcome = marathonOutcome(m);
-  return outcome && { winner: outcome.winner, bonus: outcome.winner ? marathonBonus(m.length, m.results.length, m.seconds) : 0 };
+  return (
+    outcome && {
+      winner: outcome.winner,
+      bonus: outcome.winner ? marathonBonus(m.length, m.results.length, m.seconds) : 0,
+    }
+  );
 }
 
 /** Refusal while the server shuts down: the next one takes over in a moment. */
@@ -341,6 +363,8 @@ export class Lobby {
     room.options = cleanOptions(room.game.options, s.options);
     room.partners = s.partners;
     room.marathon = s.marathon;
+    room.rematch = new Set(s.rematch ?? []);
+    room.gone = s.gone ?? [];
     try {
       // A state the rules no longer understand (they changed in the update): drop it.
       if (room.state !== null) room.game.result(room.state);
@@ -367,7 +391,14 @@ export class Lobby {
   }
 
   /** With `marathon` (`{ length, lang? }`, untrusted), a marathon room: `gameId` is ignored. */
-  create(playerId: PlayerId, socketId: string, name: unknown, look: PlayerLook | null, gameId: unknown, marathon?: unknown): Result<Room> {
+  create(
+    playerId: PlayerId,
+    socketId: string,
+    name: unknown,
+    look: PlayerLook | null,
+    gameId: unknown,
+    marathon?: unknown,
+  ): Result<Room> {
     const m = marathon && typeof marathon === 'object' ? (marathon as { length?: unknown; lang?: unknown }) : null;
     if (m) {
       if (!isMarathonLength(m.length)) return fail(msg('Maratona non valida'));
@@ -380,7 +411,13 @@ export class Lobby {
     this.leave(playerId);
     const room = new Room(this.newCode(), gameId, playerId);
     if (m && isMarathonLength(m.length)) {
-      room.marathon = { ...newMarathon(m.length), points: {}, lang: isLang(m.lang) ? m.lang : null, seconds: 0, options: [] };
+      room.marathon = {
+        ...newMarathon(m.length),
+        points: {},
+        lang: isLang(m.lang) ? m.lang : null,
+        seconds: 0,
+        options: [],
+      };
     }
     this.rooms.set(room.code, room);
     this.addPlayer(room, playerId, socketId, name, look);
@@ -447,7 +484,10 @@ export class Lobby {
     if (room.status === 'playing') return fail(msg('Partita già in corso'));
     if (room.player(to)) return fail(msg('È già nella stanza'));
     if (room.players.length >= room.maxPlayers) return fail(msg('La stanza è piena'));
-    room.invites.set(to, { from, team: team && !room.marathon && !!room.game.teams?.(room.game.maxPlayers, room.options) });
+    room.invites.set(to, {
+      from,
+      team: team && !room.marathon && !!room.game.teams?.(room.game.maxPlayers, room.options),
+    });
     return ok(room);
   }
 
@@ -485,7 +525,13 @@ export class Lobby {
     const m = room.marathon;
     if (!m) return msg('Non è una maratona');
     if (room.players.length < MARATHON_PLAYERS) return msg('Servono almeno 2 giocatori');
-    if (marathonPicker(m, room.players.map((p) => p.id)) !== playerId) return msg('Non è il tuo turno di scegliere');
+    if (
+      marathonPicker(
+        m,
+        room.players.map((p) => p.id),
+      ) !== playerId
+    )
+      return msg('Non è il tuo turno di scegliere');
     if (!isGameId(gameId)) return msg('Gioco sconosciuto');
     const next = pickGame(m, gameId, marathonGames());
     if (typeof next === 'string') return next;
@@ -519,15 +565,50 @@ export class Lobby {
       if (!next) return msg('Prima scegliete i giochi della maratona');
       // Both players drafted the queue: either one can go on.
       room.useGame(next, m.options[m.results.length] ?? {});
-    } else if (room.hostId !== playerId && room.status !== 'finished') {
-      // The first game is started by the host, a rematch by anyone.
+    } else if (room.status === 'finished') {
+      // The rematch needs everyone: this only asks for it.
+      return this.rematch(playerId, true);
+    } else if (room.hostId !== playerId) {
       return msg("Solo l'host può avviare la partita");
     }
+    return this.begin(room);
+  }
+
+  /**
+   * After a game (not in marathons), `playerId` asks for the rematch
+   * (`want`, untrusted) or takes the request back. Once every player in
+   * the room has asked (the computer's seats don't need to), the room goes
+   * back to the lobby, where the host can change the rules and start.
+   */
+  rematch(playerId: PlayerId, want: unknown): string | null {
+    if (this.frozen) return UPDATING;
+    const room = this.playerRoom.get(playerId);
+    if (!room) return msg('Non sei in una stanza');
+    if (room.status !== 'finished' || room.marathon) return msg('Nessuna partita finita');
+    if (want !== true) {
+      room.rematch.delete(playerId);
+      this.hooks.changed(room);
+      return null;
+    }
+    const error = this.unplayable(room);
+    if (error) return error;
+    room.rematch.add(playerId);
+    if (room.players.every((p) => room.rematch.has(p.id))) this.interrupt(room);
+    this.hooks.changed(room);
+    return null;
+  }
+
+  /** Why the room's players can't start a game, or null. */
+  private unplayable(room: Room): string | null {
     if (room.players.length < room.minPlayers) {
       // Every game starts with 2 players: a generic message for any other minimum.
       return room.minPlayers === 2 ? msg('Servono almeno 2 giocatori') : msg('Non ci sono abbastanza giocatori');
     }
-    const invalid = room.game.checkPlayers?.(room.players.length);
+    return room.game.checkPlayers?.(room.players.length) ?? null;
+  }
+
+  private begin(room: Room): string | null {
+    const invalid = this.unplayable(room);
     if (invalid) return invalid;
     // Each rematch changes who starts.
     const ids = room.players.map((p) => p.id);
@@ -545,6 +626,8 @@ export class Lobby {
     room.status = 'playing';
     room.result = null;
     room.awarded = null;
+    room.rematch.clear();
+    room.gone = [];
     this.settle(room);
     return null;
   }
@@ -569,7 +652,8 @@ export class Lobby {
     const p = room?.player(playerId);
     if (!room || !p) return msg('Non sei in una stanza');
     if (!isReaction(reaction)) return msg('Reazione non valida');
-    if (p.reactedAt !== undefined && now - p.reactedAt < REACTION_COOLDOWN_MS - REACTION_SLACK_MS) return msg('Aspetta un attimo');
+    if (p.reactedAt !== undefined && now - p.reactedAt < REACTION_COOLDOWN_MS - REACTION_SLACK_MS)
+      return msg('Aspetta un attimo');
     p.reactedAt = now;
     this.hooks.reacted(room, playerId, reaction);
     return null;
@@ -608,14 +692,17 @@ export class Lobby {
     const at = deadline(room.state);
     if (at === null) return;
     // A time limit passing isn't a move: it doesn't count as active time.
-    room.deadline = setTimeout(() => {
-      room.deadline = undefined;
-      if (this.frozen || room.status !== 'playing' || !this.rooms.has(room.code)) return;
-      const now = Date.now();
-      if (room.game.realtime && this.idle(room, now)) return;
-      room.state = expire(room.state, now);
-      this.settle(room);
-    }, Math.max(0, at - Date.now(), room.resumeAt - Date.now()));
+    room.deadline = setTimeout(
+      () => {
+        room.deadline = undefined;
+        if (this.frozen || room.status !== 'playing' || !this.rooms.has(room.code)) return;
+        const now = Date.now();
+        if (room.game.realtime && this.idle(room, now)) return;
+        room.state = expire(room.state, now);
+        this.settle(room);
+      },
+      Math.max(0, at - Date.now(), room.resumeAt - Date.now()),
+    );
   }
 
   /**
@@ -641,7 +728,7 @@ export class Lobby {
     return true;
   }
 
-  /** Back to the room without a result: nobody gets points. */
+  /** Back to the lobby, without a result: nobody gets points (the rotation goes on). */
   private interrupt(room: Room) {
     clearTimeout(room.deadline);
     room.deadline = undefined;
@@ -650,6 +737,8 @@ export class Lobby {
     room.result = null;
     room.awarded = null;
     room.paused = false;
+    room.rematch.clear();
+    room.gone = [];
   }
 
   connect(playerId: PlayerId, socketId: string): Room | undefined {
@@ -690,6 +779,9 @@ export class Lobby {
   private addPlayer(room: Room, id: PlayerId, socketId: string, name: unknown, look: PlayerLook | null) {
     room.players.push({ id, name: cleanName(name), ...(look ?? NO_LOOK), socketId });
     this.playerRoom.set(id, room);
+    // Who asked for the rematch asked to play with other players.
+    room.rematch.clear();
+    room.gone = room.gone.filter((g) => g.id !== id);
     const invite = room.invites.get(id);
     room.invites.delete(id);
     if (invite?.team && room.player(invite.from)) room.partners.push([invite.from, id]);
@@ -701,7 +793,11 @@ export class Lobby {
   private seat(room: Room) {
     const pattern = room.game.teams?.(room.players.length, room.options);
     if (!pattern || room.status === 'playing') return;
-    const order = seatTeams(room.players.map((p) => p.id), pattern, room.partners);
+    const order = seatTeams(
+      room.players.map((p) => p.id),
+      pattern,
+      room.partners,
+    );
     room.players = order.map((id) => room.player(id)!);
   }
 
@@ -710,6 +806,13 @@ export class Lobby {
     if (!p) return;
     clearTimeout(p.timer);
     room.players = room.players.filter((x) => x !== p);
+    // The others stay on the result, with their name on the table; whoever
+    // asked for the rematch asked to play with them.
+    room.rematch.clear();
+    // Only who played the game: someone who joined after it and left again isn't listed.
+    if (room.status === 'finished' && !room.marathon && room.game.participants(room.state).includes(id)) {
+      room.gone.push({ id, name: p.name, avatar: p.avatar, title: p.title, frame: p.frame });
+    }
     room.partners = room.partners.filter((pair) => !pair.includes(id));
     this.playerRoom.delete(id);
     this.hooks.left?.(id);
@@ -734,7 +837,7 @@ export class Lobby {
   private newCode() {
     let code: string;
     do {
-      code = Array.from({ length: 4 }, () => CODE_CHARS[Math.floor(Math.random() * CODE_CHARS.length)]).join('');
+      code = Array.from({ length: 4 }, () => CODE_CHARS[randomInt(CODE_CHARS.length)]).join('');
     } while (this.rooms.has(code));
     return code;
   }

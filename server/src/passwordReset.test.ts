@@ -10,7 +10,10 @@ const db = await import('./db');
 
 beforeAll(async () => {
   await db.initDb();
-  await db.createAccount({ id: 'anna', username: 'Anna', email: 'anna@example.com', passwordHash: 'old', lang: null }, 'phone');
+  await db.createAccount(
+    { id: 'anna', username: 'Anna', email: 'anna@example.com', passwordHash: 'old', lang: null },
+    'phone',
+  );
   await db.addSession('laptop', 'anna');
 });
 
@@ -56,7 +59,10 @@ describe('ipKey', async () => {
 
 describe('email confirmation', () => {
   it('confirms the current address once', async () => {
-    await db.createAccount({ id: 'bea', username: 'Bea', email: 'bea@example.com', passwordHash: 'x', lang: null }, 'bea-phone');
+    await db.createAccount(
+      { id: 'bea', username: 'Bea', email: 'bea@example.com', passwordHash: 'x', lang: null },
+      'bea-phone',
+    );
     expect((await db.accountById('bea'))?.emailVerified).toBe(false);
     await db.addEmailVerification('v1', 'bea', 'bea@example.com', 60_000);
     expect(await db.verifyEmail('v1')).toBe('bea');
@@ -65,7 +71,10 @@ describe('email confirmation', () => {
   });
 
   it('refuses expired tokens and old addresses', async () => {
-    await db.createAccount({ id: 'cris', username: 'Cris', email: 'cris@example.com', passwordHash: 'x', lang: null }, 'cris-phone');
+    await db.createAccount(
+      { id: 'cris', username: 'Cris', email: 'cris@example.com', passwordHash: 'x', lang: null },
+      'cris-phone',
+    );
     await db.addEmailVerification('v2', 'cris', 'cris@example.com', -1000);
     expect(await db.verifyEmail('v2')).toBeNull();
     await db.addEmailVerification('v3', 'cris', 'old@example.com', 60_000);

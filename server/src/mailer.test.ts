@@ -14,7 +14,9 @@ describe('mail provider', () => {
       expect(p).not.toHaveProperty('problem');
     }
     expect(configure({ MAIL_PROVIDER: ' Brevo ', MAIL_FROM: 'a@example.com', MAIL_KEY: 'k' }).name).toBe('brevo');
-    expect(configure({ MAIL_PROVIDER: 'smtp', MAIL_FROM: 'a@example.com', MAIL_URL: 'smtp://localhost:1025' }).name).toBe('smtp');
+    expect(
+      configure({ MAIL_PROVIDER: 'smtp', MAIL_FROM: 'a@example.com', MAIL_URL: 'smtp://localhost:1025' }).name,
+    ).toBe('smtp');
   });
 
   it('falls back to logging when a setting is missing', () => {
@@ -24,15 +26,26 @@ describe('mail provider', () => {
     expect(configure({ MAIL_PROVIDER: 'smtp', MAIL_FROM: 'a@example.com' }).problem).toMatch(/MAIL_URL/);
     expect(configure({ MAIL_PROVIDER: 'smtp', MAIL_FROM: 'a@example.com' }).name).toBe('log');
     expect(configure({ MAIL_PROVIDER: 'http', MAIL_FROM: 'a@example.com' }).problem).toMatch(/MAIL_URL/);
-    expect(configure({ MAIL_PROVIDER: 'http', MAIL_FROM: 'a@example.com', MAIL_URL: 'ftp://x' }).problem).toMatch(/MAIL_URL/);
+    expect(configure({ MAIL_PROVIDER: 'http', MAIL_FROM: 'a@example.com', MAIL_URL: 'ftp://x' }).problem).toMatch(
+      /MAIL_URL/,
+    );
   });
 
   it('takes the SMTP credentials from MAIL_KEY', () => {
-    expect(configure({ MAIL_PROVIDER: 'smtp', MAIL_FROM: 'a@example.com', MAIL_URL: 'https://x' }).problem).toMatch(/MAIL_URL/);
-    expect(configure({ MAIL_PROVIDER: 'smtp', MAIL_FROM: 'a@example.com', MAIL_URL: 'smtp://[h]' }).problem).toMatch(/not a valid/);
-    expect(configure({ MAIL_PROVIDER: 'smtp', MAIL_FROM: 'a@example.com', MAIL_URL: 'smtp://h:99999', MAIL_KEY: 'u:p' }).problem).toMatch(/not a valid/);
+    expect(configure({ MAIL_PROVIDER: 'smtp', MAIL_FROM: 'a@example.com', MAIL_URL: 'https://x' }).problem).toMatch(
+      /MAIL_URL/,
+    );
+    expect(configure({ MAIL_PROVIDER: 'smtp', MAIL_FROM: 'a@example.com', MAIL_URL: 'smtp://[h]' }).problem).toMatch(
+      /not a valid/,
+    );
+    expect(
+      configure({ MAIL_PROVIDER: 'smtp', MAIL_FROM: 'a@example.com', MAIL_URL: 'smtp://h:99999', MAIL_KEY: 'u:p' })
+        .problem,
+    ).toMatch(/not a valid/);
     expect(smtpUrl('smtp://mailpit:1025')).toBe('smtp://mailpit:1025');
-    expect(smtpUrl('smtps://smtp.example.com:465', 'me@example.com:p:w@/#')).toBe('smtps://me%40example.com:p%3Aw%40%2F%23@smtp.example.com:465');
+    expect(smtpUrl('smtps://smtp.example.com:465', 'me@example.com:p:w@/#')).toBe(
+      'smtps://me%40example.com:p%3Aw%40%2F%23@smtp.example.com:465',
+    );
   });
 
   describe('custom address', () => {
@@ -55,7 +68,11 @@ describe('mail provider', () => {
       const [url, init] = fetch.mock.calls[0] as unknown as [string, RequestInit];
       expect(url).toBe('https://proxy.example.com/brevo');
       expect((init.headers as Record<string, string>)['api-key']).toBe('k');
-      expect(JSON.parse(init.body as string)).toMatchObject({ sender: from, subject: 'Hi', htmlContent: '<p>html</p>' });
+      expect(JSON.parse(init.body as string)).toMatchObject({
+        sender: from,
+        subject: 'Hi',
+        htmlContent: '<p>html</p>',
+      });
     });
 
     it('rejects an address that is not http', () => {
@@ -71,7 +88,12 @@ describe('mail provider', () => {
     it('posts the email as JSON, with the key as Bearer token', async () => {
       const fetch = vi.fn(async () => new Response('{}', { status: 200 }));
       vi.stubGlobal('fetch', fetch);
-      const p = configure({ MAIL_PROVIDER: 'http', MAIL_FROM: from.email, MAIL_URL: 'https://mail.example.com/send', MAIL_KEY: 'k' });
+      const p = configure({
+        MAIL_PROVIDER: 'http',
+        MAIL_FROM: from.email,
+        MAIL_URL: 'https://mail.example.com/send',
+        MAIL_KEY: 'k',
+      });
       expect(p.name).toBe('http');
       await p.send(mail, from);
       const [url, init] = fetch.mock.calls[0] as unknown as [string, RequestInit];

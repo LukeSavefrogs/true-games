@@ -10,7 +10,7 @@
 
 import type { GameOption, GameOptions, GameResult, MoveCheck, PlayerId, TurnBasedGame } from '../game';
 import { msg } from '../i18n';
-import type { Rng } from './snake';
+import { type Rng, shuffle } from '../random';
 
 export type SudokuLevel = 'easy' | 'medium' | 'hard' | 'master';
 export const SUDOKU_LEVELS: readonly SudokuLevel[] = ['easy', 'medium', 'hard', 'master'];
@@ -19,7 +19,6 @@ export const isSudokuLevel = (v: unknown): v is SudokuLevel => SUDOKU_LEVELS.inc
 
 /** Mistakes allowed: the game is lost when they reach this number. */
 export const SUDOKU_MAX_MISTAKES: Record<SudokuLevel, number> = { easy: 5, medium: 5, hard: 3, master: 3 };
-
 
 export interface SudokuPuzzle {
   level: SudokuLevel;
@@ -53,7 +52,9 @@ const UNITS: number[][] = [];
 for (let i = 0; i < 9; i++) {
   UNITS.push(Array.from({ length: 9 }, (_, j) => i * 9 + j));
   UNITS.push(Array.from({ length: 9 }, (_, j) => j * 9 + i));
-  UNITS.push(Array.from({ length: 9 }, (_, j) => Math.floor(i / 3) * 27 + (i % 3) * 3 + Math.floor(j / 3) * 9 + (j % 3)));
+  UNITS.push(
+    Array.from({ length: 9 }, (_, j) => Math.floor(i / 3) * 27 + (i % 3) * 3 + Math.floor(j / 3) * 9 + (j % 3)),
+  );
 }
 /** Cells of each box. */
 export const SUDOKU_BOXES: number[][] = UNITS.filter((_, i) => i % 3 === 2);
@@ -62,7 +63,8 @@ export const SUDOKU_BOXES: number[][] = UNITS.filter((_, i) => i % 3 === 2);
 export const SUDOKU_PEERS: number[][] = Array.from({ length: 81 }, (_, c) => {
   const set = new Set<number>();
   for (let i = 0; i < 81; i++) {
-    if (i !== c && (sudokuRow(i) === sudokuRow(c) || sudokuCol(i) === sudokuCol(c) || sudokuBox(i) === sudokuBox(c))) set.add(i);
+    if (i !== c && (sudokuRow(i) === sudokuRow(c) || sudokuCol(i) === sudokuCol(c) || sudokuBox(i) === sudokuBox(c)))
+      set.add(i);
   }
   return [...set];
 });
@@ -79,14 +81,6 @@ const digitsOf = (m: number) => {
   for (let d = 1; d <= 9; d++) if (m & bit(d)) out.push(d);
   return out;
 };
-
-function shuffle<T>(list: T[], rng: Rng) {
-  for (let i = list.length - 1; i > 0; i--) {
-    const j = Math.floor(rng() * (i + 1));
-    [list[i], list[j]] = [list[j], list[i]];
-  }
-  return list;
-}
 
 // --- Solver ------------------------------------------------------------------
 
@@ -140,8 +134,7 @@ export function sudokuCountSolutions(grid: readonly number[], limit = 2, rng?: R
       found++;
       return found >= limit;
     }
-    const ds = digitsOf(bestMask);
-    if (rng) shuffle(ds, rng);
+    const ds = rng ? shuffle(digitsOf(bestMask), rng) : digitsOf(bestMask);
     for (const d of ds) {
       g[best] = d;
       if (search()) return true;
@@ -293,7 +286,10 @@ export function sudokuFullGrid(rng: Rng = Math.random): number[] {
 function carve(solution: number[], minClues: number, rng: Rng): number[] {
   const grid = [...solution];
   let clues = 81;
-  const order = shuffle(Array.from({ length: 41 }, (_, i) => i), rng);
+  const order = shuffle(
+    Array.from({ length: 41 }, (_, i) => i),
+    rng,
+  );
   for (const c of order) {
     const pair = c === 40 ? [c] : [c, 80 - c];
     if (clues - pair.length < minClues) continue;
@@ -346,10 +342,12 @@ export function sudokuStart(puzzle: SudokuPuzzle): SudokuState {
 }
 
 /** The cell holds its right number (a given or found), so it can't change. */
-export const sudokuLocked = (s: SudokuState, cell: number) => s.values[cell] !== 0 && s.values[cell] === s.solution[cell];
+export const sudokuLocked = (s: SudokuState, cell: number) =>
+  s.values[cell] !== 0 && s.values[cell] === s.solution[cell];
 
 /** A number of the player that isn't the right one. */
-export const sudokuWrong = (s: SudokuState, cell: number) => s.values[cell] !== 0 && s.values[cell] !== s.solution[cell];
+export const sudokuWrong = (s: SudokuState, cell: number) =>
+  s.values[cell] !== 0 && s.values[cell] !== s.solution[cell];
 
 /** Puts the right number in a cell: clears its notes and those of its peers, credits the box. */
 function settle(s: SudokuState, cell: number): SudokuState {
@@ -468,10 +466,20 @@ export interface SudokuDuelState extends SudokuPuzzle {
 const duelFail = (error: string): MoveCheck<SudokuDuelMove> => ({ ok: false, error });
 
 /** A new duel: one puzzle of the level for both. `rng` makes it (tests pass a seeded one). */
-export function sudokuDuelSetup(players: PlayerId[], options?: GameOptions, now = Date.now(), rng: Rng = Math.random): SudokuDuelState {
+export function sudokuDuelSetup(
+  players: PlayerId[],
+  options?: GameOptions,
+  now = Date.now(),
+  rng: Rng = Math.random,
+): SudokuDuelState {
   const level = isSudokuLevel(options?.level) ? options.level : 'easy';
   const puzzle = sudokuGenerate(level, rng);
-  const player = (): SudokuDuelPlayer => ({ mistakes: 0, found: 0, wrong: new Array(81).fill(0), notes: new Array(81).fill(0) });
+  const player = (): SudokuDuelPlayer => ({
+    mistakes: 0,
+    found: 0,
+    wrong: new Array(81).fill(0),
+    notes: new Array(81).fill(0),
+  });
   return {
     ...puzzle,
     players: players.slice(0, 2),

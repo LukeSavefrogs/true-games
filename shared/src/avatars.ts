@@ -104,4 +104,3 @@ export function isUnlocked(unlock: Unlock, p: Progress) {
   const { current, target } = unlockProgress(unlock, p);
   return current >= target;
 }
-

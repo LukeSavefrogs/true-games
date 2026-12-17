@@ -1,22 +1,61 @@
 import type { MessageDescriptor } from '@lingui/core';
 import { msg } from '@lingui/core/macro';
-import { ADDED_AT, MEMORY_REVEAL_MS, RPS_REVEAL_MS, type GameId, type PlayerId, type RoomView, type SoloGameId } from '@veroplay/shared';
-import { Bird, Brain, ChessKnight, CircleDot, Club, Crown, Dice5, Disc3, Dices, Flame, GalleryHorizontalEnd, Grid2x2, Grid3x3, GripHorizontal, HandGrab, Layers, LayoutGrid, PencilLine, Puzzle, Scissors, Ship, Hash, Spade, Worm, type LucideIcon } from 'lucide-react';
+import {
+  ADDED_AT,
+  MEMORY_REVEAL_MS,
+  RPS_REVEAL_MS,
+  type GameId,
+  type PlayerId,
+  type RoomView,
+  type SoloGameId,
+} from '@veroplay/shared';
+import {
+  Bird,
+  Brain,
+  ChessKnight,
+  CircleDot,
+  Club,
+  Crown,
+  Diamond,
+  Dice5,
+  Disc3,
+  Dices,
+  Flame,
+  GalleryHorizontalEnd,
+  Grid2x2,
+  Grid3x3,
+  GripHorizontal,
+  Hammer,
+  HandGrab,
+  Layers,
+  LayoutGrid,
+  PencilLine,
+  Puzzle,
+  Scissors,
+  Ship,
+  Hash,
+  Spade,
+  Worm,
+  type LucideIcon,
+} from 'lucide-react';
 import type { ComponentType } from 'react';
 import g2048Art from '../assets/games/2048.webp';
 import fifteenArt from '../assets/games/fifteen.webp';
 import airhockeyArt from '../assets/games/airhockey.webp';
 import battleshipArt from '../assets/games/battleship.webp';
 import briscolaArt from '../assets/games/briscola.webp';
+import burracoArt from '../assets/games/burraco.webp';
 import chessArt from '../assets/games/chess.webp';
 import dominoArt from '../assets/games/domino.webp';
 import damaArt from '../assets/games/dama.webp';
 import farkleArt from '../assets/games/farkle.webp';
-import forza4Art from '../assets/games/forza4.webp';
+import fivediceArt from '../assets/games/fivedice.webp';
 import habaneroArt from '../assets/games/habanero.webp';
+import forza4Art from '../assets/games/forza4.webp';
 import hangmanArt from '../assets/games/hangman.webp';
 import kabooArt from '../assets/games/kaboo.webp';
 import ludoArt from '../assets/games/ludo.webp';
+import moleArt from '../assets/games/mole.webp';
 import memoryArt from '../assets/games/memory.webp';
 import ocaArt from '../assets/games/oca.webp';
 import rpsArt from '../assets/games/rps.webp';
@@ -27,77 +66,89 @@ import solitaireArt from '../assets/games/solitaire.webp';
 import snakeArt from '../assets/games/snake.webp';
 import sudokuArt from '../assets/games/sudoku.webp';
 import trisArt from '../assets/games/tris.webp';
-import { Local2048 } from './2048/Local2048';
-import { Rules2048 } from './2048/Rules2048';
-import { LocalFifteen } from './fifteen/LocalFifteen';
-import { RulesFifteen } from './fifteen/RulesFifteen';
-import { AirHockeyLocal } from './airhockey/AirHockeyLocal';
-import { AirHockeyOnline } from './airhockey/AirHockeyOnline';
-import { AirHockeyRules } from './airhockey/AirHockeyRules';
-import { BattleshipLocal } from './battleship/BattleshipLocal';
-import { BattleshipOnline } from './battleship/BattleshipOnline';
-import { BattleshipRules } from './battleship/BattleshipRules';
-import { BriscolaLocal } from './briscola/BriscolaLocal';
-import { BriscolaOnline } from './briscola/BriscolaOnline';
-import { BriscolaRules } from './briscola/BriscolaRules';
-import { ChessLocal } from './chess/ChessLocal';
-import { ChessOnline } from './chess/ChessOnline';
-import { ChessRules } from './chess/ChessRules';
-import { DominoLocal } from './domino/DominoLocal';
-import { DominoOnline } from './domino/DominoOnline';
-import { DominoRules } from './domino/DominoRules';
-import { DamaLocal } from './dama/DamaLocal';
-import { DamaOnline } from './dama/DamaOnline';
-import { DamaRules } from './dama/DamaRules';
-import { FarkleLocal } from './farkle/FarkleLocal';
-import { FarkleOnline } from './farkle/FarkleOnline';
-import { FarkleRules } from './farkle/FarkleRules';
-import { Forza4Local } from './forza4/Forza4Local';
-import { Forza4Online } from './forza4/Forza4Online';
-import { Forza4Rules } from './forza4/Forza4Rules';
-import { HabaneroLocal } from './habanero/HabaneroLocal';
-import { HabaneroOnline } from './habanero/HabaneroOnline';
-import { HabaneroRules } from './habanero/HabaneroRules';
-import { SHOUT_MS as HABANERO_SHOUT_MS } from './habanero/HabaneroTable';
-import { HangmanLocal } from './hangman/HangmanLocal';
-import { HangmanOnline } from './hangman/HangmanOnline';
-import { HangmanRules } from './hangman/HangmanRules';
-import { KabooLocal } from './kaboo/KabooLocal';
-import { KabooOnline } from './kaboo/KabooOnline';
-import { KabooRules } from './kaboo/KabooRules';
-import { LudoLocal } from './ludo/LudoLocal';
-import { LudoOnline } from './ludo/LudoOnline';
-import { LudoRules } from './ludo/LudoRules';
-import { MemoryLocal } from './memory/MemoryLocal';
-import { MemoryOnline } from './memory/MemoryOnline';
-import { MemoryRules } from './memory/MemoryRules';
-import { OCA_MOVE_MS } from './oca/OcaBoard';
-import { OcaLocal } from './oca/OcaLocal';
-import { OcaOnline } from './oca/OcaOnline';
-import { OcaRules } from './oca/OcaRules';
-import { RpsLocal } from './rps/RpsLocal';
-import { RpsOnline } from './rps/RpsOnline';
-import { RpsRules } from './rps/RpsRules';
-import { RubamazzoLocal } from './rubamazzo/RubamazzoLocal';
-import { RubamazzoOnline } from './rubamazzo/RubamazzoOnline';
-import { RubamazzoRules } from './rubamazzo/RubamazzoRules';
-import { ScopaLocal } from './scopa/ScopaLocal';
-import { ScopaOnline } from './scopa/ScopaOnline';
-import { ScopaRules } from './scopa/ScopaRules';
-import { ScartinoLocal } from './scartino/ScartinoLocal';
-import { ScartinoOnline } from './scartino/ScartinoOnline';
-import { ScartinoRules } from './scartino/ScartinoRules';
-import { SolitaireLocal } from './solitaire/SolitaireLocal';
-import { SolitaireOnline } from './solitaire/SolitaireOnline';
-import { SolitaireRules } from './solitaire/SolitaireRules';
-import { SnakeLocal } from './snake/SnakeLocal';
-import { SnakeRules } from './snake/SnakeRules';
-import { SudokuLocal } from './sudoku/SudokuLocal';
-import { SudokuOnline } from './sudoku/SudokuOnline';
-import { SudokuRules } from './sudoku/SudokuRules';
-import { TrisLocal } from './tris/TrisLocal';
-import { TrisOnline } from './tris/TrisOnline';
-import { TrisRules } from './tris/TrisRules';
+import { lazyGame } from './lazyGame';
+import { HABANERO } from '../components/cards/timing';
+import { OCA_MOVE_MS } from './oca/timing';
+
+// Game screens are downloaded only when opened (see lazyGame).
+const Local2048 = lazyGame(() => import('./2048/Local2048').then((m) => m.Local2048));
+const Rules2048 = lazyGame(() => import('./2048/Rules2048').then((m) => m.Rules2048));
+const LocalFifteen = lazyGame(() => import('./fifteen/LocalFifteen').then((m) => m.LocalFifteen));
+const RulesFifteen = lazyGame(() => import('./fifteen/RulesFifteen').then((m) => m.RulesFifteen));
+const LocalMole = lazyGame(() => import('./mole/LocalMole').then((m) => m.LocalMole));
+const MoleOnline = lazyGame(() => import('./mole/MoleOnline').then((m) => m.MoleOnline));
+const RulesMole = lazyGame(() => import('./mole/RulesMole').then((m) => m.RulesMole));
+const AirHockeyLocal = lazyGame(() => import('./airhockey/AirHockeyLocal').then((m) => m.AirHockeyLocal));
+const AirHockeyOnline = lazyGame(() => import('./airhockey/AirHockeyOnline').then((m) => m.AirHockeyOnline));
+const AirHockeyRules = lazyGame(() => import('./airhockey/AirHockeyRules').then((m) => m.AirHockeyRules));
+const BattleshipLocal = lazyGame(() => import('./battleship/BattleshipLocal').then((m) => m.BattleshipLocal));
+const BattleshipOnline = lazyGame(() => import('./battleship/BattleshipOnline').then((m) => m.BattleshipOnline));
+const BattleshipRules = lazyGame(() => import('./battleship/BattleshipRules').then((m) => m.BattleshipRules));
+const BriscolaLocal = lazyGame(() => import('./briscola/BriscolaLocal').then((m) => m.BriscolaLocal));
+const BriscolaOnline = lazyGame(() => import('./briscola/BriscolaOnline').then((m) => m.BriscolaOnline));
+const BriscolaRules = lazyGame(() => import('./briscola/BriscolaRules').then((m) => m.BriscolaRules));
+const BurracoLocal = lazyGame(() => import('./burraco/BurracoLocal').then((m) => m.BurracoLocal));
+const BurracoOnline = lazyGame(() => import('./burraco/BurracoOnline').then((m) => m.BurracoOnline));
+const BurracoRules = lazyGame(() => import('./burraco/BurracoRules').then((m) => m.BurracoRules));
+const ChessLocal = lazyGame(() => import('./chess/ChessLocal').then((m) => m.ChessLocal));
+const ChessOnline = lazyGame(() => import('./chess/ChessOnline').then((m) => m.ChessOnline));
+const ChessRules = lazyGame(() => import('./chess/ChessRules').then((m) => m.ChessRules));
+const DominoLocal = lazyGame(() => import('./domino/DominoLocal').then((m) => m.DominoLocal));
+const DominoOnline = lazyGame(() => import('./domino/DominoOnline').then((m) => m.DominoOnline));
+const DominoRules = lazyGame(() => import('./domino/DominoRules').then((m) => m.DominoRules));
+const DamaLocal = lazyGame(() => import('./dama/DamaLocal').then((m) => m.DamaLocal));
+const DamaOnline = lazyGame(() => import('./dama/DamaOnline').then((m) => m.DamaOnline));
+const DamaRules = lazyGame(() => import('./dama/DamaRules').then((m) => m.DamaRules));
+const FarkleLocal = lazyGame(() => import('./farkle/FarkleLocal').then((m) => m.FarkleLocal));
+const FarkleOnline = lazyGame(() => import('./farkle/FarkleOnline').then((m) => m.FarkleOnline));
+const FarkleRules = lazyGame(() => import('./farkle/FarkleRules').then((m) => m.FarkleRules));
+const FiveDiceLocal = lazyGame(() => import('./fivedice/FiveDiceLocal').then((m) => m.FiveDiceLocal));
+const FiveDiceOnline = lazyGame(() => import('./fivedice/FiveDiceOnline').then((m) => m.FiveDiceOnline));
+const FiveDiceRules = lazyGame(() => import('./fivedice/FiveDiceRules').then((m) => m.FiveDiceRules));
+const HabaneroLocal = lazyGame(() => import('./habanero/HabaneroLocal').then((m) => m.HabaneroLocal));
+const HabaneroOnline = lazyGame(() => import('./habanero/HabaneroOnline').then((m) => m.HabaneroOnline));
+const HabaneroRules = lazyGame(() => import('./habanero/HabaneroRules').then((m) => m.HabaneroRules));
+const Forza4Local = lazyGame(() => import('./forza4/Forza4Local').then((m) => m.Forza4Local));
+const Forza4Online = lazyGame(() => import('./forza4/Forza4Online').then((m) => m.Forza4Online));
+const Forza4Rules = lazyGame(() => import('./forza4/Forza4Rules').then((m) => m.Forza4Rules));
+const HangmanLocal = lazyGame(() => import('./hangman/HangmanLocal').then((m) => m.HangmanLocal));
+const HangmanOnline = lazyGame(() => import('./hangman/HangmanOnline').then((m) => m.HangmanOnline));
+const HangmanRules = lazyGame(() => import('./hangman/HangmanRules').then((m) => m.HangmanRules));
+const KabooLocal = lazyGame(() => import('./kaboo/KabooLocal').then((m) => m.KabooLocal));
+const KabooOnline = lazyGame(() => import('./kaboo/KabooOnline').then((m) => m.KabooOnline));
+const KabooRules = lazyGame(() => import('./kaboo/KabooRules').then((m) => m.KabooRules));
+const LudoLocal = lazyGame(() => import('./ludo/LudoLocal').then((m) => m.LudoLocal));
+const LudoOnline = lazyGame(() => import('./ludo/LudoOnline').then((m) => m.LudoOnline));
+const LudoRules = lazyGame(() => import('./ludo/LudoRules').then((m) => m.LudoRules));
+const MemoryLocal = lazyGame(() => import('./memory/MemoryLocal').then((m) => m.MemoryLocal));
+const MemoryOnline = lazyGame(() => import('./memory/MemoryOnline').then((m) => m.MemoryOnline));
+const MemoryRules = lazyGame(() => import('./memory/MemoryRules').then((m) => m.MemoryRules));
+const OcaLocal = lazyGame(() => import('./oca/OcaLocal').then((m) => m.OcaLocal));
+const OcaOnline = lazyGame(() => import('./oca/OcaOnline').then((m) => m.OcaOnline));
+const OcaRules = lazyGame(() => import('./oca/OcaRules').then((m) => m.OcaRules));
+const RpsLocal = lazyGame(() => import('./rps/RpsLocal').then((m) => m.RpsLocal));
+const RpsOnline = lazyGame(() => import('./rps/RpsOnline').then((m) => m.RpsOnline));
+const RpsRules = lazyGame(() => import('./rps/RpsRules').then((m) => m.RpsRules));
+const RubamazzoLocal = lazyGame(() => import('./rubamazzo/RubamazzoLocal').then((m) => m.RubamazzoLocal));
+const RubamazzoOnline = lazyGame(() => import('./rubamazzo/RubamazzoOnline').then((m) => m.RubamazzoOnline));
+const RubamazzoRules = lazyGame(() => import('./rubamazzo/RubamazzoRules').then((m) => m.RubamazzoRules));
+const ScopaLocal = lazyGame(() => import('./scopa/ScopaLocal').then((m) => m.ScopaLocal));
+const ScopaOnline = lazyGame(() => import('./scopa/ScopaOnline').then((m) => m.ScopaOnline));
+const ScopaRules = lazyGame(() => import('./scopa/ScopaRules').then((m) => m.ScopaRules));
+const ScartinoLocal = lazyGame(() => import('./scartino/ScartinoLocal').then((m) => m.ScartinoLocal));
+const ScartinoOnline = lazyGame(() => import('./scartino/ScartinoOnline').then((m) => m.ScartinoOnline));
+const ScartinoRules = lazyGame(() => import('./scartino/ScartinoRules').then((m) => m.ScartinoRules));
+const SolitaireLocal = lazyGame(() => import('./solitaire/SolitaireLocal').then((m) => m.SolitaireLocal));
+const SolitaireOnline = lazyGame(() => import('./solitaire/SolitaireOnline').then((m) => m.SolitaireOnline));
+const SolitaireRules = lazyGame(() => import('./solitaire/SolitaireRules').then((m) => m.SolitaireRules));
+const SnakeLocal = lazyGame(() => import('./snake/SnakeLocal').then((m) => m.SnakeLocal));
+const SnakeRules = lazyGame(() => import('./snake/SnakeRules').then((m) => m.SnakeRules));
+const SudokuLocal = lazyGame(() => import('./sudoku/SudokuLocal').then((m) => m.SudokuLocal));
+const SudokuOnline = lazyGame(() => import('./sudoku/SudokuOnline').then((m) => m.SudokuOnline));
+const SudokuRules = lazyGame(() => import('./sudoku/SudokuRules').then((m) => m.SudokuRules));
+const TrisLocal = lazyGame(() => import('./tris/TrisLocal').then((m) => m.TrisLocal));
+const TrisOnline = lazyGame(() => import('./tris/TrisOnline').then((m) => m.TrisOnline));
+const TrisRules = lazyGame(() => import('./tris/TrisRules').then((m) => m.TrisRules));
 
 /** `solo`: the only mode of single-player games, or a game alone in an online one (e.g. Solitario Sfida). */
 export type LocalMode = 'local' | 'cpu' | 'solo';
@@ -241,10 +292,10 @@ const games: Entry<GameUi>[] = [
   },
   {
     id: 'kaboo',
-    name: msg`Kaboo`,
+    name: msg`Change!`,
     icon: Brain,
     art: kabooArt,
-    tagline: msg`Ricorda le tue carte coperte e grida «Kaboo!» col totale più basso.`,
+    tagline: msg`Ricorda le tue carte coperte e grida «Change!» col totale più basso.`,
     players: msg`2–4 giocatori`,
     localModes: ['cpu'],
     Local: KabooLocal,
@@ -266,7 +317,7 @@ const games: Entry<GameUi>[] = [
   },
   {
     id: 'forza4',
-    name: msg`Forza Quattro`,
+    name: msg`Linea 4`,
     icon: CircleDot,
     art: forza4Art,
     tagline: msg`Fai cadere i dischi e mettine quattro in fila.`,
@@ -290,7 +341,7 @@ const games: Entry<GameUi>[] = [
   },
   {
     id: 'memory',
-    name: msg`Memory`,
+    name: msg`Colpo d'occhio`,
     icon: LayoutGrid,
     art: memoryArt,
     tagline: msg`Scopri due carte alla volta e trova più coppie dell'avversario.`,
@@ -327,6 +378,31 @@ const games: Entry<GameUi>[] = [
     Rules: FarkleRules,
   },
   {
+    id: 'fivedice',
+    name: msg`5 Dice`,
+    icon: Dices,
+    art: fivediceArt,
+    tagline: msg`Cinque dadi, tre lanci e tredici caselle: chi fa più punti vince.`,
+    players: msg`2–4 giocatori`,
+    localModes: ['cpu'],
+    Local: FiveDiceLocal,
+    Online: FiveDiceOnline,
+    Rules: FiveDiceRules,
+  },
+  {
+    id: 'habanero',
+    name: msg`Habanero`,
+    icon: Flame,
+    art: habaneroArt,
+    tagline: msg`Gioca le carte, pesca e non restare col peperoncino in bocca.`,
+    players: msg`2–4 giocatori`,
+    localModes: ['cpu'],
+    Local: HabaneroLocal,
+    Online: HabaneroOnline,
+    Rules: HabaneroRules,
+    endDelayMs: HABANERO.shoutMs,
+  },
+  {
     id: 'solitaire',
     name: msg`Solitario Sfida`,
     icon: Club,
@@ -349,6 +425,18 @@ const games: Entry<GameUi>[] = [
     Local: DamaLocal,
     Online: DamaOnline,
     Rules: DamaRules,
+  },
+  {
+    id: 'burraco',
+    name: msg`Burraco`,
+    icon: Diamond,
+    art: burracoArt,
+    tagline: msg`Cala scale e tris, fai burraco e chiudi con il pozzetto.`,
+    players: msg`2–4 giocatori`,
+    localModes: ['cpu'],
+    Local: BurracoLocal,
+    Online: BurracoOnline,
+    Rules: BurracoRules,
   },
   {
     id: 'chess',
@@ -425,6 +513,18 @@ const games: Entry<GameUi>[] = [
     Rules: RulesFifteen,
   },
   {
+    id: 'mole',
+    name: msg`Acchiappa la talpa`,
+    icon: Hammer,
+    art: moleArt,
+    tagline: msg`Colpisci le talpe che spuntano dalle buche, ma non il coniglio.`,
+    players: msg`1 o 2 giocatori`,
+    localModes: ['solo', 'local'],
+    Local: LocalMole,
+    Online: MoleOnline,
+    Rules: RulesMole,
+  },
+  {
     id: 'domino',
     name: msg`Domino`,
     icon: GripHorizontal,
@@ -435,19 +535,6 @@ const games: Entry<GameUi>[] = [
     Local: DominoLocal,
     Online: DominoOnline,
     Rules: DominoRules,
-  },
-  {
-    id: 'habanero',
-    name: msg`Habanero`,
-    icon: Flame,
-    art: habaneroArt,
-    tagline: msg`Gioca le carte, pesca e non restare col peperoncino in bocca.`,
-    players: msg`2–4 giocatori`,
-    localModes: ['cpu'],
-    Local: HabaneroLocal,
-    Online: HabaneroOnline,
-    Rules: HabaneroRules,
-    endDelayMs: HABANERO_SHOUT_MS,
   },
 ];
 

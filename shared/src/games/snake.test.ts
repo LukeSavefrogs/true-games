@@ -7,27 +7,19 @@ import {
   SNAKE_START_LENGTH,
   SNAKE_WRAP_AFTER,
   snakeCanTurn,
+  snakeRetakeStep,
   snakeRows,
   snakeSetup,
   snakeStep,
   snakeStepMs,
   type SnakeState,
 } from './snake';
-
-/** Seeded random numbers (mulberry32), so the fruits are always the same. */
-function seeded(seed: number) {
-  return () => {
-    seed = (seed + 0x6d2b79f5) | 0;
-    let t = Math.imul(seed ^ (seed >>> 15), 1 | seed);
-    t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t;
-    return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
-  };
-}
+import { seededRng } from '../random';
 
 const withFruits = (s: SnakeState, fruits: SnakeState['fruits']): SnakeState => ({ ...s, fruits });
 
 describe('snake', () => {
-  const start = snakeSetup(SNAKE_COLS, seeded(1));
+  const start = snakeSetup(SNAKE_COLS, seededRng(1));
 
   it('starts in the middle row, going right, with three fruits of different kinds', () => {
     expect(start.body).toHaveLength(SNAKE_START_LENGTH);
@@ -42,7 +34,7 @@ describe('snake', () => {
   });
 
   it('moves one cell and keeps its length', () => {
-    const s = snakeStep(withFruits(start, []), 'right', seeded(2));
+    const s = snakeStep(withFruits(start, []), 'right', seededRng(2));
     expect(s.body[0]).toEqual({ x: 5, y: 6 });
     expect(s.body).toHaveLength(SNAKE_START_LENGTH);
     expect(s.over).toBe(false);
@@ -57,7 +49,7 @@ describe('snake', () => {
   });
 
   it('grows when it eats and puts a new fruit on the grid', () => {
-    const s = snakeStep(withFruits(start, [{ x: 5, y: 6, kind: 'banana' }]), 'right', seeded(3));
+    const s = snakeStep(withFruits(start, [{ x: 5, y: 6, kind: 'banana' }]), 'right', seededRng(3));
     expect(s.body).toHaveLength(SNAKE_START_LENGTH + 1);
     expect(s.eaten).toBe(1);
     expect(s.fruits).toHaveLength(SNAKE_MAX_FRUITS);
@@ -73,7 +65,10 @@ describe('snake', () => {
   });
 
   it('ends against a wall up to the last fruit before the wrap', () => {
-    const body = [{ x: SNAKE_COLS - 1, y: 5 }, { x: SNAKE_COLS - 2, y: 5 }];
+    const body = [
+      { x: SNAKE_COLS - 1, y: 5 },
+      { x: SNAKE_COLS - 2, y: 5 },
+    ];
     const s = snakeStep({ ...start, fruits: [], body, dir: 'right', eaten: SNAKE_WRAP_AFTER - 1 }, 'right');
     expect(s.over).toBe(true);
   });
@@ -81,19 +76,52 @@ describe('snake', () => {
   it('goes through the walls once it has eaten enough fruits', () => {
     const at = (body: SnakeState['body'], dir: SnakeState['dir']) =>
       snakeStep({ ...start, fruits: [], body, dir, eaten: SNAKE_WRAP_AFTER }, dir);
-    const right = at([{ x: SNAKE_COLS - 1, y: 5 }, { x: SNAKE_COLS - 2, y: 5 }], 'right');
+    const right = at(
+      [
+        { x: SNAKE_COLS - 1, y: 5 },
+        { x: SNAKE_COLS - 2, y: 5 },
+      ],
+      'right',
+    );
     expect(right.over).toBe(false);
     expect(right.body[0]).toEqual({ x: 0, y: 5 });
     expect(right.dir).toBe('right');
-    expect(at([{ x: 0, y: 5 }, { x: 1, y: 5 }], 'left').body[0]).toEqual({ x: SNAKE_COLS - 1, y: 5 });
-    expect(at([{ x: 3, y: 0 }, { x: 3, y: 1 }], 'up').body[0]).toEqual({ x: 3, y: start.rows - 1 });
-    expect(at([{ x: 3, y: start.rows - 1 }, { x: 3, y: start.rows - 2 }], 'down').body[0]).toEqual({ x: 3, y: 0 });
+    expect(
+      at(
+        [
+          { x: 0, y: 5 },
+          { x: 1, y: 5 },
+        ],
+        'left',
+      ).body[0],
+    ).toEqual({ x: SNAKE_COLS - 1, y: 5 });
+    expect(
+      at(
+        [
+          { x: 3, y: 0 },
+          { x: 3, y: 1 },
+        ],
+        'up',
+      ).body[0],
+    ).toEqual({ x: 3, y: start.rows - 1 });
+    expect(
+      at(
+        [
+          { x: 3, y: start.rows - 1 },
+          { x: 3, y: start.rows - 2 },
+        ],
+        'down',
+      ).body[0],
+    ).toEqual({ x: 3, y: 0 });
   });
 
   it('eats a fruit on the other side of the wall', () => {
-    const body = [{ x: SNAKE_COLS - 1, y: 5 }, { x: SNAKE_COLS - 2, y: 5 }];
+    const body = [
+      { x: SNAKE_COLS - 1, y: 5 },
+      { x: SNAKE_COLS - 2, y: 5 },
+    ];
     const fruits = [{ x: 0, y: 5, kind: 'cherry' as const }];
-    const s = snakeStep({ ...start, fruits, body, dir: 'right', eaten: SNAKE_WRAP_AFTER }, 'right', seeded(2));
+    const s = snakeStep({ ...start, fruits, body, dir: 'right', eaten: SNAKE_WRAP_AFTER }, 'right', seededRng(2));
     expect(s.eaten).toBe(SNAKE_WRAP_AFTER + 1);
     expect(s.body).toHaveLength(3);
   });
@@ -133,9 +161,32 @@ describe('snake', () => {
     expect(s.body[0]).toEqual({ x: 5, y: 6 });
   });
 
-  it('speeds up only in the classic mode', () => {
+  it('takes a straight step again towards a turn asked early in it', () => {
+    const before = withFruits(start, []);
+    const after = snakeStep(before, 'right');
+    const again = snakeRetakeStep(before, after, 'up');
+    expect(again?.body[0]).toEqual({ x: 4, y: 5 });
+    expect(again?.dir).toBe('up');
+    expect(again?.body.slice(1)).toEqual(after.body.slice(1));
+  });
+
+  it("doesn't take again a turn, a meal, a crash or a step for no turn", () => {
+    const before = withFruits(start, []);
+    const turned = snakeStep(before, 'up');
+    expect(snakeRetakeStep(before, turned, 'down')).toBeNull();
+    expect(snakeRetakeStep(before, snakeStep(before, 'right'), 'right')).toBeNull();
+    expect(snakeRetakeStep(before, snakeStep(before, 'right'), 'left')).toBeNull();
+    const fed = withFruits(start, [{ x: 5, y: 6, kind: 'banana' }]);
+    expect(snakeRetakeStep(fed, snakeStep(fed, 'right', seededRng(3)), 'up')).toBeNull();
+    const edge = withFruits({ ...start, body: [{ x: SNAKE_COLS - 1, y: 6 }] }, []);
+    expect(snakeRetakeStep(edge, snakeStep(edge, 'right'), 'up')).toBeNull();
+  });
+
+  it('speeds up only in the classic mode, up to the hard pace', () => {
     expect(snakeStepMs('classic', 10)).toBeLessThan(snakeStepMs('classic', 0));
-    expect(snakeStepMs('classic', 1000)).toBe(70);
+    expect(snakeStepMs('classic', 26)).toBeGreaterThan(snakeStepMs('hard', 0));
+    expect(snakeStepMs('classic', 27)).toBe(snakeStepMs('hard', 0));
+    expect(snakeStepMs('classic', 1000)).toBe(snakeStepMs('hard', 0));
     expect(snakeStepMs('hard', 10)).toBe(snakeStepMs('hard', 0));
     expect(snakeStepMs('easy', 0)).toBeGreaterThan(snakeStepMs('medium', 0));
     expect(snakeStepMs('medium', 0)).toBeGreaterThan(snakeStepMs('hard', 0));
@@ -148,8 +199,8 @@ describe('snake', () => {
   });
 
   it('never puts fruits on the snake', () => {
-    let g = snakeSetup(SNAKE_COLS, seeded(6));
-    const rng = seeded(7);
+    let g = snakeSetup(SNAKE_COLS, seededRng(6));
+    const rng = seededRng(7);
     for (let i = 0; i < 500 && !g.over; i++) {
       const target = g.fruits[0];
       const head = g.body[0];

@@ -111,7 +111,9 @@ describe('oca moves', () => {
     expect(oca.checkMove(s, { type: 'roll' }, 'b').ok).toBe(false);
     expect(oca.checkMove(s, { type: 'move' }, 'a').ok).toBe(false);
     expect(oca.checkMove(s, { type: 'roll' }, 'a').ok).toBe(true);
-    vi.spyOn(Math, 'random').mockReturnValueOnce(0).mockReturnValueOnce(1 / 6);
+    vi.spyOn(Math, 'random')
+      .mockReturnValueOnce(0)
+      .mockReturnValueOnce(1 / 6);
     expect(oca.applyMove(s, { type: 'roll' }, 'a').pos[0]).toBe(3);
   });
 });

@@ -38,8 +38,10 @@ const SOLO_TEXTS: Record<
     levels: { easy: msg`Facile`, medium: msg`Medio`, hard: msg`Difficile`, master: msg`Master` },
   },
   solitaire: {
-    total: (n) => plural(n, { one: 'metti # carta sulle scale in totale', other: 'metti # carte sulle scale in totale' }),
-    best: (n) => plural(n, { one: 'metti # carta sulle scale in una partita', other: 'metti # carte sulle scale in una partita' }),
+    total: (n) =>
+      plural(n, { one: 'metti # carta sulle scale in totale', other: 'metti # carte sulle scale in totale' }),
+    best: (n) =>
+      plural(n, { one: 'metti # carta sulle scale in una partita', other: 'metti # carte sulle scale in una partita' }),
     levels: { 1: msg`pescando 1 carta`, 3: msg`pescando 3 carte` },
   },
   // The score of a game is its biggest tile.
@@ -53,6 +55,11 @@ const SOLO_TEXTS: Record<
     total: (n) => plural(n, { one: 'fai # mossa in totale', other: 'fai # mosse in totale' }),
     best: (n) => plural(n, { one: 'fai # mossa in una partita', other: 'fai # mosse in una partita' }),
     levels: {},
+  },
+  mole: {
+    total: (n) => plural(n, { one: 'fai # punto in totale', other: 'fai # punti in totale' }),
+    best: (n) => plural(n, { one: 'fai # punto in una partita', other: 'fai # punti in una partita' }),
+    levels: { lives: msg`Tre vite`, easy: msg`Facile`, medium: msg`Medio`, hard: msg`Difficile` },
   },
 };
 

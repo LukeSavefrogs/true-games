@@ -27,7 +27,12 @@ export const cellName = (cell: number) => `${String.fromCharCode(97 + damaCol(ce
 
 export function PieceIcon({ side, king = false, size = 18 }: { side: DamaSide; king?: boolean; size?: number }) {
   return (
-    <i className={`dama-piece dama-p${side} ${king ? 'king' : ''}`} style={{ width: size, height: size }} role="img" aria-label={tr(SIDE_NAMES[side])}>
+    <i
+      className={`dama-piece dama-p${side} ${king ? 'king' : ''}`}
+      style={{ width: size, height: size }}
+      role="img"
+      aria-label={tr(SIDE_NAMES[side])}
+    >
       {king && <Crown size={Math.round(size * 0.55)} aria-hidden />}
     </i>
   );
@@ -67,7 +72,8 @@ export function DamaBoard({ state, legal, onPlay, flip = false, halo, showForced
     playSound(last.captured.length ? 'capture' : 'place', last.captured.length ? 0.9 : 0.8);
   });
 
-  const extends_ = (m: DamaPlay, prefix: number[]) => prefix.every((c, i) => m.path[i] === c) && m.path.length > prefix.length;
+  const extends_ = (m: DamaPlay, prefix: number[]) =>
+    prefix.every((c, i) => m.path[i] === c) && m.path.length > prefix.length;
   const candidates = sel.length ? legal.filter((m) => extends_(m, sel)) : [];
   const targets = new Set(candidates.map((m) => m.path[sel.length]));
   const starts = new Set(legal.map((m) => m.path[0]));
@@ -125,7 +131,9 @@ export function DamaBoard({ state, legal, onPlay, flip = false, halo, showForced
               className={classes.join(' ')}
               onClick={() => tap(cell)}
               disabled={!legal.length}
-              aria-label={piece ? `${name}, ${pieceLabel(piece)}` : targets.has(cell) ? t`${ph({ name })}: muovi qui` : name}
+              aria-label={
+                piece ? `${name}, ${pieceLabel(piece)}` : targets.has(cell) ? t`${ph({ name })}: muovi qui` : name
+              }
               aria-pressed={sel[0] === cell || undefined}
             >
               {piece && (
@@ -147,7 +155,11 @@ export function DamaBoard({ state, legal, onPlay, flip = false, halo, showForced
               )}
               {!piece && lastIdx >= 0 && (
                 // The captured piece fading away.
-                <i key={`gone-${state.moves}`} className={`dama-piece dama-p${damaSide(last!.taken[lastIdx])} gone ${damaIsKing(last!.taken[lastIdx]) ? 'king' : ''}`} aria-hidden>
+                <i
+                  key={`gone-${state.moves}`}
+                  className={`dama-piece dama-p${damaSide(last!.taken[lastIdx])} gone ${damaIsKing(last!.taken[lastIdx]) ? 'king' : ''}`}
+                  aria-hidden
+                >
                   {damaIsKing(last!.taken[lastIdx]) && <Crown aria-hidden />}
                 </i>
               )}

@@ -15,7 +15,8 @@ interface Suspended {
   won: boolean;
 }
 
-const suspendedList = (gameId?: string): Suspended[] => suspendedGames(gameId).map((g) => ({ name: tr(g.name), won: g.won }));
+const suspendedList = (gameId?: string): Suspended[] =>
+  suspendedGames(gameId).map((g) => ({ name: tr(g.name), won: g.won }));
 
 function SuspendedPrompt({ list, onCancel, onPlay }: { list: Suspended[]; onCancel: () => void; onPlay: () => void }) {
   const names = list.map((g) => g.name);

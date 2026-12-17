@@ -16,7 +16,7 @@ vi.mock('./socket', () => ({
   },
 }));
 
-const { showGameOver, startPlaying } = await import('./localPlay');
+const { isMidGame, showGameOver, showTable, startPlaying } = await import('./localPlay');
 
 it('reports a game on the device until its end screen or leaving the page', () => {
   const leave = startPlaying();
@@ -41,4 +41,16 @@ it('reports it again on a new connection, and nothing while offline', () => {
   expect(fake.sent).toEqual([true]);
   leave();
   expect(fake.sent).toEqual([true, false]);
+});
+
+it('is mid-game while a table is on screen and its game is not over', () => {
+  expect(isMidGame()).toBe(false);
+  const hide = showTable();
+  expect(isMidGame()).toBe(true);
+  const rematch = showGameOver();
+  expect(isMidGame()).toBe(false);
+  rematch();
+  expect(isMidGame()).toBe(true);
+  hide();
+  expect(isMidGame()).toBe(false);
 });

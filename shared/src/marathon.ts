@@ -47,7 +47,11 @@ export interface Marathon<G extends string = GameId> {
   results: (PlayerId | null)[];
 }
 
-export const newMarathon = <G extends string = GameId>(length: MarathonLength): Marathon<G> => ({ length, picks: [], results: [] });
+export const newMarathon = <G extends string = GameId>(length: MarathonLength): Marathon<G> => ({
+  length,
+  picks: [],
+  results: [],
+});
 
 /** Who picks the next game: the players take turns, the first one starts. Null once the queue is full. */
 export function marathonPicker(m: Marathon<string>, players: readonly PlayerId[]): PlayerId | null {
@@ -92,7 +96,12 @@ export function marathonOutcome(m: Marathon<string>): { winner: PlayerId | null 
   return { winner: [...counts].find(([, n]) => n === first)![0] };
 }
 
-/** The marathon after a game ended with `winners` (one winner, or none for a draw). */
+/**
+ * The marathon after a game ended with `winners` (one winner, or none for a
+ * draw). Computer seats (`cpu1`, … e.g. a partner in Burraco 2 vs 2) don't
+ * count: a player who wins with a computer partner wins the game.
+ */
 export function recordMarathonGame<G extends string>(m: Marathon<G>, winners: readonly PlayerId[]): Marathon<G> {
-  return { ...m, results: [...m.results, winners.length === 1 ? winners[0] : null] };
+  const players = winners.filter((id) => !/^cpu\d+$/.test(id));
+  return { ...m, results: [...m.results, players.length === 1 ? players[0] : null] };
 }

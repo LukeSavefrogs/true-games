@@ -1,5 +1,5 @@
 import { t, ph, msg } from '@lingui/core/macro';
-import { type ScartinoCard as Card } from '@veroplay/shared';
+import type { ScartinoCard as Card } from '@veroplay/shared';
 import { Ban, Palette, Repeat2 } from 'lucide-react';
 import type { CSSProperties, ReactNode } from 'react';
 import { tr } from '../../i18n';
@@ -26,25 +26,37 @@ export function ColorShape({ color, size = 12 }: { color: number; size?: number 
 export function cardName(c: Card): string {
   const color = c.color === null ? '' : tr(COLOR_NAMES[c.color]);
   switch (c.face) {
-    case 'salta': return t`Salta ${color}`.trim();
-    case 'inverti': return t`Inverti ${color}`.trim();
-    case 'pesca2': return t`Pesca 2 ${color}`.trim();
-    case 'cambia': return t`Cambia colore`;
-    case 'cambia4': return t`Cambia colore + Pesca 4`;
-    default: return t`${ph({ n: c.face })} ${color}`.trim();
+    case 'salta':
+      return t`Salta ${color}`.trim();
+    case 'inverti':
+      return t`Inverti ${color}`.trim();
+    case 'pesca2':
+      return t`Pesca 2 ${color}`.trim();
+    case 'cambia':
+      return t`Cambia colore`;
+    case 'cambia4':
+      return t`Cambia colore + Pesca 4`;
+    default:
+      return t`${ph({ n: c.face })} ${color}`.trim();
   }
 }
 
 /** Card symbol: number, icon or "+2"/"+4". */
 function symbol(c: Card, size: number): ReactNode {
   switch (c.face) {
-    case 'salta': return <Ban size={size} strokeWidth={2.6} />;
-    case 'inverti': return <Repeat2 size={size} strokeWidth={2.6} />;
-    case 'pesca2': return <span className="sc-plus">+2</span>;
-    case 'cambia': return <Palette size={size} strokeWidth={2.4} />;
-    case 'cambia4': return <span className="sc-plus">+4</span>;
+    case 'salta':
+      return <Ban size={size} strokeWidth={2.6} />;
+    case 'inverti':
+      return <Repeat2 size={size} strokeWidth={2.6} />;
+    case 'pesca2':
+      return <span className="sc-plus">+2</span>;
+    case 'cambia':
+      return <Palette size={size} strokeWidth={2.4} />;
+    case 'cambia4':
+      return <span className="sc-plus">+4</span>;
     // 6 and 9 underlined, to tell them apart in the upside-down corner.
-    default: return <span className={`sc-num ${c.face === 6 || c.face === 9 ? 'under' : ''}`}>{c.face}</span>;
+    default:
+      return <span className={`sc-num ${c.face === 6 || c.face === 9 ? 'under' : ''}`}>{c.face}</span>;
   }
 }
 

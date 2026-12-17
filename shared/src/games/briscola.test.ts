@@ -39,12 +39,36 @@ describe('briscola deck', () => {
 
 describe('trickWinner', () => {
   it('ranks the ace and the three above the king', () => {
-    expect(trickWinner([{ player: 0, card: c(10, 'coppe') }, { player: 1, card: c(3, 'coppe') }], 'spade')).toBe(1);
-    expect(trickWinner([{ player: 0, card: c(3, 'coppe') }, { player: 1, card: c(1, 'coppe') }], 'spade')).toBe(1);
+    expect(
+      trickWinner(
+        [
+          { player: 0, card: c(10, 'coppe') },
+          { player: 1, card: c(3, 'coppe') },
+        ],
+        'spade',
+      ),
+    ).toBe(1);
+    expect(
+      trickWinner(
+        [
+          { player: 0, card: c(3, 'coppe') },
+          { player: 1, card: c(1, 'coppe') },
+        ],
+        'spade',
+      ),
+    ).toBe(1);
   });
 
   it('lets the led suit win over other suits', () => {
-    expect(trickWinner([{ player: 0, card: c(2, 'coppe') }, { player: 1, card: c(1, 'denari') }], 'spade')).toBe(0);
+    expect(
+      trickWinner(
+        [
+          { player: 0, card: c(2, 'coppe') },
+          { player: 1, card: c(1, 'denari') },
+        ],
+        'spade',
+      ),
+    ).toBe(0);
   });
 
   it('lets trumps win', () => {
@@ -128,7 +152,11 @@ describe('briscola rules', () => {
 
 describe('briscola CPU', () => {
   it('takes points with a higher card of the same suit', () => {
-    const s = state({ hands: [[], [c(2, 'denari'), c(1, 'coppe'), c(4, 'spade')]], table: [{ player: 0, card: c(3, 'coppe') }], turn: 1 });
+    const s = state({
+      hands: [[], [c(2, 'denari'), c(1, 'coppe'), c(4, 'spade')]],
+      table: [{ player: 0, card: c(3, 'coppe') }],
+      turn: 1,
+    });
     expect(briscolaCpuMove(briscolaView(s, 'b'))).toEqual(c(1, 'coppe'));
   });
 

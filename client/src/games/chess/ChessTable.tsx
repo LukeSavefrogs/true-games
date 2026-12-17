@@ -16,7 +16,7 @@ import { Flag, Handshake } from 'lucide-react';
 import { useMemo, useState, type ReactNode } from 'react';
 import { LeaveGameDialog } from '../../components/LeaveGameDialog';
 import { TimerChip, useCountdown } from '../../components/TimerChip';
-import { TurnBanner } from '../../components/TurnBanner';
+import { SLOW_IDLE, TurnBanner } from '../../components/TurnBanner';
 import { ChessBoard, type ChessChoice } from './ChessBoard';
 import { pieceOf, PieceImg, sideColor } from './pieces';
 import './chess.css';
@@ -54,7 +54,8 @@ const START = chessStartBoard();
 
 /** Pieces of `side` no longer on the board (captured), strongest first. */
 function lost(board: ChessView['board'], side: ChessSide): ChessPiece[] {
-  const count = (b: ChessView['board'], type: ChessPieceType) => b.filter((p) => p && chessSide(p) === side && chessType(p) === type).length;
+  const count = (b: ChessView['board'], type: ChessPieceType) =>
+    b.filter((p) => p && chessSide(p) === side && chessType(p) === type).length;
   const missing = (type: ChessPieceType) => count(START, type) - count(board, type);
   // A promoted pawn left the board without being captured: it's the extra piece.
   const promoted = ORDER.slice(0, 4).reduce((n, type) => n + Math.max(0, -missing(type)), 0);
@@ -66,7 +67,20 @@ const material = (board: ChessView['board'], side: ChessSide) =>
   board.reduce((sum, p) => sum + (p && chessSide(p) === side ? CHESS_POINTS[chessType(p)] : 0), 0);
 
 /** Players with their clocks and captures, the turn, the board, draw offers, resigning and the moves played. */
-export function ChessTable({ view, name, you, tagYou = false, canPlay, onPlay, onDraw, onResign, cpu, tick, extra, status }: Props) {
+export function ChessTable({
+  view,
+  name,
+  you,
+  tagYou = false,
+  canPlay,
+  onPlay,
+  onDraw,
+  onResign,
+  cpu,
+  tick,
+  extra,
+  status,
+}: Props) {
   const over = view.winners !== null;
   const current = over ? null : view.players[view.turn];
   const clockLeft = useCountdown(view.clockLeft && !over ? view.clockLeft[view.turn] : null, tick);
@@ -105,13 +119,25 @@ export function ChessTable({ view, name, you, tagYou = false, canPlay, onPlay, o
   const offerer = view.drawOffer;
   const responder = offerer === null ? null : ((1 - offerer) as ChessSide);
   const canOffer =
-    !!onDraw && !over && offerer === null && view.offeredAt[view.turn] !== view.moves &&
-    view.players[view.turn] !== cpu && (shared || mySide === view.turn);
+    !!onDraw &&
+    !over &&
+    offerer === null &&
+    view.offeredAt[view.turn] !== view.moves &&
+    view.players[view.turn] !== cpu &&
+    (shared || mySide === view.turn);
   const canAnswer =
     !!onDraw && !over && responder !== null && view.players[responder] !== cpu && (shared || mySide === responder);
   // On a shared device whoever is on turn can resign; online only your side.
   const resignSide: ChessSide | null =
-    !onResign || over ? null : shared ? (view.players[view.turn] === cpu ? null : view.turn) : mySide >= 0 ? (mySide as ChessSide) : null;
+    !onResign || over
+      ? null
+      : shared
+        ? view.players[view.turn] === cpu
+          ? null
+          : view.turn
+        : mySide >= 0
+          ? (mySide as ChessSide)
+          : null;
 
   const pairs: string[][] = [];
   view.log.forEach((san, i) => (i % 2 ? pairs[pairs.length - 1].push(san) : pairs.push([san])));
@@ -132,7 +158,11 @@ export function ChessTable({ view, name, you, tagYou = false, canPlay, onPlay, o
                 ))}
                 {ahead > 0 && <small>+{ahead}</small>}
               </span>
-              <TimerChip seconds={clock(i)} label={t`Tempo di ${ph({ name: name(id) })}`} active={i === view.turn && !over} />
+              <TimerChip
+                seconds={clock(i)}
+                label={t`Tempo di ${ph({ name: name(id) })}`}
+                active={i === view.turn && !over}
+              />
             </span>
           );
         })}
@@ -214,6 +244,7 @@ export function ChessTable({ view, name, you, tagYou = false, canPlay, onPlay, o
         leaveLabel={t`Abbandona`}
       />
       <TurnBanner
+        idle={SLOW_IDLE}
         current={current}
         you={you}
         name={name}

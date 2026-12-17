@@ -1,8 +1,18 @@
 import { t, ph } from '@lingui/core/macro';
-import { defaultOptions, rubamazzo, rubamazzoCpuMove, type GameOptions, type PlayerId, type RubamazzoMove, type RubamazzoState, type RubamazzoView } from '@veroplay/shared';
+import {
+  defaultOptions,
+  rubamazzo,
+  rubamazzoCpuMove,
+  type GameOptions,
+  type PlayerId,
+  type RubamazzoMove,
+  type RubamazzoState,
+  type RubamazzoView,
+} from '@veroplay/shared';
 import { Hand } from 'lucide-react';
 import { useEffect, useState } from 'react';
 import type { LocalMode } from '..';
+import { SaveScope, useSaved } from '../saveLocal';
 import { useMarathon } from '../../marathon/context';
 import { SetupButton } from '../../marathon/SetupButton';
 import { LocalEnd } from '../../components/EndScreen';
@@ -10,19 +20,15 @@ import { GameOptionsForm } from '../../components/GameOptionsForm';
 
 import { matchKey, useHandSummary } from '../../components/cards/match';
 import { RubamazzoMatchDialog, RubamazzoTable } from './RubamazzoTable';
-import { CPU_DELAY_MS } from '../../components/cards/turnGap';
-
-const CPU_DELAY = CPU_DELAY_MS;
-/** After a steal the CPU waits longer, so the animation can be seen. */
-const CPU_DELAY_STEAL = CPU_DELAY_MS + 600;
+import { CPU_DELAY_MS, RUBAMAZZO } from '../../components/cards/timing';
 
 export function RubamazzoLocal({ mode }: { mode: LocalMode }) {
   const vsCpu = mode === 'cpu';
   const options = vsCpu ? [1, 2, 3] : [2, 3, 4];
   // In a marathon: two players, straight to the game.
   const marathon = useMarathon();
-  const [count, setCount] = useState<number | null>(marathon ? 2 : null);
-  const [rules, setRules] = useState<GameOptions>(() => defaultOptions(rubamazzo.options));
+  const [count, setCount] = useSaved<number | null>('count', marathon ? 2 : null);
+  const [rules, setRules] = useSaved<GameOptions>('rules', () => defaultOptions(rubamazzo.options));
 
   if (count === null) {
     return (
@@ -48,7 +54,11 @@ export function RubamazzoLocal({ mode }: { mode: LocalMode }) {
   const ids = vsCpu
     ? ['tu', ...Array.from({ length: count }, (_, i) => `cpu${i + 1}`)]
     : (marathon?.seats ?? Array.from({ length: count }, (_, i) => `p${i + 1}`));
-  return <RubamazzoLocalGame key={ids.join()} ids={ids} rules={rules} vsCpu={vsCpu} onChange={() => setCount(null)} />;
+  return (
+    <SaveScope key={ids.join()} name="game">
+      <RubamazzoLocalGame ids={ids} rules={rules} vsCpu={vsCpu} onChange={() => setCount(null)} />
+    </SaveScope>
+  );
 }
 
 interface GameProps {
@@ -59,9 +69,9 @@ interface GameProps {
 }
 
 function RubamazzoLocalGame({ ids, rules, vsCpu, onChange }: GameProps) {
-  const [round, setRound] = useState(0);
-  const [state, setState] = useState<RubamazzoState>(() => rubamazzo.setup(ids, rules));
-  const [score, setScore] = useState<Record<string, number>>({});
+  const [round, setRound] = useSaved('round', 0);
+  const [state, setState] = useSaved<RubamazzoState>('state', () => rubamazzo.setup(ids, rules));
+  const [score, setScore] = useSaved<Record<string, number>>('score', {});
   /** On the same device: whose hand is currently revealed. */
   const [revealed, setRevealed] = useState<PlayerId | null>(null);
 
@@ -95,7 +105,7 @@ function RubamazzoLocalGame({ ids, rules, vsCpu, onChange }: GameProps) {
   useEffect(() => {
     if (!vsCpu || !current || !isCpu(current) || summary.open) return;
     const cpuView = rubamazzo.playerView!(state, current) as RubamazzoView;
-    const delay = state.last?.action === 'steal' ? CPU_DELAY_STEAL : CPU_DELAY;
+    const delay = state.last?.action === 'steal' ? RUBAMAZZO.cpuAfterStealMs : CPU_DELAY_MS;
     const timer = setTimeout(() => play(rubamazzoCpuMove(cpuView), current), delay);
     return () => clearTimeout(timer);
   }, [state, current, vsCpu, summary.open]);
@@ -143,8 +153,12 @@ function RubamazzoLocalGame({ ids, rules, vsCpu, onChange }: GameProps) {
         onMove={(m) => current && play(m, current)}
         paused={summary.open}
       />
-      {summary.open && <RubamazzoMatchDialog view={view} name={name} you={vsCpu ? 'tu' : undefined} onClose={summary.close} />}
-      {done && <LocalEnd result={rubamazzo.result(state)!} name={name} you={vsCpu ? 'tu' : undefined} onRematch={rematch} />}
+      {summary.open && (
+        <RubamazzoMatchDialog view={view} name={name} you={vsCpu ? 'tu' : undefined} onClose={summary.close} />
+      )}
+      {done && (
+        <LocalEnd result={rubamazzo.result(state)!} name={name} you={vsCpu ? 'tu' : undefined} onRematch={rematch} />
+      )}
       <SetupButton onClick={onChange}>
         {vsCpu ? t`Cambia avversari o regole` : t`Cambia giocatori o regole`}
       </SetupButton>

@@ -10,7 +10,14 @@ process.env.DATABASE_URL = `file:${join(dir, 'test.db')}`;
 const db = await import('./db');
 
 let n = 0;
-const snake = (level: string, score: number): SoloResult => ({ id: `game-${++n}`.padEnd(8, '0'), gameId: 'snake', level, won: false, score, seconds: 10 });
+const snake = (level: string, score: number): SoloResult => ({
+  id: `game-${++n}`.padEnd(8, '0'),
+  gameId: 'snake',
+  level,
+  won: false,
+  score,
+  seconds: 10,
+});
 const sudoku = (level: string, won: boolean, seconds: number): SoloResult => ({
   id: `game-${++n}`.padEnd(8, '0'),
   gameId: 'sudoku',
@@ -20,7 +27,14 @@ const sudoku = (level: string, won: boolean, seconds: number): SoloResult => ({
   seconds,
 });
 
-const tiles = (score: number): SoloResult => ({ id: `game-${++n}`.padEnd(8, '0'), gameId: '2048', level: null, won: score >= 2048, score, seconds: 300 });
+const tiles = (score: number): SoloResult => ({
+  id: `game-${++n}`.padEnd(8, '0'),
+  gameId: '2048',
+  level: null,
+  won: score >= 2048,
+  score,
+  seconds: 300,
+});
 
 const account = (id: string, username: string) =>
   db.createAccount({ id, username, email: `${id}@example.com`, passwordHash: 'x', lang: null }, `token-${id}`);
@@ -65,7 +79,7 @@ describe('single-player records', () => {
     expect((await db.soloRecords('snake', 'medium', 'anna')).rows).toEqual([]);
   });
 
-  it("gives guests their own record, with no rank", async () => {
+  it('gives guests their own record, with no rank', async () => {
     const res = await db.soloRecords('snake', 'easy', 'guest-1');
     expect(res.rows.some((r) => r.playerId === 'guest-1')).toBe(false);
     expect(res.mine).toMatchObject({ value: 99, rank: null });

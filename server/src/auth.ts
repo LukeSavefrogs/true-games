@@ -1,6 +1,26 @@
 import { createHash, randomBytes, scrypt as scryptCb, timingSafeEqual, type ScryptOptions } from 'node:crypto';
 import express, { type Request, type Response } from 'express';
-import { getAvatar, getFrame, getTitle, isLang, isRewardUnlocked, isUnlocked, msg, type Account, type MsgParams } from '@veroplay/shared';
+import {
+  getAvatar,
+  getFrame,
+  getTitle,
+  isRewardUnlocked,
+  isUnlocked,
+  msg,
+  type Account,
+  type MsgParams,
+} from '@veroplay/shared';
+import {
+  equippedItem,
+  forgotBody,
+  langBody,
+  loginBody,
+  parse,
+  passwordBody,
+  registerBody,
+  tokenBody,
+  usernameBody,
+} from './schemas';
 import {
   accountById,
   accountByLogin,
@@ -34,7 +54,7 @@ import { DB_RETRIES, withRetry } from './retry';
  * device stores a new token in `sessions`, mapped to the account.
  */
 
-const sha256 = (s: string) => createHash('sha256').update(s).digest('hex');
+export const sha256 = (s: string) => createHash('sha256').update(s).digest('hex');
 
 /** Player id of a guest token (the first 16 hex chars of its hash, as before accounts). */
 export const guestId = (token: string) => sha256(token).slice(0, 16);
@@ -84,29 +104,6 @@ async function checkPassword(password: string, stored: string) {
 // response time doesn't reveal which usernames are registered.
 const dummyHash = hashPassword(randomBytes(16).toString('hex'));
 
-// --- Validation (messages are shown to players: Italian) ---
-
-const USERNAME = /^[a-zA-Z0-9_]{3,20}$/;
-const EMAIL = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
-const USERNAME_ERROR = msg('Il nome utente deve avere 3-20 caratteri tra lettere, numeri e _');
-
-function validate(body: Record<string, unknown>) {
-  const username = typeof body.username === 'string' ? body.username.trim() : '';
-  const email = typeof body.email === 'string' ? body.email.trim().toLowerCase() : '';
-  const password = typeof body.password === 'string' ? body.password : '';
-  if (!USERNAME.test(username)) return { error: USERNAME_ERROR };
-  if (email.length > 254 || !EMAIL.test(email)) return { error: msg('Email non valida') };
-  const passwordError = checkNewPassword(password);
-  if (passwordError) return { error: passwordError };
-  return { username, email, password };
-}
-
-function checkNewPassword(password: string) {
-  if (password.length < 8) return msg('La password deve avere almeno 8 caratteri');
-  if (password.length > 200) return msg('Password troppo lunga');
-  return null;
-}
-
 // --- Rate limiting (in memory, per server instance) ---
 
 /** Counts events per key in a fixed time window. */
@@ -154,7 +151,10 @@ export function ipKey(ip: string) {
   const left = head ? head.split(':') : [];
   const right = tail ? tail.split(':') : [];
   const groups = [...left, ...Array(Math.max(0, 8 - left.length - right.length)).fill('0'), ...right];
-  return `${groups.slice(0, 4).map((g) => g.toLowerCase().replace(/^0+(?=.)/, '')).join(':')}::/64`;
+  return `${groups
+    .slice(0, 4)
+    .map((g) => g.toLowerCase().replace(/^0+(?=.)/, ''))
+    .join(':')}::/64`;
 }
 
 // --- HTTP API ---
@@ -187,9 +187,11 @@ authRouter.get('/me', async (req, res) => {
 authRouter.post('/register', async (req, res) => {
   const token = bearer(req);
   if (!token) return fail(res, 401, msg('Token mancante'));
-  const input = validate(req.body ?? {});
-  if ('error' in input) return fail(res, 400, input.error!);
-  if (await sessionUser(sha256(token))) return fail(res, 409, msg('Hai già un account: esci prima di crearne un altro'));
+  const parsed = parse(registerBody, req.body);
+  if (!parsed.ok) return fail(res, 400, parsed.error);
+  const input = parsed.data;
+  if (await sessionUser(sha256(token)))
+    return fail(res, 409, msg('Hai già un account: esci prima di crearne un altro'));
   const id = await resolvePlayer(token);
   // A token that already created an account (and logged out) can't make another:
   // the official client switches to a new token on logout.
@@ -205,8 +207,10 @@ authRouter.post('/register', async (req, res) => {
   let account: Account;
   try {
     const passwordHash = await hashPassword(input.password);
-    const lang = isLang(req.body?.lang) ? req.body.lang : null;
-    account = await createAccount({ id, username: input.username, email: input.email, passwordHash, lang }, sha256(token));
+    account = await createAccount(
+      { id, username: input.username, email: input.email, passwordHash, lang: input.lang },
+      sha256(token),
+    );
   } catch (e) {
     // Lost a race with another registration using the same name or email.
     console.error('Registration failed', e);
@@ -218,11 +222,9 @@ authRouter.post('/register', async (req, res) => {
 
 /** Logs in with username or email; returns a new token for this browser. */
 authRouter.post('/login', async (req, res) => {
-  const login = typeof req.body?.login === 'string' ? req.body.login.trim() : '';
-  const password = typeof req.body?.password === 'string' ? req.body.password : '';
-  if (!login || !password || login.length > 254 || password.length > 200) {
-    return fail(res, 400, msg('Inserisci nome utente o email e password'));
-  }
+  const input = parse(loginBody, req.body, msg('Inserisci nome utente o email e password'));
+  if (!input.ok) return fail(res, 400, input.error);
+  const { login, password } = input.data;
 
   const ip = req.ip ?? '';
   const key = `${ip}|${sha256(login.toLowerCase())}`;
@@ -242,7 +244,11 @@ authRouter.post('/login', async (req, res) => {
   const token = randomBytes(32).toString('hex');
   await addSession(sha256(token), account.id);
   const { username, email, avatar, title, frame, lang, createdAt, emailVerified } = account;
-  res.json({ ok: true, token, account: { username, email, avatar, title, frame, lang, createdAt, emailVerified } satisfies Account });
+  res.json({
+    ok: true,
+    token,
+    account: { username, email, avatar, title, frame, lang, createdAt, emailVerified } satisfies Account,
+  });
 });
 
 // --- Password recovery ---
@@ -250,7 +256,10 @@ authRouter.post('/login', async (req, res) => {
 const RESET_TTL_MINUTES = 30;
 
 // Expired reset tokens are dropped every hour.
-setInterval(() => void cleanPasswordResets().catch((e) => console.error('Reset cleanup failed', e)), 60 * MINUTE).unref();
+setInterval(
+  () => void cleanPasswordResets().catch((e) => console.error('Reset cleanup failed', e)),
+  60 * MINUTE,
+).unref();
 
 /**
  * Address of the site in emailed links. Taken from MAIL_APP_URL: the Host header
@@ -269,8 +278,9 @@ function appUrl(req: Request) {
  * after answering, so the response time doesn't either.
  */
 authRouter.post('/forgot', async (req, res) => {
-  const login = typeof req.body?.login === 'string' ? req.body.login.trim() : '';
-  if (!login || login.length > 254) return fail(res, 400, msg('Inserisci nome utente o email'));
+  const input = parse(forgotBody, req.body, msg('Inserisci nome utente o email'));
+  if (!input.ok) return fail(res, 400, input.error);
+  const { login } = input.data;
   const ip = ipKey(req.ip ?? '');
   if (resetRequests.blocked(ip)) return fail(res, 429, msg('Troppe richieste: riprova tra qualche minuto'));
   resetRequests.hit(ip);
@@ -296,21 +306,22 @@ authRouter.post('/forgot', async (req, res) => {
 
 /** Whether a reset link is still valid, so the page can say so before asking for a password. */
 authRouter.post('/reset/check', async (req, res) => {
-  const token = typeof req.body?.token === 'string' ? req.body.token : '';
+  const input = parse(tokenBody, req.body);
   const ip = ipKey(req.ip ?? '');
   if (resetFailures.blocked(ip)) return fail(res, 429, msg('Troppi tentativi: riprova tra qualche minuto'));
-  const valid = /^[A-Za-z0-9_-]{43}$/.test(token) && !!(await passwordResetUser(sha256(token)));
+  const valid = input.ok && !!(await passwordResetUser(sha256(input.data.token)));
   if (!valid) resetFailures.hit(ip);
   res.json({ ok: true, valid });
 });
 
 /** Sets a new password with an emailed token and logs this browser in. */
 authRouter.post('/reset', async (req, res) => {
-  const token = typeof req.body?.token === 'string' ? req.body.token : '';
-  const password = typeof req.body?.password === 'string' ? req.body.password : '';
-  if (!/^[A-Za-z0-9_-]{43}$/.test(token)) return fail(res, 400, msg('Link non valido o scaduto: chiedine uno nuovo'));
-  const passwordError = checkNewPassword(password);
-  if (passwordError) return fail(res, 400, passwordError);
+  const link = parse(tokenBody, req.body);
+  if (!link.ok) return fail(res, 400, msg('Link non valido o scaduto: chiedine uno nuovo'));
+  const input = parse(passwordBody, req.body);
+  if (!input.ok) return fail(res, 400, input.error);
+  const { token } = link.data;
+  const { password } = input.data;
   const ip = ipKey(req.ip ?? '');
   if (resetFailures.blocked(ip)) return fail(res, 429, msg('Troppi tentativi: riprova tra qualche minuto'));
 
@@ -359,10 +370,10 @@ async function sendConfirmation(req: Request, userId: string, account: Account, 
 
 /** Confirms the email with the emailed token (no login needed: the link may open on another device). */
 authRouter.post('/verify', async (req, res) => {
-  const token = typeof req.body?.token === 'string' ? req.body.token : '';
+  const input = parse(tokenBody, req.body);
   const ip = ipKey(req.ip ?? '');
   if (resetFailures.blocked(ip)) return fail(res, 429, msg('Troppi tentativi: riprova tra qualche minuto'));
-  const userId = /^[A-Za-z0-9_-]{43}$/.test(token) ? await verifyEmail(sha256(token)) : null;
+  const userId = input.ok ? await verifyEmail(sha256(input.data.token)) : null;
   if (!userId) {
     resetFailures.hit(ip);
     return fail(res, 400, msg('Link di conferma non valido o scaduto'));
@@ -395,8 +406,9 @@ authRouter.post('/username', async (req, res) => {
   const account = userId ? await accountById(userId) : null;
   if (!userId || !account) return fail(res, 401, msg('Devi accedere per cambiare nome utente'));
 
-  const username = typeof req.body?.username === 'string' ? req.body.username.trim() : '';
-  if (!USERNAME.test(username)) return fail(res, 400, USERNAME_ERROR);
+  const input = parse(usernameBody, req.body);
+  if (!input.ok) return fail(res, 400, input.error);
+  const { username } = input.data;
   // Changing only the case of your own name is allowed.
   if (username.toLowerCase() !== account.username.toLowerCase() && (await isUsername(username))) {
     return fail(res, 409, msg('Nome utente già in uso'));
@@ -417,8 +429,8 @@ authRouter.post('/avatar', async (req, res) => {
   const account = userId ? await accountById(userId) : null;
   if (!userId || !account) return fail(res, 401, msg("Devi accedere per scegliere l'avatar"));
 
-  const id: unknown = req.body?.avatar;
-  const avatar = id === null ? null : typeof id === 'string' ? getAvatar(id) : undefined;
+  const id = equippedItem.safeParse(req.body?.avatar);
+  const avatar = !id.success ? undefined : id.data === null ? null : getAvatar(id.data);
   if (avatar === undefined) return fail(res, 400, msg('Avatar sconosciuto'));
   if (avatar && !isUnlocked(avatar.unlock, await playerProgress(userId))) {
     return fail(res, 403, msg('Avatar non ancora sbloccato'));
@@ -435,10 +447,11 @@ for (const kind of ['title', 'frame'] as const) {
     const account = userId ? await accountById(userId) : null;
     if (!userId || !account) return fail(res, 401, msg('Devi accedere per personalizzare il profilo'));
 
-    const id: unknown = req.body?.[kind];
+    const id = equippedItem.safeParse(req.body?.[kind]);
     const find = kind === 'title' ? getTitle : getFrame;
-    const reward = id === null ? null : typeof id === 'string' ? find(id) : undefined;
-    if (reward === undefined) return fail(res, 400, kind === 'title' ? msg('Titolo sconosciuto') : msg('Cornice sconosciuta'));
+    const reward = !id.success ? undefined : id.data === null ? null : find(id.data);
+    if (reward === undefined)
+      return fail(res, 400, kind === 'title' ? msg('Titolo sconosciuto') : msg('Cornice sconosciuta'));
     if (reward && !isRewardUnlocked(reward, await playerLevel(userId))) {
       return fail(res, 403, msg('Raggiungi il livello {level} per sbloccarlo'), { level: reward.level });
     }
@@ -453,8 +466,9 @@ authRouter.post('/lang', async (req, res) => {
   const userId = token ? await sessionUser(sha256(token)) : null;
   const account = userId ? await accountById(userId) : null;
   if (!userId || !account) return fail(res, 401, msg('Devi accedere per salvare la lingua'));
-  const lang: unknown = req.body?.lang;
-  if (!isLang(lang)) return fail(res, 400, msg('Lingua non supportata'));
+  const input = parse(langBody, req.body);
+  if (!input.ok) return fail(res, 400, msg('Lingua non supportata'));
+  const { lang } = input.data;
   await setLang(userId, lang);
   res.json({ ok: true, account: { ...account, lang } satisfies Account });
 });

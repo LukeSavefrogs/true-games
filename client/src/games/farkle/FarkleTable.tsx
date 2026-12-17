@@ -15,7 +15,8 @@ import { playSound, useOnIncrease } from '../../audio';
 import { TimerChip, useCountdown } from '../../components/TimerChip';
 import { TurnBanner } from '../../components/TurnBanner';
 import { FarkleCombos, formatPoints } from './FarkleCombos';
-import { Die, DieFace, useRolling, useTumble } from './FarkleDice';
+import { DieFace, useRolling, useTumble } from '../../components/dice';
+import { Die } from './FarkleDice';
 import './farkle.css';
 
 export const farkleColor = (seat: number) => `var(--fk-${seat})`;
@@ -60,9 +61,15 @@ export function FarkleTable({ view, name, you, tagYou = false, controls, onMove,
 
   const chosen = picks.map((i) => view.dice[i]);
   const score = useMemo(() => (picks.length ? farkleScore(chosen) : null), [picks.join(), view.dice.join()]);
-  const available = useMemo(() => (picking || farkled ? farkleCombos(view.dice) : []), [view.dice.join(), picking, farkled]);
+  const available = useMemo(
+    () => (picking || farkled ? farkleCombos(view.dice) : []),
+    [view.dice.join(), picking, farkled],
+  );
   // Dice that score in some group: the others are dimmed.
-  const useful = useMemo(() => new Set(picking ? farkleSelections(view.dice).flatMap((o) => o.picks) : []), [view.dice.join(), picking]);
+  const useful = useMemo(
+    () => new Set(picking ? farkleSelections(view.dice).flatMap((o) => o.picks) : []),
+    [view.dice.join(), picking],
+  );
   const total = view.turnPoints + (score?.points ?? 0);
   const canBank = !!score && farkleCanBank(view, total);
   // Every die kept scores: Hot Dice, all 6 are rolled again.
@@ -111,7 +118,9 @@ export function FarkleTable({ view, name, you, tagYou = false, controls, onMove,
         </span>
       );
     } else if (event === 'bank' && view.phase === 'roll') {
-      notice = isYou(player) ? t`Hai messo in banca ${ph({ p: pts })} punti` : t`${ph({ who })} mette in banca ${ph({ p: pts })} punti`;
+      notice = isYou(player)
+        ? t`Hai messo in banca ${ph({ p: pts })} punti`
+        : t`${ph({ who })} mette in banca ${ph({ p: pts })} punti`;
     } else if (event === 'timeout' && view.phase === 'roll') {
       notice = points
         ? t`Tempo scaduto: ${ph({ who })} mette in banca ${ph({ p: pts })} punti`
@@ -178,7 +187,10 @@ export function FarkleTable({ view, name, you, tagYou = false, controls, onMove,
       </p>
 
       <div className="fk-main">
-        <div className="fk-play turn-halo" style={{ ['--turn-color' as string]: current ? farkleColor(view.turn) : undefined }}>
+        <div
+          className="fk-play turn-halo"
+          style={{ ['--turn-color' as string]: current ? farkleColor(view.turn) : undefined }}
+        >
           <div className="fk-kept" aria-label={t`Dadi messi da parte`}>
             <span>
               {t`Punti del turno`}: <b>{formatPoints(view.turnPoints)}</b>
@@ -200,17 +212,22 @@ export function FarkleTable({ view, name, you, tagYou = false, controls, onMove,
           <div className="fk-stage">
             <div className={`fk-layer ${toRoll ? '' : 'off'}`} aria-hidden={!toRoll} inert={!toRoll}>
               <button
-                className={`fk-tray fk-roll ${farkled ? 'farkle' : ''} ${canRoll ? 'ready' : ''} ${shown.length ? '' : 'idle'}`}
+                className={`fk-tray fk-roll dice-roll ${farkled ? 'farkle' : ''} ${canRoll ? 'ready' : farkled ? '' : 'waiting'} ${shown.length ? '' : 'idle'}`}
                 disabled={!canRoll}
                 onClick={() => onMove({ type: 'roll' })}
-                aria-label={[canRoll ? t`Tira i dadi` : t`I dadi aspettano il lancio`, farkled ? t`Farkle: ${ph({ dice: view.dice.join(', ') })}` : ''].filter(Boolean).join('. ')}
+                aria-label={[
+                  canRoll ? t`Lancia i dadi` : t`I dadi aspettano il lancio`,
+                  farkled ? t`Farkle: ${ph({ dice: view.dice.join(', ') })}` : '',
+                ]
+                  .filter(Boolean)
+                  .join('. ')}
               >
                 {(toRoll && shown.length ? shown : Array<number>(FARKLE_DICE).fill(1)).map((v, i) => (
                   <DieFace key={i} value={v} />
                 ))}
               </button>
-              <p className={`fk-roll-hint ${canRoll ? '' : 'off'}`} aria-hidden="true">
-                {t`Tocca i dadi per tirarli`}
+              <p className={`dice-hint ${canRoll ? '' : 'off'}`} aria-hidden="true">
+                {t`Tocca i dadi per lanciarli`}
               </p>
             </div>
 

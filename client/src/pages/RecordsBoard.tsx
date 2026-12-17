@@ -6,6 +6,7 @@ import { Link } from 'react-router';
 import { Avatar } from '../components/Avatar';
 import { LevelBadge } from '../components/Level';
 import { PlayerTitle } from '../components/PlayerTitle';
+import { RetryError } from '../components/RetryError';
 import { findGame } from '../games';
 import { formatRecord, RECORD_COLUMNS, RECORD_HINTS, SOLO_LEVEL_NAMES } from '../games/soloRecords';
 import { locale, tError, tr } from '../i18n';
@@ -14,7 +15,11 @@ import { request } from '../net/socket';
 
 /** `YYYY-MM-DD HH:MM:SS` UTC -> "13 dic 2026". */
 const formatDay = (utc: string) =>
-  new Date(`${utc.replace(' ', 'T')}Z`).toLocaleDateString(locale(), { day: 'numeric', month: 'short', year: 'numeric' });
+  new Date(`${utc.replace(' ', 'T')}Z`).toLocaleDateString(locale(), {
+    day: 'numeric',
+    month: 'short',
+    year: 'numeric',
+  });
 
 /** The first level of a game, or null for games without levels. */
 const firstLevel = (gameId: SoloResultGameId) => SOLO_RULES[gameId].levels[0] ?? null;
@@ -31,6 +36,7 @@ export function RecordsBoard() {
   const [rows, setRows] = useState<RecordRow[] | null>(null);
   const [mine, setMine] = useState<MyRecord | null>(null);
   const [error, setError] = useState<string | null>(null);
+  const [attempt, setAttempt] = useState(0);
   const levels = SOLO_RULES[gameId].levels;
   const byTime = SOLO_RULES[gameId].record === 'time';
 
@@ -46,7 +52,7 @@ export function RecordsBoard() {
     return () => {
       alive = false;
     };
-  }, [gameId, level, friends, account]);
+  }, [gameId, level, friends, account, attempt]);
 
   const pickGame = (id: SoloResultGameId) => {
     setGameId(id);
@@ -59,7 +65,12 @@ export function RecordsBoard() {
         {SOLO_RESULT_GAMES.map((id) => {
           const ui = findGame(id);
           return (
-            <button key={id} className={id === gameId ? 'active' : ''} aria-pressed={id === gameId} onClick={() => pickGame(id)}>
+            <button
+              key={id}
+              className={id === gameId ? 'active' : ''}
+              aria-pressed={id === gameId}
+              onClick={() => pickGame(id)}
+            >
               {ui && <ui.icon size={16} />} {ui ? tr(ui.name) : id}
             </button>
           );
@@ -68,7 +79,12 @@ export function RecordsBoard() {
       {levels.length > 1 && (
         <div className="segmented" role="group" aria-label={t`Difficoltà`}>
           {levels.map((l) => (
-            <button key={l} className={l === level ? 'active' : ''} aria-pressed={l === level} onClick={() => setLevel(l)}>
+            <button
+              key={l}
+              className={l === level ? 'active' : ''}
+              aria-pressed={l === level}
+              onClick={() => setLevel(l)}
+            >
               {tr(SOLO_LEVEL_NAMES[gameId][l])}
             </button>
           ))}
@@ -83,11 +99,19 @@ export function RecordsBoard() {
               : t`Il punteggio più alto in una partita.`}
         </p>
         <div className="segmented records-scope" role="group" aria-label={t`Giocatori`}>
-          <button className={friends ? '' : 'active'} aria-pressed={!friends} onClick={() => setFriends(false)}>{t`Tutti`}</button>
-          <button className={friends ? 'active' : ''} aria-pressed={friends} onClick={() => setFriends(true)}>{t`Amici`}</button>
+          <button
+            className={friends ? '' : 'active'}
+            aria-pressed={!friends}
+            onClick={() => setFriends(false)}
+          >{t`Tutti`}</button>
+          <button
+            className={friends ? 'active' : ''}
+            aria-pressed={friends}
+            onClick={() => setFriends(true)}
+          >{t`Amici`}</button>
         </div>
       </div>
-      {error && <p className="error">{error}</p>}
+      {error && <RetryError error={error} onRetry={() => setAttempt((n) => n + 1)} />}
 
       {rows && (
         <section className="card records-mine">
@@ -99,7 +123,11 @@ export function RecordsBoard() {
               <small className="muted"> · {formatDay(mine.playedAt)}</small>
             </span>
           ) : (
-            <span className="muted">{t`Non hai ancora un record qui: gioca una partita per stabilirlo.`}</span>
+            <span className="muted">
+              {rows.length === 0 && !friends
+                ? t`Nessun record ancora qui: gioca una partita e sii il primo!`
+                : t`Non hai ancora un record qui: gioca una partita per stabilirlo.`}
+            </span>
           )}
         </section>
       )}
@@ -108,7 +136,6 @@ export function RecordsBoard() {
           {t`Qui ti confronti solo con i tuoi amici.`} <Link to="/friends">{t`Aggiungi amici`}</Link>
         </p>
       )}
-      {rows && rows.length === 0 && !friends && <p className="muted">{t`Nessun record ancora qui. Sii il primo!`}</p>}
       {rows && rows.length > 0 && (
         <table className="board">
           <thead>
@@ -128,11 +155,13 @@ export function RecordsBoard() {
                   <td>{place <= 3 ? <Medal size={20} className={`medal medal-${place}`} /> : place}</td>
                   <td>
                     <span className="player-cell">
-                      <Avatar id={r.avatar} name={r.name} size={28} frame={r.frame} /> {r.name} <LevelBadge level={r.level} />{' '}
-                      <PlayerTitle id={r.title} />
+                      <Avatar id={r.avatar} name={r.name} size={28} frame={r.frame} /> {r.name}{' '}
+                      <LevelBadge level={r.level} /> <PlayerTitle id={r.title} />
                     </span>
                   </td>
-                  <td><b>{formatRecord(gameId, r.value)}</b></td>
+                  <td>
+                    <b>{formatRecord(gameId, r.value)}</b>
+                  </td>
                   <td className="muted records-date">{formatDay(r.playedAt)}</td>
                 </tr>
               );

@@ -10,25 +10,23 @@ import {
   fifteenStart,
   type FifteenState,
 } from './fifteen';
+import { seededRng } from '../random';
 
 /** A state from rows like '1 2 3 4' (0 = the gap). */
-const grid = (...rows: string[]): FifteenState => ({ tiles: rows.flatMap((r) => r.split(' ').map(Number)), moves: 0, solved: false });
+const grid = (...rows: string[]): FifteenState => ({
+  tiles: rows.flatMap((r) => r.split(' ').map(Number)),
+  moves: 0,
+  solved: false,
+});
 const rows = (tiles: number[]) => [0, 1, 2, 3].map((r) => tiles.slice(r * 4, r * 4 + 4).join(' '));
-
-/** A seeded random source, to repeat the shuffles. */
-function seeded(seed: number) {
-  let s = seed;
-  return () => {
-    s = (Math.imul(s, 1103515245) + 12345) >>> 0;
-    return s / 2 ** 32;
-  };
-}
 
 /** A grid reached from the solved one by `steps` random moves. */
 function walk(steps: number, rng: () => number) {
   let state: FifteenState = { tiles: FIFTEEN_SOLVED.slice(), moves: 0, solved: true };
   for (let i = 0; i < steps; i++) {
-    const dirs = (['up', 'down', 'left', 'right'] as const).map((d) => fifteenCellFor(state.tiles, d)).filter((c) => c !== null);
+    const dirs = (['up', 'down', 'left', 'right'] as const)
+      .map((d) => fifteenCellFor(state.tiles, d))
+      .filter((c) => c !== null);
     const cell = dirs[Math.floor(rng() * dirs.length)];
     state = fifteenMove({ ...state, solved: false }, cell)!.state;
   }
@@ -41,13 +39,13 @@ describe('Gioco del 15', () => {
     // 14 and 15 swapped: the famous unsolvable one.
     expect(fifteenSolvable(grid('1 2 3 4', '5 6 7 8', '9 10 11 12', '13 15 14 0').tiles)).toBe(false);
     // Anything reached by moving tiles is solvable.
-    const rng = seeded(7);
+    const rng = seededRng(7);
     for (let i = 0; i < 200; i++) expect(fifteenSolvable(walk(1 + Math.floor(rng() * 80), rng))).toBe(true);
   });
 
   it('shuffles only solvable grids, never close to solved', () => {
     for (let seed = 1; seed <= 500; seed++) {
-      const { tiles, moves, solved } = fifteenStart(seeded(seed));
+      const { tiles, moves, solved } = fifteenStart(seededRng(seed));
       expect([...tiles].sort((a, b) => a - b)).toEqual(FIFTEEN_SOLVED.slice().sort((a, b) => a - b));
       expect(fifteenSolvable(tiles)).toBe(true);
       expect(fifteenDistance(tiles)).toBeGreaterThanOrEqual(FIFTEEN_MIN_DISTANCE);
@@ -101,7 +99,7 @@ describe('Gioco del 15', () => {
   });
 
   it('reads back only grids a game can be in', () => {
-    const s = fifteenStart(seeded(3));
+    const s = fifteenStart(seededRng(3));
     expect(fifteenCheck(JSON.parse(JSON.stringify(s)))).toEqual(s);
     expect(fifteenCheck({ ...s, moves: -1 })).toBeNull();
     expect(fifteenCheck({ ...s, tiles: s.tiles.slice(1) })).toBeNull();

@@ -11,11 +11,13 @@ import './forza4.css';
 function MiniBoard({ rows }: { rows: string[] }) {
   return (
     <div className="rules-f4" style={{ ['--cols' as string]: rows[0].length }} aria-hidden>
-      {rows.join('').split('').map((c, i) => {
-        const cls =
-          c.toLowerCase() === 'x' ? 'f4-p0' : c.toLowerCase() === 'o' ? 'f4-p1' : c === '-' ? 'gone' : '';
-        return <span key={i} className={`${cls} ${c === 'X' || c === 'O' ? 'win' : ''}`} />;
-      })}
+      {rows
+        .join('')
+        .split('')
+        .map((c, i) => {
+          const cls = c.toLowerCase() === 'x' ? 'f4-p0' : c.toLowerCase() === 'o' ? 'f4-p1' : c === '-' ? 'gone' : '';
+          return <span key={i} className={`${cls} ${c === 'X' || c === 'O' ? 'win' : ''}`} />;
+        })}
     </div>
   );
 }
@@ -31,7 +33,8 @@ export function Forza4Rules() {
           <p>
             <Trans>
               Si gioca in due su una griglia verticale: uno ha i dischi <b>rosa</b>, l'altro quelli <b>gialli</b>.
-              Comincia il rosa, poi a turno ognuno sceglie una colonna e il disco cade fino al posto libero più in basso.
+              Comincia il rosa, poi a turno ognuno sceglie una colonna e il disco cade fino al posto libero più in
+              basso.
             </Trans>
           </p>
           <RulesExample caption={t`Il disco scende sempre fino in fondo alla colonna, sopra quelli già caduti.`}>

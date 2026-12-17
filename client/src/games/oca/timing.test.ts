@@ -1,6 +1,6 @@
 import { oca, ocaRoll, type OcaState } from '@veroplay/shared';
 import { describe, expect, it } from 'vitest';
-import { OCA_DICE_MS, OCA_JUMP_MS, OCA_MOVE_MS, OCA_STEP_MS } from './OcaBoard';
+import { OCA_DICE_MS, OCA_JUMP_MS, OCA_MOVE_MS, OCA_STEP_MS } from './timing';
 
 describe('oca animation timing', () => {
   it('lets every winning move finish before the end screen', () => {
@@ -12,10 +12,12 @@ describe('oca animation timing', () => {
           const s = ocaRoll({ ...start, pos: [from, 0] }, [a, b]);
           if (s.winner === null) continue;
           // The first square is shown at once, then one step or jump each.
-          const ms = s.last!.path.slice(1).reduce(
-            (sum, sq, i) => sum + (Math.abs(sq - s.last!.path[i]) > 1 ? OCA_JUMP_MS : OCA_STEP_MS),
-            OCA_DICE_MS,
-          );
+          const ms = s
+            .last!.path.slice(1)
+            .reduce(
+              (sum, sq, i) => sum + (Math.abs(sq - s.last!.path[i]) > 1 ? OCA_JUMP_MS : OCA_STEP_MS),
+              OCA_DICE_MS,
+            );
           longest = Math.max(longest, ms);
         }
       }

@@ -1,6 +1,6 @@
 {
   "name": "veroplay",
-  "version": "0.4.1",
+  "version": "0.8.0",
   "private": true,
   "type": "module",
   "workspaces": [
@@ -10,12 +10,21 @@
   ],
   "scripts": {
     "typecheck": "npm run typecheck --workspaces --if-present",
+    "lint": "biome lint .",
+    "lint:fix": "biome lint --write .",
+    "format": "biome format --write .",
     "test": "vitest run",
     "test:watch": "vitest",
-    "check:sounds": "node client/scripts/check-sounds.mjs"
+    "check:sounds": "node client/scripts/check-sounds.mjs",
+    "e2e": "npm run build -w client -- --mode e2e && npm run build -w server && playwright test"
   },
   "devDependencies": {
+    "@biomejs/biome": "2.6.11",
+    "@playwright/test": "^1.66.0",
     "typescript": "^7.0.2",
     "vitest": "^5.1.2"
+  },
+  "allowScripts": {
+    "ffmpeg-static": true
   }
 }

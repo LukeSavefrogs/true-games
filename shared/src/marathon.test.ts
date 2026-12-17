@@ -62,4 +62,10 @@ describe('marathon', () => {
     expect(marathonOutcome(play(m, null))).toEqual({ winner: 'a' });
     expect(marathonOutcome(play(full(3), 'a', null))).toBeNull();
   });
+
+  it('ignores computer partners in the winners', () => {
+    const m = recordMarathonGame(recordMarathonGame(full(3), ['a', 'cpu1']), ['cpu1', 'cpu2']);
+    expect(m.results).toEqual(['a', null]);
+    expect(recordMarathonGame(full(3), ['a', 'b']).results).toEqual([null]);
+  });
 });

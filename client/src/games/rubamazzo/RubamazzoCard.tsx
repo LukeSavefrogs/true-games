@@ -6,7 +6,9 @@ import { cardImage, piacentinaName } from '../../components/cards/piacentine';
 export const cardName = (c: Card) => piacentinaName(cardSuit(c), cardRank(c), true);
 
 function Face({ card }: { card: Card }) {
-  return <img className="pc-face" src={cardImage(cardSuit(card), cardRank(card))} alt={cardName(card)} draggable={false} />;
+  return (
+    <img className="pc-face" src={cardImage(cardSuit(card), cardRank(card))} alt={cardName(card)} draggable={false} />
+  );
 }
 
 interface Props {
@@ -28,7 +30,15 @@ export function PlayingCard({ card, className = '', style, onClick, disabled, ti
   const inner = card === null ? <span className="rm-back pc-back" /> : <Face card={card} />;
   if (onClick) {
     return (
-      <button type="button" className={cls} style={style} onClick={onClick} disabled={disabled} title={title} data-card={key}>
+      <button
+        type="button"
+        className={cls}
+        style={style}
+        onClick={onClick}
+        disabled={disabled}
+        title={title}
+        data-card={key}
+      >
         {inner}
       </button>
     );

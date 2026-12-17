@@ -105,7 +105,11 @@ export interface TurnBasedGame<S, M> {
  * invited as teammates) ends up in the same team, where there is room. Who
  * isn't paired keeps their team if possible; within a team the order is kept.
  */
-export function seatTeams(ids: PlayerId[], pattern: number[], partners: readonly (readonly [PlayerId, PlayerId])[]): PlayerId[] {
+export function seatTeams(
+  ids: PlayerId[],
+  pattern: number[],
+  partners: readonly (readonly [PlayerId, PlayerId])[],
+): PlayerId[] {
   if (ids.length !== pattern.length) return ids;
   const teams = [...new Set(pattern)];
   const free = new Map(teams.map((t) => [t, pattern.filter((x) => x === t).length]));

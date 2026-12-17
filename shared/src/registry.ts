@@ -4,10 +4,12 @@ import { battleship } from './games/battleship';
 import { chess } from './games/chess';
 import { dama } from './games/dama';
 import { farkle } from './games/farkle';
+import { fivedice } from './games/fivedice';
+import { habanero } from './games/habanero';
 import { briscola } from './games/briscola';
 import { domino } from './games/domino';
+import { burraco } from './games/burraco';
 import { forza4 } from './games/forza4';
-import { habanero } from './games/habanero';
 import { hangman } from './games/hangman';
 import { kaboo } from './games/kaboo';
 import { ludo } from './games/ludo';
@@ -18,16 +20,41 @@ import { rubamazzo } from './games/rubamazzo';
 import { scopa } from './games/scopa';
 import { solitaire } from './games/solitaire';
 import { sudoku } from './games/sudoku';
+import { mole } from './games/mole';
 import { tris } from './games/tris';
 
 // Every new game must be registered here.
-export const games = { tris, ludo, rubamazzo, scopa, briscola, scartino, hangman, kaboo, forza4, rps, memory, battleship, airhockey, farkle, solitaire, dama, domino, sudoku, oca, chess, habanero } satisfies Record<string, TurnBasedGame<any, any>>;
+export const games = {
+  tris,
+  ludo,
+  rubamazzo,
+  scopa,
+  briscola,
+  scartino,
+  hangman,
+  kaboo,
+  forza4,
+  rps,
+  memory,
+  battleship,
+  airhockey,
+  farkle,
+  solitaire,
+  dama,
+  domino,
+  sudoku,
+  mole,
+  burraco,
+  oca,
+  chess,
+  fivedice,
+  habanero,
+} satisfies Record<string, TurnBasedGame<any, any>>;
 import { scartino } from './games/scartino';
 
 export type GameId = keyof typeof games;
 
-export const isGameId = (id: unknown): id is GameId =>
-  typeof id === 'string' && Object.hasOwn(games, id);
+export const isGameId = (id: unknown): id is GameId => typeof id === 'string' && Object.hasOwn(games, id);
 
 export const getGame = (id: GameId) => games[id] as unknown as TurnBasedGame<unknown, unknown>;
 
@@ -42,7 +69,7 @@ export type SoloGameId = (typeof SOLO_GAMES)[number];
  * Online games with a single-player mode too (e.g. Solitario Sfida, Sudoku): played
  * alone, their games count only for the single-player missions.
  */
-export const SOLO_MODE_GAMES = ['solitaire', 'sudoku'] as const satisfies readonly GameId[];
+export const SOLO_MODE_GAMES = ['solitaire', 'sudoku', 'mole'] as const satisfies readonly GameId[];
 
 /** Games whose single-player results count for the missions. */
 export const SOLO_RESULT_GAMES = [...SOLO_GAMES, ...SOLO_MODE_GAMES] as const;
@@ -79,9 +106,47 @@ export const ADDED_AT: Record<GameId | SoloGameId, string> = {
   domino: '2026-12-14T22:59:39+01:00',
   chess: '2026-12-15T16:40:00+01:00',
   '2048': '2026-12-15T14:24:36+01:00',
+  burraco: '2026-12-15T20:56:50+01:00',
   oca: '2026-12-15T14:52:34+01:00',
-  habanero: '2026-12-15T23:59:00+01:00',
   fifteen: '2026-12-15T19:05:52+01:00',
+  fivedice: '2026-12-16T14:16:52+01:00',
+  mole: '2026-12-17T16:54:40+01:00',
+  habanero: '2026-12-17T23:59:00+01:00',
+};
+
+/** Kinds of games, to browse the catalog by category. */
+export const CATEGORIES = ['cards', 'board', 'dice', 'strategy', 'puzzle', 'words', 'arcade', 'quick'] as const;
+export type GameCategory = (typeof CATEGORIES)[number];
+
+/** The categories of each game of the catalog (the first is its main one). */
+export const CATEGORY: Record<GameId | SoloGameId, readonly [GameCategory, ...GameCategory[]]> = {
+  briscola: ['cards'],
+  scopa: ['cards'],
+  rubamazzo: ['cards'],
+  scartino: ['cards'],
+  kaboo: ['cards'],
+  habanero: ['cards'],
+  burraco: ['cards', 'strategy'],
+  solitaire: ['cards', 'puzzle'],
+  ludo: ['board', 'dice'],
+  oca: ['board', 'dice'],
+  farkle: ['dice'],
+  fivedice: ['dice'],
+  chess: ['board', 'strategy'],
+  dama: ['board', 'strategy'],
+  tris: ['board', 'strategy', 'quick'],
+  forza4: ['board', 'strategy', 'quick'],
+  battleship: ['board', 'strategy'],
+  domino: ['board', 'strategy'],
+  sudoku: ['puzzle'],
+  '2048': ['puzzle', 'arcade'],
+  fifteen: ['puzzle'],
+  memory: ['puzzle', 'arcade', 'quick'],
+  hangman: ['words', 'quick'],
+  snake: ['arcade'],
+  mole: ['arcade', 'quick'],
+  airhockey: ['arcade', 'quick'],
+  rps: ['quick'],
 };
 
 /**
@@ -92,3 +157,16 @@ export const ADDED_AT: Record<GameId | SoloGameId, string> = {
 export const ONLINE_SINCE: Partial<Record<GameId, string>> = {
   sudoku: '2026-12-15T13:01:41+01:00',
 };
+
+/**
+ * How many players can play a game (sorted), e.g. `[2, 4]` for Briscola or
+ * `[1, 2]` for Sudoku: 1 for single-player games and modes, then the online
+ * counts its rules accept.
+ */
+export function playerCounts(id: GameId | SoloGameId): number[] {
+  if (!isGameId(id)) return [1];
+  const game = getGame(id);
+  const counts: number[] = (SOLO_MODE_GAMES as readonly GameId[]).includes(id) ? [1] : [];
+  for (let n = game.minPlayers; n <= game.maxPlayers; n++) if (!game.checkPlayers?.(n)) counts.push(n);
+  return counts;
+}

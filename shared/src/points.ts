@@ -27,7 +27,9 @@ export function pointsFor(outcome: Outcome, seconds: number): number {
   const { min, max } = POINTS[outcome];
   const t = Math.min(Math.max(seconds, SHORT_GAME_SECONDS), LONG_GAME_SECONDS);
   // Integer math, as in the migration that converted the old results.
-  return min + Math.floor(((max - min) * (Math.floor(t) - SHORT_GAME_SECONDS)) / (LONG_GAME_SECONDS - SHORT_GAME_SECONDS));
+  return (
+    min + Math.floor(((max - min) * (Math.floor(t) - SHORT_GAME_SECONDS)) / (LONG_GAME_SECONDS - SHORT_GAME_SECONDS))
+  );
 }
 
 /*

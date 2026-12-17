@@ -3,6 +3,7 @@ import { MATCH_WINS, matchRound, matchWinner, type MatchProgress } from '@veropl
 import { useEffect, useState } from 'react';
 import { useEndDetails } from '../endDetails';
 import './match.css';
+import { useSaved } from '../../games/saveLocal';
 
 /** A side of a "best of 3" match: a player or a team. */
 export interface MatchSide {
@@ -17,7 +18,8 @@ export interface MatchSide {
  * `showCurrent` false skips a summary already there (e.g. joining mid-game).
  */
 export function useHandSummary(key: string | null, showCurrent: boolean, over: boolean) {
-  const [seen, setSeen] = useState<string | null>(showCurrent ? null : key);
+  // Saved, so a reload doesn't show again a summary already closed.
+  const [seen, setSeen] = useSaved<string | null>('summary-seen', showCurrent ? null : key);
   const [details, setDetails] = useState(false);
   useEffect(() => {
     if (!over) setDetails(false);

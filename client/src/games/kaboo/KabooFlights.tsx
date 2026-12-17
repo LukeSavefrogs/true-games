@@ -1,22 +1,8 @@
-import { KABOO_TURN_GAP_MS, type KabooCard, type KabooView } from '@veroplay/shared';
+import type { KabooCard, KabooView } from '@veroplay/shared';
 import { useEffect, useLayoutEffect, useRef, useState, type RefObject } from 'react';
 import { playSound } from '../../audio';
+import { KABOO, FLIGHT } from '../../components/cards/timing';
 import { CardBack, CardFace } from './KabooCard';
-
-/** How long a card takes to fly from one place to another: slow enough to follow. */
-const FLIGHT_MS = 850;
-/** Cards dealt fly faster: the deal must fit in KABOO_DEAL_MS. */
-const DEAL_FLIGHT_MS = 480;
-/** Pause between two cards dealt. */
-const DEAL_STAGGER = 45;
-/** How long the cards touched by a move stay highlighted. */
-const TOUCH_MS = 2600;
-/**
- * Pause between the end of a turn and the start of the next: the last cards
- * land (a swap takes up to 300 + FLIGHT_MS), then at least a second to see them.
- * The rules add it to the time limit of the turn.
- */
-export const TURN_GAP_MS = KABOO_TURN_GAP_MS;
 
 /** A card moving from one place on the table to another (screen positions). */
 export interface Flight {
@@ -67,7 +53,7 @@ export function useFlights(root: RefObject<HTMLElement | null>, v: KabooView) {
       return (n.matches('.kb-card') ? n : (n.querySelector('.kb-card') ?? n)).getBoundingClientRect();
     };
     const list: Omit<Flight, 'id'>[] = [];
-    const fly = (from: string, to: string, card: KabooCard | null, delay = 0, duration = FLIGHT_MS) => {
+    const fly = (from: string, to: string, card: KabooCard | null, delay = 0, duration: number = KABOO.flightMs) => {
       const a = box(from);
       const b = box(to);
       if (a && b) list.push({ from: a, to: b, card, delay, duration, target: to });
@@ -80,7 +66,7 @@ export function useFlights(root: RefObject<HTMLElement | null>, v: KabooView) {
       const most = Math.max(...v.slots.map((s) => s.length));
       for (let s = 0; s < most; s++) {
         v.slots.forEach((cards, o) => {
-          if (s < cards.length) fly('deck', slotKey(o, s), null, i++ * DEAL_STAGGER, DEAL_FLIGHT_MS);
+          if (s < cards.length) fly('deck', slotKey(o, s), null, i++ * KABOO.dealStaggerMs, KABOO.dealFlightMs);
         });
       }
     } else if (v.last) {
@@ -95,7 +81,7 @@ export function useFlights(root: RefObject<HTMLElement | null>, v: KabooView) {
         case 'swap':
           // The old card goes to the discards, the one in hand takes its place.
           fly(slotKey(l.player, l.slot), 'discard', l.card);
-          fly('held', slotKey(l.player, l.slot), null, 300);
+          fly('held', slotKey(l.player, l.slot), null, KABOO.swapDelayMs);
           touch = { keys: [slotKey(l.player, l.slot)], seat: l.player, peek: false };
           break;
         case 'discard':
@@ -115,7 +101,7 @@ export function useFlights(root: RefObject<HTMLElement | null>, v: KabooView) {
         case 'snap': {
           const key = slotKey(l.player, l.slot);
           if (l.ok) fly(key, 'discard', l.card);
-          else if (l.penalty) fly('deck', slotKey(l.player, v.slots[l.player].length - 1), null, 900);
+          else if (l.penalty) fly('deck', slotKey(l.player, v.slots[l.player].length - 1), null, KABOO.penaltyDelayMs);
           touch = { keys: [key], seat: l.player, peek: false };
           break;
         }
@@ -136,7 +122,7 @@ export function useFlights(root: RefObject<HTMLElement | null>, v: KabooView) {
 
   useEffect(() => {
     if (!touched) return;
-    const timer = setTimeout(() => setTouched(null), TOUCH_MS);
+    const timer = setTimeout(() => setTouched(null), KABOO.touchedHighlightMs);
     return () => clearTimeout(timer);
   }, [touched]);
 
@@ -154,10 +140,13 @@ function Ghost({ flight: f, onDone }: { flight: Flight; onDone: (id: number) => 
     const anim = ref.current!.animate(
       [
         { transform: `translate(${dx}px, ${dy}px) scale(${scale})` },
-        { transform: `translate(${dx / 2}px, ${dy / 2 - 24}px) scale(${(scale + 1) / 2 + 0.08}) rotate(-6deg)`, offset: 0.5 },
+        {
+          transform: `translate(${dx / 2}px, ${dy / 2 - 24}px) scale(${(scale + 1) / 2 + 0.08}) rotate(-6deg)`,
+          offset: 0.5,
+        },
         { transform: 'none' },
       ],
-      { duration: f.duration, delay: f.delay, easing: 'cubic-bezier(0.3, 0.7, 0.3, 1)', fill: 'backwards' },
+      { duration: f.duration, delay: f.delay, easing: FLIGHT.easing, fill: 'backwards' },
     );
     anim.onfinish = () => onDone(f.id);
     // In a background tab animations can stall: never leave a card hidden.

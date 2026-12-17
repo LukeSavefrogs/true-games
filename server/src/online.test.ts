@@ -17,7 +17,10 @@ const source: OnlineSource = {
   usernames: async (ids) => {
     lookups++;
     if (usernamesFail) throw new Error('database down');
-    const accounts = new Map([['anna', 'Anna'], ['bruno', 'Bruno']]);
+    const accounts = new Map([
+      ['anna', 'Anna'],
+      ['bruno', 'Bruno'],
+    ]);
     return new Map(ids.flatMap((id) => (accounts.has(id) ? [[id, accounts.get(id)!] as const] : [])));
   },
 };
@@ -52,7 +55,9 @@ describe('online counts', () => {
 
   it('keeps the totals when the database is down', async () => {
     usernamesFail = true;
-    const body = (await (await (await start(0))()).json()) as { counts: { online: unknown; inGame: { total: number } } };
+    const body = (await (await (await start(0))()).json()) as {
+      counts: { online: unknown; inGame: { total: number } };
+    };
     usernamesFail = false;
     expect(body.counts.online).toEqual({ total: 4, accounts: null, guests: null });
     expect(body.counts.inGame.total).toBe(3);

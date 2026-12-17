@@ -1,5 +1,5 @@
 import { SOLO_BATCH, type SoloResult } from '@veroplay/shared';
-import { socket } from './socket';
+import { connectOnce, socket } from './socket';
 import { getName, getToken } from './storage';
 
 /*
@@ -60,14 +60,14 @@ async function flush() {
       writePending(mine);
       const batch = mine.slice(0, SOLO_BATCH);
       if (batch.length === 0) return;
-      let res;
-      try {
-        res = await socket
-          .timeout(TIMEOUT)
-          .emitWithAck('solo:finished', { results: batch.map(({ token: _, tries: __, ...result }) => result), name: getName() });
-      } catch {
-        return retryLater();
-      }
+      const res = await socket
+        .timeout(TIMEOUT)
+        .emitWithAck('solo:finished', {
+          results: batch.map(({ token: _, tries: __, ...result }) => result),
+          name: getName(),
+        })
+        .catch(() => null);
+      if (!res) return retryLater();
       const ids = new Set(batch.map((g) => g.id));
       if (res.ok) {
         const done = new Set([...res.saved, ...res.refused]);
@@ -95,7 +95,7 @@ export function reportSolo(result: Omit<SoloResult, 'id'>) {
   writePending([...readPending(), { ...result, id: randomId(), token: getToken() }]);
   // A send in progress picks it up in its next batch.
   if (socket.connected) void flush();
-  else socket.connect();
+  else connectOnce();
 }
 
 socket.on('connect', () => void flush());

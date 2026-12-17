@@ -16,7 +16,14 @@ function BriscolaOnlineGame({ view, room, me, sendMove }: OnlineGameProps & { vi
   const canPlay = !view.over && me !== null && view.players[view.turn] === me;
   return (
     <div className="game-area bc-area">
-      <BriscolaTable view={view} name={name} you={me} canPlay={canPlay} onPlay={(card) => sendMove({ card })} paused={summary.open} />
+      <BriscolaTable
+        view={view}
+        name={name}
+        you={me}
+        canPlay={canPlay}
+        onPlay={(card) => sendMove({ card })}
+        paused={summary.open}
+      />
       {summary.open && <BriscolaMatchDialog view={view} name={name} you={me} onClose={summary.close} />}
     </div>
   );
