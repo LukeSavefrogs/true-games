@@ -31,6 +31,7 @@ import {
   REACTION_COOLDOWN_MS,
   type RoomStatus,
   type RoomView,
+  randomItem,
 } from '@veroplay/shared';
 
 const CODE_CHARS = 'ABCDEFGHJKLMNPQRSTUVWXYZ';
@@ -836,7 +837,7 @@ export class Lobby {
   private newCode() {
     let code: string;
     do {
-      code = Array.from({ length: 4 }, () => CODE_CHARS[Math.floor(Math.random() * CODE_CHARS.length)]).join('');
+      code = Array.from({ length: 4 }, () => randomItem(CODE_CHARS)).join('');
     } while (this.rooms.has(code));
     return code;
   }

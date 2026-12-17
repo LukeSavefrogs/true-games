@@ -1,9 +1,10 @@
 import { useEffect, useState } from 'react';
+import { randomInt } from '@veroplay/shared';
 
 /** Duration of the roll animation, the same in every dice game. */
 export const DICE_ROLL_MS = 650;
 
-const randomFaces = (count: number) => Array.from({ length: count }, () => 1 + Math.floor(Math.random() * 6));
+const randomFaces = (count: number) => Array.from({ length: count }, () => 1 + randomInt(6));
 
 /** true while the dice tumble after a new roll (`rolls` grows). */
 export function useRolling(rolls: number) {
