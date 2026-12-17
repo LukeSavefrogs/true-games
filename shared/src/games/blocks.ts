@@ -1,5 +1,5 @@
 /*
- * Blocks: a single-player falling-blocks game, played only on the device.
+ * Block Rain (Pioggia di blocchi): a single-player falling-blocks game, played only on the device.
  * Like Snake it isn't a `TurnBasedGame`: these pure rules run in the
  * client (which owns the clock), and tests cover them.
  */
@@ -37,13 +37,69 @@ export const BLOCKS_PREVIEW = 1;
 
 /** Squares of each piece, as [x, y] in its box (size 4 for I and O, 3 for the others). */
 const SHAPES: Record<BlocksKind, { size: number; cells: [number, number][] }> = {
-  I: { size: 4, cells: [[0, 1], [1, 1], [2, 1], [3, 1]] },
-  O: { size: 4, cells: [[1, 0], [2, 0], [1, 1], [2, 1]] },
-  T: { size: 3, cells: [[1, 0], [0, 1], [1, 1], [2, 1]] },
-  S: { size: 3, cells: [[1, 0], [2, 0], [0, 1], [1, 1]] },
-  Z: { size: 3, cells: [[0, 0], [1, 0], [1, 1], [2, 1]] },
-  J: { size: 3, cells: [[0, 0], [0, 1], [1, 1], [2, 1]] },
-  L: { size: 3, cells: [[2, 0], [0, 1], [1, 1], [2, 1]] },
+  I: {
+    size: 4,
+    cells: [
+      [0, 1],
+      [1, 1],
+      [2, 1],
+      [3, 1],
+    ],
+  },
+  O: {
+    size: 4,
+    cells: [
+      [1, 0],
+      [2, 0],
+      [1, 1],
+      [2, 1],
+    ],
+  },
+  T: {
+    size: 3,
+    cells: [
+      [1, 0],
+      [0, 1],
+      [1, 1],
+      [2, 1],
+    ],
+  },
+  S: {
+    size: 3,
+    cells: [
+      [1, 0],
+      [2, 0],
+      [0, 1],
+      [1, 1],
+    ],
+  },
+  Z: {
+    size: 3,
+    cells: [
+      [0, 0],
+      [1, 0],
+      [1, 1],
+      [2, 1],
+    ],
+  },
+  J: {
+    size: 3,
+    cells: [
+      [0, 0],
+      [0, 1],
+      [1, 1],
+      [2, 1],
+    ],
+  },
+  L: {
+    size: 3,
+    cells: [
+      [2, 0],
+      [0, 1],
+      [1, 1],
+      [2, 1],
+    ],
+  },
 };
 
 /** Squares of a piece turned `rot` quarter turns clockwise, in its box. */
@@ -215,10 +271,7 @@ export function blocksLock(s: BlocksState): BlocksLock {
   const kept = board.filter((_, y) => !cleared.includes(y));
   const nextBoard = [...cleared.map(emptyRow), ...kept];
   const lines = s.lines + cleared.length;
-  const level = Math.min(
-    BLOCKS_MAX_LEVEL,
-    BLOCKS_START_LEVEL[s.start] + Math.floor(lines / BLOCKS_LINES_PER_LEVEL),
-  );
+  const level = Math.min(BLOCKS_MAX_LEVEL, BLOCKS_START_LEVEL[s.start] + Math.floor(lines / BLOCKS_LINES_PER_LEVEL));
   const { kind, queue, seed } = draw(s.queue, s.seed);
   const piece = spawn(kind);
   const state: BlocksState = {

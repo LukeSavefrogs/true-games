@@ -25,7 +25,7 @@ export interface SoloResult {
   level: string | null;
   /** Won (e.g. a Sudoku solved); games that can't be won report false. */
   won: boolean;
-  /** Game-specific score: fruits eaten in Snake, cells found in Sudoku, cards on the foundations in Solitario, the biggest tile in 2048, the moves in the Gioco del 15, the points in Acchiappa la talpa and Blocks. */
+  /** Game-specific score: fruits eaten in Snake, cells found in Sudoku, cards on the foundations in Solitario, the biggest tile in 2048, the moves in the Gioco del 15, the points in Acchiappa la talpa and Pioggia di blocchi. */
   score: number;
   /** Active play time, without pauses. */
   seconds: number;
