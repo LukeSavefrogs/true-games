@@ -109,7 +109,7 @@ export const ADDED_AT: Record<GameId | SoloGameId, string> = {
 };
 
 /** Kinds of games, to browse the catalog by category. */
-export const CATEGORIES = ['cards', 'dice', 'strategy', 'puzzle', 'arcade'] as const;
+export const CATEGORIES = ['cards', 'board', 'dice', 'strategy', 'puzzle', 'words', 'arcade', 'quick'] as const;
 export type GameCategory = (typeof CATEGORIES)[number];
 
 /** The categories of each game of the catalog (the first is its main one). */
@@ -119,26 +119,26 @@ export const CATEGORY: Record<GameId | SoloGameId, readonly [GameCategory, ...Ga
   rubamazzo: ['cards'],
   scartino: ['cards'],
   kaboo: ['cards'],
-  burraco: ['cards'],
-  solitaire: ['cards'],
-  ludo: ['dice'],
-  oca: ['dice'],
+  burraco: ['cards', 'strategy'],
+  solitaire: ['cards', 'puzzle'],
+  ludo: ['board', 'dice'],
+  oca: ['board', 'dice'],
   farkle: ['dice'],
   fivedice: ['dice'],
-  chess: ['strategy'],
-  dama: ['strategy'],
-  tris: ['strategy'],
-  forza4: ['strategy'],
-  battleship: ['strategy'],
-  domino: ['strategy'],
+  chess: ['board', 'strategy'],
+  dama: ['board', 'strategy'],
+  tris: ['board', 'strategy', 'quick'],
+  forza4: ['board', 'strategy', 'quick'],
+  battleship: ['board', 'strategy'],
+  domino: ['board', 'strategy'],
   sudoku: ['puzzle'],
-  '2048': ['puzzle'],
+  '2048': ['puzzle', 'arcade'],
   fifteen: ['puzzle'],
-  memory: ['puzzle', 'cards'],
-  hangman: ['puzzle'],
+  memory: ['puzzle', 'arcade', 'quick'],
+  hangman: ['words', 'quick'],
   snake: ['arcade'],
-  airhockey: ['arcade'],
-  rps: ['arcade'],
+  airhockey: ['arcade', 'quick'],
+  rps: ['quick'],
 };
 
 /**
