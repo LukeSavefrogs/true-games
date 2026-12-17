@@ -113,13 +113,16 @@ function ChessGame({ vsCpu, options, level, onChange }: GameProps) {
     if (!vsCpu || current !== 'cpu') return;
     let stale = false;
     if (stockfishLoading()) setPreparing(true);
-    const timer = setTimeout(() => {
-      void stockfishMove(state.fen, level).then(({ random, ...move }) => {
-        if (stale) return;
-        setWeak(!!random);
-        apply(move, 'cpu');
-      });
-    }, varyCpuPause(CHESS.cpuPauseMs));
+    const timer = setTimeout(
+      () => {
+        void stockfishMove(state.fen, level).then(({ random, ...move }) => {
+          if (stale) return;
+          setWeak(!!random);
+          apply(move, 'cpu');
+        });
+      },
+      state.clocks ? CHESS.cpuPauseWithClockMs : varyCpuPause(CHESS.cpuPauseMs),
+    );
     return () => {
       stale = true;
       clearTimeout(timer);

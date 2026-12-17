@@ -45,6 +45,8 @@ export const MEMORY = {
 export const CHESS = {
   /** Pause before asking Stockfish, which then thinks 0.15–0.9 s by level. */
   cpuPauseMs: 1000,
+  /** With clocks the pause uses up the computer's own time, so it stays short (Bullet is 1 minute). */
+  cpuPauseWithClockMs: 300,
 } as const;
 
 /**
@@ -65,8 +67,11 @@ export const CPU_PAUSE_LONGER_PERCENT = parseNonNegative(import.meta.env.VITE_CP
 /**
  * A computer's pause, varied at random between `CPU_PAUSE_SHORTER_PERCENT`
  * shorter and `CPU_PAUSE_LONGER_PERCENT` longer, so it doesn't move like a
- * clock. Only for the computer's thinking: the time animations need is added
- * outside, so it never moves before the last move can be seen.
+ * clock. Only for the computer's thinking: where a game knows how long its
+ * animations take (card flights, dice, Dama replays) it adds that time
+ * outside. Elsewhere the whole pause varies, so a very high
+ * `CPU_PAUSE_SHORTER_PERCENT` can let the computer move before the last move
+ * has landed.
  */
 export function varyCpuPause(
   ms: number,
