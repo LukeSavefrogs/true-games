@@ -9,6 +9,13 @@ e questo progetto segue il [Versionamento Semantico](https://semver.org/lang/it/
 
 ## [Unreleased]
 
+### Modificato
+
+- **Pagina del gioco**: una grande copertina con il titolo, poi i modi di
+  giocare in due linguette, **Online** e **Offline** (ricordate), e sotto i
+  tuoi record per ogni livello, vittorie, pareggi e sconfitte online con le
+  ultime partite, e le missioni del gioco con il loro avanzamento.
+
 ## [0.8.0] - 2026-12-17
 
 ### Aggiunto

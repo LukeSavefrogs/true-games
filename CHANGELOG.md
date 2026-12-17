@@ -9,6 +9,13 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Changed
+
+- **Game page**: a big cover with the title, then the ways to play in two
+  tabs, **Online** and **Offline** (remembered), and below them your records
+  for each level, your online wins, draws and losses with the last games, and
+  the game's missions with their progress.
+
 ## [0.8.0] - 2026-12-17
 
 ### Added

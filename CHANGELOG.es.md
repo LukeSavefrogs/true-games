@@ -9,6 +9,13 @@ y este proyecto sigue el [Versionado Semántico](https://semver.org/lang/es/spec
 
 ## [Unreleased]
 
+### Cambiado
+
+- **Página del juego**: una gran portada con el título, luego las formas de
+  jugar en dos pestañas, **Online** y **Sin conexión** (se recuerdan), y debajo
+  tus récords por nivel, tus victorias, empates y derrotas online con las
+  últimas partidas, y las misiones del juego con su progreso.
+
 ## [0.8.0] - 2026-12-17
 
 ### Añadido
