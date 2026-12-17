@@ -58,7 +58,7 @@ export const getGame = (id: GameId) => games[id] as unknown as TurnBasedGame<unk
  * Single-player games, played only on the device (e.g. Snake): they have no
  * rooms, results or points, so they aren't in `games`.
  */
-export const SOLO_GAMES = ['snake', '2048', 'fifteen'] as const;
+export const SOLO_GAMES = ['snake', '2048', 'fifteen', 'mole'] as const;
 export type SoloGameId = (typeof SOLO_GAMES)[number];
 
 /**
@@ -106,6 +106,8 @@ export const ADDED_AT: Record<GameId | SoloGameId, string> = {
   oca: '2026-12-15T14:52:34+01:00',
   fifteen: '2026-12-15T19:05:52+01:00',
   fivedice: '2026-12-16T14:16:52+01:00',
+  // Placeholder: set to the merge time right before merging.
+  mole: '2026-12-17T23:59:00+01:00',
 };
 
 /** Kinds of games, to browse the catalog by category. */
@@ -137,6 +139,7 @@ export const CATEGORY: Record<GameId | SoloGameId, readonly [GameCategory, ...Ga
   memory: ['puzzle', 'arcade', 'quick'],
   hangman: ['words', 'quick'],
   snake: ['arcade'],
+  mole: ['arcade', 'quick'],
   airhockey: ['arcade', 'quick'],
   rps: ['quick'],
 };

@@ -192,6 +192,21 @@ export const SOLO_MISSIONS: Record<SoloResultGameId, readonly { id: string; goal
     { id: 'moves-80', goal: { kind: 'soloFewest', gameId: 'fifteen', count: 80 }, reward: 120 },
     { id: 'time-60', goal: { kind: 'soloPlaytime', gameId: 'fifteen', minutes: 60 }, reward: 30 },
   ],
+  // The score is the points of a game; "lives" is a mode apart, Easy to Hard last a minute.
+  mole: [
+    { id: 'games-10', goal: { kind: 'soloGames', gameId: 'mole', count: 10 }, reward: 10 },
+    { id: 'games-100', goal: { kind: 'soloGames', gameId: 'mole', count: 100 }, reward: 50 },
+    { id: 'time-30', goal: { kind: 'soloPlaytime', gameId: 'mole', minutes: 30 }, reward: 30 },
+    { id: 'time-120', goal: { kind: 'soloPlaytime', gameId: 'mole', minutes: 120 }, reward: 80 },
+    { id: 'points-1000', goal: { kind: 'soloScore', gameId: 'mole', count: 1000 }, reward: 20 },
+    { id: 'points-5000', goal: { kind: 'soloScore', gameId: 'mole', count: 5000 }, reward: 50 },
+    { id: 'points-20000', goal: { kind: 'soloScore', gameId: 'mole', count: 20000 }, reward: 150 },
+    { id: 'best-100', goal: { kind: 'soloBest', gameId: 'mole', count: 100 }, reward: 20 },
+    { id: 'best-200', goal: { kind: 'soloBest', gameId: 'mole', count: 200 }, reward: 60 },
+    { id: 'lives-100', goal: { kind: 'soloBest', gameId: 'mole', count: 100, level: 'lives' }, reward: 50 },
+    { id: 'hard-200', goal: { kind: 'soloBest', gameId: 'mole', count: 200, level: 'hard' }, reward: 100 },
+    { id: 'medium-games-20', goal: { kind: 'soloGames', gameId: 'mole', count: 20, minLevel: 'medium' }, reward: 30 },
+  ],
 };
 
 const mission = (id: string, category: MissionCategory, goal: Goal, reward: number): MissionDef => ({
