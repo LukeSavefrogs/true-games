@@ -263,7 +263,7 @@ function SnakeGame({ speed, record: initialRecord, controls, skin, onControls, o
       } else if (dir !== s.dir && snakeCanTurn(s.dir, dir)) {
         // Late in a step it looks almost in the next cell: the turning
         // step starts now, instead of at the next beat of the clock.
-        stepNowRef.current(dir, elapsed);
+        stepNowRef.current(dir, Math.min(elapsed, stepMsRef.current));
         return;
       }
     }
@@ -329,6 +329,8 @@ function SnakeGame({ speed, record: initialRecord, controls, skin, onControls, o
   const tick = () => {
     // Stands still while the rules are open or the tab is hidden.
     if (document.hidden || dialogOpen()) {
+      // A turn right after the pause waits for the clock: the pause isn't play time.
+      lastStep.current = null;
       clock.current = setTimeout(() => tickRef.current(), stepMsRef.current);
       return;
     }
