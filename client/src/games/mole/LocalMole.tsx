@@ -22,6 +22,9 @@ import { tr } from '../../i18n';
 import { reportSolo } from '../../net/solo';
 import { formatClock } from '../soloRecords';
 import { MoleBoard, type MoleFloat } from './MoleBoard';
+import type { LocalMode } from '..';
+import { dialogOpen, KEY_HOLES } from './keys';
+import { LocalDuel } from './LocalDuel';
 import { Legend } from './Legend';
 import './mole.css';
 
@@ -49,9 +52,6 @@ const LEVEL_HINTS: Record<MoleLevel, MessageDescriptor> = {
   hard: msg`60 secondi. Le talpe spariscono in un attimo, fino a 3 alla volta.`,
 };
 
-/** A modal (e.g. the rules) is open over the game. */
-const dialogOpen = () => document.querySelector('dialog[open]') !== null;
-
 function readBest(): Partial<Record<MoleLevel, number>> {
   try {
     const v = JSON.parse(localStorage.getItem(BEST_KEY) ?? '{}');
@@ -66,29 +66,11 @@ function readChoice(): MoleLevel {
   return v === 'lives' || v === 'easy' || v === 'medium' || v === 'hard' ? v : 'medium';
 }
 
-/** Keys 1–9 hit the holes as on a numeric keypad (7 8 9 on top). */
-const KEY_HOLES: Record<string, number> = {
-  Numpad7: 0,
-  Numpad8: 1,
-  Numpad9: 2,
-  Numpad4: 3,
-  Numpad5: 4,
-  Numpad6: 5,
-  Numpad1: 6,
-  Numpad2: 7,
-  Numpad3: 8,
-  Digit7: 0,
-  Digit8: 1,
-  Digit9: 2,
-  Digit4: 3,
-  Digit5: 4,
-  Digit6: 5,
-  Digit1: 6,
-  Digit2: 7,
-  Digit3: 8,
-};
+export function LocalMole({ mode }: { mode: LocalMode }) {
+  return mode === 'local' ? <LocalDuel /> : <SoloMole />;
+}
 
-export function LocalMole() {
+function SoloMole() {
   const [level, setLevel] = useState<MoleLevel>(readChoice);
   const [lastTimed, setLastTimed] = useState<Difficulty>(level === 'lives' ? 'medium' : level);
   const [playing, setPlaying] = useState(false);

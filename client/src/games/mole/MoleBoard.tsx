@@ -1,7 +1,16 @@
 import { t } from '@lingui/core/macro';
-import type { MoleCritter, MoleKind } from '@veroplay/shared';
+import type { MoleKind } from '@veroplay/shared';
 import { useId, useRef } from 'react';
 import { Critter, Paws } from './MoleCritter';
+
+/** Who is out of a hole, as far as drawing it goes. */
+export interface ShownCritter {
+  kind: MoleKind;
+  dizzy: boolean;
+  hits: number;
+  /** Online: who whacked it (index of the player), drawn as a ring of their color. */
+  by?: number | null;
+}
 
 /** Points floating up from a hole for a moment after a hit. */
 export interface MoleFloat {
@@ -9,10 +18,12 @@ export interface MoleFloat {
   hole: number;
   text: string;
   bad: boolean;
+  /** Online: the player who scored them, in their color. */
+  seat?: number;
 }
 
 interface Props {
-  holes: readonly (MoleCritter | null)[];
+  holes: readonly (ShownCritter | null)[];
   floats: readonly MoleFloat[];
   onWhack: (hole: number) => void;
   /** Tapping does nothing (the game is over). */
@@ -50,13 +61,13 @@ function Hole({
   onWhack,
 }: {
   index: number;
-  critter: MoleCritter | null;
+  critter: ShownCritter | null;
   floats: readonly MoleFloat[];
   onWhack: (hole: number) => void;
 }) {
   const clip = useId();
   // The last one out stays drawn while it sinks back into the hole.
-  const last = useRef<MoleCritter | null>(null);
+  const last = useRef<ShownCritter | null>(null);
   if (critter) last.current = critter;
   const shown = critter ?? last.current;
   const up = critter !== null;
@@ -81,6 +92,9 @@ function Hole({
             <ellipse cx="50" cy="80" rx="34" ry="11" />
           </clipPath>
         </defs>
+        {up && critter.by != null && (
+          <ellipse cx="50" cy="82" rx="46" ry="16.5" className={`mole-ring s${critter.by}`} />
+        )}
         <ellipse cx="50" cy="84" rx="44" ry="15" className="mole-mound-dark" />
         <ellipse cx="50" cy="81" rx="42" ry="13.5" className="mole-mound" />
         <ellipse cx="50" cy="80" rx="34" ry="11" fill="#3b2a22" />
@@ -103,7 +117,11 @@ function Hole({
       {floats
         .filter((f) => f.hole === index)
         .map((f) => (
-          <span key={f.id} className={f.bad ? 'mole-float bad' : 'mole-float'} aria-hidden>
+          <span
+            key={f.id}
+            className={`mole-float${f.bad ? ' bad' : ''}${f.seat === undefined ? '' : ` s${f.seat}`}`}
+            aria-hidden
+          >
             {f.text}
           </span>
         ))}

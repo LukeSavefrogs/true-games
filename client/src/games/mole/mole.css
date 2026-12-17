@@ -285,3 +285,143 @@
   flex-direction: column;
   align-items: center;
 }
+
+/* Online: each player's color (as in the other duels: aqua and rose). */
+:root {
+  --mole-s0: var(--x);
+  --mole-s1: var(--o);
+}
+.mole-ring {
+  fill: none;
+  stroke-width: 5;
+  stroke: var(--mole-s0);
+}
+.mole-ring.s1 {
+  stroke: var(--mole-s1);
+}
+.mole-float.s0 {
+  color: var(--mole-s0);
+}
+.mole-float.s1 {
+  color: var(--mole-s1);
+}
+.mole-float.bad.s0,
+.mole-float.bad.s1 {
+  color: var(--bad);
+}
+
+.mole-duel-players {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0.5rem;
+  width: 100%;
+}
+.mole-duel-player {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.4rem;
+  min-width: 0;
+  padding: 0.45rem 0.7rem;
+  border: 1px solid var(--line);
+  border-left: 4px solid var(--mole-s0);
+  border-radius: 12px;
+  background: var(--card);
+}
+.mole-duel-player.s1 {
+  border-left-color: var(--mole-s1);
+}
+.mole-duel-name {
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+  font-weight: 700;
+}
+.mole-duel-score {
+  font-variant-numeric: tabular-nums;
+  font-size: 1.15rem;
+  font-weight: 800;
+}
+.mole-duel-score small {
+  margin-left: 0.25rem;
+  font-size: 0.75rem;
+  font-weight: 700;
+  color: var(--accent);
+}
+
+/* "3, 2, 1" before the first mole. */
+.mole-countdown {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  border-radius: 20px;
+  background: color-mix(in srgb, var(--bg) 35%, transparent);
+  pointer-events: none;
+}
+.mole-countdown b {
+  font-size: clamp(3rem, 18vw, 5.5rem);
+  color: var(--text);
+  text-shadow: 0 2px 0 var(--card);
+}
+
+/* 1 vs 1 on one device: a meadow each. On a phone they're stacked and the
+   top one is turned round, to face the player across the table; on wider
+   screens they sit side by side. */
+.mole-local {
+  width: min(100%, 900px);
+}
+.mole-local-bar {
+  align-items: center;
+}
+.mole-local-bar .btn {
+  margin-left: auto;
+  padding: 0.45rem 0.7rem;
+}
+.mole-local-fields {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.7rem;
+}
+.mole-local-field {
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+  /* Both meadows fit on screen without scrolling. */
+  width: min(100%, calc((100dvh - 15rem) / 2 - 2.6rem));
+  min-width: 220px;
+}
+.mole-local-field.s1 {
+  rotate: 180deg;
+}
+.mole-local-field .mole-meadow {
+  gap: 1%;
+  padding: 3%;
+}
+.mole-local-combo {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.15rem;
+  margin-left: auto;
+  font-size: 0.85rem;
+  font-weight: 700;
+  color: var(--muted);
+  opacity: 0.55;
+}
+.mole-local-combo.on {
+  color: var(--accent);
+  opacity: 1;
+}
+@media (min-width: 760px) {
+  .mole-local-fields {
+    flex-direction: row-reverse;
+    align-items: flex-start;
+  }
+  .mole-local-field {
+    width: calc(50% - 0.35rem);
+  }
+  .mole-local-field.s1 {
+    rotate: none;
+  }
+}

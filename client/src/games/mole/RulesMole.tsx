@@ -44,10 +44,18 @@ export function RulesMole() {
               </Trans>
             </li>
           </ul>
+          <p>{t`In due si gioca 60 secondi, con la difficoltà scelta:`}</p>
+          <ul>
+            <li>{t`Online: un solo prato per entrambi. Ogni talpa va a chi la colpisce per primo, e i punti compaiono nel suo colore.`}</li>
+            <li>{t`Sullo stesso dispositivo: un prato a testa, con le stesse talpe. Sul telefono i prati sono uno sopra l'altro e quello in alto è girato, per giocare uno di fronte all'altro.`}</li>
+          </ul>
         </>
       }
       win={
-        <p>{t`Non si vince né si perde: conta il punteggio. Il migliore di ogni modalità e difficoltà resta salvato su questo dispositivo come record. È un gioco per un giocatore: le partite non danno punti in classifica, che si guadagnano solo con le missioni.`}</p>
+        <>
+          <p>{t`In due vince chi ha più punti allo scadere del minuto; a pari punti è pareggio.`}</p>
+          <p>{t`Da soli non si vince né si perde: conta il punteggio. Il migliore di ogni modalità e difficoltà resta salvato su questo dispositivo come record. Le partite da soli non danno punti in classifica, che si guadagnano solo con le missioni.`}</p>
+        </>
       }
     />
   );
