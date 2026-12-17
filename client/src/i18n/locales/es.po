@@ -4967,6 +4967,7 @@ msgid "punti"
 msgstr "puntos"
 
 #: src/games/burraco/BurracoTable.tsx
+#: src/games/habanero/HabaneroTable.tsx
 msgid "Hai pescato"
 msgstr "Has robado"
 
@@ -6764,6 +6765,10 @@ msgstr "No tienes cartas en la mano"
 #: src/games/habanero/HabaneroTable.tsx
 msgid "Tocca una carta per leggerla, trascinala sul tavolo per giocarla"
 msgstr "Toca una carta para leerla, arrástrala a la mesa para jugarla"
+
+#: src/games/habanero/HabaneroTable.tsx
+msgid "Hai rubato"
+msgstr "Te has llevado"
 
 #: src/games/habanero/HabaneroTable.tsx
 msgid "Il latte ti salva!"

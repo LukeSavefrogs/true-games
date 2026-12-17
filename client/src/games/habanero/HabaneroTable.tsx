@@ -5,15 +5,17 @@ import {
   habaneroTargets,
   isHabaneroAction,
   HABANERO_SPUTA_MS,
+  type HabaneroCard,
   type HabaneroEvent,
   type HabaneroMove,
   type HabaneroView,
   type PlayerId,
 } from '@veroplay/shared';
-import { HABANERO } from '../../components/cards/timing';
+import { FLIGHT, HABANERO } from '../../components/cards/timing';
 import { useTurnGap } from '../../components/cards/useTurnGap';
 import { ArrowLeft, ArrowRight, Check, Eye, Flame, Hand, PartyPopper, Shuffle, Skull, Timer, X } from 'lucide-react';
-import { useEffect, useRef, useState, type ReactNode } from 'react';
+import { useEffect, useLayoutEffect, useRef, useState, type ReactNode } from 'react';
+import { CardMotion, type ExtraFlight } from '../../components/cards/CardMotion';
 import { playSound } from '../../audio';
 import { TurnBanner } from '../../components/TurnBanner';
 import { useCountdown } from '../../components/TimerChip';
@@ -24,8 +26,6 @@ import { useCardDrag } from './drag';
 /** Color of each seat at the table. */
 const SEAT_COLORS = ['var(--x)', 'var(--o)', 'var(--ok)', 'var(--gold)'];
 export const seatColor = (i: number) => SEAT_COLORS[i % SEAT_COLORS.length];
-
-/** How long the big Habanero card stays on screen when one is drawn. */
 
 interface Props {
   view: HabaneroView;
@@ -41,6 +41,13 @@ interface Props {
 
 /** Where a card of the hand can be dropped: on the table, or on an opponent (Ruba ingrediente). */
 type HandTarget = { kind: 'table' } | { kind: 'seat'; seat: number };
+
+/** A card you drew or stole, shown big in the middle for a moment. */
+interface Reveal {
+  card: HabaneroCard;
+  stolen: boolean;
+  seq: number;
+}
 
 interface Shout {
   seq: number;
@@ -116,6 +123,49 @@ export function HabaneroTable({ view: v, name, canAct, you, onMove, tick }: Prop
     const timer = setTimeout(() => setShout(null), HABANERO.shoutMs);
     return () => clearTimeout(timer);
   }, [shout]);
+
+  // The card you drew (or stole) is shown big in the middle for a moment, then it flies into the hand.
+  const [reveal, setReveal] = useState<Reveal | null>(null);
+  const revealRef = useRef<HTMLDivElement>(null);
+  const handRef = useRef<HTMLDivElement>(null);
+  // A layout effect: the card must not show in the hand for a frame before the reveal.
+  useLayoutEffect(() => {
+    let found: Reveal | null = null;
+    for (const e of v.events) {
+      if (e.kind === 'draw' && e.player === me && e.card && e.card.kind !== 'habanero')
+        found = { card: e.card, stolen: false, seq: v.seq };
+      if (e.kind === 'steal' && e.player === me && e.card) found = { card: e.card, stolen: true, seq: v.seq };
+    }
+    // Any other move ends the reveal at once, so the card is never held back.
+    if (found && v.hand.some((c) => c.id === found.card.id)) setReveal(found);
+    else setReveal(null);
+  }, [v.seq]);
+  useEffect(() => {
+    if (!reveal) return;
+    let done = false;
+    const finish = () => {
+      if (done) return;
+      done = true;
+      const from = revealRef.current?.querySelector('.hb-card')?.getBoundingClientRect();
+      const to = handRef.current?.querySelector<HTMLElement>(`[data-card="${reveal.card.id}"]`);
+      setReveal(null);
+      if (!from || !to || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+      const r = to.getBoundingClientRect();
+      const dx = from.left + from.width / 2 - (r.left + r.width / 2);
+      const dy = from.top + from.height / 2 - (r.top + r.height / 2);
+      to.animate([{ transform: `translate(${dx}px, ${dy}px) scale(${from.width / r.width})` }, { transform: 'none' }], {
+        duration: HABANERO.revealToHandMs,
+        easing: FLIGHT.easing,
+      });
+    };
+    const timer = setTimeout(finish, HABANERO.drawnCardRevealMs);
+    // The first touch anywhere sends the card to the hand.
+    addEventListener('pointerdown', finish, { capture: true });
+    return () => {
+      clearTimeout(timer);
+      removeEventListener('pointerdown', finish, { capture: true });
+    };
+  }, [reveal]);
 
   // The card chosen goes away once played (or stolen).
   useEffect(() => {
@@ -352,13 +402,48 @@ export function HabaneroTable({ view: v, name, canAct, you, onMove, tick }: Prop
     setSelected(null);
   }
 
+  // Card flights: cards come from the seat (or the deck) they were taken from, and go to the seat that took them.
+  const seatSpot = (seat: number) => `seat-${seat}`;
+  const inHand = (key: string) => v.hand.some((c) => String(c.id) === key);
+  const flyFrom = (key: string) => {
+    for (const e of v.events) {
+      // A card the others played lands on the discards from their seat (yours fly from your hand by themselves).
+      if (e.kind === 'play' && String(e.card.id) === key && e.player !== me) return seatSpot(e.player);
+    }
+    // Your cards drawn or stolen are shown in the middle first (reveal), then fly in by themselves.
+    if (!inHand(key) && top && String(top.id) === key) {
+      const milk = v.events.find((e) => e.kind === 'milk');
+      if (milk && milk.player !== me) return seatSpot(milk.player);
+    }
+    return null;
+  };
+  // Your cards stolen by someone fly to their seat.
+  const flyTo = () => {
+    const steal = v.events.find((e) => e.kind === 'steal' && e.target === me);
+    return steal ? seatSpot(steal.player) : null;
+  };
+  const flights = (): ExtraFlight[] => {
+    const back = '[data-spot="deck"] .hb-card';
+    const out: ExtraFlight[] = [];
+    for (const e of v.events) {
+      if (e.kind === 'draw' && e.player !== me && e.card?.kind !== 'habanero')
+        out.push({ like: back, from: 'deck', to: seatSpot(e.player) });
+      if (e.kind === 'steal' && e.player !== me && e.target !== me)
+        out.push({ like: back, from: seatSpot(e.target), to: seatSpot(e.player) });
+      // The Habanero goes back into the deck, face down.
+      if (e.kind === 'insert') out.push({ like: back, from: seatSpot(e.player), to: 'deck' });
+    }
+    return out;
+  };
+
   return (
-    <div className="hb-root">
+    <CardMotion className="hb-root" trigger={v.seq} reset={me} from={flyFrom} to={flyTo} extra={flights}>
       <div className="hb-seats">
         {v.players.map((id, i) => (
           <span
             key={id}
             data-seat={i}
+            data-spot={seatSpot(i)}
             className={`hb-seat ${i === v.turn && v.phase !== 'over' ? 'active' : ''} ${v.alive[i] ? '' : 'out'} ${v.winner === i ? 'won' : ''} ${handDrag.drag?.target?.kind === 'seat' && handDrag.drag.target.seat === i ? 'drop' : ''} ${droppable && dragged?.kind === 'ruba' && targets.includes(i) ? 'can-drop' : ''}`}
             style={{ ['--seat' as string]: seatColor(i) }}
           >
@@ -399,7 +484,11 @@ export function HabaneroTable({ view: v, name, canAct, you, onMove, tick }: Prop
             onClick={() => onMove({ type: 'draw' })}
             aria-label={plural(v.deckCount, { one: `Pesca dal mazzo (# carta)`, other: `Pesca dal mazzo (# carte)` })}
           >
-            <span className="hb-stack" style={{ ['--depth' as string]: Math.min(6, Math.ceil(v.deckCount / 5)) }}>
+            <span
+              className="hb-stack"
+              data-spot="deck"
+              style={{ ['--depth' as string]: Math.min(6, Math.ceil(v.deckCount / 5)) }}
+            >
               <CardBack />
             </span>
             <span className="hb-label">
@@ -410,9 +499,13 @@ export function HabaneroTable({ view: v, name, canAct, you, onMove, tick }: Prop
             </span>
           </button>
 
-          <div className={`hb-pile hb-discard ${v.phase === 'pending' ? 'pending' : ''}`}>
+          <div
+            className={`hb-pile hb-discard ${v.phase === 'pending' ? 'pending' : ''}`}
+            data-spot="discard"
+            data-zone="discard"
+          >
             {top ? (
-              <CardFace key={top.id} kind={top.kind} compact className="hb-landed" />
+              <CardFace key={top.id} card={top.id} kind={top.kind} compact className="hb-landed" />
             ) : (
               <span className="hb-card hb-empty" />
             )}
@@ -606,14 +699,14 @@ export function HabaneroTable({ view: v, name, canAct, you, onMove, tick }: Prop
       )}
 
       {me >= 0 && v.alive[me] && (
-        <div className="hb-hand" role="group" aria-label={t`Le tue carte`}>
+        <div ref={handRef} className="hb-hand" role="group" aria-label={t`Le tue carte`} data-zone="hand">
           {v.hand.map((c) => (
             <button
               key={c.id}
               type="button"
               data-card={c.id}
               onPointerDown={(e) => handDrag.start(e, c.id)}
-              className={`hb-slot ${handDrag.drag?.id === c.id ? 'dragging' : ''} ${selected === c.id ? 'picked' : ''} ${playing && isHabaneroAction(c.kind) ? 'playable' : ''} ${canSputa && c.kind === 'sputa' ? 'playable' : ''}`}
+              className={`hb-slot ${handDrag.drag?.id === c.id ? 'dragging' : ''} ${selected === c.id ? 'picked' : ''} ${playing && isHabaneroAction(c.kind) ? 'playable' : ''} ${canSputa && c.kind === 'sputa' ? 'playable' : ''} ${reveal?.card.id === c.id ? 'arriving' : ''}`}
               onClick={() => !handDrag.justDragged() && setSelected(selected === c.id ? null : c.id)}
               aria-label={cardName(c.kind)}
             >
@@ -635,6 +728,13 @@ export function HabaneroTable({ view: v, name, canAct, you, onMove, tick }: Prop
       {arrangeDrag.drag && order3[arrangeDrag.drag.id] && (
         <div className="hb-ghost" style={{ left: arrangeDrag.drag.x, top: arrangeDrag.drag.y }} aria-hidden>
           <CardFace kind={order3[arrangeDrag.drag.id].kind} compact />
+        </div>
+      )}
+
+      {reveal && (
+        <div ref={revealRef} key={reveal.seq} className="hb-reveal" role="status">
+          <span className="hb-reveal-label">{reveal.stolen ? t`Hai rubato` : t`Hai pescato`}</span>
+          <CardFace kind={reveal.card.kind} />
         </div>
       )}
 
@@ -662,6 +762,6 @@ export function HabaneroTable({ view: v, name, canAct, you, onMove, tick }: Prop
         icon={() => <Flame size={44} />}
         paused={shout !== null}
       />
-    </div>
+    </CardMotion>
   );
 }
