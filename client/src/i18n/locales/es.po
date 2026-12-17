@@ -8140,6 +8140,7 @@ msgid "con"
 msgstr "con"
 
 #: src/games/scopa/ScopaTable.tsx
+#: src/pages/Home.tsx
 msgid "Carte"
 msgstr "Cartas"
 
@@ -9450,6 +9451,22 @@ msgid "Più giocati"
 msgstr "Más jugados"
 
 #: src/pages/Home.tsx
+msgid "Dadi"
+msgstr "Dados"
+
+#: src/pages/Home.tsx
+msgid "Strategia"
+msgstr "Estrategia"
+
+#: src/pages/Home.tsx
+msgid "Rompicapo"
+msgstr "Rompecabezas"
+
+#: src/pages/Home.tsx
+msgid "Arcade"
+msgstr "Arcade"
+
+#: src/pages/Home.tsx
 msgid "A cosa giochiamo?"
 msgstr "¿A qué jugamos?"
 
@@ -9470,6 +9487,10 @@ msgstr "Todos"
 #: src/pages/Home.tsx
 msgid "{n, plural, one {# giocatore} other {# giocatori}}"
 msgstr "{n, plural, one {# jugador} other {# jugadores}}"
+
+#: src/pages/Home.tsx
+msgid "Categoria"
+msgstr "Categoría"
 
 #: src/pages/Home.tsx
 msgid "Nessun gioco trovato."
