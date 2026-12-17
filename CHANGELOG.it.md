@@ -22,6 +22,10 @@ e questo progetto segue il [Versionamento Semantico](https://semver.org/lang/it/
 - **Impiccato**: 100 parole per categoria in ogni lingua, invece di 48,
   così le stesse parole tornano meno spesso.
 
+- **Snake**: le svolte rispondono più in fretta. Uno swipe appena la
+  testa lascia una casella fa girare il serpente da quella casella, dove
+  la vedi ancora, invece che dalla successiva.
+
 ## [0.7.1] - 2026-12-17
 
 ### Corretto

@@ -22,6 +22,10 @@ y este proyecto sigue el [Versionado Semántico](https://semver.org/lang/es/spec
 - **Ahorcado**: 100 palabras por categoría en cada idioma, en lugar de
   48, así las mismas palabras se repiten menos.
 
+- **Snake**: los giros responden más rápido. Un deslizamiento justo
+  cuando la cabeza deja una casilla hace girar la serpiente desde esa
+  casilla, donde todavía la ves, en lugar de desde la siguiente.
+
 ## [0.7.1] - 2026-12-17
 
 ### Corregido
