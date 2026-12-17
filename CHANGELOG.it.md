@@ -9,7 +9,7 @@ e questo progetto segue il [Versionamento Semantico](https://semver.org/lang/it/
 
 ## [Unreleased]
 
-## [0.9.0] - 2026-12-18
+## [0.8.1] - 2026-12-18
 
 ### Aggiunto
 
