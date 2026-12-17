@@ -195,7 +195,7 @@ export function GameMissions({ gameId, name }: { gameId: string; name: string })
     >
       <ul className="gp-missions">
         {mine.slice(0, SHOWN_MISSIONS).map((m) => (
-          <Mission key={m.id} mission={m} />
+          <Mission key={m.id} mission={m} game={name} />
         ))}
       </ul>
     </Section>
@@ -205,8 +205,14 @@ export function GameMissions({ gameId, name }: { gameId: string; name: string })
 const R = 16;
 const C = 2 * Math.PI * R;
 
-function Mission({ mission: m }: { mission: MissionStatus }) {
-  const text = missionText(m.goal);
+/** The mission's text without the "Game: " prefix, already said by the section's title. */
+function ownText(text: string, game: string) {
+  const rest = text.startsWith(`${game}: `) ? text.slice(game.length + 2) : text;
+  return rest.charAt(0).toLocaleUpperCase() + rest.slice(1);
+}
+
+function Mission({ mission: m, game }: { mission: MissionStatus; game: string }) {
+  const text = ownText(missionText(m.goal), game);
   const share = Math.min(1, m.current / m.target);
   const minutes = m.goal.kind === 'playtime' || m.goal.kind === 'soloPlaytime';
   return (
