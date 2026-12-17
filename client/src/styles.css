@@ -549,7 +549,10 @@ h2,
   .account-toggle,
   .theme-toggle,
   .sound-toggle,
-  .reaction-toggle
+  .reaction-toggle,
+  .filter-toggle,
+  .filter-pills button,
+  .link-btn
 ):focus-visible {
   outline: 2px solid var(--accent);
   outline-offset: 2px;
@@ -725,17 +728,20 @@ h2,
 .pill-link:hover {
   border-color: var(--accent);
 }
-/* Search by title and number of players, above the games. */
+/* Search by title, with the "Filtri" button and its panel (players, category). */
 .catalog-filters {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: 0.5rem 0.8rem;
+  position: relative;
   margin: 0 0 0.9rem;
+}
+.filter-row {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
 }
 .catalog-search {
   position: relative;
-  flex: 1 1 14rem;
+  flex: 1 1 auto;
+  min-width: 0;
   display: flex;
   align-items: center;
 }
@@ -750,36 +756,103 @@ h2,
   border-radius: 999px;
   background: var(--card);
 }
-.player-filter {
-  display: flex;
-  align-items: center;
-  gap: 0.4rem;
-  flex: 0 1 auto;
-}
-.player-filter .segmented {
-  margin: 0;
-  flex-wrap: nowrap;
-  padding: 0.2rem;
-}
-.player-filter .segmented button {
+.filter-toggle {
   flex: 0 0 auto;
-  min-width: 2.2rem;
-  padding: 0.35rem 0.6rem;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  padding: 0.5rem 0.8rem;
+  border-radius: 999px;
+  border: 1px solid var(--line);
+  background: var(--card);
+  font-weight: 600;
+}
+.filter-toggle[aria-expanded="true"],
+.filter-toggle.on {
+  border-color: var(--accent);
+}
+.filter-toggle.on {
+  background: color-mix(in srgb, var(--lavender) 35%, var(--card));
+}
+.filter-count {
+  display: inline-grid;
+  place-items: center;
+  min-width: 1.3rem;
+  height: 1.3rem;
+  border-radius: 999px;
+  background: var(--accent);
+  color: var(--on-accent);
+  font-size: 0.75rem;
+}
+/* Opens over the games, like the "Ordina" list. */
+.filter-panel {
+  position: absolute;
+  right: 0;
+  width: min(100%, 26rem);
+  top: calc(100% + 0.4rem);
+  z-index: 30;
+  display: flex;
+  flex-direction: column;
+  gap: 0.55rem;
+  padding: 1rem;
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  box-shadow: 0 12px 32px rgb(45 40 67 / 0.22);
+}
+.filter-panel h2 {
+  margin: 0.2rem 0 0;
+  font-size: 0.8rem;
+  font-family: inherit;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--muted);
+}
+.filter-panel :is(.segmented, .chips) {
+  margin: 0;
+}
+.filter-panel .segmented button {
+  min-width: 0;
+  padding-inline: 0.3rem;
   font-weight: 600;
   text-transform: none;
 }
-@media (max-width: 480px) {
-  .player-filter {
-    flex: 1 1 100%;
-  }
-  .player-filter .segmented {
-    flex: 1;
-  }
-  .player-filter .segmented button {
-    flex: 1;
-    min-width: 0;
-    padding-inline: 0.3rem;
-  }
+.filter-foot {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-top: 0.4rem;
+  padding-top: 0.7rem;
+  border-top: 1px solid var(--line);
+}
+.link-btn {
+  border: none;
+  background: none;
+  padding: 0.3rem 0;
+  color: var(--accent);
+  font-weight: 600;
+}
+.link-btn:disabled {
+  color: var(--muted);
+}
+/* The active filters under the search, removed with a tap. */
+.filter-pills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+  margin-top: 0.5rem;
+}
+.filter-pills button {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+  padding: 0.3rem 0.5rem 0.3rem 0.7rem;
+  border: none;
+  border-radius: 999px;
+  background: var(--lavender);
+  color: var(--ink);
+  font-size: 0.9rem;
+  font-weight: 600;
 }
 .catalog-empty {
   display: flex;
