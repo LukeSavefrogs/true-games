@@ -1,7 +1,7 @@
 ---
 name: changelog
 description: Adds changelog entries to CHANGELOG.md following keepachangelog format. Use when updating the Unreleased section or documenting changes for a release.
-allowed-tools: Read, Edit, Glob, Grep, Bash(git remote get-url:*)
+allowed-tools: Read, Edit, Glob, Grep
 ---
 
 # Add Changelog Entry
@@ -48,12 +48,7 @@ The standard ones of [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), i
   the changelog has entries but no prefixes, do not introduce them.
 - Write the labels of the interface in bold, as the product shows them (**Save draft**), and commands, files, options
   and environment variables as code (`app:check`, `.env`, `DB_HOST`).
-- End with the pull request in parentheses and a full stop, when the change has one:
-  `... ([#123](<repository URL>/pull/123)).`
-  Take the repository URL from existing entries or from `git remote get-url origin`, converted to `https://` and
-  without `.git` or credentials. Do not assume `github.com`: the host may be GitHub Enterprise Server, or another
-  platform with a different path (GitLab uses `/-/merge_requests/123`). Never invent a pull request number.
-- Do not link issues too: they can be found from the pull request.
+- End with a full stop.
 - Write version headings as the file already does. By default they leave out the `v` and have no link definitions at the
   bottom: `## [Unreleased]`, `## [1.0.0-rc1] - 2026-01-31`. If the file does have link definitions
   (`[Unreleased]: https://…/compare/…`), keep them.
@@ -77,15 +72,13 @@ developers who depend on it.
 
 ## Examples
 
-Invented entries, with a placeholder repository URL (✅ and ❌ are not part of the entries):
+Invented entries (✅ and ❌ are not part of them):
 
 ```
 ### Added
 
-✅ - **Settings**: the name of the app can be changed from the General settings, instead of `APP_NAME` in `.env`
-     ([#107](https://github.com/OWNER/REPO/pull/107)).
-✅ - The connection timeout of the database can be set with `DB_TIMEOUT`
-     ([#116](https://github.com/OWNER/REPO/pull/116)).
+✅ - **Settings**: the name of the app can be changed from the General settings, instead of `APP_NAME` in `.env`.
+✅ - The connection timeout of the database can be set with `DB_TIMEOUT`.
 
 ### Changed
 
@@ -93,8 +86,7 @@ Invented entries, with a placeholder repository URL (✅ and ❌ are not part of
 
 ### Fixed
 
-✅ - **Reports**: exporting a report no longer fails when one of its filters is empty
-     ([#114](https://github.com/OWNER/REPO/pull/114)).
+✅ - **Reports**: exporting a report no longer fails when one of its filters is empty.
 ```
 
 Not like this:
@@ -104,7 +96,7 @@ Not like this:
 ❌ - Fixed the export of reports                        (repeats the category verb, and does not say what was wrong)
 ❌ - Bug fixes                                          (too vague)
 ❌ - Refactored `ReportExporter`                        (code, not something a user sees)
-❌ - **Settings**: app name setting (#107)              (the pull request is not a link, and no full stop)
+❌ - **Settings**: app name setting                     (does not say what changed, and no full stop)
 ```
 
 ## Releases
