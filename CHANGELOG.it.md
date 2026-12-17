@@ -9,18 +9,16 @@ e questo progetto segue il [Versionamento Semantico](https://semver.org/lang/it/
 
 ## [Unreleased]
 
+## [0.8.0] - 2026-12-17
+
 ### Aggiunto
 
-- **Acchiappa la talpa**: un nuovo gioco arcade. Tocca le talpe che
-  spuntano dal prato, ma non il coniglio. Da soli (60 secondi o **Tre
-  vite**), oppure 1 contro 1 online su un prato o sullo stesso
-  dispositivo.
-
+- **Acchiappa la talpa**: un nuovo gioco arcade in cui tocchi le talpe,
+  non il coniglio. Da soli (60 secondi o **Tre vite**) o 1 contro 1,
+  online o sullo stesso dispositivo.
 - **Catalogo**: i giochi sono divisi in categorie (carte, tavolo, dadi,
-  strategia, rompicapo, parole, arcade, rapidi), anche più di una per
-  gioco, mostrate anche nella sua pagina. I filtri per giocatori e
-  categoria sono ora nel pannello **Filtri** accanto alla ricerca, e se
-  ne possono scegliere più di uno.
+  rompicapo e altre), e il pannello **Filtri** permette di scegliere più
+  giocatori e categorie.
 
 ### Modificato
 
@@ -29,17 +27,14 @@ e questo progetto segue il [Versionamento Semantico](https://semver.org/lang/it/
   circa un secondo dopo che l'ultima carta è arrivata.
 - **Impiccato**: 100 parole per categoria in ogni lingua, invece di 48,
   così le stesse parole tornano meno spesso.
-
-- **Snake**: le svolte rispondono più in fretta, in circa 60 ms invece
-  che fino a 190 ms.
+- **Snake**: le svolte rispondono più in fretta, in circa 60 ms invece che
+  fino a 190 ms.
 
 ### Corretto
 
 - **Giochi di carte**: il tavolo, i mazzi e la tua mano restano fermi
-  quando cambiano i testi o arrivano le carte, anche in inglese e
-  spagnolo. Le carte che arrivano insieme non si sovrappongono più per
-  un attimo nel modo sbagliato.
-
+  quando cambiano i testi o arrivano le carte, e le carte che arrivano
+  insieme non si sovrappongono più male.
 
 ## [0.7.1] - 2026-12-17
 
