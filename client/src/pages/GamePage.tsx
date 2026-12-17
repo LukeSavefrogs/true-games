@@ -3,12 +3,13 @@ import { Trans } from '@lingui/react/macro';
 import { t, ph, msg } from '@lingui/core/macro';
 import { Bot, Globe, Play, Tv, User, Users, type LucideIcon } from 'lucide-react';
 import { useEffect, useState, type FormEvent } from 'react';
-import { defaultOptions, getGame, POINTS } from '@veroplay/shared';
+import { CATEGORY, defaultOptions, getGame, POINTS } from '@veroplay/shared';
 import { Link, useNavigate, useParams } from 'react-router';
 import { ErrorState, GamesLink } from '../components/ErrorState';
 import { RulesButton } from '../components/RulesButton';
 import GameDie from '~icons/noto/game-die';
 import { findGame } from '../games';
+import { CATEGORY_LABELS } from '../games/categories';
 import { preloadGame } from '../games/lazyGame';
 import { getLang, tError, tr } from '../i18n';
 import { useAccount } from '../net/account';
@@ -85,6 +86,16 @@ export function GamePage() {
           <game.icon size={30} /> {tr(game.name)}
         </h1>
         <p className="muted">{tr(game.tagline)}</p>
+        <ul className="game-categories" aria-label={t`Categorie`}>
+          {CATEGORY[game.id].map((c) => {
+            const { label, icon: Icon } = CATEGORY_LABELS[c];
+            return (
+              <li key={c}>
+                <Icon size={14} aria-hidden /> {tr(label)}
+              </li>
+            );
+          })}
+        </ul>
         <div className="rules-row">
           <RulesButton Rules={game.Rules} title={tr(game.name)} />
         </div>

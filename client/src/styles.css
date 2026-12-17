@@ -620,6 +620,26 @@ h2,
     --art-dim: 0.85;
   }
 }
+/* The game's categories under its tagline, as quiet pills. */
+.game-categories {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+  margin: 0.2rem 0 0.7rem;
+  padding: 0;
+  list-style: none;
+}
+.game-categories li {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+  padding: 0.2rem 0.65rem;
+  border-radius: 999px;
+  background: color-mix(in srgb, var(--lavender) 35%, var(--card));
+  border: 1px solid var(--line);
+  font-size: 0.85rem;
+  font-weight: 600;
+}
 .game-hero {
   display: block;
   width: 100%;

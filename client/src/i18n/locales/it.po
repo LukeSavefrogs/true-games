@@ -4858,6 +4858,39 @@ msgstr "Compagno (computer)"
 msgid "Computer {n}"
 msgstr "Computer {n}"
 
+#: src/games/categories.ts
+#: src/games/scopa/ScopaTable.tsx
+msgid "Carte"
+msgstr "Carte"
+
+#: src/games/categories.ts
+msgid "Tavolo"
+msgstr "Tavolo"
+
+#: src/games/categories.ts
+msgid "Dadi"
+msgstr "Dadi"
+
+#: src/games/categories.ts
+msgid "Strategia"
+msgstr "Strategia"
+
+#: src/games/categories.ts
+msgid "Rompicapo"
+msgstr "Rompicapo"
+
+#: src/games/categories.ts
+msgid "Parole"
+msgstr "Parole"
+
+#: src/games/categories.ts
+msgid "Arcade"
+msgstr "Arcade"
+
+#: src/games/categories.ts
+msgid "Rapidi"
+msgstr "Rapidi"
+
 #: src/games/chess/ChessBoard.tsx
 msgid "Scacchiera"
 msgstr "Scacchiera"
@@ -8179,11 +8212,6 @@ msgid "con"
 msgstr "con"
 
 #: src/games/scopa/ScopaTable.tsx
-#: src/pages/Home.tsx
-msgid "Carte"
-msgstr "Carte"
-
-#: src/games/scopa/ScopaTable.tsx
 msgid "Settebello"
 msgstr "Settebello"
 
@@ -9449,6 +9477,10 @@ msgid "Questo gioco non esiste, o il link è sbagliato."
 msgstr "Questo gioco non esiste, o il link è sbagliato."
 
 #: src/pages/GamePage.tsx
+msgid "Categorie"
+msgstr "Categorie"
+
+#: src/pages/GamePage.tsx
 msgid "Gioca da solo"
 msgstr "Gioca da solo"
 
@@ -9488,34 +9520,6 @@ msgstr "Ordine alfabetico"
 #: src/pages/Home.tsx
 msgid "Più giocati"
 msgstr "Più giocati"
-
-#: src/pages/Home.tsx
-msgid "Tavolo"
-msgstr "Tavolo"
-
-#: src/pages/Home.tsx
-msgid "Dadi"
-msgstr "Dadi"
-
-#: src/pages/Home.tsx
-msgid "Strategia"
-msgstr "Strategia"
-
-#: src/pages/Home.tsx
-msgid "Rompicapo"
-msgstr "Rompicapo"
-
-#: src/pages/Home.tsx
-msgid "Parole"
-msgstr "Parole"
-
-#: src/pages/Home.tsx
-msgid "Arcade"
-msgstr "Arcade"
-
-#: src/pages/Home.tsx
-msgid "Rapidi"
-msgstr "Rapidi"
 
 #: src/pages/Home.tsx
 msgid "A cosa giochiamo?"
