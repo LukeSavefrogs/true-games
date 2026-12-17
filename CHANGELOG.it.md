@@ -22,10 +22,11 @@ e questo progetto segue il [Versionamento Semantico](https://semver.org/lang/it/
 - **Impiccato**: 100 parole per categoria in ogni lingua, invece di 48,
   così le stesse parole tornano meno spesso.
 
-- **Snake**: le svolte rispondono subito. Uno swipe appena la testa
-  lascia una casella fa girare il serpente da quella casella, dove la
-  vedi ancora; più tardi, la svolta parte all'istante invece che al passo
-  successivo. Bastano anche swipe più corti.
+- **Snake**: le svolte rispondono subito, in circa 60 ms invece che fino
+  a circa 190 ms. Uno swipe appena la testa lascia una casella fa girare
+  il serpente da quella casella, dove la vedi ancora; più tardi, la
+  svolta parte all'istante invece che al passo successivo. Bastano anche
+  swipe più corti.
 
 ## [0.7.1] - 2026-12-17
 

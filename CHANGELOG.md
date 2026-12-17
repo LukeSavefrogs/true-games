@@ -22,10 +22,11 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - **Hangman**: 100 words per category in every language, up from 48,
   so the same words come back less often.
 
-- **Snake**: turns respond right away. Swiping just after the head
-  leaves a cell turns the snake from that cell, where you still see it;
-  later on, the turn starts at once instead of at the next step. Shorter
-  swipes are enough, too.
+- **Snake**: turns respond right away, in about 60 ms instead of up to
+  about 190 ms. Swiping just after the head leaves a cell turns the
+  snake from that cell, where you still see it; later on, the turn
+  starts at once instead of at the next step. Shorter swipes are enough,
+  too.
 
 ## [0.7.1] - 2026-12-17
 
