@@ -37,6 +37,21 @@ jobs:
       - run: npm run build -w client
       - run: npm run build -w server
 
+  # A new game's ADDED_AT (or ONLINE_SINCE) must be the merge time: warns,
+  # without failing, when a date added or changed by the pull request is
+  # more than a few hours old. Re-run the job right before merging.
+  stamps:
+    if: github.event_name == 'pull_request'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - run: git fetch --depth=1 origin "$BASE_REF"
+        env:
+          BASE_REF: ${{ github.base_ref }}
+      - run: |
+          git show FETCH_HEAD:shared/src/registry.ts > "$RUNNER_TEMP/base-registry.ts"
+          node scripts/check-stamps.mjs "$RUNNER_TEMP/base-registry.ts" shared/src/registry.ts
+
   # The built app and server in a real browser (tests/e2e/, Playwright).
   e2e:
     runs-on: ubuntu-latest

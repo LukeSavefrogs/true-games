@@ -76,36 +76,36 @@ export const isCatalogGameId = (id: unknown): id is GameId | SoloGameId =>
   isGameId(id) || SOLO_GAMES.includes(id as SoloGameId);
 
 /**
- * When each game reached the platform (merge time, ISO with Rome offset): the
+ * When each game reached the platform (merge time, ISO in UTC): the
  * fallback of the "Più recenti" order, and the day from which daily missions
  * can ask to play it. Set a new game's line right before merging it.
  */
 export const ADDED_AT: Record<GameId | SoloGameId, string> = {
-  tris: '2026-12-12T21:22:00+01:00',
-  ludo: '2026-12-12T21:50:42+01:00',
-  rubamazzo: '2026-12-12T23:13:17+01:00',
-  scopa: '2026-12-12T23:14:20+01:00',
-  briscola: '2026-12-12T23:15:31+01:00',
-  scartino: '2026-12-12T23:16:15+01:00',
-  hangman: '2026-12-13T12:00:00+01:00',
-  rps: '2026-12-13T17:00:00+01:00',
-  kaboo: '2026-12-13T17:30:00+01:00',
-  forza4: '2026-12-13T18:00:00+01:00',
-  memory: '2026-12-14T09:53:47+01:00',
-  battleship: '2026-12-14T09:58:30+01:00',
-  airhockey: '2026-12-14T10:35:05+01:00',
-  snake: '2026-12-14T13:27:31+01:00',
-  sudoku: '2026-12-14T18:15:55+01:00',
-  farkle: '2026-12-14T18:46:58+01:00',
-  solitaire: '2026-12-14T19:17:55+01:00',
-  dama: '2026-12-14T20:19:10+01:00',
-  domino: '2026-12-14T22:59:39+01:00',
-  chess: '2026-12-15T16:40:00+01:00',
-  '2048': '2026-12-15T14:24:36+01:00',
-  burraco: '2026-12-15T20:56:50+01:00',
-  oca: '2026-12-15T14:52:34+01:00',
-  fifteen: '2026-12-15T19:05:52+01:00',
-  fivedice: '2026-12-16T14:16:52+01:00',
+  tris: '2026-12-12T20:22:00Z',
+  ludo: '2026-12-12T20:50:42Z',
+  rubamazzo: '2026-12-12T22:13:17Z',
+  scopa: '2026-12-12T22:14:20Z',
+  briscola: '2026-12-12T22:15:31Z',
+  scartino: '2026-12-12T22:16:15Z',
+  hangman: '2026-12-13T11:00:00Z',
+  rps: '2026-12-13T16:00:00Z',
+  kaboo: '2026-12-13T16:30:00Z',
+  forza4: '2026-12-13T17:00:00Z',
+  memory: '2026-12-14T08:53:47Z',
+  battleship: '2026-12-14T08:58:30Z',
+  airhockey: '2026-12-14T09:35:05Z',
+  snake: '2026-12-14T12:27:31Z',
+  sudoku: '2026-12-14T17:15:55Z',
+  farkle: '2026-12-14T17:46:58Z',
+  solitaire: '2026-12-14T18:17:55Z',
+  dama: '2026-12-14T19:19:10Z',
+  domino: '2026-12-14T21:59:39Z',
+  chess: '2026-12-15T15:40:00Z',
+  '2048': '2026-12-15T13:24:36Z',
+  burraco: '2026-12-15T19:56:50Z',
+  oca: '2026-12-15T13:52:34Z',
+  fifteen: '2026-12-15T18:05:52Z',
+  fivedice: '2026-12-16T13:16:52Z',
 };
 
 /**
@@ -114,7 +114,7 @@ export const ADDED_AT: Record<GameId | SoloGameId, string> = {
  * Set the line right before merging, like ADDED_AT.
  */
 export const ONLINE_SINCE: Partial<Record<GameId, string>> = {
-  sudoku: '2026-12-15T13:01:41+01:00',
+  sudoku: '2026-12-15T12:01:41Z',
 };
 
 /**

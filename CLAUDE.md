@@ -20,7 +20,7 @@
 
 ## Games
 
-- When a PR adds a game, set its `ADDED_AT` in `shared/src/registry.ts` to the current time (ISO, Rome offset, e.g. `2026-12-14T10:35:05+01:00`) in a last commit right before merging it (see `docs/developer/en/adding-a-game.md`)
+- When a PR adds a game, set its `ADDED_AT` in `shared/src/registry.ts` to the current UTC time with `npm run stamp -- <game>` in a last commit right before merging it (see `docs/developer/en/adding-a-game.md`)
 
 ## Language
 

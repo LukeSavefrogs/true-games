@@ -9,7 +9,7 @@
    - las reglas en `Rules`, con las tres secciones de `RulesSections` (Objetivo, Cómo se juega, Cómo se gana).
 4. **Misiones**: añade el juego a `GAME_PACE` en `shared/src/missions.ts` (una prueba lo comprueba).
 5. **Textos y sonidos**: ver [Traducciones](translations.md) y [Sonidos](sounds.md).
-6. **Fecha de alta**: pon `ADDED_AT` en `shared/src/registry.ts` a la hora del merge, en un último commit justo antes del merge. El orden "Más recientes" prefiere la fecha de git y usa `ADDED_AT` solo cuando falta el historial.
+6. **Fecha de alta**: ejecuta `npm run stamp -- <juego>` en un último commit justo antes del merge. Escribe la hora actual (UTC) como `ADDED_AT` del juego en `shared/src/registry.ts`. Un test falla si la fecha está en el futuro, y en las pull requests la CI muestra un aviso (sin fallar) si tiene más de 6 horas. El orden "Más recientes" prefiere la fecha de git y usa `ADDED_AT` solo cuando falta el historial.
 
 Copia un juego existente parecido al tuyo. Línea 4 (`forza4`) es un buen ejemplo pequeño.
 
@@ -38,7 +38,7 @@ Los juegos individuales (Snake, 2048, Gioco del 15) se ejecutan solo en el dispo
 - Sus reglas no son un `TurnBasedGame`. Añádelos a `SOLO_GAMES` (`shared/src/registry.ts`).
 - En `client/src/games/index.ts` pon `solo: true`, con solo el modo local `solo`.
 - Un juego en línea también puede tener un modo individual: añádelo a `SOLO_MODE_GAMES` (p. ej. Sudoku, Solitario Sfida).
-- Cuando un juego individual gana un modo en línea, pon su `ONLINE_SINCE` (`shared/src/registry.ts`) a la hora del merge, como `ADDED_AT`: las misiones diarias usan el modo en línea solo desde entonces.
+- Cuando un juego individual gana un modo en línea, pon su `ONLINE_SINCE` (`shared/src/registry.ts`) a la hora del merge con `npm run stamp -- <juego> --online`: las misiones diarias usan el modo en línea solo desde entonces.
 - Para misiones y récords añade el juego a `SOLO_RULES` (`shared/src/solo.ts`), `SOLO_MISSIONS` (`shared/src/missions.ts`), `SOLO_TEXTS` (`client/src/components/missionRules.ts`) y `client/src/games/soloRecords.ts`. El typecheck falla si falta uno.
 - Un juego que se puede dejar a medias va en `client/src/games/suspended.ts`, para que se cierre cuando el jugador empieza otra partida.
 
