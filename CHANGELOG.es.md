@@ -13,10 +13,9 @@ y este proyecto sigue el [Versionado Semántico](https://semver.org/lang/es/spec
 
 - **Catálogo**: los juegos están divididos en categorías (cartas,
   tablero, dados, estrategia, rompecabezas, palabras, arcade, rápidos),
-  también más de una por juego,
-  que se ven también en su página. Los filtros de jugadores y categoría
-  están ahora en el panel **Filtros** junto a la búsqueda, y se pueden
-  elegir varios.
+  también más de una por juego, que se ven también en su página. Los
+  filtros de jugadores y categoría están ahora en el panel **Filtros**
+  junto a la búsqueda, y se pueden elegir varios.
 
 ### Cambiado
 
