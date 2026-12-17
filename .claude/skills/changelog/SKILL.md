@@ -49,12 +49,15 @@ The standard ones of [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), i
 - Write the labels of the interface in bold, as the product shows them (**Save draft**), and commands, files, options
   and environment variables as code (`app:check`, `.env`, `DB_HOST`).
 - End with a full stop.
-- Write version headings as the file already does. By default they leave out the `v` and have no link definitions at the
-  bottom: `## [Unreleased]`, `## [1.0.0-rc1] - 2026-01-31`. If the file does have link definitions
-  (`[Unreleased]: https://…/compare/…`), keep them.
-- **Never put a link in a version heading**. This is a common mistake, so check the heading after writing it:
-  - DO: `## [1.2.3] - 2026-12-17`
+- Write version headings as the file already does, except for links (see below). By default they leave out the `v`:
+  `## [Unreleased]`, `## [1.0.0-rc1] - 2026-01-31`.
+- **Never turn a version heading into a link**, neither inline nor with a link definition at the bottom of the file,
+  even if older versions have one. This is a common mistake, so check both places after writing the heading:
+  - DO: `## [1.2.3] - 2026-12-17`, with no `[1.2.3]: https://...` anywhere in the file
   - DON'T: `## [1.2.3](https://...) - 2026-12-17`
+  - DON'T: `## [1.2.3] - 2026-12-17`, with `[1.2.3]: https://...` at the bottom
+
+  Leave the definitions of older versions as they are, unless the user asks to remove them.
 
 ## Writing guidelines
 
