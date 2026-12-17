@@ -34,10 +34,20 @@ export const HOME_COLUMN: Cell[][] = [
 ];
 
 /** Top-left corner of each color's 6×6 base. */
-export const BASE_ORIGIN: Cell[] = [[0, 0], [0, 9], [9, 9], [9, 0]];
+export const BASE_ORIGIN: Cell[] = [
+  [0, 0],
+  [0, 9],
+  [9, 9],
+  [9, 0],
+];
 
 /** Center point (home triangle) of each color. */
-const FINISH: [number, number][] = [[7.5, 6.55], [6.55, 7.5], [7.5, 8.45], [8.45, 7.5]];
+const FINISH: [number, number][] = [
+  [7.5, 6.55],
+  [6.55, 7.5],
+  [7.5, 8.45],
+  [8.45, 7.5],
+];
 
 /** Center (in grid units) where a pawn is drawn. */
 export function tokenPoint(color: number, progress: number, index: number): [number, number] {
@@ -50,8 +60,9 @@ export function tokenPoint(color: number, progress: number, index: number): [num
     const off = (index - 1.5) * 0.28;
     return color % 2 === 0 ? [r + off, c] : [r, c + off];
   }
-  const [r, c] = progress <= LUDO_LAST_TRACK
-    ? TRACK[ludoSquare(color, progress)]
-    : HOME_COLUMN[color][progress - LUDO_LAST_TRACK - 1];
+  const [r, c] =
+    progress <= LUDO_LAST_TRACK
+      ? TRACK[ludoSquare(color, progress)]
+      : HOME_COLUMN[color][progress - LUDO_LAST_TRACK - 1];
   return [r + 0.5, c + 0.5];
 }

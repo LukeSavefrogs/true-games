@@ -6,8 +6,9 @@ export const byPresence = (a: { status: Presence; name: string }, b: { status: P
   ORDER[a.status] - ORDER[b.status] || a.name.localeCompare(b.name);
 const ORDER: Record<Presence, number> = { online: 0, playingLocal: 1, playing: 1, offline: 2 };
 
-/** Online, or playing on their device (not in an online room): they can get an invite. */
-export const invitable = (status: Presence) => status === 'online' || status === 'playingLocal';
+/** Online, playing on their device (not in an online room) or reachable by notification: they can get an invite. */
+export const invitable = ({ status, notifiable }: { status: Presence; notifiable?: boolean }) =>
+  status === 'online' || status === 'playingLocal' || (status === 'offline' && !!notifiable);
 
 /** A friend's status: a colored dot and its name. */
 export function PresenceTag({ status }: { status: Presence }) {

@@ -15,6 +15,7 @@ import {
 } from '@veroplay/shared';
 import { useEffect, useMemo, useState } from 'react';
 import type { LocalMode } from '..';
+import { SaveScope, useCountOnce, useSaved } from '../saveLocal';
 import { LocalEnd } from '../../components/EndScreen';
 import { GameOptionsForm } from '../../components/GameOptionsForm';
 import { tr } from '../../i18n';
@@ -34,9 +35,9 @@ export function SolitaireLocal({ mode }: { mode: LocalMode }) {
 }
 
 function SolitaireCpu() {
-  const [options, setOptions] = useState<GameOptions>(() => defaultOptions(SOLITAIRE_OPTIONS));
-  const [level, setLevel] = useState<SolCpuLevel>('medium');
-  const [playing, setPlaying] = useState(false);
+  const [options, setOptions] = useSaved<GameOptions>('options', () => defaultOptions(SOLITAIRE_OPTIONS));
+  const [level, setLevel] = useSaved<SolCpuLevel>('level', 'medium');
+  const [playing, setPlaying] = useSaved('playing', false);
 
   if (!playing) {
     return (
@@ -58,7 +59,11 @@ function SolitaireCpu() {
       </div>
     );
   }
-  return <SolitaireCpuGame options={options} level={level} onChange={() => setPlaying(false)} />;
+  return (
+    <SaveScope name="game">
+      <SolitaireCpuGame options={options} level={level} onChange={() => setPlaying(false)} />
+    </SaveScope>
+  );
 }
 
 interface GameProps {
@@ -68,8 +73,8 @@ interface GameProps {
 }
 
 function SolitaireCpuGame({ options, level, onChange }: GameProps) {
-  const [state, setState] = useState<SolitaireState>(() => solitaireSetup(IDS, options));
-  const [score, setScore] = useState({ win: 0, loss: 0, draw: 0 });
+  const [state, setState] = useSaved<SolitaireState>('state', () => solitaireSetup(IDS, options));
+  const [score, setScore] = useSaved('score', { win: 0, loss: 0, draw: 0 });
   const view = useMemo(() => solitaireView(state, 'tu'), [state]);
   const result = solitaire.result(state);
   const names: Record<string, string> = { tu: t`Tu`, cpu: 'CPU' };
@@ -112,11 +117,10 @@ function SolitaireCpuGame({ options, level, onChange }: GameProps) {
   }, [state.deadline, state.winners]);
 
   // Counts every game once, however it ended (your move, the computer's, the clock).
-  useEffect(() => {
-    if (!result) return;
-    const key = result.winners.length === 0 ? 'draw' : result.winners.includes('tu') ? 'win' : 'loss';
+  useCountOnce(!!result, () => {
+    const key = result!.winners.length === 0 ? 'draw' : result!.winners.includes('tu') ? 'win' : 'loss';
     setScore((s) => ({ ...s, [key]: s[key] + 1 }));
-  }, [state.winners]);
+  });
 
   function rematch() {
     setState(solitaireSetup(IDS, options));

@@ -45,3 +45,13 @@ services:
         sync: false
       - key: MAIL_APP_URL
         sync: false
+      # Push notifications (see docs/developer/en/deploy.md): the VAPID key
+      # pair, made once, and a contact. Previews make temporary keys.
+      - key: PUSH_PUBLIC_KEY
+        sync: false
+        previewValue: ""
+      - key: PUSH_PRIVATE_KEY
+        sync: false
+        previewValue: ""
+      - key: PUSH_SUBJECT
+        sync: false

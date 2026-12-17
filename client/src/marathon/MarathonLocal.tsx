@@ -12,13 +12,14 @@ import {
   type Marathon,
 } from '@veroplay/shared';
 import { ArrowLeft, LayoutGrid, Play, RotateCcw } from 'lucide-react';
-import { useMemo, useState } from 'react';
+import { useEffect, useMemo, useState } from 'react';
 import { Link, useNavigate, useParams } from 'react-router';
 import { OutcomeTitle } from '../components/OutcomeTitle';
 import { RulesButton } from '../components/RulesButton';
 import { SuspendedGuard } from '../components/SuspendedGuard';
 import { ErrorState, GamesLink } from '../components/ErrorState';
 import { findGame, gameList } from '../games';
+import { preloadGame } from '../games/lazyGame';
 import GameDie from '~icons/noto/game-die';
 import { tr } from '../i18n';
 import { useGameOverHere, usePlayingHere } from '../net/localPlay';
@@ -39,7 +40,11 @@ export function MarathonLocal() {
   const n = Number(length);
   if (!isMarathonLength(n)) {
     return (
-      <ErrorState icon={<GameDie />} title={t`Modalità non disponibile`} message={t`Questa modalità di gioco non esiste, o il link è sbagliato.`}>
+      <ErrorState
+        icon={<GameDie />}
+        title={t`Modalità non disponibile`}
+        message={t`Questa modalità di gioco non esiste, o il link è sbagliato.`}
+      >
         <GamesLink />
       </ErrorState>
     );
@@ -64,6 +69,10 @@ function LocalMarathon({ length }: { length: 3 | 5 }) {
   const outcome = marathonOutcome(marathon);
   const next = marathonNext(marathon);
   const nextGame = findGame(next ?? undefined);
+  // Fetch the next game's screens while the players look at the score.
+  useEffect(() => {
+    if (nextGame) preloadGame(nextGame);
+  }, [nextGame]);
   const picker = marathonPicker(marathon, IDS);
 
   // Who starts alternates from game to game, as online.
@@ -80,7 +89,11 @@ function LocalMarathon({ length }: { length: 3 | 5 }) {
   );
 
   function pick(id: string) {
-    const res = pickGame(marathon, id, games.map((g) => g.id));
+    const res = pickGame(
+      marathon,
+      id,
+      games.map((g) => g.id),
+    );
     if (typeof res !== 'string') setMarathon(res);
   }
 
@@ -135,7 +148,12 @@ function LocalMarathon({ length }: { length: 3 | 5 }) {
             title={outcome.winner ? t`${ph({ name: name(outcome.winner) })} vince la maratona!` : t`Maratona in parità`}
           />
         )}
-        <MarathonScore length={length} game={outcome ? length : marathon.results.length} players={players} wins={wins} />
+        <MarathonScore
+          length={length}
+          game={outcome ? length : marathon.results.length}
+          players={players}
+          wins={wins}
+        />
         <MarathonQueue picks={marathon.picks} results={marathon.results} name={name} over={!!outcome} />
         <div className="end-actions">
           {outcome ? (
@@ -145,7 +163,10 @@ function LocalMarathon({ length }: { length: 3 | 5 }) {
           ) : (
             nextGame && (
               <button className="btn primary" onClick={() => setPlaying(true)}>
-                <Play size={18} /> {marathon.results.length ? t`Prossima partita: ${ph({ game: tr(nextGame.name) })}` : t`Inizia con ${ph({ game: tr(nextGame.name) })}`}
+                <Play size={18} />{' '}
+                {marathon.results.length
+                  ? t`Prossima partita: ${ph({ game: tr(nextGame.name) })}`
+                  : t`Inizia con ${ph({ game: tr(nextGame.name) })}`}
               </button>
             )
           )}

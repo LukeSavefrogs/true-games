@@ -5,6 +5,7 @@ import { useCallback, useEffect, useRef, useState, type FormEvent } from 'react'
 import { useNavigate } from 'react-router';
 import { Avatar } from '../components/Avatar';
 import { AudioSection } from '../components/AudioSettings';
+import { PushSection } from '../components/PushSettings';
 import { AvatarPicker } from '../components/AvatarPicker';
 import { LanguageChoice } from '../components/LanguagePicker';
 import { LevelBar } from '../components/Level';
@@ -14,7 +15,15 @@ import { RewardPicker } from '../components/RewardPicker';
 import { PasswordInput } from '../components/PasswordInput';
 import { findGame } from '../games';
 import { locale, tError, tr } from '../i18n';
-import { changeUsername, forgotPassword, login, logout, register, resendConfirmation, useAccount } from '../net/account';
+import {
+  changeUsername,
+  forgotPassword,
+  login,
+  logout,
+  register,
+  resendConfirmation,
+  useAccount,
+} from '../net/account';
 import { request, socket } from '../net/socket';
 
 type Tab = 'login' | 'register' | 'forgot';
@@ -148,6 +157,8 @@ function Profile({ account }: { account: Account }) {
       <LanguageSection />
 
       <AudioSection />
+
+      <PushSection />
 
       <p className="hint profile-meta">
         {t`${ph({ email: account.email })} · su TRUESAVE dal ${ph({ date: formatDate(account.createdAt) })}`}
@@ -298,7 +309,10 @@ function LoginForm({ onForgot }: { onForgot: () => void }) {
       </button>
       {guestGames > 0 ? (
         <p className="notice">
-          {plural(guestGames, { one: `Hai giocato # partita come ospite su questo dispositivo: accedendo a un account esistente non verrà trasferita. Per tenerla, registrati.`, other: `Hai giocato # partite come ospite su questo dispositivo: accedendo a un account esistente non verranno trasferite. Per tenerle, registrati.` })}
+          {plural(guestGames, {
+            one: `Hai giocato # partita come ospite su questo dispositivo: accedendo a un account esistente non verrà trasferita. Per tenerla, registrati.`,
+            other: `Hai giocato # partite come ospite su questo dispositivo: accedendo a un account esistente non verranno trasferite. Per tenerle, registrati.`,
+          })}
         </p>
       ) : (
         <p className="muted">{t`I punti fatti come ospite su questo dispositivo restano all'ospite.`}</p>

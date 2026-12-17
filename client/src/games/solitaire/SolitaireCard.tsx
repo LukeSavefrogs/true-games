@@ -12,11 +12,16 @@ export const rankLabel = (rank: number) => ({ 1: 'A', 11: 'J', 12: 'Q', 13: 'K' 
 export function cardName(c: SolCard): string {
   const suit = tr(SUIT_NAMES[solSuit(c)]);
   switch (solRank(c)) {
-    case 1: return t`Asso di ${ph({ suit })}`;
-    case 11: return t`Jack di ${ph({ suit })}`;
-    case 12: return t`Donna di ${ph({ suit })}`;
-    case 13: return t`Re di ${ph({ suit })}`;
-    default: return t`${ph({ n: solRank(c) })} di ${ph({ suit })}`;
+    case 1:
+      return t`Asso di ${ph({ suit })}`;
+    case 11:
+      return t`Jack di ${ph({ suit })}`;
+    case 12:
+      return t`Donna di ${ph({ suit })}`;
+    case 13:
+      return t`Re di ${ph({ suit })}`;
+    default:
+      return t`${ph({ n: solRank(c) })} di ${ph({ suit })}`;
   }
 }
 
@@ -30,7 +35,12 @@ export function CardFace({ card, className = '', ...rest }: Props) {
   const suit = SUITS[solSuit(card)];
   const figure = solRank(card) > 10;
   return (
-    <span className={`sol-card sol-face ${solIsRed(card) ? 'red' : 'black'} ${className}`} role="img" aria-label={cardName(card)} {...rest}>
+    <span
+      className={`sol-card sol-face ${solIsRed(card) ? 'red' : 'black'} ${className}`}
+      role="img"
+      aria-label={cardName(card)}
+      {...rest}
+    >
       <span className="sol-corner tl">
         {rank}
         <small>{suit}</small>

@@ -8,17 +8,7 @@ import { msg } from '@lingui/core/macro';
  */
 
 export type SnakeSkinId =
-  | 'mint'
-  | 'coral'
-  | 'lavender'
-  | 'ocean'
-  | 'bee'
-  | 'tiger'
-  | 'night'
-  | 'dragon'
-  | 'ghost'
-  | 'rainbow'
-  | 'gold';
+  'mint' | 'coral' | 'lavender' | 'ocean' | 'bee' | 'tiger' | 'night' | 'dragon' | 'ghost' | 'rainbow' | 'gold';
 
 /** Light, middle and dark colour of a segment's shading. */
 export type SnakeShade = readonly [string, string, string];
@@ -155,5 +145,4 @@ export const SNAKE_SKINS: readonly SnakeSkin[] = [
 
 export const DEFAULT_SNAKE_SKIN: SnakeSkinId = 'mint';
 
-export const findSnakeSkin = (id: string): SnakeSkin =>
-  SNAKE_SKINS.find((s) => s.id === id) ?? SNAKE_SKINS[0];
+export const findSnakeSkin = (id: string): SnakeSkin => SNAKE_SKINS.find((s) => s.id === id) ?? SNAKE_SKINS[0];

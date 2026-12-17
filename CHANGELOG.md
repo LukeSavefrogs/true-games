@@ -11,14 +11,51 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Changed
 
-- **Computer screens**: the game catalogue, game pages and tables use more
-  of the screen. The catalogue shows more games per row, a game's page
-  puts the picture beside the ways to play, and boards (Chess, Italian
-  Checkers, Line 4, Sudoku, At a Glance and others) grow with the
-  window's height. Card tables, forms and phones look as before.
+- **Hangman**: 100 words per category in every language, up from 48,
+  so the same words come back less often.
+
+## [0.7.1] - 2026-12-17
+
+### Fixed
+
+- **Friends**: 30 seconds after an invite, **Invite again** sends it
+  again, in case the friend missed or dismissed it.
+- **Online games**: taps made while the server isn't answering are no
+  longer played later; a card says the connection is lost and it comes
+  back in a few seconds.
+
+## [0.7.0] - 2026-12-16
+
+### Added
+
+- **5 Dice**: new dice game for 2–4 players, online or against the
+  computer: three rolls a turn, lock the dice you want to keep and fill
+  the 13 boxes of the score sheet.
+- **Notifications**: turn them on in the profile to get game invitations
+  and friend requests even with the app closed, and choose which ones you
+  want. Friends can then invite you even when you're offline.
+- **Games on this device**: reloading the page no longer loses a game
+  against the computer or with friends on the same screen: it goes on
+  where you left it.
+
+### Changed
+
+- **Dice**: Ludo, Farkle, 5 Dice and Game of the Goose now share the
+  same ivory dice, in both themes, with the same roll and the same "your
+  turn" glow. Someone else's turn always fades the dice.
+- **Faster start**: the site opens sooner, because each game downloads
+  only when you open it.
+- **Computer screens**: the catalogue shows more games per row, a game's
+  page puts the picture beside the ways to play and boards (Chess, Line 4,
+  Sudoku and others) grow with the window. Phones look as before.
 - **Game names**: Four in a Row is now called Line 4, Memory is now At a
   Glance and Kaboo is now Change! Rules, records and missions stay the
   same.
+- **Snake**: in Classic mode the snake stops speeding up once it reaches
+  the Hard speed, so long games stay playable.
+- **"Your turn"**: tapping anywhere on the screen closes the reminder
+  without making a move. It now waits 10 seconds instead of 5, and 30 in
+  Burraco, Chess and Italian Checkers, so it doesn't break your thinking.
 
 ### Fixed
 
@@ -28,6 +65,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 - **Top bar**: the Leaderboard icon shows its name when you hover over
   it, like the sound and profile icons.
+- **Online games**: the phone's or browser's back button now asks before
+  leaving a game in progress, as it already did in games on this device.
 
 ## [0.6.0] - 2026-12-16
 
@@ -319,7 +358,9 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - **Rubamazzo**: the layout no longer jumps when the hand or table
   empties.
 
-[unreleased]: https://github.com/LukeSavefrogs/true-games/compare/v0.6.0...HEAD
+[unreleased]: https://github.com/LukeSavefrogs/true-games/compare/v0.7.1...HEAD
+[0.7.1]: https://github.com/LukeSavefrogs/true-games/compare/v0.7.0...v0.7.1
+[0.7.0]: https://github.com/LukeSavefrogs/true-games/compare/v0.6.0...v0.7.0
 [0.6.0]: https://github.com/LukeSavefrogs/true-games/compare/v0.5.0...v0.6.0
 [0.5.0]: https://github.com/LukeSavefrogs/true-games/compare/v0.4.1...v0.5.0
 [0.4.1]: https://github.com/LukeSavefrogs/true-games/compare/v0.4.0...v0.4.1

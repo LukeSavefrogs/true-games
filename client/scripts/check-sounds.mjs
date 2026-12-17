@@ -22,12 +22,12 @@ const FFMPEG = ffmpegStatic ?? 'ffmpeg';
 // ---------------------------------------------------------------------------
 
 const OPTIONS = {
-  'dir': {
+  dir: {
     default: fileURLToPath(new URL('../src/assets/sounds/', import.meta.url)),
     env: 'SOUNDS_DIR',
     help: 'folder of the sounds',
   },
-  'credits': {
+  credits: {
     default: 'CREDITS.md',
     env: 'SOUNDS_CREDITS',
     help: 'credits file, relative to the folder ("" to skip the check)',
@@ -37,7 +37,7 @@ const OPTIONS = {
     env: 'SOUNDS_MAX_LUFS',
     help: 'loudest effect allowed (LUFS; they are normalized to about -26)',
   },
-  'music': {
+  music: {
     default: 'music.mp3',
     env: 'SOUNDS_MUSIC',
     help: 'music files, comma-separated, held to --max-music-lufs',
@@ -52,7 +52,7 @@ const OPTIONS = {
     env: 'SOUNDS_MAX_PEAK',
     help: 'highest sample peak (dBFS; -1 with room for the MP3 decoder)',
   },
-  'ext': {
+  ext: {
     default: '.mp3',
     env: 'SOUNDS_EXT',
     help: 'extensions of the files to check, comma-separated',

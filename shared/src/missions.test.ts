@@ -1,11 +1,25 @@
 import { describe, expect, it } from 'vitest';
 import { AVATARS, getMission } from './index';
-import { GAME_PACE, MISSIONS, countsForChallenge, ONLINE_ADDED_AT, SOLO_MISSIONS, dailyMissions, evaluateMissions, type GameRecord } from './missions';
+import {
+  GAME_PACE,
+  MISSIONS,
+  countsForChallenge,
+  ONLINE_ADDED_AT,
+  SOLO_MISSIONS,
+  dailyMissions,
+  evaluateMissions,
+  type GameRecord,
+} from './missions';
 import { ADDED_AT, games, ONLINE_SINCE, SOLO_RESULT_GAMES, type GameId } from './registry';
 import { SOLO_RULES, type SoloRecord } from './solo';
 
 const DAY = '2026-12-13';
-const game = (gameId: string, outcome: GameRecord['outcome'], seconds = 300, playedAt = `${DAY} 10:00:00`): GameRecord => ({
+const game = (
+  gameId: string,
+  outcome: GameRecord['outcome'],
+  seconds = 300,
+  playedAt = `${DAY} 10:00:00`,
+): GameRecord => ({
   gameId,
   outcome,
   seconds,
@@ -43,7 +57,11 @@ describe('catalogue', () => {
         const def = defs.find((o) => o.id === option);
         expect(def?.choices, `${id}.${option}`).toBeDefined();
         expect(values, `${id}.${option}`).toContain(def!.default);
-        for (const v of values) expect(def!.choices!.map((c) => c.value), `${id}.${option}`).toContain(v);
+        for (const v of values)
+          expect(
+            def!.choices!.map((c) => c.value),
+            `${id}.${option}`,
+          ).toContain(v);
       }
     }
   });
@@ -56,7 +74,9 @@ describe('catalogue', () => {
 });
 
 describe('daily missions', () => {
-  const ONLINE = Object.fromEntries(Object.keys(games).map((g) => [g, ONLINE_SINCE[g as GameId] ?? ADDED_AT[g as GameId]])) as Record<GameId, string>;
+  const ONLINE = Object.fromEntries(
+    Object.keys(games).map((g) => [g, ONLINE_SINCE[g as GameId] ?? ADDED_AT[g as GameId]]),
+  ) as Record<GameId, string>;
 
   it('counts a game first played alone as added online when its online mode came', () => {
     expect(ONLINE_ADDED_AT.sudoku).toBe(ONLINE_SINCE.sudoku);
@@ -73,7 +93,11 @@ describe('daily missions', () => {
 
   it("keeps a day's missions when a game is added (#124)", () => {
     const days = Array.from({ length: 30 }, (_, i) => `2027-01-${String(i + 1).padStart(2, '0')}`);
-    const later = { ...ONLINE, newgame: '2027-01-30T23:30:00+01:00', other: '2027-01-30T08:00:00+01:00' } as typeof ONLINE;
+    const later = {
+      ...ONLINE,
+      newgame: '2027-01-30T23:30:00+01:00',
+      other: '2027-01-30T08:00:00+01:00',
+    } as typeof ONLINE;
     for (const day of days) expect(dailyMissions(day, later)).toEqual(dailyMissions(day, ONLINE));
     expect(dailyMissions('2027-01-31', later)).not.toEqual(dailyMissions('2027-01-31', ONLINE));
   });
@@ -88,13 +112,15 @@ describe('daily missions', () => {
   });
 
   it('asks for a game only from the day after its release', () => {
-    const third = (day: string) => dailyMissions(day, { tris: '2027-01-01T10:00:00+01:00', ludo: '2027-01-05T00:30:00+01:00' })[2].id;
+    const third = (day: string) =>
+      dailyMissions(day, { tris: '2027-01-01T10:00:00+01:00', ludo: '2027-01-05T00:30:00+01:00' })[2].id;
     // 00:30 in Rome is still 4 January in UTC: ludo joins on the 5th.
     const days = Array.from({ length: 60 }, (_, i) => new Date(Date.UTC(2027, 0, 2 + i)).toISOString().slice(0, 10));
     for (const day of days.filter((d) => d < '2027-01-05')) expect(third(day)).not.toMatch(/play-ludo$/);
     expect(days.some((d) => third(d).endsWith('play-ludo'))).toBe(true);
     // Released at 23:30 UTC, it may go live after midnight: it waits a day more.
-    const late = (day: string) => dailyMissions(day, { tris: '2027-01-01T10:00:00+01:00', ludo: '2027-01-04T23:30:00Z' })[2].id;
+    const late = (day: string) =>
+      dailyMissions(day, { tris: '2027-01-01T10:00:00+01:00', ludo: '2027-01-04T23:30:00Z' })[2].id;
     for (const day of days.filter((d) => d < '2027-01-06')) expect(late(day)).not.toMatch(/play-ludo$/);
     // A game released later on the day of the fix doesn't change that day either.
     const fixDay = { ...ONLINE, newgame: '2026-12-14T23:30:00+01:00' } as typeof ONLINE;
@@ -110,7 +136,13 @@ describe('daily missions', () => {
 
   it('changes from day to day', () => {
     const days = Array.from({ length: 30 }, (_, i) => `2026-11-${String(i + 1).padStart(2, '0')}`);
-    const sets = new Set(days.map((d) => dailyMissions(d).map((m) => m.id.slice(17)).join()));
+    const sets = new Set(
+      days.map((d) =>
+        dailyMissions(d)
+          .map((m) => m.id.slice(17))
+          .join(),
+      ),
+    );
     expect(sets.size).toBeGreaterThan(5);
   });
 
@@ -118,7 +150,8 @@ describe('daily missions', () => {
     const records = [game('tris', 'win', 60, '2026-12-12 23:59:59'), game('tris', 'win', 60, `${DAY} 00:00:01`)];
     const daily = evaluateMissions(records, 0, DAY).filter((m) => m.category === 'daily');
     for (const m of daily) {
-      if (m.goal.kind === 'games' || m.goal.kind === 'wins') expect(m.current).toBe(m.goal.gameId && m.goal.gameId !== 'tris' ? 0 : 1);
+      if (m.goal.kind === 'games' || m.goal.kind === 'wins')
+        expect(m.current).toBe(m.goal.gameId && m.goal.gameId !== 'tris' ? 0 : 1);
       if (m.goal.kind === 'variety') expect(m.current).toBe(1);
       if (m.goal.kind === 'playtime') expect(m.current).toBe(1);
     }
@@ -205,8 +238,19 @@ describe('single-player missions', () => {
   });
 
   it('counts solved Sudoku and fast solves at their level', () => {
-    const sudoku = (won: boolean, seconds: number, level: string): SoloRecord => ({ gameId: 'sudoku', level, won, score: 45, seconds, playedAt: `${DAY} 10:00:00` });
-    const m = byId([], 0, [sudoku(true, 7 * 60, 'easy'), sudoku(false, 5 * 60, 'master'), sudoku(true, 25 * 60, 'hard')]);
+    const sudoku = (won: boolean, seconds: number, level: string): SoloRecord => ({
+      gameId: 'sudoku',
+      level,
+      won,
+      score: 45,
+      seconds,
+      playedAt: `${DAY} 10:00:00`,
+    });
+    const m = byId([], 0, [
+      sudoku(true, 7 * 60, 'easy'),
+      sudoku(false, 5 * 60, 'master'),
+      sudoku(true, 25 * 60, 'hard'),
+    ]);
     expect(m.get('solo-sudoku-games-10')).toMatchObject({ current: 3 });
     expect(m.get('solo-sudoku-solved-10')).toMatchObject({ current: 2 });
     expect(m.get('solo-sudoku-fast-easy')?.done).toBe(true);
@@ -217,7 +261,14 @@ describe('single-player missions', () => {
   });
 
   it('counts Gioco del 15 solves in few moves', () => {
-    const fifteen = (won: boolean, moves: number, seconds: number): SoloRecord => ({ gameId: 'fifteen', level: null, won, score: moves, seconds, playedAt: `${DAY} 10:00:00` });
+    const fifteen = (won: boolean, moves: number, seconds: number): SoloRecord => ({
+      gameId: 'fifteen',
+      level: null,
+      won,
+      score: moves,
+      seconds,
+      playedAt: `${DAY} 10:00:00`,
+    });
     const m = byId([], 0, [fifteen(true, 140, 150), fifteen(false, 40, 30), fifteen(true, 300, 100)]);
     expect(m.get('solo-fifteen-won-5')).toMatchObject({ current: 2 });
     expect(m.get('solo-fifteen-moves-150')?.done).toBe(true);
@@ -229,7 +280,14 @@ describe('single-player missions', () => {
   });
 
   it('counts Solitario games alone, by cards drawn at a time', () => {
-    const sol = (won: boolean, seconds: number, level: string): SoloRecord => ({ gameId: 'solitaire', level, won, score: won ? 52 : 30, seconds, playedAt: `${DAY} 10:00:00` });
+    const sol = (won: boolean, seconds: number, level: string): SoloRecord => ({
+      gameId: 'solitaire',
+      level,
+      won,
+      score: won ? 52 : 30,
+      seconds,
+      playedAt: `${DAY} 10:00:00`,
+    });
     const m = byId([], 0, [sol(true, 4 * 60, '1'), sol(true, 7 * 60, '3'), sol(false, 10 * 60, '3')]);
     expect(m.get('solo-solitaire-games-10')).toMatchObject({ current: 3 });
     expect(m.get('solo-solitaire-won-5')).toMatchObject({ current: 2 });
@@ -242,15 +300,33 @@ describe('single-player missions', () => {
   });
 
   it('counts games at the level asked or harder', () => {
-    const sudoku = (level: string, won = true): SoloRecord => ({ gameId: 'sudoku', level, won, score: 45, seconds: 15 * 60, playedAt: `${DAY} 10:00:00` });
-    const m = byId([], 0, [sudoku('easy'), sudoku('medium'), sudoku('hard'), sudoku('master'), sudoku('master', false)]);
+    const sudoku = (level: string, won = true): SoloRecord => ({
+      gameId: 'sudoku',
+      level,
+      won,
+      score: 45,
+      seconds: 15 * 60,
+      playedAt: `${DAY} 10:00:00`,
+    });
+    const m = byId([], 0, [
+      sudoku('easy'),
+      sudoku('medium'),
+      sudoku('hard'),
+      sudoku('master'),
+      sudoku('master', false),
+    ]);
     expect(m.get('solo-sudoku-solved-10')).toMatchObject({ current: 4 });
     expect(m.get('solo-sudoku-solved-medium-10')).toMatchObject({ current: 3 });
     expect(m.get('solo-sudoku-solved-hard-10')).toMatchObject({ current: 2 });
     expect(m.get('solo-sudoku-solved-master-5')).toMatchObject({ current: 1 });
 
     // Snake's classic speed is a mode apart: it never counts as hard enough.
-    const s = byId([], 0, [snake(55, 300, 'classic'), snake(40, 300, 'easy'), snake(45, 300, 'medium'), snake(52, 300, 'hard')]);
+    const s = byId([], 0, [
+      snake(55, 300, 'classic'),
+      snake(40, 300, 'easy'),
+      snake(45, 300, 'medium'),
+      snake(52, 300, 'hard'),
+    ]);
     expect(s.get('solo-snake-medium-games-20')).toMatchObject({ current: 2 });
     expect(s.get('solo-snake-medium-best-50')).toMatchObject({ current: 50, done: true });
     expect(byId([], 0, [snake(55, 300, 'classic')]).get('solo-snake-medium-best-50')?.current).toBe(0);
@@ -281,7 +357,11 @@ describe('single-player missions', () => {
   });
 
   it("doesn't mix with online games", () => {
-    const m = byId([], 0, Array.from({ length: 60 }, () => snake(40, 600)));
+    const m = byId(
+      [],
+      0,
+      Array.from({ length: 60 }, () => snake(40, 600)),
+    );
     expect(m.get('games-50')?.current).toBe(0);
     expect(m.get('time-10h')?.current).toBe(0);
     for (const [id, mission] of m) if (id.startsWith('daily:')) expect(mission.current).toBe(0);

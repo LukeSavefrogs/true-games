@@ -7,7 +7,13 @@ export function PasswordInput(props: Omit<InputHTMLAttributes<HTMLInputElement>,
   const [visible, setVisible] = useState(false);
   return (
     <div className="password-input">
-      <input {...props} type={visible ? 'text' : 'password'} autoCapitalize="none" autoCorrect="off" spellCheck={false} />
+      <input
+        {...props}
+        type={visible ? 'text' : 'password'}
+        autoCapitalize="none"
+        autoCorrect="off"
+        spellCheck={false}
+      />
       <button
         type="button"
         aria-label={visible ? t`Nascondi password` : t`Mostra password`}

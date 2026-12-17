@@ -5,6 +5,9 @@ const GUARD = 'veroplay:back-guard';
 const guarded = () => !!(history.state as Record<string, unknown> | null)?.[GUARD];
 const pushGuard = () => history.pushState({ ...(history.state as object | null), [GUARD]: true }, '');
 
+/** The "back" taken on arrival hasn't landed yet (it must not count as the player's). */
+let arriving = false;
+
 /**
  * While `on`, the browser's back button calls `onBack` instead of leaving
  * the page at `path`: an extra history entry for the same page takes the first "back".
@@ -19,6 +22,8 @@ export function useBackGuard(on: boolean, path: string, onBack: () => void) {
     const onPop = () => {
       // Forward onto the guard, or a jump of several entries away from the page.
       if (guarded() || location.pathname.toUpperCase() !== path.toUpperCase()) return;
+      // A game resumed after a reload: the entry left behind was dropped, not the page.
+      if (arriving) return pushGuard();
       pushGuard();
       callback.current();
     };
@@ -29,7 +34,12 @@ export function useBackGuard(on: boolean, path: string, onBack: () => void) {
   // Also on arrival: back from a page left mid-game, or a reload, lands on that entry.
   const was = useRef(true);
   useEffect(() => {
-    if (was.current && !on && guarded()) history.back();
+    if (was.current && !on && guarded()) {
+      arriving = true;
+      // Once every listener of this "back" has run (microtasks run between them).
+      addEventListener('popstate', () => setTimeout(() => void (arriving = false)), { once: true });
+      history.back();
+    }
     was.current = on;
   }, [on]);
 }

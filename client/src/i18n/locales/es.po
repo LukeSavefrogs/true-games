@@ -69,6 +69,7 @@ msgstr "Introduce nombre de usuario o correo y contraseña"
 
 #. js-lingui-explicit-id
 #: ../server/src/auth.ts
+#: ../server/src/index.ts
 msgid "Troppi tentativi: riprova tra qualche minuto"
 msgstr "Demasiados intentos: inténtalo dentro de unos minutos"
 
@@ -294,6 +295,36 @@ msgid "Il tuo amico sta già giocando"
 msgstr "Tu amigo ya está jugando"
 
 #. js-lingui-explicit-id
+#: ../server/src/index.ts
+msgid "Hai appena invitato questo amico: riprova tra poco"
+msgstr "Acabas de invitar a este amigo: inténtalo de nuevo en un momento"
+
+#. js-lingui-explicit-id
+#: ../server/src/index.ts
+msgid "Notifiche non disponibili"
+msgstr "Notificaciones no disponibles"
+
+#. js-lingui-explicit-id
+#: ../server/src/index.ts
+msgid "Scelta non salvata, riprova"
+msgstr "Elección no guardada, inténtalo de nuevo"
+
+#. js-lingui-explicit-id
+#: ../server/src/index.ts
+msgid "Notifiche non attivate, riprova"
+msgstr "Notificaciones no activadas, inténtalo de nuevo"
+
+#. js-lingui-explicit-id
+#: ../server/src/index.ts
+msgid "Accedi di nuovo per attivare le notifiche"
+msgstr "Vuelve a iniciar sesión para activar las notificaciones"
+
+#. js-lingui-explicit-id
+#: ../server/src/index.ts
+msgid "Notifiche non disattivate, riprova"
+msgstr "Notificaciones no desactivadas, inténtalo de nuevo"
+
+#. js-lingui-explicit-id
 #: ../server/src/lobby.ts
 msgid "Server in aggiornamento, riprova tra poco"
 msgstr "Servidor actualizándose, inténtalo de nuevo en breve"
@@ -412,6 +443,46 @@ msgstr "Reacción no válida"
 #: ../server/src/lobby.ts
 msgid "Aspetta un attimo"
 msgstr "Espera un momento"
+
+#. js-lingui-explicit-id
+#: ../server/src/push.ts
+msgid "Nuova richiesta di amicizia"
+msgstr "Nueva solicitud de amistad"
+
+#. js-lingui-explicit-id
+#: ../server/src/push.ts
+msgid "{name} vuole aggiungerti agli amici"
+msgstr "{name} quiere añadirte a sus amigos"
+
+#. js-lingui-explicit-id
+#: ../server/src/push.ts
+msgid "Nuovo amico"
+msgstr "Nuevo amigo"
+
+#. js-lingui-explicit-id
+#: ../server/src/push.ts
+msgid "{name} ha accettato la tua richiesta di amicizia"
+msgstr "{name} ha aceptado tu solicitud de amistad"
+
+#. js-lingui-explicit-id
+#: ../server/src/push.ts
+msgid "{name} ti invita a giocare una maratona"
+msgstr "{name} te invita a jugar un maratón"
+
+#. js-lingui-explicit-id
+#: ../server/src/push.ts
+msgid "{name} ti invita a giocare in coppia a {game}"
+msgstr "{name} te invita a jugar en pareja a {game}"
+
+#. js-lingui-explicit-id
+#: ../server/src/push.ts
+msgid "{name} ti invita a giocare a {game}"
+msgstr "{name} te invita a jugar a {game}"
+
+#. js-lingui-explicit-id
+#: ../server/src/push.ts
+msgid "Invito a giocare"
+msgstr "Invitación a jugar"
 
 #. js-lingui-explicit-id
 #: ../shared/src/avatars.ts
@@ -618,6 +689,7 @@ msgstr "Acuarela"
 #: ../shared/src/games/dama.ts
 #: ../shared/src/games/domino.ts
 #: ../shared/src/games/farkle.ts
+#: ../shared/src/games/fivedice.ts
 #: ../shared/src/games/forza4.ts
 #: ../shared/src/games/hangman.ts
 #: ../shared/src/games/kaboo.ts
@@ -655,6 +727,7 @@ msgstr "No estás en esta partida"
 #: ../shared/src/games/dama.ts
 #: ../shared/src/games/domino.ts
 #: ../shared/src/games/farkle.ts
+#: ../shared/src/games/fivedice.ts
 #: ../shared/src/games/forza4.ts
 #: ../shared/src/games/hangman.ts
 #: ../shared/src/games/kaboo.ts
@@ -782,6 +855,7 @@ msgstr "Posición de los barcos no válida"
 #: ../shared/src/games/dama.ts
 #: ../shared/src/games/domino.ts
 #: ../shared/src/games/farkle.ts
+#: ../shared/src/games/fivedice.ts
 #: ../shared/src/games/forza4.ts
 #: ../shared/src/games/kaboo.ts
 #: ../shared/src/games/ludo.ts
@@ -1268,6 +1342,26 @@ msgstr "Cada dado apartado debe puntuar"
 #: ../shared/src/games/farkle.ts
 msgid "Per entrare in gioco servono almeno 500 punti in un turno"
 msgstr "Para entrar en juego necesitas al menos 500 puntos en un turno"
+
+#. js-lingui-explicit-id
+#: ../shared/src/games/fivedice.ts
+msgid "Hai già fatto 3 lanci: scegli una casella"
+msgstr "Ya has tirado 3 veces: elige una casilla"
+
+#. js-lingui-explicit-id
+#: ../shared/src/games/fivedice.ts
+msgid "Sblocca almeno un dado per lanciare"
+msgstr "Desbloquea al menos un dado para tirar"
+
+#. js-lingui-explicit-id
+#: ../shared/src/games/fivedice.ts
+msgid "Prima lancia i dadi"
+msgstr "Primero tira los dados"
+
+#. js-lingui-explicit-id
+#: ../shared/src/games/fivedice.ts
+msgid "Questa casella è già piena"
+msgstr "Esta casilla ya está llena"
 
 #. js-lingui-explicit-id
 #: ../shared/src/games/forza4.ts
@@ -2478,6 +2572,7 @@ msgstr "Desafía a {name}"
 #: src/games/2048/Tutorial2048.tsx
 #: src/games/burraco/BurracoTable.tsx
 #: src/games/domino/DominoTable.tsx
+#: src/games/fivedice/BoxHelp.tsx
 #: src/games/scopa/ScopaTable.tsx
 #: src/games/snake/SnakeCollection.tsx
 msgid "Chiudi"
@@ -2498,6 +2593,30 @@ msgstr "Sois compañeros en la partida por parejas: luego invitad a los rivales.
 #: src/components/ChallengeDialog.tsx
 msgid "Invia l'invito"
 msgstr "Enviar la invitación"
+
+#: src/components/ConnectionNotice.tsx
+msgid "Aggiornamento del server"
+msgstr "Actualización del servidor"
+
+#: src/components/ConnectionNotice.tsx
+msgid "La partita riprende tra poco…"
+msgstr "La partida se reanuda en breve…"
+
+#: src/components/ConnectionNotice.tsx
+msgid "Connessione persa"
+msgstr "Conexión perdida"
+
+#: src/components/ConnectionNotice.tsx
+msgid "Riconnessione in corso…"
+msgstr "Reconectando…"
+
+#: src/components/ConnectionNotice.tsx
+msgid "Il server non risponde"
+msgstr "El servidor no responde"
+
+#: src/components/ConnectionNotice.tsx
+msgid "Attendi: le mosse sono in pausa"
+msgstr "Espera: las jugadas están en pausa"
 
 #: src/components/EndScreen.tsx
 msgid "Mostra il risultato"
@@ -2569,6 +2688,7 @@ msgstr "Se ha producido un error inesperado. Vuelve a intentarlo o vuelve a la l
 
 #: src/components/ErrorState.tsx
 #: src/components/RetryError.tsx
+#: src/games/lazyGame.tsx
 msgid "Riprova"
 msgstr "Reintentar"
 
@@ -2599,6 +2719,7 @@ msgid "e poi «Aggiungi alla schermata Home»."
 msgstr "y luego «Añadir a pantalla de inicio»."
 
 #: src/components/InstallBanner.tsx
+#: src/components/PushBanner.tsx
 msgid "Non ora"
 msgstr "Ahora no"
 
@@ -2686,6 +2807,7 @@ msgstr "Progreso hacia el nivel {next}"
 
 #: src/components/LoadingScreen.tsx
 #: src/components/Missions.tsx
+#: src/games/lazyGame.tsx
 #: src/pages/AccountPage.tsx
 #: src/pages/ChangelogPage.tsx
 msgid "Caricamento…"
@@ -2807,6 +2929,58 @@ msgstr "En partida"
 msgid "Offline"
 msgstr "Desconectado"
 
+#: src/components/PushBanner.tsx
+msgid "Attiva le notifiche: saprai subito quando un amico ti invita a giocare o ti chiede l'amicizia, anche con l'app chiusa."
+msgstr "Activa las notificaciones: sabrás enseguida cuándo un amigo te invita a jugar o te envía una solicitud de amistad, incluso con la app cerrada."
+
+#: src/components/PushBanner.tsx
+msgid "Attiva"
+msgstr "Activar"
+
+#: src/components/PushSettings.tsx
+msgid "Inviti a giocare"
+msgstr "Invitaciones a jugar"
+
+#: src/components/PushSettings.tsx
+msgid "Richieste di amicizia"
+msgstr "Solicitudes de amistad"
+
+#: src/components/PushSettings.tsx
+msgid "Richieste accettate"
+msgstr "Solicitudes aceptadas"
+
+#: src/components/PushSettings.tsx
+msgid "Su iPhone e iPad aggiungi prima TRUESAVE alla schermata Home, poi attivale dall'app."
+msgstr "En iPhone y iPad, primero añade TRUESAVE a la pantalla de inicio y luego actívalas desde la app."
+
+#: src/components/PushSettings.tsx
+msgid "Questo browser non può ricevere notifiche."
+msgstr "Este navegador no puede recibir notificaciones."
+
+#: src/components/PushSettings.tsx
+msgid "Le notifiche non sono disponibili in questo momento."
+msgstr "Las notificaciones no están disponibles en este momento."
+
+#: src/components/PushSettings.tsx
+msgid "Hai bloccato le notifiche di TRUESAVE: riattivale dalle impostazioni del browser."
+msgstr "Has bloqueado las notificaciones de TRUESAVE: vuelve a permitirlas en los ajustes del navegador."
+
+#: src/components/PushSettings.tsx
+msgid "Notifiche"
+msgstr "Notificaciones"
+
+#: src/components/PushSettings.tsx
+msgid "Notifiche su questo dispositivo"
+msgstr "Notificaciones en este dispositivo"
+
+#: src/components/PushSettings.tsx
+msgid "Inviti a giocare e richieste di amicizia, anche con l'app chiusa. Gli amici possono invitarti anche quando sei offline."
+msgstr "Invitaciones a jugar y solicitudes de amistad, incluso con la app cerrada. Tus amigos pueden invitarte aunque estés desconectado."
+
+#: src/components/PushSettings.tsx
+msgid "Cosa ricevere"
+msgstr "Qué recibir"
+
 #: src/components/Reactions.tsx
 msgid "Reazioni"
 msgstr "Reacciones"
@@ -2844,6 +3018,8 @@ msgstr "Cuando todos piden la revancha, se vuelve a la sala para elegir las regl
 #: src/games/dama/DamaLocal.tsx
 #: src/games/domino/DominoLocal.tsx
 #: src/games/farkle/FarkleLocal.tsx
+#: src/games/fivedice/FiveDiceLocal.tsx
+#: src/games/fivedice/FiveDiceTable.tsx
 #: src/games/forza4/Forza4Local.tsx
 #: src/games/kaboo/KabooLocal.tsx
 #: src/games/kaboo/KabooTable.tsx
@@ -2928,16 +3104,20 @@ msgid "Nessun amico da invitare."
 msgstr "No hay amigos para invitar."
 
 #: src/components/RoomInvites.tsx
-msgid "Invitato in squadra"
-msgstr "Invitado a tu equipo"
-
-#: src/components/RoomInvites.tsx
 msgid "Invitato"
 msgstr "Invitado"
 
 #: src/components/RoomInvites.tsx
+msgid "Invita di nuovo {name}"
+msgstr "Invitar de nuevo a {name}"
+
+#: src/components/RoomInvites.tsx
 msgid "Invita {name}"
 msgstr "Invitar a {name}"
+
+#: src/components/RoomInvites.tsx
+msgid "Invita di nuovo"
+msgstr "Invitar de nuevo"
 
 #: src/components/RoomInvites.tsx
 msgid "Invita"
@@ -3180,6 +3360,7 @@ msgstr "Clásica"
 #: src/games/chess/ChessLocal.tsx
 #: src/games/dama/DamaLocal.tsx
 #: src/games/farkle/FarkleLocal.tsx
+#: src/games/fivedice/FiveDiceLocal.tsx
 #: src/games/forza4/Forza4Local.tsx
 #: src/games/kaboo/KabooLocal.tsx
 #: src/games/memory/MemoryLocal.tsx
@@ -3209,6 +3390,7 @@ msgstr "Medio"
 #: src/games/chess/ChessLocal.tsx
 #: src/games/dama/DamaLocal.tsx
 #: src/games/farkle/FarkleLocal.tsx
+#: src/games/fivedice/FiveDiceLocal.tsx
 #: src/games/forza4/Forza4Local.tsx
 #: src/games/kaboo/KabooLocal.tsx
 #: src/games/memory/MemoryLocal.tsx
@@ -3543,6 +3725,7 @@ msgstr "Jugar"
 #: src/games/dama/DamaLocal.tsx
 #: src/games/domino/DominoLocal.tsx
 #: src/games/farkle/FarkleLocal.tsx
+#: src/games/fivedice/FiveDiceLocal.tsx
 #: src/games/forza4/Forza4Local.tsx
 #: src/games/hangman/HangmanLocal.tsx
 #: src/games/kaboo/KabooLocal.tsx
@@ -3557,6 +3740,7 @@ msgstr "Entrenamiento contra el ordenador"
 #: src/games/chess/ChessLocal.tsx
 #: src/games/dama/DamaLocal.tsx
 #: src/games/farkle/FarkleLocal.tsx
+#: src/games/fivedice/FiveDiceLocal.tsx
 #: src/games/forza4/Forza4Local.tsx
 #: src/games/kaboo/KabooLocal.tsx
 #: src/games/memory/MemoryLocal.tsx
@@ -3572,6 +3756,7 @@ msgstr "Dificultad"
 #: src/games/dama/DamaLocal.tsx
 #: src/games/domino/DominoLocal.tsx
 #: src/games/farkle/FarkleLocal.tsx
+#: src/games/fivedice/FiveDiceLocal.tsx
 #: src/games/forza4/Forza4Local.tsx
 #: src/games/hangman/HangmanLocal.tsx
 #: src/games/memory/MemoryLocal.tsx
@@ -3605,6 +3790,7 @@ msgstr "Perdidas:"
 #: src/games/chess/ChessLocal.tsx
 #: src/games/dama/DamaLocal.tsx
 #: src/games/farkle/FarkleLocal.tsx
+#: src/games/fivedice/FiveDiceLocal.tsx
 #: src/games/forza4/Forza4Local.tsx
 #: src/games/hangman/HangmanLocal.tsx
 #: src/games/kaboo/KabooLocal.tsx
@@ -3621,6 +3807,7 @@ msgstr "Cambiar opciones"
 #: src/games/dama/DamaLocal.tsx
 #: src/games/domino/DominoLocal.tsx
 #: src/games/farkle/FarkleLocal.tsx
+#: src/games/fivedice/FiveDiceLocal.tsx
 #: src/games/forza4/Forza4Local.tsx
 #: src/games/hangman/HangmanLocal.tsx
 #: src/games/kaboo/KabooLocal.tsx
@@ -3712,6 +3899,7 @@ msgstr "Mesa de air hockey"
 #: src/games/chess/ChessLocal.tsx
 #: src/games/dama/DamaLocal.tsx
 #: src/games/farkle/FarkleLocal.tsx
+#: src/games/fivedice/FiveDiceLocal.tsx
 #: src/games/forza4/Forza4Local.tsx
 #: src/games/memory/MemoryLocal.tsx
 #: src/games/tris/TrisLocal.tsx
@@ -4065,22 +4253,22 @@ msgid "Pareggio: 60 a 60!"
 msgstr "¡Empate a 60!"
 
 #: src/games/briscola/BriscolaTable.tsx
+msgid "Avete vinto la partita al meglio di 3!"
+msgstr "¡Habéis ganado al mejor de 3!"
+
+#: src/games/briscola/BriscolaTable.tsx
 #: src/games/rubamazzo/RubamazzoTable.tsx
 msgid "Hai vinto la partita al meglio di 3!"
 msgstr "¡Has ganado al mejor de 3!"
 
 #: src/games/briscola/BriscolaTable.tsx
+msgid "Vincono {names} al meglio di 3!"
+msgstr "¡{names} ganan al mejor de 3!"
+
+#: src/games/briscola/BriscolaTable.tsx
 #: src/games/rubamazzo/RubamazzoTable.tsx
 msgid "Vince {name} al meglio di 3!"
 msgstr "¡{name} gana al mejor de 3!"
-
-#: src/games/briscola/BriscolaTable.tsx
-msgid "Avete vinto la partita al meglio di 3!"
-msgstr "¡Habéis ganado al mejor de 3!"
-
-#: src/games/briscola/BriscolaTable.tsx
-msgid "Vincono {names} al meglio di 3!"
-msgstr "¡{names} ganan al mejor de 3!"
 
 #: src/games/briscola/BriscolaTable.tsx
 msgid "Avete vinto!"
@@ -4107,8 +4295,13 @@ msgid "{name} prende"
 msgstr "{name} se lleva la baza"
 
 #: src/games/briscola/BriscolaTable.tsx
+msgid "{name}: gioca una carta"
+msgstr "{name}: juega una carta"
+
+#: src/games/briscola/BriscolaTable.tsx
 #: src/games/burraco/BurracoTable.tsx
 #: src/games/farkle/FarkleTable.tsx
+#: src/games/fivedice/FiveDiceTable.tsx
 #: src/games/kaboo/KabooTable.tsx
 #: src/games/ludo/LudoTable.tsx
 #: src/games/oca/OcaTable.tsx
@@ -4117,10 +4310,6 @@ msgstr "{name} se lleva la baza"
 #: src/games/tris/TrisOnline.tsx
 msgid "Tocca a {name}…"
 msgstr "Le toca a {name}…"
-
-#: src/games/briscola/BriscolaTable.tsx
-msgid "{name}: gioca una carta"
-msgstr "{name}: juega una carta"
 
 #: src/games/briscola/BriscolaTable.tsx
 #: src/games/kaboo/KabooTable.tsx
@@ -4395,6 +4584,7 @@ msgid "Il mazzo è finito: smazzata chiusa senza bonus"
 msgstr "Se acabó el mazo: mano terminada sin bonus"
 
 #: src/games/burraco/BurracoTable.tsx
+#: src/games/fivedice/FiveDiceTable.tsx
 #: src/games/rubamazzo/RubamazzoTable.tsx
 #: src/games/snake/SnakeLocal.tsx
 #: src/games/solitaire/SolitaireSolo.tsx
@@ -5091,12 +5281,14 @@ msgstr "Tiempo para la jugada"
 
 #: src/games/domino/DominoLocal.tsx
 #: src/games/farkle/FarkleLocal.tsx
+#: src/games/fivedice/FiveDiceLocal.tsx
 #: src/pages/RecordsBoard.tsx
 msgid "Giocatori"
 msgstr "Jugadores"
 
 #: src/games/domino/DominoLocal.tsx
 #: src/games/farkle/FarkleLocal.tsx
+#: src/games/fivedice/FiveDiceLocal.tsx
 #: src/games/kaboo/KabooLocal.tsx
 msgid "1 contro 1"
 msgstr "1 contra 1"
@@ -5330,6 +5522,7 @@ msgid "Singolo 5"
 msgstr "Un 5"
 
 #: src/games/farkle/FarkleCombos.tsx
+#: src/games/fivedice/boxes.ts
 #: src/games/index.ts
 msgid "Tris"
 msgstr "Tres en raya"
@@ -5343,6 +5536,7 @@ msgid "1-1-1: {ones}"
 msgstr "1-1-1: {ones}"
 
 #: src/games/farkle/FarkleCombos.tsx
+#: src/games/fivedice/boxes.ts
 msgid "Poker"
 msgstr "Póker"
 
@@ -5371,18 +5565,20 @@ msgid "Combinazioni"
 msgstr "Combinaciones"
 
 #: src/games/farkle/FarkleDice.tsx
-msgid "Dado {n}: messo da parte"
-msgstr "Dado {n}: apartado"
-
-#: src/games/farkle/FarkleDice.tsx
+#: src/games/fivedice/FiveDiceDie.tsx
 msgid "Dado {n}"
 msgstr "Dado {n}"
+
+#: src/games/farkle/FarkleDice.tsx
+msgid "Dado {n}: messo da parte"
+msgstr "Dado {n}: apartado"
 
 #: src/games/farkle/FarkleLocal.tsx
 msgid "Partita sullo stesso dispositivo"
 msgstr "Partida en el mismo dispositivo"
 
 #: src/games/farkle/FarkleLocal.tsx
+#: src/games/fivedice/FiveDiceLocal.tsx
 msgid "Tu e {cpus} computer"
 msgstr "Tú y {cpus} ordenadores"
 
@@ -5488,6 +5684,7 @@ msgid "Tempo scaduto: {who} perde i punti del turno"
 msgstr "Tiempo agotado: {who} pierde los puntos del turno"
 
 #: src/games/farkle/FarkleTable.tsx
+#: src/games/fivedice/FiveDiceTable.tsx
 #: src/games/oca/OcaTable.tsx
 msgid "I dadi rotolano…"
 msgstr "Los dados ruedan…"
@@ -5539,8 +5736,10 @@ msgid "Punti del turno"
 msgstr "Puntos del turno"
 
 #: src/games/farkle/FarkleTable.tsx
-msgid "Tira i dadi"
-msgstr "Tira los dados"
+#: src/games/fivedice/FiveDiceTable.tsx
+#: src/games/oca/OcaTable.tsx
+msgid "Lancia i dadi"
+msgstr "Tirar los dados"
 
 #: src/games/farkle/FarkleTable.tsx
 msgid "I dadi aspettano il lancio"
@@ -5551,7 +5750,9 @@ msgid "Farkle: {dice}"
 msgstr "Farkle: {dice}"
 
 #: src/games/farkle/FarkleTable.tsx
-msgid "Tocca i dadi per tirarli"
+#: src/games/fivedice/FiveDiceTable.tsx
+#: src/games/oca/OcaTable.tsx
+msgid "Tocca i dadi per lanciarli"
 msgstr "Toca los dados para tirarlos"
 
 #: src/games/farkle/FarkleTable.tsx
@@ -5666,6 +5867,203 @@ msgstr "Ganas cuando todas las fichas están en orden. El cronómetro empieza co
 #: src/games/fifteen/RulesFifteen.tsx
 msgid "Il tempo migliore e il minor numero di mosse restano salvati su questo dispositivo come record, e la partita in corso si salva da sola: la ritrovi quando torni. È un gioco per un giocatore: le partite non danno punti in classifica, che si guadagnano solo con le missioni."
 msgstr "El mejor tiempo y el menor número de movimientos quedan guardados en este dispositivo como récords, y la partida en curso se guarda sola: la encontrarás cuando vuelvas. Es un juego para un jugador: las partidas no dan puntos en la clasificación, que solo se ganan con las misiones."
+
+#: src/games/fivedice/BoxHelp.tsx
+msgid "Somma dei dadi che mostrano {face}."
+msgstr "Suma de los dados que muestran {face}."
+
+#: src/games/fivedice/BoxHelp.tsx
+msgid "Almeno 3 dadi uguali: vale la somma di tutti i dadi."
+msgstr "Al menos 3 dados iguales: vale la suma de todos los dados."
+
+#: src/games/fivedice/BoxHelp.tsx
+msgid "Almeno 4 dadi uguali: vale la somma di tutti i dadi."
+msgstr "Al menos 4 dados iguales: vale la suma de todos los dados."
+
+#: src/games/fivedice/BoxHelp.tsx
+msgid "3 dadi uguali più altri 2 uguali: vale sempre {full} punti."
+msgstr "3 dados iguales más otros 2 iguales: vale siempre {full} puntos."
+
+#: src/games/fivedice/BoxHelp.tsx
+msgid "4 numeri in fila (in qualsiasi ordine): vale sempre {small} punti."
+msgstr "4 números seguidos (en cualquier orden): vale siempre {small} puntos."
+
+#: src/games/fivedice/BoxHelp.tsx
+msgid "5 numeri in fila (in qualsiasi ordine): vale sempre {large} punti."
+msgstr "5 números seguidos (en cualquier orden): vale siempre {large} puntos."
+
+#: src/games/fivedice/BoxHelp.tsx
+msgid "5 dadi uguali: vale {five} punti."
+msgstr "5 dados iguales: vale {five} puntos."
+
+#: src/games/fivedice/BoxHelp.tsx
+msgid "Qualsiasi combinazione: vale la somma di tutti i dadi."
+msgstr "Cualquier combinación: vale la suma de todos los dados."
+
+#: src/games/fivedice/BoxHelp.tsx
+msgid "In questo esempio: {points} punti"
+msgstr "En este ejemplo: {points} puntos"
+
+#: src/games/fivedice/FiveDiceDie.tsx
+msgid "Dado {n}: bloccato"
+msgstr "Dado {n}: bloqueado"
+
+#: src/games/fivedice/FiveDiceDie.tsx
+msgid "BLOCCATO"
+msgstr "BLOQUEADO"
+
+#: src/games/fivedice/FiveDiceRules.tsx
+msgid "Fare più punti degli avversari riempiendo tutte le {rounds} caselle della tabella con le migliori combinazioni di 5 dadi."
+msgstr "Hacer más puntos que los rivales llenando las {rounds} casillas de la tabla con las mejores combinaciones de 5 dados."
+
+#: src/games/fivedice/FiveDiceRules.tsx
+msgid "Si gioca da 2 a 4, online o contro il computer. A ogni turno hai fino a 3 lanci:"
+msgstr "Se juega de 2 a 4, online o contra el ordenador. En cada turno tienes hasta 3 tiradas:"
+
+#: src/games/fivedice/FiveDiceRules.tsx
+msgid "tocca i dadi per il primo lancio;"
+msgstr "toca los dados para la primera tirada;"
+
+#: src/games/fivedice/FiveDiceRules.tsx
+msgid "tocca un dado per <0>bloccarlo</0> (o sbloccarlo): resta fermo nei lanci successivi;"
+msgstr "toca un dado para <0>bloquearlo</0> (o desbloquearlo): se queda quieto en las siguientes tiradas;"
+
+#: src/games/fivedice/FiveDiceRules.tsx
+msgid "tocca il vassoio intorno ai dadi per rilanciare solo quelli liberi."
+msgstr "toca la bandeja alrededor de los dados para volver a tirar solo los libres."
+
+#: src/games/fivedice/FiveDiceRules.tsx
+msgid "Il turno finisce quando tocchi una casella libera della tua colonna: la tabella mostra tra parentesi quanti punti vale ogni casella con i dadi di ora. Se nessuna combinazione va bene devi comunque scegliere una casella, che vale 0 punti."
+msgstr "El turno termina cuando tocas una casilla libre de tu columna: la tabla muestra entre corchetes cuántos puntos vale cada casilla con los dados de ahora. Si ninguna combinación sirve, igualmente debes elegir una casilla, que vale 0 puntos."
+
+#: src/games/fivedice/FiveDiceRules.tsx
+msgid "Le caselle"
+msgstr "Las casillas"
+
+#: src/games/fivedice/FiveDiceRules.tsx
+msgid "Bonus: se le caselle da Assi a Sei arrivano insieme ad almeno {upperTarget} punti, guadagni altri {upperBonus} punti."
+msgstr "Bonus: si las casillas de Ases a Seises suman al menos {upperTarget} puntos, ganas {upperBonus} puntos más."
+
+#: src/games/fivedice/FiveDiceRules.tsx
+msgid "Ogni altro 5 Dice, dopo averne già segnato uno da {five} punti, vale {extraFive} punti in più, in qualunque casella lo segni."
+msgstr "Cada 5 Dice más, después de haber anotado uno de {five} puntos, vale {extraFive} puntos extra, en cualquier casilla que lo anotes."
+
+#: src/games/fivedice/FiveDiceRules.tsx
+msgid "Dopo {rounds} turni a testa, quando la tabella è piena, vince chi ha il totale più alto. A pari punti è parità."
+msgstr "Tras {rounds} turnos cada uno, cuando la tabla está llena, gana quien tiene el total más alto. Con los mismos puntos es empate."
+
+#: src/games/fivedice/FiveDiceTable.tsx
+msgid "Lanci finiti: tocca una casella per segnare i punti"
+msgstr "Sin tiradas: toca una casilla para anotar los puntos"
+
+#: src/games/fivedice/FiveDiceTable.tsx
+msgid "Sblocca un dado per lanciare, oppure tocca una casella"
+msgstr "Desbloquea un dado para tirar, o toca una casilla"
+
+#: src/games/fivedice/FiveDiceTable.tsx
+msgid "Tocca i dadi per bloccarli, il vassoio per rilanciare gli altri (lanci rimasti: {n})"
+msgstr "Toca los dados para bloquearlos, la bandeja para volver a tirar los demás (tiradas restantes: {n})"
+
+#: src/games/fivedice/FiveDiceTable.tsx
+msgid "Libera"
+msgstr "Libre"
+
+#: src/games/fivedice/FiveDiceTable.tsx
+msgid "Segna {points} punti in {name}"
+msgstr "Anotar {points} puntos en {name}"
+
+#: src/games/fivedice/FiveDiceTable.tsx
+msgid "Com'è fatta: {name}"
+msgstr "Cómo es: {name}"
+
+#: src/games/fivedice/FiveDiceTable.tsx
+msgid "Punteggio: {total}"
+msgstr "Puntuación: {total}"
+
+#: src/games/fivedice/FiveDiceTable.tsx
+msgid "Turno"
+msgstr "Turno"
+
+#: src/games/fivedice/FiveDiceTable.tsx
+msgid "{round} / {rounds}"
+msgstr "{round} / {rounds}"
+
+#: src/games/fivedice/FiveDiceTable.tsx
+msgid "Lanci: {rolls} di {max}"
+msgstr "Tiradas: {rolls} de {max}"
+
+#: src/games/fivedice/FiveDiceTable.tsx
+msgid "Combinazione"
+msgstr "Combinación"
+
+#: src/games/fivedice/FiveDiceTable.tsx
+msgid "Bonus (+{bonus})"
+msgstr "Bonus (+{bonus})"
+
+#: src/games/fivedice/FiveDiceTable.tsx
+msgid "Altri 5 Dice (+{extra})"
+msgstr "Otros 5 Dice (+{extra})"
+
+#: src/games/fivedice/FiveDiceTable.tsx
+msgid "TOTALE"
+msgstr "TOTAL"
+
+#: src/games/fivedice/FiveDiceTable.tsx
+msgid "Un altro 5 Dice: +{extra} punti, in qualunque casella lo segni"
+msgstr "Otro 5 Dice: +{extra} puntos, en cualquier casilla que lo anotes"
+
+#: src/games/fivedice/FiveDiceTable.tsx
+msgid "Rilancia i dadi non bloccati"
+msgstr "Volver a tirar los dados no bloqueados"
+
+#: src/games/fivedice/FiveDiceTable.tsx
+#: src/games/index.ts
+msgid "5 Dice"
+msgstr "5 Dice"
+
+#: src/games/fivedice/boxes.ts
+msgid "Assi (1)"
+msgstr "Ases (1)"
+
+#: src/games/fivedice/boxes.ts
+msgid "Due (2)"
+msgstr "Doses (2)"
+
+#: src/games/fivedice/boxes.ts
+msgid "Tre (3)"
+msgstr "Treses (3)"
+
+#: src/games/fivedice/boxes.ts
+msgid "Quattro (4)"
+msgstr "Cuatros (4)"
+
+#: src/games/fivedice/boxes.ts
+msgid "Cinque (5)"
+msgstr "Cincos (5)"
+
+#: src/games/fivedice/boxes.ts
+msgid "Sei (6)"
+msgstr "Seises (6)"
+
+#: src/games/fivedice/boxes.ts
+msgid "Full (25)"
+msgstr "Full (25)"
+
+#: src/games/fivedice/boxes.ts
+msgid "Scala minima (30)"
+msgstr "Escalera menor (30)"
+
+#: src/games/fivedice/boxes.ts
+msgid "Scala massima (40)"
+msgstr "Escalera mayor (40)"
+
+#: src/games/fivedice/boxes.ts
+msgid "5 Dice (50)"
+msgstr "5 Dice (50)"
+
+#: src/games/fivedice/boxes.ts
+msgid "Chance"
+msgstr "Chance"
 
 #: src/games/forza4/Forza4Board.tsx
 #: src/games/scartino/ScartinoCard.tsx
@@ -6104,6 +6502,10 @@ msgstr "Farkle"
 #: src/games/index.ts
 msgid "Lancia sei dadi, metti da parte i punti e sappi quando fermarti."
 msgstr "Tira seis dados, aparta los puntos y sabe cuándo parar."
+
+#: src/games/index.ts
+msgid "Cinque dadi, tre lanci e tredici caselle: chi fa più punti vince."
+msgstr "Cinco dados, tres tiradas y trece casillas: gana quien hace más puntos."
 
 #: src/games/index.ts
 msgid "Solitario Sfida"
@@ -6545,13 +6947,17 @@ msgstr "Jugador"
 msgid "Mano"
 msgstr "Mano"
 
+#: src/games/lazyGame.tsx
+msgid "Non è stato possibile caricare il gioco. Controlla la connessione."
+msgstr "No se ha podido cargar el juego. Comprueba la conexión."
+
 #: src/games/ludo/LudoBoard.tsx
 msgid "Pedina {n} {color}"
 msgstr "Ficha {n} ({color})"
 
 #: src/games/ludo/LudoBoard.tsx
-msgid "Tira il dado"
-msgstr "Tira el dado"
+msgid "Lancia il dado"
+msgstr "Tirar el dado"
 
 #: src/games/ludo/LudoBoard.tsx
 msgid "Dado: {n}"
@@ -6666,8 +7072,8 @@ msgid "scegli una pedina"
 msgstr "elige una ficha"
 
 #: src/games/ludo/LudoTable.tsx
-msgid "Tocca il dado per tirare"
-msgstr "Toca el dado para tirar"
+msgid "Tocca il dado per lanciarlo"
+msgstr "Toca el dado para tirarlo"
 
 #: src/games/ludo/geometry.ts
 msgid "Rosso"
@@ -6977,16 +7383,8 @@ msgid "Turni da saltare"
 msgstr "Turnos sin jugar"
 
 #: src/games/oca/OcaTable.tsx
-msgid "Lancia i dadi"
-msgstr "Tirar los dados"
-
-#: src/games/oca/OcaTable.tsx
 msgid "Dadi: {a} e {b}"
 msgstr "Dados: {a} y {b}"
-
-#: src/games/oca/OcaTable.tsx
-msgid "Tocca i dadi per lanciarli"
-msgstr "Toca los dados para tirarlos"
 
 #: src/games/rps/RpsRules.tsx
 msgid "Battere l'avversario scegliendo il simbolo giusto, round dopo round."
@@ -7872,8 +8270,8 @@ msgid "Completa le missioni di Snake per sbloccare nuove skin."
 msgstr "Completa las misiones de Snake para desbloquear nuevos aspectos."
 
 #: src/games/snake/SnakeLocal.tsx
-msgid "Si parte piano e il serpente accelera a ogni frutto."
-msgstr "Empieza despacio y la serpiente acelera con cada fruta."
+msgid "Si parte piano e il serpente accelera a ogni frutto, fino alla velocità di Difficile."
+msgstr "Empieza despacio y la serpiente acelera con cada fruta, hasta la velocidad de Difícil."
 
 #: src/games/snake/SnakeLocal.tsx
 msgid "Velocità lenta e costante per tutta la partita."
@@ -7971,8 +8369,8 @@ msgid "Prima della partita si sceglie la velocità:"
 msgstr "Antes de la partida se elige la velocidad:"
 
 #: src/games/snake/SnakeRules.tsx
-msgid "<0>Classica</0>: si parte piano e il serpente accelera a ogni frutto."
-msgstr "<0>Clásica</0>: empieza despacio y la serpiente acelera con cada fruta."
+msgid "<0>Classica</0>: si parte piano e il serpente accelera a ogni frutto, fino alla velocità di <1>Difficile</1>."
+msgstr "<0>Clásica</0>: empieza despacio y la serpiente acelera con cada fruta, hasta la velocidad de <1>Difícil</1>."
 
 #: src/games/snake/SnakeRules.tsx
 msgid "<0>Facile</0>, <1>Medio</1> e <2>Difficile</2>: la velocità resta la stessa per tutta la partita."
@@ -8757,6 +9155,10 @@ msgstr "La partida en curso se perderá."
 msgid "Server non raggiungibile"
 msgstr "Servidor no disponible"
 
+#: src/net/push.ts
+msgid "Non è stato possibile attivare le notifiche su questo browser"
+msgstr "No se han podido activar las notificaciones en este navegador"
+
 #: src/pages/AccountPage.tsx
 msgid "Account"
 msgstr "Cuenta"
@@ -9276,14 +9678,6 @@ msgstr "Ya no hay suficientes jugadores para la revancha."
 #: src/pages/RoomPage.tsx
 msgid "Apri lo schermo spettatore"
 msgstr "Abrir la pantalla de espectador"
-
-#: src/pages/RoomPage.tsx
-msgid "Aggiornamento del server: la partita riprende tra poco…"
-msgstr "Actualización del servidor: la partida se reanuda en breve…"
-
-#: src/pages/RoomPage.tsx
-msgid "Connessione persa, riconnessione…"
-msgstr "Conexión perdida, reconectando…"
 
 #: src/pages/RoomPage.tsx
 #: src/pages/WatchPage.tsx

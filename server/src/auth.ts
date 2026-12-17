@@ -1,6 +1,16 @@
 import { createHash, randomBytes, scrypt as scryptCb, timingSafeEqual, type ScryptOptions } from 'node:crypto';
 import express, { type Request, type Response } from 'express';
-import { getAvatar, getFrame, getTitle, isLang, isRewardUnlocked, isUnlocked, msg, type Account, type MsgParams } from '@veroplay/shared';
+import {
+  getAvatar,
+  getFrame,
+  getTitle,
+  isLang,
+  isRewardUnlocked,
+  isUnlocked,
+  msg,
+  type Account,
+  type MsgParams,
+} from '@veroplay/shared';
 import {
   accountById,
   accountByLogin,
@@ -34,7 +44,7 @@ import { DB_RETRIES, withRetry } from './retry';
  * device stores a new token in `sessions`, mapped to the account.
  */
 
-const sha256 = (s: string) => createHash('sha256').update(s).digest('hex');
+export const sha256 = (s: string) => createHash('sha256').update(s).digest('hex');
 
 /** Player id of a guest token (the first 16 hex chars of its hash, as before accounts). */
 export const guestId = (token: string) => sha256(token).slice(0, 16);
@@ -154,7 +164,10 @@ export function ipKey(ip: string) {
   const left = head ? head.split(':') : [];
   const right = tail ? tail.split(':') : [];
   const groups = [...left, ...Array(Math.max(0, 8 - left.length - right.length)).fill('0'), ...right];
-  return `${groups.slice(0, 4).map((g) => g.toLowerCase().replace(/^0+(?=.)/, '')).join(':')}::/64`;
+  return `${groups
+    .slice(0, 4)
+    .map((g) => g.toLowerCase().replace(/^0+(?=.)/, ''))
+    .join(':')}::/64`;
 }
 
 // --- HTTP API ---
@@ -189,7 +202,8 @@ authRouter.post('/register', async (req, res) => {
   if (!token) return fail(res, 401, msg('Token mancante'));
   const input = validate(req.body ?? {});
   if ('error' in input) return fail(res, 400, input.error!);
-  if (await sessionUser(sha256(token))) return fail(res, 409, msg('Hai già un account: esci prima di crearne un altro'));
+  if (await sessionUser(sha256(token)))
+    return fail(res, 409, msg('Hai già un account: esci prima di crearne un altro'));
   const id = await resolvePlayer(token);
   // A token that already created an account (and logged out) can't make another:
   // the official client switches to a new token on logout.
@@ -206,7 +220,10 @@ authRouter.post('/register', async (req, res) => {
   try {
     const passwordHash = await hashPassword(input.password);
     const lang = isLang(req.body?.lang) ? req.body.lang : null;
-    account = await createAccount({ id, username: input.username, email: input.email, passwordHash, lang }, sha256(token));
+    account = await createAccount(
+      { id, username: input.username, email: input.email, passwordHash, lang },
+      sha256(token),
+    );
   } catch (e) {
     // Lost a race with another registration using the same name or email.
     console.error('Registration failed', e);
@@ -242,7 +259,11 @@ authRouter.post('/login', async (req, res) => {
   const token = randomBytes(32).toString('hex');
   await addSession(sha256(token), account.id);
   const { username, email, avatar, title, frame, lang, createdAt, emailVerified } = account;
-  res.json({ ok: true, token, account: { username, email, avatar, title, frame, lang, createdAt, emailVerified } satisfies Account });
+  res.json({
+    ok: true,
+    token,
+    account: { username, email, avatar, title, frame, lang, createdAt, emailVerified } satisfies Account,
+  });
 });
 
 // --- Password recovery ---
@@ -250,7 +271,10 @@ authRouter.post('/login', async (req, res) => {
 const RESET_TTL_MINUTES = 30;
 
 // Expired reset tokens are dropped every hour.
-setInterval(() => void cleanPasswordResets().catch((e) => console.error('Reset cleanup failed', e)), 60 * MINUTE).unref();
+setInterval(
+  () => void cleanPasswordResets().catch((e) => console.error('Reset cleanup failed', e)),
+  60 * MINUTE,
+).unref();
 
 /**
  * Address of the site in emailed links. Taken from MAIL_APP_URL: the Host header
@@ -438,7 +462,8 @@ for (const kind of ['title', 'frame'] as const) {
     const id: unknown = req.body?.[kind];
     const find = kind === 'title' ? getTitle : getFrame;
     const reward = id === null ? null : typeof id === 'string' ? find(id) : undefined;
-    if (reward === undefined) return fail(res, 400, kind === 'title' ? msg('Titolo sconosciuto') : msg('Cornice sconosciuta'));
+    if (reward === undefined)
+      return fail(res, 400, kind === 'title' ? msg('Titolo sconosciuto') : msg('Cornice sconosciuta'));
     if (reward && !isRewardUnlocked(reward, await playerLevel(userId))) {
       return fail(res, 403, msg('Raggiungi il livello {level} per sbloccarlo'), { level: reward.level });
     }

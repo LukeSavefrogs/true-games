@@ -2,7 +2,8 @@
  * Plays whole games with the CPUs, checking every move with the rules
  * (as the server does) and that no card is lost or duplicated.
  */
-import { describe, expect, it } from 'vitest';
+import * as fc from 'fast-check';
+import { afterEach, describe, expect, it, vi } from 'vitest';
 import type { PlayerId, TurnBasedGame } from './game';
 import { airhockey, airHockeyCpuAim, airHockeyCpuInit, type AirHockeyLevel } from './games/airhockey';
 import {
@@ -18,6 +19,7 @@ import { dama, damaCpuMove, type DamaState } from './games/dama';
 import { briscola, briscolaCpuMove, briscolaView, type BriscolaState } from './games/briscola';
 import { domino, dominoCpuMove, dominoView, type DominoState } from './games/domino';
 import { farkle, farkleCpuMove, type FarkleLevel, type FarkleState } from './games/farkle';
+import { fivedice, fiveDiceCpuMove, type FiveDiceLevel, type FiveDiceState } from './games/fivedice';
 import { kaboo, kabooCpuMove, type KabooState } from './games/kaboo';
 import { forza4, forza4CpuMove, type Forza4State } from './games/forza4';
 import { ludo, ludoCpuMove, type LudoState } from './games/ludo';
@@ -27,6 +29,7 @@ import { rubamazzo, rubamazzoCpuMove, type RubamazzoState, type RubamazzoView } 
 import { scartino, scartinoCpuMove, scartinoView, type ScartinoState } from './games/scartino';
 import { scopa, scopaCpuMove, scopaView, type ScopaState } from './games/scopa';
 import { tris, trisCpuMove, type TrisState } from './games/tris';
+import { seededRng } from './random';
 
 interface Case<S> {
   game: TurnBasedGame<S, unknown>;
@@ -109,7 +112,8 @@ const cases = [
     players: [2, 3, 4],
     options: [{}, { length: '50' }, { king: 'look' }],
     cpu: (s: KabooState, p: PlayerId) => kabooCpuMove(s, p, s.hand % 2 ? 'facile' : 'difficile'),
-    cards: (s: KabooState) => s.deck.length + s.discard.length + s.slots.flat().filter(Boolean).length + (s.drawn ? 1 : 0),
+    cards: (s: KabooState) =>
+      s.deck.length + s.discard.length + s.slots.flat().filter(Boolean).length + (s.drawn ? 1 : 0),
     total: 54,
   } satisfies Case<KabooState>,
   {
@@ -132,7 +136,9 @@ const cases = [
     cpu: (s: BattleshipState, p: PlayerId) => {
       const me = s.players.indexOf(p);
       const levels: BattleshipLevel[] = ['facile', 'media', 'difficile'];
-      return { fire: battleshipCpuShot(battleshipView(s, p).seas[1 - me], s.land, levels[(me + s.shots[0].length) % 3]) };
+      return {
+        fire: battleshipCpuShot(battleshipView(s, p).seas[1 - me], s.land, levels[(me + s.shots[0].length) % 3]),
+      };
     },
   } satisfies Case<BattleshipState>,
   {
@@ -148,7 +154,8 @@ const cases = [
     options: [{ length: 'single' }, { length: '100' }, { length: '50', teams: 'all' }],
     cpu: (s: DominoState, p: PlayerId) => dominoCpuMove(dominoView(s, p)),
     // The tiles of a hand are all in the hands, the stock or the line.
-    cards: (s: DominoState) => s.stock.length + s.hands.flat().length + (s.center ? 1 : 0) + s.left.length + s.right.length,
+    cards: (s: DominoState) =>
+      s.stock.length + s.hands.flat().length + (s.center ? 1 : 0) + s.left.length + s.right.length,
     total: 28,
   } satisfies Case<DominoState>,
   {
@@ -157,6 +164,11 @@ const cases = [
     options: [{}, { mode: 'classic' }, { timer: 'turn20' }],
     cpu: (s: FarkleState) => farkleCpuMove(s, (['facile', 'media', 'difficile'] as FarkleLevel[])[s.turn % 3]),
   } satisfies Case<FarkleState>,
+  {
+    game: fivedice,
+    players: [2, 3, 4],
+    cpu: (s: FiveDiceState) => fiveDiceCpuMove(s, (['facile', 'media', 'difficile'] as FiveDiceLevel[])[s.turn % 3]),
+  } satisfies Case<FiveDiceState>,
   {
     game: dama,
     players: [2],
@@ -182,16 +194,26 @@ const cases = [
   } satisfies Case<OcaState>,
 ] as Case<unknown>[];
 
+afterEach(() => {
+  vi.restoreAllMocks();
+});
+
 describe.each(cases.map((c) => [c.game.id, c] as const))('%s played to the end', (_, c) => {
   for (const n of c.players) {
     for (const options of c.options ?? [{}]) {
       it(`with ${n} players and ${JSON.stringify(options)}`, () => {
-        for (let round = 0; round < 5; round++) {
-          const players = ids(n);
-          const { result } = playOut(c, players, options);
-          for (const w of result.winners) expect(players).toContain(w);
-          expect(c.game.participants(c.game.setup(players, options))).toEqual(players);
-        }
+        // Each run plays with Math.random seeded: a failure names a seed
+        // that replays the same game.
+        fc.assert(
+          fc.property(fc.integer(), (seed) => {
+            vi.spyOn(Math, 'random').mockImplementation(seededRng(seed));
+            const players = ids(n);
+            const { result } = playOut(c, players, options);
+            for (const w of result.winners) expect(players).toContain(w);
+            expect(c.game.participants(c.game.setup(players, options))).toEqual(players);
+          }),
+          { numRuns: 5 },
+        );
       });
     }
   }

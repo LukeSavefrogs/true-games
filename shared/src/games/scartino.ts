@@ -1,5 +1,6 @@
 import { msg } from '../i18n';
 import type { GameOption, GameOptions, GameResult, MoveCheck, PlayerId, TurnBasedGame } from '../game';
+import { randomItem, shuffle } from '../random';
 
 /**
  * Scartino: discard a card of the same color or symbol as the one on top.
@@ -44,19 +45,23 @@ export const SCARTINO_OPTIONS: readonly GameOption[] = [
   {
     id: 'stacking',
     label: msg('Accumulo'),
-    description: msg('Rispondi a un Pesca 2 con un Pesca 2 e a un +4 con un +4: chi non risponde pesca il totale e salta il turno.'),
+    description: msg(
+      'Rispondi a un Pesca 2 con un Pesca 2 e a un +4 con un +4: chi non risponde pesca il totale e salta il turno.',
+    ),
     default: false,
   },
   {
     id: 'twinCard',
     label: msg('Carta gemella'),
-    description: msg('Chi ha una carta identica a quella appena scartata può giocarla subito, anche fuori turno: il gioco riprende da lui.'),
+    description: msg(
+      'Chi ha una carta identica a quella appena scartata può giocarla subito, anche fuori turno: il gioco riprende da lui.',
+    ),
     default: false,
   },
   {
     id: 'specialFinish',
     label: msg('Chiusura speciale'),
-    description: msg("Puoi chiudere la partita anche con una carta speciale, non solo con un numero."),
+    description: msg('Puoi chiudere la partita anche con una carta speciale, non solo con un numero.'),
     default: false,
   },
 ];
@@ -146,15 +151,6 @@ export function scartinoDeck(): ScartinoCard[] {
   return cards.map((c, id) => ({ id, ...c }));
 }
 
-function shuffle<T>(list: T[]): T[] {
-  const a = list.slice();
-  for (let i = a.length - 1; i > 0; i--) {
-    const j = Math.floor(Math.random() * (i + 1));
-    [a[i], a[j]] = [a[j], a[i]];
-  }
-  return a;
-}
-
 /** Can `card` be discarded on `top` with the active color `color`? */
 export const scartinoCanPlay = (card: ScartinoCard, top: ScartinoCard, color: number) =>
   isWild(card) || card.color === color || card.face === top.face;
@@ -207,7 +203,14 @@ function giveTurn(s: ScartinoState, from: number, next: number) {
 }
 
 /** Discards `card` from `me`'s hand and applies its effect (mutates `s`). */
-function discard(s: ScartinoState, me: number, cardId: number, color: number | undefined, call: boolean, twin: boolean) {
+function discard(
+  s: ScartinoState,
+  me: number,
+  cardId: number,
+  color: number | undefined,
+  call: boolean,
+  twin: boolean,
+) {
   const hand = s.hands[me];
   const card = hand.find((c) => c.id === cardId)!;
   s.hands[me] = hand.filter((c) => c !== card);
@@ -352,7 +355,7 @@ export const scartino: TurnBasedGame<ScartinoState, ScartinoMove> = {
       case 'twin': {
         if (!s.rules.twinCard) return fail(msg('La carta gemella non è attiva'));
         if (s.twinFrom === null) return fail(msg('Troppo tardi per la carta gemella'));
-        if (s.twinFrom === me) return fail(msg("Hai appena scartato tu"));
+        if (s.twinFrom === me) return fail(msg('Hai appena scartato tu'));
         const card = hand.find((c) => c.id === m.card);
         if (!card) return fail(msg('Non hai questa carta'));
         if (!sameCard(card, top(s))) return fail(msg('La carta non è identica a quella scartata'));
@@ -385,7 +388,9 @@ export const scartino: TurnBasedGame<ScartinoState, ScartinoMove> = {
         if (!card) return fail(msg('Non hai questa carta'));
         if (s.drawn !== null && card.id !== s.drawn) return fail(msg('Puoi giocare solo la carta pescata'));
         if (!canPlayNow(s, card, top(s))) {
-          return fail(s.pending > 0 ? msg('Rispondi con la stessa carta o pesca') : msg('Questa carta non si può scartare'));
+          return fail(
+            s.pending > 0 ? msg('Rispondi con la stessa carta o pesca') : msg('Questa carta non si può scartare'),
+          );
         }
         if (!canFinishWith(s, hand, card)) return fail(msg("L'ultima carta deve essere un numero"));
         const r = discardExtras(card, m);
@@ -511,7 +516,7 @@ export function scartinoBestColor(hand: ScartinoCard[]): number {
   for (const c of hand) if (c.color !== null) count[c.color]++;
   const max = Math.max(...count);
   const best = count.flatMap((n, i) => (n === max ? [i] : []));
-  return best[Math.floor(Math.random() * best.length)];
+  return randomItem(best);
 }
 
 /** Discard of `card` with color and "Scartino!" chosen by the CPU. */
@@ -555,7 +560,7 @@ export function scartinoCpuMove(v: ScartinoView, forget = 0.15): ScartinoMove {
   };
   const best = Math.max(...cards.map(score));
   const options = cards.filter((c) => score(c) === best);
-  const card = options[Math.floor(Math.random() * options.length)];
+  const card = randomItem(options);
   return { type: 'play', ...cpuDiscard(v, card, forget) };
 }
 

@@ -145,6 +145,8 @@ export interface UserCard {
 export interface Friend extends UserCard {
   status: Presence;
   level: number;
+  /** Gets push notifications: can be invited even when offline. */
+  notifiable: boolean;
 }
 
 /** A search result: no status, only the relation with whoever searched. */
@@ -171,6 +173,31 @@ export interface GameInvite {
   team: boolean;
 }
 
+/** How long before the same friend can be invited again (the first invite may have been missed). */
+export const REINVITE_MS = 30 * 1000;
+
+/** Kinds of push notification a player can turn on or off. */
+export const PUSH_KINDS = ['invite', 'friend-request', 'friend-accepted'] as const;
+export type PushKind = (typeof PUSH_KINDS)[number];
+
+/** A push notification, as the service worker shows it (texts already translated). */
+export interface PushMessage {
+  title: string;
+  body: string;
+  /** Page opened by a tap on it. */
+  url: string;
+  /** Notifications with the same tag replace each other. */
+  tag: string;
+  /** Alerts again when it replaces a notification still shown (same tag). */
+  renotify?: boolean;
+}
+
+/** A device's push subscription, as `PushSubscription.toJSON()` gives it. */
+export interface PushSubscriptionJSON {
+  endpoint: string;
+  keys: { p256dh: string; auth: string };
+}
+
 /** Per-player data used to order the home catalog. */
 export interface CatalogPrefs {
   /** Starred games, oldest first. */
@@ -181,7 +208,10 @@ export interface CatalogPrefs {
 
 export interface ClientToServer {
   /** With `marathon`, a marathon room (`gameId` is ignored); `lang` is for games with words. */
-  'room:create': (p: { gameId: string; name: string; marathon?: { length: unknown; lang?: unknown } }, ack: (r: Ack<{ code: string }>) => void) => void;
+  'room:create': (
+    p: { gameId: string; name: string; marathon?: { length: unknown; lang?: unknown } },
+    ack: (r: Ack<{ code: string }>) => void,
+  ) => void;
   'room:join': (p: { code: string; name: string }, ack: (r: Ack<{ code: string; you: PlayerId }>) => void) => void;
   /** Watches a room without taking a seat (spectator screen). */
   'room:watch': (p: { code: string }, ack: (r: Ack<{ code: string }>) => void) => void;
@@ -199,7 +229,10 @@ export interface ClientToServer {
   /** Sends an emoji or a preset phrase to the other players in the room. */
   'room:react': (p: { reaction: string }, ack: (r: Ack) => void) => void;
   /** With `friends`, only the player and their friends. */
-  'stats:leaderboard': (p: { gameId: string | null; friends?: boolean }, ack: (r: Ack<{ rows: LeaderboardRow[] }>) => void) => void;
+  'stats:leaderboard': (
+    p: { gameId: string | null; friends?: boolean },
+    ack: (r: Ack<{ rows: LeaderboardRow[] }>) => void,
+  ) => void;
   /**
    * Best single-player results of one game at one level (`level` null for
    * games without levels): accounts only, or with `friends` the player and
@@ -232,10 +265,21 @@ export interface ClientToServer {
   'friends:respond': (p: { userId: string; accept: boolean }, ack: (r: Ack) => void) => void;
   /** Removes a friend, or withdraws a request. */
   'friends:remove': (p: { userId: string }, ack: (r: Ack) => void) => void;
-  /** Invites an online friend to your room; `team` to play as partners. */
+  /** Invites a friend to your room (online, or reachable by push notification); `team` to play as partners. */
   'friends:invite': (p: { userId: string; team?: boolean }, ack: (r: Ack) => void) => void;
   /** Turns down an invite to a room. */
   'friends:decline': (p: { code: string }) => void;
+  /** Push notifications: the server's public key (null if they're off) and whether this device (`endpoint`) gets them. */
+  'push:status': (
+    p: { endpoint: string | null },
+    ack: (r: Ack<{ publicKey: string | null; subscribed: boolean; off: PushKind[] }>) => void,
+  ) => void;
+  /** Turns one kind of notification on or off for the account (on every device); returns the kinds now off. */
+  'push:kind': (p: { kind: PushKind; on: boolean }, ack: (r: Ack<{ off: PushKind[] }>) => void) => void;
+  /** Turns on notifications of the account on this device. */
+  'push:subscribe': (p: { subscription: PushSubscriptionJSON }, ack: (r: Ack) => void) => void;
+  /** Turns them off on this device. */
+  'push:unsubscribe': (p: { endpoint: string }, ack: (r: Ack) => void) => void;
   /** This tab started or stopped a game played on the device (CPU, alone, same screen): friends see you "in partita". */
   'presence:local': (p: { playing: boolean }) => void;
 }

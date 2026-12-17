@@ -2,9 +2,9 @@
 
 ## Passi
 
-1. **Regole**: `shared/src/games/<gioco>.ts`, che implementa `TurnBasedGame` (`shared/src/game.ts`). Registralo in `shared/src/registry.ts`.
-2. **Test**: `shared/src/games/<gioco>.test.ts`, più un caso in `shared/src/playthrough.test.ts`, dove il computer gioca partite intere.
-3. **Schermata**: `client/src/games/<gioco>/`, registrata in `client/src/games/index.ts`, con:
+1. **Regole**: `shared/src/games/<gioco>.ts`, che implementa `TurnBasedGame` (`shared/src/game.ts`). Registralo in `shared/src/registry.ts`. Per il caso (mescolate, dadi, scelte casuali del computer) usa `shuffle`, `randomInt` e `randomItem` di `shared/src/random.ts`: accettano un `Rng` facoltativo, così i test possono passare `seededRng(seme)` e ottenere sempre la stessa partita.
+2. **Test**: `shared/src/games/<gioco>.test.ts`, più un caso in `shared/src/playthrough.test.ts`, dove il computer gioca partite intere. Ogni partita lì usa un seme diverso scelto da [fast-check](https://fast-check.dev): se una fallisce, l'errore indica il seme, così puoi rigiocare proprio quella partita.
+3. **Schermata**: `client/src/games/<gioco>/`, registrata in `client/src/games/index.ts` con `lazyGame(() => import(...))`, così il suo codice si scarica solo quando apri il gioco. Ha:
    - l'immagine in `art`: `client/src/assets/games/<gioco>.webp`, 640×480;
    - le regole in `Rules`, con le tre sezioni di `RulesSections` (Obiettivo, Come si gioca, Come si vince).
 4. **Missioni**: aggiungi il gioco a `GAME_PACE` in `shared/src/missions.ts` (un test lo controlla).
@@ -28,6 +28,8 @@ L'interfaccia `TurnBasedGame` li copre tutti. Guarda il gioco di esempio per ved
 | Opzioni | `options`: sì/no o una scelta tra valori | quasi tutti |
 
 Mostra il tempo rimasto con `TimerChip` e `useCountdown` (`client/src/components/TimerChip.tsx`). Un gioco può aggiungere un pulsante **Dettagli** alla schermata finale con `useEndDetails` (`client/src/components/endDetails.ts`), ad esempio per i punti dell'ultima mano.
+
+Nelle modalità sul dispositivo, tieni lo stato della partita (scelte iniziali, partita, punteggio) con `useSaved` invece di `useState`, e metti il tavolo dentro `<SaveScope name="game">` (`client/src/games/saveLocal.tsx`). Così ricaricando la pagina la partita riprende; uscendo dalla pagina viene dimenticata.
 
 ## Giochi in singolo
 

@@ -16,7 +16,8 @@ import {
   type DamaState,
 } from './dama';
 
-const setup = (options: Record<string, string | boolean> = {}) => dama.setup(['a', 'b'], cleanOptions(DAMA_OPTIONS, options));
+const setup = (options: Record<string, string | boolean> = {}) =>
+  dama.setup(['a', 'b'], cleanOptions(DAMA_OPTIONS, options));
 
 /** Cell from its name: column a–h from the left, row 1–8 from white's side. */
 const sq = (name: string) => (Number(name[1]) - 1) * 8 + name.charCodeAt(0) - 97;
@@ -32,7 +33,11 @@ function board(pieces: Record<string, DamaCell>): DamaCell[] {
   return cells;
 }
 
-const withBoard = (pieces: Record<string, DamaCell>, turn: 0 | 1 = 0, options: Record<string, string | boolean> = {}): DamaState => ({
+const withBoard = (
+  pieces: Record<string, DamaCell>,
+  turn: 0 | 1 = 0,
+  options: Record<string, string | boolean> = {},
+): DamaState => ({
   ...setup(options),
   board: board(pieces),
   turn,
@@ -48,8 +53,11 @@ const paths = (s: DamaState) => damaMoves(s.board, s.turn, s).map((m) => m.path)
 
 describe('dama', () => {
   it('labels the options with the right numbers', () => {
-    const labels = DAMA_OPTIONS.flatMap((o) => o.choices ?? []).map((c) => c.label).join(' ');
-    for (const n of [...Object.values(DAMA_TURN_SECONDS), ...Object.values(DAMA_CLOCK_MINUTES)]) expect(labels).toContain(String(n));
+    const labels = DAMA_OPTIONS.flatMap((o) => o.choices ?? [])
+      .map((c) => c.label)
+      .join(' ');
+    for (const n of [...Object.values(DAMA_TURN_SECONDS), ...Object.values(DAMA_CLOCK_MINUTES)])
+      expect(labels).toContain(String(n));
   });
 
   it('starts with 12 men each on the dark cells, a dark cell bottom right', () => {
@@ -115,7 +123,9 @@ describe('dama', () => {
     // Both kings capture one piece: the one taking a king.
     expect(paths(withBoard({ b3: 'W', c4: 'B', h3: 'W', g4: 'b' }))).toEqual([path('b3', 'd5')]);
     // Two pieces and one king each: the one meeting the king first.
-    expect(paths(withBoard({ b3: 'W', c4: 'B', c6: 'b', h3: 'W', g4: 'b', g6: 'B' }))).toEqual([path('b3', 'd5', 'b7')]);
+    expect(paths(withBoard({ b3: 'W', c4: 'B', c6: 'b', h3: 'W', g4: 'b', g6: 'B' }))).toEqual([
+      path('b3', 'd5', 'b7'),
+    ]);
   });
 
   it('stops a man when it is crowned during a capture', () => {

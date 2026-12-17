@@ -4,6 +4,7 @@ import { LUDO_BASE, ludoIsSafe, type LudoState } from '@veroplay/shared';
 import { useEffect, useState } from 'react';
 
 import { playSound } from '../../audio';
+import { DieFace, useTumble } from '../../components/dice';
 import { BASE_ORIGIN, COLOR_NAMES, HOME_COLUMN, TRACK, tokenPoint } from './geometry';
 import './ludo.css';
 
@@ -15,8 +16,7 @@ const STEP_MS = 120;
  */
 export function useSteppedTokens(target: number[][]) {
   const [shown, setShown] = useState(target);
-  const sameShape =
-    shown.length === target.length && shown.every((row, i) => row.length === target[i].length);
+  const sameShape = shown.length === target.length && shown.every((row, i) => row.length === target[i].length);
   const pending = sameShape && shown.some((row, i) => row.some((p, j) => p !== target[i][j]));
 
   useEffect(() => {
@@ -92,11 +92,17 @@ export function LudoBoard({ state, tokens, movable, onToken }: Props) {
           return (
             <g key={sq} className={startOf !== null ? `c${startOf}` : ''}>
               <rect
-                x={c + 0.04} y={r + 0.04} width="0.92" height="0.92" rx="0.12"
+                x={c + 0.04}
+                y={r + 0.04}
+                width="0.92"
+                height="0.92"
+                rx="0.12"
                 className={startOf !== null ? 'ludo-cell colored' : 'ludo-cell'}
               />
               {ludoIsSafe(sq) && (
-                <text x={c + 0.5} y={r + 0.56} className="ludo-star">★</text>
+                <text x={c + 0.5} y={r + 0.56} className="ludo-star">
+                  ★
+                </text>
               )}
             </g>
           );
@@ -104,14 +110,30 @@ export function LudoBoard({ state, tokens, movable, onToken }: Props) {
         {HOME_COLUMN.map((cells, color) => (
           <g key={color} className={`c${color}`}>
             {cells.map(([r, c], i) => (
-              <rect key={i} x={c + 0.04} y={r + 0.04} width="0.92" height="0.92" rx="0.12" className="ludo-cell colored" />
+              <rect
+                key={i}
+                x={c + 0.04}
+                y={r + 0.04}
+                width="0.92"
+                height="0.92"
+                rx="0.12"
+                className="ludo-cell colored"
+              />
             ))}
           </g>
         ))}
-        <g className="c0"><polygon points="6,6 7.5,7.5 6,9" className="ludo-finish" /></g>
-        <g className="c1"><polygon points="6,6 7.5,7.5 9,6" className="ludo-finish" /></g>
-        <g className="c2"><polygon points="9,6 7.5,7.5 9,9" className="ludo-finish" /></g>
-        <g className="c3"><polygon points="6,9 7.5,7.5 9,9" className="ludo-finish" /></g>
+        <g className="c0">
+          <polygon points="6,6 7.5,7.5 6,9" className="ludo-finish" />
+        </g>
+        <g className="c1">
+          <polygon points="6,6 7.5,7.5 9,6" className="ludo-finish" />
+        </g>
+        <g className="c2">
+          <polygon points="9,6 7.5,7.5 9,9" className="ludo-finish" />
+        </g>
+        <g className="c3">
+          <polygon points="6,9 7.5,7.5 9,9" className="ludo-finish" />
+        </g>
         <g className={`c${turnColor}`}>
           <circle cx="7.5" cy="7.5" r="0.35" className="ludo-turn-dot" />
         </g>
@@ -136,58 +158,34 @@ export function LudoBoard({ state, tokens, movable, onToken }: Props) {
   );
 }
 
-const PIPS: Record<number, number[]> = {
-  1: [4],
-  2: [0, 8],
-  3: [0, 4, 8],
-  4: [0, 2, 6, 8],
-  5: [0, 2, 4, 6, 8],
-  6: [0, 2, 3, 5, 6, 8],
-};
-
-/** Duration of the dice animation. */
-export const DICE_MS = 600;
-
-/** true while the die spins after a new roll (`rollKey` change). */
-export function useRolling(rollKey: number) {
-  const [settled, setSettled] = useState(rollKey);
-  useEffect(() => {
-    if (settled === rollKey) return;
-    const id = setTimeout(() => setSettled(rollKey), rollKey > settled ? DICE_MS : 0);
-    return () => clearTimeout(id);
-  }, [rollKey, settled]);
-  return rollKey > settled;
-}
-
 interface DiceProps {
   value: number | null;
   rolling: boolean;
   color: number;
   canRoll: boolean;
+  /** Someone else's turn: the die is faded. */
+  waiting: boolean;
   onRoll: () => void;
 }
 
-export function LudoDice({ value, rolling, color, canRoll, onRoll }: DiceProps) {
-  const [face, setFace] = useState(1);
+/** The die, in the color of who rolled it: tap it to roll. */
+export function LudoDice({ value, rolling, color, canRoll, waiting, onRoll }: DiceProps) {
+  const [face] = useTumble(rolling, 1);
 
   useEffect(() => {
-    if (!rolling) return;
-    playSound('dice');
-    const spin = setInterval(() => setFace(1 + Math.floor(Math.random() * 6)), 70);
-    return () => clearInterval(spin);
+    if (rolling) playSound('dice');
   }, [rolling]);
 
-  const shown = rolling || value === null ? face : value;
+  const shown = rolling ? face : (value ?? 1);
+  const state = canRoll ? 'ready' : waiting ? 'waiting' : '';
   return (
     <button
-      className={`ludo-dice c${color} ${rolling ? 'rolling' : ''} ${canRoll ? 'ready' : ''} ${value === null && !rolling ? 'idle' : ''}`}
+      className={`ludo-roll dice-roll c${color} ${state} ${value === null && !rolling ? 'idle' : ''}`}
       disabled={!canRoll || rolling}
       onClick={onRoll}
-      aria-label={canRoll ? t`Tira il dado` : t`Dado: ${ph({ n: shown })}`}
+      aria-label={canRoll ? t`Lancia il dado` : t`Dado: ${ph({ n: shown })}`}
     >
-      {Array.from({ length: 9 }, (_, i) => (
-        <span key={i} className={PIPS[shown].includes(i) ? 'pip' : ''} />
-      ))}
+      <DieFace value={shown} rolling={rolling} tinted />
     </button>
   );
 }

@@ -7,6 +7,7 @@ import { AccountMenu } from './components/AccountMenu';
 import { ActiveGameBanner } from './components/ActiveGameBanner';
 import { MuteButton } from './components/AudioSettings';
 import { InviteToasts } from './components/InviteToasts';
+import { PushNavigation } from './components/PushSettings';
 import { useLang } from './i18n';
 import { leaveIdleRoom } from './net/activeGame';
 import { socket } from './net/socket';
@@ -57,6 +58,7 @@ export function App() {
         </header>
         <AutoUpdate />
         <InviteToasts />
+        <PushNavigation />
         <main>
           <ActiveGameBanner />
           {/* A page that crashes shows an error with a way out, instead of blanking the whole app;
@@ -80,7 +82,10 @@ export function App() {
               {/* Old Italian URLs, for links already shared */}
               <Route path="/classifica" element={<Navigate to="/leaderboard" replace />} />
               <Route path="/gioco/:gameId" element={<Redirect to="/game/:gameId" />} />
-              <Route path="/gioco/:gameId/:mode" element={<Redirect to="/game/:gameId/:mode" rename={{ locale: 'local' }} />} />
+              <Route
+                path="/gioco/:gameId/:mode"
+                element={<Redirect to="/game/:gameId/:mode" rename={{ locale: 'local' }} />}
+              />
               <Route path="/stanza/:code" element={<Redirect to="/room/:code" />} />
               <Route path="*" element={<NotFoundPage />} />
             </Routes>

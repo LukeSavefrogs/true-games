@@ -15,6 +15,7 @@ import {
 import { TriangleAlert } from 'lucide-react';
 import { useEffect, useMemo, useState } from 'react';
 import type { LocalMode } from '..';
+import { SaveScope, useSaved } from '../saveLocal';
 import { LocalEnd } from '../../components/EndScreen';
 import { GameOptionsForm } from '../../components/GameOptionsForm';
 import { tr } from '../../i18n';
@@ -31,10 +32,10 @@ const LEVEL_NAMES: Record<ChessLevel, MessageDescriptor> = {
 };
 
 export function ChessLocal({ mode }: { mode: LocalMode }) {
-  const [options, setOptions] = useState<GameOptions>(() => defaultOptions(CHESS_OPTIONS));
-  const [level, setLevel] = useState<ChessLevel>('media');
+  const [options, setOptions] = useSaved<GameOptions>('options', () => defaultOptions(CHESS_OPTIONS));
+  const [level, setLevel] = useSaved<ChessLevel>('level', 'media');
   // In a marathon: standard rules, straight to the game.
-  const [playing, setPlaying] = useState(!!useMarathon());
+  const [playing, setPlaying] = useSaved('playing', !!useMarathon());
   const vsCpu = mode === 'cpu';
 
   if (!playing) {
@@ -59,7 +60,11 @@ export function ChessLocal({ mode }: { mode: LocalMode }) {
       </div>
     );
   }
-  return <ChessGame vsCpu={vsCpu} options={options} level={level} onChange={() => setPlaying(false)} />;
+  return (
+    <SaveScope name="game">
+      <ChessGame vsCpu={vsCpu} options={options} level={level} onChange={() => setPlaying(false)} />
+    </SaveScope>
+  );
 }
 
 interface GameProps {
@@ -76,9 +81,9 @@ function ChessGame({ vsCpu, options, level, onChange }: GameProps) {
     ? { tu: t`Tu`, cpu: 'CPU' }
     : { p1: t`Giocatore ${ph({ n: 1 })}`, p2: t`Giocatore ${ph({ n: 2 })}` };
 
-  const [round, setRound] = useState(0);
-  const [state, setState] = useState<ChessState>(() => chess.setup(ids, options));
-  const [score, setScore] = useState<Record<string, number>>({});
+  const [round, setRound] = useSaved('round', 0);
+  const [state, setState] = useSaved<ChessState>('state', () => chess.setup(ids, options));
+  const [score, setScore] = useSaved<Record<string, number>>('score', {});
   const view = useMemo(() => chessView(state), [state]);
   const result = chess.result(state);
   const current = chess.currentPlayer(state);
@@ -171,7 +176,9 @@ function ChessGame({ vsCpu, options, level, onChange }: GameProps) {
           </div>
         }
       />
-      {result && <LocalEnd result={result} name={(id) => names[id]} you={vsCpu ? 'tu' : undefined} onRematch={rematch} />}
+      {result && (
+        <LocalEnd result={result} name={(id) => names[id]} you={vsCpu ? 'tu' : undefined} onRematch={rematch} />
+      )}
       {weak && (
         <p className="notice warning" role="status">
           <TriangleAlert size={18} aria-hidden />

@@ -1,23 +1,24 @@
 import { t } from '@lingui/core/macro';
 import { ludo, ludoCpuMove, type LudoMove, type LudoState, type PlayerId } from '@veroplay/shared';
-import { useEffect, useState } from 'react';
+import { useEffect } from 'react';
 import type { LocalMode } from '..';
+import { SaveScope, useSaved } from '../saveLocal';
 import { useMarathon } from '../../marathon/context';
 import { SetupButton } from '../../marathon/SetupButton';
 import { LocalEnd } from '../../components/EndScreen';
 import { tr } from '../../i18n';
-import { DICE_MS } from './LudoBoard';
+import { DICE_ROLL_MS } from '../../components/dice';
 import { LudoTable } from './LudoTable';
 import { COLOR_NAMES } from './geometry';
 
-const CPU_DELAY = { roll: 700, move: DICE_MS + 500 };
+const CPU_DELAY = { roll: 700, move: DICE_ROLL_MS + 500 };
 
 export function LudoLocal({ mode }: { mode: LocalMode }) {
   const vsCpu = mode === 'cpu';
   const options = vsCpu ? [1, 2, 3] : [2, 3, 4];
   // In a marathon: two players, straight to the game.
   const marathon = useMarathon();
-  const [count, setCount] = useState<number | null>(marathon ? 2 : null);
+  const [count, setCount] = useSaved<number | null>('count', marathon ? 2 : null);
 
   if (count === null) {
     return (
@@ -39,13 +40,19 @@ export function LudoLocal({ mode }: { mode: LocalMode }) {
     );
   }
 
-  const ids = vsCpu ? ['tu', ...Array.from({ length: count }, (_, i) => `cpu${i + 1}`)] : (marathon?.seats ?? Array.from({ length: count }, (_, i) => `p${i + 1}`));
-  return <LudoLocalGame key={ids.join()} ids={ids} vsCpu={vsCpu} onChange={() => setCount(null)} />;
+  const ids = vsCpu
+    ? ['tu', ...Array.from({ length: count }, (_, i) => `cpu${i + 1}`)]
+    : (marathon?.seats ?? Array.from({ length: count }, (_, i) => `p${i + 1}`));
+  return (
+    <SaveScope key={ids.join()} name="game">
+      <LudoLocalGame ids={ids} vsCpu={vsCpu} onChange={() => setCount(null)} />
+    </SaveScope>
+  );
 }
 
 function LudoLocalGame({ ids, vsCpu, onChange }: { ids: PlayerId[]; vsCpu: boolean; onChange: () => void }) {
-  const [state, setState] = useState<LudoState>(() => ludo.setup(ids));
-  const [score, setScore] = useState<Record<string, number>>({});
+  const [state, setState] = useSaved<LudoState>('state', () => ludo.setup(ids));
+  const [score, setScore] = useSaved<Record<string, number>>('score', {});
 
   const isCpu = (id: PlayerId) => id.startsWith('cpu');
   const name = (id: PlayerId) => {
@@ -88,7 +95,14 @@ function LudoLocalGame({ ids, vsCpu, onChange }: { ids: PlayerId[]; vsCpu: boole
         you={vsCpu ? 'tu' : undefined}
         onMove={(m) => current && play(m, current)}
       />
-      {done && <LocalEnd result={ludo.result(state)!} name={name} you={vsCpu ? 'tu' : undefined} onRematch={() => setState(ludo.setup(ids))} />}
+      {done && (
+        <LocalEnd
+          result={ludo.result(state)!}
+          name={name}
+          you={vsCpu ? 'tu' : undefined}
+          onRematch={() => setState(ludo.setup(ids))}
+        />
+      )}
       <SetupButton onClick={onChange}>
         {vsCpu ? t`Cambia numero di avversari` : t`Cambia numero di giocatori`}
       </SetupButton>

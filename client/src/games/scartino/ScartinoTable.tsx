@@ -1,9 +1,28 @@
 import type { MessageDescriptor } from '@lingui/core';
 import { t, ph, plural, msg } from '@lingui/core/macro';
-import { scartinoCanDraw, scartinoPlayable, scartinoTwins, type PlayerId, type ScartinoCard, type ScartinoMove, type ScartinoView } from '@veroplay/shared';
-import { ChevronLeft, ChevronRight, Copy, Hand, Layers, Megaphone, PartyPopper, RotateCcw, RotateCw } from 'lucide-react';
+import {
+  scartinoCanDraw,
+  scartinoPlayable,
+  scartinoTwins,
+  type PlayerId,
+  type ScartinoCard,
+  type ScartinoMove,
+  type ScartinoView,
+} from '@veroplay/shared';
+import {
+  ChevronLeft,
+  ChevronRight,
+  Copy,
+  Hand,
+  Layers,
+  Megaphone,
+  PartyPopper,
+  RotateCcw,
+  RotateCw,
+} from 'lucide-react';
 import { useState, type ReactNode } from 'react';
-import { useTurnGap } from '../../components/cards/turnGap';
+import { SCARTINO } from '../../components/cards/timing';
+import { useTurnGap } from '../../components/cards/useTurnGap';
 import { CardMotion, type ExtraFlight } from '../../components/cards/CardMotion';
 import { TurnBanner } from '../../components/TurnBanner';
 import { tr } from '../../i18n';
@@ -42,8 +61,12 @@ export function ScartinoTable({ view: v, name, canAct, you, onMove }: Props) {
   const isYou = (i: number) => you != null && v.players[i] === you;
   const who = (i: number) => (isYou(i) ? t`Tu` : name(v.players[i]));
   /** Second-person text for "you", third-person (with `{name}`) for the others. */
-  const say = (i: number, yours: MessageDescriptor, theirs: MessageDescriptor, params: Record<string, string | number> = {}) =>
-    isYou(i) ? tr(yours, params) : tr(theirs, { name: name(v.players[i]), ...params });
+  const say = (
+    i: number,
+    yours: MessageDescriptor,
+    theirs: MessageDescriptor,
+    params: Record<string, string | number> = {},
+  ) => (isYou(i) ? tr(yours, params) : tr(theirs, { name: name(v.players[i]), ...params }));
 
   function play(card: ScartinoCard) {
     // Out of turn (or if it can't be discarded normally) it counts as a twin.
@@ -59,13 +82,21 @@ export function ScartinoTable({ view: v, name, canAct, you, onMove }: Props) {
   if (l) {
     switch (l.kind) {
       case 'play': {
-        let text = say(l.player, msg({ message: "Tu scarti {card}" }), msg({ message: "{name} scarta {card}" }), { card: cardName(l.card) });
+        let text = say(l.player, msg({ message: 'Tu scarti {card}' }), msg({ message: '{name} scarta {card}' }), {
+          card: cardName(l.card),
+        });
         if (l.twin) text = `${t`Gemella!`} ${text}`;
         if (l.card.color === null) text = `${text}: ${t`si gioca ${ph({ color: tr(COLOR_NAMES[v.color]) })}`}`;
         if (l.victim !== undefined) {
-          const skip = l.drew !== undefined
-            ? say(l.victim, msg({ message: "Tu peschi {n} e salti il turno" }), msg({ message: "{name} pesca {n} e salta il turno" }), { n: l.drew })
-            : say(l.victim, msg`Tu salti il turno`, msg({ message: "{name} salta il turno" }));
+          const skip =
+            l.drew !== undefined
+              ? say(
+                  l.victim,
+                  msg({ message: 'Tu peschi {n} e salti il turno' }),
+                  msg({ message: '{name} pesca {n} e salta il turno' }),
+                  { n: l.drew },
+                )
+              : say(l.victim, msg`Tu salti il turno`, msg({ message: '{name} salta il turno' }));
           text = `${text}. ${skip}`;
         }
         if (v.pending > 0 && (l.card.face === 'pesca2' || l.card.face === 'cambia4')) {
@@ -76,23 +107,41 @@ export function ScartinoTable({ view: v, name, canAct, you, onMove }: Props) {
       }
       case 'draw':
         note = l.penalty
-          ? say(l.player, msg({ message: "Tu peschi {n} carte e salti il turno" }), msg({ message: "{name} pesca {n} carte e salta il turno" }), { n: l.count })
+          ? say(
+              l.player,
+              msg({ message: 'Tu peschi {n} carte e salti il turno' }),
+              msg({ message: '{name} pesca {n} carte e salta il turno' }),
+              { n: l.count },
+            )
           : l.count
-            ? `${say(l.player, msg`Tu peschi una carta`, msg({ message: "{name} pesca una carta" }))}${l.reshuffled ? ` ${t`(scarti rimescolati)`}` : ''}`
+            ? `${say(l.player, msg`Tu peschi una carta`, msg({ message: '{name} pesca una carta' }))}${l.reshuffled ? ` ${t`(scarti rimescolati)`}` : ''}`
             : t`Non ci sono più carte da pescare`;
         break;
       case 'pass':
-        note = say(l.player, msg`Tu passi`, msg({ message: "{name} passa" }));
+        note = say(l.player, msg`Tu passi`, msg({ message: '{name} passa' }));
         break;
       case 'call':
-        note = <>{say(l.player, msg`Tu dici Scartino!`, msg({ message: "{name} dice Scartino!" }))} <Megaphone size={16} /></>;
+        note = (
+          <>
+            {say(l.player, msg`Tu dici Scartino!`, msg({ message: '{name} dice Scartino!' }))} <Megaphone size={16} />
+          </>
+        );
         break;
       case 'catch': {
         const params = { n: l.count, target: name(v.players[l.target]) };
         const text = isYou(l.target)
           ? t`${ph({ name: name(v.players[l.player]) })} ti coglie: +${ph({ n: params.n })} carte!`
-          : say(l.player, msg({ message: "Tu cogli {target}: +{n} carte!" }), msg({ message: "{name} coglie {target}: +{n} carte!" }), params);
-        note = <>{text} <Hand size={16} /></>;
+          : say(
+              l.player,
+              msg({ message: 'Tu cogli {target}: +{n} carte!' }),
+              msg({ message: '{name} coglie {target}: +{n} carte!' }),
+              params,
+            );
+        note = (
+          <>
+            {text} <Hand size={16} />
+          </>
+        );
         break;
       }
     }
@@ -100,22 +149,33 @@ export function ScartinoTable({ view: v, name, canAct, you, onMove }: Props) {
 
   let status: ReactNode;
   if (v.winner !== null) {
-    status = <>{isYou(v.winner) ? t`Hai vinto!` : t`Vince ${ph({ name: name(v.players[v.winner]) })}!`} <PartyPopper size={20} /></>;
+    status = (
+      <>
+        {isYou(v.winner) ? t`Hai vinto!` : t`Vince ${ph({ name: name(v.players[v.winner]) })}!`}{' '}
+        <PartyPopper size={20} />
+      </>
+    );
   } else if (myTurn) {
     const lead = isYou(me) ? t`Tocca a te` : name(v.players[me]);
     const card = v.top.face === 'pesca2' ? t`un Pesca 2` : t`un +4`;
-    status = v.pending > 0
-      ? t`${lead}: rispondi con ${card} o pesca ${ph({ n: v.pending })}`
-      : v.drawn !== null
-        ? t`${lead}: gioca la carta pescata o passa`
-        : playable.length ? t`${lead}: scarta una carta` : t`${lead}: pesca una carta`;
+    status =
+      v.pending > 0
+        ? t`${lead}: rispondi con ${card} o pesca ${ph({ n: v.pending })}`
+        : v.drawn !== null
+          ? t`${lead}: gioca la carta pescata o passa`
+          : playable.length
+            ? t`${lead}: scarta una carta`
+            : t`${lead}: pesca una carta`;
   } else {
     // Also your own turn during the pause before it.
     status = isYou(v.turn) ? t`Tocca a te` : t`Tocca a ${ph({ name: who(v.turn) })}…`;
   }
 
   const hand = [...v.hand].sort((a, b) => sortKey(a) - sortKey(b));
-  const canCall = mine && v.winner === null && !v.called[me] &&
+  const canCall =
+    mine &&
+    v.winner === null &&
+    !v.called[me] &&
     (v.hand.length === 1 || (v.hand.length === 2 && myTurn && playable.length > 0));
   const rules = [
     v.rules.freeDraw && t`Pesca libera`,
@@ -127,16 +187,25 @@ export function ScartinoTable({ view: v, name, canAct, you, onMove }: Props) {
   const Arrow = v.direction === 1 ? ChevronRight : ChevronLeft;
   const Spin = v.direction === 1 ? RotateCw : RotateCcw;
   // Animations: a card played comes from whoever plays it, cards drawn by the others fly to them face down.
-  const motionFrom = (key: string) =>
-    l?.kind === 'play' && key === `${l.card.id}` ? `seat-${l.player}` : 'deck';
+  const motionFrom = (key: string) => (l?.kind === 'play' && key === `${l.card.id}` ? `seat-${l.player}` : 'deck');
   const motionExtra = () => {
     const drew: [number, number][] =
-      l?.kind === 'draw' ? [[l.player, l.count]]
-      : l?.kind === 'catch' ? [[l.target, l.count]]
-      : l?.kind === 'play' && l.victim !== undefined && l.drew ? [[l.victim, l.drew]]
-      : [];
+      l?.kind === 'draw'
+        ? [[l.player, l.count]]
+        : l?.kind === 'catch'
+          ? [[l.target, l.count]]
+          : l?.kind === 'play' && l.victim !== undefined && l.drew
+            ? [[l.victim, l.drew]]
+            : [];
     return drew.flatMap(([p, n]): ExtraFlight[] =>
-      p === me ? [] : Array.from({ length: Math.min(n, 8) }, (_, k) => ({ like: '[data-spot="deck"] .sc-card', from: 'deck', to: `seat-${p}`, delay: k * 90 })),
+      p === me
+        ? []
+        : Array.from({ length: Math.min(n, 8) }, (_, k) => ({
+            like: '[data-spot="deck"] .sc-card',
+            from: 'deck',
+            to: `seat-${p}`,
+            delay: k * SCARTINO.drawStaggerMs,
+          })),
     );
   };
   const mid = (hand.length - 1) / 2;
@@ -155,7 +224,9 @@ export function ScartinoTable({ view: v, name, canAct, you, onMove }: Props) {
             >
               {name(id)}
               {id === you && name(id) !== t`Tu` && <small>{t`(tu)`}</small>}
-              <b className="sc-count"><Layers size={13} /> {v.counts[i]}</b>
+              <b className="sc-count">
+                <Layers size={13} /> {v.counts[i]}
+              </b>
               {v.called[i] && v.counts[i] === 1 && <em className="sc-called">Scartino!</em>}
             </span>
           </span>
@@ -166,7 +237,10 @@ export function ScartinoTable({ view: v, name, canAct, you, onMove }: Props) {
 
       <p className={`status with-icon ${v.winner !== null ? 'done' : ''}`}>{status}</p>
 
-      <div className="sc-table turn-halo" style={{ ['--turn-color' as string]: current ? seatColor(v.turn) : undefined }}>
+      <div
+        className="sc-table turn-halo"
+        style={{ ['--turn-color' as string]: current ? seatColor(v.turn) : undefined }}
+      >
         <button
           type="button"
           className="sc-deck"
@@ -176,11 +250,17 @@ export function ScartinoTable({ view: v, name, canAct, you, onMove }: Props) {
           aria-label={plural(v.deckCount, { one: `Pesca (# carta nel mazzo)`, other: `Pesca (# carte nel mazzo)` })}
         >
           <CardBack />
-          <span className="sc-pile-label">{v.pending > 0 ? t`Pesca ${ph({ n: v.pending })}` : t`Pesca`} · {v.deckCount}</span>
+          <span className="sc-pile-label">
+            {v.pending > 0 ? t`Pesca ${ph({ n: v.pending })}` : t`Pesca`} · {v.deckCount}
+          </span>
         </button>
         <div className="sc-discard" data-zone="discard">
           <CardFace key={v.top.id} card={v.top} chosen={v.color} className="sc-landed" tracked />
-          {v.pending > 0 && <span className="sc-pending" aria-label={t`Accumulo: ${ph({ n: v.pending })} carte`}>+{v.pending}</span>}
+          {v.pending > 0 && (
+            <span className="sc-pending" aria-label={t`Accumulo: ${ph({ n: v.pending })} carte`}>
+              +{v.pending}
+            </span>
+          )}
           <span className={`sc-pile-label sc-active k${v.color}`}>
             <ColorShape color={v.color} /> {tr(COLOR_NAMES[v.color])}
           </span>
@@ -200,11 +280,7 @@ export function ScartinoTable({ view: v, name, canAct, you, onMove }: Props) {
           </button>
         )}
         {twins.length > 0 && (
-          <button
-            type="button"
-            className="btn sc-twin"
-            onClick={() => play(v.hand.find((c) => c.id === twins[0])!)}
-          >
+          <button type="button" className="btn sc-twin" onClick={() => play(v.hand.find((c) => c.id === twins[0])!)}>
             <Copy size={18} /> {t`Gemella!`}
           </button>
         )}

@@ -32,20 +32,32 @@ Local databases are in `data/` (not in git).
 ```sh
 docker compose run --rm deps npm test
 docker compose run --rm deps npm run typecheck
+docker compose run --rm deps npm run lint
 ```
 
 Tests sit next to the code (`*.test.ts`) and use [Vitest](https://vitest.dev). `npm run test:watch` runs them again on every change.
 
-On GitHub, CI runs the typecheck, the tests and the builds on every pull request. The sound check and the workflow check run only when those files change.
+[Biome](https://biomejs.dev) checks the code for common mistakes, like hooks called conditionally or a React list without keys (rules in `biome.json`). Errors stop CI; warnings (for example hook dependencies) don't, but are worth fixing. `npm run lint:fix` fixes what it can on its own. Biome also formats the code (spaces, quotes, line breaks): run `npm run format` before committing, or let your editor do it with the Biome extension. CI fails on files that aren't formatted. Claude Code formats each file it edits on its own (hook in `.claude/settings.json`).
+
+End-to-end tests (`tests/e2e/`) open the built app in a real browser with [Playwright](https://playwright.dev): every game page, games against the computer and alone, online rooms with two players and a spectator, accounts with their emails (caught by a fake mailbox), languages and offline play. They run on your computer, outside Docker:
+
+```sh
+npx playwright install chromium   # once
+npm run e2e                       # builds, starts a server on an empty database, runs the tests
+```
+
+On GitHub, CI runs the typecheck, the lint, the tests, the builds and the end-to-end tests on every pull request. The sound check and the workflow check run only when those files change.
 
 ## Settings for development
 
 | Variable | What it does | Default |
 | --- | --- | --- |
 | `VITE_TURN_GAP_MS` | Pause in card games before the next player can move | `2000` |
-| `VITE_TURN_REMINDER_MS` | How long a player can stay idle before "Your turn" shows | `5000` |
+| `VITE_TURN_REMINDER_MS` | How long a player can stay idle before "Your turn" shows, in every game (unset: 10 s, 30 s in slow games) | none |
 
 Both are read when the client is built, e.g. `VITE_TURN_GAP_MS=3000 docker compose up`. In production pass them to `docker build --build-arg` (on Render, set them on the service).
+
+All the other card game timings (card flights, computer pauses, highlights) are in `client/src/components/cards/timing.ts`.
 
 ## Next steps
 

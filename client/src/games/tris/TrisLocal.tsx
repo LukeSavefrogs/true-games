@@ -2,8 +2,9 @@ import type { MessageDescriptor } from '@lingui/core';
 import { t, ph, msg } from '@lingui/core/macro';
 import { tris, trisCpuMove, type Mark, type PlayerId, type TrisState } from '@veroplay/shared';
 import { PartyPopper } from 'lucide-react';
-import { useEffect, useState, type ReactNode } from 'react';
+import { useEffect, type ReactNode } from 'react';
 import type { LocalMode } from '..';
+import { useSaved } from '../saveLocal';
 import { useMarathon } from '../../marathon/context';
 import { LocalEnd } from '../../components/EndScreen';
 import { TurnBanner } from '../../components/TurnBanner';
@@ -12,7 +13,11 @@ import { MarkIcon, markColor, TrisBoard } from './TrisBoard';
 
 const DIFFICULTY = { facile: 0.4, media: 0.15, impossibile: 0 } as const;
 type Difficulty = keyof typeof DIFFICULTY;
-const DIFFICULTY_NAMES: Record<Difficulty, MessageDescriptor> = { facile: msg`Facile`, media: msg`Media`, impossibile: msg`Impossibile` };
+const DIFFICULTY_NAMES: Record<Difficulty, MessageDescriptor> = {
+  facile: msg`Facile`,
+  media: msg`Media`,
+  impossibile: msg`Impossibile`,
+};
 
 export function TrisLocal({ mode }: { mode: LocalMode }) {
   const vsCpu = mode === 'cpu';
@@ -22,10 +27,10 @@ export function TrisLocal({ mode }: { mode: LocalMode }) {
     ? { tu: t`Tu`, cpu: 'CPU' }
     : { p1: t`Giocatore ${ph({ n: 1 })}`, p2: t`Giocatore ${ph({ n: 2 })}` };
 
-  const [difficulty, setDifficulty] = useState<Difficulty>('media');
-  const [round, setRound] = useState(0);
-  const [state, setState] = useState<TrisState>(() => tris.setup(ids));
-  const [score, setScore] = useState<Record<string, number>>({});
+  const [difficulty, setDifficulty] = useSaved<Difficulty>('difficulty', 'media');
+  const [round, setRound] = useSaved('round', 0);
+  const [state, setState] = useSaved<TrisState>('state', () => tris.setup(ids));
+  const [score, setScore] = useSaved<Record<string, number>>('score', {});
 
   const result = tris.result(state);
   const current = tris.currentPlayer(state);
@@ -61,13 +66,24 @@ export function TrisLocal({ mode }: { mode: LocalMode }) {
   }
 
   const markOf = (id: PlayerId) => <MarkIcon mark={state.players.indexOf(id) as Mark} size={16} />;
-  const status: ReactNode = result
-    ? result.winners.length
-      ? <>{vsCpu && result.winners[0] === 'tu' ? t`Hai vinto!` : t`Vince ${ph({ name: names[result.winners[0]] })}!`} <PartyPopper size={20} /></>
-      : t`Pareggio!`
-    : current === 'tu'
-      ? <>{t`Tocca a te`} {markOf('tu')}</>
-      : <>{t`Turno di ${ph({ name: names[current!] })}`} {markOf(current!)}</>;
+  const status: ReactNode = result ? (
+    result.winners.length ? (
+      <>
+        {vsCpu && result.winners[0] === 'tu' ? t`Hai vinto!` : t`Vince ${ph({ name: names[result.winners[0]] })}!`}{' '}
+        <PartyPopper size={20} />
+      </>
+    ) : (
+      t`Pareggio!`
+    )
+  ) : current === 'tu' ? (
+    <>
+      {t`Tocca a te`} {markOf('tu')}
+    </>
+  ) : (
+    <>
+      {t`Turno di ${ph({ name: names[current!] })}`} {markOf(current!)}
+    </>
+  );
 
   return (
     <div className="game-area">
@@ -86,7 +102,9 @@ export function TrisLocal({ mode }: { mode: LocalMode }) {
             {names[id]} {markOf(id)}: <b>{score[id] ?? 0}</b>
           </span>
         ))}
-        <span>{t`Pari`}: <b>{score.pari ?? 0}</b></span>
+        <span>
+          {t`Pari`}: <b>{score.pari ?? 0}</b>
+        </span>
       </div>
       <p className={`status with-icon ${result ? 'done' : ''}`}>{status}</p>
       <TrisBoard
@@ -103,7 +121,9 @@ export function TrisLocal({ mode }: { mode: LocalMode }) {
         color={(id) => markColor(state.players.indexOf(id))}
         icon={(id) => <MarkIcon mark={state.players.indexOf(id) as Mark} size={44} />}
       />
-      {result && <LocalEnd result={result} name={(id) => names[id]} you={vsCpu ? 'tu' : undefined} onRematch={rematch} />}
+      {result && (
+        <LocalEnd result={result} name={(id) => names[id]} you={vsCpu ? 'tu' : undefined} onRematch={rematch} />
+      )}
       {vsCpu && <p className="hint">{t`Le partite contro la CPU non assegnano punti in classifica.`}</p>}
     </div>
   );

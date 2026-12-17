@@ -14,7 +14,14 @@ export function BurracoOnline({ room, me, sendMove }: OnlineGameProps) {
   };
   return (
     <div className="game-area bu-area kb-area">
-      <BurracoTable view={view} name={name} canAct={me !== null && view.me >= 0} you={me} onMove={sendMove} tick={view} />
+      <BurracoTable
+        view={view}
+        name={name}
+        canAct={me !== null && view.me >= 0}
+        you={me}
+        onMove={sendMove}
+        tick={view}
+      />
     </div>
   );
 }

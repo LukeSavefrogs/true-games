@@ -23,16 +23,7 @@ import {
   type SudokuDuelState,
   type SudokuState,
 } from './sudoku';
-
-/** Seeded random numbers (mulberry32), so the puzzles are always the same. */
-function seeded(seed: number) {
-  return () => {
-    seed = (seed + 0x6d2b79f5) | 0;
-    let t = Math.imul(seed ^ (seed >>> 15), 1 | seed);
-    t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t;
-    return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
-  };
-}
+import { seededRng } from '../random';
 
 const isValidSolution = (g: number[]) =>
   g.every((v, c) => v >= 1 && v <= 9 && SUDOKU_PEERS[c].every((p) => g[p] !== v));
@@ -45,7 +36,7 @@ function openCell(s: SudokuState, from = 0) {
 
 describe('sudoku generator', () => {
   it.each(SUDOKU_LEVELS)('makes %s puzzles with one solution, of the right grade', (level) => {
-    const p = sudokuGenerate(level, seeded(7));
+    const p = sudokuGenerate(level, seededRng(7));
     expect(isValidSolution(p.solution)).toBe(true);
     expect(p.givens.every((v, i) => v === 0 || v === p.solution[i])).toBe(true);
     expect(sudokuCountSolutions(p.givens)).toBe(1);
@@ -53,12 +44,12 @@ describe('sudoku generator', () => {
   });
 
   it('gives fewer clues to medium than to easy', () => {
-    const clues = (l: 'easy' | 'medium') => sudokuGenerate(l, seeded(3)).givens.filter(Boolean).length;
+    const clues = (l: 'easy' | 'medium') => sudokuGenerate(l, seededRng(3)).givens.filter(Boolean).length;
     expect(clues('easy')).toBeGreaterThan(clues('medium'));
   });
 
   it('gives the same puzzle for the same seed', () => {
-    expect(sudokuGenerate('hard', seeded(42))).toEqual(sudokuGenerate('hard', seeded(42)));
+    expect(sudokuGenerate('hard', seededRng(42))).toEqual(sudokuGenerate('hard', seededRng(42)));
   });
 
   it('counts solutions and grades broken grids', () => {
@@ -72,7 +63,7 @@ describe('sudoku generator', () => {
 });
 
 describe('sudoku moves', () => {
-  const puzzle = sudokuGenerate('easy', seeded(1));
+  const puzzle = sudokuGenerate('easy', seededRng(1));
 
   it('starts with the givens and nothing else', () => {
     const s = sudokuStart(puzzle);
@@ -153,7 +144,7 @@ describe('sudoku moves', () => {
 });
 
 describe('sudoku duel', () => {
-  const start = () => sudokuDuelSetup(['a', 'b'], { level: 'easy' }, 1000, seeded(5));
+  const start = () => sudokuDuelSetup(['a', 'b'], { level: 'easy' }, 1000, seededRng(5));
   const empty = (s: SudokuDuelState) => s.values.map((v, c) => (v ? -1 : c)).filter((c) => c >= 0);
   const play = (s: SudokuDuelState, move: unknown, player: string) => {
     const check = sudoku.checkMove(s, move, player);
@@ -167,7 +158,7 @@ describe('sudoku duel', () => {
     expect(s.level).toBe('easy');
     expect(s.values).toEqual(s.givens);
     expect(sudoku.currentPlayer(s)).toBeNull();
-    expect(sudokuDuelSetup(['a', 'b'], { level: 'master' }, 0, seeded(5)).level).toBe('master');
+    expect(sudokuDuelSetup(['a', 'b'], { level: 'master' }, 0, seededRng(5)).level).toBe('master');
   });
 
   it('gives a cell to whoever finds it first', () => {
@@ -183,8 +174,10 @@ describe('sudoku duel', () => {
   it('keeps mistakes and notes to each player', () => {
     let s = start();
     const [c, d] = empty(s);
+    // Not the digit of c: finding c below would clear that note in its row, column and box.
+    const note = s.solution[c] === 3 ? 4 : 3;
     s = play(s, { type: 'place', cell: c, digit: wrongDigit(s, c) }, 'a');
-    s = play(s, { type: 'note', cell: d, digit: 3 }, 'a');
+    s = play(s, { type: 'note', cell: d, digit: note }, 'a');
     expect(s.boards[0].mistakes).toBe(1);
     expect(s.boards[1].mistakes).toBe(0);
     // The same wrong number again isn't a second mistake.
@@ -193,7 +186,7 @@ describe('sudoku duel', () => {
     const theirs = sudokuDuelView(s, 'b');
     expect(mine.wrong[c]).toBe(true);
     expect(mine.values[c]).toBe(wrongDigit(s, c));
-    expect(mine.notes[d]).toBe(1 << 3);
+    expect(mine.notes[d]).toBe(1 << note);
     expect(theirs.wrong[c]).toBe(false);
     expect(theirs.values[c]).toBe(0);
     expect(theirs.notes[d]).toBe(0);
@@ -246,7 +239,14 @@ describe('sudoku duel', () => {
   it('refuses malformed moves and outsiders', () => {
     const s = start();
     const [c] = empty(s);
-    for (const move of [null, {}, { type: 'place', cell: 81, digit: 1 }, { type: 'place', cell: c, digit: 0 }, { type: 'note', cell: c, digit: 10 }, { type: 'erase', cell: c }]) {
+    for (const move of [
+      null,
+      {},
+      { type: 'place', cell: 81, digit: 1 },
+      { type: 'place', cell: c, digit: 0 },
+      { type: 'note', cell: c, digit: 10 },
+      { type: 'erase', cell: c },
+    ]) {
       expect(sudoku.checkMove(s, move, 'a').ok).toBe(false);
     }
     expect(sudoku.checkMove(s, { type: 'place', cell: c, digit: 1 }, 'x').ok).toBe(false);

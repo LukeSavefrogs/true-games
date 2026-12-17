@@ -52,6 +52,8 @@ export const users = sqliteTable(
     frame: text('frame'),
     /** Language of the site (see shared/src/i18n.ts), null until chosen. */
     lang: text('lang').$type<Lang>(),
+    /** Kinds of push notification turned off (see PUSH_KINDS), comma-separated; null for none. */
+    pushOff: text('push_off'),
     createdAt: text('created_at').notNull(),
     /** When the email was confirmed, null until then. */
     emailVerifiedAt: text('email_verified_at'),
@@ -201,3 +203,23 @@ export const gameReleases = sqliteTable('game_releases', {
   gameId: text('game_id').primaryKey(),
   liveAt: text('live_at').notNull(),
 });
+
+/**
+ * Devices that receive push notifications for an account: the browser's push
+ * subscription (its address and encryption keys), see src/push.ts.
+ */
+export const pushSubscriptions = sqliteTable(
+  'push_subscriptions',
+  {
+    endpoint: text('endpoint').primaryKey(),
+    userId: text('user_id')
+      .notNull()
+      .references(() => users.id),
+    /** SHA-256 of the session that subscribed: logging out stops its notifications. */
+    sessionHash: text('session_hash').notNull(),
+    p256dh: text('p256dh').notNull(),
+    auth: text('auth').notNull(),
+    createdAt: text('created_at').notNull(),
+  },
+  (t) => [index('push_subscriptions_user').on(t.userId)],
+);

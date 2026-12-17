@@ -11,6 +11,7 @@ import {
 } from '@veroplay/shared';
 import { useEffect, useMemo, useState } from 'react';
 import type { LocalMode } from '..';
+import { SaveScope, useCountOnce, useSaved } from '../saveLocal';
 import { LocalEnd } from '../../components/EndScreen';
 import { GameOptionsForm } from '../../components/GameOptionsForm';
 import { tr } from '../../i18n';
@@ -23,8 +24,8 @@ const LOCAL_OPTIONS = BURRACO_OPTIONS.filter((o) => o.id !== 'pairing');
 
 /** Training against the computer, 1 against 1 or in pairs: no points awarded. */
 export function BurracoLocal(_: { mode: LocalMode }) {
-  const [options, setOptions] = useState<GameOptions>(() => defaultOptions(LOCAL_OPTIONS));
-  const [started, setStarted] = useState(false);
+  const [options, setOptions] = useSaved<GameOptions>('options', () => defaultOptions(LOCAL_OPTIONS));
+  const [started, setStarted] = useSaved('started', false);
 
   if (!started) {
     return (
@@ -46,14 +47,18 @@ export function BurracoLocal(_: { mode: LocalMode }) {
       </div>
     );
   }
-  return <BurracoCpuGame options={options} onChange={() => setStarted(false)} />;
+  return (
+    <SaveScope name="game">
+      <BurracoCpuGame options={options} onChange={() => setStarted(false)} />
+    </SaveScope>
+  );
 }
 
 function BurracoCpuGame({ options, onChange }: { options: GameOptions; onChange: () => void }) {
   // Leaving the page now loses the game: LocalPage asks first.
-  const [state, setState] = useState<BurracoState>(() => burraco.setup(['tu'], options));
+  const [state, setState] = useSaved<BurracoState>('state', () => burraco.setup(['tu'], options));
   const [error, setError] = useState<string | null>(null);
-  const [score, setScore] = useState({ win: 0, loss: 0 });
+  const [score, setScore] = useSaved('score', { win: 0, loss: 0 });
   const view = useMemo(() => burracoView(state, 'tu'), [state]);
   const result = burraco.result(state);
 
@@ -70,10 +75,9 @@ function BurracoCpuGame({ options, onChange }: { options: GameOptions; onChange:
   }
 
   // Wins and losses, once per game.
-  useEffect(() => {
-    if (!result) return;
-    setScore((s) => (result.winners.includes('tu') ? { ...s, win: s.win + 1 } : { ...s, loss: s.loss + 1 }));
-  }, [!!result]);
+  useCountOnce(!!result, () =>
+    setScore((s) => (result!.winners.includes('tu') ? { ...s, win: s.win + 1 } : { ...s, loss: s.loss + 1 })),
+  );
 
   // Moves of the computer players, the turn timer and the pause between hands.
   useEffect(() => {
@@ -86,14 +90,24 @@ function BurracoCpuGame({ options, onChange }: { options: GameOptions; onChange:
   return (
     <div className="game-area bu-area kb-area">
       <div className="scoreline">
-        <span>{t`Vinte:`} <b>{score.win}</b></span>
-        <span>{t`Perse:`} <b>{score.loss}</b></span>
+        <span>
+          {t`Vinte:`} <b>{score.win}</b>
+        </span>
+        <span>
+          {t`Perse:`} <b>{score.loss}</b>
+        </span>
       </div>
       <BurracoTable view={view} name={name} canAct you="tu" onMove={play} error={error} tick={state} />
-      {result && <LocalEnd result={result} name={name} you="tu" onRematch={() => setState(burraco.setup(['tu'], options))} detail={t`Punti: ${ph({ score: view.scores.join(' – ') })}`} />}
-      <SetupButton onClick={onChange}>
-        {t`Cambia opzioni`}
-      </SetupButton>
+      {result && (
+        <LocalEnd
+          result={result}
+          name={name}
+          you="tu"
+          onRematch={() => setState(burraco.setup(['tu'], options))}
+          detail={t`Punti: ${ph({ score: view.scores.join(' – ') })}`}
+        />
+      )}
+      <SetupButton onClick={onChange}>{t`Cambia opzioni`}</SetupButton>
       <p className="hint">{t`Le partite contro il computer non assegnano punti in classifica.`}</p>
     </div>
   );

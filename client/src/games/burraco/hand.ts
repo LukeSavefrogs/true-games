@@ -4,7 +4,11 @@ import type { BurracoCard } from '@veroplay/shared';
  * The hand in the player's own order: the cards in `order` first, as listed,
  * then the new ones (drawn or picked up) sorted with `sort`.
  */
-export function arrangeHand(cards: BurracoCard[], order: number[] | null, sort: (a: BurracoCard, b: BurracoCard) => number): BurracoCard[] {
+export function arrangeHand(
+  cards: BurracoCard[],
+  order: number[] | null,
+  sort: (a: BurracoCard, b: BurracoCard) => number,
+): BurracoCard[] {
   const sorted = [...cards].sort(sort);
   if (!order) return sorted;
   const at = new Map(order.map((id, i) => [id, i]));

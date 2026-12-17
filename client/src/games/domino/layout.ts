@@ -86,13 +86,24 @@ export function layLine(line: Line, half: number): Placed[] {
 }
 
 /** Where `tile` would go at `end`, to show the free spot (the center if the line is empty). */
-export function ghostAt(line: Line, half: number, tile: DominoTile, end: DominoEnd, ends: [number, number] | null): Placed {
+export function ghostAt(
+  line: Line,
+  half: number,
+  tile: DominoTile,
+  end: DominoEnd,
+  ends: [number, number] | null,
+): Placed {
   if (!line.center || !ends) return centerOf(tile).tile;
   const at = end === 'left' ? ends[0] : ends[1];
   const placed: DominoTile = tile[0] === at ? tile : [tile[1], tile[0]];
   const arm = end === 'left' ? line.left : line.right;
   const { double, halfWidth } = centerOf(line.center);
-  const start: Cursor = { x: end === 'left' ? -halfWidth : halfWidth, row: 0, dir: end === 'left' ? -1 : 1, afterDouble: double };
+  const start: Cursor = {
+    x: end === 'left' ? -halfWidth : halfWidth,
+    row: 0,
+    dir: end === 'left' ? -1 : 1,
+    afterDouble: double,
+  };
   return layArm([...arm, placed], start, end === 'left' ? -1 : 1, half).at(-1)!;
 }
 

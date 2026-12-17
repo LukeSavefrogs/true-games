@@ -18,7 +18,10 @@ import {
 } from './domino';
 
 const setup = (n = 2, options: Record<string, string> = {}) =>
-  domino.setup(Array.from({ length: n }, (_, i) => `p${i}`), options);
+  domino.setup(
+    Array.from({ length: n }, (_, i) => `p${i}`),
+    options,
+  );
 
 /** A hand-made state: the given hands and stock, line empty, `p0` opens with `opener`. */
 function fixed(hands: DominoTile[][], stock: DominoTile[] = [], options: Record<string, string> = {}): DominoState {
@@ -61,10 +64,22 @@ describe('domino', () => {
   });
 
   it('attaches tiles to the matching end, turning them', () => {
-    let s = fixed([
-      [[6, 6], [6, 2], [1, 1]],
-      [[3, 6], [0, 0], [5, 5]],
-    ], [], { length: 'single' });
+    let s = fixed(
+      [
+        [
+          [6, 6],
+          [6, 2],
+          [1, 1],
+        ],
+        [
+          [3, 6],
+          [0, 0],
+          [5, 5],
+        ],
+      ],
+      [],
+      { length: 'single' },
+    );
     s = move(s, { type: 'play', tile: [6, 6], end: 'left' });
     expect(dominoEnds(s)).toEqual([6, 6]);
     s = move(s, { type: 'play', tile: [3, 6], end: 'right' });
@@ -78,14 +93,29 @@ describe('domino', () => {
 
   it('asks where to attach a tile that fits both ends', () => {
     let s = fixed([
-      [[6, 6], [6, 1]],
-      [[6, 3], [3, 3]],
+      [
+        [6, 6],
+        [6, 1],
+      ],
+      [
+        [6, 3],
+        [3, 3],
+      ],
     ]);
     s = move(s, { type: 'play', tile: [6, 6], end: 'left' });
     s = move(s, { type: 'play', tile: [6, 3], end: 'left' });
     // Ends 3 and 6: the 6-1 fits only on the right.
     expect(dominoEnds(s)).toEqual([3, 6]);
-    s = { ...s, hands: [[[3, 6], [1, 1]], s.hands[1]] };
+    s = {
+      ...s,
+      hands: [
+        [
+          [3, 6],
+          [1, 1],
+        ],
+        s.hands[1],
+      ],
+    };
     expect(domino.checkMove(s, { type: 'play', tile: [3, 6] }, 'p0')).toMatchObject({ ok: false });
     expect(domino.checkMove(s, { type: 'play', tile: [3, 6], end: 'right' }, 'p0').ok).toBe(true);
   });
@@ -93,10 +123,19 @@ describe('domino', () => {
   it('draws only without playable tiles, and passes with an empty stock', () => {
     let s = fixed(
       [
-        [[6, 6], [0, 1]],
-        [[2, 3], [4, 4]],
+        [
+          [6, 6],
+          [0, 1],
+        ],
+        [
+          [2, 3],
+          [4, 4],
+        ],
       ],
-      [[5, 5], [6, 2]],
+      [
+        [5, 5],
+        [6, 2],
+      ],
     );
     s = move(s, { type: 'play', tile: [6, 6], end: 'left' });
     expect(domino.checkMove(s, { type: 'draw' }, 'p1').ok).toBe(true);
@@ -116,7 +155,10 @@ describe('domino', () => {
     let s = fixed(
       [
         [[6, 6]],
-        [[2, 3], [4, 4]],
+        [
+          [2, 3],
+          [4, 4],
+        ],
       ],
       [],
       { length: 'single' },
@@ -130,32 +172,67 @@ describe('domino', () => {
   it('a blocked hand goes to the lowest total, a tie is a draw', () => {
     // After 6-6 nobody holds a 6 and the stock is empty.
     const blocked = (b: DominoTile[]) =>
-      move(fixed([[[6, 6], [1, 1]], b], [], { length: 'single' }), { type: 'play', tile: [6, 6], end: 'left' });
+      move(
+        fixed(
+          [
+            [
+              [6, 6],
+              [1, 1],
+            ],
+            b,
+          ],
+          [],
+          { length: 'single' },
+        ),
+        { type: 'play', tile: [6, 6], end: 'left' },
+      );
     expect(blocked([[0, 1]]).summary).toMatchObject({ kind: 'blocked', side: 1, points: 2 });
     expect(blocked([[0, 2]]).winners).toEqual([]);
     expect(domino.result(blocked([[0, 2]]))).toEqual({ winners: [] });
   });
 
   it('teams add up the pips of both partners', () => {
-    let s = fixed(
-      [[[6, 6]], [[1, 2]], [[5, 5]], [[0, 3]]],
-      [],
-      { length: 'single' },
-    );
+    let s = fixed([[[6, 6]], [[1, 2]], [[5, 5]], [[0, 3]]], [], { length: 'single' });
     s = move(s, { type: 'play', tile: [6, 6], end: 'left' });
     expect(s.summary).toMatchObject({ side: 0, points: 6, pips: [10, 6] });
     expect(domino.result(s)).toEqual({ winners: ['p0', 'p2'] });
   });
 
   it('with points, deals a new hand until someone reaches the target', () => {
-    let s = fixed([[[6, 6]], [[5, 5], [4, 4]]], [], { length: '50' });
+    let s = fixed(
+      [
+        [[6, 6]],
+        [
+          [5, 5],
+          [4, 4],
+        ],
+      ],
+      [],
+      { length: '50' },
+    );
     s = move(s, { type: 'play', tile: [6, 6], end: 'left' });
     expect(s.winners).toBeNull();
     expect(s.scores).toEqual([18, 0]);
     expect(s.round).toBe(2);
     expect(s.hands.flat()).toHaveLength(14);
     expect(s.center).toBeNull();
-    s = { ...fixed([[[6, 6]], [[5, 5], [4, 6], [6, 5], [3, 3]]], [], { length: '50' }), scores: [18, 0], round: 2 };
+    s = {
+      ...fixed(
+        [
+          [[6, 6]],
+          [
+            [5, 5],
+            [4, 6],
+            [6, 5],
+            [3, 3],
+          ],
+        ],
+        [],
+        { length: '50' },
+      ),
+      scores: [18, 0],
+      round: 2,
+    };
     s = move(s, { type: 'play', tile: [6, 6], end: 'left' });
     expect(s.winners).toEqual([0]);
     expect(s.scores).toEqual([18 + 37, 0]);
@@ -174,10 +251,21 @@ describe('domino', () => {
   it('on timeout keeps drawing until a tile fits, then plays it', () => {
     let s = fixed(
       [
-        [[6, 6], [0, 1]],
-        [[2, 3], [4, 4]],
+        [
+          [6, 6],
+          [0, 1],
+        ],
+        [
+          [2, 3],
+          [4, 4],
+        ],
       ],
-      [[1, 1], [5, 6], [0, 0], [2, 2]],
+      [
+        [1, 1],
+        [5, 6],
+        [0, 0],
+        [2, 2],
+      ],
       { timer: '15' },
     );
     s = move(s, { type: 'play', tile: [6, 6], end: 'left' });

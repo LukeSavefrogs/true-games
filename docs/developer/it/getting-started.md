@@ -32,20 +32,32 @@ I database locali sono in `data/` (fuori da git).
 ```sh
 docker compose run --rm deps npm test
 docker compose run --rm deps npm run typecheck
+docker compose run --rm deps npm run lint
 ```
 
 I test stanno accanto al codice (`*.test.ts`) e usano [Vitest](https://vitest.dev). `npm run test:watch` li riesegue a ogni modifica.
 
-Su GitHub la CI esegue typecheck, test e build a ogni pull request. Il controllo dei suoni e quello dei workflow girano solo quando cambiano quei file.
+[Biome](https://biomejs.dev) cerca gli errori più comuni nel codice, come hook chiamati sotto condizione o liste React senza chiavi (regole in `biome.json`). Gli errori fermano la CI; gli avvisi (per esempio le dipendenze degli hook) no, ma conviene correggerli. `npm run lint:fix` corregge da solo quello che può. Biome formatta anche il codice (spazi, virgolette, a capo): lancia `npm run format` prima di fare commit, oppure lascia fare all'editor con l'estensione di Biome. La CI fallisce sui file non formattati. Claude Code formatta da solo ogni file che modifica (hook in `.claude/settings.json`).
+
+I test end-to-end (`tests/e2e/`) aprono l'app compilata in un browser vero con [Playwright](https://playwright.dev): tutte le pagine dei giochi, partite contro il computer e da soli, stanze online con due giocatori e uno spettatore, gli account con le loro email (raccolte da una casella finta), le lingue e il gioco offline. Si lanciano sul tuo computer, fuori da Docker:
+
+```sh
+npx playwright install chromium   # una volta
+npm run e2e                       # compila, avvia un server su un database vuoto, esegue i test
+```
+
+Su GitHub la CI esegue typecheck, lint, test, build e test end-to-end a ogni pull request. Il controllo dei suoni e quello dei workflow girano solo quando cambiano quei file.
 
 ## Impostazioni per lo sviluppo
 
 | Variabile | Cosa fa | Predefinito |
 | --- | --- | --- |
 | `VITE_TURN_GAP_MS` | Pausa nei giochi di carte prima che il giocatore successivo possa muovere | `2000` |
-| `VITE_TURN_REMINDER_MS` | Quanto può restare fermo un giocatore prima che compaia "Tocca a te" | `5000` |
+| `VITE_TURN_REMINDER_MS` | Quanto può restare fermo un giocatore prima che compaia "Tocca a te", in tutti i giochi (se assente: 10 s, 30 s nei giochi lenti) | nessuno |
 
 Si leggono quando si costruisce il client, es. `VITE_TURN_GAP_MS=3000 docker compose up`. In produzione si passano a `docker build --build-arg` (su Render, come variabili del servizio).
+
+Tutti gli altri tempi dei giochi di carte (voli delle carte, pause del computer, evidenziazioni) sono in `client/src/components/cards/timing.ts`.
 
 ## Passi successivi
 

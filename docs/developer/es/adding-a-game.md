@@ -2,9 +2,9 @@
 
 ## Pasos
 
-1. **Reglas**: `shared/src/games/<juego>.ts`, que implementa `TurnBasedGame` (`shared/src/game.ts`). Regístralo en `shared/src/registry.ts`.
-2. **Pruebas**: `shared/src/games/<juego>.test.ts`, más un caso en `shared/src/playthrough.test.ts`, donde el ordenador juega partidas enteras.
-3. **Pantalla**: `client/src/games/<juego>/`, registrada en `client/src/games/index.ts`, con:
+1. **Reglas**: `shared/src/games/<juego>.ts`, que implementa `TurnBasedGame` (`shared/src/game.ts`). Regístralo en `shared/src/registry.ts`. Para el azar (barajar, dados, elecciones al azar del ordenador) usa `shuffle`, `randomInt` y `randomItem` de `shared/src/random.ts`: aceptan un `Rng` opcional, así las pruebas pueden pasar `seededRng(semilla)` y obtener siempre la misma partida.
+2. **Pruebas**: `shared/src/games/<juego>.test.ts`, más un caso en `shared/src/playthrough.test.ts`, donde el ordenador juega partidas enteras. Cada partida usa allí una semilla distinta elegida por [fast-check](https://fast-check.dev): si una falla, el error indica la semilla, así puedes repetir justo esa partida.
+3. **Pantalla**: `client/src/games/<juego>/`, registrada en `client/src/games/index.ts` con `lazyGame(() => import(...))`, así su código se descarga solo cuando se abre el juego. Tiene:
    - la imagen en `art`: `client/src/assets/games/<juego>.webp`, 640×480;
    - las reglas en `Rules`, con las tres secciones de `RulesSections` (Objetivo, Cómo se juega, Cómo se gana).
 4. **Misiones**: añade el juego a `GAME_PACE` en `shared/src/missions.ts` (una prueba lo comprueba).
@@ -28,6 +28,8 @@ La interfaz `TurnBasedGame` los cubre todos. Mira el juego de ejemplo para ver c
 | Opciones | `options`: sí/no o una elección entre valores | casi todos |
 
 Muestra el tiempo restante con `TimerChip` y `useCountdown` (`client/src/components/TimerChip.tsx`). Un juego puede añadir un botón **Detalles** a la pantalla final con `useEndDetails` (`client/src/components/endDetails.ts`), por ejemplo para los puntos de la última mano.
+
+En los modos en el dispositivo, guarda el estado de la partida (opciones iniciales, partida, marcador) con `useSaved` en lugar de `useState`, y pon la mesa dentro de `<SaveScope name="game">` (`client/src/games/saveLocal.tsx`). Así, al recargar la página la partida sigue; al salir de la página se olvida.
 
 ## Juegos individuales
 

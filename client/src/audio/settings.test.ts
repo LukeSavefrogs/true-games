@@ -9,7 +9,9 @@ describe('parseAudioSettings', () => {
   });
 
   it('keeps valid values and fixes the others', () => {
-    const s = parseAudioSettings(JSON.stringify({ muted: true, sfx: 'yes', sfxVolume: 3, music: true, musicVolume: -1 }));
+    const s = parseAudioSettings(
+      JSON.stringify({ muted: true, sfx: 'yes', sfxVolume: 3, music: true, musicVolume: -1 }),
+    );
     expect(s).toEqual({ muted: true, sfx: DEFAULT_AUDIO.sfx, sfxVolume: 1, music: true, musicVolume: 0 });
   });
 });

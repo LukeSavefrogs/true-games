@@ -9,7 +9,14 @@ const dir = mkdtempSync(join(tmpdir(), 'truegames-solo-'));
 process.env.DATABASE_URL = `file:${join(dir, 'test.db')}`;
 const db = await import('./db');
 
-const game = (id: string, score: number, seconds = 600): SoloResult => ({ id, gameId: 'snake', level: 'classic', won: false, score, seconds });
+const game = (id: string, score: number, seconds = 600): SoloResult => ({
+  id,
+  gameId: 'snake',
+  level: 'classic',
+  won: false,
+  score,
+  seconds,
+});
 
 beforeAll(() => db.initDb());
 afterAll(() => rmSync(dir, { recursive: true, force: true }));
@@ -31,7 +38,7 @@ describe('single-player missions', () => {
     expect(res.added).toBe(0);
   });
 
-  it("refuses more play time than the real time since the previous games", async () => {
+  it('refuses more play time than the real time since the previous games', async () => {
     await db.recordSolo('guest-2', 'Bruno', [game('game-0003', 10, 60)]);
     const res = await db.recordSolo('guest-2', 'Bruno', [game('game-0004', 10, 30), game('game-0005', 10, 600)]);
     expect(res).toMatchObject({ saved: ['game-0004'], refused: ['game-0005'], added: 1 });

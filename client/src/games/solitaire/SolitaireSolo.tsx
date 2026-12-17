@@ -75,17 +75,31 @@ export function SolitaireSolo() {
           {SOL_DRAWS.map((value) => {
             const d = Number(value) as SolDraw;
             return (
-              <button key={d} className={d === draw ? 'active' : ''} aria-pressed={d === draw} onClick={() => setDraw(d)}>
+              <button
+                key={d}
+                className={d === draw ? 'active' : ''}
+                aria-pressed={d === draw}
+                onClick={() => setDraw(d)}
+              >
                 {tr(DRAW_NAMES[d])}
               </button>
             );
           })}
         </div>
-        <p className="hint">{draw === 1 ? t`Più facile: ogni carta del mazzo è sempre a portata.` : t`Più difficile: si gioca solo la carta in cima alle tre pescate.`}</p>
+        <p className="hint">
+          {draw === 1
+            ? t`Più facile: ogni carta del mazzo è sempre a portata.`
+            : t`Più difficile: si gioca solo la carta in cima alle tre pescate.`}
+        </p>
         {stats && stats.played > 0 && (
           <p className="hint with-icon">
             <Trophy size={16} aria-hidden /> {t`Vinte`}: {stats.won}/{stats.played}
-            {stats.best !== undefined && <> · {t`Record`}: {formatTime(stats.best)}</>}
+            {stats.best !== undefined && (
+              <>
+                {' '}
+                · {t`Record`}: {formatTime(stats.best)}
+              </>
+            )}
           </p>
         )}
         <button className="btn primary" onClick={() => setGame('new')}>
@@ -151,12 +165,16 @@ function SolitaireSoloGame({ draw, resume, onChange }: GameProps) {
   }, []);
   useEffect(() => {
     if (!moved.current) return;
-    store(SAVED_KEY, over ? null : JSON.stringify({ board: state.player.board, seconds: seconds.current } satisfies Saved));
+    store(
+      SAVED_KEY,
+      over ? null : JSON.stringify({ board: state.player.board, seconds: seconds.current } satisfies Saved),
+    );
   }, [state]);
   // The time goes on while nothing moves: saved when leaving too.
   useEffect(() => {
     const save = () => {
-      if (moved.current && !latest.current.over) store(SAVED_KEY, JSON.stringify({ board: latest.current.player.board, seconds: seconds.current }));
+      if (moved.current && !latest.current.over)
+        store(SAVED_KEY, JSON.stringify({ board: latest.current.player.board, seconds: seconds.current }));
     };
     window.addEventListener('pagehide', save);
     return () => {
@@ -168,7 +186,13 @@ function SolitaireSoloGame({ draw, resume, onChange }: GameProps) {
   function finish(next: SolSoloState) {
     const won = next.over === 'won';
     const time = seconds.current;
-    reportSolo({ gameId: 'solitaire', level: String(draw), won, score: solFoundationCount(next.player.board), seconds: time });
+    reportSolo({
+      gameId: 'solitaire',
+      level: String(draw),
+      won,
+      score: solFoundationCount(next.player.board),
+      seconds: time,
+    });
     setNewRecord(addStats(draw, won, time));
   }
 

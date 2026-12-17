@@ -1,6 +1,7 @@
 import type { GameOption, GameOptions, MoveCheck, PlayerId, TurnBasedGame } from '../game';
 import { DEFAULT_LANG, LANGS, msg, type Lang } from '../i18n';
 import { HANGMAN_WORDS } from './hangman-words';
+import { randomItem } from '../random';
 
 /** The 6th wrong letter completes the drawing and loses the hand. */
 export const HANGMAN_MAX_MISSES = 6;
@@ -145,7 +146,10 @@ export function hangmanEnds(word: string): string[] {
 const solved = (word: string, guessed: string[]) => lettersOf(word).every((l) => guessed.includes(l));
 
 /** Validates a word typed by a player: its normalized form, or an error. */
-export function hangmanCheckWord(raw: string, showEnds: boolean): { ok: true; word: string } | { ok: false; error: string } {
+export function hangmanCheckWord(
+  raw: string,
+  showEnds: boolean,
+): { ok: true; word: string } | { ok: false; error: string } {
   const word = raw.trim().replace(/\s+/g, ' ').replace(/[’`]/g, "'").toUpperCase();
   if ([...word].some((ch) => ch !== ' ' && ch !== "'" && ch !== '-' && hangmanLetter(ch) === null)) {
     return { ok: false, error: msg('Usa solo lettere, spazi e apostrofi') };
@@ -169,7 +173,7 @@ export function hangmanPickWord(
   const cats = category === 'tutte' ? (Object.keys(words) as HangmanWordCategory[]) : [category];
   const pool = cats.flatMap((c) => words[c].map((word) => ({ word, category: c })));
   const usable = pool.filter((p) => !showEnds || !solved(p.word, hangmanEnds(p.word)));
-  return usable[Math.floor(Math.random() * usable.length)];
+  return randomItem(usable);
 }
 
 const pick = <T extends string>(value: unknown, allowed: readonly T[], fallback: T): T =>

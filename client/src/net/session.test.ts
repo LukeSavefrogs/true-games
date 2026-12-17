@@ -33,7 +33,14 @@ const setPrefs = (p: object | null) => {
 
 beforeEach(async () => {
   vi.resetModules();
-  Object.assign(fake, { account: undefined, accountFailed: false, prefs: null, accountListeners: [], prefsListeners: [], handlers: {} });
+  Object.assign(fake, {
+    account: undefined,
+    accountFailed: false,
+    prefs: null,
+    accountListeners: [],
+    prefsListeners: [],
+    handlers: {},
+  });
   session = await import('./session');
 });
 

@@ -12,14 +12,15 @@ import {
   type GameOptions,
   type PlayerId,
 } from '@veroplay/shared';
-import { useEffect, useMemo, useState } from 'react';
+import { useEffect, useMemo } from 'react';
 import type { LocalMode } from '..';
+import { SaveScope, useSaved } from '../saveLocal';
 import { LocalEnd } from '../../components/EndScreen';
 import { useMarathon } from '../../marathon/context';
 import { SetupButton } from '../../marathon/SetupButton';
 import { GameOptionsForm } from '../../components/GameOptionsForm';
 import { tr } from '../../i18n';
-import { FARKLE_ROLL_MS } from './FarkleDice';
+import { DICE_ROLL_MS } from '../../components/dice';
 import { FarkleTable } from './FarkleTable';
 import './farkle.css';
 
@@ -30,16 +31,16 @@ const LEVEL_NAMES: Record<FarkleLevel, MessageDescriptor> = {
 };
 
 /** The computer waits for the dice to stop, then thinks a moment. */
-const CPU_DELAY = { roll: 800, pick: FARKLE_ROLL_MS + 1100 };
+const CPU_DELAY = { roll: 800, pick: DICE_ROLL_MS + 1100 };
 
 export function FarkleLocal({ mode }: { mode: LocalMode }) {
   const vsCpu = mode === 'cpu';
-  const [options, setOptions] = useState<GameOptions>(() => defaultOptions(FARKLE_OPTIONS));
-  const [level, setLevel] = useState<FarkleLevel>('media');
-  const [players, setPlayers] = useState<2 | 3 | 4>(2);
+  const [options, setOptions] = useSaved<GameOptions>('options', () => defaultOptions(FARKLE_OPTIONS));
+  const [level, setLevel] = useSaved<FarkleLevel>('level', 'media');
+  const [players, setPlayers] = useSaved<2 | 3 | 4>('players', 2);
   // In a marathon: two players and standard rules, straight to the game.
   const marathon = useMarathon();
-  const [playing, setPlaying] = useState(!!marathon);
+  const [playing, setPlaying] = useSaved('playing', !!marathon);
 
   if (!playing) {
     return (
@@ -49,7 +50,11 @@ export function FarkleLocal({ mode }: { mode: LocalMode }) {
           <div className="segmented" role="group" aria-label={t`Giocatori`}>
             {([2, 3, 4] as const).map((n) => (
               <button key={n} className={n === players ? 'active' : ''} onClick={() => setPlayers(n)}>
-                {vsCpu ? (n === 2 ? t`1 contro 1` : t`Tu e ${ph({ cpus: n - 1 })} computer`) : t`${ph({ n })} giocatori`}
+                {vsCpu
+                  ? n === 2
+                    ? t`1 contro 1`
+                    : t`Tu e ${ph({ cpus: n - 1 })} computer`
+                  : t`${ph({ n })} giocatori`}
               </button>
             ))}
           </div>
@@ -73,7 +78,11 @@ export function FarkleLocal({ mode }: { mode: LocalMode }) {
   const ids = vsCpu
     ? ['tu', ...Array.from({ length: players - 1 }, (_, i) => `cpu${i + 1}`)]
     : (marathon?.seats ?? Array.from({ length: players }, (_, i) => `p${i + 1}`));
-  return <FarkleGame key={ids.join()} ids={ids} vsCpu={vsCpu} level={level} options={options} onChange={() => setPlaying(false)} />;
+  return (
+    <SaveScope key={ids.join()} name="game">
+      <FarkleGame ids={ids} vsCpu={vsCpu} level={level} options={options} onChange={() => setPlaying(false)} />
+    </SaveScope>
+  );
 }
 
 interface GameProps {
@@ -92,9 +101,9 @@ function FarkleGame({ ids, vsCpu, level, options, onChange }: GameProps) {
     return t`Giocatore ${ph({ n: id.slice(1) })}`;
   };
 
-  const [round, setRound] = useState(0);
-  const [state, setState] = useState<FarkleState>(() => farkle.setup(ids, options));
-  const [score, setScore] = useState<Record<string, number>>({});
+  const [round, setRound] = useSaved('round', 0);
+  const [state, setState] = useSaved<FarkleState>('state', () => farkle.setup(ids, options));
+  const [score, setScore] = useSaved<Record<string, number>>('score', {});
   const view = useMemo(() => farkleView(state), [state]);
   const result = farkle.result(state);
   const current = farkle.currentPlayer(state);
@@ -160,9 +169,7 @@ function FarkleGame({ ids, vsCpu, level, options, onChange }: GameProps) {
         }
       />
       {result && <LocalEnd result={result} name={name} you={vsCpu ? 'tu' : undefined} onRematch={rematch} />}
-      <SetupButton onClick={onChange}>
-        {t`Cambia opzioni`}
-      </SetupButton>
+      <SetupButton onClick={onChange}>{t`Cambia opzioni`}</SetupButton>
       {vsCpu && <p className="hint">{t`Le partite contro il computer non assegnano punti in classifica.`}</p>}
     </div>
   );

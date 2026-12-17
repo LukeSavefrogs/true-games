@@ -3,67 +3,157 @@
   --f4-1: light-dark(#e9b53c, #f2d28a);
 }
 
-.f4-setup { width: min(94vw, 460px); }
-.f4-players { align-items: center; }
-.f4-players > span { gap: 0.35rem; }
-.f4-notice { min-height: 1.4em; margin: 0; color: var(--muted); font-weight: 600; text-align: center; }
+.f4-setup {
+  width: min(94vw, 460px);
+}
+.f4-players {
+  align-items: center;
+}
+.f4-players > span {
+  gap: 0.35rem;
+}
+.f4-notice {
+  min-height: 1.4em;
+  margin: 0;
+  color: var(--muted);
+  font-weight: 600;
+  text-align: center;
+}
 
 .f4-icon {
-  display: inline-block; flex: none; border-radius: 50%;
+  display: inline-block;
+  flex: none;
+  border-radius: 50%;
   box-shadow: inset 0 -2px 0 rgb(0 0 0 / 0.15);
 }
-.f4-p0 { background: var(--f4-0); }
-.f4-p1 { background: var(--f4-1); }
+.f4-p0 {
+  background: var(--f4-0);
+}
+.f4-p1 {
+  background: var(--f4-1);
+}
 
 .f4-board {
   --gap: clamp(3px, 1vw, 6px);
-  display: grid; grid-template-columns: repeat(var(--cols), 1fr); gap: var(--gap);
-  width: min(94vw, max(var(--cols) * 58px, (var(--board-big) - 4rem) * var(--cols) / var(--rows))); padding: var(--gap);
+  display: grid;
+  grid-template-columns: repeat(var(--cols), 1fr);
+  gap: var(--gap);
+  width: min(94vw, max(var(--cols) * 58px, (var(--board-big) - 4rem) * var(--cols) / var(--rows)));
+  padding: var(--gap);
   background: color-mix(in srgb, var(--lavender) 55%, var(--card));
   border-radius: var(--radius);
 }
 .f4-col {
-  display: grid; grid-template-rows: repeat(var(--rows), auto); gap: var(--gap);
-  padding: 0; border: none; border-radius: 12px; background: transparent; cursor: pointer;
+  display: grid;
+  grid-template-rows: repeat(var(--rows), auto);
+  gap: var(--gap);
+  padding: 0;
+  border: none;
+  border-radius: 12px;
+  background: transparent;
+  cursor: pointer;
   transition: background 0.15s;
 }
-.f4-col:disabled { cursor: default; }
-.f4-col:not(:disabled):hover { background: color-mix(in srgb, var(--card) 35%, transparent); }
+.f4-col:disabled {
+  cursor: default;
+}
+.f4-col:not(:disabled):hover {
+  background: color-mix(in srgb, var(--card) 35%, transparent);
+}
 .f4-col:not(:disabled):hover .f4-slot:has(+ .f4-slot .f4-disc):not(:has(.f4-disc)),
 .f4-col:not(:disabled):hover .f4-slot:last-child:not(:has(.f4-disc)) {
   box-shadow: inset 0 0 0 3px var(--turn-color, var(--lavender));
 }
-.f4-col:focus-visible { outline: 3px solid var(--ink); outline-offset: 2px; }
+.f4-col:focus-visible {
+  outline: 3px solid var(--ink);
+  outline-offset: 2px;
+}
 
 .f4-slot {
-  position: relative; aspect-ratio: 1; border-radius: 50%;
-  background: var(--bg-2); box-shadow: inset 0 2px 4px rgb(0 0 0 / 0.12);
+  position: relative;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: var(--bg-2);
+  box-shadow: inset 0 2px 4px rgb(0 0 0 / 0.12);
 }
 .f4-disc {
-  position: absolute; inset: 6%; border-radius: 50%;
-  box-shadow: inset 0 -3px 0 rgb(0 0 0 / 0.15), inset 0 3px 0 rgb(255 255 255 / 0.35);
+  position: absolute;
+  inset: 6%;
+  border-radius: 50%;
+  box-shadow:
+    inset 0 -3px 0 rgb(0 0 0 / 0.15),
+    inset 0 3px 0 rgb(255 255 255 / 0.35);
 }
-.f4-disc.last { outline: 2px solid var(--ink); outline-offset: -2px; }
-.f4-disc.win { animation: f4-win 0.9s ease-in-out infinite alternate; outline: 3px solid var(--ink); outline-offset: -3px; }
-.f4-board:not(.fell) .f4-disc.last { animation: f4-drop calc(0.12s + var(--fall) * 0.05s) cubic-bezier(0.5, 0, 0.9, 0.6); }
-.f4-board:not(.fell) .f4-disc.last.win { animation: f4-drop calc(0.12s + var(--fall) * 0.05s) cubic-bezier(0.5, 0, 0.9, 0.6), f4-win 0.9s 0.4s ease-in-out infinite alternate; }
-.f4-board.fell .f4-disc { animation: f4-slide 0.35s ease-in; }
+.f4-disc.last {
+  outline: 2px solid var(--ink);
+  outline-offset: -2px;
+}
+.f4-disc.win {
+  animation: f4-win 0.9s ease-in-out infinite alternate;
+  outline: 3px solid var(--ink);
+  outline-offset: -3px;
+}
+.f4-board:not(.fell) .f4-disc.last {
+  animation: f4-drop calc(0.12s + var(--fall) * 0.05s) cubic-bezier(0.5, 0, 0.9, 0.6);
+}
+.f4-board:not(.fell) .f4-disc.last.win {
+  animation:
+    f4-drop calc(0.12s + var(--fall) * 0.05s) cubic-bezier(0.5, 0, 0.9, 0.6),
+    f4-win 0.9s 0.4s ease-in-out infinite alternate;
+}
+.f4-board.fell .f4-disc {
+  animation: f4-slide 0.35s ease-in;
+}
 
-@keyframes f4-drop { from { transform: translateY(calc(var(--fall) * -115%)); } }
-@keyframes f4-slide { from { transform: translateY(-115%); } }
-@keyframes f4-win { to { transform: scale(0.82); } }
+@keyframes f4-drop {
+  from {
+    transform: translateY(calc(var(--fall) * -115%));
+  }
+}
+@keyframes f4-slide {
+  from {
+    transform: translateY(-115%);
+  }
+}
+@keyframes f4-win {
+  to {
+    transform: scale(0.82);
+  }
+}
 
 @media (prefers-reduced-motion: reduce) {
-  .f4-disc, .f4-board .f4-disc.last, .f4-board.fell .f4-disc { animation: none !important; }
+  .f4-disc,
+  .f4-board .f4-disc.last,
+  .f4-board.fell .f4-disc {
+    animation: none !important;
+  }
 }
 
 /* Rules */
 .rules-f4 {
-  display: grid; grid-template-columns: repeat(var(--cols), 14px); gap: 2px; padding: 3px;
-  border-radius: 6px; background: color-mix(in srgb, var(--lavender) 55%, var(--card));
+  display: grid;
+  grid-template-columns: repeat(var(--cols), 14px);
+  gap: 2px;
+  padding: 3px;
+  border-radius: 6px;
+  background: color-mix(in srgb, var(--lavender) 55%, var(--card));
 }
-.rules-f4 span { width: 14px; height: 14px; border-radius: 50%; background: var(--card); }
-.rules-f4 span.f4-p0 { background: var(--f4-0); }
-.rules-f4 span.f4-p1 { background: var(--f4-1); }
-.rules-f4 span.win { outline: 2px solid var(--ink); outline-offset: -2px; }
-.rules-f4 span.gone { background: color-mix(in srgb, var(--bad) 30%, var(--card)); }
+.rules-f4 span {
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  background: var(--card);
+}
+.rules-f4 span.f4-p0 {
+  background: var(--f4-0);
+}
+.rules-f4 span.f4-p1 {
+  background: var(--f4-1);
+}
+.rules-f4 span.win {
+  outline: 2px solid var(--ink);
+  outline-offset: -2px;
+}
+.rules-f4 span.gone {
+  background: color-mix(in srgb, var(--bad) 30%, var(--card));
+}

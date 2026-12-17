@@ -49,7 +49,8 @@ describe('battleship', () => {
   });
 
   it('labels the timer with the right seconds', () => {
-    const label = (v: string) => BATTLESHIP_OPTIONS.find((o) => o.id === 'timer')!.choices!.find((c) => c.value === v)!.label;
+    const label = (v: string) =>
+      BATTLESHIP_OPTIONS.find((o) => o.id === 'timer')!.choices!.find((c) => c.value === v)!.label;
     expect(label('turn15')).toContain(`${BATTLESHIP_TURN_SECONDS.turn15} secondi`);
     expect(label('turn30')).toContain(`${BATTLESHIP_TURN_SECONDS.turn30} secondi`);
   });
@@ -88,7 +89,9 @@ describe('battleship', () => {
   it('starts the battle when both fleets are placed', () => {
     const one = move(setup(), 'a', { place: ROWS });
     expect(battleship.currentPlayer(one)).toBeNull();
-    expect((battleship.checkMove(one, { place: ROWS }, 'a') as { error: string }).error).toBe('Hai già schierato la flotta');
+    expect((battleship.checkMove(one, { place: ROWS }, 'a') as { error: string }).error).toBe(
+      'Hai già schierato la flotta',
+    );
     const both = move(one, 'b', { place: ROWS });
     expect(battleship.currentPlayer(both)).toBe('a');
   });
@@ -109,7 +112,9 @@ describe('battleship', () => {
 
   it('refuses shots on land, twice on a cell or out of turn', () => {
     let s = ready({ map: 'island' });
-    expect((battleship.checkMove(s, { fire: 44 }, 'a') as { error: string }).error).toBe('Non si può sparare sulla terraferma');
+    expect((battleship.checkMove(s, { fire: 44 }, 'a') as { error: string }).error).toBe(
+      'Non si può sparare sulla terraferma',
+    );
     expect(battleship.checkMove(s, { fire: 9 }, 'b').ok).toBe(false);
     s = move(s, 'a', { fire: 9 });
     s = move(s, 'b', { fire: 9 });
@@ -121,7 +126,9 @@ describe('battleship', () => {
     for (const c of [0, 1, 2, 3]) s = move(s, 'a', { fire: c });
     s = move(s, 'a', { fire: 4 });
     expect(s.last?.sunk).toBe(5);
-    const cells = battleshipFleet(s.land, ROWS)!.flatMap((x) => x.cells).filter((c) => c > 4);
+    const cells = battleshipFleet(s.land, ROWS)!
+      .flatMap((x) => x.cells)
+      .filter((c) => c > 4);
     for (const c of cells) s = move(s, 'a', { fire: c });
     expect(battleship.result(s)).toEqual({ winners: ['a'] });
     expect(battleship.currentPlayer(s)).toBeNull();

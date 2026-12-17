@@ -1,35 +1,56 @@
 import { t, ph } from '@lingui/core/macro';
-import { scopa, SCOPA_OPTIONS, scopaCpuMove, scopaOptions, scopaOver, scopaCurrent, scopaSide, scopaView, type PlayerId, type GameOptions, type ScopaMove, type ScopaState } from '@veroplay/shared';
+import {
+  scopa,
+  SCOPA_OPTIONS,
+  scopaCpuMove,
+  scopaOptions,
+  scopaOver,
+  scopaCurrent,
+  scopaSide,
+  scopaView,
+  type PlayerId,
+  type GameOptions,
+  type ScopaMove,
+  type ScopaState,
+} from '@veroplay/shared';
 import { Hand } from 'lucide-react';
 import { useEffect, useState } from 'react';
 import type { LocalMode } from '..';
+import { SaveScope, useSaved } from '../saveLocal';
 import { useMarathon } from '../../marathon/context';
 import { SetupButton } from '../../marathon/SetupButton';
 import { LocalEnd } from '../../components/EndScreen';
 import { GameOptionsForm } from '../../components/GameOptionsForm';
-import { useTurnGap } from '../../components/cards/turnGap';
+import { useTurnGap } from '../../components/cards/useTurnGap';
 import { TurnBanner } from '../../components/TurnBanner';
 
 import { ScopaTable, sideColor, sideName, SummaryDialog, useSummary } from './ScopaTable';
-import { CPU_DELAY_MS } from '../../components/cards/turnGap';
-
-const CPU_DELAY = CPU_DELAY_MS;
+import { CPU_DELAY_MS } from '../../components/cards/timing';
 
 /** The team doesn't change between games, even if the seat does. */
 const teamKey = (s: ScopaState, side: number) =>
-  s.players.filter((_, i) => scopaSide(i) === side).sort().join();
+  s.players
+    .filter((_, i) => scopaSide(i) === side)
+    .sort()
+    .join();
 
 export function ScopaLocal({ mode }: { mode: LocalMode }) {
   const vsCpu = mode === 'cpu';
   // In a marathon: two players, straight to the game.
   const marathon = useMarathon();
-  const [count, setCount] = useState<number | null>(marathon ? 2 : null);
-  const [rules, setRules] = useState<GameOptions>(() => scopaOptions());
+  const [count, setCount] = useSaved<number | null>('count', marathon ? 2 : null);
+  const [rules, setRules] = useSaved<GameOptions>('rules', () => scopaOptions());
 
   if (count === null) {
     const options = vsCpu
-      ? [{ n: 2, label: t`1 avversario` }, { n: 4, label: t`3 CPU (in coppia con una)` }]
-      : [{ n: 2, label: t`2 giocatori` }, { n: 4, label: t`4 giocatori (a coppie)` }];
+      ? [
+          { n: 2, label: t`1 avversario` },
+          { n: 4, label: t`3 CPU (in coppia con una)` },
+        ]
+      : [
+          { n: 2, label: t`2 giocatori` },
+          { n: 4, label: t`4 giocatori (a coppie)` },
+        ];
     return (
       <div className="game-area">
         <div className="card stack center sp-setup">
@@ -51,7 +72,11 @@ export function ScopaLocal({ mode }: { mode: LocalMode }) {
   const ids = vsCpu
     ? ['tu', ...Array.from({ length: count - 1 }, (_, i) => `cpu${i + 1}`)]
     : (marathon?.seats ?? Array.from({ length: count }, (_, i) => `p${i + 1}`));
-  return <ScopaLocalGame key={ids.join()} ids={ids} rules={rules} vsCpu={vsCpu} onChange={() => setCount(null)} />;
+  return (
+    <SaveScope key={ids.join()} name="game">
+      <ScopaLocalGame ids={ids} rules={rules} vsCpu={vsCpu} onChange={() => setCount(null)} />
+    </SaveScope>
+  );
 }
 
 interface GameProps {
@@ -62,11 +87,11 @@ interface GameProps {
 }
 
 function ScopaLocalGame({ ids, rules, vsCpu, onChange }: GameProps) {
-  const [round, setRound] = useState(0);
-  const [state, setState] = useState<ScopaState>(() => scopa.setup(ids, rules));
+  const [round, setRound] = useSaved('round', 0);
+  const [state, setState] = useSaved<ScopaState>('state', () => scopa.setup(ids, rules));
   /** Player the hand was shown to (device handoff). */
   const [revealed, setRevealed] = useState<PlayerId | null>(null);
-  const [wins, setWins] = useState<Record<string, number>>({});
+  const [wins, setWins] = useSaved<Record<string, number>>('wins', {});
 
   const isCpu = (id: PlayerId) => id.startsWith('cpu');
   const nameOf = (id: PlayerId) => {
@@ -97,7 +122,7 @@ function ScopaLocalGame({ ids, rules, vsCpu, onChange }: GameProps) {
 
   useEffect(() => {
     if (!vsCpu || !current || !isCpu(current) || summary.open) return;
-    const timer = setTimeout(() => play(scopaCpuMove(scopaView(state, current)), current), CPU_DELAY);
+    const timer = setTimeout(() => play(scopaCpuMove(scopaView(state, current)), current), CPU_DELAY_MS);
     return () => clearTimeout(timer);
   }, [state, current, vsCpu, summary.open]);
 

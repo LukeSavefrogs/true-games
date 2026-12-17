@@ -1,5 +1,13 @@
 import { describe, expect, it } from 'vitest';
-import { addSnakeGame, emptySnakeStats, newlyDone, parseSnakeStats, SNAKE_MISSIONS, snakeProgress, unlockedSkins } from './missions';
+import {
+  addSnakeGame,
+  emptySnakeStats,
+  newlyDone,
+  parseSnakeStats,
+  SNAKE_MISSIONS,
+  snakeProgress,
+  unlockedSkins,
+} from './missions';
 import { SNAKE_SKINS } from './skins';
 
 describe('Snake missions', () => {
@@ -13,7 +21,11 @@ describe('Snake missions', () => {
     stats = addSnakeGame(stats, { speed: 'classic', eaten: 30, seconds: 130 });
     expect(stats).toEqual({ games: 2, fruits: 42, best: { classic: 30, easy: 0, medium: 0, hard: 12 }, longest: 130 });
     expect(snakeProgress(stats, { kind: 'best', count: 25 })).toEqual({ value: 25, target: 25, done: true });
-    expect(snakeProgress(stats, { kind: 'best', count: 30, speed: 'hard' })).toEqual({ value: 12, target: 30, done: false });
+    expect(snakeProgress(stats, { kind: 'best', count: 30, speed: 'hard' })).toEqual({
+      value: 12,
+      target: 30,
+      done: false,
+    });
     expect(snakeProgress(stats, { kind: 'survive', seconds: 120 }).done).toBe(true);
   });
 

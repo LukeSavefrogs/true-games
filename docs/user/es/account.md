@@ -16,6 +16,13 @@ Abre **Amigos** para buscar jugadores por nombre y enviar solicitudes. Ves si tu
 
 - **Invitar / Desafiar**: elige un juego y sus reglas; tu amigo recibe una invitación.
 - En una sala, **Invitar amigos** llama a más amigos. En los juegos por equipos puedes ponerlos en tu equipo.
+- Si un amigo no vio o cerró tu invitación, envíala otra vez tras 30 segundos con **Invitar de nuevo**.
+
+## Notificaciones
+
+En el perfil, en **Notificaciones**, activa **Notificaciones en este dispositivo** para recibir invitaciones a jugar y solicitudes de amistad incluso con la app cerrada. Actívalas en cada dispositivo que uses. Debajo del interruptor elige qué recibir: **Invitaciones a jugar**, **Solicitudes de amistad** y **Solicitudes aceptadas**. La elección vale en todos tus dispositivos. Así tus amigos pueden invitarte aunque estés desconectado. Mientras no lo hagas, la página de juegos y **Amigos** te lo sugieren: **Ahora no** oculta la sugerencia durante dos semanas.
+
+En iPhone y iPad, primero añade la app a la pantalla de inicio y luego actívalas desde la app.
 
 ## Idioma
 

@@ -11,15 +11,52 @@ y este proyecto sigue el [Versionado Semántico](https://semver.org/lang/es/spec
 
 ### Cambiado
 
-- **Pantallas de ordenador**: el catálogo, las páginas de los juegos y los
-  tableros aprovechan más la pantalla. El catálogo muestra más juegos por
-  fila, la página de un juego pone la imagen junto a las formas de jugar y
-  los tableros (Ajedrez, Damas italianas, Línea 4, Sudoku, De un vistazo y
-  otros) crecen con la altura de la ventana. Las mesas de cartas, los
-  formularios y los móviles se ven como antes.
+- **Ahorcado**: 100 palabras por categoría en cada idioma, en lugar de
+  48, así las mismas palabras se repiten menos.
+
+## [0.7.1] - 2026-12-17
+
+### Corregido
+
+- **Amigos**: 30 segundos después de una invitación, **Invitar de nuevo**
+  la reenvía, por si el amigo no la vio o la cerró.
+- **Partidas en línea**: los toques hechos mientras el servidor no
+  responde ya no se juegan después; un recuadro avisa que se perdió la
+  conexión y vuelve en pocos segundos.
+
+## [0.7.0] - 2026-12-16
+
+### Añadido
+
+- **5 Dice**: nuevo juego de dados de 2 a 4 jugadores, online o contra
+  el ordenador: tres tiradas por turno, bloquea los dados que quieres
+  guardar y llena las 13 casillas de la tabla.
+- **Notificaciones**: actívalas en el perfil para recibir invitaciones a
+  jugar y solicitudes de amistad incluso con la app cerrada, y elige
+  cuáles quieres. Así tus amigos pueden invitarte aunque estés desconectado.
+- **Partidas en el dispositivo**: al recargar la página, una partida
+  contra el ordenador o con amigos en la misma pantalla ya no se pierde:
+  sigue donde la dejaste.
+
+### Cambiado
+
+- **Dados**: Ludo, Farkle, 5 Dice y Juego de la Oca tienen ahora los
+  mismos dados marfil, en ambos temas, con la misma tirada y el mismo brillo
+  cuando te toca. En el turno de otro los dados siempre se ven apagados.
+- **Inicio más rápido**: el sitio se abre antes, porque cada juego se
+  descarga solo cuando lo abres.
+- **Pantallas de ordenador**: el catálogo muestra más juegos por fila, la
+  página de un juego pone la imagen junto a las formas de jugar y los
+  tableros (Ajedrez, Línea 4, Sudoku y otros) crecen con la ventana.
 - **Nombres de los juegos**: Cuatro en Raya ahora se llama Línea 4,
   Memory ahora es De un vistazo y Kaboo ahora es Change! Las reglas, los
   récords y las misiones no cambian.
+- **Snake**: en el modo Clásico la serpiente deja de acelerar cuando
+  llega a la velocidad de Difícil, así las partidas largas siguen siendo
+  jugables.
+- **"Te toca"**: tocar en cualquier parte de la pantalla cierra el aviso
+  sin hacer una jugada. Ahora aparece a los 10 segundos en vez de 5, y a
+  los 30 en Burraco, Ajedrez y Damas italianas, para no distraerte.
 
 ### Corregido
 
@@ -30,6 +67,9 @@ y este proyecto sigue el [Versionado Semántico](https://semver.org/lang/es/spec
 
 - **Barra superior**: el icono de la Clasificación muestra su nombre al
   pasar por encima, como los iconos del sonido y del perfil.
+- **Partidas online**: el botón atrás del móvil o del navegador ahora
+  pregunta antes de salir de una partida en curso, como ya pasaba en las
+  partidas en el dispositivo.
 
 ## [0.6.0] - 2026-12-16
 
@@ -349,7 +389,9 @@ y este proyecto sigue el [Versionado Semántico](https://semver.org/lang/es/spec
 - **Scopa**: sus cartas ya no usan los estilos de las cartas de Scartino.
 - **Rubamazzo**: el diseño ya no salta cuando la mano o la mesa se vacían.
 
-[unreleased]: https://github.com/LukeSavefrogs/true-games/compare/v0.6.0...HEAD
+[unreleased]: https://github.com/LukeSavefrogs/true-games/compare/v0.7.1...HEAD
+[0.7.1]: https://github.com/LukeSavefrogs/true-games/compare/v0.7.0...v0.7.1
+[0.7.0]: https://github.com/LukeSavefrogs/true-games/compare/v0.6.0...v0.7.0
 [0.6.0]: https://github.com/LukeSavefrogs/true-games/compare/v0.5.0...v0.6.0
 [0.5.0]: https://github.com/LukeSavefrogs/true-games/compare/v0.4.1...v0.5.0
 [0.4.1]: https://github.com/LukeSavefrogs/true-games/compare/v0.4.0...v0.4.1

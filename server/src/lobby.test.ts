@@ -21,7 +21,14 @@ const finished = (lobby: Lobby) => {
   const room = created(lobby);
   join(lobby, room, 'b');
   lobby.start('host');
-  for (const [player, cell] of [['host', 0], ['b', 3], ['host', 1], ['b', 4], ['host', 2]] as const) lobby.move(player, { cell });
+  for (const [player, cell] of [
+    ['host', 0],
+    ['b', 3],
+    ['host', 1],
+    ['b', 4],
+    ['host', 2],
+  ] as const)
+    lobby.move(player, { cell });
   expect(room.status).toBe('finished');
   return room;
 };
@@ -171,7 +178,12 @@ describe('games', () => {
     lobby.start('host');
     expect(lobby.move('b', { cell: 0 })).toBe('Non è il tuo turno');
     vi.advanceTimersByTime(90_000);
-    for (const [player, cell] of [['host', 0], ['b', 3], ['host', 1], ['b', 4]] as const) {
+    for (const [player, cell] of [
+      ['host', 0],
+      ['b', 3],
+      ['host', 1],
+      ['b', 4],
+    ] as const) {
       expect(lobby.move(player, { cell })).toBeNull();
     }
     expect(hooks.finished).not.toHaveBeenCalled();
@@ -232,7 +244,12 @@ describe('games', () => {
     // A restart keeps who left.
     const copy = new Lobby(setup().hooks);
     expect(copy.restore(room.snapshot())).toBe(true);
-    expect(copy.roomOf('host')!.view('host').gone.map((p) => p.id)).toEqual(['b']);
+    expect(
+      copy
+        .roomOf('host')!
+        .view('host')
+        .gone.map((p) => p.id),
+    ).toEqual(['b']);
     // Someone new takes the seat: everyone asks again.
     join(lobby, room, 'c');
     expect(room.view('host').rematch).toEqual([]);
@@ -247,7 +264,12 @@ describe('games', () => {
     const room = created(lobby);
     join(lobby, room, 'b');
     lobby.start('host');
-    for (const [player, cell] of [['host', 0], ['b', 3], ['host', 1], ['b', 4]] as const) {
+    for (const [player, cell] of [
+      ['host', 0],
+      ['b', 3],
+      ['host', 1],
+      ['b', 4],
+    ] as const) {
       vi.advanceTimersByTime(60_000);
       expect(lobby.move(player, { cell })).toBeNull();
     }
@@ -339,7 +361,10 @@ describe('invites', () => {
     const room = created(lobby);
     join(lobby, room, 'b');
     lobby.start('host');
-    expect(lobby.create('b', 's-b', 'B', null, 'tris')).toEqual({ ok: false, error: 'Finisci prima la partita in corso' });
+    expect(lobby.create('b', 's-b', 'B', null, 'tris')).toEqual({
+      ok: false,
+      error: 'Finisci prima la partita in corso',
+    });
     const other = created(lobby, 'tris', 'c');
     expect(join(lobby, other, 'b')).toEqual({ ok: false, error: 'Finisci prima la partita in corso' });
     // Coming back to the same room is fine, and leaving first frees the player.
@@ -429,7 +454,13 @@ describe('real-time games', () => {
     const s = room.state as AirHockeyState;
     // The puck flying into the top goal, the mallets out of the way.
     const aside = (y: number) => ({ x: 0.1, y, vx: 0, vy: 0, tx: 0.1, ty: y });
-    room.state = { ...s, score: [6, 0], serveAt: null, puck: { x: 0.5, y: 0.3, vx: 0, vy: -3 }, mallets: [aside(1.5), aside(0.1)] };
+    room.state = {
+      ...s,
+      score: [6, 0],
+      serveAt: null,
+      puck: { x: 0.5, y: 0.3, vx: 0, vy: -3 },
+      mallets: [aside(1.5), aside(0.1)],
+    };
     vi.advanceTimersByTime(500);
     expect(room.status).toBe('finished');
     expect(room.result).toEqual({ winners: ['a'] });
@@ -497,7 +528,7 @@ describe('computer players', () => {
     expect((room.state as BurracoState).turn).toBe(2);
   });
 
-  it("refuses 1 against 1 with more than 2 players", () => {
+  it('refuses 1 against 1 with more than 2 players', () => {
     const { lobby } = setup();
     const room = created(lobby, 'burraco');
     join(lobby, room, 'b');
@@ -518,7 +549,13 @@ describe('marathon', () => {
   const winTris = (lobby: Lobby, room: Room, think = 0) => {
     const first = room.game.currentPlayer(room.state)!;
     const second = room.players.find((p) => p.id !== first)!.id;
-    for (const [player, cell] of [[first, 0], [second, 3], [first, 1], [second, 4], [first, 2]] as const) {
+    for (const [player, cell] of [
+      [first, 0],
+      [second, 3],
+      [first, 1],
+      [second, 4],
+      [first, 2],
+    ] as const) {
       vi.advanceTimersByTime(think);
       expect(lobby.move(player, { cell })).toBeNull();
     }
@@ -527,9 +564,16 @@ describe('marathon', () => {
 
   it('refuses invalid lengths and seats two players only', () => {
     const { lobby } = setup();
-    expect(lobby.create('x', 's', 'X', null, 'tris', { length: 4 })).toEqual({ ok: false, error: 'Maratona non valida' });
+    expect(lobby.create('x', 's', 'X', null, 'tris', { length: 4 })).toEqual({
+      ok: false,
+      error: 'Maratona non valida',
+    });
     const room = marathonRoom(lobby);
-    expect(room.view(null)).toMatchObject({ minPlayers: 2, maxPlayers: 2, marathon: { length: 3, picks: [], outcome: null } });
+    expect(room.view(null)).toMatchObject({
+      minPlayers: 2,
+      maxPlayers: 2,
+      marathon: { length: 3, picks: [], outcome: null },
+    });
     expect(join(lobby, room, 'third')).toEqual({ ok: false, error: 'La stanza è piena' });
   });
 
@@ -589,21 +633,36 @@ describe('marathon', () => {
     const hooks = { changed: vi.fn(), finished: vi.fn(), closed: vi.fn(), reacted: vi.fn(), marathonWon: vi.fn() };
     const lobby = new Lobby(hooks);
     const room = marathonRoom(lobby);
-    for (const [p, g] of [['host', 'forza4'], ['guest', 'tris'], ['host', 'memory']] as const) lobby.pick(p, g);
+    for (const [p, g] of [
+      ['host', 'forza4'],
+      ['guest', 'tris'],
+      ['host', 'memory'],
+    ] as const)
+      lobby.pick(p, g);
     room.marathon!.picks = ['tris', 'tris', 'tris'];
     lobby.start('host');
     // 20 s a move: each game lasts long enough for the bonus.
     const a = winTris(lobby, room, 20_000);
     lobby.start('host');
     // Who starts alternates: make the same player win again.
-    const b = room.game.currentPlayer(room.state) === a ? winTris(lobby, room, 20_000) : (() => {
-      const first = room.game.currentPlayer(room.state)!;
-      for (const [player, cell] of [[first, 0], [a, 3], [first, 1], [a, 4], [first, 8], [a, 5]] as const) {
-        vi.advanceTimersByTime(20_000);
-        lobby.move(player, { cell });
-      }
-      return a;
-    })();
+    const b =
+      room.game.currentPlayer(room.state) === a
+        ? winTris(lobby, room, 20_000)
+        : (() => {
+            const first = room.game.currentPlayer(room.state)!;
+            for (const [player, cell] of [
+              [first, 0],
+              [a, 3],
+              [first, 1],
+              [a, 4],
+              [first, 8],
+              [a, 5],
+            ] as const) {
+              vi.advanceTimersByTime(20_000);
+              lobby.move(player, { cell });
+            }
+            return a;
+          })();
     expect(b).toBe(a);
     expect(room.view(null).marathon!.outcome).toEqual({ winner: a, bonus: 15 });
     expect(hooks.marathonWon).toHaveBeenCalledWith(room, a, 15);
@@ -613,7 +672,12 @@ describe('marathon', () => {
     const hooks = { changed: vi.fn(), finished: vi.fn(), closed: vi.fn(), reacted: vi.fn(), marathonWon: vi.fn() };
     const lobby = new Lobby(hooks);
     const room = marathonRoom(lobby);
-    for (const [p, g] of [['host', 'forza4'], ['guest', 'tris'], ['host', 'memory']] as const) lobby.pick(p, g);
+    for (const [p, g] of [
+      ['host', 'forza4'],
+      ['guest', 'tris'],
+      ['host', 'memory'],
+    ] as const)
+      lobby.pick(p, g);
     room.marathon!.picks = ['tris', 'tris', 'tris'];
     lobby.start('host');
     winTris(lobby, room);

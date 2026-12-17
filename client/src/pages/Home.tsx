@@ -8,6 +8,7 @@ import { useEffect, useState } from 'react';
 import { Link } from 'react-router';
 import soonArt from '../assets/games/soon.webp';
 import { InstallBanner } from '../components/InstallBanner';
+import { PushBanner } from '../components/PushBanner';
 import { SortMenu } from '../components/SortMenu';
 import { gameList, type GameUi } from '../games';
 import { locale, tr } from '../i18n';
@@ -105,6 +106,7 @@ export function Home() {
   return (
     <>
       <InstallBanner />
+      <PushBanner afterInstall />
       <div className="catalog-head">
         <h1>{t`A cosa giochiamo?`}</h1>
         <SortMenu options={SORTS.map((o) => ({ ...o, label: tr(o.label) }))} value={sort} onChange={changeSort} />

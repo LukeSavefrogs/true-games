@@ -38,8 +38,10 @@ const SOLO_TEXTS: Record<
     levels: { easy: msg`Facile`, medium: msg`Medio`, hard: msg`Difficile`, master: msg`Master` },
   },
   solitaire: {
-    total: (n) => plural(n, { one: 'metti # carta sulle scale in totale', other: 'metti # carte sulle scale in totale' }),
-    best: (n) => plural(n, { one: 'metti # carta sulle scale in una partita', other: 'metti # carte sulle scale in una partita' }),
+    total: (n) =>
+      plural(n, { one: 'metti # carta sulle scale in totale', other: 'metti # carte sulle scale in totale' }),
+    best: (n) =>
+      plural(n, { one: 'metti # carta sulle scale in una partita', other: 'metti # carte sulle scale in una partita' }),
     levels: { 1: msg`pescando 1 carta`, 3: msg`pescando 3 carte` },
   },
   // The score of a game is its biggest tile.

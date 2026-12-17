@@ -11,15 +11,52 @@ e questo progetto segue il [Versionamento Semantico](https://semver.org/lang/it/
 
 ### Modificato
 
-- **Schermi del computer**: il catalogo, le pagine dei giochi e i tavoli
-  usano più spazio dello schermo. Il catalogo mostra più giochi per riga,
-  la pagina di un gioco mette l'immagine accanto ai modi di giocare e i
-  tavoli (Scacchi, Dama Italiana, Linea 4, Sudoku, Colpo d'occhio e altri)
-  crescono con l'altezza della finestra. Tavoli di carte, moduli e
-  telefoni restano come prima.
+- **Impiccato**: 100 parole per categoria in ogni lingua, invece di 48,
+  così le stesse parole tornano meno spesso.
+
+## [0.7.1] - 2026-12-17
+
+### Corretto
+
+- **Amici**: 30 secondi dopo un invito, **Invita di nuovo** lo rimanda,
+  nel caso l'amico non l'abbia visto o l'abbia chiuso.
+- **Partite online**: i tocchi fatti mentre il server non risponde non
+  vengono più giocati dopo; un riquadro avvisa che la connessione è persa
+  e torna in pochi secondi.
+
+## [0.7.0] - 2026-12-16
+
+### Aggiunto
+
+- **5 Dice**: nuovo gioco di dadi da 2 a 4 giocatori, online o contro
+  il computer: tre lanci a turno, blocca i dadi che vuoi tenere e riempi
+  le 13 caselle della tabella.
+- **Notifiche**: attivale nel profilo per ricevere inviti a giocare e
+  richieste di amicizia anche con l'app chiusa, e scegli quali ricevere.
+  Così gli amici possono invitarti anche quando sei offline.
+- **Partite sul dispositivo**: ricaricando la pagina, una partita contro
+  il computer o con amici sullo stesso schermo non va più persa: riprende
+  da dove l'avevi lasciata.
+
+### Modificato
+
+- **Dadi**: Ludo, Farkle, 5 Dice e Gioco dell'Oca hanno ora gli stessi
+  dadi avorio, in entrambi i temi, con lo stesso lancio e lo stesso
+  bagliore quando tocca a te. Nel turno altrui i dadi sono sempre sbiaditi.
+- **Avvio più veloce**: il sito si apre prima, perché ogni gioco si
+  scarica solo quando lo apri.
+- **Schermi del computer**: il catalogo mostra più giochi per riga, la
+  pagina di un gioco mette l'immagine accanto ai modi di giocare e i
+  tavoli (Scacchi, Linea 4, Sudoku e altri) crescono con la finestra.
 - **Nomi dei giochi**: Forza Quattro ora si chiama Linea 4, Memory ora è
   Colpo d'occhio e Kaboo ora è Change! Regole, record e missioni restano
   gli stessi.
+- **Snake**: nella modalità Classica il serpente smette di accelerare
+  quando arriva alla velocità di Difficile, così le partite lunghe
+  restano giocabili.
+- **"Tocca a te"**: un tocco in qualsiasi punto dello schermo chiude
+  l'avviso senza fare una mossa. Ora compare dopo 10 secondi invece di 5,
+  e dopo 30 in Burraco, Scacchi e Dama Italiana, per non distrarti.
 
 ### Corretto
 
@@ -30,6 +67,9 @@ e questo progetto segue il [Versionamento Semantico](https://semver.org/lang/it/
 
 - **Barra in alto**: l'icona della Classifica mostra il nome quando ci
   passi sopra, come le icone dell'audio e del profilo.
+- **Partite online**: il tasto indietro del telefono o del browser ora
+  chiede conferma prima di lasciare una partita in corso, come già
+  succedeva nelle partite sul dispositivo.
 
 ## [0.6.0] - 2026-12-16
 
@@ -341,7 +381,9 @@ e questo progetto segue il [Versionamento Semantico](https://semver.org/lang/it/
 - **Rubamazzo**: il layout non salta più quando la mano o il tavolo si
   svuotano.
 
-[unreleased]: https://github.com/LukeSavefrogs/true-games/compare/v0.6.0...HEAD
+[unreleased]: https://github.com/LukeSavefrogs/true-games/compare/v0.7.1...HEAD
+[0.7.1]: https://github.com/LukeSavefrogs/true-games/compare/v0.7.0...v0.7.1
+[0.7.0]: https://github.com/LukeSavefrogs/true-games/compare/v0.6.0...v0.7.0
 [0.6.0]: https://github.com/LukeSavefrogs/true-games/compare/v0.5.0...v0.6.0
 [0.5.0]: https://github.com/LukeSavefrogs/true-games/compare/v0.4.1...v0.5.0
 [0.4.1]: https://github.com/LukeSavefrogs/true-games/compare/v0.4.0...v0.4.1

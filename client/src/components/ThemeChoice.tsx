@@ -8,7 +8,11 @@ import { applyTheme, getThemePref, type ThemePref } from '../theme';
 
 const PREFS: ThemePref[] = ['light', 'system', 'dark'];
 const ICON: Record<ThemePref, LucideIcon> = { system: Monitor, light: Sun, dark: Moon };
-const LABEL: Record<ThemePref, MessageDescriptor> = { system: msg`Tema: sistema`, light: msg`Tema: giorno`, dark: msg`Tema: notte` };
+const LABEL: Record<ThemePref, MessageDescriptor> = {
+  system: msg`Tema: sistema`,
+  light: msg`Tema: giorno`,
+  dark: msg`Tema: notte`,
+};
 
 /** Day / system / night switch. */
 export function ThemeChoice() {

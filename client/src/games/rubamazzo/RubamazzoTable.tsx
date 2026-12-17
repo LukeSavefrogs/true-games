@@ -1,8 +1,16 @@
 import { t, ph, plural } from '@lingui/core/macro';
-import { rubamazzoOptions, rubamazzoViewBoard, rubamazzoViewWinners, type Card, type PlayerId, type RubamazzoMove, type RubamazzoView } from '@veroplay/shared';
+import {
+  rubamazzoOptions,
+  rubamazzoViewBoard,
+  rubamazzoViewWinners,
+  type Card,
+  type PlayerId,
+  type RubamazzoMove,
+  type RubamazzoView,
+} from '@veroplay/shared';
 import { HandGrab, PartyPopper } from 'lucide-react';
 import { useEffect, useLayoutEffect, useRef, useState, type ReactNode } from 'react';
-import { useTurnGap } from '../../components/cards/turnGap';
+import { useTurnGap } from '../../components/cards/useTurnGap';
 import { CardMotion } from '../../components/cards/CardMotion';
 import { TurnBanner } from '../../components/TurnBanner';
 import { MatchBar, MatchDialog, type MatchSide } from '../../components/cards/match';
@@ -29,12 +37,26 @@ interface Props {
 export const seatColor = (i: number) => `var(--rm-${i % 4})`;
 
 /** The players as sides of a "best of 3" match. */
-export function rubamazzoSides(view: RubamazzoView, name: (id: PlayerId) => string, you?: PlayerId | null): MatchSide[] {
+export function rubamazzoSides(
+  view: RubamazzoView,
+  name: (id: PlayerId) => string,
+  you?: PlayerId | null,
+): MatchSide[] {
   return view.players.map((id, i) => ({ name: id === you ? t`Tu` : name(id), color: seatColor(i) }));
 }
 
 /** End of a hand of a "best of 3" match. */
-export function RubamazzoMatchDialog({ view, name, you, onClose }: { view: RubamazzoView; name: (id: PlayerId) => string; you?: PlayerId | null; onClose: () => void }) {
+export function RubamazzoMatchDialog({
+  view,
+  name,
+  you,
+  onClose,
+}: {
+  view: RubamazzoView;
+  name: (id: PlayerId) => string;
+  you?: PlayerId | null;
+  onClose: () => void;
+}) {
   return (
     <MatchDialog
       match={view.match!}
@@ -53,7 +75,16 @@ interface Flight {
 }
 
 /** Table, piles and hand: shared by local and online games. */
-export function RubamazzoTable({ view, name, you, viewer: viewerId = you, canPlay: canMove, onMove, handCover, paused = false }: Props) {
+export function RubamazzoTable({
+  view,
+  name,
+  you,
+  viewer: viewerId = you,
+  canPlay: canMove,
+  onMove,
+  handCover,
+  paused = false,
+}: Props) {
   // A short pause after each play, before the next player can play.
   const settling = useTurnGap(view.turn);
   const canPlay = canMove && !settling;
@@ -116,13 +147,19 @@ export function RubamazzoTable({ view, name, you, viewer: viewerId = you, canPla
       );
     } else if (last.action === 'take' && last.target !== undefined) {
       const params = { name: player, target: cardName(last.target), card: cardName(last.card) };
-      note = you2 ? t`Prendi ${ph({ target: params.target })} con ${ph({ card: params.card })}` : t`${ph({ name: params.name })} prende ${ph({ target: params.target })} con ${ph({ card: params.card })}`;
+      note = you2
+        ? t`Prendi ${ph({ target: params.target })} con ${ph({ card: params.card })}`
+        : t`${ph({ name: params.name })} prende ${ph({ target: params.target })} con ${ph({ card: params.card })}`;
     } else if (last.action === 'own') {
       const params = { name: player, card: cardName(last.card) };
-      note = you2 ? t`Metti ${ph({ card: params.card })} sul tuo mazzetto` : t`${ph({ name: params.name })} mette ${ph({ card: params.card })} sul suo mazzetto`;
+      note = you2
+        ? t`Metti ${ph({ card: params.card })} sul tuo mazzetto`
+        : t`${ph({ name: params.name })} mette ${ph({ card: params.card })} sul suo mazzetto`;
     } else {
       const params = { name: player, card: cardName(last.card) };
-      note = you2 ? t`Lasci ${ph({ card: params.card })} in tavola` : t`${ph({ name: params.name })} lascia ${ph({ card: params.card })} in tavola`;
+      note = you2
+        ? t`Lasci ${ph({ card: params.card })} in tavola`
+        : t`${ph({ name: params.name })} lascia ${ph({ card: params.card })} in tavola`;
     }
   }
 
@@ -131,8 +168,9 @@ export function RubamazzoTable({ view, name, you, viewer: viewerId = you, canPla
   if (winners) {
     const best = Math.max(...view.piles.map((p) => p.count));
     status =
-      winners.length === 0 ? t`Pareggio!` :
-      // A "best of 3" match is won by whoever wins its last hand.
+      winners.length === 0 ? (
+        t`Pareggio!`
+      ) : // A "best of 3" match is won by whoever wins its last hand.
       winners.length === 1 && view.match ? (
         <>
           {winners[0] === you
@@ -140,8 +178,7 @@ export function RubamazzoTable({ view, name, you, viewer: viewerId = you, canPla
             : t`Vince ${ph({ name: name(winners[0]) })} al meglio di 3!`}{' '}
           <PartyPopper size={20} />
         </>
-      ) :
-      winners.length === 1 ? (
+      ) : winners.length === 1 ? (
         <>
           {winners[0] === you
             ? t`Hai vinto con ${ph({ n: best })} carte!`
@@ -173,7 +210,8 @@ export function RubamazzoTable({ view, name, you, viewer: viewerId = you, canPla
 
   // Others on top, in turn order starting from the viewer; the viewer at the bottom.
   const n = view.players.length;
-  const others = viewer >= 0 ? Array.from({ length: n - 1 }, (_, k) => (viewer + 1 + k) % n) : view.players.map((_, i) => i);
+  const others =
+    viewer >= 0 ? Array.from({ length: n - 1 }, (_, k) => (viewer + 1 + k) % n) : view.players.map((_, i) => i);
 
   const seat = (i: number, mine = false) => {
     const pile = view.piles[i];
@@ -189,7 +227,13 @@ export function RubamazzoTable({ view, name, you, viewer: viewerId = you, canPla
       >
         <div className="rm-seat-name" data-spot={mine ? undefined : `seat-${i}`}>
           {who(i)}
-          {!mine && <span className="rm-hand-count" title={t`Carte in mano`}>{Array.from({ length: view.handCounts[i] }, (_, k) => <i key={k} />)}</span>}
+          {!mine && (
+            <span className="rm-hand-count" title={t`Carte in mano`}>
+              {Array.from({ length: view.handCounts[i] }, (_, k) => (
+                <i key={k} />
+              ))}
+            </span>
+          )}
         </div>
         <button
           type="button"
@@ -204,7 +248,13 @@ export function RubamazzoTable({ view, name, you, viewer: viewerId = you, canPla
             if (!target || selected === null) return;
             play(ownTarget ? { card: selected, action: 'own' } : { card: selected, action: 'steal', from: i });
           }}
-          title={ownTarget ? t`Mettila sul tuo mazzetto` : target ? t`Ruba questo mazzetto` : plural(pile.count, { one: `Mazzetto: # carta`, other: `Mazzetto: # carte` })}
+          title={
+            ownTarget
+              ? t`Mettila sul tuo mazzetto`
+              : target
+                ? t`Ruba questo mazzetto`
+                : plural(pile.count, { one: `Mazzetto: # carta`, other: `Mazzetto: # carte` })
+          }
         >
           {pile.top !== null ? (
             <>
@@ -223,7 +273,8 @@ export function RubamazzoTable({ view, name, you, viewer: viewerId = you, canPla
   // Animations: new cards come from the deck or from whoever plays them; a card taken goes to the taker's pile.
   const motionFrom = (key: string) =>
     last && key === `${last.card}` && !(hand ?? []).includes(last.card) ? `seat-${last.player}` : 'deck';
-  const motionTo = (key: string) => (last?.action === 'take' && key === `${last.target}` ? `pile-${last.player}` : null);
+  const motionTo = (key: string) =>
+    last?.action === 'take' && key === `${last.target}` ? `pile-${last.player}` : null;
 
   return (
     <CardMotion trigger={view.moves} reset={viewer} from={motionFrom} to={motionTo}>
@@ -287,12 +338,18 @@ export function RubamazzoTable({ view, name, you, viewer: viewerId = you, canPla
                       title={cardName(c)}
                     />
                   ))}
-                  {hand?.length === 0 && <span className="hint">{view.finished ? t`Partita finita` : t`Nessuna carta`}</span>}
+                  {hand?.length === 0 && (
+                    <span className="hint">{view.finished ? t`Partita finita` : t`Nessuna carta`}</span>
+                  )}
                 </div>
                 {options.length > 0 && (
                   <div className="rm-options">
                     {options.map((o) => (
-                      <button key={`${o.action}-${'from' in o ? o.from : ''}-${'target' in o ? o.target : ''}`} className="btn primary" onClick={() => play(o)}>
+                      <button
+                        key={`${o.action}-${'from' in o ? o.from : ''}-${'target' in o ? o.target : ''}`}
+                        className="btn primary"
+                        onClick={() => play(o)}
+                      >
                         {optionLabel(o)}
                       </button>
                     ))}
@@ -306,7 +363,15 @@ export function RubamazzoTable({ view, name, you, viewer: viewerId = you, canPla
 
       {flight && <StealFlight key={flight.key} flight={flight} onDone={() => setFlight(null)} />}
 
-      <TurnBanner current={current} you={you ?? undefined} settling={settling} paused={paused} name={name} color={colorOf} icon={() => <HandGrab size={44} />} />
+      <TurnBanner
+        current={current}
+        you={you ?? undefined}
+        settling={settling}
+        paused={paused}
+        name={name}
+        color={colorOf}
+        icon={() => <HandGrab size={44} />}
+      />
     </CardMotion>
   );
 }
@@ -323,7 +388,11 @@ function StealFlight({ flight, onDone }: { flight: Flight; onDone: () => void })
     const anim = el.animate(
       [
         { transform: 'translate(0, 0) scale(1) rotate(0)', opacity: 1 },
-        { transform: `translate(${dx * 0.5}px, ${dy * 0.5 - 40}px) scale(1.25) rotate(-8deg)`, opacity: 1, offset: 0.5 },
+        {
+          transform: `translate(${dx * 0.5}px, ${dy * 0.5 - 40}px) scale(1.25) rotate(-8deg)`,
+          opacity: 1,
+          offset: 0.5,
+        },
         { transform: `translate(${dx}px, ${dy}px) scale(1) rotate(0)`, opacity: 0.9 },
       ],
       { duration: reduce ? 1 : 900, easing: 'cubic-bezier(.45,.05,.35,1)' },
@@ -334,9 +403,17 @@ function StealFlight({ flight, onDone }: { flight: Flight; onDone: () => void })
 
   const layers = Math.min(flight.count - 1, 4);
   return (
-    <div ref={ref} className="rm-flight" style={{ left: flight.from.left, top: flight.from.top, width: flight.from.width }}>
+    <div
+      ref={ref}
+      className="rm-flight"
+      style={{ left: flight.from.left, top: flight.from.top, width: flight.from.width }}
+    >
       {Array.from({ length: layers }, (_, k) => (
-        <PlayingCard key={k} card={null} style={{ transform: `translate(${(layers - k) * 2}px, ${(layers - k) * 2}px)` }} />
+        <PlayingCard
+          key={k}
+          card={null}
+          style={{ transform: `translate(${(layers - k) * 2}px, ${(layers - k) * 2}px)` }}
+        />
       ))}
       <PlayingCard card={null} />
       <span className="rm-flight-badge">+{flight.count}</span>
