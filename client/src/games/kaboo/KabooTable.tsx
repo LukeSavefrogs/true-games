@@ -387,7 +387,7 @@ export function KabooTable({ view: v, name, canAct, you, onMove, tick }: Props) 
         </p>
       )}
 
-      <p className={`status with-icon kb-status ${v.phase === 'over' ? 'done' : ''}`}>
+      <p className={`status with-icon steady ${v.phase === 'over' ? 'done' : ''}`}>
         {status}
         {left !== null && v.phase !== 'over' && (
           <span

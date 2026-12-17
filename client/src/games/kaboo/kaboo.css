@@ -293,12 +293,7 @@ button.kb-slot.picked {
   font-size: 0.78rem;
   color: var(--muted);
 }
-/* Room for two lines, so the table doesn't move when the text gets longer. */
-.kb-status {
-  min-height: 2lh;
-  justify-content: center;
-  text-align: center;
-}
+
 .kb-landed {
   animation: kb-land var(--card-land) ease-out;
 }
