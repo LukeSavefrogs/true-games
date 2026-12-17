@@ -63,7 +63,7 @@ const KEYS: Record<string, SnakeDir> = {
 };
 
 /** Swipe length (px) that counts as a direction. */
-const SWIPE_PX = 24;
+const SWIPE_PX = 16;
 
 /** A modal (e.g. the rules) is open over the game. */
 const dialogOpen = () => document.querySelector('dialog[open]') !== null;
