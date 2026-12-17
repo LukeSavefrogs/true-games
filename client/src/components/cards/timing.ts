@@ -77,10 +77,12 @@ export const BURRACO = {
   pozzettoFlightDelayMs: 200,
 } as const;
 
+/** How long a Change! card takes to fly: slow enough to follow. */
+const KABOO_FLIGHT_MS = 850;
+
 /** Change! (game id kaboo) flies its own cards (KabooFlights). */
 export const KABOO = {
-  /** How long a card takes to fly: slow enough to follow. */
-  flightMs: 850,
+  flightMs: KABOO_FLIGHT_MS,
   /** Cards dealt fly faster: the deal must fit in `dealMs`. */
   dealFlightMs: 480,
   /** Pause between two cards dealt. */
@@ -103,8 +105,8 @@ export const KABOO = {
   peekFaceUpMs: 2600,
   /** How long the «Change!» shout stays on screen. */
   shoutMs: 1800,
-  /** How long a CPU thinks before a move. */
-  cpuMs: 1500,
+  /** Wait before a CPU's move inside its turn: the card it drew or took lands, then it thinks. */
+  cpuMs: KABOO_FLIGHT_MS + CPU_THINK_MS,
   /** How long a CPU waits before looking at its cards. */
   cpuPeekStartMs: 500,
   /** How quick a CPU is at a quick discard, by level. */
