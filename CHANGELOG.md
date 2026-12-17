@@ -15,13 +15,15 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   half a second after the turn passes to you, and the computer moves
   about a second after the last card lands.
 
+## [0.7.1] - 2026-12-17
+
 ### Fixed
 
+- **Friends**: 30 seconds after an invite, **Invite again** sends it
+  again, in case the friend missed or dismissed it.
 - **Online games**: taps made while the server isn't answering are no
-  longer played later, when the connection comes back. The board fades
-  and a card in the middle of the screen says the connection is lost or
-  the server isn't answering, and the connection is made again
-  after a few seconds instead of up to a minute.
+  longer played later; a card says the connection is lost and it comes
+  back in a few seconds.
 
 ## [0.7.0] - 2026-12-16
 
@@ -353,7 +355,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - **Rubamazzo**: the layout no longer jumps when the hand or table
   empties.
 
-[unreleased]: https://github.com/LukeSavefrogs/true-games/compare/v0.7.0...HEAD
+[unreleased]: https://github.com/LukeSavefrogs/true-games/compare/v0.7.1...HEAD
+[0.7.1]: https://github.com/LukeSavefrogs/true-games/compare/v0.7.0...v0.7.1
 [0.7.0]: https://github.com/LukeSavefrogs/true-games/compare/v0.6.0...v0.7.0
 [0.6.0]: https://github.com/LukeSavefrogs/true-games/compare/v0.5.0...v0.6.0
 [0.5.0]: https://github.com/LukeSavefrogs/true-games/compare/v0.4.1...v0.5.0

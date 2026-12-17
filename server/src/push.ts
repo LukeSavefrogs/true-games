@@ -105,6 +105,8 @@ export async function pushMessage(event: PushEvent, lang: Parameters<typeof tran
         body: await translate(lang, body, { name, game }),
         url: `/room/${event.code}`,
         tag: `invite-${event.code}`,
+        // Invited again: the player may have missed the first one.
+        renotify: true,
       };
     }
   }

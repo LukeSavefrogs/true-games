@@ -16,6 +16,7 @@ Apri **Amici** per cercare i giocatori per nome e mandare richieste. Vedi se i t
 
 - **Invita / Sfida**: scegli un gioco e le regole; il tuo amico riceve un invito.
 - In una stanza, **Invita amici** chiama altri amici. Nei giochi a squadre puoi metterli nella tua squadra.
+- Se un amico non ha visto o ha chiuso il tuo invito, dopo 30 secondi mandalo di nuovo con **Invita di nuovo**.
 
 ## Notifiche
 

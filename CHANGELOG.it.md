@@ -15,13 +15,15 @@ e questo progetto segue il [Versionamento Semantico](https://semver.org/lang/it/
   Puoi giocare mezzo secondo dopo che tocca a te, e il computer muove
   circa un secondo dopo che l'ultima carta è arrivata.
 
+## [0.7.1] - 2026-12-17
+
 ### Corretto
 
+- **Amici**: 30 secondi dopo un invito, **Invita di nuovo** lo rimanda,
+  nel caso l'amico non l'abbia visto o l'abbia chiuso.
 - **Partite online**: i tocchi fatti mentre il server non risponde non
-  vengono più giocati dopo, quando torna la connessione. Il tavolo si
-  sbiadisce e un riquadro al centro dello schermo avvisa che la
-  connessione è persa o che il server non risponde, e la connessione riparte
-  dopo pochi secondi invece che fino a un minuto.
+  vengono più giocati dopo; un riquadro avvisa che la connessione è persa
+  e torna in pochi secondi.
 
 ## [0.7.0] - 2026-12-16
 
@@ -375,7 +377,8 @@ e questo progetto segue il [Versionamento Semantico](https://semver.org/lang/it/
 - **Rubamazzo**: il layout non salta più quando la mano o il tavolo si
   svuotano.
 
-[unreleased]: https://github.com/LukeSavefrogs/true-games/compare/v0.7.0...HEAD
+[unreleased]: https://github.com/LukeSavefrogs/true-games/compare/v0.7.1...HEAD
+[0.7.1]: https://github.com/LukeSavefrogs/true-games/compare/v0.7.0...v0.7.1
 [0.7.0]: https://github.com/LukeSavefrogs/true-games/compare/v0.6.0...v0.7.0
 [0.6.0]: https://github.com/LukeSavefrogs/true-games/compare/v0.5.0...v0.6.0
 [0.5.0]: https://github.com/LukeSavefrogs/true-games/compare/v0.4.1...v0.5.0
