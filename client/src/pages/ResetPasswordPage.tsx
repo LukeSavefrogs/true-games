@@ -6,7 +6,6 @@ import { PasswordInput } from '../components/PasswordInput';
 import { tError } from '../i18n';
 import { checkResetToken, resetPassword } from '../net/account';
 
-
 /** Page opened from the password reset email: chooses a new password and logs in. */
 export function ResetPasswordPage() {
   const navigate = useNavigate();
@@ -74,7 +73,12 @@ export function ResetPasswordPage() {
             onChange={(e) => setPassword(e.target.value)}
           />
           <label htmlFor="reset-repeat">{t`Ripeti la password`}</label>
-          <PasswordInput id="reset-repeat" autoComplete="new-password" value={repeat} onChange={(e) => setRepeat(e.target.value)} />
+          <PasswordInput
+            id="reset-repeat"
+            autoComplete="new-password"
+            value={repeat}
+            onChange={(e) => setRepeat(e.target.value)}
+          />
           {error && <p className="error">{error}</p>}
           <button className="btn primary" disabled={busy || password.length < 8 || !repeat}>
             {t`Salva e accedi`}

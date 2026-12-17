@@ -6,7 +6,14 @@ import { useId } from 'react';
 const GALLOWS = ['M8 132 H84', 'M28 132 V10', 'M24 10 H88', 'M28 32 L50 10', 'M84 10 V26'];
 
 /** The figure, one part per mistake, in this order. */
-export const HANGMAN_PARTS = [msg`Testa`, msg`Corpo`, msg`Braccio destro`, msg`Braccio sinistro`, msg`Gamba destra`, msg`Gamba sinistra`];
+export const HANGMAN_PARTS = [
+  msg`Testa`,
+  msg`Corpo`,
+  msg`Braccio destro`,
+  msg`Braccio sinistro`,
+  msg`Gamba destra`,
+  msg`Gamba sinistra`,
+];
 const FIGURE = [
   'M84 26 a10 10 0 1 1 -0.01 0', // head
   'M84 46 V86', // body
@@ -34,7 +41,10 @@ export function HangmanDrawing({ misses, animate = true, className = '', label }
       viewBox="0 0 110 140"
       className={`hm-drawing ${lost ? 'lost' : ''} ${className}`}
       role="img"
-      aria-label={label ?? t`Errori: ${ph({ misses: Math.min(misses, HANGMAN_MAX_MISSES) })} su ${ph({ max: HANGMAN_MAX_MISSES })}`}
+      aria-label={
+        label ??
+        t`Errori: ${ph({ misses: Math.min(misses, HANGMAN_MAX_MISSES) })} su ${ph({ max: HANGMAN_MAX_MISSES })}`
+      }
     >
       <defs>
         {/* Slightly wobbly lines, like a pencil on paper. */}

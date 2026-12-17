@@ -22,7 +22,9 @@ function MiniRow({ values }: { values: number[] }) {
 export function RulesFifteen() {
   return (
     <RulesSections
-      goal={<p>{t`Rimettere in ordine le 15 tessere numerate della griglia 4×4, da 1 a 15, dall'alto a sinistra fino in basso a destra, con la casella vuota in fondo.`}</p>}
+      goal={
+        <p>{t`Rimettere in ordine le 15 tessere numerate della griglia 4×4, da 1 a 15, dall'alto a sinistra fino in basso a destra, con la casella vuota in fondo.`}</p>
+      }
       play={
         <>
           <p>{t`Tocca una tessera accanto alla casella vuota (sopra, sotto, a destra o a sinistra) e scivola al suo posto. Puoi anche trascinarla verso la casella vuota, o scorrere sulla griglia; su un computer vanno bene anche le frecce o WASD.`}</p>

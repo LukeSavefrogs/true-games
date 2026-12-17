@@ -31,7 +31,15 @@ export function RulesSections({ goal, play, win }: { goal: ReactNode; play: Reac
 }
 
 /** Small illustrated example: a picture (cards, board, icons) with its caption. */
-export function RulesExample({ children, caption, className = '' }: { children: ReactNode; caption: ReactNode; className?: string }) {
+export function RulesExample({
+  children,
+  caption,
+  className = '',
+}: {
+  children: ReactNode;
+  caption: ReactNode;
+  className?: string;
+}) {
   return (
     <figure className="rules-example">
       <div className={`rules-cards ${className}`}>{children}</div>

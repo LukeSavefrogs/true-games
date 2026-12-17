@@ -1,7 +1,41 @@
 import type { MessageDescriptor } from '@lingui/core';
 import { msg } from '@lingui/core/macro';
-import { ADDED_AT, MEMORY_REVEAL_MS, RPS_REVEAL_MS, type GameId, type PlayerId, type RoomView, type SoloGameId } from '@veroplay/shared';
-import { Bird, Brain, ChessKnight, CircleDot, Club, Crown, Diamond, Dice5, Disc3, Dices, GalleryHorizontalEnd, Grid2x2, Grid3x3, GripHorizontal, HandGrab, Layers, LayoutGrid, PencilLine, Puzzle, Scissors, Ship, Hash, Spade, Worm, type LucideIcon } from 'lucide-react';
+import {
+  ADDED_AT,
+  MEMORY_REVEAL_MS,
+  RPS_REVEAL_MS,
+  type GameId,
+  type PlayerId,
+  type RoomView,
+  type SoloGameId,
+} from '@veroplay/shared';
+import {
+  Bird,
+  Brain,
+  ChessKnight,
+  CircleDot,
+  Club,
+  Crown,
+  Diamond,
+  Dice5,
+  Disc3,
+  Dices,
+  GalleryHorizontalEnd,
+  Grid2x2,
+  Grid3x3,
+  GripHorizontal,
+  HandGrab,
+  Layers,
+  LayoutGrid,
+  PencilLine,
+  Puzzle,
+  Scissors,
+  Ship,
+  Hash,
+  Spade,
+  Worm,
+  type LucideIcon,
+} from 'lucide-react';
 import type { ComponentType } from 'react';
 import g2048Art from '../assets/games/2048.webp';
 import fifteenArt from '../assets/games/fifteen.webp';

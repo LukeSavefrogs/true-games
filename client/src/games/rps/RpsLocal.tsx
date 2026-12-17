@@ -1,5 +1,14 @@
 import { t } from '@lingui/core/macro';
-import { defaultOptions, rps, rpsCpuMove, RPS_OPTIONS, rpsView, type GameOptions, type RpsSign, type RpsState } from '@veroplay/shared';
+import {
+  defaultOptions,
+  rps,
+  rpsCpuMove,
+  RPS_OPTIONS,
+  rpsView,
+  type GameOptions,
+  type RpsSign,
+  type RpsState,
+} from '@veroplay/shared';
 import { useEffect, useMemo } from 'react';
 import type { LocalMode } from '..';
 import { SaveScope, useSaved } from '../saveLocal';
@@ -56,7 +65,10 @@ function RpsCpuGame({ options, onChange }: { options: GameOptions; onChange: () 
   // The computer chooses a moment after the reveal, so you see it "thinking".
   useEffect(() => {
     if (state.winner !== null || state.picks[1] !== null || reveal.busy) return;
-    const timer = setTimeout(() => advance(rps.applyMove(state, { sign: rpsCpuMove(state, 1) }, 'cpu')), 500 + Math.random() * 900);
+    const timer = setTimeout(
+      () => advance(rps.applyMove(state, { sign: rpsCpuMove(state, 1) }, 'cpu')),
+      500 + Math.random() * 900,
+    );
     return () => clearTimeout(timer);
   }, [state, reveal.busy]);
 
@@ -81,7 +93,9 @@ function RpsCpuGame({ options, onChange }: { options: GameOptions; onChange: () 
         </span>
       </div>
       <RpsTable view={view} names={[t`Tu`, 'CPU']} onPick={pick} tick={state} reveal={reveal} markYou={false} />
-      {over && <EndScreen outcome={view.winner === 0 ? 'win' : 'loss'} onRematch={() => setState(rps.setup(IDS, options))} />}
+      {over && (
+        <EndScreen outcome={view.winner === 0 ? 'win' : 'loss'} onRematch={() => setState(rps.setup(IDS, options))} />
+      )}
       <button className="btn" onClick={onChange}>
         {t`Cambia opzioni`}
       </button>

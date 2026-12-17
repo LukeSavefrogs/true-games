@@ -1,5 +1,12 @@
 import { ph, plural, t } from '@lingui/core/macro';
-import { SUDOKU_DUEL_MAX_MISTAKES, sudokuCol, sudokuRow, type PlayerId, type SudokuDuelMove, type SudokuDuelView } from '@veroplay/shared';
+import {
+  SUDOKU_DUEL_MAX_MISTAKES,
+  sudokuCol,
+  sudokuRow,
+  type PlayerId,
+  type SudokuDuelMove,
+  type SudokuDuelView,
+} from '@veroplay/shared';
 import { Eraser, Pencil, Timer, X } from 'lucide-react';
 import { useEffect, useRef, useState } from 'react';
 import type { OnlineGameProps } from '..';
@@ -100,7 +107,12 @@ export function SudokuDuel({ view, name, canPlay, onMove }: DuelProps) {
       if (e.target instanceof HTMLInputElement || e.target instanceof HTMLTextAreaElement) return;
       const digit = /^(?:Digit|Numpad)([1-9])$/.exec(e.code)?.[1];
       const cell = latest.current.selected;
-      const moves: Record<string, [number, number]> = { ArrowUp: [-1, 0], ArrowDown: [1, 0], ArrowLeft: [0, -1], ArrowRight: [0, 1] };
+      const moves: Record<string, [number, number]> = {
+        ArrowUp: [-1, 0],
+        ArrowDown: [1, 0],
+        ArrowLeft: [0, -1],
+        ArrowRight: [0, 1],
+      };
       if (digit) input(Number(digit));
       else if (e.key === 'Backspace' || e.key === 'Delete' || e.code === 'Digit0' || e.code === 'Numpad0') erase();
       else if (e.key.toLowerCase() === 'n') setPencil((p) => !p);
@@ -156,18 +168,32 @@ export function SudokuDuel({ view, name, canPlay, onMove }: DuelProps) {
               <Eraser size={22} aria-hidden />
               <span>{t`Cancella`}</span>
             </button>
-            <button className={`sudoku-tool${pencil ? ' on' : ''}`} aria-pressed={pencil} onClick={() => setPencil(!pencil)} disabled={!active}>
+            <button
+              className={`sudoku-tool${pencil ? ' on' : ''}`}
+              aria-pressed={pencil}
+              onClick={() => setPencil(!pencil)}
+              disabled={!active}
+            >
               <Pencil size={22} aria-hidden />
               <span>{t`Matita`}</span>
               <small className="sudoku-badge">{pencil ? t`ON` : t`OFF`}</small>
             </button>
           </div>
 
-          <div className={`sudoku-pad${pencil ? ' pencil' : ''}`} role="group" aria-label={pencil ? t`Appunti` : t`Numeri`}>
+          <div
+            className={`sudoku-pad${pencil ? ' pencil' : ''}`}
+            role="group"
+            aria-label={pencil ? t`Appunti` : t`Numeri`}
+          >
             {[1, 2, 3, 4, 5, 6, 7, 8, 9].map((d) => {
               const left = 9 - gridPlaced(grid, d);
               return (
-                <button key={d} onClick={() => input(d)} disabled={!active || left === 0} aria-label={pencil ? t`Appunto ${d}` : String(d)}>
+                <button
+                  key={d}
+                  onClick={() => input(d)}
+                  disabled={!active || left === 0}
+                  aria-label={pencil ? t`Appunto ${d}` : String(d)}
+                >
                   {d}
                   <small aria-hidden>{left || ''}</small>
                 </button>

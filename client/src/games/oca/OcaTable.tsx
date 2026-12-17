@@ -48,12 +48,19 @@ export function OcaTable({ state, name, controls, you, onMove, onBusy }: Props) 
 
   let status: ReactNode;
   if (state.winner !== null && !busy) {
-    status = <>{isYou(state.winner) ? t`Hai vinto!` : t`Vince ${ph({ name: nameOf(state.winner) })}!`} <PartyPopper size={20} /></>;
+    status = (
+      <>
+        {isYou(state.winner) ? t`Hai vinto!` : t`Vince ${ph({ name: nameOf(state.winner) })}!`}{' '}
+        <PartyPopper size={20} />
+      </>
+    );
   } else if (rolling) {
     status = t`I dadi rotolano…`;
   } else if (walking && last) {
     const total = last.dice[0] + last.dice[1];
-    status = isYou(last.player) ? t`Hai fatto ${ph({ total })}` : t`${ph({ name: nameOf(last.player) })} ha fatto ${ph({ total })}`;
+    status = isYou(last.player)
+      ? t`Hai fatto ${ph({ total })}`
+      : t`${ph({ name: nameOf(last.player) })} ha fatto ${ph({ total })}`;
   } else {
     status = isYou(state.turn)
       ? t`Tocca a te: lancia i dadi`
@@ -66,7 +73,11 @@ export function OcaTable({ state, name, controls, you, onMove, onBusy }: Props) 
   const notes: string[] = [];
   if (last && !busy) {
     const total = last.dice[0] + last.dice[1];
-    notes.push(isYou(last.player) ? t`Hai fatto ${ph({ total })}` : t`${ph({ name: nameOf(last.player) })} ha fatto ${ph({ total })}`);
+    notes.push(
+      isYou(last.player)
+        ? t`Hai fatto ${ph({ total })}`
+        : t`${ph({ name: nameOf(last.player) })} ha fatto ${ph({ total })}`,
+    );
     for (const e of last.effects) notes.push(effectText(e, nameOf));
     for (const i of last.skipped) notes.push(t`${ph({ name: nameOf(i) })} salta il turno`);
   }
@@ -77,7 +88,10 @@ export function OcaTable({ state, name, controls, you, onMove, onBusy }: Props) 
 
   return (
     <>
-      <div className="turn-halo oca-halo" style={{ ['--turn-color' as string]: current ? colorOf(current) : undefined }}>
+      <div
+        className="turn-halo oca-halo"
+        style={{ ['--turn-color' as string]: current ? colorOf(current) : undefined }}
+      >
         <OcaBoard
           state={state}
           shown={shown}
@@ -88,7 +102,9 @@ export function OcaTable({ state, name, controls, you, onMove, onBusy }: Props) 
       </div>
       <div className="oca-controls card">
         <p className={`status with-icon ${state.winner !== null && !busy ? 'done' : ''}`}>{status}</p>
-        <p className="oca-note" aria-live="polite">{notes.join(' · ')}</p>
+        <p className="oca-note" aria-live="polite">
+          {notes.join(' · ')}
+        </p>
         <div className="oca-players">
           {state.players.map((id, i) => (
             <span key={id} className={`c${i} ${i === state.turn && state.winner === null ? 'active' : ''}`}>

@@ -45,4 +45,3 @@ describe('unlocks', () => {
     expect(isUnlocked(unlock, { ...none, missions: ['m1'] })).toBe(true);
   });
 });
-

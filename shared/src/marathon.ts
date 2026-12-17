@@ -47,7 +47,11 @@ export interface Marathon<G extends string = GameId> {
   results: (PlayerId | null)[];
 }
 
-export const newMarathon = <G extends string = GameId>(length: MarathonLength): Marathon<G> => ({ length, picks: [], results: [] });
+export const newMarathon = <G extends string = GameId>(length: MarathonLength): Marathon<G> => ({
+  length,
+  picks: [],
+  results: [],
+});
 
 /** Who picks the next game: the players take turns, the first one starts. Null once the queue is full. */
 export function marathonPicker(m: Marathon<string>, players: readonly PlayerId[]): PlayerId | null {

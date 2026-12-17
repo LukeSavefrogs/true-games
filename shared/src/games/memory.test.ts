@@ -59,7 +59,8 @@ describe('memory', () => {
   });
 
   it('labels the options with the right numbers', () => {
-    const label = (id: string, value: string) => MEMORY_OPTIONS.find((o) => o.id === id)!.choices!.find((c) => c.value === value)!.label;
+    const label = (id: string, value: string) =>
+      MEMORY_OPTIONS.find((o) => o.id === id)!.choices!.find((c) => c.value === value)!.label;
     for (const [value, [c, r]] of Object.entries(MEMORY_SIZES)) {
       expect(label('size', value)).toContain(`${c}×${r}, ${(c * r) / 2} coppie`);
     }

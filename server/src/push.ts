@@ -56,7 +56,12 @@ export const pushPublicKey = keys?.publicKey ?? null;
  * Push services of the browsers (Chrome, Firefox, Safari, Edge): the server
  * sends only there, so a subscription can't make it call any other address.
  */
-const PUSH_HOSTS = [/^fcm\.googleapis\.com$/, /(^|\.)push\.services\.mozilla\.com$/, /(^|\.)push\.apple\.com$/, /(^|\.)notify\.windows\.com$/];
+const PUSH_HOSTS = [
+  /^fcm\.googleapis\.com$/,
+  /(^|\.)push\.services\.mozilla\.com$/,
+  /(^|\.)push\.apple\.com$/,
+  /(^|\.)notify\.windows\.com$/,
+];
 
 /** The endpoint if it's an https address of a known push service, else null. */
 export function pushEndpoint(value: unknown): string | null {
@@ -113,7 +118,11 @@ export async function pushMessage(event: PushEvent, lang: Parameters<typeof tran
 }
 
 /** Seconds a push service keeps trying to deliver: an invite is no use later. */
-const TTL: Record<PushEvent['kind'], number> = { 'friend-request': 24 * 3600, 'friend-accepted': 24 * 3600, invite: 10 * 60 };
+const TTL: Record<PushEvent['kind'], number> = {
+  'friend-request': 24 * 3600,
+  'friend-accepted': 24 * 3600,
+  invite: 10 * 60,
+};
 
 /**
  * Notifies every device of an account where notifications are on; returns
@@ -143,7 +152,8 @@ export async function notify(userId: string, event: PushEvent): Promise<number> 
           return true;
         } catch (e) {
           // 404/410: the subscription expired or the player turned notifications off.
-          if (e instanceof WebPushError && (e.statusCode === 404 || e.statusCode === 410)) await dropPushSubscription(t.endpoint);
+          if (e instanceof WebPushError && (e.statusCode === 404 || e.statusCode === 410))
+            await dropPushSubscription(t.endpoint);
           else console.error('Push notification failed', e);
           return false;
         }

@@ -37,7 +37,7 @@ docker compose run --rm deps npm run lint
 
 I test stanno accanto al codice (`*.test.ts`) e usano [Vitest](https://vitest.dev). `npm run test:watch` li riesegue a ogni modifica.
 
-[Biome](https://biomejs.dev) cerca gli errori più comuni nel codice, come hook chiamati sotto condizione o liste React senza chiavi (regole in `biome.json`). Gli errori fermano la CI; gli avvisi (per esempio le dipendenze degli hook) no, ma conviene correggerli. `npm run lint:fix` corregge da solo quello che può.
+[Biome](https://biomejs.dev) cerca gli errori più comuni nel codice, come hook chiamati sotto condizione o liste React senza chiavi (regole in `biome.json`). Gli errori fermano la CI; gli avvisi (per esempio le dipendenze degli hook) no, ma conviene correggerli. `npm run lint:fix` corregge da solo quello che può. Biome formatta anche il codice (spazi, virgolette, a capo): lancia `npm run format` prima di fare commit, oppure lascia fare all'editor con l'estensione di Biome. La CI fallisce sui file non formattati.
 
 I test end-to-end (`tests/e2e/`) aprono l'app compilata in un browser vero con [Playwright](https://playwright.dev): tutte le pagine dei giochi, partite contro il computer e da soli, stanze online con due giocatori e uno spettatore, gli account con le loro email (raccolte da una casella finta), le lingue e il gioco offline. Si lanciano sul tuo computer, fuori da Docker:
 

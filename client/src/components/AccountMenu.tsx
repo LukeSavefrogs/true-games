@@ -48,13 +48,27 @@ export function AccountMenu() {
         title={label}
         onClick={() => setOpen((o) => !o)}
       >
-        {account ? <Avatar id={account.avatar} name={account.username} size={34} frame={account.frame} /> : <UserRound size={18} />}
-        {requests > 0 && <span className="nav-badge" aria-hidden>{requests}</span>}
+        {account ? (
+          <Avatar id={account.avatar} name={account.username} size={34} frame={account.frame} />
+        ) : (
+          <UserRound size={18} />
+        )}
+        {requests > 0 && (
+          <span className="nav-badge" aria-hidden>
+            {requests}
+          </span>
+        )}
       </button>
       {open && (
         <div className="account-panel" id={panelId}>
           <Link to="/account" className="account-head" onClick={() => setOpen(false)}>
-            {account ? <Avatar id={account.avatar} name={account.username} size={40} frame={account.frame} /> : <span className="account-guest"><UserRound size={20} /></span>}
+            {account ? (
+              <Avatar id={account.avatar} name={account.username} size={40} frame={account.frame} />
+            ) : (
+              <span className="account-guest">
+                <UserRound size={20} />
+              </span>
+            )}
             <span className="account-who">
               <b>{name}</b>
               <small>{account ? t`Vedi il profilo` : t`Accedi o registrati`}</small>
@@ -70,11 +84,15 @@ export function AccountMenu() {
             <span className="account-version">v{__APP_VERSION__}</span>
           </Link>
           <div className="account-setting">
-            <span className="with-icon"><Languages size={18} /> {t`Lingua`}</span>
+            <span className="with-icon">
+              <Languages size={18} /> {t`Lingua`}
+            </span>
             <LanguageChoice short />
           </div>
           <div className="account-setting">
-            <span className="with-icon"><SunMoon size={18} /> {t`Tema`}</span>
+            <span className="with-icon">
+              <SunMoon size={18} /> {t`Tema`}
+            </span>
             <ThemeChoice />
           </div>
         </div>

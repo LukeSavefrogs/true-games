@@ -84,7 +84,12 @@ export function ChallengeDialog({ friend, you, onClose }: { friend: UserCard; yo
         <p className="hint">{t`Scegli il gioco: creiamo la stanza e ${ph({ name: friend.name })} riceve l'invito.`}</p>
         <div className="chips challenge-games">
           {onlineGameList.map((g) => (
-            <button key={g.id} className={g.id === gameId ? 'active' : ''} aria-pressed={g.id === gameId} onClick={() => pick(g.id)}>
+            <button
+              key={g.id}
+              className={g.id === gameId ? 'active' : ''}
+              aria-pressed={g.id === gameId}
+              onClick={() => pick(g.id)}
+            >
               <g.icon size={16} /> {tr(g.name)}
             </button>
           ))}

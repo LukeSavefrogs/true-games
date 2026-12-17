@@ -77,7 +77,20 @@ function HitMark({ cell, last }: { cell: number; last: boolean }) {
 }
 
 /** A 10×10 sea with its islands, ships and shots, with letters and numbers on the edges. */
-export function SeaGrid({ land, ships, shots, preview, last, onCell, canTap, onHover, label, halo, small, tone = 'fleet' }: Props) {
+export function SeaGrid({
+  land,
+  ships,
+  shots,
+  preview,
+  last,
+  onCell,
+  canTap,
+  onHover,
+  label,
+  halo,
+  small,
+  tone = 'fleet',
+}: Props) {
   const shipAt = new Map(ships.flatMap((s) => s.cells.map((c) => [c, s] as const)));
   const shotAt = new Map(shots.map((s) => [s.cell, s.hit]));
   const previewAt = new Set(preview?.cells ?? []);
@@ -147,7 +160,11 @@ export function SeaGrid({ land, ships, shots, preview, last, onCell, canTap, onH
       {ships.map((ship) => {
         const vertical = ship.cells.length > 1 && ship.cells[1] - ship.cells[0] === N;
         return (
-          <span key={ship.cells[0]} className={`bs-ship-wrap ${ship.sunk ? 'sunk' : ''} ${ship.mark ?? ''}`} style={at(ship.cells[0], ship.cells.length, vertical)}>
+          <span
+            key={ship.cells[0]}
+            className={`bs-ship-wrap ${ship.sunk ? 'sunk' : ''} ${ship.mark ?? ''}`}
+            style={at(ship.cells[0], ship.cells.length, vertical)}
+          >
             <ShipShape index={ship.index} size={ship.cells.length} vertical={vertical} />
           </span>
         );

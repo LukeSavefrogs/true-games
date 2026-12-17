@@ -16,17 +16,49 @@ export const BOX_HELP: Record<FiveDiceBox, { example: number[]; used: number[]; 
       const other = face === 6 ? 2 : 6;
       return [
         box,
-        { example: [face, face, other, face, 3 === face ? 5 : 3], used: [0, 1, 3], text: () => t`Somma dei dadi che mostrano ${ph({ face })}.` },
+        {
+          example: [face, face, other, face, 3 === face ? 5 : 3],
+          used: [0, 1, 3],
+          text: () => t`Somma dei dadi che mostrano ${ph({ face })}.`,
+        },
       ];
     }),
   ) as Record<(typeof FIVEDICE_UPPER)[number], { example: number[]; used: number[]; text: () => string }>),
-  'three-kind': { example: [4, 4, 2, 4, 6], used: [0, 1, 2, 3, 4], text: () => t`Almeno 3 dadi uguali: vale la somma di tutti i dadi.` },
-  'four-kind': { example: [3, 3, 3, 5, 3], used: [0, 1, 2, 3, 4], text: () => t`Almeno 4 dadi uguali: vale la somma di tutti i dadi.` },
-  full: { example: [5, 2, 5, 2, 5], used: [0, 1, 2, 3, 4], text: () => t`3 dadi uguali più altri 2 uguali: vale sempre ${ph({ full: P.full })} punti.` },
-  small: { example: [3, 1, 4, 2, 6], used: [0, 1, 2, 3], text: () => t`4 numeri in fila (in qualsiasi ordine): vale sempre ${ph({ small: P.small })} punti.` },
-  large: { example: [5, 2, 4, 6, 3], used: [0, 1, 2, 3, 4], text: () => t`5 numeri in fila (in qualsiasi ordine): vale sempre ${ph({ large: P.large })} punti.` },
-  five: { example: [6, 6, 6, 6, 6], used: [0, 1, 2, 3, 4], text: () => t`5 dadi uguali: vale ${ph({ five: P.five })} punti.` },
-  chance: { example: [1, 3, 4, 6, 6], used: [0, 1, 2, 3, 4], text: () => t`Qualsiasi combinazione: vale la somma di tutti i dadi.` },
+  'three-kind': {
+    example: [4, 4, 2, 4, 6],
+    used: [0, 1, 2, 3, 4],
+    text: () => t`Almeno 3 dadi uguali: vale la somma di tutti i dadi.`,
+  },
+  'four-kind': {
+    example: [3, 3, 3, 5, 3],
+    used: [0, 1, 2, 3, 4],
+    text: () => t`Almeno 4 dadi uguali: vale la somma di tutti i dadi.`,
+  },
+  full: {
+    example: [5, 2, 5, 2, 5],
+    used: [0, 1, 2, 3, 4],
+    text: () => t`3 dadi uguali più altri 2 uguali: vale sempre ${ph({ full: P.full })} punti.`,
+  },
+  small: {
+    example: [3, 1, 4, 2, 6],
+    used: [0, 1, 2, 3],
+    text: () => t`4 numeri in fila (in qualsiasi ordine): vale sempre ${ph({ small: P.small })} punti.`,
+  },
+  large: {
+    example: [5, 2, 4, 6, 3],
+    used: [0, 1, 2, 3, 4],
+    text: () => t`5 numeri in fila (in qualsiasi ordine): vale sempre ${ph({ large: P.large })} punti.`,
+  },
+  five: {
+    example: [6, 6, 6, 6, 6],
+    used: [0, 1, 2, 3, 4],
+    text: () => t`5 dadi uguali: vale ${ph({ five: P.five })} punti.`,
+  },
+  chance: {
+    example: [1, 3, 4, 6, 6],
+    used: [0, 1, 2, 3, 4],
+    text: () => t`Qualsiasi combinazione: vale la somma di tutti i dadi.`,
+  },
 };
 
 /** The dice of a box's example: those outside the combination are faded. */
@@ -47,7 +79,12 @@ export function BoxExample({ box }: { box: FiveDiceBox }) {
 export const BoxDialog = forwardRef<HTMLDialogElement, { box: FiveDiceBox | null }>(function BoxDialog({ box }, ref) {
   const close = () => (ref as React.RefObject<HTMLDialogElement | null>).current?.close();
   return (
-    <dialog ref={ref} className="modal fd-box-dialog" onClick={(e) => e.target === e.currentTarget && close()} aria-label={box ? tr(BOX_NAMES[box]) : ''}>
+    <dialog
+      ref={ref}
+      className="modal fd-box-dialog"
+      onClick={(e) => e.target === e.currentTarget && close()}
+      aria-label={box ? tr(BOX_NAMES[box]) : ''}
+    >
       {box && (
         <>
           <div className="rules-head">

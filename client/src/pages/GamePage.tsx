@@ -45,7 +45,11 @@ export function GamePage() {
 
   if (!game) {
     return (
-      <ErrorState icon={<GameDie />} title={t`Gioco non trovato`} message={t`Questo gioco non esiste, o il link è sbagliato.`}>
+      <ErrorState
+        icon={<GameDie />}
+        title={t`Gioco non trovato`}
+        message={t`Questo gioco non esiste, o il link è sbagliato.`}
+      >
         <GamesLink />
       </ErrorState>
     );
@@ -107,12 +111,14 @@ export function GamePage() {
           })}
           {!game.solo && game.localModes.includes('solo') && (
             <p className="hint with-icon">
-              <User size={16} /> {t`Da solo: le partite non assegnano punti in classifica e contano solo per le missioni in singolo.`}
+              <User size={16} />{' '}
+              {t`Da solo: le partite non assegnano punti in classifica e contano solo per le missioni in singolo.`}
             </p>
           )}
           {game.solo && (
             <p className="hint with-icon">
-              <User size={16} /> {t`Gioco per un giocatore: le partite non assegnano punti, che si guadagnano solo con le missioni.`}
+              <User size={16} />{' '}
+              {t`Gioco per un giocatore: le partite non assegnano punti, che si guadagnano solo con le missioni.`}
             </p>
           )}
         </section>
@@ -127,7 +133,9 @@ export function GamePage() {
             </p>
             {account ? (
               <p>
-                <Trans>Giochi come <strong>{account.username}</strong></Trans>
+                <Trans>
+                  Giochi come <strong>{account.username}</strong>
+                </Trans>
               </p>
             ) : (
               <>
@@ -135,7 +143,11 @@ export function GamePage() {
                 <input id="name" value={guestName} maxLength={20} onChange={(e) => setName(e.target.value)} />
               </>
             )}
-            <button className="btn primary" onClick={() => suspended.ask(() => void create())} disabled={!name.trim() || busy}>
+            <button
+              className="btn primary"
+              onClick={() => suspended.ask(() => void create())}
+              disabled={!name.trim() || busy}
+            >
               {t`Crea una stanza`}
             </button>
             <form className="row" onSubmit={join}>

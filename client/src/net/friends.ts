@@ -55,7 +55,8 @@ async function act(send: Parameters<typeof request<object>>[0]): Promise<string 
 
 export const searchUsers = (query: string) => request((s) => s.emitWithAck('friends:search', { query }));
 export const askFriend = (userId: string) => act((s) => s.emitWithAck('friends:request', { userId }));
-export const answerFriend = (userId: string, accept: boolean) => act((s) => s.emitWithAck('friends:respond', { userId, accept }));
+export const answerFriend = (userId: string, accept: boolean) =>
+  act((s) => s.emitWithAck('friends:respond', { userId, accept }));
 export const removeFriend = (userId: string) => act((s) => s.emitWithAck('friends:remove', { userId }));
 
 /** Invites a friend into the room you are in. */

@@ -1,4 +1,12 @@
-import { createContext, useContext, useEffect, useState, type Dispatch, type ReactNode, type SetStateAction } from 'react';
+import {
+  createContext,
+  useContext,
+  useEffect,
+  useState,
+  type Dispatch,
+  type ReactNode,
+  type SetStateAction,
+} from 'react';
 import useSessionStorageState from 'use-session-storage-state';
 
 /*
@@ -109,7 +117,10 @@ export function useSaved<T>(name: string, initial: T | (() => T)): [T, Dispatch<
   const scope = useContext(Scope);
   const [own] = useState(() => (scope ? null : `${THROWAWAY}${++throwaways}:`));
   useEffect(() => (own ? hold(own) : undefined), [own]);
-  const [value, setValue] = useSessionStorageState<T>(`${scope ?? own}${name}`, { defaultValue: initial, storageSync: false });
+  const [value, setValue] = useSessionStorageState<T>(`${scope ?? own}${name}`, {
+    defaultValue: initial,
+    storageSync: false,
+  });
   // biome-ignore-end lint/correctness/useHookAtTopLevel: see above
   return [value, setValue];
 }

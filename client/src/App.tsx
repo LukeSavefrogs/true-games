@@ -82,7 +82,10 @@ export function App() {
               {/* Old Italian URLs, for links already shared */}
               <Route path="/classifica" element={<Navigate to="/leaderboard" replace />} />
               <Route path="/gioco/:gameId" element={<Redirect to="/game/:gameId" />} />
-              <Route path="/gioco/:gameId/:mode" element={<Redirect to="/game/:gameId/:mode" rename={{ locale: 'local' }} />} />
+              <Route
+                path="/gioco/:gameId/:mode"
+                element={<Redirect to="/game/:gameId/:mode" rename={{ locale: 'local' }} />}
+              />
               <Route path="/stanza/:code" element={<Redirect to="/room/:code" />} />
               <Route path="*" element={<NotFoundPage />} />
             </Routes>

@@ -20,7 +20,12 @@ export function readSaved(): Saved | null {
     const state = g2048Check(raw?.state);
     if (!raw || !state || state.over) return null;
     const prev = raw.prev == null ? null : g2048Check(raw.prev);
-    return { state, prev, seconds: Math.max(0, Math.floor(Number(raw.seconds) || 0)), keepGoing: raw.keepGoing === true };
+    return {
+      state,
+      prev,
+      seconds: Math.max(0, Math.floor(Number(raw.seconds) || 0)),
+      keepGoing: raw.keepGoing === true,
+    };
   } catch {
     return null;
   }

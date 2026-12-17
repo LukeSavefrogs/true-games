@@ -104,13 +104,13 @@ function HangmanCpuGame({ options, onChange }: { options: GameOptions; onChange:
           onRematch={() => setState(newGame(options))}
         >
           <p>
-            <Trans>La parola era <b>{view.word}</b></Trans>
+            <Trans>
+              La parola era <b>{view.word}</b>
+            </Trans>
           </p>
         </EndScreen>
       )}
-      <SetupButton onClick={onChange}>
-        {t`Cambia opzioni`}
-      </SetupButton>
+      <SetupButton onClick={onChange}>{t`Cambia opzioni`}</SetupButton>
       <p className="hint">{t`Le partite contro il computer non assegnano punti in classifica.`}</p>
     </div>
   );

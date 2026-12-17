@@ -40,7 +40,11 @@ export function MarathonLocal() {
   const n = Number(length);
   if (!isMarathonLength(n)) {
     return (
-      <ErrorState icon={<GameDie />} title={t`Modalità non disponibile`} message={t`Questa modalità di gioco non esiste, o il link è sbagliato.`}>
+      <ErrorState
+        icon={<GameDie />}
+        title={t`Modalità non disponibile`}
+        message={t`Questa modalità di gioco non esiste, o il link è sbagliato.`}
+      >
         <GamesLink />
       </ErrorState>
     );
@@ -85,7 +89,11 @@ function LocalMarathon({ length }: { length: 3 | 5 }) {
   );
 
   function pick(id: string) {
-    const res = pickGame(marathon, id, games.map((g) => g.id));
+    const res = pickGame(
+      marathon,
+      id,
+      games.map((g) => g.id),
+    );
     if (typeof res !== 'string') setMarathon(res);
   }
 
@@ -140,7 +148,12 @@ function LocalMarathon({ length }: { length: 3 | 5 }) {
             title={outcome.winner ? t`${ph({ name: name(outcome.winner) })} vince la maratona!` : t`Maratona in parità`}
           />
         )}
-        <MarathonScore length={length} game={outcome ? length : marathon.results.length} players={players} wins={wins} />
+        <MarathonScore
+          length={length}
+          game={outcome ? length : marathon.results.length}
+          players={players}
+          wins={wins}
+        />
         <MarathonQueue picks={marathon.picks} results={marathon.results} name={name} over={!!outcome} />
         <div className="end-actions">
           {outcome ? (
@@ -150,7 +163,10 @@ function LocalMarathon({ length }: { length: 3 | 5 }) {
           ) : (
             nextGame && (
               <button className="btn primary" onClick={() => setPlaying(true)}>
-                <Play size={18} /> {marathon.results.length ? t`Prossima partita: ${ph({ game: tr(nextGame.name) })}` : t`Inizia con ${ph({ game: tr(nextGame.name) })}`}
+                <Play size={18} />{' '}
+                {marathon.results.length
+                  ? t`Prossima partita: ${ph({ game: tr(nextGame.name) })}`
+                  : t`Inizia con ${ph({ game: tr(nextGame.name) })}`}
               </button>
             )
           )}

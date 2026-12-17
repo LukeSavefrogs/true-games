@@ -33,7 +33,8 @@ describe.each(['sqlite', 'pg'])('%s migrations', (dialect) => {
   });
 
   it('were generated in order (else the migrator skips one)', () => {
-    for (let i = 1; i < entries.length; i++) expect(entries[i].when, entries[i].tag).toBeGreaterThan(entries[i - 1].when);
+    for (let i = 1; i < entries.length; i++)
+      expect(entries[i].when, entries[i].tag).toBeGreaterThan(entries[i - 1].when);
   });
 
   it('form one chain of snapshots (each generated on top of the previous)', () => {

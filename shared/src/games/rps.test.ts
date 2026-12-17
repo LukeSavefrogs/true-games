@@ -138,15 +138,18 @@ describe('timer', () => {
 });
 
 describe('played to the end', () => {
-  it.each([{}, { lizardSpock: true, noRepeat: true }, { streak: true, streakLength: '3', length: '7' }])('with %j', (options) => {
-    for (let game = 0; game < 20; game++) {
-      let s = setup(options);
-      for (let round = 0; !rps.result(s); round++) {
-        if (round > 2000) throw new Error('the game did not end');
-        s = play(s, rpsCpuMove(s, 0), rpsCpuMove(s, 1));
+  it.each([{}, { lizardSpock: true, noRepeat: true }, { streak: true, streakLength: '3', length: '7' }])(
+    'with %j',
+    (options) => {
+      for (let game = 0; game < 20; game++) {
+        let s = setup(options);
+        for (let round = 0; !rps.result(s); round++) {
+          if (round > 2000) throw new Error('the game did not end');
+          s = play(s, rpsCpuMove(s, 0), rpsCpuMove(s, 1));
+        }
+        const target = s.streak ? s.series : s.wins;
+        expect(Math.max(...target)).toBe(s.target);
       }
-      const target = s.streak ? s.series : s.wins;
-      expect(Math.max(...target)).toBe(s.target);
-    }
-  });
+    },
+  );
 });

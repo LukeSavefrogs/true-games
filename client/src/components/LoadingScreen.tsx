@@ -29,7 +29,9 @@ export function LoadingScreen() {
       {(slow || offline) && (
         <>
           <p className="hint">
-            {offline ? t`Sei offline: puoi giocare su questo dispositivo.` : t`Il server si sta avviando, può volerci fino a un minuto.`}
+            {offline
+              ? t`Sei offline: puoi giocare su questo dispositivo.`
+              : t`Il server si sta avviando, può volerci fino a un minuto.`}
           </p>
           <button type="button" className="btn" onClick={skipLoading}>
             {t`Continua senza aspettare`}

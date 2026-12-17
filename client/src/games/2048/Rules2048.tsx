@@ -24,7 +24,9 @@ function MiniRow({ values }: { values: number[] }) {
 export function Rules2048() {
   return (
     <RulesSections
-      goal={<p>{t`Far scorrere le tessere numerate sulla griglia 4×4 e fondere quelle uguali fino a creare la tessera 2048.`}</p>}
+      goal={
+        <p>{t`Far scorrere le tessere numerate sulla griglia 4×4 e fondere quelle uguali fino a creare la tessera 2048.`}</p>
+      }
       play={
         <>
           <p>{t`Scorri sulla griglia in una delle quattro direzioni (su un computer, frecce o WASD): tutte le tessere scivolano da quella parte finché non trovano il bordo o un'altra tessera.`}</p>
@@ -38,8 +40,8 @@ export function Rules2048() {
           <p>
             <Trans>
               <b>Annulla mossa</b> <Undo2 size={14} aria-hidden /> toglie l'ultima mossa, una volta sola: rifacendola
-              compare la stessa tessera, quindi non serve a cambiare la fortuna. Il pulsante <b>Tutorial</b> ti guida nelle
-              prime mosse.
+              compare la stessa tessera, quindi non serve a cambiare la fortuna. Il pulsante <b>Tutorial</b> ti guida
+              nelle prime mosse.
             </Trans>
           </p>
         </>

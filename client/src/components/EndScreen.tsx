@@ -69,7 +69,12 @@ export function EndScreen({
 
   if (!inline && !open) {
     return (
-      <button type="button" className={`end-pill end-${outcome}`} onClick={() => setOpen(true)} aria-label={t`Mostra il risultato`}>
+      <button
+        type="button"
+        className={`end-pill end-${outcome}`}
+        onClick={() => setOpen(true)}
+        aria-label={t`Mostra il risultato`}
+      >
         <OutcomeIcon outcome={outcome} size={20} />
         <span>{title ?? outcomeText(outcome)}</span>
         {rematchCount && (

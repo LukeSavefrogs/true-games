@@ -9,16 +9,20 @@ test('every game and device mode opens', async ({ page }) => {
   page.on('pageerror', (e) => errors.push(`${page.url()}: ${e.message}`));
 
   await open(page, '/games');
-  const games = await page.locator('a[href^="/game/"]').evaluateAll((links) =>
-    [...new Set(links.map((a) => a.getAttribute('href')!).filter((h) => /^\/game\/[\w-]+$/.test(h)))],
-  );
+  const games = await page
+    .locator('a[href^="/game/"]')
+    .evaluateAll((links) => [
+      ...new Set(links.map((a) => a.getAttribute('href')!).filter((h) => /^\/game\/[\w-]+$/.test(h))),
+    ]);
   expect(games.length).toBeGreaterThan(20);
 
   let opened = 0;
   for (const game of games) {
     await page.goto(game);
     await expect(page.getByRole('heading', { level: 1 })).toBeVisible();
-    const modes = await page.locator(`a[href^="${game}/"]`).evaluateAll((links) => links.map((a) => a.getAttribute('href')!));
+    const modes = await page
+      .locator(`a[href^="${game}/"]`)
+      .evaluateAll((links) => links.map((a) => a.getAttribute('href')!));
     for (const mode of [...new Set(modes)]) {
       await page.goto(mode);
       await expect(page.locator('main')).toBeVisible();

@@ -23,7 +23,11 @@ describe('presence', () => {
     expect(presence.status('a')).toBe('playing');
     presence.disconnect('a', 's2');
     expect(presence.status('a')).toBe('offline');
-    expect(changed.mock.calls).toEqual([['a', 'online'], ['a', 'playing'], ['a', 'offline']]);
+    expect(changed.mock.calls).toEqual([
+      ['a', 'online'],
+      ['a', 'playing'],
+      ['a', 'offline'],
+    ]);
   });
 });
 
@@ -74,7 +78,10 @@ describe('presence of games on the device', () => {
 
 describe('presence list', () => {
   it('lists the players online with their status', () => {
-    const presence = new Presence((id) => id === 'b', () => {});
+    const presence = new Presence(
+      (id) => id === 'b',
+      () => {},
+    );
     presence.connect('a', 's1');
     presence.connect('b', 's2');
     presence.connect('c', 's3');

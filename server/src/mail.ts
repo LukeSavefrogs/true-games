@@ -34,7 +34,10 @@ function template(name: string) {
   if (!t) {
     const read = (ext: string) => readFileSync(`${EMAILS}${name}.${ext}.hbs`, 'utf8');
     // The text version is plain text: nothing to escape.
-    t = { html: hbs.compile(read('html'), { strict: true }), text: hbs.compile(read('txt'), { noEscape: true, strict: true }) };
+    t = {
+      html: hbs.compile(read('html'), { strict: true }),
+      text: hbs.compile(read('txt'), { noEscape: true, strict: true }),
+    };
     templates.set(name, t);
   }
   return t;
@@ -44,10 +47,18 @@ function template(name: string) {
  * Renders an email in the recipient's language. Its texts get `values` first
  * (unescaped: the templates escape them when they put them in the HTML).
  */
-function render(name: string, to: string, lang: Lang | null, values: Record<string, string | number>, context: object): Mail {
+function render(
+  name: string,
+  to: string,
+  lang: Lang | null,
+  values: Record<string, string | number>,
+  context: object,
+): Mail {
   const l = lang ?? DEFAULT_LANG;
   const fill = (texts: Record<string, string>) =>
-    Object.fromEntries(Object.entries(texts).map(([k, v]) => [k, hbs.compile(v, { noEscape: true, strict: true })(values)]));
+    Object.fromEntries(
+      Object.entries(texts).map(([k, v]) => [k, hbs.compile(v, { noEscape: true, strict: true })(values)]),
+    );
   const t = fill(LOCALES[l][name]);
   const data = { ...context, lang: l, t, common: fill(LOCALES[l].common) };
   const { html, text } = template(name);
@@ -55,7 +66,14 @@ function render(name: string, to: string, lang: Lang | null, values: Record<stri
 }
 
 /** Email with the link to choose a new password. */
-export function resetMail(to: string, name: string, link: string, site: string, minutes: number, lang: Lang | null): Mail {
+export function resetMail(
+  to: string,
+  name: string,
+  link: string,
+  site: string,
+  minutes: number,
+  lang: Lang | null,
+): Mail {
   return render('reset', to, lang, { name, minutes, host: new URL(site).host }, { site, link });
 }
 

@@ -27,7 +27,14 @@ const winsOf = (m: MarathonView, players: RoomView['players']) =>
 /** Score of the series, shown above the game being played. */
 export function MarathonBanner({ room }: { room: RoomView & { marathon: MarathonView } }) {
   const m = room.marathon;
-  return <MarathonScore length={m.length} game={m.outcome ? m.length : m.results.length} players={room.players} wins={winsOf(m, room.players)} />;
+  return (
+    <MarathonScore
+      length={m.length}
+      game={m.outcome ? m.length : m.results.length}
+      players={room.players}
+      wins={winsOf(m, room.players)}
+    />
+  );
 }
 
 /** Read-only rules of the marathon's next game, as its picker chose them. */
@@ -64,12 +71,17 @@ export function MarathonLobby({
     return (
       <div className="card stack center">
         <p>
-          <Trans>Condividi il codice <b>{code}</b> per sfidare qualcuno nella maratona.</Trans>
+          <Trans>
+            Condividi il codice <b>{code}</b> per sfidare qualcuno nella maratona.
+          </Trans>
         </p>
       </div>
     );
   }
-  const picker = marathonPicker(m, room.players.map((p) => p.id));
+  const picker = marathonPicker(
+    m,
+    room.players.map((p) => p.id),
+  );
   const game = config && picker === me ? findOnlineGame(config.id) : undefined;
   if (config && game) {
     const defs = getGame(config.id).options ?? [];
@@ -81,7 +93,11 @@ export function MarathonLobby({
       <div className="card stack marathon-rules-pick">
         <h2>{t`Regole di ${ph({ game: tr(game.name) })}`}</h2>
         <p className="muted">{t`Hai scelto tu questo gioco: decidi con quali regole giocarlo.`}</p>
-        <GameOptionsForm defs={defs} values={config.options} onChange={(options) => setConfig({ ...config, options })} />
+        <GameOptionsForm
+          defs={defs}
+          values={config.options}
+          onChange={(options) => setConfig({ ...config, options })}
+        />
         <div className="row">
           <button className="btn" onClick={() => setConfig(null)}>
             <ArrowLeft size={18} /> {t`Cambia gioco`}
@@ -121,7 +137,9 @@ export function MarathonLobby({
       {next && (
         <button className="btn primary" onClick={onStart}>
           <Play size={18} />{' '}
-          {m.results.length ? t`Riprendi con ${ph({ game: tr(next.name) })}` : t`Inizia con ${ph({ game: tr(next.name) })}`}
+          {m.results.length
+            ? t`Riprendi con ${ph({ game: tr(next.name) })}`
+            : t`Inizia con ${ph({ game: tr(next.name) })}`}
         </button>
       )}
     </div>
@@ -179,7 +197,11 @@ export function MarathonEnd({
   const { winner, bonus } = m.outcome;
   const outcome = winner === null ? 'draw' : winner === me ? 'win' : 'loss';
   const title =
-    outcome === 'win' ? t`Hai vinto la maratona!` : outcome === 'loss' ? t`${ph({ name: name(winner!) })} vince la maratona!` : t`Maratona in parità`;
+    outcome === 'win'
+      ? t`Hai vinto la maratona!`
+      : outcome === 'loss'
+        ? t`${ph({ name: name(winner!) })} vince la maratona!`
+        : t`Maratona in parità`;
   const total = (m.points[me] ?? 0) + (outcome === 'win' ? bonus : 0);
   const detail =
     outcome === 'win' && bonus > 0
@@ -200,7 +222,9 @@ export function MarathonEnd({
       }
     >
       {queue}
-      {noBonus && <p className="hint">{t`Niente bonus: le partite sono state troppo brevi (in media meno di un minuto).`}</p>}
+      {noBonus && (
+        <p className="hint">{t`Niente bonus: le partite sono state troppo brevi (in media meno di un minuto).`}</p>
+      )}
     </EndScreen>
   );
 }

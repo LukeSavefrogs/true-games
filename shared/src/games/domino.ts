@@ -1,4 +1,12 @@
-import { cleanOptions, type GameOption, type GameOptions, type GameResult, type MoveCheck, type PlayerId, type TurnBasedGame } from '../game';
+import {
+  cleanOptions,
+  type GameOption,
+  type GameOptions,
+  type GameResult,
+  type MoveCheck,
+  type PlayerId,
+  type TurnBasedGame,
+} from '../game';
 import { msg } from '../i18n';
 
 /** A tile: its two halves, 0 to 6 pips each. */
@@ -163,7 +171,10 @@ export function dominoEnds(s: Pick<DominoPublic, 'center' | 'left' | 'right'>): 
 }
 
 /** Ends where `tile` can go ('left' for the opening tile). */
-export function dominoTileEnds(s: Pick<DominoPublic, 'center' | 'left' | 'right' | 'opener'>, tile: DominoTile): DominoEnd[] {
+export function dominoTileEnds(
+  s: Pick<DominoPublic, 'center' | 'left' | 'right' | 'opener'>,
+  tile: DominoTile,
+): DominoEnd[] {
   const ends = dominoEnds(s);
   if (!ends) return !s.opener || sameTile(s.opener, tile) ? ['left'] : [];
   const out: DominoEnd[] = [];
@@ -173,8 +184,10 @@ export function dominoTileEnds(s: Pick<DominoPublic, 'center' | 'left' | 'right'
 }
 
 /** Tiles of `hand` that can be played now. */
-export const dominoPlayable = (s: Pick<DominoPublic, 'center' | 'left' | 'right' | 'opener'>, hand: readonly DominoTile[]) =>
-  hand.filter((t) => dominoTileEnds(s, t).length > 0);
+export const dominoPlayable = (
+  s: Pick<DominoPublic, 'center' | 'left' | 'right' | 'opener'>,
+  hand: readonly DominoTile[],
+) => hand.filter((t) => dominoTileEnds(s, t).length > 0);
 
 /** Opening tile: the highest double, or without doubles the heaviest tile. */
 function openerOf(hands: DominoTile[][]): { tile: DominoTile; seat: number } {
@@ -188,14 +201,17 @@ function openerOf(hands: DominoTile[][]): { tile: DominoTile; seat: number } {
   return best!;
 }
 
-function deal(players: number): Pick<DominoState, 'hands' | 'stock' | 'opener' | 'turn' | 'center' | 'left' | 'right' | 'passed' | 'last'> {
+function deal(
+  players: number,
+): Pick<DominoState, 'hands' | 'stock' | 'opener' | 'turn' | 'center' | 'left' | 'right' | 'passed' | 'last'> {
   const set = shuffled(dominoSet());
   const hands = Array.from({ length: players }, () => set.splice(0, DOMINO_HAND));
   const { tile, seat } = openerOf(hands);
   return { hands, stock: set, opener: tile, turn: seat, center: null, left: [], right: [], passed: [], last: null };
 }
 
-const turnDeadline = (o: DominoOptions, now: number) => (o.timer === 'none' ? null : now + DOMINO_TURN_SECONDS[o.timer] * 1000);
+const turnDeadline = (o: DominoOptions, now: number) =>
+  o.timer === 'none' ? null : now + DOMINO_TURN_SECONDS[o.timer] * 1000;
 
 /** Places `tile` at `end` of the line (already checked). */
 type Line = Pick<DominoPublic, 'center' | 'left' | 'right'>;
@@ -205,7 +221,9 @@ function place(s: Line, tile: DominoTile, end: DominoEnd): Line {
   if (!ends) return { center: tile, left: [], right: [] };
   const at = end === 'left' ? ends[0] : ends[1];
   const placed: DominoTile = tile[0] === at ? [tile[0], tile[1]] : [tile[1], tile[0]];
-  return end === 'left' ? { center: s.center, left: [...s.left, placed], right: s.right } : { center: s.center, left: s.left, right: [...s.right, placed] };
+  return end === 'left'
+    ? { center: s.center, left: [...s.left, placed], right: s.right }
+    : { center: s.center, left: s.left, right: [...s.right, placed] };
 }
 
 /** Ends the hand: scores it and deals the next one, or ends the game. */
@@ -228,7 +246,14 @@ function endHand(s: DominoState, kind: DominoSummary['kind'], seat: number | nul
     const winners = target === null ? (side === null ? [] : [side]) : [side!];
     return { ...s, scores, summary, winners, deadline: null, passed: [] };
   }
-  return { ...s, ...deal(s.players.length), scores, summary, round: s.round + 1, deadline: turnDeadline(s.options, now + DOMINO_SUMMARY_MS) };
+  return {
+    ...s,
+    ...deal(s.players.length),
+    scores,
+    summary,
+    round: s.round + 1,
+    deadline: turnDeadline(s.options, now + DOMINO_SUMMARY_MS),
+  };
 }
 
 /**
@@ -260,7 +285,14 @@ function apply(s: DominoState, move: DominoMove, now: number, auto: boolean): Do
     return { ...next, deadline: turnDeadline(s.options, now) };
   }
   const hands = s.hands.map((h, i) => (i === seat ? h.filter((t) => !sameTile(t, move.tile)) : h));
-  const next: DominoState = { ...s, ...place(s, move.tile, move.end), hands, opener: null, passed: [], last: { seat, kind: 'play', tile: move.tile, end: move.end, auto } };
+  const next: DominoState = {
+    ...s,
+    ...place(s, move.tile, move.end),
+    hands,
+    opener: null,
+    passed: [],
+    last: { seat, kind: 'play', tile: move.tile, end: move.end, auto },
+  };
   if (!hands[seat].length) return endHand(next, 'domino', seat, now);
   return advance(next, seat, now);
 }
@@ -321,8 +353,10 @@ export const domino: TurnBasedGame<DominoState, DominoMove> = {
     const owned = hand.find((t) => sameTile(t, tile));
     if (!owned) return fail(msg('Non hai questa tessera'));
     const ends = dominoTileEnds(s, owned);
-    if (!ends.length) return fail(s.center ? msg('Questa tessera non si attacca') : msg('Devi aprire con la tessera più alta'));
-    const end = m.end === 'right' && ends.includes('right') ? 'right' : m.end === 'left' && ends.includes('left') ? 'left' : null;
+    if (!ends.length)
+      return fail(s.center ? msg('Questa tessera non si attacca') : msg('Devi aprire con la tessera più alta'));
+    const end =
+      m.end === 'right' && ends.includes('right') ? 'right' : m.end === 'left' && ends.includes('left') ? 'left' : null;
     if (!end) {
       if (ends.length > 1) return fail(msg('Scegli dove attaccare la tessera'));
       return { ok: true, move: { type: 'play', tile: owned, end: ends[0] } };
@@ -372,7 +406,8 @@ export function dominoView(s: DominoState, viewer: PlayerId | null, now = Date.n
 export const dominoRestartClock = (s: DominoState, now: number): DominoState =>
   s.winners || s.deadline === null ? s : { ...s, deadline: turnDeadline(s.options, now) };
 
-export const dominoCurrent = (v: Pick<DominoPublic, 'winners' | 'players' | 'turn'>) => (v.winners ? null : v.players[v.turn]);
+export const dominoCurrent = (v: Pick<DominoPublic, 'winners' | 'players' | 'turn'>) =>
+  v.winners ? null : v.players[v.turn];
 
 /**
  * CPU move: sees only its own hand and the line. Gets rid of heavy tiles and

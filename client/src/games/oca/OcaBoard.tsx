@@ -41,7 +41,9 @@ export function ocaSquareLabel(square: number): string {
     case 'ponte':
       return t`Ponte: vai alla casella ${ph({ to: sq.to })}`;
     case 'scala':
-      return sq.to > square ? t`Scala: sali alla casella ${ph({ to: sq.to })}` : t`Scala: scendi alla casella ${ph({ to: sq.to })}`;
+      return sq.to > square
+        ? t`Scala: sali alla casella ${ph({ to: sq.to })}`
+        : t`Scala: scendi alla casella ${ph({ to: sq.to })}`;
     case 'avanti':
       return t`Avanti fino alla casella ${ph({ to: sq.to })}`;
     case 'indietro':
@@ -133,7 +135,9 @@ function Caption({ x, y, text }: { x: number; y: number; text: string }) {
   return (
     <g className="oca-caption">
       <rect x={x - w / 2} y={y - 3.4} width={w} height="6.8" rx="1.5" />
-      <text x={x} y={y + 0.3}>{text}</text>
+      <text x={x} y={y + 0.3}>
+        {text}
+      </text>
     </g>
   );
 }
@@ -141,9 +145,21 @@ function Caption({ x, y, text }: { x: number; y: number; text: string }) {
 /** Pawns on the same square sit side by side. */
 const OFFSETS: Record<number, [number, number][]> = {
   1: [[0, 0]],
-  2: [[-5, 0], [5, 0]],
-  3: [[-6, -2], [6, -2], [0, 4]],
-  4: [[-6, -3], [6, -3], [-6, 4], [6, 4]],
+  2: [
+    [-5, 0],
+    [5, 0],
+  ],
+  3: [
+    [-6, -2],
+    [6, -2],
+    [0, 4],
+  ],
+  4: [
+    [-6, -3],
+    [6, -3],
+    [-6, 4],
+    [6, 4],
+  ],
 };
 
 /** A goose-shaped pawn, standing on (0, 0). */
@@ -222,12 +238,20 @@ export function OcaBoard({ state, shown, active, colorOf, labels }: Props) {
               ) : Icon && special && special.kind !== 'scala' ? (
                 <>
                   <Icon x={x - 8.5} y={y - 12.5} width="17" height="17" aria-hidden="true" />
-                  <text x={x - 11} y={y - 9} className="oca-num small">{sq}</text>
-                  {to !== null && <text x={x + 11} y={y - 9} className="oca-to">→{to}</text>}
+                  <text x={x - 11} y={y - 9} className="oca-num small">
+                    {sq}
+                  </text>
+                  {to !== null && (
+                    <text x={x + 11} y={y - 9} className="oca-to">
+                      →{to}
+                    </text>
+                  )}
                   <Caption x={x} y={y + 9.5} text={ocaCaption(special.kind)} />
                 </>
               ) : (
-                <text x={x} y={y + 0.5} className="oca-num">{sq}</text>
+                <text x={x} y={y + 0.5} className="oca-num">
+                  {sq}
+                </text>
               )}
             </g>
           );
@@ -254,7 +278,9 @@ export function OcaBoard({ state, shown, active, colorOf, labels }: Props) {
         <g className="oca-island">
           <title>{ocaSquareLabel(OCA_GOAL)}</title>
           <rect x={island.x} y={island.y} width={island.w} height={island.h} rx={island.r} />
-          <text x={ix} y={island.y + 20} className="oca-num">{OCA_GOAL}</text>
+          <text x={ix} y={island.y + 20} className="oca-num">
+            {OCA_GOAL}
+          </text>
           <LaurelIcon x={ix - 29} y={island.y + island.h * 0.3 + 4} width="24" height="30" aria-hidden="true" />
           <LaurelIcon flip x={ix + 5} y={island.y + island.h * 0.3 + 4} width="24" height="30" aria-hidden="true" />
           <GooseIcon x={ix - 17} y={island.y + island.h * 0.3} width="34" height="34" aria-hidden="true" />
@@ -274,7 +300,9 @@ export function OcaBoard({ state, shown, active, colorOf, labels }: Props) {
                 <GoosePawn />
               </g>
               {labels?.[i] && group.length === 1 && (
-                <text x="0" y="-22" className="oca-pawn-label">{labels[i]}</text>
+                <text x="0" y="-22" className="oca-pawn-label">
+                  {labels[i]}
+                </text>
               )}
             </g>
           );

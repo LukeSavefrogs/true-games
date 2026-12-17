@@ -1,5 +1,14 @@
 import { t, ph } from '@lingui/core/macro';
-import { defaultOptions, rubamazzo, rubamazzoCpuMove, type GameOptions, type PlayerId, type RubamazzoMove, type RubamazzoState, type RubamazzoView } from '@veroplay/shared';
+import {
+  defaultOptions,
+  rubamazzo,
+  rubamazzoCpuMove,
+  type GameOptions,
+  type PlayerId,
+  type RubamazzoMove,
+  type RubamazzoState,
+  type RubamazzoView,
+} from '@veroplay/shared';
 import { Hand } from 'lucide-react';
 import { useEffect, useState } from 'react';
 import type { LocalMode } from '..';
@@ -144,8 +153,12 @@ function RubamazzoLocalGame({ ids, rules, vsCpu, onChange }: GameProps) {
         onMove={(m) => current && play(m, current)}
         paused={summary.open}
       />
-      {summary.open && <RubamazzoMatchDialog view={view} name={name} you={vsCpu ? 'tu' : undefined} onClose={summary.close} />}
-      {done && <LocalEnd result={rubamazzo.result(state)!} name={name} you={vsCpu ? 'tu' : undefined} onRematch={rematch} />}
+      {summary.open && (
+        <RubamazzoMatchDialog view={view} name={name} you={vsCpu ? 'tu' : undefined} onClose={summary.close} />
+      )}
+      {done && (
+        <LocalEnd result={rubamazzo.result(state)!} name={name} you={vsCpu ? 'tu' : undefined} onRematch={rematch} />
+      )}
       <SetupButton onClick={onChange}>
         {vsCpu ? t`Cambia avversari o regole` : t`Cambia giocatori o regole`}
       </SetupButton>

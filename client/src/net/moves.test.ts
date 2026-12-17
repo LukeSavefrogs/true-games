@@ -44,7 +44,10 @@ afterEach(() => vi.useRealTimers());
 it('sends moves at once while the server answers', async () => {
   const stalls: boolean[] = [];
   const replies: unknown[] = [];
-  const moves = moveSender((on) => stalls.push(on), (r) => replies.push(r));
+  const moves = moveSender(
+    (on) => stalls.push(on),
+    (r) => replies.push(r),
+  );
   void moves.send({ roll: true });
   void moves.send({ keep: [0] });
   expect(fake.sent).toEqual([{ roll: true }, { keep: [0] }]);
@@ -56,13 +59,19 @@ it('sends moves at once while the server answers', async () => {
 
 it('drops moves made while offline', () => {
   fake.connected = false;
-  void moveSender(() => {}, () => {}).send({ roll: true });
+  void moveSender(
+    () => {},
+    () => {},
+  ).send({ roll: true });
   expect(fake.sent).toEqual([]);
 });
 
 it('drops moves made while an earlier one gets no reply', async () => {
   const stalls: boolean[] = [];
-  const moves = moveSender((on) => stalls.push(on), () => {});
+  const moves = moveSender(
+    (on) => stalls.push(on),
+    () => {},
+  );
   void moves.send({ roll: true });
   await vi.advanceTimersByTimeAsync(STALL_MS);
   expect(stalls).toEqual([true]);
@@ -79,7 +88,10 @@ it('drops moves made while an earlier one gets no reply', async () => {
 });
 
 it('drops the connection when a move gets no reply at all', async () => {
-  const moves = moveSender(() => {}, () => {});
+  const moves = moveSender(
+    () => {},
+    () => {},
+  );
   void moves.send({ roll: true });
   await vi.advanceTimersByTimeAsync(MOVE_TIMEOUT_MS);
   expect(fake.closed).toBe(1);
@@ -88,7 +100,10 @@ it('drops the connection when a move gets no reply at all', async () => {
 it('takes back a move Socket.IO would buffer and send after reconnecting', async () => {
   const stalls: boolean[] = [];
   fake.expired = true;
-  void moveSender((on) => stalls.push(on), () => {}).send({ roll: true });
+  void moveSender(
+    (on) => stalls.push(on),
+    () => {},
+  ).send({ roll: true });
   expect(fake.sendBuffer).toEqual([]);
   await vi.advanceTimersByTimeAsync(MOVE_TIMEOUT_MS);
   expect(stalls).toEqual([]);

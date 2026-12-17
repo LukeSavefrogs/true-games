@@ -40,7 +40,9 @@ export function LudoLocal({ mode }: { mode: LocalMode }) {
     );
   }
 
-  const ids = vsCpu ? ['tu', ...Array.from({ length: count }, (_, i) => `cpu${i + 1}`)] : (marathon?.seats ?? Array.from({ length: count }, (_, i) => `p${i + 1}`));
+  const ids = vsCpu
+    ? ['tu', ...Array.from({ length: count }, (_, i) => `cpu${i + 1}`)]
+    : (marathon?.seats ?? Array.from({ length: count }, (_, i) => `p${i + 1}`));
   return (
     <SaveScope key={ids.join()} name="game">
       <LudoLocalGame ids={ids} vsCpu={vsCpu} onChange={() => setCount(null)} />
@@ -93,7 +95,14 @@ function LudoLocalGame({ ids, vsCpu, onChange }: { ids: PlayerId[]; vsCpu: boole
         you={vsCpu ? 'tu' : undefined}
         onMove={(m) => current && play(m, current)}
       />
-      {done && <LocalEnd result={ludo.result(state)!} name={name} you={vsCpu ? 'tu' : undefined} onRematch={() => setState(ludo.setup(ids))} />}
+      {done && (
+        <LocalEnd
+          result={ludo.result(state)!}
+          name={name}
+          you={vsCpu ? 'tu' : undefined}
+          onRematch={() => setState(ludo.setup(ids))}
+        />
+      )}
       <SetupButton onClick={onChange}>
         {vsCpu ? t`Cambia numero di avversari` : t`Cambia numero di giocatori`}
       </SetupButton>

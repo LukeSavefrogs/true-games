@@ -38,7 +38,10 @@ export function LeaveGameDialog({ open, title, onLeave, onStay, message, hint, l
         <h2>{title ?? t`Abbandonare la partita?`}</h2>
         <p>{message ?? t`Se esci, la partita viene interrotta per tutti i giocatori.`}</p>
         {hint !== null && (
-          <p className="hint">{hint ?? t`Puoi aprire la classifica o le altre pagine dal menu in alto senza interromperla: potrai sempre tornarci.`}</p>
+          <p className="hint">
+            {hint ??
+              t`Puoi aprire la classifica o le altre pagine dal menu in alto senza interromperla: potrai sempre tornarci.`}
+          </p>
         )}
         <div className="row">
           <button className="btn grow" autoFocus onClick={onStay}>

@@ -12,6 +12,7 @@
     "typecheck": "npm run typecheck --workspaces --if-present",
     "lint": "biome lint .",
     "lint:fix": "biome lint --write .",
+    "format": "biome format --write .",
     "test": "vitest run",
     "test:watch": "vitest",
     "check:sounds": "node client/scripts/check-sounds.mjs",

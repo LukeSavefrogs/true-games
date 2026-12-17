@@ -1,5 +1,13 @@
 import { msg } from '../i18n';
-import { cleanOptions, type GameOption, type GameOptions, type GameResult, type MoveCheck, type PlayerId, type TurnBasedGame } from '../game';
+import {
+  cleanOptions,
+  type GameOption,
+  type GameOptions,
+  type GameResult,
+  type MoveCheck,
+  type PlayerId,
+  type TurnBasedGame,
+} from '../game';
 import { MATCH_OPTION, matchWinner, newMatch, recordHand, type MatchProgress } from './match';
 
 /**
@@ -42,7 +50,9 @@ export const RUBAMAZZO_OPTIONS = [
   {
     id: 'ownPile',
     label: msg('Gioca sul tuo mazzetto'),
-    description: msg('Con una carta uguale alla cima del tuo mazzetto puoi metterla sopra: va sul tuo mazzetto insieme alla carta dello stesso valore.'),
+    description: msg(
+      'Con una carta uguale alla cima del tuo mazzetto puoi metterla sopra: va sul tuo mazzetto insieme alla carta dello stesso valore.',
+    ),
     default: false,
   },
   {
@@ -53,7 +63,12 @@ export const RUBAMAZZO_OPTIONS = [
   },
 ] as const satisfies readonly GameOption[];
 
-export const RUBAMAZZO_DEFAULT_RULES: RubamazzoRules = { mustSteal: true, mustTake: true, ownPile: false, redealTable: false };
+export const RUBAMAZZO_DEFAULT_RULES: RubamazzoRules = {
+  mustSteal: true,
+  mustTake: true,
+  ownPile: false,
+  redealTable: false,
+};
 
 function toRules(o?: GameOptions): RubamazzoRules {
   const { mustSteal, mustTake, ownPile, redealTable } = cleanOptions(RUBAMAZZO_OPTIONS, o) as unknown as RubamazzoRules;
@@ -143,10 +158,14 @@ export const rubamazzoViewBoard = (v: RubamazzoView): RubamazzoBoard => ({
 export function rubamazzoOptions(b: RubamazzoBoard, card: Card): RubamazzoMove[] {
   const rank = cardRank(card);
   const same = (c: Card | null) => c !== null && cardRank(c) === rank;
-  const steals: RubamazzoMove[] = b.tops.flatMap((top, i) => (i !== b.turn && same(top) ? [{ card, action: 'steal' as const, from: i }] : []));
+  const steals: RubamazzoMove[] = b.tops.flatMap((top, i) =>
+    i !== b.turn && same(top) ? [{ card, action: 'steal' as const, from: i }] : [],
+  );
   if (b.rules.mustSteal && steals.length) return steals;
   const own: RubamazzoMove[] = b.rules.ownPile && same(b.tops[b.turn]) ? [{ card, action: 'own' }] : [];
-  const takes: RubamazzoMove[] = b.table.flatMap((t) => (same(t) ? [{ card, action: 'take' as const, target: t }] : []));
+  const takes: RubamazzoMove[] = b.table.flatMap((t) =>
+    same(t) ? [{ card, action: 'take' as const, target: t }] : [],
+  );
   const captures = [...steals, ...own, ...takes];
   if (b.rules.mustTake && takes.length) return captures;
   return [...captures, { card, action: 'drop' }];
@@ -169,7 +188,11 @@ export function hasTriple(cards: Card[]): boolean {
 }
 
 /** Deals a new hand; the `played`-th hand (from 0) is started by the next player in turn. */
-function deal(players: number, rules: RubamazzoRules, played: number): Pick<RubamazzoState, 'hands' | 'deck' | 'table' | 'piles' | 'turn' | 'last'> {
+function deal(
+  players: number,
+  rules: RubamazzoRules,
+  played: number,
+): Pick<RubamazzoState, 'hands' | 'deck' | 'table' | 'piles' | 'turn' | 'last'> {
   let deck: Card[];
   let table: Card[];
   do {
@@ -218,7 +241,11 @@ export const rubamazzo: TurnBasedGame<RubamazzoState, RubamazzoMove> = {
     if (chosen) return { ok: true, move: chosen };
     // Explain why the move is not valid.
     if (!options.some((o) => o.action === 'drop')) {
-      return fail(options.every((o) => o.action === 'steal') ? msg('Con questa carta devi rubare un mazzetto') : msg('Con questa carta devi prendere'));
+      return fail(
+        options.every((o) => o.action === 'steal')
+          ? msg('Con questa carta devi rubare un mazzetto')
+          : msg('Con questa carta devi prendere'),
+      );
     }
     return fail(msg('Mossa non possibile con questa carta'));
   },
@@ -258,7 +285,10 @@ export const rubamazzo: TurnBasedGame<RubamazzoState, RubamazzoMove> = {
     if (!s.match || !isOver(next)) return next;
 
     // "Best of 3": record the hand, then deal the next one (started by the next player) until someone wins 2.
-    const match = recordHand(s.match, piles.map((p) => p.length));
+    const match = recordHand(
+      s.match,
+      piles.map((p) => p.length),
+    );
     if (matchWinner(match) !== null) return { ...next, match };
     return { ...next, ...deal(s.players.length, s.rules, match.hands.length), match };
   },

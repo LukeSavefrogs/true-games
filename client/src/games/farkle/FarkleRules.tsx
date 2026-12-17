@@ -24,7 +24,9 @@ export function FarkleRules() {
   return (
     <div className="fk-rules">
       <RulesSections
-        goal={<p>{t`Arrivare per primo al traguardo di punti lanciando 6 dadi e mettendo da parte le combinazioni che fanno punti.`}</p>}
+        goal={
+          <p>{t`Arrivare per primo al traguardo di punti lanciando 6 dadi e mettendo da parte le combinazioni che fanno punti.`}</p>
+        }
         play={
           <>
             <p>
@@ -46,14 +48,19 @@ export function FarkleRules() {
               <Dice values={[1, 3, 5, 2, 6, 4]} dim={[1, 3, 4, 5]} />
             </RulesExample>
             <p>{t`Mentre scegli i dadi, nella tabella si illuminano le combinazioni presenti nel lancio e vedi subito quanti punti valgono quelli selezionati.`}</p>
-            <FarkleCombos available={['one', 'five', 'three']} picked={{ points: 300, parts: [{ combo: 'three', dice: [3, 3, 3], points: 300 }] }} />
+            <FarkleCombos
+              available={['one', 'five', 'three']}
+              picked={{ points: 300, parts: [{ combo: 'three', dice: [3, 3, 3], points: 300 }] }}
+            />
             <p>{t`Ogni dado messo da parte deve far parte di una combinazione: un 2 o un 3 da solo non vale niente. Le combinazioni contano solo se escono nello stesso lancio.`}</p>
             <h4>{t`Farkle!`}</h4>
             <RulesExample caption={t`Nessun 1, nessun 5 e nessun tris: è Farkle, i punti del turno sono persi.`}>
               <Dice values={[2, 3, 4, 6, 6, 2]} />
             </RulesExample>
             <h4>{t`Hot Dice`}</h4>
-            <RulesExample caption={t`Se tutti e 6 i dadi hanno fatto punti, li rilanci tutti tenendo i punti accumulati.`}>
+            <RulesExample
+              caption={t`Se tutti e 6 i dadi hanno fatto punti, li rilanci tutti tenendo i punti accumulati.`}
+            >
               <Dice values={[1, 1, 1]} />
               <Dice values={[5, 5, 5]} />
               <RulesArrow />
@@ -68,7 +75,8 @@ export function FarkleRules() {
               </li>
               <li>
                 <Trans>
-                  <b>Classica</b>: traguardo a {classic} punti; per entrare in gioco devi mettere in banca almeno {entry} punti in un solo turno.
+                  <b>Classica</b>: traguardo a {classic} punti; per entrare in gioco devi mettere in banca almeno{' '}
+                  {entry} punti in un solo turno.
                 </Trans>
               </li>
             </ul>

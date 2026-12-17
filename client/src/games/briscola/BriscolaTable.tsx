@@ -49,7 +49,17 @@ export function briscolaSides(view: BriscolaView, name: (id: PlayerId) => string
 }
 
 /** End of a hand of a "best of 3" match. */
-export function BriscolaMatchDialog({ view, name, you, onClose }: { view: BriscolaView; name: (id: PlayerId) => string; you?: PlayerId | null; onClose: () => void }) {
+export function BriscolaMatchDialog({
+  view,
+  name,
+  you,
+  onClose,
+}: {
+  view: BriscolaView;
+  name: (id: PlayerId) => string;
+  you?: PlayerId | null;
+  onClose: () => void;
+}) {
   return (
     <MatchDialog
       match={view.match!}
@@ -88,15 +98,38 @@ export function BriscolaTable({ view, name, you, canPlay: canMove, onPlay, handC
     const won = winners.some((i) => view.players[i] === you);
     // A "best of 3" match is won by whoever wins its last hand.
     status =
-      best < 0 ? t`Pareggio: 60 a 60!` :
-      view.match ? <>{won ? (n === 4 ? t`Avete vinto la partita al meglio di 3!` : t`Hai vinto la partita al meglio di 3!`) : n === 4 ? t`Vincono ${names} al meglio di 3!` : t`Vince ${ph({ name: names })} al meglio di 3!`} <PartyPopper size={20} /></> :
-      won ? <>{n === 4 ? t`Avete vinto!` : t`Hai vinto!`} <PartyPopper size={20} /></> :
-      <>{n === 4 ? t`Vincono ${names}!` : t`Vince ${ph({ name: names })}!`} <PartyPopper size={20} /></>;
+      best < 0 ? (
+        t`Pareggio: 60 a 60!`
+      ) : view.match ? (
+        <>
+          {won
+            ? n === 4
+              ? t`Avete vinto la partita al meglio di 3!`
+              : t`Hai vinto la partita al meglio di 3!`
+            : n === 4
+              ? t`Vincono ${names} al meglio di 3!`
+              : t`Vince ${ph({ name: names })} al meglio di 3!`}{' '}
+          <PartyPopper size={20} />
+        </>
+      ) : won ? (
+        <>
+          {n === 4 ? t`Avete vinto!` : t`Hai vinto!`} <PartyPopper size={20} />
+        </>
+      ) : (
+        <>
+          {n === 4 ? t`Vincono ${names}!` : t`Vince ${ph({ name: names })}!`} <PartyPopper size={20} />
+        </>
+      );
   } else if (held && winner !== undefined) {
     status = view.players[winner] === you ? t`Prendi tu` : t`${ph({ name: name(view.players[winner]) })} prende`;
   } else {
     const p = view.players[view.turn];
-    status = p === you ? t`Tocca a te` : canPlay ? t`${ph({ name: name(p) })}: gioca una carta` : t`Tocca a ${ph({ name: name(p) })}…`;
+    status =
+      p === you
+        ? t`Tocca a te`
+        : canPlay
+          ? t`${ph({ name: name(p) })}: gioca una carta`
+          : t`Tocca a ${ph({ name: name(p) })}…`;
   }
 
   const teamName = (team: number) => {
@@ -116,7 +149,11 @@ export function BriscolaTable({ view, name, you, canPlay: canMove, onPlay, handC
     >
       <div className="bc-players">
         {view.players.map((id, i) => (
-          <span key={id} className={i === view.turn && current ? 'active' : ''} style={{ ['--c' as string]: teamColor(i) }}>
+          <span
+            key={id}
+            className={i === view.turn && current ? 'active' : ''}
+            style={{ ['--c' as string]: teamColor(i) }}
+          >
             {who(i)}
             {id === you && name(id) !== t`Tu` && <small>{t`(tu)`}</small>}
             <small className="with-icon" title={t`Carte prese`}>
@@ -203,7 +240,9 @@ export function BriscolaTable({ view, name, you, canPlay: canMove, onPlay, handC
           <p className="hint">{t`Asso 11, Tre 10, Re 4, Cavallo 3, Fante 2. Vince chi supera 60.`}</p>
         </div>
       ) : handCover ? (
-        <div className="bc-hand cover" data-spot={mySpot}>{handCover}</div>
+        <div className="bc-hand cover" data-spot={mySpot}>
+          {handCover}
+        </div>
       ) : view.hand ? (
         <div className="bc-hand" aria-label={t`La tua mano`} data-spot={mySpot} data-zone="hand">
           {view.hand.map((c) => (

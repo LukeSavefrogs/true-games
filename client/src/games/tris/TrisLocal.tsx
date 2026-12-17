@@ -13,7 +13,11 @@ import { MarkIcon, markColor, TrisBoard } from './TrisBoard';
 
 const DIFFICULTY = { facile: 0.4, media: 0.15, impossibile: 0 } as const;
 type Difficulty = keyof typeof DIFFICULTY;
-const DIFFICULTY_NAMES: Record<Difficulty, MessageDescriptor> = { facile: msg`Facile`, media: msg`Media`, impossibile: msg`Impossibile` };
+const DIFFICULTY_NAMES: Record<Difficulty, MessageDescriptor> = {
+  facile: msg`Facile`,
+  media: msg`Media`,
+  impossibile: msg`Impossibile`,
+};
 
 export function TrisLocal({ mode }: { mode: LocalMode }) {
   const vsCpu = mode === 'cpu';
@@ -62,13 +66,24 @@ export function TrisLocal({ mode }: { mode: LocalMode }) {
   }
 
   const markOf = (id: PlayerId) => <MarkIcon mark={state.players.indexOf(id) as Mark} size={16} />;
-  const status: ReactNode = result
-    ? result.winners.length
-      ? <>{vsCpu && result.winners[0] === 'tu' ? t`Hai vinto!` : t`Vince ${ph({ name: names[result.winners[0]] })}!`} <PartyPopper size={20} /></>
-      : t`Pareggio!`
-    : current === 'tu'
-      ? <>{t`Tocca a te`} {markOf('tu')}</>
-      : <>{t`Turno di ${ph({ name: names[current!] })}`} {markOf(current!)}</>;
+  const status: ReactNode = result ? (
+    result.winners.length ? (
+      <>
+        {vsCpu && result.winners[0] === 'tu' ? t`Hai vinto!` : t`Vince ${ph({ name: names[result.winners[0]] })}!`}{' '}
+        <PartyPopper size={20} />
+      </>
+    ) : (
+      t`Pareggio!`
+    )
+  ) : current === 'tu' ? (
+    <>
+      {t`Tocca a te`} {markOf('tu')}
+    </>
+  ) : (
+    <>
+      {t`Turno di ${ph({ name: names[current!] })}`} {markOf(current!)}
+    </>
+  );
 
   return (
     <div className="game-area">
@@ -87,7 +102,9 @@ export function TrisLocal({ mode }: { mode: LocalMode }) {
             {names[id]} {markOf(id)}: <b>{score[id] ?? 0}</b>
           </span>
         ))}
-        <span>{t`Pari`}: <b>{score.pari ?? 0}</b></span>
+        <span>
+          {t`Pari`}: <b>{score.pari ?? 0}</b>
+        </span>
       </div>
       <p className={`status with-icon ${result ? 'done' : ''}`}>{status}</p>
       <TrisBoard
@@ -104,7 +121,9 @@ export function TrisLocal({ mode }: { mode: LocalMode }) {
         color={(id) => markColor(state.players.indexOf(id))}
         icon={(id) => <MarkIcon mark={state.players.indexOf(id) as Mark} size={44} />}
       />
-      {result && <LocalEnd result={result} name={(id) => names[id]} you={vsCpu ? 'tu' : undefined} onRematch={rematch} />}
+      {result && (
+        <LocalEnd result={result} name={(id) => names[id]} you={vsCpu ? 'tu' : undefined} onRematch={rematch} />
+      )}
       {vsCpu && <p className="hint">{t`Le partite contro la CPU non assegnano punti in classifica.`}</p>}
     </div>
   );

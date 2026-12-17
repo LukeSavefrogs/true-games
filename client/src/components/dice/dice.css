@@ -2,29 +2,71 @@
  * The dice of every game (Ludo, Farkle, 5 Dice, Gioco dell'Oca).
  * Size: --die-size (or --die-small-size for .small) on the die or any parent.
  */
-:root { --die-auto: 58px; }
-@media (max-width: 480px) { :root { --die-auto: 50px; } }
-@media (max-width: 360px) { :root { --die-auto: 44px; } }
+:root {
+  --die-auto: 58px;
+}
+@media (max-width: 480px) {
+  :root {
+    --die-auto: 50px;
+  }
+}
+@media (max-width: 360px) {
+  :root {
+    --die-auto: 44px;
+  }
+}
 
 /* Ivory with dark pips, in both themes. */
 .die {
   --s: var(--die-size, var(--die-auto));
   --die-edge: #d8ccb4;
-  display: inline-grid; flex: none; width: var(--s); height: var(--s); padding: calc(var(--s) * 0.16); box-sizing: border-box;
-  grid-template: repeat(3, 1fr) / repeat(3, 1fr); place-items: center; border-radius: calc(var(--s) * 0.22);
+  display: inline-grid;
+  flex: none;
+  width: var(--s);
+  height: var(--s);
+  padding: calc(var(--s) * 0.16);
+  box-sizing: border-box;
+  grid-template: repeat(3, 1fr) / repeat(3, 1fr);
+  place-items: center;
+  border-radius: calc(var(--s) * 0.22);
   background: radial-gradient(circle at 30% 25%, #fff, #fbf6ea 60%, #efe6d2);
-  border: 1.5px solid var(--die-edge); box-shadow: 0 3px 0 var(--die-edge), 0 4px 8px rgb(45 40 67 / 0.18);
+  border: 1.5px solid var(--die-edge);
+  box-shadow:
+    0 3px 0 var(--die-edge),
+    0 4px 8px rgb(45 40 67 / 0.18);
 }
-.die > span { width: 72%; height: 72%; border-radius: 50%; }
-.die > .pip { background: #2d2843; }
-.die.small { --s: var(--die-small-size, 22px); padding: calc(var(--s) * 0.12); border-width: 1px; box-shadow: 0 1px 0 var(--die-edge); }
+.die > span {
+  width: 72%;
+  height: 72%;
+  border-radius: 50%;
+}
+.die > .pip {
+  background: #2d2843;
+}
+.die.small {
+  --s: var(--die-small-size, 22px);
+  padding: calc(var(--s) * 0.12);
+  border-width: 1px;
+  box-shadow: 0 1px 0 var(--die-edge);
+}
 /* Edge in the player's color: who rolled. */
-.die.tinted { --die-edge: color-mix(in srgb, var(--c) 70%, #c9ab80); border-width: 2.5px; }
-.die.rolling { animation: die-tumble 0.65s ease-out; }
+.die.tinted {
+  --die-edge: color-mix(in srgb, var(--c) 70%, #c9ab80);
+  border-width: 2.5px;
+}
+.die.rolling {
+  animation: die-tumble 0.65s ease-out;
+}
 @keyframes die-tumble {
-  0% { transform: translateY(-14px) rotate(-30deg) scale(0.9); }
-  50% { transform: translateY(4px) rotate(200deg) scale(1.08); }
-  100% { transform: translateY(0) rotate(360deg) scale(1); }
+  0% {
+    transform: translateY(-14px) rotate(-30deg) scale(0.9);
+  }
+  50% {
+    transform: translateY(4px) rotate(200deg) scale(1.08);
+  }
+  100% {
+    transform: translateY(0) rotate(360deg) scale(1);
+  }
 }
 
 /*
@@ -32,31 +74,85 @@
  * Ready: tinted, glowing and wiggling. Someone else's turn (.waiting): faded.
  * Before the first roll (.idle): faded pips. Color: --dice-c, or the turn color.
  */
-.dice-roll { --dice-color: var(--dice-c, var(--turn-color, var(--accent))); transition: background 0.2s; }
-.dice-roll:disabled { cursor: default; opacity: 1; }
+.dice-roll {
+  --dice-color: var(--dice-c, var(--turn-color, var(--accent)));
+  transition: background 0.2s;
+}
+.dice-roll:disabled {
+  cursor: default;
+  opacity: 1;
+}
 .dice-roll.ready {
-  cursor: pointer; background: color-mix(in srgb, var(--dice-color) 16%, var(--dice-bg, transparent));
+  cursor: pointer;
+  background: color-mix(in srgb, var(--dice-color) 16%, var(--dice-bg, transparent));
   animation: dice-glow 1.4s ease-out infinite;
 }
-.dice-roll.ready .die { animation: dice-wiggle 1.4s ease-in-out infinite; }
-.dice-roll.ready .die:nth-child(even of .die) { animation-delay: 0.12s; }
-.dice-roll .die { transition: opacity 0.2s, filter 0.2s; }
-.dice-roll.waiting .die { opacity: 0.5; filter: saturate(0.6); }
-.dice-roll.idle .pip { opacity: 0.25; }
+.dice-roll.ready .die {
+  animation: dice-wiggle 1.4s ease-in-out infinite;
+}
+.dice-roll.ready .die:nth-child(even of .die) {
+  animation-delay: 0.12s;
+}
+.dice-roll .die {
+  transition:
+    opacity 0.2s,
+    filter 0.2s;
+}
+.dice-roll.waiting .die {
+  opacity: 0.5;
+  filter: saturate(0.6);
+}
+.dice-roll.idle .pip {
+  opacity: 0.25;
+}
 /* Two dice thrown on the table (Gioco dell'Oca). */
-.dice-roll.tilted .die { rotate: -7deg; }
-.dice-roll.tilted .die + .die { rotate: 6deg; }
-@keyframes dice-wiggle { 0%, 80%, 100% { transform: rotate(0); } 85% { transform: rotate(-8deg); } 92% { transform: rotate(8deg); } }
+.dice-roll.tilted .die {
+  rotate: -7deg;
+}
+.dice-roll.tilted .die + .die {
+  rotate: 6deg;
+}
+@keyframes dice-wiggle {
+  0%,
+  80%,
+  100% {
+    transform: rotate(0);
+  }
+  85% {
+    transform: rotate(-8deg);
+  }
+  92% {
+    transform: rotate(8deg);
+  }
+}
 @keyframes dice-glow {
-  0% { box-shadow: 0 0 0 0 color-mix(in srgb, var(--dice-color) 50%, transparent); }
-  70%, 100% { box-shadow: 0 0 0 12px transparent; }
+  0% {
+    box-shadow: 0 0 0 0 color-mix(in srgb, var(--dice-color) 50%, transparent);
+  }
+  70%,
+  100% {
+    box-shadow: 0 0 0 12px transparent;
+  }
 }
 
 /* "Tap the dice to roll them", under the dice; its room is kept so nothing moves. */
-.dice-hint { margin: 0; font-size: 0.9rem; font-weight: 700; color: var(--text); }
-.dice-hint.off { visibility: hidden; }
+.dice-hint {
+  margin: 0;
+  font-size: 0.9rem;
+  font-weight: 700;
+  color: var(--text);
+}
+.dice-hint.off {
+  visibility: hidden;
+}
 
 @media (prefers-reduced-motion: reduce) {
-  .die.rolling, .dice-roll.ready .die { animation: none; }
-  .dice-roll.ready { animation: none; box-shadow: 0 0 0 4px color-mix(in srgb, var(--dice-color) 45%, transparent); }
+  .die.rolling,
+  .dice-roll.ready .die {
+    animation: none;
+  }
+  .dice-roll.ready {
+    animation: none;
+    box-shadow: 0 0 0 4px color-mix(in srgb, var(--dice-color) 45%, transparent);
+  }
 }

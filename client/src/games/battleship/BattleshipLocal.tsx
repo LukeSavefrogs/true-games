@@ -70,7 +70,15 @@ function start(players: PlayerId[], options: GameOptions): BattleshipState {
   return battleship.applyMove(s, { place: battleshipRandomPlacements(s.land) }, 'cpu');
 }
 
-function BattleshipGame({ options, level, onChange }: { options: GameOptions; level: BattleshipLevel; onChange: () => void }) {
+function BattleshipGame({
+  options,
+  level,
+  onChange,
+}: {
+  options: GameOptions;
+  level: BattleshipLevel;
+  onChange: () => void;
+}) {
   // Leaving the page now loses the game: LocalPage asks first.
   const names: Record<PlayerId, string> = { tu: t`Tu`, cpu: 'CPU' };
   const [round, setRound] = useSaved('round', 0);
@@ -138,9 +146,7 @@ function BattleshipGame({ options, level, onChange }: { options: GameOptions; le
         }
       />
       {result && <LocalEnd result={result} name={(id) => names[id]} you="tu" onRematch={rematch} />}
-      <SetupButton onClick={onChange}>
-        {t`Cambia opzioni`}
-      </SetupButton>
+      <SetupButton onClick={onChange}>{t`Cambia opzioni`}</SetupButton>
       <p className="hint">{t`Le partite contro il computer non assegnano punti in classifica.`}</p>
     </div>
   );

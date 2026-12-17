@@ -8,7 +8,13 @@ export function FiveDiceOnline({ room, me, sendMove }: OnlineGameProps) {
   if (!view) return null;
   return (
     <div className="game-area">
-      <FiveDiceTable view={view} players={room.players} you={me} onMove={(m: FiveDiceMove) => sendMove(m)} Rules={FiveDiceRules} />
+      <FiveDiceTable
+        view={view}
+        players={room.players}
+        you={me}
+        onMove={(m: FiveDiceMove) => sendMove(m)}
+        Rules={FiveDiceRules}
+      />
     </div>
   );
 }

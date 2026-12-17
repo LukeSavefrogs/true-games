@@ -9,7 +9,15 @@ export function MemoryOnline({ room, me, sendMove }: OnlineGameProps) {
   const mine = me !== null && view.players[view.turn] === me && view.winners === null;
   return (
     <div className="game-area">
-      <MemoryTable view={view} name={name} you={me} tagYou canPlay={mine} onPlay={(cell) => sendMove({ cell })} tick={view} />
+      <MemoryTable
+        view={view}
+        name={name}
+        you={me}
+        tagYou
+        canPlay={mine}
+        onPlay={(cell) => sendMove({ cell })}
+        tick={view}
+      />
     </div>
   );
 }

@@ -296,12 +296,19 @@ export function solFinish(board: SolBoard): SolBoard {
 
 /** Where a double tap sends the cards from `from`: their foundation, else the first column they fit, else null. */
 export function solAutoTarget(b: SolBoard, from: SolPile, count: number): SolPile | null {
-  if (count === 1 && foundationIndex(from) === null && solCanMove(b, from, 'f', 1)) return `f${solSuit(taken(b, from, 1)![0])}`;
+  if (count === 1 && foundationIndex(from) === null && solCanMove(b, from, 'f', 1))
+    return `f${solSuit(taken(b, from, 1)![0])}`;
   const fromCol = tableauIndex(from);
   for (let col = 0; col < SOL_COLUMNS; col++) {
     if (col === fromCol) continue;
     // A king alone at the bottom of its column gains nothing in an empty one.
-    if (fromCol !== null && b.tableau[col].up.length === 0 && b.tableau[fromCol].down.length === 0 && count === b.tableau[fromCol].up.length) continue;
+    if (
+      fromCol !== null &&
+      b.tableau[col].up.length === 0 &&
+      b.tableau[fromCol].down.length === 0 &&
+      count === b.tableau[fromCol].up.length
+    )
+      continue;
     if (solCanMove(b, from, `t${col}`, count)) return `t${col}`;
   }
   return null;
@@ -373,7 +380,9 @@ function solCpuCandidates(b: SolBoard, level: SolCpuLevel): SolMove[] {
   // 1. To the foundations, first the cards that uncover a face-down one.
   const toFoundation = cols
     .filter(({ i }) => solCanMove(b, `t${i}`, 'f', 1))
-    .sort((x, y) => Number(y.c.up.length === 1 && y.c.down.length > 0) - Number(x.c.up.length === 1 && x.c.down.length > 0));
+    .sort(
+      (x, y) => Number(y.c.up.length === 1 && y.c.down.length > 0) - Number(x.c.up.length === 1 && x.c.down.length > 0),
+    );
   out.push(...toFoundation.map(({ i }) => move(`t${i}`, 'f', 1)));
   if (solCanMove(b, 'w', 'f', 1)) out.push(move('w', 'f', 1));
   // 2. A whole face-up run that uncovers a card (or frees a column for a king).
@@ -469,7 +478,8 @@ export function solCheckMove(p: SolPlayer, raw: unknown): MoveCheck<SolMove> {
     case 'draw':
       return solCanDraw(b) ? { ok: true, move: { type: 'draw' } } : fail(msg('Il mazzo è vuoto'));
     case 'move': {
-      if (!isPile(m.from, false) || !isPile(m.to, true) || typeof m.count !== 'number') return fail(msg('Mossa non valida'));
+      if (!isPile(m.from, false) || !isPile(m.to, true) || typeof m.count !== 'number')
+        return fail(msg('Mossa non valida'));
       if (!solCanMove(b, m.from, m.to, m.count)) return fail(msg('Mossa non valida'));
       return { ok: true, move: { type: 'move', from: m.from, to: m.to, count: m.count } };
     }
@@ -498,7 +508,11 @@ export function solApply(p: SolPlayer, move: SolMove): SolPlayer {
     }
     default: {
       const next =
-        move.type === 'draw' ? solDrawCards(b) : move.type === 'finish' ? solFinish(b) : solMoveCards(b, move.from, move.to, move.count);
+        move.type === 'draw'
+          ? solDrawCards(b)
+          : move.type === 'finish'
+            ? solFinish(b)
+            : solMoveCards(b, move.from, move.to, move.count);
       return { board: next, undo: [...p.undo, b].slice(-SOL_UNDO_LIMIT), stuck: false };
     }
   }
@@ -546,7 +560,12 @@ export const solitaire: TurnBasedGame<SolitaireState, SolMove> = {
 };
 
 /** A new race: the same deal for both players. `rng` shuffles (tests pass a seeded one). */
-export function solitaireSetup(players: PlayerId[], options?: GameOptions, now = Date.now(), rng: Rng = Math.random): SolitaireState {
+export function solitaireSetup(
+  players: PlayerId[],
+  options?: GameOptions,
+  now = Date.now(),
+  rng: Rng = Math.random,
+): SolitaireState {
   const draw: SolDraw = options?.draw === '3' ? 3 : 1;
   const minutes = SOL_TIMED_MINUTES.find((m) => String(m) === options?.time) ?? (options?.time === 'free' ? null : 5);
   const deal = solDeal(solShuffle(rng), draw);
@@ -648,7 +667,10 @@ export function solSoloSetup(draw: SolDraw, rng: Rng = Math.random): SolSoloStat
 }
 
 /** Checks and plays a move of the single player. */
-export function solSoloMove(s: SolSoloState, raw: unknown): { ok: true; state: SolSoloState } | { ok: false; error: string } {
+export function solSoloMove(
+  s: SolSoloState,
+  raw: unknown,
+): { ok: true; state: SolSoloState } | { ok: false; error: string } {
   if (s.over !== null) return { ok: false, error: msg('La partita è finita') };
   const check = solCheckMove(s.player, raw);
   if (!check.ok) return check;

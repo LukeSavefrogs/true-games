@@ -17,8 +17,9 @@ export function SolitaireRules() {
       goal={
         <p>
           <Trans>
-            Una sfida a <b>Solitario</b> (Klondike) in due: ricevete <b>lo stesso identico mazzo</b>, mescolato allo stesso
-            modo, e giocate in contemporanea, ognuno sul proprio tavolo. Vince chi è più bravo, non chi è più fortunato.
+            Una sfida a <b>Solitario</b> (Klondike) in due: ricevete <b>lo stesso identico mazzo</b>, mescolato allo
+            stesso modo, e giocate in contemporanea, ognuno sul proprio tavolo. Vince chi è più bravo, non chi è più
+            fortunato.
           </Trans>
         </p>
       }
@@ -27,15 +28,15 @@ export function SolitaireRules() {
           <p>
             <Trans>
               Sul tavolo ci sono <b>7 colonne</b>: nella prima 1 carta, nell'ultima 7, e solo quella in cima è scoperta.
-              In alto ci sono il <b>mazzo</b>, gli <b>scarti</b> e le <b>4 scale</b>, una per seme, da costruire dall'Asso
-              al Re.
+              In alto ci sono il <b>mazzo</b>, gli <b>scarti</b> e le <b>4 scale</b>, una per seme, da costruire
+              dall'Asso al Re.
             </Trans>
           </p>
           <ul>
             <li>
               <Trans>
-                Nelle colonne le carte si impilano <b>in ordine decrescente</b> e <b>a colori alterni</b> (rosso su nero,
-                nero su rosso). Puoi spostare anche una fila intera di carte scoperte.
+                Nelle colonne le carte si impilano <b>in ordine decrescente</b> e <b>a colori alterni</b> (rosso su
+                nero, nero su rosso). Puoi spostare anche una fila intera di carte scoperte.
               </Trans>
             </li>
             <li>
@@ -44,17 +45,15 @@ export function SolitaireRules() {
               </Trans>
             </li>
             <li>
-              <Trans>
-                Quando sposti l'ultima carta scoperta di una colonna, quella coperta sotto si gira.
-              </Trans>
+              <Trans>Quando sposti l'ultima carta scoperta di una colonna, quella coperta sotto si gira.</Trans>
             </li>
             <li>
-              <Trans>
-                Tocca il mazzo per pescare. Quando finisce, toccalo ancora per rigirare gli scarti.
-              </Trans>
+              <Trans>Tocca il mazzo per pescare. Quando finisce, toccalo ancora per rigirare gli scarti.</Trans>
             </li>
           </ul>
-          <RulesExample caption={t`Il 6 di fiori va sul 7 di cuori: nero su rosso, uno in meno. Le scale invece salgono per seme: Asso, 2, 3…`}>
+          <RulesExample
+            caption={t`Il 6 di fiori va sul 7 di cuori: nero su rosso, uno in meno. Le scale invece salgono per seme: Asso, 2, 3…`}
+          >
             <span className="sol-rules-col">
               <CardBack style={{ '--y': 0 } as CSSProperties} />
               <CardFace card={card(7, 0)} style={{ '--y': 0.18 } as CSSProperties} />
@@ -72,13 +71,14 @@ export function SolitaireRules() {
           <ul>
             <li>
               <Trans>
-                <b>Trascina</b> le carte dove vuoi metterle, oppure toccane una e poi tocca la colonna o la scala di arrivo.
+                <b>Trascina</b> le carte dove vuoi metterle, oppure toccane una e poi tocca la colonna o la scala di
+                arrivo.
               </Trans>
             </li>
             <li>
               <Trans>
-                Con un <b>doppio tocco</b> (o doppio clic) una carta va da sola sulla sua scala, o se non può nella prima
-                colonna dove sta.
+                Con un <b>doppio tocco</b> (o doppio clic) una carta va da sola sulla sua scala, o se non può nella
+                prima colonna dove sta.
               </Trans>
             </li>
             <li>
@@ -88,8 +88,8 @@ export function SolitaireRules() {
             </li>
             <li>
               <Trans>
-                <b>Completamento automatico</b> compare quando tutte le carte del tavolo sono scoperte (pescando 3 carte, anche
-                il mazzo deve essere finito): chiude le scale in un colpo.
+                <b>Completamento automatico</b> compare quando tutte le carte del tavolo sono scoperte (pescando 3
+                carte, anche il mazzo deve essere finito): chiude le scale in un colpo.
               </Trans>
             </li>
           </ul>
@@ -128,29 +128,27 @@ export function SolitaireRules() {
       win={
         <>
           <p>
-            <Trans>
-              Chi completa per primo tutte e 4 le scale vince subito, in qualunque modalità.
-            </Trans>
+            <Trans>Chi completa per primo tutte e 4 le scale vince subito, in qualunque modalità.</Trans>
           </p>
           <ul>
             <li>
               <Trans>
-                <b>Sfida a tempo</b>: allo scadere vince il punteggio più alto (a parità, chi ha più carte sulle scale). Con
-                tutto uguale è pareggio.
+                <b>Sfida a tempo</b>: allo scadere vince il punteggio più alto (a parità, chi ha più carte sulle scale).
+                Con tutto uguale è pareggio.
               </Trans>
             </li>
             <li>
               <Trans>
-                <b>Tempo libero</b>: se non trovi più mosse premi «Non ho più mosse» (vale solo se davvero non ce ne sono più). L'avversario ha ancora {grace} minuti
-                per completare le scale; poi, o se anche l'avversario si ferma, vince chi ha più carte sulle scale (a parità, il
-                punteggio più alto).
+                <b>Tempo libero</b>: se non trovi più mosse premi «Non ho più mosse» (vale solo se davvero non ce ne
+                sono più). L'avversario ha ancora {grace} minuti per completare le scale; poi, o se anche l'avversario
+                si ferma, vince chi ha più carte sulle scale (a parità, il punteggio più alto).
               </Trans>
             </li>
           </ul>
           <p>
             <Trans>
-              <b>Da solo</b>: un solitario classico, senza limiti di tempo, pescando 1 o 3 carte. Vinci completando le 4 scale; se ti
-              blocchi puoi abbandonare. Puoi lasciare la partita e riprenderla più tardi.
+              <b>Da solo</b>: un solitario classico, senza limiti di tempo, pescando 1 o 3 carte. Vinci completando le 4
+              scale; se ti blocchi puoi abbandonare. Puoi lasciare la partita e riprenderla più tardi.
             </Trans>
           </p>
           <p>{t`Le partite online assegnano i punti in classifica. Quelle contro il computer sono solo allenamento, quelle da solo contano per le missioni in singolo.`}</p>

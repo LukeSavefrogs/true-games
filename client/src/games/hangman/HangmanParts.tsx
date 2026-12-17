@@ -6,7 +6,15 @@ import { layoutRows, setKeyboardLayout, useKeyboardLayout, type KeyboardLayout }
 type Cell = { ch: string | null; full: string | null };
 
 /** The word as dashes, with the letters found so far (null = hidden). */
-export function HangmanWord({ revealed, word, over = false }: { revealed: (string | null)[]; word?: string | null; over?: boolean }) {
+export function HangmanWord({
+  revealed,
+  word,
+  over = false,
+}: {
+  revealed: (string | null)[];
+  word?: string | null;
+  over?: boolean;
+}) {
   // Splits into words, so a word goes to the next line only when it cannot fit on one.
   const groups: Cell[][] = [[]];
   revealed.forEach((ch, i) => {
@@ -18,13 +26,20 @@ export function HangmanWord({ revealed, word, over = false }: { revealed: (strin
   const ref = useRef<HTMLDivElement>(null);
   const perLine = useSlotsPerLine(ref);
   return (
-    <div ref={ref} className="hm-word" style={{ '--letters': longest } as CSSProperties} aria-label={t`Parola da indovinare`}>
+    <div
+      ref={ref}
+      className="hm-word"
+      style={{ '--letters': longest } as CSSProperties}
+      aria-label={t`Parola da indovinare`}
+    >
       {groups.flatMap((g, i) =>
         splitLine(g, perLine).map((part, k, parts) => (
           <span key={`${i}-${k}`} className="hm-word-group">
             {part.map(({ ch, full }, j) =>
               ch !== null && hangmanLetter(ch) === null ? (
-                <span key={j} className="hm-sep">{ch}</span>
+                <span key={j} className="hm-sep">
+                  {ch}
+                </span>
               ) : (
                 <span key={j} className={`hm-slot ${ch === null && full ? (over ? 'missed' : 'hidden') : ''}`}>
                   {ch ?? full ?? ''}

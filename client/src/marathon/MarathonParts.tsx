@@ -114,10 +114,10 @@ export function MarathonDraft({
         {you
           ? t`Tocca a te scegliere un gioco.`
           : picker
-          ? canPick
-            ? t`Tocca a ${ph({ name: picker })} scegliere un gioco.`
-            : t`${ph({ name: picker })} sta scegliendo un gioco…`
-          : t`In attesa dell'avversario…`}{' '}
+            ? canPick
+              ? t`Tocca a ${ph({ name: picker })} scegliere un gioco.`
+              : t`${ph({ name: picker })} sta scegliendo un gioco…`
+            : t`In attesa dell'avversario…`}{' '}
         {plural(left, { one: 'Manca # gioco.', other: 'Mancano # giochi.' })}
       </p>
       <div className="marathon-pick-grid">
