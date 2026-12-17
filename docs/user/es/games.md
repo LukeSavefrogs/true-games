@@ -6,7 +6,7 @@ Toca **Explora nuestros juegos** para abrir el catálogo.
 
 - Toca la estrella de un juego para marcarlo como favorito: los favoritos siempre quedan arriba.
 - **Ordenar** cambia el orden de los demás juegos: más recientes, alfabético o los que más juegas.
-- Busca un juego por nombre. **Filtros** muestra solo los juegos para cierto número de jugadores o de una categoría (cartas, dados, estrategia, rompecabezas, arcade).
+- Busca un juego por nombre. **Filtros** muestra solo los juegos para cierto número de jugadores o de una categoría (cartas, tablero, dados, estrategia, rompecabezas, palabras, arcade, rápidos).
 
 Cada juego tiene sus **Reglas**, antes de la partida y durante ella.
 
