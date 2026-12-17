@@ -12,8 +12,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ### Added
 
 - **Catch the Mole**: a new arcade game. Tap the moles popping out of
-  the meadow, but not the bunny. Alone (60 seconds or Three lives), or
-  1 vs 1 online on one meadow or on the same device.
+  the meadow, but not the bunny. Alone (60 seconds or **Three lives**),
+  or 1 vs 1 online on one meadow or on the same device.
 
 - **Catalog**: games are grouped into categories (cards, board, dice,
   strategy, puzzles, words, arcade, quick), a game can be in more than
@@ -94,7 +94,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ### Changed
 
 - **Games on the device**: leaving a game in progress (the arrow, the
-  browser's back button or "Change opponents or rules") asks first, so
+  browser's back button or **Change opponents or rules**) asks first, so
   a game against the computer or on the same screen isn't lost by
   mistake.
 - **Small fixes around the site**: tab labels keep their own capitals
@@ -113,8 +113,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ### Fixed
 
 - **Leaderboard**: opened directly (link or reload), it no longer says
-  "Server unreachable" with the server up; if loading fails, a
-  "Try again" button reloads it.
+  "Server unreachable" with the server up; if loading fails, a **Try
+  again** button reloads it.
 - **Light theme**: with Chrome's "Dark theme" for websites on (Android),
   the dice and other light details no longer turn dark and unreadable:
   the app keeps the theme chosen in the menu.
@@ -138,15 +138,15 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 - **Error pages**: "page not found", a missing game, mode or room, and
   unexpected crashes now show a centered page with a drawing, a short
-  explanation and buttons to go back to the games, on phones and desktop.
-  A crash no longer blanks the whole app: the top bar stays and "Try
-  again" reloads just the page.
+  explanation and buttons to go back to the games, on phones and
+  desktop. A crash no longer blanks the whole app: the top bar stays and
+  **Try again** reloads just the page.
 
 ### Fixed
 
-- **Farkle**: the table keeps the same size whether you roll the dice
-  or choose them, so the page no longer jumps when the buttons appear.
-  "Roll again" and "Bank" now sit side by side and stay visible, off
+- **Farkle**: the table keeps the same size whether you roll the dice or
+  choose them, so the page no longer jumps when the buttons appear.
+  **Roll again** and **Bank** now sit side by side and stay visible, off
   when it isn't your choice.
 
 ## [0.4.0] - 2026-12-15
@@ -162,7 +162,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - **Sudoku 1 vs 1 online**: two players fill the same grid at the same
   time, each cell goes to whoever finds it first and whoever finds more
   wins; 5 mistakes each, and the game earns points like every online one.
-- **Password recovery**: "Forgot your password?" on the login page
+- **Password recovery**: **Forgot your password?** on the login page
   emails a link, valid for 30 minutes, to choose a new password.
 - **Email confirmation**: a welcome email at registration with a link to
   confirm the address; the profile shows whether it's confirmed.
@@ -180,9 +180,9 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 - **Snake**: a record for each speed, shown before and during the game;
   the old single record counts as Classic's.
-- **Best of 3** in Briscola and Rubamazzo: before the game choose a single
-  hand or a match won by the first to win 2 hands (a tied hand doesn't
-  count).
+- **Best of 3**: in Briscola and Rubamazzo, before the game choose a
+  single hand or a match won by the first to win 2 hands (a tied hand
+  doesn't count).
 - **Ludo**: the die sits below the board, within thumb reach, and
   shows clearly when you can tap it to roll.
 - **Farkle**: the dice are tapped to roll, instead of a separate button.
@@ -209,7 +209,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   online or against the computer. Also playable alone, drawing 1 or 3
   cards, with its own missions.
 - **Snake skins**: ten skins for the snake, each unlocked by one of
-  Snake's own missions (no points), and picked from the new "Skin" button.
+  Snake's own missions (no points), and picked from the new **Skin**
+  button.
 - **Farkle**: new dice game for 2–4 players, online, on one device or
   against the computer: bank your points or roll again and risk a Farkle.
 - **Titles and frames**: unlocked at level milestones (5 to 5000), fancier
@@ -219,21 +220,21 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   by completing a box and a best time per level; the game in progress is
   saved.
 - **Sound**: effects for buttons, turns and every game's moves, plus
-  optional music. Set them in the profile's "Audio" section or mute them
-  from the top bar.
+  optional music. Set them in the profile's **Audio** section or mute
+  them from the top bar.
 - **Single-player missions**: for Snake, Sudoku and Solitaire Challenge,
   in a new profile tab, worth bonus points. Games played offline count
   once you're back online.
-- **App version**: shown next to "What's new" in the avatar menu and on
-  the "What's new" page.
+- **App version**: shown next to **What's new** in the avatar menu and
+  on the **What's new** page.
 
 ### Changed
 
 - **Server**: uses much less memory (about 85 MB instead of 220 MB).
 - **End of game**: the result shows over the table, without scrolling, and
   can be shrunk to look at the board.
-- **Friends**: they see you "In a game" also against the computer, alone
-  or on one device.
+- **Friends**: they see you **In a game** also against the computer,
+  alone or on one device.
 - **Deploys**: the app is updated only when a new release is published.
 - **Daily missions**: a new game enters them from the day after it goes
   live.
@@ -268,21 +269,21 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   by hand or at random, maps with islands, and optional extra shot on a
   hit and time limit.
 - **Change!**: a memory and bluff card game for 2–4 players, with card
-  powers, quick discard and "Change!" to close with the lowest total.
+  powers, quick discard and **Change!** to close with the lowest total.
 - **Line 4**: online, against the computer or two on one device,
   with bigger grids, a row-removal mode and timers.
 - **At a Glance**: online, against the computer or two on one device, with
   three grid sizes, six picture themes and an optional timer.
 - **Rock, Paper, Scissors**: online or against the computer, with Lizard
   & Spock, best of 3/5/7 and a timer.
-- **Scartino**: the new "Special finish" variant allows closing on a
+- **Scartino**: the new **Special finish** variant allows closing on a
   special card.
 - **Card games**: in Briscola, Scopa, Rubamazzo and Scartino cards move
   with an animation, and the next player waits a moment before moving.
 - **Game pages**: an illustrated cover and illustrated rules for every
   game.
-- **What's new**: a "Novità" page in the avatar menu, with this changelog
-  in your language.
+- **What's new**: a **Novità** page in the avatar menu, with this
+  changelog in your language.
 - **Game in progress**: a banner takes you back to it while you browse
   other pages.
 - **Link previews**: shared links show a card with the logo.
@@ -298,7 +299,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   profile, friends, language and theme.
 - **Buttons**: they react to hover, press and keyboard focus.
 - **Welcome screen**: laid out on separate lines, with a highlighted
-  "Sfoglia i nostri giochi" button.
+  **Sfoglia i nostri giochi** button.
 - **Profile**: Missions and Avatar sections can be folded, and avatars
   show how they were unlocked.
 - **"Tocca a te"**: appears only after 5 seconds of inactivity on your
@@ -368,14 +369,3 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - **Scopa**: its cards no longer use Scartino's card styles.
 - **Rubamazzo**: the layout no longer jumps when the hand or table
   empties.
-
-[unreleased]: https://github.com/LukeSavefrogs/true-games/compare/v0.7.1...HEAD
-[0.7.1]: https://github.com/LukeSavefrogs/true-games/compare/v0.7.0...v0.7.1
-[0.7.0]: https://github.com/LukeSavefrogs/true-games/compare/v0.6.0...v0.7.0
-[0.6.0]: https://github.com/LukeSavefrogs/true-games/compare/v0.5.0...v0.6.0
-[0.5.0]: https://github.com/LukeSavefrogs/true-games/compare/v0.4.1...v0.5.0
-[0.4.1]: https://github.com/LukeSavefrogs/true-games/compare/v0.4.0...v0.4.1
-[0.4.0]: https://github.com/LukeSavefrogs/true-games/compare/v0.3.0...v0.4.0
-[0.3.0]: https://github.com/LukeSavefrogs/true-games/compare/v0.2.0...v0.3.0
-[0.2.0]: https://github.com/LukeSavefrogs/true-games/compare/v0.1.0...v0.2.0
-[0.1.0]: https://github.com/LukeSavefrogs/true-games/releases/tag/v0.1.0
