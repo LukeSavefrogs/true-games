@@ -389,7 +389,7 @@ export function KabooTable({ view: v, name, canAct, you, onMove, tick }: Props) 
         </p>
       )}
 
-      <p className={`status with-icon ${v.phase === 'over' ? 'done' : ''}`}>
+      <p className={`status with-icon kb-status ${v.phase === 'over' ? 'done' : ''}`}>
         {status}
         {left !== null && v.phase !== 'over' && (
           <span
@@ -464,12 +464,11 @@ export function KabooTable({ view: v, name, canAct, you, onMove, tick }: Props) 
       </div>
 
       <p className="kb-note with-icon">{note}</p>
-      {snapHint && (
-        <p className="hint kb-snap-hint">
-          <Zap size={15} />{' '}
-          {t`Scarto rapido: tocca una tua carta uguale a quella in cima agli scarti (se sbagli, peschi una carta)`}
-        </p>
-      )}
+      {/* Always there, so the page doesn't change height when it comes and goes. */}
+      <p className={`hint kb-snap-hint ${snapHint ? '' : 'off'}`} aria-hidden={!snapHint}>
+        <Zap size={15} />{' '}
+        {t`Scarto rapido: tocca una tua carta uguale a quella in cima agli scarti (se sbagli, peschi una carta)`}
+      </p>
 
       <div className="kb-actions">
         {idle && v.caller === null && (

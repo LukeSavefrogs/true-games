@@ -247,8 +247,10 @@ button.kb-slot.picked {
 }
 
 .kb-center {
-  display: flex;
-  align-items: flex-end;
+  /* Fixed columns: a label changing (e.g. "In mano a te") doesn't move the piles. */
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 5.5rem));
+  align-items: end;
   justify-content: center;
   gap: 1rem;
   --card-w: 60px;
@@ -284,8 +286,18 @@ button.kb-slot.picked {
   transform: rotate(4deg);
 }
 .kb-label {
+  max-width: 100%;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
   font-size: 0.78rem;
   color: var(--muted);
+}
+/* Room for two lines, so the table doesn't move when the text gets longer. */
+.kb-status {
+  min-height: 2lh;
+  justify-content: center;
+  text-align: center;
 }
 .kb-landed {
   animation: kb-land var(--card-land) ease-out;
@@ -295,7 +307,7 @@ button.kb-slot.picked {
 }
 
 .kb-note {
-  min-height: 1.3em;
+  min-height: 2lh;
   margin: 0;
   color: var(--muted);
   justify-content: center;
@@ -303,12 +315,17 @@ button.kb-slot.picked {
 }
 .kb-snap-hint {
   margin: 0;
+  min-height: 2lh;
   display: inline-flex;
   align-items: center;
   gap: 0.3rem;
   text-align: center;
 }
+.kb-snap-hint.off {
+  visibility: hidden;
+}
 .kb-actions {
+  min-height: 3rem;
   display: flex;
   flex-wrap: wrap;
   gap: 0.5rem;
