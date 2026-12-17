@@ -25,6 +25,7 @@ import { MuteButton } from '../../components/AudioSettings';
 import { EndScreen } from '../../components/EndScreen';
 import { tr } from '../../i18n';
 import { reportSolo } from '../../net/solo';
+import { SaveScope, useSaved } from '../saveLocal';
 import { BlocksBoard, BlocksPieceView } from './BlocksBoard';
 import './blocks.css';
 
@@ -86,9 +87,10 @@ function readBest(): Best {
 const newSeed = () => Math.floor(Math.random() * 2 ** 32);
 
 export function BlocksLocal() {
-  const [level, setLevel] = useState<BlocksLevel>('easy');
+  // A reload brings back the game in progress (see BlocksGame).
+  const [level, setLevel] = useSaved<BlocksLevel>('level', 'easy');
   const [controls, setControls] = useState<Controls>(readControls);
-  const [playing, setPlaying] = useState(false);
+  const [playing, setPlaying] = useSaved('playing', false);
   const [best, setBest] = useState(readBest);
 
   const changeControls = (c: Controls) => {
@@ -140,13 +142,15 @@ export function BlocksLocal() {
     );
   }
   return (
-    <BlocksGame
-      level={level}
-      record={best[level]}
-      controls={controls}
-      onFinish={finish}
-      onChange={() => setPlaying(false)}
-    />
+    <SaveScope name="game">
+      <BlocksGame
+        level={level}
+        record={best[level]}
+        controls={controls}
+        onFinish={finish}
+        onChange={() => setPlaying(false)}
+      />
+    </SaveScope>
   );
 }
 
@@ -182,31 +186,38 @@ function withPiece(s: BlocksState): BlocksState {
 }
 
 function BlocksGame({ level, record, controls, onFinish, onChange }: GameProps) {
-  const [state, setState] = useState<BlocksState>(() => blocksSetup(level, newSeed()));
+  const [state, setState] = useSaved<BlocksState>('state', () => blocksSetup(level, newSeed()));
   const current = useRef(state);
   /** Full rows flashing, over the board as it was when the piece locked. */
   const [clearing, setClearing] = useState<{ shown: BlocksState; rows: number[] } | null>(null);
   const clearingRef = useRef(false);
-  const [paused, setPaused] = useState(false);
+  // A game brought back by a reload (pieces already played) waits paused, for the player to be ready.
+  const [paused, setPaused] = useState(() => state.pieces > 0 && !state.over);
   const pausedRef = useRef(paused);
   pausedRef.current = paused;
-  const [newRecord, setNewRecord] = useState(false);
+  const [newRecord, setNewRecord] = useSaved('newRecord', false);
 
   /** When the piece first rested on something, and how many moves restarted that wait. */
   const resting = useRef<{ since: number; resets: number } | null>(null);
   const clock = useRef<ReturnType<typeof setTimeout>>(undefined);
-  /** Active play time: the time counted so far, and since when it runs. */
-  const played = useRef(0);
-  const runningSince = useRef<number | null>(performance.now());
+  /** Active play time: the time counted so far (saved), and since when it runs. */
+  const [savedPlayed, setSavedPlayed] = useSaved('played', 0);
+  const played = useRef(savedPlayed);
+  const runningSince = useRef<number | null>(pausedRef.current ? null : performance.now());
+
+  const playedNow = () =>
+    played.current + (runningSince.current === null ? 0 : performance.now() - runningSince.current);
 
   const show = (next: BlocksState) => {
     current.current = next;
     setState(next);
+    setSavedPlayed(Math.round(playedNow()));
   };
 
   const stopTime = () => {
-    if (runningSince.current !== null) played.current += performance.now() - runningSince.current;
+    played.current = playedNow();
     runningSince.current = null;
+    setSavedPlayed(Math.round(played.current));
   };
 
   const end = (final: BlocksState) => {
@@ -302,9 +313,9 @@ function BlocksGame({ level, record, controls, onFinish, onChange }: GameProps) 
     if (!clearingRef.current) scheduleRef.current();
   };
 
-  // The clock starts with the game.
+  // The clock starts with the game (a game brought back waits for "Resume").
   useEffect(() => {
-    scheduleRef.current();
+    if (!pausedRef.current) scheduleRef.current();
     const onHide = () => document.hidden && pauseRef.current();
     document.addEventListener('visibilitychange', onHide);
     return () => {
@@ -378,12 +389,23 @@ function BlocksGame({ level, record, controls, onFinish, onChange }: GameProps) 
 
   const swipe = useSwipe(act, controls === 'swipe');
 
+  // A swipe down mustn't pull the page down to reload it (Chrome on phones).
+  useEffect(() => {
+    const root = document.documentElement;
+    const before = root.style.overscrollBehaviorY;
+    root.style.overscrollBehaviorY = 'none';
+    return () => {
+      root.style.overscrollBehaviorY = before;
+    };
+  }, []);
+
   function restart() {
     clearTimeout(clock.current);
     resting.current = null;
     clearingRef.current = false;
     setClearing(null);
     played.current = 0;
+    setSavedPlayed(0);
     runningSince.current = performance.now();
     pausedRef.current = false;
     setPaused(false);
@@ -396,7 +418,7 @@ function BlocksGame({ level, record, controls, onFinish, onChange }: GameProps) 
   function giveUp() {
     const s = current.current;
     if (s.pieces > 0) {
-      const seconds = Math.round(played.current / 1000);
+      const seconds = Math.round(playedNow() / 1000);
       reportSolo({ gameId: 'blocks', level, won: false, score: s.score, seconds });
       onFinish(level, s.score);
     }
