@@ -3113,3 +3113,9 @@ body:has(.reactions) .toasts {
     padding-inline: 0.3rem;
   }
 }
+/* Browsers without the `lh` unit: about two lines. */
+@supports not (height: 1lh) {
+  .status.steady {
+    min-height: 2.8em;
+  }
+}

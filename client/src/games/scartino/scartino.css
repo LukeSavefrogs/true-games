@@ -665,3 +665,9 @@ button.sc-card:disabled {
     animation: none;
   }
 }
+/* Browsers without the `lh` unit: about two lines. */
+@supports not (height: 1lh) {
+  .sc-note {
+    min-height: 2.8em;
+  }
+}
