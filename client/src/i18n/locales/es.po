@@ -9490,6 +9490,10 @@ msgid "Più giocati"
 msgstr "Más jugados"
 
 #: src/pages/Home.tsx
+msgid "Tavolo"
+msgstr "Tablero"
+
+#: src/pages/Home.tsx
 msgid "Dadi"
 msgstr "Dados"
 
@@ -9502,8 +9506,16 @@ msgid "Rompicapo"
 msgstr "Rompecabezas"
 
 #: src/pages/Home.tsx
+msgid "Parole"
+msgstr "Palabras"
+
+#: src/pages/Home.tsx
 msgid "Arcade"
 msgstr "Arcade"
+
+#: src/pages/Home.tsx
+msgid "Rapidi"
+msgstr "Rápidos"
 
 #: src/pages/Home.tsx
 msgid "A cosa giochiamo?"
