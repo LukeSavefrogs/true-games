@@ -9,6 +9,11 @@ y este proyecto sigue el [Versionado Semántico](https://semver.org/lang/es/spec
 
 ## [Unreleased]
 
+### Añadido
+
+- **Catálogo**: los juegos están divididos en categorías (cartas,
+  dados, estrategia, rompecabezas, arcade); elige una para ver solo sus juegos.
+
 ### Cambiado
 
 - **Ahorcado**: 100 palabras por categoría en cada idioma, en lugar de

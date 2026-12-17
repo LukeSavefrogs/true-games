@@ -7,6 +7,7 @@ Tap **Browse our games** to open the catalogue.
 - Tap the star on a game to make it a favorite: favorites always stay at the top.
 - **Sort** orders the other games: newest, alphabetical, or the ones you play most.
 - Search a game by name, or show only the games for a number of players.
+- Pick a category (cards, dice, strategy, puzzles, arcade) to see only those games.
 
 Every game has its **Rules**, before the game and during it.
 

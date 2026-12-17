@@ -9,6 +9,11 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Added
+
+- **Catalog**: games are grouped into categories (cards, dice,
+  strategy, puzzles, arcade); pick one to see only its games.
+
 ### Changed
 
 - **Hangman**: 100 words per category in every language, up from 48,
