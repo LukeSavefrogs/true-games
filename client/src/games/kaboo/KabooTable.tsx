@@ -278,9 +278,7 @@ export function KabooTable({ view: v, name, canAct, you, onMove, tick }: Props) 
   } else if (myTurn) {
     if (v.holding)
       status =
-        v.drawnFrom === 'deck'
-          ? t`Scambiala con una tua carta o scartala`
-          : t`Tocca una tua carta per sostituirla`;
+        v.drawnFrom === 'deck' ? t`Scambiala con una tua carta o scartala` : t`Tocca una tua carta per sostituirla`;
     else if (v.power === 'own') status = t`Potere: guarda una delle tue carte`;
     else if (v.power === 'other') status = t`Potere: guarda una carta di un avversario`;
     else if (v.power === 'look') status = t`Potere del Re nero: guarda una carta qualsiasi`;
