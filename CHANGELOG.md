@@ -9,6 +9,11 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Fixed
+
+- **Leaderboard**: long titles and names no longer push the table off
+  the screen on phones: level and title wrap under the name.
+
 ## [0.8.0] - 2026-12-17
 
 ### Added

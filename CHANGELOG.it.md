@@ -9,6 +9,11 @@ e questo progetto segue il [Versionamento Semantico](https://semver.org/lang/it/
 
 ## [Unreleased]
 
+### Corretto
+
+- **Classifica**: titoli e nomi lunghi non spingono più la tabella fuori
+  dallo schermo sul telefono: livello e titolo vanno sotto il nome.
+
 ## [0.8.0] - 2026-12-17
 
 ### Aggiunto
