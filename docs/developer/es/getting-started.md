@@ -21,7 +21,7 @@ La dirección `https://….trycloudflare.com` aparece en los logs del túnel y c
 ## Carpetas
 
 - `shared/`: reglas de los juegos, puntos, misiones. Lo usan el cliente y el servidor.
-- `server/`: Node y Socket.IO. Salas, partidas en línea, base de datos.
+- `server/`: Node y Socket.IO. Salas, partidas en línea, base de datos. Lo que envían los jugadores (formularios de la cuenta, mensajes socket) se comprueba con esquemas [Zod](https://zod.dev) en `server/src/schemas.ts`: añade uno para cada mensaje nuevo.
 - `client/`: la app React (Vite, instalable como PWA).
 - `docs/`: esta documentación.
 
