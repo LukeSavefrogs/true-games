@@ -73,6 +73,7 @@ const Rules2048 = lazyGame(() => import('./2048/Rules2048').then((m) => m.Rules2
 const LocalFifteen = lazyGame(() => import('./fifteen/LocalFifteen').then((m) => m.LocalFifteen));
 const RulesFifteen = lazyGame(() => import('./fifteen/RulesFifteen').then((m) => m.RulesFifteen));
 const LocalMole = lazyGame(() => import('./mole/LocalMole').then((m) => m.LocalMole));
+const MoleOnline = lazyGame(() => import('./mole/MoleOnline').then((m) => m.MoleOnline));
 const RulesMole = lazyGame(() => import('./mole/RulesMole').then((m) => m.RulesMole));
 const AirHockeyLocal = lazyGame(() => import('./airhockey/AirHockeyLocal').then((m) => m.AirHockeyLocal));
 const AirHockeyOnline = lazyGame(() => import('./airhockey/AirHockeyOnline').then((m) => m.AirHockeyOnline));
@@ -494,14 +495,14 @@ const games: Entry<GameUi>[] = [
   },
   {
     id: 'mole',
-    solo: true,
     name: msg`Acchiappa la talpa`,
     icon: Hammer,
     art: moleArt,
     tagline: msg`Colpisci le talpe che spuntano dalle buche, ma non il coniglio.`,
-    players: msg`1 giocatore`,
-    localModes: ['solo'],
+    players: msg`1 o 2 giocatori`,
+    localModes: ['solo', 'local'],
     Local: LocalMole,
+    Online: MoleOnline,
     Rules: RulesMole,
   },
   {
