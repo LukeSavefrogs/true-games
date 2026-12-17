@@ -15,7 +15,7 @@ Ogni gioco ha le sue **Regole**, prima della partita e durante.
 - **Online**: crea una stanza e condividi il link, oppure invita i tuoi amici. Le partite online danno punti.
 - **Contro il computer**: sul tuo dispositivo, al livello che scegli.
 - **Sullo stesso dispositivo**: due giocatori a turno su un solo schermo.
-- **Da solo**: giochi in singolo come Snake, Sudoku, 2048 e Gioco del 15.
+- **Da solo**: giochi in singolo come Snake, Sudoku, 2048, Gioco del 15 e Acchiappa la talpa.
 
 Può restare a metà una sola partita in singolo. Se inizi un'altra partita, l'app chiede prima conferma, poi chiude quella a metà come persa.
 

@@ -24,6 +24,7 @@ import { kaboo, kabooCpuMove, type KabooState } from './games/kaboo';
 import { forza4, forza4CpuMove, type Forza4State } from './games/forza4';
 import { ludo, ludoCpuMove, type LudoState } from './games/ludo';
 import { oca, ocaCpuMove, type OcaState } from './games/oca';
+import { mole, type MoleDuelState } from './games/mole';
 import { memory, memoryCpuMove, memoryView, type MemoryState } from './games/memory';
 import { rubamazzo, rubamazzoCpuMove, type RubamazzoState, type RubamazzoView } from './games/rubamazzo';
 import { scartino, scartinoCpuMove, scartinoView, type ScartinoState } from './games/scartino';
@@ -192,6 +193,13 @@ const cases = [
     players: [2, 3, 4],
     cpu: () => ocaCpuMove(),
   } satisfies Case<OcaState>,
+  {
+    // Nobody's turn: the duel runs on its deadlines (taps are in mole.test.ts) and ends in a draw.
+    game: mole,
+    players: [2],
+    options: [{ level: 'easy' }, { level: 'hard' }],
+    cpu: () => ({ hole: 0, id: null }),
+  } satisfies Case<MoleDuelState>,
 ] as Case<unknown>[];
 
 afterEach(() => {

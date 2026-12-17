@@ -11,6 +11,10 @@ e questo progetto segue il [Versionamento Semantico](https://semver.org/lang/it/
 
 ### Aggiunto
 
+- **Acchiappa la talpa**: un nuovo gioco arcade. Tocca le talpe che
+  spuntano dal prato, ma non il coniglio. Da soli (60 secondi o Tre
+  vite), oppure 1 contro 1 online su un prato o sullo stesso dispositivo.
+
 - **Catalogo**: i giochi sono divisi in categorie (carte, tavolo, dadi,
   strategia, rompicapo, parole, arcade, rapidi), anche più di una per
   gioco, mostrate anche nella sua pagina. I filtri per giocatori e

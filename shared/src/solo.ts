@@ -1,5 +1,6 @@
 import { G2048_GOAL, G2048_MAX_TILE } from './games/2048';
 import { FIFTEEN_MIN_DISTANCE } from './games/fifteen';
+import { MOLE_GAME_MS, MOLE_LEVELS, MOLE_MAX_POINTS_PER_SECOND } from './games/mole';
 import { SOL_CARDS, SOL_DRAWS } from './games/solitaire';
 import { SNAKE_COLS, SNAKE_MAX_ROWS, SNAKE_SPEEDS } from './games/snake';
 import { SUDOKU_LEVELS } from './games/sudoku';
@@ -23,7 +24,7 @@ export interface SoloResult {
   level: string | null;
   /** Won (e.g. a Sudoku solved); games that can't be won report false. */
   won: boolean;
-  /** Game-specific score: fruits eaten in Snake, cells found in Sudoku, cards on the foundations in Solitario, the biggest tile in 2048, the moves in the Gioco del 15. */
+  /** Game-specific score: fruits eaten in Snake, cells found in Sudoku, cards on the foundations in Solitario, the biggest tile in 2048, the moves in the Gioco del 15, the points in Acchiappa la talpa. */
   score: number;
   /** Active play time, without pauses. */
   seconds: number;
@@ -122,6 +123,17 @@ export const SOLO_RULES: Record<
     // shuffle's distance from solved, and some seconds even for the fastest.
     plausible: (r) =>
       r.score * 0.03 <= r.seconds + 1 && (!r.won || (r.score >= FIFTEEN_MIN_DISTANCE && r.seconds >= 5)),
+  },
+  mole: {
+    levels: MOLE_LEVELS,
+    // "Three lives" starts slow and speeds up: it's a mode apart, not a difficulty.
+    difficulty: ['easy', 'medium', 'hard'],
+    canWin: false,
+    record: 'score',
+    // Points come at a bounded pace, and a timed game lasts a minute.
+    plausible: (r) =>
+      r.score <= (r.seconds + 1) * MOLE_MAX_POINTS_PER_SECOND &&
+      (r.level === 'lives' || r.seconds <= MOLE_GAME_MS / 1000 + 2),
   },
 };
 

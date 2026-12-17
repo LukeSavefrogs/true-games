@@ -24,6 +24,7 @@ import {
   Grid2x2,
   Grid3x3,
   GripHorizontal,
+  Hammer,
   HandGrab,
   Layers,
   LayoutGrid,
@@ -52,6 +53,7 @@ import forza4Art from '../assets/games/forza4.webp';
 import hangmanArt from '../assets/games/hangman.webp';
 import kabooArt from '../assets/games/kaboo.webp';
 import ludoArt from '../assets/games/ludo.webp';
+import moleArt from '../assets/games/mole.webp';
 import memoryArt from '../assets/games/memory.webp';
 import ocaArt from '../assets/games/oca.webp';
 import rpsArt from '../assets/games/rps.webp';
@@ -70,6 +72,9 @@ const Local2048 = lazyGame(() => import('./2048/Local2048').then((m) => m.Local2
 const Rules2048 = lazyGame(() => import('./2048/Rules2048').then((m) => m.Rules2048));
 const LocalFifteen = lazyGame(() => import('./fifteen/LocalFifteen').then((m) => m.LocalFifteen));
 const RulesFifteen = lazyGame(() => import('./fifteen/RulesFifteen').then((m) => m.RulesFifteen));
+const LocalMole = lazyGame(() => import('./mole/LocalMole').then((m) => m.LocalMole));
+const MoleOnline = lazyGame(() => import('./mole/MoleOnline').then((m) => m.MoleOnline));
+const RulesMole = lazyGame(() => import('./mole/RulesMole').then((m) => m.RulesMole));
 const AirHockeyLocal = lazyGame(() => import('./airhockey/AirHockeyLocal').then((m) => m.AirHockeyLocal));
 const AirHockeyOnline = lazyGame(() => import('./airhockey/AirHockeyOnline').then((m) => m.AirHockeyOnline));
 const AirHockeyRules = lazyGame(() => import('./airhockey/AirHockeyRules').then((m) => m.AirHockeyRules));
@@ -487,6 +492,18 @@ const games: Entry<GameUi>[] = [
     localModes: ['solo'],
     Local: LocalFifteen,
     Rules: RulesFifteen,
+  },
+  {
+    id: 'mole',
+    name: msg`Acchiappa la talpa`,
+    icon: Hammer,
+    art: moleArt,
+    tagline: msg`Colpisci le talpe che spuntano dalle buche, ma non il coniglio.`,
+    players: msg`1 o 2 giocatori`,
+    localModes: ['solo', 'local'],
+    Local: LocalMole,
+    Online: MoleOnline,
+    Rules: RulesMole,
   },
   {
     id: 'domino',
