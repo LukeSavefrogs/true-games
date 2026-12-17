@@ -6836,8 +6836,8 @@ msgid "Vince {names}!"
 msgstr "Vince {names}!"
 
 #: src/games/kaboo/KabooTable.tsx
-msgid "Tocca una tua carta per sostituirla, o gli scarti per scartare quella pescata"
-msgstr "Tocca una tua carta per sostituirla, o gli scarti per scartare quella pescata"
+msgid "Scambiala con una tua carta o scartala"
+msgstr "Scambiala con una tua carta o scartala"
 
 #: src/games/kaboo/KabooTable.tsx
 msgid "Tocca una tua carta per sostituirla"

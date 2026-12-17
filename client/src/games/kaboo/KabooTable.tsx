@@ -279,7 +279,7 @@ export function KabooTable({ view: v, name, canAct, you, onMove, tick }: Props) 
     if (v.holding)
       status =
         v.drawnFrom === 'deck'
-          ? t`Tocca una tua carta per sostituirla, o gli scarti per scartare quella pescata`
+          ? t`Scambiala con una tua carta o scartala`
           : t`Tocca una tua carta per sostituirla`;
     else if (v.power === 'own') status = t`Potere: guarda una delle tue carte`;
     else if (v.power === 'other') status = t`Potere: guarda una carta di un avversario`;
