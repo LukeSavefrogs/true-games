@@ -256,7 +256,7 @@
 }
 
 .rm-note {
-  min-height: 1.3em;
+  min-height: 2lh;
   margin: 0;
   color: var(--muted);
   justify-content: center;
@@ -348,5 +348,11 @@
   .rm-pile.target,
   .rm-slot.robbed {
     animation: none;
+  }
+}
+/* Browsers without the `lh` unit: about two lines. */
+@supports not (height: 1lh) {
+  .rm-note {
+    min-height: 2.8em;
   }
 }

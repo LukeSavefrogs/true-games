@@ -23,11 +23,21 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Changed
 
+- **Card games and Dominoes**: shorter waits between turns. You can play
+  half a second after the turn passes to you, and the computer moves
+  about a second after the last card lands.
 - **Hangman**: 100 words per category in every language, up from 48,
   so the same words come back less often.
 
 - **Snake**: turns respond faster, in about 60 ms instead of up to
   190 ms.
+
+### Fixed
+
+- **Card games**: the table, the piles and your hand stay still when the
+  texts change or cards fly in, also in English and Spanish. Cards that
+  land together no longer overlap the wrong way for a moment.
+
 
 ## [0.7.1] - 2026-12-17
 

@@ -11,10 +11,7 @@ import { parseNonNegative } from '../../parseNonNegative';
  * there is time to see what happened before the next move. Can be set at
  * build time with VITE_TURN_GAP_MS.
  */
-export const TURN_GAP_MS = parseNonNegative(import.meta.env.VITE_TURN_GAP_MS) ?? 2000;
-
-/** The computer moves once the pause is over and the cards have landed. */
-export const CPU_DELAY_MS = TURN_GAP_MS + 300;
+export const TURN_GAP_MS = parseNonNegative(import.meta.env.VITE_TURN_GAP_MS) ?? 500;
 
 /** Cards flying between places (CardMotion). */
 export const FLIGHT = {
@@ -27,9 +24,21 @@ export const FLIGHT = {
   easing: 'cubic-bezier(0.3, 0.7, 0.3, 1)',
 } as const;
 
+/** How long the computer "thinks" once the last card has landed. */
+export const CPU_THINK_MS = 1000;
+
+/** The computer moves once the last card has landed and it has thought. */
+export const CPU_DELAY_MS = FLIGHT.durationMs + CPU_THINK_MS;
+
+const TRICK_HOLD_MS = 1500;
+
 export const BRISCOLA = {
   /** How long a complete trick stays on the table before being collected. */
-  trickHoldMs: 1500,
+  trickHoldMs: TRICK_HOLD_MS,
+  /** Cards drawn after a trick leave the deck once the trick is collected. */
+  drawDelayMs: TRICK_HOLD_MS + FLIGHT.durationMs,
+  /** When the last card arriving after a trick (up to 5, drawn cards included) has landed: the next card can be played. */
+  drawLandMs: TRICK_HOLD_MS + 2 * FLIGHT.durationMs + 4 * FLIGHT.arrivalStaggerMs,
 } as const;
 
 export const SCOPA = {
@@ -51,6 +60,8 @@ export const SCARTINO = {
   cpuCatchMissedCallMs: 2200,
   /** Pause between the cards drawn by another player flying to their seat. */
   drawStaggerMs: 90,
+  /** Cards drawn because of a +2/+4 leave the deck once the card played has landed. */
+  penaltyDrawDelayMs: FLIGHT.durationMs,
 } as const;
 
 export const BURRACO = {
@@ -64,10 +75,12 @@ export const BURRACO = {
   pozzettoFlightDelayMs: 200,
 } as const;
 
+/** How long a Change! card takes to fly: slow enough to follow. */
+const KABOO_FLIGHT_MS = 850;
+
 /** Change! (game id kaboo) flies its own cards (KabooFlights). */
 export const KABOO = {
-  /** How long a card takes to fly: slow enough to follow. */
-  flightMs: 850,
+  flightMs: KABOO_FLIGHT_MS,
   /** Cards dealt fly faster: the deal must fit in `dealMs`. */
   dealFlightMs: 480,
   /** Pause between two cards dealt. */
@@ -90,8 +103,8 @@ export const KABOO = {
   peekFaceUpMs: 2600,
   /** How long the «Change!» shout stays on screen. */
   shoutMs: 1800,
-  /** How long a CPU thinks before a move. */
-  cpuMs: 1500,
+  /** Wait before a CPU's move inside its turn: the card it drew or took lands, then it thinks. */
+  cpuMs: KABOO_FLIGHT_MS + CPU_THINK_MS,
   /** How long a CPU waits before looking at its cards. */
   cpuPeekStartMs: 500,
   /** How quick a CPU is at a quick discard, by level. */

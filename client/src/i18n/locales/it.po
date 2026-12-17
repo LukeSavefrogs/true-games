@@ -6934,6 +6934,14 @@ msgid "Tempo scaduto: {name} passa il turno"
 msgstr "Tempo scaduto: {name} passa il turno"
 
 #: src/games/kaboo/KabooTable.tsx
+msgid "In mano a te"
+msgstr "In mano a te"
+
+#: src/games/kaboo/KabooTable.tsx
+msgid "In mano a {name}"
+msgstr "In mano a {name}"
+
+#: src/games/kaboo/KabooTable.tsx
 msgid "Tutti guardano 2 carte…"
 msgstr "Tutti guardano 2 carte…"
 
@@ -6958,8 +6966,8 @@ msgid "Vince {names}!"
 msgstr "Vince {names}!"
 
 #: src/games/kaboo/KabooTable.tsx
-msgid "Tocca una tua carta per sostituirla, o gli scarti per scartare quella pescata"
-msgstr "Tocca una tua carta per sostituirla, o gli scarti per scartare quella pescata"
+msgid "Scambiala con una tua carta o scartala"
+msgstr "Scambiala con una tua carta o scartala"
 
 #: src/games/kaboo/KabooTable.tsx
 msgid "Tocca una tua carta per sostituirla"
@@ -7035,14 +7043,6 @@ msgstr "Scarta la carta pescata"
 #: src/games/kaboo/KabooTable.tsx
 msgid "Prendi {card} dagli scarti"
 msgstr "Prendi {card} dagli scarti"
-
-#: src/games/kaboo/KabooTable.tsx
-msgid "In mano a te"
-msgstr "In mano a te"
-
-#: src/games/kaboo/KabooTable.tsx
-msgid "In mano a {name}"
-msgstr "In mano a {name}"
 
 #: src/games/kaboo/KabooTable.tsx
 msgid "Scarto rapido: tocca una tua carta uguale a quella in cima agli scarti (se sbagli, peschi una carta)"

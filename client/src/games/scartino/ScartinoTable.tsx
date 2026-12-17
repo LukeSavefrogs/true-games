@@ -20,8 +20,8 @@ import {
   RotateCcw,
   RotateCw,
 } from 'lucide-react';
-import { useState, type ReactNode } from 'react';
-import { SCARTINO } from '../../components/cards/timing';
+import { useEffect, useRef, useState, type ReactNode } from 'react';
+import { FLIGHT, SCARTINO, TURN_GAP_MS } from '../../components/cards/timing';
 import { useTurnGap } from '../../components/cards/useTurnGap';
 import { CardMotion, type ExtraFlight } from '../../components/cards/CardMotion';
 import { TurnBanner } from '../../components/TurnBanner';
@@ -52,7 +52,26 @@ export function ScartinoTable({ view: v, name, canAct, you, onMove }: Props) {
   const me = v.me;
   const mine = canAct && me >= 0;
   // A short pause when the turn passes, before the next player can play.
-  const settling = useTurnGap(v.turn);
+  // After a +2/+4 the next player also waits for the drawn cards to land.
+  const drawn = v.last?.kind === 'play' && v.last.drew ? Math.min(v.last.drew, 8) : 0;
+  const penaltyLandMs = drawn
+    ? SCARTINO.penaltyDrawDelayMs + (drawn - 1) * SCARTINO.drawStaggerMs + FLIGHT.durationMs
+    : 0;
+  const settling = useTurnGap(v.turn, Math.max(TURN_GAP_MS, penaltyLandMs));
+  // Cards you draw because of a +2/+4 join the hand only when they leave the deck,
+  // so the hand doesn't open gaps for them while the card played is still flying.
+  const [released, setReleased] = useState(v.seq);
+  const holding = drawn > 0 && v.last?.kind === 'play' && v.last.victim === me && released !== v.seq;
+  const shownIds = useRef(v.hand.map((c) => c.id));
+  useEffect(() => {
+    if (!holding) return;
+    const timer = setTimeout(() => setReleased(v.seq), SCARTINO.penaltyDrawDelayMs);
+    return () => clearTimeout(timer);
+  }, [holding, v.seq]);
+  useEffect(() => {
+    if (!holding) shownIds.current = v.hand.map((c) => c.id);
+  });
+  const shownHand = holding ? v.hand.filter((c) => shownIds.current.includes(c.id)) : v.hand;
   const myTurn = mine && v.turn === me && v.winner === null && !settling;
   const playable = mine && !settling ? scartinoPlayable(v) : [];
   const twins = mine ? scartinoTwins(v) : [];
@@ -171,7 +190,7 @@ export function ScartinoTable({ view: v, name, canAct, you, onMove }: Props) {
     status = isYou(v.turn) ? t`Tocca a te` : t`Tocca a ${ph({ name: who(v.turn) })}…`;
   }
 
-  const hand = [...v.hand].sort((a, b) => sortKey(a) - sortKey(b));
+  const hand = [...shownHand].sort((a, b) => sortKey(a) - sortKey(b));
   const canCall =
     mine &&
     v.winner === null &&
@@ -187,6 +206,8 @@ export function ScartinoTable({ view: v, name, canAct, you, onMove }: Props) {
   const Arrow = v.direction === 1 ? ChevronRight : ChevronLeft;
   const Spin = v.direction === 1 ? RotateCw : RotateCcw;
   // Animations: a card played comes from whoever plays it, cards drawn by the others fly to them face down.
+  // Cards drawn by the others because of a +2/+4 wait for the card played to land (yours wait in `holding`).
+  const penalty = l?.kind === 'play' && l.drew ? SCARTINO.penaltyDrawDelayMs : 0;
   const motionFrom = (key: string) => (l?.kind === 'play' && key === `${l.card.id}` ? `seat-${l.player}` : 'deck');
   const motionExtra = () => {
     const drew: [number, number][] =
@@ -204,7 +225,7 @@ export function ScartinoTable({ view: v, name, canAct, you, onMove }: Props) {
             like: '[data-spot="deck"] .sc-card',
             from: 'deck',
             to: `seat-${p}`,
-            delay: k * SCARTINO.drawStaggerMs,
+            delay: penalty + k * SCARTINO.drawStaggerMs,
           })),
     );
   };
@@ -212,7 +233,7 @@ export function ScartinoTable({ view: v, name, canAct, you, onMove }: Props) {
   const tilt = Math.min(4, 40 / Math.max(hand.length, 1));
 
   return (
-    <CardMotion trigger={v.seq} reset={me} from={motionFrom} extra={motionExtra}>
+    <CardMotion trigger={`${v.seq}-${holding}`} reset={me} from={motionFrom} extra={motionExtra}>
       <div className="sc-seats">
         {v.players.map((id, i) => (
           <span key={id} className="sc-seat-wrap">
@@ -235,7 +256,7 @@ export function ScartinoTable({ view: v, name, canAct, you, onMove }: Props) {
 
       {rules.length > 0 && <p className="sc-rules">{t`Regole: ${ph({ rules: rules.join(' · ') })}`}</p>}
 
-      <p className={`status with-icon ${v.winner !== null ? 'done' : ''}`}>{status}</p>
+      <p className={`status with-icon steady ${v.winner !== null ? 'done' : ''}`}>{status}</p>
 
       <div
         className="sc-table turn-halo"

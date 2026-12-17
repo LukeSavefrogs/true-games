@@ -11,7 +11,7 @@ import {
   type PlayerId,
 } from '@veroplay/shared';
 import { Eye, Megaphone, PartyPopper, Repeat2, Timer, Zap } from 'lucide-react';
-import { useEffect, useRef, useState, type ReactNode } from 'react';
+import { useEffect, useLayoutEffect, useRef, useState, type ReactNode } from 'react';
 import { TurnBanner } from '../../components/TurnBanner';
 import { listNames, tr } from '../../i18n';
 import { useCountdown } from '../../components/TimerChip';
@@ -64,7 +64,8 @@ export function KabooTable({ view: v, name, canAct, you, onMove, tick }: Props) 
   // A new turn starts only after a pause, to follow the last move.
   const [settling, setSettling] = useState(false);
   const turnRef = useRef({ turn: v.turn, hand: v.hand });
-  useEffect(() => {
+  // A layout effect: the table must not look playable for a frame when the turn changes.
+  useLayoutEffect(() => {
     const was = turnRef.current;
     turnRef.current = { turn: v.turn, hand: v.hand };
     if (v.phase !== 'play' || (was.turn === v.turn && was.hand === v.hand)) return;
@@ -95,7 +96,8 @@ export function KabooTable({ view: v, name, canAct, you, onMove, tick }: Props) 
 
   // Cards seen for a moment, and the "Kaboo!" shout.
   const l = v.last;
-  useEffect(() => {
+  // A layout effect: the card looked at must not show face down for a frame first.
+  useLayoutEffect(() => {
     if (l?.kind === 'peek' && l.card) setFlash({ owner: l.owner, slot: l.slot, card: l.card, seq: v.seq });
     else if (l?.kind === 'snap' && !l.ok) setFlash({ owner: l.player, slot: l.slot, card: l.card, seq: v.seq });
     // Any other move (e.g. the exchange after a black King) may move the card shown.
@@ -253,6 +255,12 @@ export function KabooTable({ view: v, name, canAct, you, onMove, tick }: Props) 
     }
   }
 
+  const heldBy = !v.holding
+    ? undefined
+    : isYou(v.turn)
+      ? t`In mano a te`
+      : t`In mano a ${ph({ name: name(v.players[v.turn]) })}`;
+
   let status: ReactNode;
   if (v.phase === 'peek') {
     status = !mine
@@ -276,9 +284,7 @@ export function KabooTable({ view: v, name, canAct, you, onMove, tick }: Props) 
   } else if (myTurn) {
     if (v.holding)
       status =
-        v.drawnFrom === 'deck'
-          ? t`Tocca una tua carta per sostituirla, o gli scarti per scartare quella pescata`
-          : t`Tocca una tua carta per sostituirla`;
+        v.drawnFrom === 'deck' ? t`Scambiala con una tua carta o scartala` : t`Tocca una tua carta per sostituirla`;
     else if (v.power === 'own') status = t`Potere: guarda una delle tue carte`;
     else if (v.power === 'other') status = t`Potere: guarda una carta di un avversario`;
     else if (v.power === 'look') status = t`Potere del Re nero: guarda una carta qualsiasi`;
@@ -387,7 +393,7 @@ export function KabooTable({ view: v, name, canAct, you, onMove, tick }: Props) 
         </p>
       )}
 
-      <p className={`status with-icon ${v.phase === 'over' ? 'done' : ''}`}>
+      <p className={`status with-icon steady ${v.phase === 'over' ? 'done' : ''}`}>
         {status}
         {left !== null && v.phase !== 'over' && (
           <span
@@ -448,12 +454,9 @@ export function KabooTable({ view: v, name, canAct, you, onMove, tick }: Props) 
             style={{ ['--seat' as string]: seatColor(v.turn) }}
           >
             {v.drawn ? <CardFace card={v.drawn} /> : <CardBack />}
-            <span className="kb-label">
-              {v.holding
-                ? isYou(v.turn)
-                  ? t`In mano a te`
-                  : t`In mano a ${ph({ name: name(v.players[v.turn]) })}`
-                : ' '}
+            {/* The column is narrow: a long name is cut, the full text is in the title. */}
+            <span className="kb-label" title={heldBy}>
+              {heldBy ?? ' '}
             </span>
           </div>
         </div>
@@ -462,12 +465,11 @@ export function KabooTable({ view: v, name, canAct, you, onMove, tick }: Props) 
       </div>
 
       <p className="kb-note with-icon">{note}</p>
-      {snapHint && (
-        <p className="hint kb-snap-hint">
-          <Zap size={15} />{' '}
-          {t`Scarto rapido: tocca una tua carta uguale a quella in cima agli scarti (se sbagli, peschi una carta)`}
-        </p>
-      )}
+      {/* Always there, so the page doesn't change height when it comes and goes. */}
+      <p className={`hint kb-snap-hint ${snapHint ? '' : 'off'}`} aria-hidden={!snapHint}>
+        <Zap size={15} />{' '}
+        {t`Scarto rapido: tocca una tua carta uguale a quella in cima agli scarti (se sbagli, peschi una carta)`}
+      </p>
 
       <div className="kb-actions">
         {idle && v.caller === null && (

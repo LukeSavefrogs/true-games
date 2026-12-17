@@ -233,7 +233,12 @@ export function ScopaTable({ view, name, canPlay: canMove, onMove, handCover }: 
                 {view.hand?.length === 0 && <span className="muted">{t`Nessuna carta`}</span>}
               </div>
             )}
-            {canPlay && !picked && !handCover && <p className="hint">{t`Tocca una carta da giocare.`}</p>}
+            {/* Always there, so the hand doesn't move when it comes and goes. */}
+            {!handCover && (
+              <p className={`hint ${canPlay && !picked ? '' : 'off'}`} aria-hidden={!canPlay || !!picked}>
+                {t`Tocca una carta da giocare.`}
+              </p>
+            )}
           </div>
         )}
         {picked && (

@@ -1080,6 +1080,12 @@ h2,
   font-weight: 700;
   margin: 0;
 }
+/* Room for two lines, so what's below doesn't move when the text gets longer. */
+.status.steady {
+  min-height: 2lh;
+  justify-content: center;
+  text-align: center;
+}
 .status.done {
   color: var(--gold);
 }
@@ -3105,5 +3111,11 @@ body:has(.reactions) .toasts {
 @media (max-width: 480px) {
   .leaderboard-tabs button {
     padding-inline: 0.3rem;
+  }
+}
+/* Browsers without the `lh` unit: about two lines. */
+@supports not (height: 1lh) {
+  .status.steady {
+    min-height: 2.8em;
   }
 }

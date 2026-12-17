@@ -24,11 +24,22 @@ e questo progetto segue il [Versionamento Semantico](https://semver.org/lang/it/
 
 ### Modificato
 
+- **Giochi di carte e Domino**: attese più brevi tra un turno e l'altro.
+  Puoi giocare mezzo secondo dopo che tocca a te, e il computer muove
+  circa un secondo dopo che l'ultima carta è arrivata.
 - **Impiccato**: 100 parole per categoria in ogni lingua, invece di 48,
   così le stesse parole tornano meno spesso.
 
 - **Snake**: le svolte rispondono più in fretta, in circa 60 ms invece
   che fino a 190 ms.
+
+### Corretto
+
+- **Giochi di carte**: il tavolo, i mazzi e la tua mano restano fermi
+  quando cambiano i testi o arrivano le carte, anche in inglese e
+  spagnolo. Le carte che arrivano insieme non si sovrappongono più per
+  un attimo nel modo sbagliato.
+
 
 ## [0.7.1] - 2026-12-17
 

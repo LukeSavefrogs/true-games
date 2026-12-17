@@ -118,6 +118,9 @@
   background: linear-gradient(135deg, var(--rose), var(--lavender) 55%, var(--mint));
   box-shadow: 0 0 0 1px color-mix(in srgb, var(--text) 25%, transparent);
 }
+.bu-turn-pill.off {
+  visibility: hidden;
+}
 .bu-turn-pill {
   display: inline-flex;
   align-items: center;
