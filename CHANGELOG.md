@@ -11,6 +11,9 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Added
 
+- **Block Rain**: a new single-player game. Fit the falling blocks
+  together to fill whole lines, with three difficulties, swipe or
+  button controls, pause, records and its own missions.
 - **Dominoes**: drag a tile onto the table to play it, or tap it as
   before.
 

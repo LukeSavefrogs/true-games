@@ -11,6 +11,9 @@ e questo progetto segue il [Versionamento Semantico](https://semver.org/lang/it/
 
 ### Aggiunto
 
+- **Pioggia di blocchi**: un nuovo gioco in singolo. Incastra i
+  blocchi che cadono per riempire righe intere, con tre difficoltà,
+  comandi a swipe o a tasti, pausa, record e missioni dedicate.
 - **Domino**: trascina una tessera sul tavolo per giocarla, oppure
   toccala come prima.
 

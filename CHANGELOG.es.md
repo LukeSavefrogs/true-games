@@ -11,6 +11,9 @@ y este proyecto sigue el [Versionado Semántico](https://semver.org/lang/es/spec
 
 ### Añadido
 
+- **Lluvia de bloques**: un nuevo juego individual. Encaja los bloques
+  que caen para llenar líneas enteras, con tres dificultades, controles
+  por deslizamiento o botones, pausa, récords y misiones propias.
 - **Dominó**: arrastra una ficha a la mesa para jugarla, o tócala como
   antes.
 
