@@ -6,7 +6,7 @@ Tap **Browse our games** to open the catalogue.
 
 - Tap the star on a game to make it a favorite: favorites always stay at the top.
 - **Sort** orders the other games: newest, alphabetical, or the ones you play most.
-- Search a game by name, or show only the games for a number of players.
+- Search a game by name. **Filters** shows only the games for a number of players or of a category (cards, board, dice, strategy, puzzles, words, arcade, quick).
 
 Every game has its **Rules**, before the game and during it.
 
@@ -15,7 +15,7 @@ Every game has its **Rules**, before the game and during it.
 - **Online**: create a room and share the link, or invite your friends. Online games give points.
 - **Against the computer**: on your device, at the level you choose.
 - **On the same device**: two players take turns on one screen.
-- **Alone**: single-player games such as Snake, Sudoku, 2048 and Gioco del 15.
+- **Alone**: single-player games such as Snake, Sudoku, 2048, Gioco del 15 and Catch the Mole.
 
 Only one single-player game can stay unfinished. If you start another game, the app asks first, then closes the unfinished one as lost.
 

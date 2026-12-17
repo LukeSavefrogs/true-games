@@ -56,6 +56,11 @@ const SOLO_TEXTS: Record<
     best: (n) => plural(n, { one: 'fai # mossa in una partita', other: 'fai # mosse in una partita' }),
     levels: {},
   },
+  mole: {
+    total: (n) => plural(n, { one: 'fai # punto in totale', other: 'fai # punti in totale' }),
+    best: (n) => plural(n, { one: 'fai # punto in una partita', other: 'fai # punti in una partita' }),
+    levels: { lives: msg`Tre vite`, easy: msg`Facile`, medium: msg`Medio`, hard: msg`Difficile` },
+  },
 };
 
 /** " (Difficile)" or " (Medio o superiore)": the level a mission asks for, if any. */

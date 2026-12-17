@@ -12,6 +12,7 @@ import {
   type PlayerId,
   type ScartinoMove,
   type ScartinoState,
+  randomItem,
 } from '@veroplay/shared';
 import { Copy, Eye, Megaphone } from 'lucide-react';
 import { useEffect, useRef, useState } from 'react';
@@ -137,7 +138,7 @@ function ScartinoLocalGame({ ids, vsCpu, options, onChange }: GameProps) {
     const timer = setTimeout(() => {
       const s = stateRef.current;
       const cpus = s.players.filter(isCpu);
-      const cpu = cpus[Math.floor(Math.random() * cpus.length)];
+      const cpu = randomItem(cpus);
       const target = scartinoCatchable(scartinoView(s, cpu));
       if (target !== null) play({ type: 'catch', target }, cpu);
     }, SCARTINO.cpuCatchMissedCallMs);

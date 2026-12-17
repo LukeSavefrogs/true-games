@@ -21,7 +21,7 @@ The `https://….trycloudflare.com` address shows in the tunnel's logs and chang
 ## Folders
 
 - `shared/`: game rules, points, missions. Used by both client and server.
-- `server/`: Node and Socket.IO. Rooms, online games, database.
+- `server/`: Node and Socket.IO. Rooms, online games, database. What players send (account forms, socket messages) is checked with [Zod](https://zod.dev) schemas in `server/src/schemas.ts`: add one for each new message.
 - `client/`: the React app (Vite, installable as a PWA).
 - `docs/`: this documentation.
 

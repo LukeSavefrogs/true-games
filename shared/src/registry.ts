@@ -19,6 +19,7 @@ import { rubamazzo } from './games/rubamazzo';
 import { scopa } from './games/scopa';
 import { solitaire } from './games/solitaire';
 import { sudoku } from './games/sudoku';
+import { mole } from './games/mole';
 import { tris } from './games/tris';
 
 // Every new game must be registered here.
@@ -41,6 +42,7 @@ export const games = {
   dama,
   domino,
   sudoku,
+  mole,
   burraco,
   oca,
   chess,
@@ -65,7 +67,7 @@ export type SoloGameId = (typeof SOLO_GAMES)[number];
  * Online games with a single-player mode too (e.g. Solitario Sfida, Sudoku): played
  * alone, their games count only for the single-player missions.
  */
-export const SOLO_MODE_GAMES = ['solitaire', 'sudoku'] as const satisfies readonly GameId[];
+export const SOLO_MODE_GAMES = ['solitaire', 'sudoku', 'mole'] as const satisfies readonly GameId[];
 
 /** Games whose single-player results count for the missions. */
 export const SOLO_RESULT_GAMES = [...SOLO_GAMES, ...SOLO_MODE_GAMES] as const;
@@ -106,6 +108,41 @@ export const ADDED_AT: Record<GameId | SoloGameId, string> = {
   oca: '2026-12-15T14:52:34+01:00',
   fifteen: '2026-12-15T19:05:52+01:00',
   fivedice: '2026-12-16T14:16:52+01:00',
+  mole: '2026-12-17T16:54:40+01:00',
+};
+
+/** Kinds of games, to browse the catalog by category. */
+export const CATEGORIES = ['cards', 'board', 'dice', 'strategy', 'puzzle', 'words', 'arcade', 'quick'] as const;
+export type GameCategory = (typeof CATEGORIES)[number];
+
+/** The categories of each game of the catalog (the first is its main one). */
+export const CATEGORY: Record<GameId | SoloGameId, readonly [GameCategory, ...GameCategory[]]> = {
+  briscola: ['cards'],
+  scopa: ['cards'],
+  rubamazzo: ['cards'],
+  scartino: ['cards'],
+  kaboo: ['cards'],
+  burraco: ['cards', 'strategy'],
+  solitaire: ['cards', 'puzzle'],
+  ludo: ['board', 'dice'],
+  oca: ['board', 'dice'],
+  farkle: ['dice'],
+  fivedice: ['dice'],
+  chess: ['board', 'strategy'],
+  dama: ['board', 'strategy'],
+  tris: ['board', 'strategy', 'quick'],
+  forza4: ['board', 'strategy', 'quick'],
+  battleship: ['board', 'strategy'],
+  domino: ['board', 'strategy'],
+  sudoku: ['puzzle'],
+  '2048': ['puzzle', 'arcade'],
+  fifteen: ['puzzle'],
+  memory: ['puzzle', 'arcade', 'quick'],
+  hangman: ['words', 'quick'],
+  snake: ['arcade'],
+  mole: ['arcade', 'quick'],
+  airhockey: ['arcade', 'quick'],
+  rps: ['quick'],
 };
 
 /**

@@ -118,6 +118,30 @@ export function snakeCanTurn(current: SnakeDir, dir: SnakeDir): boolean {
   return dir !== OPPOSITE[current];
 }
 
+/**
+ * Share of a step during which a turn still counts from the cell the head
+ * just left: on screen the head glides between cells, and until halfway it
+ * still looks like it is in the old one.
+ */
+export const SNAKE_TURN_GRACE = 0.5;
+
+/**
+ * The step from `before` to `after` taken again towards `dir`, for a turn
+ * asked early in that step (see SNAKE_TURN_GRACE), so the snake turns where
+ * the player sees its head. Null when the step can't be taken again: it was
+ * already a turn, it ate a fruit or ended the game, or `dir` wouldn't turn.
+ */
+export function snakeRetakeStep(
+  before: SnakeState,
+  after: SnakeState,
+  dir: SnakeDir,
+  rng: Rng = Math.random,
+): SnakeState | null {
+  const straight = after.dir === before.dir && after.eaten === before.eaten && !after.over;
+  if (!straight || dir === before.dir || !snakeCanTurn(before.dir, dir)) return null;
+  return snakeStep(before, dir, rng);
+}
+
 /** True once the snake has eaten enough fruits to go through the walls. */
 export const snakeWraps = (state: SnakeState) => state.eaten >= SNAKE_WRAP_AFTER;
 

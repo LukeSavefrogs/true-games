@@ -9,6 +9,18 @@ y este proyecto sigue el [Versionado Semántico](https://semver.org/lang/es/spec
 
 ## [Unreleased]
 
+### Añadido
+
+- **Atrapa el topo**: un nuevo juego arcade. Toca los topos que asoman
+  del prado, pero no al conejo. Solo (60 segundos o Tres vidas), o 1
+  contra 1 en línea en un prado o en el mismo dispositivo.
+
+- **Catálogo**: los juegos están divididos en categorías (cartas,
+  tablero, dados, estrategia, rompecabezas, palabras, arcade, rápidos),
+  también más de una por juego, que se ven también en su página. Los
+  filtros de jugadores y categoría están ahora en el panel **Filtros**
+  junto a la búsqueda, y se pueden elegir varios.
+
 ### Cambiado
 
 - **Juegos de cartas y Dominó**: esperas más cortas entre turnos. Puedes
@@ -16,6 +28,9 @@ y este proyecto sigue el [Versionado Semántico](https://semver.org/lang/es/spec
   más o menos un segundo después de que llegue la última carta.
 - **Ahorcado**: 100 palabras por categoría en cada idioma, en lugar de
   48, así las mismas palabras se repiten menos.
+
+- **Snake**: los giros responden más rápido, en unos 60 ms en lugar de
+  hasta 190 ms.
 
 ## [0.7.1] - 2026-12-17
 

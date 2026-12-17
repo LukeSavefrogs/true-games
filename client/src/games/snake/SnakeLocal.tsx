@@ -4,7 +4,9 @@ import {
   isSnakeDir,
   SNAKE_COLS,
   SNAKE_SPEEDS,
+  SNAKE_TURN_GRACE,
   snakeCanTurn,
+  snakeRetakeStep,
   snakeRows,
   snakeSetup,
   snakeStep,
@@ -61,7 +63,7 @@ const KEYS: Record<string, SnakeDir> = {
 };
 
 /** Swipe length (px) that counts as a direction. */
-const SWIPE_PX = 24;
+const SWIPE_PX = 16;
 
 /** A modal (e.g. the rules) is open over the game. */
 const dialogOpen = () => document.querySelector('dialog[open]') !== null;
@@ -187,6 +189,8 @@ function SnakeGame({ speed, record: initialRecord, controls, skin, onControls, o
   const current = useRef(state);
   /** Turns asked but not made yet, so quick double turns aren't lost. */
   const queue = useRef<SnakeDir[]>([]);
+  /** The state before the last step of the clock, and when that step was made. */
+  const lastStep = useRef<{ before: SnakeState; at: number } | null>(null);
   /** Active play time, in milliseconds: the steps made, without pauses. */
   const played = useRef(0);
   const [started, setStarted] = useState(false);
@@ -244,6 +248,25 @@ function SnakeGame({ speed, record: initialRecord, controls, skin, onControls, o
       setStarted(true);
       return;
     }
+    const step = lastStep.current;
+    if (step && queue.current.length === 0) {
+      const elapsed = performance.now() - step.at;
+      if (elapsed < stepMsRef.current * SNAKE_TURN_GRACE) {
+        // Early in a step the head still looks like it's in the cell it
+        // left: the snake turns from there, as the player sees it.
+        const again = snakeRetakeStep(step.before, s, dir);
+        if (again) {
+          lastStep.current = null;
+          landRef.current(s.eaten, again);
+          return;
+        }
+      } else if (dir !== s.dir && snakeCanTurn(s.dir, dir)) {
+        // Late in a step it looks almost in the next cell: the turning
+        // step starts now, instead of at the next beat of the clock.
+        stepNowRef.current(dir, Math.min(elapsed, stepMsRef.current));
+        return;
+      }
+    }
     const last = queue.current.at(-1) ?? s.dir;
     if (dir === last || !snakeCanTurn(last, dir) || queue.current.length >= 3) return;
     queue.current.push(dir);
@@ -263,35 +286,69 @@ function SnakeGame({ speed, record: initialRecord, controls, skin, onControls, o
 
   // The game clock: one step every few milliseconds, faster as it eats in "Classica".
   const stepMs = snakeStepMs(speed, state.eaten);
+  const stepMsRef = useRef(stepMs);
+  stepMsRef.current = stepMs;
+
+  /** Shows a new state after a step, with its sounds and, if over, the end of the game. */
+  const land = (eatenBefore: number, next: SnakeState) => {
+    show(next);
+    if (next.over) {
+      const seconds = Math.round(played.current / 1000);
+      reportSolo({ gameId: 'snake', level: speed, won: false, score: next.eaten, seconds });
+      setNewSkins(finishRef.current({ speed, eaten: next.eaten, seconds }));
+      if (next.eaten > recordRef.current) {
+        recordRef.current = next.eaten;
+        setRecord(next.eaten);
+        setNewRecord(true);
+      }
+      // Then the end screen plays its jingle (a fanfare for a new record).
+      playSound('crash');
+    } else if (next.eaten > eatenBefore) {
+      playSound('eat');
+    }
+  };
+  const landRef = useRef(land);
+  landRef.current = land;
+
+  const clock = useRef<ReturnType<typeof setTimeout>>(undefined);
+
+  /** Makes a step now, towards `dir`, after `ms` of play; the next one comes a whole step later. */
+  const stepNow = (dir: SnakeDir | undefined, ms: number) => {
+    clearTimeout(clock.current);
+    const before = current.current;
+    if (before.over) return;
+    lastStep.current = { before, at: performance.now() };
+    played.current += ms;
+    const next = snakeStep(before, dir);
+    land(before.eaten, next);
+    if (!next.over) clock.current = setTimeout(() => tickRef.current(), snakeStepMs(speed, next.eaten));
+  };
+  const stepNowRef = useRef(stepNow);
+  stepNowRef.current = stepNow;
+
+  const tick = () => {
+    // Stands still while the rules are open or the tab is hidden.
+    if (document.hidden || dialogOpen()) {
+      // A turn right after the pause waits for the clock: the pause isn't play time.
+      lastStep.current = null;
+      clock.current = setTimeout(() => tickRef.current(), stepMsRef.current);
+      return;
+    }
+    stepNowRef.current(queue.current.shift(), stepMsRef.current);
+  };
+  const tickRef = useRef(tick);
+  tickRef.current = tick;
+
   useEffect(() => {
     if (!started || state.over) return;
-    const timer = setInterval(() => {
-      // Stands still while the rules are open or the tab is hidden.
-      if (document.hidden || dialogOpen()) return;
-      const before = current.current;
-      const next = snakeStep(before, queue.current.shift());
-      played.current += stepMs;
-      show(next);
-      if (next.over) {
-        const seconds = Math.round(played.current / 1000);
-        reportSolo({ gameId: 'snake', level: speed, won: false, score: next.eaten, seconds });
-        setNewSkins(finishRef.current({ speed, eaten: next.eaten, seconds }));
-        if (next.eaten > recordRef.current) {
-          recordRef.current = next.eaten;
-          setRecord(next.eaten);
-          setNewRecord(true);
-        }
-        // Then the end screen plays its jingle (a fanfare for a new record).
-        playSound('crash');
-      } else if (next.eaten > before.eaten) {
-        playSound('eat');
-      }
-    }, stepMs);
-    return () => clearInterval(timer);
-  }, [started, state.over, stepMs]);
+    // The clock goes on by itself: it only starts and stops here.
+    clock.current = setTimeout(() => tickRef.current(), stepMsRef.current);
+    return () => clearTimeout(clock.current);
+  }, [started, state.over]);
 
   function restart() {
     queue.current = [];
+    lastStep.current = null;
     played.current = 0;
     setNewRecord(false);
     setNewSkins([]);

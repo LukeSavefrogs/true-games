@@ -13,6 +13,7 @@ import {
   type KabooMove,
   type KabooState,
   type PlayerId,
+  randomItem,
 } from '@veroplay/shared';
 import { useEffect, useMemo } from 'react';
 import { KABOO } from '../../components/cards/timing';
@@ -145,7 +146,7 @@ function KabooCpuGame({ ids, level, options, onChange }: GameProps) {
       return move ? [{ id, move }] : [];
     });
     if (!snaps.length) return;
-    const { id, move } = snaps[Math.floor(Math.random() * snaps.length)];
+    const { id, move } = randomItem(snaps);
     const timer = setTimeout(() => play(move, id), KABOO.cpuQuickDiscardMs[level]);
     return () => clearTimeout(timer);
   }, [state, level]);

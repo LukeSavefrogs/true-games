@@ -9,6 +9,18 @@ e questo progetto segue il [Versionamento Semantico](https://semver.org/lang/it/
 
 ## [Unreleased]
 
+### Aggiunto
+
+- **Acchiappa la talpa**: un nuovo gioco arcade. Tocca le talpe che
+  spuntano dal prato, ma non il coniglio. Da soli (60 secondi o Tre
+  vite), oppure 1 contro 1 online su un prato o sullo stesso dispositivo.
+
+- **Catalogo**: i giochi sono divisi in categorie (carte, tavolo, dadi,
+  strategia, rompicapo, parole, arcade, rapidi), anche più di una per
+  gioco, mostrate anche nella sua pagina. I filtri per giocatori e
+  categoria sono ora nel pannello **Filtri** accanto alla ricerca, e se
+  ne possono scegliere più di uno.
+
 ### Modificato
 
 - **Giochi di carte e Domino**: attese più brevi tra un turno e l'altro.
@@ -16,6 +28,9 @@ e questo progetto segue il [Versionamento Semantico](https://semver.org/lang/it/
   circa un secondo dopo che l'ultima carta è arrivata.
 - **Impiccato**: 100 parole per categoria in ogni lingua, invece di 48,
   così le stesse parole tornano meno spesso.
+
+- **Snake**: le svolte rispondono più in fretta, in circa 60 ms invece
+  che fino a 190 ms.
 
 ## [0.7.1] - 2026-12-17
 

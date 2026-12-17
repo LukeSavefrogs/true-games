@@ -6,7 +6,7 @@ Toca **Explora nuestros juegos** para abrir el catálogo.
 
 - Toca la estrella de un juego para marcarlo como favorito: los favoritos siempre quedan arriba.
 - **Ordenar** cambia el orden de los demás juegos: más recientes, alfabético o los que más juegas.
-- Busca un juego por nombre, o muestra solo los juegos para cierto número de jugadores.
+- Busca un juego por nombre. **Filtros** muestra solo los juegos para cierto número de jugadores o de una categoría (cartas, tablero, dados, estrategia, rompecabezas, palabras, arcade, rápidos).
 
 Cada juego tiene sus **Reglas**, antes de la partida y durante ella.
 
@@ -15,7 +15,7 @@ Cada juego tiene sus **Reglas**, antes de la partida y durante ella.
 - **En línea**: crea una sala y comparte el enlace, o invita a tus amigos. Las partidas en línea dan puntos.
 - **Contra el ordenador**: en tu dispositivo, al nivel que elijas.
 - **En el mismo dispositivo**: dos jugadores por turnos en una sola pantalla.
-- **Solo**: juegos individuales como Snake, Sudoku, 2048 y Gioco del 15.
+- **Solo**: juegos individuales como Snake, Sudoku, 2048, Gioco del 15 y Atrapa el topo.
 
 Solo puede quedar a medias una partida individual. Si empiezas otra partida, la app pregunta antes y luego cierra la que estaba a medias como perdida.
 

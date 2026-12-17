@@ -9,6 +9,18 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Added
+
+- **Catch the Mole**: a new arcade game. Tap the moles popping out of
+  the meadow, but not the bunny. Alone (60 seconds or Three lives), or
+  1 vs 1 online on one meadow or on the same device.
+
+- **Catalog**: games are grouped into categories (cards, board, dice,
+  strategy, puzzles, words, arcade, quick), a game can be in more than
+  one, shown on its page too. The players and category filters are now
+  in a **Filters** panel next to the search, and you can pick several of
+  each.
+
 ### Changed
 
 - **Card games and Dominoes**: shorter waits between turns. You can play
@@ -16,6 +28,9 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   about a second after the last card lands.
 - **Hangman**: 100 words per category in every language, up from 48,
   so the same words come back less often.
+
+- **Snake**: turns respond faster, in about 60 ms instead of up to
+  190 ms.
 
 ## [0.7.1] - 2026-12-17
 

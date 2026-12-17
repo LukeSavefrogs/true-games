@@ -60,6 +60,16 @@ describe('checkSoloResult', () => {
     expect(checkSoloResult({ ...fifteen, score: 5000, seconds: 100 })).toBeNull();
   });
 
+  it('accepts an Acchiappa la talpa game, but not impossible points or a timed game too long', () => {
+    const mole = { ...result, gameId: 'mole', level: 'medium', won: false, score: 180, seconds: 60 };
+    expect(checkSoloResult(mole)).toEqual(mole);
+    expect(checkSoloResult({ ...mole, level: 'lives', seconds: 300 })).not.toBeNull();
+    expect(checkSoloResult({ ...mole, level: null })).toBeNull();
+    expect(checkSoloResult({ ...mole, won: true })).toBeNull();
+    expect(checkSoloResult({ ...mole, seconds: 300 })).toBeNull();
+    expect(checkSoloResult({ ...mole, score: 5000 })).toBeNull();
+  });
+
   it('rejects impossible results', () => {
     // Snake can't be won, and can't eat a fruit faster than its quickest step.
     expect(checkSoloResult({ ...result, won: true })).toBeNull();

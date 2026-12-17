@@ -21,7 +21,7 @@ L'indirizzo `https://….trycloudflare.com` compare nei log del tunnel e cambia 
 ## Cartelle
 
 - `shared/`: regole dei giochi, punti, missioni. Usato sia dal client sia dal server.
-- `server/`: Node e Socket.IO. Stanze, partite online, database.
+- `server/`: Node e Socket.IO. Stanze, partite online, database. Quello che inviano i giocatori (moduli dell'account, messaggi socket) è controllato con schemi [Zod](https://zod.dev) in `server/src/schemas.ts`: aggiungine uno per ogni nuovo messaggio.
 - `client/`: l'app React (Vite, installabile come PWA).
 - `docs/`: questa documentazione.
 

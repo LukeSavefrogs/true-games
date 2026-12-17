@@ -1,16 +1,18 @@
 import type { MessageDescriptor } from '@lingui/core';
-import { t, ph, msg, plural } from '@lingui/core/macro';
+import { t, ph, msg } from '@lingui/core/macro';
 
-import { playerCounts } from '@veroplay/shared';
+import { CATEGORY, type GameCategory, playerCounts } from '@veroplay/shared';
 import Fuse from 'fuse.js';
-import { Search, Star, Trophy, Users } from 'lucide-react';
+import { Search, Star, Trophy } from 'lucide-react';
 import { useEffect, useState } from 'react';
 import { Link } from 'react-router';
 import soonArt from '../assets/games/soon.webp';
+import { FilterMenu } from '../components/FilterMenu';
 import { InstallBanner } from '../components/InstallBanner';
 import { PushBanner } from '../components/PushBanner';
 import { SortMenu } from '../components/SortMenu';
 import { gameList, type GameUi } from '../games';
+import { CATEGORY_FILTERS } from '../games/categories';
 import { locale, tr } from '../i18n';
 import { leaveIdleRoom } from '../net/activeGame';
 import { loadCatalogPrefs, toggleFavorite, useCatalogPrefs } from '../net/catalog';
@@ -25,8 +27,9 @@ const SORTS: { value: Sort; label: MessageDescriptor }[] = [
 
 // Kept while navigating, reset when the site is opened again.
 let lastSort: Sort = 'recent';
-let lastPlayers: number | null = null;
+let lastPlayers: number[] = [];
 let lastQuery = '';
+let lastCategories: GameCategory[] = [];
 
 /** Finds games by title even with a few typos ("scacci", "sudocu"), ignoring accents. */
 const SEARCH_OPTIONS = { keys: ['name'], threshold: 0.24, ignoreLocation: true, ignoreDiacritics: true };
@@ -71,14 +74,18 @@ export function Home() {
   const [sort, setSort] = useState(lastSort);
   const [players, setPlayers] = useState(lastPlayers);
   const [query, setQuery] = useState(lastQuery);
+  const [categories, setCategories] = useState(lastCategories);
   const [error, setError] = useState<string | null>(null);
   const favorites = prefs?.favorites ?? [];
   const search = query.trim();
   const found = search ? searchGames(search) : null;
-  const filtering = players !== null || found !== null;
+  const filtering = players.length > 0 || found !== null || categories.length > 0;
   const games = sortGames(
     gameList.filter(
-      (g) => (players === null || playerCounts(g.id).includes(players)) && (found === null || found.has(g.id)),
+      (g) =>
+        (players.length === 0 || playerCounts(g.id).some((n) => players.includes(n))) &&
+        (found === null || found.has(g.id)) &&
+        (categories.length === 0 || CATEGORY[g.id].some((c) => categories.includes(c))),
     ),
     sort,
     favorites,
@@ -89,9 +96,13 @@ export function Home() {
     lastSort = s;
     setSort(s);
   };
-  const changePlayers = (n: number | null) => {
+  const changePlayers = (n: number[]) => {
     lastPlayers = n;
     setPlayers(n);
+  };
+  const changeCategories = (c: GameCategory[]) => {
+    lastCategories = c;
+    setCategories(c);
   };
   const changeQuery = (q: string) => {
     lastQuery = q;
@@ -116,7 +127,15 @@ export function Home() {
           <Trophy size={16} /> {t`Maratona`}
         </Link>
       </div>
-      <div className="catalog-filters">
+      <FilterMenu
+        playerCounts={PLAYER_COUNTS}
+        players={players}
+        onPlayers={changePlayers}
+        categories={CATEGORY_FILTERS}
+        selectedCategories={categories}
+        onCategories={changeCategories}
+        results={games.length}
+      >
         <label className="catalog-search">
           <Search size={18} aria-hidden />
           <input
@@ -129,32 +148,7 @@ export function Home() {
             onChange={(e) => changeQuery(e.target.value)}
           />
         </label>
-        <div className="player-filter">
-          <Users size={18} className="muted" aria-hidden />
-          <div className="segmented" role="group" aria-label={t`Numero di giocatori`}>
-            <button
-              type="button"
-              className={players === null ? 'active' : ''}
-              aria-pressed={players === null}
-              onClick={() => changePlayers(null)}
-            >
-              {t`Tutti`}
-            </button>
-            {PLAYER_COUNTS.map((n) => (
-              <button
-                key={n}
-                type="button"
-                className={players === n ? 'active' : ''}
-                aria-pressed={players === n}
-                aria-label={plural(n, { one: '# giocatore', other: '# giocatori' })}
-                onClick={() => changePlayers(n)}
-              >
-                {n}
-              </button>
-            ))}
-          </div>
-        </div>
-      </div>
+      </FilterMenu>
       {error && <p className="error">{error}</p>}
       {games.length === 0 && (
         <div className="catalog-empty">
@@ -164,7 +158,8 @@ export function Home() {
             className="pill-link"
             onClick={() => {
               changeQuery('');
-              changePlayers(null);
+              changePlayers([]);
+              changeCategories([]);
             }}
           >
             {t`Mostra tutti i giochi`}
