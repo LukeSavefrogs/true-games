@@ -135,7 +135,9 @@ describe('habanero turns', () => {
     expect(s.phase).toBe('play');
     const mine = habaneroView(s, 'p0');
     expect(mine.top.map((c) => c?.kind)).toEqual(['ruba', 'habanero', 'digiuno']);
-    expect(mine.events.find((e) => e.kind === 'peek')).toMatchObject({ cards: [{ kind: 'ruba' }, { kind: 'habanero' }, { kind: 'digiuno' }] });
+    expect(mine.events.find((e) => e.kind === 'peek')).toMatchObject({
+      cards: [{ kind: 'ruba' }, { kind: 'habanero' }, { kind: 'digiuno' }],
+    });
     const theirs = habaneroView(s, 'p1');
     expect(theirs.top).toEqual([null, null, null]);
     expect(theirs.events.find((e) => e.kind === 'peek')).toMatchObject({ cards: null });
@@ -189,7 +191,9 @@ describe('habanero sputa', () => {
     let s = game([['digiuno', 'sputa'], ['sputa']], ['ruba']);
     s = play(s, 'p0', 'digiuno');
     // Not on your own card.
-    expect(habanero.checkMove(s, { type: 'sputa', card: s.hands[0].find((c) => c.kind === 'sputa')!.id }, 'p0').ok).toBe(false);
+    expect(
+      habanero.checkMove(s, { type: 'sputa', card: s.hands[0].find((c) => c.kind === 'sputa')!.id }, 'p0').ok,
+    ).toBe(false);
     s = sputa(s, 'p1');
     s = sputa(s, 'p0');
     s = settle(s);

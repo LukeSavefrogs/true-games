@@ -1,5 +1,6 @@
 import type { GameOption, GameOptions, MoveCheck, PlayerId, TurnBasedGame } from '../game';
 import { msg } from '../i18n';
+import { randomInt, randomItem, shuffle } from '../random';
 
 /**
  * Habanero: a card game of drawing and elimination in a spicy kitchen. On
@@ -27,7 +28,15 @@ export interface HabaneroCard {
 }
 
 /** Cards that can be played on your turn (Sputa only answers another card). */
-export const HABANERO_ACTIONS = ['digiuno', 'assaggia', 'sbirciata', 'impiattamento', 'raschia', 'rimescola', 'ruba'] as const;
+export const HABANERO_ACTIONS = [
+  'digiuno',
+  'assaggia',
+  'sbirciata',
+  'impiattamento',
+  'raschia',
+  'rimescola',
+  'ruba',
+] as const;
 export type HabaneroAction = (typeof HABANERO_ACTIONS)[number];
 export const isHabaneroAction = (kind: HabaneroKind): kind is HabaneroAction =>
   (HABANERO_ACTIONS as readonly string[]).includes(kind);
@@ -149,15 +158,6 @@ export type HabaneroMove =
   | { type: 'arrange'; order: number[] }
   /** Where the Habanero goes back: 0 = top, deck length = bottom. */
   | { type: 'insert'; pos: number };
-
-function shuffle<T>(list: T[]): T[] {
-  const a = list.slice();
-  for (let i = a.length - 1; i > 0; i--) {
-    const j = Math.floor(Math.random() * (i + 1));
-    [a[i], a[j]] = [a[j], a[i]];
-  }
-  return a;
-}
 
 /** Common cards of a new game, with ids from 0. */
 function commonCards(): HabaneroCard[] {
@@ -317,7 +317,7 @@ function resolve(s: HabaneroState, now: number) {
         s.events.push({ kind: 'stealFail', player: me, target });
         return;
       }
-      const [card] = hand.splice(Math.floor(Math.random() * hand.length), 1);
+      const [card] = hand.splice(randomInt(hand.length), 1);
       s.hands[me].push(card);
       s.events.push({ kind: 'steal', player: me, target, card });
       return;
@@ -367,7 +367,7 @@ export const habanero: TurnBasedGame<HabaneroState, HabaneroMove> = {
       discard: [],
       alive: list.map(() => true),
       out: [],
-      turn: Math.floor(Math.random() * n),
+      turn: randomInt(n),
       turnsLeft: 1,
       attacked: false,
       phase: 'play',
@@ -383,7 +383,8 @@ export const habanero: TurnBasedGame<HabaneroState, HabaneroMove> = {
     return s;
   },
 
-  currentPlayer: (s) => (s.phase === 'play' || s.phase === 'arrange' || s.phase === 'insert' ? s.players[s.turn] : null),
+  currentPlayer: (s) =>
+    s.phase === 'play' || s.phase === 'arrange' || s.phase === 'insert' ? s.players[s.turn] : null,
 
   checkMove(s, move, player) {
     if (s.phase === 'over') return fail(msg('La partita è finita'));
@@ -410,7 +411,10 @@ export const habanero: TurnBasedGame<HabaneroState, HabaneroMove> = {
         if (!card) return fail(msg('Non hai questa carta'));
         if (!isHabaneroAction(card.kind)) return fail(msg('Questa carta non si gioca così'));
         if (card.kind === 'ruba') {
-          if (!isIndex(m.target, s.players.length) || !habaneroTargets({ alive: s.alive, counts: counts(s) }, me).includes(m.target)) {
+          if (
+            !isIndex(m.target, s.players.length) ||
+            !habaneroTargets({ alive: s.alive, counts: counts(s) }, me).includes(m.target)
+          ) {
             return fail(msg('Scegli un avversario con delle carte'));
           }
           return { ok: true, move: { type: 'play', card: card.id, target: m.target } };
@@ -424,7 +428,12 @@ export const habanero: TurnBasedGame<HabaneroState, HabaneroMove> = {
         if (s.phase !== 'arrange') return fail(msg('Non puoi riordinare il mazzo adesso'));
         const k = Math.min(HABANERO_PEEK, s.deck.length);
         const order = m.order;
-        if (!Array.isArray(order) || order.length !== k || !order.every((i) => isIndex(i, k)) || new Set(order).size !== k) {
+        if (
+          !Array.isArray(order) ||
+          order.length !== k ||
+          !order.every((i) => isIndex(i, k)) ||
+          new Set(order).size !== k
+        ) {
           return fail(msg('Ordine non valido'));
         }
         return { ok: true, move: { type: 'arrange', order: order as number[] } };
@@ -501,7 +510,7 @@ export const habanero: TurnBasedGame<HabaneroState, HabaneroMove> = {
         return s;
       case 'insert':
         s.events.push({ kind: 'timeout', player: s.turn });
-        insert(s, Math.floor(Math.random() * (s.deck.length + 1)), now);
+        insert(s, randomInt(s.deck.length + 1), now);
         return s;
       default:
         // Out of time: the player draws.
@@ -626,14 +635,14 @@ export function habaneroCpuMove(s: HabaneroState, player: PlayerId, level: Haban
   const cfg = LEVELS[level];
   const hand = s.hands[me];
   const deck = knownDeck(s, me);
-  const escape = has(hand, 'assaggia') ?? has(hand, 'digiuno');
+  const dodge = has(hand, 'assaggia') ?? has(hand, 'digiuno');
 
   if (s.phase === 'insert') {
     const n = s.deck.length;
     // Right on top (the next player is in trouble) or not far, by level.
     if (cfg.aim && Math.random() < 0.6) return { type: 'insert', pos: 0 };
     const span = level === 'facile' ? n : Math.min(n, 4);
-    return { type: 'insert', pos: Math.floor(Math.random() * (span + 1)) };
+    return { type: 'insert', pos: randomInt(span + 1) };
   }
 
   if (s.phase === 'arrange') {
@@ -642,7 +651,7 @@ export function habaneroCpuMove(s: HabaneroState, player: PlayerId, level: Haban
     const hot = idx.filter((i) => s.deck[i].kind === 'habanero');
     const safe = idx.filter((i) => s.deck[i].kind !== 'habanero');
     // With a way out, the Habaneros go on top for the next player; otherwise down.
-    return { type: 'arrange', order: escape && hot.length ? [...hot, ...safe] : [...safe, ...hot] };
+    return { type: 'arrange', order: dodge && hot.length ? [...hot, ...safe] : [...safe, ...hot] };
   }
 
   const play = (card: HabaneroCard, target?: number): HabaneroMove =>
@@ -656,7 +665,7 @@ export function habaneroCpuMove(s: HabaneroState, player: PlayerId, level: Haban
   const stealMove = () => {
     const most = Math.max(...targets.map((i) => s.hands[i].length));
     const best = targets.filter((i) => s.hands[i].length === most);
-    return play(ruba!, best[Math.floor(Math.random() * best.length)]);
+    return play(ruba!, randomItem(best));
   };
 
   if (top?.kind === 'habanero') {
@@ -669,7 +678,7 @@ export function habaneroCpuMove(s: HabaneroState, player: PlayerId, level: Haban
       has(hand, 'rimescola'),
       has(hand, 'impiattamento'),
     ].filter((c): c is HabaneroCard => !!c);
-    if (options.length) return play(level === 'facile' ? options[Math.floor(Math.random() * options.length)] : options[0]);
+    if (options.length) return play(level === 'facile' ? randomItem(options) : options[0]);
     return { type: 'draw' };
   }
 
@@ -681,7 +690,7 @@ export function habaneroCpuMove(s: HabaneroState, player: PlayerId, level: Haban
     if (risk > worry) {
       const look = has(hand, 'sbirciata') ?? has(hand, 'impiattamento');
       if (look) return play(look);
-      if (!milk && escape && risk > worry * 1.5) return play(escape);
+      if (!milk && dodge && risk > worry * 1.5) return play(dodge);
     }
   }
   return { type: 'draw' };
@@ -692,7 +701,11 @@ export function habaneroCpuMove(s: HabaneroState, player: PlayerId, level: Haban
  * hurts it (an Assaggia tu passing it turns, a theft from its hand), or to
  * save its own card from a Sputa.
  */
-export function habaneroCpuSputa(s: HabaneroState, player: PlayerId, level: HabaneroLevel = 'medio'): HabaneroMove | null {
+export function habaneroCpuSputa(
+  s: HabaneroState,
+  player: PlayerId,
+  level: HabaneroLevel = 'medio',
+): HabaneroMove | null {
   const me = s.players.indexOf(player);
   const p = s.pending;
   if (!p || me < 0 || !habaneroCanSputa(s, me)) return null;
