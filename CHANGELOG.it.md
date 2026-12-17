@@ -12,8 +12,9 @@ e questo progetto segue il [Versionamento Semantico](https://semver.org/lang/it/
 ### Aggiunto
 
 - **Acchiappa la talpa**: un nuovo gioco arcade. Tocca le talpe che
-  spuntano dal prato, ma non il coniglio. Da soli (60 secondi o Tre
-  vite), oppure 1 contro 1 online su un prato o sullo stesso dispositivo.
+  spuntano dal prato, ma non il coniglio. Da soli (60 secondi o **Tre
+  vite**), oppure 1 contro 1 online su un prato o sullo stesso
+  dispositivo.
 
 - **Catalogo**: i giochi sono divisi in categorie (carte, tavolo, dadi,
   strategia, rompicapo, parole, arcade, rapidi), anche più di una per
@@ -97,9 +98,9 @@ e questo progetto segue il [Versionamento Semantico](https://semver.org/lang/it/
 ### Modificato
 
 - **Partite sul dispositivo**: uscire da una partita in corso (la
-  freccia, il tasto indietro del browser o "Cambia avversari o regole")
-  chiede prima conferma, così una partita contro il computer o sullo
-  stesso schermo non si perde per sbaglio.
+  freccia, il tasto indietro del browser o **Cambia avversari o
+  regole**) chiede prima conferma, così una partita contro il computer o
+  sullo stesso schermo non si perde per sbaglio.
 - **Piccole correzioni in tutto il sito**: le etichette delle schede
   mantengono le loro maiuscole ("Gioco del 15", non "Gioco Del 15");
   la scheda Record mostra un solo messaggio quando è vuota; sul telefono
@@ -118,8 +119,8 @@ e questo progetto segue il [Versionamento Semantico](https://semver.org/lang/it/
 ### Corretto
 
 - **Classifica**: aperta direttamente (link o ricarica), non dice più
-  "Server non raggiungibile" con il server attivo; se il caricamento
-  non riesce, il pulsante "Riprova" ci prova di nuovo.
+  "Server non raggiungibile" con il server attivo; se il caricamento non
+  riesce, il pulsante **Riprova** ci prova di nuovo.
 - **Tema chiaro**: con il "Tema scuro" per i siti di Chrome attivo
   (Android), i dadi e gli altri dettagli chiari non diventano più scuri e
   illeggibili: l'app mantiene il tema scelto nel menu.
@@ -143,17 +144,17 @@ e questo progetto segue il [Versionamento Semantico](https://semver.org/lang/it/
 ### Modificato
 
 - **Pagine di errore**: "pagina non trovata", gioco, modalità o stanza
-  inesistenti e gli errori imprevisti mostrano ora una pagina centrata con
-  un disegno, una breve spiegazione e i pulsanti per tornare ai giochi, su
-  telefono e computer. Un errore non svuota più tutta l'app: la barra in
-  alto resta e "Riprova" ricarica solo la pagina.
+  inesistenti e gli errori imprevisti mostrano ora una pagina centrata
+  con un disegno, una breve spiegazione e i pulsanti per tornare ai
+  giochi, su telefono e computer. Un errore non svuota più tutta l'app:
+  la barra in alto resta e **Riprova** ricarica solo la pagina.
 
 ### Corretto
 
-- **Farkle**: il tavolo resta della stessa misura sia quando tiri i
-  dadi sia quando li scegli, così la pagina non salta più quando
-  compaiono i pulsanti. "Rilancia" e "Metti in banca" ora sono
-  affiancati e sempre visibili, disattivati quando non tocca a te.
+- **Farkle**: il tavolo resta della stessa misura sia quando tiri i dadi
+  sia quando li scegli, così la pagina non salta più quando compaiono i
+  pulsanti. **Rilancia** e **Metti in banca** ora sono affiancati e
+  sempre visibili, disattivati quando non tocca a te.
 
 ## [0.4.0] - 2026-12-15
 
@@ -168,9 +169,9 @@ e questo progetto segue il [Versionamento Semantico](https://semver.org/lang/it/
 - **Sudoku 1 contro 1 online**: due giocatori riempiono la stessa griglia
   insieme, ogni casella va a chi la trova per primo e vince chi ne trova di
   più; 5 errori a testa, e la partita dà punti come ogni partita online.
-- **Recupero password**: "Password dimenticata?" nella pagina di accesso
-  manda per email un link, valido 30 minuti, per scegliere una nuova
-  password.
+- **Recupero password**: **Password dimenticata?** nella pagina di
+  accesso manda per email un link, valido 30 minuti, per scegliere una
+  nuova password.
 - **Conferma email**: un'email di benvenuto alla registrazione con un link
   per confermare l'indirizzo; il profilo mostra se è confermato.
 - **Scopa**: prima della partita si sceglie la durata: chi arriva prima a
@@ -187,9 +188,9 @@ e questo progetto segue il [Versionamento Semantico](https://semver.org/lang/it/
 
 - **Snake**: un record per ogni velocità, mostrato prima e durante la
   partita; il vecchio record unico vale come quello della Classica.
-- **Al meglio di 3** in Briscola e Rubamazzo: prima della partita scegli
-  una mano secca o una sfida vinta da chi vince per primo 2 mani (una
-  mano pari non conta).
+- **Al meglio di 3**: in Briscola e Rubamazzo, prima della partita
+  scegli una mano secca o una sfida vinta da chi vince per primo 2 mani
+  (una mano pari non conta).
 - **Ludo**: il dado sta sotto il tabellone, a portata di pollice, e
   mostra chiaramente quando puoi toccarlo per tirare.
 - **Farkle**: si tira toccando i dadi, al posto di un pulsante a parte.
@@ -218,7 +219,7 @@ e questo progetto segue il [Versionamento Semantico](https://semver.org/lang/it/
   carte, con missioni proprie.
 - **Skin di Snake**: dieci skin per il serpente, ognuna sbloccata da una
   missione propria di Snake (senza punti), da scegliere con il nuovo
-  pulsante "Skin".
+  pulsante **Skin**.
 - **Farkle**: nuovo gioco di dadi da 2 a 4 giocatori, online, sullo stesso
   dispositivo o contro il computer: incassa i punti o tira ancora
   rischiando un Farkle.
@@ -228,22 +229,22 @@ e questo progetto segue il [Versionamento Semantico](https://semver.org/lang/it/
 - **Sudoku**: nuovo gioco per un giocatore con quattro livelli, note,
   aiuti guadagnati completando un riquadro e il tempo migliore per
   livello; la partita in corso viene salvata.
-- **Audio**: effetti per pulsanti, turni e le mosse di ogni gioco, più una
-  musica facoltativa. Si regolano nella sezione "Audio" del profilo o si
-  silenziano dalla barra in alto.
+- **Audio**: effetti per pulsanti, turni e le mosse di ogni gioco, più
+  una musica facoltativa. Si regolano nella sezione **Audio** del
+  profilo o si silenziano dalla barra in alto.
 - **Missioni in singolo**: per Snake, Sudoku e Solitario Sfida, in una
   nuova scheda del profilo, danno punti bonus. Le partite offline contano
   appena torni online.
-- **Versione dell'app**: accanto a "Novità" nel menu dell'avatar e nella
-  pagina "Novità".
+- **Versione dell'app**: accanto a **Novità** nel menu dell'avatar e
+  nella pagina **Novità**.
 
 ### Modificato
 
 - **Server**: usa molta meno memoria (circa 85 MB invece di 220 MB).
 - **Fine partita**: l'esito compare sopra il tavolo, senza scorrere, e si
   può rimpicciolire per guardare il tavolo.
-- **Amici**: ti vedono "In partita" anche contro il computer, da solo o
-  sullo stesso dispositivo.
+- **Amici**: ti vedono **In partita** anche contro il computer, da solo
+  o sullo stesso dispositivo.
 - **Pubblicazione**: l'app si aggiorna solo quando esce una nuova release.
 - **Missioni giornaliere**: un gioco nuovo ci entra dal giorno dopo la sua
   uscita.
@@ -278,8 +279,8 @@ e questo progetto segue il [Versionamento Semantico](https://semver.org/lang/it/
   schierata a mano o a caso, mappe con isole, e a scelta un tiro extra a
   ogni colpo e un tempo limite.
 - **Change!**: gioco di carte di memoria e bluff da 2 a 4 giocatori, con
-  poteri delle carte, scarto rapido e "Change!" per chiudere col totale più
-  basso.
+  poteri delle carte, scarto rapido e **Change!** per chiudere col
+  totale più basso.
 - **Linea 4**: online, contro il computer o in due sullo stesso
   dispositivo, con griglie più grandi, una modalità a rimozione di righe e
   tempi limite.
@@ -288,8 +289,8 @@ e questo progetto segue il [Versionamento Semantico](https://semver.org/lang/it/
   timer facoltativo.
 - **Sasso, Carta, Forbice**: online o contro il computer, con Lucertola e
   Spock, al meglio di 3/5/7 e un timer.
-- **Scartino**: la nuova variante "Chiusura speciale" permette di chiudere
-  con una carta speciale.
+- **Scartino**: la nuova variante **Chiusura speciale** permette di
+  chiudere con una carta speciale.
 - **Giochi di carte**: in Briscola, Scopa, Rubamazzo e Scartino le carte
   si muovono con un'animazione, e il giocatore successivo aspetta un
   attimo prima di muovere.
@@ -313,8 +314,8 @@ e questo progetto segue il [Versionamento Semantico](https://semver.org/lang/it/
   profilo, amici, lingua e tema.
 - **Pulsanti**: reagiscono a passaggio del mouse, pressione e focus da
   tastiera.
-- **Schermata di benvenuto**: disposta su righe separate, con il pulsante
-  "Sfoglia i nostri giochi" in evidenza.
+- **Schermata di benvenuto**: disposta su righe separate, con il
+  pulsante **Sfoglia i nostri giochi** in evidenza.
 - **Profilo**: le sezioni Missioni e Avatar si possono chiudere, e gli
   avatar mostrano come sono stati sbloccati.
 - **"Tocca a te"**: compare solo dopo 5 secondi di inattività nel tuo
