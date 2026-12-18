@@ -202,6 +202,20 @@ export const friendships = sqliteTable(
 );
 
 /**
+ * Every roll of online Farkle games, to check that the dice are fair
+ * (`npm run db:dice -w server`). No foreign key: guests are saved as players
+ * only when a game ends.
+ */
+export const diceRolls = sqliteTable('dice_rolls', {
+  id: integer('id').primaryKey({ autoIncrement: true }),
+  gameId: text('game_id').notNull(),
+  playerId: text('player_id').notNull(),
+  /** The faces, one digit each (e.g. `335566`). */
+  dice: text('dice').notNull(),
+  rolledAt: text('rolled_at').notNull(),
+});
+
+/**
  * Rooms saved by a server shutting down (e.g. a deploy), as JSON: the next
  * server restores them and deletes the rows.
  */

@@ -127,6 +127,13 @@
       "when": 1797611087899,
       "tag": "20261218162447_add_local_games",
       "breakpoints": true
+    },
+    {
+      "idx": 18,
+      "version": "7",
+      "when": 1797625731926,
+      "tag": "20261218202851_add_dice_rolls",
+      "breakpoints": true
     }
   ]
 }
