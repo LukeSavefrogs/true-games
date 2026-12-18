@@ -39,8 +39,8 @@ The standard ones of [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), i
 
 ## Format
 
-- Start with `- ` (a hyphen and one space); wrap at the width the file already uses (120 characters if there is none to
-  follow) and indent the following lines with two spaces.
+- Start with `- ` (a hyphen and one space) and keep each entry on one line: never wrap it by hand, the editor wraps
+  it. GitHub release notes keep every line break, and short diffs stay readable.
 - Do not repeat the category verb: the heading already says Added, Changed or Fixed, so an entry never starts with
   "Added…", "Fixed…" and so on. Describe the feature, or what now happens.
 - If the changelog prefixes entries with the area they belong to (`**Settings**:`), do the same in every category and
