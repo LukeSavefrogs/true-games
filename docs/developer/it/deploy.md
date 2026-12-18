@@ -23,8 +23,9 @@ Il servizio gratuito si addormenta quando nessuno lo usa: la prima visita dopo r
 1. In una pull request, sposta le voci `[Unreleased]` dei tre changelog sotto la nuova versione, e aggiorna `version` in ogni `package.json` e in `package-lock.json`. L'app mostra questa versione.
 2. Quando è su `main`, crea la release `vX.Y.Z` su GitHub. Le note si riempiono da `CHANGELOG.md` (`.github/workflows/release-notes.yml`).
 3. Pubblicare la release fa il deploy (`.github/workflows/deploy.yml`). Un push su `main` non fa il deploy. Le pre-release non vanno in deploy.
+4. Prima del deploy, il workflow rilancia tutti i test e il controllo dell'immagine sul commit della release. Se uno fallisce, non va in deploy nulla: correggi e pubblica una nuova release.
 
-Per un deploy a mano: Actions → Deploy → **Run workflow**, da `main` o da un tag di release.
+Per un deploy a mano: Actions → Deploy → **Run workflow**, da `main` o da un tag di release. Spunta **skip_tests** solo in emergenza, per fare il deploy senza lanciare i test.
 
 Per aggiornare le note delle release dopo aver cambiato il changelog: Actions → Release notes → **Run workflow** da `main`, con il **tag** di una release (es. `v0.6.0`) o **all** per tutte. Spunta **dry_run** per vedere solo le modifiche nel riepilogo del workflow.
 
