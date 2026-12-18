@@ -8,6 +8,8 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 
 ## [Unreleased]
 
+## [0.9.0] - 2026-12-18
+
 ### Added
 
 - **Block Rain** _(new game)_: a single-player game where you fit the falling blocks together to fill whole lines, with three difficulties.

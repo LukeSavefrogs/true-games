@@ -8,6 +8,8 @@ El formato se basa en [Keep a Changelog](https://keepachangelog.com/es-ES/1.1.0/
 
 ## [Unreleased]
 
+## [0.9.0] - 2026-12-18
+
 ### Añadido
 
 - **Lluvia de bloques** _(nuevo juego)_: un juego individual en el que encajas los bloques que caen para llenar líneas enteras, con tres dificultades.
