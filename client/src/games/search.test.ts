@@ -26,12 +26,23 @@ describe('game search', () => {
     ['tris', 'tris'],
     ['tictactoe', 'tris'],
     ['sudocu', 'sudoku'],
+    ['flotta', 'battleship'],
+    ['scissors', 'rps'],
+    ['tijera', 'rps'],
+    ['mole', 'mole'],
+    ['quindici', 'fifteen'],
+    ['kittens', 'habanero'],
+    ['blast', 'blockpuzzle'],
   ])('finds only the right game for "%s"', (query, id) => {
     expect(search(query)).toEqual([id]);
   });
 
   it.each(['3 in fila', '3 in a row', '3 en raya'])('finds Tris for "%s"', (query) => {
     expect(search(query)).toContain('tris');
+  });
+
+  it('finds both dice games for "dadi"', () => {
+    expect(search('dadi').sort()).toEqual(['farkle', 'fivedice']);
   });
 
   it('finds nothing for an unknown name', () => {
