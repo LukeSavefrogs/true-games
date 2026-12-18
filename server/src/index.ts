@@ -10,6 +10,7 @@ import {
   msg,
   REINVITE_MS,
   SOLO_RULES,
+  type LocalGame,
   type SoloResult,
   type Ack,
   type ClientToServer,
@@ -31,6 +32,8 @@ import {
   recordsPayload,
   respondPayload,
   searchPayload,
+  localGame,
+  localPayload,
   soloPayload,
   subscribePayload,
   userPayload,
@@ -49,6 +52,7 @@ import {
   isUsername,
   notifiable,
   leaderboard,
+  recordLocal,
   soloRecords,
   playerStats,
   pushKindsOff,
@@ -266,6 +270,8 @@ const reply = <T extends object>(ack: unknown, r: Ack<T>) => {
 
 // Single-player games: 20 sends (each up to SOLO_BATCH games) per player every 10 minutes.
 const soloSends = limiter(20, 10 * 60 * 1000);
+// Games finished on the device, some very short: 60 sends (each up to SOLO_BATCH games) per player every 10 minutes.
+const localSends = limiter(60, 10 * 60 * 1000);
 // Games on the device: each start tells the friends, so 60 starts per player every 10 minutes.
 const localStarts = limiter(60, 10 * 60 * 1000);
 // Friend notifications: one per kind, player and recipient every 6 hours.
@@ -508,6 +514,28 @@ io.on('connection', (socket) => {
     syncMissions(playerId, saved.playedAt.slice(0, 10))
       .then(({ completed }) => io.to(personal(playerId)).emit('missions:changed', { completed }))
       .catch((e) => console.error('Updating missions failed', e));
+  });
+
+  socket.on('local:finished', async (p, ack) => {
+    const input = payload(localPayload, p);
+    if (!input) return reply(ack, { ok: false, error: msg('Partita non valida') });
+    if (localSends.blocked(playerId))
+      return reply(ack, { ok: false, error: msg('Troppe partite inviate, riprova più tardi') });
+    localSends.hit(playerId);
+    const valid: LocalGame[] = [];
+    const refused: string[] = [];
+    for (const raw of input.results) {
+      const game = payload(localGame, raw);
+      if (game) valid.push(game);
+      else if (typeof (raw as { id?: unknown })?.id === 'string') refused.push((raw as { id: string }).id);
+    }
+    try {
+      await recordLocal(playerId, valid);
+    } catch (e) {
+      console.error('Saving games played on the device failed', e);
+      return reply(ack, { ok: false, error: msg('Partita non salvata') });
+    }
+    reply(ack, { ok: true, saved: valid.map((g) => g.id), refused });
   });
 
   socket.on('catalog:prefs', async (ack) => {
