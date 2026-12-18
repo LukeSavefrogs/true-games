@@ -38,7 +38,7 @@ export function ChangelogPage() {
   }, [lang]);
 
   return (
-    <>
+    <div className="changelog-page">
       <h1 className="with-icon">
         <Sparkles size={30} /> {t`Novità`}
       </h1>
@@ -51,12 +51,14 @@ export function ChangelogPage() {
       ) : (
         releases.map((release) => (
           <section key={release.version ?? 'next'} className="card changelog-release">
-            <h2>{release.version ? t`Versione ${release.version}` : t`Ultime novità`}</h2>
-            {release.date && (
-              <time className="muted" dateTime={release.date}>
-                {formatDate(release.date)}
-              </time>
-            )}
+            <div className="changelog-version">
+              <h2>{release.version ? t`Versione ${release.version}` : t`Ultime novità`}</h2>
+              {release.date && (
+                <time className="muted" dateTime={release.date}>
+                  {formatDate(release.date)}
+                </time>
+              )}
+            </div>
             {release.sections.map((section) => (
               <div key={section.title}>
                 <h3>{section.title}</h3>
@@ -72,6 +74,6 @@ export function ChangelogPage() {
           </section>
         ))
       )}
-    </>
+    </div>
   );
 }

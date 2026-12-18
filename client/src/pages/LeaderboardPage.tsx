@@ -45,7 +45,7 @@ export function LeaderboardPage() {
   const played = stats ? stats.total.wins + stats.total.draws + stats.total.losses : 0;
 
   return (
-    <>
+    <div className="leaderboard-page">
       <h1 className="with-icon">
         <Trophy size={30} /> {t`Classifica`}
       </h1>
@@ -196,6 +196,6 @@ export function LeaderboardPage() {
           )}
         </>
       )}
-    </>
+    </div>
   );
 }
