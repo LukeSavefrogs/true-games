@@ -4,8 +4,7 @@
 
 Todos los cambios relevantes de este proyecto se documentan en este archivo.
 
-El formato se basa en [Keep a Changelog](https://keepachangelog.com/es-ES/1.1.0/),
-y este proyecto sigue el [Versionado Semántico](https://semver.org/lang/es/spec/v2.0.0.html).
+El formato se basa en [Keep a Changelog](https://keepachangelog.com/es-ES/1.1.0/), y este proyecto sigue el [Versionado Semántico](https://semver.org/lang/es/spec/v2.0.0.html).
 
 ## [Unreleased]
 
@@ -13,364 +12,193 @@ y este proyecto sigue el [Versionado Semántico](https://semver.org/lang/es/spec
 
 ### Corregido
 
-- **Actualizaciones**: fuera de las partidas, al recargar la página se
-  abre la nueva versión del sitio en vez de quedarse en la antigua. Durante
-  una partida, un aviso dice que se actualizará cuando salgas.
+- **Actualizaciones**: fuera de las partidas, al recargar la página se abre la nueva versión del sitio en vez de quedarse en la antigua. Durante una partida, un aviso dice que se actualizará cuando salgas.
 
 ## [0.8.1] - 2026-12-18
 
 ### Añadido
 
-- **Dominó**: arrastra una ficha a la mesa para jugarla, o tócala como
-  antes.
+- **Dominó**: arrastra una ficha a la mesa para jugarla, o tócala como antes.
 
 ### Cambiado
 
-- El ordenador piensa más antes de cada jugada, en todos los juegos, y
-  sus pausas varían un poco, así sus jugadas se siguen mejor.
-- **Fin de partida**: un toque fuera del resultado ya no lo oculta; se
-  reduce con su botón de flecha (o Esc).
+- El ordenador piensa más antes de cada jugada, en todos los juegos, y sus pausas varían un poco, así sus jugadas se siguen mejor.
+- **Fin de partida**: un toque fuera del resultado ya no lo oculta; se reduce con su botón de flecha (o Esc).
 
 ### Corregido
 
-- **Damas italianas**: una captura múltiple ahora muestra cada salto, uno
-  tras otro, para ver por qué se comieron tus piezas. La pieza que se
-  mueve pasa por encima del tablero y no debajo de las casillas claras.
-- **Clasificación**: los títulos y nombres largos ya no sacan la tabla de
-  la pantalla en el móvil: el nivel y el título pasan debajo del nombre.
-- **Fin de partida**: el resultado ahora aparece siempre en el centro
-  de la pantalla, también en móviles bajos o con la barra del navegador.
+- **Damas italianas**: una captura múltiple ahora muestra cada salto, uno tras otro, para ver por qué se comieron tus piezas. La pieza que se mueve pasa por encima del tablero y no debajo de las casillas claras.
+- **Clasificación**: los títulos y nombres largos ya no sacan la tabla de la pantalla en el móvil: el nivel y el título pasan debajo del nombre.
+- **Fin de partida**: el resultado ahora aparece siempre en el centro de la pantalla, también en móviles bajos o con la barra del navegador.
 
 ## [0.8.0] - 2026-12-17
 
 ### Añadido
 
-- **Atrapa el topo**: un nuevo juego arcade en el que tocas los topos, no
-  el conejo. Solo (60 segundos o **Tres vidas**) o 1 contra 1, en línea o
-  en el mismo dispositivo.
-- **Catálogo**: los juegos se dividen en categorías, también varias por
-  juego, visibles en su página; el panel **Filtros** junto a la búsqueda
-  elige varios números de jugadores y categorías.
+- **Atrapa el topo**: un nuevo juego arcade en el que tocas los topos, no el conejo. Solo (60 segundos o **Tres vidas**) o 1 contra 1, en línea o en el mismo dispositivo.
+- **Catálogo**: los juegos se dividen en categorías, también varias por juego, visibles en su página; el panel **Filtros** junto a la búsqueda elige varios números de jugadores y categorías.
 
 ### Cambiado
 
-- **Juegos de cartas y Dominó**: esperas más cortas entre turnos. Puedes
-  jugar medio segundo después de que te toque, y el ordenador mueve más o
-  menos un segundo después de que llegue la última carta.
-- **Ahorcado**: 100 palabras por categoría en cada idioma, en lugar de 48,
-  así las mismas palabras se repiten menos.
-- **Snake**: los giros responden más rápido, en unos 60 ms en lugar de
-  hasta 190 ms.
+- **Juegos de cartas y Dominó**: esperas más cortas entre turnos. Puedes jugar medio segundo después de que te toque, y el ordenador mueve más o menos un segundo después de que llegue la última carta.
+- **Ahorcado**: 100 palabras por categoría en cada idioma, en lugar de 48, así las mismas palabras se repiten menos.
+- **Snake**: los giros responden más rápido, en unos 60 ms en lugar de hasta 190 ms.
 
 ### Corregido
 
-- **Juegos de cartas**: la mesa, los mazos y tu mano se quedan quietos
-  cuando cambian los textos o llegan cartas, y las cartas que llegan
-  juntas ya no se superponen mal por un momento.
+- **Juegos de cartas**: la mesa, los mazos y tu mano se quedan quietos cuando cambian los textos o llegan cartas, y las cartas que llegan juntas ya no se superponen mal por un momento.
 
 ## [0.7.1] - 2026-12-17
 
 ### Corregido
 
-- **Amigos**: 30 segundos después de una invitación, **Invitar de nuevo**
-  la reenvía, por si el amigo no la vio o la cerró.
-- **Partidas en línea**: los toques hechos mientras el servidor no
-  responde ya no se juegan después; un recuadro avisa que se perdió la
-  conexión y vuelve en pocos segundos.
+- **Amigos**: 30 segundos después de una invitación, **Invitar de nuevo** la reenvía, por si el amigo no la vio o la cerró.
+- **Partidas en línea**: los toques hechos mientras el servidor no responde ya no se juegan después; un recuadro avisa que se perdió la conexión y vuelve en pocos segundos.
 
 ## [0.7.0] - 2026-12-16
 
 ### Añadido
 
-- **5 Dice**: nuevo juego de dados de 2 a 4 jugadores, online o contra
-  el ordenador: tres tiradas por turno, bloquea los dados que quieres
-  guardar y llena las 13 casillas de la tabla.
-- **Notificaciones**: actívalas en el perfil para recibir invitaciones a
-  jugar y solicitudes de amistad incluso con la app cerrada, y elige
-  cuáles quieres. Así tus amigos pueden invitarte aunque estés desconectado.
-- **Partidas en el dispositivo**: al recargar la página, una partida
-  contra el ordenador o con amigos en la misma pantalla ya no se pierde:
-  sigue donde la dejaste.
+- **5 Dice**: nuevo juego de dados de 2 a 4 jugadores, online o contra el ordenador: tres tiradas por turno, bloquea los dados que quieres guardar y llena las 13 casillas de la tabla.
+- **Notificaciones**: actívalas en el perfil para recibir invitaciones a jugar y solicitudes de amistad incluso con la app cerrada, y elige cuáles quieres. Así tus amigos pueden invitarte aunque estés desconectado.
+- **Partidas en el dispositivo**: al recargar la página, una partida contra el ordenador o con amigos en la misma pantalla ya no se pierde: sigue donde la dejaste.
 
 ### Cambiado
 
-- **Dados**: Ludo, Farkle, 5 Dice y Juego de la Oca tienen ahora los
-  mismos dados marfil, en ambos temas, con la misma tirada y el mismo brillo
-  cuando te toca. En el turno de otro los dados siempre se ven apagados.
-- **Inicio más rápido**: el sitio se abre antes, porque cada juego se
-  descarga solo cuando lo abres.
-- **Pantallas de ordenador**: el catálogo muestra más juegos por fila, la
-  página de un juego pone la imagen junto a las formas de jugar y los
-  tableros (Ajedrez, Línea 4, Sudoku y otros) crecen con la ventana.
-- **Nombres de los juegos**: Cuatro en Raya ahora se llama Línea 4,
-  Memory ahora es De un vistazo y Kaboo ahora es Change! Las reglas, los
-  récords y las misiones no cambian.
-- **Snake**: en el modo Clásico la serpiente deja de acelerar cuando
-  llega a la velocidad de Difícil, así las partidas largas siguen siendo
-  jugables.
-- **"Te toca"**: tocar en cualquier parte de la pantalla cierra el aviso
-  sin hacer una jugada. Ahora aparece a los 10 segundos en vez de 5, y a
-  los 30 en Burraco, Ajedrez y Damas italianas, para no distraerte.
+- **Dados**: Ludo, Farkle, 5 Dice y Juego de la Oca tienen ahora los mismos dados marfil, en ambos temas, con la misma tirada y el mismo brillo cuando te toca. En el turno de otro los dados siempre se ven apagados.
+- **Inicio más rápido**: el sitio se abre antes, porque cada juego se descarga solo cuando lo abres.
+- **Pantallas de ordenador**: el catálogo muestra más juegos por fila, la página de un juego pone la imagen junto a las formas de jugar y los tableros (Ajedrez, Línea 4, Sudoku y otros) crecen con la ventana.
+- **Nombres de los juegos**: Cuatro en Raya ahora se llama Línea 4, Memory ahora es De un vistazo y Kaboo ahora es Change! Las reglas, los récords y las misiones no cambian.
+- **Snake**: en el modo Clásico la serpiente deja de acelerar cuando llega a la velocidad de Difícil, así las partidas largas siguen siendo jugables.
+- **"Te toca"**: tocar en cualquier parte de la pantalla cierra el aviso sin hacer una jugada. Ahora aparece a los 10 segundos en vez de 5, y a los 30 en Burraco, Ajedrez y Damas italianas, para no distraerte.
 
 ### Corregido
 
-- **Barra superior**: el icono de la Clasificación muestra su nombre al
-  pasar por encima, como los iconos del sonido y del perfil.
-- **Partidas online**: el botón atrás del móvil o del navegador ahora
-  pregunta antes de salir de una partida en curso, como ya pasaba en las
-  partidas en el dispositivo.
+- **Barra superior**: el icono de la Clasificación muestra su nombre al pasar por encima, como los iconos del sonido y del perfil.
+- **Partidas online**: el botón atrás del móvil o del navegador ahora pregunta antes de salir de una partida en curso, como ya pasaba en las partidas en el dispositivo.
 
 ## [0.6.0] - 2026-12-16
 
 ### Añadido
 
-- **Burraco**: reglas italianas para 2, 3 o 4 jugadores (1 contra 1, solos
-  o en pareja), online o contra el ordenador, a 1005, 1505 o 2005 puntos,
-  con puntuación automática y cartas que se arrastran para bajar o descartar.
-- **Catálogo de juegos**: busca los juegos por título (incluso con algún
-  error de escritura) y fíltralos por número de jugadores (1 para los
-  juegos individuales, hasta 6).
-- **El ahorcado**: elige el teclado en pantalla, en orden alfabético o
-  QWERTY como el del ordenador; la elección se recuerda.
+- **Burraco**: reglas italianas para 2, 3 o 4 jugadores (1 contra 1, solos o en pareja), online o contra el ordenador, a 1005, 1505 o 2005 puntos, con puntuación automática y cartas que se arrastran para bajar o descartar.
+- **Catálogo de juegos**: busca los juegos por título (incluso con algún error de escritura) y fíltralos por número de jugadores (1 para los juegos individuales, hasta 6).
+- **El ahorcado**: elige el teclado en pantalla, en orden alfabético o QWERTY como el del ordenador; la elección se recuerda.
 
 ### Cambiado
 
-- **Partidas en el dispositivo**: salir de una partida en curso (la
-  flecha, el botón atrás del navegador o **Cambiar rivales o reglas**)
-  pide confirmación primero, para no perder por error una partida contra
-  el ordenador o en la misma pantalla.
-- **Pequeños arreglos en todo el sitio**: las etiquetas de las pestañas
-  conservan sus mayúsculas ("Gioco del 15", no "Gioco Del 15"); la
-  pestaña de récords muestra un solo mensaje cuando está vacía; en el
-  móvil los juegos de la clasificación quedan en una fila para deslizar;
-  las estadísticas personales añaden el porcentaje de victorias; las
-  ilustraciones de los juegos son algo menos brillantes en el tema oscuro;
-  los nombres de los ajustes de audio ya no se parten; un código de sala
-  no encontrado explica por qué y deja escribir otro.
-- **Revancha**: online la revancha la tienen que pedir todos los
-  jugadores, y la pantalla de fin de partida muestra quién ya la ha pedido
-  (tocando de nuevo se cancela). Luego se vuelve a la sala, donde el
-  anfitrión puede cambiar las reglas y empezar; el fin de partida ya no
-  muestra las reglas. Si un jugador sale tras la partida, los demás se
-  quedan en el resultado, con su nombre aún en la mesa y la revancha
-  bloqueada.
+- **Partidas en el dispositivo**: salir de una partida en curso (la flecha, el botón atrás del navegador o **Cambiar rivales o reglas**) pide confirmación primero, para no perder por error una partida contra el ordenador o en la misma pantalla.
+- **Pequeños arreglos en todo el sitio**: las etiquetas de las pestañas conservan sus mayúsculas ("Gioco del 15", no "Gioco Del 15"); la pestaña de récords muestra un solo mensaje cuando está vacía; en el móvil los juegos de la clasificación quedan en una fila para deslizar; las estadísticas personales añaden el porcentaje de victorias; las ilustraciones de los juegos son algo menos brillantes en el tema oscuro; los nombres de los ajustes de audio ya no se parten; un código de sala no encontrado explica por qué y deja escribir otro.
+- **Revancha**: online la revancha la tienen que pedir todos los jugadores, y la pantalla de fin de partida muestra quién ya la ha pedido (tocando de nuevo se cancela). Luego se vuelve a la sala, donde el anfitrión puede cambiar las reglas y empezar; el fin de partida ya no muestra las reglas. Si un jugador sale tras la partida, los demás se quedan en el resultado, con su nombre aún en la mesa y la revancha bloqueada.
 
 ### Corregido
 
-- **Clasificación**: abierta directamente (enlace o recarga), ya no dice
-  "Servidor no disponible" con el servidor activo; si la carga falla, el
-  botón **Reintentar** lo intenta de nuevo.
-- **Tema claro**: con el "Tema oscuro" para sitios de Chrome activado
-  (Android), los dados y otros detalles claros ya no se vuelven oscuros e
-  ilegibles: la app mantiene el tema elegido en el menú.
-- **Rubamazzo**: la mesa siempre tiene espacio para dos filas de cartas,
-  así que ya no crece cuando llega la quinta carta; una sola fila queda en
-  el centro.
+- **Clasificación**: abierta directamente (enlace o recarga), ya no dice "Servidor no disponible" con el servidor activo; si la carga falla, el botón **Reintentar** lo intenta de nuevo.
+- **Tema claro**: con el "Tema oscuro" para sitios de Chrome activado (Android), los dados y otros detalles claros ya no se vuelven oscuros e ilegibles: la app mantiene el tema elegido en el menú.
+- **Rubamazzo**: la mesa siempre tiene espacio para dos filas de cartas, así que ya no crece cuando llega la quinta carta; una sola fila queda en el centro.
 
 ## [0.5.0] - 2026-12-15
 
 ### Añadido
 
-- **Rompecabezas del 15**: un nuevo rompecabezas para un jugador con
-  fichas pastel en una bandeja de madera. Toca, arrastra o desliza las
-  fichas (o usa las flechas) para volver a ordenarlas del 1 al 15; cada
-  mezcla se puede resolver. Tiempo y movimientos a la vista, tus
-  récords, la partida guardada para retomar y misiones en solitario,
-  como resolverlo en 80 movimientos o en menos de un minuto.
+- **Rompecabezas del 15**: un nuevo rompecabezas para un jugador con fichas pastel en una bandeja de madera. Toca, arrastra o desliza las fichas (o usa las flechas) para volver a ordenarlas del 1 al 15; cada mezcla se puede resolver. Tiempo y movimientos a la vista, tus récords, la partida guardada para retomar y misiones en solitario, como resolverlo en 80 movimientos o en menos de un minuto.
 
 ## [0.4.1] - 2026-12-15
 
 ### Cambiado
 
-- **Páginas de error**: "página no encontrada", un juego, modo o sala
-  inexistentes y los errores inesperados muestran ahora una página
-  centrada con un dibujo, una breve explicación y botones para volver a
-  los juegos, en el móvil y en el ordenador. Un error ya no vacía toda
-  la app: la barra superior se mantiene y **Reintentar** recarga solo la
-  página.
+- **Páginas de error**: "página no encontrada", un juego, modo o sala inexistentes y los errores inesperados muestran ahora una página centrada con un dibujo, una breve explicación y botones para volver a los juegos, en el móvil y en el ordenador. Un error ya no vacía toda la app: la barra superior se mantiene y **Reintentar** recarga solo la página.
 
 ### Corregido
 
-- **Farkle**: la mesa mantiene el mismo tamaño tanto al tirar los dados
-  como al elegirlos, así la página ya no salta cuando aparecen los
-  botones. **Volver a tirar** y **Guardar** ahora están uno al lado del
-  otro y siempre visibles, desactivados cuando no te toca.
+- **Farkle**: la mesa mantiene el mismo tamaño tanto al tirar los dados como al elegirlos, así la página ya no salta cuando aparecen los botones. **Volver a tirar** y **Guardar** ahora están uno al lado del otro y siempre visibles, desactivados cuando no te toca.
 
 ## [0.4.0] - 2026-12-15
 
 ### Añadido
 
-- **Ajedrez**: online, en el mismo dispositivo o contra el ordenador
-  (tres niveles, sin puntos), con todas las reglas, relojes Bullet,
-  Blitz o Rápidas y la sugerencia opcional de jugadas válidas.
-- **Juego de la Oca**: de 2 a 4 jugadores online o en un dispositivo, o
-  1 contra 1 contra el ordenador, en carrera hacia la casilla 63 entre
-  ocas, escaleras, pozo, cárcel y calavera.
-- **Sudoku 1 contra 1 online**: dos jugadores rellenan la misma cuadrícula
-  a la vez, cada casilla es para quien la encuentra primero y gana quien
-  encuentra más; 5 errores cada uno, y la partida da puntos como toda
-  partida online.
-- **Recuperación de contraseña**: **¿Has olvidado tu contraseña?** en la
-  página de inicio de sesión envía por correo un enlace, válido 30
-  minutos, para elegir una nueva.
-- **Confirmación del correo**: un correo de bienvenida al registrarse con
-  un enlace para confirmar la dirección; el perfil muestra si está
-  confirmada.
-- **Scopa**: antes de jugar se elige la duración: quien llegue antes a 11
-  puntos (como antes), una sola mano (con los mismos puntos acaba en
-  empate) o al mejor de 3 (gana quien gane 2 manos; una mano empatada no
-  cuenta).
-- **2048**: un nuevo rompecabezas para un jugador con fichas de acuarela,
-  controles por deslizamiento, flechas o WASD, deshacer jugada, un
-  tutorial guiado, la partida guardada para retomar y misiones en
-  solitario.
-- **Récords por dificultad**: una nueva pestaña Récord en la
-  clasificación ordena los mejores resultados de Snake, Sudoku, Solitario
-  y 2048, una clasificación por nivel, entre todos los jugadores o solo
-  los amigos.
+- **Ajedrez**: online, en el mismo dispositivo o contra el ordenador (tres niveles, sin puntos), con todas las reglas, relojes Bullet, Blitz o Rápidas y la sugerencia opcional de jugadas válidas.
+- **Juego de la Oca**: de 2 a 4 jugadores online o en un dispositivo, o 1 contra 1 contra el ordenador, en carrera hacia la casilla 63 entre ocas, escaleras, pozo, cárcel y calavera.
+- **Sudoku 1 contra 1 online**: dos jugadores rellenan la misma cuadrícula a la vez, cada casilla es para quien la encuentra primero y gana quien encuentra más; 5 errores cada uno, y la partida da puntos como toda partida online.
+- **Recuperación de contraseña**: **¿Has olvidado tu contraseña?** en la página de inicio de sesión envía por correo un enlace, válido 30 minutos, para elegir una nueva.
+- **Confirmación del correo**: un correo de bienvenida al registrarse con un enlace para confirmar la dirección; el perfil muestra si está confirmada.
+- **Scopa**: antes de jugar se elige la duración: quien llegue antes a 11 puntos (como antes), una sola mano (con los mismos puntos acaba en empate) o al mejor de 3 (gana quien gane 2 manos; una mano empatada no cuenta).
+- **2048**: un nuevo rompecabezas para un jugador con fichas de acuarela, controles por deslizamiento, flechas o WASD, deshacer jugada, un tutorial guiado, la partida guardada para retomar y misiones en solitario.
+- **Récords por dificultad**: una nueva pestaña Récord en la clasificación ordena los mejores resultados de Snake, Sudoku, Solitario y 2048, una clasificación por nivel, entre todos los jugadores o solo los amigos.
 
 ### Cambiado
 
-- **Snake**: un récord por cada velocidad, mostrado antes y durante la
-  partida; el antiguo récord único cuenta como el de Clásica.
-- **Al mejor de 3**: en Briscola y Rubamazzo, antes de la partida elige
-  una mano única o un duelo que gana quien gane primero 2 manos (una
-  mano empatada no cuenta).
-- **Ludo**: el dado está debajo del tablero, al alcance del pulgar, y
-  muestra claramente cuándo puedes tocarlo para tirar.
+- **Snake**: un récord por cada velocidad, mostrado antes y durante la partida; el antiguo récord único cuenta como el de Clásica.
+- **Al mejor de 3**: en Briscola y Rubamazzo, antes de la partida elige una mano única o un duelo que gana quien gane primero 2 manos (una mano empatada no cuenta).
+- **Ludo**: el dado está debajo del tablero, al alcance del pulgar, y muestra claramente cuándo puedes tocarlo para tirar.
 - **Farkle**: se tira tocando los dados, en lugar de un botón aparte.
-- **Actualizaciones**: una nueva versión espera, hasta 30 minutos, a que
-  haya pocos jugadores en una partida en línea.
+- **Actualizaciones**: una nueva versión espera, hasta 30 minutos, a que haya pocos jugadores en una partida en línea.
 
 ## [0.3.0] - 2026-12-15
 
 ### Añadido
 
-- **Dominó**: entre 2 o 4 jugadores, todos contra todos o por parejas,
-  online o contra el ordenador, con las fichas jugables resaltadas y una
-  sola mano o una partida a 50 o 100.
-- **Actualizaciones del servidor**: las partidas en curso se guardan y se
-  reanudan solas tras una actualización.
-- **Misiones más difíciles**: misiones para un jugador ligadas a un nivel
-  de dificultad, con recompensas mayores; las partidas a un nivel inferior
-  no cuentan.
-- **Damas italianas**: online, en el mismo dispositivo o contra el
-  ordenador, con captura obligatoria u opcional y límite de tiempo
-  opcional.
-- **Maratón**: una serie al mejor de 3 o de 5 juegos distintos entre dos
-  jugadores, elegidos por turnos con sus reglas, en el mismo dispositivo o
-  en línea, con una bonificación para quien gana.
-- **Solitario Desafío**: una carrera de Klondike para dos con el mismo
-  mazo, online o contra el ordenador. También se juega solo, robando
-  1 o 3 cartas, con misiones propias.
-- **Aspectos de Snake**: diez aspectos para la serpiente, cada uno
-  desbloqueado por una misión propia de Snake (sin puntos), que se
-  eligen con el nuevo botón **Aspectos**.
-- **Farkle**: nuevo juego de dados de 2 a 4 jugadores, en línea, en el
-  mismo dispositivo o contra el ordenador: guarda los puntos o vuelve a
-  tirar arriesgándote a un Farkle.
-- **Títulos y marcos**: se desbloquean en hitos de nivel (de 5 a 5000),
-  más vistosos en cada paso. Se eligen en el perfil y aparecen en la
-  clasificación y junto a tu nombre en las partidas.
-- **Sudoku**: nuevo juego para un jugador con cuatro niveles, notas,
-  pistas que se ganan completando una caja y el mejor tiempo por nivel; la
-  partida en curso se guarda.
-- **Sonido**: efectos para botones, turnos y los movimientos de cada
-  juego, más música opcional. Se ajustan en la sección **Audio** del
-  perfil o se silencian desde la barra superior.
-- **Misiones para un jugador**: de Snake, Sudoku y Solitario Desafío, en
-  una nueva pestaña del perfil, dan puntos extra. Las partidas sin
-  conexión cuentan en cuanto vuelves a estar online.
-- **Versión de la app**: junto a **Novedades** en el menú del avatar y
-  en la página **Novedades**.
+- **Dominó**: entre 2 o 4 jugadores, todos contra todos o por parejas, online o contra el ordenador, con las fichas jugables resaltadas y una sola mano o una partida a 50 o 100.
+- **Actualizaciones del servidor**: las partidas en curso se guardan y se reanudan solas tras una actualización.
+- **Misiones más difíciles**: misiones para un jugador ligadas a un nivel de dificultad, con recompensas mayores; las partidas a un nivel inferior no cuentan.
+- **Damas italianas**: online, en el mismo dispositivo o contra el ordenador, con captura obligatoria u opcional y límite de tiempo opcional.
+- **Maratón**: una serie al mejor de 3 o de 5 juegos distintos entre dos jugadores, elegidos por turnos con sus reglas, en el mismo dispositivo o en línea, con una bonificación para quien gana.
+- **Solitario Desafío**: una carrera de Klondike para dos con el mismo mazo, online o contra el ordenador. También se juega solo, robando 1 o 3 cartas, con misiones propias.
+- **Aspectos de Snake**: diez aspectos para la serpiente, cada uno desbloqueado por una misión propia de Snake (sin puntos), que se eligen con el nuevo botón **Aspectos**.
+- **Farkle**: nuevo juego de dados de 2 a 4 jugadores, en línea, en el mismo dispositivo o contra el ordenador: guarda los puntos o vuelve a tirar arriesgándote a un Farkle.
+- **Títulos y marcos**: se desbloquean en hitos de nivel (de 5 a 5000), más vistosos en cada paso. Se eligen en el perfil y aparecen en la clasificación y junto a tu nombre en las partidas.
+- **Sudoku**: nuevo juego para un jugador con cuatro niveles, notas, pistas que se ganan completando una caja y el mejor tiempo por nivel; la partida en curso se guarda.
+- **Sonido**: efectos para botones, turnos y los movimientos de cada juego, más música opcional. Se ajustan en la sección **Audio** del perfil o se silencian desde la barra superior.
+- **Misiones para un jugador**: de Snake, Sudoku y Solitario Desafío, en una nueva pestaña del perfil, dan puntos extra. Las partidas sin conexión cuentan en cuanto vuelves a estar online.
+- **Versión de la app**: junto a **Novedades** en el menú del avatar y en la página **Novedades**.
 
 ### Cambiado
 
 - **Servidor**: usa mucha menos memoria (unos 85 MB en lugar de 220 MB).
-- **Fin de partida**: el resultado aparece sobre la mesa, sin desplazarse,
-  y se puede reducir para ver el tablero.
-- **Amigos**: te ven **En partida** también contra el ordenador, solo o
-  en el mismo dispositivo.
-- **Despliegues**: la app se actualiza solo cuando se publica una nueva
-  release.
-- **Misiones diarias**: un juego nuevo entra en ellas desde el día
-  siguiente a su salida.
-- **Partidas individuales**: una partida de Sudoku o Solitario dejada a
-  medias termina como perdida al empezar otra (tras preguntarlo), así
-  cuenta enseguida para las misiones.
-- **Snake**: tras 20 frutas la serpiente atraviesa las paredes y sale por
-  el lado opuesto; el marco de la arena pasa a ser discontinuo para
-  indicarlo.
+- **Fin de partida**: el resultado aparece sobre la mesa, sin desplazarse, y se puede reducir para ver el tablero.
+- **Amigos**: te ven **En partida** también contra el ordenador, solo o en el mismo dispositivo.
+- **Despliegues**: la app se actualiza solo cuando se publica una nueva release.
+- **Misiones diarias**: un juego nuevo entra en ellas desde el día siguiente a su salida.
+- **Partidas individuales**: una partida de Sudoku o Solitario dejada a medias termina como perdida al empezar otra (tras preguntarlo), así cuenta enseguida para las misiones.
+- **Snake**: tras 20 frutas la serpiente atraviesa las paredes y sale por el lado opuesto; el marco de la arena pasa a ser discontinuo para indicarlo.
 
 ### Corregido
 
-- **«Te toca»**: tocar el mensaje ya no pasa el toque al tablero de
-  debajo.
-- **El ahorcado**: las palabras largas caben en el móvil, encogiéndose o
-  pasando a la línea siguiente en lugar de ensanchar la página.
-- **Invitar amigos**: los nombres vuelven a estar alineados junto al
-  avatar.
-- **Favoritos**: ya no faltan si la app se abre mientras el servidor aún
-  se está iniciando; una pantalla de carga se muestra hasta que llegan.
-- **Misiones diarias**: ya no cambian durante el día cuando sale un juego
-  nuevo.
+- **«Te toca»**: tocar el mensaje ya no pasa el toque al tablero de debajo.
+- **El ahorcado**: las palabras largas caben en el móvil, encogiéndose o pasando a la línea siguiente en lugar de ensanchar la página.
+- **Invitar amigos**: los nombres vuelven a estar alineados junto al avatar.
+- **Favoritos**: ya no faltan si la app se abre mientras el servidor aún se está iniciando; una pantalla de carga se muestra hasta que llegan.
+- **Misiones diarias**: ya no cambian durante el día cuando sale un juego nuevo.
 
 ## [0.2.0] - 2026-12-14
 
 ### Añadido
 
-- **Snake**: el primer juego para un jugador, con control deslizando o con
-  flechas, velocidad clásica que crece con cada fruta o un nivel fijo, y
-  récord personal.
-- **Air Hockey**: 1 contra 1 en tiempo real, online o contra el ordenador,
-  a 5, 7 o 10 goles, en seis mesas o una al azar.
-- **Batalla Naval**: online o contra el ordenador, con la flota colocada a
-  mano o al azar, mapas con islas, y a elegir un disparo extra al acertar
-  y un tiempo límite.
-- **Change!**: juego de cartas de memoria y farol de 2 a 4 jugadores,
-  con poderes de las cartas, descarte rápido y **Change!** para cerrar
-  con el total más bajo.
-- **Línea 4**: online, contra el ordenador o dos en el mismo
-  dispositivo, con tableros más grandes, un modo que elimina filas y
-  límites de tiempo.
-- **De un vistazo**: online, contra el ordenador o dos en el mismo dispositivo,
-  con tres tamaños de tablero, seis temas de imágenes y un temporizador
-  opcional.
-- **Piedra, Papel o Tijera**: online o contra el ordenador, con Lagarto y
-  Spock, al mejor de 3/5/7 y un temporizador.
-- **Scartino**: la nueva variante **Cierre especial** permite cerrar con
-  una carta especial.
-- **Juegos de cartas**: en Briscola, Scopa, Rubamazzo y Scartino las
-  cartas se mueven con una animación, y el siguiente jugador espera un
-  momento antes de jugar.
-- **Páginas de los juegos**: una portada ilustrada y reglas ilustradas
-  para cada juego.
-- **Novedades**: una página en el menú del avatar, con este changelog en
-  tu idioma.
-- **Partida en curso**: un banner te lleva de vuelta a ella mientras ves
-  otras páginas.
-- **Vistas previas de enlaces**: los enlaces compartidos muestran una
-  tarjeta con el logo.
+- **Snake**: el primer juego para un jugador, con control deslizando o con flechas, velocidad clásica que crece con cada fruta o un nivel fijo, y récord personal.
+- **Air Hockey**: 1 contra 1 en tiempo real, online o contra el ordenador, a 5, 7 o 10 goles, en seis mesas o una al azar.
+- **Batalla Naval**: online o contra el ordenador, con la flota colocada a mano o al azar, mapas con islas, y a elegir un disparo extra al acertar y un tiempo límite.
+- **Change!**: juego de cartas de memoria y farol de 2 a 4 jugadores, con poderes de las cartas, descarte rápido y **Change!** para cerrar con el total más bajo.
+- **Línea 4**: online, contra el ordenador o dos en el mismo dispositivo, con tableros más grandes, un modo que elimina filas y límites de tiempo.
+- **De un vistazo**: online, contra el ordenador o dos en el mismo dispositivo, con tres tamaños de tablero, seis temas de imágenes y un temporizador opcional.
+- **Piedra, Papel o Tijera**: online o contra el ordenador, con Lagarto y Spock, al mejor de 3/5/7 y un temporizador.
+- **Scartino**: la nueva variante **Cierre especial** permite cerrar con una carta especial.
+- **Juegos de cartas**: en Briscola, Scopa, Rubamazzo y Scartino las cartas se mueven con una animación, y el siguiente jugador espera un momento antes de jugar.
+- **Páginas de los juegos**: una portada ilustrada y reglas ilustradas para cada juego.
+- **Novedades**: una página en el menú del avatar, con este changelog en tu idioma.
+- **Partida en curso**: un banner te lleva de vuelta a ella mientras ves otras páginas.
+- **Vistas previas de enlaces**: los enlaces compartidos muestran una tarjeta con el logo.
 
 ### Cambiado
 
-- **Batalla Naval**: arrastra los barcos al mar, toca dos veces para
-  girarlos o usa las flechas y R con el teclado.
+- **Batalla Naval**: arrastra los barcos al mar, toca dos veces para girarlos o usa las flechas y R con el teclado.
 - **Batalla Naval**: estilo de acuarela y una nueva portada.
-- **Aspecto**: nuevo logo pastel y un tema de acuarela, claro y oscuro,
-  con fuentes incluidas que funcionan sin conexión.
-- **Barra superior**: solo la clasificación y el avatar; el menú del
-  avatar tiene perfil, amigos, idioma y tema.
-- **Botones**: reaccionan al pasar el ratón, al pulsarlos y al foco del
-  teclado.
-- **Pantalla de bienvenida**: en líneas separadas, con el botón
-  **Explora nuestros juegos** destacado.
-- **Perfil**: las secciones Misiones y Avatar se pueden plegar, y los
-  avatares muestran cómo se desbloquearon.
-- **«Te toca»**: aparece solo tras 5 segundos de inactividad en tu turno,
-  y ya no bloquea los toques.
-- **Actualizaciones**: una nueva versión de la app se instala sola fuera
-  de las partidas, sin preguntar.
+- **Aspecto**: nuevo logo pastel y un tema de acuarela, claro y oscuro, con fuentes incluidas que funcionan sin conexión.
+- **Barra superior**: solo la clasificación y el avatar; el menú del avatar tiene perfil, amigos, idioma y tema.
+- **Botones**: reaccionan al pasar el ratón, al pulsarlos y al foco del teclado.
+- **Pantalla de bienvenida**: en líneas separadas, con el botón **Explora nuestros juegos** destacado.
+- **Perfil**: las secciones Misiones y Avatar se pueden plegar, y los avatares muestran cómo se desbloquearon.
+- **«Te toca»**: aparece solo tras 5 segundos de inactividad en tu turno, y ya no bloquea los toques.
+- **Actualizaciones**: una nueva versión de la app se instala sola fuera de las partidas, sin preguntar.
 - **Partidas online**: salir con el botón atrás pide confirmación antes.
 - **Scartino**: la última carta debe ser un número.
 - **Documentación**: README y changelog también en inglés y español.
@@ -378,63 +206,43 @@ y este proyecto sigue el [Versionado Semántico](https://semver.org/lang/es/spec
 ### Corregido
 
 - **Desplazamiento**: más fluido en todas las páginas.
-- **Orden «Más recientes»**: ahora muestra de verdad primero los últimos
-  juegos.
-- **Perfil y amigos**: las páginas ya no se quedan en blanco si no se
-  puede contactar con el servidor.
-- **Lista de amigos**: mostraba un nivel más bajo, sin los puntos de las
-  misiones.
-- **Salas**: crear una desde la página de un juego abierta directamente
-  daba «Sala no encontrada».
+- **Orden «Más recientes»**: ahora muestra de verdad primero los últimos juegos.
+- **Perfil y amigos**: las páginas ya no se quedan en blanco si no se puede contactar con el servidor.
+- **Lista de amigos**: mostraba un nivel más bajo, sin los puntos de las misiones.
+- **Salas**: crear una desde la página de un juego abierta directamente daba «Sala no encontrada».
 
 ## [0.1.0] - 2026-12-13
 
 ### Añadido
 
-- **App**: instalable (PWA), con un catálogo de juegos que se pueden jugar
-  sin conexión contra el ordenador o en el mismo dispositivo.
-- **Salas online**: un código de 4 letras, un enlace para compartir y
-  revanchas.
-- **Juegos**: Tres en raya, Ludo, Rubamazzo, Scopa, Briscola, El ahorcado
-  y Scartino, un juego de cartas original; rivales del ordenador para cada
-  uno, y variantes de reglas para los juegos de cartas y El ahorcado.
-- **Pantalla de espectador**: muestra una partida en la TV, con un código
-  QR para unirse.
-- **Cuentas**: opcionales; los invitados siguen jugando, y al registrarse
-  conservan sus puntos.
-- **Perfil**: puntos, niveles infinitos, estadísticas, juego favorito y
-  avatares que se desbloquean jugando.
-- **Misiones**: diarias, a largo plazo y desafíos contrarreloj que dan
-  puntos extra y avatares.
+- **App**: instalable (PWA), con un catálogo de juegos que se pueden jugar sin conexión contra el ordenador o en el mismo dispositivo.
+- **Salas online**: un código de 4 letras, un enlace para compartir y revanchas.
+- **Juegos**: Tres en raya, Ludo, Rubamazzo, Scopa, Briscola, El ahorcado y Scartino, un juego de cartas original; rivales del ordenador para cada uno, y variantes de reglas para los juegos de cartas y El ahorcado.
+- **Pantalla de espectador**: muestra una partida en la TV, con un código QR para unirse.
+- **Cuentas**: opcionales; los invitados siguen jugando, y al registrarse conservan sus puntos.
+- **Perfil**: puntos, niveles infinitos, estadísticas, juego favorito y avatares que se desbloquean jugando.
+- **Misiones**: diarias, a largo plazo y desafíos contrarreloj que dan puntos extra y avatares.
 - **Clasificaciones**: global, por juego, personal y entre amigos.
 - **Amigos**: solicitudes, estado online e invitaciones a cualquier juego.
 - **Reacciones**: emoji y frases predefinidas en las partidas online.
-- **Catálogo**: juegos favoritos fijados arriba, y orden por más
-  recientes, A–Z o más jugados.
+- **Catálogo**: juegos favoritos fijados arriba, y orden por más recientes, A–Z o más jugados.
 - **Idiomas**: inglés y español además del italiano.
-- **Pantallas**: bienvenida, banner de turno, final de partida y reglas en
-  cada juego.
+- **Pantallas**: bienvenida, banner de turno, final de partida y reglas en cada juego.
 - **Tema**: claro y oscuro.
-- **Para desarrolladores**: Docker, bases de datos SQLite, Turso o
-  PostgreSQL, despliegue en Render, tests automáticos y notas de versión a
-  partir de este changelog.
+- **Para desarrolladores**: Docker, bases de datos SQLite, Turso o PostgreSQL, despliegue en Render, tests automáticos y notas de versión a partir de este changelog.
 
 ### Cambiado
 
-- **Puntos**: dependen de cuánto duró la partida, hasta 50 por una
-  victoria, 25 por un empate y 10 por una derrota.
+- **Puntos**: dependen de cuánto duró la partida, hasta 50 por una victoria, 25 por un empate y 10 por una derrota.
 - **Clasificación**: solo muestra a los jugadores registrados.
 - **Revancha**: cualquier jugador puede iniciarla, no solo el anfitrión.
 - **Nombre**: la app ahora se llama TRUESAVE, con un nuevo logo.
-- **Cartas italianas**: Briscola, Scopa y Rubamazzo usan las auténticas
-  cartas Piacentine.
-- **Interfaz**: iconos en lugar de emoji, y direcciones de las páginas en
-  inglés (las antiguas redirigen).
+- **Cartas italianas**: Briscola, Scopa y Rubamazzo usan las auténticas cartas Piacentine.
+- **Interfaz**: iconos en lugar de emoji, y direcciones de las páginas en inglés (las antiguas redirigen).
 
 ### Corregido
 
-- **App instalada**: ya no se queda en una versión antigua hasta que se
-  reinicia.
+- **App instalada**: ya no se queda en una versión antigua hasta que se reinicia.
 - **Banner de turno**: tocarlo ya no hace un movimiento debajo.
 - **Scopa**: sus cartas ya no usan los estilos de las cartas de Scartino.
 - **Rubamazzo**: el diseño ya no salta cuando la mano o la mesa se vacían.
