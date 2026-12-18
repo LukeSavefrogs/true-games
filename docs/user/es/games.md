@@ -5,7 +5,7 @@
 Toca **Explora nuestros juegos** para abrir el catálogo.
 
 - Toca la estrella de un juego para marcarlo como favorito: los favoritos siempre quedan arriba.
-- El botón con dos flechas muestra el orden de los demás juegos. Tócalo para elegir **Más recientes**, **Orden alfabético** o **Más jugados** (por todos los jugadores): tu elección se guarda en este dispositivo.
+- El botón con dos flechas muestra el orden de los demás juegos. Tócalo para elegir **Más recientes**, **Orden alfabético**, **Más jugados por ti** o **Más jugados por todos**: tu elección se guarda en este dispositivo.
 - Busca un juego por nombre. **Filtros** muestra solo los juegos para cierto número de jugadores o de una categoría (cartas, tablero, dados, estrategia, rompecabezas, palabras, arcade, rápidos).
 
 Cada juego tiene sus **Reglas**, antes de la partida y durante ella.

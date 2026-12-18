@@ -5,7 +5,7 @@
 Tap **Browse our games** to open the catalogue.
 
 - Tap the star on a game to make it a favorite: favorites always stay at the top.
-- The button with two arrows shows the order of the other games. Tap it to choose **Newest**, **Alphabetical** or **Most played** (by all players): your choice is remembered on this device.
+- The button with two arrows shows the order of the other games. Tap it to choose **Newest**, **Alphabetical**, **Most played by you** or **Most played by all**: your choice is remembered on this device.
 - Search a game by name. **Filters** shows only the games for a number of players or of a category (cards, board, dice, strategy, puzzles, words, arcade, quick).
 
 Every game has its **Rules**, before the game and during it.
