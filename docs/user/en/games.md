@@ -15,7 +15,7 @@ Every game has its **Rules**, before the game and during it.
 - **Online**: create a room and share the link, or invite your friends. Online games give points.
 - **Against the computer**: on your device, at the level you choose.
 - **On the same device**: two players take turns on one screen.
-- **Alone**: single-player games such as Snake, Sudoku, 2048, Gioco del 15, Catch the Mole and Block Rain.
+- **Alone**: single-player games such as Snake, Sudoku, 2048, Gioco del 15, Catch the Mole, Block Rain and Block Puzzle.
 
 Only one single-player game can stay unfinished. If you start another game, the app asks first, then closes the unfinished one as lost.
 

@@ -8,6 +8,10 @@ El formato se basa en [Keep a Changelog](https://keepachangelog.com/es-ES/1.1.0/
 
 ## [Unreleased]
 
+### Añadido
+
+- **Puzle de bloques** _(nuevo juego)_: un rompecabezas de madera individual. Coloca las piezas donde quieras en el tablero para completar filas y columnas (y recuadros 3×3 en el de 9×9), arrastrándolas o tocándolas.
+
 ### Corregido
 
 - **Lluvia de bloques**, **Snake**, **Sudoku**, **2048**, **Rompecabezas del 15** y **Atrapa el topo**: el resultado al final de la partida ahora aparece en el centro de la pantalla, como en los demás juegos, y no encima del tablero.

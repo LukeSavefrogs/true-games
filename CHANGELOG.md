@@ -8,6 +8,10 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 
 ## [Unreleased]
 
+### Added
+
+- **Block Puzzle** _(new game)_: a single-player wooden puzzle. Place the pieces anywhere on the board to fill rows and columns (and 3×3 boxes on the 9×9 board), by dragging or tapping.
+
 ### Fixed
 
 - **Block Rain**, **Snake**, **Sudoku**, **2048**, **15 Puzzle** and **Catch the Mole**: the end-of-game result now shows in the middle of the screen, like in the other games, instead of over the board.

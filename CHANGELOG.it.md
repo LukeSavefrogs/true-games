@@ -8,6 +8,10 @@ Il formato si basa su [Keep a Changelog](https://keepachangelog.com/it-IT/1.1.0/
 
 ## [Unreleased]
 
+### Aggiunto
+
+- **Puzzle di blocchi** _(nuovo gioco)_: un rompicapo in legno in singolo. Sistema i pezzi dove vuoi sulla griglia per completare righe e colonne (e riquadri 3×3 sulla 9×9), trascinandoli o toccandoli.
+
 ### Corretto
 
 - **Pioggia di blocchi**, **Snake**, **Sudoku**, **2048**, **Gioco del 15** e **Acchiappa la talpa**: il risultato di fine partita ora compare al centro dello schermo, come negli altri giochi, e non sopra il tabellone.
