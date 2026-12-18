@@ -120,7 +120,8 @@ export async function pushMessage(event: PushEvent, lang: Parameters<typeof tran
       };
     }
     case 'new-game': {
-      const names = await Promise.all(event.games.map((g) => translate(lang, GAME_NAMES[g])));
+      // Quoted, so names like "Gioco del 15" read as names in the sentence.
+      const names = await Promise.all(event.games.map(async (g) => `“${await translate(lang, GAME_NAMES[g])}”`));
       const games = new Intl.ListFormat(lang ?? DEFAULT_LANG, { type: 'conjunction' }).format(names);
       const one = names.length === 1;
       return {

@@ -67,12 +67,12 @@ describe('push notifications', () => {
   it('names the new games, in the player language', async () => {
     expect(await pushMessage({ kind: 'new-game', games: ['blocks'] }, 'en')).toEqual({
       title: 'New game on TRUESAVE',
-      body: 'You can now play Block Rain',
+      body: 'You can now play “Block Rain”',
       url: '/game/blocks',
       tag: 'new-game',
     });
     expect(await pushMessage({ kind: 'new-game', games: ['fifteen', 'blocks'] }, 'es')).toMatchObject({
-      body: 'Ahora puedes jugar a Rompecabezas del 15 y Lluvia de bloques',
+      body: 'Ahora puedes jugar a “Rompecabezas del 15” y “Lluvia de bloques”',
       url: '/games',
     });
   });
@@ -154,7 +154,7 @@ describe('push notifications', () => {
     expect(sent.map((s) => s.endpoint)).toEqual(['https://fcm.googleapis.com/fcm/send/tablet']);
     const message = JSON.parse(sent[0].payload);
     expect(message.tag).toBe('new-game');
-    expect(message.body).toMatch(/^You can now play Block Rain\b/);
+    expect(message.body).toMatch(/^You can now play “Block Rain”/);
     expect(message.body).not.toContain('Snake');
     expect(await announceNewGames()).toBe(0);
   });
