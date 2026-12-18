@@ -789,8 +789,9 @@ async function countPlays(id?: PlayerId): Promise<Record<string, number>> {
 /**
  * Everyone's `countPlays`. Once they're older than PLAYS_TTL_MS they are
  * counted again in the background: meanwhile, or if it fails, the last ones do.
+ * Null if there are none yet.
  */
-async function globalPlays(): Promise<Record<string, number>> {
+async function globalPlays(): Promise<Record<string, number> | null> {
   if (!allPlays || Date.now() - countedAt >= PLAYS_TTL_MS) {
     counting ??= countPlays()
       .then((counts) => {
@@ -801,7 +802,7 @@ async function globalPlays(): Promise<Record<string, number>> {
       .finally(() => void (counting = null));
     if (!allPlays) await Promise.race([counting, sleep(PLAYS_WAIT_MS, undefined, { ref: false })]);
   }
-  return allPlays ?? {};
+  return allPlays;
 }
 
 /** The player's starred games and play counts, and everyone's, for the home catalog. */

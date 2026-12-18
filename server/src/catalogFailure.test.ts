@@ -17,5 +17,5 @@ const { catalogPrefs } = await import('./db');
 
 it("sends the favorites even when counting everyone's games takes too long", async () => {
   // Each of the three tables answers 2 for the player.
-  expect(await catalogPrefs('anna')).toEqual({ favorites: ['scopa'], plays: { scopa: 6 }, allPlays: {} });
+  expect(await catalogPrefs('anna')).toEqual({ favorites: ['scopa'], plays: { scopa: 6 }, allPlays: null });
 });

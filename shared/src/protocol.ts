@@ -212,8 +212,8 @@ export interface CatalogPrefs {
   favorites: string[];
   /** Games the player played, online or on the device, by game id. */
   plays: Record<string, number>;
-  /** The same, for all the players together. */
-  allPlays: Record<string, number>;
+  /** The same, for all the players together; null until the server has counted them. */
+  allPlays: Record<string, number> | null;
 }
 
 export interface ClientToServer {
