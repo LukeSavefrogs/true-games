@@ -12,7 +12,7 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 
 - **Block Rain** _(new game)_: a single-player game where you fit the falling blocks together to fill whole lines, with three difficulties.
 - **Notifications**: when a new version brings new games, players with notifications on get a notification about them. Turn it off under **New games** in the profile.
-- **Habanero** _(new game)_: a card game for 2 to 4 players, online or against the CPU (three levels, up to three opponents). Play your action cards and then draw, and whoever draws a Habanero without a Glass of Milk is out. The last one left wins, and Spit cancels a card even outside your turn.
+- **Habanero** _(new game)_: a card game for 2 to 4 players, online or against the CPU (three levels, up to three opponents). Play your action cards and then draw, and whoever draws a "Habanero" without a "Glass of Milk" is out. The last one left wins, and "Spit" cancels a card even outside your turn.
 
 ### Fixed
 

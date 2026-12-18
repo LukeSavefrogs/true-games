@@ -12,7 +12,7 @@ Il formato si basa su [Keep a Changelog](https://keepachangelog.com/it-IT/1.1.0/
 
 - **Pioggia di blocchi** _(nuovo gioco)_: un gioco per un giocatore in cui incastri i blocchi che cadono per riempire righe intere, con tre difficoltà.
 - **Notifiche**: quando una nuova versione porta nuovi giochi, chi ha le notifiche attive riceve una notifica che li annuncia. Si può disattivare da **Nuovi giochi** nel profilo.
-- **Habanero** _(nuovo gioco)_: un gioco di carte da 2 a 4 giocatori, online o contro la CPU (tre livelli, fino a tre avversari). Gioca le carte azione e poi pesca, e chi pesca un Habanero senza un Bicchiere di Latte è fuori. Vince l'ultimo che resta, e Sputa annulla una carta anche fuori dal proprio turno.
+- **Habanero** _(nuovo gioco)_: un gioco di carte da 2 a 4 giocatori, online o contro la CPU (tre livelli, fino a tre avversari). Gioca le carte azione e poi pesca, e chi pesca un "Habanero" senza un "Bicchiere di Latte" è fuori. Vince l'ultimo che resta, e "Sputa" annulla una carta anche fuori dal proprio turno.
 
 ### Corretto
 

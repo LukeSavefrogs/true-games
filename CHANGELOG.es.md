@@ -12,7 +12,7 @@ El formato se basa en [Keep a Changelog](https://keepachangelog.com/es-ES/1.1.0/
 
 - **Lluvia de bloques** _(nuevo juego)_: un juego individual en el que encajas los bloques que caen para llenar líneas enteras, con tres dificultades.
 - **Notificaciones**: cuando una nueva versión trae juegos nuevos, quien tiene las notificaciones activadas recibe una notificación que los anuncia. Se puede desactivar en **Nuevos juegos** en el perfil.
-- **Habanero** _(nuevo juego)_: un juego de cartas de 2 a 4 jugadores, online o contra la CPU (tres niveles, hasta tres rivales). Juega tus cartas de acción y luego roba, y quien roba un Habanero sin un Vaso de Leche queda fuera. Gana el último que queda, y Escupe anula una carta incluso fuera de tu turno.
+- **Habanero** _(nuevo juego)_: un juego de cartas de 2 a 4 jugadores, online o contra la CPU (tres niveles, hasta tres rivales). Juega tus cartas de acción y luego roba, y quien roba un "Habanero" sin un "Vaso de Leche" queda fuera. Gana el último que queda, y "Escupe" anula una carta incluso fuera de tu turno.
 
 ### Corregido
 
