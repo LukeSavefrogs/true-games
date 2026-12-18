@@ -20,7 +20,13 @@ import { briscola, briscolaCpuMove, briscolaView, type BriscolaState } from './g
 import { domino, dominoCpuMove, dominoView, type DominoState } from './games/domino';
 import { farkle, farkleCpuMove, type FarkleLevel, type FarkleState } from './games/farkle';
 import { fivedice, fiveDiceCpuMove, type FiveDiceLevel, type FiveDiceState } from './games/fivedice';
-import { habanero, habaneroCpuMove, type HabaneroLevel, type HabaneroState } from './games/habanero';
+import {
+  habanero,
+  habaneroCpuDiscard,
+  habaneroCpuMove,
+  type HabaneroLevel,
+  type HabaneroState,
+} from './games/habanero';
 import { kaboo, kabooCpuMove, type KabooState } from './games/kaboo';
 import { forza4, forza4CpuMove, type Forza4State } from './games/forza4';
 import { ludo, ludoCpuMove, type LudoState } from './games/ludo';
@@ -38,6 +44,8 @@ interface Case<S> {
   players: number[];
   options?: Record<string, boolean | string>[];
   cpu(s: S, player: PlayerId): unknown;
+  /** Who moves next when it's nobody's turn because several players have to move. */
+  anyone?(s: S): PlayerId | null;
   /** Total number of cards, checked after every move. */
   cards?(s: S): number;
   total?: number;
@@ -50,7 +58,7 @@ function playOut<S>(c: Case<S>, players: PlayerId[], options?: Record<string, bo
   for (let moves = 0; moves < 20_000; moves++) {
     const result = c.game.result(s);
     if (result) return { s, result, moves };
-    const player = c.game.currentPlayer(s);
+    const player = c.game.currentPlayer(s) ?? c.anyone?.(s) ?? null;
     // Nobody's turn (e.g. everyone looking at their cards): the time limit passes.
     const at = c.game.deadline?.(s) ?? null;
     if (player === null && at !== null) {
@@ -173,11 +181,14 @@ const cases = [
   } satisfies Case<FiveDiceState>,
   {
     game: habanero,
-    players: [2, 3, 4],
+    players: [2, 3, 4, 5, 6],
     options: [{}, { timer: '20' }],
     // Nobody answers with a Sputa here: the time to answer runs out.
-    cpu: (s: HabaneroState, p: PlayerId) =>
-      habaneroCpuMove(s, p, (['facile', 'medio', 'difficile'] as HabaneroLevel[])[s.turn % 3]),
+    cpu(s: HabaneroState, p: PlayerId) {
+      const level = (['facile', 'medio', 'difficile'] as HabaneroLevel[])[s.turn % 3];
+      return habaneroCpuDiscard(s, p, level) ?? habaneroCpuMove(s, p, level);
+    },
+    anyone: (s: HabaneroState) => (s.phase === 'discard' ? s.players[s.discarding![0]] : null),
   } satisfies Case<HabaneroState>,
   {
     game: dama,
