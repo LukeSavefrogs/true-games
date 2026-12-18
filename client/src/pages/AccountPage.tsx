@@ -11,7 +11,6 @@ import { Missions } from '../components/Missions';
 import { FavoriteGame, ProfileCard } from '../components/ProfileCard';
 import { RewardPicker } from '../components/RewardPicker';
 import { PasswordInput } from '../components/PasswordInput';
-import { ShareProfile } from '../components/ShareProfile';
 import { formatDate, tError } from '../i18n';
 import {
   changeUsername,
@@ -104,9 +103,7 @@ function Profile({ account }: { account: Account }) {
               <Pencil size={16} />
             </button>
           }
-        >
-          <ShareProfile username={account.username} />
-        </ProfileCard>
+        />
 
         {!account.emailVerified && <EmailNotice />}
 

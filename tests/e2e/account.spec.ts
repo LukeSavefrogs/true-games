@@ -95,6 +95,13 @@ test('a profile link shows the stats to a guest, and lets an account ask for fri
   await expect(guest.getByText('Non ancora in classifica')).toBeVisible();
   await expect(guest.getByText(`${fabio}@example.com`)).toHaveCount(0);
 
+  // Where the browser can't share, the link is copied.
+  await guest.context().grantPermissions(['clipboard-read', 'clipboard-write']);
+  await guest.evaluate(() => Object.defineProperty(navigator, 'share', { value: undefined }));
+  await guest.getByRole('button', { name: 'Condividi profilo' }).click();
+  await expect(guest.getByRole('button', { name: 'Link copiato' })).toBeVisible();
+  expect(await guest.evaluate(() => navigator.clipboard.readText())).toMatch(new RegExp(`/user/${fabio}$`));
+
   // With an account, from the same page.
   await register(guest, giada, `${giada}@example.com`, 'password-giada');
   await open(guest, `/user/${fabio}`);

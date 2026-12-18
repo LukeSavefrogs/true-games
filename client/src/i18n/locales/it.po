@@ -3368,12 +3368,12 @@ msgid "Copia il link del profilo"
 msgstr "Copia il link del profilo"
 
 #: src/components/ShareProfile.tsx
-msgid "Link copiato"
-msgstr "Link copiato"
-
-#: src/components/ShareProfile.tsx
 msgid "Condividi profilo"
 msgstr "Condividi profilo"
+
+#: src/components/ShareProfile.tsx
+msgid "Link copiato"
+msgstr "Link copiato"
 
 #: src/components/SortMenu.tsx
 msgid "Ordina: {order}"

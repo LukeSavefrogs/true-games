@@ -3,7 +3,7 @@ import { Check, Share2 } from 'lucide-react';
 import { useState } from 'react';
 import { profilePath } from '../net/profile';
 
-/** Shares the link to a player's public page, or copies it where sharing isn't available. */
+/** Icon on a profile's cover: shares the link to the player's public page, or copies it where sharing isn't available. */
 export function ShareProfile({ username }: { username: string }) {
   const [copied, setCopied] = useState(false);
 
@@ -27,8 +27,20 @@ export function ShareProfile({ username }: { username: string }) {
   }
 
   return (
-    <button type="button" className="btn small" onClick={() => void share()}>
-      {copied ? <Check size={16} /> : <Share2 size={16} />} {copied ? t`Link copiato` : t`Condividi profilo`}
+    <button
+      type="button"
+      className="profile-share"
+      title={t`Condividi profilo`}
+      aria-label={copied ? t`Link copiato` : t`Condividi profilo`}
+      onClick={() => void share()}
+    >
+      {copied ? (
+        <>
+          <Check size={18} /> {t`Link copiato`}
+        </>
+      ) : (
+        <Share2 size={18} />
+      )}
     </button>
   );
 }

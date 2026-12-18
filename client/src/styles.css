@@ -570,6 +570,7 @@ h2,
   .topbar nav a,
   .rules-btn,
   .icon-btn,
+  .profile-share,
   .account-toggle,
   .theme-toggle,
   .sound-toggle,
@@ -2012,12 +2013,30 @@ main:has(.reactions) {
 
 /* Account profile */
 .profile-card {
+  position: relative;
   padding: 0;
   overflow: hidden;
 }
 .profile-cover {
   height: 84px;
   background: var(--wash);
+}
+.profile-share {
+  position: absolute;
+  top: 12px;
+  right: 12px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.4rem;
+  min-width: 40px;
+  height: 40px;
+  padding: 0 10px;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  background: var(--card);
+  font-size: 0.85rem;
+  font-weight: 600;
 }
 .profile-head {
   display: flex;

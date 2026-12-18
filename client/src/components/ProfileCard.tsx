@@ -7,6 +7,7 @@ import { tr } from '../i18n';
 import { Avatar } from './Avatar';
 import { LevelBar } from './Level';
 import { PlayerTitle } from './PlayerTitle';
+import { ShareProfile } from './ShareProfile';
 
 interface Props {
   name: string;
@@ -28,7 +29,9 @@ export function ProfileCard({ name, avatar, title, frame, total, unranked, nameA
   const games = total ? total.wins + total.draws + total.losses : 0;
   return (
     <section className="card profile-card">
-      <div className="profile-cover" />
+      <div className="profile-cover">
+        <ShareProfile username={name} />
+      </div>
       <div className="profile-head">
         <Avatar id={avatar} name={name} size={88} frame={frame} />
         <h1 className="profile-name">

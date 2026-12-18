@@ -8,7 +8,6 @@ import { BackButton, ErrorState, GamesLink } from '../components/ErrorState';
 import { GameStats } from '../components/GameStats';
 import { FavoriteGame, ProfileCard } from '../components/ProfileCard';
 import { RetryError } from '../components/RetryError';
-import { ShareProfile } from '../components/ShareProfile';
 import { formatDate, tError } from '../i18n';
 import { useAccount } from '../net/account';
 import { answerFriend, askFriend, removeFriend, useFriends } from '../net/friends';
@@ -67,7 +66,6 @@ function Profile({ username }: { username: string }) {
           unranked={t`Non ancora in classifica`}
         >
           <FriendActions user={profile} />
-          <ShareProfile username={profile.name} />
         </ProfileCard>
         <FavoriteGame perGame={profile.perGame} />
         <p className="hint profile-meta">{t`Su TRUESAVE dal ${ph({ date: formatDate(profile.createdAt) })}`}</p>
