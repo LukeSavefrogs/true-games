@@ -2529,6 +2529,7 @@ msgid "Cosmo"
 msgstr "Cosmo"
 
 #: src/App.tsx
+#: src/components/GameProgress.tsx
 #: src/pages/LeaderboardPage.tsx
 msgid "Classifica"
 msgstr "Classifica"
@@ -2832,6 +2833,7 @@ msgid "Categoria"
 msgstr "Categoria"
 
 #: src/components/FilterMenu.tsx
+#: src/components/GameProgress.tsx
 msgid "Tutte"
 msgstr "Tutte"
 
@@ -2851,6 +2853,119 @@ msgstr "Togli il filtro {filter}"
 #: src/components/RulesButton.tsx
 msgid "Regole"
 msgstr "Regole"
+
+#: src/components/GameProgress.tsx
+msgid "I tuoi record"
+msgstr "I tuoi record"
+
+#: src/components/GameProgress.tsx
+#: src/games/2048/Local2048.tsx
+#: src/games/blockpuzzle/BlockPuzzleLocal.tsx
+#: src/games/blocks/BlocksLocal.tsx
+#: src/games/mole/LocalMole.tsx
+#: src/games/snake/SnakeLocal.tsx
+#: src/games/solitaire/SolitaireSolo.tsx
+#: src/games/sudoku/SudokuLocal.tsx
+#: src/pages/LeaderboardPage.tsx
+#: src/pages/RecordsBoard.tsx
+msgid "Record"
+msgstr "Record"
+
+#. Short for "vinta" (won), in a row of recent games
+#: src/components/GameProgress.tsx
+msgid "V"
+msgstr "V"
+
+#. Short for "pari" (draw), in a row of recent games
+#: src/components/GameProgress.tsx
+msgid "P"
+msgstr "P"
+
+#. Short for "sconfitta" (lost), in a row of recent games
+#: src/components/GameProgress.tsx
+msgid "S"
+msgstr "S"
+
+#: src/components/GameProgress.tsx
+msgid "Vinta"
+msgstr "Vinta"
+
+#: src/components/GameProgress.tsx
+#: src/games/briscola/BriscolaLocal.tsx
+#: src/games/chess/ChessLocal.tsx
+#: src/games/dama/DamaLocal.tsx
+#: src/games/forza4/Forza4Local.tsx
+#: src/games/memory/MemoryLocal.tsx
+#: src/games/rubamazzo/RubamazzoLocal.tsx
+#: src/games/solitaire/SolitaireLocal.tsx
+#: src/games/tris/TrisLocal.tsx
+msgid "Pari"
+msgstr "Pari"
+
+#: src/components/GameProgress.tsx
+msgid "Persa"
+msgstr "Persa"
+
+#: src/components/GameProgress.tsx
+msgid "Le tue partite online"
+msgstr "Le tue partite online"
+
+#. placeholder {0}: line.wins
+#: src/components/GameProgress.tsx
+msgid "{0, plural, one {vittoria} other {vittorie}}"
+msgstr "{0, plural, one {vittoria} other {vittorie}}"
+
+#: src/components/GameProgress.tsx
+msgid "{played, plural, one {su # partita} other {su # partite}}"
+msgstr "{played, plural, one {su # partita} other {su # partite}}"
+
+#. placeholder {0}: line.wins
+#: src/components/GameProgress.tsx
+msgid "{0, plural, one {# vinta} other {# vinte}}"
+msgstr "{0, plural, one {# vinta} other {# vinte}}"
+
+#. placeholder {0}: line.draws
+#: src/components/GameProgress.tsx
+msgid "{0, plural, one {# pari} other {# pari}}"
+msgstr "{0, plural, one {# pari} other {# pari}}"
+
+#. placeholder {0}: line.losses
+#: src/components/GameProgress.tsx
+msgid "{0, plural, one {# persa} other {# perse}}"
+msgstr "{0, plural, one {# persa} other {# perse}}"
+
+#. placeholder {0}: line.points
+#. placeholder {0}: p.score
+#. placeholder {0}: state.score
+#: src/components/GameProgress.tsx
+#: src/games/blockpuzzle/BlockPuzzleLocal.tsx
+#: src/games/blocks/BlocksLocal.tsx
+#: src/games/burraco/BurracoTable.tsx
+#: src/games/solitaire/SolitaireTable.tsx
+msgid "{0, plural, one {# punto} other {# punti}}"
+msgstr "{0, plural, one {# punto} other {# punti}}"
+
+#: src/components/GameProgress.tsx
+#: src/pages/LeaderboardPage.tsx
+msgid "Ultime partite"
+msgstr "Ultime partite"
+
+#: src/components/GameProgress.tsx
+msgid "Missioni di {name}"
+msgstr "Missioni di {name}"
+
+#: src/components/GameProgress.tsx
+#: src/components/Missions.tsx
+msgid "Completata"
+msgstr "Completata"
+
+#: src/components/GameProgress.tsx
+msgid "{current} di {target} min"
+msgstr "{current} di {target} min"
+
+#: src/components/GameProgress.tsx
+msgid "{current} di {target}"
+msgstr "{current} di {target}"
 
 #: src/components/InstallBanner.tsx
 msgid "Installa TRUESAVE per aprirlo come un'app, anche a schermo intero."
@@ -3008,10 +3123,6 @@ msgstr "Nuove missioni tra {time}"
 #: src/components/Missions.tsx
 msgid "Traguardi permanenti dei giochi in singolo, separati da quelli online."
 msgstr "Traguardi permanenti dei giochi in singolo, separati da quelli online."
-
-#: src/components/Missions.tsx
-msgid "Completata"
-msgstr "Completata"
 
 #: src/components/Missions.tsx
 #: src/marathon/MarathonParts.tsx
@@ -3757,18 +3868,6 @@ msgid "Punteggio"
 msgstr "Punteggio"
 
 #: src/games/2048/Local2048.tsx
-#: src/games/blockpuzzle/BlockPuzzleLocal.tsx
-#: src/games/blocks/BlocksLocal.tsx
-#: src/games/mole/LocalMole.tsx
-#: src/games/snake/SnakeLocal.tsx
-#: src/games/solitaire/SolitaireSolo.tsx
-#: src/games/sudoku/SudokuLocal.tsx
-#: src/pages/LeaderboardPage.tsx
-#: src/pages/RecordsBoard.tsx
-msgid "Record"
-msgstr "Record"
-
-#: src/games/2048/Local2048.tsx
 msgid "Griglia di 2048: tessera più alta {top}"
 msgstr "Griglia di 2048: tessera più alta {top}"
 
@@ -4394,16 +4493,6 @@ msgstr "Trascina un pezzo sulla griglia, oppure toccalo e poi tocca dove metterl
 msgid "Non c'è più spazio"
 msgstr "Non c'è più spazio"
 
-#. placeholder {0}: p.score
-#. placeholder {0}: state.score
-#. placeholder {0}: v.scores[keys[0]]
-#: src/games/blockpuzzle/BlockPuzzleLocal.tsx
-#: src/games/blocks/BlocksLocal.tsx
-#: src/games/burraco/BurracoTable.tsx
-#: src/games/solitaire/SolitaireTable.tsx
-msgid "{0, plural, one {# punto} other {# punti}}"
-msgstr "{0, plural, one {# punto} other {# punti}}"
-
 #. placeholder {0}: state.lines
 #: src/games/blockpuzzle/BlockPuzzleLocal.tsx
 msgid "{0, plural, one {# eliminazione} other {# eliminazioni}}"
@@ -4697,17 +4786,6 @@ msgstr "Passa il dispositivo a {name}"
 #: src/games/briscola/BriscolaLocal.tsx
 msgid "Tocca per vedere le carte"
 msgstr "Tocca per vedere le carte"
-
-#: src/games/briscola/BriscolaLocal.tsx
-#: src/games/chess/ChessLocal.tsx
-#: src/games/dama/DamaLocal.tsx
-#: src/games/forza4/Forza4Local.tsx
-#: src/games/memory/MemoryLocal.tsx
-#: src/games/rubamazzo/RubamazzoLocal.tsx
-#: src/games/solitaire/SolitaireLocal.tsx
-#: src/games/tris/TrisLocal.tsx
-msgid "Pari"
-msgstr "Pari"
 
 #: src/games/briscola/BriscolaLocal.tsx
 #: src/games/ludo/LudoLocal.tsx
@@ -10216,7 +10294,6 @@ msgid "Online ogni partita dà i suoi punti, e chi vince la maratona guadagna un
 msgstr "Online ogni partita dà i suoi punti, e chi vince la maratona guadagna un bonus: +{bonus3} su 3 giochi, +{bonus5} su 5, se le partite durano in media almeno un minuto."
 
 #: src/marathon/MarathonPage.tsx
-#: src/pages/GamePage.tsx
 msgid "Gioca offline"
 msgstr "Gioca offline"
 
@@ -10226,7 +10303,6 @@ msgid "Sullo stesso dispositivo"
 msgstr "Sullo stesso dispositivo"
 
 #: src/marathon/MarathonPage.tsx
-#: src/pages/GamePage.tsx
 msgid "Gioca online"
 msgstr "Gioca online"
 
@@ -10616,28 +10692,34 @@ msgid "Questo gioco non esiste, o il link è sbagliato."
 msgstr "Questo gioco non esiste, o il link è sbagliato."
 
 #: src/pages/GamePage.tsx
-msgid "Categorie"
-msgstr "Categorie"
+msgctxt "play mode"
+msgid "Online"
+msgstr "Online"
 
 #: src/pages/GamePage.tsx
-msgid "Gioca da solo"
-msgstr "Gioca da solo"
+msgctxt "play mode"
+msgid "Offline"
+msgstr "Offline"
 
 #: src/pages/GamePage.tsx
 msgid "Da solo"
 msgstr "Da solo"
 
 #: src/pages/GamePage.tsx
-msgid "Da solo: le partite non assegnano punti in classifica e contano solo per le missioni in singolo."
-msgstr "Da solo: le partite non assegnano punti in classifica e contano solo per le missioni in singolo."
-
-#: src/pages/GamePage.tsx
 msgid "Gioco per un giocatore: le partite non assegnano punti, che si guadagnano solo con le missioni."
 msgstr "Gioco per un giocatore: le partite non assegnano punti, che si guadagnano solo con le missioni."
 
 #: src/pages/GamePage.tsx
-msgid "Le partite online assegnano punti in base alla durata: vittoria da {winMin} a {winMax}, pareggio da {drawMin} a {drawMax}, sconfitta fino a {lossMax}."
-msgstr "Le partite online assegnano punti in base alla durata: vittoria da {winMin} a {winMax}, pareggio da {drawMin} a {drawMax}, sconfitta fino a {lossMax}."
+msgid "Da solo: le partite non assegnano punti in classifica e contano solo per le missioni in singolo."
+msgstr "Da solo: le partite non assegnano punti in classifica e contano solo per le missioni in singolo."
+
+#: src/pages/GamePage.tsx
+msgid "Le partite offline non assegnano punti in classifica."
+msgstr "Le partite offline non assegnano punti in classifica."
+
+#: src/pages/GamePage.tsx
+msgid "Codice della stanza"
+msgstr "Codice della stanza"
 
 #: src/pages/GamePage.tsx
 msgid "Guarda la partita su questo schermo, senza giocare"
@@ -10647,6 +10729,10 @@ msgstr "Guarda la partita su questo schermo, senza giocare"
 #: src/pages/WatchPage.tsx
 msgid "Guarda"
 msgstr "Guarda"
+
+#: src/pages/GamePage.tsx
+msgid "Le partite online assegnano punti in base alla durata: vittoria da {winMin} a {winMax}, pareggio da {drawMin} a {drawMax}, sconfitta fino a {lossMax}."
+msgstr "Le partite online assegnano punti in base alla durata: vittoria da {winMin} a {winMax}, pareggio da {drawMin} a {drawMax}, sconfitta fino a {lossMax}."
 
 #: src/pages/Home.tsx
 msgid "Più recenti"
@@ -10748,10 +10834,6 @@ msgstr "sconfitte"
 #: src/pages/LeaderboardPage.tsx
 msgid "Per gioco"
 msgstr "Per gioco"
-
-#: src/pages/LeaderboardPage.tsx
-msgid "Ultime partite"
-msgstr "Ultime partite"
 
 #: src/pages/LeaderboardPage.tsx
 msgid "Gioca una partita online per guadagnare punti."

@@ -14,6 +14,7 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 
 ### Changed
 
+- **Game page**: a big cover with the title, then the ways to play in two tabs, **Online** and **Offline** (remembered), and below them your records for each level, your online wins, draws and losses with the last games, and the game's missions with their progress.
 - **Computer screens**: every page now has the same width, so the top bar no longer moves from one page to another. The profile has two columns, and the leaderboard, friends and **What's new** use the whole page. Phones held upright look as before.
 
 ### Fixed

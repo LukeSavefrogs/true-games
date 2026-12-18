@@ -14,6 +14,7 @@ El formato se basa en [Keep a Changelog](https://keepachangelog.com/es-ES/1.1.0/
 
 ### Cambiado
 
+- **Página del juego**: una gran portada con el título, luego las formas de jugar en dos pestañas, **Online** y **Sin conexión** (se recuerdan), y debajo tus récords por nivel, tus victorias, empates y derrotas online con las últimas partidas, y las misiones del juego con su progreso.
 - **Pantallas de ordenador**: todas las páginas tienen ahora el mismo ancho, así la barra de arriba ya no se mueve de una página a otra. El perfil tiene dos columnas, y la clasificación, los amigos y **Novedades** usan toda la página. En los teléfonos en vertical todo sigue igual.
 
 ### Corregido
