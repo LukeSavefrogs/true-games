@@ -131,6 +131,17 @@ export interface PlayerStats {
   progress: Progress;
 }
 
+/** An account's public page (`/user/<username>`): what anyone can see, so no email, recent games or status. */
+export interface PublicProfile extends UserCard {
+  /** Equipped title and avatar frame ids, null for none. */
+  title: string | null;
+  frame: string | null;
+  /** Registration date, `YYYY-MM-DD HH:MM:SS` UTC. */
+  createdAt: string;
+  total: PlayerStats['total'];
+  perGame: PlayerStats['perGame'];
+}
+
 /** What a friend is doing: only confirmed friends can see it. */
 /** `playing` is an online room in play; `playingLocal` a game on the device (it can still be invited). */
 export type Presence = 'online' | 'playing' | 'playingLocal' | 'offline';
@@ -253,6 +264,8 @@ export interface ClientToServer {
     ack: (r: Ack<{ rows: RecordRow[]; mine: MyRecord | null }>) => void,
   ) => void;
   'stats:me': (ack: (r: Ack<{ stats: PlayerStats }>) => void) => void;
+  /** Public page of an account, by username (any case); null if there is none. Guests can ask too. */
+  'profile:get': (p: { username: string }, ack: (r: Ack<{ profile: PublicProfile | null }>) => void) => void;
   /** Today's daily missions and the long-term ones, with their progress. */
   'missions:me': (ack: (r: Ack<{ missions: MissionStatus[] }>) => void) => void;
   /**

@@ -28,6 +28,7 @@ import {
   lenient,
   payload,
   presencePayload,
+  profilePayload,
   pushKindPayload,
   recordsPayload,
   respondPayload,
@@ -55,6 +56,7 @@ import {
   recordLocal,
   soloRecords,
   playerStats,
+  publicProfile,
   pushKindsOff,
   pushTargets,
   recordBonus,
@@ -473,6 +475,18 @@ io.on('connection', (socket) => {
     } catch (e) {
       console.error('Stats unavailable', e);
       reply(ack, { ok: false, error: msg('Statistiche non disponibili') });
+    }
+  });
+
+  socket.on('profile:get', async (p, ack) => {
+    const input = payload(profilePayload, p);
+    // Not a possible username: nobody has it.
+    if (!input) return reply(ack, { ok: true, profile: null });
+    try {
+      reply(ack, { ok: true, profile: await publicProfile(input.username) });
+    } catch (e) {
+      console.error('Profile unavailable', e);
+      reply(ack, { ok: false, error: msg('Profilo non disponibile') });
     }
   });
 
