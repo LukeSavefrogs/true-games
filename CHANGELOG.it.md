@@ -11,6 +11,7 @@ Il formato si basa su [Keep a Changelog](https://keepachangelog.com/it-IT/1.1.0/
 ### Aggiunto
 
 - **Pioggia di blocchi**: un nuovo gioco in singolo. Incastra i blocchi che cadono per riempire righe intere, con tre difficoltà, comandi a swipe o a tasti, record e missioni dedicate.
+- **Habanero**: un nuovo gioco di carte da 2 a 4 giocatori, online o contro il computer (tre livelli, fino a tre avversari), in una cucina piccante. Gioca le carte azione, poi pesca: chi pesca un Habanero senza un Bicchiere di Latte è fuori, e vince l'ultimo che resta. Dieci carte ad acquerello (Digiuno, Assaggia tu, Sbirciata in pentola, Impiattamento, Raschia il fondo, Rimescola, Ruba ingrediente e altre), e Sputa per annullare una carta anche fuori dal proprio turno.
 
 ### Corretto
 

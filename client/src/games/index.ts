@@ -21,6 +21,7 @@ import {
   Dice5,
   Disc3,
   Dices,
+  Flame,
   GalleryHorizontalEnd,
   Grid2x2,
   Grid3x3,
@@ -51,6 +52,7 @@ import dominoArt from '../assets/games/domino.webp';
 import damaArt from '../assets/games/dama.webp';
 import farkleArt from '../assets/games/farkle.webp';
 import fivediceArt from '../assets/games/fivedice.webp';
+import habaneroArt from '../assets/games/habanero.webp';
 import forza4Art from '../assets/games/forza4.webp';
 import hangmanArt from '../assets/games/hangman.webp';
 import kabooArt from '../assets/games/kaboo.webp';
@@ -67,6 +69,7 @@ import snakeArt from '../assets/games/snake.webp';
 import sudokuArt from '../assets/games/sudoku.webp';
 import trisArt from '../assets/games/tris.webp';
 import { lazyGame } from './lazyGame';
+import { HABANERO } from '../components/cards/timing';
 import { OCA_MOVE_MS } from './oca/timing';
 
 // Game screens are downloaded only when opened (see lazyGame).
@@ -106,6 +109,9 @@ const FarkleRules = lazyGame(() => import('./farkle/FarkleRules').then((m) => m.
 const FiveDiceLocal = lazyGame(() => import('./fivedice/FiveDiceLocal').then((m) => m.FiveDiceLocal));
 const FiveDiceOnline = lazyGame(() => import('./fivedice/FiveDiceOnline').then((m) => m.FiveDiceOnline));
 const FiveDiceRules = lazyGame(() => import('./fivedice/FiveDiceRules').then((m) => m.FiveDiceRules));
+const HabaneroLocal = lazyGame(() => import('./habanero/HabaneroLocal').then((m) => m.HabaneroLocal));
+const HabaneroOnline = lazyGame(() => import('./habanero/HabaneroOnline').then((m) => m.HabaneroOnline));
+const HabaneroRules = lazyGame(() => import('./habanero/HabaneroRules').then((m) => m.HabaneroRules));
 const Forza4Local = lazyGame(() => import('./forza4/Forza4Local').then((m) => m.Forza4Local));
 const Forza4Online = lazyGame(() => import('./forza4/Forza4Online').then((m) => m.Forza4Online));
 const Forza4Rules = lazyGame(() => import('./forza4/Forza4Rules').then((m) => m.Forza4Rules));
@@ -386,6 +392,19 @@ const games: Entry<GameUi>[] = [
     Local: FiveDiceLocal,
     Online: FiveDiceOnline,
     Rules: FiveDiceRules,
+  },
+  {
+    id: 'habanero',
+    name: msg`Habanero`,
+    icon: Flame,
+    art: habaneroArt,
+    tagline: msg`Gioca le carte, pesca e non restare col peperoncino in bocca.`,
+    players: msg`2–4 giocatori`,
+    localModes: ['cpu'],
+    Local: HabaneroLocal,
+    Online: HabaneroOnline,
+    Rules: HabaneroRules,
+    endDelayMs: HABANERO.shoutMs,
   },
   {
     id: 'solitaire',

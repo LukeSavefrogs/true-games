@@ -29,4 +29,5 @@ export const GAME_NAMES: Record<GameId, string> = {
   domino: 'Domino',
   fivedice: '5 Dice',
   mole: 'Acchiappa la talpa',
+  habanero: 'Habanero',
 };

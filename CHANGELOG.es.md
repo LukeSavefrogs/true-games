@@ -11,6 +11,7 @@ El formato se basa en [Keep a Changelog](https://keepachangelog.com/es-ES/1.1.0/
 ### Añadido
 
 - **Lluvia de bloques**: un nuevo juego individual. Encaja los bloques que caen para llenar líneas enteras, con tres dificultades, controles por deslizamiento o botones, récords y misiones propias.
+- **Habanero**: un nuevo juego de cartas de 2 a 4 jugadores, online o contra el ordenador (tres niveles, hasta tres rivales), en una cocina picante. Juega tus cartas de acción y luego roba: quien roba un Habanero sin un Vaso de Leche queda fuera, y gana el último que queda. Diez cartas en acuarela (Ayuno, Pruébalo tú, Ojeada a la olla, Emplatado, Raspa el fondo, Remueve, Roba un ingrediente y más), y Escupe para anular una carta incluso fuera de tu turno.
 
 ### Corregido
 

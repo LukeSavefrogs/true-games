@@ -88,6 +88,7 @@ export const GAME_PACE: Record<GameId, { typicalSeconds: number; fastSeconds: nu
   memory: { typicalSeconds: 4 * 60, fastSeconds: 2 * 60 },
   farkle: { typicalSeconds: 6 * 60, fastSeconds: 4 * 60 },
   fivedice: { typicalSeconds: 8 * 60, fastSeconds: 5 * 60 },
+  habanero: { typicalSeconds: 6 * 60, fastSeconds: 3 * 60 },
   oca: { typicalSeconds: 3 * 60, fastSeconds: 2 * 60 },
   briscola: { typicalSeconds: 7 * 60, fastSeconds: 4 * 60 },
   domino: { typicalSeconds: 8 * 60, fastSeconds: 5 * 60 },

@@ -34,6 +34,7 @@ export * from './games/dama';
 export * from './games/chess';
 export * from './games/sudoku';
 export * from './games/2048';
+export * from './games/habanero';
 export * from './games/fifteen';
 export * from './games/mole';
 export * from './games/blocks';
