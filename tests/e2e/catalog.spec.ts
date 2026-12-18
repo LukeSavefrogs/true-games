@@ -9,6 +9,14 @@ test('the welcome page leads to the game catalog', async ({ page }) => {
   await expect(page.getByRole('link', { name: /Scacchi/ }).first()).toBeVisible();
 });
 
+test('a tap cannot select the text of the page, only the typed one', async ({ page }) => {
+  await open(page, '/');
+  await expect(page.getByText('Giochi da fare insieme')).toHaveCSS('user-select', 'none');
+  await open(page, '/games');
+  await expect(page.locator('.game-card strong').first()).toHaveCSS('user-select', 'none');
+  await expect(page.locator('input').first()).toHaveCSS('user-select', 'text');
+});
+
 test('the chosen order shows on the button and is kept after a reload', async ({ page }) => {
   await open(page, '/games');
   await page.getByRole('button', { name: 'Ordina: Più recenti' }).click();

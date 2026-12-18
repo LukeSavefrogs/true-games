@@ -17,6 +17,7 @@ El formato se basa en [Keep a Changelog](https://keepachangelog.com/es-ES/1.1.0/
 ### Corregido
 
 - **Farkle** y **5 Dice**: el trío de dados ya no se llama "Tic-Tac-Toe" en inglés ni "Tres en raya" en español.
+- **Móviles y tabletas**: al tocar un botón, una carta o una descripción ya no se seleccionan las palabras ni se abre el panel de búsqueda de Chrome.
 
 ## [0.10.0] - 2026-12-18
 
