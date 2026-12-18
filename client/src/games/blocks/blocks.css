@@ -209,8 +209,7 @@
   justify-content: center;
 }
 
-.blocks-pause,
-.blocks-end {
+.blocks-pause {
   position: absolute;
   inset: 0;
   display: grid;
@@ -225,10 +224,6 @@
 }
 .blocks-pause h3 {
   margin: 0;
-}
-.blocks-end {
-  background: none;
-  backdrop-filter: none;
 }
 
 .blocks-pad {

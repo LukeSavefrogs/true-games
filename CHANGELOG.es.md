@@ -8,6 +8,10 @@ El formato se basa en [Keep a Changelog](https://keepachangelog.com/es-ES/1.1.0/
 
 ## [Unreleased]
 
+### Corregido
+
+- **Lluvia de bloques**, **Snake**, **Sudoku**, **2048**, **Rompecabezas del 15** y **Atrapa el topo**: el resultado al final de la partida ahora aparece en el centro de la pantalla, como en los demás juegos, y no encima del tablero.
+
 ## [0.9.0] - 2026-12-18
 
 ### Añadido

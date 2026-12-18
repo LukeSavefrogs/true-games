@@ -319,22 +319,20 @@ function MoleGame({ level, record, onRecord, onChange }: GameProps) {
 
       <div className="mole-wrap">
         <MoleBoard holes={state.holes} floats={floats} onWhack={whack} idle={state.over} />
-        {showEnd && (
-          <div className="mole-end">
-            <EndScreen
-              inline
-              outcome={newRecord ? 'win' : timed ? 'draw' : 'loss'}
-              title={newRecord ? t`Nuovo record!` : timed ? t`Tempo scaduto!` : t`Partita finita`}
-              detail={plural(state.score, { one: 'Hai fatto # punto', other: 'Hai fatto # punti' })}
-              onRematch={restart}
-            >
-              <button className="btn" onClick={onChange}>
-                {t`Cambia modalità`}
-              </button>
-            </EndScreen>
-          </div>
-        )}
       </div>
+
+      {showEnd && (
+        <EndScreen
+          outcome={newRecord ? 'win' : timed ? 'draw' : 'loss'}
+          title={newRecord ? t`Nuovo record!` : timed ? t`Tempo scaduto!` : t`Partita finita`}
+          detail={plural(state.score, { one: 'Hai fatto # punto', other: 'Hai fatto # punti' })}
+          onRematch={restart}
+        >
+          <button className="btn" onClick={onChange}>
+            {t`Cambia modalità`}
+          </button>
+        </EndScreen>
+      )}
 
       <div className="card mole-foot">
         <p className="hint mole-hint">

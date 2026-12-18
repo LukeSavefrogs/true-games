@@ -233,25 +233,6 @@
   }
 }
 
-.mole-end {
-  position: absolute;
-  inset: 0;
-  display: grid;
-  place-items: center;
-  padding: 0.8rem;
-  background: color-mix(in srgb, var(--bg) 45%, transparent);
-  border-radius: 20px;
-  animation: mole-fade 0.3s ease-out;
-}
-.mole-end .end-screen {
-  max-width: 360px;
-}
-@keyframes mole-fade {
-  from {
-    opacity: 0;
-  }
-}
-
 .mole-foot {
   width: 100%;
   margin: 0;

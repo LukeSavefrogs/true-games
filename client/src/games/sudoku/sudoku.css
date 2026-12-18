@@ -219,26 +219,6 @@
   }
 }
 
-.sudoku-end {
-  position: absolute;
-  inset: 0;
-  display: grid;
-  place-items: center;
-  padding: 0.8rem;
-  background: color-mix(in srgb, var(--bg) 45%, transparent);
-  border-radius: 12px;
-  animation: sudoku-fade 0.3s ease-out;
-}
-.sudoku-end .end-screen {
-  max-width: 360px;
-  margin: 0;
-}
-@keyframes sudoku-fade {
-  from {
-    opacity: 0;
-  }
-}
-
 .sudoku-tools {
   display: flex;
   justify-content: center;
@@ -459,8 +439,7 @@
   .sudoku-cell.shake .sudoku-value,
   .sudoku-cell.glow,
   .sudoku-cell.flash,
-  .sudoku-badge,
-  .sudoku-end {
+  .sudoku-badge {
     animation: none;
   }
 }

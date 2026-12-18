@@ -208,7 +208,7 @@ function Game2048() {
       <div className="g2048-wrap">
         <Board2048 tiles={tiles} onMove={play} over={state.over} label={t`Griglia di 2048: tessera più alta ${top}`} />
         {won && (
-          <div className="g2048-end">
+          <div className="end-overlay">
             <div className="card stack center end-screen end-win" role="status">
               <h2 className="g2048-goal">{G2048_GOAL}!</h2>
               <p>{t`Hai creato la tessera ${G2048_GOAL}: hai vinto! Puoi continuare a giocare per battere il record.`}</p>
@@ -226,22 +226,20 @@ function Game2048() {
             </div>
           </div>
         )}
-        {state.over && (
-          <div className="g2048-end">
-            <EndScreen
-              inline
-              outcome={state.won || newRecord ? 'win' : 'loss'}
-              title={newRecord ? t`Nuovo record!` : t`Nessuna mossa possibile`}
-              detail={t`Punteggio: ${formatScore(state.score)} · Tessera più alta: ${top}`}
-              rematch={
-                <button className="btn primary" onClick={restart}>
-                  <RotateCcw size={18} /> {t`Nuova partita`}
-                </button>
-              }
-            />
-          </div>
-        )}
       </div>
+
+      {state.over && (
+        <EndScreen
+          outcome={state.won || newRecord ? 'win' : 'loss'}
+          title={newRecord ? t`Nuovo record!` : t`Nessuna mossa possibile`}
+          detail={t`Punteggio: ${formatScore(state.score)} · Tessera più alta: ${top}`}
+          rematch={
+            <button className="btn primary" onClick={restart}>
+              <RotateCcw size={18} /> {t`Nuova partita`}
+            </button>
+          }
+        />
+      )}
 
       <div className="card g2048-controls">
         <div className="g2048-buttons">

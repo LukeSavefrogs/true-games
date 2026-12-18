@@ -276,32 +276,11 @@
   font-size: 4.2cqi;
 }
 
-.g2048-end {
-  position: absolute;
-  inset: 0;
-  z-index: 3;
-  display: grid;
-  place-items: center;
-  padding: 0.8rem;
-  background: color-mix(in srgb, var(--bg) 50%, transparent);
-  border-radius: 18px;
-  animation: g2048-fade 0.3s ease-out;
-}
-.g2048-end .end-screen {
-  max-width: 360px;
-  margin: 0;
-}
 .g2048-goal {
   margin: 0;
   font-size: 2.4rem;
   color: var(--gold);
 }
-@keyframes g2048-fade {
-  from {
-    opacity: 0;
-  }
-}
-
 .g2048-controls {
   display: flex;
   flex-direction: column;
@@ -420,7 +399,6 @@
   .g2048-tile.merged,
   .g2048-tile.new,
   .g2048-gain,
-  .g2048-end,
   .g2048-tutorial-arrow {
     transition: none;
     animation: none;

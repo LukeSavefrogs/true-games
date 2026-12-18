@@ -319,26 +319,24 @@ function SudokuGame({ level, resume, onChange }: GameProps) {
 
       <div className="sudoku-wrap">
         <SudokuBoard grid={soloGrid(state)} selected={selected} onSelect={setSelected} shake={shake} glow={glow} />
-        {state.over && (
-          <div className="sudoku-end">
-            <EndScreen
-              inline
-              outcome={state.over === 'won' ? 'win' : 'loss'}
-              title={state.over === 'lost' ? t`Partita finita` : newRecord ? t`Nuovo record!` : t`Sudoku risolto!`}
-              detail={
-                state.over === 'won'
-                  ? t`Tempo: ${formatTime(seconds)}`
-                  : plural(state.mistakes, { one: 'Hai fatto # errore', other: 'Hai fatto # errori' })
-              }
-              onRematch={restart}
-            >
-              <button className="btn" onClick={onChange}>
-                {t`Cambia difficoltà`}
-              </button>
-            </EndScreen>
-          </div>
-        )}
       </div>
+
+      {state.over && (
+        <EndScreen
+          outcome={state.over === 'won' ? 'win' : 'loss'}
+          title={state.over === 'lost' ? t`Partita finita` : newRecord ? t`Nuovo record!` : t`Sudoku risolto!`}
+          detail={
+            state.over === 'won'
+              ? t`Tempo: ${formatTime(seconds)}`
+              : plural(state.mistakes, { one: 'Hai fatto # errore', other: 'Hai fatto # errori' })
+          }
+          onRematch={restart}
+        >
+          <button className="btn" onClick={onChange}>
+            {t`Cambia difficoltà`}
+          </button>
+        </EndScreen>
+      )}
 
       <div className="sudoku-tools">
         <button className="sudoku-tool" onClick={erase} disabled={!!state.over || selected === null}>
