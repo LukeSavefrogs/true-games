@@ -149,7 +149,7 @@ describe('push notifications', () => {
   it('announces the new games once, to whoever keeps them on', async () => {
     await db.setPushKind('bruno', 'new-game', false);
     sent.length = 0;
-    // First run: only the games added after the last release (Block Rain and later ones).
+    // The migration recorded the games up to v0.8.2: Block Rain and later ones are new.
     expect(await announceNewGames()).toBe(1);
     expect(sent.map((s) => s.endpoint)).toEqual(['https://fcm.googleapis.com/fcm/send/tablet']);
     const message = JSON.parse(sent[0].payload);

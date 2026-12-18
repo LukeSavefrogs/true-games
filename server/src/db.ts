@@ -162,19 +162,19 @@ async function trackReleases() {
  */
 export async function newGamesToAnnounce(): Promise<(GameId | SoloGameId)[]> {
   const saved = await db.select({ gameId: gameAnnouncements.gameId }).from(gameAnnouncements);
-  const { record, announce } = newGames(
+  const fresh = newGames(
     saved.map((r) => r.gameId),
     ADDED_AT,
   );
-  if (record.length === 0) return [];
+  if (fresh.length === 0) return [];
   const announcedAt = new Date().toISOString();
   const inserted = await db
     .insert(gameAnnouncements)
-    .values(record.map((gameId) => ({ gameId, announcedAt })))
+    .values(fresh.map((gameId) => ({ gameId, announcedAt })))
     .onConflictDoNothing()
     .returning({ gameId: gameAnnouncements.gameId });
   const mine = new Set(inserted.map((r) => r.gameId));
-  return announce.filter((g) => mine.has(g)) as (GameId | SoloGameId)[];
+  return fresh.filter((g) => mine.has(g)) as (GameId | SoloGameId)[];
 }
 
 // Portable sums: in PostgreSQL SUM returns bigint, which arrives as a string.

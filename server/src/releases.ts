@@ -19,21 +19,11 @@ export function newReleases(saved: readonly string[], addedAt: Readonly<Record<s
 }
 
 /**
- * Release that came out before new games were announced (v0.8.2): games
- * added later are still announced on the first run.
- */
-export const ANNOUNCED_UNTIL = '2026-12-18T11:03:15+01:00';
-
-/**
- * The games to record as announced (every game not saved yet) and the ones to
- * announce among them, oldest first. On the first run (nothing saved yet) the
- * games already released before ANNOUNCED_UNTIL are recorded only.
+ * The games not announced yet, oldest first. The migration that made the
+ * table recorded the games released up to v0.8.2, so they aren't announced.
  */
 export function newGames(saved: readonly string[], addedAt: Readonly<Record<string, string>>) {
-  const first = saved.length === 0;
-  const record = Object.keys(addedAt)
+  return Object.keys(addedAt)
     .filter((g) => !saved.includes(g))
     .sort((a, b) => Date.parse(addedAt[a]) - Date.parse(addedAt[b]));
-  const announce = first ? record.filter((g) => Date.parse(addedAt[g]) > Date.parse(ANNOUNCED_UNTIL)) : record;
-  return { record, announce };
 }
