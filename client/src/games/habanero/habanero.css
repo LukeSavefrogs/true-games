@@ -252,10 +252,6 @@
 button.hb-pile:not(:disabled) {
   cursor: pointer;
 }
-button.hb-pile:not(:disabled) .hb-card {
-  outline: 3px solid var(--accent, var(--hb-red));
-  outline-offset: 3px;
-}
 .hb-stack {
   position: relative;
   display: inline-flex;
@@ -435,7 +431,24 @@ button.hb-pile:not(:disabled) .hb-card {
   font-weight: 700;
 }
 
+.hb-detail-layer {
+  position: fixed;
+  inset: 0;
+  z-index: 30;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 1rem;
+  background: rgb(45 40 67 / 0.35);
+  animation: hb-fade 0.15s ease-out;
+}
+@keyframes hb-fade {
+  from {
+    opacity: 0;
+  }
+}
 .hb-detail {
+  box-shadow: 0 12px 40px rgb(45 40 67 / 0.35);
   display: flex;
   align-items: center;
   justify-content: center;
