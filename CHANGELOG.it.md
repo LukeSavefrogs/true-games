@@ -8,6 +8,10 @@ Il formato si basa su [Keep a Changelog](https://keepachangelog.com/it-IT/1.1.0/
 
 ## [Unreleased]
 
+### Aggiunto
+
+- **Pioggia di blocchi**: un nuovo gioco in singolo. Incastra i blocchi che cadono per riempire righe intere, con tre difficoltà, comandi a swipe o a tasti, record e missioni dedicate.
+
 ### Corretto
 
 - **Impiccato**: la parola segreta non fa più comparire le password salvate del browser né la richiesta di salvarla del gestore di password.

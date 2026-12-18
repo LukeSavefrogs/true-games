@@ -8,6 +8,10 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 
 ## [Unreleased]
 
+### Added
+
+- **Block Rain**: a new single-player game. Fit the falling blocks together to fill whole lines, with three difficulties, swipe or button controls, records and its own missions.
+
 ### Fixed
 
 - **Hangman**: the secret word no longer brings up the browser's saved passwords or the password manager's offer to save it.

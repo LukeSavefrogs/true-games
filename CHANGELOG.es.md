@@ -8,6 +8,10 @@ El formato se basa en [Keep a Changelog](https://keepachangelog.com/es-ES/1.1.0/
 
 ## [Unreleased]
 
+### Añadido
+
+- **Lluvia de bloques**: un nuevo juego individual. Encaja los bloques que caen para llenar líneas enteras, con tres dificultades, controles por deslizamiento o botones, récords y misiones propias.
+
 ### Corregido
 
 - **Ahorcado**: la palabra secreta ya no hace aparecer las contraseñas guardadas del navegador ni la oferta de guardarla del gestor de contraseñas.

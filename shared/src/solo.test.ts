@@ -70,6 +70,14 @@ describe('checkSoloResult', () => {
     expect(checkSoloResult({ ...mole, score: 5000 })).toBeNull();
   });
 
+  it('accepts a Blocks game, but not points faster than the pieces can fall', () => {
+    const blocks = { ...result, gameId: 'blocks', level: 'easy', won: false, score: 12000, seconds: 600 };
+    expect(checkSoloResult(blocks)).toEqual(blocks);
+    expect(checkSoloResult({ ...blocks, level: null })).toBeNull();
+    expect(checkSoloResult({ ...blocks, won: true })).toBeNull();
+    expect(checkSoloResult({ ...blocks, score: 1_000_000, seconds: 10 })).toBeNull();
+  });
+
   it('rejects impossible results', () => {
     // Snake can't be won, and can't eat a fruit faster than its quickest step.
     expect(checkSoloResult({ ...result, won: true })).toBeNull();
