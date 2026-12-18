@@ -1,5 +1,5 @@
 import { t } from '@lingui/core/macro';
-import { useEffect, useRef } from 'react';
+import { lazy, Suspense, useEffect, useRef } from 'react';
 import { Link, Navigate, NavLink, Route, Routes, useLocation, useParams } from 'react-router';
 import { Trophy } from 'lucide-react';
 import { ErrorBoundary } from 'react-error-boundary';
@@ -12,7 +12,6 @@ import { useLang } from './i18n';
 import { leaveIdleRoom } from './net/activeGame';
 import { socket } from './net/socket';
 import { AccountPage } from './pages/AccountPage';
-import { ChangelogPage } from './pages/ChangelogPage';
 import { FriendsPage } from './pages/FriendsPage';
 import { GamePage } from './pages/GamePage';
 import { Home } from './pages/Home';
@@ -29,6 +28,9 @@ import { AutoUpdate, UpdateToast } from './components/AutoUpdate';
 import { CrashFallback, NotFoundPage } from './components/ErrorState';
 import { LoadingScreen } from './components/LoadingScreen';
 import { useSessionLoading } from './net/session';
+
+// Lazy: the Markdown renderer is only needed on this page.
+const ChangelogPage = lazy(() => import('./pages/ChangelogPage').then((m) => ({ default: m.ChangelogPage })));
 
 /** Pages with game boards or the catalogue use the screen's width on a computer; reading pages stay narrow. */
 const WIDE = /^\/(games|game|room|watch|marathon)(\/|$)/i;
@@ -75,7 +77,14 @@ export function App() {
               <Route path="/reset-password" element={<ResetPasswordPage />} />
               <Route path="/verify-email" element={<VerifyEmailPage />} />
               <Route path="/friends" element={<FriendsPage />} />
-              <Route path="/changelog" element={<ChangelogPage />} />
+              <Route
+                path="/changelog"
+                element={
+                  <Suspense fallback={null}>
+                    <ChangelogPage />
+                  </Suspense>
+                }
+              />
               <Route path="/game/:gameId" element={<GamePage />} />
               <Route path="/game/:gameId/:mode" element={<LocalPage />} />
               <Route path="/marathon" element={<MarathonPage />} />
