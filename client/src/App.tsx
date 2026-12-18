@@ -32,10 +32,6 @@ import { useSessionLoading } from './net/session';
 // Lazy: the Markdown renderer is only needed on this page.
 const ChangelogPage = lazy(() => import('./pages/ChangelogPage').then((m) => ({ default: m.ChangelogPage })));
 
-/** Pages with game boards or the catalogue use the screen's width on a computer; reading pages stay narrow. */
-const WIDE = /^\/(games|game|room|watch|marathon)(\/|$)/i;
-const isWide = (pathname: string) => WIDE.test(pathname);
-
 export function App() {
   useLeaveOutsideRooms();
   // Renders the whole site again when the language changes.
@@ -45,7 +41,7 @@ export function App() {
   return (
     <>
       {loading && <LoadingScreen />}
-      <div className={isWide(pathname) ? 'app wide' : 'app'} inert={loading}>
+      <div className="app" inert={loading}>
         <header className="topbar">
           <Link to="/" className="brand">
             <img src="/logo.png" alt="TRUESAVE" /> <span className="brand-name">TRUESAVE</span>

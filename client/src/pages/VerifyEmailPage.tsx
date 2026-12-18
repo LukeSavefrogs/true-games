@@ -30,7 +30,7 @@ export function VerifyEmailPage() {
     : { status: 'error', error: t`Questo link non è valido. Aprilo di nuovo dall'email.` };
 
   return (
-    <>
+    <div className="form-page">
       <h1 className="with-icon">
         <MailCheck size={30} /> {t`Conferma email`}
       </h1>
@@ -54,6 +54,6 @@ export function VerifyEmailPage() {
           </>
         )}
       </section>
-    </>
+    </div>
   );
 }
