@@ -198,11 +198,11 @@ export interface PushSubscriptionJSON {
   keys: { p256dh: string; auth: string };
 }
 
-/** Per-player data used to order the home catalog. */
+/** Data used to order the home catalog. */
 export interface CatalogPrefs {
   /** Starred games, oldest first. */
   favorites: string[];
-  /** Online games played, by game id. */
+  /** Games played by everyone, online or single-player, by game id. */
   plays: Record<string, number>;
 }
 
