@@ -27,20 +27,26 @@ export function ShareProfile({ username }: { username: string }) {
   }
 
   return (
-    <button
-      type="button"
-      className="profile-share"
-      title={t`Condividi profilo`}
-      aria-label={copied ? t`Link copiato` : t`Condividi profilo`}
-      onClick={() => void share()}
-    >
-      {copied ? (
-        <>
-          <Check size={18} /> {t`Link copiato`}
-        </>
-      ) : (
-        <Share2 size={18} />
-      )}
-    </button>
+    <>
+      <button
+        type="button"
+        className="profile-share"
+        title={copied ? undefined : t`Condividi profilo`}
+        aria-label={copied ? t`Link copiato` : t`Condividi profilo`}
+        onClick={() => void share()}
+      >
+        {copied ? (
+          <>
+            <Check size={18} /> {t`Link copiato`}
+          </>
+        ) : (
+          <Share2 size={18} />
+        )}
+      </button>
+      {/* Always there, so screen readers announce the text when it appears. */}
+      <span className="sr-only" role="status">
+        {copied && t`Link copiato`}
+      </span>
+    </>
   );
 }

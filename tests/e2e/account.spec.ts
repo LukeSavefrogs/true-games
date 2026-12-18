@@ -100,6 +100,7 @@ test('a profile link shows the stats to a guest, and lets an account ask for fri
   await guest.evaluate(() => Object.defineProperty(navigator, 'share', { value: undefined }));
   await guest.getByRole('button', { name: 'Condividi profilo' }).click();
   await expect(guest.getByRole('button', { name: 'Link copiato' })).toBeVisible();
+  await expect(guest.getByRole('status').filter({ hasText: 'Link copiato' })).toHaveCount(1); // announced
   expect(await guest.evaluate(() => navigator.clipboard.readText())).toMatch(new RegExp(`/user/${fabio}$`));
 
   // With an account, from the same page.

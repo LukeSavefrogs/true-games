@@ -52,6 +52,15 @@
 .lucide {
   flex-shrink: 0;
 }
+/* Only for screen readers. */
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
 .with-icon {
   display: inline-flex;
   align-items: center;
@@ -570,7 +579,6 @@ h2,
   .topbar nav a,
   .rules-btn,
   .icon-btn,
-  .profile-share,
   .account-toggle,
   .theme-toggle,
   .sound-toggle,
@@ -2037,6 +2045,14 @@ main:has(.reactions) {
   background: var(--card);
   font-size: 0.85rem;
   font-weight: 600;
+}
+.profile-share:hover {
+  color: var(--accent);
+}
+/* Ink: the cover is pastel in both themes, where the dark theme's accent would not show. */
+.profile-share:focus-visible {
+  outline: 2px solid var(--ink);
+  outline-offset: 2px;
 }
 .profile-head {
   display: flex;
