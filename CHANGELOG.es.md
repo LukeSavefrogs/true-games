@@ -101,9 +101,7 @@ El formato se basa en [Keep a Changelog](https://keepachangelog.com/es-ES/1.1.0/
 
 ### Añadido
 
-- **Rompecabezas del 15**: un nuevo rompecabezas para un jugador con fichas pastel en una bandeja de madera. Toca, arrastra o desliza las fichas (o usa las flechas) para volver a ordenarlas del 1 al 15; cada mezcla se puede resolver.
-
-  Tiempo y movimientos a la vista, tus récords, la partida guardada para retomar y misiones en solitario, como resolverlo en 80 movimientos o en menos de un minuto.
+- **Rompecabezas del 15**: un nuevo rompecabezas para un jugador. Toca, arrastra o desliza las fichas (o usa las flechas) para volver a ordenarlas del 1 al 15; cada mezcla se puede resolver.
 
 ## [0.4.1] - 2026-12-15
 
