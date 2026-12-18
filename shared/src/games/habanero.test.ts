@@ -170,17 +170,21 @@ describe('habanero turns', () => {
     expect(s.phase).toBe('play');
   });
 
-  it.each(['sbirciata', 'impiattamento'] as const)('%s hides the top cards from the others', (kind) => {
+  it.each([
+    ['impiattamento', false],
+    ['sbirciata', true],
+  ] as const)('%s: the others still know the top cards = %s', (kind, kept) => {
     let s = game([['digiuno', kind], []], ['digiuno', 'ruba', 'sputa', 'rimescola', 'digiuno']);
     // p1 put a Habanero back on top and knows where it is.
     const hot = card('habanero');
     s = { ...s, deck: [hot, ...s.deck], known: [[], [hot.id, s.deck[3].id]] };
     s = settle(play(s, 'p0', kind));
     if (kind === 'impiattamento') s = move(s, 'p0', { type: 'arrange', order: [2, 1, 0] });
+    const at = s.deck.findIndex((c) => c.id === hot.id);
     expect(s.known[0]).toEqual(expect.arrayContaining(s.deck.slice(0, 3).map((c) => c.id)));
-    expect(s.known[1]).toEqual([s.deck[4].id]);
-    expect(habaneroView(s, 'p1').traps).toEqual([]);
-    expect(habaneroView(s, 'p0').traps).toEqual([s.deck.findIndex((c) => c.id === hot.id)]);
+    expect(habaneroView(s, 'p0').traps).toEqual([at]);
+    expect(habaneroView(s, 'p1').traps).toEqual(kept ? [at] : []);
+    expect(s.known[1]).toContain(s.deck[4].id);
   });
 
   it('shuffles and forgets with Rimescola', () => {
