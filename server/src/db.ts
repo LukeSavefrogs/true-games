@@ -34,6 +34,7 @@ import {
   type PlayerStats,
   type SoloResult,
   type Progress,
+  type PublicProfile,
   type PushKind,
   type RecordRow,
   type SoloGameId,
@@ -496,6 +497,24 @@ export async function playerStats(id: PlayerId): Promise<PlayerStats> {
     .limit(10);
 
   return { playerId: id, total: { ...totals, rank, bonus }, perGame, recent, progress: await playerProgress(id) };
+}
+
+/** What anyone can see of an account, by username (any case); null if there is none. */
+export async function publicProfile(username: string): Promise<PublicProfile | null> {
+  const [user] = await db
+    .select({
+      id: users.id,
+      name: users.username,
+      avatar: users.avatar,
+      title: users.title,
+      frame: users.frame,
+      createdAt: users.createdAt,
+    })
+    .from(users)
+    .where(eq(users.usernameKey, username.trim().toLowerCase()));
+  if (!user) return null;
+  const { total, perGame } = await playerStats(user.id);
+  return { ...user, total, perGame };
 }
 
 /** Level from all the player's points, missions' bonus included. */

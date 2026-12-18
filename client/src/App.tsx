@@ -21,6 +21,7 @@ import { MarathonLocal } from './marathon/MarathonLocal';
 import { MarathonPage } from './marathon/MarathonPage';
 import { ResetPasswordPage } from './pages/ResetPasswordPage';
 import { RoomPage } from './pages/RoomPage';
+import { UserPage } from './pages/UserPage';
 import { VerifyEmailPage } from './pages/VerifyEmailPage';
 import { WatchPage } from './pages/WatchPage';
 import { WelcomePage } from './pages/WelcomePage';
@@ -73,6 +74,7 @@ export function App() {
               <Route path="/reset-password" element={<ResetPasswordPage />} />
               <Route path="/verify-email" element={<VerifyEmailPage />} />
               <Route path="/friends" element={<FriendsPage />} />
+              <Route path="/user/:username" element={<UserPage />} />
               <Route
                 path="/changelog"
                 element={

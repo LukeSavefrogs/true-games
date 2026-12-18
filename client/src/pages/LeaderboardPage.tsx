@@ -3,6 +3,7 @@ import type { LeaderboardRow, PlayerStats } from '@veroplay/shared';
 import { Medal, Trophy } from 'lucide-react';
 import { useEffect, useState } from 'react';
 import { Link } from 'react-router';
+import { GameStats } from '../components/GameStats';
 import { PlayerCell } from '../components/PlayerCell';
 import { RetryError } from '../components/RetryError';
 import { LevelBar } from '../components/Level';
@@ -152,32 +153,7 @@ export function LeaderboardPage() {
           {stats.perGame.length > 0 && (
             <>
               <h2>{t`Per gioco`}</h2>
-              <table className="board">
-                <tbody>
-                  {stats.perGame.map((g) => {
-                    const ui = findGame(g.gameId);
-                    return (
-                      <tr key={g.gameId}>
-                        <td>
-                          {ui ? (
-                            <span className="with-icon">
-                              <ui.icon size={16} /> {tr(ui.name)}
-                            </span>
-                          ) : (
-                            g.gameId
-                          )}
-                        </td>
-                        <td>
-                          <b>{g.points}</b> pt
-                        </td>
-                        <td className="muted">
-                          {g.wins}/{g.draws}/{g.losses}
-                        </td>
-                      </tr>
-                    );
-                  })}
-                </tbody>
-              </table>
+              <GameStats perGame={stats.perGame} />
             </>
           )}
           <h2>{t`Ultime partite`}</h2>

@@ -8,7 +8,15 @@ Tap **Log in** to sign up with a username, email and password. Points you made a
 
 - **Forgot your password?**: we email you a link, valid for 30 minutes. Choosing a new password logs you out everywhere else.
 - After signing up, confirm your email with the link we send you. You can play anyway.
-- You can change your username from the profile, if the new one is free.
+- You can change your username from the profile, if the new one is free. Links to your old profile page stop working.
+
+## Public profile
+
+Every account has a page at `/user/` followed by the username, e.g. `/user/anna`. To send the link, tap the share icon (**Share profile**) at the top right of the profile.
+
+Anyone with the link can open it, even without an account. It shows your avatar, level, place in the leaderboard, the day you signed up and your results in each online game. Your email, your latest games and whether you're online are not shown.
+
+With an account you can tap **Add friend** on another player's page. You also get there by tapping a name in the leaderboard or in **Friends**.
 
 ## Friends
 

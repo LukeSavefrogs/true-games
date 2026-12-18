@@ -117,6 +117,7 @@ export const localGame = z.object({
   mode: z.enum(['cpu', 'local']),
 });
 export const favoritePayload = z.object({ gameId, favorite: z.boolean() });
+export const profilePayload = z.object({ username });
 export const userPayload = z.object({ userId });
 export const searchPayload = z.object({
   query: z
