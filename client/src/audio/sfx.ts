@@ -54,7 +54,7 @@ const SOUNDS = {
   splash: files('splash'),
   hit: files('hit'),
   sunk: files('sunk'),
-  /** Habanero: the deck shuffled, the top cards looked at, a Habanero drawn, the milk drunk. */
+  /** Habanero: the deck shuffled, the top cards looked at, a Habanero drawn, the milk drunk (also Snake's potion). */
   shuffle: files('shuffle'),
   fan: files('fan'),
   flame: files('flame'),
