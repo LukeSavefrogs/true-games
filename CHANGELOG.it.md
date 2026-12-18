@@ -22,7 +22,7 @@ Il formato si basa su [Keep a Changelog](https://keepachangelog.com/it-IT/1.1.0/
 
 ### Modificato
 
-- Il computer pensa più a lungo prima di ogni mossa, in tutti i giochi, e le sue pause variano un po', così le sue mosse si seguono meglio.
+- La CPU pensa più a lungo prima di ogni mossa, in tutti i giochi, e le sue pause variano un po', così le sue mosse si seguono meglio.
 - **Fine partita**: un tocco fuori dal risultato non lo nasconde più; si riduce con il suo pulsante a freccia (o Esc).
 
 ### Corretto
@@ -40,7 +40,7 @@ Il formato si basa su [Keep a Changelog](https://keepachangelog.com/it-IT/1.1.0/
 
 ### Modificato
 
-- **Giochi di carte e Domino**: attese più brevi tra un turno e l'altro. Puoi giocare quasi subito quando tocca a te, e il computer muove poco dopo che l'ultima carta è arrivata.
+- **Giochi di carte e Domino**: attese più brevi tra un turno e l'altro. Puoi giocare quasi subito quando tocca a te, e la CPU muove poco dopo che l'ultima carta è arrivata.
 - **Impiccato**: 100 parole per categoria in ogni lingua, invece di 48, così le stesse parole tornano meno spesso.
 - **Snake**: le svolte rispondono più in fretta, in circa 60 ms invece che fino a 190 ms.
 
@@ -59,9 +59,9 @@ Il formato si basa su [Keep a Changelog](https://keepachangelog.com/it-IT/1.1.0/
 
 ### Aggiunto
 
-- **5 Dice**: nuovo gioco di dadi da 2 a 4 giocatori, online o contro il computer: tre lanci a turno, blocca i dadi che vuoi tenere e riempi le 13 caselle della tabella.
+- **5 Dice**: nuovo gioco di dadi da 2 a 4 giocatori, online o contro la CPU: tre lanci a turno, blocca i dadi che vuoi tenere e riempi le 13 caselle della tabella.
 - **Notifiche**: attivale nel profilo per ricevere inviti a giocare e richieste di amicizia anche con l'app chiusa, e scegli quali ricevere. Così gli amici possono invitarti anche quando sei offline.
-- **Partite sul dispositivo**: ricaricando la pagina, una partita contro il computer o con amici sullo stesso schermo non va più persa: riprende da dove l'avevi lasciata.
+- **Partite sul dispositivo**: ricaricando la pagina, una partita contro la CPU o con amici sullo stesso schermo non va più persa: riprende da dove l'avevi lasciata.
 
 ### Modificato
 
@@ -81,13 +81,13 @@ Il formato si basa su [Keep a Changelog](https://keepachangelog.com/it-IT/1.1.0/
 
 ### Aggiunto
 
-- **Burraco**: regole italiane da 2, 3 o 4 giocatori (1 contro 1, da soli o in coppia), online o contro il computer, a 1005, 1505 o 2005 punti, con punteggi automatici e carte da trascinare per calare, attaccare o scartare.
+- **Burraco**: regole italiane da 2, 3 o 4 giocatori (1 contro 1, da soli o in coppia), online o contro la CPU, a 1005, 1505 o 2005 punti, con punteggi automatici e carte da trascinare per calare, attaccare o scartare.
 - **Catalogo dei giochi**: cerca i giochi per titolo (anche con qualche errore di battitura) e filtrali per numero di giocatori (1 per i giochi in singolo, fino a 6).
 - **L'Impiccato**: scegli la tastiera sullo schermo, in ordine alfabetico o QWERTY come quella del computer; la scelta viene ricordata.
 
 ### Modificato
 
-- **Partite sul dispositivo**: uscire da una partita in corso (la freccia, il tasto indietro del browser o **Cambia avversari o regole**) chiede prima conferma, così una partita contro il computer o sullo stesso schermo non si perde per sbaglio.
+- **Partite sul dispositivo**: uscire da una partita in corso (la freccia, il tasto indietro del browser o **Cambia avversari o regole**) chiede prima conferma, così una partita contro la CPU o sullo stesso schermo non si perde per sbaglio.
 - **Piccole correzioni in tutto il sito**: sul telefono i giochi della classifica stanno su una riga da scorrere; le statistiche personali aggiungono la percentuale di vittorie; un codice stanza non trovato spiega perché e permette di inserirne un altro.
 - **Rivincita**: online la rivincita va chiesta da tutti i giocatori, e la schermata di fine partita mostra chi l'ha già chiesta (toccando di nuovo si annulla). Poi si torna alla stanza, dove l'host può cambiare le regole e avviare; la fine partita non mostra più le regole. Se un giocatore esce dopo la partita, gli altri restano sul risultato, con il suo nome ancora sul tavolo e la rivincita bloccata.
 
@@ -119,8 +119,8 @@ Il formato si basa su [Keep a Changelog](https://keepachangelog.com/it-IT/1.1.0/
 
 ### Aggiunto
 
-- **Scacchi**: online, sullo stesso dispositivo o contro il computer (tre livelli, senza punti), con tutte le regole, orologi Bullet, Blitz o Rapid e il suggerimento facoltativo delle mosse valide.
-- **Gioco dell'Oca**: da 2 a 4 giocatori online o sullo stesso dispositivo, o 1 contro 1 contro il computer, in corsa verso la casella 63 tra oche, scale, pozzo, prigione e scheletro.
+- **Scacchi**: online, sullo stesso dispositivo o contro la CPU (tre livelli, senza punti), con tutte le regole, orologi Bullet, Blitz o Rapid e il suggerimento facoltativo delle mosse valide.
+- **Gioco dell'Oca**: da 2 a 4 giocatori online o sullo stesso dispositivo, o 1 contro 1 contro la CPU, in corsa verso la casella 63 tra oche, scale, pozzo, prigione e scheletro.
 - **Sudoku 1 contro 1 online**: due giocatori riempiono la stessa griglia insieme, ogni casella va a chi la trova per primo e vince chi ne trova di più; 5 errori a testa, e la partita dà punti come ogni partita online.
 - **Recupero password**: **Password dimenticata?** nella pagina di accesso manda per email un link, valido 30 minuti, per scegliere una nuova password.
 - **Conferma email**: un'email di benvenuto alla registrazione con un link per confermare l'indirizzo; il profilo mostra se è confermato.
@@ -140,14 +140,14 @@ Il formato si basa su [Keep a Changelog](https://keepachangelog.com/it-IT/1.1.0/
 
 ### Aggiunto
 
-- **Domino**: in 2 o in 4, tutti contro tutti o a coppie, online o contro il computer, con le tessere giocabili evidenziate e una mano singola o una partita a 50 o 100.
+- **Domino**: in 2 o in 4, tutti contro tutti o a coppie, online o contro la CPU, con le tessere giocabili evidenziate e una mano singola o una partita a 50 o 100.
 - **Aggiornamenti del server**: le partite in corso vengono salvate e riprendono da sole dopo un aggiornamento.
 - **Missioni più difficili**: missioni in singolo legate a un livello di difficoltà, con premi maggiori; le partite a un livello inferiore non contano.
-- **Dama Italiana**: online, sullo stesso dispositivo o contro il computer, con presa obbligatoria o facoltativa e tempo limite a scelta.
+- **Dama Italiana**: online, sullo stesso dispositivo o contro la CPU, con presa obbligatoria o facoltativa e tempo limite a scelta.
 - **Maratona**: una serie al meglio di 3 o di 5 giochi diversi tra due giocatori, scelti a turno con le loro regole, sullo stesso dispositivo o online, con un bonus per chi vince.
-- **Solitario Sfida**: una gara a Klondike in due con lo stesso mazzo, online o contro il computer. Si gioca anche da soli, pescando 1 o 3 carte, con missioni proprie.
+- **Solitario Sfida**: una gara a Klondike in due con lo stesso mazzo, online o contro la CPU. Si gioca anche da soli, pescando 1 o 3 carte, con missioni proprie.
 - **Skin di Snake**: dieci skin per il serpente, ognuna sbloccata da una missione propria di Snake (senza punti), da scegliere con il nuovo pulsante **Skin**.
-- **Farkle**: nuovo gioco di dadi da 2 a 4 giocatori, online, sullo stesso dispositivo o contro il computer: incassa i punti o tira ancora rischiando un Farkle.
+- **Farkle**: nuovo gioco di dadi da 2 a 4 giocatori, online, sullo stesso dispositivo o contro la CPU: incassa i punti o tira ancora rischiando un Farkle.
 - **Titoli e cornici**: sbloccati ai traguardi di livello (da 5 a 5000), più elaborati a ogni passo. Si scelgono nel profilo e compaiono in classifica e accanto al nome nelle partite.
 - **Sudoku**: nuovo gioco per un giocatore con quattro livelli, note, aiuti guadagnati completando un riquadro e il tempo migliore per livello; la partita in corso viene salvata.
 - **Audio**: effetti per pulsanti, turni e le mosse di ogni gioco, più una musica facoltativa. Si regolano nella sezione **Audio** del profilo o si silenziano dalla barra in alto.
@@ -158,7 +158,7 @@ Il formato si basa su [Keep a Changelog](https://keepachangelog.com/it-IT/1.1.0/
 
 - **Server**: usa molta meno memoria (circa 85 MB invece di 220 MB).
 - **Fine partita**: l'esito compare sopra il tavolo, senza scorrere, e si può rimpicciolire per guardare il tavolo.
-- **Amici**: ti vedono **In partita** anche contro il computer, da solo o sullo stesso dispositivo.
+- **Amici**: ti vedono **In partita** anche contro la CPU, da solo o sullo stesso dispositivo.
 - **Pubblicazione**: l'app si aggiorna solo quando esce una nuova release.
 - **Missioni giornaliere**: un gioco nuovo ci entra dal giorno dopo la sua uscita.
 - **Partite in singolo**: una partita di Sudoku o Solitario lasciata a metà finisce come persa quando ne inizi un'altra (dopo averlo chiesto), così conta subito per le missioni.
@@ -177,12 +177,12 @@ Il formato si basa su [Keep a Changelog](https://keepachangelog.com/it-IT/1.1.0/
 ### Aggiunto
 
 - **Snake**: il primo gioco per un giocatore, con comandi a scorrimento o frecce, velocità classica che cresce a ogni frutto o un livello fisso, e record personale.
-- **Air Hockey**: 1 contro 1 in tempo reale, online o contro il computer, a 5, 7 o 10 gol, su sei tavoli o uno a caso.
-- **Battaglia Navale**: online o contro il computer, con la flotta schierata a mano o a caso, mappe con isole, e a scelta un tiro extra a ogni colpo e un tempo limite.
+- **Air Hockey**: 1 contro 1 in tempo reale, online o contro la CPU, a 5, 7 o 10 gol, su sei tavoli o uno a caso.
+- **Battaglia Navale**: online o contro la CPU, con la flotta schierata a mano o a caso, mappe con isole, e a scelta un tiro extra a ogni colpo e un tempo limite.
 - **Change!**: gioco di carte di memoria e bluff da 2 a 4 giocatori, con poteri delle carte, scarto rapido e **Change!** per chiudere col totale più basso.
-- **Linea 4**: online, contro il computer o in due sullo stesso dispositivo, con griglie più grandi, una modalità a rimozione di righe e tempi limite.
-- **Colpo d'occhio**: online, contro il computer o in due sullo stesso dispositivo, con tre dimensioni di griglia, sei temi di immagini e un timer facoltativo.
-- **Sasso, Carta, Forbice**: online o contro il computer, con Lucertola e Spock, al meglio di 3/5/7 e un timer.
+- **Linea 4**: online, contro la CPU o in due sullo stesso dispositivo, con griglie più grandi, una modalità a rimozione di righe e tempi limite.
+- **Colpo d'occhio**: online, contro la CPU o in due sullo stesso dispositivo, con tre dimensioni di griglia, sei temi di immagini e un timer facoltativo.
+- **Sasso, Carta, Forbice**: online o contro la CPU, con Lucertola e Spock, al meglio di 3/5/7 e un timer.
 - **Scartino**: la nuova variante **Chiusura speciale** permette di chiudere con una carta speciale.
 - **Giochi di carte**: in Briscola, Scopa, Rubamazzo e Scartino le carte si muovono con un'animazione, e il giocatore successivo aspetta un attimo prima di muovere.
 - **Pagine dei giochi**: una copertina illustrata e regole illustrate per ogni gioco.
@@ -217,9 +217,9 @@ Il formato si basa su [Keep a Changelog](https://keepachangelog.com/it-IT/1.1.0/
 
 ### Aggiunto
 
-- **App**: installabile, con un catalogo di giochi giocabili offline contro il computer o sullo stesso dispositivo.
+- **App**: installabile, con un catalogo di giochi giocabili offline contro la CPU o sullo stesso dispositivo.
 - **Stanze online**: un codice di 4 lettere, un link da condividere e le rivincite.
-- **Giochi**: Tris, Ludo, Rubamazzo, Scopa, Briscola, L'Impiccato e Scartino, un gioco di carte originale; avversari computer per ognuno, e varianti delle regole per i giochi di carte e L'Impiccato.
+- **Giochi**: Tris, Ludo, Rubamazzo, Scopa, Briscola, L'Impiccato e Scartino, un gioco di carte originale; avversari CPU per ognuno, e varianti delle regole per i giochi di carte e L'Impiccato.
 - **Schermo spettatore**: mostra una partita in TV, con un QR code per entrare.
 - **Account**: facoltativi; gli ospiti continuano a giocare, e chi si registra mantiene i suoi punti.
 - **Profilo**: punti, livelli infiniti, statistiche, gioco preferito e avatar sbloccati giocando.

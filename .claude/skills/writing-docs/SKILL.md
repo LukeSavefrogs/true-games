@@ -12,6 +12,7 @@ description: Use when writing or changing docs in this repo (README, docs/, CHAN
 - Prefer short lists, steps and small tables to long paragraphs.
 - Address the reader as "you". One idea per sentence.
 - Never wrap lines by hand: the editor wraps them. Break a line only to start a new paragraph or list item and avoid a wall of text.
+- Call the computer opponent "CPU" ("contro la CPU", "against the CPU", "contra la CPU"), never "computer" or "ordenador".
 - Name buttons and pages exactly as the app shows them, in bold (e.g. **Rematch**). Take the words from `client/src/i18n/locales/*.po`.
 
 ## Where files go
