@@ -4,8 +4,8 @@ import { tError } from '../i18n';
 import { request, socket } from './socket';
 
 /*
- * Starred games and play counts of the current player (guest or account),
- * kept on the server. Reloaded on every (re)connection, so logging in or out
+ * Starred games and play counts of the current player (guest or account), and
+ * everyone's play counts, kept on the server. Reloaded on every (re)connection, so logging in or out
  * shows the new identity's favorites.
  */
 
@@ -32,7 +32,7 @@ let version = 0;
 let queue: Promise<unknown> = Promise.resolve();
 let pending = 0;
 
-// Until a first load succeeds, it's tried again after these delays (ms),
+// Until a first load succeeds with everyone's counts, it's tried again after these delays (ms),
 // then every 30 s: opening the app may find the server or its database
 // still waking up, and the loading screen waits for the favorites.
 const RETRY_DELAYS = [2_000, 5_000, 10_000, 30_000];
@@ -45,12 +45,15 @@ export async function loadCatalogPrefs() {
   if (res.ok) {
     clearTimeout(retryTimer);
     retryTimer = undefined;
-    retries = 0;
     if (started === version && pending === 0) set(res.prefs);
+  }
+  // Everyone's play counts may not be ready yet, after a restart of the server.
+  if (prefs?.allPlays) {
+    retries = 0;
     return;
   }
   const delay = RETRY_DELAYS[Math.min(retries, RETRY_DELAYS.length - 1)];
-  if (prefs === null && retryTimer === undefined) {
+  if (retryTimer === undefined) {
     retries++;
     retryTimer = setTimeout(() => {
       retryTimer = undefined;
@@ -69,7 +72,7 @@ document.addEventListener('visibilitychange', () => {
 
 /** Stars or unstars a game right away; reloads the saved state if the server refuses. */
 export function toggleFavorite(gameId: string): Promise<string | null> {
-  const base = prefs ?? { favorites: [], plays: {} };
+  const base = prefs ?? { favorites: [], plays: {}, allPlays: null };
   const favorite = !base.favorites.includes(gameId);
   const others = base.favorites.filter((id) => id !== gameId);
   version++;

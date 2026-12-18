@@ -1,7 +1,7 @@
 import type { MessageDescriptor } from '@lingui/core';
 import { t, ph, msg } from '@lingui/core/macro';
 
-import { CATEGORY, type GameCategory, playerCounts } from '@veroplay/shared';
+import { type CatalogPrefs, CATEGORY, type GameCategory, playerCounts } from '@veroplay/shared';
 import { Search, Star, Trophy } from 'lucide-react';
 import { useEffect, useState } from 'react';
 import { Link } from 'react-router';
@@ -17,16 +17,29 @@ import { locale, tr } from '../i18n';
 import { leaveIdleRoom } from '../net/activeGame';
 import { loadCatalogPrefs, toggleFavorite, useCatalogPrefs } from '../net/catalog';
 
-type Sort = 'recent' | 'name' | 'played';
+type Sort = 'recent' | 'name' | 'played' | 'popular';
 
 const SORTS: { value: Sort; label: MessageDescriptor }[] = [
   { value: 'recent', label: msg`Più recenti` },
   { value: 'name', label: msg`Ordine alfabetico` },
-  { value: 'played', label: msg`Più giocati` },
+  { value: 'played', label: msg`Più giocati da te` },
+  { value: 'popular', label: msg`Più giocati da tutti` },
 ];
 
+const SORT_KEY = 'veroplay:catalog-sort';
+
+/** The order chosen last time on this device. */
+function savedSort(): Sort {
+  try {
+    const saved = localStorage.getItem(SORT_KEY);
+    return SORTS.find((s) => s.value === saved)?.value ?? 'recent';
+  } catch {
+    return 'recent';
+  }
+}
+
+let lastSort = savedSort();
 // Kept while navigating, reset when the site is opened again.
-let lastSort: Sort = 'recent';
 let lastPlayers: number[] = [];
 let lastQuery = '';
 let lastCategories: GameCategory[] = [];
@@ -37,15 +50,12 @@ const PLAYER_COUNTS = [...new Set(gameList.flatMap((g) => playerCounts(g.id)))].
 const byRecent = (a: GameUi, b: GameUi) => Date.parse(b.addedAt) - Date.parse(a.addedAt);
 const byName = (a: GameUi, b: GameUi) => tr(a.name).localeCompare(tr(b.name), locale());
 
-/** Favorites first (in the same order), then the other games. */
-function sortGames(games: GameUi[], sort: Sort, favorites: string[], plays: Record<string, number>) {
-  const compare =
-    sort === 'name'
-      ? byName
-      : sort === 'played'
-        ? (a: GameUi, b: GameUi) => (plays[b.id] ?? 0) - (plays[a.id] ?? 0) || byRecent(a, b)
-        : byRecent;
-  const sorted = [...games].sort(compare);
+/** Favorites first (in the same order), then the other games; by number of games played they are games like any other. */
+function sortGames(games: GameUi[], sort: Sort, favorites: string[], prefs: CatalogPrefs | null) {
+  const plays = (sort === 'popular' ? prefs?.allPlays : prefs?.plays) ?? {};
+  if (sort === 'played' || sort === 'popular')
+    return [...games].sort((a, b) => (plays[b.id] ?? 0) - (plays[a.id] ?? 0) || byRecent(a, b));
+  const sorted = [...games].sort(sort === 'name' ? byName : byRecent);
   return [...sorted.filter((g) => favorites.includes(g.id)), ...sorted.filter((g) => !favorites.includes(g.id))];
 }
 
@@ -57,7 +67,10 @@ export function Home() {
     void loadCatalogPrefs();
   }, []);
   const prefs = useCatalogPrefs();
-  const [sort, setSort] = useState(lastSort);
+  const [chosenSort, setSort] = useState(lastSort);
+  // Everyone's games may still be being counted: until then, the newest first.
+  const popularReady = !!prefs?.allPlays;
+  const sort = chosenSort === 'popular' && !popularReady ? 'recent' : chosenSort;
   const [players, setPlayers] = useState(lastPlayers);
   const [query, setQuery] = useState(lastQuery);
   const [categories, setCategories] = useState(lastCategories);
@@ -80,12 +93,17 @@ export function Home() {
     ),
     sort,
     favorites,
-    prefs?.plays ?? {},
+    prefs,
   );
 
   const changeSort = (s: Sort) => {
     lastSort = s;
     setSort(s);
+    try {
+      localStorage.setItem(SORT_KEY, s);
+    } catch {
+      // Kept for this visit only.
+    }
   };
   const changePlayers = (n: number[]) => {
     lastPlayers = n;
@@ -109,14 +127,20 @@ export function Home() {
     <>
       <InstallBanner />
       <PushBanner afterInstall />
-      <div className="catalog-head">
-        <h1>{t`A cosa giochiamo?`}</h1>
-        <SortMenu options={SORTS.map((o) => ({ ...o, label: tr(o.label) }))} value={sort} onChange={changeSort} />
-      </div>
+      <h1 className="catalog-title">{t`A cosa giochiamo?`}</h1>
       <div className="catalog-modes">
         <Link to="/marathon" className="pill-link">
           <Trophy size={16} /> {t`Maratona`}
         </Link>
+        <SortMenu
+          options={SORTS.map((o) => ({
+            ...o,
+            label: tr(o.label),
+            disabled: o.value === 'popular' && !popularReady,
+          }))}
+          value={sort}
+          onChange={changeSort}
+        />
       </div>
       <FilterMenu
         playerCounts={PLAYER_COUNTS}

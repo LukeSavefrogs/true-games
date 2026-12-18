@@ -42,15 +42,21 @@ test('starting another game asks first about a game left halfway', async ({ page
   await expect(page.locator('.tris-cell')).toHaveCount(9);
 });
 
-/** Counts the finished games the page tells the server about. */
+/**
+ * Counts the finished games the page tells the server about, by id: one sent
+ * again (e.g. a fake clock ran past the wait for the reply) is saved once.
+ */
 function countReports(page: Page) {
-  let reports = 0;
-  page.on('websocket', (ws) =>
-    ws.on('framesent', ({ payload }) => {
-      if (String(payload).includes('"local:finished"')) reports++;
-    }),
-  );
-  return () => reports;
+  const ids = new Set<string>();
+  const read = (sent: string) => {
+    if (!sent.includes('"local:finished"')) return;
+    for (const [, id] of sent.matchAll(/"id":"([0-9a-f]{24})"/g)) ids.add(id);
+  };
+  page.on('websocket', (ws) => ws.on('framesent', ({ payload }) => read(String(payload))));
+  page.on('request', (r) => {
+    if (r.url().includes('/socket.io/')) read(r.postData() ?? '');
+  });
+  return () => ids.size;
 }
 
 test('each game finished on the device is reported once, even after a reload', async ({ page }) => {

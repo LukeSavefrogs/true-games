@@ -708,18 +708,14 @@ h2,
   border-color: color-mix(in srgb, var(--gold) 55%, var(--line));
 }
 
-.catalog-head {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 0.5rem;
-}
-.catalog-head h1 {
+.catalog-title {
   font-size: 1.4rem;
   margin: 0.5rem 0;
 }
 .sort-menu {
   position: relative;
+  /* On the right even when it goes to a new line. */
+  margin-left: auto;
 }
 .sort-toggle {
   display: inline-flex;
@@ -730,14 +726,16 @@ h2,
   border: 1px solid var(--line);
   background: var(--card);
   font-weight: 600;
+  white-space: nowrap;
 }
 .sort-toggle[aria-expanded="true"] {
   border-color: var(--accent);
 }
-/* Ways to play several games (e.g. the marathon), under the title: pills like "Ordina". */
+/* Under the title: ways to play several games (e.g. the marathon), and the sort button on the right. */
 .catalog-modes {
   display: flex;
   flex-wrap: wrap;
+  justify-content: space-between;
   gap: 0.5rem;
   margin: 0 0 0.8rem;
 }
@@ -912,8 +910,9 @@ h2,
   background: none;
   border-radius: 8px;
   text-align: left;
+  white-space: nowrap;
 }
-.sort-list button:hover {
+.sort-list button:hover:enabled {
   background: var(--bg-2);
 }
 .sort-list .sort-check {

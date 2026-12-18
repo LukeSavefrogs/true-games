@@ -16,6 +16,7 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 ### Changed
 
 - **Computer screens**: every page now has the same width, so the top bar no longer moves from one page to another. The profile has two columns, and the leaderboard, friends and **What's new** use the whole page. Phones held upright look as before.
+- **Game catalogue**: the sort button now shows the order in use, and your choice is remembered when you open the site again. You can now order by the games **Most played by you** or **Most played by all**, where favorites don't go first, and games against the CPU, on the same device and single-player count too.
 
 ### Fixed
 

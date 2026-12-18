@@ -3303,8 +3303,8 @@ msgid "Come si vince"
 msgstr "Cómo se gana"
 
 #: src/components/SortMenu.tsx
-msgid "Ordina"
-msgstr "Ordenar"
+msgid "Ordina: {order}"
+msgstr "Ordenar: {order}"
 
 #: src/components/SortMenu.tsx
 msgid "Ordina i giochi"
@@ -10658,8 +10658,12 @@ msgid "Ordine alfabetico"
 msgstr "Orden alfabético"
 
 #: src/pages/Home.tsx
-msgid "Più giocati"
-msgstr "Más jugados"
+msgid "Più giocati da te"
+msgstr "Más jugados por ti"
+
+#: src/pages/Home.tsx
+msgid "Più giocati da tutti"
+msgstr "Más jugados por todos"
 
 #: src/pages/Home.tsx
 msgid "A cosa giochiamo?"
