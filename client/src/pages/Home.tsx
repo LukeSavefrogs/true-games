@@ -64,7 +64,7 @@ const PLAYER_COUNTS = [...new Set(gameList.flatMap((g) => playerCounts(g.id)))].
 const byRecent = (a: GameUi, b: GameUi) => Date.parse(b.addedAt) - Date.parse(a.addedAt);
 const byName = (a: GameUi, b: GameUi) => tr(a.name).localeCompare(tr(b.name), locale());
 
-/** Favorites first (in the same order), then the other games. */
+/** Favorites first (in the same order), then the other games; in everyone's ranking they are games like any other. */
 function sortGames(games: GameUi[], sort: Sort, favorites: string[], prefs: CatalogPrefs | null) {
   const plays = (sort === 'popular' ? prefs?.allPlays : prefs?.plays) ?? {};
   const compare =
@@ -74,6 +74,7 @@ function sortGames(games: GameUi[], sort: Sort, favorites: string[], prefs: Cata
         ? (a: GameUi, b: GameUi) => (plays[b.id] ?? 0) - (plays[a.id] ?? 0) || byRecent(a, b)
         : byRecent;
   const sorted = [...games].sort(compare);
+  if (sort === 'popular') return sorted;
   return [...sorted.filter((g) => favorites.includes(g.id)), ...sorted.filter((g) => !favorites.includes(g.id))];
 }
 
