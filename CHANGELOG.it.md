@@ -8,6 +8,8 @@ Il formato si basa su [Keep a Changelog](https://keepachangelog.com/it-IT/1.1.0/
 
 ## [Unreleased]
 
+## [0.9.0] - 2026-12-18
+
 ### Aggiunto
 
 - **Pioggia di blocchi** _(nuovo gioco)_: un gioco per un giocatore in cui incastri i blocchi che cadono per riempire righe intere, con tre difficoltà.
