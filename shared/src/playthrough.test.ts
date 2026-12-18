@@ -171,7 +171,7 @@ const cases = [
   {
     game: farkle,
     players: [2, 3, 4],
-    options: [{}, { mode: 'classic' }, { timer: 'turn20' }],
+    options: [{}, { mode: 'classic' }, { timer: 'turn20' }, { combos: 'basic' }],
     cpu: (s: FarkleState) => farkleCpuMove(s, (['facile', 'media', 'difficile'] as FarkleLevel[])[s.turn % 3]),
   } satisfies Case<FarkleState>,
   {
