@@ -40,6 +40,16 @@ docker compose run --rm deps npm run db:copy -w server -- file:/app/data/veropla
 
 Con Turso, pon los tokens en `FROM_AUTH_TOKEN` y `TO_AUTH_TOKEN`.
 
+## Comprobar los dados
+
+El servidor guarda cada tirada de las partidas online de Farkle. Para compararlas con las probabilidades exactas, en total y por jugador:
+
+```sh
+docker compose run --rm -e DB_FILE=/app/data/veroplay.db deps npm run db:dice -w server
+```
+
+Con dados justos, `z` está casi siempre entre -3 y 3. Hacen falta unos cientos de tiradas para una respuesta útil.
+
 ## Cuando la base de datos va lenta
 
 Una base de datos gratuita puede tardar unos segundos en despertar. Mientras tanto el servidor deja entrar a los jugadores como invitados y los vuelve a conectar a su cuenta en cuanto la base de datos responde. Puedes cambiar las esperas, en milisegundos, separadas por comas:

@@ -9,6 +9,7 @@
     "start": "tsx src/index.ts",
     "typecheck": "tsc -p . && tsx src/scripts/check.ts",
     "db:copy": "tsx src/scripts/copy-db.ts",
+    "db:dice": "tsx src/scripts/dice-stats.ts",
     "db:migrate": "tsx src/scripts/migrate.ts",
     "db:generate": "tsx src/scripts/generate.ts",
     "db:check": "tsx src/scripts/check.ts"

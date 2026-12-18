@@ -40,6 +40,16 @@ docker compose run --rm deps npm run db:copy -w server -- file:/app/data/veropla
 
 With Turso, put the tokens in `FROM_AUTH_TOKEN` and `TO_AUTH_TOKEN`.
 
+## Checking the dice
+
+The server saves every roll of online Farkle games. To compare them with the exact odds, for everyone and for each player:
+
+```sh
+docker compose run --rm -e DB_FILE=/app/data/veroplay.db deps npm run db:dice -w server
+```
+
+With fair dice, `z` is almost always between -3 and 3. You need a few hundred rolls for a useful answer.
+
 ## When the database is slow
 
 A free database can take a few seconds to wake up. Meanwhile the server lets players in as guests and reconnects them to their account once the database answers. You can change the waits, in milliseconds, separated by commas:
