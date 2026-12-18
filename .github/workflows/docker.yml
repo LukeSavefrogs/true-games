@@ -8,12 +8,15 @@ on:
     branches: [main]
   pull_request:
   workflow_dispatch:
+  # Run by deploy.yml before a release goes to production.
+  workflow_call:
 
 permissions:
   contents: read
 
 concurrency:
-  group: ${{ github.workflow }}-${{ github.event.pull_request.number || github.ref }}
+  # Named here: when deploy.yml calls it, github.workflow is "Deploy".
+  group: docker-${{ github.event_name }}-${{ github.event.pull_request.number || github.ref }}
   cancel-in-progress: ${{ github.event_name == 'pull_request' }}
 
 jobs:
