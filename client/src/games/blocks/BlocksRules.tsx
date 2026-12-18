@@ -53,7 +53,8 @@ export function BlocksRules() {
             <li>
               <Trans>
                 <b>Swipe</b>: tocca il pozzo per ruotare, trascina il dito a destra o a sinistra per spostare il pezzo,
-                trascinalo piano in giù per farlo scendere, scorri in giù di colpo per farlo cadere.
+                trascinalo piano in giù (o tieni premuto il pulsante in basso a destra) per farlo scendere, scorri in
+                giù di colpo per farlo cadere.
               </Trans>
             </li>
             <li>

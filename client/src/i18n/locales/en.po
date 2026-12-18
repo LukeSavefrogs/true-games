@@ -4287,6 +4287,10 @@ msgid "Pausa"
 msgstr "Pause"
 
 #: src/games/blocks/BlocksLocal.tsx
+msgid "Più veloce"
+msgstr "Faster"
+
+#: src/games/blocks/BlocksLocal.tsx
 #: src/games/snake/SnakeLocal.tsx
 msgid "Sinistra"
 msgstr "Left"
@@ -4330,8 +4334,8 @@ msgid "Mentre scende puoi spostare il pezzo a destra e a sinistra, ruotarlo, far
 msgstr "While it falls you can move the piece left and right, rotate it, make it fall faster or drop it at once. The dashed outline below shows where it will stop. When it touches the bottom or another block you still have a moment to move it, then it stays there."
 
 #: src/games/blocks/BlocksRules.tsx
-msgid "<0>Swipe</0>: tocca il pozzo per ruotare, trascina il dito a destra o a sinistra per spostare il pezzo, trascinalo piano in giù per farlo scendere, scorri in giù di colpo per farlo cadere."
-msgstr "<0>Swipe</0>: tap the well to rotate, drag your finger left or right to move the piece, drag it slowly down to make it fall, swipe down quickly to drop it."
+msgid "<0>Swipe</0>: tocca il pozzo per ruotare, trascina il dito a destra o a sinistra per spostare il pezzo, trascinalo piano in giù (o tieni premuto il pulsante in basso a destra) per farlo scendere, scorri in giù di colpo per farlo cadere."
+msgstr "<0>Swipe</0>: tap the well to rotate, drag your finger left or right to move the piece, drag it slowly down (or hold the button at the bottom right) to make it fall, swipe down quickly to drop it."
 
 #: src/games/blocks/BlocksRules.tsx
 msgid "<0>Tasti</0>: sotto il pozzo compaiono i pulsanti per spostare, ruotare, scendere e far cadere; tenendo premute le frecce il pezzo continua a muoversi."
