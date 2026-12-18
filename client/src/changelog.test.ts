@@ -1,10 +1,13 @@
 import { readFileSync } from 'node:fs';
 import { describe, expect, it } from 'vitest';
-import { parseChangelog } from './changelog';
+import { LocalizedChangelogParser } from './changelog';
 
-const read = (name: string) => parseChangelog(readFileSync(new URL(`../../${name}`, import.meta.url), 'utf8'));
+const parseChangelog = (text: string) => new LocalizedChangelogParser('en').parse(text);
 
-describe('parseChangelog', () => {
+const read = (name: string, lang: 'en' | 'it' | 'es') =>
+  new LocalizedChangelogParser(lang).parse(readFileSync(new URL(`../../${name}`, import.meta.url), 'utf8'));
+
+describe('LocalizedChangelogParser', () => {
   it('reads releases, sections and wrapped items', () => {
     const text = [
       '# Changelog',
@@ -34,22 +37,35 @@ describe('parseChangelog', () => {
   });
 
   it('keeps the paragraphs of an item', () => {
-    const text = '## [0.1.0] - 2026-12-13\n\n### Added\n\n- First\n  line.\n\n  Second.\n\n- Next.';
+    const text = '# Changelog\n\n## [0.1.0] - 2026-12-13\n\n### Added\n\n- First\n  line.\n\n  Second.\n\n- Next.';
     expect(parseChangelog(text)[0]!.sections[0]!.items).toEqual(['First\nline.\n\nSecond.', 'Next.']);
   });
 
+  it('reads and keeps the localized section titles', () => {
+    const text = '# Changelog\n\n## [0.1.0] - 2026-12-13\n\n### Aggiunto\n\n- X\n\n### Corretto\n\n- Y';
+    expect(new LocalizedChangelogParser('it').parse(text)[0]!.sections.map((s) => s.title)).toEqual([
+      'Aggiunto',
+      'Corretto',
+    ]);
+  });
+
   it('leaves out releases without items', () => {
-    expect(parseChangelog('## [Unreleased]\n\n## [0.1.0] - 2026-12-13\n\n### Added\n\n- X')).toHaveLength(1);
+    expect(
+      parseChangelog('# Changelog\n\n## [Unreleased]\n\n## [0.1.0] - 2026-12-13\n\n### Added\n\n- X'),
+    ).toHaveLength(1);
   });
 });
 
 describe('CHANGELOG translations', () => {
-  const shape = (name: string) =>
-    read(name).map((r) => ({ version: r.version, date: r.date, items: r.sections.map((s) => s.items.length) }));
-  const english = shape('CHANGELOG.md');
+  const shape = (name: string, lang: 'en' | 'it' | 'es') =>
+    read(name, lang).map((r) => ({ version: r.version, date: r.date, items: r.sections.map((s) => s.items.length) }));
+  const english = shape('CHANGELOG.md', 'en');
 
   it('has releases', () => expect(english.length).toBeGreaterThan(0));
-  it.each(['CHANGELOG.it.md', 'CHANGELOG.es.md'])('%s matches CHANGELOG.md', (name) => {
-    expect(shape(name)).toEqual(english);
+  it.each([
+    ['CHANGELOG.it.md', 'it'],
+    ['CHANGELOG.es.md', 'es'],
+  ] as const)('%s matches CHANGELOG.md', (name, lang) => {
+    expect(shape(name, lang)).toEqual(english);
   });
 });

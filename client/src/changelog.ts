@@ -1,7 +1,5 @@
 import type { Lang } from '@veroplay/shared';
-import type { ListItem, Nodes } from 'mdast';
-import { fromMarkdown } from 'mdast-util-from-markdown';
-import { toString as plainText } from 'mdast-util-to-string';
+import { parser } from 'keep-a-changelog';
 
 /*
  * The changelog shown in the app (/changelog): CHANGELOG.md (English) and its
@@ -15,10 +13,40 @@ const FILES = {
   es: () => import('../../CHANGELOG.es.md?raw'),
 } satisfies Record<Lang, () => Promise<{ default: string }>>;
 
+type ChangeType = 'added' | 'changed' | 'deprecated' | 'removed' | 'fixed' | 'security';
+
+/** Section headings of each language, as the changelog files write them. */
+const HEADINGS: Record<Lang, Record<ChangeType, string>> = {
+  en: {
+    added: 'Added',
+    changed: 'Changed',
+    deprecated: 'Deprecated',
+    removed: 'Removed',
+    fixed: 'Fixed',
+    security: 'Security',
+  },
+  it: {
+    added: 'Aggiunto',
+    changed: 'Modificato',
+    deprecated: 'Deprecato',
+    removed: 'Rimosso',
+    fixed: 'Corretto',
+    security: 'Sicurezza',
+  },
+  es: {
+    added: 'Añadido',
+    changed: 'Cambiado',
+    deprecated: 'Obsoleto',
+    removed: 'Eliminado',
+    fixed: 'Corregido',
+    security: 'Seguridad',
+  },
+};
+
 export interface ChangelogSection {
   /** "Added", "Changed", "Fixed"… in the file's language. */
   title: string;
-  /** Each entry's Markdown, without its list marker and indentation. */
+  /** Each entry's Markdown, paragraphs split by a blank line. */
   items: string[];
 }
 
@@ -30,49 +58,43 @@ export interface Release {
   sections: ChangelogSection[];
 }
 
-/** Changelog in a language, newest release first. */
-export const loadChangelog = async (lang: Lang) => parseChangelog((await FILES[lang]()).default);
-
-const RELEASE = /^\[([^\]]+)\](?:\s+-\s+(\d{4}-\d{2}-\d{2}))?/;
-
 /**
- * Reads a Keep a Changelog file: `## [version] - date` headings, `### type`
- * sections and their list items. The title, intro and link references are
- * left out.
+ * keep-a-changelog only knows the English section headings: this turns the
+ * localized ones into English before parsing, and back into the language's
+ * own titles after.
  */
-export function parseChangelog(text: string): Release[] {
-  const releases: Release[] = [];
-  let section: ChangelogSection | undefined;
-  for (const node of fromMarkdown(text).children) {
-    if (node.type === 'heading' && node.depth === 2) {
-      // From the source: a link definition would turn `[1.0.0]` into a link.
-      const release = RELEASE.exec(source(text, node).replace(/^#+\s*/, ''));
-      section = undefined;
-      if (!release) continue;
-      const version = release[1]!.toLowerCase() === 'unreleased' ? null : release[1]!;
-      releases.push({ version, date: release[2] ?? null, sections: [] });
-    } else if (node.type === 'heading' && node.depth === 3 && releases.length) {
-      section = { title: plainText(node).trim(), items: [] };
-      releases.at(-1)!.sections.push(section);
-    } else if (node.type === 'list' && section) {
-      for (const item of node.children) section.items.push(itemSource(text, item));
-    }
+export class LocalizedChangelogParser {
+  private readonly headings: Record<ChangeType, string>;
+  private readonly types: Map<string, ChangeType>;
+
+  constructor(lang: Lang) {
+    this.headings = HEADINGS[lang];
+    this.types = new Map(
+      Object.entries(this.headings).map(([type, title]) => [title.toLowerCase(), type as ChangeType]),
+    );
   }
-  return releases.filter((r) => r.sections.some((s) => s.items.length));
+
+  /** Releases with at least one entry, newest first. */
+  parse(markdown: string): Release[] {
+    const english = markdown.replace(/^### +(.+?) *$/gm, (line, title: string) => {
+      const type = this.types.get(title.toLowerCase());
+      return type ? `### ${HEADINGS.en[type]}` : line;
+    });
+    return parser(english)
+      .releases.map((release) => ({
+        version: release.version ? String(release.version) : null,
+        date: release.date ? release.date.toISOString().slice(0, 10) : null,
+        sections: [...release.changes]
+          .filter(([, changes]) => changes.length)
+          .map(([type, changes]) => ({
+            title: this.headings[type as ChangeType],
+            items: changes.map((c) => (c.description ? `${c.title}\n\n${c.description}` : c.title)),
+          })),
+      }))
+      .filter((release) => release.sections.length);
+  }
 }
 
-/** A node's Markdown as written in the file. */
-const source = (text: string, node: Nodes) => text.slice(node.position?.start.offset, node.position?.end.offset);
-
-/** A list item's Markdown as written in the file, without its indentation. */
-function itemSource(text: string, item: ListItem): string {
-  const first = item.children[0]?.position;
-  const last = item.children.at(-1)?.position;
-  if (!first || !last) return '';
-  const indent = first.start.column - 1;
-  return text
-    .slice(first.start.offset, last.end.offset)
-    .split('\n')
-    .map((line) => line.replace(new RegExp(`^ {0,${indent}}`), ''))
-    .join('\n');
-}
+/** Changelog in a language, newest release first. */
+export const loadChangelog = async (lang: Lang) =>
+  new LocalizedChangelogParser(lang).parse((await FILES[lang]()).default);
