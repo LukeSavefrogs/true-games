@@ -53,6 +53,7 @@ import {
   notifiable,
   leaderboard,
   recordLocal,
+  recordRoll,
   soloRecords,
   playerStats,
   pushKindsOff,
@@ -174,6 +175,9 @@ const lobby = new Lobby({
         }
       })
       .catch((e) => console.error('Saving results failed', e));
+  },
+  rolled: (room, playerId, dice) => {
+    recordRoll(room.gameId, playerId, dice).catch((e) => console.error('Saving a roll failed', e));
   },
   marathonWon: (room, winner, bonus) => {
     recordBonus(winner, room.player(winner)?.name ?? 'Giocatore', `marathon:${randomUUID()}`, bonus).catch((e) =>

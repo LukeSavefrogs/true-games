@@ -109,6 +109,7 @@ const {
   results,
   soloResults,
   localGames,
+  diceRolls,
   users,
   sessions,
   favorites,
@@ -569,6 +570,11 @@ export async function recordLocal(id: PlayerId, games: readonly LocalGame[]) {
     .insert(localGames)
     .values(games.map((g) => ({ ...g, playerId: id, playedAt })))
     .onConflictDoNothing();
+}
+
+/** Saves a roll of an online game, to check later that the dice are fair. */
+export async function recordRoll(gameId: GameId, playerId: PlayerId, dice: readonly number[]) {
+  await db.insert(diceRolls).values({ gameId, playerId, dice: dice.join(''), rolledAt: now() });
 }
 
 /**

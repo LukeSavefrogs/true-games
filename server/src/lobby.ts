@@ -1,6 +1,7 @@
 import {
   cleanOptions,
   defaultOptions,
+  farkleRoll,
   getGame,
   isGameId,
   isLang,
@@ -20,6 +21,7 @@ import {
   type Marathon,
   type GameId,
   type GameOptions,
+  type FarkleState,
   IDLE_SECONDS,
   pointsFor,
   seatTeams,
@@ -301,6 +303,8 @@ interface LobbyHooks {
   finished(room: Room, awards: Award[], seconds: number): void;
   /** A marathon ended with a winner, who earns `bonus` points. */
   marathonWon?(room: Room, winner: PlayerId, bonus: number): void;
+  /** A player rolled the dice (only in games that keep a record of them). */
+  rolled?(room: Room, playerId: PlayerId, dice: readonly number[]): void;
   /** The room was closed. */
   closed(room: Room): void;
   /** A player sent a reaction to the room. */
@@ -638,7 +642,7 @@ export class Lobby {
     if (!room || room.status !== 'playing') return msg('Nessuna partita in corso');
     const check = room.game.checkMove(room.state, move, playerId);
     if (!check.ok) return check.error;
-    room.state = room.game.applyMove(room.state, check.move, playerId);
+    this.update(room, room.game.applyMove(room.state, check.move, playerId));
     room.clock.tick();
     room.movedAt = Date.now();
     // Real time: the next tick sends the move along with the rest.
@@ -684,6 +688,13 @@ export class Lobby {
     if (outcome?.winner && outcome.bonus > 0) this.hooks.marathonWon?.(room, outcome.winner, outcome.bonus);
   }
 
+  /** Moves a game on, telling about the dice rolled. */
+  private update(room: Room, state: unknown) {
+    const roll = room.gameId === 'farkle' ? farkleRoll(room.state as FarkleState, state as FarkleState) : null;
+    room.state = state;
+    if (roll) this.hooks.rolled?.(room, roll.player, roll.dice);
+  }
+
   private arm(room: Room) {
     clearTimeout(room.deadline);
     room.deadline = undefined;
@@ -698,7 +709,7 @@ export class Lobby {
         if (this.frozen || room.status !== 'playing' || !this.rooms.has(room.code)) return;
         const now = Date.now();
         if (room.game.realtime && this.idle(room, now)) return;
-        room.state = expire(room.state, now);
+        this.update(room, expire(room.state, now));
         this.settle(room);
       },
       Math.max(0, at - Date.now(), room.resumeAt - Date.now()),

@@ -359,6 +359,10 @@ export interface FarkleView extends FarkleState {
   turnLeft: number | null;
 }
 
+/** The dice rolled between two states in a row, and who rolled them; null if nobody did. */
+export const farkleRoll = (before: FarkleState, after: FarkleState): { player: PlayerId; dice: number[] } | null =>
+  after.rolls > before.rolls ? { player: before.players[before.turn], dice: after.dice } : null;
+
 /** The state with the time left, as of `now` (everything else is public). */
 export function farkleView(s: FarkleState, now = Date.now()): FarkleView {
   return { ...s, turnLeft: !s.winners && s.deadline !== null ? Math.max(0, s.deadline - now) : null };
