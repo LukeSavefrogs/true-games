@@ -12,6 +12,7 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 
 - **Habanero**: now for up to 6 players, online or against the CPU. From 4 players on the deck grows with the table and has three new cards, "High Flame" (a player draws 2 cards, unless they raise or spit), "Hand in the Pot" (name a card and steal it) and "Garlic Clove" (every opponent discards a card).
 - **Snake**: new Shield Potion, which shows up now and then from the 30th fruit on and lets the snake go through its own body for 8 seconds. Three new missions unlock three new skins.
+- **Farkle**: new **Combinations** option, where "Essential" leaves out the straight, three pairs and two triplets, for fewer Hot Dice and big turns.
 
 ## [0.10.0] - 2026-12-18
 

@@ -1335,6 +1335,22 @@ msgstr "Classic: 10,000 points, 500 to get on the board"
 
 #. js-lingui-explicit-id
 #: ../shared/src/games/farkle.ts
+msgid "Combinazioni"
+msgstr "Combinations"
+
+#. js-lingui-explicit-id
+#: ../shared/src/games/farkle.ts
+#: ../shared/src/games/hangman.ts
+msgid "Tutte"
+msgstr "All"
+
+#. js-lingui-explicit-id
+#: ../shared/src/games/farkle.ts
+msgid "Essenziali: senza scala, tre coppie e due tris"
+msgstr "Essential: no straight, three pairs or two triplets"
+
+#. js-lingui-explicit-id
+#: ../shared/src/games/farkle.ts
 msgid "A tempo: 20 secondi per ogni lancio"
 msgstr "Timed: 20 seconds per roll"
 
@@ -1520,11 +1536,6 @@ msgstr "You have no Habanero to put back in the deck"
 #: ../shared/src/games/habanero.ts
 msgid "Posizione non valida"
 msgstr "Invalid position"
-
-#. js-lingui-explicit-id
-#: ../shared/src/games/hangman.ts
-msgid "Tutte"
-msgstr "All"
 
 #. js-lingui-explicit-id
 #: ../shared/src/games/hangman.ts
@@ -6218,6 +6229,10 @@ msgstr "<0>Quick</0>: target of {quick} points, you score from the very first tu
 #: src/games/farkle/FarkleRules.tsx
 msgid "<0>Classica</0>: traguardo a {classic} punti; per entrare in gioco devi mettere in banca almeno {entry} punti in un solo turno."
 msgstr "<0>Classic</0>: target of {classic} points; to get on the board you must bank at least {entry} points in a single turn."
+
+#: src/games/farkle/FarkleRules.tsx
+msgid "Puoi scegliere anche le combinazioni: \"Tutte\", oppure \"Essenziali\", senza scala, tre coppie e due tris. Con le essenziali gli Hot Dice sono più rari e due tris valgono la somma dei loro punti."
+msgstr "You can also choose the combinations: \"All\", or \"Essential\", without the straight, three pairs and two triplets. With the essential ones Hot Dice are rarer, and two triplets are worth the sum of their points."
 
 #: src/games/farkle/FarkleRules.tsx
 msgid "Si sceglie anche il tempo: senza limiti, oppure {a} o {b} secondi per ogni lancio. Se il tempo finisce, il gioco mette da parte i dadi migliori e li mette in banca da solo (se ancora non puoi entrare in gioco, perdi i punti del turno)."
