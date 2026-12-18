@@ -1,5 +1,6 @@
 import { mkdirSync } from 'node:fs';
 import { dirname } from 'node:path';
+import { setTimeout as sleep } from 'node:timers/promises';
 import { fileURLToPath } from 'node:url';
 import { createClient } from '@libsql/client';
 import { and, asc, count, desc, eq, inArray, isNull, notInArray, or, sql, type SQL } from 'drizzle-orm';
@@ -763,7 +764,11 @@ export async function removeFriend(me: string, other: string): Promise<boolean> 
 
 /** How long everyone's play counts are reused: they scan every result, and only order the catalog. */
 const PLAYS_TTL_MS = 5 * 60_000;
-let allPlays: { at: number; counts: Promise<Record<string, number>> } | null = null;
+/** How long the catalog waits for the first count: favorites, and the app's loading screen, come first. */
+const PLAYS_WAIT_MS = 1000;
+let allPlays: Record<string, number> | null = null;
+let countedAt = 0;
+let counting: Promise<void> | null = null;
 
 /** Times each game was played by `id`, or by anyone: online (one per player), alone, or on the device (one per game). */
 async function countPlays(id?: PlayerId): Promise<Record<string, number>> {
@@ -781,15 +786,22 @@ async function countPlays(id?: PlayerId): Promise<Record<string, number>> {
   return counts;
 }
 
-/** Everyone's `countPlays`, at most once every PLAYS_TTL_MS; a failure isn't kept. */
-function globalPlays() {
-  if (allPlays && Date.now() - allPlays.at < PLAYS_TTL_MS) return allPlays.counts;
-  const entry = { at: Date.now(), counts: countPlays() };
-  allPlays = entry;
-  entry.counts.catch(() => {
-    if (allPlays === entry) allPlays = null;
-  });
-  return entry.counts;
+/**
+ * Everyone's `countPlays`. Once they're older than PLAYS_TTL_MS they are
+ * counted again in the background: meanwhile, or if it fails, the last ones do.
+ */
+async function globalPlays(): Promise<Record<string, number>> {
+  if (!allPlays || Date.now() - countedAt >= PLAYS_TTL_MS) {
+    counting ??= countPlays()
+      .then((counts) => {
+        allPlays = counts;
+        countedAt = Date.now();
+      })
+      .catch((e) => console.error("Counting everyone's games failed", e))
+      .finally(() => void (counting = null));
+    if (!allPlays) await Promise.race([counting, sleep(PLAYS_WAIT_MS, undefined, { ref: false })]);
+  }
+  return allPlays ?? {};
 }
 
 /** The player's starred games and play counts, and everyone's, for the home catalog. */

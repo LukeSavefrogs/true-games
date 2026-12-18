@@ -44,5 +44,9 @@ it("counts the player's and everyone's games, online and on the device", async (
   await duel();
   expect(await db.catalogPrefs('anna')).toMatchObject({ plays: { briscola: 2 }, allPlays });
   vi.useFakeTimers({ toFake: ['Date'], now: Date.now() + 5 * 60_000 });
-  expect((await db.catalogPrefs('anna')).allPlays).toEqual({ briscola: 5, chess: 1, snake: 1 });
+  // The old ones are sent at once, while they're counted again.
+  expect((await db.catalogPrefs('anna')).allPlays).toEqual(allPlays);
+  await vi.waitFor(async () =>
+    expect((await db.catalogPrefs('anna')).allPlays).toEqual({ briscola: 5, chess: 1, snake: 1 }),
+  );
 });
