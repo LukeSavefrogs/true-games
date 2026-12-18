@@ -95,13 +95,12 @@ jobs:
           echo "$releases" | while read -r tag id; do
             version="${tag#v}"
             # The section's lines, without its heading, up to the next
-            # version heading or the links at the end of the file, with
-            # each entry on one line (GitHub keeps every newline).
+            # version heading or the links at the end of the file.
             notes=$(awk -v h="## [$version]" '
               index($0, h) == 1 { found = 1; next }
               found && (/^## \[/ || /^\[[^]]+\]: /) { exit }
               found { print }
-            ' CHANGELOG.md | awk -f .github/scripts/join-wrapped-lines.awk)
+            ' CHANGELOG.md)
             if [ -z "$(echo "$notes" | tr -d '[:space:]')" ]; then
               if [ "$ALL" = "true" ]; then
                 echo "::warning::$tag: no section in CHANGELOG.md, skipped"
