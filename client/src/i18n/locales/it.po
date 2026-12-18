@@ -4283,10 +4283,6 @@ msgid "Prossimo"
 msgstr "Prossimo"
 
 #: src/games/blocks/BlocksLocal.tsx
-msgid "Pausa"
-msgstr "Pausa"
-
-#: src/games/blocks/BlocksLocal.tsx
 msgid "Più veloce"
 msgstr "Più veloce"
 
@@ -4357,8 +4353,8 @@ msgid "Prima di iniziare scegli la difficoltà: <0>Facile</0> parte dal livello 
 msgstr "Prima di iniziare scegli la difficoltà: <0>Facile</0> parte dal livello {0}, <1>Medio</1> dal {1}, <2>Difficile</2> dal {2}. Ogni {BLOCKS_LINES_PER_LEVEL} righe eliminate sali di un livello e i pezzi cadono più veloci."
 
 #: src/games/blocks/BlocksRules.tsx
-msgid "Con il pulsante Pausa (o aprendo le regole) il gioco si ferma; dalla pausa puoi anche ricominciare da capo."
-msgstr "Con il pulsante Pausa (o aprendo le regole) il gioco si ferma; dalla pausa puoi anche ricominciare da capo."
+msgid "Aprendo le regole, cambiando scheda o premendo P sul computer il gioco va in pausa; dalla pausa puoi anche ricominciare da capo."
+msgstr "Aprendo le regole, cambiando scheda o premendo P sul computer il gioco va in pausa; dalla pausa puoi anche ricominciare da capo."
 
 #: src/games/blocks/BlocksRules.tsx
 msgid "La partita finisce quando un nuovo pezzo non ha più spazio per entrare nel pozzo."

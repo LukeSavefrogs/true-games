@@ -18,7 +18,7 @@ import {
   type BlocksLock,
   type BlocksState,
 } from '@veroplay/shared';
-import { ChevronDown, ChevronLeft, ChevronRight, ChevronsDown, Pause, Play, RotateCw, Trophy } from 'lucide-react';
+import { ChevronDown, ChevronLeft, ChevronRight, ChevronsDown, Play, RotateCw, Trophy } from 'lucide-react';
 import { useCallback, useEffect, useRef, useState, type PointerEvent as ReactPointerEvent } from 'react';
 import { playSound } from '../../audio';
 import { EndScreen } from '../../components/EndScreen';
@@ -495,24 +495,9 @@ function BlocksGame({ level, record, controls, onFinish, onChange }: GameProps) 
               <span className="hint">{t`Prossimo`}</span>
               <BlocksPieceView kind={state.queue[0]} />
             </div>
-            <button
-              className="btn blocks-pause-btn"
-              onClick={() => (paused ? resume() : pause())}
-              disabled={state.over}
-              aria-label={paused ? t`Riprendi` : t`Pausa`}
-              title={paused ? t`Riprendi` : t`Pausa`}
-            >
-              {paused ? <Play size={18} /> : <Pause size={18} />}
-            </button>
             {/* With swipes, held down it makes the piece fall faster. */}
             {controls === 'swipe' && (
-              <PadButton
-                action="down"
-                label={t`Più veloce`}
-                onAct={act}
-                repeat
-                className="btn blocks-pause-btn blocks-fast"
-              />
+              <PadButton action="down" label={t`Più veloce`} onAct={act} repeat className="btn blocks-fast" />
             )}
           </div>
         </div>

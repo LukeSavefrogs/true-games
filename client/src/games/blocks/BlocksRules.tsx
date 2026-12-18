@@ -82,7 +82,7 @@ export function BlocksRules() {
               {BLOCKS_LINES_PER_LEVEL} righe eliminate sali di un livello e i pezzi cadono più veloci.
             </Trans>
           </p>
-          <p>{t`Con il pulsante Pausa (o aprendo le regole) il gioco si ferma; dalla pausa puoi anche ricominciare da capo.`}</p>
+          <p>{t`Aprendo le regole, cambiando scheda o premendo P sul computer il gioco va in pausa; dalla pausa puoi anche ricominciare da capo.`}</p>
         </>
       }
       win={
