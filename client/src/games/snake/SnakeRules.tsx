@@ -61,7 +61,7 @@ export function SnakeRules() {
               Dal {SNAKE_POTION_AFTER}° frutto in poi, ogni tanto compare una <b>Pozione Scudo</b>. Chi la raccoglie ha
               uno scudo turchese per {shieldSeconds} secondi: il serpente può attraversare il proprio corpo, senza
               accelerare né allungarsi. Accanto alla testa si leggono i secondi rimasti, e negli ultimi 2 lo scudo
-              lampeggia. Lo scudo non protegge dai bordi.
+              lampeggia.
             </Trans>
           </p>
           <p className="rules-snake-fruits" aria-hidden>

@@ -9718,8 +9718,8 @@ msgid "Mangiando un frutto il serpente cresce di un pezzo."
 msgstr "Eating a fruit, the snake grows by one piece."
 
 #: src/games/snake/SnakeRules.tsx
-msgid "Dal {SNAKE_POTION_AFTER}° frutto in poi, ogni tanto compare una <0>Pozione Scudo</0>. Chi la raccoglie ha uno scudo turchese per {shieldSeconds} secondi: il serpente può attraversare il proprio corpo, senza accelerare né allungarsi. Accanto alla testa si leggono i secondi rimasti, e negli ultimi 2 lo scudo lampeggia. Lo scudo non protegge dai bordi."
-msgstr "From fruit number {SNAKE_POTION_AFTER} on, a <0>Shield Potion</0> shows up now and then. Taking it gives a turquoise shield for {shieldSeconds} seconds: the snake can go through its own body, without getting faster or longer. The seconds left show next to the head, and in the last 2 the shield flashes. The shield does not protect from the walls."
+msgid "Dal {SNAKE_POTION_AFTER}° frutto in poi, ogni tanto compare una <0>Pozione Scudo</0>. Chi la raccoglie ha uno scudo turchese per {shieldSeconds} secondi: il serpente può attraversare il proprio corpo, senza accelerare né allungarsi. Accanto alla testa si leggono i secondi rimasti, e negli ultimi 2 lo scudo lampeggia."
+msgstr "From fruit number {SNAKE_POTION_AFTER} on, a <0>Shield Potion</0> shows up now and then. Taking it gives a turquoise shield for {shieldSeconds} seconds: the snake can go through its own body, without getting faster or longer. The seconds left show next to the head, and in the last 2 the shield flashes."
 
 #: src/games/snake/SnakeRules.tsx
 msgid "Prima della partita si sceglie la velocità:"

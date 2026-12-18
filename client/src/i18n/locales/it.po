@@ -9717,8 +9717,8 @@ msgid "Mangiando un frutto il serpente cresce di un pezzo."
 msgstr "Mangiando un frutto il serpente cresce di un pezzo."
 
 #: src/games/snake/SnakeRules.tsx
-msgid "Dal {SNAKE_POTION_AFTER}° frutto in poi, ogni tanto compare una <0>Pozione Scudo</0>. Chi la raccoglie ha uno scudo turchese per {shieldSeconds} secondi: il serpente può attraversare il proprio corpo, senza accelerare né allungarsi. Accanto alla testa si leggono i secondi rimasti, e negli ultimi 2 lo scudo lampeggia. Lo scudo non protegge dai bordi."
-msgstr "Dal {SNAKE_POTION_AFTER}° frutto in poi, ogni tanto compare una <0>Pozione Scudo</0>. Chi la raccoglie ha uno scudo turchese per {shieldSeconds} secondi: il serpente può attraversare il proprio corpo, senza accelerare né allungarsi. Accanto alla testa si leggono i secondi rimasti, e negli ultimi 2 lo scudo lampeggia. Lo scudo non protegge dai bordi."
+msgid "Dal {SNAKE_POTION_AFTER}° frutto in poi, ogni tanto compare una <0>Pozione Scudo</0>. Chi la raccoglie ha uno scudo turchese per {shieldSeconds} secondi: il serpente può attraversare il proprio corpo, senza accelerare né allungarsi. Accanto alla testa si leggono i secondi rimasti, e negli ultimi 2 lo scudo lampeggia."
+msgstr "Dal {SNAKE_POTION_AFTER}° frutto in poi, ogni tanto compare una <0>Pozione Scudo</0>. Chi la raccoglie ha uno scudo turchese per {shieldSeconds} secondi: il serpente può attraversare il proprio corpo, senza accelerare né allungarsi. Accanto alla testa si leggono i secondi rimasti, e negli ultimi 2 lo scudo lampeggia."
 
 #: src/games/snake/SnakeRules.tsx
 msgid "Prima della partita si sceglie la velocità:"
