@@ -39,7 +39,7 @@ Il formato si basa su [Keep a Changelog](https://keepachangelog.com/it-IT/1.1.0/
 
 ### Aggiunto
 
-- **Acchiappa la talpa** (nuovo gioco): un gioco arcade in cui tocchi le talpe, non il coniglio. Da soli (60 secondi o **Tre vite**) o 1 contro 1, online o sullo stesso dispositivo.
+- **Acchiappa la talpa** _(nuovo gioco)_: un gioco arcade in cui tocchi le talpe, non il coniglio. Da soli (60 secondi o **Tre vite**) o 1 contro 1, online o sullo stesso dispositivo.
 - **Catalogo**: i giochi sono divisi in categorie, anche più di una, mostrate nella loro pagina; il pannello **Filtri** accanto alla ricerca sceglie più numeri di giocatori e categorie.
 
 ### Modificato
@@ -63,7 +63,7 @@ Il formato si basa su [Keep a Changelog](https://keepachangelog.com/it-IT/1.1.0/
 
 ### Aggiunto
 
-- **5 Dice** (nuovo gioco): gioco di dadi da 2 a 4 giocatori, online o contro la CPU. Hai tre lanci a turno, blocchi i dadi che vuoi tenere e riempi le 13 caselle della tabella.
+- **5 Dice** _(nuovo gioco)_: gioco di dadi da 2 a 4 giocatori, online o contro la CPU. Hai tre lanci a turno, blocchi i dadi che vuoi tenere e riempi le 13 caselle della tabella.
 - **Notifiche**: attivale nel profilo per ricevere inviti a giocare e richieste di amicizia anche con l'app chiusa, e scegli quali ricevere. Così gli amici possono invitarti anche quando sei offline.
 - **Partite sul dispositivo**: ricaricando la pagina, una partita contro la CPU o con amici sullo stesso schermo non va più persa e riprende da dove l'avevi lasciata.
 
@@ -85,7 +85,7 @@ Il formato si basa su [Keep a Changelog](https://keepachangelog.com/it-IT/1.1.0/
 
 ### Aggiunto
 
-- **Burraco** (nuovo gioco): regole italiane da 2, 3 o 4 giocatori (1 contro 1, da soli o in coppia), online o contro la CPU, a 1005, 1505 o 2005 punti, con punteggi automatici e carte da trascinare per calare, attaccare o scartare.
+- **Burraco** _(nuovo gioco)_: regole italiane da 2, 3 o 4 giocatori (1 contro 1, da soli o in coppia), online o contro la CPU, a 1005, 1505 o 2005 punti, con punteggi automatici e carte da trascinare per calare, attaccare o scartare.
 - **Catalogo dei giochi**: cerca i giochi per titolo (anche con qualche errore di battitura) e filtrali per numero di giocatori (1 per i giochi in singolo, fino a 6).
 - **L'Impiccato**: scegli la tastiera sullo schermo, in ordine alfabetico o QWERTY come quella del computer; la scelta viene ricordata.
 
@@ -105,7 +105,7 @@ Il formato si basa su [Keep a Changelog](https://keepachangelog.com/it-IT/1.1.0/
 
 ### Aggiunto
 
-- **Gioco del 15** (nuovo gioco): un rompicapo per un giocatore. Tocca, trascina o fai scorrere le tessere (o usa le frecce) per rimetterle in ordine da 1 a 15; ogni mescolata si può risolvere.
+- **Gioco del 15** _(nuovo gioco)_: un rompicapo per un giocatore. Tocca, trascina o fai scorrere le tessere (o usa le frecce) per rimetterle in ordine da 1 a 15; ogni mescolata si può risolvere.
 
 ## [0.4.1] - 2026-12-15
 
@@ -123,13 +123,13 @@ Il formato si basa su [Keep a Changelog](https://keepachangelog.com/it-IT/1.1.0/
 
 ### Aggiunto
 
-- **Scacchi** (nuovo gioco): online, sullo stesso dispositivo o contro la CPU (tre livelli, senza punti), con tutte le regole, orologi Bullet, Blitz o Rapid e il suggerimento facoltativo delle mosse valide.
-- **Gioco dell'Oca** (nuovo gioco): da 2 a 4 giocatori online o sullo stesso dispositivo, o 1 contro 1 contro la CPU, in corsa verso la casella 63 tra oche, scale, pozzo, prigione e scheletro.
+- **Scacchi** _(nuovo gioco)_: online, sullo stesso dispositivo o contro la CPU (tre livelli, senza punti), con tutte le regole, orologi Bullet, Blitz o Rapid e il suggerimento facoltativo delle mosse valide.
+- **Gioco dell'Oca** _(nuovo gioco)_: da 2 a 4 giocatori online o sullo stesso dispositivo, o 1 contro 1 contro la CPU, in corsa verso la casella 63 tra oche, scale, pozzo, prigione e scheletro.
 - **Sudoku**: aggiunta la modalità "1 contro 1 online", in cui due giocatori riempiono la stessa griglia insieme, ogni casella va a chi la trova per primo e vince chi ne trova di più; 5 errori a testa, e la partita dà punti come ogni partita online.
 - **Recupero password**: **Password dimenticata?** nella pagina di accesso manda per email un link, valido 30 minuti, per scegliere una nuova password.
 - **Conferma email**: un'email di benvenuto alla registrazione con un link per confermare l'indirizzo; il profilo mostra se è confermato.
 - **Scopa**: prima della partita si sceglie la durata tra chi arriva prima a 11 punti (come prima), partita secca (a pari punti finisce pari) o al meglio di 3 (vince chi vince 2 smazzate; una smazzata pari non conta).
-- **2048** (nuovo gioco): un rompicapo per un giocatore, con comandi a swipe, frecce o WASD, annulla mossa e un tutorial guidato.
+- **2048** _(nuovo gioco)_: un rompicapo per un giocatore, con comandi a swipe, frecce o WASD, annulla mossa e un tutorial guidato.
 - **Record per difficoltà**: una nuova scheda Record nella classifica mette in fila i migliori risultati di Snake, Sudoku, Solitario e 2048, una classifica per livello, tra tutti i giocatori o solo gli amici.
 
 ### Modificato
@@ -144,16 +144,16 @@ Il formato si basa su [Keep a Changelog](https://keepachangelog.com/it-IT/1.1.0/
 
 ### Aggiunto
 
-- **Domino** (nuovo gioco): in 2 o in 4, tutti contro tutti o a coppie, online o contro la CPU, con le tessere giocabili evidenziate e una mano singola o una partita a 50 o 100.
+- **Domino** _(nuovo gioco)_: in 2 o in 4, tutti contro tutti o a coppie, online o contro la CPU, con le tessere giocabili evidenziate e una mano singola o una partita a 50 o 100.
 - **Aggiornamenti del server**: le partite in corso vengono salvate e riprendono da sole dopo un aggiornamento.
 - **Missioni più difficili**: missioni in singolo legate a un livello di difficoltà, con premi maggiori; le partite a un livello inferiore non contano.
-- **Dama Italiana** (nuovo gioco): online, sullo stesso dispositivo o contro la CPU, con presa obbligatoria o facoltativa e tempo limite a scelta.
-- **Maratona** (nuova modalità): una serie al meglio di 3 o di 5 giochi diversi tra due giocatori, scelti a turno con le loro regole, sullo stesso dispositivo o online, con un bonus per chi vince.
-- **Solitario Sfida** (nuovo gioco): una gara a Klondike in due con lo stesso mazzo, online o contro la CPU. Si gioca anche da soli, pescando 1 o 3 carte, con missioni proprie.
+- **Dama Italiana** _(nuovo gioco)_: online, sullo stesso dispositivo o contro la CPU, con presa obbligatoria o facoltativa e tempo limite a scelta.
+- **Maratona** _(nuova modalità)_: una serie al meglio di 3 o di 5 giochi diversi tra due giocatori, scelti a turno con le loro regole, sullo stesso dispositivo o online, con un bonus per chi vince.
+- **Solitario Sfida** _(nuovo gioco)_: una gara a Klondike in due con lo stesso mazzo, online o contro la CPU. Si gioca anche da soli, pescando 1 o 3 carte, con missioni proprie.
 - **Snake**: aggiunte dieci skin per il serpente, ognuna sbloccata da una missione propria di Snake (senza punti), da scegliere con il nuovo pulsante **Skin**.
-- **Farkle** (nuovo gioco): gioco di dadi da 2 a 4 giocatori, online, sullo stesso dispositivo o contro la CPU, in cui incassi i punti o tiri ancora rischiando un Farkle.
+- **Farkle** _(nuovo gioco)_: gioco di dadi da 2 a 4 giocatori, online, sullo stesso dispositivo o contro la CPU, in cui incassi i punti o tiri ancora rischiando un Farkle.
 - **Titoli e cornici**: sbloccati ai traguardi di livello (da 5 a 5000), più elaborati a ogni passo. Si scelgono nel profilo e compaiono in classifica e accanto al nome nelle partite.
-- **Sudoku** (nuovo gioco): gioco per un giocatore con quattro livelli, note, aiuti guadagnati completando un riquadro e il tempo migliore per livello; la partita in corso viene salvata.
+- **Sudoku** _(nuovo gioco)_: gioco per un giocatore con quattro livelli, note, aiuti guadagnati completando un riquadro e il tempo migliore per livello; la partita in corso viene salvata.
 - **Audio**: effetti per pulsanti, turni e le mosse di ogni gioco, più una musica facoltativa. Si regolano nella sezione **Audio** del profilo o si silenziano dalla barra in alto.
 - **Missioni in singolo**: per Snake, Sudoku e Solitario Sfida, in una nuova scheda del profilo, danno punti bonus. Le partite offline contano appena torni online.
 - **Versione dell'app**: accanto a **Novità** nel menu dell'avatar e nella pagina **Novità**.
@@ -180,13 +180,13 @@ Il formato si basa su [Keep a Changelog](https://keepachangelog.com/it-IT/1.1.0/
 
 ### Aggiunto
 
-- **Snake** (nuovo gioco): il primo gioco per un giocatore, con comandi a scorrimento o frecce, velocità classica che cresce a ogni frutto o un livello fisso, e record personale.
-- **Air Hockey** (nuovo gioco): 1 contro 1 in tempo reale, online o contro la CPU, a 5, 7 o 10 gol, su sei tavoli o uno a caso.
-- **Battaglia Navale** (nuovo gioco): online o contro la CPU, con la flotta schierata a mano o a caso, mappe con isole, e a scelta un tiro extra a ogni colpo e un tempo limite.
-- **Change!** (nuovo gioco): gioco di carte di memoria e bluff da 2 a 4 giocatori, con poteri delle carte, scarto rapido e **Change!** per chiudere col totale più basso.
-- **Linea 4** (nuovo gioco): online, contro la CPU o in due sullo stesso dispositivo, con griglie più grandi, una modalità a rimozione di righe e tempi limite.
-- **Colpo d'occhio** (nuovo gioco): online, contro la CPU o in due sullo stesso dispositivo, con tre dimensioni di griglia, sei temi di immagini e un timer facoltativo.
-- **Sasso, Carta, Forbice** (nuovo gioco): online o contro la CPU, con Lucertola e Spock, al meglio di 3/5/7 e un timer.
+- **Snake** _(nuovo gioco)_: il primo gioco per un giocatore, con comandi a scorrimento o frecce, velocità classica che cresce a ogni frutto o un livello fisso, e record personale.
+- **Air Hockey** _(nuovo gioco)_: 1 contro 1 in tempo reale, online o contro la CPU, a 5, 7 o 10 gol, su sei tavoli o uno a caso.
+- **Battaglia Navale** _(nuovo gioco)_: online o contro la CPU, con la flotta schierata a mano o a caso, mappe con isole, e a scelta un tiro extra a ogni colpo e un tempo limite.
+- **Change!** _(nuovo gioco)_: gioco di carte di memoria e bluff da 2 a 4 giocatori, con poteri delle carte, scarto rapido e **Change!** per chiudere col totale più basso.
+- **Linea 4** _(nuovo gioco)_: online, contro la CPU o in due sullo stesso dispositivo, con griglie più grandi, una modalità a rimozione di righe e tempi limite.
+- **Colpo d'occhio** _(nuovo gioco)_: online, contro la CPU o in due sullo stesso dispositivo, con tre dimensioni di griglia, sei temi di immagini e un timer facoltativo.
+- **Sasso, Carta, Forbice** _(nuovo gioco)_: online o contro la CPU, con Lucertola e Spock, al meglio di 3/5/7 e un timer.
 - **Scartino**: la nuova variante **Chiusura speciale** permette di chiudere con una carta speciale.
 - **Giochi di carte**: in Briscola, Scopa, Rubamazzo e Scartino le carte si muovono con un'animazione, e il giocatore successivo aspetta un attimo prima di muovere.
 - **Pagine dei giochi**: una copertina illustrata e regole illustrate per ogni gioco.

@@ -37,7 +37,7 @@ description: Use when writing or changing docs in this repo (README, docs/, CHAN
 
 - Add entries under `[Unreleased]`, in the right section (`Added`, `Changed`, `Fixed`).
 - Each entry is `- **Topic**: what the player gets.`, on one line, about 3 lines at most once the editor wraps it. To split a long entry into paragraphs, add a blank line and indent the next paragraph by two spaces.
-- Mark a new game after its name: `- **Chess** (new game): …` (IT "nuovo gioco", ES "nuevo juego"). For an addition or change to existing games, start with the game's name and a very short description: `- **Sudoku**: new "1 vs 1 online" mode, where …` (IT `aggiunta la modalità "…"`). A mode that spans games keeps its own name: `- **Marathon** (new mode): …`.
+- Mark a new game after its name: `- **Chess** _(new game)_: …`, in italics (IT "nuovo gioco", ES "nuevo juego"). For an addition or change to existing games, start with the game's name and a very short description: `- **Sudoku**: new "1 vs 1 online" mode, where …` (IT `aggiunta la modalità "…"`). A mode that spans games keeps its own name: `- **Marathon** _(new mode)_: …`.
 - Only one colon per entry, the one after the topic: join the rest with commas, "because" or a new sentence.
 - Write for players: no code, no file names, no internal details.
 - Don't add a `Fixed` entry for a bug in something still under `[Unreleased]`: it never shipped.
