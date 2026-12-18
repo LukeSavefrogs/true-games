@@ -703,6 +703,14 @@ export function HabaneroTable({ view: v, name, canAct, you, onMove, tick, autoPa
             aria-label={cardName(selCard.kind)}
             onClick={(e) => e.stopPropagation()}
           >
+            <button
+              type="button"
+              className="icon-btn hb-detail-close"
+              onClick={() => setSelected(null)}
+              aria-label={t`Chiudi`}
+            >
+              <X size={20} />
+            </button>
             <CardFace kind={selCard.kind} className="hb-big" />
             <div className="hb-detail-actions">
               {playing && isHabaneroAction(selCard.kind) && selCard.kind !== 'ruba' && (
@@ -734,9 +742,6 @@ export function HabaneroTable({ view: v, name, canAct, you, onMove, tick, autoPa
                 <span className="hint">{t`Si gioca quando un avversario gioca una carta, anche fuori dal tuo turno`}</span>
               )}
               {selCard.kind === 'latte' && <span className="hint">{t`Si usa da sola se peschi un Habanero`}</span>}
-              <button type="button" className="btn" onClick={() => setSelected(null)}>
-                {t`Chiudi`}
-              </button>
             </div>
           </div>
         </div>
