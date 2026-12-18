@@ -2,7 +2,6 @@ import type { MessageDescriptor } from '@lingui/core';
 import { t, ph, msg } from '@lingui/core/macro';
 
 import { type CatalogPrefs, CATEGORY, type GameCategory, playerCounts } from '@veroplay/shared';
-import Fuse from 'fuse.js';
 import { Search, Star, Trophy } from 'lucide-react';
 import { useEffect, useState } from 'react';
 import { Link } from 'react-router';
@@ -13,6 +12,7 @@ import { PushBanner } from '../components/PushBanner';
 import { SortMenu } from '../components/SortMenu';
 import { gameList, type GameUi } from '../games';
 import { CATEGORY_FILTERS } from '../games/categories';
+import { searchGames } from '../games/search';
 import { locale, tr } from '../i18n';
 import { leaveIdleRoom } from '../net/activeGame';
 import { loadCatalogPrefs, toggleFavorite, useCatalogPrefs } from '../net/catalog';
@@ -43,20 +43,6 @@ let lastSort = savedSort();
 let lastPlayers: number[] = [];
 let lastQuery = '';
 let lastCategories: GameCategory[] = [];
-
-/** Finds games by title even with a few typos ("scacci", "sudocu"), ignoring accents. */
-const SEARCH_OPTIONS = { keys: ['name'], threshold: 0.24, ignoreLocation: true, ignoreDiacritics: true };
-
-/** Ids of the games whose (translated) title matches the query. */
-const searchGames = (query: string) =>
-  new Set(
-    new Fuse(
-      gameList.map((g) => ({ id: g.id, name: tr(g.name) })),
-      SEARCH_OPTIONS,
-    )
-      .search(query)
-      .map((r) => r.item.id),
-  );
 
 /** Every number of players some game supports, for the filter. */
 const PLAYER_COUNTS = [...new Set(gameList.flatMap((g) => playerCounts(g.id)))].sort((a, b) => a - b);
@@ -93,7 +79,12 @@ export function Home() {
   const [error, setError] = useState<string | null>(null);
   const favorites = prefs?.favorites ?? [];
   const search = query.trim();
-  const found = search ? searchGames(search) : null;
+  const found = search
+    ? searchGames(
+        search,
+        gameList.map((g) => ({ id: g.id, name: tr(g.name) })),
+      )
+    : null;
   const filtering = players.length > 0 || found !== null || categories.length > 0;
   const games = sortGames(
     gameList.filter(

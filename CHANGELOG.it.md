@@ -11,6 +11,7 @@ Il formato si basa su [Keep a Changelog](https://keepachangelog.com/it-IT/1.1.0/
 ### Aggiunto
 
 - **Puzzle di blocchi** _(nuovo gioco)_: un rompicapo in legno in singolo. Sistema i pezzi dove vuoi sulla griglia per completare righe e colonne (e riquadri 3×3 sulla 9×9), trascinandoli o toccandoli.
+- **Ricerca dei giochi**: ora trovi un gioco anche con gli altri nomi con cui è conosciuto, es. "Quattro in fila" per **Linea 4**.
 
 ### Modificato
 

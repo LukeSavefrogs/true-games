@@ -6,7 +6,8 @@
 2. **Tests**: `shared/src/games/<game>.test.ts`, plus a case in `shared/src/playthrough.test.ts`, where the computer plays whole games. Each game there runs with a different seed chosen by [fast-check](https://fast-check.dev): if one fails, the error names the seed, so you can replay that exact game.
 3. **Screen**: `client/src/games/<game>/`, registered in `client/src/games/index.ts` with `lazyGame(() => import(...))`, so its code downloads only when the game opens. It has:
    - the picture in `art`: `client/src/assets/games/<game>.webp`, 640×480;
-   - the rules in `Rules`, with the three sections of `RulesSections` (Goal, How to play, How to win).
+   - the rules in `Rules`, with the three sections of `RulesSections` (Goal, How to play, How to win);
+   - the other names players may search for, in any language, in `SEARCH_ALIASES` (`client/src/games/search.ts`). They are never shown.
 4. **Missions**: add the game to `GAME_PACE` in `shared/src/missions.ts` (a test checks it).
 5. **Texts and sounds**: see [Translations](translations.md) and [Sounds](sounds.md).
 6. **Date added**: set `ADDED_AT` in `shared/src/registry.ts` to the merge time, in a last commit right before merging. The "Newest" order prefers the date from git and uses `ADDED_AT` only when the history is missing. When the release with the game goes live, players with notifications on get a notification about it, with no extra step: the server announces every game of `ADDED_AT` it hasn't announced yet.

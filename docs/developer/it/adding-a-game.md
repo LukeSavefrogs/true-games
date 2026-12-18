@@ -6,7 +6,8 @@
 2. **Test**: `shared/src/games/<gioco>.test.ts`, più un caso in `shared/src/playthrough.test.ts`, dove il computer gioca partite intere. Ogni partita lì usa un seme diverso scelto da [fast-check](https://fast-check.dev): se una fallisce, l'errore indica il seme, così puoi rigiocare proprio quella partita.
 3. **Schermata**: `client/src/games/<gioco>/`, registrata in `client/src/games/index.ts` con `lazyGame(() => import(...))`, così il suo codice si scarica solo quando apri il gioco. Ha:
    - l'immagine in `art`: `client/src/assets/games/<gioco>.webp`, 640×480;
-   - le regole in `Rules`, con le tre sezioni di `RulesSections` (Obiettivo, Come si gioca, Come si vince).
+   - le regole in `Rules`, con le tre sezioni di `RulesSections` (Obiettivo, Come si gioca, Come si vince);
+   - gli altri nomi con cui i giocatori possono cercarlo, in qualsiasi lingua, in `SEARCH_ALIASES` (`client/src/games/search.ts`). Non vengono mai mostrati.
 4. **Missioni**: aggiungi il gioco a `GAME_PACE` in `shared/src/missions.ts` (un test lo controlla).
 5. **Testi e suoni**: vedi [Traduzioni](translations.md) e [Suoni](sounds.md).
 6. **Data di aggiunta**: imposta `ADDED_AT` in `shared/src/registry.ts` all'ora del merge, in un ultimo commit subito prima del merge. L'ordine "Più recenti" preferisce la data di git e usa `ADDED_AT` solo quando manca la cronologia. Quando esce la release con il gioco, chi ha le notifiche attive riceve una notifica che lo annuncia, senza altri passi: il server annuncia ogni gioco di `ADDED_AT` che non ha ancora annunciato.
