@@ -103,6 +103,23 @@ export const KABOO = {
   cpuQuickDiscardMs: { facile: 1300, medio: 1000, difficile: 700 },
 } as const;
 
+export const HABANERO = {
+  /** How long the «Habanero!» shout (a Habanero drawn) stays on screen. */
+  shoutMs: 2200,
+  /** When a CPU answers a card with a Sputa, by level: a random time in this range. */
+  cpuSputaMs: { facile: [1000, 1800], medio: [700, 1500], difficile: [400, 1100] },
+  /** When a CPU lets a card pass: a random time in this range. */
+  cpuPassMs: [700, 1600],
+  /** You let a card pass by yourself when you have no Sputa: just the time to see it. */
+  autoPassMs: 600,
+  /** How long the card you drew (or stole) stays big in the middle of the table. */
+  drawnCardRevealMs: 2000,
+  /** Then it flies into your hand this fast. */
+  revealToHandMs: 450,
+  /** A tap right after dragging a card doesn't open it. */
+  clickAfterDragMs: 400,
+} as const;
+
 /** Durations used by the games' CSS: set as variables on the page by `applyCardTiming`. */
 export const CSS_DURATIONS_MS = {
   /** A card reacting to the pointer (hover, selection). */

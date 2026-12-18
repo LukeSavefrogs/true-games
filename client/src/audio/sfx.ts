@@ -54,6 +54,11 @@ const SOUNDS = {
   splash: files('splash'),
   hit: files('hit'),
   sunk: files('sunk'),
+  /** Habanero: the deck shuffled, the top cards looked at, a Habanero drawn, the milk drunk. */
+  shuffle: files('shuffle'),
+  fan: files('fan'),
+  flame: files('flame'),
+  gulp: files('gulp'),
 } satisfies Record<string, string[]>;
 
 export type SoundName = keyof typeof SOUNDS;

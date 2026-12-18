@@ -20,6 +20,7 @@ import { briscola, briscolaCpuMove, briscolaView, type BriscolaState } from './g
 import { domino, dominoCpuMove, dominoView, type DominoState } from './games/domino';
 import { farkle, farkleCpuMove, type FarkleLevel, type FarkleState } from './games/farkle';
 import { fivedice, fiveDiceCpuMove, type FiveDiceLevel, type FiveDiceState } from './games/fivedice';
+import { habanero, habaneroCpuMove, type HabaneroLevel, type HabaneroState } from './games/habanero';
 import { kaboo, kabooCpuMove, type KabooState } from './games/kaboo';
 import { forza4, forza4CpuMove, type Forza4State } from './games/forza4';
 import { ludo, ludoCpuMove, type LudoState } from './games/ludo';
@@ -170,6 +171,14 @@ const cases = [
     players: [2, 3, 4],
     cpu: (s: FiveDiceState) => fiveDiceCpuMove(s, (['facile', 'media', 'difficile'] as FiveDiceLevel[])[s.turn % 3]),
   } satisfies Case<FiveDiceState>,
+  {
+    game: habanero,
+    players: [2, 3, 4],
+    options: [{}, { timer: '20' }],
+    // Nobody answers with a Sputa here: the time to answer runs out.
+    cpu: (s: HabaneroState, p: PlayerId) =>
+      habaneroCpuMove(s, p, (['facile', 'medio', 'difficile'] as HabaneroLevel[])[s.turn % 3]),
+  } satisfies Case<HabaneroState>,
   {
     game: dama,
     players: [2],

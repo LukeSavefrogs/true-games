@@ -12,6 +12,7 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 
 - **Block Rain**: a new single-player game. Fit the falling blocks together to fill whole lines, with three difficulties, swipe or button controls, records and its own missions.
 - **Notifications**: when a new version brings new games, players with notifications on get a notification about them. Turn it off under **New games** in the profile.
+- **Habanero**: a new card game for 2 to 4 players, online or against the computer (three levels, up to three opponents), in a spicy kitchen. Play your action cards, then draw: whoever draws a Habanero without a Glass of Milk is out, and the last one left wins. Ten watercolor cards (Fasting, You Taste It, Peek in the Pot, Plating, Scrape the Bottom, Stir It Up, Steal an Ingredient and more), and Spit to cancel a card even outside your turn.
 
 ### Fixed
 

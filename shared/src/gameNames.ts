@@ -33,4 +33,5 @@ export const GAME_NAMES: Record<GameId | SoloGameId, string> = {
   '2048': '2048',
   fifteen: 'Gioco del 15',
   blocks: 'Pioggia di blocchi',
+  habanero: 'Habanero',
 };
