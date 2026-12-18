@@ -83,3 +83,46 @@ test('a forgotten password is reset through the emailed link', async ({ page, br
   await old.getByRole('button', { name: 'Accedi', exact: true }).last().click();
   await expect(old.locator('.error')).toBeVisible();
 });
+
+test('a profile link shows the stats to a guest, and lets an account ask for friendship', async ({ page, browser }) => {
+  const fabio = unique('fabio');
+  const giada = unique('giada');
+  await register(page, fabio, `${fabio}@example.com`, 'password-fabio');
+
+  const guest = await (await browser.newContext()).newPage();
+  await open(guest, `/user/${fabio.toUpperCase()}`); // any case
+  await expect(guest.getByRole('heading', { name: fabio })).toBeVisible();
+  await expect(guest.getByText('Non ancora in classifica')).toBeVisible();
+  await expect(guest.getByText(`${fabio}@example.com`)).toHaveCount(0);
+
+  // With an account, from the same page.
+  await register(guest, giada, `${giada}@example.com`, 'password-giada');
+  await open(guest, `/user/${fabio}`);
+  await guest.getByRole('button', { name: 'Aggiungi agli amici' }).click();
+  await expect(guest.getByText('Richiesta inviata')).toBeVisible();
+
+  // The other player accepts from the profile, and both see it at once.
+  await open(page, `/user/${giada}`);
+  await page.getByRole('button', { name: 'Accetta richiesta' }).click();
+  await expect(page.locator('.profile-actions').getByText('Amici', { exact: true })).toBeVisible();
+  await expect(guest.locator('.profile-actions').getByText('Amici', { exact: true })).toBeVisible();
+});
+
+test('signing in from a profile goes back to it', async ({ page, browser }) => {
+  const ivo = unique('ivo');
+  await register(page, ivo, `${ivo}@example.com`, 'password-ivo');
+
+  const guest = await (await browser.newContext()).newPage();
+  await open(guest, `/user/${ivo}`);
+  await guest.getByRole('link', { name: 'Accedi per aggiungere agli amici' }).click();
+  await guest.locator('#login').fill(ivo);
+  await guest.locator('#password').fill('password-ivo');
+  await guest.getByRole('button', { name: 'Accedi', exact: true }).last().click();
+  await expect(guest).toHaveURL(new RegExp(`/user/${ivo}$`));
+  await expect(guest.getByRole('link', { name: 'Modifica profilo' })).toBeVisible();
+});
+
+test('a profile link to nobody says so', async ({ page }) => {
+  await open(page, '/user/nessuno_qui');
+  await expect(page.getByText('Giocatore non trovato')).toBeVisible();
+});

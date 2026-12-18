@@ -1,20 +1,18 @@
 import { t, plural, ph } from '@lingui/core/macro';
 import { levelFor, type Account, type MissionStatus, type MsgParams, type PlayerStats } from '@veroplay/shared';
-import { LogOut, MailCheck, MailWarning, Pencil, Trophy, UserRound } from 'lucide-react';
+import { LogOut, MailCheck, MailWarning, Pencil, UserRound } from 'lucide-react';
 import { useCallback, useEffect, useRef, useState, type FormEvent } from 'react';
-import { useNavigate } from 'react-router';
-import { Avatar } from '../components/Avatar';
+import { useLocation, useNavigate } from 'react-router';
 import { AudioSection } from '../components/AudioSettings';
 import { PushSection } from '../components/PushSettings';
 import { AvatarPicker } from '../components/AvatarPicker';
 import { LanguageChoice } from '../components/LanguagePicker';
-import { LevelBar } from '../components/Level';
 import { Missions } from '../components/Missions';
-import { PlayerTitle } from '../components/PlayerTitle';
+import { FavoriteGame, ProfileCard } from '../components/ProfileCard';
 import { RewardPicker } from '../components/RewardPicker';
 import { PasswordInput } from '../components/PasswordInput';
-import { findGame } from '../games';
-import { locale, tError, tr } from '../i18n';
+import { ShareProfile } from '../components/ShareProfile';
+import { formatDate, tError } from '../i18n';
 import {
   changeUsername,
   forgotPassword,
@@ -91,63 +89,28 @@ function Profile({ account }: { account: Account }) {
     };
   }, [load]);
 
-  const total = stats?.total;
-  const games = total ? total.wins + total.draws + total.losses : 0;
-  // Favorite game: the one with the most points (perGame is sorted by points).
-  const favorite = stats?.perGame[0];
-  const favoriteUi = favorite ? findGame(favorite.gameId) : undefined;
-
   return (
     <div className="profile-page">
       <div className="profile-summary">
-        <section className="card profile-card">
-          <div className="profile-cover" />
-          <div className="profile-head">
-            <Avatar id={account.avatar} name={account.username} size={88} frame={account.frame} />
-            <h1 className="profile-name">
-              {account.username}
-              <button className="icon-btn" aria-label={t`Cambia nome utente`} onClick={() => setEditing(true)}>
-                <Pencil size={16} />
-              </button>
-            </h1>
-            <PlayerTitle id={account.title} className="profile-title" />
-            <p className="muted">
-              {!stats
-                ? '\u00a0'
-                : total?.rank
-                  ? t`#${ph({ rank: total.rank })} in classifica · ${plural(total.points, { one: '# punto', other: '# punti' })}`
-                  : t`Gioca una partita online per entrare in classifica`}
-            </p>
-            {stats && <LevelBar points={total?.points ?? 0} />}
-          </div>
-          <div className="profile-stats">
-            <div>
-              <b>{stats ? games : '–'}</b>
-              <small>{t`partite`}</small>
-            </div>
-            <div>
-              <b>{total ? total.wins : '–'}</b>
-              <small>{t`vittorie`}</small>
-            </div>
-            <div>
-              <b>{total && games > 0 ? `${Math.round((total.wins / games) * 100)}%` : '–'}</b>
-              <small>{t`vinte`}</small>
-            </div>
-          </div>
-        </section>
+        <ProfileCard
+          name={account.username}
+          avatar={account.avatar}
+          title={account.title}
+          frame={account.frame}
+          total={stats?.total ?? null}
+          unranked={t`Gioca una partita online per entrare in classifica`}
+          nameAction={
+            <button className="icon-btn" aria-label={t`Cambia nome utente`} onClick={() => setEditing(true)}>
+              <Pencil size={16} />
+            </button>
+          }
+        >
+          <ShareProfile username={account.username} />
+        </ProfileCard>
 
         {!account.emailVerified && <EmailNotice />}
 
-        {favorite && (
-          <section className="card profile-favorite">
-            {favoriteUi ? <favoriteUi.icon size={28} /> : <Trophy size={28} />}
-            <div>
-              <small className="muted">{t`Gioco preferito`}</small>
-              <b>{favoriteUi ? tr(favoriteUi.name) : favorite.gameId}</b>
-            </div>
-            <b className="profile-favorite-points">{favorite.points} pt</b>
-          </section>
-        )}
+        <FavoriteGame perGame={stats?.perGame} />
       </div>
       <div className="profile-progress">
         <Missions missions={missions} onReload={() => void load()} />
@@ -188,15 +151,6 @@ function LanguageSection() {
       <LanguageChoice />
     </section>
   );
-}
-
-/** `YYYY-MM-DD HH:MM:SS` UTC -> "13 dicembre 2026". */
-function formatDate(utc: string) {
-  return new Date(`${utc.replace(' ', 'T')}Z`).toLocaleDateString(locale(), {
-    day: 'numeric',
-    month: 'long',
-    year: 'numeric',
-  });
 }
 
 /** Modal to change the username; closes on save, Annulla, Esc or a tap outside. */
@@ -257,6 +211,8 @@ function RenameDialog({ current, onClose }: { current: string; onClose: () => vo
 
 function useSubmit(action: () => Promise<{ ok: true } | { ok: false; error: string; params?: MsgParams }>) {
   const navigate = useNavigate();
+  // The page that asked to sign in (e.g. a player's profile), to go back to it.
+  const from = (useLocation().state as { from?: string } | null)?.from;
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState<string | null>(null);
   async function submit(e: FormEvent) {
@@ -265,7 +221,7 @@ function useSubmit(action: () => Promise<{ ok: true } | { ok: false; error: stri
     setError(null);
     const res = await action();
     setBusy(false);
-    if (res.ok) navigate('/games');
+    if (res.ok) navigate(from ?? '/games');
     else setError(tError(res));
   }
   return { busy, error, submit };

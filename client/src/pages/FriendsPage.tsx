@@ -11,6 +11,7 @@ import { PushBanner } from '../components/PushBanner';
 import { tError } from '../i18n';
 import { useAccount } from '../net/account';
 import { answerFriend, askFriend, removeFriend, searchUsers, useFriends } from '../net/friends';
+import { profilePath } from '../net/profile';
 
 /** A player in a list: avatar, name, and actions on the right. */
 function Person({ user, children, extra }: { user: UserCard; children?: ReactNode; extra?: ReactNode }) {
@@ -18,7 +19,9 @@ function Person({ user, children, extra }: { user: UserCard; children?: ReactNod
     <li className="person">
       <Avatar id={user.avatar} name={user.name} size={36} />
       <span className="person-main">
-        <b>{user.name}</b>
+        <Link to={profilePath(user.name)} className="person-name">
+          {user.name}
+        </Link>
         {extra}
       </span>
       <span className="person-actions">{children}</span>

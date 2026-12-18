@@ -187,6 +187,11 @@ msgstr "Estadísticas no disponibles"
 
 #. js-lingui-explicit-id
 #: ../server/src/index.ts
+msgid "Profilo non disponibile"
+msgstr "Perfil no disponible"
+
+#. js-lingui-explicit-id
+#: ../server/src/index.ts
 msgid "Missioni non disponibili"
 msgstr "Misiones no disponibles"
 
@@ -2585,6 +2590,7 @@ msgstr "Ver perfil"
 #: src/pages/FriendsPage.tsx
 #: src/pages/LeaderboardPage.tsx
 #: src/pages/RecordsBoard.tsx
+#: src/pages/UserPage.tsx
 msgid "Amici"
 msgstr "Amigos"
 
@@ -2933,6 +2939,7 @@ msgstr "Aceptar"
 #: src/games/chess/ChessTable.tsx
 #: src/games/dama/DamaTable.tsx
 #: src/pages/FriendsPage.tsx
+#: src/pages/UserPage.tsx
 msgid "Rifiuta"
 msgstr "Rechazar"
 
@@ -2989,6 +2996,7 @@ msgstr "Progreso hacia el nivel {next}"
 #: src/games/lazyGame.tsx
 #: src/pages/AccountPage.tsx
 #: src/pages/ChangelogPage.tsx
+#: src/pages/UserPage.tsx
 msgid "Caricamento…"
 msgstr "Cargando…"
 
@@ -3108,6 +3116,29 @@ msgstr "En partida"
 #: src/components/PresenceTag.tsx
 msgid "Offline"
 msgstr "Desconectado"
+
+#. placeholder {0}: total.points
+#: src/components/ProfileCard.tsx
+msgid "#{rank} in classifica · {0, plural, one {# punto} other {# punti}}"
+msgstr "#{rank} en la clasificación · {0, plural, one {# punto} other {# puntos}}"
+
+#: src/components/ProfileCard.tsx
+msgid "partite"
+msgstr "partidas"
+
+#: src/components/ProfileCard.tsx
+#: src/pages/LeaderboardPage.tsx
+msgid "vittorie"
+msgstr "victorias"
+
+#: src/components/ProfileCard.tsx
+#: src/pages/LeaderboardPage.tsx
+msgid "vinte"
+msgstr "ganadas"
+
+#: src/components/ProfileCard.tsx
+msgid "Gioco preferito"
+msgstr "Juego favorito"
 
 #: src/components/PushBanner.tsx
 msgid "Attiva le notifiche: saprai subito quando un amico ti invita a giocare o ti chiede l'amicizia, anche con l'app chiusa."
@@ -3328,6 +3359,22 @@ msgstr "Cómo se juega"
 #: src/components/RulesLayout.tsx
 msgid "Come si vince"
 msgstr "Cómo se gana"
+
+#: src/components/ShareProfile.tsx
+msgid "Il profilo di {name}"
+msgstr "El perfil de {name}"
+
+#: src/components/ShareProfile.tsx
+msgid "Copia il link del profilo"
+msgstr "Copia el enlace del perfil"
+
+#: src/components/ShareProfile.tsx
+msgid "Link copiato"
+msgstr "Enlace copiado"
+
+#: src/components/ShareProfile.tsx
+msgid "Condividi profilo"
+msgstr "Compartir perfil"
 
 #: src/components/SortMenu.tsx
 msgid "Ordina: {order}"
@@ -5427,6 +5474,7 @@ msgstr "Promociona el peón a:"
 #: src/games/scopa/ScopaTable.tsx
 #: src/pages/AccountPage.tsx
 #: src/pages/FriendsPage.tsx
+#: src/pages/UserPage.tsx
 msgid "Annulla"
 msgstr "Cancelar"
 
@@ -10565,35 +10613,12 @@ msgid "Registrati"
 msgstr "Regístrate"
 
 #: src/pages/AccountPage.tsx
-msgid "Cambia nome utente"
-msgstr "Cambiar nombre de usuario"
-
-#. placeholder {0}: total.points
-#: src/pages/AccountPage.tsx
-msgid "#{rank} in classifica · {0, plural, one {# punto} other {# punti}}"
-msgstr "#{rank} en la clasificación · {0, plural, one {# punto} other {# puntos}}"
-
-#: src/pages/AccountPage.tsx
 msgid "Gioca una partita online per entrare in classifica"
 msgstr "Juega una partida online para entrar en la clasificación"
 
 #: src/pages/AccountPage.tsx
-msgid "partite"
-msgstr "partidas"
-
-#: src/pages/AccountPage.tsx
-#: src/pages/LeaderboardPage.tsx
-msgid "vittorie"
-msgstr "victorias"
-
-#: src/pages/AccountPage.tsx
-#: src/pages/LeaderboardPage.tsx
-msgid "vinte"
-msgstr "ganadas"
-
-#: src/pages/AccountPage.tsx
-msgid "Gioco preferito"
-msgstr "Juego favorito"
+msgid "Cambia nome utente"
+msgstr "Cambiar nombre de usuario"
 
 #: src/pages/AccountPage.tsx
 msgid "{email} · su TRUESAVE dal {date}"
@@ -10721,6 +10746,7 @@ msgid "Con un account puoi aggiungere amici, vedere quando sono online e sfidarl
 msgstr "Con una cuenta puedes añadir amigos, ver cuándo están en línea y desafiarlos."
 
 #: src/pages/FriendsPage.tsx
+#: src/pages/UserPage.tsx
 msgid "Richiesta inviata"
 msgstr "Solicitud enviada"
 
@@ -10935,6 +10961,7 @@ msgid "sconfitte"
 msgstr "derrotas"
 
 #: src/pages/LeaderboardPage.tsx
+#: src/pages/UserPage.tsx
 msgid "Per gioco"
 msgstr "Por juego"
 
@@ -11091,6 +11118,42 @@ msgstr "Esperando a que el anfitrión empiece la partida…"
 #: src/pages/RoomPage.tsx
 msgid "Condividi il codice <0>{code}</0> per invitare qualcuno."
 msgstr "Comparte el código <0>{code}</0> para invitar a alguien."
+
+#: src/pages/UserPage.tsx
+msgid "Giocatore non trovato"
+msgstr "Jugador no encontrado"
+
+#: src/pages/UserPage.tsx
+msgid "Il link potrebbe essere sbagliato, o il giocatore ha cambiato nome utente."
+msgstr "Puede que el enlace sea incorrecto o que el jugador haya cambiado de nombre de usuario."
+
+#: src/pages/UserPage.tsx
+msgid "Non ancora in classifica"
+msgstr "Todavía no está en la clasificación"
+
+#: src/pages/UserPage.tsx
+msgid "Su TRUESAVE dal {date}"
+msgstr "En TRUESAVE desde el {date}"
+
+#: src/pages/UserPage.tsx
+msgid "Nessuna partita online ancora."
+msgstr "Todavía no hay partidas online."
+
+#: src/pages/UserPage.tsx
+msgid "Accedi per aggiungere agli amici"
+msgstr "Inicia sesión para añadir a amigos"
+
+#: src/pages/UserPage.tsx
+msgid "Modifica profilo"
+msgstr "Editar perfil"
+
+#: src/pages/UserPage.tsx
+msgid "Accetta richiesta"
+msgstr "Aceptar solicitud"
+
+#: src/pages/UserPage.tsx
+msgid "Aggiungi agli amici"
+msgstr "Añadir a amigos"
 
 #: src/pages/VerifyEmailPage.tsx
 msgid "Questo link non è valido. Aprilo di nuovo dall'email."

@@ -2061,6 +2061,17 @@ main:has(.reactions) {
 .icon-btn:hover {
   color: var(--text);
 }
+.profile-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  margin-top: 0.6rem;
+}
+.profile-actions .error {
+  width: 100%;
+}
 .profile-stats {
   display: grid;
   grid-template-columns: repeat(3, 1fr);
@@ -2904,6 +2915,13 @@ main:has(.reactions) {
   flex-direction: column;
   gap: 0.1rem;
   overflow-wrap: anywhere;
+}
+.person-name {
+  font-weight: 700;
+}
+.person-name:hover,
+.player-cell:hover .player-name {
+  text-decoration: underline;
 }
 .person-meta {
   display: flex;

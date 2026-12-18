@@ -1,0 +1,34 @@
+import { ph, t } from '@lingui/core/macro';
+import { Check, Share2 } from 'lucide-react';
+import { useState } from 'react';
+import { profilePath } from '../net/profile';
+
+/** Shares the link to a player's public page, or copies it where sharing isn't available. */
+export function ShareProfile({ username }: { username: string }) {
+  const [copied, setCopied] = useState(false);
+
+  async function share() {
+    const url = location.origin + profilePath(username);
+    if (navigator.share) {
+      await navigator
+        .share({ title: 'TRUESAVE', text: t`Il profilo di ${ph({ name: username })}`, url })
+        .catch(() => {});
+      return;
+    }
+    try {
+      await navigator.clipboard.writeText(url);
+    } catch {
+      // No clipboard (e.g. not on https): show the link, to copy it by hand.
+      prompt(t`Copia il link del profilo`, url);
+      return;
+    }
+    setCopied(true);
+    setTimeout(() => setCopied(false), 1500);
+  }
+
+  return (
+    <button type="button" className="btn small" onClick={() => void share()}>
+      {copied ? <Check size={16} /> : <Share2 size={16} />} {copied ? t`Link copiato` : t`Condividi profilo`}
+    </button>
+  );
+}
