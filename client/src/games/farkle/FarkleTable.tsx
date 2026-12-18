@@ -60,15 +60,18 @@ export function FarkleTable({ view, name, you, tagYou = false, controls, onMove,
   const tumble = useTumble(rolling, view.dice.length || FARKLE_DICE);
 
   const chosen = picks.map((i) => view.dice[i]);
-  const score = useMemo(() => (picks.length ? farkleScore(chosen) : null), [picks.join(), view.dice.join()]);
+  const score = useMemo(
+    () => (picks.length ? farkleScore(chosen, view.combos) : null),
+    [picks.join(), view.dice.join(), view.combos],
+  );
   const available = useMemo(
-    () => (picking || farkled ? farkleCombos(view.dice) : []),
-    [view.dice.join(), picking, farkled],
+    () => (picking || farkled ? farkleCombos(view.dice, view.combos) : []),
+    [view.dice.join(), picking, farkled, view.combos],
   );
   // Dice that score in some group: the others are dimmed.
   const useful = useMemo(
-    () => new Set(picking ? farkleSelections(view.dice).flatMap((o) => o.picks) : []),
-    [view.dice.join(), picking],
+    () => new Set(picking ? farkleSelections(view.dice, view.combos).flatMap((o) => o.picks) : []),
+    [view.dice.join(), picking, view.combos],
   );
   const total = view.turnPoints + (score?.points ?? 0);
   const canBank = !!score && farkleCanBank(view, total);
@@ -277,7 +280,7 @@ export function FarkleTable({ view, name, you, tagYou = false, controls, onMove,
           </div>
         </div>
 
-        <FarkleCombos available={rolling ? [] : available} picked={score} />
+        <FarkleCombos set={view.combos} available={rolling ? [] : available} picked={score} />
       </div>
 
       <TurnBanner

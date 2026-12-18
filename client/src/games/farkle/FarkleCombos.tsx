@@ -1,6 +1,12 @@
 import type { MessageDescriptor } from '@lingui/core';
 import { msg, ph, t } from '@lingui/core/macro';
-import { FARKLE_COMBOS, FARKLE_POINTS, type FarkleCombo, type FarkleScore } from '@veroplay/shared';
+import {
+  farkleComboRows,
+  FARKLE_POINTS,
+  type FarkleCombo,
+  type FarkleComboSet,
+  type FarkleScore,
+} from '@veroplay/shared';
 import type { ReactNode } from 'react';
 import { locale, tr } from '../../i18n';
 import { DieFace } from '../../components/dice';
@@ -35,6 +41,8 @@ export const COMBO_INFO: Record<FarkleCombo, { name: MessageDescriptor; example:
   };
 
 interface Props {
+  /** Combinations the game is played with. */
+  set?: FarkleComboSet;
   /** Combinations that can be made with the dice on the table. */
   available?: readonly FarkleCombo[];
   /** How the dice chosen right now score. */
@@ -45,14 +53,14 @@ interface Props {
  * Every scoring combination: the rows that can be made with the dice just
  * rolled light up, and those used by the dice chosen show their points.
  */
-export function FarkleCombos({ available = [], picked = null }: Props) {
+export function FarkleCombos({ set, available = [], picked = null }: Props) {
   const used = new Map<FarkleCombo, number>();
   for (const part of picked?.parts ?? []) used.set(part.combo, (used.get(part.combo) ?? 0) + part.points);
   return (
     <table className="fk-combos">
       <caption>{t`Combinazioni`}</caption>
       <tbody>
-        {FARKLE_COMBOS.map((combo) => {
+        {farkleComboRows(set).map((combo) => {
           const info = COMBO_INFO[combo];
           const got = used.get(combo);
           return (

@@ -80,6 +80,7 @@ export function FarkleRules() {
                 </Trans>
               </li>
             </ul>
+            <p>{t`Puoi scegliere anche le combinazioni: "Tutte", oppure "Essenziali", senza scala, tre coppie e due tris. Con le essenziali gli Hot Dice sono più rari e due tris valgono la somma dei loro punti.`}</p>
             <p>
               {t`Si sceglie anche il tempo: senza limiti, oppure ${ph({ a: turn20 })} o ${ph({ b: turn40 })} secondi per ogni lancio. Se il tempo finisce, il gioco mette da parte i dadi migliori e li mette in banca da solo (se ancora non puoi entrare in gioco, perdi i punti del turno).`}
             </p>

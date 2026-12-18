@@ -1335,6 +1335,22 @@ msgstr "Clásica: 10.000 puntos, entrada con 500"
 
 #. js-lingui-explicit-id
 #: ../shared/src/games/farkle.ts
+msgid "Combinazioni"
+msgstr "Combinaciones"
+
+#. js-lingui-explicit-id
+#: ../shared/src/games/farkle.ts
+#: ../shared/src/games/hangman.ts
+msgid "Tutte"
+msgstr "Todas"
+
+#. js-lingui-explicit-id
+#: ../shared/src/games/farkle.ts
+msgid "Essenziali: senza scala, tre coppie e due tris"
+msgstr "Esenciales: sin escalera, tres parejas ni dos tríos"
+
+#. js-lingui-explicit-id
+#: ../shared/src/games/farkle.ts
 msgid "A tempo: 20 secondi per ogni lancio"
 msgstr "Con tiempo: 20 segundos por tirada"
 
@@ -1520,11 +1536,6 @@ msgstr "No tienes ningún Habanero que devolver al mazo"
 #: ../shared/src/games/habanero.ts
 msgid "Posizione non valida"
 msgstr "Posición no válida"
-
-#. js-lingui-explicit-id
-#: ../shared/src/games/hangman.ts
-msgid "Tutte"
-msgstr "Todas"
 
 #. js-lingui-explicit-id
 #: ../shared/src/games/hangman.ts
@@ -6218,6 +6229,10 @@ msgstr "<0>Rápida</0>: meta de {quick} puntos, se puntúa desde el primer turno
 #: src/games/farkle/FarkleRules.tsx
 msgid "<0>Classica</0>: traguardo a {classic} punti; per entrare in gioco devi mettere in banca almeno {entry} punti in un solo turno."
 msgstr "<0>Clásica</0>: meta de {classic} puntos; para entrar en juego debes guardar al menos {entry} puntos en un solo turno."
+
+#: src/games/farkle/FarkleRules.tsx
+msgid "Puoi scegliere anche le combinazioni: \"Tutte\", oppure \"Essenziali\", senza scala, tre coppie e due tris. Con le essenziali gli Hot Dice sono più rari e due tris valgono la somma dei loro punti."
+msgstr "También puedes elegir las combinaciones: \"Todas\", o \"Esenciales\", sin escalera, tres parejas ni dos tríos. Con las esenciales los Hot Dice son más raros y dos tríos valen la suma de sus puntos."
 
 #: src/games/farkle/FarkleRules.tsx
 msgid "Si sceglie anche il tempo: senza limiti, oppure {a} o {b} secondi per ogni lancio. Se il tempo finisce, il gioco mette da parte i dadi migliori e li mette in banca da solo (se ancora non puoi entrare in gioco, perdi i punti del turno)."
