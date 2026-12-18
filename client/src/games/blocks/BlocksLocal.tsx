@@ -506,9 +506,9 @@ function BlocksGame({ level, record, controls, onFinish, onChange }: GameProps) 
             >
               {paused ? <Play size={18} /> : <Pause size={18} />}
             </button>
-            {/* With swipes, held down by the thumb it makes the piece fall faster. */}
+            {/* With swipes, held down it makes the piece fall faster. */}
             {controls === 'swipe' && (
-              <PadButton action="down" label={t`Più veloce`} onAct={act} repeat className="blocks-fast" />
+              <PadButton action="down" label={t`Più veloce`} onAct={act} repeat className="btn blocks-pause-btn" />
             )}
           </div>
         </div>
@@ -623,7 +623,7 @@ function PadButton({
   const Icon = PAD_ICONS[action];
   return (
     <button
-      className={`blocks-key blocks-key-${action} ${className}`.trim()}
+      className={className || `blocks-key blocks-key-${action}`}
       aria-label={label}
       title={label}
       // On press, not on release: moves must be quick.
@@ -645,7 +645,7 @@ function PadButton({
       // Keyboard (Enter or Space on the button).
       onClick={(e) => e.detail === 0 && onAct(action)}
     >
-      <Icon size={22} />
+      <Icon size={className ? 18 : 22} />
     </button>
   );
 }
