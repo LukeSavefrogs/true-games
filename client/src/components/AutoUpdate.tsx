@@ -1,4 +1,6 @@
-import { useEffect, useRef } from 'react';
+import { t } from '@lingui/core/macro';
+import { RefreshCw, X } from 'lucide-react';
+import { useEffect, useRef, useState } from 'react';
 import { useLocation } from 'react-router';
 
 import { applyUpdate, isBusy, useUpdateReady } from '../pwa';
@@ -51,4 +53,25 @@ export function AutoUpdate() {
   }, [ready]);
 
   return null;
+}
+
+/** Tells a player in a game that a new version is ready and installs when the game is left. */
+export function UpdateToast() {
+  const ready = useUpdateReady();
+  const { pathname } = useLocation();
+  const [closed, setClosed] = useState(false);
+  if (!ready || closed || !isBusy(pathname)) return null;
+  return (
+    <div className="toast">
+      <span className="toast-text">
+        <b className="with-icon">
+          <RefreshCw size={16} /> {t`È pronta una nuova versione del sito`}
+        </b>
+        <span>{t`Si aggiornerà da sola quando esci dalla partita.`}</span>
+      </span>
+      <button className="icon-btn" onClick={() => setClosed(true)} aria-label={t`Chiudi`}>
+        <X size={18} />
+      </button>
+    </div>
+  );
 }

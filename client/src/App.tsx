@@ -25,7 +25,7 @@ import { RoomPage } from './pages/RoomPage';
 import { VerifyEmailPage } from './pages/VerifyEmailPage';
 import { WatchPage } from './pages/WatchPage';
 import { WelcomePage } from './pages/WelcomePage';
-import { AutoUpdate } from './components/AutoUpdate';
+import { AutoUpdate, UpdateToast } from './components/AutoUpdate';
 import { CrashFallback, NotFoundPage } from './components/ErrorState';
 import { LoadingScreen } from './components/LoadingScreen';
 import { useSessionLoading } from './net/session';
@@ -57,7 +57,10 @@ export function App() {
           </nav>
         </header>
         <AutoUpdate />
-        <InviteToasts />
+        <div className="toasts" role="status" aria-live="polite">
+          <UpdateToast />
+          <InviteToasts />
+        </div>
         <PushNavigation />
         <main>
           <ActiveGameBanner />
