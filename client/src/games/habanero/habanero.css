@@ -390,6 +390,7 @@ button.hb-pile:not(:disabled) {
   display: flex;
   align-items: center;
   justify-content: center;
+  flex-wrap: wrap;
   gap: 0.6rem;
   min-height: 3.4rem;
 }
@@ -478,8 +479,9 @@ button.hb-pile:not(:disabled) {
 .hb-detail-actions:empty {
   display: none;
 }
-.hb-detail-actions .btn[style] {
+.btn.hb-victim {
   border-left: 6px solid var(--seat);
+  padding-inline: 0.9rem;
 }
 
 /* Hand: a row that scrolls sideways when it doesn't fit. */

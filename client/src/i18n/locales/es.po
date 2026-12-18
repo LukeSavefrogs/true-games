@@ -5040,6 +5040,7 @@ msgid "Promuovi il pedone a:"
 msgstr "Promociona el peón a:"
 
 #: src/games/chess/ChessBoard.tsx
+#: src/games/habanero/HabaneroTable.tsx
 #: src/games/scartino/ScartinoTable.tsx
 #: src/games/scopa/ScopaTable.tsx
 #: src/pages/AccountPage.tsx
@@ -6663,6 +6664,10 @@ msgid "Scegli dove rimettere l’Habanero nel mazzo"
 msgstr "Elige dónde devolver el Habanero al mazo"
 
 #: src/games/habanero/HabaneroTable.tsx
+msgid "Da chi rubi?"
+msgstr "¿A quién le robas?"
+
+#: src/games/habanero/HabaneroTable.tsx
 msgid "Gioca le carte che vuoi, poi pesca"
 msgstr "Juega las cartas que quieras y luego roba"
 
@@ -6751,10 +6756,6 @@ msgstr "Usar carta"
 #: src/games/habanero/HabaneroTable.tsx
 msgid "Nessun avversario ha carte da rubare"
 msgstr "Ningún rival tiene cartas que robar"
-
-#: src/games/habanero/HabaneroTable.tsx
-msgid "Da chi rubi?"
-msgstr "¿A quién le robas?"
 
 #: src/games/habanero/HabaneroTable.tsx
 msgid "Si gioca quando un avversario gioca una carta, anche fuori dal tuo turno"

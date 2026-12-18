@@ -89,6 +89,7 @@ export function HabaneroTable({ view: v, name, canAct, you, onMove, tick, autoPa
   const settling = useTurnGap(v.turn);
   const playing = myTurn && v.phase === 'play' && !settling;
   const waiting = habaneroWaitingFor(v);
+  const robCard = playing && robbing !== null && v.hand.some((c) => c.id === robbing) ? robbing : null;
   /** You still have to answer the card on the table. */
   const canAnswer = mine && waiting.includes(me);
   // Just after a Sputa no answer is taken for a moment: the buttons wait too.
@@ -381,6 +382,8 @@ export function HabaneroTable({ view: v, name, canAct, you, onMove, tick, autoPa
     status = t`Riordina le prime carte del mazzo: la prima a sinistra è quella in cima`;
   } else if (myTurn && v.phase === 'insert') {
     status = t`Scegli dove rimettere l’Habanero nel mazzo`;
+  } else if (robCard !== null) {
+    status = t`Da chi rubi?`;
   } else if (playing) {
     status = `${t`Gioca le carte che vuoi, poi pesca`} ${turnsNote}`;
   } else if (me >= 0 && canAct && !v.alive[me]) {
@@ -408,10 +411,8 @@ export function HabaneroTable({ view: v, name, canAct, you, onMove, tick, autoPa
     if (card.kind === 'ruba') {
       const victim = target.kind === 'seat' ? target.seat : targets.length === 1 ? targets[0] : null;
       // More than one opponent to rob: the card opens, to choose whom.
-      if (victim === null) {
-        setSelected(id);
-        setRobbing(id);
-      } else onMove({ type: 'play', card: id, target: victim });
+      if (victim === null) setRobbing(id);
+      else onMove({ type: 'play', card: id, target: victim });
       return;
     }
     onMove({ type: 'play', card: id });
@@ -717,7 +718,7 @@ export function HabaneroTable({ view: v, name, canAct, you, onMove, tick, autoPa
             </button>
             <CardFace kind={selCard.kind} className="hb-big" />
             <div className="hb-detail-actions">
-              {playing && isHabaneroAction(selCard.kind) && (selCard.kind !== 'ruba' || robbing !== selCard.id) && (
+              {playing && isHabaneroAction(selCard.kind) && (
                 <button
                   type="button"
                   className="btn primary"
@@ -725,7 +726,11 @@ export function HabaneroTable({ view: v, name, canAct, you, onMove, tick, autoPa
                   onClick={() => {
                     if (selCard.kind !== 'ruba') playSelected();
                     else if (targets.length === 1) playSelected(targets[0]);
-                    else setRobbing(selCard.id);
+                    else {
+                      // Whom to rob is picked above the hand, with the other buttons.
+                      setRobbing(selCard.id);
+                      setSelected(null);
+                    }
                   }}
                 >
                   {t`Usa carta`}
@@ -733,22 +738,6 @@ export function HabaneroTable({ view: v, name, canAct, you, onMove, tick, autoPa
               )}
               {playing && selCard.kind === 'ruba' && !targets.length && (
                 <span className="hint">{t`Nessun avversario ha carte da rubare`}</span>
-              )}
-              {playing && selCard.kind === 'ruba' && robbing === selCard.id && targets.length > 0 && (
-                <>
-                  <span className="hint">{t`Da chi rubi?`}</span>
-                  {targets.map((i) => (
-                    <button
-                      key={i}
-                      type="button"
-                      className="btn primary"
-                      style={{ ['--seat' as string]: seatColor(i) }}
-                      onClick={() => playSelected(i)}
-                    >
-                      {name(v.players[i])}
-                    </button>
-                  ))}
-                </>
               )}
               {selCard.kind === 'sputa' && !canSputa && (
                 <span className="hint">{t`Si gioca quando un avversario gioca una carta, anche fuori dal tuo turno`}</span>
@@ -776,6 +765,26 @@ export function HabaneroTable({ view: v, name, canAct, you, onMove, tick, autoPa
               )}
               <button type="button" className="btn hb-pass" disabled={locked} onClick={() => onMove({ type: 'pass' })}>
                 {t`Lascia passare`}
+              </button>
+            </>
+          ) : robCard !== null ? (
+            <>
+              {targets.map((i) => (
+                <button
+                  key={i}
+                  type="button"
+                  className="btn primary hb-victim"
+                  style={{ ['--seat' as string]: seatColor(i) }}
+                  onClick={() => {
+                    onMove({ type: 'play', card: robCard, target: i });
+                    setRobbing(null);
+                  }}
+                >
+                  {name(v.players[i])}
+                </button>
+              ))}
+              <button type="button" className="icon-btn" onClick={() => setRobbing(null)} aria-label={t`Annulla`}>
+                <X size={20} />
               </button>
             </>
           ) : playing ? (
