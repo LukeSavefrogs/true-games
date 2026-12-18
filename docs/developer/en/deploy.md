@@ -21,7 +21,7 @@ The free service sleeps when nobody uses it: the first visit after that takes ab
 ## Releasing a version
 
 1. In a pull request, move the `[Unreleased]` entries of the three changelogs under the new version, and update `version` in every `package.json` and in `package-lock.json`. The app shows this version.
-2. Once it is on `main`, create the release `vX.Y.Z` on GitHub. Its notes are filled in from `CHANGELOG.md` (`.github/workflows/release-notes.yml`).
+2. Once it is on `main`, create the release `vX.Y.Z` on GitHub. Its notes are filled in from `CHANGELOG.md`, with each entry on one line because GitHub keeps every line break (`.github/workflows/release-notes.yml`).
 3. Publishing the release deploys it (`.github/workflows/deploy.yml`). A push to `main` does not deploy. Pre-releases are not deployed.
 
 To deploy by hand: Actions → Deploy → **Run workflow**, from `main` or a release tag.

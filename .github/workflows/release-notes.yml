@@ -61,13 +61,24 @@ jobs:
           version: Unreleased
           path: ./CHANGELOG.md
 
+      - name: Join the wrapped lines
+        id: notes
+        run: |
+          {
+            echo 'body<<END_OF_NOTES'
+            printf '%s\n' "$BODY" | awk -f .github/scripts/join-wrapped-lines.awk
+            echo 'END_OF_NOTES'
+          } >> "$GITHUB_OUTPUT"
+        env:
+          BODY: ${{ steps.version_entry.outputs.changes || steps.unreleased_entry.outputs.changes }}
+
       - name: Update the release
         uses: irongut/EditRelease@v1.2.0
         with:
           token: ${{ secrets.GITHUB_TOKEN }}
           id: ${{ github.event.release.id }}
           replacebody: true
-          body: ${{ steps.version_entry.outputs.changes || steps.unreleased_entry.outputs.changes }}
+          body: ${{ steps.notes.outputs.body }}
 
   # Manual run: rewrites the notes of one release (tag) or of all of them
   # (all) from the changelog of the branch it runs from; dry_run only shows
@@ -95,12 +106,13 @@ jobs:
           echo "$releases" | while read -r tag id; do
             version="${tag#v}"
             # The section's lines, without its heading, up to the next
-            # version heading or the links at the end of the file.
+            # version heading or the links at the end of the file, with
+            # each entry on one line (GitHub keeps every newline).
             notes=$(awk -v h="## [$version]" '
               index($0, h) == 1 { found = 1; next }
               found && (/^## \[/ || /^\[[^]]+\]: /) { exit }
               found { print }
-            ' CHANGELOG.md)
+            ' CHANGELOG.md | awk -f .github/scripts/join-wrapped-lines.awk)
             if [ -z "$(echo "$notes" | tr -d '[:space:]')" ]; then
               if [ "$ALL" = "true" ]; then
                 echo "::warning::$tag: no section in CHANGELOG.md, skipped"

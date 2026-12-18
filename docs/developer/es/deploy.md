@@ -21,7 +21,7 @@ El servicio gratuito se duerme cuando nadie lo usa: la primera visita después t
 ## Publicar una versión
 
 1. En una pull request, mueve las entradas `[Unreleased]` de los tres changelogs bajo la nueva versión, y actualiza `version` en cada `package.json` y en `package-lock.json`. La app muestra esta versión.
-2. Cuando esté en `main`, crea la release `vX.Y.Z` en GitHub. Sus notas se rellenan desde `CHANGELOG.md` (`.github/workflows/release-notes.yml`).
+2. Cuando esté en `main`, crea la release `vX.Y.Z` en GitHub. Sus notas se rellenan desde `CHANGELOG.md`, con cada entrada en una sola línea porque GitHub respeta cada salto de línea (`.github/workflows/release-notes.yml`).
 3. Publicar la release la despliega (`.github/workflows/deploy.yml`). Un push a `main` no despliega. Las pre-releases no se despliegan.
 
 Para desplegar a mano: Actions → Deploy → **Run workflow**, desde `main` o una etiqueta de release.
