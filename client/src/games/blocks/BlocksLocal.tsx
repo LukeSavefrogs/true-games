@@ -6,6 +6,7 @@ import {
   BLOCKS_LEVELS,
   BLOCKS_SOFT_POINTS,
   BLOCKS_START_LEVEL,
+  SOLO_MAX_SCORE,
   blocksFall,
   blocksHardDrop,
   blocksLock,
@@ -223,7 +224,7 @@ function BlocksGame({ level, record, controls, onFinish, onChange }: GameProps) 
     stopTime();
     clearTimeout(clock.current);
     const seconds = Math.round(played.current / 1000);
-    reportSolo({ gameId: 'blocks', level, won: false, score: final.score, seconds });
+    reportSolo({ gameId: 'blocks', level, won: false, score: Math.min(final.score, SOLO_MAX_SCORE), seconds });
     setNewRecord(onFinish(level, final.score));
     // Then the end screen plays its jingle (a fanfare for a new record).
     playSound('crash');
@@ -296,7 +297,8 @@ function BlocksGame({ level, record, controls, onFinish, onChange }: GameProps) 
 
   const pause = () => {
     if (current.current.over || pausedRef.current) return;
-    clearTimeout(clock.current);
+    // Full rows still flashing finish clearing; the next beat then waits.
+    if (!clearingRef.current) clearTimeout(clock.current);
     stopTime();
     pausedRef.current = true;
     setPaused(true);
@@ -399,7 +401,8 @@ function BlocksGame({ level, record, controls, onFinish, onChange }: GameProps) 
     const onStart = (e: TouchEvent) => {
       const box = zone.current?.getBoundingClientRect();
       const y = e.touches[0]?.clientY ?? -1;
-      inZone = !!box && y >= box.top && y <= box.bottom;
+      // An open dialog (the rules) scrolls as usual.
+      inZone = !!box && !dialogOpen() && y >= box.top && y <= box.bottom;
     };
     const onMove = (e: TouchEvent) => {
       if (inZone && e.cancelable) e.preventDefault();
@@ -432,7 +435,7 @@ function BlocksGame({ level, record, controls, onFinish, onChange }: GameProps) 
     const s = current.current;
     if (s.pieces > 0) {
       const seconds = Math.round(playedNow() / 1000);
-      reportSolo({ gameId: 'blocks', level, won: false, score: s.score, seconds });
+      reportSolo({ gameId: 'blocks', level, won: false, score: Math.min(s.score, SOLO_MAX_SCORE), seconds });
       onFinish(level, s.score);
     }
     restart();

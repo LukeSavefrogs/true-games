@@ -155,6 +155,9 @@ export function meetsMinLevel(gameId: SoloResultGameId, level: string | null, mi
 }
 
 const isSoloResultGameId = (id: unknown): id is SoloResultGameId => SOLO_RESULT_GAMES.includes(id as SoloResultGameId);
+/** The highest score a solo result may carry. */
+export const SOLO_MAX_SCORE = 1_000_000;
+
 const isCount = (n: unknown, max: number): n is number =>
   Number.isInteger(n) && (n as number) >= 0 && (n as number) <= max;
 
@@ -168,7 +171,7 @@ export function checkSoloResult(raw: unknown): SoloResult | null {
   if (level !== null && !rules.levels.includes(level as string)) return null;
   if (level === null && rules.levels.length > 0) return null;
   if (typeof r.won !== 'boolean' || (r.won && !rules.canWin)) return null;
-  if (!isCount(r.score, 1_000_000) || !isCount(r.seconds, 24 * 60 * 60)) return null;
+  if (!isCount(r.score, SOLO_MAX_SCORE) || !isCount(r.seconds, 24 * 60 * 60)) return null;
   const result: SoloResult = {
     id: r.id,
     gameId: r.gameId,
