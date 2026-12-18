@@ -40,17 +40,15 @@
 .blocks-bar {
   display: flex;
   align-items: center;
+  justify-content: space-between;
   gap: 0.9rem;
   width: 100%;
-  padding: 0.4rem 0.6rem 0.4rem 0.9rem;
+  padding: 0.65rem 1rem;
   font-size: 0.95rem;
   font-variant-numeric: tabular-nums;
 }
 .blocks-bar .with-icon {
   gap: 0.3rem;
-}
-.blocks-mute {
-  margin-left: auto;
 }
 
 .blocks-zone {

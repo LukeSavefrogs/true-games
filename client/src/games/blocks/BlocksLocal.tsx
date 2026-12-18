@@ -21,7 +21,6 @@ import {
 import { ChevronDown, ChevronLeft, ChevronRight, ChevronsDown, Pause, Play, RotateCw, Trophy } from 'lucide-react';
 import { useCallback, useEffect, useRef, useState, type PointerEvent as ReactPointerEvent } from 'react';
 import { playSound } from '../../audio';
-import { MuteButton } from '../../components/AudioSettings';
 import { EndScreen } from '../../components/EndScreen';
 import { tr } from '../../i18n';
 import { reportSolo } from '../../net/solo';
@@ -456,7 +455,6 @@ function BlocksGame({ level, record, controls, onFinish, onChange }: GameProps) 
         <span className="with-icon">
           <Trophy size={16} className="blocks-trophy" aria-hidden /> <b>{best}</b>
         </span>
-        <MuteButton className="blocks-mute" />
       </div>
 
       <div ref={zone} className="blocks-zone">
