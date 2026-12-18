@@ -135,6 +135,10 @@ input:focus {
 .password-input button:hover {
   color: var(--text);
 }
+/* Hides game secrets without type=password, which password managers grab */
+input.masked {
+  -webkit-text-security: disc;
+}
 
 .app {
   max-width: 640px;
@@ -3026,6 +3030,12 @@ body:has(.reactions) .toasts {
 }
 .changelog-release li + li {
   margin-top: 0.35rem;
+}
+.changelog-release li p {
+  margin: 0;
+}
+.changelog-release li p + p {
+  margin-top: 0.3rem;
 }
 .changelog-release code {
   font-size: 0.88em;

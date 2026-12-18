@@ -11,6 +11,7 @@ import {
 } from '@veroplay/shared';
 import {
   Bird,
+  Blocks,
   Brain,
   ChessKnight,
   CircleDot,
@@ -41,6 +42,7 @@ import {
 import type { ComponentType } from 'react';
 import g2048Art from '../assets/games/2048.webp';
 import fifteenArt from '../assets/games/fifteen.webp';
+import blocksArt from '../assets/games/blocks.webp';
 import airhockeyArt from '../assets/games/airhockey.webp';
 import battleshipArt from '../assets/games/battleship.webp';
 import briscolaArt from '../assets/games/briscola.webp';
@@ -75,6 +77,8 @@ const Local2048 = lazyGame(() => import('./2048/Local2048').then((m) => m.Local2
 const Rules2048 = lazyGame(() => import('./2048/Rules2048').then((m) => m.Rules2048));
 const LocalFifteen = lazyGame(() => import('./fifteen/LocalFifteen').then((m) => m.LocalFifteen));
 const RulesFifteen = lazyGame(() => import('./fifteen/RulesFifteen').then((m) => m.RulesFifteen));
+const BlocksLocal = lazyGame(() => import('./blocks/BlocksLocal').then((m) => m.BlocksLocal));
+const BlocksRules = lazyGame(() => import('./blocks/BlocksRules').then((m) => m.BlocksRules));
 const LocalMole = lazyGame(() => import('./mole/LocalMole').then((m) => m.LocalMole));
 const MoleOnline = lazyGame(() => import('./mole/MoleOnline').then((m) => m.MoleOnline));
 const RulesMole = lazyGame(() => import('./mole/RulesMole').then((m) => m.RulesMole));
@@ -511,6 +515,18 @@ const games: Entry<GameUi>[] = [
     localModes: ['solo'],
     Local: LocalFifteen,
     Rules: RulesFifteen,
+  },
+  {
+    id: 'blocks',
+    solo: true,
+    name: msg`Pioggia di blocchi`,
+    icon: Blocks,
+    art: blocksArt,
+    tagline: msg`Incastra i blocchi che cadono, completa le righe e batti il record.`,
+    players: msg`1 giocatore`,
+    localModes: ['solo'],
+    Local: BlocksLocal,
+    Rules: BlocksRules,
   },
   {
     id: 'mole',

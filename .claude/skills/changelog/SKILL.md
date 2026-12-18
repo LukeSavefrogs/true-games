@@ -11,20 +11,16 @@ Add entries to the changelog of the current repository (normally `CHANGELOG.md` 
 
 The conventions of the repository always win over this file. In order of priority:
 
-1. What the repository documents about changelogs, releases and version numbers (`CONTRIBUTING.md`, `AGENTS.md`,
-   `CLAUDE.md`, `README.md` or similar).
+1. What the repository documents about changelogs, releases and version numbers (`CONTRIBUTING.md`, `AGENTS.md`, `CLAUDE.md`, `README.md` or similar).
 2. The style of the entries already in the changelog.
 3. The defaults below.
 
 ## Workflow
 
 1. Ask the user for the change description, if it is not provided or known.
-2. Look for documented changelog rules, then read the `## [Unreleased]` section and the latest releases to learn the
-   style in use: language, prefixes, line width, links, version headings. In a monorepo, use the changelog of the
-   package that changed. If there is no changelog, ask the user before creating one.
+2. Look for documented changelog rules, then read the `## [Unreleased]` section and the latest releases to learn the style in use: language, prefixes, links, version headings. In a monorepo, use the changelog of the package that changed. If there is no changelog, ask the user before creating one.
 3. Pick the category: Added, Changed, Deprecated, Removed, Fixed or Security.
-4. Add the entry at the end of its category, creating the `### <Category>` heading if it is missing. If a change of the
-   same pull request is already there, extend that entry instead of adding a second one.
+4. Add the entry at the end of its category, creating the `### <Category>` heading if it is missing. If a change of the same pull request is already there, extend that entry instead of adding a second one.
 
 ## Categories
 
@@ -39,20 +35,13 @@ The standard ones of [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), i
 
 ## Format
 
-- Start with `- ` (a hyphen and one space); wrap at the width the file already uses (120 characters if there is none to
-  follow) and indent the following lines with two spaces.
-- Do not repeat the category verb: the heading already says Added, Changed or Fixed, so an entry never starts with
-  "Added…", "Fixed…" and so on. Describe the feature, or what now happens.
-- If the changelog prefixes entries with the area they belong to (`**Settings**:`), do the same in every category and
-  reuse the names already there. Entries about no single area (an environment variable, a command) have no prefix. If
-  the changelog has entries but no prefixes, do not introduce them.
-- Write the labels of the interface in bold, as the product shows them (**Save draft**), and commands, files, options
-  and environment variables as code (`app:check`, `.env`, `DB_HOST`).
+- Start with `- ` (a hyphen and one space) and keep each entry on one line: never wrap it by hand, the editor wraps it. Break a line only to start a new paragraph.
+- Do not repeat the category verb: the heading already says Added, Changed or Fixed, so an entry never starts with "Added…", "Fixed…" and so on. Describe the feature, or what now happens.
+- If the changelog prefixes entries with the area they belong to (`**Settings**:`), do the same in every category and reuse the names already there. Entries about no single area (an environment variable, a command) have no prefix. If the changelog has entries but no prefixes, do not introduce them.
+- Write the labels of the interface in bold, as the product shows them (**Save draft**), and commands, files, options and environment variables as code (`app:check`, `.env`, `DB_HOST`).
 - End with a full stop.
-- Write version headings as the file already does, except for links (see below). By default they leave out the `v`:
-  `## [Unreleased]`, `## [1.0.0-rc1] - 2026-01-31`.
-- **Never turn a version heading into a link**, neither inline nor with a link definition at the bottom of the file,
-  even if older versions have one. This is a common mistake, so check both places after writing the heading:
+- Write version headings as the file already does, except for links (see below). By default they leave out the `v`: `## [Unreleased]`, `## [1.0.0-rc1] - 2026-01-31`.
+- **Never turn a version heading into a link**, neither inline nor with a link definition at the bottom of the file, even if older versions have one. This is a common mistake, so check both places after writing the heading:
   - DO: `## [1.2.3] - 2026-12-17`, with no `[1.2.3]: https://...` anywhere in the file
   - DON'T: `## [1.2.3](https://...) - 2026-12-17`
   - DON'T: `## [1.2.3] - 2026-12-17`, with `[1.2.3]: https://...` at the bottom
@@ -65,14 +54,10 @@ The readers are the users of the project: work out who they are from the README 
 application, they are the people who use it and those who install and administer it; for a library or an API, the
 developers who depend on it.
 
-- Say what changed for them, not what was done in the code: no refactors and no internal class names. In a library, the
-  names of the public API are what users see, so use them.
-- Be specific: name the page, the action, the setting or the function, and what it does now. "Bug fixes" and "Various
-  improvements" tell nothing.
-- Keep to the change: one or two sentences are usually enough. Leave out how it was implemented and the cases nobody
-  will meet.
-- Never hide breaking changes, removals or security fixes. When the person upgrading has something to do, say what
-  (see the `LOG_PATH` example below).
+- Say what changed for them, not what was done in the code: no refactors and no internal class names. In a library, the names of the public API are what users see, so use them.
+- Be specific: name the page, the action, the setting or the function, and what it does now. "Bug fixes" and "Various improvements" tell nothing.
+- Keep to the change: one or two sentences are usually enough. Leave out how it was implemented and the cases nobody will meet.
+- Never hide breaking changes, removals or security fixes. When the person upgrading has something to do, say what (see the `LOG_PATH` example below).
 - Changes that users cannot notice (refactors, CI, development tooling) usually need no entry.
 - Do not paste commit messages.
 

@@ -1,29 +1,18 @@
 import { t } from '@lingui/core/macro';
 import { Sparkles } from 'lucide-react';
 import { useEffect, useState } from 'react';
-import { loadChangelog, parseInline, type Release } from '../changelog';
+import Markdown, { type Components } from 'react-markdown';
+import { loadChangelog, type Release } from '../changelog';
 import { locale, useLang } from '../i18n';
 
-/** An item's inline Markdown, as elements. */
-function Item({ text }: { text: string }) {
-  return (
-    <li>
-      {parseInline(text).map((part, i) =>
-        'code' in part ? (
-          <code key={i}>{part.code}</code>
-        ) : 'bold' in part ? (
-          <b key={i}>{part.bold}</b>
-        ) : 'link' in part ? (
-          <a key={i} href={part.href} target="_blank" rel="noreferrer">
-            {part.link}
-          </a>
-        ) : (
-          part.text
-        ),
-      )}
-    </li>
-  );
-}
+/** Links in the changelog open in a new tab. */
+const components: Components = {
+  a: ({ href, children }) => (
+    <a href={href} target="_blank" rel="noreferrer">
+      {children}
+    </a>
+  ),
+};
 
 const formatDate = (date: string) =>
   new Date(`${date}T00:00:00Z`).toLocaleDateString(locale(), { dateStyle: 'long', timeZone: 'UTC' });
@@ -73,7 +62,9 @@ export function ChangelogPage() {
                 <h3>{section.title}</h3>
                 <ul>
                   {section.items.map((item, i) => (
-                    <Item key={i} text={item} />
+                    <li key={i}>
+                      <Markdown components={components}>{item}</Markdown>
+                    </li>
                   ))}
                 </ul>
               </div>
