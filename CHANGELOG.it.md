@@ -10,7 +10,7 @@ Il formato si basa su [Keep a Changelog](https://keepachangelog.com/it-IT/1.1.0/
 
 ### Modificato
 
-- **Schermi del computer**: tutte le pagine ora hanno la stessa larghezza, così la barra in alto non si sposta più da una pagina all'altra. Il profilo è su due colonne, mentre classifica, amici e **Novità** usano tutta la pagina. Sui telefoni non cambia nulla.
+- **Schermi del computer**: tutte le pagine ora hanno la stessa larghezza, così la barra in alto non si sposta più da una pagina all'altra. Il profilo è su due colonne, mentre classifica, amici e **Novità** usano tutta la pagina. Sui telefoni in verticale non cambia nulla.
 
 ### Corretto
 
