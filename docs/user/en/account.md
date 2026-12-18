@@ -12,7 +12,7 @@ Tap **Log in** to sign up with a username, email and password. Points you made a
 
 ## Public profile
 
-Every account has a page at `/user/` followed by the username, e.g. `/user/anna`. Tap **Share profile** in your profile to send the link.
+Every account has a page at `/user/` followed by the username, e.g. `/user/anna`. To send the link, tap the share icon (**Share profile**) at the top right of the profile.
 
 Anyone with the link can open it, even without an account. It shows your avatar, level, place in the leaderboard, the day you signed up and your results in each online game. Your email, your latest games and whether you're online are not shown.
 

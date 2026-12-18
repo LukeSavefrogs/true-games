@@ -12,7 +12,7 @@ Tocca **Accedi** per registrarti con nome utente, email e password. I punti fatt
 
 ## Profilo pubblico
 
-Ogni account ha una pagina all'indirizzo `/user/` seguito dal nome utente, es. `/user/anna`. Tocca **Condividi profilo** nel tuo profilo per mandare il link.
+Ogni account ha una pagina all'indirizzo `/user/` seguito dal nome utente, es. `/user/anna`. Per mandare il link, tocca l'icona di condivisione (**Condividi profilo**) in alto a destra nel profilo.
 
 Chi ha il link può aprirla, anche senza account. Mostra avatar, livello, posizione in classifica, il giorno in cui ti sei registrato e i tuoi risultati in ogni gioco online. Non mostra la tua email, le tue ultime partite e se sei online.
 

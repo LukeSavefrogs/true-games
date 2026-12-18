@@ -12,7 +12,7 @@ Toca **Iniciar sesión** para registrarte con nombre de usuario, correo y contra
 
 ## Perfil público
 
-Cada cuenta tiene una página en `/user/` seguido del nombre de usuario, p. ej. `/user/anna`. Toca **Compartir perfil** en tu perfil para enviar el enlace.
+Cada cuenta tiene una página en `/user/` seguido del nombre de usuario, p. ej. `/user/anna`. Para enviar el enlace, toca el icono de compartir (**Compartir perfil**) arriba a la derecha en el perfil.
 
 Quien tenga el enlace puede abrirla, incluso sin cuenta. Muestra tu avatar, nivel, puesto en la clasificación, el día en que te registraste y tus resultados en cada juego online. No muestra tu correo, tus últimas partidas ni si estás en línea.
 
