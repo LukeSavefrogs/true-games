@@ -8,7 +8,15 @@ Tocca **Accedi** per registrarti con nome utente, email e password. I punti fatt
 
 - **Password dimenticata?**: ti mandiamo per email un link, valido 30 minuti. Scegliendo la nuova password esci da tutti gli altri dispositivi.
 - Dopo la registrazione, conferma l'email con il link che ti mandiamo. Puoi giocare lo stesso.
-- Puoi cambiare il nome utente dal profilo, se il nuovo è libero.
+- Puoi cambiare il nome utente dal profilo, se il nuovo è libero. I link alla tua vecchia pagina del profilo non funzionano più.
+
+## Profilo pubblico
+
+Ogni account ha una pagina all'indirizzo `/user/` seguito dal nome utente, es. `/user/anna`. Tocca **Condividi profilo** nel tuo profilo per mandare il link.
+
+Chi ha il link può aprirla, anche senza account. Mostra avatar, livello, posizione in classifica, il giorno in cui ti sei registrato e i tuoi risultati in ogni gioco online. Non mostra la tua email, le tue ultime partite e se sei online.
+
+Con un account puoi toccare **Aggiungi agli amici** nella pagina di un altro giocatore. Ci arrivi anche toccando un nome in classifica o in **Amici**.
 
 ## Amici
 

@@ -13,6 +13,7 @@ El formato se basa en [Keep a Changelog](https://keepachangelog.com/es-ES/1.1.0/
 - **Habanero**: ahora hasta 6 jugadores, online o contra la CPU. A partir de 4 jugadores el mazo crece con la mesa y tiene tres cartas nuevas, "Fuego Alto" (un jugador roba 2 cartas, si no sube o escupe), "Mano en la olla" (nombras una carta y la robas) y "Diente de Ajo" (cada rival descarta una carta).
 - **Snake**: nueva Poción Escudo, que aparece de vez en cuando a partir de la fruta 30 y durante 8 segundos permite a la serpiente atravesar su propio cuerpo. Tres nuevas misiones desbloquean tres nuevos aspectos.
 - **Farkle**: nueva opción **Combinaciones**, donde "Esenciales" quita la escalera, las tres parejas y los dos tríos, para tener menos Hot Dice y turnos de muchos puntos.
+- **Perfil**: ahora cada cuenta tiene su propia página para compartir, con nivel, estadísticas y puntos en cada juego. Quien tenga el enlace puede verla, incluso sin cuenta, y enviar desde allí una solicitud de amistad. También se abre tocando los nombres en la clasificación y en los amigos.
 
 ### Corregido
 

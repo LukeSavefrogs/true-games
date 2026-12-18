@@ -8,7 +8,15 @@ Toca **Iniciar sesión** para registrarte con nombre de usuario, correo y contra
 
 - **¿Has olvidado tu contraseña?**: te enviamos por correo un enlace, válido 30 minutos. Al elegir la nueva contraseña se cierra la sesión en todos los demás dispositivos.
 - Después de registrarte, confirma tu correo con el enlace que te enviamos. Puedes jugar igualmente.
-- Puedes cambiar tu nombre de usuario desde el perfil, si el nuevo está libre.
+- Puedes cambiar tu nombre de usuario desde el perfil, si el nuevo está libre. Los enlaces a tu antigua página de perfil dejan de funcionar.
+
+## Perfil público
+
+Cada cuenta tiene una página en `/user/` seguido del nombre de usuario, p. ej. `/user/anna`. Toca **Compartir perfil** en tu perfil para enviar el enlace.
+
+Quien tenga el enlace puede abrirla, incluso sin cuenta. Muestra tu avatar, nivel, puesto en la clasificación, el día en que te registraste y tus resultados en cada juego online. No muestra tu correo, tus últimas partidas ni si estás en línea.
+
+Con una cuenta puedes tocar **Añadir a amigos** en la página de otro jugador. También llegas tocando un nombre en la clasificación o en **Amigos**.
 
 ## Amigos
 
