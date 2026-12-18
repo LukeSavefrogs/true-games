@@ -310,7 +310,11 @@ function resolve(s: HabaneroState, now: number) {
     case 'sbirciata':
     case 'impiattamento': {
       const cards = s.deck.slice(0, HABANERO_PEEK);
-      for (const c of cards) if (!s.known[me].includes(c.id)) s.known[me].push(c.id);
+      // Only who plays the card knows these cards now: the others lose track of them (Impiattamento may move them).
+      const seen = new Set(cards.map((c) => c.id));
+      s.known = s.known.map((k, i) =>
+        i === me ? [...k.filter((id) => !seen.has(id)), ...seen] : k.filter((id) => !seen.has(id)),
+      );
       const arrange = p.card.kind === 'impiattamento' && cards.length > 1;
       s.events.push({ kind: 'peek', player: me, cards, arrange });
       if (arrange) s.phase = 'arrange';
