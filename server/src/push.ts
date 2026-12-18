@@ -1,6 +1,14 @@
 import { generateVAPIDKeys, sendNotification, setVapidDetails, WebPushError } from 'web-push';
 import { DEFAULT_LANG, GAME_NAMES, msg, type GameId, type PushMessage, type SoloGameId } from '@veroplay/shared';
-import { claimNewGames, dropPushSubscription, markAnnounced, pushAudience, pushTargets } from './db';
+import {
+  ANNOUNCE_STALE_MS,
+  claimNewGames,
+  dropPushSubscription,
+  markAnnounced,
+  pushAudience,
+  pushTargets,
+  renewClaim,
+} from './db';
 import { isPreview } from './env';
 import { translate } from './translate';
 
@@ -205,6 +213,7 @@ export async function announceNewGames(): Promise<number> {
         const batch = accounts.slice(i, i + ANNOUNCE_BATCH);
         const counts = await Promise.all(batch.map((id) => notify(id, { kind: 'new-game', games })));
         sent += counts.reduce((a, b) => a + b, 0);
+        await renewClaim(games);
       }
       console.log(`Push: new games announced (${games.join(', ')}) to ${sent} devices`);
     }
@@ -212,7 +221,9 @@ export async function announceNewGames(): Promise<number> {
     await markAnnounced(games);
     return sent;
   } catch (e) {
-    console.error('Push: new games not announced', e);
+    // Claimed but not sent (e.g. the database dropped the connection): try again once the claim is stale.
+    console.error('Push: new games not announced, trying again later', e);
+    setTimeout(() => void announceNewGames(), ANNOUNCE_STALE_MS + 1000).unref();
     return 0;
   }
 }

@@ -157,8 +157,8 @@ async function trackReleases() {
 
 /**
  * A game claimed longer ago than this and still not sent belongs to a server
- * that stopped while sending: another server sends it again. Sending takes
- * far less.
+ * that stopped while sending: another server sends it again. The sender
+ * renews its claim between batches (`renewClaim`).
  */
 export const ANNOUNCE_STALE_MS = 10 * 60 * 1000;
 
@@ -210,6 +210,15 @@ export async function claimNewGames(
   }
   const games = newGames([], ADDED_AT).filter((g) => mine.has(g)) as (GameId | SoloGameId)[];
   return { games, retryIn };
+}
+
+/** Keeps the claim on games still being sent, so no other server takes them over. */
+export async function renewClaim(games: readonly string[]) {
+  if (games.length === 0) return;
+  await db
+    .update(gameAnnouncements)
+    .set({ claimedAt: new Date().toISOString() })
+    .where(and(inArray(gameAnnouncements.gameId, [...games]), isNull(gameAnnouncements.sentAt)));
 }
 
 /** Marks the games as announced, once their notification went out. */
