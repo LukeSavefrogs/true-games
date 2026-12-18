@@ -8,6 +8,11 @@ Il formato si basa su [Keep a Changelog](https://keepachangelog.com/it-IT/1.1.0/
 
 ## [Unreleased]
 
+### Corretto
+
+- **Impiccato**: la parola segreta non fa più comparire le password
+  salvate del browser né la richiesta di salvarla del gestore di password.
+
 ## [0.8.2] - 2026-12-18
 
 ### Corretto
