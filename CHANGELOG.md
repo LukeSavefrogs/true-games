@@ -40,7 +40,7 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 
 ### Changed
 
-- **Card games and Dominoes**: shorter waits between turns. You can play half a second after the turn passes to you, and the computer moves about a second after the last card lands.
+- **Card games and Dominoes**: shorter waits between turns. You can play almost right away when the turn passes to you, and the computer moves shortly after the last card lands.
 - **Hangman**: 100 words per category in every language, up from 48, so the same words come back less often.
 - **Snake**: turns respond faster, in about 60 ms instead of up to 190 ms.
 
@@ -66,7 +66,7 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 ### Changed
 
 - **Dice**: Ludo, Farkle, 5 Dice and Game of the Goose now share the same ivory dice, in both themes, with the same roll and the same "your turn" glow. Someone else's turn always fades the dice.
-- **Faster start**: the site opens sooner, because each game downloads only when you open it.
+- **Faster start**: the site opens sooner.
 - **Computer screens**: the catalogue shows more games per row, a game's page puts the picture beside the ways to play and boards (Chess, Line 4, Sudoku and others) grow with the window. Phones look as before.
 - **Game names**: Four in a Row is now called Line 4, Memory is now At a Glance and Kaboo is now Change! Rules, records and missions stay the same.
 - **Snake**: in Classic mode the snake stops speeding up once it reaches the Hard speed, so long games stay playable.
@@ -88,7 +88,7 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 ### Changed
 
 - **Games on the device**: leaving a game in progress (the arrow, the browser's back button or **Change opponents or rules**) asks first, so a game against the computer or on the same screen isn't lost by mistake.
-- **Small fixes around the site**: tab labels keep their own capitals ("Gioco del 15", not "Gioco Del 15"); the Records tab shows one message when empty; on phones the leaderboard's games sit in one row to swipe; personal stats add the win rate; game pictures are a little dimmer in the dark theme; audio setting names no longer wrap; a room code that isn't found explains why and lets you type another one.
+- **Small fixes around the site**: on phones the leaderboard's games sit in one row to swipe; personal stats add the win rate; a room code that isn't found explains why and lets you type another one.
 - **Rematch**: online, the rematch needs every player to ask for it, and the end screen shows who already did (pressing again takes it back). Then the room goes back to the lobby, where the host can change the rules and start; the end screen no longer shows the rules. If a player leaves after the game, the others stay on the result, with that player's name still on the table and the rematch disabled.
 
 ### Fixed
@@ -125,7 +125,7 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 - **Password recovery**: **Forgot your password?** on the login page emails a link, valid for 30 minutes, to choose a new password.
 - **Email confirmation**: a welcome email at registration with a link to confirm the address; the profile shows whether it's confirmed.
 - **Scopa**: choose the game length before playing: first to 11 points (as before), a single hand (equal points end in a draw) or best of 3 (the first to win 2 hands; a tied hand doesn't count).
-- **2048**: a new single-player puzzle with watercolor tiles, swipe, arrow or WASD controls, undo, a guided tutorial, a saved game to resume and single-player missions.
+- **2048**: a new single-player puzzle, with swipe, arrow or WASD controls, undo and a guided tutorial.
 - **Records by difficulty**: a new Record tab in the leaderboard ranks the best results of Snake, Sudoku, Solitaire and 2048, one ranking per level, among all players or just friends.
 
 ### Changed
@@ -194,7 +194,7 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 
 - **Battleship**: drag ships onto the sea, double tap to rotate them, or use the arrows and R on a keyboard.
 - **Battleship**: watercolor look and a new cover.
-- **Look**: new pastel logo and a watercolor theme, in light and dark mode, with bundled fonts that work offline.
+- **Look**: new pastel logo and a watercolor theme, in light and dark mode.
 - **Top bar**: only the leaderboard and the avatar; the avatar's menu has profile, friends, language and theme.
 - **Buttons**: they react to hover, press and keyboard focus.
 - **Welcome screen**: laid out on separate lines, with a highlighted **Sfoglia i nostri giochi** button.
@@ -217,7 +217,7 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 
 ### Added
 
-- **App**: installable (PWA), with a game catalogue playable offline against the computer or on the same device.
+- **App**: installable, with a game catalogue playable offline against the computer or on the same device.
 - **Online rooms**: a 4-letter code, a shareable link and rematches.
 - **Games**: Tic-Tac-Toe, Ludo, Rubamazzo, Scopa, Briscola, Hangman and Scartino, an original card game; computer opponents for each, and rule variants for the card games and Hangman.
 - **Spectator screen**: shows a game on a TV, joinable with a QR code.
@@ -231,7 +231,6 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 - **Languages**: English and Spanish besides Italian.
 - **Screens**: welcome screen, turn banner, end screens and rules in every game.
 - **Theme**: light and dark.
-- **For developers**: Docker setup, SQLite, Turso or PostgreSQL databases, Render deploy, automated tests and release notes from this changelog.
 
 ### Changed
 
@@ -240,11 +239,11 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 - **Rematch**: any player can start it, not only the host.
 - **Name**: the app is now TRUESAVE, with a new logo.
 - **Italian cards**: Briscola, Scopa and Rubamazzo use real Piacentine cards.
-- **Interface**: icons instead of emoji, and English page addresses (old ones redirect).
+- **Interface**: icons instead of emoji.
 
 ### Fixed
 
 - **Installed app**: it no longer stays on an old version until restarted.
 - **Turn banner**: tapping it no longer makes a move underneath.
-- **Scopa**: its cards no longer use Scartino's card styles.
+- **Scopa**: its cards look like Scopa cards again, instead of Scartino ones.
 - **Rubamazzo**: the layout no longer jumps when the hand or table empties.

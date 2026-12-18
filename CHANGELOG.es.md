@@ -40,7 +40,7 @@ El formato se basa en [Keep a Changelog](https://keepachangelog.com/es-ES/1.1.0/
 
 ### Cambiado
 
-- **Juegos de cartas y Dominó**: esperas más cortas entre turnos. Puedes jugar medio segundo después de que te toque, y el ordenador mueve más o menos un segundo después de que llegue la última carta.
+- **Juegos de cartas y Dominó**: esperas más cortas entre turnos. Puedes jugar casi enseguida cuando te toca, y el ordenador mueve poco después de que llegue la última carta.
 - **Ahorcado**: 100 palabras por categoría en cada idioma, en lugar de 48, así las mismas palabras se repiten menos.
 - **Snake**: los giros responden más rápido, en unos 60 ms en lugar de hasta 190 ms.
 
@@ -66,7 +66,7 @@ El formato se basa en [Keep a Changelog](https://keepachangelog.com/es-ES/1.1.0/
 ### Cambiado
 
 - **Dados**: Ludo, Farkle, 5 Dice y Juego de la Oca tienen ahora los mismos dados marfil, en ambos temas, con la misma tirada y el mismo brillo cuando te toca. En el turno de otro los dados siempre se ven apagados.
-- **Inicio más rápido**: el sitio se abre antes, porque cada juego se descarga solo cuando lo abres.
+- **Inicio más rápido**: el sitio se abre antes.
 - **Pantallas de ordenador**: el catálogo muestra más juegos por fila, la página de un juego pone la imagen junto a las formas de jugar y los tableros (Ajedrez, Línea 4, Sudoku y otros) crecen con la ventana.
 - **Nombres de los juegos**: Cuatro en Raya ahora se llama Línea 4, Memory ahora es De un vistazo y Kaboo ahora es Change! Las reglas, los récords y las misiones no cambian.
 - **Snake**: en el modo Clásico la serpiente deja de acelerar cuando llega a la velocidad de Difícil, así las partidas largas siguen siendo jugables.
@@ -88,7 +88,7 @@ El formato se basa en [Keep a Changelog](https://keepachangelog.com/es-ES/1.1.0/
 ### Cambiado
 
 - **Partidas en el dispositivo**: salir de una partida en curso (la flecha, el botón atrás del navegador o **Cambiar rivales o reglas**) pide confirmación primero, para no perder por error una partida contra el ordenador o en la misma pantalla.
-- **Pequeños arreglos en todo el sitio**: las etiquetas de las pestañas conservan sus mayúsculas ("Gioco del 15", no "Gioco Del 15"); la pestaña de récords muestra un solo mensaje cuando está vacía; en el móvil los juegos de la clasificación quedan en una fila para deslizar; las estadísticas personales añaden el porcentaje de victorias; las ilustraciones de los juegos son algo menos brillantes en el tema oscuro; los nombres de los ajustes de audio ya no se parten; un código de sala no encontrado explica por qué y deja escribir otro.
+- **Pequeños arreglos en todo el sitio**: en el móvil los juegos de la clasificación quedan en una fila para deslizar; las estadísticas personales añaden el porcentaje de victorias; un código de sala no encontrado explica por qué y deja escribir otro.
 - **Revancha**: online la revancha la tienen que pedir todos los jugadores, y la pantalla de fin de partida muestra quién ya la ha pedido (tocando de nuevo se cancela). Luego se vuelve a la sala, donde el anfitrión puede cambiar las reglas y empezar; el fin de partida ya no muestra las reglas. Si un jugador sale tras la partida, los demás se quedan en el resultado, con su nombre aún en la mesa y la revancha bloqueada.
 
 ### Corregido
@@ -125,7 +125,7 @@ El formato se basa en [Keep a Changelog](https://keepachangelog.com/es-ES/1.1.0/
 - **Recuperación de contraseña**: **¿Has olvidado tu contraseña?** en la página de inicio de sesión envía por correo un enlace, válido 30 minutos, para elegir una nueva.
 - **Confirmación del correo**: un correo de bienvenida al registrarse con un enlace para confirmar la dirección; el perfil muestra si está confirmada.
 - **Scopa**: antes de jugar se elige la duración: quien llegue antes a 11 puntos (como antes), una sola mano (con los mismos puntos acaba en empate) o al mejor de 3 (gana quien gane 2 manos; una mano empatada no cuenta).
-- **2048**: un nuevo rompecabezas para un jugador con fichas de acuarela, controles por deslizamiento, flechas o WASD, deshacer jugada, un tutorial guiado, la partida guardada para retomar y misiones en solitario.
+- **2048**: un nuevo rompecabezas para un jugador, con controles por deslizamiento, flechas o WASD, deshacer jugada y un tutorial guiado.
 - **Récords por dificultad**: una nueva pestaña Récord en la clasificación ordena los mejores resultados de Snake, Sudoku, Solitario y 2048, una clasificación por nivel, entre todos los jugadores o solo los amigos.
 
 ### Cambiado
@@ -194,7 +194,7 @@ El formato se basa en [Keep a Changelog](https://keepachangelog.com/es-ES/1.1.0/
 
 - **Batalla Naval**: arrastra los barcos al mar, toca dos veces para girarlos o usa las flechas y R con el teclado.
 - **Batalla Naval**: estilo de acuarela y una nueva portada.
-- **Aspecto**: nuevo logo pastel y un tema de acuarela, claro y oscuro, con fuentes incluidas que funcionan sin conexión.
+- **Aspecto**: nuevo logo pastel y un tema de acuarela, claro y oscuro.
 - **Barra superior**: solo la clasificación y el avatar; el menú del avatar tiene perfil, amigos, idioma y tema.
 - **Botones**: reaccionan al pasar el ratón, al pulsarlos y al foco del teclado.
 - **Pantalla de bienvenida**: en líneas separadas, con el botón **Explora nuestros juegos** destacado.
@@ -217,7 +217,7 @@ El formato se basa en [Keep a Changelog](https://keepachangelog.com/es-ES/1.1.0/
 
 ### Añadido
 
-- **App**: instalable (PWA), con un catálogo de juegos que se pueden jugar sin conexión contra el ordenador o en el mismo dispositivo.
+- **App**: instalable, con un catálogo de juegos que se pueden jugar sin conexión contra el ordenador o en el mismo dispositivo.
 - **Salas online**: un código de 4 letras, un enlace para compartir y revanchas.
 - **Juegos**: Tres en raya, Ludo, Rubamazzo, Scopa, Briscola, El ahorcado y Scartino, un juego de cartas original; rivales del ordenador para cada uno, y variantes de reglas para los juegos de cartas y El ahorcado.
 - **Pantalla de espectador**: muestra una partida en la TV, con un código QR para unirse.
@@ -231,7 +231,6 @@ El formato se basa en [Keep a Changelog](https://keepachangelog.com/es-ES/1.1.0/
 - **Idiomas**: inglés y español además del italiano.
 - **Pantallas**: bienvenida, banner de turno, final de partida y reglas en cada juego.
 - **Tema**: claro y oscuro.
-- **Para desarrolladores**: Docker, bases de datos SQLite, Turso o PostgreSQL, despliegue en Render, tests automáticos y notas de versión a partir de este changelog.
 
 ### Cambiado
 
@@ -240,11 +239,11 @@ El formato se basa en [Keep a Changelog](https://keepachangelog.com/es-ES/1.1.0/
 - **Revancha**: cualquier jugador puede iniciarla, no solo el anfitrión.
 - **Nombre**: la app ahora se llama TRUESAVE, con un nuevo logo.
 - **Cartas italianas**: Briscola, Scopa y Rubamazzo usan las auténticas cartas Piacentine.
-- **Interfaz**: iconos en lugar de emoji, y direcciones de las páginas en inglés (las antiguas redirigen).
+- **Interfaz**: iconos en lugar de emoji.
 
 ### Corregido
 
 - **App instalada**: ya no se queda en una versión antigua hasta que se reinicia.
 - **Banner de turno**: tocarlo ya no hace un movimiento debajo.
-- **Scopa**: sus cartas ya no usan los estilos de las cartas de Scartino.
+- **Scopa**: sus cartas vuelven a tener su aspecto, en lugar del de las cartas de Scartino.
 - **Rubamazzo**: el diseño ya no salta cuando la mano o la mesa se vacían.
