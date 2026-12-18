@@ -24,6 +24,7 @@ import {
   type CatalogPrefs,
   type GameId,
   type Lang,
+  type LocalGame,
   type LeaderboardRow,
   type MyRecord,
   type MissionStatus,
@@ -106,6 +107,7 @@ const {
   players,
   results,
   soloResults,
+  localGames,
   users,
   sessions,
   favorites,
@@ -556,6 +558,16 @@ export async function recordSolo(id: PlayerId, name: string, games: readonly Sol
     added = rows.length;
   }
   return { saved: accepted.map((g) => g.id), refused: rejected.map((g) => g.id), added, playedAt };
+}
+
+/** Saves games finished on the device against the CPU or on the same screen (once per id). */
+export async function recordLocal(id: PlayerId, games: readonly LocalGame[]) {
+  if (games.length === 0) return;
+  const playedAt = now();
+  await db
+    .insert(localGames)
+    .values(games.map((g) => ({ ...g, playerId: id, playedAt })))
+    .onConflictDoNothing();
 }
 
 /**

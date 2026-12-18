@@ -1,4 +1,4 @@
-import { expect, test } from '@playwright/test';
+import { expect, type Page, test } from '@playwright/test';
 import { open } from './helpers';
 
 test('Tris against the computer: the computer answers your move', async ({ page }) => {
@@ -40,4 +40,71 @@ test('starting another game asks first about a game left halfway', async ({ page
   await expect(page.locator('.tris-cell')).toHaveCount(0);
   await page.getByRole('button', { name: 'Gioca comunque' }).click();
   await expect(page.locator('.tris-cell')).toHaveCount(9);
+});
+
+/** Counts the finished games the page tells the server about. */
+function countReports(page: Page) {
+  let reports = 0;
+  page.on('websocket', (ws) =>
+    ws.on('framesent', ({ payload }) => {
+      if (String(payload).includes('"local:finished"')) reports++;
+    }),
+  );
+  return () => reports;
+}
+
+test('each game finished on the device is reported once, even after a reload', async ({ page }) => {
+  const reports = countReports(page);
+  const play = async () => {
+    // Sent straight to the cells: a real click would wait for each turn's banner to go away.
+    for (const n of [1, 4, 2, 5, 3])
+      await page.getByRole('button', { name: `Casella ${n}`, exact: true }).dispatchEvent('click');
+  };
+  const rematch = page.getByRole('button', { name: 'Rivincita' });
+  await open(page, '/game/tris/local');
+  await play();
+  await expect.poll(reports).toBe(1);
+
+  await page.reload();
+  await expect(rematch).toBeVisible();
+  await rematch.click();
+  await play();
+  // Not 3: the finished game wasn't reported again after the reload.
+  await expect.poll(reports).toBe(2);
+  // Going straight to another game's page, with the end screen still up, reports nothing.
+  await page.evaluate(() => {
+    history.pushState(null, '', '/game/chess/cpu');
+    dispatchEvent(new PopStateEvent('popstate'));
+  });
+  await expect(page.getByRole('button', { name: 'Inizia' })).toBeVisible();
+  await page.waitForTimeout(500);
+  expect(reports()).toBe(2);
+});
+
+test('a game whose end screen waits for an animation is reported once', async ({ page }) => {
+  const reports = countReports(page);
+  await page.clock.install();
+  await open(page, '/game/rps/cpu');
+  await page.getByRole('button', { name: 'Inizia' }).click();
+  const rematch = page.getByRole('button', { name: 'Rivincita' });
+  for (let i = 0; i < 60 && !(await rematch.isVisible()); i++) {
+    const sign = page.locator('.rps-pick:enabled').first();
+    if (await sign.isVisible()) await sign.click();
+    await page.clock.runFor(2000);
+  }
+  await expect(rematch).toBeVisible();
+  await page.waitForTimeout(500);
+  expect(reports()).toBe(1);
+});
+
+test('a game that a reload throws away does not hide the next one', async ({ page }) => {
+  const reports = countReports(page);
+  await page.clock.install();
+  for (const n of [1, 2]) {
+    await open(page, '/game/mole/local');
+    await page.getByRole('button', { name: 'Inizia' }).click();
+    await page.clock.runFor(80_000);
+    await expect(page.getByRole('button', { name: 'Rivincita' })).toBeVisible();
+    await expect.poll(reports).toBe(n);
+  }
 });

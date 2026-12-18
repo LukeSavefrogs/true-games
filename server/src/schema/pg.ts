@@ -158,6 +158,24 @@ export const soloResults = pgTable(
 );
 
 /**
+ * Games finished on the device against the CPU or with friends on the same
+ * screen, as reported by the client: they only tell which games are played
+ * most. `id` is the client's, so a game sent twice is saved once. No foreign
+ * key: a guest can play before the server knows them as a player.
+ */
+export const localGames = pgTable(
+  'local_games',
+  {
+    playerId: text('player_id').notNull(),
+    id: text('id').notNull(),
+    gameId: text('game_id').notNull(),
+    mode: text('mode', { enum: ['cpu', 'local'] }).notNull(),
+    playedAt: text('played_at').notNull(),
+  },
+  (t) => [primaryKey({ columns: [t.playerId, t.id] })],
+);
+
+/**
  * Friendships between accounts: a request from `requester` to `addressee`,
  * pending until the addressee accepts it (then it works both ways).
  */

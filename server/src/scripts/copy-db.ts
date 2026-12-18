@@ -1,5 +1,5 @@
 /**
- * Copies players, results, single-player results, mission rewards, accounts, sessions, game releases and
+ * Copies players, results, single-player results, games played on the device, mission rewards, accounts, sessions, game releases and
  * announced games from one database to another (e.g. from the local SQLite file to Turso or PostgreSQL). The target database must be empty.
  *
  *   npm run db:copy -w server -- <from> <to>
@@ -52,6 +52,17 @@ try {
       .values(solo.slice(i, i + 100))
       .onConflictDoNothing();
   }
+  // A source older than the table has none.
+  const local = await from.db
+    .select()
+    .from(from.tables.localGames)
+    .catch(() => []);
+  for (let i = 0; i < local.length; i += 100) {
+    await to.db
+      .insert(to.tables.localGames)
+      .values(local.slice(i, i + 100))
+      .onConflictDoNothing();
+  }
   // Past daily missions can't be evaluated again: their rewards must be copied.
   const rewards = await from.db.select().from(from.tables.missionRewards);
   for (let i = 0; i < rewards.length; i += 100) {
@@ -85,7 +96,7 @@ try {
     .catch(() => []);
   if (announced.length > 0) await to.db.insert(to.tables.gameAnnouncements).values(announced).onConflictDoNothing();
   console.log(
-    `Copied ${players.length} players, ${results.length} results, ${solo.length} single-player results, ${rewards.length} mission rewards, ${users.length} accounts, ${sessions.length} sessions, ${releases.length} game releases and ${announced.length} announced games.`,
+    `Copied ${players.length} players, ${results.length} results, ${solo.length} single-player results, ${local.length} games played on the device, ${rewards.length} mission rewards, ${users.length} accounts, ${sessions.length} sessions, ${releases.length} game releases and ${announced.length} announced games.`,
   );
 } catch (e) {
   console.error(e instanceof Error ? e.message : e);
