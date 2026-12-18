@@ -37,20 +37,33 @@ test('favorites go first, except in the orders by games played', async ({ page }
   await expect(first).toHaveText('Tris');
 });
 
-test("the order by everyone's games is off until they are counted", async ({ page }) => {
-  let ready = false;
-  await page.routeWebSocket(/socket\.io/, (ws) => {
-    const server = ws.connectToServer();
-    server.onMessage((m) => ws.send(ready ? m : String(m).replace(/"allPlays":\{[^}]*\}/, '"allPlays":null')));
+test.describe('counts not ready', () => {
+  // A service worker would hide the requests from `page.route`.
+  test.use({ serviceWorkers: 'block' });
+
+  test("the order by everyone's games is off until they are counted", async ({ page }) => {
+    let ready = false;
+    const hide = (m: string) => (ready ? m : m.replace(/"allPlays":\{[^}]*\}/g, '"allPlays":null'));
+    await page.routeWebSocket(/socket\.io/, (ws) => {
+      const server = ws.connectToServer();
+      server.onMessage((m) => ws.send(typeof m === 'string' ? hide(m) : m));
+    });
+    // The first messages come over HTTP, until the WebSocket is open.
+    await page.route(/socket\.io.*transport=polling/, async (route) => {
+      const response = await route.fetch();
+      await route.fulfill({ response, body: hide(await response.text()) });
+    });
+    await page.addInitScript(() => localStorage.setItem('veroplay:catalog-sort', 'popular'));
+    await open(page, '/games');
+    // The saved choice waits; meanwhile the newest come first.
+    await page.getByRole('button', { name: 'Ordina: Più recenti' }).click();
+    await expect(page.getByRole('button', { name: 'Più giocati da tutti' })).toBeDisabled();
+    ready = true;
+    await expect(page.getByRole('button', { name: 'Ordina: Più giocati da tutti' })).toBeVisible({ timeout: 15_000 });
+    await expect(page.getByRole('button', { name: 'Più giocati da tutti', exact: true })).toBeEnabled();
+    // A request may still be waiting for the server.
+    await page.unrouteAll({ behavior: 'ignoreErrors' });
   });
-  await page.addInitScript(() => localStorage.setItem('veroplay:catalog-sort', 'popular'));
-  await open(page, '/games');
-  // The saved choice waits; meanwhile the newest come first.
-  await page.getByRole('button', { name: 'Ordina: Più recenti' }).click();
-  await expect(page.getByRole('button', { name: 'Più giocati da tutti' })).toBeDisabled();
-  ready = true;
-  await expect(page.getByRole('button', { name: 'Ordina: Più giocati da tutti' })).toBeVisible({ timeout: 15_000 });
-  await expect(page.getByRole('button', { name: 'Più giocati da tutti', exact: true })).toBeEnabled();
 });
 
 test('a game page shows its rules', async ({ page }) => {
