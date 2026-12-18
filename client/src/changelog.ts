@@ -1,4 +1,5 @@
 import type { Lang } from '@veroplay/shared';
+import { parser } from 'keep-a-changelog';
 
 /*
  * The changelog shown in the app (/changelog): CHANGELOG.md (English) and its
@@ -12,10 +13,40 @@ const FILES = {
   es: () => import('../../CHANGELOG.es.md?raw'),
 } satisfies Record<Lang, () => Promise<{ default: string }>>;
 
+type ChangeType = 'added' | 'changed' | 'deprecated' | 'removed' | 'fixed' | 'security';
+
+/** Section headings of each language, as the changelog files write them. */
+const HEADINGS: Record<Lang, Record<ChangeType, string>> = {
+  en: {
+    added: 'Added',
+    changed: 'Changed',
+    deprecated: 'Deprecated',
+    removed: 'Removed',
+    fixed: 'Fixed',
+    security: 'Security',
+  },
+  it: {
+    added: 'Aggiunto',
+    changed: 'Modificato',
+    deprecated: 'Deprecato',
+    removed: 'Rimosso',
+    fixed: 'Corretto',
+    security: 'Sicurezza',
+  },
+  es: {
+    added: 'Añadido',
+    changed: 'Cambiado',
+    deprecated: 'Obsoleto',
+    removed: 'Eliminado',
+    fixed: 'Corregido',
+    security: 'Seguridad',
+  },
+};
+
 export interface ChangelogSection {
   /** "Added", "Changed", "Fixed"… in the file's language. */
   title: string;
-  /** Inline Markdown: `code`, **bold** and [links](url). */
+  /** Each entry's Markdown, paragraphs split by a blank line. */
   items: string[];
 }
 
@@ -27,52 +58,46 @@ export interface Release {
   sections: ChangelogSection[];
 }
 
-/** Changelog in a language, newest release first. */
-export const loadChangelog = async (lang: Lang) => parseChangelog((await FILES[lang]()).default);
-
-const RELEASE = /^## \[([^\]]+)\](?:\s+-\s+(\d{4}-\d{2}-\d{2}))?/;
-
 /**
- * Reads a Keep a Changelog file: `## [version] - date` headings, `### type`
- * sections and `- ` items, whose wrapped lines are indented. The title,
- * intro and link references are left out.
+ * keep-a-changelog only knows the English section headings: this turns the
+ * localized ones into English before parsing, and back into the language's
+ * own titles after.
  */
-export function parseChangelog(text: string): Release[] {
-  const releases: Release[] = [];
-  let section: ChangelogSection | undefined;
-  for (const line of text.split(/\r?\n/)) {
-    const release = RELEASE.exec(line);
-    if (release) {
-      const version = release[1]!.toLowerCase() === 'unreleased' ? null : release[1]!;
-      releases.push({ version, date: release[2] ?? null, sections: [] });
-      section = undefined;
-    } else if (line.startsWith('### ') && releases.length) {
-      section = { title: line.slice(4).trim(), items: [] };
-      releases.at(-1)!.sections.push(section);
-    } else if (line.startsWith('- ') && section) {
-      section.items.push(line.slice(2).trim());
-    } else if (/^\s+\S/.test(line) && section?.items.length) {
-      section.items[section.items.length - 1] += ` ${line.trim()}`;
-    }
+export class LocalizedChangelogParser {
+  private readonly headings: Record<ChangeType, string>;
+  private readonly types: Map<string, ChangeType>;
+
+  constructor(lang: Lang) {
+    this.headings = HEADINGS[lang];
+    this.types = new Map(
+      Object.entries(this.headings).map(([type, title]) => [title.toLowerCase(), type as ChangeType]),
+    );
   }
-  return releases.filter((r) => r.sections.some((s) => s.items.length));
+
+  /** Releases with at least one entry, newest first. */
+  parse(markdown: string): Release[] {
+    const english = markdown.replace(/^### +(.+?) *$/gm, (line, title: string) => {
+      const type = this.types.get(title.toLowerCase());
+      return type ? `### ${HEADINGS.en[type]}` : line;
+    });
+    return parser(english)
+      .releases.map((release) => ({
+        version: release.version ? String(release.version) : null,
+        date: release.date ? release.date.toISOString().slice(0, 10) : null,
+        sections: [...release.changes]
+          .filter(([, changes]) => changes.length)
+          .map(([type, changes]) => ({
+            title: this.headings[type as ChangeType],
+            items: changes.map((c) => plainIssues(c.description ? `${c.title}\n\n${c.description}` : c.title)),
+          })),
+      }))
+      .filter((release) => release.sections.length);
+  }
 }
 
-export type Inline = { text: string } | { code: string } | { bold: string } | { link: string; href: string };
+/** keep-a-changelog turns "#1" into the issue link "[#1]": players read it as plain text. */
+const plainIssues = (text: string) => text.replace(/\[#(\d+)\](?!\()/g, '#$1');
 
-const INLINE = /`([^`]+)`|\*\*([^*]+)\*\*|\[([^\]]+)\]\(([^)\s]+)\)/g;
-
-/** Splits an item's inline Markdown into plain text, code, bold and links. */
-export function parseInline(text: string): Inline[] {
-  const parts: Inline[] = [];
-  let last = 0;
-  for (const m of text.matchAll(INLINE)) {
-    if (m.index > last) parts.push({ text: text.slice(last, m.index) });
-    if (m[1] !== undefined) parts.push({ code: m[1] });
-    else if (m[2] !== undefined) parts.push({ bold: m[2] });
-    else parts.push({ link: m[3]!, href: m[4]! });
-    last = m.index + m[0].length;
-  }
-  if (last < text.length) parts.push({ text: text.slice(last) });
-  return parts;
-}
+/** Changelog in a language, newest release first. */
+export const loadChangelog = async (lang: Lang) =>
+  new LocalizedChangelogParser(lang).parse((await FILES[lang]()).default);
