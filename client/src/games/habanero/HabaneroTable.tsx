@@ -809,6 +809,12 @@ export function HabaneroTable({ view: v, name, canAct, you, onMove, tick, autoPa
                 onClick={() => {
                   if (handDrag.justDragged()) return;
                   setRobbing(null);
+                  // When it can answer, a tap on a Sputa plays it, like the Sputa button.
+                  if (c.kind === 'sputa' && canSputa) {
+                    setSelected(null);
+                    onMove({ type: 'sputa', card: c.id });
+                    return;
+                  }
                   setSelected(selected === c.id ? null : c.id);
                 }}
                 aria-label={cardName(c.kind)}
