@@ -90,6 +90,8 @@ describe('habanero turns', () => {
 
   it('saves with milk and puts the Habanero back where chosen', () => {
     let s = game([['latte', 'ruba'], []], ['habanero', 'digiuno', 'sputa']);
+    // p1 had seen the deck: putting a card back makes them forget it.
+    s = { ...s, known: [[], s.deck.slice(1).map((c) => c.id)] };
     s = move(s, 'p0', { type: 'draw' });
     expect(s.phase).toBe('insert');
     expect(s.hands[0].map((c) => c.kind)).toEqual(['ruba']);
@@ -100,6 +102,7 @@ describe('habanero turns', () => {
     // Only who put it back knows where it is.
     expect(habaneroView(s, 'p0').traps).toEqual([1]);
     expect(habaneroView(s, 'p1').traps).toEqual([]);
+    expect(s.known[1]).toEqual([]);
     const e = habaneroView(s, 'p1').events.find((x) => x.kind === 'insert');
     expect(e).toMatchObject({ pos: null });
   });
@@ -190,8 +193,9 @@ describe('habanero turns', () => {
   it('shuffles and forgets with Rimescola', () => {
     let s = game([['sbirciata', 'rimescola'], []], ['ruba', 'habanero', 'digiuno']);
     s = settle(play(s, 'p0', 'sbirciata'));
+    s = { ...s, known: [s.known[0], [s.deck[1].id]] };
     s = settle(play(s, 'p0', 'rimescola'));
-    expect(s.known[0]).toEqual([]);
+    expect(s.known).toEqual([[], []]);
     expect(s.deck).toHaveLength(3);
   });
 
