@@ -54,6 +54,13 @@ const SOUNDS = {
   splash: files('splash'),
   hit: files('hit'),
   sunk: files('sunk'),
+  /** Habanero: the deck shuffled, the top cards looked at, a Habanero drawn, the milk drunk. */
+  shuffle: files('shuffle'),
+  fan: files('fan'),
+  flame: files('flame'),
+  gulp: files('gulp'),
+  /** Puzzle di blocchi: a wooden piece set on the board. */
+  wood: files('wood-1', 'wood-2', 'wood-3'),
 } satisfies Record<string, string[]>;
 
 export type SoundName = keyof typeof SOUNDS;
@@ -108,7 +115,7 @@ export function playSound(name: SoundName, delayMs = 0, volume = 1) {
   const src = e.ctx.createBufferSource();
   src.buffer = buffer;
   // Repeated sounds: a slightly different pitch every time, so they don't sound mechanical.
-  if (name === 'card' || name === 'step' || name === 'puck' || name === 'eat')
+  if (name === 'card' || name === 'step' || name === 'puck' || name === 'eat' || name === 'wood')
     src.playbackRate.value = 0.92 + Math.random() * 0.16;
   const gain = e.ctx.createGain();
   gain.gain.value = Math.min(1, Math.max(0, volume));

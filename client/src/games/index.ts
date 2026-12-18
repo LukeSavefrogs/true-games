@@ -11,6 +11,7 @@ import {
 } from '@veroplay/shared';
 import {
   Bird,
+  Blocks,
   Brain,
   ChessKnight,
   CircleDot,
@@ -20,6 +21,7 @@ import {
   Dice5,
   Disc3,
   Dices,
+  Flame,
   GalleryHorizontalEnd,
   Grid2x2,
   Grid3x3,
@@ -36,10 +38,13 @@ import {
   Spade,
   Worm,
   type LucideIcon,
+  ToyBrick,
 } from 'lucide-react';
 import type { ComponentType } from 'react';
 import g2048Art from '../assets/games/2048.webp';
 import fifteenArt from '../assets/games/fifteen.webp';
+import blocksArt from '../assets/games/blocks.webp';
+import blockPuzzleArt from '../assets/games/blockpuzzle.webp';
 import airhockeyArt from '../assets/games/airhockey.webp';
 import battleshipArt from '../assets/games/battleship.webp';
 import briscolaArt from '../assets/games/briscola.webp';
@@ -49,6 +54,7 @@ import dominoArt from '../assets/games/domino.webp';
 import damaArt from '../assets/games/dama.webp';
 import farkleArt from '../assets/games/farkle.webp';
 import fivediceArt from '../assets/games/fivedice.webp';
+import habaneroArt from '../assets/games/habanero.webp';
 import forza4Art from '../assets/games/forza4.webp';
 import hangmanArt from '../assets/games/hangman.webp';
 import kabooArt from '../assets/games/kaboo.webp';
@@ -65,6 +71,7 @@ import snakeArt from '../assets/games/snake.webp';
 import sudokuArt from '../assets/games/sudoku.webp';
 import trisArt from '../assets/games/tris.webp';
 import { lazyGame } from './lazyGame';
+import { HABANERO } from '../components/cards/timing';
 import { OCA_MOVE_MS } from './oca/timing';
 
 // Game screens are downloaded only when opened (see lazyGame).
@@ -72,6 +79,10 @@ const Local2048 = lazyGame(() => import('./2048/Local2048').then((m) => m.Local2
 const Rules2048 = lazyGame(() => import('./2048/Rules2048').then((m) => m.Rules2048));
 const LocalFifteen = lazyGame(() => import('./fifteen/LocalFifteen').then((m) => m.LocalFifteen));
 const RulesFifteen = lazyGame(() => import('./fifteen/RulesFifteen').then((m) => m.RulesFifteen));
+const BlocksLocal = lazyGame(() => import('./blocks/BlocksLocal').then((m) => m.BlocksLocal));
+const BlocksRules = lazyGame(() => import('./blocks/BlocksRules').then((m) => m.BlocksRules));
+const BlockPuzzleLocal = lazyGame(() => import('./blockpuzzle/BlockPuzzleLocal').then((m) => m.BlockPuzzleLocal));
+const BlockPuzzleRules = lazyGame(() => import('./blockpuzzle/BlockPuzzleRules').then((m) => m.BlockPuzzleRules));
 const LocalMole = lazyGame(() => import('./mole/LocalMole').then((m) => m.LocalMole));
 const MoleOnline = lazyGame(() => import('./mole/MoleOnline').then((m) => m.MoleOnline));
 const RulesMole = lazyGame(() => import('./mole/RulesMole').then((m) => m.RulesMole));
@@ -102,6 +113,9 @@ const FarkleRules = lazyGame(() => import('./farkle/FarkleRules').then((m) => m.
 const FiveDiceLocal = lazyGame(() => import('./fivedice/FiveDiceLocal').then((m) => m.FiveDiceLocal));
 const FiveDiceOnline = lazyGame(() => import('./fivedice/FiveDiceOnline').then((m) => m.FiveDiceOnline));
 const FiveDiceRules = lazyGame(() => import('./fivedice/FiveDiceRules').then((m) => m.FiveDiceRules));
+const HabaneroLocal = lazyGame(() => import('./habanero/HabaneroLocal').then((m) => m.HabaneroLocal));
+const HabaneroOnline = lazyGame(() => import('./habanero/HabaneroOnline').then((m) => m.HabaneroOnline));
+const HabaneroRules = lazyGame(() => import('./habanero/HabaneroRules').then((m) => m.HabaneroRules));
 const Forza4Local = lazyGame(() => import('./forza4/Forza4Local').then((m) => m.Forza4Local));
 const Forza4Online = lazyGame(() => import('./forza4/Forza4Online').then((m) => m.Forza4Online));
 const Forza4Rules = lazyGame(() => import('./forza4/Forza4Rules').then((m) => m.Forza4Rules));
@@ -384,6 +398,19 @@ const games: Entry<GameUi>[] = [
     Rules: FiveDiceRules,
   },
   {
+    id: 'habanero',
+    name: msg`Habanero`,
+    icon: Flame,
+    art: habaneroArt,
+    tagline: msg`Gioca le carte, pesca e non restare col peperoncino in bocca.`,
+    players: msg`2–4 giocatori`,
+    localModes: ['cpu'],
+    Local: HabaneroLocal,
+    Online: HabaneroOnline,
+    Rules: HabaneroRules,
+    endDelayMs: HABANERO.shoutMs,
+  },
+  {
     id: 'solitaire',
     name: msg`Solitario Sfida`,
     icon: Club,
@@ -492,6 +519,30 @@ const games: Entry<GameUi>[] = [
     localModes: ['solo'],
     Local: LocalFifteen,
     Rules: RulesFifteen,
+  },
+  {
+    id: 'blocks',
+    solo: true,
+    name: msg`Pioggia di blocchi`,
+    icon: Blocks,
+    art: blocksArt,
+    tagline: msg`Incastra i blocchi che cadono, completa le righe e batti il record.`,
+    players: msg`1 giocatore`,
+    localModes: ['solo'],
+    Local: BlocksLocal,
+    Rules: BlocksRules,
+  },
+  {
+    id: 'blockpuzzle',
+    solo: true,
+    name: msg`Puzzle di blocchi`,
+    icon: ToyBrick,
+    art: blockPuzzleArt,
+    tagline: msg`Sistema i blocchi di legno, completa righe e colonne e batti il record.`,
+    players: msg`1 giocatore`,
+    localModes: ['solo'],
+    Local: BlockPuzzleLocal,
+    Rules: BlockPuzzleRules,
   },
   {
     id: 'mole',

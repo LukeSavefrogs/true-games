@@ -1,4 +1,6 @@
 import { G2048_GOAL, G2048_MAX_TILE } from './games/2048';
+import { BLOCK_PUZZLE_LEVELS, BLOCK_PUZZLE_MAX_POINTS_PER_SECOND } from './games/blockpuzzle';
+import { BLOCKS_LEVELS, BLOCKS_MAX_POINTS_PER_SECOND } from './games/blocks';
 import { FIFTEEN_MIN_DISTANCE } from './games/fifteen';
 import { MOLE_GAME_MS, MOLE_LEVELS, MOLE_MAX_POINTS_PER_SECOND } from './games/mole';
 import { SOL_CARDS, SOL_DRAWS } from './games/solitaire';
@@ -24,7 +26,7 @@ export interface SoloResult {
   level: string | null;
   /** Won (e.g. a Sudoku solved); games that can't be won report false. */
   won: boolean;
-  /** Game-specific score: fruits eaten in Snake, cells found in Sudoku, cards on the foundations in Solitario, the biggest tile in 2048, the moves in the Gioco del 15, the points in Acchiappa la talpa. */
+  /** Game-specific score: fruits eaten in Snake, cells found in Sudoku, cards on the foundations in Solitario, the biggest tile in 2048, the moves in the Gioco del 15, the points in Acchiappa la talpa, Pioggia di blocchi and Puzzle di blocchi. */
   score: number;
   /** Active play time, without pauses. */
   seconds: number;
@@ -135,6 +137,24 @@ export const SOLO_RULES: Record<
       r.score <= (r.seconds + 1) * MOLE_MAX_POINTS_PER_SECOND &&
       (r.level === 'lives' || r.seconds <= MOLE_GAME_MS / 1000 + 2),
   },
+  blocks: {
+    // The level a game starts from.
+    levels: BLOCKS_LEVELS,
+    difficulty: BLOCKS_LEVELS,
+    canWin: false,
+    record: 'score',
+    // Points come at a bounded pace (see BLOCKS_MAX_POINTS_PER_SECOND).
+    plausible: (r) => r.score <= (r.seconds + 1) * BLOCKS_MAX_POINTS_PER_SECOND,
+  },
+  blockpuzzle: {
+    // The board ('8', '9' or '10' cells a side): none is simply harder than the others.
+    levels: BLOCK_PUZZLE_LEVELS,
+    difficulty: [],
+    canWin: false,
+    record: 'score',
+    // Points come at a bounded pace (see BLOCK_PUZZLE_MAX_POINTS_PER_SECOND).
+    plausible: (r) => r.score <= (r.seconds + 1) * BLOCK_PUZZLE_MAX_POINTS_PER_SECOND,
+  },
 };
 
 /** Whether a game played at `level` meets a mission asking for `minLevel` or harder. */
@@ -145,6 +165,9 @@ export function meetsMinLevel(gameId: SoloResultGameId, level: string | null, mi
 }
 
 const isSoloResultGameId = (id: unknown): id is SoloResultGameId => SOLO_RESULT_GAMES.includes(id as SoloResultGameId);
+/** The highest score a solo result may carry. */
+export const SOLO_MAX_SCORE = 1_000_000;
+
 const isCount = (n: unknown, max: number): n is number =>
   Number.isInteger(n) && (n as number) >= 0 && (n as number) <= max;
 
@@ -158,7 +181,7 @@ export function checkSoloResult(raw: unknown): SoloResult | null {
   if (level !== null && !rules.levels.includes(level as string)) return null;
   if (level === null && rules.levels.length > 0) return null;
   if (typeof r.won !== 'boolean' || (r.won && !rules.canWin)) return null;
-  if (!isCount(r.score, 1_000_000) || !isCount(r.seconds, 24 * 60 * 60)) return null;
+  if (!isCount(r.score, SOLO_MAX_SCORE) || !isCount(r.seconds, 24 * 60 * 60)) return null;
   const result: SoloResult = {
     id: r.id,
     gameId: r.gameId,

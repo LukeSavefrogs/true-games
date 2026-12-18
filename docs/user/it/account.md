@@ -20,7 +20,7 @@ Apri **Amici** per cercare i giocatori per nome e mandare richieste. Vedi se i t
 
 ## Notifiche
 
-Nel profilo, in **Notifiche**, attiva **Notifiche su questo dispositivo** per ricevere inviti a giocare e richieste di amicizia anche con l'app chiusa. Attivale su ogni dispositivo che usi. Sotto l'interruttore scegli cosa ricevere: **Inviti a giocare**, **Richieste di amicizia** e **Richieste accettate**. La scelta vale su tutti i tuoi dispositivi. Così gli amici possono invitarti anche quando sei offline. Finché non lo fai, la pagina dei giochi e **Amici** te lo propongono: **Non ora** nasconde la proposta per due settimane.
+Nel profilo, in **Notifiche**, attiva **Notifiche su questo dispositivo** per ricevere inviti a giocare, richieste di amicizia e nuovi giochi anche con l'app chiusa. Attivale su ogni dispositivo che usi. Sotto l'interruttore scegli cosa ricevere: **Inviti a giocare**, **Richieste di amicizia**, **Richieste accettate** e **Nuovi giochi** (una notifica quando una nuova versione del sito porta nuovi giochi). La scelta vale su tutti i tuoi dispositivi. Così gli amici possono invitarti anche quando sei offline. Finché non lo fai, la pagina dei giochi e **Amici** te lo propongono: **Non ora** nasconde la proposta per due settimane.
 
 Su iPhone e iPad aggiungi prima l'app alla schermata Home, poi attivale dall'app.
 
@@ -34,7 +34,7 @@ Regola effetti sonori e musica, ognuno con il suo volume, nel profilo, in **Audi
 
 ## Installare l'app
 
-La pagina iniziale propone di installare l'app. Su iPhone e iPad spiega come farlo dal menu Condividi. L'app installata si aggiorna da sola, mai durante una partita.
+La pagina iniziale propone di installare l'app. Su iPhone e iPad spiega come farlo dal menu Condividi. L'app installata si aggiorna da sola, mai durante una partita: se arriva una nuova versione mentre giochi, un avviso ti dice che si aggiornerà quando esci dalla partita.
 
 ## Novità
 

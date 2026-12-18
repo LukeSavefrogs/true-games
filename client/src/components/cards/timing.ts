@@ -24,12 +24,6 @@ export const FLIGHT = {
   easing: 'cubic-bezier(0.3, 0.7, 0.3, 1)',
 } as const;
 
-/** How long the computer "thinks" once the last card has landed. */
-export const CPU_THINK_MS = 1000;
-
-/** The computer moves once the last card has landed and it has thought. */
-export const CPU_DELAY_MS = FLIGHT.durationMs + CPU_THINK_MS;
-
 const TRICK_HOLD_MS = 1500;
 
 export const BRISCOLA = {
@@ -47,13 +41,13 @@ export const SCOPA = {
 } as const;
 
 export const RUBAMAZZO = {
-  /** After a steal the CPU waits longer, so the animation can be seen. */
-  cpuAfterStealMs: CPU_DELAY_MS + 600,
+  /** After a steal the CPU waits this much longer, so the animation can be seen. */
+  cpuStealSeenMs: 600,
 } as const;
 
 export const SCARTINO = {
-  /** With the twin card rule the CPU waits longer: there is time to respond. */
-  cpuMoveWithTwinRuleMs: CPU_DELAY_MS + 500,
+  /** With the twin card rule the CPU waits this much longer: there is time to respond. */
+  cpuTwinRuleExtraMs: 500,
   /** How long a CPU waits before playing a twin. */
   cpuPlayTwinMs: 800,
   /** How long a CPU waits before catching someone who didn't say Scartino!. */
@@ -103,12 +97,27 @@ export const KABOO = {
   peekFaceUpMs: 2600,
   /** How long the «Change!» shout stays on screen. */
   shoutMs: 1800,
-  /** Wait before a CPU's move inside its turn: the card it drew or took lands, then it thinks. */
-  cpuMs: KABOO_FLIGHT_MS + CPU_THINK_MS,
   /** How long a CPU waits before looking at its cards. */
   cpuPeekStartMs: 500,
   /** How quick a CPU is at a quick discard, by level. */
   cpuQuickDiscardMs: { facile: 1300, medio: 1000, difficile: 700 },
+} as const;
+
+export const HABANERO = {
+  /** How long the «Habanero!» shout (a Habanero drawn) stays on screen. */
+  shoutMs: 2200,
+  /** When a CPU answers a card with a Sputa, by level: a random time in this range. */
+  cpuSputaMs: { facile: [1000, 1800], medio: [700, 1500], difficile: [400, 1100] },
+  /** When a CPU lets a card pass: a random time in this range. */
+  cpuPassMs: [700, 1600],
+  /** You let a card pass by yourself when you have no Sputa: just the time to see it. */
+  autoPassMs: 600,
+  /** How long the card you drew (or stole) stays big in the middle of the table. */
+  drawnCardRevealMs: 2000,
+  /** Then it flies into your hand this fast. */
+  revealToHandMs: 450,
+  /** A tap right after dragging a card doesn't open it. */
+  clickAfterDragMs: 400,
 } as const;
 
 /** Durations used by the games' CSS: set as variables on the page by `applyCardTiming`. */

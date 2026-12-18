@@ -15,6 +15,7 @@ import {
 import { TriangleAlert } from 'lucide-react';
 import { useEffect, useMemo, useState } from 'react';
 import type { LocalMode } from '..';
+import { CHESS, CPU_DRAW_ANSWER_MS, varyCpuPause } from '../cpuTiming';
 import { SaveScope, useSaved } from '../saveLocal';
 import { LocalEnd } from '../../components/EndScreen';
 import { GameOptionsForm } from '../../components/GameOptionsForm';
@@ -112,13 +113,16 @@ function ChessGame({ vsCpu, options, level, onChange }: GameProps) {
     if (!vsCpu || current !== 'cpu') return;
     let stale = false;
     if (stockfishLoading()) setPreparing(true);
-    const timer = setTimeout(() => {
-      void stockfishMove(state.fen, level).then(({ random, ...move }) => {
-        if (stale) return;
-        setWeak(!!random);
-        apply(move, 'cpu');
-      });
-    }, 300);
+    const timer = setTimeout(
+      () => {
+        void stockfishMove(state.fen, level).then(({ random, ...move }) => {
+          if (stale) return;
+          setWeak(!!random);
+          apply(move, 'cpu');
+        });
+      },
+      state.clocks ? CHESS.cpuPauseWithClockMs : varyCpuPause(CHESS.cpuPauseMs),
+    );
     return () => {
       stale = true;
       clearTimeout(timer);
@@ -131,7 +135,7 @@ function ChessGame({ vsCpu, options, level, onChange }: GameProps) {
     if (!vsCpu || cpuSide < 0 || state.drawOffer === null || state.drawOffer === cpuSide || result) return;
     const timer = setTimeout(() => {
       apply({ draw: chessCpuAcceptsDraw(state, cpuSide as ChessSide) ? 'accept' : 'decline' }, 'cpu');
-    }, 1200);
+    }, varyCpuPause(CPU_DRAW_ANSWER_MS));
     return () => clearTimeout(timer);
   }, [state, vsCpu, cpuSide, result]);
 

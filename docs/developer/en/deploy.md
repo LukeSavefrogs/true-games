@@ -23,8 +23,9 @@ The free service sleeps when nobody uses it: the first visit after that takes ab
 1. In a pull request, move the `[Unreleased]` entries of the three changelogs under the new version, and update `version` in every `package.json` and in `package-lock.json`. The app shows this version.
 2. Once it is on `main`, create the release `vX.Y.Z` on GitHub. Its notes are filled in from `CHANGELOG.md` (`.github/workflows/release-notes.yml`).
 3. Publishing the release deploys it (`.github/workflows/deploy.yml`). A push to `main` does not deploy. Pre-releases are not deployed.
+4. Before deploying, the workflow runs all the tests and the image check again on the release's commit. If any of them fails, nothing is deployed: fix it and publish a new release.
 
-To deploy by hand: Actions → Deploy → **Run workflow**, from `main` or a release tag.
+To deploy by hand: Actions → Deploy → **Run workflow**, from `main` or a release tag. Tick **skip_tests** only in an emergency, to deploy without running the tests.
 
 To refresh release notes after changing the changelog: Actions → Release notes → **Run workflow** from `main`, with a release **tag** (e.g. `v0.6.0`) or **all** for every release. Tick **dry_run** to only see the changes in the run's summary.
 
@@ -78,4 +79,4 @@ Without it, the workflow deletes only the deployments. The token expires: renew 
 
 ## App updates
 
-The installed app looks for a new version every hour and when it comes back on screen. It updates by itself, but never during a game or while the player is typing.
+The installed app looks for a new version every hour and when it comes back on screen. It updates by itself, but never during a game or while the player is typing. Outside games, a new version found right after the page opens is installed at once, so a reload is usually enough to get it. During a game, a notice tells the player it will update when they leave the game.

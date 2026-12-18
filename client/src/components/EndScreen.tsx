@@ -29,8 +29,6 @@ interface Props {
   rematch?: ReactNode;
   /** Called before going back to the catalog (e.g. to leave the room). */
   onBack?: () => void;
-  /** Shown where it is, for games that already lay it over their board (Snake, Sudoku). */
-  inline?: boolean;
 }
 
 /** End of game: the outcome, "Rivincita" and "Torna ai giochi". */
@@ -45,7 +43,6 @@ export function EndScreen({
   rematchCount,
   rematch,
   onBack,
-  inline,
 }: Props) {
   // A jingle when the game ends: a fanfare, a sad tune or a neutral one.
   useEffect(() => playSound(outcome), [outcome]);
@@ -56,7 +53,7 @@ export function EndScreen({
   // The game's own details of the result (e.g. the points of the last deal).
   const details = useEndDetailsAction();
   useEffect(() => {
-    if (inline || !open) return;
+    if (!open) return;
     const onKey = (e: KeyboardEvent) => {
       // Esc belongs to a dialog open over it (invites, a game's details), not to the result.
       if (e.key !== 'Escape' || e.defaultPrevented) return;
@@ -65,9 +62,9 @@ export function EndScreen({
     };
     document.addEventListener('keydown', onKey);
     return () => document.removeEventListener('keydown', onKey);
-  }, [inline, open]);
+  }, [open]);
 
-  if (!inline && !open) {
+  if (!open) {
     return (
       <button
         type="button"
@@ -88,17 +85,15 @@ export function EndScreen({
   }
   const card = (
     <div className={`card stack center end-screen end-${outcome}`} role="status">
-      {!inline && (
-        <button
-          type="button"
-          className="end-minimize"
-          onClick={() => setOpen(false)}
-          title={t`Riduci per vedere il tavolo`}
-          aria-label={t`Riduci per vedere il tavolo`}
-        >
-          <ChevronDown size={20} />
-        </button>
-      )}
+      <button
+        type="button"
+        className="end-minimize"
+        onClick={() => setOpen(false)}
+        title={t`Riduci per vedere il tavolo`}
+        aria-label={t`Riduci per vedere il tavolo`}
+      >
+        <ChevronDown size={20} />
+      </button>
       <OutcomeTitle outcome={outcome} title={title}>
         {detail}
       </OutcomeTitle>
@@ -129,7 +124,6 @@ export function EndScreen({
       </div>
     </div>
   );
-  if (inline) return card;
   return (
     // Only the button (or Esc) shrinks it: a stray tap at the end of the
     // game must not hide the result.

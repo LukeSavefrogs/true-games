@@ -3,6 +3,7 @@ import { msg } from '@lingui/core/macro';
 import { solFoundationCount, type SoloResultGameId } from '@veroplay/shared';
 import { reportSolo } from '../net/solo';
 import * as g2048 from './2048/saved';
+import * as blockpuzzle from './blockpuzzle/saved';
 import * as fifteen from './fifteen/saved';
 import * as solitaire from './solitaire/saved';
 import * as sudoku from './sudoku/saved';
@@ -88,6 +89,21 @@ const RESUMABLE: Resumable[] = [
       const saved = fifteen.readSaved();
       if (saved) reportSolo(fifteen.fifteenResult(saved.state, saved.seconds));
       fifteen.store(fifteen.SAVED_KEY, null);
+    },
+  },
+  {
+    gameId: 'blockpuzzle',
+    mode: 'solo',
+    name: msg`Puzzle di blocchi`,
+    saved: () => blockpuzzle.readSaved() !== null,
+    end() {
+      const saved = blockpuzzle.readSaved();
+      // It counts with the points made so far, and may set the record.
+      if (saved) {
+        reportSolo(blockpuzzle.blockPuzzleResult(saved.state, saved.seconds));
+        blockpuzzle.saveBest(saved.state.size, saved.state.score);
+      }
+      blockpuzzle.store(blockpuzzle.SAVED_KEY, null);
     },
   },
 ];

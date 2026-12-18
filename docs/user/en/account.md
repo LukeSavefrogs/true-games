@@ -20,7 +20,7 @@ Open **Friends** to search players by name and send requests. You see whether yo
 
 ## Notifications
 
-In the profile, under **Notifications**, turn on **Notifications on this device** to get game invitations and friend requests even with the app closed. Turn them on on each device you use. Below the switch, choose what to receive: **Game invitations**, **Friend requests** and **Accepted requests**. The choice is the same on all your devices. Friends can then invite you even when you're offline. Until you do, the games page and **Friends** suggest it: **Not now** hides the suggestion for two weeks.
+In the profile, under **Notifications**, turn on **Notifications on this device** to get game invitations, friend requests and new games even with the app closed. Turn them on on each device you use. Below the switch, choose what to receive: **Game invitations**, **Friend requests**, **Accepted requests** and **New games** (a notification when a new version of the site brings new games). The choice is the same on all your devices. Friends can then invite you even when you're offline. Until you do, the games page and **Friends** suggest it: **Not now** hides the suggestion for two weeks.
 
 On iPhone and iPad, first add the app to the Home Screen, then turn them on from the app.
 
@@ -34,7 +34,7 @@ Change sound effects and music, each with its own volume, in the profile, under 
 
 ## Installing the app
 
-The home page offers to install the app. On iPhone and iPad it explains how to do it from the Share menu. The installed app updates by itself, never during a game.
+The home page offers to install the app. On iPhone and iPad it explains how to do it from the Share menu. The installed app updates by itself, never during a game: if a new version arrives while you play, a notice tells you it will update when you leave the game.
 
 ## What's new
 

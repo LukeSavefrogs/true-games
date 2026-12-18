@@ -72,7 +72,7 @@ import {
 } from './db';
 import { cleanName, Lobby, type RoomSnapshot } from './lobby';
 import { Presence } from './presence';
-import { notify, pushPublicKey } from './push';
+import { announceNewGames, notify, pushPublicKey } from './push';
 import { DB_RETRIES, delaysFromEnv, withRetry } from './retry';
 
 const PORT = Number(process.env.PORT ?? 3001);
@@ -721,3 +721,5 @@ io.on('connection', (socket) => {
 await initDb();
 await restoreSaved();
 httpServer.listen(PORT, () => console.log(`TRUESAVE server on :${PORT} (${ENVIRONMENT})`));
+// After a minute, so that on a deploy players tapping it reach this version, not the one shutting down.
+setTimeout(() => void announceNewGames(), 60_000).unref();

@@ -135,24 +135,32 @@ input:focus {
 .password-input button:hover {
   color: var(--text);
 }
+/* Hides game secrets without type=password, which password managers grab */
+input.masked {
+  -webkit-text-security: disc;
+}
 
 .app {
-  max-width: 640px;
+  max-width: 1200px;
   margin: 0 auto;
   padding: 0 1rem calc(2rem + env(safe-area-inset-bottom));
 }
-/* Catalogue and game pages: wider on a computer, so boards and cards aren't lost in the middle. */
-.app.wide {
-  max-width: 1200px;
+/* Pages made of forms: title and cards share the reading width, in the middle. */
+.form-page {
+  max-width: 640px;
+  margin-inline: auto;
 }
 /*
- * Forms and lists on those pages (lobby, marathon) keep the reading width. No weight
+ * Forms and lists elsewhere (e.g. the lobby) keep the reading width too. No weight
  * (:where), so a game's own sizes win; the bars of a board (inside .game-area) follow it.
  */
 @media (min-width: 900px) {
-  :where(.app.wide :is(.card, .room-head, .players):not(.game-area *)) {
+  :where(.app :is(.card, .room-head, .players):not(.game-area *)) {
     max-width: 640px;
     margin-inline: auto;
+  }
+  :is(.leaderboard-page, .profile-page, .friends-page, .changelog-page) .card {
+    max-width: none;
   }
 }
 /*
@@ -1019,7 +1027,7 @@ h2,
   }
 }
 /* Card tables, Hangman and Farkle keep a phone-like width on a computer: stretched, they'd fall apart. */
-.app.wide
+.app
   .game-area:not(.watch *):has(
     .sp-board,
     .bc-table,
@@ -1611,6 +1619,11 @@ main:has(.reactions) {
   border-radius: 10px;
   border-left: 4px solid var(--muted);
 }
+@media (min-width: 900px) {
+  .stat-grid {
+    grid-template-columns: repeat(6, minmax(0, 1fr));
+  }
+}
 .recent li.win {
   border-left-color: var(--ok);
 }
@@ -2064,6 +2077,20 @@ main:has(.reactions) {
   display: block;
   height: 100%;
   background: var(--wash);
+}
+/* On a computer: who you are and the settings on the left, missions and rewards on the right. */
+@media (min-width: 900px) {
+  .profile-page {
+    display: grid;
+    grid-template-columns: minmax(0, 5fr) minmax(0, 8fr);
+    /* The settings stay right under the summary, however tall the right column is. */
+    grid-template-rows: auto 1fr;
+    column-gap: 1rem;
+  }
+  .profile-progress {
+    grid-column: 2;
+    grid-row: 1 / span 2;
+  }
 }
 .profile-meta {
   text-align: center;
@@ -3069,6 +3096,12 @@ main:has(.reactions) {
   flex-direction: column;
   gap: 0.5rem;
 }
+@media (min-width: 900px) {
+  .friends-page .people {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
 .person {
   display: flex;
   align-items: center;
@@ -3259,12 +3292,37 @@ body:has(.reactions) .toasts {
 .changelog-release li + li {
   margin-top: 0.35rem;
 }
+.changelog-release li p {
+  margin: 0;
+}
+.changelog-release li p + p {
+  margin-top: 0.3rem;
+}
 .changelog-release code {
   font-size: 0.88em;
   padding: 0.05rem 0.3rem;
   border-radius: 4px;
   background: var(--bg-2);
   overflow-wrap: anywhere;
+}
+/* On a computer: version and date on the left, so the lines of text don't get too long. */
+@media (min-width: 900px) {
+  .changelog-release {
+    display: grid;
+    grid-template-columns: 14rem minmax(0, 1fr);
+    column-gap: 2rem;
+    padding: 1.5rem;
+  }
+  .changelog-release > * {
+    grid-column: 2;
+  }
+  .changelog-release > .changelog-version {
+    grid-column: 1;
+    grid-row: 1 / span 20;
+  }
+  .changelog-version + div h3 {
+    margin-top: 0;
+  }
 }
 
 /* Loading screen while the account and favorites load (net/session.ts) */

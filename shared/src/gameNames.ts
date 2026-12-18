@@ -1,11 +1,11 @@
-import type { GameId } from './registry';
+import type { GameId, SoloGameId } from './registry';
 
 /**
- * Italian names of the online games, for texts made outside the client (push
+ * Italian names of the games, for texts made outside the client (push
  * notifications). They are the same as the names in client/src/games, so the
  * client's catalogs translate them (checked by a client test).
  */
-export const GAME_NAMES: Record<GameId, string> = {
+export const GAME_NAMES: Record<GameId | SoloGameId, string> = {
   tris: 'Tris',
   ludo: 'Ludo',
   rubamazzo: 'Rubamazzo',
@@ -29,4 +29,10 @@ export const GAME_NAMES: Record<GameId, string> = {
   domino: 'Domino',
   fivedice: '5 Dice',
   mole: 'Acchiappa la talpa',
+  snake: 'Snake',
+  '2048': '2048',
+  fifteen: 'Gioco del 15',
+  blocks: 'Pioggia di blocchi',
+  blockpuzzle: 'Puzzle di blocchi',
+  habanero: 'Habanero',
 };

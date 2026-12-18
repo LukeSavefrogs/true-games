@@ -45,7 +45,7 @@ export function ResetPasswordPage() {
   }
 
   return (
-    <>
+    <div className="form-page">
       <h1 className="with-icon">
         <KeyRound size={30} /> {t`Nuova password`}
       </h1>
@@ -86,6 +86,6 @@ export function ResetPasswordPage() {
           <p className="muted">{t`Gli altri dispositivi collegati all'account verranno disconnessi.`}</p>
         </form>
       )}
-    </>
+    </div>
   );
 }

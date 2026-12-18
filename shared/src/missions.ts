@@ -88,6 +88,7 @@ export const GAME_PACE: Record<GameId, { typicalSeconds: number; fastSeconds: nu
   memory: { typicalSeconds: 4 * 60, fastSeconds: 2 * 60 },
   farkle: { typicalSeconds: 6 * 60, fastSeconds: 4 * 60 },
   fivedice: { typicalSeconds: 8 * 60, fastSeconds: 5 * 60 },
+  habanero: { typicalSeconds: 6 * 60, fastSeconds: 3 * 60 },
   oca: { typicalSeconds: 3 * 60, fastSeconds: 2 * 60 },
   briscola: { typicalSeconds: 7 * 60, fastSeconds: 4 * 60 },
   domino: { typicalSeconds: 8 * 60, fastSeconds: 5 * 60 },
@@ -193,6 +194,34 @@ export const SOLO_MISSIONS: Record<SoloResultGameId, readonly { id: string; goal
     { id: 'moves-150', goal: { kind: 'soloFewest', gameId: 'fifteen', count: 150 }, reward: 30 },
     { id: 'moves-80', goal: { kind: 'soloFewest', gameId: 'fifteen', count: 80 }, reward: 120 },
     { id: 'time-60', goal: { kind: 'soloPlaytime', gameId: 'fifteen', minutes: 60 }, reward: 30 },
+  ],
+  // The score is the points of a game; the level is the one it starts from.
+  blocks: [
+    { id: 'games-10', goal: { kind: 'soloGames', gameId: 'blocks', count: 10 }, reward: 10 },
+    { id: 'games-100', goal: { kind: 'soloGames', gameId: 'blocks', count: 100 }, reward: 50 },
+    { id: 'time-30', goal: { kind: 'soloPlaytime', gameId: 'blocks', minutes: 30 }, reward: 30 },
+    { id: 'time-120', goal: { kind: 'soloPlaytime', gameId: 'blocks', minutes: 120 }, reward: 80 },
+    { id: 'best-1000', goal: { kind: 'soloBest', gameId: 'blocks', count: 1000 }, reward: 10 },
+    { id: 'best-5000', goal: { kind: 'soloBest', gameId: 'blocks', count: 5000 }, reward: 30 },
+    { id: 'best-20000', goal: { kind: 'soloBest', gameId: 'blocks', count: 20000 }, reward: 80 },
+    { id: 'best-50000', goal: { kind: 'soloBest', gameId: 'blocks', count: 50000 }, reward: 150 },
+    { id: 'points-100000', goal: { kind: 'soloScore', gameId: 'blocks', count: 100000 }, reward: 50 },
+    { id: 'points-500000', goal: { kind: 'soloScore', gameId: 'blocks', count: 500000 }, reward: 150 },
+    { id: 'medium-games-20', goal: { kind: 'soloGames', gameId: 'blocks', count: 20, minLevel: 'medium' }, reward: 30 },
+    { id: 'hard-best-20000', goal: { kind: 'soloBest', gameId: 'blocks', count: 20000, level: 'hard' }, reward: 150 },
+  ],
+  // The score is the points of a game; the level is the board, all of them count.
+  blockpuzzle: [
+    { id: 'games-10', goal: { kind: 'soloGames', gameId: 'blockpuzzle', count: 10 }, reward: 10 },
+    { id: 'games-100', goal: { kind: 'soloGames', gameId: 'blockpuzzle', count: 100 }, reward: 50 },
+    { id: 'time-30', goal: { kind: 'soloPlaytime', gameId: 'blockpuzzle', minutes: 30 }, reward: 30 },
+    { id: 'time-120', goal: { kind: 'soloPlaytime', gameId: 'blockpuzzle', minutes: 120 }, reward: 80 },
+    { id: 'best-500', goal: { kind: 'soloBest', gameId: 'blockpuzzle', count: 500 }, reward: 10 },
+    { id: 'best-1000', goal: { kind: 'soloBest', gameId: 'blockpuzzle', count: 1000 }, reward: 30 },
+    { id: 'best-3000', goal: { kind: 'soloBest', gameId: 'blockpuzzle', count: 3000 }, reward: 80 },
+    { id: 'best-10000', goal: { kind: 'soloBest', gameId: 'blockpuzzle', count: 10000 }, reward: 150 },
+    { id: 'points-10000', goal: { kind: 'soloScore', gameId: 'blockpuzzle', count: 10000 }, reward: 50 },
+    { id: 'points-50000', goal: { kind: 'soloScore', gameId: 'blockpuzzle', count: 50000 }, reward: 150 },
   ],
   // The score is the points of a game; "lives" is a mode apart, Easy to Hard last a minute.
   mole: [

@@ -12,6 +12,7 @@ import {
 import { Hand } from 'lucide-react';
 import { useEffect, useState } from 'react';
 import type { LocalMode } from '..';
+import { CPU_THINK_MS, varyCpuPause } from '../cpuTiming';
 import { SaveScope, useSaved } from '../saveLocal';
 import { useMarathon } from '../../marathon/context';
 import { SetupButton } from '../../marathon/SetupButton';
@@ -20,7 +21,7 @@ import { GameOptionsForm } from '../../components/GameOptionsForm';
 
 import { matchKey, useHandSummary } from '../../components/cards/match';
 import { RubamazzoMatchDialog, RubamazzoTable } from './RubamazzoTable';
-import { CPU_DELAY_MS, RUBAMAZZO } from '../../components/cards/timing';
+import { FLIGHT, RUBAMAZZO } from '../../components/cards/timing';
 
 export function RubamazzoLocal({ mode }: { mode: LocalMode }) {
   const vsCpu = mode === 'cpu';
@@ -105,8 +106,8 @@ function RubamazzoLocalGame({ ids, rules, vsCpu, onChange }: GameProps) {
   useEffect(() => {
     if (!vsCpu || !current || !isCpu(current) || summary.open) return;
     const cpuView = rubamazzo.playerView!(state, current) as RubamazzoView;
-    const delay = state.last?.action === 'steal' ? RUBAMAZZO.cpuAfterStealMs : CPU_DELAY_MS;
-    const timer = setTimeout(() => play(rubamazzoCpuMove(cpuView), current), delay);
+    const seen = FLIGHT.durationMs + (state.last?.action === 'steal' ? RUBAMAZZO.cpuStealSeenMs : 0);
+    const timer = setTimeout(() => play(rubamazzoCpuMove(cpuView), current), seen + varyCpuPause(CPU_THINK_MS));
     return () => clearTimeout(timer);
   }, [state, current, vsCpu, summary.open]);
 

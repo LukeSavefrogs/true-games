@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { newReleases } from './releases';
+import { newGames, newReleases } from './releases';
 
 const addedAt = { briscola: '2026-12-01T10:00:00+01:00', scopa: '2026-12-10T10:00:00+01:00' };
 const now = '2026-12-20T09:00:00.000Z';
@@ -25,5 +25,21 @@ describe('newReleases', () => {
 
   it('records nothing when every game is known', () => {
     expect(newReleases(['briscola', 'scopa'], addedAt, now)).toEqual([]);
+  });
+});
+
+describe('newGames', () => {
+  const games = { ...addedAt, blocks: '2026-12-18T13:36:55+01:00' };
+
+  it('gives the games not announced yet, oldest first', () => {
+    expect(newGames(['briscola'], { ...games, snake: '2026-12-14T10:00:00+01:00' })).toEqual([
+      'scopa',
+      'snake',
+      'blocks',
+    ]);
+  });
+
+  it('gives nothing when every game is announced', () => {
+    expect(newGames(['briscola', 'scopa', 'blocks'], games)).toEqual([]);
   });
 });

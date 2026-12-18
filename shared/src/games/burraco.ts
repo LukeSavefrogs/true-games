@@ -38,9 +38,9 @@ export const BURRACO_NO_POZZETTO = 100;
 export const BURRACO_TARGETS = { rapida: 1005, classica: 1505, lunga: 2005 } as const;
 export const BURRACO_TURN_SECONDS = { turn60: 60, turn90: 90, turn120: 120 } as const;
 /** Pause of a computer player before each step of its turn. */
-export const BURRACO_CPU_MS = 1100;
+export const BURRACO_CPU_MS = 1600;
 /** Longer pause before a computer player's first step, to follow the turn change. */
-export const BURRACO_CPU_FIRST_MS = 1800;
+export const BURRACO_CPU_FIRST_MS = 2500;
 /** How long the scores of a hand stay on screen before the next one. */
 export const BURRACO_SUMMARY_MS = 25_000;
 

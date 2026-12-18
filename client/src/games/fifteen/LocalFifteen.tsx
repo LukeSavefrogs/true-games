@@ -182,22 +182,20 @@ function GameFifteen() {
           solved={state.solved}
           label={state.solved ? t`Gioco del 15 risolto` : t`Gioco del 15: riordina le tessere da 1 a 15`}
         />
-        {showEnd && (
-          <div className="fifteen-end">
-            <EndScreen
-              inline
-              outcome="win"
-              title={newRecord ? t`Nuovo record!` : t`Risolto!`}
-              detail={t`${state.moves} mosse in ${formatClock(seconds)}`}
-              rematch={
-                <button className="btn primary" onClick={restart}>
-                  <RotateCcw size={18} /> {t`Nuova partita`}
-                </button>
-              }
-            />
-          </div>
-        )}
       </div>
+
+      {showEnd && (
+        <EndScreen
+          outcome="win"
+          title={newRecord ? t`Nuovo record!` : t`Risolto!`}
+          detail={t`${state.moves} mosse in ${formatClock(seconds)}`}
+          rematch={
+            <button className="btn primary" onClick={restart}>
+              <RotateCcw size={18} /> {t`Nuova partita`}
+            </button>
+          }
+        />
+      )}
 
       <div className="card fifteen-foot">
         <p className="fifteen-hint">{t`Trascina o tocca una tessera per muoverla!`}</p>

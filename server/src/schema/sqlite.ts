@@ -203,6 +203,18 @@ export const gameReleases = sqliteTable('game_releases', {
 });
 
 /**
+ * Games already announced to the players with a push notification: a game
+ * missing here at start is new in this release (see `announceNewGames`).
+ */
+export const gameAnnouncements = sqliteTable('game_announcements', {
+  gameId: text('game_id').primaryKey(),
+  /** When a server took it to send the notification (see ANNOUNCE_STALE_MS). */
+  claimedAt: text('claimed_at').notNull(),
+  /** When the notification went out; null while it's being sent. */
+  sentAt: text('sent_at'),
+});
+
+/**
  * Devices that receive push notifications for an account: the browser's push
  * subscription (its address and encryption keys), see src/push.ts.
  */

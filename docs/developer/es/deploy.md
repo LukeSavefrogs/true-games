@@ -23,8 +23,9 @@ El servicio gratuito se duerme cuando nadie lo usa: la primera visita después t
 1. En una pull request, mueve las entradas `[Unreleased]` de los tres changelogs bajo la nueva versión, y actualiza `version` en cada `package.json` y en `package-lock.json`. La app muestra esta versión.
 2. Cuando esté en `main`, crea la release `vX.Y.Z` en GitHub. Sus notas se rellenan desde `CHANGELOG.md` (`.github/workflows/release-notes.yml`).
 3. Publicar la release la despliega (`.github/workflows/deploy.yml`). Un push a `main` no despliega. Las pre-releases no se despliegan.
+4. Antes de desplegar, el workflow vuelve a ejecutar todos los tests y la comprobación de la imagen en el commit de la release. Si alguno falla, no se despliega nada: corrígelo y publica una nueva release.
 
-Para desplegar a mano: Actions → Deploy → **Run workflow**, desde `main` o una etiqueta de release.
+Para desplegar a mano: Actions → Deploy → **Run workflow**, desde `main` o una etiqueta de release. Marca **skip_tests** solo en una emergencia, para desplegar sin ejecutar los tests.
 
 Para actualizar las notas de las releases después de cambiar el changelog: Actions → Release notes → **Run workflow** desde `main`, con la **tag** (etiqueta) de una release (p. ej. `v0.6.0`) o **all** para todas. Marca **dry_run** para ver solo los cambios en el resumen del workflow.
 
@@ -78,4 +79,4 @@ Sin él, el workflow solo borra los deployments. El token caduca: renuévalo cua
 
 ## Actualizaciones de la app
 
-La app instalada busca una versión nueva cada hora y cuando vuelve a la pantalla. Se actualiza sola, pero nunca durante una partida ni mientras el jugador escribe.
+La app instalada busca una versión nueva cada hora y cuando vuelve a la pantalla. Se actualiza sola, pero nunca durante una partida ni mientras el jugador escribe. Fuera de las partidas, una versión nueva encontrada justo al abrir la página se instala enseguida, así que normalmente basta con recargar para tenerla. Durante una partida, un aviso le dice al jugador que se actualizará cuando salga.

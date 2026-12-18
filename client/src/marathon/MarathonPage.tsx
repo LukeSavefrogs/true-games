@@ -48,7 +48,7 @@ export function MarathonPage() {
   }
 
   return (
-    <>
+    <div className="form-page">
       <div className="room-head">
         <Link to="/games" className="back">
           <ArrowLeft size={18} /> {t`Giochi`}
@@ -128,6 +128,6 @@ export function MarathonPage() {
         {error && <p className="error">{error}</p>}
       </section>
       {suspended.dialog}
-    </>
+    </div>
   );
 }

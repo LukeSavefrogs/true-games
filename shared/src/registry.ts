@@ -5,6 +5,7 @@ import { chess } from './games/chess';
 import { dama } from './games/dama';
 import { farkle } from './games/farkle';
 import { fivedice } from './games/fivedice';
+import { habanero } from './games/habanero';
 import { briscola } from './games/briscola';
 import { domino } from './games/domino';
 import { burraco } from './games/burraco';
@@ -47,6 +48,7 @@ export const games = {
   oca,
   chess,
   fivedice,
+  habanero,
 } satisfies Record<string, TurnBasedGame<any, any>>;
 import { scartino } from './games/scartino';
 
@@ -60,7 +62,7 @@ export const getGame = (id: GameId) => games[id] as unknown as TurnBasedGame<unk
  * Single-player games, played only on the device (e.g. Snake): they have no
  * rooms, results or points, so they aren't in `games`.
  */
-export const SOLO_GAMES = ['snake', '2048', 'fifteen'] as const;
+export const SOLO_GAMES = ['snake', '2048', 'fifteen', 'blocks', 'blockpuzzle'] as const;
 export type SoloGameId = (typeof SOLO_GAMES)[number];
 
 /**
@@ -109,6 +111,9 @@ export const ADDED_AT: Record<GameId | SoloGameId, string> = {
   fifteen: '2026-12-15T19:05:52+01:00',
   fivedice: '2026-12-16T14:16:52+01:00',
   mole: '2026-12-17T16:54:40+01:00',
+  blocks: '2026-12-18T13:36:55+01:00',
+  habanero: '2026-12-18T13:59:50+01:00',
+  blockpuzzle: '2026-12-18T16:50:25+01:00',
 };
 
 /** Kinds of games, to browse the catalog by category. */
@@ -122,6 +127,7 @@ export const CATEGORY: Record<GameId | SoloGameId, readonly [GameCategory, ...Ga
   rubamazzo: ['cards'],
   scartino: ['cards'],
   kaboo: ['cards'],
+  habanero: ['cards'],
   burraco: ['cards', 'strategy'],
   solitaire: ['cards', 'puzzle'],
   ludo: ['board', 'dice'],
@@ -137,6 +143,8 @@ export const CATEGORY: Record<GameId | SoloGameId, readonly [GameCategory, ...Ga
   sudoku: ['puzzle'],
   '2048': ['puzzle', 'arcade'],
   fifteen: ['puzzle'],
+  blocks: ['puzzle', 'arcade'],
+  blockpuzzle: ['puzzle'],
   memory: ['puzzle', 'arcade', 'quick'],
   hangman: ['words', 'quick'],
   snake: ['arcade'],

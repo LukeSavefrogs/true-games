@@ -171,25 +171,6 @@
   }
 }
 
-.snake-end {
-  position: absolute;
-  inset: 0;
-  display: grid;
-  place-items: center;
-  padding: 0.8rem;
-  background: color-mix(in srgb, var(--bg) 45%, transparent);
-  border-radius: var(--radius);
-  animation: snake-fade 0.3s ease-out;
-}
-.snake-end .end-screen {
-  max-width: 360px;
-}
-@keyframes snake-fade {
-  from {
-    opacity: 0;
-  }
-}
-
 .snake-foot {
   display: grid;
   grid-template-columns: 1fr auto 1fr;
