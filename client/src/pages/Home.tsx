@@ -67,7 +67,10 @@ export function Home() {
     void loadCatalogPrefs();
   }, []);
   const prefs = useCatalogPrefs();
-  const [sort, setSort] = useState(lastSort);
+  const [chosenSort, setSort] = useState(lastSort);
+  // Everyone's games may still be being counted: until then, the newest first.
+  const popularReady = !!prefs?.allPlays;
+  const sort = chosenSort === 'popular' && !popularReady ? 'recent' : chosenSort;
   const [players, setPlayers] = useState(lastPlayers);
   const [query, setQuery] = useState(lastQuery);
   const [categories, setCategories] = useState(lastCategories);
@@ -129,7 +132,15 @@ export function Home() {
         <Link to="/marathon" className="pill-link">
           <Trophy size={16} /> {t`Maratona`}
         </Link>
-        <SortMenu options={SORTS.map((o) => ({ ...o, label: tr(o.label) }))} value={sort} onChange={changeSort} />
+        <SortMenu
+          options={SORTS.map((o) => ({
+            ...o,
+            label: tr(o.label),
+            disabled: o.value === 'popular' && !popularReady,
+          }))}
+          value={sort}
+          onChange={changeSort}
+        />
       </div>
       <FilterMenu
         playerCounts={PLAYER_COUNTS}

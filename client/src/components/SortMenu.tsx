@@ -5,6 +5,7 @@ import { useEffect, useId, useRef, useState } from 'react';
 export interface SortOption<T extends string> {
   value: T;
   label: string;
+  disabled?: boolean;
 }
 
 /** Button showing the current order, with a drop-down list of the sort criteria. */
@@ -54,6 +55,7 @@ export function SortMenu<T extends string>({
               key={o.value}
               type="button"
               aria-pressed={o.value === value}
+              disabled={o.disabled}
               onClick={() => {
                 onChange(o.value);
                 setOpen(false);

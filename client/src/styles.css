@@ -912,7 +912,7 @@ h2,
   text-align: left;
   white-space: nowrap;
 }
-.sort-list button:hover {
+.sort-list button:hover:enabled {
   background: var(--bg-2);
 }
 .sort-list .sort-check {
