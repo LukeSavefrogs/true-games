@@ -112,7 +112,7 @@ export const ADDED_AT: Record<GameId | SoloGameId, string> = {
   fivedice: '2026-12-16T14:16:52+01:00',
   mole: '2026-12-17T16:54:40+01:00',
   blocks: '2026-12-18T13:36:55+01:00',
-  habanero: '2026-12-18T13:51:59+01:00',
+  habanero: '2026-12-18T13:59:50+01:00',
 };
 
 /** Kinds of games, to browse the catalog by category. */
