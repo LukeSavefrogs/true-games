@@ -24,14 +24,18 @@ const duel = () =>
     60,
   );
 
-it("counts everyone's games, online and single-player, and keeps favorites apart", async () => {
+it("counts everyone's games, online and on the device, and keeps favorites apart", async () => {
   await duel();
   await db.recordSolo('carla', 'Carla', [
     { id: 'game-0001', gameId: 'snake', level: 'easy', won: false, score: 5, seconds: 60 },
   ]);
+  await db.recordLocal('carla', [
+    { id: 'game-0002', gameId: 'briscola', mode: 'cpu' },
+    { id: 'game-0003', gameId: 'chess', mode: 'local' },
+  ]);
   await db.setFavorite('anna', 'scopa', true);
 
-  const plays = { briscola: 2, snake: 1 };
+  const plays = { briscola: 3, chess: 1, snake: 1 };
   expect(await db.catalogPrefs('anna')).toEqual({ favorites: ['scopa'], plays });
   expect(await db.catalogPrefs('someone-new')).toEqual({ favorites: [], plays });
 
@@ -39,5 +43,5 @@ it("counts everyone's games, online and single-player, and keeps favorites apart
   await duel();
   expect((await db.catalogPrefs('anna')).plays).toEqual(plays);
   vi.useFakeTimers({ toFake: ['Date'], now: Date.now() + 5 * 60_000 });
-  expect((await db.catalogPrefs('anna')).plays).toEqual({ briscola: 4, snake: 1 });
+  expect((await db.catalogPrefs('anna')).plays).toEqual({ briscola: 5, chess: 1, snake: 1 });
 });

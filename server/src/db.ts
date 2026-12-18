@@ -765,15 +765,15 @@ export async function removeFriend(me: string, other: string): Promise<boolean> 
 const PLAYS_TTL_MS = 5 * 60_000;
 let plays: { at: number; counts: Promise<Record<string, number>> } | null = null;
 
-/** Times each game was played by anyone, online or alone (one per player). */
+/** Times each game was played by anyone: online (one per player), alone, or on the device (one per game). */
 async function countPlays(): Promise<Record<string, number>> {
-  const [online, solo] = await Promise.all(
-    [results, soloResults].map((table) =>
+  const tables = await Promise.all(
+    [results, soloResults, localGames].map((table) =>
       db.select({ gameId: table.gameId, n: count() }).from(table).groupBy(table.gameId),
     ),
   );
   const counts: Record<string, number> = {};
-  for (const r of [...online, ...solo]) counts[r.gameId] = (counts[r.gameId] ?? 0) + Number(r.n);
+  for (const r of tables.flat()) counts[r.gameId] = (counts[r.gameId] ?? 0) + Number(r.n);
   return counts;
 }
 
