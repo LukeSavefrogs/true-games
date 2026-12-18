@@ -6745,8 +6745,8 @@ msgid "Rimetti nel mazzo"
 msgstr "Put back in the deck"
 
 #: src/games/habanero/HabaneroTable.tsx
-msgid "Gioca {card}"
-msgstr "Play {card}"
+msgid "Usa carta"
+msgstr "Use card"
 
 #: src/games/habanero/HabaneroTable.tsx
 msgid "Da chi rubi?"

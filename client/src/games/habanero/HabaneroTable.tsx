@@ -715,7 +715,7 @@ export function HabaneroTable({ view: v, name, canAct, you, onMove, tick, autoPa
             <div className="hb-detail-actions">
               {playing && isHabaneroAction(selCard.kind) && selCard.kind !== 'ruba' && (
                 <button type="button" className="btn primary" onClick={() => playSelected()}>
-                  {t`Gioca ${ph({ card: cardName(selCard.kind) })}`}
+                  {t`Usa carta`}
                 </button>
               )}
               {playing &&
