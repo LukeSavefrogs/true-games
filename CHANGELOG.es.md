@@ -8,6 +8,8 @@ El formato se basa en [Keep a Changelog](https://keepachangelog.com/es-ES/1.1.0/
 
 ## [Unreleased]
 
+## [0.10.0] - 2026-12-18
+
 ### Añadido
 
 - **Puzle de bloques** _(nuevo juego)_: un rompecabezas de madera individual. Coloca las piezas donde quieras en el tablero para completar filas y columnas (y recuadros 3×3 en el de 9×9), arrastrándolas o tocándolas.
