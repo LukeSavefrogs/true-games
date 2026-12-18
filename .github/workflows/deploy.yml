@@ -36,21 +36,21 @@ jobs:
     permissions:
       contents: read
 
-  image:
+  image-build:
     if: ${{ !inputs.skip_tests && (github.event_name == 'release' || github.ref == 'refs/heads/main' || startsWith(github.ref, 'refs/tags/')) }}
     uses: ./.github/workflows/docker.yml
     permissions:
       contents: read
 
   render:
-    needs: [tests, image]
+    needs: [tests, image-build]
     # By hand only from main or a tag: never a feature branch to production.
     # Only when every test passed, or when skip_tests skipped them.
     if: >-
       ${{ !cancelled()
         && (github.event_name == 'release' || github.ref == 'refs/heads/main' || startsWith(github.ref, 'refs/tags/'))
-        && (inputs.skip_tests && needs.tests.result == 'skipped' && needs.image.result == 'skipped'
-          || needs.tests.result == 'success' && needs.image.result == 'success') }}
+        && (inputs.skip_tests && needs.tests.result == 'skipped' && needs.image-build.result == 'skipped'
+          || needs.tests.result == 'success' && needs.image-build.result == 'success') }}
     runs-on: ubuntu-latest
     # The hook URL is a secret of this environment, restricted to main and tags.
     environment: production

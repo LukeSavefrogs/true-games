@@ -20,7 +20,7 @@ concurrency:
   cancel-in-progress: ${{ github.event_name == 'pull_request' }}
 
 jobs:
-  image:
+  image-build:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v7
