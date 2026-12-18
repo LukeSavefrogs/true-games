@@ -8,7 +8,7 @@ describe('game names', () => {
   it('match the names shown by the client', () => {
     const source = readFileSync(new URL('./index.ts', import.meta.url), 'utf8');
     const names = Object.fromEntries(
-      [...source.matchAll(/id: '([^']+)',\s*name: msg`([^`]+)`/g)].map((m) => [m[1], m[2]]),
+      [...source.matchAll(/id: '([^']+)',\s*(?:solo: true,\s*)?name: msg`([^`]+)`/g)].map((m) => [m[1], m[2]]),
     );
     for (const [id, name] of Object.entries(GAME_NAMES)) expect(names[id], id).toBe(name);
   });
