@@ -477,21 +477,6 @@ function BlocksGame({ level, record, controls, onFinish, onChange }: GameProps) 
                 </div>
               </div>
             )}
-            {state.over && (
-              <div className="blocks-end">
-                <EndScreen
-                  inline
-                  outcome={newRecord ? 'win' : 'loss'}
-                  title={newRecord ? t`Nuovo record!` : t`Partita finita`}
-                  detail={`${plural(state.score, { one: '# punto', other: '# punti' })} · ${plural(state.lines, { one: '# riga', other: '# righe' })}`}
-                  onRematch={restart}
-                >
-                  <button className="btn" onClick={onChange}>
-                    {t`Cambia difficoltà`}
-                  </button>
-                </EndScreen>
-              </div>
-            )}
           </div>
           <div className="blocks-side">
             <div className="card blocks-next">
@@ -524,6 +509,18 @@ function BlocksGame({ level, record, controls, onFinish, onChange }: GameProps) 
           </>
         )}
       </div>
+      {state.over && (
+        <EndScreen
+          outcome={newRecord ? 'win' : 'loss'}
+          title={newRecord ? t`Nuovo record!` : t`Partita finita`}
+          detail={`${plural(state.score, { one: '# punto', other: '# punti' })} · ${plural(state.lines, { one: '# riga', other: '# righe' })}`}
+          onRematch={restart}
+        >
+          <button className="btn" onClick={onChange}>
+            {t`Cambia difficoltà`}
+          </button>
+        </EndScreen>
+      )}
     </div>
   );
 }
@@ -548,7 +545,7 @@ function useSwipe(act: (a: Action) => boolean, on: boolean) {
   const cell = (e: ReactPointerEvent) => (e.currentTarget as HTMLElement).getBoundingClientRect().width / 10;
   return {
     onPointerDown: (e: ReactPointerEvent) => {
-      if (!e.isPrimary || (e.target as HTMLElement).closest('button, .blocks-end, .blocks-pause')) return;
+      if (!e.isPrimary || (e.target as HTMLElement).closest('button, .blocks-pause')) return;
       start.current = { x: e.clientX, y: e.clientY, t: performance.now(), dx: 0, dy: 0, moved: false, id: e.pointerId };
       (e.currentTarget as HTMLElement).setPointerCapture(e.pointerId);
     },

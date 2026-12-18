@@ -4362,37 +4362,6 @@ msgid "Riprendi"
 msgstr "Resume"
 
 #: src/games/blocks/BlocksLocal.tsx
-#: src/games/burraco/BurracoTable.tsx
-#: src/games/fivedice/FiveDiceTable.tsx
-#: src/games/mole/LocalMole.tsx
-#: src/games/rubamazzo/RubamazzoTable.tsx
-#: src/games/snake/SnakeLocal.tsx
-#: src/games/solitaire/SolitaireSolo.tsx
-#: src/games/sudoku/SudokuLocal.tsx
-msgid "Partita finita"
-msgstr "Game over"
-
-#. placeholder {0}: p.score
-#. placeholder {0}: state.score
-#. placeholder {0}: v.scores[keys[0]]
-#: src/games/blocks/BlocksLocal.tsx
-#: src/games/burraco/BurracoTable.tsx
-#: src/games/solitaire/SolitaireTable.tsx
-msgid "{0, plural, one {# punto} other {# punti}}"
-msgstr "{0, plural, one {# point} other {# points}}"
-
-#. placeholder {0}: state.lines
-#: src/games/blocks/BlocksLocal.tsx
-msgid "{0, plural, one {# riga} other {# righe}}"
-msgstr "{0, plural, one {# line} other {# lines}}"
-
-#: src/games/blocks/BlocksLocal.tsx
-#: src/games/mole/LocalDuel.tsx
-#: src/games/sudoku/SudokuLocal.tsx
-msgid "Cambia difficoltà"
-msgstr "Change difficulty"
-
-#: src/games/blocks/BlocksLocal.tsx
 msgid "Prossimo"
 msgstr "Next"
 
@@ -4430,6 +4399,37 @@ msgstr "Tap to rotate, drag to move, swipe down quickly to drop"
 #: src/games/blocks/BlocksLocal.tsx
 msgid "Frecce per spostare e ruotare, barra spaziatrice per far cadere, P per la pausa"
 msgstr "Arrows to move and rotate, space bar to drop, P to pause"
+
+#: src/games/blocks/BlocksLocal.tsx
+#: src/games/burraco/BurracoTable.tsx
+#: src/games/fivedice/FiveDiceTable.tsx
+#: src/games/mole/LocalMole.tsx
+#: src/games/rubamazzo/RubamazzoTable.tsx
+#: src/games/snake/SnakeLocal.tsx
+#: src/games/solitaire/SolitaireSolo.tsx
+#: src/games/sudoku/SudokuLocal.tsx
+msgid "Partita finita"
+msgstr "Game over"
+
+#. placeholder {0}: p.score
+#. placeholder {0}: state.score
+#. placeholder {0}: v.scores[keys[0]]
+#: src/games/blocks/BlocksLocal.tsx
+#: src/games/burraco/BurracoTable.tsx
+#: src/games/solitaire/SolitaireTable.tsx
+msgid "{0, plural, one {# punto} other {# punti}}"
+msgstr "{0, plural, one {# point} other {# points}}"
+
+#. placeholder {0}: state.lines
+#: src/games/blocks/BlocksLocal.tsx
+msgid "{0, plural, one {# riga} other {# righe}}"
+msgstr "{0, plural, one {# line} other {# lines}}"
+
+#: src/games/blocks/BlocksLocal.tsx
+#: src/games/mole/LocalDuel.tsx
+#: src/games/sudoku/SudokuLocal.tsx
+msgid "Cambia difficoltà"
+msgstr "Change difficulty"
 
 #: src/games/blocks/BlocksRules.tsx
 msgid "Incastrare i blocchi che cadono dall'alto per riempire righe intere: ogni riga piena sparisce e dà punti. Fai più punti che puoi prima che la pila arrivi in cima."
