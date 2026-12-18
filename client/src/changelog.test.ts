@@ -49,6 +49,11 @@ describe('LocalizedChangelogParser', () => {
     ]);
   });
 
+  it('keeps "#1" as written', () => {
+    const text = '# Changelog\n\n## [0.1.0] - 2026-12-13\n\n### Added\n\n- The #1 player.';
+    expect(parseChangelog(text)[0]!.sections[0]!.items).toEqual(['The #1 player.']);
+  });
+
   it('leaves out releases without items', () => {
     expect(
       parseChangelog('# Changelog\n\n## [Unreleased]\n\n## [0.1.0] - 2026-12-13\n\n### Added\n\n- X'),

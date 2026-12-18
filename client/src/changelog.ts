@@ -88,12 +88,15 @@ export class LocalizedChangelogParser {
           .filter(([, changes]) => changes.length)
           .map(([type, changes]) => ({
             title: this.headings[type as ChangeType],
-            items: changes.map((c) => (c.description ? `${c.title}\n\n${c.description}` : c.title)),
+            items: changes.map((c) => plainIssues(c.description ? `${c.title}\n\n${c.description}` : c.title)),
           })),
       }))
       .filter((release) => release.sections.length);
   }
 }
+
+/** keep-a-changelog turns "#1" into the issue link "[#1]": players read it as plain text. */
+const plainIssues = (text: string) => text.replace(/\[#(\d+)\](?!\()/g, '#$1');
 
 /** Changelog in a language, newest release first. */
 export const loadChangelog = async (lang: Lang) =>
