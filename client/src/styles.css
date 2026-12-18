@@ -135,6 +135,10 @@ input:focus {
 .password-input button:hover {
   color: var(--text);
 }
+/* Hides game secrets without type=password, which password managers grab */
+input.masked {
+  -webkit-text-security: disc;
+}
 
 .app {
   max-width: 640px;

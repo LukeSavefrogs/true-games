@@ -9,6 +9,12 @@ y este proyecto sigue el [Versionado Semántico](https://semver.org/lang/es/spec
 
 ## [Unreleased]
 
+### Corregido
+
+- **Ahorcado**: la palabra secreta ya no hace aparecer las contraseñas
+  guardadas del navegador ni la oferta de guardarla del gestor de
+  contraseñas.
+
 ## [0.8.2] - 2026-12-18
 
 ### Corregido
