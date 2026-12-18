@@ -6749,12 +6749,12 @@ msgid "Usa carta"
 msgstr "Use card"
 
 #: src/games/habanero/HabaneroTable.tsx
-msgid "Da chi rubi?"
-msgstr "Who do you steal from?"
-
-#: src/games/habanero/HabaneroTable.tsx
 msgid "Nessun avversario ha carte da rubare"
 msgstr "No opponent has cards to steal"
+
+#: src/games/habanero/HabaneroTable.tsx
+msgid "Da chi rubi?"
+msgstr "Who do you steal from?"
 
 #: src/games/habanero/HabaneroTable.tsx
 msgid "Si gioca quando un avversario gioca una carta, anche fuori dal tuo turno"
