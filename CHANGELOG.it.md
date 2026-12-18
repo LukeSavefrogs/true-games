@@ -9,6 +9,11 @@ e questo progetto segue il [Versionamento Semantico](https://semver.org/lang/it/
 
 ## [Unreleased]
 
+### Corretto
+
+- **Aggiornamenti**: ricaricando la pagina dopo un aggiornamento si apre
+  la nuova versione del sito, invece di restare su quella vecchia.
+
 ## [0.8.1] - 2026-12-18
 
 ### Aggiunto

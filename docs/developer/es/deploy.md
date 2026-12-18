@@ -78,4 +78,4 @@ Sin él, el workflow solo borra los deployments. El token caduca: renuévalo cua
 
 ## Actualizaciones de la app
 
-La app instalada busca una versión nueva cada hora y cuando vuelve a la pantalla. Se actualiza sola, pero nunca durante una partida ni mientras el jugador escribe.
+La app instalada busca una versión nueva cada hora y cuando vuelve a la pantalla. Se actualiza sola, pero nunca durante una partida ni mientras el jugador escribe. Una versión nueva encontrada justo al abrir la página se instala enseguida, así que basta con recargar para tenerla.
