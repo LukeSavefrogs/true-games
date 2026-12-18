@@ -9,6 +9,7 @@ import { drizzle as drizzlePg } from 'drizzle-orm/node-postgres';
 import { migrate as migratePg } from 'drizzle-orm/node-postgres/migrator';
 import pg from 'pg';
 import {
+  ADDED_AT,
   dayOf,
   evaluateMissions,
   fitSoloBudget,
@@ -33,13 +34,14 @@ import {
   type Progress,
   type PushKind,
   type RecordRow,
+  type SoloGameId,
   type SoloResultGameId,
   type StatLine,
   type UserCard,
   type UserHit,
 } from '@veroplay/shared';
 import { isPreview } from './env';
-import { newReleases } from './releases';
+import { newGames, newReleases } from './releases';
 import * as pgSchema from './schema/pg';
 import * as sqliteSchema from './schema/sqlite';
 
@@ -111,6 +113,7 @@ const {
   missionRewards,
   roomSnapshots,
   gameReleases,
+  gameAnnouncements,
   passwordResets,
   emailVerifications,
   pushSubscriptions,
@@ -150,6 +153,28 @@ async function trackReleases() {
   // Read back what was stored: another server starting now may have won the insert.
   const stored = fresh.length > 0 ? await db.select().from(gameReleases) : saved;
   liveAt = { ...ONLINE_ADDED_AT, ...Object.fromEntries(stored.map((r) => [r.gameId, r.liveAt])) };
+}
+
+/**
+ * Records the games not announced yet and returns the ones to announce now,
+ * oldest first: only those this server recorded, since another server
+ * starting now may record them first.
+ */
+export async function newGamesToAnnounce(): Promise<(GameId | SoloGameId)[]> {
+  const saved = await db.select({ gameId: gameAnnouncements.gameId }).from(gameAnnouncements);
+  const { record, announce } = newGames(
+    saved.map((r) => r.gameId),
+    ADDED_AT,
+  );
+  if (record.length === 0) return [];
+  const announcedAt = new Date().toISOString();
+  const inserted = await db
+    .insert(gameAnnouncements)
+    .values(record.map((gameId) => ({ gameId, announcedAt })))
+    .onConflictDoNothing()
+    .returning({ gameId: gameAnnouncements.gameId });
+  const mine = new Set(inserted.map((r) => r.gameId));
+  return announce.filter((g) => mine.has(g)) as (GameId | SoloGameId)[];
 }
 
 // Portable sums: in PostgreSQL SUM returns bigint, which arrives as a string.
@@ -1069,6 +1094,15 @@ export async function notifiable(ids: readonly string[], kind: PushKind): Promis
     .innerJoin(users, eq(users.id, pushSubscriptions.userId))
     .where(inArray(pushSubscriptions.userId, [...ids]));
   return new Set(rows.filter((r) => !parseOff(r.pushOff).includes(kind)).map((r) => r.userId));
+}
+
+/** Every account that gets this kind of notification on at least one device. */
+export async function pushAudience(kind: PushKind): Promise<string[]> {
+  const rows = await db
+    .selectDistinct({ userId: pushSubscriptions.userId, pushOff: users.pushOff })
+    .from(pushSubscriptions)
+    .innerJoin(users, eq(users.id, pushSubscriptions.userId));
+  return rows.filter((r) => !parseOff(r.pushOff).includes(kind)).map((r) => r.userId);
 }
 
 /** True if this device (endpoint) gets this account's notifications. */

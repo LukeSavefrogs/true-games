@@ -23,7 +23,7 @@ process.env.DATABASE_URL = `file:${join(dir, 'test.db')}`;
 // Like docker-compose: an http site must not stop the server (push subjects are https: or mailto:).
 process.env.MAIL_APP_URL = 'http://localhost:5173';
 const db = await import('./db');
-const { notify, pushEndpoint, pushMessage } = await import('./push');
+const { announceNewGames, notify, pushEndpoint, pushMessage } = await import('./push');
 
 const keys = { p256dh: 'key', auth: 'secret' };
 
@@ -62,6 +62,19 @@ describe('push notifications', () => {
     expect((await pushMessage({ kind: 'friend-request', name: 'Anna' }, 'es')).body).toBe(
       'Anna quiere añadirte a sus amigos',
     );
+  });
+
+  it('names the new games, in the player language', async () => {
+    expect(await pushMessage({ kind: 'new-game', games: ['blocks'] }, 'en')).toEqual({
+      title: 'New game on TRUESAVE',
+      body: 'You can now play Block Rain',
+      url: '/game/blocks',
+      tag: 'new-game',
+    });
+    expect(await pushMessage({ kind: 'new-game', games: ['fifteen', 'blocks'] }, 'es')).toMatchObject({
+      body: 'Ahora puedes jugar a Rompecabezas del 15 y Lluvia de bloques',
+      url: '/games',
+    });
   });
 
   it('reaches every device of the account and drops the expired ones', async () => {
@@ -131,5 +144,15 @@ describe('push notifications', () => {
       });
     }
     expect((await db.pushTargets('bruno', 'invite')).targets).toHaveLength(db.MAX_PUSH_DEVICES);
+  });
+
+  it('announces the new games once, to whoever keeps them on', async () => {
+    await db.setPushKind('bruno', 'new-game', false);
+    sent.length = 0;
+    // First run: only the games added after the last release (Block Rain).
+    expect(await announceNewGames()).toBe(1);
+    expect(sent.map((s) => s.endpoint)).toEqual(['https://fcm.googleapis.com/fcm/send/tablet']);
+    expect(JSON.parse(sent[0].payload)).toMatchObject({ body: 'You can now play Block Rain', url: '/game/blocks' });
+    expect(await announceNewGames()).toBe(0);
   });
 });

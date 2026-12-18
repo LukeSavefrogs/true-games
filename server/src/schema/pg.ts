@@ -203,6 +203,15 @@ export const gameReleases = pgTable('game_releases', {
 });
 
 /**
+ * Games already announced to the players with a push notification: a game
+ * missing here at start is new in this release (see `announceNewGames`).
+ */
+export const gameAnnouncements = pgTable('game_announcements', {
+  gameId: text('game_id').primaryKey(),
+  announcedAt: text('announced_at').notNull(),
+});
+
+/**
  * Devices that receive push notifications for an account: the browser's push
  * subscription (its address and encryption keys), see src/push.ts.
  */
