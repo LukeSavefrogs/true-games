@@ -695,41 +695,49 @@ export function HabaneroTable({ view: v, name, canAct, you, onMove, tick, autoPa
       )}
 
       {selCard && mine && (
-        <div className="hb-detail">
-          <CardFace kind={selCard.kind} className="hb-big" />
-          <div className="hb-detail-actions">
-            {playing && isHabaneroAction(selCard.kind) && selCard.kind !== 'ruba' && (
-              <button type="button" className="btn primary" onClick={() => playSelected()}>
-                {t`Gioca ${ph({ card: cardName(selCard.kind) })}`}
+        // Over the table, so nothing below moves; a tap outside closes it.
+        <div className="hb-detail-layer" onClick={() => setSelected(null)}>
+          <div
+            className="hb-detail"
+            role="dialog"
+            aria-label={cardName(selCard.kind)}
+            onClick={(e) => e.stopPropagation()}
+          >
+            <CardFace kind={selCard.kind} className="hb-big" />
+            <div className="hb-detail-actions">
+              {playing && isHabaneroAction(selCard.kind) && selCard.kind !== 'ruba' && (
+                <button type="button" className="btn primary" onClick={() => playSelected()}>
+                  {t`Gioca ${ph({ card: cardName(selCard.kind) })}`}
+                </button>
+              )}
+              {playing &&
+                selCard.kind === 'ruba' &&
+                (targets.length ? (
+                  <>
+                    <span className="hint">{t`Da chi rubi?`}</span>
+                    {targets.map((i) => (
+                      <button
+                        key={i}
+                        type="button"
+                        className="btn primary"
+                        style={{ ['--seat' as string]: seatColor(i) }}
+                        onClick={() => playSelected(i)}
+                      >
+                        {name(v.players[i])}
+                      </button>
+                    ))}
+                  </>
+                ) : (
+                  <span className="hint">{t`Nessun avversario ha carte da rubare`}</span>
+                ))}
+              {selCard.kind === 'sputa' && !canSputa && (
+                <span className="hint">{t`Si gioca quando un avversario gioca una carta, anche fuori dal tuo turno`}</span>
+              )}
+              {selCard.kind === 'latte' && <span className="hint">{t`Si usa da sola se peschi un Habanero`}</span>}
+              <button type="button" className="btn" onClick={() => setSelected(null)}>
+                {t`Chiudi`}
               </button>
-            )}
-            {playing &&
-              selCard.kind === 'ruba' &&
-              (targets.length ? (
-                <>
-                  <span className="hint">{t`Da chi rubi?`}</span>
-                  {targets.map((i) => (
-                    <button
-                      key={i}
-                      type="button"
-                      className="btn primary"
-                      style={{ ['--seat' as string]: seatColor(i) }}
-                      onClick={() => playSelected(i)}
-                    >
-                      {name(v.players[i])}
-                    </button>
-                  ))}
-                </>
-              ) : (
-                <span className="hint">{t`Nessun avversario ha carte da rubare`}</span>
-              ))}
-            {selCard.kind === 'sputa' && !canSputa && (
-              <span className="hint">{t`Si gioca quando un avversario gioca una carta, anche fuori dal tuo turno`}</span>
-            )}
-            {selCard.kind === 'latte' && <span className="hint">{t`Si usa da sola se peschi un Habanero`}</span>}
-            <button type="button" className="btn" onClick={() => setSelected(null)}>
-              {t`Chiudi`}
-            </button>
+            </div>
           </div>
         </div>
       )}
