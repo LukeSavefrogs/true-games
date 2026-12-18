@@ -9,7 +9,7 @@
    - las reglas en `Rules`, con las tres secciones de `RulesSections` (Objetivo, Cómo se juega, Cómo se gana).
 4. **Misiones**: añade el juego a `GAME_PACE` en `shared/src/missions.ts` (una prueba lo comprueba).
 5. **Textos y sonidos**: ver [Traducciones](translations.md) y [Sonidos](sounds.md).
-6. **Fecha de alta**: pon `ADDED_AT` en `shared/src/registry.ts` a la hora del merge, en un último commit justo antes del merge. El orden "Más recientes" prefiere la fecha de git y usa `ADDED_AT` solo cuando falta el historial.
+6. **Fecha de alta**: pon `ADDED_AT` en `shared/src/registry.ts` a la hora del merge, en un último commit justo antes del merge. El orden "Más recientes" prefiere la fecha de git y usa `ADDED_AT` solo cuando falta el historial. Cuando sale la release con el juego, quien tiene las notificaciones activadas recibe una notificación que lo anuncia, sin más pasos: el servidor anuncia cada juego de `ADDED_AT` que aún no ha anunciado.
 
 Copia un juego existente parecido al tuyo. Línea 4 (`forza4`) es un buen ejemplo pequeño.
 

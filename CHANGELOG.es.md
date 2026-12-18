@@ -11,6 +11,7 @@ El formato se basa en [Keep a Changelog](https://keepachangelog.com/es-ES/1.1.0/
 ### Añadido
 
 - **Lluvia de bloques**: un nuevo juego individual. Encaja los bloques que caen para llenar líneas enteras, con tres dificultades, controles por deslizamiento o botones, récords y misiones propias.
+- **Notificaciones**: cuando una nueva versión trae juegos nuevos, quien tiene las notificaciones activadas recibe una notificación que los anuncia. Se puede desactivar en **Nuevos juegos** en el perfil.
 
 ### Corregido
 

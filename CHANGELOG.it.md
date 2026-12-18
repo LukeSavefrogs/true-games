@@ -11,6 +11,7 @@ Il formato si basa su [Keep a Changelog](https://keepachangelog.com/it-IT/1.1.0/
 ### Aggiunto
 
 - **Pioggia di blocchi**: un nuovo gioco in singolo. Incastra i blocchi che cadono per riempire righe intere, con tre difficoltà, comandi a swipe o a tasti, record e missioni dedicate.
+- **Notifiche**: quando una nuova versione porta nuovi giochi, chi ha le notifiche attive riceve una notifica che li annuncia. Si può disattivare da **Nuovi giochi** nel profilo.
 
 ### Corretto
 
