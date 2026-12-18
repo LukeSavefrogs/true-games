@@ -14,7 +14,7 @@ import {
   usePushStatus,
 } from '../net/push';
 
-/** Notifications section of the profile: invites and friend requests on this device, even with the app closed. */
+/** Notifications section of the profile: invites, friend requests and new games on this device, even with the app closed. */
 export function PushSection() {
   const status = usePushStatus();
   const off = usePushKindsOff();
@@ -22,6 +22,7 @@ export function PushSection() {
     ['invite', t`Inviti a giocare`],
     ['friend-request', t`Richieste di amicizia`],
     ['friend-accepted', t`Richieste accettate`],
+    ['new-game', t`Nuovi giochi`],
   ];
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState<string | null>(null);
@@ -60,7 +61,7 @@ export function PushSection() {
             <Bell size={18} /> {t`Notifiche su questo dispositivo`}
           </span>
           <small className="muted">
-            {t`Inviti a giocare e richieste di amicizia, anche con l'app chiusa. Gli amici possono invitarti anche quando sei offline.`}
+            {t`Inviti a giocare, richieste di amicizia e nuovi giochi, anche con l'app chiusa. Gli amici possono invitarti anche quando sei offline.`}
           </small>
         </span>
       </label>

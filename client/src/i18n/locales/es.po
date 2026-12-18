@@ -465,6 +465,21 @@ msgid "Invito a giocare"
 msgstr "Invitación a jugar"
 
 #. js-lingui-explicit-id
+#: ../server/src/push.ts
+msgid "Nuovo gioco su TRUESAVE"
+msgstr "Nuevo juego en TRUESAVE"
+
+#. js-lingui-explicit-id
+#: ../server/src/push.ts
+msgid "Nuovi giochi su TRUESAVE"
+msgstr "Nuevos juegos en TRUESAVE"
+
+#. js-lingui-explicit-id
+#: ../server/src/push.ts
+msgid "Ora puoi giocare a {games}"
+msgstr "Ahora puedes jugar a {games}"
+
+#. js-lingui-explicit-id
 #: ../server/src/schemas.ts
 msgid "Il nome utente deve avere 3-20 caratteri tra lettere, numeri e _"
 msgstr "El nombre de usuario debe tener 3-20 caracteres entre letras, números y _"
@@ -3012,6 +3027,10 @@ msgid "Richieste accettate"
 msgstr "Solicitudes aceptadas"
 
 #: src/components/PushSettings.tsx
+msgid "Nuovi giochi"
+msgstr "Nuevos juegos"
+
+#: src/components/PushSettings.tsx
 msgid "Su iPhone e iPad aggiungi prima TRUESAVE alla schermata Home, poi attivale dall'app."
 msgstr "En iPhone y iPad, primero añade TRUESAVE a la pantalla de inicio y luego actívalas desde la app."
 
@@ -3036,8 +3055,8 @@ msgid "Notifiche su questo dispositivo"
 msgstr "Notificaciones en este dispositivo"
 
 #: src/components/PushSettings.tsx
-msgid "Inviti a giocare e richieste di amicizia, anche con l'app chiusa. Gli amici possono invitarti anche quando sei offline."
-msgstr "Invitaciones a jugar y solicitudes de amistad, incluso con la app cerrada. Tus amigos pueden invitarte aunque estés desconectado."
+msgid "Inviti a giocare, richieste di amicizia e nuovi giochi, anche con l'app chiusa. Gli amici possono invitarti anche quando sei offline."
+msgstr "Invitaciones a jugar, solicitudes de amistad y nuevos juegos, incluso con la app cerrada. Tus amigos pueden invitarte aunque estés desconectado."
 
 #: src/components/PushSettings.tsx
 msgid "Cosa ricevere"
