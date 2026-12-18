@@ -6,6 +6,7 @@ import {
   SNAKE_SPEEDS,
   SNAKE_TURN_GRACE,
   snakeCanTurn,
+  snakeElapse,
   snakeRetakeStep,
   snakeRows,
   snakeSetup,
@@ -23,7 +24,14 @@ import { MuteButton } from '../../components/AudioSettings';
 import { EndScreen } from '../../components/EndScreen';
 import { listNames, tr } from '../../i18n';
 import { reportSolo } from '../../net/solo';
-import { addSnakeGame, newlyDone, parseSnakeStats, unlockedSkins, type SnakeStats } from './missions';
+import {
+  addSnakeGame,
+  newlyDone,
+  parseSnakeStats,
+  unlockedSkins,
+  type SnakeGameResult,
+  type SnakeStats,
+} from './missions';
 import { FRUIT_ICONS, SnakeBoard } from './SnakeBoard';
 import { SnakeCollection } from './SnakeCollection';
 import { DEFAULT_SNAKE_SKIN, findSnakeSkin, SNAKE_SKINS, type SnakeSkinId } from './skins';
@@ -99,7 +107,7 @@ export function SnakeLocal() {
   };
 
   /** Saves a finished game; returns the skins it unlocked. */
-  const finish = (game: { speed: SnakeSpeed; eaten: number; seconds: number }) => {
+  const finish = (game: SnakeGameResult) => {
     const before = readStats();
     const after = addSnakeGame(before, game);
     localStorage.setItem(STATS_KEY, JSON.stringify(after));
@@ -180,7 +188,7 @@ interface GameProps {
   skin: SnakeSkinId;
   onControls: (c: Controls) => void;
   /** Saves a finished game for the missions; returns the skins it unlocked. */
-  onFinish: (game: { speed: SnakeSpeed; eaten: number; seconds: number }) => SnakeSkinId[];
+  onFinish: (game: SnakeGameResult) => SnakeSkinId[];
   onChange: () => void;
 }
 
@@ -257,7 +265,7 @@ function SnakeGame({ speed, record: initialRecord, controls, skin, onControls, o
         const again = snakeRetakeStep(step.before, s, dir);
         if (again) {
           lastStep.current = null;
-          landRef.current(s.eaten, again);
+          landRef.current(step.before, again);
           return;
         }
       } else if (dir !== s.dir && snakeCanTurn(s.dir, dir)) {
@@ -290,12 +298,14 @@ function SnakeGame({ speed, record: initialRecord, controls, skin, onControls, o
   stepMsRef.current = stepMs;
 
   /** Shows a new state after a step, with its sounds and, if over, the end of the game. */
-  const land = (eatenBefore: number, next: SnakeState) => {
+  const land = (before: SnakeState, next: SnakeState) => {
     show(next);
     if (next.over) {
       const seconds = Math.round(played.current / 1000);
       reportSolo({ gameId: 'snake', level: speed, won: false, score: next.eaten, seconds });
-      setNewSkins(finishRef.current({ speed, eaten: next.eaten, seconds }));
+      setNewSkins(
+        finishRef.current({ speed, eaten: next.eaten, seconds, potions: next.potions, crossings: next.crossings }),
+      );
       if (next.eaten > recordRef.current) {
         recordRef.current = next.eaten;
         setRecord(next.eaten);
@@ -303,8 +313,10 @@ function SnakeGame({ speed, record: initialRecord, controls, skin, onControls, o
       }
       // Then the end screen plays its jingle (a fanfare for a new record).
       playSound('crash');
-    } else if (next.eaten > eatenBefore) {
+    } else if (next.eaten > before.eaten) {
       playSound('eat');
+    } else if (next.potions > before.potions) {
+      playSound('gulp');
     }
   };
   const landRef = useRef(land);
@@ -315,12 +327,12 @@ function SnakeGame({ speed, record: initialRecord, controls, skin, onControls, o
   /** Makes a step now, towards `dir`, after `ms` of play; the next one comes a whole step later. */
   const stepNow = (dir: SnakeDir | undefined, ms: number) => {
     clearTimeout(clock.current);
-    const before = current.current;
-    if (before.over) return;
+    if (current.current.over) return;
+    const before = snakeElapse(current.current, ms);
     lastStep.current = { before, at: performance.now() };
     played.current += ms;
     const next = snakeStep(before, dir);
-    land(before.eaten, next);
+    land(before, next);
     if (!next.over) clock.current = setTimeout(() => tickRef.current(), snakeStepMs(speed, next.eaten));
   };
   const stepNowRef = useRef(stepNow);

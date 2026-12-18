@@ -15,13 +15,28 @@ export interface SnakeStats {
   best: Record<SnakeSpeed, number>;
   /** Longest game, in seconds of play. */
   longest: number;
+  /** Most shield potions taken in one game. */
+  potions: number;
+  /** Most times the shield let the snake through its own body in one game. */
+  crossings: number;
+}
+
+/** What a finished game adds to the stats. */
+export interface SnakeGameResult {
+  speed: SnakeSpeed;
+  eaten: number;
+  seconds: number;
+  potions: number;
+  crossings: number;
 }
 
 export type SnakeGoal =
   | { kind: 'games'; count: number }
   | { kind: 'fruits'; count: number }
   | { kind: 'best'; count: number; speed?: SnakeSpeed }
-  | { kind: 'survive'; seconds: number };
+  | { kind: 'survive'; seconds: number }
+  | { kind: 'potions'; count: number }
+  | { kind: 'cross' };
 
 export interface SnakeMission {
   id: string;
@@ -35,10 +50,13 @@ export const SNAKE_MISSIONS: readonly SnakeMission[] = [
   { id: 'fruits-100', goal: { kind: 'fruits', count: 100 }, skin: 'ocean' },
   { id: 'best-25', goal: { kind: 'best', count: 25 }, skin: 'lavender' },
   { id: 'survive-120', goal: { kind: 'survive', seconds: 120 }, skin: 'bee' },
+  { id: 'potion-1', goal: { kind: 'potions', count: 1 }, skin: 'berry' },
+  { id: 'cross-1', goal: { kind: 'cross' }, skin: 'candy' },
   { id: 'best-50', goal: { kind: 'best', count: 50 }, skin: 'tiger' },
   { id: 'fruits-500', goal: { kind: 'fruits', count: 500 }, skin: 'night' },
   { id: 'hard-30', goal: { kind: 'best', count: 30, speed: 'hard' }, skin: 'dragon' },
   { id: 'games-50', goal: { kind: 'games', count: 50 }, skin: 'ghost' },
+  { id: 'potions-3', goal: { kind: 'potions', count: 3 }, skin: 'amethyst' },
   { id: 'best-100', goal: { kind: 'best', count: 100 }, skin: 'rainbow' },
   { id: 'fruits-2000', goal: { kind: 'fruits', count: 2000 }, skin: 'gold' },
 ];
@@ -48,18 +66,19 @@ export const emptySnakeStats = (): SnakeStats => ({
   fruits: 0,
   best: { classic: 0, easy: 0, medium: 0, hard: 0 },
   longest: 0,
+  potions: 0,
+  crossings: 0,
 });
 
 /** The stats after a finished game. */
-export function addSnakeGame(
-  stats: SnakeStats,
-  game: { speed: SnakeSpeed; eaten: number; seconds: number },
-): SnakeStats {
+export function addSnakeGame(stats: SnakeStats, game: SnakeGameResult): SnakeStats {
   return {
     games: stats.games + 1,
     fruits: stats.fruits + game.eaten,
     best: { ...stats.best, [game.speed]: Math.max(stats.best[game.speed], game.eaten) },
     longest: Math.max(stats.longest, game.seconds),
+    potions: Math.max(stats.potions, game.potions),
+    crossings: Math.max(stats.crossings, game.crossings),
   };
 }
 
@@ -80,6 +99,12 @@ export function snakeProgress(stats: SnakeStats, goal: SnakeGoal): { value: numb
       break;
     case 'survive':
       [value, target] = [stats.longest, goal.seconds];
+      break;
+    case 'potions':
+      [value, target] = [stats.potions, goal.count];
+      break;
+    case 'cross':
+      [value, target] = [stats.crossings, 1];
       break;
   }
   return { value: Math.min(value, target), target, done: value >= target };
@@ -113,5 +138,7 @@ export function parseSnakeStats(raw: string | null): SnakeStats {
     fruits: num(saved.fruits),
     best: Object.fromEntries(SNAKE_SPEEDS.map((s) => [s, num(best[s])])) as Record<SnakeSpeed, number>,
     longest: num(saved.longest),
+    potions: num(saved.potions),
+    crossings: num(saved.crossings),
   };
 }

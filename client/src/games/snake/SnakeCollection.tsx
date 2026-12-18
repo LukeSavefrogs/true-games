@@ -33,6 +33,15 @@ export function snakeGoalText(goal: SnakeGoal): string {
         : plural(goal.count, { one: 'Mangia # frutto in una partita', other: 'Mangia # frutti in una partita' });
     case 'survive':
       return t`Resisti ${formatMinutes(Math.round(goal.seconds / 60))} in una partita`;
+    case 'potions':
+      return goal.count === 1
+        ? t`Raccogli la tua prima Pozione Scudo`
+        : plural(goal.count, {
+            one: 'Raccogli # Pozione Scudo in una partita',
+            other: 'Raccogli # Pozioni Scudo in una partita',
+          });
+    case 'cross':
+      return t`Attraversa il tuo corpo grazie allo scudo`;
   }
 }
 
@@ -57,6 +66,10 @@ const SAMPLE: SnakeState = {
   dir: 'right',
   fruits: [{ x: 3, y: 0, kind: 'strawberry' }],
   eaten: 0,
+  potion: null,
+  shieldMs: 0,
+  potions: 0,
+  crossings: 0,
   over: false,
 };
 
