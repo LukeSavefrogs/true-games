@@ -39,7 +39,7 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 
 ### Added
 
-- **Catch the Mole**: a new arcade game where you tap the moles, not the bunny. Alone (60 seconds or **Three lives**) or 1 vs 1, online or on the same device.
+- **Catch the Mole** (new game): an arcade game where you tap the moles, not the bunny. Alone (60 seconds or **Three lives**) or 1 vs 1, online or on the same device.
 - **Catalog**: games are grouped into categories, a game also in several, shown on its page; the **Filters** panel by the search picks several player counts and categories.
 
 ### Changed
@@ -63,7 +63,7 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 
 ### Added
 
-- **5 Dice**: new dice game for 2–4 players, online or against the CPU: three rolls a turn, lock the dice you want to keep and fill the 13 boxes of the score sheet.
+- **5 Dice** (new game): dice game for 2–4 players, online or against the CPU: three rolls a turn, lock the dice you want to keep and fill the 13 boxes of the score sheet.
 - **Notifications**: turn them on in the profile to get game invitations and friend requests even with the app closed, and choose which ones you want. Friends can then invite you even when you're offline.
 - **Games on this device**: reloading the page no longer loses a game against the CPU or with friends on the same screen: it goes on where you left it.
 
@@ -85,7 +85,7 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 
 ### Added
 
-- **Burraco**: Italian rules for 2, 3 or 4 players (1 vs 1, alone or in pairs), online or against the CPU, to 1005, 1505 or 2005 points, with automatic scores and cards you drag to meld, add or discard.
+- **Burraco** (new game): Italian rules for 2, 3 or 4 players (1 vs 1, alone or in pairs), online or against the CPU, to 1005, 1505 or 2005 points, with automatic scores and cards you drag to meld, add or discard.
 - **Game catalog**: search games by title (even with a few typos) and filter them by number of players (1 for single-player games, up to 6).
 - **Hangman**: choose the on-screen keyboard, in alphabetical order or QWERTY like a computer keyboard; the choice is remembered.
 
@@ -105,7 +105,7 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 
 ### Added
 
-- **15 Puzzle**: a new single-player sliding puzzle. Tap, drag or swipe the tiles (or use the arrow keys) to put them back in order from 1 to 15; every shuffle can be solved.
+- **15 Puzzle** (new game): a single-player sliding puzzle. Tap, drag or swipe the tiles (or use the arrow keys) to put them back in order from 1 to 15; every shuffle can be solved.
 
 ## [0.4.1] - 2026-12-15
 
@@ -123,13 +123,13 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 
 ### Added
 
-- **Chess**: online, on one device or against the CPU (three levels, no points), with the full rules, Bullet, Blitz or Rapid clocks and optional hints for the legal moves.
-- **Game of the Goose**: 2 to 4 players online or on one device, or 1 vs 1 against the CPU, racing to square 63 past geese, ladders, the well, the prison and the skeleton.
-- **Sudoku 1 vs 1 online**: two players fill the same grid at the same time, each cell goes to whoever finds it first and whoever finds more wins; 5 mistakes each, and the game earns points like every online one.
+- **Chess** (new game): online, on one device or against the CPU (three levels, no points), with the full rules, Bullet, Blitz or Rapid clocks and optional hints for the legal moves.
+- **Game of the Goose** (new game): 2 to 4 players online or on one device, or 1 vs 1 against the CPU, racing to square 63 past geese, ladders, the well, the prison and the skeleton.
+- **Sudoku 1 vs 1 online** (new mode): two players fill the same grid at the same time, each cell goes to whoever finds it first and whoever finds more wins; 5 mistakes each, and the game earns points like every online one.
 - **Password recovery**: **Forgot your password?** on the login page emails a link, valid for 30 minutes, to choose a new password.
 - **Email confirmation**: a welcome email at registration with a link to confirm the address; the profile shows whether it's confirmed.
 - **Scopa**: choose the game length before playing: first to 11 points (as before), a single hand (equal points end in a draw) or best of 3 (the first to win 2 hands; a tied hand doesn't count).
-- **2048**: a new single-player puzzle, with swipe, arrow or WASD controls, undo and a guided tutorial.
+- **2048** (new game): a single-player puzzle, with swipe, arrow or WASD controls, undo and a guided tutorial.
 - **Records by difficulty**: a new Record tab in the leaderboard ranks the best results of Snake, Sudoku, Solitaire and 2048, one ranking per level, among all players or just friends.
 
 ### Changed
@@ -144,16 +144,16 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 
 ### Added
 
-- **Dominoes**: 2 or 4 players, alone or in pairs, online or against the CPU, with playable tiles highlighted and a single hand or a match to 50 or 100.
+- **Dominoes** (new game): 2 or 4 players, alone or in pairs, online or against the CPU, with playable tiles highlighted and a single hand or a match to 50 or 100.
 - **Server updates**: games in progress are saved and resume by themselves after an update.
 - **Harder missions**: single-player missions tied to a difficulty level, with bigger rewards; games at a lower level don't count.
-- **Italian Checkers**: online, on one device or against the CPU, with forced or optional captures and an optional time limit.
-- **Marathon**: a best-of-3 or best-of-5 series of different games between two players, picked in turn with their rules, on one device or online, with a bonus for the winner.
-- **Solitaire Challenge**: a Klondike race for two on the same deck, online or against the CPU. Also playable alone, drawing 1 or 3 cards, with its own missions.
+- **Italian Checkers** (new game): online, on one device or against the CPU, with forced or optional captures and an optional time limit.
+- **Marathon** (new mode): a best-of-3 or best-of-5 series of different games between two players, picked in turn with their rules, on one device or online, with a bonus for the winner.
+- **Solitaire Challenge** (new game): a Klondike race for two on the same deck, online or against the CPU. Also playable alone, drawing 1 or 3 cards, with its own missions.
 - **Snake skins**: ten skins for the snake, each unlocked by one of Snake's own missions (no points), and picked from the new **Skin** button.
-- **Farkle**: new dice game for 2–4 players, online, on one device or against the CPU: bank your points or roll again and risk a Farkle.
+- **Farkle** (new game): dice game for 2–4 players, online, on one device or against the CPU: bank your points or roll again and risk a Farkle.
 - **Titles and frames**: unlocked at level milestones (5 to 5000), fancier at each step. Choose them in the profile; they show in the leaderboard and next to your name in games.
-- **Sudoku**: new single-player game with four levels, notes, hints earned by completing a box and a best time per level; the game in progress is saved.
+- **Sudoku** (new game): single-player game with four levels, notes, hints earned by completing a box and a best time per level; the game in progress is saved.
 - **Sound**: effects for buttons, turns and every game's moves, plus optional music. Set them in the profile's **Audio** section or mute them from the top bar.
 - **Single-player missions**: for Snake, Sudoku and Solitaire Challenge, in a new profile tab, worth bonus points. Games played offline count once you're back online.
 - **App version**: shown next to **What's new** in the avatar menu and on the **What's new** page.
@@ -180,13 +180,13 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 
 ### Added
 
-- **Snake**: the first single-player game, with swipe or arrow controls, classic speed that grows with every fruit or a fixed level, and a personal record.
-- **Air Hockey**: real-time 1 vs 1, online or against the CPU, first to 5, 7 or 10 goals, on six tables or a random one.
-- **Battleship**: online or against the CPU, with the fleet placed by hand or at random, maps with islands, and optional extra shot on a hit and time limit.
-- **Change!**: a memory and bluff card game for 2–4 players, with card powers, quick discard and **Change!** to close with the lowest total.
-- **Line 4**: online, against the CPU or two on one device, with bigger grids, a row-removal mode and timers.
-- **At a Glance**: online, against the CPU or two on one device, with three grid sizes, six picture themes and an optional timer.
-- **Rock, Paper, Scissors**: online or against the CPU, with Lizard & Spock, best of 3/5/7 and a timer.
+- **Snake** (new game): the first single-player game, with swipe or arrow controls, classic speed that grows with every fruit or a fixed level, and a personal record.
+- **Air Hockey** (new game): real-time 1 vs 1, online or against the CPU, first to 5, 7 or 10 goals, on six tables or a random one.
+- **Battleship** (new game): online or against the CPU, with the fleet placed by hand or at random, maps with islands, and optional extra shot on a hit and time limit.
+- **Change!** (new game): a memory and bluff card game for 2–4 players, with card powers, quick discard and **Change!** to close with the lowest total.
+- **Line 4** (new game): online, against the CPU or two on one device, with bigger grids, a row-removal mode and timers.
+- **At a Glance** (new game): online, against the CPU or two on one device, with three grid sizes, six picture themes and an optional timer.
+- **Rock, Paper, Scissors** (new game): online or against the CPU, with Lizard & Spock, best of 3/5/7 and a timer.
 - **Scartino**: the new **Special finish** variant allows closing on a special card.
 - **Card games**: in Briscola, Scopa, Rubamazzo and Scartino cards move with an animation, and the next player waits a moment before moving.
 - **Game pages**: an illustrated cover and illustrated rules for every game.
