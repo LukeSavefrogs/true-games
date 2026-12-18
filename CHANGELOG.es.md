@@ -17,6 +17,7 @@ El formato se basa en [Keep a Changelog](https://keepachangelog.com/es-ES/1.1.0/
 ### Corregido
 
 - **Farkle** y **5 Dice**: el trío de dados ya no se llama "Tic-Tac-Toe" en inglés ni "Tres en raya" en español.
+- **Habanero**: la portada en el catálogo ya no muestra textos en italiano cuando el sitio está en inglés o español.
 
 ## [0.10.0] - 2026-12-18
 
