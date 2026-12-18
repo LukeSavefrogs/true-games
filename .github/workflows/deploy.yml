@@ -2,6 +2,8 @@ name: Deploy
 
 # Deploys to Render only when a release is published (not on every push to
 # main, see autoDeployTrigger in render.yaml), or by hand from the Actions tab.
+# The tests (ci.yml) and the image check (docker.yml) run first on the same
+# commit: if any of them fails, nothing is deployed.
 on:
   release:
     # Published as a full release, or a pre-release promoted to one.
@@ -16,6 +18,10 @@ on:
         description: Most players in an online game to deploy (empty = MAX_USERS_PLAYING variable, else 3)
         type: string
         default: ""
+      skip_tests:
+        description: Deploy without running the tests first (emergencies only)
+        type: boolean
+        default: false
 
 permissions: {}
 
@@ -24,9 +30,27 @@ concurrency:
   cancel-in-progress: false
 
 jobs:
+  tests:
+    if: ${{ !inputs.skip_tests && (github.event_name == 'release' || github.ref == 'refs/heads/main' || startsWith(github.ref, 'refs/tags/')) }}
+    uses: ./.github/workflows/ci.yml
+    permissions:
+      contents: read
+
+  image:
+    if: ${{ !inputs.skip_tests && (github.event_name == 'release' || github.ref == 'refs/heads/main' || startsWith(github.ref, 'refs/tags/')) }}
+    uses: ./.github/workflows/docker.yml
+    permissions:
+      contents: read
+
   render:
+    needs: [tests, image]
     # By hand only from main or a tag: never a feature branch to production.
-    if: github.event_name == 'release' || github.ref == 'refs/heads/main' || startsWith(github.ref, 'refs/tags/')
+    # Only when every test passed, or when skip_tests skipped them.
+    if: >-
+      ${{ !cancelled()
+        && (github.event_name == 'release' || github.ref == 'refs/heads/main' || startsWith(github.ref, 'refs/tags/'))
+        && (inputs.skip_tests && needs.tests.result == 'skipped' && needs.image.result == 'skipped'
+          || needs.tests.result == 'success' && needs.image.result == 'success') }}
     runs-on: ubuntu-latest
     # The hook URL is a secret of this environment, restricted to main and tags.
     environment: production
