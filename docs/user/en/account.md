@@ -34,7 +34,7 @@ Change sound effects and music, each with its own volume, in the profile, under 
 
 ## Installing the app
 
-The home page offers to install the app. On iPhone and iPad it explains how to do it from the Share menu. The installed app updates by itself, never during a game.
+The home page offers to install the app. On iPhone and iPad it explains how to do it from the Share menu. The installed app updates by itself, never during a game: if a new version arrives while you play, a notice tells you it will update when you leave the game.
 
 ## What's new
 
