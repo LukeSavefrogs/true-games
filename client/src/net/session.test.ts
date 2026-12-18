@@ -48,7 +48,7 @@ it('loads until both the account and the favorites are known', () => {
   expect(loading()).toBe(true);
   setAccount({ username: 'anna' });
   expect(loading()).toBe(true);
-  setPrefs({ favorites: [], plays: {} });
+  setPrefs({ favorites: [], plays: {}, allPlays: {} });
   expect(loading()).toBe(false);
   // Later reloads don't bring the loading screen back.
   setPrefs(null);
@@ -59,7 +59,7 @@ it('waits while connected as a fallback guest, until the account is back', () =>
   fake.handlers.connect();
   fake.handlers['session:fallback']();
   setAccount({ username: 'anna' });
-  setPrefs({ favorites: [], plays: {} });
+  setPrefs({ favorites: [], plays: {}, allPlays: {} });
   expect(loading()).toBe(true);
 
   // Found the account: covered while reconnecting, until its favorites arrive.
@@ -67,7 +67,7 @@ it('waits while connected as a fallback guest, until the account is back', () =>
   fake.handlers['session:stale']();
   expect(loading()).toBe(true);
   fake.handlers.connect();
-  setPrefs({ favorites: ['scopa'], plays: {} });
+  setPrefs({ favorites: ['scopa'], plays: {}, allPlays: {} });
   expect(loading()).toBe(false);
 });
 
@@ -83,7 +83,7 @@ it('stops waiting when the guest is confirmed, even without favorites', () => {
 it('waits again for an account that failed to load', () => {
   fake.accountFailed = true;
   setAccount(null);
-  setPrefs({ favorites: ['scopa'], plays: {} });
+  setPrefs({ favorites: ['scopa'], plays: {}, allPlays: {} });
   expect(loading()).toBe(true);
   fake.accountFailed = false;
   setAccount({ username: 'anna' });

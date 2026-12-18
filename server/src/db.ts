@@ -761,15 +761,19 @@ export async function removeFriend(me: string, other: string): Promise<boolean> 
 
 // --- Catalog ---
 
-/** How long the play counts are reused: they scan every result, and only order the catalog. */
+/** How long everyone's play counts are reused: they scan every result, and only order the catalog. */
 const PLAYS_TTL_MS = 5 * 60_000;
-let plays: { at: number; counts: Promise<Record<string, number>> } | null = null;
+let allPlays: { at: number; counts: Promise<Record<string, number>> } | null = null;
 
-/** Times each game was played by anyone: online (one per player), alone, or on the device (one per game). */
-async function countPlays(): Promise<Record<string, number>> {
+/** Times each game was played by `id`, or by anyone: online (one per player), alone, or on the device (one per game). */
+async function countPlays(id?: PlayerId): Promise<Record<string, number>> {
   const tables = await Promise.all(
     [results, soloResults, localGames].map((table) =>
-      db.select({ gameId: table.gameId, n: count() }).from(table).groupBy(table.gameId),
+      db
+        .select({ gameId: table.gameId, n: count() })
+        .from(table)
+        .where(id === undefined ? undefined : eq(table.playerId, id))
+        .groupBy(table.gameId),
     ),
   );
   const counts: Record<string, number> = {};
@@ -777,18 +781,18 @@ async function countPlays(): Promise<Record<string, number>> {
   return counts;
 }
 
-/** `countPlays`, at most once every PLAYS_TTL_MS; a failure isn't kept. */
+/** Everyone's `countPlays`, at most once every PLAYS_TTL_MS; a failure isn't kept. */
 function globalPlays() {
-  if (plays && Date.now() - plays.at < PLAYS_TTL_MS) return plays.counts;
+  if (allPlays && Date.now() - allPlays.at < PLAYS_TTL_MS) return allPlays.counts;
   const entry = { at: Date.now(), counts: countPlays() };
-  plays = entry;
+  allPlays = entry;
   entry.counts.catch(() => {
-    if (plays === entry) plays = null;
+    if (allPlays === entry) allPlays = null;
   });
   return entry.counts;
 }
 
-/** The player's starred games and everyone's play counts, for the home catalog. */
+/** The player's starred games and play counts, and everyone's, for the home catalog. */
 export async function catalogPrefs(id: PlayerId): Promise<CatalogPrefs> {
   const starred = await db
     .select({ gameId: favorites.gameId })
@@ -797,7 +801,8 @@ export async function catalogPrefs(id: PlayerId): Promise<CatalogPrefs> {
     .orderBy(asc(favorites.createdAt));
   return {
     favorites: starred.map((r) => r.gameId),
-    plays: await globalPlays(),
+    plays: await countPlays(id),
+    allPlays: await globalPlays(),
   };
 }
 

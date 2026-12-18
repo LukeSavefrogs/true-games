@@ -1,6 +1,8 @@
 import { afterEach, expect, it, vi } from 'vitest';
 
-type Reply = { ok: true; prefs: { favorites: string[]; plays: Record<string, number> } } | { ok: false; error: string };
+type Reply =
+  | { ok: true; prefs: { favorites: string[]; plays: Record<string, number>; allPlays: Record<string, number> } }
+  | { ok: false; error: string };
 
 const fake = vi.hoisted(() => ({ replies: [] as Reply[], calls: 0, connected: true }));
 
@@ -27,7 +29,7 @@ it('tries again until the first load succeeds', async () => {
   vi.useFakeTimers();
   fake.replies.push({ ok: false, error: 'Preferiti non disponibili' });
   fake.replies.push({ ok: false, error: 'Server non raggiungibile' });
-  fake.replies.push({ ok: true, prefs: { favorites: ['briscola'], plays: {} } });
+  fake.replies.push({ ok: true, prefs: { favorites: ['briscola'], plays: {}, allPlays: {} } });
 
   await loadCatalogPrefs();
   expect(catalogPrefsNow()).toBeNull();
@@ -47,7 +49,7 @@ it('tries again until the first load succeeds', async () => {
 
 it('reloads when the app comes back to the foreground', async () => {
   const before = fake.calls;
-  fake.replies.push({ ok: true, prefs: { favorites: ['scopa'], plays: {} } });
+  fake.replies.push({ ok: true, prefs: { favorites: ['scopa'], plays: {}, allPlays: {} } });
   document.dispatchEvent(new Event('visibilitychange'));
   await vi.waitFor(() => expect(catalogPrefsNow()?.favorites).toEqual(['scopa']));
   expect(fake.calls).toBe(before + 1);

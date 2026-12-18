@@ -4,8 +4,8 @@ import { tError } from '../i18n';
 import { request, socket } from './socket';
 
 /*
- * Starred games of the current player (guest or account) and everyone's play
- * counts, kept on the server. Reloaded on every (re)connection, so logging in or out
+ * Starred games and play counts of the current player (guest or account), and
+ * everyone's play counts, kept on the server. Reloaded on every (re)connection, so logging in or out
  * shows the new identity's favorites.
  */
 
@@ -69,7 +69,7 @@ document.addEventListener('visibilitychange', () => {
 
 /** Stars or unstars a game right away; reloads the saved state if the server refuses. */
 export function toggleFavorite(gameId: string): Promise<string | null> {
-  const base = prefs ?? { favorites: [], plays: {} };
+  const base = prefs ?? { favorites: [], plays: {}, allPlays: {} };
   const favorite = !base.favorites.includes(gameId);
   const others = base.favorites.filter((id) => id !== gameId);
   version++;

@@ -210,8 +210,10 @@ export interface LocalGame {
 export interface CatalogPrefs {
   /** Starred games, oldest first. */
   favorites: string[];
-  /** Games played by everyone, online or on the device, by game id. */
+  /** Games the player played, online or on the device, by game id. */
   plays: Record<string, number>;
+  /** The same, for all the players together. */
+  allPlays: Record<string, number>;
 }
 
 export interface ClientToServer {

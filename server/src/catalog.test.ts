@@ -24,7 +24,7 @@ const duel = () =>
     60,
   );
 
-it("counts everyone's games, online and on the device, and keeps favorites apart", async () => {
+it("counts the player's and everyone's games, online and on the device", async () => {
   await duel();
   await db.recordSolo('carla', 'Carla', [
     { id: 'game-0001', gameId: 'snake', level: 'easy', won: false, score: 5, seconds: 60 },
@@ -35,13 +35,14 @@ it("counts everyone's games, online and on the device, and keeps favorites apart
   ]);
   await db.setFavorite('anna', 'scopa', true);
 
-  const plays = { briscola: 3, chess: 1, snake: 1 };
-  expect(await db.catalogPrefs('anna')).toEqual({ favorites: ['scopa'], plays });
-  expect(await db.catalogPrefs('someone-new')).toEqual({ favorites: [], plays });
+  const allPlays = { briscola: 3, chess: 1, snake: 1 };
+  expect(await db.catalogPrefs('anna')).toEqual({ favorites: ['scopa'], plays: { briscola: 1 }, allPlays });
+  expect((await db.catalogPrefs('carla')).plays).toEqual({ briscola: 1, chess: 1, snake: 1 });
+  expect(await db.catalogPrefs('someone-new')).toEqual({ favorites: [], plays: {}, allPlays });
 
-  // The counts are reused for a while, then refreshed.
+  // Everyone's counts are reused for a while, then refreshed.
   await duel();
-  expect((await db.catalogPrefs('anna')).plays).toEqual(plays);
+  expect(await db.catalogPrefs('anna')).toMatchObject({ plays: { briscola: 2 }, allPlays });
   vi.useFakeTimers({ toFake: ['Date'], now: Date.now() + 5 * 60_000 });
-  expect((await db.catalogPrefs('anna')).plays).toEqual({ briscola: 5, chess: 1, snake: 1 });
+  expect((await db.catalogPrefs('anna')).allPlays).toEqual({ briscola: 5, chess: 1, snake: 1 });
 });
