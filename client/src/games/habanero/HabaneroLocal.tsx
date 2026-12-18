@@ -142,24 +142,30 @@ function HabaneroCpuGame({ ids, level, options }: GameProps) {
 
   // Everyone answers a card (or a Sputa): the CPUs with a Sputa or a pass,
   // decided once per card or Sputa; you pass by yourself when you have no Sputa.
-  const answers = useRef<{ key: string; sputa: PlayerId | null }>({ key: '', sputa: null });
+  // Answer times are fixed once too, so another player's pass doesn't push them back.
+  const answers = useRef<{ key: string; sputa: PlayerId | null; at: Partial<Record<PlayerId, number>> }>({
+    key: '',
+    sputa: null,
+    at: {},
+  });
   useEffect(() => {
     const waiting = habaneroWaitingFor(state).map((i) => state.players[i]);
     if (!state.pending || !waiting.length) return;
     const key = `${state.pending.card.id}-${state.pending.sputa.length}`;
     if (answers.current.key !== key) {
       const wanting = waiting.filter((id) => isCpu(id) && habaneroCpuSputa(state, id, level));
-      answers.current = { key, sputa: wanting.length ? randomItem(wanting) : null };
+      answers.current = { key, sputa: wanting.length ? randomItem(wanting) : null, at: {} };
     }
+    const { at } = answers.current;
     const timers = waiting.flatMap((id) => {
       const hasSputa = state.hands[state.players.indexOf(id)].some((c) => c.kind === 'sputa');
       if (!isCpu(id) && hasSputa) return [];
       const sputa = id === answers.current.sputa ? habaneroCpuSputa(state, id, level, true) : null;
       const range = sputa ? HABANERO.cpuSputaMs[level] : isCpu(id) ? HABANERO.cpuPassMs : null;
+      at[id] ??= Date.now() + (range ? between(range) : HABANERO.autoPassMs);
       // Just after a Sputa no answer is taken for a moment.
-      const locked = Math.max(0, (state.pending?.lockedUntil ?? 0) - Date.now());
-      const wait = locked + (range ? between(range) : HABANERO.autoPassMs);
-      return [setTimeout(() => play(sputa ?? { type: 'pass' }, id), wait)];
+      const wait = Math.max(at[id], state.pending?.lockedUntil ?? 0) - Date.now();
+      return [setTimeout(() => play(sputa ?? { type: 'pass' }, id), Math.max(0, wait))];
     });
     return () => timers.forEach(clearTimeout);
   }, [state.seq, level]);
