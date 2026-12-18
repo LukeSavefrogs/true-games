@@ -10,9 +10,7 @@ El formato se basa en [Keep a Changelog](https://keepachangelog.com/es-ES/1.1.0/
 
 ### Corregido
 
-- **Ahorcado**: la palabra secreta ya no hace aparecer las contraseñas
-  guardadas del navegador ni la oferta de guardarla del gestor de
-  contraseñas.
+- **Ahorcado**: la palabra secreta ya no hace aparecer las contraseñas guardadas del navegador ni la oferta de guardarla del gestor de contraseñas.
 
 ## [0.8.2] - 2026-12-18
 

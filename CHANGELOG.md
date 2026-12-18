@@ -10,8 +10,7 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 
 ### Fixed
 
-- **Hangman**: the secret word no longer brings up the browser's saved
-  passwords or the password manager's offer to save it.
+- **Hangman**: the secret word no longer brings up the browser's saved passwords or the password manager's offer to save it.
 
 ## [0.8.2] - 2026-12-18
 
