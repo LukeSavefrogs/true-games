@@ -37,7 +37,7 @@ export function AccountPage() {
   if (account) return <Profile account={account} />;
 
   return (
-    <>
+    <div className="form-page">
       <h1 className="with-icon">
         <UserRound size={30} /> {t`Account`}
       </h1>
@@ -61,7 +61,7 @@ export function AccountPage() {
       )}
       <LanguageSection />
       <AudioSection />
-    </>
+    </div>
   );
 }
 
@@ -98,81 +98,85 @@ function Profile({ account }: { account: Account }) {
   const favoriteUi = favorite ? findGame(favorite.gameId) : undefined;
 
   return (
-    <>
-      <section className="card profile-card">
-        <div className="profile-cover" />
-        <div className="profile-head">
-          <Avatar id={account.avatar} name={account.username} size={88} frame={account.frame} />
-          <h1 className="profile-name">
-            {account.username}
-            <button className="icon-btn" aria-label={t`Cambia nome utente`} onClick={() => setEditing(true)}>
-              <Pencil size={16} />
-            </button>
-          </h1>
-          <PlayerTitle id={account.title} className="profile-title" />
-          <p className="muted">
-            {!stats
-              ? '\u00a0'
-              : total?.rank
-                ? t`#${ph({ rank: total.rank })} in classifica · ${plural(total.points, { one: '# punto', other: '# punti' })}`
-                : t`Gioca una partita online per entrare in classifica`}
-          </p>
-          {stats && <LevelBar points={total?.points ?? 0} />}
-        </div>
-        <div className="profile-stats">
-          <div>
-            <b>{stats ? games : '–'}</b>
-            <small>{t`partite`}</small>
+    <div className="profile-page">
+      <div className="profile-summary">
+        <section className="card profile-card">
+          <div className="profile-cover" />
+          <div className="profile-head">
+            <Avatar id={account.avatar} name={account.username} size={88} frame={account.frame} />
+            <h1 className="profile-name">
+              {account.username}
+              <button className="icon-btn" aria-label={t`Cambia nome utente`} onClick={() => setEditing(true)}>
+                <Pencil size={16} />
+              </button>
+            </h1>
+            <PlayerTitle id={account.title} className="profile-title" />
+            <p className="muted">
+              {!stats
+                ? '\u00a0'
+                : total?.rank
+                  ? t`#${ph({ rank: total.rank })} in classifica · ${plural(total.points, { one: '# punto', other: '# punti' })}`
+                  : t`Gioca una partita online per entrare in classifica`}
+            </p>
+            {stats && <LevelBar points={total?.points ?? 0} />}
           </div>
-          <div>
-            <b>{total ? total.wins : '–'}</b>
-            <small>{t`vittorie`}</small>
+          <div className="profile-stats">
+            <div>
+              <b>{stats ? games : '–'}</b>
+              <small>{t`partite`}</small>
+            </div>
+            <div>
+              <b>{total ? total.wins : '–'}</b>
+              <small>{t`vittorie`}</small>
+            </div>
+            <div>
+              <b>{total && games > 0 ? `${Math.round((total.wins / games) * 100)}%` : '–'}</b>
+              <small>{t`vinte`}</small>
+            </div>
           </div>
-          <div>
-            <b>{total && games > 0 ? `${Math.round((total.wins / games) * 100)}%` : '–'}</b>
-            <small>{t`vinte`}</small>
-          </div>
-        </div>
-      </section>
-
-      {!account.emailVerified && <EmailNotice />}
-
-      {favorite && (
-        <section className="card profile-favorite">
-          {favoriteUi ? <favoriteUi.icon size={28} /> : <Trophy size={28} />}
-          <div>
-            <small className="muted">{t`Gioco preferito`}</small>
-            <b>{favoriteUi ? tr(favoriteUi.name) : favorite.gameId}</b>
-          </div>
-          <b className="profile-favorite-points">{favorite.points} pt</b>
         </section>
-      )}
 
-      <Missions missions={missions} onReload={() => void load()} />
+        {!account.emailVerified && <EmailNotice />}
 
-      <AvatarPicker username={account.username} current={account.avatar} progress={stats?.progress ?? null} />
-
-      <RewardPicker account={account} level={stats ? levelFor(stats.total.points) : null} />
-
-      <LanguageSection />
-
-      <AudioSection />
-
-      <PushSection />
-
-      <p className="hint profile-meta">
-        {t`${ph({ email: account.email })} · su TRUESAVE dal ${ph({ date: formatDate(account.createdAt) })}`}
-        {account.emailVerified && (
-          <span className="email-verified" title={t`Email confermata`} aria-label={t`Email confermata`}>
-            <MailCheck size={14} />
-          </span>
+        {favorite && (
+          <section className="card profile-favorite">
+            {favoriteUi ? <favoriteUi.icon size={28} /> : <Trophy size={28} />}
+            <div>
+              <small className="muted">{t`Gioco preferito`}</small>
+              <b>{favoriteUi ? tr(favoriteUi.name) : favorite.gameId}</b>
+            </div>
+            <b className="profile-favorite-points">{favorite.points} pt</b>
+          </section>
         )}
-      </p>
-      {editing && <RenameDialog current={account.username} onClose={() => setEditing(false)} />}
-      <button className="btn danger" onClick={() => void logout()}>
-        <LogOut size={18} /> {t`Esci dall'account`}
-      </button>
-    </>
+      </div>
+      <div className="profile-progress">
+        <Missions missions={missions} onReload={() => void load()} />
+
+        <AvatarPicker username={account.username} current={account.avatar} progress={stats?.progress ?? null} />
+
+        <RewardPicker account={account} level={stats ? levelFor(stats.total.points) : null} />
+      </div>
+      <div className="profile-settings">
+        <LanguageSection />
+
+        <AudioSection />
+
+        <PushSection />
+
+        <p className="hint profile-meta">
+          {t`${ph({ email: account.email })} · su TRUESAVE dal ${ph({ date: formatDate(account.createdAt) })}`}
+          {account.emailVerified && (
+            <span className="email-verified" title={t`Email confermata`} aria-label={t`Email confermata`}>
+              <MailCheck size={14} />
+            </span>
+          )}
+        </p>
+        {editing && <RenameDialog current={account.username} onClose={() => setEditing(false)} />}
+        <button className="btn danger" onClick={() => void logout()}>
+          <LogOut size={18} /> {t`Esci dall'account`}
+        </button>
+      </div>
+    </div>
   );
 }
 

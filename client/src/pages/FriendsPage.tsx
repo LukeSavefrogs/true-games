@@ -54,7 +54,7 @@ export function FriendsPage() {
   if (account === undefined) return null;
   if (account === null) {
     return (
-      <>
+      <div className="form-page">
         <h1 className="with-icon">
           <Users size={30} /> {t`Amici`}
         </h1>
@@ -62,7 +62,7 @@ export function FriendsPage() {
           <p>{t`Con un account puoi aggiungere amici, vedere quando sono online e sfidarli.`}</p>
           <Link to="/account" className="btn primary">{t`Accedi o registrati`}</Link>
         </div>
-      </>
+      </div>
     );
   }
 
@@ -96,7 +96,7 @@ export function FriendsPage() {
   };
 
   return (
-    <>
+    <div className="friends-page">
       <h1 className="with-icon">
         <Users size={30} /> {t`Amici`}
       </h1>
@@ -210,6 +210,6 @@ export function FriendsPage() {
       )}
 
       {challenge && <ChallengeDialog friend={challenge} you={account.username} onClose={() => setChallenge(null)} />}
-    </>
+    </div>
   );
 }

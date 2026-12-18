@@ -12,6 +12,10 @@ Il formato si basa su [Keep a Changelog](https://keepachangelog.com/it-IT/1.1.0/
 
 - **Puzzle di blocchi** _(nuovo gioco)_: un rompicapo in legno in singolo. Sistema i pezzi dove vuoi sulla griglia per completare righe e colonne (e riquadri 3×3 sulla 9×9), trascinandoli o toccandoli.
 
+### Modificato
+
+- **Schermi del computer**: tutte le pagine ora hanno la stessa larghezza, così la barra in alto non si sposta più da una pagina all'altra. Il profilo è su due colonne, mentre classifica, amici e **Novità** usano tutta la pagina. Sui telefoni in verticale non cambia nulla.
+
 ### Corretto
 
 - **Pioggia di blocchi**, **Snake**, **Sudoku**, **2048**, **Gioco del 15** e **Acchiappa la talpa**: il risultato di fine partita ora compare al centro dello schermo, come negli altri giochi, e non sopra il tabellone.
