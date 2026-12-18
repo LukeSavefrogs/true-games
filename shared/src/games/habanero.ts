@@ -55,7 +55,7 @@ export const HABANERO_COUNTS: Record<HabaneroAction | 'sputa', number> = {
 /** Common cards dealt to each player, besides a Glass of Milk. */
 export const HABANERO_HAND = 4;
 /** Glasses of Milk shuffled into the deck, besides the one in each hand. */
-export const HABANERO_SPARE_MILK = 2;
+export const HABANERO_SPARE_MILK = 1;
 /** Cards seen by Sbirciata and Impiattamento. */
 export const HABANERO_PEEK = 3;
 /**

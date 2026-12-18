@@ -6451,8 +6451,8 @@ msgid "Restare l’ultimo in gioco, senza mai pescare un Habanero quando non hai
 msgstr "Ser el último en juego, sin robar nunca un Habanero cuando ya no te queda leche para apagarlo."
 
 #: src/games/habanero/HabaneroRules.tsx
-msgid "Si gioca da 2 a 4. Ognuno riceve {hand} carte e un <0>Bicchiere di Latte</0>; nel mazzo si mescolano tanti<1> Habanero</1> quanti sono i giocatori meno uno."
-msgstr "De 2 a 4 jugadores. Cada uno recibe {hand} cartas y un <0>Vaso de Leche</0>; en el mazo se mezclan tantos<1> Habaneros</1> como jugadores menos uno."
+msgid "Si gioca da 2 a 4. Ognuno riceve {hand} carte e un <0>Bicchiere di Latte</0>; nel mazzo si mescolano un altro Bicchiere di Latte e tanti<1> Habanero</1> quanti sono i giocatori meno uno."
+msgstr "De 2 a 4 jugadores. Cada uno recibe {hand} cartas y un <0>Vaso de Leche</0>; en el mazo se mezclan otro Vaso de Leche y tantos<1> Habaneros</1> como jugadores menos uno."
 
 #: src/games/habanero/HabaneroRules.tsx
 msgid "Al tuo turno puoi giocare <0>quante carte azione vuoi</0> (anche nessuna), poi chiudi il turno <1>pescando</1> la carta in cima al mazzo."

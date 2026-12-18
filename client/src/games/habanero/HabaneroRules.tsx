@@ -29,8 +29,8 @@ export function HabaneroRules() {
         <>
           <p>
             <Trans>
-              Si gioca da 2 a 4. Ognuno riceve {hand} carte e un <b>Bicchiere di Latte</b>; nel mazzo si mescolano tanti
-              <b> Habanero</b> quanti sono i giocatori meno uno.
+              Si gioca da 2 a 4. Ognuno riceve {hand} carte e un <b>Bicchiere di Latte</b>; nel mazzo si mescolano un
+              altro Bicchiere di Latte e tanti<b> Habanero</b> quanti sono i giocatori meno uno.
             </Trans>
           </p>
           <p>
