@@ -1,0 +1,270 @@
+/* Il Gioco del 15: pastel watercolor tiles in a light wooden tray (ink numbers in both themes). */
+:root {
+  --fifteen-wood: light-dark(#e8c899, #9c7a52);
+  --fifteen-wood-dark: light-dark(#cfa56d, #7a5b38);
+  --fifteen-wood-edge: light-dark(#b98d58, #5e4428);
+  --fifteen-slot: light-dark(#c9a173, #5a432b);
+  --fifteen-gap: light-dark(#a57a4f, #47331f);
+  --fifteen-wash: url("../../assets/2048/wash.png");
+}
+
+.fifteen-area {
+  width: min(100%, max(460px, var(--board-max) - 6rem));
+  margin-inline: auto;
+  gap: 0.9rem;
+}
+
+/* Time, moves and the new game button, as small wooden plaques. */
+.fifteen-bar {
+  display: flex;
+  gap: 0.5rem;
+  width: 100%;
+  align-items: stretch;
+}
+.fifteen-chip {
+  display: flex;
+  align-items: center;
+  gap: 0.35rem;
+  padding: 0.45rem 0.7rem;
+  border: 1.5px solid var(--fifteen-wood-edge);
+  border-radius: 12px;
+  color: #4a3520;
+  background: linear-gradient(180deg, rgb(255 255 255 / 0.35), transparent 60%), var(--fifteen-wood);
+  box-shadow: 0 2px 6px rgb(45 40 67 / 0.12);
+  font-size: clamp(0.82rem, 3.6vw, 0.98rem);
+  white-space: nowrap;
+}
+.fifteen-chip b {
+  font-variant-numeric: tabular-nums;
+  font-size: 1.08em;
+}
+.fifteen-chip .lucide {
+  flex: none;
+}
+.fifteen-new {
+  margin-left: auto;
+  padding: 0.45rem 0.7rem;
+  gap: 0.3rem;
+  font-size: clamp(0.82rem, 3.6vw, 0.98rem);
+  white-space: nowrap;
+}
+
+.fifteen-wrap {
+  position: relative;
+  width: 100%;
+}
+
+/* The tray is the container of its grid: sizes are in cqi of the tray. */
+.fifteen-tray {
+  container-type: inline-size;
+  width: 100%;
+  padding: 3.2%;
+  border-radius: 20px;
+  border: 2px solid var(--fifteen-wood-edge);
+  background:
+    linear-gradient(160deg, rgb(255 255 255 / 0.28), transparent 45%),
+    repeating-linear-gradient(97deg, transparent 0 11px, rgb(120 80 40 / 0.06) 11px 13px, transparent 13px 29px),
+    linear-gradient(180deg, var(--fifteen-wood), var(--fifteen-wood-dark));
+  box-shadow:
+    0 8px 22px rgb(45 40 67 / 0.16),
+    inset 0 2px 0 rgb(255 255 255 / 0.35),
+    inset 0 -3px 0 rgb(0 0 0 / 0.08);
+  touch-action: none;
+  user-select: none;
+  -webkit-user-select: none;
+}
+.fifteen-grid {
+  --gap: 2.4cqi;
+  --cell: calc((100cqi - 5 * var(--gap)) / 4);
+  position: relative;
+  width: 100%;
+  aspect-ratio: 1;
+  border-radius: 12px;
+  background: var(--fifteen-slot);
+  box-shadow: inset 0 3px 8px rgb(60 35 10 / 0.35);
+}
+
+.fifteen-slot,
+.fifteen-tile {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: var(--cell);
+  height: var(--cell);
+  border-radius: 2.8cqi;
+  translate: calc(var(--gap) + var(--c) * (var(--cell) + var(--gap)))
+    calc(var(--gap) + var(--r) * (var(--cell) + var(--gap)));
+}
+.fifteen-slot {
+  background: var(--fifteen-gap);
+  box-shadow: inset 0 2px 6px rgb(40 22 5 / 0.4);
+}
+
+/* Tile tints as in the mockup: --t the wash, --e the pigment at its edges, --n the number. */
+.fifteen-tile,
+.fifteen-mini {
+  --t: #f2a3a0;
+  --e: #d97a76;
+  --n: #b84a46;
+  display: grid;
+  place-items: center;
+  color: var(--n);
+  font-weight: 800;
+  background:
+    radial-gradient(120% 90% at 30% 20%, rgb(255 255 255 / 0.55), transparent 55%),
+    var(--fifteen-wash) calc(var(--c, 0) * -37px) calc(var(--r, 0) * -53px) / 160px,
+    var(--t);
+  border: 1.5px solid var(--e);
+  box-shadow:
+    inset 0 0 0 0.25rem rgb(255 255 255 / 0.2),
+    inset 0 -0.4rem 0.7rem color-mix(in srgb, var(--e) 55%, transparent),
+    0 3px 4px rgb(60 35 10 / 0.25);
+}
+:is(.fifteen-tile, .fifteen-mini):is([data-v="1"], [data-v="10"]) {
+  --t: #f2a3a0;
+  --e: #d97a76;
+  --n: #b84a46;
+}
+:is(.fifteen-tile, .fifteen-mini):is([data-v="2"], [data-v="13"]) {
+  --t: #f8c0b2;
+  --e: #e39887;
+  --n: #c4604c;
+}
+:is(.fifteen-tile, .fifteen-mini):is([data-v="3"], [data-v="9"]) {
+  --t: #f9e294;
+  --e: #e2c260;
+  --n: #b98a12;
+}
+:is(.fifteen-tile, .fifteen-mini):is([data-v="4"], [data-v="5"], [data-v="12"]) {
+  --t: #bfe0a8;
+  --e: #8fc176;
+  --n: #4a8a37;
+}
+:is(.fifteen-tile, .fifteen-mini):is([data-v="6"], [data-v="11"]) {
+  --t: #b3d4f2;
+  --e: #82acd9;
+  --n: #3c6fae;
+}
+:is(.fifteen-tile, .fifteen-mini):is([data-v="7"], [data-v="14"]) {
+  --t: #d5c1ee;
+  --e: #ac92d6;
+  --n: #7652b0;
+}
+:is(.fifteen-tile, .fifteen-mini):is([data-v="8"], [data-v="15"]) {
+  --t: #f9c392;
+  --e: #e49e5e;
+  --n: #c46a22;
+}
+
+.fifteen-tile {
+  z-index: 1;
+  cursor: pointer;
+  transition: translate 0.12s ease-out;
+}
+.fifteen-tray.solved .fifteen-tile {
+  cursor: default;
+  animation: fifteen-glow 0.9s ease-out;
+}
+@keyframes fifteen-glow {
+  40% {
+    filter: brightness(1.12) saturate(1.15);
+  }
+}
+
+.fifteen-num {
+  font-size: 12cqi;
+  line-height: 1;
+  text-shadow: 0 1px 0 rgb(255 255 255 / 0.6);
+}
+.fifteen-num.d2 {
+  font-size: 10.5cqi;
+  letter-spacing: -0.04em;
+}
+
+.fifteen-end {
+  position: absolute;
+  inset: 0;
+  z-index: 3;
+  display: grid;
+  place-items: center;
+  padding: 0.8rem;
+  background: color-mix(in srgb, var(--bg) 45%, transparent);
+  border-radius: 20px;
+  animation: fifteen-fade 0.3s ease-out;
+}
+.fifteen-end .end-screen {
+  max-width: 340px;
+  margin: 0;
+}
+@keyframes fifteen-fade {
+  from {
+    opacity: 0;
+  }
+}
+
+.fifteen-foot {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.3rem;
+  width: 100%;
+  margin: 0;
+  padding-block: 0.6rem;
+}
+.fifteen-hint {
+  margin: 0;
+  text-align: center;
+  font-weight: 600;
+}
+.fifteen-best {
+  margin: 0;
+  color: var(--muted);
+  font-size: 0.92rem;
+  font-variant-numeric: tabular-nums;
+}
+.fifteen-trophy {
+  color: var(--gold);
+}
+
+/* Rules: a row of small tiles. */
+.rules-fifteen {
+  display: flex;
+  gap: 0.25rem;
+  padding: 0.3rem;
+  border-radius: 8px;
+  background: var(--fifteen-slot);
+  border: 1.5px solid var(--fifteen-wood-edge);
+}
+.fifteen-mini {
+  width: 1.9rem;
+  height: 1.9rem;
+  border-radius: 6px;
+  font-size: 0.95rem;
+}
+.fifteen-mini.gap {
+  background: var(--fifteen-gap);
+  border-color: transparent;
+  box-shadow: inset 0 2px 4px rgb(40 22 5 / 0.4);
+}
+
+/* On phones the icons say what the numbers are. */
+@media (max-width: 440px) {
+  .fifteen-bar {
+    gap: 0.4rem;
+  }
+  .fifteen-chip {
+    padding-inline: 0.55rem;
+  }
+  .fifteen-chip > span {
+    display: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .fifteen-tile,
+  .fifteen-tray.solved .fifteen-tile,
+  .fifteen-end {
+    transition: none;
+    animation: none;
+  }
+}

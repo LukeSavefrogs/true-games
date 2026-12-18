@@ -8,24 +8,26 @@ import {
   type GameOptions,
   type HangmanState,
 } from '@veroplay/shared';
-import { useCallback, useEffect, useMemo, useState } from 'react';
+import { useCallback, useEffect, useMemo } from 'react';
 import type { LocalMode } from '..';
+import { SaveScope, useSaved } from '../saveLocal';
 import { GameOptionsForm } from '../../components/GameOptionsForm';
 import { getLang } from '../../i18n';
 import { EndScreen } from '../../components/EndScreen';
 import { HangmanTable } from './HangmanTable';
+import { SetupButton } from '../../marathon/SetupButton';
 
 /** The computer is the one who writes the word. */
 const IDS = ['cpu', 'tu'];
 
 /** Against the computer: it picks a random word from the dictionary, you guess it. */
 export function HangmanLocal(_: { mode: LocalMode }) {
-  const [options, setOptions] = useState<GameOptions>(() => ({
+  const [options, setOptions] = useSaved<GameOptions>('options', () => ({
     ...defaultOptions(HANGMAN_CPU_OPTIONS),
     // Words in the player's language, unless they choose another one.
     lang: getLang(),
   }));
-  const [playing, setPlaying] = useState(false);
+  const [playing, setPlaying] = useSaved('playing', false);
 
   if (!playing) {
     return (
@@ -41,7 +43,11 @@ export function HangmanLocal(_: { mode: LocalMode }) {
       </div>
     );
   }
-  return <HangmanCpuGame options={options} onChange={() => setPlaying(false)} />;
+  return (
+    <SaveScope name="game">
+      <HangmanCpuGame options={options} onChange={() => setPlaying(false)} />
+    </SaveScope>
+  );
 }
 
 function newGame(options: GameOptions): HangmanState {
@@ -50,8 +56,9 @@ function newGame(options: GameOptions): HangmanState {
 }
 
 function HangmanCpuGame({ options, onChange }: { options: GameOptions; onChange: () => void }) {
-  const [state, setState] = useState(() => newGame(options));
-  const [score, setScore] = useState({ win: 0, loss: 0 });
+  // Leaving the page now loses the game: LocalPage asks first.
+  const [state, setState] = useSaved('state', () => newGame(options));
+  const [score, setScore] = useSaved('score', { win: 0, loss: 0 });
   const view = useMemo(() => hangmanView(state, 'tu'), [state]);
 
   function advance(next: HangmanState) {
@@ -97,13 +104,13 @@ function HangmanCpuGame({ options, onChange }: { options: GameOptions; onChange:
           onRematch={() => setState(newGame(options))}
         >
           <p>
-            <Trans>La parola era <b>{view.word}</b></Trans>
+            <Trans>
+              La parola era <b>{view.word}</b>
+            </Trans>
           </p>
         </EndScreen>
       )}
-      <button className="btn" onClick={onChange}>
-        {t`Cambia opzioni`}
-      </button>
+      <SetupButton onClick={onChange}>{t`Cambia opzioni`}</SetupButton>
       <p className="hint">{t`Le partite contro il computer non assegnano punti in classifica.`}</p>
     </div>
   );

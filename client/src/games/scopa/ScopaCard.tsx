@@ -1,5 +1,5 @@
 import { msg } from '@lingui/core/macro';
-import { type ScopaCard as Card, type ScopaSuit } from '@veroplay/shared';
+import type { ScopaCard as Card, ScopaSuit } from '@veroplay/shared';
 import { cardImage, piacentinaName } from '../../components/cards/piacentine';
 
 /** Short rank labels: Fante, Cavallo and Re are translated at render. */
@@ -34,7 +34,10 @@ export function SuitIcon({ suit, size = 16 }: { suit: ScopaSuit; size?: number }
       )}
       {suit === 'bastoni' && (
         <>
-          <path fill="currentColor" d="M13.6 1.5c2.4.4 3.4 2.5 2.6 4.6L11 21.6c-.5 1.4-3.2.8-2.9-.7l2.6-16.6c.3-1.8 1.3-3 2.9-2.8z" />
+          <path
+            fill="currentColor"
+            d="M13.6 1.5c2.4.4 3.4 2.5 2.6 4.6L11 21.6c-.5 1.4-3.2.8-2.9-.7l2.6-16.6c.3-1.8 1.3-3 2.9-2.8z"
+          />
           <circle cx="15.5" cy="8.6" r="1.6" fill="currentColor" />
           <circle cx="9.3" cy="11.4" r="1.4" fill="currentColor" />
           <circle cx="13.6" cy="14.6" r="1.3" fill="currentColor" />
@@ -53,25 +56,36 @@ interface Props {
   small?: boolean;
   onClick?: () => void;
   disabled?: boolean;
+  /** Animated when it moves (CardMotion). */
+  tracked?: boolean;
 }
 
-export function ScopaCardView({ card, selected, marked, dim, small, onClick, disabled }: Props) {
+export function ScopaCardView({ card, selected, marked, dim, small, onClick, disabled, tracked }: Props) {
+  const key = tracked ? cardKey(card) : undefined;
   const cls = `sp-card sp-${card.suit} ${selected ? 'selected' : ''} ${marked ? 'marked' : ''} ${dim ? 'dim' : ''} ${small ? 'small' : ''}`;
   const face = <img className="pc-face" src={cardImage(card.suit, card.rank)} alt="" draggable={false} />;
   if (!onClick) {
     return (
-      <span className={cls} role="img" aria-label={cardName(card)}>
+      <span className={cls} role="img" aria-label={cardName(card)} data-card={key}>
         {face}
       </span>
     );
   }
   return (
-    <button className={cls} onClick={onClick} disabled={disabled} aria-label={cardName(card)} aria-pressed={selected || marked}>
+    <button
+      className={cls}
+      onClick={onClick}
+      disabled={disabled}
+      aria-label={cardName(card)}
+      aria-pressed={selected || marked}
+      data-card={key}
+    >
       {face}
     </button>
   );
 }
 
-export function CardBack({ small }: { small?: boolean }) {
-  return <span className={`sp-card sp-back pc-back ${small ? 'small' : ''}`} aria-hidden />;
+/** `card` is the key for the card animations (CardMotion). */
+export function CardBack({ small, card }: { small?: boolean; card?: string }) {
+  return <span className={`sp-card sp-back pc-back ${small ? 'small' : ''}`} aria-hidden data-card={card} />;
 }

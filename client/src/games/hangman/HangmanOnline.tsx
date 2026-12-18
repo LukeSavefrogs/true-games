@@ -44,13 +44,15 @@ export function HangmanOnline({ room, me, sendMove }: OnlineGameProps) {
     return (
       <div className="game-area">
         <p className="status">
-          {over
-            ? <EndLine view={view} />
-            : guessing
-              ? t`Indovina la parola di ${ph({ name: name(view.setter) })}`
-              : view.me === view.setter
-                ? t`${ph({ name: name(board.player) })} sta indovinando la tua parola`
-                : t`${ph({ guesser: name(board.player) })} indovina la parola di ${ph({ setter: name(view.setter) })}`}
+          {over ? (
+            <EndLine view={view} />
+          ) : guessing ? (
+            t`Indovina la parola di ${ph({ name: name(view.setter) })}`
+          ) : view.me === view.setter ? (
+            t`${ph({ name: name(board.player) })} sta indovinando la tua parola`
+          ) : (
+            t`${ph({ guesser: name(board.player) })} indovina la parola di ${ph({ setter: name(view.setter) })}`
+          )}
         </p>
         <HangmanTable
           view={view}
@@ -67,7 +69,9 @@ export function HangmanOnline({ room, me, sendMove }: OnlineGameProps) {
   const others = view.boards.filter((b) => b !== mine);
   return (
     <div className="game-area">
-      <p className="status">{over ? <EndLine view={view} /> : mine ? t`Sfida simultanea: trova la parola per primo!` : t`Sfida simultanea`}</p>
+      <p className="status">
+        {over ? <EndLine view={view} /> : mine ? t`Sfida simultanea: trova la parola per primo!` : t`Sfida simultanea`}
+      </p>
       {mine ? (
         <HangmanTable
           view={view}
@@ -75,9 +79,7 @@ export function HangmanOnline({ room, me, sendMove }: OnlineGameProps) {
           canPlay={!over}
           onLetter={(letter) => sendMove({ letter })}
           tick={view}
-          aside={others.map((b) => (
-            <HangmanProgress key={b.player} board={b} name={you(b.player)} />
-          ))}
+          aside={others.map((b) => <HangmanProgress key={b.player} board={b} name={you(b.player)} />)}
         />
       ) : (
         <div className="hm-spectate">
@@ -94,7 +96,9 @@ function EndLine({ view }: { view: HangmanView }) {
   return (
     <>
       {view.timedOut ? `${t`Tempo scaduto!`} ` : ''}
-      <Trans>La parola era <b>{view.word}</b></Trans>
+      <Trans>
+        La parola era <b>{view.word}</b>
+      </Trans>
     </>
   );
 }
@@ -150,7 +154,13 @@ function WordForm({ view, seconds, onSend }: FormProps) {
       </div>
       {check && !check.ok && <p className="error">{tr(check.error)}</p>}
       <label htmlFor="hm-hint">{t`Indizio (facoltativo)`}</label>
-      <input id="hm-hint" value={hint} maxLength={HANGMAN_HINT_MAX} onChange={(e) => setHint(e.target.value)} placeholder={t`Es. un animale`} />
+      <input
+        id="hm-hint"
+        value={hint}
+        maxLength={HANGMAN_HINT_MAX}
+        onChange={(e) => setHint(e.target.value)}
+        placeholder={t`Es. un animale`}
+      />
       <button className="btn primary" disabled={!check?.ok}>
         {t`Conferma la parola`}
       </button>

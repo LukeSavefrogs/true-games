@@ -2,7 +2,7 @@ import type { Ack, FriendsView, GameInvite, Presence } from '@veroplay/shared';
 import { useSyncExternalStore } from 'react';
 import { tError } from '../i18n';
 import { currentAccount, subscribeAccount } from './account';
-import { request, socket } from './socket';
+import { connectOnce, request, socket } from './socket';
 
 /*
  * Friends of the logged-in account, kept up to date in real time: while
@@ -55,7 +55,8 @@ async function act(send: Parameters<typeof request<object>>[0]): Promise<string 
 
 export const searchUsers = (query: string) => request((s) => s.emitWithAck('friends:search', { query }));
 export const askFriend = (userId: string) => act((s) => s.emitWithAck('friends:request', { userId }));
-export const answerFriend = (userId: string, accept: boolean) => act((s) => s.emitWithAck('friends:respond', { userId, accept }));
+export const answerFriend = (userId: string, accept: boolean) =>
+  act((s) => s.emitWithAck('friends:respond', { userId, accept }));
 export const removeFriend = (userId: string) => act((s) => s.emitWithAck('friends:remove', { userId }));
 
 /** Invites a friend into the room you are in. */
@@ -103,7 +104,7 @@ subscribeAccount(() => {
   if (id === wasAccount) return;
   wasAccount = id;
   if (account) {
-    socket.connect();
+    connectOnce();
     void loadFriends();
   } else {
     set({ view: null, invites: [], declined: [], playing: false });

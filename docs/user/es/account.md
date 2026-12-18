@@ -1,0 +1,41 @@
+# Cuenta y ajustes
+
+## Cuenta
+
+Puedes jugar sin cuenta, como invitado. Con una cuenta apareces en la clasificación, conservas tus puntos en cada dispositivo y puedes añadir amigos.
+
+Toca **Iniciar sesión** para registrarte con nombre de usuario, correo y contraseña. Los puntos que hiciste como invitado en ese dispositivo pasan a la nueva cuenta.
+
+- **¿Has olvidado tu contraseña?**: te enviamos por correo un enlace, válido 30 minutos. Al elegir la nueva contraseña se cierra la sesión en todos los demás dispositivos.
+- Después de registrarte, confirma tu correo con el enlace que te enviamos. Puedes jugar igualmente.
+- Puedes cambiar tu nombre de usuario desde el perfil, si el nuevo está libre.
+
+## Amigos
+
+Abre **Amigos** para buscar jugadores por nombre y enviar solicitudes. Ves si tus amigos están en línea o en partida.
+
+- **Invitar / Desafiar**: elige un juego y sus reglas; tu amigo recibe una invitación.
+- En una sala, **Invitar amigos** llama a más amigos. En los juegos por equipos puedes ponerlos en tu equipo.
+- Si un amigo no vio o cerró tu invitación, envíala otra vez tras 30 segundos con **Invitar de nuevo**.
+
+## Notificaciones
+
+En el perfil, en **Notificaciones**, activa **Notificaciones en este dispositivo** para recibir invitaciones a jugar y solicitudes de amistad incluso con la app cerrada. Actívalas en cada dispositivo que uses. Debajo del interruptor elige qué recibir: **Invitaciones a jugar**, **Solicitudes de amistad** y **Solicitudes aceptadas**. La elección vale en todos tus dispositivos. Así tus amigos pueden invitarte aunque estés desconectado. Mientras no lo hagas, la página de juegos y **Amigos** te lo sugieren: **Ahora no** oculta la sugerencia durante dos semanas.
+
+En iPhone y iPad, primero añade la app a la pantalla de inicio y luego actívalas desde la app.
+
+## Idioma
+
+El sitio está en italiano, inglés y español. Cámbialo desde el menú bajo tu avatar o desde el perfil. Con una cuenta, la elección te sigue en cada dispositivo.
+
+## Audio
+
+Ajusta efectos de sonido y música, cada uno con su volumen, en el perfil, en **Audio**. El altavoz de la barra superior silencia todo. Al principio la música está apagada.
+
+## Instalar la app
+
+La página de inicio ofrece instalar la app. En iPhone y iPad explica cómo hacerlo desde el menú Compartir. La app instalada se actualiza sola, nunca durante una partida: si llega una versión nueva mientras juegas, un aviso te dice que se actualizará cuando salgas de la partida.
+
+## Novedades
+
+La página **Novedades**, en el menú bajo tu avatar, lista los cambios de cada versión.

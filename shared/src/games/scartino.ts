@@ -1,5 +1,6 @@
 import { msg } from '../i18n';
 import type { GameOption, GameOptions, GameResult, MoveCheck, PlayerId, TurnBasedGame } from '../game';
+import { randomItem, shuffle } from '../random';
 
 /**
  * Scartino: discard a card of the same color or symbol as the one on top.
@@ -30,6 +31,8 @@ export interface ScartinoRules {
   stacking: boolean;
   /** A card identical to the last discarded one can be played out of turn. */
   twinCard: boolean;
+  /** The last card can be a special one (otherwise only numbers). */
+  specialFinish: boolean;
 }
 
 export const SCARTINO_OPTIONS: readonly GameOption[] = [
@@ -42,13 +45,23 @@ export const SCARTINO_OPTIONS: readonly GameOption[] = [
   {
     id: 'stacking',
     label: msg('Accumulo'),
-    description: msg('Rispondi a un Pesca 2 con un Pesca 2 e a un +4 con un +4: chi non risponde pesca il totale e salta il turno.'),
+    description: msg(
+      'Rispondi a un Pesca 2 con un Pesca 2 e a un +4 con un +4: chi non risponde pesca il totale e salta il turno.',
+    ),
     default: false,
   },
   {
     id: 'twinCard',
     label: msg('Carta gemella'),
-    description: msg('Chi ha una carta identica a quella appena scartata può giocarla subito, anche fuori turno: il gioco riprende da lui.'),
+    description: msg(
+      'Chi ha una carta identica a quella appena scartata può giocarla subito, anche fuori turno: il gioco riprende da lui.',
+    ),
+    default: false,
+  },
+  {
+    id: 'specialFinish',
+    label: msg('Chiusura speciale'),
+    description: msg('Puoi chiudere la partita anche con una carta speciale, non solo con un numero.'),
     default: false,
   },
 ];
@@ -138,15 +151,6 @@ export function scartinoDeck(): ScartinoCard[] {
   return cards.map((c, id) => ({ id, ...c }));
 }
 
-function shuffle<T>(list: T[]): T[] {
-  const a = list.slice();
-  for (let i = a.length - 1; i > 0; i--) {
-    const j = Math.floor(Math.random() * (i + 1));
-    [a[i], a[j]] = [a[j], a[i]];
-  }
-  return a;
-}
-
 /** Can `card` be discarded on `top` with the active color `color`? */
 export const scartinoCanPlay = (card: ScartinoCard, top: ScartinoCard, color: number) =>
   isWild(card) || card.color === color || card.face === top.face;
@@ -154,6 +158,10 @@ export const scartinoCanPlay = (card: ScartinoCard, top: ScartinoCard, color: nu
 /** As above, but with a stack in progress you can only respond with the same card. */
 const canPlayNow = (s: Pick<ScartinoState, 'pending' | 'color'>, card: ScartinoCard, top: ScartinoCard) =>
   s.pending > 0 ? card.face === top.face : scartinoCanPlay(card, top, s.color);
+
+/** Without the specialFinish rule the last card must be a number. */
+const canFinishWith = (s: Pick<ScartinoState, 'rules'>, hand: ScartinoCard[], card: ScartinoCard) =>
+  s.rules.specialFinish || hand.length > 1 || typeof card.face === 'number';
 
 const top = (s: ScartinoState) => s.discard[s.discard.length - 1];
 
@@ -195,7 +203,14 @@ function giveTurn(s: ScartinoState, from: number, next: number) {
 }
 
 /** Discards `card` from `me`'s hand and applies its effect (mutates `s`). */
-function discard(s: ScartinoState, me: number, cardId: number, color: number | undefined, call: boolean, twin: boolean) {
+function discard(
+  s: ScartinoState,
+  me: number,
+  cardId: number,
+  color: number | undefined,
+  call: boolean,
+  twin: boolean,
+) {
   const hand = s.hands[me];
   const card = hand.find((c) => c.id === cardId)!;
   s.hands[me] = hand.filter((c) => c !== card);
@@ -296,6 +311,7 @@ export const scartino: TurnBasedGame<ScartinoState, ScartinoMove> = {
         freeDraw: options?.freeDraw === true,
         stacking: options?.stacking === true,
         twinCard: options?.twinCard === true,
+        specialFinish: options?.specialFinish === true,
       },
       hands,
       deck,
@@ -339,10 +355,11 @@ export const scartino: TurnBasedGame<ScartinoState, ScartinoMove> = {
       case 'twin': {
         if (!s.rules.twinCard) return fail(msg('La carta gemella non è attiva'));
         if (s.twinFrom === null) return fail(msg('Troppo tardi per la carta gemella'));
-        if (s.twinFrom === me) return fail(msg("Hai appena scartato tu"));
+        if (s.twinFrom === me) return fail(msg('Hai appena scartato tu'));
         const card = hand.find((c) => c.id === m.card);
         if (!card) return fail(msg('Non hai questa carta'));
         if (!sameCard(card, top(s))) return fail(msg('La carta non è identica a quella scartata'));
+        if (!canFinishWith(s, hand, card)) return fail(msg("L'ultima carta deve essere un numero"));
         const r = discardExtras(card, m);
         if (r.error) return fail(r.error);
         return { ok: true, move: { type: 'twin', card: card.id, ...r.extras } };
@@ -353,7 +370,11 @@ export const scartino: TurnBasedGame<ScartinoState, ScartinoMove> = {
     switch (m.type) {
       case 'draw':
         if (s.drawn !== null) return fail(msg('Hai già pescato: gioca la carta o passa'));
-        if (s.pending === 0 && !s.rules.freeDraw && hand.some((c) => scartinoCanPlay(c, top(s), s.color))) {
+        if (
+          s.pending === 0 &&
+          !s.rules.freeDraw &&
+          hand.some((c) => scartinoCanPlay(c, top(s), s.color) && canFinishWith(s, hand, c))
+        ) {
           return fail(msg('Hai una carta da giocare'));
         }
         return { ok: true, move: { type: 'draw' } };
@@ -367,8 +388,11 @@ export const scartino: TurnBasedGame<ScartinoState, ScartinoMove> = {
         if (!card) return fail(msg('Non hai questa carta'));
         if (s.drawn !== null && card.id !== s.drawn) return fail(msg('Puoi giocare solo la carta pescata'));
         if (!canPlayNow(s, card, top(s))) {
-          return fail(s.pending > 0 ? msg('Rispondi con la stessa carta o pesca') : msg('Questa carta non si può scartare'));
+          return fail(
+            s.pending > 0 ? msg('Rispondi con la stessa carta o pesca') : msg('Questa carta non si può scartare'),
+          );
         }
+        if (!canFinishWith(s, hand, card)) return fail(msg("L'ultima carta deve essere un numero"));
         const r = discardExtras(card, m);
         if (r.error) return fail(r.error);
         return { ok: true, move: { type: 'play', card: card.id, ...r.extras } };
@@ -470,14 +494,14 @@ export function scartinoView(s: ScartinoState, viewer: PlayerId | null): Scartin
 export function scartinoPlayable(v: ScartinoView): number[] {
   if (v.winner !== null || v.me < 0 || v.turn !== v.me) return [];
   return v.hand
-    .filter((c) => (v.drawn === null || c.id === v.drawn) && canPlayNow(v, c, v.top))
+    .filter((c) => (v.drawn === null || c.id === v.drawn) && canPlayNow(v, c, v.top) && canFinishWith(v, v.hand, c))
     .map((c) => c.id);
 }
 
 /** Viewer's twin cards, playable even out of turn. */
 export function scartinoTwins(v: ScartinoView): number[] {
   if (!v.rules.twinCard || v.winner !== null || v.me < 0 || v.twinFrom === null || v.twinFrom === v.me) return [];
-  return v.hand.filter((c) => sameCard(c, v.top)).map((c) => c.id);
+  return v.hand.filter((c) => sameCard(c, v.top) && canFinishWith(v, v.hand, c)).map((c) => c.id);
 }
 
 /** Can the viewer draw now? */
@@ -492,7 +516,7 @@ export function scartinoBestColor(hand: ScartinoCard[]): number {
   for (const c of hand) if (c.color !== null) count[c.color]++;
   const max = Math.max(...count);
   const best = count.flatMap((n, i) => (n === max ? [i] : []));
-  return best[Math.floor(Math.random() * best.length)];
+  return randomItem(best);
 }
 
 /** Discard of `card` with color and "Scartino!" chosen by the CPU. */
@@ -513,12 +537,21 @@ function cpuDiscard(v: ScartinoView, card: ScartinoCard, forget: number) {
 export function scartinoCpuMove(v: ScartinoView, forget = 0.15): ScartinoMove {
   const playable = scartinoPlayable(v);
   if (playable.length === 0) return v.drawn !== null ? { type: 'pass' } : { type: 'draw' };
+  // Without specialFinish, keep a drawn number to close after the last special card.
+  if (!v.rules.specialFinish && v.drawn !== null && v.hand.length === 2) {
+    const other = v.hand.find((c) => c.id !== v.drawn)!;
+    const drawn = v.hand.find((c) => c.id === v.drawn)!;
+    if (typeof drawn.face === 'number' && typeof other.face !== 'number') return { type: 'pass' };
+  }
 
   const n = v.players.length;
   const next = (((v.me + v.direction) % n) + n) % n;
   const threat = v.counts[next] <= 2;
   const cards = v.hand.filter((c) => playable.includes(c.id));
+  // Without specialFinish, keep a number for last.
+  const lastSpecial = !v.rules.specialFinish && v.hand.length === 2;
   const score = (c: ScartinoCard) => {
+    if (lastSpecial && typeof c.face !== 'number') return 100;
     if (c.face === 'cambia4') return threat || v.pending > 0 ? 50 : -20;
     if (c.face === 'cambia') return -10;
     if (typeof c.face === 'number') return c.face + (c.color === v.color ? 2 : 0);
@@ -527,7 +560,7 @@ export function scartinoCpuMove(v: ScartinoView, forget = 0.15): ScartinoMove {
   };
   const best = Math.max(...cards.map(score));
   const options = cards.filter((c) => score(c) === best);
-  const card = options[Math.floor(Math.random() * options.length)];
+  const card = randomItem(options);
   return { type: 'play', ...cpuDiscard(v, card, forget) };
 }
 

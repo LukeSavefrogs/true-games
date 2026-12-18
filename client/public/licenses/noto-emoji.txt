@@ -1,4 +1,4 @@
-Avatar drawings: Noto Emoji by Google Inc.
+Avatar drawings and Colpo d'occhio pictures: Noto Emoji by Google Inc.
 https://github.com/googlefonts/noto-emoji
 Licensed under the Apache License, Version 2.0 (below).
 

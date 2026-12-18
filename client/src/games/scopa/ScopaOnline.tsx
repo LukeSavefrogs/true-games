@@ -1,5 +1,6 @@
-import { scopaCurrent, scopaSide, type ScopaView } from '@veroplay/shared';
+import { scopaCurrent, scopaOver, scopaSide, type ScopaView } from '@veroplay/shared';
 import type { OnlineGameProps } from '..';
+import { useTurnGap } from '../../components/cards/useTurnGap';
 import { TurnBanner } from '../../components/TurnBanner';
 import { ScopaTable, sideColor, SummaryDialog, useSummary } from './ScopaTable';
 
@@ -10,10 +11,13 @@ export function ScopaOnline({ room, me, sendMove }: OnlineGameProps) {
 }
 
 function ScopaOnlineGame({ view, room, me, sendMove }: OnlineGameProps & { view: ScopaView }) {
-  const summary = useSummary(view.summary, view.winner !== null);
+  const over = scopaOver(view);
+  // Spectators have no end screen (and no "Dettagli"), so they get the last summary at once.
+  const summary = useSummary(view.summary, over, over && me !== null);
   const nameOf = (id: string) => room.players.find((p) => p.id === id)?.name ?? '?';
   const name = (seat: number) => nameOf(view.players[seat]);
   const current = scopaCurrent(view);
+  const settling = useTurnGap(view.turn);
 
   return (
     <div className="game-area">
@@ -22,6 +26,7 @@ function ScopaOnlineGame({ view, room, me, sendMove }: OnlineGameProps & { view:
         <TurnBanner
           current={current}
           you={me}
+          settling={settling}
           name={nameOf}
           color={(id) => sideColor(scopaSide(view.players.indexOf(id)))}
         />

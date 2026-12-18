@@ -4,3 +4,6 @@
 *.ico binary
 *.jpg binary
 *.webp binary
+
+# Drizzle schema snapshots, written by `db:generate`: collapsed in GitHub diffs.
+server/drizzle/*/meta/*_snapshot.json linguist-generated=true

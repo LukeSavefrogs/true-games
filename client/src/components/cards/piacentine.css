@@ -1,7 +1,13 @@
 /* Face: the full picture of the card, as printed. */
 .pc-face {
-  display: block; width: 100%; height: 100%; object-fit: fill;
-  border-radius: inherit; background: #fff; pointer-events: none; user-select: none;
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: fill;
+  border-radius: inherit;
+  background: #fff;
+  pointer-events: none;
+  user-select: none;
 }
 
 /* Back: an inked lattice over a rose-lavender wash, in a white frame.
@@ -12,6 +18,9 @@
     repeating-linear-gradient(-45deg, transparent 0 4px, color-mix(in srgb, var(--ink) 22%, transparent) 4px 5px),
     linear-gradient(135deg, var(--rose), var(--lavender));
   background-clip: padding-box;
-  border-color: #fff; border-style: solid;
-  box-shadow: 0 0 0 1px rgb(45 40 67 / 0.2), 0 1px 3px rgb(45 40 67 / 0.35);
+  border-color: #fff;
+  border-style: solid;
+  box-shadow:
+    0 0 0 1px rgb(45 40 67 / 0.2),
+    0 1px 3px rgb(45 40 67 / 0.35);
 }

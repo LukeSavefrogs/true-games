@@ -1,40 +1,77 @@
 import { Trans } from '@lingui/react/macro';
 import { t, plural, ph } from '@lingui/core/macro';
 import { getGame } from '@veroplay/shared';
-import { ArrowLeft, Check, Crown, Eye, Share2, Tv } from 'lucide-react';
-import { useEffect, useRef, useState, type ReactNode } from 'react';
+import { ArrowLeft, Check, Crown, Eye, LogOut, Share2, Trophy, Tv } from 'lucide-react';
+import { useEffect, useMemo, useState, type FormEvent, type ReactNode } from 'react';
 import { Link, useNavigate, useParams } from 'react-router';
 import { Avatar } from '../components/Avatar';
+import { ConnectionNotice } from '../components/ConnectionNotice';
+import { useBackGuard } from '../components/backGuard';
+import { PlayerTitle } from '../components/PlayerTitle';
 import { GameOptionsForm } from '../components/GameOptionsForm';
 import { LeaveGameDialog } from '../components/LeaveGameDialog';
 import { NameForm } from '../components/NameForm';
 import { EndScreen } from '../components/EndScreen';
+import { RematchStatus } from '../components/RematchStatus';
+import { ErrorState } from '../components/ErrorState';
 import { RoomInvites } from '../components/RoomInvites';
 import { ReactionBubble, ReactionPicker } from '../components/Reactions';
 import { RulesButton } from '../components/RulesButton';
-import { findGame } from '../games';
+import { SuspendedGuard } from '../components/SuspendedGuard';
+import { findOnlineGame } from '../games';
+import { preloadGame } from '../games/lazyGame';
 import { listNames, tr } from '../i18n';
+import { MarathonBanner, MarathonEnd, MarathonLobby } from '../marathon/MarathonRoom';
 import { useAccount } from '../net/account';
 import { currentActiveGame, leaveGame, leaveIdleRoom, setActiveGame } from '../net/activeGame';
 import { getName } from '../net/storage';
 import { useRoom } from '../net/useRoom';
+import Door from '~icons/noto/door';
 
 export function RoomPage() {
   const { code = '' } = useParams();
   const account = useAccount();
   const [guestName, setName] = useState(getName());
+  const navigate = useNavigate();
+  // Decided on arrival only: switching the wrapper later (e.g. once the game
+  // starts and becomes the active one) would remount the room mid-game.
+  const rejoining = useMemo(() => currentActiveGame()?.code === code.toUpperCase(), [code]);
   if (account === undefined) return null;
   // With an account the server always uses the username.
   const name = account ? account.username : guestName;
   if (!name) return <NameForm onDone={setName} cta={t`Entra nella stanza`} />;
   // Guests can pick another name, e.g. if theirs belongs to an account.
-  return <Room code={code.toUpperCase()} name={name} changeName={account ? undefined : () => setName('')} />;
+  const room = <Room code={code.toUpperCase()} name={name} changeName={account ? undefined : () => setName('')} />;
+  // Going back to your game in progress asks nothing.
+  if (rejoining) return room;
+  // Playing online ends the single-player games left halfway, once confirmed.
+  return (
+    <SuspendedGuard key={code} onCancel={() => navigate('/games')}>
+      {room}
+    </SuspendedGuard>
+  );
 }
 
 function Room({ code, name, changeName }: { code: string; name: string; changeName?: () => void }) {
   const navigate = useNavigate();
   const account = useAccount();
-  const { room, me, error, connected, reactions, start, sendMove, setOptions, react } = useRoom(code, name);
+  const {
+    room,
+    me,
+    error,
+    notFound,
+    connected,
+    stalled,
+    updating,
+    reactions,
+    start,
+    rematch,
+    sendMove,
+    streamMove,
+    setOptions,
+    react,
+    pick,
+  } = useRoom(code, name);
   const [copied, setCopied] = useState(false);
   const playing = !!me && room?.status === 'playing' && room.players.some((p) => p.id === me);
   // Kept while you look at other pages, to come back here; dropped once you
@@ -45,9 +82,14 @@ function Room({ code, name, changeName }: { code: string; name: string; changeNa
     if (playing && gameId && me) setActiveGame({ code, gameId, me });
     else if (settled && currentActiveGame()?.code === code) setActiveGame(null);
   }, [playing, settled, code, gameId, me]);
+  // Fetch the game's screens while the room waits in the lobby.
+  useEffect(() => {
+    const game = findOnlineGame(gameId);
+    if (game) preloadGame(game);
+  }, [gameId]);
   // Going back (or "Esci") asks first, while the game is on.
   const [confirmLeave, setConfirmLeave] = useState(false);
-  useBackGuard(playing, code, () => setConfirmLeave(true));
+  useBackGuard(playing, `/room/${code}`, () => setConfirmLeave(true));
   // The game ended meanwhile: don't ask again at the rematch.
   useEffect(() => {
     if (!playing) setConfirmLeave(false);
@@ -55,14 +97,14 @@ function Room({ code, name, changeName }: { code: string; name: string; changeNa
   // Hides the others' reactions until turned back on (one's own still show).
   const [muted, setMuted] = useState(false);
   // Some games show the last move first (e.g. a reveal), then the end screen.
-  const ended = useHeld(!!room?.result, findGame(room?.gameId)?.endDelayMs ?? 0);
+  const ended = useHeld(!!room?.result, findOnlineGame(room?.gameId)?.endDelayMs ?? 0);
 
   function exit() {
     setConfirmLeave(false);
     // Not in this room (e.g. it wasn't found): don't leave a game elsewhere.
     if (me) leaveGame();
     else leaveIdleRoom();
-    navigate(room ? `/game/${room.gameId}` : '/', { replace: playing });
+    navigate(room ? (room.marathon ? '/marathon' : `/game/${room.gameId}`) : '/games', { replace: playing });
   }
 
   async function share() {
@@ -76,19 +118,38 @@ function Room({ code, name, changeName }: { code: string; name: string; changeNa
     }
   }
 
+  if (error && (!room || !me)) {
+    return (
+      <ErrorState
+        icon={<Door />}
+        title={error}
+        message={notFound ? t`Il codice potrebbe essere sbagliato, o la partita è già finita.` : undefined}
+      >
+        <button className="btn primary" onClick={exit}>
+          {room ? t`Torna indietro` : t`Vai ai giochi`}
+        </button>
+        {notFound ? (
+          <OtherCode />
+        ) : (
+          changeName && <button className="btn" onClick={changeName}>{t`Cambia nome`}</button>
+        )}
+      </ErrorState>
+    );
+  }
+
   if (!room || !me) {
     return (
       <div className="card stack">
-        <p>{error ?? t`Connessione alla stanza…`}</p>
-        {error && changeName && (
-          <button className="btn primary" onClick={changeName}>{t`Cambia nome`}</button>
-        )}
+        <p>{t`Connessione alla stanza…`}</p>
         <button className="btn" onClick={exit}>{t`Torna indietro`}</button>
       </div>
     );
   }
 
-  const game = findGame(room.gameId);
+  const game = findOnlineGame(room.gameId);
+  // Marathon rooms: the draft before the games, the series around them.
+  const marathon = room.marathon ? { ...room, marathon: room.marathon } : null;
+  const offline = !connected || stalled;
   const isHost = room.hostId === me;
   const enough = room.players.length >= room.minPlayers;
   // Player count the game doesn't allow (e.g. Scopa with 3).
@@ -102,7 +163,9 @@ function Room({ code, name, changeName }: { code: string; name: string; changeNa
   );
   // Accounts can call their friends in, while there are free seats.
   const canInvite = !!account && room.status !== 'playing' && room.players.length < room.maxPlayers;
-  const playerName = (id: string) => room.players.find((p) => p.id === id)?.name ?? '?';
+  // Seats of the computer (e.g. Burraco in pairs) aren't players of the room.
+  const playerName = (id: string) =>
+    [...room.players, ...room.gone].find((p) => p.id === id)?.name ?? (/^cpu\d+$/.test(id) ? t`Computer` : '?');
 
   let end: ReactNode = null;
   if (room.result && ended) {
@@ -111,19 +174,44 @@ function Room({ code, name, changeName }: { code: string; name: string; changeNa
     const earned = pts === undefined ? '' : plural(pts, { one: '+# punto', other: '+# punti' });
     const outcome = w.length === 0 ? 'draw' : w.includes(me) ? 'win' : 'loss';
     const detail =
-      outcome !== 'loss' ? earned : (
+      outcome !== 'loss' ? (
+        earned
+      ) : (
         <>
-          {plural(w.length, { one: `Ha vinto ${ph({ names: listNames(w.map(playerName)) })}`, other: `Hanno vinto ${ph({ names: listNames(w.map(playerName)) })}` })}
+          {plural(w.length, {
+            one: `Ha vinto ${ph({ names: listNames(w.map(playerName)) })}`,
+            other: `Hanno vinto ${ph({ names: listNames(w.map(playerName)) })}`,
+          })}
           {pts ? ` · ${earned}` : ''}
         </>
       );
-    // Anyone can ask for the rematch, with the same players and rules.
-    end = (
-      <EndScreen outcome={outcome} detail={detail} onRematch={start} rematchDisabled={!enough || !!invalidPlayers} onBack={leaveGame}>
-        {optionsForm}
+    // Once everyone asks for the rematch, the room goes back to the lobby (rules, then the host starts).
+    const asked = room.rematch.includes(me);
+    const goneNames = listNames(room.gone.map((p) => p.name));
+    const blocked = invalidPlayers
+      ? tr(invalidPlayers)
+      : enough
+        ? null
+        : room.gone.length > 0
+          ? plural(room.gone.length, {
+              one: `${ph({ goneNames })} ha lasciato la stanza: la rivincita non è più possibile.`,
+              other: `${ph({ goneNames })} hanno lasciato la stanza: la rivincita non è più possibile.`,
+            })
+          : t`Non ci sono più abbastanza giocatori per la rivincita.`;
+    end = marathon ? (
+      <MarathonEnd room={marathon} me={me} points={detail} onStart={start} onBack={leaveGame} />
+    ) : (
+      <EndScreen
+        outcome={outcome}
+        detail={detail}
+        onRematch={() => rematch(!asked)}
+        rematchDisabled={!!blocked}
+        rematchAsked={asked}
+        rematchCount={room.rematch.length > 0 && !blocked ? `${room.rematch.length}/${room.players.length}` : undefined}
+        onBack={leaveGame}
+      >
         {canInvite && <RoomInvites room={room} />}
-        {invalidPlayers && <p className="error">{tr(invalidPlayers)}</p>}
-        {!enough && <p className="muted">{t`Non ci sono più abbastanza giocatori per la rivincita.`}</p>}
+        <RematchStatus room={room} me={me} blocked={blocked} />
       </EndScreen>
     );
   }
@@ -135,10 +223,18 @@ function Room({ code, name, changeName }: { code: string; name: string; changeNa
           <ArrowLeft size={18} /> {t`Esci`}
         </button>
         <span className="muted with-icon">
-          {game && <game.icon size={16} />} {game && tr(game.name)}
+          {marathon && <Trophy size={16} />}
+          {marathon && room.status === 'lobby' && t`Maratona`}
+          {game && !(marathon && room.status === 'lobby') && (
+            <>
+              <game.icon size={16} /> {tr(game.name)}
+            </>
+          )}
         </span>
         <span className="row">
-          {game && <RulesButton Rules={game.Rules} title={tr(game.name)} discreet={room.status !== 'lobby'} />}
+          {game && !(marathon && room.status === 'lobby') && (
+            <RulesButton Rules={game.Rules} title={tr(game.name)} discreet={room.status !== 'lobby'} />
+          )}
           <Link to={`/watch/${code}`} target="_blank" className="room-code" title={t`Apri lo schermo spettatore`}>
             <Tv size={16} />
           </Link>
@@ -147,23 +243,33 @@ function Room({ code, name, changeName }: { code: string; name: string; changeNa
           </button>
         </span>
       </div>
-      {!connected && <p className="error">{t`Connessione persa, riconnessione…`}</p>}
+      <ConnectionNotice problem={updating ? 'updating' : !connected ? 'lost' : stalled ? 'stalled' : null} />
 
       {/* Pinned during a game, so reactions stay in view while scrolling the board. */}
       <ul className={room.status === 'lobby' ? 'players' : 'players pinned'}>
         {room.players.map((p, i) => (
           <li key={p.id} className={p.connected ? '' : 'offline'}>
-            <Avatar id={p.avatar} name={p.name} size={26} />
+            <Avatar id={p.avatar} name={p.name} size={26} frame={p.frame} />
             {p.name}
+            <PlayerTitle id={p.title} />
             {p.id === me && ` (${t`tu`})`}
             {p.id === room.hostId && <Crown size={14} className="crown" aria-label={t`Host`} />}
-            {room.teams && <span className={`team-tag team-${room.teams[i]}`}>{t`Squadra ${ph({ n: room.teams[i] + 1 })}`}</span>}
+            {room.teams && (
+              <span className={`team-tag team-${room.teams[i]}`}>{t`Squadra ${ph({ n: room.teams[i] + 1 })}`}</span>
+            )}
             {reactions[p.id] && (!muted || p.id === me) && (
               <ReactionBubble key={reactions[p.id].key} reaction={reactions[p.id].reaction} />
             )}
           </li>
         ))}
-        {Array.from({ length: Math.max(0, room.minPlayers - room.players.length) }, (_, i) => (
+        {room.gone.map((p) => (
+          <li key={p.id} className="offline gone" title={t`Ha lasciato la stanza`}>
+            <Avatar id={p.avatar} name={p.name} size={26} frame={p.frame} />
+            {p.name}
+            <LogOut size={14} aria-label={t`Ha lasciato la stanza`} />
+          </li>
+        ))}
+        {Array.from({ length: Math.max(0, room.minPlayers - room.players.length - room.gone.length) }, (_, i) => (
           <li key={`empty-${i}`} className="empty">{t`In attesa…`}</li>
         ))}
       </ul>
@@ -173,7 +279,18 @@ function Room({ code, name, changeName }: { code: string; name: string; changeNa
         </p>
       )}
 
-      {room.status === 'lobby' && (
+      {room.status === 'lobby' && marathon && (
+        <MarathonLobby room={marathon} me={me} code={code} onPick={pick} onStart={start} />
+      )}
+      {room.status === 'lobby' && marathon && canInvite && (
+        <div className="card stack center">
+          <RoomInvites room={room} />
+        </div>
+      )}
+
+      {room.status === 'playing' && marathon && <MarathonBanner room={marathon} />}
+
+      {room.status === 'lobby' && !marathon && (
         <div className="card stack center">
           {optionsForm}
           {canInvite && <RoomInvites room={room} />}
@@ -187,13 +304,26 @@ function Room({ code, name, changeName }: { code: string; name: string; changeNa
             )
           ) : (
             <p>
-              <Trans>Condividi il codice <b>{code}</b> per invitare qualcuno.</Trans>
+              <Trans>
+                Condividi il codice <b>{code}</b> per invitare qualcuno.
+              </Trans>
             </p>
           )}
         </div>
       )}
 
-      {room.status !== 'lobby' && game && <game.Online room={room} me={me} sendMove={sendMove} />}
+      {room.status !== 'lobby' && game && (
+        // The table keeps the names of who left after the game.
+        // Offline or stalling, moves are dropped: the board says so and takes no taps.
+        <div className={offline ? 'room-game offline' : 'room-game'} inert={offline}>
+          <game.Online
+            room={room.gone.length ? { ...room, players: [...room.players, ...room.gone] } : room}
+            me={me}
+            sendMove={sendMove}
+            streamMove={streamMove}
+          />
+        </div>
+      )}
 
       {end}
 
@@ -206,36 +336,26 @@ function Room({ code, name, changeName }: { code: string; name: string; changeNa
   );
 }
 
-/** Marks the history entries this page adds to catch "back". */
-const GUARD = 'veroplay:back-guard';
-const guarded = () => !!(history.state as Record<string, unknown> | null)?.[GUARD];
-const pushGuard = () => history.pushState({ ...(history.state as object | null), [GUARD]: true }, '');
-
-/**
- * While `on`, the browser's back button calls `onBack` instead of leaving
- * the page: an extra history entry for the same page takes the first "back".
- */
-function useBackGuard(on: boolean, code: string, onBack: () => void) {
-  const callback = useRef(onBack);
-  callback.current = onBack;
-  useEffect(() => {
-    if (!on) return;
-    if (!guarded()) pushGuard();
-    const onPop = () => {
-      // Forward onto the guard, or a jump of several entries away from the room.
-      if (guarded() || location.pathname.toUpperCase() !== `/ROOM/${code}`) return;
-      pushGuard();
-      callback.current();
-    };
-    addEventListener('popstate', onPop);
-    return () => removeEventListener('popstate', onPop);
-  }, [on, code]);
-  // Once the game is over, the extra entry would only make "back" do nothing once.
-  const was = useRef(on);
-  useEffect(() => {
-    if (was.current && !on && guarded()) history.back();
-    was.current = on;
-  }, [on]);
+/** Joins another room, for when the code didn't match one. */
+function OtherCode() {
+  const navigate = useNavigate();
+  const [code, setCode] = useState('');
+  const join = (e: FormEvent) => {
+    e.preventDefault();
+    if (code.trim().length >= 4) navigate(`/room/${code.trim().toUpperCase()}`);
+  };
+  return (
+    <form className="row" onSubmit={join}>
+      <input
+        className="code-input"
+        value={code}
+        onChange={(e) => setCode(e.target.value.toUpperCase())}
+        placeholder={t`CODICE`}
+        maxLength={4}
+      />
+      <button className="btn" disabled={code.trim().length < 4}>{t`Entra`}</button>
+    </form>
+  );
 }
 
 /** `on`, turning true only `ms` after it does (false again at once). */

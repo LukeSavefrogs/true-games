@@ -10,9 +10,8 @@ import { Avatar } from './Avatar';
 export function InviteToasts() {
   const { invites, declined, playing } = useFriends();
   const navigate = useNavigate();
-  if (invites.length === 0 && declined.length === 0) return null;
   return (
-    <div className="toasts" role="status" aria-live="polite">
+    <>
       {invites.map((invite) => {
         const game = tr(findGame(invite.gameId)?.name ?? invite.gameId);
         const name = invite.from.name;
@@ -21,7 +20,12 @@ export function InviteToasts() {
             <Avatar id={invite.from.avatar} name={name} size={36} />
             <span className="toast-text">
               <b className="with-icon">
-                <Swords size={16} /> {invite.team ? t`${ph({ name })} ti vuole in squadra a ${ph({ game })}` : t`${ph({ name })} ti sfida a ${ph({ game })}`}
+                <Swords size={16} />{' '}
+                {invite.marathon
+                  ? t`${ph({ name })} ti sfida a una maratona`
+                  : invite.team
+                    ? t`${ph({ name })} ti vuole in squadra a ${ph({ game })}`
+                    : t`${ph({ name })} ti sfida a ${ph({ game })}`}
               </b>
             </span>
             <span className="toast-actions">
@@ -55,6 +59,6 @@ export function InviteToasts() {
           </button>
         </div>
       )}
-    </div>
+    </>
   );
 }

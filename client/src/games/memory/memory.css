@@ -1,0 +1,202 @@
+:root {
+  --mem-0: light-dark(#e0619f, #f4a6c9);
+  --mem-1: light-dark(#35aa9f, #95e4dc);
+}
+
+.mem-setup {
+  width: min(94vw, 460px);
+}
+.mem-players {
+  align-items: center;
+}
+.mem-players > span {
+  gap: 0.35rem;
+}
+.mem-notice {
+  min-height: 1.4em;
+  margin: 0;
+  color: var(--muted);
+  font-weight: 600;
+  text-align: center;
+}
+
+.mem-icon {
+  display: inline-block;
+  flex: none;
+  border-radius: 3px;
+  box-shadow: inset 0 0 0 2px rgb(255 255 255 / 0.45);
+}
+.mem-s0 {
+  --seat: var(--mem-0);
+}
+.mem-s1 {
+  --seat: var(--mem-1);
+}
+.mem-icon {
+  background: var(--seat);
+}
+
+/* Pairs found: a small pile of the player's colour */
+.mem-pile {
+  min-width: 1.7em;
+  padding: 0.05rem 0.35rem;
+  border-radius: 6px;
+  text-align: center;
+  background: color-mix(in srgb, var(--seat) 30%, var(--card));
+  border: 1.5px solid var(--seat);
+  box-shadow: 2px 2px 0 color-mix(in srgb, var(--seat) 45%, var(--card));
+  font-variant-numeric: tabular-nums;
+}
+
+.mem-board {
+  --gap: clamp(4px, 1.2vw, 8px);
+  display: grid;
+  grid-template-columns: repeat(var(--cols), 1fr);
+  gap: var(--gap);
+  width: min(94vw, max(var(--cols) * 86px, (var(--board-big) - 4rem) * var(--cols) / var(--rows)));
+  padding: var(--gap);
+  border-radius: var(--radius);
+  background: color-mix(in srgb, var(--mint) 18%, var(--card));
+}
+.mem-slot {
+  aspect-ratio: 1;
+  padding: 0;
+  border: none;
+  background: none;
+  cursor: pointer;
+  perspective: 600px;
+  border-radius: 10px;
+}
+.mem-slot:disabled {
+  cursor: default;
+}
+.mem-slot:focus-visible {
+  outline: 3px solid var(--ink);
+  outline-offset: 2px;
+}
+
+.mem-card {
+  position: relative;
+  display: block;
+  width: 100%;
+  height: 100%;
+  transition:
+    opacity 0.4s,
+    transform 0.4s;
+}
+.mem-inner {
+  position: absolute;
+  inset: 0;
+  transform-style: preserve-3d;
+  transition: transform 0.45s cubic-bezier(0.3, 0.7, 0.4, 1);
+}
+.mem-card.up .mem-inner {
+  transform: rotateY(180deg);
+}
+.mem-back,
+.mem-face {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  border-radius: 10px;
+  backface-visibility: hidden;
+  border: 2px solid var(--card);
+  box-shadow: 0 2px 5px rgb(60 30 80 / 0.18);
+}
+.mem-face {
+  transform: rotateY(180deg);
+  background: var(--card);
+  padding: 12%;
+}
+.mem-face svg {
+  width: 100%;
+  height: 100%;
+}
+.mem-face b {
+  font-size: 1.2rem;
+  color: var(--muted);
+}
+
+/* Backs: pink or lavender, with a watercolor diamond pattern */
+.mem-back {
+  --tone: var(--lavender);
+  background:
+    radial-gradient(circle at 50% 50%, color-mix(in srgb, var(--card) 70%, transparent) 0 14%, transparent 15%),
+    repeating-linear-gradient(45deg, color-mix(in srgb, var(--card) 35%, transparent) 0 2px, transparent 2px 9px),
+    repeating-linear-gradient(-45deg, color-mix(in srgb, var(--card) 35%, transparent) 0 2px, transparent 2px 9px),
+    color-mix(in srgb, var(--tone) 75%, var(--card));
+  outline: 1.5px solid color-mix(in srgb, var(--tone) 60%, var(--ink) 15%);
+  outline-offset: -6px;
+}
+.mem-back-1 {
+  --tone: var(--rose);
+}
+.mem-slot:not(:disabled):hover .mem-back {
+  filter: brightness(1.06);
+  transform: translateY(-2px);
+}
+
+/* Found: faded, with the colour of who took it */
+.mem-card.taken {
+  opacity: 0.45;
+  transform: scale(0.82);
+}
+.mem-card.taken .mem-face {
+  border-color: var(--owner);
+  box-shadow: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .mem-inner,
+  .mem-card {
+    transition: none;
+  }
+}
+
+/* Rules */
+.rules-mem {
+  display: grid;
+  grid-template-columns: repeat(var(--cols), 26px);
+  gap: 3px;
+}
+.rules-mem .mem-card {
+  width: 26px;
+  height: 26px;
+}
+.rules-mem .mem-face {
+  padding: 10%;
+  border-width: 1px;
+}
+.rules-mem .mem-back {
+  outline-offset: -3px;
+  background-size: auto;
+}
+.rules-mem-sizes {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1rem;
+  align-items: end;
+  justify-content: center;
+}
+.rules-mem-size {
+  display: grid;
+  justify-items: center;
+  gap: 0.3rem;
+  font-size: 0.85rem;
+  font-weight: 600;
+}
+.rules-mem-size i {
+  display: grid;
+  grid-template-columns: repeat(var(--cols), 7px);
+  gap: 2px;
+}
+.rules-mem-size i span {
+  width: 7px;
+  height: 7px;
+  border-radius: 2px;
+  background: var(--lavender);
+}
+.rules-mem-size i span:nth-child(odd) {
+  background: var(--rose);
+}

@@ -6,56 +6,112 @@
       "idx": 0,
       "version": "6",
       "when": 1797116352661,
-      "tag": "0000_initial",
+      "tag": "20261212225912_initial",
       "breakpoints": true
     },
     {
       "idx": 1,
       "version": "6",
       "when": 1797118894925,
-      "tag": "0001_accounts",
+      "tag": "20261212234134_accounts",
       "breakpoints": true
     },
     {
       "idx": 2,
       "version": "6",
       "when": 1797157111574,
-      "tag": "0002_avatars",
+      "tag": "20261213101831_avatars",
       "breakpoints": true
     },
     {
       "idx": 3,
       "version": "6",
       "when": 1797159244942,
-      "tag": "0003_add_favorites",
+      "tag": "20261213105404_add_favorites",
       "breakpoints": true
     },
     {
       "idx": 4,
       "version": "6",
       "when": 1797164545414,
-      "tag": "0004_convert_points",
+      "tag": "20261213122225_convert_points",
       "breakpoints": true
     },
     {
       "idx": 5,
       "version": "6",
       "when": 1797167087949,
-      "tag": "0005_add_user_lang",
+      "tag": "20261213130447_add_user_lang",
       "breakpoints": true
     },
     {
       "idx": 6,
       "version": "6",
       "when": 1797170006927,
-      "tag": "0006_add_friendships",
+      "tag": "20261213135326_add_friendships",
       "breakpoints": true
     },
     {
       "idx": 7,
       "version": "6",
       "when": 1797170543108,
-      "tag": "0007_add_mission_rewards",
+      "tag": "20261213140223_add_mission_rewards",
+      "breakpoints": true
+    },
+    {
+      "idx": 8,
+      "version": "6",
+      "when": 1797266620417,
+      "tag": "20261214164340_add_solo_results",
+      "breakpoints": true
+    },
+    {
+      "idx": 9,
+      "version": "6",
+      "when": 1797268242029,
+      "tag": "20261214171042_add_user_rewards",
+      "breakpoints": true
+    },
+    {
+      "idx": 10,
+      "version": "6",
+      "when": 1797280652203,
+      "tag": "20261214203732_add_room_snapshots",
+      "breakpoints": true
+    },
+    {
+      "idx": 11,
+      "version": "6",
+      "when": 1797286043085,
+      "tag": "20261214220723_add_game_releases",
+      "breakpoints": true
+    },
+    {
+      "idx": 12,
+      "version": "6",
+      "when": 1797320891865,
+      "tag": "20261215074811_add_password_resets",
+      "breakpoints": true
+    },
+    {
+      "idx": 13,
+      "version": "6",
+      "when": 1797332434848,
+      "tag": "20261215110034_add_email_verification",
+      "breakpoints": true
+    },
+    {
+      "idx": 14,
+      "version": "6",
+      "when": 1797424382300,
+      "tag": "20261216123302_add_push_subscriptions",
+      "breakpoints": true
+    },
+    {
+      "idx": 15,
+      "version": "6",
+      "when": 1797426740246,
+      "tag": "20261216131220_add_push_off",
       "breakpoints": true
     }
   ]

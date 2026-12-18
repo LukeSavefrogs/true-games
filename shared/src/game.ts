@@ -60,9 +60,10 @@ export interface TurnBasedGame<S, M> {
   checkPlayers?(count: number): string | null;
   /**
    * Team of each seat when `count` players play in teams (e.g. `[0, 1, 0, 1]`
-   * for two couples), null when everyone plays for themselves.
+   * for two couples), null when everyone plays for themselves. Without
+   * `options`, as with the default variants.
    */
-  teams?(count: number): number[] | null;
+  teams?(count: number, options?: GameOptions): number[] | null;
   /** `options` always holds a value for every declared variant. */
   setup(players: PlayerId[], options?: GameOptions): S;
   currentPlayer(state: S): PlayerId | null;
@@ -85,6 +86,18 @@ export interface TurnBasedGame<S, M> {
   deadline?(state: S): number | null;
   /** Applies the deadlines passed by `now` (e.g. a turn timed out). */
   expire?(state: S, now: number): S;
+  /**
+   * Real-time game (e.g. Air Hockey): moves arrive many times a second and
+   * only steer the state, so the server applies them without sending it;
+   * `deadline` and `expire` run the game and every tick sends it. The
+   * server interrupts it after IDLE_SECONDS without moves.
+   */
+  realtime?: boolean;
+  /**
+   * Real time: the game stands still at `now` because a player is
+   * disconnected (called at every tick instead of `expire`).
+   */
+  pause?(state: S, now: number): S;
 }
 
 /**
@@ -92,7 +105,11 @@ export interface TurnBasedGame<S, M> {
  * invited as teammates) ends up in the same team, where there is room. Who
  * isn't paired keeps their team if possible; within a team the order is kept.
  */
-export function seatTeams(ids: PlayerId[], pattern: number[], partners: readonly (readonly [PlayerId, PlayerId])[]): PlayerId[] {
+export function seatTeams(
+  ids: PlayerId[],
+  pattern: number[],
+  partners: readonly (readonly [PlayerId, PlayerId])[],
+): PlayerId[] {
   if (ids.length !== pattern.length) return ids;
   const teams = [...new Set(pattern)];
   const free = new Map(teams.map((t) => [t, pattern.filter((x) => x === t).length]));

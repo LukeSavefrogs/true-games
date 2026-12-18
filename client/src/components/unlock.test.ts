@@ -1,8 +1,13 @@
 import { i18n } from '@lingui/core';
-import { beforeAll, describe, expect, it } from 'vitest';
+import { beforeAll, describe, expect, it, vi } from 'vitest';
 import { messages as en } from '../i18n/locales/en.po';
 import { messages as it_ } from '../i18n/locales/it.po';
+import { missionText } from './missionRules';
 import { formatMinutes, unlockHint } from './unlock';
+
+// The games (through missionRules) send single-player results and presence: no socket here.
+vi.mock('../net/solo', () => ({ reportSolo: () => {} }));
+vi.mock('../net/localPlay', () => ({ usePlayingHere: () => {}, useGameOverHere: () => {} }));
 
 beforeAll(() => {
   i18n.load({ it: it_, en });
@@ -42,5 +47,20 @@ describe('unlockHint', () => {
     i18n.activate('en');
     expect(unlockHint({ kind: 'games', count: 1 })).toBe('Play 1 online game');
     expect(unlockHint({ kind: 'mission', missionId: 'fast-3' })).toBe('Mission: Complete 3 timed challenges');
+  });
+});
+
+describe('missionText', () => {
+  it('names the game, the score and the level of single-player missions', () => {
+    i18n.activate('it');
+    expect(missionText({ kind: 'soloScore', gameId: 'snake', count: 500 })).toBe('Snake: mangia 500 frutti in totale');
+    expect(missionText({ kind: 'soloBest', gameId: 'snake', count: 30, level: 'hard' })).toBe(
+      'Snake: mangia 30 frutti in una partita (Difficile)',
+    );
+    expect(missionText({ kind: 'soloGames', gameId: 'sudoku', count: 10, won: true, minLevel: 'medium' })).toBe(
+      'Sudoku: vinci 10 partite (Medio o superiore)',
+    );
+    i18n.activate('en');
+    expect(missionText({ kind: 'soloPlaytime', gameId: 'snake', minutes: 120 })).toBe('Snake: play for 2 hours');
   });
 });

@@ -3,6 +3,8 @@ import { t, ph } from '@lingui/core/macro';
 import { LUDO_BASE, ludoIsSafe, type LudoState } from '@veroplay/shared';
 import { useEffect, useState } from 'react';
 
+import { playSound } from '../../audio';
+import { DieFace, useTumble } from '../../components/dice';
 import { BASE_ORIGIN, COLOR_NAMES, HOME_COLUMN, TRACK, tokenPoint } from './geometry';
 import './ludo.css';
 
@@ -12,43 +14,51 @@ const STEP_MS = 120;
  * Pawns advance one square at a time toward their actual position; captured
  * ones go back to base after the capturing pawn has arrived.
  */
-function useSteppedTokens(target: number[][]) {
+export function useSteppedTokens(target: number[][]) {
   const [shown, setShown] = useState(target);
-  const sameShape =
-    shown.length === target.length && shown.every((row, i) => row.length === target[i].length);
+  const sameShape = shown.length === target.length && shown.every((row, i) => row.length === target[i].length);
   const pending = sameShape && shown.some((row, i) => row.some((p, j) => p !== target[i][j]));
 
   useEffect(() => {
     if (!pending) return;
     const id = setTimeout(() => {
-      setShown((prev) => {
-        const forward = (p: number, to: number) => p !== LUDO_BASE && to > p;
-        const moving = prev.some((row, i) => row.some((p, j) => forward(p, target[i][j])));
-        return prev.map((row, i) =>
-          row.map((p, j) => {
-            const to = target[i][j];
-            if (p === to) return p;
-            if (forward(p, to)) return p + 1;
-            return moving ? p : to; // leaving the base and captured pawns
-          }),
-        );
-      });
+      const forward = (p: number, to: number) => p !== LUDO_BASE && to > p;
+      const moving = shown.some((row, i) => row.some((p, j) => forward(p, target[i][j])));
+      let captured = false;
+      const next = shown.map((row, i) =>
+        row.map((p, j) => {
+          const to = target[i][j];
+          if (p === to) return p;
+          if (forward(p, to)) return p + 1;
+          if (moving) return p;
+          // Leaving the base, or captured and sent back there.
+          if (to === LUDO_BASE) captured = true;
+          return to;
+        }),
+      );
+      // A tap for every square, a thud for a pawn sent home. Every pawn going
+      // back to base at once is a new game (e.g. a rematch), not a capture.
+      const newGame = target.every((row) => row.every((p) => p === LUDO_BASE));
+      if (!captured) playSound('step', 0, 0.5);
+      else if (!newGame) playSound('capture');
+      setShown(next);
     }, STEP_MS);
     return () => clearTimeout(id);
   }, [pending, shown, target]);
 
-  return sameShape ? shown : target;
+  return { tokens: sameShape ? shown : target, moving: pending };
 }
 
 interface Props {
   state: LudoState;
+  /** Pawn positions on screen, from `useSteppedTokens`. */
+  tokens: number[][];
   /** Movable pawns of the current player. */
   movable: number[];
   onToken: (token: number) => void;
 }
 
-export function LudoBoard({ state, movable, onToken }: Props) {
-  const tokens = useSteppedTokens(state.tokens);
+export function LudoBoard({ state, tokens, movable, onToken }: Props) {
   const turnColor = state.colors[state.turn];
 
   // Pawns on the same square: placed side by side and shrunk.
@@ -82,11 +92,17 @@ export function LudoBoard({ state, movable, onToken }: Props) {
           return (
             <g key={sq} className={startOf !== null ? `c${startOf}` : ''}>
               <rect
-                x={c + 0.04} y={r + 0.04} width="0.92" height="0.92" rx="0.12"
+                x={c + 0.04}
+                y={r + 0.04}
+                width="0.92"
+                height="0.92"
+                rx="0.12"
                 className={startOf !== null ? 'ludo-cell colored' : 'ludo-cell'}
               />
               {ludoIsSafe(sq) && (
-                <text x={c + 0.5} y={r + 0.56} className="ludo-star">★</text>
+                <text x={c + 0.5} y={r + 0.56} className="ludo-star">
+                  ★
+                </text>
               )}
             </g>
           );
@@ -94,14 +110,30 @@ export function LudoBoard({ state, movable, onToken }: Props) {
         {HOME_COLUMN.map((cells, color) => (
           <g key={color} className={`c${color}`}>
             {cells.map(([r, c], i) => (
-              <rect key={i} x={c + 0.04} y={r + 0.04} width="0.92" height="0.92" rx="0.12" className="ludo-cell colored" />
+              <rect
+                key={i}
+                x={c + 0.04}
+                y={r + 0.04}
+                width="0.92"
+                height="0.92"
+                rx="0.12"
+                className="ludo-cell colored"
+              />
             ))}
           </g>
         ))}
-        <g className="c0"><polygon points="6,6 7.5,7.5 6,9" className="ludo-finish" /></g>
-        <g className="c1"><polygon points="6,6 7.5,7.5 9,6" className="ludo-finish" /></g>
-        <g className="c2"><polygon points="9,6 7.5,7.5 9,9" className="ludo-finish" /></g>
-        <g className="c3"><polygon points="6,9 7.5,7.5 9,9" className="ludo-finish" /></g>
+        <g className="c0">
+          <polygon points="6,6 7.5,7.5 6,9" className="ludo-finish" />
+        </g>
+        <g className="c1">
+          <polygon points="6,6 7.5,7.5 9,6" className="ludo-finish" />
+        </g>
+        <g className="c2">
+          <polygon points="9,6 7.5,7.5 9,9" className="ludo-finish" />
+        </g>
+        <g className="c3">
+          <polygon points="6,9 7.5,7.5 9,9" className="ludo-finish" />
+        </g>
         <g className={`c${turnColor}`}>
           <circle cx="7.5" cy="7.5" r="0.35" className="ludo-turn-dot" />
         </g>
@@ -126,57 +158,34 @@ export function LudoBoard({ state, movable, onToken }: Props) {
   );
 }
 
-const PIPS: Record<number, number[]> = {
-  1: [4],
-  2: [0, 8],
-  3: [0, 4, 8],
-  4: [0, 2, 6, 8],
-  5: [0, 2, 4, 6, 8],
-  6: [0, 2, 3, 5, 6, 8],
-};
-
-/** Duration of the dice animation. */
-export const DICE_MS = 600;
-
-/** true while the die spins after a new roll (`rollKey` change). */
-export function useRolling(rollKey: number) {
-  const [settled, setSettled] = useState(rollKey);
-  useEffect(() => {
-    if (settled === rollKey) return;
-    const id = setTimeout(() => setSettled(rollKey), rollKey > settled ? DICE_MS : 0);
-    return () => clearTimeout(id);
-  }, [rollKey, settled]);
-  return rollKey > settled;
-}
-
 interface DiceProps {
   value: number | null;
   rolling: boolean;
   color: number;
   canRoll: boolean;
+  /** Someone else's turn: the die is faded. */
+  waiting: boolean;
   onRoll: () => void;
 }
 
-export function LudoDice({ value, rolling, color, canRoll, onRoll }: DiceProps) {
-  const [face, setFace] = useState(1);
+/** The die, in the color of who rolled it: tap it to roll. */
+export function LudoDice({ value, rolling, color, canRoll, waiting, onRoll }: DiceProps) {
+  const [face] = useTumble(rolling, 1);
 
   useEffect(() => {
-    if (!rolling) return;
-    const spin = setInterval(() => setFace(1 + Math.floor(Math.random() * 6)), 70);
-    return () => clearInterval(spin);
+    if (rolling) playSound('dice');
   }, [rolling]);
 
-  const shown = rolling || value === null ? face : value;
+  const shown = rolling ? face : (value ?? 1);
+  const state = canRoll ? 'ready' : waiting ? 'waiting' : '';
   return (
     <button
-      className={`ludo-dice c${color} ${rolling ? 'rolling' : ''} ${canRoll ? 'ready' : ''} ${value === null && !rolling ? 'idle' : ''}`}
+      className={`ludo-roll dice-roll c${color} ${state} ${value === null && !rolling ? 'idle' : ''}`}
       disabled={!canRoll || rolling}
       onClick={onRoll}
-      aria-label={canRoll ? t`Tira il dado` : t`Dado: ${ph({ n: shown })}`}
+      aria-label={canRoll ? t`Lancia il dado` : t`Dado: ${ph({ n: shown })}`}
     >
-      {Array.from({ length: 9 }, (_, i) => (
-        <span key={i} className={PIPS[shown].includes(i) ? 'pip' : ''} />
-      ))}
+      <DieFace value={shown} rolling={rolling} tinted />
     </button>
   );
 }

@@ -2,7 +2,7 @@ import { mkdirSync } from 'node:fs';
 import { dirname } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { createClient } from '@libsql/client';
-import { and, asc, count, desc, eq, inArray, or, sql, type SQL } from 'drizzle-orm';
+import { and, asc, count, desc, eq, inArray, notInArray, or, sql, type SQL } from 'drizzle-orm';
 import { drizzle as drizzleLibsql, type LibSQLDatabase } from 'drizzle-orm/libsql';
 import { migrate as migrateLibsql } from 'drizzle-orm/libsql/migrator';
 import { drizzle as drizzlePg } from 'drizzle-orm/node-postgres';
@@ -11,31 +11,42 @@ import pg from 'pg';
 import {
   dayOf,
   evaluateMissions,
+  fitSoloBudget,
   isDailyId,
   levelFor,
   msg,
+  ONLINE_ADDED_AT,
+  PUSH_KINDS,
+  SOLO_MAX_SECONDS,
+  SOLO_RULES,
   type Account,
   type CatalogPrefs,
+  type GameId,
   type Lang,
   type LeaderboardRow,
+  type MyRecord,
   type MissionStatus,
   type Outcome,
   type PlayerId,
   type PlayerStats,
+  type SoloResult,
   type Progress,
+  type PushKind,
+  type RecordRow,
+  type SoloResultGameId,
   type StatLine,
   type UserCard,
   type UserHit,
 } from '@veroplay/shared';
 import { isPreview } from './env';
+import { newReleases } from './releases';
 import * as pgSchema from './schema/pg';
 import * as sqliteSchema from './schema/sqlite';
 
 /** Previews (ENVIRONMENT=preview) always use a temporary SQLite file, even if DATABASE_URL points to production. */
 const PREVIEW_DB = 'file:/tmp/veroplay-preview.db';
 
-const migrations = (dialect: 'sqlite' | 'pg') =>
-  fileURLToPath(new URL(`../drizzle/${dialect}`, import.meta.url));
+const migrations = (dialect: 'sqlite' | 'pg') => fileURLToPath(new URL(`../drizzle/${dialect}`, import.meta.url));
 
 /**
  * Queries are written once, with the SQLite schema types: Drizzle's query
@@ -65,6 +76,9 @@ export function connect(
 ): Connection {
   if (/^postgres(ql)?:\/\//.test(url)) {
     const pool = new pg.Pool({ connectionString: url, max: 5 });
+    // An idle connection closed by the database (e.g. Neon suspending) must
+    // not crash the server: the pool replaces it on the next query.
+    pool.on('error', (e) => console.error('Idle database connection lost', e));
     const db = drizzlePg(pool, { schema: pgSchema });
     return {
       db: db as unknown as Db,
@@ -86,7 +100,21 @@ export function connect(
 
 const conn = connect();
 const { db } = conn;
-const { players, results, users, sessions, favorites, friendships, missionRewards } = conn.tables;
+const {
+  players,
+  results,
+  soloResults,
+  users,
+  sessions,
+  favorites,
+  friendships,
+  missionRewards,
+  roomSnapshots,
+  gameReleases,
+  passwordResets,
+  emailVerifications,
+  pushSubscriptions,
+} = conn.tables;
 
 /** UTC date and time in SQLite format (`YYYY-MM-DD HH:MM:SS`), the same for all databases. */
 const now = () => new Date().toISOString().replace('T', ' ').slice(0, 19);
@@ -95,6 +123,33 @@ const now = () => new Date().toISOString().replace('T', ' ').slice(0, 19);
 export async function initDb() {
   if (isPreview) console.log('Preview: temporary database', PREVIEW_DB);
   await conn.migrate();
+  await trackReleases();
+}
+
+/** When each online game went live on this server, for the daily missions. */
+let liveAt: Partial<Record<GameId, string>> = ONLINE_ADDED_AT;
+
+/**
+ * Records the games running here for the first time and loads `liveAt`.
+ * Rows of games no longer here are dropped, so a game rolled back and
+ * released again counts from its new release.
+ */
+async function trackReleases() {
+  const ids = Object.keys(ONLINE_ADDED_AT);
+  await db.delete(gameReleases).where(notInArray(gameReleases.gameId, ids));
+  const saved = await db.select().from(gameReleases);
+  const fresh = newReleases(
+    saved.map((r) => r.gameId),
+    ONLINE_ADDED_AT,
+    new Date().toISOString(),
+  );
+  if (fresh.length > 0) {
+    await db.insert(gameReleases).values(fresh).onConflictDoNothing();
+    if (saved.length > 0) console.log('New games live:', fresh.map((r) => r.gameId).join(', '));
+  }
+  // Read back what was stored: another server starting now may have won the insert.
+  const stored = fresh.length > 0 ? await db.select().from(gameReleases) : saved;
+  liveAt = { ...ONLINE_ADDED_AT, ...Object.fromEntries(stored.map((r) => [r.gameId, r.liveAt])) };
 }
 
 // Portable sums: in PostgreSQL SUM returns bigint, which arrives as a string.
@@ -137,10 +192,26 @@ export async function recordGame(
     .insert(players)
     .values(outcomes.map(({ playerId, name }) => ({ id: playerId, name, createdAt: playedAt })))
     .onConflictDoNothing({ target: players.id });
-  await db.insert(results).values(
-    outcomes.map(({ playerId, outcome, points }) => ({ gameId, playerId, outcome, points, seconds, playedAt })),
-  );
+  await db
+    .insert(results)
+    .values(
+      outcomes.map(({ playerId, outcome, points }) => ({ gameId, playerId, outcome, points, seconds, playedAt })),
+    );
   return playedAt;
+}
+
+/**
+ * Records bonus points that aren't a mission's (e.g. a marathon won) in the
+ * missions' ledger, so they add up the same way; `id` must be new (e.g.
+ * `marathon:<uuid>`), it can't be a mission's.
+ */
+export async function recordBonus(playerId: PlayerId, name: string, id: string, points: number) {
+  const completedAt = now();
+  await db
+    .insert(players)
+    .values({ id: playerId, name, createdAt: completedAt })
+    .onConflictDoNothing({ target: players.id });
+  await db.insert(missionRewards).values({ playerId, missionId: id, points, completedAt }).onConflictDoNothing();
 }
 
 /** Total points of some players: their games plus their missions' bonus. */
@@ -171,28 +242,135 @@ export async function leaderboard(gameId: string | null, limit = 50, only?: stri
   const s = stats();
   const b = bonusTable();
   // One bonus row per player: MAX just takes it, without grouping by it.
-  const points =
-    gameId === null ? sql<number>`${s.points} + COALESCE(MAX(${b.bonus}), 0)`.mapWith(Number) : s.points;
+  const points = gameId === null ? sql<number>`${s.points} + COALESCE(MAX(${b.bonus}), 0)`.mapWith(Number) : s.points;
   const rows = await db
-    .select({ playerId: users.id, name: users.username, avatar: users.avatar, ...s, points })
+    .select({
+      playerId: users.id,
+      name: users.username,
+      avatar: users.avatar,
+      title: users.title,
+      frame: users.frame,
+      ...s,
+      points,
+    })
     .from(results)
     .innerJoin(users, eq(users.id, results.playerId))
     .leftJoin(b, eq(b.playerId, users.id))
     .where(and(gameId === null ? undefined : eq(results.gameId, gameId), only ? inArray(users.id, only) : undefined))
-    .groupBy(users.id, users.username, users.avatar)
+    .groupBy(users.id, users.username, users.avatar, users.title, users.frame)
     .orderBy(desc(points), desc(s.wins), asc(users.username))
     .limit(limit);
   if (only) {
     const ranked = new Set(rows.map((r) => r.playerId));
-    const rest = (await usersByIds(only.filter((id) => !ranked.has(id))))
+    const missing = only.filter((id) => !ranked.has(id));
+    const unranked = missing.length
+      ? await db
+          .select({ id: users.id, name: users.username, avatar: users.avatar, title: users.title, frame: users.frame })
+          .from(users)
+          .where(inArray(users.id, missing))
+      : [];
+    const rest = unranked
       .sort((a, b) => a.name.localeCompare(b.name))
-      .map((u) => ({ playerId: u.id, name: u.name, avatar: u.avatar, points: 0, wins: 0, draws: 0, losses: 0 }));
+      .map((u) => ({
+        playerId: u.id,
+        name: u.name,
+        avatar: u.avatar,
+        title: u.title,
+        frame: u.frame,
+        points: 0,
+        wins: 0,
+        draws: 0,
+        losses: 0,
+      }));
     rows.push(...rest.slice(0, Math.max(0, limit - rows.length)));
   }
 
   // The level comes from all the player's points, also in a game's ranking.
-  const totals = gameId === null ? new Map(rows.map((r) => [r.playerId, r.points])) : await totalPoints(rows.map((r) => r.playerId));
+  const totals =
+    gameId === null ? new Map(rows.map((r) => [r.playerId, r.points])) : await totalPoints(rows.map((r) => r.playerId));
   return rows.map((r) => ({ ...r, level: levelFor(totals.get(r.playerId) ?? r.points) }));
+}
+
+/**
+ * Best single-player results of `gameId` at `level`, one per player: the
+ * highest score or the shortest won game (SOLO_RULES' `record`), ties to
+ * whoever got there first. Like the leaderboard, registered players only,
+ * or just `only`; `mine` is `me`'s record, also a guest's.
+ */
+export async function soloRecords(
+  gameId: SoloResultGameId,
+  level: string | null,
+  me: PlayerId,
+  limit = 50,
+  only?: string[],
+): Promise<{ rows: RecordRow[]; mine: MyRecord | null }> {
+  const byScore = SOLO_RULES[gameId].record === 'score';
+  const column = byScore ? soloResults.score : soloResults.seconds;
+  const games = and(
+    eq(soloResults.gameId, gameId),
+    level === null ? sql`${soloResults.level} IS NULL` : eq(soloResults.level, level),
+    // A score counts in any game; a time only in a won one.
+    byScore ? undefined : eq(soloResults.won, true),
+  );
+  const pick = (expr: SQL) => (byScore ? sql<number>`MAX(${expr})` : sql<number>`MIN(${expr})`);
+  const best = db
+    .select({ playerId: soloResults.playerId, value: pick(sql`${column}`).as('value') })
+    .from(soloResults)
+    .where(games)
+    .groupBy(soloResults.playerId)
+    .as('best');
+  const better = (value: number) => (byScore ? sql`${best.value} > ${value}` : sql`${best.value} < ${value}`);
+
+  let rows: Omit<RecordRow, 'level'>[] = [];
+  if (only?.length !== 0) {
+    const firstAt = sql<string>`MIN(${soloResults.playedAt})`;
+    rows = await db
+      .select({
+        playerId: users.id,
+        name: users.username,
+        avatar: users.avatar,
+        title: users.title,
+        frame: users.frame,
+        value: best.value,
+        playedAt: firstAt,
+      })
+      .from(best)
+      .innerJoin(users, eq(users.id, best.playerId))
+      // The games that reached the record, for when it was first reached.
+      .innerJoin(soloResults, and(eq(soloResults.playerId, best.playerId), games, sql`${column} = ${best.value}`))
+      .where(only ? inArray(users.id, only) : undefined)
+      .groupBy(users.id, users.username, users.avatar, users.title, users.frame, sql`${best.value}`)
+      .orderBy(byScore ? desc(best.value) : asc(best.value), asc(firstAt), asc(users.username))
+      .limit(limit);
+    rows = rows.map((r) => ({ ...r, value: Number(r.value) }));
+  }
+
+  const [own] = await db
+    .select({ value: pick(sql`${column}`).mapWith(Number), playedAt: sql<string | null>`MIN(${soloResults.playedAt})` })
+    .from(soloResults)
+    .where(and(games, eq(soloResults.playerId, me)));
+  let mine: MyRecord | null = null;
+  if (own && own.value !== null && Number.isFinite(own.value)) {
+    // When it was first reached, not the first game at this level.
+    const [first] = await db
+      .select({ at: sql<string>`MIN(${soloResults.playedAt})` })
+      .from(soloResults)
+      .where(and(games, eq(soloResults.playerId, me), eq(column, own.value)));
+    let rank: number | null = null;
+    if (await accountById(me)) {
+      // Ties share the place; ranked among accounts, as the rows.
+      const [ahead] = await db
+        .select({ n: count() })
+        .from(best)
+        .innerJoin(users, eq(users.id, best.playerId))
+        .where(and(better(own.value), only ? inArray(users.id, only) : undefined));
+      rank = (ahead?.n ?? 0) + 1;
+    }
+    mine = { value: own.value, playedAt: first?.at ?? own.playedAt ?? '', rank };
+  }
+
+  const totals = await totalPoints(rows.map((r) => r.playerId));
+  return { rows: rows.map((r) => ({ ...r, level: levelFor(totals.get(r.playerId) ?? 0) })), mine };
 }
 
 export async function playerStats(id: PlayerId): Promise<PlayerStats> {
@@ -202,7 +380,9 @@ export async function playerStats(id: PlayerId): Promise<PlayerStats> {
     .from(missionRewards)
     .where(eq(missionRewards.playerId, id));
   const bonus = bonusRow?.points ?? 0;
-  const totals: StatLine = row ? { ...row, points: row.points + bonus } : { points: bonus, wins: 0, draws: 0, losses: 0 };
+  const totals: StatLine = row
+    ? { ...row, points: row.points + bonus }
+    : { points: bonus, wins: 0, draws: 0, losses: 0 };
 
   // Only registered players have a rank.
   let rank: number | null = null;
@@ -215,10 +395,7 @@ export async function playerStats(id: PlayerId): Promise<PlayerStats> {
       .leftJoin(b, eq(b.playerId, results.playerId))
       .groupBy(results.playerId)
       .as('t');
-    const [better] = await db
-      .select({ n: count() })
-      .from(perPlayer)
-      .where(sql`${perPlayer.pts} > ${totals.points}`);
+    const [better] = await db.select({ n: count() }).from(perPlayer).where(sql`${perPlayer.pts} > ${totals.points}`);
     rank = (better?.n ?? 0) + 1;
   }
 
@@ -238,6 +415,11 @@ export async function playerStats(id: PlayerId): Promise<PlayerStats> {
     .limit(10);
 
   return { playerId: id, total: { ...totals, rank, bonus }, perGame, recent, progress: await playerProgress(id) };
+}
+
+/** Level from all the player's points, missions' bonus included. */
+export async function playerLevel(id: PlayerId): Promise<number> {
+  return levelFor((await totalPoints([id])).get(id) ?? 0);
 }
 
 /** Games, wins, play time and long-term missions: what unlocks avatars. */
@@ -264,16 +446,64 @@ export async function playerProgress(id: PlayerId): Promise<Progress> {
 
 // --- Missions ---
 
+/** Real time (seconds) granted to a player's first single-player games. */
+const FIRST_SOLO_BUDGET = SOLO_MAX_SECONDS;
+/** Clock drift and network delays allowed between two sends. */
+const SOLO_SLACK = 60;
+
+/**
+ * Saves finished single-player games (once per id), first making sure the
+ * player exists. Their play time can't add up to more than the real time
+ * since the player's previous games reached the server: the ones beyond it
+ * are refused. `added` is how many weren't saved before.
+ */
+export async function recordSolo(id: PlayerId, name: string, games: readonly SoloResult[]) {
+  const playedAt = now();
+  const [last] = await db
+    .select({ at: sql<string | null>`MAX(${soloResults.playedAt})` })
+    .from(soloResults)
+    .where(eq(soloResults.playerId, id));
+  const budget = last?.at
+    ? (Date.parse(`${playedAt.replace(' ', 'T')}Z`) - Date.parse(`${last.at.replace(' ', 'T')}Z`)) / 1000
+    : FIRST_SOLO_BUDGET;
+  const { accepted, rejected } = fitSoloBudget(games, budget + SOLO_SLACK);
+  let added = 0;
+  if (accepted.length > 0) {
+    await db.insert(players).values({ id, name, createdAt: playedAt }).onConflictDoNothing({ target: players.id });
+    const rows = await db
+      .insert(soloResults)
+      .values(accepted.map((g) => ({ ...g, playerId: id, playedAt })))
+      .onConflictDoNothing()
+      .returning({ id: soloResults.id });
+    added = rows.length;
+  }
+  return { saved: accepted.map((g) => g.id), refused: rejected.map((g) => g.id), added, playedAt };
+}
+
 /**
  * Evaluates the player's missions on `day` (UTC, `YYYY-MM-DD`) and records
  * the newly completed ones with their bonus. Returns all the missions and
  * the ids of the ones just completed.
  */
-export async function syncMissions(id: PlayerId, day = dayOf(new Date())): Promise<{ missions: MissionStatus[]; completed: string[] }> {
+export async function syncMissions(
+  id: PlayerId,
+  day = dayOf(new Date()),
+): Promise<{ missions: MissionStatus[]; completed: string[] }> {
   const records = await db
     .select({ gameId: results.gameId, outcome: results.outcome, seconds: results.seconds, playedAt: results.playedAt })
     .from(results)
     .where(eq(results.playerId, id));
+  const solo = await db
+    .select({
+      gameId: soloResults.gameId,
+      level: soloResults.level,
+      won: soloResults.won,
+      score: soloResults.score,
+      seconds: soloResults.seconds,
+      playedAt: soloResults.playedAt,
+    })
+    .from(soloResults)
+    .where(eq(soloResults.playerId, id));
   const ledger = await db
     .select({ missionId: missionRewards.missionId })
     .from(missionRewards)
@@ -282,7 +512,7 @@ export async function syncMissions(id: PlayerId, day = dayOf(new Date())): Promi
   const today = `daily:${day}:`;
   const pastDailies = ledger.filter((r) => isDailyId(r.missionId) && !r.missionId.startsWith(today)).length;
 
-  const missions = evaluateMissions(records, pastDailies, day);
+  const missions = evaluateMissions(records, pastDailies, day, solo, liveAt);
   const fresh = missions.filter((m) => m.done && !recorded.has(m.id));
   if (fresh.length > 0) {
     const completedAt = now();
@@ -300,7 +530,10 @@ export async function syncMissions(id: PlayerId, day = dayOf(new Date())): Promi
 /** Accounts by id, as cards (missing ids are skipped). */
 async function usersByIds(ids: string[]): Promise<UserCard[]> {
   if (ids.length === 0) return [];
-  return db.select({ id: users.id, name: users.username, avatar: users.avatar }).from(users).where(inArray(users.id, ids));
+  return db
+    .select({ id: users.id, name: users.username, avatar: users.avatar })
+    .from(users)
+    .where(inArray(users.id, ids));
 }
 
 /** Key of a couple, the same whoever asked: at most one row per couple. */
@@ -329,7 +562,9 @@ export async function friendIds(id: string): Promise<string[]> {
   const rows = await db
     .select({ requesterId: friendships.requesterId, addresseeId: friendships.addresseeId })
     .from(friendships)
-    .where(and(eq(friendships.status, 'accepted'), or(eq(friendships.requesterId, id), eq(friendships.addresseeId, id))));
+    .where(
+      and(eq(friendships.status, 'accepted'), or(eq(friendships.requesterId, id), eq(friendships.addresseeId, id))),
+    );
   return [...new Set(rows.map((r) => (r.requesterId === id ? r.addresseeId : r.requesterId)))];
 }
 
@@ -427,7 +662,10 @@ export async function respondFriend(me: string, other: string, accept: boolean):
 
 /** Ends a friendship or withdraws a request, in either direction; false if there was none. */
 export async function removeFriend(me: string, other: string): Promise<boolean> {
-  const deleted = await db.delete(friendships).where(between(me, other)).returning({ requesterId: friendships.requesterId });
+  const deleted = await db
+    .delete(friendships)
+    .where(between(me, other))
+    .returning({ requesterId: friendships.requesterId });
   return deleted.length > 0;
 }
 
@@ -472,30 +710,45 @@ export async function sessionUser(tokenHash: string): Promise<string | null> {
   return row?.userId ?? null;
 }
 
+/** Account columns, with the verification date turned into a flag. */
+const accountColumns = {
+  username: users.username,
+  email: users.email,
+  avatar: users.avatar,
+  title: users.title,
+  frame: users.frame,
+  lang: users.lang,
+  createdAt: users.createdAt,
+  emailVerifiedAt: users.emailVerifiedAt,
+};
+const toAccount = <T extends { emailVerifiedAt: string | null }>({ emailVerifiedAt, ...rest }: T) => ({
+  ...rest,
+  emailVerified: emailVerifiedAt !== null,
+});
+
 export async function accountById(id: string): Promise<Account | null> {
-  const [row] = await db
-    .select({ username: users.username, email: users.email, avatar: users.avatar, lang: users.lang, createdAt: users.createdAt })
+  const [row] = await db.select(accountColumns).from(users).where(eq(users.id, id));
+  return row ? toAccount(row) : null;
+}
+
+/** Usernames of the given ids that are accounts (guests are left out). */
+export async function usernames(ids: readonly string[]): Promise<Map<string, string>> {
+  if (ids.length === 0) return new Map();
+  const rows = await db
+    .select({ id: users.id, username: users.username })
     .from(users)
-    .where(eq(users.id, id));
-  return row ?? null;
+    .where(inArray(users.id, [...ids]));
+  return new Map(rows.map((r) => [r.id, r.username]));
 }
 
 /** Looks an account up by username (any case) or email. */
 export async function accountByLogin(login: string): Promise<AccountRecord | null> {
   const key = login.trim().toLowerCase();
   const [row] = await db
-    .select({
-      id: users.id,
-      username: users.username,
-      email: users.email,
-      avatar: users.avatar,
-      lang: users.lang,
-      createdAt: users.createdAt,
-      passwordHash: users.passwordHash,
-    })
+    .select({ id: users.id, passwordHash: users.passwordHash, ...accountColumns })
     .from(users)
     .where(or(eq(users.usernameKey, key), eq(users.email, key)));
-  return row ?? null;
+  return row ? toAccount(row) : null;
 }
 
 /** True if `name` is an account's username (any case). */
@@ -517,7 +770,10 @@ export async function accountTaken(username: string, email: string) {
 }
 
 /** Creates the account and logs this device in. */
-export async function createAccount(account: Omit<AccountRecord, 'avatar' | 'createdAt'>, tokenHash: string): Promise<Account> {
+export async function createAccount(
+  account: Omit<AccountRecord, 'avatar' | 'title' | 'frame' | 'createdAt' | 'emailVerified'>,
+  tokenHash: string,
+): Promise<Account> {
   const createdAt = now();
   // All or nothing: a lost race on the username must not rename the guest.
   await db.transaction(async (tx) => {
@@ -536,7 +792,16 @@ export async function createAccount(account: Omit<AccountRecord, 'avatar' | 'cre
     });
     await tx.insert(sessions).values({ tokenHash, userId: account.id, createdAt });
   });
-  return { username: account.username, email: account.email, avatar: null, lang: account.lang, createdAt };
+  return {
+    username: account.username,
+    email: account.email,
+    avatar: null,
+    title: null,
+    frame: null,
+    lang: account.lang,
+    createdAt,
+    emailVerified: false,
+  };
 }
 
 /** Changes the username (also the player name shown in rooms and stats). */
@@ -557,10 +822,260 @@ export async function setAvatar(id: string, avatar: string | null) {
   await db.update(users).set({ avatar }).where(eq(users.id, id));
 }
 
+/** Equips a title or a frame (null for none); the caller checks it is unlocked. */
+export async function setReward(id: string, kind: 'title' | 'frame', reward: string | null) {
+  await db
+    .update(users)
+    .set({ [kind]: reward })
+    .where(eq(users.id, id));
+}
+
 export async function addSession(tokenHash: string, userId: string) {
   await db.insert(sessions).values({ tokenHash, userId, createdAt: now() });
 }
 
 export async function deleteSession(tokenHash: string) {
+  await db.delete(pushSubscriptions).where(eq(pushSubscriptions.sessionHash, tokenHash));
   await db.delete(sessions).where(eq(sessions.tokenHash, tokenHash));
+}
+
+// --- Password resets ---
+
+/** Stores a reset token for the account, replacing any earlier one. */
+export async function addPasswordReset(tokenHash: string, userId: string, ttlMs: number) {
+  const expiresAt = new Date(Date.now() + ttlMs).toISOString().replace('T', ' ').slice(0, 19);
+  await db.transaction(async (tx) => {
+    await tx.delete(passwordResets).where(eq(passwordResets.userId, userId));
+    await tx.insert(passwordResets).values({ tokenHash, userId, expiresAt, createdAt: now() });
+  });
+}
+
+/** Account of a reset token that is still valid. */
+export async function passwordResetUser(tokenHash: string): Promise<string | null> {
+  const [row] = await db
+    .select({ userId: passwordResets.userId, expiresAt: passwordResets.expiresAt })
+    .from(passwordResets)
+    .where(eq(passwordResets.tokenHash, tokenHash));
+  return row && row.expiresAt > now() ? row.userId : null;
+}
+
+/**
+ * Sets a new password with a reset token, once: the token is used up and
+ * every device logged in to the account is logged out, except the one given.
+ * Returns the account, or null if the token is unknown or expired.
+ */
+export async function resetPassword(
+  tokenHash: string,
+  passwordHash: string,
+  newSession: string,
+): Promise<string | null> {
+  return db.transaction(async (tx) => {
+    const [row] = await tx
+      .delete(passwordResets)
+      .where(eq(passwordResets.tokenHash, tokenHash))
+      .returning({ userId: passwordResets.userId, expiresAt: passwordResets.expiresAt });
+    if (!row || row.expiresAt <= now()) return null;
+    await tx.update(users).set({ passwordHash }).where(eq(users.id, row.userId));
+    await tx.delete(pushSubscriptions).where(eq(pushSubscriptions.userId, row.userId));
+    await tx.delete(sessions).where(eq(sessions.userId, row.userId));
+    await tx.insert(sessions).values({ tokenHash: newSession, userId: row.userId, createdAt: now() });
+    return row.userId;
+  });
+}
+
+/** Drops expired reset tokens. */
+export async function cleanPasswordResets() {
+  await db.delete(passwordResets).where(sql`${passwordResets.expiresAt} <= ${now()}`);
+  await db.delete(emailVerifications).where(sql`${emailVerifications.expiresAt} <= ${now()}`);
+}
+
+// --- Email confirmation ---
+
+/** Stores a confirmation token for the account's current email, replacing any earlier one. */
+export async function addEmailVerification(tokenHash: string, userId: string, email: string, ttlMs: number) {
+  const expiresAt = new Date(Date.now() + ttlMs).toISOString().replace('T', ' ').slice(0, 19);
+  await db.transaction(async (tx) => {
+    await tx.delete(emailVerifications).where(eq(emailVerifications.userId, userId));
+    await tx.insert(emailVerifications).values({ tokenHash, userId, email, expiresAt, createdAt: now() });
+  });
+}
+
+/**
+ * Confirms the email with a token, once. Returns the account, or null if the
+ * token is unknown, expired, or for an address the account no longer has.
+ */
+export async function verifyEmail(tokenHash: string): Promise<string | null> {
+  return db.transaction(async (tx) => {
+    const [row] = await tx.delete(emailVerifications).where(eq(emailVerifications.tokenHash, tokenHash)).returning({
+      userId: emailVerifications.userId,
+      email: emailVerifications.email,
+      expiresAt: emailVerifications.expiresAt,
+    });
+    if (!row || row.expiresAt <= now()) return null;
+    const updated = await tx
+      .update(users)
+      .set({ emailVerifiedAt: now() })
+      .where(and(eq(users.id, row.userId), eq(users.email, row.email)))
+      .returning({ id: users.id });
+    return updated.length ? row.userId : null;
+  });
+}
+
+/** Rooms saved longer ago than this are left over from an old shutdown: not restored. */
+const ROOM_SNAPSHOT_TTL_MS = 30 * 60_000;
+
+/** Saves the rooms of a server shutting down, for the next one. */
+export async function saveRooms(rooms: { code: string }[]) {
+  if (rooms.length === 0) return;
+  const savedAt = now();
+  await db.transaction(async (tx) => {
+    for (const room of rooms) {
+      const data = JSON.stringify(room);
+      await tx
+        .insert(roomSnapshots)
+        .values({ code: room.code, data, savedAt })
+        .onConflictDoUpdate({ target: roomSnapshots.code, set: { data, savedAt } });
+    }
+  });
+}
+
+/**
+ * Hands the saved rooms to `restore`, then deletes those it took (each is
+ * restored only once) and those too old: a room refused for now stays, to
+ * be tried again.
+ */
+export async function takeRooms(restore: (room: unknown) => boolean): Promise<{ restored: number; saved: number }> {
+  const rows = await db.select().from(roomSnapshots);
+  if (rows.length === 0) return { restored: 0, saved: 0 };
+  const oldest = new Date(Date.now() - ROOM_SNAPSHOT_TTL_MS).toISOString().replace('T', ' ').slice(0, 19);
+  const done = rows.filter((r) => {
+    if (r.savedAt < oldest) return true;
+    try {
+      return restore(JSON.parse(r.data));
+    } catch {
+      return true;
+    }
+  });
+  if (done.length > 0)
+    await db.delete(roomSnapshots).where(
+      inArray(
+        roomSnapshots.code,
+        done.map((r) => r.code),
+      ),
+    );
+  return { restored: done.filter((r) => r.savedAt >= oldest).length, saved: rows.length };
+}
+
+// --- Push notifications ---
+
+/** Devices per account that get notifications. */
+export const MAX_PUSH_DEVICES = 10;
+
+export interface PushTarget {
+  endpoint: string;
+  p256dh: string;
+  auth: string;
+}
+
+/**
+ * Saves a device's push subscription for an account. A browser keeps one
+ * subscription: subscribing again (or with another account) replaces it.
+ */
+export async function addPushSubscription(userId: string, sessionHash: string, sub: PushTarget) {
+  const row = { userId, sessionHash, p256dh: sub.p256dh, auth: sub.auth, createdAt: now() };
+  await db
+    .insert(pushSubscriptions)
+    .values({ endpoint: sub.endpoint, ...row })
+    .onConflictDoUpdate({ target: pushSubscriptions.endpoint, set: row });
+  // At most MAX_PUSH_DEVICES devices per account: the oldest ones stop.
+  const devices = await db
+    .select({ endpoint: pushSubscriptions.endpoint })
+    .from(pushSubscriptions)
+    .where(eq(pushSubscriptions.userId, userId))
+    .orderBy(desc(pushSubscriptions.createdAt));
+  const extra = devices.filter((d) => d.endpoint !== sub.endpoint).slice(MAX_PUSH_DEVICES - 1);
+  if (extra.length > 0)
+    await db.delete(pushSubscriptions).where(
+      inArray(
+        pushSubscriptions.endpoint,
+        extra.map((r) => r.endpoint),
+      ),
+    );
+}
+
+/** Stops notifications to a device of this account; false if it wasn't subscribed. */
+export async function removePushSubscription(userId: string, endpoint: string): Promise<boolean> {
+  const deleted = await db
+    .delete(pushSubscriptions)
+    .where(and(eq(pushSubscriptions.endpoint, endpoint), eq(pushSubscriptions.userId, userId)))
+    .returning({ endpoint: pushSubscriptions.endpoint });
+  return deleted.length > 0;
+}
+
+/** Drops a subscription the push service no longer knows (expired or revoked). */
+export async function dropPushSubscription(endpoint: string) {
+  await db.delete(pushSubscriptions).where(eq(pushSubscriptions.endpoint, endpoint));
+}
+
+const parseOff = (value: string | null): PushKind[] =>
+  (value ?? '').split(',').filter((k): k is PushKind => (PUSH_KINDS as readonly string[]).includes(k));
+
+/** Kinds of notification the account turned off. */
+export async function pushKindsOff(userId: string): Promise<PushKind[]> {
+  const [user] = await db.select({ pushOff: users.pushOff }).from(users).where(eq(users.id, userId));
+  return parseOff(user?.pushOff ?? null);
+}
+
+/**
+ * Turns one kind on or off, keeping the others as stored (another device may
+ * have just changed them); returns the kinds now off.
+ */
+export async function setPushKind(userId: string, kind: PushKind, on: boolean): Promise<PushKind[]> {
+  return db.transaction(async (tx) => {
+    const [user] = await tx.select({ pushOff: users.pushOff }).from(users).where(eq(users.id, userId));
+    const before = parseOff(user?.pushOff ?? null);
+    const off = PUSH_KINDS.filter((k) => (k === kind ? !on : before.includes(k)));
+    await tx
+      .update(users)
+      .set({ pushOff: off.length > 0 ? off.join(',') : null })
+      .where(eq(users.id, userId));
+    return off;
+  });
+}
+
+/**
+ * The devices of an account that receive this kind of notification (none if
+ * the account turned it off), with its language.
+ */
+export async function pushTargets(
+  userId: string,
+  kind: PushKind,
+): Promise<{ lang: Lang | null; targets: PushTarget[] }> {
+  const [user] = await db.select({ lang: users.lang, pushOff: users.pushOff }).from(users).where(eq(users.id, userId));
+  if (!user || parseOff(user.pushOff).includes(kind)) return { lang: null, targets: [] };
+  const targets = await db
+    .select({ endpoint: pushSubscriptions.endpoint, p256dh: pushSubscriptions.p256dh, auth: pushSubscriptions.auth })
+    .from(pushSubscriptions)
+    .where(eq(pushSubscriptions.userId, userId));
+  return { lang: user.lang, targets };
+}
+
+/** Which of these accounts get this kind of notification on at least one device. */
+export async function notifiable(ids: readonly string[], kind: PushKind): Promise<Set<string>> {
+  if (ids.length === 0) return new Set();
+  const rows = await db
+    .selectDistinct({ userId: pushSubscriptions.userId, pushOff: users.pushOff })
+    .from(pushSubscriptions)
+    .innerJoin(users, eq(users.id, pushSubscriptions.userId))
+    .where(inArray(pushSubscriptions.userId, [...ids]));
+  return new Set(rows.filter((r) => !parseOff(r.pushOff).includes(kind)).map((r) => r.userId));
+}
+
+/** True if this device (endpoint) gets this account's notifications. */
+export async function hasPushSubscription(userId: string, endpoint: string) {
+  const [row] = await db
+    .select({ endpoint: pushSubscriptions.endpoint })
+    .from(pushSubscriptions)
+    .where(and(eq(pushSubscriptions.endpoint, endpoint), eq(pushSubscriptions.userId, userId)));
+  return !!row;
 }

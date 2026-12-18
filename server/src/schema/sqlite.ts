@@ -45,9 +45,16 @@ export const users = sqliteTable(
     passwordHash: text('password_hash').notNull(),
     /** Chosen avatar id (see shared/src/avatars.ts), null for the default. */
     avatar: text('avatar'),
+    /** Equipped title and avatar frame ids (see shared/src/rewards.ts), null for none. */
+    title: text('title'),
+    frame: text('frame'),
     /** Language of the site (see shared/src/i18n.ts), null until chosen. */
     lang: text('lang').$type<Lang>(),
+    /** Kinds of push notification turned off (see PUSH_KINDS), comma-separated; null for none. */
+    pushOff: text('push_off'),
     createdAt: text('created_at').notNull(),
+    /** When the email was confirmed, null until then. */
+    emailVerifiedAt: text('email_verified_at'),
   },
   (t) => [uniqueIndex('users_username').on(t.usernameKey), uniqueIndex('users_email').on(t.email)],
 );
@@ -63,6 +70,35 @@ export const sessions = sqliteTable(
     createdAt: text('created_at').notNull(),
   },
   (t) => [index('sessions_user').on(t.userId)],
+);
+
+/** Pending password resets: SHA-256 of the emailed token -> account, until it expires or is used. */
+export const passwordResets = sqliteTable(
+  'password_resets',
+  {
+    tokenHash: text('token_hash').primaryKey(),
+    userId: text('user_id')
+      .notNull()
+      .references(() => users.id),
+    expiresAt: text('expires_at').notNull(),
+    createdAt: text('created_at').notNull(),
+  },
+  (t) => [index('password_resets_user').on(t.userId)],
+);
+
+/** Pending email confirmations: SHA-256 of the emailed token -> account and the address to confirm. */
+export const emailVerifications = sqliteTable(
+  'email_verifications',
+  {
+    tokenHash: text('token_hash').primaryKey(),
+    userId: text('user_id')
+      .notNull()
+      .references(() => users.id),
+    email: text('email').notNull(),
+    expiresAt: text('expires_at').notNull(),
+    createdAt: text('created_at').notNull(),
+  },
+  (t) => [index('email_verifications_user').on(t.userId)],
 );
 
 /**
@@ -89,12 +125,36 @@ export const missionRewards = sqliteTable(
     playerId: text('player_id')
       .notNull()
       .references(() => players.id),
-    /** Mission id; daily ones carry their day (`daily:YYYY-MM-DD:…`). */
+    /** Mission id; daily ones carry their day (`daily:YYYY-MM-DD:…`). Other bonuses: `marathon:<uuid>`. */
     missionId: text('mission_id').notNull(),
     points: integer('points').notNull(),
     completedAt: text('completed_at').notNull(),
   },
   (t) => [primaryKey({ columns: [t.playerId, t.missionId] })],
+);
+
+/**
+ * Finished single-player games, as reported by the client (see
+ * shared/src/solo.ts): they count only for their missions. `id` is the
+ * client's, so a result sent twice is saved once.
+ */
+export const soloResults = sqliteTable(
+  'solo_results',
+  {
+    playerId: text('player_id')
+      .notNull()
+      .references(() => players.id),
+    id: text('id').notNull(),
+    gameId: text('game_id').notNull(),
+    /** Difficulty or variant, if the game has any. */
+    level: text('level'),
+    won: integer('won', { mode: 'boolean' }).notNull(),
+    score: integer('score').notNull(),
+    /** Active play time. */
+    seconds: integer('seconds').notNull(),
+    playedAt: text('played_at').notNull(),
+  },
+  (t) => [primaryKey({ columns: [t.playerId, t.id] })],
 );
 
 /**
@@ -121,4 +181,43 @@ export const friendships = sqliteTable(
     index('friendships_addressee').on(t.addresseeId),
     check('friendships_status', sql`${t.status} IN ('pending', 'accepted')`),
   ],
+);
+
+/**
+ * Rooms saved by a server shutting down (e.g. a deploy), as JSON: the next
+ * server restores them and deletes the rows.
+ */
+export const roomSnapshots = sqliteTable('room_snapshots', {
+  code: text('code').primaryKey(),
+  data: text('data').notNull(),
+  savedAt: text('saved_at').notNull(),
+});
+
+/**
+ * When this server first ran with each online game: daily missions ask to
+ * play a game only from the day after it went live (see `dailyMissions`).
+ */
+export const gameReleases = sqliteTable('game_releases', {
+  gameId: text('game_id').primaryKey(),
+  liveAt: text('live_at').notNull(),
+});
+
+/**
+ * Devices that receive push notifications for an account: the browser's push
+ * subscription (its address and encryption keys), see src/push.ts.
+ */
+export const pushSubscriptions = sqliteTable(
+  'push_subscriptions',
+  {
+    endpoint: text('endpoint').primaryKey(),
+    userId: text('user_id')
+      .notNull()
+      .references(() => users.id),
+    /** SHA-256 of the session that subscribed: logging out stops its notifications. */
+    sessionHash: text('session_hash').notNull(),
+    p256dh: text('p256dh').notNull(),
+    auth: text('auth').notNull(),
+    createdAt: text('created_at').notNull(),
+  },
+  (t) => [index('push_subscriptions_user').on(t.userId)],
 );

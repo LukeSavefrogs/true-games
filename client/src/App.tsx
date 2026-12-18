@@ -2,63 +2,100 @@ import { t } from '@lingui/core/macro';
 import { useEffect, useRef } from 'react';
 import { Link, Navigate, NavLink, Route, Routes, useLocation, useParams } from 'react-router';
 import { Trophy } from 'lucide-react';
+import { ErrorBoundary } from 'react-error-boundary';
 import { AccountMenu } from './components/AccountMenu';
 import { ActiveGameBanner } from './components/ActiveGameBanner';
+import { MuteButton } from './components/AudioSettings';
 import { InviteToasts } from './components/InviteToasts';
+import { PushNavigation } from './components/PushSettings';
 import { useLang } from './i18n';
 import { leaveIdleRoom } from './net/activeGame';
 import { socket } from './net/socket';
 import { AccountPage } from './pages/AccountPage';
+import { ChangelogPage } from './pages/ChangelogPage';
 import { FriendsPage } from './pages/FriendsPage';
 import { GamePage } from './pages/GamePage';
 import { Home } from './pages/Home';
 import { LeaderboardPage } from './pages/LeaderboardPage';
 import { LocalPage } from './pages/LocalPage';
+import { MarathonLocal } from './marathon/MarathonLocal';
+import { MarathonPage } from './marathon/MarathonPage';
+import { ResetPasswordPage } from './pages/ResetPasswordPage';
 import { RoomPage } from './pages/RoomPage';
+import { VerifyEmailPage } from './pages/VerifyEmailPage';
 import { WatchPage } from './pages/WatchPage';
 import { WelcomePage } from './pages/WelcomePage';
-import { AutoUpdate } from './components/AutoUpdate';
+import { AutoUpdate, UpdateToast } from './components/AutoUpdate';
+import { CrashFallback, NotFoundPage } from './components/ErrorState';
+import { LoadingScreen } from './components/LoadingScreen';
+import { useSessionLoading } from './net/session';
+
+/** Pages with game boards or the catalogue use the screen's width on a computer; reading pages stay narrow. */
+const WIDE = /^\/(games|game|room|watch|marathon)(\/|$)/i;
+const isWide = (pathname: string) => WIDE.test(pathname);
 
 export function App() {
   useLeaveOutsideRooms();
   // Renders the whole site again when the language changes.
   useLang();
+  const loading = useSessionLoading();
+  const { pathname } = useLocation();
   return (
-    <div className="app">
-      <header className="topbar">
-        <Link to="/" className="brand">
-          <img src="/logo.png" alt="TRUESAVE" /> <span className="brand-name">TRUESAVE</span>
-        </Link>
-        <nav>
-          <NavLink to="/leaderboard" className="with-icon" aria-label={t`Classifica`}>
-            <Trophy size={18} /> <span className="nav-label">{t`Classifica`}</span>
-          </NavLink>
-          <AccountMenu />
-        </nav>
-      </header>
-      <AutoUpdate />
-      <InviteToasts />
-      <main>
-        <ActiveGameBanner />
-        <Routes>
-          <Route path="/" element={<WelcomePage />} />
-          <Route path="/games" element={<Home />} />
-          <Route path="/leaderboard" element={<LeaderboardPage />} />
-          <Route path="/account" element={<AccountPage />} />
-          <Route path="/friends" element={<FriendsPage />} />
-          <Route path="/game/:gameId" element={<GamePage />} />
-          <Route path="/game/:gameId/:mode" element={<LocalPage />} />
-          <Route path="/room/:code" element={<RoomPage />} />
-          <Route path="/watch/:code" element={<WatchPage />} />
-          {/* Old Italian URLs, for links already shared */}
-          <Route path="/classifica" element={<Navigate to="/leaderboard" replace />} />
-          <Route path="/gioco/:gameId" element={<Redirect to="/game/:gameId" />} />
-          <Route path="/gioco/:gameId/:mode" element={<Redirect to="/game/:gameId/:mode" rename={{ locale: 'local' }} />} />
-          <Route path="/stanza/:code" element={<Redirect to="/room/:code" />} />
-          <Route path="*" element={<p>{t`Pagina non trovata.`}</p>} />
-        </Routes>
-      </main>
-    </div>
+    <>
+      {loading && <LoadingScreen />}
+      <div className={isWide(pathname) ? 'app wide' : 'app'} inert={loading}>
+        <header className="topbar">
+          <Link to="/" className="brand">
+            <img src="/logo.png" alt="TRUESAVE" /> <span className="brand-name">TRUESAVE</span>
+          </Link>
+          <nav>
+            <NavLink to="/leaderboard" className="with-icon" aria-label={t`Classifica`} title={t`Classifica`}>
+              <Trophy size={18} /> <span className="nav-label">{t`Classifica`}</span>
+            </NavLink>
+            <MuteButton />
+            <AccountMenu />
+          </nav>
+        </header>
+        <AutoUpdate />
+        <div className="toasts" role="status" aria-live="polite">
+          <UpdateToast />
+          <InviteToasts />
+        </div>
+        <PushNavigation />
+        <main>
+          <ActiveGameBanner />
+          {/* A page that crashes shows an error with a way out, instead of blanking the whole app;
+              moving to another page clears it. */}
+          <ErrorBoundary FallbackComponent={CrashFallback} resetKeys={[pathname]}>
+            <Routes>
+              <Route path="/" element={<WelcomePage />} />
+              <Route path="/games" element={<Home />} />
+              <Route path="/leaderboard" element={<LeaderboardPage />} />
+              <Route path="/account" element={<AccountPage />} />
+              <Route path="/reset-password" element={<ResetPasswordPage />} />
+              <Route path="/verify-email" element={<VerifyEmailPage />} />
+              <Route path="/friends" element={<FriendsPage />} />
+              <Route path="/changelog" element={<ChangelogPage />} />
+              <Route path="/game/:gameId" element={<GamePage />} />
+              <Route path="/game/:gameId/:mode" element={<LocalPage />} />
+              <Route path="/marathon" element={<MarathonPage />} />
+              <Route path="/marathon/local/:length" element={<MarathonLocal />} />
+              <Route path="/room/:code" element={<RoomPage />} />
+              <Route path="/watch/:code" element={<WatchPage />} />
+              {/* Old Italian URLs, for links already shared */}
+              <Route path="/classifica" element={<Navigate to="/leaderboard" replace />} />
+              <Route path="/gioco/:gameId" element={<Redirect to="/game/:gameId" />} />
+              <Route
+                path="/gioco/:gameId/:mode"
+                element={<Redirect to="/game/:gameId/:mode" rename={{ locale: 'local' }} />}
+              />
+              <Route path="/stanza/:code" element={<Redirect to="/room/:code" />} />
+              <Route path="*" element={<NotFoundPage />} />
+            </Routes>
+          </ErrorBoundary>
+        </main>
+      </div>
+    </>
   );
 }
 

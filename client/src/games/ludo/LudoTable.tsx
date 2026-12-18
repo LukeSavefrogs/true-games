@@ -4,7 +4,8 @@ import { CircleDot, House, PartyPopper, Swords } from 'lucide-react';
 import type { ReactNode } from 'react';
 import { TurnBanner } from '../../components/TurnBanner';
 
-import { LudoBoard, LudoDice, useRolling } from './LudoBoard';
+import { useRolling } from '../../components/dice';
+import { LudoBoard, LudoDice, useSteppedTokens } from './LudoBoard';
 
 interface Props {
   state: LudoState;
@@ -19,6 +20,7 @@ interface Props {
 /** Board, die and messages: shared by local and online games. */
 export function LudoTable({ state, name, controls, you, onMove }: Props) {
   const rolling = useRolling(state.rolls);
+  const { tokens, moving } = useSteppedTokens(state.tokens);
   const current = state.winner === null ? state.players[state.turn] : null;
   const mine = current !== null && controls(current);
   const movable = mine && !rolling ? ludoLegalTokens(state) : [];
@@ -46,10 +48,20 @@ export function LudoTable({ state, name, controls, you, onMove }: Props) {
         note = you2 ? t`Tre 6 di fila: perdi il turno` : t`Tre 6 di fila: ${ph({ name: p.name })} perde il turno`;
         break;
       case 'mangiata':
-        note = <>{you2 ? t`Hai mangiato una pedina!` : t`${ph({ name: p.name })} ha mangiato una pedina!`} <Swords size={16} /></>;
+        note = (
+          <>
+            {you2 ? t`Hai mangiato una pedina!` : t`${ph({ name: p.name })} ha mangiato una pedina!`}{' '}
+            <Swords size={16} />
+          </>
+        );
         break;
       case 'arrivata':
-        note = <>{you2 ? t`Una tua pedina è arrivata a casa` : t`Una pedina di ${ph({ name: p.name })} è arrivata a casa`} <House size={16} /></>;
+        note = (
+          <>
+            {you2 ? t`Una tua pedina è arrivata a casa` : t`Una pedina di ${ph({ name: p.name })} è arrivata a casa`}{' '}
+            <House size={16} />
+          </>
+        );
         break;
       case 'uscita':
         note = you2 ? t`Esci dalla base` : t`${ph({ name: p.name })} esce dalla base`;
@@ -63,7 +75,12 @@ export function LudoTable({ state, name, controls, you, onMove }: Props) {
 
   let status: ReactNode;
   if (state.winner !== null) {
-    status = <>{isYou(state.winner) ? t`Hai vinto!` : t`Vince ${ph({ name: name(state.players[state.winner]) })}!`} <PartyPopper size={20} /></>;
+    status = (
+      <>
+        {isYou(state.winner) ? t`Hai vinto!` : t`Vince ${ph({ name: name(state.players[state.winner]) })}!`}{' '}
+        <PartyPopper size={20} />
+      </>
+    );
   } else if (rolling) {
     status = t`Il dado gira…`;
   } else {
@@ -80,6 +97,8 @@ export function LudoTable({ state, name, controls, you, onMove }: Props) {
   const fromLast = state.dice === null && !rolling && last !== null;
   const diceValue = fromLast ? last.value : state.dice;
   const diceColor = state.colors[fromLast ? last.player : state.turn];
+  // No roll while a pawn is still walking to its square.
+  const canRoll = mine && state.dice === null && !rolling && !moving;
 
   return (
     <>
@@ -93,18 +112,28 @@ export function LudoTable({ state, name, controls, you, onMove }: Props) {
         ))}
       </div>
       <p className={`status with-icon ${state.winner !== null ? 'done' : ''}`}>{status}</p>
+      <p className="ludo-note with-icon">{note}</p>
+      <div className="turn-halo" style={{ ['--turn-color' as string]: current ? colorOf(current) : undefined }}>
+        <LudoBoard
+          state={state}
+          tokens={tokens}
+          movable={movable}
+          onToken={(token) => onMove({ type: 'move', token })}
+        />
+      </div>
+      {/* Below the board, within thumb reach on phones. */}
       <div className="ludo-panel">
         <LudoDice
           value={diceValue}
           rolling={rolling}
           color={diceColor}
-          canRoll={mine && state.dice === null && !rolling}
+          canRoll={canRoll}
+          waiting={!mine}
           onRoll={() => onMove({ type: 'roll' })}
         />
-      </div>
-      <p className="ludo-note with-icon">{note}</p>
-      <div className="turn-halo" style={{ ['--turn-color' as string]: current ? colorOf(current) : undefined }}>
-        <LudoBoard state={state} movable={movable} onToken={(token) => onMove({ type: 'move', token })} />
+        <p className={`dice-hint ${canRoll ? '' : 'off'}`} aria-hidden="true">
+          {t`Tocca il dado per lanciarlo`}
+        </p>
       </div>
       <TurnBanner
         current={current}

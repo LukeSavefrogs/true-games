@@ -4,13 +4,16 @@
   width: 100%;
   display: grid;
   grid-template-columns: minmax(0, 2fr) minmax(0, 3fr);
-  grid-template-areas: 'draw side' 'keys keys';
+  grid-template-areas: "draw side" "keys keys";
   gap: 0.8rem;
 }
 .hm-paper {
   grid-area: draw;
-  display: grid; place-items: center; padding: 0.4rem;
-  border-radius: var(--radius); border: 1px solid var(--line);
+  display: grid;
+  place-items: center;
+  padding: 0.4rem;
+  border-radius: var(--radius);
+  border: 1px solid var(--line);
   /* Squared paper. */
   background:
     repeating-linear-gradient(0deg, color-mix(in srgb, var(--x) 10%, transparent) 0 1px, transparent 1px 18px),
@@ -18,79 +21,290 @@
     var(--card);
 }
 .hm-side {
-  grid-area: side; min-width: 0;
-  display: flex; flex-direction: column; justify-content: center; gap: 0.7rem;
+  grid-area: side;
+  min-width: 0;
+  /* The word sizes its letters on this column's width (cqi). */
+  container-type: inline-size;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 0.7rem;
 }
 
-.hm-drawing { width: 100%; max-width: 220px; height: auto; display: block; }
-.hm-drawing path { stroke: var(--pencil, currentColor); stroke-width: 3.2; }
-.hm-drawing .hm-gallows { stroke-width: 3.6; opacity: 0.85; }
+.hm-drawing {
+  width: 100%;
+  max-width: 220px;
+  height: auto;
+  display: block;
+}
+.hm-drawing path {
+  stroke: var(--pencil, currentColor);
+  stroke-width: 3.2;
+}
+.hm-drawing .hm-gallows {
+  stroke-width: 3.6;
+  opacity: 0.85;
+}
 .hm-drawing .hm-part.draw {
-  stroke-dasharray: 1; stroke-dashoffset: 1;
+  stroke-dasharray: 1;
+  stroke-dashoffset: 1;
   animation: hm-draw 0.55s ease-out forwards;
 }
-.hm-drawing.lost .hm-part, .hm-drawing .hm-eyes path { stroke: var(--bad); }
-.hm-drawing .hm-eyes path { stroke-width: 1.8; }
-.hm-drawing.mini { width: 64px; max-width: 64px; flex: none; }
-@keyframes hm-draw { to { stroke-dashoffset: 0; } }
-@media (prefers-reduced-motion: reduce) { .hm-drawing .hm-part.draw { animation: none; stroke-dashoffset: 0; } }
+.hm-drawing.lost .hm-part,
+.hm-drawing .hm-eyes path {
+  stroke: var(--bad);
+}
+.hm-drawing .hm-eyes path {
+  stroke-width: 1.8;
+}
+.hm-drawing.mini {
+  width: 64px;
+  max-width: 64px;
+  flex: none;
+}
+@keyframes hm-draw {
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .hm-drawing .hm-part.draw {
+    animation: none;
+    stroke-dashoffset: 0;
+  }
+}
 
-.hm-clue { margin: 0; color: var(--muted); font-weight: 600; }
+.hm-clue {
+  margin: 0;
+  color: var(--muted);
+  font-weight: 600;
+}
 
-.hm-word { display: flex; flex-wrap: wrap; gap: 0.5rem 1rem; font-size: clamp(1.1rem, 5.5vw, 1.8rem); font-weight: 800; }
-.hm-word.long { font-size: clamp(0.85rem, 3.6vw, 1.3rem); }
-.hm-word-group { display: inline-flex; gap: 0.2em; }
+/* Shrinks the letters so the longest word fits the column (each slot takes 1.25em),
+   down to a readable minimum; past that, the word goes on in the next line, after a ↵. */
+.hm-word {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem 1rem;
+  min-width: 0;
+  font-size: clamp(0.95rem, min(5.5vw, 100cqi / (var(--letters, 1) * 1.25)), 1.8rem);
+  font-weight: 800;
+}
+.hm-word-group {
+  display: inline-flex;
+  gap: 0.2em;
+}
 .hm-slot {
-  display: inline-grid; place-items: end center; width: 1.05em; height: 1.4em;
-  border-bottom: 3px solid var(--pencil, var(--text)); line-height: 1;
+  display: inline-grid;
+  place-items: end center;
+  width: 1.05em;
+  height: 1.4em;
+  border-bottom: 3px solid var(--pencil, var(--text));
+  line-height: 1;
   animation: pop 0.2s ease-out;
 }
-.hm-slot.missed { color: var(--bad); opacity: 0.8; }
+.hm-slot.missed {
+  color: var(--bad);
+  opacity: 0.8;
+}
 /* The word's author sees the letters still to find, faded. */
-.hm-slot.hidden { color: var(--muted); opacity: 0.5; }
-.hm-sep { display: inline-grid; place-items: end center; height: 1.4em; }
+.hm-slot.hidden {
+  color: var(--muted);
+  opacity: 0.5;
+}
+.hm-sep {
+  display: inline-grid;
+  place-items: end center;
+  height: 1.4em;
+}
+.hm-cont {
+  display: inline-grid;
+  place-items: end center;
+  width: 1.05em;
+  height: 1.4em;
+  color: var(--accent);
+  font-weight: 700;
+}
 
-.hm-meta { display: flex; flex-wrap: wrap; align-items: center; gap: 0.6rem; }
-.hm-misses { display: inline-flex; gap: 4px; }
-.hm-misses i { width: 10px; height: 10px; border-radius: 50%; background: var(--bg-2); border: 1px solid var(--line); }
-.hm-misses i.on { background: var(--bad); border-color: var(--bad); }
+.hm-meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.6rem;
+}
+.hm-misses {
+  display: inline-flex;
+  gap: 4px;
+}
+.hm-misses i {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: var(--bg-2);
+  border: 1px solid var(--line);
+}
+.hm-misses i.on {
+  background: var(--bad);
+  border-color: var(--bad);
+}
 
 .hm-keys {
   grid-area: keys;
-  display: grid; grid-template-columns: repeat(13, minmax(0, 1fr)); gap: 5px;
+  display: grid;
+  grid-template-columns: repeat(13, minmax(0, 1fr));
+  gap: 5px;
 }
-@media (max-width: 420px) { .hm-keys { grid-template-columns: repeat(9, minmax(0, 1fr)); } }
+@media (max-width: 420px) {
+  .hm-keys {
+    grid-template-columns: repeat(9, minmax(0, 1fr));
+  }
+}
+/* QWERTY: rows of 10, 9 and 7 keys on half-key columns, each row centered (staggered like a
+   real keyboard), with keys as big as the alphabet's. */
+.hm-keys.qwerty {
+  grid-template-columns: repeat(26, minmax(0, 1fr));
+}
+.hm-keys.qwerty .hm-key {
+  grid-column-end: span 2;
+}
+.hm-keys.qwerty .row-0 {
+  grid-column-start: 4;
+}
+.hm-keys.qwerty .row-1 {
+  grid-column-start: 5;
+}
+.hm-keys.qwerty .row-2 {
+  grid-column-start: 7;
+}
+@media (max-width: 420px) {
+  .hm-keys.qwerty {
+    grid-template-columns: repeat(20, minmax(0, 1fr));
+  }
+  .hm-keys.qwerty .row-0 {
+    grid-column-start: 1;
+  }
+  .hm-keys.qwerty .row-1 {
+    grid-column-start: 2;
+  }
+  .hm-keys.qwerty .row-2 {
+    grid-column-start: 4;
+  }
+}
+.hm-layout {
+  grid-column: 1 / -1;
+  justify-self: end;
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-size: 0.85rem;
+}
+.hm-layout .segmented {
+  margin: 0;
+  padding: 0.2rem;
+  flex-wrap: nowrap;
+}
+.hm-layout .segmented button {
+  flex: 0 0 auto;
+  padding: 0.3rem 0.7rem;
+  font-weight: 700;
+  text-transform: none;
+}
 .hm-key {
-  aspect-ratio: 1 / 1.15; border-radius: 9px; border: 1px solid var(--line);
-  background: var(--card); font-weight: 800; font-size: clamp(0.85rem, 3.4vw, 1.1rem);
-  transition: transform 0.1s, background 0.15s;
+  aspect-ratio: 1 / 1.15;
+  border-radius: 9px;
+  border: 1px solid var(--line);
+  background: var(--card);
+  font-weight: 800;
+  font-size: clamp(0.85rem, 3.4vw, 1.1rem);
+  transition:
+    transform 0.1s,
+    background 0.15s;
 }
-.hm-key:not(:disabled):hover { border-color: var(--accent); }
-.hm-key:active:not(:disabled) { transform: scale(0.92); }
-.hm-key:disabled { cursor: default; opacity: 0.55; }
-.hm-key.hit { background: color-mix(in srgb, var(--ok) 30%, var(--card)); border-color: var(--ok); opacity: 1; }
-.hm-key.miss { background: color-mix(in srgb, var(--bad) 18%, var(--card)); border-color: var(--bad); text-decoration: line-through; opacity: 0.7; }
+.hm-key:not(:disabled):hover {
+  border-color: var(--accent);
+}
+.hm-key:active:not(:disabled) {
+  transform: scale(0.92);
+}
+.hm-key:disabled {
+  cursor: default;
+  opacity: 0.55;
+}
+.hm-key.hit {
+  background: color-mix(in srgb, var(--ok) 30%, var(--card));
+  border-color: var(--ok);
+  opacity: 1;
+}
+.hm-key.miss {
+  background: color-mix(in srgb, var(--bad) 18%, var(--card));
+  border-color: var(--bad);
+  text-decoration: line-through;
+  opacity: 0.7;
+}
 
 .hm-progress {
-  display: flex; align-items: center; gap: 0.6rem; padding: 0.4rem 0.6rem;
-  border: 1px dashed var(--line); border-radius: 12px; background: var(--card);
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  padding: 0.4rem 0.6rem;
+  border: 1px dashed var(--line);
+  border-radius: 12px;
+  background: var(--card);
 }
-.hm-progress span { display: flex; flex-direction: column; }
-.hm-progress .hm-drawing.mini { width: 44px; }
-.hm-spectate { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 0.8rem; width: 100%; }
-.hm-spectate .hm-drawing.mini { width: 110px; max-width: 110px; }
+.hm-progress span {
+  display: flex;
+  flex-direction: column;
+}
+.hm-progress .hm-drawing.mini {
+  width: 44px;
+}
+.hm-spectate {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 0.8rem;
+  width: 100%;
+}
+.hm-spectate .hm-drawing.mini {
+  width: 110px;
+  max-width: 110px;
+}
 
-.hm-waiting, .hm-word-form, .hm-setup { width: 100%; }
-.hm-word-form { text-align: left; }
-.hm-form-head { align-items: center; justify-content: space-between; }
+.hm-waiting,
+.hm-word-form,
+.hm-setup {
+  width: 100%;
+}
+.hm-word-form {
+  text-align: left;
+}
+.hm-form-head {
+  align-items: center;
+  justify-content: space-between;
+}
 
 .hm-rules-steps {
-  list-style: none; padding: 0; margin: 0.4rem 0;
-  display: grid; grid-template-columns: repeat(3, 1fr); gap: 0.5rem;
+  list-style: none;
+  padding: 0;
+  margin: 0.4rem 0;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 0.5rem;
 }
 .hm-rules-steps li {
-  display: flex; flex-direction: column; align-items: center; gap: 0.2rem; text-align: center;
-  padding: 0.3rem; border-radius: 10px; background: var(--bg-2); font-size: 0.85rem;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.2rem;
+  text-align: center;
+  padding: 0.3rem;
+  border-radius: 10px;
+  background: var(--bg-2);
+  font-size: 0.85rem;
 }
-.hm-rules-steps .hm-drawing.mini { width: 56px; }
-.hm-rules .hm-word { font-size: 1.1rem; margin: 0.3rem 0; }
+.hm-rules-steps .hm-drawing.mini {
+  width: 56px;
+}
+.hm-rules .hm-word {
+  font-size: 1.1rem;
+  margin: 0.3rem 0;
+}

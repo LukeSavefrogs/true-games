@@ -1,10 +1,13 @@
 import type { Outcome } from './points';
-import { games, type GameId } from './registry';
+import { ADDED_AT, games, ONLINE_SINCE, type GameId, type SoloResultGameId } from './registry';
+import { meetsMinLevel, type SoloRecord } from './solo';
 
 /*
- * Missions: quick daily goals that rotate every day (UTC) and long-term
- * achievements and timed challenges. All of them are computed from the
- * player's online games, so client and server agree; the server records
+ * Missions: quick daily goals that rotate every day (UTC), long-term
+ * achievements and timed challenges, computed from the player's online
+ * games, plus the permanent goals of single-player games (`solo`), computed
+ * from the results the client reports (see ./solo.ts). Client and server
+ * agree on them; the server records
  * each completion once (with its bonus points) when the player finishes a
  * game or opens the profile. Ids are stored in the database: never rename
  * or reuse one.
@@ -35,9 +38,23 @@ export type Goal =
   /** Become a master (MASTER_WINS wins) of `count` games. */
   | { kind: 'masteries'; count: number }
   /** Complete `count` daily missions. */
-  | { kind: 'dailies'; count: number };
+  | { kind: 'dailies'; count: number }
+  /**
+   * Single-player: play (or win, if `won`) `count` games of `gameId` (at
+   * `level`, or at `minLevel` or harder, if given; see SOLO_RULES' difficulty).
+   */
+  | { kind: 'soloGames'; gameId: SoloResultGameId; count: number; won?: boolean; level?: string; minLevel?: string }
+  | { kind: 'soloPlaytime'; gameId: SoloResultGameId; minutes: number }
+  /** Single-player: score `count` in total (e.g. fruits eaten), across all games. */
+  | { kind: 'soloScore'; gameId: SoloResultGameId; count: number }
+  /** Single-player: score `count` in one game (at `level` or `minLevel`, as for soloGames). */
+  | { kind: 'soloBest'; gameId: SoloResultGameId; count: number; level?: string; minLevel?: string }
+  /** Single-player: win a game (at `level` or `minLevel`, as for soloGames) within `seconds`. */
+  | { kind: 'soloFast'; gameId: SoloResultGameId; seconds: number; level?: string; minLevel?: string }
+  /** Single-player: win a game (at `level` or `minLevel`, as for soloGames) with a score of `count` or less (e.g. moves). */
+  | { kind: 'soloFewest'; gameId: SoloResultGameId; count: number; level?: string; minLevel?: string };
 
-export type MissionCategory = 'daily' | 'achievement' | 'challenge';
+export type MissionCategory = 'daily' | 'achievement' | 'challenge' | 'solo';
 
 export interface MissionDef {
   id: string;
@@ -61,20 +78,138 @@ export interface MissionStatus extends MissionDef {
 export const GAME_PACE: Record<GameId, { typicalSeconds: number; fastSeconds: number }> = {
   tris: { typicalSeconds: 60, fastSeconds: 30 },
   rps: { typicalSeconds: 60, fastSeconds: 35 },
+  airhockey: { typicalSeconds: 4 * 60, fastSeconds: 150 },
   hangman: { typicalSeconds: 3 * 60, fastSeconds: 90 },
   kaboo: { typicalSeconds: 5 * 60, fastSeconds: 3 * 60 },
   forza4: { typicalSeconds: 4 * 60, fastSeconds: 2 * 60 },
+  dama: { typicalSeconds: 10 * 60, fastSeconds: 6 * 60 },
+  chess: { typicalSeconds: 15 * 60, fastSeconds: 9 * 60 },
+  battleship: { typicalSeconds: 8 * 60, fastSeconds: 5 * 60 },
+  memory: { typicalSeconds: 4 * 60, fastSeconds: 2 * 60 },
+  farkle: { typicalSeconds: 6 * 60, fastSeconds: 4 * 60 },
+  fivedice: { typicalSeconds: 8 * 60, fastSeconds: 5 * 60 },
+  oca: { typicalSeconds: 3 * 60, fastSeconds: 2 * 60 },
   briscola: { typicalSeconds: 7 * 60, fastSeconds: 4 * 60 },
+  domino: { typicalSeconds: 8 * 60, fastSeconds: 5 * 60 },
   rubamazzo: { typicalSeconds: 6 * 60, fastSeconds: 4 * 60 },
   scartino: { typicalSeconds: 6 * 60, fastSeconds: 3 * 60 },
   scopa: { typicalSeconds: 18 * 60, fastSeconds: 11 * 60 },
   ludo: { typicalSeconds: 20 * 60, fastSeconds: 12 * 60 },
+  solitaire: { typicalSeconds: 5 * 60, fastSeconds: 150 },
+  sudoku: { typicalSeconds: 8 * 60, fastSeconds: 5 * 60 },
+  burraco: { typicalSeconds: 25 * 60, fastSeconds: 15 * 60 },
+  // Always a minute (plus the countdown): any win is quick enough.
+  mole: { typicalSeconds: 70, fastSeconds: 65 },
 };
 
 /** Wins in one game to become its master. */
 export const MASTER_WINS = 10;
 
 const GAME_IDS = Object.keys(games) as GameId[];
+
+/**
+ * Permanent goals of each single-player game, with rewards growing with how
+ * long or hard they are: a goal asking for a harder level pays more than the
+ * same goal at any level. Every game in SOLO_RESULT_GAMES needs a line here.
+ */
+export const SOLO_MISSIONS: Record<SoloResultGameId, readonly { id: string; goal: Goal; reward: number }[]> = {
+  snake: [
+    { id: 'games-10', goal: { kind: 'soloGames', gameId: 'snake', count: 10 }, reward: 10 },
+    { id: 'games-100', goal: { kind: 'soloGames', gameId: 'snake', count: 100 }, reward: 50 },
+    { id: 'time-30', goal: { kind: 'soloPlaytime', gameId: 'snake', minutes: 30 }, reward: 30 },
+    { id: 'time-120', goal: { kind: 'soloPlaytime', gameId: 'snake', minutes: 120 }, reward: 80 },
+    { id: 'fruits-100', goal: { kind: 'soloScore', gameId: 'snake', count: 100 }, reward: 20 },
+    { id: 'fruits-500', goal: { kind: 'soloScore', gameId: 'snake', count: 500 }, reward: 50 },
+    { id: 'fruits-2000', goal: { kind: 'soloScore', gameId: 'snake', count: 2000 }, reward: 150 },
+    { id: 'best-20', goal: { kind: 'soloBest', gameId: 'snake', count: 20 }, reward: 20 },
+    { id: 'best-50', goal: { kind: 'soloBest', gameId: 'snake', count: 50 }, reward: 60 },
+    { id: 'best-100', goal: { kind: 'soloBest', gameId: 'snake', count: 100 }, reward: 120 },
+    { id: 'hard-30', goal: { kind: 'soloBest', gameId: 'snake', count: 30, level: 'hard' }, reward: 80 },
+    { id: 'medium-games-20', goal: { kind: 'soloGames', gameId: 'snake', count: 20, minLevel: 'medium' }, reward: 30 },
+    { id: 'medium-best-50', goal: { kind: 'soloBest', gameId: 'snake', count: 50, minLevel: 'medium' }, reward: 100 },
+  ],
+  sudoku: [
+    { id: 'games-10', goal: { kind: 'soloGames', gameId: 'sudoku', count: 10 }, reward: 10 },
+    { id: 'solved-10', goal: { kind: 'soloGames', gameId: 'sudoku', count: 10, won: true }, reward: 30 },
+    { id: 'solved-50', goal: { kind: 'soloGames', gameId: 'sudoku', count: 50, won: true }, reward: 100 },
+    {
+      id: 'solved-medium-10',
+      goal: { kind: 'soloGames', gameId: 'sudoku', count: 10, won: true, minLevel: 'medium' },
+      reward: 60,
+    },
+    {
+      id: 'solved-hard-10',
+      goal: { kind: 'soloGames', gameId: 'sudoku', count: 10, won: true, minLevel: 'hard' },
+      reward: 100,
+    },
+    {
+      id: 'solved-master-5',
+      goal: { kind: 'soloGames', gameId: 'sudoku', count: 5, won: true, level: 'master' },
+      reward: 150,
+    },
+    { id: 'time-60', goal: { kind: 'soloPlaytime', gameId: 'sudoku', minutes: 60 }, reward: 30 },
+    { id: 'time-300', goal: { kind: 'soloPlaytime', gameId: 'sudoku', minutes: 300 }, reward: 100 },
+    { id: 'cells-500', goal: { kind: 'soloScore', gameId: 'sudoku', count: 500 }, reward: 30 },
+    { id: 'fast-easy', goal: { kind: 'soloFast', gameId: 'sudoku', seconds: 8 * 60, level: 'easy' }, reward: 20 },
+    { id: 'fast-medium', goal: { kind: 'soloFast', gameId: 'sudoku', seconds: 12 * 60, level: 'medium' }, reward: 40 },
+    { id: 'fast-hard', goal: { kind: 'soloFast', gameId: 'sudoku', seconds: 20 * 60, level: 'hard' }, reward: 70 },
+    { id: 'fast-master', goal: { kind: 'soloFast', gameId: 'sudoku', seconds: 30 * 60, level: 'master' }, reward: 120 },
+  ],
+  // Levels are the cards drawn at a time: drawing three is harder.
+  solitaire: [
+    { id: 'games-10', goal: { kind: 'soloGames', gameId: 'solitaire', count: 10 }, reward: 10 },
+    { id: 'won-5', goal: { kind: 'soloGames', gameId: 'solitaire', count: 5, won: true }, reward: 30 },
+    { id: 'won-25', goal: { kind: 'soloGames', gameId: 'solitaire', count: 25, won: true }, reward: 80 },
+    { id: 'won3-5', goal: { kind: 'soloGames', gameId: 'solitaire', count: 5, won: true, level: '3' }, reward: 60 },
+    { id: 'won3-25', goal: { kind: 'soloGames', gameId: 'solitaire', count: 25, won: true, level: '3' }, reward: 160 },
+    { id: 'time-60', goal: { kind: 'soloPlaytime', gameId: 'solitaire', minutes: 60 }, reward: 30 },
+    { id: 'time-300', goal: { kind: 'soloPlaytime', gameId: 'solitaire', minutes: 300 }, reward: 100 },
+    { id: 'cards-500', goal: { kind: 'soloScore', gameId: 'solitaire', count: 500 }, reward: 30 },
+    { id: 'fast-1', goal: { kind: 'soloFast', gameId: 'solitaire', seconds: 5 * 60, level: '1' }, reward: 50 },
+    { id: 'fast-3', goal: { kind: 'soloFast', gameId: 'solitaire', seconds: 6 * 60, level: '3' }, reward: 80 },
+  ],
+  // The score is the biggest tile made; a game is won with the 2048 tile.
+  '2048': [
+    { id: 'games-10', goal: { kind: 'soloGames', gameId: '2048', count: 10 }, reward: 10 },
+    { id: 'games-50', goal: { kind: 'soloGames', gameId: '2048', count: 50 }, reward: 40 },
+    { id: 'tile-256', goal: { kind: 'soloBest', gameId: '2048', count: 256 }, reward: 10 },
+    { id: 'tile-512', goal: { kind: 'soloBest', gameId: '2048', count: 512 }, reward: 20 },
+    { id: 'tile-1024', goal: { kind: 'soloBest', gameId: '2048', count: 1024 }, reward: 50 },
+    { id: 'won-1', goal: { kind: 'soloGames', gameId: '2048', count: 1, won: true }, reward: 80 },
+    { id: 'won-5', goal: { kind: 'soloGames', gameId: '2048', count: 5, won: true }, reward: 150 },
+    { id: 'tile-4096', goal: { kind: 'soloBest', gameId: '2048', count: 4096 }, reward: 200 },
+    { id: 'time-60', goal: { kind: 'soloPlaytime', gameId: '2048', minutes: 60 }, reward: 30 },
+    { id: 'time-300', goal: { kind: 'soloPlaytime', gameId: '2048', minutes: 300 }, reward: 100 },
+  ],
+  // The score is the moves played; a game is won with the tiles in order.
+  fifteen: [
+    { id: 'won-1', goal: { kind: 'soloGames', gameId: 'fifteen', count: 1, won: true }, reward: 10 },
+    { id: 'won-5', goal: { kind: 'soloGames', gameId: 'fifteen', count: 5, won: true }, reward: 20 },
+    { id: 'won-25', goal: { kind: 'soloGames', gameId: 'fifteen', count: 25, won: true }, reward: 60 },
+    { id: 'won-100', goal: { kind: 'soloGames', gameId: 'fifteen', count: 100, won: true }, reward: 150 },
+    { id: 'fast-180', goal: { kind: 'soloFast', gameId: 'fifteen', seconds: 3 * 60 }, reward: 20 },
+    { id: 'fast-120', goal: { kind: 'soloFast', gameId: 'fifteen', seconds: 2 * 60 }, reward: 40 },
+    { id: 'fast-60', goal: { kind: 'soloFast', gameId: 'fifteen', seconds: 60 }, reward: 100 },
+    { id: 'moves-150', goal: { kind: 'soloFewest', gameId: 'fifteen', count: 150 }, reward: 30 },
+    { id: 'moves-80', goal: { kind: 'soloFewest', gameId: 'fifteen', count: 80 }, reward: 120 },
+    { id: 'time-60', goal: { kind: 'soloPlaytime', gameId: 'fifteen', minutes: 60 }, reward: 30 },
+  ],
+  // The score is the points of a game; "lives" is a mode apart, Easy to Hard last a minute.
+  mole: [
+    { id: 'games-10', goal: { kind: 'soloGames', gameId: 'mole', count: 10 }, reward: 10 },
+    { id: 'games-100', goal: { kind: 'soloGames', gameId: 'mole', count: 100 }, reward: 50 },
+    { id: 'time-30', goal: { kind: 'soloPlaytime', gameId: 'mole', minutes: 30 }, reward: 30 },
+    { id: 'time-120', goal: { kind: 'soloPlaytime', gameId: 'mole', minutes: 120 }, reward: 80 },
+    { id: 'points-1000', goal: { kind: 'soloScore', gameId: 'mole', count: 1000 }, reward: 20 },
+    { id: 'points-5000', goal: { kind: 'soloScore', gameId: 'mole', count: 5000 }, reward: 50 },
+    { id: 'points-20000', goal: { kind: 'soloScore', gameId: 'mole', count: 20000 }, reward: 150 },
+    { id: 'best-100', goal: { kind: 'soloBest', gameId: 'mole', count: 100 }, reward: 20 },
+    { id: 'best-200', goal: { kind: 'soloBest', gameId: 'mole', count: 200 }, reward: 60 },
+    { id: 'lives-100', goal: { kind: 'soloBest', gameId: 'mole', count: 100, level: 'lives' }, reward: 50 },
+    { id: 'hard-200', goal: { kind: 'soloBest', gameId: 'mole', count: 200, level: 'hard' }, reward: 100 },
+    { id: 'medium-games-20', goal: { kind: 'soloGames', gameId: 'mole', count: 20, minLevel: 'medium' }, reward: 30 },
+  ],
+};
 
 const mission = (id: string, category: MissionCategory, goal: Goal, reward: number): MissionDef => ({
   id,
@@ -96,18 +231,66 @@ export const MISSIONS: readonly MissionDef[] = [
   mission('dailies-30', 'achievement', { kind: 'dailies', count: 30 }, 100),
   ...GAME_IDS.map((g) => mission(`master-${g}`, 'achievement', { kind: 'wins', count: MASTER_WINS, gameId: g }, 50)),
   mission('masters-3', 'achievement', { kind: 'masteries', count: 3 }, 100),
-  ...GAME_IDS.map((g) => mission(`fast-${g}`, 'challenge', { kind: 'fastWin', gameId: g, seconds: GAME_PACE[g].fastSeconds }, 40)),
+  ...GAME_IDS.map((g) =>
+    mission(`fast-${g}`, 'challenge', { kind: 'fastWin', gameId: g, seconds: GAME_PACE[g].fastSeconds }, 40),
+  ),
   mission('fast-3', 'challenge', { kind: 'challenges', count: 3 }, 80),
   mission('fast-all', 'challenge', { kind: 'challenges', count: GAME_IDS.length }, 200),
+  ...Object.entries(SOLO_MISSIONS).flatMap(([g, list]) =>
+    list.map((m) => mission(`solo-${g}-${m.id}`, 'solo', m.goal, m.reward)),
+  ),
 ];
 
 export const getMission = (id: string) => MISSIONS.find((m) => m.id === id);
+
+/**
+ * Games released up to this time (the ones on the platform when #124 was
+ * fixed) are in the daily missions from that day; later ones only from the
+ * day after they went live (the server records it, see `game_releases`;
+ * `ADDED_AT` without it), so a game deployed during the day never changes
+ * that day's missions.
+ */
+const DAILY_POOL_START = { at: '2026-12-14T21:00:00+01:00', day: '2026-12-14' };
+
+/** Time for a merged game to be deployed: one released near midnight UTC waits a day more. */
+const DEPLOY_MARGIN_MS = 2 * 3_600_000;
+
+/** UTC day from which a daily mission can ask to play a game added at `addedAt`. */
+function dailyFrom(addedAt: string) {
+  const at = Date.parse(addedAt);
+  if (at <= Date.parse(DAILY_POOL_START.at)) return DAILY_POOL_START.day;
+  const live = new Date(at + DEPLOY_MARGIN_MS).toISOString().slice(0, 10);
+  return new Date(Date.parse(`${live}T00:00:00Z`) + 86_400_000).toISOString().slice(0, 10);
+}
+
+/**
+ * The games a daily mission can ask to play on `day`, oldest first: a new
+ * game goes after all the others, so the days before it keep their pick.
+ */
+function dailyGames(day: string, addedAt: Partial<Record<GameId, string>>): GameId[] {
+  return (Object.entries(addedAt) as [GameId, string][])
+    .filter(([, at]) => dailyFrom(at) <= day)
+    .sort(([a, x], [b, y]) => Date.parse(x) - Date.parse(y) || a.localeCompare(b))
+    .map(([g]) => g);
+}
+
+/**
+ * When each online game was added (merge time, or when its online mode was,
+ * for games first played alone), the fallback for when it went live.
+ */
+export const ONLINE_ADDED_AT = Object.fromEntries(GAME_IDS.map((g) => [g, ONLINE_SINCE[g] ?? ADDED_AT[g]])) as Record<
+  GameId,
+  string
+>;
 
 /*
  * Daily missions: one from each slot, picked by the date, so everyone gets
  * the same three and they change at midnight UTC.
  */
-const DAILY_SLOTS: readonly (readonly Omit<MissionDef, 'category'>[])[] = [
+const dailySlots = (
+  day: string,
+  addedAt: Partial<Record<GameId, string>>,
+): readonly (readonly Omit<MissionDef, 'category'>[])[] => [
   [
     { id: 'play-3', goal: { kind: 'games', count: 3 }, reward: 10 },
     { id: 'play-5', goal: { kind: 'games', count: 5 }, reward: 20 },
@@ -122,7 +305,11 @@ const DAILY_SLOTS: readonly (readonly Omit<MissionDef, 'category'>[])[] = [
   [
     { id: 'variety-2', goal: { kind: 'variety', count: 2 }, reward: 10 },
     { id: 'variety-3', goal: { kind: 'variety', count: 3 }, reward: 20 },
-    ...GAME_IDS.map((g) => ({ id: `play-${g}`, goal: { kind: 'games', count: 1, gameId: g } as Goal, reward: 10 })),
+    ...dailyGames(day, addedAt).map((g) => ({
+      id: `play-${g}`,
+      goal: { kind: 'games', count: 1, gameId: g } as Goal,
+      reward: 10,
+    })),
   ],
 ];
 
@@ -136,9 +323,12 @@ function hash(text: string) {
 /** UTC day of a date, `YYYY-MM-DD`. */
 export const dayOf = (date: Date) => date.toISOString().slice(0, 10);
 
-/** The three daily missions of a UTC day (`YYYY-MM-DD`). */
-export function dailyMissions(day: string): MissionDef[] {
-  return DAILY_SLOTS.map((slot, i) => {
+/**
+ * The three daily missions of a UTC day (`YYYY-MM-DD`); `addedAt` is when
+ * each online game went live (default: when it was added).
+ */
+export function dailyMissions(day: string, addedAt: Partial<Record<GameId, string>> = ONLINE_ADDED_AT): MissionDef[] {
+  return dailySlots(day, addedAt).map((slot, i) => {
     const m = slot[hash(`${day}#${i}`) % slot.length];
     return { ...m, id: `daily:${day}:${m.id}`, category: 'daily' };
   });
@@ -146,8 +336,24 @@ export function dailyMissions(day: string): MissionDef[] {
 
 export const isDailyId = (id: string) => id.startsWith('daily:');
 
-function measure(goal: Goal, records: readonly GameRecord[], done: { challenges: number; masteries: number; dailies: number }) {
+interface Played {
+  records: readonly GameRecord[];
+  solo: readonly SoloRecord[];
+}
+
+function measure(
+  goal: Goal,
+  { records, solo }: Played,
+  done: { challenges: number; masteries: number; dailies: number },
+) {
   const of = (gameId?: string) => (gameId ? records.filter((r) => r.gameId === gameId) : records);
+  const soloOf = (gameId: SoloResultGameId, at: { level?: string; minLevel?: string } = {}) =>
+    solo.filter(
+      (r) =>
+        r.gameId === gameId &&
+        (at.level === undefined || r.level === at.level) &&
+        (at.minLevel === undefined || meetsMinLevel(gameId, r.level, at.minLevel)),
+    );
   switch (goal.kind) {
     case 'games':
       return of(goal.gameId).length;
@@ -166,23 +372,38 @@ function measure(goal: Goal, records: readonly GameRecord[], done: { challenges:
       return done.masteries;
     case 'dailies':
       return done.dailies;
+    case 'soloGames':
+      return soloOf(goal.gameId, goal).filter((r) => !goal.won || r.won).length;
+    case 'soloPlaytime':
+      return Math.floor(soloOf(goal.gameId).reduce((s, r) => s + r.seconds, 0) / 60);
+    case 'soloScore':
+      return soloOf(goal.gameId).reduce((s, r) => s + r.score, 0);
+    case 'soloBest':
+      return soloOf(goal.gameId, goal).reduce((best, r) => Math.max(best, r.score), 0);
+    case 'soloFast':
+      return soloOf(goal.gameId, goal).some((r) => r.won && r.seconds > 0 && r.seconds <= goal.seconds) ? 1 : 0;
+    case 'soloFewest':
+      return soloOf(goal.gameId, goal).some((r) => r.won && r.score <= goal.count) ? 1 : 0;
   }
 }
 
 function target(goal: Goal) {
   switch (goal.kind) {
     case 'playtime':
+    case 'soloPlaytime':
       return goal.minutes;
     case 'fastWin':
+    case 'soloFast':
+    case 'soloFewest':
       return 1;
     default:
       return goal.count;
   }
 }
 
-function status(m: MissionDef, records: readonly GameRecord[], done: Parameters<typeof measure>[2]): MissionStatus {
+function status(m: MissionDef, played: Played, done: Parameters<typeof measure>[2]): MissionStatus {
   const t = target(m.goal);
-  const current = Math.min(measure(m.goal, records, done), t);
+  const current = Math.min(measure(m.goal, played, done), t);
   return { ...m, current, target: t, done: current >= t };
 }
 
@@ -190,21 +411,34 @@ function status(m: MissionDef, records: readonly GameRecord[], done: Parameters<
  * Progress of today's daily missions and of all the long-term ones.
  * `pastDailies` is how many daily missions the player completed before
  * `today` (the server keeps them: old days aren't evaluated again).
+ * `solo` are the single-player games, which count only for their missions.
+ * `liveAt` is when each online game went live (default: `ADDED_AT`).
  */
-export function evaluateMissions(records: readonly GameRecord[], pastDailies: number, today: string): MissionStatus[] {
-  const ofToday = records.filter((r) => r.playedAt.startsWith(today));
-  const daily = dailyMissions(today).map((m) => status(m, ofToday, { challenges: 0, masteries: 0, dailies: 0 }));
+export function evaluateMissions(
+  records: readonly GameRecord[],
+  pastDailies: number,
+  today: string,
+  solo: readonly SoloRecord[] = [],
+  liveAt: Partial<Record<GameId, string>> = ONLINE_ADDED_AT,
+): MissionStatus[] {
+  const played = { records, solo };
+  const ofToday = { records: records.filter((r) => r.playedAt.startsWith(today)), solo: [] };
+  const daily = dailyMissions(today, liveAt).map((m) =>
+    status(m, ofToday, { challenges: 0, masteries: 0, dailies: 0 }),
+  );
 
   // Missions counting other missions come last, once those are known.
-  const isMeta = (m: MissionDef) => m.goal.kind === 'challenges' || m.goal.kind === 'masteries' || m.goal.kind === 'dailies';
-  const base = MISSIONS.filter((m) => !isMeta(m)).map((m) => status(m, records, { challenges: 0, masteries: 0, dailies: 0 }));
+  const isMeta = (m: MissionDef) =>
+    m.goal.kind === 'challenges' || m.goal.kind === 'masteries' || m.goal.kind === 'dailies';
+  const base = MISSIONS.filter((m) => !isMeta(m)).map((m) =>
+    status(m, played, { challenges: 0, masteries: 0, dailies: 0 }),
+  );
   const done = {
     challenges: base.filter((m) => m.done && m.goal.kind === 'fastWin').length,
     masteries: base.filter((m) => m.done && m.id.startsWith('master-')).length,
     dailies: pastDailies + daily.filter((m) => m.done).length,
   };
-  const meta = new Map(MISSIONS.filter(isMeta).map((m) => [m.id, status(m, records, done)]));
+  const meta = new Map(MISSIONS.filter(isMeta).map((m) => [m.id, status(m, played, done)]));
   const byId = new Map(base.map((m) => [m.id, m]));
   return [...daily, ...MISSIONS.map((m) => byId.get(m.id) ?? meta.get(m.id)!)];
 }
-

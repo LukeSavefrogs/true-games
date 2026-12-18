@@ -3,10 +3,12 @@ import { Crown, Eye, Maximize, Minimize, PartyPopper } from 'lucide-react';
 import { useEffect, useState, type FormEvent, type ReactNode } from 'react';
 import { Link, useNavigate, useParams } from 'react-router';
 import { Avatar } from '../components/Avatar';
+import { PlayerTitle } from '../components/PlayerTitle';
 import { ReactionBubble } from '../components/Reactions';
 import { JoinQr } from '../components/JoinQr';
-import { findGame } from '../games';
+import { findOnlineGame } from '../games';
 import { listNames, tr } from '../i18n';
+import { MarathonBanner } from '../marathon/MarathonRoom';
 import type { ShownReactions } from '../net/useReactions';
 import { useSpectate } from '../net/useSpectate';
 import './watch.css';
@@ -19,8 +21,10 @@ export function WatchPage() {
   useWakeLock();
 
   const joinUrl = `${location.origin}/room/${upper}`;
-  const game = room && findGame(room.gameId);
-  const name = (id: string) => room?.players.find((p) => p.id === id)?.name ?? '?';
+  const game = room && findOnlineGame(room.gameId);
+  // Seats of the computer (e.g. Burraco in pairs) aren't players of the room.
+  const name = (id: string) =>
+    room?.players.find((p) => p.id === id)?.name ?? (/^cpu\d+$/.test(id) ? t`Computer` : '?');
 
   let body: ReactNode;
   if (closed || (!room && error)) {
@@ -56,9 +60,20 @@ export function WatchPage() {
       <div className="watch-game">
         {game && <game.Online room={room} me={null} sendMove={() => {}} />}
         <aside className="watch-side">
+          {room.marathon && <MarathonBanner room={{ ...room, marathon: room.marathon }} />}
           {room.result && (
             <p className="watch-result with-icon">
-              {w.length === 0 ? t`Pareggio!` : <>{plural(w.length, { one: `Ha vinto ${ph({ names: listNames(w.map(name)) })}!`, other: `Hanno vinto ${ph({ names: listNames(w.map(name)) })}!` })} <PartyPopper /></>}
+              {w.length === 0 ? (
+                t`Pareggio!`
+              ) : (
+                <>
+                  {plural(w.length, {
+                    one: `Ha vinto ${ph({ names: listNames(w.map(name)) })}!`,
+                    other: `Hanno vinto ${ph({ names: listNames(w.map(name)) })}!`,
+                  })}{' '}
+                  <PartyPopper />
+                </>
+              )}
             </p>
           )}
           <Players room={room} reactions={reactions} />
@@ -95,13 +110,20 @@ export function WatchPage() {
   );
 }
 
-function Players({ room, reactions }: { room: NonNullable<ReturnType<typeof useSpectate>['room']>; reactions: ShownReactions }) {
+function Players({
+  room,
+  reactions,
+}: {
+  room: NonNullable<ReturnType<typeof useSpectate>['room']>;
+  reactions: ShownReactions;
+}) {
   return (
     <ul className="players watch-players">
       {room.players.map((p) => (
         <li key={p.id} className={p.connected ? '' : 'offline'}>
-          <Avatar id={p.avatar} name={p.name} size={36} />
+          <Avatar id={p.avatar} name={p.name} size={36} frame={p.frame} />
           {p.name}
+          <PlayerTitle id={p.title} />
           {p.id === room.hostId && <Crown size={16} className="crown" aria-label={t`Host`} />}
           {reactions[p.id] && <ReactionBubble key={reactions[p.id].key} reaction={reactions[p.id].reaction} />}
         </li>
@@ -154,7 +176,10 @@ function useWakeLock() {
     let lock: WakeLockSentinel | undefined;
     const request = () => {
       if (document.visibilityState !== 'visible' || !('wakeLock' in navigator)) return;
-      navigator.wakeLock.request('screen').then((l) => (lock = l)).catch(() => {});
+      navigator.wakeLock
+        .request('screen')
+        .then((l) => (lock = l))
+        .catch(() => {});
     };
     request();
     document.addEventListener('visibilitychange', request);

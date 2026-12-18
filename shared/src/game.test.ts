@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import { cleanOptions, defaultOptions, seatTeams, type GameOption } from './game';
-import { games, getGame, isGameId } from './registry';
+import { games, getGame, isCatalogGameId, isGameId } from './registry';
 
 const defs: GameOption[] = [
   { id: 'a', label: 'A', default: true },
@@ -36,7 +36,18 @@ describe('registry', () => {
   });
 
   it('rejects unknown ids', () => {
-    for (const id of ['nope', 'toString', '__proto__', '', 1, null]) expect(isGameId(id)).toBe(false);
+    for (const id of ['nope', 'toString', '__proto__', '', 1, null]) {
+      expect(isGameId(id)).toBe(false);
+      expect(isCatalogGameId(id)).toBe(false);
+    }
+  });
+
+  it('keeps single-player games out of the online ones', () => {
+    expect(isGameId('snake')).toBe(false);
+    expect(isCatalogGameId('snake')).toBe(true);
+    // Sudoku is played alone and online (1 vs 1).
+    expect(isGameId('sudoku')).toBe(true);
+    expect(isCatalogGameId('tris')).toBe(true);
   });
 
   it('gives each option a unique id', () => {
@@ -57,13 +68,26 @@ describe('seatTeams', () => {
   });
 
   it('seats two couples against each other', () => {
-    const seats = seatTeams(['a', 'b', 'c', 'd'], couples, [['a', 'd'], ['b', 'c']]);
+    const seats = seatTeams(['a', 'b', 'c', 'd'], couples, [
+      ['a', 'd'],
+      ['b', 'c'],
+    ]);
     expect(seats).toEqual(['a', 'b', 'd', 'c']);
   });
 
   it('ignores pairs that are missing, repeated or too many', () => {
-    expect(seatTeams(['a', 'b', 'c', 'd'], couples, [['a', 'x'], ['a', 'a']])).toEqual(['a', 'b', 'c', 'd']);
-    expect(seatTeams(['a', 'b', 'c', 'd'], couples, [['a', 'b'], ['a', 'c']])).toEqual(['a', 'c', 'b', 'd']);
+    expect(
+      seatTeams(['a', 'b', 'c', 'd'], couples, [
+        ['a', 'x'],
+        ['a', 'a'],
+      ]),
+    ).toEqual(['a', 'b', 'c', 'd']);
+    expect(
+      seatTeams(['a', 'b', 'c', 'd'], couples, [
+        ['a', 'b'],
+        ['a', 'c'],
+      ]),
+    ).toEqual(['a', 'c', 'b', 'd']);
     expect(seatTeams(['a', 'b', 'c'], couples, [['a', 'b']])).toEqual(['a', 'b', 'c']);
   });
 

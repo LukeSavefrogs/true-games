@@ -1,10 +1,11 @@
 {
   "name": "@veroplay/server",
-  "version": "0.1.0",
+  "version": "0.8.2",
   "private": true,
   "type": "module",
   "scripts": {
     "dev": "nodemon --legacy-watch --watch src --watch ../shared/src --watch drizzle --ext ts,sql --exec tsx src/index.ts",
+    "build": "esbuild src/index.ts --bundle --platform=node --format=esm --packages=external --alias:@veroplay/shared=../shared/src/index.ts --outfile=dist/index.js",
     "start": "tsx src/index.ts",
     "typecheck": "tsc -p . && tsx src/scripts/check.ts",
     "db:copy": "tsx src/scripts/copy-db.ts",
@@ -14,18 +15,28 @@
   },
   "dependencies": {
     "@libsql/client": "^0.18.0",
+    "@lingui/core": "^6.13.0",
+    "@lingui/format-po": "^6.13.0",
+    "@lingui/message-utils": "^6.13.0",
     "@veroplay/shared": "*",
     "drizzle-orm": "^0.45.4",
     "express": "^5.3.0",
+    "handlebars": "^4.7.10",
+    "nodemailer": "^10.6.7",
     "pg": "^8.23.1",
     "socket.io": "^4.8.4",
-    "tsx": "^4.23.15"
+    "web-push": "^4.0.0",
+    "zod": "^4.6.7"
   },
   "devDependencies": {
     "@types/express": "^5.0.6",
     "@types/node": "^26.6.12",
+    "@types/nodemailer": "^8.0.2",
     "@types/pg": "^8.23.1",
+    "@types/web-push": "^3.6.4",
     "drizzle-kit": "^0.31.11",
-    "nodemon": "^3.1.14"
+    "esbuild": "^0.28.2",
+    "nodemon": "^3.1.14",
+    "tsx": "^4.23.15"
   }
 }

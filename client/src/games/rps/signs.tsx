@@ -2,6 +2,7 @@ import type { MessageDescriptor } from '@lingui/core';
 import { msg, ph, t } from '@lingui/core/macro';
 import { RPS_BEATS, RPS_REVEAL_MS, type RpsSign } from '@veroplay/shared';
 import { useEffect, useRef, useState } from 'react';
+import { playSound } from '../../audio';
 import { tr } from '../../i18n';
 
 export const SIGN_NAMES: Record<RpsSign, MessageDescriptor> = {
@@ -84,10 +85,21 @@ export function useReveal(rounds: number) {
     seen.current = rounds;
     setBusy(true);
     setChant(0);
+    // A knock on every word of the chant, then the swish of the hands shown.
+    playSound('knock');
     const timers = [
-      setTimeout(() => setChant(1), CHANT_MS),
-      setTimeout(() => setChant(2), 2 * CHANT_MS),
-      setTimeout(() => setChant(null), 3 * CHANT_MS),
+      setTimeout(() => {
+        setChant(1);
+        playSound('knock');
+      }, CHANT_MS),
+      setTimeout(() => {
+        setChant(2);
+        playSound('knock');
+      }, 2 * CHANT_MS),
+      setTimeout(() => {
+        setChant(null);
+        playSound('swish');
+      }, 3 * CHANT_MS),
       setTimeout(() => setBusy(false), RPS_REVEAL_MS),
     ];
     return () => {

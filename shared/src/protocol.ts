@@ -1,6 +1,7 @@
 import type { Lang, MsgParams } from './i18n';
 import type { GameOptions, GameResult, PlayerId } from './game';
 import type { Progress } from './avatars';
+import type { MarathonLength } from './marathon';
 import type { MissionStatus } from './missions';
 import type { Reaction } from './reactions';
 import type { Outcome } from './points';
@@ -14,10 +15,15 @@ export interface Account {
   email: string;
   /** Chosen avatar id, null for the default (the initial). */
   avatar: string | null;
+  /** Equipped title and avatar frame ids (see rewards.ts), null for none. */
+  title: string | null;
+  frame: string | null;
   /** Language of the site, null until chosen. */
   lang: Lang | null;
   /** Registration date, `YYYY-MM-DD HH:MM:SS` UTC. */
   createdAt: string;
+  /** Whether the email was confirmed with the link sent at registration. */
+  emailVerified: boolean;
 }
 
 export interface PlayerInfo {
@@ -25,8 +31,14 @@ export interface PlayerInfo {
   name: string;
   /** Avatar id of accounts, null for guests and the default. */
   avatar: string | null;
+  /** Equipped title and frame of accounts, null for guests and none. */
+  title: string | null;
+  frame: string | null;
   connected: boolean;
 }
+
+/** How a player looks in rooms: avatar, equipped title and frame. */
+export type PlayerLook = Pick<PlayerInfo, 'avatar' | 'title' | 'frame'>;
 
 export type RoomStatus = 'lobby' | 'playing' | 'finished';
 
@@ -48,6 +60,26 @@ export interface RoomView {
   awarded: Record<PlayerId, number> | null;
   /** Team of each player (same order) in team games, null otherwise. */
   teams: number[] | null;
+  /** Set in marathon rooms, where `gameId` is the game being played (or the next one). */
+  marathon: MarathonView | null;
+  /** After a game: players who asked for the rematch, which starts once all of them do. */
+  rematch: PlayerId[];
+  /** After a game: players who left the room since it ended (their names stay on the table). */
+  gone: PlayerInfo[];
+}
+
+/** A marathon room: the games drafted, how they went and, at the end, who won. */
+export interface MarathonView {
+  length: MarathonLength;
+  picks: GameId[];
+  /** Rules of each game in `picks`, chosen by whoever picked it. */
+  options: GameOptions[];
+  /** Winner of each game played so far, null for a draw. */
+  results: (PlayerId | null)[];
+  /** Points each player earned in the marathon's games. */
+  points: Record<PlayerId, number>;
+  /** Set once the marathon is over: `bonus` goes to the winner, if any. */
+  outcome: { winner: PlayerId | null; bonus: number } | null;
 }
 
 export interface StatLine {
@@ -61,8 +93,32 @@ export interface LeaderboardRow extends StatLine {
   playerId: PlayerId;
   name: string;
   avatar: string | null;
+  title: string | null;
+  frame: string | null;
   /** Level from the player's total points (all games, even in a game's ranking). */
   level: number;
+}
+
+/** A player's best single-player game at one level (see SOLO_RULES' `record`). */
+export interface RecordRow {
+  playerId: PlayerId;
+  name: string;
+  avatar: string | null;
+  title: string | null;
+  frame: string | null;
+  /** Level from the player's total points, as in LeaderboardRow (not the game's difficulty). */
+  level: number;
+  /** The best score, or the shortest time (seconds) to win. */
+  value: number;
+  /** When it was first reached: UTC, `YYYY-MM-DD HH:MM:SS`. */
+  playedAt: string;
+}
+
+/** The current player's record, also a guest's; `rank` only for accounts. */
+export interface MyRecord {
+  value: number;
+  playedAt: string;
+  rank: number | null;
 }
 
 export interface PlayerStats {
@@ -76,7 +132,8 @@ export interface PlayerStats {
 }
 
 /** What a friend is doing: only confirmed friends can see it. */
-export type Presence = 'online' | 'playing' | 'offline';
+/** `playing` is an online room in play; `playingLocal` a game on the device (it can still be invited). */
+export type Presence = 'online' | 'playing' | 'playingLocal' | 'offline';
 
 /** A registered player, as shown in the friends page. */
 export interface UserCard {
@@ -88,6 +145,8 @@ export interface UserCard {
 export interface Friend extends UserCard {
   status: Presence;
   level: number;
+  /** Gets push notifications: can be invited even when offline. */
+  notifiable: boolean;
 }
 
 /** A search result: no status, only the relation with whoever searched. */
@@ -107,9 +166,36 @@ export interface FriendsView {
 export interface GameInvite {
   from: UserCard;
   gameId: GameId;
+  /** A marathon room: `gameId` is not the game you will play. */
+  marathon: boolean;
   code: string;
   /** Invited to play in their team (games in couples). */
   team: boolean;
+}
+
+/** How long before the same friend can be invited again (the first invite may have been missed). */
+export const REINVITE_MS = 30 * 1000;
+
+/** Kinds of push notification a player can turn on or off. */
+export const PUSH_KINDS = ['invite', 'friend-request', 'friend-accepted'] as const;
+export type PushKind = (typeof PUSH_KINDS)[number];
+
+/** A push notification, as the service worker shows it (texts already translated). */
+export interface PushMessage {
+  title: string;
+  body: string;
+  /** Page opened by a tap on it. */
+  url: string;
+  /** Notifications with the same tag replace each other. */
+  tag: string;
+  /** Alerts again when it replaces a notification still shown (same tag). */
+  renotify?: boolean;
+}
+
+/** A device's push subscription, as `PushSubscription.toJSON()` gives it. */
+export interface PushSubscriptionJSON {
+  endpoint: string;
+  keys: { p256dh: string; auth: string };
 }
 
 /** Per-player data used to order the home catalog. */
@@ -121,7 +207,11 @@ export interface CatalogPrefs {
 }
 
 export interface ClientToServer {
-  'room:create': (p: { gameId: string; name: string }, ack: (r: Ack<{ code: string }>) => void) => void;
+  /** With `marathon`, a marathon room (`gameId` is ignored); `lang` is for games with words. */
+  'room:create': (
+    p: { gameId: string; name: string; marathon?: { length: unknown; lang?: unknown } },
+    ack: (r: Ack<{ code: string }>) => void,
+  ) => void;
   'room:join': (p: { code: string; name: string }, ack: (r: Ack<{ code: string; you: PlayerId }>) => void) => void;
   /** Watches a room without taking a seat (spectator screen). */
   'room:watch': (p: { code: string }, ack: (r: Ack<{ code: string }>) => void) => void;
@@ -130,14 +220,40 @@ export interface ClientToServer {
   /** The host changes the rule variants (not during the game). */
   'room:options': (p: { options: unknown }, ack: (r: Ack) => void) => void;
   'game:start': (ack: (r: Ack) => void) => void;
-  'game:move': (move: unknown, ack: (r: Ack) => void) => void;
+  /** After a game: asks for the rematch (`want`), or takes the request back. */
+  'game:rematch': (p: { want: boolean }, ack: (r: Ack) => void) => void;
+  /** Marathon rooms: adds a game to the queue, in your turn to pick. */
+  'marathon:pick': (p: { gameId: string; options?: GameOptions }, ack: (r: Ack) => void) => void;
+  /** Without `ack` for real-time games: the server doesn't reply. */
+  'game:move': (move: unknown, ack?: (r: Ack) => void) => void;
   /** Sends an emoji or a preset phrase to the other players in the room. */
   'room:react': (p: { reaction: string }, ack: (r: Ack) => void) => void;
   /** With `friends`, only the player and their friends. */
-  'stats:leaderboard': (p: { gameId: string | null; friends?: boolean }, ack: (r: Ack<{ rows: LeaderboardRow[] }>) => void) => void;
+  'stats:leaderboard': (
+    p: { gameId: string | null; friends?: boolean },
+    ack: (r: Ack<{ rows: LeaderboardRow[] }>) => void,
+  ) => void;
+  /**
+   * Best single-player results of one game at one level (`level` null for
+   * games without levels): accounts only, or with `friends` the player and
+   * their friends; `mine` is the current player's, if any.
+   */
+  'stats:records': (
+    p: { gameId: string; level: string | null; friends?: boolean },
+    ack: (r: Ack<{ rows: RecordRow[]; mine: MyRecord | null }>) => void,
+  ) => void;
   'stats:me': (ack: (r: Ack<{ stats: PlayerStats }>) => void) => void;
   /** Today's daily missions and the long-term ones, with their progress. */
   'missions:me': (ack: (r: Ack<{ missions: MissionStatus[] }>) => void) => void;
+  /**
+   * Single-player games ended on the device (SoloResults, at most SOLO_BATCH);
+   * `name` is the guest's. The reply lists the ids saved and the ones refused
+   * (invalid, or more play time than the real time since the previous games).
+   */
+  'solo:finished': (
+    p: { results: unknown[]; name?: string },
+    ack: (r: Ack<{ saved: string[]; refused: string[] }>) => void,
+  ) => void;
   'catalog:prefs': (ack: (r: Ack<{ prefs: CatalogPrefs }>) => void) => void;
   /** Stars or unstars a game for the current player. */
   'catalog:favorite': (p: { gameId: string; favorite: boolean }, ack: (r: Ack) => void) => void;
@@ -149,10 +265,23 @@ export interface ClientToServer {
   'friends:respond': (p: { userId: string; accept: boolean }, ack: (r: Ack) => void) => void;
   /** Removes a friend, or withdraws a request. */
   'friends:remove': (p: { userId: string }, ack: (r: Ack) => void) => void;
-  /** Invites an online friend to your room; `team` to play as partners. */
+  /** Invites a friend to your room (online, or reachable by push notification); `team` to play as partners. */
   'friends:invite': (p: { userId: string; team?: boolean }, ack: (r: Ack) => void) => void;
   /** Turns down an invite to a room. */
   'friends:decline': (p: { code: string }) => void;
+  /** Push notifications: the server's public key (null if they're off) and whether this device (`endpoint`) gets them. */
+  'push:status': (
+    p: { endpoint: string | null },
+    ack: (r: Ack<{ publicKey: string | null; subscribed: boolean; off: PushKind[] }>) => void,
+  ) => void;
+  /** Turns one kind of notification on or off for the account (on every device); returns the kinds now off. */
+  'push:kind': (p: { kind: PushKind; on: boolean }, ack: (r: Ack<{ off: PushKind[] }>) => void) => void;
+  /** Turns on notifications of the account on this device. */
+  'push:subscribe': (p: { subscription: PushSubscriptionJSON }, ack: (r: Ack) => void) => void;
+  /** Turns them off on this device. */
+  'push:unsubscribe': (p: { endpoint: string }, ack: (r: Ack) => void) => void;
+  /** This tab started or stopped a game played on the device (CPU, alone, same screen): friends see you "in partita". */
+  'presence:local': (p: { playing: boolean }) => void;
 }
 
 export interface ServerToClient {
@@ -161,13 +290,23 @@ export interface ServerToClient {
   'room:closed': (code: string) => void;
   /** Friends or requests changed: reload the list. */
   'friends:changed': () => void;
-  /** A friend went online, offline, into or out of a game. */
+  /** A friend went online, offline, into or out of a game (online or on their device). */
   'friends:presence': (p: { id: PlayerId; status: Presence }) => void;
   'friends:invited': (invite: GameInvite) => void;
   /** A friend turned down your invite. */
   'friends:declined': (p: { name: string }) => void;
   /** A player in the room sent a reaction. */
   'room:reaction': (p: { code: string; playerId: PlayerId; reaction: Reaction }) => void;
-  /** The player finished an online game: their missions may have moved on (`completed` were just completed). */
+  /** The player finished a game (online or single-player): their missions may have moved on (`completed` were just completed). */
   'missions:changed': (p: { completed: string[] }) => void;
+  /** The connection was made as a guest because the database was down: the identity is checked again later. */
+  'session:fallback': () => void;
+  /** After a fallback, the token turned out to be a guest's indeed, or the checks are over: stay as you are. */
+  'session:confirmed': () => void;
+  /** After a fallback, the token turned out to be an account's: reconnect. */
+  'session:stale': () => void;
+  /** The account's password was reset: this device is logged out, continue as a new guest. */
+  'session:revoked': () => void;
+  /** The server is shutting down for an update: rooms are saved, reconnect to find them again. */
+  'server:restarting': () => void;
 }

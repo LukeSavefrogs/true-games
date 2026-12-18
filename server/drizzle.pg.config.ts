@@ -5,4 +5,6 @@ export default defineConfig({
   dialect: 'postgresql',
   schema: './src/schema/pg.ts',
   out: process.env.DRIZZLE_OUT ?? './drizzle/pg',
+  // Timestamp names: two PRs adding a migration no longer pick the same file name.
+  migrations: { prefix: 'timestamp' },
 });

@@ -2,16 +2,35 @@
  * Plays whole games with the CPUs, checking every move with the rules
  * (as the server does) and that no card is lost or duplicated.
  */
-import { describe, expect, it } from 'vitest';
+import * as fc from 'fast-check';
+import { afterEach, describe, expect, it, vi } from 'vitest';
 import type { PlayerId, TurnBasedGame } from './game';
+import { airhockey, airHockeyCpuAim, airHockeyCpuInit, type AirHockeyLevel } from './games/airhockey';
+import {
+  battleship,
+  battleshipCpuShot,
+  battleshipView,
+  type BattleshipLevel,
+  type BattleshipState,
+} from './games/battleship';
+import { Chess } from 'chess.js';
+import { chess, chessCell, type ChessState } from './games/chess';
+import { dama, damaCpuMove, type DamaState } from './games/dama';
 import { briscola, briscolaCpuMove, briscolaView, type BriscolaState } from './games/briscola';
+import { domino, dominoCpuMove, dominoView, type DominoState } from './games/domino';
+import { farkle, farkleCpuMove, type FarkleLevel, type FarkleState } from './games/farkle';
+import { fivedice, fiveDiceCpuMove, type FiveDiceLevel, type FiveDiceState } from './games/fivedice';
 import { kaboo, kabooCpuMove, type KabooState } from './games/kaboo';
 import { forza4, forza4CpuMove, type Forza4State } from './games/forza4';
 import { ludo, ludoCpuMove, type LudoState } from './games/ludo';
+import { oca, ocaCpuMove, type OcaState } from './games/oca';
+import { mole, type MoleDuelState } from './games/mole';
+import { memory, memoryCpuMove, memoryView, type MemoryState } from './games/memory';
 import { rubamazzo, rubamazzoCpuMove, type RubamazzoState, type RubamazzoView } from './games/rubamazzo';
 import { scartino, scartinoCpuMove, scartinoView, type ScartinoState } from './games/scartino';
 import { scopa, scopaCpuMove, scopaView, type ScopaState } from './games/scopa';
 import { tris, trisCpuMove, type TrisState } from './games/tris';
+import { seededRng } from './random';
 
 interface Case<S> {
   game: TurnBasedGame<S, unknown>;
@@ -84,7 +103,7 @@ const cases = [
   {
     game: scartino,
     players: [2, 4, 6],
-    options: [{}, { freeDraw: true, stacking: true, twinCard: true }],
+    options: [{}, { freeDraw: true, stacking: true, twinCard: true, specialFinish: true }],
     cpu: (s: ScartinoState, p: PlayerId) => scartinoCpuMove(scartinoView(s, p)),
     cards: (s: ScartinoState) => s.deck.length + s.discard.length + s.hands.flat().length,
     total: 108,
@@ -94,7 +113,8 @@ const cases = [
     players: [2, 3, 4],
     options: [{}, { length: '50' }, { king: 'look' }],
     cpu: (s: KabooState, p: PlayerId) => kabooCpuMove(s, p, s.hand % 2 ? 'facile' : 'difficile'),
-    cards: (s: KabooState) => s.deck.length + s.discard.length + s.slots.flat().filter(Boolean).length + (s.drawn ? 1 : 0),
+    cards: (s: KabooState) =>
+      s.deck.length + s.discard.length + s.slots.flat().filter(Boolean).length + (s.drawn ? 1 : 0),
     total: 54,
   } satisfies Case<KabooState>,
   {
@@ -103,19 +123,128 @@ const cases = [
     options: [{}, { mode: 'big', size: '8x7' }, { mode: 'big', size: '9x7' }, { mode: 'remove' }],
     cpu: (s: Forza4State) => ({ col: forza4CpuMove(s, 2, 0.3) }),
   } satisfies Case<Forza4State>,
+  {
+    game: battleship,
+    players: [2],
+    // With a timer the CPU fleets are placed when the placement time runs out.
+    options: [
+      { timer: 'turn15' },
+      { timer: 'turn15', map: 'archipelago', extraShot: false },
+      { timer: 'turn30', map: 'strait', hideSizes: true },
+      { timer: 'turn15', map: 'atoll' },
+      { timer: 'turn15', map: 'island' },
+    ],
+    cpu: (s: BattleshipState, p: PlayerId) => {
+      const me = s.players.indexOf(p);
+      const levels: BattleshipLevel[] = ['facile', 'media', 'difficile'];
+      return {
+        fire: battleshipCpuShot(battleshipView(s, p).seas[1 - me], s.land, levels[(me + s.shots[0].length) % 3]),
+      };
+    },
+  } satisfies Case<BattleshipState>,
+  {
+    game: memory,
+    players: [2],
+    options: [{}, { size: '6x6', turns: 'alternate' }, { size: '8x6' }],
+    // Without memory: it turns cards it hasn't tried yet, at random.
+    cpu: (s: MemoryState) => ({ cell: memoryCpuMove(memoryView(s), new Map()) }),
+  } satisfies Case<MemoryState>,
+  {
+    game: domino,
+    players: [2, 4],
+    options: [{ length: 'single' }, { length: '100' }, { length: '50', teams: 'all' }],
+    cpu: (s: DominoState, p: PlayerId) => dominoCpuMove(dominoView(s, p)),
+    // The tiles of a hand are all in the hands, the stock or the line.
+    cards: (s: DominoState) =>
+      s.stock.length + s.hands.flat().length + (s.center ? 1 : 0) + s.left.length + s.right.length,
+    total: 28,
+  } satisfies Case<DominoState>,
+  {
+    game: farkle,
+    players: [2, 3, 4],
+    options: [{}, { mode: 'classic' }, { timer: 'turn20' }],
+    cpu: (s: FarkleState) => farkleCpuMove(s, (['facile', 'media', 'difficile'] as FarkleLevel[])[s.turn % 3]),
+  } satisfies Case<FarkleState>,
+  {
+    game: fivedice,
+    players: [2, 3, 4],
+    cpu: (s: FiveDiceState) => fiveDiceCpuMove(s, (['facile', 'media', 'difficile'] as FiveDiceLevel[])[s.turn % 3]),
+  } satisfies Case<FiveDiceState>,
+  {
+    game: dama,
+    players: [2],
+    options: [{}, { capture: 'free' }, { menTakeKings: true }, { timer: 'turn30' }],
+    cpu: (s: DamaState) => ({ path: damaCpuMove(s, s.turn ? 1 : 3, 0.2) }),
+  } satisfies Case<DamaState>,
+  {
+    game: chess,
+    players: [2],
+    options: [{}, { hints: false }, { timer: 'blitz3' }],
+    // The computer is Stockfish, in the client: here random legal moves.
+    cpu: (s: ChessState) => {
+      const game = new Chess(s.fen);
+      const sans = game.moves();
+      const m = game.move(sans[Math.floor(Math.random() * sans.length)]);
+      return { from: chessCell(m.from), to: chessCell(m.to), ...(m.promotion ? { promo: m.promotion as 'q' } : {}) };
+    },
+  } satisfies Case<ChessState>,
+  {
+    game: oca,
+    players: [2, 3, 4],
+    cpu: () => ocaCpuMove(),
+  } satisfies Case<OcaState>,
+  {
+    // Nobody's turn: the duel runs on its deadlines (taps are in mole.test.ts) and ends in a draw.
+    game: mole,
+    players: [2],
+    options: [{ level: 'easy' }, { level: 'hard' }],
+    cpu: () => ({ hole: 0, id: null }),
+  } satisfies Case<MoleDuelState>,
 ] as Case<unknown>[];
+
+afterEach(() => {
+  vi.restoreAllMocks();
+});
 
 describe.each(cases.map((c) => [c.game.id, c] as const))('%s played to the end', (_, c) => {
   for (const n of c.players) {
     for (const options of c.options ?? [{}]) {
       it(`with ${n} players and ${JSON.stringify(options)}`, () => {
-        for (let round = 0; round < 5; round++) {
-          const players = ids(n);
-          const { result } = playOut(c, players, options);
-          for (const w of result.winners) expect(players).toContain(w);
-          expect(c.game.participants(c.game.setup(players, options))).toEqual(players);
-        }
+        // Each run plays with Math.random seeded: a failure names a seed
+        // that replays the same game.
+        fc.assert(
+          fc.property(fc.integer(), (seed) => {
+            vi.spyOn(Math, 'random').mockImplementation(seededRng(seed));
+            const players = ids(n);
+            const { result } = playOut(c, players, options);
+            for (const w of result.winners) expect(players).toContain(w);
+            expect(c.game.participants(c.game.setup(players, options))).toEqual(players);
+          }),
+          { numRuns: 5 },
+        );
       });
     }
   }
+});
+
+// Real time: two computers play each other, frame by frame, as on a device.
+describe('airhockey played to the end', () => {
+  it.each<[AirHockeyLevel, AirHockeyLevel]>([
+    ['difficile', 'facile'],
+    ['media', 'media'],
+  ])('%s against %s', (a, b) => {
+    for (let round = 0; round < 3; round++) {
+      let s = airhockey.setup(['p0', 'p1'], { goals: '5', table: 'random' });
+      const cpus = [airHockeyCpuInit(), airHockeyCpuInit()];
+      const levels = [a, b];
+      const dt = 1 / 60;
+      for (let frame = 0; frame < 60 * 60 * 20 && !airhockey.result(s); frame++) {
+        const now = s.at + dt * 1000;
+        for (const seat of [0, 1]) s = airHockeyCpuAim(s, seat, levels[seat], cpus[seat], now, dt);
+        s = airhockey.expire!(s, now);
+      }
+      expect(airhockey.result(s)?.winners).toHaveLength(1);
+      expect(Math.max(...s.score)).toBe(5);
+    }
+  });
 });

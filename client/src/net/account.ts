@@ -1,5 +1,5 @@
 import { t } from '@lingui/core/macro';
-import { type Account, type Lang, type MsgParams } from '@veroplay/shared';
+import type { Account, Lang, MsgParams } from '@veroplay/shared';
 import { useSyncExternalStore } from 'react';
 import { getLang, setLang } from '../i18n';
 import { socket } from './socket';
@@ -38,7 +38,10 @@ export function useAccount(): Account | null | undefined {
 
 type Result = { ok: true } | { ok: false; error: string; params?: MsgParams };
 
-async function api<T>(path: string, body?: object): Promise<({ ok: true } & T) | { ok: false; error: string; params?: MsgParams }> {
+async function api<T>(
+  path: string,
+  body?: object,
+): Promise<({ ok: true } & T) | { ok: false; error: string; params?: MsgParams }> {
   try {
     const res = await fetch(`/api/auth/${path}`, {
       method: body ? 'POST' : 'GET',
@@ -57,10 +60,41 @@ function reconnect() {
   if (socket.connected) socket.disconnect().connect();
 }
 
+// Connected as a guest while the database was down: the server found the account again.
+socket.on('session:stale', reconnect);
+
+// The password was reset elsewhere: this connection's session is gone.
+socket.on('session:revoked', () => {
+  // Another tab of this browser may have already saved the new session
+  // (the reset happened here): only drop the token this socket was using.
+  const revoked = (socket.auth as { token?: string }).token;
+  if (getToken() === revoked) setToken();
+  socket.auth = { token: getToken() };
+  // The server closes the old connection: open a new one with the current token.
+  socket.disconnect().connect();
+  void loadAccount();
+});
+
+// The last load of the account failed (server or database unreachable):
+// shown as a guest meanwhile, and loaded again once the server answers.
+let failed = false;
+export const accountFailed = () => failed;
+
 export async function loadAccount() {
   const res = await api<{ account: Account | null }>('me');
+  failed = !res.ok;
   set({ status: 'ready', account: res.ok ? res.account : null });
 }
+
+const retryAccount = () => {
+  if (failed) void loadAccount();
+};
+socket.on('connect', retryAccount);
+socket.on('session:confirmed', retryAccount);
+socket.on('session:stale', retryAccount);
+document.addEventListener('visibilitychange', () => {
+  if (document.visibilityState === 'visible') retryAccount();
+});
 
 export async function register(username: string, email: string, password: string): Promise<Result> {
   const res = await api<{ account: Account }>('register', { username, email, password, lang: getLang() });
@@ -72,6 +106,50 @@ export async function register(username: string, email: string, password: string
 
 export async function login(loginName: string, password: string): Promise<Result> {
   const res = await api<{ token: string; account: Account }>('login', { login: loginName, password });
+  if (!res.ok) return res;
+  setToken(res.token);
+  saveName(res.account.username);
+  reconnect();
+  set({ status: 'ready', account: res.account });
+  return { ok: true };
+}
+
+// One request per token: opening the page twice (or React's dev double effects)
+// must not use the link up and then report it as invalid.
+const verifying = new Map<string, Promise<Result>>();
+
+/** Confirms the email with the emailed token; refreshes the account if it's this one. */
+export function verifyEmail(token: string): Promise<Result> {
+  let pending = verifying.get(token);
+  if (!pending) {
+    pending = api('verify', { token }).then(async (res) => {
+      if (res.ok && state.status === 'ready' && state.account) await loadAccount();
+      return res;
+    });
+    verifying.set(token, pending);
+  }
+  return pending;
+}
+
+/** Sends the confirmation email again. */
+export async function resendConfirmation(): Promise<Result> {
+  return api('verify/resend', {});
+}
+
+/** Asks for an email with a link to reset the password (always ok, unless rate limited). */
+export async function forgotPassword(loginName: string): Promise<Result> {
+  return api('forgot', { login: loginName });
+}
+
+/** Whether a reset link is still valid (null if the server can't be reached). */
+export async function checkResetToken(token: string): Promise<boolean | null> {
+  const res = await api<{ valid: boolean }>('reset/check', { token });
+  return res.ok ? res.valid : null;
+}
+
+/** Sets a new password with the emailed token and logs this browser in. */
+export async function resetPassword(token: string, password: string): Promise<Result> {
+  const res = await api<{ token: string; account: Account }>('reset', { token, password });
   if (!res.ok) return res;
   setToken(res.token);
   saveName(res.account.username);
@@ -96,6 +174,14 @@ export async function changeAvatar(avatar: string | null): Promise<Result> {
   return { ok: true };
 }
 
+/** Wears an unlocked title or frame (null for none). */
+export async function changeReward(kind: 'title' | 'frame', id: string | null): Promise<Result> {
+  const res = await api<{ account: Account }>(kind, { [kind]: id });
+  if (!res.ok) return res;
+  set({ status: 'ready', account: res.account });
+  return { ok: true };
+}
+
 /**
  * Changes the language of the site: on this browser right away and, when
  * logged in, also on the account.
@@ -115,5 +201,3 @@ export async function logout() {
   reconnect();
   set({ status: 'ready', account: null });
 }
-
-void loadAccount();

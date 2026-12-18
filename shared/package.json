@@ -1,8 +1,19 @@
 {
   "name": "@veroplay/shared",
-  "version": "0.1.0",
+  "version": "0.8.2",
   "private": true,
   "type": "module",
-  "exports": { ".": "./src/index.ts" },
-  "scripts": { "typecheck": "tsc -p ." }
+  "exports": {
+    ".": "./src/index.ts"
+  },
+  "scripts": {
+    "typecheck": "tsc -p ."
+  },
+  "dependencies": {
+    "chess.js": "^1.4.0",
+    "pure-rand": "^8.4.2"
+  },
+  "devDependencies": {
+    "fast-check": "^5.0.0"
+  }
 }

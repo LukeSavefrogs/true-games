@@ -1,5 +1,5 @@
 import { t, plural } from '@lingui/core/macro';
-import { ChevronRight, Languages, SunMoon, UserRound, Users } from 'lucide-react';
+import { ChevronRight, Languages, Sparkles, SunMoon, UserRound, Users } from 'lucide-react';
 import { useEffect, useId, useRef, useState } from 'react';
 import { Link, useLocation } from 'react-router';
 import { useAccount } from '../net/account';
@@ -8,7 +8,7 @@ import { Avatar } from './Avatar';
 import { LanguageChoice } from './LanguagePicker';
 import { ThemeChoice } from './ThemeChoice';
 
-/** Avatar button of the top bar, opening profile, friends, language and theme. */
+/** Avatar button of the top bar, opening profile, friends, what's new, language and theme. */
 export function AccountMenu() {
   const account = useAccount();
   const requests = useFriends().view?.incoming.length ?? 0;
@@ -41,20 +41,34 @@ export function AccountMenu() {
     <div className="account-menu" ref={ref}>
       <button
         type="button"
-        className={`account-toggle${pathname === '/account' || pathname === '/friends' ? ' active' : ''}`}
+        className={`account-toggle${['/account', '/friends', '/changelog'].includes(pathname) ? ' active' : ''}`}
         aria-expanded={open}
         aria-controls={panelId}
         aria-label={label}
         title={label}
         onClick={() => setOpen((o) => !o)}
       >
-        {account ? <Avatar id={account.avatar} name={account.username} size={34} /> : <UserRound size={18} />}
-        {requests > 0 && <span className="nav-badge" aria-hidden>{requests}</span>}
+        {account ? (
+          <Avatar id={account.avatar} name={account.username} size={34} frame={account.frame} />
+        ) : (
+          <UserRound size={18} />
+        )}
+        {requests > 0 && (
+          <span className="nav-badge" aria-hidden>
+            {requests}
+          </span>
+        )}
       </button>
       {open && (
         <div className="account-panel" id={panelId}>
           <Link to="/account" className="account-head" onClick={() => setOpen(false)}>
-            {account ? <Avatar id={account.avatar} name={account.username} size={40} /> : <span className="account-guest"><UserRound size={20} /></span>}
+            {account ? (
+              <Avatar id={account.avatar} name={account.username} size={40} frame={account.frame} />
+            ) : (
+              <span className="account-guest">
+                <UserRound size={20} />
+              </span>
+            )}
             <span className="account-who">
               <b>{name}</b>
               <small>{account ? t`Vedi il profilo` : t`Accedi o registrati`}</small>
@@ -65,12 +79,20 @@ export function AccountMenu() {
             <Users size={18} /> {t`Amici`}
             {requests > 0 && <span className="account-count">{requests}</span>}
           </Link>
+          <Link to="/changelog" className="account-row" onClick={() => setOpen(false)}>
+            <Sparkles size={18} /> {t`Novità`}
+            <span className="account-version">v{__APP_VERSION__}</span>
+          </Link>
           <div className="account-setting">
-            <span className="with-icon"><Languages size={18} /> {t`Lingua`}</span>
+            <span className="with-icon">
+              <Languages size={18} /> {t`Lingua`}
+            </span>
             <LanguageChoice short />
           </div>
           <div className="account-setting">
-            <span className="with-icon"><SunMoon size={18} /> {t`Tema`}</span>
+            <span className="with-icon">
+              <SunMoon size={18} /> {t`Tema`}
+            </span>
             <ThemeChoice />
           </div>
         </div>

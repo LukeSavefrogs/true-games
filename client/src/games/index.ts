@@ -1,74 +1,186 @@
 import type { MessageDescriptor } from '@lingui/core';
 import { msg } from '@lingui/core/macro';
-import { RPS_REVEAL_MS, type GameId, type PlayerId, type RoomView } from '@veroplay/shared';
-import { Brain, CircleDot, Dices, GalleryHorizontalEnd, Grid3x3, HandGrab, Layers, PencilLine, Scissors, Spade, type LucideIcon } from 'lucide-react';
+import {
+  ADDED_AT,
+  MEMORY_REVEAL_MS,
+  RPS_REVEAL_MS,
+  type GameId,
+  type PlayerId,
+  type RoomView,
+  type SoloGameId,
+} from '@veroplay/shared';
+import {
+  Bird,
+  Brain,
+  ChessKnight,
+  CircleDot,
+  Club,
+  Crown,
+  Diamond,
+  Dice5,
+  Disc3,
+  Dices,
+  GalleryHorizontalEnd,
+  Grid2x2,
+  Grid3x3,
+  GripHorizontal,
+  Hammer,
+  HandGrab,
+  Layers,
+  LayoutGrid,
+  PencilLine,
+  Puzzle,
+  Scissors,
+  Ship,
+  Hash,
+  Spade,
+  Worm,
+  type LucideIcon,
+} from 'lucide-react';
 import type { ComponentType } from 'react';
+import g2048Art from '../assets/games/2048.webp';
+import fifteenArt from '../assets/games/fifteen.webp';
+import airhockeyArt from '../assets/games/airhockey.webp';
+import battleshipArt from '../assets/games/battleship.webp';
 import briscolaArt from '../assets/games/briscola.webp';
+import burracoArt from '../assets/games/burraco.webp';
+import chessArt from '../assets/games/chess.webp';
+import dominoArt from '../assets/games/domino.webp';
+import damaArt from '../assets/games/dama.webp';
+import farkleArt from '../assets/games/farkle.webp';
+import fivediceArt from '../assets/games/fivedice.webp';
 import forza4Art from '../assets/games/forza4.webp';
 import hangmanArt from '../assets/games/hangman.webp';
 import kabooArt from '../assets/games/kaboo.webp';
 import ludoArt from '../assets/games/ludo.webp';
+import moleArt from '../assets/games/mole.webp';
+import memoryArt from '../assets/games/memory.webp';
+import ocaArt from '../assets/games/oca.webp';
 import rpsArt from '../assets/games/rps.webp';
 import rubamazzoArt from '../assets/games/rubamazzo.webp';
 import scartinoArt from '../assets/games/scartino.webp';
 import scopaArt from '../assets/games/scopa.webp';
+import solitaireArt from '../assets/games/solitaire.webp';
+import snakeArt from '../assets/games/snake.webp';
+import sudokuArt from '../assets/games/sudoku.webp';
 import trisArt from '../assets/games/tris.webp';
-import { BriscolaLocal } from './briscola/BriscolaLocal';
-import { BriscolaOnline } from './briscola/BriscolaOnline';
-import { BriscolaRules } from './briscola/BriscolaRules';
-import { Forza4Local } from './forza4/Forza4Local';
-import { Forza4Online } from './forza4/Forza4Online';
-import { Forza4Rules } from './forza4/Forza4Rules';
-import { HangmanLocal } from './hangman/HangmanLocal';
-import { HangmanOnline } from './hangman/HangmanOnline';
-import { HangmanRules } from './hangman/HangmanRules';
-import { KabooLocal } from './kaboo/KabooLocal';
-import { KabooOnline } from './kaboo/KabooOnline';
-import { KabooRules } from './kaboo/KabooRules';
-import { LudoLocal } from './ludo/LudoLocal';
-import { LudoOnline } from './ludo/LudoOnline';
-import { LudoRules } from './ludo/LudoRules';
-import { RpsLocal } from './rps/RpsLocal';
-import { RpsOnline } from './rps/RpsOnline';
-import { RpsRules } from './rps/RpsRules';
-import { RubamazzoLocal } from './rubamazzo/RubamazzoLocal';
-import { RubamazzoOnline } from './rubamazzo/RubamazzoOnline';
-import { RubamazzoRules } from './rubamazzo/RubamazzoRules';
-import { ScopaLocal } from './scopa/ScopaLocal';
-import { ScopaOnline } from './scopa/ScopaOnline';
-import { ScopaRules } from './scopa/ScopaRules';
-import { ScartinoLocal } from './scartino/ScartinoLocal';
-import { ScartinoOnline } from './scartino/ScartinoOnline';
-import { ScartinoRules } from './scartino/ScartinoRules';
-import { TrisLocal } from './tris/TrisLocal';
-import { TrisOnline } from './tris/TrisOnline';
-import { TrisRules } from './tris/TrisRules';
+import { lazyGame } from './lazyGame';
+import { OCA_MOVE_MS } from './oca/timing';
 
-export type LocalMode = 'local' | 'cpu';
+// Game screens are downloaded only when opened (see lazyGame).
+const Local2048 = lazyGame(() => import('./2048/Local2048').then((m) => m.Local2048));
+const Rules2048 = lazyGame(() => import('./2048/Rules2048').then((m) => m.Rules2048));
+const LocalFifteen = lazyGame(() => import('./fifteen/LocalFifteen').then((m) => m.LocalFifteen));
+const RulesFifteen = lazyGame(() => import('./fifteen/RulesFifteen').then((m) => m.RulesFifteen));
+const LocalMole = lazyGame(() => import('./mole/LocalMole').then((m) => m.LocalMole));
+const MoleOnline = lazyGame(() => import('./mole/MoleOnline').then((m) => m.MoleOnline));
+const RulesMole = lazyGame(() => import('./mole/RulesMole').then((m) => m.RulesMole));
+const AirHockeyLocal = lazyGame(() => import('./airhockey/AirHockeyLocal').then((m) => m.AirHockeyLocal));
+const AirHockeyOnline = lazyGame(() => import('./airhockey/AirHockeyOnline').then((m) => m.AirHockeyOnline));
+const AirHockeyRules = lazyGame(() => import('./airhockey/AirHockeyRules').then((m) => m.AirHockeyRules));
+const BattleshipLocal = lazyGame(() => import('./battleship/BattleshipLocal').then((m) => m.BattleshipLocal));
+const BattleshipOnline = lazyGame(() => import('./battleship/BattleshipOnline').then((m) => m.BattleshipOnline));
+const BattleshipRules = lazyGame(() => import('./battleship/BattleshipRules').then((m) => m.BattleshipRules));
+const BriscolaLocal = lazyGame(() => import('./briscola/BriscolaLocal').then((m) => m.BriscolaLocal));
+const BriscolaOnline = lazyGame(() => import('./briscola/BriscolaOnline').then((m) => m.BriscolaOnline));
+const BriscolaRules = lazyGame(() => import('./briscola/BriscolaRules').then((m) => m.BriscolaRules));
+const BurracoLocal = lazyGame(() => import('./burraco/BurracoLocal').then((m) => m.BurracoLocal));
+const BurracoOnline = lazyGame(() => import('./burraco/BurracoOnline').then((m) => m.BurracoOnline));
+const BurracoRules = lazyGame(() => import('./burraco/BurracoRules').then((m) => m.BurracoRules));
+const ChessLocal = lazyGame(() => import('./chess/ChessLocal').then((m) => m.ChessLocal));
+const ChessOnline = lazyGame(() => import('./chess/ChessOnline').then((m) => m.ChessOnline));
+const ChessRules = lazyGame(() => import('./chess/ChessRules').then((m) => m.ChessRules));
+const DominoLocal = lazyGame(() => import('./domino/DominoLocal').then((m) => m.DominoLocal));
+const DominoOnline = lazyGame(() => import('./domino/DominoOnline').then((m) => m.DominoOnline));
+const DominoRules = lazyGame(() => import('./domino/DominoRules').then((m) => m.DominoRules));
+const DamaLocal = lazyGame(() => import('./dama/DamaLocal').then((m) => m.DamaLocal));
+const DamaOnline = lazyGame(() => import('./dama/DamaOnline').then((m) => m.DamaOnline));
+const DamaRules = lazyGame(() => import('./dama/DamaRules').then((m) => m.DamaRules));
+const FarkleLocal = lazyGame(() => import('./farkle/FarkleLocal').then((m) => m.FarkleLocal));
+const FarkleOnline = lazyGame(() => import('./farkle/FarkleOnline').then((m) => m.FarkleOnline));
+const FarkleRules = lazyGame(() => import('./farkle/FarkleRules').then((m) => m.FarkleRules));
+const FiveDiceLocal = lazyGame(() => import('./fivedice/FiveDiceLocal').then((m) => m.FiveDiceLocal));
+const FiveDiceOnline = lazyGame(() => import('./fivedice/FiveDiceOnline').then((m) => m.FiveDiceOnline));
+const FiveDiceRules = lazyGame(() => import('./fivedice/FiveDiceRules').then((m) => m.FiveDiceRules));
+const Forza4Local = lazyGame(() => import('./forza4/Forza4Local').then((m) => m.Forza4Local));
+const Forza4Online = lazyGame(() => import('./forza4/Forza4Online').then((m) => m.Forza4Online));
+const Forza4Rules = lazyGame(() => import('./forza4/Forza4Rules').then((m) => m.Forza4Rules));
+const HangmanLocal = lazyGame(() => import('./hangman/HangmanLocal').then((m) => m.HangmanLocal));
+const HangmanOnline = lazyGame(() => import('./hangman/HangmanOnline').then((m) => m.HangmanOnline));
+const HangmanRules = lazyGame(() => import('./hangman/HangmanRules').then((m) => m.HangmanRules));
+const KabooLocal = lazyGame(() => import('./kaboo/KabooLocal').then((m) => m.KabooLocal));
+const KabooOnline = lazyGame(() => import('./kaboo/KabooOnline').then((m) => m.KabooOnline));
+const KabooRules = lazyGame(() => import('./kaboo/KabooRules').then((m) => m.KabooRules));
+const LudoLocal = lazyGame(() => import('./ludo/LudoLocal').then((m) => m.LudoLocal));
+const LudoOnline = lazyGame(() => import('./ludo/LudoOnline').then((m) => m.LudoOnline));
+const LudoRules = lazyGame(() => import('./ludo/LudoRules').then((m) => m.LudoRules));
+const MemoryLocal = lazyGame(() => import('./memory/MemoryLocal').then((m) => m.MemoryLocal));
+const MemoryOnline = lazyGame(() => import('./memory/MemoryOnline').then((m) => m.MemoryOnline));
+const MemoryRules = lazyGame(() => import('./memory/MemoryRules').then((m) => m.MemoryRules));
+const OcaLocal = lazyGame(() => import('./oca/OcaLocal').then((m) => m.OcaLocal));
+const OcaOnline = lazyGame(() => import('./oca/OcaOnline').then((m) => m.OcaOnline));
+const OcaRules = lazyGame(() => import('./oca/OcaRules').then((m) => m.OcaRules));
+const RpsLocal = lazyGame(() => import('./rps/RpsLocal').then((m) => m.RpsLocal));
+const RpsOnline = lazyGame(() => import('./rps/RpsOnline').then((m) => m.RpsOnline));
+const RpsRules = lazyGame(() => import('./rps/RpsRules').then((m) => m.RpsRules));
+const RubamazzoLocal = lazyGame(() => import('./rubamazzo/RubamazzoLocal').then((m) => m.RubamazzoLocal));
+const RubamazzoOnline = lazyGame(() => import('./rubamazzo/RubamazzoOnline').then((m) => m.RubamazzoOnline));
+const RubamazzoRules = lazyGame(() => import('./rubamazzo/RubamazzoRules').then((m) => m.RubamazzoRules));
+const ScopaLocal = lazyGame(() => import('./scopa/ScopaLocal').then((m) => m.ScopaLocal));
+const ScopaOnline = lazyGame(() => import('./scopa/ScopaOnline').then((m) => m.ScopaOnline));
+const ScopaRules = lazyGame(() => import('./scopa/ScopaRules').then((m) => m.ScopaRules));
+const ScartinoLocal = lazyGame(() => import('./scartino/ScartinoLocal').then((m) => m.ScartinoLocal));
+const ScartinoOnline = lazyGame(() => import('./scartino/ScartinoOnline').then((m) => m.ScartinoOnline));
+const ScartinoRules = lazyGame(() => import('./scartino/ScartinoRules').then((m) => m.ScartinoRules));
+const SolitaireLocal = lazyGame(() => import('./solitaire/SolitaireLocal').then((m) => m.SolitaireLocal));
+const SolitaireOnline = lazyGame(() => import('./solitaire/SolitaireOnline').then((m) => m.SolitaireOnline));
+const SolitaireRules = lazyGame(() => import('./solitaire/SolitaireRules').then((m) => m.SolitaireRules));
+const SnakeLocal = lazyGame(() => import('./snake/SnakeLocal').then((m) => m.SnakeLocal));
+const SnakeRules = lazyGame(() => import('./snake/SnakeRules').then((m) => m.SnakeRules));
+const SudokuLocal = lazyGame(() => import('./sudoku/SudokuLocal').then((m) => m.SudokuLocal));
+const SudokuOnline = lazyGame(() => import('./sudoku/SudokuOnline').then((m) => m.SudokuOnline));
+const SudokuRules = lazyGame(() => import('./sudoku/SudokuRules').then((m) => m.SudokuRules));
+const TrisLocal = lazyGame(() => import('./tris/TrisLocal').then((m) => m.TrisLocal));
+const TrisOnline = lazyGame(() => import('./tris/TrisOnline').then((m) => m.TrisOnline));
+const TrisRules = lazyGame(() => import('./tris/TrisRules').then((m) => m.TrisRules));
+
+/** `solo`: the only mode of single-player games, or a game alone in an online one (e.g. Solitario Sfida). */
+export type LocalMode = 'local' | 'cpu' | 'solo';
 
 export interface OnlineGameProps {
   room: RoomView;
   /** null = spectator screen: no moves possible. */
   me: PlayerId | null;
   sendMove: (move: unknown) => void;
+  /** Sends moves of real-time games, many a second, without waiting for replies. */
+  streamMove?: (move: unknown) => void;
 }
 
 /** `name`, `tagline` and `players` are Italian keys: show them with `t()`. */
-export interface GameUi {
-  id: GameId;
+interface BaseGameUi {
   name: MessageDescriptor;
   icon: LucideIcon;
   /** Watercolor illustration (4:3), for the catalog and the game page. */
   art: string;
   tagline: MessageDescriptor;
   players: MessageDescriptor;
-  /** When the game was added to the platform (ISO date), for "Più recenti". */
+  /**
+   * When the game was added to the platform (ISO date), for "Più recenti".
+   * Read from git at build time, falling back to `ADDED_AT` (shared) when the
+   * history isn't there (shallow clone, uncommitted game).
+   */
   addedAt: string;
   localModes: LocalMode[];
   Local: ComponentType<{ mode: LocalMode }>;
-  Online: ComponentType<OnlineGameProps>;
   /** Illustrated rules (goal, how to play, how to win), shown before and during the game. */
   Rules: ComponentType;
+}
+
+/** A game played in online rooms too (registered in `@veroplay/shared`). */
+export interface OnlineGameUi extends BaseGameUi {
+  id: GameId;
+  solo?: false;
+  Online: ComponentType<OnlineGameProps>;
   /**
    * How long the online end screen waits after the last move, so the game can
    * show it first (e.g. the reveal of the last round).
@@ -76,8 +188,18 @@ export interface GameUi {
   endDelayMs?: number;
 }
 
+/** A single-player game, only on the device: no rooms, results or points. */
+export interface SoloGameUi extends BaseGameUi {
+  id: SoloGameId;
+  solo: true;
+}
+
+export type GameUi = OnlineGameUi | SoloGameUi;
+
+type Entry<T> = T extends GameUi ? Omit<T, 'addedAt'> : never;
+
 // Every new game must also be added here, with its UI.
-export const gameList: GameUi[] = [
+const games: Entry<GameUi>[] = [
   {
     id: 'tris',
     name: msg`Tris`,
@@ -85,7 +207,6 @@ export const gameList: GameUi[] = [
     art: trisArt,
     tagline: msg`Tre in fila e hai vinto.`,
     players: msg`2 giocatori`,
-    addedAt: '2026-12-12T21:22:00+01:00',
     localModes: ['local', 'cpu'],
     Local: TrisLocal,
     Online: TrisOnline,
@@ -98,7 +219,6 @@ export const gameList: GameUi[] = [
     art: ludoArt,
     tagline: msg`Tira il dado e porta a casa le tue pedine.`,
     players: msg`2–4 giocatori`,
-    addedAt: '2026-12-12T21:50:42+01:00',
     localModes: ['local', 'cpu'],
     Local: LudoLocal,
     Online: LudoOnline,
@@ -111,7 +231,6 @@ export const gameList: GameUi[] = [
     art: rubamazzoArt,
     tagline: msg`Gioca la carta giusta e ruba il mazzetto agli altri.`,
     players: msg`2–4 giocatori`,
-    addedAt: '2026-12-12T23:13:17+01:00',
     localModes: ['local', 'cpu'],
     Local: RubamazzoLocal,
     Online: RubamazzoOnline,
@@ -124,7 +243,6 @@ export const gameList: GameUi[] = [
     art: scopaArt,
     tagline: msg`Prendi le carte dalla tavola e fai scopa.`,
     players: msg`2 o 4 giocatori`,
-    addedAt: '2026-12-12T23:14:20+01:00',
     localModes: ['local', 'cpu'],
     Local: ScopaLocal,
     Online: ScopaOnline,
@@ -137,7 +255,6 @@ export const gameList: GameUi[] = [
     art: briscolaArt,
     tagline: msg`Il classico con le carte italiane: supera i 60 punti.`,
     players: msg`2 o 4 giocatori (a coppie)`,
-    addedAt: '2026-12-12T23:15:31+01:00',
     localModes: ['local', 'cpu'],
     Local: BriscolaLocal,
     Online: BriscolaOnline,
@@ -150,7 +267,6 @@ export const gameList: GameUi[] = [
     art: scartinoArt,
     tagline: msg`Scarta per colore o numero e grida «Scartino!».`,
     players: msg`2–6 giocatori`,
-    addedAt: '2026-12-12T23:16:15+01:00',
     localModes: ['local', 'cpu'],
     Local: ScartinoLocal,
     Online: ScartinoOnline,
@@ -163,7 +279,6 @@ export const gameList: GameUi[] = [
     art: hangmanArt,
     tagline: msg`Indovina la parola prima che l’omino sia completo.`,
     players: msg`2 giocatori`,
-    addedAt: '2026-12-13T12:00:00+01:00',
     localModes: ['cpu'],
     Local: HangmanLocal,
     Online: HangmanOnline,
@@ -171,12 +286,11 @@ export const gameList: GameUi[] = [
   },
   {
     id: 'kaboo',
-    name: msg`Kaboo`,
+    name: msg`Change!`,
     icon: Brain,
     art: kabooArt,
-    tagline: msg`Ricorda le tue carte coperte e grida «Kaboo!» col totale più basso.`,
+    tagline: msg`Ricorda le tue carte coperte e grida «Change!» col totale più basso.`,
     players: msg`2–4 giocatori`,
-    addedAt: '2026-12-13T17:30:00+01:00',
     localModes: ['cpu'],
     Local: KabooLocal,
     Online: KabooOnline,
@@ -189,7 +303,6 @@ export const gameList: GameUi[] = [
     art: rpsArt,
     tagline: msg`Sfida lampo: scegli in segreto e scopri chi vince.`,
     players: msg`2 giocatori`,
-    addedAt: '2026-12-13T17:00:00+01:00',
     localModes: ['cpu'],
     Local: RpsLocal,
     Online: RpsOnline,
@@ -198,17 +311,222 @@ export const gameList: GameUi[] = [
   },
   {
     id: 'forza4',
-    name: msg`Forza Quattro`,
+    name: msg`Linea 4`,
     icon: CircleDot,
     art: forza4Art,
     tagline: msg`Fai cadere i dischi e mettine quattro in fila.`,
     players: msg`2 giocatori`,
-    addedAt: '2026-12-13T18:00:00+01:00',
     localModes: ['local', 'cpu'],
     Local: Forza4Local,
     Online: Forza4Online,
     Rules: Forza4Rules,
   },
+  {
+    id: 'battleship',
+    name: msg`Battaglia Navale`,
+    icon: Ship,
+    art: battleshipArt,
+    tagline: msg`Schiera la flotta tra le isole e affonda quella avversaria.`,
+    players: msg`2 giocatori`,
+    localModes: ['cpu'],
+    Local: BattleshipLocal,
+    Online: BattleshipOnline,
+    Rules: BattleshipRules,
+  },
+  {
+    id: 'memory',
+    name: msg`Colpo d'occhio`,
+    icon: LayoutGrid,
+    art: memoryArt,
+    tagline: msg`Scopri due carte alla volta e trova più coppie dell'avversario.`,
+    players: msg`2 giocatori`,
+    localModes: ['local', 'cpu'],
+    Local: MemoryLocal,
+    Online: MemoryOnline,
+    Rules: MemoryRules,
+    // The last pair is shown before the end screen.
+    endDelayMs: MEMORY_REVEAL_MS,
+  },
+  {
+    id: 'airhockey',
+    name: msg`Air Hockey`,
+    icon: Disc3,
+    art: airhockeyArt,
+    tagline: msg`Sfida lampo in tempo reale: tira forte e difendi la porta.`,
+    players: msg`2 giocatori`,
+    localModes: ['cpu'],
+    Local: AirHockeyLocal,
+    Online: AirHockeyOnline,
+    Rules: AirHockeyRules,
+  },
+  {
+    id: 'farkle',
+    name: msg`Farkle`,
+    icon: Dice5,
+    art: farkleArt,
+    tagline: msg`Lancia sei dadi, metti da parte i punti e sappi quando fermarti.`,
+    players: msg`2–4 giocatori`,
+    localModes: ['local', 'cpu'],
+    Local: FarkleLocal,
+    Online: FarkleOnline,
+    Rules: FarkleRules,
+  },
+  {
+    id: 'fivedice',
+    name: msg`5 Dice`,
+    icon: Dices,
+    art: fivediceArt,
+    tagline: msg`Cinque dadi, tre lanci e tredici caselle: chi fa più punti vince.`,
+    players: msg`2–4 giocatori`,
+    localModes: ['cpu'],
+    Local: FiveDiceLocal,
+    Online: FiveDiceOnline,
+    Rules: FiveDiceRules,
+  },
+  {
+    id: 'solitaire',
+    name: msg`Solitario Sfida`,
+    icon: Club,
+    art: solitaireArt,
+    tagline: msg`Stesso mazzo, stesso tempo: chi chiude prima le 4 scale?`,
+    players: msg`1 o 2 giocatori`,
+    localModes: ['solo', 'cpu'],
+    Local: SolitaireLocal,
+    Online: SolitaireOnline,
+    Rules: SolitaireRules,
+  },
+  {
+    id: 'dama',
+    name: msg`Dama Italiana`,
+    icon: Crown,
+    art: damaArt,
+    tagline: msg`Muovi in diagonale, cattura le pedine avversarie e fai dama.`,
+    players: msg`2 giocatori`,
+    localModes: ['local', 'cpu'],
+    Local: DamaLocal,
+    Online: DamaOnline,
+    Rules: DamaRules,
+  },
+  {
+    id: 'burraco',
+    name: msg`Burraco`,
+    icon: Diamond,
+    art: burracoArt,
+    tagline: msg`Cala scale e tris, fai burraco e chiudi con il pozzetto.`,
+    players: msg`2–4 giocatori`,
+    localModes: ['cpu'],
+    Local: BurracoLocal,
+    Online: BurracoOnline,
+    Rules: BurracoRules,
+  },
+  {
+    id: 'chess',
+    name: msg`Scacchi`,
+    icon: ChessKnight,
+    art: chessArt,
+    tagline: msg`Arrocco, en passant e promozione: dai scacco matto al re avversario.`,
+    players: msg`2 giocatori`,
+    localModes: ['local', 'cpu'],
+    Local: ChessLocal,
+    Online: ChessOnline,
+    Rules: ChessRules,
+  },
+  {
+    id: 'oca',
+    name: msg`Gioco dell'Oca`,
+    icon: Bird,
+    art: ocaArt,
+    tagline: msg`Lancia i dadi, sali sulle scale e arriva per primo alla casella 63.`,
+    players: msg`2–4 giocatori`,
+    localModes: ['local', 'cpu'],
+    Local: OcaLocal,
+    Online: OcaOnline,
+    Rules: OcaRules,
+    // The winning pawn walks to the goal before the end screen.
+    endDelayMs: OCA_MOVE_MS,
+  },
+  {
+    id: 'snake',
+    solo: true,
+    name: msg`Snake`,
+    icon: Worm,
+    art: snakeArt,
+    tagline: msg`Guida il serpente, mangia la frutta e batti il record.`,
+    players: msg`1 giocatore`,
+    localModes: ['solo'],
+    Local: SnakeLocal,
+    Rules: SnakeRules,
+  },
+  {
+    id: 'sudoku',
+    name: msg`Sudoku`,
+    icon: Hash,
+    art: sudokuArt,
+    tagline: msg`Riempi la griglia con i numeri da 1 a 9, senza ripetizioni.`,
+    players: msg`1 o 2 giocatori`,
+    localModes: ['solo'],
+    Local: SudokuLocal,
+    Online: SudokuOnline,
+    Rules: SudokuRules,
+  },
+  {
+    id: '2048',
+    solo: true,
+    name: msg`2048`,
+    icon: Grid2x2,
+    art: g2048Art,
+    tagline: msg`Fai scorrere le tessere, unisci quelle uguali e arriva a 2048.`,
+    players: msg`1 giocatore`,
+    localModes: ['solo'],
+    Local: Local2048,
+    Rules: Rules2048,
+  },
+  {
+    id: 'fifteen',
+    solo: true,
+    name: msg`Gioco del 15`,
+    icon: Puzzle,
+    art: fifteenArt,
+    tagline: msg`Fai scorrere le tessere e rimettile in ordine da 1 a 15.`,
+    players: msg`1 giocatore`,
+    localModes: ['solo'],
+    Local: LocalFifteen,
+    Rules: RulesFifteen,
+  },
+  {
+    id: 'mole',
+    name: msg`Acchiappa la talpa`,
+    icon: Hammer,
+    art: moleArt,
+    tagline: msg`Colpisci le talpe che spuntano dalle buche, ma non il coniglio.`,
+    players: msg`1 o 2 giocatori`,
+    localModes: ['solo', 'local'],
+    Local: LocalMole,
+    Online: MoleOnline,
+    Rules: RulesMole,
+  },
+  {
+    id: 'domino',
+    name: msg`Domino`,
+    icon: GripHorizontal,
+    art: dominoArt,
+    tagline: msg`Attacca le tessere con lo stesso numero e resta senza per primo.`,
+    players: msg`2 o 4 giocatori`,
+    localModes: ['cpu'],
+    Local: DominoLocal,
+    Online: DominoOnline,
+    Rules: DominoRules,
+  },
 ];
 
+// Not defined outside Vite builds (e.g. in tests).
+const gitDates = typeof __GAME_ADDED_AT__ === 'undefined' ? {} : __GAME_ADDED_AT__;
+
+export const gameList = games.map((g) => ({ ...g, addedAt: gitDates[g.id] ?? ADDED_AT[g.id] }) as GameUi);
+
+/** Games that can be played online (rooms, invites, leaderboard). */
+export const onlineGameList = gameList.filter((g): g is OnlineGameUi => !g.solo);
+
 export const findGame = (id: string | undefined) => gameList.find((g) => g.id === id);
+
+export const findOnlineGame = (id: string | undefined) => onlineGameList.find((g) => g.id === id);

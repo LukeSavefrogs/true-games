@@ -1,5 +1,6 @@
 import { extractor as babelExtractor } from '@lingui/cli/api';
 import { defineConfig, type ExtractorType } from '@lingui/conf';
+import { formatter } from '@lingui/format-po';
 
 /*
  * Translations (see src/i18n). The client uses the Lingui macros; shared and
@@ -8,7 +9,7 @@ import { defineConfig, type ExtractorType } from '@lingui/conf';
  * as message id: `plainMsgExtractor` collects them.
  */
 
-const LITERAL = /\bmsg\(\s*('(?:[^'\\\n]|\\.)*'|"(?:[^"\\\n]|\\.)*")\s*\)/g;
+const LITERAL = /\bmsg\(\s*('(?:[^'\\\n]|\\.)*'|"(?:[^"\\\n]|\\.)*")\s*,?\s*\)/g; // the formatter may add a trailing comma
 
 const plainMsgExtractor: ExtractorType = {
   match: (filename) => /[\\/](shared|server)[\\/]src[\\/].*\.ts$/.test(filename),
@@ -33,5 +34,7 @@ export default defineConfig({
     },
   ],
   extractors: [plainMsgExtractor, babelExtractor],
+  // Origins without line numbers: moving code doesn't change the catalogs.
+  format: formatter({ lineNumbers: false }),
   orderBy: 'origin',
 });

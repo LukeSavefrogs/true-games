@@ -1,6 +1,7 @@
 import { t, ph, msg } from '@lingui/core/macro';
-import { type Cell, type Mark } from '@veroplay/shared';
+import type { Cell, Mark } from '@veroplay/shared';
 import { Circle, X } from 'lucide-react';
+import { playSound, useOnIncrease } from '../../audio';
 import { tr } from '../../i18n';
 
 /** Italian keys: translate with t() at render. */
@@ -10,7 +11,9 @@ export const markColor = (mark: number) => (mark === 0 ? 'var(--x)' : mark === 1
 
 export function MarkIcon({ mark, size = 18 }: { mark: Mark; size?: number }) {
   const Icon = mark === 0 ? X : Circle;
-  return <Icon size={size} strokeWidth={mark === 0 ? 3 : 2.6} className={`mark-${mark}`} aria-label={tr(MARK_NAMES[mark])} />;
+  return (
+    <Icon size={size} strokeWidth={mark === 0 ? 3 : 2.6} className={`mark-${mark}`} aria-label={tr(MARK_NAMES[mark])} />
+  );
 }
 
 interface Props {
@@ -23,6 +26,7 @@ interface Props {
 }
 
 export function TrisBoard({ board, winLine, disabled, onPlay, halo }: Props) {
+  useOnIncrease(board.filter((c) => c !== null).length, () => playSound('place'));
   return (
     <div className="tris-board turn-halo" style={{ ['--turn-color' as string]: halo }}>
       {board.map((c, i) => (
@@ -32,7 +36,9 @@ export function TrisBoard({ board, winLine, disabled, onPlay, halo }: Props) {
           disabled={disabled || c !== null}
           onClick={() => onPlay(i)}
           aria-label={
-            c !== null ? t`Casella ${ph({ n: i + 1 })}: ${ph({ mark: tr(MARK_NAMES[c]) })}` : t`Casella ${ph({ n: i + 1 })}`
+            c !== null
+              ? t`Casella ${ph({ n: i + 1 })}: ${ph({ mark: tr(MARK_NAMES[c]) })}`
+              : t`Casella ${ph({ n: i + 1 })}`
           }
         >
           {c !== null && <MarkIcon mark={c} size={64} />}

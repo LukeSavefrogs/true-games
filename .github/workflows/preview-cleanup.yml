@@ -1,0 +1,130 @@
+name: Preview cleanup
+
+# Render's GitHub App creates a deployment for each push to a pull request,
+# in an environment named "<branch> - veroplay PR #<N>". When the PR is
+# merged or closed this deletes its deployments and its environment, so
+# they don't pile up on the repository page. Run it by hand from the
+# Actions tab to clean up the leftovers of every PR that isn't open.
+# Never touches production nor "main - veroplay".
+#
+# GITHUB_TOKEN can delete deployments but not environments: that takes the
+# PREVIEW_CLEANUP_TOKEN secret, a fine-grained token with Administration
+# and Deployments (read and write) on this repository. Without it the
+# environments stay, with a warning (see docs/developer/en/deploy.md).
+on:
+  # Not pull_request_target: GitHub blocks it in public repositories since
+  # 2026-12-02 (startup_failure). PRs from forks or Dependabot get no secret
+  # and a read-only token here: the manual run cleans up after them.
+  pull_request:
+    types: [closed]
+  workflow_dispatch:
+    inputs:
+      dry_run:
+        description: Only list what would be deleted
+        type: boolean
+        default: false
+
+permissions:
+  deployments: write
+  pull-requests: read
+
+concurrency:
+  group: preview-cleanup-${{ github.event.pull_request.number || 'all' }}
+  cancel-in-progress: false
+
+jobs:
+  cleanup:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/github-script@v9
+        env:
+          ADMIN_TOKEN: ${{ secrets.PREVIEW_CLEANUP_TOKEN }}
+          DRY_RUN: ${{ inputs.dry_run || false }}
+        with:
+          script: |
+            const { owner, repo } = context.repo;
+            const dryRun = process.env.DRY_RUN === 'true';
+            // Also used for the deployments when set: 5000 requests an hour
+            // instead of GITHUB_TOKEN's 1000, which a full cleanup can reach.
+            const admin = process.env.ADMIN_TOKEN ? getOctokit(process.env.ADMIN_TOKEN) : null;
+            const api = admin ?? github;
+
+            // Render's previews only: "<branch> - veroplay PR #<N>".
+            const prOf = (env) => {
+              const match = env.match(/ PR #(\d+)$/);
+              return match ? Number(match[1]) : null;
+            };
+
+            let isTarget;
+            if (context.eventName === 'pull_request') {
+              const { number } = context.payload.pull_request;
+              isTarget = (pr) => pr === number;
+            } else {
+              const open = new Set((await github.paginate(github.rest.pulls.list, {
+                owner, repo, state: 'open', per_page: 100,
+              })).map((pr) => pr.number));
+              core.info(`Open PRs: ${[...open].join(', ') || 'none'}`);
+              isTarget = (pr) => !open.has(pr);
+            }
+
+            const deployments = (await api.paginate(api.rest.repos.listDeployments, {
+              owner, repo, per_page: 100,
+            })).filter((d) => {
+              const pr = prOf(d.environment);
+              return pr !== null && isTarget(pr);
+            });
+            const environments = new Set(deployments.map((d) => d.environment));
+
+            if (admin) {
+              // Environments left without deployments (e.g. by the old manual cleanup).
+              const all = await admin.paginate(admin.rest.repos.getAllEnvironments, {
+                owner, repo, per_page: 100,
+              });
+              for (const { name } of all) {
+                const pr = prOf(name);
+                if (pr !== null && isTarget(pr)) environments.add(name);
+              }
+            }
+
+            core.info(`${deployments.length} deployments in ${environments.size} environments`);
+            if (dryRun) {
+              for (const name of [...environments].sort()) {
+                const count = deployments.filter((d) => d.environment === name).length;
+                core.info(`Would delete: ${name} (${count} deployments)`);
+              }
+              return;
+            }
+
+            let deleted = 0;
+            for (const { id, environment } of deployments) {
+              const remove = () => api.rest.repos.deleteDeployment({ owner, repo, deployment_id: id });
+              try {
+                await remove();
+              } catch (error) {
+                // Only inactive deployments can be deleted: most already are,
+                // as each new one deactivates the previous ones.
+                if (error.status !== 422) throw error;
+                await api.rest.repos.createDeploymentStatus({ owner, repo, deployment_id: id, state: 'inactive' });
+                await remove();
+              }
+              deleted++;
+              core.info(`Deleted deployment ${id} (${environment})`);
+            }
+
+            if (!admin) {
+              if (environments.size) {
+                core.warning(`${deleted} deployments deleted, but ${environments.size} environments kept: `
+                  + 'add the PREVIEW_CLEANUP_TOKEN secret to delete them (see docs/developer/en/deploy.md)');
+              }
+              return;
+            }
+            for (const environment_name of environments) {
+              try {
+                // The REST client encodes the spaces and "#" of the name.
+                await admin.rest.repos.deleteAnEnvironment({ owner, repo, environment_name });
+                core.info(`Deleted environment ${environment_name}`);
+              } catch (error) {
+                if (error.status !== 404) throw error;
+              }
+            }
+            core.info(`${deleted} deployments and ${environments.size} environments deleted`);

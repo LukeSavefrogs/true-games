@@ -20,7 +20,11 @@ import {
 } from './kaboo';
 
 let nextId = 1000;
-const c = (rank: number, suit: number | null = 2): KabooCard => ({ id: nextId++, rank, suit: rank === 0 ? null : suit });
+const c = (rank: number, suit: number | null = 2): KabooCard => ({
+  id: nextId++,
+  rank,
+  suit: rank === 0 ? null : suit,
+});
 
 /** A hand in play: a's cards are 1–4, b's 10–13 (black), c's 5 each. */
 function playing(over: Partial<KabooState> = {}): KabooState {
@@ -75,7 +79,14 @@ describe('kaboo cards', () => {
   });
 
   it('powers: 7–8 own card, 9–10 opponent card, J–Q swap', () => {
-    expect([7, 8, 9, 10, 11, 12].map((r) => kabooPower(c(r)))).toEqual(['own', 'own', 'other', 'other', 'swap', 'swap']);
+    expect([7, 8, 9, 10, 11, 12].map((r) => kabooPower(c(r)))).toEqual([
+      'own',
+      'own',
+      'other',
+      'other',
+      'swap',
+      'swap',
+    ]);
     expect([0, 1, 6, 13].map((r) => kabooPower(c(r)))).toEqual([null, null, null, null]);
   });
 
@@ -186,9 +197,11 @@ describe('kaboo powers', () => {
     let s = apply(apply(playing({ deck: [c(11)], caller: 2 }), { type: 'draw' }), { type: 'discard' });
     expect(s.power).toBe('swap');
     expect(error(s, { type: 'exchange', a: { owner: 0, slot: 0 }, b: { owner: 2, slot: 0 } }, 'a')).toBe(
-      'Le carte di chi ha chiamato Kaboo sono bloccate',
+      'Le carte di chi ha chiamato «Change!» sono bloccate',
     );
-    expect(error(s, { type: 'exchange', a: { owner: 0, slot: 0 }, b: { owner: 0, slot: 0 } }, 'a')).toBe('Scegli due carte diverse');
+    expect(error(s, { type: 'exchange', a: { owner: 0, slot: 0 }, b: { owner: 0, slot: 0 } }, 'a')).toBe(
+      'Scegli due carte diverse',
+    );
     const [mine, theirs] = [s.slots[0][0], s.slots[1][3]];
     s = apply(s, { type: 'exchange', a: { owner: 0, slot: 0 }, b: { owner: 1, slot: 3 } });
     expect(s.slots[0][0]).toEqual(theirs);
@@ -213,7 +226,10 @@ describe('kaboo powers', () => {
     expect([s.slots[0][3], s.slots[1][0]]).toEqual([theirs, mine]);
     expect(s.turn).toBe(1);
     // The swap is optional.
-    const t = apply(apply(apply(apply(base, { type: 'draw' }), { type: 'discard' }), { type: 'peek', owner: 2, slot: 0 }), { type: 'skip' });
+    const t = apply(
+      apply(apply(apply(base, { type: 'draw' }), { type: 'discard' }), { type: 'peek', owner: 2, slot: 0 }),
+      { type: 'skip' },
+    );
     expect(t.turn).toBe(1);
   });
 
@@ -224,7 +240,11 @@ describe('kaboo powers', () => {
 
   it('the CPU uses the black King: it looks, then keeps or swaps', () => {
     let s = apply(
-      apply(playing({ deck: [c(13, 3)], turn: 2, rules: { length: 'single', timer: 0, king: true } }), { type: 'draw' }, 'c'),
+      apply(
+        playing({ deck: [c(13, 3)], turn: 2, rules: { length: 'single', timer: 0, king: true } }),
+        { type: 'draw' },
+        'c',
+      ),
       { type: 'discard' },
       'c',
     );
@@ -302,8 +322,8 @@ describe('kaboo call and scoring', () => {
   it('after Kaboo the others play one turn, then the lowest total wins', () => {
     let s = apply(playing(), { type: 'kaboo' });
     expect(s.caller).toBe(0);
-    expect(error(s, { type: 'kaboo' }, 'b')).toBe('Kaboo è già stato chiamato');
-    expect(error(s, { type: 'snap', slot: 0 }, 'a')).toBe('Hai chiamato Kaboo: le tue carte sono bloccate');
+    expect(error(s, { type: 'kaboo' }, 'b')).toBe('«Change!» è già stato chiamato');
+    expect(error(s, { type: 'snap', slot: 0 }, 'a')).toBe('Hai chiamato «Change!»: le tue carte sono bloccate');
     s = apply(apply(s, { type: 'draw' }), { type: 'discard' });
     expect(kaboo.result(s)).toBeNull();
     s = apply(apply(s, { type: 'draw' }), { type: 'discard' });
@@ -314,7 +334,11 @@ describe('kaboo call and scoring', () => {
 
   it('red kings and jokers lower the total; a tie for everyone is a draw', () => {
     let s = playing({
-      slots: [[c(13, 0), c(0)], [c(0), c(13, 1)], [c(1), c(0, null), c(0, null)]],
+      slots: [
+        [c(13, 0), c(0)],
+        [c(0), c(13, 1)],
+        [c(1), c(0, null), c(0, null)],
+      ],
     });
     s = apply(s, { type: 'kaboo' });
     s = apply(apply(s, { type: 'draw' }), { type: 'discard' });
@@ -376,7 +400,9 @@ describe('kaboo time limits', () => {
 
   it('the time of a new turn counts from the end of the pause between turns', () => {
     const now = Date.now();
-    const s = apply(apply(playing({ rules: { length: 'single', timer: 15, king: false } }), { type: 'draw' }), { type: 'discard' });
+    const s = apply(apply(playing({ rules: { length: 'single', timer: 15, king: false } }), { type: 'draw' }), {
+      type: 'discard',
+    });
     expect(s.turn).toBe(1);
     expect(kaboo.deadline!(s)! - now).toBeGreaterThanOrEqual(KABOO_TURN_GAP_MS + 15_000);
     expect(kaboo.deadline!(s)! - Date.now()).toBeLessThanOrEqual(KABOO_TURN_GAP_MS + 15_000);

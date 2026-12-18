@@ -1,27 +1,40 @@
 import { t, ph } from '@lingui/core/macro';
-import { defaultOptions, scartino, SCARTINO_OPTIONS, scartinoCatchable, scartinoCpuMove, scartinoCpuTwin, scartinoTwins, scartinoView, type GameOptions, type PlayerId, type ScartinoMove, type ScartinoState } from '@veroplay/shared';
+import {
+  defaultOptions,
+  scartino,
+  SCARTINO_OPTIONS,
+  scartinoCatchable,
+  scartinoCpuMove,
+  scartinoCpuTwin,
+  scartinoTwins,
+  scartinoView,
+  type GameOptions,
+  type PlayerId,
+  type ScartinoMove,
+  type ScartinoState,
+  randomItem,
+} from '@veroplay/shared';
 import { Copy, Eye, Megaphone } from 'lucide-react';
 import { useEffect, useRef, useState } from 'react';
 import type { LocalMode } from '..';
+import { CPU_THINK_MS, varyCpuPause } from '../cpuTiming';
+import { SaveScope, useCountOnce, useSaved } from '../saveLocal';
+import { useMarathon } from '../../marathon/context';
+import { SetupButton } from '../../marathon/SetupButton';
 import { LocalEnd } from '../../components/EndScreen';
 import { GameOptionsForm } from '../../components/GameOptionsForm';
 import { tr } from '../../i18n';
 import { COLOR_NAMES, ColorShape } from './ScartinoCard';
 import { ScartinoTable, seatColor } from './ScartinoTable';
-
-const CPU_DELAY = 1100;
-/** With the twin card rule the CPU waits longer: there is time to respond. */
-const CPU_DELAY_TWIN = 1800;
-/** How long a CPU waits before playing a twin. */
-const CPU_TWIN_DELAY = 800;
-/** How long a CPU waits before catching someone who didn't say Scartino!. */
-const CPU_CATCH_DELAY = 2200;
+import { FLIGHT, SCARTINO } from '../../components/cards/timing';
 
 export function ScartinoLocal({ mode }: { mode: LocalMode }) {
   const vsCpu = mode === 'cpu';
   const counts = vsCpu ? [1, 2, 3, 4, 5] : [2, 3, 4, 5, 6];
-  const [count, setCount] = useState<number | null>(null);
-  const [options, setOptions] = useState<GameOptions>(() => defaultOptions(SCARTINO_OPTIONS));
+  // In a marathon: two players, straight to the game.
+  const marathon = useMarathon();
+  const [count, setCount] = useSaved<number | null>('count', marathon ? 2 : null);
+  const [options, setOptions] = useSaved<GameOptions>('options', () => defaultOptions(SCARTINO_OPTIONS));
 
   if (count === null) {
     return (
@@ -46,15 +59,11 @@ export function ScartinoLocal({ mode }: { mode: LocalMode }) {
 
   const ids = vsCpu
     ? ['tu', ...Array.from({ length: count }, (_, i) => `cpu${i + 1}`)]
-    : Array.from({ length: count }, (_, i) => `p${i + 1}`);
+    : (marathon?.seats ?? Array.from({ length: count }, (_, i) => `p${i + 1}`));
   return (
-    <ScartinoLocalGame
-      key={ids.join()}
-      ids={ids}
-      vsCpu={vsCpu}
-      options={options}
-      onChange={() => setCount(null)}
-    />
+    <SaveScope key={ids.join()} name="game">
+      <ScartinoLocalGame ids={ids} vsCpu={vsCpu} options={options} onChange={() => setCount(null)} />
+    </SaveScope>
   );
 }
 
@@ -66,9 +75,9 @@ interface GameProps {
 }
 
 function ScartinoLocalGame({ ids, vsCpu, options, onChange }: GameProps) {
-  const [state, setState] = useState<ScartinoState>(() => scartino.setup(ids, options));
-  const [score, setScore] = useState<Record<string, number>>({});
-  const [round, setRound] = useState(0);
+  const [state, setState] = useSaved<ScartinoState>('state', () => scartino.setup(ids, options));
+  const [score, setScore] = useSaved<Record<string, number>>('score', {});
+  const [round, setRound] = useSaved('round', 0);
   /** On the same device: whom the hand was revealed for. */
   const [shownFor, setShownFor] = useState<PlayerId | null>(null);
 
@@ -89,16 +98,22 @@ function ScartinoLocalGame({ ids, vsCpu, options, onChange }: GameProps) {
 
   // Scoring at the end of the hand.
   const winner = state.winner;
-  useEffect(() => {
-    if (winner === null) return;
-    const id = state.players[winner];
+  useCountOnce(winner !== null, () => {
+    const id = state.players[winner!];
     setScore((sc) => ({ ...sc, [id]: (sc[id] ?? 0) + 1 }));
-  }, [winner, state.players]);
+  });
 
   // CPU turn.
   useEffect(() => {
     if (!vsCpu || !current || !isCpu(current)) return;
-    const delay = state.rules.twinCard ? CPU_DELAY_TWIN : CPU_DELAY;
+    const base = FLIGHT.durationMs + (state.rules.twinCard ? SCARTINO.cpuTwinRuleExtraMs : 0);
+    // After a +2/+4, the drawn cards fly only once the card played has landed.
+    const l = state.last;
+    const drew =
+      l?.kind === 'play' && l.drew
+        ? SCARTINO.penaltyDrawDelayMs + (Math.min(l.drew, 8) - 1) * SCARTINO.drawStaggerMs
+        : 0;
+    const delay = base + drew + varyCpuPause(CPU_THINK_MS);
     const timer = setTimeout(() => play(scartinoCpuMove(scartinoView(state, current)), current), delay);
     return () => clearTimeout(timer);
   }, [state, current, vsCpu]);
@@ -111,7 +126,7 @@ function ScartinoLocalGame({ ids, vsCpu, options, onChange }: GameProps) {
     const timer = setTimeout(() => {
       const move = scartinoCpuTwin(scartinoView(state, cpu));
       if (move) play(move, cpu);
-    }, CPU_TWIN_DELAY);
+    }, SCARTINO.cpuPlayTwinMs);
     return () => clearTimeout(timer);
   }, [state, vsCpu]);
 
@@ -124,10 +139,10 @@ function ScartinoLocalGame({ ids, vsCpu, options, onChange }: GameProps) {
     const timer = setTimeout(() => {
       const s = stateRef.current;
       const cpus = s.players.filter(isCpu);
-      const cpu = cpus[Math.floor(Math.random() * cpus.length)];
+      const cpu = randomItem(cpus);
       const target = scartinoCatchable(scartinoView(s, cpu));
       if (target !== null) play({ type: 'catch', target }, cpu);
-    }, CPU_CATCH_DELAY);
+    }, SCARTINO.cpuCatchMissedCallMs);
     return () => clearTimeout(timer);
   }, [youExposed]);
 
@@ -173,10 +188,12 @@ function ScartinoLocalGame({ ids, vsCpu, options, onChange }: GameProps) {
         />
       )}
 
-      {state.winner !== null && <LocalEnd result={scartino.result(state)!} name={name} you={vsCpu ? 'tu' : undefined} onRematch={rematch} />}
-      <button className="btn" onClick={onChange}>
+      {state.winner !== null && (
+        <LocalEnd result={scartino.result(state)!} name={name} you={vsCpu ? 'tu' : undefined} onRematch={rematch} />
+      )}
+      <SetupButton onClick={onChange}>
         {vsCpu ? t`Cambia numero di avversari` : t`Cambia numero di giocatori`}
-      </button>
+      </SetupButton>
       {vsCpu && <p className="hint">{t`Le partite contro la CPU non assegnano punti in classifica.`}</p>}
     </div>
   );
@@ -228,7 +245,14 @@ function PassScreen({ state, to, name, onShow, onMove }: PassProps) {
         </button>
       ))}
       {twinners.length > 0 && twin === null && (
-        <button type="button" className="btn sc-twin" onClick={() => { setMiss(null); setTwin('who'); }}>
+        <button
+          type="button"
+          className="btn sc-twin"
+          onClick={() => {
+            setMiss(null);
+            setTwin('who');
+          }}
+        >
           <Copy size={18} /> {t`Gemella!`}
         </button>
       )}

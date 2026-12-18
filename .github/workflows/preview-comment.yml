@@ -1,0 +1,95 @@
+name: Preview comment
+
+# Keeps one comment on each pull request with the state of its Render
+# preview (https://veroplay-pr-<N>.onrender.com), updated when the deploy
+# starts, when it's live and if it fails. Render's GitHub App creates a
+# deployment per PR push and reports its statuses (in_progress, then
+# success or failure), which trigger this workflow.
+on:
+  deployment_status:
+
+permissions:
+  pull-requests: write
+  issues: write
+
+concurrency:
+  # One run at a time per preview, so statuses update the comment in order.
+  group: preview-comment-${{ github.event.deployment.environment }}
+  cancel-in-progress: false
+
+jobs:
+  comment:
+    # Only Render's PR previews ("<branch> - veroplay PR #<N>"), not production.
+    # Quoted: unquoted, YAML reads " #" as the start of a comment.
+    if: "contains(github.event.deployment.environment, ' PR #')"
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/github-script@v9
+        with:
+          script: |
+            const { deployment, deployment_status: status } = context.payload;
+            const { owner, repo } = context.repo;
+            const marker = '<!-- render-preview-comment -->';
+
+            const match = deployment.environment.match(/ PR #(\d+)$/)
+              ?? (status.environment_url ?? '').match(/-pr-(\d+)\.onrender\.com/);
+            if (!match) {
+              core.info(`No PR number in "${deployment.environment}", skipping`);
+              return;
+            }
+            const issue_number = Number(match[1]);
+
+            // A late status of an older push must not overwrite the newest one.
+            const { data: pr } = await github.rest.pulls.get({ owner, repo, pull_number: issue_number });
+            if (pr.head.sha !== deployment.sha) {
+              core.info(`Deployment for ${deployment.sha}, PR head is ${pr.head.sha}: skipping`);
+              return;
+            }
+
+            const states = {
+              queued: ['⏳', 'Deploy queued'],
+              pending: ['⏳', 'Deploy queued'],
+              in_progress: ['🔄', 'Deploy in progress'],
+              success: ['✅', 'Preview ready'],
+              failure: ['❌', 'Deploy failed'],
+              error: ['❌', 'Deploy failed'],
+            };
+            const state = states[status.state];
+            if (!state) {
+              core.info(`Ignoring state "${status.state}"`);
+              return;
+            }
+            const [icon, label] = state;
+            const url = status.environment_url || `https://veroplay-pr-${issue_number}.onrender.com`;
+            const logs = status.log_url || status.target_url;
+            const sha = deployment.sha.slice(0, 7);
+            const time = new Date(status.created_at).toLocaleString('it-IT', {
+              timeZone: 'Europe/Rome', dateStyle: 'short', timeStyle: 'short',
+            });
+
+            const lines = [
+              marker,
+              `### ${icon} Render preview: ${label}`,
+              '',
+              '| | |',
+              '|---|---|',
+              `| **Preview** | ${url}${status.state === 'success' ? '' : icon === '❌' ? ' (not updated)' : ' (not ready yet)'} |`,
+              `| **Commit** | [${sha}](${context.serverUrl}/${owner}/${repo}/commit/${deployment.sha}) |`,
+              `| **Updated** | ${time} (Rome) |`,
+            ];
+            if (logs) lines.push(`| **Logs** | [Render dashboard](${logs}) |`);
+            if (status.state === 'success') {
+              lines.push('', '_On the free plan the first visit after a while takes about a minute to wake the service._');
+            }
+            const body = lines.join('\n');
+
+            const comments = await github.paginate(github.rest.issues.listComments, {
+              owner, repo, issue_number, per_page: 100,
+            });
+            const existing = comments.find((c) => c.user?.type === 'Bot' && c.body?.includes(marker));
+            if (existing) {
+              await github.rest.issues.updateComment({ owner, repo, comment_id: existing.id, body });
+            } else {
+              await github.rest.issues.createComment({ owner, repo, issue_number, body });
+            }
+            core.info(`PR #${issue_number}: ${label}`);

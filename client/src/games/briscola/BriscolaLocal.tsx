@@ -1,19 +1,35 @@
 import { t, ph } from '@lingui/core/macro';
-import { BRISCOLA_OPTIONS, briscola, briscolaCpuMove, briscolaView, defaultOptions, type BriscolaState, type BriscolaCard, type GameOptions, type PlayerId } from '@veroplay/shared';
+import {
+  BRISCOLA_OPTIONS,
+  briscola,
+  briscolaCpuMove,
+  briscolaView,
+  defaultOptions,
+  type BriscolaState,
+  type BriscolaCard,
+  type GameOptions,
+  type PlayerId,
+} from '@veroplay/shared';
 import { Hand } from 'lucide-react';
 import { useEffect, useState } from 'react';
 import type { LocalMode } from '..';
+import { CPU_THINK_MS, varyCpuPause } from '../cpuTiming';
+import { SaveScope, useSaved } from '../saveLocal';
+import { useMarathon } from '../../marathon/context';
+import { SetupButton } from '../../marathon/SetupButton';
 import { LocalEnd } from '../../components/EndScreen';
 import { GameOptionsForm } from '../../components/GameOptionsForm';
 import { listNames } from '../../i18n';
-import { BriscolaTable, TRICK_HOLD_MS } from './BriscolaTable';
-
-const CPU_DELAY = 800;
+import { matchKey, useHandSummary } from '../../components/cards/match';
+import { BriscolaMatchDialog, BriscolaTable } from './BriscolaTable';
+import { BRISCOLA, FLIGHT } from '../../components/cards/timing';
 
 export function BriscolaLocal({ mode }: { mode: LocalMode }) {
   const vsCpu = mode === 'cpu';
-  const [count, setCount] = useState<number | null>(null);
-  const [options, setOptions] = useState<GameOptions>(() => defaultOptions(BRISCOLA_OPTIONS));
+  // In a marathon: two players, straight to the game.
+  const marathon = useMarathon();
+  const [count, setCount] = useSaved<number | null>('count', marathon ? 2 : null);
+  const [options, setOptions] = useSaved<GameOptions>('options', () => defaultOptions(BRISCOLA_OPTIONS));
 
   if (count === null) {
     return (
@@ -40,8 +56,12 @@ export function BriscolaLocal({ mode }: { mode: LocalMode }) {
 
   const ids = vsCpu
     ? ['tu', ...Array.from({ length: count }, (_, i) => `cpu${i + 1}`)]
-    : Array.from({ length: count }, (_, i) => `p${i + 1}`);
-  return <BriscolaLocalGame key={ids.join()} ids={ids} vsCpu={vsCpu} options={options} onChange={() => setCount(null)} />;
+    : (marathon?.seats ?? Array.from({ length: count }, (_, i) => `p${i + 1}`));
+  return (
+    <SaveScope key={ids.join()} name="game">
+      <BriscolaLocalGame ids={ids} vsCpu={vsCpu} options={options} onChange={() => setCount(null)} />
+    </SaveScope>
+  );
 }
 
 interface GameProps {
@@ -52,9 +72,9 @@ interface GameProps {
 }
 
 function BriscolaLocalGame({ ids, vsCpu, options, onChange }: GameProps) {
-  const [round, setRound] = useState(0);
-  const [state, setState] = useState<BriscolaState>(() => briscola.setup(ids, options));
-  const [score, setScore] = useState<Record<string, number>>({});
+  const [round, setRound] = useSaved('round', 0);
+  const [state, setState] = useSaved<BriscolaState>('state', () => briscola.setup(ids, options));
+  const [score, setScore] = useSaved<Record<string, number>>('score', {});
   /** On the same device: whose hand is currently revealed. */
   const [revealed, setRevealed] = useState<PlayerId | null>(null);
 
@@ -69,6 +89,7 @@ function BriscolaLocalGame({ ids, vsCpu, options, onChange }: GameProps) {
   };
   const current = briscola.currentPlayer(state);
   const result = briscola.result(state);
+  const summary = useHandSummary(matchKey(state.match), true, result !== null);
 
   function play(card: BriscolaCard, player: PlayerId) {
     const check = briscola.checkMove(state, { card }, player);
@@ -83,12 +104,15 @@ function BriscolaLocalGame({ ids, vsCpu, options, onChange }: GameProps) {
   }
 
   useEffect(() => {
-    if (!vsCpu || !current || !isCpu(current)) return;
-    // After a trick, wait for the table to be collected.
-    const delay = state.table.length === 0 && state.tricks > 0 ? TRICK_HOLD_MS + 300 : CPU_DELAY;
-    const timer = setTimeout(() => play(briscolaCpuMove(briscolaView(state, current)), current), delay);
+    if (!vsCpu || !current || !isCpu(current) || summary.open) return;
+    // After a trick, wait for the table to be collected and the drawn cards to land.
+    const landed = state.table.length === 0 && state.tricks > 0 ? BRISCOLA.drawLandMs : FLIGHT.durationMs;
+    const timer = setTimeout(
+      () => play(briscolaCpuMove(briscolaView(state, current)), current),
+      landed + varyCpuPause(CPU_THINK_MS),
+    );
     return () => clearTimeout(timer);
-  }, [state, current, vsCpu]);
+  }, [state, current, vsCpu, summary.open]);
 
   function rematch() {
     const r = round + 1;
@@ -134,11 +158,15 @@ function BriscolaLocalGame({ ids, vsCpu, options, onChange }: GameProps) {
         canPlay={!!current && !isCpu(current) && !hidden}
         onPlay={(card) => current && play(card, current)}
         handCover={cover}
+        paused={summary.open}
       />
+      {summary.open && (
+        <BriscolaMatchDialog view={view} name={name} you={vsCpu ? 'tu' : undefined} onClose={summary.close} />
+      )}
       {result && <LocalEnd result={result} name={name} you={vsCpu ? 'tu' : undefined} onRematch={rematch} />}
-      <button className="btn" onClick={onChange}>
+      <SetupButton onClick={onChange}>
         {vsCpu ? t`Cambia numero di avversari` : t`Cambia numero di giocatori`}
-      </button>
+      </SetupButton>
       {vsCpu && <p className="hint">{t`Le partite contro la CPU non assegnano punti in classifica.`}</p>}
     </div>
   );

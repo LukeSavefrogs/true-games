@@ -1,5 +1,6 @@
 import { msg } from '../i18n';
 import type { GameResult, MoveCheck, PlayerId, TurnBasedGame } from '../game';
+import { randomInt } from '../random';
 
 /**
  * Progress of a token:
@@ -40,8 +41,7 @@ export type LudoMove = { type: 'roll' } | { type: 'move'; token: number };
 const COLOR_SETS: Record<number, number[]> = { 2: [0, 2], 3: [0, 1, 2], 4: [0, 1, 2, 3] };
 
 /** Absolute square on the shared track (0..51) for a token on the track. */
-export const ludoSquare = (color: number, progress: number) =>
-  (color * 13 + progress) % LUDO_TRACK_LEN;
+export const ludoSquare = (color: number, progress: number) => (color * 13 + progress) % LUDO_TRACK_LEN;
 
 /** Start squares are safe. */
 export const ludoIsSafe = (square: number) => square % 13 === 0;
@@ -130,7 +130,7 @@ export const ludo: TurnBasedGame<LudoState, LudoMove> = {
 
   applyMove(s, move) {
     if (move.type === 'roll') {
-      const value = 1 + Math.floor(Math.random() * 6);
+      const value = 1 + randomInt(6);
       const sixes = value === 6 ? s.sixes + 1 : 0;
       const rolled = { ...s, dice: value, sixes, rolls: s.rolls + 1 };
       const last = (event: LudoEvent | null) => ({ player: s.turn, value, event });
@@ -184,13 +184,14 @@ export function ludoCpuMove(s: LudoState): LudoMove {
     if (!onTrack(progress)) return false;
     const sq = ludoSquare(s.colors[me], progress);
     if (ludoIsSafe(sq)) return false;
-    return s.tokens.some((toks, pl) =>
-      pl !== me &&
-      toks.some((p) => {
-        if (!onTrack(p)) return false;
-        const dist = (sq - ludoSquare(s.colors[pl], p) + LUDO_TRACK_LEN) % LUDO_TRACK_LEN;
-        return dist >= 1 && dist <= 6 && p + dist <= LUDO_LAST_TRACK;
-      }),
+    return s.tokens.some(
+      (toks, pl) =>
+        pl !== me &&
+        toks.some((p) => {
+          if (!onTrack(p)) return false;
+          const dist = (sq - ludoSquare(s.colors[pl], p) + LUDO_TRACK_LEN) % LUDO_TRACK_LEN;
+          return dist >= 1 && dist <= 6 && p + dist <= LUDO_LAST_TRACK;
+        }),
     );
   };
 

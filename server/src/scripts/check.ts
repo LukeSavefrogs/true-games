@@ -14,9 +14,14 @@ const problems: string[] = [];
 
 type Shape = Record<string, string>;
 const shape = (cfg: { name: string; columns: { name: string; notNull: boolean; primary: boolean }[] }): Shape =>
-  Object.fromEntries(cfg.columns.map((c) => [`${cfg.name}.${c.name}`, `${c.notNull ? 'not null' : 'null'}${c.primary ? ', pk' : ''}`]));
+  Object.fromEntries(
+    cfg.columns.map((c) => [`${cfg.name}.${c.name}`, `${c.notNull ? 'not null' : 'null'}${c.primary ? ', pk' : ''}`]),
+  );
 
-const sqliteShape: Shape = Object.assign({}, ...Object.values(sqliteSchema).map((t) => shape(sqliteConfig(t as SQLiteTable))));
+const sqliteShape: Shape = Object.assign(
+  {},
+  ...Object.values(sqliteSchema).map((t) => shape(sqliteConfig(t as SQLiteTable))),
+);
 const pgShape: Shape = Object.assign({}, ...Object.values(pgSchema).map((t) => shape(pgConfig(t as PgTable))));
 for (const key of new Set([...Object.keys(sqliteShape), ...Object.keys(pgShape)])) {
   if (sqliteShape[key] !== pgShape[key]) {

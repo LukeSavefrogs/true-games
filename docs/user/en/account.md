@@ -1,0 +1,41 @@
+# Account and settings
+
+## Account
+
+You can play without an account, as a guest. With an account you appear in the leaderboard, keep your points on every device and can add friends.
+
+Tap **Log in** to sign up with a username, email and password. Points you made as a guest on that device move to the new account.
+
+- **Forgot your password?**: we email you a link, valid for 30 minutes. Choosing a new password logs you out everywhere else.
+- After signing up, confirm your email with the link we send you. You can play anyway.
+- You can change your username from the profile, if the new one is free.
+
+## Friends
+
+Open **Friends** to search players by name and send requests. You see whether your friends are online or in a game.
+
+- **Invite / Challenge**: pick a game and its rules; your friend gets an invite.
+- In a room, **Invite friends** calls more friends. In team games you can put them on your team.
+- If a friend missed or dismissed your invite, send it again after 30 seconds with **Invite again**.
+
+## Notifications
+
+In the profile, under **Notifications**, turn on **Notifications on this device** to get game invitations and friend requests even with the app closed. Turn them on on each device you use. Below the switch, choose what to receive: **Game invitations**, **Friend requests** and **Accepted requests**. The choice is the same on all your devices. Friends can then invite you even when you're offline. Until you do, the games page and **Friends** suggest it: **Not now** hides the suggestion for two weeks.
+
+On iPhone and iPad, first add the app to the Home Screen, then turn them on from the app.
+
+## Language
+
+The site is in Italian, English and Spanish. Change it from the menu under your avatar or from the profile. With an account, the choice follows you on every device.
+
+## Sound
+
+Change sound effects and music, each with its own volume, in the profile, under **Sound**. The speaker in the top bar mutes everything. Music is off at first.
+
+## Installing the app
+
+The home page offers to install the app. On iPhone and iPad it explains how to do it from the Share menu. The installed app updates by itself, never during a game: if a new version arrives while you play, a notice tells you it will update when you leave the game.
+
+## What's new
+
+The **What's new** page, in the menu under your avatar, lists the changes of every version.

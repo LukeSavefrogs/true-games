@@ -1,20 +1,32 @@
 import { t, plural, ph } from '@lingui/core/macro';
-import type { Account, MissionStatus, MsgParams, PlayerStats } from '@veroplay/shared';
-import { LogOut, Pencil, Trophy, UserRound } from 'lucide-react';
+import { levelFor, type Account, type MissionStatus, type MsgParams, type PlayerStats } from '@veroplay/shared';
+import { LogOut, MailCheck, MailWarning, Pencil, Trophy, UserRound } from 'lucide-react';
 import { useCallback, useEffect, useRef, useState, type FormEvent } from 'react';
 import { useNavigate } from 'react-router';
 import { Avatar } from '../components/Avatar';
+import { AudioSection } from '../components/AudioSettings';
+import { PushSection } from '../components/PushSettings';
 import { AvatarPicker } from '../components/AvatarPicker';
 import { LanguageChoice } from '../components/LanguagePicker';
 import { LevelBar } from '../components/Level';
 import { Missions } from '../components/Missions';
+import { PlayerTitle } from '../components/PlayerTitle';
+import { RewardPicker } from '../components/RewardPicker';
 import { PasswordInput } from '../components/PasswordInput';
 import { findGame } from '../games';
 import { locale, tError, tr } from '../i18n';
-import { changeUsername, login, logout, register, useAccount } from '../net/account';
+import {
+  changeUsername,
+  forgotPassword,
+  login,
+  logout,
+  register,
+  resendConfirmation,
+  useAccount,
+} from '../net/account';
 import { request, socket } from '../net/socket';
 
-type Tab = 'login' | 'register';
+type Tab = 'login' | 'register' | 'forgot';
 
 export function AccountPage() {
   const account = useAccount();
@@ -33,15 +45,22 @@ export function AccountPage() {
         {t`L'account è facoltativo: puoi giocare anche come ospite. Serve per ritrovare i tuoi punti su altri dispositivi.`}
       </p>
       <div className="segmented">
-        <button className={tab === 'login' ? 'active' : ''} onClick={() => setTab('login')}>
+        <button className={tab !== 'register' ? 'active' : ''} onClick={() => setTab('login')}>
           {t`Accedi`}
         </button>
         <button className={tab === 'register' ? 'active' : ''} onClick={() => setTab('register')}>
           {t`Registrati`}
         </button>
       </div>
-      {tab === 'login' ? <LoginForm /> : <RegisterForm />}
+      {tab === 'login' ? (
+        <LoginForm onForgot={() => setTab('forgot')} />
+      ) : tab === 'forgot' ? (
+        <ForgotForm onBack={() => setTab('login')} />
+      ) : (
+        <RegisterForm />
+      )}
       <LanguageSection />
+      <AudioSection />
     </>
   );
 }
@@ -83,13 +102,14 @@ function Profile({ account }: { account: Account }) {
       <section className="card profile-card">
         <div className="profile-cover" />
         <div className="profile-head">
-          <Avatar id={account.avatar} name={account.username} size={88} />
+          <Avatar id={account.avatar} name={account.username} size={88} frame={account.frame} />
           <h1 className="profile-name">
             {account.username}
             <button className="icon-btn" aria-label={t`Cambia nome utente`} onClick={() => setEditing(true)}>
               <Pencil size={16} />
             </button>
           </h1>
+          <PlayerTitle id={account.title} className="profile-title" />
           <p className="muted">
             {!stats
               ? '\u00a0'
@@ -115,6 +135,8 @@ function Profile({ account }: { account: Account }) {
         </div>
       </section>
 
+      {!account.emailVerified && <EmailNotice />}
+
       {favorite && (
         <section className="card profile-favorite">
           {favoriteUi ? <favoriteUi.icon size={28} /> : <Trophy size={28} />}
@@ -130,10 +152,21 @@ function Profile({ account }: { account: Account }) {
 
       <AvatarPicker username={account.username} current={account.avatar} progress={stats?.progress ?? null} />
 
+      <RewardPicker account={account} level={stats ? levelFor(stats.total.points) : null} />
+
       <LanguageSection />
+
+      <AudioSection />
+
+      <PushSection />
 
       <p className="hint profile-meta">
         {t`${ph({ email: account.email })} · su TRUESAVE dal ${ph({ date: formatDate(account.createdAt) })}`}
+        {account.emailVerified && (
+          <span className="email-verified" title={t`Email confermata`} aria-label={t`Email confermata`}>
+            <MailCheck size={14} />
+          </span>
+        )}
       </p>
       {editing && <RenameDialog current={account.username} onClose={() => setEditing(false)} />}
       <button className="btn danger" onClick={() => void logout()}>
@@ -234,7 +267,7 @@ function useSubmit(action: () => Promise<{ ok: true } | { ok: false; error: stri
   return { busy, error, submit };
 }
 
-function LoginForm() {
+function LoginForm({ onForgot }: { onForgot: () => void }) {
   const [name, setName] = useState('');
   const [password, setPassword] = useState('');
   const { busy, error, submit } = useSubmit(() => login(name, password));
@@ -267,13 +300,19 @@ function LoginForm() {
         value={password}
         onChange={(e) => setPassword(e.target.value)}
       />
+      <button type="button" className="link-btn" onClick={onForgot}>
+        {t`Password dimenticata?`}
+      </button>
       {error && <p className="error">{error}</p>}
       <button className="btn primary" disabled={busy || !name.trim() || !password}>
         {t`Accedi`}
       </button>
       {guestGames > 0 ? (
         <p className="notice">
-          {plural(guestGames, { one: `Hai giocato # partita come ospite su questo dispositivo: accedendo a un account esistente non verrà trasferita. Per tenerla, registrati.`, other: `Hai giocato # partite come ospite su questo dispositivo: accedendo a un account esistente non verranno trasferite. Per tenerle, registrati.` })}
+          {plural(guestGames, {
+            one: `Hai giocato # partita come ospite su questo dispositivo: accedendo a un account esistente non verrà trasferita. Per tenerla, registrati.`,
+            other: `Hai giocato # partite come ospite su questo dispositivo: accedendo a un account esistente non verranno trasferite. Per tenerle, registrati.`,
+          })}
         </p>
       ) : (
         <p className="muted">{t`I punti fatti come ospite su questo dispositivo restano all'ospite.`}</p>
@@ -313,5 +352,93 @@ function RegisterForm() {
       </button>
       <p className="muted">{t`I punti già fatti su questo dispositivo passano al tuo account.`}</p>
     </form>
+  );
+}
+
+/** Asks for an email with a link to choose a new password. */
+function ForgotForm({ onBack }: { onBack: () => void }) {
+  const [name, setName] = useState('');
+  const [busy, setBusy] = useState(false);
+  const [sent, setSent] = useState(false);
+  const [error, setError] = useState<string | null>(null);
+
+  async function submit(e: FormEvent) {
+    e.preventDefault();
+    setBusy(true);
+    setError(null);
+    const res = await forgotPassword(name.trim());
+    setBusy(false);
+    if (res.ok) setSent(true);
+    else setError(tError(res));
+  }
+
+  if (sent) {
+    return (
+      <section className="card stack">
+        <h2>{t`Controlla la tua email`}</h2>
+        <p>
+          {t`Se esiste un account con questo nome utente o email, ti abbiamo mandato un link per scegliere una nuova password. Vale 30 minuti: se non lo trovi, guarda anche nello spam.`}
+        </p>
+        <button className="btn" onClick={onBack}>
+          {t`Torna all'accesso`}
+        </button>
+      </section>
+    );
+  }
+
+  return (
+    <form className="card stack" onSubmit={submit}>
+      <h2>{t`Password dimenticata`}</h2>
+      <p className="muted">{t`Scrivi il tuo nome utente o l'email dell'account: ti mandiamo un link per scegliere una nuova password.`}</p>
+      <label htmlFor="forgot-login">{t`Nome utente o email`}</label>
+      <input
+        id="forgot-login"
+        autoComplete="username"
+        autoCapitalize="none"
+        autoFocus
+        value={name}
+        onChange={(e) => setName(e.target.value)}
+      />
+      {error && <p className="error">{error}</p>}
+      <div className="row">
+        <button type="button" className="btn grow" onClick={onBack}>
+          {t`Annulla`}
+        </button>
+        <button className="btn primary grow" disabled={busy || !name.trim()}>
+          {t`Invia il link`}
+        </button>
+      </div>
+    </form>
+  );
+}
+
+/** Reminder to confirm the email, with a button to send the link again. */
+function EmailNotice() {
+  const [state, setState] = useState<'idle' | 'busy' | 'sent'>('idle');
+  const [error, setError] = useState<string | null>(null);
+
+  async function resend() {
+    setState('busy');
+    setError(null);
+    const res = await resendConfirmation();
+    setState(res.ok ? 'sent' : 'idle');
+    if (!res.ok) setError(tError(res));
+  }
+
+  return (
+    <section className="notice stack email-notice">
+      <p className="with-icon">
+        <MailWarning size={18} /> <b>{t`Email da confermare`}</b>
+      </p>
+      <p>{t`Apri il link che ti abbiamo mandato alla registrazione: serve a essere sicuri di poter recuperare la password se la dimentichi.`}</p>
+      {state === 'sent' ? (
+        <p className="muted">{t`Ti abbiamo mandato un nuovo link: controlla anche nello spam.`}</p>
+      ) : (
+        <button className="btn small" disabled={state === 'busy'} onClick={() => void resend()}>
+          {t`Invia di nuovo il link`}
+        </button>
+      )}
+      {error && <p className="error">{error}</p>}
+    </section>
   );
 }

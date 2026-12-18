@@ -26,8 +26,8 @@ export function TrisRules() {
         <>
           <p>
             <Trans>
-              Si gioca in due su una griglia 3×3: uno ha la <b>croce</b>, l'altro il <b>cerchio</b>. Comincia la
-              croce, poi a turno ognuno mette il proprio segno in una casella libera.
+              Si gioca in due su una griglia 3×3: uno ha la <b>croce</b>, l'altro il <b>cerchio</b>. Comincia la croce,
+              poi a turno ognuno mette il proprio segno in una casella libera.
             </Trans>
           </p>
           <RulesExample caption={t`Un segno per turno, solo nelle caselle libere.`}>

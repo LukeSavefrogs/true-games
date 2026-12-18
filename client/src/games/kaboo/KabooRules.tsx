@@ -58,13 +58,16 @@ export function KabooRules() {
           </RulesExample>
           <p>
             <Trans>
-              Al tuo turno <b>peschi dal mazzo</b> o <b>prendi la carta in cima agli scarti</b>. Puoi tenerla al posto di
-              una tua carta (che va negli scarti) oppure, se l'hai pescata dal mazzo, scartarla subito e usarne il potere:
+              Al tuo turno <b>peschi dal mazzo</b> o <b>prendi la carta in cima agli scarti</b>. Puoi tenerla al posto
+              di una tua carta (che va negli scarti) oppure, se l'hai pescata dal mazzo, scartarla subito e usarne il
+              potere:
             </Trans>
           </p>
           <ul className="rules-tiles">
             <Power cards={[card(7, 0), card(8)]}>{t`7 o 8: guardi di nascosto una tua carta coperta.`}</Power>
-            <Power cards={[card(9, 1), card(10, 3)]}>{t`9 o 10: guardi di nascosto una carta coperta di un avversario.`}</Power>
+            <Power
+              cards={[card(9, 1), card(10, 3)]}
+            >{t`9 o 10: guardi di nascosto una carta coperta di un avversario.`}</Power>
             <Power cards={[card(11), card(12, 0)]}>
               {t`Jack o Donna: scambi di posto due carte coperte sul tavolo (tue o degli avversari), senza guardarle.`}
             </Power>
@@ -75,9 +78,9 @@ export function KabooRules() {
           <p>
             <Trans>
               <b>Scarto rapido:</b> quando qualcuno scarta, se ricordi di avere una carta uguale (es. un altro 4 o un
-              altro Jack) toccala subito, anche fuori turno: la scarti e resti con una carta in meno. Vale il più veloce,
-              finché il giocatore successivo non pesca. Se sbagli, la carta viene mostrata, torna al suo posto e peschi
-              una carta di penalità.
+              altro Jack) toccala subito, anche fuori turno: la scarti e resti con una carta in meno. Vale il più
+              veloce, finché il giocatore successivo non pesca. Se sbagli, la carta viene mostrata, torna al suo posto e
+              peschi una carta di penalità.
             </Trans>
           </p>
           <RulesExample className="kb-area" caption={t`Sul 4 scartato butti il tuo 4: una carta in meno!`}>
@@ -87,8 +90,9 @@ export function KabooRules() {
           </RulesExample>
           <p>
             <Trans>
-              Quando pensi di avere il totale più basso, al posto di pescare premi <b>«Kaboo!»</b>: le tue carte restano
-              bloccate (nessuno può scambiarle) e gli altri giocano un ultimo turno a testa. Poi si scoprono tutte le carte.
+              Quando pensi di avere il totale più basso, al posto di pescare premi <b>«Change!»</b>: le tue carte
+              restano bloccate (nessuno può scambiarle) e gli altri giocano un ultimo turno a testa. Poi si scoprono
+              tutte le carte.
             </Trans>
           </p>
           <p>{t`Prima della partita si sceglie la durata e se giocare senza limiti o a tempo (15 o 20 secondi per mossa: allo scadere il turno passa).`}</p>
@@ -109,8 +113,9 @@ export function KabooRules() {
           <p>{t`Jolly −1, Re rosso (cuori e quadri) 0, Asso 1, dal 2 al 10 il loro valore, Jack, Donna e Re nero (picche e fiori) 10.`}</p>
           <p>
             <Trans>
-              <b>Mano secca:</b> vince chi ha meno punti quando si scoprono le carte. <b>A punti (50 o 100):</b> si sommano i
-              punti di ogni mano; appena qualcuno arriva alla soglia la partita finisce e vince chi ha il totale più basso.
+              <b>Mano secca:</b> vince chi ha meno punti quando si scoprono le carte. <b>A punti (50 o 100):</b> si
+              sommano i punti di ogni mano; appena qualcuno arriva alla soglia la partita finisce e vince chi ha il
+              totale più basso.
             </Trans>
           </p>
         </>

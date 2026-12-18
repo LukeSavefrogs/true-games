@@ -1,5 +1,6 @@
 import { msg } from '../i18n';
 import type { GameResult, MoveCheck, PlayerId, TurnBasedGame } from '../game';
+import { randomItem } from '../random';
 
 export type Mark = 0 | 1;
 export type Cell = Mark | null;
@@ -16,9 +17,14 @@ export interface TrisMove {
 }
 
 const LINES = [
-  [0, 1, 2], [3, 4, 5], [6, 7, 8],
-  [0, 3, 6], [1, 4, 7], [2, 5, 8],
-  [0, 4, 8], [2, 4, 6],
+  [0, 1, 2],
+  [3, 4, 5],
+  [6, 7, 8],
+  [0, 3, 6],
+  [1, 4, 7],
+  [2, 5, 8],
+  [0, 4, 8],
+  [2, 4, 6],
 ];
 
 export function findWin(board: Cell[]): { mark: Mark; line: number[] } | null {
@@ -95,7 +101,7 @@ function negamax(board: Cell[], toMove: Mark, depth: number): number {
 /** Computer move. `mistakeRate` = probability of playing at random. */
 export function trisCpuMove(board: Cell[], me: Mark, mistakeRate = 0): number {
   const free = board.flatMap((c, i) => (c === null ? [i] : []));
-  if (Math.random() < mistakeRate) return free[Math.floor(Math.random() * free.length)];
+  if (Math.random() < mistakeRate) return randomItem(free);
   const work = board.slice();
   const scored = free.map((i) => {
     work[i] = me;
@@ -105,5 +111,5 @@ export function trisCpuMove(board: Cell[], me: Mark, mistakeRate = 0): number {
   });
   const best = Math.max(...scored.map((s) => s.score));
   const options = scored.filter((s) => s.score === best);
-  return options[Math.floor(Math.random() * options.length)].i;
+  return randomItem(options).i;
 }

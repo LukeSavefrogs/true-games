@@ -1,7 +1,7 @@
 import type { RoomView } from '@veroplay/shared';
 import { useEffect, useState } from 'react';
 import { tError } from '../i18n';
-import { request, socket } from './socket';
+import { connectOnce, request, socket } from './socket';
 import { useReactions } from './useReactions';
 
 /** Follows a room as a spectator (takes no seat). */
@@ -34,7 +34,7 @@ export function useSpectate(code: string) {
     socket.on('connect', watch);
     socket.on('disconnect', onDisconnect);
     if (socket.connected) watch();
-    else socket.connect();
+    else connectOnce();
 
     return () => {
       socket.off('room:update', onUpdate);
