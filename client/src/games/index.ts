@@ -38,11 +38,13 @@ import {
   Spade,
   Worm,
   type LucideIcon,
+  ToyBrick,
 } from 'lucide-react';
 import type { ComponentType } from 'react';
 import g2048Art from '../assets/games/2048.webp';
 import fifteenArt from '../assets/games/fifteen.webp';
 import blocksArt from '../assets/games/blocks.webp';
+import blockPuzzleArt from '../assets/games/blockpuzzle.webp';
 import airhockeyArt from '../assets/games/airhockey.webp';
 import battleshipArt from '../assets/games/battleship.webp';
 import briscolaArt from '../assets/games/briscola.webp';
@@ -79,6 +81,8 @@ const LocalFifteen = lazyGame(() => import('./fifteen/LocalFifteen').then((m) =>
 const RulesFifteen = lazyGame(() => import('./fifteen/RulesFifteen').then((m) => m.RulesFifteen));
 const BlocksLocal = lazyGame(() => import('./blocks/BlocksLocal').then((m) => m.BlocksLocal));
 const BlocksRules = lazyGame(() => import('./blocks/BlocksRules').then((m) => m.BlocksRules));
+const BlockPuzzleLocal = lazyGame(() => import('./blockpuzzle/BlockPuzzleLocal').then((m) => m.BlockPuzzleLocal));
+const BlockPuzzleRules = lazyGame(() => import('./blockpuzzle/BlockPuzzleRules').then((m) => m.BlockPuzzleRules));
 const LocalMole = lazyGame(() => import('./mole/LocalMole').then((m) => m.LocalMole));
 const MoleOnline = lazyGame(() => import('./mole/MoleOnline').then((m) => m.MoleOnline));
 const RulesMole = lazyGame(() => import('./mole/RulesMole').then((m) => m.RulesMole));
@@ -527,6 +531,18 @@ const games: Entry<GameUi>[] = [
     localModes: ['solo'],
     Local: BlocksLocal,
     Rules: BlocksRules,
+  },
+  {
+    id: 'blockpuzzle',
+    solo: true,
+    name: msg`Puzzle di blocchi`,
+    icon: ToyBrick,
+    art: blockPuzzleArt,
+    tagline: msg`Sistema i blocchi di legno, completa righe e colonne e batti il record.`,
+    players: msg`1 giocatore`,
+    localModes: ['solo'],
+    Local: BlockPuzzleLocal,
+    Rules: BlockPuzzleRules,
   },
   {
     id: 'mole',

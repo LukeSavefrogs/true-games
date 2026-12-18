@@ -19,7 +19,9 @@ function piece(...rows: string[]) {
     (p) =>
       p.h === rows.length &&
       p.w === rows[0].length &&
-      rows.every((row, y) => [...row].every((c, x) => (c === '#') === p.cells.some(([px, py]) => px === x && py === y))),
+      rows.every((row, y) =>
+        [...row].every((c, x) => (c === '#') === p.cells.some(([px, py]) => px === x && py === y)),
+      ),
   );
   if (i < 0) throw new Error(`no piece ${rows.join('/')}`);
   return i;
@@ -72,7 +74,17 @@ describe('Block Puzzle', () => {
 
   it('clears full rows and columns together', () => {
     const s = game(
-      ['########.', '........#', '........#', '........#', '........#', '........#', '........#', '........#', '........#'],
+      [
+        '########.',
+        '........#',
+        '........#',
+        '........#',
+        '........#',
+        '........#',
+        '........#',
+        '........#',
+        '........#',
+      ],
       [dot, dot, dot],
     );
     const move = blockPuzzlePlace(s, 0, 8, 0)!;

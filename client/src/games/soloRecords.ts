@@ -15,6 +15,7 @@ export const SOLO_LEVEL_NAMES: Record<SoloResultGameId, Record<string, MessageDe
   '2048': {},
   fifteen: {},
   blocks: { easy: msg`Facile`, medium: msg`Medio`, hard: msg`Difficile` },
+  blockpuzzle: { 8: msg`8×8`, 9: msg`9×9`, 10: msg`10×10` },
   mole: { lives: msg`Tre vite`, easy: msg`Facile`, medium: msg`Medio`, hard: msg`Difficile` },
 };
 
@@ -26,6 +27,7 @@ const SCORE_UNITS: Record<SoloResultGameId, ((n: number) => string) | null> = {
   '2048': null,
   fifteen: null,
   blocks: (n) => plural(n, { one: '# punto', other: '# punti' }),
+  blockpuzzle: (n) => plural(n, { one: '# punto', other: '# punti' }),
   mole: (n) => plural(n, { one: '# punto', other: '# punti' }),
 };
 

@@ -311,7 +311,8 @@ export function blockPuzzleCheck(raw: unknown): BlockPuzzleState | null {
   const size = s.size as BlockPuzzleSize;
   if (!Array.isArray(s.cells) || s.cells.length !== size * size || !s.cells.every((v) => v === 0 || v === 1))
     return null;
-  const isPiece = (p: unknown) => p === null || (Number.isInteger(p) && (p as number) >= 0 && (p as number) < SHAPES.length);
+  const isPiece = (p: unknown) =>
+    p === null || (Number.isInteger(p) && (p as number) >= 0 && (p as number) < SHAPES.length);
   if (!Array.isArray(s.tray) || s.tray.length !== BLOCK_PUZZLE_TRAY || !s.tray.every(isPiece)) return null;
   if (s.tray.every((p) => p === null)) return null;
   const count = (n: unknown) => Number.isInteger(n) && (n as number) >= 0;
