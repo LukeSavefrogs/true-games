@@ -24,9 +24,14 @@ describe('game search', () => {
     ['parchis', 'ludo'],
     ['uno', 'scartino'],
     ['tris', 'tris'],
+    ['tictactoe', 'tris'],
     ['sudocu', 'sudoku'],
   ])('finds only the right game for "%s"', (query, id) => {
     expect(search(query)).toEqual([id]);
+  });
+
+  it.each(['3 in fila', '3 in a row', '3 en raya'])('finds Tris for "%s"', (query) => {
+    expect(search(query)).toContain('tris');
   });
 
   it('finds nothing for an unknown name', () => {

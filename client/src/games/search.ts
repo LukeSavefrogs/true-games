@@ -9,7 +9,18 @@ type CatalogGameId = GameId | SoloGameId;
  * ones (except Canasta, often used for Burraco). Typos, accents and case don't need an entry.
  */
 export const SEARCH_ALIASES: Record<CatalogGameId, readonly string[]> = {
-  tris: ['Tic Tac Toe', 'Tres en raya', 'Filetto', 'Noughts and Crosses', 'Tre in fila', 'Three in a Row'],
+  tris: [
+    'Tic Tac Toe',
+    'Tictactoe',
+    '3 in fila',
+    '3 in a Row',
+    '3 en raya',
+    'Tres en raya',
+    'Filetto',
+    'Noughts and Crosses',
+    'Tre in fila',
+    'Three in a Row',
+  ],
   ludo: ["Non t'arrabbiare", 'Parchís'],
   rubamazzo: ['Rubamazzetto', 'Ruba mazzetto', 'Ruba mazzo'],
   scopa: [],
