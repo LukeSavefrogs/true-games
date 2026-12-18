@@ -134,6 +134,7 @@ Il formato si basa su [Keep a Changelog](https://keepachangelog.com/it-IT/1.1.0/
 - **Al meglio di 3**: in Briscola e Rubamazzo, prima della partita scegli una mano secca o una sfida vinta da chi vince per primo 2 mani (una mano pari non conta).
 - **Ludo**: il dado sta sotto il tabellone, a portata di pollice, e mostra chiaramente quando puoi toccarlo per tirare.
 - **Farkle**: si tira toccando i dadi, al posto di un pulsante a parte.
+- **Aggiornamenti**: una nuova versione aspetta, fino a 30 minuti, che in partita online ci siano pochi giocatori.
 
 ## [0.3.0] - 2026-12-15
 
@@ -155,8 +156,10 @@ Il formato si basa su [Keep a Changelog](https://keepachangelog.com/it-IT/1.1.0/
 
 ### Modificato
 
+- **Server**: usa molta meno memoria (circa 85 MB invece di 220 MB).
 - **Fine partita**: l'esito compare sopra il tavolo, senza scorrere, e si può rimpicciolire per guardare il tavolo.
 - **Amici**: ti vedono **In partita** anche contro il computer, da solo o sullo stesso dispositivo.
+- **Pubblicazione**: l'app si aggiorna solo quando esce una nuova release.
 - **Missioni giornaliere**: un gioco nuovo ci entra dal giorno dopo la sua uscita.
 - **Partite in singolo**: una partita di Sudoku o Solitario lasciata a metà finisce come persa quando ne inizi un'altra (dopo averlo chiesto), così conta subito per le missioni.
 - **Snake**: dopo 20 frutti il serpente attraversa i muri e riappare dal lato opposto; la cornice dell'arena diventa tratteggiata per segnalarlo.
@@ -200,6 +203,7 @@ Il formato si basa su [Keep a Changelog](https://keepachangelog.com/it-IT/1.1.0/
 - **Aggiornamenti**: una nuova versione dell'app si installa da sola fuori dalle partite, senza chiedere.
 - **Partite online**: uscire con il tasto indietro chiede prima una conferma.
 - **Scartino**: l'ultima carta deve essere un numero.
+- **Documentazione**: README e changelog anche in inglese e spagnolo.
 
 ### Corretto
 
