@@ -11,6 +11,7 @@ description: Use when writing or changing docs in this repo (README, docs/, CHAN
 - Say only what the reader needs to do the job. Leave out history, reasons already in the code and details a reader can find by opening the file.
 - Prefer short lists, steps and small tables to long paragraphs.
 - Address the reader as "you". One idea per sentence.
+- Never wrap lines by hand: the editor wraps them. Break a line only to start a new paragraph or list item and avoid a wall of text.
 - Name buttons and pages exactly as the app shows them, in bold (e.g. **Rematch**). Take the words from `client/src/i18n/locales/*.po`.
 
 ## Where files go
@@ -34,7 +35,7 @@ description: Use when writing or changing docs in this repo (README, docs/, CHAN
 `CHANGELOG.md`, `.it.md` and `.es.md` are shown to players in the app, under **What's new**.
 
 - Add entries under `[Unreleased]`, in the right section (`Added`, `Changed`, `Fixed`).
-- Each entry is `- **Topic**: what the player gets.`, on one line (never wrapped by hand), about 3 lines at most once the editor wraps it.
+- Each entry is `- **Topic**: what the player gets.`, on one line, about 3 lines at most once the editor wraps it.
 - Write for players: no code, no file names, no internal details.
 - Don't add a `Fixed` entry for a bug in something still under `[Unreleased]`: it never shipped.
 - Keep the same entries in the same order in all three files (a test checks it).
