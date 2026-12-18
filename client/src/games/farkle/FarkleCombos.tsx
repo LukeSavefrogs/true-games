@@ -15,7 +15,8 @@ export const COMBO_INFO: Record<FarkleCombo, { name: MessageDescriptor; example:
     one: { name: msg`Singolo 1`, example: [1], points: () => formatPoints(P.one) },
     five: { name: msg`Singolo 5`, example: [5], points: () => formatPoints(P.five) },
     three: {
-      name: msg`Tris`,
+      // The context keeps it apart from the game of the same name.
+      name: msg({ message: 'Tris', context: 'dice' }),
       example: [4, 4, 4],
       points: () => (
         <>

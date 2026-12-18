@@ -10,7 +10,8 @@ export const BOX_NAMES: Record<FiveDiceBox, MessageDescriptor> = {
   fours: msg`Quattro (4)`,
   fives: msg`Cinque (5)`,
   sixes: msg`Sei (6)`,
-  'three-kind': msg`Tris`,
+  // The context keeps it apart from the game of the same name.
+  'three-kind': msg({ message: 'Tris', context: 'dice' }),
   'four-kind': msg`Poker`,
   full: msg`Full (25)`,
   small: msg`Scala minima (30)`,
