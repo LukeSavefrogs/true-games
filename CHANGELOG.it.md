@@ -8,6 +8,10 @@ Il formato si basa su [Keep a Changelog](https://keepachangelog.com/it-IT/1.1.0/
 
 ## [Unreleased]
 
+### Corretto
+
+- **Pioggia di blocchi**: il risultato di fine partita ora compare al centro dello schermo, come negli altri giochi, e non sopra il tabellone.
+
 ## [0.9.0] - 2026-12-18
 
 ### Aggiunto

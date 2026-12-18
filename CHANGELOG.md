@@ -8,6 +8,10 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 
 ## [Unreleased]
 
+### Fixed
+
+- **Block Rain**: the end-of-game result now shows in the middle of the screen, like in the other games, instead of over the board.
+
 ## [0.9.0] - 2026-12-18
 
 ### Added
