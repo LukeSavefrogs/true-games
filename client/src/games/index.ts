@@ -403,7 +403,7 @@ const games: Entry<GameUi>[] = [
     icon: Flame,
     art: habaneroArt,
     tagline: msg`Gioca le carte, pesca e non restare col peperoncino in bocca.`,
-    players: msg`2–4 giocatori`,
+    players: msg`2–6 giocatori`,
     localModes: ['cpu'],
     Local: HabaneroLocal,
     Online: HabaneroOnline,

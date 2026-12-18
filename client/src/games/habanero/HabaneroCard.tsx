@@ -6,24 +6,30 @@ import {
   CookingPot,
   Eye,
   Flame,
+  FlameKindling,
   Hand,
   HandGrab,
   Milk,
   Shuffle,
+  Soup,
   Sparkles,
+  Sprout,
   Utensils,
   type LucideIcon,
 } from 'lucide-react';
 import type { CSSProperties } from 'react';
 import assaggia from '../../assets/habanero/assaggia.webp';
 import digiuno from '../../assets/habanero/digiuno.webp';
+import fiamma from '../../assets/habanero/fiamma.webp';
 import habanero from '../../assets/habanero/habanero.webp';
 import impiattamento from '../../assets/habanero/impiattamento.webp';
 import latte from '../../assets/habanero/latte.webp';
+import mano from '../../assets/habanero/mano.webp';
 import raschia from '../../assets/habanero/raschia.webp';
 import rimescola from '../../assets/habanero/rimescola.webp';
 import ruba from '../../assets/habanero/ruba.webp';
 import sbirciata from '../../assets/habanero/sbirciata.webp';
+import spicchio from '../../assets/habanero/spicchio.webp';
 import sputa from '../../assets/habanero/sputa.webp';
 import { tr } from '../../i18n';
 import './habanero.css';
@@ -38,7 +44,7 @@ interface CardInfo {
   color: string;
 }
 
-/** The ten cards, as in the concept art of the issue (colored border by type). */
+/** The cards, as in the concept art of the issue (colored border by type). */
 export const CARDS: Record<HabaneroKind, CardInfo> = {
   habanero: {
     name: msg`Habanero`,
@@ -102,6 +108,27 @@ export const CARDS: Record<HabaneroKind, CardInfo> = {
     art: ruba,
     icon: HandGrab,
     color: '#7470b3',
+  },
+  fiamma: {
+    name: msg`Fiamma Alta`,
+    text: msg`Fai pescare 2 carte a un giocatore a tua scelta.`,
+    art: fiamma,
+    icon: FlameKindling,
+    color: '#f0a020',
+  },
+  mano: {
+    name: msg`Mano in pentola`,
+    text: msg`Scegli un giocatore e dichiara una carta: se ce l’ha, la rubi.`,
+    art: mano,
+    icon: Soup,
+    color: '#a98bd6',
+  },
+  spicchio: {
+    name: msg`Spicchio d’Aglio`,
+    text: msg`Tutti gli avversari scartano una carta a loro scelta.`,
+    art: spicchio,
+    icon: Sprout,
+    color: '#7fb08f',
   },
   sputa: {
     name: msg`Sputa`,

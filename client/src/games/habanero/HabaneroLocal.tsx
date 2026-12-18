@@ -3,6 +3,7 @@ import { t, ph, msg } from '@lingui/core/macro';
 import {
   defaultOptions,
   habanero,
+  habaneroCpuDiscard,
   habaneroCpuMove,
   habaneroCpuSputa,
   habaneroWaitingFor,
@@ -34,7 +35,7 @@ const LEVELS: Record<HabaneroLevel, MessageDescriptor> = {
   difficile: msg`Difficile`,
 };
 
-/** Training against 1–3 computer players: no points awarded. */
+/** Training against 1–5 computer players: no points awarded. */
 export function HabaneroLocal(_: { mode: LocalMode }) {
   const [options, setOptions] = useSaved<GameOptions>('options', () => defaultOptions(HABANERO_OPTIONS));
   const [level, setLevel] = useSaved<HabaneroLevel>('level', 'medio');
@@ -56,7 +57,7 @@ export function HabaneroLocal(_: { mode: LocalMode }) {
           </div>
           <h3>{t`Quanti avversari?`}</h3>
           <div className="row">
-            {[1, 2, 3].map((n) => (
+            {[1, 2, 3, 4, 5].map((n) => (
               <button key={n} className="btn" style={{ minWidth: 48 }} onClick={() => setCount(n)}>
                 {n === 1 ? t`1 contro 1` : n}
               </button>
@@ -166,6 +167,25 @@ function HabaneroCpuGame({ ids, level, options }: GameProps) {
       // Just after a Sputa no answer is taken for a moment.
       const wait = Math.max(at[id], state.pending?.lockedUntil ?? 0) - Date.now();
       return [setTimeout(() => play(sputa ?? { type: 'pass' }, id), Math.max(0, wait))];
+    });
+    return () => timers.forEach(clearTimeout);
+  }, [state.seq, level]);
+
+  // Spicchio d'Aglio: every CPU throws a card away, each at its own time
+  // (fixed once, so another player's discard doesn't push it back).
+  const discards = useRef<Partial<Record<PlayerId, number>>>({});
+  useEffect(() => {
+    if (state.phase !== 'discard') {
+      discards.current = {};
+      return;
+    }
+    const at = discards.current;
+    const timers = state.discarding!.flatMap((i) => {
+      const id = state.players[i];
+      const move = isCpu(id) ? habaneroCpuDiscard(state, id, level) : null;
+      if (!move) return [];
+      at[id] ??= Date.now() + FLIGHT.durationMs + between(HABANERO.cpuPassMs);
+      return [setTimeout(() => play(move, id), Math.max(0, at[id] - Date.now()))];
     });
     return () => timers.forEach(clearTimeout);
   }, [state.seq, level]);

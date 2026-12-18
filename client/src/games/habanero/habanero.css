@@ -219,6 +219,12 @@
   font-weight: 700;
 }
 
+/* 5 or 6 players: two or three seats per row on a phone. */
+.hb-seats.many .hb-seat {
+  padding: 0.2rem 0.5rem;
+  font-size: 0.85rem;
+}
+
 /* Table */
 .hb-table {
   display: flex;
@@ -356,6 +362,9 @@ button.hb-pile:not(:disabled) {
   gap: 0.35rem;
 }
 .hb-notes {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
   min-height: 3.6em;
   text-align: center;
 }
@@ -393,6 +402,14 @@ button.hb-pile:not(:disabled) {
   flex-wrap: wrap;
   gap: 0.6rem;
   min-height: 3.4rem;
+}
+/* Draw, raise or Sputa: the three buttons on one line on a phone too. */
+.hb-bar.three {
+  gap: 0.4rem;
+}
+.hb-bar.three .btn {
+  padding: 0.6rem 0.55rem;
+  font-size: 0.9rem;
 }
 .hb-sheet {
   display: flex;
@@ -482,6 +499,54 @@ button.hb-pile:not(:disabled) {
 .btn.hb-victim {
   border-left: 6px solid var(--seat);
   padding-inline: 0.9rem;
+}
+
+/* Popup to choose an opponent and the card to ask for. */
+.hb-pick {
+  max-height: 100%;
+  overflow-y: auto;
+  padding: 1rem;
+}
+.hb-pick h3 {
+  margin: 0;
+  padding-inline: 2rem;
+  text-align: center;
+}
+.hb-pick-players {
+  display: grid;
+  gap: 0.5rem;
+  width: 100%;
+  min-width: 13rem;
+}
+.hb-pick-players .btn {
+  display: flex;
+  justify-content: space-between;
+  gap: 1rem;
+}
+.hb-pick-cards {
+  --hb-w: 74px;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.5rem;
+  max-width: 34rem;
+}
+.hb-pick-cards button {
+  display: inline-flex;
+  padding: 0;
+  border: none;
+  background: none;
+  border-radius: calc(var(--hb-w) * 0.08);
+  cursor: pointer;
+}
+.hb-pick-cards button:disabled {
+  opacity: 0.35;
+  cursor: not-allowed;
+}
+@media (hover: hover) {
+  .hb-pick-cards button:hover:not(:disabled) {
+    transform: translateY(-3px);
+  }
 }
 
 /* Hand: a row that scrolls sideways when it doesn't fit. */
@@ -668,6 +733,21 @@ button.hb-pile:not(:disabled) {
   box-shadow: 0 12px 40px rgb(45 40 67 / 0.35);
   animation: hb-reveal-in 0.3s ease-out;
   --hb-w: min(42vw, 170px);
+}
+.hb-reveal-cards {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.5rem;
+}
+.hb-reveal-cards > span {
+  display: inline-flex;
+}
+/* Several cards at once (Fiamma Alta): smaller, side by side. */
+.hb-reveal-cards.many {
+  --hb-w: min(26vw, 130px);
+  width: max-content;
+  max-width: 84vw;
 }
 .hb-reveal-label {
   font-size: 0.8rem;

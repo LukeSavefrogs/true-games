@@ -1472,6 +1472,16 @@ msgstr "Non c’è niente a cui rispondere"
 
 #. js-lingui-explicit-id
 #: ../shared/src/games/habanero.ts
+msgid "Non devi scartare nessuna carta"
+msgstr "Non devi scartare nessuna carta"
+
+#. js-lingui-explicit-id
+#: ../shared/src/games/habanero.ts
+msgid "Scegli un avversario ancora in gioco"
+msgstr "Scegli un avversario ancora in gioco"
+
+#. js-lingui-explicit-id
+#: ../shared/src/games/habanero.ts
 msgid "Aspetta che la carta giocata faccia effetto"
 msgstr "Aspetta che la carta giocata faccia effetto"
 
@@ -1484,6 +1494,11 @@ msgstr "Questa carta non si gioca così"
 #: ../shared/src/games/habanero.ts
 msgid "Scegli un avversario con delle carte"
 msgstr "Scegli un avversario con delle carte"
+
+#. js-lingui-explicit-id
+#: ../shared/src/games/habanero.ts
+msgid "Scegli la carta da dichiarare"
+msgstr "Scegli la carta da dichiarare"
 
 #. js-lingui-explicit-id
 #: ../shared/src/games/habanero.ts
@@ -2651,6 +2666,7 @@ msgstr "Si aggiornerà da sola quando esci dalla partita."
 #: src/games/burraco/BurracoTable.tsx
 #: src/games/domino/DominoTable.tsx
 #: src/games/fivedice/BoxHelp.tsx
+#: src/games/habanero/HabaneroPick.tsx
 #: src/games/habanero/HabaneroTable.tsx
 #: src/games/scopa/ScopaTable.tsx
 #: src/games/snake/SnakeCollection.tsx
@@ -5072,12 +5088,14 @@ msgid "{name} scarta {card} e prende il pozzetto"
 msgstr "{name} scarta {card} e prende il pozzetto"
 
 #: src/games/burraco/BurracoTable.tsx
+#: src/games/habanero/HabaneroTable.tsx
 #: src/games/kaboo/KabooTable.tsx
 #: src/games/scartino/ScartinoTable.tsx
 msgid "Tu scarti {card}"
 msgstr "Tu scarti {card}"
 
 #: src/games/burraco/BurracoTable.tsx
+#: src/games/habanero/HabaneroTable.tsx
 #: src/games/kaboo/KabooTable.tsx
 #: src/games/scartino/ScartinoTable.tsx
 msgid "{name} scarta {card}"
@@ -5298,6 +5316,7 @@ msgid "Cala"
 msgstr "Cala"
 
 #: src/games/burraco/BurracoTable.tsx
+#: src/games/habanero/HabaneroTable.tsx
 msgid "Scarta"
 msgstr "Scarta"
 
@@ -6328,6 +6347,7 @@ msgid "Per entrare in gioco servono almeno {entry} punti in un turno"
 msgstr "Per entrare in gioco servono almeno {entry} punti in un turno"
 
 #: src/games/farkle/FarkleTable.tsx
+#: src/games/habanero/HabaneroTable.tsx
 msgid "Rilancia"
 msgstr "Rilancia"
 
@@ -6781,6 +6801,30 @@ msgid "Prendi una carta a caso dalla mano di un avversario."
 msgstr "Prendi una carta a caso dalla mano di un avversario."
 
 #: src/games/habanero/HabaneroCard.tsx
+msgid "Fiamma Alta"
+msgstr "Fiamma Alta"
+
+#: src/games/habanero/HabaneroCard.tsx
+msgid "Fai pescare 2 carte a un giocatore a tua scelta."
+msgstr "Fai pescare 2 carte a un giocatore a tua scelta."
+
+#: src/games/habanero/HabaneroCard.tsx
+msgid "Mano in pentola"
+msgstr "Mano in pentola"
+
+#: src/games/habanero/HabaneroCard.tsx
+msgid "Scegli un giocatore e dichiara una carta: se ce l’ha, la rubi."
+msgstr "Scegli un giocatore e dichiara una carta: se ce l’ha, la rubi."
+
+#: src/games/habanero/HabaneroCard.tsx
+msgid "Spicchio d’Aglio"
+msgstr "Spicchio d’Aglio"
+
+#: src/games/habanero/HabaneroCard.tsx
+msgid "Tutti gli avversari scartano una carta a loro scelta."
+msgstr "Tutti gli avversari scartano una carta a loro scelta."
+
+#: src/games/habanero/HabaneroCard.tsx
 msgid "Sputa"
 msgstr "Sputa"
 
@@ -6797,13 +6841,33 @@ msgstr "Gioca le tue carte, poi pesca: chi pesca un Habanero senza un Bicchiere 
 msgid "Difficoltà: {level}"
 msgstr "Difficoltà: {level}"
 
+#: src/games/habanero/HabaneroPick.tsx
+msgid "Quale carta chiedi a {name}?"
+msgstr "Quale carta chiedi a {name}?"
+
+#: src/games/habanero/HabaneroPick.tsx
+msgid "Nessuno può avere un Habanero in mano"
+msgstr "Nessuno può avere un Habanero in mano"
+
+#: src/games/habanero/HabaneroPick.tsx
+msgid "Cambia avversario"
+msgstr "Cambia avversario"
+
+#: src/games/habanero/HabaneroPick.tsx
+msgid "Chi deve pescare {n} carte?"
+msgstr "Chi deve pescare {n} carte?"
+
+#: src/games/habanero/HabaneroPick.tsx
+msgid "A chi chiedi una carta?"
+msgstr "A chi chiedi una carta?"
+
 #: src/games/habanero/HabaneroRules.tsx
 msgid "Restare l’ultimo in gioco, senza mai pescare un Habanero quando non hai più latte per spegnerlo."
 msgstr "Restare l’ultimo in gioco, senza mai pescare un Habanero quando non hai più latte per spegnerlo."
 
 #: src/games/habanero/HabaneroRules.tsx
-msgid "Si gioca da 2 a 4. Ognuno riceve {hand} carte e un <0>Bicchiere di Latte</0>; nel mazzo si mescolano un altro Bicchiere di Latte e tanti<1> Habanero</1> quanti sono i giocatori meno uno."
-msgstr "Si gioca da 2 a 4. Ognuno riceve {hand} carte e un <0>Bicchiere di Latte</0>; nel mazzo si mescolano un altro Bicchiere di Latte e tanti<1> Habanero</1> quanti sono i giocatori meno uno."
+msgid "Si gioca da 2 a 6. Ognuno riceve {hand} carte e un <0>Bicchiere di Latte</0>; nel mazzo si mescolano un altro Bicchiere di Latte e tanti<1> Habanero</1> quanti sono i giocatori meno uno."
+msgstr "Si gioca da 2 a 6. Ognuno riceve {hand} carte e un <0>Bicchiere di Latte</0>; nel mazzo si mescolano un altro Bicchiere di Latte e tanti<1> Habanero</1> quanti sono i giocatori meno uno."
 
 #: src/games/habanero/HabaneroRules.tsx
 msgid "Al tuo turno puoi giocare <0>quante carte azione vuoi</0> (anche nessuna), poi chiudi il turno <1>pescando</1> la carta in cima al mazzo."
@@ -6830,6 +6894,22 @@ msgid "Si gioca anche fuori dal tuo turno, nei 3 secondi dopo la carta: se tutti
 msgstr "Si gioca anche fuori dal tuo turno, nei 3 secondi dopo la carta: se tutti gli altri la lasciano passare, fa effetto subito. Uno Sputa annulla anche un altro Sputa e fa ripartire i 3 secondi. Non ferma Habanero e Latte."
 
 #: src/games/habanero/HabaneroRules.tsx
+msgid "Da <0>{many} giocatori in su</0> il mazzo è più grande e ha anche tre carte nuove:"
+msgstr "Da <0>{many} giocatori in su</0> il mazzo è più grande e ha anche tre carte nuove:"
+
+#: src/games/habanero/HabaneroRules.tsx
+msgid "Chi la riceve può pescare, annullarla con uno Sputa o rilanciare con un’altra Fiamma Alta: sceglie un altro giocatore, che deve pescare 2 carte in più. Se il rilancio viene annullato, la fiamma torna a chi ha rilanciato."
+msgstr "Chi la riceve può pescare, annullarla con uno Sputa o rilanciare con un’altra Fiamma Alta: sceglie un altro giocatore, che deve pescare 2 carte in più. Se il rilancio viene annullato, la fiamma torna a chi ha rilanciato."
+
+#: src/games/habanero/HabaneroRules.tsx
+msgid "Se non ce l’ha, non succede nulla."
+msgstr "Se non ce l’ha, non succede nulla."
+
+#: src/games/habanero/HabaneroRules.tsx
+msgid "Le carte scartate non hanno effetto."
+msgstr "Le carte scartate non hanno effetto."
+
+#: src/games/habanero/HabaneroRules.tsx
 msgid "Ogni Habanero pescato senza latte elimina un giocatore: quando ne resta uno solo, ha vinto. Contare le carte giocate e sbirciare il mazzo al momento giusto fa la differenza!"
 msgstr "Ogni Habanero pescato senza latte elimina un giocatore: quando ne resta uno solo, ha vinto. Contare le carte giocate e sbirciare il mazzo al momento giusto fa la differenza!"
 
@@ -6852,6 +6932,42 @@ msgstr "Tu giochi {card} contro {target}"
 #: src/games/habanero/HabaneroTable.tsx
 msgid "{name} gioca {card} contro {target}"
 msgstr "{name} gioca {card} contro {target}"
+
+#: src/games/habanero/HabaneroTable.tsx
+msgid "{name} rilancia la Fiamma Alta contro di te: {n} carte"
+msgstr "{name} rilancia la Fiamma Alta contro di te: {n} carte"
+
+#: src/games/habanero/HabaneroTable.tsx
+msgid "Tu rilanci la Fiamma Alta contro {target}: {n} carte"
+msgstr "Tu rilanci la Fiamma Alta contro {target}: {n} carte"
+
+#: src/games/habanero/HabaneroTable.tsx
+msgid "{name} rilancia la Fiamma Alta contro {target}: {n} carte"
+msgstr "{name} rilancia la Fiamma Alta contro {target}: {n} carte"
+
+#: src/games/habanero/HabaneroTable.tsx
+msgid "Rubi {card} a {target}"
+msgstr "Rubi {card} a {target}"
+
+#: src/games/habanero/HabaneroTable.tsx
+msgid "{target} non ha {card}"
+msgstr "{target} non ha {card}"
+
+#: src/games/habanero/HabaneroTable.tsx
+msgid "{name} ti ruba {card}"
+msgstr "{name} ti ruba {card}"
+
+#: src/games/habanero/HabaneroTable.tsx
+msgid "Non hai {card}: non succede nulla"
+msgstr "Non hai {card}: non succede nulla"
+
+#: src/games/habanero/HabaneroTable.tsx
+msgid "{name} ruba {card} a {target}"
+msgstr "{name} ruba {card} a {target}"
+
+#: src/games/habanero/HabaneroTable.tsx
+msgid "Nessun avversario ha carte da scartare"
+msgstr "Nessun avversario ha carte da scartare"
 
 #: src/games/habanero/HabaneroTable.tsx
 msgid "Tu sputi: la carta è annullata!"
@@ -6914,14 +7030,6 @@ msgid "{name} riordina le prime carte del mazzo"
 msgstr "{name} riordina le prime carte del mazzo"
 
 #: src/games/habanero/HabaneroTable.tsx
-msgid "Rubi {card} a {target}"
-msgstr "Rubi {card} a {target}"
-
-#: src/games/habanero/HabaneroTable.tsx
-msgid "{name} ti ruba {card}"
-msgstr "{name} ti ruba {card}"
-
-#: src/games/habanero/HabaneroTable.tsx
 msgid "{name} ruba una carta a {target}"
 msgstr "{name} ruba una carta a {target}"
 
@@ -6950,12 +7058,16 @@ msgid "Peschi dal fondo: {card}"
 msgstr "Peschi dal fondo: {card}"
 
 #: src/games/habanero/HabaneroTable.tsx
+msgid "{name} pesca dal fondo del mazzo"
+msgstr "{name} pesca dal fondo del mazzo"
+
+#: src/games/habanero/HabaneroTable.tsx
 msgid "Peschi: {card}"
 msgstr "Peschi: {card}"
 
 #: src/games/habanero/HabaneroTable.tsx
-msgid "{name} pesca dal fondo del mazzo"
-msgstr "{name} pesca dal fondo del mazzo"
+msgid "{name} pesca {n} carte"
+msgstr "{name} pesca {n} carte"
 
 #: src/games/habanero/HabaneroTable.tsx
 #: src/games/scartino/ScartinoTable.tsx
@@ -7005,6 +7117,22 @@ msgstr "{name}: {card}. Non hai uno Sputa: lasciala passare"
 #: src/games/habanero/HabaneroTable.tsx
 msgid "{card} sta per fare effetto: aspetta {names}"
 msgstr "{card} sta per fare effetto: aspetta {names}"
+
+#: src/games/habanero/HabaneroTable.tsx
+msgid "Fiamma Alta! Devi pescare {n} carte, se non rispondi"
+msgstr "Fiamma Alta! Devi pescare {n} carte, se non rispondi"
+
+#: src/games/habanero/HabaneroTable.tsx
+msgid "Fiamma Alta: {name} deve pescare {n} carte o rispondere…"
+msgstr "Fiamma Alta: {name} deve pescare {n} carte o rispondere…"
+
+#: src/games/habanero/HabaneroTable.tsx
+msgid "Spicchio d’Aglio! Scegli una carta da scartare: non avrà effetto"
+msgstr "Spicchio d’Aglio! Scegli una carta da scartare: non avrà effetto"
+
+#: src/games/habanero/HabaneroTable.tsx
+msgid "Spicchio d’Aglio: devono ancora scartare {names}"
+msgstr "Spicchio d’Aglio: devono ancora scartare {names}"
 
 #: src/games/habanero/HabaneroTable.tsx
 msgid "Riordina le prime carte del mazzo: la prima a sinistra è quella in cima"
@@ -7123,6 +7251,14 @@ msgstr "Sputa!"
 #: src/games/habanero/HabaneroTable.tsx
 msgid "Lascia passare"
 msgstr "Lascia passare"
+
+#: src/games/habanero/HabaneroTable.tsx
+msgid "Pesca {n} carte"
+msgstr "Pesca {n} carte"
+
+#: src/games/habanero/HabaneroTable.tsx
+msgid "Rilancia (+{n})"
+msgstr "Rilancia (+{n})"
 
 #: src/games/habanero/HabaneroTable.tsx
 msgid "Pesca e chiudi il turno"
