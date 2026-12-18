@@ -177,7 +177,7 @@ export interface GameInvite {
 export const REINVITE_MS = 30 * 1000;
 
 /** Kinds of push notification a player can turn on or off. */
-export const PUSH_KINDS = ['invite', 'friend-request', 'friend-accepted'] as const;
+export const PUSH_KINDS = ['invite', 'friend-request', 'friend-accepted', 'new-game'] as const;
 export type PushKind = (typeof PUSH_KINDS)[number];
 
 /** A push notification, as the service worker shows it (texts already translated). */
