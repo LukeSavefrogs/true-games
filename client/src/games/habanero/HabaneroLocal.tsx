@@ -94,8 +94,6 @@ function HabaneroCpuGame({ ids, level, options }: GameProps) {
   const view = useMemo(() => habaneroView(state, 'tu'), [state]);
   const result = habanero.result(state);
   const current = habanero.currentPlayer(state);
-  /** Once you're out, the computers finish the game quickly. */
-  const fast = !state.alive[state.players.indexOf('tu')];
 
   const name = (id: PlayerId) => {
     if (id === 'tu') return t`Tu`;
@@ -127,7 +125,7 @@ function HabaneroCpuGame({ ids, level, options }: GameProps) {
   useEffect(() => {
     const at = habanero.deadline!(state);
     if (at === null) return;
-    const wait = fast && state.phase === 'pending' ? Math.min(HABANERO.cpuWhenOutMs, at - Date.now()) : at - Date.now();
+    const wait = at - Date.now();
     const timer = setTimeout(() => setState((s) => habanero.expire!(s, Math.max(Date.now(), at))), Math.max(0, wait));
     return () => clearTimeout(timer);
   }, [state]);
@@ -137,7 +135,7 @@ function HabaneroCpuGame({ ids, level, options }: GameProps) {
     if (!current || !isCpu(current)) return;
     const timer = setTimeout(
       () => play(habaneroCpuMove(state, current, level), current),
-      fast ? HABANERO.cpuWhenOutMs : FLIGHT.durationMs + varyCpuPause(CPU_THINK_MS),
+      FLIGHT.durationMs + varyCpuPause(CPU_THINK_MS),
     );
     return () => clearTimeout(timer);
   }, [state, current, level]);
@@ -160,7 +158,7 @@ function HabaneroCpuGame({ ids, level, options }: GameProps) {
       const range = sputa ? HABANERO.cpuSputaMs[level] : isCpu(id) ? HABANERO.cpuPassMs : null;
       // Just after a Sputa no answer is taken for a moment.
       const locked = Math.max(0, (state.pending?.lockedUntil ?? 0) - Date.now());
-      const wait = locked + (fast ? HABANERO.cpuWhenOutMs / 2 : range ? between(range) : HABANERO.autoPassMs);
+      const wait = locked + (range ? between(range) : HABANERO.autoPassMs);
       return [setTimeout(() => play(sputa ?? { type: 'pass' }, id), wait)];
     });
     return () => timers.forEach(clearTimeout);

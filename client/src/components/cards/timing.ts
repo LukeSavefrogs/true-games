@@ -106,8 +106,6 @@ export const KABOO = {
 export const HABANERO = {
   /** How long the «Habanero!» shout (a Habanero drawn) stays on screen. */
   shoutMs: 2200,
-  /** The CPUs' pace once you're out of the game, to see the end quickly. */
-  cpuWhenOutMs: 500,
   /** When a CPU answers a card with a Sputa, by level: a random time in this range. */
   cpuSputaMs: { facile: [1000, 1800], medio: [700, 1500], difficile: [400, 1100] },
   /** When a CPU lets a card pass: a random time in this range. */
