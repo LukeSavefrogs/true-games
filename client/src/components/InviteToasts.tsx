@@ -10,9 +10,8 @@ import { Avatar } from './Avatar';
 export function InviteToasts() {
   const { invites, declined, playing } = useFriends();
   const navigate = useNavigate();
-  if (invites.length === 0 && declined.length === 0) return null;
   return (
-    <div className="toasts" role="status" aria-live="polite">
+    <>
       {invites.map((invite) => {
         const game = tr(findGame(invite.gameId)?.name ?? invite.gameId);
         const name = invite.from.name;
@@ -60,6 +59,6 @@ export function InviteToasts() {
           </button>
         </div>
       )}
-    </div>
+    </>
   );
 }

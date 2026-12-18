@@ -2545,6 +2545,29 @@ msgstr "Musica di sottofondo"
 msgid "Volume: {label}"
 msgstr "Volume: {label}"
 
+#: src/components/AutoUpdate.tsx
+msgid "È pronta una nuova versione del sito"
+msgstr "È pronta una nuova versione del sito"
+
+#: src/components/AutoUpdate.tsx
+msgid "Si aggiornerà da sola quando esci dalla partita."
+msgstr "Si aggiornerà da sola quando esci dalla partita."
+
+#: src/components/AutoUpdate.tsx
+#: src/components/ChallengeDialog.tsx
+#: src/components/InviteToasts.tsx
+#: src/components/RoomInvites.tsx
+#: src/components/RulesButton.tsx
+#: src/components/cards/match.tsx
+#: src/games/2048/Tutorial2048.tsx
+#: src/games/burraco/BurracoTable.tsx
+#: src/games/domino/DominoTable.tsx
+#: src/games/fivedice/BoxHelp.tsx
+#: src/games/scopa/ScopaTable.tsx
+#: src/games/snake/SnakeCollection.tsx
+msgid "Chiudi"
+msgstr "Chiudi"
+
 #: src/components/Avatar.tsx
 msgid "Cornice {frame}"
 msgstr "Cornice {frame}"
@@ -2570,20 +2593,6 @@ msgstr "Iniziale"
 #: src/components/ChallengeDialog.tsx
 msgid "Sfida {name}"
 msgstr "Sfida {name}"
-
-#: src/components/ChallengeDialog.tsx
-#: src/components/InviteToasts.tsx
-#: src/components/RoomInvites.tsx
-#: src/components/RulesButton.tsx
-#: src/components/cards/match.tsx
-#: src/games/2048/Tutorial2048.tsx
-#: src/games/burraco/BurracoTable.tsx
-#: src/games/domino/DominoTable.tsx
-#: src/games/fivedice/BoxHelp.tsx
-#: src/games/scopa/ScopaTable.tsx
-#: src/games/snake/SnakeCollection.tsx
-msgid "Chiudi"
-msgstr "Chiudi"
 
 #: src/components/ChallengeDialog.tsx
 msgid "Scegli il gioco: creiamo la stanza e {name} riceve l'invito."

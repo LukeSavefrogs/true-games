@@ -54,10 +54,11 @@ Su GitHub la CI esegue typecheck, lint, test, build e test end-to-end a ogni pul
 | --- | --- | --- |
 | `VITE_TURN_GAP_MS` | Pausa nei giochi di carte prima che il giocatore successivo possa muovere | `500` |
 | `VITE_TURN_REMINDER_MS` | Quanto può restare fermo un giocatore prima che compaia "Tocca a te", in tutti i giochi (se assente: 10 s, 30 s nei giochi lenti) | nessuno |
+| `VITE_CPU_PAUSE_LONGER_PERCENT` | Di quanto, in percentuale, una pausa del computer può essere più lunga (a caso) | `20` |
 
 Si leggono quando si costruisce il client, es. `VITE_TURN_GAP_MS=3000 docker compose up`. In produzione si passano a `docker build --build-arg` (su Render, come variabili del servizio).
 
-Tutti gli altri tempi dei giochi di carte (voli delle carte, pause del computer, evidenziazioni) sono in `client/src/components/cards/timing.ts`.
+Tutti gli altri tempi dei giochi di carte (voli delle carte, evidenziazioni) sono in `client/src/components/cards/timing.ts`, e le pause del computer di tutti i giochi in `client/src/games/cpuTiming.ts`.
 
 ## Passi successivi
 

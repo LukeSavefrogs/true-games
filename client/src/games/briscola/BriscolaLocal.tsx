@@ -13,6 +13,7 @@ import {
 import { Hand } from 'lucide-react';
 import { useEffect, useState } from 'react';
 import type { LocalMode } from '..';
+import { CPU_THINK_MS, varyCpuPause } from '../cpuTiming';
 import { SaveScope, useSaved } from '../saveLocal';
 import { useMarathon } from '../../marathon/context';
 import { SetupButton } from '../../marathon/SetupButton';
@@ -21,7 +22,7 @@ import { GameOptionsForm } from '../../components/GameOptionsForm';
 import { listNames } from '../../i18n';
 import { matchKey, useHandSummary } from '../../components/cards/match';
 import { BriscolaMatchDialog, BriscolaTable } from './BriscolaTable';
-import { BRISCOLA, CPU_DELAY_MS, CPU_THINK_MS } from '../../components/cards/timing';
+import { BRISCOLA, FLIGHT } from '../../components/cards/timing';
 
 export function BriscolaLocal({ mode }: { mode: LocalMode }) {
   const vsCpu = mode === 'cpu';
@@ -105,8 +106,11 @@ function BriscolaLocalGame({ ids, vsCpu, options, onChange }: GameProps) {
   useEffect(() => {
     if (!vsCpu || !current || !isCpu(current) || summary.open) return;
     // After a trick, wait for the table to be collected and the drawn cards to land.
-    const delay = state.table.length === 0 && state.tricks > 0 ? BRISCOLA.drawLandMs + CPU_THINK_MS : CPU_DELAY_MS;
-    const timer = setTimeout(() => play(briscolaCpuMove(briscolaView(state, current)), current), delay);
+    const landed = state.table.length === 0 && state.tricks > 0 ? BRISCOLA.drawLandMs : FLIGHT.durationMs;
+    const timer = setTimeout(
+      () => play(briscolaCpuMove(briscolaView(state, current)), current),
+      landed + varyCpuPause(CPU_THINK_MS),
+    );
     return () => clearTimeout(timer);
   }, [state, current, vsCpu, summary.open]);
 
