@@ -34,7 +34,7 @@ Regola effetti sonori e musica, ognuno con il suo volume, nel profilo, in **Audi
 
 ## Installare l'app
 
-La pagina iniziale propone di installare l'app. Su iPhone e iPad spiega come farlo dal menu Condividi. L'app installata si aggiorna da sola, mai durante una partita.
+La pagina iniziale propone di installare l'app. Su iPhone e iPad spiega come farlo dal menu Condividi. L'app installata si aggiorna da sola, mai durante una partita: se arriva una nuova versione mentre giochi, un avviso ti dice che si aggiornerà quando esci dalla partita.
 
 ## Novità
 

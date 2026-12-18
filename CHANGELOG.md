@@ -11,8 +11,9 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Fixed
 
-- **Updates**: reloading the page now loads the new version of the site
-  after an update, instead of keeping the old one.
+- **Updates**: outside a game, reloading the page now loads the new
+  version of the site instead of keeping the old one. During a game, a
+  notice says it will update when you leave the game.
 
 ## [0.8.1] - 2026-12-18
 

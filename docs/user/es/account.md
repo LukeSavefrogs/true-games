@@ -34,7 +34,7 @@ Ajusta efectos de sonido y música, cada uno con su volumen, en el perfil, en **
 
 ## Instalar la app
 
-La página de inicio ofrece instalar la app. En iPhone y iPad explica cómo hacerlo desde el menú Compartir. La app instalada se actualiza sola, nunca durante una partida.
+La página de inicio ofrece instalar la app. En iPhone y iPad explica cómo hacerlo desde el menú Compartir. La app instalada se actualiza sola, nunca durante una partida: si llega una versión nueva mientras juegas, un aviso te dice que se actualizará cuando salgas de la partida.
 
 ## Novedades
 

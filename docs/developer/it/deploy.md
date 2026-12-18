@@ -78,4 +78,4 @@ Senza, il workflow cancella solo i deployment. Il token scade: rinnovalo quando 
 
 ## Aggiornamenti dell'app
 
-L'app installata cerca una nuova versione ogni ora e quando torna sullo schermo. Si aggiorna da sola, ma mai durante una partita o mentre il giocatore scrive. Una nuova versione trovata appena la pagina si apre viene installata subito, quindi basta ricaricare per averla.
+L'app installata cerca una nuova versione ogni ora e quando torna sullo schermo. Si aggiorna da sola, ma mai durante una partita o mentre il giocatore scrive. Fuori dalle partite, una nuova versione trovata appena la pagina si apre viene installata subito, quindi di solito basta ricaricare per averla. Durante una partita, un avviso dice al giocatore che si aggiornerà quando esce.
