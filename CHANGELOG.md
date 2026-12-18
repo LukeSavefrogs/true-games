@@ -134,7 +134,6 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 - **Best of 3**: in Briscola and Rubamazzo, before the game choose a single hand or a match won by the first to win 2 hands (a tied hand doesn't count).
 - **Ludo**: the die sits below the board, within thumb reach, and shows clearly when you can tap it to roll.
 - **Farkle**: the dice are tapped to roll, instead of a separate button.
-- **Updates**: a new version waits, up to 30 minutes, until few players are in an online game.
 
 ## [0.3.0] - 2026-12-15
 
@@ -156,10 +155,8 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 
 ### Changed
 
-- **Server**: uses much less memory (about 85 MB instead of 220 MB).
 - **End of game**: the result shows over the table, without scrolling, and can be shrunk to look at the board.
 - **Friends**: they see you **In a game** also against the computer, alone or on one device.
-- **Deploys**: the app is updated only when a new release is published.
 - **Daily missions**: a new game enters them from the day after it goes live.
 - **Solo games**: a Sudoku or Solitaire game left halfway ends as lost when you start another game (after asking), so it counts for missions right away.
 - **Snake**: after 20 fruits the snake goes through the walls and comes out on the other side; the arena's frame turns dashed to show it.
@@ -203,7 +200,6 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 - **Updates**: a new version of the app installs by itself outside games, without asking.
 - **Online games**: leaving with the back button asks for confirmation first.
 - **Scartino**: the last card must be a number.
-- **Docs**: README and changelog also in English and Spanish.
 
 ### Fixed
 
