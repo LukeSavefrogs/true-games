@@ -3627,6 +3627,21 @@ msgid "{n, plural, one {fai # punto in una partita} other {fai # punti in una pa
 msgstr "{n, plural, one {fai # punto in una partita} other {fai # punti in una partita}}"
 
 #: src/components/missionRules.ts
+#: src/games/soloRecords.ts
+msgid "8×8"
+msgstr "8×8"
+
+#: src/components/missionRules.ts
+#: src/games/soloRecords.ts
+msgid "9×9"
+msgstr "9×9"
+
+#: src/components/missionRules.ts
+#: src/games/soloRecords.ts
+msgid "10×10"
+msgstr "10×10"
+
+#: src/components/missionRules.ts
 #: src/games/mole/LocalMole.tsx
 #: src/games/soloRecords.ts
 msgid "Tre vite"
@@ -3742,6 +3757,7 @@ msgid "Punteggio"
 msgstr "Punteggio"
 
 #: src/games/2048/Local2048.tsx
+#: src/games/blockpuzzle/BlockPuzzleLocal.tsx
 #: src/games/blocks/BlocksLocal.tsx
 #: src/games/mole/LocalMole.tsx
 #: src/games/snake/SnakeLocal.tsx
@@ -3761,6 +3777,7 @@ msgid "Hai creato la tessera {G2048_GOAL}: hai vinto! Puoi continuare a giocare 
 msgstr "Hai creato la tessera {G2048_GOAL}: hai vinto! Puoi continuare a giocare per battere il record."
 
 #: src/games/2048/Local2048.tsx
+#: src/games/blockpuzzle/BlockPuzzleLocal.tsx
 #: src/games/blocks/BlocksLocal.tsx
 #: src/games/fifteen/LocalFifteen.tsx
 #: src/games/solitaire/SolitaireSolo.tsx
@@ -3769,6 +3786,7 @@ msgid "Nuova partita"
 msgstr "Nuova partita"
 
 #: src/games/2048/Local2048.tsx
+#: src/games/blockpuzzle/BlockPuzzleLocal.tsx
 #: src/games/blocks/BlocksLocal.tsx
 #: src/games/fifteen/LocalFifteen.tsx
 #: src/games/mole/LocalMole.tsx
@@ -3812,6 +3830,7 @@ msgid "1 giocatore · Punti solo con le missioni"
 msgstr "1 giocatore · Punti solo con le missioni"
 
 #: src/games/2048/Local2048.tsx
+#: src/games/blockpuzzle/BlockPuzzleLocal.tsx
 #: src/games/fifteen/LocalFifteen.tsx
 msgid "Iniziare una nuova partita?"
 msgstr "Iniziare una nuova partita?"
@@ -3942,6 +3961,7 @@ msgstr "Difficoltà"
 
 #: src/games/airhockey/AirHockeyLocal.tsx
 #: src/games/battleship/BattleshipLocal.tsx
+#: src/games/blockpuzzle/BlockPuzzleLocal.tsx
 #: src/games/blocks/BlocksLocal.tsx
 #: src/games/burraco/BurracoLocal.tsx
 #: src/games/chess/ChessLocal.tsx
@@ -4310,12 +4330,145 @@ msgstr "{name}: {state}"
 msgid "Navi rimaste: {n}"
 msgstr "Navi rimaste: {n}"
 
+#: src/games/blockpuzzle/BlockPuzzleLocal.tsx
 #: src/games/blocks/BlocksLocal.tsx
 #: src/games/mole/LocalMole.tsx
 #: src/games/snake/SnakeLocal.tsx
 #: src/games/sudoku/SudokuLocal.tsx
 msgid "Partita in solitaria"
 msgstr "Partita in solitaria"
+
+#: src/games/blockpuzzle/BlockPuzzleLocal.tsx
+msgid "Griglia"
+msgstr "Griglia"
+
+#: src/games/blockpuzzle/BlockPuzzleLocal.tsx
+msgid "Si eliminano le righe, le colonne e i riquadri 3×3 pieni."
+msgstr "Si eliminano le righe, le colonne e i riquadri 3×3 pieni."
+
+#: src/games/blockpuzzle/BlockPuzzleLocal.tsx
+msgid "Si eliminano le righe e le colonne piene."
+msgstr "Si eliminano le righe e le colonne piene."
+
+#: src/games/blockpuzzle/BlockPuzzleLocal.tsx
+#: src/games/blocks/BlocksLocal.tsx
+#: src/games/kaboo/KabooTable.tsx
+#: src/games/mole/LocalMole.tsx
+#: src/pages/LeaderboardPage.tsx
+msgid "Punti"
+msgstr "Punti"
+
+#. placeholder {0}: formatScore(state.score)
+#: src/games/blockpuzzle/BlockPuzzleLocal.tsx
+msgid "Griglia {size}×{size}: {0} punti"
+msgstr "Griglia {size}×{size}: {0} punti"
+
+#. placeholder {0}: gain.lines
+#: src/games/blockpuzzle/BlockPuzzleLocal.tsx
+msgid "Combo ×{0}"
+msgstr "Combo ×{0}"
+
+#. placeholder {0}: gain.streak
+#: src/games/blockpuzzle/BlockPuzzleLocal.tsx
+msgid "Serie {0}"
+msgstr "Serie {0}"
+
+#: src/games/blockpuzzle/BlockPuzzleLocal.tsx
+msgid "Ottimo!"
+msgstr "Ottimo!"
+
+#: src/games/blockpuzzle/BlockPuzzleLocal.tsx
+msgid "Pezzi da piazzare"
+msgstr "Pezzi da piazzare"
+
+#. placeholder {0}: BLOCK_PUZZLE_PIECES[piece].cells.length
+#: src/games/blockpuzzle/BlockPuzzleLocal.tsx
+msgid "{0, plural, one {Pezzo da # blocco} other {Pezzo da # blocchi}}"
+msgstr "{0, plural, one {Pezzo da # blocco} other {Pezzo da # blocchi}}"
+
+#: src/games/blockpuzzle/BlockPuzzleLocal.tsx
+msgid "Trascina un pezzo sulla griglia, oppure toccalo e poi tocca dove metterlo. Completa righe e colonne per eliminarle!"
+msgstr "Trascina un pezzo sulla griglia, oppure toccalo e poi tocca dove metterlo. Completa righe e colonne per eliminarle!"
+
+#: src/games/blockpuzzle/BlockPuzzleLocal.tsx
+msgid "Non c'è più spazio"
+msgstr "Non c'è più spazio"
+
+#. placeholder {0}: p.score
+#. placeholder {0}: state.score
+#. placeholder {0}: v.scores[keys[0]]
+#: src/games/blockpuzzle/BlockPuzzleLocal.tsx
+#: src/games/blocks/BlocksLocal.tsx
+#: src/games/burraco/BurracoTable.tsx
+#: src/games/solitaire/SolitaireTable.tsx
+msgid "{0, plural, one {# punto} other {# punti}}"
+msgstr "{0, plural, one {# punto} other {# punti}}"
+
+#. placeholder {0}: state.lines
+#: src/games/blockpuzzle/BlockPuzzleLocal.tsx
+msgid "{0, plural, one {# eliminazione} other {# eliminazioni}}"
+msgstr "{0, plural, one {# eliminazione} other {# eliminazioni}}"
+
+#: src/games/blockpuzzle/BlockPuzzleLocal.tsx
+msgid "Cambia griglia"
+msgstr "Cambia griglia"
+
+#. placeholder {0}: formatScore(state.score)
+#: src/games/blockpuzzle/BlockPuzzleLocal.tsx
+msgid "La partita in corso finisce e conta per le missioni con i punti che hai fatto ({0})."
+msgstr "La partita in corso finisce e conta per le missioni con i punti che hai fatto ({0})."
+
+#: src/games/blockpuzzle/BlockPuzzleRules.tsx
+msgid "Sistemare i blocchi di legno sulla griglia per completare righe e colonne, che così si liberano e danno punti. Fai più punti che puoi prima che finisca lo spazio."
+msgstr "Sistemare i blocchi di legno sulla griglia per completare righe e colonne, che così si liberano e danno punti. Fai più punti che puoi prima che finisca lo spazio."
+
+#: src/games/blockpuzzle/BlockPuzzleRules.tsx
+msgid "Sotto la griglia ci sono <0>tre pezzi</0>. Puoi metterli dove vuoi e nell'ordine che vuoi, ma <1>non si possono ruotare</1>. Quando li hai sistemati tutti e tre ne arrivano altri tre."
+msgstr "Sotto la griglia ci sono <0>tre pezzi</0>. Puoi metterli dove vuoi e nell'ordine che vuoi, ma <1>non si possono ruotare</1>. Quando li hai sistemati tutti e tre ne arrivano altri tre."
+
+#: src/games/blockpuzzle/BlockPuzzleRules.tsx
+msgid "<0>Trascina</0> un pezzo sulla griglia e lascialo dove vuoi metterlo."
+msgstr "<0>Trascina</0> un pezzo sulla griglia e lascialo dove vuoi metterlo."
+
+#: src/games/blockpuzzle/BlockPuzzleRules.tsx
+msgid "Oppure <0>tocca</0> un pezzo (si illumina) e poi tocca la casella dove vuoi il suo centro."
+msgstr "Oppure <0>tocca</0> un pezzo (si illumina) e poi tocca la casella dove vuoi il suo centro."
+
+#: src/games/blockpuzzle/BlockPuzzleRules.tsx
+msgid "Mentre scegli il posto, la griglia mostra dove andrà il pezzo e fa brillare le righe e le colonne che si libereranno."
+msgstr "Mentre scegli il posto, la griglia mostra dove andrà il pezzo e fa brillare le righe e le colonne che si libereranno."
+
+#: src/games/blockpuzzle/BlockPuzzleRules.tsx
+msgid "Una riga piena si libera."
+msgstr "Una riga piena si libera."
+
+#: src/games/blockpuzzle/BlockPuzzleRules.tsx
+msgid "Prima di iniziare scegli la griglia: <0>8×8</0>, <1>9×9</1> o <2>10×10</2>. Sulla 9×9 si liberano anche i <3>riquadri 3×3</3> pieni, segnati da linee più scure."
+msgstr "Prima di iniziare scegli la griglia: <0>8×8</0>, <1>9×9</1> o <2>10×10</2>. Sulla 9×9 si liberano anche i <3>riquadri 3×3</3> pieni, segnati da linee più scure."
+
+#: src/games/blockpuzzle/BlockPuzzleRules.tsx
+msgid "Puoi lasciare la partita e riprenderla più tardi da dove eri rimasto."
+msgstr "Puoi lasciare la partita e riprenderla più tardi da dove eri rimasto."
+
+#: src/games/blockpuzzle/BlockPuzzleRules.tsx
+msgid "La partita finisce quando nessuno dei pezzi rimasti entra più nella griglia: i pezzi che non entrano diventano più chiari."
+msgstr "La partita finisce quando nessuno dei pezzi rimasti entra più nella griglia: i pezzi che non entrano diventano più chiari."
+
+#: src/games/blockpuzzle/BlockPuzzleRules.tsx
+msgid "Ogni blocco che metti: {BLOCK_PUZZLE_PLACE_POINTS} punto."
+msgstr "Ogni blocco che metti: {BLOCK_PUZZLE_PLACE_POINTS} punto."
+
+#: src/games/blockpuzzle/BlockPuzzleRules.tsx
+msgid "Righe, colonne e riquadri liberati con una sola mossa: 1 vale {one}, 2 insieme {two}, 3 insieme {three}, e così via."
+msgstr "Righe, colonne e riquadri liberati con una sola mossa: 1 vale {one}, 2 insieme {two}, 3 insieme {three}, e così via."
+
+#: src/games/blockpuzzle/BlockPuzzleRules.tsx
+msgid "Serie: se liberi qualcosa per più mosse di fila, ogni riga vale {BLOCK_PUZZLE_STREAK_POINTS} punti in più per ogni mossa della serie dopo la prima (fino a {BLOCK_PUZZLE_MAX_STREAK} mosse). Una mossa che non libera niente ferma la serie."
+msgstr "Serie: se liberi qualcosa per più mosse di fila, ogni riga vale {BLOCK_PUZZLE_STREAK_POINTS} punti in più per ogni mossa della serie dopo la prima (fino a {BLOCK_PUZZLE_MAX_STREAK} mosse). Una mossa che non libera niente ferma la serie."
+
+#: src/games/blockpuzzle/BlockPuzzleRules.tsx
+msgid "Il punteggio più alto resta salvato come <0>record</0>, uno per ogni griglia. Nella pagina Classifica, sotto Record, puoi confrontarlo con quello degli altri giocatori. Le partite non danno punti in classifica, ma fanno avanzare le missioni in singolo del profilo, che danno punti extra."
+msgstr "Il punteggio più alto resta salvato come <0>record</0>, uno per ogni griglia. Nella pagina Classifica, sotto Record, puoi confrontarlo con quello degli altri giocatori. Le partite non danno punti in classifica, ma fanno avanzare le missioni in singolo del profilo, che danno punti extra."
 
 #. placeholder {0}: BLOCKS_START_LEVEL[level]
 #: src/games/blocks/BlocksLocal.tsx
@@ -4336,13 +4489,6 @@ msgstr "Swipe"
 #: src/games/snake/SnakeLocal.tsx
 msgid "Tasti"
 msgstr "Tasti"
-
-#: src/games/blocks/BlocksLocal.tsx
-#: src/games/kaboo/KabooTable.tsx
-#: src/games/mole/LocalMole.tsx
-#: src/pages/LeaderboardPage.tsx
-msgid "Punti"
-msgstr "Punti"
 
 #: src/games/blocks/BlocksLocal.tsx
 msgid "Livello"
@@ -4409,15 +4555,6 @@ msgstr "Frecce per spostare e ruotare, barra spaziatrice per far cadere, P per l
 #: src/games/sudoku/SudokuLocal.tsx
 msgid "Partita finita"
 msgstr "Partita finita"
-
-#. placeholder {0}: p.score
-#. placeholder {0}: state.score
-#. placeholder {0}: v.scores[keys[0]]
-#: src/games/blocks/BlocksLocal.tsx
-#: src/games/burraco/BurracoTable.tsx
-#: src/games/solitaire/SolitaireTable.tsx
-msgid "{0, plural, one {# punto} other {# punti}}"
-msgstr "{0, plural, one {# punto} other {# punti}}"
 
 #. placeholder {0}: state.lines
 #: src/games/blocks/BlocksLocal.tsx
@@ -7465,6 +7602,15 @@ msgstr "Pioggia di blocchi"
 #: src/games/index.ts
 msgid "Incastra i blocchi che cadono, completa le righe e batti il record."
 msgstr "Incastra i blocchi che cadono, completa le righe e batti il record."
+
+#: src/games/index.ts
+#: src/games/suspended.ts
+msgid "Puzzle di blocchi"
+msgstr "Puzzle di blocchi"
+
+#: src/games/index.ts
+msgid "Sistema i blocchi di legno, completa righe e colonne e batti il record."
+msgstr "Sistema i blocchi di legno, completa righe e colonne e batti il record."
 
 #: src/games/index.ts
 msgid "Acchiappa la talpa"
