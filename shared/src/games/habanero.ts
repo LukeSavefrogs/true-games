@@ -20,12 +20,32 @@ export type HabaneroKind =
   | 'raschia'
   | 'rimescola'
   | 'ruba'
+  | 'fiamma'
+  | 'mano'
+  | 'spicchio'
   | 'sputa';
 
 export interface HabaneroCard {
   id: number;
   kind: HabaneroKind;
 }
+
+/** Every kind of card, in the order of the rules. */
+export const HABANERO_KINDS: readonly HabaneroKind[] = [
+  'habanero',
+  'latte',
+  'digiuno',
+  'assaggia',
+  'sbirciata',
+  'impiattamento',
+  'raschia',
+  'rimescola',
+  'ruba',
+  'fiamma',
+  'mano',
+  'spicchio',
+  'sputa',
+];
 
 /** Cards that can be played on your turn (Sputa only answers another card). */
 export const HABANERO_ACTIONS = [
@@ -36,28 +56,42 @@ export const HABANERO_ACTIONS = [
   'raschia',
   'rimescola',
   'ruba',
+  'fiamma',
+  'mano',
+  'spicchio',
 ] as const;
 export type HabaneroAction = (typeof HABANERO_ACTIONS)[number];
 export const isHabaneroAction = (kind: HabaneroKind): kind is HabaneroAction =>
   (HABANERO_ACTIONS as readonly string[]).includes(kind);
 
-/** How many of each common card are in the deck. */
-export const HABANERO_COUNTS: Record<HabaneroAction | 'sputa', number> = {
-  digiuno: 4,
-  assaggia: 4,
-  sbirciata: 5,
-  impiattamento: 3,
-  raschia: 4,
-  rimescola: 4,
-  ruba: 4,
-  sputa: 5,
-};
+/** From this many players on, the deck has the new cards and grows with the table. */
+export const HABANERO_BIG_TABLE = 4;
+
+/** How many of each common card are in the deck with `players` players. */
+export function habaneroCounts(players: number): Record<HabaneroAction | 'sputa', number> {
+  const big = players >= HABANERO_BIG_TABLE;
+  return {
+    digiuno: big ? players : 4,
+    assaggia: big ? players : 4,
+    sbirciata: 5,
+    impiattamento: big ? players : 3,
+    raschia: big ? players : 4,
+    rimescola: big ? players : 4,
+    ruba: 4,
+    fiamma: big ? players : 0,
+    mano: big ? players : 0,
+    spicchio: big ? players : 0,
+    sputa: big ? players : 5,
+  };
+}
 /** Common cards dealt to each player, besides a Glass of Milk. */
 export const HABANERO_HAND = 4;
 /** Glasses of Milk shuffled into the deck, besides the one in each hand. */
 export const HABANERO_SPARE_MILK = 1;
 /** Cards seen by Sbirciata and Impiattamento. */
 export const HABANERO_PEEK = 3;
+/** Cards drawn because of a Fiamma Alta; every raise adds as many. */
+export const HABANERO_FLAME_DRAWS = 2;
 /**
  * Time to answer a card with a Sputa: then it takes effect, or at once if
  * every other player lets it pass. Every Sputa starts it again.
@@ -90,16 +124,28 @@ export const HABANERO_OPTIONS: readonly GameOption[] = [TIMER_OPTION];
 /**
  * play: waiting for the current player's cards or draw; pending: a card was
  * played and can still be answered with a Sputa; arrange: the current player
- * reorders the top cards (Impiattamento); insert: they put back the Habanero
- * they survived.
+ * reorders the top cards (Impiattamento); insert: whoever survived a Habanero
+ * puts it back; flame: the victim of a Fiamma Alta draws, raises or plays a
+ * Sputa; discard: the opponents throw away a card (Spicchio d'Aglio).
  */
-export type HabaneroPhase = 'play' | 'pending' | 'arrange' | 'insert' | 'over';
+export type HabaneroPhase = 'play' | 'pending' | 'arrange' | 'insert' | 'flame' | 'discard' | 'over';
+
+/** A Fiamma Alta passed on by its victim: it counts again if the raise is cancelled. */
+export interface HabaneroFlame {
+  player: number;
+  card: HabaneroCard;
+  target: number;
+}
 
 export interface HabaneroPending {
   player: number;
   card: HabaneroCard;
-  /** Victim of Ruba ingrediente. */
+  /** Victim of Ruba ingrediente, Fiamma Alta or Mano in pentola. */
   target: number | null;
+  /** Card asked for with Mano in pentola. */
+  declared?: HabaneroKind;
+  /** Fiamma Alta: the ones raised by this one, in order. */
+  raised?: HabaneroFlame[];
   /** Who answered with a Sputa, in order: an odd number cancels the card. */
   sputa: number[];
   /** Who let the last card (or Sputa) pass: once every other player did, it takes effect. */
@@ -109,7 +155,9 @@ export interface HabaneroPending {
 }
 
 export type HabaneroEvent =
-  | { kind: 'play'; player: number; card: HabaneroCard; target: number | null }
+  | { kind: 'play'; player: number; card: HabaneroCard; target: number | null; declared?: HabaneroKind }
+  /** A Fiamma Alta on a Fiamma Alta: now `target` has to draw `draws` cards. */
+  | { kind: 'raise'; player: number; card: HabaneroCard; target: number; draws: number }
   | { kind: 'sputa'; player: number; cancels: boolean }
   /** The card took effect (or was cancelled by the Sputas). */
   | { kind: 'resolve'; player: number; card: HabaneroCard; cancelled: boolean }
@@ -119,6 +167,18 @@ export type HabaneroEvent =
   /** `card` only in the view of the thief and the victim. */
   | { kind: 'steal'; player: number; target: number; card: HabaneroCard | null }
   | { kind: 'stealFail'; player: number; target: number }
+  /** Mano in pentola: did `target` have the card asked for? `card` only in the view of the two. */
+  | {
+      kind: 'claim';
+      player: number;
+      target: number;
+      declared: HabaneroKind;
+      found: boolean;
+      card: HabaneroCard | null;
+    }
+  /** Spicchio d'Aglio: `players` must throw away a card each. */
+  | { kind: 'garlic'; player: number; players: number[] }
+  | { kind: 'discard'; player: number; card: HabaneroCard }
   | { kind: 'shuffle'; player: number }
   /** `card` only in the view of who drew it (a Habanero is shown to all). */
   | { kind: 'draw'; player: number; bottom: boolean; card: HabaneroCard | null }
@@ -151,6 +211,10 @@ export interface HabaneroState {
   pending: HabaneroPending | null;
   /** The Habanero survived with a Glass of Milk, waiting to go back in the deck. */
   held: HabaneroCard | null;
+  /** Who is drawing because of a Fiamma Alta (out of their turn), and how many cards are left to draw. */
+  forced?: { player: number; left: number } | null;
+  /** Who still has to throw away a card (Spicchio d'Aglio). */
+  discarding?: number[];
   /** Ids of the cards in the deck whose place each player knows (peeked, put back). */
   known: number[][];
   /** When the Sputa window or the move ends. */
@@ -163,8 +227,14 @@ export interface HabaneroState {
 }
 
 export type HabaneroMove =
-  | { type: 'play'; card: number; target?: number }
+  | { type: 'play'; card: number; target?: number; declared?: HabaneroKind }
   | { type: 'sputa'; card: number }
+  /** The victim of a Fiamma Alta draws the cards… */
+  | { type: 'take' }
+  /** …or plays another one, against `target`. */
+  | { type: 'raise'; card: number; target: number }
+  /** Throws a card away (Spicchio d'Aglio). */
+  | { type: 'discard'; card: number }
   /** Let the card on the table (or the last Sputa) pass. */
   | { type: 'pass' }
   | { type: 'draw' }
@@ -173,10 +243,10 @@ export type HabaneroMove =
   /** Where the Habanero goes back: 0 = top, deck length = bottom. */
   | { type: 'insert'; pos: number };
 
-/** Common cards of a new game, with ids from 0. */
-function commonCards(): HabaneroCard[] {
+/** Common cards of a new game for `players` players, with ids from 0. */
+function commonCards(players: number): HabaneroCard[] {
   const cards: HabaneroCard[] = [];
-  for (const [kind, count] of Object.entries(HABANERO_COUNTS)) {
+  for (const [kind, count] of Object.entries(habaneroCounts(players))) {
     for (let i = 0; i < count; i++) cards.push({ id: cards.length, kind: kind as HabaneroKind });
   }
   return cards;
@@ -191,6 +261,7 @@ const clone = (s: HabaneroState): HabaneroState => ({
   out: s.out.slice(),
   known: s.known.map((k) => k.slice()),
   pending: s.pending && { ...s.pending, sputa: s.pending.sputa.slice(), passed: s.pending.passed.slice() },
+  discarding: s.discarding?.slice(),
   events: [],
   seq: s.seq + 1,
 });
@@ -236,15 +307,23 @@ function takeFromDeck(s: HabaneroState, bottom: boolean): HabaneroCard {
   return card;
 }
 
-/** The current player draws, from the top or the bottom (mutates `s`). */
-function draw(s: HabaneroState, bottom: boolean, now: number) {
-  const me = s.turn;
+/** Back to the current player, who can go on playing (mutates `s`). */
+function resume(s: HabaneroState, now: number) {
+  s.phase = 'play';
+  s.pending = null;
+  s.deadline = moveDeadline(s, now);
+}
+
+/**
+ * `me` draws a card (mutates `s`). False when the move stops there: a
+ * Habanero to put back, or a player out of the game.
+ */
+function drawCard(s: HabaneroState, me: number, bottom: boolean, now: number): boolean {
   const card = takeFromDeck(s, bottom);
   s.events.push({ kind: 'draw', player: me, bottom, card });
   if (card.kind !== 'habanero') {
     s.hands[me].push(card);
-    endTurn(s, now);
-    return;
+    return true;
   }
   const milk = s.hands[me].findIndex((c) => c.kind === 'latte');
   if (milk >= 0) {
@@ -253,13 +332,14 @@ function draw(s: HabaneroState, bottom: boolean, now: number) {
     s.phase = 'insert';
     s.deadline = moveDeadline(s, now);
     s.events.push({ kind: 'milk', player: me });
-    return;
+    return false;
   }
   // Out of the game: the Habanero and the hand go to the discards.
   s.alive[me] = false;
   s.out.push(me);
   s.discard.push(...s.hands[me], card);
   s.hands[me] = [];
+  s.forced = null;
   s.events.push({ kind: 'out', player: me });
   const left = s.alive.flatMap((a, i) => (a ? [i] : []));
   if (left.length === 1) {
@@ -267,22 +347,68 @@ function draw(s: HabaneroState, bottom: boolean, now: number) {
     s.winner = left[0];
     s.deadline = null;
     s.pending = null;
-    return;
+  } else if (me === s.turn) {
+    // Turns still owed after an Assaggia tu are lost.
+    startTurn(s, habaneroNext(s, me), 1, false, now);
+  } else {
+    // Out because of a Fiamma Alta: the turn isn't theirs.
+    resume(s, now);
   }
-  // Turns still owed after an Assaggia tu are lost.
-  startTurn(s, habaneroNext(s, me), 1, false, now);
+  return false;
+}
+
+/** The current player draws and ends the turn, from the top or the bottom (mutates `s`). */
+function draw(s: HabaneroState, bottom: boolean, now: number) {
+  if (drawCard(s, s.turn, bottom, now)) endTurn(s, now);
+}
+
+/** Draws the cards left of a Fiamma Alta, then the turn goes on (mutates `s`). */
+function drawForced(s: HabaneroState, now: number) {
+  while (s.forced && s.forced.left > 0) {
+    s.forced = { ...s.forced, left: s.forced.left - 1 };
+    if (!drawCard(s, s.forced.player, false, now)) return;
+  }
+  s.forced = null;
+  resume(s, now);
+}
+
+/** The victim of the Fiamma Alta on the table draws (mutates `s`). */
+function takeFlame(s: HabaneroState, now: number) {
+  const p = s.pending!;
+  s.forced = { player: p.target!, left: habaneroFlameDraws(p) };
+  s.pending = null;
+  drawForced(s, now);
+}
+
+/** `me` throws a card away, without using it (mutates `s`). */
+function throwAway(s: HabaneroState, me: number, id: number, now: number) {
+  const i = s.hands[me].findIndex((c) => c.id === id);
+  const [card] = s.hands[me].splice(i, 1);
+  s.discard.push(card);
+  s.discarding = s.discarding!.filter((p) => p !== me);
+  s.events.push({ kind: 'discard', player: me, card });
+  if (!s.discarding.length) resume(s, now);
 }
 
 /** Puts the survived Habanero back in the deck, at `pos` from the top (mutates `s`). */
 function insert(s: HabaneroState, pos: number, now: number) {
-  const me = s.turn;
+  const me = habaneroActor(s)!;
   const card = s.held!;
   s.deck.splice(pos, 0, card);
   s.held = null;
   // The others no longer know where the cards they had seen are.
   s.known = s.known.map((k, i) => (i === me ? [...k, card.id] : []));
   s.events.push({ kind: 'insert', player: me, pos });
-  endTurn(s, now);
+  if (s.forced) drawForced(s, now);
+  else endTurn(s, now);
+}
+
+/** A card or a Sputa is on the table: the others can answer it (mutates `s`). */
+function openAnswers(s: HabaneroState, now: number) {
+  s.phase = 'pending';
+  s.deadline = now + HABANERO_SPUTA_MS;
+  // Nobody to wait for, e.g. only the victim of a Fiamma Alta, who answers later.
+  if (habaneroWaitingFor(s).length === 0) resolve(s, now);
 }
 
 /** The card played takes effect, unless cancelled (mutates `s`). */
@@ -294,7 +420,16 @@ function resolve(s: HabaneroState, now: number) {
   s.phase = 'play';
   s.deadline = moveDeadline(s, now);
   s.events.push({ kind: 'resolve', player: me, card: p.card, cancelled });
-  if (cancelled) return;
+  if (cancelled) {
+    // A cancelled raise goes back: the Fiamma Alta before it still has to be answered.
+    const raised = p.raised?.slice();
+    const back = raised?.pop();
+    if (back) {
+      s.pending = { ...back, raised, sputa: [], passed: [] };
+      s.phase = 'flame';
+    }
+    return;
+  }
   switch (p.card.kind) {
     case 'digiuno':
       s.events.push({ kind: 'skip', player: me });
@@ -345,6 +480,28 @@ function resolve(s: HabaneroState, now: number) {
       s.events.push({ kind: 'steal', player: me, target, card });
       return;
     }
+    case 'fiamma':
+      // The victim decides: draw, raise or Sputa.
+      s.pending = p;
+      s.phase = 'flame';
+      return;
+    case 'mano': {
+      const target = p.target!;
+      const declared = p.declared!;
+      const i = s.hands[target].findIndex((c) => c.kind === declared);
+      const card = i < 0 ? null : s.hands[target].splice(i, 1)[0];
+      if (card) s.hands[me].push(card);
+      s.events.push({ kind: 'claim', player: me, target, declared, found: !!card, card });
+      return;
+    }
+    case 'spicchio': {
+      const players = habaneroTargets({ alive: s.alive, counts: counts(s) }, me);
+      s.events.push({ kind: 'garlic', player: me, players });
+      if (!players.length) return;
+      s.discarding = players;
+      s.phase = 'discard';
+      return;
+    }
   }
 }
 
@@ -354,37 +511,69 @@ const isIndex = (v: unknown, n: number): v is number => typeof v === 'number' &&
 /** Who played the last card of the chain (the action or the last Sputa). */
 const lastAuthor = (p: HabaneroPending) => (p.sputa.length ? p.sputa[p.sputa.length - 1] : p.player);
 
+/** Cards the victim of the Fiamma Alta on the table has to draw. */
+export const habaneroFlameDraws = (p: HabaneroPending) => HABANERO_FLAME_DRAWS * (1 + (p.raised?.length ?? 0));
+
+/** Whose move it is (seat), null while several players can answer or discard. */
+export function habaneroActor(s: Pick<HabaneroState, 'phase' | 'pending' | 'turn' | 'forced'>): number | null {
+  switch (s.phase) {
+    case 'play':
+    case 'arrange':
+      return s.turn;
+    case 'insert':
+      return s.forced?.player ?? s.turn;
+    case 'flame':
+      return s.pending!.target;
+    default:
+      return null;
+  }
+}
+
 /** Who can still answer the card on the table with a Sputa. */
 export const habaneroCanSputa = (s: Pick<HabaneroState, 'phase' | 'pending' | 'alive'>, player: number) =>
-  habaneroWaitingFor(s).includes(player);
+  habaneroWaitingFor(s).includes(player) || (s.phase === 'flame' && s.pending?.target === player);
 
-/** Just after a Sputa, no answer is taken for a moment. */
-const answerLocked = (s: HabaneroState, now = Date.now()) => (s.pending?.lockedUntil ?? 0) > now;
+/** Just after a Sputa, no answer is taken for a moment (ms left). */
+const lockLeft = (s: HabaneroState, now: number) =>
+  s.phase === 'pending' ? Math.max(0, (s.pending?.lockedUntil ?? 0) - now) : 0;
+const answerLocked = (s: HabaneroState) => lockLeft(s, Date.now()) > 0;
 
-/** Who still has to answer the card on the table (Sputa or pass). */
+/**
+ * Who still has to answer the card on the table (Sputa or pass). The victim of
+ * a Fiamma Alta isn't asked here: they choose what to do right after.
+ */
 export function habaneroWaitingFor(s: Pick<HabaneroState, 'phase' | 'pending' | 'alive'>): number[] {
   const p = s.pending;
   if (s.phase !== 'pending' || !p) return [];
-  return s.alive.flatMap((a, i) => (a && i !== lastAuthor(p) && !p.passed.includes(i) ? [i] : []));
+  const victim = p.card.kind === 'fiamma' ? p.target : null;
+  return s.alive.flatMap((a, i) => (a && i !== lastAuthor(p) && i !== victim && !p.passed.includes(i) ? [i] : []));
 }
 
-/** Valid targets of Ruba ingrediente for `player`. */
+/** Players `player` can take a card from (Ruba ingrediente, Mano in pentola). */
 export const habaneroTargets = (s: Pick<HabaneroState, 'alive'> & { counts: number[] }, player: number) =>
   s.alive.flatMap((a, i) => (a && i !== player && s.counts[i] > 0 ? [i] : []));
+
+/** Players `player` can play a Fiamma Alta against. */
+export const habaneroFlameTargets = (s: Pick<HabaneroState, 'alive'>, player: number) =>
+  s.alive.flatMap((a, i) => (a && i !== player ? [i] : []));
+
+/** Cards that can be asked for with Mano in pentola: a Habanero is never in a hand. */
+export const habaneroCanDeclare = (kind: unknown): kind is HabaneroKind =>
+  kind !== 'habanero' && (HABANERO_KINDS as readonly unknown[]).includes(kind);
 
 const counts = (s: HabaneroState) => s.hands.map((h) => h.length);
 
 export const habanero: TurnBasedGame<HabaneroState, HabaneroMove> = {
   id: 'habanero',
   minPlayers: 2,
-  maxPlayers: 4,
+  maxPlayers: 6,
   options: HABANERO_OPTIONS,
 
   setup(players, options?: GameOptions) {
-    const list = players.slice(0, 4);
+    const list = players.slice(0, 6);
     const n = list.length;
     const timer = options?.timer === '20' || options?.timer === '40' ? Number(options.timer) : 0;
-    const common = shuffle(commonCards());
+    const common = shuffle(commonCards(n));
     let id = common.length;
     const hands = list.map(() => [...common.splice(0, HABANERO_HAND), { id: id++, kind: 'latte' as const }]);
     const extra: HabaneroCard[] = [];
@@ -415,8 +604,10 @@ export const habanero: TurnBasedGame<HabaneroState, HabaneroMove> = {
     return s;
   },
 
-  currentPlayer: (s) =>
-    s.phase === 'play' || s.phase === 'arrange' || s.phase === 'insert' ? s.players[s.turn] : null,
+  currentPlayer(s) {
+    const actor = habaneroActor(s);
+    return actor === null ? null : s.players[actor];
+  },
 
   checkMove(s, move, player) {
     if (s.phase === 'over') return fail(msg('La partita è finita'));
@@ -430,7 +621,7 @@ export const habanero: TurnBasedGame<HabaneroState, HabaneroMove> = {
     if (m.type === 'sputa') {
       const card = hand.find((c) => c.id === m.card);
       if (!card || card.kind !== 'sputa') return fail(msg('Non hai questa carta'));
-      if (s.phase !== 'pending' || !s.pending) return fail(msg('Non c’è niente da annullare'));
+      if ((s.phase !== 'pending' && s.phase !== 'flame') || !s.pending) return fail(msg('Non c’è niente da annullare'));
       if (!habaneroCanSputa(s, me)) return fail(msg('Non puoi annullare la tua stessa carta'));
       if (answerLocked(s)) return fail(msg('Qualcuno ha appena sputato: aspetta un attimo'));
       return { ok: true, move: { type: 'sputa', card: card.id } };
@@ -442,21 +633,48 @@ export const habanero: TurnBasedGame<HabaneroState, HabaneroMove> = {
       return { ok: true, move: { type: 'pass' } };
     }
 
-    if (s.turn !== me) return fail(msg('Non è il tuo turno'));
+    if (m.type === 'discard') {
+      if (s.phase !== 'discard' || !s.discarding?.includes(me)) return fail(msg('Non devi scartare nessuna carta'));
+      const card = hand.find((c) => c.id === m.card);
+      if (!card) return fail(msg('Non hai questa carta'));
+      return { ok: true, move: { type: 'discard', card: card.id } };
+    }
+
+    if (habaneroActor(s) !== me && (habaneroActor(s) !== null || s.turn !== me)) return fail(msg('Non è il tuo turno'));
     switch (m.type) {
+      case 'take':
+        if (s.phase !== 'flame') return fail(msg('Non c’è niente a cui rispondere'));
+        return { ok: true, move: { type: 'take' } };
+      case 'raise': {
+        if (s.phase !== 'flame') return fail(msg('Non c’è niente a cui rispondere'));
+        const card = hand.find((c) => c.id === m.card);
+        if (!card || card.kind !== 'fiamma') return fail(msg('Non hai questa carta'));
+        if (!isIndex(m.target, s.players.length) || !habaneroFlameTargets(s, me).includes(m.target)) {
+          return fail(msg('Scegli un avversario ancora in gioco'));
+        }
+        return { ok: true, move: { type: 'raise', card: card.id, target: m.target } };
+      }
       case 'play': {
         if (s.phase !== 'play') return fail(msg('Aspetta che la carta giocata faccia effetto'));
         const card = hand.find((c) => c.id === m.card);
         if (!card) return fail(msg('Non hai questa carta'));
         if (!isHabaneroAction(card.kind)) return fail(msg('Questa carta non si gioca così'));
-        if (card.kind === 'ruba') {
+        if (card.kind === 'fiamma') {
+          if (!isIndex(m.target, s.players.length) || !habaneroFlameTargets(s, me).includes(m.target)) {
+            return fail(msg('Scegli un avversario ancora in gioco'));
+          }
+          return { ok: true, move: { type: 'play', card: card.id, target: m.target } };
+        }
+        if (card.kind === 'ruba' || card.kind === 'mano') {
           if (
             !isIndex(m.target, s.players.length) ||
             !habaneroTargets({ alive: s.alive, counts: counts(s) }, me).includes(m.target)
           ) {
             return fail(msg('Scegli un avversario con delle carte'));
           }
-          return { ok: true, move: { type: 'play', card: card.id, target: m.target } };
+          if (card.kind === 'ruba') return { ok: true, move: { type: 'play', card: card.id, target: m.target } };
+          if (!habaneroCanDeclare(m.declared)) return fail(msg('Scegli la carta da dichiarare'));
+          return { ok: true, move: { type: 'play', card: card.id, target: m.target, declared: m.declared } };
         }
         return { ok: true, move: { type: 'play', card: card.id } };
       }
@@ -495,12 +713,36 @@ export const habanero: TurnBasedGame<HabaneroState, HabaneroMove> = {
         const [card] = s.hands[me].splice(i, 1);
         s.discard.push(card);
         const target = move.target ?? null;
-        s.pending = { player: me, card, target, sputa: [], passed: [] };
-        s.phase = 'pending';
-        s.deadline = now + HABANERO_SPUTA_MS;
-        s.events.push({ kind: 'play', player: me, card, target });
+        const declared = move.declared && { declared: move.declared };
+        s.pending = { player: me, card, target, ...declared, sputa: [], passed: [] };
+        s.events.push({ kind: 'play', player: me, card, target, ...declared });
+        openAnswers(s, now);
         return s;
       }
+      case 'raise': {
+        const i = s.hands[me].findIndex((c) => c.id === move.card);
+        const [card] = s.hands[me].splice(i, 1);
+        s.discard.push(card);
+        const { player: from, card: old, target, raised = [] } = s.pending!;
+        s.pending = {
+          player: me,
+          card,
+          target: move.target,
+          raised: [...raised, { player: from, card: old, target: target! }],
+          sputa: [],
+          passed: [],
+        };
+        const draws = habaneroFlameDraws(s.pending);
+        s.events.push({ kind: 'raise', player: me, card, target: move.target, draws });
+        openAnswers(s, now);
+        return s;
+      }
+      case 'take':
+        takeFlame(s, now);
+        return s;
+      case 'discard':
+        throwAway(s, me, move.card, now);
+        return s;
       case 'sputa': {
         const i = s.hands[me].findIndex((c) => c.id === move.card);
         s.discard.push(...s.hands[me].splice(i, 1));
@@ -508,8 +750,8 @@ export const habanero: TurnBasedGame<HabaneroState, HabaneroMove> = {
         // A new card to answer: everyone else answers again.
         s.pending!.passed = [];
         s.pending!.lockedUntil = now + HABANERO_SPUTA_LOCK_MS;
-        s.deadline = now + HABANERO_SPUTA_MS;
         s.events.push({ kind: 'sputa', player: me, cancels: s.pending!.sputa.length % 2 === 1 });
+        openAnswers(s, now);
         return s;
       }
       case 'pass':
@@ -555,8 +797,18 @@ export const habanero: TurnBasedGame<HabaneroState, HabaneroMove> = {
         s.events.push({ kind: 'arranged', player: s.turn });
         return s;
       case 'insert':
-        s.events.push({ kind: 'timeout', player: s.turn });
+        s.events.push({ kind: 'timeout', player: habaneroActor(s)! });
         insert(s, randomInt(s.deck.length + 1), now);
+        return s;
+      case 'flame':
+        s.events.push({ kind: 'timeout', player: s.pending!.target! });
+        takeFlame(s, now);
+        return s;
+      case 'discard':
+        for (const i of s.discarding!) {
+          s.events.push({ kind: 'timeout', player: i });
+          throwAway(s, i, randomItem(s.hands[i]).id, now);
+        }
         return s;
       default:
         // Out of time: the player draws.
@@ -586,8 +838,12 @@ export interface HabaneroView {
   discardCount: number;
   turn: number;
   turnsLeft: number;
+  /** Whose move it is, null while several players can answer or discard. */
+  actor: number | null;
   phase: HabaneroPhase;
   pending: HabaneroPending | null;
+  /** Who still has to throw away a card (Spicchio d'Aglio). */
+  discarding: number[];
   /** Top cards to reorder, for the current player during Impiattamento. */
   arrange: HabaneroCard[] | null;
   /** What the viewer knows of the top cards of the deck (null = unknown). */
@@ -609,6 +865,7 @@ function hideEvent(e: HabaneroEvent, me: number): HabaneroEvent {
     case 'peek':
       return e.player === me ? e : { ...e, cards: null };
     case 'steal':
+    case 'claim':
       return e.player === me || e.target === me ? e : { ...e, card: null };
     case 'draw':
       return e.player === me || e.card?.kind === 'habanero' ? e : { ...e, card: null };
@@ -642,13 +899,15 @@ export function habaneroView(s: HabaneroState, viewer: PlayerId | null, now = Da
     discardCount: s.discard.length,
     turn: s.turn,
     turnsLeft: s.turnsLeft,
+    actor: habaneroActor(s),
     phase: s.phase,
     pending: s.pending,
+    discarding: s.phase === 'discard' ? (s.discarding ?? []) : [],
     arrange: s.phase === 'arrange' && me === s.turn ? s.deck.slice(0, HABANERO_PEEK) : null,
     top,
     traps,
     timeLeft: s.deadline === null || s.phase === 'over' ? null : Math.max(0, s.deadline - now),
-    lockLeft: Math.max(0, (s.pending?.lockedUntil ?? 0) - now),
+    lockLeft: lockLeft(s, now),
     events: s.events.map((e) => hideEvent(e, me)),
     seq: s.seq,
     winner: s.winner,
@@ -659,13 +918,14 @@ export type HabaneroLevel = 'facile' | 'medio' | 'difficile';
 
 /**
  * How cautious the CPU is: `risk` = chance of a Habanero above which it
- * looks or escapes; `steal` = how often it plays Ruba; `sputa` = how often it
+ * looks or escapes; `steal` = how often it plays Ruba and the other cards
+ * against the opponents; `raise` = how often it passes a Fiamma Alta on; `sputa` = how often it
  * defends itself with a Sputa.
  */
-const LEVELS: Record<HabaneroLevel, { risk: number; steal: number; sputa: number; aim: boolean }> = {
-  facile: { risk: 0.45, steal: 0.25, sputa: 0.35, aim: false },
-  medio: { risk: 0.25, steal: 0.45, sputa: 0.65, aim: false },
-  difficile: { risk: 0.15, steal: 0.6, sputa: 0.85, aim: true },
+const LEVELS: Record<HabaneroLevel, { risk: number; steal: number; raise: number; sputa: number; aim: boolean }> = {
+  facile: { risk: 0.45, steal: 0.25, raise: 0.6, sputa: 0.35, aim: false },
+  medio: { risk: 0.25, steal: 0.45, raise: 0.85, sputa: 0.65, aim: false },
+  difficile: { risk: 0.15, steal: 0.6, raise: 1, sputa: 0.85, aim: true },
 };
 
 const has = (hand: HabaneroCard[], kind: HabaneroKind) => hand.find((c) => c.kind === kind) ?? null;
@@ -673,6 +933,38 @@ const has = (hand: HabaneroCard[], kind: HabaneroKind) => hand.find((c) => c.kin
 /** Where `player` knows the cards of the deck are: card at each place, or null. */
 function knownDeck(s: HabaneroState, me: number): (HabaneroCard | null)[] {
   return s.deck.map((c) => (s.known[me].includes(c.id) ? c : null));
+}
+
+/** What the CPU keeps longest when it has to throw a card away. */
+const KEEP: readonly HabaneroKind[] = [
+  'latte',
+  'sputa',
+  'digiuno',
+  'assaggia',
+  'fiamma',
+  'raschia',
+  'impiattamento',
+  'rimescola',
+  'sbirciata',
+  'mano',
+  'ruba',
+  'spicchio',
+];
+
+/** Card the CPU throws away because of a Spicchio d'Aglio. */
+export function habaneroCpuDiscard(
+  s: HabaneroState,
+  player: PlayerId,
+  level: HabaneroLevel = 'medio',
+): HabaneroMove | null {
+  const me = s.players.indexOf(player);
+  if (s.phase !== 'discard' || !s.discarding?.includes(me)) return null;
+  const hand = s.hands[me];
+  // The beginner throws anything but the milk, if it can.
+  const spare = hand.filter((c) => c.kind !== 'latte');
+  if (level === 'facile' && spare.length) return { type: 'discard', card: randomItem(spare).id };
+  const worst = hand.reduce((a, b) => (KEEP.indexOf(b.kind) > KEEP.indexOf(a.kind) ? b : a));
+  return { type: 'discard', card: worst.id };
 }
 
 /**
@@ -686,8 +978,24 @@ export function habaneroCpuMove(s: HabaneroState, player: PlayerId, level: Haban
   const deck = knownDeck(s, me);
   const dodge = has(hand, 'assaggia') ?? has(hand, 'digiuno');
 
+  if (s.phase === 'flame') {
+    const draws = habaneroFlameDraws(s.pending!);
+    const trap = deck.slice(0, draws).some((c) => c?.kind === 'habanero');
+    const flame = has(hand, 'fiamma');
+    if (flame && (trap || Math.random() < cfg.raise)) {
+      return { type: 'raise', card: flame.id, target: randomItem(habaneroFlameTargets(s, me)) };
+    }
+    const spit = has(hand, 'sputa');
+    const risk = (draws * habaneroDanger(s)) / Math.max(1, s.deck.length);
+    if (spit && (trap || (risk > cfg.risk && Math.random() < cfg.sputa))) return { type: 'sputa', card: spit.id };
+    return { type: 'take' };
+  }
+
   if (s.phase === 'insert') {
     const n = s.deck.length;
+    // Cards still to draw for a Fiamma Alta: not where it would draw them.
+    const left = Math.min(n, s.forced?.left ?? 0);
+    if (left) return { type: 'insert', pos: left + randomInt(n - left + 1) };
     // Right on top (the next player is in trouble) or not far, by level.
     if (cfg.aim && Math.random() < 0.6) return { type: 'insert', pos: 0 };
     const span = level === 'facile' ? n : Math.min(n, 4);
@@ -720,6 +1028,9 @@ export function habaneroCpuMove(s: HabaneroState, player: PlayerId, level: Haban
   if (top?.kind === 'habanero') {
     // A Habanero waits on top: get away from it.
     const bottom = deck[deck.length - 1];
+    const flame = has(hand, 'fiamma');
+    // Best of all, make someone else draw it.
+    if (flame && level !== 'facile') return play(flame, randomItem(habaneroFlameTargets(s, me)));
     const options = [
       has(hand, 'assaggia'),
       has(hand, 'digiuno'),
@@ -732,6 +1043,16 @@ export function habaneroCpuMove(s: HabaneroState, player: PlayerId, level: Haban
   }
 
   if (ruba && targets.length && Math.random() < cfg.steal) return stealMove();
+  const flame = has(hand, 'fiamma');
+  if (flame && Math.random() < cfg.steal) return play(flame, randomItem(habaneroFlameTargets(s, me)));
+  const claim = has(hand, 'mano');
+  if (claim && targets.length && Math.random() < cfg.steal) {
+    // Nearly everyone holds a milk: the beginner doesn't think of it.
+    const declared = level === 'facile' ? randomItem(HABANERO_KINDS.filter(habaneroCanDeclare)) : 'latte';
+    return { type: 'play', card: claim.id, target: randomItem(targets), declared };
+  }
+  const garlic = has(hand, 'spicchio');
+  if (garlic && targets.length && Math.random() < cfg.steal) return play(garlic);
 
   if (!top) {
     const risk = habaneroDanger(s) / Math.max(1, s.deck.length);
@@ -747,7 +1068,8 @@ export function habaneroCpuMove(s: HabaneroState, player: PlayerId, level: Haban
 
 /**
  * Sputa of the CPU on the card on the table, if it wants to: when the card
- * hurts it (an Assaggia tu passing it turns, a theft from its hand), or to
+ * hurts it (an Assaggia tu passing it turns, a theft from its hand, a
+ * Spicchio d'Aglio when only milk is left), or to
  * save its own card from a Sputa.
  */
 export function habaneroCpuSputa(
@@ -769,11 +1091,16 @@ export function habaneroCpuSputa(
   if (p.player === me) {
     // Our card was cancelled: answer back if it mattered.
     const top = knownDeck(s, me)[0];
-    want = !happens && (kind === 'ruba' || ((kind === 'assaggia' || kind === 'digiuno') && top?.kind === 'habanero'));
+    want =
+      !happens &&
+      (kind === 'ruba' || kind === 'mano' || ((kind === 'assaggia' || kind === 'digiuno') && top?.kind === 'habanero'));
   } else if (happens) {
     if (kind === 'assaggia') want = habaneroNext(s, p.player) === me;
     else if (kind === 'ruba') want = p.target === me;
-    else if (cfg.aim && (kind === 'digiuno' || kind === 'raschia')) {
+    else if (kind === 'mano') want = p.target === me && !!has(s.hands[me], p.declared!);
+    else if (kind === 'spicchio') {
+      want = !!has(s.hands[me], 'latte') && s.hands[me].every((c) => c.kind === 'latte' || c.kind === 'sputa');
+    } else if (cfg.aim && (kind === 'digiuno' || kind === 'raschia')) {
       want = knownDeck(s, me)[0]?.kind === 'habanero';
     }
   }

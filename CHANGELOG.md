@@ -8,6 +8,10 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 
 ## [Unreleased]
 
+### Added
+
+- **Habanero**: now for up to 6 players, online or against the CPU. From 4 players on the deck grows with the table and has three new cards, "High Flame" (a player draws 2 cards, unless they raise or spit), "Hand in the Pot" (name a card and steal it) and "Garlic Clove" (every opponent discards a card).
+
 ## [0.10.0] - 2026-12-18
 
 ### Added
