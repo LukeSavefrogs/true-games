@@ -173,11 +173,27 @@ export function HabaneroTable({ view: v, name, canAct, you, onMove, tick, autoPa
       setDismissed(reveal.seq);
     };
     const timer = setTimeout(finish, HABANERO.drawnCardRevealMs);
-    // The first touch anywhere sends the card to the hand.
-    addEventListener('pointerdown', finish, { capture: true });
+    // A tap on the card shown only sends it to the hand: the rest of the tap
+    // (pointerup, click) must not reach the card below, which would open.
+    const swallow = (e: Event) => {
+      e.stopPropagation();
+      e.preventDefault();
+    };
+    const down = (e: PointerEvent) => {
+      if (e.target instanceof Element && e.target.closest('.hb-reveal')) {
+        swallow(e);
+        addEventListener('pointerup', swallow, { capture: true, once: true });
+        addEventListener('click', swallow, { capture: true, once: true });
+        // Touch may send the click a bit later; never keep a later click away.
+        setTimeout(() => removeEventListener('click', swallow, { capture: true }), 600);
+      }
+      // The first touch anywhere sends the card to the hand.
+      finish();
+    };
+    addEventListener('pointerdown', down, { capture: true });
     return () => {
       clearTimeout(timer);
-      removeEventListener('pointerdown', finish, { capture: true });
+      removeEventListener('pointerdown', down, { capture: true });
     };
   }, [reveal]);
 
