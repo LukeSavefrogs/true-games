@@ -21,7 +21,7 @@ test('the chosen order shows on the button and is kept after a reload', async ({
   await expect(page.locator('.game-card strong').first()).toHaveText('2048');
 });
 
-test("favorites go first, except in the order by everyone's games", async ({ page }) => {
+test('favorites go first, except in the orders by games played', async ({ page }) => {
   await open(page, '/games');
   const first = page.locator('.game-card strong').first();
   await page.getByRole('button', { name: 'Aggiungi Tris ai preferiti' }).click();
@@ -31,6 +31,9 @@ test("favorites go first, except in the order by everyone's games", async ({ pag
   await expect(first).not.toHaveText('Tris');
   await page.getByRole('button', { name: 'Ordina: Più giocati da tutti' }).click();
   await page.getByRole('button', { name: 'Più giocati da te' }).click();
+  await expect(first).not.toHaveText('Tris');
+  await page.getByRole('button', { name: 'Ordina: Più giocati da te' }).click();
+  await page.getByRole('button', { name: 'Ordine alfabetico' }).click();
   await expect(first).toHaveText('Tris');
 });
 
