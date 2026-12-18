@@ -15,7 +15,7 @@ El formato se basa en [Keep a Changelog](https://keepachangelog.com/es-ES/1.1.0/
 ### Cambiado
 
 - **Pantallas de ordenador**: todas las páginas tienen ahora el mismo ancho, así la barra de arriba ya no se mueve de una página a otra. El perfil tiene dos columnas, y la clasificación, los amigos y **Novedades** usan toda la página. En los teléfonos en vertical todo sigue igual.
-- **Catálogo de juegos**: el botón para ordenar ahora muestra el orden en uso, y tu elección se recuerda al volver a abrir el sitio. Ahora puedes elegir entre **Más jugados por ti** y **Más jugados por todos**, y también cuentan las partidas contra la CPU, en el mismo dispositivo e individuales.
+- **Catálogo de juegos**: el botón para ordenar ahora muestra el orden en uso, y tu elección se recuerda al volver a abrir el sitio. Ahora puedes elegir entre **Más jugados por ti** y **Más jugados por todos** (donde los favoritos no van primero), y también cuentan las partidas contra la CPU, en el mismo dispositivo e individuales.
 
 ### Corregido
 
