@@ -11,8 +11,9 @@ e questo progetto segue il [Versionamento Semantico](https://semver.org/lang/it/
 
 ### Corretto
 
-- **Aggiornamenti**: ricaricando la pagina dopo un aggiornamento si apre
-  la nuova versione del sito, invece di restare su quella vecchia.
+- **Aggiornamenti**: fuori dalle partite, ricaricando la pagina si apre la
+  nuova versione del sito invece di restare su quella vecchia. Durante una
+  partita, un avviso dice che si aggiornerà quando esci.
 
 ## [0.8.1] - 2026-12-18
 

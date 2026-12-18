@@ -11,8 +11,9 @@ y este proyecto sigue el [Versionado Semántico](https://semver.org/lang/es/spec
 
 ### Corregido
 
-- **Actualizaciones**: al recargar la página tras una actualización se
-  abre la nueva versión del sitio, en vez de quedarse en la antigua.
+- **Actualizaciones**: fuera de las partidas, al recargar la página se
+  abre la nueva versión del sitio en vez de quedarse en la antigua. Durante
+  una partida, un aviso dice que se actualizará cuando salgas.
 
 ## [0.8.1] - 2026-12-18
 
