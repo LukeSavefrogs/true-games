@@ -9,6 +9,21 @@ test('the welcome page leads to the game catalog', async ({ page }) => {
   await expect(page.getByRole('link', { name: /Scacchi/ }).first()).toBeVisible();
 });
 
+// Chrome's "Touch to Search" panel is not in the test browser: check what keeps it closed.
+test('a tap on plain text is handled, but the text can still be selected', async ({ page }) => {
+  await open(page, '/');
+  await page.evaluate(() => {
+    window.addEventListener('click', (e) => {
+      document.body.dataset.tapHandled = String(e.defaultPrevented);
+    });
+  });
+  const text = page.getByText('Giochi da fare insieme');
+  await text.tap();
+  await expect(page.locator('body')).toHaveAttribute('data-tap-handled', 'true');
+  await expect(text).not.toHaveCSS('user-select', 'none');
+  await expect(page.getByRole('link', { name: 'Sfoglia i nostri giochi' })).toHaveCSS('user-select', 'none');
+});
+
 test('the chosen order shows on the button and is kept after a reload', async ({ page }) => {
   await open(page, '/games');
   await page.getByRole('button', { name: 'Ordina: Più recenti' }).click();

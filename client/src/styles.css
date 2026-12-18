@@ -66,6 +66,22 @@ body {
   margin: 0;
   min-height: 100dvh;
 }
+/* On touch screens the text of controls can't be selected; for any other text,
+   tapToSearch.ts stops only the selection made by a tap. */
+@media (hover: none) and (pointer: coarse) {
+  a,
+  button,
+  label,
+  summary {
+    -webkit-user-select: none;
+    user-select: none;
+  }
+  input,
+  textarea {
+    -webkit-user-select: text;
+    user-select: text;
+  }
+}
 /* The background stays still on its own layer: with background-attachment: fixed
    the browser repaints the whole page at every scroll frame. */
 body::before {

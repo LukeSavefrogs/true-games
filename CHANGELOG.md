@@ -17,6 +17,7 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 ### Fixed
 
 - **Farkle** and **5 Dice**: three of a kind is no longer called "Tic-Tac-Toe" in English and "Tres en raya" in Spanish.
+- **Phones and tablets**: tapping a button, a card or a description no longer selects its words or opens Chrome's search panel.
 - **Habanero**: the cover in the game catalogue no longer shows Italian text when the site is in English or Spanish.
 
 ## [0.10.0] - 2026-12-18

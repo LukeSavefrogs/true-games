@@ -17,6 +17,7 @@ Il formato si basa su [Keep a Changelog](https://keepachangelog.com/it-IT/1.1.0/
 ### Corretto
 
 - **Farkle** e **5 Dice**: il tris di dadi non si chiama più "Tic-Tac-Toe" in inglese e "Tres en raya" in spagnolo.
+- **Telefoni e tablet**: toccando un pulsante, una carta o una descrizione non si selezionano più le parole e non si apre più il pannello di ricerca di Chrome.
 - **Habanero**: la copertina nel catalogo non mostra più testi in italiano quando il sito è in inglese o spagnolo.
 
 ## [0.10.0] - 2026-12-18
