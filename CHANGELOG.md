@@ -32,7 +32,7 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 ### Fixed
 
 - **Italian Checkers**: a multiple capture now shows every jump, one after the other, so you can see why your pieces were taken. The moving piece slides over the board instead of under the light squares.
-- **Leaderboard**: long titles and names no longer push the table off the screen on phones: level and title wrap under the name.
+- **Leaderboard**: long titles and names no longer push the table off the screen on phones, since level and title wrap under the name.
 - **End screen**: the result now always shows in the middle of the screen, also on short phones or when the browser bar is visible.
 
 ## [0.8.0] - 2026-12-17
@@ -63,9 +63,9 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 
 ### Added
 
-- **5 Dice** (new game): dice game for 2–4 players, online or against the CPU: three rolls a turn, lock the dice you want to keep and fill the 13 boxes of the score sheet.
+- **5 Dice** (new game): dice game for 2–4 players, online or against the CPU. You get three rolls a turn, lock the dice you want to keep and fill the 13 boxes of the score sheet.
 - **Notifications**: turn them on in the profile to get game invitations and friend requests even with the app closed, and choose which ones you want. Friends can then invite you even when you're offline.
-- **Games on this device**: reloading the page no longer loses a game against the CPU or with friends on the same screen: it goes on where you left it.
+- **Games on this device**: reloading the page no longer loses a game against the CPU or with friends on the same screen, and it goes on where you left it.
 
 ### Changed
 
@@ -98,7 +98,7 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 ### Fixed
 
 - **Leaderboard**: opened directly (link or reload), it no longer says "Server unreachable" with the server up; if loading fails, a **Try again** button reloads it.
-- **Light theme**: with Chrome's "Dark theme" for websites on (Android), the dice and other light details no longer turn dark and unreadable: the app keeps the theme chosen in the menu.
+- **Light theme**: with Chrome's "Dark theme" for websites on (Android), the dice and other light details no longer turn dark and unreadable, since the app keeps the theme chosen in the menu.
 - **Rubamazzo**: the table always has room for two rows of cards, so it no longer grows when the fifth card arrives; a single row sits in the middle.
 
 ## [0.5.0] - 2026-12-15
@@ -111,7 +111,7 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 
 ### Changed
 
-- **Error pages**: "page not found", a missing game, mode or room, and unexpected crashes now show a centered page with a drawing, a short explanation and buttons to go back to the games, on phones and desktop. A crash no longer blanks the whole app: the top bar stays and **Try again** reloads just the page.
+- **Error pages**: "page not found", a missing game, mode or room, and unexpected crashes now show a centered page with a drawing, a short explanation and buttons to go back to the games, on phones and desktop. A crash no longer blanks the whole app, the top bar stays and **Try again** reloads just the page.
 
 ### Fixed
 
@@ -128,14 +128,14 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 - **Sudoku**: new "1 vs 1 online" mode, where two players fill the same grid at the same time, each cell goes to whoever finds it first and whoever finds more wins; 5 mistakes each, and the game earns points like every online one.
 - **Password recovery**: **Forgot your password?** on the login page emails a link, valid for 30 minutes, to choose a new password.
 - **Email confirmation**: a welcome email at registration with a link to confirm the address; the profile shows whether it's confirmed.
-- **Scopa**: choose the game length before playing: first to 11 points (as before), a single hand (equal points end in a draw) or best of 3 (the first to win 2 hands; a tied hand doesn't count).
+- **Scopa**: choose the game length before playing, between first to 11 points (as before), a single hand (equal points end in a draw) or best of 3 (the first to win 2 hands; a tied hand doesn't count).
 - **2048** (new game): a single-player puzzle, with swipe, arrow or WASD controls, undo and a guided tutorial.
 - **Records by difficulty**: a new Record tab in the leaderboard ranks the best results of Snake, Sudoku, Solitaire and 2048, one ranking per level, among all players or just friends.
 
 ### Changed
 
 - **Snake**: a record for each speed, shown before and during the game; the old single record counts as Classic's.
-- **Briscola and Rubamazzo**: new "best of 3" match: before the game choose a single hand or a match won by the first to win 2 hands (a tied hand doesn't count).
+- **Briscola and Rubamazzo**: new "best of 3" match. Before the game, choose a single hand or a match won by the first to win 2 hands (a tied hand doesn't count).
 - **Ludo**: the die sits below the board, within thumb reach, and shows clearly when you can tap it to roll.
 - **Farkle**: the dice are tapped to roll, instead of a separate button.
 - **Updates**: a new version waits, up to 30 minutes, until few players are in an online game.
@@ -151,7 +151,7 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 - **Marathon** (new mode): a best-of-3 or best-of-5 series of different games between two players, picked in turn with their rules, on one device or online, with a bonus for the winner.
 - **Solitaire Challenge** (new game): a Klondike race for two on the same deck, online or against the CPU. Also playable alone, drawing 1 or 3 cards, with its own missions.
 - **Snake**: ten new skins for the snake, each unlocked by one of Snake's own missions (no points), and picked from the new **Skin** button.
-- **Farkle** (new game): dice game for 2–4 players, online, on one device or against the CPU: bank your points or roll again and risk a Farkle.
+- **Farkle** (new game): dice game for 2–4 players, online, on one device or against the CPU, where you bank your points or roll again and risk a Farkle.
 - **Titles and frames**: unlocked at level milestones (5 to 5000), fancier at each step. Choose them in the profile; they show in the leaderboard and next to your name in games.
 - **Sudoku** (new game): single-player game with four levels, notes, hints earned by completing a box and a best time per level; the game in progress is saved.
 - **Sound**: effects for buttons, turns and every game's moves, plus optional music. Set them in the profile's **Audio** section or mute them from the top bar.

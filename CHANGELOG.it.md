@@ -32,7 +32,7 @@ Il formato si basa su [Keep a Changelog](https://keepachangelog.com/it-IT/1.1.0/
 ### Corretto
 
 - **Dama Italiana**: una presa multipla ora mostra ogni salto, uno dopo l'altro, così si vede perché i pezzi sono stati presi. La pedina che si muove scorre sopra la damiera invece che sotto le caselle chiare.
-- **Classifica**: titoli e nomi lunghi non spingono più la tabella fuori dallo schermo sul telefono: livello e titolo vanno sotto il nome.
+- **Classifica**: titoli e nomi lunghi non spingono più la tabella fuori dallo schermo sul telefono, perché livello e titolo vanno sotto il nome.
 - **Fine partita**: il risultato ora compare sempre al centro dello schermo, anche sui telefoni bassi o con la barra del browser visibile.
 
 ## [0.8.0] - 2026-12-17
@@ -63,9 +63,9 @@ Il formato si basa su [Keep a Changelog](https://keepachangelog.com/it-IT/1.1.0/
 
 ### Aggiunto
 
-- **5 Dice** (nuovo gioco): gioco di dadi da 2 a 4 giocatori, online o contro la CPU: tre lanci a turno, blocca i dadi che vuoi tenere e riempi le 13 caselle della tabella.
+- **5 Dice** (nuovo gioco): gioco di dadi da 2 a 4 giocatori, online o contro la CPU. Hai tre lanci a turno, blocchi i dadi che vuoi tenere e riempi le 13 caselle della tabella.
 - **Notifiche**: attivale nel profilo per ricevere inviti a giocare e richieste di amicizia anche con l'app chiusa, e scegli quali ricevere. Così gli amici possono invitarti anche quando sei offline.
-- **Partite sul dispositivo**: ricaricando la pagina, una partita contro la CPU o con amici sullo stesso schermo non va più persa: riprende da dove l'avevi lasciata.
+- **Partite sul dispositivo**: ricaricando la pagina, una partita contro la CPU o con amici sullo stesso schermo non va più persa e riprende da dove l'avevi lasciata.
 
 ### Modificato
 
@@ -98,7 +98,7 @@ Il formato si basa su [Keep a Changelog](https://keepachangelog.com/it-IT/1.1.0/
 ### Corretto
 
 - **Classifica**: aperta direttamente (link o ricarica), non dice più "Server non raggiungibile" con il server attivo; se il caricamento non riesce, il pulsante **Riprova** ci prova di nuovo.
-- **Tema chiaro**: con il "Tema scuro" per i siti di Chrome attivo (Android), i dadi e gli altri dettagli chiari non diventano più scuri e illeggibili: l'app mantiene il tema scelto nel menu.
+- **Tema chiaro**: con il "Tema scuro" per i siti di Chrome attivo (Android), i dadi e gli altri dettagli chiari non diventano più scuri e illeggibili, perché l'app mantiene il tema scelto nel menu.
 - **Rubamazzo**: il tavolo ha sempre spazio per due file di carte, così non si allunga più quando arriva la quinta carta; una fila sola sta al centro.
 
 ## [0.5.0] - 2026-12-15
@@ -111,7 +111,7 @@ Il formato si basa su [Keep a Changelog](https://keepachangelog.com/it-IT/1.1.0/
 
 ### Modificato
 
-- **Pagine di errore**: "pagina non trovata", gioco, modalità o stanza inesistenti e gli errori imprevisti mostrano ora una pagina centrata con un disegno, una breve spiegazione e i pulsanti per tornare ai giochi, su telefono e computer. Un errore non svuota più tutta l'app: la barra in alto resta e **Riprova** ricarica solo la pagina.
+- **Pagine di errore**: "pagina non trovata", gioco, modalità o stanza inesistenti e gli errori imprevisti mostrano ora una pagina centrata con un disegno, una breve spiegazione e i pulsanti per tornare ai giochi, su telefono e computer. Un errore non svuota più tutta l'app, la barra in alto resta e **Riprova** ricarica solo la pagina.
 
 ### Corretto
 
@@ -128,14 +128,14 @@ Il formato si basa su [Keep a Changelog](https://keepachangelog.com/it-IT/1.1.0/
 - **Sudoku**: aggiunta la modalità "1 contro 1 online", in cui due giocatori riempiono la stessa griglia insieme, ogni casella va a chi la trova per primo e vince chi ne trova di più; 5 errori a testa, e la partita dà punti come ogni partita online.
 - **Recupero password**: **Password dimenticata?** nella pagina di accesso manda per email un link, valido 30 minuti, per scegliere una nuova password.
 - **Conferma email**: un'email di benvenuto alla registrazione con un link per confermare l'indirizzo; il profilo mostra se è confermato.
-- **Scopa**: prima della partita si sceglie la durata: chi arriva prima a 11 punti (come prima), partita secca (a pari punti finisce pari) o al meglio di 3 (vince chi vince 2 smazzate; una smazzata pari non conta).
+- **Scopa**: prima della partita si sceglie la durata tra chi arriva prima a 11 punti (come prima), partita secca (a pari punti finisce pari) o al meglio di 3 (vince chi vince 2 smazzate; una smazzata pari non conta).
 - **2048** (nuovo gioco): un rompicapo per un giocatore, con comandi a swipe, frecce o WASD, annulla mossa e un tutorial guidato.
 - **Record per difficoltà**: una nuova scheda Record nella classifica mette in fila i migliori risultati di Snake, Sudoku, Solitario e 2048, una classifica per livello, tra tutti i giocatori o solo gli amici.
 
 ### Modificato
 
 - **Snake**: un record per ogni velocità, mostrato prima e durante la partita; il vecchio record unico vale come quello della Classica.
-- **Briscola e Rubamazzo**: aggiunta la sfida "al meglio di 3": prima della partita scegli una mano secca o una sfida vinta da chi vince per primo 2 mani (una mano pari non conta).
+- **Briscola e Rubamazzo**: aggiunta la sfida "al meglio di 3". Prima della partita scegli una mano secca o una sfida vinta da chi vince per primo 2 mani (una mano pari non conta).
 - **Ludo**: il dado sta sotto il tabellone, a portata di pollice, e mostra chiaramente quando puoi toccarlo per tirare.
 - **Farkle**: si tira toccando i dadi, al posto di un pulsante a parte.
 - **Aggiornamenti**: una nuova versione aspetta, fino a 30 minuti, che in partita online ci siano pochi giocatori.
@@ -151,7 +151,7 @@ Il formato si basa su [Keep a Changelog](https://keepachangelog.com/it-IT/1.1.0/
 - **Maratona** (nuova modalità): una serie al meglio di 3 o di 5 giochi diversi tra due giocatori, scelti a turno con le loro regole, sullo stesso dispositivo o online, con un bonus per chi vince.
 - **Solitario Sfida** (nuovo gioco): una gara a Klondike in due con lo stesso mazzo, online o contro la CPU. Si gioca anche da soli, pescando 1 o 3 carte, con missioni proprie.
 - **Snake**: aggiunte dieci skin per il serpente, ognuna sbloccata da una missione propria di Snake (senza punti), da scegliere con il nuovo pulsante **Skin**.
-- **Farkle** (nuovo gioco): gioco di dadi da 2 a 4 giocatori, online, sullo stesso dispositivo o contro la CPU: incassa i punti o tira ancora rischiando un Farkle.
+- **Farkle** (nuovo gioco): gioco di dadi da 2 a 4 giocatori, online, sullo stesso dispositivo o contro la CPU, in cui incassi i punti o tiri ancora rischiando un Farkle.
 - **Titoli e cornici**: sbloccati ai traguardi di livello (da 5 a 5000), più elaborati a ogni passo. Si scelgono nel profilo e compaiono in classifica e accanto al nome nelle partite.
 - **Sudoku** (nuovo gioco): gioco per un giocatore con quattro livelli, note, aiuti guadagnati completando un riquadro e il tempo migliore per livello; la partita in corso viene salvata.
 - **Audio**: effetti per pulsanti, turni e le mosse di ogni gioco, più una musica facoltativa. Si regolano nella sezione **Audio** del profilo o si silenziano dalla barra in alto.
