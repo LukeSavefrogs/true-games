@@ -208,7 +208,10 @@ export const gameReleases = sqliteTable('game_releases', {
  */
 export const gameAnnouncements = sqliteTable('game_announcements', {
   gameId: text('game_id').primaryKey(),
-  announcedAt: text('announced_at').notNull(),
+  /** When a server took it to send the notification (see ANNOUNCE_STALE_MS). */
+  claimedAt: text('claimed_at').notNull(),
+  /** When the notification went out; null while it's being sent. */
+  sentAt: text('sent_at'),
 });
 
 /**

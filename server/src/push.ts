@@ -1,6 +1,6 @@
 import { generateVAPIDKeys, sendNotification, setVapidDetails, WebPushError } from 'web-push';
 import { DEFAULT_LANG, GAME_NAMES, msg, type GameId, type PushMessage, type SoloGameId } from '@veroplay/shared';
-import { dropPushSubscription, newGamesToAnnounce, pushAudience, pushTargets } from './db';
+import { claimNewGames, dropPushSubscription, markAnnounced, pushAudience, pushTargets } from './db';
 import { isPreview } from './env';
 import { translate } from './translate';
 
@@ -189,21 +189,27 @@ const ANNOUNCE_BATCH = 10;
 
 /**
  * Tells every account with notifications on about the games new in this
- * release (run once at start); returns how many devices got it. Never throws.
+ * release (run at start), or about those a stopped server didn't finish
+ * sending; returns how many devices got it. Never throws.
  */
 export async function announceNewGames(): Promise<number> {
   try {
-    // Recorded even without keys: turning notifications on later must not announce old games.
-    const games = await newGamesToAnnounce();
-    if (games.length === 0 || !keys) return 0;
-    const accounts = await pushAudience('new-game');
+    const { games, retryIn } = await claimNewGames();
+    // Another server is sending some games: if it stops halfway, send them here.
+    if (retryIn !== null) setTimeout(() => void announceNewGames(), retryIn + 1000).unref();
+    if (games.length === 0) return 0;
     let sent = 0;
-    for (let i = 0; i < accounts.length; i += ANNOUNCE_BATCH) {
-      const batch = accounts.slice(i, i + ANNOUNCE_BATCH);
-      const counts = await Promise.all(batch.map((id) => notify(id, { kind: 'new-game', games })));
-      sent += counts.reduce((a, b) => a + b, 0);
+    if (keys) {
+      const accounts = await pushAudience('new-game');
+      for (let i = 0; i < accounts.length; i += ANNOUNCE_BATCH) {
+        const batch = accounts.slice(i, i + ANNOUNCE_BATCH);
+        const counts = await Promise.all(batch.map((id) => notify(id, { kind: 'new-game', games })));
+        sent += counts.reduce((a, b) => a + b, 0);
+      }
+      console.log(`Push: new games announced (${games.join(', ')}) to ${sent} devices`);
     }
-    console.log(`Push: new games announced (${games.join(', ')}) to ${sent} devices`);
+    // Marked even without keys: turning notifications on later must not announce old games.
+    await markAnnounced(games);
     return sent;
   } catch (e) {
     console.error('Push: new games not announced', e);

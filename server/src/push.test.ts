@@ -146,6 +146,20 @@ describe('push notifications', () => {
     expect((await db.pushTargets('bruno', 'invite')).targets).toHaveLength(db.MAX_PUSH_DEVICES);
   });
 
+  it('sends again the games a stopped server did not finish', async () => {
+    const start = Date.now() - 3 * db.ANNOUNCE_STALE_MS;
+    // A server claims them and stops before sending.
+    const first = await db.claimNewGames(start);
+    expect(first.games).toContain('blocks');
+    expect(first.retryIn).toBeNull();
+    // Another server, a minute later: still being sent, look again later.
+    const second = await db.claimNewGames(start + 60_000);
+    expect(second.games).toEqual([]);
+    expect(second.retryIn).toBe(db.ANNOUNCE_STALE_MS - 60_000);
+    // Once the claim is stale, it takes them over.
+    expect((await db.claimNewGames(start + db.ANNOUNCE_STALE_MS)).games).toEqual(first.games);
+  });
+
   it('announces the new games once, to whoever keeps them on', async () => {
     await db.setPushKind('bruno', 'new-game', false);
     sent.length = 0;

@@ -1,7 +1,7 @@
 {
   "version": "6",
   "dialect": "sqlite",
-  "id": "68852d7e-c230-47cd-8d04-fa1dcdae6094",
+  "id": "cc74162e-ebf8-4903-8635-b0991421bc39",
   "prevId": "3523826f-17ab-4bcd-a280-e450326075d4",
   "tables": {
     "email_verifications": {
@@ -220,11 +220,18 @@
           "notNull": true,
           "autoincrement": false
         },
-        "announced_at": {
-          "name": "announced_at",
+        "claimed_at": {
+          "name": "claimed_at",
           "type": "text",
           "primaryKey": false,
           "notNull": true,
+          "autoincrement": false
+        },
+        "sent_at": {
+          "name": "sent_at",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": false,
           "autoincrement": false
         }
       },

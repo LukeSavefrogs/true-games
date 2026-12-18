@@ -1,5 +1,5 @@
 {
-  "id": "64c993c0-c23c-4c44-9402-99ed7c57f7ed",
+  "id": "566bb9c3-22a7-4c11-b5e0-58eb23318386",
   "prevId": "27c007e6-c710-4c6e-83c0-13bfd1260304",
   "version": "7",
   "dialect": "postgresql",
@@ -240,11 +240,17 @@
           "primaryKey": true,
           "notNull": true
         },
-        "announced_at": {
-          "name": "announced_at",
+        "claimed_at": {
+          "name": "claimed_at",
           "type": "text",
           "primaryKey": false,
           "notNull": true
+        },
+        "sent_at": {
+          "name": "sent_at",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": false
         }
       },
       "indexes": {},

@@ -2,7 +2,7 @@ import { mkdirSync } from 'node:fs';
 import { dirname } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { createClient } from '@libsql/client';
-import { and, asc, count, desc, eq, inArray, notInArray, or, sql, type SQL } from 'drizzle-orm';
+import { and, asc, count, desc, eq, inArray, isNull, notInArray, or, sql, type SQL } from 'drizzle-orm';
 import { drizzle as drizzleLibsql, type LibSQLDatabase } from 'drizzle-orm/libsql';
 import { migrate as migrateLibsql } from 'drizzle-orm/libsql/migrator';
 import { drizzle as drizzlePg } from 'drizzle-orm/node-postgres';
@@ -156,25 +156,69 @@ async function trackReleases() {
 }
 
 /**
- * Records the games not announced yet and returns the ones to announce now,
- * oldest first: only those this server recorded, since another server
- * starting now may record them first.
+ * A game claimed longer ago than this and still not sent belongs to a server
+ * that stopped while sending: another server sends it again. Sending takes
+ * far less.
  */
-export async function newGamesToAnnounce(): Promise<(GameId | SoloGameId)[]> {
-  const saved = await db.select({ gameId: gameAnnouncements.gameId }).from(gameAnnouncements);
+export const ANNOUNCE_STALE_MS = 10 * 60 * 1000;
+
+/**
+ * Claims the games to announce, oldest first: the new ones (recorded now) and
+ * those whose sending stopped halfway. A game claimed by another server is
+ * skipped, so two servers never send it together; `retryIn` says when to look
+ * again if a claim may still turn stale.
+ */
+export async function claimNewGames(
+  now = Date.now(),
+): Promise<{ games: (GameId | SoloGameId)[]; retryIn: number | null }> {
+  const saved = await db.select().from(gameAnnouncements);
+  const claimedAt = new Date(now).toISOString();
+  const mine = new Set<string>();
   const fresh = newGames(
     saved.map((r) => r.gameId),
     ADDED_AT,
   );
-  if (fresh.length === 0) return [];
-  const announcedAt = new Date().toISOString();
-  const inserted = await db
-    .insert(gameAnnouncements)
-    .values(fresh.map((gameId) => ({ gameId, announcedAt })))
-    .onConflictDoNothing()
-    .returning({ gameId: gameAnnouncements.gameId });
-  const mine = new Set(inserted.map((r) => r.gameId));
-  return fresh.filter((g) => mine.has(g)) as (GameId | SoloGameId)[];
+  if (fresh.length > 0) {
+    const inserted = await db
+      .insert(gameAnnouncements)
+      .values(fresh.map((gameId) => ({ gameId, claimedAt })))
+      .onConflictDoNothing()
+      .returning({ gameId: gameAnnouncements.gameId });
+    for (const r of inserted) mine.add(r.gameId);
+  }
+  let retryIn: number | null = null;
+  for (const r of saved) {
+    if (r.sentAt !== null || !(r.gameId in ADDED_AT)) continue;
+    const age = now - Date.parse(r.claimedAt);
+    if (age < ANNOUNCE_STALE_MS) {
+      retryIn = Math.min(retryIn ?? ANNOUNCE_STALE_MS, ANNOUNCE_STALE_MS - age);
+      continue;
+    }
+    // Taken only if nobody else took it since it was read.
+    const taken = await db
+      .update(gameAnnouncements)
+      .set({ claimedAt })
+      .where(
+        and(
+          eq(gameAnnouncements.gameId, r.gameId),
+          eq(gameAnnouncements.claimedAt, r.claimedAt),
+          isNull(gameAnnouncements.sentAt),
+        ),
+      )
+      .returning({ gameId: gameAnnouncements.gameId });
+    if (taken.length > 0) mine.add(r.gameId);
+  }
+  const games = newGames([], ADDED_AT).filter((g) => mine.has(g)) as (GameId | SoloGameId)[];
+  return { games, retryIn };
+}
+
+/** Marks the games as announced, once their notification went out. */
+export async function markAnnounced(games: readonly string[]) {
+  if (games.length === 0) return;
+  await db
+    .update(gameAnnouncements)
+    .set({ sentAt: new Date().toISOString() })
+    .where(inArray(gameAnnouncements.gameId, [...games]));
 }
 
 // Portable sums: in PostgreSQL SUM returns bigint, which arrives as a string.
