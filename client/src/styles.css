@@ -714,6 +714,8 @@ h2,
 }
 .sort-menu {
   position: relative;
+  /* On the right even when it goes to a new line. */
+  margin-left: auto;
 }
 .sort-toggle {
   display: inline-flex;
@@ -908,6 +910,7 @@ h2,
   background: none;
   border-radius: 8px;
   text-align: left;
+  white-space: nowrap;
 }
 .sort-list button:hover {
   background: var(--bg-2);

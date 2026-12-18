@@ -1,7 +1,7 @@
 import type { MessageDescriptor } from '@lingui/core';
 import { t, ph, msg } from '@lingui/core/macro';
 
-import { CATEGORY, type GameCategory, playerCounts } from '@veroplay/shared';
+import { type CatalogPrefs, CATEGORY, type GameCategory, playerCounts } from '@veroplay/shared';
 import Fuse from 'fuse.js';
 import { Search, Star, Trophy } from 'lucide-react';
 import { useEffect, useState } from 'react';
@@ -17,12 +17,13 @@ import { locale, tr } from '../i18n';
 import { leaveIdleRoom } from '../net/activeGame';
 import { loadCatalogPrefs, toggleFavorite, useCatalogPrefs } from '../net/catalog';
 
-type Sort = 'recent' | 'name' | 'played';
+type Sort = 'recent' | 'name' | 'played' | 'popular';
 
 const SORTS: { value: Sort; label: MessageDescriptor }[] = [
   { value: 'recent', label: msg`Più recenti` },
   { value: 'name', label: msg`Ordine alfabetico` },
-  { value: 'played', label: msg`Più giocati` },
+  { value: 'played', label: msg`Più giocati da te` },
+  { value: 'popular', label: msg`Più giocati da tutti` },
 ];
 
 const SORT_KEY = 'veroplay:catalog-sort';
@@ -64,11 +65,12 @@ const byRecent = (a: GameUi, b: GameUi) => Date.parse(b.addedAt) - Date.parse(a.
 const byName = (a: GameUi, b: GameUi) => tr(a.name).localeCompare(tr(b.name), locale());
 
 /** Favorites first (in the same order), then the other games. */
-function sortGames(games: GameUi[], sort: Sort, favorites: string[], plays: Record<string, number>) {
+function sortGames(games: GameUi[], sort: Sort, favorites: string[], prefs: CatalogPrefs | null) {
+  const plays = (sort === 'popular' ? prefs?.allPlays : prefs?.plays) ?? {};
   const compare =
     sort === 'name'
       ? byName
-      : sort === 'played'
+      : sort === 'played' || sort === 'popular'
         ? (a: GameUi, b: GameUi) => (plays[b.id] ?? 0) - (plays[a.id] ?? 0) || byRecent(a, b)
         : byRecent;
   const sorted = [...games].sort(compare);
@@ -101,7 +103,7 @@ export function Home() {
     ),
     sort,
     favorites,
-    prefs?.plays ?? {},
+    prefs,
   );
 
   const changeSort = (s: Sort) => {
