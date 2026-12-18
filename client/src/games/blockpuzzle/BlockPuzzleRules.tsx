@@ -66,6 +66,12 @@ export function BlockPuzzleRules() {
                 Oppure <b>tocca</b> un pezzo (si illumina) e poi tocca la casella dove vuoi il suo centro.
               </Trans>
             </li>
+            <li>
+              <Trans>
+                Sul computer puoi usare anche la tastiera: <b>1</b>, <b>2</b> o <b>3</b> per scegliere un pezzo, le{' '}
+                <b>frecce</b> per spostarlo sulla griglia e <b>Invio</b> o la <b>barra spaziatrice</b> per metterlo.
+              </Trans>
+            </li>
           </ul>
           <p>{t`Mentre scegli il posto, la griglia mostra dove andrà il pezzo e fa brillare le righe e le colonne che si libereranno.`}</p>
           <RulesExample caption={t`Una riga piena si libera.`}>

@@ -4436,6 +4436,10 @@ msgid "Oppure <0>tocca</0> un pezzo (si illumina) e poi tocca la casella dove vu
 msgstr "O <0>toca</0> una pieza (se ilumina) y luego toca la casilla donde quieres su centro."
 
 #: src/games/blockpuzzle/BlockPuzzleRules.tsx
+msgid "Sul computer puoi usare anche la tastiera: <0>1</0>, <1>2</1> o <2>3</2> per scegliere un pezzo, le <3>frecce</3> per spostarlo sulla griglia e <4>Invio</4> o la <5>barra spaziatrice</5> per metterlo."
+msgstr "En el ordenador también puedes usar el teclado: <0>1</0>, <1>2</1> o <2>3</2> para elegir una pieza, las <3>flechas</3> para moverla por el tablero e <4>Intro</4> o la <5>barra espaciadora</5> para colocarla."
+
+#: src/games/blockpuzzle/BlockPuzzleRules.tsx
 msgid "Mentre scegli il posto, la griglia mostra dove andrà il pezzo e fa brillare le righe e le colonne che si libereranno."
 msgstr "Mientras eliges el sitio, el tablero muestra dónde irá la pieza y hace brillar las filas y columnas que se eliminarán."
 

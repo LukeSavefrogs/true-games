@@ -4436,6 +4436,10 @@ msgid "Oppure <0>tocca</0> un pezzo (si illumina) e poi tocca la casella dove vu
 msgstr "Or <0>tap</0> a piece (it lights up) and then tap the square where you want its middle."
 
 #: src/games/blockpuzzle/BlockPuzzleRules.tsx
+msgid "Sul computer puoi usare anche la tastiera: <0>1</0>, <1>2</1> o <2>3</2> per scegliere un pezzo, le <3>frecce</3> per spostarlo sulla griglia e <4>Invio</4> o la <5>barra spaziatrice</5> per metterlo."
+msgstr "On a computer you can also use the keyboard: <0>1</0>, <1>2</1> or <2>3</2> to pick a piece, the <3>arrows</3> to move it on the board and <4>Enter</4> or the <5>space bar</5> to place it."
+
+#: src/games/blockpuzzle/BlockPuzzleRules.tsx
 msgid "Mentre scegli il posto, la griglia mostra dove andrà il pezzo e fa brillare le righe e le colonne che si libereranno."
 msgstr "While you pick the spot, the board shows where the piece will go and makes the rows and columns that will clear glow."
 

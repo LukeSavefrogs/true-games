@@ -280,6 +280,41 @@ function BlockPuzzleGame({ saved, size, onAgain, onSetup }: GameProps) {
     }
   }
 
+  // Keyboard: 1, 2, 3 pick a piece, the arrows move it on the board, Enter or Space puts it there, Esc lets it go.
+  const keys = useRef({ selected, hover, state, tapCell });
+  keys.current = { selected, hover, state, tapCell };
+  useEffect(() => {
+    const onKey = (e: KeyboardEvent) => {
+      if (e.ctrlKey || e.metaKey || e.altKey || dialogOpen()) return;
+      const { selected: sel, hover: at, state: s, tapCell: put } = keys.current;
+      if (s.over) return;
+      const slot = ['1', '2', '3'].indexOf(e.key);
+      if (slot >= 0) {
+        if (s.tray[slot] == null) return;
+        setSelected((cur) => (cur === slot ? null : slot));
+        setHover((h) => h ?? Math.floor((s.size * s.size) / 2));
+      } else if (e.key === 'Escape' && sel !== null) {
+        setSelected(null);
+      } else if (sel !== null && e.key.startsWith('Arrow')) {
+        const c = at ?? Math.floor((s.size * s.size) / 2);
+        const x = c % s.size;
+        const y = Math.floor(c / s.size);
+        const dx = e.key === 'ArrowLeft' ? -1 : e.key === 'ArrowRight' ? 1 : 0;
+        const dy = e.key === 'ArrowUp' ? -1 : e.key === 'ArrowDown' ? 1 : 0;
+        const nx = Math.min(Math.max(x + dx, 0), s.size - 1);
+        const ny = Math.min(Math.max(y + dy, 0), s.size - 1);
+        setHover(ny * s.size + nx);
+      } else if (sel !== null && (e.key === 'Enter' || e.key === ' ')) {
+        // A focused tray button would also take Enter as a click.
+        if ((e.target as HTMLElement).closest?.('.bp-slot')) return;
+        put(at ?? Math.floor((s.size * s.size) / 2));
+      } else return;
+      e.preventDefault();
+    };
+    window.addEventListener('keydown', onKey);
+    return () => window.removeEventListener('keydown', onKey);
+  }, []);
+
   function tapPiece(slot: number) {
     if (justDragged() || state.over) return;
     setSelected((s) => (s === slot ? null : slot));
