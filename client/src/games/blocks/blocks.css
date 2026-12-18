@@ -177,12 +177,16 @@
   align-items: stretch;
   align-self: stretch;
   width: 5.6rem;
+  /* The next piece's box, and the faster button as big as it. */
+  --blocks-box: 4.85rem;
 }
 /* At the bottom, by the thumb: held down, the piece falls faster. */
 .blocks-fast {
   margin-top: auto;
+  height: var(--blocks-box);
 }
 .blocks-next {
+  height: var(--blocks-box);
   display: flex;
   flex-direction: column;
   align-items: center;
