@@ -195,7 +195,9 @@ function BlockPuzzleGame({ saved, size, onAgain, onSetup }: GameProps) {
   function finish(s: BlockPuzzleState) {
     if (!moved.current) return false;
     reportSolo(blockPuzzleResult(s, seconds.current));
-    return saveBest(s.size, s.score);
+    // The first game on a board sets its record without celebrating it.
+    const before = readBest()[s.size];
+    return saveBest(s.size, s.score) && before > 0;
   }
 
   /** Places the piece of tray slot `slot` at column x, row y; false if it doesn't fit. */
