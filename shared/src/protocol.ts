@@ -198,6 +198,14 @@ export interface PushSubscriptionJSON {
   keys: { p256dh: string; auth: string };
 }
 
+/** A game finished on the device against the CPU or with friends on the same screen. */
+export interface LocalGame {
+  /** Random id made by the client: a game sent twice is saved once. */
+  id: string;
+  gameId: GameId;
+  mode: 'cpu' | 'local';
+}
+
 /** Per-player data used to order the home catalog. */
 export interface CatalogPrefs {
   /** Starred games, oldest first. */
@@ -254,6 +262,12 @@ export interface ClientToServer {
     p: { results: unknown[]; name?: string },
     ack: (r: Ack<{ saved: string[]; refused: string[] }>) => void,
   ) => void;
+  /**
+   * Games finished on the device against the CPU or on the same screen
+   * (LocalGames, at most SOLO_BATCH), to know which are played most. The
+   * reply lists the ids saved and the ones refused (invalid).
+   */
+  'local:finished': (p: { results: unknown[] }, ack: (r: Ack<{ saved: string[]; refused: string[] }>) => void) => void;
   'catalog:prefs': (ack: (r: Ack<{ prefs: CatalogPrefs }>) => void) => void;
   /** Stars or unstars a game for the current player. */
   'catalog:favorite': (p: { gameId: string; favorite: boolean }, ack: (r: Ack) => void) => void;

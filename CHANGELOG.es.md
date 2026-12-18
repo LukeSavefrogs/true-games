@@ -19,6 +19,7 @@ El formato se basa en [Keep a Changelog](https://keepachangelog.com/es-ES/1.1.0/
 ### Corregido
 
 - **Lluvia de bloques**, **Snake**, **Sudoku**, **2048**, **Rompecabezas del 15** y **Atrapa el topo**: el resultado al final de la partida ahora aparece en el centro de la pantalla, como en los demás juegos, y no encima del tablero.
+- **Piedra, Papel o Tijera**: contra la CPU, el sonido final ya no suena antes de que se descubra la última ronda.
 
 ## [0.9.0] - 2026-12-18
 

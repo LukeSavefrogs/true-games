@@ -4,6 +4,7 @@
  */
 import {
   isCatalogGameId,
+  isGameId,
   LANGS,
   msg,
   PUSH_KINDS,
@@ -107,6 +108,13 @@ export const recordsPayload = z.object({
 export const soloPayload = z.object({
   results: z.array(z.unknown()).min(1).max(SOLO_BATCH),
   name: z.unknown(),
+});
+export const localPayload = z.object({ results: z.array(z.unknown()).min(1).max(SOLO_BATCH) });
+/** One of the games of `localPayload`. */
+export const localGame = z.object({
+  id: z.string().regex(/^[\w-]{8,64}$/),
+  gameId: z.custom<GameId>((v) => isGameId(v)),
+  mode: z.enum(['cpu', 'local']),
 });
 export const favoritePayload = z.object({ gameId, favorite: z.boolean() });
 export const userPayload = z.object({ userId });

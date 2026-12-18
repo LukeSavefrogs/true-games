@@ -11,6 +11,7 @@ import { findGame, type LocalMode } from '../games';
 import { SaveScope } from '../games/saveLocal';
 import { isResumable } from '../games/suspended';
 import { tr } from '../i18n';
+import { ReportLocalGames } from '../net/localGames';
 import { useMidGame, usePlayingHere } from '../net/localPlay';
 import GameDie from '~icons/noto/game-die';
 
@@ -63,6 +64,7 @@ export function LocalPage() {
           {/* A reload brings the game back; leaving the page forgets it. */}
           <SaveScope key={`${game.id}/${mode}`} name={`${game.id}/${mode}`} page>
             <game.Local mode={mode as LocalMode} />
+            {!game.solo && (mode === 'cpu' || mode === 'local') && <ReportLocalGames gameId={game.id} mode={mode} />}
           </SaveScope>
         </SuspendedGuard>
       )}

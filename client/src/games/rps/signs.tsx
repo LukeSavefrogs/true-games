@@ -110,5 +110,7 @@ export function useReveal(rounds: number) {
       setBusy(false);
     };
   }, [rounds]);
-  return { chant, busy };
+  // Busy from the very first render of a new round, before the effect starts the
+  // reveal: the end screen would flash, and count the game twice.
+  return { chant, busy: busy || rounds > seen.current };
 }
