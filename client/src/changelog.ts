@@ -1,4 +1,7 @@
 import type { Lang } from '@veroplay/shared';
+import type { ListItem, Nodes } from 'mdast';
+import { fromMarkdown } from 'mdast-util-from-markdown';
+import { toString as plainText } from 'mdast-util-to-string';
 
 /*
  * The changelog shown in the app (/changelog): CHANGELOG.md (English) and its
@@ -15,7 +18,7 @@ const FILES = {
 export interface ChangelogSection {
   /** "Added", "Changed", "Fixed"… in the file's language. */
   title: string;
-  /** Inline Markdown: `code`, **bold** and [links](url); paragraphs split by a blank line. */
+  /** Each entry's Markdown, without its list marker and indentation. */
   items: string[];
 }
 
@@ -30,52 +33,46 @@ export interface Release {
 /** Changelog in a language, newest release first. */
 export const loadChangelog = async (lang: Lang) => parseChangelog((await FILES[lang]()).default);
 
-const RELEASE = /^## \[([^\]]+)\](?:\s+-\s+(\d{4}-\d{2}-\d{2}))?/;
+const RELEASE = /^\[([^\]]+)\](?:\s+-\s+(\d{4}-\d{2}-\d{2}))?/;
 
 /**
  * Reads a Keep a Changelog file: `## [version] - date` headings, `### type`
- * sections and `- ` items, whose wrapped lines are indented. An indented line
- * after a blank one starts a new paragraph of the item. The title, intro and
- * link references are left out.
+ * sections and their list items. The title, intro and link references are
+ * left out.
  */
 export function parseChangelog(text: string): Release[] {
   const releases: Release[] = [];
   let section: ChangelogSection | undefined;
-  let blank = false;
-  for (const line of text.split(/\r?\n/)) {
-    const release = RELEASE.exec(line);
-    if (release) {
+  for (const node of fromMarkdown(text).children) {
+    if (node.type === 'heading' && node.depth === 2) {
+      // From the source: a link definition would turn `[1.0.0]` into a link.
+      const release = RELEASE.exec(source(text, node).replace(/^#+\s*/, ''));
+      section = undefined;
+      if (!release) continue;
       const version = release[1]!.toLowerCase() === 'unreleased' ? null : release[1]!;
       releases.push({ version, date: release[2] ?? null, sections: [] });
-      section = undefined;
-    } else if (line.startsWith('### ') && releases.length) {
-      section = { title: line.slice(4).trim(), items: [] };
+    } else if (node.type === 'heading' && node.depth === 3 && releases.length) {
+      section = { title: plainText(node).trim(), items: [] };
       releases.at(-1)!.sections.push(section);
-    } else if (line.startsWith('- ') && section) {
-      section.items.push(line.slice(2).trim());
-    } else if (/^\s+\S/.test(line) && section?.items.length) {
-      section.items[section.items.length - 1] += `${blank ? '\n\n' : ' '}${line.trim()}`;
+    } else if (node.type === 'list' && section) {
+      for (const item of node.children) section.items.push(itemSource(text, item));
     }
-    blank = line.trim() === '';
   }
   return releases.filter((r) => r.sections.some((s) => s.items.length));
 }
 
-export type Inline = { text: string } | { code: string } | { bold: string } | { link: string; href: string };
+/** A node's Markdown as written in the file. */
+const source = (text: string, node: Nodes) => text.slice(node.position?.start.offset, node.position?.end.offset);
 
-const INLINE = /`([^`]+)`|\*\*([^*]+)\*\*|\[([^\]]+)\]\(([^)\s]+)\)/g;
-
-/** Splits an item's inline Markdown into plain text, code, bold and links. */
-export function parseInline(text: string): Inline[] {
-  const parts: Inline[] = [];
-  let last = 0;
-  for (const m of text.matchAll(INLINE)) {
-    if (m.index > last) parts.push({ text: text.slice(last, m.index) });
-    if (m[1] !== undefined) parts.push({ code: m[1] });
-    else if (m[2] !== undefined) parts.push({ bold: m[2] });
-    else parts.push({ link: m[3]!, href: m[4]! });
-    last = m.index + m[0].length;
-  }
-  if (last < text.length) parts.push({ text: text.slice(last) });
-  return parts;
+/** A list item's Markdown as written in the file, without its indentation. */
+function itemSource(text: string, item: ListItem): string {
+  const first = item.children[0]?.position;
+  const last = item.children.at(-1)?.position;
+  if (!first || !last) return '';
+  const indent = first.start.column - 1;
+  return text
+    .slice(first.start.offset, last.end.offset)
+    .split('\n')
+    .map((line) => line.replace(new RegExp(`^ {0,${indent}}`), ''))
+    .join('\n');
 }
