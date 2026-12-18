@@ -15,7 +15,7 @@ const FILES = {
 export interface ChangelogSection {
   /** "Added", "Changed", "Fixed"… in the file's language. */
   title: string;
-  /** Inline Markdown: `code`, **bold** and [links](url). */
+  /** Inline Markdown: `code`, **bold** and [links](url); paragraphs split by a blank line. */
   items: string[];
 }
 
@@ -34,12 +34,14 @@ const RELEASE = /^## \[([^\]]+)\](?:\s+-\s+(\d{4}-\d{2}-\d{2}))?/;
 
 /**
  * Reads a Keep a Changelog file: `## [version] - date` headings, `### type`
- * sections and `- ` items, whose wrapped lines are indented. The title,
- * intro and link references are left out.
+ * sections and `- ` items, whose wrapped lines are indented. An indented line
+ * after a blank one starts a new paragraph of the item. The title, intro and
+ * link references are left out.
  */
 export function parseChangelog(text: string): Release[] {
   const releases: Release[] = [];
   let section: ChangelogSection | undefined;
+  let blank = false;
   for (const line of text.split(/\r?\n/)) {
     const release = RELEASE.exec(line);
     if (release) {
@@ -52,8 +54,9 @@ export function parseChangelog(text: string): Release[] {
     } else if (line.startsWith('- ') && section) {
       section.items.push(line.slice(2).trim());
     } else if (/^\s+\S/.test(line) && section?.items.length) {
-      section.items[section.items.length - 1] += ` ${line.trim()}`;
+      section.items[section.items.length - 1] += `${blank ? '\n\n' : ' '}${line.trim()}`;
     }
+    blank = line.trim() === '';
   }
   return releases.filter((r) => r.sections.some((s) => s.items.length));
 }

@@ -33,6 +33,11 @@ describe('parseChangelog', () => {
     ]);
   });
 
+  it('keeps the paragraphs of an item', () => {
+    const text = '## [0.1.0] - 2026-12-13\n\n### Added\n\n- First\n  line.\n\n  Second.\n\n- Next.';
+    expect(parseChangelog(text)[0]!.sections[0]!.items).toEqual(['First line.\n\nSecond.', 'Next.']);
+  });
+
   it('leaves out releases without items', () => {
     expect(parseChangelog('## [Unreleased]\n\n## [0.1.0] - 2026-12-13\n\n### Added\n\n- X')).toHaveLength(1);
   });

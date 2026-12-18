@@ -3027,6 +3027,12 @@ body:has(.reactions) .toasts {
 .changelog-release li + li {
   margin-top: 0.35rem;
 }
+.changelog-release li p {
+  margin: 0;
+}
+.changelog-release li p + p {
+  margin-top: 0.3rem;
+}
 .changelog-release code {
   font-size: 0.88em;
   padding: 0.05rem 0.3rem;

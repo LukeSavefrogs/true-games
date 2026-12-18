@@ -4,10 +4,10 @@ import { useEffect, useState } from 'react';
 import { loadChangelog, parseInline, type Release } from '../changelog';
 import { locale, useLang } from '../i18n';
 
-/** An item's inline Markdown, as elements. */
-function Item({ text }: { text: string }) {
+/** A paragraph's inline Markdown, as elements. */
+function Paragraph({ text }: { text: string }) {
   return (
-    <li>
+    <p>
       {parseInline(text).map((part, i) =>
         'code' in part ? (
           <code key={i}>{part.code}</code>
@@ -21,6 +21,17 @@ function Item({ text }: { text: string }) {
           part.text
         ),
       )}
+    </p>
+  );
+}
+
+/** An item, one paragraph per blank-line-separated block. */
+function Item({ text }: { text: string }) {
+  return (
+    <li>
+      {text.split('\n\n').map((paragraph, i) => (
+        <Paragraph key={i} text={paragraph} />
+      ))}
     </li>
   );
 }
