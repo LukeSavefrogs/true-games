@@ -15,6 +15,7 @@ Il formato si basa su [Keep a Changelog](https://keepachangelog.com/it-IT/1.1.0/
 ### Modificato
 
 - **Schermi del computer**: tutte le pagine ora hanno la stessa larghezza, così la barra in alto non si sposta più da una pagina all'altra. Il profilo è su due colonne, mentre classifica, amici e **Novità** usano tutta la pagina. Sui telefoni in verticale non cambia nulla.
+- **Catalogo dei giochi**: il pulsante per ordinare ora mostra l'ordine in uso, e la tua scelta resta salvata quando riapri il sito. **Più giocati** ora conta le partite di tutti i giocatori, non solo le tue.
 
 ### Corretto
 
