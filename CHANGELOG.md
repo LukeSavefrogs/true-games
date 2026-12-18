@@ -10,7 +10,7 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 
 ### Fixed
 
-- **Block Rain**: the end-of-game result now shows in the middle of the screen, like in the other games, instead of over the board.
+- **Block Rain**, **Snake**, **Sudoku**, **2048**, **15 Puzzle** and **Catch the Mole**: the end-of-game result now shows in the middle of the screen, like in the other games, instead of over the board.
 
 ## [0.9.0] - 2026-12-18
 
