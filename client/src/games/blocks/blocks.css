@@ -175,7 +175,12 @@
   flex-direction: column;
   gap: 0.6rem;
   align-items: stretch;
+  align-self: stretch;
   width: 5.6rem;
+}
+/* At the bottom, by the thumb: held down, the piece falls faster. */
+.blocks-fast {
+  margin-top: auto;
 }
 .blocks-next {
   display: flex;

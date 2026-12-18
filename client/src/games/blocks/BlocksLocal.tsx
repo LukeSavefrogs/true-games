@@ -506,7 +506,13 @@ function BlocksGame({ level, record, controls, onFinish, onChange }: GameProps) 
             </button>
             {/* With swipes, held down it makes the piece fall faster. */}
             {controls === 'swipe' && (
-              <PadButton action="down" label={t`Più veloce`} onAct={act} repeat className="btn blocks-pause-btn" />
+              <PadButton
+                action="down"
+                label={t`Più veloce`}
+                onAct={act}
+                repeat
+                className="btn blocks-pause-btn blocks-fast"
+              />
             )}
           </div>
         </div>
