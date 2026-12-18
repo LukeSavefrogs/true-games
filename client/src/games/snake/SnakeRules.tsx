@@ -1,8 +1,9 @@
 import { t } from '@lingui/core/macro';
 import { Trans } from '@lingui/react/macro';
-import { SNAKE_MAX_FRUITS, SNAKE_WRAP_AFTER } from '@veroplay/shared';
+import { SNAKE_MAX_FRUITS, SNAKE_POTION_AFTER, SNAKE_SHIELD_MS, SNAKE_WRAP_AFTER } from '@veroplay/shared';
 import { RulesArrow, RulesExample, RulesSections } from '../../components/RulesLayout';
 import { FRUIT_ICONS } from './SnakeBoard';
+import { Potion } from './SnakeShield';
 import './snake.css';
 
 /**
@@ -32,6 +33,7 @@ function MiniArena({ rows, wraps }: { rows: string[]; wraps?: boolean }) {
 export function SnakeRules() {
   const icons = Object.values(FRUIT_ICONS);
   const lastDeadly = SNAKE_WRAP_AFTER - 1;
+  const shieldSeconds = SNAKE_SHIELD_MS / 1000;
   return (
     <RulesSections
       goal={<p>{t`Guidare il serpente per mangiare più frutta possibile e battere il proprio record.`}</p>}
@@ -53,6 +55,17 @@ export function SnakeRules() {
             {icons.map((Icon, i) => (
               <Icon key={i} width={28} height={28} />
             ))}
+          </p>
+          <p>
+            <Trans>
+              Dal {SNAKE_POTION_AFTER}° frutto in poi, ogni tanto compare una <b>Pozione Scudo</b>. Chi la raccoglie ha
+              uno scudo turchese per {shieldSeconds} secondi: il serpente può attraversare il proprio corpo, senza
+              accelerare né allungarsi. Accanto alla testa si leggono i secondi rimasti, e negli ultimi 2 lo scudo
+              lampeggia.
+            </Trans>
+          </p>
+          <p className="rules-snake-fruits" aria-hidden>
+            <Potion width={32} height={32} />
           </p>
           <p>{t`Prima della partita si sceglie la velocità:`}</p>
           <ul>
@@ -91,8 +104,8 @@ export function SnakeRules() {
             <Trans>
               Dal {SNAKE_WRAP_AFTER}° frutto mangiato in poi i bordi si possono attraversare: il serpente esce da un
               lato e rientra da quello opposto, con la stessa direzione e la stessa velocità. Da quel momento si perde
-              solo se la testa urta il corpo del serpente. Non compare nessun avviso: il bordo dell'arena diventa piano
-              piano tratteggiato.
+              solo se la testa urta il corpo del serpente senza lo scudo. Non compare nessun avviso: il bordo dell'arena
+              diventa piano piano tratteggiato.
             </Trans>
           </p>
           <RulesExample caption={t`Dal ${SNAKE_WRAP_AFTER}° frutto la testa esce da destra e rientra da sinistra.`}>

@@ -8,7 +8,20 @@ import { msg } from '@lingui/core/macro';
  */
 
 export type SnakeSkinId =
-  'mint' | 'coral' | 'lavender' | 'ocean' | 'bee' | 'tiger' | 'night' | 'dragon' | 'ghost' | 'rainbow' | 'gold';
+  | 'mint'
+  | 'coral'
+  | 'lavender'
+  | 'ocean'
+  | 'bee'
+  | 'berry'
+  | 'candy'
+  | 'tiger'
+  | 'night'
+  | 'dragon'
+  | 'ghost'
+  | 'amethyst'
+  | 'rainbow'
+  | 'gold';
 
 /** Light, middle and dark colour of a segment's shading. */
 export type SnakeShade = readonly [string, string, string];
@@ -81,6 +94,26 @@ export const SNAKE_SKINS: readonly SnakeSkin[] = [
     blush: '#ff9d6b',
   },
   {
+    id: 'berry',
+    name: msg`Frutti di bosco`,
+    bands: [
+      ['#f7b3d2', '#d9568f', '#a52a63'],
+      ['#c9b0ee', '#8b62c4', '#5d3a94'],
+    ],
+    stroke: '#6b1f4a',
+    blush: '#ffb3cf',
+  },
+  {
+    id: 'candy',
+    name: msg`Zucchero filato`,
+    bands: [
+      ['#fff0f8', '#ffbfe0', '#f08fc0'],
+      ['#f3f6ff', '#c3d3ff', '#93a9ea'],
+    ],
+    stroke: '#b0649a',
+    wear: 'bow',
+  },
+  {
     id: 'tiger',
     name: msg`Tigre`,
     bands: [
@@ -122,6 +155,14 @@ export const SNAKE_SKINS: readonly SnakeSkin[] = [
     stroke: '#9aa0d6',
     fade: true,
     blush: '#c9b6ff',
+  },
+  {
+    id: 'amethyst',
+    name: msg`Ametista`,
+    bands: [['#f3c9ff', '#b45be0', '#7226a6']],
+    stroke: '#4a1373',
+    marks: 'sparkles',
+    blush: '#ff9de0',
   },
   {
     id: 'rainbow',

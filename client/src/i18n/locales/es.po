@@ -9611,6 +9611,19 @@ msgid "Resisti {0} in una partita"
 msgstr "Aguanta {0} en una partida"
 
 #: src/games/snake/SnakeCollection.tsx
+msgid "Raccogli la tua prima Pozione Scudo"
+msgstr "Recoge tu primera Poción Escudo"
+
+#. placeholder {0}: goal.count
+#: src/games/snake/SnakeCollection.tsx
+msgid "{0, plural, one {Raccogli # Pozione Scudo in una partita} other {Raccogli # Pozioni Scudo in una partita}}"
+msgstr "{0, plural, one {Recoge # Poción Escudo en una partida} other {Recoge # Pociones Escudo en una partida}}"
+
+#: src/games/snake/SnakeCollection.tsx
+msgid "Attraversa il tuo corpo grazie allo scudo"
+msgstr "Atraviesa tu propio cuerpo gracias al escudo"
+
+#: src/games/snake/SnakeCollection.tsx
 msgid "Skin"
 msgstr "Aspectos"
 
@@ -9705,6 +9718,10 @@ msgid "Mangiando un frutto il serpente cresce di un pezzo."
 msgstr "Al comer una fruta, la serpiente crece un trozo."
 
 #: src/games/snake/SnakeRules.tsx
+msgid "Dal {SNAKE_POTION_AFTER}° frutto in poi, ogni tanto compare una <0>Pozione Scudo</0>. Chi la raccoglie ha uno scudo turchese per {shieldSeconds} secondi: il serpente può attraversare il proprio corpo, senza accelerare né allungarsi. Accanto alla testa si leggono i secondi rimasti, e negli ultimi 2 lo scudo lampeggia."
+msgstr "A partir de la fruta {SNAKE_POTION_AFTER}, de vez en cuando aparece una <0>Poción Escudo</0>. Quien la recoge tiene un escudo turquesa durante {shieldSeconds} segundos: la serpiente puede atravesar su propio cuerpo, sin acelerar ni alargarse. Junto a la cabeza se leen los segundos que quedan, y en los 2 últimos el escudo parpadea."
+
+#: src/games/snake/SnakeRules.tsx
 msgid "Prima della partita si sceglie la velocità:"
 msgstr "Antes de la partida se elige la velocidad:"
 
@@ -9729,8 +9746,8 @@ msgid "La testa sbatte contro il bordo: partita finita."
 msgstr "La cabeza choca con el borde: fin de la partida."
 
 #: src/games/snake/SnakeRules.tsx
-msgid "Dal {SNAKE_WRAP_AFTER}° frutto mangiato in poi i bordi si possono attraversare: il serpente esce da un lato e rientra da quello opposto, con la stessa direzione e la stessa velocità. Da quel momento si perde solo se la testa urta il corpo del serpente. Non compare nessun avviso: il bordo dell'arena diventa piano piano tratteggiato."
-msgstr "A partir de la {SNAKE_WRAP_AFTER}.ª fruta comida los bordes se pueden atravesar: la serpiente sale por un lado y vuelve a entrar por el opuesto, con la misma dirección y la misma velocidad. Desde ese momento solo se pierde si la cabeza choca con el cuerpo de la serpiente. No aparece ningún aviso: el borde de la arena se vuelve poco a poco discontinuo."
+msgid "Dal {SNAKE_WRAP_AFTER}° frutto mangiato in poi i bordi si possono attraversare: il serpente esce da un lato e rientra da quello opposto, con la stessa direzione e la stessa velocità. Da quel momento si perde solo se la testa urta il corpo del serpente senza lo scudo. Non compare nessun avviso: il bordo dell'arena diventa piano piano tratteggiato."
+msgstr "A partir de la {SNAKE_WRAP_AFTER}.ª fruta comida los bordes se pueden atravesar: la serpiente sale por un lado y vuelve a entrar por el opuesto, con la misma dirección y la misma velocidad. Desde ese momento solo se pierde si la cabeza choca con el cuerpo de la serpiente sin el escudo. No aparece ningún aviso: el borde de la arena se vuelve poco a poco discontinuo."
 
 #: src/games/snake/SnakeRules.tsx
 msgid "Dal {SNAKE_WRAP_AFTER}° frutto la testa esce da destra e rientra da sinistra."
@@ -9761,6 +9778,14 @@ msgid "Ape"
 msgstr "Abeja"
 
 #: src/games/snake/skins.ts
+msgid "Frutti di bosco"
+msgstr "Frutos del bosque"
+
+#: src/games/snake/skins.ts
+msgid "Zucchero filato"
+msgstr "Algodón de azúcar"
+
+#: src/games/snake/skins.ts
 msgid "Tigre"
 msgstr "Tigre"
 
@@ -9775,6 +9800,10 @@ msgstr "Dragón"
 #: src/games/snake/skins.ts
 msgid "Fantasma"
 msgstr "Fantasma"
+
+#: src/games/snake/skins.ts
+msgid "Ametista"
+msgstr "Amatista"
 
 #: src/games/snake/skins.ts
 msgid "Arcobaleno"
