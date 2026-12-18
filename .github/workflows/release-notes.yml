@@ -61,24 +61,13 @@ jobs:
           version: Unreleased
           path: ./CHANGELOG.md
 
-      - name: Join the wrapped lines
-        id: notes
-        run: |
-          {
-            echo 'body<<END_OF_NOTES'
-            printf '%s\n' "$BODY" | awk -f .github/scripts/join-wrapped-lines.awk
-            echo 'END_OF_NOTES'
-          } >> "$GITHUB_OUTPUT"
-        env:
-          BODY: ${{ steps.version_entry.outputs.changes || steps.unreleased_entry.outputs.changes }}
-
       - name: Update the release
         uses: irongut/EditRelease@v1.2.0
         with:
           token: ${{ secrets.GITHUB_TOKEN }}
           id: ${{ github.event.release.id }}
           replacebody: true
-          body: ${{ steps.notes.outputs.body }}
+          body: ${{ steps.version_entry.outputs.changes || steps.unreleased_entry.outputs.changes }}
 
   # Manual run: rewrites the notes of one release (tag) or of all of them
   # (all) from the changelog of the branch it runs from; dry_run only shows
