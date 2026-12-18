@@ -1,0 +1,400 @@
+/*
+ * Puzzle di blocchi: everything in one natural wood. The grain is a small
+ * tileable picture, multiplied over the wood color and shifted per block.
+ */
+:root {
+  --bp-block: light-dark(#d9a15c, #cf9a5a);
+  --bp-cell-a: light-dark(#f4e2c2, #6e5437);
+  --bp-cell-b: light-dark(#ecd5ad, #634a30);
+  --bp-line: light-dark(rgb(150 105 55 / 0.22), rgb(20 10 0 / 0.3));
+  --bp-box-line: light-dark(rgb(140 92 40 / 0.55), rgb(20 10 0 / 0.6));
+  --bp-frame: light-dark(#dcae72, #9a6c3e);
+  --bp-glow: #ffd66b;
+  --bp-grain: url("../../assets/blockpuzzle/grain.webp");
+}
+
+.bp-setup {
+  width: min(94vw, 460px);
+}
+.bp-setup .segmented {
+  justify-content: center;
+  margin-bottom: 0.2rem;
+}
+.bp-trophy {
+  color: var(--gold);
+}
+
+.bp-area {
+  width: min(100%, 480px);
+  margin-inline: auto;
+  gap: 0.65rem;
+}
+
+.bp-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.9rem;
+  width: 100%;
+  padding: 0.65rem 1rem;
+  font-size: 1rem;
+  font-variant-numeric: tabular-nums;
+}
+.bp-bar .with-icon {
+  gap: 0.3rem;
+}
+.bp-score {
+  position: relative;
+}
+.bp-gain {
+  position: absolute;
+  left: 100%;
+  top: -0.2rem;
+  margin-left: 0.4rem;
+  font-weight: 700;
+  color: var(--accent);
+  pointer-events: none;
+  animation: bp-gain 0.9s ease-out forwards;
+}
+@keyframes bp-gain {
+  from {
+    opacity: 1;
+    transform: translateY(0.3rem);
+  }
+  to {
+    opacity: 0;
+    transform: translateY(-0.9rem);
+  }
+}
+
+.bp-board-wrap {
+  position: relative;
+  /* As big as the screen lets it, leaving room for the bar and the tray below. */
+  width: min(100%, 440px, 100dvh - 22rem);
+  min-width: 240px;
+}
+
+/* The wooden frame around the board, with a carved inner edge. */
+.bp-frame {
+  padding: clamp(7px, 2.6%, 14px);
+  border-radius: 18px;
+  background:
+    var(--bp-grain) 0 0 / 180px,
+    var(--bp-frame);
+  background-blend-mode: multiply;
+  box-shadow:
+    inset 0 2px 0 rgb(255 255 255 / 0.45),
+    inset 0 -3px 0 rgb(110 65 20 / 0.3),
+    0 6px 18px rgb(90 60 30 / 0.22);
+}
+
+.bp-board {
+  display: grid;
+  grid-template-columns: repeat(var(--bp-size), 1fr);
+  grid-template-rows: repeat(var(--bp-size), 1fr);
+  aspect-ratio: 1;
+  width: 100%;
+  position: relative;
+  border-radius: 8px;
+  overflow: hidden;
+  box-shadow:
+    inset 0 2px 5px rgb(90 55 20 / 0.35),
+    0 0 0 1px rgb(120 75 30 / 0.35);
+  background: var(--bp-cell-a);
+  /* A finger aiming a piece never scrolls the page. */
+  touch-action: none;
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+/* The board's grain, fainter than the blocks'. */
+.bp-board::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: var(--bp-grain) 0 0 / 220px 140px;
+  mix-blend-mode: multiply;
+  opacity: 0.4;
+  pointer-events: none;
+}
+.bp-cell {
+  position: relative;
+  box-shadow:
+    inset -1px 0 0 var(--bp-line),
+    inset 0 -1px 0 var(--bp-line);
+}
+.bp-cell.bp-shade {
+  background: var(--bp-cell-b);
+}
+.bp-cell.bp-box-left {
+  border-left: 2px solid var(--bp-box-line);
+}
+.bp-cell.bp-box-top {
+  border-top: 2px solid var(--bp-box-line);
+}
+
+/* A wooden block, with soft bevelled edges. */
+.bp-block {
+  display: block;
+  border-radius: 18%;
+  background:
+    var(--bp-grain) var(--bp-gx, 0) var(--bp-gy, 0) / 420%,
+    var(--bp-block);
+  background-blend-mode: multiply;
+  box-shadow:
+    inset 0 2px 0 rgb(255 240 210 / 0.55),
+    inset 2px 0 0 rgb(255 240 210 / 0.25),
+    inset 0 -3px 0 rgb(120 70 25 / 0.35),
+    inset -2px 0 0 rgb(120 70 25 / 0.2),
+    0 1.5px 2.5px rgb(80 45 15 / 0.35);
+}
+.bp-cell > .bp-block {
+  position: absolute;
+  inset: 5%;
+}
+
+/* Where the aimed piece would go, and the lines it would clear. */
+.bp-block.bp-ghost {
+  opacity: 0.5;
+  box-shadow: none;
+}
+.bp-block.bp-ghost-bad {
+  opacity: 0.28;
+  filter: grayscale(1);
+}
+.bp-block.bp-will-clear {
+  filter: brightness(1.12) saturate(1.1);
+  box-shadow:
+    0 0 0 2px color-mix(in srgb, var(--bp-glow) 85%, transparent),
+    0 0 10px 2px color-mix(in srgb, var(--bp-glow) 75%, transparent);
+  z-index: 1;
+}
+.bp-block.bp-ghost.bp-will-clear {
+  opacity: 0.75;
+}
+
+/* A piece just set down presses into the board. */
+.bp-block.bp-dropped {
+  animation: bp-drop 0.22s ease-out;
+}
+@keyframes bp-drop {
+  from {
+    transform: scale(1.12);
+  }
+  60% {
+    transform: scale(0.94);
+  }
+  to {
+    transform: scale(1);
+  }
+}
+
+/* Cleared blocks glow, swell and fade away. */
+.bp-block.bp-burst {
+  position: absolute;
+  inset: 5%;
+  z-index: 2;
+  pointer-events: none;
+  animation: bp-burst 0.52s ease-out forwards;
+}
+@keyframes bp-burst {
+  from {
+    opacity: 1;
+    transform: scale(1);
+    box-shadow: 0 0 0 0 color-mix(in srgb, var(--bp-glow) 0%, transparent);
+  }
+  35% {
+    opacity: 1;
+    transform: scale(1.08);
+    filter: brightness(1.35);
+    box-shadow: 0 0 14px 5px color-mix(in srgb, var(--bp-glow) 90%, transparent);
+  }
+  to {
+    opacity: 0;
+    transform: scale(0.6);
+    filter: brightness(1.6);
+  }
+}
+.bp-sparkle {
+  position: absolute;
+  z-index: 3;
+  translate: -50% -50%;
+  color: var(--bp-glow);
+  font-size: clamp(10px, 3vw, 16px);
+  text-shadow: 0 0 6px rgb(255 230 150 / 0.9);
+  pointer-events: none;
+  opacity: 0;
+  animation: bp-sparkle 0.7s ease-out forwards;
+}
+@keyframes bp-sparkle {
+  from {
+    opacity: 0;
+    transform: translate(0, 0) scale(0.4);
+  }
+  25% {
+    opacity: 1;
+  }
+  to {
+    opacity: 0;
+    transform: translate(var(--bp-dx), var(--bp-dy)) scale(1.2) rotate(40deg);
+  }
+}
+
+/* "Combo" and "Serie" over the board, for a moment. */
+.bp-combo {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-content: center;
+  justify-items: center;
+  gap: 0.1rem;
+  pointer-events: none;
+  z-index: 4;
+}
+.bp-combo span {
+  padding: 0.15rem 0.8rem;
+  border-radius: 999px;
+  font-weight: 800;
+  font-size: clamp(1.1rem, 5vw, 1.5rem);
+  color: #6b3f12;
+  background: rgb(255 246 222 / 0.92);
+  box-shadow: 0 3px 10px rgb(90 55 20 / 0.25);
+  animation: bp-combo 1s ease-out forwards;
+}
+@keyframes bp-combo {
+  from {
+    opacity: 0;
+    transform: scale(0.7);
+  }
+  20% {
+    opacity: 1;
+    transform: scale(1.05);
+  }
+  70% {
+    opacity: 1;
+    transform: scale(1);
+  }
+  to {
+    opacity: 0;
+    transform: translateY(-1rem);
+  }
+}
+
+/* The three pieces to place. */
+.bp-tray {
+  --bp-cell: min(5.2vw, 22px);
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  align-items: center;
+  width: 100%;
+  min-height: calc(var(--bp-cell) * 5 + 1.4rem);
+  padding: 0.5rem;
+}
+.bp-slot {
+  display: grid;
+  place-items: center;
+  height: calc(var(--bp-cell) * 5 + 0.6rem);
+  padding: 0;
+  border: 2px solid transparent;
+  border-radius: 14px;
+  background: none;
+  color: inherit;
+  cursor: grab;
+  touch-action: none;
+  user-select: none;
+  -webkit-user-select: none;
+  -webkit-touch-callout: none;
+  transition:
+    transform 0.15s,
+    opacity 0.15s,
+    background 0.15s;
+}
+span.bp-slot {
+  cursor: default;
+}
+.bp-slot:disabled {
+  cursor: default;
+}
+.bp-slot.bp-selected {
+  border-color: color-mix(in srgb, var(--bp-glow) 90%, transparent);
+  background: color-mix(in srgb, var(--bp-glow) 16%, transparent);
+  transform: translateY(-3px);
+}
+.bp-slot.bp-no-room {
+  opacity: 0.38;
+}
+.bp-slot.bp-dragging {
+  opacity: 0.2;
+}
+.bp-slot.bp-shake {
+  animation: bp-shake 0.3s;
+}
+@keyframes bp-shake {
+  25% {
+    transform: translateX(-4px);
+  }
+  75% {
+    transform: translateX(4px);
+  }
+}
+
+.bp-piece {
+  display: grid;
+  grid-template-columns: repeat(var(--bp-w), 1fr);
+  grid-template-rows: repeat(var(--bp-h), 1fr);
+  width: calc(var(--bp-w) * var(--bp-cell, 22px));
+  height: calc(var(--bp-h) * var(--bp-cell, 22px));
+  pointer-events: none;
+}
+.bp-piece > .bp-block {
+  margin: 5%;
+}
+
+/* The piece following the finger or the mouse. */
+.bp-piece.bp-floating {
+  position: fixed;
+  z-index: 50;
+  filter: drop-shadow(0 8px 10px rgb(60 35 10 / 0.35));
+}
+.bp-piece.bp-floating-off {
+  opacity: 0.85;
+}
+
+.bp-hint {
+  text-align: center;
+  margin: 0;
+}
+.bp-actions {
+  display: flex;
+  justify-content: center;
+}
+
+/* Pieces in the rules. */
+.bp-rules-pieces {
+  --bp-cell: 16px;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.8rem;
+  align-items: center;
+  justify-content: center;
+}
+.bp-rules-board {
+  width: 130px;
+}
+.bp-rules-board .bp-frame {
+  padding: 5px;
+  border-radius: 10px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .bp-block.bp-dropped,
+  .bp-block.bp-burst,
+  .bp-sparkle,
+  .bp-slot.bp-shake {
+    animation: none;
+  }
+  .bp-block.bp-burst,
+  .bp-sparkle {
+    display: none;
+  }
+}

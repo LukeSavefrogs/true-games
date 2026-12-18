@@ -15,4 +15,5 @@ Every sound here is in the public domain ([CC0 1.0](https://creativecommons.org/
 | `splash.mp3`, `hit.mp3`, `sunk.mp3` | [Battle at Sea](https://opengameart.org/content/battle-at-sea) (`cannon_miss_1`, `cannon_hit_ship_short`, `ship_destroyed_short`) |
 | `music.mp3` | [Happy Lullaby (song17)](https://opengameart.org/content/happy-lullaby-song17) by cynicmusic |
 | `bite-1.mp3` … `bite-7.mp3` | [7 Eating Crunches](https://opengameart.org/content/7-eating-crunches) by Tito (`crunch.1` … `crunch.7`, shortened) |
+| `wood-1.mp3` … `wood-3.mp3` | [Boardgame piece wobbles](https://opengameart.org/content/boardgame-piece-wobbles) by Aidan_Walker (single taps cut from `wobble04`, `wobble02`, `wobble05`) |
 | `thump-1.mp3` … `thump-3.mp3` | [Thwack Sounds](https://opengameart.org/content/thwack-sounds) (`thwack-02`, `thwack-03`, `thwack-05`) |

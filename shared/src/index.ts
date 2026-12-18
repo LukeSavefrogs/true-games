@@ -38,5 +38,6 @@ export * from './games/habanero';
 export * from './games/fifteen';
 export * from './games/mole';
 export * from './games/blocks';
+export * from './games/blockpuzzle';
 export * from './games/oca';
 export * from './random';

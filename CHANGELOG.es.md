@@ -8,6 +8,10 @@ El formato se basa en [Keep a Changelog](https://keepachangelog.com/es-ES/1.1.0/
 
 ## [Unreleased]
 
+### Añadido
+
+- **Puzle de bloques** _(nuevo juego)_: un rompecabezas de madera individual. Coloca las piezas donde quieras en el tablero para completar filas y columnas (y recuadros 3×3 en el de 9×9), arrastrándolas o tocándolas.
+
 ### Cambiado
 
 - **Pantallas de ordenador**: todas las páginas tienen ahora el mismo ancho, así la barra de arriba ya no se mueve de una página a otra. El perfil tiene dos columnas, y la clasificación, los amigos y **Novedades** usan toda la página. En los teléfonos en vertical todo sigue igual.

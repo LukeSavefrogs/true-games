@@ -1,4 +1,5 @@
 import { G2048_GOAL, G2048_MAX_TILE } from './games/2048';
+import { BLOCK_PUZZLE_LEVELS, BLOCK_PUZZLE_MAX_POINTS_PER_SECOND } from './games/blockpuzzle';
 import { BLOCKS_LEVELS, BLOCKS_MAX_POINTS_PER_SECOND } from './games/blocks';
 import { FIFTEEN_MIN_DISTANCE } from './games/fifteen';
 import { MOLE_GAME_MS, MOLE_LEVELS, MOLE_MAX_POINTS_PER_SECOND } from './games/mole';
@@ -25,7 +26,7 @@ export interface SoloResult {
   level: string | null;
   /** Won (e.g. a Sudoku solved); games that can't be won report false. */
   won: boolean;
-  /** Game-specific score: fruits eaten in Snake, cells found in Sudoku, cards on the foundations in Solitario, the biggest tile in 2048, the moves in the Gioco del 15, the points in Acchiappa la talpa and Pioggia di blocchi. */
+  /** Game-specific score: fruits eaten in Snake, cells found in Sudoku, cards on the foundations in Solitario, the biggest tile in 2048, the moves in the Gioco del 15, the points in Acchiappa la talpa, Pioggia di blocchi and Puzzle di blocchi. */
   score: number;
   /** Active play time, without pauses. */
   seconds: number;
@@ -144,6 +145,15 @@ export const SOLO_RULES: Record<
     record: 'score',
     // Points come at a bounded pace (see BLOCKS_MAX_POINTS_PER_SECOND).
     plausible: (r) => r.score <= (r.seconds + 1) * BLOCKS_MAX_POINTS_PER_SECOND,
+  },
+  blockpuzzle: {
+    // The board ('8', '9' or '10' cells a side): none is simply harder than the others.
+    levels: BLOCK_PUZZLE_LEVELS,
+    difficulty: [],
+    canWin: false,
+    record: 'score',
+    // Points come at a bounded pace (see BLOCK_PUZZLE_MAX_POINTS_PER_SECOND).
+    plausible: (r) => r.score <= (r.seconds + 1) * BLOCK_PUZZLE_MAX_POINTS_PER_SECOND,
   },
 };
 
