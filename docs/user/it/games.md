@@ -4,7 +4,7 @@
 
 Tocca **Sfoglia i nostri giochi** per aprire il catalogo.
 
-- Tocca la stellina di un gioco per metterlo tra i preferiti: i preferiti restano in cima, tranne nell'ordine **Più giocati da tutti**.
+- Tocca la stellina di un gioco per metterlo tra i preferiti: i preferiti restano in cima, tranne nei due ordini **Più giocati**.
 - Il pulsante con due frecce mostra l'ordine degli altri giochi. Toccalo per scegliere **Più recenti**, **Ordine alfabetico**, **Più giocati da te** o **Più giocati da tutti**: la scelta resta salvata su questo dispositivo.
 - Cerca un gioco per nome, o con un altro nome con cui è conosciuto. **Filtri** mostra solo i giochi per un certo numero di giocatori o di una categoria (carte, tavolo, dadi, strategia, rompicapo, parole, arcade, rapidi).
 
