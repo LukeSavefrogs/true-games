@@ -25,8 +25,20 @@ const SORTS: { value: Sort; label: MessageDescriptor }[] = [
   { value: 'played', label: msg`Più giocati` },
 ];
 
+const SORT_KEY = 'veroplay:catalog-sort';
+
+/** The order chosen last time on this device. */
+function savedSort(): Sort {
+  try {
+    const saved = localStorage.getItem(SORT_KEY);
+    return SORTS.find((s) => s.value === saved)?.value ?? 'recent';
+  } catch {
+    return 'recent';
+  }
+}
+
+let lastSort = savedSort();
 // Kept while navigating, reset when the site is opened again.
-let lastSort: Sort = 'recent';
 let lastPlayers: number[] = [];
 let lastQuery = '';
 let lastCategories: GameCategory[] = [];
@@ -95,6 +107,11 @@ export function Home() {
   const changeSort = (s: Sort) => {
     lastSort = s;
     setSort(s);
+    try {
+      localStorage.setItem(SORT_KEY, s);
+    } catch {
+      // Kept for this visit only.
+    }
   };
   const changePlayers = (n: number[]) => {
     lastPlayers = n;
@@ -118,14 +135,12 @@ export function Home() {
     <>
       <InstallBanner />
       <PushBanner afterInstall />
-      <div className="catalog-head">
-        <h1>{t`A cosa giochiamo?`}</h1>
-        <SortMenu options={SORTS.map((o) => ({ ...o, label: tr(o.label) }))} value={sort} onChange={changeSort} />
-      </div>
+      <h1 className="catalog-title">{t`A cosa giochiamo?`}</h1>
       <div className="catalog-modes">
         <Link to="/marathon" className="pill-link">
           <Trophy size={16} /> {t`Maratona`}
         </Link>
+        <SortMenu options={SORTS.map((o) => ({ ...o, label: tr(o.label) }))} value={sort} onChange={changeSort} />
       </div>
       <FilterMenu
         playerCounts={PLAYER_COUNTS}

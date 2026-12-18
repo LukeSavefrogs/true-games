@@ -3302,8 +3302,8 @@ msgid "Come si vince"
 msgstr "Come si vince"
 
 #: src/components/SortMenu.tsx
-msgid "Ordina"
-msgstr "Ordina"
+msgid "Ordina: {order}"
+msgstr "Ordina: {order}"
 
 #: src/components/SortMenu.tsx
 msgid "Ordina i giochi"

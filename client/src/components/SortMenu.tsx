@@ -1,4 +1,4 @@
-import { t } from '@lingui/core/macro';
+import { ph, t } from '@lingui/core/macro';
 import { ArrowUpDown, Check } from 'lucide-react';
 import { useEffect, useId, useRef, useState } from 'react';
 
@@ -7,7 +7,7 @@ export interface SortOption<T extends string> {
   label: string;
 }
 
-/** "Ordina" button with a drop-down list of the sort criteria. */
+/** Button showing the current order, with a drop-down list of the sort criteria. */
 export function SortMenu<T extends string>({
   options,
   value,
@@ -20,6 +20,7 @@ export function SortMenu<T extends string>({
   const [open, setOpen] = useState(false);
   const ref = useRef<HTMLDivElement>(null);
   const listId = useId();
+  const current = options.find((o) => o.value === value)?.label ?? '';
 
   useEffect(() => {
     if (!open) return;
@@ -41,9 +42,10 @@ export function SortMenu<T extends string>({
         className="sort-toggle"
         aria-expanded={open}
         aria-controls={listId}
+        aria-label={t`Ordina: ${ph({ order: current })}`}
         onClick={() => setOpen((o) => !o)}
       >
-        <ArrowUpDown size={16} /> {t`Ordina`}
+        <ArrowUpDown size={16} aria-hidden /> {current}
       </button>
       {open && (
         <div className="sort-list" id={listId} role="group" aria-label={t`Ordina i giochi`}>
