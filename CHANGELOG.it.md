@@ -9,6 +9,8 @@ e questo progetto segue il [Versionamento Semantico](https://semver.org/lang/it/
 
 ## [Unreleased]
 
+## [0.8.2] - 2026-12-18
+
 ### Corretto
 
 - **Aggiornamenti**: fuori dalle partite, ricaricando la pagina si apre la
