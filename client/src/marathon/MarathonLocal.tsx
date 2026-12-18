@@ -22,6 +22,7 @@ import { findGame, gameList } from '../games';
 import { preloadGame } from '../games/lazyGame';
 import GameDie from '~icons/noto/game-die';
 import { tr } from '../i18n';
+import { ReportLocalGames } from '../net/localGames';
 import { useGameOverHere, usePlayingHere } from '../net/localPlay';
 import { MarathonContext } from './context';
 import { MarathonDraft, MarathonQueue, MarathonScore } from './MarathonParts';
@@ -114,6 +115,7 @@ function LocalMarathon({ length }: { length: 3 | 5 }) {
         <MarathonContext.Provider value={context}>
           {/* A new key for each game, so a game picked twice in a row would start over too. */}
           <nextGame.Local key={marathon.results.length} mode="local" />
+          <ReportLocalGames key={`report-${marathon.results.length}`} gameId={nextGame.id} mode="local" />
         </MarathonContext.Provider>
       </>
     );
