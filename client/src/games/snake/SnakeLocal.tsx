@@ -396,29 +396,27 @@ function SnakeGame({ speed, record: initialRecord, controls, skin, onControls, o
         onTouchEnd={() => (touch.current = null)}
       >
         <SnakeBoard state={state} glideMs={started && !state.over ? stepMs : 0} skin={skin} />
-        {state.over && (
-          <div className="snake-end">
-            <EndScreen
-              inline
-              outcome={newRecord ? 'win' : 'loss'}
-              title={newRecord ? t`Nuovo record!` : t`Partita finita`}
-              detail={plural(state.eaten, { one: 'Hai mangiato # frutto', other: 'Hai mangiato # frutti' })}
-              onRematch={restart}
-            >
-              {newSkins.length > 0 && (
-                <p className="snake-unlocked">
-                  <Palette size={16} aria-hidden />{' '}
-                  {plural(newSkins.length, { one: 'Nuova skin sbloccata', other: 'Nuove skin sbloccate' })}:{' '}
-                  <b>{listNames(newSkins.map((id) => tr(findSnakeSkin(id).name)))}</b>
-                </p>
-              )}
-              <button className="btn" onClick={onChange}>
-                {t`Cambia velocità`}
-              </button>
-            </EndScreen>
-          </div>
-        )}
       </div>
+
+      {state.over && (
+        <EndScreen
+          outcome={newRecord ? 'win' : 'loss'}
+          title={newRecord ? t`Nuovo record!` : t`Partita finita`}
+          detail={plural(state.eaten, { one: 'Hai mangiato # frutto', other: 'Hai mangiato # frutti' })}
+          onRematch={restart}
+        >
+          {newSkins.length > 0 && (
+            <p className="snake-unlocked">
+              <Palette size={16} aria-hidden />{' '}
+              {plural(newSkins.length, { one: 'Nuova skin sbloccata', other: 'Nuove skin sbloccate' })}:{' '}
+              <b>{listNames(newSkins.map((id) => tr(findSnakeSkin(id).name)))}</b>
+            </p>
+          )}
+          <button className="btn" onClick={onChange}>
+            {t`Cambia velocità`}
+          </button>
+        </EndScreen>
+      )}
 
       <div ref={foot} className="snake-foot">
         {controls === 'buttons' && (

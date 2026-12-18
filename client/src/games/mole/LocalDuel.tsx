@@ -266,14 +266,12 @@ function DuelGame({ level, ids, onRematch, onChange }: GameProps) {
           </div>
         )}
         {showEnd && (
-          <div className="mole-end">
-            <LocalEnd
-              result={result}
-              name={nameOf}
-              onRematch={onRematch}
-              detail={t`${ph({ a: names[0] })}: ${ph({ x: scores[0] })} · ${ph({ b: names[1] })}: ${ph({ y: scores[1] })}`}
-            />
-          </div>
+          <LocalEnd
+            result={result}
+            name={nameOf}
+            onRematch={onRematch}
+            detail={t`${ph({ a: names[0] })}: ${ph({ x: scores[0] })} · ${ph({ b: names[1] })}: ${ph({ y: scores[1] })}`}
+          />
         )}
       </div>
 

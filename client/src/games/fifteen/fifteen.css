@@ -181,27 +181,6 @@
   letter-spacing: -0.04em;
 }
 
-.fifteen-end {
-  position: absolute;
-  inset: 0;
-  z-index: 3;
-  display: grid;
-  place-items: center;
-  padding: 0.8rem;
-  background: color-mix(in srgb, var(--bg) 45%, transparent);
-  border-radius: 20px;
-  animation: fifteen-fade 0.3s ease-out;
-}
-.fifteen-end .end-screen {
-  max-width: 340px;
-  margin: 0;
-}
-@keyframes fifteen-fade {
-  from {
-    opacity: 0;
-  }
-}
-
 .fifteen-foot {
   display: flex;
   flex-direction: column;
@@ -262,8 +241,7 @@
 
 @media (prefers-reduced-motion: reduce) {
   .fifteen-tile,
-  .fifteen-tray.solved .fifteen-tile,
-  .fifteen-end {
+  .fifteen-tray.solved .fifteen-tile {
     transition: none;
     animation: none;
   }
