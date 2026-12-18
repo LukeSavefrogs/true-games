@@ -5,17 +5,18 @@ type CatalogGameId = GameId | SoloGameId;
 
 /**
  * Other names players may look for, in any language: they only feed the
- * search and are never shown. Typos, accents and case don't need an entry.
+ * search and are never shown. Only names of the same game, not of similar
+ * ones (except Canasta, often used for Burraco). Typos, accents and case don't need an entry.
  */
 export const SEARCH_ALIASES: Record<CatalogGameId, readonly string[]> = {
   tris: ['Tic Tac Toe', 'Tres en raya', 'Filetto', 'Noughts and Crosses', 'Tre in fila', 'Three in a Row'],
-  ludo: ["Non t'arrabbiare", 'Parchís', 'Parcheesi', 'Pachisi'],
+  ludo: ["Non t'arrabbiare", 'Parchís'],
   rubamazzo: ['Rubamazzetto', 'Ruba mazzetto', 'Ruba mazzo'],
-  scopa: ['Escoba'],
-  briscola: ['Brisca'],
+  scopa: [],
+  briscola: [],
   scartino: ['Uno'],
   hangman: ['Impiccato', 'Hangman', 'Ahorcado'],
-  kaboo: ['Kaboo', 'Cabo', 'Cambio', 'Golf'],
+  kaboo: ['Kaboo', 'Cabo', 'Cambio'],
   forza4: [
     'Forza 4',
     'Forza quattro',
@@ -42,7 +43,7 @@ export const SEARCH_ALIASES: Record<CatalogGameId, readonly string[]> = {
   burraco: ['Buraco', 'Canasta'],
   oca: ['Oca', 'Game of the Goose', 'Goose Game', 'Juego de la Oca'],
   chess: ['Chess', 'Ajedrez'],
-  fivedice: ['Yahtzee', 'Yatzy', 'Kniffel', 'Generala', 'Cinque dadi', 'Five Dice', 'Cinco dados'],
+  fivedice: ['Yahtzee', 'Yatzy', 'Kniffel', 'Cinque dadi', 'Five Dice', 'Cinco dados'],
   habanero: ['Exploding Kittens', 'Gattini esplosivi'],
   snake: ['Serpente', 'Serpentone', 'Serpiente', 'Culebrita'],
   '2048': ['Unisci i numeri', 'Merge Numbers'],
