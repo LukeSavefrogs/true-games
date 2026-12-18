@@ -1,7 +1,7 @@
 import type { GameId, LocalGame } from '@veroplay/shared';
-import { useEffect, useRef } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { useSaved } from '../games/saveLocal';
-import { useGameOver } from './localPlay';
+import { isGameOver, useGameOver } from './localPlay';
 import { createOutbox, SEND_TIMEOUT } from './outbox';
 import { socket } from './socket';
 
@@ -10,23 +10,30 @@ const reportLocal = createOutbox<LocalGame>('veroplay:local-pending', (results) 
   socket.timeout(SEND_TIMEOUT).emitWithAck('local:finished', { results }),
 );
 
+/** Games that start over after a reload: their finished game never comes back. */
+const UNSAVED: readonly GameId[] = ['airhockey', 'mole'];
+
 /**
  * Reports each game finished on this page, when its end screen shows; not
  * again when the finished game comes back after a reload.
  */
 export function ReportLocalGames({ gameId, mode }: { gameId: GameId; mode: LocalGame['mode'] }) {
   const over = useGameOver();
-  const [reported, setReported] = useSaved('reported', false);
+  const saved = useSaved('reported', false);
+  const unsaved = useState(false);
+  const [reported, setReported] = UNSAVED.includes(gameId) ? unsaved : saved;
   const wasOver = useRef(false);
   useEffect(() => {
-    if (over && !reported) {
+    // Read again: `over` may still be the end screen of the page just left.
+    const now = isGameOver();
+    if (now && !reported) {
       reportLocal({ gameId, mode });
       setReported(true);
-    } else if (!over && wasOver.current) {
+    } else if (!now && wasOver.current) {
       // A rematch. After a reload the end screen takes a moment to come back: that isn't one.
       setReported(false);
     }
-    wasOver.current = over;
+    wasOver.current = now;
   }, [over]);
   return null;
 }

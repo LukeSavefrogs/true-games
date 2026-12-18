@@ -76,4 +76,5 @@ const subscribe = (l: () => void) => {
 export const useMidGame = () => useSyncExternalStore(subscribe, isMidGame);
 
 /** Whether an end screen is showing. */
-export const useGameOver = () => useSyncExternalStore(subscribe, () => ended > 0);
+export const isGameOver = () => ended > 0;
+export const useGameOver = () => useSyncExternalStore(subscribe, isGameOver);
