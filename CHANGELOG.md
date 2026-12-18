@@ -101,7 +101,9 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 
 ### Added
 
-- **15 Puzzle**: a new single-player sliding puzzle with pastel tiles in a wooden tray. Tap, drag or swipe the tiles (or use the arrow keys) to put them back in order from 1 to 15; every shuffle can be solved. Time and moves on screen, your records, the game saved to resume and single-player missions, like solving it in 80 moves or under a minute.
+- **15 Puzzle**: a new single-player sliding puzzle with pastel tiles in a wooden tray. Tap, drag or swipe the tiles (or use the arrow keys) to put them back in order from 1 to 15; every shuffle can be solved.
+
+  Time and moves on screen, your records, the game saved to resume and single-player missions, like solving it in 80 moves or under a minute.
 
 ## [0.4.1] - 2026-12-15
 
@@ -111,7 +113,9 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 
 ### Fixed
 
-- **Farkle**: the table keeps the same size whether you roll the dice or choose them, so the page no longer jumps when the buttons appear. **Roll again** and **Bank** now sit side by side and stay visible, off when it isn't your choice.
+- **Farkle**: the table keeps the same size whether you roll the dice or choose them, so the page no longer jumps when the buttons appear.
+
+  **Roll again** and **Bank** now sit side by side and stay visible, off when it isn't your choice.
 
 ## [0.4.0] - 2026-12-15
 

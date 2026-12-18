@@ -101,7 +101,9 @@ Il formato si basa su [Keep a Changelog](https://keepachangelog.com/it-IT/1.1.0/
 
 ### Aggiunto
 
-- **Gioco del 15**: un nuovo rompicapo per un giocatore con tessere pastello in un vassoio di legno. Tocca, trascina o fai scorrere le tessere (o usa le frecce) per rimetterle in ordine da 1 a 15; ogni mescolata si può risolvere. Tempo e mosse sempre visibili, i tuoi record, la partita salvata da riprendere e le missioni in singolo, come risolverlo in 80 mosse o in meno di un minuto.
+- **Gioco del 15**: un nuovo rompicapo per un giocatore con tessere pastello in un vassoio di legno. Tocca, trascina o fai scorrere le tessere (o usa le frecce) per rimetterle in ordine da 1 a 15; ogni mescolata si può risolvere.
+
+  Tempo e mosse sempre visibili, i tuoi record, la partita salvata da riprendere e le missioni in singolo, come risolverlo in 80 mosse o in meno di un minuto.
 
 ## [0.4.1] - 2026-12-15
 
@@ -111,7 +113,9 @@ Il formato si basa su [Keep a Changelog](https://keepachangelog.com/it-IT/1.1.0/
 
 ### Corretto
 
-- **Farkle**: il tavolo resta della stessa misura sia quando tiri i dadi sia quando li scegli, così la pagina non salta più quando compaiono i pulsanti. **Rilancia** e **Metti in banca** ora sono affiancati e sempre visibili, disattivati quando non tocca a te.
+- **Farkle**: il tavolo resta della stessa misura sia quando tiri i dadi sia quando li scegli, così la pagina non salta più quando compaiono i pulsanti.
+
+  **Rilancia** e **Metti in banca** ora sono affiancati e sempre visibili, disattivati quando non tocca a te.
 
 ## [0.4.0] - 2026-12-15
 

@@ -101,7 +101,9 @@ El formato se basa en [Keep a Changelog](https://keepachangelog.com/es-ES/1.1.0/
 
 ### Añadido
 
-- **Rompecabezas del 15**: un nuevo rompecabezas para un jugador con fichas pastel en una bandeja de madera. Toca, arrastra o desliza las fichas (o usa las flechas) para volver a ordenarlas del 1 al 15; cada mezcla se puede resolver. Tiempo y movimientos a la vista, tus récords, la partida guardada para retomar y misiones en solitario, como resolverlo en 80 movimientos o en menos de un minuto.
+- **Rompecabezas del 15**: un nuevo rompecabezas para un jugador con fichas pastel en una bandeja de madera. Toca, arrastra o desliza las fichas (o usa las flechas) para volver a ordenarlas del 1 al 15; cada mezcla se puede resolver.
+
+  Tiempo y movimientos a la vista, tus récords, la partida guardada para retomar y misiones en solitario, como resolverlo en 80 movimientos o en menos de un minuto.
 
 ## [0.4.1] - 2026-12-15
 
@@ -111,7 +113,9 @@ El formato se basa en [Keep a Changelog](https://keepachangelog.com/es-ES/1.1.0/
 
 ### Corregido
 
-- **Farkle**: la mesa mantiene el mismo tamaño tanto al tirar los dados como al elegirlos, así la página ya no salta cuando aparecen los botones. **Volver a tirar** y **Guardar** ahora están uno al lado del otro y siempre visibles, desactivados cuando no te toca.
+- **Farkle**: la mesa mantiene el mismo tamaño tanto al tirar los dados como al elegirlos, así la página ya no salta cuando aparecen los botones.
+
+  **Volver a tirar** y **Guardar** ahora están uno al lado del otro y siempre visibles, desactivados cuando no te toca.
 
 ## [0.4.0] - 2026-12-15
 
