@@ -6097,7 +6097,7 @@ msgstr "Singolo 5"
 
 #: src/games/farkle/FarkleCombos.tsx
 #: src/games/fivedice/boxes.ts
-#: src/games/index.ts
+msgctxt "dice"
 msgid "Tris"
 msgstr "Tris"
 
@@ -7518,6 +7518,10 @@ msgstr "Tempo per la parola"
 #: src/games/hangman/HangmanTable.tsx
 msgid "{found}/{total} lettere · {misses} errori"
 msgstr "{found}/{total} lettere · {misses} errori"
+
+#: src/games/index.ts
+msgid "Tris"
+msgstr "Tris"
 
 #: src/games/index.ts
 msgid "Tre in fila e hai vinto."
