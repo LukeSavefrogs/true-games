@@ -11,6 +11,7 @@ Il formato si basa su [Keep a Changelog](https://keepachangelog.com/it-IT/1.1.0/
 ### Aggiunto
 
 - **Habanero**: ora si gioca fino a 6 giocatori, online o contro la CPU. Da 4 giocatori in su il mazzo cresce con il tavolo e ha tre carte nuove, "Fiamma Alta" (un giocatore pesca 2 carte, se non rilancia o sputa), "Mano in pentola" (dichiari una carta e la rubi) e "Spicchio d'Aglio" (ogni avversario scarta una carta).
+- **Snake**: aggiunta la Pozione Scudo, che compare ogni tanto dal 30° frutto in poi e per 8 secondi permette al serpente di attraversare il proprio corpo. Tre nuove missioni sbloccano tre nuove skin.
 
 ## [0.10.0] - 2026-12-18
 
