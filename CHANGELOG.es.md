@@ -125,7 +125,7 @@ El formato se basa en [Keep a Changelog](https://keepachangelog.com/es-ES/1.1.0/
 
 - **Ajedrez** (nuevo juego): online, en el mismo dispositivo o contra la CPU (tres niveles, sin puntos), con todas las reglas, relojes Bullet, Blitz o Rápidas y la sugerencia opcional de jugadas válidas.
 - **Juego de la Oca** (nuevo juego): de 2 a 4 jugadores online o en un dispositivo, o 1 contra 1 contra la CPU, en carrera hacia la casilla 63 entre ocas, escaleras, pozo, cárcel y calavera.
-- **Sudoku 1 contra 1 online** (nueva modalidad): dos jugadores rellenan la misma cuadrícula a la vez, cada casilla es para quien la encuentra primero y gana quien encuentra más; 5 errores cada uno, y la partida da puntos como toda partida online.
+- **Sudoku**: nueva modalidad "1 contra 1 online", en la que dos jugadores rellenan la misma cuadrícula a la vez, cada casilla es para quien la encuentra primero y gana quien encuentra más; 5 errores cada uno, y la partida da puntos como toda partida online.
 - **Recuperación de contraseña**: **¿Has olvidado tu contraseña?** en la página de inicio de sesión envía por correo un enlace, válido 30 minutos, para elegir una nueva.
 - **Confirmación del correo**: un correo de bienvenida al registrarse con un enlace para confirmar la dirección; el perfil muestra si está confirmada.
 - **Scopa**: antes de jugar se elige la duración: quien llegue antes a 11 puntos (como antes), una sola mano (con los mismos puntos acaba en empate) o al mejor de 3 (gana quien gane 2 manos; una mano empatada no cuenta).
@@ -135,7 +135,7 @@ El formato se basa en [Keep a Changelog](https://keepachangelog.com/es-ES/1.1.0/
 ### Cambiado
 
 - **Snake**: un récord por cada velocidad, mostrado antes y durante la partida; el antiguo récord único cuenta como el de Clásica.
-- **Al mejor de 3**: en Briscola y Rubamazzo, antes de la partida elige una mano única o un duelo que gana quien gane primero 2 manos (una mano empatada no cuenta).
+- **Briscola y Rubamazzo**: nuevo duelo "al mejor de 3": antes de la partida elige una mano única o un duelo que gana quien gane primero 2 manos (una mano empatada no cuenta).
 - **Ludo**: el dado está debajo del tablero, al alcance del pulgar, y muestra claramente cuándo puedes tocarlo para tirar.
 - **Farkle**: se tira tocando los dados, en lugar de un botón aparte.
 - **Actualizaciones**: una nueva versión espera, hasta 30 minutos, a que haya pocos jugadores en una partida en línea.
@@ -150,7 +150,7 @@ El formato se basa en [Keep a Changelog](https://keepachangelog.com/es-ES/1.1.0/
 - **Damas italianas** (nuevo juego): online, en el mismo dispositivo o contra la CPU, con captura obligatoria u opcional y límite de tiempo opcional.
 - **Maratón** (nueva modalidad): una serie al mejor de 3 o de 5 juegos distintos entre dos jugadores, elegidos por turnos con sus reglas, en el mismo dispositivo o en línea, con una bonificación para quien gana.
 - **Solitario Desafío** (nuevo juego): una carrera de Klondike para dos con el mismo mazo, online o contra la CPU. También se juega solo, robando 1 o 3 cartas, con misiones propias.
-- **Aspectos de Snake**: diez aspectos para la serpiente, cada uno desbloqueado por una misión propia de Snake (sin puntos), que se eligen con el nuevo botón **Aspectos**.
+- **Snake**: diez nuevos aspectos para la serpiente, cada uno desbloqueado por una misión propia de Snake (sin puntos), que se eligen con el nuevo botón **Aspectos**.
 - **Farkle** (nuevo juego): juego de dados de 2 a 4 jugadores, en línea, en el mismo dispositivo o contra la CPU: guarda los puntos o vuelve a tirar arriesgándote a un Farkle.
 - **Títulos y marcos**: se desbloquean en hitos de nivel (de 5 a 5000), más vistosos en cada paso. Se eligen en el perfil y aparecen en la clasificación y junto a tu nombre en las partidas.
 - **Sudoku** (nuevo juego): juego para un jugador con cuatro niveles, notas, pistas que se ganan completando una caja y el mejor tiempo por nivel; la partida en curso se guarda.

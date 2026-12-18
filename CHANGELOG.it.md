@@ -125,7 +125,7 @@ Il formato si basa su [Keep a Changelog](https://keepachangelog.com/it-IT/1.1.0/
 
 - **Scacchi** (nuovo gioco): online, sullo stesso dispositivo o contro la CPU (tre livelli, senza punti), con tutte le regole, orologi Bullet, Blitz o Rapid e il suggerimento facoltativo delle mosse valide.
 - **Gioco dell'Oca** (nuovo gioco): da 2 a 4 giocatori online o sullo stesso dispositivo, o 1 contro 1 contro la CPU, in corsa verso la casella 63 tra oche, scale, pozzo, prigione e scheletro.
-- **Sudoku 1 contro 1 online** (nuova modalità): due giocatori riempiono la stessa griglia insieme, ogni casella va a chi la trova per primo e vince chi ne trova di più; 5 errori a testa, e la partita dà punti come ogni partita online.
+- **Sudoku**: aggiunta la modalità "1 contro 1 online", in cui due giocatori riempiono la stessa griglia insieme, ogni casella va a chi la trova per primo e vince chi ne trova di più; 5 errori a testa, e la partita dà punti come ogni partita online.
 - **Recupero password**: **Password dimenticata?** nella pagina di accesso manda per email un link, valido 30 minuti, per scegliere una nuova password.
 - **Conferma email**: un'email di benvenuto alla registrazione con un link per confermare l'indirizzo; il profilo mostra se è confermato.
 - **Scopa**: prima della partita si sceglie la durata: chi arriva prima a 11 punti (come prima), partita secca (a pari punti finisce pari) o al meglio di 3 (vince chi vince 2 smazzate; una smazzata pari non conta).
@@ -135,7 +135,7 @@ Il formato si basa su [Keep a Changelog](https://keepachangelog.com/it-IT/1.1.0/
 ### Modificato
 
 - **Snake**: un record per ogni velocità, mostrato prima e durante la partita; il vecchio record unico vale come quello della Classica.
-- **Al meglio di 3**: in Briscola e Rubamazzo, prima della partita scegli una mano secca o una sfida vinta da chi vince per primo 2 mani (una mano pari non conta).
+- **Briscola e Rubamazzo**: aggiunta la sfida "al meglio di 3": prima della partita scegli una mano secca o una sfida vinta da chi vince per primo 2 mani (una mano pari non conta).
 - **Ludo**: il dado sta sotto il tabellone, a portata di pollice, e mostra chiaramente quando puoi toccarlo per tirare.
 - **Farkle**: si tira toccando i dadi, al posto di un pulsante a parte.
 - **Aggiornamenti**: una nuova versione aspetta, fino a 30 minuti, che in partita online ci siano pochi giocatori.
@@ -150,7 +150,7 @@ Il formato si basa su [Keep a Changelog](https://keepachangelog.com/it-IT/1.1.0/
 - **Dama Italiana** (nuovo gioco): online, sullo stesso dispositivo o contro la CPU, con presa obbligatoria o facoltativa e tempo limite a scelta.
 - **Maratona** (nuova modalità): una serie al meglio di 3 o di 5 giochi diversi tra due giocatori, scelti a turno con le loro regole, sullo stesso dispositivo o online, con un bonus per chi vince.
 - **Solitario Sfida** (nuovo gioco): una gara a Klondike in due con lo stesso mazzo, online o contro la CPU. Si gioca anche da soli, pescando 1 o 3 carte, con missioni proprie.
-- **Skin di Snake**: dieci skin per il serpente, ognuna sbloccata da una missione propria di Snake (senza punti), da scegliere con il nuovo pulsante **Skin**.
+- **Snake**: aggiunte dieci skin per il serpente, ognuna sbloccata da una missione propria di Snake (senza punti), da scegliere con il nuovo pulsante **Skin**.
 - **Farkle** (nuovo gioco): gioco di dadi da 2 a 4 giocatori, online, sullo stesso dispositivo o contro la CPU: incassa i punti o tira ancora rischiando un Farkle.
 - **Titoli e cornici**: sbloccati ai traguardi di livello (da 5 a 5000), più elaborati a ogni passo. Si scelgono nel profilo e compaiono in classifica e accanto al nome nelle partite.
 - **Sudoku** (nuovo gioco): gioco per un giocatore con quattro livelli, note, aiuti guadagnati completando un riquadro e il tempo migliore per livello; la partita in corso viene salvata.

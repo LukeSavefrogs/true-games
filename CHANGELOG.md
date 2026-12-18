@@ -125,7 +125,7 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 
 - **Chess** (new game): online, on one device or against the CPU (three levels, no points), with the full rules, Bullet, Blitz or Rapid clocks and optional hints for the legal moves.
 - **Game of the Goose** (new game): 2 to 4 players online or on one device, or 1 vs 1 against the CPU, racing to square 63 past geese, ladders, the well, the prison and the skeleton.
-- **Sudoku 1 vs 1 online** (new mode): two players fill the same grid at the same time, each cell goes to whoever finds it first and whoever finds more wins; 5 mistakes each, and the game earns points like every online one.
+- **Sudoku**: new "1 vs 1 online" mode, where two players fill the same grid at the same time, each cell goes to whoever finds it first and whoever finds more wins; 5 mistakes each, and the game earns points like every online one.
 - **Password recovery**: **Forgot your password?** on the login page emails a link, valid for 30 minutes, to choose a new password.
 - **Email confirmation**: a welcome email at registration with a link to confirm the address; the profile shows whether it's confirmed.
 - **Scopa**: choose the game length before playing: first to 11 points (as before), a single hand (equal points end in a draw) or best of 3 (the first to win 2 hands; a tied hand doesn't count).
@@ -135,7 +135,7 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 ### Changed
 
 - **Snake**: a record for each speed, shown before and during the game; the old single record counts as Classic's.
-- **Best of 3**: in Briscola and Rubamazzo, before the game choose a single hand or a match won by the first to win 2 hands (a tied hand doesn't count).
+- **Briscola and Rubamazzo**: new "best of 3" match: before the game choose a single hand or a match won by the first to win 2 hands (a tied hand doesn't count).
 - **Ludo**: the die sits below the board, within thumb reach, and shows clearly when you can tap it to roll.
 - **Farkle**: the dice are tapped to roll, instead of a separate button.
 - **Updates**: a new version waits, up to 30 minutes, until few players are in an online game.
@@ -150,7 +150,7 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 - **Italian Checkers** (new game): online, on one device or against the CPU, with forced or optional captures and an optional time limit.
 - **Marathon** (new mode): a best-of-3 or best-of-5 series of different games between two players, picked in turn with their rules, on one device or online, with a bonus for the winner.
 - **Solitaire Challenge** (new game): a Klondike race for two on the same deck, online or against the CPU. Also playable alone, drawing 1 or 3 cards, with its own missions.
-- **Snake skins**: ten skins for the snake, each unlocked by one of Snake's own missions (no points), and picked from the new **Skin** button.
+- **Snake**: ten new skins for the snake, each unlocked by one of Snake's own missions (no points), and picked from the new **Skin** button.
 - **Farkle** (new game): dice game for 2–4 players, online, on one device or against the CPU: bank your points or roll again and risk a Farkle.
 - **Titles and frames**: unlocked at level milestones (5 to 5000), fancier at each step. Choose them in the profile; they show in the leaderboard and next to your name in games.
 - **Sudoku** (new game): single-player game with four levels, notes, hints earned by completing a box and a best time per level; the game in progress is saved.
