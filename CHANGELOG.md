@@ -8,6 +8,10 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 
 ## [Unreleased]
 
+### Changed
+
+- **Computer screens**: every page now has the same width, so the top bar no longer moves from one page to another. The profile has two columns, and the leaderboard, friends and **What's new** use the whole page. Phones look as before.
+
 ### Fixed
 
 - **Block Rain**, **Snake**, **Sudoku**, **2048**, **15 Puzzle** and **Catch the Mole**: the end-of-game result now shows in the middle of the screen, like in the other games, instead of over the board.
