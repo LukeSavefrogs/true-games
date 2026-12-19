@@ -20,7 +20,7 @@ Il servizio gratuito si addormenta quando nessuno lo usa: la prima visita dopo r
 
 ## Pubblicare una versione
 
-1. In una pull request, sposta le voci `[Unreleased]` dei tre changelog sotto la nuova versione, e aggiorna `version` in ogni `package.json` e in `package-lock.json`. L'app mostra questa versione.
+1. In una pull request, sposta le voci `[Unreleased]` dei tre changelog sotto la nuova versione, e aggiorna `version` in ogni `package.json` e in `package-lock.json`. L'app mostra questa versione. La [skill `release`](../../../.claude/skills/release/SKILL.md) elenca tutti i passaggi e i comandi.
 2. Quando è su `main`, crea la release `vX.Y.Z` su GitHub. Le note si riempiono da `CHANGELOG.md` (`.github/workflows/release-notes.yml`).
 3. Pubblicare la release fa il deploy (`.github/workflows/deploy.yml`). Un push su `main` non fa il deploy. Le pre-release non vanno in deploy.
 4. Prima del deploy, il workflow rilancia tutti i test e il controllo dell'immagine sul commit della release. Se uno fallisce, non va in deploy nulla: correggi e pubblica una nuova release.
