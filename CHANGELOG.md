@@ -16,6 +16,10 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 
 - **Catch the Mole** and **15 Puzzle**: new covers in the game catalogue.
 
+### Fixed
+
+- **Habanero**: online, a player who is already out can leave the room, or lose the connection, without stopping the game for the others.
+
 ## [0.11.0] - 2026-12-18
 
 ### Added

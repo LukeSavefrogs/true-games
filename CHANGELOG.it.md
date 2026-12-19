@@ -16,6 +16,10 @@ Il formato si basa su [Keep a Changelog](https://keepachangelog.com/it-IT/1.1.0/
 
 - **Acchiappa la talpa** e **Gioco del 15**: nuove copertine nel catalogo dei giochi.
 
+### Corretto
+
+- **Habanero**: online, chi è già stato eliminato può uscire dalla stanza, o perdere la connessione, senza fermare la partita degli altri.
+
 ## [0.11.0] - 2026-12-18
 
 ### Aggiunto

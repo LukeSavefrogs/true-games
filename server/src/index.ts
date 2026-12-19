@@ -164,7 +164,10 @@ const lobby = new Lobby({
   finished: (room, awards, seconds) => {
     recordGame(
       room.gameId,
-      awards.map((a) => ({ ...a, name: room.player(a.playerId)?.name ?? 'Giocatore' })),
+      awards.map((a) => ({
+        ...a,
+        name: [...room.players, ...room.gone].find((p) => p.id === a.playerId)?.name ?? 'Giocatore',
+      })),
       seconds,
     )
       .then((playedAt) => {

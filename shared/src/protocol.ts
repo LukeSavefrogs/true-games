@@ -64,7 +64,7 @@ export interface RoomView {
   marathon: MarathonView | null;
   /** After a game: players who asked for the rematch, which starts once all of them do. */
   rematch: PlayerId[];
-  /** After a game: players who left the room since it ended (their names stay on the table). */
+  /** Players who left the room after the game, or during it once they were out (their names stay on the table). */
   gone: PlayerInfo[];
 }
 

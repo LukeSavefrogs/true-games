@@ -16,6 +16,10 @@ El formato se basa en [Keep a Changelog](https://keepachangelog.com/es-ES/1.1.0/
 
 - **Atrapa el topo** y **Rompecabezas del 15**: nuevas portadas en el catálogo de juegos.
 
+### Corregido
+
+- **Habanero**: online, quien ya está eliminado puede salir de la sala, o perder la conexión, sin detener la partida de los demás.
+
 ## [0.11.0] - 2026-12-18
 
 ### Añadido
