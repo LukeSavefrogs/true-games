@@ -8,8 +8,15 @@ export const BOARD_RENT_STEP_MS = 220;
 /** Straight to a square (the prison, or where a card sends). */
 export const BOARD_RENT_JUMP_MS = 600;
 
+/** How long a card of another player stays, if nobody taps it. */
+export const BOARD_RENT_NOTICE_MS = 3500;
+/** The same for your own cards and payments. */
+export const BOARD_RENT_OWN_NOTICE_MS = 6000;
+/** Shorter for the card that ends the game. */
+export const BOARD_RENT_LAST_CARD_MS = 1800;
+
 /**
  * The longest move that can end the game, so the end screen waits for it:
- * the dice, 12 squares and the jump of a card.
+ * the dice, 12 squares, a card and its jump.
  */
-export const BOARD_RENT_MOVE_MS = DICE_ROLL_MS + 12 * BOARD_RENT_STEP_MS + BOARD_RENT_JUMP_MS;
+export const BOARD_RENT_MOVE_MS = DICE_ROLL_MS + 12 * BOARD_RENT_STEP_MS + BOARD_RENT_LAST_CARD_MS + BOARD_RENT_JUMP_MS;

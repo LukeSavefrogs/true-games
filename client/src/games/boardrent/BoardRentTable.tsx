@@ -22,6 +22,7 @@ import { SLOW_IDLE, TurnBanner } from '../../components/TurnBanner';
 import { tr } from '../../i18n';
 import { BoardRentBoard, money, Pawn, squareName } from './BoardRentBoard';
 import { BuildDialog, DeedDialog, EstateDialog, Goods, TradeDialog } from './BoardRentDialogs';
+import { BoardRentNotice } from './BoardRentNotice';
 import { deckName, eventText } from './log';
 import { useMoveAnimation } from './useMoveAnimation';
 import './boardrent.css';
@@ -46,7 +47,6 @@ const EVENT_SOUNDS: Partial<Record<BoardRentView['log'][number]['event']['kind']
   won: 'right',
   rent: 'card',
   tax: 'card',
-  card: 'flip',
   jailed: 'capture',
   build: 'wood',
   sell: 'wood',
@@ -76,7 +76,7 @@ function drawnCard(view: BoardRentView) {
 
 /** Board, players, actions and log: shared by games online and against the CPU. */
 export function BoardRentTable({ view, name, you, onMove, tick, onBusy }: Props) {
-  const { rolling, busy, settled, pos } = useMoveAnimation(view);
+  const { rolling, busy, settled, pos, notice, dismiss } = useMoveAnimation(view);
   useEffect(() => onBusy?.(busy), [busy, onBusy]);
   useEventSounds(settled);
   const tumble = useTumble(rolling, 2);
@@ -139,6 +139,16 @@ export function BoardRentTable({ view, name, you, onMove, tick, onBusy }: Props)
             </span>
           )}
         </BoardRentBoard>
+        {notice && (
+          <BoardRentNotice
+            key={notice.id}
+            notice={notice}
+            me={view.me}
+            name={nameOf}
+            over={view.phase === 'over'}
+            onDone={dismiss}
+          />
+        )}
       </div>
 
       <div className="card br-panel">

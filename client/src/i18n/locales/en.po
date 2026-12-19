@@ -3392,6 +3392,7 @@ msgstr "What's your name?"
 
 #: src/components/NameForm.tsx
 #: src/components/cards/match.tsx
+#: src/games/boardrent/BoardRentNotice.tsx
 #: src/games/domino/DominoTable.tsx
 #: src/games/scopa/ScopaTable.tsx
 msgid "Continua"
@@ -5273,6 +5274,32 @@ msgstr "CPU {n}"
 msgid "CPU"
 msgstr "CPU"
 
+#: src/games/boardrent/BoardRentNotice.tsx
+msgid "Pagamento"
+msgstr "Payment"
+
+#: src/games/boardrent/BoardRentNotice.tsx
+msgid "Devi pagare"
+msgstr "You have to pay"
+
+#: src/games/boardrent/BoardRentNotice.tsx
+msgid "Affitto di {square}"
+msgstr "Rent for {square}"
+
+#: src/games/boardrent/BoardRentNotice.tsx
+msgid "Uscita di prigione"
+msgstr "Getting out of prison"
+
+#: src/games/boardrent/BoardRentNotice.tsx
+#: src/games/boardrent/BoardRentTable.tsx
+msgid "alla banca"
+msgstr "to the bank"
+
+#: src/games/boardrent/BoardRentNotice.tsx
+#: src/games/boardrent/BoardRentTable.tsx
+msgid "a {name}"
+msgstr "to {name}"
+
 #: src/games/boardrent/BoardRentRules.tsx
 msgid "Comprare proprietà, costruirci sopra e far pagare l'affitto agli altri, fino a restare l'unico in gioco."
 msgstr "Buy properties, build on them and charge the others rent, until you are the only one left in the game."
@@ -5379,14 +5406,6 @@ msgstr "What happened"
 #: src/games/tris/TrisLocal.tsx
 msgid "Vince {name}!"
 msgstr "{name} wins!"
-
-#: src/games/boardrent/BoardRentTable.tsx
-msgid "alla banca"
-msgstr "to the bank"
-
-#: src/games/boardrent/BoardRentTable.tsx
-msgid "a {name}"
-msgstr "to {name}"
 
 #: src/games/boardrent/BoardRentTable.tsx
 msgid "{name} deve trovare {amount}…"
