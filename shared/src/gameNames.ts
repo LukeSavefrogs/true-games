@@ -35,4 +35,5 @@ export const GAME_NAMES: Record<GameId | SoloGameId, string> = {
   blocks: 'Pioggia di blocchi',
   blockpuzzle: 'Puzzle di blocchi',
   habanero: 'Habanero',
+  drawpass: 'DrawPass',
 };

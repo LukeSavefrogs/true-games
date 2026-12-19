@@ -1,0 +1,307 @@
+import type { GameOption, GameOptions, GameResult, MoveCheck, PlayerId, TurnBasedGame } from '../game';
+import { msg } from '../i18n';
+
+/*
+ * DrawPass ("telefono senza fili"): everyone writes a sentence, then the
+ * albums go round the table, and each player draws the sentence or guesses
+ * the drawing they receive. At the end the host shows the albums to everyone.
+ * Nobody wins: see NO_WINNER_GAMES in ../registry.ts.
+ */
+
+/** Time limits, in seconds. */
+export const DRAWPASS_WRITE_SECONDS = 45;
+export const DRAWPASS_DRAW_SECONDS = 120;
+export const DRAWPASS_GUESS_SECONDS = 30;
+/** The last seconds of a drawing, when the screen warns that time is running out. */
+export const DRAWPASS_WARNING_SECONDS = 20;
+/** Extra time, not shown, for what the clients send by themselves when the time ends. */
+export const DRAWPASS_GRACE_MS = 4_000;
+/** With no step for this long (e.g. the host is away), the final reveal ends by itself. */
+export const DRAWPASS_REVEAL_IDLE_MS = 3 * 60_000;
+
+export const DRAWPASS_TEXT_MAX = 120;
+
+/** Drawings are squares of this side, whatever the screen: every client scales them. */
+export const DRAWPASS_SIZE = 600;
+/** Colors of the brush; the first one is the paper, for the eraser. */
+export const DRAWPASS_COLORS = [
+  '#ffffff',
+  '#2d2843',
+  '#e8649f',
+  '#f0935a',
+  '#efb93a',
+  '#6dbb74',
+  '#35b5a9',
+  '#5c9fe6',
+  '#9c6be0',
+] as const;
+export const DRAWPASS_ERASER = 0;
+/** Brush sizes; the eraser is wider. */
+export const DRAWPASS_WIDTHS = [5, 12, 26] as const;
+export const DRAWPASS_ERASER_WIDTHS = [16, 32, 60] as const;
+export const DRAWPASS_MAX_STROKES = 1_500;
+export const DRAWPASS_MAX_POINTS = 8_000;
+
+/** A line of a drawing: indices of its color and width, and its points as `[x, y, x, y, …]`. */
+export interface DrawPassStroke {
+  c: number;
+  w: number;
+  p: number[];
+}
+
+export type DrawPassKind = 'text' | 'drawing';
+
+/** One step of an album; null content if its author ran out of time with nothing to send. */
+export type DrawPassEntry =
+  | { kind: 'text'; author: number; text: string | null }
+  | { kind: 'drawing'; author: number; strokes: DrawPassStroke[] | null };
+
+export const DRAWPASS_OPTIONS: readonly GameOption[] = [
+  {
+    id: 'turns',
+    label: msg('Numero di turni'),
+    description: msg('In due vi rimandate gli album più volte.'),
+    default: '4',
+    choices: [
+      { value: '4', label: msg('4 turni') },
+      { value: '6', label: msg('6 turni') },
+    ],
+    shownIf: (_, players) => players === 2,
+  },
+];
+
+export interface DrawPassState {
+  /** When the game started: tells a game from the next one in the same room. */
+  id: number;
+  players: PlayerId[];
+  /** Index of the player who leads the final reveal. */
+  host: number;
+  turns: number;
+  turn: number;
+  phase: 'play' | 'reveal' | 'over';
+  /** `albums[a][t]`: step `t` of the album started by player `a`, null until it's sent. */
+  albums: (DrawPassEntry | null)[][];
+  /** Step on screen during the reveal. */
+  shown: { album: number; step: number };
+  /** End of the turn as players see it, or of an idle reveal (ms since the epoch). */
+  deadline: number;
+}
+
+export type DrawPassMove =
+  /** `turn` refuses what arrives once its turn is over. */
+  { turn: number; text: string } | { turn: number; strokes: DrawPassStroke[] } | { nav: 'next' | 'prev' };
+
+export const drawPassKind = (turn: number): DrawPassKind => (turn % 2 === 0 ? 'text' : 'drawing');
+
+/** The album `player` works on at `turn`: each turn they move on by one seat. */
+export const drawPassAlbum = (player: number, turn: number, players: number) => (player + turn) % players;
+
+export function drawPassSeconds(turn: number): number {
+  if (turn === 0) return DRAWPASS_WRITE_SECONDS;
+  return drawPassKind(turn) === 'drawing' ? DRAWPASS_DRAW_SECONDS : DRAWPASS_GUESS_SECONDS;
+}
+
+/** A sentence as it is saved: single spaces, no control characters, '' if there is nothing left. */
+export const drawPassCleanText = (raw: string) =>
+  raw
+    .replace(/[\p{Cc}\s]+/gu, ' ')
+    .trim()
+    .slice(0, DRAWPASS_TEXT_MAX)
+    .trim();
+
+/** Drops the points too close to the one before, always keeping both ends. */
+function thin(points: readonly { x: number; y: number }[], gap: number): number[] {
+  const clamp = (v: number) => Math.min(DRAWPASS_SIZE, Math.max(0, Math.round(v)));
+  const out: number[] = [];
+  points.forEach(({ x, y }, i) => {
+    const dx = x - out[out.length - 2];
+    const dy = y - out[out.length - 1];
+    if (i === 0 || i === points.length - 1 || Math.hypot(dx, dy) >= gap) out.push(clamp(x), clamp(y));
+  });
+  return out;
+}
+
+/** Makes a drawing small enough to send: whole coordinates, and fewer points the longer it is. */
+export function drawPassPack(
+  strokes: readonly { c: number; w: number; points: readonly { x: number; y: number }[] }[],
+): DrawPassStroke[] {
+  const list = strokes.filter((s) => s.points.length > 0).slice(0, DRAWPASS_MAX_STROKES);
+  for (let gap = 3; ; gap *= 1.5) {
+    const packed = list.map(({ c, w, points }) => ({ c, w, p: thin(points, gap) }));
+    if (packed.reduce((n, s) => n + s.p.length / 2, 0) <= DRAWPASS_MAX_POINTS) return packed;
+  }
+}
+
+/** Checks a drawing from outside: null if it isn't a valid one. */
+function readStrokes(raw: unknown): DrawPassStroke[] | null {
+  if (!Array.isArray(raw) || raw.length === 0 || raw.length > DRAWPASS_MAX_STROKES) return null;
+  let points = 0;
+  const strokes: DrawPassStroke[] = [];
+  for (const item of raw) {
+    const { c, w, p } = (item ?? {}) as Partial<Record<keyof DrawPassStroke, unknown>>;
+    if (!Number.isInteger(c) || !DRAWPASS_COLORS[c as number]) return null;
+    if (!Number.isInteger(w) || !DRAWPASS_WIDTHS[w as number]) return null;
+    if (!Array.isArray(p) || p.length < 2 || p.length % 2 !== 0) return null;
+    points += p.length / 2;
+    if (points > DRAWPASS_MAX_POINTS) return null;
+    if (!p.every((v) => Number.isInteger(v) && v >= 0 && v <= DRAWPASS_SIZE)) return null;
+    strokes.push({ c: c as number, w: w as number, p: p as number[] });
+  }
+  return strokes;
+}
+
+const isReady = (s: DrawPassState, player: number) =>
+  s.albums[drawPassAlbum(player, s.turn, s.players.length)][s.turn] !== null;
+
+function withEntry(s: DrawPassState, player: number, entry: DrawPassEntry): DrawPassState {
+  const album = drawPassAlbum(player, s.turn, s.players.length);
+  return {
+    ...s,
+    albums: s.albums.map((steps, a) => (a === album ? steps.map((e, t) => (t === s.turn ? entry : e)) : steps)),
+  };
+}
+
+/** Every step of the turn is in: on to the next turn, or to the reveal. */
+function advance(s: DrawPassState, now: number): DrawPassState {
+  const turn = s.turn + 1;
+  if (turn < s.turns) return { ...s, turn, deadline: now + drawPassSeconds(turn) * 1000 };
+  return { ...s, phase: 'reveal', shown: { album: 0, step: 0 }, deadline: now + DRAWPASS_REVEAL_IDLE_MS };
+}
+
+function navigate(s: DrawPassState, nav: 'next' | 'prev', now: number): DrawPassState {
+  const at = s.shown.album * s.turns + s.shown.step + (nav === 'next' ? 1 : -1);
+  if (at >= s.players.length * s.turns) return { ...s, phase: 'over' };
+  return {
+    ...s,
+    shown: { album: Math.floor(at / s.turns), step: at % s.turns },
+    deadline: now + DRAWPASS_REVEAL_IDLE_MS,
+  };
+}
+
+const fail = (error: string): MoveCheck<DrawPassMove> => ({ ok: false, error });
+
+export const drawpass: TurnBasedGame<DrawPassState, DrawPassMove> = {
+  id: 'drawpass',
+  minPlayers: 2,
+  maxPlayers: 10,
+  options: DRAWPASS_OPTIONS,
+
+  setup(players, options?: GameOptions, host?: PlayerId) {
+    const now = Date.now();
+    const turns = players.length > 2 ? players.length : options?.turns === '6' ? 6 : 4;
+    return {
+      id: now,
+      players,
+      host: Math.max(0, host === undefined ? 0 : players.indexOf(host)),
+      turns,
+      turn: 0,
+      phase: 'play',
+      albums: players.map(() => Array<null>(turns).fill(null)),
+      shown: { album: 0, step: 0 },
+      deadline: now + DRAWPASS_WRITE_SECONDS * 1000,
+    };
+  },
+
+  // Everyone plays at the same time.
+  currentPlayer: () => null,
+
+  checkMove(s, raw, player) {
+    const me = s.players.indexOf(player);
+    if (me < 0) return fail(msg('Non sei in questa partita'));
+    if (s.phase === 'over') return fail(msg('La partita è finita'));
+    const move = (typeof raw === 'object' && raw !== null ? raw : {}) as Record<string, unknown>;
+    if (s.phase === 'reveal') {
+      if (move.nav !== 'next' && move.nav !== 'prev') return fail(msg('Mossa non valida'));
+      if (me !== s.host) return fail(msg("Solo l'host può sfogliare gli album"));
+      if (move.nav === 'prev' && s.shown.album === 0 && s.shown.step === 0) return fail(msg('Mossa non valida'));
+      return { ok: true, move: { nav: move.nav } };
+    }
+    if (move.turn !== s.turn) return fail(msg('Il tempo per questo turno è finito'));
+    if (isReady(s, me)) return fail(msg('Hai già inviato'));
+    if (drawPassKind(s.turn) === 'text') {
+      const text = typeof move.text === 'string' ? drawPassCleanText(move.text) : '';
+      return text ? { ok: true, move: { turn: s.turn, text } } : fail(msg('Scrivi qualcosa prima di inviare'));
+    }
+    const strokes = readStrokes(move.strokes);
+    return strokes ? { ok: true, move: { turn: s.turn, strokes } } : fail(msg('Disegno non valido'));
+  },
+
+  applyMove(s, move, player) {
+    const now = Date.now();
+    if ('nav' in move) return navigate(s, move.nav, now);
+    const author = s.players.indexOf(player);
+    const next = withEntry(
+      s,
+      author,
+      'text' in move ? { kind: 'text', author, text: move.text } : { kind: 'drawing', author, strokes: move.strokes },
+    );
+    return s.players.every((_, i) => isReady(next, i)) ? advance(next, now) : next;
+  },
+
+  result: (s): GameResult | null => (s.phase === 'over' ? { winners: [] } : null),
+
+  participants: (s) => s.players,
+
+  playerView: (s, viewer) => drawPassView(s, viewer),
+
+  deadline: (s) => (s.phase === 'over' ? null : s.phase === 'play' ? s.deadline + DRAWPASS_GRACE_MS : s.deadline),
+
+  expire(s, now) {
+    const at = drawpass.deadline!(s);
+    if (at === null || at > now) return s;
+    if (s.phase === 'reveal') return { ...s, phase: 'over' };
+    // Whoever sent nothing leaves an empty step: the album goes on without it.
+    let next = s;
+    s.players.forEach((_, author) => {
+      if (isReady(s, author)) return;
+      const empty: DrawPassEntry =
+        drawPassKind(s.turn) === 'text'
+          ? { kind: 'text', author, text: null }
+          : { kind: 'drawing', author, strokes: null };
+      next = withEntry(next, author, empty);
+    });
+    return advance(next, now);
+  },
+};
+
+export interface DrawPassView {
+  id: number;
+  players: PlayerId[];
+  /** The viewer's index, -1 for spectators. */
+  me: number;
+  host: number;
+  turns: number;
+  turn: number;
+  phase: DrawPassState['phase'];
+  /** Who has already sent their step of this turn. */
+  ready: boolean[];
+  /** The step the viewer has to draw or guess (null in the first turn and for spectators). */
+  task: DrawPassEntry | null;
+  /** Time left in this turn (ms), null once the turns are over. */
+  timeLeft: number | null;
+  /** The step on everyone's screen during the reveal. */
+  shown: { album: number; step: number; entry: DrawPassEntry } | null;
+  /** Every album, once the game is over. */
+  albums: DrawPassEntry[][] | null;
+}
+
+/** What a player sees: only the step before theirs, until the albums are shown to everyone. */
+export function drawPassView(s: DrawPassState, viewer: PlayerId | null, now = Date.now()): DrawPassView {
+  const me = viewer === null ? -1 : s.players.indexOf(viewer);
+  const playing = s.phase === 'play';
+  const { album, step } = s.shown;
+  return {
+    id: s.id,
+    players: s.players,
+    me,
+    host: s.host,
+    turns: s.turns,
+    turn: s.turn,
+    phase: s.phase,
+    ready: s.players.map((_, i) => playing && isReady(s, i)),
+    task: playing && me >= 0 && s.turn > 0 ? s.albums[drawPassAlbum(me, s.turn, s.players.length)][s.turn - 1] : null,
+    timeLeft: playing ? Math.max(0, s.deadline - now) : null,
+    shown: s.phase === 'reveal' ? { album, step, entry: s.albums[album][step]! } : null,
+    albums: s.phase === 'over' ? (s.albums as DrawPassEntry[][]) : null,
+  };
+}

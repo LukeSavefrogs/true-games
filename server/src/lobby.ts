@@ -614,7 +614,7 @@ export class Lobby {
     const ids = room.players.map((p) => p.id);
     const shift = room.round % ids.length;
     try {
-      room.state = room.game.setup([...ids.slice(shift), ...ids.slice(0, shift)], room.options);
+      room.state = room.game.setup([...ids.slice(shift), ...ids.slice(0, shift)], room.options, room.hostId);
     } catch (e) {
       // The rules can refuse to start (e.g. a disallowed number of players).
       return e instanceof Error ? e.message : msg('Impossibile avviare la partita');

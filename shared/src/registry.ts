@@ -8,6 +8,7 @@ import { fivedice } from './games/fivedice';
 import { habanero } from './games/habanero';
 import { briscola } from './games/briscola';
 import { domino } from './games/domino';
+import { drawpass } from './games/drawpass';
 import { burraco } from './games/burraco';
 import { forza4 } from './games/forza4';
 import { hangman } from './games/hangman';
@@ -49,6 +50,7 @@ export const games = {
   chess,
   fivedice,
   habanero,
+  drawpass,
 } satisfies Record<string, TurnBasedGame<any, any>>;
 import { scartino } from './games/scartino';
 
@@ -70,6 +72,12 @@ export type SoloGameId = (typeof SOLO_GAMES)[number];
  * alone, their games count only for the single-player missions.
  */
 export const SOLO_MODE_GAMES = ['solitaire', 'sudoku', 'mole'] as const satisfies readonly GameId[];
+
+/** Games without a winner: they end in a draw for everyone, so no marathons and no missions to win them. */
+export const NO_WINNER_GAMES = ['drawpass'] as const satisfies readonly GameId[];
+export type WinnableGameId = Exclude<GameId, (typeof NO_WINNER_GAMES)[number]>;
+
+export const hasWinner = (id: GameId): id is WinnableGameId => !(NO_WINNER_GAMES as readonly GameId[]).includes(id);
 
 /** Games whose single-player results count for the missions. */
 export const SOLO_RESULT_GAMES = [...SOLO_GAMES, ...SOLO_MODE_GAMES] as const;
@@ -114,6 +122,7 @@ export const ADDED_AT: Record<GameId | SoloGameId, string> = {
   blocks: '2026-12-18T13:36:55+01:00',
   habanero: '2026-12-18T13:59:50+01:00',
   blockpuzzle: '2026-12-18T16:50:25+01:00',
+  drawpass: '2026-12-19T12:00:00+01:00',
 };
 
 /** Kinds of games, to browse the catalog by category. */
@@ -147,6 +156,7 @@ export const CATEGORY: Record<GameId | SoloGameId, readonly [GameCategory, ...Ga
   blockpuzzle: ['puzzle'],
   memory: ['puzzle', 'arcade', 'quick'],
   hangman: ['words', 'quick'],
+  drawpass: ['words'],
   snake: ['arcade'],
   mole: ['arcade', 'quick'],
   airhockey: ['arcade', 'quick'],

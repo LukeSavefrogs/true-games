@@ -1,5 +1,13 @@
 import type { Outcome } from './points';
-import { ADDED_AT, games, ONLINE_SINCE, type GameId, type SoloResultGameId } from './registry';
+import {
+  ADDED_AT,
+  games,
+  hasWinner,
+  ONLINE_SINCE,
+  type GameId,
+  type SoloResultGameId,
+  type WinnableGameId,
+} from './registry';
 import { meetsMinLevel, type SoloRecord } from './solo';
 
 /*
@@ -73,9 +81,9 @@ export interface MissionStatus extends MissionDef {
 /**
  * How long a 2-player game usually lasts (active time) and the time limit of
  * its timed challenge: about 60% of the usual duration, so it takes a clean,
- * quick win. Every registered game needs a line here.
+ * quick win. Every registered game with a winner needs a line here.
  */
-export const GAME_PACE: Record<GameId, { typicalSeconds: number; fastSeconds: number }> = {
+export const GAME_PACE: Record<WinnableGameId, { typicalSeconds: number; fastSeconds: number }> = {
   tris: { typicalSeconds: 60, fastSeconds: 30 },
   rps: { typicalSeconds: 60, fastSeconds: 35 },
   airhockey: { typicalSeconds: 4 * 60, fastSeconds: 150 },
@@ -107,6 +115,8 @@ export const GAME_PACE: Record<GameId, { typicalSeconds: number; fastSeconds: nu
 export const MASTER_WINS = 10;
 
 const GAME_IDS = Object.keys(games) as GameId[];
+/** The games with missions to win them. */
+const WINNABLE_IDS = GAME_IDS.filter(hasWinner);
 
 /**
  * Permanent goals of each single-player game, with rewards growing with how
@@ -258,13 +268,15 @@ export const MISSIONS: readonly MissionDef[] = [
   mission('time-10h', 'achievement', { kind: 'playtime', minutes: 10 * 60 }, 100),
   mission('dailies-7', 'achievement', { kind: 'dailies', count: 7 }, 30),
   mission('dailies-30', 'achievement', { kind: 'dailies', count: 30 }, 100),
-  ...GAME_IDS.map((g) => mission(`master-${g}`, 'achievement', { kind: 'wins', count: MASTER_WINS, gameId: g }, 50)),
+  ...WINNABLE_IDS.map((g) =>
+    mission(`master-${g}`, 'achievement', { kind: 'wins', count: MASTER_WINS, gameId: g }, 50),
+  ),
   mission('masters-3', 'achievement', { kind: 'masteries', count: 3 }, 100),
-  ...GAME_IDS.map((g) =>
+  ...WINNABLE_IDS.map((g) =>
     mission(`fast-${g}`, 'challenge', { kind: 'fastWin', gameId: g, seconds: GAME_PACE[g].fastSeconds }, 40),
   ),
   mission('fast-3', 'challenge', { kind: 'challenges', count: 3 }, 80),
-  mission('fast-all', 'challenge', { kind: 'challenges', count: GAME_IDS.length }, 200),
+  mission('fast-all', 'challenge', { kind: 'challenges', count: WINNABLE_IDS.length }, 200),
   ...Object.entries(SOLO_MISSIONS).flatMap(([g, list]) =>
     list.map((m) => mission(`solo-${g}-${m.id}`, 'solo', m.goal, m.reward)),
   ),
