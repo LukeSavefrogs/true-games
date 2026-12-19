@@ -8,6 +8,8 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 
 ## [Unreleased]
 
+## [0.12.0] - 2026-12-19
+
 ### Added
 
 - **Board Rent** _(new game)_: buy properties, build houses and hotels and charge rent to bankrupt the others. For 2 to 6 players, online or against the CPU, with auctions, trades and mortgages. Tap a property to see its contract.
