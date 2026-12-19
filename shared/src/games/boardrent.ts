@@ -125,6 +125,8 @@ export type BoardRentEvent =
   | { kind: 'freed'; player: number; how: 'double' | 'fee' | 'card' }
   | { kind: 'build' | 'sell'; player: number; at: number; level: number }
   | { kind: 'mortgage' | 'redeem'; player: number; at: number; amount: number }
+  /** Buildings sold and properties mortgaged together, for `amount` in all. */
+  | { kind: 'raise'; player: number; houses: number; mortgages: number[]; amount: number }
   | { kind: 'trade' | 'refused'; player: number; to: number }
   | { kind: 'bankrupt'; player: number; to: number | null }
   | { kind: 'timeout'; player: number };
@@ -178,8 +180,11 @@ export interface BoardRentState {
   dice: [number, number] | null;
   /** Number of rolls made, to animate the dice. */
   rolls: number;
-  /** Where the last roll (and its cards) took the player, to animate the pawn. */
-  move: { player: number; from: number; hops: BoardRentHop[] } | null;
+  /**
+   * Where the last roll (and its cards) took the player, to animate the pawn;
+   * `cash` is everyone's as it starts to walk, once the prison fee is paid.
+   */
+  move: { player: number; from: number; hops: BoardRentHop[]; cash: number[] } | null;
   auction: BoardRentAuction | null;
   trade: BoardRentTrade | null;
   /** Offers made in the whole game, counter-offers included. */
@@ -195,12 +200,21 @@ export interface BoardRentState {
   log: { id: number; event: BoardRentEvent }[];
   seq: number;
   winner: number | null;
+  startedAt: number;
+  endedAt: number | null;
+}
+
+/** Buildings to sell and properties to mortgage, all together. */
+export interface BoardRentSale {
+  houses: { at: number; count: number }[];
+  mortgages: number[];
 }
 
 export type BoardRentMove =
   | { type: 'roll' | 'payJail' | 'useCard' | 'buy' | 'auction' | 'pass' | 'end' | 'cancelTrade' }
   | { type: 'bid'; amount: number }
   | { type: BoardRentEstate; at: number }
+  | ({ type: 'raise' } & BoardRentSale)
   | { type: 'trade'; to: number; give: BoardRentGoods; get: BoardRentGoods }
   /** Answers a trade with another one, seen from who answers. */
   | { type: 'counter'; id: number; give: BoardRentGoods; get: BoardRentGoods }
@@ -210,7 +224,7 @@ export type BoardRentMove =
 export type BoardRentEstate = 'build' | 'sell' | 'mortgage' | 'redeem';
 
 /** The part of the game everyone can see: enough for all the checks below. */
-export type BoardRentTableState = Omit<BoardRentState, 'decks' | 'deadline' | 'heldMs'>;
+export type BoardRentTableState = Omit<BoardRentState, 'decks' | 'deadline' | 'heldMs' | 'startedAt' | 'endedAt'>;
 
 const PROPERTIES = BOARD_RENT_SQUARES.flatMap((sq, i) => ('price' in sq ? [i] : []));
 
@@ -318,6 +332,35 @@ export function boardRentEstateError(
   return s.cash[player] < sq.build ? msg('Non hai abbastanza soldi') : null;
 }
 
+/**
+ * The table after selling and mortgaging everything in `sale`, or why it can't
+ * be done. The order of the list doesn't matter: buildings go first, evenly.
+ */
+export function boardRentSell(
+  s: BoardRentTableState,
+  player: number,
+  { houses, mortgages }: BoardRentSale,
+): { error: string } | { error: null; amount: number; level: number[]; mortgaged: boolean[] } {
+  if (!houses.length && !mortgages.length) return { error: msg('Scegli cosa vendere o ipotecare') };
+  const after = { ...s, level: s.level.slice(), mortgaged: s.mortgaged.slice() };
+  let amount = 0;
+  const left = houses.flatMap(({ at, count }) => Array<number>(count).fill(at));
+  while (left.length) {
+    const next = left.findIndex((at) => boardRentEstateError(after, player, 'sell', at) === null);
+    if (next < 0) return { error: boardRentEstateError(after, player, 'sell', left[0])! };
+    const [at] = left.splice(next, 1);
+    after.level[at]--;
+    amount += (boardRentProperty(at) as BoardRentStreet).build / 2;
+  }
+  for (const at of mortgages) {
+    const error = boardRentEstateError(after, player, 'mortgage', at);
+    if (error) return { error };
+    after.mortgaged[at] = true;
+    amount += boardRentMortgage(at);
+  }
+  return { error: null, amount, level: after.level, mortgaged: after.mortgaged };
+}
+
 /** Why a trade can't be made, or null. */
 export function boardRentTradeError(s: BoardRentTableState, t: Omit<BoardRentTrade, 'id' | 'counters'>): string | null {
   if (t.to === t.from || !s.alive[t.to]) return msg('Scegli un altro giocatore');
@@ -349,6 +392,23 @@ function cleanGoods(raw: unknown): BoardRentGoods | null {
   if (properties.length > PROPERTIES.length || !properties.every(isBoardRentProperty)) return null;
   if (new Set(properties).size !== properties.length) return null;
   return { cash, properties: properties.slice(), freeCards };
+}
+
+/** A list of things to sell from outside, or null if it makes no sense. */
+function cleanSale(raw: Record<string, unknown>): BoardRentSale | null {
+  const { houses, mortgages } = raw;
+  if (!Array.isArray(houses) || !Array.isArray(mortgages)) return null;
+  if (houses.length > PROPERTIES.length || mortgages.length > PROPERTIES.length) return null;
+  if (!mortgages.every(isBoardRentProperty)) return null;
+  const sales: BoardRentSale['houses'] = [];
+  for (const house of houses as unknown[]) {
+    if (typeof house !== 'object' || house === null) return null;
+    const { at, count } = house as Record<string, unknown>;
+    if (!isBoardRentProperty(at) || !Number.isInteger(count)) return null;
+    if ((count as number) < 1 || (count as number) > BOARD_RENT_HOTEL) return null;
+    sales.push({ at, count: count as number });
+  }
+  return { houses: sales, mortgages: mortgages.slice() };
 }
 
 /** The state is plain JSON. */
@@ -395,6 +455,7 @@ function proceed(s: BoardRentState, now: number) {
   else if (s.stepsLeft) {
     const steps = s.stepsLeft;
     s.stepsLeft = 0;
+    s.move!.cash = s.cash.slice();
     walk(s, steps, now);
   } else enter(s, s.again ? 'roll' : 'end', now);
 }
@@ -427,6 +488,7 @@ function bankrupt(s: BoardRentState, player: number, creditor: number | null) {
   s.debts = [];
   s.phase = 'over';
   s.deadline = null;
+  s.endedAt = Date.now();
 }
 
 /** Takes money from a player: at once, as a debt to settle, or with the bankruptcy. */
@@ -587,7 +649,7 @@ function rollDice(s: BoardRentState, dice: [number, number], now: number) {
   const total = dice[0] + dice[1];
   s.dice = dice;
   s.rolls++;
-  s.move = { player: me, from: s.pos[me], hops: [] };
+  s.move = { player: me, from: s.pos[me], hops: [], cash: s.cash.slice() };
   if (s.jail[me] && !double && s.jail[me] < BOARD_RENT_JAIL_TRIES) {
     s.jail[me]++;
     note(s, { kind: 'stuck', player: me, dice });
@@ -650,8 +712,24 @@ function applyEstate(s: BoardRentState, player: number, type: BoardRentEstate, a
     s.mortgaged[at] = type === 'mortgage';
     note(s, { kind: type, player, at, amount });
   }
-  // A debt is paid as soon as there is enough money.
+  payDebt(s, player, now);
+}
+
+/** A debt is paid as soon as there is enough money. */
+function payDebt(s: BoardRentState, player: number, now: number) {
   if (s.phase === 'debt' && s.cash[player] >= s.debts[0].amount) proceed(s, now);
+}
+
+function applySale(s: BoardRentState, player: number, sale: BoardRentSale, now: number) {
+  const sold = boardRentSell(s, player, sale);
+  if (sold.error !== null) return;
+  const { amount, level, mortgaged } = sold;
+  const houses = sale.houses.reduce((sum, { count }) => sum + count, 0);
+  s.cash[player] += amount;
+  s.level = level;
+  s.mortgaged = mortgaged;
+  note(s, { kind: 'raise', player, houses, mortgages: sale.mortgages, amount });
+  payDebt(s, player, now);
 }
 
 /** The trade is over: the current player's time starts again from where it was. */
@@ -695,6 +773,7 @@ export const boardrent: TurnBasedGame<BoardRentState, BoardRentMove> = {
     // The order of play is drawn at random.
     const list = shuffle(players.slice(0, 6));
     const deck = (d: BoardRentDeck) => shuffle(BOARD_RENT_CARDS[d].map((_, i) => i));
+    const now = Date.now();
     const s: BoardRentState = {
       players: list,
       timer: options?.timer === '30' || options?.timer === '60' ? Number(options.timer) : 0,
@@ -729,8 +808,10 @@ export const boardrent: TurnBasedGame<BoardRentState, BoardRentMove> = {
       log: [],
       seq: 0,
       winner: null,
+      startedAt: now,
+      endedAt: null,
     };
-    enter(s, 'roll', Date.now());
+    enter(s, 'roll', now);
     return s;
   },
 
@@ -787,6 +868,12 @@ export const boardrent: TurnBasedGame<BoardRentState, BoardRentMove> = {
         if (!isBoardRentProperty(m.at)) return fail(msg('Mossa non valida'));
         const error = boardRentEstateError(s, me, m.type, m.at);
         return error ? fail(error) : ok({ type: m.type, at: m.at });
+      }
+      case 'raise': {
+        const sale = cleanSale(m);
+        if (!sale) return fail(msg('Mossa non valida'));
+        const { error } = boardRentSell(s, me, sale);
+        return error === null ? ok({ type: 'raise', ...sale }) : fail(error);
       }
       case 'roll':
         return s.phase === 'roll' ? ok({ type: 'roll' }) : notNow;
@@ -865,6 +952,9 @@ export const boardrent: TurnBasedGame<BoardRentState, BoardRentMove> = {
       case 'mortgage':
       case 'redeem':
         applyEstate(s, me, move.type, move.at, now);
+        break;
+      case 'raise':
+        applySale(s, me, move, now);
         break;
       case 'trade':
         s.trade = { id: ++s.offers, from: me, to: move.to, give: move.give, get: move.get, counters: 0 };
@@ -946,15 +1036,18 @@ export interface BoardRentView extends BoardRentTableState {
   me: number;
   /** Time left before the deadline (ms). */
   timeLeft: number | null;
+  /** How long the game has lasted so far (ms), or in all once it's over. */
+  playedMs: number;
 }
 
 /** View of `viewer` (null = spectator): only the order of the cards is secret. */
 export function boardRentView(s: BoardRentState, viewer: PlayerId | null, now = Date.now()): BoardRentView {
-  const { decks: _decks, deadline, heldMs: _held, ...table } = s;
+  const { decks: _decks, deadline, heldMs: _held, startedAt, endedAt, ...table } = s;
   return {
     ...table,
     me: viewer === null ? -1 : s.players.indexOf(viewer),
     timeLeft: deadline === null ? null : Math.max(0, deadline - now),
+    playedMs: Math.max(0, (endedAt ?? now) - startedAt),
   };
 }
 
