@@ -3,6 +3,7 @@ import {
   BOARD_RENT_BID_MS,
   BOARD_RENT_GROUPS,
   BOARD_RENT_JAIL,
+  BOARD_RENT_MAX_COUNTERS,
   boardrent,
   boardRentDue,
   boardRentRedeemCost,
@@ -203,6 +204,16 @@ describe('rent', () => {
     const s = having(start(), (x) => own(x, 1, 3, 6));
     expect(boardRentRoll(s, [4, 6]).cash).toEqual([1500, 1500]); // passes over both
     expect(boardRentRoll(s, [1, 2]).cash).toEqual([1496, 1504]);
+  });
+
+  it('is not paid while the owner is in prison', () => {
+    const s = having(start(), (x) => {
+      own(x, 1, 3);
+      x.jail[1] = 1;
+    });
+    const after = boardRentRoll(s, [1, 2]);
+    expect([boardRentDue(s, 3), after.cash, after.phase]).toEqual([0, [1500, 1500], 'end']);
+    expect(after.log.at(-1)!.event).toEqual({ kind: 'spared', player: 0, to: 1, at: 3 });
   });
 
   it('is not paid on a mortgaged property', () => {
@@ -491,6 +502,21 @@ describe('trades', () => {
     expect(error(built, 0, offer)).toBe('Prima vendi le case del gruppo');
   });
 
+  it('can be answered with another offer, up to a limit', () => {
+    const give = goods({ properties: [3] });
+    const get = goods({ properties: [5], cash: 200 });
+    let s = play(table, 0, offer);
+    expect(error(s, 0, { type: 'counter', give, get })).not.toBeNull();
+    expect(error(s, 1, { type: 'counter', give, get: goods({ cash: 9000 }) })).not.toBeNull();
+    s = play(s, 1, { type: 'counter', give, get });
+    expect(s.trade).toMatchObject({ from: 1, to: 0, counters: 1 });
+    const done = play(s, 0, { type: 'answer', accept: true });
+    expect([done.owner[3], done.owner[5], done.cash.slice(0, 2), done.turn]).toEqual([0, 1, [1300, 1700], 0]);
+    for (let i = 1; i < BOARD_RENT_MAX_COUNTERS; i++)
+      s = play(s, i % 2 ? 0 : 1, { type: 'counter', give: i % 2 ? get : give, get: i % 2 ? give : get });
+    expect(error(s, s.trade!.to, { type: 'counter', give, get })).toContain('rilanci');
+  });
+
   it('has a limit for each turn', () => {
     let s = table;
     for (let i = 0; i < 3; i++) s = play(play(s, 0, offer), 1, { type: 'answer', accept: false });
@@ -646,5 +672,31 @@ describe('cards that move money between players', () => {
     expect(s.cash).toEqual([0, 1550, 1520, 1500]);
     expect(s.alive).toEqual([false, true, true, true]);
     expect(s.turn).toBe(1);
+  });
+});
+
+it('builds only where the player has just stopped, if chosen', () => {
+  const s = having(start(2, { building: 'landing' }), (x) => own(x, 0, 1, 3));
+  expect(error(s, 0, { type: 'build', at: 3 })).toContain('fermato');
+  let after = boardRentRoll(s, [1, 2]);
+  expect(error(after, 0, { type: 'build', at: 1 })).toContain('fermato');
+  // No need to build evenly: the other squares can't be chosen.
+  after = play(play(after, 0, { type: 'build', at: 3 }), 0, { type: 'build', at: 3 });
+  expect(after.level[3]).toBe(2);
+  // Still there at the next turn, but without having stopped again.
+  after = play(boardRentRoll(play(after, 0, { type: 'end' }), [4, 6]), 1, { type: 'end' });
+  expect([after.turn, error(after, 0, { type: 'build', at: 3 })]).toEqual([
+    0,
+    'Puoi costruire solo dove ti sei appena fermato',
+  ]);
+});
+
+it('tells what a card gives to each player', () => {
+  const s = having(start(3), (x) => {
+    x.pos[0] = 5;
+    onTop(x, 'chance', 'treat');
+  });
+  expect(boardRentRoll(s, [1, 1]).log.find((l) => l.event.kind === 'card')!.event).toMatchObject({
+    gains: [-100, 50, 50],
   });
 });

@@ -5,6 +5,7 @@ import {
   BOARD_RENT_CARDS,
   BOARD_RENT_SQUARES,
   type BoardRentDeck,
+  type BoardRentEffect,
   type BoardRentGroup,
   type BoardRentProperty,
   type BoardRentStreet,
@@ -32,6 +33,8 @@ export const BOARD_RENT_MIN_RAISE = 10;
 export const BOARD_RENT_TRADE_MS = 45_000;
 /** Trades a player can propose in one turn, so nobody is flooded with them. */
 export const BOARD_RENT_MAX_TRADES = 3;
+/** Counter-offers in a row in one trade, so it can't hold the game forever. */
+export const BOARD_RENT_MAX_COUNTERS = 6;
 /** Turns in a row without a move (the time ran out) that lead to bankruptcy. */
 export const BOARD_RENT_MAX_SKIPS = 2;
 export const BOARD_RENT_STATION_RENT = [25, 50, 100, 200] as const;
@@ -60,6 +63,15 @@ export const BOARD_RENT_OPTIONS: readonly GameOption[] = [
       { value: 'bank', label: msg('Le sue proprietà tornano libere') },
     ],
   },
+  {
+    id: 'building',
+    label: msg('Dove si costruisce'),
+    default: 'anywhere',
+    choices: [
+      { value: 'anywhere', label: msg('Su tutte le proprie proprietà') },
+      { value: 'landing', label: msg('Solo dove ci si ferma') },
+    ],
+  },
 ];
 
 /** One side of a trade. */
@@ -75,6 +87,8 @@ export interface BoardRentTrade {
   to: number;
   give: BoardRentGoods;
   get: BoardRentGoods;
+  /** Counter-offers made so far. */
+  counters: number;
 }
 
 export interface BoardRentAuction {
@@ -100,7 +114,10 @@ export type BoardRentEvent =
   | { kind: 'auction' | 'unsold'; at: number }
   | { kind: 'rent'; player: number; to: number; at: number; amount: number }
   | { kind: 'tax'; player: number; at: number; amount: number }
-  | { kind: 'card'; player: number; deck: BoardRentDeck; card: number }
+  /** Nobody collects the rent: the owner is in prison. */
+  | { kind: 'spared'; player: number; to: number; at: number }
+  /** `gains`: money the card gives to each player (or takes, if negative). */
+  | { kind: 'card'; player: number; deck: BoardRentDeck; card: number; gains: number[] }
   | { kind: 'jailed'; player: number }
   | { kind: 'stuck'; player: number; dice: [number, number] }
   | { kind: 'freed'; player: number; how: 'double' | 'fee' | 'card' }
@@ -130,6 +147,8 @@ export interface BoardRentState {
   timer: number;
   /** Does who goes bankrupt leave everything to the creditor (or to the bank)? */
   inherit: boolean;
+  /** Can a player build only on the square where they have just stopped? */
+  landing: boolean;
   cash: number[];
   pos: number[];
   alive: boolean[];
@@ -179,6 +198,8 @@ export type BoardRentMove =
   | { type: 'bid'; amount: number }
   | { type: BoardRentEstate; at: number }
   | { type: 'trade'; to: number; give: BoardRentGoods; get: BoardRentGoods }
+  /** Answers a trade with another one, seen from who answers. */
+  | { type: 'counter'; give: BoardRentGoods; get: BoardRentGoods }
   | { type: 'answer'; accept: boolean };
 
 /** What an owner can do to a property. */
@@ -220,10 +241,16 @@ export const boardRentHasGroup = (s: BoardRentTableState, player: number, at: nu
 export const boardRentGroupBuilt = (s: BoardRentTableState, at: number) =>
   boardRentSiblings(at).some((i) => s.level[i] > 0);
 
+/** The owner is in prison, where no rent is collected. */
+export const boardRentJailed = (s: BoardRentTableState, at: number) => {
+  const owner = s.owner[at];
+  return owner !== null && s.jail[owner] > 0;
+};
+
 /** Rent due by who stops on `at`, 0 if nobody collects it. */
 export function boardRentDue(s: BoardRentTableState, at: number): number {
   const owner = s.owner[at];
-  if (owner === null || s.mortgaged[at]) return 0;
+  if (owner === null || s.mortgaged[at] || boardRentJailed(s, at)) return 0;
   const sq = boardRentProperty(at);
   const owned = boardRentSiblings(at).filter((i) => s.owner[i] === owner).length;
   if (sq.kind !== 'street') {
@@ -280,12 +307,15 @@ export function boardRentEstateError(
   if (!boardRentHasGroup(s, player, at)) return msg('Ti serve il gruppo completo');
   if (boardRentSiblings(at).some((i) => s.mortgaged[i])) return msg('Una proprietà del gruppo è ipotecata');
   if (s.level[at] === BOARD_RENT_HOTEL) return msg("C'è già un albergo");
-  if (s.level[at] > Math.min(...levels)) return msg('Costruisci in modo uniforme nel gruppo');
+  if (s.landing) {
+    // Stopped there in this turn: at the start of the next one, the last move is somebody else's.
+    if (s.pos[player] !== at || s.move?.player !== player) return msg('Puoi costruire solo dove ti sei appena fermato');
+  } else if (s.level[at] > Math.min(...levels)) return msg('Costruisci in modo uniforme nel gruppo');
   return s.cash[player] < sq.build ? msg('Non hai abbastanza soldi') : null;
 }
 
 /** Why a trade can't be made, or null. */
-export function boardRentTradeError(s: BoardRentTableState, t: BoardRentTrade): string | null {
+export function boardRentTradeError(s: BoardRentTableState, t: Omit<BoardRentTrade, 'counters'>): string | null {
   if (t.to === t.from || !s.alive[t.to]) return msg('Scegli un altro giocatore');
   for (const [player, goods] of [
     [t.from, t.give],
@@ -454,7 +484,8 @@ function land(s: BoardRentState, now: number, times = 1) {
       if (amount) {
         note(s, { kind: 'rent', player: me, to: owner, at, amount });
         charge(s, me, owner, amount);
-      }
+      } else if (owner !== me && !s.mortgaged[at] && boardRentJailed(s, at))
+        note(s, { kind: 'spared', player: me, to: owner, at });
       break;
     }
     case 'tax':
@@ -471,11 +502,36 @@ function land(s: BoardRentState, now: number, times = 1) {
   proceed(s, now);
 }
 
+/** Money a card gives to each player, or takes from them. */
+function cardGains(s: BoardRentState, effect: BoardRentEffect): number[] {
+  const me = s.turn;
+  const others = s.alive.filter(Boolean).length - 1;
+  const each = (mine: number, theirs: number) => s.alive.map((on, i) => (i === me ? mine : on ? theirs : 0));
+  switch (effect.kind) {
+    case 'cash':
+      return each(effect.amount, 0);
+    case 'collect':
+      return each(effect.amount * others, -effect.amount);
+    case 'treat':
+      return each(-effect.amount * others, effect.amount);
+    case 'repairs': {
+      const levels = boardRentOwned(s, me).map((i) => s.level[i]);
+      const hotels = levels.filter((l) => l === BOARD_RENT_HOTEL).length;
+      const houses = levels.reduce((sum, l) => sum + (l < BOARD_RENT_HOTEL ? l : 0), 0);
+      // Not -0, when there is nothing to repair.
+      return each(0 - (houses * effect.house + hotels * effect.hotel), 0);
+    }
+    default:
+      return each(0, 0);
+  }
+}
+
 function drawCard(s: BoardRentState, deck: BoardRentDeck, now: number) {
   const me = s.turn;
   const card = s.decks[deck].shift()!;
   const { effect } = BOARD_RENT_CARDS[deck][card];
-  note(s, { kind: 'card', player: me, deck, card });
+  const gains = cardGains(s, effect);
+  note(s, { kind: 'card', player: me, deck, card, gains });
   if (effect.kind === 'free') s.freeCards[me].push(deck);
   else s.decks[deck].push(card);
   const size = BOARD_RENT_SQUARES.length;
@@ -492,13 +548,9 @@ function drawCard(s: BoardRentState, deck: BoardRentDeck, now: number) {
       for (let i = 0; i < s.players.length && s.alive[me]; i++)
         if (i !== me && s.alive[i]) charge(s, me, i, effect.amount);
       break;
-    case 'repairs': {
-      const levels = boardRentOwned(s, me).map((i) => s.level[i]);
-      const hotels = levels.filter((l) => l === BOARD_RENT_HOTEL).length;
-      const houses = levels.reduce((sum, l) => sum + (l < BOARD_RENT_HOTEL ? l : 0), 0);
-      charge(s, me, null, houses * effect.house + hotels * effect.hotel);
+    case 'repairs':
+      charge(s, me, null, -gains[me]);
       break;
-    }
     case 'goTo':
       walk(s, (effect.to - s.pos[me] + size) % size, now);
       return;
@@ -643,6 +695,7 @@ export const boardrent: TurnBasedGame<BoardRentState, BoardRentMove> = {
       players: list,
       timer: options?.timer === '30' || options?.timer === '60' ? Number(options.timer) : 0,
       inherit: options?.bankruptcy !== 'bank',
+      landing: options?.building === 'landing',
       cash: list.map(() => BOARD_RENT_CASH),
       pos: list.map(() => 0),
       alive: list.map(() => true),
@@ -692,6 +745,15 @@ export const boardrent: TurnBasedGame<BoardRentState, BoardRentMove> = {
     if (s.trade) {
       if (m.type === 'cancelTrade' && me === s.trade.from) return ok({ type: 'cancelTrade' });
       if (me !== s.trade.to) return fail(msg('Aspetta la risposta allo scambio'));
+      if (m.type === 'counter') {
+        if (s.trade.counters >= BOARD_RENT_MAX_COUNTERS)
+          return fail(msg('Troppi rilanci: puoi solo accettare o rifiutare'));
+        const give = cleanGoods(m.give);
+        const get = cleanGoods(m.get);
+        if (!give || !get) return fail(msg('Scambio non valido'));
+        const error = boardRentTradeError(s, { from: me, to: s.trade.from, give, get });
+        return error ? fail(error) : ok({ type: 'counter', give, get });
+      }
       if (m.type !== 'answer' || typeof m.accept !== 'boolean') return fail(msg('Rispondi prima allo scambio'));
       return ok({ type: 'answer', accept: m.accept });
     }
@@ -798,9 +860,19 @@ export const boardrent: TurnBasedGame<BoardRentState, BoardRentMove> = {
         applyEstate(s, me, move.type, move.at, now);
         break;
       case 'trade':
-        s.trade = { from: me, to: move.to, give: move.give, get: move.get };
+        s.trade = { from: me, to: move.to, give: move.give, get: move.get, counters: 0 };
         s.trades++;
         s.heldMs = s.deadline === null ? null : Math.max(0, s.deadline - now);
+        s.deadline = now + BOARD_RENT_TRADE_MS;
+        break;
+      case 'counter':
+        s.trade = {
+          from: me,
+          to: s.trade!.from,
+          give: move.give,
+          get: move.get,
+          counters: s.trade!.counters + 1,
+        };
         s.deadline = now + BOARD_RENT_TRADE_MS;
         break;
       case 'answer':
@@ -907,7 +979,7 @@ function estateValue(s: BoardRentTableState, owner: readonly (number | null)[], 
 }
 
 /** What a trade is worth to `player`, less a part of what the other one gains. */
-function tradeGain(s: BoardRentTableState, t: BoardRentTrade, player: number): number {
+function tradeGain(s: BoardRentTableState, t: Omit<BoardRentTrade, 'counters'>, player: number): number {
   const owner = s.owner.slice();
   for (const i of t.give.properties) owner[i] = t.to;
   for (const i of t.get.properties) owner[i] = t.from;
