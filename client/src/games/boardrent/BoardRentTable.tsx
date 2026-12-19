@@ -18,8 +18,10 @@ import {
 import {
   ArrowLeftRight,
   Building2,
+  CircleQuestionMark,
   Dices,
   Gavel,
+  Gift,
   Hammer,
   HandCoins,
   KeyRound,
@@ -186,9 +188,22 @@ export function BoardRentTable({ view, name, you, onMove, tick, onBusy, ended = 
           built={built ? [...built.levels.keys()] : []}
           onOpen={(at) => setOpen({ kind: 'deed', at })}
         >
-          <span className="br-logo" aria-hidden>
-            Board Rent
-          </span>
+          <div className="br-decks" aria-hidden>
+            {(['chance', 'chest'] as const).map((deck) => (
+              <span key={deck} className={`br-deck ${deck}`}>
+                {deck === 'chance' ? <CircleQuestionMark /> : <Gift />}
+                {deckName(deck)}
+              </span>
+            ))}
+          </div>
+          <div className="br-center">
+            {!busy && card && (
+              <span className={`br-drawn ${card.deck}`}>
+                <b>{deckName(card.deck)}</b>
+                {tr(BOARD_RENT_CARDS[card.deck][card.card].text)}
+              </span>
+            )}
+          </div>
           {canRoll ? (
             <button className="br-dice" aria-label={t`Lancia i dadi`} onClick={() => onMove({ type: 'roll' })}>
               {faces}
@@ -197,12 +212,6 @@ export function BoardRentTable({ view, name, you, onMove, tick, onBusy, ended = 
             <span className="br-dice">{faces}</span>
           )}
           {!busy && !over && seconds !== null && <TimerChip seconds={seconds} label={t`Tempo rimasto`} />}
-          {!busy && card && (
-            <span className={`br-drawn ${card.deck}`}>
-              <b>{deckName(card.deck)}</b>
-              {tr(BOARD_RENT_CARDS[card.deck][card.card].text)}
-            </span>
-          )}
         </BoardRentBoard>
         {built && (
           <div className="br-built" role="status">
