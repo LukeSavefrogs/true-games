@@ -79,4 +79,4 @@ Without it, the workflow deletes only the deployments. The token expires: renew 
 
 ## App updates
 
-The installed app looks for a new version every hour and when it comes back on screen. It updates by itself, but never during a game or while the player is typing. Outside games, a new version found right after the page opens is installed at once, so a reload is usually enough to get it. During a game, a notice tells the player it will update when they leave the game.
+The installed app looks for a new version every hour and when it comes back on screen. It updates by itself, but never during a game or while the player is typing. Outside games, a new version that is ready before the player touches the page is installed at once, so opening the app and waiting is usually enough to get it. During a game, a notice tells the player it will update when they leave the game.
