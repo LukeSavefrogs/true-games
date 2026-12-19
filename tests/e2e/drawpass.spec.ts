@@ -1,0 +1,155 @@
+import { expect, test, type Page } from '@playwright/test';
+import { open } from './helpers';
+
+/** Draws a line across the sheet, with a finger or the mouse. */
+async function drawLine(page: Page, from: number, to: number) {
+  const box = (await page.locator('.dp-area .dp-paper').boundingBox())!;
+  await page.mouse.move(box.x + box.width * from, box.y + box.height * from);
+  await page.mouse.down();
+  await page.mouse.move(box.x + box.width * to, box.y + box.height * to, { steps: 8 });
+  await page.mouse.up();
+}
+
+// The strokes on the sheet (the canvas also draws its own background).
+const strokes = (page: Page) => page.locator('.dp-area .dp-paper path');
+
+test('online room: two players play DrawPass to the final albums', async ({ browser }) => {
+  const anna = await (await browser.newContext()).newPage();
+  // A different screen: drawings must look the same on both.
+  const bruno = await (await browser.newContext({ viewport: { width: 1280, height: 800 } })).newPage();
+
+  await open(anna, '/game/drawpass');
+  await anna.getByLabel('Il tuo nome').fill('Anna');
+  await anna.getByRole('button', { name: 'Crea una stanza' }).click();
+  await expect(anna).toHaveURL(/\/room\/\w{4}$/);
+  const code = anna.url().split('/').pop()!;
+  await expect(anna.getByText('Numero di turni')).toHaveCount(0);
+  await open(bruno, '/game/drawpass');
+  await bruno.getByLabel('Il tuo nome').fill('Bruno');
+  await bruno.getByPlaceholder('CODICE').fill(code);
+  await bruno.getByRole('button', { name: 'Entra', exact: true }).click();
+  await expect(anna.getByLabel('Numero di turni')).toHaveValue('4');
+  await anna.getByRole('button', { name: 'Inizia la partita' }).click();
+
+  // Turn 1: whoever sends first waits for the other.
+  await anna.getByLabel('La tua frase').fill('Un gatto al mare');
+  await anna.getByRole('button', { name: 'Invia' }).click();
+  await expect(anna.getByText('Pronti: 1/2')).toBeVisible();
+  await bruno.getByLabel('La tua frase').fill('Una mela blu');
+  await bruno.getByRole('button', { name: 'Invia' }).click();
+
+  // Turn 2: undo, clear and a reload halfway through the drawing.
+  await expect(anna.getByText('Una mela blu')).toBeVisible();
+  await expect(bruno.getByText('Un gatto al mare')).toBeVisible();
+  await drawLine(anna, 0.2, 0.8);
+  await anna.getByRole('button', { name: 'Azzurro' }).click();
+  await anna.getByRole('button', { name: 'Tratto spesso' }).click();
+  await drawLine(anna, 0.4, 0.6);
+  await drawLine(anna, 0.1, 0.3);
+  await expect(strokes(anna)).toHaveCount(3);
+  await anna.getByRole('button', { name: "Annulla l'ultimo tratto" }).click();
+  await expect(strokes(anna)).toHaveCount(2);
+  await anna.waitForTimeout(500); // the draft is saved once the finger pauses
+  await anna.reload();
+  await expect(strokes(anna)).toHaveCount(2);
+  await anna.getByRole('button', { name: 'Pulisci il foglio' }).click();
+  await expect(strokes(anna)).toHaveCount(0);
+  await anna.getByRole('button', { name: "Annulla l'ultimo tratto" }).click();
+  await expect(strokes(anna)).toHaveCount(2);
+  await anna.getByRole('button', { name: 'Invia' }).click();
+  await drawLine(bruno, 0.5, 0.9);
+  await bruno.getByRole('button', { name: 'Gomma' }).click();
+  await drawLine(bruno, 0.6, 0.7);
+  await bruno.getByRole('button', { name: 'Invia' }).click();
+
+  // Turn 3: the drawing arrives whole, at the same place on the other screen.
+  await expect(bruno.getByText('Che cosa rappresenta?')).toBeVisible();
+  await expect(strokes(bruno)).toHaveCount(2);
+  const start = await strokes(bruno).first().getAttribute('d');
+  const [x, y] = start!
+    .match(/^M ([\d.]+),([\d.]+)/)!
+    .slice(1)
+    .map(Number);
+  expect(Math.abs(x - 120)).toBeLessThan(4);
+  expect(Math.abs(y - 120)).toBeLessThan(4);
+  await expect(strokes(anna)).toHaveCount(2);
+  for (const page of [anna, bruno]) {
+    await page.getByLabel('La tua risposta').fill('Non ne ho idea');
+    await page.getByRole('button', { name: 'Invia' }).click();
+  }
+
+  // Turn 4.
+  for (const page of [anna, bruno]) {
+    await expect(page.getByText('Non ne ho idea')).toBeVisible();
+    await drawLine(page, 0.3, 0.7);
+    await page.getByRole('button', { name: 'Invia' }).click();
+  }
+
+  // Reveal: the host turns the pages for both.
+  await expect(anna.getByRole('button', { name: 'Precedente' })).toBeDisabled();
+  await expect(bruno.getByText('Anna sfoglia gli album per tutti.')).toBeVisible();
+  await expect(bruno.getByRole('button', { name: 'Successivo' })).toHaveCount(0);
+  await anna.getByRole('button', { name: 'Successivo' }).click();
+  for (const page of [anna, bruno]) {
+    await expect(page.getByText('2/4')).toBeVisible();
+    await expect(strokes(page)).toHaveCount(2);
+  }
+  for (let i = 0; i < 6; i++) {
+    await anna.getByRole('button', { name: 'Successivo' }).click();
+    await expect(bruno.getByText(`${((i + 2) % 4) + 1}/4`)).toBeVisible();
+  }
+  await anna.getByRole('button', { name: 'Fine' }).click();
+
+  // The end: no winner, every album to look at, and a new game together.
+  for (const page of [anna, bruno]) {
+    await expect(page.getByText('Partita finita!')).toBeVisible();
+    await expect(page.locator('.dp-summary .dp-step')).toHaveCount(4);
+    await page.getByRole('button', { name: 'Nuova partita' }).click();
+  }
+  await expect(anna.getByRole('button', { name: 'Inizia la partita' })).toBeVisible();
+});
+
+test('DrawPass: what is on the sheet is sent when the time ends', async ({ browser }) => {
+  test.setTimeout(240_000);
+  const pages: Page[] = [];
+  let code = '';
+  for (const name of ['Anna', 'Bruno', 'Carla']) {
+    const page = await (await browser.newContext()).newPage();
+    await open(page, '/game/drawpass');
+    await page.getByLabel('Il tuo nome').fill(name);
+    if (code) {
+      await page.getByPlaceholder('CODICE').fill(code);
+      await page.getByRole('button', { name: 'Entra', exact: true }).click();
+    } else {
+      await page.getByRole('button', { name: 'Crea una stanza' }).click();
+    }
+    await expect(page).toHaveURL(/\/room\/\w{4}$/);
+    code = page.url().split('/').pop()!;
+    pages.push(page);
+  }
+  const [anna, bruno, carla] = pages;
+  await expect(anna.getByText('Carla')).toBeVisible();
+  // Three players: as many turns as players, nothing to choose.
+  await expect(anna.getByText('Numero di turni')).toHaveCount(0);
+  await anna.getByRole('button', { name: 'Inizia la partita' }).click();
+
+  // Anna and Bruno only type; Carla does nothing.
+  await anna.getByLabel('La tua frase').fill('Frase di Anna');
+  await bruno.getByLabel('La tua frase').fill('Frase di Bruno');
+  await expect(anna.getByText('Frase di Bruno')).toBeVisible({ timeout: 60_000 });
+  await expect(carla.getByText('Frase di Anna')).toBeVisible();
+  await expect(bruno.getByText('Chi doveva scrivere non ha fatto in tempo')).toBeVisible();
+
+  // Anna's finger is still on the sheet when the time ends.
+  const box = (await anna.locator('.dp-area .dp-paper').boundingBox())!;
+  await anna.mouse.move(box.x + 40, box.y + 40);
+  await anna.mouse.down();
+  await anna.mouse.move(box.x + 200, box.y + 200, { steps: 5 });
+  for (const page of [bruno, carla]) {
+    await drawLine(page, 0.2, 0.5);
+    await page.getByRole('button', { name: 'Invia' }).click();
+  }
+  await expect(anna.getByText('Il tempo sta per finire!')).toBeVisible({ timeout: 110_000 });
+  await expect(carla.getByText('Che cosa rappresenta?')).toBeVisible({ timeout: 30_000 });
+  for (const page of pages) await expect(strokes(page)).toHaveCount(1);
+});
