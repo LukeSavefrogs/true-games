@@ -8,6 +8,10 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 
 ## [Unreleased]
 
+### Changed
+
+- **Catch the Mole**: new cover in the game catalogue.
+
 ## [0.11.0] - 2026-12-18
 
 ### Added
