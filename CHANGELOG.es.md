@@ -8,6 +8,8 @@ El formato se basa en [Keep a Changelog](https://keepachangelog.com/es-ES/1.1.0/
 
 ## [Unreleased]
 
+## [0.12.1] - 2026-12-19
+
 ### Añadido
 
 - **Board Rent**: vende casas e hipoteca propiedades todas a la vez desde **Vender e hipotecar**, incluso cuando no tienes dinero suficiente para la propiedad en la que has caído.

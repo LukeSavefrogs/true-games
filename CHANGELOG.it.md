@@ -8,6 +8,8 @@ Il formato si basa su [Keep a Changelog](https://keepachangelog.com/it-IT/1.1.0/
 
 ## [Unreleased]
 
+## [0.12.1] - 2026-12-19
+
 ### Aggiunto
 
 - **Board Rent**: vendi case e ipoteca proprietà tutte insieme da **Vendi e ipoteca**, anche quando non hai abbastanza soldi per la proprietà su cui ti sei fermato.
