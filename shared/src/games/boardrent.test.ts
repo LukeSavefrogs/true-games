@@ -128,6 +128,16 @@ describe('the prison', () => {
     expect([s.pos[0], s.jail[0], s.cash[0]]).toEqual([20, 0, 1450]);
   });
 
+  it('takes the fee of the last try before the pawn moves', () => {
+    // The tax of the square it stops on comes after the walk.
+    const s = boardRentRoll(
+      having(jailed(3), (x) => (x.pos[0] = 35)),
+      [1, 2],
+    );
+    expect(s.move!.cash).toEqual([1450, 1500]);
+    expect(s.cash[0]).toBe(1450 - 100);
+  });
+
   it('waits for the fee of the last try to be raised before moving', () => {
     let s = boardRentRoll(
       having(jailed(3), (x) => {
@@ -139,6 +149,7 @@ describe('the prison', () => {
     expect([s.phase, s.pos[0]]).toEqual(['debt', BOARD_RENT_JAIL]);
     s = play(s, 0, { type: 'mortgage', at: 39 });
     expect([s.phase, s.pos[0], s.cash[0]]).toEqual(['end', 20, 160]);
+    expect(s.move!.cash[0]).toBe(160);
   });
 
   it('can be left with the fee or a card, then the dice are rolled', () => {
@@ -327,6 +338,67 @@ describe('building and mortgages', () => {
       ),
     ).toBe('Non è il tuo turno');
   });
+});
+
+describe('selling together', () => {
+  const [a, b] = BOARD_RENT_GROUPS.brown;
+  const built = (change: (s: BoardRentState) => void = () => {}) =>
+    having(start(), (x) => {
+      own(x, 0, a, b, 5);
+      x.level[a] = 2;
+      x.level[b] = 2;
+      change(x);
+    });
+  const all = {
+    type: 'raise',
+    houses: [
+      { at: a, count: 2 },
+      { at: b, count: 2 },
+    ],
+    mortgages: [5, a, b],
+  } satisfies BoardRentMove;
+
+  it('sells the houses evenly, then mortgages', () => {
+    const s = play(built(), 0, all);
+    expect([s.level[a], s.level[b]]).toEqual([0, 0]);
+    expect([5, a, b].every((i) => s.mortgaged[i])).toBe(true);
+    // 4 houses at 25, then 100 + 30 + 30.
+    expect(s.cash[0]).toBe(1500 + 100 + 160);
+    expect(s.log.at(-1)!.event).toMatchObject({ kind: 'raise', player: 0, houses: 4, amount: 260 });
+  });
+
+  it('refuses what could not be done one step at a time', () => {
+    const s = built();
+    expect(error(s, 0, { type: 'raise', houses: [{ at: a, count: 2 }], mortgages: [] })).not.toBeNull();
+    expect(error(s, 0, { type: 'raise', houses: [{ at: a, count: 1 }], mortgages: [] })).toBeNull();
+    expect(error(s, 0, { type: 'raise', houses: [], mortgages: [a] })).not.toBeNull();
+    expect(error(s, 0, { type: 'raise', houses: [], mortgages: [5, 5] })).not.toBeNull();
+    expect(error(s, 0, { type: 'raise', houses: [], mortgages: [] })).not.toBeNull();
+    expect(error(s, 1, { type: 'raise', houses: [], mortgages: [5] })).not.toBeNull();
+    for (const houses of [null, [null], [{ at: a, count: -1 }], [{ at: a, count: 1e9 }], [{ at: 0, count: 1 }]])
+      expect(error(s, 0, { type: 'raise', houses, mortgages: [] })).not.toBeNull();
+  });
+
+  it('raises the money to buy the property for sale', () => {
+    let s = boardRentRoll(
+      built((x) => (x.cash[0] = 20)),
+      [2, 4],
+    );
+    expect([s.phase, error(s, 0, { type: 'buy' })]).toEqual(['buy', 'Non hai abbastanza soldi']);
+    s = play(s, 0, { type: 'raise', houses: [], mortgages: [5] });
+    expect([s.phase, s.cash[0]]).toEqual(['buy', 120]);
+    expect(play(s, 0, { type: 'buy' }).owner[6]).toBe(0);
+  });
+});
+
+it('tells how long the game has lasted, until it ends', () => {
+  const s = start();
+  expect(boardRentView(s, null, s.startedAt + 5000).playedMs).toBe(5000);
+  const ended = { ...s, endedAt: s.startedAt + 9000 };
+  expect(boardRentView(ended, null, s.startedAt + 60_000).playedMs).toBe(9000);
+  // A game saved by an older version, without its start.
+  const { startedAt: _, ...old } = s;
+  expect(boardRentView(old as BoardRentState, null).playedMs).toBeNull();
 });
 
 describe('debts and bankruptcy', () => {

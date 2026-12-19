@@ -14,7 +14,7 @@ export interface BoardRentNotice {
   event: CardEvent | PaymentEvent;
 }
 
-type Step = { to: number; jump: boolean } | { card: BoardRentNotice };
+type Step = { to: number; jump: boolean } | { notice: BoardRentNotice };
 
 /** Cards and taxes are shown to everyone, a rent to who pays it and who gets it. */
 function noticeOf({ id, event }: BoardRentView['log'][number], me: number): BoardRentNotice | null {
@@ -23,26 +23,38 @@ function noticeOf({ id, event }: BoardRentView['log'][number], me: number): Boar
   return event.kind === 'freed' && event.how === 'fee' && event.player === me ? { id, event } : null;
 }
 
+/** The way out of the prison with the last roll (a double, or the fee of the last try). */
+const freedBy = ({ log, move }: BoardRentView) =>
+  log
+    .slice(log.findLastIndex(({ event }) => event.kind === 'roll' || event.kind === 'stuck') + 1)
+    .find(({ event }) => event.kind === 'freed' && event.player === move?.player);
+
 /**
- * What the pawn does after a roll: one square at a time for the dice, then
- * straight where a card sends, after showing the card.
+ * What happens after a roll: the prison fee is paid, then the pawn goes one
+ * square at a time for the dice and straight where a card sends, after showing
+ * the card.
  */
-function stepsOf({ move, log }: BoardRentView): Step[] {
+function stepsOf(view: BoardRentView): Step[] {
+  const { move, log, me, phase } = view;
   if (!move) return [];
+  const freed = phase === 'over' ? undefined : freedBy(view);
+  const fee = freed && noticeOf(freed, me);
   const roll = log.findLastIndex((l) => l.event.kind === 'roll');
   const cards = log.slice(roll + 1).flatMap(({ id, event }) => (event.kind === 'card' ? [{ id, event }] : []));
-  return move.hops.flatMap(({ to, walk }, i): Step[] => {
+  const hops = move.hops.flatMap(({ to, walk }, i): Step[] => {
     const steps: Step[] =
       walk && i === 0 ? walkPath(move.from, to).map((sq) => ({ to: sq, jump: false })) : [{ to, jump: true }];
     const card = BOARD_RENT_SQUARES[to].kind === 'card' ? cards.shift() : undefined;
-    return card ? [...steps, { card }] : steps;
+    return card ? [...steps, { notice: card }] : steps;
   });
+  return fee ? [{ notice: fee }, ...hops] : hops;
 }
 
 /**
  * Plays the last roll: the dice tumble, then the pawn walks, stopping at each
  * card. Meanwhile `settled` is the table as it was before, so money and
- * messages don't tell the outcome early; `pos` is where each pawn is shown.
+ * messages don't tell the outcome early, except for the way out of the prison,
+ * which comes before the pawn moves; `pos` is where each pawn is shown.
  * `notice` stays until `dismiss` is called.
  */
 export function useMoveAnimation(view: BoardRentView) {
@@ -51,8 +63,8 @@ export function useMoveAnimation(view: BoardRentView) {
   const [noticed, setNoticed] = useState(view.seq);
   const fresh = view.rolls !== seen.rolls;
   const rolling = view.rolls > seen.rolls;
-  // biome-ignore lint/correctness/useExhaustiveDependencies: a move changes only with a roll
-  const steps = useMemo(() => stepsOf(view), [view.rolls]);
+  // biome-ignore lint/correctness/useExhaustiveDependencies: a move changes only with a roll, or goes on once the prison fee is raised
+  const steps = useMemo(() => stepsOf(view), [view.rolls, view.move?.hops.length]);
 
   useEffect(() => {
     if (!rolling) return;
@@ -74,7 +86,7 @@ export function useMoveAnimation(view: BoardRentView) {
 
   const step = !fresh && seen.step < steps.length ? steps[seen.step] : null;
   useEffect(() => {
-    if (!step || 'card' in step) return;
+    if (!step || 'notice' in step) return;
     const { jump } = step;
     const id = setTimeout(
       () => {
@@ -88,7 +100,7 @@ export function useMoveAnimation(view: BoardRentView) {
 
   const moving = fresh || step !== null;
   let notice: BoardRentNotice | null = null;
-  if (step && 'card' in step) notice = step.card;
+  if (step && 'notice' in step) notice = step.notice;
   // Once the pawn has stopped; when the game is over, the end screen says it all.
   else if (!moving && view.phase !== 'over') {
     for (const entry of view.log) if (!notice && entry.id > noticed) notice = noticeOf(entry, view.me);
@@ -103,7 +115,24 @@ export function useMoveAnimation(view: BoardRentView) {
   useEffect(() => {
     if (!moving) before.current = view;
   }, [moving, view]);
-  const settled = moving ? before.current : view;
+  // The pawn is on its way: out of the prison, and the fee is paid.
+  const walking = moving && !fresh && !(seen.step === 0 && step && 'notice' in step);
+  const settled = useMemo(() => {
+    if (!moving) return view;
+    const held = before.current;
+    const { move } = view;
+    if (!walking || !move) return held;
+    const freed = freedBy(view);
+    if (!freed || freed.id <= held.seq) return { ...held, cash: move.cash };
+    return {
+      ...held,
+      cash: move.cash,
+      jail: held.jail.map((tries, i) => (i === move.player ? 0 : tries)),
+      // Only up to there: what follows is told once the pawn stops.
+      log: view.log.filter((l) => l.id <= freed.id),
+      seq: freed.id,
+    };
+  }, [moving, walking, view]);
 
   const pos = view.pos.map((p, i) => {
     if (!moving || i !== view.move?.player) return p;

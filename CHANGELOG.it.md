@@ -8,8 +8,18 @@ Il formato si basa su [Keep a Changelog](https://keepachangelog.com/it-IT/1.1.0/
 
 ## [Unreleased]
 
+### Aggiunto
+
+- **Board Rent**: vendi case e ipoteca proprietà tutte insieme da **Vendi e ipoteca**, anche quando non hai abbastanza soldi per la proprietà su cui ti sei fermato.
+- **Board Rent**: un orologio mostra da quanto dura la partita, anche alla fine.
+
+### Modificato
+
+- **Board Rent**: i due mazzi di carte ora sono al centro del tabellone, con i dadi più in basso.
+
 ### Corretto
 
+- **Board Rent**: quando esci di prigione, paghi e le sbarre si alzano prima che la pedina si muova, non quando si è fermata.
 - **Aggiornamenti dell'app**: con una connessione lenta, ora l'app si aggiorna appena la nuova versione è pronta, se non hai ancora toccato la pagina.
 - **Aggiornamenti dell'app**: aprire l'app mentre il sito si aggiorna non rischia più di lasciare la pagina bianca.
 
