@@ -4,6 +4,8 @@ Sounds are real recordings with a free license (CC0 preferred, e.g. [OpenGameArt
 
 ## Adding a sound
 
+The [`game-sounds` skill](../../../.claude/skills/game-sounds/SKILL.md) lists every step, from finding a recording to playing it in the game.
+
 1. Pick a short recording and convert it to MP3.
 2. Make it as loud as the others: about -26 LUFS, peaks under -1 dBFS (music: about -32 LUFS).
 
