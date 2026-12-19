@@ -175,7 +175,7 @@ function Room({ code, name, changeName }: { code: string; name: string; changeNa
     const pts = room.awarded?.[me];
     const earned = pts === undefined ? '' : plural(pts, { one: '+# punto', other: '+# punti' });
     const outcome = w.length === 0 ? 'draw' : w.includes(me) ? 'win' : 'loss';
-    const playedMs = game?.playedMs?.(room.state);
+    const playedMs = game?.playedMs?.(room.state) ?? null;
     const summary =
       outcome !== 'loss' ? (
         earned
@@ -189,7 +189,7 @@ function Room({ code, name, changeName }: { code: string; name: string; changeNa
         </>
       );
     const detail =
-      playedMs === undefined ? (
+      playedMs === null ? (
         summary
       ) : (
         <>

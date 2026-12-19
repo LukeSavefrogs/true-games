@@ -238,7 +238,7 @@ export function BoardRentTable({ view, name, you, onMove, tick, onBusy, ended = 
       </div>
 
       <div className="card br-panel">
-        <GameClock ms={view.playedMs} running={!ended} tick={tick} />
+        {view.playedMs !== null && <GameClock ms={view.playedMs} running={!ended} tick={tick} />}
         {busy ? (
           <p className="status">
             {rolling

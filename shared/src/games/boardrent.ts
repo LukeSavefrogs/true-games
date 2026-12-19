@@ -1036,8 +1036,8 @@ export interface BoardRentView extends BoardRentTableState {
   me: number;
   /** Time left before the deadline (ms). */
   timeLeft: number | null;
-  /** How long the game has lasted so far (ms), or in all once it's over. */
-  playedMs: number;
+  /** How long the game has lasted so far (ms), or in all once it's over; null if it started before this was kept. */
+  playedMs: number | null;
 }
 
 /** View of `viewer` (null = spectator): only the order of the cards is secret. */
@@ -1047,7 +1047,7 @@ export function boardRentView(s: BoardRentState, viewer: PlayerId | null, now = 
     ...table,
     me: viewer === null ? -1 : s.players.indexOf(viewer),
     timeLeft: deadline === null ? null : Math.max(0, deadline - now),
-    playedMs: Math.max(0, (endedAt ?? now) - startedAt),
+    playedMs: startedAt ? Math.max(0, (endedAt ?? now) - startedAt) : null,
   };
 }
 

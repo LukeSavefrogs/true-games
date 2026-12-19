@@ -139,7 +139,13 @@ function BoardRentGame({ ids, options, onChange }: { ids: PlayerId[]; options: G
         ended={over}
       />
       {result && !busy && (
-        <LocalEnd result={result} name={name} you="tu" onRematch={rematch} detail={<GameLength ms={view.playedMs} />} />
+        <LocalEnd
+          result={result}
+          name={name}
+          you="tu"
+          onRematch={rematch}
+          detail={view.playedMs !== null && <GameLength ms={view.playedMs} />}
+        />
       )}
       <SetupButton onClick={onChange}>{t`Cambia opzioni`}</SetupButton>
       <p className="hint">{t`Le partite contro il computer non assegnano punti in classifica.`}</p>

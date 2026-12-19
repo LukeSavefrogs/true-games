@@ -208,7 +208,7 @@ export interface OnlineGameUi extends BaseGameUi {
    */
   endDelayMs?: number;
   /** How long the game lasted (ms), from its final state: shown on the end screen. */
-  playedMs?: (state: unknown) => number;
+  playedMs?: (state: unknown) => number | null;
 }
 
 /** A single-player game, only on the device: no rooms, results or points. */
