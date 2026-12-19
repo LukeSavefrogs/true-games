@@ -18,6 +18,7 @@ import { chess, chessCell, type ChessState } from './games/chess';
 import { dama, damaCpuMove, type DamaState } from './games/dama';
 import { briscola, briscolaCpuMove, briscolaView, type BriscolaState } from './games/briscola';
 import { domino, dominoCpuMove, dominoView, type DominoState } from './games/domino';
+import { drawpass, drawPassKind, drawPassView, type DrawPassState } from './games/drawpass';
 import { farkle, farkleCpuMove, type FarkleLevel, type FarkleState } from './games/farkle';
 import { fivedice, fiveDiceCpuMove, type FiveDiceLevel, type FiveDiceState } from './games/fivedice';
 import {
@@ -168,6 +169,19 @@ const cases = [
       s.stock.length + s.hands.flat().length + (s.center ? 1 : 0) + s.left.length + s.right.length,
     total: 28,
   } satisfies Case<DominoState>,
+  {
+    game: drawpass,
+    players: [2, 3, 4, 10],
+    options: [{ turns: '4' }, { turns: '6' }, { phrases: 'game' }],
+    cpu: (s: DrawPassState) =>
+      s.phase === 'reveal'
+        ? { nav: 'next' }
+        : drawPassKind(s.turn, s.players.length) === 'text'
+          ? { turn: s.turn, text: 'un gatto' }
+          : { turn: s.turn, strokes: [{ c: 1, w: 0, p: [0, 0] }] },
+    // Everyone sends in order, then the host shows the albums.
+    anyone: (s: DrawPassState) => s.players[s.phase === 'reveal' ? s.host : drawPassView(s, null).ready.indexOf(false)],
+  } satisfies Case<DrawPassState>,
   {
     game: farkle,
     players: [2, 3, 4],

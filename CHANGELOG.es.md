@@ -8,6 +8,10 @@ El formato se basa en [Keep a Changelog](https://keepachangelog.com/es-ES/1.1.0/
 
 ## [Unreleased]
 
+### Añadido
+
+- **DrawPass** _(nuevo juego)_: el teléfono escacharrado con dibujos, en línea de 2 a 10 jugadores. Escribe una frase (o deja que la genere el juego), dibuja la que recibes, adivina los dibujos de los demás y luego mirad juntos los álbumes para ver cómo cambió cada frase.
+
 ## [0.11.0] - 2026-12-18
 
 ### Añadido

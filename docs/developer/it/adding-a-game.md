@@ -8,7 +8,7 @@
    - l'immagine in `art`: `client/src/assets/games/<gioco>.webp`, 640×480;
    - le regole in `Rules`, con le tre sezioni di `RulesSections` (Obiettivo, Come si gioca, Come si vince);
    - gli altri nomi con cui i giocatori possono cercarlo, in qualsiasi lingua, in `SEARCH_ALIASES` (`client/src/games/search.ts`). Non vengono mai mostrati.
-4. **Missioni**: aggiungi il gioco a `GAME_PACE` in `shared/src/missions.ts` (un test lo controlla).
+4. **Missioni**: aggiungi il gioco a `GAME_PACE` in `shared/src/missions.ts` (un test lo controlla). Salta questo passo per un gioco senza vincitore.
 5. **Testi e suoni**: vedi [Traduzioni](translations.md) e [Suoni](sounds.md).
 6. **Data di aggiunta**: imposta `ADDED_AT` in `shared/src/registry.ts` all'ora del merge, in un ultimo commit subito prima del merge. L'ordine "Più recenti" preferisce la data di git e usa `ADDED_AT` solo quando manca la cronologia. Quando esce la release con il gioco, chi ha le notifiche attive riceve una notifica che lo annuncia, senza altri passi: il server annuncia ogni gioco di `ADDED_AT` che non ha ancora annunciato.
 
@@ -26,7 +26,9 @@ L'interfaccia `TurnBasedGame` li copre tutti. Guarda il gioco di esempio per ved
 | Computer nelle stanze online | `setup` riempie i posti vuoti con `cpu1`, `cpu2`…; giocano tramite `deadline`/`expire` | Burraco |
 | Tempo reale | `realtime: true`; il server fa avanzare il gioco con `deadline`/`expire` | Air Hockey |
 | Squadre | `teams` dice la squadra di ogni posto | Briscola, Scopa |
-| Opzioni | `options`: sì/no o una scelta tra valori | quasi tutti |
+| Opzioni | `options`: sì/no o una scelta tra valori. `shownIf` ne nasconde una, in base agli altri valori o al numero di giocatori | quasi tutti |
+| Nessun vincitore | elencalo in `NO_WINNER_GAMES` (`shared/src/registry.ts`): tutti ricevono i punti di un pareggio, e resta fuori dalle maratone e dalle missioni sulle vittorie | DrawPass |
+| Solo online | imposta `localModes: []` e non mettere `Local` in `client/src/games/index.ts` | DrawPass |
 
 Mostra il tempo rimasto con `TimerChip` e `useCountdown` (`client/src/components/TimerChip.tsx`). Un gioco può aggiungere un pulsante **Dettagli** alla schermata finale con `useEndDetails` (`client/src/components/endDetails.ts`), ad esempio per i punti dell'ultima mano.
 

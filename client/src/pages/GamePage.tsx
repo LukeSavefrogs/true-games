@@ -3,7 +3,7 @@ import { Trans } from '@lingui/react/macro';
 import { t, ph, msg } from '@lingui/core/macro';
 import { Bot, Globe, Play, Tv, User, Users, type LucideIcon } from 'lucide-react';
 import { useEffect, useState, type FormEvent } from 'react';
-import { CATEGORY, defaultOptions, getGame, POINTS } from '@veroplay/shared';
+import { CATEGORY, defaultOptions, getGame, hasWinner, POINTS } from '@veroplay/shared';
 import { Link, useNavigate, useParams } from 'react-router';
 import { ErrorState, GamesLink } from '../components/ErrorState';
 import { RulesButton } from '../components/RulesButton';
@@ -102,37 +102,39 @@ export function GamePage() {
       </div>
 
       <div className="game-play">
-        <section className="card stack">
-          <h2>{game.solo ? t`Gioca da solo` : t`Gioca offline`}</h2>
-          {game.localModes.map((m) => {
-            const { label, icon: Icon } = MODES[m];
-            // An online game played alone (e.g. Solitario Sfida).
-            if (m === 'solo' && !game.solo) {
+        {game.localModes.length > 0 && (
+          <section className="card stack">
+            <h2>{game.solo ? t`Gioca da solo` : t`Gioca offline`}</h2>
+            {game.localModes.map((m) => {
+              const { label, icon: Icon } = MODES[m];
+              // An online game played alone (e.g. Solitario Sfida).
+              if (m === 'solo' && !game.solo) {
+                return (
+                  <Link key={m} to={`/game/${game.id}/${m}`} className="btn">
+                    <User size={20} /> {t`Da solo`}
+                  </Link>
+                );
+              }
               return (
                 <Link key={m} to={`/game/${game.id}/${m}`} className="btn">
-                  <User size={20} /> {t`Da solo`}
+                  <Icon size={20} /> {tr(label)}
                 </Link>
               );
-            }
-            return (
-              <Link key={m} to={`/game/${game.id}/${m}`} className="btn">
-                <Icon size={20} /> {tr(label)}
-              </Link>
-            );
-          })}
-          {!game.solo && game.localModes.includes('solo') && (
-            <p className="hint with-icon">
-              <User size={16} />{' '}
-              {t`Da solo: le partite non assegnano punti in classifica e contano solo per le missioni in singolo.`}
-            </p>
-          )}
-          {game.solo && (
-            <p className="hint with-icon">
-              <User size={16} />{' '}
-              {t`Gioco per un giocatore: le partite non assegnano punti, che si guadagnano solo con le missioni.`}
-            </p>
-          )}
-        </section>
+            })}
+            {!game.solo && game.localModes.includes('solo') && (
+              <p className="hint with-icon">
+                <User size={16} />{' '}
+                {t`Da solo: le partite non assegnano punti in classifica e contano solo per le missioni in singolo.`}
+              </p>
+            )}
+            {game.solo && (
+              <p className="hint with-icon">
+                <User size={16} />{' '}
+                {t`Gioco per un giocatore: le partite non assegnano punti, che si guadagnano solo con le missioni.`}
+              </p>
+            )}
+          </section>
+        )}
 
         {!game.solo && (
           <section className="card stack">
@@ -140,7 +142,9 @@ export function GamePage() {
               <Globe size={20} /> {t`Gioca online`}
             </h2>
             <p className="hint">
-              {t`Le partite online assegnano punti in base alla durata: vittoria da ${ph({ winMin: POINTS.win.min })} a ${ph({ winMax: POINTS.win.max })}, pareggio da ${ph({ drawMin: POINTS.draw.min })} a ${ph({ drawMax: POINTS.draw.max })}, sconfitta fino a ${ph({ lossMax: POINTS.loss.max })}.`}
+              {hasWinner(game.id)
+                ? t`Le partite online assegnano punti in base alla durata: vittoria da ${ph({ winMin: POINTS.win.min })} a ${ph({ winMax: POINTS.win.max })}, pareggio da ${ph({ drawMin: POINTS.draw.min })} a ${ph({ drawMax: POINTS.draw.max })}, sconfitta fino a ${ph({ lossMax: POINTS.loss.max })}.`
+                : t`Qui non c'è un vincitore: tutti ricevono da ${ph({ drawMin: POINTS.draw.min })} a ${ph({ drawMax: POINTS.draw.max })} punti, in base alla durata.`}
             </p>
             {account ? (
               <p>

@@ -1,6 +1,6 @@
 import { Trans } from '@lingui/react/macro';
 import { t, plural, ph } from '@lingui/core/macro';
-import { getGame } from '@veroplay/shared';
+import { getGame, hasWinner } from '@veroplay/shared';
 import { ArrowLeft, Check, Crown, Eye, LogOut, Share2, Trophy, Tv } from 'lucide-react';
 import { useEffect, useMemo, useState, type FormEvent, type ReactNode } from 'react';
 import { Link, useNavigate, useParams } from 'react-router';
@@ -159,6 +159,7 @@ function Room({ code, name, changeName }: { code: string; name: string; changeNa
       defs={getGame(room.gameId).options ?? []}
       values={room.options}
       onChange={isHost ? setOptions : undefined}
+      players={room.players.length}
     />
   );
   // Accounts can call their friends in, while there are free seats.
@@ -203,6 +204,8 @@ function Room({ code, name, changeName }: { code: string; name: string; changeNa
     ) : (
       <EndScreen
         outcome={outcome}
+        title={hasWinner(room.gameId) ? undefined : t`Partita finita!`}
+        rematchLabel={hasWinner(room.gameId) ? undefined : t`Nuova partita`}
         detail={detail}
         onRematch={() => rematch(!asked)}
         rematchDisabled={!!blocked}

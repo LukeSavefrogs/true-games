@@ -13,6 +13,7 @@ import {
   Bird,
   Blocks,
   Brain,
+  Brush,
   ChessKnight,
   CircleDot,
   Club,
@@ -51,6 +52,7 @@ import briscolaArt from '../assets/games/briscola.webp';
 import burracoArt from '../assets/games/burraco.webp';
 import chessArt from '../assets/games/chess.webp';
 import dominoArt from '../assets/games/domino.webp';
+import drawpassArt from '../assets/games/drawpass.webp';
 import damaArt from '../assets/games/dama.webp';
 import farkleArt from '../assets/games/farkle.webp';
 import fivediceArt from '../assets/games/fivedice.webp';
@@ -104,6 +106,8 @@ const ChessRules = lazyGame(() => import('./chess/ChessRules').then((m) => m.Che
 const DominoLocal = lazyGame(() => import('./domino/DominoLocal').then((m) => m.DominoLocal));
 const DominoOnline = lazyGame(() => import('./domino/DominoOnline').then((m) => m.DominoOnline));
 const DominoRules = lazyGame(() => import('./domino/DominoRules').then((m) => m.DominoRules));
+const DrawPassOnline = lazyGame(() => import('./drawpass/DrawPassOnline').then((m) => m.DrawPassOnline));
+const DrawPassRules = lazyGame(() => import('./drawpass/DrawPassRules').then((m) => m.DrawPassRules));
 const DamaLocal = lazyGame(() => import('./dama/DamaLocal').then((m) => m.DamaLocal));
 const DamaOnline = lazyGame(() => import('./dama/DamaOnline').then((m) => m.DamaOnline));
 const DamaRules = lazyGame(() => import('./dama/DamaRules').then((m) => m.DamaRules));
@@ -184,8 +188,9 @@ interface BaseGameUi {
    * history isn't there (shallow clone, uncommitted game).
    */
   addedAt: string;
+  /** Empty for a game played only in online rooms (no `Local` then). */
   localModes: LocalMode[];
-  Local: ComponentType<{ mode: LocalMode }>;
+  Local?: ComponentType<{ mode: LocalMode }>;
   /** Illustrated rules (goal, how to play, how to win), shown before and during the game. */
   Rules: ComponentType;
 }
@@ -567,6 +572,17 @@ const games: Entry<GameUi>[] = [
     Local: DominoLocal,
     Online: DominoOnline,
     Rules: DominoRules,
+  },
+  {
+    id: 'drawpass',
+    name: msg`DrawPass`,
+    icon: Brush,
+    art: drawpassArt,
+    tagline: msg`Scrivi, disegna, indovina: il telefono senza fili a colpi di pennello.`,
+    players: msg`2–10 giocatori`,
+    localModes: [],
+    Online: DrawPassOnline,
+    Rules: DrawPassRules,
   },
 ];
 
