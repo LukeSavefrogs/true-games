@@ -20,7 +20,7 @@ Il formato si basa su [Keep a Changelog](https://keepachangelog.com/it-IT/1.1.0/
 ### Corretto
 
 - **Board Rent**: quando esci di prigione, paghi e le sbarre si alzano prima che la pedina si muova, non quando si è fermata.
-- **Stanze online**: una stanza resta aperta per 30 minuti mentre sei via, così chi apre il link non trova più "Stanza non trovata" perché sei passato a un'altra app per mandarlo.
+- **Stanze online**: una stanza resta aperta per 30 minuti mentre sei via, così chi apre il link non trova più "Stanza non trovata" perché sei passato a un'altra app per mandarlo. Anche aprire il sito su un altro dispositivo o in un'altra scheda non ti fa più uscire dalla stanza.
 
 ## [0.12.0] - 2026-12-19
 
