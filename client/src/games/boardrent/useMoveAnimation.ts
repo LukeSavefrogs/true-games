@@ -24,8 +24,10 @@ function noticeOf({ id, event }: BoardRentView['log'][number], me: number): Boar
 }
 
 /** The way out of the prison with the last roll (a double, or the fee of the last try). */
-const freedBy = ({ log }: BoardRentView) =>
-  log.slice(log.findLastIndex((l) => l.event.kind === 'roll') + 1).find((l) => l.event.kind === 'freed');
+const freedBy = ({ log, move }: BoardRentView) =>
+  log
+    .slice(log.findLastIndex(({ event }) => event.kind === 'roll' || event.kind === 'stuck') + 1)
+    .find(({ event }) => event.kind === 'freed' && event.player === move?.player);
 
 /**
  * What happens after a roll: the prison fee is paid, then the pawn goes one
