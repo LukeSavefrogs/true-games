@@ -46,6 +46,6 @@ describe('game search', () => {
   });
 
   it('finds nothing for an unknown name', () => {
-    expect(search('monopoly')).toEqual([]);
+    expect(search('cluedo')).toEqual([]);
   });
 });

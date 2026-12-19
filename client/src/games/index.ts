@@ -28,6 +28,7 @@ import {
   GripHorizontal,
   Hammer,
   HandGrab,
+  Landmark,
   Layers,
   LayoutGrid,
   PencilLine,
@@ -47,6 +48,7 @@ import blocksArt from '../assets/games/blocks.webp';
 import blockPuzzleArt from '../assets/games/blockpuzzle.webp';
 import airhockeyArt from '../assets/games/airhockey.webp';
 import battleshipArt from '../assets/games/battleship.webp';
+import boardrentArt from '../assets/games/boardrent.webp';
 import briscolaArt from '../assets/games/briscola.webp';
 import burracoArt from '../assets/games/burraco.webp';
 import chessArt from '../assets/games/chess.webp';
@@ -72,6 +74,7 @@ import sudokuArt from '../assets/games/sudoku.webp';
 import trisArt from '../assets/games/tris.webp';
 import { lazyGame } from './lazyGame';
 import { HABANERO } from '../components/cards/timing';
+import { BOARD_RENT_MOVE_MS } from './boardrent/timing';
 import { OCA_MOVE_MS } from './oca/timing';
 
 // Game screens are downloaded only when opened (see lazyGame).
@@ -92,6 +95,9 @@ const AirHockeyRules = lazyGame(() => import('./airhockey/AirHockeyRules').then(
 const BattleshipLocal = lazyGame(() => import('./battleship/BattleshipLocal').then((m) => m.BattleshipLocal));
 const BattleshipOnline = lazyGame(() => import('./battleship/BattleshipOnline').then((m) => m.BattleshipOnline));
 const BattleshipRules = lazyGame(() => import('./battleship/BattleshipRules').then((m) => m.BattleshipRules));
+const BoardRentLocal = lazyGame(() => import('./boardrent/BoardRentLocal').then((m) => m.BoardRentLocal));
+const BoardRentOnline = lazyGame(() => import('./boardrent/BoardRentOnline').then((m) => m.BoardRentOnline));
+const BoardRentRules = lazyGame(() => import('./boardrent/BoardRentRules').then((m) => m.BoardRentRules));
 const BriscolaLocal = lazyGame(() => import('./briscola/BriscolaLocal').then((m) => m.BriscolaLocal));
 const BriscolaOnline = lazyGame(() => import('./briscola/BriscolaOnline').then((m) => m.BriscolaOnline));
 const BriscolaRules = lazyGame(() => import('./briscola/BriscolaRules').then((m) => m.BriscolaRules));
@@ -471,6 +477,20 @@ const games: Entry<GameUi>[] = [
     Rules: OcaRules,
     // The winning pawn walks to the goal before the end screen.
     endDelayMs: OCA_MOVE_MS,
+  },
+  {
+    id: 'boardrent',
+    name: msg`Board Rent`,
+    icon: Landmark,
+    art: boardrentArt,
+    tagline: msg`Compra proprietà, costruisci alberghi e manda gli altri in bancarotta.`,
+    players: msg`2–6 giocatori`,
+    localModes: ['cpu'],
+    Local: BoardRentLocal,
+    Online: BoardRentOnline,
+    Rules: BoardRentRules,
+    // The last roll is shown before the end screen.
+    endDelayMs: BOARD_RENT_MOVE_MS,
   },
   {
     id: 'snake',

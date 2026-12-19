@@ -1,6 +1,7 @@
 import type { TurnBasedGame } from './game';
 import { airhockey } from './games/airhockey';
 import { battleship } from './games/battleship';
+import { boardrent } from './games/boardrent';
 import { chess } from './games/chess';
 import { dama } from './games/dama';
 import { farkle } from './games/farkle';
@@ -49,6 +50,7 @@ export const games = {
   chess,
   fivedice,
   habanero,
+  boardrent,
 } satisfies Record<string, TurnBasedGame<any, any>>;
 import { scartino } from './games/scartino';
 
@@ -114,6 +116,7 @@ export const ADDED_AT: Record<GameId | SoloGameId, string> = {
   blocks: '2026-12-18T13:36:55+01:00',
   habanero: '2026-12-18T13:59:50+01:00',
   blockpuzzle: '2026-12-18T16:50:25+01:00',
+  boardrent: '2026-12-19T13:00:00+01:00',
 };
 
 /** Kinds of games, to browse the catalog by category. */
@@ -132,6 +135,7 @@ export const CATEGORY: Record<GameId | SoloGameId, readonly [GameCategory, ...Ga
   solitaire: ['cards', 'puzzle'],
   ludo: ['board', 'dice'],
   oca: ['board', 'dice'],
+  boardrent: ['board', 'dice', 'strategy'],
   farkle: ['dice'],
   fivedice: ['dice'],
   chess: ['board', 'strategy'],
