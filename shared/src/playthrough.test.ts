@@ -13,6 +13,7 @@ import {
   type BattleshipLevel,
   type BattleshipState,
 } from './games/battleship';
+import { boardrent, boardRentCpuMove, type BoardRentState } from './games/boardrent';
 import { Chess } from 'chess.js';
 import { chess, chessCell, type ChessState } from './games/chess';
 import { dama, damaCpuMove, type DamaState } from './games/dama';
@@ -213,6 +214,14 @@ const cases = [
     players: [2, 3, 4],
     cpu: () => ocaCpuMove(),
   } satisfies Case<OcaState>,
+  {
+    game: boardrent,
+    players: [2, 3, 6],
+    cpu: (s: BoardRentState, p: PlayerId) => boardRentCpuMove(s, p),
+    // Auctions: the next one who can still bid.
+    anyone: (s: BoardRentState) =>
+      s.auction ? s.players[s.auction.active.findIndex((on, i) => on && i !== s.auction!.bidder)] : null,
+  } satisfies Case<BoardRentState>,
   {
     // Nobody's turn: the duel runs on its deadlines (taps are in mole.test.ts) and ends in a draw.
     game: mole,
