@@ -49,6 +49,17 @@ test('online room: two players play DrawPass to the final albums', async ({ brow
   await expect(strokes(anna)).toHaveCount(3);
   await anna.getByRole('button', { name: "Annulla l'ultimo tratto" }).click();
   await expect(strokes(anna)).toHaveCount(2);
+  // A narrower screen (e.g. a turned phone) shrinks the drawing with its sheet.
+  const screen = anna.viewportSize()!;
+  await anna.setViewportSize({ width: 360, height: 740 });
+  await expect
+    .poll(async () => {
+      const paper = (await anna.locator('.dp-area .dp-paper').boundingBox())!;
+      const sheet = (await anna.locator('.dp-area .dp-sheet').boundingBox())!;
+      return paper.width < 340 && Math.abs(paper.width - sheet.width) < 1;
+    })
+    .toBe(true);
+  await anna.setViewportSize(screen);
   await anna.waitForTimeout(500); // the draft is saved once the finger pauses
   await anna.reload();
   await expect(strokes(anna)).toHaveCount(2);
