@@ -1,0 +1,203 @@
+/* DrawPass: one column, so the sheet is as big as a phone held upright allows. */
+.dp-area > * {
+  width: 100%;
+  max-width: 560px;
+}
+/* On a computer the sheet leaves room for the sentence and the tools. */
+.dp-turn .dp-paper,
+.dp-reveal .dp-paper {
+  max-width: max(320px, min(100%, 100dvh - 27rem));
+  margin-inline: auto;
+}
+.dp-turn:has(.dp-tools) .dp-paper {
+  max-width: max(320px, min(100%, 100dvh - 31rem));
+}
+.dp-status {
+  display: flex;
+  justify-content: space-between;
+  gap: 0.8rem;
+  margin: 0;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+}
+.dp-head {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0.4rem 0.8rem;
+}
+.dp-head h2 {
+  flex: 1;
+  margin: 0;
+  overflow-wrap: anywhere;
+}
+.dp-count {
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+}
+.dp-hurry {
+  color: var(--bad);
+}
+.dp-turn.hurry {
+  border-color: var(--bad);
+}
+
+/* The paper stays white in the dark theme too: the colors are made for it. */
+.dp-paper {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 1;
+  overflow: hidden;
+  border-radius: 12px;
+  background: #fff;
+  box-shadow: 0 0 0 2px var(--lavender);
+}
+.dp-sheet {
+  position: absolute;
+  top: 0;
+  left: 0;
+  transform-origin: 0 0;
+}
+.dp-sheet svg {
+  display: block;
+}
+
+.dp-sentence {
+  margin: 0;
+  padding: 0.7rem 0.9rem;
+  border-radius: 12px;
+  background: var(--lavender);
+  color: var(--ink);
+  font-size: 1.15rem;
+  font-weight: 700;
+  text-align: center;
+  overflow-wrap: anywhere;
+}
+.dp-missing {
+  margin: 0;
+  padding: 0.7rem 0.9rem;
+  border: 2px dashed var(--line);
+  border-radius: 12px;
+  text-align: center;
+}
+.dp-left {
+  margin: 0;
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+}
+
+.dp-colors,
+.dp-tools {
+  display: grid;
+  gap: 0.4rem;
+  justify-items: center;
+}
+.dp-colors {
+  grid-template-columns: repeat(8, 1fr);
+}
+.dp-tools {
+  grid-template-columns: repeat(6, 1fr);
+}
+.dp-color {
+  width: min(100%, 2.4rem);
+  aspect-ratio: 1;
+  padding: 0;
+  /* White in both themes, or the dark color would vanish on the dark card. */
+  border: 3px solid #fff;
+  border-radius: 50%;
+  box-shadow: 0 0 0 1px var(--line);
+}
+.dp-color[aria-pressed="true"] {
+  box-shadow: 0 0 0 3px var(--accent);
+}
+.dp-tool {
+  display: grid;
+  place-items: center;
+  width: 100%;
+  height: 2.75rem;
+  padding: 0;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  background: var(--bg-2);
+  color: var(--text);
+}
+.dp-tool[aria-pressed="true"] {
+  background: var(--lavender);
+  border-color: var(--accent);
+  color: var(--ink);
+}
+.dp-tool:disabled {
+  opacity: 0.5;
+}
+.dp-dot {
+  border-radius: 50%;
+  background: currentColor;
+}
+
+.dp-players {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.dp-players li {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  padding: 0.4rem 0.8rem;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  background: var(--bg-2);
+}
+.dp-players li.ready {
+  background: var(--mint);
+  border-color: transparent;
+  color: var(--ink);
+  font-weight: 700;
+}
+
+.dp-step {
+  display: grid;
+  gap: 0.5rem;
+  margin: 0;
+  animation: pop 0.25s ease-out;
+}
+.dp-step figcaption {
+  font-weight: 700;
+  overflow-wrap: anywhere;
+}
+.dp-nav {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0.6rem;
+}
+.dp-tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+}
+.dp-tabs button {
+  padding: 0.4rem 0.9rem;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  background: var(--bg-2);
+}
+.dp-tabs button[aria-pressed="true"] {
+  background: var(--lavender);
+  color: var(--ink);
+  font-weight: 700;
+}
+
+.dp-example .dp-paper {
+  width: 8rem;
+}
+.dp-example .dp-sentence {
+  font-size: 0.95rem;
+}
+@media (prefers-reduced-motion: reduce) {
+  .dp-step {
+    animation: none;
+  }
+}

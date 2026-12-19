@@ -57,6 +57,16 @@ export const SEARCH_ALIASES: Record<CatalogGameId, readonly string[]> = {
   solitaire: ['Klondike', 'Solitaire', 'Patience'],
   dama: ['Checkers', 'Draughts', 'Damas'],
   domino: ['Dominoes'],
+  drawpass: [
+    'Telefono senza fili',
+    'Gartic Phone',
+    'Telestrations',
+    'Broken Picture Phone',
+    'Draw Pass',
+    'Teléfono descompuesto',
+    'Teléfono escacharrado',
+    'Disegna e indovina',
+  ],
   sudoku: ['Number Place'],
   mole: [
     'Whac-A-Mole',
