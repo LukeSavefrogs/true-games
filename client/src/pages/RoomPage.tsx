@@ -8,6 +8,7 @@ import { Avatar } from '../components/Avatar';
 import { ConnectionNotice } from '../components/ConnectionNotice';
 import { useBackGuard } from '../components/backGuard';
 import { PlayerTitle } from '../components/PlayerTitle';
+import { GameLength } from '../components/GameClock';
 import { GameOptionsForm } from '../components/GameOptionsForm';
 import { LeaveGameDialog } from '../components/LeaveGameDialog';
 import { NameForm } from '../components/NameForm';
@@ -174,7 +175,8 @@ function Room({ code, name, changeName }: { code: string; name: string; changeNa
     const pts = room.awarded?.[me];
     const earned = pts === undefined ? '' : plural(pts, { one: '+# punto', other: '+# punti' });
     const outcome = w.length === 0 ? 'draw' : w.includes(me) ? 'win' : 'loss';
-    const detail =
+    const playedMs = game?.playedMs?.(room.state);
+    const summary =
       outcome !== 'loss' ? (
         earned
       ) : (
@@ -184,6 +186,16 @@ function Room({ code, name, changeName }: { code: string; name: string; changeNa
             other: `Hanno vinto ${ph({ names: listNames(w.map(playerName)) })}`,
           })}
           {pts ? ` · ${earned}` : ''}
+        </>
+      );
+    const detail =
+      playedMs === undefined ? (
+        summary
+      ) : (
+        <>
+          {summary}
+          <br />
+          <GameLength ms={playedMs} />
         </>
       );
     // Once everyone asks for the rematch, the room goes back to the lobby (rules, then the host starts).

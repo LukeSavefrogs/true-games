@@ -3102,6 +3102,16 @@ body:has(.reactions) .toasts {
   }
 }
 
+/* How long a game has lasted */
+.game-clock {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+  color: var(--muted);
+  font-size: 0.85rem;
+  font-variant-numeric: tabular-nums;
+}
+
 /* What's new (changelog) */
 .changelog-current {
   font-size: 0.9rem;

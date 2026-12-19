@@ -8,6 +8,7 @@ import {
   type PlayerId,
   type RoomView,
   type SoloGameId,
+  type BoardRentView,
 } from '@veroplay/shared';
 import {
   Bird,
@@ -206,6 +207,8 @@ export interface OnlineGameUi extends BaseGameUi {
    * show it first (e.g. the reveal of the last round).
    */
   endDelayMs?: number;
+  /** How long the game lasted (ms), from its final state: shown on the end screen. */
+  playedMs?: (state: unknown) => number;
 }
 
 /** A single-player game, only on the device: no rooms, results or points. */
@@ -491,6 +494,7 @@ const games: Entry<GameUi>[] = [
     Rules: BoardRentRules,
     // The last roll is shown before the end screen.
     endDelayMs: BOARD_RENT_MOVE_MS,
+    playedMs: (state) => (state as BoardRentView).playedMs,
   },
   {
     id: 'snake',
