@@ -8,6 +8,19 @@ El formato se basa en [Keep a Changelog](https://keepachangelog.com/es-ES/1.1.0/
 
 ## [Unreleased]
 
+### Añadido
+
+- **Board Rent**: vende casas e hipoteca propiedades todas a la vez desde **Vender e hipotecar**, incluso cuando no tienes dinero suficiente para la propiedad en la que has caído.
+- **Board Rent**: un reloj muestra cuánto dura la partida, también al final.
+
+### Cambiado
+
+- **Board Rent**: los dos mazos de cartas están ahora en el centro del tablero, con los dados más abajo.
+
+### Corregido
+
+- **Board Rent**: al salir de la cárcel, pagas y las rejas se levantan antes de que la ficha se mueva, no cuando se ha parado.
+
 ## [0.12.0] - 2026-12-19
 
 ### Añadido

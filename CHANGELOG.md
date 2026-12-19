@@ -8,6 +8,19 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 
 ## [Unreleased]
 
+### Added
+
+- **Board Rent**: sell houses and mortgage properties together from **Sell and mortgage**, even when you don't have enough money for the property you stopped on.
+- **Board Rent**: a clock shows how long the game has lasted, at the end too.
+
+### Changed
+
+- **Board Rent**: the two decks of cards are now in the middle of the board, with the dice below.
+
+### Fixed
+
+- **Board Rent**: on the way out of prison, the fee is paid and the bars go up before the pawn moves, not once it has stopped.
+
 ## [0.12.0] - 2026-12-19
 
 ### Added
