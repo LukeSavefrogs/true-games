@@ -28,7 +28,7 @@ export function LocalPage() {
     setConfirmLeave(false);
     navigate(`/game/${gameId}`, { replace: midGame });
   };
-  if (!game || !game.localModes.includes(mode as LocalMode)) {
+  if (!game?.Local || !game.localModes.includes(mode as LocalMode)) {
     return (
       <ErrorState
         icon={<GameDie />}

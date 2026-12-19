@@ -107,7 +107,7 @@ function LocalMarathon({ length }: { length: 3 | 5 }) {
     </div>
   );
 
-  if (playing && nextGame && !nextGame.solo) {
+  if (playing && nextGame?.Local && !nextGame.solo) {
     return (
       <>
         {head}
