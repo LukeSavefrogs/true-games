@@ -10,6 +10,7 @@ import {
   boardRentOwned,
   boardRentProperty,
   boardRentWorth,
+  type BoardRentEvent,
   type BoardRentMove,
   type BoardRentTrade,
   type BoardRentView,
@@ -49,17 +50,25 @@ type Open =
   | { kind: 'trade'; counter?: BoardRentTrade };
 
 /** Sounds of what happens on the table, besides dice and steps. */
-const EVENT_SOUNDS: Partial<Record<BoardRentView['log'][number]['event']['kind'], SoundName>> = {
+const EVENT_SOUNDS: Partial<Record<BoardRentEvent['kind'], SoundName>> = {
   buy: 'right',
   won: 'right',
-  rent: 'card',
-  tax: 'card',
+  salary: 'coin',
+  rent: 'coin',
+  tax: 'coin',
   jailed: 'capture',
-  build: 'wood',
-  sell: 'wood',
+  build: 'hammer',
+  sell: 'hammer',
   trade: 'match',
   bankrupt: 'wrong',
 };
+
+/** Cards and the way out of prison sound only when money changes hands. */
+function eventSound(event: BoardRentEvent): SoundName | undefined {
+  if (event.kind === 'card') return event.gains.some((gain) => gain !== 0) ? 'coin' : undefined;
+  if (event.kind === 'freed') return event.how === 'fee' ? 'coin' : undefined;
+  return EVENT_SOUNDS[event.kind];
+}
 
 /** Plays the sound of the last new event. */
 function useEventSounds({ log, seq }: BoardRentView) {
@@ -67,7 +76,7 @@ function useEventSounds({ log, seq }: BoardRentView) {
   useEffect(() => {
     const fresh = log.filter((l) => l.id > heard.current);
     heard.current = seq;
-    const sound = fresh.map((l) => EVENT_SOUNDS[l.event.kind]).findLast((s) => s !== undefined);
+    const sound = fresh.map((l) => eventSound(l.event)).findLast((s) => s !== undefined);
     if (sound) playSound(sound);
   }, [log, seq]);
 }
