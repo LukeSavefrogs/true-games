@@ -2221,6 +2221,12 @@ main:has(.reactions) {
   .room-head .rules-label {
     display: none;
   }
+  .room-head .rules-link {
+    padding: 0.5rem;
+  }
+  .room-head .room-code {
+    padding-inline: 0.6rem;
+  }
 }
 .rules-row {
   margin-bottom: 1rem;
