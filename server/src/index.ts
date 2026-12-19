@@ -1,4 +1,4 @@
-import { existsSync, readFileSync } from 'node:fs';
+import { existsSync } from 'node:fs';
 import { randomUUID } from 'node:crypto';
 import { createServer } from 'node:http';
 import path from 'node:path';
@@ -80,6 +80,7 @@ import { cleanName, Lobby, type RoomSnapshot } from './lobby';
 import { Presence } from './presence';
 import { announceNewGames, notify, pushPublicKey } from './push';
 import { DB_RETRIES, delaysFromEnv, withRetry } from './retry';
+import { siteRouter } from './site';
 
 const PORT = Number(process.env.PORT ?? 3001);
 
@@ -104,19 +105,7 @@ app.use('/api/online', onlineRouter({ players: () => presence.list(), usernames 
 
 // In production the server also serves the built PWA.
 const dist = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../../client/dist');
-if (existsSync(dist)) {
-  // The page itself is sent below, with an absolute social preview image URL
-  // (link previews ignore relative ones), on whatever host serves it.
-  const page = readFileSync(path.join(dist, 'index.html'), 'utf8');
-  app.use(express.static(dist, { index: false }));
-  app.use((req, res) => {
-    // Only a plain host goes into the HTML: anything else keeps the relative URL.
-    const host = req.get('host') ?? '';
-    const safe = /^https?$/.test(req.protocol) && /^[a-z0-9.-]+(:\d+)?$/i.test(host);
-    if (!safe) return res.type('html').send(page);
-    res.type('html').send(page.replace('content="/og-image.jpg"', `content="${req.protocol}://${host}/og-image.jpg"`));
-  });
-}
+if (existsSync(dist)) app.use(siteRouter(dist));
 
 /** Socket.IO room with all the sockets of a player (their tabs and devices). */
 const personal = (id: string) => `player:${id}`;

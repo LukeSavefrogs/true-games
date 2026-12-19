@@ -3,7 +3,8 @@ import { RefreshCw, X } from 'lucide-react';
 import { useEffect, useRef, useState } from 'react';
 import { useLocation } from 'react-router';
 
-import { applyUpdate, isBusy, useUpdateReady } from '../pwa';
+import { applyUpdate, useUpdateReady } from '../pwa';
+import { canReload, isBusy } from '../reloadPaths';
 
 /** True if the player has typed something in a field of the page, which a reload would lose. */
 const hasTypedText = () =>
@@ -11,26 +12,24 @@ const hasTypedText = () =>
     (f) => !['checkbox', 'radio', 'hidden'].includes(f.type) && f.value !== '',
   );
 
-/** How long after opening the page a new version still installs at once. */
-const STARTUP_MS = 10_000;
-const openedAt = performance.now();
 let touched = false;
 for (const type of ['pointerdown', 'keydown', 'wheel', 'touchstart']) {
   window.addEventListener(type, () => (touched = true), { capture: true, once: true, passive: true });
 }
 
 /**
- * True right after the page opens, before the player does anything. A reload
+ * True from when the page opens until the player does something. A reload
  * doesn't install a waiting version (the old one keeps serving the page), so
- * one found now is installed at once: the extra reload goes unnoticed.
+ * one found now is installed at once. No time limit: on a slow connection the
+ * download takes a while.
  */
-const justOpened = () => !touched && performance.now() - openedAt < STARTUP_MS;
+const untouched = () => !touched;
 
 /**
- * Installs a new version of the app by itself, outside games, at a moment the
+ * Installs a new version of the app by itself, where it can (see canReload), at a moment the
  * reload goes unnoticed: on the next page change, or while the app is in the
  * background (unless something is typed in a field). Never while the player is
- * using a page. A version found as the page opens is installed at once.
+ * using a page. A version found before the player touches the page is installed at once.
  */
 export function AutoUpdate() {
   const ready = useUpdateReady();
@@ -40,13 +39,13 @@ export function AutoUpdate() {
   useEffect(() => {
     const moved = previous.current !== pathname;
     previous.current = pathname;
-    if (ready && (moved || justOpened()) && !isBusy(pathname)) applyUpdate();
+    if (ready && (moved || untouched()) && canReload(pathname)) applyUpdate();
   }, [ready, pathname]);
 
   useEffect(() => {
     if (!ready) return;
     const onHide = () => {
-      if (document.visibilityState === 'hidden' && !isBusy(location.pathname) && !hasTypedText()) applyUpdate();
+      if (document.visibilityState === 'hidden' && canReload(location.pathname) && !hasTypedText()) applyUpdate();
     };
     document.addEventListener('visibilitychange', onHide);
     return () => document.removeEventListener('visibilitychange', onHide);

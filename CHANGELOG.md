@@ -20,6 +20,8 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 ### Fixed
 
 - **Board Rent**: on the way out of prison, the fee is paid and the bars go up before the pawn moves, not once it has stopped.
+- **App updates**: on a slow connection, the app now updates as soon as the new version is ready, if you haven't touched the page yet.
+- **App updates**: opening the app while the site is being updated no longer risks leaving a blank page.
 
 ## [0.12.0] - 2026-12-19
 
