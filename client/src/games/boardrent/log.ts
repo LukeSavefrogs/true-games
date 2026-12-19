@@ -6,7 +6,7 @@ import {
   BOARD_RENT_SQUARES,
   type BoardRentEvent,
 } from '@veroplay/shared';
-import { tr } from '../../i18n';
+import { listNames, tr } from '../../i18n';
 import { money, squareName } from './BoardRentBoard';
 
 /** "3 houses" or "hotel". */
@@ -54,6 +54,13 @@ export function eventText(e: BoardRentEvent, nameOf: (player: number) => string)
       return t`${name}: ipoteca su ${square}, +${amount}`;
     case 'redeem':
       return t`${name}: ipoteca tolta da ${square}, -${amount}`;
+    case 'raise': {
+      const what = [
+        e.houses ? plural(e.houses, { one: '# casa venduta', other: '# case vendute' }) : '',
+        e.mortgages.length ? t`ipoteca su ${ph({ squares: listNames(e.mortgages.map(squareName)) })}` : '',
+      ];
+      return t`${name}: ${ph({ what: what.filter(Boolean).join(', ') })}, +${amount}`;
+    }
     case 'trade':
       return t`Scambio fatto tra ${name} e ${ph({ other: nameOf(e.to) })}`;
     case 'refused':

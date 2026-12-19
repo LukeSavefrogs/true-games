@@ -1202,6 +1202,11 @@ msgstr "Costruisci in modo uniforme nel gruppo"
 
 #. js-lingui-explicit-id
 #: ../shared/src/games/boardrent.ts
+msgid "Scegli cosa vendere o ipotecare"
+msgstr "Scegli cosa vendere o ipotecare"
+
+#. js-lingui-explicit-id
+#: ../shared/src/games/boardrent.ts
 msgid "Scegli un altro giocatore"
 msgstr "Scegli un altro giocatore"
 
@@ -3227,6 +3232,10 @@ msgstr "{results, plural, one {Mostra # gioco} other {Mostra # giochi}}"
 msgid "Togli il filtro {filter}"
 msgstr "Togli il filtro {filter}"
 
+#: src/components/GameClock.tsx
+msgid "Durata della partita: {time}"
+msgstr "Durata della partita: {time}"
+
 #: src/components/GameOptionsForm.tsx
 #: src/components/RulesButton.tsx
 msgid "Regole"
@@ -5202,6 +5211,55 @@ msgid "Uscite gratis di prigione: {cards}"
 msgstr "Uscite gratis di prigione: {cards}"
 
 #: src/games/boardrent/BoardRentDialogs.tsx
+msgid "Vendi e ipoteca"
+msgstr "Vendi e ipoteca"
+
+#: src/games/boardrent/BoardRentDialogs.tsx
+msgid "Scegli le case da vendere e le proprietà da ipotecare: si fa tutto insieme. Per ipotecare un gruppo, prima vendi tutte le sue case."
+msgstr "Scegli le case da vendere e le proprietà da ipotecare: si fa tutto insieme. Per ipotecare un gruppo, prima vendi tutte le sue case."
+
+#: src/games/boardrent/BoardRentDialogs.tsx
+msgid "Seleziona tutto"
+msgstr "Seleziona tutto"
+
+#: src/games/boardrent/BoardRentDialogs.tsx
+msgid "Deseleziona tutto"
+msgstr "Deseleziona tutto"
+
+#: src/games/boardrent/BoardRentDialogs.tsx
+msgid "Ipoteca {name}"
+msgstr "Ipoteca {name}"
+
+#: src/games/boardrent/BoardRentDialogs.tsx
+msgid "Vendi su {name}"
+msgstr "Vendi su {name}"
+
+#: src/games/boardrent/BoardRentDialogs.tsx
+msgid "Tieni la casa su {name}"
+msgstr "Tieni la casa su {name}"
+
+#: src/games/boardrent/BoardRentDialogs.tsx
+msgid "Hai {amount}, dopo {after}"
+msgstr "Hai {amount}, dopo {after}"
+
+#: src/games/boardrent/BoardRentDialogs.tsx
+msgid "Ti servono {goal}: mancano ancora {missing}."
+msgstr "Ti servono {goal}: mancano ancora {missing}."
+
+#: src/games/boardrent/BoardRentDialogs.tsx
+msgid "Ti servono {goal}: bastano."
+msgstr "Ti servono {goal}: bastano."
+
+#: src/games/boardrent/BoardRentDialogs.tsx
+#: src/marathon/MarathonRoom.tsx
+msgid "Conferma"
+msgstr "Conferma"
+
+#: src/games/boardrent/BoardRentDialogs.tsx
+msgid "Conferma (+{amount})"
+msgstr "Conferma (+{amount})"
+
+#: src/games/boardrent/BoardRentDialogs.tsx
 #: src/games/boardrent/BoardRentTable.tsx
 msgid "Costruisci"
 msgstr "Costruisci"
@@ -5221,10 +5279,6 @@ msgstr "Per costruire ti servono tutte le proprietà di un colore."
 #: src/games/boardrent/BoardRentDialogs.tsx
 msgid "Ogni casa o albergo: {amount}"
 msgstr "Ogni casa o albergo: {amount}"
-
-#: src/games/boardrent/BoardRentDialogs.tsx
-msgid "Vendi su {name}"
-msgstr "Vendi su {name}"
 
 #: src/games/boardrent/BoardRentDialogs.tsx
 msgid "Costruisci su {name}"
@@ -5433,6 +5487,10 @@ msgid "Un'ipoteca ti dà metà del prezzo, se sul gruppo non ci sono case. Per t
 msgstr "Un'ipoteca ti dà metà del prezzo, se sul gruppo non ci sono case. Per toglierla paghi il 10% in più. Se non riesci a pagare un debito nemmeno vendendo e ipotecando tutto vai in bancarotta: quello che hai passa a chi dovevi pagare, oppure torna libero, come avete scelto nelle opzioni. Con un limite di tempo, va in bancarotta anche chi salta {skips} turni di fila."
 
 #: src/games/boardrent/BoardRentRules.tsx
+msgid "Da «Vendi e ipoteca», nelle tue proprietà, scegli più case e ipoteche e le confermi insieme. Puoi farlo anche quando non hai abbastanza soldi per comprare la proprietà su cui ti sei fermato."
+msgstr "Da «Vendi e ipoteca», nelle tue proprietà, scegli più case e ipoteche e le confermi insieme. Puoi farlo anche quando non hai abbastanza soldi per comprare la proprietà su cui ti sei fermato."
+
+#: src/games/boardrent/BoardRentRules.tsx
 msgid "Vince l'ultimo giocatore che non è andato in bancarotta."
 msgstr "Vince l'ultimo giocatore che non è andato in bancarotta."
 
@@ -5569,8 +5627,12 @@ msgid "Asta"
 msgstr "Asta"
 
 #: src/games/boardrent/BoardRentTable.tsx
-msgid "Non hai abbastanza soldi: puoi ipotecare qualcosa, o mandarla all'asta."
-msgstr "Non hai abbastanza soldi: puoi ipotecare qualcosa, o mandarla all'asta."
+msgid "Ti mancano {missing} per comprarla."
+msgstr "Ti mancano {missing} per comprarla."
+
+#: src/games/boardrent/BoardRentTable.tsx
+msgid "Vendi o ipoteca altre proprietà"
+msgstr "Vendi o ipoteca altre proprietà"
 
 #: src/games/boardrent/BoardRentTable.tsx
 msgid "Asta: nessuna offerta"
@@ -5699,6 +5761,19 @@ msgstr "{name}: ipoteca su {square}, +{amount}"
 #: src/games/boardrent/log.ts
 msgid "{name}: ipoteca tolta da {square}, -{amount}"
 msgstr "{name}: ipoteca tolta da {square}, -{amount}"
+
+#. placeholder {0}: e.houses
+#: src/games/boardrent/log.ts
+msgid "{0, plural, one {# casa venduta} other {# case vendute}}"
+msgstr "{0, plural, one {# casa venduta} other {# case vendute}}"
+
+#: src/games/boardrent/log.ts
+msgid "ipoteca su {squares}"
+msgstr "ipoteca su {squares}"
+
+#: src/games/boardrent/log.ts
+msgid "{name}: {what}, +{amount}"
+msgstr "{name}: {what}, +{amount}"
 
 #: src/games/boardrent/log.ts
 msgid "Scambio fatto tra {name} e {other}"
@@ -11489,10 +11564,6 @@ msgstr "Hai scelto tu questo gioco: decidi con quali regole giocarlo."
 #: src/marathon/MarathonRoom.tsx
 msgid "Cambia gioco"
 msgstr "Cambia gioco"
-
-#: src/marathon/MarathonRoom.tsx
-msgid "Conferma"
-msgstr "Conferma"
 
 #: src/marathon/MarathonRoom.tsx
 msgid "Riprendi con {game}"

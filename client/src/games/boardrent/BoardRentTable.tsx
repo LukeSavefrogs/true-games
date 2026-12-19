@@ -7,7 +7,6 @@ import {
   BOARD_RENT_MIN_RAISE,
   boardRentActor,
   boardRentNextBid,
-  boardRentOwned,
   boardRentProperty,
   boardRentWorth,
   type BoardRentEvent,
@@ -16,15 +15,28 @@ import {
   type BoardRentView,
   type PlayerId,
 } from '@veroplay/shared';
-import { ArrowLeftRight, Building2, Dices, Gavel, Hammer, KeyRound, PartyPopper, ShoppingCart } from 'lucide-react';
+import {
+  ArrowLeftRight,
+  Building2,
+  CircleQuestionMark,
+  Dices,
+  Gavel,
+  Gift,
+  Hammer,
+  HandCoins,
+  KeyRound,
+  PartyPopper,
+  ShoppingCart,
+} from 'lucide-react';
 import { useEffect, useRef, useState, type ReactNode } from 'react';
 import { playSound, type SoundName } from '../../audio';
 import { DieFace, useTumble } from '../../components/dice';
+import { GameClock } from '../../components/GameClock';
 import { TimerChip, useCountdown } from '../../components/TimerChip';
 import { SLOW_IDLE, TurnBanner } from '../../components/TurnBanner';
 import { tr } from '../../i18n';
 import { BoardRentBoard, Buildings, money, Pawn, squareName } from './BoardRentBoard';
-import { BuildDialog, DeedDialog, EstateDialog, Goods, TradeDialog } from './BoardRentDialogs';
+import { BuildDialog, DeedDialog, EstateDialog, Goods, RaiseDialog, TradeDialog } from './BoardRentDialogs';
 import { BoardRentNotice } from './BoardRentNotice';
 import { deckName, eventText, levelText } from './log';
 import { BOARD_RENT_BUILT_MS } from './timing';
@@ -41,12 +53,15 @@ interface Props {
   tick: unknown;
   /** Called with true while a roll is being shown. */
   onBusy?: (busy: boolean) => void;
+  /** The game is over for who is looking, even if others are still in it. */
+  ended?: boolean;
 }
 
 type Open =
   | { kind: 'deed'; at: number }
   | { kind: 'estate'; player: number }
   | { kind: 'build' }
+  | { kind: 'raise' }
   | { kind: 'trade'; counter?: BoardRentTrade };
 
 /** Sounds of what happens on the table, besides dice and steps. */
@@ -59,6 +74,7 @@ const EVENT_SOUNDS: Partial<Record<BoardRentEvent['kind'], SoundName>> = {
   jailed: 'capture',
   build: 'hammer',
   sell: 'hammer',
+  raise: 'coin',
   trade: 'match',
   bankrupt: 'wrong',
 };
@@ -119,7 +135,7 @@ function drawnCard(view: BoardRentView) {
 }
 
 /** Board, players, actions and log: shared by games online and against the CPU. */
-export function BoardRentTable({ view, name, you, onMove, tick, onBusy }: Props) {
+export function BoardRentTable({ view, name, you, onMove, tick, onBusy, ended = view.phase === 'over' }: Props) {
   const { rolling, busy, settled, pos, notice, dismiss } = useMoveAnimation(view);
   useEffect(() => onBusy?.(busy), [busy, onBusy]);
   useEventSounds(settled);
@@ -172,9 +188,22 @@ export function BoardRentTable({ view, name, you, onMove, tick, onBusy }: Props)
           built={built ? [...built.levels.keys()] : []}
           onOpen={(at) => setOpen({ kind: 'deed', at })}
         >
-          <span className="br-logo" aria-hidden>
-            Board Rent
-          </span>
+          <div className="br-decks" aria-hidden>
+            {(['chance', 'chest'] as const).map((deck) => (
+              <span key={deck} className={`br-deck ${deck}`}>
+                {deck === 'chance' ? <CircleQuestionMark /> : <Gift />}
+                {deckName(deck)}
+              </span>
+            ))}
+          </div>
+          <div className="br-center">
+            {!busy && card && (
+              <span className={`br-drawn ${card.deck}`}>
+                <b>{deckName(card.deck)}</b>
+                {tr(BOARD_RENT_CARDS[card.deck][card.card].text)}
+              </span>
+            )}
+          </div>
           {canRoll ? (
             <button className="br-dice" aria-label={t`Lancia i dadi`} onClick={() => onMove({ type: 'roll' })}>
               {faces}
@@ -183,12 +212,6 @@ export function BoardRentTable({ view, name, you, onMove, tick, onBusy }: Props)
             <span className="br-dice">{faces}</span>
           )}
           {!busy && !over && seconds !== null && <TimerChip seconds={seconds} label={t`Tempo rimasto`} />}
-          {!busy && card && (
-            <span className={`br-drawn ${card.deck}`}>
-              <b>{deckName(card.deck)}</b>
-              {tr(BOARD_RENT_CARDS[card.deck][card.card].text)}
-            </span>
-          )}
         </BoardRentBoard>
         {built && (
           <div className="br-built" role="status">
@@ -215,6 +238,7 @@ export function BoardRentTable({ view, name, you, onMove, tick, onBusy }: Props)
       </div>
 
       <div className="card br-panel">
+        {view.playedMs !== null && <GameClock ms={view.playedMs} running={!ended} tick={tick} />}
         {busy ? (
           <p className="status">
             {rolling
@@ -254,8 +278,10 @@ export function BoardRentTable({ view, name, you, onMove, tick, onBusy }: Props)
           {...dialogProps}
           player={open.player}
           onOpen={(at) => setOpen({ kind: 'deed', at })}
+          onRaise={() => setOpen({ kind: 'raise' })}
         />
       )}
+      {open?.kind === 'raise' && playing && !over && <RaiseDialog key="raise" {...dialogProps} />}
       {open?.kind === 'build' && <BuildDialog key="build" {...dialogProps} />}
       {open?.kind === 'trade' && playing && !over && (
         <TradeDialog key="trade" {...dialogProps} counter={open.counter} />
@@ -309,8 +335,8 @@ function Panel({ view, nameOf, onMove, onOpen }: PanelProps) {
         <p className="hint">
           {t`Ti mancano ${ph({ missing: money(amount - view.cash[me]) })}: vendi case o ipoteca. Puoi ricavare in tutto ${ph({ worth: money(boardRentWorth(view, me) - view.cash[me]) })}.`}
         </p>
-        <button className="btn primary br-wide" onClick={() => onOpen({ kind: 'estate', player: me })}>
-          <Building2 size={18} /> {t`Scegli cosa vendere o ipotecare`}
+        <button className="btn primary br-wide" onClick={() => onOpen({ kind: 'raise' })}>
+          <HandCoins size={18} /> {t`Scegli cosa vendere o ipotecare`}
         </button>
       </>
     );
@@ -412,8 +438,13 @@ function ForSale({ view, nameOf, onMove, onOpen }: PanelProps) {
           </button>
         </div>
       </div>
-      {short && boardRentOwned(view, me).length > 0 && (
-        <p className="hint">{t`Non hai abbastanza soldi: puoi ipotecare qualcosa, o mandarla all'asta.`}</p>
+      {short && boardRentWorth(view, me) > view.cash[me] && (
+        <>
+          <p className="hint">{t`Ti mancano ${ph({ missing: money(price - view.cash[me]) })} per comprarla.`}</p>
+          <button className="btn br-wide" onClick={() => onOpen({ kind: 'raise' })}>
+            <HandCoins size={18} /> {t`Vendi o ipoteca altre proprietà`}
+          </button>
+        </>
       )}
     </>
   );
