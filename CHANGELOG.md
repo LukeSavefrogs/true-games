@@ -10,7 +10,7 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 
 ### Added
 
-- **DrawPass** _(new game)_: the telephone game with drawings, online for 2 to 10 players. Write a phrase, draw the one you get, guess what others drew, then look through the albums together to see how each phrase changed.
+- **DrawPass** _(new game)_: the telephone game with drawings, online for 2 to 10 players. Write a phrase (or let the game make one up), draw the one you get, guess what others drew, then look through the albums together to see how each phrase changed.
 
 ## [0.11.0] - 2026-12-18
 
