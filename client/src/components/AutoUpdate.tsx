@@ -3,7 +3,8 @@ import { RefreshCw, X } from 'lucide-react';
 import { useEffect, useRef, useState } from 'react';
 import { useLocation } from 'react-router';
 
-import { applyUpdate, isBusy, useUpdateReady } from '../pwa';
+import { applyUpdate, useUpdateReady } from '../pwa';
+import { canReload, isBusy } from '../reloadPaths';
 
 /** True if the player has typed something in a field of the page, which a reload would lose. */
 const hasTypedText = () =>
@@ -25,7 +26,7 @@ for (const type of ['pointerdown', 'keydown', 'wheel', 'touchstart']) {
 const untouched = () => !touched;
 
 /**
- * Installs a new version of the app by itself, outside games, at a moment the
+ * Installs a new version of the app by itself, where it can (see canReload), at a moment the
  * reload goes unnoticed: on the next page change, or while the app is in the
  * background (unless something is typed in a field). Never while the player is
  * using a page. A version found before the player touches the page is installed at once.
@@ -38,13 +39,13 @@ export function AutoUpdate() {
   useEffect(() => {
     const moved = previous.current !== pathname;
     previous.current = pathname;
-    if (ready && (moved || untouched()) && !isBusy(pathname)) applyUpdate();
+    if (ready && (moved || untouched()) && canReload(pathname)) applyUpdate();
   }, [ready, pathname]);
 
   useEffect(() => {
     if (!ready) return;
     const onHide = () => {
-      if (document.visibilityState === 'hidden' && !isBusy(location.pathname) && !hasTypedText()) applyUpdate();
+      if (document.visibilityState === 'hidden' && canReload(location.pathname) && !hasTypedText()) applyUpdate();
     };
     document.addEventListener('visibilitychange', onHide);
     return () => document.removeEventListener('visibilitychange', onHide);

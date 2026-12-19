@@ -1,5 +1,6 @@
 import { useSyncExternalStore } from 'react';
 import { registerSW } from 'virtual:pwa-register';
+import { canReload } from './reloadPaths';
 
 /*
  * The installed app keeps an offline copy of itself: a new version is
@@ -8,9 +9,6 @@ import { registerSW } from 'virtual:pwa-register';
  */
 
 const HOUR = 60 * 60 * 1000;
-
-/** Pages where a reload would interrupt a game: rooms, the TV screen and local games. */
-export const isBusy = (path: string) => /^\/(room|watch)\//.test(path) || /^\/game\/[^/]+\/[^/]+/.test(path);
 
 let ready = false;
 // The new version already controls this tab (another tab installed it): only a reload is left.
@@ -26,7 +24,7 @@ const updateSW = registerSW({
   // Installing the new version reaches every open tab: a tab in the middle of a
   // game keeps playing and reloads later, when AutoUpdate finds a quiet moment.
   onNeedReload() {
-    if (!isBusy(location.pathname)) return location.reload();
+    if (canReload(location.pathname)) return location.reload();
     activated = true;
     markReady();
   },
