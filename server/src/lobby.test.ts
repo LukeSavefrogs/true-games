@@ -111,7 +111,7 @@ describe('rooms', () => {
     lobby.disconnect('b', 's-b');
     expect(room.view(null).players[1].connected).toBe(false);
     vi.advanceTimersByTime(29_000);
-    expect(lobby.connect('b', 's-b2')).toBe(room);
+    expect(lobby.join('b', 's-b2', 'b', null, room.code).ok).toBe(true);
     vi.advanceTimersByTime(60_000);
     expect(room.players).toHaveLength(2);
     lobby.disconnect('b', 's-b2');
@@ -119,12 +119,136 @@ describe('rooms', () => {
     expect(room.players.map((p) => p.id)).toEqual(['host']);
   });
 
+  it('keeps a waiting room open while everyone is away, e.g. sharing its link', () => {
+    const { lobby, hooks } = setup();
+    const room = created(lobby);
+    lobby.disconnect('host', 's-host');
+    vi.advanceTimersByTime(5 * 60_000);
+    expect(join(lobby, room, 'b').ok).toBe(true);
+    expect(lobby.join('host', 's-host2', 'Host', null, room.code).ok).toBe(true);
+    expect(room.hostId).toBe('host');
+    // Both away: neither is dropped early because the other left first.
+    lobby.disconnect('host', 's-host2');
+    vi.advanceTimersByTime(10_000);
+    lobby.disconnect('b', 's-b');
+    vi.advanceTimersByTime(29 * 60_000);
+    expect(room.players).toHaveLength(2);
+    vi.advanceTimersByTime(60_000);
+    expect(hooks.closed).toHaveBeenCalledWith(room);
+    expect(join(lobby, room, 'c')).toEqual({ ok: false, error: 'Stanza non trovata' });
+  });
+
   it('ignores disconnections of old sockets', () => {
     const { lobby } = setup();
     const room = created(lobby);
-    lobby.connect('host', 's-new');
+    lobby.join('host', 's-new', 'Host', null, room.code);
     lobby.disconnect('host', 's-host');
     expect(room.players[0].socketId).toBe('s-new');
+  });
+
+  describe('tabs and devices', () => {
+    const onTab = (gameId = 'tris', marathon?: object) => {
+      const { lobby } = setup();
+      const res = lobby.create('host', 's-host', 'Host', null, gameId, marathon, 'tab');
+      if (!res.ok) throw new Error(res.error);
+      return { lobby, room: res.value };
+    };
+
+    it.each(['lobby', 'playing'])('only the seated tab leaves the room (%s)', (status) => {
+      const { lobby, room } = onTab();
+      join(lobby, room, 'b');
+      if (status === 'playing') lobby.start('host');
+      for (const away of [false, true]) {
+        if (away) lobby.disconnect('host', 's-host');
+        // Another device, or a client older than the tab ids.
+        for (const other of ['other', null]) {
+          expect(lobby.connect('host', 's-other', other)).toBeUndefined();
+          lobby.leave('host', other);
+          expect(lobby.roomOf('host')).toBe(room);
+          expect(room.status).toBe(status);
+        }
+      }
+      lobby.leave('host', 'tab');
+      expect(lobby.roomOf('host')).toBeUndefined();
+    });
+
+    it.each([false, true])('leaves on reconnecting after an exit made offline (old socket gone: %s)', (gone) => {
+      for (const kind of ['waiting', 'playing', 'marathon']) {
+        const { lobby, room } = onTab('tris', kind === 'marathon' ? { length: 5 } : undefined);
+        join(lobby, room, 'b');
+        if (kind === 'playing') lobby.start('host');
+        if (kind === 'marathon') expect(lobby.pick('host', 'tris')).toBeNull();
+        if (gone) lobby.disconnect('host', 's-host');
+        expect(lobby.connect('host', 's-new', 'tab')).toBe(room);
+        lobby.leave('host', 'tab');
+        expect(room.players.map((p) => p.id)).toEqual(['b']);
+        expect(lobby.create('host', 's-new', 'Host', null, 'tris', undefined, 'tab').ok).toBe(true);
+      }
+    });
+
+    it('gives up a game whose tab is gone to start another', () => {
+      const { lobby, room } = onTab();
+      join(lobby, room, 'b');
+      lobby.start('host');
+      expect(lobby.create('host', 's2', 'Host', null, 'tris', undefined, 'other').ok).toBe(false);
+      lobby.disconnect('host', 's-host');
+      expect(lobby.create('host', 's2', 'Host', null, 'tris', undefined, 'other').ok).toBe(true);
+      expect(room.status).toBe('lobby');
+    });
+
+    it('leaves on purpose from a tab that lost the seat', () => {
+      const { lobby, room } = onTab();
+      join(lobby, room, 'b');
+      lobby.start('host');
+      lobby.join('host', 's2', 'Host', null, room.code, 'other');
+      lobby.leave('host', 'tab', 'ZZZZ');
+      expect(room.status).toBe('playing');
+      lobby.leave('host', 'tab', room.code);
+      expect(lobby.roomOf('host')).toBeUndefined();
+      expect(room.status).toBe('lobby');
+    });
+
+    it('knows the game to go back to, while no tab is in it', () => {
+      const { lobby, room } = onTab();
+      join(lobby, room, 'b');
+      lobby.disconnect('host', 's-host');
+      expect(lobby.awayGame('host')).toBeNull(); // only waiting
+      lobby.start('host');
+      expect(lobby.awayGame('host')).toEqual({ code: room.code, gameId: 'tris' });
+      expect(lobby.awayGame('b')).toBeNull();
+      expect(lobby.awayGame('nobody')).toBeNull();
+      lobby.join('host', 's2', 'Host', null, room.code, 'other');
+      expect(lobby.awayGame('host')).toBeNull();
+
+      const marathon = onTab('tris', { length: 5 });
+      join(marathon.lobby, marathon.room, 'b');
+      marathon.lobby.pick('host', 'tris');
+      marathon.lobby.disconnect('host', 's-host');
+      expect(marathon.lobby.awayGame('host')).toEqual({ code: marathon.room.code, gameId: null });
+    });
+
+    it('remembers the tab after a restart', () => {
+      const { lobby, room } = onTab();
+      const next = setup().lobby;
+      expect(next.restore(JSON.parse(JSON.stringify(room.snapshot())))).toBe(true);
+      next.leave('host', 'other');
+      expect(next.connect('host', 's2', 'tab')?.code).toBe(room.code);
+      expect(lobby.roomOf('host')).toBe(room);
+    });
+  });
+
+  it('frees the seat of who is still away once someone is back', () => {
+    const { lobby } = setup();
+    const room = created(lobby);
+    join(lobby, room, 'b');
+    lobby.disconnect('b', 's-b');
+    lobby.disconnect('host', 's-host');
+    vi.advanceTimersByTime(5 * 60_000);
+    expect(room.players).toHaveLength(2);
+    lobby.connect('host', 's-host2');
+    vi.advanceTimersByTime(30_000);
+    expect(room.players.map((p) => p.id)).toEqual(['host']);
+    expect(join(lobby, room, 'c').ok).toBe(true);
   });
 
   it('counts spectators', () => {

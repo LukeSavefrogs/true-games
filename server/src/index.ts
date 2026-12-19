@@ -129,17 +129,31 @@ const presence = new Presence(
   },
 );
 
+/** Players told that they have a game to go back to. */
+const toldAway = new Set<string>();
+const refreshAway = (id: string) => {
+  const game = lobby.awayGame(id);
+  if (!!game === toldAway.has(id)) return;
+  if (game) toldAway.add(id);
+  else toldAway.delete(id);
+  io.to(personal(id)).emit('game:away', game);
+};
+
 const lobby = new Lobby({
   // Everyone gets their own view: players don't see others' secrets.
   changed: (room) => {
     for (const p of room.players) {
       if (p.socketId) io.to(p.socketId).emit('room:update', room.view(p.id));
       presence.refresh(p.id);
+      refreshAway(p.id);
     }
     const publicView = room.view(null);
     for (const s of room.spectators) io.to(s).emit('room:update', publicView);
   },
-  left: (id) => presence.refresh(id),
+  left: (id) => {
+    presence.refresh(id);
+    refreshAway(id);
+  },
   closed: (room) => {
     io.to(room.code).emit('room:closed', room.code);
     io.in(room.code).socketsLeave(room.code);
@@ -277,6 +291,9 @@ const pushSubscribes = limiter(20, 10 * 60 * 1000);
 
 io.on('connection', (socket) => {
   const playerId = socket.data.playerId;
+  const rawTab: unknown = socket.handshake.auth?.tab;
+  /** The browser tab (null for clients older than this field). */
+  const tab = typeof rawTab === 'string' && rawTab.length <= 64 ? rawTab : null;
 
   /** Leaves the game rooms (not the player's own). */
   const exit = () => {
@@ -347,15 +364,21 @@ io.on('connection', (socket) => {
 
   socket.join(personal(playerId));
   presence.connect(playerId, socket.id);
-  const rejoined = lobby.connect(playerId, socket.id);
+  const rejoined = lobby.connect(playerId, socket.id, tab);
   if (rejoined) enter(rejoined.code);
+  // Their tabs already open know: tell this one too.
+  const awayGame = lobby.awayGame(playerId);
+  if (awayGame) {
+    toldAway.add(playerId);
+    socket.emit('game:away', awayGame);
+  }
 
   socket.on('room:create', async (p, ack) => {
     const named = await playerName(p?.name);
     // Disconnected while waiting for the database: don't seat a dead socket.
     if (!socket.connected) return;
     if (!named.ok) return reply(ack, named);
-    const res = lobby.create(playerId, socket.id, named.name, named.look, p?.gameId, p?.marathon);
+    const res = lobby.create(playerId, socket.id, named.name, named.look, p?.gameId, p?.marathon, tab);
     if (!res.ok) return reply(ack, res);
     lobby.unwatch(socket.id);
     void upsertPlayer(playerId, named.name).catch((e) => console.error('Saving player failed', e));
@@ -369,7 +392,7 @@ io.on('connection', (socket) => {
     const named = await playerName(p?.name);
     if (!socket.connected) return;
     if (!named.ok) return reply(ack, named);
-    const res = lobby.join(playerId, socket.id, named.name, named.look, p?.code);
+    const res = lobby.join(playerId, socket.id, named.name, named.look, p?.code, tab);
     if (!res.ok) return reply(ack, res);
     lobby.unwatch(socket.id);
     void upsertPlayer(playerId, named.name).catch((e) => console.error('Saving player failed', e));
@@ -388,10 +411,10 @@ io.on('connection', (socket) => {
     reply(ack, { ok: true, code: res.value.code });
   });
 
-  socket.on('room:leave', () => {
+  socket.on('room:leave', (p) => {
     exit();
     lobby.unwatch(socket.id);
-    lobby.leave(playerId);
+    lobby.leave(playerId, tab, p?.code);
     presence.refresh(playerId);
   });
 

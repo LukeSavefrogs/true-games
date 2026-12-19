@@ -109,7 +109,8 @@ export function App() {
 /**
  * On every (re)connection the server puts players back in their last room:
  * outside a room's page (and the spectator screen) leave it again, so a
- * closed game tab doesn't keep you seated (accounts stay connected everywhere).
+ * room left by this tab doesn't keep you seated (accounts stay connected everywhere).
+ * The server ignores it if you were seated from another tab or device.
  * A game in progress in this tab is kept, to go back to it.
  */
 function useLeaveOutsideRooms() {

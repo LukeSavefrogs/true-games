@@ -1,4 +1,4 @@
-import type { GameId, PlayerId, RoomView } from '@veroplay/shared';
+import type { AwayGame, GameId, PlayerId, RoomView } from '@veroplay/shared';
 import { useSyncExternalStore } from 'react';
 import { setPlaying } from './friends';
 import { leaveRoom, socket } from './socket';
@@ -58,10 +58,24 @@ socket.on('room:update', (room: RoomView) => {
   else setActiveGame({ ...state, over: room.status === 'finished' });
 });
 
+/** Your game with no tab open on it (e.g. you closed it), as told by the server. */
+let away: AwayGame | null = null;
+export const currentAwayGame = () => away;
+export const useAwayGame = () => useSyncExternalStore(subscribe, () => away);
+
+function setAway(next: AwayGame | null) {
+  if (away === next) return;
+  away = next;
+  for (const l of listeners) l();
+}
+// On connecting the server says it again, if there is one.
+socket.on('connect', () => setAway(null));
+socket.on('game:away', setAway);
+
 /** Leaves your room on purpose, even in the middle of a game. */
-export function leaveGame() {
+export function leaveGame(code: string) {
   setActiveGame(null);
-  leaveRoom();
+  leaveRoom(code);
 }
 
 /** Leaves your room when you go elsewhere, unless you are playing a game in it. */
