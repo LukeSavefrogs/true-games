@@ -8,6 +8,10 @@ El formato se basa en [Keep a Changelog](https://keepachangelog.com/es-ES/1.1.0/
 
 ## [Unreleased]
 
+### Cambiado
+
+- **Atrapa el topo**: nueva portada en el catálogo de juegos.
+
 ## [0.11.0] - 2026-12-18
 
 ### Añadido
