@@ -1,6 +1,6 @@
 ---
 name: release
-description: Use when releasing a new version of the site, e.g. "fai una release", "rilascia la 0.12", "pubblica la nuova versione", or when asked which version number comes next or what is still unreleased.
+description: Use when releasing a new version of the site, e.g. "make a release", "release 0.12", "publish the new version", or when asked which version number comes next or what is still unreleased.
 ---
 
 # Releasing a version
