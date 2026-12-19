@@ -8,6 +8,8 @@ Il formato si basa su [Keep a Changelog](https://keepachangelog.com/it-IT/1.1.0/
 
 ## [Unreleased]
 
+## [0.12.0] - 2026-12-19
+
 ### Aggiunto
 
 - **Board Rent** _(nuovo gioco)_: compra proprietà, costruisci case e alberghi e fai pagare l'affitto per mandare gli altri in bancarotta. Da 2 a 6 giocatori, online o contro la CPU, con aste, scambi e ipoteche. Tocca una proprietà per vedere il suo contratto.
