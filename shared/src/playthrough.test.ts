@@ -248,7 +248,7 @@ describe.each(cases.map((c) => [c.game.id, c] as const))('%s played to the end',
             const { result } = playOut(c, players, options);
             for (const w of result.winners) expect(players).toContain(w);
             // In any order: some games draw it.
-            expect(c.game.participants(c.game.setup(players, options)).toSorted()).toEqual(players);
+            expect(c.game.participants(c.game.setup(players, options)).slice().sort()).toEqual(players);
           }),
           { numRuns: 5 },
         );
