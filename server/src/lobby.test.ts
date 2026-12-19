@@ -119,6 +119,25 @@ describe('rooms', () => {
     expect(room.players.map((p) => p.id)).toEqual(['host']);
   });
 
+  it('keeps a waiting room open while everyone is away, e.g. sharing its link', () => {
+    const { lobby, hooks } = setup();
+    const room = created(lobby);
+    lobby.disconnect('host', 's-host');
+    vi.advanceTimersByTime(5 * 60_000);
+    expect(join(lobby, room, 'b').ok).toBe(true);
+    expect(lobby.connect('host', 's-host2')).toBe(room);
+    expect(room.hostId).toBe('host');
+    // Both away: neither is dropped early because the other left first.
+    lobby.disconnect('host', 's-host2');
+    vi.advanceTimersByTime(10_000);
+    lobby.disconnect('b', 's-b');
+    vi.advanceTimersByTime(29 * 60_000);
+    expect(room.players).toHaveLength(2);
+    vi.advanceTimersByTime(60_000);
+    expect(hooks.closed).toHaveBeenCalledWith(room);
+    expect(join(lobby, room, 'c')).toEqual({ ok: false, error: 'Stanza non trovata' });
+  });
+
   it('ignores disconnections of old sockets', () => {
     const { lobby } = setup();
     const room = created(lobby);

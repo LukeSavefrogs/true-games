@@ -38,6 +38,11 @@ const CODE_CHARS = 'ABCDEFGHJKLMNPQRSTUVWXYZ';
 /** How long before a disconnected player is removed from the room. */
 const GRACE_MS = 30_000;
 const GRACE_PLAYING_MS = 10 * 60_000;
+/**
+ * The same while nobody else is connected either: phones drop the connection
+ * in the background, e.g. while the host sends the room's link to a friend.
+ */
+const GRACE_EMPTY_MS = 30 * 60_000;
 /** Longest game counted for play time, so a forgotten tab doesn't farm avatars. */
 const MAX_GAME_SECONDS = 2 * 60 * 60;
 /** Leeway on the reaction cooldown, for network delays (the client waits the full time). */
@@ -767,7 +772,10 @@ export class Lobby {
     const busy = room.status === 'playing' || (!!m && m.picks.length > 0 && !marathonOutcome(m));
     const delay = busy ? GRACE_PLAYING_MS : GRACE_MS;
     clearTimeout(p.timer);
-    p.timer = setTimeout(() => this.removePlayer(room, p.id), delay);
+    p.timer = setTimeout(() => {
+      if (busy || room.players.some((x) => x.socketId !== null)) return this.removePlayer(room, p.id);
+      p.timer = setTimeout(() => this.removePlayer(room, p.id), GRACE_EMPTY_MS - delay);
+    }, delay);
   }
 
   private attach(p: Player, socketId: string) {
