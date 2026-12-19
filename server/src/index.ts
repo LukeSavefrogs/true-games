@@ -402,7 +402,7 @@ io.on('connection', (socket) => {
   socket.on('room:leave', () => {
     exit();
     lobby.unwatch(socket.id);
-    lobby.leave(playerId);
+    lobby.leave(playerId, socket.id);
     presence.refresh(playerId);
   });
 

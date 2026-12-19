@@ -17,6 +17,40 @@ test('online room: a player who reloads the page is back in the game', async ({ 
   await play(second, first, 5);
 });
 
+test('online room: another tab of the host does not close it', async ({ browser }) => {
+  const anna = await (await browser.newContext()).newPage();
+  await open(anna, '/game/tris');
+  await anna.getByLabel('Il tuo nome').fill('Anna');
+  await anna.getByRole('button', { name: 'Crea una stanza' }).click();
+  await expect(anna).toHaveURL(/\/room\/\w{4}$/);
+  const link = anna.url();
+  const other = await anna.context().newPage();
+  // Outside the room it asks to leave, over HTTP or already over the WebSocket.
+  const isLeave = (data: unknown) => String(data).includes('"room:leave"');
+  const left = Promise.any([
+    other.waitForRequest((r) => isLeave(r.postData())),
+    other.waitForEvent('websocket').then((ws) => ws.waitForEvent('framesent', (f) => isLeave(f.payload))),
+  ]);
+  await open(other, '/game/tris');
+  await left;
+
+  const bruno = await (await browser.newContext()).newPage();
+  await open(bruno, link);
+  await bruno.getByRole('textbox').fill('Bruno');
+  await bruno.getByRole('button', { name: 'Entra nella stanza' }).click();
+  await expect(bruno.getByText('Anna')).toBeVisible();
+  await expect(anna.getByRole('button', { name: 'Inizia la partita' })).toBeVisible();
+});
+
+test('online room: a game goes on from another page after a reload', async ({ browser }) => {
+  const { first, second } = await startTris(browser);
+  await play(first, second, 1);
+  await first.getByRole('link', { name: 'Classifica' }).click();
+  await first.reload();
+  await first.getByRole('link', { name: 'Torna alla partita' }).click();
+  await play(second, first, 5);
+});
+
 test('online room: rematch when both players ask for it', async ({ browser }) => {
   const { anna, first, second } = await startTris(browser);
   // First player wins on the top row.

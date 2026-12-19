@@ -472,10 +472,19 @@ export class Lobby {
     this.hooks.changed(room);
   }
 
-  leave(playerId: PlayerId) {
+  /**
+   * With `socketId`, only if that tab or device holds the seat: an account's
+   * other ones, open on other pages, don't take it out of its room. They can
+   * end a game left without its tab, though, or the player couldn't start another.
+   */
+  leave(playerId: PlayerId, socketId?: string) {
     if (this.frozen) return;
     const room = this.playerRoom.get(playerId);
-    if (room) this.removePlayer(room, playerId);
+    if (!room) return;
+    const seat = room.player(playerId)?.socketId ?? null;
+    const abandoned = seat === null && room.status === 'playing';
+    if (socketId !== undefined && seat !== socketId && !abandoned) return;
+    this.removePlayer(room, playerId);
   }
 
   /**
@@ -746,11 +755,15 @@ export class Lobby {
     room.gone = [];
   }
 
+  /**
+   * A player's tab or device connected: it takes back the seat of a game
+   * nobody else of theirs is holding. Any other seat is taken with `join`.
+   */
   connect(playerId: PlayerId, socketId: string): Room | undefined {
     if (this.frozen) return undefined;
     const room = this.playerRoom.get(playerId);
     const p = room?.player(playerId);
-    if (!room || !p) return undefined;
+    if (!room || !p || p.socketId !== null || room.status !== 'playing') return undefined;
     this.attach(p, socketId);
     this.hooks.changed(room);
     return room;

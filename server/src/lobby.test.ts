@@ -111,7 +111,7 @@ describe('rooms', () => {
     lobby.disconnect('b', 's-b');
     expect(room.view(null).players[1].connected).toBe(false);
     vi.advanceTimersByTime(29_000);
-    expect(lobby.connect('b', 's-b2')).toBe(room);
+    expect(lobby.join('b', 's-b2', 'b', null, room.code).ok).toBe(true);
     vi.advanceTimersByTime(60_000);
     expect(room.players).toHaveLength(2);
     lobby.disconnect('b', 's-b2');
@@ -125,7 +125,7 @@ describe('rooms', () => {
     lobby.disconnect('host', 's-host');
     vi.advanceTimersByTime(5 * 60_000);
     expect(join(lobby, room, 'b').ok).toBe(true);
-    expect(lobby.connect('host', 's-host2')).toBe(room);
+    expect(lobby.join('host', 's-host2', 'Host', null, room.code).ok).toBe(true);
     expect(room.hostId).toBe('host');
     // Both away: neither is dropped early because the other left first.
     lobby.disconnect('host', 's-host2');
@@ -141,9 +141,37 @@ describe('rooms', () => {
   it('ignores disconnections of old sockets', () => {
     const { lobby } = setup();
     const room = created(lobby);
-    lobby.connect('host', 's-new');
+    lobby.join('host', 's-new', 'Host', null, room.code);
     lobby.disconnect('host', 's-host');
     expect(room.players[0].socketId).toBe('s-new');
+  });
+
+  it("doesn't leave a waiting room from the player's other devices", () => {
+    const { lobby } = setup();
+    const room = created(lobby);
+    for (const away of [false, true]) {
+      if (away) lobby.disconnect('host', 's-host');
+      expect(lobby.connect('host', 's-other')).toBeUndefined();
+      lobby.leave('host', 's-other');
+      expect(lobby.roomOf('host')).toBe(room);
+    }
+    lobby.join('host', 's-host', 'Host', null, room.code);
+    lobby.leave('host', 's-host');
+    expect(lobby.roomOf('host')).toBeUndefined();
+  });
+
+  it('leaves a game from another device only once its tab is closed', () => {
+    const { lobby } = setup();
+    const room = created(lobby);
+    join(lobby, room, 'b');
+    lobby.start('host');
+    expect(lobby.connect('host', 's-other')).toBeUndefined();
+    lobby.leave('host', 's-other');
+    expect(room.status).toBe('playing');
+    lobby.disconnect('host', 's-host');
+    lobby.leave('host', 's-other');
+    expect(room.status).toBe('lobby');
+    expect(lobby.roomOf('host')).toBeUndefined();
   });
 
   it('counts spectators', () => {
