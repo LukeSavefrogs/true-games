@@ -404,7 +404,7 @@ export function TradeDialog({ view, name, busy, onMove, onClose, counter }: Tabl
   const [give, setGive] = useState(counter?.get ?? NOTHING);
   const [get, setGet] = useState(counter?.give ?? NOTHING);
   const mine = counter
-    ? view.trade?.to === me
+    ? view.trade?.id === counter.id
     : !busy && view.turn === me && !view.trade && (view.phase === 'roll' || view.phase === 'end');
   const late = counter ? t`La proposta non c'è più` : t`Puoi proporre scambi nel tuo turno`;
   const error = mine ? boardRentTradeError(view, { from: me, to, give, get }) : late;
@@ -434,7 +434,7 @@ export function TradeDialog({ view, name, busy, onMove, onClose, counter }: Tabl
         className="btn primary br-wide"
         disabled={error !== null}
         onClick={() => {
-          onMove(counter ? { type: 'counter', give, get } : { type: 'trade', to, give, get });
+          onMove(counter ? { type: 'counter', id: counter.id, give, get } : { type: 'trade', to, give, get });
           onClose();
         }}
       >

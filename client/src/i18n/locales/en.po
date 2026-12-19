@@ -1242,6 +1242,11 @@ msgstr "Wait for the answer to the trade"
 
 #. js-lingui-explicit-id
 #: ../shared/src/games/boardrent.ts
+msgid "La proposta non c'è più"
+msgstr "The offer is no longer there"
+
+#. js-lingui-explicit-id
+#: ../shared/src/games/boardrent.ts
 msgid "Troppi rilanci: puoi solo accettare o rifiutare"
 msgstr "Too many counter-offers: you can only accept or refuse"
 
@@ -12047,6 +12052,10 @@ msgstr "Waiting for the host to start the game…"
 #: src/pages/RoomPage.tsx
 msgid "Condividi il codice <0>{code}</0> per invitare qualcuno."
 msgstr "Share the code <0>{code}</0> to invite someone."
+
+#: src/pages/RoomPage.tsx
+msgid "Sei fuori dalla partita: se esci, gli altri continuano a giocare."
+msgstr "You are out of the game: if you leave, the others keep playing."
 
 #: src/pages/UserPage.tsx
 msgid "Giocatore non trovato"

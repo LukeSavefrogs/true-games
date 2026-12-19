@@ -468,8 +468,8 @@ describe('trades', () => {
     let s = play(table, 0, offer);
     expect(boardrent.currentPlayer(s)).toBe('p1');
     expect(error(s, 0, { type: 'roll' })).not.toBeNull();
-    expect(error(s, 2, { type: 'answer', accept: true })).not.toBeNull();
-    s = play(s, 1, { type: 'answer', accept: true });
+    expect(error(s, 2, { type: 'answer', id: 1, accept: true })).not.toBeNull();
+    s = play(s, 1, { type: 'answer', id: 1, accept: true });
     expect([s.owner[3], s.owner[5], s.cash.slice(0, 2)]).toEqual([0, 1, [1450, 1550]]);
     expect(s.freeCards).toEqual([[], ['chance'], []]);
     expect([s.trade, boardrent.currentPlayer(s)]).toEqual([null, 'p0']);
@@ -478,7 +478,7 @@ describe('trades', () => {
   it('changes nothing when refused, taken back or left unanswered', () => {
     const s = play(table, 0, offer);
     for (const after of [
-      play(s, 1, { type: 'answer', accept: false }),
+      play(s, 1, { type: 'answer', id: 1, accept: false }),
       play(s, 0, { type: 'cancelTrade' }),
       boardrent.expire!(s, s.deadline!),
     ]) {
@@ -506,26 +506,41 @@ describe('trades', () => {
     const give = goods({ properties: [3] });
     const get = goods({ properties: [5], cash: 200 });
     let s = play(table, 0, offer);
-    expect(error(s, 0, { type: 'counter', give, get })).not.toBeNull();
-    expect(error(s, 1, { type: 'counter', give, get: goods({ cash: 9000 }) })).not.toBeNull();
-    s = play(s, 1, { type: 'counter', give, get });
+    expect(error(s, 0, { type: 'counter', id: 1, give, get })).not.toBeNull();
+    expect(error(s, 1, { type: 'counter', id: 1, give, get: goods({ cash: 9000 }) })).not.toBeNull();
+    s = play(s, 1, { type: 'counter', id: 1, give, get });
     expect(s.trade).toMatchObject({ from: 1, to: 0, counters: 1 });
-    const done = play(s, 0, { type: 'answer', accept: true });
+    const done = play(s, 0, { type: 'answer', id: 2, accept: true });
     expect([done.owner[3], done.owner[5], done.cash.slice(0, 2), done.turn]).toEqual([0, 1, [1300, 1700], 0]);
     for (let i = 1; i < BOARD_RENT_MAX_COUNTERS; i++)
-      s = play(s, i % 2 ? 0 : 1, { type: 'counter', give: i % 2 ? get : give, get: i % 2 ? give : get });
-    expect(error(s, s.trade!.to, { type: 'counter', give, get })).toContain('rilanci');
+      s = play(s, i % 2 ? 0 : 1, {
+        type: 'counter',
+        id: s.trade!.id,
+        give: i % 2 ? get : give,
+        get: i % 2 ? give : get,
+      });
+    expect(error(s, s.trade!.to, { type: 'counter', id: s.trade!.id, give, get })).toContain('rilanci');
+  });
+
+  it('takes an answer only for the offer it was given to', () => {
+    const seen = play(table, 0, offer).trade!;
+    const s = play(play(play(table, 0, offer), 0, { type: 'cancelTrade' }), 0, { ...offer, give: goods({ cash: 1 }) });
+    const gone = "La proposta non c'è più";
+    expect(error(s, 1, { type: 'answer', id: seen.id, accept: true })).toBe(gone);
+    expect(error(s, 1, { type: 'answer', accept: true })).toBe(gone);
+    expect(error(s, 1, { type: 'counter', id: seen.id, give: seen.get, get: seen.give })).toBe(gone);
+    expect(error(s, 1, { type: 'answer', id: s.trade!.id, accept: true })).toBeNull();
   });
 
   it('has a limit for each turn', () => {
     let s = table;
-    for (let i = 0; i < 3; i++) s = play(play(s, 0, offer), 1, { type: 'answer', accept: false });
+    for (let i = 1; i <= 3; i++) s = play(play(s, 0, offer), 1, { type: 'answer', id: i, accept: false });
     expect(error(s, 0, offer)).not.toBeNull();
   });
 
   it("holds the current player's time", () => {
     const timed = having(table, (x) => (x.deadline = Date.now() + 20_000));
-    const s = play(play(timed, 0, offer), 1, { type: 'answer', accept: false });
+    const s = play(play(timed, 0, offer), 1, { type: 'answer', id: 1, accept: false });
     expect(Math.abs(s.deadline! - Date.now() - 20_000)).toBeLessThan(1000);
   });
 });

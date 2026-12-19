@@ -74,6 +74,12 @@ export interface TurnBasedGame<S, M> {
   /** Players taking part in the game (to award points). */
   participants(state: S): PlayerId[];
   /**
+   * Elimination games: true once `player` is out while the others play on, so
+   * they can leave without interrupting the game. It must work on the players'
+   * view too.
+   */
+  isOut?(state: S, player: PlayerId): boolean;
+  /**
    * State visible to `viewer` (null = spectator): hides secret information,
    * such as the other players' hands or the deck.
    * If missing, everyone sees everything. The server sends each one only their view.

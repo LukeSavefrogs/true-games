@@ -83,6 +83,8 @@ export interface BoardRentGoods {
 }
 
 export interface BoardRentTrade {
+  /** Different for every offer, so an answer can't land on another one. */
+  id: number;
   from: number;
   to: number;
   give: BoardRentGoods;
@@ -180,6 +182,8 @@ export interface BoardRentState {
   move: { player: number; from: number; hops: BoardRentHop[] } | null;
   auction: BoardRentAuction | null;
   trade: BoardRentTrade | null;
+  /** Offers made in the whole game, counter-offers included. */
+  offers: number;
   /** Trades proposed this turn. */
   trades: number;
   debts: BoardRentDebt[];
@@ -199,8 +203,8 @@ export type BoardRentMove =
   | { type: BoardRentEstate; at: number }
   | { type: 'trade'; to: number; give: BoardRentGoods; get: BoardRentGoods }
   /** Answers a trade with another one, seen from who answers. */
-  | { type: 'counter'; give: BoardRentGoods; get: BoardRentGoods }
-  | { type: 'answer'; accept: boolean };
+  | { type: 'counter'; id: number; give: BoardRentGoods; get: BoardRentGoods }
+  | { type: 'answer'; id: number; accept: boolean };
 
 /** What an owner can do to a property. */
 export type BoardRentEstate = 'build' | 'sell' | 'mortgage' | 'redeem';
@@ -315,7 +319,7 @@ export function boardRentEstateError(
 }
 
 /** Why a trade can't be made, or null. */
-export function boardRentTradeError(s: BoardRentTableState, t: Omit<BoardRentTrade, 'counters'>): string | null {
+export function boardRentTradeError(s: BoardRentTableState, t: Omit<BoardRentTrade, 'id' | 'counters'>): string | null {
   if (t.to === t.from || !s.alive[t.to]) return msg('Scegli un altro giocatore');
   for (const [player, goods] of [
     [t.from, t.give],
@@ -716,6 +720,7 @@ export const boardrent: TurnBasedGame<BoardRentState, BoardRentMove> = {
       move: null,
       auction: null,
       trade: null,
+      offers: 0,
       trades: 0,
       debts: [],
       stepsLeft: 0,
@@ -745,6 +750,8 @@ export const boardrent: TurnBasedGame<BoardRentState, BoardRentMove> = {
     if (s.trade) {
       if (m.type === 'cancelTrade' && me === s.trade.from) return ok({ type: 'cancelTrade' });
       if (me !== s.trade.to) return fail(msg('Aspetta la risposta allo scambio'));
+      if ((m.type === 'counter' || m.type === 'answer') && m.id !== s.trade.id)
+        return fail(msg("La proposta non c'è più"));
       if (m.type === 'counter') {
         if (s.trade.counters >= BOARD_RENT_MAX_COUNTERS)
           return fail(msg('Troppi rilanci: puoi solo accettare o rifiutare'));
@@ -752,10 +759,10 @@ export const boardrent: TurnBasedGame<BoardRentState, BoardRentMove> = {
         const get = cleanGoods(m.get);
         if (!give || !get) return fail(msg('Scambio non valido'));
         const error = boardRentTradeError(s, { from: me, to: s.trade.from, give, get });
-        return error ? fail(error) : ok({ type: 'counter', give, get });
+        return error ? fail(error) : ok({ type: 'counter', id: s.trade.id, give, get });
       }
       if (m.type !== 'answer' || typeof m.accept !== 'boolean') return fail(msg('Rispondi prima allo scambio'));
-      return ok({ type: 'answer', accept: m.accept });
+      return ok({ type: 'answer', id: s.trade.id, accept: m.accept });
     }
 
     if (s.phase === 'auction') {
@@ -860,13 +867,14 @@ export const boardrent: TurnBasedGame<BoardRentState, BoardRentMove> = {
         applyEstate(s, me, move.type, move.at, now);
         break;
       case 'trade':
-        s.trade = { from: me, to: move.to, give: move.give, get: move.get, counters: 0 };
+        s.trade = { id: ++s.offers, from: me, to: move.to, give: move.give, get: move.get, counters: 0 };
         s.trades++;
         s.heldMs = s.deadline === null ? null : Math.max(0, s.deadline - now);
         s.deadline = now + BOARD_RENT_TRADE_MS;
         break;
       case 'counter':
         s.trade = {
+          id: ++s.offers,
           from: me,
           to: s.trade!.from,
           give: move.give,
@@ -891,6 +899,8 @@ export const boardrent: TurnBasedGame<BoardRentState, BoardRentMove> = {
   result: (s): GameResult | null => (s.winner === null ? null : { winners: [s.players[s.winner]] }),
 
   participants: (s) => s.players,
+
+  isOut: (s, player) => s.alive[s.players.indexOf(player)] === false,
 
   playerView: (s, viewer) => boardRentView(s, viewer),
 
@@ -979,7 +989,7 @@ function estateValue(s: BoardRentTableState, owner: readonly (number | null)[], 
 }
 
 /** What a trade is worth to `player`, less a part of what the other one gains. */
-function tradeGain(s: BoardRentTableState, t: Omit<BoardRentTrade, 'counters'>, player: number): number {
+function tradeGain(s: BoardRentTableState, t: Omit<BoardRentTrade, 'id' | 'counters'>, player: number): number {
   const owner = s.owner.slice();
   for (const i of t.give.properties) owner[i] = t.to;
   for (const i of t.get.properties) owner[i] = t.from;
@@ -1027,7 +1037,7 @@ function cpuLimit(s: BoardRentTableState, me: number, at: number): number {
 export function boardRentCpuMove(s: BoardRentTableState, player: PlayerId): BoardRentMove {
   const me = s.players.indexOf(player);
   const cash = s.cash[me];
-  if (s.trade) return { type: 'answer', accept: tradeGain(s, s.trade, me) > 0 };
+  if (s.trade) return { type: 'answer', id: s.trade.id, accept: tradeGain(s, s.trade, me) > 0 };
   if (s.phase === 'auction') {
     const limit = cpuLimit(s, me, s.auction!.at);
     const least = boardRentNextBid(s.auction!);

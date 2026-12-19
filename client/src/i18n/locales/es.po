@@ -1242,6 +1242,11 @@ msgstr "Espera la respuesta al intercambio"
 
 #. js-lingui-explicit-id
 #: ../shared/src/games/boardrent.ts
+msgid "La proposta non c'è più"
+msgstr "La propuesta ya no está"
+
+#. js-lingui-explicit-id
+#: ../shared/src/games/boardrent.ts
 msgid "Troppi rilanci: puoi solo accettare o rifiutare"
 msgstr "Demasiadas contraofertas: solo puedes aceptar o rechazar"
 
@@ -12047,6 +12052,10 @@ msgstr "Esperando a que el anfitrión empiece la partida…"
 #: src/pages/RoomPage.tsx
 msgid "Condividi il codice <0>{code}</0> per invitare qualcuno."
 msgstr "Comparte el código <0>{code}</0> para invitar a alguien."
+
+#: src/pages/RoomPage.tsx
+msgid "Sei fuori dalla partita: se esci, gli altri continuano a giocare."
+msgstr "Estás fuera de la partida: si sales, los demás siguen jugando."
 
 #: src/pages/UserPage.tsx
 msgid "Giocatore non trovato"

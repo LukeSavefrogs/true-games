@@ -467,7 +467,7 @@ function Auction({ view, nameOf, onMove }: Omit<PanelProps, 'onOpen'>) {
 }
 
 function TradeOffer({ view, nameOf, onMove, onOpen }: PanelProps) {
-  const { from, to, give, get, counters } = view.trade!;
+  const { id, from, to, give, get, counters } = view.trade!;
   const { me } = view;
   return (
     <>
@@ -495,10 +495,10 @@ function TradeOffer({ view, nameOf, onMove, onOpen }: PanelProps) {
       </div>
       {to === me && (
         <div className="br-buttons">
-          <button className="btn primary" onClick={() => onMove({ type: 'answer', accept: true })}>
+          <button className="btn primary" onClick={() => onMove({ type: 'answer', id, accept: true })}>
             {t`Accetta`}
           </button>
-          <button className="btn" onClick={() => onMove({ type: 'answer', accept: false })}>
+          <button className="btn" onClick={() => onMove({ type: 'answer', id, accept: false })}>
             {t`Rifiuta`}
           </button>
           {counters < BOARD_RENT_MAX_COUNTERS && (
