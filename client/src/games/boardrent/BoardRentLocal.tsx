@@ -14,6 +14,7 @@ import {
 import { useEffect, useMemo, useState } from 'react';
 import type { LocalMode } from '..';
 import { LocalEnd } from '../../components/EndScreen';
+import { GameLength } from '../../components/GameClock';
 import { GameOptionsForm } from '../../components/GameOptionsForm';
 import { SetupButton } from '../../marathon/SetupButton';
 import { CPU_ROLL_MS, CPU_THINK_MS, varyCpuPause } from '../cpuTiming';
@@ -74,10 +75,14 @@ function BoardRentGame({ ids, options, onChange }: { ids: PlayerId[]; options: G
     return ids.length > 2 ? t`CPU ${ph({ n: id.slice(3) })}` : t`CPU`;
   };
 
+  /** Once you're out the clock stops too. */
+  const stopClock = (s: BoardRentState): BoardRentState =>
+    s.endedAt === null && !s.alive[s.players.indexOf('tu')] ? { ...s, endedAt: Date.now() } : s;
+
   function play(move: BoardRentMove, player: PlayerId) {
     setState((s) => {
       const check = boardrent.checkMove(s, move, player);
-      return check.ok ? boardrent.applyMove(s, check.move, player) : s;
+      return check.ok ? stopClock(boardrent.applyMove(s, check.move, player)) : s;
     });
   }
 
@@ -102,7 +107,7 @@ function BoardRentGame({ ids, options, onChange }: { ids: PlayerId[]; options: G
     const at = boardrent.deadline!(state);
     if (over || at === null) return;
     const timer = setTimeout(
-      () => setState((s) => boardrent.expire!(s, Math.max(Date.now(), at))),
+      () => setState((s) => stopClock(boardrent.expire!(s, Math.max(Date.now(), at)))),
       Math.max(0, at - Date.now()),
     );
     return () => clearTimeout(timer);
@@ -131,8 +136,11 @@ function BoardRentGame({ ids, options, onChange }: { ids: PlayerId[]; options: G
         onMove={(m) => !busy && !over && play(m, 'tu')}
         tick={state}
         onBusy={setBusy}
+        ended={over}
       />
-      {result && !busy && <LocalEnd result={result} name={name} you="tu" onRematch={rematch} />}
+      {result && !busy && (
+        <LocalEnd result={result} name={name} you="tu" onRematch={rematch} detail={<GameLength ms={view.playedMs} />} />
+      )}
       <SetupButton onClick={onChange}>{t`Cambia opzioni`}</SetupButton>
       <p className="hint">{t`Le partite contro il computer non assegnano punti in classifica.`}</p>
     </div>

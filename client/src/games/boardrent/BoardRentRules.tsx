@@ -85,6 +85,9 @@ export function BoardRentRules() {
           <p>
             {t`Un'ipoteca ti dà metà del prezzo, se sul gruppo non ci sono case. Per toglierla paghi il 10% in più. Se non riesci a pagare un debito nemmeno vendendo e ipotecando tutto vai in bancarotta: quello che hai passa a chi dovevi pagare, oppure torna libero, come avete scelto nelle opzioni. Con un limite di tempo, va in bancarotta anche chi salta ${skips} turni di fila.`}
           </p>
+          <p>
+            {t`Da «Vendi e ipoteca», nelle tue proprietà, scegli più case e ipoteche e le confermi insieme. Puoi farlo anche quando non hai abbastanza soldi per comprare la proprietà su cui ti sei fermato.`}
+          </p>
         </>
       }
       win={<p>{t`Vince l'ultimo giocatore che non è andato in bancarotta.`}</p>}

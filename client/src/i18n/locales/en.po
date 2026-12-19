@@ -1203,6 +1203,11 @@ msgstr "Build evenly across the group"
 
 #. js-lingui-explicit-id
 #: ../shared/src/games/boardrent.ts
+msgid "Scegli cosa vendere o ipotecare"
+msgstr "Choose what to sell or mortgage"
+
+#. js-lingui-explicit-id
+#: ../shared/src/games/boardrent.ts
 msgid "Scegli un altro giocatore"
 msgstr "Choose another player"
 
@@ -3228,6 +3233,10 @@ msgstr "{results, plural, one {Show # game} other {Show # games}}"
 msgid "Togli il filtro {filter}"
 msgstr "Remove the filter {filter}"
 
+#: src/components/GameClock.tsx
+msgid "Durata della partita: {time}"
+msgstr "Game length: {time}"
+
 #: src/components/GameOptionsForm.tsx
 #: src/components/RulesButton.tsx
 msgid "Regole"
@@ -5203,6 +5212,55 @@ msgid "Uscite gratis di prigione: {cards}"
 msgstr "Get out of prison free cards: {cards}"
 
 #: src/games/boardrent/BoardRentDialogs.tsx
+msgid "Vendi e ipoteca"
+msgstr "Sell and mortgage"
+
+#: src/games/boardrent/BoardRentDialogs.tsx
+msgid "Scegli le case da vendere e le proprietà da ipotecare: si fa tutto insieme. Per ipotecare un gruppo, prima vendi tutte le sue case."
+msgstr "Choose the houses to sell and the properties to mortgage: it all happens at once. To mortgage a group, sell all its houses first."
+
+#: src/games/boardrent/BoardRentDialogs.tsx
+msgid "Seleziona tutto"
+msgstr "Select all"
+
+#: src/games/boardrent/BoardRentDialogs.tsx
+msgid "Deseleziona tutto"
+msgstr "Clear all"
+
+#: src/games/boardrent/BoardRentDialogs.tsx
+msgid "Ipoteca {name}"
+msgstr "Mortgage {name}"
+
+#: src/games/boardrent/BoardRentDialogs.tsx
+msgid "Vendi su {name}"
+msgstr "Sell on {name}"
+
+#: src/games/boardrent/BoardRentDialogs.tsx
+msgid "Tieni la casa su {name}"
+msgstr "Keep the house on {name}"
+
+#: src/games/boardrent/BoardRentDialogs.tsx
+msgid "Hai {amount}, dopo {after}"
+msgstr "You have {amount}, then {after}"
+
+#: src/games/boardrent/BoardRentDialogs.tsx
+msgid "Ti servono {goal}: mancano ancora {missing}."
+msgstr "You need {goal}: still {missing} short."
+
+#: src/games/boardrent/BoardRentDialogs.tsx
+msgid "Ti servono {goal}: bastano."
+msgstr "You need {goal}: that's enough."
+
+#: src/games/boardrent/BoardRentDialogs.tsx
+#: src/marathon/MarathonRoom.tsx
+msgid "Conferma"
+msgstr "Confirm"
+
+#: src/games/boardrent/BoardRentDialogs.tsx
+msgid "Conferma (+{amount})"
+msgstr "Confirm (+{amount})"
+
+#: src/games/boardrent/BoardRentDialogs.tsx
 #: src/games/boardrent/BoardRentTable.tsx
 msgid "Costruisci"
 msgstr "Build"
@@ -5222,10 +5280,6 @@ msgstr "To build you need all the properties of a color."
 #: src/games/boardrent/BoardRentDialogs.tsx
 msgid "Ogni casa o albergo: {amount}"
 msgstr "Each house or hotel: {amount}"
-
-#: src/games/boardrent/BoardRentDialogs.tsx
-msgid "Vendi su {name}"
-msgstr "Sell on {name}"
 
 #: src/games/boardrent/BoardRentDialogs.tsx
 msgid "Costruisci su {name}"
@@ -5434,6 +5488,10 @@ msgid "Un'ipoteca ti dà metà del prezzo, se sul gruppo non ci sono case. Per t
 msgstr "A mortgage gives you half the price, if there are no houses on the group. To redeem it you pay 10% more. If you can't pay a debt even by selling and mortgaging everything you go bankrupt: what you have goes to whoever you owed, or is free again, as chosen in the options. With a time limit, whoever skips {skips} turns in a row goes bankrupt too."
 
 #: src/games/boardrent/BoardRentRules.tsx
+msgid "Da «Vendi e ipoteca», nelle tue proprietà, scegli più case e ipoteche e le confermi insieme. Puoi farlo anche quando non hai abbastanza soldi per comprare la proprietà su cui ti sei fermato."
+msgstr "With “Sell and mortgage”, among your properties, you pick several houses and mortgages and confirm them together. You can also do it when you don't have enough money to buy the property you stopped on."
+
+#: src/games/boardrent/BoardRentRules.tsx
 msgid "Vince l'ultimo giocatore che non è andato in bancarotta."
 msgstr "The last player who hasn't gone bankrupt wins."
 
@@ -5570,8 +5628,12 @@ msgid "Asta"
 msgstr "Auction"
 
 #: src/games/boardrent/BoardRentTable.tsx
-msgid "Non hai abbastanza soldi: puoi ipotecare qualcosa, o mandarla all'asta."
-msgstr "You don't have enough money: you can mortgage something, or send it to auction."
+msgid "Ti mancano {missing} per comprarla."
+msgstr "You are {missing} short to buy it."
+
+#: src/games/boardrent/BoardRentTable.tsx
+msgid "Vendi o ipoteca altre proprietà"
+msgstr "Sell or mortgage other properties"
 
 #: src/games/boardrent/BoardRentTable.tsx
 msgid "Asta: nessuna offerta"
@@ -5700,6 +5762,19 @@ msgstr "{name}: mortgage on {square}, +{amount}"
 #: src/games/boardrent/log.ts
 msgid "{name}: ipoteca tolta da {square}, -{amount}"
 msgstr "{name}: {square} redeemed, -{amount}"
+
+#. placeholder {0}: e.houses
+#: src/games/boardrent/log.ts
+msgid "{0, plural, one {# casa venduta} other {# case vendute}}"
+msgstr "{0, plural, one {# house sold} other {# houses sold}}"
+
+#: src/games/boardrent/log.ts
+msgid "ipoteca su {squares}"
+msgstr "mortgage on {squares}"
+
+#: src/games/boardrent/log.ts
+msgid "{name}: {what}, +{amount}"
+msgstr "{name}: {what}, +{amount}"
 
 #: src/games/boardrent/log.ts
 msgid "Scambio fatto tra {name} e {other}"
@@ -11490,10 +11565,6 @@ msgstr "You picked this game: choose the rules to play it with."
 #: src/marathon/MarathonRoom.tsx
 msgid "Cambia gioco"
 msgstr "Change game"
-
-#: src/marathon/MarathonRoom.tsx
-msgid "Conferma"
-msgstr "Confirm"
 
 #: src/marathon/MarathonRoom.tsx
 msgid "Riprendi con {game}"

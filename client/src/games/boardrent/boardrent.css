@@ -561,6 +561,10 @@ button.br-dice:focus-visible {
 }
 
 /* Actions */
+.br-panel .game-clock {
+  align-self: flex-end;
+  margin-block: -0.3rem;
+}
 .br-panel {
   display: flex;
   flex-direction: column;
@@ -729,6 +733,44 @@ button.br-dice:focus-visible {
 }
 .br-step:disabled {
   opacity: 0.35;
+}
+/* Selling together */
+.br-raise-open {
+  margin-top: 0.8rem;
+}
+/* The introduction, away from the buttons. */
+.br-dialog .hint + .br-buttons {
+  margin-top: 0.6rem;
+}
+.br-raise {
+  margin-top: 0.7rem;
+}
+.br-raise small {
+  display: block;
+  color: var(--muted);
+}
+.br-raise-houses {
+  display: flex;
+  gap: 0.3rem;
+}
+/* In view while the list scrolls. */
+.br-raise-total {
+  position: sticky;
+  /* Over the padding of the dialog, or the list shows below it. */
+  bottom: -1.2rem;
+  margin-bottom: -1.2rem;
+  padding-bottom: 0.8rem;
+  background: var(--card);
+}
+.br-raise-total .hint:not(.br-reason) {
+  margin: 0.2rem 0 0.5rem;
+}
+.br-raise-total .br-reason:empty {
+  display: none;
+}
+.br-raise-total .br-enough {
+  color: var(--br-house);
+  font-weight: 700;
 }
 .br-cash-line {
   display: flex;
