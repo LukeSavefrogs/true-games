@@ -1,0 +1,717 @@
+import { describe, expect, it } from 'vitest';
+import {
+  BOARD_RENT_BID_MS,
+  BOARD_RENT_GROUPS,
+  BOARD_RENT_JAIL,
+  BOARD_RENT_MAX_COUNTERS,
+  boardrent,
+  boardRentDue,
+  boardRentRedeemCost,
+  boardRentRoll,
+  boardRentView,
+  type BoardRentGoods,
+  type BoardRentMove,
+  type BoardRentState,
+} from './boardrent';
+import { BOARD_RENT_CARDS, BOARD_RENT_SQUARES, type BoardRentDeck, type BoardRentEffect } from './boardrent-board';
+
+const ids = (n: number) => Array.from({ length: n }, (_, i) => `p${i}`);
+
+/** A new game where p0 starts, then p1 and so on. */
+const start = (n = 2, options = {}): BoardRentState => ({ ...boardrent.setup(ids(n), options), players: ids(n) });
+
+it('draws the order of play', () => {
+  const orders = Array.from({ length: 200 }, () => boardrent.setup(ids(3)).players);
+  expect(new Set(orders.map(String)).size).toBe(6);
+});
+
+/** The state with some fields changed. */
+const having = (s: BoardRentState, change: (s: BoardRentState) => void) => {
+  const next: BoardRentState = JSON.parse(JSON.stringify(s));
+  change(next);
+  return next;
+};
+
+const own = (s: BoardRentState, player: number, ...squares: number[]) => {
+  for (const i of squares) s.owner[i] = player;
+};
+
+const error = (s: BoardRentState, player: number, move: unknown) => {
+  const check = boardrent.checkMove(s, move, `p${player}`);
+  return check.ok ? null : check.error;
+};
+
+function play(s: BoardRentState, player: number, move: BoardRentMove) {
+  const check = boardrent.checkMove(s, move, `p${player}`);
+  if (!check.ok) throw new Error(check.error);
+  return boardrent.applyMove(s, check.move, `p${player}`);
+}
+
+const goods = (g: Partial<BoardRentGoods>): BoardRentGoods => ({ cash: 0, properties: [], freeCards: 0, ...g });
+
+/** Puts the first card with this effect on top of its deck. */
+function onTop(s: BoardRentState, deck: BoardRentDeck, kind: BoardRentEffect['kind']) {
+  const card = BOARD_RENT_CARDS[deck].findIndex((c) => c.effect.kind === kind);
+  s.decks[deck] = [card, ...s.decks[deck].filter((c) => c !== card)];
+  return BOARD_RENT_CARDS[deck][card].effect;
+}
+
+describe('the board', () => {
+  it('has 40 squares of the right kinds', () => {
+    const count = (kind: string) => BOARD_RENT_SQUARES.filter((sq) => sq.kind === kind).length;
+    expect(BOARD_RENT_SQUARES).toHaveLength(40);
+    expect([count('street'), count('station'), count('utility'), count('tax'), count('card')]).toEqual([
+      22, 4, 2, 2, 6,
+    ]);
+    expect(Object.values(BOARD_RENT_GROUPS).map((g) => g.length)).toEqual([2, 3, 3, 3, 3, 3, 3, 2]);
+    expect([0, 10, 20, 30].map((i) => BOARD_RENT_SQUARES[i].kind)).toEqual(['start', 'jail', 'parking', 'goToJail']);
+  });
+
+  it('has a different name for every street', () => {
+    const names = BOARD_RENT_SQUARES.filter((sq) => sq.kind === 'street').map((sq) => sq.name);
+    expect(new Set(names).size).toBe(22);
+  });
+});
+
+describe('moving', () => {
+  it('collects the salary passing over the start', () => {
+    const s = boardRentRoll(
+      having(start(), (x) => (x.pos[0] = 35)),
+      [4, 6],
+    );
+    expect(s.pos[0]).toBe(5);
+    expect(s.cash[0]).toBe(1700);
+  });
+
+  it('rolls again after a double, and goes to prison at the third', () => {
+    let s = boardRentRoll(
+      having(start(), (x) => own(x, 0, 6, 12)),
+      [3, 3],
+    );
+    expect([s.phase, s.turn]).toEqual(['roll', 0]);
+    s = boardRentRoll(s, [3, 3]);
+    expect([s.phase, s.turn]).toEqual(['roll', 0]);
+    s = boardRentRoll(s, [2, 2]);
+    expect([s.pos[0], s.jail[0], s.phase]).toEqual([BOARD_RENT_JAIL, 1, 'end']);
+  });
+
+  it('goes to prison from its square, without the salary', () => {
+    const s = boardRentRoll(
+      having(start(), (x) => (x.pos[0] = 27)),
+      [1, 2],
+    );
+    expect([s.pos[0], s.jail[0], s.cash[0]]).toEqual([BOARD_RENT_JAIL, 1, 1500]);
+  });
+
+  it('pays the taxes', () => {
+    expect(boardRentRoll(start(), [1, 3]).cash[0]).toBe(1300);
+  });
+});
+
+describe('the prison', () => {
+  const jailed = (tries = 1) =>
+    having(start(), (x) => {
+      x.pos[0] = BOARD_RENT_JAIL;
+      x.jail[0] = tries;
+    });
+
+  it('opens with a double, which gives no other roll', () => {
+    const s = boardRentRoll(jailed(), [5, 5]);
+    expect([s.pos[0], s.jail[0], s.phase, s.again]).toEqual([20, 0, 'end', false]);
+    expect(s.cash[0]).toBe(1500);
+  });
+
+  it('keeps who fails, until the third try makes them pay and move', () => {
+    let s = boardRentRoll(jailed(), [1, 2]);
+    expect([s.pos[0], s.jail[0], s.phase]).toEqual([BOARD_RENT_JAIL, 2, 'end']);
+    s = boardRentRoll(jailed(3), [4, 6]);
+    expect([s.pos[0], s.jail[0], s.cash[0]]).toEqual([20, 0, 1450]);
+  });
+
+  it('waits for the fee of the last try to be raised before moving', () => {
+    let s = boardRentRoll(
+      having(jailed(3), (x) => {
+        x.cash[0] = 10;
+        own(x, 0, 39);
+      }),
+      [4, 6],
+    );
+    expect([s.phase, s.pos[0]]).toEqual(['debt', BOARD_RENT_JAIL]);
+    s = play(s, 0, { type: 'mortgage', at: 39 });
+    expect([s.phase, s.pos[0], s.cash[0]]).toEqual(['end', 20, 160]);
+  });
+
+  it('can be left with the fee or a card, then the dice are rolled', () => {
+    let s = play(jailed(), 0, { type: 'payJail' });
+    expect([s.jail[0], s.cash[0], s.phase]).toEqual([0, 1450, 'roll']);
+    expect(error(jailed(), 0, { type: 'useCard' })).not.toBeNull();
+    const withCard = having(jailed(), (x) => {
+      x.decks.chance = x.decks.chance.filter((c) => BOARD_RENT_CARDS.chance[c].effect.kind !== 'free');
+      x.freeCards[0] = ['chance'];
+    });
+    s = play(withCard, 0, { type: 'useCard' });
+    expect([s.jail[0], s.cash[0], s.freeCards[0].length]).toEqual([0, 1500, 0]);
+    expect(s.decks.chance).toHaveLength(BOARD_RENT_CARDS.chance.length); // back in its deck
+  });
+});
+
+describe('buying and auctions', () => {
+  const landed = (n = 3) => boardRentRoll(start(n), [1, 2]);
+
+  it('buys at the listed price', () => {
+    const s = play(landed(), 0, { type: 'buy' });
+    expect([s.owner[3], s.cash[0], s.phase]).toEqual([0, 1440, 'end']);
+  });
+
+  it('refuses a purchase without the money', () => {
+    const s = having(landed(), (x) => (x.cash[0] = 59));
+    expect(error(s, 0, { type: 'buy' })).toBe('Non hai abbastanza soldi');
+    expect(error(s, 0, { type: 'auction' })).toBeNull();
+  });
+
+  it('sells to the highest bidder once the others pass', () => {
+    let s = play(landed(), 0, { type: 'auction' });
+    expect(boardrent.currentPlayer(s)).toBeNull();
+    s = play(s, 1, { type: 'bid', amount: 10 });
+    expect(error(s, 2, { type: 'bid', amount: 15 })).toBe('Offerta troppo bassa');
+    expect(error(s, 1, { type: 'bid', amount: 30 })).not.toBeNull(); // already the highest
+    s = play(s, 0, { type: 'bid', amount: 45 });
+    s = play(s, 1, { type: 'pass' });
+    expect(error(s, 1, { type: 'bid', amount: 100 })).not.toBeNull(); // out
+    s = play(s, 2, { type: 'pass' });
+    expect([s.owner[3], s.cash[0], s.phase, s.turn]).toEqual([0, 1455, 'end', 0]);
+  });
+
+  it('closes when the time to outbid runs out, again from every bid', () => {
+    let s = play(landed(), 0, { type: 'auction' });
+    s = having(play(s, 2, { type: 'bid', amount: 20 }), (x) => (x.deadline = 1000));
+    expect(boardrent.expire!(s, 999)).toBe(s);
+    const sold = boardrent.expire!(s, 1000);
+    expect([sold.owner[3], sold.cash[2]]).toEqual([2, 1480]);
+    const raised = play(s, 1, { type: 'bid', amount: 30 });
+    expect(raised.deadline! - Date.now()).toBeGreaterThan(BOARD_RENT_BID_MS - 1000);
+  });
+
+  it('leaves the property to the bank when nobody bids', () => {
+    let s = play(landed(), 0, { type: 'auction' });
+    for (const p of [0, 1, 2]) s = play(s, p, { type: 'pass' });
+    expect([s.owner[3], s.phase]).toEqual([null, 'end']);
+  });
+});
+
+describe('rent', () => {
+  it('is paid only by who stops on the square', () => {
+    const s = having(start(), (x) => own(x, 1, 3, 6));
+    expect(boardRentRoll(s, [4, 6]).cash).toEqual([1500, 1500]); // passes over both
+    expect(boardRentRoll(s, [1, 2]).cash).toEqual([1496, 1504]);
+  });
+
+  it('is not paid while the owner is in prison', () => {
+    const s = having(start(), (x) => {
+      own(x, 1, 3);
+      x.jail[1] = 1;
+    });
+    const after = boardRentRoll(s, [1, 2]);
+    expect([boardRentDue(s, 3), after.cash, after.phase]).toEqual([0, [1500, 1500], 'end']);
+    expect(after.log.at(-1)!.event).toEqual({ kind: 'spared', player: 0, to: 1, at: 3 });
+  });
+
+  it('is not paid on a mortgaged property', () => {
+    const s = having(start(), (x) => {
+      own(x, 1, 3);
+      x.mortgaged[3] = true;
+    });
+    const after = boardRentRoll(s, [1, 2]);
+    expect([after.cash, after.phase]).toEqual([[1500, 1500], 'end']);
+  });
+
+  it('doubles with the whole group and grows with the buildings', () => {
+    const s = having(start(), (x) => own(x, 1, 37, 39));
+    expect(boardRentDue(s, 39)).toBe(100);
+    expect(
+      [1, 2, 3, 4, 5].map((l) =>
+        boardRentDue(
+          having(s, (x) => (x.level[39] = l)),
+          39,
+        ),
+      ),
+    ).toEqual([200, 600, 1400, 1700, 2000]);
+  });
+
+  it('grows with the stations, and follows the dice for the utilities', () => {
+    const s = having(start(), (x) => (x.dice = [3, 4]));
+    const stations = [5, 15, 25, 35];
+    expect(
+      stations.map((_, i) =>
+        boardRentDue(
+          having(s, (x) => own(x, 1, ...stations.slice(0, i + 1))),
+          5,
+        ),
+      ),
+    ).toEqual([25, 50, 100, 200]);
+    expect(
+      boardRentDue(
+        having(s, (x) => own(x, 1, 12)),
+        12,
+      ),
+    ).toBe(28);
+    expect(
+      boardRentDue(
+        having(s, (x) => own(x, 1, 12, 28)),
+        12,
+      ),
+    ).toBe(70);
+  });
+});
+
+describe('building and mortgages', () => {
+  const pinks = having(start(), (x) => own(x, 0, 11, 13, 14));
+
+  it('needs the whole group, with no mortgages', () => {
+    expect(
+      error(
+        having(pinks, (x) => (x.owner[14] = 1)),
+        0,
+        { type: 'build', at: 11 },
+      ),
+    ).toBe('Ti serve il gruppo completo');
+    expect(
+      error(
+        having(pinks, (x) => (x.mortgaged[14] = true)),
+        0,
+        { type: 'build', at: 11 },
+      ),
+    ).not.toBeNull();
+    expect(
+      error(
+        having(pinks, (x) => own(x, 0, 5, 15, 25, 35)),
+        0,
+        { type: 'build', at: 5 },
+      ),
+    ).not.toBeNull();
+  });
+
+  it('builds and sells evenly, at half price back', () => {
+    let s = play(pinks, 0, { type: 'build', at: 11 });
+    expect([s.cash[0], s.level[11]]).toEqual([1400, 1]);
+    expect(error(s, 0, { type: 'build', at: 11 })).toBe('Costruisci in modo uniforme nel gruppo');
+    s = play(s, 0, { type: 'build', at: 13 });
+    s = play(s, 0, { type: 'build', at: 14 });
+    s = play(s, 0, { type: 'build', at: 11 });
+    expect(error(s, 0, { type: 'sell', at: 13 })).toBe('Vendi in modo uniforme nel gruppo');
+    s = play(s, 0, { type: 'sell', at: 11 });
+    expect([s.cash[0], s.level[11]]).toEqual([1150, 1]);
+  });
+
+  it('stops at the hotel', () => {
+    const full = having(pinks, (x) => [11, 13, 14].forEach((i) => (x.level[i] = 5)));
+    expect(error(full, 0, { type: 'build', at: 11 })).toBe("C'è già un albergo");
+  });
+
+  it('mortgages at half price, and redeems with 10% more', () => {
+    const built = having(pinks, (x) => (x.level[14] = 1));
+    expect(error(built, 0, { type: 'mortgage', at: 11 })).toBe('Prima vendi le case del gruppo');
+    let s = play(pinks, 0, { type: 'mortgage', at: 11 });
+    expect([s.cash[0], s.mortgaged[11]]).toEqual([1570, true]);
+    expect(boardRentRedeemCost(11)).toBe(77);
+    s = play(s, 0, { type: 'redeem', at: 11 });
+    expect([s.cash[0], s.mortgaged[11]]).toEqual([1493, false]);
+  });
+
+  it('is only for the current player', () => {
+    expect(
+      error(
+        having(pinks, (x) => (x.turn = 1)),
+        0,
+        { type: 'build', at: 11 },
+      ),
+    ).toBe('Non è il tuo turno');
+  });
+});
+
+describe('debts and bankruptcy', () => {
+  // p0 is about to stop on Piazza della Vittoria, with a hotel of p1.
+  const doomed = (n: number, change: (s: BoardRentState) => void) =>
+    having(start(n), (x) => {
+      x.pos[0] = 36;
+      own(x, 1, 37, 39);
+      x.level[39] = 5;
+      change(x);
+    });
+
+  it('lets a player raise the money, and pays as soon as there is enough', () => {
+    let s = boardRentRoll(
+      doomed(2, (x) => {
+        x.cash[0] = 1900;
+        own(x, 0, 5, 15);
+      }),
+      [1, 2],
+    );
+    expect([s.phase, boardrent.currentPlayer(s)]).toEqual(['debt', 'p0']);
+    expect(error(s, 0, { type: 'end' })).not.toBeNull();
+    s = play(s, 0, { type: 'mortgage', at: 5 });
+    expect([s.phase, s.cash]).toEqual(['end', [0, 3500]]);
+  });
+
+  it('leaves everything to the creditor when the money is not enough', () => {
+    const s = boardRentRoll(
+      doomed(3, (x) => {
+        x.cash[0] = 100;
+        own(x, 0, 1, 3, 5);
+        x.level[1] = 2;
+        x.level[3] = 2;
+        x.freeCards[0] = ['chest'];
+      }),
+      [1, 2],
+    );
+    expect([s.alive, s.turn, s.phase]).toEqual([[false, true, true], 1, 'roll']);
+    expect([s.owner[1], s.owner[5], s.level[1]]).toEqual([1, 1, 0]);
+    expect(s.cash[1]).toBe(1500 + 100 + 100); // the cash and half of the four houses
+    expect(s.freeCards[1]).toEqual(['chest']);
+    expect(error(s, 0, { type: 'roll' })).toBe('Sei fuori dalla partita');
+  });
+
+  it('gives the properties back to the bank for a tax', () => {
+    const s = boardRentRoll(
+      having(start(3), (x) => {
+        x.cash[0] = 20;
+        own(x, 0, 1);
+        x.mortgaged[1] = true;
+      }),
+      [1, 3],
+    );
+    expect([s.alive[0], s.owner[1], s.mortgaged[1]]).toEqual([false, null, false]);
+  });
+
+  it('ends with the last player left', () => {
+    const s = boardRentRoll(
+      doomed(2, () => {}),
+      [1, 2],
+    );
+    expect(boardrent.result(s)).toEqual({ winners: ['p1'] });
+    expect(boardrent.currentPlayer(s)).toBeNull();
+    expect(boardrent.deadline!(s)).toBeNull();
+  });
+});
+
+describe('cards', () => {
+  // From the start, 1+1 stops on the first Probabilità and 3+4 on the first Imprevisti.
+  it('keeps the free exit out of the deck until it is used', () => {
+    const s = boardRentRoll(
+      having(start(), (x) => void onTop(x, 'chance', 'free')),
+      [3, 4],
+    );
+    expect(s.freeCards[0]).toEqual(['chance']);
+    expect(s.decks.chance).toHaveLength(BOARD_RENT_CARDS.chance.length - 1);
+  });
+
+  it('collects from every player, who may have to raise the money', () => {
+    let s = boardRentRoll(
+      having(start(4), (x) => {
+        onTop(x, 'chest', 'collect');
+        x.cash = [1500, 1500, 5, 5];
+        own(x, 2, 5);
+      }),
+      [1, 1],
+    );
+    // p1 pays, p2 has to mortgage, p3 is out.
+    expect([s.alive[3], s.phase, boardrent.currentPlayer(s)]).toEqual([false, 'debt', 'p2']);
+    s = play(s, 2, { type: 'mortgage', at: 5 });
+    expect(s.cash).toEqual([1525, 1490, 95, 0]);
+    expect([s.phase, s.turn]).toEqual(['roll', 0]); // it was a double
+  });
+
+  it('charges the repairs for houses and hotels', () => {
+    const s = boardRentRoll(
+      having(start(), (x) => {
+        onTop(x, 'chance', 'repairs');
+        own(x, 0, 37, 39);
+        x.level[37] = 4;
+        x.level[39] = 5;
+      }),
+      [3, 4],
+    );
+    expect(s.cash[0]).toBe(1500 - 4 * 25 - 100);
+  });
+
+  it('applies the square a card sends to', () => {
+    const back = boardRentRoll(
+      having(start(), (x) => void onTop(x, 'chance', 'back')),
+      [3, 4],
+    );
+    expect([back.pos[0], back.cash[0]]).toEqual([4, 1300]); // the tax
+    const station = boardRentRoll(
+      having(start(), (x) => {
+        onTop(x, 'chance', 'nextStation');
+        own(x, 1, 15);
+      }),
+      [3, 4],
+    );
+    expect([station.pos[0], station.cash[0]]).toEqual([15, 1450]);
+  });
+});
+
+describe('trades', () => {
+  const table = having(start(3), (x) => {
+    own(x, 0, 1, 5);
+    own(x, 1, 3);
+    x.freeCards[0] = ['chance'];
+  });
+  const offer: BoardRentMove = {
+    type: 'trade',
+    to: 1,
+    give: goods({ properties: [5], cash: 50, freeCards: 1 }),
+    get: goods({ properties: [3] }),
+  };
+
+  it('swaps money, properties and cards when accepted', () => {
+    let s = play(table, 0, offer);
+    expect(boardrent.currentPlayer(s)).toBe('p1');
+    expect(error(s, 0, { type: 'roll' })).not.toBeNull();
+    expect(error(s, 2, { type: 'answer', id: 1, accept: true })).not.toBeNull();
+    s = play(s, 1, { type: 'answer', id: 1, accept: true });
+    expect([s.owner[3], s.owner[5], s.cash.slice(0, 2)]).toEqual([0, 1, [1450, 1550]]);
+    expect(s.freeCards).toEqual([[], ['chance'], []]);
+    expect([s.trade, boardrent.currentPlayer(s)]).toEqual([null, 'p0']);
+  });
+
+  it('changes nothing when refused, taken back or left unanswered', () => {
+    const s = play(table, 0, offer);
+    for (const after of [
+      play(s, 1, { type: 'answer', id: 1, accept: false }),
+      play(s, 0, { type: 'cancelTrade' }),
+      boardrent.expire!(s, s.deadline!),
+    ]) {
+      expect([after.trade, after.owner, after.cash]).toEqual([null, table.owner, table.cash]);
+    }
+  });
+
+  it('refuses what a player does not have, gifts and built groups', () => {
+    const t = (change: object) => error(table, 0, { ...offer, ...change });
+    expect(t({ give: goods({ properties: [3] }) })).not.toBeNull();
+    expect(t({ give: goods({ cash: 2000 }) })).not.toBeNull();
+    expect(t({ give: goods({ cash: -5 }) })).not.toBeNull();
+    expect(t({ give: goods({ properties: [5, 5] }) })).not.toBeNull();
+    expect(t({ give: goods({}) })).toBe('Ognuno deve dare qualcosa');
+    expect(t({ to: 0 })).not.toBeNull();
+    expect(t({ to: 7 })).not.toBeNull();
+    const built = having(table, (x) => {
+      own(x, 1, 1, 3);
+      x.level[1] = 1;
+    });
+    expect(error(built, 0, offer)).toBe('Prima vendi le case del gruppo');
+  });
+
+  it('can be answered with another offer, up to a limit', () => {
+    const give = goods({ properties: [3] });
+    const get = goods({ properties: [5], cash: 200 });
+    let s = play(table, 0, offer);
+    expect(error(s, 0, { type: 'counter', id: 1, give, get })).not.toBeNull();
+    expect(error(s, 1, { type: 'counter', id: 1, give, get: goods({ cash: 9000 }) })).not.toBeNull();
+    s = play(s, 1, { type: 'counter', id: 1, give, get });
+    expect(s.trade).toMatchObject({ from: 1, to: 0, counters: 1 });
+    const done = play(s, 0, { type: 'answer', id: 2, accept: true });
+    expect([done.owner[3], done.owner[5], done.cash.slice(0, 2), done.turn]).toEqual([0, 1, [1300, 1700], 0]);
+    for (let i = 1; i < BOARD_RENT_MAX_COUNTERS; i++)
+      s = play(s, i % 2 ? 0 : 1, {
+        type: 'counter',
+        id: s.trade!.id,
+        give: i % 2 ? get : give,
+        get: i % 2 ? give : get,
+      });
+    expect(error(s, s.trade!.to, { type: 'counter', id: s.trade!.id, give, get })).toContain('rilanci');
+  });
+
+  it('takes an answer only for the offer it was given to', () => {
+    const seen = play(table, 0, offer).trade!;
+    const s = play(play(play(table, 0, offer), 0, { type: 'cancelTrade' }), 0, { ...offer, give: goods({ cash: 1 }) });
+    const gone = "La proposta non c'è più";
+    expect(error(s, 1, { type: 'answer', id: seen.id, accept: true })).toBe(gone);
+    expect(error(s, 1, { type: 'answer', accept: true })).toBe(gone);
+    expect(error(s, 1, { type: 'counter', id: seen.id, give: seen.get, get: seen.give })).toBe(gone);
+    expect(error(s, 1, { type: 'answer', id: s.trade!.id, accept: true })).toBeNull();
+  });
+
+  it('has a limit for each turn', () => {
+    let s = table;
+    for (let i = 1; i <= 3; i++) s = play(play(s, 0, offer), 1, { type: 'answer', id: i, accept: false });
+    expect(error(s, 0, offer)).not.toBeNull();
+  });
+
+  it("holds the current player's time", () => {
+    const timed = having(table, (x) => (x.deadline = Date.now() + 20_000));
+    const s = play(play(timed, 0, offer), 1, { type: 'answer', id: 1, accept: false });
+    expect(Math.abs(s.deadline! - Date.now() - 20_000)).toBeLessThan(1000);
+  });
+});
+
+describe('time limits', () => {
+  const late = (s: BoardRentState) => boardrent.expire!(s, s.deadline!);
+
+  it('has none by default', () => {
+    expect(boardrent.deadline!(start())).toBeNull();
+  });
+
+  it('moves on for who does nothing', () => {
+    const s = start(2, { timer: '60' });
+    expect(late(s).rolls).toBe(1);
+    expect(late(boardRentRoll(s, [1, 2])).phase).toBe('auction');
+    expect(late(boardRentRoll(s, [4, 6])).turn).toBe(1);
+  });
+
+  it('raises the money of a debt', () => {
+    const s = boardRentRoll(
+      having(start(2, { timer: '60' }), (x) => {
+        x.cash[0] = 0;
+        own(x, 0, 1, 3, 39);
+        x.level[1] = 1;
+        x.level[3] = 1;
+      }),
+      [1, 3],
+    );
+    expect(s.phase).toBe('debt');
+    const after = late(s);
+    expect([after.phase, after.alive[0]]).toEqual(['end', true]);
+    expect(after.mortgaged[39]).toBe(true);
+  });
+});
+
+it('shows everything but the order of the cards', () => {
+  const view = boardRentView(start(), 'p1');
+  expect(view.me).toBe(1);
+  expect(view).not.toHaveProperty('decks');
+  expect(boardRentView(start(), null).me).toBe(-1);
+});
+
+it('refuses nonsense from outside', () => {
+  const s = start();
+  for (const move of [null, 'roll', {}, { type: 'build' }, { type: 'mortgage', at: 0 }, { type: 'bid', amount: 10 }])
+    expect(error(s, 0, move)).not.toBeNull();
+  expect(error(s, 1, { type: 'roll' })).toBe('Non è il tuo turno');
+  expect(boardrent.checkMove(s, { type: 'roll' }, 'nobody').ok).toBe(false);
+});
+
+describe('bankruptcy options and absent players', () => {
+  /** p0 stops on a hotel of p1 and can't pay. */
+  const ruin = (options = {}) =>
+    boardRentRoll(
+      having(start(3, options), (x) => {
+        x.cash[0] = 100;
+        x.freeCards[0] = ['chest'];
+        x.decks.chest = x.decks.chest.filter((c) => BOARD_RENT_CARDS.chest[c].effect.kind !== 'free');
+        own(x, 0, 5);
+        own(x, 1, 1, 3);
+        x.level[3] = 5;
+      }),
+      [1, 2],
+    );
+
+  it('leaves everything to the creditor', () => {
+    const s = ruin();
+    expect(s.alive).toEqual([false, true, true]);
+    expect([s.cash[1], s.owner[5], s.freeCards[1].length]).toEqual([1600, 1, 1]);
+  });
+
+  it('gives everything back to the bank, if chosen', () => {
+    const s = ruin({ bankruptcy: 'bank' });
+    expect(s.alive).toEqual([false, true, true]);
+    expect([s.cash[0], s.cash[1], s.owner[5], s.freeCards[1].length]).toEqual([0, 1500, null, 0]);
+    expect(s.decks.chest).toHaveLength(BOARD_RENT_CARDS.chest.length);
+  });
+
+  /** Lets the time run out until the turn passes to somebody else. */
+  const skipTurn = (s: BoardRentState) => {
+    const { turn } = s;
+    while (s.turn === turn && s.phase !== 'over') s = boardrent.expire!(s, s.deadline!);
+    return s;
+  };
+
+  it('is the end of who lets two turns in a row pass', () => {
+    let s = skipTurn(start(2, { timer: '30' }));
+    expect(s.skipped[0]).toBe(1);
+    expect(s.alive[0]).toBe(true);
+    s = skipTurn(having(s, (x) => (x.turn = 0)));
+    expect(s.alive[0]).toBe(false);
+    expect(s.winner).toBe(1);
+  });
+
+  it('forgets a skipped turn after a move', () => {
+    const s = having(skipTurn(start(2, { timer: '30' })), (x) => {
+      x.turn = 0;
+      x.phase = 'end';
+    });
+    expect(play(s, 0, { type: 'end' }).skipped[0]).toBe(0);
+  });
+});
+
+describe('cards that move money between players', () => {
+  it('doubles the rent of the next station', () => {
+    const s = boardRentRoll(
+      having(start(), (x) => {
+        x.pos[0] = 4;
+        own(x, 1, 15);
+        onTop(x, 'chance', 'nextStation');
+      }),
+      [1, 2],
+    );
+    expect([s.pos[0], s.cash[0], s.cash[1]]).toEqual([15, 1450, 1550]);
+  });
+
+  it('pays every player, one debt at a time', () => {
+    const s = boardRentRoll(
+      having(start(4), (x) => {
+        x.pos[0] = 4;
+        x.cash[0] = 70;
+        own(x, 0, 5, 15);
+        onTop(x, 'chance', 'treat');
+      }),
+      [1, 2],
+    );
+    expect(s.cash).toEqual([20, 1550, 1500, 1500]);
+    expect(s.phase).toBe('debt');
+    // One mortgage pays both.
+    const paid = play(s, 0, { type: 'mortgage', at: 5 });
+    expect(paid.cash).toEqual([20, 1550, 1550, 1550]);
+    expect([paid.phase, paid.debts]).toEqual(['end', []]);
+  });
+
+  it('is bankruptcy when the money is not enough for everybody', () => {
+    const s = boardRentRoll(
+      having(start(4), (x) => {
+        x.pos[0] = 4;
+        x.cash[0] = 70;
+        onTop(x, 'chance', 'treat');
+      }),
+      [1, 2],
+    );
+    expect(s.cash).toEqual([0, 1550, 1520, 1500]);
+    expect(s.alive).toEqual([false, true, true, true]);
+    expect(s.turn).toBe(1);
+  });
+});
+
+it('builds only where the player has just stopped, if chosen', () => {
+  const s = having(start(2, { building: 'landing' }), (x) => own(x, 0, 1, 3));
+  expect(error(s, 0, { type: 'build', at: 3 })).toContain('fermato');
+  let after = boardRentRoll(s, [1, 2]);
+  expect(error(after, 0, { type: 'build', at: 1 })).toContain('fermato');
+  // No need to build evenly: the other squares can't be chosen.
+  after = play(play(after, 0, { type: 'build', at: 3 }), 0, { type: 'build', at: 3 });
+  expect(after.level[3]).toBe(2);
+  // Still there at the next turn, but without having stopped again.
+  after = play(boardRentRoll(play(after, 0, { type: 'end' }), [4, 6]), 1, { type: 'end' });
+  expect([after.turn, error(after, 0, { type: 'build', at: 3 })]).toEqual([
+    0,
+    'Puoi costruire solo dove ti sei appena fermato',
+  ]);
+});
+
+it('tells what a card gives to each player', () => {
+  const s = having(start(3), (x) => {
+    x.pos[0] = 5;
+    onTop(x, 'chance', 'treat');
+  });
+  expect(boardRentRoll(s, [1, 1]).log.find((l) => l.event.kind === 'card')!.event).toMatchObject({
+    gains: [-100, 50, 50],
+  });
+});

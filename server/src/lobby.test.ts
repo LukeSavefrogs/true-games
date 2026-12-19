@@ -259,6 +259,31 @@ describe('games', () => {
     expect(room.view('host').gone).toEqual([]);
   });
 
+  it.each(['boardrent', 'habanero'])('goes on when a player already out of %s leaves', (gameId) => {
+    const { lobby, hooks } = setup();
+    const room = created(lobby, gameId);
+    join(lobby, room, 'b');
+    join(lobby, room, 'c');
+    join(lobby, room, 'd');
+    lobby.start('host');
+    const state = room.state as { players: string[]; alive: boolean[] };
+    state.alive[state.players.indexOf('c')] = false;
+    state.alive[state.players.indexOf('host')] = false;
+    lobby.leave('c');
+    expect(room.status).toBe('playing');
+    expect(room.view('b').gone).toEqual([expect.objectContaining({ id: 'c', name: 'c' })]);
+    // The room is full until the end, but whoever left is free to play elsewhere.
+    expect(join(lobby, room, 'c').ok).toBe(false);
+    expect(lobby.create('c', 's-c', 'c', null, 'tris').ok).toBe(true);
+    // The host can leave too: somebody else becomes the host.
+    lobby.leave('host');
+    expect([room.status, room.hostId]).toEqual(['playing', 'b']);
+    expect(hooks.finished).not.toHaveBeenCalled();
+    // Who is still playing interrupts the game, as always.
+    lobby.leave('b');
+    expect([room.status, room.state, room.gone]).toEqual(['lobby', null, []]);
+  });
+
   it('pauses the game clock while nobody moves (anti-AFK)', () => {
     const { lobby, hooks } = setup();
     const room = created(lobby);

@@ -779,6 +779,8 @@ export const habanero: TurnBasedGame<HabaneroState, HabaneroMove> = {
 
   participants: (s) => s.players,
 
+  isOut: (s, player) => s.alive[s.players.indexOf(player)] === false,
+
   playerView: (s, viewer) => habaneroView(s, viewer),
 
   deadline: (s) => (s.phase === 'over' ? null : s.deadline),

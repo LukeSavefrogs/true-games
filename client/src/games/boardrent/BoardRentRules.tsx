@@ -1,0 +1,93 @@
+import { ph, t } from '@lingui/core/macro';
+import { Trans } from '@lingui/react/macro';
+import {
+  BOARD_RENT_BID_MS,
+  BOARD_RENT_CASH,
+  BOARD_RENT_JAIL_FEE,
+  BOARD_RENT_JAIL_TRIES,
+  BOARD_RENT_MAX_SKIPS,
+  BOARD_RENT_MAX_TRADES,
+  BOARD_RENT_SALARY,
+  BOARD_RENT_STATION_RENT,
+  BOARD_RENT_UTILITY_RENT,
+} from '@veroplay/shared';
+import { RulesSections } from '../../components/RulesLayout';
+import { money } from './BoardRentBoard';
+
+export function BoardRentRules() {
+  const fee = money(BOARD_RENT_JAIL_FEE);
+  const tries = BOARD_RENT_JAIL_TRIES;
+  const salary = money(BOARD_RENT_SALARY);
+  const seconds = BOARD_RENT_BID_MS / 1000;
+  const stations = BOARD_RENT_STATION_RENT.map(money).join(', ');
+  const [one, two] = BOARD_RENT_UTILITY_RENT;
+  const trades = BOARD_RENT_MAX_TRADES;
+  const skips = BOARD_RENT_MAX_SKIPS;
+  return (
+    <RulesSections
+      goal={
+        <p>{t`Comprare proprietà, costruirci sopra e far pagare l'affitto agli altri, fino a restare l'unico in gioco.`}</p>
+      }
+      play={
+        <>
+          <p>
+            {t`Si gioca da 2 a 6, ognuno parte con ${ph({ cash: money(BOARD_RENT_CASH) })}. A turno lanci i due dadi e muovi la pedina. Ogni volta che passi dal Via! ritiri ${salary}.`}
+          </p>
+          <ul>
+            <li>
+              <Trans>
+                <b>Doppio</b>: tiri ancora, ma al terzo doppio di fila vai in prigione.
+              </Trans>
+            </li>
+            <li>
+              <Trans>
+                <b>Proprietà libera</b>: la compri al suo prezzo, oppure va all'asta tra tutti. Ogni offerta fa
+                ripartire {seconds} secondi per rilanciare.
+              </Trans>
+            </li>
+            <li>
+              <Trans>
+                <b>Proprietà di un altro</b>: paghi l'affitto solo se ti ci fermi sopra, e mai se è ipotecata.
+              </Trans>
+            </li>
+            <li>
+              <Trans>
+                <b>Stazioni</b>: l'affitto cresce con quante ne ha il proprietario ({stations}).
+              </Trans>
+            </li>
+            <li>
+              <Trans>
+                <b>Società</b>: l'affitto è {one} volte i dadi, {two} volte se il proprietario le ha entrambe.
+              </Trans>
+            </li>
+            <li>
+              <Trans>
+                <b>Imprevisti e Probabilità</b>: peschi una carta e fai quello che dice.
+              </Trans>
+            </li>
+            <li>
+              <Trans>
+                <b>Prigione</b>: esci con un doppio, pagando {fee} o con la carta. Al tentativo numero {tries} senza
+                doppio paghi e ti muovi. Chi ci passa sopra è solo in transito. Finché sei dentro non incassi affitti:
+                le tue proprietà hanno le sbarre.
+              </Trans>
+            </li>
+          </ul>
+          <h4>{t`Costruire`}</h4>
+          <p>
+            {t`Con tutte le proprietà di un colore l'affitto dei terreni raddoppia e puoi costruire: fino a 4 case, poi l'albergo, sempre in modo uniforme nel gruppo. Alla banca le rivendi a metà prezzo. Se nelle opzioni avete scelto di costruire solo dove ci si ferma, conta la casella del tuo ultimo lancio e non serve essere uniformi. Tocca una casella per vedere il contratto con tutti gli affitti.`}
+          </p>
+          <h4>{t`Scambi`}</h4>
+          <p>
+            {t`Nel tuo turno puoi proporre fino a ${trades} scambi di soldi, proprietà e uscite gratis di prigione. Chi ne riceve uno può accettare, rifiutare o rilanciare cambiando soldi e proprietà. I gruppi con delle case non si scambiano.`}
+          </p>
+          <h4>{t`Ipoteche e debiti`}</h4>
+          <p>
+            {t`Un'ipoteca ti dà metà del prezzo, se sul gruppo non ci sono case. Per toglierla paghi il 10% in più. Se non riesci a pagare un debito nemmeno vendendo e ipotecando tutto vai in bancarotta: quello che hai passa a chi dovevi pagare, oppure torna libero, come avete scelto nelle opzioni. Con un limite di tempo, va in bancarotta anche chi salta ${skips} turni di fila.`}
+          </p>
+        </>
+      }
+      win={<p>{t`Vince l'ultimo giocatore che non è andato in bancarotta.`}</p>}
+    />
+  );
+}

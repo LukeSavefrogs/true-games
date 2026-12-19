@@ -806,11 +806,13 @@ export class Lobby {
     if (!p) return;
     clearTimeout(p.timer);
     room.players = room.players.filter((x) => x !== p);
+    // Who is already out of the game (e.g. bankrupt) doesn't stop the others.
+    const out = room.status === 'playing' && !!room.game.isOut?.(room.state, id);
     // The others stay on the result, with their name on the table; whoever
     // asked for the rematch asked to play with them.
     room.rematch.clear();
     // Only who played the game: someone who joined after it and left again isn't listed.
-    if (room.status === 'finished' && !room.marathon && room.game.participants(room.state).includes(id)) {
+    if ((room.status === 'finished' || out) && !room.marathon && room.game.participants(room.state).includes(id)) {
       room.gone.push({ id, name: p.name, avatar: p.avatar, title: p.title, frame: p.frame });
     }
     room.partners = room.partners.filter((pair) => !pair.includes(id));
@@ -824,7 +826,7 @@ export class Lobby {
       return;
     }
     if (room.hostId === id) room.hostId = room.players[0].id;
-    if (room.status === 'playing') this.interrupt(room);
+    if (room.status === 'playing' && !out) this.interrupt(room);
     if (room.marathon) {
       // A marathon is between two players: whoever joins starts a new one.
       room.resetMarathon();

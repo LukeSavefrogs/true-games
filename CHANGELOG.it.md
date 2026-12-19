@@ -8,9 +8,17 @@ Il formato si basa su [Keep a Changelog](https://keepachangelog.com/it-IT/1.1.0/
 
 ## [Unreleased]
 
+### Aggiunto
+
+- **Board Rent** _(nuovo gioco)_: compra proprietà, costruisci case e alberghi e fai pagare l'affitto per mandare gli altri in bancarotta. Da 2 a 6 giocatori, online o contro la CPU, con aste, scambi e ipoteche. Tocca una proprietà per vedere il suo contratto.
+
 ### Modificato
 
 - **Acchiappa la talpa** e **Gioco del 15**: nuove copertine nel catalogo dei giochi.
+
+### Corretto
+
+- **Habanero**: online, chi è già stato eliminato può uscire dalla stanza, o perdere la connessione, senza fermare la partita degli altri.
 
 ## [0.11.0] - 2026-12-18
 

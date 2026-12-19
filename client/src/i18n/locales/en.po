@@ -704,6 +704,7 @@ msgstr "Watercolor"
 #. js-lingui-explicit-id
 #: ../shared/src/games/airhockey.ts
 #: ../shared/src/games/battleship.ts
+#: ../shared/src/games/boardrent.ts
 #: ../shared/src/games/briscola.ts
 #: ../shared/src/games/burraco.ts
 #: ../shared/src/games/chess.ts
@@ -745,6 +746,7 @@ msgstr "You're not in this game"
 #. js-lingui-explicit-id
 #: ../shared/src/games/airhockey.ts
 #: ../shared/src/games/battleship.ts
+#: ../shared/src/games/boardrent.ts
 #: ../shared/src/games/briscola.ts
 #: ../shared/src/games/burraco.ts
 #: ../shared/src/games/chess.ts
@@ -802,6 +804,7 @@ msgstr "Map"
 
 #. js-lingui-explicit-id
 #: ../shared/src/games/battleship.ts
+#: ../shared/src/games/boardrent.ts
 #: ../shared/src/games/chess.ts
 #: ../shared/src/games/dama.ts
 #: ../shared/src/games/domino.ts
@@ -817,6 +820,7 @@ msgstr "Time"
 
 #. js-lingui-explicit-id
 #: ../shared/src/games/battleship.ts
+#: ../shared/src/games/boardrent.ts
 #: ../shared/src/games/burraco.ts
 #: ../shared/src/games/dama.ts
 #: ../shared/src/games/domino.ts
@@ -877,6 +881,7 @@ msgstr "Invalid ship placement"
 
 #. js-lingui-explicit-id
 #: ../shared/src/games/battleship.ts
+#: ../shared/src/games/boardrent.ts
 #: ../shared/src/games/briscola.ts
 #: ../shared/src/games/burraco.ts
 #: ../shared/src/games/chess.ts
@@ -906,6 +911,369 @@ msgstr "You can't fire on land"
 #: ../shared/src/games/battleship.ts
 msgid "Hai già sparato qui"
 msgstr "You have already fired here"
+
+#. js-lingui-explicit-id
+#: ../shared/src/games/boardrent-board.ts
+msgid "Imprevisti"
+msgstr "Chance"
+
+#. js-lingui-explicit-id
+#: ../shared/src/games/boardrent-board.ts
+msgid "Probabilità"
+msgstr "Chest"
+
+#. js-lingui-explicit-id
+#: ../shared/src/games/boardrent-board.ts
+msgid "Via!"
+msgstr "Go!"
+
+#. js-lingui-explicit-id
+#: ../shared/src/games/boardrent-board.ts
+msgid "Tassa base"
+msgstr "Basic tax"
+
+#. js-lingui-explicit-id
+#: ../shared/src/games/boardrent-board.ts
+msgid "Stazione Nord"
+msgstr "North Station"
+
+#. js-lingui-explicit-id
+#: ../shared/src/games/boardrent-board.ts
+msgid "Prigione / Solo in transito"
+msgstr "Prison / Just passing by"
+
+#. js-lingui-explicit-id
+#: ../shared/src/games/boardrent-board.ts
+msgid "Società Elettrica"
+msgstr "Electric Company"
+
+#. js-lingui-explicit-id
+#: ../shared/src/games/boardrent-board.ts
+msgid "Stazione Sud"
+msgstr "South Station"
+
+#. js-lingui-explicit-id
+#: ../shared/src/games/boardrent-board.ts
+msgid "Parcheggio gratuito"
+msgstr "Free parking"
+
+#. js-lingui-explicit-id
+#: ../shared/src/games/boardrent-board.ts
+msgid "Stazione Est"
+msgstr "East Station"
+
+#. js-lingui-explicit-id
+#: ../shared/src/games/boardrent-board.ts
+msgid "Società Acquedotto"
+msgstr "Water Company"
+
+#. js-lingui-explicit-id
+#: ../shared/src/games/boardrent-board.ts
+msgid "Vai in prigione"
+msgstr "Go to prison"
+
+#. js-lingui-explicit-id
+#: ../shared/src/games/boardrent-board.ts
+msgid "Stazione Ovest"
+msgstr "West Station"
+
+#. js-lingui-explicit-id
+#: ../shared/src/games/boardrent-board.ts
+msgid "Tassa di lusso"
+msgstr "Luxury tax"
+
+#. js-lingui-explicit-id
+#: ../shared/src/games/boardrent-board.ts
+msgid "Avanza fino al Via! e ritira $200."
+msgstr "Move on to Go! and collect $200."
+
+#. js-lingui-explicit-id
+#: ../shared/src/games/boardrent-board.ts
+msgid "Vai in prigione, senza passare dal Via!"
+msgstr "Go to prison, without passing Go!"
+
+#. js-lingui-explicit-id
+#: ../shared/src/games/boardrent-board.ts
+msgid "Uscita gratis di prigione: conservala o scambiala."
+msgstr "Get out of prison free: keep it or trade it."
+
+#. js-lingui-explicit-id
+#: ../shared/src/games/boardrent-board.ts
+msgid "Avanza fino a Corso Roma."
+msgstr "Move on to Corso Roma."
+
+#. js-lingui-explicit-id
+#: ../shared/src/games/boardrent-board.ts
+msgid "Avanza fino a Piazza della Vittoria."
+msgstr "Move on to Piazza della Vittoria."
+
+#. js-lingui-explicit-id
+#: ../shared/src/games/boardrent-board.ts
+msgid "Avanza fino alla prossima stazione: se è di un altro, paghi il doppio dell'affitto."
+msgstr "Move on to the next station: if it's someone else's, you pay double rent."
+
+#. js-lingui-explicit-id
+#: ../shared/src/games/boardrent-board.ts
+msgid "Fai 3 passi indietro."
+msgstr "Go back 3 squares."
+
+#. js-lingui-explicit-id
+#: ../shared/src/games/boardrent-board.ts
+msgid "Multa per eccesso di velocità: paga $15."
+msgstr "Speeding fine: pay $15."
+
+#. js-lingui-explicit-id
+#: ../shared/src/games/boardrent-board.ts
+msgid "Dividendi della banca: ricevi $50."
+msgstr "Bank dividends: receive $50."
+
+#. js-lingui-explicit-id
+#: ../shared/src/games/boardrent-board.ts
+msgid "Lavori di ristrutturazione: paga $25 per ogni casa e $100 per ogni albergo."
+msgstr "Renovation work: pay $25 for each house and $100 for each hotel."
+
+#. js-lingui-explicit-id
+#: ../shared/src/games/boardrent-board.ts
+msgid "Ti eleggono presidente del turno: paga $50 a ogni giocatore."
+msgstr "You are elected chair of the round: pay each player $50."
+
+#. js-lingui-explicit-id
+#: ../shared/src/games/boardrent-board.ts
+msgid "Prestito in scadenza: ricevi $150."
+msgstr "A loan is paid back to you: receive $150."
+
+#. js-lingui-explicit-id
+#: ../shared/src/games/boardrent-board.ts
+msgid "Errore della banca a tuo favore: ricevi $200."
+msgstr "Bank error in your favor: receive $200."
+
+#. js-lingui-explicit-id
+#: ../shared/src/games/boardrent-board.ts
+msgid "Visita medica: paga $50."
+msgstr "Medical visit: pay $50."
+
+#. js-lingui-explicit-id
+#: ../shared/src/games/boardrent-board.ts
+msgid "Vendita di azioni: ricevi $50."
+msgstr "Sale of shares: receive $50."
+
+#. js-lingui-explicit-id
+#: ../shared/src/games/boardrent-board.ts
+msgid "È il tuo compleanno: ricevi $10 da ogni giocatore."
+msgstr "It's your birthday: receive $10 from each player."
+
+#. js-lingui-explicit-id
+#: ../shared/src/games/boardrent-board.ts
+msgid "Rimborso fiscale: ricevi $20."
+msgstr "Tax refund: receive $20."
+
+#. js-lingui-explicit-id
+#: ../shared/src/games/boardrent-board.ts
+msgid "Retta scolastica: paga $50."
+msgstr "School fees: pay $50."
+
+#. js-lingui-explicit-id
+#: ../shared/src/games/boardrent-board.ts
+msgid "Eredità inaspettata: ricevi $100."
+msgstr "Unexpected inheritance: receive $100."
+
+#. js-lingui-explicit-id
+#: ../shared/src/games/boardrent-board.ts
+msgid "Secondo posto al concorso di design: ricevi $10."
+msgstr "Second place in the design contest: receive $10."
+
+#. js-lingui-explicit-id
+#: ../shared/src/games/boardrent-board.ts
+msgid "Manutenzione stradale: paga $40 per ogni casa e $115 per ogni albergo."
+msgstr "Road maintenance: pay $40 for each house and $115 for each hotel."
+
+#. js-lingui-explicit-id
+#: ../shared/src/games/boardrent.ts
+#: ../shared/src/games/dama.ts
+msgid "A tempo: 60 secondi per mossa"
+msgstr "Timed: 60 seconds per move"
+
+#. js-lingui-explicit-id
+#: ../shared/src/games/boardrent.ts
+#: ../shared/src/games/dama.ts
+#: ../shared/src/games/domino.ts
+#: ../shared/src/games/forza4.ts
+msgid "A tempo: 30 secondi per mossa"
+msgstr "Timed: 30 seconds per move"
+
+#. js-lingui-explicit-id
+#: ../shared/src/games/boardrent.ts
+msgid "Chi fallisce per un altro giocatore"
+msgstr "Going bankrupt because of another player"
+
+#. js-lingui-explicit-id
+#: ../shared/src/games/boardrent.ts
+msgid "Lascia tutto a chi doveva pagare"
+msgstr "Leaves everything to whoever was owed"
+
+#. js-lingui-explicit-id
+#: ../shared/src/games/boardrent.ts
+msgid "Le sue proprietà tornano libere"
+msgstr "Their properties are free again"
+
+#. js-lingui-explicit-id
+#: ../shared/src/games/boardrent.ts
+msgid "Dove si costruisce"
+msgstr "Where you can build"
+
+#. js-lingui-explicit-id
+#: ../shared/src/games/boardrent.ts
+msgid "Su tutte le proprie proprietà"
+msgstr "On all your properties"
+
+#. js-lingui-explicit-id
+#: ../shared/src/games/boardrent.ts
+msgid "Solo dove ci si ferma"
+msgstr "Only where you stop"
+
+#. js-lingui-explicit-id
+#: ../shared/src/games/boardrent.ts
+msgid "Non puoi farlo adesso"
+msgstr "You can't do that now"
+
+#. js-lingui-explicit-id
+#: ../shared/src/games/boardrent.ts
+msgid "Non è una tua proprietà"
+msgstr "It's not your property"
+
+#. js-lingui-explicit-id
+#: ../shared/src/games/boardrent.ts
+msgid "È già ipotecata"
+msgstr "It's already mortgaged"
+
+#. js-lingui-explicit-id
+#: ../shared/src/games/boardrent.ts
+msgid "Prima vendi le case del gruppo"
+msgstr "Sell the houses of the group first"
+
+#. js-lingui-explicit-id
+#: ../shared/src/games/boardrent.ts
+msgid "Non è ipotecata"
+msgstr "It's not mortgaged"
+
+#. js-lingui-explicit-id
+#: ../shared/src/games/boardrent.ts
+msgid "Non hai abbastanza soldi"
+msgstr "You don't have enough money"
+
+#. js-lingui-explicit-id
+#: ../shared/src/games/boardrent.ts
+msgid "Qui non si può costruire"
+msgstr "You can't build here"
+
+#. js-lingui-explicit-id
+#: ../shared/src/games/boardrent.ts
+msgid "Non ci sono case da vendere"
+msgstr "There are no houses to sell"
+
+#. js-lingui-explicit-id
+#: ../shared/src/games/boardrent.ts
+msgid "Vendi in modo uniforme nel gruppo"
+msgstr "Sell evenly across the group"
+
+#. js-lingui-explicit-id
+#: ../shared/src/games/boardrent.ts
+msgid "Ti serve il gruppo completo"
+msgstr "You need the whole group"
+
+#. js-lingui-explicit-id
+#: ../shared/src/games/boardrent.ts
+msgid "Una proprietà del gruppo è ipotecata"
+msgstr "A property of the group is mortgaged"
+
+#. js-lingui-explicit-id
+#: ../shared/src/games/boardrent.ts
+msgid "C'è già un albergo"
+msgstr "There's already a hotel"
+
+#. js-lingui-explicit-id
+#: ../shared/src/games/boardrent.ts
+msgid "Puoi costruire solo dove ti sei appena fermato"
+msgstr "You can only build where you have just stopped"
+
+#. js-lingui-explicit-id
+#: ../shared/src/games/boardrent.ts
+msgid "Costruisci in modo uniforme nel gruppo"
+msgstr "Build evenly across the group"
+
+#. js-lingui-explicit-id
+#: ../shared/src/games/boardrent.ts
+msgid "Scegli un altro giocatore"
+msgstr "Choose another player"
+
+#. js-lingui-explicit-id
+#: ../shared/src/games/boardrent.ts
+msgid "Non ci sono abbastanza soldi per lo scambio"
+msgstr "There isn't enough money for the trade"
+
+#. js-lingui-explicit-id
+#: ../shared/src/games/boardrent.ts
+msgid "Scambio non valido"
+msgstr "Invalid trade"
+
+#. js-lingui-explicit-id
+#: ../shared/src/games/boardrent.ts
+msgid "Ognuno deve dare qualcosa"
+msgstr "Each side must give something"
+
+#. js-lingui-explicit-id
+#: ../shared/src/games/boardrent.ts
+#: ../shared/src/games/habanero.ts
+#: ../shared/src/games/kaboo.ts
+#: ../shared/src/games/scartino.ts
+msgid "Non partecipi a questa partita"
+msgstr "You're not playing in this game"
+
+#. js-lingui-explicit-id
+#: ../shared/src/games/boardrent.ts
+#: ../shared/src/games/habanero.ts
+msgid "Sei fuori dalla partita"
+msgstr "You're out of the game"
+
+#. js-lingui-explicit-id
+#: ../shared/src/games/boardrent.ts
+msgid "Aspetta la risposta allo scambio"
+msgstr "Wait for the answer to the trade"
+
+#. js-lingui-explicit-id
+#: ../shared/src/games/boardrent.ts
+msgid "La proposta non c'è più"
+msgstr "The offer is no longer there"
+
+#. js-lingui-explicit-id
+#: ../shared/src/games/boardrent.ts
+msgid "Troppi rilanci: puoi solo accettare o rifiutare"
+msgstr "Too many counter-offers: you can only accept or refuse"
+
+#. js-lingui-explicit-id
+#: ../shared/src/games/boardrent.ts
+msgid "Rispondi prima allo scambio"
+msgstr "Answer the trade first"
+
+#. js-lingui-explicit-id
+#: ../shared/src/games/boardrent.ts
+msgid "Sei fuori dall'asta"
+msgstr "You're out of the auction"
+
+#. js-lingui-explicit-id
+#: ../shared/src/games/boardrent.ts
+msgid "L'offerta più alta è già la tua"
+msgstr "The highest bid is already yours"
+
+#. js-lingui-explicit-id
+#: ../shared/src/games/boardrent.ts
+msgid "Offerta troppo bassa"
+msgstr "Bid too low"
+
+#. js-lingui-explicit-id
+#: ../shared/src/games/boardrent.ts
+msgid "Hai già proposto troppi scambi in questo turno"
+msgstr "You've already proposed too many trades this turn"
 
 #. js-lingui-explicit-id
 #: ../shared/src/games/briscola.ts
@@ -1202,18 +1570,6 @@ msgstr "In the classic Italian rules a man can't capture a king."
 
 #. js-lingui-explicit-id
 #: ../shared/src/games/dama.ts
-#: ../shared/src/games/domino.ts
-#: ../shared/src/games/forza4.ts
-msgid "A tempo: 30 secondi per mossa"
-msgstr "Timed: 30 seconds per move"
-
-#. js-lingui-explicit-id
-#: ../shared/src/games/dama.ts
-msgid "A tempo: 60 secondi per mossa"
-msgstr "Timed: 60 seconds per move"
-
-#. js-lingui-explicit-id
-#: ../shared/src/games/dama.ts
 #: ../shared/src/games/forza4.ts
 msgid "A tempo: 5 minuti a testa"
 msgstr "Timed: 5 minutes each"
@@ -1459,18 +1815,6 @@ msgstr "Timed: 20 seconds per move"
 #: ../shared/src/games/habanero.ts
 msgid "A tempo: 40 secondi per mossa"
 msgstr "Timed: 40 seconds per move"
-
-#. js-lingui-explicit-id
-#: ../shared/src/games/habanero.ts
-#: ../shared/src/games/kaboo.ts
-#: ../shared/src/games/scartino.ts
-msgid "Non partecipi a questa partita"
-msgstr "You're not playing in this game"
-
-#. js-lingui-explicit-id
-#: ../shared/src/games/habanero.ts
-msgid "Sei fuori dalla partita"
-msgstr "You're out of the game"
 
 #. js-lingui-explicit-id
 #: ../shared/src/games/habanero.ts
@@ -2681,6 +3025,7 @@ msgstr "It will update by itself when you leave the game."
 #: src/components/RulesButton.tsx
 #: src/components/cards/match.tsx
 #: src/games/2048/Tutorial2048.tsx
+#: src/games/boardrent/BoardRentDialogs.tsx
 #: src/games/burraco/BurracoTable.tsx
 #: src/games/domino/DominoTable.tsx
 #: src/games/fivedice/BoxHelp.tsx
@@ -2844,6 +3189,8 @@ msgid "Filtri"
 msgstr "Filters"
 
 #: src/components/FilterMenu.tsx
+#: src/games/boardrent/BoardRentDialogs.tsx
+#: src/games/boardrent/BoardRentTable.tsx
 #: src/games/domino/DominoLocal.tsx
 #: src/games/farkle/FarkleLocal.tsx
 #: src/games/fivedice/FiveDiceLocal.tsx
@@ -2929,6 +3276,7 @@ msgid "Finisci prima la partita in corso"
 msgstr "Finish the game in progress first"
 
 #: src/components/InviteToasts.tsx
+#: src/games/boardrent/BoardRentTable.tsx
 #: src/games/chess/ChessTable.tsx
 #: src/games/dama/DamaTable.tsx
 #: src/pages/FriendsPage.tsx
@@ -2936,6 +3284,7 @@ msgid "Accetta"
 msgstr "Accept"
 
 #: src/components/InviteToasts.tsx
+#: src/games/boardrent/BoardRentTable.tsx
 #: src/games/chess/ChessTable.tsx
 #: src/games/dama/DamaTable.tsx
 #: src/pages/FriendsPage.tsx
@@ -3073,12 +3422,14 @@ msgstr "What's your name?"
 
 #: src/components/NameForm.tsx
 #: src/components/cards/match.tsx
+#: src/games/boardrent/BoardRentNotice.tsx
 #: src/games/domino/DominoTable.tsx
 #: src/games/scopa/ScopaTable.tsx
 msgid "Continua"
 msgstr "Continue"
 
 #: src/components/OutcomeTitle.tsx
+#: src/games/boardrent/BoardRentTable.tsx
 #: src/games/briscola/BriscolaTable.tsx
 #: src/games/habanero/HabaneroTable.tsx
 #: src/games/kaboo/KabooTable.tsx
@@ -3225,6 +3576,8 @@ msgstr "Once everyone asks for a rematch, you go back to the room to choose the 
 #: src/games/airhockey/AirHockeyLocal.tsx
 #: src/games/airhockey/AirHockeyTable.tsx
 #: src/games/battleship/BattleshipLocal.tsx
+#: src/games/boardrent/BoardRentLocal.tsx
+#: src/games/boardrent/BoardRentTable.tsx
 #: src/games/briscola/BriscolaLocal.tsx
 #: src/games/briscola/BriscolaTable.tsx
 #: src/games/burraco/BurracoLocal.tsx
@@ -3433,6 +3786,7 @@ msgid "Tema: notte"
 msgstr "Theme: dark"
 
 #: src/components/TurnBanner.tsx
+#: src/games/boardrent/BoardRentTable.tsx
 #: src/games/briscola/BriscolaTable.tsx
 #: src/games/burraco/BurracoTable.tsx
 #: src/games/chess/ChessTable.tsx
@@ -4000,6 +4354,7 @@ msgstr "Play"
 
 #: src/games/airhockey/AirHockeyLocal.tsx
 #: src/games/battleship/BattleshipLocal.tsx
+#: src/games/boardrent/BoardRentLocal.tsx
 #: src/games/burraco/BurracoLocal.tsx
 #: src/games/chess/ChessLocal.tsx
 #: src/games/dama/DamaLocal.tsx
@@ -4058,6 +4413,7 @@ msgid "Inizia"
 msgstr "Start"
 
 #: src/games/airhockey/AirHockeyLocal.tsx
+#: src/games/boardrent/BoardRentLocal.tsx
 #: src/games/burraco/BurracoLocal.tsx
 #: src/games/habanero/HabaneroLocal.tsx
 #: src/games/hangman/HangmanLocal.tsx
@@ -4067,6 +4423,7 @@ msgid "Vinte:"
 msgstr "Won:"
 
 #: src/games/airhockey/AirHockeyLocal.tsx
+#: src/games/boardrent/BoardRentLocal.tsx
 #: src/games/burraco/BurracoLocal.tsx
 #: src/games/habanero/HabaneroLocal.tsx
 #: src/games/hangman/HangmanLocal.tsx
@@ -4077,6 +4434,7 @@ msgstr "Lost:"
 
 #: src/games/airhockey/AirHockeyLocal.tsx
 #: src/games/battleship/BattleshipLocal.tsx
+#: src/games/boardrent/BoardRentLocal.tsx
 #: src/games/burraco/BurracoLocal.tsx
 #: src/games/chess/ChessLocal.tsx
 #: src/games/dama/DamaLocal.tsx
@@ -4093,6 +4451,7 @@ msgstr "Change options"
 
 #: src/games/airhockey/AirHockeyLocal.tsx
 #: src/games/battleship/BattleshipLocal.tsx
+#: src/games/boardrent/BoardRentLocal.tsx
 #: src/games/burraco/BurracoLocal.tsx
 #: src/games/chess/ChessLocal.tsx
 #: src/games/dama/DamaLocal.tsx
@@ -4259,6 +4618,7 @@ msgid "Online la vittoria fa guadagnare punti in classifica; le partite contro i
 msgstr "Online, winning earns leaderboard points; games against the computer are just practice."
 
 #: src/games/battleship/BattleshipTable.tsx
+#: src/games/boardrent/BoardRentTable.tsx
 #: src/games/chess/ChessTable.tsx
 #: src/games/dama/DamaTable.tsx
 #: src/games/farkle/FarkleTable.tsx
@@ -4717,15 +5077,217 @@ msgstr "Moving the piece down by hand gives 1 point per row, dropping it at once
 msgid "Il punteggio più alto resta salvato come <0>record</0>, uno per ogni difficoltà. Nella pagina Classifica, sotto Record, puoi confrontarlo con quello degli altri giocatori. Le partite non danno punti in classifica, ma fanno avanzare le missioni in singolo del profilo, che danno punti extra."
 msgstr "Your highest score is saved as your <0>record</0>, one for each difficulty. On the Leaderboard page, under Record, you can compare it with other players'. Games give no leaderboard points, but they advance the single-player missions of your profile, which give bonus points."
 
-#: src/games/briscola/BriscolaLocal.tsx
-#: src/games/ludo/LudoLocal.tsx
-#: src/games/oca/OcaLocal.tsx
-#: src/games/rubamazzo/RubamazzoLocal.tsx
-#: src/games/scartino/ScartinoLocal.tsx
-#: src/games/scopa/ScopaLocal.tsx
-msgid "Quanti giocatori?"
-msgstr "How many players?"
+#: src/games/boardrent/BoardRentBoard.tsx
+msgid "proprietario: {name}"
+msgstr "owner: {name}"
 
+#: src/games/boardrent/BoardRentBoard.tsx
+msgid "ipotecata"
+msgstr "mortgaged"
+
+#: src/games/boardrent/BoardRentBoard.tsx
+msgid "proprietario in prigione: niente affitto"
+msgstr "owner in prison: no rent"
+
+#: src/games/boardrent/BoardRentBoard.tsx
+#: src/games/boardrent/log.ts
+msgid "albergo"
+msgstr "hotel"
+
+#: src/games/boardrent/BoardRentBoard.tsx
+msgid "case: {n}"
+msgstr "houses: {n}"
+
+#: src/games/boardrent/BoardRentDialogs.tsx
+msgid "Togli ipoteca (-{amount})"
+msgstr "Redeem (-{amount})"
+
+#: src/games/boardrent/BoardRentDialogs.tsx
+msgid "Ipoteca (+{amount})"
+msgstr "Mortgage (+{amount})"
+
+#: src/games/boardrent/BoardRentDialogs.tsx
+msgid "Costruisci (-{amount})"
+msgstr "Build (-{amount})"
+
+#: src/games/boardrent/BoardRentDialogs.tsx
+msgid "Vendi (+{amount})"
+msgstr "Sell (+{amount})"
+
+#: src/games/boardrent/BoardRentDialogs.tsx
+msgid "Contratto"
+msgstr "Contract"
+
+#: src/games/boardrent/BoardRentDialogs.tsx
+#: src/games/boardrent/BoardRentTable.tsx
+msgid "Prezzo: {price}"
+msgstr "Price: {price}"
+
+#: src/games/boardrent/BoardRentDialogs.tsx
+msgid "Rendita solo terreno"
+msgstr "Rent, land only"
+
+#: src/games/boardrent/BoardRentDialogs.tsx
+msgid "Con gruppo completo"
+msgstr "With the whole group"
+
+#: src/games/boardrent/BoardRentDialogs.tsx
+msgid "{n, plural, one {Con # casa} other {Con # case}}"
+msgstr "{n, plural, one {With # house} other {With # houses}}"
+
+#: src/games/boardrent/BoardRentDialogs.tsx
+msgid "Con albergo"
+msgstr "With a hotel"
+
+#. placeholder {0}: i + 1
+#: src/games/boardrent/BoardRentDialogs.tsx
+msgid "{0, plural, one {Con # stazione} other {Con # stazioni}}"
+msgstr "{0, plural, one {With # station} other {With # stations}}"
+
+#. placeholder {0}: i + 1
+#: src/games/boardrent/BoardRentDialogs.tsx
+msgid "{0, plural, one {Con # società} other {Con # società}}"
+msgstr "{0, plural, one {With # company} other {With # companies}}"
+
+#: src/games/boardrent/BoardRentDialogs.tsx
+msgid "{times}× i dadi"
+msgstr "{times}× the dice"
+
+#: src/games/boardrent/BoardRentDialogs.tsx
+msgid "Costo casa / albergo: {amount} ciascuno"
+msgstr "House / hotel cost: {amount} each"
+
+#: src/games/boardrent/BoardRentDialogs.tsx
+msgid "Valore ipoteca: {amount}"
+msgstr "Mortgage value: {amount}"
+
+#: src/games/boardrent/BoardRentDialogs.tsx
+msgid "Ancora della banca"
+msgstr "Still the bank's"
+
+#: src/games/boardrent/BoardRentDialogs.tsx
+msgid "È tua"
+msgstr "It's yours"
+
+#: src/games/boardrent/BoardRentDialogs.tsx
+msgid "Proprietà di {name}"
+msgstr "Owned by {name}"
+
+#: src/games/boardrent/BoardRentDialogs.tsx
+msgid "ipotecata, non si paga affitto"
+msgstr "mortgaged, no rent is due"
+
+#: src/games/boardrent/BoardRentDialogs.tsx
+msgid "in prigione, non si paga affitto"
+msgstr "in prison, no rent is due"
+
+#: src/games/boardrent/BoardRentDialogs.tsx
+msgid "Non puoi farlo adesso"
+msgstr "You can't do that now"
+
+#: src/games/boardrent/BoardRentDialogs.tsx
+msgid "(ipotecata)"
+msgstr "(mortgaged)"
+
+#: src/games/boardrent/BoardRentDialogs.tsx
+#: src/games/boardrent/BoardRentTable.tsx
+msgid "Proprietà"
+msgstr "Properties"
+
+#: src/games/boardrent/BoardRentDialogs.tsx
+msgid "Nessuna proprietà."
+msgstr "No properties."
+
+#: src/games/boardrent/BoardRentDialogs.tsx
+msgid "Uscite gratis di prigione: {cards}"
+msgstr "Get out of prison free cards: {cards}"
+
+#: src/games/boardrent/BoardRentDialogs.tsx
+#: src/games/boardrent/BoardRentTable.tsx
+msgid "Costruisci"
+msgstr "Build"
+
+#: src/games/boardrent/BoardRentDialogs.tsx
+msgid "Puoi costruire solo sulla proprietà dove ti sei appena fermato, se hai tutto il gruppo. Dopo 4 case viene l'albergo. Vendendo riprendi metà del costo."
+msgstr "You can only build on the property where you have just stopped, if you own the whole group. After 4 houses comes the hotel. Selling gives back half the cost."
+
+#: src/games/boardrent/BoardRentDialogs.tsx
+msgid "Costruisci in modo uniforme: prima una casa su ogni proprietà del gruppo, poi la seconda. Dopo 4 case viene l'albergo. Vendendo riprendi metà del costo."
+msgstr "Build evenly: first one house on each property of the group, then the second. After 4 houses comes the hotel. Selling gives back half the cost."
+
+#: src/games/boardrent/BoardRentDialogs.tsx
+msgid "Per costruire ti servono tutte le proprietà di un colore."
+msgstr "To build you need all the properties of a color."
+
+#: src/games/boardrent/BoardRentDialogs.tsx
+msgid "Ogni casa o albergo: {amount}"
+msgstr "Each house or hotel: {amount}"
+
+#: src/games/boardrent/BoardRentDialogs.tsx
+msgid "Vendi su {name}"
+msgstr "Sell on {name}"
+
+#: src/games/boardrent/BoardRentDialogs.tsx
+msgid "Costruisci su {name}"
+msgstr "Build on {name}"
+
+#: src/games/boardrent/BoardRentDialogs.tsx
+msgid "Hai {amount}"
+msgstr "You have {amount}"
+
+#: src/games/boardrent/BoardRentDialogs.tsx
+msgid "{title}: soldi"
+msgstr "{title}: money"
+
+#: src/games/boardrent/BoardRentDialogs.tsx
+msgid "su {amount}"
+msgstr "of {amount}"
+
+#: src/games/boardrent/BoardRentDialogs.tsx
+msgid "Uscite gratis di prigione"
+msgstr "Get out of prison free cards"
+
+#: src/games/boardrent/BoardRentDialogs.tsx
+msgid "{title}: uscite gratis di prigione"
+msgstr "{title}: get out of prison free cards"
+
+#: src/games/boardrent/BoardRentDialogs.tsx
+msgid "La proposta non c'è più"
+msgstr "The offer is no longer there"
+
+#: src/games/boardrent/BoardRentDialogs.tsx
+msgid "Puoi proporre scambi nel tuo turno"
+msgstr "You can propose trades on your turn"
+
+#: src/games/boardrent/BoardRentDialogs.tsx
+msgid "Rilancia a {name}"
+msgstr "Counter-offer to {name}"
+
+#: src/games/boardrent/BoardRentDialogs.tsx
+msgid "Proponi uno scambio"
+msgstr "Propose a trade"
+
+#: src/games/boardrent/BoardRentDialogs.tsx
+#: src/games/boardrent/BoardRentTable.tsx
+msgid "Dai"
+msgstr "You give"
+
+#: src/games/boardrent/BoardRentDialogs.tsx
+#: src/games/boardrent/BoardRentTable.tsx
+msgid "Ricevi"
+msgstr "You get"
+
+#: src/games/boardrent/BoardRentDialogs.tsx
+#: src/games/boardrent/BoardRentTable.tsx
+msgctxt "trade"
+msgid "Rilancia"
+msgstr "Counter-offer"
+
+#: src/games/boardrent/BoardRentDialogs.tsx
+msgid "Proponi"
+msgstr "Propose"
+
+#: src/games/boardrent/BoardRentLocal.tsx
 #: src/games/briscola/BriscolaLocal.tsx
 #: src/games/habanero/HabaneroLocal.tsx
 #: src/games/kaboo/KabooLocal.tsx
@@ -4734,6 +5296,435 @@ msgstr "How many players?"
 #: src/games/scartino/ScartinoLocal.tsx
 msgid "Quanti avversari?"
 msgstr "How many opponents?"
+
+#: src/games/boardrent/BoardRentLocal.tsx
+#: src/games/domino/DominoLocal.tsx
+#: src/games/farkle/FarkleLocal.tsx
+#: src/games/fivedice/FiveDiceLocal.tsx
+#: src/games/habanero/HabaneroLocal.tsx
+#: src/games/kaboo/KabooLocal.tsx
+msgid "1 contro 1"
+msgstr "1 vs 1"
+
+#: src/games/boardrent/BoardRentLocal.tsx
+msgid "Compra proprietà, completa i gruppi e costruisci: vince l'ultimo che non va in bancarotta."
+msgstr "Buy properties, complete the groups and build: the last one not to go bankrupt wins."
+
+#: src/games/boardrent/BoardRentLocal.tsx
+#: src/games/domino/DominoLocal.tsx
+#: src/games/habanero/HabaneroLocal.tsx
+#: src/games/kaboo/KabooLocal.tsx
+#: src/games/rubamazzo/RubamazzoLocal.tsx
+#: src/games/scartino/ScartinoLocal.tsx
+#: src/games/scopa/ScopaLocal.tsx
+msgid "CPU {n}"
+msgstr "CPU {n}"
+
+#: src/games/boardrent/BoardRentLocal.tsx
+#: src/games/domino/DominoLocal.tsx
+#: src/games/habanero/HabaneroLocal.tsx
+#: src/games/kaboo/KabooLocal.tsx
+#: src/games/rubamazzo/RubamazzoLocal.tsx
+#: src/games/scartino/ScartinoLocal.tsx
+#: src/games/scopa/ScopaLocal.tsx
+msgid "CPU"
+msgstr "CPU"
+
+#: src/games/boardrent/BoardRentNotice.tsx
+msgid "Pagamento"
+msgstr "Payment"
+
+#: src/games/boardrent/BoardRentNotice.tsx
+msgid "Ricevi {amount}"
+msgstr "You get {amount}"
+
+#: src/games/boardrent/BoardRentNotice.tsx
+msgid "Paghi {amount}"
+msgstr "You pay {amount}"
+
+#: src/games/boardrent/BoardRentNotice.tsx
+msgid "Devi pagare"
+msgstr "You have to pay"
+
+#: src/games/boardrent/BoardRentNotice.tsx
+msgid "{payer} ti paga"
+msgstr "{payer} pays you"
+
+#: src/games/boardrent/BoardRentNotice.tsx
+msgid "{payer} paga"
+msgstr "{payer} pays"
+
+#: src/games/boardrent/BoardRentNotice.tsx
+msgid "Affitto di {square}"
+msgstr "Rent for {square}"
+
+#: src/games/boardrent/BoardRentNotice.tsx
+msgid "Uscita di prigione"
+msgstr "Getting out of prison"
+
+#: src/games/boardrent/BoardRentNotice.tsx
+#: src/games/boardrent/BoardRentTable.tsx
+msgid "alla banca"
+msgstr "to the bank"
+
+#: src/games/boardrent/BoardRentNotice.tsx
+#: src/games/boardrent/BoardRentTable.tsx
+msgid "a {name}"
+msgstr "to {name}"
+
+#: src/games/boardrent/BoardRentRules.tsx
+msgid "Comprare proprietà, costruirci sopra e far pagare l'affitto agli altri, fino a restare l'unico in gioco."
+msgstr "Buy properties, build on them and charge the others rent, until you are the only one left in the game."
+
+#: src/games/boardrent/BoardRentRules.tsx
+msgid "Si gioca da 2 a 6, ognuno parte con {cash}. A turno lanci i due dadi e muovi la pedina. Ogni volta che passi dal Via! ritiri {salary}."
+msgstr "For 2 to 6 players, each starting with {cash}. On your turn you roll the two dice and move your pawn. Every time you pass Go! you collect {salary}."
+
+#: src/games/boardrent/BoardRentRules.tsx
+msgid "<0>Doppio</0>: tiri ancora, ma al terzo doppio di fila vai in prigione."
+msgstr "<0>Double</0>: you roll again, but the third double in a row sends you to prison."
+
+#: src/games/boardrent/BoardRentRules.tsx
+msgid "<0>Proprietà libera</0>: la compri al suo prezzo, oppure va all'asta tra tutti. Ogni offerta fa ripartire {seconds} secondi per rilanciare."
+msgstr "<0>Unowned property</0>: you buy it at its price, or it goes to auction among everyone. Each bid restarts {seconds} seconds to raise."
+
+#: src/games/boardrent/BoardRentRules.tsx
+msgid "<0>Proprietà di un altro</0>: paghi l'affitto solo se ti ci fermi sopra, e mai se è ipotecata."
+msgstr "<0>Someone else's property</0>: you pay rent only if you stop on it, and never if it's mortgaged."
+
+#: src/games/boardrent/BoardRentRules.tsx
+msgid "<0>Stazioni</0>: l'affitto cresce con quante ne ha il proprietario ({stations})."
+msgstr "<0>Stations</0>: the rent grows with how many the owner has ({stations})."
+
+#: src/games/boardrent/BoardRentRules.tsx
+msgid "<0>Società</0>: l'affitto è {one} volte i dadi, {two} volte se il proprietario le ha entrambe."
+msgstr "<0>Companies</0>: the rent is {one} times the dice, {two} times if the owner has both."
+
+#: src/games/boardrent/BoardRentRules.tsx
+msgid "<0>Imprevisti e Probabilità</0>: peschi una carta e fai quello che dice."
+msgstr "<0>Chance and Chest</0>: you draw a card and do what it says."
+
+#: src/games/boardrent/BoardRentRules.tsx
+msgid "<0>Prigione</0>: esci con un doppio, pagando {fee} o con la carta. Al tentativo numero {tries} senza doppio paghi e ti muovi. Chi ci passa sopra è solo in transito. Finché sei dentro non incassi affitti: le tue proprietà hanno le sbarre."
+msgstr "<0>Prison</0>: you leave with a double, by paying {fee} or with the card. At try number {tries} without a double you pay and move. Who passes over it is just passing by. While you are inside you collect no rent: your properties have bars."
+
+#: src/games/boardrent/BoardRentRules.tsx
+msgid "Costruire"
+msgstr "Building"
+
+#: src/games/boardrent/BoardRentRules.tsx
+msgid "Con tutte le proprietà di un colore l'affitto dei terreni raddoppia e puoi costruire: fino a 4 case, poi l'albergo, sempre in modo uniforme nel gruppo. Alla banca le rivendi a metà prezzo. Se nelle opzioni avete scelto di costruire solo dove ci si ferma, conta la casella del tuo ultimo lancio e non serve essere uniformi. Tocca una casella per vedere il contratto con tutti gli affitti."
+msgstr "With all the properties of a colour the rent of bare land doubles and you can build: up to 4 houses, then the hotel, always evenly in the group. The bank buys them back at half price. If you chose in the options to build only where you stop, the square of your last roll counts and you don't need to build evenly. Tap a square to see the contract with all the rents."
+
+#: src/games/boardrent/BoardRentRules.tsx
+#: src/games/boardrent/BoardRentTable.tsx
+msgid "Scambi"
+msgstr "Trades"
+
+#: src/games/boardrent/BoardRentRules.tsx
+msgid "Nel tuo turno puoi proporre fino a {trades} scambi di soldi, proprietà e uscite gratis di prigione. Chi ne riceve uno può accettare, rifiutare o rilanciare cambiando soldi e proprietà. I gruppi con delle case non si scambiano."
+msgstr "In your turn you can propose up to {trades} trades of money, properties and free exits from prison. Who gets one can accept, refuse or make a counter-offer with different money and properties. Groups with houses can't be traded."
+
+#: src/games/boardrent/BoardRentRules.tsx
+msgid "Ipoteche e debiti"
+msgstr "Mortgages and debts"
+
+#: src/games/boardrent/BoardRentRules.tsx
+msgid "Un'ipoteca ti dà metà del prezzo, se sul gruppo non ci sono case. Per toglierla paghi il 10% in più. Se non riesci a pagare un debito nemmeno vendendo e ipotecando tutto vai in bancarotta: quello che hai passa a chi dovevi pagare, oppure torna libero, come avete scelto nelle opzioni. Con un limite di tempo, va in bancarotta anche chi salta {skips} turni di fila."
+msgstr "A mortgage gives you half the price, if there are no houses on the group. To redeem it you pay 10% more. If you can't pay a debt even by selling and mortgaging everything you go bankrupt: what you have goes to whoever you owed, or is free again, as chosen in the options. With a time limit, whoever skips {skips} turns in a row goes bankrupt too."
+
+#: src/games/boardrent/BoardRentRules.tsx
+msgid "Vince l'ultimo giocatore che non è andato in bancarotta."
+msgstr "The last player who hasn't gone bankrupt wins."
+
+#: src/games/boardrent/BoardRentTable.tsx
+msgid "Fuori"
+msgstr "Out"
+
+#: src/games/boardrent/BoardRentTable.tsx
+msgid "In prigione"
+msgstr "In prison"
+
+#: src/games/boardrent/BoardRentTable.tsx
+#: src/games/farkle/FarkleTable.tsx
+#: src/games/fivedice/FiveDiceTable.tsx
+#: src/games/oca/OcaTable.tsx
+msgid "Lancia i dadi"
+msgstr "Roll the dice"
+
+#: src/games/boardrent/BoardRentTable.tsx
+#: src/games/solitaire/SolitaireTable.tsx
+msgid "Tempo rimasto"
+msgstr "Time left"
+
+#: src/games/boardrent/BoardRentTable.tsx
+msgid "{name} ha costruito"
+msgstr "{name} has built"
+
+#: src/games/boardrent/BoardRentTable.tsx
+#: src/games/farkle/FarkleTable.tsx
+#: src/games/fivedice/FiveDiceTable.tsx
+#: src/games/oca/OcaTable.tsx
+msgid "I dadi rotolano…"
+msgstr "The dice are rolling…"
+
+#: src/games/boardrent/BoardRentTable.tsx
+msgid "Ti muovi…"
+msgstr "You're moving…"
+
+#: src/games/boardrent/BoardRentTable.tsx
+msgid "{name} si muove…"
+msgstr "{name} is moving…"
+
+#: src/games/boardrent/BoardRentTable.tsx
+msgid "Cosa è successo"
+msgstr "What happened"
+
+#: src/games/boardrent/BoardRentTable.tsx
+#: src/games/briscola/BriscolaTable.tsx
+#: src/games/habanero/HabaneroTable.tsx
+#: src/games/ludo/LudoTable.tsx
+#: src/games/oca/OcaTable.tsx
+#: src/games/scartino/ScartinoTable.tsx
+#: src/games/tris/TrisLocal.tsx
+msgid "Vince {name}!"
+msgstr "{name} wins!"
+
+#: src/games/boardrent/BoardRentTable.tsx
+msgid "{name} deve trovare {amount}…"
+msgstr "{name} has to find {amount}…"
+
+#: src/games/boardrent/BoardRentTable.tsx
+msgid "Devi pagare {amount} {who}"
+msgstr "You have to pay {amount} {who}"
+
+#: src/games/boardrent/BoardRentTable.tsx
+msgid "Ti mancano {missing}: vendi case o ipoteca. Puoi ricavare in tutto {worth}."
+msgstr "You're {missing} short: sell houses or mortgage. You can raise {worth} in all."
+
+#: src/games/boardrent/BoardRentTable.tsx
+msgid "Scegli cosa vendere o ipotecare"
+msgstr "Choose what to sell or mortgage"
+
+#: src/games/boardrent/BoardRentTable.tsx
+#: src/games/briscola/BriscolaTable.tsx
+#: src/games/burraco/BurracoTable.tsx
+#: src/games/farkle/FarkleTable.tsx
+#: src/games/fivedice/FiveDiceTable.tsx
+#: src/games/habanero/HabaneroTable.tsx
+#: src/games/kaboo/KabooTable.tsx
+#: src/games/ludo/LudoTable.tsx
+#: src/games/oca/OcaTable.tsx
+#: src/games/rubamazzo/RubamazzoTable.tsx
+#: src/games/scartino/ScartinoTable.tsx
+#: src/games/tris/TrisOnline.tsx
+msgid "Tocca a {name}…"
+msgstr "{name}'s turn…"
+
+#: src/games/boardrent/BoardRentTable.tsx
+msgid "Costruisci, scambia o passa il turno"
+msgstr "Build, trade or end your turn"
+
+#: src/games/boardrent/BoardRentTable.tsx
+msgid "Fine turno"
+msgstr "End turn"
+
+#: src/games/boardrent/BoardRentTable.tsx
+msgid "Doppio: tira ancora!"
+msgstr "Double: roll again!"
+
+#: src/games/boardrent/BoardRentTable.tsx
+msgid "Sei in prigione"
+msgstr "You're in prison"
+
+#: src/games/boardrent/BoardRentTable.tsx
+msgid "Esci con un doppio (tentativo {n} di {tries}) o subito pagando."
+msgstr "Get out with a double (try {n} of {tries}) or right away by paying."
+
+#: src/games/boardrent/BoardRentTable.tsx
+msgid "Paga {amount}"
+msgstr "Pay {amount}"
+
+#: src/games/boardrent/BoardRentTable.tsx
+msgid "Usa la carta"
+msgstr "Use the card"
+
+#: src/games/boardrent/BoardRentTable.tsx
+msgid "Rendita: {rent}"
+msgstr "Rent: {rent}"
+
+#: src/games/boardrent/BoardRentTable.tsx
+msgid "{name} decide se comprare…"
+msgstr "{name} is deciding whether to buy…"
+
+#: src/games/boardrent/BoardRentTable.tsx
+msgid "Vedi il contratto"
+msgstr "See the contract"
+
+#: src/games/boardrent/BoardRentTable.tsx
+msgid "Compra ({price})"
+msgstr "Buy ({price})"
+
+#: src/games/boardrent/BoardRentTable.tsx
+msgid "Asta"
+msgstr "Auction"
+
+#: src/games/boardrent/BoardRentTable.tsx
+msgid "Non hai abbastanza soldi: puoi ipotecare qualcosa, o mandarla all'asta."
+msgstr "You don't have enough money: you can mortgage something, or send it to auction."
+
+#: src/games/boardrent/BoardRentTable.tsx
+msgid "Asta: nessuna offerta"
+msgstr "Auction: no bids"
+
+#: src/games/boardrent/BoardRentTable.tsx
+msgid "La tua offerta: {amount}"
+msgstr "Your bid: {amount}"
+
+#: src/games/boardrent/BoardRentTable.tsx
+msgid "{name} offre {amount}"
+msgstr "{name} bids {amount}"
+
+#: src/games/boardrent/BoardRentTable.tsx
+msgid "Offri {amount}"
+msgstr "Bid {amount}"
+
+#: src/games/boardrent/BoardRentTable.tsx
+msgid "Passa"
+msgstr "Pass"
+
+#: src/games/boardrent/BoardRentTable.tsx
+msgid "Ancora in gara: {names}"
+msgstr "Still bidding: {names}"
+
+#: src/games/boardrent/BoardRentTable.tsx
+msgid "{name} rilancia"
+msgstr "{name} makes a counter-offer"
+
+#: src/games/boardrent/BoardRentTable.tsx
+msgid "{name} ti propone uno scambio"
+msgstr "{name} proposes a trade to you"
+
+#: src/games/boardrent/BoardRentTable.tsx
+msgid "Aspetti la risposta di {name}…"
+msgstr "Waiting for {name} to answer…"
+
+#: src/games/boardrent/BoardRentTable.tsx
+msgid "{from} propone uno scambio a {to}"
+msgstr "{from} proposes a trade to {to}"
+
+#: src/games/boardrent/BoardRentTable.tsx
+msgid "Dà {name}"
+msgstr "{name} gives"
+
+#: src/games/boardrent/BoardRentTable.tsx
+msgid "Ritira la proposta"
+msgstr "Withdraw the offer"
+
+#: src/games/boardrent/log.ts
+msgid "{level, plural, =0 {nessuna casa} one {# casa} other {# case}}"
+msgstr "{level, plural, =0 {no houses} one {# house} other {# houses}}"
+
+#: src/games/boardrent/log.ts
+msgid "{name}: dadi {a}+{b}, verso {square}"
+msgstr "{name}: dice {a}+{b}, to {square}"
+
+#: src/games/boardrent/log.ts
+msgid "{name}: passaggio dal Via!, +{amount}"
+msgstr "{name}: past Go!, +{amount}"
+
+#: src/games/boardrent/log.ts
+msgid "{name}: acquisto di {square} per {amount}"
+msgstr "{name}: purchase of {square} for {amount}"
+
+#: src/games/boardrent/log.ts
+msgid "Asta per {square}"
+msgstr "Auction for {square}"
+
+#: src/games/boardrent/log.ts
+msgid "{name}: {square} vinta all'asta per {amount}"
+msgstr "{name}: {square} won at auction for {amount}"
+
+#: src/games/boardrent/log.ts
+msgid "{square} resta alla banca"
+msgstr "{square} stays with the bank"
+
+#: src/games/boardrent/log.ts
+msgid "{name}: affitto di {square}, {amount} → {owner}"
+msgstr "{name}: rent for {square}, {amount} → {owner}"
+
+#: src/games/boardrent/log.ts
+msgid "{name}: niente affitto per {square}, {owner} in prigione"
+msgstr "{name}: no rent for {square}, {owner} in prison"
+
+#: src/games/boardrent/log.ts
+msgid "{name}: {square}, -{amount}"
+msgstr "{name}: {square}, -{amount}"
+
+#: src/games/boardrent/log.ts
+msgid "{name}: {deck}. {text}"
+msgstr "{name}: {deck}. {text}"
+
+#: src/games/boardrent/log.ts
+msgid "{name}: in prigione"
+msgstr "{name}: to prison"
+
+#: src/games/boardrent/log.ts
+msgid "{name}: dadi {a}+{b}, ancora in prigione"
+msgstr "{name}: dice {a}+{b}, still in prison"
+
+#: src/games/boardrent/log.ts
+msgid "{name}: fuori di prigione con un doppio"
+msgstr "{name}: out of prison with a double"
+
+#: src/games/boardrent/log.ts
+msgid "{name}: fuori di prigione a pagamento"
+msgstr "{name}: out of prison by paying"
+
+#: src/games/boardrent/log.ts
+msgid "{name}: fuori di prigione con la carta"
+msgstr "{name}: out of prison with the card"
+
+#: src/games/boardrent/log.ts
+msgid "{name}: costruzione su {square}, ora {level}"
+msgstr "{name}: building on {square}, now {level}"
+
+#: src/games/boardrent/log.ts
+msgid "{name}: vendita su {square}, ora {level}"
+msgstr "{name}: sale on {square}, now {level}"
+
+#: src/games/boardrent/log.ts
+msgid "{name}: ipoteca su {square}, +{amount}"
+msgstr "{name}: mortgage on {square}, +{amount}"
+
+#: src/games/boardrent/log.ts
+msgid "{name}: ipoteca tolta da {square}, -{amount}"
+msgstr "{name}: {square} redeemed, -{amount}"
+
+#: src/games/boardrent/log.ts
+msgid "Scambio fatto tra {name} e {other}"
+msgstr "Trade made: {name} and {other}"
+
+#: src/games/boardrent/log.ts
+msgid "Scambio non riuscito tra {name} e {other}"
+msgstr "Trade not made: {name} and {other}"
+
+#: src/games/boardrent/log.ts
+msgid "{name}: bancarotta!"
+msgstr "{name}: bankrupt!"
+
+#: src/games/boardrent/log.ts
+msgid "{name}: tempo scaduto"
+msgstr "{name}: time's up"
+
+#: src/games/briscola/BriscolaLocal.tsx
+#: src/games/ludo/LudoLocal.tsx
+#: src/games/oca/OcaLocal.tsx
+#: src/games/rubamazzo/RubamazzoLocal.tsx
+#: src/games/scartino/ScartinoLocal.tsx
+#: src/games/scopa/ScopaLocal.tsx
+msgid "Quanti giocatori?"
+msgstr "How many players?"
 
 #: src/games/briscola/BriscolaLocal.tsx
 msgid "Con 3 CPU giochi in coppia con quella di fronte a te."
@@ -4882,15 +5873,6 @@ msgid "Avete vinto!"
 msgstr "You won!"
 
 #: src/games/briscola/BriscolaTable.tsx
-#: src/games/habanero/HabaneroTable.tsx
-#: src/games/ludo/LudoTable.tsx
-#: src/games/oca/OcaTable.tsx
-#: src/games/scartino/ScartinoTable.tsx
-#: src/games/tris/TrisLocal.tsx
-msgid "Vince {name}!"
-msgstr "{name} wins!"
-
-#: src/games/briscola/BriscolaTable.tsx
 msgid "Vincono {names}!"
 msgstr "{names} win!"
 
@@ -4905,20 +5887,6 @@ msgstr "{name} takes the trick"
 #: src/games/briscola/BriscolaTable.tsx
 msgid "{name}: gioca una carta"
 msgstr "{name}: play a card"
-
-#: src/games/briscola/BriscolaTable.tsx
-#: src/games/burraco/BurracoTable.tsx
-#: src/games/farkle/FarkleTable.tsx
-#: src/games/fivedice/FiveDiceTable.tsx
-#: src/games/habanero/HabaneroTable.tsx
-#: src/games/kaboo/KabooTable.tsx
-#: src/games/ludo/LudoTable.tsx
-#: src/games/oca/OcaTable.tsx
-#: src/games/rubamazzo/RubamazzoTable.tsx
-#: src/games/scartino/ScartinoTable.tsx
-#: src/games/tris/TrisOnline.tsx
-msgid "Tocca a {name}…"
-msgstr "{name}'s turn…"
 
 #: src/games/briscola/BriscolaTable.tsx
 #: src/games/habanero/HabaneroTable.tsx
@@ -5918,38 +6886,12 @@ msgid "Tempo per la mossa"
 msgstr "Time for the move"
 
 #: src/games/domino/DominoLocal.tsx
-#: src/games/farkle/FarkleLocal.tsx
-#: src/games/fivedice/FiveDiceLocal.tsx
-#: src/games/habanero/HabaneroLocal.tsx
-#: src/games/kaboo/KabooLocal.tsx
-msgid "1 contro 1"
-msgstr "1 vs 1"
-
-#: src/games/domino/DominoLocal.tsx
 msgid "4 giocatori"
 msgstr "4 players"
 
 #: src/games/domino/DominoLocal.tsx
 msgid "Attacca le tessere con lo stesso numero delle estremità libere. Chi resta senza tessere vince la mano e prende i pallini degli avversari."
 msgstr "Match your tiles to the numbers on the open ends. Whoever runs out of tiles wins the hand and scores the opponents' pips."
-
-#: src/games/domino/DominoLocal.tsx
-#: src/games/habanero/HabaneroLocal.tsx
-#: src/games/kaboo/KabooLocal.tsx
-#: src/games/rubamazzo/RubamazzoLocal.tsx
-#: src/games/scartino/ScartinoLocal.tsx
-#: src/games/scopa/ScopaLocal.tsx
-msgid "CPU {n}"
-msgstr "CPU {n}"
-
-#: src/games/domino/DominoLocal.tsx
-#: src/games/habanero/HabaneroLocal.tsx
-#: src/games/kaboo/KabooLocal.tsx
-#: src/games/rubamazzo/RubamazzoLocal.tsx
-#: src/games/scartino/ScartinoLocal.tsx
-#: src/games/scopa/ScopaLocal.tsx
-msgid "CPU"
-msgstr "CPU"
 
 #: src/games/domino/DominoLocal.tsx
 #: src/games/scopa/ScopaLocal.tsx
@@ -6323,12 +7265,6 @@ msgid "Tempo scaduto: {who} perde i punti del turno"
 msgstr "Time's up: {who} loses the turn points"
 
 #: src/games/farkle/FarkleTable.tsx
-#: src/games/fivedice/FiveDiceTable.tsx
-#: src/games/oca/OcaTable.tsx
-msgid "I dadi rotolano…"
-msgstr "The dice are rolling…"
-
-#: src/games/farkle/FarkleTable.tsx
 msgid "tira i dadi"
 msgstr "roll the dice"
 
@@ -6373,12 +7309,6 @@ msgstr "Dice set aside"
 #: src/games/farkle/FarkleTable.tsx
 msgid "Punti del turno"
 msgstr "Turn points"
-
-#: src/games/farkle/FarkleTable.tsx
-#: src/games/fivedice/FiveDiceTable.tsx
-#: src/games/oca/OcaTable.tsx
-msgid "Lancia i dadi"
-msgstr "Roll the dice"
 
 #: src/games/farkle/FarkleTable.tsx
 msgid "I dadi aspettano il lancio"
@@ -7763,6 +8693,14 @@ msgstr "Game of the Goose"
 #: src/games/index.ts
 msgid "Lancia i dadi, sali sulle scale e arriva per primo alla casella 63."
 msgstr "Roll the dice, climb the ladders and be the first to reach square 63."
+
+#: src/games/index.ts
+msgid "Board Rent"
+msgstr "Board Rent"
+
+#: src/games/index.ts
+msgid "Compra proprietà, costruisci alberghi e manda gli altri in bancarotta."
+msgstr "Buy properties, build hotels and bankrupt the others."
 
 #: src/games/index.ts
 msgid "Snake"
@@ -10080,10 +11018,6 @@ msgid "Pescata: 3 carte"
 msgstr "Draw: 3 cards"
 
 #: src/games/solitaire/SolitaireTable.tsx
-msgid "Tempo rimasto"
-msgstr "Time left"
-
-#: src/games/solitaire/SolitaireTable.tsx
 msgid "Tempo per completare le scale"
 msgstr "Time to complete the foundations"
 
@@ -11118,6 +12052,10 @@ msgstr "Waiting for the host to start the game…"
 #: src/pages/RoomPage.tsx
 msgid "Condividi il codice <0>{code}</0> per invitare qualcuno."
 msgstr "Share the code <0>{code}</0> to invite someone."
+
+#: src/pages/RoomPage.tsx
+msgid "Sei fuori dalla partita: se esci, gli altri continuano a giocare."
+msgstr "You are out of the game: if you leave, the others keep playing."
 
 #: src/pages/UserPage.tsx
 msgid "Giocatore non trovato"

@@ -8,9 +8,17 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 
 ## [Unreleased]
 
+### Added
+
+- **Board Rent** _(new game)_: buy properties, build houses and hotels and charge rent to bankrupt the others. For 2 to 6 players, online or against the CPU, with auctions, trades and mortgages. Tap a property to see its contract.
+
 ### Changed
 
 - **Catch the Mole** and **15 Puzzle**: new covers in the game catalogue.
+
+### Fixed
+
+- **Habanero**: online, a player who is already out can leave the room, or lose the connection, without stopping the game for the others.
 
 ## [0.11.0] - 2026-12-18
 

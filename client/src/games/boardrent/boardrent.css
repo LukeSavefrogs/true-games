@@ -1,0 +1,967 @@
+/* Pastel paper board; names, prices and borders in ink, to read them at a glance. */
+.br-table,
+.br-dialog,
+.turn-banner {
+  /* Players: dark enough for the white drawing on them, in both themes. */
+  --br-p0: #2a7d4f;
+  --br-p1: #c23674;
+  --br-p2: #2d68b8;
+  --br-p3: #a8640c;
+  --br-p4: #7446bd;
+  --br-p5: #c03a2b;
+  --br-paper: light-dark(#fffdf6, #332d4a);
+  --br-line: light-dark(#5b4a3f, #a99bc4);
+  --br-house: light-dark(#2a7d4f, #8fdcae);
+  --br-hotel: light-dark(#c03a2b, #ff9a8f);
+}
+:is(.br-table, .br-dialog, .turn-banner) {
+  & .p0 {
+    --c: var(--br-p0);
+  }
+  & .p1 {
+    --c: var(--br-p1);
+  }
+  & .p2 {
+    --c: var(--br-p2);
+  }
+  & .p3 {
+    --c: var(--br-p3);
+  }
+  & .p4 {
+    --c: var(--br-p4);
+  }
+  & .p5 {
+    --c: var(--br-p5);
+  }
+}
+/* Colours of the groups, with the ink that reads on each. */
+.br-table,
+.br-dialog {
+  & .g-brown {
+    --g: #8a5a3c;
+    --on-g: #fff;
+  }
+  & .g-sky {
+    --g: #9ed3ee;
+    --on-g: var(--ink);
+  }
+  & .g-pink {
+    --g: #ee9cc4;
+    --on-g: var(--ink);
+  }
+  & .g-orange {
+    --g: #f2a154;
+    --on-g: var(--ink);
+  }
+  & .g-red {
+    --g: #c8402f;
+    --on-g: #fff;
+  }
+  & .g-yellow {
+    --g: #f5d75a;
+    --on-g: var(--ink);
+  }
+  & .g-green {
+    --g: #2f7f4b;
+    --on-g: #fff;
+  }
+  & .g-blue {
+    --g: #2c549c;
+    --on-g: #fff;
+  }
+  & :is(.k-station, .k-utility) {
+    --g: #d9cfe6;
+    --on-g: var(--ink);
+  }
+}
+
+.br-table {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  justify-items: center;
+  gap: 0.7rem;
+  width: 100%;
+}
+.br-table > :is(.card, .br-players) {
+  width: 100%;
+  max-width: 640px;
+  margin: 0;
+}
+/* On a computer the actions and the log are beside the board. */
+@media (min-width: 1000px) {
+  .br-table {
+    grid-template: auto auto minmax(0, 1fr) / minmax(0, 1fr) 340px;
+    align-items: start;
+    column-gap: 1.2rem;
+  }
+  .br-players {
+    grid-area: 1 / 2;
+  }
+  .br-board-wrap {
+    grid-area: 1 / 1 / 4 / 2;
+  }
+  .br-panel {
+    grid-area: 2 / 2;
+  }
+  .br-log {
+    grid-area: 3 / 2;
+  }
+}
+
+/* Players */
+.br-players {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(30%, 150px), 1fr));
+  gap: 0.4rem;
+  padding: 0;
+  list-style: none;
+}
+/* Four players: two rows of two, not three and one. */
+.br-players:has(li:nth-child(4):last-child) {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+.br-players button {
+  position: relative;
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  align-items: center;
+  column-gap: 0.4rem;
+  width: 100%;
+  padding: 0.35rem 0.5rem;
+  border: 2px solid var(--line);
+  border-radius: 12px;
+  background: var(--card);
+  text-align: start;
+  line-height: 1.2;
+}
+.br-players button.active {
+  border-color: var(--c);
+  background: color-mix(in srgb, var(--c) 12%, var(--card));
+}
+.br-players button.out {
+  opacity: 0.55;
+}
+.br-players .br-pawn {
+  grid-row: span 2;
+}
+.br-player-name {
+  overflow: hidden;
+  font-size: 0.85rem;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.br-players b {
+  font-variant-numeric: tabular-nums;
+}
+.br-jailed {
+  position: absolute;
+  top: 0.35rem;
+  right: 0.4rem;
+  width: 1rem;
+  height: 1rem;
+  border: 2px solid var(--text);
+  border-radius: 3px;
+  background: repeating-linear-gradient(90deg, var(--text) 0 2px, transparent 2px 4px);
+}
+
+.br-pawn {
+  display: inline-grid;
+  flex: none;
+  place-items: center;
+  width: var(--pawn, 1.7rem);
+  height: var(--pawn, 1.7rem);
+  border: 1.5px solid #fff;
+  border-radius: 50%;
+  background: var(--c);
+  color: #fff;
+  box-shadow: 0 1px 3px rgb(45 40 67 / 0.45);
+}
+.br-pawn svg {
+  width: 68%;
+  height: 68%;
+}
+.br-pawn.big {
+  --pawn: 3rem;
+}
+
+/* Board */
+.br-board-wrap {
+  position: relative;
+  width: min(100%, var(--board-max));
+  container-type: inline-size;
+}
+.br-board {
+  position: relative;
+  display: grid;
+  grid-template: 1.5fr repeat(9, minmax(0, 1fr)) 1.5fr / 1.5fr repeat(9, minmax(0, 1fr)) 1.5fr;
+  width: 100%;
+  aspect-ratio: 1;
+  overflow: hidden;
+  border-radius: 10px;
+  background: var(--br-paper);
+  box-shadow:
+    0 0 0 3px light-dark(#b98d5f, #8a7356),
+    0 6px 18px rgb(45 40 67 / 0.2);
+}
+.br-square {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  min-height: 0;
+  margin: 0;
+  padding: 0;
+  border: 0.5px solid var(--br-line);
+  border-radius: 0;
+  background: var(--br-paper);
+  color: var(--text);
+  font-size: 2.3cqw;
+}
+/* The colour is on the inner side, as on a printed board. */
+.br-square.top {
+  flex-direction: column-reverse;
+}
+.br-square.left {
+  flex-direction: row-reverse;
+}
+.br-square.right {
+  flex-direction: row;
+}
+button.br-square:hover,
+button.br-square:focus-visible {
+  z-index: 1;
+  outline: 2px solid var(--accent);
+  outline-offset: -1px;
+}
+.br-square.focus {
+  z-index: 1;
+  outline: 3px solid var(--accent);
+  outline-offset: -2px;
+}
+.br-strip {
+  display: grid;
+  flex: 0 0 26%;
+  place-items: center;
+  background: var(--g);
+}
+.br-square:is(.bottom, .top) .br-strip {
+  border-block: 0.5px solid var(--br-line);
+}
+.br-square:is(.left, .right) .br-strip {
+  border-inline: 0.5px solid var(--br-line);
+}
+.br-face {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 0.4cqw;
+  min-width: 0;
+  min-height: 0;
+  overflow: hidden;
+  line-height: 1.05;
+}
+/* Room for the owner's colour on the outer edge. */
+.bottom:not(.corner) .br-face {
+  padding-bottom: 1.6cqw;
+}
+.top:not(.corner) .br-face {
+  padding-top: 1.6cqw;
+}
+.left:not(.corner) .br-face {
+  padding-left: 1.6cqw;
+}
+.right:not(.corner) .br-face {
+  padding-right: 1.6cqw;
+}
+/* Names only where they can be read: elsewhere they are a tap away. */
+.br-name {
+  display: none;
+  max-width: 100%;
+  padding-inline: 1px;
+  font-size: 1.55cqw;
+  font-weight: 600;
+  text-align: center;
+  overflow-wrap: anywhere;
+}
+@container (min-width: 580px) {
+  .br-name {
+    display: block;
+  }
+  .br-square {
+    font-size: 1.75cqw;
+  }
+}
+.br-price {
+  font-weight: 700;
+  letter-spacing: -0.03em;
+}
+.br-icon {
+  width: 4cqw;
+  height: 4cqw;
+}
+.corner .br-icon {
+  width: 6cqw;
+  height: 6cqw;
+}
+@container (min-width: 580px) {
+  .br-square:not(.corner) .br-icon {
+    width: 2.2cqw;
+    height: 2.2cqw;
+  }
+  /* Name, icon and price: a little tighter. */
+  :is(.k-station, .k-utility) .br-face {
+    gap: 0.15cqw;
+  }
+  :is(.k-station, .k-utility) .br-name {
+    font-size: 1.35cqw;
+  }
+}
+.br-square.chance {
+  background: light-dark(#fde3cf, #5a4436);
+}
+.br-square.chest {
+  background: light-dark(#e0dbf5, #453c6b);
+}
+.br-square.k-start {
+  background: light-dark(#d6f2e4, #2f4d3e);
+}
+.br-square.k-goToJail {
+  background: light-dark(#f9cfc7, #5c3236);
+}
+.br-square.mortgaged .br-face {
+  opacity: 0.6;
+  background: repeating-linear-gradient(
+    45deg,
+    transparent 0 4px,
+    color-mix(in srgb, var(--text) 22%, transparent) 4px 5px
+  );
+}
+/* The owner is in prison, no rent: bars come down, and go up again at the exit. */
+button.br-square .br-face {
+  position: relative;
+  isolation: isolate;
+}
+button.br-square .br-face::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  border-bottom: 0.5cqw solid color-mix(in srgb, var(--text) 55%, transparent);
+  background: repeating-linear-gradient(
+    90deg,
+    transparent 0 1cqw,
+    color-mix(in srgb, var(--text) 55%, transparent) 1cqw 1.35cqw
+  );
+  transform: translateY(-102%);
+  transition: transform 0.45s ease-in;
+}
+.br-square.locked .br-face::before {
+  transform: none;
+  /* A small bounce, as they hit the ground. */
+  transition: transform 0.7s cubic-bezier(0.34, 1.3, 0.64, 1);
+}
+.br-square.locked :is(.br-name, .br-price) {
+  border-radius: 3px;
+  background: var(--br-paper);
+}
+.br-square.locked .br-price {
+  text-decoration: line-through;
+}
+.br-square.built {
+  z-index: 1;
+  animation: br-built 0.7s ease-in-out 4 alternate;
+}
+@keyframes br-built {
+  to {
+    outline: 3px solid var(--br-house);
+    outline-offset: -2px;
+  }
+}
+.br-bars {
+  width: 6cqw;
+  height: 6cqw;
+  border: 0.5cqw solid var(--text);
+  border-radius: 0.8cqw;
+  background: repeating-linear-gradient(90deg, var(--text) 0 0.5cqw, transparent 0.5cqw 1.5cqw);
+}
+/* The owner's colour, on the outer edge. */
+.br-owner {
+  position: absolute;
+  background: var(--c);
+}
+.bottom .br-owner {
+  inset: auto 0 0;
+  height: 13%;
+}
+.top .br-owner {
+  inset: 0 0 auto;
+  height: 13%;
+}
+.left .br-owner {
+  inset: 0 auto 0 0;
+  width: 13%;
+}
+.right .br-owner {
+  inset: 0 0 0 auto;
+  width: 13%;
+}
+
+.br-buildings {
+  display: inline-flex;
+  align-items: center;
+  color: var(--br-house);
+}
+.br-buildings.hotel {
+  color: var(--br-hotel);
+}
+.br-buildings svg {
+  width: 1.15rem;
+  height: 1.15rem;
+  fill: color-mix(in srgb, currentcolor 25%, transparent);
+}
+/* On the board: white tiles on the colour, two by two. */
+.br-strip .br-buildings {
+  display: grid;
+  grid-template-columns: auto auto;
+  gap: 0.2cqw;
+  color: #14603a;
+}
+.br-square:is(.bottom, .top) .br-strip .br-buildings {
+  grid-template-columns: repeat(4, auto);
+}
+.br-square:is(.left, .right) .br-strip .br-buildings {
+  grid-template-columns: auto;
+}
+.br-strip .br-buildings svg {
+  width: 1.6cqw;
+  height: 1.6cqw;
+  border-radius: 0.3cqw;
+  background: #fff;
+  stroke-width: 3;
+}
+.br-strip .br-buildings.hotel {
+  display: block;
+  color: #b3261a;
+  line-height: 0;
+}
+.br-strip .br-buildings.hotel svg {
+  width: 2.2cqw;
+  height: 2.2cqw;
+}
+
+.br-pawn-at {
+  position: absolute;
+  z-index: 2;
+  transform: translate(-50%, -50%);
+  transition:
+    left 0.2s ease-in-out,
+    top 0.2s ease-in-out;
+  pointer-events: none;
+}
+.br-pawn-at .br-pawn {
+  --pawn: max(4.4cqw, 15px);
+}
+.br-pawn-at.active {
+  z-index: 3;
+}
+.br-pawn-at.active .br-pawn {
+  outline: 2px solid var(--text);
+  outline-offset: 0;
+}
+
+.br-middle {
+  display: flex;
+  grid-area: 2 / 2 / 11 / 11;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 2.5cqw;
+  padding: 2cqw;
+  background:
+    radial-gradient(60% 50% at 25% 25%, var(--bloom-mint), transparent),
+    radial-gradient(55% 50% at 80% 30%, var(--bloom-lavender), transparent),
+    radial-gradient(60% 50% at 60% 85%, var(--bloom-rose), transparent);
+}
+.br-logo {
+  font-family: "Shantell Sans", var(--font-title, cursive);
+  font-size: 8cqw;
+  font-weight: 700;
+  line-height: 1;
+}
+.br-dice {
+  --die-size: max(9cqw, 34px);
+  display: flex;
+  gap: 3cqw;
+}
+.br-dice .die:not(.rolling):first-child {
+  rotate: -7deg;
+}
+.br-dice .die:not(.rolling):last-child {
+  rotate: 6deg;
+}
+button.br-dice {
+  padding: 1.5cqw;
+  border: 0;
+  border-radius: 16px;
+  background: none;
+  cursor: pointer;
+  animation: br-ready 0.9s ease-in-out infinite alternate;
+}
+button.br-dice:focus-visible {
+  outline: 3px solid var(--accent);
+}
+@keyframes br-ready {
+  to {
+    transform: scale(1.08);
+  }
+}
+/* Over the board, under the notices: the game goes on. */
+.br-built {
+  position: absolute;
+  top: 17%;
+  left: 50%;
+  z-index: 3;
+  display: grid;
+  gap: 0.15rem;
+  width: max-content;
+  max-width: 68%;
+  padding: 0.5rem 0.8rem;
+  border: 2px solid var(--br-house);
+  border-radius: 12px;
+  background: var(--br-paper);
+  box-shadow: 0 4px 14px rgb(45 40 67 / 0.35);
+  font-size: 0.9rem;
+  transform: translateX(-50%);
+  pointer-events: none;
+}
+.br-built :is(b, span) {
+  display: flex;
+  align-items: center;
+  gap: 0.35rem;
+}
+.br-built .br-pawn {
+  --pawn: 1.4rem;
+}
+.br-drawn {
+  display: flex;
+  flex-direction: column;
+  max-width: 85%;
+  padding: 0.5rem 0.7rem;
+  border: 1.5px solid var(--br-line);
+  border-radius: 10px;
+  background: light-dark(#fde3cf, #5a4436);
+  font-size: clamp(0.75rem, 2.6cqw, 1rem);
+  line-height: 1.25;
+  text-align: center;
+}
+.br-drawn.chest {
+  background: light-dark(#e0dbf5, #453c6b);
+}
+
+/* Actions */
+.br-panel {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.6rem;
+}
+.br-panel .status {
+  text-align: center;
+}
+.br-panel .hint {
+  margin: 0;
+  text-align: center;
+}
+.br-wide {
+  width: 100%;
+}
+.br-buttons {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  width: 100%;
+}
+.br-buttons .btn {
+  flex: 1 1 0;
+  min-width: 5.2rem;
+  padding-inline: 0.5rem;
+}
+.br-tools {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 0.4rem;
+  width: 100%;
+  padding-top: 0.6rem;
+  border-top: 1px solid var(--line);
+}
+.br-tools .btn {
+  padding-inline: 0.3rem;
+}
+.br-sale {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.7rem;
+  width: 100%;
+}
+.br-sale > .br-mini {
+  flex: 1 1 9rem;
+}
+.br-sale-buttons {
+  display: flex;
+  flex: 1 1 9rem;
+  flex-direction: column;
+  gap: 0.4rem;
+}
+.br-mini {
+  display: flex;
+  align-items: stretch;
+  gap: 0.6rem;
+  min-width: 0;
+}
+.br-mini > div {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+}
+.br-mini-strip {
+  flex: none;
+  width: 0.9rem;
+  border: 1.5px solid var(--br-line);
+  border-radius: 5px;
+  background: var(--g);
+}
+.br-mini .rules-link {
+  padding-inline: 0;
+}
+
+.br-log {
+  max-height: 11rem;
+  overflow-y: auto;
+  padding: 0.7rem 0.9rem;
+  list-style: none;
+  font-size: 0.9rem;
+  line-height: 1.35;
+}
+.br-log:empty {
+  display: none;
+}
+.br-log li + li {
+  margin-top: 0.25rem;
+  color: var(--muted);
+}
+.br-log li:first-child {
+  font-weight: 600;
+}
+
+/* Dialogs */
+.br-dialog {
+  max-height: 88dvh;
+}
+.br-dialog h3 {
+  margin: 0.6rem 0 0.3rem;
+  font-size: 0.95rem;
+}
+.br-dialog .chips {
+  margin-bottom: 0.6rem;
+}
+.br-dialog .chips button {
+  border: 1px solid var(--line);
+}
+.br-dialog .br-pawn {
+  --pawn: 1.4rem;
+}
+.br-list {
+  display: grid;
+  gap: 0.3rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.br-list :is(li, button, label) {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  min-width: 0;
+}
+.br-list :is(li > button:not(.br-step), label) {
+  flex: 1;
+  padding: 0.45rem 0.5rem;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  background: var(--card);
+  text-align: start;
+}
+.br-list input[type="checkbox"] {
+  flex: none;
+  width: 1.1rem;
+  height: 1.1rem;
+  padding: 0;
+  accent-color: var(--accent);
+}
+.br-list label:has(:disabled) {
+  opacity: 0.55;
+}
+.br-row-name {
+  flex: 1;
+  min-width: 0;
+}
+.br-swatch {
+  flex: none;
+  width: 1rem;
+  height: 1.3rem;
+  border: 1.5px solid var(--br-line);
+  border-radius: 4px;
+  background: var(--g);
+}
+.br-step {
+  flex: none;
+  justify-content: center;
+  width: 2.5rem;
+  height: 2.5rem;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  background: var(--bg-2);
+  font-size: 1.3rem;
+  font-weight: 700;
+}
+.br-step:disabled {
+  opacity: 0.35;
+}
+.br-cash-line {
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+  margin: 0.9rem 0 0;
+  font-weight: 700;
+}
+
+.br-deed {
+  overflow: hidden;
+  border: 2px solid var(--br-line);
+  border-radius: 12px;
+  background: var(--br-paper);
+}
+.br-deed header {
+  padding: 0.7rem 0.8rem;
+  border-bottom: 2px solid var(--br-line);
+  background: var(--g);
+  color: var(--on-g);
+  text-align: center;
+}
+.br-deed header h3 {
+  margin: 0;
+  font-size: 1.3rem;
+}
+.br-deed table {
+  width: 100%;
+  border-collapse: collapse;
+}
+.br-deed :is(th, td) {
+  padding: 0.35rem 0.8rem;
+  border-bottom: 1px solid color-mix(in srgb, var(--br-line) 35%, transparent);
+}
+.br-deed th {
+  font-weight: 500;
+  text-align: start;
+}
+.br-rent {
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+}
+.br-deed td {
+  font-weight: 700;
+  text-align: end;
+  font-variant-numeric: tabular-nums;
+}
+.br-deed tr {
+  height: 2.1rem;
+}
+/* The rent due now. */
+.br-deed tr.now {
+  background: color-mix(in srgb, var(--gold) 25%, transparent);
+}
+.br-deed footer {
+  padding: 0.5rem 0.8rem;
+  text-align: center;
+}
+.br-deed footer p {
+  margin: 0.15rem 0;
+}
+.br-deed-owner {
+  margin: 0.7rem 0;
+  text-align: center;
+}
+.br-deed-actions {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(8.5rem, 1fr));
+  gap: 0.5rem;
+}
+.br-deed-actions .btn {
+  width: 100%;
+}
+.br-deed-actions small {
+  display: block;
+  margin-top: 0.2rem;
+  color: var(--muted);
+  text-align: center;
+}
+
+.br-trade-dialog {
+  width: min(94vw, 620px);
+}
+.br-trade-sides {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.6rem;
+  width: 100%;
+  margin-bottom: 0.7rem;
+}
+@media (max-width: 480px) {
+  .br-trade-dialog .br-trade-sides {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+.br-goods {
+  min-width: 0;
+  margin: 0;
+  padding: 0.5rem 0.6rem 0.6rem;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+}
+.br-goods legend {
+  padding: 0 0.3rem;
+  font-weight: 700;
+}
+.br-money {
+  display: flex;
+  align-items: center;
+  gap: 0.35rem;
+  margin-bottom: 0.5rem;
+  font-weight: 700;
+}
+.br-money input {
+  width: 6rem;
+  padding: 0.45rem 0.6rem;
+}
+.br-card-count {
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+  margin-top: 0.5rem;
+  font-size: 0.9rem;
+}
+.br-reason {
+  min-height: 1lh;
+  margin: 0.4rem 0 0;
+  text-align: center;
+}
+
+/* A drawn card or a payment, on its own. */
+.br-notice {
+  position: absolute;
+  inset: 0;
+  z-index: 4;
+  display: grid;
+  place-items: center;
+  width: 100%;
+  border-radius: 10px;
+  background: rgb(45 40 67 / 0.45);
+}
+.br-notice-dialog {
+  width: min(86vw, 340px);
+  margin: auto;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--text);
+  overflow: visible;
+}
+.br-notice-dialog::backdrop {
+  background: rgb(45 40 67 / 0.6);
+}
+.br-notice-dialog .btn {
+  margin-top: 0.9rem;
+}
+.br-big-card {
+  --tone: light-dark(#fde3cf, #5a4436);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.7rem;
+  width: min(100%, 300px);
+  min-height: 15rem;
+  margin-inline: auto;
+  padding: 1.1rem 1.2rem;
+  border: 2px solid var(--br-line);
+  border-radius: 16px;
+  outline: 2px solid var(--br-line);
+  outline-offset: -9px;
+  background: var(--tone);
+  box-shadow: 0 10px 30px rgb(45 40 67 / 0.45);
+  color: var(--text);
+  text-align: center;
+  animation: br-turn 0.45s ease-out;
+}
+.br-notice .br-big-card {
+  width: min(78%, 300px);
+}
+.br-big-card.chest {
+  --tone: light-dark(#e0dbf5, #453c6b);
+}
+.br-big-card.payment {
+  --tone: var(--br-paper);
+}
+.br-big-title {
+  font-family: "Shantell Sans", system-ui, sans-serif;
+  font-size: 1.5rem;
+  font-weight: 700;
+}
+.br-big-icon {
+  width: 3.2rem;
+  height: 3.2rem;
+}
+.br-big-text {
+  font-size: 1.1rem;
+  font-weight: 600;
+  line-height: 1.3;
+}
+.br-big-amount {
+  color: var(--br-hotel);
+  font-size: 2.6rem;
+  font-weight: 800;
+  line-height: 1;
+}
+.br-big-gain {
+  color: var(--br-hotel);
+  font-size: 1.3rem;
+  font-weight: 800;
+}
+:is(.br-big-gain, .br-big-amount).in {
+  color: var(--br-house);
+}
+.br-big-player {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+}
+@keyframes br-turn {
+  from {
+    opacity: 0;
+    transform: perspective(700px) rotateY(90deg) scale(0.8);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  button.br-square .br-face::before,
+  .br-pawn-at {
+    transition: none;
+  }
+  :is(.br-big-card, .br-square.built, button.br-dice) {
+    animation: none;
+  }
+}

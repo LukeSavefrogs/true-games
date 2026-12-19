@@ -89,6 +89,7 @@ function Room({ code, name, changeName }: { code: string; name: string; changeNa
   }, [gameId]);
   // Going back (or "Esci") asks first, while the game is on.
   const [confirmLeave, setConfirmLeave] = useState(false);
+  const out = playing && !!getGame(room.gameId)?.isOut?.(room.state, me);
   useBackGuard(playing, `/room/${code}`, () => setConfirmLeave(true));
   // The game ended meanwhile: don't ask again at the rematch.
   useEffect(() => {
@@ -331,7 +332,12 @@ function Room({ code, name, changeName }: { code: string; name: string; changeNa
 
       {room.players.length > 1 && <ReactionPicker onSend={react} muted={muted} onMute={setMuted} />}
 
-      <LeaveGameDialog open={confirmLeave && playing} onLeave={exit} onStay={() => setConfirmLeave(false)} />
+      <LeaveGameDialog
+        open={confirmLeave && playing}
+        onLeave={exit}
+        onStay={() => setConfirmLeave(false)}
+        message={out ? t`Sei fuori dalla partita: se esci, gli altri continuano a giocare.` : undefined}
+      />
     </>
   );
 }

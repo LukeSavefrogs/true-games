@@ -8,9 +8,17 @@ El formato se basa en [Keep a Changelog](https://keepachangelog.com/es-ES/1.1.0/
 
 ## [Unreleased]
 
+### Añadido
+
+- **Board Rent** _(nuevo juego)_: compra propiedades, construye casas y hoteles y cobra alquiler para llevar a los demás a la bancarrota. De 2 a 6 jugadores, online o contra la CPU, con subastas, intercambios e hipotecas. Toca una propiedad para ver su contrato.
+
 ### Cambiado
 
 - **Atrapa el topo** y **Rompecabezas del 15**: nuevas portadas en el catálogo de juegos.
+
+### Corregido
+
+- **Habanero**: online, quien ya está eliminado puede salir de la sala, o perder la conexión, sin detener la partida de los demás.
 
 ## [0.11.0] - 2026-12-18
 

@@ -33,6 +33,8 @@ describe('game search', () => {
     ['quindici', 'fifteen'],
     ['kittens', 'habanero'],
     ['blast', 'blockpuzzle'],
+    ['monopoli', 'boardrent'],
+    ['monopoly', 'boardrent'],
   ])('finds only the right game for "%s"', (query, id) => {
     expect(search(query)).toEqual([id]);
   });
@@ -46,6 +48,6 @@ describe('game search', () => {
   });
 
   it('finds nothing for an unknown name', () => {
-    expect(search('monopoly')).toEqual([]);
+    expect(search('cluedo')).toEqual([]);
   });
 });
