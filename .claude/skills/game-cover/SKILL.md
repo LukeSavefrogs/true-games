@@ -1,13 +1,13 @@
 ---
 name: game-cover
-description: Use when creating, replacing or fixing the cover of a game (the picture in the catalogue), e.g. "sostituisci la copertina di Snake", "new cover for chess", an attached image to use as a cover, or a new game that still needs one.
+description: Use when creating, replacing or fixing the cover of a game (the picture in the catalogue), e.g. "replace the cover of Snake", "new cover for chess", an attached image to use as a cover, or a new game that still needs one.
 ---
 
 # Game covers
 
 Each game has one cover, `client/src/assets/games/<game>.webp`, 640×480. The catalogue, the game's page and the marathon all show it.
 
-`<game>` is the game's id, not its title: "Acchiappa la talpa" is `mole`, "Gioco del 15" is `fifteen`. Find it in `client/src/games/index.ts`.
+`<game>` is the game's id, not its title: "Catch the Mole" is `mole`, "15 Puzzle" is `fifteen`. Find it in `client/src/games/index.ts`.
 
 ## 1. Get the picture
 
