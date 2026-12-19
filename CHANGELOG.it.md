@@ -8,6 +8,11 @@ Il formato si basa su [Keep a Changelog](https://keepachangelog.com/it-IT/1.1.0/
 
 ## [Unreleased]
 
+### Corretto
+
+- **Aggiornamenti dell'app**: con una connessione lenta, ora l'app si aggiorna appena la nuova versione è pronta, se non hai ancora toccato la pagina.
+- **Aggiornamenti dell'app**: aprire l'app mentre il sito si aggiorna non rischia più di lasciare la pagina bianca.
+
 ## [0.12.0] - 2026-12-19
 
 ### Aggiunto
