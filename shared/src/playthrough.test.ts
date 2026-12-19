@@ -172,11 +172,11 @@ const cases = [
   {
     game: drawpass,
     players: [2, 3, 4, 10],
-    options: [{ turns: '4' }, { turns: '6' }],
+    options: [{ turns: '4' }, { turns: '6' }, { phrases: 'game' }],
     cpu: (s: DrawPassState) =>
       s.phase === 'reveal'
         ? { nav: 'next' }
-        : drawPassKind(s.turn) === 'text'
+        : drawPassKind(s.turn, s.players.length) === 'text'
           ? { turn: s.turn, text: 'un gatto' }
           : { turn: s.turn, strokes: [{ c: 1, w: 0, p: [0, 0] }] },
     // Everyone sends in order, then the host shows the albums.

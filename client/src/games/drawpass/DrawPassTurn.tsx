@@ -7,7 +7,6 @@ import {
   DRAWPASS_WARNING_SECONDS,
   DRAWPASS_WIDTHS,
   drawPassCleanText,
-  drawPassKind,
   drawPassPack,
   type DrawPassStroke,
   type DrawPassView,
@@ -80,7 +79,7 @@ interface TurnProps {
 
 /** The player's own step of the turn. Give it a `key` for each turn: nothing carries over. */
 export function DrawPassTurn({ view, sendMove }: TurnProps) {
-  return drawPassKind(view.turn) === 'text' ? (
+  return view.kind === 'text' ? (
     <TextTurn view={view} sendMove={sendMove} />
   ) : (
     <DrawTurn view={view} sendMove={sendMove} />

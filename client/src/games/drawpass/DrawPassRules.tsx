@@ -61,8 +61,8 @@ export function DrawPassRules() {
           </RulesExample>
           <ul>
             <li>{t`Appena tutti hanno inviato, si passa al turno dopo. Se il tempo finisce, si invia da solo quello che hai fatto.`}</li>
-            <li>{t`Da 3 a 10 giocatori si fanno tanti turni quanti sono i giocatori.`}</li>
-            <li>{t`In 2 giocatori gli album vanno avanti e indietro per 4 o 6 turni, a scelta dell'host.`}</li>
+            <li>{t`Da 3 a 10 giocatori si fanno tanti turni quanti sono i giocatori. L'host sceglie se scrivete voi le frasi o se le genera il gioco: in quel caso si parte subito dal disegno.`}</li>
+            <li>{t`In 2 giocatori le frasi le genera sempre il gioco, e le vede solo chi disegna. A turno disegnate e indovinate, ogni volta con una frase nuova, per 4 o 6 turni a scelta dell'host.`}</li>
           </ul>
         </>
       }

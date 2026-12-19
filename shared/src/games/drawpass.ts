@@ -1,10 +1,15 @@
 import type { GameOption, GameOptions, GameResult, MoveCheck, PlayerId, TurnBasedGame } from '../game';
-import { msg } from '../i18n';
+import { DEFAULT_LANG, isLang, msg } from '../i18n';
+import { shuffle } from '../random';
+import { DRAWPASS_PHRASES } from './drawpass-phrases';
 
 /*
- * DrawPass ("telefono senza fili"): everyone writes a sentence, then the
- * albums go round the table, and each player draws the sentence or guesses
- * the drawing they receive. At the end the host shows the albums to everyone.
+ * DrawPass ("telefono senza fili"): everyone writes a sentence (or the game
+ * gives one out), then the albums go round the table, and each player draws
+ * the sentence or guesses the drawing they receive. At the end the host shows
+ * the albums to everyone.
+ * With two players an album would come back to whoever knows its sentence:
+ * there each drawing starts from a new sentence of the game, and is guessed once.
  * Nobody wins: see NO_WINNER_GAMES in ../registry.ts.
  */
 
@@ -51,16 +56,41 @@ export interface DrawPassStroke {
 
 export type DrawPassKind = 'text' | 'drawing';
 
-/** One step of an album; null content if its author ran out of time with nothing to send. */
+/**
+ * One step of an album; null content if its author ran out of time with
+ * nothing to send. The sentences of the game have no author.
+ */
 export type DrawPassEntry =
-  | { kind: 'text'; author: number; text: string | null }
+  | { kind: 'text'; author: number | null; text: string | null }
   | { kind: 'drawing'; author: number; strokes: DrawPassStroke[] | null };
 
 export const DRAWPASS_OPTIONS: readonly GameOption[] = [
   {
+    id: 'phrases',
+    label: msg('Frasi da disegnare'),
+    default: 'players',
+    choices: [
+      { value: 'players', label: msg('Scritte dai giocatori') },
+      { value: 'game', label: msg('Generate dal gioco') },
+    ],
+    shownIf: (_, players) => players !== undefined && players > 2,
+  },
+  {
+    // The client sets it to the host's language.
+    id: 'lang',
+    label: msg('Lingua delle frasi'),
+    default: DEFAULT_LANG,
+    choices: [
+      { value: 'it', label: msg('Italiano') },
+      { value: 'en', label: msg('Inglese') },
+      { value: 'es', label: msg('Spagnolo') },
+    ],
+    shownIf: (values, players) => players === 2 || (players !== undefined && players > 2 && values.phrases === 'game'),
+  },
+  {
     id: 'turns',
     label: msg('Numero di turni'),
-    description: msg('In due vi rimandate gli album più volte.'),
+    description: msg('A turno disegnate e indovinate, ogni volta con una frase nuova del gioco.'),
     default: '4',
     choices: [
       { value: '4', label: msg('4 turni') },
@@ -76,7 +106,9 @@ export interface DrawPassState {
   players: PlayerId[];
   /** Index of the player who leads the final reveal. */
   host: number;
+  /** Steps of each album, with the sentences of the game. */
   turns: number;
+  /** Step being played. */
   turn: number;
   phase: 'play' | 'reveal' | 'over';
   /** `albums[a][t]`: step `t` of the album started by player `a`, null until it's sent. */
@@ -91,14 +123,19 @@ export type DrawPassMove =
   /** `turn` refuses what arrives once its turn is over. */
   { turn: number; text: string } | { turn: number; strokes: DrawPassStroke[] } | { nav: 'next' | 'prev' };
 
-export const drawPassKind = (turn: number): DrawPassKind => (turn % 2 === 0 ? 'text' : 'drawing');
+/** Steps of a round between two players: the game's sentence, its drawing, the guess. */
+const DUEL_ROUND = 3;
+
+export const drawPassKind = (turn: number, players: number): DrawPassKind =>
+  (players === 2 ? turn % DUEL_ROUND : turn % 2) === 1 ? 'drawing' : 'text';
 
 /** The album `player` works on at `turn`: each turn they move on by one seat. */
-export const drawPassAlbum = (player: number, turn: number, players: number) => (player + turn) % players;
+export const drawPassAlbum = (player: number, turn: number, players: number) =>
+  (player + (players === 2 ? turn % DUEL_ROUND : turn)) % players;
 
-export function drawPassSeconds(turn: number): number {
+export function drawPassSeconds(turn: number, players: number): number {
   if (turn === 0) return DRAWPASS_WRITE_SECONDS;
-  return drawPassKind(turn) === 'drawing' ? DRAWPASS_DRAW_SECONDS : DRAWPASS_GUESS_SECONDS;
+  return drawPassKind(turn, players) === 'drawing' ? DRAWPASS_DRAW_SECONDS : DRAWPASS_GUESS_SECONDS;
 }
 
 /** A sentence as it is saved: single spaces, no control characters, '' if there is nothing left. */
@@ -150,6 +187,10 @@ function readStrokes(raw: unknown): DrawPassStroke[] | null {
   return strokes;
 }
 
+/** Sentences of the game are in the albums from the start: nobody plays those steps. */
+const isGiven = (s: DrawPassState, turn: number) =>
+  s.albums[0][turn]?.kind === 'text' && s.albums[0][turn].author === null;
+
 const isReady = (s: DrawPassState, player: number) =>
   s.albums[drawPassAlbum(player, s.turn, s.players.length)][s.turn] !== null;
 
@@ -163,8 +204,9 @@ function withEntry(s: DrawPassState, player: number, entry: DrawPassEntry): Draw
 
 /** Every step of the turn is in: on to the next turn, or to the reveal. */
 function advance(s: DrawPassState, now: number): DrawPassState {
-  const turn = s.turn + 1;
-  if (turn < s.turns) return { ...s, turn, deadline: now + drawPassSeconds(turn) * 1000 };
+  let turn = s.turn + 1;
+  if (turn < s.turns && isGiven(s, turn)) turn++;
+  if (turn < s.turns) return { ...s, turn, deadline: now + drawPassSeconds(turn, s.players.length) * 1000 };
   return { ...s, phase: 'reveal', shown: { album: 0, step: 0 }, deadline: now + DRAWPASS_REVEAL_IDLE_MS };
 }
 
@@ -188,17 +230,25 @@ export const drawpass: TurnBasedGame<DrawPassState, DrawPassMove> = {
 
   setup(players, options?: GameOptions, host?: PlayerId) {
     const now = Date.now();
-    const turns = players.length > 2 ? players.length : options?.turns === '6' ? 6 : 4;
+    const n = players.length;
+    const duel = n === 2;
+    const given = duel || options?.phrases === 'game';
+    // With the game's sentences the albums have a step more, so everyone still plays once on each.
+    const turns = duel ? (options?.turns === '6' ? 3 : 2) * DUEL_ROUND : given ? n + 1 : n;
+    const turn = given ? 1 : 0;
+    const phrases = shuffle(DRAWPASS_PHRASES[isLang(options?.lang) ? options.lang : DEFAULT_LANG]);
+    const step = (t: number): DrawPassEntry | null =>
+      given && (duel ? t % DUEL_ROUND === 0 : t === 0) ? { kind: 'text', author: null, text: phrases.pop()! } : null;
     return {
       id: now,
       players,
       host: Math.max(0, host === undefined ? 0 : players.indexOf(host)),
       turns,
-      turn: 0,
+      turn,
       phase: 'play',
-      albums: players.map(() => Array<null>(turns).fill(null)),
+      albums: players.map(() => Array.from({ length: turns }, (_, t) => step(t))),
       shown: { album: 0, step: 0 },
-      deadline: now + DRAWPASS_WRITE_SECONDS * 1000,
+      deadline: now + drawPassSeconds(turn, n) * 1000,
     };
   },
 
@@ -218,7 +268,7 @@ export const drawpass: TurnBasedGame<DrawPassState, DrawPassMove> = {
     }
     if (move.turn !== s.turn) return fail(msg('Il tempo per questo turno è finito'));
     if (isReady(s, me)) return fail(msg('Hai già inviato'));
-    if (drawPassKind(s.turn) === 'text') {
+    if (drawPassKind(s.turn, s.players.length) === 'text') {
       const text = typeof move.text === 'string' ? drawPassCleanText(move.text) : '';
       return text ? { ok: true, move: { turn: s.turn, text } } : fail(msg('Scrivi qualcosa prima di inviare'));
     }
@@ -255,7 +305,7 @@ export const drawpass: TurnBasedGame<DrawPassState, DrawPassMove> = {
     s.players.forEach((_, author) => {
       if (isReady(s, author)) return;
       const empty: DrawPassEntry =
-        drawPassKind(s.turn) === 'text'
+        drawPassKind(s.turn, s.players.length) === 'text'
           ? { kind: 'text', author, text: null }
           : { kind: 'drawing', author, strokes: null };
       next = withEntry(next, author, empty);
@@ -270,8 +320,13 @@ export interface DrawPassView {
   /** The viewer's index, -1 for spectators. */
   me: number;
   host: number;
+  /** Steps of each album, and the one being played. */
   turns: number;
   turn: number;
+  /** What to do in this turn. */
+  kind: DrawPassKind;
+  /** The turn as players count it, without the sentences of the game. */
+  count: { now: number; total: number };
   phase: DrawPassState['phase'];
   /** Who has already sent their step of this turn. */
   ready: boolean[];
@@ -290,6 +345,7 @@ export function drawPassView(s: DrawPassState, viewer: PlayerId | null, now = Da
   const me = viewer === null ? -1 : s.players.indexOf(viewer);
   const playing = s.phase === 'play';
   const { album, step } = s.shown;
+  const played = s.albums[0].map((_, t) => t).filter((t) => !isGiven(s, t));
   return {
     id: s.id,
     players: s.players,
@@ -297,6 +353,8 @@ export function drawPassView(s: DrawPassState, viewer: PlayerId | null, now = Da
     host: s.host,
     turns: s.turns,
     turn: s.turn,
+    kind: drawPassKind(s.turn, s.players.length),
+    count: { now: played.indexOf(s.turn) + 1, total: played.length },
     phase: s.phase,
     ready: s.players.map((_, i) => playing && isReady(s, i)),
     task: playing && me >= 0 && s.turn > 0 ? s.albums[drawPassAlbum(me, s.turn, s.players.length)][s.turn - 1] : null,

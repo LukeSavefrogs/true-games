@@ -1325,13 +1325,51 @@ msgstr "Scegli dove attaccare la tessera"
 
 #. js-lingui-explicit-id
 #: ../shared/src/games/drawpass.ts
+msgid "Frasi da disegnare"
+msgstr "Frasi da disegnare"
+
+#. js-lingui-explicit-id
+#: ../shared/src/games/drawpass.ts
+msgid "Scritte dai giocatori"
+msgstr "Scritte dai giocatori"
+
+#. js-lingui-explicit-id
+#: ../shared/src/games/drawpass.ts
+msgid "Generate dal gioco"
+msgstr "Generate dal gioco"
+
+#. js-lingui-explicit-id
+#: ../shared/src/games/drawpass.ts
+msgid "Lingua delle frasi"
+msgstr "Lingua delle frasi"
+
+#. js-lingui-explicit-id
+#: ../shared/src/games/drawpass.ts
+#: ../shared/src/games/hangman.ts
+msgid "Italiano"
+msgstr "Italiano"
+
+#. js-lingui-explicit-id
+#: ../shared/src/games/drawpass.ts
+#: ../shared/src/games/hangman.ts
+msgid "Inglese"
+msgstr "Inglese"
+
+#. js-lingui-explicit-id
+#: ../shared/src/games/drawpass.ts
+#: ../shared/src/games/hangman.ts
+msgid "Spagnolo"
+msgstr "Spagnolo"
+
+#. js-lingui-explicit-id
+#: ../shared/src/games/drawpass.ts
 msgid "Numero di turni"
 msgstr "Numero di turni"
 
 #. js-lingui-explicit-id
 #: ../shared/src/games/drawpass.ts
-msgid "In due vi rimandate gli album più volte."
-msgstr "In due vi rimandate gli album più volte."
+msgid "A turno disegnate e indovinate, ogni volta con una frase nuova del gioco."
+msgstr "A turno disegnate e indovinate, ogni volta con una frase nuova del gioco."
 
 #. js-lingui-explicit-id
 #: ../shared/src/games/drawpass.ts
@@ -1621,21 +1659,6 @@ msgstr "Film e serie"
 #: ../shared/src/games/hangman.ts
 msgid "Lingua delle parole"
 msgstr "Lingua delle parole"
-
-#. js-lingui-explicit-id
-#: ../shared/src/games/hangman.ts
-msgid "Italiano"
-msgstr "Italiano"
-
-#. js-lingui-explicit-id
-#: ../shared/src/games/hangman.ts
-msgid "Inglese"
-msgstr "Inglese"
-
-#. js-lingui-explicit-id
-#: ../shared/src/games/hangman.ts
-msgid "Spagnolo"
-msgstr "Spagnolo"
 
 #. js-lingui-explicit-id
 #: ../shared/src/games/hangman.ts
@@ -6197,6 +6220,10 @@ msgid "Chi vince la mano prende i pallini rimasti agli avversari."
 msgstr "Chi vince la mano prende i pallini rimasti agli avversari."
 
 #: src/games/drawpass/DrawPassAlbums.tsx
+msgid "Frase da disegnare"
+msgstr "Frase da disegnare"
+
+#: src/games/drawpass/DrawPassAlbums.tsx
 msgid "{author} ha scritto"
 msgstr "{author} ha scritto"
 
@@ -6311,12 +6338,12 @@ msgid "Appena tutti hanno inviato, si passa al turno dopo. Se il tempo finisce, 
 msgstr "Appena tutti hanno inviato, si passa al turno dopo. Se il tempo finisce, si invia da solo quello che hai fatto."
 
 #: src/games/drawpass/DrawPassRules.tsx
-msgid "Da 3 a 10 giocatori si fanno tanti turni quanti sono i giocatori."
-msgstr "Da 3 a 10 giocatori si fanno tanti turni quanti sono i giocatori."
+msgid "Da 3 a 10 giocatori si fanno tanti turni quanti sono i giocatori. L'host sceglie se scrivete voi le frasi o se le genera il gioco: in quel caso si parte subito dal disegno."
+msgstr "Da 3 a 10 giocatori si fanno tanti turni quanti sono i giocatori. L'host sceglie se scrivete voi le frasi o se le genera il gioco: in quel caso si parte subito dal disegno."
 
 #: src/games/drawpass/DrawPassRules.tsx
-msgid "In 2 giocatori gli album vanno avanti e indietro per 4 o 6 turni, a scelta dell'host."
-msgstr "In 2 giocatori gli album vanno avanti e indietro per 4 o 6 turni, a scelta dell'host."
+msgid "In 2 giocatori le frasi le genera sempre il gioco, e le vede solo chi disegna. A turno disegnate e indovinate, ogni volta con una frase nuova, per 4 o 6 turni a scelta dell'host."
+msgstr "In 2 giocatori le frasi le genera sempre il gioco, e le vede solo chi disegna. A turno disegnate e indovinate, ogni volta con una frase nuova, per 4 o 6 turni a scelta dell'host."
 
 #: src/games/drawpass/DrawPassRules.tsx
 msgid "Non vince nessuno: alla fine l'host sfoglia gli album per tutti, un passaggio alla volta. Online tutti ricevono gli stessi punti, come in un pareggio."

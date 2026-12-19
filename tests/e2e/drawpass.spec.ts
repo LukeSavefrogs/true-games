@@ -1,4 +1,4 @@
-import { expect, test, type Page } from '@playwright/test';
+import { expect, test, type Browser, type Page } from '@playwright/test';
 import { open } from './helpers';
 
 /** Draws a line across the sheet, with a finger or the mouse. */
@@ -10,8 +10,30 @@ async function drawLine(page: Page, from: number, to: number) {
   await page.mouse.up();
 }
 
+const sentence = (page: Page) => page.locator('.dp-area .dp-sentence');
 // The strokes on the sheet (the canvas also draws its own background).
 const strokes = (page: Page) => page.locator('.dp-area .dp-paper path');
+
+/** Three players in a room, the host first. */
+async function roomOfThree(browser: Browser) {
+  const pages: Page[] = [];
+  let code = '';
+  for (const name of ['Anna', 'Bruno', 'Carla']) {
+    const page = await (await browser.newContext()).newPage();
+    await open(page, '/game/drawpass');
+    await page.getByLabel('Il tuo nome').fill(name);
+    if (code) {
+      await page.getByPlaceholder('CODICE').fill(code);
+      await page.getByRole('button', { name: 'Entra', exact: true }).click();
+    } else {
+      await page.getByRole('button', { name: 'Crea una stanza' }).click();
+    }
+    await expect(page).toHaveURL(/\/room\/\w{4}$/);
+    code = page.url().split('/').pop()!;
+    pages.push(page);
+  }
+  return pages;
+}
 
 test('online room: two players play DrawPass to the final albums', async ({ browser }) => {
   const anna = await (await browser.newContext()).newPage();
@@ -31,16 +53,12 @@ test('online room: two players play DrawPass to the final albums', async ({ brow
   await expect(anna.getByLabel('Numero di turni')).toHaveValue('4');
   await anna.getByRole('button', { name: 'Inizia la partita' }).click();
 
-  // Turn 1: whoever sends first waits for the other.
-  await anna.getByLabel('La tua frase').fill('Un gatto al mare');
-  await anna.getByRole('button', { name: 'Invia' }).click();
-  await expect(anna.getByText('Pronti: 1/2')).toBeVisible();
-  await bruno.getByLabel('La tua frase').fill('Una mela blu');
-  await bruno.getByRole('button', { name: 'Invia' }).click();
-
-  // Turn 2: undo, clear and a reload halfway through the drawing.
-  await expect(anna.getByText('Una mela blu')).toBeVisible();
-  await expect(bruno.getByText('Un gatto al mare')).toBeVisible();
+  // Turn 1: each draws a sentence of the game that the other doesn't see.
+  await expect(anna.getByText('Turno 1 di 4')).toBeVisible();
+  const given = await sentence(anna).innerText();
+  expect(await sentence(bruno).innerText()).not.toBe(given);
+  await expect(bruno.getByText(given)).toHaveCount(0);
+  // Undo, clear and a reload halfway through the drawing.
   await drawLine(anna, 0.2, 0.8);
   await anna.getByRole('button', { name: 'Azzurro' }).click();
   await anna.getByRole('button', { name: 'Tratto spesso' }).click();
@@ -68,13 +86,15 @@ test('online room: two players play DrawPass to the final albums', async ({ brow
   await anna.getByRole('button', { name: "Annulla l'ultimo tratto" }).click();
   await expect(strokes(anna)).toHaveCount(2);
   await anna.getByRole('button', { name: 'Invia' }).click();
+  await expect(anna.getByText('Pronti: 1/2')).toBeVisible();
   await drawLine(bruno, 0.5, 0.9);
   await bruno.getByRole('button', { name: 'Gomma' }).click();
   await drawLine(bruno, 0.6, 0.7);
   await bruno.getByRole('button', { name: 'Invia' }).click();
 
-  // Turn 3: the drawing arrives whole, at the same place on the other screen.
+  // Turn 2: the drawing arrives whole, at the same place on the other screen.
   await expect(bruno.getByText('Che cosa rappresenta?')).toBeVisible();
+  await expect(sentence(bruno)).toHaveCount(0);
   await expect(strokes(bruno)).toHaveCount(2);
   const start = await strokes(bruno).first().getAttribute('d');
   const [x, y] = start!
@@ -89,12 +109,16 @@ test('online room: two players play DrawPass to the final albums', async ({ brow
     await page.getByRole('button', { name: 'Invia' }).click();
   }
 
-  // Turn 4.
+  // Turns 3 and 4: a new sentence to draw, not the guess, then the last guess.
   for (const page of [anna, bruno]) {
-    await expect(page.getByText('Non ne ho idea')).toBeVisible();
+    await expect(page.getByText('Turno 3 di 4')).toBeVisible();
+    await expect(sentence(page)).not.toHaveText(['Non ne ho idea']);
+    await expect(sentence(page)).not.toHaveText([given]);
     await drawLine(page, 0.3, 0.7);
-    await page.getByRole('button', { name: 'Invia' }).click();
   }
+  for (const page of [anna, bruno]) await page.getByRole('button', { name: 'Invia' }).click();
+  for (const page of [anna, bruno]) await page.getByLabel('La tua risposta').fill('Boh');
+  for (const page of [anna, bruno]) await page.getByRole('button', { name: 'Invia' }).click();
 
   // Reveal: the host turns the pages for both.
   await expect(anna.getByRole('button', { name: 'Precedente' })).toBeDisabled();
@@ -102,19 +126,19 @@ test('online room: two players play DrawPass to the final albums', async ({ brow
   await expect(bruno.getByRole('button', { name: 'Successivo' })).toHaveCount(0);
   await anna.getByRole('button', { name: 'Successivo' }).click();
   for (const page of [anna, bruno]) {
-    await expect(page.getByText('2/4')).toBeVisible();
+    await expect(page.getByText('2/6')).toBeVisible();
     await expect(strokes(page)).toHaveCount(2);
   }
-  for (let i = 0; i < 6; i++) {
+  for (let i = 0; i < 10; i++) {
     await anna.getByRole('button', { name: 'Successivo' }).click();
-    await expect(bruno.getByText(`${((i + 2) % 4) + 1}/4`)).toBeVisible();
+    await expect(bruno.getByText(`${((i + 2) % 6) + 1}/6`)).toBeVisible();
   }
   await anna.getByRole('button', { name: 'Fine' }).click();
 
   // The end: no winner, every album to look at, and a new game together.
   for (const page of [anna, bruno]) {
     await expect(page.getByText('Partita finita!')).toBeVisible();
-    await expect(page.locator('.dp-summary .dp-step')).toHaveCount(4);
+    await expect(page.locator('.dp-summary .dp-step')).toHaveCount(6);
     await page.getByRole('button', { name: 'Nuova partita' }).click();
   }
   await expect(anna.getByRole('button', { name: 'Inizia la partita' })).toBeVisible();
@@ -122,26 +146,16 @@ test('online room: two players play DrawPass to the final albums', async ({ brow
 
 test('DrawPass: what is on the sheet is sent when the time ends', async ({ browser }) => {
   test.setTimeout(240_000);
-  const pages: Page[] = [];
-  let code = '';
-  for (const name of ['Anna', 'Bruno', 'Carla']) {
-    const page = await (await browser.newContext()).newPage();
-    await open(page, '/game/drawpass');
-    await page.getByLabel('Il tuo nome').fill(name);
-    if (code) {
-      await page.getByPlaceholder('CODICE').fill(code);
-      await page.getByRole('button', { name: 'Entra', exact: true }).click();
-    } else {
-      await page.getByRole('button', { name: 'Crea una stanza' }).click();
-    }
-    await expect(page).toHaveURL(/\/room\/\w{4}$/);
-    code = page.url().split('/').pop()!;
-    pages.push(page);
-  }
+  const pages = await roomOfThree(browser);
   const [anna, bruno, carla] = pages;
   await expect(anna.getByText('Carla')).toBeVisible();
   // Three players: as many turns as players, nothing to choose.
   await expect(anna.getByText('Numero di turni')).toHaveCount(0);
+  // The sentences can come from the game: then it starts from the drawing.
+  await anna.getByLabel('Frasi da disegnare').selectOption('Generate dal gioco');
+  await expect(anna.getByLabel('Lingua delle frasi')).toHaveValue('it');
+  await anna.getByLabel('Frasi da disegnare').selectOption('Scritte dai giocatori');
+  await expect(anna.getByLabel('Lingua delle frasi')).toHaveCount(0);
   await anna.getByRole('button', { name: 'Inizia la partita' }).click();
 
   // Anna and Bruno only type; Carla does nothing.
@@ -163,4 +177,16 @@ test('DrawPass: what is on the sheet is sent when the time ends', async ({ brows
   await expect(anna.getByText('Il tempo sta per finire!')).toBeVisible({ timeout: 110_000 });
   await expect(carla.getByText('Che cosa rappresenta?')).toBeVisible({ timeout: 30_000 });
   for (const page of pages) await expect(strokes(page)).toHaveCount(1);
+});
+
+test('DrawPass: three players draw the sentences of the game', async ({ browser }) => {
+  const pages = await roomOfThree(browser);
+  await expect(pages[0].getByText('Carla')).toBeVisible();
+  await pages[0].getByLabel('Frasi da disegnare').selectOption('Generate dal gioco');
+  await pages[0].getByRole('button', { name: 'Inizia la partita' }).click();
+  for (const page of pages) {
+    await expect(page.getByText('Turno 1 di 3')).toBeVisible();
+    await expect(sentence(page)).toBeVisible();
+  }
+  expect(new Set(await Promise.all(pages.map((p) => sentence(p).innerText()))).size).toBe(3);
 });

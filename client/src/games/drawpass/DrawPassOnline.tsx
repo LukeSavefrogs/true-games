@@ -1,5 +1,5 @@
 import { ph, t } from '@lingui/core/macro';
-import { drawPassKind, type DrawPassView } from '@veroplay/shared';
+import type { DrawPassView } from '@veroplay/shared';
 import { Check, Hourglass } from 'lucide-react';
 import { useEffect } from 'react';
 import type { OnlineGameProps } from '..';
@@ -32,8 +32,7 @@ function Playing({
   sendMove: (move: unknown) => void;
 }) {
   useEffect(() => playSound('turn'), []);
-  const turn = view.turn + 1;
-  const { turns } = view;
+  const { now: turn, total: turns } = view.count;
   const ready = view.ready.filter(Boolean).length;
   const total = view.players.length;
   const working = view.me >= 0 && !view.ready[view.me];
@@ -61,7 +60,7 @@ function Waiting({ view, name }: { view: DrawPassView; name: (i: number) => stri
             ? t`Inviato! Aspettiamo gli altri…`
             : view.turn === 0
               ? t`Tutti scrivono una frase…`
-              : drawPassKind(view.turn) === 'text'
+              : view.kind === 'text'
                 ? t`Tutti indovinano…`
                 : t`Tutti disegnano…`}
         </h2>

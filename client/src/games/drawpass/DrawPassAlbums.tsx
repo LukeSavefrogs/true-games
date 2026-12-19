@@ -9,16 +9,18 @@ type Name = (player: number) => string;
 
 /** A step of an album: who did it, and their sentence or drawing. */
 function Step({ entry, step, name }: { entry: DrawPassEntry; step: number; name: Name }) {
-  const author = name(entry.author);
+  const author = entry.author === null ? '' : name(entry.author);
   const missing = entry.kind === 'text' ? entry.text === null : entry.strokes === null;
   return (
     <figure className="dp-step">
       <figcaption>
-        {step === 0
-          ? t`${ph({ author })} ha scritto`
-          : entry.kind === 'text'
-            ? t`${ph({ author })} ha indovinato`
-            : t`${ph({ author })} ha disegnato`}
+        {entry.author === null
+          ? t`Frase da disegnare`
+          : step === 0
+            ? t`${ph({ author })} ha scritto`
+            : entry.kind === 'text'
+              ? t`${ph({ author })} ha indovinato`
+              : t`${ph({ author })} ha disegnato`}
       </figcaption>
       {missing ? (
         <p className="dp-missing">{t`Tempo scaduto: qui non c'è niente.`}</p>
