@@ -51,6 +51,30 @@ test('online room: a game goes on from another page after a reload', async ({ br
   await play(second, first, 5);
 });
 
+test('online room: after closing its tab, a new one goes back to the game', async ({ browser }) => {
+  const { first, second, code } = await startTris(browser);
+  await play(first, second, 1);
+  const tab = await first.context().newPage();
+  await first.close();
+  await open(tab, '/game/tris');
+  await tab.getByRole('link', { name: 'Torna alla partita' }).click();
+  await expect(tab).toHaveURL(new RegExp(`/room/${code}$`));
+  await play(second, tab, 5);
+});
+
+test('online room: leaving works from a tab that lost the seat', async ({ browser }) => {
+  const { first, second, code } = await startTris(browser);
+  const tab = await first.context().newPage();
+  await open(tab, `/room/${code}`);
+  await expect(tab.locator('.tris-cell')).toHaveCount(9);
+  await first.getByRole('button', { name: 'Esci' }).click();
+  await first
+    .getByRole('dialog')
+    .getByRole('button', { name: /Abbandona|Esci/ })
+    .click();
+  await expect(second.locator('.tris-cell')).toHaveCount(0);
+});
+
 test('online room: rematch when both players ask for it', async ({ browser }) => {
   const { anna, first, second } = await startTris(browser);
   // First player wins on the top row.

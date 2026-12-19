@@ -16,6 +16,7 @@ import {
   newMarathon,
   pickGame,
   recordMarathonGame,
+  type AwayGame,
   type Lang,
   type Marathon,
   type GameId,
@@ -492,13 +493,14 @@ export class Lobby {
 
   /**
    * With `tab`, only if that tab holds the seat: the player's other tabs and
-   * devices, open on other pages, don't take them out of their room.
+   * devices, open on other pages, don't take them out of their room. With
+   * the room's `code` (untrusted) they leave it on purpose, from any tab.
    */
-  leave(playerId: PlayerId, tab?: string | null) {
+  leave(playerId: PlayerId, tab?: string | null, code?: unknown) {
     if (this.frozen) return;
     const room = this.playerRoom.get(playerId);
     if (!room) return;
-    if (tab !== undefined && room.player(playerId)?.tab !== tab) return;
+    if (tab !== undefined && room.code !== code && room.player(playerId)?.tab !== tab) return;
     this.removePlayer(room, playerId);
   }
 
@@ -793,11 +795,22 @@ export class Lobby {
     this.hooks.changed(room);
   }
 
+  /** A game is on. A marathon under way counts too: leaving would wipe it out. */
+  private underWay(room: Room) {
+    const m = room.marathon;
+    return room.status === 'playing' || (!!m && m.picks.length > 0 && !marathonOutcome(m));
+  }
+
+  /** The game a player can go back to: under way, with none of their tabs in it. */
+  awayGame(playerId: PlayerId): AwayGame | null {
+    const room = this.playerRoom.get(playerId);
+    if (!room || room.player(playerId)?.socketId !== null || !this.underWay(room)) return null;
+    return { code: room.code, gameId: room.status === 'playing' ? room.gameId : null };
+  }
+
   /** A disconnected player keeps their seat for a while. */
   private away(room: Room, p: Player) {
-    // A marathon under way waits as long as a game: leaving would wipe it out.
-    const m = room.marathon;
-    const busy = room.status === 'playing' || (!!m && m.picks.length > 0 && !marathonOutcome(m));
+    const busy = this.underWay(room);
     const delay = busy ? GRACE_PLAYING_MS : GRACE_MS;
     clearTimeout(p.timer);
     p.waiting = false;

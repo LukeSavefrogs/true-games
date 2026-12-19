@@ -129,17 +129,31 @@ const presence = new Presence(
   },
 );
 
+/** Players told that they have a game to go back to. */
+const toldAway = new Set<string>();
+const refreshAway = (id: string) => {
+  const game = lobby.awayGame(id);
+  if (!!game === toldAway.has(id)) return;
+  if (game) toldAway.add(id);
+  else toldAway.delete(id);
+  io.to(personal(id)).emit('game:away', game);
+};
+
 const lobby = new Lobby({
   // Everyone gets their own view: players don't see others' secrets.
   changed: (room) => {
     for (const p of room.players) {
       if (p.socketId) io.to(p.socketId).emit('room:update', room.view(p.id));
       presence.refresh(p.id);
+      refreshAway(p.id);
     }
     const publicView = room.view(null);
     for (const s of room.spectators) io.to(s).emit('room:update', publicView);
   },
-  left: (id) => presence.refresh(id),
+  left: (id) => {
+    presence.refresh(id);
+    refreshAway(id);
+  },
   closed: (room) => {
     io.to(room.code).emit('room:closed', room.code);
     io.in(room.code).socketsLeave(room.code);
@@ -352,6 +366,12 @@ io.on('connection', (socket) => {
   presence.connect(playerId, socket.id);
   const rejoined = lobby.connect(playerId, socket.id, tab);
   if (rejoined) enter(rejoined.code);
+  // Their tabs already open know: tell this one too.
+  const awayGame = lobby.awayGame(playerId);
+  if (awayGame) {
+    toldAway.add(playerId);
+    socket.emit('game:away', awayGame);
+  }
 
   socket.on('room:create', async (p, ack) => {
     const named = await playerName(p?.name);
@@ -391,10 +411,10 @@ io.on('connection', (socket) => {
     reply(ack, { ok: true, code: res.value.code });
   });
 
-  socket.on('room:leave', () => {
+  socket.on('room:leave', (p) => {
     exit();
     lobby.unwatch(socket.id);
-    lobby.leave(playerId, tab);
+    lobby.leave(playerId, tab, p?.code);
     presence.refresh(playerId);
   });
 

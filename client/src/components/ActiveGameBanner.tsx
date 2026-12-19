@@ -3,14 +3,16 @@ import { Play } from 'lucide-react';
 import { Link, useLocation } from 'react-router';
 import { findGame } from '../games';
 import { tr } from '../i18n';
-import { useActiveGame } from '../net/activeGame';
+import { useActiveGame, useAwayGame } from '../net/activeGame';
 
 /** On every other page, a way back to the game you are playing (or its result). */
 export function ActiveGameBanner() {
-  const active = useActiveGame();
+  const here = useActiveGame();
+  const away = useAwayGame();
+  const active = here ?? (away && { ...away, over: false });
   const { pathname } = useLocation();
   if (!active || pathname.toUpperCase() === `/ROOM/${active.code}`) return null;
-  const game = findGame(active.gameId);
+  const game = findGame(active.gameId ?? undefined);
   const Icon = game?.icon ?? Play;
   return (
     <div className="banner" role="status">

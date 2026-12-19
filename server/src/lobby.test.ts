@@ -196,6 +196,37 @@ describe('rooms', () => {
       expect(room.status).toBe('lobby');
     });
 
+    it('leaves on purpose from a tab that lost the seat', () => {
+      const { lobby, room } = onTab();
+      join(lobby, room, 'b');
+      lobby.start('host');
+      lobby.join('host', 's2', 'Host', null, room.code, 'other');
+      lobby.leave('host', 'tab', 'ZZZZ');
+      expect(room.status).toBe('playing');
+      lobby.leave('host', 'tab', room.code);
+      expect(lobby.roomOf('host')).toBeUndefined();
+      expect(room.status).toBe('lobby');
+    });
+
+    it('knows the game to go back to, while no tab is in it', () => {
+      const { lobby, room } = onTab();
+      join(lobby, room, 'b');
+      lobby.disconnect('host', 's-host');
+      expect(lobby.awayGame('host')).toBeNull(); // only waiting
+      lobby.start('host');
+      expect(lobby.awayGame('host')).toEqual({ code: room.code, gameId: 'tris' });
+      expect(lobby.awayGame('b')).toBeNull();
+      expect(lobby.awayGame('nobody')).toBeNull();
+      lobby.join('host', 's2', 'Host', null, room.code, 'other');
+      expect(lobby.awayGame('host')).toBeNull();
+
+      const marathon = onTab('tris', { length: 5 });
+      join(marathon.lobby, marathon.room, 'b');
+      marathon.lobby.pick('host', 'tris');
+      marathon.lobby.disconnect('host', 's-host');
+      expect(marathon.lobby.awayGame('host')).toEqual({ code: marathon.room.code, gameId: null });
+    });
+
     it('remembers the tab after a restart', () => {
       const { lobby, room } = onTab();
       const next = setup().lobby;

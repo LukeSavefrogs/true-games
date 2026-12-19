@@ -236,8 +236,11 @@ export interface ClientToServer {
   'room:join': (p: { code: string; name: string }, ack: (r: Ack<{ code: string; you: PlayerId }>) => void) => void;
   /** Watches a room without taking a seat (spectator screen). */
   'room:watch': (p: { code: string }, ack: (r: Ack<{ code: string }>) => void) => void;
-  /** Leaves the room, either as a player or as a spectator. */
-  'room:leave': () => void;
+  /**
+   * Leaves the room, either as a player or as a spectator. With its `code`, on
+   * purpose: from any tab. Without, the player's seat in another tab is kept.
+   */
+  'room:leave': (p?: { code: string }) => void;
   /** The host changes the rule variants (not during the game). */
   'room:options': (p: { options: unknown }, ack: (r: Ack) => void) => void;
   'game:start': (ack: (r: Ack) => void) => void;
@@ -313,10 +316,18 @@ export interface ClientToServer {
   'presence:local': (p: { playing: boolean }) => void;
 }
 
+/** A game of the player left without a tab (`gameId` is null between the games of a marathon). */
+export interface AwayGame {
+  code: string;
+  gameId: GameId | null;
+}
+
 export interface ServerToClient {
   'room:update': (room: RoomView) => void;
   /** The room no longer exists (all players have left). */
   'room:closed': (code: string) => void;
+  /** The player has a game to go back to, or no longer has one (null). */
+  'game:away': (game: AwayGame | null) => void;
   /** Friends or requests changed: reload the list. */
   'friends:changed': () => void;
   /** A friend went online, offline, into or out of a game (online or on their device). */

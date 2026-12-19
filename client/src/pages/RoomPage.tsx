@@ -24,7 +24,7 @@ import { preloadGame } from '../games/lazyGame';
 import { listNames, tr } from '../i18n';
 import { MarathonBanner, MarathonEnd, MarathonLobby } from '../marathon/MarathonRoom';
 import { useAccount } from '../net/account';
-import { currentActiveGame, leaveGame, leaveIdleRoom, setActiveGame } from '../net/activeGame';
+import { currentActiveGame, currentAwayGame, leaveGame, leaveIdleRoom, setActiveGame } from '../net/activeGame';
 import { getName } from '../net/storage';
 import { useRoom } from '../net/useRoom';
 import Door from '~icons/noto/door';
@@ -36,7 +36,10 @@ export function RoomPage() {
   const navigate = useNavigate();
   // Decided on arrival only: switching the wrapper later (e.g. once the game
   // starts and becomes the active one) would remount the room mid-game.
-  const rejoining = useMemo(() => currentActiveGame()?.code === code.toUpperCase(), [code]);
+  const rejoining = useMemo(
+    () => [currentActiveGame()?.code, currentAwayGame()?.code].includes(code.toUpperCase()),
+    [code],
+  );
   if (account === undefined) return null;
   // With an account the server always uses the username.
   const name = account ? account.username : guestName;
@@ -104,7 +107,7 @@ function Room({ code, name, changeName }: { code: string; name: string; changeNa
   function exit() {
     setConfirmLeave(false);
     // Not in this room (e.g. it wasn't found): don't leave a game elsewhere.
-    if (me) leaveGame();
+    if (me) leaveGame(code);
     else leaveIdleRoom();
     navigate(room ? (room.marathon ? '/marathon' : `/game/${room.gameId}`) : '/games', { replace: playing });
   }
@@ -212,7 +215,7 @@ function Room({ code, name, changeName }: { code: string; name: string; changeNa
             })
           : t`Non ci sono più abbastanza giocatori per la rivincita.`;
     end = marathon ? (
-      <MarathonEnd room={marathon} me={me} points={detail} onStart={start} onBack={leaveGame} />
+      <MarathonEnd room={marathon} me={me} points={detail} onStart={start} onBack={() => leaveGame(code)} />
     ) : (
       <EndScreen
         outcome={outcome}
@@ -221,7 +224,7 @@ function Room({ code, name, changeName }: { code: string; name: string; changeNa
         rematchDisabled={!!blocked}
         rematchAsked={asked}
         rematchCount={room.rematch.length > 0 && !blocked ? `${room.rematch.length}/${room.players.length}` : undefined}
-        onBack={leaveGame}
+        onBack={() => leaveGame(code)}
       >
         {canInvite && <RoomInvites room={room} />}
         <RematchStatus room={room} me={me} blocked={blocked} />
