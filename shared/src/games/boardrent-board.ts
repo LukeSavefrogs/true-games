@@ -55,33 +55,33 @@ export const BOARD_RENT_SQUARES: readonly BoardRentSquare[] = [
   station(msg('Stazione Nord')),
   street('Corso Europa', 'sky', 100, 50, 6, 30, 90, 270, 400, 550),
   card('chance'),
-  street('Via dei Tigli', 'sky', 100, 50, 6, 30, 90, 270, 400, 550),
-  street('Via delle Rose', 'sky', 120, 50, 8, 40, 100, 300, 450, 600),
-  { kind: 'jail', name: msg('Prigione') },
+  street('Via delle Rose', 'sky', 100, 50, 6, 30, 90, 270, 400, 550),
+  street('Viale dei Platani', 'sky', 120, 50, 8, 40, 100, 300, 450, 600),
+  { kind: 'jail', name: msg('Prigione / Solo in transito') },
   street('Via Marconi', 'pink', 140, 100, 10, 50, 150, 450, 625, 750),
   utility(msg('Società Elettrica')),
   street('Corso Roma', 'pink', 140, 100, 10, 50, 150, 450, 625, 750),
-  street('Via Puccini', 'pink', 160, 100, 12, 60, 180, 500, 700, 900),
+  street('Piazza del Sole', 'pink', 160, 100, 12, 60, 180, 500, 700, 900),
   station(msg('Stazione Sud')),
   street('Piazza Cavour', 'orange', 180, 100, 14, 70, 200, 550, 750, 950),
   card('chest'),
-  street('Via Manzoni', 'orange', 180, 100, 14, 70, 200, 550, 750, 950),
-  street('Via Milano', 'orange', 200, 100, 16, 80, 220, 600, 800, 1000),
+  street('Via Milano', 'orange', 180, 100, 14, 70, 200, 550, 750, 950),
+  street('Corso Garibaldi', 'orange', 200, 100, 16, 80, 220, 600, 800, 1000),
   { kind: 'parking', name: msg('Parcheggio gratuito') },
   street('Corso Vittorio', 'red', 220, 150, 18, 90, 250, 700, 875, 1050),
   card('chance'),
-  street('Corso Garibaldi', 'red', 220, 150, 18, 90, 250, 700, 875, 1050),
-  street('Via Roma', 'red', 240, 150, 20, 100, 300, 750, 925, 1100),
+  street('Via Firenze', 'red', 220, 150, 18, 90, 250, 700, 875, 1050),
+  street('Piazza Venezia', 'red', 240, 150, 20, 100, 300, 750, 925, 1100),
   station(msg('Stazione Est')),
   street('Piazza Duomo', 'yellow', 260, 150, 22, 110, 330, 800, 975, 1150),
-  street('Via Mazzini', 'yellow', 260, 150, 22, 110, 330, 800, 975, 1150),
+  street('Viale dei Fiori', 'yellow', 260, 150, 22, 110, 330, 800, 975, 1150),
   utility(msg('Società Acquedotto')),
-  street('Viale dei Fiori', 'yellow', 280, 150, 24, 120, 360, 850, 1025, 1200),
+  street('Corso Italia', 'yellow', 280, 150, 24, 120, 360, 850, 1025, 1200),
   { kind: 'goToJail', name: msg('Vai in prigione') },
   street('Via Torino', 'green', 300, 200, 26, 130, 390, 900, 1100, 1275),
-  street('Via Napoli', 'green', 300, 200, 26, 130, 390, 900, 1100, 1275),
+  street('Corso Dante', 'green', 300, 200, 26, 130, 390, 900, 1100, 1275),
   card('chest'),
-  street('Corso Cavour', 'green', 320, 200, 28, 150, 450, 1000, 1200, 1400),
+  street('Viale della Libertà', 'green', 320, 200, 28, 150, 450, 1000, 1200, 1400),
   station(msg('Stazione Ovest')),
   card('chance'),
   street('Viale dei Pini', 'blue', 350, 200, 35, 175, 500, 1100, 1300, 1500),
@@ -95,11 +95,13 @@ export type BoardRentEffect =
   | { kind: 'cash'; amount: number }
   /** Money from every other player. */
   | { kind: 'collect'; amount: number }
+  /** Money to every other player. */
+  | { kind: 'treat'; amount: number }
   /** Pays the bank for each house and hotel owned. */
   | { kind: 'repairs'; house: number; hotel: number }
   /** Forward to a square, collecting at the start. */
   | { kind: 'goTo'; to: number }
-  /** Forward to the next station. */
+  /** Forward to the next station, where the rent is double. */
   | { kind: 'nextStation' }
   | { kind: 'back'; steps: number }
   | { kind: 'jail' }
@@ -113,36 +115,42 @@ export interface BoardRentCard {
 
 export const BOARD_RENT_CARDS: Readonly<Record<BoardRentDeck, readonly BoardRentCard[]>> = {
   chance: [
-    { text: msg('Uscita gratis di prigione: conservala finché ti serve.'), effect: { kind: 'free' } },
-    { text: msg('Multa per divieto di sosta: paga $15.'), effect: { kind: 'cash', amount: -15 } },
     { text: msg('Avanza fino al Via! e ritira $200.'), effect: { kind: 'goTo', to: 0 } },
-    { text: msg('Ti hanno colto sul fatto: vai in prigione.'), effect: { kind: 'jail' } },
-    { text: msg('Hai sbagliato strada: torna indietro di 3 caselle.'), effect: { kind: 'back', steps: 3 } },
-    { text: msg('Il treno sta per partire: avanza fino alla prossima stazione.'), effect: { kind: 'nextStation' } },
-    { text: msg('Appuntamento in Via Puccini: avanza fin lì.'), effect: { kind: 'goTo', to: 14 } },
-    { text: msg('Shopping in Via Roma: avanza fin lì.'), effect: { kind: 'goTo', to: 24 } },
-    { text: msg('Invito a cena in Piazza della Vittoria: avanza fin lì.'), effect: { kind: 'goTo', to: 39 } },
+    { text: msg('Vai in prigione, senza passare dal Via!'), effect: { kind: 'jail' } },
+    { text: msg('Uscita gratis di prigione: conservala o scambiala.'), effect: { kind: 'free' } },
+    { text: msg('Avanza fino a Corso Roma.'), effect: { kind: 'goTo', to: 13 } },
+    { text: msg('Avanza fino a Piazza della Vittoria.'), effect: { kind: 'goTo', to: 39 } },
     {
-      text: msg('Lavori in corso: paga $25 per ogni casa e $100 per ogni albergo.'),
+      text: msg("Avanza fino alla prossima stazione: se è di un altro, paghi il doppio dell'affitto."),
+      effect: { kind: 'nextStation' },
+    },
+    { text: msg('Fai 3 passi indietro.'), effect: { kind: 'back', steps: 3 } },
+    { text: msg('Multa per eccesso di velocità: paga $15.'), effect: { kind: 'cash', amount: -15 } },
+    { text: msg('Dividendi della banca: ricevi $50.'), effect: { kind: 'cash', amount: 50 } },
+    {
+      text: msg('Lavori di ristrutturazione: paga $25 per ogni casa e $100 per ogni albergo.'),
       effect: { kind: 'repairs', house: 25, hotel: 100 },
     },
-    { text: msg('Il tuo investimento ha reso bene: ricevi $50.'), effect: { kind: 'cash', amount: 50 } },
-    { text: msg('Hai vinto un concorso di acquerelli: ricevi $150.'), effect: { kind: 'cash', amount: 150 } },
+    {
+      text: msg('Ti eleggono presidente del turno: paga $50 a ogni giocatore.'),
+      effect: { kind: 'treat', amount: 50 },
+    },
+    { text: msg('Prestito in scadenza: ricevi $150.'), effect: { kind: 'cash', amount: 150 } },
   ],
   chest: [
-    { text: msg('Uscita gratis di prigione: conservala finché ti serve.'), effect: { kind: 'free' } },
-    { text: msg('Eredità inaspettata: ricevi $100.'), effect: { kind: 'cash', amount: 100 } },
-    { text: msg('È il tuo compleanno: ricevi $10 da ogni giocatore.'), effect: { kind: 'collect', amount: 10 } },
+    { text: msg('Avanza fino al Via! e ritira $200.'), effect: { kind: 'goTo', to: 0 } },
+    { text: msg('Vai in prigione, senza passare dal Via!'), effect: { kind: 'jail' } },
+    { text: msg('Uscita gratis di prigione: conservala o scambiala.'), effect: { kind: 'free' } },
     { text: msg('Errore della banca a tuo favore: ricevi $200.'), effect: { kind: 'cash', amount: 200 } },
-    { text: msg('Visita dal dentista: paga $50.'), effect: { kind: 'cash', amount: -50 } },
-    { text: msg('Hai venduto la vecchia bicicletta: ricevi $45.'), effect: { kind: 'cash', amount: 45 } },
-    { text: msg('Rimborso delle tasse: ricevi $20.'), effect: { kind: 'cash', amount: 20 } },
-    { text: msg('Retta della scuola: paga $100.'), effect: { kind: 'cash', amount: -100 } },
-    { text: msg('Secondo posto alla gara di torte: ricevi $25.'), effect: { kind: 'cash', amount: 25 } },
-    { text: msg('Controllo a sorpresa: vai in prigione.'), effect: { kind: 'jail' } },
-    { text: msg('Torna a casa: avanza fino al Via! e ritira $200.'), effect: { kind: 'goTo', to: 0 } },
+    { text: msg('Visita medica: paga $50.'), effect: { kind: 'cash', amount: -50 } },
+    { text: msg('Vendita di azioni: ricevi $50.'), effect: { kind: 'cash', amount: 50 } },
+    { text: msg('È il tuo compleanno: ricevi $10 da ogni giocatore.'), effect: { kind: 'collect', amount: 10 } },
+    { text: msg('Rimborso fiscale: ricevi $20.'), effect: { kind: 'cash', amount: 20 } },
+    { text: msg('Retta scolastica: paga $50.'), effect: { kind: 'cash', amount: -50 } },
+    { text: msg('Eredità inaspettata: ricevi $100.'), effect: { kind: 'cash', amount: 100 } },
+    { text: msg('Secondo posto al concorso di design: ricevi $10.'), effect: { kind: 'cash', amount: 10 } },
     {
-      text: msg('Tetti da rifare: paga $40 per ogni casa e $115 per ogni albergo.'),
+      text: msg('Manutenzione stradale: paga $40 per ogni casa e $115 per ogni albergo.'),
       effect: { kind: 'repairs', house: 40, hotel: 115 },
     },
   ],

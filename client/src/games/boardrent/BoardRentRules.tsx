@@ -5,6 +5,7 @@ import {
   BOARD_RENT_CASH,
   BOARD_RENT_JAIL_FEE,
   BOARD_RENT_JAIL_TRIES,
+  BOARD_RENT_MAX_SKIPS,
   BOARD_RENT_MAX_TRADES,
   BOARD_RENT_SALARY,
   BOARD_RENT_STATION_RENT,
@@ -21,6 +22,7 @@ export function BoardRentRules() {
   const stations = BOARD_RENT_STATION_RENT.map(money).join(', ');
   const [one, two] = BOARD_RENT_UTILITY_RENT;
   const trades = BOARD_RENT_MAX_TRADES;
+  const skips = BOARD_RENT_MAX_SKIPS;
   return (
     <RulesSections
       goal={
@@ -80,7 +82,7 @@ export function BoardRentRules() {
           </p>
           <h4>{t`Ipoteche e debiti`}</h4>
           <p>
-            {t`Un'ipoteca ti dà metà del prezzo, se sul gruppo non ci sono case. Per toglierla paghi il 10% in più. Se non riesci a pagare un debito nemmeno vendendo e ipotecando tutto vai in bancarotta, e quello che hai passa a chi dovevi pagare.`}
+            {t`Un'ipoteca ti dà metà del prezzo, se sul gruppo non ci sono case. Per toglierla paghi il 10% in più. Se non riesci a pagare un debito nemmeno vendendo e ipotecando tutto vai in bancarotta: quello che hai passa a chi dovevi pagare, oppure torna libero, come avete scelto nelle opzioni. Con un limite di tempo, va in bancarotta anche chi salta ${skips} turni di fila.`}
           </p>
         </>
       }

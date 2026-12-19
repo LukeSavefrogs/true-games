@@ -58,7 +58,6 @@ export function BoardRentLocal(_: { mode: LocalMode }) {
 const isCpu = (id: PlayerId) => id.startsWith('cpu');
 
 function BoardRentGame({ ids, options, onChange }: { ids: PlayerId[]; options: GameOptions; onChange: () => void }) {
-  const [round, setRound] = useSaved('round', 0);
   const [state, setState] = useSaved<BoardRentState>('state', () => boardrent.setup(ids, options));
   const [score, setScore] = useSaved('score', { win: 0, loss: 0 });
   const [busy, setBusy] = useState(false);
@@ -110,10 +109,7 @@ function BoardRentGame({ ids, options, onChange }: { ids: PlayerId[]; options: G
   }, [state, over]);
 
   function rematch() {
-    const r = round + 1;
-    setRound(r);
-    // Who starts goes round the table.
-    setState(boardrent.setup([...ids.slice(r % ids.length), ...ids.slice(0, r % ids.length)], options));
+    setState(boardrent.setup(ids, options));
   }
 
   return (

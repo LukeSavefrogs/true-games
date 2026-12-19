@@ -32,6 +32,8 @@ export const BOARD_RENT_MIN_RAISE = 10;
 export const BOARD_RENT_TRADE_MS = 45_000;
 /** Trades a player can propose in one turn, so nobody is flooded with them. */
 export const BOARD_RENT_MAX_TRADES = 3;
+/** Turns in a row without a move (the time ran out) that lead to bankruptcy. */
+export const BOARD_RENT_MAX_SKIPS = 2;
 export const BOARD_RENT_STATION_RENT = [25, 50, 100, 200] as const;
 /** Times the dice, with one and with both utilities. */
 export const BOARD_RENT_UTILITY_RENT = [4, 10] as const;
@@ -47,6 +49,15 @@ export const BOARD_RENT_OPTIONS: readonly GameOption[] = [
       { value: 'none', label: msg('Senza limiti') },
       { value: '60', label: msg('A tempo: 60 secondi per mossa') },
       { value: '30', label: msg('A tempo: 30 secondi per mossa') },
+    ],
+  },
+  {
+    id: 'bankruptcy',
+    label: msg('Chi fallisce per un altro giocatore'),
+    default: 'creditor',
+    choices: [
+      { value: 'creditor', label: msg('Lascia tutto a chi doveva pagare') },
+      { value: 'bank', label: msg('Le sue proprietà tornano libere') },
     ],
   },
 ];
@@ -117,6 +128,8 @@ export interface BoardRentState {
   players: PlayerId[];
   /** Seconds per move, 0 = no limit. */
   timer: number;
+  /** Does who goes bankrupt leave everything to the creditor (or to the bank)? */
+  inherit: boolean;
   cash: number[];
   pos: number[];
   alive: boolean[];
@@ -132,6 +145,10 @@ export interface BoardRentState {
   /** Cards still to draw, the next one first. */
   decks: Record<BoardRentDeck, number[]>;
   turn: number;
+  /** Has the current player made a move this turn? */
+  acted: boolean;
+  /** Turns in a row each player has let pass without a move. */
+  skipped: number[];
   phase: BoardRentPhase;
   /** Doubles rolled in a row this turn. */
   doubles: number;
@@ -319,6 +336,13 @@ function enter(s: BoardRentState, phase: BoardRentPhase, now: number) {
 }
 
 function nextTurn(s: BoardRentState, now: number) {
+  const me = s.turn;
+  if (s.alive[me]) {
+    s.skipped[me] = s.acted ? 0 : s.skipped[me] + 1;
+    if (s.skipped[me] >= BOARD_RENT_MAX_SKIPS) bankrupt(s, me, null);
+    if (s.winner !== null) return;
+  }
+  s.acted = false;
   do s.turn = (s.turn + 1) % s.players.length;
   while (!s.alive[s.turn]);
   s.doubles = 0;
@@ -330,6 +354,7 @@ function nextTurn(s: BoardRentState, now: number) {
 
 /** Goes on once nothing is left to settle on the square. */
 function proceed(s: BoardRentState, now: number) {
+  settle(s);
   if (s.phase === 'over') return;
   if (s.debts.length) enter(s, 'debt', now);
   else if (!s.alive[s.turn]) nextTurn(s, now);
@@ -343,8 +368,9 @@ function proceed(s: BoardRentState, now: number) {
 const freeCardOf = (deck: BoardRentDeck) => BOARD_RENT_CARDS[deck].findIndex((c) => c.effect.kind === 'free');
 
 /** A player who can't pay leaves everything to the creditor, or to the bank. */
-function bankrupt(s: BoardRentState, player: number, to: number | null) {
-  note(s, { kind: 'bankrupt', player, to });
+function bankrupt(s: BoardRentState, player: number, creditor: number | null) {
+  note(s, { kind: 'bankrupt', player, to: creditor });
+  const to = s.inherit ? creditor : null;
   for (const i of boardRentOwned(s, player)) {
     const sq = boardRentProperty(i);
     if (sq.kind === 'street') s.cash[player] += (s.level[i] * sq.build) / 2;
@@ -378,6 +404,16 @@ function charge(s: BoardRentState, player: number, to: number | null, amount: nu
   else s.debts.push({ player, to, amount });
 }
 
+/** Pays the debts that can be paid by now; who can't raise the money any more is bankrupt. */
+function settle(s: BoardRentState) {
+  while (s.debts.length) {
+    const { player, to, amount } = s.debts[0];
+    if (s.alive[player] && s.cash[player] < amount && boardRentWorth(s, player) >= amount) return;
+    s.debts.shift();
+    if (s.alive[player]) charge(s, player, to, amount);
+  }
+}
+
 function toJail(s: BoardRentState) {
   const me = s.turn;
   s.pos[me] = BOARD_RENT_JAIL;
@@ -388,7 +424,7 @@ function toJail(s: BoardRentState) {
 }
 
 /** Moves the current player forward, collecting at the start, and applies the square. */
-function walk(s: BoardRentState, steps: number, now: number) {
+function walk(s: BoardRentState, steps: number, now: number, times = 1) {
   const me = s.turn;
   const to = s.pos[me] + steps;
   s.pos[me] = to % BOARD_RENT_SQUARES.length;
@@ -397,11 +433,11 @@ function walk(s: BoardRentState, steps: number, now: number) {
     s.cash[me] += BOARD_RENT_SALARY;
     note(s, { kind: 'salary', player: me });
   }
-  land(s, now);
+  land(s, now, times);
 }
 
-/** Applies the square where the current player stopped. */
-function land(s: BoardRentState, now: number) {
+/** Applies the square where the current player stopped; a card can multiply the rent. */
+function land(s: BoardRentState, now: number, times = 1) {
   const me = s.turn;
   const at = s.pos[me];
   const sq = BOARD_RENT_SQUARES[at];
@@ -414,7 +450,7 @@ function land(s: BoardRentState, now: number) {
         enter(s, 'buy', now);
         return;
       }
-      const amount = owner === me ? 0 : boardRentDue(s, at);
+      const amount = owner === me ? 0 : boardRentDue(s, at) * times;
       if (amount) {
         note(s, { kind: 'rent', player: me, to: owner, at, amount });
         charge(s, me, owner, amount);
@@ -452,6 +488,10 @@ function drawCard(s: BoardRentState, deck: BoardRentDeck, now: number) {
       for (let i = 0; i < s.players.length && s.phase !== 'over'; i++)
         if (i !== me && s.alive[i]) charge(s, i, me, effect.amount);
       break;
+    case 'treat':
+      for (let i = 0; i < s.players.length && s.alive[me]; i++)
+        if (i !== me && s.alive[i]) charge(s, me, i, effect.amount);
+      break;
     case 'repairs': {
       const levels = boardRentOwned(s, me).map((i) => s.level[i]);
       const hotels = levels.filter((l) => l === BOARD_RENT_HOTEL).length;
@@ -465,7 +505,7 @@ function drawCard(s: BoardRentState, deck: BoardRentDeck, now: number) {
     case 'nextStation': {
       let steps = 1;
       while (BOARD_RENT_SQUARES[(s.pos[me] + steps) % size].kind !== 'station') steps++;
-      walk(s, steps, now);
+      walk(s, steps, now, 2);
       return;
     }
     case 'back':
@@ -555,11 +595,7 @@ function applyEstate(s: BoardRentState, player: number, type: BoardRentEstate, a
     note(s, { kind: type, player, at, amount });
   }
   // A debt is paid as soon as there is enough money.
-  if (s.phase === 'debt' && s.cash[player] >= s.debts[0].amount) {
-    const { to, amount } = s.debts.shift()!;
-    charge(s, player, to, amount);
-    proceed(s, now);
-  }
+  if (s.phase === 'debt' && s.cash[player] >= s.debts[0].amount) proceed(s, now);
 }
 
 /** The trade is over: the current player's time starts again from where it was. */
@@ -600,11 +636,13 @@ export const boardrent: TurnBasedGame<BoardRentState, BoardRentMove> = {
   options: BOARD_RENT_OPTIONS,
 
   setup(players, options?: GameOptions) {
-    const list = players.slice(0, 6);
+    // The order of play is drawn at random.
+    const list = shuffle(players.slice(0, 6));
     const deck = (d: BoardRentDeck) => shuffle(BOARD_RENT_CARDS[d].map((_, i) => i));
     const s: BoardRentState = {
       players: list,
       timer: options?.timer === '30' || options?.timer === '60' ? Number(options.timer) : 0,
+      inherit: options?.bankruptcy !== 'bank',
       cash: list.map(() => BOARD_RENT_CASH),
       pos: list.map(() => 0),
       alive: list.map(() => true),
@@ -615,6 +653,8 @@ export const boardrent: TurnBasedGame<BoardRentState, BoardRentMove> = {
       mortgaged: BOARD_RENT_SQUARES.map(() => false),
       decks: { chance: deck('chance'), chest: deck('chest') },
       turn: 0,
+      acted: false,
+      skipped: list.map(() => 0),
       phase: 'roll',
       doubles: 0,
       again: false,
@@ -714,6 +754,7 @@ export const boardrent: TurnBasedGame<BoardRentState, BoardRentMove> = {
     const s = clone(prev);
     const me = s.players.indexOf(player);
     const now = Date.now();
+    if (me === s.turn) s.acted = true;
     switch (move.type) {
       case 'roll':
         rollDice(s, [die(), die()], now);
