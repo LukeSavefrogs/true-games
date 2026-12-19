@@ -16,6 +16,7 @@
     "test": "vitest run",
     "test:watch": "vitest",
     "check:sounds": "node client/scripts/check-sounds.mjs",
+    "make:cover": "node client/scripts/make-cover.mjs",
     "e2e": "npm run build -w client -- --mode e2e && npm run build -w server && playwright test"
   },
   "devDependencies": {
