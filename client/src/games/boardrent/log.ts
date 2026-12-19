@@ -33,6 +33,8 @@ export function eventText(e: BoardRentEvent, nameOf: (player: number) => string)
       return t`${square} resta alla banca`;
     case 'rent':
       return t`${name}: affitto di ${square}, ${amount} → ${ph({ owner: nameOf(e.to) })}`;
+    case 'spared':
+      return t`${name}: niente affitto per ${square}, ${ph({ owner: nameOf(e.to) })} in prigione`;
     case 'tax':
       return t`${name}: ${square}, -${amount}`;
     case 'card':

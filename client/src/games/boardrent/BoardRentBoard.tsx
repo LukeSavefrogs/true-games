@@ -1,5 +1,11 @@
 import { ph, t } from '@lingui/core/macro';
-import { BOARD_RENT_HOTEL, BOARD_RENT_SQUARES, type BoardRentSquare, type BoardRentTableState } from '@veroplay/shared';
+import {
+  BOARD_RENT_HOTEL,
+  BOARD_RENT_SQUARES,
+  boardRentJailed,
+  type BoardRentSquare,
+  type BoardRentTableState,
+} from '@veroplay/shared';
 import {
   Bird,
   Car,
@@ -89,6 +95,7 @@ function squareLabel(view: BoardRentTableState, at: number, name: (player: numbe
   const owner = view.owner[at];
   if (owner !== null) parts.push(t`proprietario: ${ph({ name: name(owner) })}`);
   if (view.mortgaged[at]) parts.push(t`ipotecata`);
+  if (boardRentJailed(view, at)) parts.push(t`proprietario in prigione: niente affitto`);
   if (view.level[at] === BOARD_RENT_HOTEL) parts.push(t`albergo`);
   else if (view.level[at]) parts.push(t`case: ${ph({ n: view.level[at] })}`);
   return parts.join(', ');
@@ -101,13 +108,15 @@ interface Props {
   name: (player: number) => string;
   /** Square to point out (e.g. the one for sale). */
   focus: number | null;
+  /** Squares where somebody has just built. */
+  built: number[];
   onOpen: (at: number) => void;
   /** In the middle of the board. */
   children: ReactNode;
 }
 
 /** The board: tap a property to see its contract. */
-export function BoardRentBoard({ view, pos, name, focus, onOpen, children }: Props) {
+export function BoardRentBoard({ view, pos, name, focus, built, onOpen, children }: Props) {
   return (
     <div className="br-board">
       {BOARD_RENT_SQUARES.map((sq, at) => {
@@ -121,7 +130,9 @@ export function BoardRentBoard({ view, pos, name, focus, onOpen, children }: Pro
           at % 10 === 0 && 'corner',
           sq.kind === 'card' && sq.deck,
           view.mortgaged[at] && 'mortgaged',
+          boardRentJailed(view, at) && 'locked',
           focus === at && 'focus',
+          built.includes(at) && 'built',
         ];
         const content = (
           <>

@@ -68,17 +68,18 @@ export function BoardRentRules() {
             <li>
               <Trans>
                 <b>Prigione</b>: esci con un doppio, pagando {fee} o con la carta. Al tentativo numero {tries} senza
-                doppio paghi e ti muovi. Chi ci passa sopra è solo in transito.
+                doppio paghi e ti muovi. Chi ci passa sopra è solo in transito. Finché sei dentro non incassi affitti:
+                le tue proprietà hanno le sbarre.
               </Trans>
             </li>
           </ul>
           <h4>{t`Costruire`}</h4>
           <p>
-            {t`Con tutte le proprietà di un colore l'affitto dei terreni raddoppia e puoi costruire: fino a 4 case, poi l'albergo, sempre in modo uniforme nel gruppo. Alla banca le rivendi a metà prezzo. Tocca una casella per vedere il contratto con tutti gli affitti.`}
+            {t`Con tutte le proprietà di un colore l'affitto dei terreni raddoppia e puoi costruire: fino a 4 case, poi l'albergo, sempre in modo uniforme nel gruppo. Alla banca le rivendi a metà prezzo. Se nelle opzioni avete scelto di costruire solo dove ci si ferma, conta la casella del tuo ultimo lancio e non serve essere uniformi. Tocca una casella per vedere il contratto con tutti gli affitti.`}
           </p>
           <h4>{t`Scambi`}</h4>
           <p>
-            {t`Nel tuo turno puoi proporre fino a ${trades} scambi di soldi, proprietà e uscite gratis di prigione. I gruppi con delle case non si scambiano.`}
+            {t`Nel tuo turno puoi proporre fino a ${trades} scambi di soldi, proprietà e uscite gratis di prigione. Chi ne riceve uno può accettare, rifiutare o rilanciare cambiando soldi e proprietà. I gruppi con delle case non si scambiano.`}
           </p>
           <h4>{t`Ipoteche e debiti`}</h4>
           <p>

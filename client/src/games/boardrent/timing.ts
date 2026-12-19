@@ -12,6 +12,8 @@ export const BOARD_RENT_JUMP_MS = 600;
 export const BOARD_RENT_NOTICE_MS = 3500;
 /** The same for your own cards and payments. */
 export const BOARD_RENT_OWN_NOTICE_MS = 6000;
+/** How long the last buildings of another player are pointed out. */
+export const BOARD_RENT_BUILT_MS = 4000;
 /** Shorter for the card that ends the game. */
 export const BOARD_RENT_LAST_CARD_MS = 1800;
 

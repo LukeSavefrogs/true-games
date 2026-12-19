@@ -8,6 +8,7 @@ import {
   boardRentEstateError,
   boardRentGroupBuilt,
   boardRentHasGroup,
+  boardRentJailed,
   boardRentMortgage,
   boardRentOwned,
   boardRentProperty,
@@ -16,6 +17,7 @@ import {
   type BoardRentEstate,
   type BoardRentGoods,
   type BoardRentMove,
+  type BoardRentTrade,
   type BoardRentView,
 } from '@veroplay/shared';
 import { ArrowLeftRight, Hammer, HandCoins, KeyRound, X } from 'lucide-react';
@@ -89,7 +91,8 @@ export function DeedDialog({ view, name, busy, onMove, onClose, at }: TableProps
   const level = view.level[at];
   const full = owner !== null && boardRentHasGroup(view, owner, at);
   const due = owner === null ? 0 : boardRentDue(view, at);
-  const charging = owner !== null && !view.mortgaged[at];
+  const jailed = boardRentJailed(view, at);
+  const charging = owner !== null && !view.mortgaged[at] && !jailed;
 
   const actions: { type: BoardRentEstate; label: string }[] = view.mortgaged[at]
     ? [{ type: 'redeem', label: t`Togli ipoteca (-${ph({ amount: money(boardRentRedeemCost(at)) })})` }]
@@ -167,6 +170,7 @@ export function DeedDialog({ view, name, busy, onMove, onClose, at }: TableProps
       <p className="br-deed-owner">
         {owner === null ? t`Ancora della banca` : mine ? t`È tua` : t`Proprietà di ${ph({ name: name(owner) })}`}
         {view.mortgaged[at] && ` · ${t`ipotecata, non si paga affitto`}`}
+        {jailed && ` · ${t`in prigione, non si paga affitto`}`}
       </p>
       {mine && (
         <div className="br-deed-actions">
@@ -273,9 +277,11 @@ export function BuildDialog({ view, busy, onMove, onClose }: TableProps) {
   return (
     <Dialog title={t`Costruisci`} onClose={onClose}>
       <p className="hint">
-        {groups.length
-          ? t`Costruisci in modo uniforme: prima una casa su ogni proprietà del gruppo, poi la seconda. Dopo 4 case viene l'albergo. Vendendo riprendi metà del costo.`
-          : t`Per costruire ti servono tutte le proprietà di un colore.`}
+        {groups.length && view.landing
+          ? t`Puoi costruire solo sulla proprietà dove ti sei appena fermato, se hai tutto il gruppo. Dopo 4 case viene l'albergo. Vendendo riprendi metà del costo.`
+          : groups.length
+            ? t`Costruisci in modo uniforme: prima una casa su ogni proprietà del gruppo, poi la seconda. Dopo 4 case viene l'albergo. Vendendo riprendi metà del costo.`
+            : t`Per costruire ti servono tutte le proprietà di un colore.`}
       </p>
       {groups.map((group) => {
         const sq = boardRentProperty(group[0]);
@@ -389,27 +395,37 @@ function GoodsForm({
   );
 }
 
-/** Proposes a trade to another player. */
-export function TradeDialog({ view, name, busy, onMove, onClose }: TableProps) {
+/** Proposes a trade to another player, or answers `counter` with a different one. */
+export function TradeDialog({ view, name, busy, onMove, onClose, counter }: TableProps & { counter?: BoardRentTrade }) {
   const { me } = view;
   const others = view.players.flatMap((_, i) => (i !== me && view.alive[i] ? [i] : []));
-  const [to, setTo] = useState(others[0]);
-  const [give, setGive] = useState(NOTHING);
-  const [get, setGet] = useState(NOTHING);
-  const mine = !busy && view.turn === me && !view.trade && (view.phase === 'roll' || view.phase === 'end');
-  const error = mine ? boardRentTradeError(view, { from: me, to, give, get }) : t`Puoi proporre scambi nel tuo turno`;
+  const [to, setTo] = useState(counter?.from ?? others[0]);
+  // A counter-offer starts from the offer, seen from this side.
+  const [give, setGive] = useState(counter?.get ?? NOTHING);
+  const [get, setGet] = useState(counter?.give ?? NOTHING);
+  const mine = counter
+    ? view.trade?.to === me
+    : !busy && view.turn === me && !view.trade && (view.phase === 'roll' || view.phase === 'end');
+  const late = counter ? t`La proposta non c'è più` : t`Puoi proporre scambi nel tuo turno`;
+  const error = mine ? boardRentTradeError(view, { from: me, to, give, get }) : late;
   return (
-    <Dialog title={t`Proponi uno scambio`} className="br-trade-dialog" onClose={onClose}>
-      <PlayerChips
-        view={view}
-        name={name}
-        players={others}
-        value={to}
-        onPick={(i) => {
-          setTo(i);
-          setGet(NOTHING);
-        }}
-      />
+    <Dialog
+      title={counter ? t`Rilancia a ${ph({ name: name(to) })}` : t`Proponi uno scambio`}
+      className="br-trade-dialog"
+      onClose={onClose}
+    >
+      {!counter && (
+        <PlayerChips
+          view={view}
+          name={name}
+          players={others}
+          value={to}
+          onPick={(i) => {
+            setTo(i);
+            setGet(NOTHING);
+          }}
+        />
+      )}
       <div className="br-trade-sides">
         <GoodsForm view={view} player={me} title={t`Dai`} value={give} onChange={setGive} />
         <GoodsForm view={view} player={to} title={t`Ricevi`} value={get} onChange={setGet} />
@@ -418,11 +434,11 @@ export function TradeDialog({ view, name, busy, onMove, onClose }: TableProps) {
         className="btn primary br-wide"
         disabled={error !== null}
         onClick={() => {
-          onMove({ type: 'trade', to, give, get });
+          onMove(counter ? { type: 'counter', give, get } : { type: 'trade', to, give, get });
           onClose();
         }}
       >
-        <ArrowLeftRight size={18} /> {t`Proponi`}
+        <ArrowLeftRight size={18} /> {counter ? t({ message: 'Rilancia', context: 'trade' }) : t`Proponi`}
       </button>
       <p className="hint br-reason">{error === null ? '' : tr(error)}</p>
     </Dialog>

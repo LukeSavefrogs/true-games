@@ -8,7 +8,7 @@ import { BOARD_RENT_JUMP_MS, BOARD_RENT_STEP_MS } from './timing';
 type CardEvent = Extract<BoardRentEvent, { kind: 'card' }>;
 type PaymentEvent = Extract<BoardRentEvent, { kind: 'rent' | 'tax' | 'freed' }>;
 
-/** Something shown on its own before the game goes on: a drawn card, or money you pay. */
+/** Something shown on its own before the game goes on: a drawn card, or money paid. */
 export interface BoardRentNotice {
   id: number;
   event: CardEvent | PaymentEvent;
@@ -16,10 +16,10 @@ export interface BoardRentNotice {
 
 type Step = { to: number; jump: boolean } | { card: BoardRentNotice };
 
-/** Cards are shown to everyone, payments only to who pays. */
+/** Cards and taxes are shown to everyone, a rent to who pays it and who gets it. */
 function noticeOf({ id, event }: BoardRentView['log'][number], me: number): BoardRentNotice | null {
-  if (event.kind === 'card') return { id, event };
-  if (event.kind === 'rent' || event.kind === 'tax') return event.player === me ? { id, event } : null;
+  if (event.kind === 'card' || event.kind === 'tax') return { id, event };
+  if (event.kind === 'rent') return event.player === me || event.to === me ? { id, event } : null;
   return event.kind === 'freed' && event.how === 'fee' && event.player === me ? { id, event } : null;
 }
 
@@ -55,6 +55,12 @@ export function useMoveAnimation(view: BoardRentView) {
   const steps = useMemo(() => stepsOf(view), [view.rolls]);
 
   useEffect(() => {
+    if (!rolling) return;
+    // Two dice: thrown, then the second one settles.
+    playSound('dice');
+    playSound('dice', DICE_ROLL_MS / 2, 0.7);
+  }, [rolling, view.rolls]);
+  useEffect(() => {
     if (!fresh) return;
     // A new game (rematch): nothing to play.
     if (!rolling) {
@@ -62,7 +68,6 @@ export function useMoveAnimation(view: BoardRentView) {
       setNoticed(view.seq);
       return;
     }
-    playSound('dice');
     const id = setTimeout(() => setSeen({ rolls: view.rolls, step: 0 }), DICE_ROLL_MS);
     return () => clearTimeout(id);
   }, [fresh, rolling, view.rolls, view.seq]);

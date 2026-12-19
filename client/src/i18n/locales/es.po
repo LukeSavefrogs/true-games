@@ -1118,6 +1118,21 @@ msgstr "Sus propiedades vuelven a estar libres"
 
 #. js-lingui-explicit-id
 #: ../shared/src/games/boardrent.ts
+msgid "Dove si costruisce"
+msgstr "Dónde se construye"
+
+#. js-lingui-explicit-id
+#: ../shared/src/games/boardrent.ts
+msgid "Su tutte le proprie proprietà"
+msgstr "En todas tus propiedades"
+
+#. js-lingui-explicit-id
+#: ../shared/src/games/boardrent.ts
+msgid "Solo dove ci si ferma"
+msgstr "Solo donde te detienes"
+
+#. js-lingui-explicit-id
+#: ../shared/src/games/boardrent.ts
 msgid "Non puoi farlo adesso"
 msgstr "No puedes hacerlo ahora"
 
@@ -1178,6 +1193,11 @@ msgstr "Ya hay un hotel"
 
 #. js-lingui-explicit-id
 #: ../shared/src/games/boardrent.ts
+msgid "Puoi costruire solo dove ti sei appena fermato"
+msgstr "Solo puedes construir donde te acabas de detener"
+
+#. js-lingui-explicit-id
+#: ../shared/src/games/boardrent.ts
 msgid "Costruisci in modo uniforme nel gruppo"
 msgstr "Construye de manera uniforme en el grupo"
 
@@ -1219,6 +1239,11 @@ msgstr "Estás fuera de la partida"
 #: ../shared/src/games/boardrent.ts
 msgid "Aspetta la risposta allo scambio"
 msgstr "Espera la respuesta al intercambio"
+
+#. js-lingui-explicit-id
+#: ../shared/src/games/boardrent.ts
+msgid "Troppi rilanci: puoi solo accettare o rifiutare"
+msgstr "Demasiadas contraofertas: solo puedes aceptar o rechazar"
 
 #. js-lingui-explicit-id
 #: ../shared/src/games/boardrent.ts
@@ -5056,6 +5081,10 @@ msgid "ipotecata"
 msgstr "hipotecada"
 
 #: src/games/boardrent/BoardRentBoard.tsx
+msgid "proprietario in prigione: niente affitto"
+msgstr "propietario en la cárcel: sin alquiler"
+
+#: src/games/boardrent/BoardRentBoard.tsx
 #: src/games/boardrent/log.ts
 msgid "albergo"
 msgstr "hotel"
@@ -5144,6 +5173,10 @@ msgid "ipotecata, non si paga affitto"
 msgstr "hipotecada, no se paga alquiler"
 
 #: src/games/boardrent/BoardRentDialogs.tsx
+msgid "in prigione, non si paga affitto"
+msgstr "en la cárcel, no se paga alquiler"
+
+#: src/games/boardrent/BoardRentDialogs.tsx
 msgid "Non puoi farlo adesso"
 msgstr "No puedes hacerlo ahora"
 
@@ -5168,6 +5201,10 @@ msgstr "Salidas gratis de la cárcel: {cards}"
 #: src/games/boardrent/BoardRentTable.tsx
 msgid "Costruisci"
 msgstr "Construir"
+
+#: src/games/boardrent/BoardRentDialogs.tsx
+msgid "Puoi costruire solo sulla proprietà dove ti sei appena fermato, se hai tutto il gruppo. Dopo 4 case viene l'albergo. Vendendo riprendi metà del costo."
+msgstr "Solo puedes construir en la propiedad donde te acabas de detener, si tienes todo el grupo. Después de 4 casas viene el hotel. Al vender recuperas la mitad del coste."
 
 #: src/games/boardrent/BoardRentDialogs.tsx
 msgid "Costruisci in modo uniforme: prima una casa su ogni proprietà del gruppo, poi la seconda. Dopo 4 case viene l'albergo. Vendendo riprendi metà del costo."
@@ -5210,8 +5247,16 @@ msgid "{title}: uscite gratis di prigione"
 msgstr "{title}: salidas gratis de la cárcel"
 
 #: src/games/boardrent/BoardRentDialogs.tsx
+msgid "La proposta non c'è più"
+msgstr "La propuesta ya no está"
+
+#: src/games/boardrent/BoardRentDialogs.tsx
 msgid "Puoi proporre scambi nel tuo turno"
 msgstr "Puedes proponer intercambios en tu turno"
+
+#: src/games/boardrent/BoardRentDialogs.tsx
+msgid "Rilancia a {name}"
+msgstr "Contraoferta a {name}"
 
 #: src/games/boardrent/BoardRentDialogs.tsx
 msgid "Proponi uno scambio"
@@ -5226,6 +5271,12 @@ msgstr "Das"
 #: src/games/boardrent/BoardRentTable.tsx
 msgid "Ricevi"
 msgstr "Recibes"
+
+#: src/games/boardrent/BoardRentDialogs.tsx
+#: src/games/boardrent/BoardRentTable.tsx
+msgctxt "trade"
+msgid "Rilancia"
+msgstr "Contraoferta"
 
 #: src/games/boardrent/BoardRentDialogs.tsx
 msgid "Proponi"
@@ -5279,8 +5330,24 @@ msgid "Pagamento"
 msgstr "Pago"
 
 #: src/games/boardrent/BoardRentNotice.tsx
+msgid "Ricevi {amount}"
+msgstr "Recibes {amount}"
+
+#: src/games/boardrent/BoardRentNotice.tsx
+msgid "Paghi {amount}"
+msgstr "Pagas {amount}"
+
+#: src/games/boardrent/BoardRentNotice.tsx
 msgid "Devi pagare"
 msgstr "Tienes que pagar"
+
+#: src/games/boardrent/BoardRentNotice.tsx
+msgid "{payer} ti paga"
+msgstr "{payer} te paga"
+
+#: src/games/boardrent/BoardRentNotice.tsx
+msgid "{payer} paga"
+msgstr "{payer} paga"
 
 #: src/games/boardrent/BoardRentNotice.tsx
 msgid "Affitto di {square}"
@@ -5333,16 +5400,16 @@ msgid "<0>Imprevisti e Probabilità</0>: peschi una carta e fai quello che dice.
 msgstr "<0>Suerte y Cofre</0>: robas una carta y haces lo que dice."
 
 #: src/games/boardrent/BoardRentRules.tsx
-msgid "<0>Prigione</0>: esci con un doppio, pagando {fee} o con la carta. Al tentativo numero {tries} senza doppio paghi e ti muovi. Chi ci passa sopra è solo in transito."
-msgstr "<0>Cárcel</0>: sales con un doble, pagando {fee} o con la carta. En el intento número {tries} sin doble pagas y te mueves. Quien cae allí solo está de paso."
+msgid "<0>Prigione</0>: esci con un doppio, pagando {fee} o con la carta. Al tentativo numero {tries} senza doppio paghi e ti muovi. Chi ci passa sopra è solo in transito. Finché sei dentro non incassi affitti: le tue proprietà hanno le sbarre."
+msgstr "<0>Cárcel</0>: sales con un doble, pagando {fee} o con la carta. En el intento número {tries} sin doble pagas y te mueves. Quien pasa por encima solo está de paso. Mientras estás dentro no cobras alquileres: tus propiedades tienen barrotes."
 
 #: src/games/boardrent/BoardRentRules.tsx
 msgid "Costruire"
 msgstr "Construir"
 
 #: src/games/boardrent/BoardRentRules.tsx
-msgid "Con tutte le proprietà di un colore l'affitto dei terreni raddoppia e puoi costruire: fino a 4 case, poi l'albergo, sempre in modo uniforme nel gruppo. Alla banca le rivendi a metà prezzo. Tocca una casella per vedere il contratto con tutti gli affitti."
-msgstr "Con todas las propiedades de un color el alquiler de los terrenos se duplica y puedes construir: hasta 4 casas, luego el hotel, siempre de manera uniforme en el grupo. Al banco se las revendes a mitad de precio. Toca una casilla para ver el contrato con todos los alquileres."
+msgid "Con tutte le proprietà di un colore l'affitto dei terreni raddoppia e puoi costruire: fino a 4 case, poi l'albergo, sempre in modo uniforme nel gruppo. Alla banca le rivendi a metà prezzo. Se nelle opzioni avete scelto di costruire solo dove ci si ferma, conta la casella del tuo ultimo lancio e non serve essere uniformi. Tocca una casella per vedere il contratto con tutti gli affitti."
+msgstr "Con todas las propiedades de un color el alquiler de los terrenos se duplica y puedes construir: hasta 4 casas, luego el hotel, siempre de manera uniforme en el grupo. Al banco se las vendes a mitad de precio. Si en las opciones habéis elegido construir solo donde uno se detiene, cuenta la casilla de tu último lanzamiento y no hace falta ser uniforme. Toca una casilla para ver el contrato con todos los alquileres."
 
 #: src/games/boardrent/BoardRentRules.tsx
 #: src/games/boardrent/BoardRentTable.tsx
@@ -5350,8 +5417,8 @@ msgid "Scambi"
 msgstr "Intercambios"
 
 #: src/games/boardrent/BoardRentRules.tsx
-msgid "Nel tuo turno puoi proporre fino a {trades} scambi di soldi, proprietà e uscite gratis di prigione. I gruppi con delle case non si scambiano."
-msgstr "En tu turno puedes proponer hasta {trades} intercambios de dinero, propiedades y salidas gratis de la cárcel. Los grupos con casas no se intercambian."
+msgid "Nel tuo turno puoi proporre fino a {trades} scambi di soldi, proprietà e uscite gratis di prigione. Chi ne riceve uno può accettare, rifiutare o rilanciare cambiando soldi e proprietà. I gruppi con delle case non si scambiano."
+msgstr "En tu turno puedes proponer hasta {trades} intercambios de dinero, propiedades y salidas gratis de la cárcel. Quien recibe uno puede aceptar, rechazar o hacer una contraoferta cambiando dinero y propiedades. Los grupos con casas no se intercambian."
 
 #: src/games/boardrent/BoardRentRules.tsx
 msgid "Ipoteche e debiti"
@@ -5374,9 +5441,20 @@ msgid "In prigione"
 msgstr "En la cárcel"
 
 #: src/games/boardrent/BoardRentTable.tsx
+#: src/games/farkle/FarkleTable.tsx
+#: src/games/fivedice/FiveDiceTable.tsx
+#: src/games/oca/OcaTable.tsx
+msgid "Lancia i dadi"
+msgstr "Tirar los dados"
+
+#: src/games/boardrent/BoardRentTable.tsx
 #: src/games/solitaire/SolitaireTable.tsx
 msgid "Tempo rimasto"
 msgstr "Tiempo restante"
+
+#: src/games/boardrent/BoardRentTable.tsx
+msgid "{name} ha costruito"
+msgstr "{name} ha construido"
 
 #: src/games/boardrent/BoardRentTable.tsx
 #: src/games/farkle/FarkleTable.tsx
@@ -5447,13 +5525,6 @@ msgid "Fine turno"
 msgstr "Terminar turno"
 
 #: src/games/boardrent/BoardRentTable.tsx
-#: src/games/farkle/FarkleTable.tsx
-#: src/games/fivedice/FiveDiceTable.tsx
-#: src/games/oca/OcaTable.tsx
-msgid "Lancia i dadi"
-msgstr "Tirar los dados"
-
-#: src/games/boardrent/BoardRentTable.tsx
 msgid "Doppio: tira ancora!"
 msgstr "¡Doble: tira otra vez!"
 
@@ -5522,6 +5593,10 @@ msgid "Ancora in gara: {names}"
 msgstr "Siguen pujando: {names}"
 
 #: src/games/boardrent/BoardRentTable.tsx
+msgid "{name} rilancia"
+msgstr "{name} hace una contraoferta"
+
+#: src/games/boardrent/BoardRentTable.tsx
 msgid "{name} ti propone uno scambio"
 msgstr "{name} te propone un intercambio"
 
@@ -5572,6 +5647,10 @@ msgstr "{square} se queda en el banco"
 #: src/games/boardrent/log.ts
 msgid "{name}: affitto di {square}, {amount} → {owner}"
 msgstr "{name}: alquiler de {square}, {amount} → {owner}"
+
+#: src/games/boardrent/log.ts
+msgid "{name}: niente affitto per {square}, {owner} in prigione"
+msgstr "{name}: sin alquiler por {square}, {owner} en la cárcel"
 
 #: src/games/boardrent/log.ts
 msgid "{name}: {square}, -{amount}"

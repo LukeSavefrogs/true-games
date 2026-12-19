@@ -3,6 +3,7 @@ import {
   BOARD_RENT_CARDS,
   BOARD_RENT_JAIL_FEE,
   BOARD_RENT_JAIL_TRIES,
+  BOARD_RENT_MAX_COUNTERS,
   BOARD_RENT_MIN_RAISE,
   boardRentActor,
   boardRentNextBid,
@@ -10,6 +11,7 @@ import {
   boardRentProperty,
   boardRentWorth,
   type BoardRentMove,
+  type BoardRentTrade,
   type BoardRentView,
   type PlayerId,
 } from '@veroplay/shared';
@@ -20,10 +22,11 @@ import { DieFace, useTumble } from '../../components/dice';
 import { TimerChip, useCountdown } from '../../components/TimerChip';
 import { SLOW_IDLE, TurnBanner } from '../../components/TurnBanner';
 import { tr } from '../../i18n';
-import { BoardRentBoard, money, Pawn, squareName } from './BoardRentBoard';
+import { BoardRentBoard, Buildings, money, Pawn, squareName } from './BoardRentBoard';
 import { BuildDialog, DeedDialog, EstateDialog, Goods, TradeDialog } from './BoardRentDialogs';
 import { BoardRentNotice } from './BoardRentNotice';
-import { deckName, eventText } from './log';
+import { deckName, eventText, levelText } from './log';
+import { BOARD_RENT_BUILT_MS } from './timing';
 import { useMoveAnimation } from './useMoveAnimation';
 import './boardrent.css';
 
@@ -39,7 +42,11 @@ interface Props {
   onBusy?: (busy: boolean) => void;
 }
 
-type Open = { kind: 'deed'; at: number } | { kind: 'estate'; player: number } | { kind: 'build' } | { kind: 'trade' };
+type Open =
+  | { kind: 'deed'; at: number }
+  | { kind: 'estate'; player: number }
+  | { kind: 'build' }
+  | { kind: 'trade'; counter?: BoardRentTrade };
 
 /** Sounds of what happens on the table, besides dice and steps. */
 const EVENT_SOUNDS: Partial<Record<BoardRentView['log'][number]['event']['kind'], SoundName>> = {
@@ -65,6 +72,34 @@ function useEventSounds({ log, seq }: BoardRentView) {
   }, [log, seq]);
 }
 
+/** What another player has just built, in a row: shown for a while, without stopping the game. */
+function useBuilt({ log, seq, me }: BoardRentView) {
+  const [seen, setSeen] = useState(seq);
+  const last = log.at(-1);
+  const isNew = last?.event.kind === 'build' && last.event.player !== me && last.id > seen;
+  const [shown, setShown] = useState<{ id: number; player: number; levels: Map<number, number> } | null>(null);
+  if (isNew) {
+    const { player } = last.event as { player: number };
+    const levels = new Map<number, number>();
+    for (const { event } of log.slice(
+      log.findLastIndex((l) => l.event.kind !== 'build' || l.event.player !== player) + 1,
+    ))
+      if (event.kind === 'build') levels.set(event.at, event.level);
+    setSeen(last.id);
+    setShown({ id: last.id, player, levels });
+  } else if (seq < seen) {
+    // A new game.
+    setSeen(seq);
+    setShown(null);
+  }
+  useEffect(() => {
+    if (!shown) return;
+    const id = setTimeout(() => setShown(null), BOARD_RENT_BUILT_MS);
+    return () => clearTimeout(id);
+  }, [shown]);
+  return shown;
+}
+
 /** The card drawn with the last roll, if any. */
 function drawnCard(view: BoardRentView) {
   for (const { event } of view.log.toReversed()) {
@@ -79,6 +114,7 @@ export function BoardRentTable({ view, name, you, onMove, tick, onBusy }: Props)
   const { rolling, busy, settled, pos, notice, dismiss } = useMoveAnimation(view);
   useEffect(() => onBusy?.(busy), [busy, onBusy]);
   useEventSounds(settled);
+  const built = useBuilt(settled);
   const tumble = useTumble(rolling, 2);
   const seconds = useCountdown(view.timeLeft, tick);
   const [open, setOpen] = useState<Open | null>(null);
@@ -91,6 +127,8 @@ export function BoardRentTable({ view, name, you, onMove, tick, onBusy }: Props)
   const dice = rolling ? tumble : view.dice;
   const card = drawnCard(settled);
   const focus = busy ? null : (settled.auction?.at ?? (settled.phase === 'buy' ? settled.pos[settled.turn] : null));
+  const canRoll = playing && !busy && settled.phase === 'roll' && settled.turn === me && !settled.trade;
+  const faces = [0, 1].map((i) => <DieFace key={i} value={dice?.[i] ?? 1} rolling={rolling} />);
   const close = () => setOpen(null);
   const dialogProps = { view: settled, name: nameOf, busy, onMove, onClose: close };
 
@@ -122,15 +160,19 @@ export function BoardRentTable({ view, name, you, onMove, tick, onBusy }: Props)
           pos={pos}
           name={nameOf}
           focus={focus}
+          built={built ? [...built.levels.keys()] : []}
           onOpen={(at) => setOpen({ kind: 'deed', at })}
         >
           <span className="br-logo" aria-hidden>
             Board Rent
           </span>
-          <span className="br-dice">
-            <DieFace value={dice?.[0] ?? 1} rolling={rolling} />
-            <DieFace value={dice?.[1] ?? 1} rolling={rolling} />
-          </span>
+          {canRoll ? (
+            <button className="br-dice" aria-label={t`Lancia i dadi`} onClick={() => onMove({ type: 'roll' })}>
+              {faces}
+            </button>
+          ) : (
+            <span className="br-dice">{faces}</span>
+          )}
           {!busy && !over && seconds !== null && <TimerChip seconds={seconds} label={t`Tempo rimasto`} />}
           {!busy && card && (
             <span className={`br-drawn ${card.deck}`}>
@@ -139,6 +181,18 @@ export function BoardRentTable({ view, name, you, onMove, tick, onBusy }: Props)
             </span>
           )}
         </BoardRentBoard>
+        {built && (
+          <div className="br-built" role="status">
+            <b>
+              <Pawn player={built.player} /> {t`${ph({ name: nameOf(built.player) })} ha costruito`}
+            </b>
+            {[...built.levels].map(([at, level]) => (
+              <span key={at}>
+                {squareName(at)} <Buildings level={level} /> <small>{levelText(level)}</small>
+              </span>
+            ))}
+          </div>
+        )}
         {notice && (
           <BoardRentNotice
             key={notice.id}
@@ -194,7 +248,9 @@ export function BoardRentTable({ view, name, you, onMove, tick, onBusy }: Props)
         />
       )}
       {open?.kind === 'build' && <BuildDialog key="build" {...dialogProps} />}
-      {open?.kind === 'trade' && playing && !over && <TradeDialog key="trade" {...dialogProps} />}
+      {open?.kind === 'trade' && playing && !over && (
+        <TradeDialog key="trade" {...dialogProps} counter={open.counter} />
+      )}
 
       <TurnBanner
         current={actor === null ? null : view.players[actor]}
@@ -227,7 +283,7 @@ function Panel({ view, nameOf, onMove, onOpen }: PanelProps) {
       </p>
     );
   }
-  if (view.trade) return <TradeOffer view={view} nameOf={nameOf} onMove={onMove} />;
+  if (view.trade) return <TradeOffer view={view} nameOf={nameOf} onMove={onMove} onOpen={onOpen} />;
   if (phase === 'auction') return <Auction view={view} nameOf={nameOf} onMove={onMove} />;
 
   const actor = boardRentActor(view)!;
@@ -401,14 +457,16 @@ function Auction({ view, nameOf, onMove }: Omit<PanelProps, 'onOpen'>) {
   );
 }
 
-function TradeOffer({ view, nameOf, onMove }: Omit<PanelProps, 'onOpen'>) {
-  const { from, to, give, get } = view.trade!;
+function TradeOffer({ view, nameOf, onMove, onOpen }: PanelProps) {
+  const { from, to, give, get, counters } = view.trade!;
   const { me } = view;
   return (
     <>
       <p className="status">
         {to === me
-          ? t`${ph({ name: nameOf(from) })} ti propone uno scambio`
+          ? counters
+            ? t`${ph({ name: nameOf(from) })} rilancia`
+            : t`${ph({ name: nameOf(from) })} ti propone uno scambio`
           : from === me
             ? t`Aspetti la risposta di ${ph({ name: nameOf(to) })}…`
             : t`${ph({ from: nameOf(from) })} propone uno scambio a ${ph({ to: nameOf(to) })}`}
@@ -434,6 +492,11 @@ function TradeOffer({ view, nameOf, onMove }: Omit<PanelProps, 'onOpen'>) {
           <button className="btn" onClick={() => onMove({ type: 'answer', accept: false })}>
             {t`Rifiuta`}
           </button>
+          {counters < BOARD_RENT_MAX_COUNTERS && (
+            <button className="btn" onClick={() => onOpen({ kind: 'trade', counter: view.trade! })}>
+              {t({ message: 'Rilancia', context: 'trade' })}
+            </button>
+          )}
         </div>
       )}
       {from === me && (

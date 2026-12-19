@@ -338,6 +338,31 @@ button.br-square:focus-visible {
     color-mix(in srgb, var(--text) 22%, transparent) 4px 5px
   );
 }
+/* The owner is in prison: bars, no rent. */
+.br-square.locked .br-face {
+  background: repeating-linear-gradient(
+    90deg,
+    transparent 0 1cqw,
+    color-mix(in srgb, var(--text) 55%, transparent) 1cqw 1.35cqw
+  );
+}
+.br-square.locked :is(.br-name, .br-price) {
+  border-radius: 3px;
+  background: var(--br-paper);
+}
+.br-square.locked .br-price {
+  text-decoration: line-through;
+}
+.br-square.built {
+  z-index: 1;
+  animation: br-built 0.7s ease-in-out 4 alternate;
+}
+@keyframes br-built {
+  to {
+    outline: 3px solid var(--br-house);
+    outline-offset: -2px;
+  }
+}
 .br-bars {
   width: 6cqw;
   height: 6cqw;
@@ -459,6 +484,49 @@ button.br-square:focus-visible {
 }
 .br-dice .die:not(.rolling):last-child {
   rotate: 6deg;
+}
+button.br-dice {
+  padding: 1.5cqw;
+  border: 0;
+  border-radius: 16px;
+  background: none;
+  cursor: pointer;
+  animation: br-ready 0.9s ease-in-out infinite alternate;
+}
+button.br-dice:focus-visible {
+  outline: 3px solid var(--accent);
+}
+@keyframes br-ready {
+  to {
+    transform: scale(1.08);
+  }
+}
+/* Over the board, under the notices: the game goes on. */
+.br-built {
+  position: absolute;
+  top: 17%;
+  left: 50%;
+  z-index: 3;
+  display: grid;
+  gap: 0.15rem;
+  width: max-content;
+  max-width: 68%;
+  padding: 0.5rem 0.8rem;
+  border: 2px solid var(--br-house);
+  border-radius: 12px;
+  background: var(--br-paper);
+  box-shadow: 0 4px 14px rgb(45 40 67 / 0.35);
+  font-size: 0.9rem;
+  transform: translateX(-50%);
+  pointer-events: none;
+}
+.br-built :is(b, span) {
+  display: flex;
+  align-items: center;
+  gap: 0.35rem;
+}
+.br-built .br-pawn {
+  --pawn: 1.4rem;
 }
 .br-drawn {
   display: flex;
@@ -852,6 +920,14 @@ button.br-square:focus-visible {
   font-weight: 800;
   line-height: 1;
 }
+.br-big-gain {
+  color: var(--br-hotel);
+  font-size: 1.3rem;
+  font-weight: 800;
+}
+:is(.br-big-gain, .br-big-amount).in {
+  color: var(--br-house);
+}
 .br-big-player {
   display: inline-flex;
   align-items: center;
@@ -868,7 +944,7 @@ button.br-square:focus-visible {
   .br-pawn-at {
     transition: none;
   }
-  .br-big-card {
+  :is(.br-big-card, .br-square.built, button.br-dice) {
     animation: none;
   }
 }
