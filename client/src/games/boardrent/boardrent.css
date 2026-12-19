@@ -338,13 +338,29 @@ button.br-square:focus-visible {
     color-mix(in srgb, var(--text) 22%, transparent) 4px 5px
   );
 }
-/* The owner is in prison: bars, no rent. */
-.br-square.locked .br-face {
+/* The owner is in prison, no rent: bars come down, and go up again at the exit. */
+button.br-square .br-face {
+  position: relative;
+  isolation: isolate;
+}
+button.br-square .br-face::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  border-bottom: 0.5cqw solid color-mix(in srgb, var(--text) 55%, transparent);
   background: repeating-linear-gradient(
     90deg,
     transparent 0 1cqw,
     color-mix(in srgb, var(--text) 55%, transparent) 1cqw 1.35cqw
   );
+  transform: translateY(-102%);
+  transition: transform 0.45s ease-in;
+}
+.br-square.locked .br-face::before {
+  transform: none;
+  /* A small bounce, as they hit the ground. */
+  transition: transform 0.7s cubic-bezier(0.34, 1.3, 0.64, 1);
 }
 .br-square.locked :is(.br-name, .br-price) {
   border-radius: 3px;
@@ -941,6 +957,7 @@ button.br-dice:focus-visible {
 }
 
 @media (prefers-reduced-motion: reduce) {
+  button.br-square .br-face::before,
   .br-pawn-at {
     transition: none;
   }
