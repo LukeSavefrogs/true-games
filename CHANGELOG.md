@@ -20,6 +20,7 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 ### Fixed
 
 - **Board Rent**: on the way out of prison, the fee is paid and the bars go up before the pawn moves, not once it has stopped.
+- **Online rooms**: a room stays open for 30 minutes while you are away, so friends who open its link no longer get "Room not found" because you switched to another app to send it.
 
 ## [0.12.0] - 2026-12-19
 
