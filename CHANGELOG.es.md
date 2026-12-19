@@ -20,7 +20,8 @@ El formato se basa en [Keep a Changelog](https://keepachangelog.com/es-ES/1.1.0/
 ### Corregido
 
 - **Board Rent**: al salir de la cárcel, pagas y las rejas se levantan antes de que la ficha se mueva, no cuando se ha parado.
-- **Salas online**: una sala sigue abierta 30 minutos mientras no estás, así quien abre el enlace ya no ve "Sala no encontrada" porque cambiaste de aplicación para enviarlo. Abrir el sitio en otro dispositivo o en otra pestaña tampoco te saca ya de la sala.
+- **Salas online**: una sala sigue abierta 30 minutos mientras no estás, así quien abre el enlace ya no ve "Sala no encontrada" porque cambiaste de aplicación para enviarlo.
+- **Salas online**: abrir el sitio en otro dispositivo o en otra pestaña ya no te saca de la sala en la que estás esperando.
 
 ## [0.12.0] - 2026-12-19
 
