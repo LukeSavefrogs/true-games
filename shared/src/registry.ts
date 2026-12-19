@@ -135,7 +135,7 @@ export const CATEGORY: Record<GameId | SoloGameId, readonly [GameCategory, ...Ga
   solitaire: ['cards', 'puzzle'],
   ludo: ['board', 'dice'],
   oca: ['board', 'dice'],
-  boardrent: ['board', 'dice', 'strategy'],
+  boardrent: ['board', 'strategy'],
   farkle: ['dice'],
   fivedice: ['dice'],
   chess: ['board', 'strategy'],
