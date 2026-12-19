@@ -10,7 +10,7 @@ El formato se basa en [Keep a Changelog](https://keepachangelog.com/es-ES/1.1.0/
 
 ### Cambiado
 
-- **Atrapa el topo**: nueva portada en el catálogo de juegos.
+- **Atrapa el topo** y **Rompecabezas del 15**: nuevas portadas en el catálogo de juegos.
 
 ## [0.11.0] - 2026-12-18
 

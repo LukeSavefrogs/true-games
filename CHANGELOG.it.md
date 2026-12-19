@@ -10,7 +10,7 @@ Il formato si basa su [Keep a Changelog](https://keepachangelog.com/it-IT/1.1.0/
 
 ### Modificato
 
-- **Acchiappa la talpa**: nuova copertina nel catalogo dei giochi.
+- **Acchiappa la talpa** e **Gioco del 15**: nuove copertine nel catalogo dei giochi.
 
 ## [0.11.0] - 2026-12-18
 

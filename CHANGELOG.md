@@ -10,7 +10,7 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 
 ### Changed
 
-- **Catch the Mole**: new cover in the game catalogue.
+- **Catch the Mole** and **15 Puzzle**: new covers in the game catalogue.
 
 ## [0.11.0] - 2026-12-18
 
