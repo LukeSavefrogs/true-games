@@ -4,6 +4,8 @@ I suoni sono registrazioni reali con licenza libera (meglio CC0, es. [OpenGameAr
 
 ## Aggiungere un suono
 
+La [skill `game-sounds`](../../../.claude/skills/game-sounds/SKILL.md) elenca tutti i passaggi, dalla ricerca di una registrazione a come farla suonare nel gioco.
+
 1. Scegli una registrazione breve e convertila in MP3.
 2. Portala allo stesso volume degli altri: circa -26 LUFS, picchi sotto -1 dBFS (musica: circa -32 LUFS).
 
