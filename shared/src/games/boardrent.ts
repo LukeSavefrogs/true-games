@@ -401,7 +401,7 @@ function walk(s: BoardRentState, steps: number, now: number) {
 }
 
 /** Applies the square where the current player stopped. */
-function land(s: BoardRentState, now: number): void {
+function land(s: BoardRentState, now: number) {
   const me = s.turn;
   const at = s.pos[me];
   const sq = BOARD_RENT_SQUARES[at];
@@ -410,7 +410,10 @@ function land(s: BoardRentState, now: number): void {
     case 'station':
     case 'utility': {
       const owner = s.owner[at];
-      if (owner === null) return enter(s, 'buy', now);
+      if (owner === null) {
+        enter(s, 'buy', now);
+        return;
+      }
       const amount = owner === me ? 0 : boardRentDue(s, at);
       if (amount) {
         note(s, { kind: 'rent', player: me, to: owner, at, amount });
@@ -423,7 +426,8 @@ function land(s: BoardRentState, now: number): void {
       charge(s, me, null, sq.amount);
       break;
     case 'card':
-      return drawCard(s, sq.deck, now);
+      drawCard(s, sq.deck, now);
+      return;
     case 'goToJail':
       toJail(s);
       break;
@@ -431,7 +435,7 @@ function land(s: BoardRentState, now: number): void {
   proceed(s, now);
 }
 
-function drawCard(s: BoardRentState, deck: BoardRentDeck, now: number): void {
+function drawCard(s: BoardRentState, deck: BoardRentDeck, now: number) {
   const me = s.turn;
   const card = s.decks[deck].shift()!;
   const { effect } = BOARD_RENT_CARDS[deck][card];
@@ -456,16 +460,19 @@ function drawCard(s: BoardRentState, deck: BoardRentDeck, now: number): void {
       break;
     }
     case 'goTo':
-      return walk(s, (effect.to - s.pos[me] + size) % size, now);
+      walk(s, (effect.to - s.pos[me] + size) % size, now);
+      return;
     case 'nextStation': {
       let steps = 1;
       while (BOARD_RENT_SQUARES[(s.pos[me] + steps) % size].kind !== 'station') steps++;
-      return walk(s, steps, now);
+      walk(s, steps, now);
+      return;
     }
     case 'back':
       s.pos[me] = (s.pos[me] - effect.steps + size) % size;
       s.move!.hops.push({ to: s.pos[me], walk: false });
-      return land(s, now);
+      land(s, now);
+      return;
     case 'jail':
       toJail(s);
       break;
