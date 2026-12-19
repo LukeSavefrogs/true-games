@@ -9,7 +9,7 @@ import { MuteButton } from './components/AudioSettings';
 import { InviteToasts } from './components/InviteToasts';
 import { PushNavigation } from './components/PushSettings';
 import { useLang } from './i18n';
-import { resumeOrLeave } from './net/activeGame';
+import { leaveIdleRoom } from './net/activeGame';
 import { socket } from './net/socket';
 import { AccountPage } from './pages/AccountPage';
 import { FriendsPage } from './pages/FriendsPage';
@@ -107,9 +107,10 @@ export function App() {
 }
 
 /**
- * On every (re)connection outside a room's page (and the spectator screen)
- * leave your last room, so a closed game tab doesn't keep you seated (the
- * server ignores it while another tab or device of yours is in that room).
+ * On every (re)connection the server puts players back in their last room:
+ * outside a room's page (and the spectator screen) leave it again, so a
+ * closed game tab doesn't keep you seated (accounts stay connected everywhere).
+ * The server ignores it if you are seated from another tab or device.
  * A game in progress in this tab is kept, to go back to it.
  */
 function useLeaveOutsideRooms() {
@@ -117,12 +118,11 @@ function useLeaveOutsideRooms() {
   const path = useRef(pathname);
   path.current = pathname;
   useEffect(() => {
-    const outside = () => !/^\/(room|watch|stanza)\//.test(path.current);
-    const onConnect = () => {
-      if (outside()) void resumeOrLeave(outside);
+    const leave = () => {
+      if (!/^\/(room|watch|stanza)\//.test(path.current)) leaveIdleRoom();
     };
-    socket.on('connect', onConnect);
-    return () => void socket.off('connect', onConnect);
+    socket.on('connect', leave);
+    return () => void socket.off('connect', leave);
   }, []);
 }
 

@@ -277,6 +277,9 @@ const pushSubscribes = limiter(20, 10 * 60 * 1000);
 
 io.on('connection', (socket) => {
   const playerId = socket.data.playerId;
+  const rawTab: unknown = socket.handshake.auth?.tab;
+  /** The browser tab (null for clients older than this field). */
+  const tab = typeof rawTab === 'string' && rawTab.length <= 64 ? rawTab : null;
 
   /** Leaves the game rooms (not the player's own). */
   const exit = () => {
@@ -347,7 +350,7 @@ io.on('connection', (socket) => {
 
   socket.join(personal(playerId));
   presence.connect(playerId, socket.id);
-  const rejoined = lobby.connect(playerId, socket.id);
+  const rejoined = lobby.connect(playerId, socket.id, tab);
   if (rejoined) enter(rejoined.code);
 
   socket.on('room:create', async (p, ack) => {
@@ -355,7 +358,7 @@ io.on('connection', (socket) => {
     // Disconnected while waiting for the database: don't seat a dead socket.
     if (!socket.connected) return;
     if (!named.ok) return reply(ack, named);
-    const res = lobby.create(playerId, socket.id, named.name, named.look, p?.gameId, p?.marathon);
+    const res = lobby.create(playerId, socket.id, named.name, named.look, p?.gameId, p?.marathon, tab);
     if (!res.ok) return reply(ack, res);
     lobby.unwatch(socket.id);
     void upsertPlayer(playerId, named.name).catch((e) => console.error('Saving player failed', e));
@@ -369,7 +372,7 @@ io.on('connection', (socket) => {
     const named = await playerName(p?.name);
     if (!socket.connected) return;
     if (!named.ok) return reply(ack, named);
-    const res = lobby.join(playerId, socket.id, named.name, named.look, p?.code);
+    const res = lobby.join(playerId, socket.id, named.name, named.look, p?.code, tab);
     if (!res.ok) return reply(ack, res);
     lobby.unwatch(socket.id);
     void upsertPlayer(playerId, named.name).catch((e) => console.error('Saving player failed', e));
@@ -391,7 +394,7 @@ io.on('connection', (socket) => {
   socket.on('room:leave', () => {
     exit();
     lobby.unwatch(socket.id);
-    lobby.leave(playerId, socket.id);
+    lobby.leave(playerId, tab);
     presence.refresh(playerId);
   });
 

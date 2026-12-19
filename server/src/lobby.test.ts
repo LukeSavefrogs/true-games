@@ -146,32 +146,78 @@ describe('rooms', () => {
     expect(room.players[0].socketId).toBe('s-new');
   });
 
-  it("doesn't leave a waiting room from the player's other devices", () => {
-    const { lobby } = setup();
-    const room = created(lobby);
-    for (const away of [false, true]) {
-      if (away) lobby.disconnect('host', 's-host');
-      expect(lobby.connect('host', 's-other')).toBeUndefined();
-      lobby.leave('host', 's-other');
+  describe('tabs and devices', () => {
+    const onTab = (gameId = 'tris', marathon?: object) => {
+      const { lobby } = setup();
+      const res = lobby.create('host', 's-host', 'Host', null, gameId, marathon, 'tab');
+      if (!res.ok) throw new Error(res.error);
+      return { lobby, room: res.value };
+    };
+
+    it.each(['lobby', 'playing'])('only the seated tab leaves the room (%s)', (status) => {
+      const { lobby, room } = onTab();
+      join(lobby, room, 'b');
+      if (status === 'playing') lobby.start('host');
+      for (const away of [false, true]) {
+        if (away) lobby.disconnect('host', 's-host');
+        // Another device, or a client older than the tab ids.
+        for (const other of ['other', null]) {
+          expect(lobby.connect('host', 's-other', other)).toBeUndefined();
+          lobby.leave('host', other);
+          expect(lobby.roomOf('host')).toBe(room);
+          expect(room.status).toBe(status);
+        }
+      }
+      lobby.leave('host', 'tab');
+      expect(lobby.roomOf('host')).toBeUndefined();
+    });
+
+    it.each([false, true])('leaves on reconnecting after an exit made offline (old socket gone: %s)', (gone) => {
+      for (const kind of ['waiting', 'playing', 'marathon']) {
+        const { lobby, room } = onTab('tris', kind === 'marathon' ? { length: 5 } : undefined);
+        join(lobby, room, 'b');
+        if (kind === 'playing') lobby.start('host');
+        if (kind === 'marathon') expect(lobby.pick('host', 'tris')).toBeNull();
+        if (gone) lobby.disconnect('host', 's-host');
+        expect(lobby.connect('host', 's-new', 'tab')).toBe(room);
+        lobby.leave('host', 'tab');
+        expect(room.players.map((p) => p.id)).toEqual(['b']);
+        expect(lobby.create('host', 's-new', 'Host', null, 'tris', undefined, 'tab').ok).toBe(true);
+      }
+    });
+
+    it('gives up a game whose tab is gone to start another', () => {
+      const { lobby, room } = onTab();
+      join(lobby, room, 'b');
+      lobby.start('host');
+      expect(lobby.create('host', 's2', 'Host', null, 'tris', undefined, 'other').ok).toBe(false);
+      lobby.disconnect('host', 's-host');
+      expect(lobby.create('host', 's2', 'Host', null, 'tris', undefined, 'other').ok).toBe(true);
+      expect(room.status).toBe('lobby');
+    });
+
+    it('remembers the tab after a restart', () => {
+      const { lobby, room } = onTab();
+      const next = setup().lobby;
+      expect(next.restore(JSON.parse(JSON.stringify(room.snapshot())))).toBe(true);
+      next.leave('host', 'other');
+      expect(next.connect('host', 's2', 'tab')?.code).toBe(room.code);
       expect(lobby.roomOf('host')).toBe(room);
-    }
-    lobby.join('host', 's-host', 'Host', null, room.code);
-    lobby.leave('host', 's-host');
-    expect(lobby.roomOf('host')).toBeUndefined();
+    });
   });
 
-  it('leaves a game from another device only once its tab is closed', () => {
+  it('frees the seat of who is still away once someone is back', () => {
     const { lobby } = setup();
     const room = created(lobby);
     join(lobby, room, 'b');
-    lobby.start('host');
-    expect(lobby.connect('host', 's-other')).toBeUndefined();
-    lobby.leave('host', 's-other');
-    expect(room.status).toBe('playing');
+    lobby.disconnect('b', 's-b');
     lobby.disconnect('host', 's-host');
-    lobby.leave('host', 's-other');
-    expect(room.status).toBe('lobby');
-    expect(lobby.roomOf('host')).toBeUndefined();
+    vi.advanceTimersByTime(5 * 60_000);
+    expect(room.players).toHaveLength(2);
+    lobby.connect('host', 's-host2');
+    vi.advanceTimersByTime(30_000);
+    expect(room.players.map((p) => p.id)).toEqual(['host']);
+    expect(join(lobby, room, 'c').ok).toBe(true);
   });
 
   it('counts spectators', () => {

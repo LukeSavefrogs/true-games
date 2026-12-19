@@ -1,8 +1,7 @@
 import type { GameId, PlayerId, RoomView } from '@veroplay/shared';
 import { useSyncExternalStore } from 'react';
 import { setPlaying } from './friends';
-import { leaveRoom, request, socket } from './socket';
-import { getName } from './storage';
+import { leaveRoom, socket } from './socket';
 
 /*
  * The online game you are playing, kept while you look at other pages (e.g.
@@ -68,16 +67,4 @@ export function leaveGame() {
 /** Leaves your room when you go elsewhere, unless you are playing a game in it. */
 export function leaveIdleRoom() {
   if (!state) leaveRoom();
-}
-
-/**
- * Connected again outside the room's page: takes back the seat of the game
- * in progress in this tab, or leaves the room if there is none.
- */
-export async function resumeOrLeave(outside: () => boolean) {
-  const game = state;
-  if (!game) return leaveRoom();
-  await request((s) => s.emitWithAck('room:join', { code: game.code, name: getName() }));
-  // The game was interrupted meanwhile: don't stay seated in its room.
-  if (outside()) leaveIdleRoom();
 }

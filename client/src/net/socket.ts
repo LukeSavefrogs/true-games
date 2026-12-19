@@ -2,9 +2,13 @@ import { t } from '@lingui/core/macro';
 import type { Ack, ClientToServer, ServerToClient } from '@veroplay/shared';
 import { io, type Socket } from 'socket.io-client';
 import { getToken } from './storage';
+import { getTab } from './tab';
+
+/** Who is connecting: this browser's token and this tab. */
+export const socketAuth = () => ({ token: getToken(), tab: getTab() });
 
 export const socket: Socket<ServerToClient, ClientToServer> = io({
-  auth: { token: getToken() },
+  auth: socketAuth(),
   autoConnect: false,
 });
 
