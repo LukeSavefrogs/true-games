@@ -78,9 +78,10 @@ function Sheet({ view, sendMove }: { view: SegretiView; sendMove: (move: unknown
 
   const seconds = useCountdown(view.timeLeft, view) ?? 0;
   // When the time ends, whatever is written is sent (the game answers for an empty sheet).
+  // A sheet already folding is sent by `submit`.
   const sentAt = useRef(0);
   useEffect(() => {
-    if (seconds > 0 || !segretiCleanText(latest.current.text)) return;
+    if (folding || seconds > 0 || !segretiCleanText(latest.current.text)) return;
     const send = () => {
       sentAt.current = Date.now();
       sendMove(latest.current);
@@ -88,7 +89,7 @@ function Sheet({ view, sendMove }: { view: SegretiView; sendMove: (move: unknown
     send();
     const id = setInterval(() => Date.now() - sentAt.current >= RESEND_MS && send(), 250);
     return () => clearInterval(id);
-  }, [seconds, sendMove]);
+  }, [folding, seconds, sendMove]);
 
   function submit(e: FormEvent) {
     e.preventDefault();
