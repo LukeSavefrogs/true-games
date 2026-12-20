@@ -5524,6 +5524,14 @@ msgid "Da «Vendi e ipoteca», nelle tue proprietà, scegli più case e ipoteche
 msgstr "Con «Vender e hipotecar», en tus propiedades, eliges varias casas e hipotecas y las confirmas juntas. También puedes hacerlo cuando no tienes dinero suficiente para comprar la propiedad en la que has caído."
 
 #: src/games/boardrent/BoardRentRules.tsx
+msgid "Partita veloce"
+msgstr "Partida rápida"
+
+#: src/games/boardrent/BoardRentRules.tsx
+msgid "Due opzioni accorciano la partita, anche in due. Con «Assegna casualmente metà delle proprietà» metà delle proprietà va gratis ai giocatori fin dall'inizio, lo stesso numero a testa. Con «Affitti progressivi» gli affitti diventano 1,5 volte quando tutti hanno fatto un giro, e il doppio dopo 5 giri."
+msgstr "Dos opciones acortan la partida, también entre dos. Con «Repartir al azar la mitad de las propiedades» la mitad de las propiedades va gratis a los jugadores desde el principio, el mismo número a cada uno. Con «Alquileres progresivos» los alquileres pasan a 1,5 veces cuando todos han dado una vuelta, y al doble tras 5 vueltas."
+
+#: src/games/boardrent/BoardRentRules.tsx
 msgid "Vince l'ultimo giocatore che non è andato in bancarotta."
 msgstr "Gana el último jugador que no ha caído en bancarrota."
 

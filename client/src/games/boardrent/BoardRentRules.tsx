@@ -88,6 +88,10 @@ export function BoardRentRules() {
           <p>
             {t`Da «Vendi e ipoteca», nelle tue proprietà, scegli più case e ipoteche e le confermi insieme. Puoi farlo anche quando non hai abbastanza soldi per comprare la proprietà su cui ti sei fermato.`}
           </p>
+          <h4>{t`Partita veloce`}</h4>
+          <p>
+            {t`Due opzioni accorciano la partita, anche in due. Con «Assegna casualmente metà delle proprietà» metà delle proprietà va gratis ai giocatori fin dall'inizio, lo stesso numero a testa. Con «Affitti progressivi» gli affitti diventano 1,5 volte quando tutti hanno fatto un giro, e il doppio dopo 5 giri.`}
+          </p>
         </>
       }
       win={<p>{t`Vince l'ultimo giocatore che non è andato in bancarotta.`}</p>}
