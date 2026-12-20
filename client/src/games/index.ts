@@ -14,6 +14,7 @@ import {
   Bird,
   Blocks,
   Brain,
+  ScrollText,
   ChessKnight,
   CircleDot,
   Club,
@@ -54,6 +55,7 @@ import briscolaArt from '../assets/games/briscola.webp';
 import burracoArt from '../assets/games/burraco.webp';
 import chessArt from '../assets/games/chess.webp';
 import dominoArt from '../assets/games/domino.webp';
+import segretiArt from '../assets/games/segreti.webp';
 import damaArt from '../assets/games/dama.webp';
 import farkleArt from '../assets/games/farkle.webp';
 import fivediceArt from '../assets/games/fivedice.webp';
@@ -111,6 +113,8 @@ const ChessRules = lazyGame(() => import('./chess/ChessRules').then((m) => m.Che
 const DominoLocal = lazyGame(() => import('./domino/DominoLocal').then((m) => m.DominoLocal));
 const DominoOnline = lazyGame(() => import('./domino/DominoOnline').then((m) => m.DominoOnline));
 const DominoRules = lazyGame(() => import('./domino/DominoRules').then((m) => m.DominoRules));
+const SegretiOnline = lazyGame(() => import('./segreti/SegretiOnline').then((m) => m.SegretiOnline));
+const SegretiRules = lazyGame(() => import('./segreti/SegretiRules').then((m) => m.SegretiRules));
 const DamaLocal = lazyGame(() => import('./dama/DamaLocal').then((m) => m.DamaLocal));
 const DamaOnline = lazyGame(() => import('./dama/DamaOnline').then((m) => m.DamaOnline));
 const DamaRules = lazyGame(() => import('./dama/DamaRules').then((m) => m.DamaRules));
@@ -592,6 +596,17 @@ const games: Entry<GameUi>[] = [
     Local: DominoLocal,
     Online: DominoOnline,
     Rules: DominoRules,
+  },
+  {
+    id: 'segreti',
+    name: msg`Segreti di carta`,
+    icon: ScrollText,
+    art: segretiArt,
+    tagline: msg`Rispondi, piega il foglio e passalo: alla fine leggete storie assurde.`,
+    players: msg`2–10 giocatori`,
+    localModes: [],
+    Online: SegretiOnline,
+    Rules: SegretiRules,
   },
 ];
 
