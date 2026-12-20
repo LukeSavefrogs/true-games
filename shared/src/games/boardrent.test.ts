@@ -869,28 +869,26 @@ describe('quick game options', () => {
 describe('pawns and colours', () => {
   const fresh = (n = 2) => ({ ...boardrent.setup(ids(n)), players: ids(n) });
 
-  it('starts once everyone has chosen', () => {
-    let s = fresh();
+  it('starts all different, and once everyone has confirmed', () => {
+    let s = fresh(3);
+    expect(new Set(s.looks!.map((l) => l.pawn)).size).toBe(3);
+    expect(new Set(s.looks!.map((l) => l.color)).size).toBe(3);
     expect([s.phase, error(s, 0, { type: 'roll' })]).toEqual(['pick', 'Scegli prima pedina e colore']);
     s = play(s, 0, { type: 'look', pawn: 7, color: 3 });
+    s = play(s, 0, { type: 'ready' });
+    s = play(s, 1, { type: 'ready' });
     expect(s.phase).toBe('pick');
-    s = play(s, 1, { type: 'look', pawn: 2, color: 9 });
-    expect([s.phase, s.looks]).toEqual([
-      'roll',
-      [
-        { pawn: 7, color: 3 },
-        { pawn: 2, color: 9 },
-      ],
-    ]);
+    s = play(s, 2, { type: 'ready' });
+    expect([s.phase, s.looks![0]]).toEqual(['roll', { pawn: 7, color: 3 }]);
   });
 
-  it('refuses a pawn or colour already chosen, and moves who hasn’t chosen yet', () => {
-    const s = play(fresh(), 0, { type: 'look', pawn: 1, color: 1 });
-    expect(s.looks![1].pawn).not.toBe(1);
-    expect(s.looks![1].color).not.toBe(1);
-    expect(error(s, 1, { type: 'look', pawn: 1, color: 5 })).toBe('Pedina già scelta da un altro giocatore');
-    expect(error(s, 1, { type: 'look', pawn: 5, color: 1 })).toBe('Colore già scelto da un altro giocatore');
-    expect(error(s, 0, { type: 'look', pawn: 4, color: 4 })).toBe('Hai già scelto');
+  it('keeps a pawn or colour for who picked it, even before confirming', () => {
+    const s = play(fresh(), 0, { type: 'look', pawn: 5, color: 6 });
+    expect(error(s, 1, { type: 'look', pawn: 5, color: 8 })).toBe('Pedina già scelta da un altro giocatore');
+    expect(error(s, 1, { type: 'look', pawn: 8, color: 6 })).toBe('Colore già scelto da un altro giocatore');
+    // What was given up is free again.
+    expect(error(s, 1, { type: 'look', pawn: 0, color: 0 })).toBeNull();
+    expect(error(play(s, 0, { type: 'ready' }), 0, { type: 'look', pawn: 4, color: 4 })).toBe('Hai già scelto');
     expect(error(s, 1, { type: 'look', pawn: 99, color: 0 })).toBe('Mossa non valida');
   });
 

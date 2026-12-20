@@ -289,7 +289,10 @@ export type BoardRentMove =
   /** Answers a trade with another one, seen from who answers. */
   | { type: 'counter'; id: number; give: BoardRentGoods; get: BoardRentGoods }
   | { type: 'answer'; id: number; accept: boolean }
+  /** Takes a pawn and colour while choosing: nobody else can have them. */
   | ({ type: 'look' } & BoardRentLook)
+  /** Confirms the pawn and colour taken. */
+  | { type: 'ready' }
   | { type: 'hold' | 'release' | 'offerDraw' }
   | { type: 'answerDraw'; accept: boolean }
   | { type: 'redeemAll'; at: number[] };
@@ -452,8 +455,8 @@ export const boardRentLook = (s: BoardRentTableState, player: number): BoardRent
 export function boardRentLookError(s: BoardRentTableState, player: number, look: BoardRentLook): string | null {
   if (s.phase !== 'pick') return msg('Non puoi farlo adesso');
   if (s.ready?.[player]) return msg('Hai già scelto');
-  // Only the choices already confirmed are taken: the others give way.
-  const taken = s.players.map((_, i) => i).filter((i) => i !== player && s.ready?.[i]);
+  // Taken as soon as somebody picks it, even before confirming.
+  const taken = s.players.map((_, i) => i).filter((i) => i !== player);
   if (taken.some((i) => boardRentLook(s, i).pawn === look.pawn)) return msg('Pedina già scelta da un altro giocatore');
   if (taken.some((i) => boardRentLook(s, i).color === look.color))
     return msg('Colore già scelto da un altro giocatore');
@@ -909,28 +912,8 @@ function closeTrade(s: BoardRentState, accept: boolean, now: number) {
 
 const die = () => 1 + randomInt(6);
 
-/** Gives the players who haven't confirmed a pawn and colour that nobody confirmed. */
-function giveWay(s: BoardRentState) {
-  const looks = s.players.map((_, i) => boardRentLook(s, i));
-  const ready = s.ready ?? s.players.map(() => false);
-  for (let i = 0; i < looks.length; i++) {
-    if (ready[i]) continue;
-    const others = looks.filter((_, j) => j !== i && (ready[j] || j < i));
-    const free = (key: 'pawn' | 'color', count: number, mine: number) =>
-      others.some((l) => l[key] === mine)
-        ? Array.from({ length: count }, (_, n) => n).find((n) => !others.some((l) => l[key] === n))!
-        : mine;
-    looks[i] = {
-      pawn: free('pawn', BOARD_RENT_PAWNS, looks[i].pawn),
-      color: free('color', BOARD_RENT_COLORS, looks[i].color),
-    };
-  }
-  s.looks = looks;
-}
-
 /** Everyone has chosen: the game starts. */
 function startPlaying(s: BoardRentState, now: number) {
-  giveWay(s);
   s.ready = undefined;
   enter(s, 'roll', now);
 }
@@ -1048,6 +1031,7 @@ export const boardrent: TurnBasedGame<BoardRentState, BoardRentMove> = {
     const m = move as Record<string, unknown>;
 
     if (s.phase === 'pick') {
+      if (m.type === 'ready') return s.ready?.[me] ? fail(msg('Hai già scelto')) : ok({ type: 'ready' });
       if (m.type !== 'look') return fail(msg('Scegli prima pedina e colore'));
       const look = { pawn: m.pawn, color: m.color };
       const inRange = (v: unknown, n: number): v is number =>
@@ -1222,9 +1206,10 @@ export const boardrent: TurnBasedGame<BoardRentState, BoardRentMove> = {
         break;
       case 'look':
         s.looks![me] = { pawn: move.pawn, color: move.color };
+        break;
+      case 'ready':
         s.ready![me] = true;
         if (s.players.every((_, i) => s.ready![i])) startPlaying(s, now);
-        else giveWay(s);
         break;
       case 'offerDraw':
         s.draw = { from: me, accepted: s.players.map(() => null) };
@@ -1444,21 +1429,12 @@ function cpuLimit(s: BoardRentTableState, me: number, at: number): number {
   return Math.min(worth, s.cash[me] - (decisive ? 0 : 50));
 }
 
-/** The CPU keeps its pawn and colour, unless somebody has taken them. */
-function cpuLook(s: BoardRentTableState, me: number): BoardRentLook {
-  const mine = boardRentLook(s, me);
-  if (boardRentLookError(s, me, mine) === null) return mine;
-  for (let pawn = 0; pawn < BOARD_RENT_PAWNS; pawn++)
-    for (let color = 0; color < BOARD_RENT_COLORS; color++)
-      if (boardRentLookError(s, me, { pawn, color }) === null) return { pawn, color };
-  return mine;
-}
-
 /** Move of the CPU: for its turn, an auction, a trade or a debt. */
 export function boardRentCpuMove(s: BoardRentTableState, player: PlayerId): BoardRentMove {
   const me = s.players.indexOf(player);
   const cash = s.cash[me];
-  if (s.phase === 'pick') return { type: 'look', ...cpuLook(s, me) };
+  // Pawns and colours start all different: the CPU keeps its own.
+  if (s.phase === 'pick') return { type: 'ready' };
   // A draw suits the CPU when it's behind.
   if (s.draw) return { type: 'answerDraw', accept: boardRentWorth(s, me) < boardRentWorth(s, s.draw.from) };
   if (s.trade) return { type: 'answer', id: s.trade.id, accept: tradeGain(s, s.trade, me) > 0 };
