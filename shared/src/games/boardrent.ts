@@ -1100,6 +1100,8 @@ export const boardrent: TurnBasedGame<BoardRentState, BoardRentMove> = {
         return ok({ type: 'hold' });
       }
       if (m.type === 'pass') return ok({ type: 'pass' });
+      // The time is stopped for who is raising: the others wait for their bid.
+      if (holder !== null && holder !== me) return fail(msg('Un altro giocatore sta già rilanciando'));
       if (m.type !== 'bid' || !Number.isSafeInteger(m.amount)) return fail(msg('Mossa non valida'));
       const amount = m.amount as number;
       if (amount < boardRentNextBid(a)) return fail(msg('Offerta troppo bassa'));

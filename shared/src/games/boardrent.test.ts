@@ -916,6 +916,7 @@ describe('stopping an auction to raise', () => {
     s = play(s, 1, { type: 'hold' });
     expect(s.auction!.holder).toBe(1);
     expect(error(s, 2, { type: 'hold' })).toBe('Un altro giocatore sta già rilanciando');
+    expect(error(s, 2, { type: 'bid', amount: 20 })).toBe('Un altro giocatore sta già rilanciando');
     s = play(s, 1, { type: 'release' });
     expect(s.auction!.holder).toBeNull();
     expect(s.deadline).toBeLessThanOrEqual(left + 50);
