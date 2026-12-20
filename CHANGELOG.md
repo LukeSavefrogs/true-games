@@ -11,10 +11,15 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 ### Added
 
 - **Board Rent**: two options for quicker games, also one against one. **Deal half the properties at random** gives half the properties to the players for free at the start, and **Progressive rents** makes rents 1.5× once everyone has completed a lap and 2× after 5 laps.
+- **Board Rent**: before the game, everyone chooses a pawn and a colour that nobody else has.
+- **Board Rent**: **Offer a draw** ends the game with no winner if all the other players accept.
+- **Board Rent**: **Lift mortgages** lifts several mortgages at once, showing the total before you confirm.
+- **Board Rent**: at an auction, **Raise…** lets you write your own bid, and the time stops while you write it.
 
 ### Changed
 
 - **Board Rent**: a rent you pay or collect shows in a short banner over the board, without stopping the game, and the list of what happened is folded away under **What happened**.
+- **Board Rent**: cards and payments show over the board without blocking it, and close by themselves after a few seconds or with a tap.
 
 ### Fixed
 

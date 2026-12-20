@@ -11,10 +11,15 @@ Il formato si basa su [Keep a Changelog](https://keepachangelog.com/it-IT/1.1.0/
 ### Aggiunto
 
 - **Board Rent**: due opzioni per partite più veloci, anche uno contro uno. **Assegna casualmente metà delle proprietà** regala ai giocatori metà delle proprietà all'inizio, e **Affitti progressivi** porta gli affitti a 1,5× quando tutti hanno fatto un giro e a 2× dopo 5 giri.
+- **Board Rent**: prima della partita ognuno sceglie una pedina e un colore che nessun altro ha.
+- **Board Rent**: con **Proponi patta** la partita finisce senza vincitori se tutti gli altri accettano.
+- **Board Rent**: **Togli ipoteche** toglie più ipoteche insieme, mostrando il totale prima di confermare.
+- **Board Rent**: all'asta, **Rilancia…** ti fa scrivere la tua offerta, e il tempo si ferma mentre la scrivi.
 
 ### Modificato
 
 - **Board Rent**: un affitto che paghi o ricevi compare in un breve avviso sul tabellone, senza fermare la partita, e l'elenco di quello che è successo è chiuso sotto **Cosa è successo**.
+- **Board Rent**: carte e pagamenti compaiono sul tabellone senza bloccarlo, e si chiudono da soli dopo pochi secondi o con un tocco.
 
 ### Corretto
 
