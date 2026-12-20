@@ -20,7 +20,7 @@ interface Window {
   __veroplayRepair?: (onlyBroken?: boolean) => boolean;
   /** Repairs the app's styles that didn't load, if their saved copy is broken (index.html). */
   __veroplayCheckStyles?: () => boolean;
-  /** A repair under way: true if it reloads the page. */
+  /** A repair under way: true if it reloads the page (unset once it ends without one). */
   __veroplayRepairing?: Promise<boolean>;
   /** The app started: files that fail from now on are not repaired by index.html. */
   __veroplayStarted?: boolean;

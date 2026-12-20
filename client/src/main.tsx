@@ -30,6 +30,7 @@ try {
   await initI18n();
 } catch (e) {
   // The language's file didn't load (see index.html): repairing reloads the page.
+  await awaitRepair();
   window.__veroplayRepair?.();
   await awaitRepair();
   throw e;

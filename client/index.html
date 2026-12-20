@@ -56,24 +56,29 @@
                         return cache.match(req).then(function (res) {
                           var type = (res && res.headers.get('content-type')) || '';
                           if (res && res.ok && type.indexOf('html') < 0) return none;
-                          return cache
-                            .delete(req)
-                            .then(function () {
-                              return fetch(req.url, { cache: 'reload' });
-                            })
+                          // An address the service worker doesn't answer from the cache (the
+                          // server ignores the query), replacing the entry in one step: an
+                          // interrupted repair leaves it as it was.
+                          var url = req.url + (req.url.indexOf('?') < 0 ? '?' : '&') + 'repair=1';
+                          var abort = window.AbortController && new AbortController();
+                          var timer = setTimeout(function () {
+                            if (abort) abort.abort();
+                          }, 10000);
+                          return fetch(url, { cache: 'reload', signal: abort && abort.signal })
                             .then(function (fresh) {
                               var t = fresh.headers.get('content-type') || '';
-                              if (!fresh.ok || t.indexOf('html') >= 0) throw new Error('not found');
-                              return cache.put(req, fresh);
-                            })
-                            .then(
-                              function () {
+                              if (!fresh.ok || t.indexOf('html') >= 0) return { found: 1, failed: 1 };
+                              return cache.put(req, fresh).then(function () {
                                 return { found: 1, failed: 0 };
-                              },
-                              function () {
-                                return { found: 1, failed: 1 };
-                              },
-                            );
+                              });
+                            })
+                            .catch(function () {
+                              // No connection or too slow: the next start tries again.
+                              return { found: 1, failed: 0 };
+                            })
+                            .finally(function () {
+                              clearTimeout(timer);
+                            });
                         });
                       }),
                     );
@@ -132,8 +137,13 @@
               return !onlyBroken;
             })
             .then(function (reload) {
-              if (reload) location.reload();
-              return reload;
+              if (reload) return location.reload(), true;
+              // Nothing to do: a later failure in this tab may repair.
+              window.__veroplayRepairing = undefined;
+              try {
+                sessionStorage.removeItem(KEY);
+              } catch (e) {}
+              return false;
             });
           return true;
         };
