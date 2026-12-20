@@ -6,7 +6,7 @@ import {
   BOARD_RENT_SQUARES,
   type BoardRentEvent,
 } from '@veroplay/shared';
-import { listNames, tr } from '../../i18n';
+import { listNames, locale, tr } from '../../i18n';
 import { money, squareName } from './BoardRentBoard';
 
 /** "3 houses" or "hotel". */
@@ -69,8 +69,21 @@ export function eventText(e: BoardRentEvent, nameOf: (player: number) => string)
       return t`${name}: bancarotta!`;
     case 'timeout':
       return t`${name}: tempo scaduto`;
+    case 'dealt':
+      return t`${name}: in regalo ${ph({ squares: listNames(e.properties.map(squareName)) })}`;
+    case 'rents':
+      return rentsText(e.laps, e.times);
   }
 }
+
+/** A multiplier of the rents, as "1.5×". */
+export const timesText = (times: number) => `${new Intl.NumberFormat(locale()).format(times)}×`;
+
+/** The rents have grown, after everyone completed `laps` laps. */
+export const rentsText = (laps: number, times: number) =>
+  laps === 1
+    ? t`Tutti hanno completato il primo giro: affitti ora a ${ph({ times: timesText(times) })}!`
+    : t`Tutti hanno completato ${ph({ laps })} giri: affitti ora a ${ph({ times: timesText(times) })}!`;
 
 /** Name of a deck, from its squares. */
 export const deckName = (deck: 'chance' | 'chest') =>

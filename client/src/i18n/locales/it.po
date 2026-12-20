@@ -1132,6 +1132,26 @@ msgstr "Solo dove ci si ferma"
 
 #. js-lingui-explicit-id
 #: ../shared/src/games/boardrent.ts
+msgid "Assegna casualmente metà delle proprietà"
+msgstr "Assegna casualmente metà delle proprietà"
+
+#. js-lingui-explicit-id
+#: ../shared/src/games/boardrent.ts
+msgid "Alla partenza metà delle proprietà va gratis ai giocatori, in parti uguali e a caso."
+msgstr "Alla partenza metà delle proprietà va gratis ai giocatori, in parti uguali e a caso."
+
+#. js-lingui-explicit-id
+#: ../shared/src/games/boardrent.ts
+msgid "Affitti progressivi (1,5× / 2×)"
+msgstr "Affitti progressivi (1,5× / 2×)"
+
+#. js-lingui-explicit-id
+#: ../shared/src/games/boardrent.ts
+msgid "Gli affitti salgono a 1,5× quando tutti hanno fatto 1 giro, e a 2× dopo 5 giri."
+msgstr "Gli affitti salgono a 1,5× quando tutti hanno fatto 1 giro, e a 2× dopo 5 giri."
+
+#. js-lingui-explicit-id
+#: ../shared/src/games/boardrent.ts
 msgid "Non puoi farlo adesso"
 msgstr "Non puoi farlo adesso"
 
@@ -5158,8 +5178,12 @@ msgid "{0, plural, one {Con # società} other {Con # società}}"
 msgstr "{0, plural, one {Con # società} other {Con # società}}"
 
 #: src/games/boardrent/BoardRentDialogs.tsx
-msgid "{times}× i dadi"
-msgstr "{times}× i dadi"
+msgid "{times} i dadi"
+msgstr "{times} i dadi"
+
+#: src/games/boardrent/BoardRentDialogs.tsx
+msgid "Affitti a {times}: già contati qui sopra"
+msgstr "Affitti a {times}: già contati qui sopra"
 
 #: src/games/boardrent/BoardRentDialogs.tsx
 msgid "Costo casa / albergo: {amount} ciascuno"
@@ -5340,6 +5364,14 @@ msgstr "Rilancia"
 msgid "Proponi"
 msgstr "Proponi"
 
+#: src/games/boardrent/BoardRentDialogs.tsx
+msgid "Proprietà assegnate"
+msgstr "Proprietà assegnate"
+
+#: src/games/boardrent/BoardRentDialogs.tsx
+msgid "Si gioca!"
+msgstr "Si gioca!"
+
 #: src/games/boardrent/BoardRentLocal.tsx
 #: src/games/briscola/BriscolaLocal.tsx
 #: src/games/habanero/HabaneroLocal.tsx
@@ -5517,6 +5549,14 @@ msgstr "Tempo rimasto"
 #: src/games/boardrent/BoardRentTable.tsx
 msgid "{name} ha costruito"
 msgstr "{name} ha costruito"
+
+#: src/games/boardrent/BoardRentTable.tsx
+msgid "Moltiplicatore degli affitti"
+msgstr "Moltiplicatore degli affitti"
+
+#: src/games/boardrent/BoardRentTable.tsx
+msgid "Affitti {times}"
+msgstr "Affitti {times}"
 
 #: src/games/boardrent/BoardRentTable.tsx
 #: src/games/farkle/FarkleTable.tsx
@@ -5790,6 +5830,18 @@ msgstr "{name}: bancarotta!"
 #: src/games/boardrent/log.ts
 msgid "{name}: tempo scaduto"
 msgstr "{name}: tempo scaduto"
+
+#: src/games/boardrent/log.ts
+msgid "{name}: in regalo {squares}"
+msgstr "{name}: in regalo {squares}"
+
+#: src/games/boardrent/log.ts
+msgid "Tutti hanno completato il primo giro: affitti ora a {times}!"
+msgstr "Tutti hanno completato il primo giro: affitti ora a {times}!"
+
+#: src/games/boardrent/log.ts
+msgid "Tutti hanno completato {laps} giri: affitti ora a {times}!"
+msgstr "Tutti hanno completato {laps} giri: affitti ora a {times}!"
 
 #: src/games/briscola/BriscolaLocal.tsx
 #: src/games/ludo/LudoLocal.tsx

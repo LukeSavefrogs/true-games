@@ -1133,6 +1133,26 @@ msgstr "Only where you stop"
 
 #. js-lingui-explicit-id
 #: ../shared/src/games/boardrent.ts
+msgid "Assegna casualmente metà delle proprietà"
+msgstr "Deal half the properties at random"
+
+#. js-lingui-explicit-id
+#: ../shared/src/games/boardrent.ts
+msgid "Alla partenza metà delle proprietà va gratis ai giocatori, in parti uguali e a caso."
+msgstr "At the start, half the properties go to the players for free, evenly and at random."
+
+#. js-lingui-explicit-id
+#: ../shared/src/games/boardrent.ts
+msgid "Affitti progressivi (1,5× / 2×)"
+msgstr "Progressive rents (1.5× / 2×)"
+
+#. js-lingui-explicit-id
+#: ../shared/src/games/boardrent.ts
+msgid "Gli affitti salgono a 1,5× quando tutti hanno fatto 1 giro, e a 2× dopo 5 giri."
+msgstr "Rents go up to 1.5× once everyone has completed 1 lap, and to 2× after 5 laps."
+
+#. js-lingui-explicit-id
+#: ../shared/src/games/boardrent.ts
 msgid "Non puoi farlo adesso"
 msgstr "You can't do that now"
 
@@ -5159,8 +5179,12 @@ msgid "{0, plural, one {Con # società} other {Con # società}}"
 msgstr "{0, plural, one {With # company} other {With # companies}}"
 
 #: src/games/boardrent/BoardRentDialogs.tsx
-msgid "{times}× i dadi"
-msgstr "{times}× the dice"
+msgid "{times} i dadi"
+msgstr "{times} the dice"
+
+#: src/games/boardrent/BoardRentDialogs.tsx
+msgid "Affitti a {times}: già contati qui sopra"
+msgstr "Rents at {times}: already counted above"
 
 #: src/games/boardrent/BoardRentDialogs.tsx
 msgid "Costo casa / albergo: {amount} ciascuno"
@@ -5341,6 +5365,14 @@ msgstr "Counter-offer"
 msgid "Proponi"
 msgstr "Propose"
 
+#: src/games/boardrent/BoardRentDialogs.tsx
+msgid "Proprietà assegnate"
+msgstr "Properties dealt"
+
+#: src/games/boardrent/BoardRentDialogs.tsx
+msgid "Si gioca!"
+msgstr "Let's play!"
+
 #: src/games/boardrent/BoardRentLocal.tsx
 #: src/games/briscola/BriscolaLocal.tsx
 #: src/games/habanero/HabaneroLocal.tsx
@@ -5518,6 +5550,14 @@ msgstr "Time left"
 #: src/games/boardrent/BoardRentTable.tsx
 msgid "{name} ha costruito"
 msgstr "{name} has built"
+
+#: src/games/boardrent/BoardRentTable.tsx
+msgid "Moltiplicatore degli affitti"
+msgstr "Rent multiplier"
+
+#: src/games/boardrent/BoardRentTable.tsx
+msgid "Affitti {times}"
+msgstr "Rents {times}"
 
 #: src/games/boardrent/BoardRentTable.tsx
 #: src/games/farkle/FarkleTable.tsx
@@ -5791,6 +5831,18 @@ msgstr "{name}: bankrupt!"
 #: src/games/boardrent/log.ts
 msgid "{name}: tempo scaduto"
 msgstr "{name}: time's up"
+
+#: src/games/boardrent/log.ts
+msgid "{name}: in regalo {squares}"
+msgstr "{name}: given {squares}"
+
+#: src/games/boardrent/log.ts
+msgid "Tutti hanno completato il primo giro: affitti ora a {times}!"
+msgstr "Everyone has completed the first lap: rents now at {times}!"
+
+#: src/games/boardrent/log.ts
+msgid "Tutti hanno completato {laps} giri: affitti ora a {times}!"
+msgstr "Everyone has completed {laps} laps: rents now at {times}!"
 
 #: src/games/briscola/BriscolaLocal.tsx
 #: src/games/ludo/LudoLocal.tsx

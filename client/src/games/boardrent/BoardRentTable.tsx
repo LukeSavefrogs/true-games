@@ -8,6 +8,7 @@ import {
   boardRentActor,
   boardRentNextBid,
   boardRentProperty,
+  boardRentTimes,
   boardRentWorth,
   type BoardRentEvent,
   type BoardRentMove,
@@ -27,6 +28,7 @@ import {
   KeyRound,
   PartyPopper,
   ShoppingCart,
+  TrendingUp,
 } from 'lucide-react';
 import { useEffect, useRef, useState, type ReactNode } from 'react';
 import { playSound, type SoundName } from '../../audio';
@@ -36,10 +38,18 @@ import { TimerChip, useCountdown } from '../../components/TimerChip';
 import { SLOW_IDLE, TurnBanner } from '../../components/TurnBanner';
 import { tr } from '../../i18n';
 import { BoardRentBoard, Buildings, money, Pawn, squareName } from './BoardRentBoard';
-import { BuildDialog, DeedDialog, EstateDialog, Goods, RaiseDialog, TradeDialog } from './BoardRentDialogs';
+import {
+  BuildDialog,
+  DealtDialog,
+  DeedDialog,
+  EstateDialog,
+  Goods,
+  RaiseDialog,
+  TradeDialog,
+} from './BoardRentDialogs';
 import { BoardRentNotice } from './BoardRentNotice';
-import { deckName, eventText, levelText } from './log';
-import { BOARD_RENT_BUILT_MS } from './timing';
+import { deckName, eventText, levelText, rentsText, timesText } from './log';
+import { BOARD_RENT_BUILT_MS, BOARD_RENT_RENTS_MS } from './timing';
 import { useMoveAnimation } from './useMoveAnimation';
 import './boardrent.css';
 
@@ -61,6 +71,7 @@ type Open =
   | { kind: 'deed'; at: number }
   | { kind: 'estate'; player: number }
   | { kind: 'build' }
+  | { kind: 'dealt' }
   | { kind: 'raise' }
   | { kind: 'trade'; counter?: BoardRentTrade };
 
@@ -125,6 +136,24 @@ function useBuilt({ log, seq, me }: BoardRentView) {
   return shown;
 }
 
+/** The rents have just grown: shown for a while, without stopping the game. */
+function useRentsUp({ log, seq }: BoardRentView) {
+  const [seen, setSeen] = useState(seq);
+  const [shown, setShown] = useState<{ laps: number; times: number } | null>(null);
+  const fresh = log.findLast((l) => l.id > seen && l.event.kind === 'rents');
+  if (seq !== seen) {
+    setSeen(seq);
+    if (fresh) setShown(fresh.event as { laps: number; times: number });
+    else if (seq < seen) setShown(null);
+  }
+  useEffect(() => {
+    if (!shown) return;
+    const id = setTimeout(() => setShown(null), BOARD_RENT_RENTS_MS);
+    return () => clearTimeout(id);
+  }, [shown]);
+  return shown;
+}
+
 /** The card drawn with the last roll, if any. */
 function drawnCard(view: BoardRentView) {
   for (const { event } of view.log.toReversed()) {
@@ -140,9 +169,18 @@ export function BoardRentTable({ view, name, you, onMove, tick, onBusy, ended = 
   useEffect(() => onBusy?.(busy), [busy, onBusy]);
   useEventSounds(settled);
   const built = useBuilt(settled);
+  const rentsUp = useRentsUp(settled);
   const tumble = useTumble(rolling, 2);
   const seconds = useCountdown(view.timeLeft, tick);
-  const [open, setOpen] = useState<Open | null>(null);
+  // Who got which properties is shown once, as the game starts (a rematch too).
+  const dealt = (v: BoardRentView): Open | null =>
+    v.rolls === 0 && v.log.some((l) => l.event.kind === 'dealt') ? { kind: 'dealt' } : null;
+  const [open, setOpen] = useState<Open | null>(() => dealt(view));
+  const [lastSeq, setLastSeq] = useState(view.seq);
+  if (view.seq !== lastSeq) {
+    setLastSeq(view.seq);
+    if (view.seq < lastSeq) setOpen(dealt(view));
+  }
 
   const nameOf = (i: number) => name(view.players[i]);
   const { me } = settled;
@@ -225,6 +263,13 @@ export function BoardRentTable({ view, name, you, onMove, tick, onBusy, ended = 
             ))}
           </div>
         )}
+        {rentsUp && !built && (
+          <div className="br-built" role="status">
+            <b>
+              <TrendingUp size={20} aria-hidden /> {rentsText(rentsUp.laps, rentsUp.times)}
+            </b>
+          </div>
+        )}
         {notice && (
           <BoardRentNotice
             key={notice.id}
@@ -238,7 +283,16 @@ export function BoardRentTable({ view, name, you, onMove, tick, onBusy, ended = 
       </div>
 
       <div className="card br-panel">
-        {view.playedMs !== null && <GameClock ms={view.playedMs} running={!ended} tick={tick} />}
+        {(view.playedMs !== null || view.progressive) && (
+          <div className="br-hud">
+            {view.progressive && (
+              <span className="br-times" title={t`Moltiplicatore degli affitti`}>
+                <TrendingUp size={14} aria-hidden /> {t`Affitti ${ph({ times: timesText(boardRentTimes(settled)) })}`}
+              </span>
+            )}
+            {view.playedMs !== null && <GameClock ms={view.playedMs} running={!ended} tick={tick} />}
+          </div>
+        )}
         {busy ? (
           <p className="status">
             {rolling
@@ -283,6 +337,7 @@ export function BoardRentTable({ view, name, you, onMove, tick, onBusy, ended = 
       )}
       {open?.kind === 'raise' && playing && !over && <RaiseDialog key="raise" {...dialogProps} />}
       {open?.kind === 'build' && <BuildDialog key="build" {...dialogProps} />}
+      {open?.kind === 'dealt' && <DealtDialog key="dealt" {...dialogProps} />}
       {open?.kind === 'trade' && playing && !over && (
         <TradeDialog key="trade" {...dialogProps} counter={open.counter} />
       )}
