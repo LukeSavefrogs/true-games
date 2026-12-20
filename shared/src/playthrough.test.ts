@@ -175,7 +175,7 @@ const cases = [
     players: [2, 3, 10],
     options: [{ rounds: '1' }, { rounds: '3' }],
     cpu: (s: SegretiState) =>
-      s.phase === 'reveal' ? { nav: 'next' } : { round: s.round, step: s.step, text: 'un gatto' },
+      s.phase === 'reveal' ? { nav: 'next', round: s.round, shown: s.shown } : { round: s.round, step: s.step, text: 'un gatto' },
     // Everyone answers in order, then the host unfolds the sheets.
     anyone: (s: SegretiState) => s.players[s.phase === 'reveal' ? s.host : segretiView(s, null).ready.indexOf(false)],
   } satisfies Case<SegretiState>,

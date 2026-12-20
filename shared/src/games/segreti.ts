@@ -78,8 +78,8 @@ export interface SegretiState {
 }
 
 export type SegretiMove =
-  /** `round` and `step` refuse what arrives once that question is over. */
-  { round: number; step: number; text: string } | { nav: 'next' | 'prev' };
+  /** `round` and `step` (or `shown`) refuse what arrives once that question (or sheet) is over. */
+  { round: number; step: number; text: string } | { nav: 'next' | 'prev'; round: number; shown: number };
 
 /** The sheet `player` writes on at `step`: each question it moves on by one seat. */
 export const segretiSheet = (player: number, step: number, players: number) => (player + step) % players;
@@ -168,8 +168,10 @@ export const segreti: TurnBasedGame<SegretiState, SegretiMove> = {
     if (s.phase === 'reveal') {
       if (move.nav !== 'next' && move.nav !== 'prev') return fail(msg('Mossa non valida'));
       if (me !== s.host) return fail(msg("Solo l'host può aprire i foglietti"));
+      // A double click, or a click as the reveal moves on by itself, must not skip a story.
+      if (move.round !== s.round || move.shown !== s.shown) return fail(msg('Mossa non valida'));
       if (move.nav === 'prev' && s.shown === 0) return fail(msg('Mossa non valida'));
-      return { ok: true, move: { nav: move.nav } };
+      return { ok: true, move: { nav: move.nav, round: s.round, shown: s.shown } };
     }
     if (move.round !== s.round || move.step !== s.step) return fail(msg('Il tempo per questa domanda è finito'));
     if (isReady(s, me)) return fail(msg('Hai già inviato'));

@@ -79,16 +79,20 @@ describe('segreti', () => {
 
   it('lets only the host unfold the sheets, then starts the next round', () => {
     let s = toReveal(segreti.setup(PLAYERS, { rounds: '2' }, 'a'));
-    expect(segreti.checkMove(s, { nav: 'next' }, 'b').ok).toBe(false);
-    expect(segreti.checkMove(s, { nav: 'prev' }, 'a').ok).toBe(false);
-    s = play(s, { nav: 'next' }, 'a');
+    const nav = (s: SegretiState, dir: 'next' | 'prev') => ({ nav: dir, round: s.round, shown: s.shown });
+    expect(segreti.checkMove(s, nav(s, 'next'), 'b').ok).toBe(false);
+    expect(segreti.checkMove(s, nav(s, 'prev'), 'a').ok).toBe(false);
+    const stale = nav(s, 'next');
+    s = play(s, nav(s, 'next'), 'a');
     expect(segretiView(s, 'b').shown?.sheet).toBe(1);
-    s = play(s, { nav: 'prev' }, 'a');
-    s = play(play(play(s, { nav: 'next' }, 'a'), { nav: 'next' }, 'a'), { nav: 'next' }, 'a');
+    // A second click on the same sheet doesn't skip a story.
+    expect(segreti.checkMove(s, stale, 'a').ok).toBe(false);
+    s = play(s, nav(s, 'prev'), 'a');
+    for (let i = 0; i < 3; i++) s = play(s, nav(s, 'next'), 'a');
     expect(s).toMatchObject({ phase: 'play', round: 1, step: 0 });
     expect(segreti.result(s)).toBeNull();
     s = toReveal(s);
-    for (let i = 0; i < 3; i++) s = play(s, { nav: 'next' }, 'a');
+    for (let i = 0; i < 3; i++) s = play(s, nav(s, 'next'), 'a');
     expect(s.phase).toBe('over');
     expect(segreti.result(s)).toEqual({ winners: [] });
     expect(segretiView(s, 'c').sheets).toHaveLength(2);
