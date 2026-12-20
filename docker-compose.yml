@@ -52,6 +52,7 @@ services:
       VITE_TURN_GAP_MS: ${VITE_TURN_GAP_MS:-}
       VITE_TURN_REMINDER_MS: ${VITE_TURN_REMINDER_MS:-}
       VITE_CPU_PAUSE_LONGER_PERCENT: ${VITE_CPU_PAUSE_LONGER_PERCENT:-}
+      VITE_DISCORD_URL: ${VITE_DISCORD_URL:-}
     depends_on:
       deps: { condition: service_completed_successfully }
       server: { condition: service_started }
