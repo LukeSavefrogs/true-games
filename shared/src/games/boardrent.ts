@@ -45,6 +45,17 @@ export const BOARD_RENT_RENT_STEPS = [
   { laps: 5, times: 2 },
   { laps: 1, times: 1.5 },
 ] as const;
+/** Pawns and colours to choose from (more than the players, so everyone has a choice). */
+export const BOARD_RENT_PAWNS = 10;
+export const BOARD_RENT_COLORS = 10;
+/** Time to choose pawn and colour, then the game starts with what is chosen. */
+export const BOARD_RENT_PICK_MS = 45_000;
+/** Longest pause of an auction while a player writes a raise. */
+export const BOARD_RENT_HOLD_MS = 20_000;
+/** Time to answer a draw offer, then it counts as refused. */
+export const BOARD_RENT_DRAW_MS = 30_000;
+/** Turns to wait before offering a draw again. */
+export const BOARD_RENT_DRAW_GAP = 5;
 /** Events kept for the log. */
 const LOG_SIZE = 40;
 
@@ -117,6 +128,25 @@ export interface BoardRentAuction {
   bidder: number | null;
   /** Who can still bid. */
   active: boolean[];
+  /** Who is writing a raise, with the auction's time stopped. */
+  holder?: number | null;
+  /** Time the auction had left when it was stopped. */
+  left?: number | null;
+  /** Who has already stopped the time since the last bid: once each. */
+  held?: boolean[];
+}
+
+/** Pawn and colour of a player, as indexes of the client's lists. */
+export interface BoardRentLook {
+  pawn: number;
+  color: number;
+}
+
+/** A draw offered to everyone still in the game. */
+export interface BoardRentDraw {
+  from: number;
+  /** null = no answer yet. */
+  accepted: (boolean | null)[];
 }
 
 export interface BoardRentDebt {
@@ -150,7 +180,10 @@ export type BoardRentEvent =
   | { kind: 'dealt'; player: number; properties: number[] }
   /** Everyone has completed `laps` laps: rents are now `times` as much. */
   | { kind: 'rents'; laps: number; times: number }
-  | { kind: 'timeout'; player: number };
+  | { kind: 'timeout'; player: number }
+  /** Mortgages lifted together, for `amount` in all. */
+  | { kind: 'redeemed'; player: number; at: number[]; amount: number }
+  | { kind: 'drawOffer' | 'drawRefused' | 'drawn'; player: number };
 
 /** A stretch of the last move: square by square, or straight there. */
 export interface BoardRentHop {
@@ -159,12 +192,12 @@ export interface BoardRentHop {
 }
 
 /**
- * roll: the current player rolls (or leaves the prison); buy: buys the
+ * pick: everyone chooses pawn and colour; roll: the current player rolls (or leaves the prison); buy: buys the
  * square or sends it to auction; auction: everyone bids; debt: the first of
  * `debts` raises money; end: the current player can build, trade and ends
  * the turn.
  */
-export type BoardRentPhase = 'roll' | 'buy' | 'auction' | 'debt' | 'end' | 'over';
+export type BoardRentPhase = 'pick' | 'roll' | 'buy' | 'auction' | 'debt' | 'end' | 'over';
 
 export interface BoardRentState {
   players: PlayerId[];
@@ -180,6 +213,16 @@ export interface BoardRentState {
   laps?: number[];
   /** What rents are multiplied by now. */
   rentTimes?: number;
+  /** Pawn and colour of each player; missing in older games, where they follow the order. */
+  looks?: BoardRentLook[];
+  /** Who has confirmed pawn and colour, while picking. */
+  ready?: boolean[];
+  /** The draw being offered, if any. */
+  draw?: BoardRentDraw | null;
+  /** Turns played in the whole game. */
+  turns?: number;
+  /** Turn from which each player can offer a draw again. */
+  drawFrom?: number[];
   cash: number[];
   pos: number[];
   alive: boolean[];
@@ -245,7 +288,11 @@ export type BoardRentMove =
   | { type: 'trade'; to: number; give: BoardRentGoods; get: BoardRentGoods }
   /** Answers a trade with another one, seen from who answers. */
   | { type: 'counter'; id: number; give: BoardRentGoods; get: BoardRentGoods }
-  | { type: 'answer'; id: number; accept: boolean };
+  | { type: 'answer'; id: number; accept: boolean }
+  | ({ type: 'look' } & BoardRentLook)
+  | { type: 'hold' | 'release' | 'offerDraw' }
+  | { type: 'answerDraw'; accept: boolean }
+  | { type: 'redeemAll'; at: number[] };
 
 /** What an owner can do to a property. */
 export type BoardRentEstate = 'build' | 'sell' | 'mortgage' | 'redeem';
@@ -326,7 +373,7 @@ export function boardRentWorth(s: BoardRentTableState, player: number): number {
 
 /** Who has to move, null while everyone bids (or the game is over). */
 export function boardRentActor(s: BoardRentTableState): number | null {
-  if (s.phase === 'over') return null;
+  if (s.phase === 'over' || s.phase === 'pick' || s.draw) return null;
   if (s.trade) return s.trade.to;
   if (s.phase === 'auction') return null;
   return s.phase === 'debt' ? s.debts[0].player : s.turn;
@@ -397,6 +444,48 @@ export function boardRentSell(
   return { error: null, amount, level: after.level, mortgaged: after.mortgaged };
 }
 
+/** Pawn and colour of a player: by default, those of their place in the order. */
+export const boardRentLook = (s: BoardRentTableState, player: number): BoardRentLook =>
+  s.looks?.[player] ?? { pawn: player, color: player };
+
+/** Why `player` can't take this pawn and colour, or null. */
+export function boardRentLookError(s: BoardRentTableState, player: number, look: BoardRentLook): string | null {
+  if (s.phase !== 'pick') return msg('Non puoi farlo adesso');
+  if (s.ready?.[player]) return msg('Hai già scelto');
+  // Only the choices already confirmed are taken: the others give way.
+  const taken = s.players.map((_, i) => i).filter((i) => i !== player && s.ready?.[i]);
+  if (taken.some((i) => boardRentLook(s, i).pawn === look.pawn)) return msg('Pedina già scelta da un altro giocatore');
+  if (taken.some((i) => boardRentLook(s, i).color === look.color))
+    return msg('Colore già scelto da un altro giocatore');
+  return null;
+}
+
+/** Cost of lifting all these mortgages together, or why it can't be done. */
+export function boardRentRedeemAll(
+  s: BoardRentTableState,
+  player: number,
+  at: readonly number[],
+): { error: string } | { error: null; amount: number } {
+  if (!at.length) return { error: msg('Scegli le ipoteche da togliere') };
+  if (new Set(at).size !== at.length) return { error: msg('Mossa non valida') };
+  for (const i of at) {
+    const error = boardRentEstateError(s, player, 'redeem', i);
+    // The money is checked on the total, below.
+    if (error && error !== msg('Non hai abbastanza soldi')) return { error };
+  }
+  const amount = at.reduce((sum, i) => sum + boardRentRedeemCost(i), 0);
+  return amount > s.cash[player] ? { error: msg('Non hai abbastanza soldi') } : { error: null, amount };
+}
+
+/** Why `player` can't offer a draw now, or null. */
+export function boardRentDrawError(s: BoardRentTableState, player: number): string | null {
+  if (s.phase !== 'roll' && s.phase !== 'end') return msg('Non puoi farlo adesso');
+  if (s.trade || s.draw || s.debts.length) return msg('Non puoi farlo adesso');
+  if (!s.alive[player]) return msg('Sei fuori dalla partita');
+  const from = s.drawFrom?.[player] ?? 0;
+  return (s.turns ?? 0) < from ? msg('Hai proposto la patta da poco: aspetta qualche turno') : null;
+}
+
 /** Why a trade can't be made, or null. */
 export function boardRentTradeError(s: BoardRentTableState, t: Omit<BoardRentTrade, 'id' | 'counters'>): string | null {
   if (t.to === t.from || !s.alive[t.to]) return msg('Scegli un altro giocatore');
@@ -461,6 +550,7 @@ function note(s: BoardRentState, event: BoardRentEvent) {
 function enter(s: BoardRentState, phase: BoardRentPhase, now: number) {
   s.phase = phase;
   if (phase === 'over') s.deadline = null;
+  else if (phase === 'pick') s.deadline = now + BOARD_RENT_PICK_MS;
   else if (phase === 'auction') s.deadline = now + BOARD_RENT_BID_MS;
   else s.deadline = s.timer ? now + s.timer * 1000 : null;
 }
@@ -473,6 +563,7 @@ function nextTurn(s: BoardRentState, now: number) {
     if (s.winner !== null) return;
   }
   s.acted = false;
+  s.turns = (s.turns ?? 0) + 1;
   do s.turn = (s.turn + 1) % s.players.length;
   while (!s.alive[s.turn]);
   s.doubles = 0;
@@ -741,6 +832,15 @@ function dropPoor(s: BoardRentState, now: number) {
   if (!a.active.some((on, i) => on && i !== a.bidder)) closeAuction(s, now);
 }
 
+/** The auction's time goes on from where it was stopped. */
+function release(s: BoardRentState, now: number) {
+  const a = s.auction!;
+  if (a.holder === null || a.holder === undefined) return;
+  s.deadline = now + (a.left ?? BOARD_RENT_BID_MS);
+  a.holder = null;
+  a.left = null;
+}
+
 function closeAuction(s: BoardRentState, now: number) {
   const { at, bid, bidder } = s.auction!;
   s.auction = null;
@@ -809,6 +909,49 @@ function closeTrade(s: BoardRentState, accept: boolean, now: number) {
 
 const die = () => 1 + randomInt(6);
 
+/** Gives the players who haven't confirmed a pawn and colour that nobody confirmed. */
+function giveWay(s: BoardRentState) {
+  const looks = s.players.map((_, i) => boardRentLook(s, i));
+  const ready = s.ready ?? s.players.map(() => false);
+  for (let i = 0; i < looks.length; i++) {
+    if (ready[i]) continue;
+    const others = looks.filter((_, j) => j !== i && (ready[j] || j < i));
+    const free = (key: 'pawn' | 'color', count: number, mine: number) =>
+      others.some((l) => l[key] === mine)
+        ? Array.from({ length: count }, (_, n) => n).find((n) => !others.some((l) => l[key] === n))!
+        : mine;
+    looks[i] = {
+      pawn: free('pawn', BOARD_RENT_PAWNS, looks[i].pawn),
+      color: free('color', BOARD_RENT_COLORS, looks[i].color),
+    };
+  }
+  s.looks = looks;
+}
+
+/** Everyone has chosen: the game starts. */
+function startPlaying(s: BoardRentState, now: number) {
+  giveWay(s);
+  s.ready = undefined;
+  enter(s, 'roll', now);
+}
+
+/** The draw offer is over: the game ends, or goes on from where it was. */
+function closeDraw(s: BoardRentState, now: number) {
+  const { from, accepted } = s.draw!;
+  s.draw = null;
+  if (accepted.every((a, i) => a || i === from || !s.alive[i])) {
+    note(s, { kind: 'drawn', player: from });
+    s.debts = [];
+    s.phase = 'over';
+    s.deadline = null;
+    s.endedAt = now;
+    return;
+  }
+  note(s, { kind: 'drawRefused', player: from });
+  s.deadline = s.heldMs === null ? null : now + s.heldMs;
+  s.heldMs = null;
+}
+
 /**
  * Gives half of the properties, drawn at random, to the players for free: the
  * same number each, so a few may stay with the bank.
@@ -847,6 +990,11 @@ export const boardrent: TurnBasedGame<BoardRentState, BoardRentMove> = {
       inherit: options?.bankruptcy !== 'bank',
       landing: options?.building === 'landing',
       progressive: options?.progressive === true,
+      looks: list.map((_, i) => ({ pawn: i, color: i })),
+      ready: list.map(() => false),
+      draw: null,
+      turns: 0,
+      drawFrom: list.map(() => 0),
       laps: list.map(() => 0),
       rentTimes: 1,
       cash: list.map(() => BOARD_RENT_CASH),
@@ -861,7 +1009,7 @@ export const boardrent: TurnBasedGame<BoardRentState, BoardRentMove> = {
       turn: 0,
       acted: false,
       skipped: list.map(() => 0),
-      phase: 'roll',
+      phase: 'pick',
       doubles: 0,
       again: false,
       dice: null,
@@ -882,7 +1030,7 @@ export const boardrent: TurnBasedGame<BoardRentState, BoardRentMove> = {
       endedAt: null,
     };
     if (options?.dealHalf === true) dealHalf(s);
-    enter(s, 'roll', now);
+    enter(s, 'pick', now);
     return s;
   },
 
@@ -898,6 +1046,29 @@ export const boardrent: TurnBasedGame<BoardRentState, BoardRentMove> = {
     if (!s.alive[me]) return fail(msg('Sei fuori dalla partita'));
     if (typeof move !== 'object' || move === null) return fail(msg('Mossa non valida'));
     const m = move as Record<string, unknown>;
+
+    if (s.phase === 'pick') {
+      if (m.type !== 'look') return fail(msg('Scegli prima pedina e colore'));
+      const look = { pawn: m.pawn, color: m.color };
+      const inRange = (v: unknown, n: number): v is number =>
+        Number.isInteger(v) && (v as number) >= 0 && (v as number) < n;
+      if (!inRange(look.pawn, BOARD_RENT_PAWNS) || !inRange(look.color, BOARD_RENT_COLORS))
+        return fail(msg('Mossa non valida'));
+      const chosen = { pawn: look.pawn, color: look.color };
+      const error = boardRentLookError(s, me, chosen);
+      return error ? fail(error) : ok({ type: 'look', ...chosen });
+    }
+
+    if (s.draw) {
+      if (me === s.draw.from || s.draw.accepted[me] !== null) return fail(msg('Aspetta le risposte alla patta'));
+      if (m.type !== 'answerDraw' || typeof m.accept !== 'boolean') return fail(msg('Rispondi prima alla patta'));
+      return ok({ type: 'answerDraw', accept: m.accept });
+    }
+
+    if (m.type === 'offerDraw') {
+      const error = boardRentDrawError(s, me);
+      return error ? fail(error) : ok({ type: 'offerDraw' });
+    }
 
     if (s.trade) {
       if (m.type === 'cancelTrade' && me === s.trade.from) return ok({ type: 'cancelTrade' });
@@ -921,6 +1092,13 @@ export const boardrent: TurnBasedGame<BoardRentState, BoardRentMove> = {
       const a = s.auction!;
       if (!a.active[me]) return fail(msg("Sei fuori dall'asta"));
       if (me === a.bidder) return fail(msg("L'offerta più alta è già la tua"));
+      const holder = a.holder ?? null;
+      if (m.type === 'release') return holder === me ? ok({ type: 'release' }) : fail(msg('Mossa non valida'));
+      if (m.type === 'hold') {
+        if (holder !== null) return fail(msg('Un altro giocatore sta già rilanciando'));
+        if (a.held?.[me]) return fail(msg('Hai già fermato il tempo per questa offerta'));
+        return ok({ type: 'hold' });
+      }
       if (m.type === 'pass') return ok({ type: 'pass' });
       if (m.type !== 'bid' || !Number.isSafeInteger(m.amount)) return fail(msg('Mossa non valida'));
       const amount = m.amount as number;
@@ -939,6 +1117,13 @@ export const boardrent: TurnBasedGame<BoardRentState, BoardRentMove> = {
         if (!isBoardRentProperty(m.at)) return fail(msg('Mossa non valida'));
         const error = boardRentEstateError(s, me, m.type, m.at);
         return error ? fail(error) : ok({ type: m.type, at: m.at });
+      }
+      case 'redeemAll': {
+        if (!Array.isArray(m.at) || m.at.length > PROPERTIES.length || !m.at.every(isBoardRentProperty))
+          return fail(msg('Mossa non valida'));
+        const at = m.at.slice();
+        const { error } = boardRentRedeemAll(s, me, at);
+        return error === null ? ok({ type: 'redeemAll', at }) : fail(error);
       }
       case 'raise': {
         const sale = cleanSale(m);
@@ -1011,13 +1196,57 @@ export const boardrent: TurnBasedGame<BoardRentState, BoardRentMove> = {
       case 'bid':
         s.auction!.bid = move.amount;
         s.auction!.bidder = me;
+        s.auction!.holder = null;
+        s.auction!.left = null;
+        s.auction!.held = s.players.map(() => false);
         enter(s, 'auction', now);
         dropPoor(s, now);
         break;
       case 'pass':
+        if (s.auction!.holder === me) release(s, now);
         s.auction!.active[me] = false;
         dropPoor(s, now);
         break;
+      case 'hold': {
+        const a = s.auction!;
+        a.holder = me;
+        a.left = Math.max(0, (s.deadline ?? now) - now);
+        a.held = (a.held ?? s.players.map(() => false)).map((h, i) => h || i === me);
+        s.deadline = now + BOARD_RENT_HOLD_MS;
+        break;
+      }
+      case 'release':
+        release(s, now);
+        break;
+      case 'look':
+        s.looks![me] = { pawn: move.pawn, color: move.color };
+        s.ready![me] = true;
+        if (s.players.every((_, i) => s.ready![i])) startPlaying(s, now);
+        else giveWay(s);
+        break;
+      case 'offerDraw':
+        s.draw = { from: me, accepted: s.players.map(() => null) };
+        s.drawFrom = (s.drawFrom ?? s.players.map(() => 0)).map((t, i) =>
+          i === me ? (s.turns ?? 0) + BOARD_RENT_DRAW_GAP : t,
+        );
+        note(s, { kind: 'drawOffer', player: me });
+        s.heldMs = s.deadline === null ? null : Math.max(0, s.deadline - now);
+        s.deadline = now + BOARD_RENT_DRAW_MS;
+        break;
+      case 'answerDraw': {
+        const d = s.draw!;
+        d.accepted[me] = move.accept;
+        const waiting = d.accepted.some((a, i) => a === null && i !== d.from && s.alive[i]);
+        if (!move.accept || !waiting) closeDraw(s, now);
+        break;
+      }
+      case 'redeemAll': {
+        const amount = move.at.reduce((sum, i) => sum + boardRentRedeemCost(i), 0);
+        s.cash[me] -= amount;
+        for (const i of move.at) s.mortgaged[i] = false;
+        note(s, { kind: 'redeemed', player: me, at: move.at, amount });
+        break;
+      }
       case 'build':
       case 'sell':
       case 'mortgage':
@@ -1057,7 +1286,11 @@ export const boardrent: TurnBasedGame<BoardRentState, BoardRentMove> = {
     return s;
   },
 
-  result: (s): GameResult | null => (s.winner === null ? null : { winners: [s.players[s.winner]] }),
+  result: (s): GameResult | null => {
+    if (s.phase !== 'over') return null;
+    // A draw everyone agreed to: no winner.
+    return { winners: s.winner === null ? [] : [s.players[s.winner]] };
+  },
 
   participants: (s) => s.players,
 
@@ -1070,12 +1303,24 @@ export const boardrent: TurnBasedGame<BoardRentState, BoardRentMove> = {
   expire(prev, now) {
     if (prev.deadline === null || prev.deadline > now) return prev;
     const s = clone(prev);
+    if (s.phase === 'pick') {
+      startPlaying(s, now);
+      return s;
+    }
+    if (s.draw) {
+      // Who hasn't answered refuses.
+      s.draw.accepted = s.draw.accepted.map((a, i) => (i === s.draw!.from ? a : (a ?? false)));
+      closeDraw(s, now);
+      return s;
+    }
     if (s.trade) {
       closeTrade(s, false, now);
       return s;
     }
     if (s.phase === 'auction') {
-      closeAuction(s, now);
+      // Who stopped the time for too long lets it go on.
+      if (s.auction!.holder !== null && s.auction!.holder !== undefined) release(s, now);
+      else closeAuction(s, now);
       return s;
     }
     const player = boardRentActor(s)!;
@@ -1197,10 +1442,23 @@ function cpuLimit(s: BoardRentTableState, me: number, at: number): number {
   return Math.min(worth, s.cash[me] - (decisive ? 0 : 50));
 }
 
+/** The CPU keeps its pawn and colour, unless somebody has taken them. */
+function cpuLook(s: BoardRentTableState, me: number): BoardRentLook {
+  const mine = boardRentLook(s, me);
+  if (boardRentLookError(s, me, mine) === null) return mine;
+  for (let pawn = 0; pawn < BOARD_RENT_PAWNS; pawn++)
+    for (let color = 0; color < BOARD_RENT_COLORS; color++)
+      if (boardRentLookError(s, me, { pawn, color }) === null) return { pawn, color };
+  return mine;
+}
+
 /** Move of the CPU: for its turn, an auction, a trade or a debt. */
 export function boardRentCpuMove(s: BoardRentTableState, player: PlayerId): BoardRentMove {
   const me = s.players.indexOf(player);
   const cash = s.cash[me];
+  if (s.phase === 'pick') return { type: 'look', ...cpuLook(s, me) };
+  // A draw suits the CPU when it's behind.
+  if (s.draw) return { type: 'answerDraw', accept: boardRentWorth(s, me) < boardRentWorth(s, s.draw.from) };
   if (s.trade) return { type: 'answer', id: s.trade.id, accept: tradeGain(s, s.trade, me) > 0 };
   if (s.phase === 'auction') {
     const limit = cpuLimit(s, me, s.auction!.at);
