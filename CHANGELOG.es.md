@@ -15,6 +15,7 @@ El formato se basa en [Keep a Changelog](https://keepachangelog.com/es-ES/1.1.0/
 - **Board Rent**: con **Proponer tablas** la partida termina sin ganador si todos los demás aceptan.
 - **Board Rent**: **Levantar hipotecas** levanta varias hipotecas a la vez, con el total antes de confirmar.
 - **Board Rent**: en una subasta, **Pujar…** te deja escribir tu oferta, y el tiempo se para mientras la escribes.
+- **Discord**: un botón en la barra superior lleva al servidor de Discord del sitio.
 
 ### Cambiado
 
