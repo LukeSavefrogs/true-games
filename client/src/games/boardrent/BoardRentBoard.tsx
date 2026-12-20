@@ -3,6 +3,8 @@ import {
   BOARD_RENT_HOTEL,
   BOARD_RENT_SQUARES,
   boardRentJailed,
+  boardRentLook,
+  type BoardRentLook,
   type BoardRentSquare,
   type BoardRentTableState,
 } from '@veroplay/shared';
@@ -21,18 +23,38 @@ import {
   House,
   Landmark,
   Lightbulb,
+  Plane,
   Rabbit,
+  Rocket,
   Sailboat,
   Siren,
+  Squirrel,
   TrainFront,
+  Turtle,
   type LucideIcon,
 } from 'lucide-react';
-import type { CSSProperties, ReactNode } from 'react';
+import { createContext, useContext, type CSSProperties, type ReactNode } from 'react';
 import { tr } from '../../i18n';
 import { squareCell, squareCenter, squareSide } from './geometry';
 
 /** Every player has a colour and an animal (or a vehicle), so pawns don't rely on the colour alone. */
-export const PAWNS: readonly LucideIcon[] = [Cat, Car, Dog, Bird, Sailboat, Rabbit];
+export const PAWNS: readonly LucideIcon[] = [Cat, Car, Dog, Bird, Sailboat, Rabbit, Turtle, Rocket, Squirrel, Plane];
+
+/** Names of the pawns, for who can't see them. */
+export const pawnName = (pawn: number) =>
+  [t`Gatto`, t`Auto`, t`Cane`, t`Uccello`, t`Barca`, t`Coniglio`, t`Tartaruga`, t`Razzo`, t`Scoiattolo`, t`Aereo`][
+    pawn
+  ];
+
+/** Names of the colours (`--br-p0`…), in the same order. */
+export const colorName = (color: number) =>
+  [t`Verde`, t`Magenta`, t`Blu`, t`Ocra`, t`Viola`, t`Rosso`, t`Turchese`, t`Oliva`, t`Ardesia`, t`Marrone`][color];
+
+/** Pawn and colour of each player of the game on screen. */
+export const LooksContext = createContext<readonly BoardRentLook[] | undefined>(undefined);
+
+/** Colour class of a player, as chosen. */
+export const colorClass = (view: BoardRentTableState, player: number) => `p${boardRentLook(view, player).color}`;
 
 /** Amounts are written the same way everywhere, as on the cards. */
 export const money = (amount: number) => `$${amount}`;
@@ -40,10 +62,12 @@ export const money = (amount: number) => `$${amount}`;
 export const squareName = (at: number) => tr(BOARD_RENT_SQUARES[at].name);
 
 /** A player's pawn, as a disc of their colour. */
-export function Pawn({ player, className = '' }: { player: number; className?: string }) {
-  const Icon = PAWNS[player];
+export function Pawn({ player, look, className = '' }: { player: number; look?: BoardRentLook; className?: string }) {
+  const looks = useContext(LooksContext);
+  const { pawn, color } = look ?? looks?.[player] ?? { pawn: player, color: player };
+  const Icon = PAWNS[pawn];
   return (
-    <span className={`br-pawn p${player} ${className}`} aria-hidden>
+    <span className={`br-pawn p${color} ${className}`} aria-hidden>
       <Icon />
     </span>
   );
@@ -149,7 +173,7 @@ export function BoardRentBoard({ view, pos, name, focus, built, onOpen, children
               {sq.kind === 'tax' && <span className="br-price">{money(sq.amount)}</span>}
               {sq.kind === 'start' && <span className="br-price">+$200</span>}
             </span>
-            {owner !== null && <span className={`br-owner p${owner}`} />}
+            {owner !== null && <span className={`br-owner ${colorClass(view, owner)}`} />}
           </>
         );
         const props = {

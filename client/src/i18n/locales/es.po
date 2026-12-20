@@ -1228,6 +1228,38 @@ msgstr "Elige qué vender o hipotecar"
 
 #. js-lingui-explicit-id
 #: ../shared/src/games/boardrent.ts
+#: ../shared/src/games/rps.ts
+msgid "Hai già scelto"
+msgstr "Ya has elegido"
+
+#. js-lingui-explicit-id
+#: ../shared/src/games/boardrent.ts
+msgid "Pedina già scelta da un altro giocatore"
+msgstr "Ficha ya elegida por otro jugador"
+
+#. js-lingui-explicit-id
+#: ../shared/src/games/boardrent.ts
+msgid "Colore già scelto da un altro giocatore"
+msgstr "Color ya elegido por otro jugador"
+
+#. js-lingui-explicit-id
+#: ../shared/src/games/boardrent.ts
+msgid "Scegli le ipoteche da togliere"
+msgstr "Elige las hipotecas que quieres levantar"
+
+#. js-lingui-explicit-id
+#: ../shared/src/games/boardrent.ts
+#: ../shared/src/games/habanero.ts
+msgid "Sei fuori dalla partita"
+msgstr "Estás fuera de la partida"
+
+#. js-lingui-explicit-id
+#: ../shared/src/games/boardrent.ts
+msgid "Hai proposto la patta da poco: aspetta qualche turno"
+msgstr "Has propuesto tablas hace poco: espera unos turnos"
+
+#. js-lingui-explicit-id
+#: ../shared/src/games/boardrent.ts
 msgid "Scegli un altro giocatore"
 msgstr "Elige a otro jugador"
 
@@ -1256,9 +1288,18 @@ msgstr "No participas en esta partida"
 
 #. js-lingui-explicit-id
 #: ../shared/src/games/boardrent.ts
-#: ../shared/src/games/habanero.ts
-msgid "Sei fuori dalla partita"
-msgstr "Estás fuera de la partida"
+msgid "Scegli prima pedina e colore"
+msgstr "Elige primero ficha y color"
+
+#. js-lingui-explicit-id
+#: ../shared/src/games/boardrent.ts
+msgid "Aspetta le risposte alla patta"
+msgstr "Espera las respuestas a las tablas"
+
+#. js-lingui-explicit-id
+#: ../shared/src/games/boardrent.ts
+msgid "Rispondi prima alla patta"
+msgstr "Responde primero a las tablas"
 
 #. js-lingui-explicit-id
 #: ../shared/src/games/boardrent.ts
@@ -1289,6 +1330,16 @@ msgstr "Estás fuera de la subasta"
 #: ../shared/src/games/boardrent.ts
 msgid "L'offerta più alta è già la tua"
 msgstr "La oferta más alta ya es la tuya"
+
+#. js-lingui-explicit-id
+#: ../shared/src/games/boardrent.ts
+msgid "Un altro giocatore sta già rilanciando"
+msgstr "Otro jugador ya está pujando"
+
+#. js-lingui-explicit-id
+#: ../shared/src/games/boardrent.ts
+msgid "Hai già fermato il tempo per questa offerta"
+msgstr "Ya has parado el tiempo para esta oferta"
 
 #. js-lingui-explicit-id
 #: ../shared/src/games/boardrent.ts
@@ -2390,11 +2441,6 @@ msgstr "Con tiempo: 10 segundos para elegir"
 
 #. js-lingui-explicit-id
 #: ../shared/src/games/rps.ts
-msgid "Hai già scelto"
-msgstr "Ya has elegido"
-
-#. js-lingui-explicit-id
-#: ../shared/src/games/rps.ts
 msgid "Non puoi ripetere il simbolo del round prima"
 msgstr "No puedes repetir el símbolo de la ronda anterior"
 
@@ -3451,7 +3497,6 @@ msgstr "¿Cómo te llamas?"
 
 #: src/components/NameForm.tsx
 #: src/components/cards/match.tsx
-#: src/games/boardrent/BoardRentNotice.tsx
 #: src/games/domino/DominoTable.tsx
 #: src/games/scopa/ScopaTable.tsx
 msgid "Continua"
@@ -3840,6 +3885,7 @@ msgid "Tocca a {name}"
 msgstr "Le toca a {name}"
 
 #: src/components/TurnBanner.tsx
+#: src/games/boardrent/BoardRentNotice.tsx
 msgid "Tocca per chiudere"
 msgstr "Toca para cerrar"
 
@@ -5107,6 +5153,90 @@ msgid "Il punteggio più alto resta salvato come <0>record</0>, uno per ogni dif
 msgstr "La puntuación más alta queda guardada como <0>récord</0>, uno por cada dificultad. En la página Clasificación, en Récords, puedes compararla con la de los demás jugadores. Las partidas no dan puntos de clasificación, pero hacen avanzar las misiones individuales del perfil, que dan puntos extra."
 
 #: src/games/boardrent/BoardRentBoard.tsx
+#: src/games/mole/Legend.tsx
+msgid "Coniglio"
+msgstr "Conejo"
+
+#: src/games/boardrent/BoardRentBoard.tsx
+msgid "Gatto"
+msgstr "Gato"
+
+#: src/games/boardrent/BoardRentBoard.tsx
+msgid "Auto"
+msgstr "Coche"
+
+#: src/games/boardrent/BoardRentBoard.tsx
+msgid "Cane"
+msgstr "Perro"
+
+#: src/games/boardrent/BoardRentBoard.tsx
+msgid "Uccello"
+msgstr "Pájaro"
+
+#: src/games/boardrent/BoardRentBoard.tsx
+msgid "Barca"
+msgstr "Barco"
+
+#: src/games/boardrent/BoardRentBoard.tsx
+msgid "Tartaruga"
+msgstr "Tortuga"
+
+#: src/games/boardrent/BoardRentBoard.tsx
+msgid "Razzo"
+msgstr "Cohete"
+
+#: src/games/boardrent/BoardRentBoard.tsx
+msgid "Scoiattolo"
+msgstr "Ardilla"
+
+#: src/games/boardrent/BoardRentBoard.tsx
+msgid "Aereo"
+msgstr "Avión"
+
+#: src/games/boardrent/BoardRentBoard.tsx
+#: src/games/ludo/geometry.ts
+msgid "Rosso"
+msgstr "Rojo"
+
+#: src/games/boardrent/BoardRentBoard.tsx
+#: src/games/ludo/geometry.ts
+msgid "Verde"
+msgstr "Verde"
+
+#: src/games/boardrent/BoardRentBoard.tsx
+#: src/games/ludo/geometry.ts
+msgid "Blu"
+msgstr "Azul"
+
+#: src/games/boardrent/BoardRentBoard.tsx
+msgid "Magenta"
+msgstr "Magenta"
+
+#: src/games/boardrent/BoardRentBoard.tsx
+msgid "Ocra"
+msgstr "Ocre"
+
+#: src/games/boardrent/BoardRentBoard.tsx
+msgid "Viola"
+msgstr "Morado"
+
+#: src/games/boardrent/BoardRentBoard.tsx
+msgid "Turchese"
+msgstr "Turquesa"
+
+#: src/games/boardrent/BoardRentBoard.tsx
+msgid "Oliva"
+msgstr "Oliva"
+
+#: src/games/boardrent/BoardRentBoard.tsx
+msgid "Ardesia"
+msgstr "Pizarra"
+
+#: src/games/boardrent/BoardRentBoard.tsx
+msgid "Marrone"
+msgstr "Marrón"
+
+#: src/games/boardrent/BoardRentBoard.tsx
 msgid "proprietario: {name}"
 msgstr "propietario: {name}"
 
@@ -5240,6 +5370,31 @@ msgid "Vendi e ipoteca"
 msgstr "Vender e hipotecar"
 
 #: src/games/boardrent/BoardRentDialogs.tsx
+msgid "Togli ipoteche"
+msgstr "Levantar hipotecas"
+
+#: src/games/boardrent/BoardRentDialogs.tsx
+msgid "Scegli le proprietà: paghi tutto insieme, ipoteca più il 10%."
+msgstr "Elige las propiedades: pagas todo junto, la hipoteca más el 10%."
+
+#: src/games/boardrent/BoardRentDialogs.tsx
+msgid "Seleziona tutte"
+msgstr "Seleccionar todas"
+
+#: src/games/boardrent/BoardRentDialogs.tsx
+msgid "Deseleziona tutte"
+msgstr "Deseleccionar todas"
+
+#: src/games/boardrent/BoardRentDialogs.tsx
+msgid "Totale {total}: hai {amount}, dopo {after}"
+msgstr "Total {total}: tienes {amount}, después {after}"
+
+#. placeholder {0}: at.length
+#: src/games/boardrent/BoardRentDialogs.tsx
+msgid "{0, plural, one {Togli # ipoteca} other {Togli # ipoteche}}"
+msgstr "{0, plural, one {Levantar # hipoteca} other {Levantar # hipotecas}}"
+
+#: src/games/boardrent/BoardRentDialogs.tsx
 msgid "Scegli le case da vendere e le proprietà da ipotecare: si fa tutto insieme. Per ipotecare un gruppo, prima vendi tutte le sue case."
 msgstr "Elige las casas que vender y las propiedades que hipotecar: se hace todo a la vez. Para hipotecar un grupo, vende antes todas sus casas."
 
@@ -5276,6 +5431,7 @@ msgid "Ti servono {goal}: bastano."
 msgstr "Necesitas {goal}: es suficiente."
 
 #: src/games/boardrent/BoardRentDialogs.tsx
+#: src/games/boardrent/BoardRentTable.tsx
 #: src/marathon/MarathonRoom.tsx
 msgid "Conferma"
 msgstr "Confirmar"
@@ -5559,6 +5715,11 @@ msgid "{name} ha costruito"
 msgstr "{name} ha construido"
 
 #: src/games/boardrent/BoardRentTable.tsx
+#: src/games/boardrent/log.ts
+msgid "Patta rifiutata: si continua"
+msgstr "Tablas rechazadas: se sigue jugando"
+
+#: src/games/boardrent/BoardRentTable.tsx
 msgid "Moltiplicatore degli affitti"
 msgstr "Multiplicador de los alquileres"
 
@@ -5582,8 +5743,16 @@ msgid "{name} si muove…"
 msgstr "{name} se mueve…"
 
 #: src/games/boardrent/BoardRentTable.tsx
+msgid "Proponi patta"
+msgstr "Proponer tablas"
+
+#: src/games/boardrent/BoardRentTable.tsx
 msgid "Cosa è successo ({n})"
 msgstr "Qué ha pasado ({n})"
+
+#: src/games/boardrent/BoardRentTable.tsx
+msgid "Patta!"
+msgstr "¡Tablas!"
 
 #: src/games/boardrent/BoardRentTable.tsx
 #: src/games/briscola/BriscolaTable.tsx
@@ -5699,8 +5868,39 @@ msgid "{name} offre {amount}"
 msgstr "{name} ofrece {amount}"
 
 #: src/games/boardrent/BoardRentTable.tsx
+msgid "{name} sta rilanciando…"
+msgstr "{name} está pujando…"
+
+#: src/games/boardrent/BoardRentTable.tsx
+msgid "Meno"
+msgstr "Menos"
+
+#: src/games/boardrent/BoardRentTable.tsx
+msgid "La tua offerta"
+msgstr "Tu oferta"
+
+#: src/games/boardrent/BoardRentTable.tsx
+msgid "Più"
+msgstr "Más"
+
+#: src/games/boardrent/BoardRentTable.tsx
 msgid "Offri {amount}"
 msgstr "Ofrecer {amount}"
+
+#: src/games/boardrent/BoardRentTable.tsx
+#: src/games/chess/ChessBoard.tsx
+#: src/games/habanero/HabaneroTable.tsx
+#: src/games/scartino/ScartinoTable.tsx
+#: src/games/scopa/ScopaTable.tsx
+#: src/pages/AccountPage.tsx
+#: src/pages/FriendsPage.tsx
+#: src/pages/UserPage.tsx
+msgid "Annulla"
+msgstr "Cancelar"
+
+#: src/games/boardrent/BoardRentTable.tsx
+msgid "Rilancia…"
+msgstr "Pujar…"
 
 #: src/games/boardrent/BoardRentTable.tsx
 msgid "Passa"
@@ -5733,6 +5933,36 @@ msgstr "{name} da"
 #: src/games/boardrent/BoardRentTable.tsx
 msgid "Ritira la proposta"
 msgstr "Retirar la propuesta"
+
+#: src/games/boardrent/BoardRentTable.tsx
+msgid "Aspetti la scelta di {names}…"
+msgstr "Esperando a que elija {names}…"
+
+#: src/games/boardrent/BoardRentTable.tsx
+msgid "Scegli pedina e colore"
+msgstr "Elige ficha y color"
+
+#: src/games/boardrent/BoardRentTable.tsx
+msgid "Pedina"
+msgstr "Ficha"
+
+#: src/games/boardrent/BoardRentTable.tsx
+msgid "Colore"
+msgstr "Color"
+
+#: src/games/boardrent/BoardRentTable.tsx
+#: src/games/chess/ChessTable.tsx
+#: src/games/dama/DamaTable.tsx
+msgid "{name} propone la patta"
+msgstr "{name} ofrece tablas"
+
+#: src/games/boardrent/BoardRentTable.tsx
+msgid "Hai proposto la patta"
+msgstr "Has propuesto tablas"
+
+#: src/games/boardrent/BoardRentTable.tsx
+msgid "Aspetti la risposta di {names}…"
+msgstr "Esperando la respuesta de {names}…"
 
 #: src/games/boardrent/log.ts
 msgid "{level, plural, =0 {nessuna casa} one {# casa} other {# case}}"
@@ -5846,6 +6076,18 @@ msgstr "{name}: tiempo agotado"
 #: src/games/boardrent/log.ts
 msgid "{name}: in regalo {squares}"
 msgstr "{name}: recibe gratis {squares}"
+
+#: src/games/boardrent/log.ts
+msgid "{name}: ipoteca tolta da {squares}, -{amount}"
+msgstr "{name}: hipoteca levantada de {squares}, -{amount}"
+
+#: src/games/boardrent/log.ts
+msgid "{name}: propone la patta"
+msgstr "{name}: propone tablas"
+
+#: src/games/boardrent/log.ts
+msgid "Patta accettata da tutti"
+msgstr "Tablas aceptadas por todos"
 
 #: src/games/boardrent/log.ts
 msgid "Tutti hanno completato il primo giro: affitti ora a {times}!"
@@ -6574,16 +6816,6 @@ msgstr "Promoción del peón"
 msgid "Promuovi il pedone a:"
 msgstr "Promociona el peón a:"
 
-#: src/games/chess/ChessBoard.tsx
-#: src/games/habanero/HabaneroTable.tsx
-#: src/games/scartino/ScartinoTable.tsx
-#: src/games/scopa/ScopaTable.tsx
-#: src/pages/AccountPage.tsx
-#: src/pages/FriendsPage.tsx
-#: src/pages/UserPage.tsx
-msgid "Annulla"
-msgstr "Cancelar"
-
 #: src/games/chess/ChessLocal.tsx
 #: src/games/dama/DamaLocal.tsx
 #: src/games/forza4/Forza4Local.tsx
@@ -6803,11 +7035,6 @@ msgstr "Piezas capturadas"
 #: src/games/forza4/Forza4Table.tsx
 msgid "Tempo di {name}"
 msgstr "Tiempo de {name}"
-
-#: src/games/chess/ChessTable.tsx
-#: src/games/dama/DamaTable.tsx
-msgid "{name} propone la patta"
-msgstr "{name} ofrece tablas"
 
 #: src/games/chess/ChessTable.tsx
 #: src/games/dama/DamaTable.tsx
@@ -9380,20 +9607,8 @@ msgid "Tocca il dado per lanciarlo"
 msgstr "Toca el dado para tirarlo"
 
 #: src/games/ludo/geometry.ts
-msgid "Rosso"
-msgstr "Rojo"
-
-#: src/games/ludo/geometry.ts
-msgid "Verde"
-msgstr "Verde"
-
-#: src/games/ludo/geometry.ts
 msgid "Giallo"
 msgstr "Amarillo"
-
-#: src/games/ludo/geometry.ts
-msgid "Blu"
-msgstr "Azul"
 
 #: src/games/memory/MemoryBoard.tsx
 msgid "Carta {n}: presa da {name}"
@@ -9512,10 +9727,6 @@ msgstr "Con casco"
 #: src/games/mole/Legend.tsx
 msgid "2 colpi, +2"
 msgstr "2 golpes, +2"
-
-#: src/games/mole/Legend.tsx
-msgid "Coniglio"
-msgstr "Conejo"
 
 #: src/games/mole/Legend.tsx
 msgid "non colpirlo!"

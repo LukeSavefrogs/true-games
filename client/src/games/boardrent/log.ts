@@ -16,7 +16,7 @@ export const levelText = (level: number) =>
 /** An event in a few words, starting with the player: it reads well with "You" too. */
 export function eventText(e: BoardRentEvent, nameOf: (player: number) => string): string {
   const name = 'player' in e ? nameOf(e.player) : '';
-  const square = 'at' in e ? squareName(e.at) : '';
+  const square = 'at' in e && typeof e.at === 'number' ? squareName(e.at) : '';
   const amount = 'amount' in e ? money(e.amount) : '';
   switch (e.kind) {
     case 'roll':
@@ -73,6 +73,14 @@ export function eventText(e: BoardRentEvent, nameOf: (player: number) => string)
       return t`${name}: in regalo ${ph({ squares: listNames(e.properties.map(squareName)) })}`;
     case 'rents':
       return rentsText(e.laps, e.times);
+    case 'redeemed':
+      return t`${name}: ipoteca tolta da ${ph({ squares: listNames(e.at.map(squareName)) })}, -${amount}`;
+    case 'drawOffer':
+      return t`${name}: propone la patta`;
+    case 'drawRefused':
+      return t`Patta rifiutata: si continua`;
+    case 'drawn':
+      return t`Patta accettata da tutti`;
   }
 }
 

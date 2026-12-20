@@ -12,6 +12,7 @@ import {
   boardRentMortgage,
   boardRentOwned,
   boardRentProperty,
+  boardRentRedeemAll,
   boardRentRedeemCost,
   boardRentScaled,
   boardRentSell,
@@ -220,12 +221,15 @@ export function EstateDialog({
   onClose,
   onOpen,
   onRaise,
+  onRedeem,
   player: first,
 }: Pick<TableProps, 'view' | 'name' | 'onClose'> & {
   player: number;
   onOpen: (at: number) => void;
   /** Opens the dialog to sell and mortgage several things together. */
   onRaise: () => void;
+  /** Opens the dialog to lift several mortgages together. */
+  onRedeem: () => void;
 }) {
   const [player, setPlayer] = useState(first);
   const owned = boardRentOwned(view, player);
@@ -255,6 +259,70 @@ export function EstateDialog({
           <HandCoins size={18} /> {t`Vendi e ipoteca`}
         </button>
       )}
+      {player === view.me && owned.some((at) => view.mortgaged[at]) && (
+        <button className="btn br-wide" onClick={onRedeem}>
+          <KeyRound size={18} /> {t`Togli ipoteche`}
+        </button>
+      )}
+    </Dialog>
+  );
+}
+
+/** Lifts several mortgages at once, for their total. */
+export function RedeemDialog({ view, busy, onMove, onClose }: Omit<TableProps, 'name'>) {
+  const { me } = view;
+  const mortgaged = boardRentOwned(view, me).filter((at) => view.mortgaged[at]);
+  const [picked, setPicked] = useState<number[]>([]);
+  // What was picked may be gone by now (e.g. sold in a trade).
+  const at = picked.filter((i) => mortgaged.includes(i));
+  const total = at.reduce((sum, i) => sum + boardRentRedeemCost(i), 0);
+  const result = boardRentRedeemAll(view, me, at);
+  const error = busy ? t`Non puoi farlo adesso` : result.error === null ? null : tr(result.error);
+  const cash = view.cash[me] ?? 0;
+  return (
+    <Dialog title={t`Togli ipoteche`} onClose={onClose}>
+      <p className="hint">{t`Scegli le proprietà: paghi tutto insieme, ipoteca più il 10%.`}</p>
+      <div className="br-buttons">
+        <button className="btn small" disabled={at.length === mortgaged.length} onClick={() => setPicked(mortgaged)}>
+          {t`Seleziona tutte`}
+        </button>
+        <button className="btn small" disabled={!at.length} onClick={() => setPicked([])}>
+          {t`Deseleziona tutte`}
+        </button>
+      </div>
+      <ul className="br-list br-raise">
+        {mortgaged.map((i) => (
+          <li key={i}>
+            <label>
+              <input
+                type="checkbox"
+                checked={at.includes(i)}
+                onChange={(e) => setPicked(e.target.checked ? [...at, i] : at.filter((j) => j !== i))}
+              />
+              <Swatch at={i} />
+              <span className="br-row-name">{squareName(i)}</span>
+              <b>{money(boardRentRedeemCost(i))}</b>
+            </label>
+          </li>
+        ))}
+      </ul>
+      <div className="br-raise-total">
+        <p className="br-cash-line">
+          <HandCoins size={18} />{' '}
+          {t`Totale ${ph({ total: money(total) })}: hai ${ph({ amount: money(cash) })}, dopo ${ph({ after: money(cash - total) })}`}
+        </p>
+        <button
+          className="btn primary br-wide"
+          disabled={error !== null}
+          onClick={() => {
+            onMove({ type: 'redeemAll', at });
+            onClose();
+          }}
+        >
+          {plural(at.length, { one: 'Togli # ipoteca', other: 'Togli # ipoteche' })}
+        </button>
+        {error !== null && at.length > 0 && <small className="hint">{error}</small>}
+      </div>
     </Dialog>
   );
 }
