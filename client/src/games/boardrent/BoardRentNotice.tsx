@@ -6,7 +6,7 @@ import { playSound } from '../../audio';
 import { tr } from '../../i18n';
 import { money, Pawn, squareName } from './BoardRentBoard';
 import { deckName } from './log';
-import { BOARD_RENT_LAST_CARD_MS, BOARD_RENT_NOTICE_MS, BOARD_RENT_OWN_NOTICE_MS } from './timing';
+import { BOARD_RENT_LAST_CARD_MS, BOARD_RENT_NOTICE_MS } from './timing';
 import type { BoardRentNotice as Notice } from './useMoveAnimation';
 
 interface Props {
@@ -20,46 +20,33 @@ interface Props {
 }
 
 /**
- * A drawn card, or a payment. Yours take the whole screen; those of the others
- * stay on the board. They close with a tap, or by themselves.
+ * A drawn card, or a payment, over the board: it closes with a tap, or by
+ * itself, and leaves the rest of the screen free.
  */
 export function BoardRentNotice({ notice: { event }, me, name, over, onDone }: Props) {
-  const mine = event.player === me;
-  const dialog = useRef<HTMLDialogElement>(null);
   const done = useRef(onDone);
   useEffect(() => {
     done.current = onDone;
   });
   useEffect(() => {
-    dialog.current?.showModal();
     if (event.kind === 'card') playSound('flip');
-    const ms = over ? BOARD_RENT_LAST_CARD_MS : mine ? BOARD_RENT_OWN_NOTICE_MS : BOARD_RENT_NOTICE_MS;
-    const id = setTimeout(() => done.current(), ms);
+    const id = setTimeout(() => done.current(), over ? BOARD_RENT_LAST_CARD_MS : BOARD_RENT_NOTICE_MS);
     return () => clearTimeout(id);
-  }, [event, mine, over]);
+  }, [event, over]);
 
-  const content =
-    event.kind === 'card' ? <Card event={event} me={me} name={name} /> : <Payment event={event} me={me} name={name} />;
-  if (!mine) {
-    return (
-      <button className="br-notice" onClick={onDone}>
-        {content}
-      </button>
-    );
-  }
   return (
-    <dialog
-      ref={dialog}
-      className="br-notice-dialog"
+    <button
+      className={`br-notice ${event.player === me ? 'mine' : ''}`}
+      onClick={onDone}
       aria-label={event.kind === 'card' ? deckName(event.deck) : t`Pagamento`}
-      onClose={onDone}
-      onClick={(e) => e.target === dialog.current && dialog.current.close()}
+      title={t`Tocca per chiudere`}
     >
-      {content}
-      <button className="btn primary br-wide" onClick={() => dialog.current?.close()}>
-        {t`Continua`}
-      </button>
-    </dialog>
+      {event.kind === 'card' ? (
+        <Card event={event} me={me} name={name} />
+      ) : (
+        <Payment event={event} me={me} name={name} />
+      )}
+    </button>
   );
 }
 
@@ -88,35 +75,17 @@ function Card({ event, me, name }: ContentProps<Extract<Notice['event'], { kind:
 }
 
 function Payment({ event, me, name }: ContentProps<Exclude<Notice['event'], { kind: 'card' }>>) {
-  const to = event.kind === 'rent' ? event.to : null;
-  const payer = name(event.player);
   return (
     <span className="br-big-card payment">
       <span className="br-big-title">
-        {event.player === me ? t`Devi pagare` : to === me ? t`${payer} ti paga` : t`${payer} paga`}
+        {event.player === me ? t`Devi pagare` : t`${ph({ name: name(event.player) })} paga`}
       </span>
       <HandCoins className="br-big-icon" aria-hidden />
-      <span className={`br-big-amount ${to === me ? 'in' : ''}`}>
-        {money(event.kind === 'freed' ? BOARD_RENT_JAIL_FEE : event.amount)}
-      </span>
-      <span className="br-big-text">
-        {event.kind === 'rent'
-          ? t`Affitto di ${ph({ square: squareName(event.at) })}`
-          : event.kind === 'tax'
-            ? squareName(event.at)
-            : t`Uscita di prigione`}
-      </span>
+      <span className="br-big-amount">{money(event.kind === 'freed' ? BOARD_RENT_JAIL_FEE : event.amount)}</span>
+      <span className="br-big-text">{event.kind === 'tax' ? squareName(event.at) : t`Uscita di prigione`}</span>
       <span className="br-big-player">
         {event.player !== me && <Pawn player={event.player} />}
-        {to === null ? (
-          t`alla banca`
-        ) : to === me ? (
-          name(event.player)
-        ) : (
-          <>
-            <Pawn player={to} /> {t`a ${ph({ name: name(to) })}`}
-          </>
-        )}
+        {t`alla banca`}
       </span>
     </span>
   );

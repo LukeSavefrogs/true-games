@@ -2206,6 +2206,12 @@ main:has(.reactions) {
   padding: 1.2rem;
   /* A dialog inherits from where it is rendered (e.g. a centered lobby card). */
   text-align: start;
+  /* Scrolling past its end doesn't move the page. */
+  overscroll-behavior: contain;
+}
+/* While a dialog is open, the page behind it stays still. */
+html:has(dialog:modal) {
+  overflow: hidden;
 }
 .rules-btn {
   display: inline-flex;
