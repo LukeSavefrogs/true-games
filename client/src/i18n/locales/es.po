@@ -5955,6 +5955,14 @@ msgid "Aspetti la scelta di {names}…"
 msgstr "Esperando a que elija {names}…"
 
 #: src/games/boardrent/BoardRentTable.tsx
+msgid "{free, plural, one {# disponibile} other {# disponibili}}"
+msgstr "{free, plural, one {# disponible} other {# disponibles}}"
+
+#: src/games/boardrent/BoardRentTable.tsx
+msgid "{choice}: presa da {name}"
+msgstr "{choice}: elegido por {name}"
+
+#: src/games/boardrent/BoardRentTable.tsx
 msgid "Scegli pedina e colore"
 msgstr "Elige ficha y color"
 

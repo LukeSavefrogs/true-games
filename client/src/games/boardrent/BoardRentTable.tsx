@@ -1,4 +1,4 @@
-import { ph, t } from '@lingui/core/macro';
+import { ph, plural, t } from '@lingui/core/macro';
 import {
   BOARD_RENT_CARDS,
   BOARD_RENT_JAIL_FEE,
@@ -786,48 +786,50 @@ function Picker({ view, nameOf, onMove }: Omit<PanelProps, 'onOpen'>) {
   const waiting = view.players.flatMap((_, i) => (view.ready?.[i] ? [] : [nameOf(i)]));
   if (me < 0 || view.ready?.[me])
     return <p className="status">{t`Aspetti la scelta di ${ph({ names: waiting.join(', ') })}…`}</p>;
-  /** Taken by another player, even one still choosing. */
-  const taken = (key: keyof BoardRentLook, value: number) =>
-    view.players.some((_, i) => i !== me && boardRentLook(view, i)[key] === value);
+  /** Who has taken it among the others, even one still choosing. */
+  const owner = (key: keyof BoardRentLook, value: number) =>
+    view.players.findIndex((_, i) => i !== me && boardRentLook(view, i)[key] === value);
+  /** One row of choices: the free ones stand out, the taken ones show who has them. */
+  const choices = (key: keyof BoardRentLook, count: number, label: string, name: (n: number) => string) => {
+    const free = Array.from({ length: count }, (_, n) => n).filter((n) => owner(key, n) < 0).length;
+    return (
+      <fieldset className="br-pick">
+        <legend>
+          {label} · {plural(free, { one: '# disponibile', other: '# disponibili' })}
+        </legend>
+        {Array.from({ length: count }, (_, n) => {
+          const by = owner(key, n);
+          const title = by < 0 ? name(n) : t`${ph({ choice: name(n) })}: presa da ${ph({ name: nameOf(by) })}`;
+          return (
+            <label key={n} title={title} className={by < 0 ? '' : 'taken'}>
+              <input
+                type="radio"
+                name={`br-${key}`}
+                className="sr-only"
+                checked={look[key] === n}
+                disabled={by >= 0}
+                onChange={() => setLook({ ...look, [key]: n })}
+                aria-label={title}
+              />
+              {key === 'pawn' ? (
+                <Pawn player={me} look={{ pawn: n, color: look.color }} />
+              ) : (
+                <span className={`br-color p${n}`} />
+              )}
+              {by >= 0 && <Pawn player={by} look={boardRentLook(view, by)} className="br-taken-by" />}
+            </label>
+          );
+        })}
+      </fieldset>
+    );
+  };
   return (
     <>
       <p className="status with-icon">
         <Pawn player={me} look={look} className="big" /> {t`Scegli pedina e colore`}
       </p>
-      <fieldset className="br-pick">
-        <legend className="sr-only">{t`Pedina`}</legend>
-        {Array.from({ length: BOARD_RENT_PAWNS }, (_, pawn) => (
-          <label key={pawn} title={pawnName(pawn)}>
-            <input
-              type="radio"
-              name="br-pawn"
-              className="sr-only"
-              checked={look.pawn === pawn}
-              disabled={taken('pawn', pawn)}
-              onChange={() => setLook({ ...look, pawn })}
-              aria-label={pawnName(pawn)}
-            />
-            <Pawn player={me} look={{ pawn, color: look.color }} />
-          </label>
-        ))}
-      </fieldset>
-      <fieldset className="br-pick">
-        <legend className="sr-only">{t`Colore`}</legend>
-        {Array.from({ length: BOARD_RENT_COLORS }, (_, color) => (
-          <label key={color} title={colorName(color)}>
-            <input
-              type="radio"
-              name="br-color"
-              className="sr-only"
-              checked={look.color === color}
-              disabled={taken('color', color)}
-              onChange={() => setLook({ ...look, color })}
-              aria-label={colorName(color)}
-            />
-            <span className={`br-color p${color}`} />
-          </label>
-        ))}
-      </fieldset>
+      {choices('pawn', BOARD_RENT_PAWNS, t`Pedina`, pawnName)}
+      {choices('color', BOARD_RENT_COLORS, t`Colore`, colorName)}
       <button className="btn primary br-wide" onClick={() => onMove({ type: 'ready' })}>
         {t`Conferma`}
       </button>

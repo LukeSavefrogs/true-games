@@ -1100,32 +1100,66 @@ button.br-dice:focus-visible {
   display: flex;
   flex-wrap: wrap;
   justify-content: center;
-  gap: 0.35rem;
+  gap: 0.4rem;
   margin: 0;
   padding: 0;
   border: 0;
 }
+.br-pick legend {
+  width: 100%;
+  margin-bottom: 0.35rem;
+  text-align: center;
+  font-size: 0.85rem;
+  color: var(--muted);
+}
 .br-pick label {
+  position: relative;
   display: grid;
   place-items: center;
-  width: 2.5rem;
-  height: 2.5rem;
+  width: 2.6rem;
+  height: 2.6rem;
   padding: 0;
-  border: 2px solid transparent;
+  border: 2px solid color-mix(in srgb, var(--text) 25%, transparent);
   border-radius: 50%;
-  background: none;
+  background: color-mix(in srgb, var(--text) 8%, transparent);
   cursor: pointer;
+  transition:
+    transform 0.15s,
+    border-color 0.15s;
+}
+.br-pick label:hover:not(.taken) {
+  transform: scale(1.08);
+  border-color: color-mix(in srgb, var(--text) 60%, transparent);
 }
 .br-pick label:has(:checked) {
   border-color: var(--text);
+  box-shadow: 0 0 0 2px color-mix(in srgb, var(--text) 35%, transparent);
 }
 .br-pick label:has(:focus-visible) {
   outline: 2px solid var(--text);
   outline-offset: 2px;
 }
-.br-pick label:has(:disabled) {
-  opacity: 0.25;
+/* Taken by another player: faded and grey, with who has it. */
+.br-pick label.taken {
+  border-style: dashed;
+  background: none;
   cursor: not-allowed;
+}
+.br-pick label.taken > :not(input, .br-taken-by) {
+  opacity: 0.3;
+  filter: grayscale(1);
+}
+.br-pick .br-taken-by {
+  --pawn: 1.25rem;
+  position: absolute;
+  right: -0.4rem;
+  bottom: -0.4rem;
+  border-color: var(--card);
+}
+@media (prefers-reduced-motion: reduce) {
+  .br-pick label {
+    transition: none;
+  }
 }
 .br-color {
   width: 1.7rem;
