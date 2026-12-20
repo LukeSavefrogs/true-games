@@ -24,6 +24,7 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 ### Fixed
 
 - **Dialogs**: scrolling inside a window no longer moves the page behind it.
+- **App updates**: if the site stays blank after an update, it now repairs itself and reloads. If it is already blank, close the app and open it again.
 
 ## [0.12.1] - 2026-12-19
 

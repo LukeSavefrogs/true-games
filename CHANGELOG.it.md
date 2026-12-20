@@ -24,6 +24,7 @@ Il formato si basa su [Keep a Changelog](https://keepachangelog.com/it-IT/1.1.0/
 ### Corretto
 
 - **Finestre**: scorrere dentro una finestra non sposta più la pagina sotto.
+- **Aggiornamenti dell'app**: se dopo un aggiornamento il sito resta bianco, ora si ripara da solo e si ricarica. Se è già bianco, chiudi l'app e riaprila.
 
 ## [0.12.1] - 2026-12-19
 
