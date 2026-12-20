@@ -12,6 +12,10 @@ Il formato si basa su [Keep a Changelog](https://keepachangelog.com/it-IT/1.1.0/
 
 - **Board Rent**: due opzioni per partite più veloci, anche uno contro uno. **Assegna casualmente metà delle proprietà** regala ai giocatori metà delle proprietà all'inizio, e **Affitti progressivi** porta gli affitti a 1,5× quando tutti hanno fatto un giro e a 2× dopo 5 giri.
 
+### Modificato
+
+- **Board Rent**: un affitto che paghi o ricevi compare in un breve avviso sul tabellone, senza fermare la partita, e l'elenco di quello che è successo è chiuso sotto **Cosa è successo**.
+
 ### Corretto
 
 - **Finestre**: scorrere dentro una finestra non sposta più la pagina sotto.
