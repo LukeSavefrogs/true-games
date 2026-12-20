@@ -100,7 +100,9 @@ function withLine(s: SegretiState, player: number, line: SegretiLine): SegretiSt
   return {
     ...s,
     sheets: s.sheets.map((round, r) =>
-      r !== s.round ? round : round.map((lines, i) => (i !== sheet ? lines : lines.map((l, q) => (q === s.step ? line : l)))),
+      r !== s.round
+        ? round
+        : round.map((lines, i) => (i !== sheet ? lines : lines.map((l, q) => (q === s.step ? line : l)))),
     ),
   };
 }
@@ -172,7 +174,9 @@ export const segreti: TurnBasedGame<SegretiState, SegretiMove> = {
     if (move.round !== s.round || move.step !== s.step) return fail(msg('Il tempo per questa domanda è finito'));
     if (isReady(s, me)) return fail(msg('Hai già inviato'));
     const text = typeof move.text === 'string' ? segretiCleanText(move.text) : '';
-    return text ? { ok: true, move: { round: s.round, step: s.step, text } } : fail(msg('Scrivi qualcosa prima di inviare'));
+    return text
+      ? { ok: true, move: { round: s.round, step: s.step, text } }
+      : fail(msg('Scrivi qualcosa prima di inviare'));
   },
 
   applyMove(s, move, player) {

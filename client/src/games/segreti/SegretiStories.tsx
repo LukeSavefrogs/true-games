@@ -19,11 +19,7 @@ export function Story({ lines, name, unfold = false }: { lines: SegretiLine[]; n
         return (
           <li key={step} className={`sg-story-line ${step}`} style={{ '--i': q } as CSSProperties}>
             <span className="sg-story-label">{tr(QUESTIONS[step].label)}</span>
-            {speech ? (
-              <q className="sg-bubble">{line.text}</q>
-            ) : (
-              <span className="sg-story-text">{line.text}</span>
-            )}
+            {speech ? <q className="sg-bubble">{line.text}</q> : <span className="sg-story-text">{line.text}</span>}
             <span className={`sg-by${line.auto ? ' auto' : ''}`}>{by}</span>
           </li>
         );
@@ -33,7 +29,15 @@ export function Story({ lines, name, unfold = false }: { lines: SegretiLine[]; n
 }
 
 /** The sheets of the round unfolded for everyone, one at a time: the host moves on. */
-export function SegretiReveal({ view, name, sendMove }: { view: SegretiView; name: Name; sendMove: (move: unknown) => void }) {
+export function SegretiReveal({
+  view,
+  name,
+  sendMove,
+}: {
+  view: SegretiView;
+  name: Name;
+  sendMove: (move: unknown) => void;
+}) {
   const { sheet, lines } = view.shown!;
   useEffect(() => playSound('flip'), [sheet]);
   const owner = name(sheet);

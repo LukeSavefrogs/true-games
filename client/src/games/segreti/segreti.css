@@ -39,10 +39,15 @@
   position: relative;
   color: var(--ink);
   background:
-    linear-gradient(90deg, transparent calc(var(--sg-margin) - 2px), #e88a8a calc(var(--sg-margin) - 2px), #e88a8a var(--sg-margin), transparent var(--sg-margin)),
+    linear-gradient(
+      90deg,
+      transparent calc(var(--sg-margin) - 2px),
+      #e88a8a calc(var(--sg-margin) - 2px),
+      #e88a8a var(--sg-margin),
+      transparent var(--sg-margin)
+    ),
     repeating-linear-gradient(transparent 0 calc(var(--sg-row) - 1px), #a9c8ec calc(var(--sg-row) - 1px) var(--sg-row)),
-    var(--paper),
-    #fdfaf2;
+    var(--paper), #fdfaf2;
   border-radius: 6px;
   box-shadow:
     0 1px 2px rgb(45 40 67 / 0.15),
