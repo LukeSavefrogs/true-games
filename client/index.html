@@ -28,14 +28,22 @@
     <script>
       // A file of the app that doesn't load (e.g. the offline copy saved a page in its
       // place during a deploy) leaves a blank page. repair() downloads the broken saved
-      // files again (drops all of them if none looks broken, unless onlyBroken) and
-      // reloads, once per tab until the app starts (see main.tsx). The service worker
-      // stays, with its push notifications.
+      // files again, switches to a new version already downloaded, and reloads, once
+      // per tab until the app starts (see main.tsx). The service worker and the rest of
+      // the offline copy stay, with push notifications and offline play.
       (function () {
         var KEY = 'veroplay:repair';
         var code = /^\/assets\/.+\.(m?js|css)$/;
-        /** Saves again from the network the scripts and styles saved as something else; resolves to how many. */
-        var dropBroken = function () {
+        var count = function (lists) {
+          return [].concat.apply([], lists).reduce(
+            function (a, b) {
+              return { found: a.found + b.found, failed: a.failed + b.failed };
+            },
+            { found: 0, failed: 0 },
+          );
+        };
+        /** Downloads again the scripts and styles saved as something else. */
+        var fixBroken = function () {
           return caches.keys().then(function (names) {
             return Promise.all(
               names.map(function (name) {
@@ -43,11 +51,11 @@
                   return cache.keys().then(function (reqs) {
                     return Promise.all(
                       reqs.map(function (req) {
-                        if (!code.test(new URL(req.url).pathname)) return 0;
+                        var none = { found: 0, failed: 0 };
+                        if (!code.test(new URL(req.url).pathname)) return none;
                         return cache.match(req).then(function (res) {
                           var type = (res && res.headers.get('content-type')) || '';
-                          if (res && res.ok && type.indexOf('html') < 0) return 0;
-                          // Downloaded again, so the app keeps working offline.
+                          if (res && res.ok && type.indexOf('html') < 0) return none;
                           return cache
                             .delete(req)
                             .then(function () {
@@ -55,14 +63,15 @@
                             })
                             .then(function (fresh) {
                               var t = fresh.headers.get('content-type') || '';
-                              if (fresh.ok && t.indexOf('html') < 0) return cache.put(req, fresh);
+                              if (!fresh.ok || t.indexOf('html') >= 0) throw new Error('not found');
+                              return cache.put(req, fresh);
                             })
                             .then(
                               function () {
-                                return 1;
+                                return { found: 1, failed: 0 };
                               },
                               function () {
-                                return 1;
+                                return { found: 1, failed: 1 };
                               },
                             );
                         });
@@ -71,10 +80,27 @@
                   });
                 });
               }),
-            ).then(function (found) {
-              return [].concat.apply([], found).reduce(function (a, b) {
-                return a + b;
-              }, 0);
+            ).then(count);
+          });
+        };
+        /** Switches to a new version waiting to install: a blank app never gets to install it. */
+        var activateWaiting = function () {
+          var sw = navigator.serviceWorker;
+          if (!sw) return Promise.resolve(false);
+          // getRegistration() can wait for ever (e.g. service workers turned off).
+          var late = new Promise(function (done) {
+            setTimeout(done, 3000);
+          });
+          return Promise.race([sw.getRegistration(), late]).then(function (reg) {
+            if (!reg || !reg.waiting) return false;
+            return new Promise(function (done) {
+              sw.addEventListener('controllerchange', function () {
+                done(true);
+              });
+              setTimeout(function () {
+                done(true);
+              }, 3000);
+              reg.waiting.postMessage({ type: 'SKIP_WAITING' });
             });
           });
         };
@@ -83,6 +109,7 @@
             return Promise.all(names.map(function (name) { return caches.delete(name); }));
           });
         };
+        /** With onlyBroken, reloads only if something was broken. */
         var repair = function (onlyBroken) {
           if (window.__veroplayRepairing || !navigator.onLine || !window.caches) return false;
           try {
@@ -91,29 +118,50 @@
           } catch (e) {
             return false;
           }
-          // The page stays as it is until the reload (main.tsx waits).
-          window.__veroplayRepairing = true;
-          var reload = function () {
-            location.reload();
-          };
-          dropBroken()
-            .then(function (n) {
-              if (!n && !onlyBroken) return dropAll();
+          // True if the page reloads: main.tsx waits for it before starting the app.
+          window.__veroplayRepairing = fixBroken()
+            .then(function (fixed) {
+              return activateWaiting().then(function (switched) {
+                if (onlyBroken && !fixed.found && !switched) return false;
+                // A broken file that can't be downloaded again: the network has the rest.
+                if (fixed.failed && !switched) return dropAll().then(function () { return true; });
+                return true;
+              });
             })
-            .then(reload, reload);
+            .catch(function () {
+              return !onlyBroken;
+            })
+            .then(function (reload) {
+              if (reload) location.reload();
+              return reload;
+            });
           return true;
         };
         window.__veroplayRepair = repair;
-        // Scripts of the app, until it starts: a broken style doesn't stop the app, and
-        // later failures are handled where they happen (e.g. a game that doesn't load).
+        // A style saved as something else loads empty, without an error event: look for it.
+        window.__veroplayCheckStyles = function () {
+          var links = document.querySelectorAll('link[rel=stylesheet]');
+          for (var i = 0; i < links.length; i++) {
+            var empty = true;
+            try {
+              empty = !links[i].sheet.cssRules.length;
+            } catch (e) {} // not loaded: no sheet, or rules not readable
+            if (empty && links[i].href.indexOf(location.origin + '/assets/') === 0) return repair(true);
+          }
+          return false;
+        };
+        // Files of the app, until it starts: later failures are handled where they
+        // happen (e.g. a game that doesn't load). A style that doesn't load leaves the
+        // app working, so it reloads only to fix a broken saved file.
         addEventListener(
           'error',
           function (e) {
             var el = e.target;
             if (window.__veroplayStarted || !el) return;
-            var script = el.tagName === 'SCRIPT' || (el.tagName === 'LINK' && el.rel === 'modulepreload');
             var url = el.src || el.href;
-            if (script && typeof url === 'string' && url.indexOf(location.origin + '/assets/') === 0) repair();
+            if (typeof url !== 'string' || url.indexOf(location.origin + '/assets/') !== 0) return;
+            if (el.tagName === 'SCRIPT' || (el.tagName === 'LINK' && el.rel === 'modulepreload')) repair();
+            else if (el.tagName === 'LINK' && el.rel === 'stylesheet') repair(true);
           },
           true,
         );

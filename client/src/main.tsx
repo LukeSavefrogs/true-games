@@ -17,6 +17,11 @@ import { preventTapToSearch } from './tapToSearch';
 import { applyTheme, getThemePref } from './theme';
 import { applyCardTiming } from './components/cards/timing';
 
+/** Waits forever if a repair reloads the page (see index.html). */
+const awaitRepair = async () => {
+  if (await window.__veroplayRepairing) await new Promise(() => {});
+};
+
 applyTheme(getThemePref());
 applyCardTiming();
 startAudio();
@@ -25,7 +30,8 @@ try {
   await initI18n();
 } catch (e) {
   // The language's file didn't load (see index.html): repairing reloads the page.
-  if (window.__veroplayRepair?.()) await new Promise(() => {});
+  window.__veroplayRepair?.();
+  await awaitRepair();
   throw e;
 }
 // After the language, so errors (e.g. server unreachable) can be translated.
@@ -33,9 +39,9 @@ void loadAccount();
 // The loading screen waits for the favorites too (they also settle the player's identity).
 void loadCatalogPrefs();
 
-// A repair is under way (see index.html): wait for its reload, as the app would start
-// again in this tab without its guard.
-if (window.__veroplayRepairing) await new Promise(() => {});
+window.__veroplayCheckStyles?.();
+// A repair under way: wait for its reload, as the app would start again in this tab without its guard.
+await awaitRepair();
 // The app starts: its own files loaded, later failures are handled where they happen.
 window.__veroplayStarted = true;
 try {

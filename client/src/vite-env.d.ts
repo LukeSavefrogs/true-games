@@ -14,12 +14,14 @@ declare const __GAME_ADDED_AT__: Record<string, string> | undefined;
 
 interface Window {
   /**
-   * Drops the app's broken saved files (all of them if none looks broken, unless
-   * onlyBroken) and reloads, once per tab until it starts; false if it can't (index.html).
+   * Downloads the app's broken saved files again and reloads (with onlyBroken, only
+   * if one was broken), once per tab until it starts; false if it can't (index.html).
    */
   __veroplayRepair?: (onlyBroken?: boolean) => boolean;
-  /** A repair is under way: the page reloads soon. */
-  __veroplayRepairing?: boolean;
+  /** Repairs the app's styles that didn't load, if their saved copy is broken (index.html). */
+  __veroplayCheckStyles?: () => boolean;
+  /** A repair under way: true if it reloads the page. */
+  __veroplayRepairing?: Promise<boolean>;
   /** The app started: files that fail from now on are not repaired by index.html. */
   __veroplayStarted?: boolean;
 }
