@@ -19,6 +19,7 @@ import { chess, chessCell, type ChessState } from './games/chess';
 import { dama, damaCpuMove, type DamaState } from './games/dama';
 import { briscola, briscolaCpuMove, briscolaView, type BriscolaState } from './games/briscola';
 import { domino, dominoCpuMove, dominoView, type DominoState } from './games/domino';
+import { segreti, segretiView, type SegretiState } from './games/segreti';
 import { farkle, farkleCpuMove, type FarkleLevel, type FarkleState } from './games/farkle';
 import { fivedice, fiveDiceCpuMove, type FiveDiceLevel, type FiveDiceState } from './games/fivedice';
 import {
@@ -169,6 +170,14 @@ const cases = [
       s.stock.length + s.hands.flat().length + (s.center ? 1 : 0) + s.left.length + s.right.length,
     total: 28,
   } satisfies Case<DominoState>,
+  {
+    game: segreti,
+    players: [2, 3, 10],
+    options: [{ rounds: '1' }, { rounds: '3' }],
+    cpu: (s: SegretiState) => (s.phase === 'reveal' ? { nav: 'next' } : { round: s.round, step: s.step, text: 'un gatto' }),
+    // Everyone answers in order, then the host unfolds the sheets.
+    anyone: (s: SegretiState) => s.players[s.phase === 'reveal' ? s.host : segretiView(s, null).ready.indexOf(false)],
+  } satisfies Case<SegretiState>,
   {
     game: farkle,
     players: [2, 3, 4],
