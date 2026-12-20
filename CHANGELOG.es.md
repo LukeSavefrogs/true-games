@@ -8,6 +8,10 @@ El formato se basa en [Keep a Changelog](https://keepachangelog.com/es-ES/1.1.0/
 
 ## [Unreleased]
 
+### Añadido
+
+- **Secretos de papel** _(nuevo juego)_: el juego de la hoja doblada, en línea de 2 a 10 jugadores. Responde a una pregunta (quién, dónde, cuándo, qué se dijeron…), dobla la hoja y pásala sin ver lo que escribieron los demás, luego abrid juntos las hojas y leed las historias absurdas.
+
 ## [0.12.1] - 2026-12-19
 
 ### Añadido

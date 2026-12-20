@@ -31,7 +31,7 @@ Il risultato appare sopra il tavolo. Tocca la freccia per rimpicciolirlo e guard
 
 Una sfida tra due giocatori su 3 o 5 giochi diversi. Tocca **Maratona** sotto il titolo del catalogo.
 
-1. A turno, ogni giocatore sceglie un gioco.
+1. A turno, ogni giocatore sceglie un gioco. I giochi senza un vincitore, come Segreti di carta, non sono nella lista.
 2. Si giocano in ordine. Vince la maratona chi vince più partite.
 
 Online chi vince riceve un bonus di 15 punti (3 giochi) o 25 punti (5 giochi), se le partite sono durate in media almeno un minuto.

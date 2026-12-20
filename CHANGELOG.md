@@ -8,6 +8,10 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 
 ## [Unreleased]
 
+### Added
+
+- **Paper Secrets** _(new game)_: the folded paper game, online for 2 to 10 players. Answer a question (who, where, when, what they said…), fold the sheet and pass it on without seeing what the others wrote, then unfold the sheets together and read the absurd stories.
+
 ## [0.12.1] - 2026-12-19
 
 ### Added
