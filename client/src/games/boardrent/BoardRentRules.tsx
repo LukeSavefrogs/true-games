@@ -38,7 +38,7 @@ export function BoardRentRules() {
             {t`Si gioca da 2 a 6, ognuno parte con ${ph({ cash: money(BOARD_RENT_CASH) })}. A turno lanci i due dadi e muovi la pedina. Ogni volta che passi dal Via! ritiri ${salary}.`}
           </p>
           <p>
-            {t`Prima di iniziare ognuno sceglie pedina e colore: quelli già confermati da un altro giocatore non si possono prendere.`}
+            {t`Prima di iniziare ognuno sceglie pedina e colore: quelli scelti da un altro giocatore non si possono prendere.`}
           </p>
           <ul>
             <li>

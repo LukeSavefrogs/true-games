@@ -5610,8 +5610,8 @@ msgid "Si gioca da 2 a 6, ognuno parte con {cash}. A turno lanci i due dadi e mu
 msgstr "For 2 to 6 players, each starting with {cash}. On your turn you roll the two dice and move your pawn. Every time you pass Go! you collect {salary}."
 
 #: src/games/boardrent/BoardRentRules.tsx
-msgid "Prima di iniziare ognuno sceglie pedina e colore: quelli già confermati da un altro giocatore non si possono prendere."
-msgstr "Before starting, everyone chooses a pawn and a colour: those already confirmed by another player can't be taken."
+msgid "Prima di iniziare ognuno sceglie pedina e colore: quelli scelti da un altro giocatore non si possono prendere."
+msgstr "Before starting, everyone chooses a pawn and a colour: those chosen by another player can't be taken."
 
 #: src/games/boardrent/BoardRentRules.tsx
 msgid "<0>Doppio</0>: tiri ancora, ma al terzo doppio di fila vai in prigione."

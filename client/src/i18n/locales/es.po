@@ -5610,8 +5610,8 @@ msgid "Si gioca da 2 a 6, ognuno parte con {cash}. A turno lanci i due dadi e mu
 msgstr "Se juega de 2 a 6, cada uno empieza con {cash}. En tu turno lanzas los dos dados y mueves tu ficha. Cada vez que pasas por la ¡Salida! cobras {salary}."
 
 #: src/games/boardrent/BoardRentRules.tsx
-msgid "Prima di iniziare ognuno sceglie pedina e colore: quelli già confermati da un altro giocatore non si possono prendere."
-msgstr "Antes de empezar, cada uno elige ficha y color: los que otro jugador ya ha confirmado no se pueden coger."
+msgid "Prima di iniziare ognuno sceglie pedina e colore: quelli scelti da un altro giocatore non si possono prendere."
+msgstr "Antes de empezar, cada uno elige ficha y color: los que ha elegido otro jugador no se pueden coger."
 
 #: src/games/boardrent/BoardRentRules.tsx
 msgid "<0>Doppio</0>: tiri ancora, ma al terzo doppio di fila vai in prigione."
