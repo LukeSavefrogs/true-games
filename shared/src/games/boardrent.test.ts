@@ -787,3 +787,65 @@ it('tells what a card gives to each player', () => {
     gains: [-100, 50, 50],
   });
 });
+
+describe('quick game options', () => {
+  const owned = (s: BoardRentState, player: number) => s.owner.filter((o) => o === player).length;
+
+  it('deals half of the properties for free, the same number to each', () => {
+    for (const [n, each] of [
+      [2, 7],
+      [3, 4],
+      [6, 2],
+    ]) {
+      const s = start(n, { dealHalf: true });
+      for (let p = 0; p < n; p++) expect(owned(s, p)).toBe(each);
+      expect(s.cash).toEqual(Array(n).fill(1500));
+      expect(s.log.map((l) => l.event.kind)).toEqual(Array(n).fill('dealt'));
+    }
+    expect(start(2).owner.every((o) => o === null)).toBe(true);
+  });
+
+  it('raises the rents once everyone has completed 1 lap, then 5', () => {
+    let s = having(start(2, { progressive: true }), (x) => {
+      own(x, 1, 3);
+      x.pos[0] = 35;
+    });
+    expect(boardRentDue(s, 3)).toBe(4);
+    s = boardRentRoll(s, [4, 4]); // p0 passes the start: p1 has not yet
+    expect([s.rentTimes, s.laps]).toEqual([1, [1, 0]]);
+    s = having(s, (x) => {
+      x.turn = 1;
+      x.again = false;
+      x.phase = 'roll';
+      x.pos[1] = 35;
+    });
+    s = boardRentRoll(s, [4, 4]);
+    expect(s.rentTimes).toBe(1.5);
+    expect(s.log.find((l) => l.event.kind === 'rents')!.event).toEqual({ kind: 'rents', laps: 1, times: 1.5 });
+    expect(boardRentDue(s, 3)).toBe(6);
+    s = having(s, (x) => {
+      x.laps = [5, 4];
+      x.turn = 1;
+      x.phase = 'roll';
+      x.pos[1] = 39;
+    });
+    s = boardRentRoll(s, [1, 2]);
+    expect(s.rentTimes).toBe(2);
+    expect(boardRentDue(s, 3)).toBe(8);
+  });
+
+  it('charges the raised rent, rounded up', () => {
+    const s = having(start(2, { progressive: true }), (x) => {
+      own(x, 1, 1);
+      x.rentTimes = 1.5;
+      x.pos[0] = 38;
+    });
+    // Rent of 2 → 3, after the salary.
+    expect(boardRentRoll(s, [1, 2]).cash).toEqual([1697, 1503]);
+  });
+
+  it('keeps the rents as they are without the option', () => {
+    const s = having(start(), (x) => (x.laps = [9, 9]));
+    expect(boardRentRoll(having(s, (x) => (x.pos[0] = 35)), [4, 4]).rentTimes).toBe(1);
+  });
+});

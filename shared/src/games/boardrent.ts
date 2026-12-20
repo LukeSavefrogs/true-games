@@ -40,6 +40,11 @@ export const BOARD_RENT_MAX_SKIPS = 2;
 export const BOARD_RENT_STATION_RENT = [25, 50, 100, 200] as const;
 /** Times the dice, with one and with both utilities. */
 export const BOARD_RENT_UTILITY_RENT = [4, 10] as const;
+/** Laps everyone has to complete for the rents to grow, and how much they grow, with progressive rents. */
+export const BOARD_RENT_RENT_STEPS = [
+  { laps: 5, times: 2 },
+  { laps: 1, times: 1.5 },
+] as const;
 /** Events kept for the log. */
 const LOG_SIZE = 40;
 
@@ -71,6 +76,18 @@ export const BOARD_RENT_OPTIONS: readonly GameOption[] = [
       { value: 'anywhere', label: msg('Su tutte le proprie proprietà') },
       { value: 'landing', label: msg('Solo dove ci si ferma') },
     ],
+  },
+  {
+    id: 'dealHalf',
+    label: msg('Assegna casualmente metà delle proprietà'),
+    description: msg('Alla partenza metà delle proprietà va gratis ai giocatori, in parti uguali e a caso.'),
+    default: false,
+  },
+  {
+    id: 'progressive',
+    label: msg('Affitti progressivi (1,5× / 2×)'),
+    description: msg('Gli affitti salgono a 1,5× quando tutti hanno fatto 1 giro, e a 2× dopo 5 giri.'),
+    default: false,
   },
 ];
 
@@ -129,6 +146,10 @@ export type BoardRentEvent =
   | { kind: 'raise'; player: number; houses: number; mortgages: number[]; amount: number }
   | { kind: 'trade' | 'refused'; player: number; to: number }
   | { kind: 'bankrupt'; player: number; to: number | null }
+  /** Properties given for free at the start. */
+  | { kind: 'dealt'; player: number; properties: number[] }
+  /** Everyone has completed `laps` laps: rents are now `times` as much. */
+  | { kind: 'rents'; laps: number; times: number }
   | { kind: 'timeout'; player: number };
 
 /** A stretch of the last move: square by square, or straight there. */
@@ -153,6 +174,12 @@ export interface BoardRentState {
   inherit: boolean;
   /** Can a player build only on the square where they have just stopped? */
   landing: boolean;
+  /** Do rents grow as everyone completes laps? Missing in games started before it existed. */
+  progressive?: boolean;
+  /** Laps each player has completed, passing over the start. */
+  laps?: number[];
+  /** What rents are multiplied by now. */
+  rentTimes?: number;
   cash: number[];
   pos: number[];
   alive: boolean[];
@@ -265,18 +292,24 @@ export const boardRentJailed = (s: BoardRentTableState, at: number) => {
   return owner !== null && s.jail[owner] > 0;
 };
 
+/** What rents are multiplied by now: 1 without progressive rents. */
+export const boardRentTimes = (s: BoardRentTableState) => s.rentTimes ?? 1;
+
+/** A rent of the contract, as it is paid now (rounded up). */
+export const boardRentScaled = (s: BoardRentTableState, rent: number) => Math.ceil(rent * boardRentTimes(s));
+
 /** Rent due by who stops on `at`, 0 if nobody collects it. */
 export function boardRentDue(s: BoardRentTableState, at: number): number {
   const owner = s.owner[at];
   if (owner === null || s.mortgaged[at] || boardRentJailed(s, at)) return 0;
   const sq = boardRentProperty(at);
   const owned = boardRentSiblings(at).filter((i) => s.owner[i] === owner).length;
-  if (sq.kind !== 'street') {
-    if (sq.kind === 'station') return BOARD_RENT_STATION_RENT[owned - 1];
-    return BOARD_RENT_UTILITY_RENT[owned - 1] * (s.dice ? s.dice[0] + s.dice[1] : 0);
-  }
-  if (s.level[at] > 0) return sq.rent[s.level[at]];
-  return sq.rent[0] * (boardRentHasGroup(s, owner, at) ? 2 : 1);
+  let rent: number;
+  if (sq.kind === 'station') rent = BOARD_RENT_STATION_RENT[owned - 1];
+  else if (sq.kind === 'utility') rent = BOARD_RENT_UTILITY_RENT[owned - 1] * (s.dice ? s.dice[0] + s.dice[1] : 0);
+  else if (s.level[at] > 0) rent = sq.rent[s.level[at]];
+  else rent = sq.rent[0] * (boardRentHasGroup(s, owner, at) ? 2 : 1);
+  return boardRentScaled(s, rent);
 }
 
 /** Money a player can raise: cash, buildings sold at half price and mortgages. */
@@ -483,12 +516,25 @@ function bankrupt(s: BoardRentState, player: number, creditor: number | null) {
   s.freeCards[player] = [];
   s.jail[player] = 0;
   s.alive[player] = false;
-  if (s.alive.filter(Boolean).length > 1) return;
+  if (s.alive.filter(Boolean).length > 1) {
+    raiseRents(s);
+    return;
+  }
   s.winner = s.alive.indexOf(true);
   s.debts = [];
   s.phase = 'over';
   s.deadline = null;
   s.endedAt = Date.now();
+}
+
+/** With progressive rents, raises them once every player still in has completed enough laps. */
+function raiseRents(s: BoardRentState) {
+  if (!s.progressive || !s.laps) return;
+  const laps = Math.min(...s.laps.filter((_, i) => s.alive[i]));
+  const step = BOARD_RENT_RENT_STEPS.find((r) => laps >= r.laps);
+  if (!step || step.times <= boardRentTimes(s)) return;
+  s.rentTimes = step.times;
+  note(s, { kind: 'rents', laps: step.laps, times: step.times });
 }
 
 /** Takes money from a player: at once, as a debt to settle, or with the bankruptcy. */
@@ -528,6 +574,10 @@ function walk(s: BoardRentState, steps: number, now: number, times = 1) {
   if (to >= BOARD_RENT_SQUARES.length) {
     s.cash[me] += BOARD_RENT_SALARY;
     note(s, { kind: 'salary', player: me });
+    if (s.laps) {
+      s.laps[me]++;
+      raiseRents(s);
+    }
   }
   land(s, now, times);
 }
@@ -756,6 +806,20 @@ function closeTrade(s: BoardRentState, accept: boolean, now: number) {
 
 const die = () => 1 + randomInt(6);
 
+/**
+ * Gives half of the properties, drawn at random, to the players for free: the
+ * same number each, so a few may stay with the bank.
+ */
+function dealHalf(s: BoardRentState) {
+  const each = Math.floor(Math.floor(PROPERTIES.length / 2) / s.players.length);
+  const drawn = shuffle(PROPERTIES.slice());
+  s.players.forEach((_, player) => {
+    const properties = drawn.splice(0, each).sort((a, b) => a - b);
+    for (const i of properties) s.owner[i] = player;
+    note(s, { kind: 'dealt', player, properties });
+  });
+}
+
 /** Rolls the given dice for the current player (the game rolls random ones). */
 export function boardRentRoll(prev: BoardRentState, dice: [number, number], now = Date.now()): BoardRentState {
   const s = clone(prev);
@@ -779,6 +843,9 @@ export const boardrent: TurnBasedGame<BoardRentState, BoardRentMove> = {
       timer: options?.timer === '30' || options?.timer === '60' ? Number(options.timer) : 0,
       inherit: options?.bankruptcy !== 'bank',
       landing: options?.building === 'landing',
+      progressive: options?.progressive === true,
+      laps: list.map(() => 0),
+      rentTimes: 1,
       cash: list.map(() => BOARD_RENT_CASH),
       pos: list.map(() => 0),
       alive: list.map(() => true),
@@ -811,6 +878,7 @@ export const boardrent: TurnBasedGame<BoardRentState, BoardRentMove> = {
       startedAt: now,
       endedAt: null,
     };
+    if (options?.dealHalf === true) dealHalf(s);
     enter(s, 'roll', now);
     return s;
   },
