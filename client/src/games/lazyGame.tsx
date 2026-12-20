@@ -61,8 +61,8 @@ function LoadFailed({ error }: FallbackProps) {
   return (
     <div className="game-loading" role="alert">
       <p className="notice">{t`Non è stato possibile caricare il gioco. Controlla la connessione.`}</p>
-      {/* Its saved copy may be broken (see index.html): drop it first, once. */}
-      <button type="button" className="btn primary" onClick={() => window.__veroplayRepair?.() || location.reload()}>
+      {/* Its saved copy may be broken (see index.html): drop it before reloading. */}
+      <button type="button" className="btn primary" onClick={() => window.__veroplayRepair?.(true) || location.reload()}>
         {t`Riprova`}
       </button>
     </div>
@@ -73,7 +73,8 @@ function LoadFailed({ error }: FallbackProps) {
 // still running the old version reloads once to get the new files.
 const RELOADED_AT = 'veroplay:chunk-reload';
 globalThis.addEventListener?.('vite:preloadError', () => {
-  if (!navigator.onLine) return;
+  // Before the app starts, index.html repairs it (see main.tsx).
+  if (!navigator.onLine || !window.__veroplayStarted) return;
   try {
     const last = Number(sessionStorage.getItem(RELOADED_AT) ?? 0);
     if (Date.now() - last < 60_000) return; // just reloaded: show the retry button instead
