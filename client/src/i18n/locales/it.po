@@ -5208,8 +5208,8 @@ msgid "Blu"
 msgstr "Blu"
 
 #: src/games/boardrent/BoardRentBoard.tsx
-msgid "Magenta"
-msgstr "Magenta"
+msgid "Fucsia"
+msgstr "Fucsia"
 
 #: src/games/boardrent/BoardRentBoard.tsx
 msgid "Ocra"
@@ -5224,8 +5224,8 @@ msgid "Turchese"
 msgstr "Turchese"
 
 #: src/games/boardrent/BoardRentBoard.tsx
-msgid "Oliva"
-msgstr "Oliva"
+msgid "Arancione"
+msgstr "Arancione"
 
 #: src/games/boardrent/BoardRentBoard.tsx
 msgid "Ardesia"

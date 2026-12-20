@@ -3,16 +3,16 @@
 .br-dialog,
 .turn-banner {
   /* Players: dark enough for the white drawing on them, in both themes. */
-  --br-p0: #2a7d4f;
-  --br-p1: #c23674;
-  --br-p2: #2d68b8;
-  --br-p3: #a8640c;
-  --br-p4: #7446bd;
-  --br-p5: #c03a2b;
-  --br-p6: #0f7f86;
-  --br-p7: #687514;
+  --br-p0: #2e7d32;
+  --br-p1: #a1279e;
+  --br-p2: #1e5bc6;
+  --br-p3: #9c7a00;
+  --br-p4: #5b3fc4;
+  --br-p5: #c62828;
+  --br-p6: #00838f;
+  --br-p7: #c25e10;
   --br-p8: #4f5568;
-  --br-p9: #8a4a2c;
+  --br-p9: #6d4c41;
   --br-paper: light-dark(#fffdf6, #332d4a);
   --br-line: light-dark(#5b4a3f, #a99bc4);
   --br-house: light-dark(#2a7d4f, #8fdcae);

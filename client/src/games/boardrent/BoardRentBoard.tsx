@@ -48,7 +48,7 @@ export const pawnName = (pawn: number) =>
 
 /** Names of the colours (`--br-p0`…), in the same order. */
 export const colorName = (color: number) =>
-  [t`Verde`, t`Magenta`, t`Blu`, t`Ocra`, t`Viola`, t`Rosso`, t`Turchese`, t`Oliva`, t`Ardesia`, t`Marrone`][color];
+  [t`Verde`, t`Fucsia`, t`Blu`, t`Ocra`, t`Viola`, t`Rosso`, t`Turchese`, t`Arancione`, t`Ardesia`, t`Marrone`][color];
 
 /** Pawn and colour of each player of the game on screen. */
 export const LooksContext = createContext<readonly BoardRentLook[] | undefined>(undefined);
