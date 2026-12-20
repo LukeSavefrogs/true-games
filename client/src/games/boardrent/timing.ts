@@ -8,10 +8,8 @@ export const BOARD_RENT_STEP_MS = 220;
 /** Straight to a square (the prison, or where a card sends). */
 export const BOARD_RENT_JUMP_MS = 600;
 
-/** How long a card of another player stays, if nobody taps it. */
-export const BOARD_RENT_NOTICE_MS = 3500;
-/** The same for your own cards and payments. */
-export const BOARD_RENT_OWN_NOTICE_MS = 6000;
+/** How long a card or a payment stays over the board, if nobody taps it. */
+export const BOARD_RENT_NOTICE_MS = 4000;
 /** How long the last buildings of another player are pointed out. */
 export const BOARD_RENT_BUILT_MS = 4000;
 /** How long a rent you paid or collected is shown. */
