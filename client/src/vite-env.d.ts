@@ -12,5 +12,12 @@ interface ImportMetaEnv {
 /** When each game was added (`id` → ISO date), from git at build time (vite/gameDates.ts). */
 declare const __GAME_ADDED_AT__: Record<string, string> | undefined;
 
+interface Window {
+  /** Drops the app's saved files and reloads, once per tab until it starts; false if it can't (index.html). */
+  __veroplayRepair?: () => boolean;
+  /** The app started: files that fail from now on are not repaired by index.html. */
+  __veroplayStarted?: boolean;
+}
+
 /** The app version, from the root package.json at build time (vite.config.ts). */
 declare const __APP_VERSION__: string;

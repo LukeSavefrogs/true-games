@@ -27,37 +27,41 @@
     </script>
     <script>
       // A file of the app that doesn't load (e.g. the offline copy saved a page in its
-      // place during a deploy) leaves a blank page: drop the offline copy and start
-      // again from the network, once per tab until the app opens (see main.tsx).
+      // place during a deploy) leaves a blank page. repair() drops the saved files and
+      // reloads from the network, once per tab until the app starts (see main.tsx).
+      // The service worker stays, with its push notifications, and saves them again.
       (function () {
         var KEY = 'veroplay:repair';
         var repair = function () {
+          if (!navigator.onLine || !window.caches) return false;
           try {
-            if (sessionStorage.getItem(KEY)) return;
+            if (sessionStorage.getItem(KEY)) return false;
             sessionStorage.setItem(KEY, '1');
           } catch (e) {
-            return;
+            return false;
           }
           var reload = function () {
             location.reload();
           };
-          var sw = navigator.serviceWorker;
-          Promise.all([
-            sw &&
-              sw.getRegistrations().then(function (all) {
-                return Promise.all(all.map(function (r) { return r.unregister(); }));
-              }),
-            window.caches &&
-              caches.keys().then(function (keys) {
-                return Promise.all(keys.map(function (k) { return caches.delete(k); }));
-              }),
-          ]).then(reload, reload);
+          caches
+            .keys()
+            .then(function (keys) {
+              return Promise.all(keys.map(function (k) { return caches.delete(k); }));
+            })
+            .then(reload, reload);
+          return true;
         };
+        window.__veroplayRepair = repair;
+        // Scripts and styles of the app, until it starts: later failures are handled
+        // where they happen (e.g. a game that doesn't load).
         addEventListener(
           'error',
           function (e) {
-            var url = e.target && (e.target.src || e.target.href);
-            if (typeof url === 'string' && url.indexOf(location.origin + '/assets/') === 0) repair();
+            var el = e.target;
+            if (window.__veroplayStarted || !el) return;
+            var code = el.tagName === 'SCRIPT' || (el.tagName === 'LINK' && /^(stylesheet|modulepreload)$/.test(el.rel));
+            var url = el.src || el.href;
+            if (code && typeof url === 'string' && url.indexOf(location.origin + '/assets/') === 0) repair();
           },
           true,
         );

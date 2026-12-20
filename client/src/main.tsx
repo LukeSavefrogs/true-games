@@ -21,13 +21,20 @@ applyTheme(getThemePref());
 applyCardTiming();
 startAudio();
 preventTapToSearch();
-await initI18n();
+try {
+  await initI18n();
+} catch (e) {
+  // The language's file didn't load (see index.html): repairing reloads the page.
+  if (window.__veroplayRepair?.()) await new Promise(() => {});
+  throw e;
+}
 // After the language, so errors (e.g. server unreachable) can be translated.
 void loadAccount();
 // The loading screen waits for the favorites too (they also settle the player's identity).
 void loadCatalogPrefs();
 
-// The app loads: a later broken file can be repaired again (see index.html).
+// The app starts: its own files loaded, later failures are handled where they happen.
+window.__veroplayStarted = true;
 try {
   sessionStorage.removeItem('veroplay:repair');
 } catch {}
