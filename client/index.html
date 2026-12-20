@@ -139,15 +139,19 @@
         };
         window.__veroplayRepair = repair;
         // A style saved as something else loads empty, without an error event: look for it.
-        window.__veroplayCheckStyles = function () {
-          var links = document.querySelectorAll('link[rel=stylesheet]');
-          for (var i = 0; i < links.length; i++) {
-            var empty = true;
-            try {
-              empty = !links[i].sheet.cssRules.length;
-            } catch (e) {} // not loaded: no sheet, or rules not readable
-            if (empty && links[i].href.indexOf(location.origin + '/assets/') === 0) return repair(true);
+        /** True if a style hasn't loaded: no sheet, its rules unreadable or empty. */
+        var unloaded = function (link) {
+          try {
+            return !link.sheet.cssRules.length;
+          } catch (e) {
+            return true;
           }
+        };
+        window.__veroplayCheckStyles = function () {
+          var broken = [].some.call(document.querySelectorAll('link[rel=stylesheet]'), function (link) {
+            return unloaded(link) && link.href.indexOf(location.origin + '/assets/') === 0;
+          });
+          if (broken) return repair(true);
           return false;
         };
         // Files of the app, until it starts: later failures are handled where they
