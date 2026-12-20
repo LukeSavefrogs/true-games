@@ -27,6 +27,11 @@ void loadAccount();
 // The loading screen waits for the favorites too (they also settle the player's identity).
 void loadCatalogPrefs();
 
+// The app loads: a later broken file can be repaired again (see index.html).
+try {
+  sessionStorage.removeItem('veroplay:repair');
+} catch {}
+
 createRoot(document.getElementById('root')!).render(
   <StrictMode>
     <I18nProvider i18n={i18n}>

@@ -25,6 +25,44 @@
         if (t === 'light' || t === 'dark') document.documentElement.dataset.theme = t;
       } catch {}
     </script>
+    <script>
+      // A file of the app that doesn't load (e.g. the offline copy saved a page in its
+      // place during a deploy) leaves a blank page: drop the offline copy and start
+      // again from the network, once per tab until the app opens (see main.tsx).
+      (function () {
+        var KEY = 'veroplay:repair';
+        var repair = function () {
+          try {
+            if (sessionStorage.getItem(KEY)) return;
+            sessionStorage.setItem(KEY, '1');
+          } catch (e) {
+            return;
+          }
+          var reload = function () {
+            location.reload();
+          };
+          var sw = navigator.serviceWorker;
+          Promise.all([
+            sw &&
+              sw.getRegistrations().then(function (all) {
+                return Promise.all(all.map(function (r) { return r.unregister(); }));
+              }),
+            window.caches &&
+              caches.keys().then(function (keys) {
+                return Promise.all(keys.map(function (k) { return caches.delete(k); }));
+              }),
+          ]).then(reload, reload);
+        };
+        addEventListener(
+          'error',
+          function (e) {
+            var url = e.target && (e.target.src || e.target.href);
+            if (typeof url === 'string' && url.indexOf(location.origin + '/assets/') === 0) repair();
+          },
+          true,
+        );
+      })();
+    </script>
   </head>
   <body>
     <div id="root"></div>
