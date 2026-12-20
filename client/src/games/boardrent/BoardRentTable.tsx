@@ -49,7 +49,7 @@ import {
 } from './BoardRentDialogs';
 import { BoardRentNotice } from './BoardRentNotice';
 import { deckName, eventText, levelText, rentsText, timesText } from './log';
-import { BOARD_RENT_BUILT_MS, BOARD_RENT_RENTS_MS } from './timing';
+import { BOARD_RENT_BUILT_MS, BOARD_RENT_PAID_MS, BOARD_RENT_RENTS_MS } from './timing';
 import { useMoveAnimation } from './useMoveAnimation';
 import './boardrent.css';
 
@@ -154,6 +154,28 @@ function useRentsUp({ log, seq }: BoardRentView) {
   return shown;
 }
 
+type RentEvent = Extract<BoardRentEvent, { kind: 'rent' }>;
+
+/** The last rent you have paid or collected: shown for a while, without stopping the game. */
+function usePaid({ log, seq, me }: BoardRentView) {
+  const [seen, setSeen] = useState(seq);
+  const [shown, setShown] = useState<{ id: number; event: RentEvent } | null>(null);
+  if (seq !== seen) {
+    const fresh = log.findLast(
+      (l) => l.id > seen && l.event.kind === 'rent' && (l.event.player === me || l.event.to === me),
+    );
+    setSeen(seq);
+    if (fresh) setShown({ id: fresh.id, event: fresh.event as RentEvent });
+    else if (seq < seen) setShown(null);
+  }
+  useEffect(() => {
+    if (!shown) return;
+    const id = setTimeout(() => setShown(null), BOARD_RENT_PAID_MS);
+    return () => clearTimeout(id);
+  }, [shown]);
+  return shown?.event ?? null;
+}
+
 /** The card drawn with the last roll, if any. */
 function drawnCard(view: BoardRentView) {
   for (const { event } of view.log.toReversed()) {
@@ -170,6 +192,7 @@ export function BoardRentTable({ view, name, you, onMove, tick, onBusy, ended = 
   useEventSounds(settled);
   const built = useBuilt(settled);
   const rentsUp = useRentsUp(settled);
+  const paid = usePaid(settled);
   const tumble = useTumble(rolling, 2);
   const seconds = useCountdown(view.timeLeft, tick);
   // Who got which properties is shown once, as the game starts (a rematch too).
@@ -251,25 +274,41 @@ export function BoardRentTable({ view, name, you, onMove, tick, onBusy, ended = 
           )}
           {!busy && !over && seconds !== null && <TimerChip seconds={seconds} label={t`Tempo rimasto`} />}
         </BoardRentBoard>
-        {built && (
-          <div className="br-built" role="status">
-            <b>
-              <Pawn player={built.player} /> {t`${ph({ name: nameOf(built.player) })} ha costruito`}
-            </b>
-            {[...built.levels].map(([at, level]) => (
-              <span key={at}>
-                {squareName(at)} <Buildings level={level} /> <small>{levelText(level)}</small>
+        <div className="br-toasts">
+          {paid && (
+            <div className={`br-built br-paid ${paid.to === me ? 'in' : ''}`} role="status">
+              <b>
+                <HandCoins size={20} aria-hidden />
+                {paid.player === me
+                  ? t`Hai pagato ${ph({ amount: money(paid.amount) })} a ${ph({ name: nameOf(paid.to) })}`
+                  : t`${ph({ name: nameOf(paid.player) })} ti ha pagato ${ph({ amount: money(paid.amount) })}`}
+              </b>
+              <span>
+                <Pawn player={paid.player} /> → <Pawn player={paid.to} />{' '}
+                {t`Affitto di ${ph({ square: squareName(paid.at) })}`}
               </span>
-            ))}
-          </div>
-        )}
-        {rentsUp && !built && (
-          <div className="br-built" role="status">
-            <b>
-              <TrendingUp size={20} aria-hidden /> {rentsText(rentsUp.laps, rentsUp.times)}
-            </b>
-          </div>
-        )}
+            </div>
+          )}
+          {built && (
+            <div className="br-built" role="status">
+              <b>
+                <Pawn player={built.player} /> {t`${ph({ name: nameOf(built.player) })} ha costruito`}
+              </b>
+              {[...built.levels].map(([at, level]) => (
+                <span key={at}>
+                  {squareName(at)} <Buildings level={level} /> <small>{levelText(level)}</small>
+                </span>
+              ))}
+            </div>
+          )}
+          {rentsUp && !built && (
+            <div className="br-built" role="status">
+              <b>
+                <TrendingUp size={20} aria-hidden /> {rentsText(rentsUp.laps, rentsUp.times)}
+              </b>
+            </div>
+          )}
+        </div>
         {notice && (
           <BoardRentNotice
             key={notice.id}
@@ -319,11 +358,16 @@ export function BoardRentTable({ view, name, you, onMove, tick, onBusy, ended = 
         )}
       </div>
 
-      <ol className="card br-log" aria-live="polite" aria-label={t`Cosa è successo`}>
-        {settled.log.toReversed().map(({ id, event }) => (
-          <li key={id}>{eventText(event, nameOf)}</li>
-        ))}
-      </ol>
+      {settled.log.length > 0 && (
+        <details className="card br-log">
+          <summary>{t`Cosa è successo (${ph({ n: settled.log.length })})`}</summary>
+          <ol aria-live="polite">
+            {settled.log.toReversed().map(({ id, event }) => (
+              <li key={id}>{eventText(event, nameOf)}</li>
+            ))}
+          </ol>
+        </details>
+      )}
 
       {open?.kind === 'deed' && <DeedDialog key="deed" {...dialogProps} at={open.at} />}
       {open?.kind === 'estate' && (

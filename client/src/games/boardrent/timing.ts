@@ -14,6 +14,8 @@ export const BOARD_RENT_NOTICE_MS = 3500;
 export const BOARD_RENT_OWN_NOTICE_MS = 6000;
 /** How long the last buildings of another player are pointed out. */
 export const BOARD_RENT_BUILT_MS = 4000;
+/** How long a rent you paid or collected is shown. */
+export const BOARD_RENT_PAID_MS = 4000;
 /** How long the news that rents have grown stays. */
 export const BOARD_RENT_RENTS_MS = 5000;
 /** Shorter for the card that ends the game. */

@@ -5432,16 +5432,8 @@ msgid "Devi pagare"
 msgstr "Devi pagare"
 
 #: src/games/boardrent/BoardRentNotice.tsx
-msgid "{payer} ti paga"
-msgstr "{payer} ti paga"
-
-#: src/games/boardrent/BoardRentNotice.tsx
-msgid "{payer} paga"
-msgstr "{payer} paga"
-
-#: src/games/boardrent/BoardRentNotice.tsx
-msgid "Affitto di {square}"
-msgstr "Affitto di {square}"
+msgid "{name} paga"
+msgstr "{name} paga"
 
 #: src/games/boardrent/BoardRentNotice.tsx
 msgid "Uscita di prigione"
@@ -5451,11 +5443,6 @@ msgstr "Uscita di prigione"
 #: src/games/boardrent/BoardRentTable.tsx
 msgid "alla banca"
 msgstr "alla banca"
-
-#: src/games/boardrent/BoardRentNotice.tsx
-#: src/games/boardrent/BoardRentTable.tsx
-msgid "a {name}"
-msgstr "a {name}"
 
 #: src/games/boardrent/BoardRentRules.tsx
 msgid "Comprare proprietà, costruirci sopra e far pagare l'affitto agli altri, fino a restare l'unico in gioco."
@@ -5555,6 +5542,18 @@ msgid "Tempo rimasto"
 msgstr "Tempo rimasto"
 
 #: src/games/boardrent/BoardRentTable.tsx
+msgid "Hai pagato {amount} a {name}"
+msgstr "Hai pagato {amount} a {name}"
+
+#: src/games/boardrent/BoardRentTable.tsx
+msgid "{name} ti ha pagato {amount}"
+msgstr "{name} ti ha pagato {amount}"
+
+#: src/games/boardrent/BoardRentTable.tsx
+msgid "Affitto di {square}"
+msgstr "Affitto di {square}"
+
+#: src/games/boardrent/BoardRentTable.tsx
 msgid "{name} ha costruito"
 msgstr "{name} ha costruito"
 
@@ -5582,8 +5581,8 @@ msgid "{name} si muove…"
 msgstr "{name} si muove…"
 
 #: src/games/boardrent/BoardRentTable.tsx
-msgid "Cosa è successo"
-msgstr "Cosa è successo"
+msgid "Cosa è successo ({n})"
+msgstr "Cosa è successo ({n})"
 
 #: src/games/boardrent/BoardRentTable.tsx
 #: src/games/briscola/BriscolaTable.tsx
@@ -5594,6 +5593,10 @@ msgstr "Cosa è successo"
 #: src/games/tris/TrisLocal.tsx
 msgid "Vince {name}!"
 msgstr "Vince {name}!"
+
+#: src/games/boardrent/BoardRentTable.tsx
+msgid "a {name}"
+msgstr "a {name}"
 
 #: src/games/boardrent/BoardRentTable.tsx
 msgid "{name} deve trovare {amount}…"
