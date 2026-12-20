@@ -12,6 +12,10 @@ El formato se basa en [Keep a Changelog](https://keepachangelog.com/es-ES/1.1.0/
 
 - **Board Rent**: dos opciones para partidas más rápidas, también uno contra uno. **Repartir al azar la mitad de las propiedades** regala a los jugadores la mitad de las propiedades al empezar, y **Alquileres progresivos** sube los alquileres a 1,5× cuando todos han dado una vuelta y a 2× tras 5 vueltas.
 
+### Corregido
+
+- **Ventanas**: desplazarse dentro de una ventana ya no mueve la página de detrás.
+
 ## [0.12.1] - 2026-12-19
 
 ### Añadido

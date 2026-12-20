@@ -12,6 +12,10 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 
 - **Board Rent**: two options for quicker games, also one against one. **Deal half the properties at random** gives half the properties to the players for free at the start, and **Progressive rents** makes rents 1.5× once everyone has completed a lap and 2× after 5 laps.
 
+### Fixed
+
+- **Dialogs**: scrolling inside a window no longer moves the page behind it.
+
 ## [0.12.1] - 2026-12-19
 
 ### Added
