@@ -237,7 +237,8 @@ export function BoardRentTable({ view, name, you, onMove, tick, onBusy, ended = 
   const dice = rolling ? tumble : view.dice;
   const card = drawnCard(settled);
   const focus = busy ? null : (settled.auction?.at ?? (settled.phase === 'buy' ? settled.pos[settled.turn] : null));
-  const canRoll = playing && !busy && settled.phase === 'roll' && settled.turn === me && !settled.trade;
+  const canRoll =
+    playing && !busy && settled.phase === 'roll' && settled.turn === me && !settled.trade && !settled.draw;
   const faces = [0, 1].map((i) => <DieFace key={i} value={dice?.[i] ?? 1} rolling={rolling} />);
   const close = () => setOpen(null);
   const dialogProps = { view: settled, name: nameOf, busy, onMove, onClose: close };
