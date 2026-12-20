@@ -5609,6 +5609,10 @@ msgid "Si gioca da 2 a 6, ognuno parte con {cash}. A turno lanci i due dadi e mu
 msgstr "Si gioca da 2 a 6, ognuno parte con {cash}. A turno lanci i due dadi e muovi la pedina. Ogni volta che passi dal Via! ritiri {salary}."
 
 #: src/games/boardrent/BoardRentRules.tsx
+msgid "Prima di iniziare ognuno sceglie pedina e colore: quelli già confermati da un altro giocatore non si possono prendere."
+msgstr "Prima di iniziare ognuno sceglie pedina e colore: quelli già confermati da un altro giocatore non si possono prendere."
+
+#: src/games/boardrent/BoardRentRules.tsx
 msgid "<0>Doppio</0>: tiri ancora, ma al terzo doppio di fila vai in prigione."
 msgstr "<0>Doppio</0>: tiri ancora, ma al terzo doppio di fila vai in prigione."
 
@@ -5635,6 +5639,10 @@ msgstr "<0>Imprevisti e Probabilità</0>: peschi una carta e fai quello che dice
 #: src/games/boardrent/BoardRentRules.tsx
 msgid "<0>Prigione</0>: esci con un doppio, pagando {fee} o con la carta. Al tentativo numero {tries} senza doppio paghi e ti muovi. Chi ci passa sopra è solo in transito. Finché sei dentro non incassi affitti: le tue proprietà hanno le sbarre."
 msgstr "<0>Prigione</0>: esci con un doppio, pagando {fee} o con la carta. Al tentativo numero {tries} senza doppio paghi e ti muovi. Chi ci passa sopra è solo in transito. Finché sei dentro non incassi affitti: le tue proprietà hanno le sbarre."
+
+#: src/games/boardrent/BoardRentRules.tsx
+msgid "All'asta, con «Rilancia…» scrivi la cifra che vuoi offrire: intanto il tempo si ferma, fino a {hold} secondi, e gli altri aspettano. Puoi farlo una volta per ogni offerta."
+msgstr "All'asta, con «Rilancia…» scrivi la cifra che vuoi offrire: intanto il tempo si ferma, fino a {hold} secondi, e gli altri aspettano. Puoi farlo una volta per ogni offerta."
 
 #: src/games/boardrent/BoardRentRules.tsx
 msgid "Costruire"
@@ -5666,6 +5674,10 @@ msgid "Da «Vendi e ipoteca», nelle tue proprietà, scegli più case e ipoteche
 msgstr "Da «Vendi e ipoteca», nelle tue proprietà, scegli più case e ipoteche e le confermi insieme. Puoi farlo anche quando non hai abbastanza soldi per comprare la proprietà su cui ti sei fermato."
 
 #: src/games/boardrent/BoardRentRules.tsx
+msgid "Con «Togli ipoteche» ne togli più di una insieme: vedi il totale e confermi solo se hai i soldi per tutte."
+msgstr "Con «Togli ipoteche» ne togli più di una insieme: vedi il totale e confermi solo se hai i soldi per tutte."
+
+#: src/games/boardrent/BoardRentRules.tsx
 msgid "Partita veloce"
 msgstr "Partita veloce"
 
@@ -5676,6 +5688,10 @@ msgstr "Due opzioni accorciano la partita, anche in due. Con «Assegna casualmen
 #: src/games/boardrent/BoardRentRules.tsx
 msgid "Vince l'ultimo giocatore che non è andato in bancarotta."
 msgstr "Vince l'ultimo giocatore che non è andato in bancarotta."
+
+#: src/games/boardrent/BoardRentRules.tsx
+msgid "Con «Proponi patta» chiedi agli altri di chiudere la partita in pareggio: finisce solo se accettano tutti. Dopo ogni proposta aspetti {gap} turni prima di farne un'altra."
+msgstr "Con «Proponi patta» chiedi agli altri di chiudere la partita in pareggio: finisce solo se accettano tutti. Dopo ogni proposta aspetti {gap} turni prima di farne un'altra."
 
 #: src/games/boardrent/BoardRentTable.tsx
 msgid "Fuori"

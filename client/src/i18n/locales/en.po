@@ -5610,6 +5610,10 @@ msgid "Si gioca da 2 a 6, ognuno parte con {cash}. A turno lanci i due dadi e mu
 msgstr "For 2 to 6 players, each starting with {cash}. On your turn you roll the two dice and move your pawn. Every time you pass Go! you collect {salary}."
 
 #: src/games/boardrent/BoardRentRules.tsx
+msgid "Prima di iniziare ognuno sceglie pedina e colore: quelli già confermati da un altro giocatore non si possono prendere."
+msgstr "Before starting, everyone chooses a pawn and a colour: those already confirmed by another player can't be taken."
+
+#: src/games/boardrent/BoardRentRules.tsx
 msgid "<0>Doppio</0>: tiri ancora, ma al terzo doppio di fila vai in prigione."
 msgstr "<0>Double</0>: you roll again, but the third double in a row sends you to prison."
 
@@ -5636,6 +5640,10 @@ msgstr "<0>Chance and Chest</0>: you draw a card and do what it says."
 #: src/games/boardrent/BoardRentRules.tsx
 msgid "<0>Prigione</0>: esci con un doppio, pagando {fee} o con la carta. Al tentativo numero {tries} senza doppio paghi e ti muovi. Chi ci passa sopra è solo in transito. Finché sei dentro non incassi affitti: le tue proprietà hanno le sbarre."
 msgstr "<0>Prison</0>: you leave with a double, by paying {fee} or with the card. At try number {tries} without a double you pay and move. Who passes over it is just passing by. While you are inside you collect no rent: your properties have bars."
+
+#: src/games/boardrent/BoardRentRules.tsx
+msgid "All'asta, con «Rilancia…» scrivi la cifra che vuoi offrire: intanto il tempo si ferma, fino a {hold} secondi, e gli altri aspettano. Puoi farlo una volta per ogni offerta."
+msgstr "At an auction, with “Raise…” you write the amount you want to bid: meanwhile the time stops, for up to {hold} seconds, and the others wait. You can do it once for every bid."
 
 #: src/games/boardrent/BoardRentRules.tsx
 msgid "Costruire"
@@ -5667,6 +5675,10 @@ msgid "Da «Vendi e ipoteca», nelle tue proprietà, scegli più case e ipoteche
 msgstr "With “Sell and mortgage”, among your properties, you pick several houses and mortgages and confirm them together. You can also do it when you don't have enough money to buy the property you stopped on."
 
 #: src/games/boardrent/BoardRentRules.tsx
+msgid "Con «Togli ipoteche» ne togli più di una insieme: vedi il totale e confermi solo se hai i soldi per tutte."
+msgstr "With “Lift mortgages” you lift several at once: you see the total and can confirm only if you have the money for all of them."
+
+#: src/games/boardrent/BoardRentRules.tsx
 msgid "Partita veloce"
 msgstr "Quick game"
 
@@ -5677,6 +5689,10 @@ msgstr "Two options make the game shorter, also with two players. With “Deal h
 #: src/games/boardrent/BoardRentRules.tsx
 msgid "Vince l'ultimo giocatore che non è andato in bancarotta."
 msgstr "The last player who hasn't gone bankrupt wins."
+
+#: src/games/boardrent/BoardRentRules.tsx
+msgid "Con «Proponi patta» chiedi agli altri di chiudere la partita in pareggio: finisce solo se accettano tutti. Dopo ogni proposta aspetti {gap} turni prima di farne un'altra."
+msgstr "With “Offer a draw” you ask the others to end the game in a tie: it ends only if everyone accepts. After each offer you wait {gap} turns before making another one."
 
 #: src/games/boardrent/BoardRentTable.tsx
 msgid "Fuori"
