@@ -3172,6 +3172,10 @@ msgstr "Il server non risponde"
 msgid "Attendi: le mosse sono in pausa"
 msgstr "Attendi: le mosse sono in pausa"
 
+#: src/components/DiscordLink.tsx
+msgid "Server Discord"
+msgstr "Server Discord"
+
 #: src/components/EndScreen.tsx
 msgid "Mostra il risultato"
 msgstr "Mostra il risultato"

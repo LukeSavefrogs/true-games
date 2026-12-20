@@ -6,6 +6,7 @@ import { ErrorBoundary } from 'react-error-boundary';
 import { AccountMenu } from './components/AccountMenu';
 import { ActiveGameBanner } from './components/ActiveGameBanner';
 import { MuteButton } from './components/AudioSettings';
+import { DiscordLink } from './components/DiscordLink';
 import { InviteToasts } from './components/InviteToasts';
 import { PushNavigation } from './components/PushSettings';
 import { useLang } from './i18n';
@@ -51,6 +52,7 @@ export function App() {
             <NavLink to="/leaderboard" className="with-icon" aria-label={t`Classifica`} title={t`Classifica`}>
               <Trophy size={18} /> <span className="nav-label">{t`Classifica`}</span>
             </NavLink>
+            <DiscordLink />
             <MuteButton />
             <AccountMenu />
           </nav>
