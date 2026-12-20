@@ -61,8 +61,12 @@ function LoadFailed({ error }: FallbackProps) {
   return (
     <div className="game-loading" role="alert">
       <p className="notice">{t`Non è stato possibile caricare il gioco. Controlla la connessione.`}</p>
-      {/* Its saved copy may be broken (see index.html): drop it before reloading. */}
-      <button type="button" className="btn primary" onClick={() => window.__veroplayRepair?.() || location.reload()}>
+      {/* Its saved copy may be broken (see index.html): repaired before reloading. */}
+      <button
+        type="button"
+        className="btn primary"
+        onClick={() => window.__veroplayRepairing || window.__veroplayRepair?.() || location.reload()}
+      >
         {t`Riprova`}
       </button>
     </div>
