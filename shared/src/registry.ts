@@ -73,6 +73,15 @@ export type SoloGameId = (typeof SOLO_GAMES)[number];
  */
 export const SOLO_MODE_GAMES = ['solitaire', 'sudoku', 'mole'] as const satisfies readonly GameId[];
 
+/**
+ * Games without a winner (e.g. party games where everyone writes a story):
+ * they end in a draw for everyone, so no marathons and no missions to win them.
+ */
+export const NO_WINNER_GAMES = [] as const satisfies readonly GameId[];
+export type WinnableGameId = Exclude<GameId, (typeof NO_WINNER_GAMES)[number]>;
+
+export const hasWinner = (id: GameId): id is WinnableGameId => !(NO_WINNER_GAMES as readonly GameId[]).includes(id);
+
 /** Games whose single-player results count for the missions. */
 export const SOLO_RESULT_GAMES = [...SOLO_GAMES, ...SOLO_MODE_GAMES] as const;
 export type SoloResultGameId = (typeof SOLO_RESULT_GAMES)[number];

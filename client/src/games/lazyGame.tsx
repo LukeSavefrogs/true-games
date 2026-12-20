@@ -33,7 +33,7 @@ export function lazyGame<P extends object>(load: () => Promise<ComponentType<P>>
 }
 
 /** Starts downloading a game's screens, e.g. as soon as its page opens. */
-export function preloadGame(game: { Local: unknown; Rules: unknown; Online?: unknown }) {
+export function preloadGame(game: { Local?: unknown; Rules: unknown; Online?: unknown }) {
   for (const screen of [game.Local, game.Rules, game.Online]) {
     void (screen as Partial<LazyGameComponent<object>> | undefined)?.preload?.().catch(() => {});
   }
