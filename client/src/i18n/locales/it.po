@@ -4219,6 +4219,7 @@ msgstr "Hai creato la tessera {G2048_GOAL}: hai vinto! Puoi continuare a giocare
 #: src/games/fifteen/LocalFifteen.tsx
 #: src/games/solitaire/SolitaireSolo.tsx
 #: src/games/sudoku/SudokuLocal.tsx
+#: src/pages/RoomPage.tsx
 msgid "Nuova partita"
 msgstr "Nuova partita"
 
@@ -11855,6 +11856,10 @@ msgid "Le partite online assegnano punti in base alla durata: vittoria da {winMi
 msgstr "Le partite online assegnano punti in base alla durata: vittoria da {winMin} a {winMax}, pareggio da {drawMin} a {drawMax}, sconfitta fino a {lossMax}."
 
 #: src/pages/GamePage.tsx
+msgid "Qui non c'è un vincitore: tutti ricevono da {drawMin} a {drawMax} punti, in base alla durata."
+msgstr "Qui non c'è un vincitore: tutti ricevono da {drawMin} a {drawMax} punti, in base alla durata."
+
+#: src/pages/GamePage.tsx
 msgid "Guarda la partita su questo schermo, senza giocare"
 msgstr "Guarda la partita su questo schermo, senza giocare"
 
@@ -12087,6 +12092,11 @@ msgstr "{0, plural, one {{goneNames} ha lasciato la stanza: la rivincita non è 
 #: src/pages/RoomPage.tsx
 msgid "Non ci sono più abbastanza giocatori per la rivincita."
 msgstr "Non ci sono più abbastanza giocatori per la rivincita."
+
+#: src/pages/RoomPage.tsx
+#: src/pages/WatchPage.tsx
+msgid "Partita finita!"
+msgstr "Partita finita!"
 
 #: src/pages/RoomPage.tsx
 msgid "Apri lo schermo spettatore"
