@@ -13,8 +13,13 @@ interface ImportMetaEnv {
 declare const __GAME_ADDED_AT__: Record<string, string> | undefined;
 
 interface Window {
-  /** Drops the app's saved files and reloads, once per tab until it starts; false if it can't (index.html). */
-  __veroplayRepair?: () => boolean;
+  /**
+   * Drops the app's broken saved files (all of them if none looks broken, unless
+   * onlyBroken) and reloads, once per tab until it starts; false if it can't (index.html).
+   */
+  __veroplayRepair?: (onlyBroken?: boolean) => boolean;
+  /** A repair is under way: the page reloads soon. */
+  __veroplayRepairing?: boolean;
   /** The app started: files that fail from now on are not repaired by index.html. */
   __veroplayStarted?: boolean;
 }

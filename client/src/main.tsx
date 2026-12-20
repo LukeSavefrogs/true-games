@@ -33,6 +33,9 @@ void loadAccount();
 // The loading screen waits for the favorites too (they also settle the player's identity).
 void loadCatalogPrefs();
 
+// A repair is under way (see index.html): wait for its reload, as the app would start
+// again in this tab without its guard.
+if (window.__veroplayRepairing) await new Promise(() => {});
 // The app starts: its own files loaded, later failures are handled where they happen.
 window.__veroplayStarted = true;
 try {
