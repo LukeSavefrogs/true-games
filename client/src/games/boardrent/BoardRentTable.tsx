@@ -10,7 +10,6 @@ import {
   boardRentActor,
   boardRentDrawError,
   boardRentLook,
-  boardRentLookError,
   boardRentNextBid,
   boardRentProperty,
   boardRentTimes,
@@ -782,14 +781,14 @@ function TradeOffer({ view, nameOf, onMove, onOpen }: PanelProps) {
 /** Choosing pawn and colour, before the first roll. */
 function Picker({ view, nameOf, onMove }: Omit<PanelProps, 'onOpen'>) {
   const { me } = view;
-  const [look, setLook] = useState<BoardRentLook>(() => boardRentLook(view, me));
+  const look = boardRentLook(view, me);
+  const setLook = (next: BoardRentLook) => onMove({ type: 'look', ...next });
   const waiting = view.players.flatMap((_, i) => (view.ready?.[i] ? [] : [nameOf(i)]));
   if (me < 0 || view.ready?.[me])
     return <p className="status">{t`Aspetti la scelta di ${ph({ names: waiting.join(', ') })}…`}</p>;
-  /** Taken by somebody who has already chosen. */
+  /** Taken by another player, even one still choosing. */
   const taken = (key: keyof BoardRentLook, value: number) =>
-    view.players.some((_, i) => i !== me && view.ready?.[i] && boardRentLook(view, i)[key] === value);
-  const error = boardRentLookError(view, me, look);
+    view.players.some((_, i) => i !== me && boardRentLook(view, i)[key] === value);
   return (
     <>
       <p className="status with-icon">
@@ -829,14 +828,9 @@ function Picker({ view, nameOf, onMove }: Omit<PanelProps, 'onOpen'>) {
           </label>
         ))}
       </fieldset>
-      <button
-        className="btn primary br-wide"
-        disabled={error !== null}
-        onClick={() => onMove({ type: 'look', ...look })}
-      >
+      <button className="btn primary br-wide" onClick={() => onMove({ type: 'ready' })}>
         {t`Conferma`}
       </button>
-      {error !== null && <small className="hint">{tr(error)}</small>}
     </>
   );
 }
