@@ -846,6 +846,11 @@ describe('quick game options', () => {
 
   it('keeps the rents as they are without the option', () => {
     const s = having(start(), (x) => (x.laps = [9, 9]));
-    expect(boardRentRoll(having(s, (x) => (x.pos[0] = 35)), [4, 4]).rentTimes).toBe(1);
+    expect(
+      boardRentRoll(
+        having(s, (x) => (x.pos[0] = 35)),
+        [4, 4],
+      ).rentTimes,
+    ).toBe(1);
   });
 });

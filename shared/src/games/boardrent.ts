@@ -305,8 +305,11 @@ export function boardRentDue(s: BoardRentTableState, at: number): number {
   const sq = boardRentProperty(at);
   const owned = boardRentSiblings(at).filter((i) => s.owner[i] === owner).length;
   let rent: number;
-  if (sq.kind === 'station') rent = BOARD_RENT_STATION_RENT[owned - 1];
-  else if (sq.kind === 'utility') rent = BOARD_RENT_UTILITY_RENT[owned - 1] * (s.dice ? s.dice[0] + s.dice[1] : 0);
+  if (sq.kind !== 'street')
+    rent =
+      sq.kind === 'station'
+        ? BOARD_RENT_STATION_RENT[owned - 1]
+        : BOARD_RENT_UTILITY_RENT[owned - 1] * (s.dice ? s.dice[0] + s.dice[1] : 0);
   else if (s.level[at] > 0) rent = sq.rent[s.level[at]];
   else rent = sq.rent[0] * (boardRentHasGroup(s, owner, at) ? 2 : 1);
   return boardRentScaled(s, rent);
