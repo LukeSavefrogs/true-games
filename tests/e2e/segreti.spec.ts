@@ -1,0 +1,76 @@
+import { expect, test, type Page } from '@playwright/test';
+import { open } from './helpers';
+
+const QUESTIONS = [
+  'Chi? (lui)',
+  'Chi? (lei)',
+  'Dove?',
+  'Quando?',
+  'Cosa facevano?',
+  'Lui dice a lei…',
+  'Lei dice a lui…',
+  "Com'è finita?",
+];
+
+async function answer(page: Page, question: string, text: string) {
+  await page.getByLabel(question).fill(text);
+  await page.getByRole('button', { name: 'Finisci il turno' }).click();
+}
+
+test('online room: two players fold the sheets and read the stories', async ({ browser }) => {
+  // Each answer waits for its sheet to fold.
+  test.setTimeout(120_000);
+  const anna = await (await browser.newContext()).newPage();
+  const bruno = await (await browser.newContext()).newPage();
+
+  await open(anna, '/game/segreti');
+  await anna.getByLabel('Il tuo nome').fill('Anna');
+  await anna.getByRole('button', { name: 'Crea una stanza' }).click();
+  await expect(anna).toHaveURL(/\/room\/\w{4}$/);
+  const code = anna.url().split('/').pop()!;
+  await open(bruno, '/game/segreti');
+  await bruno.getByLabel('Il tuo nome').fill('Bruno');
+  await bruno.getByPlaceholder('CODICE').fill(code);
+  await bruno.getByRole('button', { name: 'Entra', exact: true }).click();
+  await expect(anna.getByRole('combobox', { name: /^Round/ })).toHaveValue('1');
+  await anna.getByRole('button', { name: 'Inizia la partita' }).click();
+
+  for (const [q, question] of QUESTIONS.entries()) {
+    await expect(anna.getByText(`Domanda ${q + 1} di 8`)).toBeVisible();
+    // Nothing written before shows on the sheet.
+    if (q > 0) await expect(bruno.getByText(`Anna ${q - 1}`)).toHaveCount(0);
+    if (q === 2) {
+      // A reload keeps what is being written.
+      await anna.getByLabel(question).fill('Anna 2');
+      await anna.waitForTimeout(300);
+      await anna.reload();
+      await expect(anna.getByLabel(question)).toHaveValue('Anna 2');
+      await anna.getByRole('button', { name: 'Finisci il turno' }).click();
+    } else {
+      await answer(anna, question, `Anna ${q}`);
+    }
+    await expect(anna.getByText('Foglio piegato! In attesa degli altri partecipanti… (1/2 pronti)')).toBeVisible();
+    await answer(bruno, question, `Bruno ${q}`);
+  }
+
+  // The host unfolds Anna's sheet: she started it, then the sheets alternate.
+  await expect(anna.getByRole('heading', { name: 'Il foglietto di Anna' })).toBeVisible();
+  await expect(bruno.getByText('Anna apre i foglietti per tutti.')).toBeVisible();
+  for (const page of [anna, bruno]) {
+    await expect(page.getByText('Anna 0')).toBeVisible();
+    await expect(page.getByText('Bruno 1')).toBeVisible();
+    await expect(page.getByText('Bruno 7')).toBeVisible();
+  }
+  await anna.getByRole('button', { name: 'Prossima storia' }).click();
+  await expect(bruno.getByRole('heading', { name: 'Il foglietto di Bruno' })).toBeVisible();
+  await expect(bruno.getByText('Bruno 0')).toBeVisible();
+  await anna.getByRole('button', { name: 'Fine' }).click();
+
+  // Everyone can read every story again, and play a new game.
+  await expect(bruno.getByText('Partita finita!')).toBeVisible();
+  await bruno.getByRole('button', { name: 'Riduci per vedere il tavolo' }).click();
+  await expect(bruno.getByRole('heading', { name: 'Tutte le storie' })).toBeVisible();
+  await bruno.getByRole('button', { name: 'Anna', exact: true }).click();
+  await expect(bruno.getByText('Anna 6')).toBeVisible();
+  await expect(anna.getByRole('button', { name: 'Nuova partita' })).toBeVisible();
+});
