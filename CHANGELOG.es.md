@@ -8,6 +8,10 @@ El formato se basa en [Keep a Changelog](https://keepachangelog.com/es-ES/1.1.0/
 
 ## [Unreleased]
 
+### Corregido
+
+- **Actualizaciones de la app**: si después de una actualización el sitio se queda en blanco, ahora se arregla solo al recargar la página. Si ya está en blanco, cierra la app y vuelve a abrirla.
+
 ## [0.12.1] - 2026-12-19
 
 ### Añadido
