@@ -183,6 +183,13 @@
   white-space: nowrap;
 }
 
+/* On a phone, two whole rounds fit side by side. */
+@container (max-width: 480px) {
+  .bracket {
+    --gap: 1.2rem;
+    grid-template-columns: repeat(var(--rounds), minmax(9rem, 1fr));
+  }
+}
 /* Wide enough for both halves: they mirror each other around the final. */
 @container (min-width: 780px) {
   .bracket.rounds-3 {
