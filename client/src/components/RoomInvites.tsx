@@ -29,7 +29,7 @@ export function RoomInvites({ room }: { room: RoomView }) {
   if (!view) return null;
   const inRoom = new Set(room.players.map((p) => p.id));
   const friends = view.friends.filter((f) => !inRoom.has(f.id)).sort(byPresence);
-  const teams = hasTeams(room.gameId, room.options);
+  const teams = !room.tournament && hasTeams(room.gameId, room.options);
 
   async function invite(id: string, team: boolean) {
     const res = await inviteFriend(id, team);

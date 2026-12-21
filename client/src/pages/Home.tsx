@@ -2,7 +2,7 @@ import type { MessageDescriptor } from '@lingui/core';
 import { t, ph, msg } from '@lingui/core/macro';
 
 import { type CatalogPrefs, CATEGORY, type GameCategory, playerCounts } from '@veroplay/shared';
-import { Search, Star, Trophy } from 'lucide-react';
+import { Network, Search, Star, Trophy } from 'lucide-react';
 import { useEffect, useState } from 'react';
 import { Link } from 'react-router';
 import soonArt from '../assets/games/soon.webp';
@@ -129,9 +129,14 @@ export function Home() {
       <PushBanner afterInstall />
       <h1 className="catalog-title">{t`A cosa giochiamo?`}</h1>
       <div className="catalog-modes">
-        <Link to="/marathon" className="pill-link">
-          <Trophy size={16} /> {t`Maratona`}
-        </Link>
+        <div className="catalog-mode-links">
+          <Link to="/marathon" className="pill-link">
+            <Trophy size={16} /> {t`Maratona`}
+          </Link>
+          <Link to="/tournament" className="pill-link">
+            <Network size={16} /> {t`Torneo`}
+          </Link>
+        </div>
         <SortMenu
           options={SORTS.map((o) => ({
             ...o,

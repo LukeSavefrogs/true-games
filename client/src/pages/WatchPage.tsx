@@ -9,6 +9,7 @@ import { JoinQr } from '../components/JoinQr';
 import { findOnlineGame } from '../games';
 import { listNames, tr } from '../i18n';
 import { MarathonBanner } from '../marathon/MarathonRoom';
+import { TournamentBoard } from '../tournament/TournamentRoom';
 import type { ShownReactions } from '../net/useReactions';
 import { useSpectate } from '../net/useSpectate';
 import './watch.css';
@@ -54,6 +55,8 @@ export function WatchPage() {
         </div>
       </div>
     );
+  } else if (room.tournament) {
+    body = <TournamentBoard room={{ ...room, tournament: room.tournament }} me={null} />;
   } else {
     const w = room.result?.winners ?? [];
     body = (

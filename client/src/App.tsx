@@ -19,6 +19,7 @@ import { LeaderboardPage } from './pages/LeaderboardPage';
 import { LocalPage } from './pages/LocalPage';
 import { MarathonLocal } from './marathon/MarathonLocal';
 import { MarathonPage } from './marathon/MarathonPage';
+import { TournamentPage } from './tournament/TournamentPage';
 import { ResetPasswordPage } from './pages/ResetPasswordPage';
 import { RoomPage } from './pages/RoomPage';
 import { UserPage } from './pages/UserPage';
@@ -86,6 +87,7 @@ export function App() {
               <Route path="/game/:gameId" element={<GamePage />} />
               <Route path="/game/:gameId/:mode" element={<LocalPage />} />
               <Route path="/marathon" element={<MarathonPage />} />
+              <Route path="/tournament" element={<TournamentPage />} />
               <Route path="/marathon/local/:length" element={<MarathonLocal />} />
               <Route path="/room/:code" element={<RoomPage />} />
               <Route path="/watch/:code" element={<WatchPage />} />

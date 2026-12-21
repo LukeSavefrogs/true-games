@@ -108,6 +108,9 @@ export function useRoom(code: string, name: string) {
     [run],
   );
 
+  /** Tournament rooms: the host changes the game. */
+  const setGame = useCallback((gameId: string) => run((s) => s.emitWithAck('tournament:game', { gameId })), [run]);
+
   const setOptions = useCallback((options: unknown) => run((s) => s.emitWithAck('room:options', { options })), [run]);
 
   // A refused reaction (e.g. too soon) is just dropped: no error under the game.
@@ -129,6 +132,7 @@ export function useRoom(code: string, name: string) {
     sendMove,
     streamMove,
     setOptions,
+    setGame,
     react,
     pick,
   };
