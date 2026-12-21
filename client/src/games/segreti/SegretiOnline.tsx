@@ -13,7 +13,7 @@ import './segreti.css';
 
 /** How long the sheet takes to fold and slide away before the answer is sent. */
 const FOLD_MS = 900;
-/** When nothing has come back after this long, what the time ended on is sent again. */
+/** When nothing has come back after this long, the answer is sent again. */
 const RESEND_MS = 1_500;
 
 export type Name = (player: number) => string;
@@ -70,6 +70,7 @@ function useDraft(key: string) {
 function Sheet({ view, sendMove }: { view: SegretiView; sendMove: (move: unknown) => void }) {
   const [text, setText] = useDraft(`${view.id}/${view.round}/${view.step}`);
   const [folding, setFolding] = useState(false);
+  const [folded, setFolded] = useState(false);
   const question = QUESTIONS[SEGRETI_STEPS[view.step]];
   const ready = segretiCleanText(text) !== '';
   const move = { round: view.round, step: view.step, text };
@@ -77,11 +78,19 @@ function Sheet({ view, sendMove }: { view: SegretiView; sendMove: (move: unknown
   latest.current = move;
 
   const seconds = useCountdown(view.timeLeft, view) ?? 0;
-  // When the time ends, whatever is written is sent (the game answers for an empty sheet).
-  // A sheet already folding is sent by `submit`.
+  // The time ended. It has its own timer: right after an update, `seconds` can be too low for a moment.
+  const [timeUp, setTimeUp] = useState(false);
+  useEffect(() => {
+    const id = setTimeout(() => setTimeUp(true), view.timeLeft ?? 0);
+    return () => clearTimeout(id);
+  }, [view]);
+
+  // Once folded, or when the time ends, what is written is sent (the game answers for an empty
+  // sheet), again and again until it arrives: then this sheet leaves the screen.
+  const sending = folded || (timeUp && !folding);
   const sentAt = useRef(0);
   useEffect(() => {
-    if (folding || seconds > 0 || !segretiCleanText(latest.current.text)) return;
+    if (!sending || !segretiCleanText(latest.current.text)) return;
     const send = () => {
       sentAt.current = Date.now();
       sendMove(latest.current);
@@ -89,14 +98,14 @@ function Sheet({ view, sendMove }: { view: SegretiView; sendMove: (move: unknown
     send();
     const id = setInterval(() => Date.now() - sentAt.current >= RESEND_MS && send(), 250);
     return () => clearInterval(id);
-  }, [folding, seconds, sendMove]);
+  }, [sending, sendMove]);
 
   function submit(e: FormEvent) {
     e.preventDefault();
     if (!ready || folding) return;
     setFolding(true);
     playSound('flip');
-    setTimeout(() => sendMove(latest.current), FOLD_MS);
+    setTimeout(() => setFolded(true), FOLD_MS);
   }
 
   const left = SEGRETI_TEXT_MAX - text.length;

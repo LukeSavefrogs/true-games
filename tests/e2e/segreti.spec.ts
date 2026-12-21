@@ -1,4 +1,4 @@
-import { expect, test, type Page } from '@playwright/test';
+import { expect, test, type Browser, type Page } from '@playwright/test';
 import { open } from './helpers';
 
 const QUESTIONS = [
@@ -17,12 +17,12 @@ async function answer(page: Page, question: string, text: string) {
   await page.getByRole('button', { name: 'Finisci il turno' }).click();
 }
 
-test('online room: two players fold the sheets and read the stories', async ({ browser }) => {
-  // Each answer waits for its sheet to fold.
-  test.setTimeout(120_000);
+/** Anna, the host, and Bruno in a game that has just started. */
+async function startGame(browser: Browser, prepare?: (anna: Page) => Promise<void>) {
   const anna = await (await browser.newContext()).newPage();
   const bruno = await (await browser.newContext()).newPage();
 
+  await prepare?.(anna);
   await open(anna, '/game/segreti');
   await anna.getByLabel('Il tuo nome').fill('Anna');
   await anna.getByRole('button', { name: 'Crea una stanza' }).click();
@@ -34,6 +34,13 @@ test('online room: two players fold the sheets and read the stories', async ({ b
   await bruno.getByRole('button', { name: 'Entra', exact: true }).click();
   await expect(anna.getByRole('combobox', { name: /^Round/ })).toHaveValue('1');
   await anna.getByRole('button', { name: 'Inizia la partita' }).click();
+  return { anna, bruno };
+}
+
+test('online room: two players fold the sheets and read the stories', async ({ browser }) => {
+  // Each answer waits for its sheet to fold.
+  test.setTimeout(120_000);
+  const { anna, bruno } = await startGame(browser);
 
   for (const [q, question] of QUESTIONS.entries()) {
     await expect(anna.getByText(`Domanda ${q + 1} di 8`)).toBeVisible();
@@ -86,4 +93,35 @@ test('online room: two players fold the sheets and read the stories', async ({ b
   await expect(bruno.getByText('Anna 6')).toBeVisible();
   await expect(bruno.locator('.sg-by')).toHaveCount(0);
   await expect(anna.getByRole('button', { name: 'Nuova partita' })).toBeVisible();
+});
+
+test('an answer is not sent before its time', async ({ browser }) => {
+  test.setTimeout(120_000);
+  const { anna, bruno } = await startGame(browser);
+  await anna.getByLabel(QUESTIONS[0]).fill('Un pingu');
+  // More than half of the time goes by before Bruno's answer updates Anna's screen.
+  await anna.waitForTimeout(33_000);
+  await answer(bruno, QUESTIONS[0], 'Bruno 0');
+  await expect(anna.getByText('Pronti: 1/2')).toBeVisible();
+  await anna.waitForTimeout(1_000);
+  await expect(anna.getByLabel(QUESTIONS[0])).toHaveValue('Un pingu');
+  await expect(anna.getByText('Pronti: 1/2')).toBeVisible();
+});
+
+test('an answer lost on the way is sent again', async ({ browser }) => {
+  let lost = 0;
+  const { anna } = await startGame(browser, async (page) => {
+    await page.routeWebSocket(/socket\.io/, (ws) => {
+      const server = ws.connectToServer();
+      ws.onMessage((message) => {
+        if (lost === 0 && String(message).includes('Un pinguino')) lost++;
+        else server.send(message);
+      });
+    });
+  });
+  await answer(anna, QUESTIONS[0], 'Un pinguino');
+  await expect(anna.getByText('Foglio piegato! In attesa degli altri partecipanti… (1/2 pronti)')).toBeVisible({
+    timeout: 20_000,
+  });
+  expect(lost).toBe(1);
 });
