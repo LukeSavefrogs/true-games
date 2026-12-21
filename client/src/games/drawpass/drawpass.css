@@ -85,6 +85,19 @@
   text-align: right;
   font-variant-numeric: tabular-nums;
 }
+/* In the reveal a sentence takes as much room as a drawing: the buttons below never move. */
+.dp-reveal .dp-sentence,
+.dp-reveal .dp-missing {
+  display: grid;
+  place-items: center;
+  align-content: center;
+  width: 100%;
+  max-width: max(320px, min(100%, 100dvh - 27rem));
+  aspect-ratio: 1;
+  margin-inline: auto;
+  font-size: 1.6rem;
+  line-height: 1.25;
+}
 
 .dp-colors,
 .dp-tools {
@@ -199,5 +212,46 @@
 @media (prefers-reduced-motion: reduce) {
   .dp-step {
     animation: none;
+  }
+}
+
+/* Spectator screen: as big as fits beside the players, or above them on an upright screen. */
+.watch .dp-area {
+  width: min(58vw, 86vh - 8em);
+}
+.watch .dp-area > *,
+.watch .dp-area :is(.dp-paper, .dp-sentence, .dp-missing) {
+  max-width: none;
+}
+.watch .dp-area h2 {
+  font-size: 1.4em;
+}
+.watch .dp-area :is(.dp-sentence, .dp-missing) {
+  font-size: 1.6em;
+}
+.watch .dp-area .hint {
+  font-size: 0.8em;
+}
+/* The whole album at a glance. */
+.watch .dp-area:has(.dp-summary) {
+  width: min(62vw, 88vh);
+}
+.watch .dp-summary {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  align-items: start;
+}
+.watch .dp-summary > :not(.dp-step) {
+  grid-column: 1 / -1;
+}
+.watch .dp-summary :is(.dp-sentence, .dp-missing) {
+  font-size: 1em;
+}
+@media (max-aspect-ratio: 1 / 1) {
+  .watch .dp-area {
+    width: min(92vw, 58vh);
+  }
+  .watch .dp-area:has(.dp-summary) {
+    width: 92vw;
   }
 }
