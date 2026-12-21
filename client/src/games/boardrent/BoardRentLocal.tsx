@@ -86,16 +86,28 @@ function BoardRentGame({ ids, options, onChange }: { ids: PlayerId[]; options: G
     });
   }
 
-  useCountOnce(over, () => setScore((s) => (out ? { ...s, loss: s.loss + 1 } : { ...s, win: s.win + 1 })));
+  // A draw counts neither way.
+  useCountOnce(over, () =>
+    setScore((s) =>
+      out || result?.winners.length ? (out ? { ...s, loss: s.loss + 1 } : { ...s, win: s.win + 1 }) : s,
+    ),
+  );
 
   // The CPUs play once the last move has been shown; in an auction, one of those who can still bid.
   useEffect(() => {
     if (over || busy) return;
-    const { auction } = state;
-    const bidders = auction
-      ? state.players.filter((id, i) => isCpu(id) && auction.active[i] && i !== auction.bidder)
-      : [];
-    const player = auction ? randomItem(bidders) : current;
+    const { auction, draw, phase } = state;
+    // Several players can move at once: in an auction, one of the CPUs that can still bid;
+    // while choosing pawns or answering a draw, one of those still to do it.
+    const cpus = state.players.filter((id, i) => {
+      if (!isCpu(id)) return false;
+      if (phase === 'pick') return !state.ready?.[i];
+      if (draw) return state.alive[i] && i !== draw.from && draw.accepted[i] === null;
+      // Nobody bids while a player writes a raise.
+      if (!auction?.active[i] || (auction.holder ?? null) !== null) return false;
+      return i !== auction.bidder;
+    });
+    const player = phase === 'pick' || draw || auction ? randomItem(cpus) : current;
     if (!player || !isCpu(player)) return;
     const pause = state.trade || state.phase === 'buy' ? CPU_THINK_MS : CPU_ROLL_MS;
     const timer = setTimeout(() => play(boardRentCpuMove(state, player), player), varyCpuPause(pause));

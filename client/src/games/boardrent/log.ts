@@ -6,7 +6,7 @@ import {
   BOARD_RENT_SQUARES,
   type BoardRentEvent,
 } from '@veroplay/shared';
-import { listNames, tr } from '../../i18n';
+import { listNames, locale, tr } from '../../i18n';
 import { money, squareName } from './BoardRentBoard';
 
 /** "3 houses" or "hotel". */
@@ -16,7 +16,7 @@ export const levelText = (level: number) =>
 /** An event in a few words, starting with the player: it reads well with "You" too. */
 export function eventText(e: BoardRentEvent, nameOf: (player: number) => string): string {
   const name = 'player' in e ? nameOf(e.player) : '';
-  const square = 'at' in e ? squareName(e.at) : '';
+  const square = 'at' in e && typeof e.at === 'number' ? squareName(e.at) : '';
   const amount = 'amount' in e ? money(e.amount) : '';
   switch (e.kind) {
     case 'roll':
@@ -69,8 +69,29 @@ export function eventText(e: BoardRentEvent, nameOf: (player: number) => string)
       return t`${name}: bancarotta!`;
     case 'timeout':
       return t`${name}: tempo scaduto`;
+    case 'dealt':
+      return t`${name}: in regalo ${ph({ squares: listNames(e.properties.map(squareName)) })}`;
+    case 'rents':
+      return rentsText(e.laps, e.times);
+    case 'redeemed':
+      return t`${name}: ipoteca tolta da ${ph({ squares: listNames(e.at.map(squareName)) })}, -${amount}`;
+    case 'drawOffer':
+      return t`${name}: propone la patta`;
+    case 'drawRefused':
+      return t`Patta rifiutata: si continua`;
+    case 'drawn':
+      return t`Patta accettata da tutti`;
   }
 }
+
+/** A multiplier of the rents, as "1.5×". */
+export const timesText = (times: number) => `${new Intl.NumberFormat(locale()).format(times)}×`;
+
+/** The rents have grown, after everyone completed `laps` laps. */
+export const rentsText = (laps: number, times: number) =>
+  laps === 1
+    ? t`Tutti hanno completato il primo giro: affitti ora a ${ph({ times: timesText(times) })}!`
+    : t`Tutti hanno completato ${ph({ laps })} giri: affitti ora a ${ph({ times: timesText(times) })}!`;
 
 /** Name of a deck, from its squares. */
 export const deckName = (deck: 'chance' | 'chest') =>
