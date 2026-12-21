@@ -3097,6 +3097,7 @@ msgid "Cosmo"
 msgstr "Cosmo"
 
 #: src/App.tsx
+#: src/components/GameBar.tsx
 #: src/pages/LeaderboardPage.tsx
 msgid "Classifica"
 msgstr "Classifica"
@@ -3389,6 +3390,7 @@ msgid "Filtri"
 msgstr "Filtri"
 
 #: src/components/FilterMenu.tsx
+#: src/components/GameBar.tsx
 #: src/games/boardrent/BoardRentDialogs.tsx
 #: src/games/boardrent/BoardRentTable.tsx
 #: src/games/domino/DominoLocal.tsx
@@ -3427,6 +3429,12 @@ msgstr "{results, plural, one {Mostra # gioco} other {Mostra # giochi}}"
 #: src/components/FilterMenu.tsx
 msgid "Togli il filtro {filter}"
 msgstr "Togli il filtro {filter}"
+
+#: src/components/GameBar.tsx
+#: src/components/LeaveGameDialog.tsx
+#: src/pages/RoomPage.tsx
+msgid "Esci"
+msgstr "Esci"
 
 #: src/components/GameClock.tsx
 msgid "Durata della partita: {time}"
@@ -3525,11 +3533,6 @@ msgstr "Puoi aprire la classifica o le altre pagine dal menu in alto senza inter
 #: src/games/2048/Local2048.tsx
 msgid "Continua a giocare"
 msgstr "Continua a giocare"
-
-#: src/components/LeaveGameDialog.tsx
-#: src/pages/RoomPage.tsx
-msgid "Esci"
-msgstr "Esci"
 
 #: src/components/Level.tsx
 #: src/components/RewardPicker.tsx
@@ -3855,7 +3858,7 @@ msgid "Non ha ancora risposto"
 msgstr "Non ha ancora risposto"
 
 #: src/components/RematchStatus.tsx
-#: src/pages/RoomPage.tsx
+#: src/components/RoomPlayers.tsx
 msgid "Ha lasciato la stanza"
 msgstr "Ha lasciato la stanza"
 
@@ -3932,6 +3935,32 @@ msgstr "Invita"
 #: src/components/RoomInvites.tsx
 msgid "In squadra"
 msgstr "In squadra"
+
+#: src/components/RoomPlayers.tsx
+#: src/games/rubamazzo/RubamazzoTable.tsx
+msgid "tu"
+msgstr "tu"
+
+#: src/components/RoomPlayers.tsx
+#: src/pages/WatchPage.tsx
+msgid "Host"
+msgstr "Host"
+
+#: src/components/RoomPlayers.tsx
+msgid "Scollegato"
+msgstr "Scollegato"
+
+#: src/components/RoomPlayers.tsx
+msgid "Squadra {n}"
+msgstr "Squadra {n}"
+
+#: src/components/RoomPlayers.tsx
+msgid "In attesa…"
+msgstr "In attesa…"
+
+#: src/components/RoomPlayers.tsx
+msgid "{count, plural, one {# schermo spettatore} other {# schermi spettatore}}"
+msgstr "{count, plural, one {# schermo spettatore} other {# schermi spettatore}}"
 
 #: src/components/RulesButton.tsx
 msgid "Regole: {title}"
@@ -10574,11 +10603,6 @@ msgid "Vince {name} con {n} carte!"
 msgstr "Vince {name} con {n} carte!"
 
 #: src/games/rubamazzo/RubamazzoTable.tsx
-#: src/pages/RoomPage.tsx
-msgid "tu"
-msgstr "tu"
-
-#: src/games/rubamazzo/RubamazzoTable.tsx
 msgid "Pari merito con {n} carte: {names}"
 msgstr "Pari merito con {n} carte: {names}"
 
@@ -12821,24 +12845,6 @@ msgstr "Partita finita!"
 #: src/pages/RoomPage.tsx
 msgid "Apri lo schermo spettatore"
 msgstr "Apri lo schermo spettatore"
-
-#: src/pages/RoomPage.tsx
-#: src/pages/WatchPage.tsx
-msgid "Host"
-msgstr "Host"
-
-#: src/pages/RoomPage.tsx
-msgid "Squadra {n}"
-msgstr "Squadra {n}"
-
-#: src/pages/RoomPage.tsx
-msgid "In attesa…"
-msgstr "In attesa…"
-
-#. placeholder {0}: room.spectators
-#: src/pages/RoomPage.tsx
-msgid "{0, plural, one {# schermo spettatore} other {# schermi spettatore}}"
-msgstr "{0, plural, one {# schermo spettatore} other {# schermi spettatore}}"
 
 #: src/pages/RoomPage.tsx
 msgid "Inizia la partita"

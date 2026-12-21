@@ -1,13 +1,12 @@
 import { Trans } from '@lingui/react/macro';
 import { t, plural, ph } from '@lingui/core/macro';
 import { getGame, hasWinner } from '@veroplay/shared';
-import { ArrowLeft, Check, Crown, Eye, LogOut, Share2, Trophy, Tv } from 'lucide-react';
+import { ArrowLeft, Check, Share2, Trophy, Tv } from 'lucide-react';
 import { useEffect, useMemo, useState, type FormEvent, type ReactNode } from 'react';
 import { Link, useNavigate, useParams } from 'react-router';
-import { Avatar } from '../components/Avatar';
 import { ConnectionNotice } from '../components/ConnectionNotice';
 import { useBackGuard } from '../components/backGuard';
-import { PlayerTitle } from '../components/PlayerTitle';
+import { GameBar } from '../components/GameBar';
 import { GameLength } from '../components/GameClock';
 import { GameOptionsForm } from '../components/GameOptionsForm';
 import { LeaveGameDialog } from '../components/LeaveGameDialog';
@@ -16,7 +15,8 @@ import { EndScreen } from '../components/EndScreen';
 import { RematchStatus } from '../components/RematchStatus';
 import { ErrorState } from '../components/ErrorState';
 import { RoomInvites } from '../components/RoomInvites';
-import { ReactionBubble, ReactionPicker } from '../components/Reactions';
+import { ReactionPicker } from '../components/Reactions';
+import { RoomPlayers, RoomSpectators } from '../components/RoomPlayers';
 import { RulesButton } from '../components/RulesButton';
 import { SuspendedGuard } from '../components/SuspendedGuard';
 import { findOnlineGame } from '../games';
@@ -295,154 +295,141 @@ function Room({ code, name, changeName }: { code: string; name: string; changeNa
     );
   }
 
-  return (
+  // From the start of a game to the return to the lobby, one bar for every game.
+  const inGame = room.status !== 'lobby' && !tournament && !!game;
+  const askExit = () => (binding ? setConfirmLeave(true) : exit());
+  const shownReactions = muted ? Object.fromEntries(Object.entries(reactions).filter(([id]) => id === me)) : reactions;
+  const chat = room.players.length > 1 && <ReactionPicker onSend={react} muted={muted} onMute={setMuted} />;
+  const links = (
     <>
-      <div className="room-head">
-        <button className="back" onClick={() => (binding ? setConfirmLeave(true) : exit())}>
-          <ArrowLeft size={18} /> {t`Esci`}
-        </button>
-        <span className="muted with-icon">
-          {marathon && <Trophy size={16} />}
-          {marathon && room.status === 'lobby' && t`Maratona`}
-          {game && !(marathon && room.status === 'lobby') && (
-            <>
-              <game.icon size={16} /> {tr(game.name)}
-            </>
-          )}
-        </span>
-        <span className="row">
-          {game && !(marathon && room.status === 'lobby') && (
-            <RulesButton Rules={game.Rules} title={tr(game.name)} discreet={room.status !== 'lobby'} />
-          )}
-          <Link to={`/watch/${code}`} target="_blank" className="room-code" title={t`Apri lo schermo spettatore`}>
-            <Tv size={16} />
-          </Link>
-          <button className="room-code" onClick={share} title={t`Condividi`}>
-            {code} {copied ? <Check size={16} /> : <Share2 size={16} />}
-          </button>
-        </span>
-      </div>
-      <ConnectionNotice problem={updating ? 'updating' : !connected ? 'lost' : stalled ? 'stalled' : null} />
-
-      {/* Pinned during a game, so reactions stay in view while scrolling the board. */}
-      {!started && (
-        <ul className={room.status === 'lobby' ? 'players' : 'players pinned'}>
-          {room.players.map((p, i) => (
-            <li key={p.id} className={p.connected ? '' : 'offline'}>
-              <Avatar id={p.avatar} name={p.name} size={26} frame={p.frame} />
-              {p.name}
-              <PlayerTitle id={p.title} />
-              {p.id === me && ` (${t`tu`})`}
-              {p.id === room.hostId && <Crown size={14} className="crown" aria-label={t`Host`} />}
-              {room.teams && (
-                <span className={`team-tag team-${room.teams[i]}`}>{t`Squadra ${ph({ n: room.teams[i] + 1 })}`}</span>
-              )}
-              {reactions[p.id] && (!muted || p.id === me) && (
-                <ReactionBubble key={reactions[p.id].key} reaction={reactions[p.id].reaction} />
-              )}
-            </li>
-          ))}
-          {room.gone.map((p) => (
-            <li key={p.id} className="offline gone" title={t`Ha lasciato la stanza`}>
-              <Avatar id={p.avatar} name={p.name} size={26} frame={p.frame} />
-              {p.name}
-              <LogOut size={14} aria-label={t`Ha lasciato la stanza`} />
-            </li>
-          ))}
-          {Array.from({ length: Math.max(0, room.minPlayers - room.players.length - room.gone.length) }, (_, i) => (
-            <li key={`empty-${i}`} className="empty">{t`In attesa…`}</li>
-          ))}
-        </ul>
-      )}
-      {/* A started tournament counts its own players among the spectators. */}
-      {room.spectators > 0 && !started && (
-        <p className="hint with-icon">
-          <Eye size={14} /> {plural(room.spectators, { one: `# schermo spettatore`, other: `# schermi spettatore` })}
-        </p>
-      )}
-
-      {room.status === 'lobby' && marathon && (
-        <MarathonLobby room={marathon} me={me} code={code} onPick={pick} onStart={start} />
-      )}
-      {room.status === 'lobby' && marathon && canInvite && (
-        <div className="card stack center">
-          <RoomInvites room={room} />
-        </div>
-      )}
-
-      {room.status === 'playing' && marathon && <MarathonBanner room={marathon} />}
-
-      {match && <MatchBanner match={match} />}
-      {match && room.status === 'lobby' && <MatchLobby match={match} me={me} />}
-      {tournament &&
-        (started ? (
-          <TournamentBoard room={tournament} me={me} />
-        ) : (
-          <TournamentLobby
-            room={tournament}
-            me={me}
-            code={code}
-            options={optionsForm}
-            invites={canInvite && <RoomInvites room={room} />}
-            onGame={setGame}
-            onStart={start}
-          />
-        ))}
-
-      {room.status === 'lobby' && !marathon && !tournament && !match && (
-        <div className="card stack center">
-          {optionsForm}
-          {canInvite && <RoomInvites room={room} />}
-          {enough ? (
-            invalidPlayers ? (
-              <p className="error">{tr(invalidPlayers)}</p>
-            ) : isHost ? (
-              <button className="btn primary" onClick={start}>{t`Inizia la partita`}</button>
-            ) : (
-              <p>{t`In attesa che l'host avvii la partita…`}</p>
-            )
-          ) : (
-            <p>
-              <Trans>
-                Condividi il codice <b>{code}</b> per invitare qualcuno.
-              </Trans>
-            </p>
-          )}
-        </div>
-      )}
-
-      {room.status !== 'lobby' && !tournament && game && (
-        // The table keeps the names of who left after the game.
-        // Offline or stalling, moves are dropped: the board says so and takes no taps.
-        <div className={offline ? 'room-game offline' : 'room-game'} inert={offline}>
-          <game.Online
-            room={room.gone.length ? { ...room, players: [...room.players, ...room.gone] } : room}
-            me={me}
-            sendMove={sendMove}
-            streamMove={streamMove}
-          />
-        </div>
-      )}
-
-      {end}
-
-      {error && <p className="error">{error}</p>}
-
-      {room.players.length > 1 && <ReactionPicker onSend={react} muted={muted} onMute={setMuted} />}
-
-      <LeaveGameDialog
-        open={confirmLeave && binding}
-        onLeave={exit}
-        onStay={() => setConfirmLeave(false)}
-        message={
-          match
-            ? t`Se esci, perdi la sfida e sei fuori dal torneo.`
-            : out
-              ? t`Sei fuori dalla partita: se esci, gli altri continuano a giocare.`
-              : undefined
-        }
-      />
+      <Link to={`/watch/${code}`} target="_blank" className="room-code" title={t`Apri lo schermo spettatore`}>
+        <Tv size={16} />
+      </Link>
+      <button className="room-code" onClick={share} title={t`Condividi`}>
+        {code} {copied ? <Check size={16} /> : <Share2 size={16} />}
+      </button>
     </>
+  );
+
+  return (
+    <div className={inGame ? 'room playing' : 'room'}>
+      {inGame ? (
+        <GameBar room={room} me={me} title={tr(game.name)} reactions={shownReactions} onExit={askExit} links={links}>
+          <RulesButton Rules={game.Rules} title={tr(game.name)} discreet />
+          {chat}
+        </GameBar>
+      ) : (
+        <div className="room-head">
+          <button className="back" onClick={askExit}>
+            <ArrowLeft size={18} /> {t`Esci`}
+          </button>
+          <span className="muted with-icon">
+            {marathon && <Trophy size={16} />}
+            {marathon && room.status === 'lobby' && t`Maratona`}
+            {game && !(marathon && room.status === 'lobby') && (
+              <>
+                <game.icon size={16} /> {tr(game.name)}
+              </>
+            )}
+          </span>
+          <span className="row">
+            {game && !(marathon && room.status === 'lobby') && (
+              <RulesButton Rules={game.Rules} title={tr(game.name)} discreet={room.status !== 'lobby'} />
+            )}
+            {links}
+          </span>
+        </div>
+      )}
+      <div className="room-main">
+        <ConnectionNotice problem={updating ? 'updating' : !connected ? 'lost' : stalled ? 'stalled' : null} />
+
+        {!inGame && !started && <RoomPlayers room={room} me={me} reactions={shownReactions} />}
+        {/* A started tournament counts its own players among the spectators. */}
+        {!inGame && !started && <RoomSpectators count={room.spectators} />}
+
+        {room.status === 'lobby' && marathon && (
+          <MarathonLobby room={marathon} me={me} code={code} onPick={pick} onStart={start} />
+        )}
+        {room.status === 'lobby' && marathon && canInvite && (
+          <div className="card stack center">
+            <RoomInvites room={room} />
+          </div>
+        )}
+
+        {room.status === 'playing' && marathon && <MarathonBanner room={marathon} />}
+
+        {match && <MatchBanner match={match} />}
+        {match && room.status === 'lobby' && <MatchLobby match={match} me={me} />}
+        {tournament &&
+          (started ? (
+            <TournamentBoard room={tournament} me={me} />
+          ) : (
+            <TournamentLobby
+              room={tournament}
+              me={me}
+              code={code}
+              options={optionsForm}
+              invites={canInvite && <RoomInvites room={room} />}
+              onGame={setGame}
+              onStart={start}
+            />
+          ))}
+
+        {room.status === 'lobby' && !marathon && !tournament && !match && (
+          <div className="card stack center">
+            {optionsForm}
+            {canInvite && <RoomInvites room={room} />}
+            {enough ? (
+              invalidPlayers ? (
+                <p className="error">{tr(invalidPlayers)}</p>
+              ) : isHost ? (
+                <button className="btn primary" onClick={start}>{t`Inizia la partita`}</button>
+              ) : (
+                <p>{t`In attesa che l'host avvii la partita…`}</p>
+              )
+            ) : (
+              <p>
+                <Trans>
+                  Condividi il codice <b>{code}</b> per invitare qualcuno.
+                </Trans>
+              </p>
+            )}
+          </div>
+        )}
+
+        {room.status !== 'lobby' && !tournament && game && (
+          // The table keeps the names of who left after the game.
+          // Offline or stalling, moves are dropped: the board says so and takes no taps.
+          <div className={offline ? 'room-game offline' : 'room-game'} inert={offline}>
+            <game.Online
+              room={room.gone.length ? { ...room, players: [...room.players, ...room.gone] } : room}
+              me={me}
+              sendMove={sendMove}
+              streamMove={streamMove}
+            />
+          </div>
+        )}
+
+        {end}
+
+        {error && <p className="error">{error}</p>}
+
+        {!inGame && chat}
+
+        <LeaveGameDialog
+          open={confirmLeave && binding}
+          onLeave={exit}
+          onStay={() => setConfirmLeave(false)}
+          message={
+            match
+              ? t`Se esci, perdi la sfida e sei fuori dal torneo.`
+              : out
+                ? t`Sei fuori dalla partita: se esci, gli altri continuano a giocare.`
+                : undefined
+          }
+        />
+      </div>
+    </div>
   );
 }
 

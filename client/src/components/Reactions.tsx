@@ -7,8 +7,18 @@ import {
   type Reaction,
 } from '@veroplay/shared';
 import { Bell, BellOff, MessageCircle } from 'lucide-react';
-import { useEffect, useId, useLayoutEffect, useRef, useState, type ComponentType, type SVGProps } from 'react';
+import {
+  useCallback,
+  useEffect,
+  useId,
+  useLayoutEffect,
+  useRef,
+  useState,
+  type ComponentType,
+  type SVGProps,
+} from 'react';
 import { tr } from '../i18n';
+import { useDismiss } from './useDismiss';
 
 // Noto Emoji by Google, Apache License 2.0: https://github.com/googlefonts/noto-emoji
 import ClappingHands from '~icons/noto/clapping-hands';
@@ -34,6 +44,13 @@ const DRAWINGS: Record<Emoji, ComponentType<SVGProps<SVGSVGElement>>> = {
 };
 
 const isEmoji = (r: Reaction): r is Emoji => Object.hasOwn(DRAWINGS, r);
+
+/** A reaction inside a line of text. */
+export function ReactionContent({ reaction }: { reaction: Reaction }) {
+  if (!isEmoji(reaction)) return tr(REACTION_PHRASES[reaction]);
+  const Drawing = DRAWINGS[reaction];
+  return <Drawing width="1.6em" height="1.6em" role="img" aria-label={reaction} />;
+}
 
 /** Speech bubble with a reaction, shown next to the player who sent it. */
 export function ReactionBubble({ reaction }: { reaction: Reaction }) {
@@ -87,18 +104,11 @@ export function ReactionPicker({
   const ref = useRef<HTMLDivElement>(null);
   const boxId = useId();
 
-  useEffect(() => {
-    if (!open) return;
-    const close = (e: Event) => {
-      if (e instanceof KeyboardEvent ? e.key === 'Escape' : !ref.current?.contains(e.target as Node)) setOpen(false);
-    };
-    document.addEventListener('pointerdown', close);
-    document.addEventListener('keydown', close);
-    return () => {
-      document.removeEventListener('pointerdown', close);
-      document.removeEventListener('keydown', close);
-    };
-  }, [open]);
+  useDismiss(
+    ref,
+    open,
+    useCallback(() => setOpen(false), []),
+  );
 
   useEffect(() => {
     if (!cooling) return;
