@@ -44,6 +44,7 @@ Una competición en línea por eliminación directa para 6 o 14 jugadores, todos
 2. En la sala, quien la creó puede cambiar las reglas. Cuando está completa, toca **Empezar el torneo**.
 3. El cuadro se sortea. Dos jugadores se saltan la primera ronda.
 4. Tus duelos se abren solos. Si ganas avanzas, si pierdes quedas fuera.
+5. Mientras esperas, o cuando estás fuera, toca una partida en curso en el cuadro para verla.
 
 - En caso de empate se vuelve a jugar. Tras 3 empates decide la suerte.
 - Si dejas un duelo, o no llegas en 3 minutos, lo pierdes.

@@ -44,6 +44,7 @@ An online knockout for 6 or 14 players, all on the same game. Tap **Tournament**
 2. In the room, whoever created it can change the rules. When the room is full, they tap **Start the tournament**.
 3. The bracket is drawn at random. Two players skip the first round.
 4. Your matches open by themselves. Win to go on, lose and you're out.
+5. While you wait, or once you're out, tap a match in progress in the bracket to watch it.
 
 - A draw is played again. After 3 draws, the match is decided at random.
 - If you leave a match, or don't arrive within 3 minutes, you lose it.

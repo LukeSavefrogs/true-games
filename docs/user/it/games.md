@@ -44,6 +44,7 @@ Una sfida online a eliminazione diretta per 6 o 14 giocatori, tutti sullo stesso
 2. Nella stanza, chi l'ha creata può cambiare le regole. Quando è al completo, tocca **Inizia il torneo**.
 3. Il tabellone è a sorte. Due giocatori saltano il primo turno.
 4. Le tue sfide si aprono da sole. Se vinci vai avanti, se perdi esci.
+5. Mentre aspetti, o quando sei fuori, tocca una partita in corso nel tabellone per guardarla.
 
 - In caso di pareggio si rigioca. Dopo 3 pareggi decide la sorte.
 - Se lasci una sfida, o non arrivi entro 3 minuti, la perdi.
