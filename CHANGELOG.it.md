@@ -12,6 +12,10 @@ Il formato si basa su [Keep a Changelog](https://keepachangelog.com/it-IT/1.1.0/
 
 - **Torneo** _(nuova modalità)_: una sfida online a eliminazione diretta per 6 o 14 giocatori, con qualsiasi gioco per due. Chi vince guadagna 25 o 50 punti bonus. Tocca **Torneo**, accanto a **Maratona**.
 
+### Corretto
+
+- **Stanze**: su computer, la riga dei giocatori ora è allineata al resto della pagina.
+
 ## [0.13.0] - 2026-12-21
 
 ### Aggiunto

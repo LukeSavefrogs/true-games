@@ -1540,7 +1540,8 @@ h2,
 .players {
   list-style: none;
   padding: 0;
-  margin: 0.8rem 0;
+  /* Only above and below: on a computer the sides center it (see .form-page). */
+  margin-block: 0.8rem;
   display: flex;
   gap: 0.5rem;
   flex-wrap: wrap;
@@ -1628,6 +1629,13 @@ h2,
   padding: 0.5rem 1rem;
   background: color-mix(in srgb, var(--bg) 88%, transparent);
   backdrop-filter: blur(8px);
+}
+@media (min-width: 900px) {
+  /* In line with the bar above, its padding aside. */
+  .players.pinned {
+    max-width: calc(640px + 2rem);
+    margin-inline: auto;
+  }
 }
 .players.pinned .reaction-bubble {
   bottom: auto;

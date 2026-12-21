@@ -12,6 +12,10 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 
 - **Tournament** _(new mode)_: an online knockout for 6 or 14 players, with any game for two. The winner earns 25 or 50 bonus points. Tap **Tournament**, next to **Marathon**.
 
+### Fixed
+
+- **Rooms**: on a computer, the row with the players is now in line with the rest of the page.
+
 ## [0.13.0] - 2026-12-21
 
 ### Added
