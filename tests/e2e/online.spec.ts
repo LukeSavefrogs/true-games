@@ -8,6 +8,29 @@ test('online room: two players play Tris', async ({ browser }) => {
   await play(second, first, 5);
 });
 
+test('online room: players and reactions stay at hand during a game', async ({ browser }) => {
+  const { anna, bruno, code } = await startTris(browser);
+  // On a phone the names are one tap away, with what the room needs.
+  const list = anna.locator('.bar-list');
+  await expect(list).toBeHidden();
+  await anna.getByRole('button', { name: 'Giocatori' }).click();
+  await expect(list.getByText('Bruno')).toBeVisible();
+  await expect(list.getByRole('button', { name: code })).toBeVisible();
+  await anna.keyboard.press('Escape');
+  await expect(list).toBeHidden();
+  // A reaction says who sent it, inside the bar.
+  await bruno.getByRole('button', { name: 'Reazioni' }).click();
+  await bruno.getByRole('button', { name: '🔥' }).click();
+  await expect(anna.locator('.bar-said')).toContainText('Bruno');
+  // On a computer the names are always in sight, beside the game.
+  await anna.setViewportSize({ width: 1366, height: 768 });
+  await expect(list.getByText('Bruno')).toBeVisible();
+  const bar = (await anna.locator('.game-bar').boundingBox())!;
+  const board = (await anna.locator('.tris-board').boundingBox())!;
+  expect(bar.x + bar.width).toBeLessThan(board.x);
+  await bruno.close();
+});
+
 test('online room: a player who reloads the page is back in the game', async ({ browser }) => {
   const { first, second, code } = await startTris(browser);
   await play(first, second, 1);
@@ -45,6 +68,7 @@ test('online room: another tab of the host does not close it', async ({ browser 
 test('online room: a game goes on from another page after a reload', async ({ browser }) => {
   const { first, second } = await startTris(browser);
   await play(first, second, 1);
+  await first.getByRole('button', { name: 'Giocatori' }).click();
   await first.getByRole('link', { name: 'Classifica' }).click();
   await first.reload();
   await first.getByRole('link', { name: 'Torna alla partita' }).click();
