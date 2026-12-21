@@ -2,7 +2,7 @@
 
 ## Trovare un gioco
 
-Tocca **Sfoglia i nostri giochi** per aprire il catalogo.
+Tocca **Sfoglia i nostri giochi**, poi scegli a cosa giocare: **Tutti i giochi**, **Tavolo**, **Carte e Dadi**, **Arcade**, **Logica** o **Casual**. Un gioco può essere in più di una. **Categorie** ti riporta alla scelta.
 
 - Tocca la stellina di un gioco per metterlo tra i preferiti: i preferiti restano in cima, tranne nei due ordini **Più giocati**.
 - Il pulsante con due frecce mostra l'ordine degli altri giochi. Toccalo per scegliere **Più recenti**, **Ordine alfabetico**, **Più giocati da te** o **Più giocati da tutti**: la scelta resta salvata su questo dispositivo.

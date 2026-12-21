@@ -2,7 +2,7 @@
 
 ## Encontrar un juego
 
-Toca **Explora nuestros juegos** para abrir el catálogo.
+Toca **Explora nuestros juegos** y elige a qué jugar: **Todos los juegos**, **Tablero**, **Cartas y Dados**, **Arcade**, **Lógica** o **Casual**. Un juego puede estar en más de una. **Categorías** te devuelve a la elección.
 
 - Toca la estrella de un juego para marcarlo como favorito: los favoritos quedan arriba, salvo en los dos órdenes **Más jugados**.
 - El botón con dos flechas muestra el orden de los demás juegos. Tócalo para elegir **Más recientes**, **Orden alfabético**, **Más jugados por ti** o **Más jugados por todos**: tu elección se guarda en este dispositivo.
