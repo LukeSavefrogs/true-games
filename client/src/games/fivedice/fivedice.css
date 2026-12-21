@@ -1,8 +1,11 @@
 .fd-table,
-.fd-rules-body {
-  /* Players: rose and mint, as in the watercolor palette. */
+.fd-rules-body,
+.game-bar {
+  /* Players: rose, mint, lavender and gold, as in the watercolor palette. */
   --fd-p0: light-dark(#cc4f8c, #f4a6c9);
   --fd-p1: light-dark(#1f8f84, #8ee3d8);
+  --fd-p2: light-dark(#7b55c2, #c9a6f2);
+  --fd-p3: light-dark(#a8741a, #f2d28a);
   /* Header and total rows: pale lavender; three of a kind, four of a kind, chance: pale gold; bonus: pale mint. */
   --fd-head: light-dark(#efe8f7, #3a3254);
   --fd-sum: light-dark(#fbefd6, #4a3f35);
@@ -20,42 +23,21 @@
 
 /* Header: you and the opponent at the sides, the round and the rolls in the middle. */
 .fd-head {
-  display: grid;
-  grid-template-columns: 1fr auto 1fr;
-  grid-template-areas: "a mid b";
-  align-items: center;
-  gap: 0.5rem;
   width: 100%;
-  padding: 0.55rem 0.7rem;
+  padding: 0.35rem 0.7rem;
   border-radius: var(--radius);
   background: var(--card);
   border: 1px solid var(--line);
 }
-.fd-head:not(.many) > .fd-who:first-child {
-  grid-area: a;
-}
-.fd-head > .fd-who.right {
-  grid-area: b;
-  flex-direction: row-reverse;
-  text-align: right;
-}
-/* 3 or 4 players: two rows of players, the round below. */
-.fd-head.many {
-  grid-template-columns: 1fr 1fr;
-  grid-template-areas: none;
-}
-.fd-head.many > .fd-who {
-  grid-area: auto;
-}
-.fd-head.many > .fd-round {
+.fd-round {
   grid-area: auto / 1 / auto / -1;
 }
 .fd-round {
-  grid-area: mid;
   display: flex;
-  flex-direction: column;
+  flex-wrap: wrap;
   align-items: center;
-  gap: 0.1rem;
+  justify-content: center;
+  gap: 0.1rem 1rem;
   color: var(--muted);
 }
 .fd-round b {
@@ -76,35 +58,6 @@
 .fd-dots i.on {
   background: var(--accent);
 }
-.fd-who {
-  display: flex;
-  align-items: center;
-  gap: 0.5rem;
-  min-width: 0;
-  padding: 0.25rem 0.4rem;
-  border-radius: 12px;
-  border: 2px solid transparent;
-}
-.fd-who.active {
-  border-color: var(--c);
-  background: color-mix(in srgb, var(--c) 10%, transparent);
-}
-.fd-who-text {
-  display: flex;
-  flex-direction: column;
-  min-width: 0;
-  line-height: 1.2;
-}
-.fd-who-text b {
-  overflow: hidden;
-  text-overflow: ellipsis;
-  white-space: nowrap;
-}
-.fd-who-text small {
-  color: var(--muted);
-  font-variant-numeric: tabular-nums;
-}
-
 /* The score sheet: combinations on the left, the two players side by side. */
 .fd-sheet-wrap {
   width: 100%;
@@ -391,10 +344,6 @@ button.fd-slot:not(:disabled) {
   .fd-sheet th,
   .fd-sheet td {
     padding: 0.24rem 0.35rem;
-  }
-  .fd-head:not(.many) {
-    grid-template-columns: 1fr 1fr;
-    grid-template-areas: "a b" "mid mid";
   }
   .fd-sheet.cols-4 {
     font-size: 0.8rem;

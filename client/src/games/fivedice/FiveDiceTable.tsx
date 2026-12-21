@@ -18,7 +18,7 @@ import {
 import { Dices, Info } from 'lucide-react';
 import { Fragment, useEffect, useRef, useState, type ComponentType } from 'react';
 import { playSound, useOnIncrease } from '../../audio';
-import { Avatar } from '../../components/Avatar';
+import { Seats } from '../../components/Seats';
 import { RulesButton } from '../../components/RulesButton';
 import { TurnBanner } from '../../components/TurnBanner';
 import { tr } from '../../i18n';
@@ -162,23 +162,18 @@ export function FiveDiceTable({ view, players, you, onMove, Rules }: Props) {
 
   return (
     <div className="fd-table">
-      <div className={`fd-head ${n > 2 ? 'many' : ''}`}>
-        {columns.map((seat, k) => {
-          const p = players.find((x) => x.id === view.players[seat]);
-          return (
-            <div
-              key={seat}
-              className={`fd-who ${k && n === 2 ? 'right' : ''} ${seat === view.turn && !over ? 'active' : ''}`}
-              style={{ ['--c' as string]: fiveDiceColor(seat) }}
-            >
-              <Avatar id={p?.avatar} name={p?.name ?? '?'} frame={p?.frame} size={n > 2 ? 32 : 40} />
-              <span className="fd-who-text">
-                <b>{seat === mySeat ? t`Tu` : nameOf(seat)}</b>
-                <small>{t`Punteggio: ${ph({ total: totals[seat].total })}`}</small>
-              </span>
-            </div>
-          );
-        })}
+      <Seats
+        seats={columns.map((seat) => ({
+          id: view.players[seat],
+          color: fiveDiceColor(seat),
+          active: seat === view.turn && !over,
+          value: totals[seat].total,
+          valueLabel: t`Punteggio: ${ph({ total: totals[seat].total })}`,
+        }))}
+        name={(id) => nameOf(view.players.indexOf(id))}
+        you={you}
+      />
+      <div className="fd-head">
         <div className="fd-round">
           <span>
             {t`Turno`} <b>{t`${ph({ round })} / ${ph({ rounds: FIVEDICE_ROUNDS })}`}</b>
