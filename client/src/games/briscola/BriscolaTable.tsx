@@ -2,6 +2,7 @@ import { t, ph } from '@lingui/core/macro';
 import { teamOf, type BriscolaView, type BriscolaCard, type PlayerId } from '@veroplay/shared';
 import { Hand, Layers, PartyPopper, Spade } from 'lucide-react';
 import { useEffect, useState, type ReactNode } from 'react';
+import { Seats } from '../../components/Seats';
 import { BRISCOLA } from '../../components/cards/timing';
 import { useTurnGap } from '../../components/cards/useTurnGap';
 import { CardMotion } from '../../components/cards/CardMotion';
@@ -156,21 +157,21 @@ export function BriscolaTable({ view, name, you, canPlay: canMove, onPlay, handC
           : null
       }
     >
-      <div className="bc-players">
-        {view.players.map((id, i) => (
-          <span
-            key={id}
-            className={i === view.turn && current ? 'active' : ''}
-            style={{ ['--c' as string]: teamColor(i) }}
-          >
-            {who(i)}
-            {id === you && name(id) !== t`Tu` && <small>{t`(tu)`}</small>}
-            <small className="with-icon" title={t`Carte prese`}>
+      <Seats
+        seats={view.players.map((id, i) => ({
+          id,
+          color: teamColor(i),
+          active: i === view.turn && !!current,
+          value: (
+            <>
               <Layers size={13} /> {view.takenCounts[i]}
-            </small>
-          </span>
-        ))}
-      </div>
+            </>
+          ),
+          valueLabel: t`Carte prese`,
+        }))}
+        name={name}
+        you={you}
+      />
       {view.match && <MatchBar match={view.match} sides={briscolaSides(view, name, you)} />}
       <p className={`status with-icon ${view.over ? 'done' : ''}`}>{status}</p>
       {!view.over && view.points && (
