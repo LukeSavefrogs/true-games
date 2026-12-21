@@ -5,6 +5,7 @@ const trimmed = z.transform((value: unknown): unknown =>
   typeof value === 'string' ? value.trim() || undefined : undefined,
 );
 const nonNegative = z.coerce.number().check(z.minimum(0));
+const https = z.url({ protocol: /^https$/ });
 
 /**
  * Every `VITE_*` build setting, with its default. They are read when the
@@ -18,6 +19,8 @@ export const envSchema = z.object({
   VITE_TURN_REMINDER_MS: z.catch(z.pipe(trimmed, z.optional(nonNegative)), undefined),
   /** How much longer a computer's pause can be, in percent. */
   VITE_CPU_PAUSE_LONGER_PERCENT: z.catch(z.pipe(trimmed, z._default(nonNegative, 20)), 20),
+  /** Invite to the Discord server, https (unset: no Discord button). */
+  VITE_DISCORD_URL: z.catch(z.pipe(trimmed, z.optional(https)), undefined),
 });
 
 /** The build settings, checked. */

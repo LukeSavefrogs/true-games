@@ -7,6 +7,7 @@ describe('envSchema', () => {
       VITE_TURN_GAP_MS: 500,
       VITE_TURN_REMINDER_MS: undefined,
       VITE_CPU_PAUSE_LONGER_PERCENT: 20,
+      VITE_DISCORD_URL: undefined,
     });
   });
 
@@ -22,5 +23,16 @@ describe('envSchema', () => {
       expect(env.VITE_TURN_GAP_MS).toBe(500);
       expect(env.VITE_TURN_REMINDER_MS).toBeUndefined();
     }
+  });
+
+  it('reads https URLs, trimmed', () => {
+    expect(envSchema.parse({ VITE_DISCORD_URL: ' https://discord.gg/abc ' }).VITE_DISCORD_URL).toBe(
+      'https://discord.gg/abc',
+    );
+  });
+
+  it('ignores non-https URLs', () => {
+    for (const v of ['', 'http://discord.gg/abc', 'javascript:alert(1)', 'discord.gg/abc'])
+      expect(envSchema.parse({ VITE_DISCORD_URL: v }).VITE_DISCORD_URL).toBeUndefined();
   });
 });
