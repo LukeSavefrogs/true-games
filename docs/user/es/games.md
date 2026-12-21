@@ -29,7 +29,7 @@ El resultado aparece sobre la mesa. Toca la flecha para hacerlo pequeño y ver l
 
 ## Maratón
 
-Un desafío entre dos jugadores en 3 o 5 juegos distintos. Toca **Maratón** bajo el título del catálogo.
+Un desafío entre dos jugadores en 3 o 5 juegos distintos. Toca **Maratón** junto a las categorías.
 
 1. Por turnos, cada jugador elige un juego.
 2. Se juegan en orden. Gana el maratón quien gane más partidas.

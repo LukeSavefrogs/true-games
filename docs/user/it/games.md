@@ -29,7 +29,7 @@ Il risultato appare sopra il tavolo. Tocca la freccia per rimpicciolirlo e guard
 
 ## Maratona
 
-Una sfida tra due giocatori su 3 o 5 giochi diversi. Tocca **Maratona** sotto il titolo del catalogo.
+Una sfida tra due giocatori su 3 o 5 giochi diversi. Tocca **Maratona** accanto alle categorie.
 
 1. A turno, ogni giocatore sceglie un gioco.
 2. Si giocano in ordine. Vince la maratona chi vince più partite.

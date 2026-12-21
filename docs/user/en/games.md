@@ -29,7 +29,7 @@ The result shows over the table. Tap the arrow to make it smaller and look at th
 
 ## Marathon
 
-A challenge between two players over 3 or 5 different games. Tap **Marathon** under the catalogue's title.
+A challenge between two players over 3 or 5 different games. Tap **Marathon** next to the categories.
 
 1. Each player picks a game in turn.
 2. You play them in order. Whoever wins the most games wins the marathon.
