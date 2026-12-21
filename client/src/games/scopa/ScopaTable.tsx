@@ -17,6 +17,7 @@ import {
 } from '@veroplay/shared';
 import { Brush, Check, Layers, X } from 'lucide-react';
 import { useEffect, useRef, useState, type ReactNode } from 'react';
+import { Seats, useSeatsInBar } from '../../components/Seats';
 import { SCOPA } from '../../components/cards/timing';
 import { useTurnGap } from '../../components/cards/useTurnGap';
 import { useHandSummary } from '../../components/cards/match';
@@ -123,6 +124,8 @@ export function ScopaTable({ view, name, canPlay: canMove, onMove, handCover }: 
   const start = me ?? 0;
   const others = view.players.map((_, k) => (start + k) % view.players.length).filter((i) => i !== me);
   const teams = view.players.length === 4;
+  // The points are in the bar of the room, when it has space for them.
+  const inBar = useSeatsInBar(view.players.length);
 
   // Animations: cards come from the deck or from whoever plays them, captures go to the taker.
   const last = view.last;
@@ -148,17 +151,37 @@ export function ScopaTable({ view, name, canPlay: canMove, onMove, handCover }: 
       extra={motionExtra}
     >
       <div className="scopa">
+        <Seats
+          seats={view.players.map((id, i) => ({
+            id,
+            color: sideColor(scopaSide(i)),
+            active: i === turnSeat,
+            value: mode === 'best3' ? (view.match?.wins[scopaSide(i)] ?? 0) : view.scores[scopaSide(i)],
+            valueLabel: mode === 'best3' ? t`smazzate vinte` : t`Punti`,
+          }))}
+          name={(id) => name(view.players.indexOf(id))}
+          you={me === null ? null : view.players[me]}
+          onTable
+        />
         <div className="sp-scores">
           {[0, 1].map((side) => (
-            <div key={side} className="sp-score" style={{ ['--side' as string]: sideColor(side) }}>
-              <span className="sp-score-name">{sideName(view, name, side)}</span>
-              {mode === 'best3' ? (
+            <div
+              key={side}
+              className={inBar ? 'sp-score slim' : 'sp-score'}
+              style={{ ['--side' as string]: sideColor(side) }}
+            >
+              {!inBar && (
                 <>
-                  <b>{view.match?.wins[side] ?? 0}</b>
-                  <span className="muted">{t`smazzate vinte`}</span>
+                  <span className="sp-score-name">{sideName(view, name, side)}</span>
+                  {mode === 'best3' ? (
+                    <>
+                      <b>{view.match?.wins[side] ?? 0}</b>
+                      <span className="muted">{t`smazzate vinte`}</span>
+                    </>
+                  ) : (
+                    <b>{view.scores[side]}</b>
+                  )}
                 </>
-              ) : (
-                <b>{view.scores[side]}</b>
               )}
               <span className="muted">
                 {t`prese ${ph({ captures: view.captureCounts[side] })} · scope ${ph({ sweeps: view.scope[side] })}`}

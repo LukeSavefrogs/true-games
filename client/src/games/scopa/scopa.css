@@ -109,6 +109,9 @@ button.sp-card:disabled {
   font-size: 0.8rem;
   text-align: center;
 }
+.sp-score.slim {
+  padding: 0.15rem 0.5rem;
+}
 .sp-score-name {
   font-weight: 600;
   font-size: 0.85rem;
