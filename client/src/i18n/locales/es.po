@@ -6823,6 +6823,22 @@ msgstr "Arcade"
 msgid "Rapidi"
 msgstr "Rápidos"
 
+#: src/games/categories.ts
+msgid "Tutti i giochi"
+msgstr "Todos los juegos"
+
+#: src/games/categories.ts
+msgid "Carte e Dadi"
+msgstr "Cartas y Dados"
+
+#: src/games/categories.ts
+msgid "Logica"
+msgstr "Lógica"
+
+#: src/games/categories.ts
+msgid "Casual"
+msgstr "Casual"
+
 #: src/games/chess/ChessBoard.tsx
 msgid "Scacchiera"
 msgstr "Tablero de ajedrez"
@@ -12023,6 +12039,63 @@ msgstr "Te hemos enviado un nuevo enlace: mira también en la carpeta de spam."
 msgid "Invia di nuovo il link"
 msgstr "Enviar de nuevo el enlace"
 
+#: src/pages/CatalogPage.tsx
+msgid "Più recenti"
+msgstr "Más recientes"
+
+#: src/pages/CatalogPage.tsx
+msgid "Ordine alfabetico"
+msgstr "Orden alfabético"
+
+#: src/pages/CatalogPage.tsx
+msgid "Più giocati da te"
+msgstr "Más jugados por ti"
+
+#: src/pages/CatalogPage.tsx
+msgid "Più giocati da tutti"
+msgstr "Más jugados por todos"
+
+#: src/pages/CatalogPage.tsx
+#: src/pages/GamePage.tsx
+msgid "Categorie"
+msgstr "Categorías"
+
+#: src/pages/CatalogPage.tsx
+msgid "Cerca un gioco"
+msgstr "Busca un juego"
+
+#: src/pages/CatalogPage.tsx
+msgid "Nessun gioco trovato."
+msgstr "No se encontró ningún juego."
+
+#: src/pages/CatalogPage.tsx
+msgid "Mostra tutti i giochi"
+msgstr "Mostrar todos los juegos"
+
+#: src/pages/CatalogPage.tsx
+msgid "Togli {game} dai preferiti"
+msgstr "Quitar {game} de favoritos"
+
+#: src/pages/CatalogPage.tsx
+msgid "Aggiungi {game} ai preferiti"
+msgstr "Añadir {game} a favoritos"
+
+#: src/pages/CatalogPage.tsx
+msgid "Togli dai preferiti"
+msgstr "Quitar de favoritos"
+
+#: src/pages/CatalogPage.tsx
+msgid "Aggiungi ai preferiti"
+msgstr "Añadir a favoritos"
+
+#: src/pages/CatalogPage.tsx
+msgid "Prossimamente"
+msgstr "Próximamente"
+
+#: src/pages/CatalogPage.tsx
+msgid "Altri giochi in arrivo"
+msgstr "Más juegos en camino"
+
 #: src/pages/ChangelogPage.tsx
 msgid "Cosa è cambiato nel sito, dalle modifiche più recenti."
 msgstr "Qué ha cambiado en el sitio, empezando por lo más reciente."
@@ -12130,10 +12203,6 @@ msgid "Questo gioco non esiste, o il link è sbagliato."
 msgstr "Este juego no existe o el enlace está mal."
 
 #: src/pages/GamePage.tsx
-msgid "Categorie"
-msgstr "Categorías"
-
-#: src/pages/GamePage.tsx
 msgid "Gioca da solo"
 msgstr "Jugar solo"
 
@@ -12163,60 +12232,8 @@ msgid "Guarda"
 msgstr "Mirar"
 
 #: src/pages/Home.tsx
-msgid "Più recenti"
-msgstr "Más recientes"
-
-#: src/pages/Home.tsx
-msgid "Ordine alfabetico"
-msgstr "Orden alfabético"
-
-#: src/pages/Home.tsx
-msgid "Più giocati da te"
-msgstr "Más jugados por ti"
-
-#: src/pages/Home.tsx
-msgid "Più giocati da tutti"
-msgstr "Más jugados por todos"
-
-#: src/pages/Home.tsx
-msgid "A cosa giochiamo?"
-msgstr "¿A qué jugamos?"
-
-#: src/pages/Home.tsx
-msgid "Cerca un gioco"
-msgstr "Busca un juego"
-
-#: src/pages/Home.tsx
-msgid "Nessun gioco trovato."
-msgstr "No se encontró ningún juego."
-
-#: src/pages/Home.tsx
-msgid "Mostra tutti i giochi"
-msgstr "Mostrar todos los juegos"
-
-#: src/pages/Home.tsx
-msgid "Togli {game} dai preferiti"
-msgstr "Quitar {game} de favoritos"
-
-#: src/pages/Home.tsx
-msgid "Aggiungi {game} ai preferiti"
-msgstr "Añadir {game} a favoritos"
-
-#: src/pages/Home.tsx
-msgid "Togli dai preferiti"
-msgstr "Quitar de favoritos"
-
-#: src/pages/Home.tsx
-msgid "Aggiungi ai preferiti"
-msgstr "Añadir a favoritos"
-
-#: src/pages/Home.tsx
-msgid "Prossimamente"
-msgstr "Próximamente"
-
-#: src/pages/Home.tsx
-msgid "Altri giochi in arrivo"
-msgstr "Más juegos en camino"
+msgid "A cosa vuoi giocare?"
+msgstr "¿A qué quieres jugar?"
 
 #: src/pages/LeaderboardPage.tsx
 msgid "Globale"

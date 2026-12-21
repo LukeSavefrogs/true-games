@@ -12,6 +12,7 @@ import { useLang } from './i18n';
 import { leaveIdleRoom } from './net/activeGame';
 import { socket } from './net/socket';
 import { AccountPage } from './pages/AccountPage';
+import { CatalogPage } from './pages/CatalogPage';
 import { FriendsPage } from './pages/FriendsPage';
 import { GamePage } from './pages/GamePage';
 import { Home } from './pages/Home';
@@ -69,6 +70,7 @@ export function App() {
             <Routes>
               <Route path="/" element={<WelcomePage />} />
               <Route path="/games" element={<Home />} />
+              <Route path="/games/:section" element={<CatalogPage />} />
               <Route path="/leaderboard" element={<LeaderboardPage />} />
               <Route path="/account" element={<AccountPage />} />
               <Route path="/reset-password" element={<ResetPasswordPage />} />

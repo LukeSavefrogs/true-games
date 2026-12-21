@@ -625,6 +625,19 @@ h2,
   transform: translateY(-3px);
   border-color: var(--accent);
 }
+/* The six sections of the catalog: always full rows. */
+.game-grid.sections {
+  grid-template-columns: repeat(2, 1fr);
+}
+@media (min-width: 700px) {
+  .game-grid.sections {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
+.sections .game-card {
+  padding-bottom: 0.9rem;
+  text-align: center;
+}
 /* Watercolor illustration across the top of the card, and above the title of the game page. */
 .game-art {
   display: block;
