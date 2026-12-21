@@ -21,6 +21,8 @@ interface Props {
   /** Starts a new game against the same players; without it, `rematch` is shown instead. */
   onRematch?: () => void;
   rematchDisabled?: boolean;
+  /** Replaces "Rivincita" on its button. */
+  rematchLabel?: string;
   /** Online: you asked for the rematch and wait for the others (pressing again takes it back). */
   rematchAsked?: boolean;
   /** Online: how many asked for the rematch, e.g. "1/2", also on the minimized result. */
@@ -39,6 +41,7 @@ export function EndScreen({
   children,
   onRematch,
   rematchDisabled,
+  rematchLabel,
   rematchAsked,
   rematchCount,
   rematch,
@@ -107,7 +110,7 @@ export function EndScreen({
             aria-pressed={rematchAsked}
             title={rematchAsked ? t`Tocca di nuovo per annullare` : undefined}
           >
-            {rematchAsked ? <Check size={18} /> : <RotateCcw size={18} />} {t`Rivincita`}
+            {rematchAsked ? <Check size={18} /> : <RotateCcw size={18} />} {rematchLabel ?? t`Rivincita`}
             {rematchCount && <span className="rematch-count">{rematchCount}</span>}
           </button>
         ) : (

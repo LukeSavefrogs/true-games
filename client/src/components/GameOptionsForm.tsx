@@ -7,11 +7,13 @@ interface Props {
   values: GameOptions;
   /** If missing, the variants are read-only (for non-hosts). */
   onChange?: (next: GameOptions) => void;
+  /** Players in the room: some variants depend on them. */
+  players?: number;
 }
 
 /** Game rule variants: on/off toggles, or a list for those with choices. */
-export function GameOptionsForm({ defs, values, onChange }: Props) {
-  const shown = defs.filter((o) => o.shownIf?.(values) ?? true);
+export function GameOptionsForm({ defs, values, onChange, players }: Props) {
+  const shown = defs.filter((o) => o.shownIf?.(values, players) ?? true);
   if (shown.length === 0) return null;
   return (
     <fieldset className="game-options">

@@ -191,8 +191,9 @@ interface BaseGameUi {
    * history isn't there (shallow clone, uncommitted game).
    */
   addedAt: string;
+  /** Empty for a game played only in online rooms (no `Local` then). */
   localModes: LocalMode[];
-  Local: ComponentType<{ mode: LocalMode }>;
+  Local?: ComponentType<{ mode: LocalMode }>;
   /** Illustrated rules (goal, how to play, how to win), shown before and during the game. */
   Rules: ComponentType;
 }
