@@ -15,6 +15,7 @@ Il formato si basa su [Keep a Changelog](https://keepachangelog.com/it-IT/1.1.0/
 - **Board Rent**: con **Proponi patta** la partita finisce senza vincitori se tutti gli altri accettano.
 - **Board Rent**: **Togli ipoteche** toglie più ipoteche insieme, mostrando il totale prima di confermare.
 - **Board Rent**: all'asta, **Rilancia…** ti fa scrivere la tua offerta, e il tempo si ferma mentre la scrivi.
+- **Discord**: un pulsante nella barra in alto porta al server Discord del sito.
 
 ### Modificato
 

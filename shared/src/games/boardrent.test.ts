@@ -840,7 +840,7 @@ describe('quick game options', () => {
       x.phase = 'roll';
       x.pos[1] = 39;
     });
-    s = boardRentRoll(s, [1, 2]);
+    s = boardRentRoll(s, [1, 3]); // to their own street: no card, which could send them to prison
     expect(s.rentTimes).toBe(2);
     expect(boardRentDue(s, 3)).toBe(8);
   });
