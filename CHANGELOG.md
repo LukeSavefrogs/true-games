@@ -20,7 +20,7 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 
 ### Changed
 
-- **Game catalogue**: it now opens on six cards, **All games**, **Board**, **Cards and Dice**, **Arcade**, **Casual** and **Logic**. Choose one to see its games.
+- **Game catalogue**: it now opens on six cards, **All games**, **Board**, **Cards and Dice**, **Arcade**, **Casual** and **Logic**. Choose one to see its games. The **Filters** also have a new **Party** category.
 - **Board Rent**: a rent you pay or collect shows in a short banner over the board, without stopping the game, and the list of what happened is folded away under **What happened**.
 - **Board Rent**: cards and payments show over the board without blocking it, and close by themselves after a few seconds or with a tap.
 
