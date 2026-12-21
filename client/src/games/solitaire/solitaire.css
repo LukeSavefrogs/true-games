@@ -9,64 +9,6 @@
   width: 100%;
 }
 
-/* Race */
-.sol-race {
-  display: grid;
-  gap: 0.35rem;
-  width: min(100%, 520px);
-}
-.sol-racer {
-  display: grid;
-  grid-template-columns: minmax(5rem, 9rem) 1fr auto;
-  align-items: center;
-  gap: 0.6rem;
-  padding: 0.3rem 0.7rem;
-  border-radius: 999px;
-  background: var(--card);
-  border: 2px solid transparent;
-  font-size: 0.9rem;
-}
-.sol-racer.you {
-  border-color: color-mix(in srgb, var(--accent) 45%, transparent);
-}
-.sol-racer.won {
-  border-color: var(--gold);
-}
-.sol-racer-name {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.25rem;
-  overflow: hidden;
-  text-overflow: ellipsis;
-  white-space: nowrap;
-  font-weight: 600;
-}
-.sol-racer-name svg {
-  color: var(--muted);
-  flex: none;
-}
-.sol-bar {
-  position: relative;
-  height: 0.55rem;
-  border-radius: 999px;
-  background: var(--bg-2);
-  overflow: hidden;
-}
-.sol-bar > span {
-  position: absolute;
-  inset: 0 auto 0 0;
-  border-radius: inherit;
-  background: var(--wash);
-  transition: width 0.4s ease;
-}
-.sol-racer-stats {
-  color: var(--muted);
-  font-variant-numeric: tabular-nums;
-  white-space: nowrap;
-}
-.sol-racer-stats b {
-  color: var(--text);
-}
 .sol-status {
   margin: 0;
 }

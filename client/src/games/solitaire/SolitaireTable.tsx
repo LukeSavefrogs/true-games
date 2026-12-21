@@ -20,6 +20,7 @@ import {
   type ReactNode,
 } from 'react';
 import { playSound } from '../../audio';
+import { Seats } from '../../components/Seats';
 import { TimerChip, useCountdown } from '../../components/TimerChip';
 import { CardBack, CardFace, SUITS } from './SolitaireCard';
 import './solitaire.css';
@@ -83,40 +84,29 @@ export function SolitaireTable({ view, name, tagYou = false, disabled, onMove, t
   const other = 1 - me;
   // Alone (single-player mode) there's no race, only your progress.
   const racers = view.progress.length > 1 ? [me, other] : [me];
-  const label = (i: number) => {
-    const id = view.players[i];
-    return tagYou && i === view.me ? t`${ph({ name: name(id) })} (tu)` : name(id);
-  };
   return (
     <div className="sol-area">
-      <div className="sol-race" aria-label={t`Avanzamento`}>
-        {racers.map((i) => {
+      <Seats
+        seats={racers.map((i) => {
           const p = view.progress[i];
-          return (
-            <div
-              key={i}
-              className={`sol-racer ${i === me && view.me >= 0 ? 'you' : ''} ${view.winners?.includes(i) ? 'won' : ''}`}
-            >
-              <span className="sol-racer-name">
-                {label(i)}
+          return {
+            id: view.players[i],
+            color: i === 0 ? 'var(--x)' : 'var(--o)',
+            won: view.winners?.includes(i),
+            value: (
+              <>
                 {p.stuck && <Flag size={14} aria-label={t`Senza mosse`} />}
-              </span>
-              <span
-                className="sol-bar"
-                role="progressbar"
-                aria-valuemin={0}
-                aria-valuemax={SOL_CARDS}
-                aria-valuenow={p.foundations}
-              >
-                <span style={{ width: `${(p.foundations / SOL_CARDS) * 100}%` }} />
-              </span>
-              <span className="sol-racer-stats">
-                <b>{p.foundations}</b>/{SOL_CARDS} · {plural(p.score, { one: '# punto', other: '# punti' })}
-              </span>
-            </div>
-          );
+                {p.foundations}/{SOL_CARDS}
+              </>
+            ),
+            valueLabel: t`Avanzamento`,
+            tag: <span className="muted">{plural(p.score, { one: '# punto', other: '# punti' })}</span>,
+            progress: p.foundations / SOL_CARDS,
+          };
         })}
-      </div>
+        name={name}
+        you={tagYou ? view.players[view.me] : null}
+      />
       {extra}
       <p className="status with-icon sol-status">
         {view.draw === 1 ? t`Pescata: 1 carta` : t`Pescata: 3 carte`}
