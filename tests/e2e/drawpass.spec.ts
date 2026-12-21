@@ -58,6 +58,9 @@ test('online room: two players play DrawPass to the final albums', async ({ brow
   const given = await sentence(anna).innerText();
   expect(await sentence(bruno).innerText()).not.toBe(given);
   await expect(bruno.getByText(given)).toHaveCount(0);
+  // On a low computer screen the tools stay beside the sheet: no scrolling to send.
+  await expect(bruno.getByRole('button', { name: 'Invia' })).toBeInViewport({ ratio: 1 });
+  await expect(anna.getByRole('button', { name: "Annulla l'ultimo tratto" })).toBeDisabled();
   // Undo, clear and a reload halfway through the drawing.
   await drawLine(anna, 0.2, 0.8);
   await anna.getByRole('button', { name: 'Azzurro' }).click();
@@ -146,6 +149,12 @@ test('online room: two players play DrawPass to the final albums', async ({ brow
     await anna.getByRole('button', { name: 'Successivo' }).click();
     await expect(bruno.getByText(`${((i + 2) % 6) + 1}/6`)).toBeVisible();
   }
+  // A phone on its side: the longest guess stays inside its square, and the square on the screen.
+  await tv.setViewportSize({ width: 740, height: 360 });
+  await expect(sentence(tv)).toContainText('Parole molto lunghe');
+  await expect(sentence(tv)).toBeInViewport({ ratio: 1 });
+  expect(await sentence(tv).evaluate((e) => e.scrollHeight - e.clientHeight)).toBeLessThanOrEqual(0);
+  await tv.setViewportSize({ width: 1280, height: 720 });
   await anna.getByRole('button', { name: 'Fine' }).click();
 
   // The end: no winner, every album to look at, and a new game together.
@@ -164,6 +173,8 @@ test('online room: two players play DrawPass to the final albums', async ({ brow
       }),
     )
     .toBeLessThan(5);
+  // It turns to the next album by itself.
+  await expect(tv.locator('.dp-tabs [aria-pressed="true"]')).toHaveText('Bruno', { timeout: 20_000 });
   for (const page of [anna, bruno]) {
     await page.getByRole('button', { name: 'Nuova partita' }).click();
   }
