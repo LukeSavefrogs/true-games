@@ -42,7 +42,7 @@ test('registration sends a welcome email whose link confirms the address', async
 test('favorites of an account follow it to another device', async ({ page, browser }) => {
   const dario = unique('dario');
   await register(page, dario, `${dario}@example.com`, 'password-dario');
-  await open(page, '/games');
+  await open(page, '/games/all');
   await page.getByRole('button', { name: 'Aggiungi Tris ai preferiti' }).click();
   await expect(page.getByRole('button', { name: 'Togli Tris dai preferiti' })).toBeVisible();
 
@@ -51,7 +51,7 @@ test('favorites of an account follow it to another device', async ({ page, brows
   await expect(page.getByRole('button', { name: 'Togli Tris dai preferiti' })).toBeVisible();
   const other = await (await browser.newContext()).newPage();
   await login(other, dario, 'password-dario');
-  await open(other, '/games');
+  await open(other, '/games/all');
   await expect(other.getByRole('button', { name: 'Togli Tris dai preferiti' })).toBeVisible();
 });
 
