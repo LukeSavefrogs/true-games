@@ -8,6 +8,10 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 
 ## [Unreleased]
 
+### Fixed
+
+- **Rooms**: on a computer, the row with the players is now in line with the rest of the page.
+
 ## [0.13.0] - 2026-12-21
 
 ### Added
