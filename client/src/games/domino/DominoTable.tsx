@@ -19,7 +19,7 @@ import {
 import { Layers } from 'lucide-react';
 import { useEffect, useLayoutEffect, useRef, useState } from 'react';
 import { playSound, useOnIncrease } from '../../audio';
-import { Seats, useSeatsInBar } from '../../components/Seats';
+import { SeatLabel, Seats } from '../../components/Seats';
 import { useTurnGap } from '../../components/cards/useTurnGap';
 import { useEndDetails } from '../../components/endDetails';
 import { TimerChip, useCountdown } from '../../components/TimerChip';
@@ -154,10 +154,7 @@ export function DominoTable({ view, name, canPlay: canMove, onMove, clock = 0 }:
   const lastKey = view.last?.kind === 'play' && view.last.tile ? tileKey(view.last.tile) : null;
 
   const others = view.players.map((_, k) => ((me ?? 0) + k) % view.players.length).filter((i) => i !== me);
-  const sides = Array.from({ length: dominoSideCount(view) }, (_, i) => i);
   const target = dominoTarget(view.options);
-  // The points are in the bar of the room, when it has space for them.
-  const inBar = useSeatsInBar(view.players.length);
 
   return (
     <div className="domino">
@@ -171,16 +168,8 @@ export function DominoTable({ view, name, canPlay: canMove, onMove, clock = 0 }:
         }))}
         name={(id) => name(view.players.indexOf(id))}
         you={me === null ? null : view.players[me]}
-        onTable
       />
-      <div className="dm-scores" style={{ ['--sides' as string]: sides.length }}>
-        {!inBar &&
-          sides.map((side) => (
-            <div key={side} className="dm-score" style={{ ['--side' as string]: sideColor(side) }}>
-              <span className="dm-score-name">{sideName(view, name, side)}</span>
-              <b>{view.scores[side]}</b>
-            </div>
-          ))}
+      <div className="dm-scores">
         <span className="dm-round muted">
           {target === null ? t`Mano secca` : t`Mano ${ph({ round: view.round })} · si gioca a ${ph({ target })}`}
           {view.pairs && <> · {t`a coppie`}</>}
@@ -199,7 +188,7 @@ export function DominoTable({ view, name, canPlay: canMove, onMove, clock = 0 }:
             className={`dm-seat ${seat === turnSeat ? 'active' : ''}`}
             style={{ ['--side' as string]: sideColor(dominoSide(view, seat)) }}
           >
-            <span className="dm-seat-name">{name(seat)}</span>
+            <SeatLabel id={view.players[seat]} name={name(seat)} color={sideColor(dominoSide(view, seat))} />
             {view.pairs && me !== null && dominoSide(view, me) === dominoSide(view, seat) && (
               <span className="dm-partner muted">{t`compagno`}</span>
             )}
@@ -392,7 +381,6 @@ export function SummaryDialog({
 }) {
   const s = view.summary!;
   const done = view.winners !== null;
-  const sides = Array.from({ length: dominoSideCount(view) }, (_, i) => i);
   let headline: string;
   if (s.kind === 'domino') headline = t`Domino! ${ph({ name: name(s.seat!) })} ha finito le tessere.`;
   else
@@ -408,7 +396,7 @@ export function SummaryDialog({
         <ul className="dm-left-hands">
           {s.hands.map((h, seat) => (
             <li key={seat} style={{ ['--side' as string]: sideColor(dominoSide(view, seat)) }}>
-              <span className="dm-seat-name">{name(seat)}</span>
+              <SeatLabel id={view.players[seat]} name={name(seat)} color={sideColor(dominoSide(view, seat))} />
               <span className="dm-mini">
                 {h.map((tile) => (
                   <TileSvg key={tileKey(tile)} tile={tile} />
@@ -421,7 +409,7 @@ export function SummaryDialog({
         </ul>
         <table>
           <tbody>
-            {sides.map((side) => (
+            {Array.from({ length: dominoSideCount(view) }, (_, side) => side).map((side) => (
               <tr key={side} className={s.side === side ? 'dm-won' : ''}>
                 <th scope="row" style={{ color: sideColor(side) }}>
                   {sideName(view, name, side)}

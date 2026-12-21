@@ -114,13 +114,6 @@
   font-weight: 600;
   color: var(--muted);
 }
-.rm-seat-name::before {
-  content: "";
-  width: 0.65rem;
-  height: 0.65rem;
-  border-radius: 50%;
-  background: var(--c);
-}
 .rm-seat.active .rm-seat-name {
   color: var(--text);
 }

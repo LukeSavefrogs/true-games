@@ -109,18 +109,6 @@ button.sp-card:disabled {
   font-size: 0.8rem;
   text-align: center;
 }
-.sp-score.slim {
-  padding: 0.15rem 0.5rem;
-}
-.sp-score-name {
-  font-weight: 600;
-  font-size: 0.85rem;
-}
-.sp-score b {
-  font-size: 1.6rem;
-  color: var(--side);
-  line-height: 1.1;
-}
 .sp-round {
   grid-column: 1 / -1;
   text-align: center;
@@ -137,12 +125,6 @@ button.sp-card:disabled {
   flex: 0 1 auto;
   min-width: 0;
   padding: 0.35rem 0.5rem;
-}
-.sp-seats .sp-seat-name {
-  max-width: 100%;
-  overflow: hidden;
-  text-overflow: ellipsis;
-  white-space: nowrap;
 }
 .sp-partner {
   font-size: 0.72rem;

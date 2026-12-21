@@ -53,34 +53,7 @@
 /* Scores */
 .dm-scores {
   display: grid;
-  grid-template-columns: repeat(var(--sides), 1fr);
   gap: 0.5rem;
-}
-.dm-score {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  padding: 0.35rem 0.4rem;
-  border-radius: 12px;
-  min-width: 0;
-  background: var(--card);
-  border: 1px solid var(--line);
-  border-top: 4px solid var(--side);
-  font-size: 0.8rem;
-  text-align: center;
-}
-.dm-score-name {
-  font-weight: 600;
-  font-size: 0.82rem;
-  max-width: 100%;
-  overflow: hidden;
-  text-overflow: ellipsis;
-  white-space: nowrap;
-}
-.dm-score b {
-  font-size: 1.5rem;
-  color: var(--side);
-  line-height: 1.1;
 }
 .dm-round {
   grid-column: 1 / -1;

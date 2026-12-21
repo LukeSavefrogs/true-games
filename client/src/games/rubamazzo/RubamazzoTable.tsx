@@ -10,7 +10,7 @@ import {
 } from '@veroplay/shared';
 import { HandGrab, Layers, PartyPopper } from 'lucide-react';
 import { useEffect, useLayoutEffect, useRef, useState, type ReactNode } from 'react';
-import { Seats } from '../../components/Seats';
+import { SeatLabel, Seats } from '../../components/Seats';
 import { useTurnGap } from '../../components/cards/useTurnGap';
 import { CardMotion } from '../../components/cards/CardMotion';
 import { TurnBanner } from '../../components/TurnBanner';
@@ -227,7 +227,7 @@ export function RubamazzoTable({
         style={{ ['--c' as string]: seatColor(i) }}
       >
         <div className="rm-seat-name" data-spot={mine ? undefined : `seat-${i}`}>
-          {who(i)}
+          <SeatLabel id={view.players[i]} name={who(i)} color={seatColor(i)} />
           {!mine && (
             <span className="rm-hand-count" title={t`Carte in mano`}>
               {Array.from({ length: view.handCounts[i] }, (_, k) => (
