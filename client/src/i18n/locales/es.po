@@ -4290,6 +4290,7 @@ msgstr "Has creado la ficha {G2048_GOAL}: ¡has ganado! Puedes seguir jugando pa
 #: src/games/fifteen/LocalFifteen.tsx
 #: src/games/solitaire/SolitaireSolo.tsx
 #: src/games/sudoku/SudokuLocal.tsx
+#: src/pages/RoomPage.tsx
 msgid "Nuova partita"
 msgstr "Nueva partida"
 
@@ -12227,6 +12228,10 @@ msgid "Le partite online assegnano punti in base alla durata: vittoria da {winMi
 msgstr "Las partidas en línea dan puntos según su duración: victoria de {winMin} a {winMax}, empate de {drawMin} a {drawMax}, derrota hasta {lossMax}."
 
 #: src/pages/GamePage.tsx
+msgid "Qui non c'è un vincitore: tutti ricevono da {drawMin} a {drawMax} punti, in base alla durata."
+msgstr "Aquí no hay ganador: todos reciben de {drawMin} a {drawMax} puntos, según la duración."
+
+#: src/pages/GamePage.tsx
 msgid "Guarda la partita su questo schermo, senza giocare"
 msgstr "Mira la partida en esta pantalla, sin jugar"
 
@@ -12415,6 +12420,11 @@ msgstr "{0, plural, one {{goneNames} ha salido de la sala: ya no es posible la r
 #: src/pages/RoomPage.tsx
 msgid "Non ci sono più abbastanza giocatori per la rivincita."
 msgstr "Ya no hay suficientes jugadores para la revancha."
+
+#: src/pages/RoomPage.tsx
+#: src/pages/WatchPage.tsx
+msgid "Partita finita!"
+msgstr "¡Partida terminada!"
 
 #: src/pages/RoomPage.tsx
 msgid "Apri lo schermo spettatore"
