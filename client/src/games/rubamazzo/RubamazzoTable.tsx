@@ -8,8 +8,9 @@ import {
   type RubamazzoMove,
   type RubamazzoView,
 } from '@veroplay/shared';
-import { HandGrab, PartyPopper } from 'lucide-react';
+import { HandGrab, Layers, PartyPopper } from 'lucide-react';
 import { useEffect, useLayoutEffect, useRef, useState, type ReactNode } from 'react';
+import { Seats } from '../../components/Seats';
 import { useTurnGap } from '../../components/cards/useTurnGap';
 import { CardMotion } from '../../components/cards/CardMotion';
 import { TurnBanner } from '../../components/TurnBanner';
@@ -278,6 +279,22 @@ export function RubamazzoTable({
 
   return (
     <CardMotion trigger={view.moves} reset={viewer} from={motionFrom} to={motionTo}>
+      <Seats
+        seats={view.players.map((id, i) => ({
+          id,
+          color: seatColor(i),
+          active: i === view.turn && !view.finished,
+          value: (
+            <>
+              <Layers size={13} /> {view.piles[i].count}
+            </>
+          ),
+          valueLabel: plural(view.piles[i].count, { one: `Mazzetto: # carta`, other: `Mazzetto: # carte` }),
+        }))}
+        name={name}
+        you={you}
+        onTable
+      />
       <div className="rm-seats">{others.filter((i) => i !== viewer).map((i) => seat(i))}</div>
       {view.match && <MatchBar match={view.match} sides={rubamazzoSides(view, name, you)} />}
       <p className={`status with-icon ${view.finished ? 'done' : ''}`}>{status}</p>

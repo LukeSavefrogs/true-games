@@ -1,8 +1,11 @@
-.rm-area {
+.rm-area,
+.game-bar {
   --rm-0: light-dark(#e0646a, #ff9a9e);
   --rm-1: light-dark(#4f84d4, #94bcff);
   --rm-2: light-dark(#3a9e68, #86ddaa);
   --rm-3: light-dark(#c9931c, #f5d06b);
+}
+.rm-area {
   /* Cards stay light even in dark theme, like real ones. */
   --rm-face: light-dark(#fffdf6, #f1ecdf);
   --rm-w: clamp(44px, 13vw, 64px);
