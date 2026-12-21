@@ -12,6 +12,8 @@ Più dura la partita, più punti:
 | Pareggio | 1 | 25 |
 | Sconfitta | 0 | 10 |
 
+Nei giochi senza un vincitore, come Segreti di carta, tutti ricevono i punti di un pareggio.
+
 Se nessuno muove per 2 minuti, il tempo smette di contare fino alla mossa successiva.
 
 ## Livelli, titoli e cornici

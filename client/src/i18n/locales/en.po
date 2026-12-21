@@ -724,6 +724,7 @@ msgstr "Watercolor"
 #: ../shared/src/games/rubamazzo.ts
 #: ../shared/src/games/scartino.ts
 #: ../shared/src/games/scopa.ts
+#: ../shared/src/games/segreti.ts
 #: ../shared/src/games/solitaire.ts
 #: ../shared/src/games/sudoku.ts
 #: ../shared/src/games/tris.ts
@@ -738,6 +739,7 @@ msgstr "The game is over"
 #: ../shared/src/games/hangman.ts
 #: ../shared/src/games/mole.ts
 #: ../shared/src/games/rps.ts
+#: ../shared/src/games/segreti.ts
 #: ../shared/src/games/solitaire.ts
 #: ../shared/src/games/sudoku.ts
 msgid "Non sei in questa partita"
@@ -766,6 +768,7 @@ msgstr "You're not in this game"
 #: ../shared/src/games/rubamazzo.ts
 #: ../shared/src/games/scartino.ts
 #: ../shared/src/games/scopa.ts
+#: ../shared/src/games/segreti.ts
 #: ../shared/src/games/solitaire.ts
 #: ../shared/src/games/sudoku.ts
 #: ../shared/src/games/tris.ts
@@ -1997,16 +2000,19 @@ msgstr "Language of the words"
 
 #. js-lingui-explicit-id
 #: ../shared/src/games/hangman.ts
+#: ../shared/src/games/segreti.ts
 msgid "Italiano"
 msgstr "Italian"
 
 #. js-lingui-explicit-id
 #: ../shared/src/games/hangman.ts
+#: ../shared/src/games/segreti.ts
 msgid "Inglese"
 msgstr "English"
 
 #. js-lingui-explicit-id
 #: ../shared/src/games/hangman.ts
+#: ../shared/src/games/segreti.ts
 msgid "Spagnolo"
 msgstr "Spanish"
 
@@ -2691,6 +2697,66 @@ msgid "Devi prendere la carta di pari valore"
 msgstr "You must take the card of equal value"
 
 #. js-lingui-explicit-id
+#: ../shared/src/games/segreti.ts
+msgid "Round"
+msgstr "Rounds"
+
+#. js-lingui-explicit-id
+#: ../shared/src/games/segreti.ts
+msgid "In ogni round ognuno inizia un foglio nuovo."
+msgstr "Each round, everyone starts a new sheet."
+
+#. js-lingui-explicit-id
+#: ../shared/src/games/segreti.ts
+msgid "1 round"
+msgstr "1 round"
+
+#. js-lingui-explicit-id
+#: ../shared/src/games/segreti.ts
+msgid "2 round"
+msgstr "2 rounds"
+
+#. js-lingui-explicit-id
+#: ../shared/src/games/segreti.ts
+msgid "3 round"
+msgstr "3 rounds"
+
+#. js-lingui-explicit-id
+#: ../shared/src/games/segreti.ts
+msgid "Lingua delle risposte automatiche"
+msgstr "Language of the automatic answers"
+
+#. js-lingui-explicit-id
+#: ../shared/src/games/segreti.ts
+msgid "Il gioco risponde da solo per chi finisce il tempo."
+msgstr "The game answers for whoever runs out of time."
+
+#. js-lingui-explicit-id
+#: ../shared/src/games/segreti.ts
+msgid "Solo l'host può mostrare i nomi"
+msgstr "Only the host can show the names"
+
+#. js-lingui-explicit-id
+#: ../shared/src/games/segreti.ts
+msgid "Solo l'host può aprire i foglietti"
+msgstr "Only the host can unfold the sheets"
+
+#. js-lingui-explicit-id
+#: ../shared/src/games/segreti.ts
+msgid "Il tempo per questa domanda è finito"
+msgstr "Time's up for this question"
+
+#. js-lingui-explicit-id
+#: ../shared/src/games/segreti.ts
+msgid "Hai già inviato"
+msgstr "You've already sent it"
+
+#. js-lingui-explicit-id
+#: ../shared/src/games/segreti.ts
+msgid "Scrivi qualcosa prima di inviare"
+msgstr "Write something before sending"
+
+#. js-lingui-explicit-id
 #: ../shared/src/games/solitaire.ts
 msgid "Pescata dal mazzo"
 msgstr "Drawing from the deck"
@@ -3182,6 +3248,10 @@ msgid "Mostra il risultato"
 msgstr "Show the result"
 
 #: src/components/EndScreen.tsx
+msgid "Hanno chiesto una nuova partita"
+msgstr "Asked for a new game"
+
+#: src/components/EndScreen.tsx
 msgid "Hanno chiesto la rivincita"
 msgstr "Asked for a rematch"
 
@@ -3641,14 +3711,38 @@ msgstr "Mute others' reactions"
 msgid "Hai chiesto la rivincita: quando la chiedono tutti, si torna alla stanza per scegliere le regole. Tocca di nuovo per annullare."
 msgstr "You asked for a rematch: once everyone asks, you go back to the room to choose the rules. Tap again to cancel."
 
+#: src/components/RematchStatus.tsx
+msgid "Hai chiesto una nuova partita: quando la chiedono tutti, si torna alla stanza per scegliere le regole. Tocca di nuovo per annullare."
+msgstr "You asked for a new game: once everyone asks, you go back to the room to choose the rules. Tap again to cancel."
+
 #. placeholder {0}: others.length
 #: src/components/RematchStatus.tsx
 msgid "{0, plural, one {{names} vuole la rivincita!} other {{names} vogliono la rivincita!}}"
 msgstr "{0, plural, one {{names} wants a rematch!} other {{names} want a rematch!}}"
 
+#. placeholder {0}: others.length
+#: src/components/RematchStatus.tsx
+msgid "{0, plural, one {{names} vuole una nuova partita!} other {{names} vogliono una nuova partita!}}"
+msgstr "{0, plural, one {{names} wants a new game!} other {{names} want a new game!}}"
+
 #: src/components/RematchStatus.tsx
 msgid "Quando tutti chiedono la rivincita, si torna alla stanza per scegliere le regole."
 msgstr "Once everyone asks for a rematch, you go back to the room to choose the rules."
+
+#: src/components/RematchStatus.tsx
+msgid "Quando tutti chiedono una nuova partita, si torna alla stanza per scegliere le regole."
+msgstr "Once everyone asks for a new game, you go back to the room to choose the rules."
+
+#: src/components/RematchStatus.tsx
+#: src/games/2048/Local2048.tsx
+#: src/games/blockpuzzle/BlockPuzzleLocal.tsx
+#: src/games/blocks/BlocksLocal.tsx
+#: src/games/fifteen/LocalFifteen.tsx
+#: src/games/solitaire/SolitaireSolo.tsx
+#: src/games/sudoku/SudokuLocal.tsx
+#: src/pages/RoomPage.tsx
+msgid "Nuova partita"
+msgstr "New game"
 
 #: src/components/RematchStatus.tsx
 #: src/games/airhockey/AirHockeyLocal.tsx
@@ -3691,6 +3785,10 @@ msgstr "You"
 #: src/components/RematchStatus.tsx
 msgid "Ha chiesto la rivincita"
 msgstr "Asked for a rematch"
+
+#: src/components/RematchStatus.tsx
+msgid "Ha chiesto una nuova partita"
+msgstr "Asked for a new game"
 
 #: src/components/RematchStatus.tsx
 msgid "Non ha ancora risposto"
@@ -4288,16 +4386,6 @@ msgstr "You made the {G2048_GOAL} tile: you win! You can keep playing to beat yo
 #: src/games/blockpuzzle/BlockPuzzleLocal.tsx
 #: src/games/blocks/BlocksLocal.tsx
 #: src/games/fifteen/LocalFifteen.tsx
-#: src/games/solitaire/SolitaireSolo.tsx
-#: src/games/sudoku/SudokuLocal.tsx
-#: src/pages/RoomPage.tsx
-msgid "Nuova partita"
-msgstr "New game"
-
-#: src/games/2048/Local2048.tsx
-#: src/games/blockpuzzle/BlockPuzzleLocal.tsx
-#: src/games/blocks/BlocksLocal.tsx
-#: src/games/fifteen/LocalFifteen.tsx
 #: src/games/mole/LocalMole.tsx
 #: src/games/snake/SnakeLocal.tsx
 #: src/games/solitaire/SolitaireSolo.tsx
@@ -4707,6 +4795,7 @@ msgstr "Online, winning earns leaderboard points; games against the computer are
 #: src/games/memory/MemoryTable.tsx
 #: src/games/mole/MoleOnline.tsx
 #: src/games/rps/RpsTable.tsx
+#: src/games/segreti/SegretiOnline.tsx
 #: src/games/solitaire/SolitaireTable.tsx
 #: src/games/sudoku/SudokuOnline.tsx
 msgid "{name} (tu)"
@@ -5715,6 +5804,7 @@ msgid "Lancia i dadi"
 msgstr "Roll the dice"
 
 #: src/games/boardrent/BoardRentTable.tsx
+#: src/games/segreti/SegretiOnline.tsx
 #: src/games/solitaire/SolitaireTable.tsx
 msgid "Tempo rimasto"
 msgstr "Time left"
@@ -9184,6 +9274,18 @@ msgstr "Dominoes"
 msgid "Attacca le tessere con lo stesso numero e resta senza per primo."
 msgstr "Match the numbers on the tiles and be the first to run out."
 
+#: src/games/index.ts
+msgid "Segreti di carta"
+msgstr "Paper Secrets"
+
+#: src/games/index.ts
+msgid "Rispondi, piega il foglio e passalo: alla fine leggete storie assurde."
+msgstr "Answer, fold the sheet and pass it on: at the end you read absurd stories."
+
+#: src/games/index.ts
+msgid "2–10 giocatori"
+msgstr "2–10 players"
+
 #: src/games/kaboo/KabooCard.tsx
 #: src/games/solitaire/SolitaireCard.tsx
 msgid "cuori"
@@ -10983,6 +11085,198 @@ msgstr "Whoever scores more points wins the hand; the first to win {wins} hands 
 msgid "Vince chi arriva per primo a {target}; se si è pari si continua."
 msgstr "The first to reach {target} wins; if tied, play goes on."
 
+#: src/games/segreti/SegretiOnline.tsx
+msgid "Round {round} di {rounds}"
+msgstr "Round {round} of {rounds}"
+
+#: src/games/segreti/SegretiOnline.tsx
+msgid "Domanda {step} di {steps}"
+msgstr "Question {step} of {steps}"
+
+#: src/games/segreti/SegretiOnline.tsx
+msgid "Pronti: {ready}/{total}"
+msgstr "Ready: {ready}/{total}"
+
+#: src/games/segreti/SegretiOnline.tsx
+msgid "Caratteri rimasti: {left}"
+msgstr "Characters left: {left}"
+
+#: src/games/segreti/SegretiOnline.tsx
+msgid "Finisci il turno"
+msgstr "End your turn"
+
+#: src/games/segreti/SegretiOnline.tsx
+msgid "Foglio piegato! In attesa degli altri partecipanti… ({ready}/{total} pronti)"
+msgstr "Sheet folded! Waiting for the others… ({ready}/{total} ready)"
+
+#: src/games/segreti/SegretiOnline.tsx
+msgid "Tutti stanno scrivendo…"
+msgstr "Everyone is writing…"
+
+#: src/games/segreti/SegretiOnline.tsx
+msgid "Pronto"
+msgstr "Ready"
+
+#: src/games/segreti/SegretiRules.tsx
+msgid "Scrivere insieme storie assurde, senza sapere cosa hanno scritto gli altri."
+msgstr "Write absurd stories together, without knowing what the others wrote."
+
+#: src/games/segreti/SegretiRules.tsx
+msgid "Ognuno inizia un foglietto. Si gioca tutti insieme: a ogni domanda rispondi sul foglietto che hai davanti, poi lo pieghi e passa al giocatore dopo."
+msgstr "Everyone starts a sheet. You all play at once: for each question you answer on the sheet in front of you, then fold it and it goes to the next player."
+
+#: src/games/segreti/SegretiRules.tsx
+msgid "Le domande sono {count}, sempre in quest'ordine. Per ognuna hai {seconds} secondi."
+msgstr "There are {count} questions, always in this order. You have {seconds} seconds for each."
+
+#: src/games/segreti/SegretiRules.tsx
+msgid "Non vedi mai le risposte già scritte: sono piegate via."
+msgstr "You never see the answers already written: they are folded away."
+
+#: src/games/segreti/SegretiRules.tsx
+msgid "Premi «Finisci il turno» per piegare il foglio. Appena tutti hanno finito, si passa alla domanda dopo."
+msgstr "Press “End your turn” to fold the sheet. As soon as everyone is done, the next question starts."
+
+#: src/games/segreti/SegretiRules.tsx
+msgid "Se il tempo finisce prima che tu scriva qualcosa, il gioco risponde al posto tuo."
+msgstr "If time runs out before you write anything, the game answers for you."
+
+#: src/games/segreti/SegretiRules.tsx
+msgid "Le storie si leggono in ordine sparso, senza sapere chi ha scritto cosa: solo l'host può svelarlo a tutti, con «Mostra i nomi»."
+msgstr "The stories are read in random order, without knowing who wrote what: only the host can reveal it to everyone, with «Show names»."
+
+#: src/games/segreti/SegretiRules.tsx
+msgid "L'host sceglie quanti round giocare: in ogni round ognuno inizia un foglietto nuovo."
+msgstr "The host chooses how many rounds to play: each round, everyone starts a new sheet."
+
+#: src/games/segreti/SegretiRules.tsx
+msgid "Alla fine il foglietto si apre e si legge la storia."
+msgstr "At the end the sheet is unfolded and the story is read."
+
+#: src/games/segreti/SegretiRules.tsx
+msgid "Non vince nessuno: alla fine di ogni round l'host apre i foglietti per tutti, una storia alla volta. Online tutti ricevono gli stessi punti, come in un pareggio."
+msgstr "Nobody wins: at the end of each round the host unfolds the sheets for everyone, one story at a time. Online everyone gets the same points, as in a draw."
+
+#: src/games/segreti/SegretiStories.tsx
+msgid "risposta del gioco: {author} non ha fatto in tempo"
+msgstr "answer of the game: {author} ran out of time"
+
+#: src/games/segreti/SegretiStories.tsx
+msgid "risposta del gioco"
+msgstr "answer of the game"
+
+#: src/games/segreti/SegretiStories.tsx
+msgid "Il foglietto di {owner}"
+msgstr "{owner}'s sheet"
+
+#: src/games/segreti/SegretiStories.tsx
+msgid "Storia {n}"
+msgstr "Story {n}"
+
+#: src/games/segreti/SegretiStories.tsx
+msgid "Nascondi i nomi"
+msgstr "Hide names"
+
+#: src/games/segreti/SegretiStories.tsx
+msgid "Mostra i nomi"
+msgstr "Show names"
+
+#: src/games/segreti/SegretiStories.tsx
+msgid "Precedente"
+msgstr "Previous"
+
+#: src/games/segreti/SegretiStories.tsx
+msgid "Prossima storia"
+msgstr "Next story"
+
+#: src/games/segreti/SegretiStories.tsx
+msgid "Fine"
+msgstr "Finish"
+
+#: src/games/segreti/SegretiStories.tsx
+msgid "Prossimo round"
+msgstr "Next round"
+
+#: src/games/segreti/SegretiStories.tsx
+msgid "{host} apre i foglietti per tutti."
+msgstr "{host} unfolds the sheets for everyone."
+
+#: src/games/segreti/SegretiStories.tsx
+msgid "Tutte le storie"
+msgstr "All the stories"
+
+#: src/games/segreti/SegretiStories.tsx
+msgid "Round"
+msgstr "Rounds"
+
+#: src/games/segreti/SegretiStories.tsx
+msgid "Round {n}"
+msgstr "Round {n}"
+
+#: src/games/segreti/segretiTexts.ts
+msgid "Chi? (lui)"
+msgstr "Who? (him)"
+
+#: src/games/segreti/segretiTexts.ts
+msgid "Es. un pinguino in frac"
+msgstr "E.g. a penguin in a tuxedo"
+
+#: src/games/segreti/segretiTexts.ts
+msgid "Chi? (lei)"
+msgstr "Who? (her)"
+
+#: src/games/segreti/segretiTexts.ts
+msgid "Es. una ballerina di flamenco"
+msgstr "E.g. a flamenco dancer"
+
+#: src/games/segreti/segretiTexts.ts
+msgid "Dove?"
+msgstr "Where?"
+
+#: src/games/segreti/segretiTexts.ts
+msgid "Es. sul tetto di un supermercato"
+msgstr "E.g. on the roof of a supermarket"
+
+#: src/games/segreti/segretiTexts.ts
+msgid "Quando?"
+msgstr "When?"
+
+#: src/games/segreti/segretiTexts.ts
+msgid "Es. alle tre del mattino"
+msgstr "E.g. at three in the morning"
+
+#: src/games/segreti/segretiTexts.ts
+msgid "Cosa facevano?"
+msgstr "What were they doing?"
+
+#: src/games/segreti/segretiTexts.ts
+msgid "Es. cercavano di cucinare una lasagna"
+msgstr "E.g. they were trying to cook a lasagne"
+
+#: src/games/segreti/segretiTexts.ts
+msgid "Lui dice a lei…"
+msgstr "He says to her…"
+
+#: src/games/segreti/segretiTexts.ts
+msgid "Es. hai dimenticato il parmigiano su Marte"
+msgstr "E.g. you left the parmesan on Mars"
+
+#: src/games/segreti/segretiTexts.ts
+msgid "Lei dice a lui…"
+msgstr "She says to him…"
+
+#: src/games/segreti/segretiTexts.ts
+msgid "Es. non preoccuparti, tanto io amo i toast"
+msgstr "E.g. don't worry, I love toast anyway"
+
+#: src/games/segreti/segretiTexts.ts
+msgid "Com'è finita?"
+msgstr "How did it end?"
+
+#: src/games/segreti/segretiTexts.ts
+msgid "Es. e da allora aprirono una panetteria insieme"
+msgstr "E.g. and ever since they've run a bakery together"
+
 #. placeholder {0}: goal.count
 #: src/games/snake/SnakeCollection.tsx
 msgid "{0, plural, one {Gioca # partita} other {Gioca # partite}}"
@@ -12318,6 +12612,10 @@ msgstr "Win"
 msgid "Sconfitta"
 msgstr "Loss"
 
+#: src/pages/LeaderboardPage.tsx
+msgid "Partita conclusa"
+msgstr "Completed"
+
 #: src/pages/RecordsBoard.tsx
 msgid "Il tempo più breve per vincere una partita."
 msgstr "The shortest time to win a game."
@@ -12417,9 +12715,18 @@ msgstr "{0, plural, one {{names} won} other {{names} won}}"
 msgid "{0, plural, one {{goneNames} ha lasciato la stanza: la rivincita non è più possibile.} other {{goneNames} hanno lasciato la stanza: la rivincita non è più possibile.}}"
 msgstr "{0, plural, one {{goneNames} left the room: a rematch is no longer possible.} other {{goneNames} left the room: a rematch is no longer possible.}}"
 
+#. placeholder {0}: room.gone.length
+#: src/pages/RoomPage.tsx
+msgid "{0, plural, one {{goneNames} ha lasciato la stanza: non si può più iniziare una nuova partita.} other {{goneNames} hanno lasciato la stanza: non si può più iniziare una nuova partita.}}"
+msgstr "{0, plural, one {{goneNames} left the room: a new game is no longer possible.} other {{goneNames} left the room: a new game is no longer possible.}}"
+
 #: src/pages/RoomPage.tsx
 msgid "Non ci sono più abbastanza giocatori per la rivincita."
 msgstr "There aren't enough players left for a rematch."
+
+#: src/pages/RoomPage.tsx
+msgid "Non ci sono più abbastanza giocatori per una nuova partita."
+msgstr "There aren't enough players left for a new game."
 
 #: src/pages/RoomPage.tsx
 #: src/pages/WatchPage.tsx

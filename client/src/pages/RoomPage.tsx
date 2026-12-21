@@ -205,23 +205,31 @@ function Room({ code, name, changeName }: { code: string; name: string; changeNa
     // Once everyone asks for the rematch, the room goes back to the lobby (rules, then the host starts).
     const asked = room.rematch.includes(me);
     const goneNames = listNames(room.gone.map((p) => p.name));
+    const winnable = hasWinner(room.gameId);
     const blocked = invalidPlayers
       ? tr(invalidPlayers)
       : enough
         ? null
         : room.gone.length > 0
-          ? plural(room.gone.length, {
-              one: `${ph({ goneNames })} ha lasciato la stanza: la rivincita non è più possibile.`,
-              other: `${ph({ goneNames })} hanno lasciato la stanza: la rivincita non è più possibile.`,
-            })
-          : t`Non ci sono più abbastanza giocatori per la rivincita.`;
+          ? winnable
+            ? plural(room.gone.length, {
+                one: `${ph({ goneNames })} ha lasciato la stanza: la rivincita non è più possibile.`,
+                other: `${ph({ goneNames })} hanno lasciato la stanza: la rivincita non è più possibile.`,
+              })
+            : plural(room.gone.length, {
+                one: `${ph({ goneNames })} ha lasciato la stanza: non si può più iniziare una nuova partita.`,
+                other: `${ph({ goneNames })} hanno lasciato la stanza: non si può più iniziare una nuova partita.`,
+              })
+          : winnable
+            ? t`Non ci sono più abbastanza giocatori per la rivincita.`
+            : t`Non ci sono più abbastanza giocatori per una nuova partita.`;
     end = marathon ? (
       <MarathonEnd room={marathon} me={me} points={detail} onStart={start} onBack={() => leaveGame(code)} />
     ) : (
       <EndScreen
         outcome={outcome}
-        title={hasWinner(room.gameId) ? undefined : t`Partita finita!`}
-        rematchLabel={hasWinner(room.gameId) ? undefined : t`Nuova partita`}
+        title={winnable ? undefined : t`Partita finita!`}
+        rematchLabel={winnable ? undefined : t`Nuova partita`}
         detail={detail}
         onRematch={() => rematch(!asked)}
         rematchDisabled={!!blocked}
