@@ -17,6 +17,7 @@ import {
 } from '@veroplay/shared';
 import { ArrowDownUp, Bot, Hourglass, Layers, PackageOpen, Sparkles, Timer, Trash2 } from 'lucide-react';
 import { useEffect, useLayoutEffect, useMemo, useRef, useState, type ReactNode } from 'react';
+import { Seats } from '../../components/Seats';
 import { CardMotion, type ExtraFlight } from '../../components/cards/CardMotion';
 import { useEndDetails } from '../../components/endDetails';
 import { SLOW_IDLE, TurnBanner } from '../../components/TurnBanner';
@@ -511,20 +512,25 @@ export function BurracoTable({ view: v, name, canAct, you, onMove, error, tick }
       to={flyTo}
       extra={flights}
     >
-      <div className="kb-seats">
-        {v.seats.map((id, i) => (
-          <span
-            key={id}
-            data-spot={seatSpot(i)}
-            className={`kb-seat ${i === v.turn && playing ? 'active' : ''} ${v.winners?.includes(id) ? 'won' : ''}`}
-            style={{ ['--seat' as string]: teamColor(burracoTeamOf(v, i)) }}
-          >
-            {v.cpu[i] && <Bot size={14} aria-label={t`Computer`} />}
-            {who(i)}
-            <small>{plural(v.handCounts[i], { one: '# carta', other: '# carte' })}</small>
-          </span>
-        ))}
-      </div>
+      <Seats
+        seats={v.seats.map((id, i) => ({
+          id,
+          color: teamColor(burracoTeamOf(v, i)),
+          active: i === v.turn && playing,
+          won: v.winners?.includes(id),
+          value: (
+            <>
+              <Layers size={13} /> {v.handCounts[i]}
+            </>
+          ),
+          valueLabel: t`Carte in mano`,
+          icon: v.cpu[i] ? <Bot size={16} aria-label={t`Computer`} /> : undefined,
+          alert: v.handCounts[i] === 1 && playing,
+          spot: seatSpot(i),
+        }))}
+        name={name}
+        you={you}
+      />
       <p className="kb-rules">
         {t`Traguardo ${ph({ target: v.target })} punti · smazzata ${ph({ n: v.round })}`}
         {threeNote && <> · {threeNote}</>}
