@@ -128,7 +128,7 @@ export const ADDED_AT: Record<GameId | SoloGameId, string> = {
   habanero: '2026-12-18T13:59:50+01:00',
   blockpuzzle: '2026-12-18T16:50:25+01:00',
   boardrent: '2026-12-19T15:04:20+01:00',
-  segreti: '2026-12-20T22:00:00+01:00',
+  segreti: '2026-12-21T11:51:47+01:00',
 };
 
 /** Kinds of games, to browse the catalog by category. */
