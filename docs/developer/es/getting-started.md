@@ -48,6 +48,16 @@ npm run e2e                       # compila, arranca un servidor con una base de
 
 En GitHub, la CI ejecuta typecheck, lint, pruebas, builds y pruebas end-to-end en cada pull request. La comprobación de los sonidos y la de los workflows solo se ejecutan cuando cambian esos archivos.
 
+## Jugar con bots
+
+Para probar a solas un juego en línea o un torneo, crea la sala y llénala de bots. Indica el código de la sala y cuántos quieres (5 si no lo escribes):
+
+```sh
+docker compose exec server npm run bots -w server -- ABCD 5
+```
+
+Se quedan hasta que pares el comando. No saben jugar a todo: en los demás juegos se van y ganas tú. Los juegos que conocen están en `server/src/scripts/bots.ts`.
+
 ## Ajustes para el desarrollo
 
 | Variable | Qué hace | Por defecto |
