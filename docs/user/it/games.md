@@ -47,6 +47,7 @@ Una sfida online a eliminazione diretta per 6 o 14 giocatori, tutti sullo stesso
 5. Mentre aspetti, o quando sei fuori, tocca una partita in corso nel tabellone per guardarla.
 
 - In caso di pareggio si rigioca. Dopo 3 pareggi decide la sorte.
-- Se lasci una sfida, o non arrivi entro 3 minuti, la perdi.
+- Se lasci una sfida, o non arrivi entro 3 minuti, la perdi. Lo stesso se tocca a te e non muovi per 5 minuti.
+- Finché sei in gara non puoi entrare in altre partite online.
 
 Ogni partita dà i soliti punti. Chi vince il torneo riceve un bonus di 25 punti (6 giocatori) o 50 punti (14 giocatori), se le sue partite sono durate in media almeno un minuto.
