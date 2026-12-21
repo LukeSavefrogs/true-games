@@ -1,0 +1,281 @@
+/* The players of a game (Seats): cells on the table, chips in the closed bar, rows in its list. */
+.seats {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.4em;
+  width: 100%;
+}
+.seat {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 0.4em;
+  min-width: 0;
+  box-sizing: border-box;
+  border: 2px solid transparent;
+  background: var(--card);
+  color: var(--text);
+  font: inherit;
+  text-align: start;
+}
+.seat.active {
+  border-color: var(--seat);
+}
+.seat.won {
+  border-color: var(--gold);
+}
+.seat.out {
+  opacity: 0.55;
+}
+.seat.out .seat-name {
+  text-decoration: line-through;
+}
+.seat.offline .seat-mark {
+  opacity: 0.4;
+}
+.seat-mark {
+  display: grid;
+  place-items: center;
+  flex: none;
+}
+.seat-mark > i {
+  width: 0.7em;
+  height: 0.7em;
+  border-radius: 50%;
+  background: var(--seat);
+}
+/* An initial takes the color of the player; a chosen picture keeps its own, with a ring. */
+.seat-mark .avatar {
+  background: var(--seat);
+  color: var(--on-accent);
+  box-shadow: 0 0 0 2px var(--seat);
+}
+.seat-name {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.seat-name small {
+  color: var(--muted);
+}
+.seat-value {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.15em;
+  margin-left: auto;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+.seat.alert .seat-value {
+  padding: 0 0.4em;
+  border-radius: 0.5em;
+  background: var(--bad);
+  color: var(--on-accent);
+}
+.seat-tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.2em;
+  flex: none;
+  color: var(--gold);
+  font-size: 0.75em;
+  font-weight: 800;
+}
+.seat-progress {
+  position: absolute;
+  right: 0.8em;
+  bottom: 0;
+  left: 0.8em;
+  height: 3px;
+  border-radius: 2px;
+  background: var(--bg-2);
+  overflow: hidden;
+}
+.seat-progress > span {
+  display: block;
+  height: 100%;
+  background: var(--seat);
+  transition: width 0.5s ease;
+}
+.seat .timer-chip {
+  padding: 0;
+  background: none;
+  font-size: inherit;
+}
+.seat .timer-chip.urgent {
+  color: var(--bad);
+  background: none;
+}
+.seat .timer-chip .lucide {
+  width: 0.9em;
+  height: 0.9em;
+}
+
+.seat.cell {
+  padding: 0.3em 0.7em;
+  border-radius: 1.2em;
+  font-size: 0.9em;
+}
+/* On a phone the cells line up, so a name is always found in the same place. */
+@media (max-width: 559px) {
+  .seats {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+  .seats:is([data-count="2"], [data-count="4"]) {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .seat.cell {
+    padding: 0.25em 0.5em 0.25em 0.3em;
+  }
+  /* Three to a row are narrow: the name keeps its line, the figure goes below. */
+  .seats:not([data-count="2"], [data-count="4"]) .seat.cell {
+    font-size: 0.8em;
+    line-height: 1.2;
+  }
+}
+/* The name over the figure, beside the avatar. */
+@media (max-width: 559px) {
+  .seats:not([data-count="2"], [data-count="4"]) .seat.cell,
+  .seat.chip {
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr);
+    column-gap: 0.4em;
+    align-content: center;
+  }
+  .seats:not([data-count="2"], [data-count="4"]) .seat.cell > *,
+  .seat.chip > * {
+    grid-column: 2;
+    margin: 0;
+  }
+  .seats:not([data-count="2"], [data-count="4"]) .seat.cell > .seat-mark,
+  .seat.chip > .seat-mark {
+    grid-area: 1 / 1 / span 2;
+    align-self: center;
+  }
+  .seat:is(.cell, .chip) .seat-value {
+    justify-self: start;
+  }
+  /* A lone name sits in the middle. */
+  .seat:is(.cell, .chip) > .seat-name:last-child {
+    grid-row: span 2;
+    align-self: center;
+  }
+}
+
+/* Two players in the row at the top: the names too. */
+.seat.chip {
+  flex: 1 1 0;
+  height: 2.5rem;
+  padding: 0 0.3rem;
+  border-radius: 12px;
+  font-size: 0.8rem;
+  line-height: 1.15;
+}
+.seat:is(.chip, .plain) :is(.seat-name small, .seat-tag) {
+  display: none;
+}
+.seat.plain {
+  padding: 1px;
+  border-radius: 50%;
+}
+.seat.plain + .seat.plain {
+  margin-left: -0.45rem;
+}
+.seat.plain.active {
+  z-index: 1;
+}
+.seat.plain > :not(.seat-mark) {
+  display: none;
+}
+.seat:is(.chip, .plain) .seat-mark .avatar-frame {
+  --glow: transparent;
+}
+/* The thin column has no room beside the avatars: the figure goes below. */
+@media (min-width: 560px) and (orientation: landscape) and (max-width: 1099px) {
+  .seat.chip {
+    flex: none;
+    flex-direction: column;
+    justify-content: center;
+    gap: 0;
+    width: 2.6rem;
+    height: auto;
+    padding: 3px 0;
+    font-size: 0.72rem;
+    line-height: 1.2;
+  }
+  .seat.chip > :is(.seat-name, .lucide) {
+    display: none;
+  }
+  .seat.chip .seat-value {
+    margin: 0;
+  }
+  .seat.chip .timer-chip .lucide {
+    display: none;
+  }
+}
+/* A phone on its side is low: the figure goes over the foot of the avatar. */
+@media (min-width: 560px) and (max-width: 1099px) and (max-height: 500px) and (orientation: landscape) {
+  .seat.chip {
+    height: 1.9rem;
+    padding: 0;
+    background: none;
+  }
+  .seat.chip .seat-mark {
+    margin-top: -0.35rem;
+  }
+  .seat.chip .seat-value {
+    position: absolute;
+    bottom: -0.1rem;
+    padding: 0 0.25rem;
+    border-radius: 0.4rem;
+    background: var(--card);
+    box-shadow: 0 0 0 1px var(--line);
+    font-size: 0.62rem;
+    line-height: 1.25;
+  }
+  .seat.chip .seat-progress {
+    display: none;
+  }
+  /* Five or six of them, down to the last pixel. */
+  .bar-chips:has(.seat:nth-child(5)) {
+    gap: 0;
+  }
+  .bar-chips:has(.seat:nth-child(5)) .seat.chip {
+    height: 1.65rem;
+  }
+  .bar-chips:has(.seat:nth-child(5)) + .bar-chevron {
+    display: none;
+  }
+}
+
+.seat.row {
+  flex-wrap: wrap;
+  width: 100%;
+  min-height: 2.5rem;
+  padding: 0.3rem 0.5rem;
+  border-radius: 12px;
+}
+.seat.row .seat-name {
+  max-width: 100%;
+}
+.seat.row .reaction-bubble {
+  inset: 50% 0 auto auto;
+  translate: 0 -50%;
+  max-width: calc(100% - 2.2rem);
+}
+.seat.row .reaction-bubble::after {
+  display: none;
+}
+button.seat {
+  cursor: pointer;
+}
+button.seat:hover {
+  background: var(--bg-2);
+}
+button.seat:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}

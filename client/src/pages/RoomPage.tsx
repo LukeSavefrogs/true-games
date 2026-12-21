@@ -15,6 +15,7 @@ import { EndScreen } from '../components/EndScreen';
 import { RematchStatus } from '../components/RematchStatus';
 import { ErrorState } from '../components/ErrorState';
 import { RoomInvites } from '../components/RoomInvites';
+import { SeatsProvider } from '../components/Seats';
 import { ReactionPicker } from '../components/Reactions';
 import { RoomPlayers, RoomSpectators } from '../components/RoomPlayers';
 import { RulesButton } from '../components/RulesButton';
@@ -311,10 +312,10 @@ function Room({ code, name, changeName }: { code: string; name: string; changeNa
     </>
   );
 
-  return (
+  const layout = (
     <div className={inGame ? 'room playing' : 'room'}>
       {inGame ? (
-        <GameBar room={room} me={me} title={tr(game.name)} reactions={shownReactions} onExit={askExit} links={links}>
+        <GameBar title={tr(game.name)} onExit={askExit} links={links}>
           <RulesButton Rules={game.Rules} title={tr(game.name)} discreet />
           {chat}
         </GameBar>
@@ -430,6 +431,13 @@ function Room({ code, name, changeName }: { code: string; name: string; changeNa
         />
       </div>
     </div>
+  );
+  return inGame ? (
+    <SeatsProvider room={room} me={me} reactions={shownReactions}>
+      {layout}
+    </SeatsProvider>
+  ) : (
+    layout
   );
 }
 
