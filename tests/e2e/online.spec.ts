@@ -10,7 +10,11 @@ test('online room: two players play Tris', async ({ browser }) => {
 
 test('online room: players and reactions stay at hand during a game', async ({ browser }) => {
   const { anna, bruno, code } = await startTris(browser);
-  // On a phone the names are one tap away, with what the room needs.
+  // The bar has the players of the game, and whose turn it is: no second list on the table.
+  const seats = anna.locator('.seat');
+  await expect(seats).toHaveText([/Anna/, /Bruno/]);
+  await expect(anna.locator('.game-bar .seat.active')).toHaveCount(1);
+  // On a phone the rest is one tap away: what the room needs, and the whole names.
   const list = anna.locator('.bar-list');
   await expect(list).toBeHidden();
   await anna.getByRole('button', { name: 'Giocatori' }).click();
@@ -22,12 +26,16 @@ test('online room: players and reactions stay at hand during a game', async ({ b
   await bruno.getByRole('button', { name: 'Reazioni' }).click();
   await bruno.getByRole('button', { name: '🔥' }).click();
   await expect(anna.locator('.bar-said')).toContainText('Bruno');
+  // Each shape of the bar shows them once, also when the phone turns.
+  await anna.setViewportSize({ width: 740, height: 360 });
+  await expect(seats).toHaveCount(2);
   // On a computer the names are always in sight, beside the game.
   await anna.setViewportSize({ width: 1366, height: 768 });
   await expect(list.getByText('Bruno')).toBeVisible();
   const bar = (await anna.locator('.game-bar').boundingBox())!;
   const board = (await anna.locator('.tris-board').boundingBox())!;
   expect(bar.x + bar.width).toBeLessThan(board.x);
+  await expect(seats).toHaveCount(2);
   await bruno.close();
 });
 
