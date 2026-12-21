@@ -12,6 +12,65 @@ El formato se basa en [Keep a Changelog](https://keepachangelog.com/es-ES/1.1.0/
 
 - **DrawPass** _(nuevo juego)_: el teléfono escacharrado con dibujos, en línea de 2 a 10 jugadores. Escribe una frase (o deja que la genere el juego), dibuja la que recibes, adivina los dibujos de los demás y luego mirad juntos los álbumes para ver cómo cambió cada frase.
 
+### Corregido
+
+- **Salas**: en el ordenador, la fila de los jugadores ahora está alineada con el resto de la página.
+
+## [0.13.0] - 2026-12-21
+
+### Añadido
+
+- **Secretos de papel** _(nuevo juego)_: el juego de la hoja doblada, en línea de 2 a 10 jugadores. Responde a una pregunta (quién, dónde, cuándo, qué se dijeron…), dobla la hoja y pásala sin ver lo que escribieron los demás, luego abrid juntos las hojas y leed las historias absurdas. Con **Mostrar los nombres**, el anfitrión revela quién escribió qué.
+- **Board Rent**: dos opciones para partidas más rápidas, también uno contra uno. **Repartir al azar la mitad de las propiedades** regala a los jugadores la mitad de las propiedades al empezar, y **Alquileres progresivos** sube los alquileres a 1,5× cuando todos han dado una vuelta y a 2× tras 5 vueltas.
+- **Board Rent**: antes de la partida, cada uno elige una ficha y un color que nadie más tiene.
+- **Board Rent**: con **Proponer tablas** la partida termina sin ganador si todos los demás aceptan.
+- **Board Rent**: **Levantar hipotecas** levanta varias hipotecas a la vez, con el total antes de confirmar.
+- **Board Rent**: en una subasta, **Pujar…** te deja escribir tu oferta, y el tiempo se para mientras la escribes.
+- **Discord**: un botón en la barra superior lleva al servidor de Discord del sitio.
+
+### Cambiado
+
+- **Catálogo de juegos**: ahora se abre con seis tarjetas, **Todos los juegos**, **Tablero**, **Cartas y Dados**, **Arcade**, **Casual** y **Lógica**. Elige una para ver sus juegos. En los **Filtros** también está la nueva categoría **Fiesta**.
+- **Board Rent**: un alquiler que pagas o cobras aparece en un breve aviso sobre el tablero, sin parar la partida, y la lista de lo que ha pasado queda plegada bajo **Qué ha pasado**.
+- **Board Rent**: las cartas y los pagos aparecen sobre el tablero sin bloquearlo, y se cierran solos tras unos segundos o con un toque.
+
+### Corregido
+
+- **Ventanas**: desplazarse dentro de una ventana ya no mueve la página de detrás.
+- **Actualizaciones de la app**: si después de una actualización el sitio se queda en blanco, ahora se arregla solo y se recarga. Si ya está en blanco, cierra la app y vuelve a abrirla.
+
+## [0.12.1] - 2026-12-19
+
+### Añadido
+
+- **Board Rent**: vende casas e hipoteca propiedades todas a la vez desde **Vender e hipotecar**, incluso cuando no tienes dinero suficiente para la propiedad en la que has caído.
+- **Board Rent**: un reloj muestra cuánto dura la partida, también al final.
+
+### Cambiado
+
+- **Board Rent**: los dos mazos de cartas están ahora en el centro del tablero, con los dados más abajo.
+
+### Corregido
+
+- **Board Rent**: al salir de la cárcel, pagas y las rejas se levantan antes de que la ficha se mueva, no cuando se ha parado.
+- **Actualizaciones de la app**: con una conexión lenta, ahora la app se actualiza en cuanto la versión nueva está lista, si aún no has tocado la página.
+- **Actualizaciones de la app**: abrir la app mientras el sitio se actualiza ya no puede dejar la página en blanco.
+- **Salas online**: una sala sigue abierta 30 minutos mientras no estás, así quien abre el enlace ya no ve "Sala no encontrada" porque cambiaste de aplicación para enviarlo. Abrir el sitio en otro dispositivo o en otra pestaña tampoco te saca ya de la sala. Si cierras la pestaña durante una partida, **Volver a la partida** te lleva de vuelta.
+
+## [0.12.0] - 2026-12-19
+
+### Añadido
+
+- **Board Rent** _(nuevo juego)_: compra propiedades, construye casas y hoteles y cobra alquiler para llevar a los demás a la bancarrota. De 2 a 6 jugadores, online o contra la CPU, con subastas, intercambios e hipotecas. Toca una propiedad para ver su contrato.
+
+### Cambiado
+
+- **Atrapa el topo** y **Rompecabezas del 15**: nuevas portadas en el catálogo de juegos.
+
+### Corregido
+
+- **Habanero**: online, quien ya está eliminado puede salir de la sala, o perder la conexión, sin detener la partida de los demás.
+
 ## [0.11.0] - 2026-12-18
 
 ### Añadido

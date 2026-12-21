@@ -4,6 +4,8 @@ Los sonidos son grabaciones reales con licencia libre (mejor CC0, p. ej. [OpenGa
 
 ## Añadir un sonido
 
+La [skill `game-sounds`](../../../.claude/skills/game-sounds/SKILL.md) enumera todos los pasos, desde buscar una grabación hasta reproducirla en el juego.
+
 1. Elige una grabación corta y conviértela a MP3.
 2. Déjala igual de fuerte que las demás: unos -26 LUFS, picos por debajo de -1 dBFS (música: unos -32 LUFS).
 

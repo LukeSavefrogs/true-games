@@ -61,6 +61,9 @@ const SOUNDS = {
   gulp: files('gulp'),
   /** Puzzle di blocchi: a wooden piece set on the board. */
   wood: files('wood-1', 'wood-2', 'wood-3'),
+  /** Board Rent: money paid or received, a house or hotel built. */
+  coin: files('coin-1', 'coin-2', 'coin-3'),
+  hammer: files('hammer'),
 } satisfies Record<string, string[]>;
 
 export type SoundName = keyof typeof SOUNDS;
@@ -88,6 +91,9 @@ function preload() {
 }
 onAudioState(preload);
 
+/** Repeated sounds: a slightly different pitch every time, so they don't sound mechanical. */
+const VARIED = new Set<SoundName>(['card', 'step', 'puck', 'eat', 'wood', 'coin', 'hammer']);
+
 /** Last time each sound started: the same one twice within MIN_GAP plays once. */
 const lastAt = new Map<SoundName, number>();
 const MIN_GAP = 0.035;
@@ -114,9 +120,7 @@ export function playSound(name: SoundName, delayMs = 0, volume = 1) {
   lastAt.set(name, t);
   const src = e.ctx.createBufferSource();
   src.buffer = buffer;
-  // Repeated sounds: a slightly different pitch every time, so they don't sound mechanical.
-  if (name === 'card' || name === 'step' || name === 'puck' || name === 'eat' || name === 'wood')
-    src.playbackRate.value = 0.92 + Math.random() * 0.16;
+  if (VARIED.has(name)) src.playbackRate.value = 0.92 + Math.random() * 0.16;
   const gain = e.ctx.createGain();
   gain.gain.value = Math.min(1, Math.max(0, volume));
   src.connect(gain).connect(e.sfx);

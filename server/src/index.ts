@@ -1,4 +1,4 @@
-import { existsSync, readFileSync } from 'node:fs';
+import { existsSync } from 'node:fs';
 import { randomUUID } from 'node:crypto';
 import { createServer } from 'node:http';
 import path from 'node:path';
@@ -80,6 +80,7 @@ import { cleanName, Lobby, type RoomSnapshot } from './lobby';
 import { Presence } from './presence';
 import { announceNewGames, notify, pushPublicKey } from './push';
 import { DB_RETRIES, delaysFromEnv, withRetry } from './retry';
+import { siteRouter } from './site';
 
 const PORT = Number(process.env.PORT ?? 3001);
 
@@ -104,19 +105,7 @@ app.use('/api/online', onlineRouter({ players: () => presence.list(), usernames 
 
 // In production the server also serves the built PWA.
 const dist = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../../client/dist');
-if (existsSync(dist)) {
-  // The page itself is sent below, with an absolute social preview image URL
-  // (link previews ignore relative ones), on whatever host serves it.
-  const page = readFileSync(path.join(dist, 'index.html'), 'utf8');
-  app.use(express.static(dist, { index: false }));
-  app.use((req, res) => {
-    // Only a plain host goes into the HTML: anything else keeps the relative URL.
-    const host = req.get('host') ?? '';
-    const safe = /^https?$/.test(req.protocol) && /^[a-z0-9.-]+(:\d+)?$/i.test(host);
-    if (!safe) return res.type('html').send(page);
-    res.type('html').send(page.replace('content="/og-image.jpg"', `content="${req.protocol}://${host}/og-image.jpg"`));
-  });
-}
+if (existsSync(dist)) app.use(siteRouter(dist));
 
 /** Socket.IO room with all the sockets of a player (their tabs and devices). */
 const personal = (id: string) => `player:${id}`;
@@ -140,17 +129,31 @@ const presence = new Presence(
   },
 );
 
+/** Players told that they have a game to go back to. */
+const toldAway = new Set<string>();
+const refreshAway = (id: string) => {
+  const game = lobby.awayGame(id);
+  if (!!game === toldAway.has(id)) return;
+  if (game) toldAway.add(id);
+  else toldAway.delete(id);
+  io.to(personal(id)).emit('game:away', game);
+};
+
 const lobby = new Lobby({
   // Everyone gets their own view: players don't see others' secrets.
   changed: (room) => {
     for (const p of room.players) {
       if (p.socketId) io.to(p.socketId).emit('room:update', room.view(p.id));
       presence.refresh(p.id);
+      refreshAway(p.id);
     }
     const publicView = room.view(null);
     for (const s of room.spectators) io.to(s).emit('room:update', publicView);
   },
-  left: (id) => presence.refresh(id),
+  left: (id) => {
+    presence.refresh(id);
+    refreshAway(id);
+  },
   closed: (room) => {
     io.to(room.code).emit('room:closed', room.code);
     io.in(room.code).socketsLeave(room.code);
@@ -164,7 +167,10 @@ const lobby = new Lobby({
   finished: (room, awards, seconds) => {
     recordGame(
       room.gameId,
-      awards.map((a) => ({ ...a, name: room.player(a.playerId)?.name ?? 'Giocatore' })),
+      awards.map((a) => ({
+        ...a,
+        name: [...room.players, ...room.gone].find((p) => p.id === a.playerId)?.name ?? 'Giocatore',
+      })),
       seconds,
     )
       .then((playedAt) => {
@@ -285,6 +291,9 @@ const pushSubscribes = limiter(20, 10 * 60 * 1000);
 
 io.on('connection', (socket) => {
   const playerId = socket.data.playerId;
+  const rawTab: unknown = socket.handshake.auth?.tab;
+  /** The browser tab (null for clients older than this field). */
+  const tab = typeof rawTab === 'string' && rawTab.length <= 64 ? rawTab : null;
 
   /** Leaves the game rooms (not the player's own). */
   const exit = () => {
@@ -355,15 +364,21 @@ io.on('connection', (socket) => {
 
   socket.join(personal(playerId));
   presence.connect(playerId, socket.id);
-  const rejoined = lobby.connect(playerId, socket.id);
+  const rejoined = lobby.connect(playerId, socket.id, tab);
   if (rejoined) enter(rejoined.code);
+  // Their tabs already open know: tell this one too.
+  const awayGame = lobby.awayGame(playerId);
+  if (awayGame) {
+    toldAway.add(playerId);
+    socket.emit('game:away', awayGame);
+  }
 
   socket.on('room:create', async (p, ack) => {
     const named = await playerName(p?.name);
     // Disconnected while waiting for the database: don't seat a dead socket.
     if (!socket.connected) return;
     if (!named.ok) return reply(ack, named);
-    const res = lobby.create(playerId, socket.id, named.name, named.look, p?.gameId, p?.marathon);
+    const res = lobby.create(playerId, socket.id, named.name, named.look, p?.gameId, p?.marathon, tab);
     if (!res.ok) return reply(ack, res);
     lobby.unwatch(socket.id);
     void upsertPlayer(playerId, named.name).catch((e) => console.error('Saving player failed', e));
@@ -377,7 +392,7 @@ io.on('connection', (socket) => {
     const named = await playerName(p?.name);
     if (!socket.connected) return;
     if (!named.ok) return reply(ack, named);
-    const res = lobby.join(playerId, socket.id, named.name, named.look, p?.code);
+    const res = lobby.join(playerId, socket.id, named.name, named.look, p?.code, tab);
     if (!res.ok) return reply(ack, res);
     lobby.unwatch(socket.id);
     void upsertPlayer(playerId, named.name).catch((e) => console.error('Saving player failed', e));
@@ -396,10 +411,10 @@ io.on('connection', (socket) => {
     reply(ack, { ok: true, code: res.value.code });
   });
 
-  socket.on('room:leave', () => {
+  socket.on('room:leave', (p) => {
     exit();
     lobby.unwatch(socket.id);
-    lobby.leave(playerId);
+    lobby.leave(playerId, tab, p?.code);
     presence.refresh(playerId);
   });
 

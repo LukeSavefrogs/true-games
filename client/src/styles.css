@@ -231,6 +231,7 @@ input.masked {
 h1,
 h2,
 .game-card strong,
+.section-card strong,
 .outcome-text,
 .status,
 .turn-card,
@@ -624,6 +625,115 @@ h2,
 .game-card:hover {
   transform: translateY(-3px);
   border-color: var(--accent);
+}
+/* The sections of the catalog: "all" stands out, the others and the marathon are the same size. */
+.section-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.8rem;
+}
+/* Filled with the color of its art, the same in both themes: the text is always ink. */
+.section-card {
+  position: relative;
+  isolation: isolate;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  border-radius: 24px;
+  color: var(--ink);
+  text-decoration: none;
+  transition: transform 0.15s;
+}
+.section-card:hover {
+  transform: translateY(-3px);
+}
+.section-card:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+.section-card.all {
+  grid-column: 1 / -1;
+  flex-direction: row-reverse;
+  align-items: center;
+  background: linear-gradient(120deg, #f9cfe2, #e3d0f8 50%, #bfeee9);
+}
+.section-card.board {
+  background: #bfece6;
+}
+.section-card.cards-dice {
+  background: #dccbf7;
+}
+.section-card.arcade {
+  background: #cbeac6;
+}
+.section-card.logic {
+  background: #f9e2a0;
+}
+.section-card.casual {
+  background: #fccdd5;
+}
+.section-card.marathon {
+  justify-content: space-between;
+  background: light-dark(var(--ink), #443c5e);
+  color: #fffdf9;
+}
+.section-card.marathon svg {
+  width: 2.4rem;
+  height: 2.4rem;
+  margin: 1rem 1rem 0;
+  color: #f2d28a;
+}
+/* Multiplied, the white paper of the art takes the color of the card. */
+.section-card img {
+  display: block;
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  object-fit: cover;
+  mix-blend-mode: multiply;
+}
+.section-card.all img {
+  width: 55%;
+}
+.section-text {
+  display: flex;
+  flex-direction: column;
+  gap: 0.15rem;
+  padding: 0 1rem 0.9rem;
+  font-size: 0.9rem;
+}
+.section-card.all .section-text {
+  flex: 1;
+  padding: 1rem 0 1rem 1rem;
+}
+.section-text strong {
+  font-size: 1.25rem;
+  line-height: 1.15;
+}
+.section-card.all strong {
+  font-size: 1.5rem;
+}
+@media (min-width: 700px) {
+  .section-grid {
+    grid-template-columns: 1.5fr repeat(3, minmax(0, 1fr));
+    gap: 1rem;
+  }
+  .section-card.all {
+    grid-column: 1;
+    grid-row: 1 / span 2;
+    flex-direction: column;
+    justify-content: center;
+    align-items: stretch;
+  }
+  .section-card.all img {
+    width: 100%;
+  }
+  .section-card.all .section-text {
+    flex: none;
+    padding: 0 1.5rem 1rem;
+  }
+  .section-card.all strong {
+    font-size: 2rem;
+  }
 }
 /* Watercolor illustration across the top of the card, and above the title of the game page. */
 .game-art {
@@ -1418,7 +1528,8 @@ h2,
 .players {
   list-style: none;
   padding: 0;
-  margin: 0.8rem 0;
+  /* Only above and below: on a computer the sides center it (see .form-page). */
+  margin-block: 0.8rem;
   display: flex;
   gap: 0.5rem;
   flex-wrap: wrap;
@@ -1506,6 +1617,13 @@ h2,
   padding: 0.5rem 1rem;
   background: color-mix(in srgb, var(--bg) 88%, transparent);
   backdrop-filter: blur(8px);
+}
+@media (min-width: 900px) {
+  /* In line with the bar above, its padding aside. */
+  .players.pinned {
+    max-width: calc(640px + 2rem);
+    margin-inline: auto;
+  }
 }
 .players.pinned .reaction-bubble {
   bottom: auto;
@@ -2206,6 +2324,12 @@ main:has(.reactions) {
   padding: 1.2rem;
   /* A dialog inherits from where it is rendered (e.g. a centered lobby card). */
   text-align: start;
+  /* Scrolling past its end doesn't move the page. */
+  overscroll-behavior: contain;
+}
+/* While a dialog is open, the page behind it stays still. */
+html:has(dialog:modal) {
+  overflow: hidden;
 }
 .rules-btn {
   display: inline-flex;
@@ -2908,6 +3032,9 @@ main:has(.reactions) {
 .topbar nav a {
   position: relative;
 }
+.topbar nav a.discord-link {
+  padding: 0;
+}
 .nav-badge {
   position: absolute;
   top: -4px;
@@ -3106,6 +3233,16 @@ body:has(.reactions) .toasts {
   50% {
     transform: scale(1.08);
   }
+}
+
+/* How long a game has lasted */
+.game-clock {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+  color: var(--muted);
+  font-size: 0.85rem;
+  font-variant-numeric: tabular-nums;
 }
 
 /* What's new (changelog) */

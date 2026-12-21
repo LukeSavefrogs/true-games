@@ -2,11 +2,11 @@
 
 ## Finding a game
 
-Tap **Browse our games** to open the catalogue.
+Tap **Browse our games**, then choose what to play: **All games**, **Board**, **Cards and Dice**, **Arcade**, **Casual** or **Logic**. A game can be in more than one. **Categories** takes you back to the choice.
 
 - Tap the star on a game to make it a favorite: favorites stay at the top, except in the two **Most played** orders.
 - The button with two arrows shows the order of the other games. Tap it to choose **Newest**, **Alphabetical**, **Most played by you** or **Most played by all**: your choice is remembered on this device.
-- Search a game by name, or by another name it is known by. **Filters** shows only the games for a number of players or of a category (cards, board, dice, strategy, puzzles, words, arcade, quick).
+- Search a game by name, or by another name it is known by. **Filters** shows only the games for a number of players or of a category (cards, board, dice, strategy, puzzles, words, arcade, quick, party).
 
 Every game has its **Rules**, before the game and during it.
 
@@ -29,9 +29,9 @@ The result shows over the table. Tap the arrow to make it smaller and look at th
 
 ## Marathon
 
-A challenge between two players over 3 or 5 different games. Tap **Marathon** under the catalogue's title.
+A challenge between two players over 3 or 5 different games. Tap **Marathon** next to the categories.
 
-1. Each player picks a game in turn. Games without a winner, such as DrawPass, are not in the list.
+1. Each player picks a game in turn. Games without a winner, such as Paper Secrets and DrawPass, are not in the list.
 2. You play them in order. Whoever wins the most games wins the marathon.
 
 Online, the winner gets a bonus of 15 points (3 games) or 25 points (5 games), if the games lasted at least a minute each on average.

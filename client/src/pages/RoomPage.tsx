@@ -8,6 +8,7 @@ import { Avatar } from '../components/Avatar';
 import { ConnectionNotice } from '../components/ConnectionNotice';
 import { useBackGuard } from '../components/backGuard';
 import { PlayerTitle } from '../components/PlayerTitle';
+import { GameLength } from '../components/GameClock';
 import { GameOptionsForm } from '../components/GameOptionsForm';
 import { LeaveGameDialog } from '../components/LeaveGameDialog';
 import { NameForm } from '../components/NameForm';
@@ -23,7 +24,7 @@ import { preloadGame } from '../games/lazyGame';
 import { listNames, tr } from '../i18n';
 import { MarathonBanner, MarathonEnd, MarathonLobby } from '../marathon/MarathonRoom';
 import { useAccount } from '../net/account';
-import { currentActiveGame, leaveGame, leaveIdleRoom, setActiveGame } from '../net/activeGame';
+import { currentActiveGame, currentAwayGame, leaveGame, leaveIdleRoom, setActiveGame } from '../net/activeGame';
 import { getName } from '../net/storage';
 import { useRoom } from '../net/useRoom';
 import Door from '~icons/noto/door';
@@ -35,7 +36,10 @@ export function RoomPage() {
   const navigate = useNavigate();
   // Decided on arrival only: switching the wrapper later (e.g. once the game
   // starts and becomes the active one) would remount the room mid-game.
-  const rejoining = useMemo(() => currentActiveGame()?.code === code.toUpperCase(), [code]);
+  const rejoining = useMemo(
+    () => [currentActiveGame()?.code, currentAwayGame()?.code].includes(code.toUpperCase()),
+    [code],
+  );
   if (account === undefined) return null;
   // With an account the server always uses the username.
   const name = account ? account.username : guestName;
@@ -89,6 +93,7 @@ function Room({ code, name, changeName }: { code: string; name: string; changeNa
   }, [gameId]);
   // Going back (or "Esci") asks first, while the game is on.
   const [confirmLeave, setConfirmLeave] = useState(false);
+  const out = playing && !!getGame(room.gameId)?.isOut?.(room.state, me);
   useBackGuard(playing, `/room/${code}`, () => setConfirmLeave(true));
   // The game ended meanwhile: don't ask again at the rematch.
   useEffect(() => {
@@ -102,7 +107,7 @@ function Room({ code, name, changeName }: { code: string; name: string; changeNa
   function exit() {
     setConfirmLeave(false);
     // Not in this room (e.g. it wasn't found): don't leave a game elsewhere.
-    if (me) leaveGame();
+    if (me) leaveGame(code);
     else leaveIdleRoom();
     navigate(room ? (room.marathon ? '/marathon' : `/game/${room.gameId}`) : '/games', { replace: playing });
   }
@@ -174,7 +179,8 @@ function Room({ code, name, changeName }: { code: string; name: string; changeNa
     const pts = room.awarded?.[me];
     const earned = pts === undefined ? '' : plural(pts, { one: '+# punto', other: '+# punti' });
     const outcome = w.length === 0 ? 'draw' : w.includes(me) ? 'win' : 'loss';
-    const detail =
+    const playedMs = game?.playedMs?.(room.state) ?? null;
+    const summary =
       outcome !== 'loss' ? (
         earned
       ) : (
@@ -186,32 +192,50 @@ function Room({ code, name, changeName }: { code: string; name: string; changeNa
           {pts ? ` · ${earned}` : ''}
         </>
       );
+    const detail =
+      playedMs === null ? (
+        summary
+      ) : (
+        <>
+          {summary}
+          <br />
+          <GameLength ms={playedMs} />
+        </>
+      );
     // Once everyone asks for the rematch, the room goes back to the lobby (rules, then the host starts).
     const asked = room.rematch.includes(me);
     const goneNames = listNames(room.gone.map((p) => p.name));
+    const winnable = hasWinner(room.gameId);
     const blocked = invalidPlayers
       ? tr(invalidPlayers)
       : enough
         ? null
         : room.gone.length > 0
-          ? plural(room.gone.length, {
-              one: `${ph({ goneNames })} ha lasciato la stanza: la rivincita non è più possibile.`,
-              other: `${ph({ goneNames })} hanno lasciato la stanza: la rivincita non è più possibile.`,
-            })
-          : t`Non ci sono più abbastanza giocatori per la rivincita.`;
+          ? winnable
+            ? plural(room.gone.length, {
+                one: `${ph({ goneNames })} ha lasciato la stanza: la rivincita non è più possibile.`,
+                other: `${ph({ goneNames })} hanno lasciato la stanza: la rivincita non è più possibile.`,
+              })
+            : plural(room.gone.length, {
+                one: `${ph({ goneNames })} ha lasciato la stanza: non si può più iniziare una nuova partita.`,
+                other: `${ph({ goneNames })} hanno lasciato la stanza: non si può più iniziare una nuova partita.`,
+              })
+          : winnable
+            ? t`Non ci sono più abbastanza giocatori per la rivincita.`
+            : t`Non ci sono più abbastanza giocatori per una nuova partita.`;
     end = marathon ? (
-      <MarathonEnd room={marathon} me={me} points={detail} onStart={start} onBack={leaveGame} />
+      <MarathonEnd room={marathon} me={me} points={detail} onStart={start} onBack={() => leaveGame(code)} />
     ) : (
       <EndScreen
         outcome={outcome}
-        title={hasWinner(room.gameId) ? undefined : t`Partita finita!`}
-        rematchLabel={hasWinner(room.gameId) ? undefined : t`Nuova partita`}
+        title={winnable ? undefined : t`Partita finita!`}
+        rematchLabel={winnable ? undefined : t`Nuova partita`}
         detail={detail}
         onRematch={() => rematch(!asked)}
         rematchDisabled={!!blocked}
         rematchAsked={asked}
         rematchCount={room.rematch.length > 0 && !blocked ? `${room.rematch.length}/${room.players.length}` : undefined}
-        onBack={leaveGame}
+        onBack={() => leaveGame(code)}
       >
         {canInvite && <RoomInvites room={room} />}
         <RematchStatus room={room} me={me} blocked={blocked} />
@@ -334,7 +358,12 @@ function Room({ code, name, changeName }: { code: string; name: string; changeNa
 
       {room.players.length > 1 && <ReactionPicker onSend={react} muted={muted} onMute={setMuted} />}
 
-      <LeaveGameDialog open={confirmLeave && playing} onLeave={exit} onStay={() => setConfirmLeave(false)} />
+      <LeaveGameDialog
+        open={confirmLeave && playing}
+        onLeave={exit}
+        onStay={() => setConfirmLeave(false)}
+        message={out ? t`Sei fuori dalla partita: se esci, gli altri continuano a giocare.` : undefined}
+      />
     </>
   );
 }

@@ -16,6 +16,7 @@ import {
   newMarathon,
   pickGame,
   recordMarathonGame,
+  type AwayGame,
   type Lang,
   type Marathon,
   type GameId,
@@ -38,6 +39,11 @@ const CODE_CHARS = 'ABCDEFGHJKLMNPQRSTUVWXYZ';
 /** How long before a disconnected player is removed from the room. */
 const GRACE_MS = 30_000;
 const GRACE_PLAYING_MS = 10 * 60_000;
+/**
+ * The same while nobody else is connected either: phones drop the connection
+ * in the background, e.g. while the host sends the room's link to a friend.
+ */
+const GRACE_EMPTY_MS = 30 * 60_000;
 /** Longest game counted for play time, so a forgotten tab doesn't farm avatars. */
 const MAX_GAME_SECONDS = 2 * 60 * 60;
 /** Leeway on the reaction cooldown, for network delays (the client waits the full time). */
@@ -116,7 +122,8 @@ export interface RoomSnapshot {
   code: string;
   gameId: GameId;
   hostId: PlayerId;
-  players: (PlayerLook & { id: PlayerId; name: string })[];
+  /** `tab` is missing in snapshots of older servers. */
+  players: (PlayerLook & { id: PlayerId; name: string; tab?: string | null })[];
   status: RoomStatus;
   state: unknown;
   result: GameResult | null;
@@ -135,6 +142,10 @@ interface Player extends PlayerLook {
   id: PlayerId;
   name: string;
   socketId: string | null;
+  /** The browser tab seated here, also while it's away (null for older clients). */
+  tab: string | null;
+  /** Kept for longer because nobody else was connected either. */
+  waiting?: boolean;
   timer?: ReturnType<typeof setTimeout>;
   /** When the player last sent a reaction (anti-spam). */
   reactedAt?: number;
@@ -219,7 +230,7 @@ export class Room {
       code: this.code,
       gameId: this.gameId,
       hostId: this.hostId,
-      players: this.players.map(({ id, name, avatar, title, frame }) => ({ id, name, avatar, title, frame })),
+      players: this.players.map(({ id, name, avatar, title, frame, tab }) => ({ id, name, avatar, title, frame, tab })),
       status: this.status,
       state: this.state,
       result: this.result,
@@ -354,7 +365,7 @@ export class Lobby {
     if (this.frozen || !isGameId(s.gameId) || s.players.length === 0 || this.rooms.has(s.code)) return false;
     if (s.players.some((p) => this.playerRoom.get(p.id)?.status === 'playing')) return false;
     const room = new Room(s.code, s.gameId, s.hostId);
-    room.players = s.players.map((p) => ({ ...p, socketId: null }));
+    room.players = s.players.map((p) => ({ ...p, tab: p.tab ?? null, socketId: null }));
     room.status = s.status;
     room.state = s.state;
     room.result = s.result;
@@ -387,7 +398,11 @@ export class Lobby {
   /** Refuses to pull a player out of a game they are playing. */
   private busy(playerId: PlayerId, code?: string): string | null {
     const current = this.playerRoom.get(playerId);
-    return current?.status === 'playing' && current.code !== code ? msg('Finisci prima la partita in corso') : null;
+    // A game whose tab is gone can be given up for another one.
+    const seated = !!current?.player(playerId)?.socketId;
+    return seated && current?.status === 'playing' && current.code !== code
+      ? msg('Finisci prima la partita in corso')
+      : null;
   }
 
   /** With `marathon` (`{ length, lang? }`, untrusted), a marathon room: `gameId` is ignored. */
@@ -398,6 +413,7 @@ export class Lobby {
     look: PlayerLook | null,
     gameId: unknown,
     marathon?: unknown,
+    tab: string | null = null,
   ): Result<Room> {
     const m = marathon && typeof marathon === 'object' ? (marathon as { length?: unknown; lang?: unknown }) : null;
     if (m) {
@@ -420,11 +436,18 @@ export class Lobby {
       };
     }
     this.rooms.set(room.code, room);
-    this.addPlayer(room, playerId, socketId, name, look);
+    this.addPlayer(room, playerId, socketId, name, look, tab);
     return ok(room);
   }
 
-  join(playerId: PlayerId, socketId: string, name: unknown, look: PlayerLook | null, code: unknown): Result<Room> {
+  join(
+    playerId: PlayerId,
+    socketId: string,
+    name: unknown,
+    look: PlayerLook | null,
+    code: unknown,
+    tab: string | null = null,
+  ): Result<Room> {
     if (typeof code !== 'string') return fail(msg('Codice non valido'));
     const room = this.rooms.get(code.trim().toUpperCase());
     if (!room) return fail(msg('Stanza non trovata'));
@@ -434,7 +457,8 @@ export class Lobby {
     if (existing) {
       existing.name = cleanName(name, existing.name);
       Object.assign(existing, look ?? NO_LOOK);
-      this.attach(existing, socketId);
+      existing.tab = tab;
+      this.attach(room, existing, socketId);
       this.hooks.changed(room);
       return ok(room);
     }
@@ -444,7 +468,7 @@ export class Lobby {
     if (busy) return fail(busy);
 
     this.leave(playerId);
-    this.addPlayer(room, playerId, socketId, name, look);
+    this.addPlayer(room, playerId, socketId, name, look, tab);
     return ok(room);
   }
 
@@ -467,10 +491,17 @@ export class Lobby {
     this.hooks.changed(room);
   }
 
-  leave(playerId: PlayerId) {
+  /**
+   * With `tab`, only if that tab holds the seat: the player's other tabs and
+   * devices, open on other pages, don't take them out of their room. With
+   * the room's `code` (untrusted) they leave it on purpose, from any tab.
+   */
+  leave(playerId: PlayerId, tab?: string | null, code?: unknown) {
     if (this.frozen) return;
     const room = this.playerRoom.get(playerId);
-    if (room) this.removePlayer(room, playerId);
+    if (!room) return;
+    if (tab !== undefined && room.code !== code && room.player(playerId)?.tab !== tab) return;
+    this.removePlayer(room, playerId);
   }
 
   /**
@@ -741,12 +772,16 @@ export class Lobby {
     room.gone = [];
   }
 
-  connect(playerId: PlayerId, socketId: string): Room | undefined {
+  /**
+   * A tab connected again: it takes back its seat, even if the server hasn't
+   * noticed yet that its old socket is gone. Other tabs take it with `join`.
+   */
+  connect(playerId: PlayerId, socketId: string, tab: string | null = null): Room | undefined {
     if (this.frozen) return undefined;
     const room = this.playerRoom.get(playerId);
     const p = room?.player(playerId);
-    if (!room || !p) return undefined;
-    this.attach(p, socketId);
+    if (!room || !p || p.tab !== tab) return undefined;
+    this.attach(room, p, socketId);
     this.hooks.changed(room);
     return room;
   }
@@ -760,24 +795,51 @@ export class Lobby {
     this.hooks.changed(room);
   }
 
+  /** A game is on. A marathon under way counts too: leaving would wipe it out. */
+  private underWay(room: Room) {
+    const m = room.marathon;
+    return room.status === 'playing' || (!!m && m.picks.length > 0 && !marathonOutcome(m));
+  }
+
+  /** The game a player can go back to: under way, with none of their tabs in it. */
+  awayGame(playerId: PlayerId): AwayGame | null {
+    const room = this.playerRoom.get(playerId);
+    if (!room || room.player(playerId)?.socketId !== null || !this.underWay(room)) return null;
+    return { code: room.code, gameId: room.status === 'playing' ? room.gameId : null };
+  }
+
   /** A disconnected player keeps their seat for a while. */
   private away(room: Room, p: Player) {
-    // A marathon under way waits as long as a game: leaving would wipe it out.
-    const m = room.marathon;
-    const busy = room.status === 'playing' || (!!m && m.picks.length > 0 && !marathonOutcome(m));
+    const busy = this.underWay(room);
     const delay = busy ? GRACE_PLAYING_MS : GRACE_MS;
     clearTimeout(p.timer);
-    p.timer = setTimeout(() => this.removePlayer(room, p.id), delay);
+    p.waiting = false;
+    p.timer = setTimeout(() => {
+      if (busy || room.players.some((x) => x.socketId !== null)) return this.removePlayer(room, p.id);
+      p.waiting = true;
+      p.timer = setTimeout(() => this.removePlayer(room, p.id), GRACE_EMPTY_MS - delay);
+    }, delay);
   }
 
-  private attach(p: Player, socketId: string) {
+  private attach(room: Room, p: Player, socketId: string) {
     clearTimeout(p.timer);
     p.timer = undefined;
+    p.waiting = false;
+    const back = p.socketId === null;
     p.socketId = socketId;
+    // Someone is here again: who is still away doesn't hold their seat for long.
+    if (back) for (const other of room.players) if (other.waiting) this.away(room, other);
   }
 
-  private addPlayer(room: Room, id: PlayerId, socketId: string, name: unknown, look: PlayerLook | null) {
-    room.players.push({ id, name: cleanName(name), ...(look ?? NO_LOOK), socketId });
+  private addPlayer(
+    room: Room,
+    id: PlayerId,
+    socketId: string,
+    name: unknown,
+    look: PlayerLook | null,
+    tab: string | null,
+  ) {
+    room.players.push({ id, name: cleanName(name), ...(look ?? NO_LOOK), socketId, tab });
     this.playerRoom.set(id, room);
     // Who asked for the rematch asked to play with other players.
     room.rematch.clear();
@@ -806,11 +868,13 @@ export class Lobby {
     if (!p) return;
     clearTimeout(p.timer);
     room.players = room.players.filter((x) => x !== p);
+    // Who is already out of the game (e.g. bankrupt) doesn't stop the others.
+    const out = room.status === 'playing' && !!room.game.isOut?.(room.state, id);
     // The others stay on the result, with their name on the table; whoever
     // asked for the rematch asked to play with them.
     room.rematch.clear();
     // Only who played the game: someone who joined after it and left again isn't listed.
-    if (room.status === 'finished' && !room.marathon && room.game.participants(room.state).includes(id)) {
+    if ((room.status === 'finished' || out) && !room.marathon && room.game.participants(room.state).includes(id)) {
       room.gone.push({ id, name: p.name, avatar: p.avatar, title: p.title, frame: p.frame });
     }
     room.partners = room.partners.filter((pair) => !pair.includes(id));
@@ -824,7 +888,7 @@ export class Lobby {
       return;
     }
     if (room.hostId === id) room.hostId = room.players[0].id;
-    if (room.status === 'playing') this.interrupt(room);
+    if (room.status === 'playing' && !out) this.interrupt(room);
     if (room.marathon) {
       // A marathon is between two players: whoever joins starts a new one.
       room.resetMarathon();

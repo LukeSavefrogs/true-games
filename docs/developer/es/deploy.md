@@ -20,7 +20,7 @@ El servicio gratuito se duerme cuando nadie lo usa: la primera visita después t
 
 ## Publicar una versión
 
-1. En una pull request, mueve las entradas `[Unreleased]` de los tres changelogs bajo la nueva versión, y actualiza `version` en cada `package.json` y en `package-lock.json`. La app muestra esta versión.
+1. En una pull request, mueve las entradas `[Unreleased]` de los tres changelogs bajo la nueva versión, y actualiza `version` en cada `package.json` y en `package-lock.json`. La app muestra esta versión. La [skill `release`](../../../.claude/skills/release/SKILL.md) enumera todos los pasos y comandos.
 2. Cuando esté en `main`, crea la release `vX.Y.Z` en GitHub. Sus notas se rellenan desde `CHANGELOG.md` (`.github/workflows/release-notes.yml`).
 3. Publicar la release la despliega (`.github/workflows/deploy.yml`). Un push a `main` no despliega. Las pre-releases no se despliegan.
 4. Antes de desplegar, el workflow vuelve a ejecutar todos los tests y la comprobación de la imagen en el commit de la release. Si alguno falla, no se despliega nada: corrígelo y publica una nueva release.
@@ -57,7 +57,9 @@ Las partidas sobreviven igualmente a un despliegue: el servidor viejo guarda las
 
 ## Vistas previas de las pull requests
 
-Cada pull request tiene una vista previa en Render, con una base de datos SQLite desechable: los datos de prueba nunca llegan a producción. Las vistas previas tienen `ENVIRONMENT=preview` y solo escriben los correos en el log.
+Añade la etiqueta `render-preview` a una pull request para tener una vista previa en Render, con una base de datos SQLite desechable: los datos de prueba nunca llegan a producción. Las vistas previas tienen `ENVIRONMENT=preview` y solo escriben los correos en el log.
+
+Mientras tenga la etiqueta, cada push vuelve a construir la vista previa y gasta los minutos de build gratuitos del mes, los mismos de producción. Cuando se acaban, tampoco se pueden desplegar las releases: añade la etiqueta solo cuando quieras probar los cambios, y quítala para borrar la vista previa.
 
 Cuando una pull request se une o se cierra, el workflow **Preview cleanup** (`.github/workflows/preview-cleanup.yml`) borra sus deployments y su environment en GitHub. Ejecútalo a mano para limpiar todas las pull requests cerradas (marca **dry_run** para ver solo la lista).
 
@@ -76,7 +78,8 @@ Sin él, el workflow solo borra los deployments. El token caduca: renuévalo cua
 | `PUSH_PUBLIC_KEY`, `PUSH_PRIVATE_KEY` | Claves de las notificaciones push. Créalas una vez con `npx web-push generate-vapid-keys` y no las cambies: claves nuevas apagan las notificaciones en todos los dispositivos. Sin ellas, en producción no se envía ninguna notificación; desarrollo y vistas previas usan claves temporales |
 | `PUSH_SUBJECT` | Contacto para los servicios push de los navegadores: `mailto:tu@example.com` o la dirección del sitio (predeterminado: `MAIL_APP_URL` si empieza por `https://`) |
 | `ENVIRONMENT` | `production` (por defecto) o `preview`; las vistas previas siempre son `preview` |
+| `VITE_DISCORD_URL` | Invitación al servidor de Discord (`https://discord.gg/...`): muestra un botón de Discord en la barra superior. Se lee al crear la imagen (`docker build --build-arg`; Render la pasa solo). Si falta: ningún botón |
 
 ## Actualizaciones de la app
 
-La app instalada busca una versión nueva cada hora y cuando vuelve a la pantalla. Se actualiza sola, pero nunca durante una partida ni mientras el jugador escribe. Fuera de las partidas, una versión nueva encontrada justo al abrir la página se instala enseguida, así que normalmente basta con recargar para tenerla. Durante una partida, un aviso le dice al jugador que se actualizará cuando salga.
+La app instalada busca una versión nueva cada hora y cuando vuelve a la pantalla. Se actualiza sola, pero nunca durante una partida ni mientras el jugador escribe. Fuera de las partidas, una versión nueva lista antes de que el jugador toque la página se instala enseguida, así que normalmente basta con abrir la app y esperar para tenerla. Durante una partida, un aviso le dice al jugador que se actualizará cuando salga.

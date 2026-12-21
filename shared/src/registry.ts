@@ -1,6 +1,7 @@
 import type { TurnBasedGame } from './game';
 import { airhockey } from './games/airhockey';
 import { battleship } from './games/battleship';
+import { boardrent } from './games/boardrent';
 import { chess } from './games/chess';
 import { dama } from './games/dama';
 import { farkle } from './games/farkle';
@@ -19,6 +20,7 @@ import { oca } from './games/oca';
 import { rps } from './games/rps';
 import { rubamazzo } from './games/rubamazzo';
 import { scopa } from './games/scopa';
+import { segreti } from './games/segreti';
 import { solitaire } from './games/solitaire';
 import { sudoku } from './games/sudoku';
 import { mole } from './games/mole';
@@ -51,6 +53,8 @@ export const games = {
   fivedice,
   habanero,
   drawpass,
+  boardrent,
+  segreti,
 } satisfies Record<string, TurnBasedGame<any, any>>;
 import { scartino } from './games/scartino';
 
@@ -73,8 +77,11 @@ export type SoloGameId = (typeof SOLO_GAMES)[number];
  */
 export const SOLO_MODE_GAMES = ['solitaire', 'sudoku', 'mole'] as const satisfies readonly GameId[];
 
-/** Games without a winner: they end in a draw for everyone, so no marathons and no missions to win them. */
-export const NO_WINNER_GAMES = ['drawpass'] as const satisfies readonly GameId[];
+/**
+ * Games without a winner (e.g. party games where everyone writes a story):
+ * they end in a draw for everyone, so no marathons and no missions to win them.
+ */
+export const NO_WINNER_GAMES = ['drawpass', 'segreti'] as const satisfies readonly GameId[];
 export type WinnableGameId = Exclude<GameId, (typeof NO_WINNER_GAMES)[number]>;
 
 export const hasWinner = (id: GameId): id is WinnableGameId => !(NO_WINNER_GAMES as readonly GameId[]).includes(id);
@@ -123,10 +130,22 @@ export const ADDED_AT: Record<GameId | SoloGameId, string> = {
   habanero: '2026-12-18T13:59:50+01:00',
   blockpuzzle: '2026-12-18T16:50:25+01:00',
   drawpass: '2026-12-19T12:00:00+01:00',
+  boardrent: '2026-12-19T15:04:20+01:00',
+  segreti: '2026-12-21T11:51:47+01:00',
 };
 
 /** Kinds of games, to browse the catalog by category. */
-export const CATEGORIES = ['cards', 'board', 'dice', 'strategy', 'puzzle', 'words', 'arcade', 'quick'] as const;
+export const CATEGORIES = [
+  'cards',
+  'board',
+  'dice',
+  'strategy',
+  'puzzle',
+  'words',
+  'arcade',
+  'quick',
+  'party',
+] as const;
 export type GameCategory = (typeof CATEGORIES)[number];
 
 /** The categories of each game of the catalog (the first is its main one). */
@@ -141,6 +160,7 @@ export const CATEGORY: Record<GameId | SoloGameId, readonly [GameCategory, ...Ga
   solitaire: ['cards', 'puzzle'],
   ludo: ['board', 'dice'],
   oca: ['board', 'dice'],
+  boardrent: ['board', 'strategy'],
   farkle: ['dice'],
   fivedice: ['dice'],
   chess: ['board', 'strategy'],
@@ -156,7 +176,8 @@ export const CATEGORY: Record<GameId | SoloGameId, readonly [GameCategory, ...Ga
   blockpuzzle: ['puzzle'],
   memory: ['puzzle', 'arcade', 'quick'],
   hangman: ['words', 'quick'],
-  drawpass: ['words'],
+  drawpass: ['party', 'words'],
+  segreti: ['party'],
   snake: ['arcade'],
   mole: ['arcade', 'quick'],
   airhockey: ['arcade', 'quick'],

@@ -15,6 +15,8 @@ ARG VITE_TURN_GAP_MS
 ARG VITE_TURN_REMINDER_MS
 # How much longer the computer's pauses can be, in percent (empty: 20).
 ARG VITE_CPU_PAUSE_LONGER_PERCENT
+# Invite to the Discord server (empty: no Discord button).
+ARG VITE_DISCORD_URL
 RUN npm run build -w client && npm run build -w server
 
 # Only the packages the bundled server loads at run time (esbuild leaves

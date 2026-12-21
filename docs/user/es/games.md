@@ -2,11 +2,11 @@
 
 ## Encontrar un juego
 
-Toca **Explora nuestros juegos** para abrir el catálogo.
+Toca **Explora nuestros juegos** y elige a qué jugar: **Todos los juegos**, **Tablero**, **Cartas y Dados**, **Arcade**, **Casual** o **Lógica**. Un juego puede estar en más de una. **Categorías** te devuelve a la elección.
 
 - Toca la estrella de un juego para marcarlo como favorito: los favoritos quedan arriba, salvo en los dos órdenes **Más jugados**.
 - El botón con dos flechas muestra el orden de los demás juegos. Tócalo para elegir **Más recientes**, **Orden alfabético**, **Más jugados por ti** o **Más jugados por todos**: tu elección se guarda en este dispositivo.
-- Busca un juego por nombre, o por otro nombre con el que se conoce. **Filtros** muestra solo los juegos para cierto número de jugadores o de una categoría (cartas, tablero, dados, estrategia, rompecabezas, palabras, arcade, rápidos).
+- Busca un juego por nombre, o por otro nombre con el que se conoce. **Filtros** muestra solo los juegos para cierto número de jugadores o de una categoría (cartas, tablero, dados, estrategia, rompecabezas, palabras, arcade, rápidos, fiesta).
 
 Cada juego tiene sus **Reglas**, antes de la partida y durante ella.
 
@@ -29,9 +29,9 @@ El resultado aparece sobre la mesa. Toca la flecha para hacerlo pequeño y ver l
 
 ## Maratón
 
-Un desafío entre dos jugadores en 3 o 5 juegos distintos. Toca **Maratón** bajo el título del catálogo.
+Un desafío entre dos jugadores en 3 o 5 juegos distintos. Toca **Maratón** junto a las categorías.
 
-1. Por turnos, cada jugador elige un juego. Los juegos sin ganador, como DrawPass, no están en la lista.
+1. Por turnos, cada jugador elige un juego. Los juegos sin ganador, como Secretos de papel y DrawPass, no están en la lista.
 2. Se juegan en orden. Gana el maratón quien gane más partidas.
 
 En línea, quien gana recibe un bonus de 15 puntos (3 juegos) o 25 puntos (5 juegos), si las partidas duraron de media al menos un minuto.

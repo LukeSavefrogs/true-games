@@ -78,7 +78,10 @@ export function EndScreen({
         <OutcomeIcon outcome={outcome} size={20} />
         <span>{title ?? outcomeText(outcome)}</span>
         {rematchCount && (
-          <span className="rematch-count with-icon" title={t`Hanno chiesto la rivincita`}>
+          <span
+            className="rematch-count with-icon"
+            title={rematchLabel ? t`Hanno chiesto una nuova partita` : t`Hanno chiesto la rivincita`}
+          >
             <RotateCcw size={14} /> {rematchCount}
           </span>
         )}

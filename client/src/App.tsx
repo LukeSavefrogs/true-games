@@ -6,12 +6,14 @@ import { ErrorBoundary } from 'react-error-boundary';
 import { AccountMenu } from './components/AccountMenu';
 import { ActiveGameBanner } from './components/ActiveGameBanner';
 import { MuteButton } from './components/AudioSettings';
+import { DiscordLink } from './components/DiscordLink';
 import { InviteToasts } from './components/InviteToasts';
 import { PushNavigation } from './components/PushSettings';
 import { useLang } from './i18n';
 import { leaveIdleRoom } from './net/activeGame';
 import { socket } from './net/socket';
 import { AccountPage } from './pages/AccountPage';
+import { CatalogPage } from './pages/CatalogPage';
 import { FriendsPage } from './pages/FriendsPage';
 import { GamePage } from './pages/GamePage';
 import { Home } from './pages/Home';
@@ -51,6 +53,7 @@ export function App() {
             <NavLink to="/leaderboard" className="with-icon" aria-label={t`Classifica`} title={t`Classifica`}>
               <Trophy size={18} /> <span className="nav-label">{t`Classifica`}</span>
             </NavLink>
+            <DiscordLink />
             <MuteButton />
             <AccountMenu />
           </nav>
@@ -69,6 +72,7 @@ export function App() {
             <Routes>
               <Route path="/" element={<WelcomePage />} />
               <Route path="/games" element={<Home />} />
+              <Route path="/games/:section" element={<CatalogPage />} />
               <Route path="/leaderboard" element={<LeaderboardPage />} />
               <Route path="/account" element={<AccountPage />} />
               <Route path="/reset-password" element={<ResetPasswordPage />} />
@@ -109,7 +113,8 @@ export function App() {
 /**
  * On every (re)connection the server puts players back in their last room:
  * outside a room's page (and the spectator screen) leave it again, so a
- * closed game tab doesn't keep you seated (accounts stay connected everywhere).
+ * room left by this tab doesn't keep you seated (accounts stay connected everywhere).
+ * The server ignores it if you were seated from another tab or device.
  * A game in progress in this tab is kept, to go back to it.
  */
 function useLeaveOutsideRooms() {

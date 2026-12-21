@@ -12,6 +12,65 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 
 - **DrawPass** _(new game)_: the telephone game with drawings, online for 2 to 10 players. Write a phrase (or let the game make one up), draw the one you get, guess what others drew, then look through the albums together to see how each phrase changed.
 
+### Fixed
+
+- **Rooms**: on a computer, the row with the players is now in line with the rest of the page.
+
+## [0.13.0] - 2026-12-21
+
+### Added
+
+- **Paper Secrets** _(new game)_: the folded paper game, online for 2 to 10 players. Answer a question (who, where, when, what they said…), fold the sheet and pass it on without seeing what the others wrote, then unfold the sheets together and read the absurd stories. With **Show names**, the host reveals who wrote what.
+- **Board Rent**: two options for quicker games, also one against one. **Deal half the properties at random** gives half the properties to the players for free at the start, and **Progressive rents** makes rents 1.5× once everyone has completed a lap and 2× after 5 laps.
+- **Board Rent**: before the game, everyone chooses a pawn and a colour that nobody else has.
+- **Board Rent**: **Offer a draw** ends the game with no winner if all the other players accept.
+- **Board Rent**: **Lift mortgages** lifts several mortgages at once, showing the total before you confirm.
+- **Board Rent**: at an auction, **Raise…** lets you write your own bid, and the time stops while you write it.
+- **Discord**: a button in the top bar takes you to the site's Discord server.
+
+### Changed
+
+- **Game catalogue**: it now opens on six cards, **All games**, **Board**, **Cards and Dice**, **Arcade**, **Casual** and **Logic**. Choose one to see its games. The **Filters** also have a new **Party** category.
+- **Board Rent**: a rent you pay or collect shows in a short banner over the board, without stopping the game, and the list of what happened is folded away under **What happened**.
+- **Board Rent**: cards and payments show over the board without blocking it, and close by themselves after a few seconds or with a tap.
+
+### Fixed
+
+- **Dialogs**: scrolling inside a window no longer moves the page behind it.
+- **App updates**: if the site stays blank after an update, it now repairs itself and reloads. If it is already blank, close the app and open it again.
+
+## [0.12.1] - 2026-12-19
+
+### Added
+
+- **Board Rent**: sell houses and mortgage properties together from **Sell and mortgage**, even when you don't have enough money for the property you stopped on.
+- **Board Rent**: a clock shows how long the game has lasted, at the end too.
+
+### Changed
+
+- **Board Rent**: the two decks of cards are now in the middle of the board, with the dice below.
+
+### Fixed
+
+- **Board Rent**: on the way out of prison, the fee is paid and the bars go up before the pawn moves, not once it has stopped.
+- **App updates**: on a slow connection, the app now updates as soon as the new version is ready, if you haven't touched the page yet.
+- **App updates**: opening the app while the site is being updated no longer risks leaving a blank page.
+- **Online rooms**: a room stays open for 30 minutes while you are away, so friends who open its link no longer get "Room not found" because you switched to another app to send it. Opening the site on another device or tab no longer takes you out of the room either. If you close the tab during a game, **Back to the game** takes you back to it.
+
+## [0.12.0] - 2026-12-19
+
+### Added
+
+- **Board Rent** _(new game)_: buy properties, build houses and hotels and charge rent to bankrupt the others. For 2 to 6 players, online or against the CPU, with auctions, trades and mortgages. Tap a property to see its contract.
+
+### Changed
+
+- **Catch the Mole** and **15 Puzzle**: new covers in the game catalogue.
+
+### Fixed
+
+- **Habanero**: online, a player who is already out can leave the room, or lose the connection, without stopping the game for the others.
+
 ## [0.11.0] - 2026-12-18
 
 ### Added

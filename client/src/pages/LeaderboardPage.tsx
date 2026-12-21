@@ -1,5 +1,5 @@
 import { t } from '@lingui/core/macro';
-import type { LeaderboardRow, PlayerStats } from '@veroplay/shared';
+import { hasWinner, type GameId, type LeaderboardRow, type PlayerStats } from '@veroplay/shared';
 import { Medal, Trophy } from 'lucide-react';
 import { useEffect, useState } from 'react';
 import { Link } from 'react-router';
@@ -164,7 +164,11 @@ export function LeaderboardPage() {
               {stats.recent.map((r, i) => (
                 <li key={i} className={r.outcome}>
                   <span>{tr(findGame(r.gameId)?.name ?? r.gameId)}</span>
-                  <span>{{ win: t`Vittoria`, draw: t`Pareggio`, loss: t`Sconfitta` }[r.outcome]}</span>
+                  <span>
+                    {hasWinner(r.gameId as GameId)
+                      ? { win: t`Vittoria`, draw: t`Pareggio`, loss: t`Sconfitta` }[r.outcome]
+                      : t`Partita conclusa`}
+                  </span>
                   <b>+{r.points}</b>
                 </li>
               ))}

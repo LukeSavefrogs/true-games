@@ -12,6 +12,65 @@ Il formato si basa su [Keep a Changelog](https://keepachangelog.com/it-IT/1.1.0/
 
 - **DrawPass** _(nuovo gioco)_: il telefono senza fili con i disegni, online da 2 a 10 giocatori. Scrivi una frase (o falla generare al gioco), disegna quella che ricevi, indovina i disegni degli altri, poi sfogliate insieme gli album per scoprire com'è cambiata ogni frase.
 
+### Corretto
+
+- **Stanze**: su computer, la riga dei giocatori ora è allineata al resto della pagina.
+
+## [0.13.0] - 2026-12-21
+
+### Aggiunto
+
+- **Segreti di carta** _(nuovo gioco)_: il gioco del foglietto piegato, online da 2 a 10 giocatori. Rispondi a una domanda (chi, dove, quando, cosa si sono detti…), piega il foglio e passalo senza vedere cosa hanno scritto gli altri, poi aprite insieme i foglietti e leggete le storie assurde. Con **Mostra i nomi** l'host svela chi ha scritto cosa.
+- **Board Rent**: due opzioni per partite più veloci, anche uno contro uno. **Assegna casualmente metà delle proprietà** regala ai giocatori metà delle proprietà all'inizio, e **Affitti progressivi** porta gli affitti a 1,5× quando tutti hanno fatto un giro e a 2× dopo 5 giri.
+- **Board Rent**: prima della partita ognuno sceglie una pedina e un colore che nessun altro ha.
+- **Board Rent**: con **Proponi patta** la partita finisce senza vincitori se tutti gli altri accettano.
+- **Board Rent**: **Togli ipoteche** toglie più ipoteche insieme, mostrando il totale prima di confermare.
+- **Board Rent**: all'asta, **Rilancia…** ti fa scrivere la tua offerta, e il tempo si ferma mentre la scrivi.
+- **Discord**: un pulsante nella barra in alto porta al server Discord del sito.
+
+### Modificato
+
+- **Catalogo dei giochi**: ora si apre con sei riquadri, **Tutti i giochi**, **Tavolo**, **Carte e Dadi**, **Arcade**, **Casual** e **Logica**. Scegline uno per vedere i suoi giochi. Nei **Filtri** c'è anche la nuova categoria **Party**.
+- **Board Rent**: un affitto che paghi o ricevi compare in un breve avviso sul tabellone, senza fermare la partita, e l'elenco di quello che è successo è chiuso sotto **Cosa è successo**.
+- **Board Rent**: carte e pagamenti compaiono sul tabellone senza bloccarlo, e si chiudono da soli dopo pochi secondi o con un tocco.
+
+### Corretto
+
+- **Finestre**: scorrere dentro una finestra non sposta più la pagina sotto.
+- **Aggiornamenti dell'app**: se dopo un aggiornamento il sito resta bianco, ora si ripara da solo e si ricarica. Se è già bianco, chiudi l'app e riaprila.
+
+## [0.12.1] - 2026-12-19
+
+### Aggiunto
+
+- **Board Rent**: vendi case e ipoteca proprietà tutte insieme da **Vendi e ipoteca**, anche quando non hai abbastanza soldi per la proprietà su cui ti sei fermato.
+- **Board Rent**: un orologio mostra da quanto dura la partita, anche alla fine.
+
+### Modificato
+
+- **Board Rent**: i due mazzi di carte ora sono al centro del tabellone, con i dadi più in basso.
+
+### Corretto
+
+- **Board Rent**: quando esci di prigione, paghi e le sbarre si alzano prima che la pedina si muova, non quando si è fermata.
+- **Aggiornamenti dell'app**: con una connessione lenta, ora l'app si aggiorna appena la nuova versione è pronta, se non hai ancora toccato la pagina.
+- **Aggiornamenti dell'app**: aprire l'app mentre il sito si aggiorna non rischia più di lasciare la pagina bianca.
+- **Stanze online**: una stanza resta aperta per 30 minuti mentre sei via, così chi apre il link non trova più "Stanza non trovata" perché sei passato a un'altra app per mandarlo. Anche aprire il sito su un altro dispositivo o in un'altra scheda non ti fa più uscire dalla stanza. Se chiudi la scheda durante una partita, **Torna alla partita** ti riporta dentro.
+
+## [0.12.0] - 2026-12-19
+
+### Aggiunto
+
+- **Board Rent** _(nuovo gioco)_: compra proprietà, costruisci case e alberghi e fai pagare l'affitto per mandare gli altri in bancarotta. Da 2 a 6 giocatori, online o contro la CPU, con aste, scambi e ipoteche. Tocca una proprietà per vedere il suo contratto.
+
+### Modificato
+
+- **Acchiappa la talpa** e **Gioco del 15**: nuove copertine nel catalogo dei giochi.
+
+### Corretto
+
+- **Habanero**: online, chi è già stato eliminato può uscire dalla stanza, o perdere la connessione, senza fermare la partita degli altri.
+
 ## [0.11.0] - 2026-12-18
 
 ### Aggiunto

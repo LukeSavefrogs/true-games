@@ -8,12 +8,14 @@ import {
   type PlayerId,
   type RoomView,
   type SoloGameId,
+  type BoardRentView,
 } from '@veroplay/shared';
 import {
   Bird,
   Blocks,
   Brain,
   Brush,
+  ScrollText,
   ChessKnight,
   CircleDot,
   Club,
@@ -29,6 +31,7 @@ import {
   GripHorizontal,
   Hammer,
   HandGrab,
+  Landmark,
   Layers,
   LayoutGrid,
   PencilLine,
@@ -48,11 +51,13 @@ import blocksArt from '../assets/games/blocks.webp';
 import blockPuzzleArt from '../assets/games/blockpuzzle.webp';
 import airhockeyArt from '../assets/games/airhockey.webp';
 import battleshipArt from '../assets/games/battleship.webp';
+import boardrentArt from '../assets/games/boardrent.webp';
 import briscolaArt from '../assets/games/briscola.webp';
 import burracoArt from '../assets/games/burraco.webp';
 import chessArt from '../assets/games/chess.webp';
 import dominoArt from '../assets/games/domino.webp';
 import drawpassArt from '../assets/games/drawpass.webp';
+import segretiArt from '../assets/games/segreti.webp';
 import damaArt from '../assets/games/dama.webp';
 import farkleArt from '../assets/games/farkle.webp';
 import fivediceArt from '../assets/games/fivedice.webp';
@@ -74,6 +79,7 @@ import sudokuArt from '../assets/games/sudoku.webp';
 import trisArt from '../assets/games/tris.webp';
 import { lazyGame } from './lazyGame';
 import { HABANERO } from '../components/cards/timing';
+import { BOARD_RENT_MOVE_MS } from './boardrent/timing';
 import { OCA_MOVE_MS } from './oca/timing';
 
 // Game screens are downloaded only when opened (see lazyGame).
@@ -94,6 +100,9 @@ const AirHockeyRules = lazyGame(() => import('./airhockey/AirHockeyRules').then(
 const BattleshipLocal = lazyGame(() => import('./battleship/BattleshipLocal').then((m) => m.BattleshipLocal));
 const BattleshipOnline = lazyGame(() => import('./battleship/BattleshipOnline').then((m) => m.BattleshipOnline));
 const BattleshipRules = lazyGame(() => import('./battleship/BattleshipRules').then((m) => m.BattleshipRules));
+const BoardRentLocal = lazyGame(() => import('./boardrent/BoardRentLocal').then((m) => m.BoardRentLocal));
+const BoardRentOnline = lazyGame(() => import('./boardrent/BoardRentOnline').then((m) => m.BoardRentOnline));
+const BoardRentRules = lazyGame(() => import('./boardrent/BoardRentRules').then((m) => m.BoardRentRules));
 const BriscolaLocal = lazyGame(() => import('./briscola/BriscolaLocal').then((m) => m.BriscolaLocal));
 const BriscolaOnline = lazyGame(() => import('./briscola/BriscolaOnline').then((m) => m.BriscolaOnline));
 const BriscolaRules = lazyGame(() => import('./briscola/BriscolaRules').then((m) => m.BriscolaRules));
@@ -108,6 +117,8 @@ const DominoOnline = lazyGame(() => import('./domino/DominoOnline').then((m) => 
 const DominoRules = lazyGame(() => import('./domino/DominoRules').then((m) => m.DominoRules));
 const DrawPassOnline = lazyGame(() => import('./drawpass/DrawPassOnline').then((m) => m.DrawPassOnline));
 const DrawPassRules = lazyGame(() => import('./drawpass/DrawPassRules').then((m) => m.DrawPassRules));
+const SegretiOnline = lazyGame(() => import('./segreti/SegretiOnline').then((m) => m.SegretiOnline));
+const SegretiRules = lazyGame(() => import('./segreti/SegretiRules').then((m) => m.SegretiRules));
 const DamaLocal = lazyGame(() => import('./dama/DamaLocal').then((m) => m.DamaLocal));
 const DamaOnline = lazyGame(() => import('./dama/DamaOnline').then((m) => m.DamaOnline));
 const DamaRules = lazyGame(() => import('./dama/DamaRules').then((m) => m.DamaRules));
@@ -205,6 +216,8 @@ export interface OnlineGameUi extends BaseGameUi {
    * show it first (e.g. the reveal of the last round).
    */
   endDelayMs?: number;
+  /** How long the game lasted (ms), from its final state: shown on the end screen. */
+  playedMs?: (state: unknown) => number | null;
 }
 
 /** A single-player game, only on the device: no rooms, results or points. */
@@ -478,6 +491,21 @@ const games: Entry<GameUi>[] = [
     endDelayMs: OCA_MOVE_MS,
   },
   {
+    id: 'boardrent',
+    name: msg`Board Rent`,
+    icon: Landmark,
+    art: boardrentArt,
+    tagline: msg`Compra proprietà, costruisci alberghi e manda gli altri in bancarotta.`,
+    players: msg`2–6 giocatori`,
+    localModes: ['cpu'],
+    Local: BoardRentLocal,
+    Online: BoardRentOnline,
+    Rules: BoardRentRules,
+    // The last roll is shown before the end screen.
+    endDelayMs: BOARD_RENT_MOVE_MS,
+    playedMs: (state) => (state as BoardRentView).playedMs,
+  },
+  {
     id: 'snake',
     solo: true,
     name: msg`Snake`,
@@ -583,6 +611,17 @@ const games: Entry<GameUi>[] = [
     localModes: [],
     Online: DrawPassOnline,
     Rules: DrawPassRules,
+  },
+  {
+    id: 'segreti',
+    name: msg`Segreti di carta`,
+    icon: ScrollText,
+    art: segretiArt,
+    tagline: msg`Rispondi, piega il foglio e passalo: alla fine leggete storie assurde.`,
+    players: msg`2–10 giocatori`,
+    localModes: [],
+    Online: SegretiOnline,
+    Rules: SegretiRules,
   },
 ];
 

@@ -1,0 +1,166 @@
+import { ph, t } from '@lingui/core/macro';
+import {
+  BOARD_RENT_OPTIONS,
+  boardrent,
+  boardRentCpuMove,
+  boardRentView,
+  defaultOptions,
+  randomItem,
+  type BoardRentMove,
+  type BoardRentState,
+  type GameOptions,
+  type PlayerId,
+} from '@veroplay/shared';
+import { useEffect, useMemo, useState } from 'react';
+import type { LocalMode } from '..';
+import { LocalEnd } from '../../components/EndScreen';
+import { GameLength } from '../../components/GameClock';
+import { GameOptionsForm } from '../../components/GameOptionsForm';
+import { SetupButton } from '../../marathon/SetupButton';
+import { CPU_ROLL_MS, CPU_THINK_MS, varyCpuPause } from '../cpuTiming';
+import { SaveScope, useCountOnce, useSaved } from '../saveLocal';
+import { BoardRentTable } from './BoardRentTable';
+
+/** A game against 1–5 CPUs: no points awarded. */
+export function BoardRentLocal(_: { mode: LocalMode }) {
+  const [options, setOptions] = useSaved<GameOptions>('options', () => defaultOptions(BOARD_RENT_OPTIONS));
+  const [count, setCount] = useSaved<number | null>('count', null);
+
+  if (count === null) {
+    return (
+      <div className="game-area">
+        <div className="card stack center">
+          <h2>{t`Allenamento contro il computer`}</h2>
+          <GameOptionsForm defs={BOARD_RENT_OPTIONS} values={options} onChange={setOptions} />
+          <h3>{t`Quanti avversari?`}</h3>
+          <div className="row">
+            {[1, 2, 3, 4, 5].map((n) => (
+              <button key={n} className="btn" style={{ minWidth: 48 }} onClick={() => setCount(n)}>
+                {n === 1 ? t`1 contro 1` : n}
+              </button>
+            ))}
+          </div>
+          <p className="hint">
+            {t`Compra proprietà, completa i gruppi e costruisci: vince l'ultimo che non va in bancarotta.`}
+          </p>
+        </div>
+      </div>
+    );
+  }
+
+  const ids = ['tu', ...Array.from({ length: count }, (_, i) => `cpu${i + 1}`)];
+  return (
+    <SaveScope key={ids.join()} name="game">
+      <BoardRentGame ids={ids} options={options} onChange={() => setCount(null)} />
+    </SaveScope>
+  );
+}
+
+const isCpu = (id: PlayerId) => id.startsWith('cpu');
+
+function BoardRentGame({ ids, options, onChange }: { ids: PlayerId[]; options: GameOptions; onChange: () => void }) {
+  const [state, setState] = useSaved<BoardRentState>('state', () => boardrent.setup(ids, options));
+  const [score, setScore] = useSaved('score', { win: 0, loss: 0 });
+  const [busy, setBusy] = useState(false);
+  const view = useMemo(() => boardRentView(state, 'tu'), [state]);
+
+  // Once you're out the game is lost: the CPUs don't play on among themselves.
+  const out = !state.alive[state.players.indexOf('tu')];
+  const result = out ? { winners: state.players.filter((_, i) => state.alive[i]) } : boardrent.result(state);
+  const over = result !== null;
+  const current = boardrent.currentPlayer(state);
+
+  const name = (id: PlayerId) => {
+    if (id === 'tu') return t`Tu`;
+    return ids.length > 2 ? t`CPU ${ph({ n: id.slice(3) })}` : t`CPU`;
+  };
+
+  /** Once you're out the clock stops too. */
+  const stopClock = (s: BoardRentState): BoardRentState =>
+    s.endedAt === null && !s.alive[s.players.indexOf('tu')] ? { ...s, endedAt: Date.now() } : s;
+
+  function play(move: BoardRentMove, player: PlayerId) {
+    setState((s) => {
+      const check = boardrent.checkMove(s, move, player);
+      return check.ok ? stopClock(boardrent.applyMove(s, check.move, player)) : s;
+    });
+  }
+
+  // A draw counts neither way.
+  useCountOnce(over, () =>
+    setScore((s) =>
+      out || result?.winners.length ? (out ? { ...s, loss: s.loss + 1 } : { ...s, win: s.win + 1 }) : s,
+    ),
+  );
+
+  // The CPUs play once the last move has been shown; in an auction, one of those who can still bid.
+  useEffect(() => {
+    if (over || busy) return;
+    const { auction, draw, phase } = state;
+    // Several players can move at once: in an auction, one of the CPUs that can still bid;
+    // while choosing pawns or answering a draw, one of those still to do it.
+    const cpus = state.players.filter((id, i) => {
+      if (!isCpu(id)) return false;
+      if (phase === 'pick') return !state.ready?.[i];
+      if (draw) return state.alive[i] && i !== draw.from && draw.accepted[i] === null;
+      // Nobody bids while a player writes a raise.
+      if (!auction?.active[i] || (auction.holder ?? null) !== null) return false;
+      return i !== auction.bidder;
+    });
+    const player = phase === 'pick' || draw || auction ? randomItem(cpus) : current;
+    if (!player || !isCpu(player)) return;
+    const pause = state.trade || state.phase === 'buy' ? CPU_THINK_MS : CPU_ROLL_MS;
+    const timer = setTimeout(() => play(boardRentCpuMove(state, player), player), varyCpuPause(pause));
+    return () => clearTimeout(timer);
+  }, [state, current, over, busy]);
+
+  // Time limits.
+  useEffect(() => {
+    const at = boardrent.deadline!(state);
+    if (over || at === null) return;
+    const timer = setTimeout(
+      () => setState((s) => stopClock(boardrent.expire!(s, Math.max(Date.now(), at)))),
+      Math.max(0, at - Date.now()),
+    );
+    return () => clearTimeout(timer);
+  }, [state, over]);
+
+  function rematch() {
+    setState(boardrent.setup(ids, options));
+  }
+
+  return (
+    <div className="game-area">
+      {score.win + score.loss > 0 && (
+        <div className="scoreline">
+          <span>
+            {t`Vinte:`} <b>{score.win}</b>
+          </span>
+          <span>
+            {t`Perse:`} <b>{score.loss}</b>
+          </span>
+        </div>
+      )}
+      <BoardRentTable
+        view={view}
+        name={name}
+        you="tu"
+        onMove={(m) => !busy && !over && play(m, 'tu')}
+        tick={state}
+        onBusy={setBusy}
+        ended={over}
+      />
+      {result && !busy && (
+        <LocalEnd
+          result={result}
+          name={name}
+          you="tu"
+          onRematch={rematch}
+          detail={view.playedMs !== null && <GameLength ms={view.playedMs} />}
+        />
+      )}
+      <SetupButton onClick={onChange}>{t`Cambia opzioni`}</SetupButton>
+      <p className="hint">{t`Le partite contro il computer non assegnano punti in classifica.`}</p>
+    </div>
+  );
+}
