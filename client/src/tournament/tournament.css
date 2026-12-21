@@ -1,0 +1,90 @@
+/* On a computer: the games on the left, the rest beside them, always in sight. */
+@media (min-width: 900px) {
+  .form-page.tournament-page {
+    max-width: none;
+  }
+  .tournament-setup {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 22rem;
+    gap: 1.2rem;
+    align-items: start;
+  }
+  .tournament-page .room-head,
+  .tournament-setup .card {
+    max-width: none;
+    margin-inline: 0;
+  }
+  .tournament-setup .card:first-child {
+    margin-top: 0;
+  }
+  .tournament-side {
+    position: sticky;
+    top: 1rem;
+  }
+  .card.tournament-wide {
+    max-width: 960px;
+  }
+  .card.tournament-wide:has(.rounds-4) {
+    max-width: none;
+  }
+  .tournament-setup .marathon-pick-grid,
+  .tournament-wide .marathon-pick-grid {
+    grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+    gap: 0.8rem;
+  }
+}
+
+.match-banner {
+  display: flex;
+  justify-content: center;
+}
+
+/* Tall enough: the page fills the window and only the games scroll. */
+@media (min-width: 900px) and (min-height: 600px) {
+  .app:has(.tournament-page) {
+    box-sizing: border-box;
+    height: 100dvh;
+    padding-bottom: 1rem;
+  }
+  .app:has(.tournament-page),
+  main:has(.tournament-page),
+  .tournament-page,
+  .tournament-setup .card:has(.marathon-pick-grid) {
+    display: flex;
+    flex-direction: column;
+  }
+  main:has(.tournament-page),
+  .tournament-page,
+  .tournament-setup {
+    flex: 1;
+    min-height: 0;
+  }
+  .form-page.tournament-page {
+    width: 100%;
+  }
+  /* In a flex column the margins of title and text add up. */
+  .tournament-page h1 {
+    margin-bottom: 0;
+  }
+  .tournament-setup {
+    grid-template-rows: minmax(0, 1fr);
+  }
+  .tournament-setup .card:has(.marathon-pick-grid) {
+    box-sizing: border-box;
+    max-height: 100%;
+    margin-bottom: 0;
+  }
+  .tournament-setup .marathon-pick-grid {
+    min-height: 0;
+    /* Rows keep their height instead of shrinking to fit. */
+    grid-auto-rows: max-content;
+    /* Room for the card that rises under the pointer. */
+    padding: 3px 0.4rem 3px 0;
+    overflow-y: auto;
+  }
+  .tournament-side {
+    position: static;
+    max-height: 100%;
+    overflow-y: auto;
+  }
+}

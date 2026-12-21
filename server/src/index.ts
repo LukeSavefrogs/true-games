@@ -188,6 +188,14 @@ const lobby = new Lobby({
       console.error('Saving marathon bonus failed', e),
     );
   },
+  tournamentWon: (_room, winner, name, bonus) => {
+    recordBonus(winner, name, `tournament:${randomUUID()}`, bonus).catch((e) =>
+      console.error('Saving tournament bonus failed', e),
+    );
+  },
+  matchReady: (id, room, tournament) => {
+    io.to(personal(id)).emit('tournament:match', { code: room.code, tournament: tournament.code });
+  },
 });
 
 // --- Restarts (deploys) ---
@@ -378,7 +386,7 @@ io.on('connection', (socket) => {
     // Disconnected while waiting for the database: don't seat a dead socket.
     if (!socket.connected) return;
     if (!named.ok) return reply(ack, named);
-    const res = lobby.create(playerId, socket.id, named.name, named.look, p?.gameId, p?.marathon, tab);
+    const res = lobby.create(playerId, socket.id, named.name, named.look, p?.gameId, p?.marathon, tab, p?.tournament);
     if (!res.ok) return reply(ack, res);
     lobby.unwatch(socket.id);
     void upsertPlayer(playerId, named.name).catch((e) => console.error('Saving player failed', e));
@@ -392,9 +400,10 @@ io.on('connection', (socket) => {
     const named = await playerName(p?.name);
     if (!socket.connected) return;
     if (!named.ok) return reply(ack, named);
+    // Joining a started tournament makes this socket a spectator of it: stop watching the last room first.
+    lobby.unwatch(socket.id);
     const res = lobby.join(playerId, socket.id, named.name, named.look, p?.code, tab);
     if (!res.ok) return reply(ack, res);
-    lobby.unwatch(socket.id);
     void upsertPlayer(playerId, named.name).catch((e) => console.error('Saving player failed', e));
     enter(res.value.code);
     socket.emit('room:update', res.value.view(playerId));
@@ -435,6 +444,11 @@ io.on('connection', (socket) => {
 
   socket.on('marathon:pick', (p, ack) => {
     const error = lobby.pick(playerId, p?.gameId, p?.options);
+    reply<object>(ack, error ? { ok: false, error } : { ok: true });
+  });
+
+  socket.on('tournament:game', (p, ack) => {
+    const error = lobby.setTournamentGame(playerId, p?.gameId);
     reply<object>(ack, error ? { ok: false, error } : { ok: true });
   });
 
@@ -680,6 +694,7 @@ io.on('connection', (socket) => {
         from: { id: playerId, name: me.name, avatar: me.avatar },
         gameId: res.value.gameId,
         marathon: res.value.marathon !== null,
+        tournament: res.value.tournament !== null,
         code: res.value.code,
         team: res.value.invites.get(other)?.team ?? false,
       };

@@ -11,6 +11,7 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 ### Added
 
 - **DrawPass** _(new game)_: the telephone game with drawings, online for 2 to 10 players. Write a phrase (or let the game make one up), draw the one you get, guess what others drew, then look through the albums together to see how each phrase changed.
+- **Tournament** _(new mode)_: an online knockout for 6 or 14 players, with any game for two. The winner earns 25 or 50 bonus points. While you wait, or once out, you can watch the other matches from the bracket. Tap **Tournament**, next to **Marathon**.
 
 ### Fixed
 

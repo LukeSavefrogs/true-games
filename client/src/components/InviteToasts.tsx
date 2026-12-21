@@ -23,9 +23,11 @@ export function InviteToasts() {
                 <Swords size={16} />{' '}
                 {invite.marathon
                   ? t`${ph({ name })} ti sfida a una maratona`
-                  : invite.team
-                    ? t`${ph({ name })} ti vuole in squadra a ${ph({ game })}`
-                    : t`${ph({ name })} ti sfida a ${ph({ game })}`}
+                  : invite.tournament
+                    ? t`${ph({ name })} ti invita a un torneo di ${ph({ game })}`
+                    : invite.team
+                      ? t`${ph({ name })} ti vuole in squadra a ${ph({ game })}`
+                      : t`${ph({ name })} ti sfida a ${ph({ game })}`}
               </b>
             </span>
             <span className="toast-actions">

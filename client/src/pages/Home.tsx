@@ -1,5 +1,5 @@
 import { plural, t } from '@lingui/core/macro';
-import { Trophy } from 'lucide-react';
+import { Network, Trophy } from 'lucide-react';
 import { useEffect } from 'react';
 import { Link } from 'react-router';
 import { InstallBanner } from '../components/InstallBanner';
@@ -9,7 +9,7 @@ import { inSection, SECTION_IDS, SECTIONS } from '../games/categories';
 import { tr } from '../i18n';
 import { leaveIdleRoom } from '../net/activeGame';
 
-/** The sections of the catalog, as cards: each opens its games. The marathon fills the last place. */
+/** The sections of the catalog, as cards: each opens its games. The marathon and the tournament share the last place. */
 export function Home() {
   // Leaving again on every connection is done by the App.
   useEffect(leaveIdleRoom, []);
@@ -31,13 +31,22 @@ export function Home() {
             </Link>
           );
         })}
-        <Link to="/marathon" className="section-card marathon">
-          <Trophy aria-hidden />
-          <span className="section-text">
-            <strong>{t`Maratona`}</strong>
-            <span>{t`3 o 5 giochi di fila`}</span>
-          </span>
-        </Link>
+        <div className="section-modes">
+          <Link to="/marathon" className="section-card mode">
+            <Trophy aria-hidden />
+            <span className="section-text">
+              <strong>{t`Maratona`}</strong>
+              <span>{t`3 o 5 giochi di fila`}</span>
+            </span>
+          </Link>
+          <Link to="/tournament" className="section-card mode">
+            <Network aria-hidden />
+            <span className="section-text">
+              <strong>{t`Torneo`}</strong>
+              <span>{t`6 o 14 giocatori`}</span>
+            </span>
+          </Link>
+        </div>
       </div>
     </>
   );

@@ -54,8 +54,10 @@ export function setActiveGame(next: ActiveGame | null) {
 socket.on('room:update', (room: RoomView) => {
   if (!state || room.code !== state.code) return;
   // Interrupted (someone left) or you are no longer in it: nothing to go back to.
-  if (room.status === 'lobby' || !room.players.some((p) => p.id === state?.me)) setActiveGame(null);
-  else setActiveGame({ ...state, over: room.status === 'finished' });
+  // A tournament match still to be decided stays: it starts, or starts again, by itself.
+  const waiting = !!room.match && !room.match.winner;
+  if ((room.status === 'lobby' && !waiting) || !room.players.some((p) => p.id === state?.me)) setActiveGame(null);
+  else setActiveGame({ ...state, over: room.status === 'finished' && !waiting });
 });
 
 /** Your game with no tab open on it (e.g. you closed it), as told by the server. */

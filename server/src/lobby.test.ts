@@ -1032,3 +1032,261 @@ describe('game states', () => {
     expect(JSON.parse(JSON.stringify(state))).toEqual(state);
   });
 });
+
+describe('tournaments', () => {
+  const tournament = (size = 6) => {
+    const hooks = {
+      changed: vi.fn(),
+      finished: vi.fn(),
+      closed: vi.fn(),
+      reacted: vi.fn(),
+      tournamentWon: vi.fn(),
+      matchReady: vi.fn(),
+    };
+    const lobby = new Lobby(hooks);
+    const res = lobby.create('p0', 's-p0', 'p0', null, 'tris', undefined, null, { size });
+    if (!res.ok) throw new Error(res.error);
+    const hub = res.value;
+    for (let i = 1; i < size; i++) expect(join(lobby, hub, `p${i}`).ok).toBe(true);
+    return { hooks, lobby, hub };
+  };
+  /** Rooms of the matches waiting to be decided. */
+  const open = (lobby: Lobby, hub: Room) => {
+    const rooms = new Set<Room>();
+    for (const e of hub.tournament!.entrants) {
+      const r = lobby.roomOf(e.id);
+      if (r?.match && !r.match.winner) rooms.add(r);
+    }
+    return [...rooms];
+  };
+  const arrive = (lobby: Lobby, room: Room) => {
+    for (const p of [...room.players]) expect(join(lobby, room, p.id).ok).toBe(true);
+    expect(room.status).toBe('playing');
+  };
+  const turnOf = (room: Room) => {
+    const { players, turn } = room.state as TrisState;
+    return players[turn];
+  };
+  /** Plays a game of Tris: won by whoever starts, or a draw. */
+  const playTris = (lobby: Lobby, room: Room, cells = [0, 3, 1, 4, 2]) => {
+    for (const cell of cells) expect(lobby.move(turnOf(room), { cell })).toBeNull();
+    expect(room.status).toBe('finished');
+  };
+  const DRAW = [0, 1, 2, 4, 3, 5, 7, 6, 8];
+
+  it('needs a valid size and game, and starts when full, by the host', () => {
+    const { lobby } = setup();
+    expect(lobby.create('x', 's', 'X', null, 'tris', undefined, null, { size: 5 }).ok).toBe(false);
+    const res = lobby.create('p0', 's-p0', 'p0', null, 'tris', undefined, null, { size: 6 });
+    if (!res.ok) throw new Error(res.error);
+    expect(lobby.setTournamentGame('p0', 'forza4')).toBeNull();
+    expect(res.value.gameId).toBe('forza4');
+    expect(lobby.setTournamentGame('p0', 'snake')).not.toBeNull();
+    join(lobby, res.value, 'p1');
+    expect(lobby.setTournamentGame('p1', 'tris')).not.toBeNull();
+    expect(lobby.start('p0')).toBe('Il torneo non è ancora al completo');
+    for (const p of ['p2', 'p3', 'p4', 'p5']) join(lobby, res.value, p);
+    expect(join(lobby, res.value, 'p6').ok).toBe(false);
+    expect(lobby.start('p1')).not.toBeNull();
+    expect(lobby.start('p0')).toBeNull();
+  });
+
+  it.each([
+    [6, 5, 25],
+    [14, 13, 50],
+  ])('plays a tournament of %i through to the winner', (size, matches, bonus) => {
+    const { hooks, lobby, hub } = tournament(size);
+    lobby.start('p0');
+    let played = 0;
+    while (!hub.tournament!.outcome) {
+      const rooms = open(lobby, hub);
+      expect(rooms.length).toBeGreaterThan(0);
+      for (const room of rooms) arrive(lobby, room);
+      // Long enough for the bonus.
+      vi.advanceTimersByTime(60_000);
+      for (const room of rooms) {
+        playTris(lobby, room);
+        played++;
+      }
+      vi.advanceTimersByTime(10_000);
+    }
+    const { winner } = hub.tournament!.outcome!;
+    expect(played).toBe(matches);
+    expect(hooks.finished).toHaveBeenCalledTimes(matches);
+    expect(hub.tournament!.outcome).toEqual({ winner, bonus });
+    expect(hooks.tournamentWon).toHaveBeenCalledExactlyOnceWith(hub, winner, winner, bonus);
+    // Players can come back to see the bracket, others can't enter.
+    expect(join(lobby, hub, 'p1').ok).toBe(true);
+    expect(join(lobby, hub, 'stranger').ok).toBe(false);
+    vi.advanceTimersByTime(31 * 60_000);
+    expect(lobby.has(hub.code)).toBe(false);
+  });
+
+  it('gives no bonus for lightning games', () => {
+    const { hooks, lobby, hub } = tournament();
+    lobby.start('p0');
+    while (!hub.tournament!.outcome) {
+      for (const room of open(lobby, hub)) {
+        arrive(lobby, room);
+        playTris(lobby, room);
+      }
+      vi.advanceTimersByTime(10_000);
+    }
+    expect(hub.tournament!.outcome!.bonus).toBe(0);
+    expect(hooks.tournamentWon).not.toHaveBeenCalled();
+  });
+
+  it('plays a draw again, then decides by lot', () => {
+    const { lobby, hub } = tournament();
+    lobby.start('p0');
+    const [room] = open(lobby, hub);
+    arrive(lobby, room);
+    for (let i = 1; i <= 3; i++) {
+      playTris(lobby, room, DRAW);
+      expect(room.match!.draws).toBe(i);
+      if (i < 3) {
+        expect(room.match!.winner).toBeNull();
+        vi.advanceTimersByTime(5_000);
+        expect(room.status).toBe('playing');
+      }
+    }
+    expect(room.match!.winner).not.toBeNull();
+  });
+
+  it('gives the match to who stays, or who shows up', () => {
+    const { lobby, hub } = tournament();
+    lobby.start('p0');
+    const [left, absent] = open(lobby, hub);
+    arrive(lobby, left);
+    const [quitter, stays] = left.players.map((p) => p.id);
+    lobby.leave(quitter);
+    expect(left.match).toMatchObject({ winner: stays, forfeit: true });
+    const [here] = absent.players.map((p) => p.id);
+    join(lobby, absent, here);
+    vi.advanceTimersByTime(3 * 60_000);
+    expect(absent.match).toMatchObject({ winner: here, forfeit: true });
+  });
+
+  it('gives no bonus to who never had to play', () => {
+    const { hooks, lobby, hub } = tournament();
+    lobby.start('p0');
+    while (!hub.tournament!.outcome) {
+      for (const room of open(lobby, hub)) lobby.leave(room.players[0].id);
+      vi.advanceTimersByTime(10_000);
+    }
+    expect(hub.tournament!.outcome!.bonus).toBe(0);
+    expect(hooks.tournamentWon).not.toHaveBeenCalled();
+  });
+
+  it('takes the match from who stops moving', () => {
+    const { lobby, hub } = tournament();
+    lobby.start('p0');
+    const [room] = open(lobby, hub);
+    arrive(lobby, room);
+    vi.advanceTimersByTime(4 * 60_000);
+    lobby.move(turnOf(room), { cell: 0 });
+    const idle = turnOf(room);
+    vi.advanceTimersByTime(4 * 60_000);
+    expect(room.match!.winner).toBeNull();
+    vi.advanceTimersByTime(60_000);
+    expect(room.match).toMatchObject({ winner: room.players.find((p) => p.id !== idle)!.id, forfeit: true });
+  });
+
+  it('ends a real-time match nobody plays', () => {
+    const { lobby, hub } = tournament();
+    lobby.setTournamentGame('p0', 'airhockey');
+    lobby.start('p0');
+    const [room] = open(lobby, hub);
+    arrive(lobby, room);
+    const active = room.players[0].id;
+    vi.advanceTimersByTime(1_000);
+    expect(lobby.move(active, { x: 0.5, y: 0.8 })).toBeNull();
+    vi.advanceTimersByTime(3 * 60_000);
+    expect(room.status).toBe('playing');
+    vi.advanceTimersByTime(8 * 60_000);
+    expect(room.match!.winner).toBe(active);
+  });
+
+  it('is left only on purpose while a match is to be decided', () => {
+    const { lobby, hub } = tournament();
+    lobby.start('p0');
+    const [room] = open(lobby, hub);
+    const [a, b] = room.players.map((p) => p.id);
+    lobby.join(a, 's-a', a, null, room.code, 'tab');
+    lobby.leave(a, 'tab');
+    expect(room.match!.winner).toBeNull();
+    lobby.leave(a, 'tab', room.code);
+    expect(room.match!.winner).toBe(b);
+  });
+
+  it('starts a match when the second player reconnects from another page', () => {
+    const { lobby, hub } = tournament();
+    lobby.start('p0');
+    const [room] = open(lobby, hub);
+    const [a, b] = room.players.map((p) => p.id);
+    lobby.join(a, 's-a', a, null, room.code, 'tab');
+    lobby.disconnect(a, 's-a');
+    join(lobby, room, b);
+    expect(room.status).toBe('lobby');
+    lobby.connect(a, 's-a2', 'tab');
+    expect(room.status).toBe('playing');
+  });
+
+  it('remembers after a restart who had already moved', () => {
+    const { lobby, hub } = tournament();
+    lobby.setTournamentGame('p0', 'airhockey');
+    lobby.start('p0');
+    const [room] = open(lobby, hub);
+    arrive(lobby, room);
+    const active = room.players[0].id;
+    lobby.move(active, { x: 0.5, y: 0.8 });
+    const saved = JSON.parse(JSON.stringify(lobby.freeze()));
+    const next = setup().lobby;
+    for (const s of saved) next.restore(s);
+    const back = next.roomOf(active)!;
+    for (const p of [...back.players]) join(next, back, p.id);
+    expect([...back.lastMoves.keys()]).toEqual([active]);
+    vi.advanceTimersByTime(6 * 60_000);
+    expect(back.match!.winner).toBe(active);
+  });
+
+  it('keeps who is still in it out of other games', () => {
+    const { lobby, hub } = tournament();
+    const other = created(lobby);
+    lobby.start('p0');
+    const [room] = open(lobby, hub);
+    const [out, still] = room.players.map((p) => p.id);
+    lobby.leave(out);
+    expect(join(lobby, other, still)).toEqual({ ok: false, error: 'Sei ancora in gara in un torneo' });
+    expect(lobby.create(still, 's', still, null, 'tris').ok).toBe(false);
+    expect(join(lobby, other, out).ok).toBe(true);
+  });
+
+  it.each(['tris', 'forza4', 'rps'])('goes on after a restart between two rounds of %s', (game) => {
+    const { lobby, hub } = tournament();
+    lobby.setTournamentGame('p0', game);
+    lobby.start('p0');
+    for (const room of open(lobby, hub)) lobby.leave(room.players[0].id);
+    const saved = JSON.parse(JSON.stringify(lobby.freeze()));
+    const next = setup().lobby;
+    for (const s of saved) next.restore(s);
+    vi.advanceTimersByTime(30_000);
+    expect(hub.tournament!.entrants.filter((p) => next.roomOf(p.id)?.match?.round === 1)).toHaveLength(4);
+  });
+
+  it('goes on after a restart', () => {
+    const { lobby, hub } = tournament();
+    lobby.start('p0');
+    const [room] = open(lobby, hub);
+    arrive(lobby, room);
+    const saved = JSON.parse(JSON.stringify(lobby.freeze()));
+    const next = setup().lobby;
+    for (const s of saved) expect(next.restore(s)).toBe(true);
+    const back = next.roomOf(room.players[0].id)!;
+    expect(back.code).toBe(room.code);
+    for (const p of back.players) join(next, back, p.id);
+    playTris(next, back);
+    vi.advanceTimersByTime(30_000);
+    expect(next.roomOf(back.match!.winner!)!.match!.round).toBe(1);
+  });
+});

@@ -48,6 +48,16 @@ npm run e2e                       # builds, starts a server on an empty database
 
 On GitHub, CI runs the typecheck, the lint, the tests, the builds and the end-to-end tests on every pull request. The sound check and the workflow check run only when those files change.
 
+## Playing with bots
+
+To try an online game or a tournament alone, create the room and fill it with bots. Give the room code and how many you want (5 if you leave it out):
+
+```sh
+docker compose exec server npm run bots -w server -- ABCD 5
+```
+
+They stay until you stop the command. They can't play every game: in the others they leave and you win. The games they know are in `server/src/scripts/bots.ts`.
+
 ## Settings for development
 
 | Variable | What it does | Default |

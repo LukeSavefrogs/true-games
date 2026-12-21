@@ -2,6 +2,7 @@ import type { Lang, MsgParams } from './i18n';
 import type { GameOptions, GameResult, PlayerId } from './game';
 import type { Progress } from './avatars';
 import type { MarathonLength } from './marathon';
+import type { Bracket, TournamentSize } from './tournament';
 import type { MissionStatus } from './missions';
 import type { Reaction } from './reactions';
 import type { Outcome } from './points';
@@ -62,6 +63,10 @@ export interface RoomView {
   teams: number[] | null;
   /** Set in marathon rooms, where `gameId` is the game being played (or the next one). */
   marathon: MarathonView | null;
+  /** Set in tournament rooms: the players wait and follow the bracket here, and play each match in its own room. */
+  tournament: TournamentView | null;
+  /** Set in the room of a tournament's match. */
+  match: MatchView | null;
   /** After a game: players who asked for the rematch, which starts once all of them do. */
   rematch: PlayerId[];
   /** Players who left the room after the game, or during it once they were out (their names stay on the table). */
@@ -80,6 +85,30 @@ export interface MarathonView {
   points: Record<PlayerId, number>;
   /** Set once the marathon is over: `bonus` goes to the winner, if any. */
   outcome: { winner: PlayerId | null; bonus: number } | null;
+}
+
+/** A tournament room: who entered, the bracket once it starts and, at the end, who won. */
+export interface TournamentView {
+  size: TournamentSize;
+  /** Everyone who entered, also while they play their match elsewhere. */
+  entrants: PlayerInfo[];
+  /** Null until the host starts it. */
+  bracket: Bracket | null;
+  /** Set once the final is decided: `bonus` goes to the winner (0 for lightning games). */
+  outcome: { winner: PlayerId; bonus: number } | null;
+}
+
+/** The room of a tournament's match: where it belongs in the bracket. */
+export interface MatchView {
+  /** Code of the tournament room, to go back to the bracket. */
+  tournament: string;
+  round: number;
+  rounds: number;
+  /** Draws played so far: the match is played again. */
+  draws: number;
+  /** Set once the match is decided (also without a game, if a player left). */
+  winner: PlayerId | null;
+  forfeit: boolean;
 }
 
 export interface StatLine {
@@ -179,6 +208,8 @@ export interface GameInvite {
   gameId: GameId;
   /** A marathon room: `gameId` is not the game you will play. */
   marathon: boolean;
+  /** A tournament room. Missing from older servers. */
+  tournament?: boolean;
   code: string;
   /** Invited to play in their team (games in couples). */
   team: boolean;
@@ -228,9 +259,17 @@ export interface CatalogPrefs {
 }
 
 export interface ClientToServer {
-  /** With `marathon`, a marathon room (`gameId` is ignored); `lang` is for games with words. */
+  /**
+   * With `marathon`, a marathon room (`gameId` is ignored); `lang` is for
+   * games with words. With `tournament`, a tournament room of `size` players.
+   */
   'room:create': (
-    p: { gameId: string; name: string; marathon?: { length: unknown; lang?: unknown } },
+    p: {
+      gameId: string;
+      name: string;
+      marathon?: { length: unknown; lang?: unknown };
+      tournament?: { size: unknown };
+    },
     ack: (r: Ack<{ code: string }>) => void,
   ) => void;
   'room:join': (p: { code: string; name: string }, ack: (r: Ack<{ code: string; you: PlayerId }>) => void) => void;
@@ -248,6 +287,8 @@ export interface ClientToServer {
   'game:rematch': (p: { want: boolean }, ack: (r: Ack) => void) => void;
   /** Marathon rooms: adds a game to the queue, in your turn to pick. */
   'marathon:pick': (p: { gameId: string; options?: GameOptions }, ack: (r: Ack) => void) => void;
+  /** Tournament rooms: the host changes the game, before the start (its rules go back to the standard ones). */
+  'tournament:game': (p: { gameId: string }, ack: (r: Ack) => void) => void;
   /** Without `ack` for real-time games: the server doesn't reply. */
   'game:move': (move: unknown, ack?: (r: Ack) => void) => void;
   /** Sends an emoji or a preset phrase to the other players in the room. */
@@ -335,6 +376,8 @@ export interface ServerToClient {
   'friends:invited': (invite: GameInvite) => void;
   /** A friend turned down your invite. */
   'friends:declined': (p: { name: string }) => void;
+  /** Your next tournament match is ready in room `code`. */
+  'tournament:match': (p: { code: string; tournament: string }) => void;
   /** A player in the room sent a reaction. */
   'room:reaction': (p: { code: string; playerId: PlayerId; reaction: Reaction }) => void;
   /** The player finished a game (online or single-player): their missions may have moved on (`completed` were just completed). */

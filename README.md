@@ -6,7 +6,7 @@ Card games, board games and puzzles to play with friends online, against the com
 
 ## For players
 
-- [Playing](docs/user/en/games.md): catalogue, game modes, rematch, marathon
+- [Playing](docs/user/en/games.md): catalogue, game modes, rematch, marathon, tournament
 - [Points, levels and missions](docs/user/en/points.md)
 - [Account and settings](docs/user/en/account.md): friends, language, sound
 - [What's new](CHANGELOG.md): what changed in each version

@@ -31,6 +31,8 @@ interface Props {
   rematch?: ReactNode;
   /** Called before going back to the catalog (e.g. to leave the room). */
   onBack?: () => void;
+  /** Nowhere else to go (e.g. the next game starts by itself): no "Torna ai giochi". */
+  stay?: boolean;
 }
 
 /** End of game: the outcome, "Rivincita" and "Torna ai giochi". */
@@ -46,6 +48,7 @@ export function EndScreen({
   rematchCount,
   rematch,
   onBack,
+  stay,
 }: Props) {
   // A jingle when the game ends: a fanfare, a sad tune or a neutral one.
   useEffect(() => playSound(outcome), [outcome]);
@@ -124,9 +127,11 @@ export function EndScreen({
             <ListOrdered size={18} /> {t`Dettagli`}
           </button>
         )}
-        <Link to="/games" className="btn" onClick={onBack}>
-          <LayoutGrid size={18} /> {t`Torna ai giochi`}
-        </Link>
+        {!stay && (
+          <Link to="/games" className="btn" onClick={onBack}>
+            <LayoutGrid size={18} /> {t`Torna ai giochi`}
+          </Link>
+        )}
       </div>
     </div>
   );
