@@ -14,7 +14,7 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 
 ### Changed
 
-- **Rooms**: during an online game, a slim bar takes the place of the row with the players, so the game has more space and the chat button never covers it. Tap the avatars to see the names, the room code and the spectator screen. On a computer the bar is beside the game, with the names always in sight.
+- **Rooms**: during an online game, a slim bar takes the place of the row with the players, so the game has more space and the chat button never covers it. Tap the avatars to see the names, the room code and the spectator screen. It also shows the points, cards or time of each player, once instead of twice. On a computer the bar is beside the game, with the names always in sight.
 
 ### Fixed
 
