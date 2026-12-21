@@ -81,13 +81,7 @@ export function newBracket(players: readonly PlayerId[]): Bracket {
 }
 
 /** The bracket with match `index` of `round` won by `winner`, who moves to the next round. */
-export function decide(
-  bracket: Bracket,
-  round: number,
-  index: number,
-  winner: PlayerId,
-  forfeit = false,
-): Bracket {
+export function decide(bracket: Bracket, round: number, index: number, winner: PlayerId, forfeit = false): Bracket {
   const next = bracket.map((r) => r.map((m) => ({ ...m })));
   const m = next[round]?.[index];
   if (!m || m.winner !== null || (m.a !== winner && m.b !== winner)) return bracket;
@@ -103,9 +97,7 @@ export function decide(
 
 /** The bracket after a draw in match `index` of `round`: it's played again. */
 export function drawn(bracket: Bracket, round: number, index: number): Bracket {
-  return bracket.map((r, ri) =>
-    r.map((m, mi) => (ri === round && mi === index ? { ...m, draws: m.draws + 1 } : m)),
-  );
+  return bracket.map((r, ri) => r.map((m, mi) => (ri === round && mi === index ? { ...m, draws: m.draws + 1 } : m)));
 }
 
 /** Matches whose players are both known and still to be played, with where they are. */
