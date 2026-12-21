@@ -12,6 +12,39 @@
 .dp-turn:has(.dp-tools) .dp-paper {
   max-width: max(320px, min(100%, 100dvh - 31rem));
 }
+/* The sheet, and what goes with it: below, or beside it on a low computer screen. */
+.dp-work,
+.dp-side {
+  display: contents;
+}
+@media (min-width: 900px) and (max-height: 999px) {
+  .dp-area:has(.dp-side):has(.dp-paper) {
+    --sheet: clamp(240px, 100dvh - 23rem, 560px);
+  }
+  .dp-area:has(.dp-side):has(.dp-paper) > * {
+    max-width: calc(var(--sheet) + 19rem);
+  }
+  .dp-work:has(.dp-paper) {
+    display: grid;
+    grid-template-columns: var(--sheet) minmax(0, 1fr);
+    align-items: center;
+    gap: 1rem;
+  }
+  .dp-work:has(.dp-paper) .dp-side {
+    display: flex;
+    flex-direction: column;
+    gap: 0.8rem;
+  }
+  .dp-area .dp-turn .dp-work .dp-paper {
+    max-width: none;
+  }
+  .dp-side .dp-colors {
+    grid-template-columns: repeat(4, 1fr);
+  }
+  .dp-side .dp-tools {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
 .dp-status {
   display: flex;
   justify-content: space-between;
@@ -234,6 +267,15 @@
 .watch .dp-area .hint {
   font-size: 0.8em;
 }
+/* Even the longest guess fits its square. */
+.watch .dp-reveal .dp-step {
+  container-type: inline-size;
+}
+.watch .dp-reveal :is(.dp-sentence, .dp-missing) {
+  padding: 5cqi;
+  font-size: min(1.6em, 8.5cqi);
+  line-height: 1.2;
+}
 /* The whole album at a glance. */
 .watch .dp-area:has(.dp-summary) {
   width: min(62vw, 88vh);
@@ -260,5 +302,58 @@
   }
   .watch .dp-area:has(.dp-summary) {
     width: 92vw;
+  }
+}
+/* On a phone held upright the album is one column, to scroll. */
+@media (max-aspect-ratio: 1 / 1) and (max-width: 599px) {
+  .watch .dp-summary {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+/* On a phone on its side the page takes the whole height, with its words beside it. */
+@media (min-aspect-ratio: 1 / 1) and (max-height: 500px) {
+  .watch-game:has(.dp-area) {
+    align-items: flex-start;
+  }
+  .watch .dp-area,
+  .watch .dp-area:has(.dp-summary) {
+    width: 62vw;
+    flex-shrink: 0;
+  }
+  .watch .dp-summary {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .watch .dp-reveal {
+    --page: calc(100dvh - 6.5rem);
+    display: grid;
+    grid-template-columns: var(--page) minmax(0, 1fr);
+    grid-template-rows: auto auto 1fr;
+    column-gap: 1rem;
+  }
+  .watch .dp-reveal > *,
+  .watch .dp-reveal figcaption {
+    grid-column: 2;
+  }
+  .watch .dp-reveal .dp-step {
+    display: contents;
+  }
+  .watch .dp-reveal .dp-step > :not(figcaption) {
+    grid-column: 1;
+    grid-row: 1 / -1;
+  }
+  .watch .dp-reveal :is(.dp-sentence, .dp-missing) {
+    padding: calc(var(--page) * 0.05);
+    font-size: calc(var(--page) * 0.085); /* as in the albums: the longest guess fits */
+    line-height: 1.2;
+  }
+  .watch .dp-reveal .dp-head {
+    display: block;
+  }
+  .watch .dp-reveal h2 {
+    font-size: 1.1em;
+  }
+  .watch .dp-reveal .hint {
+    align-self: end;
+    text-align: left;
   }
 }

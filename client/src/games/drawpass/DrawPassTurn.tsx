@@ -109,24 +109,28 @@ function TextTurn({ view, sendMove }: TurnProps) {
         <h2>{first ? t`Scrivi una frase da far disegnare` : t`Che cosa rappresenta?`}</h2>
         <TimerChip seconds={seconds} label={t`Tempo rimasto`} />
       </div>
-      {strokes && <Drawing strokes={strokes} label={t`Disegno da indovinare`} />}
       {!first && !strokes && (
         <p className="dp-missing">{t`Chi doveva disegnare non ha fatto in tempo: scrivi una frase a piacere.`}</p>
       )}
-      <label htmlFor="dp-text">{first ? t`La tua frase` : t`La tua risposta`}</label>
-      <input
-        id="dp-text"
-        value={text}
-        maxLength={DRAWPASS_TEXT_MAX}
-        autoComplete="off"
-        enterKeyHint="send"
-        placeholder={first ? t`Es. un gatto che guida l'autobus` : t`Scrivi cosa vedi`}
-        onChange={(e) => setDraft({ text: e.target.value })}
-      />
-      <p className="hint dp-left">{t`Caratteri rimasti: ${left}`}</p>
-      <button className="btn primary" disabled={!ready}>
-        <Send size={18} /> {t`Invia`}
-      </button>
+      <div className="dp-work">
+        {strokes && <Drawing strokes={strokes} label={t`Disegno da indovinare`} />}
+        <div className="dp-side">
+          <label htmlFor="dp-text">{first ? t`La tua frase` : t`La tua risposta`}</label>
+          <input
+            id="dp-text"
+            value={text}
+            maxLength={DRAWPASS_TEXT_MAX}
+            autoComplete="off"
+            enterKeyHint="send"
+            placeholder={first ? t`Es. un gatto che guida l'autobus` : t`Scrivi cosa vedi`}
+            onChange={(e) => setDraft({ text: e.target.value })}
+          />
+          <p className="hint dp-left">{t`Caratteri rimasti: ${left}`}</p>
+          <button className="btn primary" disabled={!ready}>
+            <Send size={18} /> {t`Invia`}
+          </button>
+        </div>
+      </div>
     </form>
   );
 }
@@ -180,83 +184,87 @@ function DrawTurn({ view, sendMove }: TurnProps) {
       ) : (
         <p className="dp-sentence">{text}</p>
       )}
-      <Paper label={t`Foglio da disegno`}>
-        <ReactSketchCanvas
-          ref={canvas}
-          width="100%"
-          height="100%"
-          style={{ cursor: 'crosshair' }}
-          canvasColor={DRAWPASS_COLORS[DRAWPASS_ERASER]}
-          strokeColor={DRAWPASS_COLORS[pen]}
-          strokeWidth={strokeWidth(pen, width)}
-          onChange={onChange}
-        />
-      </Paper>
-      <div className="dp-colors" role="group" aria-label={t`Colori`}>
-        {DRAWPASS_COLORS.map(
-          (hex, i) =>
-            i !== DRAWPASS_ERASER && (
+      <div className="dp-work">
+        <Paper label={t`Foglio da disegno`}>
+          <ReactSketchCanvas
+            ref={canvas}
+            width="100%"
+            height="100%"
+            style={{ cursor: 'crosshair' }}
+            canvasColor={DRAWPASS_COLORS[DRAWPASS_ERASER]}
+            strokeColor={DRAWPASS_COLORS[pen]}
+            strokeWidth={strokeWidth(pen, width)}
+            onChange={onChange}
+          />
+        </Paper>
+        <div className="dp-side">
+          <div className="dp-colors" role="group" aria-label={t`Colori`}>
+            {DRAWPASS_COLORS.map(
+              (hex, i) =>
+                i !== DRAWPASS_ERASER && (
+                  <button
+                    key={hex}
+                    type="button"
+                    className="dp-color"
+                    style={{ background: hex }}
+                    aria-label={tr(COLOR_NAMES[i])}
+                    aria-pressed={i === pen}
+                    onClick={() => {
+                      setColor(i);
+                      setErasing(false);
+                    }}
+                  />
+                ),
+            )}
+          </div>
+          <div className="dp-tools">
+            {DRAWPASS_WIDTHS.map((w, i) => (
               <button
-                key={hex}
+                key={w}
                 type="button"
-                className="dp-color"
-                style={{ background: hex }}
-                aria-label={tr(COLOR_NAMES[i])}
-                aria-pressed={i === pen}
-                onClick={() => {
-                  setColor(i);
-                  setErasing(false);
-                }}
-              />
-            ),
-        )}
-      </div>
-      <div className="dp-tools">
-        {DRAWPASS_WIDTHS.map((w, i) => (
-          <button
-            key={w}
-            type="button"
-            className="dp-tool"
-            aria-label={tr(WIDTH_NAMES[i])}
-            aria-pressed={i === width}
-            onClick={() => setWidth(i)}
-          >
-            <span className="dp-dot" style={{ width: 6 + i * 7, height: 6 + i * 7 }} />
+                className="dp-tool"
+                aria-label={tr(WIDTH_NAMES[i])}
+                aria-pressed={i === width}
+                onClick={() => setWidth(i)}
+              >
+                <span className="dp-dot" style={{ width: 6 + i * 7, height: 6 + i * 7 }} />
+              </button>
+            ))}
+            <button
+              type="button"
+              className="dp-tool"
+              aria-label={t`Gomma`}
+              title={t`Gomma`}
+              aria-pressed={erasing}
+              onClick={() => setErasing(!erasing)}
+            >
+              <Eraser size={20} />
+            </button>
+            <button
+              type="button"
+              className="dp-tool"
+              aria-label={t`Annulla l'ultimo tratto`}
+              title={t`Annulla l'ultimo tratto`}
+              onClick={() => canvas.current?.undo()}
+            >
+              <Undo2 size={20} />
+            </button>
+            <button
+              type="button"
+              className="dp-tool"
+              aria-label={t`Pulisci il foglio`}
+              title={t`Pulisci il foglio`}
+              disabled={empty}
+              onClick={() => canvas.current?.clearCanvas()}
+            >
+              <Trash2 size={20} />
+            </button>
+          </div>
+          <button type="button" className="btn primary" disabled={empty} onClick={send}>
+            <Send size={18} /> {t`Invia`}
           </button>
-        ))}
-        <button
-          type="button"
-          className="dp-tool"
-          aria-label={t`Gomma`}
-          title={t`Gomma`}
-          aria-pressed={erasing}
-          onClick={() => setErasing(!erasing)}
-        >
-          <Eraser size={20} />
-        </button>
-        <button
-          type="button"
-          className="dp-tool"
-          aria-label={t`Annulla l'ultimo tratto`}
-          title={t`Annulla l'ultimo tratto`}
-          onClick={() => canvas.current?.undo()}
-        >
-          <Undo2 size={20} />
-        </button>
-        <button
-          type="button"
-          className="dp-tool"
-          aria-label={t`Pulisci il foglio`}
-          title={t`Pulisci il foglio`}
-          disabled={empty}
-          onClick={() => canvas.current?.clearCanvas()}
-        >
-          <Trash2 size={20} />
-        </button>
+        </div>
       </div>
-      <button type="button" className="btn primary" disabled={empty} onClick={send}>
-        <Send size={18} /> {t`Invia`}
-      </button>
     </div>
   );
 }

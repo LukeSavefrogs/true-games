@@ -7833,12 +7833,12 @@ msgid "Che cosa rappresenta?"
 msgstr "What does it show?"
 
 #: src/games/drawpass/DrawPassTurn.tsx
-msgid "Disegno da indovinare"
-msgstr "Drawing to guess"
-
-#: src/games/drawpass/DrawPassTurn.tsx
 msgid "Chi doveva disegnare non ha fatto in tempo: scrivi una frase a piacere."
 msgstr "The player before you ran out of time to draw: write any sentence you like."
+
+#: src/games/drawpass/DrawPassTurn.tsx
+msgid "Disegno da indovinare"
+msgstr "Drawing to guess"
 
 #: src/games/drawpass/DrawPassTurn.tsx
 msgid "La tua frase"
