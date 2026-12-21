@@ -322,6 +322,11 @@ msgstr "Termina primero la partida en curso"
 
 #. js-lingui-explicit-id
 #: ../server/src/lobby.ts
+msgid "Sei ancora in gara in un torneo"
+msgstr "Todavía sigues en un torneo"
+
+#. js-lingui-explicit-id
+#: ../server/src/lobby.ts
 msgid "Maratona non valida"
 msgstr "Maratón no válido"
 
@@ -12267,7 +12272,6 @@ msgid "{total, plural, one {# punto dalle partite della maratona} other {# punti
 msgstr "{total, plural, one {# punto de las partidas del maratón} other {# puntos de las partidas del maratón}}"
 
 #: src/marathon/MarathonRoom.tsx
-#: src/tournament/TournamentRoom.tsx
 msgid "Niente bonus: le partite sono state troppo brevi (in media meno di un minuto)."
 msgstr "Sin bonificación: las partidas fueron demasiado cortas (menos de un minuto de media)."
 
@@ -13083,6 +13087,10 @@ msgid "Bonus del torneo: +{bonus} punti"
 msgstr "Bonus del torneo: +{bonus} puntos"
 
 #: src/tournament/TournamentRoom.tsx
+msgid "Niente bonus: chi vince deve aver giocato, in media almeno un minuto a partita."
+msgstr "Sin bonus: quien gana debe haber jugado, de media al menos un minuto por partida."
+
+#: src/tournament/TournamentRoom.tsx
 msgid "Tocca una partita in corso per guardarla."
 msgstr "Toca una partida en curso para verla."
 
@@ -13093,6 +13101,10 @@ msgstr "Ver el cuadro"
 #: src/tournament/TournamentRoom.tsx
 msgid "Il tuo avversario non c'è: vinci la sfida."
 msgstr "Tu rival no está: ganas el duelo."
+
+#: src/tournament/TournamentRoom.tsx
+msgid "Non hai mosso per 5 minuti: hai perso la sfida."
+msgstr "No has movido en 5 minutos: has perdido el duelo."
 
 #: src/tournament/TournamentRoom.tsx
 msgid "La partita parte da sola. Chi non arriva entro 3 minuti perde la sfida."

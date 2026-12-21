@@ -95,14 +95,16 @@ function Room({ code, name, changeName }: { code: string; name: string; changeNa
   } = useRoom(code, name);
   const [copied, setCopied] = useState(false);
   const playing = !!me && room?.status === 'playing' && room.players.some((p) => p.id === me);
+  // Leaving a tournament match before it's decided loses it, also between its games.
+  const binding = playing || (!!me && !!room?.match && !room.match.winner);
   // Kept while you look at other pages, to come back here; dropped once you
   // see the game over (or can't get back in).
   const gameId = room?.gameId;
   const settled = !!error || (!!room && !!me);
   useEffect(() => {
-    if (playing && gameId && me) setActiveGame({ code, gameId, me });
+    if (binding && gameId && me) setActiveGame({ code, gameId, me });
     else if (settled && currentActiveGame()?.code === code) setActiveGame(null);
-  }, [playing, settled, code, gameId, me]);
+  }, [binding, settled, code, gameId, me]);
   // Fetch the game's screens while the room waits in the lobby.
   useEffect(() => {
     const game = findOnlineGame(gameId);
@@ -127,8 +129,6 @@ function Room({ code, name, changeName }: { code: string; name: string; changeNa
   // Going back (or "Esci") asks first, while the game is on.
   const [confirmLeave, setConfirmLeave] = useState(false);
   const out = playing && !!getGame(room.gameId)?.isOut?.(room.state, me);
-  // Leaving a tournament match before it's decided loses it, also between its games.
-  const binding = playing || (!!me && !!room?.match && !room.match.winner);
   useBackGuard(binding, `/room/${code}`, () => setConfirmLeave(true));
   // The game ended meanwhile: don't ask again at the rematch.
   useEffect(() => {
@@ -373,7 +373,7 @@ function Room({ code, name, changeName }: { code: string; name: string; changeNa
       {room.status === 'playing' && marathon && <MarathonBanner room={marathon} />}
 
       {match && <MatchBanner match={match} />}
-      {match && room.status === 'lobby' && <MatchLobby match={match} />}
+      {match && room.status === 'lobby' && <MatchLobby match={match} me={me} />}
       {tournament &&
         (started ? (
           <TournamentBoard room={tournament} me={me} />

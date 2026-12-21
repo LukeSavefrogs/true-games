@@ -123,7 +123,7 @@ export function TournamentBoard({ room, me }: { room: Hub; me: PlayerId | null }
         (outcome.bonus > 0 ? (
           <p className="muted">{t`Bonus del torneo: +${ph({ bonus: outcome.bonus })} punti`}</p>
         ) : (
-          <p className="hint">{t`Niente bonus: le partite sono state troppo brevi (in media meno di un minuto).`}</p>
+          <p className="hint">{t`Niente bonus: chi vince deve aver giocato, in media almeno un minuto a partita.`}</p>
         ))}
       {/* Its place stays between matches, or the bracket would jump. */}
       {!outcome && (
@@ -155,12 +155,16 @@ const BracketLink = ({ match }: { match: MatchView }) => (
 );
 
 /** A match before its game: waiting for the opponent, or won without playing. */
-export function MatchLobby({ match }: { match: MatchView }) {
+export function MatchLobby({ match, me }: { match: MatchView; me: PlayerId }) {
   return (
     <div className="card stack center">
       {match.winner ? (
         <>
-          <p>{t`Il tuo avversario non c'è: vinci la sfida.`}</p>
+          <p>
+            {match.winner === me
+              ? t`Il tuo avversario non c'è: vinci la sfida.`
+              : t`Non hai mosso per 5 minuti: hai perso la sfida.`}
+          </p>
           <BracketLink match={match} />
         </>
       ) : (
@@ -198,7 +202,8 @@ export function MatchEnd({
       <EndScreen
         outcome="draw"
         detail={detail}
-        onBack={onBack}
+        // Leaving now loses the match: "Esci" asks first.
+        stay
         rematch={
           <button className="btn primary" disabled>
             <RotateCcw size={18} /> {t`Si rigioca tra pochi secondi…`}
