@@ -3242,6 +3242,10 @@ msgid "Mostra il risultato"
 msgstr "Mostra il risultato"
 
 #: src/components/EndScreen.tsx
+msgid "Hanno chiesto una nuova partita"
+msgstr "Hanno chiesto una nuova partita"
+
+#: src/components/EndScreen.tsx
 msgid "Hanno chiesto la rivincita"
 msgstr "Hanno chiesto la rivincita"
 
@@ -3701,14 +3705,38 @@ msgstr "Silenzia le reazioni degli altri"
 msgid "Hai chiesto la rivincita: quando la chiedono tutti, si torna alla stanza per scegliere le regole. Tocca di nuovo per annullare."
 msgstr "Hai chiesto la rivincita: quando la chiedono tutti, si torna alla stanza per scegliere le regole. Tocca di nuovo per annullare."
 
+#: src/components/RematchStatus.tsx
+msgid "Hai chiesto una nuova partita: quando la chiedono tutti, si torna alla stanza per scegliere le regole. Tocca di nuovo per annullare."
+msgstr "Hai chiesto una nuova partita: quando la chiedono tutti, si torna alla stanza per scegliere le regole. Tocca di nuovo per annullare."
+
 #. placeholder {0}: others.length
 #: src/components/RematchStatus.tsx
 msgid "{0, plural, one {{names} vuole la rivincita!} other {{names} vogliono la rivincita!}}"
 msgstr "{0, plural, one {{names} vuole la rivincita!} other {{names} vogliono la rivincita!}}"
 
+#. placeholder {0}: others.length
+#: src/components/RematchStatus.tsx
+msgid "{0, plural, one {{names} vuole una nuova partita!} other {{names} vogliono una nuova partita!}}"
+msgstr "{0, plural, one {{names} vuole una nuova partita!} other {{names} vogliono una nuova partita!}}"
+
 #: src/components/RematchStatus.tsx
 msgid "Quando tutti chiedono la rivincita, si torna alla stanza per scegliere le regole."
 msgstr "Quando tutti chiedono la rivincita, si torna alla stanza per scegliere le regole."
+
+#: src/components/RematchStatus.tsx
+msgid "Quando tutti chiedono una nuova partita, si torna alla stanza per scegliere le regole."
+msgstr "Quando tutti chiedono una nuova partita, si torna alla stanza per scegliere le regole."
+
+#: src/components/RematchStatus.tsx
+#: src/games/2048/Local2048.tsx
+#: src/games/blockpuzzle/BlockPuzzleLocal.tsx
+#: src/games/blocks/BlocksLocal.tsx
+#: src/games/fifteen/LocalFifteen.tsx
+#: src/games/solitaire/SolitaireSolo.tsx
+#: src/games/sudoku/SudokuLocal.tsx
+#: src/pages/RoomPage.tsx
+msgid "Nuova partita"
+msgstr "Nuova partita"
 
 #: src/components/RematchStatus.tsx
 #: src/games/airhockey/AirHockeyLocal.tsx
@@ -3751,6 +3779,10 @@ msgstr "Tu"
 #: src/components/RematchStatus.tsx
 msgid "Ha chiesto la rivincita"
 msgstr "Ha chiesto la rivincita"
+
+#: src/components/RematchStatus.tsx
+msgid "Ha chiesto una nuova partita"
+msgstr "Ha chiesto una nuova partita"
 
 #: src/components/RematchStatus.tsx
 msgid "Non ha ancora risposto"
@@ -4343,16 +4375,6 @@ msgstr "Griglia di 2048: tessera più alta {top}"
 #: src/games/2048/Local2048.tsx
 msgid "Hai creato la tessera {G2048_GOAL}: hai vinto! Puoi continuare a giocare per battere il record."
 msgstr "Hai creato la tessera {G2048_GOAL}: hai vinto! Puoi continuare a giocare per battere il record."
-
-#: src/games/2048/Local2048.tsx
-#: src/games/blockpuzzle/BlockPuzzleLocal.tsx
-#: src/games/blocks/BlocksLocal.tsx
-#: src/games/fifteen/LocalFifteen.tsx
-#: src/games/solitaire/SolitaireSolo.tsx
-#: src/games/sudoku/SudokuLocal.tsx
-#: src/pages/RoomPage.tsx
-msgid "Nuova partita"
-msgstr "Nuova partita"
 
 #: src/games/2048/Local2048.tsx
 #: src/games/blockpuzzle/BlockPuzzleLocal.tsx
@@ -12539,6 +12561,10 @@ msgstr "Vittoria"
 msgid "Sconfitta"
 msgstr "Sconfitta"
 
+#: src/pages/LeaderboardPage.tsx
+msgid "Partita conclusa"
+msgstr "Partita conclusa"
+
 #: src/pages/RecordsBoard.tsx
 msgid "Il tempo più breve per vincere una partita."
 msgstr "Il tempo più breve per vincere una partita."
@@ -12638,9 +12664,18 @@ msgstr "{0, plural, one {Ha vinto {names}} other {Hanno vinto {names}}}"
 msgid "{0, plural, one {{goneNames} ha lasciato la stanza: la rivincita non è più possibile.} other {{goneNames} hanno lasciato la stanza: la rivincita non è più possibile.}}"
 msgstr "{0, plural, one {{goneNames} ha lasciato la stanza: la rivincita non è più possibile.} other {{goneNames} hanno lasciato la stanza: la rivincita non è più possibile.}}"
 
+#. placeholder {0}: room.gone.length
+#: src/pages/RoomPage.tsx
+msgid "{0, plural, one {{goneNames} ha lasciato la stanza: non si può più iniziare una nuova partita.} other {{goneNames} hanno lasciato la stanza: non si può più iniziare una nuova partita.}}"
+msgstr "{0, plural, one {{goneNames} ha lasciato la stanza: non si può più iniziare una nuova partita.} other {{goneNames} hanno lasciato la stanza: non si può più iniziare una nuova partita.}}"
+
 #: src/pages/RoomPage.tsx
 msgid "Non ci sono più abbastanza giocatori per la rivincita."
 msgstr "Non ci sono più abbastanza giocatori per la rivincita."
+
+#: src/pages/RoomPage.tsx
+msgid "Non ci sono più abbastanza giocatori per una nuova partita."
+msgstr "Non ci sono più abbastanza giocatori per una nuova partita."
 
 #: src/pages/RoomPage.tsx
 #: src/pages/WatchPage.tsx
