@@ -301,7 +301,7 @@ function Room({ code, name, changeName }: { code: string; name: string; changeNa
         ))}
       </ul>
       {room.spectators > 0 && (
-        <p className="hint with-icon">
+        <p className="hint with-icon room-spectators">
           <Eye size={14} /> {plural(room.spectators, { one: `# schermo spettatore`, other: `# schermi spettatore` })}
         </p>
       )}

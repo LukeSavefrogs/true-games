@@ -1608,6 +1608,17 @@ h2,
     animation: none;
   }
 }
+/* In line with the players above. */
+.room-spectators {
+  display: flex;
+  margin-bottom: 0.8rem;
+}
+@media (min-width: 900px) {
+  .room-spectators {
+    max-width: 640px;
+    margin-inline: auto;
+  }
+}
 /* During a game the players stay pinned at the top, with their bubbles below them. */
 .players.pinned {
   position: sticky;
