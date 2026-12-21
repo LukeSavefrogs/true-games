@@ -6918,6 +6918,10 @@ msgid "Rapidi"
 msgstr "Rapidi"
 
 #: src/games/categories.ts
+msgid "Party"
+msgstr "Party"
+
+#: src/games/categories.ts
 msgid "Tutti i giochi"
 msgstr "Tutti i giochi"
 
