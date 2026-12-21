@@ -31,7 +31,11 @@ function Playing({
   name: (i: number) => string;
   sendMove: (move: unknown) => void;
 }) {
-  useEffect(() => playSound('turn'), []);
+  useEffect(() => {
+    playSound('turn');
+    // The page may still be scrolled down to the button of the turn before.
+    window.scrollTo({ top: 0, behavior: 'instant' });
+  }, []);
   const { now: turn, total: turns } = view.count;
   const ready = view.ready.filter(Boolean).length;
   const total = view.players.length;
