@@ -55,3 +55,7 @@ services:
         previewValue: ""
       - key: PUSH_SUBJECT
         sync: false
+      # Invite to the Discord server, read when the client is built
+      # (empty: no Discord button).
+      - key: VITE_DISCORD_URL
+        sync: false

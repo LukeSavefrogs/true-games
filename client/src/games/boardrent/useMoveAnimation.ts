@@ -6,7 +6,7 @@ import { walkPath } from './geometry';
 import { BOARD_RENT_JUMP_MS, BOARD_RENT_STEP_MS } from './timing';
 
 type CardEvent = Extract<BoardRentEvent, { kind: 'card' }>;
-type PaymentEvent = Extract<BoardRentEvent, { kind: 'rent' | 'tax' | 'freed' }>;
+type PaymentEvent = Extract<BoardRentEvent, { kind: 'tax' | 'freed' }>;
 
 /** Something shown on its own before the game goes on: a drawn card, or money paid. */
 export interface BoardRentNotice {
@@ -16,10 +16,9 @@ export interface BoardRentNotice {
 
 type Step = { to: number; jump: boolean } | { notice: BoardRentNotice };
 
-/** Cards and taxes are shown to everyone, a rent to who pays it and who gets it. */
+/** Cards and taxes are shown to everyone; rents have a banner of their own, which doesn't stop the game. */
 function noticeOf({ id, event }: BoardRentView['log'][number], me: number): BoardRentNotice | null {
   if (event.kind === 'card' || event.kind === 'tax') return { id, event };
-  if (event.kind === 'rent') return event.player === me || event.to === me ? { id, event } : null;
   return event.kind === 'freed' && event.how === 'fee' && event.player === me ? { id, event } : null;
 }
 

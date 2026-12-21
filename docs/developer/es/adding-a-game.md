@@ -27,7 +27,7 @@ La interfaz `TurnBasedGame` los cubre todos. Mira el juego de ejemplo para ver c
 | Tiempo real | `realtime: true`; el servidor hace avanzar el juego con `deadline`/`expire` | Air Hockey |
 | Equipos | `teams` dice el equipo de cada asiento | Briscola, Scopa |
 | Opciones | `options`: sí/no o una elección entre valores. `shownIf` oculta una, según los otros valores o el número de jugadores | casi todos |
-| Sin ganador | añádelo a `NO_WINNER_GAMES` (`shared/src/registry.ts`): todos reciben los puntos de un empate, y queda fuera de los maratones y de las misiones de victorias | — |
+| Sin ganador | añádelo a `NO_WINNER_GAMES` (`shared/src/registry.ts`) y devuelve `winners: []` en `result`: todos reciben los puntos de un empate, y queda fuera de los maratones y de las misiones de victorias | — |
 | Solo en línea | pon `localModes: []` y no pongas `Local` en `client/src/games/index.ts` | — |
 
 Muestra el tiempo restante con `TimerChip` y `useCountdown` (`client/src/components/TimerChip.tsx`). Un juego puede añadir un botón **Detalles** a la pantalla final con `useEndDetails` (`client/src/components/endDetails.ts`), por ejemplo para los puntos de la última mano.

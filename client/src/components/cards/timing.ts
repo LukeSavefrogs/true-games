@@ -1,5 +1,5 @@
 import { BURRACO_CPU_FIRST_MS, BURRACO_CPU_MS, KABOO_DEAL_MS, KABOO_TURN_GAP_MS } from '@veroplay/shared';
-import { parseNonNegative } from '../../parseNonNegative';
+import { env } from '../../env';
 
 /**
  * Every timing of the card games, in one place to tune them together. Values
@@ -11,7 +11,7 @@ import { parseNonNegative } from '../../parseNonNegative';
  * there is time to see what happened before the next move. Can be set at
  * build time with VITE_TURN_GAP_MS.
  */
-export const TURN_GAP_MS = parseNonNegative(import.meta.env.VITE_TURN_GAP_MS) ?? 500;
+export const TURN_GAP_MS = env.VITE_TURN_GAP_MS;
 
 /** Cards flying between places (CardMotion). */
 export const FLIGHT = {

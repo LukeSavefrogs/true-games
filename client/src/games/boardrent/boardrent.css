@@ -3,12 +3,16 @@
 .br-dialog,
 .turn-banner {
   /* Players: dark enough for the white drawing on them, in both themes. */
-  --br-p0: #2a7d4f;
-  --br-p1: #c23674;
-  --br-p2: #2d68b8;
-  --br-p3: #a8640c;
-  --br-p4: #7446bd;
-  --br-p5: #c03a2b;
+  --br-p0: #2e7d32;
+  --br-p1: #a1279e;
+  --br-p2: #1e5bc6;
+  --br-p3: #9c7a00;
+  --br-p4: #5b3fc4;
+  --br-p5: #c62828;
+  --br-p6: #00838f;
+  --br-p7: #c25e10;
+  --br-p8: #4f5568;
+  --br-p9: #6d4c41;
   --br-paper: light-dark(#fffdf6, #332d4a);
   --br-line: light-dark(#5b4a3f, #a99bc4);
   --br-house: light-dark(#2a7d4f, #8fdcae);
@@ -32,6 +36,18 @@
   }
   & .p5 {
     --c: var(--br-p5);
+  }
+  & .p6 {
+    --c: var(--br-p6);
+  }
+  & .p7 {
+    --c: var(--br-p7);
+  }
+  & .p8 {
+    --c: var(--br-p8);
+  }
+  & .p9 {
+    --c: var(--br-p9);
   }
 }
 /* Colours of the groups, with the ink that reads on each. */
@@ -555,23 +571,35 @@ button.br-dice:focus-visible {
   }
 }
 /* Over the board, under the notices: the game goes on. */
-.br-built {
+.br-toasts {
   position: absolute;
   top: 17%;
   left: 50%;
   z-index: 3;
   display: grid;
+  justify-items: center;
+  gap: 0.4rem;
+  width: 68%;
+  transform: translateX(-50%);
+  pointer-events: none;
+}
+.br-built {
+  display: grid;
   gap: 0.15rem;
   width: max-content;
-  max-width: 68%;
+  max-width: 100%;
   padding: 0.5rem 0.8rem;
   border: 2px solid var(--br-house);
   border-radius: 12px;
   background: var(--br-paper);
   box-shadow: 0 4px 14px rgb(45 40 67 / 0.35);
   font-size: 0.9rem;
-  transform: translateX(-50%);
-  pointer-events: none;
+}
+.br-paid {
+  border-color: var(--bad);
+}
+.br-paid.in {
+  border-color: var(--br-house);
 }
 .br-built :is(b, span) {
   display: flex;
@@ -598,9 +626,34 @@ button.br-dice:focus-visible {
 }
 
 /* Actions */
-.br-panel .game-clock {
-  align-self: flex-end;
+.br-hud {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+  width: 100%;
   margin-block: -0.3rem;
+}
+.br-hud .game-clock {
+  margin-left: auto;
+}
+.br-times {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.25rem;
+  padding: 0.1rem 0.5rem;
+  border-radius: 999px;
+  background: color-mix(in srgb, var(--br-house) 18%, transparent);
+  font-size: 0.85rem;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+}
+.br-dealt h3 {
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+  margin: 0.6rem 0 0.3rem;
+  font-size: 1rem;
 }
 .br-panel {
   display: flex;
@@ -679,15 +732,21 @@ button.br-dice:focus-visible {
 }
 
 .br-log {
-  max-height: 11rem;
-  overflow-y: auto;
   padding: 0.7rem 0.9rem;
-  list-style: none;
   font-size: 0.9rem;
   line-height: 1.35;
 }
-.br-log:empty {
-  display: none;
+.br-log summary {
+  cursor: pointer;
+  color: var(--muted);
+  font-weight: 600;
+}
+.br-log ol {
+  max-height: 11rem;
+  overflow-y: auto;
+  margin: 0.4rem 0 0;
+  padding: 0;
+  list-style: none;
 }
 .br-log li + li {
   margin-top: 0.25rem;
@@ -940,30 +999,21 @@ button.br-dice:focus-visible {
 }
 
 /* A drawn card or a payment, on its own. */
+/* Only the card: the board around it can still be tapped. */
 .br-notice {
   position: absolute;
-  inset: 0;
+  top: 50%;
+  left: 50%;
   z-index: 4;
   display: grid;
   place-items: center;
-  width: 100%;
-  border-radius: 10px;
-  background: rgb(45 40 67 / 0.45);
-}
-.br-notice-dialog {
-  width: min(86vw, 340px);
-  margin: auto;
+  width: min(78%, 300px);
   padding: 0;
   border: 0;
   background: none;
   color: var(--text);
-  overflow: visible;
-}
-.br-notice-dialog::backdrop {
-  background: rgb(45 40 67 / 0.6);
-}
-.br-notice-dialog .btn {
-  margin-top: 0.9rem;
+  transform: translate(-50%, -50%);
+  cursor: pointer;
 }
 .br-big-card {
   --tone: light-dark(#fde3cf, #5a4436);
@@ -987,7 +1037,7 @@ button.br-dice:focus-visible {
   animation: br-turn 0.45s ease-out;
 }
 .br-notice .br-big-card {
-  width: min(78%, 300px);
+  width: 100%;
 }
 .br-big-card.chest {
   --tone: light-dark(#e0dbf5, #453c6b);
@@ -1043,4 +1093,90 @@ button.br-dice:focus-visible {
   :is(.br-big-card, .br-square.built, button.br-dice) {
     animation: none;
   }
+}
+
+/* Pawn and colour */
+.br-pick {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.4rem;
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+.br-pick legend {
+  width: 100%;
+  margin-bottom: 0.35rem;
+  text-align: center;
+  font-size: 0.85rem;
+  color: var(--muted);
+}
+.br-pick label {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: 2.6rem;
+  height: 2.6rem;
+  padding: 0;
+  border: 2px solid color-mix(in srgb, var(--text) 25%, transparent);
+  border-radius: 50%;
+  background: color-mix(in srgb, var(--text) 8%, transparent);
+  cursor: pointer;
+  transition:
+    transform 0.15s,
+    border-color 0.15s;
+}
+.br-pick label:hover:not(.taken) {
+  transform: scale(1.08);
+  border-color: color-mix(in srgb, var(--text) 60%, transparent);
+}
+.br-pick label:has(:checked) {
+  border-color: var(--text);
+  box-shadow: 0 0 0 2px color-mix(in srgb, var(--text) 35%, transparent);
+}
+.br-pick label:has(:focus-visible) {
+  outline: 2px solid var(--text);
+  outline-offset: 2px;
+}
+/* Taken by another player: faded and grey, with who has it. */
+.br-pick label.taken {
+  border-style: dashed;
+  background: none;
+  cursor: not-allowed;
+}
+.br-pick label.taken > :not(input, .br-taken-by) {
+  opacity: 0.3;
+  filter: grayscale(1);
+}
+.br-pick .br-taken-by {
+  --pawn: 1.25rem;
+  position: absolute;
+  right: -0.4rem;
+  bottom: -0.4rem;
+  border-color: var(--card);
+}
+@media (prefers-reduced-motion: reduce) {
+  .br-pick label {
+    transition: none;
+  }
+}
+.br-color {
+  width: 1.7rem;
+  height: 1.7rem;
+  border-radius: 50%;
+  background: var(--c);
+}
+
+/* A raise written by hand */
+.br-raise-bid {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 0.4rem;
+}
+.br-raise-bid input {
+  width: 6rem;
+  text-align: center;
 }

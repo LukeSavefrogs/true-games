@@ -11,6 +11,22 @@ El formato se basa en [Keep a Changelog](https://keepachangelog.com/es-ES/1.1.0/
 ### Añadido
 
 - **Secretos de papel** _(nuevo juego)_: el juego de la hoja doblada, en línea de 2 a 10 jugadores. Responde a una pregunta (quién, dónde, cuándo, qué se dijeron…), dobla la hoja y pásala sin ver lo que escribieron los demás, luego abrid juntos las hojas y leed las historias absurdas.
+- **Board Rent**: dos opciones para partidas más rápidas, también uno contra uno. **Repartir al azar la mitad de las propiedades** regala a los jugadores la mitad de las propiedades al empezar, y **Alquileres progresivos** sube los alquileres a 1,5× cuando todos han dado una vuelta y a 2× tras 5 vueltas.
+- **Board Rent**: antes de la partida, cada uno elige una ficha y un color que nadie más tiene.
+- **Board Rent**: con **Proponer tablas** la partida termina sin ganador si todos los demás aceptan.
+- **Board Rent**: **Levantar hipotecas** levanta varias hipotecas a la vez, con el total antes de confirmar.
+- **Board Rent**: en una subasta, **Pujar…** te deja escribir tu oferta, y el tiempo se para mientras la escribes.
+- **Discord**: un botón en la barra superior lleva al servidor de Discord del sitio.
+
+### Cambiado
+
+- **Board Rent**: un alquiler que pagas o cobras aparece en un breve aviso sobre el tablero, sin parar la partida, y la lista de lo que ha pasado queda plegada bajo **Qué ha pasado**.
+- **Board Rent**: las cartas y los pagos aparecen sobre el tablero sin bloquearlo, y se cierran solos tras unos segundos o con un toque.
+
+### Corregido
+
+- **Ventanas**: desplazarse dentro de una ventana ya no mueve la página de detrás.
+- **Actualizaciones de la app**: si después de una actualización el sitio se queda en blanco, ahora se arregla solo y se recarga. Si ya está en blanco, cierra la app y vuelve a abrirla.
 
 ## [0.12.1] - 2026-12-19
 

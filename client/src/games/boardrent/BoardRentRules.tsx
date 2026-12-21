@@ -3,6 +3,8 @@ import { Trans } from '@lingui/react/macro';
 import {
   BOARD_RENT_BID_MS,
   BOARD_RENT_CASH,
+  BOARD_RENT_DRAW_GAP,
+  BOARD_RENT_HOLD_MS,
   BOARD_RENT_JAIL_FEE,
   BOARD_RENT_JAIL_TRIES,
   BOARD_RENT_MAX_SKIPS,
@@ -23,6 +25,8 @@ export function BoardRentRules() {
   const [one, two] = BOARD_RENT_UTILITY_RENT;
   const trades = BOARD_RENT_MAX_TRADES;
   const skips = BOARD_RENT_MAX_SKIPS;
+  const hold = BOARD_RENT_HOLD_MS / 1000;
+  const gap = BOARD_RENT_DRAW_GAP;
   return (
     <RulesSections
       goal={
@@ -32,6 +36,9 @@ export function BoardRentRules() {
         <>
           <p>
             {t`Si gioca da 2 a 6, ognuno parte con ${ph({ cash: money(BOARD_RENT_CASH) })}. A turno lanci i due dadi e muovi la pedina. Ogni volta che passi dal Via! ritiri ${salary}.`}
+          </p>
+          <p>
+            {t`Prima di iniziare ognuno sceglie pedina e colore: quelli scelti da un altro giocatore non si possono prendere.`}
           </p>
           <ul>
             <li>
@@ -73,6 +80,9 @@ export function BoardRentRules() {
               </Trans>
             </li>
           </ul>
+          <p>
+            {t`All'asta, con «Rilancia…» scrivi la cifra che vuoi offrire: intanto il tempo si ferma, fino a ${hold} secondi, e gli altri aspettano. Puoi farlo una volta per ogni offerta.`}
+          </p>
           <h4>{t`Costruire`}</h4>
           <p>
             {t`Con tutte le proprietà di un colore l'affitto dei terreni raddoppia e puoi costruire: fino a 4 case, poi l'albergo, sempre in modo uniforme nel gruppo. Alla banca le rivendi a metà prezzo. Se nelle opzioni avete scelto di costruire solo dove ci si ferma, conta la casella del tuo ultimo lancio e non serve essere uniformi. Tocca una casella per vedere il contratto con tutti gli affitti.`}
@@ -88,9 +98,23 @@ export function BoardRentRules() {
           <p>
             {t`Da «Vendi e ipoteca», nelle tue proprietà, scegli più case e ipoteche e le confermi insieme. Puoi farlo anche quando non hai abbastanza soldi per comprare la proprietà su cui ti sei fermato.`}
           </p>
+          <p>
+            {t`Con «Togli ipoteche» ne togli più di una insieme: vedi il totale e confermi solo se hai i soldi per tutte.`}
+          </p>
+          <h4>{t`Partita veloce`}</h4>
+          <p>
+            {t`Due opzioni accorciano la partita, anche in due. Con «Assegna casualmente metà delle proprietà» metà delle proprietà va gratis ai giocatori fin dall'inizio, lo stesso numero a testa. Con «Affitti progressivi» gli affitti diventano 1,5 volte quando tutti hanno fatto un giro, e il doppio dopo 5 giri.`}
+          </p>
         </>
       }
-      win={<p>{t`Vince l'ultimo giocatore che non è andato in bancarotta.`}</p>}
+      win={
+        <>
+          <p>{t`Vince l'ultimo giocatore che non è andato in bancarotta.`}</p>
+          <p>
+            {t`Con «Proponi patta» chiedi agli altri di chiudere la partita in pareggio: finisce solo se accettano tutti. Dopo ogni proposta aspetti ${gap} turni prima di farne un'altra.`}
+          </p>
+        </>
+      }
     />
   );
 }

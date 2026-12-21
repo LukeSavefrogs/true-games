@@ -12,9 +12,12 @@ import {
   boardRentMortgage,
   boardRentOwned,
   boardRentProperty,
+  boardRentRedeemAll,
   boardRentRedeemCost,
+  boardRentScaled,
   boardRentSell,
   boardRentSiblings,
+  boardRentTimes,
   boardRentTradeError,
   boardRentWorth,
   type BoardRentEstate,
@@ -28,6 +31,7 @@ import { ArrowLeftRight, Hammer, HandCoins, KeyRound, X } from 'lucide-react';
 import { useEffect, useRef, useState, type ReactNode } from 'react';
 import { tr } from '../../i18n';
 import { Buildings, money, Pawn, squareName } from './BoardRentBoard';
+import { timesText } from './log';
 
 interface DialogProps {
   title: string;
@@ -97,6 +101,9 @@ export function DeedDialog({ view, name, busy, onMove, onClose, at }: TableProps
   const due = owner === null ? 0 : boardRentDue(view, at);
   const jailed = boardRentJailed(view, at);
   const charging = owner !== null && !view.mortgaged[at] && !jailed;
+  /** A rent of the contract, as it is paid now. */
+  const rent = (amount: number) => money(boardRentScaled(view, amount));
+  const times = boardRentTimes(view);
 
   const actions: { type: BoardRentEstate; label: string }[] = view.mortgaged[at]
     ? [{ type: 'redeem', label: t`Togli ipoteca (-${ph({ amount: money(boardRentRedeemCost(at)) })})` }]
@@ -119,14 +126,10 @@ export function DeedDialog({ view, name, busy, onMove, onClose, at }: TableProps
           <tbody>
             {sq.kind === 'street' && (
               <>
-                <Rent
-                  label={t`Rendita solo terreno`}
-                  value={money(sq.rent[0])}
-                  now={charging && level === 0 && !full}
-                />
+                <Rent label={t`Rendita solo terreno`} value={rent(sq.rent[0])} now={charging && level === 0 && !full} />
                 <Rent
                   label={t`Con gruppo completo`}
-                  value={money(sq.rent[0] * 2)}
+                  value={rent(sq.rent[0] * 2)}
                   now={charging && level === 0 && full}
                 />
                 {[1, 2, 3, 4].map((n) => (
@@ -134,39 +137,40 @@ export function DeedDialog({ view, name, busy, onMove, onClose, at }: TableProps
                     key={n}
                     level={n}
                     label={plural(n, { one: 'Con # casa', other: 'Con # case' })}
-                    value={money(sq.rent[n])}
+                    value={rent(sq.rent[n])}
                     now={charging && level === n}
                   />
                 ))}
                 <Rent
                   level={BOARD_RENT_HOTEL}
                   label={t`Con albergo`}
-                  value={money(sq.rent[BOARD_RENT_HOTEL])}
+                  value={rent(sq.rent[BOARD_RENT_HOTEL])}
                   now={charging && level === BOARD_RENT_HOTEL}
                 />
               </>
             )}
             {sq.kind === 'station' &&
-              BOARD_RENT_STATION_RENT.map((rent, i) => (
+              BOARD_RENT_STATION_RENT.map((amount, i) => (
                 <Rent
-                  key={rent}
+                  key={amount}
                   label={plural(i + 1, { one: 'Con # stazione', other: 'Con # stazioni' })}
-                  value={money(rent)}
-                  now={charging && due === rent}
+                  value={rent(amount)}
+                  now={charging && due === boardRentScaled(view, amount)}
                 />
               ))}
             {sq.kind === 'utility' &&
-              BOARD_RENT_UTILITY_RENT.map((times, i) => (
+              BOARD_RENT_UTILITY_RENT.map((dice, i) => (
                 <Rent
-                  key={times}
+                  key={dice}
                   label={plural(i + 1, { one: 'Con # società', other: 'Con # società' })}
-                  value={t`${times}× i dadi`}
+                  value={t`${ph({ times: timesText(dice * times) })} i dadi`}
                   now={charging && full === (i === 1)}
                 />
               ))}
           </tbody>
         </table>
         <footer>
+          {times !== 1 && <p>{t`Affitti a ${ph({ times: timesText(times) })}: già contati qui sopra`}</p>}
           {sq.kind === 'street' && <p>{t`Costo casa / albergo: ${ph({ amount: money(sq.build) })} ciascuno`}</p>}
           <p>{t`Valore ipoteca: ${ph({ amount: money(boardRentMortgage(at)) })}`}</p>
         </footer>
@@ -217,12 +221,15 @@ export function EstateDialog({
   onClose,
   onOpen,
   onRaise,
+  onRedeem,
   player: first,
 }: Pick<TableProps, 'view' | 'name' | 'onClose'> & {
   player: number;
   onOpen: (at: number) => void;
   /** Opens the dialog to sell and mortgage several things together. */
   onRaise: () => void;
+  /** Opens the dialog to lift several mortgages together. */
+  onRedeem: () => void;
 }) {
   const [player, setPlayer] = useState(first);
   const owned = boardRentOwned(view, player);
@@ -252,6 +259,70 @@ export function EstateDialog({
           <HandCoins size={18} /> {t`Vendi e ipoteca`}
         </button>
       )}
+      {player === view.me && owned.some((at) => view.mortgaged[at]) && (
+        <button className="btn br-wide" onClick={onRedeem}>
+          <KeyRound size={18} /> {t`Togli ipoteche`}
+        </button>
+      )}
+    </Dialog>
+  );
+}
+
+/** Lifts several mortgages at once, for their total. */
+export function RedeemDialog({ view, busy, onMove, onClose }: Omit<TableProps, 'name'>) {
+  const { me } = view;
+  const mortgaged = boardRentOwned(view, me).filter((at) => view.mortgaged[at]);
+  const [picked, setPicked] = useState<number[]>([]);
+  // What was picked may be gone by now (e.g. sold in a trade).
+  const at = picked.filter((i) => mortgaged.includes(i));
+  const total = at.reduce((sum, i) => sum + boardRentRedeemCost(i), 0);
+  const result = boardRentRedeemAll(view, me, at);
+  const error = busy ? t`Non puoi farlo adesso` : result.error === null ? null : tr(result.error);
+  const cash = view.cash[me] ?? 0;
+  return (
+    <Dialog title={t`Togli ipoteche`} onClose={onClose}>
+      <p className="hint">{t`Scegli le proprietà: paghi tutto insieme, ipoteca più il 10%.`}</p>
+      <div className="br-buttons">
+        <button className="btn small" disabled={at.length === mortgaged.length} onClick={() => setPicked(mortgaged)}>
+          {t`Seleziona tutte`}
+        </button>
+        <button className="btn small" disabled={!at.length} onClick={() => setPicked([])}>
+          {t`Deseleziona tutte`}
+        </button>
+      </div>
+      <ul className="br-list br-raise">
+        {mortgaged.map((i) => (
+          <li key={i}>
+            <label>
+              <input
+                type="checkbox"
+                checked={at.includes(i)}
+                onChange={(e) => setPicked(e.target.checked ? [...at, i] : at.filter((j) => j !== i))}
+              />
+              <Swatch at={i} />
+              <span className="br-row-name">{squareName(i)}</span>
+              <b>{money(boardRentRedeemCost(i))}</b>
+            </label>
+          </li>
+        ))}
+      </ul>
+      <div className="br-raise-total">
+        <p className="br-cash-line">
+          <HandCoins size={18} />{' '}
+          {t`Totale ${ph({ total: money(total) })}: hai ${ph({ amount: money(cash) })}, dopo ${ph({ after: money(cash - total) })}`}
+        </p>
+        <button
+          className="btn primary br-wide"
+          disabled={error !== null}
+          onClick={() => {
+            onMove({ type: 'redeemAll', at });
+            onClose();
+          }}
+        >
+          {plural(at.length, { one: 'Togli # ipoteca', other: 'Togli # ipoteche' })}
+        </button>
+        {error !== null && at.length > 0 && <small className="hint">{error}</small>}
+      </div>
     </Dialog>
   );
 }
@@ -640,3 +711,29 @@ export function Goods({ view, goods, title }: { view: BoardRentView; goods: Boar
 }
 
 export const BuildIcon = Hammer;
+
+/** Who got which properties for free at the start. */
+export function DealtDialog({ view, name, onClose }: Pick<TableProps, 'view' | 'name' | 'onClose'>) {
+  const dealt = view.log.flatMap(({ event }) => (event.kind === 'dealt' ? [event] : []));
+  return (
+    <Dialog title={t`Proprietà assegnate`} onClose={onClose}>
+      {dealt.map(({ player, properties }) => (
+        <section key={player} className="br-dealt">
+          <h3>
+            <Pawn player={player} /> {name(player)}
+          </h3>
+          <ul className="br-list">
+            {properties.map((at) => (
+              <li key={at}>
+                <PropertyRow view={view} at={at} />
+              </li>
+            ))}
+          </ul>
+        </section>
+      ))}
+      <button className="btn primary br-wide" onClick={onClose}>
+        {t`Si gioca!`}
+      </button>
+    </Dialog>
+  );
+}

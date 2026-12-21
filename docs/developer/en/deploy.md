@@ -76,6 +76,7 @@ Without it, the workflow deletes only the deployments. The token expires: renew 
 | `PUSH_PUBLIC_KEY`, `PUSH_PRIVATE_KEY` | Keys for push notifications. Make them once with `npx web-push generate-vapid-keys` and never change them: new keys turn off notifications on every device. Without them production sends no notifications; development and previews make temporary keys |
 | `PUSH_SUBJECT` | Contact for the browsers' push services: `mailto:you@example.com` or the site's address (default: `MAIL_APP_URL` if it starts with `https://`) |
 | `ENVIRONMENT` | `production` (default) or `preview`; previews are always `preview` |
+| `VITE_DISCORD_URL` | Invite to the Discord server (`https://discord.gg/...`): shows a Discord button in the top bar. Read when the image is built (`docker build --build-arg`; Render passes it on its own). Unset: no button |
 
 ## App updates
 
