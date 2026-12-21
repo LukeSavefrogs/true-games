@@ -3392,8 +3392,8 @@ msgstr "Filters"
 
 #: src/components/FilterMenu.tsx
 #: src/components/GameBar.tsx
+#: src/components/Seats.tsx
 #: src/games/boardrent/BoardRentDialogs.tsx
-#: src/games/boardrent/BoardRentTable.tsx
 #: src/games/domino/DominoLocal.tsx
 #: src/games/farkle/FarkleLocal.tsx
 #: src/games/fivedice/FiveDiceLocal.tsx
@@ -3809,11 +3809,10 @@ msgid "Nuova partita"
 msgstr "New game"
 
 #: src/components/RematchStatus.tsx
+#: src/components/Seats.tsx
 #: src/games/airhockey/AirHockeyLocal.tsx
-#: src/games/airhockey/AirHockeyTable.tsx
 #: src/games/battleship/BattleshipLocal.tsx
 #: src/games/boardrent/BoardRentLocal.tsx
-#: src/games/boardrent/BoardRentTable.tsx
 #: src/games/briscola/BriscolaLocal.tsx
 #: src/games/briscola/BriscolaTable.tsx
 #: src/games/burraco/BurracoLocal.tsx
@@ -3830,7 +3829,6 @@ msgstr "New game"
 #: src/games/kaboo/KabooLocal.tsx
 #: src/games/kaboo/KabooTable.tsx
 #: src/games/ludo/LudoLocal.tsx
-#: src/games/ludo/LudoTable.tsx
 #: src/games/memory/MemoryLocal.tsx
 #: src/games/oca/OcaLocal.tsx
 #: src/games/oca/OcaTable.tsx
@@ -3860,6 +3858,7 @@ msgstr "Hasn't answered yet"
 
 #: src/components/RematchStatus.tsx
 #: src/components/RoomPlayers.tsx
+#: src/components/Seats.tsx
 msgid "Ha lasciato la stanza"
 msgstr "Left the room"
 
@@ -3943,11 +3942,13 @@ msgid "tu"
 msgstr "you"
 
 #: src/components/RoomPlayers.tsx
+#: src/components/Seats.tsx
 #: src/pages/WatchPage.tsx
 msgid "Host"
 msgstr "Host"
 
 #: src/components/RoomPlayers.tsx
+#: src/components/Seats.tsx
 msgid "Scollegato"
 msgstr "Disconnected"
 
@@ -3978,6 +3979,10 @@ msgstr "How to play"
 #: src/components/RulesLayout.tsx
 msgid "Come si vince"
 msgstr "How to win"
+
+#: src/components/Seats.tsx
+msgid "(tu)"
+msgstr "(you)"
 
 #: src/components/ShareProfile.tsx
 msgid "Il profilo di {name}"
@@ -4797,6 +4802,10 @@ msgid "Gol di {name}!"
 msgstr "{name} scores!"
 
 #: src/games/airhockey/AirHockeyTable.tsx
+msgid "Gol"
+msgstr "Goals"
+
+#: src/games/airhockey/AirHockeyTable.tsx
 msgid "a {n} gol"
 msgstr "first to {n}"
 
@@ -4874,22 +4883,6 @@ msgstr "The first to sink all five enemy ships wins."
 #: src/games/battleship/BattleshipRules.tsx
 msgid "Online la vittoria fa guadagnare punti in classifica; le partite contro il computer sono solo allenamento."
 msgstr "Online, winning earns leaderboard points; games against the computer are just practice."
-
-#: src/games/battleship/BattleshipTable.tsx
-#: src/games/boardrent/BoardRentTable.tsx
-#: src/games/chess/ChessTable.tsx
-#: src/games/dama/DamaTable.tsx
-#: src/games/farkle/FarkleTable.tsx
-#: src/games/forza4/Forza4Table.tsx
-#: src/games/hangman/HangmanOnline.tsx
-#: src/games/memory/MemoryTable.tsx
-#: src/games/mole/MoleOnline.tsx
-#: src/games/rps/RpsTable.tsx
-#: src/games/segreti/SegretiOnline.tsx
-#: src/games/solitaire/SolitaireTable.tsx
-#: src/games/sudoku/SudokuOnline.tsx
-msgid "{name} (tu)"
-msgstr "{name} (you)"
 
 #: src/games/battleship/BattleshipTable.tsx
 msgid "Mappa: {map}"
@@ -5046,8 +5039,12 @@ msgstr "Full rows and columns are cleared."
 
 #: src/games/blockpuzzle/BlockPuzzleLocal.tsx
 #: src/games/blocks/BlocksLocal.tsx
+#: src/games/domino/DominoTable.tsx
+#: src/games/farkle/FarkleTable.tsx
 #: src/games/kaboo/KabooTable.tsx
 #: src/games/mole/LocalMole.tsx
+#: src/games/mole/MoleOnline.tsx
+#: src/games/scopa/ScopaTable.tsx
 #: src/pages/LeaderboardPage.tsx
 msgid "Punti"
 msgstr "Points"
@@ -6479,16 +6476,6 @@ msgid "{name}: gioca una carta"
 msgstr "{name}: play a card"
 
 #: src/games/briscola/BriscolaTable.tsx
-#: src/games/habanero/HabaneroTable.tsx
-#: src/games/kaboo/KabooTable.tsx
-#: src/games/ludo/LudoTable.tsx
-#: src/games/oca/OcaTable.tsx
-#: src/games/scartino/ScartinoTable.tsx
-#: src/games/tris/TrisOnline.tsx
-msgid "(tu)"
-msgstr "(you)"
-
-#: src/games/briscola/BriscolaTable.tsx
 msgid "Carte prese"
 msgstr "Cards taken"
 
@@ -6778,7 +6765,6 @@ msgstr "Cards in {name}'s hand"
 msgid "{name}: {n}"
 msgstr "{name}: {n}"
 
-#. placeholder {0}: v.handCounts[i]
 #. placeholder {0}: v.handCounts[seat]
 #: src/games/burraco/BurracoTable.tsx
 msgid "{0, plural, one {# carta} other {# carte}}"
@@ -6820,6 +6806,7 @@ msgstr "Close"
 #: src/games/burraco/BurracoTable.tsx
 #: src/games/habanero/HabaneroTable.tsx
 #: src/games/rubamazzo/RubamazzoTable.tsx
+#: src/games/scartino/ScartinoTable.tsx
 msgid "Carte in mano"
 msgstr "Cards in hand"
 
@@ -7257,14 +7244,14 @@ msgid "{name} abbandona"
 msgstr "{name} gives up"
 
 #: src/games/chess/ChessTable.tsx
-msgid "Pezzi catturati"
-msgstr "Captured pieces"
-
-#: src/games/chess/ChessTable.tsx
 #: src/games/dama/DamaTable.tsx
 #: src/games/forza4/Forza4Table.tsx
 msgid "Tempo di {name}"
 msgstr "{name}'s time"
+
+#: src/games/chess/ChessTable.tsx
+msgid "Pezzi catturati"
+msgstr "Captured pieces"
 
 #: src/games/chess/ChessTable.tsx
 #: src/games/dama/DamaTable.tsx
@@ -7472,6 +7459,10 @@ msgstr "No pieces left"
 #: src/games/dama/DamaTable.tsx
 msgid "Patta: troppe mosse senza prese né pedine mosse"
 msgstr "Draw: too many moves without captures or men moved"
+
+#: src/games/dama/DamaTable.tsx
+msgid "Pezzi"
+msgstr "Pieces"
 
 #: src/games/dama/DamaTable.tsx
 #: src/games/domino/DominoTable.tsx
@@ -8928,6 +8919,14 @@ msgid "La parola era <0>{0}</0>"
 msgstr "The word was <0>{0}</0>"
 
 #: src/games/hangman/HangmanOnline.tsx
+msgid "{name} (tu)"
+msgstr "{name} (you)"
+
+#: src/games/hangman/HangmanOnline.tsx
+msgid "Lettere trovate"
+msgstr "Letters found"
+
+#: src/games/hangman/HangmanOnline.tsx
 msgid "{name} sta scegliendo la parola…"
 msgstr "{name} is choosing the word…"
 
@@ -9845,6 +9844,10 @@ msgid "scegli una pedina"
 msgstr "choose a pawn"
 
 #: src/games/ludo/LudoTable.tsx
+msgid "Pedine a casa"
+msgstr "Pawns home"
+
+#: src/games/ludo/LudoTable.tsx
 msgid "Tocca il dado per lanciarlo"
 msgstr "Tap the die to roll it"
 
@@ -9988,10 +9991,8 @@ msgstr "Each has a meadow, with the same moles: whoever scores more in 60 second
 
 #. placeholder {0}: scores[p]
 #. placeholder {0}: state.score
-#. placeholder {0}: view.scores[i]
 #: src/games/mole/LocalDuel.tsx
 #: src/games/mole/LocalMole.tsx
-#: src/games/mole/MoleOnline.tsx
 msgid "Punti: {0}"
 msgstr "Points: {0}"
 
@@ -10640,6 +10641,7 @@ msgid "Ruba questo mazzetto"
 msgstr "Steal this pile"
 
 #. placeholder {0}: pile.count
+#. placeholder {0}: view.piles[i].count
 #: src/games/rubamazzo/RubamazzoTable.tsx
 msgid "{0, plural, one {Mazzetto: # carta} other {Mazzetto: # carte}}"
 msgstr "{0, plural, one {Pile: # card} other {Pile: # cards}}"
@@ -11189,6 +11191,10 @@ msgid "Pronti: {ready}/{total}"
 msgstr "Ready: {ready}/{total}"
 
 #: src/games/segreti/SegretiOnline.tsx
+msgid "Pronto"
+msgstr "Ready"
+
+#: src/games/segreti/SegretiOnline.tsx
 msgid "Caratteri rimasti: {left}"
 msgstr "Characters left: {left}"
 
@@ -11203,10 +11209,6 @@ msgstr "Sheet folded! Waiting for the others… ({ready}/{total} ready)"
 #: src/games/segreti/SegretiOnline.tsx
 msgid "Tutti stanno scrivendo…"
 msgstr "Everyone is writing…"
-
-#: src/games/segreti/SegretiOnline.tsx
-msgid "Pronto"
-msgstr "Ready"
 
 #: src/games/segreti/SegretiRules.tsx
 msgid "Scrivere insieme storie assurde, senza sapere cosa hanno scritto gli altri."
@@ -11781,12 +11783,12 @@ msgid "Per continuarla più tardi, esci con la freccia in alto invece di abbando
 msgstr "To continue it later, leave with the arrow at the top instead of giving up: it stays saved until you play another game."
 
 #: src/games/solitaire/SolitaireTable.tsx
-msgid "Avanzamento"
-msgstr "Progress"
-
-#: src/games/solitaire/SolitaireTable.tsx
 msgid "Senza mosse"
 msgstr "No moves"
+
+#: src/games/solitaire/SolitaireTable.tsx
+msgid "Avanzamento"
+msgstr "Progress"
 
 #: src/games/solitaire/SolitaireTable.tsx
 msgid "Pescata: 1 carta"
@@ -11965,11 +11967,6 @@ msgstr "Complete a 3×3 box to unlock a hint · Points only from missions"
 #: src/games/sudoku/SudokuOnline.tsx
 msgid "Caselle trovate"
 msgstr "Cells found"
-
-#. placeholder {0}: prog.found
-#: src/games/sudoku/SudokuOnline.tsx
-msgid "{0, plural, one {# casella} other {# caselle}}"
-msgstr "{0, plural, one {# cell} other {# cells}}"
 
 #: src/games/sudoku/SudokuOnline.tsx
 msgid "Partita finita: troppi errori"
