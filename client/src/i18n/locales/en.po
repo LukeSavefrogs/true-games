@@ -12235,6 +12235,14 @@ msgstr "Watch"
 msgid "A cosa vuoi giocare?"
 msgstr "What do you want to play?"
 
+#: src/pages/Home.tsx
+msgid "{games, plural, one {# gioco} other {# giochi}}"
+msgstr "{games, plural, one {# game} other {# games}}"
+
+#: src/pages/Home.tsx
+msgid "3 o 5 giochi di fila"
+msgstr "3 or 5 games in a row"
+
 #: src/pages/LeaderboardPage.tsx
 msgid "Globale"
 msgstr "Global"

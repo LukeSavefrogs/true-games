@@ -5,13 +5,14 @@ test('the welcome page leads to the game catalog', async ({ page }) => {
   await open(page, '/');
   await page.getByRole('link', { name: 'Sfoglia i nostri giochi' }).click();
   await expect(page).toHaveURL(/\/games$/);
-  await expect(page.locator('.game-card strong')).toHaveText([
+  await expect(page.locator('.section-card strong')).toHaveText([
     'Tutti i giochi',
     'Tavolo',
     'Carte e Dadi',
     'Arcade',
     'Logica',
     'Casual',
+    'Maratona',
   ]);
 });
 

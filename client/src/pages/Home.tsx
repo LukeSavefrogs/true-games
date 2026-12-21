@@ -1,14 +1,15 @@
-import { t } from '@lingui/core/macro';
+import { plural, t } from '@lingui/core/macro';
 import { Trophy } from 'lucide-react';
 import { useEffect } from 'react';
 import { Link } from 'react-router';
 import { InstallBanner } from '../components/InstallBanner';
 import { PushBanner } from '../components/PushBanner';
-import { SECTION_IDS, SECTIONS } from '../games/categories';
+import { gameList } from '../games';
+import { inSection, SECTION_IDS, SECTIONS } from '../games/categories';
 import { tr } from '../i18n';
 import { leaveIdleRoom } from '../net/activeGame';
 
-/** The sections of the catalog, as cards: each opens its games. */
+/** The sections of the catalog, as cards: each opens its games. The marathon fills the last place. */
 export function Home() {
   // Leaving again on every connection is done by the App.
   useEffect(leaveIdleRoom, []);
@@ -17,20 +18,26 @@ export function Home() {
       <InstallBanner />
       <PushBanner afterInstall />
       <h1 className="catalog-title">{t`A cosa vuoi giocare?`}</h1>
-      <div className="catalog-modes">
-        <Link to="/marathon" className="pill-link">
-          <Trophy size={16} /> {t`Maratona`}
-        </Link>
-      </div>
-      <div className="game-grid sections">
-        {SECTION_IDS.map((id) => (
-          <div key={id} className="game-card">
-            <img className="game-art" src={SECTIONS[id].art} alt="" />
-            <Link to={`/games/${id}`} className="game-link">
-              <strong>{tr(SECTIONS[id].label)}</strong>
+      <div className="section-grid">
+        {SECTION_IDS.map((id) => {
+          const games = gameList.filter((g) => inSection(g.id, id)).length;
+          return (
+            <Link key={id} to={`/games/${id}`} className={`section-card ${id}`}>
+              <img src={SECTIONS[id].art} alt="" />
+              <span className="section-text">
+                <strong>{tr(SECTIONS[id].label)}</strong>
+                <span>{plural(games, { one: '# gioco', other: '# giochi' })}</span>
+              </span>
             </Link>
-          </div>
-        ))}
+          );
+        })}
+        <Link to="/marathon" className="section-card marathon">
+          <Trophy aria-hidden />
+          <span className="section-text">
+            <strong>{t`Maratona`}</strong>
+            <span>{t`3 o 5 giochi di fila`}</span>
+          </span>
+        </Link>
       </div>
     </>
   );
