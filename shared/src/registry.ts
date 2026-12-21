@@ -132,7 +132,17 @@ export const ADDED_AT: Record<GameId | SoloGameId, string> = {
 };
 
 /** Kinds of games, to browse the catalog by category. */
-export const CATEGORIES = ['cards', 'board', 'dice', 'strategy', 'puzzle', 'words', 'arcade', 'quick'] as const;
+export const CATEGORIES = [
+  'cards',
+  'board',
+  'dice',
+  'strategy',
+  'puzzle',
+  'words',
+  'arcade',
+  'quick',
+  'party',
+] as const;
 export type GameCategory = (typeof CATEGORIES)[number];
 
 /** The categories of each game of the catalog (the first is its main one). */
@@ -163,7 +173,7 @@ export const CATEGORY: Record<GameId | SoloGameId, readonly [GameCategory, ...Ga
   blockpuzzle: ['puzzle'],
   memory: ['puzzle', 'arcade', 'quick'],
   hangman: ['words', 'quick'],
-  segreti: ['words'],
+  segreti: ['party'],
   snake: ['arcade'],
   mole: ['arcade', 'quick'],
   airhockey: ['arcade', 'quick'],
