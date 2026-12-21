@@ -11121,6 +11121,10 @@ msgid "Se il tempo finisce prima che tu scriva qualcosa, il gioco risponde al po
 msgstr "Si se acaba el tiempo antes de que escribas algo, el juego responde por ti."
 
 #: src/games/segreti/SegretiRules.tsx
+msgid "Le storie si leggono senza sapere chi ha scritto cosa: per scoprirlo premi «Mostra i nomi», che vale solo sul tuo schermo."
+msgstr "Las historias se leen sin saber quién escribió qué: para descubrirlo pulsa «Mostrar los nombres», que solo vale en tu pantalla."
+
+#: src/games/segreti/SegretiRules.tsx
 msgid "L'host sceglie quanti round giocare: in ogni round ognuno inizia un foglietto nuovo."
 msgstr "El anfitrión elige cuántas rondas jugar: en cada ronda, cada uno empieza una hoja nueva."
 
@@ -11133,12 +11137,28 @@ msgid "Non vince nessuno: alla fine di ogni round l'host apre i foglietti per tu
 msgstr "Nadie gana: al final de cada ronda el anfitrión abre las hojas para todos, una historia cada vez. En línea todos reciben los mismos puntos, como en un empate."
 
 #: src/games/segreti/SegretiStories.tsx
+msgid "Nascondi i nomi"
+msgstr "Ocultar los nombres"
+
+#: src/games/segreti/SegretiStories.tsx
+msgid "Mostra i nomi"
+msgstr "Mostrar los nombres"
+
+#: src/games/segreti/SegretiStories.tsx
 msgid "risposta del gioco: {author} non ha fatto in tempo"
 msgstr "respuesta del juego: {author} no llegó a tiempo"
 
 #: src/games/segreti/SegretiStories.tsx
+msgid "risposta del gioco"
+msgstr "respuesta del juego"
+
+#: src/games/segreti/SegretiStories.tsx
 msgid "Il foglietto di {owner}"
 msgstr "La hoja de {owner}"
+
+#: src/games/segreti/SegretiStories.tsx
+msgid "Storia {n}"
+msgstr "Historia {n}"
 
 #: src/games/segreti/SegretiStories.tsx
 msgid "Precedente"

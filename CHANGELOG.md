@@ -10,7 +10,7 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 
 ### Added
 
-- **Paper Secrets** _(new game)_: the folded paper game, online for 2 to 10 players. Answer a question (who, where, when, what they said…), fold the sheet and pass it on without seeing what the others wrote, then unfold the sheets together and read the absurd stories.
+- **Paper Secrets** _(new game)_: the folded paper game, online for 2 to 10 players. Answer a question (who, where, when, what they said…), fold the sheet and pass it on without seeing what the others wrote, then unfold the sheets together and read the absurd stories. **Show names** reveals who wrote what.
 - **Board Rent**: two options for quicker games, also one against one. **Deal half the properties at random** gives half the properties to the players for free at the start, and **Progressive rents** makes rents 1.5× once everyone has completed a lap and 2× after 5 laps.
 - **Board Rent**: before the game, everyone chooses a pawn and a colour that nobody else has.
 - **Board Rent**: **Offer a draw** ends the game with no winner if all the other players accept.

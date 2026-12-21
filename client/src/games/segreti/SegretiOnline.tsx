@@ -7,7 +7,7 @@ import type { OnlineGameProps } from '..';
 import { playSound } from '../../audio';
 import { TimerChip, useCountdown } from '../../components/TimerChip';
 import { tr } from '../../i18n';
-import { SegretiReveal, SegretiSummary } from './SegretiStories';
+import { SegretiReveal, SegretiSummary, type NamesToggle } from './SegretiStories';
 import { QUESTIONS } from './segretiTexts';
 import './segreti.css';
 
@@ -20,15 +20,19 @@ export type Name = (player: number) => string;
 
 export function SegretiOnline({ room, sendMove }: OnlineGameProps) {
   const view = room.state as SegretiView | null;
+  // The game whose names this player asked to see: a new game hides them again.
+  const [namesOf, setNamesOf] = useState<number | null>(null);
   if (!view) return null;
   const name: Name = (i) => room.players.find((p) => p.id === view.players[i])?.name ?? '?';
+  const shown = namesOf === view.id;
+  const names: NamesToggle = { shown, toggle: () => setNamesOf(shown ? null : view.id) };
   return (
     <div className="game-area sg-area">
       {view.phase === 'play' && (
         <Playing key={`${view.id}/${view.round}/${view.step}`} view={view} name={name} sendMove={sendMove} />
       )}
-      {view.phase === 'reveal' && <SegretiReveal view={view} name={name} sendMove={sendMove} />}
-      {view.phase === 'over' && <SegretiSummary view={view} name={name} />}
+      {view.phase === 'reveal' && <SegretiReveal view={view} name={name} names={names} sendMove={sendMove} />}
+      {view.phase === 'over' && <SegretiSummary view={view} name={name} names={names} />}
     </div>
   );
 }

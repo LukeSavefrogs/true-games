@@ -7,14 +7,12 @@ import { Story } from './SegretiStories';
 import { QUESTIONS } from './segretiTexts';
 import './segreti.css';
 
-const PLAYERS = ['Anna', 'Luca', 'Sara'];
-
 export function SegretiRules() {
   const seconds = SEGRETI_STEP_SECONDS;
   const count = SEGRETI_STEPS.length;
   // The example answers of the questions, without their "Es." in front.
   const example = SEGRETI_STEPS.map((step, q) => ({
-    author: q % PLAYERS.length,
+    author: q,
     text: tr(QUESTIONS[step].example).replace(/^\S+\s+/, ''),
   }));
   return (
@@ -37,11 +35,12 @@ export function SegretiRules() {
             <li>{t`Non vedi mai le risposte già scritte: sono piegate via.`}</li>
             <li>{t`Premi «Finisci il turno» per piegare il foglio. Appena tutti hanno finito, si passa alla domanda dopo.`}</li>
             <li>{t`Se il tempo finisce prima che tu scriva qualcosa, il gioco risponde al posto tuo.`}</li>
+            <li>{t`Le storie si leggono senza sapere chi ha scritto cosa: per scoprirlo premi «Mostra i nomi», che vale solo sul tuo schermo.`}</li>
             <li>{t`L'host sceglie quanti round giocare: in ogni round ognuno inizia un foglietto nuovo.`}</li>
           </ul>
           <RulesExample caption={t`Alla fine il foglietto si apre e si legge la storia.`} className="sg-example">
             <div className="sg-paper">
-              <Story lines={example} name={(i) => PLAYERS[i]} />
+              <Story lines={example} />
             </div>
           </RulesExample>
         </>
