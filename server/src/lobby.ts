@@ -37,6 +37,7 @@ import {
   champion,
   decide,
   drawn,
+  eliminated,
   isTournamentSize,
   newBracket,
   readyMatches,
@@ -64,6 +65,8 @@ const REACTION_SLACK_MS = 500;
 const RESUME_GRACE_MS = 20_000;
 /** A tournament player who doesn't come to their match in this time loses it. */
 const NO_SHOW_MS = 3 * 60_000;
+/** Who has to move in a tournament match and doesn't for this long loses it: the others are waiting. */
+const STALL_MS = 5 * 60_000;
 /** After a draw in a tournament match, the next game starts by itself after this. */
 const REPLAY_MS = 5_000;
 /** A tournament room stays open this long after the final, to see the bracket. */
@@ -214,6 +217,12 @@ export class Room {
   deadline?: ReturnType<typeof setTimeout>;
   /** When the last move was played (real-time games stop when idle). */
   movedAt = 0;
+  /** When the turn passed to who has to move now (also because the other's time ran out). */
+  turnAt = 0;
+  /** When each player last moved in the current game. */
+  lastMoves = new Map<PlayerId, number>();
+  /** Tournament matches: pending check that somebody is still playing. */
+  stall?: ReturnType<typeof setTimeout>;
   /** A real-time game standing still while a player is disconnected. */
   paused = false;
   /** Restored after a restart: time limits don't expire before this. */
@@ -424,6 +433,8 @@ export class Lobby {
       room.deadline = undefined;
       clearTimeout(room.timer);
       room.timer = undefined;
+      clearTimeout(room.stall);
+      room.stall = undefined;
       for (const p of room.players) {
         clearTimeout(p.timer);
         p.timer = undefined;
@@ -467,6 +478,7 @@ export class Lobby {
     for (const p of s.players) this.leave(p.id);
     room.clock.resume(s.activeMs, now);
     room.movedAt = now;
+    room.turnAt = now;
     room.resumeAt = now + RESUME_GRACE_MS;
     this.rooms.set(room.code, room);
     for (const p of room.players) {
@@ -474,6 +486,7 @@ export class Lobby {
       this.away(room, p);
     }
     this.arm(room);
+    this.watchStall(room);
     // Once its matches are restored too: a missing one is opened again.
     if (room.tournament?.bracket) setTimeout(() => this.launch(room), RESUME_GRACE_MS);
     if (room.match && !room.match.winner && room.status === 'finished') this.replay(room);
@@ -488,6 +501,15 @@ export class Lobby {
     return seated && current?.status === 'playing' && current.code !== code
       ? msg('Finisci prima la partita in corso')
       : null;
+  }
+
+  /** Refuses another game to who is still in a tournament: their next match would pull them out of it. */
+  private competing(playerId: PlayerId): string | null {
+    for (const { tournament: t } of this.rooms.values()) {
+      if (!t?.bracket || t.outcome || !t.entrants.some((p) => p.id === playerId)) continue;
+      if (!eliminated(t.bracket).includes(playerId)) return msg('Sei ancora in gara in un torneo');
+    }
+    return null;
   }
 
   /**
@@ -516,7 +538,7 @@ export class Lobby {
     }
     if (!isGameId(gameId)) return fail(msg('Gioco sconosciuto'));
     if (this.frozen) return fail(UPDATING);
-    const busy = this.busy(playerId);
+    const busy = this.busy(playerId) ?? this.competing(playerId);
     if (busy) return fail(busy);
     this.leave(playerId);
     const room = new Room(this.newCode(), gameId, playerId);
@@ -571,7 +593,7 @@ export class Lobby {
     if (room.match) return fail(msg('Questa sfida è tra altri due giocatori'));
     if (room.status === 'playing') return fail(msg('Partita già in corso'));
     if (room.players.length >= room.maxPlayers) return fail(msg('La stanza è piena'));
-    const busy = this.busy(playerId, room.code);
+    const busy = this.busy(playerId, room.code) ?? this.competing(playerId);
     if (busy) return fail(busy);
 
     this.leave(playerId);
@@ -601,13 +623,15 @@ export class Lobby {
   /**
    * With `tab`, only if that tab holds the seat: the player's other tabs and
    * devices, open on other pages, don't take them out of their room. With
-   * the room's `code` (untrusted) they leave it on purpose, from any tab.
+   * the room's `code` (untrusted) they leave it on purpose, from any tab: the
+   * only way out of a tournament match, since it means losing it.
    */
   leave(playerId: PlayerId, tab?: string | null, code?: unknown) {
     if (this.frozen) return;
     const room = this.playerRoom.get(playerId);
     if (!room) return;
-    if (tab !== undefined && room.code !== code && room.player(playerId)?.tab !== tab) return;
+    const undecided = !!room.match && !room.match.winner;
+    if (tab !== undefined && room.code !== code && (undecided || room.player(playerId)?.tab !== tab)) return;
     this.removePlayer(room, playerId);
   }
 
@@ -764,6 +788,8 @@ export class Lobby {
     room.round++;
     room.clock.start();
     room.movedAt = Date.now();
+    room.turnAt = room.movedAt;
+    room.lastMoves.clear();
     room.paused = false;
     room.status = 'playing';
     room.result = null;
@@ -771,6 +797,7 @@ export class Lobby {
     room.rematch.clear();
     room.gone = [];
     this.settle(room);
+    this.watchStall(room);
     return null;
   }
 
@@ -783,6 +810,8 @@ export class Lobby {
     room.state = room.game.applyMove(room.state, check.move, playerId);
     room.clock.tick();
     room.movedAt = Date.now();
+    room.turnAt = room.movedAt;
+    room.lastMoves.set(playerId, room.movedAt);
     // Real time: the next tick sends the move along with the rest.
     if (room.game.realtime && !room.game.result(room.state)) return null;
     this.settle(room);
@@ -981,7 +1010,8 @@ export class Lobby {
     clearTimeout(room.deadline);
     room.deadline = undefined;
     const { deadline, expire } = room.game;
-    if (room.status !== 'playing' || !deadline || !expire) return;
+    // A started tournament has no game of its own.
+    if (room.status !== 'playing' || room.state === null || !deadline || !expire) return;
     const at = deadline(room.state);
     if (at === null) return;
     // A time limit passing isn't a move: it doesn't count as active time.
@@ -991,7 +1021,9 @@ export class Lobby {
         if (this.frozen || room.status !== 'playing' || !this.rooms.has(room.code)) return;
         const now = Date.now();
         if (room.game.realtime && this.idle(room, now)) return;
+        const turn = room.game.currentPlayer(room.state);
         room.state = expire(room.state, now);
+        if (room.game.currentPlayer(room.state) !== turn) room.turnAt = now;
         this.settle(room);
       },
       Math.max(0, at - Date.now(), room.resumeAt - Date.now()),
@@ -1003,7 +1035,8 @@ export class Lobby {
    * while a player is disconnected. True when the tick is over.
    */
   private idle(room: Room, now: number): boolean {
-    if (now - room.movedAt > IDLE_SECONDS * 1000) {
+    // Tournament matches go on until `watchStall` decides them.
+    if (!room.match && now - room.movedAt > IDLE_SECONDS * 1000) {
       this.interrupt(room);
       this.hooks.changed(room);
       return true;
@@ -1019,6 +1052,38 @@ export class Lobby {
     room.paused = true;
     this.arm(room);
     return true;
+  }
+
+  /** In a tournament match, whoever has to move and doesn't for STALL_MS loses it. */
+  private watchStall(room: Room) {
+    clearTimeout(room.stall);
+    room.stall = undefined;
+    if (!room.match || room.match.winner || room.status !== 'playing') return;
+    // With time limits the turn can go back and forth with nobody there: that ends too, only later.
+    const at = Math.min(room.turnAt + STALL_MS, room.movedAt + 2 * STALL_MS);
+    room.stall = setTimeout(
+      () => {
+        room.stall = undefined;
+        const m = room.match;
+        if (this.frozen || !m || m.winner || room.status !== 'playing' || !this.rooms.has(room.code)) return;
+        if (Date.now() < Math.min(room.turnAt + STALL_MS, room.movedAt + 2 * STALL_MS)) return this.watchStall(room);
+        const idle = this.idler(room);
+        const winner = room.players.find((p) => p.id !== idle);
+        if (!winner) return;
+        this.interrupt(room);
+        this.matchWon(room, m, winner.id, true);
+        this.hooks.changed(room);
+      },
+      Math.max(0, at - Date.now()),
+    );
+  }
+
+  /** Who is holding up a match: whose turn it is or, if they move together, who is away or moved last longer ago. */
+  private idler(room: Room): PlayerId {
+    const turn = room.game.currentPlayer(room.state);
+    if (turn !== null && room.player(turn)) return turn;
+    const last = (p: Player) => (p.socketId === null ? -1 : (room.lastMoves.get(p.id) ?? 0));
+    return shuffle(room.players).sort((a, b) => last(a) - last(b))[0].id;
   }
 
   /** Back to the lobby, without a result: nobody gets points (the rotation goes on). */
@@ -1082,9 +1147,8 @@ export class Lobby {
   /** A disconnected player keeps their seat for a while. */
   private away(room: Room, p: Player) {
     const busy = this.underWay(room);
-    // Seated in a tournament match without having come yet: a shorter wait.
-    const delay =
-      p.tab === null && room.match && room.status === 'lobby' ? NO_SHOW_MS : busy ? GRACE_PLAYING_MS : GRACE_MS;
+    // A tournament match waiting for its players: a shorter wait.
+    const delay = busy ? (room.match && room.status === 'lobby' ? NO_SHOW_MS : GRACE_PLAYING_MS) : GRACE_MS;
     clearTimeout(p.timer);
     p.waiting = false;
     p.timer = setTimeout(() => {
@@ -1156,6 +1220,7 @@ export class Lobby {
     if (room.players.length === 0) {
       clearTimeout(room.deadline);
       clearTimeout(room.timer);
+      clearTimeout(room.stall);
       this.rooms.delete(room.code);
       for (const s of room.spectators) this.spectatorRoom.delete(s);
       this.hooks.closed(room);

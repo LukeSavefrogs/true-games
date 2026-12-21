@@ -23,10 +23,11 @@ export const isTournamentSize = (value: unknown): value is TournamentSize =>
 
 /**
  * Bonus for winning a tournament of `size` after `games` games played for
- * `seconds` in all. As in marathons, lightning games don't earn it.
+ * `seconds` in all. As in marathons, lightning games don't earn it, and nor
+ * does winning only because the others didn't play.
  */
 export const tournamentBonus = (size: TournamentSize, games: number, seconds: number) =>
-  seconds >= MARATHON_BONUS_MIN_SECONDS * games ? TOURNAMENT_BONUS[size] : 0;
+  games > 0 && seconds >= MARATHON_BONUS_MIN_SECONDS * games ? TOURNAMENT_BONUS[size] : 0;
 
 /** Games a tournament can be played with: the ones for two players. */
 export const tournamentGames = (): GameId[] => marathonGames();
