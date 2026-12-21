@@ -35,3 +35,17 @@ Una sfida tra due giocatori su 3 o 5 giochi diversi. Tocca **Maratona** sotto il
 2. Si giocano in ordine. Vince la maratona chi vince più partite.
 
 Online chi vince riceve un bonus di 15 punti (3 giochi) o 25 punti (5 giochi), se le partite sono durate in media almeno un minuto.
+
+## Torneo
+
+Una sfida online a eliminazione diretta per 6 o 14 giocatori, tutti sullo stesso gioco. Tocca **Torneo**, accanto a **Maratona**.
+
+1. Scegli il gioco e il numero di giocatori, poi crea la stanza e condividi il codice.
+2. Nella stanza, chi l'ha creata può cambiare le regole. Quando è al completo, tocca **Inizia il torneo**.
+3. Il tabellone è a sorte. Due giocatori saltano il primo turno.
+4. Le tue sfide si aprono da sole. Se vinci vai avanti, se perdi esci.
+
+- In caso di pareggio si rigioca. Dopo 3 pareggi decide la sorte.
+- Se lasci una sfida, o non arrivi entro 3 minuti, la perdi.
+
+Ogni partita dà i soliti punti. Chi vince il torneo riceve un bonus di 25 punti (6 giocatori) o 50 punti (14 giocatori), se le sue partite sono durate in media almeno un minuto.

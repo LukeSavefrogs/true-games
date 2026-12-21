@@ -10,6 +10,7 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 
 ### Added
 
+- **Tournament** _(new mode)_: an online knockout for 6 or 14 players, with any game for two. The winner earns 25 or 50 bonus points. Tap **Tournament**, next to **Marathon**.
 - **Board Rent**: two options for quicker games, also one against one. **Deal half the properties at random** gives half the properties to the players for free at the start, and **Progressive rents** makes rents 1.5× once everyone has completed a lap and 2× after 5 laps.
 - **Board Rent**: before the game, everyone chooses a pawn and a colour that nobody else has.
 - **Board Rent**: **Offer a draw** ends the game with no winner if all the other players accept.

@@ -10,6 +10,7 @@ Il formato si basa su [Keep a Changelog](https://keepachangelog.com/it-IT/1.1.0/
 
 ### Aggiunto
 
+- **Torneo** _(nuova modalità)_: una sfida online a eliminazione diretta per 6 o 14 giocatori, con qualsiasi gioco per due. Chi vince guadagna 25 o 50 punti bonus. Tocca **Torneo**, accanto a **Maratona**.
 - **Board Rent**: due opzioni per partite più veloci, anche uno contro uno. **Assegna casualmente metà delle proprietà** regala ai giocatori metà delle proprietà all'inizio, e **Affitti progressivi** porta gli affitti a 1,5× quando tutti hanno fatto un giro e a 2× dopo 5 giri.
 - **Board Rent**: prima della partita ognuno sceglie una pedina e un colore che nessun altro ha.
 - **Board Rent**: con **Proponi patta** la partita finisce senza vincitori se tutti gli altri accettano.

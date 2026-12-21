@@ -35,3 +35,17 @@ Un desafío entre dos jugadores en 3 o 5 juegos distintos. Toca **Maratón** baj
 2. Se juegan en orden. Gana el maratón quien gane más partidas.
 
 En línea, quien gana recibe un bonus de 15 puntos (3 juegos) o 25 puntos (5 juegos), si las partidas duraron de media al menos un minuto.
+
+## Torneo
+
+Una competición en línea por eliminación directa para 6 o 14 jugadores, todos con el mismo juego. Toca **Torneo**, junto a **Maratón**.
+
+1. Elige el juego y el número de jugadores, luego crea la sala y comparte el código.
+2. En la sala, quien la creó puede cambiar las reglas. Cuando está completa, toca **Empezar el torneo**.
+3. El cuadro se sortea. Dos jugadores se saltan la primera ronda.
+4. Tus duelos se abren solos. Si ganas avanzas, si pierdes quedas fuera.
+
+- En caso de empate se vuelve a jugar. Tras 3 empates decide la suerte.
+- Si dejas un duelo, o no llegas en 3 minutos, lo pierdes.
+
+Cada partida da sus puntos habituales. Quien gana el torneo recibe un bonus de 25 puntos (6 jugadores) o 50 puntos (14 jugadores), si sus partidas duraron de media al menos un minuto.
