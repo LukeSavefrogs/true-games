@@ -11,10 +11,7 @@ export function SegretiRules() {
   const seconds = SEGRETI_STEP_SECONDS;
   const count = SEGRETI_STEPS.length;
   // The example answers of the questions, without their "Es." in front.
-  const example = SEGRETI_STEPS.map((step, q) => ({
-    author: q,
-    text: tr(QUESTIONS[step].example).replace(/^\S+\s+/, ''),
-  }));
+  const example = SEGRETI_STEPS.map((step) => ({ text: tr(QUESTIONS[step].example).replace(/^\S+\s+/, '') }));
   return (
     <RulesSections
       goal={<p>{t`Scrivere insieme storie assurde, senza sapere cosa hanno scritto gli altri.`}</p>}
@@ -35,7 +32,7 @@ export function SegretiRules() {
             <li>{t`Non vedi mai le risposte già scritte: sono piegate via.`}</li>
             <li>{t`Premi «Finisci il turno» per piegare il foglio. Appena tutti hanno finito, si passa alla domanda dopo.`}</li>
             <li>{t`Se il tempo finisce prima che tu scriva qualcosa, il gioco risponde al posto tuo.`}</li>
-            <li>{t`Le storie si leggono senza sapere chi ha scritto cosa: per scoprirlo premi «Mostra i nomi», che vale solo sul tuo schermo.`}</li>
+            <li>{t`Le storie si leggono senza sapere chi ha scritto cosa: solo l'host può svelarlo a tutti, con «Mostra i nomi».`}</li>
             <li>{t`L'host sceglie quanti round giocare: in ogni round ognuno inizia un foglietto nuovo.`}</li>
           </ul>
           <RulesExample caption={t`Alla fine il foglietto si apre e si legge la storia.`} className="sg-example">

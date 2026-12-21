@@ -10,7 +10,7 @@ El formato se basa en [Keep a Changelog](https://keepachangelog.com/es-ES/1.1.0/
 
 ### Añadido
 
-- **Secretos de papel** _(nuevo juego)_: el juego de la hoja doblada, en línea de 2 a 10 jugadores. Responde a una pregunta (quién, dónde, cuándo, qué se dijeron…), dobla la hoja y pásala sin ver lo que escribieron los demás, luego abrid juntos las hojas y leed las historias absurdas. **Mostrar los nombres** revela quién escribió qué.
+- **Secretos de papel** _(nuevo juego)_: el juego de la hoja doblada, en línea de 2 a 10 jugadores. Responde a una pregunta (quién, dónde, cuándo, qué se dijeron…), dobla la hoja y pásala sin ver lo que escribieron los demás, luego abrid juntos las hojas y leed las historias absurdas. Con **Mostrar los nombres**, el anfitrión revela quién escribió qué.
 - **Board Rent**: dos opciones para partidas más rápidas, también uno contra uno. **Repartir al azar la mitad de las propiedades** regala a los jugadores la mitad de las propiedades al empezar, y **Alquileres progresivos** sube los alquileres a 1,5× cuando todos han dado una vuelta y a 2× tras 5 vueltas.
 - **Board Rent**: antes de la partida, cada uno elige una ficha y un color que nadie más tiene.
 - **Board Rent**: con **Proponer tablas** la partida termina sin ganador si todos los demás aceptan.

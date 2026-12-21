@@ -73,13 +73,18 @@ export interface SegretiState {
   sheets: (SegretiLine | null)[][][];
   /** Sheet of the current round on everyone's screen during the reveal. */
   shown: number;
+  /** Whether the host shows everyone who wrote what. */
+  names: boolean;
   /** End of the question, or of an idle reveal (ms since the epoch). */
   deadline: number;
 }
 
 export type SegretiMove =
   /** `round` and `step` (or `shown`) refuse what arrives once that question (or sheet) is over. */
-  { round: number; step: number; text: string } | { nav: 'next' | 'prev'; round: number; shown: number };
+  | { round: number; step: number; text: string }
+  | { nav: 'next' | 'prev'; round: number; shown: number }
+  /** The host shows or hides who wrote what, for everyone. */
+  | { names: boolean };
 
 /** The sheet `player` writes on at `step`: each question it moves on by one seat. */
 export const segretiSheet = (player: number, step: number, players: number) => (player + step) % players;
@@ -153,6 +158,7 @@ export const segreti: TurnBasedGame<SegretiState, SegretiMove> = {
       phase: 'play',
       sheets: [newRound(players.length)],
       shown: 0,
+      names: false,
       deadline: now + SEGRETI_STEP_SECONDS * 1000,
     };
   },
@@ -166,6 +172,8 @@ export const segreti: TurnBasedGame<SegretiState, SegretiMove> = {
     if (s.phase === 'over') return fail(msg('La partita è finita'));
     const move = (typeof raw === 'object' && raw !== null ? raw : {}) as Record<string, unknown>;
     if (s.phase === 'reveal') {
+      if (typeof move.names === 'boolean')
+        return me === s.host ? { ok: true, move: { names: move.names } } : fail(msg("Solo l'host può mostrare i nomi"));
       if (move.nav !== 'next' && move.nav !== 'prev') return fail(msg('Mossa non valida'));
       if (me !== s.host) return fail(msg("Solo l'host può aprire i foglietti"));
       // A double click, or a click as the reveal moves on by itself, must not skip a story.
@@ -183,6 +191,7 @@ export const segreti: TurnBasedGame<SegretiState, SegretiMove> = {
 
   applyMove(s, move, player) {
     const now = Date.now();
+    if ('names' in move) return { ...s, names: move.names, deadline: now + SEGRETI_REVEAL_IDLE_MS };
     if ('nav' in move) return navigate(s, move.nav, now);
     const author = s.players.indexOf(player);
     const next = withLine(s, author, { author, text: move.text });
@@ -211,6 +220,9 @@ export const segreti: TurnBasedGame<SegretiState, SegretiMove> = {
   },
 };
 
+/** An answer as it is shown: without its author unless the host shows the names. */
+export type SegretiViewLine = Omit<SegretiLine, 'author'> & { author?: number };
+
 export interface SegretiView {
   id: number;
   players: PlayerId[];
@@ -226,14 +238,18 @@ export interface SegretiView {
   /** Time left for this question (ms), null outside it. */
   timeLeft: number | null;
   /** The sheet being unfolded for everyone, and its place among the sheets of the round. */
-  shown: { sheet: number; lines: SegretiLine[] } | null;
+  shown: { sheet: number; lines: SegretiViewLine[] } | null;
+  /** Whether the host shows who wrote what. */
+  names: boolean;
   /** Every sheet of every round, once the game is over. */
-  sheets: SegretiLine[][][] | null;
+  sheets: SegretiViewLine[][][] | null;
 }
 
 /** What a player sees: no answer at all until the sheets are unfolded. */
 export function segretiView(s: SegretiState, viewer: PlayerId | null, now = Date.now()): SegretiView {
   const playing = s.phase === 'play';
+  const show = (lines: (SegretiLine | null)[]): SegretiViewLine[] =>
+    (lines as SegretiLine[]).map(({ author, ...line }) => (s.names ? { ...line, author } : line));
   return {
     id: s.id,
     players: s.players,
@@ -245,7 +261,8 @@ export function segretiView(s: SegretiState, viewer: PlayerId | null, now = Date
     phase: s.phase,
     ready: s.players.map((_, i) => playing && isReady(s, i)),
     timeLeft: playing ? Math.max(0, s.deadline - now) : null,
-    shown: s.phase === 'reveal' ? { sheet: s.shown, lines: s.sheets[s.round][s.shown] as SegretiLine[] } : null,
-    sheets: s.phase === 'over' ? (s.sheets as SegretiLine[][][]) : null,
+    shown: s.phase === 'reveal' ? { sheet: s.shown, lines: show(s.sheets[s.round][s.shown]) } : null,
+    names: s.names,
+    sheets: s.phase === 'over' ? s.sheets.map((round) => round.map(show)) : null,
   };
 }

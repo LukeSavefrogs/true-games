@@ -54,14 +54,16 @@ test('online room: two players fold the sheets and read the stories', async ({ b
   }
 
   // The host unfolds Anna's sheet: she started it, then the sheets alternate.
-  // Nobody sees who wrote what, until they ask for it on their own screen.
+  // Nobody sees who wrote what, until the host shows it to everyone.
   await expect(anna.getByRole('heading', { name: 'Storia 1' })).toBeVisible();
   await expect(bruno.getByRole('heading', { name: 'Storia 1' })).toBeVisible();
   await expect(bruno.locator('.sg-by')).toHaveCount(0);
-  await bruno.getByRole('button', { name: 'Mostra i nomi' }).click();
-  await expect(bruno.getByRole('heading', { name: 'Il foglietto di Anna' })).toBeVisible();
-  await expect(bruno.locator('.sg-by')).toHaveCount(8);
-  await expect(anna.locator('.sg-by')).toHaveCount(0);
+  await expect(bruno.getByRole('button', { name: 'Mostra i nomi' })).toHaveCount(0);
+  await anna.getByRole('button', { name: 'Mostra i nomi' }).click();
+  for (const page of [anna, bruno]) {
+    await expect(page.getByRole('heading', { name: 'Il foglietto di Anna' })).toBeVisible();
+    await expect(page.locator('.sg-by')).toHaveCount(8);
+  }
   await expect(bruno.getByText('Anna apre i foglietti per tutti.')).toBeVisible();
   for (const page of [anna, bruno]) {
     await expect(page.getByText('Anna 0')).toBeVisible();
@@ -71,17 +73,17 @@ test('online room: two players fold the sheets and read the stories', async ({ b
   await anna.getByRole('button', { name: 'Prossima storia' }).click();
   await expect(bruno.getByRole('heading', { name: 'Il foglietto di Bruno' })).toBeVisible();
   await expect(bruno.getByText('Bruno 0')).toBeVisible();
+  await anna.getByRole('button', { name: 'Nascondi i nomi' }).click();
+  await expect(bruno.getByRole('heading', { name: 'Storia 2' })).toBeVisible();
   await anna.getByRole('button', { name: 'Fine' }).click();
 
   // Everyone can read every story again, and play a new game.
   await expect(bruno.getByText('Partita finita!')).toBeVisible();
   await bruno.getByRole('button', { name: 'Riduci per vedere il tavolo' }).click();
   await expect(bruno.getByRole('heading', { name: 'Tutte le storie' })).toBeVisible();
-  // The names stay as each player left them.
-  await bruno.getByRole('button', { name: 'Anna', exact: true }).click();
+  // The names stay as the host left them.
+  await bruno.getByRole('button', { name: 'Storia 1' }).click();
   await expect(bruno.getByText('Anna 6')).toBeVisible();
-  await bruno.getByRole('button', { name: 'Nascondi i nomi' }).click();
-  await expect(bruno.getByRole('button', { name: 'Storia 1' })).toBeVisible();
   await expect(bruno.locator('.sg-by')).toHaveCount(0);
   await expect(anna.getByRole('button', { name: 'Nuova partita' })).toBeVisible();
 });

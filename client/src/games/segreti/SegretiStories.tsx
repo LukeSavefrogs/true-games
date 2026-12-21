@@ -1,5 +1,5 @@
 import { ph, t } from '@lingui/core/macro';
-import { SEGRETI_STEPS, type SegretiLine, type SegretiView } from '@veroplay/shared';
+import { SEGRETI_STEPS, type SegretiView, type SegretiViewLine } from '@veroplay/shared';
 import { ChevronLeft, ChevronRight, Eye, EyeOff, PartyPopper } from 'lucide-react';
 import { useEffect, useState, type CSSProperties } from 'react';
 import { playSound } from '../../audio';
@@ -7,30 +7,16 @@ import { tr } from '../../i18n';
 import type { Name } from './SegretiOnline';
 import { QUESTIONS } from './segretiTexts';
 
-/** Whether this screen shows who wrote what: hidden until the player asks. */
-export interface NamesToggle {
-  shown: boolean;
-  toggle: () => void;
-}
-
-function NamesButton({ shown, toggle }: NamesToggle) {
-  return (
-    <button type="button" className="sg-names" onClick={toggle}>
-      {shown ? <EyeOff size={16} /> : <Eye size={16} />} {shown ? t`Nascondi i nomi` : t`Mostra i nomi`}
-    </button>
-  );
-}
-
 /**
  * A sheet unfolded: the story line by line, with the two lines of dialogue as speech.
- * Without `name`, it doesn't say who wrote what.
+ * It says who wrote what only if the host shows the names.
  */
-export function Story({ lines, name, unfold = false }: { lines: SegretiLine[]; name?: Name; unfold?: boolean }) {
+export function Story({ lines, name, unfold = false }: { lines: SegretiViewLine[]; name?: Name; unfold?: boolean }) {
   return (
     <ol className={`sg-story${unfold ? ' unfold' : ''}`}>
       {lines.map((line, q) => {
         const step = SEGRETI_STEPS[q];
-        const author = name?.(line.author);
+        const author = line.author === undefined ? undefined : name?.(line.author);
         let by = author;
         if (line.auto)
           by = author ? t`risposta del gioco: ${ph({ author })} non ha fatto in tempo` : t`risposta del gioco`;
@@ -51,12 +37,10 @@ export function Story({ lines, name, unfold = false }: { lines: SegretiLine[]; n
 export function SegretiReveal({
   view,
   name,
-  names,
   sendMove,
 }: {
   view: SegretiView;
   name: Name;
-  names: NamesToggle;
   sendMove: (move: unknown) => void;
 }) {
   const { sheet, lines } = view.shown!;
@@ -71,14 +55,18 @@ export function SegretiReveal({
     <div className="card stack sg-reveal">
       <div className="sg-head">
         {/* Who started the sheet also wrote its first line. */}
-        <h2>{names.shown ? t`Il foglietto di ${ph({ owner })}` : t`Storia ${ph({ n: now })}`}</h2>
+        <h2>{view.names ? t`Il foglietto di ${ph({ owner })}` : t`Storia ${ph({ n: now })}`}</h2>
         <span className="sg-count">
           {now}/{total}
         </span>
-        <NamesButton {...names} />
+        {view.me === view.host && (
+          <button type="button" className="sg-names" onClick={() => sendMove({ names: !view.names })}>
+            {view.names ? <EyeOff size={16} /> : <Eye size={16} />} {view.names ? t`Nascondi i nomi` : t`Mostra i nomi`}
+          </button>
+        )}
       </div>
       <div className="sg-paper">
-        <Story key={`${view.round}/${sheet}`} lines={lines} name={names.shown ? name : undefined} unfold />
+        <Story key={`${view.round}/${sheet}`} lines={lines} name={name} unfold />
       </div>
       {view.me === view.host ? (
         <div className="sg-nav">
@@ -118,16 +106,13 @@ export function SegretiReveal({
 }
 
 /** Every story, to read again freely once the game is over. */
-export function SegretiSummary({ view, name, names }: { view: SegretiView; name: Name; names: NamesToggle }) {
+export function SegretiSummary({ view, name }: { view: SegretiView; name: Name }) {
   const sheets = view.sheets!;
   const [round, setRound] = useState(0);
   const [open, setOpen] = useState(Math.max(0, view.me));
   return (
     <div className="card stack sg-summary">
-      <div className="sg-head">
-        <h2>{t`Tutte le storie`}</h2>
-        <NamesButton {...names} />
-      </div>
+      <h2>{t`Tutte le storie`}</h2>
       {sheets.length > 1 && (
         <div className="sg-tabs" role="group" aria-label={t`Round`}>
           {sheets.map((_, r) => (
@@ -140,12 +125,12 @@ export function SegretiSummary({ view, name, names }: { view: SegretiView; name:
       <div className="sg-tabs" role="group" aria-label={t`Tutte le storie`}>
         {view.players.map((id, i) => (
           <button key={id} type="button" aria-pressed={i === open} onClick={() => setOpen(i)}>
-            {names.shown ? name(i) : t`Storia ${ph({ n: i + 1 })}`}
+            {view.names ? name(i) : t`Storia ${ph({ n: i + 1 })}`}
           </button>
         ))}
       </div>
       <div className="sg-paper">
-        <Story key={`${round}/${open}`} lines={sheets[round][open]} name={names.shown ? name : undefined} />
+        <Story key={`${round}/${open}`} lines={sheets[round][open]} name={name} />
       </div>
     </div>
   );

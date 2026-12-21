@@ -10,7 +10,7 @@ Il formato si basa su [Keep a Changelog](https://keepachangelog.com/it-IT/1.1.0/
 
 ### Aggiunto
 
-- **Segreti di carta** _(nuovo gioco)_: il gioco del foglietto piegato, online da 2 a 10 giocatori. Rispondi a una domanda (chi, dove, quando, cosa si sono detti…), piega il foglio e passalo senza vedere cosa hanno scritto gli altri, poi aprite insieme i foglietti e leggete le storie assurde. **Mostra i nomi** svela chi ha scritto cosa.
+- **Segreti di carta** _(nuovo gioco)_: il gioco del foglietto piegato, online da 2 a 10 giocatori. Rispondi a una domanda (chi, dove, quando, cosa si sono detti…), piega il foglio e passalo senza vedere cosa hanno scritto gli altri, poi aprite insieme i foglietti e leggete le storie assurde. Con **Mostra i nomi** l'host svela chi ha scritto cosa.
 - **Board Rent**: due opzioni per partite più veloci, anche uno contro uno. **Assegna casualmente metà delle proprietà** regala ai giocatori metà delle proprietà all'inizio, e **Affitti progressivi** porta gli affitti a 1,5× quando tutti hanno fatto un giro e a 2× dopo 5 giri.
 - **Board Rent**: prima della partita ognuno sceglie una pedina e un colore che nessun altro ha.
 - **Board Rent**: con **Proponi patta** la partita finisce senza vincitori se tutti gli altri accettano.

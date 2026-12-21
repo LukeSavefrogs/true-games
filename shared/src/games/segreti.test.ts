@@ -98,6 +98,20 @@ describe('segreti', () => {
     expect(segretiView(s, 'c').sheets).toHaveLength(2);
   });
 
+  it('hides the authors from everyone until the host shows them', () => {
+    let s = toReveal(segreti.setup(PLAYERS, {}, 'a'));
+    const authors = (s: SegretiState) => segretiView(s, 'b').shown!.lines.map((l) => l.author);
+    expect(authors(s).every((a) => a === undefined)).toBe(true);
+    expect(segreti.checkMove(s, { names: true }, 'b').ok).toBe(false);
+    s = play(s, { names: true }, 'a');
+    expect(authors(s).slice(0, 3)).toEqual([0, 2, 1]);
+    s = play(s, { names: false }, 'a');
+    for (let i = 0; i < 3; i++) s = play(s, { nav: 'next', round: s.round, shown: s.shown }, 'a');
+    // The stories to read again stay as the host left them.
+    expect(JSON.stringify(segretiView(s, 'a').sheets)).not.toContain('author');
+    expect(segretiView({ ...s, names: true }, 'b').sheets![0][0][0].author).toBe(0);
+  });
+
   it('answers for whoever runs out of time, in the language of the room', () => {
     let s = segreti.setup(PLAYERS, { lang: 'en' });
     s = play(s, { round: 0, step: 0, text: 'mine' }, 'a');
