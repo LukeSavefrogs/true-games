@@ -59,10 +59,19 @@ export function SegretiReveal({
       </div>
       {view.me === view.host ? (
         <div className="sg-nav">
-          <button type="button" className="btn" disabled={sheet === 0} onClick={() => sendMove({ nav: 'prev', round: view.round, shown: sheet })}>
+          <button
+            type="button"
+            className="btn"
+            disabled={sheet === 0}
+            onClick={() => sendMove({ nav: 'prev', round: view.round, shown: sheet })}
+          >
             <ChevronLeft size={18} /> {t`Precedente`}
           </button>
-          <button type="button" className="btn primary" onClick={() => sendMove({ nav: 'next', round: view.round, shown: sheet })}>
+          <button
+            type="button"
+            className="btn primary"
+            onClick={() => sendMove({ nav: 'next', round: view.round, shown: sheet })}
+          >
             {!lastSheet ? (
               <>
                 {t`Prossima storia`} <ChevronRight size={18} />
