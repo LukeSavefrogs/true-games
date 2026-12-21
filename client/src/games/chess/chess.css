@@ -11,13 +11,12 @@
 .chess-setup {
   width: min(94vw, 460px);
 }
-.chess-players {
-  align-items: center;
-}
-.chess-players > span {
-  gap: 0.35rem;
+.chess-captures {
+  display: flex;
   flex-wrap: wrap;
   justify-content: center;
+  gap: 0 1.2rem;
+  min-height: 20px;
 }
 .chess-badge {
   width: 20px;
