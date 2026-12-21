@@ -13,6 +13,7 @@ test('the welcome page leads to the game catalog', async ({ page }) => {
     'Casual',
     'Logica',
     'Maratona',
+    'Torneo',
   ]);
 });
 
