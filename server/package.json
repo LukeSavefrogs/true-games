@@ -8,6 +8,7 @@
     "build": "esbuild src/index.ts --bundle --platform=node --format=esm --packages=external --alias:@veroplay/shared=../shared/src/index.ts --outfile=dist/index.js",
     "start": "tsx src/index.ts",
     "typecheck": "tsc -p . && tsx src/scripts/check.ts",
+    "bots": "tsx src/scripts/bots.ts",
     "db:copy": "tsx src/scripts/copy-db.ts",
     "db:migrate": "tsx src/scripts/migrate.ts",
     "db:generate": "tsx src/scripts/generate.ts",
@@ -37,6 +38,7 @@
     "drizzle-kit": "^0.31.11",
     "esbuild": "^0.28.2",
     "nodemon": "^3.1.14",
+    "socket.io-client": "^4.8.4",
     "tsx": "^4.23.15"
   }
 }
