@@ -2,6 +2,7 @@ import { t, ph } from '@lingui/core/macro';
 import { ludoLegalTokens, type LudoMove, type LudoState, type PlayerId } from '@veroplay/shared';
 import { CircleDot, House, PartyPopper, Swords } from 'lucide-react';
 import type { ReactNode } from 'react';
+import { Seats } from '../../components/Seats';
 import { TurnBanner } from '../../components/TurnBanner';
 
 import { useRolling } from '../../components/dice';
@@ -102,15 +103,18 @@ export function LudoTable({ state, name, controls, you, onMove }: Props) {
 
   return (
     <>
-      <div className="ludo-players">
-        {state.players.map((id, i) => (
-          <span key={id} className={`c${state.colors[i]} ${i === state.turn && state.winner === null ? 'active' : ''}`}>
-            {name(id)}
-            {id === you && state.players.length > 1 && name(id) !== t`Tu` && <small>{t`(tu)`}</small>}
-            <small>{state.tokens[i].filter((p) => p === 56).length}/4</small>
-          </span>
-        ))}
-      </div>
+      <Seats
+        seats={state.players.map((id, i) => ({
+          id,
+          color: colorOf(id),
+          active: i === state.turn && state.winner === null,
+          won: i === state.winner,
+          value: `${state.tokens[i].filter((p) => p === 56).length}/4`,
+          valueLabel: t`Pedine a casa`,
+        }))}
+        name={name}
+        you={you}
+      />
       <p className={`status with-icon ${state.winner !== null ? 'done' : ''}`}>{status}</p>
       <p className="ludo-note with-icon">{note}</p>
       <div className="turn-halo" style={{ ['--turn-color' as string]: current ? colorOf(current) : undefined }}>

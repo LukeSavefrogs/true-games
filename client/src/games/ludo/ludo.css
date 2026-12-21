@@ -1,4 +1,5 @@
-.ludo-area {
+.ludo-area,
+.game-bar {
   /* Watercolor red, green, yellow and blue, as in the Ludo illustration. */
   --ludo-0: light-dark(#e0646a, #ff9a9e);
   --ludo-1: light-dark(#3a9e68, #86ddaa);
@@ -119,38 +120,6 @@
   background: none;
 }
 
-.ludo-players {
-  display: flex;
-  gap: 0.4rem;
-  flex-wrap: wrap;
-  justify-content: center;
-}
-.ludo-players span {
-  display: flex;
-  align-items: center;
-  gap: 0.35rem;
-  padding: 0.3rem 0.7rem;
-  border-radius: 999px;
-  background: var(--card);
-  border: 2px solid transparent;
-  color: var(--muted);
-  font-size: 0.9rem;
-}
-.ludo-players span::before {
-  content: "";
-  width: 0.7rem;
-  height: 0.7rem;
-  border-radius: 50%;
-  background: var(--c);
-}
-.ludo-players span.active {
-  border-color: var(--c);
-  color: var(--text);
-  font-weight: 700;
-}
-.ludo-players small {
-  opacity: 0.8;
-}
 .ludo-note {
   min-height: 1.3em;
   margin: 0;
