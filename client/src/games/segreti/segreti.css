@@ -188,7 +188,15 @@
   color: var(--text);
 }
 
-/* The story, unfolded. */
+/* The story, unfolded: every line of text takes whole rows, so it sits on the paper's lines. */
+.sg-paper {
+  --sg-row: 1.75rem;
+  padding-block: 0.35rem var(--sg-row);
+  background-position:
+    0 0,
+    0 0.35rem,
+    0 0;
+}
 .sg-story {
   display: flex;
   flex-direction: column;
@@ -199,10 +207,9 @@
 .sg-story-line {
   display: flex;
   flex-wrap: wrap;
-  align-items: baseline;
+  align-items: flex-end;
   gap: 0 0.5rem;
-  min-height: var(--sg-row);
-  padding-block: 0.15rem;
+  line-height: var(--sg-row);
   transform-origin: top center;
 }
 .sg-story.unfold .sg-story-line {
@@ -229,10 +236,11 @@
 }
 .sg-bubble {
   position: relative;
-  padding: 0.2rem 0.7rem;
-  border: 2px solid #3a4a9a;
+  padding: 0 0.7rem;
   border-radius: 14px;
   background: #fff;
+  /* Not a border, which would push the next lines off the paper's. */
+  box-shadow: inset 0 0 0 2px #3a4a9a;
 }
 .sg-story-line.sheSays {
   flex-direction: row-reverse;
@@ -250,6 +258,27 @@
 }
 .sg-by.auto {
   font-style: italic;
+}
+
+.sg-names {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+  min-height: 44px;
+  padding: 0 0.2rem;
+  border: none;
+  background: none;
+  color: var(--muted);
+  font: inherit;
+  font-size: 0.85rem;
+  cursor: pointer;
+}
+.sg-names:hover {
+  color: var(--text);
+}
+.sg-names:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
 }
 
 .sg-nav {
