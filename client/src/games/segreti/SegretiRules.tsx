@@ -32,7 +32,7 @@ export function SegretiRules() {
             <li>{t`Non vedi mai le risposte già scritte: sono piegate via.`}</li>
             <li>{t`Premi «Finisci il turno» per piegare il foglio. Appena tutti hanno finito, si passa alla domanda dopo.`}</li>
             <li>{t`Se il tempo finisce prima che tu scriva qualcosa, il gioco risponde al posto tuo.`}</li>
-            <li>{t`Le storie si leggono senza sapere chi ha scritto cosa: solo l'host può svelarlo a tutti, con «Mostra i nomi».`}</li>
+            <li>{t`Le storie si leggono in ordine sparso, senza sapere chi ha scritto cosa: solo l'host può svelarlo a tutti, con «Mostra i nomi».`}</li>
             <li>{t`L'host sceglie quanti round giocare: in ogni round ognuno inizia un foglietto nuovo.`}</li>
           </ul>
           <RulesExample caption={t`Alla fine il foglietto si apre e si legge la storia.`} className="sg-example">

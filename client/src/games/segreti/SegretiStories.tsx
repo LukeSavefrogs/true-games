@@ -33,6 +33,12 @@ export function Story({ lines, name, unfold = false }: { lines: SegretiViewLine[
   );
 }
 
+/** Whose sheet it is (who wrote its first line), null if the names are hidden. */
+function sheetOwner(lines: SegretiViewLine[], name: Name) {
+  const { author } = lines[0];
+  return author === undefined ? null : name(author);
+}
+
 /** The sheets of the round unfolded for everyone, one at a time: the host moves on. */
 export function SegretiReveal({
   view,
@@ -45,7 +51,7 @@ export function SegretiReveal({
 }) {
   const { sheet, lines } = view.shown!;
   useEffect(() => playSound('flip'), [sheet]);
-  const owner = name(sheet);
+  const owner = sheetOwner(lines, name);
   const host = name(view.host);
   const now = sheet + 1;
   const total = view.players.length;
@@ -54,8 +60,7 @@ export function SegretiReveal({
   return (
     <div className="card stack sg-reveal">
       <div className="sg-head">
-        {/* Who started the sheet also wrote its first line. */}
-        <h2>{view.names ? t`Il foglietto di ${ph({ owner })}` : t`Storia ${ph({ n: now })}`}</h2>
+        <h2>{owner ? t`Il foglietto di ${ph({ owner })}` : t`Storia ${ph({ n: now })}`}</h2>
         <span className="sg-count">
           {now}/{total}
         </span>
@@ -109,7 +114,7 @@ export function SegretiReveal({
 export function SegretiSummary({ view, name }: { view: SegretiView; name: Name }) {
   const sheets = view.sheets!;
   const [round, setRound] = useState(0);
-  const [open, setOpen] = useState(Math.max(0, view.me));
+  const [open, setOpen] = useState(0);
   return (
     <div className="card stack sg-summary">
       <h2>{t`Tutte le storie`}</h2>
@@ -123,9 +128,9 @@ export function SegretiSummary({ view, name }: { view: SegretiView; name: Name }
         </div>
       )}
       <div className="sg-tabs" role="group" aria-label={t`Tutte le storie`}>
-        {view.players.map((id, i) => (
-          <button key={id} type="button" aria-pressed={i === open} onClick={() => setOpen(i)}>
-            {view.names ? name(i) : t`Storia ${ph({ n: i + 1 })}`}
+        {sheets[round].map((lines, i) => (
+          <button key={i} type="button" aria-pressed={i === open} onClick={() => setOpen(i)}>
+            {sheetOwner(lines, name) ?? t`Storia ${ph({ n: i + 1 })}`}
           </button>
         ))}
       </div>

@@ -1,6 +1,6 @@
 import type { GameOption, GameOptions, GameResult, MoveCheck, PlayerId, TurnBasedGame } from '../game';
 import { DEFAULT_LANG, isLang, msg } from '../i18n';
-import { randomItem } from '../random';
+import { randomItem, shuffle } from '../random';
 import { SEGRETI_FILLERS } from './segreti-fillers';
 
 /*
@@ -8,7 +8,7 @@ import { SEGRETI_FILLERS } from './segreti-fillers';
  * starts a sheet, writes an answer to the first question and folds it, then
  * the sheets move on by one seat and everyone answers the next question
  * without seeing the earlier ones. After the last question the host unfolds
- * the sheets for everyone, a story at a time. Each round starts new sheets.
+ * the sheets for everyone, a story at a time in random order. Each round starts new sheets.
  * Nobody wins: see NO_WINNER_GAMES in ../registry.ts.
  */
 
@@ -69,7 +69,7 @@ export interface SegretiState {
   /** Question being answered. */
   step: number;
   phase: 'play' | 'reveal' | 'over';
-  /** `sheets[r][s][q]`: answer `q` of the sheet started by player `s` in round `r`, null until sent. */
+  /** `sheets[r][s][q]`: answer `q` of the sheet started by player `s` in round `r`, null until sent. Shuffled for the reveal. */
   sheets: (SegretiLine | null)[][][];
   /** Sheet of the current round on everyone's screen during the reveal. */
   shown: number;
@@ -115,10 +115,14 @@ function withLine(s: SegretiState, player: number, line: SegretiLine): SegretiSt
 const newRound = (players: number) =>
   Array.from({ length: players }, () => Array.from({ length: SEGRETI_STEPS.length }, () => null));
 
-/** Every answer is in: on to the next question, or to the reveal. */
+/**
+ * Every answer is in: on to the next question, or to the reveal. There the sheets are
+ * shuffled, or their place would tell who started them (and so who wrote each line).
+ */
 function advance(s: SegretiState, now: number): SegretiState {
   if (s.step + 1 < SEGRETI_STEPS.length) return { ...s, step: s.step + 1, deadline: now + SEGRETI_STEP_SECONDS * 1000 };
-  return { ...s, phase: 'reveal', shown: 0, deadline: now + SEGRETI_REVEAL_IDLE_MS };
+  const sheets = s.sheets.map((round, r) => (r === s.round ? shuffle(round) : round));
+  return { ...s, phase: 'reveal', sheets, shown: 0, deadline: now + SEGRETI_REVEAL_IDLE_MS };
 }
 
 function navigate(s: SegretiState, nav: 'next' | 'prev', now: number): SegretiState {
@@ -237,7 +241,7 @@ export interface SegretiView {
   ready: boolean[];
   /** Time left for this question (ms), null outside it. */
   timeLeft: number | null;
-  /** The sheet being unfolded for everyone, and its place among the sheets of the round. */
+  /** The sheet being unfolded for everyone, and its place in the reveal of the round. */
   shown: { sheet: number; lines: SegretiViewLine[] } | null;
   /** Whether the host shows who wrote what. */
   names: boolean;

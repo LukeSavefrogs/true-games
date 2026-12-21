@@ -11142,8 +11142,8 @@ msgid "Se il tempo finisce prima che tu scriva qualcosa, il gioco risponde al po
 msgstr "Si se acaba el tiempo antes de que escribas algo, el juego responde por ti."
 
 #: src/games/segreti/SegretiRules.tsx
-msgid "Le storie si leggono senza sapere chi ha scritto cosa: solo l'host può svelarlo a tutti, con «Mostra i nomi»."
-msgstr "Las historias se leen sin saber quién escribió qué: solo el anfitrión puede revelarlo a todos, con «Mostrar los nombres»."
+msgid "Le storie si leggono in ordine sparso, senza sapere chi ha scritto cosa: solo l'host può svelarlo a tutti, con «Mostra i nomi»."
+msgstr "Las historias se leen en orden aleatorio, sin saber quién escribió qué: solo el anfitrión puede revelarlo a todos, con «Mostrar los nombres»."
 
 #: src/games/segreti/SegretiRules.tsx
 msgid "L'host sceglie quanti round giocare: in ogni round ognuno inizia un foglietto nuovo."

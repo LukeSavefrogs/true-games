@@ -44,9 +44,11 @@ describe('segreti', () => {
     const s = toReveal(segreti.setup(PLAYERS, { rounds: '1' }, 'b'));
     expect(s.phase).toBe('reveal');
     expect(s.host).toBe(1);
-    for (let sheet = 0; sheet < 3; sheet++)
-      s.sheets[0][sheet].forEach((line, q) => {
-        const author = (sheet - q + 3 * SEGRETI_STEPS.length) % 3;
+    // The reveal shuffles them: the first line tells whose sheet it is.
+    expect(s.sheets[0].map((lines) => lines[0]!.author).sort()).toEqual([0, 1, 2]);
+    for (const lines of s.sheets[0])
+      lines.forEach((line, q) => {
+        const author = (lines[0]!.author - q + 3 * SEGRETI_STEPS.length) % 3;
         expect(line).toEqual({ author, text: `${PLAYERS[author]}${q}` });
       });
   });
@@ -98,18 +100,25 @@ describe('segreti', () => {
     expect(segretiView(s, 'c').sheets).toHaveLength(2);
   });
 
+  it('reveals the sheets in random order, that then stays the same', () => {
+    const first = () => toReveal(segreti.setup(PLAYERS)).sheets[0][0][0]!.author;
+    expect(new Set(Array.from({ length: 100 }, first)).size).toBe(3);
+    const s = toReveal(segreti.setup(PLAYERS));
+    expect(play(s, { nav: 'next', round: 0, shown: 0 }, 'a').sheets).toEqual(s.sheets);
+  });
+
   it('hides the authors from everyone until the host shows them', () => {
     let s = toReveal(segreti.setup(PLAYERS, {}, 'a'));
     const authors = (s: SegretiState) => segretiView(s, 'b').shown!.lines.map((l) => l.author);
     expect(authors(s).every((a) => a === undefined)).toBe(true);
     expect(segreti.checkMove(s, { names: true }, 'b').ok).toBe(false);
     s = play(s, { names: true }, 'a');
-    expect(authors(s).slice(0, 3)).toEqual([0, 2, 1]);
+    expect(authors(s)).toEqual(s.sheets[0][0].map((line) => line!.author));
     s = play(s, { names: false }, 'a');
     for (let i = 0; i < 3; i++) s = play(s, { nav: 'next', round: s.round, shown: s.shown }, 'a');
     // The stories to read again stay as the host left them.
     expect(JSON.stringify(segretiView(s, 'a').sheets)).not.toContain('author');
-    expect(segretiView({ ...s, names: true }, 'b').sheets![0][0][0].author).toBe(0);
+    expect(segretiView({ ...s, names: true }, 'b').sheets![0][0][0].author).toBe(s.sheets[0][0][0]!.author);
   });
 
   it('answers for whoever runs out of time, in the language of the room', () => {
