@@ -6,12 +6,6 @@
 .f4-setup {
   width: min(94vw, 460px);
 }
-.f4-players {
-  align-items: center;
-}
-.f4-players > span {
-  gap: 0.35rem;
-}
 .f4-notice {
   min-height: 1.4em;
   margin: 0;
