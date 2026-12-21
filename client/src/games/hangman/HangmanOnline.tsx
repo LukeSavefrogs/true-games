@@ -6,6 +6,7 @@ import { useState, type FormEvent } from 'react';
 import type { OnlineGameProps } from '..';
 import { tr } from '../../i18n';
 import { HangmanDrawing } from './HangmanDrawing';
+import { Seats } from '../../components/Seats';
 import { TimerChip, useCountdown } from '../../components/TimerChip';
 import { HangmanProgress, HangmanTable } from './HangmanTable';
 import './hangman.css';
@@ -18,9 +19,31 @@ export function HangmanOnline({ room, me, sendMove }: OnlineGameProps) {
   const name = (i: number) => room.players.find((p) => p.id === view.players[i])?.name ?? '?';
   const you = (i: number) => (i === view.me ? t`${ph({ name: name(i) })} (tu)` : name(i));
 
+  // Who writes the word has no board: only the letters of who guesses count.
+  const seats = (
+    <Seats
+      seats={view.players.map((id, i) => {
+        const board = view.boards.find((b) => b.player === i);
+        return {
+          id,
+          color: i === 0 ? 'var(--x)' : 'var(--o)',
+          active:
+            view.phase === 'choose' ? i === view.setter : view.phase === 'guess' && view.setter !== null && !!board,
+          value: board && `${board.found}/${board.total}`,
+          valueLabel: board && t`Lettere trovate`,
+          alert: board?.misses === 5,
+        };
+      })}
+      name={(id) => name(view.players.indexOf(id))}
+      you={me}
+      onTable
+    />
+  );
+
   if (view.phase === 'choose') {
     return (
       <div className="game-area">
+        {seats}
         {view.me === view.setter ? (
           <WordForm view={view} seconds={chooseLeft} onSend={sendMove} />
         ) : (
@@ -43,6 +66,7 @@ export function HangmanOnline({ room, me, sendMove }: OnlineGameProps) {
     const guessing = board.player === view.me;
     return (
       <div className="game-area">
+        {seats}
         <p className="status">
           {over ? (
             <EndLine view={view} />
@@ -69,6 +93,7 @@ export function HangmanOnline({ room, me, sendMove }: OnlineGameProps) {
   const others = view.boards.filter((b) => b !== mine);
   return (
     <div className="game-area">
+      {seats}
       <p className="status">
         {over ? <EndLine view={view} /> : mine ? t`Sfida simultanea: trova la parola per primo!` : t`Sfida simultanea`}
       </p>
