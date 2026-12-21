@@ -27,7 +27,8 @@
     "react-router": "^8.5.4",
     "socket.io-client": "^4.8.4",
     "stockfish": "^19.0.2",
-    "use-session-storage-state": "^19.0.1"
+    "use-session-storage-state": "^19.0.1",
+    "zod": "^4.6.7"
   },
   "devDependencies": {
     "@iconify-json/flag": "^1.2.17",

@@ -1,4 +1,4 @@
-import { parseNonNegative } from '../parseNonNegative';
+import { env } from '../env';
 
 /**
  * How long the computer waits before its moves, in one place to tune them
@@ -56,7 +56,7 @@ export const CPU_PAUSE_SHORTER_PERCENT = 20;
  * How much longer a computer's pause can be, in percent. Can be set at build
  * time with VITE_CPU_PAUSE_LONGER_PERCENT.
  */
-export const CPU_PAUSE_LONGER_PERCENT = parseNonNegative(import.meta.env.VITE_CPU_PAUSE_LONGER_PERCENT) ?? 20;
+export const CPU_PAUSE_LONGER_PERCENT = env.VITE_CPU_PAUSE_LONGER_PERCENT;
 
 /**
  * A computer's pause, varied at random between `CPU_PAUSE_SHORTER_PERCENT`
