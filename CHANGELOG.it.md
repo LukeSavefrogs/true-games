@@ -82,6 +82,7 @@ Il formato si basa su [Keep a Changelog](https://keepachangelog.com/it-IT/1.1.0/
 
 ### Modificato
 
+- **Pagina del gioco**: una grande copertina con il titolo, poi i modi di giocare in due linguette, **Online** e **Offline** (ricordate), e sotto i tuoi record per ogni livello, vittorie, pareggi e sconfitte online con le ultime partite, e le missioni del gioco con il loro avanzamento.
 - **Schermi del computer**: tutte le pagine ora hanno la stessa larghezza, così la barra in alto non si sposta più da una pagina all'altra. Il profilo è su due colonne, mentre classifica, amici e **Novità** usano tutta la pagina. Sui telefoni in verticale non cambia nulla.
 - **Catalogo dei giochi**: il pulsante per ordinare ora mostra l'ordine in uso, e la tua scelta resta salvata quando riapri il sito. Ora puoi scegliere tra **Più giocati da te** e **Più giocati da tutti**, dove i preferiti non vanno in cima, e contano anche le partite contro la CPU, sullo stesso dispositivo e in singolo.
 
