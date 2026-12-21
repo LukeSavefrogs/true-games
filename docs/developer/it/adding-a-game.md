@@ -2,13 +2,13 @@
 
 ## Passi
 
-1. **Regole**: `shared/src/games/<gioco>.ts`, che implementa `TurnBasedGame` (`shared/src/game.ts`). Registralo in `shared/src/registry.ts`, e dagli una o più categorie in `CATEGORY` (stesso file, es. cards, board, dice, strategy, puzzle, words, arcade, quick). Per il caso (mescolate, dadi, scelte casuali del computer) usa `shuffle`, `randomInt` e `randomItem` di `shared/src/random.ts`: accettano un `Rng` facoltativo, così i test possono passare `seededRng(seme)` e ottenere sempre la stessa partita.
+1. **Regole**: `shared/src/games/<gioco>.ts`, che implementa `TurnBasedGame` (`shared/src/game.ts`). Registralo in `shared/src/registry.ts`, e dagli una o più categorie in `CATEGORY` (stesso file, es. cards, board, dice, strategy, puzzle, words, arcade, quick, party). I riquadri della home (`SECTIONS` in `client/src/games/categories.ts`) elencano i giochi in base a queste categorie. Per il caso (mescolate, dadi, scelte casuali del computer) usa `shuffle`, `randomInt` e `randomItem` di `shared/src/random.ts`: accettano un `Rng` facoltativo, così i test possono passare `seededRng(seme)` e ottenere sempre la stessa partita.
 2. **Test**: `shared/src/games/<gioco>.test.ts`, più un caso in `shared/src/playthrough.test.ts`, dove il computer gioca partite intere. Ogni partita lì usa un seme diverso scelto da [fast-check](https://fast-check.dev): se una fallisce, l'errore indica il seme, così puoi rigiocare proprio quella partita.
 3. **Schermata**: `client/src/games/<gioco>/`, registrata in `client/src/games/index.ts` con `lazyGame(() => import(...))`, così il suo codice si scarica solo quando apri il gioco. Ha:
    - l'immagine in `art`: `client/src/assets/games/<gioco>.webp`, 640×480 (vedi la [skill `game-cover`](../../../.claude/skills/game-cover/SKILL.md));
    - le regole in `Rules`, con le tre sezioni di `RulesSections` (Obiettivo, Come si gioca, Come si vince);
    - gli altri nomi con cui i giocatori possono cercarlo, in qualsiasi lingua, in `SEARCH_ALIASES` (`client/src/games/search.ts`). Non vengono mai mostrati.
-4. **Missioni**: aggiungi il gioco a `GAME_PACE` in `shared/src/missions.ts` (un test lo controlla).
+4. **Missioni**: aggiungi il gioco a `GAME_PACE` in `shared/src/missions.ts` (un test lo controlla). Salta questo passo per un gioco senza vincitore.
 5. **Testi e suoni**: vedi [Traduzioni](translations.md) e [Suoni](sounds.md).
 6. **Data di aggiunta**: imposta `ADDED_AT` in `shared/src/registry.ts` all'ora del merge, in un ultimo commit subito prima del merge. L'ordine "Più recenti" preferisce la data di git e usa `ADDED_AT` solo quando manca la cronologia. Quando esce la release con il gioco, chi ha le notifiche attive riceve una notifica che lo annuncia, senza altri passi: il server annuncia ogni gioco di `ADDED_AT` che non ha ancora annunciato.
 
@@ -26,7 +26,9 @@ L'interfaccia `TurnBasedGame` li copre tutti. Guarda il gioco di esempio per ved
 | Computer nelle stanze online | `setup` riempie i posti vuoti con `cpu1`, `cpu2`…; giocano tramite `deadline`/`expire` | Burraco |
 | Tempo reale | `realtime: true`; il server fa avanzare il gioco con `deadline`/`expire` | Air Hockey |
 | Squadre | `teams` dice la squadra di ogni posto | Briscola, Scopa |
-| Opzioni | `options`: sì/no o una scelta tra valori | quasi tutti |
+| Opzioni | `options`: sì/no o una scelta tra valori. `shownIf` ne nasconde una, in base agli altri valori o al numero di giocatori | quasi tutti |
+| Nessun vincitore | elencalo in `NO_WINNER_GAMES` (`shared/src/registry.ts`) e restituisci `winners: []` da `result`: tutti ricevono i punti di un pareggio, e resta fuori dalle maratone e dalle missioni sulle vittorie | — |
+| Solo online | imposta `localModes: []` e non mettere `Local` in `client/src/games/index.ts` | — |
 
 Mostra il tempo rimasto con `TimerChip` e `useCountdown` (`client/src/components/TimerChip.tsx`). Un gioco può aggiungere un pulsante **Dettagli** alla schermata finale con `useEndDetails` (`client/src/components/endDetails.ts`), ad esempio per i punti dell'ultima mano.
 

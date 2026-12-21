@@ -11,14 +11,22 @@ El formato se basa en [Keep a Changelog](https://keepachangelog.com/es-ES/1.1.0/
 ### Añadido
 
 - **Torneo** _(nuevo modo)_: una competición en línea por eliminación directa para 6 o 14 jugadores, con cualquier juego para dos. Quien gana consigue 25 o 50 puntos de bonus. Toca **Torneo**, junto a **Maratón**.
+
+## [0.13.0] - 2026-12-21
+
+### Añadido
+
+- **Secretos de papel** _(nuevo juego)_: el juego de la hoja doblada, en línea de 2 a 10 jugadores. Responde a una pregunta (quién, dónde, cuándo, qué se dijeron…), dobla la hoja y pásala sin ver lo que escribieron los demás, luego abrid juntos las hojas y leed las historias absurdas. Con **Mostrar los nombres**, el anfitrión revela quién escribió qué.
 - **Board Rent**: dos opciones para partidas más rápidas, también uno contra uno. **Repartir al azar la mitad de las propiedades** regala a los jugadores la mitad de las propiedades al empezar, y **Alquileres progresivos** sube los alquileres a 1,5× cuando todos han dado una vuelta y a 2× tras 5 vueltas.
 - **Board Rent**: antes de la partida, cada uno elige una ficha y un color que nadie más tiene.
 - **Board Rent**: con **Proponer tablas** la partida termina sin ganador si todos los demás aceptan.
 - **Board Rent**: **Levantar hipotecas** levanta varias hipotecas a la vez, con el total antes de confirmar.
 - **Board Rent**: en una subasta, **Pujar…** te deja escribir tu oferta, y el tiempo se para mientras la escribes.
+- **Discord**: un botón en la barra superior lleva al servidor de Discord del sitio.
 
 ### Cambiado
 
+- **Catálogo de juegos**: ahora se abre con seis tarjetas, **Todos los juegos**, **Tablero**, **Cartas y Dados**, **Arcade**, **Casual** y **Lógica**. Elige una para ver sus juegos. En los **Filtros** también está la nueva categoría **Fiesta**.
 - **Board Rent**: un alquiler que pagas o cobras aparece en un breve aviso sobre el tablero, sin parar la partida, y la lista de lo que ha pasado queda plegada bajo **Qué ha pasado**.
 - **Board Rent**: las cartas y los pagos aparecen sobre el tablero sin bloquearlo, y se cierran solos tras unos segundos o con un toque.
 

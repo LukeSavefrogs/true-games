@@ -11,14 +11,22 @@ Il formato si basa su [Keep a Changelog](https://keepachangelog.com/it-IT/1.1.0/
 ### Aggiunto
 
 - **Torneo** _(nuova modalità)_: una sfida online a eliminazione diretta per 6 o 14 giocatori, con qualsiasi gioco per due. Chi vince guadagna 25 o 50 punti bonus. Tocca **Torneo**, accanto a **Maratona**.
+
+## [0.13.0] - 2026-12-21
+
+### Aggiunto
+
+- **Segreti di carta** _(nuovo gioco)_: il gioco del foglietto piegato, online da 2 a 10 giocatori. Rispondi a una domanda (chi, dove, quando, cosa si sono detti…), piega il foglio e passalo senza vedere cosa hanno scritto gli altri, poi aprite insieme i foglietti e leggete le storie assurde. Con **Mostra i nomi** l'host svela chi ha scritto cosa.
 - **Board Rent**: due opzioni per partite più veloci, anche uno contro uno. **Assegna casualmente metà delle proprietà** regala ai giocatori metà delle proprietà all'inizio, e **Affitti progressivi** porta gli affitti a 1,5× quando tutti hanno fatto un giro e a 2× dopo 5 giri.
 - **Board Rent**: prima della partita ognuno sceglie una pedina e un colore che nessun altro ha.
 - **Board Rent**: con **Proponi patta** la partita finisce senza vincitori se tutti gli altri accettano.
 - **Board Rent**: **Togli ipoteche** toglie più ipoteche insieme, mostrando il totale prima di confermare.
 - **Board Rent**: all'asta, **Rilancia…** ti fa scrivere la tua offerta, e il tempo si ferma mentre la scrivi.
+- **Discord**: un pulsante nella barra in alto porta al server Discord del sito.
 
 ### Modificato
 
+- **Catalogo dei giochi**: ora si apre con sei riquadri, **Tutti i giochi**, **Tavolo**, **Carte e Dadi**, **Arcade**, **Casual** e **Logica**. Scegline uno per vedere i suoi giochi. Nei **Filtri** c'è anche la nuova categoria **Party**.
 - **Board Rent**: un affitto che paghi o ricevi compare in un breve avviso sul tabellone, senza fermare la partita, e l'elenco di quello che è successo è chiuso sotto **Cosa è successo**.
 - **Board Rent**: carte e pagamenti compaiono sul tabellone senza bloccarlo, e si chiudono da soli dopo pochi secondi o con un tocco.
 

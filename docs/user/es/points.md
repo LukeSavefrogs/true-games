@@ -12,6 +12,8 @@ Cuanto más dura la partida, más puntos:
 | Empate | 1 | 25 |
 | Derrota | 0 | 10 |
 
+En los juegos sin ganador, como Secretos de papel, todos reciben los puntos de un empate.
+
 Si nadie mueve durante 2 minutos, el tiempo deja de contar hasta el siguiente movimiento.
 
 ## Niveles, títulos y marcos

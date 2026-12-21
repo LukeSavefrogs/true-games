@@ -6,12 +6,14 @@ import { ErrorBoundary } from 'react-error-boundary';
 import { AccountMenu } from './components/AccountMenu';
 import { ActiveGameBanner } from './components/ActiveGameBanner';
 import { MuteButton } from './components/AudioSettings';
+import { DiscordLink } from './components/DiscordLink';
 import { InviteToasts } from './components/InviteToasts';
 import { PushNavigation } from './components/PushSettings';
 import { useLang } from './i18n';
 import { leaveIdleRoom } from './net/activeGame';
 import { socket } from './net/socket';
 import { AccountPage } from './pages/AccountPage';
+import { CatalogPage } from './pages/CatalogPage';
 import { FriendsPage } from './pages/FriendsPage';
 import { GamePage } from './pages/GamePage';
 import { Home } from './pages/Home';
@@ -52,6 +54,7 @@ export function App() {
             <NavLink to="/leaderboard" className="with-icon" aria-label={t`Classifica`} title={t`Classifica`}>
               <Trophy size={18} /> <span className="nav-label">{t`Classifica`}</span>
             </NavLink>
+            <DiscordLink />
             <MuteButton />
             <AccountMenu />
           </nav>
@@ -70,6 +73,7 @@ export function App() {
             <Routes>
               <Route path="/" element={<WelcomePage />} />
               <Route path="/games" element={<Home />} />
+              <Route path="/games/:section" element={<CatalogPage />} />
               <Route path="/leaderboard" element={<LeaderboardPage />} />
               <Route path="/account" element={<AccountPage />} />
               <Route path="/reset-password" element={<ResetPasswordPage />} />

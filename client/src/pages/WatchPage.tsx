@@ -1,4 +1,5 @@
 import { t, plural, ph } from '@lingui/core/macro';
+import { hasWinner } from '@veroplay/shared';
 import { Crown, Eye, Maximize, Minimize, PartyPopper } from 'lucide-react';
 import { useEffect, useState, type FormEvent, type ReactNode } from 'react';
 import { Link, useNavigate, useParams } from 'react-router';
@@ -67,7 +68,11 @@ export function WatchPage() {
           {room.result && (
             <p className="watch-result with-icon">
               {w.length === 0 ? (
-                t`Pareggio!`
+                hasWinner(room.gameId) ? (
+                  t`Pareggio!`
+                ) : (
+                  t`Partita finita!`
+                )
               ) : (
                 <>
                   {plural(w.length, {

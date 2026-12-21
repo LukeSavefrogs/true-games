@@ -1,6 +1,6 @@
 import { Trans } from '@lingui/react/macro';
 import { t, plural, ph } from '@lingui/core/macro';
-import { getGame } from '@veroplay/shared';
+import { getGame, hasWinner } from '@veroplay/shared';
 import { ArrowLeft, Check, Crown, Eye, LogOut, Share2, Trophy, Tv } from 'lucide-react';
 import { useEffect, useMemo, useState, type FormEvent, type ReactNode } from 'react';
 import { Link, useNavigate, useParams } from 'react-router';
@@ -212,6 +212,8 @@ function Room({ code, name, changeName }: { code: string; name: string; changeNa
       defs={getGame(room.gameId).options ?? []}
       values={room.options}
       onChange={isHost ? setOptions : undefined}
+      // Tournament matches are one against one, however many players enter.
+      players={room.tournament ? 2 : room.players.length}
     />
   );
   // Accounts can call their friends in, while there are free seats.
@@ -253,16 +255,24 @@ function Room({ code, name, changeName }: { code: string; name: string; changeNa
     // Once everyone asks for the rematch, the room goes back to the lobby (rules, then the host starts).
     const asked = room.rematch.includes(me);
     const goneNames = listNames(room.gone.map((p) => p.name));
+    const winnable = hasWinner(room.gameId);
     const blocked = invalidPlayers
       ? tr(invalidPlayers)
       : enough
         ? null
         : room.gone.length > 0
-          ? plural(room.gone.length, {
-              one: `${ph({ goneNames })} ha lasciato la stanza: la rivincita non è più possibile.`,
-              other: `${ph({ goneNames })} hanno lasciato la stanza: la rivincita non è più possibile.`,
-            })
-          : t`Non ci sono più abbastanza giocatori per la rivincita.`;
+          ? winnable
+            ? plural(room.gone.length, {
+                one: `${ph({ goneNames })} ha lasciato la stanza: la rivincita non è più possibile.`,
+                other: `${ph({ goneNames })} hanno lasciato la stanza: la rivincita non è più possibile.`,
+              })
+            : plural(room.gone.length, {
+                one: `${ph({ goneNames })} ha lasciato la stanza: non si può più iniziare una nuova partita.`,
+                other: `${ph({ goneNames })} hanno lasciato la stanza: non si può più iniziare una nuova partita.`,
+              })
+          : winnable
+            ? t`Non ci sono più abbastanza giocatori per la rivincita.`
+            : t`Non ci sono più abbastanza giocatori per una nuova partita.`;
     end = marathon ? (
       <MarathonEnd room={marathon} me={me} points={detail} onStart={start} onBack={() => leaveGame(code)} />
     ) : match ? (
@@ -270,6 +280,8 @@ function Room({ code, name, changeName }: { code: string; name: string; changeNa
     ) : (
       <EndScreen
         outcome={outcome}
+        title={winnable ? undefined : t`Partita finita!`}
+        rematchLabel={winnable ? undefined : t`Nuova partita`}
         detail={detail}
         onRematch={() => rematch(!asked)}
         rematchDisabled={!!blocked}

@@ -9,7 +9,7 @@ import {
   evaluateMissions,
   type GameRecord,
 } from './missions';
-import { ADDED_AT, games, ONLINE_SINCE, SOLO_RESULT_GAMES, type GameId } from './registry';
+import { ADDED_AT, games, hasWinner, NO_WINNER_GAMES, ONLINE_SINCE, SOLO_RESULT_GAMES, type GameId } from './registry';
 import { SOLO_RULES, type SoloRecord } from './solo';
 
 const DAY = '2026-12-13';
@@ -41,11 +41,18 @@ describe('catalogue', () => {
     expect(new Set(ids).size).toBe(ids.length);
   });
 
-  it('calibrates a timed challenge for every game, quicker than its usual length', () => {
-    for (const id of Object.keys(games)) {
-      const pace = GAME_PACE[id as keyof typeof games];
+  it('calibrates a timed challenge for every game with a winner, quicker than its usual length', () => {
+    for (const id of (Object.keys(games) as GameId[]).filter(hasWinner)) {
+      const pace = GAME_PACE[id];
       expect(pace.fastSeconds).toBeLessThan(pace.typicalSeconds);
       expect(getMission(`fast-${id}`)?.goal).toEqual({ kind: 'fastWin', gameId: id, seconds: pace.fastSeconds });
+    }
+  });
+
+  it('asks nobody to win a game without a winner', () => {
+    for (const id of NO_WINNER_GAMES) {
+      expect(getMission(`fast-${id}`)).toBeUndefined();
+      expect(getMission(`master-${id}`)).toBeUndefined();
     }
   });
 
@@ -172,7 +179,7 @@ describe('timed challenges', () => {
   });
 
   it('counts the challenges completed', () => {
-    const quick = Object.keys(games).map((g) => game(g, 'win', 20));
+    const quick = (Object.keys(games) as GameId[]).filter(hasWinner).map((g) => game(g, 'win', 20));
     expect(byId(quick.slice(0, 2)).get('fast-3')).toMatchObject({ current: 2, done: false });
     expect(byId(quick.slice(0, 3)).get('fast-3')?.done).toBe(true);
     expect(byId(quick).get('fast-all')?.done).toBe(true);

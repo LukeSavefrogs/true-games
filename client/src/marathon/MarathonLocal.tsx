@@ -1,5 +1,6 @@
 import { ph, t } from '@lingui/core/macro';
 import {
+  hasWinner,
   isMarathonLength,
   marathonNext,
   marathonOutcome,
@@ -31,7 +32,7 @@ import './marathon.css';
 const IDS = ['p1', 'p2'];
 
 /** Games two people can play on the same device. */
-const localGames = () => gameList.filter((g) => !g.solo && g.localModes.includes('local'));
+const localGames = () => gameList.filter((g) => !g.solo && hasWinner(g.id) && g.localModes.includes('local'));
 
 /** A marathon on one device: draft, then each game in pass & play, then the summary. */
 export function MarathonLocal() {
@@ -107,7 +108,7 @@ function LocalMarathon({ length }: { length: 3 | 5 }) {
     </div>
   );
 
-  if (playing && nextGame && !nextGame.solo) {
+  if (playing && nextGame?.Local && !nextGame.solo) {
     return (
       <>
         {head}
