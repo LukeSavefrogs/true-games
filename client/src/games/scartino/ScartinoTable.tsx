@@ -9,18 +9,9 @@ import {
   type ScartinoMove,
   type ScartinoView,
 } from '@veroplay/shared';
-import {
-  ChevronLeft,
-  ChevronRight,
-  Copy,
-  Hand,
-  Layers,
-  Megaphone,
-  PartyPopper,
-  RotateCcw,
-  RotateCw,
-} from 'lucide-react';
+import { Copy, Hand, Layers, Megaphone, PartyPopper, RotateCcw, RotateCw } from 'lucide-react';
 import { useEffect, useRef, useState, type ReactNode } from 'react';
+import { Seats } from '../../components/Seats';
 import { FLIGHT, SCARTINO, TURN_GAP_MS } from '../../components/cards/timing';
 import { useTurnGap } from '../../components/cards/useTurnGap';
 import { CardMotion, type ExtraFlight } from '../../components/cards/CardMotion';
@@ -203,7 +194,6 @@ export function ScartinoTable({ view: v, name, canAct, you, onMove }: Props) {
     v.rules.specialFinish && t`Chiusura speciale`,
   ].filter(Boolean);
   const catchable = mine && v.winner === null ? v.exposed.flatMap((e, i) => (e && i !== me ? [i] : [])) : [];
-  const Arrow = v.direction === 1 ? ChevronRight : ChevronLeft;
   const Spin = v.direction === 1 ? RotateCw : RotateCcw;
   // Animations: a card played comes from whoever plays it, cards drawn by the others fly to them face down.
   // Cards drawn by the others because of a +2/+4 wait for the card played to land (yours wait in `holding`).
@@ -234,25 +224,25 @@ export function ScartinoTable({ view: v, name, canAct, you, onMove }: Props) {
 
   return (
     <CardMotion trigger={`${v.seq}-${holding}`} reset={me} from={motionFrom} extra={motionExtra}>
-      <div className="sc-seats">
-        {v.players.map((id, i) => (
-          <span key={id} className="sc-seat-wrap">
-            {i > 0 && <Arrow size={14} className="sc-flow" aria-hidden />}
-            <span
-              className={`sc-seat ${i === v.turn && v.winner === null ? 'active' : ''} ${i === v.winner ? 'won' : ''}`}
-              style={{ ['--seat' as string]: seatColor(i) }}
-              data-spot={`seat-${i}`}
-            >
-              {name(id)}
-              {id === you && name(id) !== t`Tu` && <small>{t`(tu)`}</small>}
-              <b className="sc-count">
-                <Layers size={13} /> {v.counts[i]}
-              </b>
-              {v.called[i] && v.counts[i] === 1 && <em className="sc-called">Scartino!</em>}
-            </span>
-          </span>
-        ))}
-      </div>
+      <Seats
+        seats={v.players.map((id, i) => ({
+          id,
+          color: seatColor(i),
+          active: i === v.turn && v.winner === null,
+          won: i === v.winner,
+          value: (
+            <>
+              <Layers size={13} /> {v.counts[i]}
+            </>
+          ),
+          valueLabel: t`Carte in mano`,
+          tag: v.called[i] && v.counts[i] === 1 ? 'Scartino!' : undefined,
+          alert: v.counts[i] === 1 && v.winner === null,
+          spot: `seat-${i}`,
+        }))}
+        name={name}
+        you={you}
+      />
 
       {rules.length > 0 && <p className="sc-rules">{t`Regole: ${ph({ rules: rules.join(' · ') })}`}</p>}
 
