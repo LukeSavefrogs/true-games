@@ -291,12 +291,6 @@
   color: var(--bad);
 }
 
-.mole-duel-players {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 0.5rem;
-  width: 100%;
-}
 .mole-duel-player {
   display: flex;
   align-items: center;

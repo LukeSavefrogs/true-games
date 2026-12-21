@@ -1,9 +1,10 @@
-import { ph, t } from '@lingui/core/macro';
+import { t } from '@lingui/core/macro';
 import { moleCombo, type MoleDuelMove, type MoleDuelView, type PlayerId } from '@veroplay/shared';
 import { Timer, Zap } from 'lucide-react';
 import { useEffect, useRef, useState } from 'react';
 import type { OnlineGameProps } from '..';
 import { playSound } from '../../audio';
+import { Seats } from '../../components/Seats';
 import { useCountdown } from '../../components/TimerChip';
 import { formatClock } from '../soloRecords';
 import { dialogOpen, KEY_HOLES } from './keys';
@@ -111,21 +112,20 @@ function MoleDuel({ view, name, canPlay, onMove }: DuelProps) {
     if (p === 'bonk' && c.hits === 0) return { ...c, hits: 1 };
     return c;
   });
-  const label = (id: PlayerId, i: number) => (i === view.me ? t`${ph({ name: name(id) })} (tu)` : name(id));
   const combo = view.me >= 0 ? moleCombo(view.streaks[view.me]) : 1;
 
   return (
     <div className="game-area mole-area">
-      <div className="mole-duel-players">
-        {view.players.map((id, i) => (
-          <div key={id} className={`mole-duel-player s${i}`}>
-            <span className="mole-duel-name">{label(id, i)}</span>
-            <span className="mole-duel-score" aria-label={t`Punti: ${view.scores[i]}`}>
-              {view.scores[i]}
-            </span>
-          </div>
-        ))}
-      </div>
+      <Seats
+        seats={view.players.map((id, i) => ({
+          id,
+          color: `var(--mole-s${i})`,
+          value: view.scores[i],
+          valueLabel: t`Punti`,
+        }))}
+        name={name}
+        you={view.players[view.me]}
+      />
       <div className="mole-bar">
         <div className="mole-chip" aria-label={t`Tempo: ${formatClock(left ?? 0)}`}>
           <Timer size={17} aria-hidden />
