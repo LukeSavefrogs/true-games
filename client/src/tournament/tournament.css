@@ -75,3 +75,41 @@
   color: var(--muted);
   font-size: 0.75rem;
 }
+
+/* On a computer: the games on the left, the rest beside them, always in sight. */
+@media (min-width: 900px) {
+  .form-page.tournament-page {
+    max-width: none;
+  }
+  .tournament-setup {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 22rem;
+    gap: 1.2rem;
+    align-items: start;
+  }
+  .tournament-page .room-head,
+  .tournament-setup .card {
+    max-width: none;
+    margin-inline: 0;
+  }
+  .tournament-setup .card:first-child {
+    margin-top: 0;
+  }
+  .tournament-side {
+    position: sticky;
+    top: 1rem;
+  }
+  .card.tournament-wide {
+    max-width: 960px;
+  }
+  .tournament-setup .marathon-pick-grid,
+  .tournament-wide .marathon-pick-grid {
+    grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+    gap: 0.8rem;
+  }
+}
+
+.match-banner {
+  display: flex;
+  justify-content: center;
+}

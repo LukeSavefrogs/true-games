@@ -46,7 +46,7 @@ export function TournamentPage() {
   }
 
   return (
-    <div className="form-page">
+    <div className="form-page tournament-page">
       <div className="room-head">
         <Link to="/games" className="back">
           <ArrowLeft size={18} /> {t`Giochi`}
@@ -57,67 +57,76 @@ export function TournamentPage() {
       </h1>
       <p className="muted">{t`Sfide uno contro uno a eliminazione diretta, online: chi perde esce, chi vince va avanti fino alla finale.`}</p>
 
-      <section className="card stack">
-        <h2>{t`Scegli il gioco`}</h2>
-        <GamePicker selected={gameId} onPick={setGameId} />
-      </section>
+      <div className="tournament-setup">
+        <section className="card stack">
+          <h2>{t`Scegli il gioco`}</h2>
+          <GamePicker selected={gameId} onPick={setGameId} />
+        </section>
 
-      <section className="card stack">
-        <h2>{t`Quanti giocatori?`}</h2>
-        <div className="segmented" role="group" aria-label={t`Quanti giocatori?`}>
-          {TOURNAMENT_SIZES.map((n) => (
-            <button key={n} className={n === size ? 'active' : ''} aria-pressed={n === size} onClick={() => setSize(n)}>
-              {n}
+        <div className="tournament-side">
+          <section className="card stack">
+            <h2>{t`Quanti giocatori?`}</h2>
+            <div className="segmented" role="group" aria-label={t`Quanti giocatori?`}>
+              {TOURNAMENT_SIZES.map((n) => (
+                <button
+                  key={n}
+                  className={n === size ? 'active' : ''}
+                  aria-pressed={n === size}
+                  onClick={() => setSize(n)}
+                >
+                  {n}
+                </button>
+              ))}
+            </div>
+            <ul className="marathon-rules">
+              <li>{t`Il tabellone è a sorte: due giocatori saltano il primo turno.`}</li>
+              <li>{t`In caso di pareggio si rigioca; dopo 3 pareggi decide la sorte.`}</li>
+              <li>
+                {t`Ogni partita dà i suoi punti, e chi vince il torneo guadagna un bonus: +${ph({ bonus6: TOURNAMENT_BONUS[6] })} con 6 giocatori, +${ph({ bonus14: TOURNAMENT_BONUS[14] })} con 14, se le sue partite durano in media almeno un minuto.`}
+              </li>
+            </ul>
+          </section>
+
+          <section className="card stack">
+            <h2 className="with-icon">
+              <Globe size={20} /> {t`Gioca online`}
+            </h2>
+            {account ? (
+              <p>
+                <Trans>
+                  Giochi come <strong>{account.username}</strong>
+                </Trans>
+              </p>
+            ) : (
+              <>
+                <label htmlFor="name">{t`Il tuo nome`}</label>
+                <input id="name" value={guestName} maxLength={20} onChange={(e) => setName(e.target.value)} />
+              </>
+            )}
+            <button
+              className="btn primary"
+              onClick={() => suspended.ask(() => void create())}
+              disabled={!name.trim() || !gameId || busy}
+            >
+              {t`Crea una stanza`}
             </button>
-          ))}
+            {!gameId && <p className="hint">{t`Prima scegli il gioco.`}</p>}
+            <form className="row" onSubmit={join}>
+              <input
+                placeholder={t`CODICE`}
+                value={code}
+                maxLength={4}
+                className="code-input"
+                onChange={(e) => setCode(e.target.value.toUpperCase())}
+              />
+              <button className="btn" disabled={!name.trim() || code.trim().length < 4}>
+                {t`Entra`}
+              </button>
+            </form>
+            {error && <p className="error">{error}</p>}
+          </section>
         </div>
-        <ul className="marathon-rules">
-          <li>{t`Il tabellone è a sorte: due giocatori saltano il primo turno.`}</li>
-          <li>{t`In caso di pareggio si rigioca; dopo 3 pareggi decide la sorte.`}</li>
-          <li>
-            {t`Ogni partita dà i suoi punti, e chi vince il torneo guadagna un bonus: +${ph({ bonus6: TOURNAMENT_BONUS[6] })} con 6 giocatori, +${ph({ bonus14: TOURNAMENT_BONUS[14] })} con 14, se le sue partite durano in media almeno un minuto.`}
-          </li>
-        </ul>
-      </section>
-
-      <section className="card stack">
-        <h2 className="with-icon">
-          <Globe size={20} /> {t`Gioca online`}
-        </h2>
-        {account ? (
-          <p>
-            <Trans>
-              Giochi come <strong>{account.username}</strong>
-            </Trans>
-          </p>
-        ) : (
-          <>
-            <label htmlFor="name">{t`Il tuo nome`}</label>
-            <input id="name" value={guestName} maxLength={20} onChange={(e) => setName(e.target.value)} />
-          </>
-        )}
-        <button
-          className="btn primary"
-          onClick={() => suspended.ask(() => void create())}
-          disabled={!name.trim() || !gameId || busy}
-        >
-          {t`Crea una stanza`}
-        </button>
-        {!gameId && <p className="hint">{t`Prima scegli il gioco.`}</p>}
-        <form className="row" onSubmit={join}>
-          <input
-            placeholder={t`CODICE`}
-            value={code}
-            maxLength={4}
-            className="code-input"
-            onChange={(e) => setCode(e.target.value.toUpperCase())}
-          />
-          <button className="btn" disabled={!name.trim() || code.trim().length < 4}>
-            {t`Entra`}
-          </button>
-        </form>
-        {error && <p className="error">{error}</p>}
-      </section>
+      </div>
       {suspended.dialog}
     </div>
   );

@@ -50,7 +50,7 @@ export function TournamentLobby({
 
   if (picking && isHost) {
     return (
-      <div className="card stack">
+      <div className="card stack tournament-wide">
         <h2>{t`Scegli il gioco`}</h2>
         <GamePicker
           selected={room.gameId}
@@ -112,7 +112,7 @@ export function TournamentBoard({ room, me }: { room: Hub; me: PlayerId | null }
     status = t`In attesa della prossima sfida: resta qui, si apre da sola.`;
   }
   return (
-    <div className="card stack center">
+    <div className="card stack center tournament-wide">
       {status && <h2>{status}</h2>}
       {outcome &&
         (outcome.bonus > 0 ? (
@@ -128,7 +128,7 @@ export function TournamentBoard({ room, me }: { room: Hub; me: PlayerId | null }
 /** Above a match: which round it is. */
 export function MatchBanner({ match }: { match: MatchView }) {
   return (
-    <p className="hint with-icon">
+    <p className="hint with-icon match-banner">
       <Trophy size={14} /> {t`Torneo`} · {roundName(match.round, match.rounds)}
     </p>
   );
