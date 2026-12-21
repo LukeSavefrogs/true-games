@@ -2,7 +2,7 @@
 
 ## Encontrar un juego
 
-Toca **Explora nuestros juegos** para abrir el catálogo.
+Toca **Explora nuestros juegos** y elige a qué jugar: **Todos los juegos**, **Tablero**, **Cartas y Dados**, **Arcade**, **Casual** o **Lógica**. Un juego puede estar en más de una. **Categorías** te devuelve a la elección.
 
 - Toca la estrella de un juego para marcarlo como favorito: los favoritos quedan arriba, salvo en los dos órdenes **Más jugados**.
 - El botón con dos flechas muestra el orden de los demás juegos. Tócalo para elegir **Más recientes**, **Orden alfabético**, **Más jugados por ti** o **Más jugados por todos**: tu elección se guarda en este dispositivo.
@@ -29,7 +29,7 @@ El resultado aparece sobre la mesa. Toca la flecha para hacerlo pequeño y ver l
 
 ## Maratón
 
-Un desafío entre dos jugadores en 3 o 5 juegos distintos. Toca **Maratón** bajo el título del catálogo.
+Un desafío entre dos jugadores en 3 o 5 juegos distintos. Toca **Maratón** junto a las categorías.
 
 1. Por turnos, cada jugador elige un juego.
 2. Se juegan en orden. Gana el maratón quien gane más partidas.

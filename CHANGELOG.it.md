@@ -19,6 +19,7 @@ Il formato si basa su [Keep a Changelog](https://keepachangelog.com/it-IT/1.1.0/
 
 ### Modificato
 
+- **Catalogo dei giochi**: ora si apre con sei riquadri, **Tutti i giochi**, **Tavolo**, **Carte e Dadi**, **Arcade**, **Casual** e **Logica**. Scegline uno per vedere i suoi giochi.
 - **Board Rent**: un affitto che paghi o ricevi compare in un breve avviso sul tabellone, senza fermare la partita, e l'elenco di quello che è successo è chiuso sotto **Cosa è successo**.
 - **Board Rent**: carte e pagamenti compaiono sul tabellone senza bloccarlo, e si chiudono da soli dopo pochi secondi o con un tocco.
 
