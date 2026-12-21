@@ -12,6 +12,10 @@ Il formato si basa su [Keep a Changelog](https://keepachangelog.com/it-IT/1.1.0/
 
 - **Torneo** _(nuova modalità)_: una sfida online a eliminazione diretta per 6 o 14 giocatori, con qualsiasi gioco per due. Chi vince guadagna 25 o 50 punti bonus. Mentre aspetti, o quando sei fuori, puoi guardare le altre partite dal tabellone. Tocca **Torneo**, accanto a **Maratona**.
 
+### Modificato
+
+- **Stanze**: durante una partita online, una barra sottile prende il posto della riga con i giocatori, così il gioco ha più spazio e il pulsante della chat non lo copre mai. Tocca gli avatar per vedere i nomi, il codice della stanza e lo schermo spettatore. Su computer la barra è accanto al gioco, con i nomi sempre in vista.
+
 ### Corretto
 
 - **Stanze**: su computer, la riga dei giocatori ora è allineata al resto della pagina.

@@ -12,6 +12,10 @@ El formato se basa en [Keep a Changelog](https://keepachangelog.com/es-ES/1.1.0/
 
 - **Torneo** _(nuevo modo)_: una competición en línea por eliminación directa para 6 o 14 jugadores, con cualquier juego para dos. Quien gana consigue 25 o 50 puntos de bonus. Mientras esperas, o cuando estás fuera, puedes ver las otras partidas desde el cuadro. Toca **Torneo**, junto a **Maratón**.
 
+### Cambiado
+
+- **Salas**: durante una partida en línea, una barra fina sustituye a la fila de jugadores, así el juego tiene más espacio y el botón del chat nunca lo tapa. Toca los avatares para ver los nombres, el código de la sala y la pantalla de espectador. En el ordenador la barra está al lado del juego, con los nombres siempre a la vista.
+
 ### Corregido
 
 - **Salas**: en el ordenador, la fila de los jugadores ahora está alineada con el resto de la página.
