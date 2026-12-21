@@ -104,25 +104,6 @@ svg.kb-pip {
   border: 2px dashed var(--line);
 }
 
-/* Players */
-.kb-seats {
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: center;
-  gap: 0.35rem;
-}
-.kb-seat {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.35rem;
-  padding: 0.3rem 0.65rem;
-  border-radius: 999px;
-  background: var(--card);
-  border: 2px solid transparent;
-  color: var(--muted);
-  font-size: 0.9rem;
-}
-.kb-seat::before,
 .kb-who::before {
   content: "";
   display: inline-block;
@@ -130,22 +111,6 @@ svg.kb-pip {
   height: 0.65rem;
   border-radius: 50%;
   background: var(--seat);
-}
-.kb-seat.active {
-  border-color: var(--seat);
-  color: var(--text);
-  font-weight: 700;
-}
-.kb-seat.won {
-  border-color: var(--gold);
-  color: var(--gold);
-}
-.kb-seat small {
-  opacity: 0.8;
-}
-.kb-total {
-  color: var(--text);
-  font-variant-numeric: tabular-nums;
 }
 .kb-called {
   font-style: normal;
