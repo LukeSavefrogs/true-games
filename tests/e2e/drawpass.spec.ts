@@ -152,6 +152,19 @@ test('online room: two players play DrawPass to the final albums', async ({ brow
   for (const page of [anna, bruno]) {
     await expect(page.getByText('Partita finita!')).toBeVisible();
     await expect(page.locator('.dp-summary .dp-step')).toHaveCount(6);
+  }
+  // On the spectator screen sentences are as big as drawings, even the longest ones.
+  const boxes = tv.locator('.dp-summary .dp-step > :not(figcaption)');
+  await expect(boxes).toHaveCount(6);
+  await expect
+    .poll(() =>
+      boxes.evaluateAll((all) => {
+        const sizes = all.flatMap((e) => [e.getBoundingClientRect().width, e.getBoundingClientRect().height]);
+        return Math.max(...sizes) - Math.min(...sizes);
+      }),
+    )
+    .toBeLessThan(5);
+  for (const page of [anna, bruno]) {
     await page.getByRole('button', { name: 'Nuova partita' }).click();
   }
   await expect(anna.getByRole('button', { name: 'Inizia la partita' })).toBeVisible();
