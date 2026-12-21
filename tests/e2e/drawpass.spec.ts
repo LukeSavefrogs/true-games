@@ -117,19 +117,32 @@ test('online room: two players play DrawPass to the final albums', async ({ brow
     await drawLine(page, 0.3, 0.7);
   }
   for (const page of [anna, bruno]) await page.getByRole('button', { name: 'Invia' }).click();
-  for (const page of [anna, bruno]) await page.getByLabel('La tua risposta').fill('Boh');
+  for (const page of [anna, bruno]) await page.getByLabel('La tua risposta').fill('Parole molto lunghe '.repeat(6));
   for (const page of [anna, bruno]) await page.getByRole('button', { name: 'Invia' }).click();
 
   // Reveal: the host turns the pages for both.
   await expect(anna.getByRole('button', { name: 'Precedente' })).toBeDisabled();
   await expect(bruno.getByText('Anna sfoglia gli album per tutti.')).toBeVisible();
   await expect(bruno.getByRole('button', { name: 'Successivo' })).toHaveCount(0);
+  const tv = await (await browser.newContext({ viewport: { width: 1280, height: 720 } })).newPage();
+  await open(tv, `/watch/${code}`);
+  await expect(anna.getByText('1 schermo spettatore')).toBeVisible();
+  // Sentences and drawings take the same room: the buttons stay under the finger.
+  const buttons = await anna.locator('.dp-nav').boundingBox();
   await anna.getByRole('button', { name: 'Successivo' }).click();
+  // The spectator screen shows the drawing big, and whole.
+  await expect(strokes(tv)).toHaveCount(2);
+  const paper = () => tv.locator('.dp-area .dp-paper').boundingBox();
+  await expect.poll(async () => (await paper())!.width).toBeGreaterThan(360); // once it has popped in
+  const shown = (await paper())!;
+  expect(shown.y + shown.height).toBeLessThan(720);
   for (const page of [anna, bruno]) {
     await expect(page.getByText('2/6')).toBeVisible();
     await expect(strokes(page)).toHaveCount(2);
   }
+  expect(await anna.locator('.dp-nav').boundingBox()).toEqual(buttons);
   for (let i = 0; i < 10; i++) {
+    expect(await anna.locator('.dp-nav').boundingBox()).toEqual(buttons);
     await anna.getByRole('button', { name: 'Successivo' }).click();
     await expect(bruno.getByText(`${((i + 2) % 6) + 1}/6`)).toBeVisible();
   }
