@@ -57,7 +57,9 @@ Games survive a deploy anyway: the old server saves the rooms and the new one re
 
 ## Pull request previews
 
-Every pull request gets a preview on Render, with a throwaway SQLite database: test data never reaches production. Previews have `ENVIRONMENT=preview` and only print emails in the log.
+Add the `render-preview` label to a pull request to get a preview on Render, with a throwaway SQLite database: test data never reaches production. Previews have `ENVIRONMENT=preview` and only print emails in the log.
+
+While the label is on, every push builds the preview again and uses the free build minutes of the month, shared with production. When they run out, releases can't be deployed either: add the label only when you want to try the changes, and remove it to delete the preview.
 
 When a pull request is merged or closed, the **Preview cleanup** workflow (`.github/workflows/preview-cleanup.yml`) deletes its GitHub deployments and environment. Run it by hand to clean up every closed pull request (tick **dry_run** to only list them).
 

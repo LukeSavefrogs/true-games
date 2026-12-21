@@ -57,7 +57,9 @@ Le partite sopravvivono comunque a un deploy: il vecchio server salva le stanze 
 
 ## Anteprime delle pull request
 
-Ogni pull request ha un'anteprima su Render, con un database SQLite usa e getta: i dati di prova non arrivano mai in produzione. Le anteprime hanno `ENVIRONMENT=preview` e stampano le email solo nel log.
+Aggiungi l'etichetta `render-preview` a una pull request per avere un'anteprima su Render, con un database SQLite usa e getta: i dati di prova non arrivano mai in produzione. Le anteprime hanno `ENVIRONMENT=preview` e stampano le email solo nel log.
+
+Finché c'è l'etichetta, ogni push ricostruisce l'anteprima e consuma i minuti di build gratuiti del mese, gli stessi della produzione. Quando finiscono, non si possono pubblicare neanche le release: aggiungi l'etichetta solo quando vuoi provare le modifiche, e toglila per cancellare l'anteprima.
 
 Quando una pull request viene unita o chiusa, il workflow **Preview cleanup** (`.github/workflows/preview-cleanup.yml`) cancella i suoi deployment e il suo environment su GitHub. Lancialo a mano per ripulire tutte le pull request chiuse (spunta **dry_run** per vedere solo l'elenco).
 
