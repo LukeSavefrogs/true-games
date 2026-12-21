@@ -1197,6 +1197,37 @@ describe('tournaments', () => {
     expect(room.match!.winner).toBe(b);
   });
 
+  it('starts a match when the second player reconnects from another page', () => {
+    const { lobby, hub } = tournament();
+    lobby.start('p0');
+    const [room] = open(lobby, hub);
+    const [a, b] = room.players.map((p) => p.id);
+    lobby.join(a, 's-a', a, null, room.code, 'tab');
+    lobby.disconnect(a, 's-a');
+    join(lobby, room, b);
+    expect(room.status).toBe('lobby');
+    lobby.connect(a, 's-a2', 'tab');
+    expect(room.status).toBe('playing');
+  });
+
+  it('remembers after a restart who had already moved', () => {
+    const { lobby, hub } = tournament();
+    lobby.setTournamentGame('p0', 'airhockey');
+    lobby.start('p0');
+    const [room] = open(lobby, hub);
+    arrive(lobby, room);
+    const active = room.players[0].id;
+    lobby.move(active, { x: 0.5, y: 0.8 });
+    const saved = JSON.parse(JSON.stringify(lobby.freeze()));
+    const next = setup().lobby;
+    for (const s of saved) next.restore(s);
+    const back = next.roomOf(active)!;
+    for (const p of [...back.players]) join(next, back, p.id);
+    expect([...back.lastMoves.keys()]).toEqual([active]);
+    vi.advanceTimersByTime(6 * 60_000);
+    expect(back.match!.winner).toBe(active);
+  });
+
   it('keeps who is still in it out of other games', () => {
     const { lobby, hub } = tournament();
     const other = created(lobby);

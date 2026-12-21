@@ -185,6 +185,8 @@ export interface RoomSnapshot {
   tournament?: RoomTournament | null;
   match?: RoomMatch | null;
   /** Missing in snapshots of older servers. */
+  lastMoves?: [PlayerId, number][];
+  /** Missing in snapshots of older servers. */
   rematch?: PlayerId[];
   gone?: (PlayerLook & { id: PlayerId; name: string })[];
 }
@@ -307,6 +309,7 @@ export class Room {
       marathon: this.marathon,
       tournament: this.tournament,
       match: this.match,
+      lastMoves: [...this.lastMoves],
       rematch: [...this.rematch],
       gone: this.gone,
     };
@@ -467,6 +470,7 @@ export class Lobby {
     room.marathon = s.marathon;
     room.tournament = s.tournament ?? null;
     room.match = s.match ?? null;
+    room.lastMoves = new Map(s.lastMoves ?? []);
     room.rematch = new Set(s.rematch ?? []);
     room.gone = s.gone ?? [];
     try {
@@ -577,8 +581,7 @@ export class Lobby {
       existing.tab = tab;
       this.attach(room, existing, socketId);
       this.hooks.changed(room);
-      // A tournament match starts as soon as both players are here.
-      if (room.match && !room.match.winner && room.status === 'lobby' && this.allHere(room)) this.begin(room);
+      this.beginMatch(room);
       return ok(room);
     }
     if (room.tournament?.bracket) {
@@ -869,6 +872,11 @@ export class Lobby {
     return null;
   }
 
+  /** A tournament match starts as soon as both players are here. */
+  private beginMatch(room: Room) {
+    if (room.match && !room.match.winner && room.status === 'lobby' && this.allHere(room)) this.begin(room);
+  }
+
   private allHere(room: Room) {
     return room.players.length >= room.minPlayers && room.players.every((p) => p.socketId !== null);
   }
@@ -1114,6 +1122,8 @@ export class Lobby {
     if (!room || !p || p.tab !== tab) return undefined;
     this.attach(room, p, socketId);
     this.hooks.changed(room);
+    // Also from another page: the match doesn't wait for them to come back to it.
+    this.beginMatch(room);
     return room;
   }
 
