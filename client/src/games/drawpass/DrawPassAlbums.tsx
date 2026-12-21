@@ -7,6 +7,11 @@ import { Drawing } from './DrawPassPaper';
 
 type Name = (player: number) => string;
 
+/** The spectator screen turns to the next album by itself: this long for each step, and more after a touch. */
+const STEP_MS = 2_000;
+const ALBUM_MS = 10_000;
+const TOUCHED_MS = 30_000;
+
 /** A step of an album: who did it, and their sentence or drawing. */
 function Step({ entry, step, name }: { entry: DrawPassEntry; step: number; name: Name }) {
   const author = entry.author === null ? '' : name(entry.author);
@@ -87,6 +92,23 @@ export function DrawPassReveal({
 /** Every album, to look at freely once the game is over. */
 export function DrawPassSummary({ view, name }: { view: DrawPassView; name: Name }) {
   const [open, setOpen] = useState(Math.max(0, view.me));
+  const albums = view.players.length;
+  const watching = view.me < 0;
+  useEffect(() => {
+    if (!watching) return;
+    const next = () => setOpen((open + 1) % albums);
+    let timer = setTimeout(next, Math.max(ALBUM_MS, view.turns * STEP_MS));
+    const wait = () => {
+      clearTimeout(timer);
+      timer = setTimeout(next, TOUCHED_MS);
+    };
+    const events = ['pointerdown', 'wheel', 'keydown'] as const;
+    for (const e of events) window.addEventListener(e, wait, { passive: true });
+    return () => {
+      clearTimeout(timer);
+      for (const e of events) window.removeEventListener(e, wait);
+    };
+  }, [watching, open, albums, view.turns]);
   return (
     <div className="card stack dp-summary">
       <h2>{t`Tutti gli album`}</h2>
