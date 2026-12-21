@@ -8,6 +8,10 @@ El formato se basa en [Keep a Changelog](https://keepachangelog.com/es-ES/1.1.0/
 
 ## [Unreleased]
 
+### Corregido
+
+- **Salas**: en el ordenador, la fila de los jugadores ahora está alineada con el resto de la página.
+
 ## [0.13.0] - 2026-12-21
 
 ### Añadido
