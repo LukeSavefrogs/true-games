@@ -9,12 +9,13 @@ import {
   type TournamentView,
 } from '@veroplay/shared';
 import { Network, Play, RefreshCw, RotateCcw, Trophy } from 'lucide-react';
-import { useState, type ReactNode } from 'react';
+import { useEffect, useState, type ReactNode } from 'react';
 import { Link } from 'react-router';
 import { EndScreen } from '../components/EndScreen';
 import { findOnlineGame } from '../games';
 import { tr } from '../i18n';
 import { TournamentBracket } from './Bracket';
+import { celebrate } from './confetti';
 import { GamePicker, roundName } from './TournamentParts';
 
 type Hub = RoomView & { tournament: TournamentView };
@@ -102,6 +103,9 @@ export function TournamentLobby({
 export function TournamentBoard({ room, me }: { room: Hub; me: PlayerId | null }) {
   const { tournament } = room;
   const { bracket, outcome, entrants } = tournament;
+  const champion = outcome?.winner;
+  // Everyone still here celebrates, whoever won.
+  useEffect(() => (champion ? celebrate() : undefined), [champion]);
   if (!bracket) return null;
   let status: string | null = null;
   if (outcome) {
@@ -175,6 +179,11 @@ export function MatchEnd({
   detail: ReactNode;
   onBack: () => void;
 }) {
+  const won = match.winner === me;
+  const final = match.round === match.rounds - 1;
+  const champion = won && final;
+  // The winner sees this before the bracket.
+  useEffect(() => (champion ? celebrate() : undefined), [champion]);
   if (!match.winner) {
     return (
       <EndScreen
@@ -189,8 +198,6 @@ export function MatchEnd({
       />
     );
   }
-  const won = match.winner === me;
-  const final = match.round === match.rounds - 1;
   const title = won
     ? final
       ? t`Hai vinto il torneo!`
