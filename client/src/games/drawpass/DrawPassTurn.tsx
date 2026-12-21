@@ -141,6 +141,8 @@ function DrawTurn({ view, sendMove }: TurnProps) {
   const canvas = useRef<ReactSketchCanvasRef>(null);
   const paths = useRef<CanvasPath[]>([]);
   const [empty, setEmpty] = useState(true);
+  // What undo can take back: strokes and clearings.
+  const [steps, setSteps] = useState(restored?.length ?? 0);
   const [color, setColor] = useState(1);
   const [erasing, setErasing] = useState(false);
   const [width, setWidth] = useState(1);
@@ -195,6 +197,7 @@ function DrawTurn({ view, sendMove }: TurnProps) {
             strokeColor={DRAWPASS_COLORS[pen]}
             strokeWidth={strokeWidth(pen, width)}
             onChange={onChange}
+            onStroke={() => setSteps((n) => n + 1)}
           />
         </Paper>
         <div className="dp-side">
@@ -245,7 +248,11 @@ function DrawTurn({ view, sendMove }: TurnProps) {
               className="dp-tool"
               aria-label={t`Annulla l'ultimo tratto`}
               title={t`Annulla l'ultimo tratto`}
-              onClick={() => canvas.current?.undo()}
+              disabled={steps === 0}
+              onClick={() => {
+                canvas.current?.undo();
+                setSteps(steps - 1);
+              }}
             >
               <Undo2 size={20} />
             </button>
@@ -255,7 +262,10 @@ function DrawTurn({ view, sendMove }: TurnProps) {
               aria-label={t`Pulisci il foglio`}
               title={t`Pulisci il foglio`}
               disabled={empty}
-              onClick={() => canvas.current?.clearCanvas()}
+              onClick={() => {
+                canvas.current?.clearCanvas();
+                setSteps(steps + 1);
+              }}
             >
               <Trash2 size={20} />
             </button>
