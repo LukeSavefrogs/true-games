@@ -57,7 +57,9 @@ Las partidas sobreviven igualmente a un despliegue: el servidor viejo guarda las
 
 ## Vistas previas de las pull requests
 
-Cada pull request tiene una vista previa en Render, con una base de datos SQLite desechable: los datos de prueba nunca llegan a producción. Las vistas previas tienen `ENVIRONMENT=preview` y solo escriben los correos en el log.
+Añade la etiqueta `render-preview` a una pull request para tener una vista previa en Render, con una base de datos SQLite desechable: los datos de prueba nunca llegan a producción. Las vistas previas tienen `ENVIRONMENT=preview` y solo escriben los correos en el log.
+
+Mientras tenga la etiqueta, cada push vuelve a construir la vista previa y gasta los minutos de build gratuitos del mes, los mismos de producción. Cuando se acaban, tampoco se pueden desplegar las releases: añade la etiqueta solo cuando quieras probar los cambios, y quítala para borrar la vista previa.
 
 Cuando una pull request se une o se cierra, el workflow **Preview cleanup** (`.github/workflows/preview-cleanup.yml`) borra sus deployments y su environment en GitHub. Ejecútalo a mano para limpiar todas las pull requests cerradas (marca **dry_run** para ver solo la lista).
 
