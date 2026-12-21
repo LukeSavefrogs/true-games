@@ -1,4 +1,5 @@
-.oca-area {
+.oca-area,
+.game-bar {
   /* Watercolor red, green, yellow and blue pawns, as in Ludo. */
   --oca-0: light-dark(#e0646a, #ff9a9e);
   --oca-1: light-dark(#3a9e68, #86ddaa);
@@ -226,39 +227,6 @@
   color: var(--muted);
   text-align: center;
   font-size: 0.9rem;
-}
-.oca-players {
-  display: flex;
-  gap: 0.4rem;
-  flex-wrap: wrap;
-  justify-content: center;
-}
-.oca-players span {
-  display: flex;
-  align-items: center;
-  gap: 0.35rem;
-  padding: 0.25rem 0.65rem;
-  border-radius: 999px;
-  background: var(--bg-2);
-  border: 2px solid transparent;
-  color: var(--muted);
-  font-size: 0.85rem;
-}
-.oca-players span::before {
-  content: "";
-  width: 0.7rem;
-  height: 0.7rem;
-  border-radius: 50%;
-  background: var(--c);
-}
-.oca-players span.active {
-  border-color: var(--c);
-  color: var(--text);
-  font-weight: 700;
-}
-.oca-players small {
-  opacity: 0.85;
-  gap: 0.15rem;
 }
 
 .oca-roll {
