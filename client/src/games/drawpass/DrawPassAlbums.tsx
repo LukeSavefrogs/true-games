@@ -19,7 +19,7 @@ function Step({ entry, step, name }: { entry: DrawPassEntry; step: number; name:
           : step === 0
             ? t`${ph({ author })} ha scritto`
             : entry.kind === 'text'
-              ? t`${ph({ author })} ha indovinato`
+              ? t`${ph({ author })} ha capito`
               : t`${ph({ author })} ha disegnato`}
       </figcaption>
       {missing ? (

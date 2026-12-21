@@ -7672,8 +7672,8 @@ msgid "{author} ha scritto"
 msgstr "{author} wrote"
 
 #: src/games/drawpass/DrawPassAlbums.tsx
-msgid "{author} ha indovinato"
-msgstr "{author} guessed"
+msgid "{author} ha capito"
+msgstr "{author} understood"
 
 #: src/games/drawpass/DrawPassAlbums.tsx
 msgid "{author} ha disegnato"
