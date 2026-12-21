@@ -13005,10 +13005,6 @@ msgid "Ottavi di finale"
 msgstr "Ottavi di finale"
 
 #: src/tournament/TournamentParts.tsx
-msgid "Turno di riposo"
-msgstr "Turno di riposo"
-
-#: src/tournament/TournamentParts.tsx
 msgid "Da decidere"
 msgstr "Da decidere"
 

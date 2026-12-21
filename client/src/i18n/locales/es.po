@@ -13006,10 +13006,6 @@ msgid "Ottavi di finale"
 msgstr "Octavos de final"
 
 #: src/tournament/TournamentParts.tsx
-msgid "Turno di riposo"
-msgstr "Descansa"
-
-#: src/tournament/TournamentParts.tsx
 msgid "Da decidere"
 msgstr "Por decidir"
 

@@ -13006,10 +13006,6 @@ msgid "Ottavi di finale"
 msgstr "Round of 16"
 
 #: src/tournament/TournamentParts.tsx
-msgid "Turno di riposo"
-msgstr "Bye"
-
-#: src/tournament/TournamentParts.tsx
 msgid "Da decidere"
 msgstr "To be decided"
 

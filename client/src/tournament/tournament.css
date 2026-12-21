@@ -1,47 +1,116 @@
-/* Tournament: the bracket, one column per round (it scrolls sideways on phones). */
-.bracket {
-  display: flex;
-  gap: 0.8rem;
+/*
+ * Tournament bracket: a grid with a column per round, where each match spans the
+ * rows of the ones that lead to it, so it sits halfway between them. In a narrow
+ * space it goes left to right (and scrolls sideways on phones); in a wide one the
+ * halves meet in the middle.
+ */
+.bracket-box {
+  container-type: inline-size;
   width: 100%;
+}
+/* The spectator page is a flex column, where the card would shrink to its text. */
+.watch > .tournament-wide {
+  box-sizing: border-box;
+  width: 100%;
+}
+.bracket {
+  --gap: 1.6rem;
+  --wire: color-mix(in srgb, var(--muted) 45%, var(--line));
+  display: grid;
+  grid-template-columns: repeat(var(--rounds), minmax(9.5rem, 1fr));
+  grid-template-rows: auto repeat(var(--units), minmax(5.6rem, 1fr));
+  column-gap: var(--gap);
   overflow-x: auto;
-  padding-bottom: 0.4rem;
+  padding: 0.2rem 0.2rem 0.6rem;
 }
 .bracket-round {
-  flex: 1 0 9.5rem;
-  display: flex;
-  flex-direction: column;
+  display: contents;
 }
-.bracket-round h3 {
+.bracket-title {
+  grid-column: var(--col);
+  grid-row: 1;
+  justify-self: center;
   margin: 0 0 0.4rem;
-  font-size: 0.9rem;
-  text-align: center;
+  padding: 0.15rem 0.7rem;
+  border-radius: 999px;
+  background: var(--bg-2);
   color: var(--muted);
+  font-size: 0.8rem;
+  font-weight: 700;
+  white-space: nowrap;
 }
-.bracket-round ol {
-  flex: 1;
-  list-style: none;
-  margin: 0;
-  padding: 0;
+.bracket-title.far {
+  display: none;
+}
+.bracket-slot {
+  position: relative;
+  grid-column: var(--col);
+  grid-row: var(--row) / span var(--span);
   display: flex;
   flex-direction: column;
-  justify-content: space-around;
-  gap: 0.6rem;
+  justify-content: center;
+  min-width: 0;
 }
+/* The lines: out of a match towards the middle of its pair, then into the next one. */
+.bracket-slot::before,
+.bracket-slot::after {
+  position: absolute;
+  width: calc(var(--gap) / 2);
+  border: 0 solid var(--wire);
+}
+.bracket-slot.has-in::before {
+  content: "";
+  right: 100%;
+  top: calc(50% - 1px);
+  border-top-width: 2px;
+}
+.bracket-slot:not(.final)::after {
+  content: "";
+  left: 100%;
+  border-right-width: 2px;
+}
+.bracket-slot.upper:not(.final)::after {
+  top: calc(50% - 1px);
+  bottom: -1px;
+  border-top-width: 2px;
+  border-top-right-radius: 8px;
+}
+.bracket-slot.lower:not(.final)::after {
+  top: -1px;
+  bottom: calc(50% - 1px);
+  border-bottom-width: 2px;
+  border-bottom-right-radius: 8px;
+}
+/* Where a winner went through. */
+.bracket-slot.fed::before,
+.bracket-slot.decided::after {
+  z-index: 1;
+  border-color: var(--accent);
+}
+
 .bracket-match {
   border: 1px solid var(--line);
-  border-radius: 12px;
+  border-radius: 10px;
   background: var(--bg-2);
+  box-shadow: 0 2px 6px rgb(0 0 0 / 0.07);
   overflow: hidden;
 }
 .bracket-match.mine {
   border-color: var(--accent);
 }
+.bracket-match.live {
+  border-color: var(--ok);
+}
+.bracket-slot.final .bracket-match {
+  border: 2px solid var(--gold);
+}
 .bracket-player {
   display: flex;
   align-items: center;
   gap: 0.4rem;
-  min-height: 2.2rem;
-  padding: 0.25rem 0.5rem;
+  min-height: 1.95rem;
+  padding: 0.15rem 0.5rem;
+  border-left: 3px solid transparent;
   font-size: 0.85rem;
 }
 .bracket-player + .bracket-player {
@@ -55,7 +124,12 @@
   text-overflow: ellipsis;
   white-space: nowrap;
 }
+.bracket-player.me .bracket-name {
+  color: var(--accent);
+}
 .bracket-player.won {
+  border-left-color: var(--ok);
+  background: color-mix(in srgb, var(--ok) 14%, transparent);
   font-weight: 700;
 }
 .bracket-player.won svg {
@@ -63,17 +137,138 @@
   color: var(--ok);
 }
 .bracket-player.lost {
-  opacity: 0.55;
+  color: var(--muted);
+}
+.bracket-player.lost .bracket-name {
+  text-decoration: line-through;
+}
+.bracket-player.lost .avatar {
+  opacity: 0.5;
 }
 .bracket-player.unknown {
   color: var(--muted);
+  font-style: italic;
 }
 .bracket-note {
   margin: 0;
-  padding: 0.15rem 0.5rem;
+  padding: 0.1rem 0.5rem;
   border-top: 1px solid var(--line);
   color: var(--muted);
-  font-size: 0.75rem;
+  font-size: 0.72rem;
+  text-align: center;
+}
+.bracket-match.live .bracket-note {
+  color: var(--ok);
+  font-weight: 700;
+}
+/* Above the final without moving it, so the lines still meet it halfway. */
+.bracket-champion {
+  position: absolute;
+  inset: auto 0 calc(50% + 2.9rem);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.1rem;
+  color: var(--muted);
+  opacity: 0.5;
+}
+.bracket-champion.won {
+  color: var(--gold);
+  opacity: 1;
+}
+.bracket-champion strong {
+  max-width: 100%;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+/* Wide enough for both halves: they mirror each other around the final. */
+@container (min-width: 780px) {
+  .bracket.rounds-3 {
+    grid-template-columns: repeat(calc(2 * var(--rounds) - 1), minmax(0, 1fr));
+    grid-template-rows: auto repeat(calc(var(--units) / 2), minmax(8.5rem, 1fr));
+  }
+  .bracket.rounds-3 .bracket-title,
+  .bracket.rounds-3 .bracket-title.far {
+    display: block;
+    grid-column: var(--wide-col);
+  }
+  .bracket.rounds-3 .bracket-slot {
+    grid-column: var(--wide-col);
+    grid-row: var(--wide-row) / span var(--wide-span);
+  }
+  .bracket.rounds-3 .bracket-slot.right.has-in::before {
+    right: auto;
+    left: 100%;
+  }
+  .bracket.rounds-3 .bracket-slot.right::after {
+    left: auto;
+    right: 100%;
+    border-right-width: 0;
+    border-left-width: 2px;
+    border-radius: 0;
+  }
+  .bracket.rounds-3 .bracket-slot.right.upper::after {
+    border-top-left-radius: 8px;
+  }
+  .bracket.rounds-3 .bracket-slot.right.lower::after {
+    border-bottom-left-radius: 8px;
+  }
+  /* The semi-finals face the final: a straight line, all the way. */
+  .bracket.rounds-3 .bracket-slot.semi::after {
+    top: calc(50% - 1px);
+    bottom: auto;
+    width: var(--gap);
+    border-width: 2px 0 0;
+    border-radius: 0;
+  }
+  .bracket.rounds-3 .bracket-slot.final::before {
+    content: none;
+  }
+}
+@container (min-width: 1040px) {
+  .bracket.rounds-4 {
+    grid-template-columns: repeat(calc(2 * var(--rounds) - 1), minmax(0, 1fr));
+    grid-template-rows: auto repeat(calc(var(--units) / 2), minmax(5.6rem, 1fr));
+  }
+  .bracket.rounds-4 .bracket-title,
+  .bracket.rounds-4 .bracket-title.far {
+    display: block;
+    grid-column: var(--wide-col);
+  }
+  .bracket.rounds-4 .bracket-slot {
+    grid-column: var(--wide-col);
+    grid-row: var(--wide-row) / span var(--wide-span);
+  }
+  .bracket.rounds-4 .bracket-slot.right.has-in::before {
+    right: auto;
+    left: 100%;
+  }
+  .bracket.rounds-4 .bracket-slot.right::after {
+    left: auto;
+    right: 100%;
+    border-right-width: 0;
+    border-left-width: 2px;
+    border-radius: 0;
+  }
+  .bracket.rounds-4 .bracket-slot.right.upper::after {
+    border-top-left-radius: 8px;
+  }
+  .bracket.rounds-4 .bracket-slot.right.lower::after {
+    border-bottom-left-radius: 8px;
+  }
+  /* The semi-finals face the final: a straight line, all the way. */
+  .bracket.rounds-4 .bracket-slot.semi::after {
+    top: calc(50% - 1px);
+    bottom: auto;
+    width: var(--gap);
+    border-width: 2px 0 0;
+    border-radius: 0;
+  }
+  .bracket.rounds-4 .bracket-slot.final::before {
+    content: none;
+  }
 }
 
 /* On a computer: the games on the left, the rest beside them, always in sight. */
@@ -101,6 +296,9 @@
   }
   .card.tournament-wide {
     max-width: 960px;
+  }
+  .card.tournament-wide:has(.rounds-4) {
+    max-width: none;
   }
   .tournament-setup .marathon-pick-grid,
   .tournament-wide .marathon-pick-grid {
