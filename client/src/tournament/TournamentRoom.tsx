@@ -125,8 +125,12 @@ export function TournamentBoard({ room, me }: { room: Hub; me: PlayerId | null }
         ) : (
           <p className="hint">{t`Niente bonus: le partite sono state troppo brevi (in media meno di un minuto).`}</p>
         ))}
-      {bracket.flat().some((m) => watchable(m, me)) && (
-        <p className="hint with-icon">
+      {/* Its place stays between matches, or the bracket would jump. */}
+      {!outcome && (
+        <p
+          className="hint with-icon"
+          style={{ visibility: bracket.flat().some((m) => watchable(m, me)) ? undefined : 'hidden' }}
+        >
           <Eye size={16} /> {t`Tocca una partita in corso per guardarla.`}
         </p>
       )}

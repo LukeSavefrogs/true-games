@@ -301,17 +301,17 @@ a.bracket-label:hover {
   justify-items: center;
   min-width: 0;
 }
-/* From the semi-finals to the picture, which covers its end. */
+/* From the semi-finals to the picture. */
 .bracket-finalist::before {
   content: "";
   position: absolute;
   top: calc(50% - 1px);
   left: calc(var(--gap) / -2);
-  right: 50%;
+  right: calc(50% + 30px);
   border-top: 2px solid var(--wire);
 }
 .bracket-finalist:last-of-type::before {
-  left: 50%;
+  left: calc(50% + 30px);
   right: calc(var(--gap) / -2);
 }
 .bracket-finalist.reached::before {
@@ -358,5 +358,104 @@ a.bracket-label:hover {
   }
   .rounds-4 .bracket-pages {
     display: none;
+  }
+}
+
+/*
+ * Motion. The bracket shows up round by round. When a match is decided the line
+ * out of it lights up, then the one into the next round, then the winner slides
+ * in: ARRIVE_MS in Bracket.tsx covers it all.
+ */
+@media (prefers-reduced-motion: no-preference) {
+  .bracket-slot,
+  .bracket-finalist {
+    animation: bracket-show 0.4s ease-out calc(var(--round, 3) * 0.12s) backwards;
+  }
+  .bracket-slot::before,
+  .bracket-slot::after,
+  .bracket-finalist::before {
+    transition: border-color 0.35s ease-out;
+  }
+  .bracket-slot::before,
+  .bracket-finalist::before {
+    transition-delay: 0.3s;
+  }
+  .bracket-label.arriving {
+    --from: -1.6rem;
+    animation: bracket-arrive 0.7s cubic-bezier(0.3, 1.5, 0.5, 1) 0.55s backwards;
+  }
+  .bracket-slot.right .bracket-label.arriving {
+    --from: 1.6rem;
+  }
+  .bracket-finalist.arriving .bracket-face {
+    animation: bracket-pop 0.7s cubic-bezier(0.3, 1.5, 0.5, 1) 0.55s backwards;
+  }
+  .bracket-finalist.arriving .bracket-name {
+    animation: bracket-show 0.4s ease-out 0.75s backwards;
+  }
+  .bracket-label.won:not(.arriving, .me) {
+    animation: bracket-won 0.6s ease-out;
+  }
+  .bracket-label.lost :is(.avatar, .avatar-frame) {
+    animation: bracket-lost 0.6s ease-out;
+  }
+  .bracket-label > svg {
+    animation: bracket-pop 0.45s cubic-bezier(0.3, 1.8, 0.5, 1) backwards;
+  }
+  .bracket-note.live {
+    animation: bracket-pulse 2s ease-out infinite;
+  }
+  .bracket-cup.won {
+    animation: bracket-cheer 1s ease-in-out 0.2s 2;
+  }
+  .bracket-finalist.won .bracket-face {
+    animation: bracket-cheer 1s ease-in-out 0.4s 2;
+  }
+}
+@keyframes bracket-show {
+  from {
+    opacity: 0;
+  }
+}
+@keyframes bracket-arrive {
+  from {
+    opacity: 0;
+    transform: translateX(var(--from)) scale(0.9);
+  }
+}
+@keyframes bracket-pop {
+  from {
+    opacity: 0;
+    transform: scale(0.3);
+  }
+}
+@keyframes bracket-won {
+  from {
+    background: var(--card);
+  }
+  40% {
+    background: color-mix(in srgb, var(--ok) 45%, var(--card));
+  }
+}
+@keyframes bracket-lost {
+  from {
+    opacity: 1;
+  }
+}
+@keyframes bracket-pulse {
+  from {
+    box-shadow: 0 0 0 0 color-mix(in srgb, var(--ok) 55%, transparent);
+  }
+  60%,
+  to {
+    box-shadow: 0 0 0 0.45rem transparent;
+  }
+}
+@keyframes bracket-cheer {
+  25% {
+    transform: scale(1.12) rotate(-7deg);
+  }
+  60% {
+    transform: scale(1.12) rotate(7deg);
   }
 }

@@ -83,15 +83,34 @@ export function TournamentBracket(props: Props) {
 
 type PartProps = Props & { bracket: Bracket };
 
+/** How long the lines light up and the player slides in (see bracket.css). */
+const ARRIVE_MS = 1500;
+
+/** True for a moment when a player takes an empty place, not for those already there. */
+function useArriving(id: PlayerId | null): boolean {
+  const last = useRef(id);
+  const [arriving, setArriving] = useState(false);
+  // Before the browser paints, or the player would show for an instant first.
+  useLayoutEffect(() => {
+    if (last.current === id) return;
+    last.current = id;
+    setArriving(true);
+    const timer = setTimeout(() => setArriving(false), ARRIVE_MS);
+    return () => clearTimeout(timer);
+  }, [id]);
+  return arriving;
+}
+
 /** The label of a player in a round: `index` counts them from the top. */
 function Label({ tournament, me, back, bracket, round, index }: PartProps & { round: number; index: number }) {
   const match = bracket[round][index >> 1];
   const id = index % 2 ? match.b : match.a;
+  const arriving = useArriving(id);
   const player = tournament.entrants.find((e) => e.id === id);
   if (!player) return <span className="bracket-label unknown">{t`Da decidere`}</span>;
   const won = match.winner === id;
   const state = won ? 'won' : match.winner !== null ? 'lost' : match.code ? 'live' : '';
-  const className = `bracket-label ${state}${id === me ? ' me' : ''}`;
+  const className = `bracket-label ${state}${id === me ? ' me' : ''}${arriving ? ' arriving' : ''}`;
   const content = (
     <>
       <Avatar id={player.avatar} name={player.name} size={28} frame={player.frame} />
@@ -138,31 +157,51 @@ function Slot({
     className,
   ];
   return (
-    <div className={classes.filter(Boolean).join(' ')} style={style} aria-hidden={hidden}>
+    <div
+      className={classes.filter(Boolean).join(' ')}
+      style={{ ...style, '--round': round } as CSSProperties}
+      aria-hidden={hidden}
+    >
       {children}
     </div>
   );
 }
 
+/** A player of the final, under the cup. */
+function Finalist({ tournament, me, bracket, index }: PartProps & { index: number }) {
+  const final = bracket[bracket.length - 1][0];
+  const id = index ? final.b : final.a;
+  const arriving = useArriving(id);
+  const player = tournament.entrants.find((e) => e.id === id);
+  const classes = [
+    'bracket-finalist',
+    player && 'reached',
+    final.winner !== null && (final.winner === id ? 'won' : 'lost'),
+    id === me && 'me',
+    arriving && 'arriving',
+  ];
+  return (
+    <div className={classes.filter(Boolean).join(' ')}>
+      <span className="bracket-face">
+        {player ? <Avatar id={player.avatar} name={player.name} size={60} frame={player.frame} /> : '?'}
+      </span>
+      {player && <span className="bracket-name">{player.name}</span>}
+    </div>
+  );
+}
+
+/** The cup, which celebrates once somebody has won it. */
+const Cup = ({ won, size }: { won: boolean; size: number }) => (
+  <span className={won ? 'bracket-cup won' : 'bracket-cup'}>
+    <Trophy size={size} aria-hidden />
+  </span>
+);
+
 /** All the rounds at once, the halves facing each other. */
 function WholeBracket(props: PartProps) {
-  const { bracket, tournament, me } = props;
+  const { bracket } = props;
   const last = bracket.length - 1;
   const final = bracket[last][0];
-
-  const finalist = (index: number) => {
-    const id = index ? final.b : final.a;
-    const player = tournament.entrants.find((e) => e.id === id);
-    const state = final.winner === null ? '' : final.winner === id ? ' won' : ' lost';
-    return (
-      <div className={`bracket-finalist${player ? ' reached' : ''}${state}${id === me ? ' me' : ''}`}>
-        <span className="bracket-face">
-          {player ? <Avatar id={player.avatar} name={player.name} size={60} frame={player.frame} /> : '?'}
-        </span>
-        {player && <span className="bracket-name">{player.name}</span>}
-      </div>
-    );
-  };
 
   return (
     <div className="bracket" style={{ '--sides': last, '--rows': bracket[0].length } as CSSProperties}>
@@ -176,11 +215,9 @@ function WholeBracket(props: PartProps) {
                 {name}
               </h3>
               <div className="bracket-final" style={{ gridColumn: last + 1 }}>
-                <span className="bracket-cup">
-                  <Trophy size={52} aria-hidden />
-                </span>
-                {finalist(0)}
-                {finalist(1)}
+                <Cup won={final.winner !== null} size={52} />
+                <Finalist {...props} index={0} />
+                <Finalist {...props} index={1} />
                 <MatchNote {...props} match={final} />
               </div>
             </section>
@@ -246,9 +283,13 @@ function BracketPages(props: PartProps) {
     target.current = null;
   };
 
-  // Follow the tournament from round to round.
+  // Follow the tournament from round to round, after a look at who goes through.
   // biome-ignore lint/correctness/useExhaustiveDependencies: only when the round changes
-  useEffect(() => show(current), [current]);
+  useEffect(() => {
+    if (current === shownRef.current) return;
+    const timer = setTimeout(() => show(current), ARRIVE_MS);
+    return () => clearTimeout(timer);
+  }, [current]);
 
   // As tall as the round on show: the first ones have many more matches.
   const fit = () => {
@@ -312,9 +353,7 @@ function BracketPages(props: PartProps) {
           >
             {round === last ? (
               <>
-                <span className="bracket-cup">
-                  <Trophy size={64} aria-hidden />
-                </span>
+                <Cup won={matches[0].winner !== null} size={64} />
                 <Label {...props} round={round} index={0} />
                 {matches[0].winner === null && !matches[0].code ? (
                   <span className="muted">{t`contro`}</span>
