@@ -19,6 +19,7 @@ import {
 import { Layers } from 'lucide-react';
 import { useEffect, useLayoutEffect, useRef, useState } from 'react';
 import { playSound, useOnIncrease } from '../../audio';
+import { Seats, useSeatsInBar } from '../../components/Seats';
 import { useTurnGap } from '../../components/cards/useTurnGap';
 import { useEndDetails } from '../../components/endDetails';
 import { TimerChip, useCountdown } from '../../components/TimerChip';
@@ -155,16 +156,31 @@ export function DominoTable({ view, name, canPlay: canMove, onMove, clock = 0 }:
   const others = view.players.map((_, k) => ((me ?? 0) + k) % view.players.length).filter((i) => i !== me);
   const sides = Array.from({ length: dominoSideCount(view) }, (_, i) => i);
   const target = dominoTarget(view.options);
+  // The points are in the bar of the room, when it has space for them.
+  const inBar = useSeatsInBar(view.players.length);
 
   return (
     <div className="domino">
+      <Seats
+        seats={view.players.map((id, i) => ({
+          id,
+          color: sideColor(dominoSide(view, i)),
+          active: i === turnSeat,
+          value: view.scores[dominoSide(view, i)],
+          valueLabel: t`Punti`,
+        }))}
+        name={(id) => name(view.players.indexOf(id))}
+        you={me === null ? null : view.players[me]}
+        onTable
+      />
       <div className="dm-scores" style={{ ['--sides' as string]: sides.length }}>
-        {sides.map((side) => (
-          <div key={side} className="dm-score" style={{ ['--side' as string]: sideColor(side) }}>
-            <span className="dm-score-name">{sideName(view, name, side)}</span>
-            <b>{view.scores[side]}</b>
-          </div>
-        ))}
+        {!inBar &&
+          sides.map((side) => (
+            <div key={side} className="dm-score" style={{ ['--side' as string]: sideColor(side) }}>
+              <span className="dm-score-name">{sideName(view, name, side)}</span>
+              <b>{view.scores[side]}</b>
+            </div>
+          ))}
         <span className="dm-round muted">
           {target === null ? t`Mano secca` : t`Mano ${ph({ round: view.round })} · si gioca a ${ph({ target })}`}
           {view.pairs && <> · {t`a coppie`}</>}
