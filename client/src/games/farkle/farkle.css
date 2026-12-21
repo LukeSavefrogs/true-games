@@ -1,5 +1,6 @@
 .fk-table,
-.fk-rules {
+.fk-rules,
+.game-bar {
   /* Watercolor rose, mint, lavender and gold, one per seat. */
   --fk-0: light-dark(#d0628f, #f4a6c9);
   --fk-1: light-dark(#2a9a8e, #8ee3d8);
@@ -16,65 +17,6 @@
   width: 100%;
 }
 
-.fk-players {
-  display: flex;
-  gap: 0.5rem;
-  flex-wrap: wrap;
-  justify-content: center;
-}
-.fk-player {
-  display: grid;
-  grid-template-columns: auto auto;
-  align-items: center;
-  gap: 0.1rem 0.6rem;
-  min-width: 8.5rem;
-  padding: 0.4rem 0.75rem;
-  border-radius: 14px;
-  background: var(--card);
-  border: 2px solid transparent;
-  color: var(--muted);
-}
-.fk-player.active {
-  border-color: var(--c);
-  color: var(--text);
-}
-.fk-name {
-  display: flex;
-  align-items: center;
-  gap: 0.35rem;
-  font-size: 0.9rem;
-}
-.fk-name::before {
-  content: "";
-  width: 0.7rem;
-  height: 0.7rem;
-  border-radius: 50%;
-  background: var(--c);
-}
-.fk-player b {
-  justify-self: end;
-  color: var(--text);
-  font-variant-numeric: tabular-nums;
-}
-.fk-bar {
-  grid-column: 1 / -1;
-  height: 6px;
-  border-radius: 3px;
-  background: var(--bg-2);
-  overflow: hidden;
-}
-.fk-bar span {
-  display: block;
-  height: 100%;
-  background: var(--c);
-  border-radius: inherit;
-  transition: width 0.5s ease;
-}
-.fk-tag {
-  grid-column: 1 / -1;
-  color: var(--gold);
-  font-weight: 700;
-}
 .fk-goal {
   text-align: center;
 }
@@ -334,8 +276,7 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .fk-slot,
-  .fk-bar span {
+  .fk-slot {
     transition: none;
   }
 }

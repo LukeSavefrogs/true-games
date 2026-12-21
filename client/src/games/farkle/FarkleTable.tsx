@@ -12,6 +12,7 @@ import {
 import { Dices, Flame, Landmark, PiggyBank, RotateCcw } from 'lucide-react';
 import { useEffect, useMemo, useState, type ReactNode } from 'react';
 import { playSound, useOnIncrease } from '../../audio';
+import { Seats } from '../../components/Seats';
 import { TimerChip, useCountdown } from '../../components/TimerChip';
 import { TurnBanner } from '../../components/TurnBanner';
 import { FarkleCombos, formatPoints } from './FarkleCombos';
@@ -47,7 +48,6 @@ export function FarkleTable({ view, name, you, tagYou = false, controls, onMove,
   const rolling = useRolling(view.rolls);
   const mine = current !== null && controls(current) && !rolling;
   const turnLeft = useCountdown(view.turnLeft, tick);
-  const label = (id: PlayerId) => (tagYou && id === you ? t`${ph({ name: name(id) })} (tu)` : name(id));
   const isYou = (seat: number) => view.players[seat] === you;
 
   // The dice chosen, by position: cleared at every roll and turn.
@@ -152,22 +152,19 @@ export function FarkleTable({ view, name, you, tagYou = false, controls, onMove,
 
   return (
     <div className="fk-table">
-      <div className="fk-players">
-        {view.players.map((id, i) => (
-          <div
-            key={id}
-            className={`fk-player ${i === view.turn && !over ? 'active' : ''}`}
-            style={{ ['--c' as string]: farkleColor(i) }}
-          >
-            <span className="fk-name">{label(id)}</span>
-            <b>{formatPoints(view.banked[i])}</b>
-            <span className="fk-bar" aria-hidden>
-              <span style={{ width: `${Math.min(100, (view.banked[i] / view.target) * 100)}%` }} />
-            </span>
-            {view.finalBy === i && <small className="fk-tag">{t`Traguardo!`}</small>}
-          </div>
-        ))}
-      </div>
+      <Seats
+        seats={view.players.map((id, i) => ({
+          id,
+          color: farkleColor(i),
+          active: i === view.turn && !over,
+          value: formatPoints(view.banked[i]),
+          valueLabel: t`Punti`,
+          tag: view.finalBy === i ? t`Traguardo!` : undefined,
+          progress: view.banked[i] / view.target,
+        }))}
+        name={name}
+        you={tagYou ? you : null}
+      />
       <p className="hint fk-goal">
         {view.entry
           ? t`Traguardo: ${ph({ target: formatPoints(view.target) })} punti · per entrare servono ${ph({ entry: formatPoints(view.entry) })} punti in un turno`
