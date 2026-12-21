@@ -1,0 +1,350 @@
+/*
+ * Tournament bracket. Every label sits in a slot as tall as the ones that lead
+ * to it, so it's halfway between them. The lines are the borders of ::before
+ * (into a slot) and ::after (out of it, up to the middle of its pair).
+ */
+.bracket-box {
+  container-type: inline-size;
+  width: 100%;
+  --gap: 1.2rem;
+  --wire: color-mix(in srgb, var(--muted) 40%, var(--line));
+}
+/* The spectator page is a flex column, where the card would shrink to its text. */
+.watch > .tournament-wide {
+  box-sizing: border-box;
+  width: 100%;
+}
+
+.bracket-label {
+  box-sizing: border-box;
+  display: flex;
+  align-items: center;
+  gap: 0.45em;
+  width: 100%;
+  height: var(--label);
+  padding: 0 0.7em 0 0.25em;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  background: var(--card);
+  text-align: left;
+}
+/* As tall as the label, whatever its size. */
+.bracket-label .avatar,
+.bracket-label .avatar-frame {
+  --avatar-size: calc(var(--label) - 0.55rem) !important;
+}
+.bracket-label .avatar svg {
+  width: 68%;
+  height: 68%;
+}
+.bracket-name {
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.bracket-label > svg {
+  flex: none;
+  color: var(--ok);
+}
+.bracket-label.won {
+  background: color-mix(in srgb, var(--ok) 15%, var(--card));
+  font-weight: 700;
+}
+.bracket-label.live {
+  border: 2px solid var(--ok);
+  font-weight: 700;
+}
+.bracket-label.me {
+  border: 2px solid var(--accent);
+  background: color-mix(in srgb, var(--lavender) 28%, var(--card));
+}
+.bracket-label.me .bracket-name,
+.bracket-finalist.me .bracket-name {
+  color: var(--accent);
+}
+.bracket-label.lost,
+.bracket-finalist.lost {
+  color: var(--muted);
+}
+.bracket-label.lost :is(.avatar, .avatar-frame),
+.bracket-finalist.lost :is(.avatar, .avatar-frame) {
+  opacity: 0.45;
+}
+.bracket-label.unknown {
+  padding-left: 0.9em;
+  border-style: dashed;
+  color: var(--muted);
+}
+
+.bracket-slot {
+  position: relative;
+  display: flex;
+  align-items: center;
+  min-width: 0;
+}
+.bracket-slot::before,
+.bracket-slot::after {
+  position: absolute;
+  width: calc(var(--gap) / 2);
+  border: 0 solid var(--wire);
+}
+.bracket-slot.has-in::before {
+  content: "";
+  right: 100%;
+  top: calc(50% - 1px);
+  border-top-width: 2px;
+}
+.bracket-slot:not(.next)::after {
+  content: "";
+  left: 100%;
+  border-right-width: 2px;
+}
+.bracket-slot.upper::after {
+  top: calc(50% - 1px);
+  bottom: -1px;
+  border-top-width: 2px;
+}
+.bracket-slot.lower::after {
+  top: -1px;
+  bottom: calc(50% - 1px);
+  border-bottom-width: 2px;
+}
+.bracket-slot.reached::before,
+.bracket-slot.through::after {
+  z-index: 1;
+  border-color: var(--accent);
+}
+
+/* Between the two players: half over the upper slot, half over the lower one. */
+.bracket-note {
+  position: absolute;
+  z-index: 2;
+  top: 100%;
+  left: 50%;
+  translate: -50% -50%;
+  padding: 0.05rem 0.5rem;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  background: var(--card);
+  color: var(--muted);
+  font-size: 0.68rem;
+  line-height: 1.3;
+  white-space: nowrap;
+}
+.bracket-note.live {
+  border-color: var(--ok);
+  background: var(--ok);
+  color: light-dark(#fff, #1c1929);
+  font-weight: 700;
+}
+.bracket-cup {
+  display: grid;
+  place-items: center;
+  width: 6.6rem;
+  height: 6.6rem;
+  border: 3px solid var(--gold);
+  border-radius: 50%;
+  background: color-mix(in srgb, var(--gold) 14%, var(--card));
+  color: var(--gold);
+}
+
+/* One round at a time. */
+.bracket-pages .segmented {
+  flex-wrap: nowrap;
+  gap: 0.2rem;
+  margin-bottom: 0.6rem;
+}
+.bracket-pages .segmented button {
+  flex: 1;
+  justify-content: center;
+  min-width: 0;
+  padding-inline: 0.2rem;
+  font-size: 0.82rem;
+}
+.bracket-scroller {
+  display: flex;
+  align-items: flex-start;
+  overflow: auto hidden;
+  scroll-snap-type: x mandatory;
+  scrollbar-width: none;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .bracket-scroller {
+    scroll-behavior: smooth;
+  }
+}
+.bracket-page {
+  --label: 2.1rem;
+  box-sizing: border-box;
+  flex: 0 0 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.35rem;
+  padding: 0.3rem 0 0.3rem 0.7rem;
+  overflow: hidden;
+  scroll-snap-align: start;
+  scroll-snap-stop: always;
+}
+/* The fewer the players left, the bigger. */
+.bracket-page.left-2 {
+  --label: 2.9rem;
+  gap: 1rem;
+  font-size: 1.1rem;
+}
+.bracket-page.left-1 {
+  --label: 3.4rem;
+  gap: 2.2rem;
+  font-size: 1.25rem;
+}
+.bracket-page.left-0 {
+  --label: 3.8rem;
+  gap: 1rem;
+  padding: 1rem;
+  font-size: 1.35rem;
+}
+.bracket-page.left-0 .bracket-label {
+  max-width: 20rem;
+}
+.bracket-page.left-0 .bracket-note {
+  position: static;
+  translate: none;
+  font-size: 0.85rem;
+}
+.bracket-pair {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 5rem;
+  grid-template-rows: repeat(2, calc(var(--label) + 0.7rem));
+  column-gap: var(--gap);
+  width: 100%;
+}
+.bracket-slot.next {
+  grid-column: 2;
+  grid-row: 1 / span 2;
+}
+/* Cut by the edge of the page, like the rest of the round it belongs to. */
+.bracket-slot.next .bracket-label {
+  flex: none;
+  width: 14rem;
+}
+
+/* The whole bracket, where there is room for it. */
+.bracket {
+  --label: 2.3rem;
+  display: none;
+  grid-template-columns: repeat(var(--sides), minmax(0, 1fr)) minmax(8.6rem, 1.25fr) repeat(
+      var(--sides),
+      minmax(0, 1fr)
+    );
+  grid-template-rows: auto repeat(var(--rows), minmax(3.6rem, 1fr));
+  column-gap: var(--gap);
+  font-size: 0.92rem;
+}
+.rounds-3 .bracket {
+  --label: 2.6rem;
+  grid-template-rows: auto repeat(var(--rows), minmax(5.4rem, 1fr));
+}
+.bracket-round {
+  display: contents;
+}
+.bracket-title {
+  grid-row: 1;
+  margin: 0 0 0.4rem;
+  color: var(--muted);
+  font-size: 0.85rem;
+  font-weight: 700;
+  text-align: center;
+}
+.bracket-slot.right.has-in::before {
+  right: auto;
+  left: 100%;
+}
+.bracket-slot.right::after {
+  left: auto;
+  right: 100%;
+  border-right-width: 0;
+  border-left-width: 2px;
+}
+.bracket-final {
+  position: relative;
+  grid-row: 2 / span var(--rows);
+  display: flex;
+  align-items: center;
+}
+.bracket-final .bracket-cup {
+  position: absolute;
+  bottom: calc(50% + 3rem);
+  left: 50%;
+  translate: -50%;
+}
+.bracket-final .bracket-note {
+  top: calc(50% + 4.2rem);
+}
+.bracket-finalist {
+  position: relative;
+  flex: 1;
+  display: grid;
+  justify-items: center;
+  min-width: 0;
+}
+/* From the semi-finals to the picture, which covers its end. */
+.bracket-finalist::before {
+  content: "";
+  position: absolute;
+  top: calc(50% - 1px);
+  left: calc(var(--gap) / -2);
+  right: 50%;
+  border-top: 2px solid var(--wire);
+}
+.bracket-finalist:last-of-type::before {
+  left: 50%;
+  right: calc(var(--gap) / -2);
+}
+.bracket-finalist.reached::before {
+  border-color: var(--accent);
+}
+.bracket-face {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: 60px;
+  height: 60px;
+  border-radius: 50%;
+  background: var(--card);
+  outline: 2px dashed var(--line);
+  color: var(--muted);
+  font-size: 1.4rem;
+}
+.bracket-finalist.reached .bracket-face {
+  outline: 3px solid var(--accent);
+}
+.bracket-finalist.lost .bracket-face {
+  outline: 2px solid var(--line);
+}
+.bracket-finalist.won .bracket-face {
+  outline: 4px solid var(--gold);
+}
+.bracket-finalist .bracket-name {
+  position: absolute;
+  top: calc(100% + 0.4rem);
+  max-width: 100%;
+  font-weight: 700;
+}
+@container (min-width: 640px) {
+  .rounds-3 .bracket {
+    display: grid;
+  }
+  .rounds-3 .bracket-pages {
+    display: none;
+  }
+}
+@container (min-width: 860px) {
+  .rounds-4 .bracket {
+    display: grid;
+  }
+  .rounds-4 .bracket-pages {
+    display: none;
+  }
+}

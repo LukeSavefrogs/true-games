@@ -3603,7 +3603,7 @@ msgstr "Completata"
 
 #: src/components/Missions.tsx
 #: src/marathon/MarathonParts.tsx
-#: src/tournament/TournamentParts.tsx
+#: src/tournament/Bracket.tsx
 msgid "In corso"
 msgstr "In corso"
 
@@ -10400,12 +10400,13 @@ msgid "{0, plural, other {Vince chi arriva per primo a # round}}"
 msgstr "{0, plural, other {Vince chi arriva per primo a # round}}"
 
 #: src/games/rps/RpsTable.tsx
-msgid "Ultimo round:"
-msgstr "Ultimo round:"
-
-#: src/games/rps/RpsTable.tsx
+#: src/tournament/Bracket.tsx
 msgid "contro"
 msgstr "contro"
+
+#: src/games/rps/RpsTable.tsx
+msgid "Ultimo round:"
+msgstr "Ultimo round:"
 
 #: src/games/rps/RpsTable.tsx
 msgid "Hai giocato {sign} nel round prima"
@@ -12963,6 +12964,41 @@ msgstr "Giochi da fare insieme, online o sullo stesso dispositivo."
 msgid "Sfoglia i nostri giochi"
 msgstr "Sfoglia i nostri giochi"
 
+#: src/tournament/Bracket.tsx
+#: src/tournament/TournamentParts.tsx
+msgid "Finale"
+msgstr "Finale"
+
+#: src/tournament/Bracket.tsx
+#: src/tournament/TournamentParts.tsx
+msgid "Semifinali"
+msgstr "Semifinali"
+
+#: src/tournament/Bracket.tsx
+msgid "Quarti"
+msgstr "Quarti"
+
+#: src/tournament/Bracket.tsx
+msgid "Ottavi"
+msgstr "Ottavi"
+
+#: src/tournament/Bracket.tsx
+msgid "Avversario assente"
+msgstr "Avversario assente"
+
+#. placeholder {0}: match.draws
+#: src/tournament/Bracket.tsx
+msgid "{0, plural, one {# pareggio: si rigioca} other {# pareggi: si rigioca}}"
+msgstr "{0, plural, one {# pareggio: si rigioca} other {# pareggi: si rigioca}}"
+
+#: src/tournament/Bracket.tsx
+msgid "Da decidere"
+msgstr "Da decidere"
+
+#: src/tournament/Bracket.tsx
+msgid "Passa il turno"
+msgstr "Passa il turno"
+
 #: src/tournament/TournamentPage.tsx
 msgid "Sfide uno contro uno a eliminazione diretta, online: chi perde esce, chi vince va avanti fino alla finale."
 msgstr "Sfide uno contro uno a eliminazione diretta, online: chi perde esce, chi vince va avanti fino alla finale."
@@ -12989,37 +13025,12 @@ msgid "Prima scegli il gioco."
 msgstr "Prima scegli il gioco."
 
 #: src/tournament/TournamentParts.tsx
-msgid "Finale"
-msgstr "Finale"
-
-#: src/tournament/TournamentParts.tsx
-msgid "Semifinali"
-msgstr "Semifinali"
-
-#: src/tournament/TournamentParts.tsx
 msgid "Quarti di finale"
 msgstr "Quarti di finale"
 
 #: src/tournament/TournamentParts.tsx
 msgid "Ottavi di finale"
 msgstr "Ottavi di finale"
-
-#: src/tournament/TournamentParts.tsx
-msgid "Da decidere"
-msgstr "Da decidere"
-
-#: src/tournament/TournamentParts.tsx
-msgid "Passa il turno"
-msgstr "Passa il turno"
-
-#: src/tournament/TournamentParts.tsx
-msgid "Avversario assente"
-msgstr "Avversario assente"
-
-#. placeholder {0}: m.draws
-#: src/tournament/TournamentParts.tsx
-msgid "{0, plural, one {# pareggio: si rigioca} other {# pareggi: si rigioca}}"
-msgstr "{0, plural, one {# pareggio: si rigioca} other {# pareggi: si rigioca}}"
 
 #: src/tournament/TournamentRoom.tsx
 msgid "Torneo da {size} giocatori"

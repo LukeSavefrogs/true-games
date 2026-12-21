@@ -14,7 +14,8 @@ import { Link } from 'react-router';
 import { EndScreen } from '../components/EndScreen';
 import { findOnlineGame } from '../games';
 import { tr } from '../i18n';
-import { GamePicker, roundName, TournamentBracket } from './TournamentParts';
+import { TournamentBracket } from './Bracket';
+import { GamePicker, roundName } from './TournamentParts';
 
 type Hub = RoomView & { tournament: TournamentView };
 
