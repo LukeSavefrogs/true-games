@@ -66,10 +66,6 @@ const MAX_THIN = 6;
 /** In the row at the top, the names of two players fit; the others go in a grid below it. */
 const MAX_ROW = 2;
 
-interface Game {
-  count: number;
-  onTable: boolean;
-}
 interface Bar {
   room: RoomView;
   me: PlayerId;
@@ -78,9 +74,9 @@ interface Bar {
   /** The list of the players is open. */
   open: boolean;
   setOpen: (open: boolean) => void;
-  /** What the game on screen shows, if it lists its players. */
-  game: Game | null;
-  setGame: (game: Game | null) => void;
+  /** How many players the game on screen lists: null if it doesn't. */
+  count: number | null;
+  setCount: (count: number | null) => void;
   /** Where the seats go: always in sight, and inside the list. */
   chips: HTMLElement | null;
   setChips: (el: HTMLElement | null) => void;
@@ -103,12 +99,12 @@ export function SeatsProvider({
 }) {
   const shape = useSyncExternalStore(onShape, shapeNow);
   const [open, setOpen] = useState(false);
-  const [game, setGame] = useState<Game | null>(null);
+  const [count, setCount] = useState<number | null>(null);
   const [chips, setChips] = useState<HTMLElement | null>(null);
   const [list, setList] = useState<HTMLElement | null>(null);
   const bar = useMemo(
-    () => ({ room, me, reactions, shape, open, setOpen, game, setGame, chips, setChips, list, setList }),
-    [room, me, reactions, shape, open, game, chips, list],
+    () => ({ room, me, reactions, shape, open, setOpen, count, setCount, chips, setChips, list, setList }),
+    [room, me, reactions, shape, open, count, chips, list],
   );
   return <BarContext value={bar}>{children}</BarContext>;
 }
@@ -118,17 +114,9 @@ export function useSeatsBar() {
   return useContext(BarContext)!;
 }
 
-/** What the closed bar shows of the players: with their figures, only who they are, or nothing. */
-export function closedSeats({ game, shape }: Pick<Bar, 'game' | 'shape'>): 'full' | 'plain' | 'none' {
-  if (!game || shape === 'wide' || game.count > MAX_THIN) return 'none';
-  if (shape === 'thin' || game.count <= MAX_ROW) return 'full';
-  return game.onTable ? 'plain' : 'none';
-}
-
-/** Whether the figures of `count` players are in the bar of the room: if not, the table shows them. */
-export function useSeatsInBar(count: number) {
-  const bar = useContext(BarContext);
-  return !!bar && (bar.shape === 'wide' || (bar.shape === 'thin' ? count <= MAX_THIN : count <= MAX_ROW));
+/** Whether the closed bar has room for the players of the game (when wide, its list is always open instead). */
+export function seatsClosed(count: number, shape: BarShape) {
+  return shape === 'thin' ? count <= MAX_THIN : shape === 'row' && count <= MAX_ROW;
 }
 
 interface Props {
@@ -149,16 +137,16 @@ interface Props {
  */
 export function Seats({ seats, name, you, onTable = false, onSelect }: Props) {
   const bar = useContext(BarContext);
-  const setGame = bar?.setGame;
+  const setCount = bar?.setCount;
   const count = seats.length;
   useLayoutEffect(() => {
-    if (!setGame) return;
-    setGame({ count, onTable });
-    return () => setGame(null);
-  }, [setGame, count, onTable]);
-  const inBar = useSeatsInBar(count);
+    if (!setCount) return;
+    setCount(count);
+    return () => setCount(null);
+  }, [setCount, count]);
+  const closed = !!bar && seatsClosed(count, bar.shape);
 
-  const draw = (look: 'cell' | 'chip' | 'plain' | 'row') =>
+  const draw = (look: 'cell' | 'chip' | 'row') =>
     seats.map((s, i) => (
       <SeatView
         key={s.id}
@@ -179,17 +167,16 @@ export function Seats({ seats, name, you, onTable = false, onSelect }: Props) {
         }
       />
     ));
-  const grid = !inBar && !onTable && (
+  const grid = !closed && bar?.shape !== 'wide' && !onTable && (
     <div className="seats" data-count={count} role="group" aria-label={t`Giocatori`}>
       {draw('cell')}
     </div>
   );
   if (!bar) return grid;
-  const closed = closedSeats({ game: { count, onTable }, shape: bar.shape });
   return (
     <>
       {grid}
-      {closed !== 'none' && bar.chips && createPortal(draw(closed === 'full' ? 'chip' : 'plain'), bar.chips)}
+      {closed && bar.chips && createPortal(draw('chip'), bar.chips)}
       {(bar.shape === 'wide' || bar.open) && bar.list && createPortal(draw('row'), bar.list)}
     </>
   );
@@ -206,7 +193,7 @@ function SeatView({
 }: {
   seat: PlayerSeat;
   index: number;
-  look: 'cell' | 'chip' | 'plain' | 'row';
+  look: 'cell' | 'chip' | 'row';
   name: string;
   you: boolean;
   bar: Bar | null;
@@ -228,13 +215,9 @@ function SeatView({
   ]
     .filter(Boolean)
     .join(' ');
-  // The mark of the game says more than an initial; with the names there is room for both.
-  const face = bar && (look === 'row' || look === 'plain' || !seat.icon);
   const content = (
     <>
-      <span className="seat-mark" aria-hidden>
-        {face ? <Avatar id={player?.avatar} name={name} size={24} frame={player?.frame} /> : (seat.icon ?? <i />)}
-      </span>
+      <SeatMark id={seat.id} name={name} icon={seat.icon} />
       <span className="seat-name">
         {name}
         {you && name !== t`Tu` && <small> {t`(tu)`}</small>}
@@ -243,7 +226,6 @@ function SeatView({
         <>
           <PlayerTitle id={player?.title} />
           {seat.id === bar?.room.hostId && <Crown size={14} className="crown" aria-label={t`Host`} />}
-          {seat.icon}
         </>
       )}
       {gone ? (
@@ -251,13 +233,13 @@ function SeatView({
       ) : (
         offline && <WifiOff size={14} aria-label={t`Scollegato`} />
       )}
-      {look !== 'plain' && seat.tag && <span className="seat-tag">{seat.tag}</span>}
-      {look !== 'plain' && seat.value !== undefined && seat.value !== null && (
+      {seat.tag && <span className="seat-tag">{seat.tag}</span>}
+      {seat.value !== undefined && seat.value !== null && (
         <b className="seat-value" title={seat.valueLabel}>
           {seat.value}
         </b>
       )}
-      {look !== 'plain' && seat.progress !== undefined && (
+      {seat.progress !== undefined && (
         <span className="seat-progress" aria-hidden>
           <span style={{ width: `${Math.min(100, seat.progress * 100)}%` }} />
         </span>
@@ -277,8 +259,29 @@ function SeatView({
     </button>
   ) : (
     // React sends the taps on a portal to its parent here, not to the button of the bar around it.
-    <span {...props} onClick={look === 'chip' || look === 'plain' ? () => bar?.setOpen(!bar.open) : undefined}>
+    <span {...props} onClick={look === 'chip' ? () => bar?.setOpen(!bar.open) : undefined}>
       {content}
+    </span>
+  );
+}
+
+/** The face of a player, the same in every game: their color, with their mark in the corner. */
+function SeatMark({ id, name, icon, size = 24 }: { id: PlayerId; name: string; icon?: ReactNode; size?: number }) {
+  const player = useContext(BarContext)?.room.players.find((p) => p.id === id);
+  return (
+    <span className="seat-mark" aria-hidden>
+      <Avatar id={player?.avatar} name={name} size={size} frame={player?.frame} />
+      {icon && <span className="seat-badge">{icon}</span>}
+    </span>
+  );
+}
+
+/** Who a place on the table belongs to (a hand, a pile): the same face as in the list of the players. */
+export function SeatLabel({ id, name, color }: { id: PlayerId; name: string; color: string }) {
+  return (
+    <span className="seat-label" style={{ '--seat': color } as CSSProperties}>
+      <SeatMark id={id} name={name} size={18} />
+      <span className="seat-name">{name}</span>
     </span>
   );
 }

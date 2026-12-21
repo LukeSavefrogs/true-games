@@ -6,7 +6,7 @@ import { MuteButton } from './AudioSettings';
 import { Avatar } from './Avatar';
 import { ReactionContent } from './Reactions';
 import { RoomPlayers, RoomSpectators } from './RoomPlayers';
-import { closedSeats, useSeatsBar } from './Seats';
+import { seatsClosed, useSeatsBar } from './Seats';
 import { useDismiss } from './useDismiss';
 import './gameBar.css';
 
@@ -31,7 +31,7 @@ interface Props {
  */
 export function GameBar({ title, onExit, links, children }: Props) {
   const bar = useSeatsBar();
-  const { room, me, reactions, open, setOpen, game } = bar;
+  const { room, me, reactions, open, setOpen, count } = bar;
   const players = useRef<HTMLDivElement>(null);
   const listId = useId();
   useDismiss(
@@ -48,18 +48,15 @@ export function GameBar({ title, onExit, links, children }: Props) {
     .sort((a, b) => reactions[b.id].key - reactions[a.id].key)
     .at(0);
 
-  const closed = closedSeats(bar);
+  const closed = count !== null && seatsClosed(count, bar.shape);
   // The grid under the bar already shows who plays: here only the way to the rest.
-  const below = bar.shape === 'row' && !!game && !game.onTable && closed === 'none' && game.count <= 6;
+  const below = bar.shape === 'row' && count !== null && !closed && count <= 6;
   return (
     <aside className="game-bar" aria-label={title}>
       <button type="button" className="bar-btn bar-exit" onClick={onExit} aria-label={t`Esci`} title={t`Esci`}>
         <ArrowLeft size={18} />
       </button>
-      <div
-        className={below || (bar.shape === 'row' && closed === 'full') ? 'bar-players fill' : 'bar-players'}
-        ref={players}
-      >
+      <div className={below || (bar.shape === 'row' && closed) ? 'bar-players fill' : 'bar-players'} ref={players}>
         <button
           type="button"
           className="bar-avatars"
@@ -71,9 +68,9 @@ export function GameBar({ title, onExit, links, children }: Props) {
           <span className="sr-only">{t`Giocatori`}</span>
           {below ? (
             <span className="bar-title">{title}</span>
-          ) : closed !== 'none' ? (
+          ) : closed ? (
             // Its own key: Seats fills it, so React must not turn it into the title.
-            <span key="chips" className={`bar-chips ${closed}`} ref={bar.setChips} />
+            <span key="chips" className="bar-chips" ref={bar.setChips} />
           ) : (
             <>
               {shown.map((p) => (
@@ -87,7 +84,7 @@ export function GameBar({ title, onExit, links, children }: Props) {
           <ChevronDown size={14} className="bar-chevron" />
         </button>
         <div id={listId} className={open ? 'bar-list open' : 'bar-list'}>
-          {game ? (
+          {count !== null ? (
             <div key="seats" className="bar-seats" ref={bar.setList} />
           ) : (
             <RoomPlayers room={room} me={me} reactions={reactions} />
@@ -103,7 +100,7 @@ export function GameBar({ title, onExit, links, children }: Props) {
           </div>
         </div>
       </div>
-      {!below && !(bar.shape === 'row' && closed === 'full') && <span className="bar-title">{title}</span>}
+      {!below && !(bar.shape === 'row' && closed) && <span className="bar-title">{title}</span>}
       {last && (
         <span key={reactions[last.id].key} className="bar-said" role="status">
           <b>{last.name}</b> <ReactionContent reaction={reactions[last.id].reaction} />

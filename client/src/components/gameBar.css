@@ -111,14 +111,9 @@
 /* The players of the game (Seats). */
 .bar-chips {
   display: flex;
+  flex: 1;
   gap: 0.3rem;
   min-width: 0;
-}
-.bar-chips.full {
-  flex: 1;
-}
-.bar-chips.plain {
-  gap: 0;
 }
 .bar-players.fill {
   flex: 1;
@@ -140,22 +135,23 @@
 }
 /* Initials would all look alike: a color for each seat (a chosen picture keeps its own). */
 .game-bar :is(.bar-avatar, .players li) {
-  --seat: #e8a0b8;
+  --seat: var(--x);
 }
 .game-bar :is(.bar-avatar, .players li):nth-child(5n + 2) {
-  --seat: #8fd0c6;
+  --seat: var(--o);
 }
 .game-bar :is(.bar-avatar, .players li):nth-child(5n + 3) {
-  --seat: #b9a2ea;
+  --seat: var(--ok);
 }
 .game-bar :is(.bar-avatar, .players li):nth-child(5n + 4) {
-  --seat: #f0c36a;
+  --seat: var(--gold);
 }
 .game-bar :is(.bar-avatar, .players li):nth-child(5n + 5) {
-  --seat: #9cc4f0;
+  --seat: var(--accent);
 }
-.game-bar .avatar {
+.game-bar :is(.bar-avatar, .players) .avatar {
   background: var(--seat);
+  color: var(--on-accent);
 }
 
 /*

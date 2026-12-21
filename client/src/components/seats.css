@@ -35,21 +35,47 @@
   opacity: 0.4;
 }
 .seat-mark {
+  position: relative;
   display: grid;
   place-items: center;
   flex: none;
-}
-.seat-mark > i {
-  width: 0.7em;
-  height: 0.7em;
-  border-radius: 50%;
-  background: var(--seat);
 }
 /* An initial takes the color of the player; a chosen picture keeps its own, with a ring. */
 .seat-mark .avatar {
   background: var(--seat);
   color: var(--on-accent);
   box-shadow: 0 0 0 2px var(--seat);
+}
+/* Dark initials on light colors (e.g. the white pieces). */
+@supports (color: oklch(from red l c h)) {
+  .seat-mark .avatar {
+    color: oklch(from var(--seat) clamp(0.25, (0.72 - l) * 1000, 1) 0 0);
+  }
+}
+/* The mark of the player in the game: X, a disc, a pawn… */
+.seat-badge {
+  position: absolute;
+  right: -5px;
+  bottom: -5px;
+  display: grid;
+  place-items: center;
+  width: 15px;
+  height: 15px;
+  border-radius: 50%;
+  background: var(--card);
+  box-shadow: 0 0 0 1px var(--line);
+}
+.seat-badge > * {
+  width: 11px !important;
+  height: 11px !important;
+  margin: 0;
+}
+.seat-label {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4em;
+  min-width: 0;
+  max-width: 100%;
 }
 .seat-name {
   min-width: 0;
@@ -67,6 +93,9 @@
   margin-left: auto;
   font-variant-numeric: tabular-nums;
   white-space: nowrap;
+}
+.seat-value .with-icon {
+  gap: 0.1em;
 }
 .seat.alert .seat-value {
   padding: 0 0.4em;
@@ -113,10 +142,36 @@
   height: 0.9em;
 }
 
-.seat.cell {
-  padding: 0.3em 0.7em;
-  border-radius: 1.2em;
-  font-size: 0.9em;
+.seat:is(.cell, .chip) {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  align-content: center;
+  gap: 0 0.5em;
+  height: 2.9em;
+  padding: 0 0.25em 0 0.4em;
+  border-radius: 0.9em;
+  font-size: 0.85em;
+  line-height: 1.2;
+}
+/* The name over the figure, beside the face; a lone name sits in the middle. */
+.seat:is(.cell, .chip) > * {
+  grid-column: 2;
+  margin: 0;
+}
+.seat:is(.cell, .chip) > .seat-mark {
+  grid-area: 1 / 1 / span 2;
+}
+.seat:is(.cell, .chip) > .seat-value {
+  justify-self: start;
+}
+.seat:is(.cell, .chip) > .seat-name:last-child {
+  grid-row: span 2;
+  align-self: center;
+}
+/* What is beside the name and the figure, at the end of their line. */
+.seat.cell > :is(.seat-tag, .lucide) {
+  grid-area: 1 / 2;
+  justify-self: end;
 }
 /* On a phone the cells line up, so a name is always found in the same place. */
 @media (max-width: 559px) {
@@ -127,93 +182,43 @@
   .seats:is([data-count="2"], [data-count="4"]) {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
-  .seat.cell {
-    padding: 0.25em 0.5em 0.25em 0.3em;
-  }
-  /* Three to a row are narrow: the name keeps its line, the figure goes below. */
-  .seats:not([data-count="2"], [data-count="4"]) .seat.cell {
-    font-size: 0.8em;
-    line-height: 1.2;
-  }
-}
-/* The name over the figure, beside the avatar. */
-@media (max-width: 559px) {
-  .seats:not([data-count="2"], [data-count="4"]) .seat.cell,
-  .seat.chip {
-    display: grid;
-    grid-template-columns: auto minmax(0, 1fr);
-    column-gap: 0.4em;
-    align-content: center;
-  }
-  .seats:not([data-count="2"], [data-count="4"]) .seat.cell > *,
-  .seat.chip > * {
-    grid-column: 2;
-    margin: 0;
-  }
-  .seats:not([data-count="2"], [data-count="4"]) .seat.cell > .seat-mark,
-  .seat.chip > .seat-mark {
-    grid-area: 1 / 1 / span 2;
-    align-self: center;
-  }
-  .seat:is(.cell, .chip) .seat-value {
-    justify-self: start;
-  }
-  /* A lone name sits in the middle. */
-  .seat:is(.cell, .chip) > .seat-name:last-child {
-    grid-row: span 2;
-    align-self: center;
-  }
 }
 
-/* Two players in the row at the top: the names too. */
+/* Two players in the row at the top. */
 .seat.chip {
   flex: 1 1 0;
-  height: 2.5rem;
-  padding: 0 0.3rem;
-  border-radius: 12px;
+  height: 2.6rem;
   font-size: 0.8rem;
-  line-height: 1.15;
 }
-.seat:is(.chip, .plain) :is(.seat-name small, .seat-tag) {
+.seat.chip :is(.seat-name small, .seat-tag),
+.seat.chip > .lucide {
   display: none;
-}
-.seat.plain {
-  padding: 1px;
-  border-radius: 50%;
-}
-.seat.plain + .seat.plain {
-  margin-left: -0.45rem;
-}
-.seat.plain.active {
-  z-index: 1;
-}
-.seat.plain > :not(.seat-mark) {
-  display: none;
-}
-.seat:is(.chip, .plain) .seat-mark .avatar-frame {
-  --glow: transparent;
 }
 /* The thin column has no room beside the avatars: the figure goes below. */
 @media (min-width: 560px) and (orientation: landscape) and (max-width: 1099px) {
   .seat.chip {
     flex: none;
+    display: flex;
     flex-direction: column;
     justify-content: center;
-    gap: 0;
+    gap: 5px;
     width: 2.6rem;
     height: auto;
-    padding: 3px 0;
+    padding: 5px 0 1px;
+    border-width: 0;
     font-size: 0.72rem;
-    line-height: 1.2;
   }
-  .seat.chip > :is(.seat-name, .lucide) {
+  .seat.chip > .seat-name {
     display: none;
-  }
-  .seat.chip .seat-value {
-    margin: 0;
   }
   .seat.chip .timer-chip .lucide {
     display: none;
+  }
+  /* No room for a frame around it all: the turn is a ring around the face. */
+  .seat.chip.active .avatar {
+    box-shadow:
+      0 0 0 2px var(--card),
+      0 0 0 5px var(--seat);
   }
 }
 /* A phone on its side is low: the figure goes over the foot of the avatar. */
