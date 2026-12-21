@@ -8,13 +8,13 @@ import {
   type RoomView,
   type TournamentView,
 } from '@veroplay/shared';
-import { Network, Play, RefreshCw, RotateCcw, Trophy } from 'lucide-react';
+import { Eye, Network, Play, RefreshCw, RotateCcw, Trophy } from 'lucide-react';
 import { useEffect, useState, type ReactNode } from 'react';
 import { Link } from 'react-router';
 import { EndScreen } from '../components/EndScreen';
 import { findOnlineGame } from '../games';
 import { tr } from '../i18n';
-import { TournamentBracket } from './Bracket';
+import { TournamentBracket, watchable } from './Bracket';
 import { celebrate } from './confetti';
 import { GamePicker, roundName } from './TournamentParts';
 
@@ -114,7 +114,7 @@ export function TournamentBoard({ room, me }: { room: Hub; me: PlayerId | null }
   } else if (me && eliminated(bracket).includes(me)) {
     status = t`Sei fuori dal torneo: puoi seguire il tabellone da qui.`;
   } else if (me && entrants.some((p) => p.id === me)) {
-    status = t`In attesa della prossima sfida: resta qui, si apre da sola.`;
+    status = t`In attesa della prossima sfida: si apre da sola.`;
   }
   return (
     <div className="card stack center tournament-wide">
@@ -125,7 +125,12 @@ export function TournamentBoard({ room, me }: { room: Hub; me: PlayerId | null }
         ) : (
           <p className="hint">{t`Niente bonus: le partite sono state troppo brevi (in media meno di un minuto).`}</p>
         ))}
-      <TournamentBracket tournament={tournament} me={me} />
+      {bracket.flat().some((m) => watchable(m, me)) && (
+        <p className="hint with-icon">
+          <Eye size={16} /> {t`Tocca una partita in corso per guardarla.`}
+        </p>
+      )}
+      <TournamentBracket tournament={tournament} me={me} back={`/${me ? 'room' : 'watch'}/${room.code}`} />
     </div>
   );
 }

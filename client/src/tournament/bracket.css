@@ -133,6 +133,18 @@
   line-height: 1.3;
   white-space: nowrap;
 }
+.bracket-note svg {
+  vertical-align: -0.15em;
+}
+a:is(.bracket-note, .bracket-label) {
+  text-decoration: none;
+}
+a.bracket-label {
+  color: inherit;
+}
+a.bracket-label:hover {
+  background: color-mix(in srgb, var(--ok) 14%, var(--card));
+}
 .bracket-note.live {
   border-color: var(--ok);
   background: var(--ok);

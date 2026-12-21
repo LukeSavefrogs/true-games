@@ -1,8 +1,8 @@
 import { t, plural, ph } from '@lingui/core/macro';
 import { hasWinner } from '@veroplay/shared';
-import { Crown, Eye, Maximize, Minimize, PartyPopper } from 'lucide-react';
+import { ArrowLeft, Crown, Eye, Maximize, Minimize, PartyPopper } from 'lucide-react';
 import { useEffect, useState, type FormEvent, type ReactNode } from 'react';
-import { Link, useNavigate, useParams } from 'react-router';
+import { Link, useLocation, useNavigate, useParams } from 'react-router';
 import { Avatar } from '../components/Avatar';
 import { PlayerTitle } from '../components/PlayerTitle';
 import { ReactionBubble } from '../components/Reactions';
@@ -10,10 +10,14 @@ import { JoinQr } from '../components/JoinQr';
 import { findOnlineGame } from '../games';
 import { listNames, tr } from '../i18n';
 import { MarathonBanner } from '../marathon/MarathonRoom';
-import { TournamentBoard } from '../tournament/TournamentRoom';
+import { socket } from '../net/socket';
+import { MatchBanner, TournamentBoard } from '../tournament/TournamentRoom';
 import type { ShownReactions } from '../net/useReactions';
 import { useSpectate } from '../net/useSpectate';
 import './watch.css';
+
+/** How long the result of a tournament match stays before going back to the bracket. */
+const RESULT_MS = 6_000;
 
 /** Spectator screen: put it on a TV or monitor for everyone to watch. */
 export function WatchPage() {
@@ -21,23 +25,55 @@ export function WatchPage() {
   const upper = code.toUpperCase();
   const { room, error, closed, connected, reactions } = useSpectate(upper);
   useWakeLock();
+  const navigate = useNavigate();
+  // Opened from a tournament's bracket: the page to go back to.
+  const from: string | undefined = useLocation().state?.back;
+  const match = room?.match;
+  const back = from ?? (match && `/watch/${match.tournament}`);
+  // Once the match is decided, on to the bracket: after a look at the result, or at once if everyone left.
+  const over = !!match?.winner;
+  useEffect(() => {
+    if (!back || (!over && !closed)) return;
+    const timer = setTimeout(() => navigate(back, { replace: true }), closed ? 0 : RESULT_MS);
+    return () => clearTimeout(timer);
+  }, [over, closed, back, navigate]);
+  // Who follows a match while waiting for their own is called to it. Only if
+  // they came from the bracket: a TV showing the match stays on it.
+  useEffect(() => {
+    if (!from?.startsWith('/room/')) return;
+    const onMatch = (p: { code: string }) => navigate(`/room/${p.code}`, { replace: true });
+    socket.on('tournament:match', onMatch);
+    return () => {
+      socket.off('tournament:match', onMatch);
+    };
+  }, [from, navigate]);
 
   const joinUrl = `${location.origin}/room/${upper}`;
   const game = room && findOnlineGame(room.gameId);
   // Seats of the computer (e.g. Burraco in pairs) aren't players of the room.
   const name = (id: string) =>
-    room?.players.find((p) => p.id === id)?.name ?? (/^cpu\d+$/.test(id) ? t`Computer` : '?');
+    [...(room?.players ?? []), ...(room?.gone ?? [])].find((p) => p.id === id)?.name ??
+    (/^cpu\d+$/.test(id) ? t`Computer` : '?');
 
   let body: ReactNode;
   if (closed || (!room && error)) {
     body = (
       <div className="watch-center">
         <p className="watch-big">{closed ? t`La stanza è stata chiusa.` : error}</p>
-        <CodeForm />
+        {!back && <CodeForm />}
       </div>
     );
   } else if (!room) {
     body = <p className="watch-center watch-big">{t`Connessione…`}</p>;
+  } else if (match && room.status === 'lobby') {
+    body = (
+      <div className="watch-center">
+        <p className="watch-big">
+          {match.winner ? t`${ph({ name: name(match.winner) })} passa il turno!` : t`In attesa dei giocatori…`}
+        </p>
+        <Players room={room} reactions={reactions} />
+      </div>
+    );
   } else if (room.status === 'lobby') {
     const missing = room.minPlayers - room.players.length;
     body = (
@@ -65,28 +101,43 @@ export function WatchPage() {
         {game && <game.Online room={room} me={null} sendMove={() => {}} />}
         <aside className="watch-side">
           {room.marathon && <MarathonBanner room={{ ...room, marathon: room.marathon }} />}
-          {room.result && (
+          {match && <MatchBanner match={match} />}
+          {match?.winner ? (
             <p className="watch-result with-icon">
-              {w.length === 0 ? (
-                hasWinner(room.gameId) ? (
-                  t`Pareggio!`
-                ) : (
-                  t`Partita finita!`
-                )
-              ) : (
-                <>
-                  {plural(w.length, {
-                    one: `Ha vinto ${ph({ names: listNames(w.map(name)) })}!`,
-                    other: `Hanno vinto ${ph({ names: listNames(w.map(name)) })}!`,
-                  })}{' '}
-                  <PartyPopper />
-                </>
-              )}
+              {match.round === match.rounds - 1
+                ? t`${ph({ name: name(match.winner) })} vince il torneo!`
+                : t`${ph({ name: name(match.winner) })} passa il turno!`}{' '}
+              <PartyPopper />
             </p>
+          ) : (
+            room.result && (
+              <p className="watch-result with-icon">
+                {w.length === 0 ? (
+                  hasWinner(room.gameId) ? (
+                    t`Pareggio!`
+                  ) : (
+                    t`Partita finita!`
+                  )
+                ) : (
+                  <>
+                    {plural(w.length, {
+                      one: `Ha vinto ${ph({ names: listNames(w.map(name)) })}!`,
+                      other: `Hanno vinto ${ph({ names: listNames(w.map(name)) })}!`,
+                    })}{' '}
+                    <PartyPopper />
+                  </>
+                )}
+              </p>
+            )
           )}
           <Players room={room} reactions={reactions} />
-          <JoinQr url={joinUrl} className="watch-qr small" />
-          <p className="watch-code small">{upper}</p>
+          {/* Nobody else can enter a tournament match. */}
+          {!match && (
+            <>
+              <JoinQr url={joinUrl} className="watch-qr small" />
+              <p className="watch-code small">{upper}</p>
+            </>
+          )}
         </aside>
       </div>
     );
@@ -95,9 +146,15 @@ export function WatchPage() {
   return (
     <div className="watch">
       <header className="watch-head">
-        <Link to="/" className="brand">
-          <img src="/logo.png" alt="" /> TRUESAVE
-        </Link>
+        {back ? (
+          <Link to={back} replace={!!from} className="btn small">
+            <ArrowLeft size={18} /> {t`Tabellone`}
+          </Link>
+        ) : (
+          <Link to="/" className="brand">
+            <img src="/logo.png" alt="" /> TRUESAVE
+          </Link>
+        )}
         {game && (
           <span className="with-icon muted">
             <game.icon size={20} /> {tr(game.name)}

@@ -1,13 +1,16 @@
-import { plural, t } from '@lingui/core/macro';
+import { ph, plural, t } from '@lingui/core/macro';
 import type { Bracket, PlayerId, TournamentMatch, TournamentView } from '@veroplay/shared';
-import { Check, Trophy } from 'lucide-react';
+import { Check, Eye, Trophy } from 'lucide-react';
 import { type CSSProperties, type ReactNode, useEffect, useLayoutEffect, useRef, useState } from 'react';
+import { Link } from 'react-router';
 import { Avatar } from '../components/Avatar';
 import './bracket.css';
 
 interface Props {
   tournament: TournamentView;
   me: PlayerId | null;
+  /** Page of this bracket, to come back to after watching a match. */
+  back: string;
 }
 
 /** Name of round `round` out of `rounds`, short enough for a column or a tab. */
@@ -33,8 +36,12 @@ function currentRound(bracket: Bracket): number {
   return round === -1 ? bracket.length - 1 : round;
 }
 
-/** What there is to say about a match, between its two players. */
-function MatchNote({ match }: { match: TournamentMatch }) {
+/** A match under way that `me` can follow: any but their own. */
+export const watchable = (m: TournamentMatch, me: PlayerId | null) =>
+  m.winner === null && !!m.code && (me === null || (m.a !== me && m.b !== me));
+
+/** What there is to say about a match, between its two players; one under way opens it. */
+function MatchNote({ match, tournament, me, back }: Props & { match: TournamentMatch }) {
   const live = match.winner === null && !!match.code;
   const text = match.forfeit
     ? t`Avversario assente`
@@ -43,7 +50,19 @@ function MatchNote({ match }: { match: TournamentMatch }) {
       : live
         ? t`In corso`
         : null;
-  return text && <span className={live ? 'bracket-note live' : 'bracket-note'}>{text}</span>;
+  if (!text) return null;
+  if (!watchable(match, me)) return <span className={live ? 'bracket-note live' : 'bracket-note'}>{text}</span>;
+  const name = (id: PlayerId | null) => tournament.entrants.find((e) => e.id === id)?.name ?? '?';
+  return (
+    <Link
+      to={`/watch/${match.code}`}
+      state={{ back }}
+      className="bracket-note live"
+      aria-label={t`Guarda ${ph({ a: name(match.a) })} contro ${ph({ b: name(match.b) })}`}
+    >
+      <Eye size={13} aria-hidden /> {text}
+    </Link>
+  );
 }
 
 /**
@@ -51,13 +70,13 @@ function MatchNote({ match }: { match: TournamentMatch }) {
  * from one to the next. In a wide space the two halves meet at the final, in
  * the middle; in a narrow one the rounds are pages to swipe, one at a time.
  */
-export function TournamentBracket({ tournament, me }: Props) {
-  const { bracket } = tournament;
+export function TournamentBracket(props: Props) {
+  const { bracket } = props.tournament;
   if (!bracket) return null;
   return (
     <div className={`bracket-box rounds-${bracket.length}`}>
-      <WholeBracket tournament={tournament} me={me} bracket={bracket} />
-      <BracketPages tournament={tournament} me={me} bracket={bracket} />
+      <WholeBracket {...props} bracket={bracket} />
+      <BracketPages {...props} bracket={bracket} />
     </div>
   );
 }
@@ -65,19 +84,28 @@ export function TournamentBracket({ tournament, me }: Props) {
 type PartProps = Props & { bracket: Bracket };
 
 /** The label of a player in a round: `index` counts them from the top. */
-function Label({ tournament, me, bracket, round, index }: PartProps & { round: number; index: number }) {
+function Label({ tournament, me, back, bracket, round, index }: PartProps & { round: number; index: number }) {
   const match = bracket[round][index >> 1];
   const id = index % 2 ? match.b : match.a;
   const player = tournament.entrants.find((e) => e.id === id);
   if (!player) return <span className="bracket-label unknown">{t`Da decidere`}</span>;
   const won = match.winner === id;
   const state = won ? 'won' : match.winner !== null ? 'lost' : match.code ? 'live' : '';
-  return (
-    <span className={`bracket-label ${state}${id === me ? ' me' : ''}`}>
+  const className = `bracket-label ${state}${id === me ? ' me' : ''}`;
+  const content = (
+    <>
       <Avatar id={player.avatar} name={player.name} size={28} frame={player.frame} />
       <span className="bracket-name">{player.name}</span>
       {won && <Check size={16} aria-label={t`Passa il turno`} />}
-    </span>
+    </>
+  );
+  // A bigger target than the note, which is the link for keyboards and screen readers.
+  return watchable(match, me) ? (
+    <Link to={`/watch/${match.code}`} state={{ back }} className={className} tabIndex={-1}>
+      {content}
+    </Link>
+  ) : (
+    <span className={className}>{content}</span>
   );
 }
 
@@ -153,7 +181,7 @@ function WholeBracket(props: PartProps) {
                 </span>
                 {finalist(0)}
                 {finalist(1)}
-                <MatchNote match={final} />
+                <MatchNote {...props} match={final} />
               </div>
             </section>
           );
@@ -182,7 +210,7 @@ function WholeBracket(props: PartProps) {
                     style={{ gridColumn: right ? far : round + 1, gridRow: `${row} / span ${span}` }}
                   >
                     <Label {...props} round={round} index={index} />
-                    {index % 2 === 0 && <MatchNote match={m} />}
+                    {index % 2 === 0 && <MatchNote {...props} match={m} />}
                   </Slot>
                 );
               });
@@ -291,7 +319,7 @@ function BracketPages(props: PartProps) {
                 {matches[0].winner === null && !matches[0].code ? (
                   <span className="muted">{t`contro`}</span>
                 ) : (
-                  <MatchNote match={matches[0]} />
+                  <MatchNote {...props} match={matches[0]} />
                 )}
                 <Label {...props} round={round} index={1} />
               </>
@@ -302,7 +330,7 @@ function BracketPages(props: PartProps) {
                     [i * 2, i * 2 + 1].map((index) => (
                       <Slot key={index} bracket={bracket} round={round} index={index}>
                         <Label {...props} round={round} index={index} />
-                        {index % 2 === 0 && <MatchNote match={m} />}
+                        {index % 2 === 0 && <MatchNote {...props} match={m} />}
                       </Slot>
                     ))}
                   <Slot bracket={bracket} round={round + 1} index={i} className="next" hidden>

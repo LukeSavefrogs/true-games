@@ -12923,6 +12923,14 @@ msgid "Connessione…"
 msgstr "Connessione…"
 
 #: src/pages/WatchPage.tsx
+msgid "{name} passa il turno!"
+msgstr "{name} passa il turno!"
+
+#: src/pages/WatchPage.tsx
+msgid "In attesa dei giocatori…"
+msgstr "In attesa dei giocatori…"
+
+#: src/pages/WatchPage.tsx
 msgid "Inquadra il QR o entra con il codice"
 msgstr "Inquadra il QR o entra con il codice"
 
@@ -12931,10 +12939,19 @@ msgstr "Inquadra il QR o entra con il codice"
 msgid "{missing, plural, one {Manca # giocatore…} other {Mancano # giocatori…}}"
 msgstr "{missing, plural, one {Manca # giocatore…} other {Mancano # giocatori…}}"
 
+#: src/pages/WatchPage.tsx
+#: src/tournament/TournamentRoom.tsx
+msgid "{name} vince il torneo!"
+msgstr "{name} vince il torneo!"
+
 #. placeholder {0}: w.length
 #: src/pages/WatchPage.tsx
 msgid "{0, plural, one {Ha vinto {names}!} other {Hanno vinto {names}!}}"
 msgstr "{0, plural, one {Ha vinto {names}!} other {Hanno vinto {names}!}}"
+
+#: src/pages/WatchPage.tsx
+msgid "Tabellone"
+msgstr "Tabellone"
 
 #: src/pages/WatchPage.tsx
 msgid "Spettatori"
@@ -12990,6 +13007,10 @@ msgstr "Avversario assente"
 #: src/tournament/Bracket.tsx
 msgid "{0, plural, one {# pareggio: si rigioca} other {# pareggi: si rigioca}}"
 msgstr "{0, plural, one {# pareggio: si rigioca} other {# pareggi: si rigioca}}"
+
+#: src/tournament/Bracket.tsx
+msgid "Guarda {a} contro {b}"
+msgstr "Guarda {a} contro {b}"
 
 #: src/tournament/Bracket.tsx
 msgid "Da decidere"
@@ -13049,20 +13070,20 @@ msgid "Hai vinto il torneo!"
 msgstr "Hai vinto il torneo!"
 
 #: src/tournament/TournamentRoom.tsx
-msgid "{name} vince il torneo!"
-msgstr "{name} vince il torneo!"
-
-#: src/tournament/TournamentRoom.tsx
 msgid "Sei fuori dal torneo: puoi seguire il tabellone da qui."
 msgstr "Sei fuori dal torneo: puoi seguire il tabellone da qui."
 
 #: src/tournament/TournamentRoom.tsx
-msgid "In attesa della prossima sfida: resta qui, si apre da sola."
-msgstr "In attesa della prossima sfida: resta qui, si apre da sola."
+msgid "In attesa della prossima sfida: si apre da sola."
+msgstr "In attesa della prossima sfida: si apre da sola."
 
 #: src/tournament/TournamentRoom.tsx
 msgid "Bonus del torneo: +{bonus} punti"
 msgstr "Bonus del torneo: +{bonus} punti"
+
+#: src/tournament/TournamentRoom.tsx
+msgid "Tocca una partita in corso per guardarla."
+msgstr "Tocca una partita in corso per guardarla."
 
 #: src/tournament/TournamentRoom.tsx
 msgid "Vai al tabellone"
