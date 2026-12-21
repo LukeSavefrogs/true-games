@@ -61,7 +61,13 @@ services:
   # The https://….trycloudflare.com address shows up in the tunnel logs.
   app:
     profiles: [share]
-    build: .
+    build:
+      context: .
+      args:
+        VITE_TURN_GAP_MS: ${VITE_TURN_GAP_MS:-}
+        VITE_TURN_REMINDER_MS: ${VITE_TURN_REMINDER_MS:-}
+        VITE_CPU_PAUSE_LONGER_PERCENT: ${VITE_CPU_PAUSE_LONGER_PERCENT:-}
+        VITE_DISCORD_URL: ${VITE_DISCORD_URL:-}
     ports: ["8080:3001"]
     environment:
       TRUST_PROXY: 1 # behind the tunnel
