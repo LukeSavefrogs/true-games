@@ -3,8 +3,8 @@ import { t, ph, msg } from '@lingui/core/macro';
 
 import { type CatalogPrefs, CATEGORY, type GameCategory, playerCounts } from '@veroplay/shared';
 import { ArrowLeft, Search, Star } from 'lucide-react';
-import { useEffect, useState } from 'react';
-import { Link, useNavigate, useParams } from 'react-router';
+import { useEffect, useLayoutEffect, useState } from 'react';
+import { Link, useNavigate, useNavigationType, useParams } from 'react-router';
 import soonArt from '../assets/games/soon.webp';
 import { NotFoundPage } from '../components/ErrorState';
 import { FilterMenu } from '../components/FilterMenu';
@@ -71,6 +71,11 @@ export function CatalogPage() {
 
 function Catalog({ section }: { section: SectionId }) {
   const navigate = useNavigate();
+  const navigationType = useNavigationType();
+  // Opened from a card further down the home: start at the top. Going back keeps the browser's position.
+  useLayoutEffect(() => {
+    if (navigationType !== 'POP') window.scrollTo(0, 0);
+  }, [navigationType]);
   const sectionGames = gameList.filter((g) => inSection(g.id, section));
   // Only the filters that narrow this section down.
   const counts = [...new Set(sectionGames.flatMap((g) => playerCounts(g.id)))].sort((a, b) => a - b);

@@ -42,6 +42,18 @@ test('filters are cleared in another section', async ({ page }) => {
   await expect(search).toHaveValue('');
 });
 
+test('a section opens at the top, even from a card further down', async ({ page }) => {
+  await page.setViewportSize({ width: 375, height: 500 });
+  await open(page, '/games');
+  const card = page.getByRole('link', { name: 'Logica' });
+  await card.scrollIntoViewIfNeeded();
+  expect(await page.evaluate(() => window.scrollY)).toBeGreaterThan(0);
+  await card.click();
+  await expect(page).toHaveURL(/\/games\/logic$/);
+  await expect(page.getByRole('heading', { name: 'Logica' })).toBeInViewport();
+  expect(await page.evaluate(() => window.scrollY)).toBe(0);
+});
+
 // Chrome's "Touch to Search" panel is not in the test browser: check what keeps it closed.
 test('a tap on plain text is handled, but the text can still be selected', async ({ page }) => {
   await open(page, '/');
