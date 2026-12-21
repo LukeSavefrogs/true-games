@@ -322,8 +322,18 @@ msgstr "Termina primero la partida en curso"
 
 #. js-lingui-explicit-id
 #: ../server/src/lobby.ts
+msgid "Sei ancora in gara in un torneo"
+msgstr "Todavía sigues en un torneo"
+
+#. js-lingui-explicit-id
+#: ../server/src/lobby.ts
 msgid "Maratona non valida"
 msgstr "Maratón no válido"
+
+#. js-lingui-explicit-id
+#: ../server/src/lobby.ts
+msgid "Torneo non valido"
+msgstr "Torneo no válido"
 
 #. js-lingui-explicit-id
 #: ../server/src/lobby.ts
@@ -339,6 +349,16 @@ msgstr "Código no válido"
 #: ../server/src/lobby.ts
 msgid "Stanza non trovata"
 msgstr "Sala no encontrada"
+
+#. js-lingui-explicit-id
+#: ../server/src/lobby.ts
+msgid "Il torneo è già iniziato"
+msgstr "El torneo ya ha empezado"
+
+#. js-lingui-explicit-id
+#: ../server/src/lobby.ts
+msgid "Questa sfida è tra altri due giocatori"
+msgstr "Este duelo es entre otros dos jugadores"
 
 #. js-lingui-explicit-id
 #: ../server/src/lobby.ts
@@ -377,6 +397,11 @@ msgstr "En la maratón, las reglas se eligen junto con el juego"
 
 #. js-lingui-explicit-id
 #: ../server/src/lobby.ts
+msgid "Le regole le ha scelte chi ha creato il torneo"
+msgstr "Las reglas las eligió quien creó el torneo"
+
+#. js-lingui-explicit-id
+#: ../server/src/lobby.ts
 msgid "Non è una maratona"
 msgstr "No es un maratón"
 
@@ -389,6 +414,11 @@ msgstr "Se necesitan al menos 2 jugadores"
 #: ../server/src/lobby.ts
 msgid "Non è il tuo turno di scegliere"
 msgstr "No es tu turno de elegir"
+
+#. js-lingui-explicit-id
+#: ../server/src/lobby.ts
+msgid "La sfida parte da sola quando ci siete tutti e due"
+msgstr "El duelo empieza solo cuando estéis los dos"
 
 #. js-lingui-explicit-id
 #: ../server/src/lobby.ts
@@ -431,6 +461,32 @@ msgid "Aspetta un attimo"
 msgstr "Espera un momento"
 
 #. js-lingui-explicit-id
+#: ../server/src/lobby.ts
+msgid "Non è un torneo"
+msgstr "No es un torneo"
+
+#. js-lingui-explicit-id
+#: ../server/src/lobby.ts
+msgid "Solo l'host può scegliere il gioco"
+msgstr "Solo el anfitrión puede elegir el juego"
+
+#. js-lingui-explicit-id
+#: ../server/src/lobby.ts
+#: ../shared/src/marathon.ts
+msgid "Questo gioco non si può scegliere"
+msgstr "Este juego no se puede elegir"
+
+#. js-lingui-explicit-id
+#: ../server/src/lobby.ts
+msgid "Solo l'host può avviare il torneo"
+msgstr "Solo el anfitrión puede empezar el torneo"
+
+#. js-lingui-explicit-id
+#: ../server/src/lobby.ts
+msgid "Il torneo non è ancora al completo"
+msgstr "El torneo aún no está completo"
+
+#. js-lingui-explicit-id
 #: ../server/src/push.ts
 msgid "Nuova richiesta di amicizia"
 msgstr "Nueva solicitud de amistad"
@@ -454,6 +510,11 @@ msgstr "{name} ha aceptado tu solicitud de amistad"
 #: ../server/src/push.ts
 msgid "{name} ti invita a giocare una maratona"
 msgstr "{name} te invita a jugar un maratón"
+
+#. js-lingui-explicit-id
+#: ../server/src/push.ts
+msgid "{name} ti invita a un torneo di {game}"
+msgstr "{name} te invita a un torneo de {game}"
 
 #. js-lingui-explicit-id
 #: ../server/src/push.ts
@@ -2848,11 +2909,6 @@ msgstr "Los juegos del maratón ya están elegidos"
 
 #. js-lingui-explicit-id
 #: ../shared/src/marathon.ts
-msgid "Questo gioco non si può scegliere"
-msgstr "Este juego no se puede elegir"
-
-#. js-lingui-explicit-id
-#: ../shared/src/marathon.ts
 msgid "Questo gioco è già stato scelto"
 msgstr "Este juego ya está elegido"
 
@@ -3413,6 +3469,10 @@ msgid "{name} ti sfida a una maratona"
 msgstr "{name} te desafía a un maratón"
 
 #: src/components/InviteToasts.tsx
+msgid "{name} ti invita a un torneo di {game}"
+msgstr "{name} te invita a un torneo de {game}"
+
+#: src/components/InviteToasts.tsx
 msgid "{name} ti vuole in squadra a {game}"
 msgstr "{name} te quiere en su equipo en {game}"
 
@@ -3549,6 +3609,7 @@ msgstr "Completada"
 
 #: src/components/Missions.tsx
 #: src/marathon/MarathonParts.tsx
+#: src/tournament/Bracket.tsx
 msgid "In corso"
 msgstr "En curso"
 
@@ -6222,6 +6283,7 @@ msgstr "Todos han completado {laps} vueltas: ¡alquileres ahora a {times}!"
 #: src/games/rubamazzo/RubamazzoLocal.tsx
 #: src/games/scartino/ScartinoLocal.tsx
 #: src/games/scopa/ScopaLocal.tsx
+#: src/tournament/TournamentPage.tsx
 msgid "Quanti giocatori?"
 msgstr "¿Cuántos jugadores?"
 
@@ -10344,12 +10406,13 @@ msgid "{0, plural, other {Vince chi arriva per primo a # round}}"
 msgstr "{0, plural, one {Gana quien llega primero a # ronda} other {Gana quien llega primero a # rondas}}"
 
 #: src/games/rps/RpsTable.tsx
-msgid "Ultimo round:"
-msgstr "Última ronda:"
-
-#: src/games/rps/RpsTable.tsx
+#: src/tournament/Bracket.tsx
 msgid "contro"
 msgstr "contra"
+
+#: src/games/rps/RpsTable.tsx
+msgid "Ultimo round:"
+msgstr "Última ronda:"
 
 #: src/games/rps/RpsTable.tsx
 msgid "Hai giocato {sign} nel round prima"
@@ -12043,6 +12106,7 @@ msgid "Inizia con {game}"
 msgstr "Empezar con {game}"
 
 #: src/marathon/MarathonPage.tsx
+#: src/tournament/TournamentPage.tsx
 msgid "Giochi"
 msgstr "Juegos"
 
@@ -12086,22 +12150,26 @@ msgstr "En el mismo dispositivo"
 
 #: src/marathon/MarathonPage.tsx
 #: src/pages/GamePage.tsx
+#: src/tournament/TournamentPage.tsx
 msgid "Gioca online"
 msgstr "Jugar en línea"
 
 #. placeholder {0}: account.username
 #: src/marathon/MarathonPage.tsx
 #: src/pages/GamePage.tsx
+#: src/tournament/TournamentPage.tsx
 msgid "Giochi come <0>{0}</0>"
 msgstr "Juegas como <0>{0}</0>"
 
 #: src/marathon/MarathonPage.tsx
 #: src/pages/GamePage.tsx
+#: src/tournament/TournamentPage.tsx
 msgid "Il tuo nome"
 msgstr "Tu nombre"
 
 #: src/marathon/MarathonPage.tsx
 #: src/pages/GamePage.tsx
+#: src/tournament/TournamentPage.tsx
 msgid "Crea una stanza"
 msgstr "Crear una sala"
 
@@ -12109,12 +12177,14 @@ msgstr "Crear una sala"
 #: src/pages/GamePage.tsx
 #: src/pages/RoomPage.tsx
 #: src/pages/WatchPage.tsx
+#: src/tournament/TournamentPage.tsx
 msgid "CODICE"
 msgstr "CÓDIGO"
 
 #: src/marathon/MarathonPage.tsx
 #: src/pages/GamePage.tsx
 #: src/pages/RoomPage.tsx
+#: src/tournament/TournamentPage.tsx
 msgid "Entra"
 msgstr "Entrar"
 
@@ -12160,6 +12230,7 @@ msgid "{name} sta scegliendo un gioco…"
 msgstr "{name} está eligiendo un juego…"
 
 #: src/marathon/MarathonParts.tsx
+#: src/tournament/TournamentRoom.tsx
 msgid "In attesa dell'avversario…"
 msgstr "Esperando al rival…"
 
@@ -12180,6 +12251,7 @@ msgid "Hai scelto tu questo gioco: decidi con quali regole giocarlo."
 msgstr "Has elegido tú este juego: decide con qué reglas jugarlo."
 
 #: src/marathon/MarathonRoom.tsx
+#: src/tournament/TournamentRoom.tsx
 msgid "Cambia gioco"
 msgstr "Cambiar juego"
 
@@ -12550,6 +12622,16 @@ msgstr "{games, plural, one {# juego} other {# juegos}}"
 msgid "3 o 5 giochi di fila"
 msgstr "3 o 5 juegos seguidos"
 
+#: src/pages/Home.tsx
+#: src/tournament/TournamentPage.tsx
+#: src/tournament/TournamentRoom.tsx
+msgid "Torneo"
+msgstr "Torneo"
+
+#: src/pages/Home.tsx
+msgid "6 o 14 giocatori"
+msgstr "6 o 14 jugadores"
+
 #: src/pages/LeaderboardPage.tsx
 msgid "Globale"
 msgstr "Global"
@@ -12769,8 +12851,13 @@ msgid "In attesa che l'host avvii la partita…"
 msgstr "Esperando a que el anfitrión empiece la partida…"
 
 #: src/pages/RoomPage.tsx
+#: src/tournament/TournamentRoom.tsx
 msgid "Condividi il codice <0>{code}</0> per invitare qualcuno."
 msgstr "Comparte el código <0>{code}</0> para invitar a alguien."
+
+#: src/pages/RoomPage.tsx
+msgid "Se esci, perdi la sfida e sei fuori dal torneo."
+msgstr "Si sales, pierdes el duelo y quedas fuera del torneo."
 
 #: src/pages/RoomPage.tsx
 msgid "Sei fuori dalla partita: se esci, gli altri continuano a giocare."
@@ -12841,17 +12928,35 @@ msgid "Connessione…"
 msgstr "Conectando…"
 
 #: src/pages/WatchPage.tsx
+msgid "{name} passa il turno!"
+msgstr "¡{name} pasa de ronda!"
+
+#: src/pages/WatchPage.tsx
+msgid "In attesa dei giocatori…"
+msgstr "Esperando a los jugadores…"
+
+#: src/pages/WatchPage.tsx
 msgid "Inquadra il QR o entra con il codice"
 msgstr "Escanea el QR o entra con el código"
 
 #: src/pages/WatchPage.tsx
+#: src/tournament/TournamentRoom.tsx
 msgid "{missing, plural, one {Manca # giocatore…} other {Mancano # giocatori…}}"
 msgstr "{missing, plural, one {Falta # jugador…} other {Faltan # jugadores…}}"
+
+#: src/pages/WatchPage.tsx
+#: src/tournament/TournamentRoom.tsx
+msgid "{name} vince il torneo!"
+msgstr "¡{name} gana el torneo!"
 
 #. placeholder {0}: w.length
 #: src/pages/WatchPage.tsx
 msgid "{0, plural, one {Ha vinto {names}!} other {Hanno vinto {names}!}}"
 msgstr "{0, plural, one {¡Ha ganado {names}!} other {¡Han ganado {names}!}}"
+
+#: src/pages/WatchPage.tsx
+msgid "Tabellone"
+msgstr "Cuadro"
 
 #: src/pages/WatchPage.tsx
 msgid "Spettatori"
@@ -12880,3 +12985,147 @@ msgstr "Juegos para jugar juntos, online o en el mismo dispositivo."
 #: src/pages/WelcomePage.tsx
 msgid "Sfoglia i nostri giochi"
 msgstr "Explora nuestros juegos"
+
+#: src/tournament/Bracket.tsx
+#: src/tournament/TournamentParts.tsx
+msgid "Finale"
+msgstr "Final"
+
+#: src/tournament/Bracket.tsx
+#: src/tournament/TournamentParts.tsx
+msgid "Semifinali"
+msgstr "Semifinales"
+
+#: src/tournament/Bracket.tsx
+msgid "Quarti"
+msgstr "Cuartos"
+
+#: src/tournament/Bracket.tsx
+msgid "Ottavi"
+msgstr "Octavos"
+
+#: src/tournament/Bracket.tsx
+msgid "Avversario assente"
+msgstr "Rival ausente"
+
+#. placeholder {0}: match.draws
+#: src/tournament/Bracket.tsx
+msgid "{0, plural, one {# pareggio: si rigioca} other {# pareggi: si rigioca}}"
+msgstr "{0, plural, one {# empate: se vuelve a jugar} other {# empates: se vuelve a jugar}}"
+
+#: src/tournament/Bracket.tsx
+msgid "Guarda {a} contro {b}"
+msgstr "Ver a {a} contra {b}"
+
+#: src/tournament/Bracket.tsx
+msgid "Da decidere"
+msgstr "Por decidir"
+
+#: src/tournament/Bracket.tsx
+msgid "Passa il turno"
+msgstr "Pasa de ronda"
+
+#: src/tournament/TournamentPage.tsx
+msgid "Sfide uno contro uno a eliminazione diretta, online: chi perde esce, chi vince va avanti fino alla finale."
+msgstr "Duelos en línea de uno contra uno por eliminación directa: quien pierde queda fuera, quien gana avanza hasta la final."
+
+#: src/tournament/TournamentPage.tsx
+#: src/tournament/TournamentRoom.tsx
+msgid "Scegli il gioco"
+msgstr "Elige el juego"
+
+#: src/tournament/TournamentPage.tsx
+msgid "Il tabellone è a sorte: due giocatori saltano il primo turno."
+msgstr "El cuadro se sortea: dos jugadores se saltan la primera ronda."
+
+#: src/tournament/TournamentPage.tsx
+msgid "In caso di pareggio si rigioca; dopo 3 pareggi decide la sorte."
+msgstr "En caso de empate se vuelve a jugar; tras 3 empates decide la suerte."
+
+#: src/tournament/TournamentPage.tsx
+msgid "Ogni partita dà i suoi punti, e chi vince il torneo guadagna un bonus: +{bonus6} con 6 giocatori, +{bonus14} con 14, se le sue partite durano in media almeno un minuto."
+msgstr "Cada partida da sus puntos, y quien gana el torneo consigue un bonus: +{bonus6} con 6 jugadores, +{bonus14} con 14, si sus partidas duran de media al menos un minuto."
+
+#: src/tournament/TournamentPage.tsx
+msgid "Prima scegli il gioco."
+msgstr "Primero elige el juego."
+
+#: src/tournament/TournamentParts.tsx
+msgid "Quarti di finale"
+msgstr "Cuartos de final"
+
+#: src/tournament/TournamentParts.tsx
+msgid "Ottavi di finale"
+msgstr "Octavos de final"
+
+#: src/tournament/TournamentRoom.tsx
+msgid "Torneo da {size} giocatori"
+msgstr "Torneo de {size} jugadores"
+
+#: src/tournament/TournamentRoom.tsx
+msgid "Inizia il torneo"
+msgstr "Empezar el torneo"
+
+#: src/tournament/TournamentRoom.tsx
+msgid "In attesa che l'host avvii il torneo…"
+msgstr "Esperando a que el anfitrión empiece el torneo…"
+
+#: src/tournament/TournamentRoom.tsx
+msgid "Hai vinto il torneo!"
+msgstr "¡Has ganado el torneo!"
+
+#: src/tournament/TournamentRoom.tsx
+msgid "Sei fuori dal torneo: puoi seguire il tabellone da qui."
+msgstr "Estás fuera del torneo: puedes seguir el cuadro desde aquí."
+
+#: src/tournament/TournamentRoom.tsx
+msgid "In attesa della prossima sfida: si apre da sola."
+msgstr "Esperando tu próximo duelo: se abre solo."
+
+#: src/tournament/TournamentRoom.tsx
+msgid "Bonus del torneo: +{bonus} punti"
+msgstr "Bonus del torneo: +{bonus} puntos"
+
+#: src/tournament/TournamentRoom.tsx
+msgid "Niente bonus: chi vince deve aver giocato, in media almeno un minuto a partita."
+msgstr "Sin bonus: quien gana debe haber jugado, de media al menos un minuto por partida."
+
+#: src/tournament/TournamentRoom.tsx
+msgid "Tocca una partita in corso per guardarla."
+msgstr "Toca una partida en curso para verla."
+
+#: src/tournament/TournamentRoom.tsx
+msgid "Vai al tabellone"
+msgstr "Ver el cuadro"
+
+#: src/tournament/TournamentRoom.tsx
+msgid "Il tuo avversario non c'è: vinci la sfida."
+msgstr "Tu rival no está: ganas el duelo."
+
+#: src/tournament/TournamentRoom.tsx
+msgid "Non hai mosso per 5 minuti: hai perso la sfida."
+msgstr "No has movido en 5 minutos: has perdido el duelo."
+
+#: src/tournament/TournamentRoom.tsx
+msgid "La partita parte da sola. Chi non arriva entro 3 minuti perde la sfida."
+msgstr "La partida empieza sola. Quien no llegue en 3 minutos pierde el duelo."
+
+#: src/tournament/TournamentRoom.tsx
+msgid "Si rigioca tra pochi secondi…"
+msgstr "Se vuelve a jugar en unos segundos…"
+
+#: src/tournament/TournamentRoom.tsx
+msgid "Passi il turno!"
+msgstr "¡Pasas de ronda!"
+
+#: src/tournament/TournamentRoom.tsx
+msgid "Hai perso la finale"
+msgstr "Has perdido la final"
+
+#: src/tournament/TournamentRoom.tsx
+msgid "Sei fuori dal torneo"
+msgstr "Estás fuera del torneo"
+
+#: src/tournament/TournamentRoom.tsx
+msgid "Troppi pareggi: la sfida è stata decisa a sorte."
+msgstr "Demasiados empates: el duelo se decidió por sorteo."

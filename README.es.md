@@ -6,7 +6,7 @@ Juegos de cartas, de mesa y rompecabezas para jugar con amigos en línea, contra
 
 ## Para jugadores
 
-- [Jugar](docs/user/es/games.md): catálogo, modos de juego, revancha, maratón
+- [Jugar](docs/user/es/games.md): catálogo, modos de juego, revancha, maratón, torneo
 - [Puntos, niveles y misiones](docs/user/es/points.md)
 - [Cuenta y ajustes](docs/user/es/account.md): amigos, idioma, audio
 - [Novedades](CHANGELOG.es.md): qué cambió en cada versión

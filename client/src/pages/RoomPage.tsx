@@ -24,9 +24,18 @@ import { preloadGame } from '../games/lazyGame';
 import { listNames, tr } from '../i18n';
 import { MarathonBanner, MarathonEnd, MarathonLobby } from '../marathon/MarathonRoom';
 import { useAccount } from '../net/account';
+import { socket } from '../net/socket';
 import { currentActiveGame, currentAwayGame, leaveGame, leaveIdleRoom, setActiveGame } from '../net/activeGame';
 import { getName } from '../net/storage';
 import { useRoom } from '../net/useRoom';
+import {
+  MatchBanner,
+  MatchEnd,
+  MatchLobby,
+  openMatch,
+  TournamentBoard,
+  TournamentLobby,
+} from '../tournament/TournamentRoom';
 import Door from '~icons/noto/door';
 
 export function RoomPage() {
@@ -45,7 +54,14 @@ export function RoomPage() {
   const name = account ? account.username : guestName;
   if (!name) return <NameForm onDone={setName} cta={t`Entra nella stanza`} />;
   // Guests can pick another name, e.g. if theirs belongs to an account.
-  const room = <Room code={code.toUpperCase()} name={name} changeName={account ? undefined : () => setName('')} />;
+  const room = (
+    <Room
+      key={code.toUpperCase()}
+      code={code.toUpperCase()}
+      name={name}
+      changeName={account ? undefined : () => setName('')}
+    />
+  );
   // Going back to your game in progress asks nothing.
   if (rejoining) return room;
   // Playing online ends the single-player games left halfway, once confirmed.
@@ -73,32 +89,51 @@ function Room({ code, name, changeName }: { code: string; name: string; changeNa
     sendMove,
     streamMove,
     setOptions,
+    setGame,
     react,
     pick,
   } = useRoom(code, name);
   const [copied, setCopied] = useState(false);
   const playing = !!me && room?.status === 'playing' && room.players.some((p) => p.id === me);
+  // Leaving a tournament match before it's decided loses it, also between its games.
+  const binding = playing || (!!me && !!room?.match && !room.match.winner);
   // Kept while you look at other pages, to come back here; dropped once you
   // see the game over (or can't get back in).
   const gameId = room?.gameId;
   const settled = !!error || (!!room && !!me);
   useEffect(() => {
-    if (playing && gameId && me) setActiveGame({ code, gameId, me });
+    if (binding && gameId && me) setActiveGame({ code, gameId, me });
     else if (settled && currentActiveGame()?.code === code) setActiveGame(null);
-  }, [playing, settled, code, gameId, me]);
+  }, [binding, settled, code, gameId, me]);
   // Fetch the game's screens while the room waits in the lobby.
   useEffect(() => {
     const game = findOnlineGame(gameId);
     if (game) preloadGame(game);
   }, [gameId]);
+  // Tournaments: from the bracket (or the match just played) to your next match.
+  const tournamentCode = room?.tournament ? code : room?.match?.tournament;
+  const nextMatch = openMatch(room?.tournament, me);
+  useEffect(() => {
+    if (nextMatch) navigate(`/room/${nextMatch}`, { replace: true });
+  }, [nextMatch, navigate]);
+  useEffect(() => {
+    if (!tournamentCode) return;
+    const onMatch = (p: { code: string; tournament: string }) => {
+      if (p.tournament === tournamentCode) navigate(`/room/${p.code}`, { replace: true });
+    };
+    socket.on('tournament:match', onMatch);
+    return () => {
+      socket.off('tournament:match', onMatch);
+    };
+  }, [tournamentCode, navigate]);
   // Going back (or "Esci") asks first, while the game is on.
   const [confirmLeave, setConfirmLeave] = useState(false);
   const out = playing && !!getGame(room.gameId)?.isOut?.(room.state, me);
-  useBackGuard(playing, `/room/${code}`, () => setConfirmLeave(true));
+  useBackGuard(binding, `/room/${code}`, () => setConfirmLeave(true));
   // The game ended meanwhile: don't ask again at the rematch.
   useEffect(() => {
-    if (!playing) setConfirmLeave(false);
-  }, [playing]);
+    if (!binding) setConfirmLeave(false);
+  }, [binding]);
   // Hides the others' reactions until turned back on (one's own still show).
   const [muted, setMuted] = useState(false);
   // Some games show the last move first (e.g. a reveal), then the end screen.
@@ -109,7 +144,16 @@ function Room({ code, name, changeName }: { code: string; name: string; changeNa
     // Not in this room (e.g. it wasn't found): don't leave a game elsewhere.
     if (me) leaveGame(code);
     else leaveIdleRoom();
-    navigate(room ? (room.marathon ? '/marathon' : `/game/${room.gameId}`) : '/games', { replace: playing });
+    const back = room?.match
+      ? `/room/${room.match.tournament}`
+      : room?.tournament
+        ? '/tournament'
+        : room?.marathon
+          ? '/marathon'
+          : room
+            ? `/game/${room.gameId}`
+            : '/games';
+    navigate(back, { replace: binding });
   }
 
   async function share() {
@@ -154,6 +198,10 @@ function Room({ code, name, changeName }: { code: string; name: string; changeNa
   const game = findOnlineGame(room.gameId);
   // Marathon rooms: the draft before the games, the series around them.
   const marathon = room.marathon ? { ...room, marathon: room.marathon } : null;
+  const tournament = room.tournament ? { ...room, tournament: room.tournament } : null;
+  // Started: everyone follows the bracket, and plays in the rooms of the matches.
+  const started = !!tournament?.tournament.bracket;
+  const { match } = room;
   const offline = !connected || stalled;
   const isHost = room.hostId === me;
   const enough = room.players.length >= room.minPlayers;
@@ -164,11 +212,13 @@ function Room({ code, name, changeName }: { code: string; name: string; changeNa
       defs={getGame(room.gameId).options ?? []}
       values={room.options}
       onChange={isHost ? setOptions : undefined}
-      players={room.players.length}
+      // Tournament matches are one against one, however many players enter.
+      players={room.tournament ? 2 : room.players.length}
     />
   );
   // Accounts can call their friends in, while there are free seats.
-  const canInvite = !!account && room.status !== 'playing' && room.players.length < room.maxPlayers;
+  const canInvite =
+    !!account && !match && !started && room.status !== 'playing' && room.players.length < room.maxPlayers;
   // Seats of the computer (e.g. Burraco in pairs) aren't players of the room.
   const playerName = (id: string) =>
     [...room.players, ...room.gone].find((p) => p.id === id)?.name ?? (/^cpu\d+$/.test(id) ? t`Computer` : '?');
@@ -225,6 +275,8 @@ function Room({ code, name, changeName }: { code: string; name: string; changeNa
             : t`Non ci sono più abbastanza giocatori per una nuova partita.`;
     end = marathon ? (
       <MarathonEnd room={marathon} me={me} points={detail} onStart={start} onBack={() => leaveGame(code)} />
+    ) : match ? (
+      <MatchEnd match={match} me={me} outcome={outcome} detail={detail} onBack={() => leaveGame(code)} />
     ) : (
       <EndScreen
         outcome={outcome}
@@ -246,7 +298,7 @@ function Room({ code, name, changeName }: { code: string; name: string; changeNa
   return (
     <>
       <div className="room-head">
-        <button className="back" onClick={() => (playing ? setConfirmLeave(true) : exit())}>
+        <button className="back" onClick={() => (binding ? setConfirmLeave(true) : exit())}>
           <ArrowLeft size={18} /> {t`Esci`}
         </button>
         <span className="muted with-icon">
@@ -273,34 +325,37 @@ function Room({ code, name, changeName }: { code: string; name: string; changeNa
       <ConnectionNotice problem={updating ? 'updating' : !connected ? 'lost' : stalled ? 'stalled' : null} />
 
       {/* Pinned during a game, so reactions stay in view while scrolling the board. */}
-      <ul className={room.status === 'lobby' ? 'players' : 'players pinned'}>
-        {room.players.map((p, i) => (
-          <li key={p.id} className={p.connected ? '' : 'offline'}>
-            <Avatar id={p.avatar} name={p.name} size={26} frame={p.frame} />
-            {p.name}
-            <PlayerTitle id={p.title} />
-            {p.id === me && ` (${t`tu`})`}
-            {p.id === room.hostId && <Crown size={14} className="crown" aria-label={t`Host`} />}
-            {room.teams && (
-              <span className={`team-tag team-${room.teams[i]}`}>{t`Squadra ${ph({ n: room.teams[i] + 1 })}`}</span>
-            )}
-            {reactions[p.id] && (!muted || p.id === me) && (
-              <ReactionBubble key={reactions[p.id].key} reaction={reactions[p.id].reaction} />
-            )}
-          </li>
-        ))}
-        {room.gone.map((p) => (
-          <li key={p.id} className="offline gone" title={t`Ha lasciato la stanza`}>
-            <Avatar id={p.avatar} name={p.name} size={26} frame={p.frame} />
-            {p.name}
-            <LogOut size={14} aria-label={t`Ha lasciato la stanza`} />
-          </li>
-        ))}
-        {Array.from({ length: Math.max(0, room.minPlayers - room.players.length - room.gone.length) }, (_, i) => (
-          <li key={`empty-${i}`} className="empty">{t`In attesa…`}</li>
-        ))}
-      </ul>
-      {room.spectators > 0 && (
+      {!started && (
+        <ul className={room.status === 'lobby' ? 'players' : 'players pinned'}>
+          {room.players.map((p, i) => (
+            <li key={p.id} className={p.connected ? '' : 'offline'}>
+              <Avatar id={p.avatar} name={p.name} size={26} frame={p.frame} />
+              {p.name}
+              <PlayerTitle id={p.title} />
+              {p.id === me && ` (${t`tu`})`}
+              {p.id === room.hostId && <Crown size={14} className="crown" aria-label={t`Host`} />}
+              {room.teams && (
+                <span className={`team-tag team-${room.teams[i]}`}>{t`Squadra ${ph({ n: room.teams[i] + 1 })}`}</span>
+              )}
+              {reactions[p.id] && (!muted || p.id === me) && (
+                <ReactionBubble key={reactions[p.id].key} reaction={reactions[p.id].reaction} />
+              )}
+            </li>
+          ))}
+          {room.gone.map((p) => (
+            <li key={p.id} className="offline gone" title={t`Ha lasciato la stanza`}>
+              <Avatar id={p.avatar} name={p.name} size={26} frame={p.frame} />
+              {p.name}
+              <LogOut size={14} aria-label={t`Ha lasciato la stanza`} />
+            </li>
+          ))}
+          {Array.from({ length: Math.max(0, room.minPlayers - room.players.length - room.gone.length) }, (_, i) => (
+            <li key={`empty-${i}`} className="empty">{t`In attesa…`}</li>
+          ))}
+        </ul>
+      )}
+      {/* A started tournament counts its own players among the spectators. */}
+      {room.spectators > 0 && !started && (
         <p className="hint with-icon">
           <Eye size={14} /> {plural(room.spectators, { one: `# schermo spettatore`, other: `# schermi spettatore` })}
         </p>
@@ -317,7 +372,24 @@ function Room({ code, name, changeName }: { code: string; name: string; changeNa
 
       {room.status === 'playing' && marathon && <MarathonBanner room={marathon} />}
 
-      {room.status === 'lobby' && !marathon && (
+      {match && <MatchBanner match={match} />}
+      {match && room.status === 'lobby' && <MatchLobby match={match} me={me} />}
+      {tournament &&
+        (started ? (
+          <TournamentBoard room={tournament} me={me} />
+        ) : (
+          <TournamentLobby
+            room={tournament}
+            me={me}
+            code={code}
+            options={optionsForm}
+            invites={canInvite && <RoomInvites room={room} />}
+            onGame={setGame}
+            onStart={start}
+          />
+        ))}
+
+      {room.status === 'lobby' && !marathon && !tournament && !match && (
         <div className="card stack center">
           {optionsForm}
           {canInvite && <RoomInvites room={room} />}
@@ -339,7 +411,7 @@ function Room({ code, name, changeName }: { code: string; name: string; changeNa
         </div>
       )}
 
-      {room.status !== 'lobby' && game && (
+      {room.status !== 'lobby' && !tournament && game && (
         // The table keeps the names of who left after the game.
         // Offline or stalling, moves are dropped: the board says so and takes no taps.
         <div className={offline ? 'room-game offline' : 'room-game'} inert={offline}>
@@ -359,10 +431,16 @@ function Room({ code, name, changeName }: { code: string; name: string; changeNa
       {room.players.length > 1 && <ReactionPicker onSend={react} muted={muted} onMute={setMuted} />}
 
       <LeaveGameDialog
-        open={confirmLeave && playing}
+        open={confirmLeave && binding}
         onLeave={exit}
         onStay={() => setConfirmLeave(false)}
-        message={out ? t`Sei fuori dalla partita: se esci, gli altri continuano a giocare.` : undefined}
+        message={
+          match
+            ? t`Se esci, perdi la sfida e sei fuori dal torneo.`
+            : out
+              ? t`Sei fuori dalla partita: se esci, gli altri continuano a giocare.`
+              : undefined
+        }
       />
     </>
   );

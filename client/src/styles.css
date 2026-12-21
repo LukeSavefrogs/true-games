@@ -672,16 +672,28 @@ h2,
 .section-card.casual {
   background: #fccdd5;
 }
-.section-card.marathon {
-  justify-content: space-between;
+/* The ways to play several games (marathon, tournament) share one place of the grid. */
+.section-modes {
+  display: flex;
+  flex-direction: column;
+  gap: 0.8rem;
+}
+.section-card.mode {
+  flex: 1;
+  justify-content: center;
+  gap: 0.3rem;
+  padding: 0.7rem 0;
   background: light-dark(var(--ink), #443c5e);
   color: #fffdf9;
 }
-.section-card.marathon svg {
-  width: 2.4rem;
-  height: 2.4rem;
-  margin: 1rem 1rem 0;
+.section-card.mode svg {
+  width: 1.7rem;
+  height: 1.7rem;
+  margin: 0 1rem;
   color: #f2d28a;
+}
+.section-card.mode .section-text {
+  padding-bottom: 0;
 }
 /* Multiplied, the white paper of the art takes the color of the card. */
 .section-card img {

@@ -86,7 +86,15 @@ export function pushEndpoint(value: unknown): string | null {
 export type PushEvent =
   | { kind: 'friend-request'; name: string }
   | { kind: 'friend-accepted'; name: string }
-  | { kind: 'invite'; name: string; gameId: GameId; code: string; marathon: boolean; team: boolean }
+  | {
+      kind: 'invite';
+      name: string;
+      gameId: GameId;
+      code: string;
+      marathon: boolean;
+      tournament?: boolean;
+      team: boolean;
+    }
   | { kind: 'new-game'; games: readonly (GameId | SoloGameId)[] };
 
 /** The notification for an event, in the player's language. */
@@ -115,9 +123,11 @@ export async function pushMessage(event: PushEvent, lang: Parameters<typeof tran
       const game = await translate(lang, GAME_NAMES[event.gameId]);
       const body = event.marathon
         ? msg('{name} ti invita a giocare una maratona')
-        : event.team
-          ? msg('{name} ti invita a giocare in coppia a {game}')
-          : msg('{name} ti invita a giocare a {game}');
+        : event.tournament
+          ? msg('{name} ti invita a un torneo di {game}')
+          : event.team
+            ? msg('{name} ti invita a giocare in coppia a {game}')
+            : msg('{name} ti invita a giocare a {game}');
       return {
         title: await translate(lang, msg('Invito a giocare')),
         body: await translate(lang, body, { name, game }),

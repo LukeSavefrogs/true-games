@@ -5,6 +5,7 @@ export * from './avatars';
 export * from './rewards';
 export * from './missions';
 export * from './marathon';
+export * from './tournament';
 export * from './solo';
 export * from './registry';
 export * from './gameNames';

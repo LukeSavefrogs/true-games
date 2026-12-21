@@ -6,7 +6,7 @@ Giochi di carte, da tavolo e rompicapi da fare con gli amici online, contro il c
 
 ## Per chi gioca
 
-- [Giocare](docs/user/it/games.md): catalogo, modalità di gioco, rivincita, maratona
+- [Giocare](docs/user/it/games.md): catalogo, modalità di gioco, rivincita, maratona, torneo
 - [Punti, livelli e missioni](docs/user/it/points.md)
 - [Account e impostazioni](docs/user/it/account.md): amici, lingua, audio
 - [Novità](CHANGELOG.it.md): cosa è cambiato in ogni versione
