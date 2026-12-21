@@ -12,16 +12,6 @@
 .dama-setup {
   width: min(94vw, 460px);
 }
-.dama-players {
-  align-items: center;
-}
-.dama-players > span {
-  gap: 0.35rem;
-}
-.dama-count {
-  color: var(--muted);
-  font-weight: 600;
-}
 .dama-notice {
   min-height: 1.4em;
   margin: 0;
