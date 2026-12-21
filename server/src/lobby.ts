@@ -33,6 +33,18 @@ import {
   type RoomStatus,
   type RoomView,
   randomInt,
+  shuffle,
+  champion,
+  decide,
+  drawn,
+  isTournamentSize,
+  newBracket,
+  readyMatches,
+  TOURNAMENT_MAX_DRAWS,
+  tournamentBonus,
+  tournamentGames,
+  type Bracket,
+  type TournamentSize,
 } from '@veroplay/shared';
 
 const CODE_CHARS = 'ABCDEFGHJKLMNPQRSTUVWXYZ';
@@ -50,6 +62,14 @@ const MAX_GAME_SECONDS = 2 * 60 * 60;
 const REACTION_SLACK_MS = 500;
 /** After a restart, time limits wait at least this long: players need to reconnect first. */
 const RESUME_GRACE_MS = 20_000;
+/** A tournament player who doesn't come to their match in this time loses it. */
+const NO_SHOW_MS = 3 * 60_000;
+/** After a draw in a tournament match, the next game starts by itself after this. */
+const REPLAY_MS = 5_000;
+/** A tournament room stays open this long after the final, to see the bracket. */
+const TOURNAMENT_KEEP_MS = 30 * 60_000;
+/** After a match, its winner is called to the next one after this, to see the result first. */
+const NEXT_MATCH_MS = 6_000;
 
 /** Outcome and points of a participant in a finished game. */
 export interface Award {
@@ -111,6 +131,31 @@ interface RoomMarathon extends Marathon {
   options: GameOptions[];
 }
 
+/** A player who entered a tournament. */
+type Entrant = PlayerLook & { id: PlayerId; name: string };
+
+/** A tournament held in a room, whose matches are played in rooms of their own. */
+interface RoomTournament {
+  size: TournamentSize;
+  entrants: Entrant[];
+  /** Null until the host starts it. */
+  bracket: Bracket | null;
+  /** Games played and their active time, by player: the bonus needs enough of it. */
+  played: Record<PlayerId, { games: number; seconds: number }>;
+  outcome: { winner: PlayerId; bonus: number } | null;
+}
+
+/** The room of a tournament's match: where it is in the bracket. */
+interface RoomMatch {
+  tournament: string;
+  round: number;
+  index: number;
+  rounds: number;
+  draws: number;
+  winner: PlayerId | null;
+  forfeit: boolean;
+}
+
 /** Guests: no avatar, title or frame. */
 const NO_LOOK: PlayerLook = { avatar: null, title: null, frame: null };
 
@@ -133,6 +178,9 @@ export interface RoomSnapshot {
   options: unknown;
   partners: [PlayerId, PlayerId][];
   marathon: RoomMarathon | null;
+  /** Missing in snapshots of older servers. */
+  tournament?: RoomTournament | null;
+  match?: RoomMatch | null;
   /** Missing in snapshots of older servers. */
   rematch?: PlayerId[];
   gone?: (PlayerLook & { id: PlayerId; name: string })[];
@@ -182,6 +230,12 @@ export class Room {
 
   /** Set in marathon rooms, where `gameId` changes from game to game. */
   marathon: RoomMarathon | null = null;
+  /** Set in tournament rooms: once started, the players follow it as spectators. */
+  tournament: RoomTournament | null = null;
+  /** Set in the rooms of a tournament's matches. */
+  match: RoomMatch | null = null;
+  /** Pending start of a tournament match after a draw, or closing of a tournament room. */
+  timer?: ReturnType<typeof setTimeout>;
 
   constructor(
     readonly code: string,
@@ -196,11 +250,13 @@ export class Room {
   }
 
   get minPlayers() {
-    return this.marathon ? MARATHON_PLAYERS : this.game.minPlayers;
+    if (this.tournament) return this.tournament.size;
+    return this.marathon || this.match ? MARATHON_PLAYERS : this.game.minPlayers;
   }
 
   get maxPlayers() {
-    return this.marathon ? MARATHON_PLAYERS : this.game.maxPlayers;
+    if (this.tournament) return this.tournament.size;
+    return this.marathon || this.match ? MARATHON_PLAYERS : this.game.maxPlayers;
   }
 
   /** Switches the room to a marathon's next game, with the rules its picker chose. */
@@ -240,6 +296,8 @@ export class Room {
       options: this.options,
       partners: this.partners,
       marathon: this.marathon,
+      tournament: this.tournament,
+      match: this.match,
       rematch: [...this.rematch],
       gone: this.gone,
     };
@@ -277,6 +335,20 @@ export class Room {
         options: this.marathon.options,
         outcome: marathonView(this.marathon),
       },
+      tournament: this.tournament && {
+        size: this.tournament.size,
+        entrants: this.tournament.entrants.map((p) => ({ ...p, connected: true })),
+        bracket: this.tournament.bracket,
+        outcome: this.tournament.outcome,
+      },
+      match: this.match && {
+        tournament: this.match.tournament,
+        round: this.match.round,
+        rounds: this.match.rounds,
+        draws: this.match.draws,
+        winner: this.match.winner,
+        forfeit: this.match.forfeit,
+      },
       rematch: [...this.rematch],
       gone: this.gone.map((p) => ({ ...p, connected: false })),
     };
@@ -312,6 +384,10 @@ interface LobbyHooks {
   finished(room: Room, awards: Award[], seconds: number): void;
   /** A marathon ended with a winner, who earns `bonus` points. */
   marathonWon?(room: Room, winner: PlayerId, bonus: number): void;
+  /** A tournament ended: its winner (`name`) earns `bonus` points. */
+  tournamentWon?(room: Room, winner: PlayerId, name: string, bonus: number): void;
+  /** A tournament match is ready for `playerId` in `room`. */
+  matchReady?(playerId: PlayerId, room: Room, tournament: Room): void;
   /** The room was closed. */
   closed(room: Room): void;
   /** A player sent a reaction to the room. */
@@ -346,6 +422,8 @@ export class Lobby {
     for (const room of this.rooms.values()) {
       clearTimeout(room.deadline);
       room.deadline = undefined;
+      clearTimeout(room.timer);
+      room.timer = undefined;
       for (const p of room.players) {
         clearTimeout(p.timer);
         p.timer = undefined;
@@ -362,7 +440,9 @@ export class Lobby {
    * leaves it: the game in progress comes first.
    */
   restore(s: RoomSnapshot, now = Date.now()): boolean {
-    if (this.frozen || !isGameId(s.gameId) || s.players.length === 0 || this.rooms.has(s.code)) return false;
+    // A started tournament has no players of its own: they play their matches in other rooms.
+    const hub = s.tournament?.bracket && !s.tournament.outcome;
+    if (this.frozen || !isGameId(s.gameId) || (s.players.length === 0 && !hub) || this.rooms.has(s.code)) return false;
     if (s.players.some((p) => this.playerRoom.get(p.id)?.status === 'playing')) return false;
     const room = new Room(s.code, s.gameId, s.hostId);
     room.players = s.players.map((p) => ({ ...p, tab: p.tab ?? null, socketId: null }));
@@ -374,6 +454,8 @@ export class Lobby {
     room.options = cleanOptions(room.game.options, s.options);
     room.partners = s.partners;
     room.marathon = s.marathon;
+    room.tournament = s.tournament ?? null;
+    room.match = s.match ?? null;
     room.rematch = new Set(s.rematch ?? []);
     room.gone = s.gone ?? [];
     try {
@@ -392,6 +474,9 @@ export class Lobby {
       this.away(room, p);
     }
     this.arm(room);
+    // Once its matches are restored too: a missing one is opened again.
+    if (room.tournament?.bracket) setTimeout(() => this.launch(room), RESUME_GRACE_MS);
+    if (room.match && !room.match.winner && room.status === 'finished') this.replay(room);
     return true;
   }
 
@@ -405,7 +490,10 @@ export class Lobby {
       : null;
   }
 
-  /** With `marathon` (`{ length, lang? }`, untrusted), a marathon room: `gameId` is ignored. */
+  /**
+   * With `marathon` (`{ length, lang? }`, untrusted), a marathon room: `gameId`
+   * is ignored. With `tournament` (`{ size }`, untrusted), a tournament room.
+   */
   create(
     playerId: PlayerId,
     socketId: string,
@@ -414,11 +502,17 @@ export class Lobby {
     gameId: unknown,
     marathon?: unknown,
     tab: string | null = null,
+    tournament?: unknown,
   ): Result<Room> {
     const m = marathon && typeof marathon === 'object' ? (marathon as { length?: unknown; lang?: unknown }) : null;
     if (m) {
       if (!isMarathonLength(m.length)) return fail(msg('Maratona non valida'));
       gameId = marathonGames()[0];
+    }
+    const size = tournament && typeof tournament === 'object' ? (tournament as { size?: unknown }).size : undefined;
+    if (tournament !== undefined && tournament !== null) {
+      if (!isTournamentSize(size)) return fail(msg('Torneo non valido'));
+      if (!tournamentGames().includes(gameId as GameId)) gameId = tournamentGames()[0];
     }
     if (!isGameId(gameId)) return fail(msg('Gioco sconosciuto'));
     if (this.frozen) return fail(UPDATING);
@@ -435,6 +529,7 @@ export class Lobby {
         options: [],
       };
     }
+    if (isTournamentSize(size)) room.tournament = { size, entrants: [], bracket: null, played: {}, outcome: null };
     this.rooms.set(room.code, room);
     this.addPlayer(room, playerId, socketId, name, look, tab);
     return ok(room);
@@ -460,8 +555,20 @@ export class Lobby {
       existing.tab = tab;
       this.attach(room, existing, socketId);
       this.hooks.changed(room);
+      // A tournament match starts as soon as both players are here.
+      if (room.match && !room.match.winner && room.status === 'lobby' && this.allHere(room)) this.begin(room);
       return ok(room);
     }
+    if (room.tournament?.bracket) {
+      // Once started, who entered follows the bracket from here; nobody else can enter.
+      if (!room.tournament.entrants.some((p) => p.id === playerId)) return fail(msg('Il torneo è già iniziato'));
+      this.unwatch(socketId);
+      room.spectators.add(socketId);
+      this.spectatorRoom.set(socketId, room);
+      this.hooks.changed(room);
+      return ok(room);
+    }
+    if (room.match) return fail(msg('Questa sfida è tra altri due giocatori'));
     if (room.status === 'playing') return fail(msg('Partita già in corso'));
     if (room.players.length >= room.maxPlayers) return fail(msg('La stanza è piena'));
     const busy = this.busy(playerId, room.code);
@@ -513,11 +620,12 @@ export class Lobby {
     const room = this.playerRoom.get(from);
     if (!room) return fail(msg('Non sei in una stanza'));
     if (room.status === 'playing') return fail(msg('Partita già in corso'));
+    if (room.match) return fail(msg('Questa sfida è tra altri due giocatori'));
     if (room.player(to)) return fail(msg('È già nella stanza'));
     if (room.players.length >= room.maxPlayers) return fail(msg('La stanza è piena'));
     room.invites.set(to, {
       from,
-      team: team && !room.marathon && !!room.game.teams?.(room.game.maxPlayers, room.options),
+      team: team && !room.marathon && !room.tournament && !!room.game.teams?.(room.game.maxPlayers, room.options),
     });
     return ok(room);
   }
@@ -538,6 +646,7 @@ export class Lobby {
     if (room.hostId !== playerId) return msg("Solo l'host può cambiare le regole");
     if (room.status === 'playing') return msg('Partita in corso');
     if (room.marathon) return msg('Nella maratona le regole si scelgono insieme al gioco');
+    if (room.match) return msg('Le regole le ha scelte chi ha creato il torneo');
     room.options = cleanOptions(room.game.options, raw);
     // The variants can turn the teams on or off (e.g. Domino in 4).
     this.seat(room);
@@ -580,6 +689,8 @@ export class Lobby {
     const room = this.playerRoom.get(playerId);
     if (!room) return msg('Non sei in una stanza');
     if (room.status === 'playing') return msg('Partita già in corso');
+    if (room.tournament) return this.startTournament(room, playerId);
+    if (room.match) return msg('La sfida parte da sola quando ci siete tutti e due');
     const m = room.marathon;
     if (m) {
       if (marathonOutcome(m)) {
@@ -615,7 +726,7 @@ export class Lobby {
     if (this.frozen) return UPDATING;
     const room = this.playerRoom.get(playerId);
     if (!room) return msg('Non sei in una stanza');
-    if (room.status !== 'finished' || room.marathon) return msg('Nessuna partita finita');
+    if (room.status !== 'finished' || room.marathon || room.match) return msg('Nessuna partita finita');
     if (want !== true) {
       room.rematch.delete(playerId);
       this.hooks.changed(room);
@@ -700,6 +811,7 @@ export class Lobby {
       room.awarded = Object.fromEntries(list.map((a) => [a.playerId, a.points]));
       this.hooks.finished(room, list, seconds);
       if (room.marathon) this.marathonGameOver(room, room.marathon, list, seconds);
+      if (room.match) this.matchGameOver(room, room.match, list, seconds);
     }
     this.hooks.changed(room);
     this.arm(room);
@@ -713,6 +825,156 @@ export class Lobby {
     const outcome = marathonView(room.marathon);
     // Lightning games earn no bonus (0): nothing to save.
     if (outcome?.winner && outcome.bonus > 0) this.hooks.marathonWon?.(room, outcome.winner, outcome.bonus);
+  }
+
+  /** In a tournament room, the host picks the game, before the start: its rules go back to the standard ones. */
+  setTournamentGame(playerId: PlayerId, gameId: unknown): string | null {
+    if (this.frozen) return UPDATING;
+    const room = this.playerRoom.get(playerId);
+    if (!room?.tournament) return msg('Non è un torneo');
+    if (room.hostId !== playerId) return msg("Solo l'host può scegliere il gioco");
+    if (room.tournament.bracket) return msg('Il torneo è già iniziato');
+    if (!isGameId(gameId) || !tournamentGames().includes(gameId)) return msg('Questo gioco non si può scegliere');
+    room.useGame(gameId, defaultOptions(getGame(gameId).options));
+    this.hooks.changed(room);
+    return null;
+  }
+
+  private allHere(room: Room) {
+    return room.players.length >= room.minPlayers && room.players.every((p) => p.socketId !== null);
+  }
+
+  /**
+   * The host starts the tournament once it's full: the players, in random
+   * order, make the bracket, and leave the room to play their matches. They
+   * follow the bracket from here as spectators.
+   */
+  private startTournament(room: Room, playerId: PlayerId): string | null {
+    const t = room.tournament!;
+    if (t.bracket) return msg('Il torneo è già iniziato');
+    if (room.hostId !== playerId) return msg("Solo l'host può avviare il torneo");
+    if (room.players.length < t.size) return msg('Il torneo non è ancora al completo');
+    const players = shuffle(room.players);
+    t.entrants = players.map(({ id, name, avatar, title, frame }) => ({ id, name, avatar, title, frame }));
+    t.bracket = newBracket(players.map((p) => p.id));
+    room.players = [];
+    room.status = 'playing';
+    for (const p of players) {
+      clearTimeout(p.timer);
+      this.playerRoom.delete(p.id);
+      if (p.socketId) {
+        room.spectators.add(p.socketId);
+        this.spectatorRoom.set(p.socketId, room);
+      }
+      this.hooks.left?.(p.id);
+    }
+    this.launch(room);
+    this.hooks.changed(room);
+    return null;
+  }
+
+  /**
+   * Opens a room for each match whose players are both known, and calls them
+   * in. A match whose room is gone (e.g. not restored after an update) gets a new one.
+   */
+  private launch(hub: Room) {
+    const t = hub.tournament;
+    if (this.frozen || this.rooms.get(hub.code) !== hub || !t?.bracket || t.outcome) return;
+    for (const { round, index, match } of readyMatches(t.bracket)) {
+      if (match.code !== null && this.rooms.get(match.code)?.match?.tournament === hub.code) continue;
+      const pair = [match.a!, match.b!];
+      const room = new Room(this.newCode(), hub.gameId, pair[0]);
+      room.options = { ...hub.options };
+      room.match = {
+        tournament: hub.code,
+        round,
+        index,
+        rounds: t.bracket!.length,
+        draws: 0,
+        winner: null,
+        forfeit: false,
+      };
+      t.bracket = t.bracket!.map((r, ri) =>
+        r.map((m, mi) => (ri === round && mi === index ? { ...m, code: room.code } : m)),
+      );
+      this.rooms.set(room.code, room);
+      for (const id of pair) {
+        // Out of the previous match's room (or any other), into this one: they come with the link.
+        this.leave(id);
+        const e = t.entrants.find((x) => x.id === id)!;
+        const p: Player = { ...e, socketId: null, tab: null };
+        room.players.push(p);
+        this.playerRoom.set(id, room);
+        this.away(room, p);
+      }
+      this.hooks.changed(room);
+      for (const id of pair) this.hooks.matchReady?.(id, room, hub);
+    }
+  }
+
+  /** Counts a finished game of a tournament match: a winner moves on, a draw is played again. */
+  private matchGameOver(room: Room, m: RoomMatch, list: Award[], seconds: number) {
+    const hub = this.rooms.get(m.tournament);
+    const t = hub?.tournament;
+    if (!hub || !t?.bracket) return;
+    for (const a of list) {
+      const p = t.played[a.playerId] ?? { games: 0, seconds: 0 };
+      t.played[a.playerId] = { games: p.games + 1, seconds: p.seconds + seconds };
+    }
+    const winners = room.result!.winners.filter((id) => room.player(id) && !/^cpu\d+$/.test(id));
+    if (winners.length === 1) return this.matchWon(room, m, winners[0]);
+    t.bracket = drawn(t.bracket, m.round, m.index);
+    m.draws++;
+    if (m.draws >= TOURNAMENT_MAX_DRAWS) {
+      // Too many draws: decided by lot.
+      const pair = room.players.map((p) => p.id);
+      return this.matchWon(room, m, pair[randomInt(pair.length)]);
+    }
+    this.replay(room);
+    this.hooks.changed(hub);
+  }
+
+  /** After a draw, the next game of a tournament match starts by itself. */
+  private replay(room: Room) {
+    clearTimeout(room.timer);
+    room.timer = setTimeout(() => {
+      room.timer = undefined;
+      if (this.frozen || !this.rooms.has(room.code) || room.status !== 'finished' || room.match?.winner) return;
+      this.begin(room);
+    }, REPLAY_MS);
+  }
+
+  /** `winner` won the match in `room` (`forfeit`: without a game): the bracket moves on. */
+  private matchWon(room: Room, m: RoomMatch, winner: PlayerId, forfeit = false) {
+    m.winner = winner;
+    m.forfeit = forfeit;
+    clearTimeout(room.timer);
+    room.timer = undefined;
+    const hub = this.rooms.get(m.tournament);
+    const t = hub?.tournament;
+    if (!hub || !t?.bracket) return;
+    t.bracket = decide(t.bracket, m.round, m.index, winner, forfeit);
+    const w = champion(t.bracket);
+    if (w) {
+      const played = t.played[w] ?? { games: 0, seconds: 0 };
+      t.outcome = { winner: w, bonus: tournamentBonus(t.size, played.games, played.seconds) };
+      hub.status = 'finished';
+      const name = t.entrants.find((p) => p.id === w)?.name ?? 'Giocatore';
+      if (t.outcome.bonus > 0) this.hooks.tournamentWon?.(hub, w, name, t.outcome.bonus);
+      // Kept for a while, to look at the bracket.
+      hub.timer = setTimeout(() => this.closeTournament(hub), TOURNAMENT_KEEP_MS);
+    } else {
+      // A moment to see the result before being called to the next match.
+      setTimeout(() => this.launch(hub), forfeit ? 0 : NEXT_MATCH_MS);
+    }
+    this.hooks.changed(hub);
+  }
+
+  private closeTournament(hub: Room) {
+    if (this.frozen || this.rooms.get(hub.code) !== hub || hub.players.length > 0) return;
+    this.rooms.delete(hub.code);
+    for (const s of hub.spectators) this.spectatorRoom.delete(s);
+    this.hooks.closed(hub);
   }
 
   private arm(room: Room) {
@@ -763,6 +1025,10 @@ export class Lobby {
   private interrupt(room: Room) {
     clearTimeout(room.deadline);
     room.deadline = undefined;
+    if (room.match) {
+      clearTimeout(room.timer);
+      room.timer = undefined;
+    }
     room.status = 'lobby';
     room.state = null;
     room.result = null;
@@ -798,7 +1064,12 @@ export class Lobby {
   /** A game is on. A marathon under way counts too: leaving would wipe it out. */
   private underWay(room: Room) {
     const m = room.marathon;
-    return room.status === 'playing' || (!!m && m.picks.length > 0 && !marathonOutcome(m));
+    return (
+      room.status === 'playing' ||
+      (!!m && m.picks.length > 0 && !marathonOutcome(m)) ||
+      // A tournament match waiting for its players, or to be played again after a draw.
+      (!!room.match && !room.match.winner)
+    );
   }
 
   /** The game a player can go back to: under way, with none of their tabs in it. */
@@ -811,7 +1082,9 @@ export class Lobby {
   /** A disconnected player keeps their seat for a while. */
   private away(room: Room, p: Player) {
     const busy = this.underWay(room);
-    const delay = busy ? GRACE_PLAYING_MS : GRACE_MS;
+    // Seated in a tournament match without having come yet: a shorter wait.
+    const delay =
+      p.tab === null && room.match && room.status === 'lobby' ? NO_SHOW_MS : busy ? GRACE_PLAYING_MS : GRACE_MS;
     clearTimeout(p.timer);
     p.waiting = false;
     p.timer = setTimeout(() => {
@@ -882,6 +1155,7 @@ export class Lobby {
     this.hooks.left?.(id);
     if (room.players.length === 0) {
       clearTimeout(room.deadline);
+      clearTimeout(room.timer);
       this.rooms.delete(room.code);
       for (const s of room.spectators) this.spectatorRoom.delete(s);
       this.hooks.closed(room);
@@ -889,6 +1163,11 @@ export class Lobby {
     }
     if (room.hostId === id) room.hostId = room.players[0].id;
     if (room.status === 'playing' && !out) this.interrupt(room);
+    if (room.match && !room.match.winner) {
+      // Who leaves a tournament match before it's decided loses it.
+      this.interrupt(room);
+      this.matchWon(room, room.match, room.players[0].id, true);
+    }
     if (room.marathon) {
       // A marathon is between two players: whoever joins starts a new one.
       room.resetMarathon();
