@@ -25,7 +25,7 @@ export const CATEGORY_LABELS: Record<GameCategory, { label: MessageDescriptor; i
 export const CATEGORY_FILTERS = CATEGORIES.map((value) => ({ value, ...CATEGORY_LABELS[value] }));
 
 /** The cards of the catalog's first page, in order (also their URL: `/games/<id>`). */
-export const SECTION_IDS = ['all', 'board', 'cards-dice', 'arcade', 'logic', 'casual'] as const;
+export const SECTION_IDS = ['all', 'board', 'cards-dice', 'arcade', 'casual', 'logic'] as const;
 export type SectionId = (typeof SECTION_IDS)[number];
 
 /**
@@ -40,8 +40,8 @@ export const SECTIONS: Record<
   board: { label: msg`Tavolo`, art: boardArt, categories: ['board'] },
   'cards-dice': { label: msg`Carte e Dadi`, art: cardsDiceArt, categories: ['cards', 'dice'] },
   arcade: { label: msg`Arcade`, art: arcadeArt, categories: ['arcade'] },
-  logic: { label: msg`Logica`, art: logicArt, categories: ['puzzle', 'words'] },
   casual: { label: msg`Casual`, art: casualArt, categories: ['quick'] },
+  logic: { label: msg`Logica`, art: logicArt, categories: ['puzzle', 'words'] },
 };
 
 export const isSectionId = (id: unknown): id is SectionId => SECTION_IDS.includes(id as SectionId);

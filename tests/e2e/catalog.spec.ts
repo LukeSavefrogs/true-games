@@ -10,8 +10,8 @@ test('the welcome page leads to the game catalog', async ({ page }) => {
     'Tavolo',
     'Carte e Dadi',
     'Arcade',
-    'Logica',
     'Casual',
+    'Logica',
     'Maratona',
   ]);
 });

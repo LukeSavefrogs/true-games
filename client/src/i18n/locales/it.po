@@ -6835,12 +6835,12 @@ msgid "Carte e Dadi"
 msgstr "Carte e Dadi"
 
 #: src/games/categories.ts
-msgid "Logica"
-msgstr "Logica"
-
-#: src/games/categories.ts
 msgid "Casual"
 msgstr "Casual"
+
+#: src/games/categories.ts
+msgid "Logica"
+msgstr "Logica"
 
 #: src/games/chess/ChessBoard.tsx
 msgid "Scacchiera"
