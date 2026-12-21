@@ -2,7 +2,7 @@
 
 ## Finding a game
 
-Tap **Browse our games** to open the catalogue.
+Tap **Browse our games**, then choose what to play: **All games**, **Board**, **Cards and Dice**, **Arcade**, **Casual** or **Logic**. A game can be in more than one. **Categories** takes you back to the choice.
 
 - Tap the star on a game to make it a favorite: favorites stay at the top, except in the two **Most played** orders.
 - The button with two arrows shows the order of the other games. Tap it to choose **Newest**, **Alphabetical**, **Most played by you** or **Most played by all**: your choice is remembered on this device.
@@ -29,7 +29,7 @@ The result shows over the table. Tap the arrow to make it smaller and look at th
 
 ## Marathon
 
-A challenge between two players over 3 or 5 different games. Tap **Marathon** under the catalogue's title.
+A challenge between two players over 3 or 5 different games. Tap **Marathon** next to the categories.
 
 1. Each player picks a game in turn. Games without a winner, such as Paper Secrets, are not in the list.
 2. You play them in order. Whoever wins the most games wins the marathon.

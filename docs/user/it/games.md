@@ -2,7 +2,7 @@
 
 ## Trovare un gioco
 
-Tocca **Sfoglia i nostri giochi** per aprire il catalogo.
+Tocca **Sfoglia i nostri giochi**, poi scegli a cosa giocare: **Tutti i giochi**, **Tavolo**, **Carte e Dadi**, **Arcade**, **Casual** o **Logica**. Un gioco può essere in più di una. **Categorie** ti riporta alla scelta.
 
 - Tocca la stellina di un gioco per metterlo tra i preferiti: i preferiti restano in cima, tranne nei due ordini **Più giocati**.
 - Il pulsante con due frecce mostra l'ordine degli altri giochi. Toccalo per scegliere **Più recenti**, **Ordine alfabetico**, **Più giocati da te** o **Più giocati da tutti**: la scelta resta salvata su questo dispositivo.
@@ -29,7 +29,7 @@ Il risultato appare sopra il tavolo. Tocca la freccia per rimpicciolirlo e guard
 
 ## Maratona
 
-Una sfida tra due giocatori su 3 o 5 giochi diversi. Tocca **Maratona** sotto il titolo del catalogo.
+Una sfida tra due giocatori su 3 o 5 giochi diversi. Tocca **Maratona** accanto alle categorie.
 
 1. A turno, ogni giocatore sceglie un gioco. I giochi senza un vincitore, come Segreti di carta, non sono nella lista.
 2. Si giocano in ordine. Vince la maratona chi vince più partite.

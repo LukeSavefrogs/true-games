@@ -5,8 +5,53 @@ test('the welcome page leads to the game catalog', async ({ page }) => {
   await open(page, '/');
   await page.getByRole('link', { name: 'Sfoglia i nostri giochi' }).click();
   await expect(page).toHaveURL(/\/games$/);
-  await expect(page.getByRole('link', { name: /Tris/ }).first()).toBeVisible();
-  await expect(page.getByRole('link', { name: /Scacchi/ }).first()).toBeVisible();
+  await expect(page.locator('.section-card strong')).toHaveText([
+    'Tutti i giochi',
+    'Tavolo',
+    'Carte e Dadi',
+    'Arcade',
+    'Casual',
+    'Logica',
+    'Maratona',
+  ]);
+});
+
+test('a section shows only its games, and all the games are listed once', async ({ page }) => {
+  await open(page, '/games');
+  const names = page.locator('.game-card strong');
+  await page.getByRole('link', { name: 'Carte e Dadi' }).click();
+  await expect(page).toHaveURL(/\/games\/cards-dice$/);
+  await expect(page.getByRole('link', { name: 'Briscola' })).toBeVisible();
+  await expect(page.getByRole('link', { name: 'Scacchi' })).toHaveCount(0);
+
+  await page.getByRole('link', { name: 'Categorie' }).click();
+  await page.getByRole('link', { name: 'Tutti i giochi' }).click();
+  await expect(page.getByRole('link', { name: 'Briscola' })).toBeVisible();
+  await expect(page.getByRole('link', { name: 'Scacchi' })).toBeVisible();
+  const all = await names.allTextContents();
+  expect(new Set(all).size).toBe(all.length);
+});
+
+test('filters are cleared in another section', async ({ page }) => {
+  await open(page, '/games/logic');
+  const search = page.getByRole('searchbox', { name: 'Cerca un gioco' });
+  await search.fill('sudoku');
+  await expect(page.locator('.game-card')).toHaveCount(1);
+  await page.getByRole('link', { name: 'Categorie' }).click();
+  await page.getByRole('link', { name: 'Arcade' }).click();
+  await expect(search).toHaveValue('');
+});
+
+test('a section opens at the top, even from a card further down', async ({ page }) => {
+  await page.setViewportSize({ width: 375, height: 500 });
+  await open(page, '/games');
+  const card = page.getByRole('link', { name: 'Logica' });
+  await card.scrollIntoViewIfNeeded();
+  expect(await page.evaluate(() => window.scrollY)).toBeGreaterThan(0);
+  await card.click();
+  await expect(page).toHaveURL(/\/games\/logic$/);
+  await expect(page.getByRole('heading', { name: 'Logica' })).toBeInViewport();
+  expect(await page.evaluate(() => window.scrollY)).toBe(0);
 });
 
 // Chrome's "Touch to Search" panel is not in the test browser: check what keeps it closed.
@@ -25,7 +70,7 @@ test('a tap on plain text is handled, but the text can still be selected', async
 });
 
 test('the chosen order shows on the button and is kept after a reload', async ({ page }) => {
-  await open(page, '/games');
+  await open(page, '/games/all');
   await page.getByRole('button', { name: 'Ordina: Più recenti' }).click();
   await page.getByRole('button', { name: 'Ordine alfabetico' }).click();
   const button = page.getByRole('button', { name: 'Ordina: Ordine alfabetico' });
@@ -37,7 +82,7 @@ test('the chosen order shows on the button and is kept after a reload', async ({
 });
 
 test('favorites go first, except in the orders by games played', async ({ page }) => {
-  await open(page, '/games');
+  await open(page, '/games/all');
   const first = page.locator('.game-card strong').first();
   await page.getByRole('button', { name: 'Aggiungi Tris ai preferiti' }).click();
   await expect(first).toHaveText('Tris');
@@ -69,7 +114,7 @@ test.describe('counts not ready', () => {
       await route.fulfill({ response, body: hide(await response.text()) });
     });
     await page.addInitScript(() => localStorage.setItem('veroplay:catalog-sort', 'popular'));
-    await open(page, '/games');
+    await open(page, '/games/all');
     // The saved choice waits; meanwhile the newest come first.
     await page.getByRole('button', { name: 'Ordina: Più recenti' }).click();
     await expect(page.getByRole('button', { name: 'Più giocati da tutti' })).toBeDisabled();
