@@ -86,14 +86,16 @@
   font-variant-numeric: tabular-nums;
 }
 /* In the reveal a sentence takes as much room as a drawing: the buttons below never move. */
-.dp-reveal .dp-sentence,
-.dp-reveal .dp-missing {
+.dp-reveal :is(.dp-sentence, .dp-missing),
+.watch .dp-summary :is(.dp-sentence, .dp-missing) {
   display: grid;
   place-items: center;
   align-content: center;
   width: 100%;
-  max-width: max(320px, min(100%, 100dvh - 27rem));
   aspect-ratio: 1;
+}
+.dp-reveal :is(.dp-sentence, .dp-missing) {
+  max-width: max(320px, min(100%, 100dvh - 27rem));
   margin-inline: auto;
   font-size: 1.6rem;
   line-height: 1.25;
@@ -239,13 +241,18 @@
 .watch .dp-summary {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
-  align-items: start;
+  align-items: end;
 }
 .watch .dp-summary > :not(.dp-step) {
   grid-column: 1 / -1;
 }
 .watch .dp-summary :is(.dp-sentence, .dp-missing) {
-  font-size: 1em;
+  padding: 5cqi;
+  font-size: 8.5cqi; /* the longest guess fits its square */
+  line-height: 1.2;
+}
+.watch .dp-summary .dp-step {
+  container-type: inline-size;
 }
 @media (max-aspect-ratio: 1 / 1) {
   .watch .dp-area {
