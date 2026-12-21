@@ -5,6 +5,7 @@ interface ImportMetaEnv {
   readonly VITE_TURN_GAP_MS?: string;
   readonly VITE_TURN_REMINDER_MS?: string;
   readonly VITE_CPU_PAUSE_LONGER_PERCENT?: string;
+  readonly VITE_DISCORD_URL?: string;
 }
 
 /** When each game was added (`id` → ISO date), from git at build time (vite/gameDates.ts). */

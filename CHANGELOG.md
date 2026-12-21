@@ -15,6 +15,7 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 - **Board Rent**: **Offer a draw** ends the game with no winner if all the other players accept.
 - **Board Rent**: **Lift mortgages** lifts several mortgages at once, showing the total before you confirm.
 - **Board Rent**: at an auction, **Raise…** lets you write your own bid, and the time stops while you write it.
+- **Discord**: a button in the top bar takes you to the site's Discord server.
 
 ### Changed
 

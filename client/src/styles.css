@@ -2908,6 +2908,9 @@ html:has(dialog:modal) {
 .topbar nav a {
   position: relative;
 }
+.topbar nav a.discord-link {
+  padding: 0;
+}
 .nav-badge {
   position: absolute;
   top: -4px;
