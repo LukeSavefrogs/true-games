@@ -18,6 +18,7 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 
 ### Fixed
 
+- **5 Dice**: the dice stay in sight on every screen, beside the score sheet or over its end, instead of ending up below it.
 - **Rooms**: on a computer, the row with the players is now in line with the rest of the page.
 
 ## [0.13.0] - 2026-12-21

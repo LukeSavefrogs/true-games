@@ -18,6 +18,7 @@ El formato se basa en [Keep a Changelog](https://keepachangelog.com/es-ES/1.1.0/
 
 ### Corregido
 
+- **5 Dice**: los dados quedan a la vista en cualquier pantalla, al lado de la hoja de puntos o sobre su final, en lugar de quedar más abajo.
 - **Salas**: en el ordenador, la fila de los jugadores ahora está alineada con el resto de la página.
 
 ## [0.13.0] - 2026-12-21
