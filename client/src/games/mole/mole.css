@@ -117,9 +117,6 @@
   color: var(--accent);
   border-color: color-mix(in srgb, var(--accent) 45%, var(--line));
 }
-.mole-mute {
-  flex: none;
-}
 
 .mole-timebar {
   width: 100%;

@@ -20,7 +20,6 @@ import {
 import { ChevronDown, ChevronLeft, ChevronRight, ChevronUp, Palette, Trophy } from 'lucide-react';
 import { useCallback, useEffect, useLayoutEffect, useRef, useState, type TouchEvent } from 'react';
 import { playSound } from '../../audio';
-import { MuteButton } from '../../components/AudioSettings';
 import { EndScreen } from '../../components/EndScreen';
 import { listNames, tr } from '../../i18n';
 import { reportSolo } from '../../net/solo';
@@ -397,7 +396,6 @@ function SnakeGame({ speed, record: initialRecord, controls, skin, onControls, o
         <span className="with-icon">
           <Trophy size={18} className="snake-trophy" aria-hidden /> {t`Record`}: <b>{best}</b>
         </span>
-        <MuteButton className="snake-mute" />
       </div>
 
       <div
