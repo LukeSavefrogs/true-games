@@ -19,6 +19,7 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 - **Game of the Goose**: the list of the players shows the square each one has reached. On a computer, or with the phone on its side, the dice are beside the board, always in sight.
 - **Ludo**: on a computer, or with the phone on its side, the die is beside the board, always in sight.
 - **Change!**: each group of cards has the picture of its player on the corner.
+- **Scopa and Dominoes**: the table looks like the other card games, with the players on it and whose turn it is at the top.
 
 ### Fixed
 
