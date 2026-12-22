@@ -283,7 +283,7 @@ export function FiveDiceTable({ view, players, you, onMove, Rules }: Props) {
                 </span>
               ))}
         </div>
-        {/* The tray is the button too. This one is for the keyboard and screen readers, and for one thumb on a phone. */}
+        {/* The tray is the button; this one is for the keyboard and screen readers. */}
         <button type="button" className="fd-sr" disabled={!canRoll} onClick={(e) => (e.stopPropagation(), roll())}>
           {view.rolls ? t`Rilancia i dadi non bloccati` : t`Lancia i dadi`}
         </button>

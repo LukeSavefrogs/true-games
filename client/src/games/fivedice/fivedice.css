@@ -466,29 +466,13 @@ button.fd-slot:not(:disabled) {
     height: var(--fd-tray);
     padding-block: 0.4rem 0.6rem;
   }
-  /* For one thumb: dice as big as the width allows, and a wide button to roll below them. */
+  /* For one thumb: dice as big as the width allows, and free space below them to tap and roll. */
   .fd-tray {
     --die-size: min(62px, (100vw - 5rem) / 5);
   }
   .fd-dice {
     gap: 0.5rem;
-  }
-  .fd-sr:not(.watch *) {
-    position: static;
-    width: 100%;
-    height: 2.9rem;
-    margin: 0.55rem 0 0;
-    overflow: visible;
-    clip-path: none;
-    border-radius: 14px;
-    background: var(--turn-color, var(--accent));
-    color: var(--on-accent);
-    font: inherit;
-    font-weight: 700;
-  }
-  .fd-sr:disabled {
-    background: var(--bg-2);
-    color: var(--muted);
+    margin-bottom: 3.45rem;
   }
   .fd-tray:not(.watch *) {
     position: fixed;
