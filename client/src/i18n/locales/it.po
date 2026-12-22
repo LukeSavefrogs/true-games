@@ -6634,6 +6634,10 @@ msgid "Loro"
 msgstr "Loro"
 
 #: src/games/burraco/BurracoTable.tsx
+msgid "{points} / {target} punti"
+msgstr "{points} / {target} punti"
+
+#: src/games/burraco/BurracoTable.tsx
 msgid "Smazzata {n}: carte distribuite"
 msgstr "Smazzata {n}: carte distribuite"
 
@@ -6870,8 +6874,8 @@ msgid "Computer"
 msgstr "Computer"
 
 #: src/games/burraco/BurracoTable.tsx
-msgid "Traguardo {target} punti · smazzata {n}"
-msgstr "Traguardo {target} punti · smazzata {n}"
+msgid "Smazzata {n}"
+msgstr "Smazzata {n}"
 
 #: src/games/burraco/BurracoTable.tsx
 msgid "con il computer: nessun punto in classifica"

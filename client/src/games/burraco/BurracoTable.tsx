@@ -218,6 +218,13 @@ export function BurracoTable({ view: v, name, canAct, you, onMove, error, tick }
     if (keys.length === 1) return plural(v.scores[keys[0]], { one: '# punto', other: '# punti' });
     return seats.map((seat) => `${who(seat)} ${v.scores[seat % teams]}`).join(' · ');
   };
+  /** On the board of a team: how far it is from the end of the match. */
+  const pointsToTarget = (team: number) => {
+    const seats = teamSeats(team);
+    // The two against one, with three players, don't share their points.
+    const points = seats.length > 1 && three ? pointsOf(seats) : v.scores[seats[0] % teams];
+    return t`${ph({ points })} / ${ph({ target: v.target })} punti`;
+  };
 
   function toggle(id: number) {
     if (justDragged() || !myTurn || v.phase !== 'play') return;
@@ -386,7 +393,7 @@ export function BurracoTable({ view: v, name, canAct, you, onMove, error, tick }
       >
         <header className="bu-team-head">
           <b>{teamName(team)}</b>
-          <span>{pointsOf(teamSeats(team))}</span>
+          <span>{pointsToTarget(team)}</span>
           {teamSeats(team).map((seat, _, all) => (
             <span key={seat} className="bu-count" title={t`Carte in mano di ${ph({ name: who(seat) })}`}>
               {all.length > 1
@@ -530,13 +537,13 @@ export function BurracoTable({ view: v, name, canAct, you, onMove, error, tick }
         }))}
         name={name}
         you={you}
+        info={
+          <>
+            {t`Smazzata ${ph({ n: v.round })}`}
+            {v.cpu.some(Boolean) && <> · {t`con il computer: nessun punto in classifica`}</>}
+          </>
+        }
       />
-      <p className="kb-rules">
-        {t`Traguardo ${ph({ target: v.target })} punti · smazzata ${ph({ n: v.round })}`}
-        {threeNote && <> · {threeNote}</>}
-        {v.cpu.some(Boolean) && <> · {t`con il computer: nessun punto in classifica`}</>}
-      </p>
-
       <p className={`status with-icon steady ${v.phase === 'over' ? 'done' : ''}`}>
         {status}
         {left !== null && playing && (
@@ -621,6 +628,7 @@ export function BurracoTable({ view: v, name, canAct, you, onMove, error, tick }
               )}
             </span>
           </span>
+          {threeNote && <p className="bu-three hint">{threeNote}</p>}
         </div>
 
         {me >= 0 ? teamArea(myTeam) : null}

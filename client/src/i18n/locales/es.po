@@ -6635,6 +6635,10 @@ msgid "Loro"
 msgstr "Ellos"
 
 #: src/games/burraco/BurracoTable.tsx
+msgid "{points} / {target} punti"
+msgstr "{points} / {target} puntos"
+
+#: src/games/burraco/BurracoTable.tsx
 msgid "Smazzata {n}: carte distribuite"
 msgstr "Mano {n}: cartas repartidas"
 
@@ -6871,8 +6875,8 @@ msgid "Computer"
 msgstr "Ordenador"
 
 #: src/games/burraco/BurracoTable.tsx
-msgid "Traguardo {target} punti · smazzata {n}"
-msgstr "Meta {target} puntos · mano {n}"
+msgid "Smazzata {n}"
+msgstr "Mano {n}"
 
 #: src/games/burraco/BurracoTable.tsx
 msgid "con il computer: nessun punto in classifica"

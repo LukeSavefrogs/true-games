@@ -215,6 +215,15 @@ button.bu-meld {
   flex-wrap: wrap;
   --card-w: 48px;
 }
+/* With three players: who plays alone. On its own line below the piles. */
+.bu-three {
+  flex-basis: 100%;
+  margin: 0;
+  text-align: center;
+}
+.bu-three::first-letter {
+  text-transform: uppercase;
+}
 .bu-discards {
   display: flex;
   flex-direction: column;
