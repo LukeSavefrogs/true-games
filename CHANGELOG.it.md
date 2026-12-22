@@ -18,7 +18,7 @@ Il formato si basa su [Keep a Changelog](https://keepachangelog.com/it-IT/1.1.0/
 
 ### Corretto
 
-- **5 Dice**: i dadi restano in vista su ogni schermo, accanto alla tabella dei punti o sopra la sua fine, invece di finire più in basso.
+- **5 Dice**: i dadi restano in vista su ogni schermo, sopra la tabella dei punti o accanto, invece di finire più in basso.
 - **Stanze**: su computer, la riga dei giocatori ora è allineata al resto della pagina.
 
 ## [0.13.0] - 2026-12-21
