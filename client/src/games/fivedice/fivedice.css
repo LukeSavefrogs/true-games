@@ -429,12 +429,15 @@ button.fd-slot:not(:disabled) {
  */
 @media (max-width: 559px) and (orientation: portrait) {
   :root {
-    --fd-tray: 7.7rem;
+    --fd-tray: 12.6rem;
     --fd-foot: calc(0.6rem + env(safe-area-inset-bottom));
   }
   /* What comes after the table (on one device) scrolls out from under the dice. */
   .app:has(.fd-table):not(:has(.watch)) {
     padding-bottom: calc(var(--fd-tray) + var(--fd-foot) + 0.8rem);
+  }
+  .app:has(.room.playing .fd-table) {
+    padding-bottom: calc(var(--fd-tray) + var(--fd-foot) + 0.3rem);
   }
   .fd-table {
     --fd-others: 0rem;
@@ -462,6 +465,30 @@ button.fd-slot:not(:disabled) {
     gap: 0;
     height: var(--fd-tray);
     padding-block: 0.4rem 0.6rem;
+  }
+  /* For one thumb: dice as big as the width allows, and a wide button to roll below them. */
+  .fd-tray {
+    --die-size: min(62px, (100vw - 5rem) / 5);
+  }
+  .fd-dice {
+    gap: 0.5rem;
+  }
+  .fd-sr:not(.watch *) {
+    position: static;
+    width: 100%;
+    height: 2.9rem;
+    margin: 0.55rem 0 0;
+    overflow: visible;
+    clip-path: none;
+    border-radius: 14px;
+    background: var(--turn-color, var(--accent));
+    color: var(--on-accent);
+    font: inherit;
+    font-weight: 700;
+  }
+  .fd-sr:disabled {
+    background: var(--bg-2);
+    color: var(--muted);
   }
   .fd-tray:not(.watch *) {
     position: fixed;
