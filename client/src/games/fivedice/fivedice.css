@@ -175,10 +175,10 @@
 }
 
 /* The tray: during your roll it lights up and a tap on it rolls the free dice.
-   The sheet is taller than most screens: the dice stay in sight over its end. */
+   The sheet is taller than most screens: the dice stay in sight above it while it scrolls. */
 .fd-tray {
   position: sticky;
-  bottom: calc(0.5rem + env(safe-area-inset-bottom));
+  top: 0.5rem;
   z-index: 2;
   display: flex;
   flex-direction: column;
@@ -355,8 +355,6 @@ button.fd-slot:not(:disabled) {
   .fd-tray {
     --die-size: 42px;
     grid-area: 3 / 2;
-    top: 0.5rem;
-    bottom: auto;
   }
   .fd-dice {
     gap: 0.6rem;
@@ -370,10 +368,15 @@ button.fd-slot:not(:disabled) {
 .room.playing .fd-rules {
   display: none;
 }
-/* Low phones: as much of the sheet as possible above the dice. */
+/* Where the bar of the room is a row at the top (see gameBar.css), below it. */
+@media (max-width: 559px), (max-width: 1099px) and (orientation: portrait) {
+  .room.playing .fd-tray {
+    top: calc(3.4rem + env(safe-area-inset-top));
+  }
+}
+/* Low phones: as much of the sheet as possible below the dice. */
 @media (max-width: 480px) and (max-height: 700px) {
   .fd-tray {
-    bottom: 0;
     gap: 0.2rem;
     padding-block: 0.4rem 0.6rem;
   }

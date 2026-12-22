@@ -8151,6 +8151,14 @@ msgid "Lanci: {rolls} di {max}"
 msgstr "Lanci: {rolls} di {max}"
 
 #: src/games/fivedice/FiveDiceTable.tsx
+msgid "Un altro 5 Dice: +{extra} punti, in qualunque casella lo segni"
+msgstr "Un altro 5 Dice: +{extra} punti, in qualunque casella lo segni"
+
+#: src/games/fivedice/FiveDiceTable.tsx
+msgid "Rilancia i dadi non bloccati"
+msgstr "Rilancia i dadi non bloccati"
+
+#: src/games/fivedice/FiveDiceTable.tsx
 msgid "Combinazione"
 msgstr "Combinazione"
 
@@ -8165,14 +8173,6 @@ msgstr "Altri 5 Dice (+{extra})"
 #: src/games/fivedice/FiveDiceTable.tsx
 msgid "TOTALE"
 msgstr "TOTALE"
-
-#: src/games/fivedice/FiveDiceTable.tsx
-msgid "Un altro 5 Dice: +{extra} punti, in qualunque casella lo segni"
-msgstr "Un altro 5 Dice: +{extra} punti, in qualunque casella lo segni"
-
-#: src/games/fivedice/FiveDiceTable.tsx
-msgid "Rilancia i dadi non bloccati"
-msgstr "Rilancia i dadi non bloccati"
 
 #: src/games/fivedice/FiveDiceTable.tsx
 #: src/games/index.ts

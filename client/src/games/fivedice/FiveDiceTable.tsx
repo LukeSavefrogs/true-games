@@ -189,6 +189,42 @@ export function FiveDiceTable({ view, players, you, onMove, Rules }: Props) {
         </div>
       </div>
 
+      <div
+        className={`fd-tray dice-roll ${canRoll ? 'ready' : ''} ${current === you ? '' : 'waiting'} ${dice ? '' : 'idle'}`}
+        style={{ ['--turn-color' as string]: current ? fiveDiceColor(view.turn) : undefined }}
+        onClick={roll}
+      >
+        <p className="fd-hint" aria-live="polite">
+          {hint}
+        </p>
+        {extra && (
+          <p className="fd-extra">{t`Un altro 5 Dice: +${ph({ extra: FIVEDICE_POINTS.extraFive })} punti, in qualunque casella lo segni`}</p>
+        )}
+        <div className="fd-dice">
+          {dice
+            ? dice.map((v, i) => (
+                <Die
+                  key={i}
+                  value={v}
+                  held={shownHeld(i)}
+                  rolling={rolling}
+                  canHold={mine && rollsLeft > 0}
+                  onToggle={() => toggle(i)}
+                />
+              ))
+            : Array.from({ length: FIVEDICE_DICE }, (_, i) => (
+                <span key={i} className="fd-slot">
+                  <span className="fd-ribbon off" aria-hidden />
+                  <DieFace value={1} />
+                </span>
+              ))}
+        </div>
+        {/* The tray is the button; this one is for the keyboard and screen readers. */}
+        <button type="button" className="fd-sr" disabled={!canRoll} onClick={(e) => (e.stopPropagation(), roll())}>
+          {view.rolls ? t`Rilancia i dadi non bloccati` : t`Lancia i dadi`}
+        </button>
+      </div>
+
       <div className="fd-sheet-wrap">
         <table className={`fd-sheet cols-${n}`}>
           <thead>
@@ -241,42 +277,6 @@ export function FiveDiceTable({ view, players, you, onMove, Rules }: Props) {
             </tr>
           </tfoot>
         </table>
-      </div>
-
-      <div
-        className={`fd-tray dice-roll ${canRoll ? 'ready' : ''} ${current === you ? '' : 'waiting'} ${dice ? '' : 'idle'}`}
-        style={{ ['--turn-color' as string]: current ? fiveDiceColor(view.turn) : undefined }}
-        onClick={roll}
-      >
-        <p className="fd-hint" aria-live="polite">
-          {hint}
-        </p>
-        {extra && (
-          <p className="fd-extra">{t`Un altro 5 Dice: +${ph({ extra: FIVEDICE_POINTS.extraFive })} punti, in qualunque casella lo segni`}</p>
-        )}
-        <div className="fd-dice">
-          {dice
-            ? dice.map((v, i) => (
-                <Die
-                  key={i}
-                  value={v}
-                  held={shownHeld(i)}
-                  rolling={rolling}
-                  canHold={mine && rollsLeft > 0}
-                  onToggle={() => toggle(i)}
-                />
-              ))
-            : Array.from({ length: FIVEDICE_DICE }, (_, i) => (
-                <span key={i} className="fd-slot">
-                  <span className="fd-ribbon off" aria-hidden />
-                  <DieFace value={1} />
-                </span>
-              ))}
-        </div>
-        {/* The tray is the button; this one is for the keyboard and screen readers. */}
-        <button type="button" className="fd-sr" disabled={!canRoll} onClick={(e) => (e.stopPropagation(), roll())}>
-          {view.rolls ? t`Rilancia i dadi non bloccati` : t`Lancia i dadi`}
-        </button>
       </div>
 
       <div className="fd-rules">
