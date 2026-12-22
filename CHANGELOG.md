@@ -15,6 +15,7 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 ### Changed
 
 - **Rooms**: during a game, online or on your device, a slim bar takes the place of the row with the players, so the game has more space and the chat button never covers it. Tap the avatars, or the name of the game when you play alone, to see the names, the rules, the room code and the spectator screen. It also shows the points, cards or time of each player, once instead of twice. On a computer the bar is beside the game, with the names always in sight.
+- **Burraco**: the target is next to the points of each team, and the number of the hand is in the list of the players, so the table has more space.
 - **Game of the Goose**: the list of the players shows the square each one has reached.
 
 ### Fixed
