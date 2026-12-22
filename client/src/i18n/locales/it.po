@@ -4065,10 +4065,12 @@ msgstr "Tema: notte"
 #: src/games/burraco/BurracoTable.tsx
 #: src/games/chess/ChessTable.tsx
 #: src/games/dama/DamaTable.tsx
+#: src/games/domino/DominoTable.tsx
 #: src/games/forza4/Forza4Table.tsx
 #: src/games/memory/MemoryTable.tsx
 #: src/games/rubamazzo/RubamazzoTable.tsx
 #: src/games/scartino/ScartinoTable.tsx
+#: src/games/scopa/ScopaTable.tsx
 #: src/games/tris/TrisLocal.tsx
 #: src/games/tris/TrisOnline.tsx
 msgid "Tocca a te"
@@ -5989,6 +5991,7 @@ msgstr "Scegli cosa vendere o ipotecare"
 #: src/games/boardrent/BoardRentTable.tsx
 #: src/games/briscola/BriscolaTable.tsx
 #: src/games/burraco/BurracoTable.tsx
+#: src/games/domino/DominoTable.tsx
 #: src/games/farkle/FarkleTable.tsx
 #: src/games/fivedice/FiveDiceTable.tsx
 #: src/games/habanero/HabaneroTable.tsx
@@ -5997,6 +6000,7 @@ msgstr "Scegli cosa vendere o ipotecare"
 #: src/games/oca/OcaTable.tsx
 #: src/games/rubamazzo/RubamazzoTable.tsx
 #: src/games/scartino/ScartinoTable.tsx
+#: src/games/scopa/ScopaTable.tsx
 #: src/games/tris/TrisOnline.tsx
 msgid "Tocca a {name}…"
 msgstr "Tocca a {name}…"
@@ -7556,13 +7560,13 @@ msgid "Mano {round} · si gioca a {target}"
 msgstr "Mano {round} · si gioca a {target}"
 
 #: src/games/domino/DominoTable.tsx
-msgid "a coppie"
-msgstr "a coppie"
+#: src/games/scopa/ScopaTable.tsx
+msgid "in coppia con {name}"
+msgstr "in coppia con {name}"
 
 #: src/games/domino/DominoTable.tsx
-#: src/games/scopa/ScopaTable.tsx
-msgid "compagno"
-msgstr "compagno"
+msgid "a coppie"
+msgstr "a coppie"
 
 #: src/games/domino/DominoTable.tsx
 msgid "{n} tessere"
@@ -7598,11 +7602,6 @@ msgstr "Attacca a sinistra"
 #: src/games/domino/DominoTable.tsx
 msgid "Attacca a destra"
 msgstr "Attacca a destra"
-
-#: src/games/domino/DominoTable.tsx
-#: src/games/scopa/ScopaTable.tsx
-msgid "in coppia con {name}"
-msgstr "in coppia con {name}"
 
 #: src/games/domino/DominoTable.tsx
 msgid "Nessuna tessera"
@@ -11083,10 +11082,6 @@ msgid "smazzate vinte"
 msgstr "smazzate vinte"
 
 #: src/games/scopa/ScopaTable.tsx
-msgid "prese {captures} · scope {sweeps}"
-msgstr "prese {captures} · scope {sweeps}"
-
-#: src/games/scopa/ScopaTable.tsx
 msgid "Partita secca: vince chi fa più punti in questa smazzata"
 msgstr "Partita secca: vince chi fa più punti in questa smazzata"
 
@@ -11101,6 +11096,10 @@ msgstr "Smazzata {round} · si gioca a {target}"
 #: src/games/scopa/ScopaTable.tsx
 msgid "Tavola vuota"
 msgstr "Tavola vuota"
+
+#: src/games/scopa/ScopaTable.tsx
+msgid "prese {captures} · scope {sweeps}"
+msgstr "prese {captures} · scope {sweeps}"
 
 #: src/games/scopa/ScopaTable.tsx
 msgid "Tocca una carta da giocare."

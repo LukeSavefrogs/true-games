@@ -21,7 +21,7 @@ function ScopaOnlineGame({ view, room, me, sendMove }: OnlineGameProps & { view:
 
   return (
     <div className="game-area">
-      <ScopaTable view={view} name={name} canPlay={!!me && current === me} onMove={sendMove} />
+      <ScopaTable view={view} name={name} canPlay={!!me && current === me} onMove={sendMove} you={me} />
       {!summary.open && (
         <TurnBanner
           current={current}

@@ -16,7 +16,6 @@ import {
   type DominoTile,
   type DominoView,
 } from '@veroplay/shared';
-import { Layers } from 'lucide-react';
 import { useEffect, useLayoutEffect, useRef, useState } from 'react';
 import { playSound, useOnIncrease } from '../../audio';
 import { SeatLabel, Seats } from '../../components/Seats';
@@ -52,6 +51,8 @@ interface Props {
   onMove: (move: DominoMove) => void;
   /** Changes when the clock restarts without a move (the local game after a summary). */
   clock?: number;
+  /** The player using this device, if it's always the same one. */
+  you?: string | null;
 }
 
 /** Room for the line on each side of the center (half tiles), from the board's width. */
@@ -70,7 +71,7 @@ function useHalfWidth() {
   return { ref, half };
 }
 
-export function DominoTable({ view, name, canPlay: canMove, onMove, clock = 0 }: Props) {
+export function DominoTable({ view, name, canPlay: canMove, onMove, clock = 0, you }: Props) {
   // A short pause after each move, before the next player can play.
   const settling = useTurnGap(view.turn);
   const canPlay = canMove && !settling;
@@ -155,6 +156,11 @@ export function DominoTable({ view, name, canPlay: canMove, onMove, clock = 0 }:
 
   const others = view.players.map((_, k) => ((me ?? 0) + k) % view.players.length).filter((i) => i !== me);
   const target = dominoTarget(view.options);
+  const status = !current
+    ? t`Fine partita`
+    : current === you
+      ? t`Tocca a te`
+      : t`Tocca a ${ph({ name: name(view.turn) })}…`;
 
   return (
     <div className="domino">
@@ -168,45 +174,38 @@ export function DominoTable({ view, name, canPlay: canMove, onMove, clock = 0 }:
         }))}
         name={(id) => name(view.players.indexOf(id))}
         you={me === null ? null : view.players[me]}
+        info={
+          <>
+            {target === null ? t`Mano secca` : t`Mano ${ph({ round: view.round })} · si gioca a ${ph({ target })}`}
+            {view.pairs && <> · {me === null ? t`a coppie` : t`in coppia con ${ph({ name: name((me + 2) % 4) })}`}</>}
+          </>
+        }
       />
-      <div className="dm-scores">
-        <span className="dm-round muted">
-          {target === null ? t`Mano secca` : t`Mano ${ph({ round: view.round })} · si gioca a ${ph({ target })}`}
-          {view.pairs && <> · {t`a coppie`}</>}
-        </span>
+      <p className={`status with-icon ${current ? '' : 'done'}`}>
+        {status}
         {turnSeat !== null && seconds !== null && (
-          <span className="dm-timer">
-            <TimerChip seconds={seconds} label={t`Tempo per la mossa`} active={turnSeat === me} />
-          </span>
+          <TimerChip seconds={seconds} label={t`Tempo per la mossa`} active={turnSeat === me} />
         )}
-      </div>
-
-      <div className="dm-seats">
-        {others.map((seat) => (
-          <div
-            key={seat}
-            className={`dm-seat ${seat === turnSeat ? 'active' : ''}`}
-            style={{ ['--side' as string]: sideColor(dominoSide(view, seat)) }}
-          >
-            <SeatLabel id={view.players[seat]} name={name(seat)} color={sideColor(dominoSide(view, seat))} />
-            {view.pairs && me !== null && dominoSide(view, me) === dominoSide(view, seat) && (
-              <span className="dm-partner muted">{t`compagno`}</span>
-            )}
-            <span className="dm-backs" aria-label={t`${ph({ n: view.handCounts[seat] })} tessere`}>
-              {Array.from({ length: view.handCounts[seat] }, (_, i) => (
-                <TileBack key={i} />
-              ))}
-              {view.handCounts[seat] === 0 && <span className="muted">—</span>}
-            </span>
-          </div>
-        ))}
-      </div>
+      </p>
 
       <div
         className="dm-board turn-halo"
         ref={ref}
         style={{ ['--turn-color' as string]: turnSeat !== null ? sideColor(dominoSide(view, turnSeat)) : undefined }}
       >
+        <div className="dm-seats">
+          {others.map((seat) => (
+            <div key={seat} className="dm-seat">
+              <SeatLabel id={view.players[seat]} name={name(seat)} color={sideColor(dominoSide(view, seat))} />
+              <span className="dm-backs" aria-label={t`${ph({ n: view.handCounts[seat] })} tessere`}>
+                {Array.from({ length: view.handCounts[seat] }, (_, i) => (
+                  <TileBack key={i} />
+                ))}
+                {view.handCounts[seat] === 0 && <span className="muted">—</span>}
+              </span>
+            </div>
+          ))}
+        </div>
         {(view.stockCount > 0 || view.players.length === 2) && (
           <button
             className={`dm-stock ${mustDraw ? 'ready' : ''}`}
@@ -215,9 +214,7 @@ export function DominoTable({ view, name, canPlay: canMove, onMove, clock = 0 }:
             title={t`Pozzo`}
           >
             {view.stockCount > 0 ? <TileBack horizontal /> : <span className="dm-stock-empty" />}
-            <span className="with-icon">
-              <Layers size={13} /> {view.stockCount}
-            </span>
+            <span className="dm-count">{view.stockCount}</span>
             {mustDraw && <b>{t`Pesca`}</b>}
           </button>
         )}
@@ -270,14 +267,7 @@ export function DominoTable({ view, name, canPlay: canMove, onMove, clock = 0 }:
       <LastMove view={view} name={name} />
 
       {me !== null && (
-        <div
-          className={`dm-me ${me === turnSeat ? 'active' : ''}`}
-          style={{ ['--side' as string]: sideColor(dominoSide(view, me)) }}
-        >
-          <span className="dm-seat-name">
-            {name(me)}
-            {view.pairs && <span className="muted"> · {t`in coppia con ${ph({ name: name((me + 2) % 4) })}`}</span>}
-          </span>
+        <div className="dm-me">
           <div className="dm-hand">
             {hand.map((tile) => {
               const ok = playable.some((p) => sameTile(p, tile));

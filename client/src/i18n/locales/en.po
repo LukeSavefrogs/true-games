@@ -4066,10 +4066,12 @@ msgstr "Theme: dark"
 #: src/games/burraco/BurracoTable.tsx
 #: src/games/chess/ChessTable.tsx
 #: src/games/dama/DamaTable.tsx
+#: src/games/domino/DominoTable.tsx
 #: src/games/forza4/Forza4Table.tsx
 #: src/games/memory/MemoryTable.tsx
 #: src/games/rubamazzo/RubamazzoTable.tsx
 #: src/games/scartino/ScartinoTable.tsx
+#: src/games/scopa/ScopaTable.tsx
 #: src/games/tris/TrisLocal.tsx
 #: src/games/tris/TrisOnline.tsx
 msgid "Tocca a te"
@@ -5990,6 +5992,7 @@ msgstr "Choose what to sell or mortgage"
 #: src/games/boardrent/BoardRentTable.tsx
 #: src/games/briscola/BriscolaTable.tsx
 #: src/games/burraco/BurracoTable.tsx
+#: src/games/domino/DominoTable.tsx
 #: src/games/farkle/FarkleTable.tsx
 #: src/games/fivedice/FiveDiceTable.tsx
 #: src/games/habanero/HabaneroTable.tsx
@@ -5998,6 +6001,7 @@ msgstr "Choose what to sell or mortgage"
 #: src/games/oca/OcaTable.tsx
 #: src/games/rubamazzo/RubamazzoTable.tsx
 #: src/games/scartino/ScartinoTable.tsx
+#: src/games/scopa/ScopaTable.tsx
 #: src/games/tris/TrisOnline.tsx
 msgid "Tocca a {name}…"
 msgstr "{name}'s turn…"
@@ -7557,13 +7561,13 @@ msgid "Mano {round} · si gioca a {target}"
 msgstr "Hand {round} · playing to {target}"
 
 #: src/games/domino/DominoTable.tsx
-msgid "a coppie"
-msgstr "in pairs"
+#: src/games/scopa/ScopaTable.tsx
+msgid "in coppia con {name}"
+msgstr "teamed with {name}"
 
 #: src/games/domino/DominoTable.tsx
-#: src/games/scopa/ScopaTable.tsx
-msgid "compagno"
-msgstr "partner"
+msgid "a coppie"
+msgstr "in pairs"
 
 #: src/games/domino/DominoTable.tsx
 msgid "{n} tessere"
@@ -7599,11 +7603,6 @@ msgstr "Place on the left"
 #: src/games/domino/DominoTable.tsx
 msgid "Attacca a destra"
 msgstr "Place on the right"
-
-#: src/games/domino/DominoTable.tsx
-#: src/games/scopa/ScopaTable.tsx
-msgid "in coppia con {name}"
-msgstr "teamed with {name}"
 
 #: src/games/domino/DominoTable.tsx
 msgid "Nessuna tessera"
@@ -11084,10 +11083,6 @@ msgid "smazzate vinte"
 msgstr "hands won"
 
 #: src/games/scopa/ScopaTable.tsx
-msgid "prese {captures} · scope {sweeps}"
-msgstr "captures {captures} · sweeps {sweeps}"
-
-#: src/games/scopa/ScopaTable.tsx
 msgid "Partita secca: vince chi fa più punti in questa smazzata"
 msgstr "Single game: whoever scores more points in this hand wins"
 
@@ -11102,6 +11097,10 @@ msgstr "Hand {round} · playing to {target}"
 #: src/games/scopa/ScopaTable.tsx
 msgid "Tavola vuota"
 msgstr "Empty table"
+
+#: src/games/scopa/ScopaTable.tsx
+msgid "prese {captures} · scope {sweeps}"
+msgstr "captures {captures} · sweeps {sweeps}"
 
 #: src/games/scopa/ScopaTable.tsx
 msgid "Tocca una carta da giocare."
