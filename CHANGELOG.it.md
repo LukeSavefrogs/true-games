@@ -15,7 +15,6 @@ Il formato si basa su [Keep a Changelog](https://keepachangelog.com/it-IT/1.1.0/
 ### Modificato
 
 - **Stanze**: durante una partita, online o sul tuo dispositivo, una barra sottile prende il posto della riga con i giocatori, così il gioco ha più spazio e il pulsante della chat non lo copre mai. Tocca gli avatar, o il nome del gioco quando giochi da solo, per vedere i nomi, le regole, il codice della stanza e lo schermo spettatore. Mostra anche punti, carte o tempo di ogni giocatore, una volta sola invece di due. Su computer la barra è accanto al gioco, con i nomi sempre in vista.
-- **Burraco**: sul telefono in verticale le tue carte restano in fondo allo schermo, mentre il tavolo scorre dietro. Tocca la freccia sopra di loro per chiuderle e vedere più tavolo.
 - **Gioco dell'Oca**: l'elenco dei giocatori mostra la casella raggiunta da ognuno.
 
 ### Corretto
