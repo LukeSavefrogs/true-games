@@ -429,7 +429,7 @@ button.fd-slot:not(:disabled) {
  */
 @media (max-width: 559px) and (orientation: portrait) {
   :root {
-    --fd-tray: 12.6rem;
+    --fd-tray: 11.7rem;
     --fd-foot: calc(0.6rem + env(safe-area-inset-bottom));
   }
   /* What comes after the table (on one device) scrolls out from under the dice. */
@@ -466,12 +466,8 @@ button.fd-slot:not(:disabled) {
     height: var(--fd-tray);
     padding-block: 0.4rem 0.6rem;
   }
-  /* For one thumb: dice as big as the width allows, and free space below them to tap and roll. */
-  .fd-tray {
-    --die-size: min(62px, (100vw - 5rem) / 5);
-  }
+  /* For one thumb: free space below the dice, to tap and roll. */
   .fd-dice {
-    gap: 0.5rem;
     margin-bottom: 3.45rem;
   }
   .fd-tray:not(.watch *) {
