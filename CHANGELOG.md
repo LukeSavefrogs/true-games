@@ -18,7 +18,7 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 
 ### Fixed
 
-- **5 Dice**: the dice stay in sight on every screen, below the score sheet or beside it, and on a phone the sheet scrolls inside its own box, with your column bigger than the others. Tap the face over a column to see whose it is, with their points.
+- **5 Dice**: the dice stay in sight on every screen, below the score sheet or beside it, and on a phone the sheet scrolls inside its own box, with your column bigger than the others. A wide button rolls the dice with one thumb. Tap the face over a column to see whose it is, with their points.
 - **Rooms**: on a computer, the row with the players is now in line with the rest of the page.
 
 ## [0.13.0] - 2026-12-21

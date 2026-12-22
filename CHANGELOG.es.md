@@ -18,7 +18,7 @@ El formato se basa en [Keep a Changelog](https://keepachangelog.com/es-ES/1.1.0/
 
 ### Corregido
 
-- **5 Dice**: los dados quedan a la vista en cualquier pantalla, debajo de la hoja de puntos o al lado, y en el móvil la hoja se desplaza dentro de su recuadro, con tu columna más grande que las demás. Toca la cara encima de una columna para ver de quién es, con sus puntos.
+- **5 Dice**: los dados quedan a la vista en cualquier pantalla, debajo de la hoja de puntos o al lado, y en el móvil la hoja se desplaza dentro de su recuadro, con tu columna más grande que las demás. Un botón ancho lanza los dados con un pulgar. Toca la cara encima de una columna para ver de quién es, con sus puntos.
 - **Salas**: en el ordenador, la fila de los jugadores ahora está alineada con el resto de la página.
 
 ## [0.13.0] - 2026-12-21

@@ -18,7 +18,7 @@ Il formato si basa su [Keep a Changelog](https://keepachangelog.com/it-IT/1.1.0/
 
 ### Corretto
 
-- **5 Dice**: i dadi restano in vista su ogni schermo, sotto la tabella dei punti o accanto, e sul telefono la tabella scorre nel suo riquadro, con la tua colonna più grande delle altre. Tocca il volto sopra una colonna per vedere di chi è, con i suoi punti.
+- **5 Dice**: i dadi restano in vista su ogni schermo, sotto la tabella dei punti o accanto, e sul telefono la tabella scorre nel suo riquadro, con la tua colonna più grande delle altre. Un pulsante largo lancia i dadi con un pollice. Tocca il volto sopra una colonna per vedere di chi è, con i suoi punti.
 - **Stanze**: su computer, la riga dei giocatori ora è allineata al resto della pagina.
 
 ## [0.13.0] - 2026-12-21
