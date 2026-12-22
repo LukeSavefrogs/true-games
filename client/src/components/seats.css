@@ -70,6 +70,11 @@
   height: 11px !important;
   margin: 0;
 }
+.seats-info {
+  margin: 0.2rem 0.5rem;
+  color: var(--muted);
+  font-size: 0.85rem;
+}
 .seat-label {
   display: inline-flex;
   align-items: center;

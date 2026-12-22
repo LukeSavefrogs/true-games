@@ -152,6 +152,8 @@ interface Props {
   keepGrid?: boolean;
   /** Tapping a player opens something about them. */
   onSelect?: (seat: number) => void;
+  /** About the match, to read once: below the players in their list. */
+  info?: ReactNode;
 }
 
 /**
@@ -159,7 +161,7 @@ interface Props {
  * game, or here where the bar has no room for them (or there is no bar: spectator
  * screens).
  */
-export function Seats({ seats, name, you, onTable = false, keepGrid = false, onSelect }: Props) {
+export function Seats({ seats, name, you, onTable = false, keepGrid = false, onSelect, info }: Props) {
   const bar = useContext(BarContext);
   const setCount = bar?.setCount;
   const setKeepGrid = bar?.setKeepGrid;
@@ -201,12 +203,27 @@ export function Seats({ seats, name, you, onTable = false, keepGrid = false, onS
       {draw('cell')}
     </div>
   );
-  if (!bar) return grid;
+  const about = info && <p className="seats-info">{info}</p>;
+  if (!bar)
+    return (
+      <>
+        {grid}
+        {about}
+      </>
+    );
   return (
     <>
       {grid}
       {closed && bar.chips && createPortal(draw('chip'), bar.chips)}
-      {(bar.shape === 'wide' || bar.open) && bar.list && createPortal(draw('row'), bar.list)}
+      {(bar.shape === 'wide' || bar.open) &&
+        bar.list &&
+        createPortal(
+          <>
+            {draw('row')}
+            {about}
+          </>,
+          bar.list,
+        )}
     </>
   );
 }
