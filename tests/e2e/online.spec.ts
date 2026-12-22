@@ -20,8 +20,14 @@ test('online room: players and reactions stay at hand during a game', async ({ b
   await anna.getByRole('button', { name: 'Giocatori' }).click();
   await expect(list.getByText('Bruno')).toBeVisible();
   await expect(list.getByRole('button', { name: code })).toBeVisible();
+  await list.getByRole('button', { name: /Regole/ }).click();
+  await expect(anna.getByRole('dialog', { name: /Regole/ })).toBeVisible();
+  await anna.getByRole('button', { name: 'Chiudi' }).click();
   await anna.keyboard.press('Escape');
   await expect(list).toBeHidden();
+  // The sound is always at hand.
+  await anna.getByRole('button', { name: "Disattiva l'audio" }).click();
+  await expect(anna.getByRole('button', { name: "Attiva l'audio" })).toBeVisible();
   // A reaction says who sent it, inside the bar.
   await bruno.getByRole('button', { name: 'Reazioni' }).click();
   await bruno.getByRole('button', { name: '🔥' }).click();
