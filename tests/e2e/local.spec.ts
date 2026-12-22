@@ -134,9 +134,9 @@ test('against the computer, the bar shows who plays', async ({ page }) => {
 
 test('on a phone held upright, your cards stay at the bottom and fold', async ({ page }) => {
   await page.setViewportSize({ width: 360, height: 640 });
-  await open(page, '/game/scopa/cpu');
-  await page.getByRole('button', { name: '1 avversario' }).click();
-  const hand = page.locator('.sp-hand');
+  await open(page, '/game/burraco/cpu');
+  await page.getByRole('button', { name: 'Inizia', exact: true }).click();
+  const hand = page.locator('.bu-hand');
   const handle = page.getByRole('button', { name: 'Le tue carte' });
   await expect(hand).toBeInViewport({ ratio: 1 });
   await handle.click();
