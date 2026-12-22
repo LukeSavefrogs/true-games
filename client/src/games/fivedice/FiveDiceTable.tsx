@@ -18,7 +18,8 @@ import {
 import { Dices, Info } from 'lucide-react';
 import { Fragment, useEffect, useRef, useState, type ComponentType } from 'react';
 import { playSound, useOnIncrease } from '../../audio';
-import { SeatLabel, Seats } from '../../components/Seats';
+import { PlayerDialog } from '../../components/PlayerDialog';
+import { SeatLabel, Seats, useHostId } from '../../components/Seats';
 import { RulesButton } from '../../components/RulesButton';
 import { TurnBanner } from '../../components/TurnBanner';
 import { tr } from '../../i18n';
@@ -30,7 +31,7 @@ import './fivedice.css';
 
 export const fiveDiceColor = (seat: number) => `var(--fd-p${seat})`;
 
-type Seat = Pick<PlayerInfo, 'id' | 'name' | 'avatar' | 'frame'>;
+type Seat = Pick<PlayerInfo, 'id' | 'name' | 'avatar' | 'frame'> & Partial<PlayerInfo>;
 
 interface Props {
   view: FiveDiceState;
@@ -54,7 +55,6 @@ export function FiveDiceTable({ view, players, you, onMove, Rules }: Props) {
   const n = view.players.length;
   const columns = Array.from({ length: n }, (_, i) => (Math.max(0, mySeat) + i) % n);
   const nameOf = (seat: number) => players.find((p) => p.id === view.players[seat])?.name ?? '?';
-  const label = (seat: number) => (seat === mySeat ? t`Tu` : nameOf(seat));
   const totals = view.sheets.map((s, i) => fiveDiceTotals(s, view.extraFives[i]));
 
   // Locked dice, by position: yours to choose, cleared at every turn.
@@ -62,6 +62,10 @@ export function FiveDiceTable({ view, players, you, onMove, Rules }: Props) {
   useEffect(() => setHeld([]), [view.turn, view.winners]);
   // Others' locks come from the last roll.
   const shownHeld = (i: number) => (mine ? held.includes(i) : !!view.held[i]);
+
+  // Whose column was tapped: faces and colors can look alike, names can't.
+  const [who, setWho] = useState<number | null>(null);
+  const hostId = useHostId();
 
   // The box shown in the help dialog.
   const [help, setHelp] = useState<FiveDiceBox | null>(null);
@@ -184,11 +188,18 @@ export function FiveDiceTable({ view, players, you, onMove, Rules }: Props) {
                   className={`${seat === view.turn && !over ? 'active' : ''} ${mineClass(seat)}`}
                   style={{ ['--c' as string]: fiveDiceColor(seat) }}
                 >
-                  {seat === mySeat ? (
-                    label(seat)
-                  ) : (
-                    <SeatLabel id={view.players[seat]} name={nameOf(seat)} color={fiveDiceColor(seat)} />
-                  )}
+                  <button
+                    type="button"
+                    className="fd-who"
+                    onClick={() => setWho(seat)}
+                    aria-label={t`Informazioni su ${ph({ name: nameOf(seat) })}`}
+                  >
+                    {seat === mySeat ? (
+                      t`Tu`
+                    ) : (
+                      <SeatLabel id={view.players[seat]} name={nameOf(seat)} color={fiveDiceColor(seat)} />
+                    )}
+                  </button>
                 </th>
               ))}
             </tr>
@@ -288,6 +299,38 @@ export function FiveDiceTable({ view, players, you, onMove, Rules }: Props) {
       </div>
 
       <BoxDialog ref={helpDialog} box={help} />
+      <PlayerDialog
+        player={
+          who === null
+            ? null
+            : {
+                ...players.find((p) => p.id === view.players[who]),
+                name: nameOf(who),
+                color: fiveDiceColor(who),
+                you: who === mySeat,
+                host: view.players[who] === hostId,
+              }
+        }
+        onClose={() => setWho(null)}
+      >
+        {who !== null && (
+          <dl>
+            <dt>{t`Totale`}</dt>
+            <dd>{totals[who].total}</dd>
+            <dt>{t`Numeri`}</dt>
+            <dd>
+              {totals[who].upper} / {FIVEDICE_POINTS.upperTarget}
+              {totals[who].bonus > 0 && ` (+${totals[who].bonus})`}
+            </dd>
+            <dt>{t`Combinazioni`}</dt>
+            <dd>{totals[who].lower + totals[who].extra}</dd>
+            <dt>{t`Caselle segnate`}</dt>
+            <dd>
+              {fiveDiceFilled(view.sheets[who])} / {FIVEDICE_ROUNDS}
+            </dd>
+          </dl>
+        )}
+      </PlayerDialog>
 
       <TurnBanner
         current={current}

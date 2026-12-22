@@ -1,0 +1,49 @@
+.player-dialog {
+  width: min(92vw, 340px);
+}
+.player-dialog-head {
+  display: flex;
+  align-items: center;
+  gap: 0.9rem;
+}
+.player-dialog-head > div {
+  flex: 1;
+  min-width: 0;
+}
+.player-dialog-head h2 {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.35rem;
+  margin: 0;
+  overflow-wrap: anywhere;
+}
+.player-dialog-head h2 small {
+  color: var(--muted);
+  font-size: 0.7em;
+}
+.player-dialog-head .icon-btn {
+  align-self: flex-start;
+}
+/* The same face as in the list of the players (see seats.css). */
+.player-dialog-head .avatar {
+  background: var(--seat);
+  color: var(--on-accent);
+  box-shadow: 0 0 0 3px var(--seat);
+}
+/* What the game says about them. */
+.player-dialog dl {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 0.45rem 1rem;
+  margin: 1.1rem 0 0;
+}
+.player-dialog dt {
+  color: var(--muted);
+}
+.player-dialog dd {
+  margin: 0;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  text-align: right;
+}

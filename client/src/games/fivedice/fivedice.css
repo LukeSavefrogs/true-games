@@ -173,6 +173,26 @@
   background: color-mix(in srgb, var(--fd-me, var(--accent)) 9%, transparent);
   font-weight: 700;
 }
+.fd-sheet thead th:has(.fd-who) {
+  padding: 0;
+}
+.fd-who {
+  width: 100%;
+  min-height: 2rem;
+  padding: 0.2rem 0.3rem;
+  border: 0;
+  background: none;
+  color: inherit;
+  font: inherit;
+  cursor: pointer;
+}
+.fd-who:hover {
+  background: color-mix(in srgb, var(--c) 12%, transparent);
+}
+.fd-who:focus-visible {
+  outline: 2px solid var(--c);
+  outline-offset: -2px;
+}
 .fd-sheet thead .seat-label {
   justify-content: center;
 }

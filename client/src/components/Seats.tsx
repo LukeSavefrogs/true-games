@@ -114,6 +114,9 @@ export function useSeatsBar() {
   return useContext(BarContext)!;
 }
 
+/** Who leads the room around the game, if any. */
+export const useHostId = () => useContext(BarContext)?.room.hostId;
+
 /** Whether the closed bar has room for the players of the game (when wide, its list is always open instead). */
 export function seatsClosed(count: number, shape: BarShape) {
   return shape === 'thin' ? count <= MAX_THIN : shape === 'row' && count <= MAX_ROW;

@@ -3215,6 +3215,7 @@ msgstr "It will update by itself when you leave the game."
 #: src/components/AutoUpdate.tsx
 #: src/components/ChallengeDialog.tsx
 #: src/components/InviteToasts.tsx
+#: src/components/PlayerDialog.tsx
 #: src/components/RoomInvites.tsx
 #: src/components/RulesButton.tsx
 #: src/components/cards/match.tsx
@@ -3668,6 +3669,61 @@ msgstr "Hide password"
 msgid "Mostra password"
 msgstr "Show password"
 
+#: src/components/PlayerDialog.tsx
+#: src/components/RematchStatus.tsx
+#: src/components/Seats.tsx
+#: src/games/airhockey/AirHockeyLocal.tsx
+#: src/games/battleship/BattleshipLocal.tsx
+#: src/games/boardrent/BoardRentLocal.tsx
+#: src/games/briscola/BriscolaLocal.tsx
+#: src/games/briscola/BriscolaTable.tsx
+#: src/games/burraco/BurracoLocal.tsx
+#: src/games/burraco/BurracoTable.tsx
+#: src/games/chess/ChessLocal.tsx
+#: src/games/dama/DamaLocal.tsx
+#: src/games/domino/DominoLocal.tsx
+#: src/games/farkle/FarkleLocal.tsx
+#: src/games/fivedice/FiveDiceLocal.tsx
+#: src/games/fivedice/FiveDiceTable.tsx
+#: src/games/forza4/Forza4Local.tsx
+#: src/games/habanero/HabaneroLocal.tsx
+#: src/games/habanero/HabaneroTable.tsx
+#: src/games/kaboo/KabooLocal.tsx
+#: src/games/kaboo/KabooTable.tsx
+#: src/games/ludo/LudoLocal.tsx
+#: src/games/memory/MemoryLocal.tsx
+#: src/games/oca/OcaLocal.tsx
+#: src/games/oca/OcaTable.tsx
+#: src/games/rps/RpsLocal.tsx
+#: src/games/rubamazzo/RubamazzoLocal.tsx
+#: src/games/rubamazzo/RubamazzoTable.tsx
+#: src/games/scartino/ScartinoLocal.tsx
+#: src/games/scartino/ScartinoTable.tsx
+#: src/games/scopa/ScopaLocal.tsx
+#: src/games/solitaire/SolitaireLocal.tsx
+#: src/games/solitaire/SolitaireSolo.tsx
+#: src/games/tris/TrisLocal.tsx
+msgid "Tu"
+msgstr "You"
+
+#: src/components/PlayerDialog.tsx
+#: src/components/Seats.tsx
+msgid "(tu)"
+msgstr "(you)"
+
+#: src/components/PlayerDialog.tsx
+#: src/components/RoomPlayers.tsx
+#: src/components/Seats.tsx
+#: src/pages/WatchPage.tsx
+msgid "Host"
+msgstr "Host"
+
+#: src/components/PlayerDialog.tsx
+#: src/components/RoomPlayers.tsx
+#: src/components/Seats.tsx
+msgid "Scollegato"
+msgstr "Disconnected"
+
 #: src/components/PresenceTag.tsx
 msgid "Online"
 msgstr "Online"
@@ -3809,42 +3865,6 @@ msgid "Nuova partita"
 msgstr "New game"
 
 #: src/components/RematchStatus.tsx
-#: src/components/Seats.tsx
-#: src/games/airhockey/AirHockeyLocal.tsx
-#: src/games/battleship/BattleshipLocal.tsx
-#: src/games/boardrent/BoardRentLocal.tsx
-#: src/games/briscola/BriscolaLocal.tsx
-#: src/games/briscola/BriscolaTable.tsx
-#: src/games/burraco/BurracoLocal.tsx
-#: src/games/burraco/BurracoTable.tsx
-#: src/games/chess/ChessLocal.tsx
-#: src/games/dama/DamaLocal.tsx
-#: src/games/domino/DominoLocal.tsx
-#: src/games/farkle/FarkleLocal.tsx
-#: src/games/fivedice/FiveDiceLocal.tsx
-#: src/games/fivedice/FiveDiceTable.tsx
-#: src/games/forza4/Forza4Local.tsx
-#: src/games/habanero/HabaneroLocal.tsx
-#: src/games/habanero/HabaneroTable.tsx
-#: src/games/kaboo/KabooLocal.tsx
-#: src/games/kaboo/KabooTable.tsx
-#: src/games/ludo/LudoLocal.tsx
-#: src/games/memory/MemoryLocal.tsx
-#: src/games/oca/OcaLocal.tsx
-#: src/games/oca/OcaTable.tsx
-#: src/games/rps/RpsLocal.tsx
-#: src/games/rubamazzo/RubamazzoLocal.tsx
-#: src/games/rubamazzo/RubamazzoTable.tsx
-#: src/games/scartino/ScartinoLocal.tsx
-#: src/games/scartino/ScartinoTable.tsx
-#: src/games/scopa/ScopaLocal.tsx
-#: src/games/solitaire/SolitaireLocal.tsx
-#: src/games/solitaire/SolitaireSolo.tsx
-#: src/games/tris/TrisLocal.tsx
-msgid "Tu"
-msgstr "You"
-
-#: src/components/RematchStatus.tsx
 msgid "Ha chiesto la rivincita"
 msgstr "Asked for a rematch"
 
@@ -3942,17 +3962,6 @@ msgid "tu"
 msgstr "you"
 
 #: src/components/RoomPlayers.tsx
-#: src/components/Seats.tsx
-#: src/pages/WatchPage.tsx
-msgid "Host"
-msgstr "Host"
-
-#: src/components/RoomPlayers.tsx
-#: src/components/Seats.tsx
-msgid "Scollegato"
-msgstr "Disconnected"
-
-#: src/components/RoomPlayers.tsx
 msgid "Squadra {n}"
 msgstr "Team {n}"
 
@@ -3979,10 +3988,6 @@ msgstr "How to play"
 #: src/components/RulesLayout.tsx
 msgid "Come si vince"
 msgstr "How to win"
-
-#: src/components/Seats.tsx
-msgid "(tu)"
-msgstr "(you)"
 
 #: src/components/ShareProfile.tsx
 msgid "Il profilo di {name}"
@@ -6827,6 +6832,7 @@ msgid "La coppia divide i punti a metà, arrotondati per eccesso alla decina"
 msgstr "The pair splits the points in half, rounded up to the ten"
 
 #: src/games/burraco/BurracoTable.tsx
+#: src/games/fivedice/FiveDiceTable.tsx
 #: src/games/kaboo/KabooTable.tsx
 #: src/games/scopa/ScopaTable.tsx
 msgid "Totale"
@@ -7723,6 +7729,7 @@ msgid "Due tris"
 msgstr "Two triplets"
 
 #: src/games/farkle/FarkleCombos.tsx
+#: src/games/fivedice/FiveDiceTable.tsx
 msgid "Combinazioni"
 msgstr "Combinations"
 
@@ -8144,6 +8151,10 @@ msgid "Combinazione"
 msgstr "Combination"
 
 #: src/games/fivedice/FiveDiceTable.tsx
+msgid "Informazioni su {name}"
+msgstr "About {name}"
+
+#: src/games/fivedice/FiveDiceTable.tsx
 msgid "Bonus (+{bonus})"
 msgstr "Bonus (+{bonus})"
 
@@ -8179,6 +8190,16 @@ msgstr "Roll the unlocked dice again"
 #: src/games/index.ts
 msgid "5 Dice"
 msgstr "5 Dice"
+
+#: src/games/fivedice/FiveDiceTable.tsx
+#: src/games/sudoku/SudokuLocal.tsx
+#: src/games/sudoku/SudokuOnline.tsx
+msgid "Numeri"
+msgstr "Numbers"
+
+#: src/games/fivedice/FiveDiceTable.tsx
+msgid "Caselle segnate"
+msgstr "Boxes filled"
 
 #: src/games/fivedice/boxes.ts
 msgid "Assi (1)"
@@ -11944,11 +11965,6 @@ msgstr "Hint"
 #: src/games/sudoku/SudokuOnline.tsx
 msgid "Appunti"
 msgstr "Notes"
-
-#: src/games/sudoku/SudokuLocal.tsx
-#: src/games/sudoku/SudokuOnline.tsx
-msgid "Numeri"
-msgstr "Numbers"
 
 #: src/games/sudoku/SudokuLocal.tsx
 #: src/games/sudoku/SudokuOnline.tsx
