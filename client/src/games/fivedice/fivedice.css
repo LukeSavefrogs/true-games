@@ -449,12 +449,6 @@ button.fd-slot:not(:disabled) {
   .room.playing .fd-table {
     --fd-above: calc(4rem + env(safe-area-inset-top));
   }
-  .fd-table:has(> .seats) {
-    --fd-others: 2.9rem;
-  }
-  .fd-table:has(> .seats[data-count="4"]) {
-    --fd-others: 5.7rem;
-  }
   /* The totals are with the names, above. */
   .fd-sheet tfoot {
     display: none;

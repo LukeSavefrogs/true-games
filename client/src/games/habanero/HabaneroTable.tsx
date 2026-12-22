@@ -657,6 +657,7 @@ export function HabaneroTable({ view: v, name, canAct, you, onMove, tick, autoPa
         }))}
         name={name}
         you={you}
+        keepGrid
       />
 
       <p className={`status with-icon steady ${v.phase === 'over' ? 'done' : ''}`}>

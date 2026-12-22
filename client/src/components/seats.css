@@ -183,23 +183,8 @@
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 }
-/* Held upright, where the table needs all the height: four players on one row. */
-@media (max-width: 559px) and (orientation: portrait) {
-  :is(.room-main:has(.dock), .oca-area) .seats[data-count="4"] {
-    gap: 0.3rem;
-    grid-template-columns: repeat(4, minmax(0, 1fr));
-  }
-  :is(.room-main:has(.dock), .oca-area) .seats[data-count="4"] .seat {
-    column-gap: 0.35em;
-    padding: 0 0.1em 0 0.25em;
-    font-size: 0.78rem;
-  }
-  :is(.room-main:has(.dock), .oca-area) .seats[data-count="4"] .seat-name small {
-    display: none;
-  }
-}
 
-/* Two players in the row at the top. */
+/* In the row at the top. */
 .seat.chip {
   flex: 1 1 0;
   height: 2.6rem;
@@ -208,6 +193,35 @@
 .seat.chip :is(.seat-name small, .seat-tag),
 .seat.chip > .lucide {
   display: none;
+}
+/* Three or four on a phone: the figure goes below the avatar, and the names are in the list. */
+@media (max-width: 559px) {
+  .bar-chips:has(.seat:nth-child(3)) .seat.chip {
+    /* A long figure takes some width from the others. */
+    flex: 1 0 auto;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    gap: 2px;
+    padding: 0 2px;
+    font-size: 0.72rem;
+    line-height: 1;
+  }
+  .bar-chips:has(.seat:nth-child(3)) .seat-mark {
+    zoom: 0.75;
+  }
+  .bar-chips:has(.seat:nth-child(3)) .seat.chip > .seat-value {
+    margin: 0;
+  }
+  .bar-chips:has(.seat:nth-child(3)) .seat-progress {
+    display: none;
+  }
+  .bar-chips:has(.seat:nth-child(3)) .seat-name {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    clip-path: inset(50%);
+  }
 }
 /* The thin column has no room beside the avatars: the figure goes below. */
 @media (min-width: 560px) and (orientation: landscape) and (max-width: 1099px) {

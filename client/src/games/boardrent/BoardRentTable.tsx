@@ -263,6 +263,7 @@ export function BoardRentTable({ view, name, you, onMove, tick, onBusy, ended = 
             }))}
             name={name}
             you={you}
+            keepGrid
             onSelect={(player) => setOpen({ kind: 'estate', player })}
           />
         </div>

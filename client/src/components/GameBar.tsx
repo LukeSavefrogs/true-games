@@ -64,7 +64,7 @@ export function GameBar({ title, onExit, me = '', links, rules, children }: Prop
     .sort((a, b) => reactions[b.id].key - reactions[a.id].key)
     .at(0);
 
-  const closed = count !== null && seatsClosed(count, bar.shape);
+  const closed = count !== null && seatsClosed(count, bar.shape, bar.keepGrid);
   // The grid under the bar already shows who plays: here only the way to the rest.
   const below = bar.shape === 'row' && count !== null && !closed && count <= 6;
   // Nobody to list, e.g. alone: only the way to the panel, if there is something in it.

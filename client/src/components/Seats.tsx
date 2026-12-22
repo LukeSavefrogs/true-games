@@ -63,8 +63,10 @@ function onShape(changed: () => void) {
 
 /** More players than this don't fit in the bar with their figures. */
 const MAX_THIN = 6;
-/** In the row at the top, the names of two players fit; the others go in a grid below it. */
-const MAX_ROW = 2;
+/** The same in the row at the top (on phones, from three players without names): the others go in a grid below it. */
+const MAX_ROW = 4;
+/** The most in that row for games that keep the grid (see `keepGrid`). */
+const MAX_ROW_GRID = 2;
 
 interface Bar {
   /** The room online, null on one device. */
@@ -77,6 +79,9 @@ interface Bar {
   /** How many players the game on screen lists: null if it doesn't. */
   count: number | null;
   setCount: (count: number | null) => void;
+  /** The game on screen keeps the grid (see `keepGrid`). */
+  keepGrid: boolean;
+  setKeepGrid: (keepGrid: boolean) => void;
   /** Where the seats go: always in sight, and inside the list. */
   chips: HTMLElement | null;
   setChips: (el: HTMLElement | null) => void;
@@ -99,11 +104,26 @@ export function SeatsProvider({
   const shape = useSyncExternalStore(onShape, shapeNow);
   const [open, setOpen] = useState(false);
   const [count, setCount] = useState<number | null>(null);
+  const [keepGrid, setKeepGrid] = useState(false);
   const [chips, setChips] = useState<HTMLElement | null>(null);
   const [list, setList] = useState<HTMLElement | null>(null);
   const bar = useMemo(
-    () => ({ room, reactions, shape, open, setOpen, count, setCount, chips, setChips, list, setList }),
-    [room, reactions, shape, open, count, chips, list],
+    () => ({
+      room,
+      reactions,
+      shape,
+      open,
+      setOpen,
+      count,
+      setCount,
+      keepGrid,
+      setKeepGrid,
+      chips,
+      setChips,
+      list,
+      setList,
+    }),
+    [room, reactions, shape, open, count, keepGrid, chips, list],
   );
   return <BarContext value={bar}>{children}</BarContext>;
 }
@@ -117,8 +137,8 @@ export function useSeatsBar() {
 export const useHostId = () => useContext(BarContext)?.room?.hostId;
 
 /** Whether the closed bar has room for the players of the game (when wide, its list is always open instead). */
-export function seatsClosed(count: number, shape: BarShape) {
-  return shape === 'thin' ? count <= MAX_THIN : shape === 'row' && count <= MAX_ROW;
+export function seatsClosed(count: number, shape: BarShape, keepGrid: boolean) {
+  return shape === 'thin' ? count <= MAX_THIN : shape === 'row' && count <= (keepGrid ? MAX_ROW_GRID : MAX_ROW);
 }
 
 interface Props {
@@ -128,6 +148,8 @@ interface Props {
   you?: PlayerId | null;
   /** The table shows its players already: nothing more on it, only in the bar. */
   onTable?: boolean;
+  /** The players are tapped or aimed at to play: from three, on a phone, they stay in the grid. */
+  keepGrid?: boolean;
   /** Tapping a player opens something about them. */
   onSelect?: (seat: number) => void;
 }
@@ -137,16 +159,21 @@ interface Props {
  * game, or here where the bar has no room for them (or there is no bar: spectator
  * screens).
  */
-export function Seats({ seats, name, you, onTable = false, onSelect }: Props) {
+export function Seats({ seats, name, you, onTable = false, keepGrid = false, onSelect }: Props) {
   const bar = useContext(BarContext);
   const setCount = bar?.setCount;
+  const setKeepGrid = bar?.setKeepGrid;
   const count = seats.length;
   useLayoutEffect(() => {
-    if (!setCount) return;
+    if (!setCount || !setKeepGrid) return;
     setCount(count);
-    return () => setCount(null);
-  }, [setCount, count]);
-  const closed = !!bar && seatsClosed(count, bar.shape);
+    setKeepGrid(keepGrid);
+    return () => {
+      setCount(null);
+      setKeepGrid(false);
+    };
+  }, [setCount, setKeepGrid, count, keepGrid]);
+  const closed = !!bar && seatsClosed(count, bar.shape, keepGrid);
 
   const draw = (look: 'cell' | 'chip' | 'row') =>
     seats.map((s, i) => (
