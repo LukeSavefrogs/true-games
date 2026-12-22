@@ -8119,8 +8119,8 @@ msgid "Sblocca un dado per lanciare, oppure tocca una casella"
 msgstr "Sblocca un dado per lanciare, oppure tocca una casella"
 
 #: src/games/fivedice/FiveDiceTable.tsx
-msgid "Tocca i dadi per bloccarli, il vassoio per rilanciare gli altri (lanci rimasti: {n})"
-msgstr "Tocca i dadi per bloccarli, il vassoio per rilanciare gli altri (lanci rimasti: {n})"
+msgid "Tocca i dadi da tenere, il vassoio per rilanciare"
+msgstr "Tocca i dadi da tenere, il vassoio per rilanciare"
 
 #: src/games/fivedice/FiveDiceTable.tsx
 msgid "Libera"
@@ -8137,6 +8137,22 @@ msgstr "Com'è fatta: {name}"
 #: src/games/fivedice/FiveDiceTable.tsx
 msgid "Punteggio: {total}"
 msgstr "Punteggio: {total}"
+
+#: src/games/fivedice/FiveDiceTable.tsx
+msgid "Combinazione"
+msgstr "Combinazione"
+
+#: src/games/fivedice/FiveDiceTable.tsx
+msgid "Bonus (+{bonus})"
+msgstr "Bonus (+{bonus})"
+
+#: src/games/fivedice/FiveDiceTable.tsx
+msgid "Altri 5 Dice (+{extra})"
+msgstr "Altri 5 Dice (+{extra})"
+
+#: src/games/fivedice/FiveDiceTable.tsx
+msgid "TOTALE"
+msgstr "TOTALE"
 
 #: src/games/fivedice/FiveDiceTable.tsx
 msgid "Turno"
@@ -8157,22 +8173,6 @@ msgstr "Un altro 5 Dice: +{extra} punti, in qualunque casella lo segni"
 #: src/games/fivedice/FiveDiceTable.tsx
 msgid "Rilancia i dadi non bloccati"
 msgstr "Rilancia i dadi non bloccati"
-
-#: src/games/fivedice/FiveDiceTable.tsx
-msgid "Combinazione"
-msgstr "Combinazione"
-
-#: src/games/fivedice/FiveDiceTable.tsx
-msgid "Bonus (+{bonus})"
-msgstr "Bonus (+{bonus})"
-
-#: src/games/fivedice/FiveDiceTable.tsx
-msgid "Altri 5 Dice (+{extra})"
-msgstr "Altri 5 Dice (+{extra})"
-
-#: src/games/fivedice/FiveDiceTable.tsx
-msgid "TOTALE"
-msgstr "TOTALE"
 
 #: src/games/fivedice/FiveDiceTable.tsx
 #: src/games/index.ts

@@ -18,7 +18,7 @@ import {
 import { Dices, Info } from 'lucide-react';
 import { Fragment, useEffect, useRef, useState, type ComponentType } from 'react';
 import { playSound, useOnIncrease } from '../../audio';
-import { Seats } from '../../components/Seats';
+import { SeatLabel, Seats } from '../../components/Seats';
 import { RulesButton } from '../../components/RulesButton';
 import { TurnBanner } from '../../components/TurnBanner';
 import { tr } from '../../i18n';
@@ -101,20 +101,22 @@ export function FiveDiceTable({ view, players, you, onMove, Rules }: Props) {
   else if (!view.rolls) hint = t`Tocca i dadi per lanciarli`;
   else if (!rollsLeft) hint = t`Lanci finiti: tocca una casella per segnare i punti`;
   else if (held.length === FIVEDICE_DICE) hint = t`Sblocca un dado per lanciare, oppure tocca una casella`;
-  else
-    hint = t`Tocca i dadi per bloccarli, il vassoio per rilanciare gli altri (lanci rimasti: ${ph({ n: rollsLeft })})`;
+  else hint = t`Tocca i dadi da tenere, il vassoio per rilanciare`;
+
+  /** Your column stands out, bigger than the others. */
+  const mineClass = (seat: number) => (seat === mySeat ? 'mine' : '');
 
   /** One cell of the sheet: the points, or the free box (with a preview on the turn of its owner). */
   const cell = (seat: number, box: FiveDiceBox) => {
     const value = view.sheets[seat][box];
     if (value !== null) {
       const fresh = view.last?.player === seat && view.last.box === box;
-      return <td className={fresh ? 'fresh' : ''}>{value}</td>;
+      return <td className={`${fresh ? 'fresh' : ''} ${mineClass(seat)}`}>{value}</td>;
     }
     const preview = seat === view.turn && !over && view.rolls > 0 && !rolling;
     if (!preview) {
       return (
-        <td>
+        <td className={mineClass(seat)}>
           <span className="fd-free" aria-label={t`Libera`}>
             --
           </span>
@@ -124,7 +126,7 @@ export function FiveDiceTable({ view, players, you, onMove, Rules }: Props) {
     const points = fiveDiceScore(box, view.dice);
     const name = tr(BOX_NAMES[box]);
     return (
-      <td className="preview">
+      <td className={`preview ${mineClass(seat)}`}>
         <button
           type="button"
           className={`fd-pick ${points ? '' : 'zero'}`}
@@ -142,17 +144,14 @@ export function FiveDiceTable({ view, players, you, onMove, Rules }: Props) {
     boxes.map((box) => (
       <tr key={box} className={box === 'three-kind' || box === 'four-kind' || box === 'chance' ? 'sum' : ''}>
         <th scope="row">
-          <span className="fd-box-name">
-            {tr(BOX_NAMES[box])}
-            <button
-              type="button"
-              className="fd-info"
-              onClick={() => showHelp(box)}
-              aria-label={t`Com'è fatta: ${ph({ name: tr(BOX_NAMES[box]) })}`}
-            >
-              <Info size={14} />
-            </button>
-          </span>
+          <button
+            type="button"
+            className="fd-info"
+            onClick={() => showHelp(box)}
+            aria-label={t`Com'è fatta: ${ph({ name: tr(BOX_NAMES[box]) })}`}
+          >
+            {tr(BOX_NAMES[box])} <Info size={14} />
+          </button>
         </th>
         {columns.map((seat) => (
           <Fragment key={seat}>{cell(seat, box)}</Fragment>
@@ -161,7 +160,7 @@ export function FiveDiceTable({ view, players, you, onMove, Rules }: Props) {
     ));
 
   return (
-    <div className="fd-table">
+    <div className="fd-table" style={{ ['--fd-me' as string]: mySeat >= 0 ? fiveDiceColor(mySeat) : undefined }}>
       <Seats
         seats={columns.map((seat) => ({
           id: view.players[seat],
@@ -173,20 +172,66 @@ export function FiveDiceTable({ view, players, you, onMove, Rules }: Props) {
         name={(id) => nameOf(view.players.indexOf(id))}
         you={you}
       />
-      <div className="fd-head">
-        <div className="fd-round">
-          <span>
-            {t`Turno`} <b>{t`${ph({ round })} / ${ph({ rounds: FIVEDICE_ROUNDS })}`}</b>
-          </span>
-          <small className="with-icon">
-            {t`Lanci: ${ph({ rolls: view.rolls })} di ${ph({ max: FIVEDICE_ROLLS })}`}
-            <span className="fd-dots" aria-hidden>
-              {Array.from({ length: FIVEDICE_ROLLS }, (_, i) => (
-                <i key={i} className={i < view.rolls ? 'on' : ''} />
+      <div className="fd-sheet-wrap">
+        <table className={`fd-sheet cols-${n}`}>
+          <thead>
+            <tr>
+              <th scope="col">{t`Combinazione`}</th>
+              {columns.map((seat) => (
+                <th
+                  key={seat}
+                  scope="col"
+                  className={`${seat === view.turn && !over ? 'active' : ''} ${mineClass(seat)}`}
+                  style={{ ['--c' as string]: fiveDiceColor(seat) }}
+                >
+                  {seat === mySeat ? (
+                    label(seat)
+                  ) : (
+                    <SeatLabel id={view.players[seat]} name={nameOf(seat)} color={fiveDiceColor(seat)} />
+                  )}
+                </th>
               ))}
-            </span>
-          </small>
-        </div>
+            </tr>
+          </thead>
+          <tbody>
+            {rows(FIVEDICE_UPPER)}
+            <tr className="bonus">
+              <th scope="row">{t`Bonus (+${ph({ bonus: FIVEDICE_POINTS.upperBonus })})`}</th>
+              {columns.map((seat) => (
+                <td key={seat} className={mineClass(seat)}>
+                  {totals[seat].bonus ? (
+                    <b className="fd-got">+{totals[seat].bonus}</b>
+                  ) : (
+                    <>
+                      {totals[seat].upper} <span className="muted fd-of">/ {FIVEDICE_POINTS.upperTarget}</span>
+                    </>
+                  )}
+                </td>
+              ))}
+            </tr>
+            {rows(FIVEDICE_LOWER)}
+            {view.extraFives.some(Boolean) && (
+              <tr className="bonus">
+                <th scope="row">{t`Altri 5 Dice (+${ph({ extra: FIVEDICE_POINTS.extraFive })})`}</th>
+                {columns.map((seat) => (
+                  <td key={seat} className={mineClass(seat)}>
+                    {totals[seat].extra ? `+${totals[seat].extra}` : ''}
+                  </td>
+                ))}
+              </tr>
+            )}
+          </tbody>
+          <tfoot>
+            <tr>
+              <th scope="row">{t`TOTALE`}</th>
+              {columns.map((seat) => (
+                <td key={seat} className={mineClass(seat)}>
+                  {totals[seat].total}
+                </td>
+              ))}
+            </tr>
+          </tfoot>
+        </table>
       </div>
 
       <div
@@ -196,6 +241,19 @@ export function FiveDiceTable({ view, players, you, onMove, Rules }: Props) {
       >
         <p className="fd-hint" aria-live="polite">
           {hint}
+        </p>
+        <p className="fd-round">
+          <span>
+            {t`Turno`} <b>{t`${ph({ round })} / ${ph({ rounds: FIVEDICE_ROUNDS })}`}</b>
+          </span>
+          <span className="with-icon">
+            {t`Lanci: ${ph({ rolls: view.rolls })} di ${ph({ max: FIVEDICE_ROLLS })}`}
+            <span className="fd-dots" aria-hidden>
+              {Array.from({ length: FIVEDICE_ROLLS }, (_, i) => (
+                <i key={i} className={i < view.rolls ? 'on' : ''} />
+              ))}
+            </span>
+          </span>
         </p>
         {extra && (
           <p className="fd-extra">{t`Un altro 5 Dice: +${ph({ extra: FIVEDICE_POINTS.extraFive })} punti, in qualunque casella lo segni`}</p>
@@ -223,60 +281,6 @@ export function FiveDiceTable({ view, players, you, onMove, Rules }: Props) {
         <button type="button" className="fd-sr" disabled={!canRoll} onClick={(e) => (e.stopPropagation(), roll())}>
           {view.rolls ? t`Rilancia i dadi non bloccati` : t`Lancia i dadi`}
         </button>
-      </div>
-
-      <div className="fd-sheet-wrap">
-        <table className={`fd-sheet cols-${n}`}>
-          <thead>
-            <tr>
-              <th scope="col">{t`Combinazione`}</th>
-              {columns.map((seat) => (
-                <th
-                  key={seat}
-                  scope="col"
-                  className={seat === view.turn && !over ? 'active' : ''}
-                  style={{ ['--c' as string]: fiveDiceColor(seat) }}
-                >
-                  {label(seat)}
-                </th>
-              ))}
-            </tr>
-          </thead>
-          <tbody>
-            {rows(FIVEDICE_UPPER)}
-            <tr className="bonus">
-              <th scope="row">{t`Bonus (+${ph({ bonus: FIVEDICE_POINTS.upperBonus })})`}</th>
-              {columns.map((seat) => (
-                <td key={seat}>
-                  {totals[seat].bonus ? (
-                    <b className="fd-got">+{totals[seat].bonus}</b>
-                  ) : (
-                    <>
-                      {totals[seat].upper} <span className="muted">/ {FIVEDICE_POINTS.upperTarget}</span>
-                    </>
-                  )}
-                </td>
-              ))}
-            </tr>
-            {rows(FIVEDICE_LOWER)}
-            {view.extraFives.some(Boolean) && (
-              <tr className="bonus">
-                <th scope="row">{t`Altri 5 Dice (+${ph({ extra: FIVEDICE_POINTS.extraFive })})`}</th>
-                {columns.map((seat) => (
-                  <td key={seat}>{totals[seat].extra ? `+${totals[seat].extra}` : ''}</td>
-                ))}
-              </tr>
-            )}
-          </tbody>
-          <tfoot>
-            <tr>
-              <th scope="row">{t`TOTALE`}</th>
-              {columns.map((seat) => (
-                <td key={seat}>{totals[seat].total}</td>
-              ))}
-            </tr>
-          </tfoot>
-        </table>
       </div>
 
       <div className="fd-rules">
