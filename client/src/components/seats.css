@@ -318,3 +318,9 @@ button.seat:focus-visible {
   outline: 2px solid var(--accent);
   outline-offset: 2px;
 }
+
+/* Spectator screens: above the table, like the players. */
+.watch .seats-info {
+  align-self: center;
+  text-align: center;
+}
