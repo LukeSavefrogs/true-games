@@ -251,7 +251,7 @@
   .bar-chips:has(.seat:nth-child(5)) .seat.chip {
     height: 1.65rem;
   }
-  .bar-chips:has(.seat:nth-child(5)) + .bar-chevron {
+  .bar-chips:has(.seat:nth-child(5)) ~ .bar-chevron {
     display: none;
   }
 }

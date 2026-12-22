@@ -1,6 +1,6 @@
 import { t } from '@lingui/core/macro';
 import { ArrowLeft, ChevronDown, Trophy } from 'lucide-react';
-import { useCallback, useId, useRef, type ReactNode } from 'react';
+import { useCallback, useId, useRef, useSyncExternalStore, type ReactNode } from 'react';
 import { Link } from 'react-router';
 import { MuteButton } from './AudioSettings';
 import { Avatar } from './Avatar';
@@ -9,6 +9,15 @@ import { RoomPlayers, RoomSpectators } from './RoomPlayers';
 import { seatsClosed, useSeatsBar } from './Seats';
 import { useDismiss } from './useDismiss';
 import './gameBar.css';
+
+/** The site's own bar is on the screen too (as in gameBar.css). */
+const SITE_BAR = '(min-width: 900px) and (min-height: 501px)';
+const hasSiteBar = () => matchMedia(SITE_BAR).matches;
+function onSiteBar(changed: () => void) {
+  const query = matchMedia(SITE_BAR);
+  query.addEventListener('change', changed);
+  return () => query.removeEventListener('change', changed);
+}
 
 /** Avatars shown in the closed bar: with more players, the last one says how many are left. */
 const MAX_AVATARS = 5;
@@ -19,7 +28,9 @@ interface Props {
   onExit: () => void;
   /** Buttons to share the room, inside the list of the players. */
   links: ReactNode;
-  /** Buttons always at hand: rules and chat. */
+  /** Opens the rules of the game. */
+  rules: ReactNode;
+  /** Buttons always at hand (the chat). */
   children: ReactNode;
 }
 
@@ -29,9 +40,11 @@ interface Props {
  * Where there is no room for the names, a tap on the avatars opens the list.
  * The game puts its players here, with their figures (see Seats); until then, those of the room.
  */
-export function GameBar({ title, onExit, links, children }: Props) {
+export function GameBar({ title, onExit, links, rules, children }: Props) {
   const bar = useSeatsBar();
   const { room, me, reactions, open, setOpen, count } = bar;
+  // Without the site's bar, the sound takes the place of the rules: it's the one needed at once.
+  const siteBar = useSyncExternalStore(onSiteBar, hasSiteBar);
   const players = useRef<HTMLDivElement>(null);
   const listId = useId();
   useDismiss(
@@ -65,7 +78,6 @@ export function GameBar({ title, onExit, links, children }: Props) {
           title={t`Giocatori`}
           onClick={() => setOpen(!open)}
         >
-          <span className="sr-only">{t`Giocatori`}</span>
           {below ? (
             <span className="bar-title">{title}</span>
           ) : closed ? (
@@ -81,6 +93,8 @@ export function GameBar({ title, onExit, links, children }: Props) {
               {everyone.length > shown.length && <span className="bar-more">+{everyone.length - shown.length}</span>}
             </>
           )}
+          {/* After the avatars, whose colors go by their position. */}
+          <span className="sr-only">{t`Giocatori`}</span>
           <ChevronDown size={14} className="bar-chevron" />
         </button>
         <div id={listId} className={open ? 'bar-list open' : 'bar-list'}>
@@ -91,11 +105,14 @@ export function GameBar({ title, onExit, links, children }: Props) {
           )}
           <RoomSpectators count={room.spectators} />
           <div className="bar-links">
-            {/* What the site's bar offers, where the game hides it. */}
-            <MuteButton />
-            <Link to="/leaderboard" className="room-code bar-site" aria-label={t`Classifica`} title={t`Classifica`}>
-              <Trophy size={16} />
-            </Link>
+            {!siteBar && (
+              <>
+                {rules}
+                <Link to="/leaderboard" className="room-code" aria-label={t`Classifica`} title={t`Classifica`}>
+                  <Trophy size={16} />
+                </Link>
+              </>
+            )}
             {links}
           </div>
         </div>
@@ -106,7 +123,10 @@ export function GameBar({ title, onExit, links, children }: Props) {
           <b>{last.name}</b> <ReactionContent reaction={reactions[last.id].reaction} />
         </span>
       )}
-      <div className="bar-tools">{children}</div>
+      <div className="bar-tools">
+        {siteBar ? rules : <MuteButton />}
+        {children}
+      </div>
     </aside>
   );
 }

@@ -18,7 +18,7 @@
   backdrop-filter: blur(8px);
 }
 .bar-btn,
-.game-bar :is(.rules-link, .reaction-toggle) {
+.bar-tools :is(.rules-link, .sound-toggle, .reaction-toggle) {
   display: grid;
   place-items: center;
   flex: none;
@@ -31,14 +31,17 @@
   color: var(--text);
   box-shadow: none;
 }
-.game-bar .reaction-toggle {
+.bar-tools .reaction-toggle {
   background: var(--wash);
   color: var(--ink);
 }
-.game-bar .rules-label {
+.bar-tools .sound-toggle[aria-pressed="true"] {
+  color: var(--muted);
+}
+.bar-tools .rules-label {
   display: none;
 }
-.game-bar .rules-link svg {
+.bar-tools .rules-link svg {
   width: 18px;
   height: 18px;
 }
@@ -198,6 +201,14 @@
   border-radius: 0;
   background: none;
   overflow-wrap: anywhere;
+}
+.bar-links .rules-link {
+  padding: 0.45rem 0.8rem;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  background: var(--card);
+  color: var(--text);
+  text-decoration: none;
 }
 .bar-links {
   display: flex;
@@ -388,8 +399,7 @@
     min-height: 0;
     overflow: hidden;
   }
-  .bar-said,
-  .bar-links :is(.sound-toggle, .bar-site) {
+  .bar-said {
     display: none;
   }
   .bar-list,
@@ -413,10 +423,10 @@
     flex-direction: row;
     margin: 0;
   }
-  .game-bar .rules-label {
+  .bar-tools .rules-label {
     display: inline;
   }
-  .game-bar .rules-link {
+  .bar-tools .rules-link {
     display: flex;
     flex: 1;
     justify-content: center;

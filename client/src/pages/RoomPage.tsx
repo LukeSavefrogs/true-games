@@ -315,8 +315,12 @@ function Room({ code, name, changeName }: { code: string; name: string; changeNa
   const layout = (
     <div className={inGame ? 'room playing' : 'room'}>
       {inGame ? (
-        <GameBar title={tr(game.name)} onExit={askExit} links={links}>
-          <RulesButton Rules={game.Rules} title={tr(game.name)} discreet />
+        <GameBar
+          title={tr(game.name)}
+          onExit={askExit}
+          links={links}
+          rules={<RulesButton Rules={game.Rules} title={tr(game.name)} discreet />}
+        >
           {chat}
         </GameBar>
       ) : (
