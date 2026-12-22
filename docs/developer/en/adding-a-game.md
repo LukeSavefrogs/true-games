@@ -32,7 +32,7 @@ The `TurnBasedGame` interface covers all of these. Look at the example game to s
 
 Show the time left with `TimerChip` and `useCountdown` (`client/src/components/TimerChip.tsx`). A game can add a **Details** button to the end screen with `useEndDetails` (`client/src/components/endDetails.ts`), e.g. for the points of the last hand.
 
-Show the players with `Seats` (`client/src/components/Seats.tsx`): it puts them in the bar of the game, or on the table where there is no room. Open a window over the game with `Dialog` (`client/src/components/Dialog.tsx`), or with `PlayerDialog` for one about a player.
+Show the players with `Seats` (`client/src/components/Seats.tsx`): it puts them in the bar of the game, or on the table where there is no room. Pass `keepGrid` if players are tapped or aimed at to play. Open a window over the game with `Dialog` (`client/src/components/Dialog.tsx`), or with `PlayerDialog` for one about a player.
 
 Put what the player plays with (cards, dice, buttons) in a `Dock` (`client/src/components/Dock.tsx`) if it can end up off screen: on a phone held upright it stays at the bottom, and folds.
 
