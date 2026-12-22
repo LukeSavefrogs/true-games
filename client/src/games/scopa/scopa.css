@@ -342,3 +342,17 @@ button.sp-card:disabled {
 .sp-me .hint.off {
   visibility: hidden;
 }
+
+/* In the dock: no box in the box; the confirmation takes the place of the words around the hand. */
+@media (max-width: 559px) and (orientation: portrait) {
+  .dock .sp-me,
+  .dock .sp-actions {
+    padding: 0;
+    border: 0;
+    background: none;
+    box-shadow: none;
+  }
+  .dock .sp-me:has(~ .sp-actions) :is(.sp-seat-name, .hint) {
+    display: none;
+  }
+}
