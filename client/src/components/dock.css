@@ -90,7 +90,13 @@
 
   /* Four players on one row, to leave the height to the table. */
   .room-main:has(.dock) .seats[data-count="4"] {
+    gap: 0.3rem;
     grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+  .room-main:has(.dock) .seats[data-count="4"] .seat {
+    column-gap: 0.35em;
+    padding: 0 0.1em 0 0.25em;
+    font-size: 0.78rem;
   }
   .room-main:has(.dock) .seats[data-count="4"] .seat-name small {
     display: none;
