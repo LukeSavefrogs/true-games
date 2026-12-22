@@ -89,6 +89,28 @@ export function OcaTable({ state, name, controls, you, onMove, onBusy }: Props) 
 
   return (
     <>
+      <Seats
+        seats={state.players.map((id, i) => ({
+          id,
+          color: colorOf(id),
+          active: i === state.turn && state.winner === null,
+          won: i === state.winner,
+          value: (
+            <>
+              {shown[i]}
+              {state.wait[i] > 0 && (
+                <>
+                  {' '}
+                  <Hourglass size={12} aria-label={t`Turni da saltare`} /> {state.wait[i]}
+                </>
+              )}
+            </>
+          ),
+          valueLabel: t`Casella`,
+        }))}
+        name={name}
+        you={you}
+      />
       <div
         className="turn-halo oca-halo"
         style={{ ['--turn-color' as string]: current ? colorOf(current) : undefined }}
@@ -106,23 +128,6 @@ export function OcaTable({ state, name, controls, you, onMove, onBusy }: Props) 
         <p className="oca-note" aria-live="polite">
           {notes.join(' · ')}
         </p>
-        <Seats
-          seats={state.players.map((id, i) => ({
-            id,
-            color: colorOf(id),
-            active: i === state.turn && state.winner === null,
-            won: i === state.winner,
-            value:
-              state.wait[i] > 0 ? (
-                <>
-                  <Hourglass size={12} /> {state.wait[i]}
-                </>
-              ) : undefined,
-            valueLabel: t`Turni da saltare`,
-          }))}
-          name={name}
-          you={you}
-        />
         <div className="oca-roll">
           {/* As in Farkle, the dice themselves are tapped: no separate button. */}
           <div className="oca-dice-wrap">

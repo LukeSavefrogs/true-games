@@ -183,6 +183,21 @@
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 }
+/* Held upright, where the table needs all the height: four players on one row. */
+@media (max-width: 559px) and (orientation: portrait) {
+  :is(.room-main:has(.dock), .oca-area) .seats[data-count="4"] {
+    gap: 0.3rem;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+  :is(.room-main:has(.dock), .oca-area) .seats[data-count="4"] .seat {
+    column-gap: 0.35em;
+    padding: 0 0.1em 0 0.25em;
+    font-size: 0.78rem;
+  }
+  :is(.room-main:has(.dock), .oca-area) .seats[data-count="4"] .seat-name small {
+    display: none;
+  }
+}
 
 /* Two players in the row at the top. */
 .seat.chip {

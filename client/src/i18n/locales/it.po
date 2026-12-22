@@ -6979,7 +6979,6 @@ msgid "Tavolo"
 msgstr "Tavolo"
 
 #: src/games/categories.ts
-#: src/games/oca/OcaTable.tsx
 msgid "Dadi"
 msgstr "Dadi"
 
@@ -10377,6 +10376,10 @@ msgstr "{name} salta il turno"
 #: src/games/oca/OcaTable.tsx
 msgid "Turni da saltare"
 msgstr "Turni da saltare"
+
+#: src/games/oca/OcaTable.tsx
+msgid "Casella"
+msgstr "Casella"
 
 #: src/games/oca/OcaTable.tsx
 msgid "Dadi: {a} e {b}"
