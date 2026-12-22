@@ -17,7 +17,6 @@ import {
 } from '@veroplay/shared';
 import { Brush, Check, Layers, X } from 'lucide-react';
 import { useEffect, useRef, useState, type ReactNode } from 'react';
-import { Dock, useDocked } from '../../components/Dock';
 import { SeatLabel, Seats } from '../../components/Seats';
 import { SCOPA } from '../../components/cards/timing';
 import { useTurnGap } from '../../components/cards/useTurnGap';
@@ -64,11 +63,10 @@ export function ScopaTable({ view, name, canPlay: canMove, onMove, handCover }: 
   }, [situation]);
 
   // The confirm panel appears below the hand: scroll it into view.
-  const docked = useDocked();
   const actions = useRef<HTMLDivElement>(null);
   useEffect(() => {
-    if (!docked) actions.current?.scrollIntoView({ block: 'nearest', behavior: 'smooth' });
-  }, [picked?.card, docked]);
+    actions.current?.scrollIntoView({ block: 'nearest', behavior: 'smooth' });
+  }, [picked?.card]);
 
   const captures = picked ? scopaCaptureOptions(view.table, picked.card, view.options) : [];
   // With optional capture you can also just lay a card (empty choice).
@@ -214,82 +212,71 @@ export function ScopaTable({ view, name, canPlay: canMove, onMove, handCover }: 
         <LastMove view={view} name={name} />
 
         {me !== null && (
-          <Dock
-            name={t`Le tue carte`}
-            label={
-              <>
-                {t`Le tue carte`} · {view.handCounts[me]}
-              </>
-            }
-            target=".sp-board"
-            need={canPlay ? situation + (picked ? cardKey(picked.card) : '') : null}
+          <div
+            className={`sp-me ${me === turnSeat ? 'active' : ''}`}
+            style={{ ['--side' as string]: sideColor(scopaSide(me)) }}
+            data-spot={`seat-${me}`}
           >
-            <div
-              className={`sp-me ${me === turnSeat ? 'active' : ''}`}
-              style={{ ['--side' as string]: sideColor(scopaSide(me)) }}
-              data-spot={`seat-${me}`}
-            >
-              <span className="sp-seat-name">
-                {name(me)}{' '}
-                {teams && <span className="muted">· {t`in coppia con ${ph({ name: name((me + 2) % 4) })}`}</span>}
-              </span>
-              {handCover ?? (
-                <div className="sp-hand" data-zone="hand">
-                  {view.hand?.map((c) => (
-                    <ScopaCardView
-                      key={cardKey(c)}
-                      card={c}
-                      tracked
-                      selected={!!picked && sameCard(picked.card, c)}
-                      onClick={() => pickHand(c)}
-                      disabled={!canPlay}
-                    />
-                  ))}
-                  {view.hand?.length === 0 && <span className="muted">{t`Nessuna carta`}</span>}
-                </div>
-              )}
-              {/* Always there, so the hand doesn't move when it comes and goes. */}
-              {!handCover && (
-                <p className={`hint ${canPlay && !picked ? '' : 'off'}`} aria-hidden={!canPlay || !!picked}>
-                  {t`Tocca una carta da giocare.`}
-                </p>
-              )}
-            </div>
-            {picked && (
-              <div className="sp-actions card" ref={actions}>
-                {options.length > 1 && (
-                  <div className="sp-options" role="radiogroup" aria-label={t`Scegli la presa`}>
-                    {options.map((o, i) => (
-                      <button
-                        key={i}
-                        role="radio"
-                        aria-checked={i === picked.option}
-                        className={`btn small ${i === picked.option ? 'primary' : ''}`}
-                        onClick={() => setPicked({ ...picked, option: i })}
-                      >
-                        {o.length === 0 && t`Cala`}
-                        {o.map((c, k) => (
-                          <span key={cardKey(c)} className="with-icon sp-chip-card">
-                            {k > 0 && '+'} {tr(RANK_LABEL[c.rank])}
-                            <SuitIcon suit={c.suit} size={14} />
-                          </span>
-                        ))}
-                      </button>
-                    ))}
-                  </div>
-                )}
-                <p className="sp-action-text">{actionText()}</p>
-                <div className="row">
-                  <button className="btn" onClick={() => setPicked(null)}>
-                    <X size={16} /> {t`Annulla`}
-                  </button>
-                  <button className="btn primary" onClick={confirm}>
-                    {take.length ? <Check size={16} /> : <Brush size={16} />} {take.length ? t`Prendi` : t`Cala`}
-                  </button>
-                </div>
+            <span className="sp-seat-name">
+              {name(me)}{' '}
+              {teams && <span className="muted">· {t`in coppia con ${ph({ name: name((me + 2) % 4) })}`}</span>}
+            </span>
+            {handCover ?? (
+              <div className="sp-hand" data-zone="hand">
+                {view.hand?.map((c) => (
+                  <ScopaCardView
+                    key={cardKey(c)}
+                    card={c}
+                    tracked
+                    selected={!!picked && sameCard(picked.card, c)}
+                    onClick={() => pickHand(c)}
+                    disabled={!canPlay}
+                  />
+                ))}
+                {view.hand?.length === 0 && <span className="muted">{t`Nessuna carta`}</span>}
               </div>
             )}
-          </Dock>
+            {/* Always there, so the hand doesn't move when it comes and goes. */}
+            {!handCover && (
+              <p className={`hint ${canPlay && !picked ? '' : 'off'}`} aria-hidden={!canPlay || !!picked}>
+                {t`Tocca una carta da giocare.`}
+              </p>
+            )}
+          </div>
+        )}
+        {picked && (
+          <div className="sp-actions card" ref={actions}>
+            {options.length > 1 && (
+              <div className="sp-options" role="radiogroup" aria-label={t`Scegli la presa`}>
+                {options.map((o, i) => (
+                  <button
+                    key={i}
+                    role="radio"
+                    aria-checked={i === picked.option}
+                    className={`btn small ${i === picked.option ? 'primary' : ''}`}
+                    onClick={() => setPicked({ ...picked, option: i })}
+                  >
+                    {o.length === 0 && t`Cala`}
+                    {o.map((c, k) => (
+                      <span key={cardKey(c)} className="with-icon sp-chip-card">
+                        {k > 0 && '+'} {tr(RANK_LABEL[c.rank])}
+                        <SuitIcon suit={c.suit} size={14} />
+                      </span>
+                    ))}
+                  </button>
+                ))}
+              </div>
+            )}
+            <p className="sp-action-text">{actionText()}</p>
+            <div className="row">
+              <button className="btn" onClick={() => setPicked(null)}>
+                <X size={16} /> {t`Annulla`}
+              </button>
+              <button className="btn primary" onClick={confirm}>
+                {take.length ? <Check size={16} /> : <Brush size={16} />} {take.length ? t`Prendi` : t`Cala`}
+              </button>
+            </div>
+          </div>
         )}
       </div>
     </CardMotion>

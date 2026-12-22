@@ -6931,7 +6931,6 @@ msgstr "Pozzetti"
 
 #: src/games/burraco/BurracoTable.tsx
 #: src/games/habanero/HabaneroTable.tsx
-#: src/games/scopa/ScopaTable.tsx
 msgid "Le tue carte"
 msgstr "Your cards"
 
