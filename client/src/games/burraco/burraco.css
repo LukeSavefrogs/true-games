@@ -433,3 +433,20 @@ button.bu-meld {
     animation: none !important;
   }
 }
+
+/* In the dock: the three buttons on one row. */
+@media (max-width: 559px) and (orientation: portrait) {
+  .dock .bu-hand-area .kb-actions {
+    flex-wrap: nowrap;
+    gap: 0.4rem;
+    width: 100%;
+    min-height: 0;
+  }
+  .dock .bu-hand-area .kb-actions .btn {
+    flex: 1 1 auto;
+    min-width: 0;
+    padding-inline: 0.4rem;
+    font-size: 0.9rem;
+    white-space: nowrap;
+  }
+}

@@ -17,6 +17,7 @@ import {
 } from '@veroplay/shared';
 import { ArrowDownUp, Bot, Hourglass, Layers, PackageOpen, Sparkles, Timer, Trash2 } from 'lucide-react';
 import { useEffect, useLayoutEffect, useMemo, useRef, useState, type ReactNode } from 'react';
+import { Dock, useDocked } from '../../components/Dock';
 import { Seats } from '../../components/Seats';
 import { CardMotion, type ExtraFlight } from '../../components/cards/CardMotion';
 import { useEndDetails } from '../../components/endDetails';
@@ -71,6 +72,7 @@ export function BurracoTable({ view: v, name, canAct, you, onMove, error, tick }
   const myTeam = me >= 0 ? burracoTeamOf(v, me) : 0;
   const mine = canAct && me >= 0;
   const playing = v.phase === 'draw' || v.phase === 'play';
+  const docked = useDocked();
   const myTurn = mine && playing && v.turn === me;
   const current = playing ? v.seats[v.turn] : null;
   const over = v.phase === 'over';
@@ -503,6 +505,14 @@ export function BurracoTable({ view: v, name, canAct, you, onMove, error, tick }
   else if (three) threeNote = t`chi prende per primo il pozzetto da 18 gioca da solo`;
   const timerLabel = t`Tempo per il turno`;
 
+  const picking = myTurn && v.phase === 'play';
+  const howTo = picking && chosen.length === 0 && (
+    <p className="hint">
+      {t`Tocca le carte per sceglierle: 3 o più per calare, una per scartare (anche toccando gli scarti), o tocca una tua combinazione per attaccarle. Puoi anche trascinarle.`}
+    </p>
+  );
+  const chosenText = `${plural(chosen.length, { one: '# carta scelta', other: '# carte scelte' })} · ${chosen.reduce((a, c) => a + burracoValue(c), 0)} ${t`punti`}`;
+
   return (
     <CardMotion
       className="bu-root"
@@ -628,79 +638,86 @@ export function BurracoTable({ view: v, name, canAct, you, onMove, error, tick }
 
       <p className="kb-note with-icon">{note}</p>
 
+      {docked && howTo}
+
       {me >= 0 && (
-        <div className="bu-hand-area">
-          <div
-            ref={handRef}
-            className={`bu-hand ${drag ? 'dragging' : ''}`}
-            data-drop="hand"
-            data-zone="hand"
-            role="group"
-            aria-label={t`Le tue carte`}
-          >
-            {hand.map((c) => {
-              const on = selected.includes(c.id);
-              const slot = drag?.target?.kind === 'hand' && drag.target.before === c.id && !drag.item.includes(c.id);
-              const slotAfter =
-                drag?.target?.kind === 'hand' &&
-                drag.target.before === null &&
-                c.id === hand.filter((h) => !drag.item.includes(h.id)).at(-1)?.id;
-              return (
-                <button
-                  key={c.id}
-                  type="button"
-                  className={`bu-card ${on ? 'on' : ''} ${myTurn && v.phase === 'play' ? 'can' : ''} ${c.id === v.pickedSingle ? 'picked' : ''} ${fresh.includes(c.id) ? 'fresh' : ''} ${reveal?.card.id === c.id ? 'arriving' : ''} ${drag?.item.includes(c.id) ? 'lifted' : ''} ${slot ? 'slot' : ''} ${slotAfter ? 'slot-after' : ''}`}
-                  data-card={c.id}
-                  aria-disabled={!myTurn || v.phase !== 'play'}
-                  onPointerDown={(e) => start(e, c.id)}
-                  onClick={() => toggle(c.id)}
-                  aria-pressed={on}
-                  aria-label={cardName(c)}
-                >
-                  <CardFace card={c} />
-                </button>
-              );
-            })}
+        <Dock
+          name={t`Le tue carte`}
+          label={
+            <>
+              {t`Le tue carte`} · {hand.length}
+            </>
+          }
+          info={picking && chosen.length > 0 && chosenText}
+          target=".bu-center"
+          need={myTurn ? v.phase : null}
+        >
+          <div className="bu-hand-area">
+            <div
+              ref={handRef}
+              className={`bu-hand ${drag ? 'dragging' : ''}`}
+              data-drop="hand"
+              data-zone="hand"
+              role="group"
+              aria-label={t`Le tue carte`}
+            >
+              {hand.map((c) => {
+                const on = selected.includes(c.id);
+                const slot = drag?.target?.kind === 'hand' && drag.target.before === c.id && !drag.item.includes(c.id);
+                const slotAfter =
+                  drag?.target?.kind === 'hand' &&
+                  drag.target.before === null &&
+                  c.id === hand.filter((h) => !drag.item.includes(h.id)).at(-1)?.id;
+                return (
+                  <button
+                    key={c.id}
+                    type="button"
+                    className={`bu-card ${on ? 'on' : ''} ${myTurn && v.phase === 'play' ? 'can' : ''} ${c.id === v.pickedSingle ? 'picked' : ''} ${fresh.includes(c.id) ? 'fresh' : ''} ${reveal?.card.id === c.id ? 'arriving' : ''} ${drag?.item.includes(c.id) ? 'lifted' : ''} ${slot ? 'slot' : ''} ${slotAfter ? 'slot-after' : ''}`}
+                    data-card={c.id}
+                    aria-disabled={!myTurn || v.phase !== 'play'}
+                    onPointerDown={(e) => start(e, c.id)}
+                    onClick={() => toggle(c.id)}
+                    aria-pressed={on}
+                    aria-label={cardName(c)}
+                  >
+                    <CardFace card={c} />
+                  </button>
+                );
+              })}
+            </div>
+            <div className="kb-actions">
+              <button
+                type="button"
+                className="btn primary"
+                disabled={!canMeld}
+                onClick={() => send({ type: 'meld', cards: selected })}
+              >
+                <Layers size={18} /> {t`Cala`}
+              </button>
+              <button
+                type="button"
+                className="btn"
+                disabled={!canDiscard}
+                onClick={() => send({ type: 'discard', card: selected[0] })}
+              >
+                <Trash2 size={18} /> {t`Scarta`}
+              </button>
+              <button
+                type="button"
+                className="btn"
+                onClick={() => {
+                  setOrder(null);
+                  setSort(sort === 'suit' ? 'rank' : 'suit');
+                }}
+                title={t`Ordina le carte`}
+              >
+                <ArrowDownUp size={18} /> {sort === 'suit' ? t`Per valore` : t`Per seme`}
+              </button>
+            </div>
+            {!docked && (howTo || (picking && <p className="hint">{chosenText}</p>))}
+            {error && <p className="error">{error}</p>}
           </div>
-          <div className="kb-actions">
-            <button
-              type="button"
-              className="btn primary"
-              disabled={!canMeld}
-              onClick={() => send({ type: 'meld', cards: selected })}
-            >
-              <Layers size={18} /> {t`Cala`}
-            </button>
-            <button
-              type="button"
-              className="btn"
-              disabled={!canDiscard}
-              onClick={() => send({ type: 'discard', card: selected[0] })}
-            >
-              <Trash2 size={18} /> {t`Scarta`}
-            </button>
-            <button
-              type="button"
-              className="btn"
-              onClick={() => {
-                setOrder(null);
-                setSort(sort === 'suit' ? 'rank' : 'suit');
-              }}
-              title={t`Ordina le carte`}
-            >
-              <ArrowDownUp size={18} /> {sort === 'suit' ? t`Per valore` : t`Per seme`}
-            </button>
-          </div>
-          {myTurn && v.phase === 'play' && (
-            <p className="hint">
-              {chosen.length === 0
-                ? t`Tocca le carte per sceglierle: 3 o più per calare, una per scartare (anche toccando gli scarti), o tocca una tua combinazione per attaccarle. Puoi anche trascinarle.`
-                : plural(chosen.length, { one: '# carta scelta', other: '# carte scelte' })}
-              {chosen.length > 0 && ` · ${chosen.reduce((a, c) => a + burracoValue(c), 0)} ${t`punti`}`}
-            </p>
-          )}
-          {error && <p className="error">{error}</p>}
-        </div>
+        </Dock>
       )}
 
       {reveal && (
