@@ -114,3 +114,20 @@ test('a game that a reload throws away does not hide the next one', async ({ pag
     await expect.poll(reports).toBe(n);
   }
 });
+
+test('on a phone, a game alone has the bar with its name, which opens the rules', async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 844 });
+  await open(page, '/game/sudoku/solo');
+  const bar = page.getByRole('complementary', { name: 'Sudoku' });
+  await expect(bar.locator('.bar-title')).toHaveText('Sudoku');
+  await expect(page.getByRole('button', { name: "Disattiva l'audio" })).toHaveCount(1);
+  await bar.locator('.bar-avatars').click();
+  await bar.getByRole('button', { name: /Regole/ }).click();
+  await expect(page.getByRole('dialog', { name: /Regole/ })).toBeVisible();
+});
+
+test('against the computer, the bar shows who plays', async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 844 });
+  await open(page, '/game/tris/cpu');
+  await expect(page.locator('.game-bar .bar-chips .seat')).toHaveText([/Tu/, /CPU/]);
+});
