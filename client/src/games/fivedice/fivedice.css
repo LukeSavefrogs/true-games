@@ -121,6 +121,12 @@
 .fd-sheet td.fresh {
   animation: fd-fresh 1.6s ease-out;
 }
+@keyframes fd-more {
+  from,
+  80% {
+    opacity: 1;
+  }
+}
 @keyframes fd-fresh {
   from {
     background: color-mix(in srgb, var(--ok) 35%, transparent);
@@ -397,8 +403,8 @@ button.fd-slot:not(:disabled) {
 }
 
 /*
- * On a phone held upright the whole sheet fits between the players and the dice: the
- * rows share the height that is left, and the room goes to your column, to tap in full.
+ * On a phone held upright the sheet takes the height between the players and the dice, and
+ * scrolls inside it. The room goes to your column, to tap in full.
  */
 @media (max-width: 559px) and (orientation: portrait) {
   .app:has(.room.playing .fd-table) {
@@ -407,7 +413,8 @@ button.fd-slot:not(:disabled) {
   .fd-table {
     --fd-others: 0rem;
     --fd-around: 19rem;
-    --fd-row: clamp(22px, (100dvh - var(--fd-around) - var(--fd-others)) / 15, 36px);
+    --fd-room: max(12rem, 100dvh - var(--fd-around) - var(--fd-others));
+    --fd-row: clamp(32px, var(--fd-room) / 15, 36px);
     gap: 0.4rem;
   }
   .room.playing .fd-table {
@@ -438,8 +445,37 @@ button.fd-slot:not(:disabled) {
 /* The same columns beside the dice, on a phone on its side. */
 @media (max-width: 559px) and (orientation: portrait), (max-width: 899px) and (orientation: landscape) {
   .fd-sheet-wrap {
+    max-height: calc(var(--fd-room, 100dvh - 1.2rem));
     padding: 0;
-    overflow: hidden;
+    overflow: hidden auto;
+    overscroll-behavior: contain;
+  }
+  /* Whose column is whose, also while scrolling. */
+  .fd-sheet thead th {
+    position: sticky;
+    top: 0;
+    z-index: 1;
+    box-shadow: 0 1px 0 var(--line);
+  }
+  .fd-sheet thead th.mine {
+    background: color-mix(in srgb, var(--fd-me, var(--accent)) 14%, var(--fd-head));
+  }
+  /* There is more below: it fades until the end. */
+  @supports (animation-timeline: scroll()) {
+    .fd-sheet-wrap::after {
+      content: "";
+      position: sticky;
+      bottom: 0;
+      z-index: 1;
+      display: block;
+      height: 1.6rem;
+      margin-top: -1.6rem;
+      background: linear-gradient(transparent, var(--card));
+      opacity: 0;
+      pointer-events: none;
+      animation: fd-more linear both;
+      animation-timeline: scroll(nearest);
+    }
   }
   .fd-sheet,
   .fd-sheet.cols-4 {
@@ -447,7 +483,7 @@ button.fd-slot:not(:disabled) {
     line-height: 1.1;
   }
   .fd-sheet tr {
-    height: var(--fd-row, 26px);
+    height: var(--fd-row, 32px);
   }
   .fd-sheet :is(th, td),
   .fd-sheet.cols-4 :is(th, td) {
@@ -502,7 +538,7 @@ button.fd-slot:not(:disabled) {
   .fd-sheet .mine .fd-pick {
     display: block;
     width: 100%;
-    height: calc(var(--fd-row, 26px) - 5px);
+    height: calc(var(--fd-row, 32px) - 5px);
     padding: 0;
   }
 }
