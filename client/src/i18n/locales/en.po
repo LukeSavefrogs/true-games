@@ -6864,20 +6864,6 @@ msgid "Tempo per il turno"
 msgstr "Time for the turn"
 
 #: src/games/burraco/BurracoTable.tsx
-msgid "Tocca le carte per sceglierle: 3 o più per calare, una per scartare (anche toccando gli scarti), o tocca una tua combinazione per attaccarle. Puoi anche trascinarle."
-msgstr "Tap cards to pick them: 3 or more to lay down, one to discard (also by tapping the discard pile), or tap one of your melds to add them to it. You can also drag them."
-
-#: src/games/burraco/BurracoTable.tsx
-#: src/pages/LeaderboardPage.tsx
-msgid "punti"
-msgstr "points"
-
-#. placeholder {0}: chosen.length
-#: src/games/burraco/BurracoTable.tsx
-msgid "{0, plural, one {# carta scelta} other {# carte scelte}}"
-msgstr "{0, plural, one {# card picked} other {# cards picked}}"
-
-#: src/games/burraco/BurracoTable.tsx
 #: src/games/burraco/names.ts
 #: src/pages/RoomPage.tsx
 #: src/pages/WatchPage.tsx
@@ -6955,6 +6941,20 @@ msgstr "By rank"
 #: src/games/burraco/BurracoTable.tsx
 msgid "Per seme"
 msgstr "By suit"
+
+#: src/games/burraco/BurracoTable.tsx
+msgid "Tocca le carte per sceglierle: 3 o più per calare, una per scartare (anche toccando gli scarti), o tocca una tua combinazione per attaccarle. Puoi anche trascinarle."
+msgstr "Tap cards to pick them: 3 or more to lay down, one to discard (also by tapping the discard pile), or tap one of your melds to add them to it. You can also drag them."
+
+#. placeholder {0}: chosen.length
+#: src/games/burraco/BurracoTable.tsx
+msgid "{0, plural, one {# carta scelta} other {# carte scelte}}"
+msgstr "{0, plural, one {# card picked} other {# cards picked}}"
+
+#: src/games/burraco/BurracoTable.tsx
+#: src/pages/LeaderboardPage.tsx
+msgid "punti"
+msgstr "points"
 
 #: src/games/burraco/BurracoTable.tsx
 #: src/games/habanero/HabaneroTable.tsx
