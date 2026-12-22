@@ -259,15 +259,3 @@
     transition: none;
   }
 }
-
-/* In the dock: no box in the box. */
-@media (max-width: 559px) and (orientation: portrait) {
-  .dock .oca-controls {
-    width: auto;
-    margin: 0;
-    padding: 0;
-    border: 0;
-    background: none;
-    box-shadow: none;
-  }
-}

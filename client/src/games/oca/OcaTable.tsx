@@ -3,7 +3,6 @@ import type { OcaEffect, OcaMove, OcaState, PlayerId } from '@veroplay/shared';
 import { Bird, Hourglass, PartyPopper } from 'lucide-react';
 import { useEffect, type ReactNode } from 'react';
 import { playSound } from '../../audio';
-import { Dock } from '../../components/Dock';
 import { Seats } from '../../components/Seats';
 import { TurnBanner } from '../../components/TurnBanner';
 import { DieFace, useTumble } from '../../components/dice';
@@ -102,46 +101,44 @@ export function OcaTable({ state, name, controls, you, onMove, onBusy }: Props) 
           labels={state.players.map((_, i) => (isYou(i) ? t`Tu` : nameOf(i).slice(0, 8)))}
         />
       </div>
-      <Dock name={t`Dadi`} label={status} target=".oca-halo" need={canRoll ? `${state.turn}` : null}>
-        <div className="oca-controls card">
-          <p className={`status with-icon ${state.winner !== null && !busy ? 'done' : ''}`}>{status}</p>
-          <p className="oca-note" aria-live="polite">
-            {notes.join(' · ')}
-          </p>
-          <Seats
-            seats={state.players.map((id, i) => ({
-              id,
-              color: colorOf(id),
-              active: i === state.turn && state.winner === null,
-              won: i === state.winner,
-              value:
-                state.wait[i] > 0 ? (
-                  <>
-                    <Hourglass size={12} /> {state.wait[i]}
-                  </>
-                ) : undefined,
-              valueLabel: t`Turni da saltare`,
-            }))}
-            name={name}
-            you={you}
-          />
-          <div className="oca-roll">
-            {/* As in Farkle, the dice themselves are tapped: no separate button. */}
-            <div className="oca-dice-wrap">
-              <button
-                className={`oca-dice dice-roll tilted c${canRoll ? state.turn : (last?.player ?? state.turn)} ${canRoll ? 'ready' : busy ? '' : 'waiting'} ${last ? '' : 'idle'}`}
-                disabled={!canRoll}
-                onClick={() => onMove({ type: 'roll' })}
-                aria-label={canRoll ? t`Lancia i dadi` : t`Dadi: ${ph({ a: dice[0] })} e ${ph({ b: dice[1] })}`}
-              >
-                <DieFace value={dice[0]} rolling={rolling} tinted />
-                <DieFace value={dice[1]} rolling={rolling} tinted />
-              </button>
-              <span className={`dice-hint ${canRoll ? '' : 'off'}`}>{t`Tocca i dadi per lanciarli`}</span>
-            </div>
+      <div className="oca-controls card">
+        <p className={`status with-icon ${state.winner !== null && !busy ? 'done' : ''}`}>{status}</p>
+        <p className="oca-note" aria-live="polite">
+          {notes.join(' · ')}
+        </p>
+        <Seats
+          seats={state.players.map((id, i) => ({
+            id,
+            color: colorOf(id),
+            active: i === state.turn && state.winner === null,
+            won: i === state.winner,
+            value:
+              state.wait[i] > 0 ? (
+                <>
+                  <Hourglass size={12} /> {state.wait[i]}
+                </>
+              ) : undefined,
+            valueLabel: t`Turni da saltare`,
+          }))}
+          name={name}
+          you={you}
+        />
+        <div className="oca-roll">
+          {/* As in Farkle, the dice themselves are tapped: no separate button. */}
+          <div className="oca-dice-wrap">
+            <button
+              className={`oca-dice dice-roll tilted c${canRoll ? state.turn : (last?.player ?? state.turn)} ${canRoll ? 'ready' : busy ? '' : 'waiting'} ${last ? '' : 'idle'}`}
+              disabled={!canRoll}
+              onClick={() => onMove({ type: 'roll' })}
+              aria-label={canRoll ? t`Lancia i dadi` : t`Dadi: ${ph({ a: dice[0] })} e ${ph({ b: dice[1] })}`}
+            >
+              <DieFace value={dice[0]} rolling={rolling} tinted />
+              <DieFace value={dice[1]} rolling={rolling} tinted />
+            </button>
+            <span className={`dice-hint ${canRoll ? '' : 'off'}`}>{t`Tocca i dadi per lanciarli`}</span>
           </div>
         </div>
-      </Dock>
+      </div>
       <TurnBanner
         current={current}
         you={you}
