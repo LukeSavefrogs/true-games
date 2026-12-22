@@ -2,6 +2,8 @@
   width: min(92vw, 340px);
 }
 .player-dialog-head {
+  flex: 1;
+  min-width: 0;
   display: flex;
   align-items: center;
   gap: 0.9rem;
@@ -22,7 +24,7 @@
   color: var(--muted);
   font-size: 0.7em;
 }
-.player-dialog-head .icon-btn {
+.player-dialog .icon-btn {
   align-self: flex-start;
 }
 /* The same face as in the list of the players (see seats.css). */
@@ -36,7 +38,7 @@
   display: grid;
   grid-template-columns: 1fr auto;
   gap: 0.45rem 1rem;
-  margin: 1.1rem 0 0;
+  margin: 0.8rem 0 0;
 }
 .player-dialog dt {
   color: var(--muted);

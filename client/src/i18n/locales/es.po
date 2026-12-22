@@ -3214,16 +3214,14 @@ msgstr "Se actualizará sola cuando salgas de la partida."
 
 #: src/components/AutoUpdate.tsx
 #: src/components/ChallengeDialog.tsx
+#: src/components/Dialog.tsx
 #: src/components/InviteToasts.tsx
-#: src/components/PlayerDialog.tsx
 #: src/components/RoomInvites.tsx
 #: src/components/RulesButton.tsx
 #: src/components/cards/match.tsx
 #: src/games/2048/Tutorial2048.tsx
-#: src/games/boardrent/BoardRentDialogs.tsx
 #: src/games/burraco/BurracoTable.tsx
 #: src/games/domino/DominoTable.tsx
-#: src/games/fivedice/BoxHelp.tsx
 #: src/games/habanero/HabaneroPick.tsx
 #: src/games/habanero/HabaneroTable.tsx
 #: src/games/scopa/ScopaTable.tsx

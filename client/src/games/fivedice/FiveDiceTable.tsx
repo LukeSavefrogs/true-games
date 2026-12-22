@@ -16,7 +16,7 @@ import {
   type PlayerInfo,
 } from '@veroplay/shared';
 import { Dices, Info } from 'lucide-react';
-import { Fragment, useEffect, useRef, useState, type ComponentType } from 'react';
+import { Fragment, useEffect, useState, type ComponentType } from 'react';
 import { playSound, useOnIncrease } from '../../audio';
 import { PlayerDialog } from '../../components/PlayerDialog';
 import { SeatLabel, Seats, useHostId } from '../../components/Seats';
@@ -69,11 +69,6 @@ export function FiveDiceTable({ view, players, you, onMove, Rules }: Props) {
 
   // The box shown in the help dialog.
   const [help, setHelp] = useState<FiveDiceBox | null>(null);
-  const helpDialog = useRef<HTMLDialogElement>(null);
-  const showHelp = (box: FiveDiceBox) => {
-    setHelp(box);
-    helpDialog.current?.showModal();
-  };
 
   const tumble = useTumble(rolling, FIVEDICE_DICE);
   const dice = view.dice.length ? view.dice.map((d, i) => (rolling && !view.held[i] ? tumble[i] : d)) : null;
@@ -151,7 +146,7 @@ export function FiveDiceTable({ view, players, you, onMove, Rules }: Props) {
           <button
             type="button"
             className="fd-info"
-            onClick={() => showHelp(box)}
+            onClick={() => setHelp(box)}
             aria-label={t`Com'è fatta: ${ph({ name: tr(BOX_NAMES[box]) })}`}
           >
             {tr(BOX_NAMES[box])} <Info size={14} />
@@ -298,22 +293,18 @@ export function FiveDiceTable({ view, players, you, onMove, Rules }: Props) {
         <RulesButton Rules={Rules} title={t`5 Dice`} />
       </div>
 
-      <BoxDialog ref={helpDialog} box={help} />
-      <PlayerDialog
-        player={
-          who === null
-            ? null
-            : {
-                ...players.find((p) => p.id === view.players[who]),
-                name: nameOf(who),
-                color: fiveDiceColor(who),
-                you: who === mySeat,
-                host: view.players[who] === hostId,
-              }
-        }
-        onClose={() => setWho(null)}
-      >
-        {who !== null && (
+      {help && <BoxDialog box={help} onClose={() => setHelp(null)} />}
+      {who !== null && (
+        <PlayerDialog
+          player={{
+            ...players.find((p) => p.id === view.players[who]),
+            name: nameOf(who),
+            color: fiveDiceColor(who),
+            you: who === mySeat,
+            host: view.players[who] === hostId,
+          }}
+          onClose={() => setWho(null)}
+        >
           <dl>
             <dt>{t`Totale`}</dt>
             <dd>{totals[who].total}</dd>
@@ -329,8 +320,8 @@ export function FiveDiceTable({ view, players, you, onMove, Rules }: Props) {
               {fiveDiceFilled(view.sheets[who])} / {FIVEDICE_ROUNDS}
             </dd>
           </dl>
-        )}
-      </PlayerDialog>
+        </PlayerDialog>
+      )}
 
       <TurnBanner
         current={current}
