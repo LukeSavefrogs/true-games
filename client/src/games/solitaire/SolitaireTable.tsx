@@ -83,30 +83,33 @@ export function SolitaireTable({ view, name, tagYou = false, disabled, onMove, t
   const me = Math.max(0, view.me);
   const other = 1 - me;
   // Alone (single-player mode) there's no race, only your progress.
-  const racers = view.progress.length > 1 ? [me, other] : [me];
+  const alone = view.progress.length === 1;
+  const mine = view.progress[me];
   return (
     <div className="sol-area">
-      <Seats
-        seats={racers.map((i) => {
-          const p = view.progress[i];
-          return {
-            id: view.players[i],
-            color: i === 0 ? 'var(--x)' : 'var(--o)',
-            won: view.winners?.includes(i),
-            value: (
-              <>
-                {p.stuck && <Flag size={14} aria-label={t`Senza mosse`} />}
-                {p.foundations}/{SOL_CARDS}
-              </>
-            ),
-            valueLabel: t`Avanzamento`,
-            tag: <span className="muted">{plural(p.score, { one: '# punto', other: '# punti' })}</span>,
-            progress: p.foundations / SOL_CARDS,
-          };
-        })}
-        name={name}
-        you={tagYou ? view.players[view.me] : null}
-      />
+      {!alone && (
+        <Seats
+          seats={[me, other].map((i) => {
+            const p = view.progress[i];
+            return {
+              id: view.players[i],
+              color: i === 0 ? 'var(--x)' : 'var(--o)',
+              won: view.winners?.includes(i),
+              value: (
+                <>
+                  {p.stuck && <Flag size={14} aria-label={t`Senza mosse`} />}
+                  {p.foundations}/{SOL_CARDS}
+                </>
+              ),
+              valueLabel: t`Avanzamento`,
+              tag: <span className="muted">{plural(p.score, { one: '# punto', other: '# punti' })}</span>,
+              progress: p.foundations / SOL_CARDS,
+            };
+          })}
+          name={name}
+          you={tagYou ? view.players[view.me] : null}
+        />
+      )}
       {extra}
       <p className="status with-icon sol-status">
         {view.draw === 1 ? t`Pescata: 1 carta` : t`Pescata: 3 carte`}
@@ -115,6 +118,14 @@ export function SolitaireTable({ view, name, tagYou = false, disabled, onMove, t
           label={view.minutes !== null ? t`Tempo rimasto` : t`Tempo per completare le scale`}
         />
       </p>
+      {alone && (
+        <p className="hint">
+          <span title={t`Avanzamento`}>
+            {mine.foundations}/{SOL_CARDS}
+          </span>{' '}
+          · {plural(mine.score, { one: '# punto', other: '# punti' })}
+        </p>
+      )}
 
       {view.board ? (
         <SolitaireBoard
