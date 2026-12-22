@@ -31,6 +31,13 @@
   --c: var(--oca-3);
 }
 
+.oca-play {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.8rem;
+}
+
 /* The board (3:4.2, like a printed one) takes the room left by the controls below it. */
 .oca-board {
   position: relative;
@@ -250,6 +257,22 @@
   flex-direction: column;
   align-items: center;
   gap: 0.1rem;
+}
+
+/* On a computer the dice are beside the board, which takes the whole height. */
+@media (min-width: 1100px) {
+  .oca-area:not(.watch *) .oca-play {
+    flex-direction: row;
+    justify-content: center;
+    gap: 1.5rem;
+  }
+  .oca-area:not(.watch *) .oca-board {
+    width: min(600px, 100vw - 42rem, (100dvh - 8rem) * 300 / 420);
+  }
+  .oca-area:not(.watch *) .oca-controls {
+    box-sizing: border-box;
+    width: 19rem;
+  }
 }
 
 @media (prefers-reduced-motion: reduce) {
