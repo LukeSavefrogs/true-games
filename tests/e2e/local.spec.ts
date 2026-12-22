@@ -131,3 +131,21 @@ test('against the computer, the bar shows who plays', async ({ page }) => {
   await open(page, '/game/tris/cpu');
   await expect(page.locator('.game-bar .bar-chips .seat')).toHaveText([/Tu/, /CPU/]);
 });
+
+test('on a phone held upright, your cards stay at the bottom and fold', async ({ page }) => {
+  await page.setViewportSize({ width: 360, height: 640 });
+  await open(page, '/game/scopa/cpu');
+  await page.getByRole('button', { name: '1 avversario' }).click();
+  const hand = page.locator('.sp-hand');
+  const handle = page.getByRole('button', { name: 'Le tue carte' });
+  await expect(hand).toBeInViewport({ ratio: 1 });
+  await handle.click();
+  await expect(handle).toHaveAttribute('aria-expanded', 'false');
+  await expect(hand).toBeHidden();
+  await handle.click();
+  await expect(hand).toBeInViewport({ ratio: 1 });
+  // On its side they are in their place on the table, with nothing to fold.
+  await page.setViewportSize({ width: 740, height: 360 });
+  await expect(handle).toBeHidden();
+  await expect(hand).toBeVisible();
+});
