@@ -149,3 +149,15 @@ test('on a phone held upright, your cards stay at the bottom and fold', async ({
   await expect(handle).toBeHidden();
   await expect(hand).toBeVisible();
 });
+
+test('on a phone, four players fit in the bar and a tap shows their names', async ({ page }) => {
+  await page.setViewportSize({ width: 360, height: 640 });
+  await open(page, '/game/oca/local');
+  await page.getByRole('button', { name: '4', exact: true }).click();
+  const bar = page.locator('.game-bar');
+  await expect(bar.locator('.bar-chips .seat')).toHaveCount(4);
+  await expect(page.locator('.seats')).toHaveCount(0);
+  await expect(page.locator('.oca-dice')).toBeInViewport({ ratio: 1 });
+  await bar.locator('.bar-avatars').click();
+  await expect(bar.locator('.bar-list .seat-name').last()).toBeInViewport();
+});
