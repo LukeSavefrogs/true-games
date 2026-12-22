@@ -115,29 +115,31 @@ export function LudoTable({ state, name, controls, you, onMove }: Props) {
         name={name}
         you={you}
       />
-      <p className={`status with-icon ${state.winner !== null ? 'done' : ''}`}>{status}</p>
-      <p className="ludo-note with-icon">{note}</p>
-      <div className="turn-halo" style={{ ['--turn-color' as string]: current ? colorOf(current) : undefined }}>
-        <LudoBoard
-          state={state}
-          tokens={tokens}
-          movable={movable}
-          onToken={(token) => onMove({ type: 'move', token })}
-        />
-      </div>
-      {/* Below the board, within thumb reach on phones. */}
-      <div className="ludo-panel">
-        <LudoDice
-          value={diceValue}
-          rolling={rolling}
-          color={diceColor}
-          canRoll={canRoll}
-          waiting={!mine}
-          onRoll={() => onMove({ type: 'roll' })}
-        />
-        <p className={`dice-hint ${canRoll ? '' : 'off'}`} aria-hidden="true">
-          {t`Tocca il dado per lanciarlo`}
-        </p>
+      <div className="ludo-play">
+        <p className={`status with-icon ${state.winner !== null ? 'done' : ''}`}>{status}</p>
+        <p className="ludo-note with-icon">{note}</p>
+        <div className="turn-halo" style={{ ['--turn-color' as string]: current ? colorOf(current) : undefined }}>
+          <LudoBoard
+            state={state}
+            tokens={tokens}
+            movable={movable}
+            onToken={(token) => onMove({ type: 'move', token })}
+          />
+        </div>
+        {/* Below the board, within thumb reach on phones; beside it on computers. */}
+        <div className="ludo-panel">
+          <LudoDice
+            value={diceValue}
+            rolling={rolling}
+            color={diceColor}
+            canRoll={canRoll}
+            waiting={!mine}
+            onRoll={() => onMove({ type: 'roll' })}
+          />
+          <p className={`dice-hint ${canRoll ? '' : 'off'}`} aria-hidden="true">
+            {t`Tocca il dado per lanciarlo`}
+          </p>
+        </div>
       </div>
       <TurnBanner
         current={current}

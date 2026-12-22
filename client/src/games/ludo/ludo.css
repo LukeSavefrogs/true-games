@@ -19,6 +19,12 @@
   --c: var(--ludo-3);
 }
 
+.ludo-play {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.8rem;
+}
 .ludo-board {
   position: relative;
   width: min(94vw, max(480px, var(--board-max) - 4rem));
@@ -126,6 +132,46 @@
   color: var(--muted);
   justify-content: center;
   text-align: center;
+}
+
+/* On a computer the die is beside the board, in a card with the turn: the board takes the whole height. */
+@media (min-width: 1100px) {
+  .ludo-area:not(.watch *) .ludo-play {
+    display: grid;
+    grid-template: 1fr auto auto auto 1fr / auto 17.4rem;
+    justify-content: center;
+    justify-items: center;
+    column-gap: 2.3rem;
+    text-align: center;
+  }
+  .ludo-area:not(.watch *) .ludo-play::before {
+    content: "";
+    grid-area: 2 / 2 / 5 / 3;
+    align-self: stretch;
+    justify-self: stretch;
+    margin: -0.8rem;
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    background: var(--card);
+  }
+  .ludo-area:not(.watch *) .ludo-play > * {
+    grid-column: 2;
+  }
+  .ludo-area:not(.watch *) .ludo-play > .turn-halo {
+    grid-area: 1 / 1 / -1 / 2;
+  }
+  .ludo-area:not(.watch *) .ludo-play > .status {
+    grid-row: 2;
+  }
+  .ludo-area:not(.watch *) .ludo-play > .ludo-note {
+    grid-row: 3;
+  }
+  .ludo-area:not(.watch *) .ludo-play > .ludo-panel {
+    grid-row: 4;
+  }
+  .ludo-area:not(.watch *) .ludo-board {
+    width: min(760px, 100vw - 40rem, 100dvh - 8rem);
+  }
 }
 
 @media (prefers-reduced-motion: reduce) {
