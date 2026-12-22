@@ -21,16 +21,13 @@
   margin-inline: auto;
 }
 
-/* Header: you and the opponent at the sides, the round and the rolls in the middle. */
+/* The round and the rolls. */
 .fd-head {
   width: 100%;
   padding: 0.35rem 0.7rem;
   border-radius: var(--radius);
   background: var(--card);
   border: 1px solid var(--line);
-}
-.fd-round {
-  grid-area: auto / 1 / auto / -1;
 }
 .fd-round {
   display: flex;
@@ -177,9 +174,12 @@
   cursor: default;
 }
 
-/* The tray: during your roll it lights up and a tap on it rolls the free dice. */
+/* The tray: during your roll it lights up and a tap on it rolls the free dice.
+   The sheet is taller than most screens: the dice stay in sight over its end. */
 .fd-tray {
-  position: relative;
+  position: sticky;
+  bottom: calc(0.5rem + env(safe-area-inset-bottom));
+  z-index: 2;
   display: flex;
   flex-direction: column;
   align-items: center;
@@ -334,10 +334,61 @@ button.fd-slot:not(:disabled) {
   --die-size: 30px;
 }
 
+/* Wide but low screens: the dice beside the sheet. */
+@media (min-width: 680px) and (max-height: 899px) and (orientation: landscape) {
+  .fd-table {
+    display: grid;
+    grid-template: auto auto minmax(0, 1fr) auto / minmax(0, 560px) 19rem;
+    justify-content: center;
+    align-items: start;
+    max-width: none;
+  }
+  .fd-table > .seats {
+    grid-area: 1 / 1 / auto / -1;
+  }
+  .fd-sheet-wrap {
+    grid-area: 2 / 1 / -1 / auto;
+  }
+  .fd-head {
+    grid-area: 2 / 2;
+  }
+  .fd-tray {
+    --die-size: 42px;
+    grid-area: 3 / 2;
+    top: 0.5rem;
+    bottom: auto;
+  }
+  .fd-dice {
+    gap: 0.6rem;
+  }
+  .fd-rules {
+    grid-area: 4 / 2;
+  }
+}
+
+/* The bar of the room has the rules already. */
+.room.playing .fd-rules {
+  display: none;
+}
+/* Low phones: as much of the sheet as possible above the dice. */
+@media (max-width: 480px) and (max-height: 700px) {
+  .fd-tray {
+    bottom: 0;
+    gap: 0.2rem;
+    padding-block: 0.4rem 0.6rem;
+  }
+  .fd-hint {
+    min-height: 1.3em;
+  }
+}
+
 @media (max-width: 480px) {
   .fd-dice {
     gap: 0.6rem;
   }
+}
+/* Also beside the dice, on a phone on its side. */
+@media (max-width: 480px), (max-width: 899px) and (orientation: landscape) {
   .fd-sheet {
     font-size: 0.88rem;
   }
