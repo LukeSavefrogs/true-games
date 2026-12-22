@@ -45,15 +45,17 @@
 /* The table of combinations stays beside the dice, below them on narrow screens. */
 .fk-main {
   display: flex;
-  gap: 0.8rem;
+  /* Clear of the frame around who plays. */
+  gap: 1.2rem;
   justify-content: center;
-  align-items: flex-start;
   width: 100%;
 }
 .fk-play {
   display: flex;
   flex-direction: column;
   align-items: center;
+  /* As tall as the table of combinations: the dice in the middle, the buttons at the bottom. */
+  justify-content: space-between;
   gap: 0.7rem;
   padding: 0.9rem 0.6rem;
   flex: 1 1 0;
@@ -191,13 +193,15 @@
   flex: 1 1 0;
   border-collapse: collapse;
   background: var(--card);
-  border-radius: var(--radius);
+  border-radius: 0 0 var(--radius) var(--radius);
   overflow: hidden;
   font-size: 0.85rem;
 }
 .fk-combos caption {
   font-weight: 700;
-  padding: 0.4rem;
+  padding: 0.6rem 0.4rem 0.4rem;
+  border-radius: var(--radius) var(--radius) 0 0;
+  background: var(--card);
   color: var(--muted);
 }
 .fk-combos th,
