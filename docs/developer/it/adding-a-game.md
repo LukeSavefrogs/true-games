@@ -32,6 +32,8 @@ L'interfaccia `TurnBasedGame` li copre tutti. Guarda il gioco di esempio per ved
 
 Mostra il tempo rimasto con `TimerChip` e `useCountdown` (`client/src/components/TimerChip.tsx`). Un gioco può aggiungere un pulsante **Dettagli** alla schermata finale con `useEndDetails` (`client/src/components/endDetails.ts`), ad esempio per i punti dell'ultima mano.
 
+Mostra i giocatori con `Seats` (`client/src/components/Seats.tsx`): li mette nella barra della stanza, o sul tavolo dove non c'è spazio. Apri una finestra sopra il gioco con `Dialog` (`client/src/components/Dialog.tsx`), o con `PlayerDialog` se riguarda un giocatore.
+
 Nelle modalità sul dispositivo, tieni lo stato della partita (scelte iniziali, partita, punteggio) con `useSaved` invece di `useState`, e metti il tavolo dentro `<SaveScope name="game">` (`client/src/games/saveLocal.tsx`). Così ricaricando la pagina la partita riprende; uscendo dalla pagina viene dimenticata.
 
 ## Giochi in singolo
