@@ -404,21 +404,27 @@ button.fd-slot:not(:disabled) {
 
 /*
  * On a phone held upright the sheet takes the height between the players and the dice, and
- * scrolls inside it. The room goes to your column, to tap in full.
+ * scrolls inside it. The room goes to your column, to tap in full. The dice never move:
+ * always the same box, at the same distance from the bottom.
  */
 @media (max-width: 559px) and (orientation: portrait) {
-  .app:has(.room.playing .fd-table) {
-    padding-bottom: 0.3rem;
+  :root {
+    --fd-tray: 7.7rem;
+    --fd-foot: calc(0.6rem + env(safe-area-inset-bottom));
+  }
+  /* What comes after the table (on one device) scrolls out from under the dice. */
+  .app:has(.fd-table):not(:has(.watch)) {
+    padding-bottom: calc(var(--fd-tray) + var(--fd-foot) + 0.8rem);
   }
   .fd-table {
     --fd-others: 0rem;
-    --fd-around: 19rem;
-    --fd-room: max(12rem, 100dvh - var(--fd-around) - var(--fd-others));
-    --fd-row: clamp(32px, var(--fd-room) / 15, 36px);
+    --fd-above: 5.9rem;
+    --fd-room: max(9rem, 100dvh - var(--fd-above) - var(--fd-others) - var(--fd-tray) - var(--fd-foot) - 0.4rem);
+    --fd-row: clamp(32px, var(--fd-room) / 15 - 0.2px, 44px);
     gap: 0.4rem;
   }
   .room.playing .fd-table {
-    --fd-around: 11.6rem;
+    --fd-above: calc(4rem + env(safe-area-inset-top));
   }
   .fd-table:has(> .seats) {
     --fd-others: 2.9rem;
@@ -431,12 +437,32 @@ button.fd-slot:not(:disabled) {
     display: none;
   }
   .fd-tray {
-    gap: 0.1rem;
-    padding-block: 0.35rem 0.6rem;
+    box-sizing: border-box;
+    justify-content: space-between;
+    gap: 0;
+    height: var(--fd-tray);
+    padding-block: 0.4rem 0.6rem;
   }
-  .fd-hint {
-    min-height: 1.3em;
+  .fd-tray:not(.watch *) {
+    position: fixed;
+    right: 1rem;
+    bottom: var(--fd-foot);
+    left: 1rem;
+    width: auto;
+  }
+  /* Two lines at most, whatever they say; the news of another 5 Dice takes their place. */
+  .fd-hint,
+  .fd-extra {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    height: 2.4em;
+    min-height: 0;
     font-size: 0.8rem;
+    line-height: 1.2;
+  }
+  .fd-tray:has(.fd-extra) .fd-hint {
+    display: none;
   }
   .fd-round {
     font-size: 0.75rem;
