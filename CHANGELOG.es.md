@@ -14,7 +14,7 @@ El formato se basa en [Keep a Changelog](https://keepachangelog.com/es-ES/1.1.0/
 
 ### Cambiado
 
-- **Salas**: durante una partida en línea, una barra fina sustituye a la fila de jugadores, así el juego tiene más espacio y el botón del chat nunca lo tapa. Toca los avatares para ver los nombres, el código de la sala y la pantalla de espectador. También muestra los puntos, las cartas o el tiempo de cada jugador, una sola vez en lugar de dos. En el ordenador la barra está al lado del juego, con los nombres siempre a la vista.
+- **Salas**: durante una partida en línea, una barra fina sustituye a la fila de jugadores, así el juego tiene más espacio y el botón del chat nunca lo tapa. Toca los avatares para ver los nombres, las reglas, el código de la sala y la pantalla de espectador. También muestra los puntos, las cartas o el tiempo de cada jugador, una sola vez en lugar de dos. En el ordenador la barra está al lado del juego, con los nombres siempre a la vista.
 
 ### Corregido
 
