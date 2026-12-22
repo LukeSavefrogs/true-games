@@ -3111,6 +3111,7 @@ msgid "{requests, plural, one {Menu, # richiesta di amicizia} other {Menu, # ric
 msgstr "{requests, plural, one {Menu, # richiesta di amicizia} other {Menu, # richieste di amicizia}}"
 
 #: src/components/AccountMenu.tsx
+#: src/components/GameBar.tsx
 msgid "Menu"
 msgstr "Menu"
 
@@ -5044,6 +5045,7 @@ msgstr "Si eliminano le righe e le colonne piene."
 #: src/games/domino/DominoTable.tsx
 #: src/games/farkle/FarkleTable.tsx
 #: src/games/kaboo/KabooTable.tsx
+#: src/games/mole/LocalDuel.tsx
 #: src/games/mole/LocalMole.tsx
 #: src/games/mole/MoleOnline.tsx
 #: src/games/scopa/ScopaTable.tsx
@@ -5087,9 +5089,9 @@ msgstr "Trascina un pezzo sulla griglia, oppure toccalo e poi tocca dove metterl
 msgid "Non c'è più spazio"
 msgstr "Non c'è più spazio"
 
+#. placeholder {0}: mine.score
 #. placeholder {0}: p.score
 #. placeholder {0}: state.score
-#. placeholder {0}: v.scores[keys[0]]
 #: src/games/blockpuzzle/BlockPuzzleLocal.tsx
 #: src/games/blocks/BlocksLocal.tsx
 #: src/games/burraco/BurracoTable.tsx

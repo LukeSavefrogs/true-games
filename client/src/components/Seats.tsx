@@ -67,8 +67,8 @@ const MAX_THIN = 6;
 const MAX_ROW = 2;
 
 interface Bar {
-  room: RoomView;
-  me: PlayerId;
+  /** The room online, null on one device. */
+  room: RoomView | null;
   reactions: ShownReactions;
   shape: BarShape;
   /** The list of the players is open. */
@@ -83,18 +83,17 @@ interface Bar {
   list: HTMLElement | null;
   setList: (el: HTMLElement | null) => void;
 }
+const NO_REACTIONS: ShownReactions = {};
 const BarContext = createContext<Bar | null>(null);
 
-/** Around a room with its game: the players of the game go in the bar. */
+/** Around a game with its bar, online or on one device: the players of the game go in the bar. */
 export function SeatsProvider({
-  room,
-  me,
-  reactions,
+  room = null,
+  reactions = NO_REACTIONS,
   children,
 }: {
-  room: RoomView;
-  me: PlayerId;
-  reactions: ShownReactions;
+  room?: RoomView | null;
+  reactions?: ShownReactions;
   children: ReactNode;
 }) {
   const shape = useSyncExternalStore(onShape, shapeNow);
@@ -103,8 +102,8 @@ export function SeatsProvider({
   const [chips, setChips] = useState<HTMLElement | null>(null);
   const [list, setList] = useState<HTMLElement | null>(null);
   const bar = useMemo(
-    () => ({ room, me, reactions, shape, open, setOpen, count, setCount, chips, setChips, list, setList }),
-    [room, me, reactions, shape, open, count, chips, list],
+    () => ({ room, reactions, shape, open, setOpen, count, setCount, chips, setChips, list, setList }),
+    [room, reactions, shape, open, count, chips, list],
   );
   return <BarContext value={bar}>{children}</BarContext>;
 }
@@ -115,7 +114,7 @@ export function useSeatsBar() {
 }
 
 /** Who leads the room around the game, if any. */
-export const useHostId = () => useContext(BarContext)?.room.hostId;
+export const useHostId = () => useContext(BarContext)?.room?.hostId;
 
 /** Whether the closed bar has room for the players of the game (when wide, its list is always open instead). */
 export function seatsClosed(count: number, shape: BarShape) {
@@ -135,8 +134,8 @@ interface Props {
 
 /**
  * The players of a game with their figures, once on the screen: in the bar of the
- * room, or here where the bar has no room for them (or there is no bar: games on
- * one device and spectator screens).
+ * game, or here where the bar has no room for them (or there is no bar: spectator
+ * screens).
  */
 export function Seats({ seats, name, you, onTable = false, onSelect }: Props) {
   const bar = useContext(BarContext);
@@ -202,8 +201,8 @@ function SeatView({
   bar: Bar | null;
   onSelect?: (seat: number) => void;
 }) {
-  const player = bar?.room.players.find((p) => p.id === seat.id);
-  const gone = !!bar?.room.gone.some((p) => p.id === seat.id);
+  const player = bar?.room?.players.find((p) => p.id === seat.id);
+  const gone = !!bar?.room?.gone.some((p) => p.id === seat.id);
   const offline = gone || (!!player && !player.connected);
   const reaction = look === 'row' ? bar?.reactions[seat.id] : undefined;
   const className = [
@@ -228,7 +227,7 @@ function SeatView({
       {look === 'row' && (
         <>
           <PlayerTitle id={player?.title} />
-          {seat.id === bar?.room.hostId && <Crown size={14} className="crown" aria-label={t`Host`} />}
+          {seat.id === bar?.room?.hostId && <Crown size={14} className="crown" aria-label={t`Host`} />}
         </>
       )}
       {gone ? (
@@ -270,7 +269,7 @@ function SeatView({
 
 /** The face of a player, the same in every game: their color, with their mark in the corner. */
 function SeatMark({ id, name, icon, size = 24 }: { id: PlayerId; name: string; icon?: ReactNode; size?: number }) {
-  const player = useContext(BarContext)?.room.players.find((p) => p.id === id);
+  const player = useContext(BarContext)?.room?.players.find((p) => p.id === id);
   return (
     <span className="seat-mark" aria-hidden>
       <Avatar id={player?.avatar} name={name} size={size} frame={player?.frame} />

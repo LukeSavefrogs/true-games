@@ -1,5 +1,5 @@
 /*
- * The bar of a room during a game (GameBar). Three shapes:
+ * The bar of a game (GameBar). Three shapes:
  * - a row at the top: phones and tablets held upright, narrow windows;
  * - a thin column with the avatars: phones on their side, tablets;
  * - a wide column with the names: computers.
@@ -72,6 +72,9 @@
   border: 0;
   background: none;
   color: var(--muted);
+}
+.bar-avatars[hidden] {
+  display: none;
 }
 .bar-avatar,
 .bar-more {

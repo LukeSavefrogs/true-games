@@ -318,6 +318,7 @@ function Room({ code, name, changeName }: { code: string; name: string; changeNa
         <GameBar
           title={tr(game.name)}
           onExit={askExit}
+          me={me}
           links={links}
           rules={<RulesButton Rules={game.Rules} title={tr(game.name)} discreet />}
         >
@@ -437,7 +438,7 @@ function Room({ code, name, changeName }: { code: string; name: string; changeNa
     </div>
   );
   return inGame ? (
-    <SeatsProvider room={room} me={me} reactions={shownReactions}>
+    <SeatsProvider room={room} reactions={shownReactions}>
       {layout}
     </SeatsProvider>
   ) : (

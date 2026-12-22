@@ -1,5 +1,5 @@
 import { t } from '@lingui/core/macro';
-import { ArrowLeft, ChevronDown, Trophy } from 'lucide-react';
+import { ArrowLeft, ChevronDown, Menu, Trophy } from 'lucide-react';
 import { useCallback, useId, useRef, useSyncExternalStore, type ReactNode } from 'react';
 import { Link } from 'react-router';
 import { MuteButton } from './AudioSettings';
@@ -26,23 +26,26 @@ interface Props {
   /** Name of the game. */
   title: string;
   onExit: () => void;
+  /** The player using this device, online. */
+  me?: string;
   /** Buttons to share the room, inside the list of the players. */
-  links: ReactNode;
+  links?: ReactNode;
   /** Opens the rules of the game. */
   rules: ReactNode;
   /** Buttons always at hand (the chat). */
-  children: ReactNode;
+  children?: ReactNode;
 }
 
 /**
- * The bar of a room during a game, the same for every game: a row at the top of
+ * The bar of a game, the same for every game, online and on one device: a row at the top of
  * an upright phone, a column beside the game on a wide screen (see gameBar.css).
  * Where there is no room for the names, a tap on the avatars opens the list.
  * The game puts its players here, with their figures (see Seats); until then, those of the room.
+ * Alone there are no players to show: the name of the game opens the panel with the rules.
  */
-export function GameBar({ title, onExit, links, rules, children }: Props) {
+export function GameBar({ title, onExit, me = '', links, rules, children }: Props) {
   const bar = useSeatsBar();
-  const { room, me, reactions, open, setOpen, count } = bar;
+  const { room, reactions, open, setOpen, count } = bar;
   // Without the site's bar, the sound takes the place of the rules: it's the one needed at once.
   const siteBar = useSyncExternalStore(onSiteBar, hasSiteBar);
   const players = useRef<HTMLDivElement>(null);
@@ -53,10 +56,10 @@ export function GameBar({ title, onExit, links, rules, children }: Props) {
     useCallback(() => setOpen(false), [setOpen]),
   );
 
-  const everyone = [...room.players, ...room.gone.map((p) => ({ ...p, connected: false }))];
+  const everyone = room ? [...room.players, ...room.gone.map((p) => ({ ...p, connected: false }))] : [];
   const shown = everyone.length > MAX_AVATARS ? everyone.slice(0, MAX_AVATARS - 1) : everyone;
   // The closed bar has room for one reaction: the last.
-  const last = room.players
+  const last = room?.players
     .filter((p) => reactions[p.id])
     .sort((a, b) => reactions[b.id].key - reactions[a.id].key)
     .at(0);
@@ -64,25 +67,32 @@ export function GameBar({ title, onExit, links, rules, children }: Props) {
   const closed = count !== null && seatsClosed(count, bar.shape);
   // The grid under the bar already shows who plays: here only the way to the rest.
   const below = bar.shape === 'row' && count !== null && !closed && count <= 6;
+  // Nobody to list, e.g. alone: only the way to the panel, if there is something in it.
+  const alone = !room && count === null;
+  const named = below || (alone && bar.shape === 'row');
+  const label = alone ? t`Menu` : t`Giocatori`;
   return (
     <aside className="game-bar" aria-label={title}>
       <button type="button" className="bar-btn bar-exit" onClick={onExit} aria-label={t`Esci`} title={t`Esci`}>
         <ArrowLeft size={18} />
       </button>
-      <div className={below || (bar.shape === 'row' && closed) ? 'bar-players fill' : 'bar-players'} ref={players}>
+      <div className={named || (bar.shape === 'row' && closed) ? 'bar-players fill' : 'bar-players'} ref={players}>
         <button
           type="button"
           className="bar-avatars"
           aria-expanded={open}
           aria-controls={listId}
-          title={t`Giocatori`}
+          title={label}
+          hidden={alone && siteBar}
           onClick={() => setOpen(!open)}
         >
-          {below ? (
+          {named ? (
             <span className="bar-title">{title}</span>
           ) : closed ? (
             // Its own key: Seats fills it, so React must not turn it into the title.
             <span key="chips" className="bar-chips" ref={bar.setChips} />
+          ) : alone ? (
+            <Menu size={20} />
           ) : (
             <>
               {shown.map((p) => (
@@ -94,16 +104,16 @@ export function GameBar({ title, onExit, links, rules, children }: Props) {
             </>
           )}
           {/* After the avatars, whose colors go by their position. */}
-          <span className="sr-only">{t`Giocatori`}</span>
+          <span className="sr-only">{label}</span>
           <ChevronDown size={14} className="bar-chevron" />
         </button>
         <div id={listId} className={open ? 'bar-list open' : 'bar-list'}>
           {count !== null ? (
             <div key="seats" className="bar-seats" ref={bar.setList} />
           ) : (
-            <RoomPlayers room={room} me={me} reactions={reactions} />
+            room && <RoomPlayers room={room} me={me} reactions={reactions} />
           )}
-          <RoomSpectators count={room.spectators} />
+          {room && <RoomSpectators count={room.spectators} />}
           <div className="bar-links">
             {!siteBar && (
               <>
@@ -117,7 +127,7 @@ export function GameBar({ title, onExit, links, rules, children }: Props) {
           </div>
         </div>
       </div>
-      {!below && !(bar.shape === 'row' && closed) && <span className="bar-title">{title}</span>}
+      {!named && !(bar.shape === 'row' && closed) && <span className="bar-title">{title}</span>}
       {last && (
         <span key={reactions[last.id].key} className="bar-said" role="status">
           <b>{last.name}</b> <ReactionContent reaction={reactions[last.id].reaction} />
