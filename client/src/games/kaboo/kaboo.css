@@ -163,11 +163,25 @@ svg.kb-pip {
   --card-w: 44px;
 }
 .kb-player {
+  position: relative;
   padding: 0.4rem;
   border-radius: 12px;
   border: 2px solid transparent;
   background: color-mix(in srgb, var(--seat) 10%, transparent);
   transition: border-color 0.2s;
+}
+/* Whose cards they are, on the corner of the box. */
+.kb-player > .seat-mark {
+  position: absolute;
+  top: -9px;
+  left: -9px;
+  z-index: 1;
+  pointer-events: none;
+}
+.kb-player > .seat-mark .avatar {
+  box-shadow:
+    0 0 0 2px var(--seat),
+    0 0 0 4px var(--bg-2);
 }
 .kb-player.active {
   border-color: var(--seat);

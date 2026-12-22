@@ -18,6 +18,7 @@ Il formato si basa su [Keep a Changelog](https://keepachangelog.com/it-IT/1.1.0/
 - **Burraco**: il traguardo è accanto ai punti di ogni squadra e il numero della smazzata è nell'elenco dei giocatori, così il tavolo ha più spazio.
 - **Gioco dell'Oca**: l'elenco dei giocatori mostra la casella raggiunta da ognuno. Su computer, o con il telefono in orizzontale, i dadi sono accanto al tabellone, sempre in vista.
 - **Ludo**: su computer, o con il telefono in orizzontale, il dado è accanto al tabellone, sempre in vista.
+- **Change!**: ogni gruppo di carte ha sull'angolo l'avatar del suo giocatore.
 
 ### Corretto
 

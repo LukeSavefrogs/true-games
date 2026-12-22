@@ -312,7 +312,17 @@ function SeatView({
 }
 
 /** The face of a player, the same in every game: their color, with their mark in the corner. */
-function SeatMark({ id, name, icon, size = 24 }: { id: PlayerId; name: string; icon?: ReactNode; size?: number }) {
+export function SeatMark({
+  id,
+  name,
+  icon,
+  size = 24,
+}: {
+  id: PlayerId;
+  name: string;
+  icon?: ReactNode;
+  size?: number;
+}) {
   const player = useContext(BarContext)?.room?.players.find((p) => p.id === id);
   return (
     <span className="seat-mark" aria-hidden>

@@ -18,6 +18,7 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 - **Burraco**: the target is next to the points of each team, and the number of the hand is in the list of the players, so the table has more space.
 - **Game of the Goose**: the list of the players shows the square each one has reached. On a computer, or with the phone on its side, the dice are beside the board, always in sight.
 - **Ludo**: on a computer, or with the phone on its side, the die is beside the board, always in sight.
+- **Change!**: each group of cards has the picture of its player on the corner.
 
 ### Fixed
 

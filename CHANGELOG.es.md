@@ -18,6 +18,7 @@ El formato se basa en [Keep a Changelog](https://keepachangelog.com/es-ES/1.1.0/
 - **Burraco**: la meta está junto a los puntos de cada equipo y el número de la mano está en la lista de jugadores, así la mesa tiene más espacio.
 - **Juego de la Oca**: la lista de los jugadores muestra la casilla a la que ha llegado cada uno. En el ordenador, o con el teléfono en horizontal, los dados están al lado del tablero, siempre a la vista.
 - **Ludo**: en el ordenador, o con el teléfono en horizontal, el dado está al lado del tablero, siempre a la vista.
+- **Change!**: cada grupo de cartas tiene en la esquina el avatar de su jugador.
 
 ### Corregido
 
