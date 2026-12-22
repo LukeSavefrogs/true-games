@@ -15,6 +15,7 @@ El formato se basa en [Keep a Changelog](https://keepachangelog.com/es-ES/1.1.0/
 ### Cambiado
 
 - **Salas**: durante una partida, en línea o en tu dispositivo, una barra fina sustituye a la fila de jugadores, así el juego tiene más espacio y el botón del chat nunca lo tapa. Toca los avatares, o el nombre del juego cuando juegas solo, para ver los nombres, las reglas, el código de la sala y la pantalla de espectador. También muestra los puntos, las cartas o el tiempo de cada jugador, una sola vez en lugar de dos. En el ordenador la barra está al lado del juego, con los nombres siempre a la vista.
+- **Burraco**, **Scopa** y **Juego de la Oca**: en el móvil en vertical, tus cartas o los dados se quedan en la parte inferior de la pantalla mientras la mesa se desplaza por detrás. Toca la flecha de encima para plegarlos y ver más mesa.
 
 ### Corregido
 

@@ -34,6 +34,8 @@ Muestra el tiempo restante con `TimerChip` y `useCountdown` (`client/src/compone
 
 Muestra los jugadores con `Seats` (`client/src/components/Seats.tsx`): los pone en la barra de la partida, o en la mesa donde no hay espacio. Abre una ventana sobre el juego con `Dialog` (`client/src/components/Dialog.tsx`), o con `PlayerDialog` si trata de un jugador.
 
+Pon aquello con lo que se juega (cartas, dados, botones) en un `Dock` (`client/src/components/Dock.tsx`) si puede quedar fuera de la pantalla: en el móvil en vertical se queda abajo, y se puede plegar.
+
 En los modos en el dispositivo, guarda el estado de la partida (opciones iniciales, partida, marcador) con `useSaved` en lugar de `useState`, y pon la mesa dentro de `<SaveScope name="game">` (`client/src/games/saveLocal.tsx`). Así, al recargar la página la partida sigue; al salir de la página se olvida.
 
 ## Juegos individuales
