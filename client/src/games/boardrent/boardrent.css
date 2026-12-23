@@ -1150,3 +1150,160 @@ button.br-dice:focus-visible {
   width: 6rem;
   text-align: center;
 }
+
+/* Amounts with their coin, where a word is too long. */
+.br-drops {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.1em;
+}
+.br-drops svg {
+  width: 0.85em;
+  height: 0.85em;
+}
+
+/* "Regno dei Dolci": pastry shop on baking paper, chocolate ink; by night the paper is dark chocolate. */
+:is(.br-table, .br-dialog).sweets {
+  --strawberry: #f4a7b9;
+  --pistachio: #a8d8b9;
+  --caramel: #e8b87d;
+  --ink: #4a2f22;
+  --text: light-dark(#6e4b3a, #fbeee0);
+  --muted: light-dark(#84614f, #d6bba8);
+  --card: light-dark(#fffcf8, #3b2820);
+  --bg-2: light-dark(#fdeee6, #4a342a);
+  --line: light-dark(#eed3b4, #6b4d3d);
+  --accent: light-dark(#b0486a, #f4a7b9);
+  --on-accent: light-dark(#fff, #4a2f22);
+  --gold: var(--caramel);
+  --br-paper: light-dark(#fff8f0, #35241d);
+  --br-line: light-dark(#d9a766, #a87c50);
+  --br-house: light-dark(#357a53, #a8d8b9);
+  --br-hotel: light-dark(#b0486a, #f4a7b9);
+  --br-chance: light-dark(#fbdde4, #5e3843);
+  --br-chest: light-dark(#dcf0e3, #35503f);
+  --wash: linear-gradient(120deg, var(--strawberry), #f6cfa4 50%, var(--pistachio));
+  /* A light, warm grain, or the cream turns grey. */
+  --paper: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.5' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .8 0 0 0 0 .6 0 0 0 0 .4 0 0 0 .16 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  color: var(--text);
+
+  & .g-brown {
+    --g: #96674d;
+  }
+  & .g-sky {
+    --g: #b3dcec;
+  }
+  & .g-pink {
+    --g: var(--strawberry);
+  }
+  & .g-orange {
+    --g: #f3b27c;
+  }
+  & .g-red {
+    --g: #c24d5c;
+  }
+  & .g-yellow {
+    --g: #f8e08e;
+  }
+  & .g-green {
+    --g: #47805d;
+  }
+  & .g-blue {
+    --g: #5570b0;
+  }
+  & :is(.k-station, .k-utility) {
+    --g: var(--caramel);
+  }
+
+  & .card {
+    border-color: var(--br-line);
+    color: var(--text);
+  }
+  & .br-board {
+    border-radius: 18px;
+    box-shadow:
+      0 0 0 4px var(--caramel),
+      0 0 0 7px light-dark(#fff3e2, #5a4032),
+      0 8px 20px rgb(110 75 58 / 0.3);
+  }
+  & .br-square {
+    background-image: var(--paper);
+  }
+  /* Longer names than the streets of the classic board. */
+  & .br-square:not(.corner) .br-name {
+    font-size: 1.28cqw;
+    overflow-wrap: break-word;
+    hyphens: auto;
+  }
+  & .br-face {
+    gap: 0.2cqw;
+  }
+  /* Watercolour washes: uneven, stronger in a corner. */
+  & .br-strip,
+  & .br-deed header,
+  & .br-mini-strip {
+    background-image: radial-gradient(120% 90% at 15% 10%, rgb(255 255 255 / 0.3), transparent 60%);
+  }
+  & .br-deed header.k-station,
+  & .br-deed header:is(.g-brown, .g-red, .g-green, .g-blue) {
+    background-image: none;
+  }
+  & :is(.br-square.chance, .br-drawn) {
+    background-color: var(--br-chance);
+  }
+  & :is(.br-square.chest, .br-drawn.chest) {
+    background-color: var(--br-chest);
+  }
+  & .br-square.k-start {
+    background-color: light-dark(#d3ecdb, #3a5a47);
+  }
+  & .br-square.k-goToJail {
+    background-color: light-dark(#f9cbd5, #6a3b48);
+  }
+  & .br-square.k-jail {
+    background-color: light-dark(#e0f1f7, #34495a);
+  }
+  & :is(.br-deck, .br-big-card) {
+    --tone: var(--br-chance);
+    border-style: dashed;
+    background-image: var(--paper), radial-gradient(90% 70% at 20% 15%, rgb(255 255 255 / 0.35), transparent 70%);
+  }
+  & :is(.br-deck, .br-big-card).chest {
+    --tone: var(--br-chest);
+  }
+  & .br-big-card.payment {
+    --tone: var(--br-paper);
+  }
+  & .br-big-card {
+    border-radius: 26px;
+    outline-style: dashed;
+  }
+  & .br-middle {
+    background:
+      var(--paper),
+      radial-gradient(60% 50% at 25% 25%, light-dark(rgb(244 167 185 / 0.45), rgb(244 167 185 / 0.14)), transparent),
+      radial-gradient(55% 50% at 80% 35%, light-dark(rgb(168 216 185 / 0.5), rgb(168 216 185 / 0.14)), transparent),
+      radial-gradient(60% 50% at 55% 88%, light-dark(rgb(232 184 125 / 0.45), rgb(232 184 125 / 0.14)), transparent);
+  }
+  & :is(.br-deed, .br-goods, .br-built) {
+    border-radius: 18px;
+  }
+  /* Soft drawings, coloured in. */
+  & :is(.br-icon, .br-deck svg, .br-big-icon) {
+    fill: color-mix(in srgb, var(--caramel) 45%, transparent);
+  }
+  & .br-strip .br-buildings {
+    color: #96364f;
+  }
+  & .br-strip .br-buildings.hotel {
+    color: #7a4a1e;
+  }
+  & .br-strip .br-buildings svg {
+    stroke-width: 2.4;
+  }
+}
+/* In the fridge: ice instead of the bars. */
+.br-table.sweets button.br-square .br-face::before {
+  border-bottom-color: #7fc3de;
+  background: linear-gradient(160deg, rgb(214 240 250 / 0.85), rgb(127 195 222 / 0.65));
+}
