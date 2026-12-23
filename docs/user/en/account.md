@@ -34,7 +34,8 @@ Open **Friends** to search players by name and send requests. You see whether yo
 
 - **Invite / Challenge**: pick a game and its rules; your friend gets an invite.
 - In a room, **Invite friends** calls more friends. In team games you can put them on your team.
-- If a friend is offline, **Invite** opens your device's share menu, to send them the link to the room with WhatsApp, Telegram or another app. Where sharing isn't available, the link is copied. Friends marked **Notifications on** get a notification too.
+- **Share via link**, at the top of the same window, sends the link to the room to anyone with WhatsApp, Telegram or another app. Where sharing isn't available, the link is copied.
+- You can invite an offline friend only if they are marked **Notifications on**: they get the invite with a notification. Send the link to the others.
 - If a friend missed or dismissed your invite, send it again after 30 seconds with **Invite again**.
 
 ## Notifications
