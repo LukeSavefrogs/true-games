@@ -1,6 +1,6 @@
 import { t } from '@lingui/core/macro';
 import { Bell } from 'lucide-react';
-import { useEffect, useState } from 'react';
+import { useEffect, useState, type ReactNode } from 'react';
 import { useNavigate } from 'react-router';
 import type { PushKind } from '@veroplay/shared';
 import {
@@ -25,6 +25,34 @@ export function PushSection() {
     ['friend-accepted', t`Richieste accettate`],
     ['new-game', t`Nuovi giochi`],
   ];
+  const [error, setError] = useState<string | null>(null);
+
+  return (
+    <section className="card stack push-settings">
+      <h2>{t`Notifiche`}</h2>
+      <PushSwitch>
+        {status === 'on' && (
+          <fieldset className="push-kinds" aria-label={t`Cosa ricevere`}>
+            {kinds.map(([kind, label]) => (
+              <SwitchRow
+                key={kind}
+                checked={!off.includes(kind)}
+                onChange={async (on) => setError(await setPushKind(kind, on))}
+              >
+                {label}
+              </SwitchRow>
+            ))}
+          </fieldset>
+        )}
+        {error && <p className="error">{error}</p>}
+      </PushSwitch>
+    </section>
+  );
+}
+
+/** Turns the notifications of this device on and off, saying why when it can't; `children` go right below. */
+export function PushSwitch({ children }: { children?: ReactNode }) {
+  const status = usePushStatus();
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState<string | null>(null);
   useEffect(() => void refreshPush(), []);
@@ -48,8 +76,7 @@ export function PushSection() {
           : null;
 
   return (
-    <section className="card stack push-settings">
-      <h2>{t`Notifiche`}</h2>
+    <>
       <SwitchRow
         checked={status === 'on'}
         disabled={busy || (status !== 'on' && status !== 'off')}
@@ -62,22 +89,10 @@ export function PushSection() {
           {t`Inviti a giocare, richieste di amicizia e nuovi giochi, anche con l'app chiusa. Gli amici possono invitarti anche quando sei offline.`}
         </small>
       </SwitchRow>
-      {status === 'on' && (
-        <fieldset className="push-kinds" aria-label={t`Cosa ricevere`}>
-          {kinds.map(([kind, label]) => (
-            <SwitchRow
-              key={kind}
-              checked={!off.includes(kind)}
-              onChange={async (on) => setError(await setPushKind(kind, on))}
-            >
-              {label}
-            </SwitchRow>
-          ))}
-        </fieldset>
-      )}
+      {children}
       {note && <p className="hint">{note}</p>}
       {error && <p className="error">{error}</p>}
-    </section>
+    </>
   );
 }
 

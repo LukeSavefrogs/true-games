@@ -80,15 +80,17 @@ export const useInstallOffer = () =>
     () => offer,
   );
 
-/** Opens the browser's install dialog. */
+/** Opens the browser's install dialog; true if the player accepted. */
 export async function install() {
-  if (!deferred) return;
+  if (!deferred) return false;
   const event = deferred;
   deferred = null; // a prompt can only be used once
   try {
     await event.prompt();
+    return (await event.userChoice).outcome === 'accepted';
   } catch (e) {
     console.warn('Install prompt failed', e);
+    return false;
   } finally {
     update();
   }

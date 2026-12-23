@@ -12,6 +12,9 @@ const SNOOZE_MS = 14 * 24 * 60 * 60 * 1000;
 
 const snoozed = () => Date.now() - Number(localStorage.getItem(KEY) ?? 0) < SNOOZE_MS;
 
+/** Hides the banner for two weeks. */
+export const snoozePushBanner = () => localStorage.setItem(KEY, String(Date.now()));
+
 /**
  * Suggests turning on notifications, to accounts that can get them on this
  * device and haven't yet. With `afterInstall` (pages with the install banner)
@@ -47,7 +50,7 @@ export function PushBanner({ afterInstall = false }: { afterInstall?: boolean })
         <Button
           className="btn"
           onClick={() => {
-            localStorage.setItem(KEY, String(Date.now()));
+            snoozePushBanner();
             setHidden(true);
           }}
         >
