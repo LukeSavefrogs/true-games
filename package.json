@@ -20,7 +20,7 @@
     "e2e": "npm run build -w client -- --mode e2e && npm run build -w server && playwright test"
   },
   "devDependencies": {
-    "@biomejs/biome": "2.6.11",
+    "@biomejs/biome": "2.6.12",
     "@playwright/test": "^1.66.0",
     "typescript": "^7.0.2",
     "vitest": "^5.1.2"
