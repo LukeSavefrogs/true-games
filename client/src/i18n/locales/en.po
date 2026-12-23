@@ -1066,8 +1066,8 @@ msgstr "Get out of prison free: keep it or trade it."
 
 #. js-lingui-explicit-id
 #: ../shared/src/games/boardrent-board.ts
-msgid "Avanza fino a Corso Roma."
-msgstr "Move on to Corso Roma."
+msgid "Avanza fino a Via Marconi."
+msgstr "Move on to Via Marconi."
 
 #. js-lingui-explicit-id
 #: ../shared/src/games/boardrent-board.ts
@@ -1108,6 +1108,21 @@ msgstr "You are elected chair of the round: pay each player $50."
 #: ../shared/src/games/boardrent-board.ts
 msgid "Prestito in scadenza: ricevi $150."
 msgstr "A loan is paid back to you: receive $150."
+
+#. js-lingui-explicit-id
+#: ../shared/src/games/boardrent-board.ts
+msgid "Avanza fino a Piazza Venezia."
+msgstr "Move on to Piazza Venezia."
+
+#. js-lingui-explicit-id
+#: ../shared/src/games/boardrent-board.ts
+msgid "Avanza fino alla prossima società: se è di un altro, tiri i dadi e paghi 10 volte il risultato."
+msgstr "Move on to the next utility: if somebody else owns it, you throw the dice and pay 10 times the result."
+
+#. js-lingui-explicit-id
+#: ../shared/src/games/boardrent-board.ts
+msgid "Avanza fino alla Stazione Nord."
+msgstr "Move on to North Station."
 
 #. js-lingui-explicit-id
 #: ../shared/src/games/boardrent-board.ts
@@ -1153,6 +1168,371 @@ msgstr "Second place in the design contest: receive $10."
 #: ../shared/src/games/boardrent-board.ts
 msgid "Manutenzione stradale: paga $40 per ogni casa e $115 per ogni albergo."
 msgstr "Road maintenance: pay $40 for each house and $115 for each hotel."
+
+#. js-lingui-explicit-id
+#: ../shared/src/games/boardrent-board.ts
+msgid "La tua assicurazione sulla vita scade: ricevi $100."
+msgstr "Your life insurance matures: collect $100."
+
+#. js-lingui-explicit-id
+#: ../shared/src/games/boardrent-board.ts
+msgid "Conto dell'ospedale: paga $100."
+msgstr "Hospital bill: pay $100."
+
+#. js-lingui-explicit-id
+#: ../shared/src/games/boardrent-board.ts
+msgid "Parcella per una consulenza: ricevi $25."
+msgstr "Consultancy fee: collect $25."
+
+#. js-lingui-explicit-id
+#: ../shared/src/games/boardrent-board.ts
+msgid "Torna a Vicolo Corto, senza passare dal Via!"
+msgstr "Go back to Vicolo Corto, without passing Go!"
+
+#. js-lingui-explicit-id
+#: ../shared/src/games/boardrent-themes.ts
+msgid "Classico"
+msgstr "Classic"
+
+#. js-lingui-explicit-id
+#: ../shared/src/games/boardrent-themes.ts
+msgid "Regno dei Dolci"
+msgstr "Kingdom of Sweets"
+
+#. js-lingui-explicit-id
+#: ../shared/src/games/boardrent-themes.ts
+msgid "Apertura Forno!"
+msgstr "Oven Opening!"
+
+#. js-lingui-explicit-id
+#: ../shared/src/games/boardrent-themes.ts
+msgid "Bottega del Pane"
+msgstr "Bread Shop"
+
+#. js-lingui-explicit-id
+#: ../shared/src/games/boardrent-themes.ts
+msgid "Ricette Segrete"
+msgstr "Secret Recipes"
+
+#. js-lingui-explicit-id
+#: ../shared/src/games/boardrent-themes.ts
+msgid "Chiosco delle Crepes"
+msgstr "Crepe Kiosk"
+
+#. js-lingui-explicit-id
+#: ../shared/src/games/boardrent-themes.ts
+msgid "Tassa sullo Zucchero"
+msgstr "Sugar Tax"
+
+#. js-lingui-explicit-id
+#: ../shared/src/games/boardrent-themes.ts
+msgid "Furgoncino dei Cornetti"
+msgstr "Croissant Van"
+
+#. js-lingui-explicit-id
+#: ../shared/src/games/boardrent-themes.ts
+msgid "Angolo dei Biscotti"
+msgstr "Biscuit Corner"
+
+#. js-lingui-explicit-id
+#: ../shared/src/games/boardrent-themes.ts
+msgid "Fuori Menù"
+msgstr "Off the Menu"
+
+#. js-lingui-explicit-id
+#: ../shared/src/games/boardrent-themes.ts
+msgid "Casa della Marmellata"
+msgstr "House of Jam"
+
+#. js-lingui-explicit-id
+#: ../shared/src/games/boardrent-themes.ts
+msgid "Forno delle Brioche"
+msgstr "Brioche Bakery"
+
+#. js-lingui-explicit-id
+#: ../shared/src/games/boardrent-themes.ts
+msgid "In Pausa / Nel Frigo"
+msgstr "On a Break / In the Fridge"
+
+#. js-lingui-explicit-id
+#: ../shared/src/games/boardrent-themes.ts
+msgid "Gelateria Artigianale"
+msgstr "Artisan Ice Cream Parlour"
+
+#. js-lingui-explicit-id
+#: ../shared/src/games/boardrent-themes.ts
+msgid "Mulino"
+msgstr "Mill"
+
+#. js-lingui-explicit-id
+#: ../shared/src/games/boardrent-themes.ts
+msgid "Lounge del Tè"
+msgstr "Tea Lounge"
+
+#. js-lingui-explicit-id
+#: ../shared/src/games/boardrent-themes.ts
+msgid "Fabbrica di Caramelle"
+msgstr "Sweet Factory"
+
+#. js-lingui-explicit-id
+#: ../shared/src/games/boardrent-themes.ts
+msgid "Bicicletta del Gelataio"
+msgstr "Ice Cream Seller's Bicycle"
+
+#. js-lingui-explicit-id
+#: ../shared/src/games/boardrent-themes.ts
+msgid "Pasticceria Viennese"
+msgstr "Viennese Patisserie"
+
+#. js-lingui-explicit-id
+#: ../shared/src/games/boardrent-themes.ts
+msgid "Regno del Tiramisù"
+msgstr "Kingdom of Tiramisu"
+
+#. js-lingui-explicit-id
+#: ../shared/src/games/boardrent-themes.ts
+msgid "Atelier della Meringa"
+msgstr "Meringue Atelier"
+
+#. js-lingui-explicit-id
+#: ../shared/src/games/boardrent-themes.ts
+msgid "Pausa Caffè"
+msgstr "Coffee Break"
+
+#. js-lingui-explicit-id
+#: ../shared/src/games/boardrent-themes.ts
+msgid "Villa del Cioccolato"
+msgstr "Chocolate Villa"
+
+#. js-lingui-explicit-id
+#: ../shared/src/games/boardrent-themes.ts
+msgid "Giardino dei Macaron"
+msgstr "Macaron Garden"
+
+#. js-lingui-explicit-id
+#: ../shared/src/games/boardrent-themes.ts
+msgid "Terrazza dei Profiteroles"
+msgstr "Profiterole Terrace"
+
+#. js-lingui-explicit-id
+#: ../shared/src/games/boardrent-themes.ts
+msgid "Vespa delle Torte"
+msgstr "Cake Scooter"
+
+#. js-lingui-explicit-id
+#: ../shared/src/games/boardrent-themes.ts
+msgid "Boutique dei Cupcake"
+msgstr "Cupcake Boutique"
+
+#. js-lingui-explicit-id
+#: ../shared/src/games/boardrent-themes.ts
+msgid "Laboratorio della Glassa"
+msgstr "Icing Workshop"
+
+#. js-lingui-explicit-id
+#: ../shared/src/games/boardrent-themes.ts
+msgid "Zuccherificio"
+msgstr "Sugar Refinery"
+
+#. js-lingui-explicit-id
+#: ../shared/src/games/boardrent-themes.ts
+msgid "Salone del Millefoglie"
+msgstr "Millefeuille Hall"
+
+#. js-lingui-explicit-id
+#: ../shared/src/games/boardrent-themes.ts
+msgid "Torta Bruciata! Vai nel Frigo"
+msgstr "Burnt Cake! Go to the Fridge"
+
+#. js-lingui-explicit-id
+#: ../shared/src/games/boardrent-themes.ts
+msgid "Gran Caffè Liberty"
+msgstr "Grand Liberty Café"
+
+#. js-lingui-explicit-id
+#: ../shared/src/games/boardrent-themes.ts
+msgid "Palazzo della Pralina"
+msgstr "Praline Palace"
+
+#. js-lingui-explicit-id
+#: ../shared/src/games/boardrent-themes.ts
+msgid "Accademia del Dolce"
+msgstr "Academy of Sweets"
+
+#. js-lingui-explicit-id
+#: ../shared/src/games/boardrent-themes.ts
+msgid "Carretto dello Zucchero"
+msgstr "Sugar Cart"
+
+#. js-lingui-explicit-id
+#: ../shared/src/games/boardrent-themes.ts
+msgid "Torre della Torta Reale"
+msgstr "Royal Cake Tower"
+
+#. js-lingui-explicit-id
+#: ../shared/src/games/boardrent-themes.ts
+msgid "Bolletta del Forno"
+msgstr "Oven Bill"
+
+#. js-lingui-explicit-id
+#: ../shared/src/games/boardrent-themes.ts
+msgid "Pasticceria Imperiale"
+msgstr "Imperial Patisserie"
+
+#. js-lingui-explicit-id
+#: ../shared/src/games/boardrent-themes.ts
+msgid "Vai all'Apertura Forno! (Incassi 200 Gocce di cioccolato)."
+msgstr "Go to the Oven Opening! (Collect 200 Chocolate Drops)."
+
+#. js-lingui-explicit-id
+#: ../shared/src/games/boardrent-themes.ts
+msgid "Torta bruciata! Vai direttamente nel Frigo senza passare dall'Apertura Forno e senza incassare le 200 Gocce di cioccolato."
+msgstr "Burnt cake! Go straight to the Fridge without passing the Oven Opening and without collecting the 200 Chocolate Drops."
+
+#. js-lingui-explicit-id
+#: ../shared/src/games/boardrent-themes.ts
+msgid "Pass di sbrinamento (Esci gratis dal Frigo): conserva questa carta finché non ti serve (puoi anche venderla)."
+msgstr "Defrosting pass (Leave the Fridge for free): keep this card until you need it (you can also sell it)."
+
+#. js-lingui-explicit-id
+#: ../shared/src/games/boardrent-themes.ts
+msgid "Festa del gelato: vai alla Gelateria Artigianale. (Se passi dall'Apertura Forno, incassa 200 Gocce di cioccolato)."
+msgstr "Ice cream party: go to the Artisan Ice Cream Parlour. (If you pass the Oven Opening, collect 200 Chocolate Drops)."
+
+#. js-lingui-explicit-id
+#: ../shared/src/games/boardrent-themes.ts
+msgid "Corri alla Pasticceria Imperiale! (Se passi dall'Apertura Forno, incassa 200 Gocce di cioccolato)."
+msgstr "Run to the Imperial Patisserie! (If you pass the Oven Opening, collect 200 Chocolate Drops)."
+
+#. js-lingui-explicit-id
+#: ../shared/src/games/boardrent-themes.ts
+msgid "Consegna lampo: avanza fino al Mezzo di consegna più vicino. Se è libero puoi comprarlo; se ha già un proprietario, paga il doppio del normale affitto."
+msgstr "Express delivery: move on to the nearest Delivery Vehicle. If it is free you can buy it; if it has an owner, pay double the normal rent."
+
+#. js-lingui-explicit-id
+#: ../shared/src/games/boardrent-themes.ts
+msgid "Torna indietro di 3 caselle: hai dimenticato lo zucchero a velo sul bancone."
+msgstr "Go back 3 squares: you left the icing sugar on the counter."
+
+#. js-lingui-explicit-id
+#: ../shared/src/games/boardrent-themes.ts
+msgid "Multa per troppe briciole: paga 15 Gocce di cioccolato."
+msgstr "Fine for too many crumbs: pay 15 Chocolate Drops."
+
+#. js-lingui-explicit-id
+#: ../shared/src/games/boardrent-themes.ts
+msgid "Il lievito è perfetto: la banca ti paga un dividendo di 50 Gocce di cioccolato."
+msgstr "The dough has risen perfectly: the bank pays you a dividend of 50 Chocolate Drops."
+
+#. js-lingui-explicit-id
+#: ../shared/src/games/boardrent-themes.ts
+msgid "Manutenzione forno e vetrine: paga 25 Gocce per ogni Cupcake e 100 Gocce per ogni Torta nuziale a 3 piani che possiedi."
+msgstr "Oven and window maintenance: pay 25 Drops for each Cupcake and 100 Drops for each 3-tier Wedding Cake you own."
+
+#. js-lingui-explicit-id
+#: ../shared/src/games/boardrent-themes.ts
+msgid "Sei stato eletto Capo Pasticcere: paga 50 Gocce di cioccolato a ciascun altro giocatore."
+msgstr "You have been elected Head Pastry Chef: pay 50 Chocolate Drops to each other player."
+
+#. js-lingui-explicit-id
+#: ../shared/src/games/boardrent-themes.ts
+msgid "La tua torta ha conquistato tutti: incassa 150 Gocce di cioccolato."
+msgstr "Your cake has won everyone over: collect 150 Chocolate Drops."
+
+#. js-lingui-explicit-id
+#: ../shared/src/games/boardrent-themes.ts
+msgid "Voglia di cioccolato: vai alla Terrazza dei Profiteroles. (Se passi dall'Apertura Forno, incassa 200 Gocce di cioccolato)."
+msgstr "Chocolate craving: go to the Profiterole Terrace. (If you pass the Oven Opening, collect 200 Chocolate Drops)."
+
+#. js-lingui-explicit-id
+#: ../shared/src/games/boardrent-themes.ts
+msgid "Altro ordine urgente: avanza fino al Mezzo di consegna più vicino. Se è libero puoi comprarlo; se ha già un proprietario, paga il doppio del normale affitto."
+msgstr "Another urgent order: move on to the nearest Delivery Vehicle. If it is free you can buy it; if it has an owner, pay double the normal rent."
+
+#. js-lingui-explicit-id
+#: ../shared/src/games/boardrent-themes.ts
+msgid "Manca la farina: avanza fino a Mulino o Zuccherificio (il più vicino). Se è libero puoi comprarlo; se ha già un proprietario, tira i dadi e paga 10 volte il risultato in Gocce di cioccolato."
+msgstr "Out of flour: move on to the Mill or the Sugar Refinery (the nearest one). If it is free you can buy it; if it has an owner, throw the dice and pay 10 times the result in Chocolate Drops."
+
+#. js-lingui-explicit-id
+#: ../shared/src/games/boardrent-themes.ts
+msgid "Gita golosa: vai al Furgoncino dei Cornetti. (Se passi dall'Apertura Forno, incassa 200 Gocce di cioccolato)."
+msgstr "Sweet trip: go to the Croissant Van. (If you pass the Oven Opening, collect 200 Chocolate Drops)."
+
+#. js-lingui-explicit-id
+#: ../shared/src/games/boardrent-themes.ts
+msgid "Errore di cassa in pasticceria: incassa 200 Gocce di cioccolato."
+msgstr "Till error at the patisserie: collect 200 Chocolate Drops."
+
+#. js-lingui-explicit-id
+#: ../shared/src/games/boardrent-themes.ts
+msgid "Visita dal dentista (troppi dolci!): paga 50 Gocce di cioccolato."
+msgstr "Visit to the dentist (too many sweets!): pay 50 Chocolate Drops."
+
+#. js-lingui-explicit-id
+#: ../shared/src/games/boardrent-themes.ts
+msgid "Vendita record di biscotti: incassa 50 Gocce di cioccolato."
+msgstr "Record biscuit sales: collect 50 Chocolate Drops."
+
+#. js-lingui-explicit-id
+#: ../shared/src/games/boardrent-themes.ts
+msgid "Compleanno del pasticcere: ricevi 10 Gocce di cioccolato da ogni altro giocatore."
+msgstr "The pastry chef's birthday: collect 10 Chocolate Drops from each other player."
+
+#. js-lingui-explicit-id
+#: ../shared/src/games/boardrent-themes.ts
+msgid "Rimborso sullo zucchero: incassa 20 Gocce di cioccolato."
+msgstr "Sugar refund: collect 20 Chocolate Drops."
+
+#. js-lingui-explicit-id
+#: ../shared/src/games/boardrent-themes.ts
+msgid "Corso di alta decorazione: paga 50 Gocce di cioccolato."
+msgstr "Advanced decorating course: pay 50 Chocolate Drops."
+
+#. js-lingui-explicit-id
+#: ../shared/src/games/boardrent-themes.ts
+msgid "Eredità della nonna (il suo ricettario segreto): incassa 100 Gocce di cioccolato."
+msgstr "Grandma's inheritance (her secret recipe book): collect 100 Chocolate Drops."
+
+#. js-lingui-explicit-id
+#: ../shared/src/games/boardrent-themes.ts
+msgid "Secondo posto al concorso \"Glassa d'Oro\": incassa 10 Gocce di cioccolato."
+msgstr "Second place in the \"Golden Icing\" contest: collect 10 Chocolate Drops."
+
+#. js-lingui-explicit-id
+#: ../shared/src/games/boardrent-themes.ts
+msgid "Controllo igiene e vetrine: paga 40 Gocce per ogni Cupcake e 115 Gocce per ogni Torta nuziale a 3 piani che possiedi."
+msgstr "Hygiene and window inspection: pay 40 Drops for each Cupcake and 115 Drops for each 3-tier Wedding Cake you own."
+
+#. js-lingui-explicit-id
+#: ../shared/src/games/boardrent-themes.ts
+msgid "La tua ricetta è virale: incassa 100 Gocce di cioccolato."
+msgstr "Your recipe has gone viral: collect 100 Chocolate Drops."
+
+#. js-lingui-explicit-id
+#: ../shared/src/games/boardrent-themes.ts
+msgid "Spese per ingredienti biologici: paga 100 Gocce di cioccolato."
+msgstr "Organic ingredients: pay 100 Chocolate Drops."
+
+#. js-lingui-explicit-id
+#: ../shared/src/games/boardrent-themes.ts
+msgid "Consulenza per una torta su misura: incassa 25 Gocce di cioccolato."
+msgstr "Advice on a custom-made cake: collect 25 Chocolate Drops."
+
+#. js-lingui-explicit-id
+#: ../shared/src/games/boardrent-themes.ts
+msgid "Ritorna alla Bottega del Pane (senza incassare le 200 Gocce di cioccolato dell'Apertura Forno)."
+msgstr "Go back to the Bread Shop (without collecting the 200 Chocolate Drops of the Oven Opening)."
+
+#. js-lingui-explicit-id
+#: ../shared/src/games/boardrent.ts
+msgid "Scegli tema"
+msgstr "Choose a theme"
+
+#. js-lingui-explicit-id
+#: ../shared/src/games/boardrent.ts
+msgid "Cambia solo nomi e aspetto: le regole restano le stesse."
+msgstr "Only names and look change: the rules stay the same."
 
 #. js-lingui-explicit-id
 #: ../shared/src/games/boardrent.ts
@@ -5450,47 +5830,6 @@ msgid "Il punteggio più alto resta salvato come <0>record</0>, uno per ogni dif
 msgstr "Your highest score is saved as your <0>record</0>, one for each difficulty. On the Leaderboard page, under Record, you can compare it with other players'. Games give no leaderboard points, but they advance the single-player missions of your profile, which give bonus points."
 
 #: src/games/boardrent/BoardRentBoard.tsx
-#: src/games/mole/Legend.tsx
-msgid "Coniglio"
-msgstr "Bunny"
-
-#: src/games/boardrent/BoardRentBoard.tsx
-msgid "Gatto"
-msgstr "Cat"
-
-#: src/games/boardrent/BoardRentBoard.tsx
-msgid "Auto"
-msgstr "Car"
-
-#: src/games/boardrent/BoardRentBoard.tsx
-msgid "Cane"
-msgstr "Dog"
-
-#: src/games/boardrent/BoardRentBoard.tsx
-msgid "Uccello"
-msgstr "Bird"
-
-#: src/games/boardrent/BoardRentBoard.tsx
-msgid "Barca"
-msgstr "Boat"
-
-#: src/games/boardrent/BoardRentBoard.tsx
-msgid "Tartaruga"
-msgstr "Turtle"
-
-#: src/games/boardrent/BoardRentBoard.tsx
-msgid "Razzo"
-msgstr "Rocket"
-
-#: src/games/boardrent/BoardRentBoard.tsx
-msgid "Scoiattolo"
-msgstr "Squirrel"
-
-#: src/games/boardrent/BoardRentBoard.tsx
-msgid "Aereo"
-msgstr "Plane"
-
-#: src/games/boardrent/BoardRentBoard.tsx
 #: src/games/drawpass/DrawPassTools.tsx
 #: src/games/ludo/geometry.ts
 msgid "Rosso"
@@ -5547,19 +5886,6 @@ msgstr "owner: {name}"
 msgid "ipotecata"
 msgstr "mortgaged"
 
-#: src/games/boardrent/BoardRentBoard.tsx
-msgid "proprietario in prigione: niente affitto"
-msgstr "owner in prison: no rent"
-
-#: src/games/boardrent/BoardRentBoard.tsx
-#: src/games/boardrent/log.ts
-msgid "albergo"
-msgstr "hotel"
-
-#: src/games/boardrent/BoardRentBoard.tsx
-msgid "case: {n}"
-msgstr "houses: {n}"
-
 #: src/games/boardrent/BoardRentDialogs.tsx
 msgid "Togli ipoteca (-{amount})"
 msgstr "Redeem (-{amount})"
@@ -5593,19 +5919,6 @@ msgstr "Rent, land only"
 msgid "Con gruppo completo"
 msgstr "With the whole group"
 
-#: src/games/boardrent/BoardRentDialogs.tsx
-msgid "{n, plural, one {Con # casa} other {Con # case}}"
-msgstr "{n, plural, one {With # house} other {With # houses}}"
-
-#: src/games/boardrent/BoardRentDialogs.tsx
-msgid "Con albergo"
-msgstr "With a hotel"
-
-#. placeholder {0}: i + 1
-#: src/games/boardrent/BoardRentDialogs.tsx
-msgid "{0, plural, one {Con # stazione} other {Con # stazioni}}"
-msgstr "{0, plural, one {With # station} other {With # stations}}"
-
 #. placeholder {0}: i + 1
 #: src/games/boardrent/BoardRentDialogs.tsx
 msgid "{0, plural, one {Con # società} other {Con # società}}"
@@ -5618,10 +5931,6 @@ msgstr "{times} the dice"
 #: src/games/boardrent/BoardRentDialogs.tsx
 msgid "Affitti a {times}: già contati qui sopra"
 msgstr "Rents at {times}: already counted above"
-
-#: src/games/boardrent/BoardRentDialogs.tsx
-msgid "Costo casa / albergo: {amount} ciascuno"
-msgstr "House / hotel cost: {amount} each"
 
 #: src/games/boardrent/BoardRentDialogs.tsx
 msgid "Valore ipoteca: {amount}"
@@ -5644,10 +5953,6 @@ msgid "ipotecata, non si paga affitto"
 msgstr "mortgaged, no rent is due"
 
 #: src/games/boardrent/BoardRentDialogs.tsx
-msgid "in prigione, non si paga affitto"
-msgstr "in prison, no rent is due"
-
-#: src/games/boardrent/BoardRentDialogs.tsx
 msgid "Non puoi farlo adesso"
 msgstr "You can't do that now"
 
@@ -5663,10 +5968,6 @@ msgstr "Properties"
 #: src/games/boardrent/BoardRentDialogs.tsx
 msgid "Nessuna proprietà."
 msgstr "No properties."
-
-#: src/games/boardrent/BoardRentDialogs.tsx
-msgid "Uscite gratis di prigione: {cards}"
-msgstr "Get out of prison free cards: {cards}"
 
 #: src/games/boardrent/BoardRentDialogs.tsx
 msgid "Vendi e ipoteca"
@@ -5698,10 +5999,6 @@ msgid "{0, plural, one {Togli # ipoteca} other {Togli # ipoteche}}"
 msgstr "{0, plural, one {Lift # mortgage} other {Lift # mortgages}}"
 
 #: src/games/boardrent/BoardRentDialogs.tsx
-msgid "Scegli le case da vendere e le proprietà da ipotecare: si fa tutto insieme. Per ipotecare un gruppo, prima vendi tutte le sue case."
-msgstr "Choose the houses to sell and the properties to mortgage: it all happens at once. To mortgage a group, sell all its houses first."
-
-#: src/games/boardrent/BoardRentDialogs.tsx
 msgid "Seleziona tutto"
 msgstr "Select all"
 
@@ -5716,10 +6013,6 @@ msgstr "Mortgage {name}"
 #: src/games/boardrent/BoardRentDialogs.tsx
 msgid "Vendi su {name}"
 msgstr "Sell on {name}"
-
-#: src/games/boardrent/BoardRentDialogs.tsx
-msgid "Tieni la casa su {name}"
-msgstr "Keep the house on {name}"
 
 #: src/games/boardrent/BoardRentDialogs.tsx
 msgid "Hai {amount}, dopo {after}"
@@ -5749,20 +6042,8 @@ msgid "Costruisci"
 msgstr "Build"
 
 #: src/games/boardrent/BoardRentDialogs.tsx
-msgid "Puoi costruire solo sulla proprietà dove ti sei appena fermato, se hai tutto il gruppo. Dopo 4 case viene l'albergo. Vendendo riprendi metà del costo."
-msgstr "You can only build on the property where you have just stopped, if you own the whole group. After 4 houses comes the hotel. Selling gives back half the cost."
-
-#: src/games/boardrent/BoardRentDialogs.tsx
-msgid "Costruisci in modo uniforme: prima una casa su ogni proprietà del gruppo, poi la seconda. Dopo 4 case viene l'albergo. Vendendo riprendi metà del costo."
-msgstr "Build evenly: first one house on each property of the group, then the second. After 4 houses comes the hotel. Selling gives back half the cost."
-
-#: src/games/boardrent/BoardRentDialogs.tsx
 msgid "Per costruire ti servono tutte le proprietà di un colore."
 msgstr "To build you need all the properties of a color."
-
-#: src/games/boardrent/BoardRentDialogs.tsx
-msgid "Ogni casa o albergo: {amount}"
-msgstr "Each house or hotel: {amount}"
 
 #: src/games/boardrent/BoardRentDialogs.tsx
 msgid "Costruisci su {name}"
@@ -5779,14 +6060,6 @@ msgstr "{title}: money"
 #: src/games/boardrent/BoardRentDialogs.tsx
 msgid "su {amount}"
 msgstr "of {amount}"
-
-#: src/games/boardrent/BoardRentDialogs.tsx
-msgid "Uscite gratis di prigione"
-msgstr "Get out of prison free cards"
-
-#: src/games/boardrent/BoardRentDialogs.tsx
-msgid "{title}: uscite gratis di prigione"
-msgstr "{title}: get out of prison free cards"
 
 #: src/games/boardrent/BoardRentDialogs.tsx
 msgid "La proposta non c'è più"
@@ -5896,10 +6169,6 @@ msgid "{name} paga"
 msgstr "{name} pays"
 
 #: src/games/boardrent/BoardRentNotice.tsx
-msgid "Uscita di prigione"
-msgstr "Getting out of prison"
-
-#: src/games/boardrent/BoardRentNotice.tsx
 #: src/games/boardrent/BoardRentTable.tsx
 msgid "alla banca"
 msgstr "to the bank"
@@ -5982,6 +6251,14 @@ msgid "Con «Togli ipoteche» ne togli più di una insieme: vedi il totale e con
 msgstr "With “Lift mortgages” you lift several at once: you see the total and can confirm only if you have the money for all of them."
 
 #: src/games/boardrent/BoardRentRules.tsx
+msgid "Temi"
+msgstr "Themes"
+
+#: src/games/boardrent/BoardRentRules.tsx
+msgid "Con «Scegli tema» il tabellone cambia nomi e aspetto, le regole no. Nel Regno dei Dolci si paga in Gocce di cioccolato, le case sono Cupcake, gli alberghi Torte nuziali a 3 piani, le stazioni mezzi di consegna e la prigione è il Frigo."
+msgstr "With “Choose a theme” the board changes its names and look, not its rules. In the Kingdom of Sweets you pay in Chocolate Drops, houses are Cupcakes, hotels are 3-tier Wedding Cakes, stations are delivery vehicles and the prison is the Fridge."
+
+#: src/games/boardrent/BoardRentRules.tsx
 msgid "Partita veloce"
 msgstr "Quick game"
 
@@ -6000,10 +6277,6 @@ msgstr "With “Offer a draw” you ask the others to end the game in a tie: it 
 #: src/games/boardrent/BoardRentTable.tsx
 msgid "Fuori"
 msgstr "Out"
-
-#: src/games/boardrent/BoardRentTable.tsx
-msgid "In prigione"
-msgstr "In prison"
 
 #: src/games/boardrent/BoardRentTable.tsx
 #: src/games/farkle/FarkleTable.tsx
@@ -6099,10 +6372,6 @@ msgid "Devi pagare {amount} {who}"
 msgstr "You have to pay {amount} {who}"
 
 #: src/games/boardrent/BoardRentTable.tsx
-msgid "Ti mancano {missing}: vendi case o ipoteca. Puoi ricavare in tutto {worth}."
-msgstr "You're {missing} short: sell houses or mortgage. You can raise {worth} in all."
-
-#: src/games/boardrent/BoardRentTable.tsx
 msgid "Scegli cosa vendere o ipotecare"
 msgstr "Choose what to sell or mortgage"
 
@@ -6134,10 +6403,6 @@ msgstr "End turn"
 #: src/games/boardrent/BoardRentTable.tsx
 msgid "Doppio: tira ancora!"
 msgstr "Double: roll again!"
-
-#: src/games/boardrent/BoardRentTable.tsx
-msgid "Sei in prigione"
-msgstr "You're in prison"
 
 #: src/games/boardrent/BoardRentTable.tsx
 msgid "Esci con un doppio (tentativo {n} di {tries}) o subito pagando."
@@ -6286,16 +6551,8 @@ msgid "Aspetti la risposta di {names}…"
 msgstr "Waiting for {names} to answer…"
 
 #: src/games/boardrent/log.ts
-msgid "{level, plural, =0 {nessuna casa} one {# casa} other {# case}}"
-msgstr "{level, plural, =0 {no houses} one {# house} other {# houses}}"
-
-#: src/games/boardrent/log.ts
 msgid "{name}: dadi {a}+{b}, verso {square}"
 msgstr "{name}: dice {a}+{b}, to {square}"
-
-#: src/games/boardrent/log.ts
-msgid "{name}: passaggio dal Via!, +{amount}"
-msgstr "{name}: past Go!, +{amount}"
 
 #: src/games/boardrent/log.ts
 msgid "{name}: acquisto di {square} per {amount}"
@@ -6318,8 +6575,8 @@ msgid "{name}: affitto di {square}, {amount} → {owner}"
 msgstr "{name}: rent for {square}, {amount} → {owner}"
 
 #: src/games/boardrent/log.ts
-msgid "{name}: niente affitto per {square}, {owner} in prigione"
-msgstr "{name}: no rent for {square}, {owner} in prison"
+msgid "{name}: dadi {a}+{b} per l'affitto"
+msgstr "{name}: dice {a}+{b} for the rent"
 
 #: src/games/boardrent/log.ts
 msgid "{name}: {square}, -{amount}"
@@ -6328,26 +6585,6 @@ msgstr "{name}: {square}, -{amount}"
 #: src/games/boardrent/log.ts
 msgid "{name}: {deck}. {text}"
 msgstr "{name}: {deck}. {text}"
-
-#: src/games/boardrent/log.ts
-msgid "{name}: in prigione"
-msgstr "{name}: to prison"
-
-#: src/games/boardrent/log.ts
-msgid "{name}: dadi {a}+{b}, ancora in prigione"
-msgstr "{name}: dice {a}+{b}, still in prison"
-
-#: src/games/boardrent/log.ts
-msgid "{name}: fuori di prigione con un doppio"
-msgstr "{name}: out of prison with a double"
-
-#: src/games/boardrent/log.ts
-msgid "{name}: fuori di prigione a pagamento"
-msgstr "{name}: out of prison by paying"
-
-#: src/games/boardrent/log.ts
-msgid "{name}: fuori di prigione con la carta"
-msgstr "{name}: out of prison with the card"
 
 #: src/games/boardrent/log.ts
 msgid "{name}: costruzione su {square}, ora {level}"
@@ -6364,11 +6601,6 @@ msgstr "{name}: mortgage on {square}, +{amount}"
 #: src/games/boardrent/log.ts
 msgid "{name}: ipoteca tolta da {square}, -{amount}"
 msgstr "{name}: {square} redeemed, -{amount}"
-
-#. placeholder {0}: e.houses
-#: src/games/boardrent/log.ts
-msgid "{0, plural, one {# casa venduta} other {# case vendute}}"
-msgstr "{0, plural, one {# house sold} other {# houses sold}}"
 
 #: src/games/boardrent/log.ts
 msgid "ipoteca su {squares}"
@@ -6417,6 +6649,335 @@ msgstr "Everyone has completed the first lap: rents now at {times}!"
 #: src/games/boardrent/log.ts
 msgid "Tutti hanno completato {laps} giri: affitti ora a {times}!"
 msgstr "Everyone has completed {laps} laps: rents now at {times}!"
+
+#: src/games/boardrent/skins.tsx
+msgid "Gatto"
+msgstr "Cat"
+
+#: src/games/boardrent/skins.tsx
+msgid "Auto"
+msgstr "Car"
+
+#: src/games/boardrent/skins.tsx
+msgid "Cane"
+msgstr "Dog"
+
+#: src/games/boardrent/skins.tsx
+msgid "Uccello"
+msgstr "Bird"
+
+#: src/games/boardrent/skins.tsx
+msgid "Barca"
+msgstr "Boat"
+
+#: src/games/boardrent/skins.tsx
+#: src/games/mole/Legend.tsx
+msgid "Coniglio"
+msgstr "Bunny"
+
+#: src/games/boardrent/skins.tsx
+msgid "Tartaruga"
+msgstr "Turtle"
+
+#: src/games/boardrent/skins.tsx
+msgid "Razzo"
+msgstr "Rocket"
+
+#: src/games/boardrent/skins.tsx
+msgid "Scoiattolo"
+msgstr "Squirrel"
+
+#: src/games/boardrent/skins.tsx
+msgid "Aereo"
+msgstr "Plane"
+
+#: src/games/boardrent/skins.tsx
+msgid "albergo"
+msgstr "hotel"
+
+#: src/games/boardrent/skins.tsx
+msgid "{level, plural, =0 {nessuna casa} one {# casa} other {# case}}"
+msgstr "{level, plural, =0 {no houses} one {# house} other {# houses}}"
+
+#: src/games/boardrent/skins.tsx
+msgid "case: {n}"
+msgstr "houses: {n}"
+
+#: src/games/boardrent/skins.tsx
+msgid "{n, plural, one {Con # casa} other {Con # case}}"
+msgstr "{n, plural, one {With # house} other {With # houses}}"
+
+#: src/games/boardrent/skins.tsx
+msgid "Con albergo"
+msgstr "With a hotel"
+
+#: src/games/boardrent/skins.tsx
+msgid "{n, plural, one {Con # stazione} other {Con # stazioni}}"
+msgstr "{n, plural, one {With # station} other {With # stations}}"
+
+#: src/games/boardrent/skins.tsx
+msgid "Costo casa / albergo: {amount} ciascuno"
+msgstr "House / hotel cost: {amount} each"
+
+#: src/games/boardrent/skins.tsx
+msgid "Ogni casa o albergo: {amount}"
+msgstr "Each house or hotel: {amount}"
+
+#: src/games/boardrent/skins.tsx
+msgid "Costruisci in modo uniforme: prima una casa su ogni proprietà del gruppo, poi la seconda. Dopo 4 case viene l'albergo. Vendendo riprendi metà del costo."
+msgstr "Build evenly: first one house on each property of the group, then the second. After 4 houses comes the hotel. Selling gives back half the cost."
+
+#: src/games/boardrent/skins.tsx
+msgid "Puoi costruire solo sulla proprietà dove ti sei appena fermato, se hai tutto il gruppo. Dopo 4 case viene l'albergo. Vendendo riprendi metà del costo."
+msgstr "You can only build on the property where you have just stopped, if you own the whole group. After 4 houses comes the hotel. Selling gives back half the cost."
+
+#: src/games/boardrent/skins.tsx
+msgid "Scegli le case da vendere e le proprietà da ipotecare: si fa tutto insieme. Per ipotecare un gruppo, prima vendi tutte le sue case."
+msgstr "Choose the houses to sell and the properties to mortgage: it all happens at once. To mortgage a group, sell all its houses first."
+
+#: src/games/boardrent/skins.tsx
+msgid "Tieni la casa su {name}"
+msgstr "Keep the house on {name}"
+
+#: src/games/boardrent/skins.tsx
+msgid "{n, plural, one {# casa venduta} other {# case vendute}}"
+msgstr "{n, plural, one {# house sold} other {# houses sold}}"
+
+#: src/games/boardrent/skins.tsx
+msgid "Ti mancano {missing}: vendi case o ipoteca. Puoi ricavare in tutto {worth}."
+msgstr "You're {missing} short: sell houses or mortgage. You can raise {worth} in all."
+
+#: src/games/boardrent/skins.tsx
+msgid "{name}: passaggio dal Via!, +{amount}"
+msgstr "{name}: past Go!, +{amount}"
+
+#: src/games/boardrent/skins.tsx
+msgid "In prigione"
+msgstr "In prison"
+
+#: src/games/boardrent/skins.tsx
+msgid "Sei in prigione"
+msgstr "You're in prison"
+
+#: src/games/boardrent/skins.tsx
+msgid "proprietario in prigione: niente affitto"
+msgstr "owner in prison: no rent"
+
+#: src/games/boardrent/skins.tsx
+msgid "in prigione, non si paga affitto"
+msgstr "in prison, no rent is due"
+
+#: src/games/boardrent/skins.tsx
+msgid "{name}: niente affitto per {square}, {owner} in prigione"
+msgstr "{name}: no rent for {square}, {owner} in prison"
+
+#: src/games/boardrent/skins.tsx
+msgid "{name}: in prigione"
+msgstr "{name}: to prison"
+
+#: src/games/boardrent/skins.tsx
+msgid "{name}: dadi {a}+{b}, ancora in prigione"
+msgstr "{name}: dice {a}+{b}, still in prison"
+
+#: src/games/boardrent/skins.tsx
+msgid "{name}: fuori di prigione con un doppio"
+msgstr "{name}: out of prison with a double"
+
+#: src/games/boardrent/skins.tsx
+msgid "{name}: fuori di prigione a pagamento"
+msgstr "{name}: out of prison by paying"
+
+#: src/games/boardrent/skins.tsx
+msgid "{name}: fuori di prigione con la carta"
+msgstr "{name}: out of prison with the card"
+
+#: src/games/boardrent/skins.tsx
+msgid "Uscita di prigione"
+msgstr "Getting out of prison"
+
+#: src/games/boardrent/skins.tsx
+msgid "Uscite gratis di prigione"
+msgstr "Get out of prison free cards"
+
+#: src/games/boardrent/skins.tsx
+msgid "Uscite gratis di prigione: {cards}"
+msgstr "Get out of prison free cards: {cards}"
+
+#: src/games/boardrent/skins.tsx
+msgid "{title}: uscite gratis di prigione"
+msgstr "{title}: get out of prison free cards"
+
+#: src/games/boardrent/skins.tsx
+msgid "Frusta"
+msgstr "Whisk"
+
+#: src/games/boardrent/skins.tsx
+msgid "Mattarello"
+msgstr "Rolling pin"
+
+#: src/games/boardrent/skins.tsx
+msgid "Cupcake"
+msgstr "Cupcake"
+
+#: src/games/boardrent/skins.tsx
+msgid "Macaron"
+msgstr "Macaron"
+
+#: src/games/boardrent/skins.tsx
+msgid "Cucchiaino"
+msgstr "Teaspoon"
+
+#: src/games/boardrent/skins.tsx
+msgid "Cappello da chef"
+msgstr "Chef's hat"
+
+#: src/games/boardrent/skins.tsx
+msgid "Fetta di torta"
+msgstr "Slice of cake"
+
+#: src/games/boardrent/skins.tsx
+msgid "Bignè"
+msgstr "Cream puff"
+
+#: src/games/boardrent/skins.tsx
+msgid "{amount, plural, one {# Goccia} other {# Gocce}}"
+msgstr "{amount, plural, one {# Drop} other {# Drops}}"
+
+#: src/games/boardrent/skins.tsx
+msgid "Torta nuziale a 3 piani"
+msgstr "3-tier Wedding Cake"
+
+#: src/games/boardrent/skins.tsx
+msgid "{level, plural, =0 {nessun Cupcake} one {# Cupcake} other {# Cupcake}}"
+msgstr "{level, plural, =0 {no Cupcakes} one {# Cupcake} other {# Cupcakes}}"
+
+#: src/games/boardrent/skins.tsx
+msgid "Cupcake: {n}"
+msgstr "Cupcakes: {n}"
+
+#: src/games/boardrent/skins.tsx
+msgid "{n, plural, one {Con # Cupcake} other {Con # Cupcake}}"
+msgstr "{n, plural, one {With # Cupcake} other {With # Cupcakes}}"
+
+#: src/games/boardrent/skins.tsx
+msgid "Con Torta nuziale a 3 piani"
+msgstr "With a 3-tier Wedding Cake"
+
+#: src/games/boardrent/skins.tsx
+msgid "{n, plural, one {Con # mezzo di consegna} other {Con # mezzi di consegna}}"
+msgstr "{n, plural, one {With # delivery vehicle} other {With # delivery vehicles}}"
+
+#: src/games/boardrent/skins.tsx
+msgid "Costo Cupcake / Torta nuziale: {amount} ciascuno"
+msgstr "Cost of a Cupcake / Wedding Cake: {amount} each"
+
+#: src/games/boardrent/skins.tsx
+msgid "Ogni Cupcake o Torta nuziale: {amount}"
+msgstr "Each Cupcake or Wedding Cake: {amount}"
+
+#: src/games/boardrent/skins.tsx
+msgid "Costruisci in modo uniforme: prima un Cupcake su ogni proprietà del gruppo, poi il secondo. Dopo 4 Cupcake viene la Torta nuziale a 3 piani. Vendendo riprendi metà del costo."
+msgstr "Build evenly: first one Cupcake on every property of the group, then the second. After 4 Cupcakes comes the 3-tier Wedding Cake. Selling gives back half of the cost."
+
+#: src/games/boardrent/skins.tsx
+msgid "Puoi costruire solo sulla proprietà dove ti sei appena fermato, se hai tutto il gruppo. Dopo 4 Cupcake viene la Torta nuziale a 3 piani. Vendendo riprendi metà del costo."
+msgstr "You can build only on the property where you have just stopped, if you own the whole group. After 4 Cupcakes comes the 3-tier Wedding Cake. Selling gives back half of the cost."
+
+#: src/games/boardrent/skins.tsx
+msgid "Scegli i Cupcake da vendere e le proprietà da ipotecare: si fa tutto insieme. Per ipotecare un gruppo, prima vendi tutti i suoi Cupcake."
+msgstr "Choose the Cupcakes to sell and the properties to mortgage: it all happens together. To mortgage a group, first sell all of its Cupcakes."
+
+#: src/games/boardrent/skins.tsx
+msgid "Tieni il Cupcake su {name}"
+msgstr "Keep the Cupcake on {name}"
+
+#: src/games/boardrent/skins.tsx
+msgid "{n, plural, one {# Cupcake venduto} other {# Cupcake venduti}}"
+msgstr "{n, plural, one {# Cupcake sold} other {# Cupcakes sold}}"
+
+#: src/games/boardrent/skins.tsx
+msgid "Ti mancano {missing}: vendi Cupcake o ipoteca. Puoi ricavare in tutto {worth}."
+msgstr "You are {missing} short: sell Cupcakes or mortgage. You can raise {worth} in all."
+
+#: src/games/boardrent/skins.tsx
+msgid "{name}: passaggio dall'Apertura Forno, +{amount}"
+msgstr "{name}: passing the Oven Opening, +{amount}"
+
+#: src/games/boardrent/skins.tsx
+msgid "Nel Frigo"
+msgstr "In the Fridge"
+
+#: src/games/boardrent/skins.tsx
+msgid "Sei nel Frigo"
+msgstr "You are in the Fridge"
+
+#: src/games/boardrent/skins.tsx
+msgid "proprietario nel Frigo: niente affitto"
+msgstr "owner in the Fridge: no rent"
+
+#: src/games/boardrent/skins.tsx
+msgid "nel Frigo, non si paga affitto"
+msgstr "in the Fridge, no rent to pay"
+
+#: src/games/boardrent/skins.tsx
+msgid "{name}: niente affitto per {square}, {owner} nel Frigo"
+msgstr "{name}: no rent for {square}, {owner} in the Fridge"
+
+#: src/games/boardrent/skins.tsx
+msgid "{name}: nel Frigo"
+msgstr "{name}: in the Fridge"
+
+#: src/games/boardrent/skins.tsx
+msgid "{name}: dadi {a}+{b}, ancora nel Frigo"
+msgstr "{name}: dice {a}+{b}, still in the Fridge"
+
+#: src/games/boardrent/skins.tsx
+msgid "{name}: fuori dal Frigo con un doppio"
+msgstr "{name}: out of the Fridge with a double"
+
+#: src/games/boardrent/skins.tsx
+msgid "{name}: fuori dal Frigo a pagamento"
+msgstr "{name}: out of the Fridge by paying"
+
+#: src/games/boardrent/skins.tsx
+msgid "{name}: fuori dal Frigo con la carta"
+msgstr "{name}: out of the Fridge with the card"
+
+#: src/games/boardrent/skins.tsx
+msgid "Uscita dal Frigo"
+msgstr "Leaving the Fridge"
+
+#: src/games/boardrent/skins.tsx
+msgid "Pass di sbrinamento"
+msgstr "Defrosting passes"
+
+#: src/games/boardrent/skins.tsx
+msgid "Pass di sbrinamento: {cards}"
+msgstr "Defrosting passes: {cards}"
+
+#: src/games/boardrent/skins.tsx
+msgid "{title}: Pass di sbrinamento"
+msgstr "{title}: Defrosting passes"
+
+#: src/games/boardrent/skins.tsx
+msgid "Prima vendi i Cupcake del gruppo"
+msgstr "First sell the Cupcakes of the group"
+
+#: src/games/boardrent/skins.tsx
+msgid "Non ci sono Cupcake da vendere"
+msgstr "There are no Cupcakes to sell"
+
+#: src/games/boardrent/skins.tsx
+msgid "C'è già una Torta nuziale"
+msgstr "There is already a Wedding Cake"
+
+#: src/games/boardrent/skins.tsx
+msgid "Non hai abbastanza Gocce"
+msgstr "You don't have enough Drops"
+
+#: src/games/boardrent/skins.tsx
+msgid "Non ci sono abbastanza Gocce per lo scambio"
+msgstr "There aren't enough Drops for the trade"
 
 #: src/games/briscola/BriscolaLocal.tsx
 #: src/games/ludo/LudoLocal.tsx

@@ -14,9 +14,10 @@ import {
   BOARD_RENT_UTILITY_RENT,
 } from '@veroplay/shared';
 import { RulesSections } from '../../components/RulesLayout';
-import { money } from './BoardRentBoard';
+import { skinOf } from './skins';
 
 export function BoardRentRules() {
+  const { money } = skinOf('classic');
   const fee = money(BOARD_RENT_JAIL_FEE);
   const tries = BOARD_RENT_JAIL_TRIES;
   const salary = money(BOARD_RENT_SALARY);
@@ -100,6 +101,10 @@ export function BoardRentRules() {
           </p>
           <p>
             {t`Con «Togli ipoteche» ne togli più di una insieme: vedi il totale e confermi solo se hai i soldi per tutte.`}
+          </p>
+          <h4>{t`Temi`}</h4>
+          <p>
+            {t`Con «Scegli tema» il tabellone cambia nomi e aspetto, le regole no. Nel Regno dei Dolci si paga in Gocce di cioccolato, le case sono Cupcake, gli alberghi Torte nuziali a 3 piani, le stazioni mezzi di consegna e la prigione è il Frigo.`}
           </p>
           <h4>{t`Partita veloce`}</h4>
           <p>

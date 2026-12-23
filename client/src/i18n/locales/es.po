@@ -1066,8 +1066,8 @@ msgstr "Sal gratis de la cárcel: guárdala o intercámbiala."
 
 #. js-lingui-explicit-id
 #: ../shared/src/games/boardrent-board.ts
-msgid "Avanza fino a Corso Roma."
-msgstr "Avanza hasta Corso Roma."
+msgid "Avanza fino a Via Marconi."
+msgstr "Avanza hasta Via Marconi."
 
 #. js-lingui-explicit-id
 #: ../shared/src/games/boardrent-board.ts
@@ -1108,6 +1108,21 @@ msgstr "Te eligen presidente del turno: paga $50 a cada jugador."
 #: ../shared/src/games/boardrent-board.ts
 msgid "Prestito in scadenza: ricevi $150."
 msgstr "Vence un préstamo: recibe $150."
+
+#. js-lingui-explicit-id
+#: ../shared/src/games/boardrent-board.ts
+msgid "Avanza fino a Piazza Venezia."
+msgstr "Avanza hasta Piazza Venezia."
+
+#. js-lingui-explicit-id
+#: ../shared/src/games/boardrent-board.ts
+msgid "Avanza fino alla prossima società: se è di un altro, tiri i dadi e paghi 10 volte il risultato."
+msgstr "Avanza hasta la próxima compañía: si es de otro, tiras los dados y pagas 10 veces el resultado."
+
+#. js-lingui-explicit-id
+#: ../shared/src/games/boardrent-board.ts
+msgid "Avanza fino alla Stazione Nord."
+msgstr "Avanza hasta la Estación Norte."
 
 #. js-lingui-explicit-id
 #: ../shared/src/games/boardrent-board.ts
@@ -1153,6 +1168,371 @@ msgstr "Segundo puesto en el concurso de diseño: recibe $10."
 #: ../shared/src/games/boardrent-board.ts
 msgid "Manutenzione stradale: paga $40 per ogni casa e $115 per ogni albergo."
 msgstr "Mantenimiento de las calles: paga $40 por cada casa y $115 por cada hotel."
+
+#. js-lingui-explicit-id
+#: ../shared/src/games/boardrent-board.ts
+msgid "La tua assicurazione sulla vita scade: ricevi $100."
+msgstr "Vence tu seguro de vida: recibes $100."
+
+#. js-lingui-explicit-id
+#: ../shared/src/games/boardrent-board.ts
+msgid "Conto dell'ospedale: paga $100."
+msgstr "Factura del hospital: paga $100."
+
+#. js-lingui-explicit-id
+#: ../shared/src/games/boardrent-board.ts
+msgid "Parcella per una consulenza: ricevi $25."
+msgstr "Honorarios por una consulta: recibes $25."
+
+#. js-lingui-explicit-id
+#: ../shared/src/games/boardrent-board.ts
+msgid "Torna a Vicolo Corto, senza passare dal Via!"
+msgstr "Vuelve a Vicolo Corto, sin pasar por la ¡Salida!"
+
+#. js-lingui-explicit-id
+#: ../shared/src/games/boardrent-themes.ts
+msgid "Classico"
+msgstr "Clásico"
+
+#. js-lingui-explicit-id
+#: ../shared/src/games/boardrent-themes.ts
+msgid "Regno dei Dolci"
+msgstr "Reino de los Dulces"
+
+#. js-lingui-explicit-id
+#: ../shared/src/games/boardrent-themes.ts
+msgid "Apertura Forno!"
+msgstr "¡Apertura del Horno!"
+
+#. js-lingui-explicit-id
+#: ../shared/src/games/boardrent-themes.ts
+msgid "Bottega del Pane"
+msgstr "Tienda del Pan"
+
+#. js-lingui-explicit-id
+#: ../shared/src/games/boardrent-themes.ts
+msgid "Ricette Segrete"
+msgstr "Recetas Secretas"
+
+#. js-lingui-explicit-id
+#: ../shared/src/games/boardrent-themes.ts
+msgid "Chiosco delle Crepes"
+msgstr "Quiosco de las Crepes"
+
+#. js-lingui-explicit-id
+#: ../shared/src/games/boardrent-themes.ts
+msgid "Tassa sullo Zucchero"
+msgstr "Impuesto sobre el Azúcar"
+
+#. js-lingui-explicit-id
+#: ../shared/src/games/boardrent-themes.ts
+msgid "Furgoncino dei Cornetti"
+msgstr "Furgoneta de los Cruasanes"
+
+#. js-lingui-explicit-id
+#: ../shared/src/games/boardrent-themes.ts
+msgid "Angolo dei Biscotti"
+msgstr "Rincón de las Galletas"
+
+#. js-lingui-explicit-id
+#: ../shared/src/games/boardrent-themes.ts
+msgid "Fuori Menù"
+msgstr "Fuera de Carta"
+
+#. js-lingui-explicit-id
+#: ../shared/src/games/boardrent-themes.ts
+msgid "Casa della Marmellata"
+msgstr "Casa de la Mermelada"
+
+#. js-lingui-explicit-id
+#: ../shared/src/games/boardrent-themes.ts
+msgid "Forno delle Brioche"
+msgstr "Horno de los Brioches"
+
+#. js-lingui-explicit-id
+#: ../shared/src/games/boardrent-themes.ts
+msgid "In Pausa / Nel Frigo"
+msgstr "En Pausa / En la Nevera"
+
+#. js-lingui-explicit-id
+#: ../shared/src/games/boardrent-themes.ts
+msgid "Gelateria Artigianale"
+msgstr "Heladería Artesanal"
+
+#. js-lingui-explicit-id
+#: ../shared/src/games/boardrent-themes.ts
+msgid "Mulino"
+msgstr "Molino"
+
+#. js-lingui-explicit-id
+#: ../shared/src/games/boardrent-themes.ts
+msgid "Lounge del Tè"
+msgstr "Salón del Té"
+
+#. js-lingui-explicit-id
+#: ../shared/src/games/boardrent-themes.ts
+msgid "Fabbrica di Caramelle"
+msgstr "Fábrica de Caramelos"
+
+#. js-lingui-explicit-id
+#: ../shared/src/games/boardrent-themes.ts
+msgid "Bicicletta del Gelataio"
+msgstr "Bicicleta del Heladero"
+
+#. js-lingui-explicit-id
+#: ../shared/src/games/boardrent-themes.ts
+msgid "Pasticceria Viennese"
+msgstr "Pastelería Vienesa"
+
+#. js-lingui-explicit-id
+#: ../shared/src/games/boardrent-themes.ts
+msgid "Regno del Tiramisù"
+msgstr "Reino del Tiramisú"
+
+#. js-lingui-explicit-id
+#: ../shared/src/games/boardrent-themes.ts
+msgid "Atelier della Meringa"
+msgstr "Taller del Merengue"
+
+#. js-lingui-explicit-id
+#: ../shared/src/games/boardrent-themes.ts
+msgid "Pausa Caffè"
+msgstr "Pausa del Café"
+
+#. js-lingui-explicit-id
+#: ../shared/src/games/boardrent-themes.ts
+msgid "Villa del Cioccolato"
+msgstr "Villa del Chocolate"
+
+#. js-lingui-explicit-id
+#: ../shared/src/games/boardrent-themes.ts
+msgid "Giardino dei Macaron"
+msgstr "Jardín de los Macarons"
+
+#. js-lingui-explicit-id
+#: ../shared/src/games/boardrent-themes.ts
+msgid "Terrazza dei Profiteroles"
+msgstr "Terraza de los Profiteroles"
+
+#. js-lingui-explicit-id
+#: ../shared/src/games/boardrent-themes.ts
+msgid "Vespa delle Torte"
+msgstr "Vespa de las Tartas"
+
+#. js-lingui-explicit-id
+#: ../shared/src/games/boardrent-themes.ts
+msgid "Boutique dei Cupcake"
+msgstr "Boutique de los Cupcakes"
+
+#. js-lingui-explicit-id
+#: ../shared/src/games/boardrent-themes.ts
+msgid "Laboratorio della Glassa"
+msgstr "Laboratorio del Glaseado"
+
+#. js-lingui-explicit-id
+#: ../shared/src/games/boardrent-themes.ts
+msgid "Zuccherificio"
+msgstr "Azucarera"
+
+#. js-lingui-explicit-id
+#: ../shared/src/games/boardrent-themes.ts
+msgid "Salone del Millefoglie"
+msgstr "Salón del Milhojas"
+
+#. js-lingui-explicit-id
+#: ../shared/src/games/boardrent-themes.ts
+msgid "Torta Bruciata! Vai nel Frigo"
+msgstr "¡Tarta Quemada! Ve a la Nevera"
+
+#. js-lingui-explicit-id
+#: ../shared/src/games/boardrent-themes.ts
+msgid "Gran Caffè Liberty"
+msgstr "Gran Café Liberty"
+
+#. js-lingui-explicit-id
+#: ../shared/src/games/boardrent-themes.ts
+msgid "Palazzo della Pralina"
+msgstr "Palacio del Praliné"
+
+#. js-lingui-explicit-id
+#: ../shared/src/games/boardrent-themes.ts
+msgid "Accademia del Dolce"
+msgstr "Academia del Dulce"
+
+#. js-lingui-explicit-id
+#: ../shared/src/games/boardrent-themes.ts
+msgid "Carretto dello Zucchero"
+msgstr "Carrito del Azúcar"
+
+#. js-lingui-explicit-id
+#: ../shared/src/games/boardrent-themes.ts
+msgid "Torre della Torta Reale"
+msgstr "Torre de la Tarta Real"
+
+#. js-lingui-explicit-id
+#: ../shared/src/games/boardrent-themes.ts
+msgid "Bolletta del Forno"
+msgstr "Factura del Horno"
+
+#. js-lingui-explicit-id
+#: ../shared/src/games/boardrent-themes.ts
+msgid "Pasticceria Imperiale"
+msgstr "Pastelería Imperial"
+
+#. js-lingui-explicit-id
+#: ../shared/src/games/boardrent-themes.ts
+msgid "Vai all'Apertura Forno! (Incassi 200 Gocce di cioccolato)."
+msgstr "¡Ve a la Apertura del Horno! (Cobras 200 Gotas de chocolate)."
+
+#. js-lingui-explicit-id
+#: ../shared/src/games/boardrent-themes.ts
+msgid "Torta bruciata! Vai direttamente nel Frigo senza passare dall'Apertura Forno e senza incassare le 200 Gocce di cioccolato."
+msgstr "¡Tarta quemada! Ve directamente a la Nevera sin pasar por la Apertura del Horno y sin cobrar las 200 Gotas de chocolate."
+
+#. js-lingui-explicit-id
+#: ../shared/src/games/boardrent-themes.ts
+msgid "Pass di sbrinamento (Esci gratis dal Frigo): conserva questa carta finché non ti serve (puoi anche venderla)."
+msgstr "Pase de descongelación (Sal gratis de la Nevera): guarda esta carta hasta que la necesites (también puedes venderla)."
+
+#. js-lingui-explicit-id
+#: ../shared/src/games/boardrent-themes.ts
+msgid "Festa del gelato: vai alla Gelateria Artigianale. (Se passi dall'Apertura Forno, incassa 200 Gocce di cioccolato)."
+msgstr "Fiesta del helado: ve a la Heladería Artesanal. (Si pasas por la Apertura del Horno, cobra 200 Gotas de chocolate)."
+
+#. js-lingui-explicit-id
+#: ../shared/src/games/boardrent-themes.ts
+msgid "Corri alla Pasticceria Imperiale! (Se passi dall'Apertura Forno, incassa 200 Gocce di cioccolato)."
+msgstr "¡Corre a la Pastelería Imperial! (Si pasas por la Apertura del Horno, cobra 200 Gotas de chocolate)."
+
+#. js-lingui-explicit-id
+#: ../shared/src/games/boardrent-themes.ts
+msgid "Consegna lampo: avanza fino al Mezzo di consegna più vicino. Se è libero puoi comprarlo; se ha già un proprietario, paga il doppio del normale affitto."
+msgstr "Entrega exprés: avanza hasta el Medio de reparto más cercano. Si está libre puedes comprarlo; si ya tiene dueño, paga el doble del alquiler normal."
+
+#. js-lingui-explicit-id
+#: ../shared/src/games/boardrent-themes.ts
+msgid "Torna indietro di 3 caselle: hai dimenticato lo zucchero a velo sul bancone."
+msgstr "Retrocede 3 casillas: has olvidado el azúcar glas en el mostrador."
+
+#. js-lingui-explicit-id
+#: ../shared/src/games/boardrent-themes.ts
+msgid "Multa per troppe briciole: paga 15 Gocce di cioccolato."
+msgstr "Multa por demasiadas migas: paga 15 Gotas de chocolate."
+
+#. js-lingui-explicit-id
+#: ../shared/src/games/boardrent-themes.ts
+msgid "Il lievito è perfetto: la banca ti paga un dividendo di 50 Gocce di cioccolato."
+msgstr "La levadura es perfecta: la banca te paga un dividendo de 50 Gotas de chocolate."
+
+#. js-lingui-explicit-id
+#: ../shared/src/games/boardrent-themes.ts
+msgid "Manutenzione forno e vetrine: paga 25 Gocce per ogni Cupcake e 100 Gocce per ogni Torta nuziale a 3 piani che possiedi."
+msgstr "Mantenimiento del horno y los escaparates: paga 25 Gotas por cada Cupcake y 100 Gotas por cada Tarta nupcial de 3 pisos que tengas."
+
+#. js-lingui-explicit-id
+#: ../shared/src/games/boardrent-themes.ts
+msgid "Sei stato eletto Capo Pasticcere: paga 50 Gocce di cioccolato a ciascun altro giocatore."
+msgstr "Te han elegido Jefe de Pastelería: paga 50 Gotas de chocolate a cada uno de los demás jugadores."
+
+#. js-lingui-explicit-id
+#: ../shared/src/games/boardrent-themes.ts
+msgid "La tua torta ha conquistato tutti: incassa 150 Gocce di cioccolato."
+msgstr "Tu tarta ha conquistado a todos: cobra 150 Gotas de chocolate."
+
+#. js-lingui-explicit-id
+#: ../shared/src/games/boardrent-themes.ts
+msgid "Voglia di cioccolato: vai alla Terrazza dei Profiteroles. (Se passi dall'Apertura Forno, incassa 200 Gocce di cioccolato)."
+msgstr "Antojo de chocolate: ve a la Terraza de los Profiteroles. (Si pasas por la Apertura del Horno, cobra 200 Gotas de chocolate)."
+
+#. js-lingui-explicit-id
+#: ../shared/src/games/boardrent-themes.ts
+msgid "Altro ordine urgente: avanza fino al Mezzo di consegna più vicino. Se è libero puoi comprarlo; se ha già un proprietario, paga il doppio del normale affitto."
+msgstr "Otro pedido urgente: avanza hasta el Medio de reparto más cercano. Si está libre puedes comprarlo; si ya tiene dueño, paga el doble del alquiler normal."
+
+#. js-lingui-explicit-id
+#: ../shared/src/games/boardrent-themes.ts
+msgid "Manca la farina: avanza fino a Mulino o Zuccherificio (il più vicino). Se è libero puoi comprarlo; se ha già un proprietario, tira i dadi e paga 10 volte il risultato in Gocce di cioccolato."
+msgstr "Falta harina: avanza hasta el Molino o la Azucarera (lo más cercano). Si está libre puedes comprarlo; si ya tiene dueño, tira los dados y paga 10 veces el resultado en Gotas de chocolate."
+
+#. js-lingui-explicit-id
+#: ../shared/src/games/boardrent-themes.ts
+msgid "Gita golosa: vai al Furgoncino dei Cornetti. (Se passi dall'Apertura Forno, incassa 200 Gocce di cioccolato)."
+msgstr "Excursión golosa: ve a la Furgoneta de los Cruasanes. (Si pasas por la Apertura del Horno, cobra 200 Gotas de chocolate)."
+
+#. js-lingui-explicit-id
+#: ../shared/src/games/boardrent-themes.ts
+msgid "Errore di cassa in pasticceria: incassa 200 Gocce di cioccolato."
+msgstr "Error de caja en la pastelería: cobra 200 Gotas de chocolate."
+
+#. js-lingui-explicit-id
+#: ../shared/src/games/boardrent-themes.ts
+msgid "Visita dal dentista (troppi dolci!): paga 50 Gocce di cioccolato."
+msgstr "Visita al dentista (¡demasiados dulces!): paga 50 Gotas de chocolate."
+
+#. js-lingui-explicit-id
+#: ../shared/src/games/boardrent-themes.ts
+msgid "Vendita record di biscotti: incassa 50 Gocce di cioccolato."
+msgstr "Venta récord de galletas: cobra 50 Gotas de chocolate."
+
+#. js-lingui-explicit-id
+#: ../shared/src/games/boardrent-themes.ts
+msgid "Compleanno del pasticcere: ricevi 10 Gocce di cioccolato da ogni altro giocatore."
+msgstr "Cumpleaños del pastelero: recibe 10 Gotas de chocolate de cada uno de los demás jugadores."
+
+#. js-lingui-explicit-id
+#: ../shared/src/games/boardrent-themes.ts
+msgid "Rimborso sullo zucchero: incassa 20 Gocce di cioccolato."
+msgstr "Reembolso del azúcar: cobra 20 Gotas de chocolate."
+
+#. js-lingui-explicit-id
+#: ../shared/src/games/boardrent-themes.ts
+msgid "Corso di alta decorazione: paga 50 Gocce di cioccolato."
+msgstr "Curso de alta decoración: paga 50 Gotas de chocolate."
+
+#. js-lingui-explicit-id
+#: ../shared/src/games/boardrent-themes.ts
+msgid "Eredità della nonna (il suo ricettario segreto): incassa 100 Gocce di cioccolato."
+msgstr "Herencia de la abuela (su recetario secreto): cobra 100 Gotas de chocolate."
+
+#. js-lingui-explicit-id
+#: ../shared/src/games/boardrent-themes.ts
+msgid "Secondo posto al concorso \"Glassa d'Oro\": incassa 10 Gocce di cioccolato."
+msgstr "Segundo puesto en el concurso \"Glaseado de Oro\": cobra 10 Gotas de chocolate."
+
+#. js-lingui-explicit-id
+#: ../shared/src/games/boardrent-themes.ts
+msgid "Controllo igiene e vetrine: paga 40 Gocce per ogni Cupcake e 115 Gocce per ogni Torta nuziale a 3 piani che possiedi."
+msgstr "Control de higiene y escaparates: paga 40 Gotas por cada Cupcake y 115 Gotas por cada Tarta nupcial de 3 pisos que tengas."
+
+#. js-lingui-explicit-id
+#: ../shared/src/games/boardrent-themes.ts
+msgid "La tua ricetta è virale: incassa 100 Gocce di cioccolato."
+msgstr "Tu receta es viral: cobra 100 Gotas de chocolate."
+
+#. js-lingui-explicit-id
+#: ../shared/src/games/boardrent-themes.ts
+msgid "Spese per ingredienti biologici: paga 100 Gocce di cioccolato."
+msgstr "Gastos en ingredientes ecológicos: paga 100 Gotas de chocolate."
+
+#. js-lingui-explicit-id
+#: ../shared/src/games/boardrent-themes.ts
+msgid "Consulenza per una torta su misura: incassa 25 Gocce di cioccolato."
+msgstr "Asesoría para una tarta a medida: cobra 25 Gotas de chocolate."
+
+#. js-lingui-explicit-id
+#: ../shared/src/games/boardrent-themes.ts
+msgid "Ritorna alla Bottega del Pane (senza incassare le 200 Gocce di cioccolato dell'Apertura Forno)."
+msgstr "Vuelve a la Tienda del Pan (sin cobrar las 200 Gotas de chocolate de la Apertura del Horno)."
+
+#. js-lingui-explicit-id
+#: ../shared/src/games/boardrent.ts
+msgid "Scegli tema"
+msgstr "Elige el tema"
+
+#. js-lingui-explicit-id
+#: ../shared/src/games/boardrent.ts
+msgid "Cambia solo nomi e aspetto: le regole restano le stesse."
+msgstr "Solo cambian los nombres y el aspecto: las reglas son las mismas."
 
 #. js-lingui-explicit-id
 #: ../shared/src/games/boardrent.ts
@@ -5450,47 +5830,6 @@ msgid "Il punteggio più alto resta salvato come <0>record</0>, uno per ogni dif
 msgstr "La puntuación más alta queda guardada como <0>récord</0>, uno por cada dificultad. En la página Clasificación, en Récords, puedes compararla con la de los demás jugadores. Las partidas no dan puntos de clasificación, pero hacen avanzar las misiones individuales del perfil, que dan puntos extra."
 
 #: src/games/boardrent/BoardRentBoard.tsx
-#: src/games/mole/Legend.tsx
-msgid "Coniglio"
-msgstr "Conejo"
-
-#: src/games/boardrent/BoardRentBoard.tsx
-msgid "Gatto"
-msgstr "Gato"
-
-#: src/games/boardrent/BoardRentBoard.tsx
-msgid "Auto"
-msgstr "Coche"
-
-#: src/games/boardrent/BoardRentBoard.tsx
-msgid "Cane"
-msgstr "Perro"
-
-#: src/games/boardrent/BoardRentBoard.tsx
-msgid "Uccello"
-msgstr "Pájaro"
-
-#: src/games/boardrent/BoardRentBoard.tsx
-msgid "Barca"
-msgstr "Barco"
-
-#: src/games/boardrent/BoardRentBoard.tsx
-msgid "Tartaruga"
-msgstr "Tortuga"
-
-#: src/games/boardrent/BoardRentBoard.tsx
-msgid "Razzo"
-msgstr "Cohete"
-
-#: src/games/boardrent/BoardRentBoard.tsx
-msgid "Scoiattolo"
-msgstr "Ardilla"
-
-#: src/games/boardrent/BoardRentBoard.tsx
-msgid "Aereo"
-msgstr "Avión"
-
-#: src/games/boardrent/BoardRentBoard.tsx
 #: src/games/drawpass/DrawPassTools.tsx
 #: src/games/ludo/geometry.ts
 msgid "Rosso"
@@ -5547,19 +5886,6 @@ msgstr "propietario: {name}"
 msgid "ipotecata"
 msgstr "hipotecada"
 
-#: src/games/boardrent/BoardRentBoard.tsx
-msgid "proprietario in prigione: niente affitto"
-msgstr "propietario en la cárcel: sin alquiler"
-
-#: src/games/boardrent/BoardRentBoard.tsx
-#: src/games/boardrent/log.ts
-msgid "albergo"
-msgstr "hotel"
-
-#: src/games/boardrent/BoardRentBoard.tsx
-msgid "case: {n}"
-msgstr "casas: {n}"
-
 #: src/games/boardrent/BoardRentDialogs.tsx
 msgid "Togli ipoteca (-{amount})"
 msgstr "Levantar hipoteca (-{amount})"
@@ -5593,19 +5919,6 @@ msgstr "Alquiler solo terreno"
 msgid "Con gruppo completo"
 msgstr "Con el grupo completo"
 
-#: src/games/boardrent/BoardRentDialogs.tsx
-msgid "{n, plural, one {Con # casa} other {Con # case}}"
-msgstr "{n, plural, one {Con # casa} other {Con # casas}}"
-
-#: src/games/boardrent/BoardRentDialogs.tsx
-msgid "Con albergo"
-msgstr "Con hotel"
-
-#. placeholder {0}: i + 1
-#: src/games/boardrent/BoardRentDialogs.tsx
-msgid "{0, plural, one {Con # stazione} other {Con # stazioni}}"
-msgstr "{0, plural, one {Con # estación} other {Con # estaciones}}"
-
 #. placeholder {0}: i + 1
 #: src/games/boardrent/BoardRentDialogs.tsx
 msgid "{0, plural, one {Con # società} other {Con # società}}"
@@ -5618,10 +5931,6 @@ msgstr "{times} los dados"
 #: src/games/boardrent/BoardRentDialogs.tsx
 msgid "Affitti a {times}: già contati qui sopra"
 msgstr "Alquileres a {times}: ya incluidos arriba"
-
-#: src/games/boardrent/BoardRentDialogs.tsx
-msgid "Costo casa / albergo: {amount} ciascuno"
-msgstr "Coste de casa / hotel: {amount} cada uno"
 
 #: src/games/boardrent/BoardRentDialogs.tsx
 msgid "Valore ipoteca: {amount}"
@@ -5644,10 +5953,6 @@ msgid "ipotecata, non si paga affitto"
 msgstr "hipotecada, no se paga alquiler"
 
 #: src/games/boardrent/BoardRentDialogs.tsx
-msgid "in prigione, non si paga affitto"
-msgstr "en la cárcel, no se paga alquiler"
-
-#: src/games/boardrent/BoardRentDialogs.tsx
 msgid "Non puoi farlo adesso"
 msgstr "No puedes hacerlo ahora"
 
@@ -5663,10 +5968,6 @@ msgstr "Propiedades"
 #: src/games/boardrent/BoardRentDialogs.tsx
 msgid "Nessuna proprietà."
 msgstr "Ninguna propiedad."
-
-#: src/games/boardrent/BoardRentDialogs.tsx
-msgid "Uscite gratis di prigione: {cards}"
-msgstr "Salidas gratis de la cárcel: {cards}"
 
 #: src/games/boardrent/BoardRentDialogs.tsx
 msgid "Vendi e ipoteca"
@@ -5698,10 +5999,6 @@ msgid "{0, plural, one {Togli # ipoteca} other {Togli # ipoteche}}"
 msgstr "{0, plural, one {Levantar # hipoteca} other {Levantar # hipotecas}}"
 
 #: src/games/boardrent/BoardRentDialogs.tsx
-msgid "Scegli le case da vendere e le proprietà da ipotecare: si fa tutto insieme. Per ipotecare un gruppo, prima vendi tutte le sue case."
-msgstr "Elige las casas que vender y las propiedades que hipotecar: se hace todo a la vez. Para hipotecar un grupo, vende antes todas sus casas."
-
-#: src/games/boardrent/BoardRentDialogs.tsx
 msgid "Seleziona tutto"
 msgstr "Seleccionar todo"
 
@@ -5716,10 +6013,6 @@ msgstr "Hipotecar {name}"
 #: src/games/boardrent/BoardRentDialogs.tsx
 msgid "Vendi su {name}"
 msgstr "Vender en {name}"
-
-#: src/games/boardrent/BoardRentDialogs.tsx
-msgid "Tieni la casa su {name}"
-msgstr "Conservar la casa en {name}"
 
 #: src/games/boardrent/BoardRentDialogs.tsx
 msgid "Hai {amount}, dopo {after}"
@@ -5749,20 +6042,8 @@ msgid "Costruisci"
 msgstr "Construir"
 
 #: src/games/boardrent/BoardRentDialogs.tsx
-msgid "Puoi costruire solo sulla proprietà dove ti sei appena fermato, se hai tutto il gruppo. Dopo 4 case viene l'albergo. Vendendo riprendi metà del costo."
-msgstr "Solo puedes construir en la propiedad donde te acabas de detener, si tienes todo el grupo. Después de 4 casas viene el hotel. Al vender recuperas la mitad del coste."
-
-#: src/games/boardrent/BoardRentDialogs.tsx
-msgid "Costruisci in modo uniforme: prima una casa su ogni proprietà del gruppo, poi la seconda. Dopo 4 case viene l'albergo. Vendendo riprendi metà del costo."
-msgstr "Construye de manera uniforme: primero una casa en cada propiedad del grupo, luego la segunda. Después de 4 casas viene el hotel. Al vender recuperas la mitad del coste."
-
-#: src/games/boardrent/BoardRentDialogs.tsx
 msgid "Per costruire ti servono tutte le proprietà di un colore."
 msgstr "Para construir necesitas todas las propiedades de un color."
-
-#: src/games/boardrent/BoardRentDialogs.tsx
-msgid "Ogni casa o albergo: {amount}"
-msgstr "Cada casa u hotel: {amount}"
 
 #: src/games/boardrent/BoardRentDialogs.tsx
 msgid "Costruisci su {name}"
@@ -5779,14 +6060,6 @@ msgstr "{title}: dinero"
 #: src/games/boardrent/BoardRentDialogs.tsx
 msgid "su {amount}"
 msgstr "de {amount}"
-
-#: src/games/boardrent/BoardRentDialogs.tsx
-msgid "Uscite gratis di prigione"
-msgstr "Salidas gratis de la cárcel"
-
-#: src/games/boardrent/BoardRentDialogs.tsx
-msgid "{title}: uscite gratis di prigione"
-msgstr "{title}: salidas gratis de la cárcel"
 
 #: src/games/boardrent/BoardRentDialogs.tsx
 msgid "La proposta non c'è più"
@@ -5896,10 +6169,6 @@ msgid "{name} paga"
 msgstr "{name} paga"
 
 #: src/games/boardrent/BoardRentNotice.tsx
-msgid "Uscita di prigione"
-msgstr "Salida de la cárcel"
-
-#: src/games/boardrent/BoardRentNotice.tsx
 #: src/games/boardrent/BoardRentTable.tsx
 msgid "alla banca"
 msgstr "al banco"
@@ -5982,6 +6251,14 @@ msgid "Con «Togli ipoteche» ne togli più di una insieme: vedi il totale e con
 msgstr "Con «Levantar hipotecas» levantas varias a la vez: ves el total y solo confirmas si tienes dinero para todas."
 
 #: src/games/boardrent/BoardRentRules.tsx
+msgid "Temi"
+msgstr "Temas"
+
+#: src/games/boardrent/BoardRentRules.tsx
+msgid "Con «Scegli tema» il tabellone cambia nomi e aspetto, le regole no. Nel Regno dei Dolci si paga in Gocce di cioccolato, le case sono Cupcake, gli alberghi Torte nuziali a 3 piani, le stazioni mezzi di consegna e la prigione è il Frigo."
+msgstr "Con «Elige el tema» el tablero cambia de nombres y de aspecto, las reglas no. En el Reino de los Dulces se paga con Gotas de chocolate, las casas son Cupcakes, los hoteles Tartas nupciales de 3 pisos, las estaciones medios de reparto y la cárcel es la Nevera."
+
+#: src/games/boardrent/BoardRentRules.tsx
 msgid "Partita veloce"
 msgstr "Partida rápida"
 
@@ -6000,10 +6277,6 @@ msgstr "Con «Proponer tablas» pides a los demás terminar la partida en empate
 #: src/games/boardrent/BoardRentTable.tsx
 msgid "Fuori"
 msgstr "Fuera"
-
-#: src/games/boardrent/BoardRentTable.tsx
-msgid "In prigione"
-msgstr "En la cárcel"
 
 #: src/games/boardrent/BoardRentTable.tsx
 #: src/games/farkle/FarkleTable.tsx
@@ -6099,10 +6372,6 @@ msgid "Devi pagare {amount} {who}"
 msgstr "Tienes que pagar {amount} {who}"
 
 #: src/games/boardrent/BoardRentTable.tsx
-msgid "Ti mancano {missing}: vendi case o ipoteca. Puoi ricavare in tutto {worth}."
-msgstr "Te faltan {missing}: vende casas o hipoteca. Puedes obtener en total {worth}."
-
-#: src/games/boardrent/BoardRentTable.tsx
 msgid "Scegli cosa vendere o ipotecare"
 msgstr "Elige qué vender o hipotecar"
 
@@ -6134,10 +6403,6 @@ msgstr "Terminar turno"
 #: src/games/boardrent/BoardRentTable.tsx
 msgid "Doppio: tira ancora!"
 msgstr "¡Doble: tira otra vez!"
-
-#: src/games/boardrent/BoardRentTable.tsx
-msgid "Sei in prigione"
-msgstr "Estás en la cárcel"
 
 #: src/games/boardrent/BoardRentTable.tsx
 msgid "Esci con un doppio (tentativo {n} di {tries}) o subito pagando."
@@ -6286,16 +6551,8 @@ msgid "Aspetti la risposta di {names}…"
 msgstr "Esperando la respuesta de {names}…"
 
 #: src/games/boardrent/log.ts
-msgid "{level, plural, =0 {nessuna casa} one {# casa} other {# case}}"
-msgstr "{level, plural, =0 {ninguna casa} one {# casa} other {# casas}}"
-
-#: src/games/boardrent/log.ts
 msgid "{name}: dadi {a}+{b}, verso {square}"
 msgstr "{name}: dados {a}+{b}, hacia {square}"
-
-#: src/games/boardrent/log.ts
-msgid "{name}: passaggio dal Via!, +{amount}"
-msgstr "{name}: paso por la ¡Salida!, +{amount}"
 
 #: src/games/boardrent/log.ts
 msgid "{name}: acquisto di {square} per {amount}"
@@ -6318,8 +6575,8 @@ msgid "{name}: affitto di {square}, {amount} → {owner}"
 msgstr "{name}: alquiler de {square}, {amount} → {owner}"
 
 #: src/games/boardrent/log.ts
-msgid "{name}: niente affitto per {square}, {owner} in prigione"
-msgstr "{name}: sin alquiler por {square}, {owner} en la cárcel"
+msgid "{name}: dadi {a}+{b} per l'affitto"
+msgstr "{name}: dados {a}+{b} para el alquiler"
 
 #: src/games/boardrent/log.ts
 msgid "{name}: {square}, -{amount}"
@@ -6328,26 +6585,6 @@ msgstr "{name}: {square}, -{amount}"
 #: src/games/boardrent/log.ts
 msgid "{name}: {deck}. {text}"
 msgstr "{name}: {deck}. {text}"
-
-#: src/games/boardrent/log.ts
-msgid "{name}: in prigione"
-msgstr "{name}: a la cárcel"
-
-#: src/games/boardrent/log.ts
-msgid "{name}: dadi {a}+{b}, ancora in prigione"
-msgstr "{name}: dados {a}+{b}, sigue en la cárcel"
-
-#: src/games/boardrent/log.ts
-msgid "{name}: fuori di prigione con un doppio"
-msgstr "{name}: fuera de la cárcel con un doble"
-
-#: src/games/boardrent/log.ts
-msgid "{name}: fuori di prigione a pagamento"
-msgstr "{name}: fuera de la cárcel pagando"
-
-#: src/games/boardrent/log.ts
-msgid "{name}: fuori di prigione con la carta"
-msgstr "{name}: fuera de la cárcel con la carta"
 
 #: src/games/boardrent/log.ts
 msgid "{name}: costruzione su {square}, ora {level}"
@@ -6364,11 +6601,6 @@ msgstr "{name}: hipoteca sobre {square}, +{amount}"
 #: src/games/boardrent/log.ts
 msgid "{name}: ipoteca tolta da {square}, -{amount}"
 msgstr "{name}: hipoteca de {square} levantada, -{amount}"
-
-#. placeholder {0}: e.houses
-#: src/games/boardrent/log.ts
-msgid "{0, plural, one {# casa venduta} other {# case vendute}}"
-msgstr "{0, plural, one {# casa vendida} other {# casas vendidas}}"
 
 #: src/games/boardrent/log.ts
 msgid "ipoteca su {squares}"
@@ -6417,6 +6649,335 @@ msgstr "Todos han completado la primera vuelta: ¡alquileres ahora a {times}!"
 #: src/games/boardrent/log.ts
 msgid "Tutti hanno completato {laps} giri: affitti ora a {times}!"
 msgstr "Todos han completado {laps} vueltas: ¡alquileres ahora a {times}!"
+
+#: src/games/boardrent/skins.tsx
+msgid "Gatto"
+msgstr "Gato"
+
+#: src/games/boardrent/skins.tsx
+msgid "Auto"
+msgstr "Coche"
+
+#: src/games/boardrent/skins.tsx
+msgid "Cane"
+msgstr "Perro"
+
+#: src/games/boardrent/skins.tsx
+msgid "Uccello"
+msgstr "Pájaro"
+
+#: src/games/boardrent/skins.tsx
+msgid "Barca"
+msgstr "Barco"
+
+#: src/games/boardrent/skins.tsx
+#: src/games/mole/Legend.tsx
+msgid "Coniglio"
+msgstr "Conejo"
+
+#: src/games/boardrent/skins.tsx
+msgid "Tartaruga"
+msgstr "Tortuga"
+
+#: src/games/boardrent/skins.tsx
+msgid "Razzo"
+msgstr "Cohete"
+
+#: src/games/boardrent/skins.tsx
+msgid "Scoiattolo"
+msgstr "Ardilla"
+
+#: src/games/boardrent/skins.tsx
+msgid "Aereo"
+msgstr "Avión"
+
+#: src/games/boardrent/skins.tsx
+msgid "albergo"
+msgstr "hotel"
+
+#: src/games/boardrent/skins.tsx
+msgid "{level, plural, =0 {nessuna casa} one {# casa} other {# case}}"
+msgstr "{level, plural, =0 {ninguna casa} one {# casa} other {# casas}}"
+
+#: src/games/boardrent/skins.tsx
+msgid "case: {n}"
+msgstr "casas: {n}"
+
+#: src/games/boardrent/skins.tsx
+msgid "{n, plural, one {Con # casa} other {Con # case}}"
+msgstr "{n, plural, one {Con # casa} other {Con # casas}}"
+
+#: src/games/boardrent/skins.tsx
+msgid "Con albergo"
+msgstr "Con hotel"
+
+#: src/games/boardrent/skins.tsx
+msgid "{n, plural, one {Con # stazione} other {Con # stazioni}}"
+msgstr "{n, plural, one {Con # estación} other {Con # estaciones}}"
+
+#: src/games/boardrent/skins.tsx
+msgid "Costo casa / albergo: {amount} ciascuno"
+msgstr "Coste de casa / hotel: {amount} cada uno"
+
+#: src/games/boardrent/skins.tsx
+msgid "Ogni casa o albergo: {amount}"
+msgstr "Cada casa u hotel: {amount}"
+
+#: src/games/boardrent/skins.tsx
+msgid "Costruisci in modo uniforme: prima una casa su ogni proprietà del gruppo, poi la seconda. Dopo 4 case viene l'albergo. Vendendo riprendi metà del costo."
+msgstr "Construye de manera uniforme: primero una casa en cada propiedad del grupo, luego la segunda. Después de 4 casas viene el hotel. Al vender recuperas la mitad del coste."
+
+#: src/games/boardrent/skins.tsx
+msgid "Puoi costruire solo sulla proprietà dove ti sei appena fermato, se hai tutto il gruppo. Dopo 4 case viene l'albergo. Vendendo riprendi metà del costo."
+msgstr "Solo puedes construir en la propiedad donde te acabas de detener, si tienes todo el grupo. Después de 4 casas viene el hotel. Al vender recuperas la mitad del coste."
+
+#: src/games/boardrent/skins.tsx
+msgid "Scegli le case da vendere e le proprietà da ipotecare: si fa tutto insieme. Per ipotecare un gruppo, prima vendi tutte le sue case."
+msgstr "Elige las casas que vender y las propiedades que hipotecar: se hace todo a la vez. Para hipotecar un grupo, vende antes todas sus casas."
+
+#: src/games/boardrent/skins.tsx
+msgid "Tieni la casa su {name}"
+msgstr "Conservar la casa en {name}"
+
+#: src/games/boardrent/skins.tsx
+msgid "{n, plural, one {# casa venduta} other {# case vendute}}"
+msgstr "{n, plural, one {# casa vendida} other {# casas vendidas}}"
+
+#: src/games/boardrent/skins.tsx
+msgid "Ti mancano {missing}: vendi case o ipoteca. Puoi ricavare in tutto {worth}."
+msgstr "Te faltan {missing}: vende casas o hipoteca. Puedes obtener en total {worth}."
+
+#: src/games/boardrent/skins.tsx
+msgid "{name}: passaggio dal Via!, +{amount}"
+msgstr "{name}: paso por la ¡Salida!, +{amount}"
+
+#: src/games/boardrent/skins.tsx
+msgid "In prigione"
+msgstr "En la cárcel"
+
+#: src/games/boardrent/skins.tsx
+msgid "Sei in prigione"
+msgstr "Estás en la cárcel"
+
+#: src/games/boardrent/skins.tsx
+msgid "proprietario in prigione: niente affitto"
+msgstr "propietario en la cárcel: sin alquiler"
+
+#: src/games/boardrent/skins.tsx
+msgid "in prigione, non si paga affitto"
+msgstr "en la cárcel, no se paga alquiler"
+
+#: src/games/boardrent/skins.tsx
+msgid "{name}: niente affitto per {square}, {owner} in prigione"
+msgstr "{name}: sin alquiler por {square}, {owner} en la cárcel"
+
+#: src/games/boardrent/skins.tsx
+msgid "{name}: in prigione"
+msgstr "{name}: a la cárcel"
+
+#: src/games/boardrent/skins.tsx
+msgid "{name}: dadi {a}+{b}, ancora in prigione"
+msgstr "{name}: dados {a}+{b}, sigue en la cárcel"
+
+#: src/games/boardrent/skins.tsx
+msgid "{name}: fuori di prigione con un doppio"
+msgstr "{name}: fuera de la cárcel con un doble"
+
+#: src/games/boardrent/skins.tsx
+msgid "{name}: fuori di prigione a pagamento"
+msgstr "{name}: fuera de la cárcel pagando"
+
+#: src/games/boardrent/skins.tsx
+msgid "{name}: fuori di prigione con la carta"
+msgstr "{name}: fuera de la cárcel con la carta"
+
+#: src/games/boardrent/skins.tsx
+msgid "Uscita di prigione"
+msgstr "Salida de la cárcel"
+
+#: src/games/boardrent/skins.tsx
+msgid "Uscite gratis di prigione"
+msgstr "Salidas gratis de la cárcel"
+
+#: src/games/boardrent/skins.tsx
+msgid "Uscite gratis di prigione: {cards}"
+msgstr "Salidas gratis de la cárcel: {cards}"
+
+#: src/games/boardrent/skins.tsx
+msgid "{title}: uscite gratis di prigione"
+msgstr "{title}: salidas gratis de la cárcel"
+
+#: src/games/boardrent/skins.tsx
+msgid "Frusta"
+msgstr "Batidor"
+
+#: src/games/boardrent/skins.tsx
+msgid "Mattarello"
+msgstr "Rodillo"
+
+#: src/games/boardrent/skins.tsx
+msgid "Cupcake"
+msgstr "Cupcake"
+
+#: src/games/boardrent/skins.tsx
+msgid "Macaron"
+msgstr "Macaron"
+
+#: src/games/boardrent/skins.tsx
+msgid "Cucchiaino"
+msgstr "Cucharita"
+
+#: src/games/boardrent/skins.tsx
+msgid "Cappello da chef"
+msgstr "Gorro de chef"
+
+#: src/games/boardrent/skins.tsx
+msgid "Fetta di torta"
+msgstr "Porción de tarta"
+
+#: src/games/boardrent/skins.tsx
+msgid "Bignè"
+msgstr "Petisú"
+
+#: src/games/boardrent/skins.tsx
+msgid "{amount, plural, one {# Goccia} other {# Gocce}}"
+msgstr "{amount, plural, one {# Gota} other {# Gotas}}"
+
+#: src/games/boardrent/skins.tsx
+msgid "Torta nuziale a 3 piani"
+msgstr "Tarta nupcial de 3 pisos"
+
+#: src/games/boardrent/skins.tsx
+msgid "{level, plural, =0 {nessun Cupcake} one {# Cupcake} other {# Cupcake}}"
+msgstr "{level, plural, =0 {ningún Cupcake} one {# Cupcake} other {# Cupcakes}}"
+
+#: src/games/boardrent/skins.tsx
+msgid "Cupcake: {n}"
+msgstr "Cupcakes: {n}"
+
+#: src/games/boardrent/skins.tsx
+msgid "{n, plural, one {Con # Cupcake} other {Con # Cupcake}}"
+msgstr "{n, plural, one {Con # Cupcake} other {Con # Cupcakes}}"
+
+#: src/games/boardrent/skins.tsx
+msgid "Con Torta nuziale a 3 piani"
+msgstr "Con Tarta nupcial de 3 pisos"
+
+#: src/games/boardrent/skins.tsx
+msgid "{n, plural, one {Con # mezzo di consegna} other {Con # mezzi di consegna}}"
+msgstr "{n, plural, one {Con # medio de reparto} other {Con # medios de reparto}}"
+
+#: src/games/boardrent/skins.tsx
+msgid "Costo Cupcake / Torta nuziale: {amount} ciascuno"
+msgstr "Coste de Cupcake / Tarta nupcial: {amount} cada uno"
+
+#: src/games/boardrent/skins.tsx
+msgid "Ogni Cupcake o Torta nuziale: {amount}"
+msgstr "Cada Cupcake o Tarta nupcial: {amount}"
+
+#: src/games/boardrent/skins.tsx
+msgid "Costruisci in modo uniforme: prima un Cupcake su ogni proprietà del gruppo, poi il secondo. Dopo 4 Cupcake viene la Torta nuziale a 3 piani. Vendendo riprendi metà del costo."
+msgstr "Construye de forma uniforme: primero un Cupcake en cada propiedad del grupo, luego el segundo. Después de 4 Cupcakes viene la Tarta nupcial de 3 pisos. Al vender recuperas la mitad del coste."
+
+#: src/games/boardrent/skins.tsx
+msgid "Puoi costruire solo sulla proprietà dove ti sei appena fermato, se hai tutto il gruppo. Dopo 4 Cupcake viene la Torta nuziale a 3 piani. Vendendo riprendi metà del costo."
+msgstr "Solo puedes construir en la propiedad donde acabas de parar, si tienes todo el grupo. Después de 4 Cupcakes viene la Tarta nupcial de 3 pisos. Al vender recuperas la mitad del coste."
+
+#: src/games/boardrent/skins.tsx
+msgid "Scegli i Cupcake da vendere e le proprietà da ipotecare: si fa tutto insieme. Per ipotecare un gruppo, prima vendi tutti i suoi Cupcake."
+msgstr "Elige los Cupcakes que vender y las propiedades que hipotecar: se hace todo junto. Para hipotecar un grupo, vende antes todos sus Cupcakes."
+
+#: src/games/boardrent/skins.tsx
+msgid "Tieni il Cupcake su {name}"
+msgstr "Conserva el Cupcake en {name}"
+
+#: src/games/boardrent/skins.tsx
+msgid "{n, plural, one {# Cupcake venduto} other {# Cupcake venduti}}"
+msgstr "{n, plural, one {# Cupcake vendido} other {# Cupcakes vendidos}}"
+
+#: src/games/boardrent/skins.tsx
+msgid "Ti mancano {missing}: vendi Cupcake o ipoteca. Puoi ricavare in tutto {worth}."
+msgstr "Te faltan {missing}: vende Cupcakes o hipoteca. En total puedes conseguir {worth}."
+
+#: src/games/boardrent/skins.tsx
+msgid "{name}: passaggio dall'Apertura Forno, +{amount}"
+msgstr "{name}: paso por la Apertura del Horno, +{amount}"
+
+#: src/games/boardrent/skins.tsx
+msgid "Nel Frigo"
+msgstr "En la Nevera"
+
+#: src/games/boardrent/skins.tsx
+msgid "Sei nel Frigo"
+msgstr "Estás en la Nevera"
+
+#: src/games/boardrent/skins.tsx
+msgid "proprietario nel Frigo: niente affitto"
+msgstr "propietario en la Nevera: sin alquiler"
+
+#: src/games/boardrent/skins.tsx
+msgid "nel Frigo, non si paga affitto"
+msgstr "en la Nevera, no se paga alquiler"
+
+#: src/games/boardrent/skins.tsx
+msgid "{name}: niente affitto per {square}, {owner} nel Frigo"
+msgstr "{name}: sin alquiler por {square}, {owner} en la Nevera"
+
+#: src/games/boardrent/skins.tsx
+msgid "{name}: nel Frigo"
+msgstr "{name}: en la Nevera"
+
+#: src/games/boardrent/skins.tsx
+msgid "{name}: dadi {a}+{b}, ancora nel Frigo"
+msgstr "{name}: dados {a}+{b}, todavía en la Nevera"
+
+#: src/games/boardrent/skins.tsx
+msgid "{name}: fuori dal Frigo con un doppio"
+msgstr "{name}: fuera de la Nevera con un doble"
+
+#: src/games/boardrent/skins.tsx
+msgid "{name}: fuori dal Frigo a pagamento"
+msgstr "{name}: fuera de la Nevera pagando"
+
+#: src/games/boardrent/skins.tsx
+msgid "{name}: fuori dal Frigo con la carta"
+msgstr "{name}: fuera de la Nevera con la carta"
+
+#: src/games/boardrent/skins.tsx
+msgid "Uscita dal Frigo"
+msgstr "Salida de la Nevera"
+
+#: src/games/boardrent/skins.tsx
+msgid "Pass di sbrinamento"
+msgstr "Pases de descongelación"
+
+#: src/games/boardrent/skins.tsx
+msgid "Pass di sbrinamento: {cards}"
+msgstr "Pases de descongelación: {cards}"
+
+#: src/games/boardrent/skins.tsx
+msgid "{title}: Pass di sbrinamento"
+msgstr "{title}: Pases de descongelación"
+
+#: src/games/boardrent/skins.tsx
+msgid "Prima vendi i Cupcake del gruppo"
+msgstr "Vende antes los Cupcakes del grupo"
+
+#: src/games/boardrent/skins.tsx
+msgid "Non ci sono Cupcake da vendere"
+msgstr "No hay Cupcakes que vender"
+
+#: src/games/boardrent/skins.tsx
+msgid "C'è già una Torta nuziale"
+msgstr "Ya hay una Tarta nupcial"
+
+#: src/games/boardrent/skins.tsx
+msgid "Non hai abbastanza Gocce"
+msgstr "No tienes suficientes Gotas"
+
+#: src/games/boardrent/skins.tsx
+msgid "Non ci sono abbastanza Gocce per lo scambio"
+msgstr "No hay suficientes Gotas para el intercambio"
 
 #: src/games/briscola/BriscolaLocal.tsx
 #: src/games/ludo/LudoLocal.tsx
