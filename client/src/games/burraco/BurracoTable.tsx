@@ -30,6 +30,7 @@ import { handSlot, type DropTarget } from './drag';
 import { BURRACO } from '../../components/cards/timing';
 
 import { arrangeHand, moveCards } from './hand';
+import { Button } from '../../components/ui/Button';
 import './burraco.css';
 
 /** Color of each team at the table (in 3, of each player). */
@@ -348,9 +349,8 @@ export function BurracoTable({ view: v, name, canAct, you, onMove, error, tick }
       </>
     );
     return can ? (
-      <button
+      <Button
         key={m.id}
-        type="button"
         className={`bu-meld can ${touched ? 'touched' : ''} ${dropOn('meld', m.id)}`}
         data-drop="meld"
         data-meld={m.id}
@@ -358,7 +358,7 @@ export function BurracoTable({ view: v, name, canAct, you, onMove, error, tick }
         aria-label={t`Attacca a: ${ph({ label })}`}
       >
         {body}
-      </button>
+      </Button>
     ) : (
       <span
         key={m.id}
@@ -453,9 +453,9 @@ export function BurracoTable({ view: v, name, canAct, you, onMove, error, tick }
       {v.phase === 'summary' && (
         <div className="kb-actions">
           {mine && (
-            <button type="button" className="btn primary" onClick={() => send({ type: 'next' })}>
+            <Button className="btn primary" onClick={() => send({ type: 'next' })}>
               {t`Prossima smazzata`}
-            </button>
+            </Button>
           )}
           {nextIn !== null && <span className="hint">{t`Si riparte da sola tra ${ph({ n: nextIn })}s`}</span>}
         </div>
@@ -554,9 +554,9 @@ export function BurracoTable({ view: v, name, canAct, you, onMove, error, tick }
         <Window label={t`Fine partita`} className="bu-summary card" keepOnTapOutside onClose={() => setDetails(false)}>
           <h2>{t`Fine partita`}</h2>
           {summary}
-          <button type="button" className="btn primary" onClick={() => setDetails(false)}>
+          <Button className="btn primary" onClick={() => setDetails(false)}>
             {t`Chiudi`}
-          </button>
+          </Button>
         </Window>
       )}
 
@@ -564,8 +564,7 @@ export function BurracoTable({ view: v, name, canAct, you, onMove, error, tick }
         {others.map(teamArea)}
 
         <div className="bu-center">
-          <button
-            type="button"
+          <Button
             className="kb-pile"
             data-spot="deck"
             disabled={!(myTurn && v.phase === 'draw')}
@@ -576,9 +575,8 @@ export function BurracoTable({ view: v, name, canAct, you, onMove, error, tick }
             <span className="kb-label">
               {t`Mazzo`} · {v.deckCount}
             </span>
-          </button>
-          <button
-            type="button"
+          </Button>
+          <Button
             className={`bu-discards ${dropOn('discard')}`}
             data-drop="discard"
             data-spot="discard"
@@ -601,7 +599,7 @@ export function BurracoTable({ view: v, name, canAct, you, onMove, error, tick }
             <span className="kb-label">
               {t`Scarti`} · {v.discard.length}
             </span>
-          </button>
+          </Button>
           <span className="bu-pozzetti" data-spot="pozzetti" title={t`Pozzetti ancora da prendere`}>
             <span className="bu-stack">
               {Array.from({ length: Math.max(v.pozzetti, 1) }, (_, i) =>
@@ -644,9 +642,8 @@ export function BurracoTable({ view: v, name, canAct, you, onMove, error, tick }
                 drag.target.before === null &&
                 c.id === hand.filter((h) => !drag.item.includes(h.id)).at(-1)?.id;
               return (
-                <button
+                <Button
                   key={c.id}
-                  type="button"
                   className={`bu-card ${on ? 'on' : ''} ${myTurn && v.phase === 'play' ? 'can' : ''} ${c.id === v.pickedSingle ? 'picked' : ''} ${fresh.includes(c.id) ? 'fresh' : ''} ${reveal?.card.id === c.id ? 'arriving' : ''} ${drag?.item.includes(c.id) ? 'lifted' : ''} ${slot ? 'slot' : ''} ${slotAfter ? 'slot-after' : ''}`}
                   data-card={c.id}
                   aria-disabled={!myTurn || v.phase !== 'play'}
@@ -656,29 +653,18 @@ export function BurracoTable({ view: v, name, canAct, you, onMove, error, tick }
                   aria-label={cardName(c)}
                 >
                   <CardFace card={c} />
-                </button>
+                </Button>
               );
             })}
           </div>
           <div className="kb-actions">
-            <button
-              type="button"
-              className="btn primary"
-              disabled={!canMeld}
-              onClick={() => send({ type: 'meld', cards: selected })}
-            >
+            <Button className="btn primary" disabled={!canMeld} onClick={() => send({ type: 'meld', cards: selected })}>
               <Layers size={18} /> {t`Cala`}
-            </button>
-            <button
-              type="button"
-              className="btn"
-              disabled={!canDiscard}
-              onClick={() => send({ type: 'discard', card: selected[0] })}
-            >
+            </Button>
+            <Button className="btn" disabled={!canDiscard} onClick={() => send({ type: 'discard', card: selected[0] })}>
               <Trash2 size={18} /> {t`Scarta`}
-            </button>
-            <button
-              type="button"
+            </Button>
+            <Button
               className="btn"
               onClick={() => {
                 setOrder(null);
@@ -687,7 +673,7 @@ export function BurracoTable({ view: v, name, canAct, you, onMove, error, tick }
               title={t`Ordina le carte`}
             >
               <ArrowDownUp size={18} /> {sort === 'suit' ? t`Per valore` : t`Per seme`}
-            </button>
+            </Button>
           </div>
           {myTurn && v.phase === 'play' && (
             <p className="hint">

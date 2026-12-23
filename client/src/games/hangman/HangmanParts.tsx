@@ -3,6 +3,7 @@ import { hangmanLetter, HANGMAN_MAX_MISSES } from '@veroplay/shared';
 import { useEffect, useLayoutEffect, useRef, useState, type CSSProperties, type RefObject } from 'react';
 import { Choice } from '../../components/ui/Choice';
 import { layoutRows, setKeyboardLayout, useKeyboardLayout, type KeyboardLayout } from './keyboardLayout';
+import { Button } from '../../components/ui/Button';
 
 type Cell = { ch: string | null; full: string | null };
 
@@ -128,7 +129,7 @@ export function HangmanKeyboard({ guessed, hits, disabled, onLetter }: KeyboardP
             const used = guessed.includes(l);
             const state = used ? (hits.has(l) ? 'hit' : 'miss') : '';
             return (
-              <button
+              <Button
                 key={l}
                 className={`hm-key ${state} ${i === 0 ? `row-${r}` : ''}`}
                 disabled={disabled || used}
@@ -136,7 +137,7 @@ export function HangmanKeyboard({ guessed, hits, disabled, onLetter }: KeyboardP
                 aria-label={used ? (hits.has(l) ? t`${l}, presente` : t`${l}, assente`) : l}
               >
                 {l}
-              </button>
+              </Button>
             );
           }),
         )}

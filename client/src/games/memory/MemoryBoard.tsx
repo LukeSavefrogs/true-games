@@ -1,6 +1,7 @@
 import { ph, t } from '@lingui/core/macro';
 import type { MemoryView, PlayerId } from '@veroplay/shared';
 import { MemoryFace, useMemoryTheme } from './MemoryCard';
+import { Button } from '../../components/ui/Button';
 
 interface Props {
   view: Pick<MemoryView, 'cards' | 'owner' | 'flipped' | 'last' | 'cols' | 'theme' | 'players'>;
@@ -38,7 +39,7 @@ export function MemoryBoard({ view, revealing, disabled, onPlay, name, halo }: P
               ? t`Carta ${ph({ n })}: figura ${ph({ k: picture + 1 })}`
               : t`Carta ${ph({ n })}: coperta`;
         return (
-          <button
+          <Button
             key={i}
             className="mem-slot"
             disabled={disabled || up || owner !== null}
@@ -53,7 +54,7 @@ export function MemoryBoard({ view, revealing, disabled, onPlay, name, halo }: P
               taken={taken}
               tint={(i + Math.floor(i / view.cols)) % 2}
             />
-          </button>
+          </Button>
         );
       })}
     </div>

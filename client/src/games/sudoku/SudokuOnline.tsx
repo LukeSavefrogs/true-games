@@ -16,6 +16,7 @@ import { duelGrid, gridLocked, gridPlaced, SudokuBoard } from './SudokuBoard';
 import { formatTime, LEVEL_NAMES } from './SudokuLocal';
 import { Seats } from '../../components/Seats';
 import { dialogOpen } from '../../components/dialogOpen';
+import { Button } from '../../components/ui/Button';
 import './sudoku.css';
 
 export function SudokuOnline({ room, me, sendMove }: OnlineGameProps) {
@@ -163,11 +164,11 @@ export function SudokuDuel({ view, name, canPlay, onMove }: DuelProps) {
       {canPlay && (
         <>
           <div className="sudoku-tools">
-            <button className="sudoku-tool" onClick={erase} disabled={!active || selected === null}>
+            <Button className="sudoku-tool" onClick={erase} disabled={!active || selected === null}>
               <Eraser size={22} aria-hidden />
               <span>{t`Cancella`}</span>
-            </button>
-            <button
+            </Button>
+            <Button
               className={`sudoku-tool${pencil ? ' on' : ''}`}
               aria-pressed={pencil}
               onClick={() => setPencil(!pencil)}
@@ -176,7 +177,7 @@ export function SudokuDuel({ view, name, canPlay, onMove }: DuelProps) {
               <Pencil size={22} aria-hidden />
               <span>{t`Matita`}</span>
               <small className="sudoku-badge">{pencil ? t`ON` : t`OFF`}</small>
-            </button>
+            </Button>
           </div>
 
           <div
@@ -187,7 +188,7 @@ export function SudokuDuel({ view, name, canPlay, onMove }: DuelProps) {
             {[1, 2, 3, 4, 5, 6, 7, 8, 9].map((d) => {
               const left = 9 - gridPlaced(grid, d);
               return (
-                <button
+                <Button
                   key={d}
                   onClick={() => input(d)}
                   disabled={!active || left === 0}
@@ -195,7 +196,7 @@ export function SudokuDuel({ view, name, canPlay, onMove }: DuelProps) {
                 >
                   {d}
                   <small aria-hidden>{left || ''}</small>
-                </button>
+                </Button>
               );
             })}
           </div>

@@ -7,6 +7,7 @@ import { Seats } from '../../components/Seats';
 import { TurnBanner } from '../../components/TurnBanner';
 import { DieFace, useTumble } from '../../components/dice';
 import { OcaBoard, ocaSquareLabel, useOcaAnimation } from './OcaBoard';
+import { Button } from '../../components/ui/Button';
 
 interface Props {
   state: OcaState;
@@ -132,7 +133,7 @@ export function OcaTable({ state, name, controls, you, onMove, onBusy }: Props) 
           <div className="oca-roll">
             {/* As in Farkle, the dice themselves are tapped: no separate button. */}
             <div className="oca-dice-wrap">
-              <button
+              <Button
                 className={`oca-dice dice-roll tilted c${canRoll ? state.turn : (last?.player ?? state.turn)} ${canRoll ? 'ready' : busy ? '' : 'waiting'} ${last ? '' : 'idle'}`}
                 disabled={!canRoll}
                 onClick={() => onMove({ type: 'roll' })}
@@ -140,7 +141,7 @@ export function OcaTable({ state, name, controls, you, onMove, onBusy }: Props) 
               >
                 <DieFace value={dice[0]} rolling={rolling} tinted />
                 <DieFace value={dice[1]} rolling={rolling} tinted />
-              </button>
+              </Button>
               <span className={`dice-hint ${canRoll ? '' : 'off'}`}>{t`Tocca i dadi per lanciarli`}</span>
             </div>
           </div>

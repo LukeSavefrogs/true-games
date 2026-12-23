@@ -7,6 +7,7 @@ import { playSound } from '../../audio';
 import { Dialog } from '../../components/Dialog';
 import { tr } from '../../i18n';
 import { Board2048, tilesAfter, tilesOf, type Tile } from './Board2048';
+import { Button } from '../../components/ui/Button';
 
 interface Lesson {
   /** Rows of the grid, like '2 0 2 0'. */
@@ -122,9 +123,9 @@ export function Tutorial2048({ onClose }: { onClose: () => void }) {
           </div>
           {wrong && !done && <p className="hint">{t`Non in quella direzione: segui la freccia.`}</p>}
           {done && (
-            <button className="btn primary" autoFocus onClick={() => show(step + 1)}>
+            <Button className="btn primary" autoFocus onClick={() => show(step + 1)}>
               <Check size={18} /> {t`Avanti`}
-            </button>
+            </Button>
           )}
         </div>
       ) : (
@@ -132,9 +133,9 @@ export function Tutorial2048({ onClose }: { onClose: () => void }) {
           <p className="g2048-tutorial-text">
             {t`Hai capito tutto! Se una mossa non ti convince, Annulla mossa la toglie (solo l'ultima). La partita finisce quando la griglia è piena e non si può più fondere niente.`}
           </p>
-          <button className="btn primary" autoFocus onClick={onClose}>
+          <Button className="btn primary" autoFocus onClick={onClose}>
             <Play size={18} /> {t`Gioca`}
-          </button>
+          </Button>
         </div>
       )}
     </Dialog>

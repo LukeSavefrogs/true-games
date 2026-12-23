@@ -12,6 +12,7 @@ import { reportSolo } from '../../net/solo';
 import { formatClock } from '../soloRecords';
 import { BoardFifteen } from './BoardFifteen';
 import { BEST_KEY, fifteenResult, readBest, readSaved, SAVED_KEY, store, type Best, type Saved } from './saved';
+import { Button } from '../../components/ui/Button';
 import './fifteen.css';
 
 /** From the last move to the end screen. */
@@ -164,12 +165,12 @@ function GameFifteen() {
           <span>{t`Mosse`}</span>
           <b>{state.moves}</b>
         </div>
-        <button
+        <Button
           className="btn fifteen-new"
           onClick={() => (moved.current && !state.solved ? setConfirmNew(true) : newGame())}
         >
           <RotateCcw size={17} /> {t`Nuova partita`}
-        </button>
+        </Button>
       </div>
 
       <div className="fifteen-wrap">
@@ -188,9 +189,9 @@ function GameFifteen() {
           title={newRecord ? t`Nuovo record!` : t`Risolto!`}
           detail={t`${state.moves} mosse in ${formatClock(seconds)}`}
           rematch={
-            <button className="btn primary" onClick={restart}>
+            <Button className="btn primary" onClick={restart}>
               <RotateCcw size={18} /> {t`Nuova partita`}
-            </button>
+            </Button>
           }
         />
       )}

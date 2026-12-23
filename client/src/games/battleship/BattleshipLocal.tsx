@@ -23,6 +23,7 @@ import { GameOptionsForm } from '../../components/GameOptionsForm';
 import { tr } from '../../i18n';
 import { BattleshipTable } from './BattleshipTable';
 import { SetupButton } from '../../marathon/SetupButton';
+import { Button } from '../../components/ui/Button';
 
 const LEVELS: BattleshipLevel[] = ['facile', 'media', 'difficile'];
 const LEVEL_NAMES: Record<BattleshipLevel, MessageDescriptor> = {
@@ -49,9 +50,9 @@ export function BattleshipLocal(_: { mode: LocalMode }) {
             onChange={setLevel}
           />
           <GameOptionsForm defs={BATTLESHIP_OPTIONS} values={options} onChange={setOptions} />
-          <button className="btn primary" onClick={() => setPlaying(true)}>
+          <Button className="btn primary" onClick={() => setPlaying(true)}>
             {t`Inizia`}
-          </button>
+          </Button>
         </div>
       </div>
     );

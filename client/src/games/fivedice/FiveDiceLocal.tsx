@@ -19,6 +19,7 @@ import { tr } from '../../i18n';
 import { SetupButton } from '../../marathon/SetupButton';
 import { FiveDiceRules } from './FiveDiceRules';
 import { FiveDiceTable } from './FiveDiceTable';
+import { Button } from '../../components/ui/Button';
 import './fivedice.css';
 
 const LEVEL_NAMES: Record<FiveDiceLevel, MessageDescriptor> = {
@@ -56,9 +57,9 @@ export function FiveDiceLocal(_: { mode: LocalMode }) {
             value={level}
             onChange={setLevel}
           />
-          <button className="btn primary" onClick={() => setPlaying(true)}>
+          <Button className="btn primary" onClick={() => setPlaying(true)}>
             {t`Inizia`}
-          </button>
+          </Button>
         </div>
       </div>
     );

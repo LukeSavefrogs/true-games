@@ -4,6 +4,7 @@ import { ArrowLeft } from 'lucide-react';
 import { useState } from 'react';
 import { Window } from '../../components/Dialog';
 import { CardBack, CardFace, cardName, CloseCard } from './HabaneroCard';
+import { Button } from '../../components/ui/Button';
 
 export interface PickTarget {
   seat: number;
@@ -44,21 +45,20 @@ export function HabaneroPick({ kind, targets, first, draws, onPick, onClose }: P
           <h3>{t`Quale carta chiedi a ${ph({ name: target.name })}?`}</h3>
           <div className="hb-pick-cards">
             {HABANERO_KINDS.map((k) => (
-              <button
+              <Button
                 key={k}
-                type="button"
                 disabled={!habaneroCanDeclare(k)}
                 title={habaneroCanDeclare(k) ? undefined : t`Nessuno può avere un Habanero in mano`}
                 onClick={() => onPick(target.seat, k)}
               >
                 <CardFace kind={k} compact />
-              </button>
+              </Button>
             ))}
           </div>
           {only === null && (
-            <button type="button" className="btn" onClick={() => setSeat(null)}>
+            <Button className="btn" onClick={() => setSeat(null)}>
               <ArrowLeft size={18} /> {t`Cambia avversario`}
-            </button>
+            </Button>
           )}
         </>
       ) : (
@@ -66,9 +66,8 @@ export function HabaneroPick({ kind, targets, first, draws, onPick, onClose }: P
           <h3>{kind === 'fiamma' ? t`Chi deve pescare ${ph({ n: draws })} carte?` : t`A chi chiedi una carta?`}</h3>
           <div className="hb-pick-players">
             {targets.map((p) => (
-              <button
+              <Button
                 key={p.seat}
-                type="button"
                 className="btn hb-victim"
                 style={{ ['--seat' as string]: p.color }}
                 onClick={() => (kind === 'mano' ? setSeat(p.seat) : onPick(p.seat))}
@@ -77,7 +76,7 @@ export function HabaneroPick({ kind, targets, first, draws, onPick, onClose }: P
                 <b className="hb-count">
                   <CardBack className="hb-mini" /> {p.cards}
                 </b>
-              </button>
+              </Button>
             ))}
           </div>
         </>

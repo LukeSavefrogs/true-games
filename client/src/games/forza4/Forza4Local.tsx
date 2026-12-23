@@ -21,6 +21,7 @@ import { LocalEnd } from '../../components/EndScreen';
 import { GameOptionsForm } from '../../components/GameOptionsForm';
 import { tr } from '../../i18n';
 import { Forza4Table } from './Forza4Table';
+import { Button } from '../../components/ui/Button';
 
 /** How far the computer looks ahead, and how often it plays at random. */
 const DIFFICULTY = {
@@ -59,9 +60,9 @@ export function Forza4Local({ mode }: { mode: LocalMode }) {
             />
           )}
           <GameOptionsForm defs={FORZA4_OPTIONS} values={options} onChange={setOptions} />
-          <button className="btn primary" onClick={() => setPlaying(true)}>
+          <Button className="btn primary" onClick={() => setPlaying(true)}>
             {t`Inizia`}
-          </button>
+          </Button>
         </div>
       </div>
     );

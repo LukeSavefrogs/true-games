@@ -27,6 +27,7 @@ import { dialogOpen } from '../../components/dialogOpen';
 import { KEY_HOLES } from './keys';
 import { LocalDuel } from './LocalDuel';
 import { Legend } from './Legend';
+import { Button } from '../../components/ui/Button';
 import './mole.css';
 
 type Mode = 'time' | 'lives';
@@ -129,9 +130,9 @@ function SoloMole() {
             : t`Ancora nessun record`}
         </p>
         <Legend />
-        <button className="btn primary mole-start" onClick={() => setPlaying(true)}>
+        <Button className="btn primary mole-start" onClick={() => setPlaying(true)}>
           {t`Inizia`}
-        </button>
+        </Button>
       </div>
     </div>
   );
@@ -316,9 +317,9 @@ function MoleGame({ level, record, onRecord, onChange }: GameProps) {
           detail={plural(state.score, { one: 'Hai fatto # punto', other: 'Hai fatto # punti' })}
           onRematch={restart}
         >
-          <button className="btn" onClick={onChange}>
+          <Button className="btn" onClick={onChange}>
             {t`Cambia modalità`}
-          </button>
+          </Button>
         </EndScreen>
       )}
 

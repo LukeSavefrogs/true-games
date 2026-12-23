@@ -12,6 +12,7 @@ import { TimerChip, useCountdown } from '../../components/TimerChip';
 import { tr } from '../../i18n';
 import { SegretiReveal, SegretiSummary } from './SegretiStories';
 import { QUESTIONS } from './segretiTexts';
+import { Button } from '../../components/ui/Button';
 import './segreti.css';
 
 /** How long the sheet takes to fold and slide away before the answer is sent. */
@@ -167,9 +168,9 @@ function Sheet({ view, sendMove }: { view: SegretiView; sendMove: (move: unknown
         <p className="hint sg-left">{t`Caratteri rimasti: ${left}`}</p>
       </Field.Root>
       <div className="sg-actions">
-        <button className="btn primary" disabled={!ready || folding}>
+        <Button type="submit" className="btn primary" disabled={!ready || folding}>
           {t`Finisci il turno`} <CornerRightUp size={18} />
-        </button>
+        </Button>
       </div>
     </Form>
   );

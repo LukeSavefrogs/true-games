@@ -7,6 +7,7 @@ import { playSound } from '../../audio';
 import { tr } from '../../i18n';
 import type { Name } from './SegretiOnline';
 import { QUESTIONS } from './segretiTexts';
+import { Button } from '../../components/ui/Button';
 
 /**
  * A sheet unfolded: the story line by line, with the two lines of dialogue as speech.
@@ -66,9 +67,9 @@ export function SegretiReveal({
           {now}/{total}
         </span>
         {view.me === view.host && (
-          <button type="button" className="sg-names" onClick={() => sendMove({ names: !view.names })}>
+          <Button className="sg-names" onClick={() => sendMove({ names: !view.names })}>
             {view.names ? <EyeOff size={16} /> : <Eye size={16} />} {view.names ? t`Nascondi i nomi` : t`Mostra i nomi`}
-          </button>
+          </Button>
         )}
       </div>
       <div className="sg-paper">
@@ -76,19 +77,14 @@ export function SegretiReveal({
       </div>
       {view.me === view.host ? (
         <div className="sg-nav">
-          <button
-            type="button"
+          <Button
             className="btn"
             disabled={sheet === 0}
             onClick={() => sendMove({ nav: 'prev', round: view.round, shown: sheet })}
           >
             <ChevronLeft size={18} /> {t`Precedente`}
-          </button>
-          <button
-            type="button"
-            className="btn primary"
-            onClick={() => sendMove({ nav: 'next', round: view.round, shown: sheet })}
-          >
+          </Button>
+          <Button className="btn primary" onClick={() => sendMove({ nav: 'next', round: view.round, shown: sheet })}>
             {!lastSheet ? (
               <>
                 {t`Prossima storia`} <ChevronRight size={18} />
@@ -102,7 +98,7 @@ export function SegretiReveal({
                 {t`Prossimo round`} <ChevronRight size={18} />
               </>
             )}
-          </button>
+          </Button>
         </div>
       ) : (
         <p className="hint center">{t`${ph({ host })} apre i foglietti per tutti.`}</p>

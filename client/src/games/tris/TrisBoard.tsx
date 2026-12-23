@@ -3,6 +3,7 @@ import type { Cell, Mark } from '@veroplay/shared';
 import { Circle, X } from 'lucide-react';
 import { playSound, useOnIncrease } from '../../audio';
 import { tr } from '../../i18n';
+import { Button } from '../../components/ui/Button';
 
 /** Italian keys: translate with t() at render. */
 export const MARK_NAMES = [msg`croce`, msg`cerchio`] as const;
@@ -30,7 +31,7 @@ export function TrisBoard({ board, winLine, disabled, onPlay, halo }: Props) {
   return (
     <div className="tris-board turn-halo" style={{ ['--turn-color' as string]: halo }}>
       {board.map((c, i) => (
-        <button
+        <Button
           key={i}
           className={`tris-cell mark-${c ?? 'none'} ${winLine?.includes(i) ? 'win' : ''}`}
           disabled={disabled || c !== null}
@@ -42,7 +43,7 @@ export function TrisBoard({ board, winLine, disabled, onPlay, halo }: Props) {
           }
         >
           {c !== null && <MarkIcon mark={c} size={64} />}
-        </button>
+        </Button>
       ))}
     </div>
   );

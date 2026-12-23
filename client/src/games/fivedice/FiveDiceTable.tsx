@@ -27,6 +27,7 @@ import { DieFace, useRolling, useTumble } from '../../components/dice';
 import { BOX_NAMES } from './boxes';
 import { BoxDialog } from './BoxHelp';
 import { Die } from './FiveDiceDie';
+import { Button } from '../../components/ui/Button';
 import './fivedice.css';
 
 export const fiveDiceColor = (seat: number) => `var(--fd-p${seat})`;
@@ -126,15 +127,14 @@ export function FiveDiceTable({ view, players, you, onMove, Rules }: Props) {
     const name = tr(BOX_NAMES[box]);
     return (
       <td className={`preview ${mineClass(seat)}`}>
-        <button
-          type="button"
+        <Button
           className={`fd-pick ${points ? '' : 'zero'}`}
           disabled={!canScore}
           onClick={() => score(box)}
           aria-label={t`Segna ${ph({ points })} punti in ${ph({ name })}`}
         >
           [ {points} ]
-        </button>
+        </Button>
       </td>
     );
   };
@@ -143,14 +143,13 @@ export function FiveDiceTable({ view, players, you, onMove, Rules }: Props) {
     boxes.map((box) => (
       <tr key={box} className={box === 'three-kind' || box === 'four-kind' || box === 'chance' ? 'sum' : ''}>
         <th scope="row">
-          <button
-            type="button"
+          <Button
             className="fd-info"
             onClick={() => setHelp(box)}
             aria-label={t`Com'è fatta: ${ph({ name: tr(BOX_NAMES[box]) })}`}
           >
             {tr(BOX_NAMES[box])} <Info size={14} />
-          </button>
+          </Button>
         </th>
         {columns.map((seat) => (
           <Fragment key={seat}>{cell(seat, box)}</Fragment>
@@ -183,8 +182,7 @@ export function FiveDiceTable({ view, players, you, onMove, Rules }: Props) {
                   className={`${seat === view.turn && !over ? 'active' : ''} ${mineClass(seat)}`}
                   style={{ ['--c' as string]: fiveDiceColor(seat) }}
                 >
-                  <button
-                    type="button"
+                  <Button
                     className="fd-who"
                     onClick={() => setWho(seat)}
                     aria-label={t`Informazioni su ${ph({ name: nameOf(seat) })}`}
@@ -194,7 +192,7 @@ export function FiveDiceTable({ view, players, you, onMove, Rules }: Props) {
                     ) : (
                       <SeatLabel id={view.players[seat]} name={nameOf(seat)} color={fiveDiceColor(seat)} />
                     )}
-                  </button>
+                  </Button>
                 </th>
               ))}
             </tr>
@@ -284,9 +282,9 @@ export function FiveDiceTable({ view, players, you, onMove, Rules }: Props) {
               ))}
         </div>
         {/* The tray is the button; this one is for the keyboard and screen readers. */}
-        <button type="button" className="fd-sr" disabled={!canRoll} onClick={(e) => (e.stopPropagation(), roll())}>
+        <Button className="fd-sr" disabled={!canRoll} onClick={(e) => (e.stopPropagation(), roll())}>
           {view.rolls ? t`Rilancia i dadi non bloccati` : t`Lancia i dadi`}
-        </button>
+        </Button>
       </div>
 
       <div className="fd-rules">

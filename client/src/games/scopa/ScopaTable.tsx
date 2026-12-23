@@ -27,6 +27,7 @@ import { useHandSummary } from '../../components/cards/match';
 import { CardMotion } from '../../components/cards/CardMotion';
 import { CardBack, cardKey, cardName, RANK_LABEL, ScopaCardView, SuitIcon } from './ScopaCard';
 import { listNames, tr } from '../../i18n';
+import { Button } from '../../components/ui/Button';
 import './scopa.css';
 
 export const sideColor = (side: number) => (side === 0 ? 'var(--x)' : 'var(--o)');
@@ -263,6 +264,7 @@ export function ScopaTable({ view, name, canPlay: canMove, onMove, handCover, yo
                     key={i}
                     value={i}
                     nativeButton
+                    // biome-ignore lint/correctness/noRestrictedElements: Radio takes care of it
                     render={<button type="button" />}
                     className={`btn small ${i === picked.option ? 'primary' : ''}`}
                   >
@@ -279,12 +281,12 @@ export function ScopaTable({ view, name, canPlay: canMove, onMove, handCover, yo
             )}
             <p className="sp-action-text">{actionText()}</p>
             <div className="row">
-              <button className="btn" onClick={() => setPicked(null)}>
+              <Button className="btn" onClick={() => setPicked(null)}>
                 <X size={16} /> {t`Annulla`}
-              </button>
-              <button className="btn primary" onClick={confirm}>
+              </Button>
+              <Button className="btn primary" onClick={confirm}>
                 {take.length ? <Check size={16} /> : <Brush size={16} />} {take.length ? t`Prendi` : t`Cala`}
-              </button>
+              </Button>
             </div>
           </div>
         )}
@@ -473,9 +475,9 @@ export function SummaryDialog({
             ? t`Vince la smazzata chi fa più punti; vince la partita chi ne vince ${ph({ wins: MATCH_WINS })}. Una smazzata pari non conta.`
             : t`Vince chi arriva per primo a ${ph({ target: SCOPA_TARGET })}; se si è pari si continua.`}
       </p>
-      <button className="btn primary" onClick={onClose}>
+      <Button className="btn primary" onClick={onClose}>
         {done ? t`Chiudi` : t`Continua`}
-      </button>
+      </Button>
     </Window>
   );
 }

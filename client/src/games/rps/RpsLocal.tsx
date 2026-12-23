@@ -16,6 +16,7 @@ import { EndScreen } from '../../components/EndScreen';
 import { GameOptionsForm } from '../../components/GameOptionsForm';
 import { RpsTable } from './RpsTable';
 import { useReveal } from './signs';
+import { Button } from '../../components/ui/Button';
 import './rps.css';
 
 const IDS = ['tu', 'cpu'];
@@ -31,9 +32,9 @@ export function RpsLocal(_: { mode: LocalMode }) {
         <div className="card stack center rps-setup">
           <h2>{t`Allenamento contro il computer`}</h2>
           <GameOptionsForm defs={RPS_OPTIONS} values={options} onChange={setOptions} />
-          <button className="btn primary" onClick={() => setPlaying(true)}>
+          <Button className="btn primary" onClick={() => setPlaying(true)}>
             {t`Inizia`}
-          </button>
+          </Button>
         </div>
       </div>
     );
@@ -96,9 +97,9 @@ function RpsCpuGame({ options, onChange }: { options: GameOptions; onChange: () 
       {over && (
         <EndScreen outcome={view.winner === 0 ? 'win' : 'loss'} onRematch={() => setState(rps.setup(IDS, options))} />
       )}
-      <button className="btn" onClick={onChange}>
+      <Button className="btn" onClick={onChange}>
         {t`Cambia opzioni`}
-      </button>
+      </Button>
       <p className="hint">{t`Le partite contro il computer non assegnano punti in classifica.`}</p>
     </div>
   );

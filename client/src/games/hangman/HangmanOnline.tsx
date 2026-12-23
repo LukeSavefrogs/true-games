@@ -12,6 +12,7 @@ import { Seats } from '../../components/Seats';
 import { TimerChip, useCountdown } from '../../components/TimerChip';
 import { HangmanProgress, HangmanTable } from './HangmanTable';
 import { TextField } from '../../components/ui/TextField';
+import { Button } from '../../components/ui/Button';
 import './hangman.css';
 
 export function HangmanOnline({ room, me, sendMove }: OnlineGameProps) {
@@ -178,9 +179,9 @@ function WordForm({ view, seconds, onSend }: FormProps) {
               spellCheck={false}
               onValueChange={setWord}
             />
-            <button type="button" onClick={() => setShow(!show)} aria-label={show ? t`Nascondi` : t`Mostra`}>
+            <Button onClick={() => setShow(!show)} aria-label={show ? t`Nascondi` : t`Mostra`}>
               {show ? <EyeOff size={18} /> : <Eye size={18} />}
-            </button>
+            </Button>
           </div>
         }
       />
@@ -191,12 +192,12 @@ function WordForm({ view, seconds, onSend }: FormProps) {
         onValueChange={setHint}
         placeholder={t`Es. un animale`}
       />
-      <button className="btn primary" disabled={!check?.ok}>
+      <Button type="submit" className="btn primary" disabled={!check?.ok}>
         {t`Conferma la parola`}
-      </button>
-      <button type="button" className="btn" onClick={() => onSend({ random: true })}>
+      </Button>
+      <Button className="btn" onClick={() => onSend({ random: true })}>
         <Dices size={18} /> {t`Parola a caso`}
-      </button>
+      </Button>
     </Form>
   );
 }

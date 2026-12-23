@@ -36,6 +36,7 @@ import {
 import { FRUIT_ICONS, SnakeBoard } from './SnakeBoard';
 import { SnakeCollection } from './SnakeCollection';
 import { DEFAULT_SNAKE_SKIN, findSnakeSkin, SNAKE_SKINS, type SnakeSkinId } from './skins';
+import { Button } from '../../components/ui/Button';
 import './snake.css';
 
 type Controls = 'swipe' | 'buttons';
@@ -139,9 +140,9 @@ export function SnakeLocal() {
           <p className="hint">{t`Comandi`}</p>
           <ControlsSwitch value={controls} onChange={changeControls} />
           <SnakeCollection stats={stats} skin={skin} onSkin={changeSkin} />
-          <button className="btn primary" onClick={() => setPlaying(true)}>
+          <Button className="btn primary" onClick={() => setPlaying(true)}>
             {t`Inizia`}
-          </button>
+          </Button>
         </div>
       </div>
     );
@@ -416,9 +417,9 @@ function SnakeGame({ speed, record: initialRecord, controls, skin, onControls, o
               <b>{listNames(newSkins.map((id) => tr(findSnakeSkin(id).name)))}</b>
             </p>
           )}
-          <button className="btn" onClick={onChange}>
+          <Button className="btn" onClick={onChange}>
             {t`Cambia velocità`}
-          </button>
+          </Button>
         </EndScreen>
       )}
 
@@ -450,7 +451,7 @@ const PAD_ICONS = { up: ChevronUp, down: ChevronDown, left: ChevronLeft, right: 
 function PadButton({ dir, label, onTurn }: { dir: SnakeDir; label: string; onTurn: (d: SnakeDir) => void }) {
   const Icon = PAD_ICONS[dir];
   return (
-    <button
+    <Button
       className={`snake-key snake-key-${dir}`}
       aria-label={label}
       // On press, not on release: a turn must be quick.
@@ -462,6 +463,6 @@ function PadButton({ dir, label, onTurn }: { dir: SnakeDir; label: string; onTur
       onClick={(e) => e.detail === 0 && onTurn(dir)}
     >
       <Icon size={20} />
-    </button>
+    </Button>
   );
 }

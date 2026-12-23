@@ -24,6 +24,7 @@ import { LocalEnd } from '../../components/EndScreen';
 import { GameOptionsForm } from '../../components/GameOptionsForm';
 import { tr } from '../../i18n';
 import { MemoryTable } from './MemoryTable';
+import { Button } from '../../components/ui/Button';
 
 /** How likely the computer is to remember each card it sees. */
 const DIFFICULTY = {
@@ -63,9 +64,9 @@ export function MemoryLocal({ mode }: { mode: LocalMode }) {
             />
           )}
           <GameOptionsForm defs={MEMORY_OPTIONS} values={options} onChange={setOptions} />
-          <button className="btn primary" onClick={() => setPlaying(true)}>
+          <Button className="btn primary" onClick={() => setPlaying(true)}>
             {t`Inizia`}
-          </button>
+          </Button>
         </div>
       </div>
     );

@@ -25,6 +25,7 @@ import { formatClock } from '../soloRecords';
 import { dialogOpen } from '../../components/dialogOpen';
 import { Seats } from '../../components/Seats';
 import { MoleBoard, type MoleFloat } from './MoleBoard';
+import { Button } from '../../components/ui/Button';
 import './mole.css';
 
 const DIFFICULTIES: readonly MoleDifficulty[] = ['easy', 'medium', 'hard'];
@@ -89,9 +90,9 @@ export function LocalDuel() {
             value={level}
             onChange={setLevel}
           />
-          <button className="btn primary mole-start" onClick={() => setPlaying(true)}>
+          <Button className="btn primary mole-start" onClick={() => setPlaying(true)}>
             {t`Inizia`}
-          </button>
+          </Button>
         </div>
       </div>
     );

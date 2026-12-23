@@ -25,6 +25,7 @@ import { useMarathon } from '../../marathon/context';
 import { SetupButton } from '../../marathon/SetupButton';
 import { ChessTable } from './ChessTable';
 import { stockfishMove, stockfishLoading, type ChessLevel } from './stockfish';
+import { Button } from '../../components/ui/Button';
 
 const LEVELS: ChessLevel[] = ['facile', 'media', 'difficile'];
 const LEVEL_NAMES: Record<ChessLevel, MessageDescriptor> = {
@@ -54,9 +55,9 @@ export function ChessLocal({ mode }: { mode: LocalMode }) {
             />
           )}
           <GameOptionsForm defs={CHESS_OPTIONS} values={options} onChange={setOptions} />
-          <button className="btn primary" onClick={() => setPlaying(true)}>
+          <Button className="btn primary" onClick={() => setPlaying(true)}>
             {t`Inizia`}
-          </button>
+          </Button>
         </div>
       </div>
     );

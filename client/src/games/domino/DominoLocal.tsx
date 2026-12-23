@@ -24,6 +24,7 @@ import { LocalEnd } from '../../components/EndScreen';
 import { GameOptionsForm } from '../../components/GameOptionsForm';
 import { TurnBanner } from '../../components/TurnBanner';
 import { DominoTable, sideColor, sideName, SummaryDialog, useSummary } from './DominoTable';
+import { Button } from '../../components/ui/Button';
 
 /** Against the computer only: the hands are secret, so there is no game on one device. */
 export function DominoLocal(_: { mode: LocalMode }) {
@@ -48,9 +49,9 @@ export function DominoLocal(_: { mode: LocalMode }) {
             onChange={setCount}
           />
           <GameOptionsForm defs={defs} values={rules} onChange={setRules} />
-          <button className="btn primary" onClick={() => setPlaying(true)}>
+          <Button className="btn primary" onClick={() => setPlaying(true)}>
             {t`Inizia`}
-          </button>
+          </Button>
           <p className="hint">
             {t`Attacca le tessere con lo stesso numero delle estremità libere. Chi resta senza tessere vince la mano e prende i pallini degli avversari.`}
           </p>
@@ -168,9 +169,9 @@ function DominoLocalGame({ ids, rules, onChange }: { ids: PlayerId[]; rules: Gam
       )}
       {summary.open && <SummaryDialog view={view} name={name} onClose={closeSummary} />}
       {result && <LocalEnd result={result} name={nameOf} you="tu" onRematch={rematch} />}
-      <button className="btn" onClick={onChange}>
+      <Button className="btn" onClick={onChange}>
         {t`Cambia avversari o regole`}
-      </button>
+      </Button>
       <p className="hint">{t`Le partite contro il computer non assegnano punti in classifica.`}</p>
     </div>
   );

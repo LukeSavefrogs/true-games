@@ -20,6 +20,7 @@ import { SetupButton } from '../../marathon/SetupButton';
 import { CPU_ROLL_MS, CPU_THINK_MS, varyCpuPause } from '../cpuTiming';
 import { SaveScope, useCountOnce, useSaved } from '../saveLocal';
 import { BoardRentTable } from './BoardRentTable';
+import { Button } from '../../components/ui/Button';
 
 /** A game against 1–5 CPUs: no points awarded. */
 export function BoardRentLocal(_: { mode: LocalMode }) {
@@ -35,9 +36,9 @@ export function BoardRentLocal(_: { mode: LocalMode }) {
           <h3>{t`Quanti avversari?`}</h3>
           <div className="row">
             {[1, 2, 3, 4, 5].map((n) => (
-              <button key={n} className="btn" style={{ minWidth: 48 }} onClick={() => setCount(n)}>
+              <Button key={n} className="btn" style={{ minWidth: 48 }} onClick={() => setCount(n)}>
                 {n === 1 ? t`1 contro 1` : n}
-              </button>
+              </Button>
             ))}
           </div>
           <p className="hint">

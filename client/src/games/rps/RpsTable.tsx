@@ -5,6 +5,7 @@ import { tr } from '../../i18n';
 import { Seats } from '../../components/Seats';
 import { TimerChip, useCountdown } from '../../components/TimerChip';
 import { BeatsChart, beatLine, CHANT, SignIcon, signName } from './signs';
+import { Button } from '../../components/ui/Button';
 import './rps.css';
 
 interface Props {
@@ -132,7 +133,7 @@ export function RpsTable({ view, names, players = ['0', '1'], onPick, tick, reve
             {view.signs.map((s) => {
               const allowed = view.allowed.includes(s);
               return (
-                <button
+                <Button
                   key={s}
                   className="rps-pick"
                   disabled={!allowed}
@@ -141,7 +142,7 @@ export function RpsTable({ view, names, players = ['0', '1'], onPick, tick, reve
                 >
                   <SignIcon sign={s} />
                   <span>{signName(s)}</span>
-                </button>
+                </Button>
               );
             })}
           </div>

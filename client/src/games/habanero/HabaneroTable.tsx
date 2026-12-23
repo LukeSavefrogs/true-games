@@ -44,6 +44,7 @@ import { CardBack, CardFace, CARDS, cardName, CloseCard } from './HabaneroCard';
 import { useCardDrag } from './drag';
 import { HabaneroPick } from './HabaneroPick';
 import { SliderField } from '../../components/ui/SliderField';
+import { Button } from '../../components/ui/Button';
 
 const KIND_ORDER = Object.keys(CARDS);
 
@@ -679,8 +680,7 @@ export function HabaneroTable({ view: v, name, canAct, you, onMove, tick, autoPa
         style={{ ['--turn-color' as string]: current ? seatColor(v.actor!) : undefined }}
       >
         <div className="hb-center">
-          <button
-            type="button"
+          <Button
             className="hb-pile hb-deck"
             disabled={!playing}
             onClick={() => onMove({ type: 'draw' })}
@@ -699,7 +699,7 @@ export function HabaneroTable({ view: v, name, canAct, you, onMove, tick, autoPa
             <span className="hb-danger" title={t`Habanero nel mazzo: ${ph({ n: v.danger })}`}>
               <Flame size={14} /> {t`Rischio ${ph({ n: chance })}%`}
             </span>
-          </button>
+          </Button>
 
           <div
             className={`hb-pile hb-discard ${v.phase === 'pending' ? 'pending' : ''}`}
@@ -779,31 +779,29 @@ export function HabaneroTable({ view: v, name, canAct, you, onMove, tick, autoPa
                   <CardFace kind={c.kind} compact />
                 </span>
                 <span className="row">
-                  <button
-                    type="button"
+                  <Button
                     className="btn icon"
                     disabled={i === 0}
                     onClick={() => moveArranged(i, -1)}
                     aria-label={t`Sposta a sinistra`}
                   >
                     <ArrowLeft size={18} />
-                  </button>
-                  <button
-                    type="button"
+                  </Button>
+                  <Button
                     className="btn icon"
                     disabled={i === order3.length - 1}
                     onClick={() => moveArranged(i, 1)}
                     aria-label={t`Sposta a destra`}
                   >
                     <ArrowRight size={18} />
-                  </button>
+                  </Button>
                 </span>
               </div>
             ))}
           </div>
-          <button type="button" className="btn primary" onClick={() => onMove({ type: 'arrange', order })}>
+          <Button className="btn primary" onClick={() => onMove({ type: 'arrange', order })}>
             <Check size={18} /> {t`Conferma l’ordine`}
-          </button>
+          </Button>
         </div>
       )}
 
@@ -825,17 +823,16 @@ export function HabaneroTable({ view: v, name, canAct, you, onMove, tick, autoPa
             onChange={setPos}
           />
           <div className="row">
-            <button type="button" className="btn" onClick={() => setPos(0)}>{t`In cima`}</button>
-            <button
-              type="button"
+            <Button className="btn" onClick={() => setPos(0)}>{t`In cima`}</Button>
+            <Button
               className="btn"
               onClick={() => setPos(Math.floor(Math.random() * (v.deckCount + 1)))}
-            >{t`A caso`}</button>
-            <button type="button" className="btn" onClick={() => setPos(v.deckCount)}>{t`In fondo`}</button>
+            >{t`A caso`}</Button>
+            <Button className="btn" onClick={() => setPos(v.deckCount)}>{t`In fondo`}</Button>
           </div>
-          <button type="button" className="btn primary" onClick={() => onMove({ type: 'insert', pos })}>
+          <Button className="btn primary" onClick={() => onMove({ type: 'insert', pos })}>
             <Check size={18} /> {t`Rimetti nel mazzo`}
-          </button>
+          </Button>
         </div>
       )}
 
@@ -851,8 +848,7 @@ export function HabaneroTable({ view: v, name, canAct, you, onMove, tick, autoPa
           <CardFace kind={selCard.kind} className="hb-big" />
           <div className="hb-detail-actions">
             {discarding ? (
-              <button
-                type="button"
+              <Button
                 className="btn primary"
                 onClick={() => {
                   onMove({ type: 'discard', card: selCard.id });
@@ -860,10 +856,9 @@ export function HabaneroTable({ view: v, name, canAct, you, onMove, tick, autoPa
                 }}
               >
                 {t`Scarta`}
-              </button>
+              </Button>
             ) : usable(selCard.kind) ? (
-              <button
-                type="button"
+              <Button
                 className="btn primary"
                 disabled={isAimed(selCard.kind) && !targetsOf(selCard.kind).length}
                 onClick={() => {
@@ -880,7 +875,7 @@ export function HabaneroTable({ view: v, name, canAct, you, onMove, tick, autoPa
                 }}
               >
                 {flamed ? t`Rilancia` : t`Usa carta`}
-              </button>
+              </Button>
             ) : null}
             {playing && isAimed(selCard.kind) && !targetsOf(selCard.kind).length && (
               <span className="hint">{t`Nessun avversario ha carte da rubare`}</span>
@@ -922,49 +917,42 @@ export function HabaneroTable({ view: v, name, canAct, you, onMove, tick, autoPa
           {canPass ? (
             <>
               {v.hand.some((c) => c.kind === 'sputa') && (
-                <button
-                  type="button"
+                <Button
                   disabled={!canSputa}
                   className="btn hb-sputa"
                   onClick={() => onMove({ type: 'sputa', card: v.hand.find((c) => c.kind === 'sputa')!.id })}
                 >
                   <Hand size={22} /> {t`Sputa!`}
-                </button>
+                </Button>
               )}
-              <button type="button" className="btn hb-pass" disabled={locked} onClick={() => onMove({ type: 'pass' })}>
+              <Button className="btn hb-pass" disabled={locked} onClick={() => onMove({ type: 'pass' })}>
                 {t`Lascia passare`}
-              </button>
+              </Button>
             </>
           ) : flamed ? (
             <>
-              <button type="button" className="btn primary" onClick={() => onMove({ type: 'take' })}>
+              <Button className="btn primary" onClick={() => onMove({ type: 'take' })}>
                 {t`Pesca ${ph({ n: flameDraws })} carte`}
-              </button>
+              </Button>
               {v.hand.some((c) => c.kind === 'fiamma') && (
-                <button
-                  type="button"
-                  className="btn"
-                  onClick={() => aim(v.hand.find((c) => c.kind === 'fiamma')!, null)}
-                >
+                <Button className="btn" onClick={() => aim(v.hand.find((c) => c.kind === 'fiamma')!, null)}>
                   <Flame size={18} /> {t`Rilancia (+${ph({ n: HABANERO_FLAME_DRAWS })})`}
-                </button>
+                </Button>
               )}
               {v.hand.some((c) => c.kind === 'sputa') && (
-                <button
-                  type="button"
+                <Button
                   className="btn hb-sputa"
                   onClick={() => onMove({ type: 'sputa', card: v.hand.find((c) => c.kind === 'sputa')!.id })}
                 >
                   <Hand size={22} /> {t`Sputa!`}
-                </button>
+                </Button>
               )}
             </>
           ) : robCard !== null ? (
             <>
               {targets.map((i) => (
-                <button
+                <Button
                   key={i}
-                  type="button"
                   className="btn primary hb-victim"
                   style={{ ['--seat' as string]: seatColor(i) }}
                   onClick={() => {
@@ -973,16 +961,16 @@ export function HabaneroTable({ view: v, name, canAct, you, onMove, tick, autoPa
                   }}
                 >
                   {name(v.players[i])}
-                </button>
+                </Button>
               ))}
-              <button type="button" className="icon-btn" onClick={() => setRobbing(null)} aria-label={t`Annulla`}>
+              <Button className="icon-btn" onClick={() => setRobbing(null)} aria-label={t`Annulla`}>
                 <X size={20} />
-              </button>
+              </Button>
             </>
           ) : playing ? (
-            <button type="button" className="btn primary hb-draw" onClick={() => onMove({ type: 'draw' })}>
+            <Button className="btn primary hb-draw" onClick={() => onMove({ type: 'draw' })}>
               {t`Pesca e chiudi il turno`}
-            </button>
+            </Button>
           ) : null}
         </div>
       )}
@@ -992,9 +980,8 @@ export function HabaneroTable({ view: v, name, canAct, you, onMove, tick, autoPa
           {hand
             .filter((c) => !reveal?.cards.some((r) => r.id === c.id))
             .map((c) => (
-              <button
+              <Button
                 key={c.id}
-                type="button"
                 data-card={c.id}
                 onPointerDown={(e) => handDrag.start(e, c.id)}
                 className={`hb-slot ${handDrag.drag?.id === c.id ? 'dragging' : ''} ${selected === c.id ? 'picked' : ''} ${usable(c.kind) ? 'playable' : ''} ${canSputa && c.kind === 'sputa' ? 'playable' : ''}`}
@@ -1012,7 +999,7 @@ export function HabaneroTable({ view: v, name, canAct, you, onMove, tick, autoPa
                 aria-label={cardName(c.kind)}
               >
                 <CardFace kind={c.kind} compact />
-              </button>
+              </Button>
             ))}
           {v.hand.length === 0 && <p className="hint">{t`Non hai carte in mano`}</p>}
         </div>

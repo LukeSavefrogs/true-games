@@ -1,6 +1,7 @@
 import { cardRank, cardSuit, type Card } from '@veroplay/shared';
 import type { CSSProperties } from 'react';
 import { cardImage, piacentinaName } from '../../components/cards/piacentine';
+import { Button } from '../../components/ui/Button';
 
 /** "7 di coppe", "Re di spade"… */
 export const cardName = (c: Card) => piacentinaName(cardSuit(c), cardRank(c), true);
@@ -30,17 +31,9 @@ export function PlayingCard({ card, className = '', style, onClick, disabled, ti
   const inner = card === null ? <span className="rm-back pc-back" /> : <Face card={card} />;
   if (onClick) {
     return (
-      <button
-        type="button"
-        className={cls}
-        style={style}
-        onClick={onClick}
-        disabled={disabled}
-        title={title}
-        data-card={key}
-      >
+      <Button className={cls} style={style} onClick={onClick} disabled={disabled} title={title} data-card={key}>
         {inner}
-      </button>
+      </Button>
     );
   }
   return (

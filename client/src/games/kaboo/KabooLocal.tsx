@@ -26,6 +26,7 @@ import { GameOptionsForm } from '../../components/GameOptionsForm';
 import { tr } from '../../i18n';
 import { KabooTable } from './KabooTable';
 import { SetupButton } from '../../marathon/SetupButton';
+import { Button } from '../../components/ui/Button';
 
 const LEVELS: Record<KabooLevel, MessageDescriptor> = {
   facile: msg`Facile`,
@@ -55,9 +56,9 @@ export function KabooLocal(_: { mode: LocalMode }) {
           <h3>{t`Quanti avversari?`}</h3>
           <div className="row">
             {[1, 2, 3].map((n) => (
-              <button key={n} className="btn" style={{ minWidth: 48 }} onClick={() => setCount(n)}>
+              <Button key={n} className="btn" style={{ minWidth: 48 }} onClick={() => setCount(n)}>
                 {n === 1 ? t`1 contro 1` : n}
-              </button>
+              </Button>
             ))}
           </div>
           <p className="hint">

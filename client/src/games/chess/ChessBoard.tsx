@@ -13,6 +13,7 @@ import {
 import { useRef, useState } from 'react';
 import { playSound, useOnIncrease } from '../../audio';
 import { pieceName, pieceOf, PieceImg } from './pieces';
+import { Button } from '../../components/ui/Button';
 
 export interface ChessChoice {
   from: number;
@@ -120,7 +121,7 @@ export function ChessBoard({ state, legal, onPlay, hints, flip = false, halo, on
           const moved = last && (cell === last.to || cell === last.castle?.[1]);
           const from = last && (cell === last.to ? last.from : last.castle?.[0]);
           return (
-            <button
+            <Button
               key={cell}
               className={classes.join(' ')}
               onClick={() => tap(cell)}
@@ -143,7 +144,7 @@ export function ChessBoard({ state, legal, onPlay, hints, flip = false, halo, on
                   style={moved && from != null ? slide(from, cell) : undefined}
                 />
               )}
-            </button>
+            </Button>
           );
         })}
       </div>
@@ -157,7 +158,7 @@ export function ChessBoard({ state, legal, onPlay, hints, flip = false, halo, on
                 {PROMOTIONS.map((p) => {
                   const piece = pieceOf(p, chessSide(board[sel]!));
                   return (
-                    <button
+                    <Button
                       key={p}
                       className="btn chess-promo-choice"
                       onClick={() => {
@@ -167,13 +168,13 @@ export function ChessBoard({ state, legal, onPlay, hints, flip = false, halo, on
                       aria-label={pieceName(piece)}
                     >
                       <PieceImg piece={piece} />
-                    </button>
+                    </Button>
                   );
                 })}
               </div>
-              <button className="btn small" onClick={() => select(null)}>
+              <Button className="btn small" onClick={() => select(null)}>
                 {t`Annulla`}
-              </button>
+              </Button>
             </Dialog.Popup>
           </Dialog.Portal>
         </Dialog.Root>

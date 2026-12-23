@@ -22,6 +22,7 @@ import { GameOptionsForm } from '../../components/GameOptionsForm';
 import { tr } from '../../i18n';
 import { SolitaireSolo } from './SolitaireSolo';
 import { SolitaireTable } from './SolitaireTable';
+import { Button } from '../../components/ui/Button';
 
 const IDS = ['tu', 'cpu'];
 const LEVEL_NAMES: Record<SolCpuLevel, MessageDescriptor> = {
@@ -52,9 +53,9 @@ function SolitaireCpu() {
             onChange={setLevel}
           />
           <GameOptionsForm defs={SOLITAIRE_OPTIONS} values={options} onChange={setOptions} />
-          <button className="btn primary" onClick={() => setPlaying(true)}>
+          <Button className="btn primary" onClick={() => setPlaying(true)}>
             {t`Inizia`}
-          </button>
+          </Button>
         </div>
       </div>
     );
@@ -150,9 +151,9 @@ function SolitaireCpuGame({ options, level, onChange }: GameProps) {
       />
       {error && !result && <p className="error">{tr(error)}</p>}
       {result && <LocalEnd result={result} name={(id) => names[id]} you="tu" onRematch={rematch} />}
-      <button className="btn" onClick={onChange}>
+      <Button className="btn" onClick={onChange}>
         {t`Cambia opzioni`}
-      </button>
+      </Button>
       <p className="hint">{t`Le partite contro il computer non assegnano punti in classifica.`}</p>
     </div>
   );

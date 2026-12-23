@@ -24,6 +24,7 @@ import { SetupButton } from '../../marathon/SetupButton';
 import { GameOptionsForm } from '../../components/GameOptionsForm';
 import { tr } from '../../i18n';
 import { FarkleTable } from './FarkleTable';
+import { Button } from '../../components/ui/Button';
 import './farkle.css';
 
 const LEVEL_NAMES: Record<FarkleLevel, MessageDescriptor> = {
@@ -75,9 +76,9 @@ export function FarkleLocal({ mode }: { mode: LocalMode }) {
             />
           )}
           <GameOptionsForm defs={FARKLE_OPTIONS} values={options} onChange={setOptions} />
-          <button className="btn primary" onClick={() => setPlaying(true)}>
+          <Button className="btn primary" onClick={() => setPlaying(true)}>
             {t`Inizia`}
-          </button>
+          </Button>
         </div>
       </div>
     );

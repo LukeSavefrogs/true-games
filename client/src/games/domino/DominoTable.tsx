@@ -28,6 +28,7 @@ import { listNames } from '../../i18n';
 import { TileBack, TileShape, TileSvg, tileName } from './DominoTile';
 import { bounds, ghostAt, layLine, type Placed } from './layout';
 import { useSaved } from '../saveLocal';
+import { Button } from '../../components/ui/Button';
 import './domino.css';
 
 const COLORS = ['var(--x)', 'var(--o)', 'var(--gold)', 'var(--accent)'];
@@ -208,7 +209,7 @@ export function DominoTable({ view, name, canPlay: canMove, onMove, clock = 0, y
           ))}
         </div>
         {(view.stockCount > 0 || view.players.length === 2) && (
-          <button
+          <Button
             className={`dm-stock ${mustDraw ? 'ready' : ''}`}
             disabled={!mustDraw}
             onClick={() => onMove({ type: 'draw' })}
@@ -217,7 +218,7 @@ export function DominoTable({ view, name, canPlay: canMove, onMove, clock = 0, y
             {view.stockCount > 0 ? <TileBack horizontal /> : <span className="dm-stock-empty" />}
             <span className="dm-count">{view.stockCount}</span>
             {mustDraw && <b>{t`Pesca`}</b>}
-          </button>
+          </Button>
         )}
         <div className="dm-line">
           {!view.center && !ghosts.length && (
@@ -273,7 +274,7 @@ export function DominoTable({ view, name, canPlay: canMove, onMove, clock = 0, y
             {hand.map((tile) => {
               const ok = playable.some((p) => sameTile(p, tile));
               return (
-                <button
+                <Button
                   key={tileKey(tile)}
                   className={`dm-hand-tile ${ok ? 'playable' : ''} ${picked && sameTile(picked, tile) ? 'picked' : ''} ${canPlay && !ok ? 'dim' : ''} ${drag && sameTile(drag.item, tile) ? 'lifted' : ''}`}
                   disabled={!ok}
@@ -282,7 +283,7 @@ export function DominoTable({ view, name, canPlay: canMove, onMove, clock = 0, y
                   aria-label={tileName(tile)}
                 >
                   <TileSvg tile={tile} />
-                </button>
+                </Button>
               );
             })}
             {hand.length === 0 && <span className="muted">{t`Nessuna tessera`}</span>}
@@ -418,9 +419,9 @@ export function SummaryDialog({
         </tbody>
       </table>
       <p className="hint">{t`Chi vince la mano prende i pallini rimasti agli avversari.`}</p>
-      <button className="btn primary" onClick={onClose}>
+      <Button className="btn primary" onClick={onClose}>
         {done ? t`Chiudi` : t`Continua`}
-      </button>
+      </Button>
     </Window>
   );
 }

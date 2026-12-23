@@ -24,6 +24,7 @@ import { useMarathon } from '../../marathon/context';
 import { SetupButton } from '../../marathon/SetupButton';
 import { DamaTable, type DrawAnswer } from './DamaTable';
 import { damaReplayMs } from './DamaBoard';
+import { Button } from '../../components/ui/Button';
 
 /** How far the computer looks ahead, and how often it plays at random. */
 const DIFFICULTY = {
@@ -62,9 +63,9 @@ export function DamaLocal({ mode }: { mode: LocalMode }) {
             />
           )}
           <GameOptionsForm defs={DAMA_OPTIONS} values={options} onChange={setOptions} />
-          <button className="btn primary" onClick={() => setPlaying(true)}>
+          <Button className="btn primary" onClick={() => setPlaying(true)}>
             {t`Inizia`}
-          </button>
+          </Button>
         </div>
       </div>
     );

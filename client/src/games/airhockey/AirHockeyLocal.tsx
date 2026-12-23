@@ -18,6 +18,7 @@ import { EndScreen } from '../../components/EndScreen';
 import { GameOptionsForm } from '../../components/GameOptionsForm';
 import { tr } from '../../i18n';
 import { AirHockeyTable } from './AirHockeyTable';
+import { Button } from '../../components/ui/Button';
 import './airhockey.css';
 
 const LEVELS: Record<AirHockeyLevel, MessageDescriptor> = {
@@ -44,9 +45,9 @@ export function AirHockeyLocal(_: { mode: LocalMode }) {
             onChange={setLevel}
           />
           <GameOptionsForm defs={AIRHOCKEY_OPTIONS} values={options} onChange={setOptions} />
-          <button className="btn primary" onClick={() => setPlaying(true)}>
+          <Button className="btn primary" onClick={() => setPlaying(true)}>
             {t`Inizia`}
-          </button>
+          </Button>
         </div>
       </div>
     );
@@ -127,9 +128,9 @@ function CpuGame({ options, level, onChange }: { options: GameOptions; level: Ai
           onRematch={rematch}
         />
       )}
-      <button className="btn" onClick={onChange}>
+      <Button className="btn" onClick={onChange}>
         {t`Cambia opzioni`}
-      </button>
+      </Button>
       <p className="hint">{t`Le partite contro il computer non assegnano punti in classifica.`}</p>
     </div>
   );

@@ -1,6 +1,7 @@
 import { t } from '@lingui/core/macro';
 import { useEffect, useRef } from 'react';
 import { sudokuBox, sudokuCol, sudokuRow, sudokuWrong, type SudokuDuelView, type SudokuState } from '@veroplay/shared';
+import { Button } from '../../components/ui/Button';
 
 const DIGITS = [1, 2, 3, 4, 5, 6, 7, 8, 9];
 
@@ -101,9 +102,8 @@ export function SudokuBoard({ grid, selected, onSelect, shake, glow, flash, me }
         if (glow !== null && glow !== undefined && sudokuBox(c) === glow) classes.push('glow');
         const notes = grid.notes[c];
         return (
-          <button
+          <Button
             key={c}
-            type="button"
             className={classes.join(' ')}
             aria-label={cellLabel(grid, c, me)}
             aria-pressed={c === selected}
@@ -122,7 +122,7 @@ export function SudokuBoard({ grid, selected, onSelect, shake, glow, flash, me }
                 ))}
               </span>
             ) : null}
-          </button>
+          </Button>
         );
       })}
     </div>

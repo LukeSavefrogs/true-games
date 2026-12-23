@@ -26,6 +26,7 @@ import { LocalEnd } from '../../components/EndScreen';
 import { GameOptionsForm } from '../../components/GameOptionsForm';
 import { tr } from '../../i18n';
 import { HabaneroTable } from './HabaneroTable';
+import { Button } from '../../components/ui/Button';
 import './habanero.css';
 
 const LEVELS: Record<HabaneroLevel, MessageDescriptor> = {
@@ -56,9 +57,9 @@ export function HabaneroLocal(_: { mode: LocalMode }) {
           <h3>{t`Quanti avversari?`}</h3>
           <div className="row">
             {[1, 2, 3, 4, 5].map((n) => (
-              <button key={n} className="btn" style={{ minWidth: 48 }} onClick={() => setCount(n)}>
+              <Button key={n} className="btn" style={{ minWidth: 48 }} onClick={() => setCount(n)}>
                 {n === 1 ? t`1 contro 1` : n}
-              </button>
+              </Button>
             ))}
           </div>
           <p className="hint">

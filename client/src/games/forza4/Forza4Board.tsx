@@ -2,6 +2,7 @@ import { msg, ph, t } from '@lingui/core/macro';
 import { forza4FreeRow, type Disc, type Forza4State } from '@veroplay/shared';
 import { playSound, reducedMotion, useOnIncrease } from '../../audio';
 import { tr } from '../../i18n';
+import { Button } from '../../components/ui/Button';
 
 /** Italian keys: translate with t() at render. */
 export const DISC_NAMES = [msg`rosa`, msg`giallo`] as const;
@@ -49,7 +50,7 @@ export function Forza4Board({ state, disabled, onPlay, halo }: Props) {
       {Array.from({ length: cols }, (_, c) => {
         const full = forza4FreeRow(board, state, c) < 0;
         return (
-          <button
+          <Button
             key={c}
             className="f4-col"
             disabled={disabled || full}
@@ -72,7 +73,7 @@ export function Forza4Board({ state, disabled, onPlay, halo }: Props) {
                 </span>
               );
             })}
-          </button>
+          </Button>
         );
       })}
     </div>

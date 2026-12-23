@@ -8,6 +8,7 @@ import { tr } from '../../i18n';
 import { SNAKE_MISSIONS, snakeProgress, unlockedSkins, type SnakeGoal, type SnakeStats } from './missions';
 import { SnakeBoard } from './SnakeBoard';
 import { findSnakeSkin, SNAKE_SKINS, type SnakeSkinId } from './skins';
+import { Button } from '../../components/ui/Button';
 
 /*
  * Snake's "Missioni" and "Skin" buttons, each opening its own window: the
@@ -98,12 +99,12 @@ export function SnakeCollection({ stats, skin, onSkin }: Props) {
   return (
     <>
       <div className="snake-collection">
-        <button className="btn" onClick={() => setShown('missions')}>
+        <Button className="btn" onClick={() => setShown('missions')}>
           <Target size={18} /> {t`Missioni`} <small>{`${done}/${SNAKE_MISSIONS.length}`}</small>
-        </button>
-        <button className="btn" onClick={() => setShown('skins')}>
+        </Button>
+        <Button className="btn" onClick={() => setShown('skins')}>
           <Palette size={18} /> {t`Skin`} <small>{`${unlocked.size}/${SNAKE_SKINS.length}`}</small>
-        </button>
+        </Button>
       </div>
 
       {shown === 'missions' && (
@@ -152,7 +153,7 @@ export function SnakeCollection({ stats, skin, onSkin }: Props) {
               const active = s.id === skin;
               return (
                 <li key={s.id}>
-                  <button
+                  <Button
                     className={`snake-skin${active ? ' active' : ''}${open ? '' : ' locked'}`}
                     aria-pressed={active}
                     disabled={!open}
@@ -167,7 +168,7 @@ export function SnakeCollection({ stats, skin, onSkin }: Props) {
                         <Lock size={12} aria-hidden /> {snakeGoalText(mission.goal)}
                       </small>
                     )}
-                  </button>
+                  </Button>
                 </li>
               );
             })}

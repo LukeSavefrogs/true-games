@@ -18,6 +18,7 @@ import { TurnBanner } from '../../components/TurnBanner';
 import { FarkleCombos, formatPoints } from './FarkleCombos';
 import { DieFace, useRolling, useTumble } from '../../components/dice';
 import { Die } from './FarkleDice';
+import { Button } from '../../components/ui/Button';
 import './farkle.css';
 
 export const farkleColor = (seat: number) => `var(--fk-${seat})`;
@@ -211,7 +212,7 @@ export function FarkleTable({ view, name, you, tagYou = false, controls, onMove,
           */}
           <div className="fk-stage">
             <div className={`fk-layer ${toRoll ? '' : 'off'}`} aria-hidden={!toRoll} inert={!toRoll}>
-              <button
+              <Button
                 className={`fk-tray fk-roll dice-roll ${farkled ? 'farkle' : ''} ${canRoll ? 'ready' : farkled ? '' : 'waiting'} ${shown.length ? '' : 'idle'}`}
                 disabled={!canRoll}
                 onClick={() => onMove({ type: 'roll' })}
@@ -225,7 +226,7 @@ export function FarkleTable({ view, name, you, tagYou = false, controls, onMove,
                 {(toRoll && shown.length ? shown : Array<number>(FARKLE_DICE).fill(1)).map((v, i) => (
                   <DieFace key={i} value={v} />
                 ))}
-              </button>
+              </Button>
               <p className={`dice-hint ${canRoll ? '' : 'off'}`} aria-hidden="true">
                 {t`Tocca i dadi per lanciarli`}
               </p>
@@ -267,13 +268,13 @@ export function FarkleTable({ view, name, you, tagYou = false, controls, onMove,
           </div>
           {/* Always in place, side by side: off when it isn't your choice. */}
           <div className="fk-actions">
-            <button className="btn" disabled={!active || !score} onClick={() => keep('roll')}>
+            <Button className="btn" disabled={!active || !score} onClick={() => keep('roll')}>
               {active && hotDice ? <Flame size={18} className="fk-hot" /> : <RotateCcw size={18} />}{' '}
               {!active ? t`Rilancia` : plural(left, { one: 'Rilancia # dado', other: 'Rilancia # dadi' })}
-            </button>
-            <button className="btn primary" disabled={!active || !canBank} onClick={() => keep('bank')}>
+            </Button>
+            <Button className="btn primary" disabled={!active || !canBank} onClick={() => keep('bank')}>
               <PiggyBank size={18} /> {t`Metti in banca`}
-            </button>
+            </Button>
           </div>
         </div>
 

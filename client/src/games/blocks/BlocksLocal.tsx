@@ -29,6 +29,7 @@ import { tr } from '../../i18n';
 import { reportSolo } from '../../net/solo';
 import { SaveScope, useSaved } from '../saveLocal';
 import { BlocksBoard, BlocksPieceView } from './BlocksBoard';
+import { Button } from '../../components/ui/Button';
 import './blocks.css';
 
 type Controls = 'swipe' | 'buttons';
@@ -127,9 +128,9 @@ export function BlocksLocal() {
           )}
           <p className="hint">{t`Comandi`}</p>
           <ControlsSwitch value={controls} onChange={changeControls} />
-          <button className="btn primary" onClick={() => setPlaying(true)}>
+          <Button className="btn primary" onClick={() => setPlaying(true)}>
             {t`Inizia`}
-          </button>
+          </Button>
         </div>
       </div>
     );
@@ -460,12 +461,12 @@ function BlocksGame({ level, record, controls, onFinish, onChange }: GameProps) 
               <div className="blocks-pause">
                 <div className="card stack center">
                   <h3>{t`In pausa`}</h3>
-                  <button className="btn primary with-icon" onClick={resume}>
+                  <Button className="btn primary with-icon" onClick={resume}>
                     <Play size={18} aria-hidden /> {t`Riprendi`}
-                  </button>
-                  <button className="btn" onClick={giveUp}>
+                  </Button>
+                  <Button className="btn" onClick={giveUp}>
                     {t`Nuova partita`}
-                  </button>
+                  </Button>
                 </div>
               </div>
             )}
@@ -508,9 +509,9 @@ function BlocksGame({ level, record, controls, onFinish, onChange }: GameProps) 
           detail={`${plural(state.score, { one: '# punto', other: '# punti' })} · ${plural(state.lines, { one: '# riga', other: '# righe' })}`}
           onRematch={restart}
         >
-          <button className="btn" onClick={onChange}>
+          <Button className="btn" onClick={onChange}>
             {t`Cambia difficoltà`}
-          </button>
+          </Button>
         </EndScreen>
       )}
     </div>
@@ -603,7 +604,7 @@ function PadButton({
   useEffect(() => stop, []);
   const Icon = PAD_ICONS[action];
   return (
-    <button
+    <Button
       className={className || `blocks-key blocks-key-${action}`}
       aria-label={label}
       title={label}
@@ -627,6 +628,6 @@ function PadButton({
       onClick={(e) => e.detail === 0 && onAct(action)}
     >
       <Icon size={className ? 18 : 22} />
-    </button>
+    </Button>
   );
 }

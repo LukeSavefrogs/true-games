@@ -16,6 +16,7 @@ import { getLang } from '../../i18n';
 import { EndScreen } from '../../components/EndScreen';
 import { HangmanTable } from './HangmanTable';
 import { SetupButton } from '../../marathon/SetupButton';
+import { Button } from '../../components/ui/Button';
 
 /** The computer is the one who writes the word. */
 const IDS = ['cpu', 'tu'];
@@ -36,9 +37,9 @@ export function HangmanLocal(_: { mode: LocalMode }) {
           <h2>{t`Allenamento contro il computer`}</h2>
           <p className="hint">{t`Il computer sceglie una parola a caso: indovinala prima di sbagliare 6 lettere.`}</p>
           <GameOptionsForm defs={HANGMAN_CPU_OPTIONS} values={options} onChange={setOptions} />
-          <button className="btn primary" onClick={() => setPlaying(true)}>
+          <Button className="btn primary" onClick={() => setPlaying(true)}>
             {t`Inizia`}
-          </button>
+          </Button>
         </div>
       </div>
     );

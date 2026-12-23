@@ -37,6 +37,7 @@ import { Buildings, money, Pawn, squareName } from './BoardRentBoard';
 import { timesText } from './log';
 import { CheckMark } from '../../components/ui/CheckMark';
 import { SelectField } from '../../components/ui/SelectField';
+import { Button } from '../../components/ui/Button';
 
 interface TableProps {
   view: BoardRentView;
@@ -162,9 +163,9 @@ export function DeedDialog({ view, name, busy, onMove, onClose, at }: TableProps
             const error = busy ? t`Non puoi farlo adesso` : boardRentEstateError(view, view.me, type, at);
             return (
               <div key={type}>
-                <button className="btn small" disabled={error !== null} onClick={() => onMove({ type, at })}>
+                <Button className="btn small" disabled={error !== null} onClick={() => onMove({ type, at })}>
                   {label}
-                </button>
+                </Button>
                 {error !== null && <small>{tr(error)}</small>}
               </div>
             );
@@ -217,11 +218,11 @@ export function EstateDialog({
       <ul className="br-list">
         {owned.map((at) => (
           <li key={at}>
-            <button onClick={() => onOpen(at)}>
+            <Button onClick={() => onOpen(at)}>
               <PropertyRow view={view} at={at}>
                 <b>{money(boardRentDue(view, at))}</b>
               </PropertyRow>
-            </button>
+            </Button>
           </li>
         ))}
       </ul>
@@ -231,14 +232,14 @@ export function EstateDialog({
         </p>
       )}
       {player === view.me && boardRentWorth(view, player) > view.cash[player] && (
-        <button className="btn br-wide br-raise-open" onClick={onRaise}>
+        <Button className="btn br-wide br-raise-open" onClick={onRaise}>
           <HandCoins size={18} /> {t`Vendi e ipoteca`}
-        </button>
+        </Button>
       )}
       {player === view.me && owned.some((at) => view.mortgaged[at]) && (
-        <button className="btn br-wide" onClick={onRedeem}>
+        <Button className="btn br-wide" onClick={onRedeem}>
           <KeyRound size={18} /> {t`Togli ipoteche`}
-        </button>
+        </Button>
       )}
     </Dialog>
   );
@@ -259,12 +260,12 @@ export function RedeemDialog({ view, busy, onMove, onClose }: Omit<TableProps, '
     <Dialog title={t`Togli ipoteche`} className="br-dialog" onClose={onClose}>
       <p className="hint">{t`Scegli le proprietà: paghi tutto insieme, ipoteca più il 10%.`}</p>
       <div className="br-buttons">
-        <button className="btn small" disabled={at.length === mortgaged.length} onClick={() => setPicked(mortgaged)}>
+        <Button className="btn small" disabled={at.length === mortgaged.length} onClick={() => setPicked(mortgaged)}>
           {t`Seleziona tutte`}
-        </button>
-        <button className="btn small" disabled={!at.length} onClick={() => setPicked([])}>
+        </Button>
+        <Button className="btn small" disabled={!at.length} onClick={() => setPicked([])}>
           {t`Deseleziona tutte`}
-        </button>
+        </Button>
       </div>
       <ul className="br-list br-raise">
         {mortgaged.map((i) => (
@@ -286,7 +287,7 @@ export function RedeemDialog({ view, busy, onMove, onClose }: Omit<TableProps, '
           <HandCoins size={18} />{' '}
           {t`Totale ${ph({ total: money(total) })}: hai ${ph({ amount: money(cash) })}, dopo ${ph({ after: money(cash - total) })}`}
         </p>
-        <button
+        <Button
           className="btn primary br-wide"
           disabled={error !== null}
           onClick={() => {
@@ -295,7 +296,7 @@ export function RedeemDialog({ view, busy, onMove, onClose }: Omit<TableProps, '
           }}
         >
           {plural(at.length, { one: 'Togli # ipoteca', other: 'Togli # ipoteche' })}
-        </button>
+        </Button>
         {error !== null && at.length > 0 && <small className="hint">{error}</small>}
       </div>
     </Dialog>
@@ -355,7 +356,7 @@ export function RaiseDialog({ view, busy, onMove, onClose }: Omit<TableProps, 'n
         {t`Scegli le case da vendere e le proprietà da ipotecare: si fa tutto insieme. Per ipotecare un gruppo, prima vendi tutte le sue case.`}
       </p>
       <div className="br-buttons">
-        <button
+        <Button
           className="btn small"
           onClick={() => {
             setCount(Object.fromEntries(all.houses.map((h) => [h.at, h.count])));
@@ -363,8 +364,8 @@ export function RaiseDialog({ view, busy, onMove, onClose }: Omit<TableProps, 'n
           }}
         >
           {t`Seleziona tutto`}
-        </button>
-        <button
+        </Button>
+        <Button
           className="btn small"
           disabled={empty}
           onClick={() => {
@@ -373,7 +374,7 @@ export function RaiseDialog({ view, busy, onMove, onClose }: Omit<TableProps, 'n
           }}
         >
           {t`Deseleziona tutto`}
-        </button>
+        </Button>
       </div>
       <ul className="br-list br-raise">
         {owned.map((at) => {
@@ -404,22 +405,22 @@ export function RaiseDialog({ view, busy, onMove, onClose }: Omit<TableProps, 'n
               </label>
               {sq.kind === 'street' && view.level[at] > 0 && (
                 <span className="br-raise-houses">
-                  <button
+                  <Button
                     className="br-step"
                     disabled={!canSell(at, n + 1)}
                     onClick={() => setCount({ ...count, [at]: n + 1 })}
                     aria-label={t`Vendi su ${ph({ name: square })}`}
                   >
                     −
-                  </button>
-                  <button
+                  </Button>
+                  <Button
                     className="br-step"
                     disabled={!canSell(at, n - 1)}
                     onClick={() => setCount({ ...count, [at]: n - 1 })}
                     aria-label={t`Tieni la casa su ${ph({ name: square })}`}
                   >
                     +
-                  </button>
+                  </Button>
                 </span>
               )}
             </li>
@@ -438,7 +439,7 @@ export function RaiseDialog({ view, busy, onMove, onClose }: Omit<TableProps, 'n
               : t`Ti servono ${ph({ goal: money(goal) })}: bastano.`}
           </p>
         )}
-        <button
+        <Button
           className="btn primary br-wide"
           disabled={error !== null}
           onClick={() => {
@@ -447,7 +448,7 @@ export function RaiseDialog({ view, busy, onMove, onClose }: Omit<TableProps, 'n
           }}
         >
           {amount ? t`Conferma (+${ph({ amount: money(amount) })})` : t`Conferma`}
-        </button>
+        </Button>
         <p className="hint br-reason">{error === null || empty ? '' : tr(error)}</p>
       </div>
     </Dialog>
@@ -508,22 +509,22 @@ export function BuildDialog({ view, busy, onMove, onClose }: TableProps) {
               {group.map((at) => (
                 <li key={at}>
                   <PropertyRow view={view} at={at} />
-                  <button
+                  <Button
                     className="br-step"
                     disabled={!can('sell', at)}
                     onClick={() => onMove({ type: 'sell', at })}
                     aria-label={t`Vendi su ${ph({ name: squareName(at) })}`}
                   >
                     −
-                  </button>
-                  <button
+                  </Button>
+                  <Button
                     className="br-step"
                     disabled={!can('build', at)}
                     onClick={() => onMove({ type: 'build', at })}
                     aria-label={t`Costruisci su ${ph({ name: squareName(at) })}`}
                   >
                     +
-                  </button>
+                  </Button>
                 </li>
               ))}
             </ul>
@@ -644,7 +645,7 @@ export function TradeDialog({ view, name, busy, onMove, onClose, counter }: Tabl
         <GoodsForm view={view} player={me} title={t`Dai`} value={give} onChange={setGive} />
         <GoodsForm view={view} player={to} title={t`Ricevi`} value={get} onChange={setGet} />
       </div>
-      <button
+      <Button
         className="btn primary br-wide"
         disabled={error !== null}
         onClick={() => {
@@ -653,7 +654,7 @@ export function TradeDialog({ view, name, busy, onMove, onClose, counter }: Tabl
         }}
       >
         <ArrowLeftRight size={18} /> {counter ? t({ message: 'Rilancia', context: 'trade' }) : t`Proponi`}
-      </button>
+      </Button>
       <p className="hint br-reason">{error === null ? '' : tr(error)}</p>
     </Dialog>
   );
@@ -706,9 +707,9 @@ export function DealtDialog({ view, name, onClose }: Pick<TableProps, 'view' | '
           </ul>
         </section>
       ))}
-      <button className="btn primary br-wide" onClick={onClose}>
+      <Button className="btn primary br-wide" onClick={onClose}>
         {t`Si gioca!`}
-      </button>
+      </Button>
     </Dialog>
   );
 }

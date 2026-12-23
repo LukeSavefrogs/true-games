@@ -24,6 +24,7 @@ import { SuspendedGuard } from '../../components/SuspendedGuard';
 import { dialogOpen } from '../../components/dialogOpen';
 import { addStats, readSaved, readStats, SAVED_KEY, store, type Saved } from './saved';
 import { SolitaireTable } from './SolitaireTable';
+import { Button } from '../../components/ui/Button';
 
 const DRAW_NAMES: Record<SolDraw, MessageDescriptor> = {
   1: msg`1 carta`,
@@ -64,9 +65,9 @@ export function SolitaireSolo() {
       <div className="card stack center sol-setup">
         <h2>{t`Partita in singolo`}</h2>
         {saved && (
-          <button className="btn" onClick={() => setGame(saved)}>
+          <Button className="btn" onClick={() => setGame(saved)}>
             <Play size={18} /> {t`Continua la partita`} · {tr(DRAW_NAMES[saved.board.draw])}
-          </button>
+          </Button>
         )}
         {saved && <p className="hint">{t`Se giochi a un altro gioco, la partita in sospeso finisce come persa.`}</p>}
         <p className="hint">{t`Pescata dal mazzo`}</p>
@@ -92,9 +93,9 @@ export function SolitaireSolo() {
             )}
           </p>
         )}
-        <button className="btn primary" onClick={() => setGame('new')}>
+        <Button className="btn primary" onClick={() => setGame('new')}>
           {saved ? t`Nuova partita` : t`Inizia`}
-        </button>
+        </Button>
         <p className="hint">{t`Nessun limite di tempo. Le partite in singolo non danno punti in classifica e contano solo per le missioni in singolo.`}</p>
       </div>
     </div>
@@ -224,9 +225,9 @@ function SolitaireSoloGame({ draw, resume, onChange }: GameProps) {
         onMove={play}
         tick={state}
         actions={
-          <button className="btn" onClick={() => setConfirmGiveUp(true)}>
+          <Button className="btn" onClick={() => setConfirmGiveUp(true)}>
             <Flag size={18} /> {t`Abbandona`}
-          </button>
+          </Button>
         }
       />
       {error && !over && <p className="error">{tr(error)}</p>}
@@ -240,14 +241,14 @@ function SolitaireSoloGame({ draw, resume, onChange }: GameProps) {
               : plural(cards, { one: '# carta sulle scale', other: '# carte sulle scale' })
           }
           rematch={
-            <button className="btn primary" onClick={restart}>
+            <Button className="btn primary" onClick={restart}>
               <RotateCcw size={18} /> {t`Nuova partita`}
-            </button>
+            </Button>
           }
         >
-          <button className="btn" onClick={onChange}>
+          <Button className="btn" onClick={onChange}>
             {t`Cambia pescata`}
-          </button>
+          </Button>
         </EndScreen>
       )}
       <p className="hint">{t`1 giocatore · Punti solo con le missioni`}</p>
