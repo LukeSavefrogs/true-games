@@ -369,7 +369,7 @@ h2,
   }
 }
 /* Very narrow phones: the logo without the name. */
-@media (max-width: 400px) {
+@media (max-width: 340px) {
   .brand-name {
     display: none;
   }
