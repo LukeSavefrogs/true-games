@@ -1,7 +1,9 @@
+import { Form } from '@base-ui/react/form';
 import { t } from '@lingui/core/macro';
 import { useState, type FormEvent } from 'react';
 
 import { getName, saveName } from '../net/storage';
+import { TextField } from './ui/TextField';
 
 export function NameForm({ onDone, cta }: { onDone: (name: string) => void; cta?: string }) {
   const [name, setName] = useState(getName());
@@ -12,12 +14,11 @@ export function NameForm({ onDone, cta }: { onDone: (name: string) => void; cta?
     onDone(name.trim());
   }
   return (
-    <form className="card stack" onSubmit={submit}>
-      <label htmlFor="name">{t`Come ti chiami?`}</label>
-      <input id="name" value={name} maxLength={20} autoFocus onChange={(e) => setName(e.target.value)} />
+    <Form className="card stack" onSubmit={submit}>
+      <TextField label={t`Come ti chiami?`} value={name} maxLength={20} autoFocus onValueChange={setName} />
       <button className="btn primary" disabled={!name.trim()}>
         {cta ?? t`Continua`}
       </button>
-    </form>
+    </Form>
   );
 }

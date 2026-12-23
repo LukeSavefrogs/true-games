@@ -13,6 +13,7 @@ import { tError } from '../i18n';
 import { useAccount } from '../net/account';
 import { answerFriend, askFriend, removeFriend, searchUsers, useFriends } from '../net/friends';
 import { profilePath } from '../net/profile';
+import { TextField } from '../components/ui/TextField';
 
 /** A player in a list: avatar, name, and actions on the right. */
 function Person({ user, children, extra }: { user: UserCard; children?: ReactNode; extra?: ReactNode }) {
@@ -108,17 +109,19 @@ export function FriendsPage() {
       <PushBanner />
 
       <section className="card stack">
-        <label htmlFor="friend-search" className="with-icon">
-          <Search size={18} /> {t`Cerca un giocatore per nickname`}
-        </label>
-        <input
-          id="friend-search"
+        <TextField
+          label={
+            <>
+              <Search size={18} /> {t`Cerca un giocatore per nickname`}
+            </>
+          }
+          labelClassName="with-icon"
           type="search"
           autoComplete="off"
           maxLength={20}
           placeholder={t`Nickname`}
           value={query}
-          onChange={(e) => setQuery(e.target.value)}
+          onValueChange={setQuery}
         />
         {hits && hits.length === 0 && <p className="muted">{t`Nessun giocatore trovato.`}</p>}
         {hits && hits.length > 0 && (

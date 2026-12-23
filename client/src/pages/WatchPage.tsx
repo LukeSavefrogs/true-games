@@ -1,3 +1,4 @@
+import { Form } from '@base-ui/react/form';
 import { t, plural, ph } from '@lingui/core/macro';
 import { hasWinner } from '@veroplay/shared';
 import { ArrowLeft, Crown, Eye, Maximize, Minimize, PartyPopper } from 'lucide-react';
@@ -14,6 +15,7 @@ import { socket } from '../net/socket';
 import { MatchBanner, TournamentBoard } from '../tournament/TournamentRoom';
 import type { ShownReactions } from '../net/useReactions';
 import { useSpectate } from '../net/useSpectate';
+import { CodeField } from '../components/ui/CodeField';
 import './watch.css';
 
 /** How long the result of a tournament match stays before going back to the bracket. */
@@ -205,16 +207,10 @@ function CodeForm() {
     if (code.trim().length === 4) navigate(`/watch/${code.trim().toUpperCase()}`);
   }
   return (
-    <form className="row" onSubmit={submit}>
-      <input
-        className="code-input"
-        placeholder={t`CODICE`}
-        maxLength={4}
-        value={code}
-        onChange={(e) => setCode(e.target.value.toUpperCase())}
-      />
+    <Form className="row" onSubmit={submit}>
+      <CodeField value={code} onChange={setCode} />
       <button className="btn primary" disabled={code.trim().length < 4}>{t`Guarda`}</button>
-    </form>
+    </Form>
   );
 }
 

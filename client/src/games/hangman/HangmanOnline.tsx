@@ -1,3 +1,5 @@
+import { Field } from '@base-ui/react/field';
+import { Form } from '@base-ui/react/form';
 import { ph, t } from '@lingui/core/macro';
 import { Trans } from '@lingui/react/macro';
 import { HANGMAN_HINT_MAX, HANGMAN_WORD_MAX, hangmanCheckWord, type HangmanView } from '@veroplay/shared';
@@ -9,6 +11,7 @@ import { HangmanDrawing } from './HangmanDrawing';
 import { Seats } from '../../components/Seats';
 import { TimerChip, useCountdown } from '../../components/TimerChip';
 import { HangmanProgress, HangmanTable } from './HangmanTable';
+import { TextField } from '../../components/ui/TextField';
 import './hangman.css';
 
 export function HangmanOnline({ room, me, sendMove }: OnlineGameProps) {
@@ -147,7 +150,7 @@ function WordForm({ view, seconds, onSend }: FormProps) {
   }
 
   return (
-    <form className="card stack hm-word-form" onSubmit={submit}>
+    <Form className="card stack hm-word-form" onSubmit={submit}>
       <div className="row hm-form-head">
         <h2>{t`Scegli la parola segreta`}</h2>
         <TimerChip seconds={seconds} label={t`Tempo per scegliere`} />
@@ -156,34 +159,36 @@ function WordForm({ view, seconds, onSend }: FormProps) {
         {t`L'avversario dovrà indovinarla prima di sbagliare 6 lettere.`}
         {seconds !== null && ` ${t`Se il tempo finisce, la sceglie il sistema.`}`}
       </p>
-      <label htmlFor="hm-word">{t`Parola o frase`}</label>
-      <div className="password-input">
-        <input
-          id="hm-word"
-          className={show ? undefined : 'masked'}
-          value={word}
-          maxLength={HANGMAN_WORD_MAX}
-          autoComplete="off"
-          autoCorrect="off"
-          data-1p-ignore
-          data-lpignore="true"
-          data-bwignore
-          data-form-type="other"
-          autoCapitalize="characters"
-          spellCheck={false}
-          onChange={(e) => setWord(e.target.value)}
-        />
-        <button type="button" onClick={() => setShow(!show)} aria-label={show ? t`Nascondi` : t`Mostra`}>
-          {show ? <EyeOff size={18} /> : <Eye size={18} />}
-        </button>
-      </div>
-      {check && !check.ok && <p className="error">{tr(check.error)}</p>}
-      <label htmlFor="hm-hint">{t`Indizio (facoltativo)`}</label>
-      <input
-        id="hm-hint"
+      <TextField
+        label={t`Parola o frase`}
+        error={check && !check.ok ? tr(check.error) : null}
+        control={
+          <div className="password-input">
+            <Field.Control
+              className={show ? undefined : 'masked'}
+              value={word}
+              maxLength={HANGMAN_WORD_MAX}
+              autoComplete="off"
+              autoCorrect="off"
+              data-1p-ignore
+              data-lpignore="true"
+              data-bwignore
+              data-form-type="other"
+              autoCapitalize="characters"
+              spellCheck={false}
+              onValueChange={setWord}
+            />
+            <button type="button" onClick={() => setShow(!show)} aria-label={show ? t`Nascondi` : t`Mostra`}>
+              {show ? <EyeOff size={18} /> : <Eye size={18} />}
+            </button>
+          </div>
+        }
+      />
+      <TextField
+        label={t`Indizio (facoltativo)`}
         value={hint}
         maxLength={HANGMAN_HINT_MAX}
-        onChange={(e) => setHint(e.target.value)}
+        onValueChange={setHint}
         placeholder={t`Es. un animale`}
       />
       <button className="btn primary" disabled={!check?.ok}>
@@ -192,6 +197,6 @@ function WordForm({ view, seconds, onSend }: FormProps) {
       <button type="button" className="btn" onClick={() => onSend({ random: true })}>
         <Dices size={18} /> {t`Parola a caso`}
       </button>
-    </form>
+    </Form>
   );
 }

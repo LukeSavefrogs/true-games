@@ -1,3 +1,4 @@
+import { Form } from '@base-ui/react/form';
 import type { MessageDescriptor } from '@lingui/core';
 import { Trans } from '@lingui/react/macro';
 import { t, ph, msg } from '@lingui/core/macro';
@@ -17,6 +18,8 @@ import { leaveIdleRoom } from '../net/activeGame';
 import { request } from '../net/socket';
 import { getName, saveName } from '../net/storage';
 import { useSuspendedConfirm } from '../components/SuspendedGuard';
+import { CodeField } from '../components/ui/CodeField';
+import { TextField } from '../components/ui/TextField';
 
 const MODES: Record<string, { label: MessageDescriptor; icon: LucideIcon }> = {
   local: { label: msg`Sullo stesso dispositivo`, icon: Users },
@@ -154,8 +157,7 @@ export function GamePage() {
               </p>
             ) : (
               <>
-                <label htmlFor="name">{t`Il tuo nome`}</label>
-                <input id="name" value={guestName} maxLength={20} onChange={(e) => setName(e.target.value)} />
+                <TextField label={t`Il tuo nome`} value={guestName} maxLength={20} onValueChange={setName} />
               </>
             )}
             <button
@@ -165,14 +167,8 @@ export function GamePage() {
             >
               {t`Crea una stanza`}
             </button>
-            <form className="row" onSubmit={join}>
-              <input
-                placeholder={t`CODICE`}
-                value={code}
-                maxLength={4}
-                className="code-input"
-                onChange={(e) => setCode(e.target.value.toUpperCase())}
-              />
+            <Form className="row" onSubmit={join}>
+              <CodeField value={code} onChange={setCode} />
               <button className="btn" disabled={!name.trim() || code.trim().length < 4}>
                 {t`Entra`}
               </button>
@@ -185,7 +181,7 @@ export function GamePage() {
               >
                 <Tv size={18} /> {t`Guarda`}
               </button>
-            </form>
+            </Form>
             {error && <p className="error">{error}</p>}
           </section>
         )}

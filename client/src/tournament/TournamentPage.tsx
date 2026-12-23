@@ -1,3 +1,4 @@
+import { Form } from '@base-ui/react/form';
 import { Trans } from '@lingui/react/macro';
 import { ph, t } from '@lingui/core/macro';
 import { TOURNAMENT_BONUS, TOURNAMENT_SIZES, type TournamentSize } from '@veroplay/shared';
@@ -12,6 +13,8 @@ import { leaveIdleRoom } from '../net/activeGame';
 import { request } from '../net/socket';
 import { getName, saveName } from '../net/storage';
 import { GamePicker } from './TournamentParts';
+import { CodeField } from '../components/ui/CodeField';
+import { TextField } from '../components/ui/TextField';
 
 /** Tournament setup: the game and how many players; the rules are chosen in the room. */
 export function TournamentPage() {
@@ -94,8 +97,7 @@ export function TournamentPage() {
               </p>
             ) : (
               <>
-                <label htmlFor="name">{t`Il tuo nome`}</label>
-                <input id="name" value={guestName} maxLength={20} onChange={(e) => setName(e.target.value)} />
+                <TextField label={t`Il tuo nome`} value={guestName} maxLength={20} onValueChange={setName} />
               </>
             )}
             <button
@@ -106,18 +108,12 @@ export function TournamentPage() {
               {t`Crea una stanza`}
             </button>
             {!gameId && <p className="hint">{t`Prima scegli il gioco.`}</p>}
-            <form className="row" onSubmit={join}>
-              <input
-                placeholder={t`CODICE`}
-                value={code}
-                maxLength={4}
-                className="code-input"
-                onChange={(e) => setCode(e.target.value.toUpperCase())}
-              />
+            <Form className="row" onSubmit={join}>
+              <CodeField value={code} onChange={setCode} />
               <button className="btn" disabled={!name.trim() || code.trim().length < 4}>
                 {t`Entra`}
               </button>
-            </form>
+            </Form>
             {error && <p className="error">{error}</p>}
           </section>
         </div>

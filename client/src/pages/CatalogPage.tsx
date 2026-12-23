@@ -1,3 +1,4 @@
+import { Input } from '@base-ui/react/input';
 import type { MessageDescriptor } from '@lingui/core';
 import { t, ph, msg } from '@lingui/core/macro';
 
@@ -174,14 +175,14 @@ function Catalog({ section }: { section: SectionId }) {
       >
         <label className="catalog-search">
           <Search size={18} aria-hidden />
-          <input
+          <Input
             type="search"
             autoComplete="off"
             enterKeyHint="search"
             aria-label={t`Cerca un gioco`}
             placeholder={t`Cerca un gioco`}
             value={query}
-            onChange={(e) => changeQuery(e.target.value)}
+            onValueChange={changeQuery}
           />
         </label>
       </FilterMenu>

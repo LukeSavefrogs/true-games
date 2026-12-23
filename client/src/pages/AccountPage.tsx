@@ -1,3 +1,4 @@
+import { Form } from '@base-ui/react/form';
 import { t, plural, ph } from '@lingui/core/macro';
 import { levelFor, type Account, type MissionStatus, type MsgParams, type PlayerStats } from '@veroplay/shared';
 import { LogOut, MailCheck, MailWarning, Pencil, UserRound } from 'lucide-react';
@@ -24,6 +25,7 @@ import {
   useAccount,
 } from '../net/account';
 import { request, socket } from '../net/socket';
+import { TextField } from '../components/ui/TextField';
 
 type Tab = 'login' | 'register' | 'forgot';
 
@@ -173,17 +175,17 @@ function RenameDialog({ current, onClose }: { current: string; onClose: () => vo
 
   return (
     <Window label={t`Cambia nome utente`} initialFocus={field} onClose={onClose}>
-      <form className="stack" onSubmit={submit}>
+      <Form className="stack" onSubmit={submit}>
         <h2>{t`Cambia nome utente`}</h2>
-        <label htmlFor="rename">{t`Nuovo nome utente`}</label>
-        <input
+        <TextField
+          label={t`Nuovo nome utente`}
           id="rename"
           autoComplete="username"
           autoCapitalize="none"
           maxLength={20}
           ref={field}
           value={username}
-          onChange={(e) => setUsername(e.target.value)}
+          onValueChange={setUsername}
         />
         {error && <p className="error">{error}</p>}
         <div className="row">
@@ -194,7 +196,7 @@ function RenameDialog({ current, onClose }: { current: string; onClose: () => vo
             {t`Salva`}
           </button>
         </div>
-      </form>
+      </Form>
     </Window>
   );
 }
@@ -234,21 +236,20 @@ function LoginForm({ onForgot }: { onForgot: () => void }) {
   }, []);
 
   return (
-    <form className="card stack" onSubmit={submit}>
-      <label htmlFor="login">{t`Nome utente o email`}</label>
-      <input
+    <Form className="card stack" onSubmit={submit}>
+      <TextField
+        label={t`Nome utente o email`}
         id="login"
         autoComplete="username"
         autoCapitalize="none"
         value={name}
-        onChange={(e) => setName(e.target.value)}
+        onValueChange={setName}
       />
-      <label htmlFor="password">{t`Password`}</label>
-      <PasswordInput
-        id="password"
-        autoComplete="current-password"
-        value={password}
-        onChange={(e) => setPassword(e.target.value)}
+      <TextField
+        label={t`Password`}
+        control={
+          <PasswordInput id="password" autoComplete="current-password" value={password} onValueChange={setPassword} />
+        }
       />
       <button type="button" className="link-btn" onClick={onForgot}>
         {t`Password dimenticata?`}
@@ -267,7 +268,7 @@ function LoginForm({ onForgot }: { onForgot: () => void }) {
       ) : (
         <p className="muted">{t`I punti fatti come ospite su questo dispositivo restano all'ospite.`}</p>
       )}
-    </form>
+    </Form>
   );
 }
 
@@ -277,31 +278,29 @@ function RegisterForm() {
   const [password, setPassword] = useState('');
   const { busy, error, submit } = useSubmit(() => register(username, email, password));
   return (
-    <form className="card stack" onSubmit={submit}>
-      <label htmlFor="username">{t`Nome utente`}</label>
-      <input
+    <Form className="card stack" onSubmit={submit}>
+      <TextField
+        label={t`Nome utente`}
         id="username"
         autoComplete="username"
         autoCapitalize="none"
         maxLength={20}
         value={username}
-        onChange={(e) => setUsername(e.target.value)}
+        onValueChange={setUsername}
       />
-      <label htmlFor="email">{t`Email`}</label>
-      <input id="email" type="email" autoComplete="email" value={email} onChange={(e) => setEmail(e.target.value)} />
-      <label htmlFor="new-password">{t`Password (almeno 8 caratteri)`}</label>
-      <PasswordInput
-        id="new-password"
-        autoComplete="new-password"
-        value={password}
-        onChange={(e) => setPassword(e.target.value)}
+      <TextField label={t`Email`} id="email" type="email" autoComplete="email" value={email} onValueChange={setEmail} />
+      <TextField
+        label={t`Password (almeno 8 caratteri)`}
+        control={
+          <PasswordInput id="new-password" autoComplete="new-password" value={password} onValueChange={setPassword} />
+        }
       />
       {error && <p className="error">{error}</p>}
       <button className="btn primary" disabled={busy || !username.trim() || !email.trim() || password.length < 8}>
         {t`Crea account`}
       </button>
       <p className="muted">{t`I punti già fatti su questo dispositivo passano al tuo account.`}</p>
-    </form>
+    </Form>
   );
 }
 
@@ -337,17 +336,17 @@ function ForgotForm({ onBack }: { onBack: () => void }) {
   }
 
   return (
-    <form className="card stack" onSubmit={submit}>
+    <Form className="card stack" onSubmit={submit}>
       <h2>{t`Password dimenticata`}</h2>
       <p className="muted">{t`Scrivi il tuo nome utente o l'email dell'account: ti mandiamo un link per scegliere una nuova password.`}</p>
-      <label htmlFor="forgot-login">{t`Nome utente o email`}</label>
-      <input
+      <TextField
+        label={t`Nome utente o email`}
         id="forgot-login"
         autoComplete="username"
         autoCapitalize="none"
         autoFocus
         value={name}
-        onChange={(e) => setName(e.target.value)}
+        onValueChange={setName}
       />
       {error && <p className="error">{error}</p>}
       <div className="row">
@@ -358,7 +357,7 @@ function ForgotForm({ onBack }: { onBack: () => void }) {
           {t`Invia il link`}
         </button>
       </div>
-    </form>
+    </Form>
   );
 }
 

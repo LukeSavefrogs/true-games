@@ -1,3 +1,4 @@
+import { Form } from '@base-ui/react/form';
 import { Trans } from '@lingui/react/macro';
 import { t, plural, ph } from '@lingui/core/macro';
 import { getGame, hasWinner } from '@veroplay/shared';
@@ -38,6 +39,7 @@ import {
   TournamentBoard,
   TournamentLobby,
 } from '../tournament/TournamentRoom';
+import { CodeField } from '../components/ui/CodeField';
 import Door from '~icons/noto/door';
 
 export function RoomPage() {
@@ -458,16 +460,10 @@ function OtherCode() {
     if (code.trim().length >= 4) navigate(`/room/${code.trim().toUpperCase()}`);
   };
   return (
-    <form className="row" onSubmit={join}>
-      <input
-        className="code-input"
-        value={code}
-        onChange={(e) => setCode(e.target.value.toUpperCase())}
-        placeholder={t`CODICE`}
-        maxLength={4}
-      />
+    <Form className="row" onSubmit={join}>
+      <CodeField value={code} onChange={setCode} />
       <button className="btn" disabled={code.trim().length < 4}>{t`Entra`}</button>
-    </form>
+    </Form>
   );
 }
 
