@@ -3297,7 +3297,21 @@ main:has(.reactions):not(:has(.game-bar)) {
 }
 .share-link {
   width: 100%;
-  margin-bottom: 0.8rem;
+}
+/* "or" between two ways to do the same thing, with a line on each side. */
+.or {
+  display: flex;
+  align-items: center;
+  gap: 0.8rem;
+  margin: 0.8rem 0;
+  color: var(--muted);
+  font-size: 0.85rem;
+}
+.or::before,
+.or::after {
+  content: "";
+  flex: 1;
+  border-top: 1px solid var(--line);
 }
 /* Inviting friends: the buttons go below the name where they don't fit beside it. */
 .room-invites .person {

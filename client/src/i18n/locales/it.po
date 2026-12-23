@@ -4076,6 +4076,10 @@ msgid "Condividi tramite link"
 msgstr "Condividi tramite link"
 
 #: src/components/RoomInvites.tsx
+msgid "oppure"
+msgstr "oppure"
+
+#: src/components/RoomInvites.tsx
 msgid "Nelle partite a coppie, «In squadra» mette l'amico nella tua squadra."
 msgstr "Nelle partite a coppie, «In squadra» mette l'amico nella tua squadra."
 

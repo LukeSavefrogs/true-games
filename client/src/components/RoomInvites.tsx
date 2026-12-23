@@ -63,6 +63,7 @@ export function RoomInvites({ room }: { room: RoomView }) {
           <Button className="btn share-link" onClick={share}>
             {copied ? <Check size={18} /> : <Share2 size={18} />} {copied ? t`Link copiato` : t`Condividi tramite link`}
           </Button>
+          <p className="or">{t`oppure`}</p>
           {teams && <p className="hint">{t`Nelle partite a coppie, «In squadra» mette l'amico nella tua squadra.`}</p>}
           {friends.length === 0 ? (
             <p className="muted">
