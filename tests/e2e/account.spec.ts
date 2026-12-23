@@ -159,6 +159,13 @@ test('an offline friend is invited with the link to the room', async ({ page, br
   await expect(row.getByText('Online')).toBeVisible();
   const invite = row.getByRole('button', { name: `Invita ${marta}` });
   await expect(invite).toBeEnabled();
+  const search = page.getByRole('searchbox', { name: 'Cerca un amico' });
+  await search.fill('nessuno');
+  await expect(row).toHaveCount(0);
+  await expect(page.getByRole('listitem').getByText('Nessun amico trovato.')).toBeVisible();
+  await search.fill(marta.slice(1).toUpperCase()); // part of the name, in capitals
+  await expect(row).toBeVisible();
+  await search.fill('');
   await context.close();
   await expect(row.getByText('Offline')).toBeVisible({ timeout: 30_000 });
   await expect(invite).toBeDisabled(); // no notifications: only the link reaches them

@@ -2,7 +2,7 @@ import { Popover } from '@base-ui/react/popover';
 import { t, ph } from '@lingui/core/macro';
 import { REINVITE_MS, type RoomView } from '@veroplay/shared';
 import { Bell, Check, Send, Share2, UserPlus, Users } from 'lucide-react';
-import { useEffect, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { Link } from 'react-router';
 import { inviteFriend, useFriends } from '../net/friends';
 import { shareRoom } from '../net/share';
@@ -11,6 +11,7 @@ import { hasTeams } from './ChallengeDialog';
 import { Dialog } from './Dialog';
 import { byPresence, invitable, PresenceTag } from './PresenceTag';
 import { Button } from './ui/Button';
+import { SearchField } from './ui/SearchField';
 
 /** "Invita amici" in a room's lobby: friends get an invite to this room, everyone else the link to it, sent with another app. */
 export function RoomInvites({ room }: { room: RoomView }) {
@@ -20,6 +21,10 @@ export function RoomInvites({ room }: { room: RoomView }) {
   const [sent, setSent] = useState<Record<string, { team: boolean; at: number }>>({});
   /** The link was just copied, where the device can't share it. */
   const [copied, setCopied] = useState(false);
+  const [query, setQuery] = useState('');
+  const list = useRef<HTMLUListElement>(null);
+  /** Height of the whole list, kept while searching so the window doesn't move under the typing. */
+  const [height, setHeight] = useState(0);
   const [error, setError] = useState<string | null>(null);
   const [now, setNow] = useState(Date.now);
   // Invites sent to a previous room don't count.
@@ -35,6 +40,8 @@ export function RoomInvites({ room }: { room: RoomView }) {
   if (!view) return null;
   const inRoom = new Set(room.players.map((p) => p.id));
   const friends = view.friends.filter((f) => !inRoom.has(f.id)).sort(byPresence);
+  const search = query.trim().toLowerCase();
+  const found = friends.filter((f) => f.name.toLowerCase().includes(search));
   const teams = !room.tournament && hasTeams(room.gameId, room.options);
 
   async function invite(id: string, team: boolean) {
@@ -45,6 +52,16 @@ export function RoomInvites({ room }: { room: RoomView }) {
       setSent((s) => ({ ...s, [id]: { team, at } }));
       setNow(at);
     }
+  }
+
+  function changeQuery(value: string) {
+    if (!search) setHeight(list.current?.offsetHeight ?? 0);
+    setQuery(value);
+  }
+
+  function close() {
+    setOpen(false);
+    setQuery('');
   }
 
   async function share() {
@@ -59,7 +76,7 @@ export function RoomInvites({ room }: { room: RoomView }) {
         <UserPlus size={18} /> {t`Invita amici`}
       </Button>
       {open && (
-        <Dialog title={t`Invita amici`} onClose={() => setOpen(false)}>
+        <Dialog title={t`Invita amici`} onClose={close}>
           <Button className="btn share-link" onClick={share}>
             {copied ? <Check size={18} /> : <Share2 size={18} />} {copied ? t`Link copiato` : t`Condividi tramite link`}
           </Button>
@@ -70,69 +87,73 @@ export function RoomInvites({ room }: { room: RoomView }) {
               {t`Nessun amico da invitare.`} <Link to="/friends">{t`Aggiungi amici`}</Link>
             </p>
           ) : (
-            <ul className="people room-invites">
-              {friends.map((f) => {
-                const last = sent[f.id];
-                const just = last && now - last.at < REINVITE_MS;
-                const disabled = !invitable(f) || !!just;
-                const done = (
-                  <>
-                    <Check size={16} /> {t`Invitato`}
-                  </>
-                );
-                return (
-                  <li key={f.id} className="person">
-                    <Avatar id={f.avatar} name={f.name} size={32} />
-                    <span className="person-main">
-                      <b>{f.name}</b>
-                      <span className="person-status">
-                        <PresenceTag status={f.status} />
-                        {f.status === 'offline' && f.notifiable && <NotifiableTag />}
+            <>
+              <SearchField label={t`Cerca un amico`} value={query} onValueChange={changeQuery} />
+              <ul ref={list} className="people room-invites" style={{ minHeight: search ? height : undefined }}>
+                {found.length === 0 && <li className="muted">{t`Nessun amico trovato.`}</li>}
+                {found.map((f) => {
+                  const last = sent[f.id];
+                  const just = last && now - last.at < REINVITE_MS;
+                  const disabled = !invitable(f) || !!just;
+                  const done = (
+                    <>
+                      <Check size={16} /> {t`Invitato`}
+                    </>
+                  );
+                  return (
+                    <li key={f.id} className="person">
+                      <Avatar id={f.avatar} name={f.name} size={32} />
+                      <span className="person-main">
+                        <b>{f.name}</b>
+                        <span className="person-status">
+                          <PresenceTag status={f.status} />
+                          {f.status === 'offline' && f.notifiable && <NotifiableTag />}
+                        </span>
                       </span>
-                    </span>
-                    <span className="person-actions">
-                      <Button
-                        className="btn small primary"
-                        disabled={disabled}
-                        focusableWhenDisabled
-                        aria-label={
-                          last ? t`Invita di nuovo ${ph({ name: f.name })}` : t`Invita ${ph({ name: f.name })}`
-                        }
-                        onClick={() => invite(f.id, false)}
-                      >
-                        {just && !last.team ? (
-                          done
-                        ) : (
-                          <>
-                            <Send size={16} /> {last ? t`Invita di nuovo` : t`Invita`}
-                          </>
-                        )}
-                      </Button>
-                      {teams && (
+                      <span className="person-actions">
                         <Button
-                          className="btn small"
+                          className="btn small primary"
                           disabled={disabled}
                           focusableWhenDisabled
-                          onClick={() => invite(f.id, true)}
+                          aria-label={
+                            last ? t`Invita di nuovo ${ph({ name: f.name })}` : t`Invita ${ph({ name: f.name })}`
+                          }
+                          onClick={() => invite(f.id, false)}
                         >
-                          {just && last.team ? (
+                          {just && !last.team ? (
                             done
                           ) : (
                             <>
-                              <Users size={16} /> {t`In squadra`}
+                              <Send size={16} /> {last ? t`Invita di nuovo` : t`Invita`}
                             </>
                           )}
                         </Button>
-                      )}
-                    </span>
-                  </li>
-                );
-              })}
-            </ul>
+                        {teams && (
+                          <Button
+                            className="btn small"
+                            disabled={disabled}
+                            focusableWhenDisabled
+                            onClick={() => invite(f.id, true)}
+                          >
+                            {just && last.team ? (
+                              done
+                            ) : (
+                              <>
+                                <Users size={16} /> {t`In squadra`}
+                              </>
+                            )}
+                          </Button>
+                        )}
+                      </span>
+                    </li>
+                  );
+                })}
+              </ul>
+            </>
           )}
           {/* Always there, so screen readers announce the text when it appears. */}
           <span className="sr-only" role="status">
-            {copied && t`Link copiato`}
+            {copied ? t`Link copiato` : friends.length > 0 && found.length === 0 && t`Nessun amico trovato.`}
           </span>
           {error && <p className="error">{error}</p>}
         </Dialog>

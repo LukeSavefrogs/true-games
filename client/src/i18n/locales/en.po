@@ -4095,6 +4095,14 @@ msgid "Nessun amico da invitare."
 msgstr "No friends to invite."
 
 #: src/components/RoomInvites.tsx
+msgid "Cerca un amico"
+msgstr "Search for a friend"
+
+#: src/components/RoomInvites.tsx
+msgid "Nessun amico trovato."
+msgstr "No friends found."
+
+#: src/components/RoomInvites.tsx
 msgid "Invitato"
 msgstr "Invited"
 
