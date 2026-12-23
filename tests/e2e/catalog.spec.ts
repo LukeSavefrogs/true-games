@@ -1,9 +1,8 @@
 import { expect, test } from '@playwright/test';
 import { open } from './helpers';
 
-test('the welcome page leads to the game catalog', async ({ page }) => {
+test('the site opens on the sections of the catalog', async ({ page }) => {
   await open(page, '/');
-  await page.getByRole('link', { name: 'Sfoglia i nostri giochi' }).click();
   await expect(page).toHaveURL(/\/games$/);
   await expect(page.locator('.section-card strong')).toHaveText([
     'Tutti i giochi',
@@ -43,6 +42,31 @@ test('filters are cleared in another section', async ({ page }) => {
   await expect(search).toHaveValue('');
 });
 
+test('the search and the filters stay in sight, and a new search shows its first game', async ({ page }) => {
+  await open(page, '/games/all');
+  await page.locator('.game-card').last().scrollIntoViewIfNeeded();
+  const search = page.getByRole('searchbox', { name: 'Cerca un gioco' });
+  await expect(search).toBeInViewport({ ratio: 1 });
+  await expect(page.getByRole('button', { name: 'Filtri' })).toBeInViewport({ ratio: 1 });
+  // The games blur behind it only while it floats over them.
+  await expect(page.locator('.catalog-filters')).toHaveClass(/stuck/);
+  // Enough games to scroll: without going back up, the first would stay out of sight.
+  await search.fill('a');
+  await expect(page.locator('.game-card strong').first()).toBeInViewport({ ratio: 1 });
+  await expect(page.locator('.catalog-filters')).not.toHaveClass(/stuck/);
+});
+
+test('with the phone on its side, the whole filter panel can be reached', async ({ page }) => {
+  await page.setViewportSize({ width: 800, height: 360 });
+  await open(page, '/games/all');
+  await page.locator('.game-card').last().scrollIntoViewIfNeeded();
+  await page.getByRole('button', { name: 'Filtri' }).click();
+  const show = page.getByRole('button', { name: /^Mostra \d+ giochi$/ });
+  await show.scrollIntoViewIfNeeded();
+  // Not exactly 1: scrolling stops at whole pixels.
+  await expect(show).toBeInViewport({ ratio: 0.95 });
+});
+
 test('a section opens at the top, even from a card further down', async ({ page }) => {
   await page.setViewportSize({ width: 375, height: 500 });
   await open(page, '/games');
@@ -63,11 +87,11 @@ test('a tap on plain text is handled, but the text can still be selected', async
       document.body.dataset.tapHandled = String(e.defaultPrevented);
     });
   });
-  const text = page.getByText('Giochi da fare insieme');
+  const text = page.getByText('A cosa vuoi giocare?');
   await text.tap();
   await expect(page.locator('body')).toHaveAttribute('data-tap-handled', 'true');
   await expect(text).not.toHaveCSS('user-select', 'none');
-  await expect(page.getByRole('link', { name: 'Sfoglia i nostri giochi' })).toHaveCSS('user-select', 'none');
+  await expect(page.getByRole('link', { name: 'Tutti i giochi' })).toHaveCSS('user-select', 'none');
 });
 
 test('the chosen order shows on the button and is kept after a reload', async ({ page }) => {

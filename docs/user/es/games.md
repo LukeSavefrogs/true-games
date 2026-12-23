@@ -2,11 +2,11 @@
 
 ## Encontrar un juego
 
-Toca **Explora nuestros juegos** y elige a qué jugar: **Todos los juegos**, **Tablero**, **Cartas y Dados**, **Arcade**, **Casual** o **Lógica**. Un juego puede estar en más de una. **Categorías** te devuelve a la elección.
+El sitio se abre en la elección de a qué jugar: **Todos los juegos**, **Tablero**, **Cartas y Dados**, **Arcade**, **Casual** o **Lógica**. Un juego puede estar en más de una. **Categorías** te devuelve a la elección.
 
 - Toca la estrella de un juego para marcarlo como favorito: los favoritos quedan arriba, salvo en los dos órdenes **Más jugados**.
 - El botón con dos flechas muestra el orden de los demás juegos. Tócalo para elegir **Más recientes**, **Orden alfabético**, **Más jugados por ti** o **Más jugados por todos**: tu elección se guarda en este dispositivo.
-- Busca un juego por nombre, o por otro nombre con el que se conoce. **Filtros** muestra solo los juegos para cierto número de jugadores o de una categoría (cartas, tablero, dados, estrategia, rompecabezas, palabras, arcade, rápidos, fiesta).
+- Busca un juego por nombre, o por otro nombre con el que se conoce. **Filtros** muestra solo los juegos para cierto número de jugadores o de una categoría (cartas, tablero, dados, estrategia, rompecabezas, palabras, arcade, rápidos, fiesta). La búsqueda y los filtros quedan a la vista mientras te desplazas.
 
 Cada juego tiene sus **Reglas**, antes de la partida y durante ella.
 

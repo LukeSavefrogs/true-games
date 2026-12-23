@@ -226,8 +226,7 @@ input.masked {
   height: 32px;
 }
 /* The TRUESAVE wordmark is always Montserrat, as in the logo. */
-.brand,
-.wordmark {
+.brand {
   font-family: "Montserrat", system-ui, sans-serif;
   font-weight: 800;
   letter-spacing: 0.06em;
@@ -244,52 +243,7 @@ h2,
   font-family: "Shantell Sans", system-ui, sans-serif;
   font-weight: 700;
 }
-.wordmark {
-  background: linear-gradient(
-    90deg,
-    light-dark(#d06aa3, var(--rose)),
-    light-dark(#9466d6, var(--lavender)) 50%,
-    light-dark(#35aa9f, var(--mint))
-  );
-  -webkit-background-clip: text;
-  background-clip: text;
-  color: transparent;
-}
-.welcome {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  gap: 0.75rem;
-  min-height: min(70dvh, 560px);
-  text-align: center;
-  animation: pop 0.3s ease-out;
-}
-.welcome img {
-  width: 160px;
-  height: 160px;
-  filter: drop-shadow(0 8px 24px color-mix(in srgb, var(--accent) 35%, transparent));
-}
-.welcome h1 {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: 0.75rem;
-  font-size: clamp(1.8rem, 7vw, 2.6rem);
-  font-weight: 700;
-  margin: 0;
-  line-height: 1.15;
-}
-.welcome p {
-  margin: 0;
-  max-width: 28rem;
-}
-.welcome-cta {
-  margin-top: 1rem;
-  padding: 1rem 1.6rem;
-  font-size: 1.1rem;
-}
-/* Errors and dead ends (404, game or room not found, crashes): centered like the welcome page. */
+/* Errors and dead ends (404, game or room not found, crashes): centered. */
 .error-page {
   display: flex;
   flex-direction: column;
@@ -415,7 +369,7 @@ h2,
   }
 }
 /* Very narrow phones: the logo without the name. */
-@media (max-width: 400px) {
+@media (max-width: 340px) {
   .brand-name {
     display: none;
   }
@@ -550,22 +504,6 @@ h2,
 .btn.primary:active:not(:disabled, [data-disabled]) {
   transform: translate(2px, 3px);
   box-shadow: 0 0 0 transparent;
-}
-/* Welcome CTA: a pill with a soft lavender glow instead of the printed shadow. */
-.btn.primary.welcome-cta {
-  --glow: color-mix(in srgb, var(--accent) 30%, transparent);
-  border-radius: 999px;
-  box-shadow: 0 6px 20px var(--glow);
-}
-@media (hover: hover) {
-  .btn.primary.welcome-cta:hover:not(:disabled, [data-disabled]) {
-    transform: translateY(-2px);
-    box-shadow: 0 10px 26px var(--glow);
-  }
-}
-.btn.primary.welcome-cta:active:not(:disabled, [data-disabled]) {
-  transform: scale(0.97);
-  box-shadow: 0 3px 10px var(--glow);
 }
 .btn:is(:disabled, [data-disabled]) {
   opacity: 0.45;
@@ -906,8 +844,49 @@ h2,
 }
 /* Search by title, with the "Filtri" button and its panel (players, category). */
 .catalog-filters {
-  position: relative;
+  /* Floats over the games while they scroll. */
+  position: sticky;
+  top: calc(0.6rem + env(safe-area-inset-top));
+  z-index: 2;
   margin: 0 0 0.9rem;
+}
+/* Leaves the page exactly when the search starts floating. */
+.catalog-top {
+  position: relative;
+  top: calc(-0.6rem - env(safe-area-inset-top));
+}
+/* The games blur more and more as they go under the search: a light blur, then a strong one higher up. */
+.catalog-filters::before,
+.catalog-filters::after {
+  --sides: linear-gradient(to right, transparent, #000 1rem, #000 calc(100% - 1rem), transparent);
+  content: "";
+  position: absolute;
+  z-index: -1;
+  inset: calc(-0.6rem - env(safe-area-inset-top)) -1rem -3rem;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 0.2s;
+  mask-composite: intersect;
+}
+.catalog-filters::before {
+  background: linear-gradient(color-mix(in srgb, var(--bg) 65%, transparent), transparent);
+  backdrop-filter: blur(3px);
+  mask-image: linear-gradient(#000 45%, transparent), var(--sides);
+}
+.catalog-filters::after {
+  backdrop-filter: blur(12px);
+  mask-image: linear-gradient(#000 40%, transparent 85%), var(--sides);
+}
+.catalog-filters.stuck::before,
+.catalog-filters.stuck::after {
+  opacity: 1;
+}
+.catalog-filters :is(input, button) {
+  box-shadow: 0 3px 12px rgb(45 40 67 / 0.18);
+}
+/* A card reached with the keyboard stops below the search, not under it. */
+.game-card :is(.game-link, .star) {
+  scroll-margin-top: 9rem;
 }
 .filter-row {
   display: flex;
@@ -966,6 +945,10 @@ h2,
 .filter-panel {
   display: flex;
   flex-direction: column;
+  /* Scrolls by itself on short screens: it can be taller than the space under the search. */
+  max-height: var(--available-height);
+  overflow-y: auto;
+  overscroll-behavior: contain;
   gap: 0.55rem;
   padding: 1rem;
   background: var(--card);
