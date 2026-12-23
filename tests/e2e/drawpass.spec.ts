@@ -65,15 +65,36 @@ test('online room: two players play DrawPass to the final albums', async ({ brow
   await expect(bruno.getByText(given)).toHaveCount(0);
   // On a low computer screen the tools stay beside the sheet: no scrolling to send.
   await expect(bruno.getByRole('button', { name: 'Invia' })).toBeInViewport({ ratio: 1 });
-  await expect(anna.getByRole('button', { name: "Annulla l'ultimo tratto" })).toBeDisabled();
+  await expect(anna.getByRole('button', { name: "Annulla l'ultima modifica" })).toBeDisabled();
   // Undo, clear and a reload halfway through the drawing.
   await drawLine(anna, 0.2, 0.8);
-  await anna.getByRole('button', { name: 'Azzurro' }).click();
-  await anna.getByRole('button', { name: 'Tratto spesso' }).click();
+  // The colors open from their button and close once one is chosen; the brushes take it.
+  await anna.getByRole('button', { name: 'Colore: Inchiostro' }).click();
+  await anna.getByRole('button', { name: 'Rosso' }).click();
+  await expect(anna.getByRole('button', { name: 'Azzurro' })).toHaveCount(0);
+  await expect(anna.getByRole('button', { name: 'Colore: Rosso' })).toBeVisible();
+  for (const dot of await anna.locator('.dp-dot').all())
+    await expect(dot).toHaveCSS('background-color', 'rgb(220, 59, 59)');
+  await anna.getByRole('button', { name: 'Pennarello: Tratto medio' }).click();
+  await anna.getByRole('button', { name: 'Tratto spesso', exact: true }).click();
   await drawLine(anna, 0.4, 0.6);
   await drawLine(anna, 0.1, 0.3);
   await expect(strokes(anna)).toHaveCount(3);
-  await anna.getByRole('button', { name: "Annulla l'ultimo tratto" }).click();
+  // A sheet cleared by mistake comes back; redo clears it again.
+  const undo = anna.getByRole('button', { name: "Annulla l'ultima modifica" });
+  const more = anna.getByRole('button', { name: 'Altri strumenti' });
+  const redo = anna.getByRole('menuitem', { name: 'Ripeti la modifica annullata' });
+  await more.click();
+  await expect(redo).toBeDisabled();
+  await anna.getByRole('menuitem', { name: 'Pulisci il foglio' }).click();
+  await expect(strokes(anna)).toHaveCount(0);
+  await undo.click();
+  await expect(strokes(anna)).toHaveCount(3);
+  await more.click();
+  await redo.click();
+  await expect(strokes(anna)).toHaveCount(0);
+  await undo.click();
+  await undo.click();
   await expect(strokes(anna)).toHaveCount(2);
   // A narrower screen (e.g. a turned phone) shrinks the drawing with its sheet.
   const screen = anna.viewportSize()!;
@@ -98,9 +119,10 @@ test('online room: two players play DrawPass to the final albums', async ({ brow
   await anna.waitForTimeout(500); // the draft is saved once the finger pauses
   await anna.reload();
   await expect(strokes(anna)).toHaveCount(2);
-  await anna.getByRole('button', { name: 'Pulisci il foglio' }).click();
+  await more.click();
+  await anna.getByRole('menuitem', { name: 'Pulisci il foglio' }).click();
   await expect(strokes(anna)).toHaveCount(0);
-  await anna.getByRole('button', { name: "Annulla l'ultimo tratto" }).click();
+  await anna.getByRole('button', { name: "Annulla l'ultima modifica" }).click();
   await expect(strokes(anna)).toHaveCount(2);
   await anna.getByRole('button', { name: 'Invia' }).click();
   await expect(anna.getByText('Pronti: 1/2')).toBeVisible();
