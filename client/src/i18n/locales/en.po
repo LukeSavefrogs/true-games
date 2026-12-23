@@ -1195,6 +1195,336 @@ msgid "Classico"
 msgstr "Classic"
 
 #. js-lingui-explicit-id
+#: ../shared/src/games/boardrent-themes.ts
+msgid "Viaggio in Giappone"
+msgstr "Journey to Japan"
+
+#. js-lingui-explicit-id
+#: ../shared/src/games/boardrent-themes.ts
+msgid "Stazione Centrale"
+msgstr "Central Station"
+
+#. js-lingui-explicit-id
+#: ../shared/src/games/boardrent-themes.ts
+msgid "Vicolo delle Lanterne"
+msgstr "Lantern Alley"
+
+#. js-lingui-explicit-id
+#: ../shared/src/games/boardrent-themes.ts
+msgid "Curiosità del Giappone"
+msgstr "Curiosities of Japan"
+
+#. js-lingui-explicit-id
+#: ../shared/src/games/boardrent-themes.ts
+msgid "Chiosco dei Takoyaki"
+msgstr "Takoyaki Stand"
+
+#. js-lingui-explicit-id
+#: ../shared/src/games/boardrent-themes.ts
+msgid "Offerta al Tempio"
+msgstr "Temple Offering"
+
+#. js-lingui-explicit-id
+#: ../shared/src/games/boardrent-themes.ts
+msgid "Linea Sakura"
+msgstr "Sakura Line"
+
+#. js-lingui-explicit-id
+#: ../shared/src/games/boardrent-themes.ts
+msgid "Parco Ueno"
+msgstr "Ueno Park"
+
+#. js-lingui-explicit-id
+#: ../shared/src/games/boardrent-themes.ts
+msgid "Imprevisti Metropolitani"
+msgstr "City Surprises"
+
+#. js-lingui-explicit-id
+#: ../shared/src/games/boardrent-themes.ts
+msgid "Libreria Antica"
+msgstr "Old Bookshop"
+
+#. js-lingui-explicit-id
+#: ../shared/src/games/boardrent-themes.ts
+msgid "Viale dei Ciliegi"
+msgstr "Cherry Tree Avenue"
+
+#. js-lingui-explicit-id
+#: ../shared/src/games/boardrent-themes.ts
+msgid "In Attesa / Smarrito nella Metro"
+msgstr "Waiting / Lost in the Metro"
+
+#. js-lingui-explicit-id
+#: ../shared/src/games/boardrent-themes.ts
+msgid "Caffè dei Gatti"
+msgstr "Cat Café"
+
+#. js-lingui-explicit-id
+#: ../shared/src/games/boardrent-themes.ts
+msgid "Mercato del Pesce"
+msgstr "Fish Market"
+
+#. js-lingui-explicit-id
+#: ../shared/src/games/boardrent-themes.ts
+msgid "Sala Karaoke"
+msgstr "Karaoke Hall"
+
+#. js-lingui-explicit-id
+#: ../shared/src/games/boardrent-themes.ts
+msgid "Museo degli Origami"
+msgstr "Origami Museum"
+
+#. js-lingui-explicit-id
+#: ../shared/src/games/boardrent-themes.ts
+msgid "Linea Fuji"
+msgstr "Fuji Line"
+
+#. js-lingui-explicit-id
+#: ../shared/src/games/boardrent-themes.ts
+msgid "Mercato dei Fiori"
+msgstr "Flower Market"
+
+#. js-lingui-explicit-id
+#: ../shared/src/games/boardrent-themes.ts
+msgid "Strada dello Shopping"
+msgstr "Shopping Street"
+
+#. js-lingui-explicit-id
+#: ../shared/src/games/boardrent-themes.ts
+msgid "Piazza dell'Orologio"
+msgstr "Clock Square"
+
+#. js-lingui-explicit-id
+#: ../shared/src/games/boardrent-themes.ts
+msgid "Giardino Zen"
+msgstr "Zen Garden"
+
+#. js-lingui-explicit-id
+#: ../shared/src/games/boardrent-themes.ts
+msgid "Quartiere dei Manga"
+msgstr "Manga District"
+
+#. js-lingui-explicit-id
+#: ../shared/src/games/boardrent-themes.ts
+msgid "Tempio del Vento"
+msgstr "Temple of the Wind"
+
+#. js-lingui-explicit-id
+#: ../shared/src/games/boardrent-themes.ts
+msgid "Ponte Rosso"
+msgstr "Red Bridge"
+
+#. js-lingui-explicit-id
+#: ../shared/src/games/boardrent-themes.ts
+msgid "Linea Kyoto"
+msgstr "Kyoto Line"
+
+#. js-lingui-explicit-id
+#: ../shared/src/games/boardrent-themes.ts
+msgid "Atelier di Ceramica"
+msgstr "Pottery Studio"
+
+#. js-lingui-explicit-id
+#: ../shared/src/games/boardrent-themes.ts
+msgid "Teatro Kabuki"
+msgstr "Kabuki Theatre"
+
+#. js-lingui-explicit-id
+#: ../shared/src/games/boardrent-themes.ts
+msgid "Onsen (Terme)"
+msgstr "Onsen (Hot Springs)"
+
+#. js-lingui-explicit-id
+#: ../shared/src/games/boardrent-themes.ts
+msgid "Giardino dei Bonsai"
+msgstr "Bonsai Garden"
+
+#. js-lingui-explicit-id
+#: ../shared/src/games/boardrent-themes.ts
+msgid "Treno perso! Smarrito nella Metro"
+msgstr "Missed the train! Lost in the Metro"
+
+#. js-lingui-explicit-id
+#: ../shared/src/games/boardrent-themes.ts
+msgid "Castello del Drago"
+msgstr "Dragon Castle"
+
+#. js-lingui-explicit-id
+#: ../shared/src/games/boardrent-themes.ts
+msgid "Terrazza sulla Baia"
+msgstr "Bay Terrace"
+
+#. js-lingui-explicit-id
+#: ../shared/src/games/boardrent-themes.ts
+msgid "Palazzo delle Arti"
+msgstr "Palace of Arts"
+
+#. js-lingui-explicit-id
+#: ../shared/src/games/boardrent-themes.ts
+msgid "Linea Baia"
+msgstr "Bay Line"
+
+#. js-lingui-explicit-id
+#: ../shared/src/games/boardrent-themes.ts
+msgid "Torre di Tokyo"
+msgstr "Tokyo Tower"
+
+#. js-lingui-explicit-id
+#: ../shared/src/games/boardrent-themes.ts
+msgid "Pedaggio dell'Autostrada"
+msgstr "Motorway Toll"
+
+#. js-lingui-explicit-id
+#: ../shared/src/games/boardrent-themes.ts
+msgid "Santuario Imperiale"
+msgstr "Imperial Shrine"
+
+#. js-lingui-explicit-id
+#: ../shared/src/games/boardrent-themes.ts
+msgid "Vai alla Stazione Centrale! (Incassi 200 Koban d'oro)."
+msgstr "Go to Central Station! (Collect 200 Gold Koban)."
+
+#. js-lingui-explicit-id
+#: ../shared/src/games/boardrent-themes.ts
+msgid "Treno perso! Finisci direttamente in Smarrito nella Metro senza passare dalla Stazione Centrale e senza incassare i 200 Koban d'oro."
+msgstr "Missed the train! Go straight to Lost in the Metro without passing Central Station and without collecting the 200 Gold Koban."
+
+#. js-lingui-explicit-id
+#: ../shared/src/games/boardrent-themes.ts
+msgid "Mappa della Metro (Esci gratis da Smarrito nella Metro): conserva questa carta finché non ti serve (puoi anche venderla)."
+msgstr "Metro Map (Leave Lost in the Metro for free): keep this card until you need it (you can also sell it)."
+
+#. js-lingui-explicit-id
+#: ../shared/src/games/boardrent-themes.ts
+msgid "Pausa rilassante: vai al Caffè dei Gatti. (Se passi dalla Stazione Centrale, incassa 200 Koban d'oro)."
+msgstr "Relaxing break: go to the Cat Café. (If you pass Central Station, collect 200 Gold Koban)."
+
+#. js-lingui-explicit-id
+#: ../shared/src/games/boardrent-themes.ts
+msgid "Corri al Santuario Imperiale! (Se passi dalla Stazione Centrale, incassa 200 Koban d'oro)."
+msgstr "Run to the Imperial Shrine! (If you pass Central Station, collect 200 Gold Koban)."
+
+#. js-lingui-explicit-id
+#: ../shared/src/games/boardrent-themes.ts
+msgid "Treno espresso: avanza fino alla Linea del Treno Proiettile più vicina. Se è libera puoi comprarla; se ha già un proprietario, paga il doppio del normale affitto."
+msgstr "Express train: move on to the nearest Bullet Train Line. If it is free you can buy it; if it has an owner, pay double the normal rent."
+
+#. js-lingui-explicit-id
+#: ../shared/src/games/boardrent-themes.ts
+msgid "Uscita sbagliata: torna indietro di 3 caselle."
+msgstr "Wrong exit: go back 3 squares."
+
+#. js-lingui-explicit-id
+#: ../shared/src/games/boardrent-themes.ts
+msgid "Multa per biglietto dimenticato: paga 15 Koban d'oro."
+msgstr "Fine for a forgotten ticket: pay 15 Gold Koban."
+
+#. js-lingui-explicit-id
+#: ../shared/src/games/boardrent-themes.ts
+msgid "Lanterne accese a festa: la banca ti paga un dividendo di 50 Koban d'oro."
+msgstr "Lanterns lit for the festival: the bank pays you a dividend of 50 Gold Koban."
+
+#. js-lingui-explicit-id
+#: ../shared/src/games/boardrent-themes.ts
+msgid "Manutenzione insegne e vetrine: paga 25 Koban per ogni Chiosco di Ramen e 100 Koban per ogni Grattacielo Neon che possiedi."
+msgstr "Sign and window maintenance: pay 25 Koban for each Ramen Stall and 100 Koban for each Neon Skyscraper you own."
+
+#. js-lingui-explicit-id
+#: ../shared/src/games/boardrent-themes.ts
+msgid "Sei stato eletto Sindaco del Quartiere: paga 50 Koban d'oro a ciascun altro giocatore."
+msgstr "You have been elected Mayor of the District: pay 50 Gold Koban to each other player."
+
+#. js-lingui-explicit-id
+#: ../shared/src/games/boardrent-themes.ts
+msgid "La tua mostra d'arte è un successo: incassa 150 Koban d'oro."
+msgstr "Your art exhibition is a success: collect 150 Gold Koban."
+
+#. js-lingui-explicit-id
+#: ../shared/src/games/boardrent-themes.ts
+msgid "Passeggiata serale: vai al Ponte Rosso. (Se passi dalla Stazione Centrale, incassa 200 Koban d'oro)."
+msgstr "Evening walk: go to the Red Bridge. (If you pass Central Station, collect 200 Gold Koban)."
+
+#. js-lingui-explicit-id
+#: ../shared/src/games/boardrent-themes.ts
+msgid "Cambio di binario: avanza fino alla Linea del Treno Proiettile più vicina. Se è libera puoi comprarla; se ha già un proprietario, paga il doppio del normale affitto."
+msgstr "Change of platform: move on to the nearest Bullet Train Line. If it is free you can buy it; if it has an owner, pay double the normal rent."
+
+#. js-lingui-explicit-id
+#: ../shared/src/games/boardrent-themes.ts
+msgid "Sosta in città: avanza fino al Mercato del Pesce o alle Onsen (Terme) (il più vicino). Se è libero puoi comprarlo; se ha già un proprietario, tira i dadi e paga 10 volte il risultato in Koban d'oro."
+msgstr "City stop: move on to the Fish Market or the Onsen (Hot Springs) (the nearest one). If it is free you can buy it; if it has an owner, throw the dice and pay 10 times the result in Gold Koban."
+
+#. js-lingui-explicit-id
+#: ../shared/src/games/boardrent-themes.ts
+msgid "Viaggio veloce: vai alla Linea Sakura. (Se passi dalla Stazione Centrale, incassa 200 Koban d'oro)."
+msgstr "Fast trip: go to the Sakura Line. (If you pass Central Station, collect 200 Gold Koban)."
+
+#. js-lingui-explicit-id
+#: ../shared/src/games/boardrent-themes.ts
+msgid "Errore di cassa al negozio: incassa 200 Koban d'oro."
+msgstr "Till error at the shop: collect 200 Gold Koban."
+
+#. js-lingui-explicit-id
+#: ../shared/src/games/boardrent-themes.ts
+msgid "Spese per una visita medica: paga 50 Koban d'oro."
+msgstr "Doctor's visit: pay 50 Gold Koban."
+
+#. js-lingui-explicit-id
+#: ../shared/src/games/boardrent-themes.ts
+msgid "Vendita di una stampa ukiyo-e rara: incassa 50 Koban d'oro."
+msgstr "Sale of a rare ukiyo-e print: collect 50 Gold Koban."
+
+#. js-lingui-explicit-id
+#: ../shared/src/games/boardrent-themes.ts
+msgid "Cena di compleanno al ristorante: ricevi 10 Koban d'oro da ogni altro giocatore."
+msgstr "Birthday dinner at the restaurant: collect 10 Gold Koban from each other player."
+
+#. js-lingui-explicit-id
+#: ../shared/src/games/boardrent-themes.ts
+msgid "Rimborso abbonamento ferroviario: incassa 20 Koban d'oro."
+msgstr "Rail pass refund: collect 20 Gold Koban."
+
+#. js-lingui-explicit-id
+#: ../shared/src/games/boardrent-themes.ts
+msgid "Corso di cerimonia del tè: paga 50 Koban d'oro."
+msgstr "Tea ceremony course: pay 50 Gold Koban."
+
+#. js-lingui-explicit-id
+#: ../shared/src/games/boardrent-themes.ts
+msgid "Eredità di un'antica bottega artigianale: incassa 100 Koban d'oro."
+msgstr "You inherit an old craft workshop: collect 100 Gold Koban."
+
+#. js-lingui-explicit-id
+#: ../shared/src/games/boardrent-themes.ts
+msgid "Secondo posto alla gara di origami: incassa 10 Koban d'oro."
+msgstr "Second place in the origami contest: collect 10 Gold Koban."
+
+#. js-lingui-explicit-id
+#: ../shared/src/games/boardrent-themes.ts
+msgid "Controllo antisismico e manutenzione: paga 40 Koban per ogni Chiosco di Ramen e 115 Koban per ogni Grattacielo Neon che possiedi."
+msgstr "Earthquake safety check and maintenance: pay 40 Koban for each Ramen Stall and 115 Koban for each Neon Skyscraper you own."
+
+#. js-lingui-explicit-id
+#: ../shared/src/games/boardrent-themes.ts
+msgid "La tua foto dei ciliegi è virale: incassa 100 Koban d'oro."
+msgstr "Your photo of the cherry trees has gone viral: collect 100 Gold Koban."
+
+#. js-lingui-explicit-id
+#: ../shared/src/games/boardrent-themes.ts
+msgid "Acquisto di lanterne e arredi: paga 100 Koban d'oro."
+msgstr "Lanterns and furnishings: pay 100 Gold Koban."
+
+#. js-lingui-explicit-id
+#: ../shared/src/games/boardrent-themes.ts
+msgid "Consulenza per un giardino zen: incassa 25 Koban d'oro."
+msgstr "Advice on a zen garden: collect 25 Gold Koban."
+
+#. js-lingui-explicit-id
+#: ../shared/src/games/boardrent-themes.ts
+msgid "Ritorna al Vicolo delle Lanterne (senza incassare i 200 Koban d'oro della Stazione Centrale)."
+msgstr "Go back to Lantern Alley (without collecting the 200 Gold Koban of Central Station)."
+
+#. js-lingui-explicit-id
 #: ../shared/src/games/boardrent.ts
 msgid "Scegli tema"
 msgstr "Choose a theme"
@@ -5921,6 +6251,18 @@ msgid "Con «Togli ipoteche» ne togli più di una insieme: vedi il totale e con
 msgstr "With “Lift mortgages” you lift several at once: you see the total and can confirm only if you have the money for all of them."
 
 #: src/games/boardrent/BoardRentRules.tsx
+msgid "Temi"
+msgstr "Themes"
+
+#: src/games/boardrent/BoardRentRules.tsx
+msgid "Con «Scegli tema» il tabellone cambia nomi e aspetto, le regole no."
+msgstr "With “Choose a theme” the board changes its names and look, not its rules."
+
+#: src/games/boardrent/BoardRentRules.tsx
+msgid "Nel Viaggio in Giappone si paga in Koban d'oro, le case sono Chioschi di Ramen, gli alberghi Grattacieli Neon, le stazioni Linee del Treno Proiettile e la prigione è Smarrito nella Metro."
+msgstr "In the Journey to Japan you pay in Gold Koban, houses are Ramen Stalls, hotels are Neon Skyscrapers, stations are Bullet Train Lines and the prison is Lost in the Metro."
+
+#: src/games/boardrent/BoardRentRules.tsx
 msgid "Partita veloce"
 msgstr "Quick game"
 
@@ -6472,6 +6814,178 @@ msgstr "Get out of prison free cards: {cards}"
 #: src/games/boardrent/skins.tsx
 msgid "{title}: uscite gratis di prigione"
 msgstr "{title}: get out of prison free cards"
+
+#: src/games/boardrent/skins.tsx
+msgid "Lanterna rossa"
+msgstr "Red lantern"
+
+#: src/games/boardrent/skins.tsx
+msgid "Gatto portafortuna"
+msgstr "Lucky cat"
+
+#: src/games/boardrent/skins.tsx
+msgid "Tazza di matcha"
+msgstr "Cup of matcha"
+
+#: src/games/boardrent/skins.tsx
+msgid "Ciotola di ramen"
+msgstr "Bowl of ramen"
+
+#: src/games/boardrent/skins.tsx
+msgid "Ventaglio"
+msgstr "Fan"
+
+#: src/games/boardrent/skins.tsx
+msgid "Origami gru"
+msgstr "Origami crane"
+
+#: src/games/boardrent/skins.tsx
+msgid "Porta torii"
+msgstr "Torii gate"
+
+#: src/games/boardrent/skins.tsx
+msgid "Sushi"
+msgstr "Sushi"
+
+#: src/games/boardrent/skins.tsx
+msgid "{amount} Koban"
+msgstr "{amount} Koban"
+
+#: src/games/boardrent/skins.tsx
+msgid "Grattacielo Neon"
+msgstr "Neon Skyscraper"
+
+#: src/games/boardrent/skins.tsx
+msgid "{level, plural, =0 {nessun Chiosco di Ramen} one {# Chiosco di Ramen} other {# Chioschi di Ramen}}"
+msgstr "{level, plural, =0 {no Ramen Stalls} one {# Ramen Stall} other {# Ramen Stalls}}"
+
+#: src/games/boardrent/skins.tsx
+msgid "Chioschi di Ramen: {n}"
+msgstr "Ramen Stalls: {n}"
+
+#: src/games/boardrent/skins.tsx
+msgid "{n, plural, one {Con # Chiosco di Ramen} other {Con # Chioschi di Ramen}}"
+msgstr "{n, plural, one {With # Ramen Stall} other {With # Ramen Stalls}}"
+
+#: src/games/boardrent/skins.tsx
+msgid "Con Grattacielo Neon"
+msgstr "With a Neon Skyscraper"
+
+#: src/games/boardrent/skins.tsx
+msgid "{n, plural, one {Con # Linea del Treno Proiettile} other {Con # Linee del Treno Proiettile}}"
+msgstr "{n, plural, one {With # Bullet Train Line} other {With # Bullet Train Lines}}"
+
+#: src/games/boardrent/skins.tsx
+msgid "Costo Chiosco di Ramen / Grattacielo Neon: {amount} ciascuno"
+msgstr "Cost of a Ramen Stall / Neon Skyscraper: {amount} each"
+
+#: src/games/boardrent/skins.tsx
+msgid "Ogni Chiosco di Ramen o Grattacielo Neon: {amount}"
+msgstr "Each Ramen Stall or Neon Skyscraper: {amount}"
+
+#: src/games/boardrent/skins.tsx
+msgid "Costruisci in modo uniforme: prima un Chiosco di Ramen su ogni proprietà del gruppo, poi il secondo. Dopo 4 Chioschi viene il Grattacielo Neon. Vendendo riprendi metà del costo."
+msgstr "Build evenly: first one Ramen Stall on every property of the group, then the second. After 4 Stalls comes the Neon Skyscraper. Selling gives back half of the cost."
+
+#: src/games/boardrent/skins.tsx
+msgid "Puoi costruire solo sulla proprietà dove ti sei appena fermato, se hai tutto il gruppo. Dopo 4 Chioschi di Ramen viene il Grattacielo Neon. Vendendo riprendi metà del costo."
+msgstr "You can build only on the property where you have just stopped, if you own the whole group. After 4 Ramen Stalls comes the Neon Skyscraper. Selling gives back half of the cost."
+
+#: src/games/boardrent/skins.tsx
+msgid "Scegli i Chioschi di Ramen da vendere e le proprietà da ipotecare: si fa tutto insieme. Per ipotecare un gruppo, prima vendi tutti i suoi Chioschi."
+msgstr "Choose the Ramen Stalls to sell and the properties to mortgage: it all happens together. To mortgage a group, first sell all of its Stalls."
+
+#: src/games/boardrent/skins.tsx
+msgid "Tieni il Chiosco di Ramen su {name}"
+msgstr "Keep the Ramen Stall on {name}"
+
+#: src/games/boardrent/skins.tsx
+msgid "{n, plural, one {# Chiosco di Ramen venduto} other {# Chioschi di Ramen venduti}}"
+msgstr "{n, plural, one {# Ramen Stall sold} other {# Ramen Stalls sold}}"
+
+#: src/games/boardrent/skins.tsx
+msgid "Ti mancano {missing}: vendi Chioschi di Ramen o ipoteca. Puoi ricavare in tutto {worth}."
+msgstr "You are {missing} short: sell Ramen Stalls or mortgage. You can raise {worth} in all."
+
+#: src/games/boardrent/skins.tsx
+msgid "{name}: passaggio dalla Stazione Centrale, +{amount}"
+msgstr "{name}: passing Central Station, +{amount}"
+
+#: src/games/boardrent/skins.tsx
+msgid "In Smarrito nella Metro"
+msgstr "Lost in the Metro"
+
+#: src/games/boardrent/skins.tsx
+msgid "Sei in Smarrito nella Metro"
+msgstr "You are Lost in the Metro"
+
+#: src/games/boardrent/skins.tsx
+msgid "proprietario in Smarrito nella Metro: niente affitto"
+msgstr "owner Lost in the Metro: no rent"
+
+#: src/games/boardrent/skins.tsx
+msgid "in Smarrito nella Metro, non si paga affitto"
+msgstr "Lost in the Metro, no rent to pay"
+
+#: src/games/boardrent/skins.tsx
+msgid "{name}: niente affitto per {square}, {owner} in Smarrito nella Metro"
+msgstr "{name}: no rent for {square}, {owner} Lost in the Metro"
+
+#: src/games/boardrent/skins.tsx
+msgid "{name}: in Smarrito nella Metro"
+msgstr "{name}: Lost in the Metro"
+
+#: src/games/boardrent/skins.tsx
+msgid "{name}: dadi {a}+{b}, ancora in Smarrito nella Metro"
+msgstr "{name}: dice {a}+{b}, still Lost in the Metro"
+
+#: src/games/boardrent/skins.tsx
+msgid "{name}: fuori dalla Metro con un doppio"
+msgstr "{name}: out of the Metro with a double"
+
+#: src/games/boardrent/skins.tsx
+msgid "{name}: fuori dalla Metro a pagamento"
+msgstr "{name}: out of the Metro by paying"
+
+#: src/games/boardrent/skins.tsx
+msgid "{name}: fuori dalla Metro con la carta"
+msgstr "{name}: out of the Metro with the card"
+
+#: src/games/boardrent/skins.tsx
+msgid "Uscita dalla Metro"
+msgstr "Leaving the Metro"
+
+#: src/games/boardrent/skins.tsx
+msgid "Mappe della Metro"
+msgstr "Metro Maps"
+
+#: src/games/boardrent/skins.tsx
+msgid "Mappe della Metro: {cards}"
+msgstr "Metro Maps: {cards}"
+
+#: src/games/boardrent/skins.tsx
+msgid "{title}: Mappe della Metro"
+msgstr "{title}: Metro Maps"
+
+#: src/games/boardrent/skins.tsx
+msgid "Prima vendi i Chioschi di Ramen del gruppo"
+msgstr "First sell the Ramen Stalls of the group"
+
+#: src/games/boardrent/skins.tsx
+msgid "Non ci sono Chioschi di Ramen da vendere"
+msgstr "There are no Ramen Stalls to sell"
+
+#: src/games/boardrent/skins.tsx
+msgid "C'è già un Grattacielo Neon"
+msgstr "There is already a Neon Skyscraper"
+
+#: src/games/boardrent/skins.tsx
+msgid "Non hai abbastanza Koban"
+msgstr "You don't have enough Koban"
+
+#: src/games/boardrent/skins.tsx
+msgid "Non ci sono abbastanza Koban per lo scambio"
+msgstr "There aren't enough Koban for the trade"
 
 #: src/games/briscola/BriscolaLocal.tsx
 #: src/games/ludo/LudoLocal.tsx

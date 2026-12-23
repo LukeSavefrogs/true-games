@@ -12,26 +12,49 @@ import {
   Cat,
   CircleParking,
   CircleQuestionMark,
+  ClockAlert,
   Dog,
   Droplets,
+  Fish,
   Flag,
   Gem,
   Gift,
+  HandCoins,
   Hotel,
   House,
   Landmark,
   Lightbulb,
+  MapPinOff,
   Plane,
   Rabbit,
   Rocket,
   Sailboat,
+  ScrollText,
   Siren,
   Squirrel,
+  Ticket,
+  TrafficCone,
   TrainFront,
+  TreePine,
   Turtle,
 } from 'lucide-react';
 import { createContext, useContext, type ReactNode } from 'react';
 import { tr } from '../../i18n';
+import {
+  BulletTrain,
+  Crane,
+  Fan,
+  Koban,
+  Lantern,
+  ManekiNeko,
+  Matcha,
+  NeonTower,
+  Onsen,
+  Ramen,
+  RamenStall,
+  Sushi,
+  Torii,
+} from './JapanIcons';
 import type { GameIcon } from './themeIcon';
 
 /*
@@ -189,7 +212,94 @@ const classic = skin('classic', {
   },
 });
 
-const SKINS: Readonly<Record<BoardRentThemeId, BoardRentSkin>> = { classic };
+const JAPAN_SQUARES: Partial<Record<number, GameIcon>> = {
+  0: Ticket,
+  4: HandCoins,
+  12: Fish,
+  20: TreePine,
+  28: Onsen,
+  30: ClockAlert,
+  38: Car,
+};
+
+const japan = skin('japan', {
+  className: 'japan',
+  pawns: [
+    { icon: Lantern, name: () => t`Lanterna rossa` },
+    { icon: ManekiNeko, name: () => t`Gatto portafortuna` },
+    { icon: Matcha, name: () => t`Tazza di matcha` },
+    { icon: Ramen, name: () => t`Ciotola di ramen` },
+    { icon: Fan, name: () => t`Ventaglio` },
+    { icon: Crane, name: () => t`Origami gru` },
+    { icon: Torii, name: () => t`Porta torii` },
+    { icon: Sushi, name: () => t`Sushi` },
+  ],
+  house: RamenStall,
+  hotel: NeonTower,
+  decks: { chance: TrafficCone, chest: ScrollText },
+  square: (at) => JAPAN_SQUARES[at] ?? (BOARD_RENT_SQUARES[at].kind === 'station' ? BulletTrain : null),
+  jail: MapPinOff,
+  money: (amount) => t`${amount} Koban`,
+  price: (amount) => (
+    <span className="br-drops">
+      {amount}
+      <Koban />
+    </span>
+  ),
+  coin: <Koban size={16} />,
+  // "Smarrito nella Metro" is the name of a place, as on the board: it fits players of any gender.
+  words: {
+    level: (level) =>
+      level === BOARD_RENT_HOTEL
+        ? t`Grattacielo Neon`
+        : plural(level, { 0: 'nessun Chiosco di Ramen', one: '# Chiosco di Ramen', other: '# Chioschi di Ramen' }),
+    hotel: () => t`Grattacielo Neon`,
+    houses: (n) => t`Chioschi di Ramen: ${n}`,
+    withHouses: (n) => plural(n, { one: 'Con # Chiosco di Ramen', other: 'Con # Chioschi di Ramen' }),
+    withHotel: () => t`Con Grattacielo Neon`,
+    withStations: (n) =>
+      plural(n, { one: 'Con # Linea del Treno Proiettile', other: 'Con # Linee del Treno Proiettile' }),
+    buildCost: (amount) => t`Costo Chiosco di Ramen / Grattacielo Neon: ${amount} ciascuno`,
+    eachBuilding: (amount) => t`Ogni Chiosco di Ramen o Grattacielo Neon: ${amount}`,
+    buildEvenly: () =>
+      t`Costruisci in modo uniforme: prima un Chiosco di Ramen su ogni proprietà del gruppo, poi il secondo. Dopo 4 Chioschi viene il Grattacielo Neon. Vendendo riprendi metà del costo.`,
+    buildWhereStopped: () =>
+      t`Puoi costruire solo sulla proprietà dove ti sei appena fermato, se hai tutto il gruppo. Dopo 4 Chioschi di Ramen viene il Grattacielo Neon. Vendendo riprendi metà del costo.`,
+    raiseHint: () =>
+      t`Scegli i Chioschi di Ramen da vendere e le proprietà da ipotecare: si fa tutto insieme. Per ipotecare un gruppo, prima vendi tutti i suoi Chioschi.`,
+    keepHouse: (name) => t`Tieni il Chiosco di Ramen su ${name}`,
+    housesSold: (n) => plural(n, { one: '# Chiosco di Ramen venduto', other: '# Chioschi di Ramen venduti' }),
+    debtHint: (missing, worth) =>
+      t`Ti mancano ${missing}: vendi Chioschi di Ramen o ipoteca. Puoi ricavare in tutto ${worth}.`,
+    salary: (name, amount) => t`${name}: passaggio dalla Stazione Centrale, +${amount}`,
+    inJail: () => t`In Smarrito nella Metro`,
+    youInJail: () => t`Sei in Smarrito nella Metro`,
+    ownerInJail: () => t`proprietario in Smarrito nella Metro: niente affitto`,
+    noRent: () => t`in Smarrito nella Metro, non si paga affitto`,
+    spared: (name, square, owner) => t`${name}: niente affitto per ${square}, ${owner} in Smarrito nella Metro`,
+    jailed: (name) => t`${name}: in Smarrito nella Metro`,
+    stuck: (name, [a, b]) => t`${name}: dadi ${a}+${b}, ancora in Smarrito nella Metro`,
+    freed: (name, how) =>
+      how === 'double'
+        ? t`${name}: fuori dalla Metro con un doppio`
+        : how === 'fee'
+          ? t`${name}: fuori dalla Metro a pagamento`
+          : t`${name}: fuori dalla Metro con la carta`,
+    jailFee: () => t`Uscita dalla Metro`,
+    freeCards: () => t`Mappe della Metro`,
+    freeCardsCount: (cards) => t`Mappe della Metro: ${cards}`,
+    freeCardsOf: (title) => t`${title}: Mappe della Metro`,
+  },
+  errors: {
+    'Prima vendi le case del gruppo': () => t`Prima vendi i Chioschi di Ramen del gruppo`,
+    'Non ci sono case da vendere': () => t`Non ci sono Chioschi di Ramen da vendere`,
+    "C'è già un albergo": () => t`C'è già un Grattacielo Neon`,
+    'Non hai abbastanza soldi': () => t`Non hai abbastanza Koban`,
+    'Non ci sono abbastanza soldi per lo scambio': () => t`Non ci sono abbastanza Koban per lo scambio`,
+  },
+});
+
+const SKINS: Readonly<Record<BoardRentThemeId, BoardRentSkin>> = { classic, japan };
 
 /** Games started before the themes have none. */
 export const skinOf = (theme: BoardRentThemeId | undefined) => SKINS[theme ?? 'classic'];
