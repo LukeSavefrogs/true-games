@@ -17,6 +17,7 @@ import {
 } from '@veroplay/shared';
 import { ArrowDownUp, Bot, Layers, PackageOpen, Sparkles, Timer, Trash2 } from 'lucide-react';
 import { useEffect, useLayoutEffect, useMemo, useRef, useState, type ReactNode } from 'react';
+import { Window } from '../../components/Dialog';
 import { Seats } from '../../components/Seats';
 import { CardMotion, type ExtraFlight } from '../../components/cards/CardMotion';
 import { useEndDetails } from '../../components/endDetails';
@@ -550,15 +551,13 @@ export function BurracoTable({ view: v, name, canAct, you, onMove, error, tick }
 
       {v.lastHand && v.phase === 'summary' && <div className="bu-summary card">{summary}</div>}
       {v.lastHand && v.phase === 'over' && details && (
-        <div className="bu-overlay" role="dialog" aria-modal aria-label={t`Fine partita`}>
-          <div className="bu-summary card">
-            <h2>{t`Fine partita`}</h2>
-            {summary}
-            <button type="button" className="btn primary" onClick={() => setDetails(false)} autoFocus>
-              {t`Chiudi`}
-            </button>
-          </div>
-        </div>
+        <Window label={t`Fine partita`} className="bu-summary card" keepOnTapOutside onClose={() => setDetails(false)}>
+          <h2>{t`Fine partita`}</h2>
+          {summary}
+          <button type="button" className="btn primary" onClick={() => setDetails(false)}>
+            {t`Chiudi`}
+          </button>
+        </Window>
       )}
 
       <div className="bu-table">

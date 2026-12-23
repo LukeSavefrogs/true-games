@@ -1,6 +1,7 @@
 import { t, ph } from '@lingui/core/macro';
 import { MATCH_WINS, matchRound, matchWinner, type MatchProgress } from '@veroplay/shared';
 import { useEffect, useState } from 'react';
+import { Window } from '../Dialog';
 import { useEndDetails } from '../endDetails';
 import './match.css';
 import { useSaved } from '../../games/saveLocal';
@@ -76,55 +77,58 @@ export function MatchDialog({ match, sides, hint, onClose }: DialogProps) {
   const last = match.hands.length;
   const lastHand = match.hands[last - 1];
   return (
-    <div className="match-overlay" role="dialog" aria-modal aria-label={t`Fine mano ${ph({ round: last })}`}>
-      <div className="card match-summary stack">
-        <h2>{done ? t`Fine partita` : t`Fine mano ${ph({ round: last })}`}</h2>
-        {!done && (
-          <p className="match-outcome">
-            {lastHand.winner === null
-              ? t`Mano pari: non conta per nessuno.`
-              : t`Mano a ${ph({ name: sides[lastHand.winner].name })}.`}
-          </p>
-        )}
-        <table>
-          <thead>
-            <tr>
-              <th />
-              {sides.map((side, i) => (
-                <th key={i} style={{ color: side.color }}>
-                  {side.name}
-                </th>
-              ))}
-            </tr>
-          </thead>
-          <tbody>
-            {match.hands.map((hand, h) => (
-              <tr key={h}>
-                <th scope="row">{t`Mano ${ph({ round: h + 1 })}`}</th>
-                {hand.scores.map((score, i) => (
-                  <td key={i} className={hand.winner === i ? 'won' : ''}>
-                    {score}
-                  </td>
-                ))}
-              </tr>
+    <Window
+      label={t`Fine mano ${ph({ round: last })}`}
+      className="card match-summary stack"
+      keepOnTapOutside
+      onClose={onClose}
+    >
+      <h2>{done ? t`Fine partita` : t`Fine mano ${ph({ round: last })}`}</h2>
+      {!done && (
+        <p className="match-outcome">
+          {lastHand.winner === null
+            ? t`Mano pari: non conta per nessuno.`
+            : t`Mano a ${ph({ name: sides[lastHand.winner].name })}.`}
+        </p>
+      )}
+      <table>
+        <thead>
+          <tr>
+            <th />
+            {sides.map((side, i) => (
+              <th key={i} style={{ color: side.color }}>
+                {side.name}
+              </th>
             ))}
-            <tr className="match-total">
-              <th scope="row">{t`Mani vinte`}</th>
-              {match.wins.map((w, i) => (
-                <td key={i}>
-                  <b>{w}</b>
+          </tr>
+        </thead>
+        <tbody>
+          {match.hands.map((hand, h) => (
+            <tr key={h}>
+              <th scope="row">{t`Mano ${ph({ round: h + 1 })}`}</th>
+              {hand.scores.map((score, i) => (
+                <td key={i} className={hand.winner === i ? 'won' : ''}>
+                  {score}
                 </td>
               ))}
             </tr>
-          </tbody>
-        </table>
-        <p className="hint">
-          {hint} {t`Vince la partita chi vince per primo ${ph({ n: MATCH_WINS })} mani; una mano pari non conta.`}
-        </p>
-        <button className="btn primary" onClick={onClose} autoFocus>
-          {done ? t`Chiudi` : t`Continua`}
-        </button>
-      </div>
-    </div>
+          ))}
+          <tr className="match-total">
+            <th scope="row">{t`Mani vinte`}</th>
+            {match.wins.map((w, i) => (
+              <td key={i}>
+                <b>{w}</b>
+              </td>
+            ))}
+          </tr>
+        </tbody>
+      </table>
+      <p className="hint">
+        {hint} {t`Vince la partita chi vince per primo ${ph({ n: MATCH_WINS })} mani; una mano pari non conta.`}
+      </p>
+      <button className="btn primary" onClick={onClose}>
+        {done ? t`Chiudi` : t`Continua`}
+      </button>
+    </Window>
   );
 }

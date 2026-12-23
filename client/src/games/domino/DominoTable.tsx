@@ -18,6 +18,7 @@ import {
 } from '@veroplay/shared';
 import { useEffect, useLayoutEffect, useRef, useState } from 'react';
 import { playSound, useOnIncrease } from '../../audio';
+import { Window } from '../../components/Dialog';
 import { SeatLabel, Seats } from '../../components/Seats';
 import { useTurnGap } from '../../components/cards/useTurnGap';
 import { useEndDetails } from '../../components/endDetails';
@@ -379,44 +380,47 @@ export function SummaryDialog({
         ? t`Chiusura: nessuno può giocare e i pallini sono pari.`
         : t`Chiusura: nessuno può giocare, vince chi ha meno pallini.`;
   return (
-    <div className="dm-overlay" role="dialog" aria-modal aria-label={t`Fine mano ${ph({ round: s.round })}`}>
-      <div className="card dm-summary stack">
-        <h2>{done ? t`Fine partita` : t`Fine mano ${ph({ round: s.round })}`}</h2>
-        <p className="dm-headline">{headline}</p>
-        <ul className="dm-left-hands">
-          {s.hands.map((h, seat) => (
-            <li key={seat} style={{ ['--side' as string]: sideColor(dominoSide(view, seat)) }}>
-              <SeatLabel id={view.players[seat]} name={name(seat)} color={sideColor(dominoSide(view, seat))} />
-              <span className="dm-mini">
-                {h.map((tile) => (
-                  <TileSvg key={tileKey(tile)} tile={tile} />
-                ))}
-                {h.length === 0 && <span className="muted">—</span>}
-              </span>
-              <span className="muted">{t`${ph({ n: handPips(h) })} pallini`}</span>
-            </li>
+    <Window
+      label={t`Fine mano ${ph({ round: s.round })}`}
+      className="card dm-summary stack"
+      keepOnTapOutside
+      onClose={onClose}
+    >
+      <h2>{done ? t`Fine partita` : t`Fine mano ${ph({ round: s.round })}`}</h2>
+      <p className="dm-headline">{headline}</p>
+      <ul className="dm-left-hands">
+        {s.hands.map((h, seat) => (
+          <li key={seat} style={{ ['--side' as string]: sideColor(dominoSide(view, seat)) }}>
+            <SeatLabel id={view.players[seat]} name={name(seat)} color={sideColor(dominoSide(view, seat))} />
+            <span className="dm-mini">
+              {h.map((tile) => (
+                <TileSvg key={tileKey(tile)} tile={tile} />
+              ))}
+              {h.length === 0 && <span className="muted">—</span>}
+            </span>
+            <span className="muted">{t`${ph({ n: handPips(h) })} pallini`}</span>
+          </li>
+        ))}
+      </ul>
+      <table>
+        <tbody>
+          {Array.from({ length: dominoSideCount(view) }, (_, side) => side).map((side) => (
+            <tr key={side} className={s.side === side ? 'dm-won' : ''}>
+              <th scope="row" style={{ color: sideColor(side) }}>
+                {sideName(view, name, side)}
+              </th>
+              <td>{s.side === side ? <span className="dm-pt">+{s.points}</span> : '—'}</td>
+              <td>
+                <b>{s.scores[side]}</b>
+              </td>
+            </tr>
           ))}
-        </ul>
-        <table>
-          <tbody>
-            {Array.from({ length: dominoSideCount(view) }, (_, side) => side).map((side) => (
-              <tr key={side} className={s.side === side ? 'dm-won' : ''}>
-                <th scope="row" style={{ color: sideColor(side) }}>
-                  {sideName(view, name, side)}
-                </th>
-                <td>{s.side === side ? <span className="dm-pt">+{s.points}</span> : '—'}</td>
-                <td>
-                  <b>{s.scores[side]}</b>
-                </td>
-              </tr>
-            ))}
-          </tbody>
-        </table>
-        <p className="hint">{t`Chi vince la mano prende i pallini rimasti agli avversari.`}</p>
-        <button className="btn primary" onClick={onClose} autoFocus>
-          {done ? t`Chiudi` : t`Continua`}
-        </button>
-      </div>
-    </div>
+        </tbody>
+      </table>
+      <p className="hint">{t`Chi vince la mano prende i pallini rimasti agli avversari.`}</p>
+      <button className="btn primary" onClick={onClose}>
+        {done ? t`Chiudi` : t`Continua`}
+      </button>
+    </Window>
   );
 }

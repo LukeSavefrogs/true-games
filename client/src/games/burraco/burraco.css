@@ -380,20 +380,9 @@ button.bu-meld {
   border-top: 1px solid var(--line);
 }
 
-.bu-overlay {
-  position: fixed;
-  inset: 0;
-  z-index: 41;
-  display: grid;
-  place-items: center;
-  padding: 1rem;
-  background: rgb(45 40 67 / 0.5);
-}
-.bu-overlay .bu-summary {
-  width: min(100%, 420px);
+.window.bu-summary {
+  width: min(100% - 2rem, 420px);
   max-height: 92vh;
-  overflow: auto;
-  margin: 0;
 }
 
 /* Rules */
