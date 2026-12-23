@@ -24,6 +24,7 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 - **Keyboard and screen readers**: every window, menu, list and setting can be used without a mouse or a touch, and closing a window takes you back to where you were.
 - **Game rules and settings**: what you turn on and off is now a switch, and the lists look the same on every device.
 - **Invite friends**: **Invite** now works for offline friends too, because it opens your phone's share menu with the link to the room, ready for WhatsApp, Telegram or another app.
+- **Missions**: every online game now has three milestones, and three timed challenges if it has a winner, instead of one. In the profile they are grouped by game, tap a game to open or close its missions.
 
 ### Fixed
 

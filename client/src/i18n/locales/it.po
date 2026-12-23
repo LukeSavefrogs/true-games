@@ -3669,6 +3669,11 @@ msgid "In singolo"
 msgstr "In singolo"
 
 #: src/components/Missions.tsx
+#: src/games/categories.ts
+msgid "Tutti i giochi"
+msgstr "Tutti i giochi"
+
+#: src/components/Missions.tsx
 #: src/games/snake/SnakeCollection.tsx
 msgid "Missioni"
 msgstr "Missioni"
@@ -4466,6 +4471,19 @@ msgstr "Gioca online per {time}"
 msgid "{0, plural, one {Gioca a # gioco} other {Gioca a # giochi diversi}}"
 msgstr "{0, plural, one {Gioca a # gioco} other {Gioca a # giochi diversi}}"
 
+#. placeholder {0}: goal.count
+#: src/components/missionRules.ts
+msgid "{0, plural, one {vinci # partita} other {vinci # partite}}"
+msgstr "{0, plural, one {vinci # partita} other {vinci # partite}}"
+
+#: src/components/missionRules.ts
+msgid "{game}: {wins}, ognuna entro {time} (non valgono le partite brevi)"
+msgstr "{game}: {wins}, ognuna entro {time} (non valgono le partite brevi)"
+
+#: src/components/missionRules.ts
+msgid "{game}: {wins}, ognuna entro {time}"
+msgstr "{game}: {wins}, ognuna entro {time}"
+
 #: src/components/missionRules.ts
 msgid "{game}: vinci una partita entro {time} (non valgono le partite brevi)"
 msgstr "{game}: vinci una partita entro {time} (non valgono le partite brevi)"
@@ -4476,8 +4494,8 @@ msgstr "{game}: vinci una partita entro {time}"
 
 #. placeholder {0}: goal.count
 #: src/components/missionRules.ts
-msgid "{0, plural, one {Completa # sfida a tempo} other {Completa # sfide a tempo}}"
-msgstr "{0, plural, one {Completa # sfida a tempo} other {Completa # sfide a tempo}}"
+msgid "{0, plural, one {Completa la seconda sfida a tempo di # gioco} other {Completa la seconda sfida a tempo di # giochi}}"
+msgstr "{0, plural, one {Completa la seconda sfida a tempo di # gioco} other {Completa la seconda sfida a tempo di # giochi}}"
 
 #. placeholder {0}: goal.count
 #: src/components/missionRules.ts
@@ -7093,10 +7111,6 @@ msgstr "Rapidi"
 #: src/games/categories.ts
 msgid "Party"
 msgstr "Party"
-
-#: src/games/categories.ts
-msgid "Tutti i giochi"
-msgstr "Tutti i giochi"
 
 #: src/games/categories.ts
 msgid "Carte e Dadi"

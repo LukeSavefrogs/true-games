@@ -27,9 +27,11 @@ I livelli 5, 10, 25, 50, 100, 250, 500, 1000, 2500 e 5000 sbloccano ciascuno un 
 Apri il profilo, **Missioni**:
 
 - **Giornaliere**: tre missioni nuove ogni giorno, uguali per tutti.
-- **Traguardi**: vittorie, partite, tempo di gioco.
-- **Sfide a tempo**: vinci una partita in fretta, con la durata normale o una più lunga.
+- **Traguardi**: vittorie, partite, tempo di gioco, più tre per ogni gioco online.
+- **Sfide a tempo**: tre per ogni gioco online con un vincitore. Vinci in fretta, con la durata normale o una più lunga.
 - **In singolo**: obiettivi per ogni gioco in singolo, alcuni a un certo livello.
+
+Tocca un gioco per aprire o chiudere le sue missioni.
 
 Ogni missione dà punti bonus. Le più difficili sbloccano anche un avatar.
 

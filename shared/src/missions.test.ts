@@ -3,6 +3,7 @@ import { AVATARS, getMission } from './index';
 import {
   GAME_PACE,
   MISSIONS,
+  MISSIONS_PER_GAME,
   countsForChallenge,
   ONLINE_ADDED_AT,
   SOLO_MISSIONS,
@@ -47,6 +48,19 @@ describe('catalogue', () => {
       const pace = GAME_PACE[id];
       expect(pace.fastSeconds).toBeLessThan(pace.typicalSeconds);
       expect(getMission(`fast-${id}`)?.goal).toEqual({ kind: 'fastWin', gameId: id, seconds: pace.fastSeconds });
+    }
+  });
+
+  it('has as many achievements and timed challenges for every game (#230)', () => {
+    const of = (category: string, id: GameId) =>
+      MISSIONS.filter((m) => m.category === category && 'gameId' in m.goal && m.goal.gameId === id);
+    for (const id of Object.keys(games) as GameId[]) {
+      expect(of('achievement', id), id).toHaveLength(MISSIONS_PER_GAME);
+      expect(of('challenge', id), id).toHaveLength(hasWinner(id) ? MISSIONS_PER_GAME : 0);
+      for (const category of ['achievement', 'challenge']) {
+        const rewards = of(category, id).map((m) => m.reward);
+        expect(rewards).toEqual([...new Set(rewards)].sort((a, b) => a - b));
+      }
     }
   });
 
@@ -210,6 +224,19 @@ describe('timed challenges', () => {
 
   it('ignores old results without a duration', () => {
     expect(byId([game('tris', 'win', 0)]).get('fast-tris')?.done).toBe(false);
+  });
+
+  it('has an easier challenge and one asking for five quick wins', () => {
+    const { typicalSeconds, fastSeconds } = GAME_PACE.briscola;
+    const usual = byId([game('briscola', 'win', typicalSeconds)]);
+    expect(usual.get('quick-briscola')?.done).toBe(true);
+    expect(usual.get('fast-briscola')?.done).toBe(false);
+    expect(usual.get('fast-3')?.current).toBe(0);
+    const quick = Array.from({ length: 5 }, () => game('briscola', 'win', fastSeconds));
+    expect(byId(quick.slice(1)).get('fast-5-briscola')).toMatchObject({ current: 4, target: 5, done: false });
+    expect(byId(quick).get('fast-5-briscola')?.done).toBe(true);
+    // Only the main challenge of each game counts.
+    expect(byId(quick).get('fast-3')?.current).toBe(1);
   });
 
   it('counts the challenges completed', () => {
