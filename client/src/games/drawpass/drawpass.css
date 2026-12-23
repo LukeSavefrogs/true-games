@@ -6,7 +6,7 @@
 /* The sheet, and what goes with it: below, or beside it where the screen is low. The
    sheet leaves room for the rest, so there is no scrolling while drawing. */
 .dp-turn .dp-paper {
-  max-width: max(240px, min(100%, 100dvh - 26.25rem));
+  max-width: max(240px, min(100%, 100dvh - 23.5rem));
   margin-inline: auto;
 }
 .dp-reveal .dp-paper {
@@ -20,17 +20,11 @@
     padding: 0.6rem 0.8rem;
   }
   .room .dp-turn .dp-paper {
-    max-width: max(220px, min(100%, 100dvh - 24.75rem));
+    max-width: max(220px, min(100%, 100dvh - 21.25rem));
   }
   .room .dp-turn .dp-sentence {
     padding: 0.45rem 0.7rem;
     font-size: 1.05rem;
-  }
-  .room .dp-colors {
-    gap: 0.3rem;
-  }
-  .room .dp-color {
-    width: 1.95rem;
   }
   .room .dp-tool {
     height: 2.5rem;
@@ -43,6 +37,10 @@
   }
   .room .dp-hurry {
     flex: 1;
+  }
+  .room .dp-tools {
+    --tools: 5;
+    gap: 0.6rem;
   }
 }
 .dp-work,
@@ -69,12 +67,6 @@
   }
   .room .dp-work .dp-paper {
     max-width: none;
-  }
-  .room .dp-side .dp-colors {
-    grid-template-columns: repeat(4, 1fr);
-  }
-  .room .dp-side .dp-tools {
-    grid-template-columns: repeat(3, 1fr);
   }
 }
 /* A phone on its side: the sheet takes the whole height, with everything else beside it. */
@@ -104,15 +96,8 @@
     padding: 0.4rem 0.6rem;
     font-size: 1rem;
   }
-  .room .dp-side .dp-colors {
-    gap: 0.3rem;
-  }
-  .room .dp-side .dp-color {
-    width: 2.1rem;
-  }
   .room .dp-side .dp-tool {
-    height: 2.3rem;
-    border-radius: 9px;
+    height: 2.5rem;
   }
   .room .dp-side .btn {
     align-self: end;
@@ -122,6 +107,12 @@
   }
   .room .dp-hurry {
     flex: 1;
+  }
+}
+/* Beside the sheet: the color and the brushes, then the rest below. */
+@media (min-width: 560px) and (max-height: 999px) and (orientation: landscape) {
+  .room .dp-side .dp-tools {
+    grid-template-columns: repeat(4, 1fr);
   }
 }
 .dp-status {
@@ -213,20 +204,49 @@
   line-height: 1.25;
 }
 
-.dp-colors,
 .dp-tools {
   display: grid;
-  gap: 0.4rem;
-  justify-items: center;
+  grid-template-columns: repeat(var(--tools, 8), 1fr);
+  gap: 0.3rem;
+}
+.dp-pop-place {
+  z-index: 30;
+}
+.dp-pop {
+  display: grid;
+  gap: 0.5rem;
+  padding: 0.7rem;
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  box-shadow: 0 12px 32px rgb(45 40 67 / 0.22);
 }
 .dp-colors {
-  grid-template-columns: repeat(6, 1fr);
+  grid-template-columns: repeat(6, 2.6rem);
 }
-.dp-tools {
-  grid-template-columns: repeat(6, 1fr);
+.dp-widths {
+  grid-template-columns: repeat(3, 4rem);
+}
+.dp-more {
+  gap: 0;
+  padding: 0.3rem;
+}
+.dp-more [role="menuitem"] {
+  display: flex;
+  align-items: center;
+  gap: 0.7rem;
+  padding: 0.8rem;
+  border-radius: 12px;
+  cursor: pointer;
+}
+.dp-more [data-highlighted] {
+  background: var(--bg-2);
+}
+.dp-more [data-disabled] {
+  opacity: 0.5;
+  cursor: default;
 }
 .dp-color {
-  width: min(100%, 2.4rem);
   aspect-ratio: 1;
   padding: 0;
   /* White in both themes, or the dark color would vanish on the dark card. */
@@ -248,7 +268,7 @@
   background: var(--bg-2);
   color: var(--text);
 }
-.dp-tool[aria-pressed="true"] {
+.dp-tool:is([aria-pressed="true"], .on) {
   background: var(--lavender);
   border-color: var(--accent);
   color: var(--ink);
@@ -256,9 +276,10 @@
 .dp-tool:disabled {
   opacity: 0.5;
 }
+/* A white edge, so every color stands out on the buttons in both themes. */
 .dp-dot {
   border-radius: 50%;
-  background: currentColor;
+  box-shadow: 0 0 0 2px #fff;
 }
 
 .dp-ready {

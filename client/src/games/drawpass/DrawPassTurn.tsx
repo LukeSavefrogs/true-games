@@ -1,44 +1,24 @@
 import { Field } from '@base-ui/react/field';
 import { Form } from '@base-ui/react/form';
-import type { MessageDescriptor } from '@lingui/core';
-import { msg, t } from '@lingui/core/macro';
+import { t } from '@lingui/core/macro';
 import {
   DRAWPASS_COLORS,
   DRAWPASS_ERASER,
   DRAWPASS_TEXT_MAX,
   DRAWPASS_WARNING_SECONDS,
-  DRAWPASS_WIDTHS,
   drawPassCleanText,
   drawPassPack,
   type DrawPassStroke,
   type DrawPassView,
 } from '@veroplay/shared';
-import { Eraser, Send, Trash2, Undo2 } from 'lucide-react';
+import { Send } from 'lucide-react';
 import { useEffect, useRef, useState, type FormEvent } from 'react';
 import { ReactSketchCanvas, type CanvasPath, type ReactSketchCanvasRef } from 'react-sketch-canvas';
 import useSessionStorageState from 'use-session-storage-state';
 import { TimerChip } from '../../components/TimerChip';
 import { Button } from '../../components/ui/Button';
-import { tr } from '../../i18n';
+import { DrawPassTools } from './DrawPassTools';
 import { Drawing, fromPath, Paper, strokeWidth, toPath } from './DrawPassPaper';
-
-/** Names of DRAWPASS_COLORS, for screen readers. */
-const COLOR_NAMES: MessageDescriptor[] = [
-  msg`Bianco`,
-  msg`Inchiostro`,
-  msg`Grigio`,
-  msg`Marrone`,
-  msg`Rosso`,
-  msg`Arancione`,
-  msg`Giallo`,
-  msg`Beige`,
-  msg`Verde`,
-  msg`Turchese`,
-  msg`Azzurro`,
-  msg`Viola`,
-  msg`Rosa`,
-];
-const WIDTH_NAMES: MessageDescriptor[] = [msg`Tratto sottile`, msg`Tratto medio`, msg`Tratto spesso`];
 
 /** When nothing has come back after this long, what the time ended on is sent again. */
 const RESEND_MS = 1_500;
@@ -149,6 +129,8 @@ function DrawTurn({ view, sendMove }: TurnProps) {
   const [empty, setEmpty] = useState(true);
   // What undo can take back: strokes and clearings.
   const [steps, setSteps] = useState(restored?.length ?? 0);
+  // What redo can bring back: a new stroke or clearing forgets it.
+  const [undone, setUndone] = useState(0);
   const [color, setColor] = useState(1);
   const [erasing, setErasing] = useState(false);
   const [width, setWidth] = useState(1);
@@ -170,6 +152,11 @@ function DrawTurn({ view, sendMove }: TurnProps) {
     setEmpty(next.length === 0);
     clearTimeout(saving.current);
     saving.current = setTimeout(() => setDraft({ strokes: pack() }), 300);
+  };
+
+  const addStep = () => {
+    setSteps((n) => n + 1);
+    setUndone(0);
   };
 
   const send = () => {
@@ -203,74 +190,47 @@ function DrawTurn({ view, sendMove }: TurnProps) {
             strokeColor={DRAWPASS_COLORS[pen]}
             strokeWidth={strokeWidth(pen, width)}
             onChange={onChange}
-            onStroke={() => setSteps((n) => n + 1)}
+            onStroke={addStep}
           />
         </Paper>
         <div className="dp-side">
-          <div className="dp-colors" role="group" aria-label={t`Colori`}>
-            {DRAWPASS_COLORS.map(
-              (hex, i) =>
-                i !== DRAWPASS_ERASER && (
-                  <Button
-                    key={hex}
-                    className="dp-color"
-                    style={{ background: hex }}
-                    aria-label={tr(COLOR_NAMES[i])}
-                    aria-pressed={i === pen}
-                    onClick={() => {
-                      setColor(i);
-                      setErasing(false);
-                    }}
-                  />
-                ),
-            )}
-          </div>
-          <div className="dp-tools">
-            {DRAWPASS_WIDTHS.map((w, i) => (
-              <Button
-                key={w}
-                className="dp-tool"
-                aria-label={tr(WIDTH_NAMES[i])}
-                aria-pressed={i === width}
-                onClick={() => setWidth(i)}
-              >
-                <span className="dp-dot" style={{ width: 6 + i * 7, height: 6 + i * 7 }} />
-              </Button>
-            ))}
-            <Button
-              className="dp-tool"
-              aria-label={t`Gomma`}
-              title={t`Gomma`}
-              aria-pressed={erasing}
-              onClick={() => setErasing(!erasing)}
-            >
-              <Eraser size={20} />
-            </Button>
-            <Button
-              className="dp-tool"
-              aria-label={t`Annulla l'ultimo tratto`}
-              title={t`Annulla l'ultimo tratto`}
-              disabled={steps === 0}
-              onClick={() => {
-                canvas.current?.undo();
-                setSteps(steps - 1);
-              }}
-            >
-              <Undo2 size={20} />
-            </Button>
-            <Button
-              className="dp-tool"
-              aria-label={t`Pulisci il foglio`}
-              title={t`Pulisci il foglio`}
-              disabled={empty}
-              onClick={() => {
-                canvas.current?.clearCanvas();
-                setSteps(steps + 1);
-              }}
-            >
-              <Trash2 size={20} />
-            </Button>
-          </div>
+          <DrawPassTools
+            color={color}
+            width={width}
+            erasing={erasing}
+            onColor={(c) => {
+              setColor(c);
+              setErasing(false);
+            }}
+            onWidth={setWidth}
+            onErasing={setErasing}
+            onUndo={
+              steps > 0
+                ? () => {
+                    canvas.current?.undo();
+                    setSteps(steps - 1);
+                    setUndone(undone + 1);
+                  }
+                : undefined
+            }
+            onRedo={
+              undone > 0
+                ? () => {
+                    canvas.current?.redo();
+                    setSteps(steps + 1);
+                    setUndone(undone - 1);
+                  }
+                : undefined
+            }
+            onClear={
+              empty
+                ? undefined
+                : () => {
+                    canvas.current?.clearCanvas();
+                    addStep();
+                  }
+            }
+          />
           <Button className="btn primary" disabled={empty} onClick={send}>
             <Send size={18} /> {t`Invia`}
           </Button>

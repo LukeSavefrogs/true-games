@@ -5468,13 +5468,13 @@ msgid "Aereo"
 msgstr "Aereo"
 
 #: src/games/boardrent/BoardRentBoard.tsx
-#: src/games/drawpass/DrawPassTurn.tsx
+#: src/games/drawpass/DrawPassTools.tsx
 #: src/games/ludo/geometry.ts
 msgid "Rosso"
 msgstr "Rosso"
 
 #: src/games/boardrent/BoardRentBoard.tsx
-#: src/games/drawpass/DrawPassTurn.tsx
+#: src/games/drawpass/DrawPassTools.tsx
 #: src/games/ludo/geometry.ts
 msgid "Verde"
 msgstr "Verde"
@@ -5485,22 +5485,22 @@ msgid "Blu"
 msgstr "Blu"
 
 #: src/games/boardrent/BoardRentBoard.tsx
-#: src/games/drawpass/DrawPassTurn.tsx
+#: src/games/drawpass/DrawPassTools.tsx
 msgid "Marrone"
 msgstr "Marrone"
 
 #: src/games/boardrent/BoardRentBoard.tsx
-#: src/games/drawpass/DrawPassTurn.tsx
+#: src/games/drawpass/DrawPassTools.tsx
 msgid "Arancione"
 msgstr "Arancione"
 
 #: src/games/boardrent/BoardRentBoard.tsx
-#: src/games/drawpass/DrawPassTurn.tsx
+#: src/games/drawpass/DrawPassTools.tsx
 msgid "Turchese"
 msgstr "Turchese"
 
 #: src/games/boardrent/BoardRentBoard.tsx
-#: src/games/drawpass/DrawPassTurn.tsx
+#: src/games/drawpass/DrawPassTools.tsx
 msgid "Viola"
 msgstr "Viola"
 
@@ -7891,46 +7891,82 @@ msgstr "In 2 giocatori le frasi le genera sempre il gioco, e le vede solo chi di
 msgid "Non vince nessuno: alla fine l'host sfoglia gli album per tutti, un passaggio alla volta. Online tutti ricevono gli stessi punti, come in un pareggio."
 msgstr "Non vince nessuno: alla fine l'host sfoglia gli album per tutti, un passaggio alla volta. Online tutti ricevono gli stessi punti, come in un pareggio."
 
-#: src/games/drawpass/DrawPassTurn.tsx
+#: src/games/drawpass/DrawPassTools.tsx
 msgid "Bianco"
 msgstr "Bianco"
 
-#: src/games/drawpass/DrawPassTurn.tsx
+#: src/games/drawpass/DrawPassTools.tsx
 msgid "Inchiostro"
 msgstr "Inchiostro"
 
-#: src/games/drawpass/DrawPassTurn.tsx
+#: src/games/drawpass/DrawPassTools.tsx
 msgid "Grigio"
 msgstr "Grigio"
 
-#: src/games/drawpass/DrawPassTurn.tsx
+#: src/games/drawpass/DrawPassTools.tsx
 #: src/games/ludo/geometry.ts
 msgid "Giallo"
 msgstr "Giallo"
 
-#: src/games/drawpass/DrawPassTurn.tsx
+#: src/games/drawpass/DrawPassTools.tsx
 msgid "Beige"
 msgstr "Beige"
 
-#: src/games/drawpass/DrawPassTurn.tsx
+#: src/games/drawpass/DrawPassTools.tsx
 msgid "Azzurro"
 msgstr "Azzurro"
 
-#: src/games/drawpass/DrawPassTurn.tsx
+#: src/games/drawpass/DrawPassTools.tsx
 msgid "Rosa"
 msgstr "Rosa"
 
-#: src/games/drawpass/DrawPassTurn.tsx
+#: src/games/drawpass/DrawPassTools.tsx
 msgid "Tratto sottile"
 msgstr "Tratto sottile"
 
-#: src/games/drawpass/DrawPassTurn.tsx
+#: src/games/drawpass/DrawPassTools.tsx
 msgid "Tratto medio"
 msgstr "Tratto medio"
 
-#: src/games/drawpass/DrawPassTurn.tsx
+#: src/games/drawpass/DrawPassTools.tsx
 msgid "Tratto spesso"
 msgstr "Tratto spesso"
+
+#: src/games/drawpass/DrawPassTools.tsx
+msgid "Colore: {color}"
+msgstr "Colore: {color}"
+
+#: src/games/drawpass/DrawPassTools.tsx
+msgid "Colori"
+msgstr "Colori"
+
+#: src/games/drawpass/DrawPassTools.tsx
+msgid "Pennarello: {width}"
+msgstr "Pennarello: {width}"
+
+#: src/games/drawpass/DrawPassTools.tsx
+msgid "Spessore del tratto"
+msgstr "Spessore del tratto"
+
+#: src/games/drawpass/DrawPassTools.tsx
+msgid "Gomma"
+msgstr "Gomma"
+
+#: src/games/drawpass/DrawPassTools.tsx
+msgid "Annulla l'ultima modifica"
+msgstr "Annulla l'ultima modifica"
+
+#: src/games/drawpass/DrawPassTools.tsx
+msgid "Altri strumenti"
+msgstr "Altri strumenti"
+
+#: src/games/drawpass/DrawPassTools.tsx
+msgid "Ripeti la modifica annullata"
+msgstr "Ripeti la modifica annullata"
+
+#: src/games/drawpass/DrawPassTools.tsx
+msgid "Pulisci il foglio"
+msgstr "Pulisci il foglio"
 
 #: src/games/drawpass/DrawPassTurn.tsx
 msgid "Scrivi una frase da far disegnare"
@@ -7992,22 +8028,6 @@ msgstr "Chi doveva scrivere non ha fatto in tempo: disegna quello che vuoi."
 #: src/games/drawpass/DrawPassTurn.tsx
 msgid "Foglio da disegno"
 msgstr "Foglio da disegno"
-
-#: src/games/drawpass/DrawPassTurn.tsx
-msgid "Colori"
-msgstr "Colori"
-
-#: src/games/drawpass/DrawPassTurn.tsx
-msgid "Gomma"
-msgstr "Gomma"
-
-#: src/games/drawpass/DrawPassTurn.tsx
-msgid "Annulla l'ultimo tratto"
-msgstr "Annulla l'ultimo tratto"
-
-#: src/games/drawpass/DrawPassTurn.tsx
-msgid "Pulisci il foglio"
-msgstr "Pulisci il foglio"
 
 #: src/games/farkle/FarkleCombos.tsx
 msgid "Singolo 1"
