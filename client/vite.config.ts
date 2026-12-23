@@ -42,14 +42,16 @@ export default defineConfig({
         globPatterns: ['**/*.{js,css,html,svg,png,ico,webp,woff2,mp3}'],
         // The background music is big and off by default: downloaded only when turned on.
         globIgnores: ['**/music-*.mp3'],
-        // Server routes: a link or a typed address must reach the server, not the app.
-        navigateFallbackDenylist: [/^\/socket\.io/, /^\/health/, /^\/api(\/|$)/],
+        // Server routes and licenses: a link or a typed address must reach the server, not the app.
+        navigateFallbackDenylist: [/^\/socket\.io/, /^\/health/, /^\/api(\/|$)/, /^\/licenses/],
         // Push notifications: shown and opened by public/push-sw.js.
         importScripts: ['push-sw.js'],
       },
     }),
   ],
   build: {
+    // The licenses of the packages in the build, as most of them ask to keep their text.
+    license: { fileName: 'licenses.txt' },
     rollupOptions: {
       output: {
         // Stockfish looks for its .wasm next to its .js, with the same name: no hash (the version is in the name).
