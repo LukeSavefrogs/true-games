@@ -24,7 +24,7 @@ Nel profilo, in **Visibilità del profilo**, scegli chi può trovarti. Ogni acco
 
 - **Pubblico**: chiunque può cercarti per nome e aprire la tua pagina.
 - **Privato**: non compari nella ricerca, e la tua pagina dice che il profilo è nascosto. Resti in classifica.
-- **Invisibile**: come **Privato**, e non compari in nessuna classifica o elenco dei record. Tieni i tuoi punti e il tuo livello.
+- **Invisibile**: come **Privato**, e non compari in nessuna classifica o elenco dei record. Tieni i tuoi punti e il tuo livello, e solo tu vedi la posizione che avresti.
 
 Vale anche per i tuoi amici. Resti nel loro elenco e potete giocare insieme come prima.
 

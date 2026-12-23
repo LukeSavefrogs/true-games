@@ -24,7 +24,7 @@ En el perfil, en **Visibilidad del perfil**, elige quién puede encontrarte. Cad
 
 - **Público**: cualquiera puede buscarte por nombre y abrir tu página.
 - **Privado**: no apareces en la búsqueda, y tu página dice que el perfil está oculto. Sigues en la clasificación.
-- **Invisible**: como **Privado**, y no apareces en ninguna clasificación ni lista de récords. Conservas tus puntos y tu nivel.
+- **Invisible**: como **Privado**, y no apareces en ninguna clasificación ni lista de récords. Conservas tus puntos y tu nivel, y solo tú ves el puesto que tendrías.
 
 También vale para tus amigos. Sigues en su lista y podéis jugar juntos como antes.
 

@@ -24,7 +24,7 @@ In the profile, under **Profile visibility**, choose who can find you. Every acc
 
 - **Public**: anyone can search for you by name and open your page.
 - **Private**: you don't show up in the search, and your page says the profile is hidden. You stay in the leaderboard.
-- **Invisible**: like **Private**, and you don't appear in any leaderboard or record list. You keep your points and level.
+- **Invisible**: like **Private**, and you don't appear in any leaderboard or record list. You keep your points and level, and only you see the place you would have.
 
 This applies to your friends too. You stay in their list, and you can still play together.
 
