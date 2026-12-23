@@ -1526,6 +1526,23 @@ h2,
 .room-head .back {
   margin: 0;
 }
+.room-head > :is(.back, .row) {
+  flex: none;
+}
+/* The name gives way to the buttons: on two lines, then cut. */
+.room-game {
+  min-width: 0;
+}
+.room-game svg {
+  flex: none;
+}
+.room-game > span {
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
 .room-code {
   display: inline-flex;
   align-items: center;
@@ -2329,6 +2346,25 @@ html:has(dialog:modal) {
 @media (max-width: 420px) {
   .room-head .rules-label {
     display: none;
+  }
+  .room-head > .row {
+    flex-wrap: nowrap;
+    gap: 0.35rem;
+  }
+  .room-head :is(.room-code, .rules-btn) {
+    padding-inline: 0.55rem;
+  }
+  .room-head .room-code {
+    letter-spacing: 0.1em;
+  }
+  .room-game svg {
+    display: none;
+  }
+}
+/* The buttons go on a line of their own. */
+@media (max-width: 340px) {
+  .room-head {
+    flex-wrap: wrap;
   }
 }
 .rules-row {
