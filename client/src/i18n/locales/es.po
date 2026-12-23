@@ -3670,6 +3670,11 @@ msgid "In singolo"
 msgstr "Un jugador"
 
 #: src/components/Missions.tsx
+#: src/games/categories.ts
+msgid "Tutti i giochi"
+msgstr "Todos los juegos"
+
+#: src/components/Missions.tsx
 #: src/games/snake/SnakeCollection.tsx
 msgid "Missioni"
 msgstr "Misiones"
@@ -4470,6 +4475,19 @@ msgstr "Juega online durante {time}"
 msgid "{0, plural, one {Gioca a # gioco} other {Gioca a # giochi diversi}}"
 msgstr "{0, plural, one {Juega a # juego} other {Juega a # juegos distintos}}"
 
+#. placeholder {0}: goal.count
+#: src/components/missionRules.ts
+msgid "{0, plural, one {vinci # partita} other {vinci # partite}}"
+msgstr "{0, plural, one {gana # partida} other {gana # partidas}}"
+
+#: src/components/missionRules.ts
+msgid "{game}: {wins}, ognuna entro {time} (non valgono le partite brevi)"
+msgstr "{game}: {wins}, cada una en {time} o menos (las partidas cortas no cuentan)"
+
+#: src/components/missionRules.ts
+msgid "{game}: {wins}, ognuna entro {time}"
+msgstr "{game}: {wins}, cada una en {time} o menos"
+
 #: src/components/missionRules.ts
 msgid "{game}: vinci una partita entro {time} (non valgono le partite brevi)"
 msgstr "{game}: gana una partida en {time} o menos (no valen las partidas cortas)"
@@ -4480,8 +4498,8 @@ msgstr "{game}: gana una partida en {time} o menos"
 
 #. placeholder {0}: goal.count
 #: src/components/missionRules.ts
-msgid "{0, plural, one {Completa # sfida a tempo} other {Completa # sfide a tempo}}"
-msgstr "{0, plural, one {Completa # desafío contrarreloj} other {Completa # desafíos contrarreloj}}"
+msgid "{0, plural, one {Completa la seconda sfida a tempo di # gioco} other {Completa la seconda sfida a tempo di # giochi}}"
+msgstr "{0, plural, one {Completa el segundo desafío contrarreloj de # juego} other {Completa el segundo desafío contrarreloj de # juegos}}"
 
 #. placeholder {0}: goal.count
 #: src/components/missionRules.ts
@@ -7097,10 +7115,6 @@ msgstr "Rápidos"
 #: src/games/categories.ts
 msgid "Party"
 msgstr "Fiesta"
-
-#: src/games/categories.ts
-msgid "Tutti i giochi"
-msgstr "Todos los juegos"
 
 #: src/games/categories.ts
 msgid "Carte e Dadi"
