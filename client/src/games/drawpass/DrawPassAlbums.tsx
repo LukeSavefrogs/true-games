@@ -3,6 +3,7 @@ import type { DrawPassEntry, DrawPassView } from '@veroplay/shared';
 import { ChevronLeft, ChevronRight, PartyPopper } from 'lucide-react';
 import { useEffect, useState } from 'react';
 import { playSound } from '../../audio';
+import { Button } from '../../components/ui/Button';
 import { Drawing } from './DrawPassPaper';
 
 type Name = (player: number) => string;
@@ -67,10 +68,10 @@ export function DrawPassReveal({
       <Step key={page} entry={entry} step={step} name={name} />
       {view.me === view.host ? (
         <div className="dp-nav">
-          <button type="button" className="btn" disabled={page === 0} onClick={() => sendMove({ nav: 'prev' })}>
+          <Button className="btn" disabled={page === 0} onClick={() => sendMove({ nav: 'prev' })}>
             <ChevronLeft size={18} /> {t`Precedente`}
-          </button>
-          <button type="button" className="btn primary" onClick={() => sendMove({ nav: 'next' })}>
+          </Button>
+          <Button className="btn primary" onClick={() => sendMove({ nav: 'next' })}>
             {last ? (
               <>
                 {t`Fine`} <PartyPopper size={18} />
@@ -80,7 +81,7 @@ export function DrawPassReveal({
                 {t`Successivo`} <ChevronRight size={18} />
               </>
             )}
-          </button>
+          </Button>
         </div>
       ) : (
         <p className="hint center">{t`${ph({ host })} sfoglia gli album per tutti.`}</p>
@@ -114,9 +115,9 @@ export function DrawPassSummary({ view, name }: { view: DrawPassView; name: Name
       <h2>{t`Tutti gli album`}</h2>
       <div className="dp-tabs" role="group" aria-label={t`Tutti gli album`}>
         {view.players.map((id, i) => (
-          <button key={id} type="button" aria-pressed={i === open} onClick={() => setOpen(i)}>
+          <Button key={id} aria-pressed={i === open} onClick={() => setOpen(i)}>
             {name(i)}
-          </button>
+          </Button>
         ))}
       </div>
       {view.albums![open].map((entry, step) => (
