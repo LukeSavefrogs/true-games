@@ -19,12 +19,13 @@ El formato se basa en [Keep a Changelog](https://keepachangelog.com/es-ES/1.1.0/
 - **Juego de la Oca**: la lista de los jugadores muestra la casilla a la que ha llegado cada uno. En el ordenador, o con el teléfono en horizontal, los dados están al lado del tablero, siempre a la vista.
 - **Ludo**: en el ordenador, o con el teléfono en horizontal, el dado está al lado del tablero, siempre a la vista.
 - **Change!**: cada grupo de cartas tiene en la esquina el avatar de su jugador.
-- **Scopa y Dominó**: la mesa es como en los demás juegos de cartas, con los jugadores en ella y de quién es el turno arriba.
+- **Scopa, Dominó y Rubamazzo**: la mesa es como en los demás juegos de cartas, con los jugadores en ella y de quién es el turno arriba.
 
 ### Corregido
 
 - **5 Dice**: los dados quedan a la vista en cualquier pantalla, debajo de la hoja de puntos o al lado, y en el móvil la hoja se desplaza dentro de su recuadro, con tu columna más grande que las demás. Toca la cara encima de una columna para ver de quién es, con sus puntos.
 - **Salas**: en el ordenador, la fila de los jugadores ahora está alineada con el resto de la página.
+- **Salas**: en los móviles pequeños el código de la sala ya no se sale de la pantalla.
 
 ## [0.13.0] - 2026-12-21
 

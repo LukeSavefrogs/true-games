@@ -19,12 +19,13 @@ Il formato si basa su [Keep a Changelog](https://keepachangelog.com/it-IT/1.1.0/
 - **Gioco dell'Oca**: l'elenco dei giocatori mostra la casella raggiunta da ognuno. Su computer, o con il telefono in orizzontale, i dadi sono accanto al tabellone, sempre in vista.
 - **Ludo**: su computer, o con il telefono in orizzontale, il dado è accanto al tabellone, sempre in vista.
 - **Change!**: ogni gruppo di carte ha sull'angolo l'avatar del suo giocatore.
-- **Scopa e Domino**: il tavolo è come negli altri giochi di carte, con i giocatori sopra e di chi è il turno in alto.
+- **Scopa, Domino e Rubamazzo**: il tavolo è come negli altri giochi di carte, con i giocatori sopra e di chi è il turno in alto.
 
 ### Corretto
 
 - **5 Dice**: i dadi restano in vista su ogni schermo, sotto la tabella dei punti o accanto, e sul telefono la tabella scorre nel suo riquadro, con la tua colonna più grande delle altre. Tocca il volto sopra una colonna per vedere di chi è, con i suoi punti.
 - **Stanze**: su computer, la riga dei giocatori ora è allineata al resto della pagina.
+- **Stanze**: sui telefoni piccoli il codice della stanza non esce più dallo schermo.
 
 ## [0.13.0] - 2026-12-21
 

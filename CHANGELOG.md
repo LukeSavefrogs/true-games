@@ -19,12 +19,13 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 - **Game of the Goose**: the list of the players shows the square each one has reached. On a computer, or with the phone on its side, the dice are beside the board, always in sight.
 - **Ludo**: on a computer, or with the phone on its side, the die is beside the board, always in sight.
 - **Change!**: each group of cards has the picture of its player on the corner.
-- **Scopa and Dominoes**: the table looks like the other card games, with the players on it and whose turn it is at the top.
+- **Scopa, Dominoes and Rubamazzo**: the table looks like the other card games, with the players on it and whose turn it is at the top.
 
 ### Fixed
 
 - **5 Dice**: the dice stay in sight on every screen, below the score sheet or beside it, and on a phone the sheet scrolls inside its own box, with your column bigger than the others. Tap the face over a column to see whose it is, with their points.
 - **Rooms**: on a computer, the row with the players is now in line with the rest of the page.
+- **Rooms**: on small phones the code of the room no longer goes off the screen.
 
 ## [0.13.0] - 2026-12-21
 
