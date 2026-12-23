@@ -66,9 +66,14 @@ export const DRAWPASS_OPTIONS: readonly GameOption[] = [
         label: msg('Classica'),
         tagline: msg('Il disegno a catena'),
         steps: [
-          msg('Ognuno scrive una frase segreta, e chi la riceve la disegna.'),
-          msg('Il giocatore dopo prova a indovinare il disegno, e quello dopo ancora ridisegna ciò che ha capito.'),
-          msg('Alla fine si svela la buffa catena di disegni e frasi!'),
+          { icon: 'write', text: msg('Ognuno scrive una frase segreta, e chi la riceve la disegna.') },
+          {
+            icon: 'draw',
+            text: msg(
+              'Il giocatore dopo prova a indovinare il disegno, e quello dopo ancora ridisegna ciò che ha capito.',
+            ),
+          },
+          { icon: 'reveal', text: msg('Alla fine si svela la buffa catena di disegni e frasi!') },
         ],
       },
       {
@@ -76,9 +81,15 @@ export const DRAWPASS_OPTIONS: readonly GameOption[] = [
         label: 'Sketch & Guess',
         tagline: msg('Sfida di velocità e indovinelli'),
         steps: [
-          msg('A turno, un giocatore sceglie 1 parola tra 3 e la disegna.'),
-          msg('Tutti gli altri guardano il disegno in diretta e cercano di indovinarlo in chat.'),
-          msg('Più sei veloce a indovinare, o più persone indovinano il tuo disegno, più punti ottieni!'),
+          { icon: 'draw', text: msg('A turno, un giocatore sceglie 1 parola tra 3 e la disegna.') },
+          {
+            icon: 'guess',
+            text: msg('Tutti gli altri guardano il disegno in diretta e cercano di indovinarlo in chat.'),
+          },
+          {
+            icon: 'win',
+            text: msg('Più sei veloce a indovinare, o più persone indovinano il tuo disegno, più punti ottieni!'),
+          },
         ],
       },
     ],

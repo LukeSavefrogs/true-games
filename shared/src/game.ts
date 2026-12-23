@@ -5,12 +5,18 @@ export interface GameResult {
   winners: PlayerId[];
 }
 
+/** A step of how to play, with its picture. */
+export interface OptionStep {
+  icon: 'write' | 'draw' | 'reveal' | 'guess' | 'win';
+  text: string;
+}
+
 export interface OptionChoice {
   value: string;
   label: string;
   /** With `steps`, the choices are cards that explain themselves (e.g. two ways to play) instead of a list. */
   tagline?: string;
-  steps?: readonly string[];
+  steps?: readonly OptionStep[];
 }
 
 /**

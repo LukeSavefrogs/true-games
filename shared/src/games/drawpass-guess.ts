@@ -6,6 +6,8 @@ import { DRAWPASS_MAX_POINTS, DRAWPASS_MAX_STROKES, readPoints, readStrokes, thi
 import type { DrawPassStroke } from './drawpass-strokes';
 import { SKETCH_LEVELS, sketchWords, type SketchLevel } from './drawpass-words';
 
+export type { SketchLevel };
+
 /*
  * Sketch & Guess, the real-time mode of DrawPass: in turn, a player draws one
  * of three words while the others watch the drawing being made and write what
