@@ -771,6 +771,7 @@ msgstr "Watercolor"
 #: ../shared/src/games/chess.ts
 #: ../shared/src/games/dama.ts
 #: ../shared/src/games/domino.ts
+#: ../shared/src/games/drawpass-guess.ts
 #: ../shared/src/games/drawpass.ts
 #: ../shared/src/games/farkle.ts
 #: ../shared/src/games/fivedice.ts
@@ -798,6 +799,7 @@ msgstr "The game is over"
 #: ../shared/src/games/battleship.ts
 #: ../shared/src/games/chess.ts
 #: ../shared/src/games/dama.ts
+#: ../shared/src/games/drawpass-guess.ts
 #: ../shared/src/games/drawpass.ts
 #: ../shared/src/games/hangman.ts
 #: ../shared/src/games/mole.ts
@@ -817,6 +819,7 @@ msgstr "You're not in this game"
 #: ../shared/src/games/chess.ts
 #: ../shared/src/games/dama.ts
 #: ../shared/src/games/domino.ts
+#: ../shared/src/games/drawpass-guess.ts
 #: ../shared/src/games/drawpass.ts
 #: ../shared/src/games/farkle.ts
 #: ../shared/src/games/fivedice.ts
@@ -1512,6 +1515,7 @@ msgstr "Long (2005 points)"
 
 #. js-lingui-explicit-id
 #: ../shared/src/games/burraco.ts
+#: ../shared/src/games/drawpass-guess.ts
 msgid "Tempo per turno"
 msgstr "Time per turn"
 
@@ -1821,6 +1825,112 @@ msgid "Scegli dove attaccare la tessera"
 msgstr "Choose where to place the tile"
 
 #. js-lingui-explicit-id
+#: ../shared/src/games/drawpass-guess.ts
+msgid "Numero di giri"
+msgstr "Number of rounds"
+
+#. js-lingui-explicit-id
+#: ../shared/src/games/drawpass-guess.ts
+msgid "In ogni giro disegnano tutti, una volta a testa."
+msgstr "In each round everyone draws once."
+
+#. js-lingui-explicit-id
+#: ../shared/src/games/drawpass-guess.ts
+msgid "Parole personalizzate"
+msgstr "Custom words"
+
+#. js-lingui-explicit-id
+#: ../shared/src/games/drawpass-guess.ts
+msgid "Separate da virgole. Si aggiungono a quelle del gioco, e gli altri non le vedono."
+msgstr "Separated by commas. They are added to the game's words, and the others don't see them."
+
+#. js-lingui-explicit-id
+#: ../shared/src/games/drawpass-guess.ts
+msgid "Non tocca a te disegnare"
+msgstr "It's not your turn to draw"
+
+#. js-lingui-explicit-id
+#: ../shared/src/games/drawpass-guess.ts
+msgid "Chi disegna non può scrivere in chat"
+msgstr "Whoever draws can't write in the chat"
+
+#. js-lingui-explicit-id
+#: ../shared/src/games/drawpass-guess.ts
+msgid "Aspetta che inizi il disegno"
+msgstr "Wait for the drawing to start"
+
+#. js-lingui-explicit-id
+#: ../shared/src/games/drawpass-guess.ts
+msgid "Hai già indovinato"
+msgstr "You have already guessed it"
+
+#. js-lingui-explicit-id
+#: ../shared/src/games/drawpass-guess.ts
+#: ../shared/src/games/drawpass.ts
+#: ../shared/src/games/segreti.ts
+msgid "Scrivi qualcosa prima di inviare"
+msgstr "Write something before sending"
+
+#. js-lingui-explicit-id
+#: ../shared/src/games/drawpass-guess.ts
+#: ../shared/src/games/drawpass.ts
+msgid "Disegno non valido"
+msgstr "Invalid drawing"
+
+#. js-lingui-explicit-id
+#: ../shared/src/games/drawpass.ts
+#: ../shared/src/games/farkle.ts
+#: ../shared/src/games/forza4.ts
+#: ../shared/src/games/hangman.ts
+msgid "Modalità"
+msgstr "Mode"
+
+#. js-lingui-explicit-id
+#: ../shared/src/games/drawpass.ts
+msgid "Classica"
+msgstr "Classic"
+
+#. js-lingui-explicit-id
+#: ../shared/src/games/drawpass.ts
+msgid "Il disegno a catena"
+msgstr "The drawing chain"
+
+#. js-lingui-explicit-id
+#: ../shared/src/games/drawpass.ts
+msgid "Ognuno scrive una frase segreta, e chi la riceve la disegna."
+msgstr "Everyone writes a secret sentence, and whoever receives it draws it."
+
+#. js-lingui-explicit-id
+#: ../shared/src/games/drawpass.ts
+msgid "Il giocatore dopo prova a indovinare il disegno, e quello dopo ancora ridisegna ciò che ha capito."
+msgstr "The next player tries to guess the drawing, and the one after draws what they understood."
+
+#. js-lingui-explicit-id
+#: ../shared/src/games/drawpass.ts
+msgid "Alla fine si svela la buffa catena di disegni e frasi!"
+msgstr "At the end, the funny chain of drawings and sentences is revealed!"
+
+#. js-lingui-explicit-id
+#: ../shared/src/games/drawpass.ts
+msgid "Sfida di velocità e indovinelli"
+msgstr "A race to guess first"
+
+#. js-lingui-explicit-id
+#: ../shared/src/games/drawpass.ts
+msgid "A turno, un giocatore sceglie 1 parola tra 3 e la disegna."
+msgstr "In turn, a player picks 1 word out of 3 and draws it."
+
+#. js-lingui-explicit-id
+#: ../shared/src/games/drawpass.ts
+msgid "Tutti gli altri guardano il disegno in diretta e cercano di indovinarlo in chat."
+msgstr "Everyone else watches the drawing live and tries to guess it in the chat."
+
+#. js-lingui-explicit-id
+#: ../shared/src/games/drawpass.ts
+msgid "Più sei veloce a indovinare, o più persone indovinano il tuo disegno, più punti ottieni!"
+msgstr "The faster you guess, or the more people guess your drawing, the more points you get!"
+
+#. js-lingui-explicit-id
 #: ../shared/src/games/drawpass.ts
 msgid "Frasi da disegnare"
 msgstr "Sentences to draw"
@@ -1837,8 +1947,8 @@ msgstr "Made up by the game"
 
 #. js-lingui-explicit-id
 #: ../shared/src/games/drawpass.ts
-msgid "Lingua delle frasi"
-msgstr "Language of the sentences"
+msgid "Lingua"
+msgstr "Language"
 
 #. js-lingui-explicit-id
 #: ../shared/src/games/drawpass.ts
@@ -1896,24 +2006,6 @@ msgstr "The time for this turn is over"
 #: ../shared/src/games/segreti.ts
 msgid "Hai già inviato"
 msgstr "You've already sent it"
-
-#. js-lingui-explicit-id
-#: ../shared/src/games/drawpass.ts
-#: ../shared/src/games/segreti.ts
-msgid "Scrivi qualcosa prima di inviare"
-msgstr "Write something before sending"
-
-#. js-lingui-explicit-id
-#: ../shared/src/games/drawpass.ts
-msgid "Disegno non valido"
-msgstr "Invalid drawing"
-
-#. js-lingui-explicit-id
-#: ../shared/src/games/farkle.ts
-#: ../shared/src/games/forza4.ts
-#: ../shared/src/games/hangman.ts
-msgid "Modalità"
-msgstr "Mode"
 
 #. js-lingui-explicit-id
 #: ../shared/src/games/farkle.ts
@@ -4151,6 +4243,7 @@ msgstr "Theme: dark"
 #: src/games/chess/ChessTable.tsx
 #: src/games/dama/DamaTable.tsx
 #: src/games/domino/DominoTable.tsx
+#: src/games/drawpass/SketchGuess.tsx
 #: src/games/forza4/Forza4Table.tsx
 #: src/games/memory/MemoryTable.tsx
 #: src/games/rubamazzo/RubamazzoTable.tsx
@@ -4296,6 +4389,7 @@ msgid "{n, plural, one {mangia # frutto in una partita} other {mangia # frutti i
 msgstr "{n, plural, one {eat # fruit in one game} other {eat # fruits in one game}}"
 
 #: src/components/missionRules.ts
+#: src/games/drawpass/DrawPassRules.tsx
 #: src/games/snake/SnakeCollection.tsx
 #: src/games/snake/SnakeLocal.tsx
 #: src/games/soloRecords.ts
@@ -4308,6 +4402,7 @@ msgstr "Classic"
 #: src/games/blocks/BlocksLocal.tsx
 #: src/games/chess/ChessLocal.tsx
 #: src/games/dama/DamaLocal.tsx
+#: src/games/drawpass/SketchGuess.tsx
 #: src/games/farkle/FarkleLocal.tsx
 #: src/games/fivedice/FiveDiceLocal.tsx
 #: src/games/forza4/Forza4Local.tsx
@@ -4346,6 +4441,7 @@ msgstr "Medium"
 #: src/games/blocks/BlocksLocal.tsx
 #: src/games/chess/ChessLocal.tsx
 #: src/games/dama/DamaLocal.tsx
+#: src/games/drawpass/SketchGuess.tsx
 #: src/games/farkle/FarkleLocal.tsx
 #: src/games/fivedice/FiveDiceLocal.tsx
 #: src/games/forza4/Forza4Local.tsx
@@ -4931,6 +5027,7 @@ msgstr "Air hockey table"
 #: src/games/battleship/BattleshipLocal.tsx
 #: src/games/chess/ChessLocal.tsx
 #: src/games/dama/DamaLocal.tsx
+#: src/games/drawpass/SketchGuess.tsx
 #: src/games/farkle/FarkleLocal.tsx
 #: src/games/fivedice/FiveDiceLocal.tsx
 #: src/games/forza4/Forza4Local.tsx
@@ -5155,6 +5252,7 @@ msgstr "Full rows and columns are cleared."
 #: src/games/blockpuzzle/BlockPuzzleLocal.tsx
 #: src/games/blocks/BlocksLocal.tsx
 #: src/games/domino/DominoTable.tsx
+#: src/games/drawpass/SketchGuess.tsx
 #: src/games/farkle/FarkleTable.tsx
 #: src/games/kaboo/KabooTable.tsx
 #: src/games/mole/LocalDuel.tsx
@@ -6015,6 +6113,7 @@ msgstr "Roll the dice"
 #: src/games/boardrent/BoardRentTable.tsx
 #: src/games/drawpass/DrawPassOnline.tsx
 #: src/games/drawpass/DrawPassTurn.tsx
+#: src/games/drawpass/SketchGuess.tsx
 #: src/games/segreti/SegretiOnline.tsx
 #: src/games/solitaire/SolitaireTable.tsx
 msgid "Tempo rimasto"
@@ -7803,6 +7902,7 @@ msgid "Tempo scaduto: qui non c'è niente."
 msgstr "Time ran out: there's nothing here."
 
 #: src/games/drawpass/DrawPassAlbums.tsx
+#: src/games/drawpass/SketchGuess.tsx
 msgid "Disegno di {author}"
 msgstr "Drawing by {author}"
 
@@ -7863,8 +7963,16 @@ msgid "Tutti disegnano…"
 msgstr "Everyone is drawing…"
 
 #: src/games/drawpass/DrawPassRules.tsx
-msgid "Passarsi frasi e disegni come nel telefono senza fili, e ridere di come si trasformano."
-msgstr "Pass sentences and drawings along, as in the telephone game, and laugh at how they change."
+msgid "Classica: passarsi frasi e disegni come nel telefono senza fili, e ridere di come si trasformano."
+msgstr "Classic: pass sentences and drawings along as in the telephone game, and laugh at how they change."
+
+#: src/games/drawpass/DrawPassRules.tsx
+msgid "Sketch & Guess: indovinare per primi il disegno degli altri, mentre lo fanno."
+msgstr "Sketch & Guess: be the first to guess what the others are drawing, while they draw it."
+
+#: src/games/drawpass/DrawPassRules.tsx
+msgid "L'host sceglie la modalità nella stanza, prima di iniziare."
+msgstr "The host picks the mode in the room, before starting."
 
 #: src/games/drawpass/DrawPassRules.tsx
 msgid "Ogni giocatore ha un album. Si gioca tutti insieme, e a ogni turno gli album passano al giocatore dopo."
@@ -7907,8 +8015,44 @@ msgid "In 2 giocatori le frasi le genera sempre il gioco, e le vede solo chi dis
 msgstr "With 2 players the game always makes up the sentences, and only the one drawing sees them. Take turns drawing and guessing, each time with a new sentence, for 4 or 6 turns as the host chooses."
 
 #: src/games/drawpass/DrawPassRules.tsx
-msgid "Non vince nessuno: alla fine l'host sfoglia gli album per tutti, un passaggio alla volta. Online tutti ricevono gli stessi punti, come in un pareggio."
-msgstr "Nobody wins: at the end the host turns the pages of the albums for everyone, one step at a time. Online everyone gets the same points, as in a draw."
+msgid "A turno, un giocatore ha {chooseSeconds} secondi per scegliere una parola tra tre, poi la disegna."
+msgstr "In turn, a player has {chooseSeconds} seconds to pick one word out of three, then draws it."
+
+#: src/games/drawpass/DrawPassRules.tsx
+msgid "Gli altri vedono il disegno mentre nasce e scrivono in chat che cos'è. Con il tempo compaiono una o due lettere della parola."
+msgstr "The others see the drawing as it is made and write in the chat what it is. As time passes, one or two letters of the word appear."
+
+#: src/games/drawpass/DrawPassRules.tsx
+msgid "Se la risposta è quasi giusta, solo tu leggi \"Fuochino!\". Se è giusta, gli altri sanno che hai indovinato, ma non la parola."
+msgstr "If your answer is almost right, only you read \"So close!\". If it's right, the others know that you guessed, but not the word."
+
+#: src/games/drawpass/DrawPassRules.tsx
+msgid "Il turno finisce quando hanno indovinato tutti, o quando scade il tempo. In ogni giro disegnano tutti una volta."
+msgstr "The turn ends when everyone has guessed, or when the time is up. In each round everyone draws once."
+
+#: src/games/drawpass/DrawPassRules.tsx
+msgid "Chi indovina prende da {guessMax} a {guessMin} punti: più è veloce, più ne prende."
+msgstr "Whoever guesses gets from {guessMax} to {guessMin} points: the faster, the more."
+
+#: src/games/drawpass/DrawPassRules.tsx
+msgid "Chi disegna prende fino a {drawMax} punti, in base a quanti indovinano. Non può scrivere in chat, e non vale scrivere la parola sul foglio."
+msgstr "Whoever draws gets up to {drawMax} points, depending on how many guess. They can't write in the chat, and writing the word on the sheet is not allowed."
+
+#: src/games/drawpass/DrawPassRules.tsx
+msgid "L'host sceglie da 2 a 5 giri, il tempo per turno (60, 80 o 100 secondi) e, se vuole, aggiunge parole sue."
+msgstr "The host picks from 2 to 5 rounds, the time per turn (60, 80 or 100 seconds) and can add their own words."
+
+#: src/games/drawpass/DrawPassRules.tsx
+msgid "Classica: non vince nessuno. Alla fine l'host sfoglia gli album per tutti, un passaggio alla volta. Online tutti ricevono gli stessi punti, come in un pareggio."
+msgstr "Classic: nobody wins. At the end the host turns the pages of the albums for everyone, one step at a time. Online everyone gets the same points, as in a draw."
+
+#: src/games/drawpass/DrawPassRules.tsx
+msgid "Sketch & Guess: vince chi ha più punti alla fine dei giri."
+msgstr "Sketch & Guess: whoever has the most points at the end of the rounds wins."
+
+#: src/games/drawpass/DrawPassSheet.tsx
+msgid "Foglio da disegno"
+msgstr "Drawing sheet"
 
 #: src/games/drawpass/DrawPassTools.tsx
 msgid "Bianco"
@@ -8008,6 +8152,7 @@ msgid "La tua frase"
 msgstr "Your sentence"
 
 #: src/games/drawpass/DrawPassTurn.tsx
+#: src/games/drawpass/SketchGuess.tsx
 msgid "La tua risposta"
 msgstr "Your answer"
 
@@ -8025,6 +8170,7 @@ msgid "Caratteri rimasti: {left}"
 msgstr "Characters left: {left}"
 
 #: src/games/drawpass/DrawPassTurn.tsx
+#: src/games/drawpass/SketchGuess.tsx
 msgid "Invia"
 msgstr "Send"
 
@@ -8033,6 +8179,7 @@ msgid "Disegna quello che vuoi"
 msgstr "Draw whatever you like"
 
 #: src/games/drawpass/DrawPassTurn.tsx
+#: src/games/drawpass/SketchGuess.tsx
 msgid "Disegna"
 msgstr "Draw this"
 
@@ -8044,9 +8191,89 @@ msgstr "Time is running out!"
 msgid "Chi doveva scrivere non ha fatto in tempo: disegna quello che vuoi."
 msgstr "The player before you ran out of time to write: draw whatever you like."
 
-#: src/games/drawpass/DrawPassTurn.tsx
-msgid "Foglio da disegno"
-msgstr "Drawing sheet"
+#: src/games/drawpass/SketchGuess.tsx
+msgid "Ha indovinato"
+msgstr "Has guessed it"
+
+#: src/games/drawpass/SketchGuess.tsx
+msgid "Giro {round} di {rounds}"
+msgstr "Round {round} of {rounds}"
+
+#: src/games/drawpass/SketchGuess.tsx
+msgid "Scegli la parola da disegnare"
+msgstr "Pick the word to draw"
+
+#: src/games/drawpass/SketchGuess.tsx
+msgid "Turno di {player}: sta scegliendo la parola…"
+msgstr "{player}'s turn: picking the word…"
+
+#: src/games/drawpass/SketchGuess.tsx
+msgid "Personalizzata"
+msgstr "Custom"
+
+#: src/games/drawpass/SketchGuess.tsx
+msgid "Preparati a indovinare: più sei veloce, più punti ottieni."
+msgstr "Get ready to guess: the faster you are, the more points you get."
+
+#: src/games/drawpass/SketchGuess.tsx
+msgid "Chiudi il suggerimento"
+msgstr "Close the tip"
+
+#: src/games/drawpass/SketchGuess.tsx
+msgid "Tocca a te! Disegna \"{word}\" per farla indovinare agli altri."
+msgstr "It's your turn! Draw \"{word}\" for the others to guess."
+
+#: src/games/drawpass/SketchGuess.tsx
+msgid "{letters, plural, one {Parola di # lettera: {known}} other {Parola di # lettere: {known}}}"
+msgstr "{letters, plural, one {Word of # letter: {known}} other {Word of # letters: {known}}}"
+
+#: src/games/drawpass/SketchGuess.tsx
+msgid "Guarda il disegno e scrivi la parola in chat prima che scada il tempo!"
+msgstr "Watch the drawing and write the word in the chat before the time is up!"
+
+#: src/games/drawpass/SketchGuess.tsx
+msgid "Hai indovinato! +{points}"
+msgstr "You guessed it! +{points}"
+
+#: src/games/drawpass/SketchGuess.tsx
+msgid "Scrivi la parola"
+msgstr "Write the word"
+
+#: src/games/drawpass/SketchGuess.tsx
+msgid "Chat"
+msgstr "Chat"
+
+#: src/games/drawpass/SketchGuess.tsx
+msgid "Qui compaiono le risposte."
+msgstr "The answers appear here."
+
+#: src/games/drawpass/SketchGuess.tsx
+msgid "{player} ha indovinato!"
+msgstr "{player} guessed it!"
+
+#: src/games/drawpass/SketchGuess.tsx
+msgid "Fuochino!"
+msgstr "So close!"
+
+#: src/games/drawpass/SketchGuess.tsx
+msgid "La parola era \"{word}\""
+msgstr "The word was \"{word}\""
+
+#: src/games/drawpass/SketchGuess.tsx
+msgid "Non l'ha indovinata nessuno."
+msgstr "Nobody guessed it."
+
+#: src/games/drawpass/SketchGuess.tsx
+msgid "Ha disegnato"
+msgstr "Drew it"
+
+#: src/games/drawpass/SketchGuess.tsx
+msgid "Classifica finale"
+msgstr "Final ranking"
+
+#: src/games/drawpass/SketchGuess.tsx
+msgid "{score, plural, one {# punto} other {# punti}}"
+msgstr "{score, plural, one {# point} other {# points}}"
 
 #: src/games/farkle/FarkleCombos.tsx
 msgid "Singolo 1"
@@ -12985,6 +13212,10 @@ msgstr "One-player game: games give no points, which are earned only with missio
 #: src/pages/GamePage.tsx
 msgid "Le partite online assegnano punti in base alla durata: vittoria da {winMin} a {winMax}, pareggio da {drawMin} a {drawMax}, sconfitta fino a {lossMax}."
 msgstr "Online games award points based on how long they last: a win from {winMin} to {winMax}, a draw from {drawMin} to {drawMax}, a loss up to {lossMax}."
+
+#: src/pages/GamePage.tsx
+msgid "Nelle modalità senza vincitore tutti ricevono da {drawMin} a {drawMax} punti, in base alla durata. Nelle altre: vittoria da {winMin} a {winMax}, sconfitta fino a {lossMax}."
+msgstr "In the modes without a winner everyone gets from {drawMin} to {drawMax} points, depending on the length. In the others: a win from {winMin} to {winMax}, a loss up to {lossMax}."
 
 #: src/pages/GamePage.tsx
 msgid "Qui non c'è un vincitore: tutti ricevono da {drawMin} a {drawMax} punti, in base alla durata."

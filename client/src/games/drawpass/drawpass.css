@@ -453,3 +453,196 @@
     text-align: left;
   }
 }
+
+/* Sketch & Guess: the same sheet and card, with the answers below it (or beside it). */
+.sk-choices {
+  display: grid;
+  gap: 0.6rem;
+}
+.sk-choices .btn {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 0.8rem;
+}
+.sk-choices b {
+  font-size: 1.15rem;
+  overflow-wrap: anywhere;
+}
+.sk-tip {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  margin: 0;
+  padding: 0.5rem 0.5rem 0.5rem 0.8rem;
+  border-radius: 12px;
+  background: var(--mint);
+  color: var(--ink);
+  font-weight: 600;
+}
+.sk-tip span {
+  flex: 1;
+  overflow-wrap: anywhere;
+}
+.sk-tip button {
+  display: grid;
+  place-items: center;
+  width: 2rem;
+  height: 2rem;
+  padding: 0;
+  border: 0;
+  background: none;
+}
+.sk-mask {
+  display: flex;
+  flex: 1;
+  flex-wrap: wrap;
+  align-items: end;
+  gap: 0.3rem 0.9rem;
+  margin: 0;
+}
+.sk-mask > span {
+  display: flex;
+  gap: 0.25rem;
+}
+.sk-letter {
+  display: grid;
+  place-items: center;
+  width: 1.05rem;
+  height: 1.6rem;
+  border-bottom: 3px solid var(--accent);
+  font-size: 1.15rem;
+  font-weight: 700;
+  text-transform: uppercase;
+}
+.sk-mask small {
+  color: var(--muted);
+}
+.sk-watch .dp-head {
+  flex-wrap: nowrap;
+}
+.sk-watch .dp-head .dp-sentence {
+  flex: 1;
+  padding-block: 0.35rem;
+}
+.sk-guess {
+  display: flex;
+  gap: 0.5rem;
+}
+.sk-guess input {
+  flex: 1;
+  min-width: 0;
+}
+.sk-done {
+  margin: 0;
+  color: var(--ok);
+  font-weight: 700;
+}
+.sk-chat {
+  display: grid;
+  align-content: start;
+  gap: 0.25rem;
+  height: 6.5rem;
+  margin: 0;
+  padding: 0.5rem 0.7rem;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  border-radius: 12px;
+  background: var(--bg-2);
+  list-style: none;
+  overflow-wrap: anywhere;
+}
+.sk-chat .right {
+  color: var(--ok);
+  font-weight: 700;
+}
+.sk-chat .close strong {
+  color: var(--warn);
+}
+.sk-draw .sk-chat {
+  height: 4.2rem;
+}
+.sk-recap {
+  display: grid;
+  gap: 0.5rem;
+}
+.sk-recap h2 {
+  margin: 0;
+  overflow-wrap: anywhere;
+}
+.sk-recap p {
+  margin: 0;
+}
+.sk-recap ul,
+.sk-podium,
+.sk-rest {
+  display: grid;
+  gap: 0.3rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.sk-recap li,
+.sk-rest li {
+  display: flex;
+  justify-content: space-between;
+  gap: 0.8rem;
+}
+.sk-final h2 {
+  margin: 0;
+  text-align: center;
+}
+.sk-podium {
+  grid-auto-flow: column;
+  grid-auto-columns: minmax(0, 9rem);
+  justify-content: center;
+  align-items: end;
+  gap: 0.5rem;
+  text-align: center;
+}
+.sk-podium li {
+  display: grid;
+  gap: 0.2rem;
+}
+/* The winner in the middle, as on a real podium. */
+.sk-podium li:first-child:not(:last-child) {
+  order: 1;
+}
+.sk-podium li:nth-child(3) {
+  order: 2;
+}
+.sk-name {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font-weight: 700;
+}
+.sk-step {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 0.2rem;
+  height: 3.2rem;
+  border-radius: 12px 12px 0 0;
+  background: var(--lavender);
+  color: var(--ink);
+  font-weight: 700;
+}
+.place-1 .sk-step {
+  height: 6rem;
+}
+.place-2 .sk-step {
+  height: 4.4rem;
+}
+.sk-rest li {
+  justify-content: start;
+}
+.sk-rest b {
+  margin-left: auto;
+}
+.room .sk-watch .dp-paper {
+  max-width: max(220px, min(100%, 100dvh - 27rem));
+}
+.room .sk-draw .dp-paper {
+  max-width: max(220px, min(100%, 100dvh - 26rem));
+}
