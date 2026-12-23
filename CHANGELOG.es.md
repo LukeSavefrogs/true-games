@@ -24,7 +24,7 @@ El formato se basa en [Keep a Changelog](https://keepachangelog.com/es-ES/1.1.0/
 - **Scopa, Dominó y Rubamazzo**: la mesa es como en los demás juegos de cartas, con los jugadores en ella y de quién es el turno arriba.
 - **Teclado y lectores de pantalla**: las ventanas, los menús, las listas y los ajustes se usan sin ratón y sin tocar la pantalla, y al cerrar una ventana vuelves adonde estabas.
 - **Reglas de los juegos y ajustes**: lo que activas y desactivas ahora es un interruptor, y las listas son iguales en todos los dispositivos.
-- **Invitar amigos**: **Compartir con un enlace** envía el enlace de la sala a cualquiera, por WhatsApp, Telegram u otra app. Los amigos desconectados que reciben la invitación con una notificación tienen el texto **Notificaciones activadas**.
+- **Invitar amigos**: **Compartir con un enlace** envía el enlace de la sala a cualquiera, por WhatsApp, Telegram u otra app. Los amigos desconectados que reciben la invitación con una notificación tienen el texto **Notificaciones activadas**. También puedes buscar a tus amigos por nombre.
 - **Página de inicio**: el sitio se abre directamente en la elección de los juegos, sin la pantalla de bienvenida. En los teléfonos, el nombre del sitio está junto al logo, salvo en las pantallas más pequeñas.
 - **Lista de juegos**: la búsqueda y **Filtros** quedan a la vista mientras te desplazas por los juegos.
 - **Misiones**: cada juego en línea tiene ahora tres logros, y tres desafíos contrarreloj si tiene ganador, en lugar de uno. En el perfil están agrupadas por juego, toca un juego para abrir o cerrar sus misiones.
