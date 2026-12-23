@@ -1,12 +1,12 @@
 import { t } from '@lingui/core/macro';
 import { VISIBILITIES, type Account, type Visibility } from '@veroplay/shared';
-import { EyeOff, Globe, Lock, type LucideIcon } from 'lucide-react';
+import { Ghost, Globe, Lock, type LucideIcon } from 'lucide-react';
 import { useState } from 'react';
 import { tError } from '../i18n';
 import { changeVisibility } from '../net/account';
 import { Choice } from './ui/Choice';
 
-const ICONS: Record<Visibility, LucideIcon> = { public: Globe, private: Lock, invisible: EyeOff };
+const ICONS: Record<Visibility, LucideIcon> = { public: Globe, private: Lock, invisible: Ghost };
 
 /** Visibility section of the profile: who can find the account. */
 export function VisibilitySection({ account }: { account: Account }) {
