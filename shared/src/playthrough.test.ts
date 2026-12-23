@@ -19,7 +19,14 @@ import { chess, chessCell, type ChessState } from './games/chess';
 import { dama, damaCpuMove, type DamaState } from './games/dama';
 import { briscola, briscolaCpuMove, briscolaView, type BriscolaState } from './games/briscola';
 import { domino, dominoCpuMove, dominoView, type DominoState } from './games/domino';
-import { drawpass, drawPassKind, drawPassView, type DrawPassState } from './games/drawpass';
+import {
+  drawpass,
+  drawPassKind,
+  drawPassView,
+  sketchDrawer,
+  type DrawPassState,
+  type SketchState,
+} from './games/drawpass';
 import { segreti, segretiView, type SegretiState } from './games/segreti';
 import { farkle, farkleCpuMove, type FarkleLevel, type FarkleState } from './games/farkle';
 import { fivedice, fiveDiceCpuMove, type FiveDiceLevel, type FiveDiceState } from './games/fivedice';
@@ -172,7 +179,7 @@ const cases = [
     total: 28,
   } satisfies Case<DominoState>,
   {
-    game: drawpass,
+    game: drawpass as unknown as TurnBasedGame<DrawPassState, unknown>,
     players: [2, 3, 4, 10],
     options: [{ turns: '4' }, { turns: '6' }, { phrases: 'game' }],
     cpu: (s: DrawPassState) =>
@@ -184,6 +191,22 @@ const cases = [
     // Everyone sends in order, then the host shows the albums.
     anyone: (s: DrawPassState) => s.players[s.phase === 'reveal' ? s.host : drawPassView(s, null).ready.indexOf(false)],
   } satisfies Case<DrawPassState>,
+  {
+    game: drawpass as unknown as TurnBasedGame<SketchState, unknown>,
+    players: [2, 3, 10],
+    options: [
+      { mode: 'guess', rounds: '2' },
+      { mode: 'guess', rounds: '5', words: 'gnomo, zattera, sasso' },
+    ],
+    cpu: (s: SketchState) => (s.phase === 'choose' ? { turn: s.turn, pick: 2 } : { turn: s.turn, guess: s.word }),
+    // Everyone guesses in order; the recap ends by itself.
+    anyone: (s: SketchState) =>
+      s.phase === 'choose'
+        ? s.players[sketchDrawer(s)]
+        : s.phase === 'draw'
+          ? s.players[s.gained.findIndex((g, i) => g === null && i !== sketchDrawer(s))]
+          : null,
+  } satisfies Case<SketchState>,
   {
     game: segreti,
     players: [2, 3, 10],

@@ -1,0 +1,70 @@
+import type { Lang } from '../i18n';
+
+export const SKETCH_LEVELS = ['easy', 'medium', 'hard'] as const;
+export type SketchLevel = (typeof SKETCH_LEVELS)[number];
+
+/** Words to draw in Sketch & Guess, by how hard they are to draw. Same order in every language. */
+const LISTS: Record<Lang, Record<SketchLevel, string>> = {
+  it: {
+    easy: `sole, luna, stella, casa, albero, fiore, gatto, cane, pesce, mela, banana, pizza, gelato, torta, uovo,
+      libro, matita, chiave, occhiali, cappello, scarpa, ombrello, nuvola, arcobaleno, cuore, mano, occhio, naso,
+      bocca, orecchio, palla, barca, treno, bicicletta, aereo, macchina, sedia, tavolo, letto, porta, finestra,
+      bottiglia, bicchiere, forchetta, coltello, cucchiaio, farfalla, serpente, lumaca, ragno, coniglio, topo,
+      carota, fungo, candela, orologio, bandiera, scala, montagna, foglia`,
+    medium: `castello, pirata, robot, fantasma, drago, unicorno, sirena, pinguino, elefante, giraffa, tartaruga,
+      polpo, squalo, balena, delfino, canguro, coccodrillo, pappagallo, gufo, riccio, chitarra, pianoforte, tamburo,
+      tromba, microfono, televisione, telefono, lampada, forbici, martello, ancora, faro, mulino, igloo, tenda,
+      piramide, ponte, vulcano, isola, deserto, elicottero, razzo, sottomarino, mongolfiera, trattore, ambulanza,
+      monopattino, semaforo, zaino, valigia, corona, anello, spada, scudo, tesoro, mappa, cactus, palma,
+      pupazzo di neve, spaventapasseri`,
+    hard: `ombra, eco, vento, sogno, paura, segreto, silenzio, amicizia, vacanza, compleanno, matrimonio, terremoto,
+      gravità, elettricità, inquinamento, ricetta, orchestra, regista, detective, architetto, dentista, idraulico,
+      giornalista, astronauta, equilibrista, ipnosi, labirinto, eclissi, galassia, meteorite, fossile, sabbie mobili,
+      macchina del tempo, montagne russe, nascondino, tiro alla fune, trasloco, insonnia, solletico, starnuto,
+      raffreddore, dieta, ritardo, traffico, sciopero, elezioni, autostop, naufragio, ballo in maschera, karaoke,
+      telecomando, lavastoviglie, codice a barre, impronta digitale, aspirapolvere, colazione, tramonto, primavera,
+      calamita, invisibile`,
+  },
+  en: {
+    easy: `sun, moon, star, house, tree, flower, cat, dog, fish, apple, banana, pizza, ice cream, cake, egg,
+      book, pencil, key, glasses, hat, shoe, umbrella, cloud, rainbow, heart, hand, eye, nose,
+      mouth, ear, ball, boat, train, bicycle, plane, car, chair, table, bed, door, window,
+      bottle, glass, fork, knife, spoon, butterfly, snake, snail, spider, rabbit, mouse,
+      carrot, mushroom, candle, clock, flag, ladder, mountain, leaf`,
+    medium: `castle, pirate, robot, ghost, dragon, unicorn, mermaid, penguin, elephant, giraffe, turtle,
+      octopus, shark, whale, dolphin, kangaroo, crocodile, parrot, owl, hedgehog, guitar, piano, drum,
+      trumpet, microphone, television, telephone, lamp, scissors, hammer, anchor, lighthouse, windmill, igloo, tent,
+      pyramid, bridge, volcano, island, desert, helicopter, rocket, submarine, hot air balloon, tractor, ambulance,
+      scooter, traffic light, backpack, suitcase, crown, ring, sword, shield, treasure, map, cactus, palm tree,
+      snowman, scarecrow`,
+    hard: `shadow, echo, wind, dream, fear, secret, silence, friendship, holiday, birthday, wedding, earthquake,
+      gravity, electricity, pollution, recipe, orchestra, film director, detective, architect, dentist, plumber,
+      journalist, astronaut, tightrope walker, hypnosis, maze, eclipse, galaxy, meteorite, fossil, quicksand,
+      time machine, roller coaster, hide and seek, tug of war, moving house, insomnia, tickle, sneeze,
+      cold, diet, delay, traffic, strike, election, hitchhiking, shipwreck, masked ball, karaoke,
+      remote control, dishwasher, barcode, fingerprint, vacuum cleaner, breakfast, sunset, spring,
+      magnet, invisible`,
+  },
+  es: {
+    easy: `sol, luna, estrella, casa, árbol, flor, gato, perro, pez, manzana, plátano, pizza, helado, tarta, huevo,
+      libro, lápiz, llave, gafas, sombrero, zapato, paraguas, nube, arcoíris, corazón, mano, ojo, nariz,
+      boca, oreja, pelota, barco, tren, bicicleta, avión, coche, silla, mesa, cama, puerta, ventana,
+      botella, vaso, tenedor, cuchillo, cuchara, mariposa, serpiente, caracol, araña, conejo, ratón,
+      zanahoria, seta, vela, reloj, bandera, escalera, montaña, hoja`,
+    medium: `castillo, pirata, robot, fantasma, dragón, unicornio, sirena, pingüino, elefante, jirafa, tortuga,
+      pulpo, tiburón, ballena, delfín, canguro, cocodrilo, loro, búho, erizo, guitarra, piano, tambor,
+      trompeta, micrófono, televisión, teléfono, lámpara, tijeras, martillo, ancla, faro, molino, iglú, tienda,
+      pirámide, puente, volcán, isla, desierto, helicóptero, cohete, submarino, globo aerostático, tractor, ambulancia,
+      patinete, semáforo, mochila, maleta, corona, anillo, espada, escudo, tesoro, mapa, cactus, palmera,
+      muñeco de nieve, espantapájaros`,
+    hard: `sombra, eco, viento, sueño, miedo, secreto, silencio, amistad, vacaciones, cumpleaños, boda, terremoto,
+      gravedad, electricidad, contaminación, receta, orquesta, director de cine, detective, arquitecto, dentista, fontanero,
+      periodista, astronauta, equilibrista, hipnosis, laberinto, eclipse, galaxia, meteorito, fósil, arenas movedizas,
+      máquina del tiempo, montaña rusa, escondite, tira y afloja, mudanza, insomnio, cosquillas, estornudo,
+      resfriado, dieta, retraso, tráfico, huelga, elecciones, autostop, naufragio, baile de máscaras, karaoke,
+      mando a distancia, lavavajillas, código de barras, huella dactilar, aspiradora, desayuno, atardecer, primavera,
+      imán, invisible`,
+  },
+};
+
+export const sketchWords = (lang: Lang, level: SketchLevel): string[] => LISTS[lang][level].split(/,\s*/);

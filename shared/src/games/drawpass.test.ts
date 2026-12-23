@@ -2,10 +2,11 @@ import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import {
   DRAWPASS_GRACE_MS,
   DRAWPASS_MAX_POINTS,
+  DRAWPASS_OPTIONS,
   DRAWPASS_REVEAL_IDLE_MS,
   DRAWPASS_SIZE,
   DRAWPASS_TEXT_MAX,
-  drawpass,
+  drawpassClassic as drawpass,
   drawPassAlbum,
   drawPassCleanText,
   drawPassKind,
@@ -61,7 +62,7 @@ describe('drawpass', () => {
 
   it('offers the options that the number of players leaves open', () => {
     const shown = (players: number | undefined, values = {}) =>
-      drawpass.options!.filter((o) => o.shownIf!(values, players)).map((o) => o.id);
+      DRAWPASS_OPTIONS.filter((o) => o.shownIf?.(values, players)).map((o) => o.id);
     expect(shown(undefined)).toEqual([]);
     expect(shown(1)).toEqual([]);
     expect(shown(2)).toEqual(['lang', 'turns']);

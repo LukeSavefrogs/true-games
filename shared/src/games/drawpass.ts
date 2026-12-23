@@ -2,9 +2,26 @@ import type { GameOption, GameOptions, GameResult, MoveCheck, PlayerId, TurnBase
 import { DEFAULT_LANG, isLang, msg } from '../i18n';
 import { shuffle } from '../random';
 import { DRAWPASS_PHRASES } from './drawpass-phrases';
+import { readStrokes, type DrawPassStroke } from './drawpass-strokes';
+import {
+  isSketch,
+  SKETCH_OPTIONS,
+  sketchGuess,
+  sketchView,
+  type SketchMove,
+  type SketchState,
+  type SketchStream,
+  type SketchView,
+} from './drawpass-guess';
+
+export * from './drawpass-guess';
+export * from './drawpass-strokes';
 
 /*
- * DrawPass ("telefono senza fili"): everyone writes a sentence (or the game
+ * DrawPass has two modes: the classic one, below, and Sketch & Guess
+ * (./drawpass-guess.ts). `drawpass`, at the end, plays the one chosen.
+ *
+ * Classic ("telefono senza fili"): everyone writes a sentence (or the game
  * gives one out), then the albums go round the table, and each player draws
  * the sentence or guesses the drawing they receive. At the end the host shows
  * the albums to everyone.
@@ -26,38 +43,6 @@ export const DRAWPASS_REVEAL_IDLE_MS = 3 * 60_000;
 
 export const DRAWPASS_TEXT_MAX = 120;
 
-/** Drawings are squares of this side, whatever the screen: every client scales them. */
-export const DRAWPASS_SIZE = 600;
-/** Colors of the brush; the first one is the paper, for the eraser. */
-export const DRAWPASS_COLORS = [
-  '#ffffff',
-  '#2d2843',
-  '#9a98a6',
-  '#8a5a3c',
-  '#dc3b3b',
-  '#f0935a',
-  '#efb93a',
-  '#f5cfae',
-  '#6dbb74',
-  '#35b5a9',
-  '#5c9fe6',
-  '#9c6be0',
-  '#e8649f',
-] as const;
-export const DRAWPASS_ERASER = 0;
-/** Brush sizes; the eraser is wider. */
-export const DRAWPASS_WIDTHS = [5, 12, 26] as const;
-export const DRAWPASS_ERASER_WIDTHS = [16, 32, 60] as const;
-export const DRAWPASS_MAX_STROKES = 1_500;
-export const DRAWPASS_MAX_POINTS = 8_000;
-
-/** A line of a drawing: indices of its color and width, and its points as `[x, y, x, y, …]`. */
-export interface DrawPassStroke {
-  c: number;
-  w: number;
-  p: number[];
-}
-
 export type DrawPassKind = 'text' | 'drawing';
 
 /**
@@ -68,7 +53,36 @@ export type DrawPassEntry =
   | { kind: 'text'; author: number | null; text: string | null }
   | { kind: 'drawing'; author: number; strokes: DrawPassStroke[] | null };
 
+const classicMode = (values: GameOptions) => values.mode !== 'guess';
+
 export const DRAWPASS_OPTIONS: readonly GameOption[] = [
+  {
+    id: 'mode',
+    label: msg('Modalità'),
+    default: 'classic',
+    choices: [
+      {
+        value: 'classic',
+        label: msg('Classica'),
+        tagline: msg('Il disegno a catena'),
+        steps: [
+          msg('Ognuno scrive una frase segreta, e chi la riceve la disegna.'),
+          msg('Il giocatore dopo prova a indovinare il disegno, e quello dopo ancora ridisegna ciò che ha capito.'),
+          msg('Alla fine si svela la buffa catena di disegni e frasi!'),
+        ],
+      },
+      {
+        value: 'guess',
+        label: 'Sketch & Guess',
+        tagline: msg('Sfida di velocità e indovinelli'),
+        steps: [
+          msg('A turno, un giocatore sceglie 1 parola tra 3 e la disegna.'),
+          msg('Tutti gli altri guardano il disegno in diretta e cercano di indovinarlo in chat.'),
+          msg('Più sei veloce a indovinare, o più persone indovinano il tuo disegno, più punti ottieni!'),
+        ],
+      },
+    ],
+  },
   {
     id: 'phrases',
     label: msg('Frasi da disegnare'),
@@ -77,19 +91,20 @@ export const DRAWPASS_OPTIONS: readonly GameOption[] = [
       { value: 'players', label: msg('Scritte dai giocatori') },
       { value: 'game', label: msg('Generate dal gioco') },
     ],
-    shownIf: (_, players) => players !== undefined && players > 2,
+    shownIf: (values, players) => classicMode(values) && players !== undefined && players > 2,
   },
   {
     // The client sets it to the host's language.
     id: 'lang',
-    label: msg('Lingua delle frasi'),
+    label: msg('Lingua'),
     default: DEFAULT_LANG,
     choices: [
       { value: 'it', label: msg('Italiano') },
       { value: 'en', label: msg('Inglese') },
       { value: 'es', label: msg('Spagnolo') },
     ],
-    shownIf: (values, players) => players === 2 || (players !== undefined && players > 2 && values.phrases === 'game'),
+    shownIf: (values, players) =>
+      !classicMode(values) || players === 2 || (players !== undefined && players > 2 && values.phrases === 'game'),
   },
   {
     id: 'turns',
@@ -100,8 +115,9 @@ export const DRAWPASS_OPTIONS: readonly GameOption[] = [
       { value: '4', label: msg('4 turni') },
       { value: '6', label: msg('6 turni') },
     ],
-    shownIf: (_, players) => players === 2,
+    shownIf: (values, players) => classicMode(values) && players === 2,
   },
+  ...SKETCH_OPTIONS,
 ];
 
 export interface DrawPassState {
@@ -150,47 +166,6 @@ export const drawPassCleanText = (raw: string) =>
     .slice(0, DRAWPASS_TEXT_MAX)
     .trim();
 
-/** Drops the points too close to the one before, always keeping both ends. */
-function thin(points: readonly { x: number; y: number }[], gap: number): number[] {
-  const clamp = (v: number) => Math.min(DRAWPASS_SIZE, Math.max(0, Math.round(v)));
-  const out: number[] = [];
-  points.forEach(({ x, y }, i) => {
-    const dx = x - out[out.length - 2];
-    const dy = y - out[out.length - 1];
-    if (i === 0 || i === points.length - 1 || Math.hypot(dx, dy) >= gap) out.push(clamp(x), clamp(y));
-  });
-  return out;
-}
-
-/** Makes a drawing small enough to send: whole coordinates, and fewer points the longer it is. */
-export function drawPassPack(
-  strokes: readonly { c: number; w: number; points: readonly { x: number; y: number }[] }[],
-): DrawPassStroke[] {
-  const list = strokes.filter((s) => s.points.length > 0).slice(0, DRAWPASS_MAX_STROKES);
-  for (let gap = 3; ; gap *= 1.5) {
-    const packed = list.map(({ c, w, points }) => ({ c, w, p: thin(points, gap) }));
-    if (packed.reduce((n, s) => n + s.p.length / 2, 0) <= DRAWPASS_MAX_POINTS) return packed;
-  }
-}
-
-/** Checks a drawing from outside: null if it isn't a valid one. */
-function readStrokes(raw: unknown): DrawPassStroke[] | null {
-  if (!Array.isArray(raw) || raw.length === 0 || raw.length > DRAWPASS_MAX_STROKES) return null;
-  let points = 0;
-  const strokes: DrawPassStroke[] = [];
-  for (const item of raw) {
-    const { c, w, p } = (item ?? {}) as Partial<Record<keyof DrawPassStroke, unknown>>;
-    if (!Number.isInteger(c) || !DRAWPASS_COLORS[c as number]) return null;
-    if (!Number.isInteger(w) || !DRAWPASS_WIDTHS[w as number]) return null;
-    if (!Array.isArray(p) || p.length < 2 || p.length % 2 !== 0) return null;
-    points += p.length / 2;
-    if (points > DRAWPASS_MAX_POINTS) return null;
-    if (!p.every((v) => Number.isInteger(v) && v >= 0 && v <= DRAWPASS_SIZE)) return null;
-    strokes.push({ c: c as number, w: w as number, p: p as number[] });
-  }
-  return strokes;
-}
-
 /** Sentences of the game are in the albums from the start: nobody plays those steps. */
 const isGiven = (s: DrawPassState, turn: number) =>
   s.albums[0][turn]?.kind === 'text' && s.albums[0][turn].author === null;
@@ -226,13 +201,9 @@ function navigate(s: DrawPassState, nav: 'next' | 'prev', now: number): DrawPass
 
 const fail = (error: string): MoveCheck<DrawPassMove> => ({ ok: false, error });
 
-export const drawpass: TurnBasedGame<DrawPassState, DrawPassMove> = {
-  id: 'drawpass',
-  minPlayers: 2,
-  maxPlayers: 10,
-  options: DRAWPASS_OPTIONS,
-
-  setup(players, options?: GameOptions, host?: PlayerId) {
+/** The classic mode. */
+export const drawpassClassic = {
+  setup(players: PlayerId[], options?: GameOptions, host?: PlayerId): DrawPassState {
     const now = Date.now();
     const n = players.length;
     const duel = n === 2;
@@ -256,10 +227,7 @@ export const drawpass: TurnBasedGame<DrawPassState, DrawPassMove> = {
     };
   },
 
-  // Everyone plays at the same time.
-  currentPlayer: () => null,
-
-  checkMove(s, raw, player) {
+  checkMove(s: DrawPassState, raw: unknown, player: PlayerId): MoveCheck<DrawPassMove> {
     const me = s.players.indexOf(player);
     if (me < 0) return fail(msg('Non sei in questa partita'));
     if (s.phase === 'over') return fail(msg('La partita è finita'));
@@ -280,7 +248,7 @@ export const drawpass: TurnBasedGame<DrawPassState, DrawPassMove> = {
     return strokes ? { ok: true, move: { turn: s.turn, strokes } } : fail(msg('Disegno non valido'));
   },
 
-  applyMove(s, move, player) {
+  applyMove(s: DrawPassState, move: DrawPassMove, player: PlayerId): DrawPassState {
     const now = Date.now();
     if ('nav' in move) return navigate(s, move.nav, now);
     const author = s.players.indexOf(player);
@@ -292,16 +260,13 @@ export const drawpass: TurnBasedGame<DrawPassState, DrawPassMove> = {
     return s.players.every((_, i) => isReady(next, i)) ? advance(next, now) : next;
   },
 
-  result: (s): GameResult | null => (s.phase === 'over' ? { winners: [] } : null),
+  result: (s: DrawPassState): GameResult | null => (s.phase === 'over' ? { winners: [] } : null),
 
-  participants: (s) => s.players,
+  deadline: (s: DrawPassState) =>
+    s.phase === 'over' ? null : s.phase === 'play' ? s.deadline + DRAWPASS_GRACE_MS : s.deadline,
 
-  playerView: (s, viewer) => drawPassView(s, viewer),
-
-  deadline: (s) => (s.phase === 'over' ? null : s.phase === 'play' ? s.deadline + DRAWPASS_GRACE_MS : s.deadline),
-
-  expire(s, now) {
-    const at = drawpass.deadline!(s);
+  expire(s: DrawPassState, now: number): DrawPassState {
+    const at = drawpassClassic.deadline(s);
     if (at === null || at > now) return s;
     if (s.phase === 'reveal') return { ...s, phase: 'over' };
     // Whoever sent nothing leaves an empty step: the album goes on without it.
@@ -316,6 +281,46 @@ export const drawpass: TurnBasedGame<DrawPassState, DrawPassMove> = {
     });
     return advance(next, now);
   },
+};
+
+export const drawpass: TurnBasedGame<DrawPassState | SketchState, DrawPassMove | SketchMove> = {
+  id: 'drawpass',
+  minPlayers: 2,
+  maxPlayers: 10,
+  options: DRAWPASS_OPTIONS,
+
+  setup: (players, options, host) =>
+    options?.mode === 'guess' ? sketchGuess.setup(players, options) : drawpassClassic.setup(players, options, host),
+
+  // Everyone plays at the same time.
+  currentPlayer: () => null,
+
+  checkMove: (s, move, player) =>
+    isSketch(s) ? sketchGuess.checkMove(s, move, player) : drawpassClassic.checkMove(s, move, player),
+
+  // `checkMove` gave a move of the mode being played.
+  applyMove: (s, move, player) =>
+    isSketch(s)
+      ? sketchGuess.applyMove(s, move as SketchMove, player)
+      : drawpassClassic.applyMove(s, move as DrawPassMove, player),
+
+  result: (s) => (isSketch(s) ? sketchGuess.result(s) : drawpassClassic.result(s)),
+
+  hasWinner: (options) => options.mode === 'guess',
+
+  participants: (s) => s.players,
+
+  playerView: (s, viewer) => (isSketch(s) ? sketchView(s, viewer) : drawPassView(s, viewer)),
+
+  stream: (before, after, move) =>
+    isSketch(before) && isSketch(after) ? sketchGuess.stream(before, after, move as SketchMove) : undefined,
+
+  follow: (view, change) =>
+    isSketch(view as DrawPassView | SketchView) ? sketchGuess.follow(view as SketchView, change as SketchStream) : view,
+
+  deadline: (s) => (isSketch(s) ? sketchGuess.deadline(s) : drawpassClassic.deadline(s)),
+
+  expire: (s, now) => (isSketch(s) ? sketchGuess.expire(s, now) : drawpassClassic.expire(s, now)),
 };
 
 export interface DrawPassView {
