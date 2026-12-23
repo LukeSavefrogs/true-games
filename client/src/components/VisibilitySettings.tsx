@@ -1,9 +1,12 @@
 import { t } from '@lingui/core/macro';
 import { VISIBILITIES, type Account, type Visibility } from '@veroplay/shared';
+import { EyeOff, Globe, Lock, type LucideIcon } from 'lucide-react';
 import { useState } from 'react';
 import { tError } from '../i18n';
 import { changeVisibility } from '../net/account';
 import { Choice } from './ui/Choice';
+
+const ICONS: Record<Visibility, LucideIcon> = { public: Globe, private: Lock, invisible: EyeOff };
 
 /** Visibility section of the profile: who can find the account. */
 export function VisibilitySection({ account }: { account: Account }) {
@@ -30,11 +33,21 @@ export function VisibilitySection({ account }: { account: Account }) {
   };
 
   return (
-    <section className="card stack">
+    <section className="card stack visibility">
       <h2>{t`Visibilità del profilo`}</h2>
       <Choice
         label={t`Visibilità del profilo`}
-        options={VISIBILITIES.map((v) => ({ value: v, label: names[v] }))}
+        options={VISIBILITIES.map((v) => {
+          const Icon = ICONS[v];
+          return {
+            value: v,
+            label: (
+              <>
+                <Icon size={16} /> {names[v]}
+              </>
+            ),
+          };
+        })}
         value={account.visibility}
         disabled={busy}
         onChange={(v) => void change(v)}

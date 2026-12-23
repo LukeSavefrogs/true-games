@@ -3077,11 +3077,13 @@ main:has(.reactions):not(:has(.game-bar)) {
 .missions h2 {
   margin: 0;
 }
-.missions .segmented {
+.missions .segmented,
+.visibility .segmented {
   margin-bottom: 0;
   flex-wrap: nowrap;
 }
-.missions .segmented button {
+.missions .segmented button,
+.visibility .segmented button {
   flex: 1 1 0;
   flex-direction: column;
   gap: 0.1rem;
