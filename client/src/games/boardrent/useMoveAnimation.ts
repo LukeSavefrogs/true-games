@@ -2,7 +2,7 @@ import { BOARD_RENT_SQUARES, type BoardRentEvent, type BoardRentView } from '@ve
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { DICE_ROLL_MS } from '../../components/dice';
 import { walkPath } from './geometry';
-import { play, type BoardRentSounds } from './sounds';
+import { playThemeSound, type BoardRentSounds } from './sounds';
 import { BOARD_RENT_JUMP_MS, BOARD_RENT_STEP_MS } from './timing';
 
 type CardEvent = Extract<BoardRentEvent, { kind: 'card' }>;
@@ -68,8 +68,8 @@ export function useMoveAnimation(view: BoardRentView, sounds: BoardRentSounds) {
   useEffect(() => {
     if (!rolling) return;
     // Two dice: thrown, then the second one settles.
-    play(sounds.dice);
-    play(sounds.dice, DICE_ROLL_MS / 2, 0.7);
+    playThemeSound(sounds.dice);
+    playThemeSound(sounds.dice, DICE_ROLL_MS / 2, 0.7);
   }, [rolling, view.rolls, sounds]);
   useEffect(() => {
     if (!fresh) return;
@@ -89,7 +89,7 @@ export function useMoveAnimation(view: BoardRentView, sounds: BoardRentSounds) {
     const { jump } = step;
     const id = setTimeout(
       () => {
-        play(jump ? sounds.jump : sounds.step);
+        playThemeSound(jump ? sounds.jump : sounds.step);
         setSeen((s) => ({ ...s, step: s.step + 1 }));
       },
       jump ? BOARD_RENT_JUMP_MS : BOARD_RENT_STEP_MS,

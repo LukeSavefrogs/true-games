@@ -4,7 +4,7 @@ import { HandCoins } from 'lucide-react';
 import { useEffect, useRef } from 'react';
 import { Pawn } from './BoardRentBoard';
 import { useSkin } from './skins';
-import { play } from './sounds';
+import { playThemeSound } from './sounds';
 import { BOARD_RENT_LAST_CARD_MS, BOARD_RENT_NOTICE_MS } from './timing';
 import type { BoardRentNotice as Notice } from './useMoveAnimation';
 import { Button } from '../../components/ui/Button';
@@ -30,7 +30,7 @@ export function BoardRentNotice({ notice: { event }, me, name, over, onDone }: P
     done.current = onDone;
   });
   useEffect(() => {
-    if (event.kind === 'card') play(sounds.card);
+    if (event.kind === 'card') playThemeSound(sounds.card);
     const id = setTimeout(() => done.current(), over ? BOARD_RENT_LAST_CARD_MS : BOARD_RENT_NOTICE_MS);
     return () => clearTimeout(id);
   }, [event, over, sounds]);

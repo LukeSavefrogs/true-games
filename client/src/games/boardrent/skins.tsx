@@ -94,7 +94,7 @@ interface Look {
   words: Words;
   /** Errors of the rules said in other words, by their text. */
   errors?: Readonly<Record<string, () => string>>;
-  /** Sounds in place of the default ones, all from `SOUNDS` in audio/sfx.ts. */
+  /** Sounds in place of the default ones (names from audio/sfx.ts), each with its own volume. */
   sounds?: Partial<BoardRentSounds>;
 }
 

@@ -59,7 +59,7 @@ import {
 import { BoardRentNotice } from './BoardRentNotice';
 import { eventText, rentsText, timesText } from './log';
 import { SkinContext, skinOf, useSkin } from './skins';
-import { eventMoment, play, type BoardRentSounds } from './sounds';
+import { eventMoment, playThemeSound, type BoardRentSounds } from './sounds';
 import { BOARD_RENT_BUILT_MS, BOARD_RENT_PAID_MS, BOARD_RENT_RENTS_MS } from './timing';
 import { useMoveAnimation } from './useMoveAnimation';
 import { Button } from '../../components/ui/Button';
@@ -95,7 +95,7 @@ function useEventSounds({ log, seq }: BoardRentView, sounds: BoardRentSounds) {
     const fresh = log.filter((l) => l.id > heard.current);
     heard.current = seq;
     const moment = fresh.map((l) => eventMoment(l.event)).findLast((m) => m !== undefined);
-    if (moment) play(sounds[moment]);
+    if (moment) playThemeSound(sounds[moment]);
   }, [log, seq, sounds]);
 }
 

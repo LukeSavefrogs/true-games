@@ -1,32 +1,34 @@
 import type { BoardRentEvent } from '@veroplay/shared';
 import { playSound, type SoundName } from '../../audio';
 
-/** What makes a sound in the game. The turn and the end of the game sound as everywhere on the site. */
-export type BoardRentMoment =
-  | 'dice'
-  /** The pawn on its next square, or straight where a card sends it. */
-  | 'step'
-  | 'jump'
-  /** A card turned over. */
-  | 'card'
-  /** A property bought, or won at the auction. */
-  | 'buy'
-  | 'salary'
-  /** Any other money changing hands. */
-  | 'pay'
-  | 'jailed'
-  | 'build'
-  | 'sell'
-  | 'trade'
-  | 'bankrupt';
-
 /** One of the sounds of the site, at a `volume` that is only lower (0 to 1). */
 interface Sound {
   name: SoundName;
   volume?: number;
 }
 
-export type BoardRentSounds = Readonly<Record<BoardRentMoment, Sound>>;
+/** What makes a sound in the game. The turn and the end of the game sound as everywhere on the site. */
+export interface BoardRentSounds {
+  dice: Sound;
+  /** The pawn on its next square. */
+  step: Sound;
+  /** The pawn straight to a square: the prison, or where a card sends it. */
+  jump: Sound;
+  /** A card turned over. */
+  card: Sound;
+  /** A property bought, or won at the auction. */
+  buy: Sound;
+  salary: Sound;
+  /** Rent, taxes, the prison fee, money from a card or raised for a debt. */
+  pay: Sound;
+  jailed: Sound;
+  build: Sound;
+  sell: Sound;
+  trade: Sound;
+  bankrupt: Sound;
+}
+
+export type BoardRentMoment = keyof BoardRentSounds;
 
 /** Used by every theme for the moments it doesn't change. */
 export const DEFAULT_SOUNDS: BoardRentSounds = {
@@ -58,12 +60,17 @@ const EVENT_MOMENTS: Partial<Record<BoardRentEvent['kind'], BoardRentMoment>> = 
   bankrupt: 'bankrupt',
 };
 
-/** Cards and the way out of prison sound only when money changes hands. */
+/**
+ * The moment of an event of the log, if it makes a sound. Dice, pawns and cards
+ * turned over sound during the animation: here a card, like the way out of
+ * prison, counts only for the money it moves.
+ */
 export function eventMoment(event: BoardRentEvent): BoardRentMoment | undefined {
   if (event.kind === 'card') return event.gains.some((gain) => gain !== 0) ? 'pay' : undefined;
   if (event.kind === 'freed') return event.how === 'fee' ? 'pay' : undefined;
   return EVENT_MOMENTS[event.kind];
 }
 
-/** `scale` lowers the volume of the sound further. */
-export const play = ({ name, volume = 1 }: Sound, delayMs = 0, scale = 1) => playSound(name, delayMs, volume * scale);
+/** Plays a sound of the theme; `scale` lowers its volume further. */
+export const playThemeSound = ({ name, volume = 1 }: Sound, delayMs = 0, scale = 1) =>
+  playSound(name, delayMs, volume * scale);
