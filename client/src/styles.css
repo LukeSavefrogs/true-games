@@ -3316,21 +3316,30 @@ main:has(.reactions):not(:has(.game-bar)) {
 .hint + .search-field {
   margin-top: 0.6rem;
 }
-/* Inviting friends: a long list scrolls by itself, with the search above it always in sight. */
+/* Inviting friends: plain rows with a line between them. A long list scrolls by itself, with the search above it always in sight. */
 .room-invites {
+  gap: 0;
   max-height: max(12rem, 45dvh);
   overflow-y: auto;
   overscroll-behavior: contain;
   /* Room for the outline of the focused button, which would be cut. */
   margin: 0.3rem -0.4rem 0;
-  padding: 0.3rem 0.4rem;
+  padding: 0 0.4rem;
 }
 .room-invites .person {
   flex-shrink: 0;
-}
-/* The buttons go below the name where they don't fit beside it. */
-.room-invites .person {
+  /* The buttons go below the name where they don't fit beside it. */
   flex-wrap: wrap;
+  padding: 0.55rem 0;
+  border: 0;
+  border-radius: 0;
+  background: none;
+}
+.room-invites > .muted {
+  padding: 0.55rem 0;
+}
+.room-invites .person + .person {
+  border-top: 1px solid var(--line);
 }
 .room-invites .person-main {
   flex-basis: 7rem;
