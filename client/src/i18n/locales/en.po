@@ -3832,13 +3832,13 @@ msgstr "Offline"
 
 #. placeholder {0}: total.points
 #: src/components/ProfileCard.tsx
-msgid "Saresti #{rank} in classifica · {0, plural, one {# punto} other {# punti}}"
-msgstr "You would be #{rank} in the leaderboard · {0, plural, one {# point} other {# points}}"
-
-#. placeholder {0}: total.points
-#: src/components/ProfileCard.tsx
 msgid "#{rank} in classifica · {0, plural, one {# punto} other {# punti}}"
 msgstr "#{rank} on the leaderboard · {0, plural, one {# point} other {# points}}"
+
+#: src/components/ProfileCard.tsx
+#: src/pages/LeaderboardPage.tsx
+msgid "Visibile solo a te"
+msgstr "Only visible to you"
 
 #: src/components/ProfileCard.tsx
 msgid "partite"
@@ -13104,12 +13104,8 @@ msgstr "No online games yet. Be the first!"
 
 #. placeholder {0}: place.points
 #: src/pages/LeaderboardPage.tsx
-msgid "Saresti #{rank} con {0, plural, one {# punto} other {# punti}}"
-msgstr "You would be #{rank} with {0, plural, one {# point} other {# points}}"
-
-#: src/pages/LeaderboardPage.tsx
-msgid "lo vedi solo tu"
-msgstr "only you see this"
+msgid "La tua posizione: #{rank} · {0, plural, one {# punto} other {# punti}}"
+msgstr "Your place: #{rank} · {0, plural, one {# point} other {# points}}"
 
 #: src/pages/LeaderboardPage.tsx
 msgid "Vittorie / Pareggi / Sconfitte"
@@ -13118,10 +13114,6 @@ msgstr "Wins / Draws / Losses"
 #: src/pages/LeaderboardPage.tsx
 msgid "V/P/S"
 msgstr "W/D/L"
-
-#: src/pages/LeaderboardPage.tsx
-msgid "posizione (la vedi solo tu)"
-msgstr "rank (only you see it)"
 
 #: src/pages/LeaderboardPage.tsx
 msgid "posizione"
@@ -13173,8 +13165,8 @@ msgid "Il tuo record"
 msgstr "Your record"
 
 #: src/pages/RecordsBoard.tsx
-msgid "saresti #{rank}, lo vedi solo tu"
-msgstr "you would be #{rank}, only you see this"
+msgid "Posizione visibile solo a te"
+msgstr "Place only visible to you"
 
 #: src/pages/RecordsBoard.tsx
 msgid "Nessun record ancora qui: gioca una partita e sii il primo!"

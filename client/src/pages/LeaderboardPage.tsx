@@ -117,8 +117,8 @@ export function LeaderboardPage() {
               <section className="card records-mine hidden-place">
                 <Ghost size={22} aria-hidden />
                 <span>
-                  {t`Saresti #${ph({ rank: place.rank })} con ${plural(place.points, { one: '# punto', other: '# punti' })}`}
-                  <small className="muted"> · {t`lo vedi solo tu`}</small>
+                  {t`La tua posizione: #${ph({ rank: place.rank })} · ${plural(place.points, { one: '# punto', other: '# punti' })}`}
+                  <small className="muted only-you">{t`Visibile solo a te`}</small>
                 </span>
               </section>
             )}
@@ -165,7 +165,7 @@ export function LeaderboardPage() {
               </div>
               <div className="stat">
                 <b>{stats.total.rank ? `#${stats.total.rank}` : '–'}</b>
-                <small>{invisible ? t`posizione (la vedi solo tu)` : t`posizione`}</small>
+                <small>{t`posizione`}</small>
               </div>
               <div className="stat">
                 <b>{stats.total.wins}</b>

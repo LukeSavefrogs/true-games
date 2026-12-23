@@ -20,7 +20,7 @@ interface Props {
   unranked: string;
   /** Whether others can open the page: only then there is a link to share. */
   shareable: boolean;
-  /** Yours, and invisible: the rank is the one you would have. */
+  /** Yours, and invisible: only you see the rank. */
   invisible?: boolean;
   /** Next to the name. */
   nameAction?: ReactNode;
@@ -55,11 +55,10 @@ export function ProfileCard({
         <p className="muted">
           {!total
             ? '\u00a0'
-            : total.rank && invisible
-              ? t`Saresti #${ph({ rank: total.rank })} in classifica · ${plural(total.points, { one: '# punto', other: '# punti' })}`
-              : total.rank
-                ? t`#${ph({ rank: total.rank })} in classifica · ${plural(total.points, { one: '# punto', other: '# punti' })}`
-                : unranked}
+            : total.rank
+              ? t`#${ph({ rank: total.rank })} in classifica · ${plural(total.points, { one: '# punto', other: '# punti' })}`
+              : unranked}
+          {total?.rank && invisible && <small className="only-you">{t`Visibile solo a te`}</small>}
         </p>
         {total && <LevelBar points={total.points} />}
         {children && <div className="profile-actions">{children}</div>}

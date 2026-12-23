@@ -1,4 +1,4 @@
-import { ph, t } from '@lingui/core/macro';
+import { t } from '@lingui/core/macro';
 import { SOLO_RESULT_GAMES, SOLO_RULES, type MyRecord, type RecordRow, type SoloResultGameId } from '@veroplay/shared';
 import { Medal, Trophy } from 'lucide-react';
 import { useEffect, useState } from 'react';
@@ -113,10 +113,11 @@ export function RecordsBoard() {
           {mine ? (
             <span>
               {t`Il tuo record`}: <b>{formatRecord(gameId, mine.value)}</b>
-              {mine.rank !== null && (
-                <> · {invisible ? t`saresti #${ph({ rank: mine.rank })}, lo vedi solo tu` : `#${mine.rank}`}</>
-              )}
+              {mine.rank !== null && <> · #{mine.rank}</>}
               <small className="muted"> · {formatDay(mine.playedAt)}</small>
+              {invisible && mine.rank !== null && (
+                <small className="muted only-you">{t`Posizione visibile solo a te`}</small>
+              )}
             </span>
           ) : (
             <span className="muted">

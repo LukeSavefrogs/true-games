@@ -3555,6 +3555,10 @@ body:has(.reactions):not(:has(.game-bar)) .toasts {
   gap: 0.6rem;
   margin-bottom: 1rem;
 }
+/* A line of its own under the place of an invisible player. */
+.only-you {
+  display: block;
+}
 .records-trophy {
   color: var(--gold);
   flex: none;
