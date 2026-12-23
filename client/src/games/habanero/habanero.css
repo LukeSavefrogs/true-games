@@ -389,7 +389,7 @@ button.hb-pile:not(:disabled) {
 }
 .hb-range {
   width: min(100%, 320px);
-  accent-color: var(--hb-red);
+  --fill: var(--hb-red);
 }
 .hb-insert-pos {
   margin: 0;

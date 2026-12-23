@@ -1,3 +1,4 @@
+import { NumberField } from '@base-ui/react/number-field';
 import { ph, plural, t } from '@lingui/core/macro';
 import {
   BOARD_RENT_GROUPS,
@@ -34,6 +35,8 @@ import { Dialog } from '../../components/Dialog';
 import { tr } from '../../i18n';
 import { Buildings, money, Pawn, squareName } from './BoardRentBoard';
 import { timesText } from './log';
+import { CheckMark } from '../../components/ui/CheckMark';
+import { SelectField } from '../../components/ui/SelectField';
 
 interface TableProps {
   view: BoardRentView;
@@ -267,10 +270,9 @@ export function RedeemDialog({ view, busy, onMove, onClose }: Omit<TableProps, '
         {mortgaged.map((i) => (
           <li key={i}>
             <label>
-              <input
-                type="checkbox"
+              <CheckMark
                 checked={at.includes(i)}
-                onChange={(e) => setPicked(e.target.checked ? [...at, i] : at.filter((j) => j !== i))}
+                onChange={(on) => setPicked(on ? [...at, i] : at.filter((j) => j !== i))}
               />
               <Swatch at={i} />
               <span className="br-row-name">{squareName(i)}</span>
@@ -381,12 +383,11 @@ export function RaiseDialog({ view, busy, onMove, onClose }: Omit<TableProps, 'n
           return (
             <li key={at}>
               <label>
-                <input
-                  type="checkbox"
+                <CheckMark
                   checked={sale.mortgages.includes(at)}
                   disabled={view.mortgaged[at] || housesLeft(at)}
-                  onChange={(e) => setPicked(e.target.checked ? [...picked, at] : picked.filter((i) => i !== at))}
-                  aria-label={t`Ipoteca ${ph({ name: square })}`}
+                  onChange={(on) => setPicked(on ? [...picked, at] : picked.filter((i) => i !== at))}
+                  name={t`Ipoteca ${ph({ name: square })}`}
                 />
                 <Swatch at={at} />
                 <span className="br-row-name">
@@ -536,6 +537,9 @@ export function BuildDialog({ view, busy, onMove, onClose }: TableProps) {
   );
 }
 
+/** Money to write: digits only. */
+const PLAIN = { useGrouping: false, maximumFractionDigits: 0 };
+
 const NOTHING: BoardRentGoods = { cash: 0, properties: [], freeCards: 0 };
 
 /** One side of a trade, to fill in. */
@@ -561,27 +565,26 @@ function GoodsForm({
   return (
     <fieldset className="br-goods">
       <legend>{title}</legend>
+      {/* biome-ignore lint/a11y/noLabelWithoutControl: the field brings its own input */}
       <label className="br-money">
         $
-        <input
-          type="number"
-          inputMode="numeric"
+        <NumberField.Root
           min={0}
           max={view.cash[player]}
           step={10}
-          value={value.cash || ''}
-          placeholder="0"
-          aria-label={t`${title}: soldi`}
-          onChange={(e) => onChange({ ...value, cash: Math.max(0, Math.floor(Number(e.target.value) || 0)) })}
-        />
+          format={PLAIN}
+          value={value.cash || null}
+          onValueChange={(cash) => onChange({ ...value, cash: Math.max(0, Math.floor(cash ?? 0)) })}
+        >
+          <NumberField.Input placeholder="0" aria-label={t`${title}: soldi`} />
+        </NumberField.Root>
         <small>{t`su ${ph({ amount: money(view.cash[player]) })}`}</small>
       </label>
       <ul className="br-list">
         {boardRentOwned(view, player).map((at) => (
           <li key={at}>
             <label>
-              <input
-                type="checkbox"
+              <CheckMark
                 checked={value.properties.includes(at)}
                 disabled={boardRentGroupBuilt(view, at)}
                 onChange={() => toggle(at)}
@@ -594,15 +597,12 @@ function GoodsForm({
       {cards > 0 && (
         <div className="br-card-count">
           <KeyRound size={16} /> {t`Uscite gratis di prigione`}
-          <select
+          <SelectField
+            name={t`${title}: uscite gratis di prigione`}
+            options={Array.from({ length: cards + 1 }, (_, n) => ({ value: n, label: n }))}
             value={value.freeCards}
-            aria-label={t`${title}: uscite gratis di prigione`}
-            onChange={(e) => onChange({ ...value, freeCards: Number(e.target.value) })}
-          >
-            {Array.from({ length: cards + 1 }, (_, n) => (
-              <option key={n}>{n}</option>
-            ))}
-          </select>
+            onChange={(freeCards) => onChange({ ...value, freeCards })}
+          />
         </div>
       )}
     </fieldset>

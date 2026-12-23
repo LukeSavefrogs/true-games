@@ -43,6 +43,7 @@ import { listNames, tr } from '../../i18n';
 import { CardBack, CardFace, CARDS, cardName, CloseCard } from './HabaneroCard';
 import { useCardDrag } from './drag';
 import { HabaneroPick } from './HabaneroPick';
+import { SliderField } from '../../components/ui/SliderField';
 
 const KIND_ORDER = Object.keys(CARDS);
 
@@ -816,14 +817,12 @@ export function HabaneroTable({ view: v, name, canAct, you, onMove, tick, autoPa
                 ? t`In fondo al mazzo`
                 : t`Carta n. ${ph({ n: pos + 1 })} dall’alto`}
           </p>
-          <input
-            type="range"
+          <SliderField
+            label={t`Posizione nel mazzo`}
             className="hb-range"
-            min={0}
             max={v.deckCount}
             value={pos}
-            onChange={(e) => setPos(Number(e.target.value))}
-            aria-label={t`Posizione nel mazzo`}
+            onChange={setPos}
           />
           <div className="row">
             <button type="button" className="btn" onClick={() => setPos(0)}>{t`In cima`}</button>

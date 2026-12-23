@@ -1,3 +1,5 @@
+import { Radio } from '@base-ui/react/radio';
+import { RadioGroup } from '@base-ui/react/radio-group';
 import { t, ph } from '@lingui/core/macro';
 import {
   sameCard,
@@ -250,14 +252,19 @@ export function ScopaTable({ view, name, canPlay: canMove, onMove, handCover, yo
         {picked && (
           <div className="sp-actions card" ref={actions}>
             {options.length > 1 && (
-              <div className="sp-options" role="radiogroup" aria-label={t`Scegli la presa`}>
+              <RadioGroup
+                className="sp-options"
+                aria-label={t`Scegli la presa`}
+                value={picked.option}
+                onValueChange={(option) => setPicked({ ...picked, option })}
+              >
                 {options.map((o, i) => (
-                  <button
+                  <Radio.Root
                     key={i}
-                    role="radio"
-                    aria-checked={i === picked.option}
+                    value={i}
+                    nativeButton
+                    render={<button type="button" />}
                     className={`btn small ${i === picked.option ? 'primary' : ''}`}
-                    onClick={() => setPicked({ ...picked, option: i })}
                   >
                     {o.length === 0 && t`Cala`}
                     {o.map((c, k) => (
@@ -266,9 +273,9 @@ export function ScopaTable({ view, name, canPlay: canMove, onMove, handCover, yo
                         <SuitIcon suit={c.suit} size={14} />
                       </span>
                     ))}
-                  </button>
+                  </Radio.Root>
                 ))}
-              </div>
+              </RadioGroup>
             )}
             <p className="sp-action-text">{actionText()}</p>
             <div className="row">

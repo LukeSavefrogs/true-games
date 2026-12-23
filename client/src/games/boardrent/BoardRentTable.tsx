@@ -1,3 +1,7 @@
+import { Form } from '@base-ui/react/form';
+import { NumberField } from '@base-ui/react/number-field';
+import { Radio } from '@base-ui/react/radio';
+import { RadioGroup } from '@base-ui/react/radio-group';
 import { ph, plural, t } from '@lingui/core/macro';
 import {
   BOARD_RENT_CARDS,
@@ -648,7 +652,7 @@ function Auction({ view, nameOf, onMove }: Omit<PanelProps, 'onOpen'>) {
         </p>
       )}
       {bidding && raise !== null ? (
-        <form
+        <Form
           className="br-raise-bid"
           onSubmit={(e) => {
             e.preventDefault();
@@ -664,16 +668,17 @@ function Auction({ view, nameOf, onMove }: Omit<PanelProps, 'onOpen'>) {
           >
             −
           </button>
-          <input
-            type="number"
-            inputMode="numeric"
+          <NumberField.Root
             min={least}
             max={view.cash[me]}
-            step={1}
+            // Out of range the button is off, and says how much was written.
+            allowOutOfRange
+            format={{ useGrouping: false, maximumFractionDigits: 0 }}
             value={raise}
-            onChange={(e) => setRaise(Math.floor(Number(e.target.value)) || 0)}
-            aria-label={t`La tua offerta`}
-          />
+            onValueChange={(n) => setRaise(Math.floor(n ?? 0))}
+          >
+            <NumberField.Input aria-label={t`La tua offerta`} />
+          </NumberField.Root>
           <button
             type="button"
             className="br-step"
@@ -689,7 +694,7 @@ function Auction({ view, nameOf, onMove }: Omit<PanelProps, 'onOpen'>) {
           <button type="button" className="btn" onClick={stopRaise}>
             {t`Annulla`}
           </button>
-        </form>
+        </Form>
       ) : bidding ? (
         <>
           <div className="br-buttons">
@@ -799,29 +804,34 @@ function Picker({ view, nameOf, onMove }: Omit<PanelProps, 'onOpen'>) {
         <legend>
           {label} · {plural(free, { one: '# disponibile', other: '# disponibili' })}
         </legend>
-        {Array.from({ length: count }, (_, n) => {
-          const by = owner(key, n);
-          const title = by < 0 ? name(n) : t`${ph({ choice: name(n) })}: presa da ${ph({ name: nameOf(by) })}`;
-          return (
-            <label key={n} title={title} className={by < 0 ? '' : 'taken'}>
-              <input
-                type="radio"
-                name={`br-${key}`}
-                className="sr-only"
-                checked={look[key] === n}
+        <RadioGroup
+          className="br-pick-row"
+          aria-label={label}
+          value={look[key]}
+          onValueChange={(n) => setLook({ ...look, [key]: n })}
+        >
+          {Array.from({ length: count }, (_, n) => {
+            const by = owner(key, n);
+            const title = by < 0 ? name(n) : t`${ph({ choice: name(n) })}: presa da ${ph({ name: nameOf(by) })}`;
+            return (
+              <Radio.Root
+                key={n}
+                value={n}
                 disabled={by >= 0}
-                onChange={() => setLook({ ...look, [key]: n })}
+                title={title}
                 aria-label={title}
-              />
-              {key === 'pawn' ? (
-                <Pawn player={me} look={{ pawn: n, color: look.color }} />
-              ) : (
-                <span className={`br-color p${n}`} />
-              )}
-              {by >= 0 && <Pawn player={by} look={boardRentLook(view, by)} className="br-taken-by" />}
-            </label>
-          );
-        })}
+                className={by < 0 ? 'br-choice' : 'br-choice taken'}
+              >
+                {key === 'pawn' ? (
+                  <Pawn player={me} look={{ pawn: n, color: look.color }} />
+                ) : (
+                  <span className={`br-color p${n}`} />
+                )}
+                {by >= 0 && <Pawn player={by} look={boardRentLook(view, by)} className="br-taken-by" />}
+              </Radio.Root>
+            );
+          })}
+        </RadioGroup>
       </fieldset>
     );
   };
