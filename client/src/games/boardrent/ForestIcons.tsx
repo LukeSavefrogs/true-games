@@ -59,12 +59,13 @@ export const Hedgehog = icon(
   path('M17 13h.01M7 18v2M14 18v2'),
 );
 
-/** The house: a mushroom with a door. */
+/** The house: a mushroom with a door and a chimney, whose smoke moves (boardrent.css). */
 export const MushroomHouse = icon(
   'mushroom-house',
   path('M2 12c0-6 5-9 10-9s10 3 10 9z'),
   path('M6 12v9h12v-9'),
-  path('M10 21v-4a2 2 0 0 1 4 0v4'),
+  path('M10 21v-4a2 2 0 0 1 4 0v4M16.5 4.5V1.5h3V7'),
+  ['path', { d: 'M18 0c-2-1.5 2-2.5 0-4', className: 'br-smoke' }],
 );
 
 /** The hotel: a cabin in the branches. */

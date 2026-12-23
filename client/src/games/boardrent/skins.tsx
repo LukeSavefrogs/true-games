@@ -22,22 +22,21 @@ import {
   Hotel,
   House,
   Landmark,
-  Leaf,
   Lightbulb,
   Plane,
   Rabbit,
   Rocket,
   Sailboat,
   Shield,
+  Signpost,
   Siren,
-  Sparkles,
   Squirrel,
   TrainFront,
-  Trees,
   Turtle,
 } from 'lucide-react';
-import { createContext, useContext, type ReactNode } from 'react';
+import { createContext, useContext, type ComponentType, type ReactNode } from 'react';
 import { tr } from '../../i18n';
+import { AcornCoin, BrambleWeb, ForestScene, Glade, LanternArch, SpellWand } from './ForestArt';
 import {
   Acorn,
   Beehive,
@@ -109,6 +108,10 @@ interface Look {
   square: (at: number) => GameIcon | null;
   /** In place of the bars of the prison. */
   jail?: GameIcon;
+  /** The same on its square, where there is room for more. */
+  jailSquare?: GameIcon;
+  /** Behind what is in the middle of the board. */
+  Scene?: ComponentType;
   /** An amount of money, in a text. */
   money: (amount: number) => string;
   /** The same where there is little room: the squares and the list of the players. */
@@ -215,15 +218,15 @@ const classic = skin('classic', {
 });
 
 const FOREST_SQUARES: Partial<Record<number, GameIcon>> = {
-  0: Droplets,
+  0: LanternArch,
   4: Ghost,
   5: WoodenBridge,
   12: WaterWheel,
   15: Firefly,
-  20: Leaf,
+  20: Glade,
   25: Ford,
   28: Beehive,
-  30: Sparkles,
+  30: SpellWand,
   35: IvyArch,
   38: Shield,
 };
@@ -242,17 +245,19 @@ const forest = skin('forest', {
   ],
   house: MushroomHouse,
   hotel: TreeHouse,
-  decks: { chance: Trees, chest: FlaskConical },
+  decks: { chance: Signpost, chest: FlaskConical },
   square: (at) => FOREST_SQUARES[at] ?? null,
   jail: Cobweb,
+  jailSquare: BrambleWeb,
+  Scene: ForestScene,
   money: (amount) => plural(amount, { one: '# Ghianda', other: '# Ghiande' }),
   price: (amount) => (
     <span className="br-drops">
       {amount}
-      <Acorn />
+      <AcornCoin />
     </span>
   ),
-  coin: <Acorn size={16} />,
+  coin: <AcornCoin size={18} />,
   words: {
     level: (level) =>
       level === BOARD_RENT_HOTEL
