@@ -13,6 +13,7 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 - **DrawPass** _(new game)_: the telephone game with drawings, online for 2 to 10 players. Write a phrase (or let the game make one up), draw the one you get, guess what others drew, then look through the albums together to see how each phrase changed.
 - **Tournament** _(new mode)_: an online knockout for 6 or 14 players, with any game for two. The winner earns 25 or 50 bonus points. While you wait, or once out, you can watch the other matches from the bracket. Tap **Tournament**, next to **Marathon**.
 - **Profile visibility**: choose who can find you, in the profile. **Private** hides you from the search and hides your page, **Invisible** also takes you out of every leaderboard, where only you see the place you would have. Profiles stay **Public** until you change it.
+- **Unavailable**: a new switch in the profile, to play without being disturbed. Your friends see **Unavailable** in red instead of whether you're online or in a game, and nobody can send you invites or friend requests. It turns off when you close the site.
 
 ### Changed
 
