@@ -1530,13 +1530,13 @@ h2,
   flex: none;
 }
 /* The name gives way to the buttons: on two lines, then cut. */
-.room-game {
+.room-name {
   min-width: 0;
 }
-.room-game svg {
+.room-name svg {
   flex: none;
 }
-.room-game > span {
+.room-name > span {
   display: -webkit-box;
   -webkit-box-orient: vertical;
   -webkit-line-clamp: 2;
@@ -2357,7 +2357,7 @@ html:has(dialog:modal) {
   .room-head .room-code {
     letter-spacing: 0.1em;
   }
-  .room-game svg {
+  .room-name svg {
     display: none;
   }
 }

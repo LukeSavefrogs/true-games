@@ -8,6 +8,13 @@ test('online room: two players play Tris', async ({ browser }) => {
   await play(second, first, 5);
 });
 
+test('online room: the marks are drawn on a small phone too', async ({ browser }) => {
+  const { first, second } = await startTris(browser);
+  await first.setViewportSize({ width: 360, height: 640 });
+  await play(first, second, 1);
+  await expect(first.locator('.tris-cell svg')).toBeVisible();
+});
+
 test('online room: players and reactions stay at hand during a game', async ({ browser }) => {
   const { anna, bruno, code } = await startTris(browser);
   // The bar has the players of the game, and whose turn it is: no second list on the table.

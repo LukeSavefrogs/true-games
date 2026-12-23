@@ -329,7 +329,7 @@ function Room({ code, name, changeName }: { code: string; name: string; changeNa
           <button className="back" onClick={askExit}>
             <ArrowLeft size={18} /> {t`Esci`}
           </button>
-          <span className="room-game muted with-icon">
+          <span className="room-name muted with-icon">
             {marathon && <Trophy size={16} />}
             {marathon && room.status === 'lobby' && t`Maratona`}
             {game && !(marathon && room.status === 'lobby') && (
