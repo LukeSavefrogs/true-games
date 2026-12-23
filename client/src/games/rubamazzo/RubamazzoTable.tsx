@@ -219,23 +219,18 @@ export function RubamazzoTable({
     const ownTarget = mine && canOwn;
     const target = stealFrom.has(i) || ownTarget;
     const robbed = last?.action === 'steal' && last.from === i;
-    const active = i === view.turn && !view.finished;
     return (
-      <div
-        key={i}
-        className={`rm-seat ${mine ? 'mine' : ''} ${active ? 'active' : ''}`}
-        style={{ ['--c' as string]: seatColor(i) }}
-      >
+      <div key={i} className="rm-seat">
         <div className="rm-seat-name" data-spot={mine ? undefined : `seat-${i}`}>
           <SeatLabel id={view.players[i]} name={who(i)} color={seatColor(i)} />
-          {!mine && (
-            <span className="rm-hand-count" title={t`Carte in mano`}>
-              {Array.from({ length: view.handCounts[i] }, (_, k) => (
-                <i key={k} />
-              ))}
-            </span>
-          )}
         </div>
+        {!mine && (
+          <span className="rm-hand-count" title={t`Carte in mano`}>
+            {Array.from({ length: view.handCounts[i] }, (_, k) => (
+              <i key={k} />
+            ))}
+          </span>
+        )}
         <button
           type="button"
           ref={(el) => {
@@ -295,12 +290,12 @@ export function RubamazzoTable({
         you={you}
         onTable
       />
-      <div className="rm-seats">{others.filter((i) => i !== viewer).map((i) => seat(i))}</div>
       {view.match && <MatchBar match={view.match} sides={rubamazzoSides(view, name, you)} />}
       <p className={`status with-icon ${view.finished ? 'done' : ''}`}>{status}</p>
 
       <div className="turn-halo rm-halo" style={{ ['--turn-color' as string]: current ? colorOf(current) : undefined }}>
         <div className="rm-felt">
+          <div className="rm-seats">{others.filter((i) => i !== viewer).map((i) => seat(i))}</div>
           <div className="rm-deck" title={t`Carte nel mazzo`} data-spot="deck">
             {view.deckCount > 0 ? <PlayingCard card={null} /> : <span className="rm-slot" />}
             <span className="rm-count">{view.deckCount}</span>
