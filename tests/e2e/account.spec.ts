@@ -250,3 +250,41 @@ test('an invisible player is not in the search, at their link or in the leaderbo
     await expect(await ranking(who, 'Amici', 'Tris')).toHaveCount(0);
   }
 });
+
+test('an invisible player is not in the records, but sees their own place', async ({ page, browser }) => {
+  const rita = unique('rita');
+  const sara = unique('sara');
+  const other = await (await browser.newContext()).newPage();
+  await register(page, rita, `${rita}@example.com`, 'password-rita');
+  await register(other, sara, `${sara}@example.com`, 'password-sara');
+  // A game of Snake each, straight into the wall.
+  for (const who of [page, other]) {
+    await open(who, '/game/snake/solo');
+    await who.getByRole('button', { name: 'Medio', exact: true }).click();
+    await who.getByRole('button', { name: 'Inizia', exact: true }).click();
+    await who.keyboard.press('ArrowUp');
+    await expect(who.getByText(/^(Partita finita|Nuovo record!)$/)).toBeVisible({ timeout: 15_000 });
+  }
+  const records = async (who: Page) => {
+    await open(who, '/leaderboard');
+    await who.getByRole('tab', { name: 'Record' }).click();
+    await who.getByRole('button', { name: 'Snake', exact: true }).click();
+    await who.getByRole('button', { name: 'Medio', exact: true }).click();
+    await expect(who.locator('.board .player-name', { hasText: sara })).toBeVisible();
+    return who.locator('.board .player-name', { hasText: rita });
+  };
+  const note = (who: Page) => who.getByText('Posizione visibile solo a te');
+  await expect(await records(other)).toBeVisible();
+  await expect(await records(page)).toBeVisible();
+  await expect(note(page)).toHaveCount(0);
+
+  await open(page, '/account');
+  await page.getByRole('button', { name: 'Invisibile' }).click();
+  await expect(page.getByRole('button', { name: 'Invisibile' })).toHaveAttribute('aria-pressed', 'true');
+
+  await expect(await records(other)).toHaveCount(0);
+  await expect(note(other)).toHaveCount(0);
+  await expect(await records(page)).toHaveCount(0);
+  await expect(page.locator('.records-mine')).toContainText(/Il tuo record: \d+.* · #\d+/);
+  await expect(note(page)).toBeVisible();
+});
