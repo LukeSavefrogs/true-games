@@ -32,6 +32,10 @@
       "preset": "recommended",
       "a11y": {
         "noAutofocus": "warn",
+        "noLabelWithoutControl": {
+          "level": "error",
+          "options": { "inputComponents": ["CheckMark", "Input"] }
+        },
         "noStaticElementInteractions": "warn",
         "noSvgWithoutTitle": "off",
         "useAriaPropsSupportedByRole": "warn",

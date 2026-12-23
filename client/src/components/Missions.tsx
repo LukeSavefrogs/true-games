@@ -8,6 +8,7 @@ import { Avatar } from './Avatar';
 import { CollapsibleCard } from './CollapsibleCard';
 import { missionText } from './missionRules';
 import { formatMinutes } from './unlock';
+import { ProgressBar } from './ui/ProgressBar';
 
 /** Avatar unlocked by each mission. */
 const AVATAR_OF = new Map(
@@ -120,16 +121,7 @@ function Mission({ mission: m }: { mission: MissionStatus }) {
           <span className="mission-state muted">{t`In corso`}</span>
         )}
       </div>
-      <span
-        className="mission-track"
-        role="progressbar"
-        aria-label={text}
-        aria-valuemin={0}
-        aria-valuemax={m.target}
-        aria-valuenow={m.current}
-      >
-        <span style={{ width: `${(m.current / m.target) * 100}%` }} />
-      </span>
+      <ProgressBar className="mission-track" label={text} value={m.current} max={m.target} />
       <div className="mission-foot">
         <small className="muted">
           {m.goal.kind === 'playtime' || m.goal.kind === 'soloPlaytime'

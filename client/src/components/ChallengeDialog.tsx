@@ -11,6 +11,7 @@ import { leaveRoom, request } from '../net/socket';
 import { Dialog } from './Dialog';
 import { GameOptionsForm } from './GameOptionsForm';
 import { useSuspendedConfirm } from './SuspendedGuard';
+import { SwitchRow } from './ui/SwitchRow';
 
 /** True if the game can be played in couples (e.g. Briscola in 4), with these variants. */
 export const hasTeams = (gameId: GameId, options?: GameOptions) => {
@@ -84,15 +85,12 @@ export function ChallengeDialog({ friend, you, onClose }: { friend: UserCard; yo
       />
       <GameOptionsForm defs={game.options ?? []} values={options} onChange={setOptions} />
       {hasTeams(gameId, options) && (
-        <label className="game-option">
-          <input type="checkbox" checked={team} onChange={(e) => setTeam(e.target.checked)} />
-          <span>
-            <span className="with-icon">
-              <Users size={16} /> {t`Gioca in squadra con me`}
-            </span>
-            <small className="muted">{t`Nella partita a coppie siete compagni: invitate poi gli avversari.`}</small>
+        <SwitchRow checked={team} onChange={setTeam}>
+          <span className="with-icon">
+            <Users size={16} /> {t`Gioca in squadra con me`}
           </span>
-        </label>
+          <small className="muted">{t`Nella partita a coppie siete compagni: invitate poi gli avversari.`}</small>
+        </SwitchRow>
       )}
       {error && <p className="error">{error}</p>}
       <button className="btn primary" onClick={() => suspended.ask(() => void send())} disabled={busy}>

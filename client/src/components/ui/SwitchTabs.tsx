@@ -22,7 +22,7 @@ export function SwitchTabs<T extends string | number>({
   children,
 }: Props<T>) {
   return (
-    <Tabs.Root className="tabs" value={value} onValueChange={(v) => onChange(v as T)}>
+    <Tabs.Root className="contents" value={value} onValueChange={(v) => onChange(v as T)}>
       <Tabs.List className={className} aria-label={label}>
         {tabs.map((tab) => (
           <Tabs.Tab key={tab.value} value={tab.value} className={({ active }) => (active ? 'active' : undefined)}>
@@ -30,7 +30,7 @@ export function SwitchTabs<T extends string | number>({
           </Tabs.Tab>
         ))}
       </Tabs.List>
-      <Tabs.Panel className="tabs" value={value}>
+      <Tabs.Panel className="contents" value={value}>
         {children}
       </Tabs.Panel>
     </Tabs.Root>

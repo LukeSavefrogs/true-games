@@ -82,7 +82,9 @@ body {
   a,
   button,
   label,
-  summary {
+  summary,
+  [role^="menuitem"],
+  [role="option"] {
     -webkit-user-select: none;
     user-select: none;
   }
@@ -1945,19 +1947,6 @@ main:has(.reactions):not(:has(.game-bar)) {
 .audio-channel .game-option .with-icon {
   white-space: nowrap;
 }
-.audio-channel input[type="range"] {
-  width: 100%;
-  padding: 0;
-  border: none;
-  background: none;
-  accent-color: var(--accent);
-}
-.audio-channel input[type="range"]:focus {
-  outline: none;
-}
-.audio-channel input[type="range"]:focus-visible {
-  outline: 2px solid var(--accent);
-}
 /* Narrow phones: the slider gets its own full-width row under the name. */
 @media (max-width: 420px) {
   .audio-channel {
@@ -2098,15 +2087,7 @@ main:has(.reactions):not(:has(.game-bar)) {
   align-items: flex-start;
   cursor: pointer;
 }
-.game-option input {
-  margin-top: 3px;
-  width: 18px;
-  height: 18px;
-  padding: 0;
-  flex: none;
-  accent-color: var(--accent);
-}
-.game-option input:disabled {
+.game-option:has([data-disabled]) {
   cursor: default;
 }
 .game-option small {
@@ -2118,14 +2099,152 @@ main:has(.reactions):not(:has(.game-bar)) {
   gap: 4px;
   cursor: default;
 }
-.game-option select {
-  font: inherit;
-  color: var(--text);
-  background: var(--bg-2);
+
+/* Controls built on Base UI (components/ui) */
+.switch {
+  flex: none;
+  box-sizing: border-box;
+  display: inline-flex;
+  align-items: center;
+  width: 38px;
+  height: 22px;
+  margin-top: 1px;
+  padding: 2px;
+  border-radius: 999px;
+  background: color-mix(in srgb, var(--text) 30%, var(--card));
+  cursor: pointer;
+  transition: background 0.15s;
+}
+.switch[data-checked] {
+  background: var(--accent);
+}
+.switch-thumb {
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  background: white;
+  box-shadow: 0 1px 2px rgb(45 40 67 / 0.3);
+  transition: translate 0.15s;
+}
+.switch-thumb[data-checked] {
+  translate: 16px 0;
+}
+.switch[data-disabled],
+.slider[data-disabled] {
+  opacity: 0.5;
+}
+.switch[data-disabled] {
+  cursor: default;
+}
+.check {
+  flex: none;
+  box-sizing: border-box;
+  display: inline-grid;
+  place-items: center;
+  width: 1.15rem;
+  height: 1.15rem;
+  border: 1.5px solid color-mix(in srgb, var(--text) 50%, transparent);
+  border-radius: 5px;
+  background: var(--card);
+}
+.check[data-checked] {
+  border-color: var(--accent);
+  background: var(--accent);
+}
+.check-mark {
+  display: grid;
+  color: var(--on-accent);
+}
+:is(.switch, .check, .select):focus-visible,
+.slider-thumb:has(:focus-visible) {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+.select {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
   width: 100%;
+  padding: 0.5rem 0.7rem;
   border: 1px solid var(--line);
   border-radius: 10px;
-  padding: 0.5rem 0.7rem;
+  background: var(--bg-2);
+  text-align: left;
+}
+.select-value {
+  min-width: 0;
+}
+.select-icon {
+  display: inline-flex;
+  flex: none;
+  color: var(--muted);
+}
+.select-list {
+  box-sizing: border-box;
+  min-width: var(--anchor-width);
+  max-width: var(--available-width);
+  max-height: var(--available-height);
+  overflow-y: auto;
+  padding: 0.3rem;
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  box-shadow: 0 8px 24px rgb(45 40 67 / 0.18);
+}
+.select-item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.6rem;
+  padding: 0.6rem 0.7rem;
+  border-radius: 8px;
+  cursor: pointer;
+}
+.select-item[data-highlighted] {
+  background: var(--bg-2);
+}
+.select-item[data-selected] {
+  font-weight: 600;
+}
+.select-check {
+  display: inline-flex;
+  flex: none;
+  color: var(--accent);
+}
+.slider {
+  --fill: var(--accent);
+  width: 100%;
+}
+.slider-control {
+  display: flex;
+  align-items: center;
+  /* Room for the finger, and for half a thumb at the ends. */
+  padding: 0.7rem 9px;
+  cursor: pointer;
+  touch-action: none;
+}
+.slider-track {
+  width: 100%;
+  height: 6px;
+  border-radius: 3px;
+  background: color-mix(in srgb, var(--text) 22%, var(--card));
+}
+.slider-fill {
+  border-radius: 3px;
+  background: var(--fill);
+}
+.slider-thumb {
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  background: var(--fill);
+}
+@media (prefers-reduced-motion: reduce) {
+  .switch,
+  .switch-thumb {
+    transition: none;
+  }
 }
 
 /* Account profile */
@@ -2273,9 +2392,7 @@ main:has(.reactions):not(:has(.game-bar)) {
   background: var(--bg-2);
   overflow: hidden;
 }
-.level-bar-track span {
-  display: block;
-  height: 100%;
+.progress-fill {
   background: var(--wash);
 }
 /* On a computer: who you are and the settings on the left, missions and rewards on the right. */
@@ -2324,7 +2441,7 @@ main:has(.reactions):not(:has(.game-bar)) {
   outline: none;
 }
 .window-body,
-.tabs {
+.contents {
   display: contents;
 }
 .modal-backdrop {
@@ -3030,13 +3147,10 @@ main:has(.reactions):not(:has(.game-bar)) {
   background: var(--bg-2);
   overflow: hidden;
 }
-.mission-track span {
-  display: block;
-  height: 100%;
-  background: var(--wash);
+.mission-track .progress-fill {
   transition: width 0.4s;
 }
-.mission.done .mission-track span {
+.mission.done .progress-fill {
   background: var(--ok);
 }
 .mission-reward {

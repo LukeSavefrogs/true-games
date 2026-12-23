@@ -13,6 +13,7 @@ import {
   usePushKindsOff,
   usePushStatus,
 } from '../net/push';
+import { SwitchRow } from './ui/SwitchRow';
 
 /** Notifications section of the profile: invites, friend requests and new games on this device, even with the app closed. */
 export function PushSection() {
@@ -49,33 +50,28 @@ export function PushSection() {
   return (
     <section className="card stack push-settings">
       <h2>{t`Notifiche`}</h2>
-      <label className="game-option">
-        <input
-          type="checkbox"
-          checked={status === 'on'}
-          disabled={busy || (status !== 'on' && status !== 'off')}
-          onChange={(e) => void toggle(e.target.checked)}
-        />
-        <span>
-          <span className="with-icon">
-            <Bell size={18} /> {t`Notifiche su questo dispositivo`}
-          </span>
-          <small className="muted">
-            {t`Inviti a giocare, richieste di amicizia e nuovi giochi, anche con l'app chiusa. Gli amici possono invitarti anche quando sei offline.`}
-          </small>
+      <SwitchRow
+        checked={status === 'on'}
+        disabled={busy || (status !== 'on' && status !== 'off')}
+        onChange={(on) => void toggle(on)}
+      >
+        <span className="with-icon">
+          <Bell size={18} /> {t`Notifiche su questo dispositivo`}
         </span>
-      </label>
+        <small className="muted">
+          {t`Inviti a giocare, richieste di amicizia e nuovi giochi, anche con l'app chiusa. Gli amici possono invitarti anche quando sei offline.`}
+        </small>
+      </SwitchRow>
       {status === 'on' && (
         <fieldset className="push-kinds" aria-label={t`Cosa ricevere`}>
           {kinds.map(([kind, label]) => (
-            <label key={kind} className="game-option">
-              <input
-                type="checkbox"
-                checked={!off.includes(kind)}
-                onChange={async (e) => setError(await setPushKind(kind, e.target.checked))}
-              />
-              <span>{label}</span>
-            </label>
+            <SwitchRow
+              key={kind}
+              checked={!off.includes(kind)}
+              onChange={async (on) => setError(await setPushKind(kind, on))}
+            >
+              {label}
+            </SwitchRow>
           ))}
         </fieldset>
       )}

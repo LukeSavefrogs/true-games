@@ -9,7 +9,8 @@ import { canReload, isBusy } from '../reloadPaths';
 /** True if the player has typed something in a field of the page, which a reload would lose. */
 const hasTypedText = () =>
   [...document.querySelectorAll<HTMLInputElement | HTMLTextAreaElement>('input, textarea')].some(
-    (f) => !['checkbox', 'radio', 'hidden'].includes(f.type) && f.value !== '',
+    // Base UI's switches and lists hide an input of their own.
+    (f) => !['checkbox', 'radio', 'hidden'].includes(f.type) && !f.closest('[aria-hidden="true"]') && f.value !== '',
   );
 
 let touched = false;

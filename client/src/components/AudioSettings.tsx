@@ -2,6 +2,8 @@ import { t } from '@lingui/core/macro';
 import { Music, Volume2, VolumeX } from 'lucide-react';
 import type { ReactNode } from 'react';
 import { setAudioSettings, useAudioSettings } from '../audio';
+import { SliderField } from './ui/SliderField';
+import { SwitchRow } from './ui/SwitchRow';
 
 /** Speaker in the top bar (and in some games): silences or restores every sound at once. */
 export function MuteButton() {
@@ -27,13 +29,10 @@ export function AudioSection() {
   return (
     <section className="card stack audio-settings">
       <h2>{t`Audio`}</h2>
-      <label className="game-option">
-        <input type="checkbox" checked={s.muted} onChange={(e) => setAudioSettings({ muted: e.target.checked })} />
-        <span>
-          {t`Silenzia tutto`}
-          <small className="muted">{t`Lo stesso dell'altoparlante in alto, sempre a portata di mano.`}</small>
-        </span>
-      </label>
+      <SwitchRow checked={s.muted} onChange={(muted) => setAudioSettings({ muted })}>
+        {t`Silenzia tutto`}
+        <small className="muted">{t`Lo stesso dell'altoparlante in alto, sempre a portata di mano.`}</small>
+      </SwitchRow>
       <Channel
         icon={<Volume2 size={18} />}
         label={t`Effetti sonori`}
@@ -75,21 +74,18 @@ function Channel({
 }) {
   return (
     <div className="audio-channel">
-      <label className="game-option">
-        <input type="checkbox" checked={on} disabled={disabled} onChange={(e) => onToggle(e.target.checked)} />
+      <SwitchRow checked={on} disabled={disabled} onChange={onToggle}>
         <span className="with-icon">
           {icon} {label}
         </span>
-      </label>
-      <input
-        type="range"
-        min={0}
+      </SwitchRow>
+      <SliderField
+        label={t`Volume: ${label}`}
         max={100}
         step={5}
         value={Math.round(volume * 100)}
         disabled={disabled || !on}
-        aria-label={t`Volume: ${label}`}
-        onChange={(e) => onVolume(Number(e.target.value) / 100)}
+        onChange={(v) => onVolume(v / 100)}
       />
     </div>
   );
