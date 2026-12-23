@@ -233,6 +233,13 @@
   }
 }
 
+/* Beside the thin bar the game has less than the width of the screen. */
+@media (min-width: 560px) and (max-width: 1099px) and (orientation: landscape) {
+  .sol-area {
+    --card-w: min(76px, calc((min(100vw - 6rem, 620px) - 2.2rem) / 7.5));
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
   .sol-bar > span {
     transition: none;

@@ -173,6 +173,13 @@
   }
 }
 
+/* Beside the thin bar the game has less than the width of the screen. */
+@media (min-width: 560px) and (max-width: 1099px) and (orientation: landscape) {
+  .dama-frame {
+    max-width: 100%;
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
   .dama-piece.crowned svg {
     animation: none;
