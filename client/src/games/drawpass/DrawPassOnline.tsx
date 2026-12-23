@@ -1,13 +1,16 @@
-import { ph, t } from '@lingui/core/macro';
+import { t } from '@lingui/core/macro';
 import type { DrawPassView } from '@veroplay/shared';
 import { Check, Hourglass } from 'lucide-react';
 import { useEffect } from 'react';
 import type { OnlineGameProps } from '..';
 import { playSound } from '../../audio';
+import { Seats } from '../../components/Seats';
 import { TimerChip, useCountdown } from '../../components/TimerChip';
 import { DrawPassReveal, DrawPassSummary } from './DrawPassAlbums';
 import { DrawPassTurn } from './DrawPassTurn';
 import './drawpass.css';
+
+const SEAT_COLORS = ['var(--x)', 'var(--o)', 'var(--ok)', 'var(--gold)', 'var(--accent)'];
 
 export function DrawPassOnline({ room, sendMove }: OnlineGameProps) {
   const view = room.state as DrawPassView | null;
@@ -48,8 +51,35 @@ function Playing({
           <Check size={16} /> {t`Pronti: ${ready}/${total}`}
         </span>
       </p>
-      {working ? <DrawPassTurn view={view} sendMove={sendMove} /> : <Waiting view={view} name={name} />}
+      {working ? (
+        <>
+          <ReadySeats view={view} name={name} onTable />
+          <DrawPassTurn view={view} sendMove={sendMove} />
+        </>
+      ) : (
+        <Waiting view={view} name={name} />
+      )}
     </>
+  );
+}
+
+/** Who has sent their page, and who is still at work: in the bar, or here if asked and it has no room. */
+function ReadySeats({ view, name, onTable }: { view: DrawPassView; name: (i: number) => string; onTable?: boolean }) {
+  return (
+    <Seats
+      seats={view.players.map((id, i) => ({
+        id,
+        color: SEAT_COLORS[i % SEAT_COLORS.length],
+        value: view.ready[i] ? (
+          <Check size={16} className="dp-ready" aria-label={t`Pronto`} />
+        ) : (
+          <Hourglass size={16} className="muted" aria-hidden />
+        ),
+      }))}
+      name={(id) => name(view.players.indexOf(id))}
+      you={view.players[view.me]}
+      onTable={onTable}
+    />
   );
 }
 
@@ -70,14 +100,7 @@ function Waiting({ view, name }: { view: DrawPassView; name: (i: number) => stri
         </h2>
         <TimerChip seconds={seconds} label={t`Tempo rimasto`} />
       </div>
-      <ul className="dp-players">
-        {view.players.map((id, i) => (
-          <li key={id} className={view.ready[i] ? 'ready' : ''}>
-            {view.ready[i] ? <Check size={16} aria-label={t`Pronto`} /> : <Hourglass size={16} aria-hidden />}
-            {i === view.me ? t`${ph({ name: name(i) })} (tu)` : name(i)}
-          </li>
-        ))}
-      </ul>
+      <ReadySeats view={view} name={name} />
     </div>
   );
 }
