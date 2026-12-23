@@ -80,6 +80,15 @@ test('online room: two players play DrawPass to the final albums', async ({ brow
       return paper.width < 340 && Math.abs(paper.width - sheet.width) < 1;
     })
     .toBe(true);
+  // Small phones, upright and on their side: the sheet and the button to send, without scrolling.
+  for (const size of [
+    { width: 360, height: 640 },
+    { width: 640, height: 360 },
+  ]) {
+    await anna.setViewportSize(size);
+    await expect(anna.locator('.dp-area .dp-paper')).toBeInViewport({ ratio: 1 });
+    await expect(anna.getByRole('button', { name: 'Invia' })).toBeInViewport({ ratio: 1 });
+  }
   await anna.setViewportSize(screen);
   await anna.waitForTimeout(500); // the draft is saved once the finger pauses
   await anna.reload();
@@ -90,6 +99,8 @@ test('online room: two players play DrawPass to the final albums', async ({ brow
   await expect(strokes(anna)).toHaveCount(2);
   await anna.getByRole('button', { name: 'Invia' }).click();
   await expect(anna.getByText('Pronti: 1/2')).toBeVisible();
+  // The bar shows who is done.
+  await expect(anna.locator('.game-bar .seat', { hasText: 'Anna' }).getByLabel('Pronto')).toBeVisible();
   await drawLine(bruno, 0.5, 0.9);
   await bruno.getByRole('button', { name: 'Gomma' }).click();
   await drawLine(bruno, 0.6, 0.7);
@@ -129,7 +140,10 @@ test('online room: two players play DrawPass to the final albums', async ({ brow
   await expect(bruno.getByRole('button', { name: 'Successivo' })).toHaveCount(0);
   const tv = await (await browser.newContext({ viewport: { width: 1280, height: 720 } })).newPage();
   await open(tv, `/watch/${code}`);
-  await expect(anna.getByText('1 schermo spettatore')).toBeVisible();
+  await anna.getByRole('button', { name: 'Giocatori' }).click();
+  await expect(anna.locator('.bar-list').getByText('1 schermo spettatore')).toBeVisible();
+  await anna.keyboard.press('Escape');
+  await expect(anna.locator('.bar-list')).toBeHidden();
   // Sentences and drawings take the same room: the buttons stay under the finger.
   const buttons = await anna.locator('.dp-nav').boundingBox();
   await anna.getByRole('button', { name: 'Successivo' }).click();
