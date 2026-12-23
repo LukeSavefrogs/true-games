@@ -4067,12 +4067,17 @@ msgid "Invita amici"
 msgstr "Invita amici"
 
 #: src/components/RoomInvites.tsx
-msgid "Nelle partite a coppie, «In squadra» mette l'amico nella tua squadra."
-msgstr "Nelle partite a coppie, «In squadra» mette l'amico nella tua squadra."
+#: src/components/ShareProfile.tsx
+msgid "Link copiato"
+msgstr "Link copiato"
 
 #: src/components/RoomInvites.tsx
-msgid "Agli amici offline mandi il link della stanza con un'altra app."
-msgstr "Agli amici offline mandi il link della stanza con un'altra app."
+msgid "Condividi tramite link"
+msgstr "Condividi tramite link"
+
+#: src/components/RoomInvites.tsx
+msgid "Nelle partite a coppie, «In squadra» mette l'amico nella tua squadra."
+msgstr "Nelle partite a coppie, «In squadra» mette l'amico nella tua squadra."
 
 #: src/components/RoomInvites.tsx
 #: src/pages/LeaderboardPage.tsx
@@ -4087,11 +4092,6 @@ msgstr "Nessun amico da invitare."
 #: src/components/RoomInvites.tsx
 msgid "Invitato"
 msgstr "Invitato"
-
-#: src/components/RoomInvites.tsx
-#: src/components/ShareProfile.tsx
-msgid "Link copiato"
-msgstr "Link copiato"
 
 #: src/components/RoomInvites.tsx
 msgid "Invita di nuovo {name}"
@@ -4118,8 +4118,8 @@ msgid "Notifiche attive"
 msgstr "Notifiche attive"
 
 #: src/components/RoomInvites.tsx
-msgid "Oltre al link che mandi tu, riceve una notifica con l'invito, anche ad app chiusa."
-msgstr "Oltre al link che mandi tu, riceve una notifica con l'invito, anche ad app chiusa."
+msgid "Riceve l'invito con una notifica, anche ad app chiusa."
+msgstr "Riceve l'invito con una notifica, anche ad app chiusa."
 
 #: src/components/RoomPlayers.tsx
 #: src/games/rubamazzo/RubamazzoTable.tsx

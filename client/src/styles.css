@@ -3295,6 +3295,10 @@ main:has(.reactions):not(:has(.game-bar)) {
     display: none;
   }
 }
+.share-link {
+  width: 100%;
+  margin-bottom: 0.8rem;
+}
 /* Inviting friends: the buttons go below the name where they don't fit beside it. */
 .room-invites .person {
   flex-wrap: wrap;
