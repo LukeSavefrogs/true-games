@@ -5,6 +5,7 @@ import {
   BOARD_RENT_GROUPS,
   BOARD_RENT_JAIL,
   BOARD_RENT_MAX_COUNTERS,
+  BOARD_RENT_OPTIONS,
   BOARD_RENT_PICK_MS,
   boardrent,
   boardRentDue,
@@ -1006,6 +1007,12 @@ describe('themes', () => {
         }
         if ('to' in effect) expect(text).toContain(squares[effect.to]);
       });
+  });
+
+  it('is asked once', () => {
+    const ids = BOARD_RENT_OPTIONS.map((option) => option.id);
+    expect(ids).toEqual([...new Set(ids)]);
+    expect(ids).toContain('theme');
   });
 
   it('is kept by the game, with its own pawns', () => {
