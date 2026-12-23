@@ -16,6 +16,7 @@ import {
   type HabaneroView,
   type PlayerId,
 } from '@veroplay/shared';
+import { Window } from '../../components/Dialog';
 import { Seats } from '../../components/Seats';
 import { FLIGHT, HABANERO } from '../../components/cards/timing';
 import { useTurnGap } from '../../components/cards/useTurnGap';
@@ -39,7 +40,7 @@ import { playSound } from '../../audio';
 import { TurnBanner } from '../../components/TurnBanner';
 import { useCountdown } from '../../components/TimerChip';
 import { listNames, tr } from '../../i18n';
-import { CardBack, CardFace, CARDS, cardName } from './HabaneroCard';
+import { CardBack, CardFace, CARDS, cardName, CloseCard } from './HabaneroCard';
 import { useCardDrag } from './drag';
 import { HabaneroPick } from './HabaneroPick';
 
@@ -841,67 +842,58 @@ export function HabaneroTable({ view: v, name, canAct, you, onMove, tick, autoPa
 
       {selCard && mine && (
         // Over the table, so nothing below moves; a tap outside closes it.
-        <div className="hb-detail-layer" onClick={() => setSelected(null)}>
-          <div
-            className="hb-detail"
-            role="dialog"
-            aria-label={cardName(selCard.kind)}
-            onClick={(e) => e.stopPropagation()}
-          >
-            <button
-              type="button"
-              className="icon-btn hb-detail-close"
-              onClick={() => setSelected(null)}
-              aria-label={t`Chiudi`}
-            >
-              <X size={20} />
-            </button>
-            <CardFace kind={selCard.kind} className="hb-big" />
-            <div className="hb-detail-actions">
-              {discarding ? (
-                <button
-                  type="button"
-                  className="btn primary"
-                  onClick={() => {
-                    onMove({ type: 'discard', card: selCard.id });
+        <Window
+          label={cardName(selCard.kind)}
+          className="hb-detail"
+          backdropClassName="hb-detail-layer"
+          onClose={() => setSelected(null)}
+          head={<CloseCard />}
+        >
+          <CardFace kind={selCard.kind} className="hb-big" />
+          <div className="hb-detail-actions">
+            {discarding ? (
+              <button
+                type="button"
+                className="btn primary"
+                onClick={() => {
+                  onMove({ type: 'discard', card: selCard.id });
+                  setSelected(null);
+                }}
+              >
+                {t`Scarta`}
+              </button>
+            ) : usable(selCard.kind) ? (
+              <button
+                type="button"
+                className="btn primary"
+                disabled={isAimed(selCard.kind) && !targetsOf(selCard.kind).length}
+                onClick={() => {
+                  if (selCard.kind === 'fiamma' || selCard.kind === 'mano') {
+                    aim(selCard, null);
                     setSelected(null);
-                  }}
-                >
-                  {t`Scarta`}
-                </button>
-              ) : usable(selCard.kind) ? (
-                <button
-                  type="button"
-                  className="btn primary"
-                  disabled={isAimed(selCard.kind) && !targetsOf(selCard.kind).length}
-                  onClick={() => {
-                    if (selCard.kind === 'fiamma' || selCard.kind === 'mano') {
-                      aim(selCard, null);
-                      setSelected(null);
-                    } else if (selCard.kind !== 'ruba') playSelected();
-                    else if (targets.length === 1) playSelected(targets[0]);
-                    else {
-                      // Whom to rob is picked above the hand, with the other buttons.
-                      setRobbing(selCard.id);
-                      setSelected(null);
-                    }
-                  }}
-                >
-                  {flamed ? t`Rilancia` : t`Usa carta`}
-                </button>
-              ) : null}
-              {playing && isAimed(selCard.kind) && !targetsOf(selCard.kind).length && (
-                <span className="hint">{t`Nessun avversario ha carte da rubare`}</span>
-              )}
-              {selCard.kind === 'sputa' && !canSputa && !discarding && (
-                <span className="hint">{t`Si gioca quando un avversario gioca una carta, anche fuori dal tuo turno`}</span>
-              )}
-              {selCard.kind === 'latte' && !discarding && (
-                <span className="hint">{t`Si usa da sola se peschi un Habanero`}</span>
-              )}
-            </div>
+                  } else if (selCard.kind !== 'ruba') playSelected();
+                  else if (targets.length === 1) playSelected(targets[0]);
+                  else {
+                    // Whom to rob is picked above the hand, with the other buttons.
+                    setRobbing(selCard.id);
+                    setSelected(null);
+                  }
+                }}
+              >
+                {flamed ? t`Rilancia` : t`Usa carta`}
+              </button>
+            ) : null}
+            {playing && isAimed(selCard.kind) && !targetsOf(selCard.kind).length && (
+              <span className="hint">{t`Nessun avversario ha carte da rubare`}</span>
+            )}
+            {selCard.kind === 'sputa' && !canSputa && !discarding && (
+              <span className="hint">{t`Si gioca quando un avversario gioca una carta, anche fuori dal tuo turno`}</span>
+            )}
+            {selCard.kind === 'latte' && !discarding && (
+              <span className="hint">{t`Si usa da sola se peschi un Habanero`}</span>
+            )}
           </div>
-        </div>
+        </Window>
       )}
 
       {picking && pickCard && (pickCard.kind === 'fiamma' || pickCard.kind === 'mano') && (
