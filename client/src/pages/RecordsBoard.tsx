@@ -37,6 +37,7 @@ export function RecordsBoard() {
   const [error, setError] = useState<string | null>(null);
   const [attempt, setAttempt] = useState(0);
   const levels = SOLO_RULES[gameId].levels;
+  const invisible = account?.visibility === 'invisible';
   const byTime = SOLO_RULES[gameId].record === 'time';
 
   useEffect(() => {
@@ -114,6 +115,9 @@ export function RecordsBoard() {
               {t`Il tuo record`}: <b>{formatRecord(gameId, mine.value)}</b>
               {mine.rank !== null && <> · #{mine.rank}</>}
               <small className="muted"> · {formatDay(mine.playedAt)}</small>
+              {invisible && mine.rank !== null && (
+                <small className="muted only-you">{t`Posizione visibile solo a te`}</small>
+              )}
             </span>
           ) : (
             <span className="muted">
@@ -124,7 +128,7 @@ export function RecordsBoard() {
           )}
         </section>
       )}
-      {friends && account && rows?.length === 1 && (
+      {friends && account && rows?.length === (invisible ? 0 : 1) && (
         <p className="muted">
           {t`Qui ti confronti solo con i tuoi amici.`} <Link to="/friends">{t`Aggiungi amici`}</Link>
         </p>

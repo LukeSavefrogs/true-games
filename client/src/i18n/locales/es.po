@@ -141,6 +141,16 @@ msgstr "Idioma no admitido"
 
 #. js-lingui-explicit-id
 #: ../server/src/auth.ts
+msgid "Devi accedere per cambiare la visibilità"
+msgstr "Debes iniciar sesión para cambiar la visibilidad"
+
+#. js-lingui-explicit-id
+#: ../server/src/auth.ts
+msgid "Visibilità sconosciuta"
+msgstr "Visibilidad desconocida"
+
+#. js-lingui-explicit-id
+#: ../server/src/auth.ts
 msgid "Servizio non disponibile, riprova"
 msgstr "Servicio no disponible, inténtalo de nuevo"
 
@@ -4206,6 +4216,11 @@ msgid "#{rank} in classifica · {0, plural, one {# punto} other {# punti}}"
 msgstr "#{rank} en la clasificación · {0, plural, one {# punto} other {# puntos}}"
 
 #: src/components/ProfileCard.tsx
+#: src/pages/LeaderboardPage.tsx
+msgid "Visibile solo a te"
+msgstr "Solo visible para ti"
+
+#: src/components/ProfileCard.tsx
 msgid "partite"
 msgstr "partidas"
 
@@ -4554,6 +4569,34 @@ msgstr "Le toca a {name}"
 #: src/games/boardrent/BoardRentNotice.tsx
 msgid "Tocca per chiudere"
 msgstr "Toca para cerrar"
+
+#: src/components/VisibilitySettings.tsx
+msgid "Pubblico"
+msgstr "Público"
+
+#: src/components/VisibilitySettings.tsx
+msgid "Privato"
+msgstr "Privado"
+
+#: src/components/VisibilitySettings.tsx
+msgid "Invisibile"
+msgstr "Invisible"
+
+#: src/components/VisibilitySettings.tsx
+msgid "Chiunque può cercarti per nome e aprire la tua pagina."
+msgstr "Cualquiera puede buscarte por nombre y abrir tu página."
+
+#: src/components/VisibilitySettings.tsx
+msgid "Nessuno può cercarti per nome o aprire la tua pagina, nemmeno i tuoi amici. Resti in classifica."
+msgstr "Nadie puede buscarte por nombre ni abrir tu página, ni siquiera tus amigos. Sigues en la clasificación."
+
+#: src/components/VisibilitySettings.tsx
+msgid "Come privato, e non compari in nessuna classifica, nemmeno in quella degli amici."
+msgstr "Como privado, y no apareces en ninguna clasificación, ni siquiera en la de tus amigos."
+
+#: src/components/VisibilitySettings.tsx
+msgid "Visibilità del profilo"
+msgstr "Visibilidad del perfil"
 
 #: src/components/cards/match.tsx
 msgid "Mano {round} · al meglio di 3"
@@ -13261,6 +13304,11 @@ msgid "Registrati"
 msgstr "Regístrate"
 
 #: src/pages/AccountPage.tsx
+#: src/pages/UserPage.tsx
+msgid "Profilo invisibile: non sei in classifica"
+msgstr "Perfil invisible: no estás en la clasificación"
+
+#: src/pages/AccountPage.tsx
 msgid "Gioca una partita online per entrare in classifica"
 msgstr "Juega una partida online para entrar en la clasificación"
 
@@ -13607,6 +13655,14 @@ msgid "per entrarci: i punti che hai già fatto su questo dispositivo restano tu
 msgstr "para entrar: los puntos que ya has conseguido en este dispositivo siguen siendo tuyos."
 
 #: src/pages/LeaderboardPage.tsx
+msgid "Il tuo profilo è invisibile: non compari nelle classifiche."
+msgstr "Tu perfil es invisible: no apareces en las clasificaciones."
+
+#: src/pages/LeaderboardPage.tsx
+msgid "Cambia"
+msgstr "Cambiar"
+
+#: src/pages/LeaderboardPage.tsx
 #: src/pages/RecordsBoard.tsx
 msgid "Qui ti confronti solo con i tuoi amici."
 msgstr "Aquí te comparas solo con tus amigos."
@@ -13614,6 +13670,11 @@ msgstr "Aquí te comparas solo con tus amigos."
 #: src/pages/LeaderboardPage.tsx
 msgid "Nessuna partita online ancora. Sii il primo!"
 msgstr "Todavía no hay partidas online. ¡Sé el primero!"
+
+#. placeholder {0}: place.points
+#: src/pages/LeaderboardPage.tsx
+msgid "La tua posizione: #{rank} · {0, plural, one {# punto} other {# punti}}"
+msgstr "Tu puesto: #{rank} · {0, plural, one {# punto} other {# puntos}}"
 
 #: src/pages/LeaderboardPage.tsx
 msgid "Vittorie / Pareggi / Sconfitte"
@@ -13671,6 +13732,10 @@ msgstr "La puntuación más alta en una partida."
 #: src/pages/RecordsBoard.tsx
 msgid "Il tuo record"
 msgstr "Tu récord"
+
+#: src/pages/RecordsBoard.tsx
+msgid "Posizione visibile solo a te"
+msgstr "Puesto solo visible para ti"
 
 #: src/pages/RecordsBoard.tsx
 msgid "Nessun record ancora qui: gioca una partita e sii il primo!"
@@ -13804,6 +13869,14 @@ msgid "Sei fuori dalla partita: se esci, gli altri continuano a giocare."
 msgstr "Estás fuera de la partida: si sales, los demás siguen jugando."
 
 #: src/pages/UserPage.tsx
+msgid "Profilo nascosto"
+msgstr "Perfil oculto"
+
+#: src/pages/UserPage.tsx
+msgid "Questo giocatore ha scelto di non mostrare il suo profilo."
+msgstr "Este jugador ha elegido no mostrar su perfil."
+
+#: src/pages/UserPage.tsx
 msgid "Giocatore non trovato"
 msgstr "Jugador no encontrado"
 
@@ -13814,6 +13887,10 @@ msgstr "Puede que el enlace sea incorrecto o que el jugador haya cambiado de nom
 #: src/pages/UserPage.tsx
 msgid "Non ancora in classifica"
 msgstr "Todavía no está en la clasificación"
+
+#: src/pages/UserPage.tsx
+msgid "Solo tu vedi questa pagina: il tuo profilo non è pubblico."
+msgstr "Solo tú ves esta página: tu perfil no es público."
 
 #: src/pages/UserPage.tsx
 msgid "Su TRUESAVE dal {date}"
