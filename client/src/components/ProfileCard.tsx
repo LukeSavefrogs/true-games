@@ -18,6 +18,8 @@ interface Props {
   total: PlayerStats['total'] | null;
   /** Shown instead of the rank to players without one. */
   unranked: string;
+  /** Whether others can open the page: only then there is a link to share. */
+  shareable: boolean;
   /** Next to the name. */
   nameAction?: ReactNode;
   /** Buttons under the level. */
@@ -25,13 +27,11 @@ interface Props {
 }
 
 /** Top card of a profile: who the player is, their level and how their games went. */
-export function ProfileCard({ name, avatar, title, frame, total, unranked, nameAction, children }: Props) {
+export function ProfileCard({ name, avatar, title, frame, total, unranked, shareable, nameAction, children }: Props) {
   const games = total ? total.wins + total.draws + total.losses : 0;
   return (
     <section className="card profile-card">
-      <div className="profile-cover">
-        <ShareProfile username={name} />
-      </div>
+      <div className="profile-cover">{shareable && <ShareProfile username={name} />}</div>
       <div className="profile-head">
         <Avatar id={avatar} name={name} size={88} frame={frame} />
         <h1 className="profile-name">

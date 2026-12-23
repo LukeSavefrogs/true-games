@@ -134,3 +134,28 @@ test('a profile link to nobody says so', async ({ page }) => {
   await open(page, '/user/nessuno_qui');
   await expect(page.getByText('Giocatore non trovato')).toBeVisible();
 });
+
+test('a private profile is hidden from everyone but its owner', async ({ page, browser }) => {
+  const lea = unique('lea');
+  await register(page, lea, `${lea}@example.com`, 'password-lea');
+  await open(page, '/account');
+  await expect(page.getByRole('button', { name: 'Pubblico' })).toHaveAttribute('aria-pressed', 'true');
+  await page.getByRole('button', { name: 'Privato' }).click();
+  await expect(page.getByRole('button', { name: 'Privato' })).toHaveAttribute('aria-pressed', 'true');
+  await expect(page.getByRole('button', { name: 'Condividi profilo' })).toHaveCount(0);
+
+  const guest = await (await browser.newContext()).newPage();
+  await open(guest, `/user/${lea}`);
+  await expect(guest.getByText('Profilo nascosto')).toBeVisible();
+
+  await open(page, `/user/${lea}`);
+  await expect(page.getByRole('heading', { name: lea })).toBeVisible();
+  await expect(page.getByText('Solo tu vedi questa pagina')).toBeVisible();
+
+  // Public again: the link works.
+  await open(page, '/account');
+  await page.getByRole('button', { name: 'Pubblico' }).click();
+  await expect(page.getByRole('button', { name: 'Condividi profilo' })).toBeVisible();
+  await open(guest, `/user/${lea}`);
+  await expect(guest.getByRole('heading', { name: lea })).toBeVisible();
+});

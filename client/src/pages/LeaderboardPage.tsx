@@ -72,6 +72,12 @@ export function LeaderboardPage() {
           </p>
         )}
 
+        {account?.visibility === 'invisible' && tab !== 'personale' && (
+          <p className="muted">
+            {t`Il tuo profilo è invisibile: non compari nelle classifiche.`} <Link to="/account">{t`Cambia`}</Link>
+          </p>
+        )}
+
         {tab === 'amici' && account && rows?.length === 1 && (
           <p className="muted">
             {t`Qui ti confronti solo con i tuoi amici.`} <Link to="/friends">{t`Aggiungi amici`}</Link>

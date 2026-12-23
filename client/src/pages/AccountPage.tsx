@@ -13,6 +13,7 @@ import { LanguageChoice } from '../components/LanguagePicker';
 import { Missions } from '../components/Missions';
 import { FavoriteGame, ProfileCard } from '../components/ProfileCard';
 import { RewardPicker } from '../components/RewardPicker';
+import { VisibilitySection } from '../components/VisibilitySettings';
 import { PasswordInput } from '../components/PasswordInput';
 import { formatDate, tError } from '../i18n';
 import {
@@ -76,12 +77,13 @@ function Profile({ account }: { account: Account }) {
   const alive = useRef(true);
 
   // Missions first: opening them can complete some, which changes the points.
+  // biome-ignore lint/correctness/useExhaustiveDependencies: the visibility changes the place in the leaderboard
   const load = useCallback(async () => {
     const res = await request((s) => s.emitWithAck('missions:me'));
     if (alive.current && res.ok) setMissions(res.missions);
     const stats = await request((s) => s.emitWithAck('stats:me'));
     if (alive.current && stats.ok) setStats(stats.stats);
-  }, []);
+  }, [account.visibility]);
 
   useEffect(() => {
     alive.current = true;
@@ -104,7 +106,12 @@ function Profile({ account }: { account: Account }) {
           title={account.title}
           frame={account.frame}
           total={stats?.total ?? null}
-          unranked={t`Gioca una partita online per entrare in classifica`}
+          unranked={
+            account.visibility === 'invisible'
+              ? t`Profilo invisibile: non sei in classifica`
+              : t`Gioca una partita online per entrare in classifica`
+          }
+          shareable={account.visibility === 'public'}
           nameAction={
             <Button className="icon-btn" aria-label={t`Cambia nome utente`} onClick={() => setEditing(true)}>
               <Pencil size={16} />
@@ -124,6 +131,8 @@ function Profile({ account }: { account: Account }) {
         <RewardPicker account={account} level={stats ? levelFor(stats.total.points) : null} />
       </div>
       <div className="profile-settings">
+        <VisibilitySection account={account} />
+
         <LanguageSection />
 
         <AudioSection />
