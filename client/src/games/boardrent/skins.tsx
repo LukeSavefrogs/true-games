@@ -17,7 +17,6 @@ import {
   ChefHat,
   CircleParking,
   CircleQuestionMark,
-  Coffee,
   Dog,
   Droplets,
   Flag,
@@ -32,7 +31,6 @@ import {
   Plane,
   Rabbit,
   ReceiptText,
-  Refrigerator,
   Rocket,
   Sailboat,
   ShoppingCart,
@@ -41,12 +39,12 @@ import {
   TrainFront,
   Truck,
   Turtle,
-  UtensilsCrossed,
   Wheat,
 } from 'lucide-react';
 import { createContext, useContext, type ReactNode } from 'react';
 import { tr } from '../../i18n';
-import { ChocolateDrop, CreamPuff, Cupcake, Macaron, RollingPin, Teaspoon, WeddingCake, Whisk } from './SweetIcons';
+import { CakeCastle, CandyArch, ChocolateCoin, CocoaCup, GlassCase } from './SweetArt';
+import { CreamPuff, Cupcake, Macaron, RollingPin, Teaspoon, WeddingCake, Whisk } from './SweetIcons';
 import type { GameIcon } from './themeIcon';
 
 /*
@@ -99,6 +97,8 @@ interface Look {
   square: (at: number) => GameIcon | null;
   /** In place of the bars of the prison. */
   jail?: GameIcon;
+  /** Behind the decks and the dice, in the middle of the board. */
+  scene?: ReactNode;
   /** An amount of money, in a text. */
   money: (amount: number) => string;
   /** The same where there is little room: the squares and the list of the players. */
@@ -205,12 +205,12 @@ const classic = skin('classic', {
 });
 
 const SWEETS_SQUARES: Partial<Record<number, GameIcon>> = {
-  0: ChefHat,
+  0: CandyArch,
   4: Candy,
   5: Truck,
   12: Wheat,
   15: Bike,
-  20: Coffee,
+  20: CocoaCup,
   25: Motorbike,
   28: Candy,
   30: Flame,
@@ -232,17 +232,18 @@ const sweets = skin('sweets', {
   ],
   house: Cupcake,
   hotel: WeddingCake,
-  decks: { chance: UtensilsCrossed, chest: BookHeart },
+  decks: { chance: Cupcake, chest: BookHeart },
   square: (at) => SWEETS_SQUARES[at] ?? null,
-  jail: Refrigerator,
+  jail: GlassCase,
+  scene: <CakeCastle />,
   money: (amount) => plural(amount, { one: '# Goccia', other: '# Gocce' }),
   price: (amount) => (
     <span className="br-drops">
       {amount}
-      <ChocolateDrop />
+      <ChocolateCoin />
     </span>
   ),
-  coin: <ChocolateDrop size={16} />,
+  coin: <ChocolateCoin size={16} />,
   words: {
     level: (level) =>
       level === BOARD_RENT_HOTEL

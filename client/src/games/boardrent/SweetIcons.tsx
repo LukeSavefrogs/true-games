@@ -46,8 +46,3 @@ export const CreamPuff = icon(
 
 /** Three tiers. */
 export const WeddingCake = icon('wedding-cake', path('M3 16h18v5H3zM6 11h12v5H6zM9 6h6v5H9z'), path('M12 6V3'));
-
-export const ChocolateDrop = icon('chocolate-drop', [
-  'path',
-  { d: 'M12 3c.5 4.5 7 7 7 12 0 3.5-3 5.5-7 5.5S5 18.5 5 15c0-5 6.5-7.5 7-12z', fill: 'currentColor' },
-]);
