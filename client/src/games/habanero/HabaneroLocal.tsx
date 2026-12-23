@@ -23,9 +23,7 @@ import { SaveScope, useCountOnce, useSaved } from '../saveLocal';
 import type { LocalMode } from '..';
 import { LocalEnd } from '../../components/EndScreen';
 import { GameOptionsForm } from '../../components/GameOptionsForm';
-import { RulesButton } from '../../components/RulesButton';
 import { tr } from '../../i18n';
-import { HabaneroRules } from './HabaneroRules';
 import { HabaneroTable } from './HabaneroTable';
 import './habanero.css';
 
@@ -207,7 +205,6 @@ function HabaneroCpuGame({ ids, level, options }: GameProps) {
       </div>
       <HabaneroTable view={view} name={name} canAct autoPass you="tu" onMove={(m) => play(m, 'tu')} tick={state} />
       {result && ended && <LocalEnd result={result} name={name} you="tu" onRematch={rematch} />}
-      <RulesButton Rules={HabaneroRules} title="Habanero" />
       <p className="hint">{t`Le partite contro il computer non assegnano punti in classifica.`}</p>
     </div>
   );

@@ -11,13 +11,12 @@
 .chess-setup {
   width: min(94vw, 460px);
 }
-.chess-players {
-  align-items: center;
-}
-.chess-players > span {
-  gap: 0.35rem;
+.chess-captures {
+  display: flex;
   flex-wrap: wrap;
   justify-content: center;
+  gap: 0 1.2rem;
+  min-height: 20px;
 }
 .chess-badge {
   width: 20px;
@@ -207,6 +206,14 @@
   to {
     opacity: 0;
     transform: scale(0.6);
+  }
+}
+
+/* Beside the thin bar the game has less than the width of the screen. */
+@media (min-width: 560px) and (max-width: 1099px) and (orientation: landscape) {
+  .chess-frame,
+  .chess-log {
+    max-width: 100%;
   }
 }
 

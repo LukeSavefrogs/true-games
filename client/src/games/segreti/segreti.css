@@ -166,26 +166,8 @@
     opacity: 0;
   }
 }
-.sg-players {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0.4rem;
-  margin: 0;
-  padding: 0;
-  list-style: none;
-}
-.sg-players li {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.3rem;
-  padding: 0.25rem 0.6rem;
-  border: 2px solid var(--line);
-  border-radius: 999px;
-  color: var(--muted);
-}
-.sg-players li.ready {
-  border-color: var(--ok);
-  color: var(--text);
+.sg-ready {
+  color: var(--ok);
 }
 
 /* The story, unfolded: every line of text takes whole rows, so it sits on the paper's lines. */

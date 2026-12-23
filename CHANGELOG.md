@@ -12,9 +12,20 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 
 - **Tournament** _(new mode)_: an online knockout for 6 or 14 players, with any game for two. The winner earns 25 or 50 bonus points. While you wait, or once out, you can watch the other matches from the bracket. Tap **Tournament**, next to **Marathon**.
 
+### Changed
+
+- **Rooms**: during a game, online or on your device, a slim bar takes the place of the row with the players, so the game has more space and the chat button never covers it. Tap the avatars, or the name of the game when you play alone, to see the names, the rules, the room code and the spectator screen. It also shows the points, cards or time of each player, once instead of twice. On a computer the bar is beside the game, with the names always in sight.
+- **Burraco**: the target is next to the points of each team, and the number of the hand is in the list of the players, so the table has more space.
+- **Game of the Goose**: the list of the players shows the square each one has reached. On a computer, or with the phone on its side, the dice are beside the board, always in sight.
+- **Ludo**: on a computer, or with the phone on its side, the die is beside the board, always in sight.
+- **Change!**: each group of cards has the picture of its player on the corner.
+- **Scopa, Dominoes and Rubamazzo**: the table looks like the other card games, with the players on it and whose turn it is at the top.
+
 ### Fixed
 
+- **5 Dice**: the dice stay in sight on every screen, below the score sheet or beside it, and on a phone the sheet scrolls inside its own box, with your column bigger than the others. Tap the face over a column to see whose it is, with their points.
 - **Rooms**: on a computer, the row with the players is now in line with the rest of the page.
+- **Rooms**: on small phones the code of the room no longer goes off the screen.
 
 ## [0.13.0] - 2026-12-21
 

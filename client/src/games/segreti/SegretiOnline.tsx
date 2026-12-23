@@ -1,10 +1,11 @@
-import { ph, t } from '@lingui/core/macro';
+import { t } from '@lingui/core/macro';
 import { SEGRETI_STEPS, SEGRETI_TEXT_MAX, segretiCleanText, type SegretiView } from '@veroplay/shared';
 import { Check, CornerRightUp, Hourglass } from 'lucide-react';
 import { useEffect, useRef, useState, type FormEvent } from 'react';
 import useSessionStorageState from 'use-session-storage-state';
 import type { OnlineGameProps } from '..';
 import { playSound } from '../../audio';
+import { Seats } from '../../components/Seats';
 import { TimerChip, useCountdown } from '../../components/TimerChip';
 import { tr } from '../../i18n';
 import { SegretiReveal, SegretiSummary } from './SegretiStories';
@@ -15,6 +16,8 @@ import './segreti.css';
 const FOLD_MS = 900;
 /** When nothing has come back after this long, the answer is sent again. */
 const RESEND_MS = 1_500;
+
+const SEAT_COLORS = ['var(--x)', 'var(--o)', 'var(--ok)', 'var(--gold)', 'var(--accent)'];
 
 export type Name = (player: number) => string;
 
@@ -53,8 +56,35 @@ function Playing({ view, name, sendMove }: { view: SegretiView; name: Name; send
           <Check size={16} /> {t`Pronti: ${ready}/${total}`}
         </span>
       </p>
-      {working ? <Sheet view={view} sendMove={sendMove} /> : <Waiting view={view} name={name} />}
+      {working ? (
+        <>
+          <ReadySeats view={view} name={name} onTable />
+          <Sheet view={view} sendMove={sendMove} />
+        </>
+      ) : (
+        <Waiting view={view} name={name} />
+      )}
     </>
+  );
+}
+
+/** Who has folded their sheet, and who is still writing. */
+function ReadySeats({ view, name, onTable }: { view: SegretiView; name: Name; onTable?: boolean }) {
+  return (
+    <Seats
+      seats={view.players.map((id, i) => ({
+        id,
+        color: SEAT_COLORS[i % SEAT_COLORS.length],
+        value: view.ready[i] ? (
+          <Check size={16} className="sg-ready" aria-label={t`Pronto`} />
+        ) : (
+          <Hourglass size={16} className="muted" aria-hidden />
+        ),
+      }))}
+      name={(id) => name(view.players.indexOf(id))}
+      you={view.players[view.me]}
+      onTable={onTable}
+    />
   );
 }
 
@@ -166,14 +196,7 @@ function Waiting({ view, name }: { view: SegretiView; name: Name }) {
           <span key={i} />
         ))}
       </div>
-      <ul className="sg-players">
-        {view.players.map((id, i) => (
-          <li key={id} className={view.ready[i] ? 'ready' : ''}>
-            {view.ready[i] ? <Check size={16} aria-label={t`Pronto`} /> : <Hourglass size={16} aria-hidden />}
-            {i === view.me ? t`${ph({ name: name(i) })} (tu)` : name(i)}
-          </li>
-        ))}
-      </ul>
+      <ReadySeats view={view} name={name} />
     </div>
   );
 }

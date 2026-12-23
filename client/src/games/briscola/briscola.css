@@ -79,31 +79,6 @@ button.bc-card:disabled {
   box-shadow: 0 8px 14px rgb(45 40 67 / 0.3);
 }
 
-/* Players */
-.bc-players {
-  display: flex;
-  gap: 0.4rem;
-  flex-wrap: wrap;
-  justify-content: center;
-}
-.bc-players span {
-  display: flex;
-  align-items: center;
-  gap: 0.35rem;
-  padding: 0.3rem 0.7rem;
-  border-radius: 999px;
-  background: var(--card);
-  border: 2px solid transparent;
-  color: var(--muted);
-  font-size: 0.9rem;
-  box-shadow: inset 4px 0 0 var(--c);
-}
-.bc-players span.active {
-  border-color: var(--c);
-  color: var(--text);
-  font-weight: 700;
-}
-
 /* Table */
 .bc-table {
   position: relative;
@@ -142,13 +117,9 @@ button.bc-card:disabled {
 .bc-seat.bottom {
   grid-area: bottom;
 }
-.bc-seat-name {
+.bc-seat .seat-label {
   font-size: 0.8rem;
   font-weight: 700;
-  padding: 0.1rem 0.5rem;
-  border-radius: 999px;
-  background: var(--card);
-  border: 2px solid var(--c);
 }
 .bc-backs {
   display: flex;

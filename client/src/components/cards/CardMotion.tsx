@@ -149,7 +149,9 @@ export function CardMotion({ trigger, reset, from, to, extra, className = '', ch
 
     const spot = (name: string | null | undefined) => {
       if (!name) return null;
-      const s = el.querySelector<HTMLElement>(`[data-spot="${name}"]`);
+      const find = (at: ParentNode) => at.querySelector<HTMLElement>(`[data-spot="${name}"]`);
+      // The players can be in the bar of the room (see Seats), outside the table.
+      const s = find(el) ?? find(document);
       if (!s) return null;
       const r = s.getBoundingClientRect();
       return r.width || r.height ? r : null;

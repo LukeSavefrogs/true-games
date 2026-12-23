@@ -15,8 +15,9 @@ import {
   type BurracoView,
   type PlayerId,
 } from '@veroplay/shared';
-import { ArrowDownUp, Bot, Hourglass, Layers, PackageOpen, Sparkles, Timer, Trash2 } from 'lucide-react';
+import { ArrowDownUp, Bot, Layers, PackageOpen, Sparkles, Timer, Trash2 } from 'lucide-react';
 import { useEffect, useLayoutEffect, useMemo, useRef, useState, type ReactNode } from 'react';
+import { Seats } from '../../components/Seats';
 import { CardMotion, type ExtraFlight } from '../../components/cards/CardMotion';
 import { useEndDetails } from '../../components/endDetails';
 import { SLOW_IDLE, TurnBanner } from '../../components/TurnBanner';
@@ -217,6 +218,13 @@ export function BurracoTable({ view: v, name, canAct, you, onMove, error, tick }
     if (keys.length === 1) return plural(v.scores[keys[0]], { one: '# punto', other: '# punti' });
     return seats.map((seat) => `${who(seat)} ${v.scores[seat % teams]}`).join(' · ');
   };
+  /** On the board of a team: how far it is from the end of the match. */
+  const pointsToTarget = (team: number) => {
+    const seats = teamSeats(team);
+    // The two against one, with three players, don't share their points.
+    const points = seats.length > 1 && three ? pointsOf(seats) : v.scores[seats[0] % teams];
+    return t`${ph({ points })} / ${ph({ target: v.target })} punti`;
+  };
 
   function toggle(id: number) {
     if (justDragged() || !myTurn || v.phase !== 'play') return;
@@ -385,7 +393,7 @@ export function BurracoTable({ view: v, name, canAct, you, onMove, error, tick }
       >
         <header className="bu-team-head">
           <b>{teamName(team)}</b>
-          <span>{pointsOf(teamSeats(team))}</span>
+          <span>{pointsToTarget(team)}</span>
           {teamSeats(team).map((seat, _, all) => (
             <span key={seat} className="bu-count" title={t`Carte in mano di ${ph({ name: who(seat) })}`}>
               {all.length > 1
@@ -393,15 +401,6 @@ export function BurracoTable({ view: v, name, canAct, you, onMove, error, tick }
                 : plural(v.handCounts[seat], { one: '# carta', other: '# carte' })}
             </span>
           ))}
-          {/* Always there (hidden off turn), so the header doesn't wrap and unwrap. */}
-          <span className={`bu-turn-pill ${inTurn ? '' : 'off'}`} aria-hidden={!inTurn}>
-            <Hourglass size={13} />{' '}
-            {isYou(v.turn)
-              ? t`Tocca a te`
-              : teamSeats(team).length > 1
-                ? t`Tocca a ${ph({ name: who(v.turn) })}`
-                : t`Di turno`}
-          </span>
           {v.took[team] && (
             <span className="bu-took" title={t`Ha preso il pozzetto`}>
               <PackageOpen size={14} /> {t`Pozzetto`}
@@ -511,26 +510,31 @@ export function BurracoTable({ view: v, name, canAct, you, onMove, error, tick }
       to={flyTo}
       extra={flights}
     >
-      <div className="kb-seats">
-        {v.seats.map((id, i) => (
-          <span
-            key={id}
-            data-spot={seatSpot(i)}
-            className={`kb-seat ${i === v.turn && playing ? 'active' : ''} ${v.winners?.includes(id) ? 'won' : ''}`}
-            style={{ ['--seat' as string]: teamColor(burracoTeamOf(v, i)) }}
-          >
-            {v.cpu[i] && <Bot size={14} aria-label={t`Computer`} />}
-            {who(i)}
-            <small>{plural(v.handCounts[i], { one: '# carta', other: '# carte' })}</small>
-          </span>
-        ))}
-      </div>
-      <p className="kb-rules">
-        {t`Traguardo ${ph({ target: v.target })} punti · smazzata ${ph({ n: v.round })}`}
-        {threeNote && <> · {threeNote}</>}
-        {v.cpu.some(Boolean) && <> · {t`con il computer: nessun punto in classifica`}</>}
-      </p>
-
+      <Seats
+        seats={v.seats.map((id, i) => ({
+          id,
+          color: teamColor(burracoTeamOf(v, i)),
+          active: i === v.turn && playing,
+          won: v.winners?.includes(id),
+          value: (
+            <>
+              <Layers size={13} /> {v.handCounts[i]}
+            </>
+          ),
+          valueLabel: t`Carte in mano`,
+          icon: v.cpu[i] ? <Bot size={16} aria-label={t`Computer`} /> : undefined,
+          alert: v.handCounts[i] === 1 && playing,
+          spot: seatSpot(i),
+        }))}
+        name={name}
+        you={you}
+        info={
+          <>
+            {t`Smazzata ${ph({ n: v.round })}`}
+            {v.cpu.some(Boolean) && <> · {t`con il computer: nessun punto in classifica`}</>}
+          </>
+        }
+      />
       <p className={`status with-icon steady ${v.phase === 'over' ? 'done' : ''}`}>
         {status}
         {left !== null && playing && (
@@ -615,6 +619,7 @@ export function BurracoTable({ view: v, name, canAct, you, onMove, error, tick }
               )}
             </span>
           </span>
+          {threeNote && <p className="bu-three hint">{threeNote}</p>}
         </div>
 
         {me >= 0 ? teamArea(myTeam) : null}

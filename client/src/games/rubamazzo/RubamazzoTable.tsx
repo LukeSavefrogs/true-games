@@ -8,8 +8,9 @@ import {
   type RubamazzoMove,
   type RubamazzoView,
 } from '@veroplay/shared';
-import { HandGrab, PartyPopper } from 'lucide-react';
+import { HandGrab, Layers, PartyPopper } from 'lucide-react';
 import { useEffect, useLayoutEffect, useRef, useState, type ReactNode } from 'react';
+import { SeatLabel, Seats } from '../../components/Seats';
 import { useTurnGap } from '../../components/cards/useTurnGap';
 import { CardMotion } from '../../components/cards/CardMotion';
 import { TurnBanner } from '../../components/TurnBanner';
@@ -218,23 +219,18 @@ export function RubamazzoTable({
     const ownTarget = mine && canOwn;
     const target = stealFrom.has(i) || ownTarget;
     const robbed = last?.action === 'steal' && last.from === i;
-    const active = i === view.turn && !view.finished;
     return (
-      <div
-        key={i}
-        className={`rm-seat ${mine ? 'mine' : ''} ${active ? 'active' : ''}`}
-        style={{ ['--c' as string]: seatColor(i) }}
-      >
+      <div key={i} className="rm-seat">
         <div className="rm-seat-name" data-spot={mine ? undefined : `seat-${i}`}>
-          {who(i)}
-          {!mine && (
-            <span className="rm-hand-count" title={t`Carte in mano`}>
-              {Array.from({ length: view.handCounts[i] }, (_, k) => (
-                <i key={k} />
-              ))}
-            </span>
-          )}
+          <SeatLabel id={view.players[i]} name={who(i)} color={seatColor(i)} />
         </div>
+        {!mine && (
+          <span className="rm-hand-count" title={t`Carte in mano`}>
+            {Array.from({ length: view.handCounts[i] }, (_, k) => (
+              <i key={k} />
+            ))}
+          </span>
+        )}
         <button
           type="button"
           ref={(el) => {
@@ -278,12 +274,28 @@ export function RubamazzoTable({
 
   return (
     <CardMotion trigger={view.moves} reset={viewer} from={motionFrom} to={motionTo}>
-      <div className="rm-seats">{others.filter((i) => i !== viewer).map((i) => seat(i))}</div>
+      <Seats
+        seats={view.players.map((id, i) => ({
+          id,
+          color: seatColor(i),
+          active: i === view.turn && !view.finished,
+          value: (
+            <>
+              <Layers size={13} /> {view.piles[i].count}
+            </>
+          ),
+          valueLabel: plural(view.piles[i].count, { one: `Mazzetto: # carta`, other: `Mazzetto: # carte` }),
+        }))}
+        name={name}
+        you={you}
+        onTable
+      />
       {view.match && <MatchBar match={view.match} sides={rubamazzoSides(view, name, you)} />}
       <p className={`status with-icon ${view.finished ? 'done' : ''}`}>{status}</p>
 
       <div className="turn-halo rm-halo" style={{ ['--turn-color' as string]: current ? colorOf(current) : undefined }}>
         <div className="rm-felt">
+          <div className="rm-seats">{others.filter((i) => i !== viewer).map((i) => seat(i))}</div>
           <div className="rm-deck" title={t`Carte nel mazzo`} data-spot="deck">
             {view.deckCount > 0 ? <PlayingCard card={null} /> : <span className="rm-slot" />}
             <span className="rm-count">{view.deckCount}</span>

@@ -16,7 +16,7 @@ export function RulesButton({ Rules, title, discreet = false }: Props) {
     <>
       {discreet ? (
         <button className="rules-link" onClick={() => dialog.current?.showModal()} title={t`Regole: ${title}`}>
-          <BookOpen size={13} /> {t`Regole`}
+          <BookOpen size={13} /> <span className="rules-label">{t`Regole`}</span>
         </button>
       ) : (
         <button className="rules-btn" onClick={() => dialog.current?.showModal()}>

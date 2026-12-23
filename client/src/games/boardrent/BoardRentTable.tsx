@@ -39,6 +39,7 @@ import {
 } from 'lucide-react';
 import { useEffect, useRef, useState, type ReactNode } from 'react';
 import { playSound, type SoundName } from '../../audio';
+import { Seats } from '../../components/Seats';
 import { DieFace, useTumble } from '../../components/dice';
 import { GameClock } from '../../components/GameClock';
 import { TimerChip, useCountdown } from '../../components/TimerChip';
@@ -47,7 +48,6 @@ import { tr } from '../../i18n';
 import {
   BoardRentBoard,
   Buildings,
-  colorClass,
   colorName,
   LooksContext,
   money,
@@ -247,25 +247,26 @@ export function BoardRentTable({ view, name, you, onMove, tick, onBusy, ended = 
   return (
     <LooksContext value={looks}>
       <div className="br-table">
-        <ul className="br-players" aria-label={t`Giocatori`}>
-          {view.players.map((id, i) => (
-            <li key={id}>
-              <button
-                className={`${colorClass(view, i)} ${i === settled.turn && !over ? 'active' : ''} ${settled.alive[i] ? '' : 'out'}`}
-                onClick={() => setOpen({ kind: 'estate', player: i })}
-              >
-                <Pawn player={i} />
-                <span className="br-player-name">
-                  {id === you && name(id) !== t`Tu` ? t`${ph({ name: name(id) })} (tu)` : name(id)}
-                </span>
-                <b>{settled.alive[i] ? money(settled.cash[i]) : t`Fuori`}</b>
-                {settled.jail[i] > 0 && (
+        <div className="br-players">
+          <Seats
+            seats={view.players.map((id, i) => ({
+              id,
+              color: `var(--br-p${looks[i].color})`,
+              active: i === settled.turn && !over,
+              out: !settled.alive[i],
+              icon: <Pawn player={i} look={looks[i]} />,
+              value: settled.alive[i] ? money(settled.cash[i]) : t`Fuori`,
+              tag:
+                settled.jail[i] > 0 ? (
                   <span className="br-jailed" role="img" aria-label={t`In prigione`} title={t`In prigione`} />
-                )}
-              </button>
-            </li>
-          ))}
-        </ul>
+                ) : undefined,
+            }))}
+            name={name}
+            you={you}
+            keepGrid
+            onSelect={(player) => setOpen({ kind: 'estate', player })}
+          />
+        </div>
 
         <div className="br-board-wrap">
           <BoardRentBoard

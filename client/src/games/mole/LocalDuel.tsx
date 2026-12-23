@@ -22,6 +22,7 @@ import { SetupButton } from '../../marathon/SetupButton';
 import { useSaved } from '../saveLocal';
 import { formatClock } from '../soloRecords';
 import { dialogOpen } from './keys';
+import { Seats } from '../../components/Seats';
 import { MoleBoard, type MoleFloat } from './MoleBoard';
 import './mole.css';
 
@@ -223,6 +224,15 @@ function DuelGame({ level, ids, onRematch, onChange }: GameProps) {
 
   return (
     <div className="game-area mole-area mole-local">
+      <Seats
+        seats={ids.map((id, i) => ({
+          id,
+          color: `var(--mole-s${i})`,
+          value: scores[i],
+          valueLabel: t`Punti`,
+        }))}
+        name={nameOf}
+      />
       <div className="mole-bar mole-local-bar">
         <div className="mole-chip" aria-label={t`Tempo: ${formatClock(left)}`}>
           <Timer size={17} aria-hidden />

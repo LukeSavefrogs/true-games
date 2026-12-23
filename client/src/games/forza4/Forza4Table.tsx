@@ -1,6 +1,7 @@
 import { plural, ph, t } from '@lingui/core/macro';
 import { forza4MoveLimit, type Disc, type Forza4View, type PlayerId } from '@veroplay/shared';
 import type { ReactNode } from 'react';
+import { Seats } from '../../components/Seats';
 import { TimerChip, useCountdown } from '../../components/TimerChip';
 import { TurnBanner } from '../../components/TurnBanner';
 import { DiscIcon, discColor, Forza4Board } from './Forza4Board';
@@ -32,7 +33,6 @@ export function Forza4Table({ view, name, you, tagYou = false, canPlay, onPlay, 
   const clockLeft = useCountdown(view.clockLeft && !over ? view.clockLeft[view.turn] : null, tick);
   const clock = (i: number) =>
     !view.clockLeft ? null : i === view.turn && !over ? clockLeft : Math.ceil(view.clockLeft[i] / 1000);
-  const label = (id: PlayerId) => (tagYou && id === you ? t`${ph({ name: name(id) })} (tu)` : name(id));
 
   const notices: string[] = [];
   if (view.auto) notices.push(t`Tempo scaduto: disco in una colonna a caso`);
@@ -42,18 +42,23 @@ export function Forza4Table({ view, name, you, tagYou = false, canPlay, onPlay, 
 
   return (
     <>
-      <div className="scoreline f4-players">
-        {view.players.map((id, i) => (
-          <span key={id} className={`with-icon ${id === current ? 'active' : ''}`}>
-            <DiscIcon disc={i as Disc} size={16} /> {label(id)}
+      <Seats
+        seats={view.players.map((id, i) => ({
+          id,
+          color: discColor(i),
+          active: id === current,
+          icon: <DiscIcon disc={i as Disc} size={16} />,
+          value: view.clockLeft ? (
             <TimerChip
               seconds={clock(i)}
               label={t`Tempo di ${ph({ name: name(id) })}`}
               active={i === view.turn && !over}
             />
-          </span>
-        ))}
-      </div>
+          ) : undefined,
+        }))}
+        name={name}
+        you={tagYou ? you : null}
+      />
       {extra}
       {!over && (
         <p className="status with-icon">

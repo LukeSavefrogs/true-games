@@ -16,6 +16,7 @@ import { ArrowLeft, LayoutGrid, Play, RotateCcw } from 'lucide-react';
 import { useEffect, useMemo, useState } from 'react';
 import { Link, useNavigate, useParams } from 'react-router';
 import { OutcomeTitle } from '../components/OutcomeTitle';
+import { GameFrame } from '../components/GameFrame';
 import { RulesButton } from '../components/RulesButton';
 import { SuspendedGuard } from '../components/SuspendedGuard';
 import { ErrorState, GamesLink } from '../components/ErrorState';
@@ -60,6 +61,7 @@ export function MarathonLocal() {
 }
 
 function LocalMarathon({ length }: { length: 3 | 5 }) {
+  const navigate = useNavigate();
   const [marathon, setMarathon] = useState<Marathon<string>>(() => newMarathon(length));
   // Between two games the summary is shown, until someone starts the next one.
   const [playing, setPlaying] = useState(false);
@@ -104,21 +106,23 @@ function LocalMarathon({ length }: { length: 3 | 5 }) {
       <Link to="/marathon" className="back">
         <ArrowLeft size={18} /> {t`Maratona`}
       </Link>
-      {playing && nextGame && <RulesButton Rules={nextGame.Rules} title={tr(nextGame.name)} discreet />}
     </div>
   );
 
   if (playing && nextGame?.Local && !nextGame.solo) {
     return (
-      <>
-        {head}
+      <GameFrame
+        title={tr(nextGame.name)}
+        rules={<RulesButton Rules={nextGame.Rules} title={tr(nextGame.name)} discreet />}
+        onExit={() => navigate('/marathon')}
+      >
         <MarathonScore length={length} game={marathon.results.length} players={players} wins={wins} />
         <MarathonContext.Provider value={context}>
           {/* A new key for each game, so a game picked twice in a row would start over too. */}
           <nextGame.Local key={marathon.results.length} mode="local" />
           <ReportLocalGames key={`report-${marathon.results.length}`} gameId={nextGame.id} mode="local" />
         </MarathonContext.Provider>
-      </>
+      </GameFrame>
     );
   }
 

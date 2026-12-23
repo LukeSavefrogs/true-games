@@ -2,6 +2,7 @@ import { t, ph } from '@lingui/core/macro';
 import { teamOf, type BriscolaView, type BriscolaCard, type PlayerId } from '@veroplay/shared';
 import { Hand, Layers, PartyPopper, Spade } from 'lucide-react';
 import { useEffect, useState, type ReactNode } from 'react';
+import { SeatLabel, Seats } from '../../components/Seats';
 import { BRISCOLA } from '../../components/cards/timing';
 import { useTurnGap } from '../../components/cards/useTurnGap';
 import { CardMotion } from '../../components/cards/CardMotion';
@@ -156,21 +157,21 @@ export function BriscolaTable({ view, name, you, canPlay: canMove, onPlay, handC
           : null
       }
     >
-      <div className="bc-players">
-        {view.players.map((id, i) => (
-          <span
-            key={id}
-            className={i === view.turn && current ? 'active' : ''}
-            style={{ ['--c' as string]: teamColor(i) }}
-          >
-            {who(i)}
-            {id === you && name(id) !== t`Tu` && <small>{t`(tu)`}</small>}
-            <small className="with-icon" title={t`Carte prese`}>
+      <Seats
+        seats={view.players.map((id, i) => ({
+          id,
+          color: teamColor(i),
+          active: i === view.turn && !!current,
+          value: (
+            <>
               <Layers size={13} /> {view.takenCounts[i]}
-            </small>
-          </span>
-        ))}
-      </div>
+            </>
+          ),
+          valueLabel: t`Carte prese`,
+        }))}
+        name={name}
+        you={you}
+      />
       {view.match && <MatchBar match={view.match} sides={briscolaSides(view, name, you)} />}
       <p className={`status with-icon ${view.over ? 'done' : ''}`}>{status}</p>
       {!view.over && view.points && (
@@ -190,9 +191,7 @@ export function BriscolaTable({ view, name, you, canPlay: canMove, onPlay, handC
         {view.players.map((id, i) =>
           rel(i) === 0 && view.me >= 0 ? null : (
             <div key={id} className={`bc-seat ${seatOf(i)}`} data-spot={seat(i)}>
-              <span className="bc-seat-name" style={{ ['--c' as string]: teamColor(i) }}>
-                {who(i)}
-              </span>
+              <SeatLabel id={id} name={who(i)} color={teamColor(i)} />
               <div className="bc-backs" data-zone={`backs-${i}`}>
                 {Array.from({ length: view.handCounts[i] }, (_, k) => (
                   <CardBack key={k} small card={`b${i}-${k}`} />

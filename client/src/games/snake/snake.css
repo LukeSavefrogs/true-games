@@ -33,9 +33,6 @@
 .snake-trophy {
   color: var(--gold);
 }
-.snake-mute {
-  margin-left: auto;
-}
 
 .snake-arena {
   position: relative;

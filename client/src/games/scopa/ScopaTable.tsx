@@ -15,8 +15,9 @@ import {
   type ScopaSummary,
   type ScopaView,
 } from '@veroplay/shared';
-import { Brush, Check, Layers, X } from 'lucide-react';
+import { Brush, Check, X } from 'lucide-react';
 import { useEffect, useRef, useState, type ReactNode } from 'react';
+import { SeatLabel, SeatMark, Seats } from '../../components/Seats';
 import { SCOPA } from '../../components/cards/timing';
 import { useTurnGap } from '../../components/cards/useTurnGap';
 import { useHandSummary } from '../../components/cards/match';
@@ -36,6 +37,8 @@ interface Props {
   onMove: (move: ScopaMove) => void;
   /** Content shown instead of the hand (e.g. the "passa il dispositivo" cover). */
   handCover?: ReactNode;
+  /** The player using this device, if it's always the same one. */
+  you?: string | null;
 }
 
 /** Name of a team: the player, or the two teammates. */
@@ -47,7 +50,7 @@ export function sideName(view: ScopaView, name: (seat: number) => string, side: 
   return listNames(names);
 }
 
-export function ScopaTable({ view, name, canPlay: canMove, onMove, handCover }: Props) {
+export function ScopaTable({ view, name, canPlay: canMove, onMove, handCover, you }: Props) {
   // A short pause after each play, before the next player can play.
   const settling = useTurnGap(view.turn);
   const canPlay = canMove && !settling;
@@ -123,6 +126,11 @@ export function ScopaTable({ view, name, canPlay: canMove, onMove, handCover }: 
   const start = me ?? 0;
   const others = view.players.map((_, k) => (start + k) % view.players.length).filter((i) => i !== me);
   const teams = view.players.length === 4;
+  const status = !current
+    ? t`Fine partita`
+    : current === you
+      ? t`Tocca a te`
+      : t`Tocca a ${ph({ name: name(view.turn) })}…`;
 
   // Animations: cards come from the deck or from whoever plays them, captures go to the taker.
   const last = view.last;
@@ -148,48 +156,42 @@ export function ScopaTable({ view, name, canPlay: canMove, onMove, handCover }: 
       extra={motionExtra}
     >
       <div className="scopa">
-        <div className="sp-scores">
-          {[0, 1].map((side) => (
-            <div key={side} className="sp-score" style={{ ['--side' as string]: sideColor(side) }}>
-              <span className="sp-score-name">{sideName(view, name, side)}</span>
-              {mode === 'best3' ? (
-                <>
-                  <b>{view.match?.wins[side] ?? 0}</b>
-                  <span className="muted">{t`smazzate vinte`}</span>
-                </>
-              ) : (
-                <b>{view.scores[side]}</b>
-              )}
-              <span className="muted">
-                {t`prese ${ph({ captures: view.captureCounts[side] })} · scope ${ph({ sweeps: view.scope[side] })}`}
-              </span>
-            </div>
-          ))}
-          <span className="sp-round muted">
-            {mode === 'single'
-              ? t`Partita secca: vince chi fa più punti in questa smazzata`
-              : mode === 'best3'
-                ? t`Smazzata ${ph({ round: view.round })} · al meglio di 3, vince chi ne vince ${ph({ wins: MATCH_WINS })}`
-                : t`Smazzata ${ph({ round: view.round })} · si gioca a ${ph({ target: SCOPA_TARGET })}`}
-            {variants.length > 0 && <> · {variants.join(', ')}</>}
-          </span>
-        </div>
-
-        <div className="sp-seats">
-          {others.map((seat) => (
-            <Seat key={seat} view={view} seat={seat} name={name(seat)} teams={teams} active={seat === turnSeat} />
-          ))}
-        </div>
+        <Seats
+          seats={view.players.map((id, i) => ({
+            id,
+            color: sideColor(scopaSide(i)),
+            active: i === turnSeat,
+            value: mode === 'best3' ? (view.match?.wins[scopaSide(i)] ?? 0) : view.scores[scopaSide(i)],
+            valueLabel: mode === 'best3' ? t`smazzate vinte` : t`Punti`,
+          }))}
+          name={(id) => name(view.players.indexOf(id))}
+          you={me === null ? null : view.players[me]}
+          info={
+            <>
+              {mode === 'single'
+                ? t`Partita secca: vince chi fa più punti in questa smazzata`
+                : mode === 'best3'
+                  ? t`Smazzata ${ph({ round: view.round })} · al meglio di 3, vince chi ne vince ${ph({ wins: MATCH_WINS })}`
+                  : t`Smazzata ${ph({ round: view.round })} · si gioca a ${ph({ target: SCOPA_TARGET })}`}
+              {variants.length > 0 && <> · {variants.join(', ')}</>}
+              {teams && me !== null && <> · {t`in coppia con ${ph({ name: name((me + 2) % 4) })}`}</>}
+            </>
+          }
+        />
+        <p className={`status with-icon ${current ? '' : 'done'}`}>{status}</p>
 
         <div
           className="sp-board turn-halo"
           style={{ ['--turn-color' as string]: turnSeat !== null ? sideColor(scopaSide(turnSeat)) : undefined }}
         >
+          <div className="sp-seats">
+            {others.map((seat) => (
+              <Seat key={seat} view={view} seat={seat} name={name(seat)} />
+            ))}
+          </div>
           <div className="sp-deck" title={t`Carte nel mazzo`} data-spot="deck">
             {view.deckCount > 0 ? <CardBack small /> : <span className="sp-card small sp-empty" />}
-            <span className="with-icon muted">
-              <Layers size={13} /> {view.deckCount}
-            </span>
+            <span className="sp-count">{view.deckCount}</span>
           </div>
           <div className="sp-table" data-zone="table" data-spot="table">
             {view.table.length === 0 && <span className="muted sp-empty-table">{t`Tavola vuota`}</span>}
@@ -206,18 +208,21 @@ export function ScopaTable({ view, name, canPlay: canMove, onMove, handCover }: 
           </div>
         </div>
 
+        <div className="sp-taken hint">
+          {[0, 1].map((side) => (
+            <span key={side} title={sideName(view, name, side)} style={{ ['--seat' as string]: sideColor(side) }}>
+              {view.players.map((id, i) =>
+                scopaSide(i) === side ? <SeatMark key={id} id={id} name={name(i)} size={18} /> : null,
+              )}
+              {t`prese ${ph({ captures: view.captureCounts[side] })} · scope ${ph({ sweeps: view.scope[side] })}`}
+            </span>
+          ))}
+        </div>
+
         <LastMove view={view} name={name} />
 
         {me !== null && (
-          <div
-            className={`sp-me ${me === turnSeat ? 'active' : ''}`}
-            style={{ ['--side' as string]: sideColor(scopaSide(me)) }}
-            data-spot={`seat-${me}`}
-          >
-            <span className="sp-seat-name">
-              {name(me)}{' '}
-              {teams && <span className="muted">· {t`in coppia con ${ph({ name: name((me + 2) % 4) })}`}</span>}
-            </span>
+          <div className="sp-me" data-spot={`seat-${me}`}>
             {handCover ?? (
               <div className="sp-hand" data-zone="hand">
                 {view.hand?.map((c) => (
@@ -280,29 +285,10 @@ export function ScopaTable({ view, name, canPlay: canMove, onMove, handCover }: 
   );
 }
 
-function Seat({
-  view,
-  seat,
-  name,
-  teams,
-  active,
-}: {
-  view: ScopaView;
-  seat: number;
-  name: string;
-  teams: boolean;
-  active: boolean;
-}) {
-  const side = scopaSide(seat);
-  const partner = teams && view.seat !== null && scopaSide(view.seat) === side;
+function Seat({ view, seat, name }: { view: ScopaView; seat: number; name: string }) {
   return (
-    <div
-      className={`sp-seat ${active ? 'active' : ''}`}
-      style={{ ['--side' as string]: sideColor(side) }}
-      data-spot={`seat-${seat}`}
-    >
-      <span className="sp-seat-name">{name}</span>
-      {partner && <span className="sp-partner muted">{t`compagno`}</span>}
+    <div className="sp-seat" data-spot={`seat-${seat}`}>
+      <SeatLabel id={view.players[seat]} name={name} color={sideColor(scopaSide(seat))} />
       <span className="sp-backs" data-zone={`backs-${seat}`}>
         {Array.from({ length: view.handCounts[seat] }, (_, i) => (
           <CardBack key={i} small card={`b${seat}-${i}`} />

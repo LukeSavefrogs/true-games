@@ -153,6 +153,7 @@ function DominoLocalGame({ ids, rules, onChange }: { ids: PlayerId[]; rules: Gam
         canPlay={current === 'tu' && !summary.open}
         onMove={(m) => play(m, 'tu')}
         clock={clock}
+        you="tu"
       />
       {!summary.open && (
         <TurnBanner

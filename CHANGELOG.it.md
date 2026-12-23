@@ -12,9 +12,20 @@ Il formato si basa su [Keep a Changelog](https://keepachangelog.com/it-IT/1.1.0/
 
 - **Torneo** _(nuova modalità)_: una sfida online a eliminazione diretta per 6 o 14 giocatori, con qualsiasi gioco per due. Chi vince guadagna 25 o 50 punti bonus. Mentre aspetti, o quando sei fuori, puoi guardare le altre partite dal tabellone. Tocca **Torneo**, accanto a **Maratona**.
 
+### Modificato
+
+- **Stanze**: durante una partita, online o sul tuo dispositivo, una barra sottile prende il posto della riga con i giocatori, così il gioco ha più spazio e il pulsante della chat non lo copre mai. Tocca gli avatar, o il nome del gioco quando giochi da solo, per vedere i nomi, le regole, il codice della stanza e lo schermo spettatore. Mostra anche punti, carte o tempo di ogni giocatore, una volta sola invece di due. Su computer la barra è accanto al gioco, con i nomi sempre in vista.
+- **Burraco**: il traguardo è accanto ai punti di ogni squadra e il numero della smazzata è nell'elenco dei giocatori, così il tavolo ha più spazio.
+- **Gioco dell'Oca**: l'elenco dei giocatori mostra la casella raggiunta da ognuno. Su computer, o con il telefono in orizzontale, i dadi sono accanto al tabellone, sempre in vista.
+- **Ludo**: su computer, o con il telefono in orizzontale, il dado è accanto al tabellone, sempre in vista.
+- **Change!**: ogni gruppo di carte ha sull'angolo l'avatar del suo giocatore.
+- **Scopa, Domino e Rubamazzo**: il tavolo è come negli altri giochi di carte, con i giocatori sopra e di chi è il turno in alto.
+
 ### Corretto
 
+- **5 Dice**: i dadi restano in vista su ogni schermo, sotto la tabella dei punti o accanto, e sul telefono la tabella scorre nel suo riquadro, con la tua colonna più grande delle altre. Tocca il volto sopra una colonna per vedere di chi è, con i suoi punti.
 - **Stanze**: su computer, la riga dei giocatori ora è allineata al resto della pagina.
+- **Stanze**: sui telefoni piccoli il codice della stanza non esce più dallo schermo.
 
 ## [0.13.0] - 2026-12-21
 
