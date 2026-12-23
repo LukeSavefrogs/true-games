@@ -93,11 +93,11 @@ export const Onsen = icon(
   path('M8 4c-2 3 2 5 0 9M12 3c-2 3.5 2 6.5 0 11M16 4c-2 3 2 5 0 9'),
 );
 
-/** The oval coin of old Japan. */
-export const Koban = icon(
-  'koban',
-  ['ellipse', { cx: 12, cy: 12, rx: 7.5, ry: 10.5, fill: '#d4a359', stroke: '#8a6120', strokeWidth: 1.6 }],
-  ['path', { d: 'M8.5 8h7M7.5 12h9M8.5 16h7', stroke: '#8a6120', strokeWidth: 1.4 }],
+/** A gold coin with its sign. */
+export const Yen = icon(
+  'yen',
+  ['circle', { cx: 12, cy: 12, r: 10, fill: '#d4a359', stroke: '#8a6120', strokeWidth: 1.6 }],
+  ['path', { d: 'm8 6.5 4 5.5 4-5.5M12 12v6M8.5 12.5h7M8.5 15.5h7', stroke: '#5f400f', strokeWidth: 1.8 }],
   // The light on its edge.
-  ['path', { d: 'M7 13.5c-.6-4 .6-7.5 3-9', stroke: '#fbe9bd', strokeWidth: 1.6 }],
+  ['path', { d: 'M4.8 13c-.3-3.5 1.5-6.5 4.2-7.7', stroke: '#fbe9bd', strokeWidth: 1.6 }],
 );

@@ -105,7 +105,7 @@ export function BoardRentRules() {
           <h4>{t`Temi`}</h4>
           <p>{t`Con «Scegli tema» il tabellone cambia nomi e aspetto, le regole no.`}</p>
           <p>
-            {t`Nel Viaggio in Giappone si paga in Koban d'oro, le case sono Chioschi di Ramen, gli alberghi Grattacieli Neon, le stazioni Linee del Treno Proiettile e la prigione è Smarrito nella Metro.`}
+            {t`Nel Viaggio in Giappone si paga in yen, le case sono Chioschi di Ramen, gli alberghi Grattacieli Neon, le stazioni Linee del Treno Proiettile e la prigione è Smarrito nella Metro.`}
           </p>
           <h4>{t`Partita veloce`}</h4>
           <p>

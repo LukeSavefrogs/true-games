@@ -1390,13 +1390,13 @@ msgstr "Santuario Imperiale"
 
 #. js-lingui-explicit-id
 #: ../shared/src/games/boardrent-themes.ts
-msgid "Vai alla Stazione Centrale! (Incassi 200 Koban d'oro)."
-msgstr "Vai alla Stazione Centrale! (Incassi 200 Koban d'oro)."
+msgid "Vai alla Stazione Centrale! (Incassi 200 yen)."
+msgstr "Vai alla Stazione Centrale! (Incassi 200 yen)."
 
 #. js-lingui-explicit-id
 #: ../shared/src/games/boardrent-themes.ts
-msgid "Treno perso! Finisci direttamente in Smarrito nella Metro senza passare dalla Stazione Centrale e senza incassare i 200 Koban d'oro."
-msgstr "Treno perso! Finisci direttamente in Smarrito nella Metro senza passare dalla Stazione Centrale e senza incassare i 200 Koban d'oro."
+msgid "Treno perso! Finisci direttamente in Smarrito nella Metro senza passare dalla Stazione Centrale e senza incassare i 200 yen."
+msgstr "Treno perso! Finisci direttamente in Smarrito nella Metro senza passare dalla Stazione Centrale e senza incassare i 200 yen."
 
 #. js-lingui-explicit-id
 #: ../shared/src/games/boardrent-themes.ts
@@ -1405,13 +1405,13 @@ msgstr "Mappa della Metro (Esci gratis da Smarrito nella Metro): conserva questa
 
 #. js-lingui-explicit-id
 #: ../shared/src/games/boardrent-themes.ts
-msgid "Pausa rilassante: vai al Caffè dei Gatti. (Se passi dalla Stazione Centrale, incassa 200 Koban d'oro)."
-msgstr "Pausa rilassante: vai al Caffè dei Gatti. (Se passi dalla Stazione Centrale, incassa 200 Koban d'oro)."
+msgid "Pausa rilassante: vai al Caffè dei Gatti. (Se passi dalla Stazione Centrale, incassa 200 yen)."
+msgstr "Pausa rilassante: vai al Caffè dei Gatti. (Se passi dalla Stazione Centrale, incassa 200 yen)."
 
 #. js-lingui-explicit-id
 #: ../shared/src/games/boardrent-themes.ts
-msgid "Corri al Santuario Imperiale! (Se passi dalla Stazione Centrale, incassa 200 Koban d'oro)."
-msgstr "Corri al Santuario Imperiale! (Se passi dalla Stazione Centrale, incassa 200 Koban d'oro)."
+msgid "Corri al Santuario Imperiale! (Se passi dalla Stazione Centrale, incassa 200 yen)."
+msgstr "Corri al Santuario Imperiale! (Se passi dalla Stazione Centrale, incassa 200 yen)."
 
 #. js-lingui-explicit-id
 #: ../shared/src/games/boardrent-themes.ts
@@ -1425,33 +1425,33 @@ msgstr "Uscita sbagliata: torna indietro di 3 caselle."
 
 #. js-lingui-explicit-id
 #: ../shared/src/games/boardrent-themes.ts
-msgid "Multa per biglietto dimenticato: paga 15 Koban d'oro."
-msgstr "Multa per biglietto dimenticato: paga 15 Koban d'oro."
+msgid "Multa per biglietto dimenticato: paga 15 yen."
+msgstr "Multa per biglietto dimenticato: paga 15 yen."
 
 #. js-lingui-explicit-id
 #: ../shared/src/games/boardrent-themes.ts
-msgid "Lanterne accese a festa: la banca ti paga un dividendo di 50 Koban d'oro."
-msgstr "Lanterne accese a festa: la banca ti paga un dividendo di 50 Koban d'oro."
+msgid "Lanterne accese a festa: la banca ti paga un dividendo di 50 yen."
+msgstr "Lanterne accese a festa: la banca ti paga un dividendo di 50 yen."
 
 #. js-lingui-explicit-id
 #: ../shared/src/games/boardrent-themes.ts
-msgid "Manutenzione insegne e vetrine: paga 25 Koban per ogni Chiosco di Ramen e 100 Koban per ogni Grattacielo Neon che possiedi."
-msgstr "Manutenzione insegne e vetrine: paga 25 Koban per ogni Chiosco di Ramen e 100 Koban per ogni Grattacielo Neon che possiedi."
+msgid "Manutenzione insegne e vetrine: paga 25 yen per ogni Chiosco di Ramen e 100 yen per ogni Grattacielo Neon che possiedi."
+msgstr "Manutenzione insegne e vetrine: paga 25 yen per ogni Chiosco di Ramen e 100 yen per ogni Grattacielo Neon che possiedi."
 
 #. js-lingui-explicit-id
 #: ../shared/src/games/boardrent-themes.ts
-msgid "Sei stato eletto Sindaco del Quartiere: paga 50 Koban d'oro a ciascun altro giocatore."
-msgstr "Sei stato eletto Sindaco del Quartiere: paga 50 Koban d'oro a ciascun altro giocatore."
+msgid "Sei stato eletto Sindaco del Quartiere: paga 50 yen a ciascun altro giocatore."
+msgstr "Sei stato eletto Sindaco del Quartiere: paga 50 yen a ciascun altro giocatore."
 
 #. js-lingui-explicit-id
 #: ../shared/src/games/boardrent-themes.ts
-msgid "La tua mostra d'arte è un successo: incassa 150 Koban d'oro."
-msgstr "La tua mostra d'arte è un successo: incassa 150 Koban d'oro."
+msgid "La tua mostra d'arte è un successo: incassa 150 yen."
+msgstr "La tua mostra d'arte è un successo: incassa 150 yen."
 
 #. js-lingui-explicit-id
 #: ../shared/src/games/boardrent-themes.ts
-msgid "Passeggiata serale: vai al Ponte Rosso. (Se passi dalla Stazione Centrale, incassa 200 Koban d'oro)."
-msgstr "Passeggiata serale: vai al Ponte Rosso. (Se passi dalla Stazione Centrale, incassa 200 Koban d'oro)."
+msgid "Passeggiata serale: vai al Ponte Rosso. (Se passi dalla Stazione Centrale, incassa 200 yen)."
+msgstr "Passeggiata serale: vai al Ponte Rosso. (Se passi dalla Stazione Centrale, incassa 200 yen)."
 
 #. js-lingui-explicit-id
 #: ../shared/src/games/boardrent-themes.ts
@@ -1460,78 +1460,78 @@ msgstr "Cambio di binario: avanza fino alla Linea del Treno Proiettile più vici
 
 #. js-lingui-explicit-id
 #: ../shared/src/games/boardrent-themes.ts
-msgid "Sosta in città: avanza fino al Mercato del Pesce o alle Onsen (Terme) (il più vicino). Se è libero puoi comprarlo; se ha già un proprietario, tira i dadi e paga 10 volte il risultato in Koban d'oro."
-msgstr "Sosta in città: avanza fino al Mercato del Pesce o alle Onsen (Terme) (il più vicino). Se è libero puoi comprarlo; se ha già un proprietario, tira i dadi e paga 10 volte il risultato in Koban d'oro."
+msgid "Sosta in città: avanza fino al Mercato del Pesce o alle Onsen (Terme) (il più vicino). Se è libero puoi comprarlo; se ha già un proprietario, tira i dadi e paga 10 volte il risultato in yen."
+msgstr "Sosta in città: avanza fino al Mercato del Pesce o alle Onsen (Terme) (il più vicino). Se è libero puoi comprarlo; se ha già un proprietario, tira i dadi e paga 10 volte il risultato in yen."
 
 #. js-lingui-explicit-id
 #: ../shared/src/games/boardrent-themes.ts
-msgid "Viaggio veloce: vai alla Linea Sakura. (Se passi dalla Stazione Centrale, incassa 200 Koban d'oro)."
-msgstr "Viaggio veloce: vai alla Linea Sakura. (Se passi dalla Stazione Centrale, incassa 200 Koban d'oro)."
+msgid "Viaggio veloce: vai alla Linea Sakura. (Se passi dalla Stazione Centrale, incassa 200 yen)."
+msgstr "Viaggio veloce: vai alla Linea Sakura. (Se passi dalla Stazione Centrale, incassa 200 yen)."
 
 #. js-lingui-explicit-id
 #: ../shared/src/games/boardrent-themes.ts
-msgid "Errore di cassa al negozio: incassa 200 Koban d'oro."
-msgstr "Errore di cassa al negozio: incassa 200 Koban d'oro."
+msgid "Errore di cassa al negozio: incassa 200 yen."
+msgstr "Errore di cassa al negozio: incassa 200 yen."
 
 #. js-lingui-explicit-id
 #: ../shared/src/games/boardrent-themes.ts
-msgid "Spese per una visita medica: paga 50 Koban d'oro."
-msgstr "Spese per una visita medica: paga 50 Koban d'oro."
+msgid "Spese per una visita medica: paga 50 yen."
+msgstr "Spese per una visita medica: paga 50 yen."
 
 #. js-lingui-explicit-id
 #: ../shared/src/games/boardrent-themes.ts
-msgid "Vendita di una stampa ukiyo-e rara: incassa 50 Koban d'oro."
-msgstr "Vendita di una stampa ukiyo-e rara: incassa 50 Koban d'oro."
+msgid "Vendita di una stampa ukiyo-e rara: incassa 50 yen."
+msgstr "Vendita di una stampa ukiyo-e rara: incassa 50 yen."
 
 #. js-lingui-explicit-id
 #: ../shared/src/games/boardrent-themes.ts
-msgid "Cena di compleanno al ristorante: ricevi 10 Koban d'oro da ogni altro giocatore."
-msgstr "Cena di compleanno al ristorante: ricevi 10 Koban d'oro da ogni altro giocatore."
+msgid "Cena di compleanno al ristorante: ricevi 10 yen da ogni altro giocatore."
+msgstr "Cena di compleanno al ristorante: ricevi 10 yen da ogni altro giocatore."
 
 #. js-lingui-explicit-id
 #: ../shared/src/games/boardrent-themes.ts
-msgid "Rimborso abbonamento ferroviario: incassa 20 Koban d'oro."
-msgstr "Rimborso abbonamento ferroviario: incassa 20 Koban d'oro."
+msgid "Rimborso abbonamento ferroviario: incassa 20 yen."
+msgstr "Rimborso abbonamento ferroviario: incassa 20 yen."
 
 #. js-lingui-explicit-id
 #: ../shared/src/games/boardrent-themes.ts
-msgid "Corso di cerimonia del tè: paga 50 Koban d'oro."
-msgstr "Corso di cerimonia del tè: paga 50 Koban d'oro."
+msgid "Corso di cerimonia del tè: paga 50 yen."
+msgstr "Corso di cerimonia del tè: paga 50 yen."
 
 #. js-lingui-explicit-id
 #: ../shared/src/games/boardrent-themes.ts
-msgid "Eredità di un'antica bottega artigianale: incassa 100 Koban d'oro."
-msgstr "Eredità di un'antica bottega artigianale: incassa 100 Koban d'oro."
+msgid "Eredità di un'antica bottega artigianale: incassa 100 yen."
+msgstr "Eredità di un'antica bottega artigianale: incassa 100 yen."
 
 #. js-lingui-explicit-id
 #: ../shared/src/games/boardrent-themes.ts
-msgid "Secondo posto alla gara di origami: incassa 10 Koban d'oro."
-msgstr "Secondo posto alla gara di origami: incassa 10 Koban d'oro."
+msgid "Secondo posto alla gara di origami: incassa 10 yen."
+msgstr "Secondo posto alla gara di origami: incassa 10 yen."
 
 #. js-lingui-explicit-id
 #: ../shared/src/games/boardrent-themes.ts
-msgid "Controllo antisismico e manutenzione: paga 40 Koban per ogni Chiosco di Ramen e 115 Koban per ogni Grattacielo Neon che possiedi."
-msgstr "Controllo antisismico e manutenzione: paga 40 Koban per ogni Chiosco di Ramen e 115 Koban per ogni Grattacielo Neon che possiedi."
+msgid "Controllo antisismico e manutenzione: paga 40 yen per ogni Chiosco di Ramen e 115 yen per ogni Grattacielo Neon che possiedi."
+msgstr "Controllo antisismico e manutenzione: paga 40 yen per ogni Chiosco di Ramen e 115 yen per ogni Grattacielo Neon che possiedi."
 
 #. js-lingui-explicit-id
 #: ../shared/src/games/boardrent-themes.ts
-msgid "La tua foto dei ciliegi è virale: incassa 100 Koban d'oro."
-msgstr "La tua foto dei ciliegi è virale: incassa 100 Koban d'oro."
+msgid "La tua foto dei ciliegi è virale: incassa 100 yen."
+msgstr "La tua foto dei ciliegi è virale: incassa 100 yen."
 
 #. js-lingui-explicit-id
 #: ../shared/src/games/boardrent-themes.ts
-msgid "Acquisto di lanterne e arredi: paga 100 Koban d'oro."
-msgstr "Acquisto di lanterne e arredi: paga 100 Koban d'oro."
+msgid "Acquisto di lanterne e arredi: paga 100 yen."
+msgstr "Acquisto di lanterne e arredi: paga 100 yen."
 
 #. js-lingui-explicit-id
 #: ../shared/src/games/boardrent-themes.ts
-msgid "Consulenza per un giardino zen: incassa 25 Koban d'oro."
-msgstr "Consulenza per un giardino zen: incassa 25 Koban d'oro."
+msgid "Consulenza per un giardino zen: incassa 25 yen."
+msgstr "Consulenza per un giardino zen: incassa 25 yen."
 
 #. js-lingui-explicit-id
 #: ../shared/src/games/boardrent-themes.ts
-msgid "Ritorna al Vicolo delle Lanterne (senza incassare i 200 Koban d'oro della Stazione Centrale)."
-msgstr "Ritorna al Vicolo delle Lanterne (senza incassare i 200 Koban d'oro della Stazione Centrale)."
+msgid "Ritorna al Vicolo delle Lanterne (senza incassare i 200 yen della Stazione Centrale)."
+msgstr "Ritorna al Vicolo delle Lanterne (senza incassare i 200 yen della Stazione Centrale)."
 
 #. js-lingui-explicit-id
 #: ../shared/src/games/boardrent.ts
@@ -6301,8 +6301,8 @@ msgid "Con «Scegli tema» il tabellone cambia nomi e aspetto, le regole no."
 msgstr "Con «Scegli tema» il tabellone cambia nomi e aspetto, le regole no."
 
 #: src/games/boardrent/BoardRentRules.tsx
-msgid "Nel Viaggio in Giappone si paga in Koban d'oro, le case sono Chioschi di Ramen, gli alberghi Grattacieli Neon, le stazioni Linee del Treno Proiettile e la prigione è Smarrito nella Metro."
-msgstr "Nel Viaggio in Giappone si paga in Koban d'oro, le case sono Chioschi di Ramen, gli alberghi Grattacieli Neon, le stazioni Linee del Treno Proiettile e la prigione è Smarrito nella Metro."
+msgid "Nel Viaggio in Giappone si paga in yen, le case sono Chioschi di Ramen, gli alberghi Grattacieli Neon, le stazioni Linee del Treno Proiettile e la prigione è Smarrito nella Metro."
+msgstr "Nel Viaggio in Giappone si paga in yen, le case sono Chioschi di Ramen, gli alberghi Grattacieli Neon, le stazioni Linee del Treno Proiettile e la prigione è Smarrito nella Metro."
 
 #: src/games/boardrent/BoardRentRules.tsx
 msgid "Partita veloce"
@@ -6890,8 +6890,8 @@ msgid "Sushi"
 msgstr "Sushi"
 
 #: src/games/boardrent/skins.tsx
-msgid "{amount} Koban"
-msgstr "{amount} Koban"
+msgid "{amount} yen"
+msgstr "{amount} yen"
 
 #: src/games/boardrent/skins.tsx
 msgid "Grattacielo Neon"
@@ -7022,12 +7022,12 @@ msgid "C'è già un Grattacielo Neon"
 msgstr "C'è già un Grattacielo Neon"
 
 #: src/games/boardrent/skins.tsx
-msgid "Non hai abbastanza Koban"
-msgstr "Non hai abbastanza Koban"
+msgid "Non hai abbastanza yen"
+msgstr "Non hai abbastanza yen"
 
 #: src/games/boardrent/skins.tsx
-msgid "Non ci sono abbastanza Koban per lo scambio"
-msgstr "Non ci sono abbastanza Koban per lo scambio"
+msgid "Non ci sono abbastanza yen per lo scambio"
+msgstr "Non ci sono abbastanza yen per lo scambio"
 
 #: src/games/briscola/BriscolaLocal.tsx
 #: src/games/ludo/LudoLocal.tsx

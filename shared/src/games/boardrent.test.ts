@@ -991,7 +991,7 @@ describe('themes', () => {
     }
   });
 
-  it.each([{ id: 'japan', coin: 'Koban', house: 'Chiosco di Ramen', hotel: 'Grattacielo Neon' }] as const)(
+  it.each([{ id: 'japan', coin: 'yen', house: 'Chiosco di Ramen', hotel: 'Grattacielo Neon' }] as const)(
     'says on each card of $id the amounts and the square of its effect',
     ({ id, coin, house, hotel }) => {
       const { squares, cards } = BOARD_RENT_THEMES[id];

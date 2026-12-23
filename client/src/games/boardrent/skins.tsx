@@ -42,7 +42,7 @@ import {
   BulletTrainFront,
   Crane,
   Fan,
-  Koban,
+  Yen,
   Lantern,
   ManekiNeko,
   Matcha,
@@ -242,14 +242,14 @@ const japan = skin('japan', {
   square: (at) => JAPAN_SQUARES[at] ?? (BOARD_RENT_SQUARES[at].kind === 'station' ? BulletTrain : null),
   scene: FujiScene,
   jail: MapPinOff,
-  money: (amount) => t`${amount} Koban`,
+  money: (amount) => t`${amount} yen`,
   price: (amount) => (
     <span className="br-drops">
       {amount}
-      <Koban />
+      <Yen />
     </span>
   ),
-  coin: <Koban size={16} />,
+  coin: <Yen size={16} />,
   // "Smarrito nella Metro" is the name of a place, as on the board: it fits players of any gender.
   words: {
     level: (level) =>
@@ -297,8 +297,8 @@ const japan = skin('japan', {
     'Prima vendi le case del gruppo': () => t`Prima vendi i Chioschi di Ramen del gruppo`,
     'Non ci sono case da vendere': () => t`Non ci sono Chioschi di Ramen da vendere`,
     "C'è già un albergo": () => t`C'è già un Grattacielo Neon`,
-    'Non hai abbastanza soldi': () => t`Non hai abbastanza Koban`,
-    'Non ci sono abbastanza soldi per lo scambio': () => t`Non ci sono abbastanza Koban per lo scambio`,
+    'Non hai abbastanza soldi': () => t`Non hai abbastanza yen`,
+    'Non ci sono abbastanza soldi per lo scambio': () => t`Non ci sono abbastanza yen per lo scambio`,
   },
 });
 
