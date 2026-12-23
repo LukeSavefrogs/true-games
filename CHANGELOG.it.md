@@ -20,6 +20,8 @@ Il formato si basa su [Keep a Changelog](https://keepachangelog.com/it-IT/1.1.0/
 - **Ludo**: su computer, o con il telefono in orizzontale, il dado è accanto al tabellone, sempre in vista.
 - **Change!**: ogni gruppo di carte ha sull'angolo l'avatar del suo giocatore.
 - **Scopa, Domino e Rubamazzo**: il tavolo è come negli altri giochi di carte, con i giocatori sopra e di chi è il turno in alto.
+- **Tastiera e lettori di schermo**: finestre, menu, elenchi e impostazioni si usano tutti senza mouse e senza tocco, e chiudendo una finestra torni dove eri.
+- **Regole dei giochi e impostazioni**: quello che attivi e disattivi ora è un interruttore, e gli elenchi sono uguali su ogni dispositivo.
 
 ### Corretto
 
