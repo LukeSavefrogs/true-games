@@ -16,6 +16,7 @@ import {
   type BoardRentState,
 } from './boardrent';
 import { BOARD_RENT_CARDS, BOARD_RENT_SQUARES, type BoardRentDeck, type BoardRentEffect } from './boardrent-board';
+import { BOARD_RENT_THEMES } from './boardrent-themes';
 
 const ids = (n: number) => Array.from({ length: n }, (_, i) => `p${i}`);
 
@@ -976,6 +977,26 @@ describe('lifting mortgages together', () => {
     expect(error(mortgaged(cost), 0, { type: 'redeemAll', at: [1, 3] })).toBeNull();
     expect(error(mortgaged(1000), 0, { type: 'redeemAll', at: [] })).toBe('Scegli le ipoteche da togliere');
     expect(error(mortgaged(1000), 0, { type: 'redeemAll', at: [6] })).toBe('Non è una tua proprietà');
+  });
+});
+
+describe('themes', () => {
+  it('names every square and card', () => {
+    for (const { squares, cards } of Object.values(BOARD_RENT_THEMES)) {
+      expect(squares).toHaveLength(BOARD_RENT_SQUARES.length);
+      for (const deck of ['chance', 'chest'] as const) {
+        expect(BOARD_RENT_CARDS[deck]).toHaveLength(16);
+        expect(cards[deck]).toHaveLength(16);
+      }
+    }
+  });
+
+  it('is kept by the game, with its own pawns', () => {
+    const s = boardrent.setup(ids(2), { theme: 'other' });
+    expect(boardRentView(s, 'p0').theme).toBe('classic');
+    const last = BOARD_RENT_THEMES.classic.pawns - 1;
+    expect(boardrent.checkMove(s, { type: 'look', pawn: last, color: 9 }, 'p0').ok).toBe(true);
+    expect(boardrent.checkMove(s, { type: 'look', pawn: last + 1, color: 9 }, 'p0').ok).toBe(false);
   });
 });
 

@@ -10,6 +10,7 @@ import {
   type BoardRentProperty,
   type BoardRentStreet,
 } from './boardrent-board';
+import { BOARD_RENT_THEMES, type BoardRentThemeId, isBoardRentTheme } from './boardrent-themes';
 
 /**
  * Board Rent: buy properties around a board of 40 squares, build on them and
@@ -45,8 +46,7 @@ export const BOARD_RENT_RENT_STEPS = [
   { laps: 5, times: 2 },
   { laps: 1, times: 1.5 },
 ] as const;
-/** Pawns and colours to choose from (more than the players, so everyone has a choice). */
-export const BOARD_RENT_PAWNS = 10;
+/** Colours to choose from (more than the players, so everyone has a choice); the pawns are in the themes. */
 export const BOARD_RENT_COLORS = 10;
 /** Time to choose pawn and colour, then the game starts with what is chosen. */
 export const BOARD_RENT_PICK_MS = 45_000;
@@ -60,6 +60,18 @@ export const BOARD_RENT_DRAW_GAP = 5;
 const LOG_SIZE = 40;
 
 export const BOARD_RENT_OPTIONS: readonly GameOption[] = [
+  // Only once there is more than one to choose from.
+  ...(Object.keys(BOARD_RENT_THEMES).length > 1
+    ? [
+        {
+          id: 'theme',
+          label: msg('Scegli tema'),
+          description: msg('Cambia solo nomi e aspetto: le regole restano le stesse.'),
+          default: 'classic',
+          choices: Object.entries(BOARD_RENT_THEMES).map(([value, { label }]) => ({ value, label })),
+        },
+      ]
+    : []),
   {
     id: 'timer',
     label: msg('Tempo'),
@@ -203,6 +215,8 @@ export type BoardRentPhase = 'pick' | 'roll' | 'buy' | 'auction' | 'debt' | 'end
 
 export interface BoardRentState {
   players: PlayerId[];
+  /** Names and look of the board; missing in games started before the themes. */
+  theme?: BoardRentThemeId;
   /** Seconds per move, 0 = no limit. */
   timer: number;
   /** Does who goes bankrupt leave everything to the creditor (or to the bank)? */
@@ -448,6 +462,9 @@ export function boardRentSell(
   }
   return { error: null, amount, level: after.level, mortgaged: after.mortgaged };
 }
+
+/** Pawns to choose from. */
+export const boardRentPawns = (s: BoardRentTableState) => BOARD_RENT_THEMES[s.theme ?? 'classic'].pawns;
 
 /** Pawn and colour of a player: by default, those of their place in the order. */
 export const boardRentLook = (s: BoardRentTableState, player: number): BoardRentLook =>
@@ -982,6 +999,7 @@ export const boardrent: TurnBasedGame<BoardRentState, BoardRentMove> = {
     const now = Date.now();
     const s: BoardRentState = {
       players: list,
+      theme: isBoardRentTheme(options?.theme) ? options.theme : 'classic',
       timer: options?.timer === '30' || options?.timer === '60' ? Number(options.timer) : 0,
       inherit: options?.bankruptcy !== 'bank',
       landing: options?.building === 'landing',
@@ -1049,7 +1067,7 @@ export const boardrent: TurnBasedGame<BoardRentState, BoardRentMove> = {
       const look = { pawn: m.pawn, color: m.color };
       const inRange = (v: unknown, n: number): v is number =>
         Number.isInteger(v) && (v as number) >= 0 && (v as number) < n;
-      if (!inRange(look.pawn, BOARD_RENT_PAWNS) || !inRange(look.color, BOARD_RENT_COLORS))
+      if (!inRange(look.pawn, boardRentPawns(s)) || !inRange(look.color, BOARD_RENT_COLORS))
         return fail(msg('Mossa non valida'));
       const chosen = { pawn: look.pawn, color: look.color };
       const error = boardRentLookError(s, me, chosen);
