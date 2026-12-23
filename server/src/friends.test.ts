@@ -103,6 +103,8 @@ describe('visibility', () => {
     expect(await db.searchUsers('anna', 'carla')).toEqual([]);
     for (const game of [null, 'tris']) {
       expect((await db.leaderboard(game)).map((r) => r.name)).toEqual(['Bruno_99']);
+      // Among friends too, overall and in one game.
+      expect((await db.leaderboard(game, 50, ['bruno', 'carla'])).map((r) => r.name)).toEqual(['Bruno_99']);
     }
     const friends = ['anna', 'carla'];
     expect((await db.leaderboard(null, 50, friends)).map((r) => r.name)).toEqual(['Anna']);
