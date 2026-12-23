@@ -1162,31 +1162,47 @@ button.br-dice:focus-visible {
   height: 0.85em;
 }
 
-/* "Bosco Incantato": watercolour on parchment, pine ink and golden light; by night the paper is the forest. */
+/* "Bosco Incantato": an old botanical book, with parchment, moss, bark and the light of lanterns; by night the paper is the forest. */
 :is(.br-table, .br-dialog).forest {
-  --sage: #7fa68a;
-  --amber: #d8a45e;
-  --berry: #c97e82;
-  --ink: #2f3e34;
-  --text: light-dark(#2f3e34, #f0eedd);
-  --muted: light-dark(#5a6a5e, #b9c7b6);
-  --card: light-dark(#fdfcf6, #26332b);
-  --bg-2: light-dark(#ebeedd, #33443a);
-  --line: light-dark(#d5d9bf, #4c6154);
-  --accent: light-dark(#9a474e, #efb0b2);
-  --on-accent: light-dark(#fff, #2f3e34);
+  --fir: #1e3a2f;
+  --sage: #5f8060;
+  --amber: #d99b38;
+  --berry: #b84a39;
+  --ink: #2b2118;
+  --text: light-dark(#2b2118, #f4f0e4);
+  --muted: light-dark(#62533f, #c3c3a8);
+  --card: light-dark(#fbf8ee, #22332a);
+  --bg-2: light-dark(#e8e3cd, #30453a);
+  --line: light-dark(#d3cba9, #4c6351);
+  --accent: light-dark(#b84a39, #f0a08f);
+  --on-accent: light-dark(#fff, #2b2118);
   --gold: var(--amber);
-  --br-paper: light-dark(#f6f4ec, #212d26);
-  --br-line: light-dark(#93a583, #64806c);
-  --br-house: light-dark(#9a474e, #f0a9ab);
-  --br-hotel: light-dark(#7d5320, #eec084);
-  --br-chance: light-dark(#f3dcda, #553a3e);
-  --br-chest: light-dark(#dde9dc, #35503f);
+  --br-paper: light-dark(#f4f0e4, #1c2a23);
+  --br-line: light-dark(#5f8060, #6f9170);
+  --br-house: light-dark(#a63f2f, #f0a08f);
+  --br-hotel: light-dark(#7a4f12, #efc175);
+  /* The decks: carved wood and the page of a herbarium. */
+  --br-chance: light-dark(#d8b588, #5c432e);
+  --br-chest: light-dark(#fbf2d6, #46472f);
+  --br-thread: light-dark(#7d7f86, #c3c6cf);
   --wash: linear-gradient(120deg, var(--sage), #ecdcb0 55%, var(--amber));
+  /* The oak in the middle, soft enough to read over it. */
+  --oak-far: light-dark(#c3cfae, #2a4235);
+  --oak-grass: light-dark(#c2cda2, #2b4332);
+  --oak-path: light-dark(#ecd49b, #7d6a3f);
+  --oak-bark: light-dark(#9c7b58, #5a4431);
+  --oak-vein: light-dark(#7a5b3c, #3d2d20);
+  --oak-shade: light-dark(#8fa980, #2f4f3b);
+  --oak-leaf: light-dark(#a9bf94, #3b5f46);
+  --oak-light: light-dark(#d5dfb9, #5f8060);
+  --oak-fern: light-dark(#9fb48c, #3f5e49);
   /* The grain of the parchment. */
   --paper: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.4' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .55 0 0 0 0 .6 0 0 0 0 .35 0 0 0 .16 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
-  /* A few leaves, barely visible. */
-  --leaves: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='90' height='90' fill='%237fa68a' fill-opacity='.2'%3E%3Cpath d='M12 30C12 16 22 10 34 10c0 14-9 21-22 20zM60 78c-6-12 0-22 11-27 6 13 2 23-11 27zM66 18c7-6 14-4 18 2-7 6-14 5-18-2zM16 70c2-8 9-11 16-8-2 8-9 11-16 8z'/%3E%3C/svg%3E");
+  /* The veins of the wood. */
+  --wood: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='60' fill='none' stroke='%232b2118' stroke-opacity='.2'%3E%3Cpath d='M0 8c40 5 80-5 160 0M0 20c30-3 45 6 80 5s50-7 80-5M0 34c25 0 40-5 62-5s16 10 36 10 32-5 62-5M0 48c50-6 90 6 160 0M70 34c4-3 12-3 15 0-3 3-11 3-15 0z'/%3E%3C/svg%3E");
+  /* A seal of gold leaf, and a pressed sprig. */
+  --seal: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Cpath d='M20 2l5 3 6-1 2 6 5 4-2 6 2 6-5 4-2 6-6-1-5 3-5-3-6 1-2-6-5-4 2-6-2-6 5-4 2-6 6 1z' fill='%23d99b38' stroke='%238a5a17' stroke-width='1.5'/%3E%3Cpath d='M12 28C11 17 18 11 29 11c0 11-6 18-17 17zM12 28l11-11' fill='%23f3cf83' stroke='%238a5a17' stroke-width='1.5'/%3E%3C/svg%3E");
+  --sprig: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40' fill='%235f8060' stroke='%235f8060'%3E%3Cpath d='M4 4c10 6 18 14 24 28' fill='none'/%3E%3Cpath d='M10 8q1-6 8-6-1 7-8 6zM9 8q-6 1-6 8 7-1 6-8zM17 15q1-6 8-6-1 7-8 6zM15 15q-6 1-6 8 7-1 6-8zM23 23q2-6 8-5-1 6-8 5zM21 23q-6 1-6 8 7-1 6-8z' stroke='none'/%3E%3C/svg%3E");
   color: var(--text);
 
   & .g-brown {
@@ -1221,14 +1237,18 @@ button.br-dice:focus-visible {
     border-color: var(--br-line);
     color: var(--text);
   }
-  /* A frame of ivy, between two golden threads. */
+  & h2 {
+    color: light-dark(var(--fir), #cfe0c0);
+  }
+  /* A frame of fir, between two threads of gold. */
   & .br-board {
+    isolation: isolate;
     border-radius: 14px;
     box-shadow:
       0 0 0 2px var(--amber),
-      0 0 0 7px light-dark(#7fa68a, #4a6b55),
-      0 0 0 8.5px var(--amber),
-      0 8px 20px rgb(47 62 52 / 0.35);
+      0 0 0 7px var(--fir),
+      0 0 0 8.5px light-dark(var(--sage), var(--amber)),
+      0 8px 20px rgb(30 58 47 / 0.4);
   }
   & .br-square {
     background-image: var(--paper);
@@ -1253,23 +1273,63 @@ button.br-dice:focus-visible {
     background-color: var(--br-chest);
   }
   & .br-square.k-start {
-    background-color: light-dark(#d3e6e4, #2f4f50);
+    background-color: light-dark(#f1dfae, #4b4427);
   }
   & .br-square.k-goToJail {
-    background-color: light-dark(#eccdcc, #5f3c42);
+    background-color: light-dark(#ecc9ba, #59352c);
   }
   & .br-square.k-jail {
-    background-color: light-dark(#e6e3ea, #3e4150);
+    background-color: light-dark(#e3dfd6, #383c40);
   }
   & .br-square.k-parking {
-    background-color: light-dark(#d9e5c8, #3b5136);
+    background-color: light-dark(#d5dfbd, #35492f);
+  }
+  /* Carved wood, a little uneven at the edges. */
+  & :is(.br-square.chance, .br-drawn:not(.chest), .br-deck.chance, .br-big-card.chance) {
+    background-image: var(--wood);
   }
   & :is(.br-deck, .br-big-card) {
     --tone: var(--br-chance);
-    background-image: var(--leaves), var(--paper);
+    background-image: var(--paper);
   }
+  & :is(.br-deck, .br-big-card).chance {
+    --br-house: light-dark(#8a2d20, #ffb9aa);
+    --br-hotel: light-dark(#64400c, #f6cd88);
+    border-color: light-dark(#6b4a2f, #a88560);
+    border-radius: 2.2rem 0.7rem 1.8rem 0.6rem / 0.7rem 1.6rem 0.6rem 1.9rem;
+    outline-color: light-dark(rgb(107 74 47 / 0.55), rgb(168 133 96 / 0.55));
+  }
+  & .br-deck.chance {
+    border-radius: 3cqw 1cqw 2.6cqw 0.9cqw / 1cqw 2.2cqw 0.9cqw 2.6cqw;
+  }
+  /* A page of parchment: a thin frame, a sprig and the seal in the corners. */
   & :is(.br-deck, .br-big-card).chest {
     --tone: var(--br-chest);
+    border-radius: 0.3rem;
+    outline: 1px solid var(--sage);
+    background-image: var(--seal), var(--sprig), var(--paper);
+    background-position:
+      right 1.2cqw top 1.2cqw,
+      0.9cqw 0.9cqw,
+      0 0;
+    background-repeat: no-repeat, no-repeat, repeat;
+    background-size:
+      4.4cqw 4.4cqw,
+      5cqw 5cqw,
+      auto;
+  }
+  & .br-deck.chest {
+    outline-offset: -0.8cqw;
+  }
+  & .br-big-card.chest {
+    background-position:
+      right 0.9rem bottom 0.9rem,
+      left 0.9rem bottom 0.9rem,
+      0 0;
+    background-size:
+      2.4rem 2.4rem,
+      2.8rem 2.8rem,
+      auto;
   }
   & .br-big-card.payment {
     --tone: var(--br-paper);
@@ -1280,34 +1340,201 @@ button.br-dice:focus-visible {
     line-height: 1.15;
     text-align: center;
   }
-  /* Golden light through the branches. */
+  /* The drawing is behind the squares too: the smoke of the houses goes over it. */
   & .br-middle {
-    background:
-      var(--leaves), var(--paper),
-      radial-gradient(55% 45% at 50% 40%, light-dark(rgb(240 205 130 / 0.5), rgb(216 164 94 / 0.2)), transparent),
-      radial-gradient(60% 50% at 12% 88%, light-dark(rgb(127 166 138 / 0.5), rgb(127 166 138 / 0.18)), transparent),
-      radial-gradient(60% 50% at 90% 10%, light-dark(rgb(127 166 138 / 0.45), rgb(127 166 138 / 0.18)), transparent);
+    position: relative;
+    z-index: -1;
+    isolation: isolate;
+    background: var(--paper), var(--br-paper);
+  }
+  & .br-scene {
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    overflow: hidden;
+    pointer-events: none;
+  }
+  & .br-scene svg {
+    display: block;
+    width: 100%;
+    height: 100%;
+  }
+  & .corner .br-icon {
+    width: 7.5cqw;
+    height: 7.5cqw;
+  }
+  /* Fireflies, still where the motion is reduced. */
+  & .br-scene i {
+    position: absolute;
+    top: var(--y);
+    left: var(--x);
+    width: max(0.9cqw, 4px);
+    height: max(0.9cqw, 4px);
+    border-radius: 50%;
+    background: light-dark(#e3a336, #ffd583);
+    box-shadow: 0 0 1.4cqw 0.5cqw rgb(217 155 56 / 0.55);
+    opacity: 0.55;
+  }
+  & .br-scene i:nth-of-type(1) {
+    --x: 8%;
+    --y: 52%;
+    --t: 9s;
+    --d: -1s;
+  }
+  & .br-scene i:nth-of-type(2) {
+    --x: 17%;
+    --y: 70%;
+    --t: 11s;
+    --d: -5s;
+  }
+  & .br-scene i:nth-of-type(3) {
+    --x: 29%;
+    --y: 60%;
+    --t: 13s;
+    --d: -3s;
+  }
+  & .br-scene i:nth-of-type(4) {
+    --x: 66%;
+    --y: 55%;
+    --t: 10s;
+    --d: -7s;
+  }
+  & .br-scene i:nth-of-type(5) {
+    --x: 80%;
+    --y: 48%;
+    --t: 12s;
+    --d: -2s;
+  }
+  & .br-scene i:nth-of-type(6) {
+    --x: 88%;
+    --y: 72%;
+    --t: 14s;
+    --d: -9s;
+  }
+  & .br-scene i:nth-of-type(7) {
+    --x: 72%;
+    --y: 80%;
+    --t: 9s;
+    --d: -4s;
+  }
+  & .br-scene i:nth-of-type(8) {
+    --x: 12%;
+    --y: 88%;
+    --t: 12s;
+    --d: -6s;
   }
   & :is(.br-deed, .br-goods, .br-built) {
     border-radius: 14px;
   }
-  & :is(.br-icon, .br-deck svg, .br-big-icon) {
+  & :is(.br-icon, .br-deck svg, .br-big-icon).lucide {
     fill: color-mix(in srgb, var(--amber) 35%, transparent);
   }
   & .br-strip .br-buildings {
-    color: #9a474e;
+    color: #a63f2f;
   }
   & .br-strip .br-buildings.hotel {
-    color: #7d5320;
+    color: #7a4f12;
   }
   & .br-strip .br-buildings svg {
+    overflow: visible;
     stroke-width: 2.4;
+  }
+  & .br-smoke {
+    fill: none;
+    stroke: var(--muted);
+    opacity: 0.6;
+  }
+  & .br-strip .br-smoke {
+    stroke: #fff;
+  }
+  /* The light of a lantern around the hotels. */
+  & .br-buildings.hotel {
+    position: relative;
+    isolation: isolate;
+  }
+  & .br-buildings.hotel::before {
+    content: "";
+    position: absolute;
+    inset: -20%;
+    z-index: -1;
+    border-radius: 50%;
+    background: radial-gradient(closest-side, #ffd98a 45%, rgb(217 155 56 / 0.6) 65%, transparent);
+  }
+  & .br-strip .br-buildings.hotel::before {
+    inset: -55%;
+  }
+  /* Whose turn it is. */
+  & .br-pawn-at.active .br-pawn {
+    outline-color: var(--amber);
+  }
+  & .br-pawn-at.active::before {
+    content: "";
+    position: absolute;
+    inset: -0.7cqw;
+    border-radius: 50%;
+    box-shadow:
+      0 0 0 0.45cqw var(--sage),
+      0 0 1.6cqw 0.8cqw var(--amber);
   }
 }
 /* In the cobweb: its threads instead of the bars. */
 .br-table.forest button.br-square .br-face::before {
   border-bottom-color: light-dark(#8b8f9c, #b9bdca);
   background:
-    repeating-radial-gradient(circle at 0 0, transparent 0 1.1cqw, rgb(130 135 150 / 0.6) 1.1cqw 1.3cqw),
-    repeating-conic-gradient(from 90deg at 0 0, rgb(130 135 150 / 0.6) 0 1.2deg, transparent 1.2deg 18deg);
+    repeating-radial-gradient(circle at 0 0, transparent 0 1.1cqw, rgb(125 127 134 / 0.6) 1.1cqw 1.3cqw),
+    repeating-conic-gradient(from 90deg at 0 0, rgb(125 127 134 / 0.6) 0 1.2deg, transparent 1.2deg 18deg);
+}
+@media (prefers-reduced-motion: no-preference) {
+  .forest {
+    & .br-scene i {
+      animation: br-firefly var(--t) ease-in-out var(--d) infinite alternate;
+    }
+    /* Too small to see on a phone, and costly with many houses. */
+    @container (min-width: 580px) {
+      & .br-smoke {
+        animation: br-smoke 3.2s steps(12) infinite;
+      }
+    }
+    & .br-buildings.hotel::before {
+      animation: br-glow 2.4s ease-in-out infinite alternate;
+    }
+    & .br-pawn-at.active::before {
+      animation: br-glow 1.2s ease-in-out infinite alternate;
+    }
+  }
+}
+@keyframes br-firefly {
+  0% {
+    opacity: 0.1;
+  }
+  35% {
+    opacity: 0.65;
+    transform: translate(2.5cqw, -3cqw);
+  }
+  70% {
+    opacity: 0.25;
+    transform: translate(-1.5cqw, -5cqw);
+  }
+  100% {
+    opacity: 0.6;
+    transform: translate(3cqw, -1cqw);
+  }
+}
+@keyframes br-smoke {
+  from {
+    opacity: 0;
+    transform: translateY(2px);
+  }
+  40% {
+    opacity: 0.85;
+  }
+  to {
+    opacity: 0;
+    transform: translateY(-5px);
+  }
+}
+@keyframes br-glow {
+  from {
+    opacity: 0.45;
+  }
 }
