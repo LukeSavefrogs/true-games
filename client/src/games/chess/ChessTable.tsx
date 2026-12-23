@@ -20,6 +20,7 @@ import { TimerChip, useCountdown } from '../../components/TimerChip';
 import { SLOW_IDLE, TurnBanner } from '../../components/TurnBanner';
 import { ChessBoard, type ChessChoice } from './ChessBoard';
 import { pieceOf, PieceImg, sideColor } from './pieces';
+import { Button } from '../../components/ui/Button';
 import './chess.css';
 
 export type DrawAnswer = 'offer' | 'accept' | 'decline';
@@ -193,12 +194,12 @@ export function ChessTable({
           <span>{t`${ph({ name: name(view.players[offerer]) })} propone la patta`}</span>
           {canAnswer && (
             <>
-              <button className="btn small primary" onClick={() => onDraw!('accept', responder!)}>
+              <Button className="btn small primary" onClick={() => onDraw!('accept', responder!)}>
                 {t`Accetta`}
-              </button>
-              <button className="btn small" onClick={() => onDraw!('decline', responder!)}>
+              </Button>
+              <Button className="btn small" onClick={() => onDraw!('decline', responder!)}>
                 {t`Rifiuta`}
-              </button>
+              </Button>
             </>
           )}
         </div>
@@ -215,14 +216,14 @@ export function ChessTable({
       {(canOffer && canPlay) || resignSide !== null ? (
         <div className="row chess-actions">
           {canOffer && canPlay && (
-            <button className="btn small" onClick={() => onDraw!('offer', view.turn)}>
+            <Button className="btn small" onClick={() => onDraw!('offer', view.turn)}>
               <Handshake size={16} aria-hidden /> {t`Proponi la patta`}
-            </button>
+            </Button>
           )}
           {resignSide !== null && (
-            <button className="btn small" onClick={() => setResigning(resignSide)}>
+            <Button className="btn small" onClick={() => setResigning(resignSide)}>
               <Flag size={16} aria-hidden /> {t`Abbandona`}
-            </button>
+            </Button>
           )}
         </div>
       ) : null}

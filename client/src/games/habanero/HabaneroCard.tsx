@@ -1,5 +1,6 @@
 import type { MessageDescriptor } from '@lingui/core';
-import { msg } from '@lingui/core/macro';
+import { Dialog } from '@base-ui/react/dialog';
+import { msg, t } from '@lingui/core/macro';
 import type { HabaneroKind } from '@veroplay/shared';
 import {
   ChevronsRight,
@@ -16,6 +17,7 @@ import {
   Sprout,
   Utensils,
   type LucideIcon,
+  X,
 } from 'lucide-react';
 import type { CSSProperties } from 'react';
 import assaggia from '../../assets/habanero/assaggia.webp';
@@ -183,5 +185,14 @@ export function CardBack({ className = '', style }: { className?: string; style?
       </span>
       <span className="hb-back-name">Habanero</span>
     </span>
+  );
+}
+
+/** The X in the corner of a window about a card. */
+export function CloseCard() {
+  return (
+    <Dialog.Close className="icon-btn hb-detail-close" aria-label={t`Chiudi`}>
+      <X size={20} />
+    </Dialog.Close>
   );
 }

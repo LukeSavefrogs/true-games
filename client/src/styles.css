@@ -72,6 +72,7 @@ h2.with-icon {
   display: flex;
 }
 body {
+  position: relative;
   margin: 0;
   min-height: 100dvh;
 }
@@ -81,7 +82,9 @@ body {
   a,
   button,
   label,
-  summary {
+  summary,
+  [role^="menuitem"],
+  [role="option"] {
     -webkit-user-select: none;
     user-select: none;
   }
@@ -119,7 +122,7 @@ button {
   color: inherit;
   cursor: pointer;
 }
-button:disabled {
+button:is(:disabled, [data-disabled]) {
   cursor: default;
 }
 input {
@@ -165,7 +168,9 @@ input.masked {
   -webkit-text-security: disc;
 }
 
+/* Isolated: windows and menus, at the end of the page, are over all of it whatever its z-index. */
 .app {
+  isolation: isolate;
   max-width: 1200px;
   margin: 0 auto;
   padding: 0 1rem calc(2rem + env(safe-area-inset-bottom));
@@ -503,7 +508,7 @@ h2,
 }
 @media (hover: hover) {
   /* :where() keeps this at the weight of .btn, so variants (.danger, .sc-call...) keep their colors. */
-  :where(.btn):hover:not(:disabled) {
+  :where(.btn):hover:not(:disabled, [data-disabled]) {
     border-color: color-mix(in srgb, var(--accent) 55%, var(--line));
     background: color-mix(in srgb, var(--lavender) 22%, var(--bg-2));
   }
@@ -514,7 +519,7 @@ h2,
     color: var(--text);
   }
 }
-.btn:active:not(:disabled) {
+.btn:active:not(:disabled, [data-disabled]) {
   transform: scale(0.97);
 }
 /* Primary: a watercolor wash with a printed offset shadow, pressed in when clicked. */
@@ -534,7 +539,7 @@ h2,
     filter 0.15s;
 }
 @media (hover: hover) {
-  .btn.primary:hover:not(:disabled) {
+  .btn.primary:hover:not(:disabled, [data-disabled]) {
     background: var(--wash) border-box;
     border-color: transparent;
     filter: saturate(1.25);
@@ -542,7 +547,7 @@ h2,
     box-shadow: 3px 4px 0 color-mix(in srgb, var(--outline) 35%, transparent);
   }
 }
-.btn.primary:active:not(:disabled) {
+.btn.primary:active:not(:disabled, [data-disabled]) {
   transform: translate(2px, 3px);
   box-shadow: 0 0 0 transparent;
 }
@@ -553,20 +558,20 @@ h2,
   box-shadow: 0 6px 20px var(--glow);
 }
 @media (hover: hover) {
-  .btn.primary.welcome-cta:hover:not(:disabled) {
+  .btn.primary.welcome-cta:hover:not(:disabled, [data-disabled]) {
     transform: translateY(-2px);
     box-shadow: 0 10px 26px var(--glow);
   }
 }
-.btn.primary.welcome-cta:active:not(:disabled) {
+.btn.primary.welcome-cta:active:not(:disabled, [data-disabled]) {
   transform: scale(0.97);
   box-shadow: 0 3px 10px var(--glow);
 }
-.btn:disabled {
+.btn:is(:disabled, [data-disabled]) {
   opacity: 0.45;
 }
 /* Disabled primary: an empty dashed outline, instead of a faded (muddy on dark) wash. */
-.btn.primary:disabled {
+.btn.primary:is(:disabled, [data-disabled]) {
   opacity: 1;
   background: var(--bg-2);
   color: var(--muted);
@@ -859,12 +864,10 @@ h2,
   font-size: 1.4rem;
   margin: 0.5rem 0;
 }
-.sort-menu {
-  position: relative;
+.sort-toggle {
   /* On the right even when it goes to a new line. */
   margin-left: auto;
-}
-.sort-toggle {
+  align-self: flex-start;
   display: inline-flex;
   align-items: center;
   gap: 0.35rem;
@@ -957,13 +960,10 @@ h2,
   color: var(--on-accent);
   font-size: 0.75rem;
 }
-/* Opens over the games, like the "Ordina" list. */
+.filter-positioner {
+  width: min(var(--anchor-width), 26rem);
+}
 .filter-panel {
-  position: absolute;
-  right: 0;
-  width: min(100%, 26rem);
-  top: calc(100% + 0.4rem);
-  z-index: 30;
   display: flex;
   flex-direction: column;
   gap: 0.55rem;
@@ -1033,22 +1033,15 @@ h2,
   gap: 0.6rem;
   margin: 1.5rem 0;
 }
-/* Above the pinned players (15) and the chat button (20). */
 .sort-list {
-  position: absolute;
-  right: 0;
-  top: calc(100% + 0.4rem);
-  z-index: 30;
   min-width: 12rem;
-  display: flex;
-  flex-direction: column;
   padding: 0.3rem;
   background: var(--card);
   border: 1px solid var(--line);
   border-radius: 12px;
   box-shadow: 0 8px 24px rgb(45 40 67 / 0.18);
 }
-.sort-list button {
+.sort-item {
   display: flex;
   align-items: center;
   gap: 0.5rem;
@@ -1056,20 +1049,25 @@ h2,
   border: none;
   background: none;
   border-radius: 8px;
-  text-align: left;
   white-space: nowrap;
+  cursor: pointer;
 }
-.sort-list button:hover:enabled {
+.sort-item[data-disabled] {
+  opacity: 0.55;
+  cursor: default;
+}
+.sort-item[data-highlighted] {
   background: var(--bg-2);
 }
-.sort-list .sort-check {
+.sort-check {
+  display: inline-flex;
   visibility: hidden;
   color: var(--accent);
 }
-.sort-list [aria-pressed="true"] {
+.sort-item[data-checked] {
   font-weight: 600;
 }
-.sort-list [aria-pressed="true"] .sort-check {
+.sort-item[data-checked] .sort-check {
   visibility: visible;
 }
 
@@ -1390,7 +1388,7 @@ h2,
   opacity: 0.85;
 }
 .btn.primary.rematch-btn.asked,
-.btn.primary.rematch-btn.asked:hover:not(:disabled) {
+.btn.primary.rematch-btn.asked:hover:not(:disabled, [data-disabled]) {
   background: color-mix(in srgb, var(--ok) 18%, var(--card));
   color: var(--text);
   border-color: var(--ok);
@@ -1657,10 +1655,9 @@ main:has(.reactions):not(:has(.game-bar)) {
   z-index: 20;
   right: max(1rem, env(safe-area-inset-right));
   bottom: max(1rem, env(safe-area-inset-bottom));
-  display: flex;
-  flex-direction: column;
-  align-items: flex-end;
-  gap: 0.5rem;
+}
+.reaction-place {
+  display: contents;
 }
 .reaction-toggle {
   width: 3rem;
@@ -1676,6 +1673,9 @@ main:has(.reactions):not(:has(.game-bar)) {
   cursor: pointer;
 }
 .reaction-box {
+  position: absolute;
+  right: 0;
+  bottom: calc(100% + 0.5rem);
   width: min(20rem, calc(100vw - 2rem));
   max-height: min(24rem, 60dvh);
   overflow-y: auto;
@@ -1816,9 +1816,6 @@ main:has(.reactions):not(:has(.game-bar)) {
   border-left-color: var(--bad);
 }
 
-.account-menu {
-  position: relative;
-}
 .account-toggle {
   position: relative;
   width: 38px;
@@ -1834,12 +1831,7 @@ main:has(.reactions):not(:has(.game-bar)) {
 .account-toggle[aria-expanded="true"] {
   border-color: var(--accent);
 }
-/* Same layer as the sort menu: above the pinned players and the chat button. */
 .account-panel {
-  position: absolute;
-  right: 0;
-  top: calc(100% + 0.5rem);
-  z-index: 30;
   width: min(17rem, calc(100vw - 2rem));
   display: flex;
   flex-direction: column;
@@ -1966,19 +1958,6 @@ main:has(.reactions):not(:has(.game-bar)) {
 }
 .audio-channel .game-option .with-icon {
   white-space: nowrap;
-}
-.audio-channel input[type="range"] {
-  width: 100%;
-  padding: 0;
-  border: none;
-  background: none;
-  accent-color: var(--accent);
-}
-.audio-channel input[type="range"]:focus {
-  outline: none;
-}
-.audio-channel input[type="range"]:focus-visible {
-  outline: 2px solid var(--accent);
 }
 /* Narrow phones: the slider gets its own full-width row under the name. */
 @media (max-width: 420px) {
@@ -2120,15 +2099,7 @@ main:has(.reactions):not(:has(.game-bar)) {
   align-items: flex-start;
   cursor: pointer;
 }
-.game-option input {
-  margin-top: 3px;
-  width: 18px;
-  height: 18px;
-  padding: 0;
-  flex: none;
-  accent-color: var(--accent);
-}
-.game-option input:disabled {
+.game-option:has([data-disabled]) {
   cursor: default;
 }
 .game-option small {
@@ -2140,14 +2111,152 @@ main:has(.reactions):not(:has(.game-bar)) {
   gap: 4px;
   cursor: default;
 }
-.game-option select {
-  font: inherit;
-  color: var(--text);
-  background: var(--bg-2);
+
+/* Controls built on Base UI (components/ui) */
+.switch {
+  flex: none;
+  box-sizing: border-box;
+  display: inline-flex;
+  align-items: center;
+  width: 38px;
+  height: 22px;
+  margin-top: 1px;
+  padding: 2px;
+  border-radius: 999px;
+  background: color-mix(in srgb, var(--text) 30%, var(--card));
+  cursor: pointer;
+  transition: background 0.15s;
+}
+.switch[data-checked] {
+  background: var(--accent);
+}
+.switch-thumb {
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  background: white;
+  box-shadow: 0 1px 2px rgb(45 40 67 / 0.3);
+  transition: translate 0.15s;
+}
+.switch-thumb[data-checked] {
+  translate: 16px 0;
+}
+.switch[data-disabled],
+.slider[data-disabled] {
+  opacity: 0.5;
+}
+.switch[data-disabled] {
+  cursor: default;
+}
+.check {
+  flex: none;
+  box-sizing: border-box;
+  display: inline-grid;
+  place-items: center;
+  width: 1.15rem;
+  height: 1.15rem;
+  border: 1.5px solid color-mix(in srgb, var(--text) 50%, transparent);
+  border-radius: 5px;
+  background: var(--card);
+}
+.check[data-checked] {
+  border-color: var(--accent);
+  background: var(--accent);
+}
+.check-mark {
+  display: grid;
+  color: var(--on-accent);
+}
+:is(.switch, .check, .select):focus-visible,
+.slider-thumb:has(:focus-visible) {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+.select {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
   width: 100%;
+  padding: 0.5rem 0.7rem;
   border: 1px solid var(--line);
   border-radius: 10px;
-  padding: 0.5rem 0.7rem;
+  background: var(--bg-2);
+  text-align: left;
+}
+.select-value {
+  min-width: 0;
+}
+.select-icon {
+  display: inline-flex;
+  flex: none;
+  color: var(--muted);
+}
+.select-list {
+  box-sizing: border-box;
+  min-width: var(--anchor-width);
+  max-width: var(--available-width);
+  max-height: var(--available-height);
+  overflow-y: auto;
+  padding: 0.3rem;
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  box-shadow: 0 8px 24px rgb(45 40 67 / 0.18);
+}
+.select-item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.6rem;
+  padding: 0.6rem 0.7rem;
+  border-radius: 8px;
+  cursor: pointer;
+}
+.select-item[data-highlighted] {
+  background: var(--bg-2);
+}
+.select-item[data-selected] {
+  font-weight: 600;
+}
+.select-check {
+  display: inline-flex;
+  flex: none;
+  color: var(--accent);
+}
+.slider {
+  --fill: var(--accent);
+  width: 100%;
+}
+.slider-control {
+  display: flex;
+  align-items: center;
+  /* Room for the finger, and for half a thumb at the ends. */
+  padding: 0.7rem 9px;
+  cursor: pointer;
+  touch-action: none;
+}
+.slider-track {
+  width: 100%;
+  height: 6px;
+  border-radius: 3px;
+  background: color-mix(in srgb, var(--text) 22%, var(--card));
+}
+.slider-fill {
+  border-radius: 3px;
+  background: var(--fill);
+}
+.slider-thumb {
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  background: var(--fill);
+}
+@media (prefers-reduced-motion: reduce) {
+  .switch,
+  .switch-thumb {
+    transition: none;
+  }
 }
 
 /* Account profile */
@@ -2295,9 +2404,7 @@ main:has(.reactions):not(:has(.game-bar)) {
   background: var(--bg-2);
   overflow: hidden;
 }
-.level-bar-track span {
-  display: block;
-  height: 100%;
+.progress-fill {
   background: var(--wash);
 }
 /* On a computer: who you are and the settings on the left, missions and rewards on the right. */
@@ -2328,6 +2435,38 @@ main:has(.reactions):not(:has(.game-bar)) {
 .btn.grow {
   flex: 1;
 }
+/* Windows open at the end of the page (Dialog.tsx), over everything in .app. */
+.window {
+  position: fixed;
+  inset: 0;
+  width: fit-content;
+  height: fit-content;
+  max-width: calc(100% - 2rem - 6px);
+  max-height: calc(100% - 2rem - 6px);
+  margin: auto;
+  overflow: auto;
+}
+.window.card {
+  margin: auto;
+}
+.window:focus {
+  outline: none;
+}
+.window-body,
+.contents {
+  display: contents;
+}
+.modal-backdrop {
+  position: fixed;
+  inset: 0;
+  background: rgb(45 40 67 / 0.45);
+}
+/* iOS: fixed leaves out the strip under the browser's bars. */
+@supports (-webkit-touch-callout: none) {
+  .modal-backdrop {
+    position: absolute;
+  }
+}
 .modal {
   width: min(92vw, 420px);
   border: 1px solid var(--line);
@@ -2339,10 +2478,6 @@ main:has(.reactions):not(:has(.game-bar)) {
   text-align: start;
   /* Scrolling past its end doesn't move the page. */
   overscroll-behavior: contain;
-}
-/* While a dialog is open, the page behind it stays still. */
-html:has(dialog:modal) {
-  overflow: hidden;
 }
 .rules-btn {
   display: inline-flex;
@@ -2558,9 +2693,6 @@ html:has(dialog:modal) {
 }
 .rules-tris .mark-1 {
   color: var(--o);
-}
-.modal::backdrop {
-  background: rgb(45 40 67 / 0.45);
 }
 .modal h2 {
   margin: 0 0 0.3rem;
@@ -3027,13 +3159,10 @@ html:has(dialog:modal) {
   background: var(--bg-2);
   overflow: hidden;
 }
-.mission-track span {
-  display: block;
-  height: 100%;
-  background: var(--wash);
+.mission-track .progress-fill {
   transition: width 0.4s;
 }
-.mission.done .mission-track span {
+.mission.done .progress-fill {
   background: var(--ok);
 }
 .mission-reward {

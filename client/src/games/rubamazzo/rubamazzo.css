@@ -1,4 +1,5 @@
 .rm-area,
+.match-summary,
 .game-bar {
   --rm-0: light-dark(#e0646a, #ff9a9e);
   --rm-1: light-dark(#4f84d4, #94bcff);

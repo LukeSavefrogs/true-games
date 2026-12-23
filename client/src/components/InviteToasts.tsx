@@ -5,6 +5,7 @@ import { findGame } from '../games';
 import { tr } from '../i18n';
 import { answerInvite, dismissDeclined, useFriends } from '../net/friends';
 import { Avatar } from './Avatar';
+import { Button } from './ui/Button';
 
 /** Invites from friends, on any page, and friends who turned yours down. */
 export function InviteToasts() {
@@ -31,7 +32,7 @@ export function InviteToasts() {
               </b>
             </span>
             <span className="toast-actions">
-              <button
+              <Button
                 className="btn small primary"
                 disabled={playing}
                 title={playing ? t`Finisci prima la partita in corso` : undefined}
@@ -41,10 +42,10 @@ export function InviteToasts() {
                 }}
               >
                 <Check size={16} /> {t`Accetta`}
-              </button>
-              <button className="btn small" onClick={() => answerInvite(invite, false)}>
+              </Button>
+              <Button className="btn small" onClick={() => answerInvite(invite, false)}>
                 <X size={16} /> {t`Rifiuta`}
-              </button>
+              </Button>
             </span>
           </div>
         );
@@ -56,9 +57,9 @@ export function InviteToasts() {
               <span key={name}>{t`${ph({ name })} ha rifiutato l'invito`}</span>
             ))}
           </span>
-          <button className="icon-btn" onClick={dismissDeclined} aria-label={t`Chiudi`}>
+          <Button className="icon-btn" onClick={dismissDeclined} aria-label={t`Chiudi`}>
             <X size={18} />
-          </button>
+          </Button>
         </div>
       )}
     </>

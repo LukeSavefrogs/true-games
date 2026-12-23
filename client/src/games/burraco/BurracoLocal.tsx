@@ -18,6 +18,7 @@ import { tr } from '../../i18n';
 import { BurracoTable } from './BurracoTable';
 import { cpuName } from './names';
 import { SetupButton } from '../../marathon/SetupButton';
+import { Button } from '../../components/ui/Button';
 
 /** Alone at the table the other seats are the computer's: no choice of partner. */
 const LOCAL_OPTIONS = BURRACO_OPTIONS.filter((o) => o.id !== 'pairing');
@@ -40,9 +41,9 @@ export function BurracoLocal(_: { mode: LocalMode }) {
                 ? t`Giochi in tre con due computer: chi prende per primo il pozzetto da 18 resta da solo, gli altri due fanno coppia.`
                 : t`Sfida a due contro il computer.`}
           </p>
-          <button className="btn primary" onClick={() => setStarted(true)}>
+          <Button className="btn primary" onClick={() => setStarted(true)}>
             {t`Inizia`}
-          </button>
+          </Button>
         </div>
       </div>
     );

@@ -15,13 +15,16 @@ import {
 } from '@veroplay/shared';
 import { Flag, Play, RotateCcw, Trophy } from 'lucide-react';
 import { useEffect, useMemo, useRef, useState } from 'react';
+import { Choice } from '../../components/ui/Choice';
 import { EndScreen } from '../../components/EndScreen';
 import { LeaveGameDialog } from '../../components/LeaveGameDialog';
 import { tr } from '../../i18n';
 import { reportSolo } from '../../net/solo';
 import { SuspendedGuard } from '../../components/SuspendedGuard';
+import { dialogOpen } from '../../components/dialogOpen';
 import { addStats, readSaved, readStats, SAVED_KEY, store, type Saved } from './saved';
 import { SolitaireTable } from './SolitaireTable';
+import { Button } from '../../components/ui/Button';
 
 const DRAW_NAMES: Record<SolDraw, MessageDescriptor> = {
   1: msg`1 carta`,
@@ -35,9 +38,6 @@ function formatTime(seconds: number) {
   const s = String(seconds % 60).padStart(2, '0');
   return h ? `${h}:${String(m).padStart(2, '0')}:${s}` : `${m}:${s}`;
 }
-
-/** A modal (e.g. the rules) is open over the game. */
-const dialogOpen = () => document.querySelector('dialog[open]') !== null;
 
 /** Solitaire alone, with no time limit: choose the draw, then play (or resume the game left halfway). */
 export function SolitaireSolo() {
@@ -65,27 +65,18 @@ export function SolitaireSolo() {
       <div className="card stack center sol-setup">
         <h2>{t`Partita in singolo`}</h2>
         {saved && (
-          <button className="btn" onClick={() => setGame(saved)}>
+          <Button className="btn" onClick={() => setGame(saved)}>
             <Play size={18} /> {t`Continua la partita`} · {tr(DRAW_NAMES[saved.board.draw])}
-          </button>
+          </Button>
         )}
         {saved && <p className="hint">{t`Se giochi a un altro gioco, la partita in sospeso finisce come persa.`}</p>}
         <p className="hint">{t`Pescata dal mazzo`}</p>
-        <div className="segmented" role="group" aria-label={t`Pescata dal mazzo`}>
-          {SOL_DRAWS.map((value) => {
-            const d = Number(value) as SolDraw;
-            return (
-              <button
-                key={d}
-                className={d === draw ? 'active' : ''}
-                aria-pressed={d === draw}
-                onClick={() => setDraw(d)}
-              >
-                {tr(DRAW_NAMES[d])}
-              </button>
-            );
-          })}
-        </div>
+        <Choice
+          label={t`Pescata dal mazzo`}
+          options={SOL_DRAWS.map(Number).map((d) => ({ value: d as SolDraw, label: tr(DRAW_NAMES[d as SolDraw]) }))}
+          value={draw}
+          onChange={setDraw}
+        />
         <p className="hint">
           {draw === 1
             ? t`Più facile: ogni carta del mazzo è sempre a portata.`
@@ -102,9 +93,9 @@ export function SolitaireSolo() {
             )}
           </p>
         )}
-        <button className="btn primary" onClick={() => setGame('new')}>
+        <Button className="btn primary" onClick={() => setGame('new')}>
           {saved ? t`Nuova partita` : t`Inizia`}
-        </button>
+        </Button>
         <p className="hint">{t`Nessun limite di tempo. Le partite in singolo non danno punti in classifica e contano solo per le missioni in singolo.`}</p>
       </div>
     </div>
@@ -234,9 +225,9 @@ function SolitaireSoloGame({ draw, resume, onChange }: GameProps) {
         onMove={play}
         tick={state}
         actions={
-          <button className="btn" onClick={() => setConfirmGiveUp(true)}>
+          <Button className="btn" onClick={() => setConfirmGiveUp(true)}>
             <Flag size={18} /> {t`Abbandona`}
-          </button>
+          </Button>
         }
       />
       {error && !over && <p className="error">{tr(error)}</p>}
@@ -250,14 +241,14 @@ function SolitaireSoloGame({ draw, resume, onChange }: GameProps) {
               : plural(cards, { one: '# carta sulle scale', other: '# carte sulle scale' })
           }
           rematch={
-            <button className="btn primary" onClick={restart}>
+            <Button className="btn primary" onClick={restart}>
               <RotateCcw size={18} /> {t`Nuova partita`}
-            </button>
+            </Button>
           }
         >
-          <button className="btn" onClick={onChange}>
+          <Button className="btn" onClick={onChange}>
             {t`Cambia pescata`}
-          </button>
+          </Button>
         </EndScreen>
       )}
       <p className="hint">{t`1 giocatore · Punti solo con le missioni`}</p>

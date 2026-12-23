@@ -7,8 +7,10 @@ import { playSound } from '../audio';
 import { listNames } from '../i18n';
 import { useMarathon } from '../marathon/context';
 import { useGameOverHere } from '../net/localPlay';
+import { dialogOpen } from './dialogOpen';
 import { useEndDetailsAction } from './endDetails';
 import { OutcomeIcon, OutcomeTitle, outcomeText } from './OutcomeTitle';
+import { Button } from './ui/Button';
 
 interface Props {
   outcome: Outcome;
@@ -63,7 +65,7 @@ export function EndScreen({
     const onKey = (e: KeyboardEvent) => {
       // Esc belongs to a dialog open over it (invites, a game's details), not to the result.
       if (e.key !== 'Escape' || e.defaultPrevented) return;
-      if (document.querySelector('dialog[open], [role="dialog"][aria-modal]')) return;
+      if (dialogOpen()) return;
       setOpen(false);
     };
     document.addEventListener('keydown', onKey);
@@ -72,12 +74,7 @@ export function EndScreen({
 
   if (!open) {
     return (
-      <button
-        type="button"
-        className={`end-pill end-${outcome}`}
-        onClick={() => setOpen(true)}
-        aria-label={t`Mostra il risultato`}
-      >
+      <Button className={`end-pill end-${outcome}`} onClick={() => setOpen(true)} aria-label={t`Mostra il risultato`}>
         <OutcomeIcon outcome={outcome} size={20} />
         <span>{title ?? outcomeText(outcome)}</span>
         {rematchCount && (
@@ -89,43 +86,43 @@ export function EndScreen({
           </span>
         )}
         <ChevronUp size={18} />
-      </button>
+      </Button>
     );
   }
   const card = (
     <div className={`card stack center end-screen end-${outcome}`} role="status">
-      <button
-        type="button"
+      <Button
         className="end-minimize"
         onClick={() => setOpen(false)}
         title={t`Riduci per vedere il tavolo`}
         aria-label={t`Riduci per vedere il tavolo`}
       >
         <ChevronDown size={20} />
-      </button>
+      </Button>
       <OutcomeTitle outcome={outcome} title={title}>
         {detail}
       </OutcomeTitle>
       {children}
       <div className="end-actions">
         {onRematch ? (
-          <button
+          <Button
             className={`btn primary rematch-btn${rematchAsked ? ' asked' : ''}`}
             onClick={onRematch}
             disabled={rematchDisabled}
+            focusableWhenDisabled
             aria-pressed={rematchAsked}
             title={rematchAsked ? t`Tocca di nuovo per annullare` : undefined}
           >
             {rematchAsked ? <Check size={18} /> : <RotateCcw size={18} />} {rematchLabel ?? t`Rivincita`}
             {rematchCount && <span className="rematch-count">{rematchCount}</span>}
-          </button>
+          </Button>
         ) : (
           rematch
         )}
         {details && (
-          <button className="btn" onClick={details}>
+          <Button className="btn" onClick={details}>
             <ListOrdered size={18} /> {t`Dettagli`}
-          </button>
+          </Button>
         )}
         {!stay && (
           <Link to="/games" className="btn" onClick={onBack}>
@@ -180,9 +177,9 @@ export function LocalEnd({
   if (marathon) {
     // In a marathon there's no rematch: the result counts and the next game follows.
     const next = (
-      <button className="btn primary" onClick={() => marathon.done(result)}>
+      <Button className="btn primary" onClick={() => marathon.done(result)}>
         {t`Continua la maratona`} <ChevronRight size={18} />
-      </button>
+      </Button>
     );
     return <EndScreen outcome={outcome} title={title} detail={detail} rematch={next} />;
   }

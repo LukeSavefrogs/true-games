@@ -1,8 +1,10 @@
 import { t, ph } from '@lingui/core/macro';
 import { HABANERO_KINDS, habaneroCanDeclare, type HabaneroKind } from '@veroplay/shared';
-import { ArrowLeft, X } from 'lucide-react';
-import { useEffect, useState } from 'react';
-import { CardBack, CardFace, cardName } from './HabaneroCard';
+import { ArrowLeft } from 'lucide-react';
+import { useState } from 'react';
+import { Window } from '../../components/Dialog';
+import { CardBack, CardFace, cardName, CloseCard } from './HabaneroCard';
+import { Button } from '../../components/ui/Button';
 
 export interface PickTarget {
   seat: number;
@@ -30,70 +32,55 @@ export function HabaneroPick({ kind, targets, first, draws, onPick, onClose }: P
   const [seat, setSeat] = useState<number | null>(kind === 'mano' ? (first ?? only) : null);
   const target = targets.find((p) => p.seat === seat);
 
-  useEffect(() => {
-    const key = (e: KeyboardEvent) => {
-      if (e.key === 'Escape') onClose();
-    };
-    addEventListener('keydown', key);
-    return () => removeEventListener('keydown', key);
-  }, [onClose]);
-
   return (
-    <div className="hb-detail-layer" onClick={onClose}>
-      <div
-        className="hb-detail hb-pick"
-        role="dialog"
-        aria-modal="true"
-        aria-label={cardName(kind)}
-        onClick={(e) => e.stopPropagation()}
-      >
-        <button type="button" className="icon-btn hb-detail-close" onClick={onClose} aria-label={t`Chiudi`}>
-          <X size={20} />
-        </button>
-        {target ? (
-          <>
-            <h3>{t`Quale carta chiedi a ${ph({ name: target.name })}?`}</h3>
-            <div className="hb-pick-cards">
-              {HABANERO_KINDS.map((k) => (
-                <button
-                  key={k}
-                  type="button"
-                  disabled={!habaneroCanDeclare(k)}
-                  title={habaneroCanDeclare(k) ? undefined : t`Nessuno può avere un Habanero in mano`}
-                  onClick={() => onPick(target.seat, k)}
-                >
-                  <CardFace kind={k} compact />
-                </button>
-              ))}
-            </div>
-            {only === null && (
-              <button type="button" className="btn" onClick={() => setSeat(null)}>
-                <ArrowLeft size={18} /> {t`Cambia avversario`}
-              </button>
-            )}
-          </>
-        ) : (
-          <>
-            <h3>{kind === 'fiamma' ? t`Chi deve pescare ${ph({ n: draws })} carte?` : t`A chi chiedi una carta?`}</h3>
-            <div className="hb-pick-players">
-              {targets.map((p) => (
-                <button
-                  key={p.seat}
-                  type="button"
-                  className="btn hb-victim"
-                  style={{ ['--seat' as string]: p.color }}
-                  onClick={() => (kind === 'mano' ? setSeat(p.seat) : onPick(p.seat))}
-                >
-                  <span>{p.name}</span>
-                  <b className="hb-count">
-                    <CardBack className="hb-mini" /> {p.cards}
-                  </b>
-                </button>
-              ))}
-            </div>
-          </>
-        )}
-      </div>
-    </div>
+    <Window
+      label={cardName(kind)}
+      className="hb-detail hb-pick"
+      backdropClassName="hb-detail-layer"
+      onClose={onClose}
+      head={<CloseCard />}
+    >
+      {target ? (
+        <>
+          <h3>{t`Quale carta chiedi a ${ph({ name: target.name })}?`}</h3>
+          <div className="hb-pick-cards">
+            {HABANERO_KINDS.map((k) => (
+              <Button
+                key={k}
+                disabled={!habaneroCanDeclare(k)}
+                title={habaneroCanDeclare(k) ? undefined : t`Nessuno può avere un Habanero in mano`}
+                onClick={() => onPick(target.seat, k)}
+              >
+                <CardFace kind={k} compact />
+              </Button>
+            ))}
+          </div>
+          {only === null && (
+            <Button className="btn" onClick={() => setSeat(null)}>
+              <ArrowLeft size={18} /> {t`Cambia avversario`}
+            </Button>
+          )}
+        </>
+      ) : (
+        <>
+          <h3>{kind === 'fiamma' ? t`Chi deve pescare ${ph({ n: draws })} carte?` : t`A chi chiedi una carta?`}</h3>
+          <div className="hb-pick-players">
+            {targets.map((p) => (
+              <Button
+                key={p.seat}
+                className="btn hb-victim"
+                style={{ ['--seat' as string]: p.color }}
+                onClick={() => (kind === 'mano' ? setSeat(p.seat) : onPick(p.seat))}
+              >
+                <span>{p.name}</span>
+                <b className="hb-count">
+                  <CardBack className="hb-mini" /> {p.cards}
+                </b>
+              </Button>
+            ))}
+          </div>
+        </>
+      )}
+    </Window>
   );
 }

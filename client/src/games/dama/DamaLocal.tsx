@@ -13,6 +13,7 @@ import {
   type PlayerId,
 } from '@veroplay/shared';
 import { useEffect, useMemo } from 'react';
+import { Choice } from '../../components/ui/Choice';
 import type { LocalMode } from '..';
 import { CPU_DRAW_ANSWER_MS, CPU_THINK_MS, varyCpuPause } from '../cpuTiming';
 import { SaveScope, useSaved } from '../saveLocal';
@@ -23,6 +24,7 @@ import { useMarathon } from '../../marathon/context';
 import { SetupButton } from '../../marathon/SetupButton';
 import { DamaTable, type DrawAnswer } from './DamaTable';
 import { damaReplayMs } from './DamaBoard';
+import { Button } from '../../components/ui/Button';
 
 /** How far the computer looks ahead, and how often it plays at random. */
 const DIFFICULTY = {
@@ -50,18 +52,20 @@ export function DamaLocal({ mode }: { mode: LocalMode }) {
         <div className="card stack center dama-setup">
           <h2>{vsCpu ? t`Allenamento contro il computer` : t`Partita a due sullo stesso dispositivo`}</h2>
           {vsCpu && (
-            <div className="segmented" role="group" aria-label={t`Difficoltà`}>
-              {(Object.keys(DIFFICULTY) as Difficulty[]).map((d) => (
-                <button key={d} className={d === difficulty ? 'active' : ''} onClick={() => setDifficulty(d)}>
-                  {tr(DIFFICULTY_NAMES[d])}
-                </button>
-              ))}
-            </div>
+            <Choice
+              label={t`Difficoltà`}
+              options={(Object.keys(DIFFICULTY) as Difficulty[]).map((d) => ({
+                value: d,
+                label: tr(DIFFICULTY_NAMES[d]),
+              }))}
+              value={difficulty}
+              onChange={setDifficulty}
+            />
           )}
           <GameOptionsForm defs={DAMA_OPTIONS} values={options} onChange={setOptions} />
-          <button className="btn primary" onClick={() => setPlaying(true)}>
+          <Button className="btn primary" onClick={() => setPlaying(true)}>
             {t`Inizia`}
-          </button>
+          </Button>
         </div>
       </div>
     );

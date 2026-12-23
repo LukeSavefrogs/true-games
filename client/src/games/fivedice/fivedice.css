@@ -1,5 +1,6 @@
 .fd-table,
 .fd-rules-body,
+.player-dialog,
 .game-bar {
   /* Players: rose, mint, lavender and gold, as in the watercolor palette. */
   --fd-p0: light-dark(#cc4f8c, #f4a6c9);

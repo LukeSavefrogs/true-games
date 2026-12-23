@@ -14,6 +14,7 @@ import {
   type PlayerId,
 } from '@veroplay/shared';
 import { useEffect, useMemo, useRef, useState } from 'react';
+import { Choice } from '../../components/ui/Choice';
 import type { LocalMode } from '..';
 import { varyCpuPause, MEMORY } from '../cpuTiming';
 import { SaveScope, useSaved } from '../saveLocal';
@@ -23,6 +24,7 @@ import { LocalEnd } from '../../components/EndScreen';
 import { GameOptionsForm } from '../../components/GameOptionsForm';
 import { tr } from '../../i18n';
 import { MemoryTable } from './MemoryTable';
+import { Button } from '../../components/ui/Button';
 
 /** How likely the computer is to remember each card it sees. */
 const DIFFICULTY = {
@@ -51,18 +53,20 @@ export function MemoryLocal({ mode }: { mode: LocalMode }) {
         <div className="card stack center mem-setup">
           <h2>{vsCpu ? t`Allenamento contro il computer` : t`Partita a due sullo stesso dispositivo`}</h2>
           {vsCpu && (
-            <div className="segmented" role="group" aria-label={t`Difficoltà`}>
-              {(Object.keys(DIFFICULTY) as Difficulty[]).map((d) => (
-                <button key={d} className={d === difficulty ? 'active' : ''} onClick={() => setDifficulty(d)}>
-                  {tr(DIFFICULTY_NAMES[d])}
-                </button>
-              ))}
-            </div>
+            <Choice
+              label={t`Difficoltà`}
+              options={(Object.keys(DIFFICULTY) as Difficulty[]).map((d) => ({
+                value: d,
+                label: tr(DIFFICULTY_NAMES[d]),
+              }))}
+              value={difficulty}
+              onChange={setDifficulty}
+            />
           )}
           <GameOptionsForm defs={MEMORY_OPTIONS} values={options} onChange={setOptions} />
-          <button className="btn primary" onClick={() => setPlaying(true)}>
+          <Button className="btn primary" onClick={() => setPlaying(true)}>
             {t`Inizia`}
-          </button>
+          </Button>
         </div>
       </div>
     );

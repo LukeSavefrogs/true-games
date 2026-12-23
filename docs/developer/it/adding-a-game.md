@@ -34,6 +34,20 @@ Mostra il tempo rimasto con `TimerChip` e `useCountdown` (`client/src/components
 
 Mostra i giocatori con `Seats` (`client/src/components/Seats.tsx`): li mette nella barra della partita, o sul tavolo dove non c'è spazio. Passa `keepGrid` se per giocare si toccano o si prendono di mira i giocatori, e `info` per ciò che si legge una volta, come il numero del turno: va sotto l'elenco dei giocatori. Apri una finestra sopra il gioco con `Dialog` (`client/src/components/Dialog.tsx`), o con `PlayerDialog` se riguarda un giocatore.
 
+Crea pulsanti, scelte, impostazioni e campi con i componenti in `client/src/components/ui/`, fatti con [Base UI](https://base-ui.com): funzionano già con la tastiera e con i lettori di schermo.
+
+| Ti serve | Usa |
+| --- | --- |
+| Un pulsante | `Button`: il lint rifiuta `<button>`. In un modulo scrivi `type="submit"` |
+| Una tra poche opzioni | `Choice`, con `inGame` se è sullo schermo mentre si gioca, così le frecce restano al gioco |
+| Una tra molte opzioni | `SelectField` |
+| Un'impostazione da attivare o disattivare | `SwitchRow` |
+| Righe da spuntare | `CheckMark` |
+| Un valore da trascinare | `SliderField` |
+| Una riga di testo | `TextField` in un `Form` di Base UI |
+
+Se il gioco ascolta la tastiera, ignora i tasti mentre è aperta una finestra: controlla `dialogOpen()` (`client/src/components/dialogOpen.ts`).
+
 Nelle modalità sul dispositivo, tieni lo stato della partita (scelte iniziali, partita, punteggio) con `useSaved` invece di `useState`, e metti il tavolo dentro `<SaveScope name="game">` (`client/src/games/saveLocal.tsx`). Così ricaricando la pagina la partita riprende; uscendo dalla pagina viene dimenticata.
 
 ## Giochi in singolo

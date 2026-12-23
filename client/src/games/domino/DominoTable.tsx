@@ -18,6 +18,7 @@ import {
 } from '@veroplay/shared';
 import { useEffect, useLayoutEffect, useRef, useState } from 'react';
 import { playSound, useOnIncrease } from '../../audio';
+import { Window } from '../../components/Dialog';
 import { SeatLabel, Seats } from '../../components/Seats';
 import { useTurnGap } from '../../components/cards/useTurnGap';
 import { useEndDetails } from '../../components/endDetails';
@@ -27,6 +28,7 @@ import { listNames } from '../../i18n';
 import { TileBack, TileShape, TileSvg, tileName } from './DominoTile';
 import { bounds, ghostAt, layLine, type Placed } from './layout';
 import { useSaved } from '../saveLocal';
+import { Button } from '../../components/ui/Button';
 import './domino.css';
 
 const COLORS = ['var(--x)', 'var(--o)', 'var(--gold)', 'var(--accent)'];
@@ -207,7 +209,7 @@ export function DominoTable({ view, name, canPlay: canMove, onMove, clock = 0, y
           ))}
         </div>
         {(view.stockCount > 0 || view.players.length === 2) && (
-          <button
+          <Button
             className={`dm-stock ${mustDraw ? 'ready' : ''}`}
             disabled={!mustDraw}
             onClick={() => onMove({ type: 'draw' })}
@@ -216,7 +218,7 @@ export function DominoTable({ view, name, canPlay: canMove, onMove, clock = 0, y
             {view.stockCount > 0 ? <TileBack horizontal /> : <span className="dm-stock-empty" />}
             <span className="dm-count">{view.stockCount}</span>
             {mustDraw && <b>{t`Pesca`}</b>}
-          </button>
+          </Button>
         )}
         <div className="dm-line">
           {!view.center && !ghosts.length && (
@@ -272,7 +274,7 @@ export function DominoTable({ view, name, canPlay: canMove, onMove, clock = 0, y
             {hand.map((tile) => {
               const ok = playable.some((p) => sameTile(p, tile));
               return (
-                <button
+                <Button
                   key={tileKey(tile)}
                   className={`dm-hand-tile ${ok ? 'playable' : ''} ${picked && sameTile(picked, tile) ? 'picked' : ''} ${canPlay && !ok ? 'dim' : ''} ${drag && sameTile(drag.item, tile) ? 'lifted' : ''}`}
                   disabled={!ok}
@@ -281,7 +283,7 @@ export function DominoTable({ view, name, canPlay: canMove, onMove, clock = 0, y
                   aria-label={tileName(tile)}
                 >
                   <TileSvg tile={tile} />
-                </button>
+                </Button>
               );
             })}
             {hand.length === 0 && <span className="muted">{t`Nessuna tessera`}</span>}
@@ -379,44 +381,47 @@ export function SummaryDialog({
         ? t`Chiusura: nessuno può giocare e i pallini sono pari.`
         : t`Chiusura: nessuno può giocare, vince chi ha meno pallini.`;
   return (
-    <div className="dm-overlay" role="dialog" aria-modal aria-label={t`Fine mano ${ph({ round: s.round })}`}>
-      <div className="card dm-summary stack">
-        <h2>{done ? t`Fine partita` : t`Fine mano ${ph({ round: s.round })}`}</h2>
-        <p className="dm-headline">{headline}</p>
-        <ul className="dm-left-hands">
-          {s.hands.map((h, seat) => (
-            <li key={seat} style={{ ['--side' as string]: sideColor(dominoSide(view, seat)) }}>
-              <SeatLabel id={view.players[seat]} name={name(seat)} color={sideColor(dominoSide(view, seat))} />
-              <span className="dm-mini">
-                {h.map((tile) => (
-                  <TileSvg key={tileKey(tile)} tile={tile} />
-                ))}
-                {h.length === 0 && <span className="muted">—</span>}
-              </span>
-              <span className="muted">{t`${ph({ n: handPips(h) })} pallini`}</span>
-            </li>
+    <Window
+      label={t`Fine mano ${ph({ round: s.round })}`}
+      className="card dm-summary stack"
+      keepOnTapOutside
+      onClose={onClose}
+    >
+      <h2>{done ? t`Fine partita` : t`Fine mano ${ph({ round: s.round })}`}</h2>
+      <p className="dm-headline">{headline}</p>
+      <ul className="dm-left-hands">
+        {s.hands.map((h, seat) => (
+          <li key={seat} style={{ ['--side' as string]: sideColor(dominoSide(view, seat)) }}>
+            <SeatLabel id={view.players[seat]} name={name(seat)} color={sideColor(dominoSide(view, seat))} />
+            <span className="dm-mini">
+              {h.map((tile) => (
+                <TileSvg key={tileKey(tile)} tile={tile} />
+              ))}
+              {h.length === 0 && <span className="muted">—</span>}
+            </span>
+            <span className="muted">{t`${ph({ n: handPips(h) })} pallini`}</span>
+          </li>
+        ))}
+      </ul>
+      <table>
+        <tbody>
+          {Array.from({ length: dominoSideCount(view) }, (_, side) => side).map((side) => (
+            <tr key={side} className={s.side === side ? 'dm-won' : ''}>
+              <th scope="row" style={{ color: sideColor(side) }}>
+                {sideName(view, name, side)}
+              </th>
+              <td>{s.side === side ? <span className="dm-pt">+{s.points}</span> : '—'}</td>
+              <td>
+                <b>{s.scores[side]}</b>
+              </td>
+            </tr>
           ))}
-        </ul>
-        <table>
-          <tbody>
-            {Array.from({ length: dominoSideCount(view) }, (_, side) => side).map((side) => (
-              <tr key={side} className={s.side === side ? 'dm-won' : ''}>
-                <th scope="row" style={{ color: sideColor(side) }}>
-                  {sideName(view, name, side)}
-                </th>
-                <td>{s.side === side ? <span className="dm-pt">+{s.points}</span> : '—'}</td>
-                <td>
-                  <b>{s.scores[side]}</b>
-                </td>
-              </tr>
-            ))}
-          </tbody>
-        </table>
-        <p className="hint">{t`Chi vince la mano prende i pallini rimasti agli avversari.`}</p>
-        <button className="btn primary" onClick={onClose} autoFocus>
-          {done ? t`Chiudi` : t`Continua`}
-        </button>
-      </div>
-    </div>
+        </tbody>
+      </table>
+      <p className="hint">{t`Chi vince la mano prende i pallini rimasti agli avversari.`}</p>
+      <Button className="btn primary" onClick={onClose}>
+        {done ? t`Chiudi` : t`Continua`}
+      </Button>
+    </Window>
   );
 }

@@ -1,5 +1,5 @@
 .domino,
-.dm-overlay {
+.dm-summary {
   --dm-face: #fbf6ea;
   --dm-edge: #b9ab90;
   --dm-pip: #2a2440;
@@ -288,19 +288,8 @@
 }
 
 /* Summary */
-/* Above the end screen (40): the summary is read first, then closed to see the result. */
-.dm-overlay {
-  position: fixed;
-  inset: 0;
-  z-index: 41;
-  display: grid;
-  place-items: center;
-  padding: 1rem;
-  background: rgb(45 40 67 / 0.5);
-}
-.dm-summary {
-  width: min(100%, 440px);
-  margin: 0;
+.window.dm-summary {
+  width: min(100% - 2rem, 440px);
   max-height: 92vh;
   overflow: auto;
 }

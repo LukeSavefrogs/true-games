@@ -17,6 +17,7 @@ import { TurnBanner } from '../../components/TurnBanner';
 import { MatchBar, MatchDialog, type MatchSide } from '../../components/cards/match';
 import { cardName, PlayingCard } from './RubamazzoCard';
 import { listNames } from '../../i18n';
+import { Button } from '../../components/ui/Button';
 import './rubamazzo.css';
 
 interface Props {
@@ -231,8 +232,7 @@ export function RubamazzoTable({
             ))}
           </span>
         )}
-        <button
-          type="button"
+        <Button
           ref={(el) => {
             pileRefs.current[i] = el;
           }}
@@ -261,7 +261,7 @@ export function RubamazzoTable({
             <span key={robbed ? view.moves : 'empty'} className={`rm-slot ${robbed ? 'robbed' : ''}`} />
           )}
           <span className="rm-count">{pile.count}</span>
-        </button>
+        </Button>
       </div>
     );
   };
@@ -357,13 +357,13 @@ export function RubamazzoTable({
                 {options.length > 0 && (
                   <div className="rm-options">
                     {options.map((o) => (
-                      <button
+                      <Button
                         key={`${o.action}-${'from' in o ? o.from : ''}-${'target' in o ? o.target : ''}`}
                         className="btn primary"
                         onClick={() => play(o)}
                       >
                         {optionLabel(o)}
-                      </button>
+                      </Button>
                     ))}
                   </div>
                 )}

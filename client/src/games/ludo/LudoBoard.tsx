@@ -6,6 +6,7 @@ import { useEffect, useState } from 'react';
 import { playSound } from '../../audio';
 import { DieFace, useTumble } from '../../components/dice';
 import { BASE_ORIGIN, COLOR_NAMES, HOME_COLUMN, TRACK, tokenPoint } from './geometry';
+import { Button } from '../../components/ui/Button';
 import './ludo.css';
 
 const STEP_MS = 120;
@@ -144,7 +145,7 @@ export function LudoBoard({ state, tokens, movable, onToken }: Props) {
         const shift = count > 1 ? (n - (count - 1) / 2) * 0.32 : 0;
         const canMove = pl === state.turn && movable.includes(token);
         return (
-          <button
+          <Button
             key={`${pl}-${token}`}
             className={`ludo-token c${color} ${canMove ? 'movable' : ''} ${count > 1 ? 'small' : ''}`}
             style={{ left: `${((x + shift) / 15) * 100}%`, top: `${(y / 15) * 100}%`, zIndex: canMove ? 3 : 2 }}
@@ -179,13 +180,13 @@ export function LudoDice({ value, rolling, color, canRoll, waiting, onRoll }: Di
   const shown = rolling ? face : (value ?? 1);
   const state = canRoll ? 'ready' : waiting ? 'waiting' : '';
   return (
-    <button
+    <Button
       className={`ludo-roll dice-roll c${color} ${state} ${value === null && !rolling ? 'idle' : ''}`}
       disabled={!canRoll || rolling}
       onClick={onRoll}
       aria-label={canRoll ? t`Lancia il dado` : t`Dado: ${ph({ n: shown })}`}
     >
       <DieFace value={shown} rolling={rolling} tinted />
-    </button>
+    </Button>
   );
 }

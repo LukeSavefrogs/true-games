@@ -2,6 +2,7 @@ import { ph, t } from '@lingui/core/macro';
 import { AVATARS, isUnlocked, unlockProgress, type Progress } from '@veroplay/shared';
 import { Check, Lock } from 'lucide-react';
 import { useState } from 'react';
+import { Choice } from './ui/Choice';
 import { tError, tr } from '../i18n';
 import { changeAvatar } from '../net/account';
 import { Avatar } from './Avatar';
@@ -48,46 +49,53 @@ export function AvatarPicker({ username, current, progress }: Props) {
         {t`Gioca online per sbloccarne di nuovi: contano le partite, le vittorie, il tempo di gioco e le missioni.`}
       </p>
       {error && <p className="error">{error}</p>}
-      <div className="avatar-picker">
-        <button
-          className={`avatar-option ${current === null ? 'selected' : ''}`}
-          disabled={busy}
-          aria-pressed={current === null}
-          onClick={() => void equip(null)}
-        >
-          {current === null && <Badge selected />}
-          <Avatar id={null} name={username} size={48} />
-          {t`Iniziale`}
-        </button>
-        {AVATARS.map((a) => {
-          const open = isUnlocked(a.unlock, p);
-          const selected = a.id === current;
-          const { current: done, target } = unlockProgress(a.unlock, p);
-          return (
-            <button
-              key={a.id}
-              className={`avatar-option ${selected ? 'selected' : ''} ${open ? '' : 'locked'}`}
-              disabled={busy || !open}
-              aria-pressed={selected}
-              title={unlockHint(a.unlock)}
-              onClick={() => void equip(a.id)}
-            >
-              {(selected || !open) && <Badge selected={selected} />}
-              <Avatar id={a.id} name={tr(a.name)} size={48} />
-              {tr(a.name)}
-              {open && a.unlock.kind !== 'free' && <small className="avatar-goal">{unlockHint(a.unlock)}</small>}
-              {!open && (
+      <Choice
+        className="avatar-picker"
+        label={t`Avatar`}
+        disabled={busy}
+        options={[
+          {
+            value: '',
+            className: `avatar-option ${current === null ? 'selected' : ''}`,
+            label: (
+              <>
+                {current === null && <Badge selected />}
+                <Avatar id={null} name={username} size={48} />
+                {t`Iniziale`}
+              </>
+            ),
+          },
+          ...AVATARS.map((a) => {
+            const open = isUnlocked(a.unlock, p);
+            const selected = a.id === current;
+            const { current: done, target } = unlockProgress(a.unlock, p);
+            return {
+              value: a.id as string,
+              className: `avatar-option ${selected ? 'selected' : ''} ${open ? '' : 'locked'}`,
+              disabled: !open,
+              title: unlockHint(a.unlock),
+              label: (
                 <>
-                  <small>{unlockHint(a.unlock)}</small>
-                  <span className="avatar-progress" aria-hidden>
-                    <span style={{ width: `${Math.min(100, (done / target) * 100)}%` }} />
-                  </span>
+                  {(selected || !open) && <Badge selected={selected} />}
+                  <Avatar id={a.id} name={tr(a.name)} size={48} />
+                  {tr(a.name)}
+                  {open && a.unlock.kind !== 'free' && <small className="avatar-goal">{unlockHint(a.unlock)}</small>}
+                  {!open && (
+                    <>
+                      <small>{unlockHint(a.unlock)}</small>
+                      <span className="avatar-progress" aria-hidden>
+                        <span style={{ width: `${Math.min(100, (done / target) * 100)}%` }} />
+                      </span>
+                    </>
+                  )}
                 </>
-              )}
-            </button>
-          );
-        })}
-      </div>
+              ),
+            };
+          }),
+        ]}
+        value={current ?? ''}
+        onChange={(id) => void equip(id || null)}
+      />
     </CollapsibleCard>
   );
 }

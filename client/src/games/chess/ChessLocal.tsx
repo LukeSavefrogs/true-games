@@ -14,6 +14,7 @@ import {
 } from '@veroplay/shared';
 import { TriangleAlert } from 'lucide-react';
 import { useEffect, useMemo, useState } from 'react';
+import { Choice } from '../../components/ui/Choice';
 import type { LocalMode } from '..';
 import { CHESS, CPU_DRAW_ANSWER_MS, varyCpuPause } from '../cpuTiming';
 import { SaveScope, useSaved } from '../saveLocal';
@@ -24,6 +25,7 @@ import { useMarathon } from '../../marathon/context';
 import { SetupButton } from '../../marathon/SetupButton';
 import { ChessTable } from './ChessTable';
 import { stockfishMove, stockfishLoading, type ChessLevel } from './stockfish';
+import { Button } from '../../components/ui/Button';
 
 const LEVELS: ChessLevel[] = ['facile', 'media', 'difficile'];
 const LEVEL_NAMES: Record<ChessLevel, MessageDescriptor> = {
@@ -45,18 +47,17 @@ export function ChessLocal({ mode }: { mode: LocalMode }) {
         <div className="card stack center chess-setup">
           <h2>{vsCpu ? t`Allenamento contro il computer` : t`Partita a due sullo stesso dispositivo`}</h2>
           {vsCpu && (
-            <div className="segmented" role="group" aria-label={t`Difficoltà`}>
-              {LEVELS.map((d) => (
-                <button key={d} className={d === level ? 'active' : ''} onClick={() => setLevel(d)}>
-                  {tr(LEVEL_NAMES[d])}
-                </button>
-              ))}
-            </div>
+            <Choice
+              label={t`Difficoltà`}
+              options={LEVELS.map((d) => ({ value: d, label: tr(LEVEL_NAMES[d]) }))}
+              value={level}
+              onChange={setLevel}
+            />
           )}
           <GameOptionsForm defs={CHESS_OPTIONS} values={options} onChange={setOptions} />
-          <button className="btn primary" onClick={() => setPlaying(true)}>
+          <Button className="btn primary" onClick={() => setPlaying(true)}>
             {t`Inizia`}
-          </button>
+          </Button>
         </div>
       </div>
     );

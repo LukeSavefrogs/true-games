@@ -3,6 +3,7 @@ import { SOLO_RESULT_GAMES, SOLO_RULES, type MyRecord, type RecordRow, type Solo
 import { Medal, Trophy } from 'lucide-react';
 import { useEffect, useState } from 'react';
 import { Link } from 'react-router';
+import { Choice } from '../components/ui/Choice';
 import { PlayerCell } from '../components/PlayerCell';
 import { RetryError } from '../components/RetryError';
 import { findGame } from '../games';
@@ -59,34 +60,30 @@ export function RecordsBoard() {
 
   return (
     <>
-      <div className="chips">
-        {SOLO_RESULT_GAMES.map((id) => {
+      <Choice
+        className="chips"
+        label={t`Gioco`}
+        options={SOLO_RESULT_GAMES.map((id) => {
           const ui = findGame(id);
-          return (
-            <button
-              key={id}
-              className={id === gameId ? 'active' : ''}
-              aria-pressed={id === gameId}
-              onClick={() => pickGame(id)}
-            >
-              {ui && <ui.icon size={16} />} {ui ? tr(ui.name) : id}
-            </button>
-          );
+          return {
+            value: id,
+            label: (
+              <>
+                {ui && <ui.icon size={16} />} {ui ? tr(ui.name) : id}
+              </>
+            ),
+          };
         })}
-      </div>
-      {levels.length > 1 && (
-        <div className="segmented" role="group" aria-label={t`Difficoltà`}>
-          {levels.map((l) => (
-            <button
-              key={l}
-              className={l === level ? 'active' : ''}
-              aria-pressed={l === level}
-              onClick={() => setLevel(l)}
-            >
-              {tr(SOLO_LEVEL_NAMES[gameId][l])}
-            </button>
-          ))}
-        </div>
+        value={gameId}
+        onChange={pickGame}
+      />
+      {levels.length > 1 && level !== null && (
+        <Choice
+          label={t`Difficoltà`}
+          options={levels.map((l) => ({ value: l, label: tr(SOLO_LEVEL_NAMES[gameId][l]) }))}
+          value={level}
+          onChange={setLevel}
+        />
       )}
       <div className="records-head">
         <p className="muted records-what">
@@ -96,18 +93,16 @@ export function RecordsBoard() {
               ? t`Il tempo più breve per vincere una partita.`
               : t`Il punteggio più alto in una partita.`}
         </p>
-        <div className="segmented records-scope" role="group" aria-label={t`Giocatori`}>
-          <button
-            className={friends ? '' : 'active'}
-            aria-pressed={!friends}
-            onClick={() => setFriends(false)}
-          >{t`Tutti`}</button>
-          <button
-            className={friends ? 'active' : ''}
-            aria-pressed={friends}
-            onClick={() => setFriends(true)}
-          >{t`Amici`}</button>
-        </div>
+        <Choice
+          className="segmented records-scope"
+          label={t`Giocatori`}
+          options={[
+            { value: 'all', label: t`Tutti` },
+            { value: 'friends', label: t`Amici` },
+          ]}
+          value={friends ? 'friends' : 'all'}
+          onChange={(v) => setFriends(v === 'friends')}
+        />
       </div>
       {error && <RetryError error={error} onRetry={() => setAttempt((n) => n + 1)} />}
 

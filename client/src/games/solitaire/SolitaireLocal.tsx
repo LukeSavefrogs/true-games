@@ -14,6 +14,7 @@ import {
   type SolMove,
 } from '@veroplay/shared';
 import { useEffect, useMemo, useState } from 'react';
+import { Choice } from '../../components/ui/Choice';
 import type { LocalMode } from '..';
 import { SaveScope, useCountOnce, useSaved } from '../saveLocal';
 import { LocalEnd } from '../../components/EndScreen';
@@ -21,6 +22,7 @@ import { GameOptionsForm } from '../../components/GameOptionsForm';
 import { tr } from '../../i18n';
 import { SolitaireSolo } from './SolitaireSolo';
 import { SolitaireTable } from './SolitaireTable';
+import { Button } from '../../components/ui/Button';
 
 const IDS = ['tu', 'cpu'];
 const LEVEL_NAMES: Record<SolCpuLevel, MessageDescriptor> = {
@@ -44,17 +46,16 @@ function SolitaireCpu() {
       <div className="game-area">
         <div className="card stack center sol-setup">
           <h2>{t`Allenamento contro il computer`}</h2>
-          <div className="segmented" role="group" aria-label={t`Velocità del computer`}>
-            {(Object.keys(SOL_CPU) as SolCpuLevel[]).map((l) => (
-              <button key={l} className={l === level ? 'active' : ''} onClick={() => setLevel(l)}>
-                {tr(LEVEL_NAMES[l])}
-              </button>
-            ))}
-          </div>
+          <Choice
+            label={t`Velocità del computer`}
+            options={(Object.keys(SOL_CPU) as SolCpuLevel[]).map((l) => ({ value: l, label: tr(LEVEL_NAMES[l]) }))}
+            value={level}
+            onChange={setLevel}
+          />
           <GameOptionsForm defs={SOLITAIRE_OPTIONS} values={options} onChange={setOptions} />
-          <button className="btn primary" onClick={() => setPlaying(true)}>
+          <Button className="btn primary" onClick={() => setPlaying(true)}>
             {t`Inizia`}
-          </button>
+          </Button>
         </div>
       </div>
     );
@@ -150,9 +151,9 @@ function SolitaireCpuGame({ options, level, onChange }: GameProps) {
       />
       {error && !result && <p className="error">{tr(error)}</p>}
       {result && <LocalEnd result={result} name={(id) => names[id]} you="tu" onRematch={rematch} />}
-      <button className="btn" onClick={onChange}>
+      <Button className="btn" onClick={onChange}>
         {t`Cambia opzioni`}
-      </button>
+      </Button>
       <p className="hint">{t`Le partite contro il computer non assegnano punti in classifica.`}</p>
     </div>
   );

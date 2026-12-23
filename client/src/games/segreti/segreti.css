@@ -282,7 +282,7 @@
   font: inherit;
   cursor: pointer;
 }
-.sg-tabs button[aria-pressed="true"] {
+.sg-tabs button.active {
   border-color: var(--accent);
   background: var(--accent);
   color: var(--on-accent);

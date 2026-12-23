@@ -34,6 +34,20 @@ Show the time left with `TimerChip` and `useCountdown` (`client/src/components/T
 
 Show the players with `Seats` (`client/src/components/Seats.tsx`): it puts them in the bar of the game, or on the table where there is no room. Pass `keepGrid` if players are tapped or aimed at to play, and `info` for what is read once, such as the round: it goes below the list of the players. Open a window over the game with `Dialog` (`client/src/components/Dialog.tsx`), or with `PlayerDialog` for one about a player.
 
+Build buttons, choices, settings and fields with the components in `client/src/components/ui/`, made with [Base UI](https://base-ui.com): they already work with the keyboard and screen readers.
+
+| You need | Use |
+| --- | --- |
+| A button | `Button`: the lint refuses `<button>`. In a form, write `type="submit"` |
+| One of a few options | `Choice`, with `inGame` if it is on the screen while playing, so the arrow keys stay to the game |
+| One of many options | `SelectField` |
+| A setting to turn on or off | `SwitchRow` |
+| Rows to tick | `CheckMark` |
+| A value to drag | `SliderField` |
+| A line of text | `TextField` in a `Form` of Base UI |
+
+If the game listens to the keyboard, ignore the keys while a window is open: check `dialogOpen()` (`client/src/components/dialogOpen.ts`).
+
 In the local modes, keep the game's state (setup choices, the game, the score) with `useSaved` instead of `useState`, and wrap the table in `<SaveScope name="game">` (`client/src/games/saveLocal.tsx`). A reload then brings the game back; leaving the page forgets it.
 
 ## Single-player games

@@ -1,17 +1,19 @@
 import { t, ph } from '@lingui/core/macro';
 import { REINVITE_MS, type RoomView } from '@veroplay/shared';
-import { Check, Send, UserPlus, Users, X } from 'lucide-react';
-import { useEffect, useRef, useState } from 'react';
+import { Check, Send, UserPlus, Users } from 'lucide-react';
+import { useEffect, useState } from 'react';
 import { Link } from 'react-router';
 import { inviteFriend, useFriends } from '../net/friends';
 import { Avatar } from './Avatar';
 import { hasTeams } from './ChallengeDialog';
+import { Dialog } from './Dialog';
 import { byPresence, invitable, PresenceTag } from './PresenceTag';
+import { Button } from './ui/Button';
 
 /** "Invita amici" in a room's lobby: online friends get an invite to this room. */
 export function RoomInvites({ room }: { room: RoomView }) {
   const { view } = useFriends();
-  const dialog = useRef<HTMLDialogElement>(null);
+  const [open, setOpen] = useState(false);
   /** Friends invited from here: how and when. */
   const [sent, setSent] = useState<Record<string, { team: boolean; at: number }>>({});
   const [error, setError] = useState<string | null>(null);
@@ -43,78 +45,77 @@ export function RoomInvites({ room }: { room: RoomView }) {
 
   return (
     <>
-      <button className="btn" onClick={() => dialog.current?.showModal()}>
+      <Button className="btn" onClick={() => setOpen(true)}>
         <UserPlus size={18} /> {t`Invita amici`}
-      </button>
-      <dialog
-        ref={dialog}
-        className="modal"
-        aria-label={t`Invita amici`}
-        onClick={(e) => e.target === dialog.current && dialog.current.close()}
-      >
-        <div className="rules-head">
-          <h2>{t`Invita amici`}</h2>
-          <button className="icon-btn" onClick={() => dialog.current?.close()} aria-label={t`Chiudi`}>
-            <X size={18} />
-          </button>
-        </div>
-        {teams && <p className="hint">{t`Nelle partite a coppie, «In squadra» mette l'amico nella tua squadra.`}</p>}
-        {friends.length === 0 ? (
-          <p className="muted">
-            {t`Nessun amico da invitare.`} <Link to="/friends">{t`Aggiungi amici`}</Link>
-          </p>
-        ) : (
-          <ul className="people">
-            {friends.map((f) => {
-              const last = sent[f.id];
-              const just = last && now - last.at < REINVITE_MS;
-              const disabled = !invitable(f) || !!just;
-              const done = (
-                <>
-                  <Check size={16} /> {t`Invitato`}
-                </>
-              );
-              return (
-                <li key={f.id} className="person">
-                  <Avatar id={f.avatar} name={f.name} size={32} />
-                  <span className="person-main">
-                    <b>{f.name}</b>
-                    <PresenceTag status={f.status} />
-                  </span>
-                  <span className="person-actions">
-                    <button
-                      className="btn small primary"
-                      disabled={disabled}
-                      aria-label={last ? t`Invita di nuovo ${ph({ name: f.name })}` : t`Invita ${ph({ name: f.name })}`}
-                      onClick={() => invite(f.id, false)}
-                    >
-                      {just && !last.team ? (
-                        done
-                      ) : (
-                        <>
-                          <Send size={16} /> {last ? t`Invita di nuovo` : t`Invita`}
-                        </>
-                      )}
-                    </button>
-                    {teams && (
-                      <button className="btn small" disabled={disabled} onClick={() => invite(f.id, true)}>
-                        {just && last.team ? (
+      </Button>
+      {open && (
+        <Dialog title={t`Invita amici`} onClose={() => setOpen(false)}>
+          {teams && <p className="hint">{t`Nelle partite a coppie, «In squadra» mette l'amico nella tua squadra.`}</p>}
+          {friends.length === 0 ? (
+            <p className="muted">
+              {t`Nessun amico da invitare.`} <Link to="/friends">{t`Aggiungi amici`}</Link>
+            </p>
+          ) : (
+            <ul className="people">
+              {friends.map((f) => {
+                const last = sent[f.id];
+                const just = last && now - last.at < REINVITE_MS;
+                const disabled = !invitable(f) || !!just;
+                const done = (
+                  <>
+                    <Check size={16} /> {t`Invitato`}
+                  </>
+                );
+                return (
+                  <li key={f.id} className="person">
+                    <Avatar id={f.avatar} name={f.name} size={32} />
+                    <span className="person-main">
+                      <b>{f.name}</b>
+                      <PresenceTag status={f.status} />
+                    </span>
+                    <span className="person-actions">
+                      <Button
+                        className="btn small primary"
+                        disabled={disabled}
+                        focusableWhenDisabled
+                        aria-label={
+                          last ? t`Invita di nuovo ${ph({ name: f.name })}` : t`Invita ${ph({ name: f.name })}`
+                        }
+                        onClick={() => invite(f.id, false)}
+                      >
+                        {just && !last.team ? (
                           done
                         ) : (
                           <>
-                            <Users size={16} /> {t`In squadra`}
+                            <Send size={16} /> {last ? t`Invita di nuovo` : t`Invita`}
                           </>
                         )}
-                      </button>
-                    )}
-                  </span>
-                </li>
-              );
-            })}
-          </ul>
-        )}
-        {error && <p className="error">{error}</p>}
-      </dialog>
+                      </Button>
+                      {teams && (
+                        <Button
+                          className="btn small"
+                          disabled={disabled}
+                          focusableWhenDisabled
+                          onClick={() => invite(f.id, true)}
+                        >
+                          {just && last.team ? (
+                            done
+                          ) : (
+                            <>
+                              <Users size={16} /> {t`In squadra`}
+                            </>
+                          )}
+                        </Button>
+                      )}
+                    </span>
+                  </li>
+                );
+              })}
+            </ul>
+          )}
+          {error && <p className="error">{error}</p>}
+        </Dialog>
+      )}
     </>
   );
 }

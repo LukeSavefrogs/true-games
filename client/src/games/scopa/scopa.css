@@ -278,19 +278,8 @@ button.sp-card:disabled {
 }
 
 /* Summary */
-/* Above the end screen (40): the last summary is read first, then closed to see the result. */
-.sp-overlay {
-  position: fixed;
-  inset: 0;
-  z-index: 41;
-  display: grid;
-  place-items: center;
-  padding: 1rem;
-  background: rgb(45 40 67 / 0.5);
-}
-.sp-summary {
-  width: min(100%, 420px);
-  margin: 0;
+.window.sp-summary {
+  width: min(100% - 2rem, 420px);
   max-height: 92vh;
   overflow: auto;
 }

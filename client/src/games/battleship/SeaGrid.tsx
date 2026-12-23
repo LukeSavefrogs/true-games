@@ -1,6 +1,7 @@
 import { t, ph } from '@lingui/core/macro';
 import { BATTLESHIP_FLEET, BATTLESHIP_SIZE, type BattleshipSea, type BattleshipSeaShip } from '@veroplay/shared';
 import { ShipShape } from './ShipShape';
+import { Button } from '../../components/ui/Button';
 
 const N = BATTLESHIP_SIZE;
 export const COLS = 'ABCDEFGHIJ';
@@ -142,7 +143,7 @@ export function SeaGrid({
           const style = { ...at(cell), ...shore?.style };
           if (!onCell) return <span key={cell} className={cls} style={style} role="img" aria-label={aria} />;
           return (
-            <button
+            <Button
               key={cell}
               className={cls}
               style={style}

@@ -1,11 +1,13 @@
 import type { MessageDescriptor } from '@lingui/core';
 import { msg, t } from '@lingui/core/macro';
 import { g2048Move, type G2048Dir, type G2048State } from '@veroplay/shared';
-import { ArrowDown, ArrowLeft, ArrowRight, ArrowUp, Check, Play, X } from 'lucide-react';
+import { ArrowDown, ArrowLeft, ArrowRight, ArrowUp, Check, Play } from 'lucide-react';
 import { useEffect, useRef, useState } from 'react';
 import { playSound } from '../../audio';
+import { Dialog } from '../../components/Dialog';
 import { tr } from '../../i18n';
 import { Board2048, tilesAfter, tilesOf, type Tile } from './Board2048';
+import { Button } from '../../components/ui/Button';
 
 interface Lesson {
   /** Rows of the grid, like '2 0 2 0'. */
@@ -59,8 +61,7 @@ const lessonState = (l: Lesson): G2048State => ({
 });
 
 /** A short guided game: each step asks for a swipe and shows what it does. */
-export function Tutorial2048({ open, onClose }: { open: boolean; onClose: () => void }) {
-  const dialog = useRef<HTMLDialogElement>(null);
+export function Tutorial2048({ onClose }: { onClose: () => void }) {
   const [step, setStep] = useState(0);
   const [tiles, setTiles] = useState<Tile[]>(() => tilesOf(lessonState(LESSONS[0]).cells));
   const [done, setDone] = useState(false);
@@ -74,15 +75,6 @@ export function Tutorial2048({ open, onClose }: { open: boolean; onClose: () => 
     setWrong(false);
     if (i < LESSONS.length) setTiles(tilesOf(lessonState(LESSONS[i]).cells));
   }
-
-  useEffect(() => {
-    const d = dialog.current;
-    if (!d) return;
-    if (open && !d.open) {
-      show(0);
-      d.showModal();
-    } else if (!open && d.open) d.close();
-  }, [open]);
 
   function move(dir: G2048Dir) {
     const { step: i, done: finished } = latest.current;
@@ -101,7 +93,6 @@ export function Tutorial2048({ open, onClose }: { open: boolean; onClose: () => 
 
   // Keyboard, while the tutorial is open (the game ignores keys under a dialog).
   useEffect(() => {
-    if (!open) return;
     const onKey = (e: KeyboardEvent) => {
       const dir = KEYS[e.code];
       if (!dir || e.ctrlKey || e.metaKey || e.altKey) return;
@@ -110,24 +101,12 @@ export function Tutorial2048({ open, onClose }: { open: boolean; onClose: () => 
     };
     window.addEventListener('keydown', onKey);
     return () => window.removeEventListener('keydown', onKey);
-  }, [open]);
+  }, []);
 
   const lesson = LESSONS[step];
   const Arrow = lesson ? ARROWS[lesson.dir] : null;
   return (
-    <dialog
-      ref={dialog}
-      className="modal g2048-tutorial"
-      aria-label={t`Tutorial`}
-      onClose={onClose}
-      onClick={(e) => e.target === dialog.current && dialog.current.close()}
-    >
-      <div className="rules-head">
-        <h2>{t`Tutorial`}</h2>
-        <button className="icon-btn" onClick={() => dialog.current?.close()} aria-label={t`Chiudi`}>
-          <X size={18} />
-        </button>
-      </div>
+    <Dialog title={t`Tutorial`} className="g2048-tutorial" onClose={onClose}>
       {lesson ? (
         <div className="stack center">
           <p className="g2048-tutorial-step hint">{t`Passo ${step + 1} di ${LESSONS.length}`}</p>
@@ -144,9 +123,9 @@ export function Tutorial2048({ open, onClose }: { open: boolean; onClose: () => 
           </div>
           {wrong && !done && <p className="hint">{t`Non in quella direzione: segui la freccia.`}</p>}
           {done && (
-            <button className="btn primary" autoFocus onClick={() => show(step + 1)}>
+            <Button className="btn primary" autoFocus onClick={() => show(step + 1)}>
               <Check size={18} /> {t`Avanti`}
-            </button>
+            </Button>
           )}
         </div>
       ) : (
@@ -154,11 +133,11 @@ export function Tutorial2048({ open, onClose }: { open: boolean; onClose: () => 
           <p className="g2048-tutorial-text">
             {t`Hai capito tutto! Se una mossa non ti convince, Annulla mossa la toglie (solo l'ultima). La partita finisce quando la griglia è piena e non si può più fondere niente.`}
           </p>
-          <button className="btn primary" autoFocus onClick={() => dialog.current?.close()}>
+          <Button className="btn primary" autoFocus onClick={onClose}>
             <Play size={18} /> {t`Gioca`}
-          </button>
+          </Button>
         </div>
       )}
-    </dialog>
+    </Dialog>
   );
 }

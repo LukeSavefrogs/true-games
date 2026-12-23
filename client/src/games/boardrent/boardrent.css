@@ -765,14 +765,7 @@ button.br-dice:focus-visible {
   background: var(--card);
   text-align: start;
 }
-.br-list input[type="checkbox"] {
-  flex: none;
-  width: 1.1rem;
-  height: 1.1rem;
-  padding: 0;
-  accent-color: var(--accent);
-}
-.br-list label:has(:disabled) {
+.br-list label:has([data-disabled]) {
   opacity: 0.55;
 }
 .br-row-name {
@@ -798,7 +791,7 @@ button.br-dice:focus-visible {
   font-size: 1.3rem;
   font-weight: 700;
 }
-.br-step:disabled {
+.br-step:is(:disabled, [data-disabled]) {
   opacity: 0.35;
 }
 /* Selling together */
@@ -956,6 +949,9 @@ button.br-dice:focus-visible {
   width: 6rem;
   padding: 0.45rem 0.6rem;
 }
+.br-card-count .select {
+  width: auto;
+}
 .br-card-count {
   display: flex;
   align-items: center;
@@ -1076,6 +1072,9 @@ button.br-dice:focus-visible {
   padding: 0;
   border: 0;
 }
+.br-pick-row {
+  display: contents;
+}
 .br-pick legend {
   width: 100%;
   margin-bottom: 0.35rem;
@@ -1083,7 +1082,7 @@ button.br-dice:focus-visible {
   font-size: 0.85rem;
   color: var(--muted);
 }
-.br-pick label {
+.br-choice {
   position: relative;
   display: grid;
   place-items: center;
@@ -1098,25 +1097,25 @@ button.br-dice:focus-visible {
     transform 0.15s,
     border-color 0.15s;
 }
-.br-pick label:hover:not(.taken) {
+.br-choice:hover:not(.taken) {
   transform: scale(1.08);
   border-color: color-mix(in srgb, var(--text) 60%, transparent);
 }
-.br-pick label:has(:checked) {
+.br-choice[data-checked] {
   border-color: var(--text);
   box-shadow: 0 0 0 2px color-mix(in srgb, var(--text) 35%, transparent);
 }
-.br-pick label:has(:focus-visible) {
+.br-choice:focus-visible {
   outline: 2px solid var(--text);
   outline-offset: 2px;
 }
 /* Taken by another player: faded and grey, with who has it. */
-.br-pick label.taken {
+.br-choice.taken {
   border-style: dashed;
   background: none;
   cursor: not-allowed;
 }
-.br-pick label.taken > :not(input, .br-taken-by) {
+.br-choice.taken > :not(.br-taken-by) {
   opacity: 0.3;
   filter: grayscale(1);
 }
@@ -1128,7 +1127,7 @@ button.br-dice:focus-visible {
   border-color: var(--card);
 }
 @media (prefers-reduced-motion: reduce) {
-  .br-pick label {
+  .br-choice {
     transition: none;
   }
 }

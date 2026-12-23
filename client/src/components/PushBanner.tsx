@@ -4,6 +4,7 @@ import { useEffect, useState } from 'react';
 import { useInstallOffer } from '../install';
 import { useAccount } from '../net/account';
 import { enablePush, refreshPush, usePushStatus } from '../net/push';
+import { Button } from './ui/Button';
 
 const KEY = 'veroplay:push-banner';
 /** After "Non ora" the banner comes back after this long. */
@@ -43,7 +44,7 @@ export function PushBanner({ afterInstall = false }: { afterInstall?: boolean })
         {error && <small className="error banner-error">{error}</small>}
       </span>
       <div className="banner-actions">
-        <button
+        <Button
           className="btn"
           onClick={() => {
             localStorage.setItem(KEY, String(Date.now()));
@@ -51,10 +52,10 @@ export function PushBanner({ afterInstall = false }: { afterInstall?: boolean })
           }}
         >
           {t`Non ora`}
-        </button>
-        <button className="btn primary" disabled={busy} onClick={() => void enable()}>
+        </Button>
+        <Button className="btn primary" disabled={busy} onClick={() => void enable()}>
           {t`Attiva`}
-        </button>
+        </Button>
       </div>
     </div>
   );

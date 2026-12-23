@@ -8,6 +8,7 @@ import { money, Pawn, squareName } from './BoardRentBoard';
 import { deckName } from './log';
 import { BOARD_RENT_LAST_CARD_MS, BOARD_RENT_NOTICE_MS } from './timing';
 import type { BoardRentNotice as Notice } from './useMoveAnimation';
+import { Button } from '../../components/ui/Button';
 
 interface Props {
   notice: Notice;
@@ -35,7 +36,7 @@ export function BoardRentNotice({ notice: { event }, me, name, over, onDone }: P
   }, [event, over]);
 
   return (
-    <button
+    <Button
       className={`br-notice ${event.player === me ? 'mine' : ''}`}
       onClick={onDone}
       aria-label={event.kind === 'card' ? deckName(event.deck) : t`Pagamento`}
@@ -46,7 +47,7 @@ export function BoardRentNotice({ notice: { event }, me, name, over, onDone }: P
       ) : (
         <Payment event={event} me={me} name={name} />
       )}
-    </button>
+    </Button>
   );
 }
 

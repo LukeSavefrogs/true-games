@@ -21,6 +21,8 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 - **Ludo**: on a computer, or with the phone on its side, the die is beside the board, always in sight.
 - **Change!**: each group of cards has the picture of its player on the corner.
 - **Scopa, Dominoes and Rubamazzo**: the table looks like the other card games, with the players on it and whose turn it is at the top.
+- **Keyboard and screen readers**: every window, menu, list and setting can be used without a mouse or a touch, and closing a window takes you back to where you were.
+- **Game rules and settings**: what you turn on and off is now a switch, and the lists look the same on every device.
 
 ### Fixed
 

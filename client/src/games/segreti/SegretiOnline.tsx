@@ -1,3 +1,5 @@
+import { Field } from '@base-ui/react/field';
+import { Form } from '@base-ui/react/form';
 import { t } from '@lingui/core/macro';
 import { SEGRETI_STEPS, SEGRETI_TEXT_MAX, segretiCleanText, type SegretiView } from '@veroplay/shared';
 import { Check, CornerRightUp, Hourglass } from 'lucide-react';
@@ -10,6 +12,7 @@ import { TimerChip, useCountdown } from '../../components/TimerChip';
 import { tr } from '../../i18n';
 import { SegretiReveal, SegretiSummary } from './SegretiStories';
 import { QUESTIONS } from './segretiTexts';
+import { Button } from '../../components/ui/Button';
 import './segreti.css';
 
 /** How long the sheet takes to fold and slide away before the answer is sent. */
@@ -140,22 +143,19 @@ function Sheet({ view, sendMove }: { view: SegretiView; sendMove: (move: unknown
 
   const left = SEGRETI_TEXT_MAX - text.length;
   return (
-    <form className={`sg-sheet${folding ? ' folding' : ''}`} onSubmit={submit}>
+    <Form className={`sg-sheet${folding ? ' folding' : ''}`} onSubmit={submit}>
       {/* The answers already written, folded away: only the creases show. */}
       <div className="sg-folds" aria-hidden>
         {Array.from({ length: view.step }, (_, i) => (
           <span key={i} />
         ))}
       </div>
-      <div className="sg-strip">
+      <Field.Root className="sg-strip">
         <div className="sg-head">
-          <label htmlFor="sg-text" className="sg-question">
-            {tr(question.label)}
-          </label>
+          <Field.Label className="sg-question">{tr(question.label)}</Field.Label>
           <TimerChip seconds={seconds} label={t`Tempo rimasto`} />
         </div>
-        <input
-          id="sg-text"
+        <Field.Control
           className="sg-line"
           value={text}
           maxLength={SEGRETI_TEXT_MAX}
@@ -163,16 +163,16 @@ function Sheet({ view, sendMove }: { view: SegretiView; sendMove: (move: unknown
           enterKeyHint="done"
           readOnly={folding}
           placeholder={tr(question.example)}
-          onChange={(e) => setText(e.target.value)}
+          onValueChange={setText}
         />
         <p className="hint sg-left">{t`Caratteri rimasti: ${left}`}</p>
-      </div>
+      </Field.Root>
       <div className="sg-actions">
-        <button className="btn primary" disabled={!ready || folding}>
+        <Button type="submit" className="btn primary" disabled={!ready || folding}>
           {t`Finisci il turno`} <CornerRightUp size={18} />
-        </button>
+        </Button>
       </div>
-    </form>
+    </Form>
   );
 }
 

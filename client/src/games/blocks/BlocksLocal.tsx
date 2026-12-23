@@ -21,12 +21,15 @@ import {
 } from '@veroplay/shared';
 import { ChevronDown, ChevronLeft, ChevronRight, ChevronsDown, Play, RotateCw, Trophy } from 'lucide-react';
 import { useCallback, useEffect, useRef, useState, type PointerEvent as ReactPointerEvent } from 'react';
+import { Choice } from '../../components/ui/Choice';
 import { playSound } from '../../audio';
 import { EndScreen } from '../../components/EndScreen';
+import { dialogOpen } from '../../components/dialogOpen';
 import { tr } from '../../i18n';
 import { reportSolo } from '../../net/solo';
 import { SaveScope, useSaved } from '../saveLocal';
 import { BlocksBoard, BlocksPieceView } from './BlocksBoard';
+import { Button } from '../../components/ui/Button';
 import './blocks.css';
 
 type Controls = 'swipe' | 'buttons';
@@ -65,9 +68,6 @@ const KEYS: Record<string, Action> = {
 };
 
 type Action = 'left' | 'right' | 'down' | 'rotate' | 'rotateBack' | 'drop';
-
-/** A modal (e.g. the rules) is open over the game. */
-const dialogOpen = () => document.querySelector('dialog[open]') !== null;
 
 const readControls = (): Controls => (localStorage.getItem(CONTROLS_KEY) === 'buttons' ? 'buttons' : 'swipe');
 
@@ -114,18 +114,12 @@ export function BlocksLocal() {
         <div className="card stack center blocks-setup">
           <h2>{t`Partita in solitaria`}</h2>
           <p className="hint">{t`Difficoltà`}</p>
-          <div className="segmented" role="group" aria-label={t`Difficoltà`}>
-            {BLOCKS_LEVELS.map((l) => (
-              <button
-                key={l}
-                className={l === level ? 'active' : ''}
-                aria-pressed={l === level}
-                onClick={() => setLevel(l)}
-              >
-                {tr(LEVEL_NAMES[l])}
-              </button>
-            ))}
-          </div>
+          <Choice
+            label={t`Difficoltà`}
+            options={BLOCKS_LEVELS.map((l) => ({ value: l, label: tr(LEVEL_NAMES[l]) }))}
+            value={level}
+            onChange={setLevel}
+          />
           <p className="hint">{t`Si parte dal livello ${BLOCKS_START_LEVEL[level]}: i pezzi scendono più veloci a ogni livello.`}</p>
           {best[level] > 0 && (
             <p className="hint with-icon">
@@ -134,9 +128,9 @@ export function BlocksLocal() {
           )}
           <p className="hint">{t`Comandi`}</p>
           <ControlsSwitch value={controls} onChange={changeControls} />
-          <button className="btn primary" onClick={() => setPlaying(true)}>
+          <Button className="btn primary" onClick={() => setPlaying(true)}>
             {t`Inizia`}
-          </button>
+          </Button>
         </div>
       </div>
     );
@@ -157,13 +151,12 @@ export function BlocksLocal() {
 function ControlsSwitch({ value, onChange }: { value: Controls; onChange: (c: Controls) => void }) {
   const names: Record<Controls, string> = { swipe: t`Swipe`, buttons: t`Tasti` };
   return (
-    <div className="segmented" role="group" aria-label={t`Comandi`}>
-      {(['swipe', 'buttons'] as const).map((c) => (
-        <button key={c} className={c === value ? 'active' : ''} aria-pressed={c === value} onClick={() => onChange(c)}>
-          {names[c]}
-        </button>
-      ))}
-    </div>
+    <Choice
+      label={t`Comandi`}
+      options={(['swipe', 'buttons'] as const).map((c) => ({ value: c, label: names[c] }))}
+      value={value}
+      onChange={onChange}
+    />
   );
 }
 
@@ -468,12 +461,12 @@ function BlocksGame({ level, record, controls, onFinish, onChange }: GameProps) 
               <div className="blocks-pause">
                 <div className="card stack center">
                   <h3>{t`In pausa`}</h3>
-                  <button className="btn primary with-icon" onClick={resume}>
+                  <Button className="btn primary with-icon" onClick={resume}>
                     <Play size={18} aria-hidden /> {t`Riprendi`}
-                  </button>
-                  <button className="btn" onClick={giveUp}>
+                  </Button>
+                  <Button className="btn" onClick={giveUp}>
                     {t`Nuova partita`}
-                  </button>
+                  </Button>
                 </div>
               </div>
             )}
@@ -516,9 +509,9 @@ function BlocksGame({ level, record, controls, onFinish, onChange }: GameProps) 
           detail={`${plural(state.score, { one: '# punto', other: '# punti' })} · ${plural(state.lines, { one: '# riga', other: '# righe' })}`}
           onRematch={restart}
         >
-          <button className="btn" onClick={onChange}>
+          <Button className="btn" onClick={onChange}>
             {t`Cambia difficoltà`}
-          </button>
+          </Button>
         </EndScreen>
       )}
     </div>
@@ -611,7 +604,7 @@ function PadButton({
   useEffect(() => stop, []);
   const Icon = PAD_ICONS[action];
   return (
-    <button
+    <Button
       className={className || `blocks-key blocks-key-${action}`}
       aria-label={label}
       title={label}
@@ -635,6 +628,6 @@ function PadButton({
       onClick={(e) => e.detail === 0 && onAct(action)}
     >
       <Icon size={className ? 18 : 22} />
-    </button>
+    </Button>
   );
 }

@@ -10,6 +10,7 @@ import { useMarathon } from '../../marathon/context';
 import { SetupButton } from '../../marathon/SetupButton';
 import { COLOR_NAMES } from '../ludo/geometry';
 import { OcaTable } from './OcaTable';
+import { Button } from '../../components/ui/Button';
 
 export function OcaLocal({ mode }: { mode: LocalMode }) {
   const vsCpu = mode === 'cpu';
@@ -24,9 +25,9 @@ export function OcaLocal({ mode }: { mode: LocalMode }) {
           <h2>{t`Quanti giocatori?`}</h2>
           <div className="row">
             {[2, 3, 4].map((n) => (
-              <button key={n} className="btn" style={{ minWidth: 64 }} onClick={() => setCount(n)}>
+              <Button key={n} className="btn" style={{ minWidth: 64 }} onClick={() => setCount(n)}>
                 {n}
-              </button>
+              </Button>
             ))}
           </div>
           <p className="hint">{t`Lancia i due dadi e arriva per primo alla casella 63, con il numero esatto.`}</p>

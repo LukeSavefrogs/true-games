@@ -22,6 +22,7 @@ import { GameOptionsForm } from '../../components/GameOptionsForm';
 import { matchKey, useHandSummary } from '../../components/cards/match';
 import { RubamazzoMatchDialog, RubamazzoTable } from './RubamazzoTable';
 import { FLIGHT, RUBAMAZZO } from '../../components/cards/timing';
+import { Button } from '../../components/ui/Button';
 
 export function RubamazzoLocal({ mode }: { mode: LocalMode }) {
   const vsCpu = mode === 'cpu';
@@ -38,9 +39,9 @@ export function RubamazzoLocal({ mode }: { mode: LocalMode }) {
           <h2>{vsCpu ? t`Quanti avversari?` : t`Quanti giocatori?`}</h2>
           <div className="row">
             {options.map((n) => (
-              <button key={n} className="btn" style={{ minWidth: 64 }} onClick={() => setCount(n)}>
+              <Button key={n} className="btn" style={{ minWidth: 64 }} onClick={() => setCount(n)}>
                 {n}
-              </button>
+              </Button>
             ))}
           </div>
           <p className="hint">
@@ -122,11 +123,11 @@ function RubamazzoLocalGame({ ids, rules, vsCpu, onChange }: GameProps) {
 
   const hidden = !vsCpu && current !== null && revealed !== current;
   const cover = hidden ? (
-    <button className="rm-pass" onClick={() => setRevealed(current)}>
+    <Button className="rm-pass" onClick={() => setRevealed(current)}>
       <Hand size={28} />
       <b>{t`Passa il dispositivo a ${ph({ name: name(current) })}`}</b>
       <span className="hint">{t`Tocca qui per vedere le carte`}</span>
-    </button>
+    </Button>
   ) : undefined;
 
   const done = current === null;

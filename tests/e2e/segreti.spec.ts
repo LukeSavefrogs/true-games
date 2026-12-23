@@ -32,7 +32,7 @@ async function startGame(browser: Browser, prepare?: (anna: Page) => Promise<voi
   await bruno.getByLabel('Il tuo nome').fill('Bruno');
   await bruno.getByPlaceholder('CODICE').fill(code);
   await bruno.getByRole('button', { name: 'Entra', exact: true }).click();
-  await expect(anna.getByRole('combobox', { name: /^Round/ })).toHaveValue('1');
+  await expect(anna.getByRole('combobox', { name: /^Round/ })).toHaveText('1 round');
   await anna.getByRole('button', { name: 'Inizia la partita' }).click();
   return { anna, bruno };
 }
@@ -90,7 +90,7 @@ test('online room: two players fold the sheets and read the stories', async ({ b
   await bruno.getByRole('button', { name: 'Riduci per vedere il tavolo' }).click();
   await expect(bruno.getByRole('heading', { name: 'Tutte le storie' })).toBeVisible();
   // The names stay as the host left them.
-  await bruno.getByRole('button', { name: 'Storia 1' }).click();
+  await bruno.getByRole('tab', { name: 'Storia 1' }).click();
   await expect(bruno.getByText(`${first} 6`)).toBeVisible();
   await expect(bruno.locator('.sg-by')).toHaveCount(0);
   await expect(anna.getByRole('button', { name: 'Nuova partita' })).toBeVisible();
