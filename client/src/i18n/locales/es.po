@@ -771,6 +771,7 @@ msgstr "Acuarela"
 #: ../shared/src/games/chess.ts
 #: ../shared/src/games/dama.ts
 #: ../shared/src/games/domino.ts
+#: ../shared/src/games/drawpass.ts
 #: ../shared/src/games/farkle.ts
 #: ../shared/src/games/fivedice.ts
 #: ../shared/src/games/forza4.ts
@@ -797,6 +798,7 @@ msgstr "La partida ha terminado"
 #: ../shared/src/games/battleship.ts
 #: ../shared/src/games/chess.ts
 #: ../shared/src/games/dama.ts
+#: ../shared/src/games/drawpass.ts
 #: ../shared/src/games/hangman.ts
 #: ../shared/src/games/mole.ts
 #: ../shared/src/games/rps.ts
@@ -815,6 +817,7 @@ msgstr "No estás en esta partida"
 #: ../shared/src/games/chess.ts
 #: ../shared/src/games/dama.ts
 #: ../shared/src/games/domino.ts
+#: ../shared/src/games/drawpass.ts
 #: ../shared/src/games/farkle.ts
 #: ../shared/src/games/fivedice.ts
 #: ../shared/src/games/forza4.ts
@@ -1818,6 +1821,94 @@ msgid "Scegli dove attaccare la tessera"
 msgstr "Elige dónde colocar la ficha"
 
 #. js-lingui-explicit-id
+#: ../shared/src/games/drawpass.ts
+msgid "Frasi da disegnare"
+msgstr "Frases para dibujar"
+
+#. js-lingui-explicit-id
+#: ../shared/src/games/drawpass.ts
+msgid "Scritte dai giocatori"
+msgstr "Escritas por los jugadores"
+
+#. js-lingui-explicit-id
+#: ../shared/src/games/drawpass.ts
+msgid "Generate dal gioco"
+msgstr "Generadas por el juego"
+
+#. js-lingui-explicit-id
+#: ../shared/src/games/drawpass.ts
+msgid "Lingua delle frasi"
+msgstr "Idioma de las frases"
+
+#. js-lingui-explicit-id
+#: ../shared/src/games/drawpass.ts
+#: ../shared/src/games/hangman.ts
+#: ../shared/src/games/segreti.ts
+msgid "Italiano"
+msgstr "Italiano"
+
+#. js-lingui-explicit-id
+#: ../shared/src/games/drawpass.ts
+#: ../shared/src/games/hangman.ts
+#: ../shared/src/games/segreti.ts
+msgid "Inglese"
+msgstr "Inglés"
+
+#. js-lingui-explicit-id
+#: ../shared/src/games/drawpass.ts
+#: ../shared/src/games/hangman.ts
+#: ../shared/src/games/segreti.ts
+msgid "Spagnolo"
+msgstr "Español"
+
+#. js-lingui-explicit-id
+#: ../shared/src/games/drawpass.ts
+msgid "Numero di turni"
+msgstr "Número de turnos"
+
+#. js-lingui-explicit-id
+#: ../shared/src/games/drawpass.ts
+msgid "A turno disegnate e indovinate, ogni volta con una frase nuova del gioco."
+msgstr "Dibujáis y adivináis por turnos, cada vez con una frase nueva del juego."
+
+#. js-lingui-explicit-id
+#: ../shared/src/games/drawpass.ts
+msgid "4 turni"
+msgstr "4 turnos"
+
+#. js-lingui-explicit-id
+#: ../shared/src/games/drawpass.ts
+msgid "6 turni"
+msgstr "6 turnos"
+
+#. js-lingui-explicit-id
+#: ../shared/src/games/drawpass.ts
+msgid "Solo l'host può sfogliare gli album"
+msgstr "Solo el anfitrión puede pasar las páginas de los álbumes"
+
+#. js-lingui-explicit-id
+#: ../shared/src/games/drawpass.ts
+msgid "Il tempo per questo turno è finito"
+msgstr "El tiempo de este turno ha terminado"
+
+#. js-lingui-explicit-id
+#: ../shared/src/games/drawpass.ts
+#: ../shared/src/games/segreti.ts
+msgid "Hai già inviato"
+msgstr "Ya lo has enviado"
+
+#. js-lingui-explicit-id
+#: ../shared/src/games/drawpass.ts
+#: ../shared/src/games/segreti.ts
+msgid "Scrivi qualcosa prima di inviare"
+msgstr "Escribe algo antes de enviar"
+
+#. js-lingui-explicit-id
+#: ../shared/src/games/drawpass.ts
+msgid "Disegno non valido"
+msgstr "Dibujo no válido"
+
+#. js-lingui-explicit-id
 #: ../shared/src/games/farkle.ts
 #: ../shared/src/games/forza4.ts
 #: ../shared/src/games/hangman.ts
@@ -2058,24 +2149,6 @@ msgstr "Películas y series"
 #: ../shared/src/games/hangman.ts
 msgid "Lingua delle parole"
 msgstr "Idioma de las palabras"
-
-#. js-lingui-explicit-id
-#: ../shared/src/games/hangman.ts
-#: ../shared/src/games/segreti.ts
-msgid "Italiano"
-msgstr "Italiano"
-
-#. js-lingui-explicit-id
-#: ../shared/src/games/hangman.ts
-#: ../shared/src/games/segreti.ts
-msgid "Inglese"
-msgstr "Inglés"
-
-#. js-lingui-explicit-id
-#: ../shared/src/games/hangman.ts
-#: ../shared/src/games/segreti.ts
-msgid "Spagnolo"
-msgstr "Español"
 
 #. js-lingui-explicit-id
 #: ../shared/src/games/hangman.ts
@@ -2806,16 +2879,6 @@ msgstr "Solo el anfitrión puede abrir las hojas"
 #: ../shared/src/games/segreti.ts
 msgid "Il tempo per questa domanda è finito"
 msgstr "Se acabó el tiempo para esta pregunta"
-
-#. js-lingui-explicit-id
-#: ../shared/src/games/segreti.ts
-msgid "Hai già inviato"
-msgstr "Ya lo has enviado"
-
-#. js-lingui-explicit-id
-#: ../shared/src/games/segreti.ts
-msgid "Scrivi qualcosa prima di inviare"
-msgstr "Escribe algo antes de enviar"
 
 #. js-lingui-explicit-id
 #: ../shared/src/games/solitaire.ts
@@ -5406,11 +5469,13 @@ msgid "Aereo"
 msgstr "Avión"
 
 #: src/games/boardrent/BoardRentBoard.tsx
+#: src/games/drawpass/DrawPassTools.tsx
 #: src/games/ludo/geometry.ts
 msgid "Rosso"
 msgstr "Rojo"
 
 #: src/games/boardrent/BoardRentBoard.tsx
+#: src/games/drawpass/DrawPassTools.tsx
 #: src/games/ludo/geometry.ts
 msgid "Verde"
 msgstr "Verde"
@@ -5421,6 +5486,26 @@ msgid "Blu"
 msgstr "Azul"
 
 #: src/games/boardrent/BoardRentBoard.tsx
+#: src/games/drawpass/DrawPassTools.tsx
+msgid "Marrone"
+msgstr "Marrón"
+
+#: src/games/boardrent/BoardRentBoard.tsx
+#: src/games/drawpass/DrawPassTools.tsx
+msgid "Arancione"
+msgstr "Naranja"
+
+#: src/games/boardrent/BoardRentBoard.tsx
+#: src/games/drawpass/DrawPassTools.tsx
+msgid "Turchese"
+msgstr "Turquesa"
+
+#: src/games/boardrent/BoardRentBoard.tsx
+#: src/games/drawpass/DrawPassTools.tsx
+msgid "Viola"
+msgstr "Morado"
+
+#: src/games/boardrent/BoardRentBoard.tsx
 msgid "Fucsia"
 msgstr "Fucsia"
 
@@ -5429,24 +5514,8 @@ msgid "Ocra"
 msgstr "Ocre"
 
 #: src/games/boardrent/BoardRentBoard.tsx
-msgid "Viola"
-msgstr "Morado"
-
-#: src/games/boardrent/BoardRentBoard.tsx
-msgid "Turchese"
-msgstr "Turquesa"
-
-#: src/games/boardrent/BoardRentBoard.tsx
-msgid "Arancione"
-msgstr "Naranja"
-
-#: src/games/boardrent/BoardRentBoard.tsx
 msgid "Ardesia"
 msgstr "Pizarra"
-
-#: src/games/boardrent/BoardRentBoard.tsx
-msgid "Marrone"
-msgstr "Marrón"
 
 #: src/games/boardrent/BoardRentBoard.tsx
 msgid "proprietario: {name}"
@@ -5922,6 +5991,8 @@ msgid "Lancia i dadi"
 msgstr "Tirar los dados"
 
 #: src/games/boardrent/BoardRentTable.tsx
+#: src/games/drawpass/DrawPassOnline.tsx
+#: src/games/drawpass/DrawPassTurn.tsx
 #: src/games/segreti/SegretiOnline.tsx
 #: src/games/solitaire/SolitaireTable.tsx
 msgid "Tempo rimasto"
@@ -7693,6 +7764,272 @@ msgstr "{n} puntos"
 msgid "Chi vince la mano prende i pallini rimasti agli avversari."
 msgstr "Quien gana la mano se lleva los puntos que les quedan a los rivales."
 
+#: src/games/drawpass/DrawPassAlbums.tsx
+msgid "Frase da disegnare"
+msgstr "Frase para dibujar"
+
+#: src/games/drawpass/DrawPassAlbums.tsx
+msgid "{author} ha scritto"
+msgstr "{author} escribió"
+
+#: src/games/drawpass/DrawPassAlbums.tsx
+msgid "{author} ha capito"
+msgstr "{author} entendió"
+
+#: src/games/drawpass/DrawPassAlbums.tsx
+msgid "{author} ha disegnato"
+msgstr "{author} dibujó"
+
+#: src/games/drawpass/DrawPassAlbums.tsx
+msgid "Tempo scaduto: qui non c'è niente."
+msgstr "Se acabó el tiempo: aquí no hay nada."
+
+#: src/games/drawpass/DrawPassAlbums.tsx
+msgid "Disegno di {author}"
+msgstr "Dibujo de {author}"
+
+#: src/games/drawpass/DrawPassAlbums.tsx
+msgid "L'album di {owner}"
+msgstr "El álbum de {owner}"
+
+#: src/games/drawpass/DrawPassAlbums.tsx
+#: src/games/segreti/SegretiStories.tsx
+msgid "Precedente"
+msgstr "Anterior"
+
+#: src/games/drawpass/DrawPassAlbums.tsx
+#: src/games/segreti/SegretiStories.tsx
+msgid "Fine"
+msgstr "Fin"
+
+#: src/games/drawpass/DrawPassAlbums.tsx
+msgid "Successivo"
+msgstr "Siguiente"
+
+#: src/games/drawpass/DrawPassAlbums.tsx
+msgid "{host} sfoglia gli album per tutti."
+msgstr "{host} pasa las páginas para todos."
+
+#: src/games/drawpass/DrawPassAlbums.tsx
+msgid "Tutti gli album"
+msgstr "Todos los álbumes"
+
+#: src/games/drawpass/DrawPassOnline.tsx
+msgid "Turno {turn} di {turns}"
+msgstr "Turno {turn} de {turns}"
+
+#: src/games/drawpass/DrawPassOnline.tsx
+#: src/games/segreti/SegretiOnline.tsx
+msgid "Pronti: {ready}/{total}"
+msgstr "Listos: {ready}/{total}"
+
+#: src/games/drawpass/DrawPassOnline.tsx
+#: src/games/segreti/SegretiOnline.tsx
+msgid "Pronto"
+msgstr "Listo"
+
+#: src/games/drawpass/DrawPassOnline.tsx
+msgid "Inviato! Aspettiamo gli altri…"
+msgstr "¡Enviado! Esperando a los demás…"
+
+#: src/games/drawpass/DrawPassOnline.tsx
+msgid "Tutti scrivono una frase…"
+msgstr "Todos escriben una frase…"
+
+#: src/games/drawpass/DrawPassOnline.tsx
+msgid "Tutti indovinano…"
+msgstr "Todos adivinan…"
+
+#: src/games/drawpass/DrawPassOnline.tsx
+msgid "Tutti disegnano…"
+msgstr "Todos dibujan…"
+
+#: src/games/drawpass/DrawPassRules.tsx
+msgid "Passarsi frasi e disegni come nel telefono senza fili, e ridere di come si trasformano."
+msgstr "Pasarse frases y dibujos como en el teléfono descompuesto y reírse de cómo se transforman."
+
+#: src/games/drawpass/DrawPassRules.tsx
+msgid "Ogni giocatore ha un album. Si gioca tutti insieme, e a ogni turno gli album passano al giocatore dopo."
+msgstr "Cada jugador tiene un álbum. Todos juegan a la vez y en cada turno los álbumes pasan al siguiente jugador."
+
+#: src/games/drawpass/DrawPassRules.tsx
+msgid "<0>Scrivi</0> una frase: hai {writeSeconds} secondi."
+msgstr "<0>Escribe</0> una frase: tienes {writeSeconds} segundos."
+
+#: src/games/drawpass/DrawPassRules.tsx
+msgid "<0>Disegna</0> la frase che ricevi: hai {drawMinutes} minuti."
+msgstr "<0>Dibuja</0> la frase que recibes: tienes {drawMinutes} minutos."
+
+#: src/games/drawpass/DrawPassRules.tsx
+msgid "<0>Indovina</0> il disegno che ricevi: hai {guessSeconds} secondi. Poi si torna a disegnare."
+msgstr "<0>Adivina</0> el dibujo que recibes: tienes {guessSeconds} segundos. Luego se vuelve a dibujar."
+
+#: src/games/drawpass/DrawPassRules.tsx
+msgid "Vedi solo il passaggio prima del tuo: la frase o il disegno."
+msgstr "Solo ves el paso anterior al tuyo: la frase o el dibujo."
+
+#: src/games/drawpass/DrawPassRules.tsx
+msgid "Una casa al sole"
+msgstr "Una casa al sol"
+
+#: src/games/drawpass/DrawPassRules.tsx
+msgid "Vacanze in campagna"
+msgstr "Vacaciones en el campo"
+
+#: src/games/drawpass/DrawPassRules.tsx
+msgid "Appena tutti hanno inviato, si passa al turno dopo. Se il tempo finisce, si invia da solo quello che hai fatto."
+msgstr "En cuanto todos han enviado, empieza el turno siguiente. Si se acaba el tiempo, lo que has hecho se envía solo."
+
+#: src/games/drawpass/DrawPassRules.tsx
+msgid "Da 3 a 10 giocatori si fanno tanti turni quanti sono i giocatori. L'host sceglie se scrivete voi le frasi o se le genera il gioco: in quel caso si parte subito dal disegno."
+msgstr "Con 3 a 10 jugadores hay tantos turnos como jugadores. El anfitrión elige si las frases las escribís vosotros o las genera el juego: en ese caso se empieza directamente dibujando."
+
+#: src/games/drawpass/DrawPassRules.tsx
+msgid "In 2 giocatori le frasi le genera sempre il gioco, e le vede solo chi disegna. A turno disegnate e indovinate, ogni volta con una frase nuova, per 4 o 6 turni a scelta dell'host."
+msgstr "Con 2 jugadores las frases las genera siempre el juego, y solo las ve quien dibuja. Dibujáis y adivináis por turnos, cada vez con una frase nueva, durante 4 o 6 turnos a elección del anfitrión."
+
+#: src/games/drawpass/DrawPassRules.tsx
+msgid "Non vince nessuno: alla fine l'host sfoglia gli album per tutti, un passaggio alla volta. Online tutti ricevono gli stessi punti, come in un pareggio."
+msgstr "No gana nadie: al final el anfitrión pasa las páginas de los álbumes para todos, paso a paso. Online todos reciben los mismos puntos, como en un empate."
+
+#: src/games/drawpass/DrawPassTools.tsx
+msgid "Bianco"
+msgstr "Blanco"
+
+#: src/games/drawpass/DrawPassTools.tsx
+msgid "Inchiostro"
+msgstr "Tinta"
+
+#: src/games/drawpass/DrawPassTools.tsx
+msgid "Grigio"
+msgstr "Gris"
+
+#: src/games/drawpass/DrawPassTools.tsx
+#: src/games/ludo/geometry.ts
+msgid "Giallo"
+msgstr "Amarillo"
+
+#: src/games/drawpass/DrawPassTools.tsx
+msgid "Beige"
+msgstr "Beige"
+
+#: src/games/drawpass/DrawPassTools.tsx
+msgid "Azzurro"
+msgstr "Azul claro"
+
+#: src/games/drawpass/DrawPassTools.tsx
+msgid "Rosa"
+msgstr "Rosa"
+
+#: src/games/drawpass/DrawPassTools.tsx
+msgid "Tratto sottile"
+msgstr "Trazo fino"
+
+#: src/games/drawpass/DrawPassTools.tsx
+msgid "Tratto medio"
+msgstr "Trazo medio"
+
+#: src/games/drawpass/DrawPassTools.tsx
+msgid "Tratto spesso"
+msgstr "Trazo grueso"
+
+#: src/games/drawpass/DrawPassTools.tsx
+msgid "Colore: {color}"
+msgstr "Color: {color}"
+
+#: src/games/drawpass/DrawPassTools.tsx
+msgid "Colori"
+msgstr "Colores"
+
+#: src/games/drawpass/DrawPassTools.tsx
+msgid "Pennarello: {width}"
+msgstr "Rotulador: {width}"
+
+#: src/games/drawpass/DrawPassTools.tsx
+msgid "Spessore del tratto"
+msgstr "Grosor del trazo"
+
+#: src/games/drawpass/DrawPassTools.tsx
+msgid "Gomma"
+msgstr "Goma"
+
+#: src/games/drawpass/DrawPassTools.tsx
+msgid "Annulla l'ultima modifica"
+msgstr "Deshacer el último cambio"
+
+#: src/games/drawpass/DrawPassTools.tsx
+msgid "Altri strumenti"
+msgstr "Más herramientas"
+
+#: src/games/drawpass/DrawPassTools.tsx
+msgid "Ripeti la modifica annullata"
+msgstr "Rehacer el cambio deshecho"
+
+#: src/games/drawpass/DrawPassTools.tsx
+msgid "Pulisci il foglio"
+msgstr "Limpiar la hoja"
+
+#: src/games/drawpass/DrawPassTurn.tsx
+msgid "Scrivi una frase da far disegnare"
+msgstr "Escribe una frase para que la dibujen"
+
+#: src/games/drawpass/DrawPassTurn.tsx
+msgid "Che cosa rappresenta?"
+msgstr "¿Qué representa?"
+
+#: src/games/drawpass/DrawPassTurn.tsx
+msgid "Chi doveva disegnare non ha fatto in tempo: scrivi una frase a piacere."
+msgstr "A quien le tocaba dibujar no le dio tiempo: escribe la frase que quieras."
+
+#: src/games/drawpass/DrawPassTurn.tsx
+msgid "Disegno da indovinare"
+msgstr "Dibujo por adivinar"
+
+#: src/games/drawpass/DrawPassTurn.tsx
+msgid "La tua frase"
+msgstr "Tu frase"
+
+#: src/games/drawpass/DrawPassTurn.tsx
+msgid "La tua risposta"
+msgstr "Tu respuesta"
+
+#: src/games/drawpass/DrawPassTurn.tsx
+msgid "Es. un gatto che guida l'autobus"
+msgstr "Ej. un gato que conduce un autobús"
+
+#: src/games/drawpass/DrawPassTurn.tsx
+msgid "Scrivi cosa vedi"
+msgstr "Escribe lo que ves"
+
+#: src/games/drawpass/DrawPassTurn.tsx
+#: src/games/segreti/SegretiOnline.tsx
+msgid "Caratteri rimasti: {left}"
+msgstr "Caracteres restantes: {left}"
+
+#: src/games/drawpass/DrawPassTurn.tsx
+msgid "Invia"
+msgstr "Enviar"
+
+#: src/games/drawpass/DrawPassTurn.tsx
+msgid "Disegna quello che vuoi"
+msgstr "Dibuja lo que quieras"
+
+#: src/games/drawpass/DrawPassTurn.tsx
+msgid "Disegna"
+msgstr "Dibuja esto"
+
+#: src/games/drawpass/DrawPassTurn.tsx
+msgid "Il tempo sta per finire!"
+msgstr "¡Se acaba el tiempo!"
+
+#: src/games/drawpass/DrawPassTurn.tsx
+msgid "Chi doveva scrivere non ha fatto in tempo: disegna quello che vuoi."
+msgstr "A quien le tocaba escribir no le dio tiempo: dibuja lo que quieras."
+
+#: src/games/drawpass/DrawPassTurn.tsx
+msgid "Foglio da disegno"
+msgstr "Hoja de dibujo"
+
 #: src/games/farkle/FarkleCombos.tsx
 msgid "Singolo 1"
 msgstr "Un 1"
@@ -9403,16 +9740,24 @@ msgid "Attacca le tessere con lo stesso numero e resta senza per primo."
 msgstr "Coloca fichas con el mismo número y quédate sin ellas el primero."
 
 #: src/games/index.ts
+msgid "DrawPass"
+msgstr "DrawPass"
+
+#: src/games/index.ts
+msgid "Scrivi, disegna, indovina: il telefono senza fili a colpi di pennello."
+msgstr "Escribe, dibuja, adivina: el teléfono descompuesto a pinceladas."
+
+#: src/games/index.ts
+msgid "2–10 giocatori"
+msgstr "2–10 jugadores"
+
+#: src/games/index.ts
 msgid "Segreti di carta"
 msgstr "Secretos de papel"
 
 #: src/games/index.ts
 msgid "Rispondi, piega il foglio e passalo: alla fine leggete storie assurde."
 msgstr "Responde, dobla la hoja y pásala: al final leéis historias absurdas."
-
-#: src/games/index.ts
-msgid "2–10 giocatori"
-msgstr "2–10 jugadores"
 
 #: src/games/kaboo/KabooCard.tsx
 #: src/games/solitaire/SolitaireCard.tsx
@@ -9884,10 +10229,6 @@ msgstr "Fichas en casa"
 #: src/games/ludo/LudoTable.tsx
 msgid "Tocca il dado per lanciarlo"
 msgstr "Toca el dado para tirarlo"
-
-#: src/games/ludo/geometry.ts
-msgid "Giallo"
-msgstr "Amarillo"
 
 #: src/games/memory/MemoryBoard.tsx
 msgid "Carta {n}: presa da {name}"
@@ -11225,18 +11566,6 @@ msgid "Domanda {step} di {steps}"
 msgstr "Pregunta {step} de {steps}"
 
 #: src/games/segreti/SegretiOnline.tsx
-msgid "Pronti: {ready}/{total}"
-msgstr "Listos: {ready}/{total}"
-
-#: src/games/segreti/SegretiOnline.tsx
-msgid "Pronto"
-msgstr "Listo"
-
-#: src/games/segreti/SegretiOnline.tsx
-msgid "Caratteri rimasti: {left}"
-msgstr "Caracteres restantes: {left}"
-
-#: src/games/segreti/SegretiOnline.tsx
 msgid "Finisci il turno"
 msgstr "Termina el turno"
 
@@ -11313,16 +11642,8 @@ msgid "Mostra i nomi"
 msgstr "Mostrar los nombres"
 
 #: src/games/segreti/SegretiStories.tsx
-msgid "Precedente"
-msgstr "Anterior"
-
-#: src/games/segreti/SegretiStories.tsx
 msgid "Prossima storia"
 msgstr "Siguiente historia"
-
-#: src/games/segreti/SegretiStories.tsx
-msgid "Fine"
-msgstr "Fin"
 
 #: src/games/segreti/SegretiStories.tsx
 msgid "Prossimo round"

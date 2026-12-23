@@ -996,6 +996,28 @@ describe('restart', () => {
   });
 });
 
+describe('drawpass', () => {
+  it('gives the reveal to the host of the room, also after a rematch, and the same points to everyone', () => {
+    const { lobby } = setup();
+    const room = created(lobby, 'drawpass');
+    for (const p of ['b', 'c']) join(lobby, room, p);
+    for (let round = 0; round < 2; round++) {
+      lobby.start('host');
+      for (let turn = 0; turn < 3; turn++)
+        for (const p of ['host', 'b', 'c'])
+          expect(
+            lobby.move(p, turn === 1 ? { turn, strokes: [{ c: 1, w: 0, p: [1, 1] }] } : { turn, text: p }),
+          ).toBeNull();
+      expect(lobby.move('b', { nav: 'next' })).toMatch(/host/);
+      for (let i = 0; i < 9; i++) expect(lobby.move('host', { nav: 'next' })).toBeNull();
+      expect(room.status).toBe('finished');
+      expect(room.result).toEqual({ winners: [] });
+      expect(new Set(Object.values(room.awarded!)).size).toBe(1);
+      for (const p of ['host', 'b', 'c']) lobby.rematch(p, true);
+    }
+  });
+});
+
 describe('game states', () => {
   // Saved as JSON across a restart: no Map, Set, Date or class instances.
   it.each(Object.keys(games))('%s survives a JSON round trip', (gameId) => {

@@ -1635,6 +1635,17 @@ h2,
     animation: none;
   }
 }
+/* In line with the players above. */
+.room-spectators {
+  display: flex;
+  margin-bottom: 0.8rem;
+}
+@media (min-width: 900px) {
+  .room-spectators {
+    max-width: 640px;
+    margin-inline: auto;
+  }
+}
 /* Room to scroll the board out from under the chat button. */
 main:has(.reactions):not(:has(.game-bar)) {
   padding-bottom: 5rem;

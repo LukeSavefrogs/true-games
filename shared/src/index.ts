@@ -21,6 +21,7 @@ export * from './games/scartino';
 export * from './games/hangman';
 export * from './games/kaboo';
 export * from './games/domino';
+export * from './games/drawpass';
 export * from './games/segreti';
 export * from './games/burraco';
 export * from './games/forza4';
