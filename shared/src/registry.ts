@@ -129,7 +129,7 @@ export const ADDED_AT: Record<GameId | SoloGameId, string> = {
   blocks: '2026-12-18T13:36:55+01:00',
   habanero: '2026-12-18T13:59:50+01:00',
   blockpuzzle: '2026-12-18T16:50:25+01:00',
-  drawpass: '2026-12-19T12:00:00+01:00',
+  drawpass: '2026-12-23T15:10:33+01:00',
   boardrent: '2026-12-19T15:04:20+01:00',
   segreti: '2026-12-21T11:51:47+01:00',
 };
