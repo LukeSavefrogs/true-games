@@ -3,6 +3,7 @@ import { levelFor, type Account, type MissionStatus, type MsgParams, type Player
 import { LogOut, MailCheck, MailWarning, Pencil, UserRound } from 'lucide-react';
 import { useCallback, useEffect, useRef, useState, type FormEvent } from 'react';
 import { useLocation, useNavigate } from 'react-router';
+import { SwitchTabs } from '../components/ui/SwitchTabs';
 import { Window } from '../components/Dialog';
 import { AudioSection } from '../components/AudioSettings';
 import { PushSection } from '../components/PushSettings';
@@ -42,21 +43,23 @@ export function AccountPage() {
       <p className="muted">
         {t`L'account è facoltativo: puoi giocare anche come ospite. Serve per ritrovare i tuoi punti su altri dispositivi.`}
       </p>
-      <div className="segmented">
-        <button className={tab !== 'register' ? 'active' : ''} onClick={() => setTab('login')}>
-          {t`Accedi`}
-        </button>
-        <button className={tab === 'register' ? 'active' : ''} onClick={() => setTab('register')}>
-          {t`Registrati`}
-        </button>
-      </div>
-      {tab === 'login' ? (
-        <LoginForm onForgot={() => setTab('forgot')} />
-      ) : tab === 'forgot' ? (
-        <ForgotForm onBack={() => setTab('login')} />
-      ) : (
-        <RegisterForm />
-      )}
+      <SwitchTabs
+        label={t`Account`}
+        tabs={[
+          { value: 'login', label: t`Accedi` },
+          { value: 'register', label: t`Registrati` },
+        ]}
+        value={tab === 'register' ? 'register' : 'login'}
+        onChange={setTab}
+      >
+        {tab === 'login' ? (
+          <LoginForm onForgot={() => setTab('forgot')} />
+        ) : tab === 'forgot' ? (
+          <ForgotForm onBack={() => setTab('login')} />
+        ) : (
+          <RegisterForm />
+        )}
+      </SwitchTabs>
       <LanguageSection />
       <AudioSection />
     </div>

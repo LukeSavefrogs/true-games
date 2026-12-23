@@ -4,6 +4,7 @@ import { TOURNAMENT_BONUS, TOURNAMENT_SIZES, type TournamentSize } from '@veropl
 import { ArrowLeft, Globe, Network } from 'lucide-react';
 import { useEffect, useState, type FormEvent } from 'react';
 import { Link, useNavigate } from 'react-router';
+import { Choice } from '../components/ui/Choice';
 import { useSuspendedConfirm } from '../components/SuspendedGuard';
 import { tError } from '../i18n';
 import { useAccount } from '../net/account';
@@ -66,18 +67,12 @@ export function TournamentPage() {
         <div className="tournament-side">
           <section className="card stack">
             <h2>{t`Quanti giocatori?`}</h2>
-            <div className="segmented" role="group" aria-label={t`Quanti giocatori?`}>
-              {TOURNAMENT_SIZES.map((n) => (
-                <button
-                  key={n}
-                  className={n === size ? 'active' : ''}
-                  aria-pressed={n === size}
-                  onClick={() => setSize(n)}
-                >
-                  {n}
-                </button>
-              ))}
-            </div>
+            <Choice
+              label={t`Quanti giocatori?`}
+              options={TOURNAMENT_SIZES.map((n) => ({ value: n, label: n }))}
+              value={size}
+              onChange={setSize}
+            />
             <ul className="marathon-rules">
               <li>{t`Il tabellone è a sorte: due giocatori saltano il primo turno.`}</li>
               <li>{t`In caso di pareggio si rigioca; dopo 3 pareggi decide la sorte.`}</li>

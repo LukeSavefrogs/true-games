@@ -3,6 +3,7 @@ import { defaultOptions, getGame, type GameId, type GameOptions, type UserCard }
 import { Send, Users } from 'lucide-react';
 import { useState } from 'react';
 import { useNavigate } from 'react-router';
+import { Choice } from './ui/Choice';
 import { onlineGameList } from '../games';
 import { getLang, tError, tr } from '../i18n';
 import { inviteFriend } from '../net/friends';
@@ -67,18 +68,20 @@ export function ChallengeDialog({ friend, you, onClose }: { friend: UserCard; yo
   return (
     <Dialog title={t`Sfida ${ph({ name: friend.name })}`} className="challenge-modal" onClose={onClose}>
       <p className="hint">{t`Scegli il gioco: creiamo la stanza e ${ph({ name: friend.name })} riceve l'invito.`}</p>
-      <div className="chips challenge-games">
-        {onlineGameList.map((g) => (
-          <button
-            key={g.id}
-            className={g.id === gameId ? 'active' : ''}
-            aria-pressed={g.id === gameId}
-            onClick={() => pick(g.id)}
-          >
-            <g.icon size={16} /> {tr(g.name)}
-          </button>
-        ))}
-      </div>
+      <Choice
+        className="chips challenge-games"
+        label={t`Gioco`}
+        options={onlineGameList.map((g) => ({
+          value: g.id,
+          label: (
+            <>
+              <g.icon size={16} /> {tr(g.name)}
+            </>
+          ),
+        }))}
+        value={gameId}
+        onChange={pick}
+      />
       <GameOptionsForm defs={game.options ?? []} values={options} onChange={setOptions} />
       {hasTeams(gameId, options) && (
         <label className="game-option">

@@ -2,6 +2,7 @@ import { ph, plural, t } from '@lingui/core/macro';
 import { AVATARS, type MissionCategory, type MissionStatus } from '@veroplay/shared';
 import { CalendarCheck, CircleCheck, Medal, Timer, User } from 'lucide-react';
 import { useEffect, useState } from 'react';
+import { SwitchTabs } from './ui/SwitchTabs';
 import { tr } from '../i18n';
 import { Avatar } from './Avatar';
 import { CollapsibleCard } from './CollapsibleCard';
@@ -73,32 +74,33 @@ export function Missions({ missions, onReload }: Props) {
   return (
     <CollapsibleCard id="missions" className="missions" title={t`Missioni`}>
       <p className="hint">{t`Completa le missioni giocando online o nei giochi in singolo: ogni missione dà punti extra per il livello, le più difficili anche un avatar.`}</p>
-      <div className="segmented" role="tablist">
-        {TABS.map(({ id, icon: Icon }) => (
-          <button
-            key={id}
-            role="tab"
-            aria-selected={tab === id}
-            className={tab === id ? 'active' : ''}
-            onClick={() => setTab(id)}
-          >
-            <Icon size={16} /> {TAB_NAMES[id]()} {missions && <small>{count(id)}</small>}
-          </button>
-        ))}
-      </div>
-      {tab === 'daily' && <p className="hint">{t`Nuove missioni tra ${ph({ time: formatMinutes(reset) })}`}</p>}
-      {tab === 'solo' && (
-        <p className="hint">{t`Traguardi permanenti dei giochi in singolo, separati da quelli online.`}</p>
-      )}
-      {!missions ? (
-        <p className="muted">{t`Caricamento…`}</p>
-      ) : (
-        <ul className="mission-list">
-          {shown.map((m) => (
-            <Mission key={m.id} mission={m} />
-          ))}
-        </ul>
-      )}
+      <SwitchTabs
+        label={t`Missioni`}
+        tabs={TABS.map(({ id, icon: Icon }) => ({
+          value: id,
+          label: (
+            <>
+              <Icon size={16} /> {TAB_NAMES[id]()} {missions && <small>{count(id)}</small>}
+            </>
+          ),
+        }))}
+        value={tab}
+        onChange={setTab}
+      >
+        {tab === 'daily' && <p className="hint">{t`Nuove missioni tra ${ph({ time: formatMinutes(reset) })}`}</p>}
+        {tab === 'solo' && (
+          <p className="hint">{t`Traguardi permanenti dei giochi in singolo, separati da quelli online.`}</p>
+        )}
+        {!missions ? (
+          <p className="muted">{t`Caricamento…`}</p>
+        ) : (
+          <ul className="mission-list">
+            {shown.map((m) => (
+              <Mission key={m.id} mission={m} />
+            ))}
+          </ul>
+        )}
+      </SwitchTabs>
     </CollapsibleCard>
   );
 }

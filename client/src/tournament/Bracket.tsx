@@ -3,6 +3,7 @@ import type { Bracket, PlayerId, TournamentMatch, TournamentView } from '@veropl
 import { Check, Eye, Trophy } from 'lucide-react';
 import { type CSSProperties, type ReactNode, useEffect, useLayoutEffect, useRef, useState } from 'react';
 import { Link } from 'react-router';
+import { Choice } from '../components/ui/Choice';
 import { Avatar } from '../components/Avatar';
 import './bracket.css';
 
@@ -313,20 +314,12 @@ function BracketPages(props: PartProps) {
 
   return (
     <div className="bracket-pages">
-      <div className="segmented">
-        {bracket.map((_, round) => (
-          <button
-            // Rounds never change place.
-            key={round}
-            type="button"
-            className={round === shown ? 'active' : ''}
-            aria-pressed={round === shown}
-            onClick={() => show(round)}
-          >
-            {shortRoundName(round, bracket.length)}
-          </button>
-        ))}
-      </div>
+      <Choice
+        label={t`Turno`}
+        options={bracket.map((_, round) => ({ value: round, label: shortRoundName(round, bracket.length) }))}
+        value={shown}
+        onChange={show}
+      />
       <div
         className="bracket-scroller"
         ref={pages}

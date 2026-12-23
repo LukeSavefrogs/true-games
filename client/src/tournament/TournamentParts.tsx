@@ -2,6 +2,7 @@ import { t } from '@lingui/core/macro';
 import { tournamentGames } from '@veroplay/shared';
 import { Check } from 'lucide-react';
 import { useMemo } from 'react';
+import { Choice } from '../components/ui/Choice';
 import { onlineGameList } from '../games';
 import { tr } from '../i18n';
 import '../marathon/marathon.css';
@@ -28,24 +29,26 @@ export function GamePicker({ selected, onPick }: { selected: string | null; onPi
     return onlineGameList.filter((g) => allowed.has(g.id));
   }, []);
   return (
-    <div className="marathon-pick-grid">
-      {games.map((g) => (
-        <button
-          key={g.id}
-          type="button"
-          className={g.id === selected ? 'marathon-pick picked' : 'marathon-pick'}
-          aria-pressed={g.id === selected}
-          onClick={() => onPick(g.id)}
-        >
-          <img src={g.art} alt="" loading="lazy" />
-          <span>{tr(g.name)}</span>
-          {g.id === selected && (
-            <span className="marathon-badge">
-              <Check size={16} />
-            </span>
-          )}
-        </button>
-      ))}
-    </div>
+    <Choice
+      className="marathon-pick-grid"
+      label={t`Gioco`}
+      options={games.map((g) => ({
+        value: g.id as string,
+        className: g.id === selected ? 'marathon-pick picked' : 'marathon-pick',
+        label: (
+          <>
+            <img src={g.art} alt="" loading="lazy" />
+            <span>{tr(g.name)}</span>
+            {g.id === selected && (
+              <span className="marathon-badge">
+                <Check size={16} />
+              </span>
+            )}
+          </>
+        ),
+      }))}
+      value={selected ?? ''}
+      onChange={onPick}
+    />
   );
 }
