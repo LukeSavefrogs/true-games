@@ -52,6 +52,7 @@ import {
   initDb,
   isUsername,
   notifiable,
+  hiddenPlace,
   leaderboard,
   recordLocal,
   soloRecords,
@@ -469,9 +470,10 @@ io.on('connection', (socket) => {
       if (friends) {
         // Guests have no friends: an empty ranking.
         const only = (await accountById(playerId)) ? [playerId, ...(await friendIds(playerId))] : [];
-        return reply(ack, { ok: true, rows: await leaderboard(gameId, 50, only) });
+        const rows = await leaderboard(gameId, 50, only);
+        return reply(ack, { ok: true, rows, mine: await hiddenPlace(playerId, gameId, only) });
       }
-      reply(ack, { ok: true, rows: await leaderboard(gameId) });
+      reply(ack, { ok: true, rows: await leaderboard(gameId), mine: await hiddenPlace(playerId, gameId) });
     } catch (e) {
       console.error('Leaderboard unavailable', e);
       reply(ack, { ok: false, error: msg('Classifica non disponibile') });

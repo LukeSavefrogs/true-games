@@ -115,6 +115,39 @@ describe('visibility', () => {
   });
 });
 
+describe('place of an invisible player', () => {
+  it('is told apart, and changes nothing for the others', async () => {
+    expect(await db.hiddenPlace('bruno', null)).toBeNull(); // in the ranking already
+    await db.setVisibility('bruno', 'invisible');
+    const before = await db.leaderboard(null);
+    expect(before.map((r) => r.name)).toEqual(['Carla']);
+    // Behind Carla, as when he was visible.
+    expect(await db.hiddenPlace('bruno', null)).toEqual({ rank: 2, points: 1 });
+    expect(await db.hiddenPlace('bruno', 'tris')).toEqual({ rank: 2, points: 1 });
+    expect(await db.hiddenPlace('bruno', 'chess')).toBeNull();
+    expect((await db.playerStats('bruno')).total.rank).toBe(2);
+
+    // Ahead of Carla: she keeps her place, and another invisible player doesn't count.
+    await db.recordBonus('bruno', 'Bruno_99', 'marathon:test', 50);
+    expect(await db.hiddenPlace('bruno', null)).toEqual({ rank: 1, points: 51 });
+    expect(await db.leaderboard(null)).toEqual(before);
+    expect((await db.playerStats('carla')).total.rank).toBe(1);
+    await db.setVisibility('carla', 'invisible');
+    expect(await db.hiddenPlace('carla', null)).toEqual({ rank: 1, points: 10 });
+    await db.setVisibility('carla', 'public');
+    // Among friends only them count.
+    expect(await db.hiddenPlace('bruno', 'tris', ['bruno', 'anna'])).toEqual({ rank: 1, points: 1 });
+    await db.setVisibility('bruno', 'public');
+  });
+
+  it('is not given to guests or players without games', async () => {
+    expect(await db.hiddenPlace('guest', null)).toBeNull();
+    await db.setVisibility('anna', 'invisible');
+    expect(await db.hiddenPlace('anna', null)).toBeNull();
+    await db.setVisibility('anna', 'public');
+  });
+});
+
 describe('crossed requests', () => {
   it('keeps one row per couple when both ask at the same time', async () => {
     await account('dario', 'Dario');

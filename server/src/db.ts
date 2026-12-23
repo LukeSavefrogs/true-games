@@ -25,6 +25,7 @@ import {
   type CatalogPrefs,
   type GameOptions,
   type GameId,
+  type HiddenPlace,
   type Lang,
   type LocalGame,
   type LeaderboardRow,
@@ -470,7 +471,7 @@ export async function soloRecords(
       .from(soloResults)
       .where(and(games, eq(soloResults.playerId, me), eq(column, own.value)));
     let rank: number | null = null;
-    if (await isRanked(me)) {
+    if (await accountById(me)) {
       // Ties share the place; ranked among accounts, as the rows.
       const [ahead] = await db
         .select({ n: count() })
@@ -486,12 +487,50 @@ export async function soloRecords(
   return { rows: rows.map((r) => ({ ...r, level: levelFor(totals.get(r.playerId) ?? 0) })), mine };
 }
 
-/** Whether the player can have a place in the rankings: an account, not invisible. */
-async function isRanked(id: PlayerId) {
-  const account = await accountById(id);
-  return account !== null && account.visibility !== 'invisible';
+/**
+ * Place in a ranking with these points, among the accounts shown there (ties
+ * share it): an invisible player gets theirs without moving anyone.
+ */
+async function placeWith(points: number, gameId: string | null, only?: string[]): Promise<number> {
+  const b = bonusTable();
+  const pts =
+    gameId === null
+      ? sql<number>`SUM(${results.points}) + COALESCE(MAX(${b.bonus}), 0)`
+      : sql<number>`SUM(${results.points})`;
+  const perPlayer = db
+    .select({ pts: pts.as('pts') })
+    .from(results)
+    .innerJoin(users, eq(users.id, results.playerId))
+    .leftJoin(b, eq(b.playerId, results.playerId))
+    .where(
+      and(
+        inRankings(),
+        gameId === null ? undefined : eq(results.gameId, gameId),
+        only ? inArray(users.id, only) : undefined,
+      ),
+    )
+    .groupBy(results.playerId)
+    .as('t');
+  const [better] = await db.select({ n: count() }).from(perPlayer).where(sql`${perPlayer.pts} > ${points}`);
+  return (better?.n ?? 0) + 1;
 }
 
+/**
+ * Where `me` would be in `leaderboard(gameId, …, only)` if they weren't
+ * invisible; null if they are in it already, or have no games there.
+ */
+export async function hiddenPlace(me: PlayerId, gameId: string | null, only?: string[]): Promise<HiddenPlace | null> {
+  if ((await accountById(me))?.visibility !== 'invisible') return null;
+  const [own] = await db
+    .select({ games: count(), points: total(sql`${results.points}`) })
+    .from(results)
+    .where(and(eq(results.playerId, me), gameId === null ? undefined : eq(results.gameId, gameId)));
+  if (!own?.games) return null;
+  const points = gameId === null ? ((await totalPoints([me])).get(me) ?? 0) : own.points;
+  return { points, rank: await placeWith(points, gameId, only) };
+}
+
+/** Stats of a player, for themselves or their public page: an invisible one has a `rank` too. */
 export async function playerStats(id: PlayerId): Promise<PlayerStats> {
   const [row] = await db.select(stats()).from(results).where(eq(results.playerId, id));
   const [bonusRow] = await db
@@ -503,20 +542,10 @@ export async function playerStats(id: PlayerId): Promise<PlayerStats> {
     ? { ...row, points: row.points + bonus }
     : { points: bonus, wins: 0, draws: 0, losses: 0 };
 
-  // Only registered players have a rank, unless invisible.
+  // Only registered players have a rank.
   let rank: number | null = null;
-  if (totals.wins + totals.draws + totals.losses > 0 && (await isRanked(id))) {
-    const b = bonusTable();
-    const perPlayer = db
-      .select({ pts: sql<number>`SUM(${results.points}) + COALESCE(MAX(${b.bonus}), 0)`.as('pts') })
-      .from(results)
-      .innerJoin(users, eq(users.id, results.playerId))
-      .leftJoin(b, eq(b.playerId, results.playerId))
-      .where(inRankings())
-      .groupBy(results.playerId)
-      .as('t');
-    const [better] = await db.select({ n: count() }).from(perPlayer).where(sql`${perPlayer.pts} > ${totals.points}`);
-    rank = (better?.n ?? 0) + 1;
+  if (totals.wins + totals.draws + totals.losses > 0 && (await accountById(id))) {
+    rank = await placeWith(totals.points, null);
   }
 
   const s = stats();

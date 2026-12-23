@@ -118,7 +118,7 @@ describe('single-player records', () => {
     const res = await db.soloRecords('snake', 'easy', 'anna');
     expect(res.rows.map((r) => r.name)).toEqual(['Anna', 'Carla']);
     expect(res.mine).toMatchObject({ value: 40, rank: 1 });
-    expect((await db.soloRecords('snake', 'easy', 'bruno')).mine).toMatchObject({ value: 55, rank: null });
+    expect((await db.soloRecords('snake', 'easy', 'bruno')).mine).toMatchObject({ value: 55, rank: 1 });
     await db.setVisibility('bruno', 'public');
   });
 });

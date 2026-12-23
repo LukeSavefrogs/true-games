@@ -57,7 +57,8 @@ describe('public profile', () => {
       expect(await db.publicProfile('Anna_1', 'guest')).toBe('hidden');
       expect(await db.publicProfile('Anna_1', 'anna')).toMatchObject({
         id: 'anna',
-        total: { rank: visibility === 'private' ? 1 : null },
+        // Their own place, also when invisible: only they get it.
+        total: { rank: 1 },
       });
     }
     await db.setVisibility('anna', 'public');

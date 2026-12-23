@@ -136,6 +136,12 @@ export interface LeaderboardRow extends StatLine {
   level: number;
 }
 
+/** The place an invisible player would have in a ranking: only they get it. */
+export interface HiddenPlace {
+  rank: number;
+  points: number;
+}
+
 /** A player's best single-player game at one level (see SOLO_RULES' `record`). */
 export interface RecordRow {
   playerId: PlayerId;
@@ -304,7 +310,7 @@ export interface ClientToServer {
   /** With `friends`, only the player and their friends. */
   'stats:leaderboard': (
     p: { gameId: string | null; friends?: boolean },
-    ack: (r: Ack<{ rows: LeaderboardRow[] }>) => void,
+    ack: (r: Ack<{ rows: LeaderboardRow[]; mine?: HiddenPlace | null }>) => void,
   ) => void;
   /**
    * Best single-player results of one game at one level (`level` null for
