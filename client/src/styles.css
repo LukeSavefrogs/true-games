@@ -3309,6 +3309,21 @@ main:has(.reactions):not(:has(.game-bar)) {
     display: none;
   }
 }
+/* Inviting friends: the buttons go below the name where they don't fit beside it. */
+.room-invites .person {
+  flex-wrap: wrap;
+}
+.room-invites .person-main {
+  flex-basis: 7rem;
+}
+.room-invites .person-actions {
+  margin-left: auto;
+}
+.person-status {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 0.6rem;
+}
 .presence {
   display: inline-flex;
   align-items: center;

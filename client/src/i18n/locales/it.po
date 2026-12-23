@@ -4006,6 +4006,10 @@ msgid "Nelle partite a coppie, «In squadra» mette l'amico nella tua squadra."
 msgstr "Nelle partite a coppie, «In squadra» mette l'amico nella tua squadra."
 
 #: src/components/RoomInvites.tsx
+msgid "Agli amici offline mandi il link della stanza con un'altra app."
+msgstr "Agli amici offline mandi il link della stanza con un'altra app."
+
+#: src/components/RoomInvites.tsx
 #: src/pages/LeaderboardPage.tsx
 #: src/pages/RecordsBoard.tsx
 msgid "Aggiungi amici"
@@ -4018,6 +4022,10 @@ msgstr "Nessun amico da invitare."
 #: src/components/RoomInvites.tsx
 msgid "Invitato"
 msgstr "Invitato"
+
+#: src/components/RoomInvites.tsx
+msgid "Notifiche attive"
+msgstr "Notifiche attive"
 
 #: src/components/RoomInvites.tsx
 #: src/components/ShareProfile.tsx

@@ -1,6 +1,6 @@
 import { t, ph } from '@lingui/core/macro';
 import { REINVITE_MS, type RoomView } from '@veroplay/shared';
-import { Check, Send, UserPlus, Users } from 'lucide-react';
+import { Bell, Check, Send, UserPlus, Users } from 'lucide-react';
 import { useEffect, useState } from 'react';
 import { Link } from 'react-router';
 import { inviteFriend, useFriends } from '../net/friends';
@@ -61,12 +61,15 @@ export function RoomInvites({ room }: { room: RoomView }) {
       {open && (
         <Dialog title={t`Invita amici`} onClose={() => setOpen(false)}>
           {teams && <p className="hint">{t`Nelle partite a coppie, «In squadra» mette l'amico nella tua squadra.`}</p>}
+          {friends.some((f) => f.status === 'offline') && (
+            <p className="hint">{t`Agli amici offline mandi il link della stanza con un'altra app.`}</p>
+          )}
           {friends.length === 0 ? (
             <p className="muted">
               {t`Nessun amico da invitare.`} <Link to="/friends">{t`Aggiungi amici`}</Link>
             </p>
           ) : (
-            <ul className="people">
+            <ul className="people room-invites">
               {friends.map((f) => {
                 const last = sent[f.id];
                 const just = last && now - last.at < REINVITE_MS;
@@ -83,7 +86,14 @@ export function RoomInvites({ room }: { room: RoomView }) {
                     <Avatar id={f.avatar} name={f.name} size={32} />
                     <span className="person-main">
                       <b>{f.name}</b>
-                      <PresenceTag status={f.status} />
+                      <span className="person-status">
+                        <PresenceTag status={f.status} />
+                        {offline && f.notifiable && (
+                          <span className="presence">
+                            <Bell size={13} aria-hidden /> {t`Notifiche attive`}
+                          </span>
+                        )}
+                      </span>
                     </span>
                     <span className="person-actions">
                       <Button

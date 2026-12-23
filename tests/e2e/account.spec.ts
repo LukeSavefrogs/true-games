@@ -155,9 +155,12 @@ test('inviting an offline friend shares the link to the room', async ({ page, br
   const url = page.url();
   await page.getByRole('button', { name: 'Invita amici' }).click();
   const row = page.locator('.person').filter({ hasText: marta });
+  const hint = page.getByText('Agli amici offline mandi il link');
   await expect(row.getByText('Online')).toBeVisible();
+  await expect(hint).toHaveCount(0);
   await context.close();
   await expect(row.getByText('Offline')).toBeVisible({ timeout: 30_000 });
+  await expect(hint).toBeVisible();
 
   // The device's share menu gets the link, and the button stays as it was.
   await page.evaluate(() => {
