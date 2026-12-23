@@ -169,18 +169,21 @@ function useNews({ log, seq }: BoardRentView) {
   return shown;
 }
 
-type RentEvent = Extract<BoardRentEvent, { kind: 'rent' }>;
+/** `dice`: those thrown again for this rent, if a card said so. */
+type PaidRent = Extract<BoardRentEvent, { kind: 'rent' }> & { dice?: [number, number] };
 
 /** The last rent you have paid or collected: shown for a while, without stopping the game. */
 function usePaid({ log, seq, me }: BoardRentView) {
   const [seen, setSeen] = useState(seq);
-  const [shown, setShown] = useState<{ id: number; event: RentEvent } | null>(null);
+  const [shown, setShown] = useState<{ id: number; event: PaidRent } | null>(null);
   if (seq !== seen) {
-    const fresh = log.findLast(
+    const at = log.findLastIndex(
       (l) => l.id > seen && l.event.kind === 'rent' && (l.event.player === me || l.event.to === me),
     );
     setSeen(seq);
-    if (fresh) setShown({ id: fresh.id, event: fresh.event as RentEvent });
+    const before = log[at - 1]?.event;
+    const dice = before?.kind === 'throw' ? before.dice : undefined;
+    if (at >= 0) setShown({ id: log[at].id, event: { ...(log[at].event as PaidRent), dice } });
     else if (seq < seen) setShown(null);
   }
   useEffect(() => {
@@ -322,6 +325,12 @@ export function BoardRentTable({ view, name, you, onMove, tick, onBusy, ended = 
                     <Pawn player={paid.player} /> → <Pawn player={paid.to} />{' '}
                     {t`Affitto di ${ph({ square: squareName(paid.at) })}`}
                   </span>
+                  {paid.dice && (
+                    <span>
+                      <Dices size={18} aria-hidden />
+                      {t`Dadi ritirati: ${ph({ a: paid.dice[0] })}+${ph({ b: paid.dice[1] })}`}
+                    </span>
+                  )}
                 </div>
               )}
               {built && (

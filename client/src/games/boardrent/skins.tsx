@@ -46,17 +46,8 @@ import {
 } from 'lucide-react';
 import { createContext, useContext, type ReactNode } from 'react';
 import { tr } from '../../i18n';
-import {
-  ChocolateDrop,
-  CreamPuff,
-  Cupcake,
-  Macaron,
-  RollingPin,
-  Teaspoon,
-  WeddingCake,
-  Whisk,
-  type GameIcon,
-} from './SweetIcons';
+import { ChocolateDrop, CreamPuff, Cupcake, Macaron, RollingPin, Teaspoon, WeddingCake, Whisk } from './SweetIcons';
+import type { GameIcon } from './themeIcon';
 
 /*
  * The look and the words of each theme. Names of squares and texts of cards

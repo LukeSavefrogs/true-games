@@ -60,13 +60,18 @@ export const BOARD_RENT_DRAW_GAP = 5;
 const LOG_SIZE = 40;
 
 export const BOARD_RENT_OPTIONS: readonly GameOption[] = [
-  {
-    id: 'theme',
-    label: msg('Scegli tema'),
-    description: msg('Cambia solo nomi e aspetto: le regole restano le stesse.'),
-    default: 'classic',
-    choices: Object.entries(BOARD_RENT_THEMES).map(([value, { label }]) => ({ value, label })),
-  },
+  // Only once there is more than one to choose from.
+  ...(Object.keys(BOARD_RENT_THEMES).length > 1
+    ? [
+        {
+          id: 'theme',
+          label: msg('Scegli tema'),
+          description: msg('Cambia solo nomi e aspetto: le regole restano le stesse.'),
+          default: 'classic',
+          choices: Object.entries(BOARD_RENT_THEMES).map(([value, { label }]) => ({ value, label })),
+        },
+      ]
+    : []),
   {
     id: 'timer',
     label: msg('Tempo'),

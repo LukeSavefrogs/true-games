@@ -6305,6 +6305,10 @@ msgid "Affitto di {square}"
 msgstr "Affitto di {square}"
 
 #: src/games/boardrent/BoardRentTable.tsx
+msgid "Dadi ritirati: {a}+{b}"
+msgstr "Dadi ritirati: {a}+{b}"
+
+#: src/games/boardrent/BoardRentTable.tsx
 msgid "{name} ha costruito"
 msgstr "{name} ha costruito"
 
