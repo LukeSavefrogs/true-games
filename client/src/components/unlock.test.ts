@@ -39,14 +39,18 @@ describe('unlockHint', () => {
     expect(unlockHint({ kind: 'games', count: 5 })).toBe('Gioca 5 partite online');
     expect(unlockHint({ kind: 'wins', count: 10 })).toBe('Vinci 10 partite online');
     expect(unlockHint({ kind: 'playtime', minutes: 120 })).toBe('Gioca online per 2 ore');
-    expect(unlockHint({ kind: 'mission', missionId: 'fast-3' })).toBe('Missione: Completa la seconda sfida a tempo di 3 giochi');
+    expect(unlockHint({ kind: 'mission', missionId: 'fast-3' })).toBe(
+      'Missione: Completa la seconda sfida a tempo di 3 giochi',
+    );
     expect(unlockHint({ kind: 'mission', missionId: 'x' })).toBe('Completa una missione');
   });
 
   it('follows the language', () => {
     i18n.activate('en');
     expect(unlockHint({ kind: 'games', count: 1 })).toBe('Play 1 online game');
-    expect(unlockHint({ kind: 'mission', missionId: 'fast-3' })).toBe('Mission: Complete the second timed challenge of 3 games');
+    expect(unlockHint({ kind: 'mission', missionId: 'fast-3' })).toBe(
+      'Mission: Complete the second timed challenge of 3 games',
+    );
   });
 });
 
