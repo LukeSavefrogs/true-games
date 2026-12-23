@@ -25,6 +25,7 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 - **Game rules and settings**: what you turn on and off is now a switch, and the lists look the same on every device.
 - **Home page**: the site opens straight on the choice of the games, without the welcome screen. On phones, the name of the site is next to the logo on all but the smallest screens.
 - **Game list**: the search and **Filters** stay in sight while you scroll the games.
+- **Missions**: every online game now has three milestones, and three timed challenges if it has a winner, instead of one. In the profile they are grouped by game, tap a game to open or close its missions.
 
 ### Fixed
 

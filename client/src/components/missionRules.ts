@@ -96,12 +96,25 @@ export function missionText(goal: Goal): string {
       return t`Gioca online per ${ph({ time: formatMinutes(goal.minutes) })}`;
     case 'variety':
       return plural(goal.count, { one: 'Gioca a # gioco', other: 'Gioca a # giochi diversi' });
-    case 'fastWin':
-      return GAME_PACE[goal.gameId as WinnableGameId]?.challengeRules
-        ? t`${ph({ game: gameName(goal.gameId) })}: vinci una partita entro ${ph({ time: formatSeconds(goal.seconds) })} (non valgono le partite brevi)`
-        : t`${ph({ game: gameName(goal.gameId) })}: vinci una partita entro ${ph({ time: formatSeconds(goal.seconds) })}`;
+    case 'fastWin': {
+      const game = gameName(goal.gameId);
+      const time = formatSeconds(goal.seconds);
+      const noShort = !!GAME_PACE[goal.gameId as WinnableGameId]?.challengeRules;
+      if (goal.count) {
+        const wins = plural(goal.count, { one: 'vinci # partita', other: 'vinci # partite' });
+        return noShort
+          ? t`${game}: ${wins}, ognuna entro ${time} (non valgono le partite brevi)`
+          : t`${game}: ${wins}, ognuna entro ${time}`;
+      }
+      return noShort
+        ? t`${game}: vinci una partita entro ${time} (non valgono le partite brevi)`
+        : t`${game}: vinci una partita entro ${time}`;
+    }
     case 'challenges':
-      return plural(goal.count, { one: 'Completa # sfida a tempo', other: 'Completa # sfide a tempo' });
+      return plural(goal.count, {
+        one: 'Completa la seconda sfida a tempo di # gioco',
+        other: 'Completa la seconda sfida a tempo di # giochi',
+      });
     case 'masteries':
       return plural(goal.count, {
         one: 'Diventa maestro di # gioco (10 vittorie)',

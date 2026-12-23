@@ -3062,6 +3062,44 @@ main:has(.reactions):not(:has(.game-bar)) {
   opacity: 0.8;
   font-size: 0.75rem;
 }
+.mission-groups {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+.mission-group {
+  border: 1px solid var(--line);
+  border-radius: 12px;
+}
+.mission-group.done {
+  border-color: color-mix(in srgb, var(--ok) 50%, var(--line));
+}
+.mission-group h3 {
+  margin: 0;
+  font-size: 1rem;
+}
+.mission-group .collapse-toggle {
+  padding: 0.7rem 0.8rem;
+}
+.mission-group .collapse-chevron {
+  transform: rotate(-90deg);
+}
+.mission-group [data-panel-open] .collapse-chevron {
+  transform: none;
+}
+.mission-group-end {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  flex: none;
+  color: var(--muted);
+}
+.mission-group.done .mission-group-end {
+  color: var(--ok);
+}
+.mission-group .mission-list {
+  padding: 0 0.6rem 0.6rem;
+}
 .mission-list {
   list-style: none;
   margin: 0;

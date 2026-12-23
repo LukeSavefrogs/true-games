@@ -1,8 +1,10 @@
+import { Collapsible } from '@base-ui/react/collapsible';
 import { ph, plural, t } from '@lingui/core/macro';
 import { AVATARS, type MissionCategory, type MissionStatus } from '@veroplay/shared';
-import { CalendarCheck, CircleCheck, Medal, Timer, User } from 'lucide-react';
+import { CalendarCheck, ChevronDown, CircleCheck, Medal, Timer, Trophy, User, type LucideIcon } from 'lucide-react';
 import { useEffect, useState } from 'react';
 import { SwitchTabs } from './ui/SwitchTabs';
+import { findGame } from '../games';
 import { tr } from '../i18n';
 import { Avatar } from './Avatar';
 import { CollapsibleCard } from './CollapsibleCard';
@@ -36,8 +38,34 @@ const minutesToReset = () => {
   return Math.max(1, Math.ceil((next - now.getTime()) / 60_000));
 };
 
-/** Game of a single-player mission, to group them ('' for the others). */
-const soloGame = (m: MissionStatus) => (m.category === 'solo' && 'gameId' in m.goal && m.goal.gameId) || '';
+interface Group {
+  /** Id of the game, '' for the missions about all of them. */
+  id: string;
+  name: string;
+  icon: LucideIcon;
+  missions: MissionStatus[];
+}
+
+/** The missions of each game, by name; the ones about all the games come first. */
+function groupByGame(missions: MissionStatus[]): Group[] {
+  const groups = new Map<string, Group>();
+  for (const m of missions) {
+    const id = ('gameId' in m.goal && m.goal.gameId) || '';
+    const group = groups.get(id);
+    if (group) {
+      group.missions.push(m);
+      continue;
+    }
+    const game = findGame(id);
+    groups.set(id, {
+      id,
+      name: game ? tr(game.name) : id || t`Tutti i giochi`,
+      icon: game?.icon ?? Trophy,
+      missions: [m],
+    });
+  }
+  return [...groups.values()].sort((a, b) => Number(!!a.id) - Number(!!b.id) || a.name.localeCompare(b.name));
+}
 
 interface Props {
   /** Null while loading. */
@@ -63,10 +91,7 @@ export function Missions({ missions, onReload }: Props) {
     return () => clearInterval(timer);
   }, [onReload]);
 
-  const shown = (missions ?? [])
-    .filter((m) => m.category === tab)
-    // Achievements and challenges in progress first (single-player ones grouped by game); daily ones keep their order.
-    .sort((a, b) => (tab === 'daily' ? 0 : soloGame(a).localeCompare(soloGame(b)) || Number(a.done) - Number(b.done)));
+  const shown = (missions ?? []).filter((m) => m.category === tab);
   const count = (category: MissionCategory) => {
     const list = (missions ?? []).filter((m) => m.category === category);
     return `${list.filter((m) => m.done).length}/${list.length}`;
@@ -94,15 +119,53 @@ export function Missions({ missions, onReload }: Props) {
         )}
         {!missions ? (
           <p className="muted">{t`Caricamento…`}</p>
+        ) : tab === 'daily' ? (
+          <MissionList missions={shown} />
         ) : (
-          <ul className="mission-list">
-            {shown.map((m) => (
-              <Mission key={m.id} mission={m} />
+          <div className="mission-groups">
+            {groupByGame(shown).map((g) => (
+              <MissionGroup key={`${tab}:${g.id}`} group={g} />
             ))}
-          </ul>
+          </div>
         )}
       </SwitchTabs>
     </CollapsibleCard>
+  );
+}
+
+/** The missions of a game, folded under its name until opened. */
+function MissionGroup({ group: { name, icon: Icon, missions } }: { group: Group }) {
+  const done = missions.filter((m) => m.done).length;
+  return (
+    <Collapsible.Root className={`mission-group ${done === missions.length ? 'done' : ''}`}>
+      <h3>
+        <Collapsible.Trigger className="collapse-toggle">
+          <span className="collapse-title">
+            <Icon size={18} aria-hidden /> {name}
+          </span>
+          <span className="mission-group-end">
+            {done === missions.length && <CircleCheck size={16} aria-hidden />}
+            <small>
+              {done}/{missions.length}
+            </small>
+            <ChevronDown size={20} className="collapse-chevron" aria-hidden />
+          </span>
+        </Collapsible.Trigger>
+      </h3>
+      <Collapsible.Panel>
+        <MissionList missions={missions} />
+      </Collapsible.Panel>
+    </Collapsible.Root>
+  );
+}
+
+function MissionList({ missions }: { missions: MissionStatus[] }) {
+  return (
+    <ul className="mission-list">
+      {missions.map((m) => (
+        <Mission key={m.id} mission={m} />
+      ))}
+    </ul>
   );
 }
 

@@ -27,9 +27,11 @@ Levels 5, 10, 25, 50, 100, 250, 500, 1000, 2500 and 5000 each unlock a title and
 Open your profile, **Missions**:
 
 - **Daily**: three new missions every day, the same for everyone.
-- **Milestones**: wins, games, play time.
-- **Timed challenges**: win a game quickly, at its normal length or a longer one.
+- **Milestones**: wins, games, play time, plus three for each online game.
+- **Timed challenges**: three for each online game with a winner. Win it quickly, at its normal length or a longer one.
 - **Single-player**: goals for each single-player game, some at a given level.
+
+Tap a game to open or close its missions.
 
 Every mission gives bonus points. The hardest also unlock an avatar.
 
