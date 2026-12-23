@@ -89,7 +89,7 @@ interface Props {
 export function BoardRentBoard({ view, pos, name, focus, built, onOpen, children }: Props) {
   const skin = useSkin();
   const { squareName, price } = skin;
-  const Jail = skin.jail;
+  const { jail: Jail, scene: Scene } = skin;
   return (
     <div className="br-board">
       {BOARD_RENT_SQUARES.map((sq, at) => {
@@ -116,6 +116,7 @@ export function BoardRentBoard({ view, pos, name, focus, built, onOpen, children
             )}
             <span className="br-face">
               {sq.kind === 'jail' &&
+                !Icon &&
                 (Jail ? <Jail className="br-icon" aria-hidden /> : <span className="br-bars" aria-hidden />)}
               <span className="br-name">{squareName(at)}</span>
               {Icon && <Icon className="br-icon" aria-hidden />}
@@ -141,7 +142,10 @@ export function BoardRentBoard({ view, pos, name, focus, built, onOpen, children
           </div>
         );
       })}
-      <div className="br-middle">{children}</div>
+      <div className="br-middle">
+        {Scene && <Scene />}
+        {children}
+      </div>
       {view.players.map((id, i) => {
         if (!view.alive[i]) return null;
         const { x, y } = squareCenter(pos[i]);

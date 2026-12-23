@@ -65,18 +65,25 @@ export const RamenStall = icon(
   path('M4 13v8M20 13v8M4 17h16'),
 );
 
-export const NeonTower = icon(
-  'neon-tower',
-  path('M8 21V6l4-4 4 4v15'),
-  path('M8 11H4v10M16 9h4v12M2 21h20'),
-  path('M12 8v.01M12 12v.01M12 16v.01'),
-);
+/** With its windows lit by a warm light. */
+export const NeonTower = icon('neon-tower', path('M7 21V6l5-4 5 4v15'), path('M7 11H3v10M17 9h4v12M1 21h22'), [
+  'path',
+  { d: 'M10.5 8h3M10.5 12h3M10.5 16h3', stroke: '#d4a359', strokeWidth: 2.4 },
+]);
 
 export const BulletTrain = icon(
   'bullet-train',
   path('M2 7h9c5 0 9 3 11 7 0 2-1 3-3 3H2z'),
   path('M5 11h5M14 8v3h5'),
   path('M2 21h20'),
+);
+
+/** The same train, seen from the front. */
+export const BulletTrainFront = icon(
+  'bullet-train-front',
+  path('M12 2c5 0 7 6 7 12 0 3-2 5-7 5s-7-2-7-5C5 8 7 2 12 2z'),
+  path('M8.5 9c2-1 5-1 7 0l-.8-3.5c-1.5-.7-3.900-.7-5.400 0z'),
+  path('M8.5 14h.01M15.5 14h.01M12 12v7M3 22h18'),
 );
 
 /** Hot springs, as on the maps. */
@@ -89,6 +96,8 @@ export const Onsen = icon(
 /** The oval coin of old Japan. */
 export const Koban = icon(
   'koban',
-  ['ellipse', { cx: 12, cy: 12, rx: 7, ry: 10, fill: 'currentColor', fillOpacity: 0.3 }],
-  path('M9 9h6M9 15h6'),
+  ['ellipse', { cx: 12, cy: 12, rx: 7.5, ry: 10.5, fill: '#d4a359', stroke: '#8a6120', strokeWidth: 1.6 }],
+  ['path', { d: 'M8.5 8h7M7.5 12h9M8.5 16h7', stroke: '#8a6120', strokeWidth: 1.4 }],
+  // The light on its edge.
+  ['path', { d: 'M7 13.5c-.6-4 .6-7.5 3-9', stroke: '#fbe9bd', strokeWidth: 1.6 }],
 );

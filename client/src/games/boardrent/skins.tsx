@@ -32,16 +32,14 @@ import {
   ScrollText,
   Siren,
   Squirrel,
-  Ticket,
-  TrafficCone,
   TrainFront,
-  TreePine,
   Turtle,
 } from 'lucide-react';
-import { createContext, useContext, type ReactNode } from 'react';
+import { createContext, useContext, type ComponentType, type ReactNode } from 'react';
 import { tr } from '../../i18n';
 import {
   BulletTrain,
+  BulletTrainFront,
   Crane,
   Fan,
   Koban,
@@ -55,6 +53,7 @@ import {
   Sushi,
   Torii,
 } from './JapanIcons';
+import { FujiScene, MetroScene, StationScene, ZenScene } from './JapanScene';
 import type { GameIcon } from './themeIcon';
 
 /*
@@ -105,7 +104,9 @@ interface Look {
   decks: Record<BoardRentDeck, GameIcon>;
   /** Icon of a square, if it has one. */
   square: (at: number) => GameIcon | null;
-  /** In place of the bars of the prison. */
+  /** Behind the decks and the dice. */
+  scene?: ComponentType;
+  /** Next to who is in prison, and on its square if it has no icon. */
   jail?: GameIcon;
   /** An amount of money, in a text. */
   money: (amount: number) => string;
@@ -213,10 +214,11 @@ const classic = skin('classic', {
 });
 
 const JAPAN_SQUARES: Partial<Record<number, GameIcon>> = {
-  0: Ticket,
+  0: StationScene,
   4: HandCoins,
+  10: MetroScene,
   12: Fish,
-  20: TreePine,
+  20: ZenScene,
   28: Onsen,
   30: ClockAlert,
   38: Car,
@@ -236,8 +238,9 @@ const japan = skin('japan', {
   ],
   house: RamenStall,
   hotel: NeonTower,
-  decks: { chance: TrafficCone, chest: ScrollText },
+  decks: { chance: BulletTrainFront, chest: ScrollText },
   square: (at) => JAPAN_SQUARES[at] ?? (BOARD_RENT_SQUARES[at].kind === 'station' ? BulletTrain : null),
+  scene: FujiScene,
   jail: MapPinOff,
   money: (amount) => t`${amount} Koban`,
   price: (amount) => (
