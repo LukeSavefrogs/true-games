@@ -1,7 +1,5 @@
 import type { HabaneroView } from '@veroplay/shared';
 import type { OnlineGameProps } from '..';
-import { RulesButton } from '../../components/RulesButton';
-import { HabaneroRules } from './HabaneroRules';
 import { HabaneroTable } from './HabaneroTable';
 import './habanero.css';
 
@@ -20,7 +18,6 @@ export function HabaneroOnline({ room, me, sendMove }: OnlineGameProps) {
         onMove={sendMove}
         tick={view}
       />
-      <RulesButton Rules={HabaneroRules} title="Habanero" />
     </div>
   );
 }
