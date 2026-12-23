@@ -18,6 +18,7 @@ import { PasswordInput } from '../components/PasswordInput';
 import { formatDate, tError } from '../i18n';
 import {
   changeUsername,
+  currentAccount,
   forgotPassword,
   login,
   logout,
@@ -25,6 +26,7 @@ import {
   resendConfirmation,
   useAccount,
 } from '../net/account';
+import { inviteOnboarding } from '../net/onboarding';
 import { request, socket } from '../net/socket';
 import { TextField } from '../components/ui/TextField';
 import { Button } from '../components/ui/Button';
@@ -290,7 +292,12 @@ function RegisterForm() {
   const [username, setUsername] = useState('');
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
-  const { busy, error, submit } = useSubmit(() => register(username, email, password));
+  const { busy, error, submit } = useSubmit(async () => {
+    const res = await register(username, email, password);
+    const account = currentAccount();
+    if (res.ok && account) inviteOnboarding(account);
+    return res;
+  });
   return (
     <Form className="card stack" onSubmit={submit}>
       <TextField

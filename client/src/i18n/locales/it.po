@@ -3261,6 +3261,12 @@ msgid "Novità"
 msgstr "Novità"
 
 #: src/components/AccountMenu.tsx
+#: src/games/2048/Local2048.tsx
+#: src/games/2048/Tutorial2048.tsx
+msgid "Tutorial"
+msgstr "Tutorial"
+
+#: src/components/AccountMenu.tsx
 #: src/components/LanguagePicker.tsx
 #: src/pages/AccountPage.tsx
 msgid "Lingua"
@@ -3338,6 +3344,7 @@ msgstr "Si aggiornerà da sola quando esci dalla partita."
 #: src/components/AutoUpdate.tsx
 #: src/components/Dialog.tsx
 #: src/components/InviteToasts.tsx
+#: src/components/Tour.tsx
 #: src/components/cards/match.tsx
 #: src/games/burraco/BurracoTable.tsx
 #: src/games/domino/DominoTable.tsx
@@ -3590,15 +3597,18 @@ msgid "Installa TRUESAVE per aprirlo come un'app, anche a schermo intero."
 msgstr "Installa TRUESAVE per aprirlo come un'app, anche a schermo intero."
 
 #: src/components/InstallBanner.tsx
+#: src/components/OnboardingDialog.tsx
 #: src/pages/RoomPage.tsx
 msgid "Condividi"
 msgstr "Condividi"
 
 #: src/components/InstallBanner.tsx
+#: src/components/OnboardingDialog.tsx
 msgid "Installa TRUESAVE: tocca"
 msgstr "Installa TRUESAVE: tocca"
 
 #: src/components/InstallBanner.tsx
+#: src/components/OnboardingDialog.tsx
 msgid "e poi «Aggiungi alla schermata Home»."
 msgstr "e poi «Aggiungi alla schermata Home»."
 
@@ -3608,6 +3618,7 @@ msgid "Non ora"
 msgstr "Non ora"
 
 #: src/components/InstallBanner.tsx
+#: src/components/OnboardingDialog.tsx
 msgid "Installa"
 msgstr "Installa"
 
@@ -3784,6 +3795,88 @@ msgstr "Come ti chiami?"
 msgid "Continua"
 msgstr "Continua"
 
+#: src/components/OnboardingBanner.tsx
+msgid "Ti diamo il benvenuto su TRUESAVE! Vuoi configurare il profilo e fare un giro del sito? Basta un minuto."
+msgstr "Ti diamo il benvenuto su TRUESAVE! Vuoi configurare il profilo e fare un giro del sito? Basta un minuto."
+
+#: src/components/OnboardingBanner.tsx
+msgid "No, grazie"
+msgstr "No, grazie"
+
+#: src/components/OnboardingBanner.tsx
+msgid "Iniziamo"
+msgstr "Iniziamo"
+
+#: src/components/OnboardingDialog.tsx
+msgid "Scegli il tuo avatar"
+msgstr "Scegli il tuo avatar"
+
+#: src/components/OnboardingDialog.tsx
+msgid "Chi può trovarti?"
+msgstr "Chi può trovarti?"
+
+#: src/components/OnboardingDialog.tsx
+msgid "Installa l'app"
+msgstr "Installa l'app"
+
+#: src/components/OnboardingDialog.tsx
+msgid "Attiva le notifiche"
+msgstr "Attiva le notifiche"
+
+#: src/components/OnboardingDialog.tsx
+msgid "Tutto pronto!"
+msgstr "Tutto pronto!"
+
+#. placeholder {0}: at + 1
+#. placeholder {0}: step + 1
+#. placeholder {1}: LESSONS.length
+#. placeholder {1}: steps.length
+#: src/components/OnboardingDialog.tsx
+#: src/games/2048/Tutorial2048.tsx
+msgid "Passo {0} di {1}"
+msgstr "Passo {0} di {1}"
+
+#: src/components/OnboardingDialog.tsx
+msgid "Giocando ne sblocchi altri: li trovi nel tuo profilo."
+msgstr "Giocando ne sblocchi altri: li trovi nel tuo profilo."
+
+#: src/components/OnboardingDialog.tsx
+msgid "Puoi cambiare idea quando vuoi, dal profilo."
+msgstr "Puoi cambiare idea quando vuoi, dal profilo."
+
+#: src/components/OnboardingDialog.tsx
+msgid "TRUESAVE si apre come un'app, anche a schermo intero, e tanti giochi funzionano senza connessione."
+msgstr "TRUESAVE si apre come un'app, anche a schermo intero, e tanti giochi funzionano senza connessione."
+
+#: src/components/OnboardingDialog.tsx
+msgid "Serve anche per ricevere le notifiche."
+msgstr "Serve anche per ricevere le notifiche."
+
+#: src/components/OnboardingDialog.tsx
+msgid "Facciamo un giro veloce del sito? Lo ritrovi quando vuoi nel menu in alto a destra, alla voce «Tutorial»."
+msgstr "Facciamo un giro veloce del sito? Lo ritrovi quando vuoi nel menu in alto a destra, alla voce «Tutorial»."
+
+#: src/components/OnboardingDialog.tsx
+#: src/components/Tour.tsx
+#: src/games/oca/OcaBoard.tsx
+msgid "Indietro"
+msgstr "Indietro"
+
+#: src/components/OnboardingDialog.tsx
+msgid "Salta"
+msgstr "Salta"
+
+#: src/components/OnboardingDialog.tsx
+msgid "Inizia il giro"
+msgstr "Inizia il giro"
+
+#: src/components/OnboardingDialog.tsx
+#: src/components/Tour.tsx
+#: src/games/2048/Tutorial2048.tsx
+#: src/games/oca/OcaBoard.tsx
+msgid "Avanti"
+msgstr "Avanti"
+
 #: src/components/OutcomeTitle.tsx
 #: src/games/boardrent/BoardRentTable.tsx
 #: src/games/briscola/BriscolaTable.tsx
@@ -3932,6 +4025,14 @@ msgid "Nuovi giochi"
 msgstr "Nuovi giochi"
 
 #: src/components/PushSettings.tsx
+msgid "Notifiche"
+msgstr "Notifiche"
+
+#: src/components/PushSettings.tsx
+msgid "Cosa ricevere"
+msgstr "Cosa ricevere"
+
+#: src/components/PushSettings.tsx
 msgid "Su iPhone e iPad aggiungi prima TRUESAVE alla schermata Home, poi attivale dall'app."
 msgstr "Su iPhone e iPad aggiungi prima TRUESAVE alla schermata Home, poi attivale dall'app."
 
@@ -3948,20 +4049,12 @@ msgid "Hai bloccato le notifiche di TRUESAVE: riattivale dalle impostazioni del 
 msgstr "Hai bloccato le notifiche di TRUESAVE: riattivale dalle impostazioni del browser."
 
 #: src/components/PushSettings.tsx
-msgid "Notifiche"
-msgstr "Notifiche"
-
-#: src/components/PushSettings.tsx
 msgid "Notifiche su questo dispositivo"
 msgstr "Notifiche su questo dispositivo"
 
 #: src/components/PushSettings.tsx
 msgid "Inviti a giocare, richieste di amicizia e nuovi giochi, anche con l'app chiusa. Gli amici possono invitarti anche quando sei offline."
 msgstr "Inviti a giocare, richieste di amicizia e nuovi giochi, anche con l'app chiusa. Gli amici possono invitarti anche quando sei offline."
-
-#: src/components/PushSettings.tsx
-msgid "Cosa ricevere"
-msgstr "Cosa ricevere"
 
 #: src/components/Reactions.tsx
 msgid "Reazioni"
@@ -4230,6 +4323,64 @@ msgstr "Tema: giorno"
 msgid "Tema: notte"
 msgstr "Tema: notte"
 
+#: src/components/Tour.tsx
+msgid "I giochi"
+msgstr "I giochi"
+
+#: src/components/Tour.tsx
+msgid "Si parte da qui: scegli una categoria, oppure apri tutti i giochi."
+msgstr "Si parte da qui: scegli una categoria, oppure apri tutti i giochi."
+
+#: src/components/Tour.tsx
+msgid "Maratona e Torneo"
+msgstr "Maratona e Torneo"
+
+#: src/components/Tour.tsx
+msgid "Più giochi di fila con gli amici, oppure un torneo a eliminazione."
+msgstr "Più giochi di fila con gli amici, oppure un torneo a eliminazione."
+
+#: src/components/Tour.tsx
+msgid "Trova un gioco"
+msgstr "Trova un gioco"
+
+#: src/components/Tour.tsx
+msgid "Cercalo per nome o filtra per numero di giocatori. Con la stella su un gioco lo metti tra i preferiti."
+msgstr "Cercalo per nome o filtra per numero di giocatori. Con la stella su un gioco lo metti tra i preferiti."
+
+#: src/components/Tour.tsx
+msgid "Gioca con gli amici"
+msgstr "Gioca con gli amici"
+
+#: src/components/Tour.tsx
+msgid "Nella pagina di un gioco crea una stanza e invita gli amici, oppure entra con il codice che ti hanno dato. Molti giochi hanno anche partite offline o contro la CPU."
+msgstr "Nella pagina di un gioco crea una stanza e invita gli amici, oppure entra con il codice che ti hanno dato. Molti giochi hanno anche partite offline o contro la CPU."
+
+#: src/components/Tour.tsx
+msgid "La classifica"
+msgstr "La classifica"
+
+#: src/components/Tour.tsx
+msgid "Le partite online danno punti: qui vedi la tua posizione, anche solo tra gli amici."
+msgstr "Le partite online danno punti: qui vedi la tua posizione, anche solo tra gli amici."
+
+#: src/components/Tour.tsx
+msgid "Il tuo menu"
+msgstr "Il tuo menu"
+
+#: src/components/Tour.tsx
+msgid "Profilo, amici, novità, lingua e tema sono qui. Da qui puoi anche rivedere questo tutorial."
+msgstr "Profilo, amici, novità, lingua e tema sono qui. Da qui puoi anche rivedere questo tutorial."
+
+#: src/components/Tour.tsx
+msgid "{current} di {total}"
+msgstr "{current} di {total}"
+
+#: src/components/Tour.tsx
+#: src/games/drawpass/DrawPassAlbums.tsx
+#: src/games/segreti/SegretiStories.tsx
+msgid "Fine"
+msgstr "Fine"
+
 #: src/components/TurnBanner.tsx
 #: src/games/boardrent/BoardRentTable.tsx
 #: src/games/briscola/BriscolaTable.tsx
@@ -4261,6 +4412,10 @@ msgid "Tocca per chiudere"
 msgstr "Tocca per chiudere"
 
 #: src/components/VisibilitySettings.tsx
+msgid "Visibilità del profilo"
+msgstr "Visibilità del profilo"
+
+#: src/components/VisibilitySettings.tsx
 msgid "Pubblico"
 msgstr "Pubblico"
 
@@ -4283,10 +4438,6 @@ msgstr "Nessuno può cercarti per nome o aprire la tua pagina, nemmeno i tuoi am
 #: src/components/VisibilitySettings.tsx
 msgid "Come privato, e non compari in nessuna classifica, nemmeno in quella degli amici."
 msgstr "Come privato, e non compari in nessuna classifica, nemmeno in quella degli amici."
-
-#: src/components/VisibilitySettings.tsx
-msgid "Visibilità del profilo"
-msgstr "Visibilità del profilo"
 
 #: src/components/cards/match.tsx
 msgid "Mano {round} · al meglio di 3"
@@ -4731,11 +4882,6 @@ msgid "Annulla mossa"
 msgstr "Annulla mossa"
 
 #: src/games/2048/Local2048.tsx
-#: src/games/2048/Tutorial2048.tsx
-msgid "Tutorial"
-msgstr "Tutorial"
-
-#: src/games/2048/Local2048.tsx
 msgid "Scorri in qualsiasi direzione (o usa le frecce) per fondere le tessere uguali!"
 msgstr "Scorri in qualsiasi direzione (o usa le frecce) per fondere le tessere uguali!"
 
@@ -4814,12 +4960,6 @@ msgstr "Ora scorri verso l'alto per unire i due 8."
 msgid "Ottimo! Continua a fondere: 16, 32, 64… fino a 2048. Tieni la tessera più grande in un angolo e non riempire la griglia."
 msgstr "Ottimo! Continua a fondere: 16, 32, 64… fino a 2048. Tieni la tessera più grande in un angolo e non riempire la griglia."
 
-#. placeholder {0}: step + 1
-#. placeholder {1}: LESSONS.length
-#: src/games/2048/Tutorial2048.tsx
-msgid "Passo {0} di {1}"
-msgstr "Passo {0} di {1}"
-
 #: src/games/2048/Tutorial2048.tsx
 msgid "Griglia del tutorial"
 msgstr "Griglia del tutorial"
@@ -4827,11 +4967,6 @@ msgstr "Griglia del tutorial"
 #: src/games/2048/Tutorial2048.tsx
 msgid "Non in quella direzione: segui la freccia."
 msgstr "Non in quella direzione: segui la freccia."
-
-#: src/games/2048/Tutorial2048.tsx
-#: src/games/oca/OcaBoard.tsx
-msgid "Avanti"
-msgstr "Avanti"
 
 #: src/games/2048/Tutorial2048.tsx
 msgid "Hai capito tutto! Se una mossa non ti convince, Annulla mossa la toglie (solo l'ultima). La partita finisce quando la griglia è piena e non si può più fondere niente."
@@ -7934,11 +8069,6 @@ msgid "Precedente"
 msgstr "Precedente"
 
 #: src/games/drawpass/DrawPassAlbums.tsx
-#: src/games/segreti/SegretiStories.tsx
-msgid "Fine"
-msgstr "Fine"
-
-#: src/games/drawpass/DrawPassAlbums.tsx
 msgid "Successivo"
 msgstr "Successivo"
 
@@ -10733,10 +10863,6 @@ msgstr "Oca"
 #: src/games/oca/OcaBoard.tsx
 msgid "Ponte"
 msgstr "Ponte"
-
-#: src/games/oca/OcaBoard.tsx
-msgid "Indietro"
-msgstr "Indietro"
 
 #: src/games/oca/OcaBoard.tsx
 msgid "Labirinto"
