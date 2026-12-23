@@ -19,6 +19,7 @@ import {
 } from '@veroplay/shared';
 import { Eraser, Lightbulb, Pencil, Play, Timer, Trophy, X } from 'lucide-react';
 import { useEffect, useRef, useState } from 'react';
+import { Choice } from '../../components/ui/Choice';
 import { playSound } from '../../audio';
 import { EndScreen } from '../../components/EndScreen';
 import { tr } from '../../i18n';
@@ -99,18 +100,12 @@ export function SudokuLocal() {
         )}
         {saved && <p className="hint">{t`Se giochi a un altro gioco, la partita in sospeso finisce come persa.`}</p>}
         <p className="hint">{t`Difficoltà`}</p>
-        <div className="segmented" role="group" aria-label={t`Difficoltà`}>
-          {SUDOKU_LEVELS.map((l) => (
-            <button
-              key={l}
-              className={l === level ? 'active' : ''}
-              aria-pressed={l === level}
-              onClick={() => setLevel(l)}
-            >
-              {tr(LEVEL_NAMES[l])}
-            </button>
-          ))}
-        </div>
+        <Choice
+          label={t`Difficoltà`}
+          options={SUDOKU_LEVELS.map((l) => ({ value: l, label: tr(LEVEL_NAMES[l]) }))}
+          value={level}
+          onChange={setLevel}
+        />
         <p className="hint">{tr(LEVEL_HINTS[level])}</p>
         {records[level] !== undefined && (
           <p className="hint with-icon">

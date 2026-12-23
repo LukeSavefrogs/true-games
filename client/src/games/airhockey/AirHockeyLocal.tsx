@@ -12,6 +12,7 @@ import {
   type GameOptions,
 } from '@veroplay/shared';
 import { useCallback, useRef, useState } from 'react';
+import { Choice } from '../../components/ui/Choice';
 import type { LocalMode } from '..';
 import { EndScreen } from '../../components/EndScreen';
 import { GameOptionsForm } from '../../components/GameOptionsForm';
@@ -36,13 +37,12 @@ export function AirHockeyLocal(_: { mode: LocalMode }) {
       <div className="game-area">
         <div className="card stack center ah-setup">
           <h2>{t`Allenamento contro il computer`}</h2>
-          <div className="segmented" role="group" aria-label={t`Difficoltà`}>
-            {(Object.keys(LEVELS) as AirHockeyLevel[]).map((l) => (
-              <button key={l} className={l === level ? 'active' : ''} onClick={() => setLevel(l)}>
-                {tr(LEVELS[l])}
-              </button>
-            ))}
-          </div>
+          <Choice
+            label={t`Difficoltà`}
+            options={(Object.keys(LEVELS) as AirHockeyLevel[]).map((l) => ({ value: l, label: tr(LEVELS[l]) }))}
+            value={level}
+            onChange={setLevel}
+          />
           <GameOptionsForm defs={AIRHOCKEY_OPTIONS} values={options} onChange={setOptions} />
           <button className="btn primary" onClick={() => setPlaying(true)}>
             {t`Inizia`}

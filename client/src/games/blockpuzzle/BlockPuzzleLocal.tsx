@@ -13,6 +13,7 @@ import {
 import { RotateCcw, Trophy } from 'lucide-react';
 import { useEffect, useRef, useState, type CSSProperties, type PointerEvent as ReactPointerEvent } from 'react';
 import { useNavigate } from 'react-router';
+import { Choice } from '../../components/ui/Choice';
 import { playSound, reducedMotion } from '../../audio';
 import { EndScreen } from '../../components/EndScreen';
 import { LeaveGameDialog } from '../../components/LeaveGameDialog';
@@ -75,18 +76,19 @@ function BlockPuzzleApp() {
         <div className="card stack center bp-setup">
           <h2>{t`Partita in solitaria`}</h2>
           <p className="hint">{t`Griglia`}</p>
-          <div className="segmented" role="group" aria-label={t`Griglia`}>
-            {BLOCK_PUZZLE_SIZES.map((s) => (
-              <button
-                key={s}
-                className={s === size ? 'active' : ''}
-                aria-pressed={s === size}
-                onClick={() => choose(s)}
-              >
-                {s}×{s}
-              </button>
-            ))}
-          </div>
+          <Choice
+            label={t`Griglia`}
+            options={BLOCK_PUZZLE_SIZES.map((s) => ({
+              value: s,
+              label: (
+                <>
+                  {s}×{s}
+                </>
+              ),
+            }))}
+            value={size}
+            onChange={choose}
+          />
           <p className="hint">
             {blockPuzzleHasBoxes(size)
               ? t`Si eliminano le righe, le colonne e i riquadri 3×3 pieni.`

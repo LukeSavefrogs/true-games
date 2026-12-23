@@ -3,6 +3,7 @@ import { t, ph, msg } from '@lingui/core/macro';
 import { tris, trisCpuMove, type Mark, type PlayerId, type TrisState } from '@veroplay/shared';
 import { PartyPopper } from 'lucide-react';
 import { useEffect, type ReactNode } from 'react';
+import { Choice } from '../../components/ui/Choice';
 import type { LocalMode } from '..';
 import { varyCpuPause, TRIS } from '../cpuTiming';
 import { useSaved } from '../saveLocal';
@@ -100,13 +101,12 @@ export function TrisLocal({ mode }: { mode: LocalMode }) {
         name={(id) => names[id]}
       />
       {vsCpu && (
-        <div className="segmented">
-          {(Object.keys(DIFFICULTY) as Difficulty[]).map((d) => (
-            <button key={d} className={d === difficulty ? 'active' : ''} onClick={() => setDifficulty(d)}>
-              {tr(DIFFICULTY_NAMES[d])}
-            </button>
-          ))}
-        </div>
+        <Choice
+          label={t`Difficoltà`}
+          options={(Object.keys(DIFFICULTY) as Difficulty[]).map((d) => ({ value: d, label: tr(DIFFICULTY_NAMES[d]) }))}
+          value={difficulty}
+          onChange={setDifficulty}
+        />
       )}
       <div className="scoreline">
         {ids.map((id) => (

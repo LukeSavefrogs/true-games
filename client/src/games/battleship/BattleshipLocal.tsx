@@ -14,6 +14,7 @@ import {
   type PlayerId,
 } from '@veroplay/shared';
 import { useEffect, useMemo } from 'react';
+import { Choice } from '../../components/ui/Choice';
 import type { LocalMode } from '..';
 import { BATTLESHIP, varyCpuPause } from '../cpuTiming';
 import { SaveScope, useSaved } from '../saveLocal';
@@ -41,13 +42,12 @@ export function BattleshipLocal(_: { mode: LocalMode }) {
       <div className="game-area">
         <div className="card stack center bs-setup">
           <h2>{t`Allenamento contro il computer`}</h2>
-          <div className="segmented" role="group" aria-label={t`Difficoltà`}>
-            {LEVELS.map((l) => (
-              <button key={l} className={l === level ? 'active' : ''} onClick={() => setLevel(l)}>
-                {tr(LEVEL_NAMES[l])}
-              </button>
-            ))}
-          </div>
+          <Choice
+            label={t`Difficoltà`}
+            options={LEVELS.map((l) => ({ value: l, label: tr(LEVEL_NAMES[l]) }))}
+            value={level}
+            onChange={setLevel}
+          />
           <GameOptionsForm defs={BATTLESHIP_OPTIONS} values={options} onChange={setOptions} />
           <button className="btn primary" onClick={() => setPlaying(true)}>
             {t`Inizia`}

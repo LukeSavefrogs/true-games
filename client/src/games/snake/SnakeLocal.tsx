@@ -19,6 +19,7 @@ import {
 } from '@veroplay/shared';
 import { ChevronDown, ChevronLeft, ChevronRight, ChevronUp, Palette, Trophy } from 'lucide-react';
 import { useCallback, useEffect, useLayoutEffect, useRef, useState, type TouchEvent } from 'react';
+import { Choice } from '../../components/ui/Choice';
 import { playSound } from '../../audio';
 import { EndScreen } from '../../components/EndScreen';
 import { dialogOpen } from '../../components/dialogOpen';
@@ -123,18 +124,12 @@ export function SnakeLocal() {
         <div className="card stack center snake-setup">
           <h2>{t`Partita in solitaria`}</h2>
           <p className="hint">{t`Velocità`}</p>
-          <div className="segmented" role="group" aria-label={t`Velocità`}>
-            {SNAKE_SPEEDS.map((s) => (
-              <button
-                key={s}
-                className={s === speed ? 'active' : ''}
-                aria-pressed={s === speed}
-                onClick={() => setSpeed(s)}
-              >
-                {tr(SPEED_NAMES[s])}
-              </button>
-            ))}
-          </div>
+          <Choice
+            label={t`Velocità`}
+            options={SNAKE_SPEEDS.map((s) => ({ value: s, label: tr(SPEED_NAMES[s]) }))}
+            value={speed}
+            onChange={setSpeed}
+          />
           <p className="hint">{tr(SPEED_HINTS[speed])}</p>
           {stats.best[speed] > 0 && (
             <p className="hint with-icon">
@@ -167,13 +162,14 @@ export function SnakeLocal() {
 function ControlsSwitch({ value, onChange }: { value: Controls; onChange: (c: Controls) => void }) {
   const names: Record<Controls, string> = { swipe: t`Swipe`, buttons: t`Tasti` };
   return (
-    <div className="segmented snake-controls" role="group" aria-label={t`Comandi`}>
-      {(['swipe', 'buttons'] as const).map((c) => (
-        <button key={c} className={c === value ? 'active' : ''} aria-pressed={c === value} onClick={() => onChange(c)}>
-          {names[c]}
-        </button>
-      ))}
-    </div>
+    <Choice
+      inGame
+      className="segmented snake-controls"
+      label={t`Comandi`}
+      options={(['swipe', 'buttons'] as const).map((c) => ({ value: c, label: names[c] }))}
+      value={value}
+      onChange={onChange}
+    />
   );
 }
 

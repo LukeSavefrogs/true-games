@@ -14,6 +14,7 @@ import {
   type PlayerId,
 } from '@veroplay/shared';
 import { useEffect, useState } from 'react';
+import { Choice } from '../../components/ui/Choice';
 import type { LocalMode } from '..';
 import { CPU_THINK_MS, varyCpuPause } from '../cpuTiming';
 import { SaveScope, useSaved } from '../saveLocal';
@@ -37,14 +38,15 @@ export function DominoLocal(_: { mode: LocalMode }) {
       <div className="game-area">
         <div className="card stack center dm-setup">
           <h2>{t`Allenamento contro il computer`}</h2>
-          <div className="segmented" role="group" aria-label={t`Giocatori`}>
-            <button className={count === 2 ? 'active' : ''} onClick={() => setCount(2)}>
-              {t`1 contro 1`}
-            </button>
-            <button className={count === 4 ? 'active' : ''} onClick={() => setCount(4)}>
-              {t`4 giocatori`}
-            </button>
-          </div>
+          <Choice
+            label={t`Giocatori`}
+            options={[
+              { value: 2, label: t`1 contro 1` },
+              { value: 4, label: t`4 giocatori` },
+            ]}
+            value={count}
+            onChange={setCount}
+          />
           <GameOptionsForm defs={defs} values={rules} onChange={setRules} />
           <button className="btn primary" onClick={() => setPlaying(true)}>
             {t`Inizia`}

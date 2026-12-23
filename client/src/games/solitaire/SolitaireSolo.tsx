@@ -15,6 +15,7 @@ import {
 } from '@veroplay/shared';
 import { Flag, Play, RotateCcw, Trophy } from 'lucide-react';
 import { useEffect, useMemo, useRef, useState } from 'react';
+import { Choice } from '../../components/ui/Choice';
 import { EndScreen } from '../../components/EndScreen';
 import { LeaveGameDialog } from '../../components/LeaveGameDialog';
 import { tr } from '../../i18n';
@@ -69,21 +70,12 @@ export function SolitaireSolo() {
         )}
         {saved && <p className="hint">{t`Se giochi a un altro gioco, la partita in sospeso finisce come persa.`}</p>}
         <p className="hint">{t`Pescata dal mazzo`}</p>
-        <div className="segmented" role="group" aria-label={t`Pescata dal mazzo`}>
-          {SOL_DRAWS.map((value) => {
-            const d = Number(value) as SolDraw;
-            return (
-              <button
-                key={d}
-                className={d === draw ? 'active' : ''}
-                aria-pressed={d === draw}
-                onClick={() => setDraw(d)}
-              >
-                {tr(DRAW_NAMES[d])}
-              </button>
-            );
-          })}
-        </div>
+        <Choice
+          label={t`Pescata dal mazzo`}
+          options={SOL_DRAWS.map(Number).map((d) => ({ value: d as SolDraw, label: tr(DRAW_NAMES[d as SolDraw]) }))}
+          value={draw}
+          onChange={setDraw}
+        />
         <p className="hint">
           {draw === 1
             ? t`Più facile: ogni carta del mazzo è sempre a portata.`

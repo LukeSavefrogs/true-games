@@ -2,6 +2,7 @@ import { ph, t } from '@lingui/core/macro';
 import { SEGRETI_STEPS, type SegretiView, type SegretiViewLine } from '@veroplay/shared';
 import { ChevronLeft, ChevronRight, Eye, EyeOff, PartyPopper } from 'lucide-react';
 import { useEffect, useState, type CSSProperties } from 'react';
+import { SwitchTabs } from '../../components/ui/SwitchTabs';
 import { playSound } from '../../audio';
 import { tr } from '../../i18n';
 import type { Name } from './SegretiOnline';
@@ -115,28 +116,38 @@ export function SegretiSummary({ view, name }: { view: SegretiView; name: Name }
   const sheets = view.sheets!;
   const [round, setRound] = useState(0);
   const [open, setOpen] = useState(0);
-  return (
-    <div className="card stack sg-summary">
-      <h2>{t`Tutte le storie`}</h2>
-      {sheets.length > 1 && (
-        <div className="sg-tabs" role="group" aria-label={t`Round`}>
-          {sheets.map((_, r) => (
-            <button key={r} type="button" aria-pressed={r === round} onClick={() => setRound(r)}>
-              {t`Round ${ph({ n: r + 1 })}`}
-            </button>
-          ))}
-        </div>
-      )}
-      <div className="sg-tabs" role="group" aria-label={t`Tutte le storie`}>
-        {sheets[round].map((lines, i) => (
-          <button key={i} type="button" aria-pressed={i === open} onClick={() => setOpen(i)}>
-            {sheetOwner(lines, name) ?? t`Storia ${ph({ n: i + 1 })}`}
-          </button>
-        ))}
-      </div>
+  const stories = (
+    <SwitchTabs
+      className="sg-tabs"
+      label={t`Tutte le storie`}
+      tabs={sheets[round].map((lines, i) => ({
+        value: i,
+        label: sheetOwner(lines, name) ?? t`Storia ${ph({ n: i + 1 })}`,
+      }))}
+      value={open}
+      onChange={setOpen}
+    >
       <div className="sg-paper">
         <Story key={`${round}/${open}`} lines={sheets[round][open]} name={name} />
       </div>
+    </SwitchTabs>
+  );
+  return (
+    <div className="card stack sg-summary">
+      <h2>{t`Tutte le storie`}</h2>
+      {sheets.length > 1 ? (
+        <SwitchTabs
+          className="sg-tabs"
+          label={t`Round`}
+          tabs={sheets.map((_, r) => ({ value: r, label: t`Round ${ph({ n: r + 1 })}` }))}
+          value={round}
+          onChange={setRound}
+        >
+          {stories}
+        </SwitchTabs>
+      ) : (
+        stories
+      )}
     </div>
   );
 }

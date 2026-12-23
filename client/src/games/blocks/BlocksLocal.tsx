@@ -21,6 +21,7 @@ import {
 } from '@veroplay/shared';
 import { ChevronDown, ChevronLeft, ChevronRight, ChevronsDown, Play, RotateCw, Trophy } from 'lucide-react';
 import { useCallback, useEffect, useRef, useState, type PointerEvent as ReactPointerEvent } from 'react';
+import { Choice } from '../../components/ui/Choice';
 import { playSound } from '../../audio';
 import { EndScreen } from '../../components/EndScreen';
 import { dialogOpen } from '../../components/dialogOpen';
@@ -112,18 +113,12 @@ export function BlocksLocal() {
         <div className="card stack center blocks-setup">
           <h2>{t`Partita in solitaria`}</h2>
           <p className="hint">{t`Difficoltà`}</p>
-          <div className="segmented" role="group" aria-label={t`Difficoltà`}>
-            {BLOCKS_LEVELS.map((l) => (
-              <button
-                key={l}
-                className={l === level ? 'active' : ''}
-                aria-pressed={l === level}
-                onClick={() => setLevel(l)}
-              >
-                {tr(LEVEL_NAMES[l])}
-              </button>
-            ))}
-          </div>
+          <Choice
+            label={t`Difficoltà`}
+            options={BLOCKS_LEVELS.map((l) => ({ value: l, label: tr(LEVEL_NAMES[l]) }))}
+            value={level}
+            onChange={setLevel}
+          />
           <p className="hint">{t`Si parte dal livello ${BLOCKS_START_LEVEL[level]}: i pezzi scendono più veloci a ogni livello.`}</p>
           {best[level] > 0 && (
             <p className="hint with-icon">
@@ -155,13 +150,12 @@ export function BlocksLocal() {
 function ControlsSwitch({ value, onChange }: { value: Controls; onChange: (c: Controls) => void }) {
   const names: Record<Controls, string> = { swipe: t`Swipe`, buttons: t`Tasti` };
   return (
-    <div className="segmented" role="group" aria-label={t`Comandi`}>
-      {(['swipe', 'buttons'] as const).map((c) => (
-        <button key={c} className={c === value ? 'active' : ''} aria-pressed={c === value} onClick={() => onChange(c)}>
-          {names[c]}
-        </button>
-      ))}
-    </div>
+    <Choice
+      label={t`Comandi`}
+      options={(['swipe', 'buttons'] as const).map((c) => ({ value: c, label: names[c] }))}
+      value={value}
+      onChange={onChange}
+    />
   );
 }
 

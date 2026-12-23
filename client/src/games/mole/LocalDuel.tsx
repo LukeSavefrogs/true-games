@@ -14,6 +14,7 @@ import {
 } from '@veroplay/shared';
 import { Timer, Zap } from 'lucide-react';
 import { useEffect, useRef, useState } from 'react';
+import { Choice } from '../../components/ui/Choice';
 import { playSound } from '../../audio';
 import { LocalEnd } from '../../components/EndScreen';
 import { tr } from '../../i18n';
@@ -82,18 +83,12 @@ export function LocalDuel() {
           <h2>{t`Sfida a due sullo stesso dispositivo`}</h2>
           <p className="hint">{t`Ognuno ha il suo prato, con le stesse talpe: vince chi fa più punti in 60 secondi.`}</p>
           <p className="hint">{t`Difficoltà`}</p>
-          <div className="segmented" role="group" aria-label={t`Difficoltà`}>
-            {DIFFICULTIES.map((d) => (
-              <button
-                key={d}
-                className={d === level ? 'active' : ''}
-                aria-pressed={d === level}
-                onClick={() => setLevel(d)}
-              >
-                {tr(DIFFICULTY_NAMES[d])}
-              </button>
-            ))}
-          </div>
+          <Choice
+            label={t`Difficoltà`}
+            options={DIFFICULTIES.map((d) => ({ value: d, label: tr(DIFFICULTY_NAMES[d]) }))}
+            value={level}
+            onChange={setLevel}
+          />
           <button className="btn primary mole-start" onClick={() => setPlaying(true)}>
             {t`Inizia`}
           </button>

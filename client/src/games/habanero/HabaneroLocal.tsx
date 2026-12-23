@@ -17,6 +17,7 @@ import {
   randomItem,
 } from '@veroplay/shared';
 import { useEffect, useMemo, useRef, useState } from 'react';
+import { Choice } from '../../components/ui/Choice';
 import { FLIGHT, HABANERO } from '../../components/cards/timing';
 import { CPU_THINK_MS, varyCpuPause } from '../cpuTiming';
 import { SaveScope, useCountOnce, useSaved } from '../saveLocal';
@@ -46,13 +47,12 @@ export function HabaneroLocal(_: { mode: LocalMode }) {
           <h2>{t`Allenamento contro il computer`}</h2>
           <GameOptionsForm defs={HABANERO_OPTIONS} values={options} onChange={setOptions} />
           <h3>{t`Difficoltà`}</h3>
-          <div className="segmented">
-            {(Object.keys(LEVELS) as HabaneroLevel[]).map((l) => (
-              <button key={l} className={l === level ? 'active' : ''} onClick={() => setLevel(l)}>
-                {tr(LEVELS[l])}
-              </button>
-            ))}
-          </div>
+          <Choice
+            label={t`Difficoltà`}
+            options={(Object.keys(LEVELS) as HabaneroLevel[]).map((l) => ({ value: l, label: tr(LEVELS[l]) }))}
+            value={level}
+            onChange={setLevel}
+          />
           <h3>{t`Quanti avversari?`}</h3>
           <div className="row">
             {[1, 2, 3, 4, 5].map((n) => (

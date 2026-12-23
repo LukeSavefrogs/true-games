@@ -14,6 +14,7 @@ import {
   type SolMove,
 } from '@veroplay/shared';
 import { useEffect, useMemo, useState } from 'react';
+import { Choice } from '../../components/ui/Choice';
 import type { LocalMode } from '..';
 import { SaveScope, useCountOnce, useSaved } from '../saveLocal';
 import { LocalEnd } from '../../components/EndScreen';
@@ -44,13 +45,12 @@ function SolitaireCpu() {
       <div className="game-area">
         <div className="card stack center sol-setup">
           <h2>{t`Allenamento contro il computer`}</h2>
-          <div className="segmented" role="group" aria-label={t`Velocità del computer`}>
-            {(Object.keys(SOL_CPU) as SolCpuLevel[]).map((l) => (
-              <button key={l} className={l === level ? 'active' : ''} onClick={() => setLevel(l)}>
-                {tr(LEVEL_NAMES[l])}
-              </button>
-            ))}
-          </div>
+          <Choice
+            label={t`Velocità del computer`}
+            options={(Object.keys(SOL_CPU) as SolCpuLevel[]).map((l) => ({ value: l, label: tr(LEVEL_NAMES[l]) }))}
+            value={level}
+            onChange={setLevel}
+          />
           <GameOptionsForm defs={SOLITAIRE_OPTIONS} values={options} onChange={setOptions} />
           <button className="btn primary" onClick={() => setPlaying(true)}>
             {t`Inizia`}

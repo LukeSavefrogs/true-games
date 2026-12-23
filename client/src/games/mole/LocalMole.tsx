@@ -15,6 +15,7 @@ import {
 } from '@veroplay/shared';
 import { Heart, Star, Timer, Trophy, Zap } from 'lucide-react';
 import { useEffect, useRef, useState } from 'react';
+import { Choice } from '../../components/ui/Choice';
 import { playSound } from '../../audio';
 import { EndScreen } from '../../components/EndScreen';
 import { tr } from '../../i18n';
@@ -105,33 +106,21 @@ function SoloMole() {
       <div className="card stack center mole-setup">
         <h2>{t`Partita in solitaria`}</h2>
         <p className="hint">{t`Modalità`}</p>
-        <div className="segmented" role="group" aria-label={t`Modalità`}>
-          {(['time', 'lives'] as const).map((m) => (
-            <button
-              key={m}
-              className={m === mode ? 'active' : ''}
-              aria-pressed={m === mode}
-              onClick={() => choose(m === 'lives' ? 'lives' : lastTimed)}
-            >
-              {names[m]}
-            </button>
-          ))}
-        </div>
+        <Choice
+          label={t`Modalità`}
+          options={(['time', 'lives'] as const).map((m) => ({ value: m, label: names[m] }))}
+          value={mode}
+          onChange={(m) => choose(m === 'lives' ? 'lives' : lastTimed)}
+        />
         {/* Always there, so the card doesn't jump when the mode changes. */}
         <p className="hint">{t`Difficoltà`}</p>
-        <div className="segmented" role="group" aria-label={t`Difficoltà`}>
-          {DIFFICULTIES.map((d) => (
-            <button
-              key={d}
-              className={d === level ? 'active' : ''}
-              aria-pressed={d === level}
-              disabled={mode === 'lives'}
-              onClick={() => choose(d)}
-            >
-              {tr(DIFFICULTY_NAMES[d])}
-            </button>
-          ))}
-        </div>
+        <Choice
+          label={t`Difficoltà`}
+          options={DIFFICULTIES.map((d) => ({ value: d, label: tr(DIFFICULTY_NAMES[d]) }))}
+          value={level}
+          onChange={choose}
+          disabled={mode === 'lives'}
+        />
         <p className="hint mole-level-hint">{tr(LEVEL_HINTS[level])}</p>
         <p className="hint with-icon mole-record">
           <Trophy size={16} className="mole-trophy" aria-hidden />{' '}

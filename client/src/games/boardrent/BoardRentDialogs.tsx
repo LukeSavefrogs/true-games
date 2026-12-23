@@ -29,6 +29,7 @@ import {
 } from '@veroplay/shared';
 import { ArrowLeftRight, Hammer, HandCoins, KeyRound } from 'lucide-react';
 import { useState, type ReactNode } from 'react';
+import { Choice } from '../../components/ui/Choice';
 import { Dialog } from '../../components/Dialog';
 import { tr } from '../../i18n';
 import { Buildings, money, Pawn, squareName } from './BoardRentBoard';
@@ -466,18 +467,20 @@ function PlayerChips({
   onPick: (player: number) => void;
 }) {
   return (
-    <div className="chips br-chips" role="group" aria-label={t`Giocatori`}>
-      {players.map((i) => (
-        <button
-          key={view.players[i]}
-          className={i === value ? 'active' : ''}
-          aria-pressed={i === value}
-          onClick={() => onPick(i)}
-        >
-          <Pawn player={i} /> {name(i)}
-        </button>
-      ))}
-    </div>
+    <Choice
+      className="chips br-chips"
+      label={t`Giocatori`}
+      options={players.map((i) => ({
+        value: i,
+        label: (
+          <>
+            <Pawn player={i} /> {name(i)}
+          </>
+        ),
+      }))}
+      value={value}
+      onChange={onPick}
+    />
   );
 }
 
