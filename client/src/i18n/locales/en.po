@@ -3670,6 +3670,11 @@ msgid "In singolo"
 msgstr "Single-player"
 
 #: src/components/Missions.tsx
+#: src/games/categories.ts
+msgid "Tutti i giochi"
+msgstr "All games"
+
+#: src/components/Missions.tsx
 #: src/games/snake/SnakeCollection.tsx
 msgid "Missioni"
 msgstr "Missions"
@@ -4470,6 +4475,19 @@ msgstr "Play online for {time}"
 msgid "{0, plural, one {Gioca a # gioco} other {Gioca a # giochi diversi}}"
 msgstr "{0, plural, one {Play # game} other {Play # different games}}"
 
+#. placeholder {0}: goal.count
+#: src/components/missionRules.ts
+msgid "{0, plural, one {vinci # partita} other {vinci # partite}}"
+msgstr "{0, plural, one {win # game} other {win # games}}"
+
+#: src/components/missionRules.ts
+msgid "{game}: {wins}, ognuna entro {time} (non valgono le partite brevi)"
+msgstr "{game}: {wins}, each within {time} (short games don't count)"
+
+#: src/components/missionRules.ts
+msgid "{game}: {wins}, ognuna entro {time}"
+msgstr "{game}: {wins}, each within {time}"
+
 #: src/components/missionRules.ts
 msgid "{game}: vinci una partita entro {time} (non valgono le partite brevi)"
 msgstr "{game}: win a game within {time} (short games don't count)"
@@ -4480,8 +4498,8 @@ msgstr "{game}: win a game within {time}"
 
 #. placeholder {0}: goal.count
 #: src/components/missionRules.ts
-msgid "{0, plural, one {Completa # sfida a tempo} other {Completa # sfide a tempo}}"
-msgstr "{0, plural, one {Complete # timed challenge} other {Complete # timed challenges}}"
+msgid "{0, plural, one {Completa la seconda sfida a tempo di # gioco} other {Completa la seconda sfida a tempo di # giochi}}"
+msgstr "{0, plural, one {Complete the second timed challenge of # game} other {Complete the second timed challenge of # games}}"
 
 #. placeholder {0}: goal.count
 #: src/components/missionRules.ts
@@ -7097,10 +7115,6 @@ msgstr "Quick"
 #: src/games/categories.ts
 msgid "Party"
 msgstr "Party"
-
-#: src/games/categories.ts
-msgid "Tutti i giochi"
-msgstr "All games"
 
 #: src/games/categories.ts
 msgid "Carte e Dadi"
