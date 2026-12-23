@@ -27,6 +27,7 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 - **Home page**: the site opens straight on the choice of the games, without the welcome screen. On phones, the name of the site is next to the logo on all but the smallest screens.
 - **Game list**: the search and **Filters** stay in sight while you scroll the games.
 - **Missions**: every online game now has three milestones, and three timed challenges if it has a winner, instead of one. In the profile they are grouped by game, tap a game to open or close its missions.
+- **Board Rent**: each deck now has 16 cards instead of 12. Among the new ones, one takes you to the next utility, where you pay 10 times a new throw of the dice, and one takes you back to Vicolo Corto. The card to Corso Roma now takes you to Via Marconi.
 
 ### Fixed
 
