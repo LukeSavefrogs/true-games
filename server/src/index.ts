@@ -12,6 +12,7 @@ import {
   SOLO_RULES,
   type LocalGame,
   type SoloResult,
+  savedOptions,
   type Ack,
   type ClientToServer,
   type FriendsView,
@@ -150,6 +151,10 @@ const lobby = new Lobby({
     const publicView = room.view(null);
     for (const s of room.spectators) io.to(s).emit('room:update', publicView);
   },
+  streamed: (room, change) => {
+    const sockets = [...room.players.flatMap((p) => p.socketId ?? []), ...room.spectators];
+    if (sockets.length > 0) io.to(sockets).emit('game:stream', { code: room.code, change });
+  },
   left: (id) => {
     presence.refresh(id);
     refreshAway(id);
@@ -172,7 +177,7 @@ const lobby = new Lobby({
         name: [...room.players, ...room.gone].find((p) => p.id === a.playerId)?.name ?? 'Giocatore',
       })),
       seconds,
-      room.options,
+      savedOptions(room.game.options, room.options),
     )
       .then((playedAt) => {
         // Missions of the day the game was played, even if it ended just past midnight.

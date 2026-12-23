@@ -33,6 +33,7 @@ import {
   type RoomStatus,
   type RoomView,
   randomInt,
+  redactOptions,
   shuffle,
   champion,
   decide,
@@ -317,7 +318,7 @@ export class Room {
 
   /** Room view for a player (null = spectator). */
   view(viewer: PlayerId | null): RoomView {
-    const { playerView } = this.game;
+    const { playerView, options } = this.game;
     return {
       code: this.code,
       gameId: this.gameId,
@@ -334,7 +335,8 @@ export class Room {
       maxPlayers: this.maxPlayers,
       spectators: this.spectators.size,
       status: this.status,
-      options: this.options,
+      // What the host writes in the rules (e.g. their own words) is not for the others.
+      options: viewer === this.hostId ? this.options : redactOptions(options, this.options),
       state: this.state !== null && playerView ? playerView(this.state, viewer) : this.state,
       result: this.result,
       awarded: this.awarded,
@@ -392,6 +394,8 @@ export function cleanName(name: unknown, fallback = 'Giocatore') {
 interface LobbyHooks {
   /** The room state changed. */
   changed(room: Room): void;
+  /** A live change of the game, too frequent to send the room (see `stream` in TurnBasedGame). */
+  streamed?(room: Room, change: unknown): void;
   /** A game ended after `seconds` of active play. */
   finished(room: Room, awards: Award[], seconds: number): void;
   /** A marathon ended with a winner, who earns `bonus` points. */
@@ -810,11 +814,18 @@ export class Lobby {
     if (!room || room.status !== 'playing') return msg('Nessuna partita in corso');
     const check = room.game.checkMove(room.state, move, playerId);
     if (!check.ok) return check.error;
-    room.state = room.game.applyMove(room.state, check.move, playerId);
+    const before = room.state;
+    room.state = room.game.applyMove(before, check.move, playerId);
     room.clock.tick();
     room.movedAt = Date.now();
     room.turnAt = room.movedAt;
     room.lastMoves.set(playerId, room.movedAt);
+    // Live changes go alone, not with the whole room.
+    const change = room.game.stream?.(before, room.state, check.move);
+    if (change !== undefined) {
+      if (change !== null) this.hooks.streamed?.(room, change);
+      return null;
+    }
     // Real time: the next tick sends the move along with the rest.
     if (room.game.realtime && !room.game.result(room.state)) return null;
     this.settle(room);

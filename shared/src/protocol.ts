@@ -365,6 +365,8 @@ export interface AwayGame {
 
 export interface ServerToClient {
   'room:update': (room: RoomView) => void;
+  /** A live change of the game on screen (e.g. of a drawing while it's made), for `follow` in TurnBasedGame. */
+  'game:stream': (p: { code: string; change: unknown }) => void;
   /** The room no longer exists (all players have left). */
   'room:closed': (code: string) => void;
   /** The player has a game to go back to, or no longer has one (null). */
