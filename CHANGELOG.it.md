@@ -24,6 +24,7 @@ Il formato si basa su [Keep a Changelog](https://keepachangelog.com/it-IT/1.1.0/
 - **Tastiera e lettori di schermo**: finestre, menu, elenchi e impostazioni si usano tutti senza mouse e senza tocco, e chiudendo una finestra torni dove eri.
 - **Regole dei giochi e impostazioni**: quello che attivi e disattivi ora è un interruttore, e gli elenchi sono uguali su ogni dispositivo.
 - **Pagina iniziale**: il sito si apre direttamente sulla scelta dei giochi, senza la schermata di benvenuto. Sui telefoni il nome del sito è accanto al logo, tranne sugli schermi più piccoli.
+- **Elenco dei giochi**: la ricerca e **Filtri** restano in vista mentre scorri i giochi.
 
 ### Corretto
 

@@ -24,6 +24,7 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 - **Keyboard and screen readers**: every window, menu, list and setting can be used without a mouse or a touch, and closing a window takes you back to where you were.
 - **Game rules and settings**: what you turn on and off is now a switch, and the lists look the same on every device.
 - **Home page**: the site opens straight on the choice of the games, without the welcome screen. On phones, the name of the site is next to the logo on all but the smallest screens.
+- **Game list**: the search and **Filters** stay in sight while you scroll the games.
 
 ### Fixed
 
