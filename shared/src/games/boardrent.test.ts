@@ -991,7 +991,28 @@ describe('themes', () => {
     }
   });
 
+  it.each([
+    { id: 'japan', coin: 'Koban', house: 'Chiosco di Ramen', hotel: 'Grattacielo Neon' },
+  ] as const)('says on each card of $id the amounts and the square of its effect', ({ id, coin, house, hotel }) => {
+    const { squares, cards } = BOARD_RENT_THEMES[id];
+    for (const deck of ['chance', 'chest'] as const)
+      BOARD_RENT_CARDS[deck].forEach(({ effect }, i) => {
+        const text = cards[deck][i];
+        if ('amount' in effect) {
+          expect(text).toContain(`${Math.abs(effect.amount)} ${coin}`);
+          if (effect.kind === 'cash') expect(/: paga /.test(text)).toBe(effect.amount < 0);
+        }
+        if (effect.kind === 'repairs') {
+          expect(text).toContain(`${effect.house} ${coin} per ogni ${house}`);
+          expect(text).toContain(`${effect.hotel} ${coin} per ogni ${hotel}`);
+        }
+        if ('to' in effect) expect(text).toContain(squares[effect.to]);
+      });
+  });
+
   it('is kept by the game, with its own pawns', () => {
+    const japan = boardrent.setup(ids(2), { theme: 'japan' });
+    expect(boardRentView(japan, 'p0').theme).toBe('japan');
     const s = boardrent.setup(ids(2), { theme: 'other' });
     expect(boardRentView(s, 'p0').theme).toBe('classic');
     const last = BOARD_RENT_THEMES.classic.pawns - 1;
