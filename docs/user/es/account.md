@@ -24,6 +24,7 @@ Abre **Amigos** para buscar jugadores por nombre y enviar solicitudes. Ves si tu
 
 - **Invitar / Desafiar**: elige un juego y sus reglas; tu amigo recibe una invitación.
 - En una sala, **Invitar amigos** llama a más amigos. En los juegos por equipos puedes ponerlos en tu equipo.
+- Si un amigo está desconectado, **Invitar** abre el menú para compartir del dispositivo, para enviarle el enlace de la sala por WhatsApp, Telegram u otra app. Donde no se puede compartir, el enlace se copia.
 - Si un amigo no vio o cerró tu invitación, envíala otra vez tras 30 segundos con **Invitar de nuevo**.
 
 ## Notificaciones

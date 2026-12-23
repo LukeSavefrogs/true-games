@@ -23,6 +23,7 @@ El formato se basa en [Keep a Changelog](https://keepachangelog.com/es-ES/1.1.0/
 - **Scopa, Dominó y Rubamazzo**: la mesa es como en los demás juegos de cartas, con los jugadores en ella y de quién es el turno arriba.
 - **Teclado y lectores de pantalla**: las ventanas, los menús, las listas y los ajustes se usan sin ratón y sin tocar la pantalla, y al cerrar una ventana vuelves adonde estabas.
 - **Reglas de los juegos y ajustes**: lo que activas y desactivas ahora es un interruptor, y las listas son iguales en todos los dispositivos.
+- **Invitar amigos**: **Invitar** ahora funciona también con los amigos desconectados, porque abre el menú para compartir del teléfono con el enlace de la sala, listo para WhatsApp, Telegram u otra app.
 
 ### Corregido
 
