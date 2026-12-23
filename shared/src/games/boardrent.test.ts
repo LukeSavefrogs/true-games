@@ -991,6 +991,26 @@ describe('themes', () => {
     }
   });
 
+  it.each([{ theme: 'arcade', coins: 'Gettoni', house: 'Cabinato', hotel: 'Sala Giochi', start: 'START!' }] as const)(
+    'says on each $theme card the amounts and the square of its effect',
+    (words) => {
+      const { squares, cards } = BOARD_RENT_THEMES[words.theme];
+      for (const deck of ['chance', 'chest'] as const)
+        BOARD_RENT_CARDS[deck].forEach(({ effect }, i) => {
+          const text = cards[deck][i];
+          if ('amount' in effect) {
+            expect(text).toContain(`${Math.abs(effect.amount)} ${words.coins}`);
+            if (effect.kind === 'cash') expect(/: paga /.test(text)).toBe(effect.amount < 0);
+          }
+          if (effect.kind === 'repairs') {
+            expect(text).toContain(`${effect.house} ${words.coins} per ogni ${words.house}`);
+            expect(text).toContain(`${effect.hotel} ${words.coins} per ogni ${words.hotel}`);
+          }
+          if ('to' in effect) expect(text).toContain(effect.to === 0 ? words.start : squares[effect.to]);
+        });
+    },
+  );
+
   it('is kept by the game, with its own pawns', () => {
     const s = boardrent.setup(ids(2), { theme: 'other' });
     expect(boardRentView(s, 'p0').theme).toBe('classic');
