@@ -24,6 +24,8 @@ El formato se basa en [Keep a Changelog](https://keepachangelog.com/es-ES/1.1.0/
 - **Teclado y lectores de pantalla**: las ventanas, los menús, las listas y los ajustes se usan sin ratón y sin tocar la pantalla, y al cerrar una ventana vuelves adonde estabas.
 - **Reglas de los juegos y ajustes**: lo que activas y desactivas ahora es un interruptor, y las listas son iguales en todos los dispositivos.
 - **Invitar amigos**: **Invitar** ahora funciona también con los amigos desconectados, porque abre el menú para compartir del teléfono con el enlace de la sala, listo para WhatsApp, Telegram u otra app.
+- **Página de inicio**: el sitio se abre directamente en la elección de los juegos, sin la pantalla de bienvenida. En los teléfonos, el nombre del sitio está junto al logo, salvo en las pantallas más pequeñas.
+- **Lista de juegos**: la búsqueda y **Filtros** quedan a la vista mientras te desplazas por los juegos.
 - **Misiones**: cada juego en línea tiene ahora tres logros, y tres desafíos contrarreloj si tiene ganador, en lugar de uno. En el perfil están agrupadas por juego, toca un juego para abrir o cerrar sus misiones.
 
 ### Corregido

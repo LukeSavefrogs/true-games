@@ -27,7 +27,6 @@ import { RoomPage } from './pages/RoomPage';
 import { UserPage } from './pages/UserPage';
 import { VerifyEmailPage } from './pages/VerifyEmailPage';
 import { WatchPage } from './pages/WatchPage';
-import { WelcomePage } from './pages/WelcomePage';
 import { AutoUpdate, UpdateToast } from './components/AutoUpdate';
 import { CrashFallback, NotFoundPage } from './components/ErrorState';
 import { LoadingScreen } from './components/LoadingScreen';
@@ -47,7 +46,7 @@ export function App() {
       {loading && <LoadingScreen />}
       <div className="app" inert={loading}>
         <header className="topbar">
-          <Link to="/" className="brand">
+          <Link to="/games" className="brand">
             <img src="/logo.png" alt="TRUESAVE" /> <span className="brand-name">TRUESAVE</span>
           </Link>
           <nav>
@@ -71,7 +70,7 @@ export function App() {
               moving to another page clears it. */}
           <ErrorBoundary FallbackComponent={CrashFallback} resetKeys={[pathname]}>
             <Routes>
-              <Route path="/" element={<WelcomePage />} />
+              <Route path="/" element={<Navigate to="/games" replace />} />
               <Route path="/games" element={<Home />} />
               <Route path="/games/:section" element={<CatalogPage />} />
               <Route path="/leaderboard" element={<LeaderboardPage />} />

@@ -13350,18 +13350,6 @@ msgstr "Exit full screen"
 msgid "Schermo intero"
 msgstr "Full screen"
 
-#: src/pages/WelcomePage.tsx
-msgid "Benvenuto in <0/><1>TRUESAVE</1>"
-msgstr "Welcome to <0/><1>TRUESAVE</1>"
-
-#: src/pages/WelcomePage.tsx
-msgid "Giochi da fare insieme, online o sullo stesso dispositivo."
-msgstr "Games to play together, online or on the same device."
-
-#: src/pages/WelcomePage.tsx
-msgid "Sfoglia i nostri giochi"
-msgstr "Browse our games"
-
 #: src/tournament/Bracket.tsx
 #: src/tournament/TournamentParts.tsx
 msgid "Finale"

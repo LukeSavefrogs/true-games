@@ -4,7 +4,7 @@ import { t, ph, msg } from '@lingui/core/macro';
 
 import { type CatalogPrefs, CATEGORY, type GameCategory, playerCounts } from '@veroplay/shared';
 import { ArrowLeft, Search, Star } from 'lucide-react';
-import { useEffect, useLayoutEffect, useState } from 'react';
+import { useEffect, useLayoutEffect, useRef, useState } from 'react';
 import { Link, useNavigate, useNavigationType, useParams } from 'react-router';
 import soonArt from '../assets/games/soon.webp';
 import { NotFoundPage } from '../components/ErrorState';
@@ -130,15 +130,31 @@ function Catalog({ section }: { section: SectionId }) {
       // Kept for this visit only.
     }
   };
+  // The search follows the page: a new choice made further down shows its games from the first one.
+  const listTop = useRef<HTMLDivElement>(null);
+  const [stuck, setStuck] = useState(false);
+  useEffect(() => {
+    if (!listTop.current) return;
+    // Out of sight above the page: the search is floating over the games.
+    const observer = new IntersectionObserver(([e]) => setStuck(!e.isIntersecting && e.boundingClientRect.top < 0));
+    observer.observe(listTop.current);
+    return () => observer.disconnect();
+  }, []);
+  const showFirst = () => {
+    if (listTop.current && listTop.current.getBoundingClientRect().top < 0) listTop.current.scrollIntoView();
+  };
   const changePlayers = (n: number[]) => {
+    showFirst();
     lastPlayers = n;
     setPlayers(n);
   };
   const changeCategories = (c: GameCategory[]) => {
+    showFirst();
     lastCategories = c;
     setCategories(c);
   };
   const changeQuery = (q: string) => {
+    showFirst();
     lastQuery = q;
     setQuery(q);
   };
@@ -165,7 +181,9 @@ function Catalog({ section }: { section: SectionId }) {
           onChange={changeSort}
         />
       </div>
+      <div ref={listTop} className="catalog-top" />
       <FilterMenu
+        stuck={stuck}
         playerCounts={counts}
         players={players}
         onPlayers={changePlayers}
