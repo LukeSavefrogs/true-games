@@ -267,4 +267,28 @@ test('DrawPass: three players draw the sentences of the game', async ({ browser 
     await expect(sentence(page)).toBeVisible();
   }
   expect(new Set(await Promise.all(pages.map((p) => sentence(p).innerText()))).size).toBe(3);
+
+  // A second finger on undo, redo or clear does nothing until the stroke is finished.
+  const page = pages[0];
+  await page.setViewportSize({ width: 1280, height: 800 });
+  const tool = (name: string) => page.getByRole('button', { name });
+  await drawLine(page, 0.1, 0.3);
+  await drawLine(page, 0.3, 0.5);
+  await drawLine(page, 0.5, 0.7);
+  await tool("Annulla l'ultima modifica").click();
+  await tool("Annulla l'ultima modifica").click();
+  await expect(strokes(page)).toHaveCount(1);
+  const box = (await page.locator('.dp-area .dp-paper').boundingBox())!;
+  await page.mouse.move(box.x + box.width * 0.2, box.y + box.height * 0.8);
+  await page.mouse.down();
+  await page.mouse.move(box.x + box.width * 0.5, box.y + box.height * 0.8, { steps: 4 });
+  for (const name of ['Ripeti la modifica annullata', "Annulla l'ultima modifica", 'Pulisci il foglio']) {
+    await tool(name).evaluate((button: HTMLElement) => button.click());
+  }
+  await page.mouse.move(box.x + box.width * 0.8, box.y + box.height * 0.8, { steps: 4 });
+  await page.mouse.up();
+  await expect(strokes(page)).toHaveCount(2);
+  await expect(tool('Ripeti la modifica annullata')).toBeDisabled();
+  await tool("Annulla l'ultima modifica").click();
+  await expect(strokes(page)).toHaveCount(1);
 });
