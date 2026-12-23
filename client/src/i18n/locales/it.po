@@ -4024,10 +4024,6 @@ msgid "Invitato"
 msgstr "Invitato"
 
 #: src/components/RoomInvites.tsx
-msgid "Notifiche attive"
-msgstr "Notifiche attive"
-
-#: src/components/RoomInvites.tsx
 #: src/components/ShareProfile.tsx
 msgid "Link copiato"
 msgstr "Link copiato"
@@ -4051,6 +4047,14 @@ msgstr "Invita"
 #: src/components/RoomInvites.tsx
 msgid "In squadra"
 msgstr "In squadra"
+
+#: src/components/RoomInvites.tsx
+msgid "Notifiche attive"
+msgstr "Notifiche attive"
+
+#: src/components/RoomInvites.tsx
+msgid "Oltre al link che mandi tu, riceve una notifica con l'invito, anche ad app chiusa."
+msgstr "Oltre al link che mandi tu, riceve una notifica con l'invito, anche ad app chiusa."
 
 #: src/components/RoomPlayers.tsx
 #: src/games/rubamazzo/RubamazzoTable.tsx

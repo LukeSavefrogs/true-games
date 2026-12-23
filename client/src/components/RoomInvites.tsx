@@ -1,3 +1,4 @@
+import { Popover } from '@base-ui/react/popover';
 import { t, ph } from '@lingui/core/macro';
 import { REINVITE_MS, type RoomView } from '@veroplay/shared';
 import { Bell, Check, Send, Share2, UserPlus, Users } from 'lucide-react';
@@ -88,11 +89,7 @@ export function RoomInvites({ room }: { room: RoomView }) {
                       <b>{f.name}</b>
                       <span className="person-status">
                         <PresenceTag status={f.status} />
-                        {offline && f.notifiable && (
-                          <span className="presence">
-                            <Bell size={13} aria-hidden /> {t`Notifiche attive`}
-                          </span>
-                        )}
+                        {offline && f.notifiable && <NotifiableTag />}
                       </span>
                     </span>
                     <span className="person-actions">
@@ -156,5 +153,23 @@ export function RoomInvites({ room }: { room: RoomView }) {
         </Dialog>
       )}
     </>
+  );
+}
+
+/** Tells that a friend gets notifications; passing over it or tapping it says what that means. */
+function NotifiableTag() {
+  return (
+    <Popover.Root>
+      <Popover.Trigger className="presence notifiable" openOnHover delay={150}>
+        <Bell size={13} aria-hidden /> <span>{t`Notifiche attive`}</span>
+      </Popover.Trigger>
+      <Popover.Portal>
+        <Popover.Positioner side="top" sideOffset={6} collisionPadding={8}>
+          <Popover.Popup className="tip" aria-label={t`Notifiche attive`}>
+            <Popover.Description>{t`Oltre al link che mandi tu, riceve una notifica con l'invito, anche ad app chiusa.`}</Popover.Description>
+          </Popover.Popup>
+        </Popover.Positioner>
+      </Popover.Portal>
+    </Popover.Root>
   );
 }
