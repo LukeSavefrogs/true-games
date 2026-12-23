@@ -844,8 +844,21 @@ h2,
 }
 /* Search by title, with the "Filtri" button and its panel (players, category). */
 .catalog-filters {
-  position: relative;
+  /* Floats over the games while they scroll. */
+  position: sticky;
+  top: calc(0.6rem + env(safe-area-inset-top));
+  z-index: 2;
   margin: 0 0 0.9rem;
+}
+.catalog-top {
+  scroll-margin-top: calc(0.6rem + env(safe-area-inset-top));
+}
+.catalog-filters :is(input, button) {
+  box-shadow: 0 3px 12px rgb(45 40 67 / 0.18);
+}
+/* A card reached with the keyboard stops below the search, not under it. */
+.game-card :is(.game-link, .star) {
+  scroll-margin-top: 9rem;
 }
 .filter-row {
   display: flex;

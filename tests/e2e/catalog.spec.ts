@@ -42,6 +42,17 @@ test('filters are cleared in another section', async ({ page }) => {
   await expect(search).toHaveValue('');
 });
 
+test('the search and the filters stay in sight, and a new search shows its first game', async ({ page }) => {
+  await open(page, '/games/all');
+  await page.locator('.game-card').last().scrollIntoViewIfNeeded();
+  const search = page.getByRole('searchbox', { name: 'Cerca un gioco' });
+  await expect(search).toBeInViewport({ ratio: 1 });
+  await expect(page.getByRole('button', { name: 'Filtri' })).toBeInViewport({ ratio: 1 });
+  // Enough games to scroll: without going back up, the first would stay out of sight.
+  await search.fill('a');
+  await expect(page.locator('.game-card strong').first()).toBeInViewport({ ratio: 1 });
+});
+
 test('a section opens at the top, even from a card further down', async ({ page }) => {
   await page.setViewportSize({ width: 375, height: 500 });
   await open(page, '/games');
