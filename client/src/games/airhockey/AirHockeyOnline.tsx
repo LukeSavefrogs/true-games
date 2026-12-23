@@ -133,6 +133,7 @@ export function AirHockeyOnline({ room, me, sendMove, streamMove }: OnlineGamePr
         frame={frame}
         me={me === null ? -1 : seat}
         table={view.table}
+        players={[view.players[0], view.players[1]]}
         names={[name(0), name(1)]}
         score={view.score}
         target={view.target}

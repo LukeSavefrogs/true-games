@@ -155,6 +155,7 @@ function ScopaLocalGame({ ids, rules, vsCpu, onChange }: GameProps) {
         name={name}
         canPlay={!!current && !isCpu(current) && current === viewer && !covered}
         onMove={(m) => current && play(m, current)}
+        you={vsCpu ? 'tu' : undefined}
         handCover={
           covered ? (
             <button className="sp-cover" onClick={() => setRevealed(current)}>

@@ -117,9 +117,6 @@
   color: var(--accent);
   border-color: color-mix(in srgb, var(--accent) 45%, var(--line));
 }
-.mole-mute {
-  flex: none;
-}
 
 .mole-timebar {
   width: 100%;
@@ -291,12 +288,6 @@
   color: var(--bad);
 }
 
-.mole-duel-players {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 0.5rem;
-  width: 100%;
-}
 .mole-duel-player {
   display: flex;
   align-items: center;

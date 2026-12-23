@@ -4,13 +4,13 @@ import type { ReactNode } from 'react';
 import { setAudioSettings, useAudioSettings } from '../audio';
 
 /** Speaker in the top bar (and in some games): silences or restores every sound at once. */
-export function MuteButton({ className = '' }: { className?: string }) {
+export function MuteButton() {
   const { muted } = useAudioSettings();
   const label = muted ? t`Attiva l'audio` : t`Disattiva l'audio`;
   return (
     <button
       type="button"
-      className={`sound-toggle ${className}`}
+      className="sound-toggle"
       aria-pressed={muted}
       aria-label={label}
       title={label}

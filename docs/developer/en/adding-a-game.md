@@ -32,6 +32,8 @@ The `TurnBasedGame` interface covers all of these. Look at the example game to s
 
 Show the time left with `TimerChip` and `useCountdown` (`client/src/components/TimerChip.tsx`). A game can add a **Details** button to the end screen with `useEndDetails` (`client/src/components/endDetails.ts`), e.g. for the points of the last hand.
 
+Show the players with `Seats` (`client/src/components/Seats.tsx`): it puts them in the bar of the game, or on the table where there is no room. Pass `keepGrid` if players are tapped or aimed at to play, and `info` for what is read once, such as the round: it goes below the list of the players. Open a window over the game with `Dialog` (`client/src/components/Dialog.tsx`), or with `PlayerDialog` for one about a player.
+
 In the local modes, keep the game's state (setup choices, the game, the score) with `useSaved` instead of `useState`, and wrap the table in `<SaveScope name="game">` (`client/src/games/saveLocal.tsx`). A reload then brings the game back; leaving the page forgets it.
 
 ## Single-player games

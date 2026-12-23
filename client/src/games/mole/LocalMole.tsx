@@ -16,7 +16,6 @@ import {
 import { Heart, Star, Timer, Trophy, Zap } from 'lucide-react';
 import { useEffect, useRef, useState } from 'react';
 import { playSound } from '../../audio';
-import { MuteButton } from '../../components/AudioSettings';
 import { EndScreen } from '../../components/EndScreen';
 import { tr } from '../../i18n';
 import { reportSolo } from '../../net/solo';
@@ -309,7 +308,6 @@ function MoleGame({ level, record, onRecord, onChange }: GameProps) {
           <Zap size={17} aria-hidden />
           <b>×{combo}</b>
         </div>
-        <MuteButton className="mole-mute" />
       </div>
       {timed && (
         <div className="mole-timebar" aria-hidden>

@@ -16,9 +16,23 @@ import {
   type HabaneroView,
   type PlayerId,
 } from '@veroplay/shared';
+import { Seats } from '../../components/Seats';
 import { FLIGHT, HABANERO } from '../../components/cards/timing';
 import { useTurnGap } from '../../components/cards/useTurnGap';
-import { ArrowLeft, ArrowRight, Check, Eye, Flame, Hand, PartyPopper, Shuffle, Skull, Timer, X } from 'lucide-react';
+import {
+  ArrowLeft,
+  ArrowRight,
+  Check,
+  Eye,
+  Flame,
+  Hand,
+  Layers,
+  PartyPopper,
+  Shuffle,
+  Skull,
+  Timer,
+  X,
+} from 'lucide-react';
 import { useEffect, useLayoutEffect, useMemo, useRef, useState, type ReactNode } from 'react';
 import { CardMotion, type ExtraFlight } from '../../components/cards/CardMotion';
 import { playSound } from '../../audio';
@@ -617,27 +631,34 @@ export function HabaneroTable({ view: v, name, canAct, you, onMove, tick, autoPa
 
   return (
     <CardMotion className="hb-root" trigger={v.seq} reset={me} from={flyFrom} to={flyTo} extra={flights}>
-      <div className={`hb-seats ${v.players.length > 4 ? 'many' : ''}`}>
-        {v.players.map((id, i) => (
-          <span
-            key={id}
-            data-seat={i}
-            data-spot={seatSpot(i)}
-            className={`hb-seat ${(v.discarding.length ? v.discarding.includes(i) : i === (v.actor ?? v.turn) && v.phase !== 'over') ? 'active' : ''} ${v.alive[i] ? '' : 'out'} ${v.winner === i ? 'won' : ''} ${handDrag.drag?.target?.kind === 'seat' && handDrag.drag.target.seat === i ? 'drop' : ''} ${droppable && !discarding && dragged && isAimed(dragged.kind) && targetsOf(dragged.kind).includes(i) ? 'can-drop' : ''}`}
-            style={{ ['--seat' as string]: seatColor(i) }}
-          >
-            {v.alive[i] ? null : <Skull size={14} aria-label={t`Fuori dalla partita`} />}
-            {name(id)}
-            {id === you && name(id) !== t`Tu` && <small>{t`(tu)`}</small>}
-            {v.alive[i] && (
-              <b className="hb-count" title={t`Carte in mano`}>
-                <CardBack className="hb-mini" /> {v.counts[i]}
-              </b>
-            )}
-            {i === v.turn && v.turnsLeft > 1 && v.phase !== 'over' && <em className="hb-turns">×{v.turnsLeft}</em>}
-          </span>
-        ))}
-      </div>
+      <Seats
+        seats={v.players.map((id, i) => ({
+          id,
+          color: seatColor(i),
+          active: v.discarding.length ? v.discarding.includes(i) : i === (v.actor ?? v.turn) && v.phase !== 'over',
+          won: v.winner === i,
+          out: !v.alive[i],
+          value: v.alive[i] ? (
+            <>
+              <Layers size={13} /> {v.counts[i]}
+            </>
+          ) : (
+            <Skull size={14} aria-label={t`Fuori dalla partita`} />
+          ),
+          valueLabel: v.alive[i] ? t`Carte in mano` : undefined,
+          tag: i === v.turn && v.turnsLeft > 1 && v.phase !== 'over' ? `×${v.turnsLeft}` : undefined,
+          spot: seatSpot(i),
+          className:
+            handDrag.drag?.target?.kind === 'seat' && handDrag.drag.target.seat === i
+              ? 'drop'
+              : droppable && !discarding && dragged && isAimed(dragged.kind) && targetsOf(dragged.kind).includes(i)
+                ? 'can-drop'
+                : undefined,
+        }))}
+        name={name}
+        you={you}
+        keepGrid
+      />
 
       <p className={`status with-icon steady ${v.phase === 'over' ? 'done' : ''}`}>
         {status}

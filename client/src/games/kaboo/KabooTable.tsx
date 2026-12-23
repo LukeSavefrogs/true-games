@@ -12,6 +12,7 @@ import {
 } from '@veroplay/shared';
 import { Eye, Megaphone, PartyPopper, Repeat2, Timer, Zap } from 'lucide-react';
 import { useEffect, useLayoutEffect, useRef, useState, type ReactNode } from 'react';
+import { SeatMark, Seats } from '../../components/Seats';
 import { TurnBanner } from '../../components/TurnBanner';
 import { listNames, tr } from '../../i18n';
 import { useCountdown } from '../../components/TimerChip';
@@ -316,6 +317,8 @@ export function KabooTable({ view: v, name, canAct, you, onMove, tick }: Props) 
         className={`kb-player ${isMe ? 'me' : ''} ${owner === v.turn && v.phase === 'play' ? 'active' : ''} ${owner === v.caller ? 'locked' : ''}`}
         style={{ ['--seat' as string]: seatColor(owner) }}
       >
+        {/* Not over the right corner of a card: the eye of who looks at it goes there. */}
+        <SeatMark id={v.players[owner]} name={name(v.players[owner])} size={19} />
         <div className="kb-grid" style={{ ['--cols' as string]: Math.max(2, Math.ceil(cards.length / 2)) }}>
           {cards.map((sv, slot) => {
             const shown =
@@ -363,24 +366,19 @@ export function KabooTable({ view: v, name, canAct, you, onMove, tick }: Props) 
 
   return (
     <div ref={root} className="kb-root">
-      <div className="kb-seats">
-        {v.players.map((id, i) => (
-          <span
-            key={id}
-            className={`kb-seat ${i === v.turn && v.phase === 'play' ? 'active' : ''} ${v.winners?.includes(i) ? 'won' : ''}`}
-            style={{ ['--seat' as string]: seatColor(i) }}
-          >
-            {name(id)}
-            {id === you && name(id) !== t`Tu` && <small>{t`(tu)`}</small>}
-            {target !== null && (
-              <b className="kb-total" title={t`Punti`}>
-                {v.totals[i]}
-              </b>
-            )}
-            {i === v.caller && <em className="kb-called">Change!</em>}
-          </span>
-        ))}
-      </div>
+      <Seats
+        seats={v.players.map((id, i) => ({
+          id,
+          color: seatColor(i),
+          active: i === v.turn && v.phase === 'play',
+          won: v.winners?.includes(i),
+          value: target !== null ? v.totals[i] : undefined,
+          valueLabel: t`Punti`,
+          tag: i === v.caller ? 'Change!' : undefined,
+        }))}
+        name={name}
+        you={you}
+      />
 
       {(target !== null || v.rules.timer > 0) && (
         <p className="kb-rules">

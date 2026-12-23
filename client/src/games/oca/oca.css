@@ -1,4 +1,5 @@
-.oca-area {
+.oca-area,
+.game-bar {
   /* Watercolor red, green, yellow and blue pawns, as in Ludo. */
   --oca-0: light-dark(#e0646a, #ff9a9e);
   --oca-1: light-dark(#3a9e68, #86ddaa);
@@ -28,6 +29,13 @@
 }
 .oca-area .c3 {
   --c: var(--oca-3);
+}
+
+.oca-play {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.8rem;
 }
 
 /* The board (3:4.2, like a printed one) takes the room left by the controls below it. */
@@ -227,39 +235,6 @@
   text-align: center;
   font-size: 0.9rem;
 }
-.oca-players {
-  display: flex;
-  gap: 0.4rem;
-  flex-wrap: wrap;
-  justify-content: center;
-}
-.oca-players span {
-  display: flex;
-  align-items: center;
-  gap: 0.35rem;
-  padding: 0.25rem 0.65rem;
-  border-radius: 999px;
-  background: var(--bg-2);
-  border: 2px solid transparent;
-  color: var(--muted);
-  font-size: 0.85rem;
-}
-.oca-players span::before {
-  content: "";
-  width: 0.7rem;
-  height: 0.7rem;
-  border-radius: 50%;
-  background: var(--c);
-}
-.oca-players span.active {
-  border-color: var(--c);
-  color: var(--text);
-  font-weight: 700;
-}
-.oca-players small {
-  opacity: 0.85;
-  gap: 0.15rem;
-}
 
 .oca-roll {
   display: flex;
@@ -282,6 +257,51 @@
   flex-direction: column;
   align-items: center;
   gap: 0.1rem;
+}
+
+/* On a computer, or a phone on its side, the dice are beside the board, which takes the whole height. */
+@media (min-width: 560px) and (orientation: landscape), (min-width: 1100px) {
+  .oca-area:not(.watch *) {
+    /* The dice, and what is around the board: the bar of the game, and the site's own where it shows. */
+    --side: clamp(10rem, 30vw, 19rem);
+    --around: 9rem;
+    --above: 1.6rem;
+    --tall: calc(100dvh - 1rem);
+  }
+  .oca-area:not(.watch *) .oca-play {
+    /* Without the site's bar, in the middle of the screen. */
+    min-height: var(--tall);
+    flex-direction: row;
+    justify-content: center;
+    gap: 1.5rem;
+  }
+  .oca-area:not(.watch *) .oca-board {
+    width: min(600px, 100vw - var(--side) - var(--around), (100dvh - var(--above)) * 300 / 420);
+    min-width: 0;
+  }
+  .oca-area:not(.watch *) .oca-controls {
+    box-sizing: border-box;
+    width: var(--side);
+    text-align: center;
+  }
+}
+/* Room for two lines, so the dice don't move when a text gets longer. */
+@media (min-width: 560px) and (max-width: 1099px) and (orientation: landscape) {
+  .oca-area:not(.watch *) :is(.status, .oca-note) {
+    min-height: 2lh;
+    justify-content: center;
+  }
+}
+@media (min-width: 900px) and (min-height: 501px) {
+  .oca-area:not(.watch *) {
+    --above: 8rem;
+    --tall: 0;
+  }
+}
+@media (min-width: 1100px) {
+  .oca-area:not(.watch *) {
+    --around: 21rem;
+  }
 }
 
 @media (prefers-reduced-motion: reduce) {

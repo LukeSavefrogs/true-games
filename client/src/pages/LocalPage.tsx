@@ -1,9 +1,9 @@
 import { t } from '@lingui/core/macro';
-import { ArrowLeft } from 'lucide-react';
 import { useState } from 'react';
-import { Link, useNavigate, useParams } from 'react-router';
+import { useNavigate, useParams } from 'react-router';
 import { useBackGuard } from '../components/backGuard';
 import { ErrorState, GamesLink } from '../components/ErrorState';
+import { GameFrame } from '../components/GameFrame';
 import { LeaveGameDialog } from '../components/LeaveGameDialog';
 import { RulesButton } from '../components/RulesButton';
 import { SuspendedGuard } from '../components/SuspendedGuard';
@@ -41,33 +41,25 @@ export function LocalPage() {
   }
   return (
     <>
-      <div className="room-head">
-        <Link
-          to={`/game/${game.id}`}
-          className="back"
-          onClick={(e) => {
-            if (!midGame) return;
-            e.preventDefault();
-            setConfirmLeave(true);
-          }}
-        >
-          <ArrowLeft size={18} /> {tr(game.name)}
-        </Link>
-        <RulesButton Rules={game.Rules} title={tr(game.name)} discreet />
-      </div>
-      {isResumable(game.id, mode!) ? (
-        // It asks itself, once a game is started (its menu alone ends nothing).
-        <game.Local mode={mode as LocalMode} />
-      ) : (
-        // Playing another game ends the ones left halfway, once confirmed.
-        <SuspendedGuard key={`${game.id}/${mode}`} onCancel={() => navigate(`/game/${game.id}`)}>
-          {/* A reload brings the game back; leaving the page forgets it. */}
-          <SaveScope key={`${game.id}/${mode}`} name={`${game.id}/${mode}`} page>
-            <game.Local mode={mode as LocalMode} />
-            {!game.solo && (mode === 'cpu' || mode === 'local') && <ReportLocalGames gameId={game.id} mode={mode} />}
-          </SaveScope>
-        </SuspendedGuard>
-      )}
+      <GameFrame
+        title={tr(game.name)}
+        rules={<RulesButton Rules={game.Rules} title={tr(game.name)} discreet />}
+        onExit={() => (midGame ? setConfirmLeave(true) : leave())}
+      >
+        {isResumable(game.id, mode!) ? (
+          // It asks itself, once a game is started (its menu alone ends nothing).
+          <game.Local mode={mode as LocalMode} />
+        ) : (
+          // Playing another game ends the ones left halfway, once confirmed.
+          <SuspendedGuard key={`${game.id}/${mode}`} onCancel={() => navigate(`/game/${game.id}`)}>
+            {/* A reload brings the game back; leaving the page forgets it. */}
+            <SaveScope key={`${game.id}/${mode}`} name={`${game.id}/${mode}`} page>
+              <game.Local mode={mode as LocalMode} />
+              {!game.solo && (mode === 'cpu' || mode === 'local') && <ReportLocalGames gameId={game.id} mode={mode} />}
+            </SaveScope>
+          </SuspendedGuard>
+        )}
+      </GameFrame>
       <LeaveGameDialog
         open={confirmLeave && midGame}
         onLeave={leave}

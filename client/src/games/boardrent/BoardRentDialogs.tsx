@@ -27,40 +27,12 @@ import {
   type BoardRentTrade,
   type BoardRentView,
 } from '@veroplay/shared';
-import { ArrowLeftRight, Hammer, HandCoins, KeyRound, X } from 'lucide-react';
-import { useEffect, useRef, useState, type ReactNode } from 'react';
+import { ArrowLeftRight, Hammer, HandCoins, KeyRound } from 'lucide-react';
+import { useState, type ReactNode } from 'react';
+import { Dialog } from '../../components/Dialog';
 import { tr } from '../../i18n';
 import { Buildings, money, Pawn, squareName } from './BoardRentBoard';
 import { timesText } from './log';
-
-interface DialogProps {
-  title: string;
-  className?: string;
-  onClose: () => void;
-  children: ReactNode;
-}
-
-function Dialog({ title, className = '', onClose, children }: DialogProps) {
-  const ref = useRef<HTMLDialogElement>(null);
-  useEffect(() => ref.current?.showModal(), []);
-  return (
-    <dialog
-      ref={ref}
-      className={`modal br-dialog ${className}`}
-      aria-label={title}
-      onClose={onClose}
-      onClick={(e) => e.target === ref.current && ref.current.close()}
-    >
-      <div className="rules-head">
-        <h2>{title}</h2>
-        <button className="icon-btn" onClick={() => ref.current?.close()} aria-label={t`Chiudi`}>
-          <X size={18} />
-        </button>
-      </div>
-      {children}
-    </dialog>
-  );
-}
 
 interface TableProps {
   view: BoardRentView;
@@ -116,7 +88,7 @@ export function DeedDialog({ view, name, busy, onMove, onClose, at }: TableProps
   const mine = owner !== null && owner === view.me;
 
   return (
-    <Dialog title={t`Contratto`} className="br-deed-dialog" onClose={onClose}>
+    <Dialog title={t`Contratto`} className="br-dialog br-deed-dialog" onClose={onClose}>
       <article className="br-deed">
         <header className={sq.kind === 'street' ? `g-${sq.group}` : `k-${sq.kind}`}>
           <h3>{squareName(at)}</h3>
@@ -235,7 +207,7 @@ export function EstateDialog({
   const owned = boardRentOwned(view, player);
   const cards = view.freeCards[player].length;
   return (
-    <Dialog title={t`Proprietà`} onClose={onClose}>
+    <Dialog title={t`Proprietà`} className="br-dialog" onClose={onClose}>
       <PlayerChips view={view} name={name} players={view.players.map((_, i) => i)} value={player} onPick={setPlayer} />
       {owned.length === 0 && <p className="hint">{t`Nessuna proprietà.`}</p>}
       <ul className="br-list">
@@ -280,7 +252,7 @@ export function RedeemDialog({ view, busy, onMove, onClose }: Omit<TableProps, '
   const error = busy ? t`Non puoi farlo adesso` : result.error === null ? null : tr(result.error);
   const cash = view.cash[me] ?? 0;
   return (
-    <Dialog title={t`Togli ipoteche`} onClose={onClose}>
+    <Dialog title={t`Togli ipoteche`} className="br-dialog" onClose={onClose}>
       <p className="hint">{t`Scegli le proprietà: paghi tutto insieme, ipoteca più il 10%.`}</p>
       <div className="br-buttons">
         <button className="btn small" disabled={at.length === mortgaged.length} onClick={() => setPicked(mortgaged)}>
@@ -375,7 +347,7 @@ export function RaiseDialog({ view, busy, onMove, onClose }: Omit<TableProps, 'n
   };
 
   return (
-    <Dialog title={t`Vendi e ipoteca`} onClose={onClose}>
+    <Dialog title={t`Vendi e ipoteca`} className="br-dialog" onClose={onClose}>
       <p className="hint">
         {t`Scegli le case da vendere e le proprietà da ipotecare: si fa tutto insieme. Per ipotecare un gruppo, prima vendi tutte le sue case.`}
       </p>
@@ -514,7 +486,7 @@ export function BuildDialog({ view, busy, onMove, onClose }: TableProps) {
   const groups = Object.values(BOARD_RENT_GROUPS).filter((g) => view.me >= 0 && boardRentHasGroup(view, view.me, g[0]));
   const can = (type: BoardRentEstate, at: number) => !busy && boardRentEstateError(view, view.me, type, at) === null;
   return (
-    <Dialog title={t`Costruisci`} onClose={onClose}>
+    <Dialog title={t`Costruisci`} className="br-dialog" onClose={onClose}>
       <p className="hint">
         {groups.length && view.landing
           ? t`Puoi costruire solo sulla proprietà dove ti sei appena fermato, se hai tutto il gruppo. Dopo 4 case viene l'albergo. Vendendo riprendi metà del costo.`
@@ -650,7 +622,7 @@ export function TradeDialog({ view, name, busy, onMove, onClose, counter }: Tabl
   return (
     <Dialog
       title={counter ? t`Rilancia a ${ph({ name: name(to) })}` : t`Proponi uno scambio`}
-      className="br-trade-dialog"
+      className="br-dialog br-trade-dialog"
       onClose={onClose}
     >
       {!counter && (
@@ -716,7 +688,7 @@ export const BuildIcon = Hammer;
 export function DealtDialog({ view, name, onClose }: Pick<TableProps, 'view' | 'name' | 'onClose'>) {
   const dealt = view.log.flatMap(({ event }) => (event.kind === 'dealt' ? [event] : []));
   return (
-    <Dialog title={t`Proprietà assegnate`} onClose={onClose}>
+    <Dialog title={t`Proprietà assegnate`} className="br-dialog" onClose={onClose}>
       {dealt.map(({ player, properties }) => (
         <section key={player} className="br-dealt">
           <h3>

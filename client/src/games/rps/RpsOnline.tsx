@@ -14,6 +14,7 @@ export function RpsOnline({ room, me, sendMove }: OnlineGameProps) {
       <RpsTable
         view={view}
         names={[name(0), name(1)]}
+        players={[view.players[0], view.players[1]]}
         onPick={me ? (sign) => sendMove({ sign }) : undefined}
         tick={view}
         reveal={reveal}

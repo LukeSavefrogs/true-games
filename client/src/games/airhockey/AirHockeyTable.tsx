@@ -3,6 +3,7 @@ import type { AirHockeyState, AirHockeyTable as TableStyle } from '@veroplay/sha
 import { useEffect, useRef, useState } from 'react';
 import { playSound } from '../../audio';
 import { AirHockeyBoard, LOOKS } from './AirHockeyBoard';
+import { Seats } from '../../components/Seats';
 import './airhockey.css';
 
 interface Props {
@@ -10,6 +11,8 @@ interface Props {
   /** The viewer's seat, -1 for spectators. */
   me: number;
   table: TableStyle;
+  /** Ids and names of the two players. */
+  players?: [string, string];
   names: [string, string];
   score: [number, number];
   target: number;
@@ -19,30 +22,28 @@ interface Props {
 }
 
 /** Scoreboard, table and the "Gol!" that flashes on every goal. */
-export function AirHockeyTable({ frame, me, table, names, score, target, onAim, notice }: Props) {
+export function AirHockeyTable({ frame, me, table, players = ['0', '1'], names, score, target, onAim, notice }: Props) {
   const seat = me === 1 ? 1 : 0;
   const flash = useGoalFlash(score);
   const look = LOOKS[table];
-  const side = (i: number) => (
-    <div className={`ah-side${i === seat ? ' mine' : ''}`}>
-      <span className="ah-dot" style={{ background: look.mallets[i] }} aria-hidden />
-      <span className="ah-name">{i === me ? t`Tu` : names[i]}</span>
-      <b key={score[i]} className="ah-goals">
-        {score[i]}
-      </b>
-    </div>
-  );
   let goalText = '';
   if (flash)
     goalText = flash.seat === me ? t`Gol!` : me >= 0 ? t`Gol subito!` : t`Gol di ${ph({ name: names[flash.seat] })}!`;
 
   return (
     <div className="ah-wrap">
-      <div className="ah-score">
-        {side(1 - seat)}
-        <span className="ah-target">{t`a ${ph({ n: target })} gol`}</span>
-        {side(seat)}
-      </div>
+      {/* Your side is the near one, so you come last. */}
+      <Seats
+        seats={[1 - seat, seat].map((i) => ({
+          id: players[i],
+          color: look.mallets[i],
+          value: score[i],
+          valueLabel: t`Gol`,
+        }))}
+        name={(id) => names[players.indexOf(id)]}
+        you={me >= 0 ? players[me] : null}
+      />
+      <span className="ah-target">{t`a ${ph({ n: target })} gol`}</span>
       <div className="ah-stage">
         <AirHockeyBoard frame={frame} seat={seat} table={table} onAim={onAim} label={t`Tavolo da air hockey`} />
         {notice && (

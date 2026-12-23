@@ -1,7 +1,6 @@
 import { ph, t } from '@lingui/core/macro';
 import { FIVEDICE_POINTS, FIVEDICE_UPPER, fiveDiceScore, type FiveDiceBox } from '@veroplay/shared';
-import { X } from 'lucide-react';
-import { forwardRef } from 'react';
+import { Dialog } from '../../components/Dialog';
 import { tr } from '../../i18n';
 import { BOX_NAMES } from './boxes';
 import { DieFace } from '../../components/dice';
@@ -76,28 +75,12 @@ export function BoxExample({ box }: { box: FiveDiceBox }) {
 }
 
 /** Dialog that shows a box with an example roll. */
-export const BoxDialog = forwardRef<HTMLDialogElement, { box: FiveDiceBox | null }>(function BoxDialog({ box }, ref) {
-  const close = () => (ref as React.RefObject<HTMLDialogElement | null>).current?.close();
+export function BoxDialog({ box, onClose }: { box: FiveDiceBox; onClose: () => void }) {
   return (
-    <dialog
-      ref={ref}
-      className="modal fd-box-dialog"
-      onClick={(e) => e.target === e.currentTarget && close()}
-      aria-label={box ? tr(BOX_NAMES[box]) : ''}
-    >
-      {box && (
-        <>
-          <div className="rules-head">
-            <h2>{tr(BOX_NAMES[box])}</h2>
-            <button className="icon-btn" onClick={close} aria-label={t`Chiudi`}>
-              <X size={18} />
-            </button>
-          </div>
-          <p>{BOX_HELP[box].text()}</p>
-          <BoxExample box={box} />
-          <p className="fd-example-points">{t`In questo esempio: ${ph({ points: fiveDiceScore(box, BOX_HELP[box].example) })} punti`}</p>
-        </>
-      )}
-    </dialog>
+    <Dialog title={tr(BOX_NAMES[box])} className="fd-box-dialog" onClose={onClose}>
+      <p>{BOX_HELP[box].text()}</p>
+      <BoxExample box={box} />
+      <p className="fd-example-points">{t`In questo esempio: ${ph({ points: fiveDiceScore(box, BOX_HELP[box].example) })} punti`}</p>
+    </Dialog>
   );
-});
+}

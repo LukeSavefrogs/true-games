@@ -3,6 +3,7 @@ import { BATTLESHIP_MAP_NAMES, type BattleshipPlacement, type BattleshipView, ty
 import { Anchor } from 'lucide-react';
 import { useEffect, useRef, type ReactNode } from 'react';
 import { playSound } from '../../audio';
+import { Seats } from '../../components/Seats';
 import { TimerChip, useCountdown } from '../../components/TimerChip';
 import { TurnBanner } from '../../components/TurnBanner';
 import { tr } from '../../i18n';
@@ -35,16 +36,18 @@ export function BattleshipTable({ view, name, you, tagYou = false, canFire, onFi
   const current = over || view.placing ? null : view.players[view.turn];
   const timeLeft = useCountdown(view.timeLeft, tick);
   useShotSound(view);
-  const label = (id: PlayerId) => (tagYou && id === you ? t`${ph({ name: name(id) })} (tu)` : name(id));
 
   const players = (
-    <div className="scoreline">
-      {view.players.map((id, i) => (
-        <span key={id} className={`with-icon ${id === current ? 'active' : ''}`}>
-          <Anchor size={16} color={COLORS[i]} /> {label(id)}
-        </span>
-      ))}
-    </div>
+    <Seats
+      seats={view.players.map((id, i) => ({
+        id,
+        color: COLORS[i],
+        active: id === current,
+        icon: <Anchor size={16} color={COLORS[i]} />,
+      }))}
+      name={name}
+      you={tagYou ? you : null}
+    />
   );
   const mapLine = <p className="hint">{t`Mappa: ${ph({ map: tr(BATTLESHIP_MAP_NAMES[view.map]) })}`}</p>;
 

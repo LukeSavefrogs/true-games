@@ -11,6 +11,9 @@
   flex-direction: column;
   gap: 0.7rem;
 }
+.scopa > .status {
+  justify-content: center;
+}
 
 /* Card */
 .sp-card {
@@ -59,7 +62,7 @@
   border-width: 2px;
 }
 .sp-card.small.sp-back {
-  --card-w: 22px;
+  --card-w: 30px;
   border-width: 1.5px;
 }
 .sp-empty {
@@ -91,112 +94,88 @@ button.sp-card:disabled {
   opacity: 0.45;
 }
 
-/* Score */
-.sp-scores {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 0.5rem;
-}
-.sp-score {
+/* Captures of each side */
+.sp-taken {
   display: flex;
-  flex-direction: column;
-  align-items: center;
-  padding: 0.4rem 0.5rem;
-  border-radius: 12px;
-  background: var(--card);
-  border: 1px solid var(--line);
-  border-top: 4px solid var(--side);
-  font-size: 0.8rem;
-  text-align: center;
-}
-.sp-score-name {
-  font-weight: 600;
-  font-size: 0.85rem;
-}
-.sp-score b {
-  font-size: 1.6rem;
-  color: var(--side);
-  line-height: 1.1;
-}
-.sp-round {
-  grid-column: 1 / -1;
-  text-align: center;
-  font-size: 0.8rem;
-}
-
-/* Other players */
-.sp-seats {
-  display: flex;
-  gap: 0.4rem;
+  flex-wrap: wrap;
   justify-content: center;
+  gap: 0.3rem 0.8rem;
 }
-.sp-seats .sp-seat {
-  flex: 0 1 auto;
-  min-width: 0;
-  padding: 0.35rem 0.5rem;
-}
-.sp-seats .sp-seat-name {
-  max-width: 100%;
-  overflow: hidden;
-  text-overflow: ellipsis;
-  white-space: nowrap;
-}
-.sp-partner {
-  font-size: 0.72rem;
-  margin-top: -0.3rem;
-}
-.sp-seat,
-.sp-me {
-  display: flex;
-  flex-direction: column;
+.sp-taken > span {
+  display: inline-flex;
   align-items: center;
   gap: 0.3rem;
-  padding: 0.4rem 0.7rem;
-  border-radius: 12px;
-  background: var(--card);
-  border: 2px solid var(--line);
-  border-left: 5px solid var(--side);
-  transition: border-color 0.2s;
 }
-.sp-seat.active,
-.sp-me.active {
-  border-color: var(--side);
+
+/* Other players, on the table */
+.sp-seats {
+  grid-area: seats;
+  display: flex;
+  gap: 0.6rem;
+  justify-content: space-evenly;
 }
-.sp-seat-name {
-  font-weight: 600;
-  font-size: 0.9rem;
+.sp-seat {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.25rem;
+  min-width: 0;
+}
+.sp-seat .seat-label {
+  max-width: 100%;
+  font-size: 0.8rem;
+  font-weight: 700;
 }
 .sp-backs {
   display: flex;
-  gap: 3px;
-  min-height: 35px;
+  min-height: 48px;
   align-items: center;
+}
+.sp-backs .sp-card + .sp-card {
+  margin-left: -14px;
 }
 
 /* Table */
 .sp-board {
-  display: flex;
+  display: grid;
+  grid-template: "seats seats" auto "deck table" 1fr / auto 1fr;
   gap: 0.6rem;
   align-items: center;
-  padding: 0.7rem;
+  padding: 0.6rem 0.7rem;
   /* Room for two rows of cards on the table, so the hand doesn't move when a second row starts. */
-  min-height: calc(clamp(46px, 14vw, 72px) * 1.6 * 2 + 0.4rem + 1.4rem);
-  background: color-mix(in srgb, var(--ok) 16%, var(--bg-2));
+  min-height: calc(clamp(46px, 14vw, 72px) * 1.6 * 2 + 0.4rem + 1.8rem + 72px);
+  background: radial-gradient(
+    ellipse at center,
+    color-mix(in srgb, var(--ok) 22%, var(--card)),
+    color-mix(in srgb, var(--ok) 8%, var(--card))
+  );
   border: 1px solid var(--line);
   margin: 6px;
 }
 .sp-deck {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: 0.2rem;
-  font-size: 0.8rem;
+  grid-area: deck;
+  position: relative;
+  line-height: 0;
 }
-.sp-deck .sp-card {
-  --card-w: 30px;
+.sp-board .sp-deck .sp-card {
+  --card-w: 44px;
+}
+.sp-count {
+  line-height: 1.5;
+  position: absolute;
+  left: -4px;
+  bottom: -6px;
+  min-width: 22px;
+  padding: 0 5px;
+  border-radius: 999px;
+  font-size: 0.75rem;
+  font-weight: 800;
+  text-align: center;
+  background: var(--text);
+  color: var(--bg);
 }
 .sp-table {
-  flex: 1;
+  grid-area: table;
   display: flex;
   flex-wrap: wrap;
   gap: 0.4rem;
@@ -219,6 +198,9 @@ button.sp-card:disabled {
   margin: 0;
   min-height: 50px;
   animation: pop 0.25s ease-out;
+}
+.sp-mini .sp-card {
+  --card-w: 30px;
 }
 .sp-mini {
   display: inline-flex;
@@ -264,9 +246,10 @@ button.sp-card:disabled {
 
 /* My hand */
 .sp-me {
-  border-left-width: 2px;
-  border-bottom: 5px solid var(--side);
-  padding: 0.5rem;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.3rem;
 }
 .sp-hand {
   display: flex;

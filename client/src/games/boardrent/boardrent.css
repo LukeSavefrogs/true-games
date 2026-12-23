@@ -1,7 +1,8 @@
 /* Pastel paper board; names, prices and borders in ink, to read them at a glance. */
 .br-table,
 .br-dialog,
-.turn-banner {
+.turn-banner,
+.game-bar {
   /* Players: dark enough for the white drawing on them, in both themes. */
   --br-p0: #2e7d32;
   --br-p1: #a1279e;
@@ -18,7 +19,7 @@
   --br-house: light-dark(#2a7d4f, #8fdcae);
   --br-hotel: light-dark(#c03a2b, #ff9a8f);
 }
-:is(.br-table, .br-dialog, .turn-banner) {
+:is(.br-table, .br-dialog, .turn-banner, .game-bar) {
   & .p0 {
     --c: var(--br-p0);
   }
@@ -124,55 +125,25 @@
   }
 }
 
-/* Players */
-.br-players {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(min(30%, 150px), 1fr));
-  gap: 0.4rem;
-  padding: 0;
-  list-style: none;
+/* Spectator screen: beside the names the table needs a width, or the board shrinks to nothing. */
+.watch .game-area:has(.br-table) {
+  flex: 1;
+  min-width: 0;
 }
-/* Four players: two rows of two, not three and one. */
-.br-players:has(li:nth-child(4):last-child) {
-  grid-template-columns: repeat(2, minmax(0, 1fr));
+
+/* Players (none here when they are in the bar of the room) */
+.br-players:empty {
+  display: none;
 }
-.br-players button {
-  position: relative;
-  display: grid;
-  grid-template-columns: auto minmax(0, 1fr);
-  align-items: center;
-  column-gap: 0.4rem;
-  width: 100%;
-  padding: 0.35rem 0.5rem;
-  border: 2px solid var(--line);
-  border-radius: 12px;
-  background: var(--card);
-  text-align: start;
-  line-height: 1.2;
+.seat .br-pawn {
+  width: 1.7rem;
+  height: 1.7rem;
 }
-.br-players button.active {
-  border-color: var(--c);
-  background: color-mix(in srgb, var(--c) 12%, var(--card));
-}
-.br-players button.out {
-  opacity: 0.55;
-}
-.br-players .br-pawn {
-  grid-row: span 2;
-}
-.br-player-name {
-  overflow: hidden;
-  font-size: 0.85rem;
-  text-overflow: ellipsis;
-  white-space: nowrap;
-}
-.br-players b {
-  font-variant-numeric: tabular-nums;
+.seat.row .br-pawn {
+  width: 1.3rem;
+  height: 1.3rem;
 }
 .br-jailed {
-  position: absolute;
-  top: 0.35rem;
-  right: 0.4rem;
   width: 1rem;
   height: 1rem;
   border: 2px solid var(--text);

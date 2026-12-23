@@ -149,62 +149,12 @@
   gap: 0.6rem;
   width: 100%;
 }
-.hb-seats {
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: center;
-  gap: 0.35rem;
-}
-.hb-seat {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.35rem;
-  padding: 0.3rem 0.65rem;
-  border-radius: 999px;
-  background: var(--card);
-  border: 2px solid transparent;
-  color: var(--muted);
-  font-size: 0.9rem;
-}
-.hb-seat::before {
-  content: "";
-  display: inline-block;
-  width: 0.65rem;
-  height: 0.65rem;
-  border-radius: 50%;
-  background: var(--seat);
-}
-.hb-seat.active {
-  border-color: var(--seat);
-  color: var(--text);
-  font-weight: 700;
-}
-.hb-seat.won {
-  border-color: var(--gold);
-  color: var(--gold);
-}
-.hb-seat.out {
-  opacity: 0.55;
-  text-decoration: line-through;
-}
-.hb-seat small {
-  opacity: 0.8;
-}
 .hb-count {
   display: inline-flex;
   align-items: center;
   gap: 0.2rem;
   color: var(--text);
   font-variant-numeric: tabular-nums;
-}
-.hb-turns {
-  font-style: normal;
-  font-weight: 800;
-  font-size: 0.75rem;
-  padding: 0.05rem 0.4rem;
-  border-radius: 6px;
-  background: color-mix(in srgb, var(--hb-red) 18%, var(--card));
-  color: var(--hb-red);
 }
 .hb-timer {
   display: inline-flex;
@@ -217,12 +167,6 @@
 .hb-timer.urgent {
   color: var(--bad);
   font-weight: 700;
-}
-
-/* 5 or 6 players: two or three seats per row on a phone. */
-.hb-seats.many .hb-seat {
-  padding: 0.2rem 0.5rem;
-  font-size: 0.85rem;
 }
 
 /* Table */
@@ -627,12 +571,13 @@ button.hb-pile:not(:disabled) {
   outline-color: var(--gold);
   background: color-mix(in srgb, var(--gold) 18%, var(--card));
 }
-.hb-seat.can-drop {
-  border-style: dashed;
-  border-color: var(--seat);
+/* An outline: beside the thin bar the players have no border. */
+.seat:is(.can-drop, .drop) {
+  outline: 2px dashed var(--seat);
+  outline-offset: -2px;
 }
-.hb-seat.drop {
-  border-style: solid;
+.seat.drop {
+  outline-style: solid;
   background: color-mix(in srgb, var(--seat) 25%, var(--card));
   color: var(--text);
 }

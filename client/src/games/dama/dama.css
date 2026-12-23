@@ -12,16 +12,6 @@
 .dama-setup {
   width: min(94vw, 460px);
 }
-.dama-players {
-  align-items: center;
-}
-.dama-players > span {
-  gap: 0.35rem;
-}
-.dama-count {
-  color: var(--muted);
-  font-weight: 600;
-}
 .dama-notice {
   min-height: 1.4em;
   margin: 0;
@@ -180,6 +170,13 @@
   to {
     opacity: 0;
     transform: scale(0.6);
+  }
+}
+
+/* Beside the thin bar the game has less than the width of the screen. */
+@media (min-width: 560px) and (max-width: 1099px) and (orientation: landscape) {
+  .dama-frame {
+    max-width: 100%;
   }
 }
 

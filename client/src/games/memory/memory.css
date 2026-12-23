@@ -6,12 +6,6 @@
 .mem-setup {
   width: min(94vw, 460px);
 }
-.mem-players {
-  align-items: center;
-}
-.mem-players > span {
-  gap: 0.35rem;
-}
 .mem-notice {
   min-height: 1.4em;
   margin: 0;

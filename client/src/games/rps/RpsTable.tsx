@@ -2,6 +2,7 @@ import { ph, plural, t } from '@lingui/core/macro';
 import type { RpsRound, RpsSign, RpsView } from '@veroplay/shared';
 import { Check } from 'lucide-react';
 import { tr } from '../../i18n';
+import { Seats } from '../../components/Seats';
 import { TimerChip, useCountdown } from '../../components/TimerChip';
 import { BeatsChart, beatLine, CHANT, SignIcon, signName } from './signs';
 import './rps.css';
@@ -10,6 +11,8 @@ interface Props {
   view: RpsView;
   /** Names of the two players, by index. */
   names: [string, string];
+  /** Their ids, online. */
+  players?: [string, string];
   /** Sends a choice; missing for spectators. */
   onPick?: (sign: RpsSign) => void;
   /** Changes with every new state, to restart the countdown. */
@@ -44,7 +47,7 @@ function scoreOf(history: RpsRound[]) {
   return { wins, series };
 }
 
-export function RpsTable({ view, names, onPick, tick, reveal, markYou = true }: Props) {
+export function RpsTable({ view, names, players = ['0', '1'], onPick, tick, reveal, markYou = true }: Props) {
   const seconds = useCountdown(view.timeLeft, tick);
   const { chant, busy } = reveal;
   // The viewer on the left; spectators see the first player there.
@@ -84,17 +87,19 @@ export function RpsTable({ view, names, onPick, tick, reveal, markYou = true }: 
 
   return (
     <div className="rps-table">
-      <div className="rps-score">
-        {order.map((i) => (
-          <div key={i} className={`rps-player ${over && !busy && view.winner === i ? 'winner' : ''}`}>
-            <b>{markYou && i === view.me ? t`${ph({ name: names[i] })} (tu)` : names[i]}</b>
-            <Pips filled={score[i]} total={view.target} />
-            {view.streak && (
-              <small className="muted">{plural(wins[i], { one: '# round vinto', other: '# round vinti' })}</small>
-            )}
-          </div>
-        ))}
-      </div>
+      <Seats
+        seats={order.map((i) => ({
+          id: players[i],
+          color: i === 0 ? 'var(--x)' : 'var(--o)',
+          won: over && !busy && view.winner === i,
+          value: <Pips filled={score[i]} total={view.target} />,
+          tag: view.streak ? (
+            <span className="muted">{plural(wins[i], { one: '# round vinto', other: '# round vinti' })}</span>
+          ) : undefined,
+        }))}
+        name={(id) => names[players.indexOf(id)]}
+        you={markYou && view.me >= 0 ? players[view.me] : null}
+      />
       <p className="hint rps-goal">
         {view.streak
           ? plural(view.target, { other: 'Vince chi vince # round di fila' })
@@ -105,6 +110,7 @@ export function RpsTable({ view, names, onPick, tick, reveal, markYou = true }: 
         {order.map((i, n) => (
           <div key={i} className={`rps-hand ${n === 1 ? 'mirror' : ''}`}>
             {hand(i)}
+            <small className="rps-name">{names[i]}</small>
           </div>
         ))}
       </div>
