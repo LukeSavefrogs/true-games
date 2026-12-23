@@ -132,6 +132,14 @@ function Catalog({ section }: { section: SectionId }) {
   };
   // The search follows the page: a new choice made further down shows its games from the first one.
   const listTop = useRef<HTMLDivElement>(null);
+  const [stuck, setStuck] = useState(false);
+  useEffect(() => {
+    if (!listTop.current) return;
+    // Out of sight above the page: the search is floating over the games.
+    const observer = new IntersectionObserver(([e]) => setStuck(!e.isIntersecting && e.boundingClientRect.top < 0));
+    observer.observe(listTop.current);
+    return () => observer.disconnect();
+  }, []);
   const showFirst = () => {
     if (listTop.current && listTop.current.getBoundingClientRect().top < 0) listTop.current.scrollIntoView();
   };
@@ -175,6 +183,7 @@ function Catalog({ section }: { section: SectionId }) {
       </div>
       <div ref={listTop} className="catalog-top" />
       <FilterMenu
+        stuck={stuck}
         playerCounts={counts}
         players={players}
         onPlayers={changePlayers}

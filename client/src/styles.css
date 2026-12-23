@@ -850,8 +850,36 @@ h2,
   z-index: 2;
   margin: 0 0 0.9rem;
 }
+/* Leaves the page exactly when the search starts floating. */
 .catalog-top {
-  scroll-margin-top: calc(0.6rem + env(safe-area-inset-top));
+  position: relative;
+  top: calc(-0.6rem - env(safe-area-inset-top));
+}
+/* The games blur more and more as they go under the search: a light blur, then a strong one higher up. */
+.catalog-filters::before,
+.catalog-filters::after {
+  --sides: linear-gradient(to right, transparent, #000 1rem, #000 calc(100% - 1rem), transparent);
+  content: "";
+  position: absolute;
+  z-index: -1;
+  inset: calc(-0.6rem - env(safe-area-inset-top)) -1rem -3rem;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 0.2s;
+  mask-composite: intersect;
+}
+.catalog-filters::before {
+  background: linear-gradient(color-mix(in srgb, var(--bg) 65%, transparent), transparent);
+  backdrop-filter: blur(3px);
+  mask-image: linear-gradient(#000 45%, transparent), var(--sides);
+}
+.catalog-filters::after {
+  backdrop-filter: blur(12px);
+  mask-image: linear-gradient(#000 40%, transparent 85%), var(--sides);
+}
+.catalog-filters.stuck::before,
+.catalog-filters.stuck::after {
+  opacity: 1;
 }
 .catalog-filters :is(input, button) {
   box-shadow: 0 3px 12px rgb(45 40 67 / 0.18);

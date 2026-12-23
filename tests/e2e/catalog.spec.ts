@@ -48,9 +48,12 @@ test('the search and the filters stay in sight, and a new search shows its first
   const search = page.getByRole('searchbox', { name: 'Cerca un gioco' });
   await expect(search).toBeInViewport({ ratio: 1 });
   await expect(page.getByRole('button', { name: 'Filtri' })).toBeInViewport({ ratio: 1 });
+  // The games blur behind it only while it floats over them.
+  await expect(page.locator('.catalog-filters')).toHaveClass(/stuck/);
   // Enough games to scroll: without going back up, the first would stay out of sight.
   await search.fill('a');
   await expect(page.locator('.game-card strong').first()).toBeInViewport({ ratio: 1 });
+  await expect(page.locator('.catalog-filters')).not.toHaveClass(/stuck/);
 });
 
 test('a section opens at the top, even from a card further down', async ({ page }) => {

@@ -33,6 +33,7 @@ export function FilterMenu<C extends string>({
   selectedCategories,
   onCategories,
   results,
+  stuck,
   children,
 }: {
   playerCounts: number[];
@@ -43,6 +44,8 @@ export function FilterMenu<C extends string>({
   onCategories: (c: C[]) => void;
   /** How many games the current filters show. */
   results: number;
+  /** The bar is floating over the games: they blur behind it. */
+  stuck: boolean;
   children: ReactNode;
 }) {
   const [open, setOpen] = useState(false);
@@ -53,7 +56,7 @@ export function FilterMenu<C extends string>({
   const playersLabel = (n: number) => plural(n, { one: '# giocatore', other: '# giocatori' });
 
   return (
-    <div className="catalog-filters">
+    <div className={stuck ? 'catalog-filters stuck' : 'catalog-filters'}>
       <Popover.Root open={open} onOpenChange={setOpen}>
         <div className="filter-row" ref={rowRef}>
           {children}
