@@ -2,8 +2,6 @@ import { Field } from '@base-ui/react/field';
 import { Form } from '@base-ui/react/form';
 import { t } from '@lingui/core/macro';
 import {
-  DRAWPASS_COLORS,
-  DRAWPASS_ERASER,
   DRAWPASS_TEXT_MAX,
   DRAWPASS_WARNING_SECONDS,
   drawPassCleanText,
@@ -12,13 +10,13 @@ import {
   type DrawPassView,
 } from '@veroplay/shared';
 import { Send } from 'lucide-react';
-import { useEffect, useRef, useState, type FormEvent, type PointerEvent } from 'react';
-import { ReactSketchCanvas, type CanvasPath, type ReactSketchCanvasRef } from 'react-sketch-canvas';
+import { useEffect, useRef, useState, type FormEvent } from 'react';
+import type { CanvasPath } from 'react-sketch-canvas';
 import useSessionStorageState from 'use-session-storage-state';
 import { TimerChip } from '../../components/TimerChip';
 import { Button } from '../../components/ui/Button';
-import { DrawPassTools } from './DrawPassTools';
-import { Drawing, fromPath, Paper, strokeWidth, toPath } from './DrawPassPaper';
+import { Drawing, fromPath } from './DrawPassPaper';
+import { DrawPassSheet } from './DrawPassSheet';
 
 /** When nothing has come back after this long, what the time ended on is sent again. */
 const RESEND_MS = 1_500;
@@ -123,25 +121,9 @@ function TextTurn({ view, sendMove }: TurnProps) {
 
 function DrawTurn({ view, sendMove }: TurnProps) {
   const [draft, setDraft] = useDraft(`${view.id}/${view.turn}`);
-  const [restored] = useState(draft?.strokes);
-  const canvas = useRef<ReactSketchCanvasRef>(null);
+  const restored = draft?.strokes;
   const paths = useRef<CanvasPath[]>([]);
   const [empty, setEmpty] = useState(true);
-  // What undo can take back: strokes and clearings.
-  const [steps, setSteps] = useState(restored?.length ?? 0);
-  // What redo can bring back: a new stroke or clearing forgets it.
-  const [undone, setUndone] = useState(0);
-  const [color, setColor] = useState(1);
-  const [erasing, setErasing] = useState(false);
-  const [width, setWidth] = useState(1);
-  const pen = erasing ? DRAWPASS_ERASER : color;
-
-  // One at a time, so undo still takes back a stroke at a time.
-  useEffect(() => {
-    if (!restored) return;
-    canvas.current!.resetCanvas();
-    for (const stroke of restored) canvas.current!.loadPaths([toPath(stroke)]);
-  }, [restored]);
 
   const pack = () => drawPassPack(paths.current.map(fromPath));
   const saving = useRef<ReturnType<typeof setTimeout>>(undefined);
@@ -152,20 +134,6 @@ function DrawTurn({ view, sendMove }: TurnProps) {
     setEmpty(next.length === 0);
     clearTimeout(saving.current);
     saving.current = setTimeout(() => setDraft({ strokes: pack() }), 300);
-  };
-
-  // The finger on the sheet: the library's history breaks if it changes during a stroke.
-  const drawing = useRef<number | null>(null);
-  const liftFinger = (e: PointerEvent) => {
-    if (e.pointerId === drawing.current) drawing.current = null;
-  };
-  const afterStroke = (change: () => void) => () => {
-    if (drawing.current === null) change();
-  };
-
-  const addStep = () => {
-    setSteps((n) => n + 1);
-    setUndone(0);
   };
 
   const send = () => {
@@ -188,73 +156,11 @@ function DrawTurn({ view, sendMove }: TurnProps) {
       ) : (
         <p className="dp-sentence">{text}</p>
       )}
-      <div className="dp-work">
-        <Paper
-          label={t`Foglio da disegno`}
-          onPointerDown={(e) => {
-            if (e.pointerType !== 'mouse' || e.button === 0) drawing.current = e.pointerId;
-          }}
-          onPointerUp={liftFinger}
-          onPointerCancel={liftFinger}
-        >
-          <ReactSketchCanvas
-            ref={canvas}
-            width="100%"
-            height="100%"
-            style={{ cursor: 'crosshair' }}
-            canvasColor={DRAWPASS_COLORS[DRAWPASS_ERASER]}
-            strokeColor={DRAWPASS_COLORS[pen]}
-            strokeWidth={strokeWidth(pen, width)}
-            onChange={onChange}
-            onStroke={() => {
-              drawing.current = null;
-              addStep();
-            }}
-          />
-        </Paper>
-        <div className="dp-side">
-          <DrawPassTools
-            color={color}
-            width={width}
-            erasing={erasing}
-            onColor={(c) => {
-              setColor(c);
-              setErasing(false);
-            }}
-            onWidth={setWidth}
-            onErasing={setErasing}
-            onUndo={
-              steps > 0
-                ? afterStroke(() => {
-                    canvas.current?.undo();
-                    setSteps(steps - 1);
-                    setUndone(undone + 1);
-                  })
-                : undefined
-            }
-            onRedo={
-              undone > 0
-                ? afterStroke(() => {
-                    canvas.current?.redo();
-                    setSteps(steps + 1);
-                    setUndone(undone - 1);
-                  })
-                : undefined
-            }
-            onClear={
-              empty
-                ? undefined
-                : afterStroke(() => {
-                    canvas.current?.clearCanvas();
-                    addStep();
-                  })
-            }
-          />
-          <Button className="btn primary" disabled={empty} onClick={send}>
-            <Send size={18} /> {t`Invia`}
-          </Button>
-        </div>
-      </div>
+      <DrawPassSheet restored={restored} onChange={onChange}>
+        <Button className="btn primary" disabled={empty} onClick={send}>
+          <Send size={18} /> {t`Invia`}
+        </Button>
+      </DrawPassSheet>
     </div>
   );
 }
