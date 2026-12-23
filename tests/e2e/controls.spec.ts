@@ -18,7 +18,9 @@ async function boardRent(page: Page, state: object) {
   await page.evaluate((changes) => {
     const key = Object.keys(sessionStorage).find((k) => k.endsWith('/state'))!;
     const now = JSON.parse(sessionStorage.getItem(key)!);
-    sessionStorage.setItem(key, JSON.stringify({ ...now, ready: [true, true], turn: 0, deadline: null, ...changes }));
+    // The order of the players is drawn: here the player always comes first.
+    const start = { players: ['tu', 'cpu1'], ready: [true, true], turn: 0, deadline: null };
+    sessionStorage.setItem(key, JSON.stringify({ ...now, ...start, ...changes }));
   }, state);
   await page.reload();
   await expect(page.locator('.loading-screen')).toHaveCount(0, { timeout: 20_000 });
