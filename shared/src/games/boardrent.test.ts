@@ -991,6 +991,34 @@ describe('themes', () => {
     }
   });
 
+  it.each([{ id: 'forest', coin: 'Ghiande', house: 'Fungo Casetta', hotel: "Casa sull'Albero" }] as const)(
+    'says on each card of $id the amounts and the square of its effect',
+    ({ id, coin, house, hotel }) => {
+      const { squares, cards } = BOARD_RENT_THEMES[id];
+      for (const deck of ['chance', 'chest'] as const)
+        BOARD_RENT_CARDS[deck].forEach(({ effect }, i) => {
+          const text = cards[deck][i];
+          if ('amount' in effect) {
+            expect(text).toContain(`${Math.abs(effect.amount)} ${coin}`);
+            if (effect.kind === 'cash') expect(/: paga /.test(text)).toBe(effect.amount < 0);
+          }
+          if (effect.kind === 'repairs') {
+            expect(text).toContain(`${effect.house} ${coin} per ogni ${house}`);
+            expect(text).toContain(`${effect.hotel} ${coin} per ogni ${hotel}`);
+          }
+          if ('to' in effect) expect(text).toContain(squares[effect.to]);
+        });
+    },
+  );
+
+  it('keeps the theme chosen, with its own pawns', () => {
+    const forest = boardrent.setup(ids(2), { theme: 'forest' });
+    expect(boardRentView(forest, 'p0').theme).toBe('forest');
+    const last = BOARD_RENT_THEMES.forest.pawns - 1;
+    expect(boardrent.checkMove(forest, { type: 'look', pawn: last, color: 9 }, 'p0').ok).toBe(true);
+    expect(boardrent.checkMove(forest, { type: 'look', pawn: last + 1, color: 9 }, 'p0').ok).toBe(false);
+  });
+
   it('is kept by the game, with its own pawns', () => {
     const s = boardrent.setup(ids(2), { theme: 'other' });
     expect(boardRentView(s, 'p0').theme).toBe('classic');

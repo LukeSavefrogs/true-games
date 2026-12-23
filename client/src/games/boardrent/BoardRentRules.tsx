@@ -102,6 +102,11 @@ export function BoardRentRules() {
           <p>
             {t`Con «Togli ipoteche» ne togli più di una insieme: vedi il totale e confermi solo se hai i soldi per tutte.`}
           </p>
+          <h4>{t`Temi`}</h4>
+          <p>{t`Con «Scegli tema» il tabellone cambia nomi e aspetto, le regole no.`}</p>
+          <p>
+            {t`Nel Bosco Incantato si paga in Ghiande d'oro, le case sono Funghi Casette, gli alberghi Case sull'Albero, le stazioni sentieri e ponti e la prigione è la Ragnatela.`}
+          </p>
           <h4>{t`Partita veloce`}</h4>
           <p>
             {t`Due opzioni accorciano la partita, anche in due. Con «Assegna casualmente metà delle proprietà» metà delle proprietà va gratis ai giocatori fin dall'inizio, lo stesso numero a testa. Con «Affitti progressivi» gli affitti diventano 1,5 volte quando tutti hanno fatto un giro, e il doppio dopo 5 giri.`}

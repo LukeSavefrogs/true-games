@@ -15,23 +15,48 @@ import {
   Dog,
   Droplets,
   Flag,
+  FlaskConical,
   Gem,
+  Ghost,
   Gift,
   Hotel,
   House,
   Landmark,
+  Leaf,
   Lightbulb,
   Plane,
   Rabbit,
   Rocket,
   Sailboat,
+  Shield,
   Siren,
+  Sparkles,
   Squirrel,
   TrainFront,
+  Trees,
   Turtle,
 } from 'lucide-react';
 import { createContext, useContext, type ReactNode } from 'react';
 import { tr } from '../../i18n';
+import {
+  Acorn,
+  Beehive,
+  Cobweb,
+  Firefly,
+  Ford,
+  Fox,
+  Hedgehog,
+  IvyArch,
+  Lantern,
+  MapleLeaf,
+  Mushroom,
+  MushroomHouse,
+  Owl,
+  TreeHouse,
+  Wand,
+  WaterWheel,
+  WoodenBridge,
+} from './ForestIcons';
 import type { GameIcon } from './themeIcon';
 
 /*
@@ -189,7 +214,96 @@ const classic = skin('classic', {
   },
 });
 
-const SKINS: Readonly<Record<BoardRentThemeId, BoardRentSkin>> = { classic };
+const FOREST_SQUARES: Partial<Record<number, GameIcon>> = {
+  0: Droplets,
+  4: Ghost,
+  5: WoodenBridge,
+  12: WaterWheel,
+  15: Firefly,
+  20: Leaf,
+  25: Ford,
+  28: Beehive,
+  30: Sparkles,
+  35: IvyArch,
+  38: Shield,
+};
+
+const forest = skin('forest', {
+  className: 'forest',
+  pawns: [
+    { icon: Owl, name: () => t`Gufo` },
+    { icon: Fox, name: () => t`Volpe` },
+    { icon: Acorn, name: () => t`Ghianda` },
+    { icon: Mushroom, name: () => t`Fungo rosso` },
+    { icon: Lantern, name: () => t`Lanterna` },
+    { icon: MapleLeaf, name: () => t`Foglia d'acero` },
+    { icon: Wand, name: () => t`Bacchetta di legno` },
+    { icon: Hedgehog, name: () => t`Riccio` },
+  ],
+  house: MushroomHouse,
+  hotel: TreeHouse,
+  decks: { chance: Trees, chest: FlaskConical },
+  square: (at) => FOREST_SQUARES[at] ?? null,
+  jail: Cobweb,
+  money: (amount) => plural(amount, { one: '# Ghianda', other: '# Ghiande' }),
+  price: (amount) => (
+    <span className="br-drops">
+      {amount}
+      <Acorn />
+    </span>
+  ),
+  coin: <Acorn size={16} />,
+  words: {
+    level: (level) =>
+      level === BOARD_RENT_HOTEL
+        ? t`Casa sull'Albero`
+        : plural(level, { 0: 'nessun Fungo Casetta', one: '# Fungo Casetta', other: '# Funghi Casette' }),
+    hotel: () => t`Casa sull'Albero`,
+    houses: (n) => t`Funghi Casette: ${n}`,
+    withHouses: (n) => plural(n, { one: 'Con # Fungo Casetta', other: 'Con # Funghi Casette' }),
+    withHotel: () => t`Con Casa sull'Albero`,
+    withStations: (n) => plural(n, { one: 'Con # sentiero o ponte', other: 'Con # sentieri o ponti' }),
+    buildCost: (amount) => t`Costo Fungo Casetta / Casa sull'Albero: ${amount} ciascuno`,
+    eachBuilding: (amount) => t`Ogni Fungo Casetta o Casa sull'Albero: ${amount}`,
+    buildEvenly: () =>
+      t`Costruisci in modo uniforme: prima un Fungo Casetta su ogni proprietà del gruppo, poi il secondo. Dopo 4 Funghi Casette viene la Casa sull'Albero. Vendendo riprendi metà del costo.`,
+    buildWhereStopped: () =>
+      t`Puoi costruire solo sulla proprietà dove ti sei appena fermato, se hai tutto il gruppo. Dopo 4 Funghi Casette viene la Casa sull'Albero. Vendendo riprendi metà del costo.`,
+    raiseHint: () =>
+      t`Scegli i Funghi Casette da vendere e le proprietà da ipotecare: si fa tutto insieme. Per ipotecare un gruppo, prima vendi tutti i suoi Funghi Casette.`,
+    keepHouse: (name) => t`Tieni il Fungo Casetta su ${name}`,
+    housesSold: (n) => plural(n, { one: '# Fungo Casetta venduto', other: '# Funghi Casette venduti' }),
+    debtHint: (missing, worth) =>
+      t`Ti mancano ${missing}: vendi Funghi Casette o ipoteca. Puoi ricavare in tutto ${worth}.`,
+    salary: (name, amount) => t`${name}: passaggio dalla Sorgente del Bosco, +${amount}`,
+    inJail: () => t`Nella Ragnatela`,
+    youInJail: () => t`Sei nella Ragnatela`,
+    ownerInJail: () => t`proprietario nella Ragnatela: niente affitto`,
+    noRent: () => t`nella Ragnatela, non si paga affitto`,
+    spared: (name, square, owner) => t`${name}: niente affitto per ${square}, ${owner} nella Ragnatela`,
+    jailed: (name) => t`${name}: nella Ragnatela`,
+    stuck: (name, [a, b]) => t`${name}: dadi ${a}+${b}, ancora nella Ragnatela`,
+    freed: (name, how) =>
+      how === 'double'
+        ? t`${name}: fuori dalla Ragnatela con un doppio`
+        : how === 'fee'
+          ? t`${name}: fuori dalla Ragnatela a pagamento`
+          : t`${name}: fuori dalla Ragnatela con la carta`,
+    jailFee: () => t`Uscita dalla Ragnatela`,
+    freeCards: () => t`Forbici d'argento`,
+    freeCardsCount: (cards) => t`Forbici d'argento: ${cards}`,
+    freeCardsOf: (title) => t`${title}: Forbici d'argento`,
+  },
+  errors: {
+    'Prima vendi le case del gruppo': () => t`Prima vendi i Funghi Casette del gruppo`,
+    'Non ci sono case da vendere': () => t`Non ci sono Funghi Casette da vendere`,
+    "C'è già un albergo": () => t`C'è già una Casa sull'Albero`,
+    'Non hai abbastanza soldi': () => t`Non hai abbastanza Ghiande`,
+    'Non ci sono abbastanza soldi per lo scambio': () => t`Non ci sono abbastanza Ghiande per lo scambio`,
+  },
+});
+
+const SKINS: Readonly<Record<BoardRentThemeId, BoardRentSkin>> = { classic, forest };
 
 /** Games started before the themes have none. */
 export const skinOf = (theme: BoardRentThemeId | undefined) => SKINS[theme ?? 'classic'];
