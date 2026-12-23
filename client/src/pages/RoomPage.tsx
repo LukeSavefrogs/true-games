@@ -6,6 +6,7 @@ import { useEffect, useMemo, useState, type FormEvent, type ReactNode } from 're
 import { Link, useNavigate, useParams } from 'react-router';
 import { ConnectionNotice } from '../components/ConnectionNotice';
 import { useBackGuard } from '../components/backGuard';
+import { WindowLock } from '../components/Dialog';
 import { GameBar } from '../components/GameBar';
 import { GameLength } from '../components/GameClock';
 import { GameOptionsForm } from '../components/GameOptionsForm';
@@ -406,14 +407,16 @@ function Room({ code, name, changeName }: { code: string; name: string; changeNa
         {room.status !== 'lobby' && !tournament && game && (
           // The table keeps the names of who left after the game.
           // Offline or stalling, moves are dropped: the board says so and takes no taps.
-          <div className={offline ? 'room-game offline' : 'room-game'} inert={offline}>
-            <game.Online
-              room={room.gone.length ? { ...room, players: [...room.players, ...room.gone] } : room}
-              me={me}
-              sendMove={sendMove}
-              streamMove={streamMove}
-            />
-          </div>
+          <WindowLock value={offline}>
+            <div className={offline ? 'room-game offline' : 'room-game'} inert={offline}>
+              <game.Online
+                room={room.gone.length ? { ...room, players: [...room.players, ...room.gone] } : room}
+                me={me}
+                sendMove={sendMove}
+                streamMove={streamMove}
+              />
+            </div>
+          </WindowLock>
         )}
 
         {end}

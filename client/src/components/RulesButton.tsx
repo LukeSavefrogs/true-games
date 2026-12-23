@@ -1,6 +1,7 @@
 import { t } from '@lingui/core/macro';
-import { BookOpen, X } from 'lucide-react';
-import { useRef, type ComponentType } from 'react';
+import { BookOpen } from 'lucide-react';
+import { useState, type ComponentType } from 'react';
+import { Dialog } from './Dialog';
 
 interface Props {
   Rules: ComponentType;
@@ -11,32 +12,23 @@ interface Props {
 
 /** "Regole" button (or link) that opens the game's rules in a dialog. */
 export function RulesButton({ Rules, title, discreet = false }: Props) {
-  const dialog = useRef<HTMLDialogElement>(null);
+  const [open, setOpen] = useState(false);
   return (
     <>
       {discreet ? (
-        <button className="rules-link" onClick={() => dialog.current?.showModal()} title={t`Regole: ${title}`}>
+        <button className="rules-link" onClick={() => setOpen(true)} title={t`Regole: ${title}`}>
           <BookOpen size={13} /> <span className="rules-label">{t`Regole`}</span>
         </button>
       ) : (
-        <button className="rules-btn" onClick={() => dialog.current?.showModal()}>
+        <button className="rules-btn" onClick={() => setOpen(true)}>
           <BookOpen size={16} /> <span className="rules-label">{t`Regole`}</span>
         </button>
       )}
-      <dialog
-        ref={dialog}
-        className="modal rules-modal"
-        aria-label={t`Regole: ${title}`}
-        onClick={(e) => e.target === dialog.current && dialog.current.close()}
-      >
-        <div className="rules-head">
-          <h2>{t`Regole: ${title}`}</h2>
-          <button className="icon-btn" onClick={() => dialog.current?.close()} aria-label={t`Chiudi`}>
-            <X size={18} />
-          </button>
-        </div>
-        <Rules />
-      </dialog>
+      {open && (
+        <Dialog title={t`Regole: ${title}`} className="rules-modal" onClose={() => setOpen(false)}>
+          <Rules />
+        </Dialog>
+      )}
     </>
   );
 }

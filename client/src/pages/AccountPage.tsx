@@ -3,6 +3,7 @@ import { levelFor, type Account, type MissionStatus, type MsgParams, type Player
 import { LogOut, MailCheck, MailWarning, Pencil, UserRound } from 'lucide-react';
 import { useCallback, useEffect, useRef, useState, type FormEvent } from 'react';
 import { useLocation, useNavigate } from 'react-router';
+import { Window } from '../components/Dialog';
 import { AudioSection } from '../components/AudioSettings';
 import { PushSection } from '../components/PushSettings';
 import { AvatarPicker } from '../components/AvatarPicker';
@@ -152,7 +153,7 @@ function LanguageSection() {
 
 /** Modal to change the username; closes on save, Annulla, Esc or a tap outside. */
 function RenameDialog({ current, onClose }: { current: string; onClose: () => void }) {
-  const dialog = useRef<HTMLDialogElement>(null);
+  const field = useRef<HTMLInputElement>(null);
   const [username, setUsername] = useState(current);
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState<string | null>(null);
@@ -167,19 +168,8 @@ function RenameDialog({ current, onClose }: { current: string; onClose: () => vo
     else setError(tError(res));
   }
 
-  useEffect(() => {
-    dialog.current?.showModal();
-  }, []);
-
   return (
-    <dialog
-      ref={dialog}
-      className="modal"
-      onClose={onClose}
-      onClick={(e) => {
-        if (e.target === dialog.current) onClose();
-      }}
-    >
+    <Window label={t`Cambia nome utente`} initialFocus={field} onClose={onClose}>
       <form className="stack" onSubmit={submit}>
         <h2>{t`Cambia nome utente`}</h2>
         <label htmlFor="rename">{t`Nuovo nome utente`}</label>
@@ -188,7 +178,7 @@ function RenameDialog({ current, onClose }: { current: string; onClose: () => vo
           autoComplete="username"
           autoCapitalize="none"
           maxLength={20}
-          autoFocus
+          ref={field}
           value={username}
           onChange={(e) => setUsername(e.target.value)}
         />
@@ -202,7 +192,7 @@ function RenameDialog({ current, onClose }: { current: string; onClose: () => vo
           </button>
         </div>
       </form>
-    </dialog>
+    </Window>
   );
 }
 

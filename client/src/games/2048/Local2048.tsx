@@ -7,15 +7,13 @@ import { playSound } from '../../audio';
 import { EndScreen } from '../../components/EndScreen';
 import { LeaveGameDialog } from '../../components/LeaveGameDialog';
 import { SuspendedGuard } from '../../components/SuspendedGuard';
+import { dialogOpen } from '../../components/dialogOpen';
 import { locale } from '../../i18n';
 import { reportSolo } from '../../net/solo';
 import { Board2048, tilesAfter, tilesOf, type Tile } from './Board2048';
 import { BEST_KEY, g2048Result, readBest, readSaved, SAVED_KEY, store, type Saved } from './saved';
 import { Tutorial2048 } from './Tutorial2048';
 import './2048.css';
-
-/** A modal (e.g. the rules) is open over the game. */
-const dialogOpen = () => document.querySelector('dialog[open]') !== null;
 
 /** Play time counts only this long after a move: a game left open isn't played. */
 const IDLE_MS = 30_000;
@@ -266,7 +264,7 @@ function Game2048() {
         hint={null}
         leaveLabel={t`Nuova partita`}
       />
-      <Tutorial2048 open={tutorial} onClose={() => setTutorial(false)} />
+      {tutorial && <Tutorial2048 onClose={() => setTutorial(false)} />}
     </div>
   );
 }

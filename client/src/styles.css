@@ -72,6 +72,7 @@ h2.with-icon {
   display: flex;
 }
 body {
+  position: relative;
   margin: 0;
   min-height: 100dvh;
 }
@@ -165,7 +166,9 @@ input.masked {
   -webkit-text-security: disc;
 }
 
+/* Isolated: windows and menus, at the end of the page, are over all of it whatever its z-index. */
 .app {
+  isolation: isolate;
   max-width: 1200px;
   margin: 0 auto;
   padding: 0 1rem calc(2rem + env(safe-area-inset-bottom));
@@ -2317,6 +2320,37 @@ main:has(.reactions):not(:has(.game-bar)) {
 .btn.grow {
   flex: 1;
 }
+/* Windows open at the end of the page (Dialog.tsx), over everything in .app. */
+.window {
+  position: fixed;
+  inset: 0;
+  width: fit-content;
+  height: fit-content;
+  max-width: calc(100% - 2rem);
+  max-height: calc(100% - 2rem);
+  margin: auto;
+  overflow: auto;
+}
+.window.card {
+  margin: auto;
+}
+.window:focus {
+  outline: none;
+}
+.window-body {
+  display: contents;
+}
+.modal-backdrop {
+  position: fixed;
+  inset: 0;
+  background: rgb(45 40 67 / 0.45);
+}
+/* iOS: fixed leaves out the strip under the browser's bars. */
+@supports (-webkit-touch-callout: none) {
+  .modal-backdrop {
+    position: absolute;
+  }
+}
 .modal {
   width: min(92vw, 420px);
   border: 1px solid var(--line);
@@ -2328,10 +2362,6 @@ main:has(.reactions):not(:has(.game-bar)) {
   text-align: start;
   /* Scrolling past its end doesn't move the page. */
   overscroll-behavior: contain;
-}
-/* While a dialog is open, the page behind it stays still. */
-html:has(dialog:modal) {
-  overflow: hidden;
 }
 .rules-btn {
   display: inline-flex;
@@ -2547,9 +2577,6 @@ html:has(dialog:modal) {
 }
 .rules-tris .mark-1 {
   color: var(--o);
-}
-.modal::backdrop {
-  background: rgb(45 40 67 / 0.45);
 }
 .modal h2 {
   margin: 0 0 0.3rem;
