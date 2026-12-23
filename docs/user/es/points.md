@@ -27,9 +27,11 @@ Los niveles 5, 10, 25, 50, 100, 250, 500, 1000, 2500 y 5000 desbloquean cada uno
 Abre tu perfil, **Misiones**:
 
 - **Diarias**: tres misiones nuevas cada día, iguales para todos.
-- **Logros**: victorias, partidas, tiempo de juego.
-- **Desafíos contrarreloj**: gana una partida rápido, con la duración normal o una más larga.
+- **Logros**: victorias, partidas, tiempo de juego, más tres para cada juego en línea.
+- **Desafíos contrarreloj**: tres para cada juego en línea con ganador. Gana rápido, con la duración normal o una más larga.
 - **Un jugador**: objetivos para cada juego individual, algunos a cierto nivel.
+
+Toca un juego para abrir o cerrar sus misiones.
 
 Cada misión da puntos extra. Las más difíciles también desbloquean un avatar.
 
