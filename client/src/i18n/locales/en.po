@@ -4063,7 +4063,6 @@ msgstr "Theme: dark"
 #: src/components/TurnBanner.tsx
 #: src/games/boardrent/BoardRentTable.tsx
 #: src/games/briscola/BriscolaTable.tsx
-#: src/games/burraco/BurracoTable.tsx
 #: src/games/chess/ChessTable.tsx
 #: src/games/dama/DamaTable.tsx
 #: src/games/domino/DominoTable.tsx
@@ -4079,7 +4078,6 @@ msgstr "Your turn"
 
 #: src/components/TurnBanner.tsx
 #: src/games/battleship/BattleshipTable.tsx
-#: src/games/burraco/BurracoTable.tsx
 #: src/games/chess/ChessTable.tsx
 #: src/games/dama/DamaTable.tsx
 #: src/games/forza4/Forza4Table.tsx
@@ -6782,10 +6780,6 @@ msgstr "{name}: {n}"
 #: src/games/burraco/BurracoTable.tsx
 msgid "{0, plural, one {# carta} other {# carte}}"
 msgstr "{0, plural, one {# card} other {# cards}}"
-
-#: src/games/burraco/BurracoTable.tsx
-msgid "Di turno"
-msgstr "Their turn"
 
 #: src/games/burraco/BurracoTable.tsx
 msgid "Ha preso il pozzetto"

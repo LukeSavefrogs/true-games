@@ -15,7 +15,7 @@ import {
   type BurracoView,
   type PlayerId,
 } from '@veroplay/shared';
-import { ArrowDownUp, Bot, Hourglass, Layers, PackageOpen, Sparkles, Timer, Trash2 } from 'lucide-react';
+import { ArrowDownUp, Bot, Layers, PackageOpen, Sparkles, Timer, Trash2 } from 'lucide-react';
 import { useEffect, useLayoutEffect, useMemo, useRef, useState, type ReactNode } from 'react';
 import { Seats } from '../../components/Seats';
 import { CardMotion, type ExtraFlight } from '../../components/cards/CardMotion';
@@ -401,15 +401,6 @@ export function BurracoTable({ view: v, name, canAct, you, onMove, error, tick }
                 : plural(v.handCounts[seat], { one: '# carta', other: '# carte' })}
             </span>
           ))}
-          {/* Always there (hidden off turn), so the header doesn't wrap and unwrap. */}
-          <span className={`bu-turn-pill ${inTurn ? '' : 'off'}`} aria-hidden={!inTurn}>
-            <Hourglass size={13} />{' '}
-            {isYou(v.turn)
-              ? t`Tocca a te`
-              : teamSeats(team).length > 1
-                ? t`Tocca a ${ph({ name: who(v.turn) })}`
-                : t`Di turno`}
-          </span>
           {v.took[team] && (
             <span className="bu-took" title={t`Ha preso il pozzetto`}>
               <PackageOpen size={14} /> {t`Pozzetto`}
