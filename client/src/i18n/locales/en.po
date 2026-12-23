@@ -12658,10 +12658,6 @@ msgid "Non è stato possibile attivare le notifiche su questo browser"
 msgstr "Couldn't turn on notifications in this browser"
 
 #: src/net/share.ts
-msgid "Copia il link"
-msgstr "Copy the link"
-
-#: src/net/share.ts
 msgid "Gioca con me! Stanza {code}"
 msgstr "Play with me! Room {code}"
 

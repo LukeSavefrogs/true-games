@@ -12657,10 +12657,6 @@ msgid "Non è stato possibile attivare le notifiche su questo browser"
 msgstr "Non è stato possibile attivare le notifiche su questo browser"
 
 #: src/net/share.ts
-msgid "Copia il link"
-msgstr "Copia il link"
-
-#: src/net/share.ts
 msgid "Gioca con me! Stanza {code}"
 msgstr "Gioca con me! Stanza {code}"
 

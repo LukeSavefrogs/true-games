@@ -16,14 +16,8 @@ export async function shareLink(url: string, text: string): Promise<boolean> {
       if (e instanceof DOMException && e.name === 'AbortError') return false;
     }
   }
-  try {
-    await navigator.clipboard.writeText(url);
-    return true;
-  } catch {
-    // No clipboard (e.g. not on https): show the link, to copy it by hand.
-    prompt(t`Copia il link`, url);
-    return false;
-  }
+  await navigator.clipboard.writeText(url);
+  return true;
 }
 
 /** Shares the link to join a room. */
