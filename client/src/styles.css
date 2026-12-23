@@ -867,6 +867,7 @@ h2,
 .sort-toggle {
   /* On the right even when it goes to a new line. */
   margin-left: auto;
+  align-self: flex-start;
   display: inline-flex;
   align-items: center;
   gap: 0.35rem;
@@ -2429,8 +2430,8 @@ main:has(.reactions):not(:has(.game-bar)) {
   inset: 0;
   width: fit-content;
   height: fit-content;
-  max-width: calc(100% - 2rem);
-  max-height: calc(100% - 2rem);
+  max-width: calc(100% - 2rem - 6px);
+  max-height: calc(100% - 2rem - 6px);
   margin: auto;
   overflow: auto;
 }
