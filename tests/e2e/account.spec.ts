@@ -215,7 +215,7 @@ test('an invisible player is not in the search, at their link or in the leaderbo
 
   await open(page, '/account');
   await page.getByRole('button', { name: 'Invisibile' }).click();
-  await expect(page.getByText('Profilo invisibile: non sei in classifica')).toBeVisible();
+  await expect(page.getByText(/^Saresti #\d+ in classifica/)).toBeVisible();
 
   // Not found by name: whole, in part or in capitals, by friends either.
   for (const who of [stranger, friend]) {
@@ -233,10 +233,17 @@ test('an invisible player is not in the search, at their link or in the leaderbo
       await expect(who.locator('.profile-page')).toHaveCount(0);
     }
   }
-  // In no ranking, not even in the ones he sees himself.
+  // In no ranking: he alone sees the place he would have, apart from the others.
   for (const who of [guest, stranger, friend, page]) {
     await expect(await ranking(who, 'Globale')).toHaveCount(0);
     await expect(await ranking(who, 'Globale', 'Tris')).toHaveCount(0);
+  }
+  for (const tab of ['Globale', 'Amici'] as const) {
+    for (const who of [friend, page]) {
+      await ranking(who, tab);
+      await expect(who.locator('.hidden-place')).toHaveCount(who === page ? 1 : 0);
+    }
+    await expect(page.locator('.hidden-place')).toContainText(/Saresti #\d+ con \d+ punt/);
   }
   for (const who of [friend, page]) {
     await expect(await ranking(who, 'Amici')).toHaveCount(0);
