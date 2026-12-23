@@ -1,9 +1,8 @@
 import { expect, test } from '@playwright/test';
 import { open } from './helpers';
 
-test('the welcome page leads to the game catalog', async ({ page }) => {
+test('the site opens on the sections of the catalog', async ({ page }) => {
   await open(page, '/');
-  await page.getByRole('link', { name: 'Sfoglia i nostri giochi' }).click();
   await expect(page).toHaveURL(/\/games$/);
   await expect(page.locator('.section-card strong')).toHaveText([
     'Tutti i giochi',
@@ -63,11 +62,11 @@ test('a tap on plain text is handled, but the text can still be selected', async
       document.body.dataset.tapHandled = String(e.defaultPrevented);
     });
   });
-  const text = page.getByText('Giochi da fare insieme');
+  const text = page.getByText('A cosa vuoi giocare?');
   await text.tap();
   await expect(page.locator('body')).toHaveAttribute('data-tap-handled', 'true');
   await expect(text).not.toHaveCSS('user-select', 'none');
-  await expect(page.getByRole('link', { name: 'Sfoglia i nostri giochi' })).toHaveCSS('user-select', 'none');
+  await expect(page.getByRole('link', { name: 'Tutti i giochi' })).toHaveCSS('user-select', 'none');
 });
 
 test('the chosen order shows on the button and is kept after a reload', async ({ page }) => {

@@ -154,7 +154,7 @@ export function WatchPage() {
             <ArrowLeft size={18} /> {t`Tabellone`}
           </Link>
         ) : (
-          <Link to="/" className="brand">
+          <Link to="/games" className="brand">
             <img src="/logo.png" alt="" /> TRUESAVE
           </Link>
         )}
