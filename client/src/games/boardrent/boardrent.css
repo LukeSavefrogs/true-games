@@ -1595,6 +1595,29 @@ button.br-dice:focus-visible {
   padding: 0.6rem 2.1rem 0.6rem 0.8rem;
 }
 
+/* On a phone the longest cards stay inside the board. */
+@container (max-width: 579px) {
+  .italy .br-notice {
+    width: min(86%, 320px);
+  }
+  .italy .br-big-card {
+    gap: 0.4rem;
+    min-height: 12rem;
+  }
+  .italy .br-big-title {
+    font-size: 1.3rem;
+    line-height: 1.2;
+  }
+  .italy .br-big-icon {
+    width: 2.2rem;
+    height: 2.2rem;
+  }
+  .italy .br-big-text {
+    font-size: 0.95rem;
+    line-height: 1.25;
+  }
+}
+
 /* The line through a price doesn't reach the number beside a coin. */
 .italy .br-square.locked .br-drops {
   text-decoration: line-through;
