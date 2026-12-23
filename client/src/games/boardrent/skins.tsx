@@ -7,31 +7,47 @@ import {
   type BoardRentThemeId,
 } from '@veroplay/shared';
 import {
+  Armchair,
   Bird,
+  Bug,
   Car,
   Cat,
   CircleParking,
   CircleQuestionMark,
+  Dice5,
   Dog,
   Droplets,
   Flag,
   Gem,
+  Ghost,
   Gift,
+  Headphones,
   Hotel,
   House,
+  Joystick,
   Landmark,
   Lightbulb,
+  MonitorX,
+  Orbit,
   Plane,
   Rabbit,
   Rocket,
   Sailboat,
+  Save,
+  Server,
   Siren,
+  Skull,
   Squirrel,
+  Star,
+  Ticket,
   TrainFront,
   Turtle,
+  Wrench,
+  Zap,
 } from 'lucide-react';
 import { createContext, useContext, type ReactNode } from 'react';
 import { tr } from '../../i18n';
+import { ArcadeCabinet, ArcadeHall, Handheld, PixelMushroom, Token } from './ArcadeIcons';
 import type { GameIcon } from './themeIcon';
 
 /*
@@ -189,7 +205,91 @@ const classic = skin('classic', {
   },
 });
 
-const SKINS: Readonly<Record<BoardRentThemeId, BoardRentSkin>> = { classic };
+const ARCADE_SQUARES: Partial<Record<number, GameIcon>> = {
+  0: Token,
+  4: Wrench,
+  12: Zap,
+  20: Armchair,
+  28: Server,
+  30: MonitorX,
+  38: Ticket,
+};
+
+const arcade = skin('arcade', {
+  className: 'arcade',
+  pawns: [
+    { icon: Joystick, name: () => t`Joystick` },
+    { icon: Handheld, name: () => t`Console portatile` },
+    { icon: Ghost, name: () => t`Fantasma retro` },
+    { icon: Rocket, name: () => t`Astronave` },
+    { icon: PixelMushroom, name: () => t`Fungo pixel` },
+    { icon: Save, name: () => t`Floppy disk` },
+    { icon: Headphones, name: () => t`Cuffie` },
+    { icon: Dice5, name: () => t`Dado luminoso` },
+  ],
+  house: ArcadeCabinet,
+  hotel: ArcadeHall,
+  decks: { chance: Bug, chest: Star },
+  square: (at) => ARCADE_SQUARES[at] ?? (BOARD_RENT_SQUARES[at].kind === 'station' ? Orbit : null),
+  jail: Skull,
+  money: (amount) => plural(amount, { one: '# Gettone', other: '# Gettoni' }),
+  price: (amount) => (
+    <span className="br-drops">
+      {amount}
+      <Token />
+    </span>
+  ),
+  coin: <Token size={16} />,
+  words: {
+    level: (level) =>
+      level === BOARD_RENT_HOTEL
+        ? t`Sala Giochi`
+        : plural(level, { 0: 'nessun Cabinato', one: '# Cabinato', other: '# Cabinati' }),
+    hotel: () => t`Sala Giochi`,
+    houses: (n) => t`Cabinati: ${n}`,
+    withHouses: (n) => plural(n, { one: 'Con # Cabinato', other: 'Con # Cabinati' }),
+    withHotel: () => t`Con Sala Giochi`,
+    withStations: (n) => plural(n, { one: 'Con # Warp Zone', other: 'Con # Warp Zone' }),
+    buildCost: (amount) => t`Costo Cabinato / Sala Giochi: ${amount} ciascuno`,
+    eachBuilding: (amount) => t`Ogni Cabinato o Sala Giochi: ${amount}`,
+    buildEvenly: () =>
+      t`Costruisci in modo uniforme: prima un Cabinato su ogni proprietà del gruppo, poi il secondo. Dopo 4 Cabinati viene la Sala Giochi. Vendendo riprendi metà del costo.`,
+    buildWhereStopped: () =>
+      t`Puoi costruire solo sulla proprietà dove ti sei appena fermato, se hai tutto il gruppo. Dopo 4 Cabinati viene la Sala Giochi. Vendendo riprendi metà del costo.`,
+    raiseHint: () =>
+      t`Scegli i Cabinati da vendere e le proprietà da ipotecare: si fa tutto insieme. Per ipotecare un gruppo, prima vendi tutti i suoi Cabinati.`,
+    keepHouse: (name) => t`Tieni il Cabinato su ${name}`,
+    housesSold: (n) => plural(n, { one: '# Cabinato venduto', other: '# Cabinati venduti' }),
+    debtHint: (missing, worth) => t`Ti mancano ${missing}: vendi Cabinati o ipoteca. Puoi ricavare in tutto ${worth}.`,
+    salary: (name, amount) => t`${name}: passaggio dallo START!, +${amount}`,
+    inJail: () => t`In Game Over`,
+    youInJail: () => t`Sei in Game Over`,
+    ownerInJail: () => t`proprietario in Game Over: niente affitto`,
+    noRent: () => t`in Game Over, non si paga affitto`,
+    spared: (name, square, owner) => t`${name}: niente affitto per ${square}, ${owner} in Game Over`,
+    jailed: (name) => t`${name}: in Game Over`,
+    stuck: (name, [a, b]) => t`${name}: dadi ${a}+${b}, ancora in Game Over`,
+    freed: (name, how) =>
+      how === 'double'
+        ? t`${name}: fuori dal Game Over con un doppio`
+        : how === 'fee'
+          ? t`${name}: fuori dal Game Over a pagamento`
+          : t`${name}: fuori dal Game Over con la carta`,
+    jailFee: () => t`Uscita dal Game Over`,
+    freeCards: () => t`Vite Extra`,
+    freeCardsCount: (cards) => t`Vite Extra: ${cards}`,
+    freeCardsOf: (title) => t`${title}: Vite Extra`,
+  },
+  errors: {
+    'Prima vendi le case del gruppo': () => t`Prima vendi i Cabinati del gruppo`,
+    'Non ci sono case da vendere': () => t`Non ci sono Cabinati da vendere`,
+    "C'è già un albergo": () => t`C'è già una Sala Giochi`,
+    'Non hai abbastanza soldi': () => t`Non hai abbastanza Gettoni`,
+    'Non ci sono abbastanza soldi per lo scambio': () => t`Non ci sono abbastanza Gettoni per lo scambio`,
+  },
+});
+
+const SKINS: Readonly<Record<BoardRentThemeId, BoardRentSkin>> = { classic, arcade };
 
 /** Games started before the themes have none. */
 export const skinOf = (theme: BoardRentThemeId | undefined) => SKINS[theme ?? 'classic'];
