@@ -35,3 +35,4 @@ Apri http://localhost:5173. Serve solo Docker.
 - Scacchi: regole di [chess.js](https://github.com/jhlywa/chess.js) (BSD-2-Clause), computer di [Stockfish](https://github.com/nmrugg/stockfish.js) (GPL-3.0), pezzi in [CREDITS.md](client/src/games/chess/pieces/CREDITS.md).
 - Suoni: elencati in [CREDITS.md](client/src/assets/sounds/CREDITS.md).
 - Font: Montserrat e Shantell Sans da [Fontsource](https://fontsource.org/) (SIL OFL).
+- Pacchetti: la build elenca la licenza di ognuno in `licenses.txt`, sul sito in `/licenses.txt`.
