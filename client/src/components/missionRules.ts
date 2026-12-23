@@ -1,6 +1,6 @@
 import type { MessageDescriptor } from '@lingui/core';
 import { msg, ph, plural, t } from '@lingui/core/macro';
-import type { Goal, SoloResultGameId } from '@veroplay/shared';
+import { GAME_PACE, type Goal, type SoloResultGameId, type WinnableGameId } from '@veroplay/shared';
 import { findGame } from '../games';
 import { tr } from '../i18n';
 import { formatMinutes } from './unlock';
@@ -97,7 +97,9 @@ export function missionText(goal: Goal): string {
     case 'variety':
       return plural(goal.count, { one: 'Gioca a # gioco', other: 'Gioca a # giochi diversi' });
     case 'fastWin':
-      return t`${ph({ game: gameName(goal.gameId) })}: vinci una partita entro ${ph({ time: formatSeconds(goal.seconds) })}`;
+      return GAME_PACE[goal.gameId as WinnableGameId]?.challengeRules
+        ? t`${ph({ game: gameName(goal.gameId) })}: vinci una partita entro ${ph({ time: formatSeconds(goal.seconds) })} (non valgono le partite brevi)`
+        : t`${ph({ game: gameName(goal.gameId) })}: vinci una partita entro ${ph({ time: formatSeconds(goal.seconds) })}`;
     case 'challenges':
       return plural(goal.count, { one: 'Completa # sfida a tempo', other: 'Completa # sfide a tempo' });
     case 'masteries':

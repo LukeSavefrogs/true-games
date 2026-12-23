@@ -26,6 +26,7 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 
 ### Fixed
 
+- **Timed challenges**: the short versions of a game no longer complete its challenge: a single hand of Scopa or Domino, Rapid Burraco, quick Air Hockey and Rock, Paper, Scissors, or Chess with a short clock.
 - **5 Dice**: the dice stay in sight on every screen, below the score sheet or beside it, and on a phone the sheet scrolls inside its own box, with your column bigger than the others. Tap the face over a column to see whose it is, with their points.
 - **Rooms**: on a computer, the row with the players is now in line with the rest of the page.
 - **Rooms**: on small phones the code of the room no longer goes off the screen.

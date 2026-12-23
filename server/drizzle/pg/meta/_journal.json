@@ -127,6 +127,13 @@
       "when": 1797611087899,
       "tag": "20261218162447_add_local_games",
       "breakpoints": true
+    },
+    {
+      "idx": 18,
+      "version": "7",
+      "when": 1798040504862,
+      "tag": "20261223154144_add_result_options",
+      "breakpoints": true
     }
   ]
 }

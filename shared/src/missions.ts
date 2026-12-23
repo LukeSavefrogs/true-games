@@ -1,3 +1,4 @@
+import type { GameOptions } from './game';
 import type { Outcome } from './points';
 import {
   ADDED_AT,
@@ -29,6 +30,8 @@ export interface GameRecord {
   seconds: number;
   /** UTC, `YYYY-MM-DD HH:MM:SS`. */
   playedAt: string;
+  /** Rules chosen for the game; null for games saved before they were kept. */
+  options?: GameOptions | null;
 }
 
 export type Goal =
@@ -81,17 +84,24 @@ export interface MissionStatus extends MissionDef {
 /**
  * How long a 2-player game usually lasts (active time) and the time limit of
  * its timed challenge: about 60% of the usual duration, so it takes a clean,
- * quick win. Every registered game with a winner needs a line here.
+ * quick win. Both are for the game's standard length: `challengeRules` lists,
+ * for each rule that makes the game shorter or longer, the values the
+ * challenge counts with (the standard one and the longer ones), so a short
+ * variant (e.g. a single hand) can't complete it. Every registered game
+ * with a winner needs a line here.
  */
-export const GAME_PACE: Record<WinnableGameId, { typicalSeconds: number; fastSeconds: number }> = {
+export const GAME_PACE: Record<
+  WinnableGameId,
+  { typicalSeconds: number; fastSeconds: number; challengeRules?: Record<string, readonly string[]> }
+> = {
   tris: { typicalSeconds: 60, fastSeconds: 30 },
-  rps: { typicalSeconds: 60, fastSeconds: 35 },
-  airhockey: { typicalSeconds: 4 * 60, fastSeconds: 150 },
+  rps: { typicalSeconds: 60, fastSeconds: 35, challengeRules: { length: ['5', '7'] } },
+  airhockey: { typicalSeconds: 4 * 60, fastSeconds: 150, challengeRules: { goals: ['7', '10'] } },
   hangman: { typicalSeconds: 3 * 60, fastSeconds: 90 },
   kaboo: { typicalSeconds: 5 * 60, fastSeconds: 3 * 60 },
   forza4: { typicalSeconds: 4 * 60, fastSeconds: 2 * 60 },
   dama: { typicalSeconds: 10 * 60, fastSeconds: 6 * 60 },
-  chess: { typicalSeconds: 15 * 60, fastSeconds: 9 * 60 },
+  chess: { typicalSeconds: 15 * 60, fastSeconds: 9 * 60, challengeRules: { timer: ['none', 'rapid10', 'rapid15'] } },
   battleship: { typicalSeconds: 8 * 60, fastSeconds: 5 * 60 },
   memory: { typicalSeconds: 4 * 60, fastSeconds: 2 * 60 },
   farkle: { typicalSeconds: 6 * 60, fastSeconds: 4 * 60 },
@@ -99,18 +109,30 @@ export const GAME_PACE: Record<WinnableGameId, { typicalSeconds: number; fastSec
   habanero: { typicalSeconds: 6 * 60, fastSeconds: 3 * 60 },
   oca: { typicalSeconds: 3 * 60, fastSeconds: 2 * 60 },
   briscola: { typicalSeconds: 7 * 60, fastSeconds: 4 * 60 },
-  domino: { typicalSeconds: 8 * 60, fastSeconds: 5 * 60 },
+  domino: { typicalSeconds: 8 * 60, fastSeconds: 5 * 60, challengeRules: { length: ['50', '100'] } },
   rubamazzo: { typicalSeconds: 6 * 60, fastSeconds: 4 * 60 },
   scartino: { typicalSeconds: 6 * 60, fastSeconds: 3 * 60 },
-  scopa: { typicalSeconds: 18 * 60, fastSeconds: 11 * 60 },
+  scopa: { typicalSeconds: 18 * 60, fastSeconds: 11 * 60, challengeRules: { mode: ['target'] } },
   ludo: { typicalSeconds: 20 * 60, fastSeconds: 12 * 60 },
   solitaire: { typicalSeconds: 5 * 60, fastSeconds: 150 },
   sudoku: { typicalSeconds: 8 * 60, fastSeconds: 5 * 60 },
-  burraco: { typicalSeconds: 25 * 60, fastSeconds: 15 * 60 },
+  burraco: { typicalSeconds: 25 * 60, fastSeconds: 15 * 60, challengeRules: { target: ['classica', 'lunga'] } },
   boardrent: { typicalSeconds: 40 * 60, fastSeconds: 20 * 60 },
   // Always a minute (plus the countdown): any win is quick enough.
   mole: { typicalSeconds: 70, fastSeconds: 65 },
 };
+
+/**
+ * Whether a game played with `options` can complete its timed challenge (see
+ * `challengeRules`). Games saved without their rules count, as before.
+ */
+export function countsForChallenge(gameId: string, options: GameOptions | null | undefined): boolean {
+  const rules = GAME_PACE[gameId as WinnableGameId]?.challengeRules;
+  if (!rules || !options) return true;
+  return Object.entries(rules).every(
+    ([id, values]) => options[id] === undefined || values.includes(String(options[id])),
+  );
+}
 
 /** Wins in one game to become its master. */
 export const MASTER_WINS = 10;
@@ -407,7 +429,12 @@ function measure(
       return new Set(records.map((r) => r.gameId)).size;
     case 'fastWin':
       // Old results have no duration (0): they don't count.
-      return of(goal.gameId).some((r) => r.outcome === 'win' && r.seconds > 0 && r.seconds <= goal.seconds) ? 1 : 0;
+      return of(goal.gameId).some(
+        (r) =>
+          r.outcome === 'win' && r.seconds > 0 && r.seconds <= goal.seconds && countsForChallenge(r.gameId, r.options),
+      )
+        ? 1
+        : 0;
     case 'challenges':
       return done.challenges;
     case 'masteries':

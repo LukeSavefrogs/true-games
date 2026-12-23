@@ -26,6 +26,7 @@ El formato se basa en [Keep a Changelog](https://keepachangelog.com/es-ES/1.1.0/
 
 ### Corregido
 
+- **Desafíos contrarreloj**: las versiones cortas de un juego ya no completan su desafío: una sola mano de Scopa o Dominó, el Burraco rápido, Air Hockey y Piedra, Papel o Tijera en versión rápida, o el Ajedrez con un reloj corto.
 - **5 Dice**: los dados quedan a la vista en cualquier pantalla, debajo de la hoja de puntos o al lado, y en el móvil la hoja se desplaza dentro de su recuadro, con tu columna más grande que las demás. Toca la cara encima de una columna para ver de quién es, con sus puntos.
 - **Salas**: en el ordenador, la fila de los jugadores ahora está alineada con el resto de la página.
 - **Salas**: en los móviles pequeños el código de la sala ya no se sale de la pantalla.

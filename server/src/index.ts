@@ -172,6 +172,7 @@ const lobby = new Lobby({
         name: [...room.players, ...room.gone].find((p) => p.id === a.playerId)?.name ?? 'Giocatore',
       })),
       seconds,
+      room.options,
     )
       .then((playedAt) => {
         // Missions of the day the game was played, even if it ended just past midnight.

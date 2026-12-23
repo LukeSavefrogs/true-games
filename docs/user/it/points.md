@@ -28,7 +28,7 @@ Apri il profilo, **Missioni**:
 
 - **Giornaliere**: tre missioni nuove ogni giorno, uguali per tutti.
 - **Traguardi**: vittorie, partite, tempo di gioco.
-- **Sfide a tempo**: vinci una partita in fretta.
+- **Sfide a tempo**: vinci una partita in fretta, con la durata normale o una più lunga.
 - **In singolo**: obiettivi per ogni gioco in singolo, alcuni a un certo livello.
 
 Ogni missione dà punti bonus. Le più difficili sbloccano anche un avatar.
