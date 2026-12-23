@@ -169,6 +169,7 @@ test('inviting an offline friend shares the link to the room', async ({ page, br
   });
   const invite = row.getByRole('button', { name: `Invita ${marta}` });
   await expect(invite).toHaveText('Invita');
+  await expect(invite.locator('.lucide-share-2')).toBeVisible();
   await invite.click();
   await expect.poll(() => page.evaluate(() => (window as { shared?: string }).shared)).toBe(url);
   await expect(invite).toHaveText('Invita');

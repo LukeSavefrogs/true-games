@@ -1,6 +1,6 @@
 import { t, ph } from '@lingui/core/macro';
 import { REINVITE_MS, type RoomView } from '@veroplay/shared';
-import { Bell, Check, Send, UserPlus, Users } from 'lucide-react';
+import { Bell, Check, Send, Share2, UserPlus, Users } from 'lucide-react';
 import { useEffect, useState } from 'react';
 import { Link } from 'react-router';
 import { inviteFriend, useFriends } from '../net/friends';
@@ -121,7 +121,8 @@ export function RoomInvites({ room }: { room: RoomView }) {
                           done
                         ) : (
                           <>
-                            <Send size={16} /> {last ? t`Invita di nuovo` : t`Invita`}
+                            {offline ? <Share2 size={16} /> : <Send size={16} />}{' '}
+                            {last ? t`Invita di nuovo` : t`Invita`}
                           </>
                         )}
                       </Button>
