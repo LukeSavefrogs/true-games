@@ -3832,6 +3832,11 @@ msgstr "Desconectado"
 
 #. placeholder {0}: total.points
 #: src/components/ProfileCard.tsx
+msgid "Saresti #{rank} in classifica · {0, plural, one {# punto} other {# punti}}"
+msgstr "Serías #{rank} en la clasificación · {0, plural, one {# punto} other {# puntos}}"
+
+#. placeholder {0}: total.points
+#: src/components/ProfileCard.tsx
 msgid "#{rank} in classifica · {0, plural, one {# punto} other {# punti}}"
 msgstr "#{rank} en la clasificación · {0, plural, one {# punto} other {# puntos}}"
 
@@ -13097,6 +13102,15 @@ msgstr "Aquí te comparas solo con tus amigos."
 msgid "Nessuna partita online ancora. Sii il primo!"
 msgstr "Todavía no hay partidas online. ¡Sé el primero!"
 
+#. placeholder {0}: place.points
+#: src/pages/LeaderboardPage.tsx
+msgid "Saresti #{rank} con {0, plural, one {# punto} other {# punti}}"
+msgstr "Serías #{rank} con {0, plural, one {# punto} other {# puntos}}"
+
+#: src/pages/LeaderboardPage.tsx
+msgid "lo vedi solo tu"
+msgstr "solo lo ves tú"
+
 #: src/pages/LeaderboardPage.tsx
 msgid "Vittorie / Pareggi / Sconfitte"
 msgstr "Victorias / Empates / Derrotas"
@@ -13104,6 +13118,10 @@ msgstr "Victorias / Empates / Derrotas"
 #: src/pages/LeaderboardPage.tsx
 msgid "V/P/S"
 msgstr "V/E/D"
+
+#: src/pages/LeaderboardPage.tsx
+msgid "posizione (la vedi solo tu)"
+msgstr "puesto (solo lo ves tú)"
 
 #: src/pages/LeaderboardPage.tsx
 msgid "posizione"
@@ -13153,6 +13171,10 @@ msgstr "La puntuación más alta en una partida."
 #: src/pages/RecordsBoard.tsx
 msgid "Il tuo record"
 msgstr "Tu récord"
+
+#: src/pages/RecordsBoard.tsx
+msgid "saresti #{rank}, lo vedi solo tu"
+msgstr "serías #{rank}, solo lo ves tú"
 
 #: src/pages/RecordsBoard.tsx
 msgid "Nessun record ancora qui: gioca una partita e sii il primo!"

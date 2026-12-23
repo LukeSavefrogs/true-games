@@ -77,13 +77,12 @@ function Profile({ account }: { account: Account }) {
   const alive = useRef(true);
 
   // Missions first: opening them can complete some, which changes the points.
-  // biome-ignore lint/correctness/useExhaustiveDependencies: the visibility changes the place in the leaderboard
   const load = useCallback(async () => {
     const res = await request((s) => s.emitWithAck('missions:me'));
     if (alive.current && res.ok) setMissions(res.missions);
     const stats = await request((s) => s.emitWithAck('stats:me'));
     if (alive.current && stats.ok) setStats(stats.stats);
-  }, [account.visibility]);
+  }, []);
 
   useEffect(() => {
     alive.current = true;
@@ -112,6 +111,7 @@ function Profile({ account }: { account: Account }) {
               : t`Gioca una partita online per entrare in classifica`
           }
           shareable={account.visibility === 'public'}
+          invisible={account.visibility === 'invisible'}
           nameAction={
             <Button className="icon-btn" aria-label={t`Cambia nome utente`} onClick={() => setEditing(true)}>
               <Pencil size={16} />

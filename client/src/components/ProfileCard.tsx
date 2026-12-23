@@ -20,6 +20,8 @@ interface Props {
   unranked: string;
   /** Whether others can open the page: only then there is a link to share. */
   shareable: boolean;
+  /** Yours, and invisible: the rank is the one you would have. */
+  invisible?: boolean;
   /** Next to the name. */
   nameAction?: ReactNode;
   /** Buttons under the level. */
@@ -27,7 +29,18 @@ interface Props {
 }
 
 /** Top card of a profile: who the player is, their level and how their games went. */
-export function ProfileCard({ name, avatar, title, frame, total, unranked, shareable, nameAction, children }: Props) {
+export function ProfileCard({
+  name,
+  avatar,
+  title,
+  frame,
+  total,
+  unranked,
+  shareable,
+  invisible = false,
+  nameAction,
+  children,
+}: Props) {
   const games = total ? total.wins + total.draws + total.losses : 0;
   return (
     <section className="card profile-card">
@@ -42,9 +55,11 @@ export function ProfileCard({ name, avatar, title, frame, total, unranked, share
         <p className="muted">
           {!total
             ? '\u00a0'
-            : total.rank
-              ? t`#${ph({ rank: total.rank })} in classifica · ${plural(total.points, { one: '# punto', other: '# punti' })}`
-              : unranked}
+            : total.rank && invisible
+              ? t`Saresti #${ph({ rank: total.rank })} in classifica · ${plural(total.points, { one: '# punto', other: '# punti' })}`
+              : total.rank
+                ? t`#${ph({ rank: total.rank })} in classifica · ${plural(total.points, { one: '# punto', other: '# punti' })}`
+                : unranked}
         </p>
         {total && <LevelBar points={total.points} />}
         {children && <div className="profile-actions">{children}</div>}

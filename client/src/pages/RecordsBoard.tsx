@@ -1,4 +1,4 @@
-import { t } from '@lingui/core/macro';
+import { ph, t } from '@lingui/core/macro';
 import { SOLO_RESULT_GAMES, SOLO_RULES, type MyRecord, type RecordRow, type SoloResultGameId } from '@veroplay/shared';
 import { Medal, Trophy } from 'lucide-react';
 import { useEffect, useState } from 'react';
@@ -37,6 +37,7 @@ export function RecordsBoard() {
   const [error, setError] = useState<string | null>(null);
   const [attempt, setAttempt] = useState(0);
   const levels = SOLO_RULES[gameId].levels;
+  const invisible = account?.visibility === 'invisible';
   const byTime = SOLO_RULES[gameId].record === 'time';
 
   useEffect(() => {
@@ -112,7 +113,9 @@ export function RecordsBoard() {
           {mine ? (
             <span>
               {t`Il tuo record`}: <b>{formatRecord(gameId, mine.value)}</b>
-              {mine.rank !== null && <> · #{mine.rank}</>}
+              {mine.rank !== null && (
+                <> · {invisible ? t`saresti #${ph({ rank: mine.rank })}, lo vedi solo tu` : `#${mine.rank}`}</>
+              )}
               <small className="muted"> · {formatDay(mine.playedAt)}</small>
             </span>
           ) : (
@@ -124,7 +127,7 @@ export function RecordsBoard() {
           )}
         </section>
       )}
-      {friends && account && rows?.length === 1 && (
+      {friends && account && rows?.length === (invisible ? 0 : 1) && (
         <p className="muted">
           {t`Qui ti confronti solo con i tuoi amici.`} <Link to="/friends">{t`Aggiungi amici`}</Link>
         </p>

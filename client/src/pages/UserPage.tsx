@@ -75,6 +75,7 @@ function Profile({ username }: { username: string }) {
   // Yours, seen by you alone if it isn't public.
   const mine = isAccount(account, profile);
   const secret = mine && account?.visibility !== 'public';
+  const invisible = mine && account?.visibility === 'invisible';
 
   return (
     <div className="profile-page">
@@ -85,12 +86,9 @@ function Profile({ username }: { username: string }) {
           title={profile.title}
           frame={profile.frame}
           total={profile.total}
-          unranked={
-            mine && account?.visibility === 'invisible'
-              ? t`Profilo invisibile: non sei in classifica`
-              : t`Non ancora in classifica`
-          }
+          unranked={invisible ? t`Profilo invisibile: non sei in classifica` : t`Non ancora in classifica`}
           shareable={!secret}
+          invisible={invisible}
         >
           <FriendActions user={profile} />
         </ProfileCard>
