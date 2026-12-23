@@ -1,3 +1,4 @@
+import { Dialog } from '@base-ui/react/dialog';
 import { ph, t } from '@lingui/core/macro';
 import {
   chessCellName,
@@ -9,7 +10,7 @@ import {
   type ChessPromotion,
   type ChessView,
 } from '@veroplay/shared';
-import { useState } from 'react';
+import { useRef, useState } from 'react';
 import { playSound, useOnIncrease } from '../../audio';
 import { pieceName, pieceOf, PieceImg } from './pieces';
 
@@ -96,9 +97,10 @@ export function ChessBoard({ state, legal, onPlay, hints, flip = false, halo, on
   });
   const bottomRank = flip ? 7 : 0;
   const leftFile = flip ? 7 : 0;
+  const frame = useRef<HTMLDivElement>(null);
 
   return (
-    <div className="chess-frame turn-halo" style={{ ['--turn-color' as string]: halo }}>
+    <div ref={frame} className="chess-frame turn-halo" style={{ ['--turn-color' as string]: halo }}>
       <div className="chess-board" role="group" aria-label={t`Scacchiera`}>
         {order.map((cell) => {
           const piece: ChessCell = board[cell];
@@ -146,30 +148,35 @@ export function ChessBoard({ state, legal, onPlay, hints, flip = false, halo, on
         })}
       </div>
       {promoAt !== null && sel !== null && (
-        <div className="chess-promo" role="dialog" aria-label={t`Promozione del pedone`}>
-          <p>{t`Promuovi il pedone a:`}</p>
-          <div className="row">
-            {PROMOTIONS.map((p) => {
-              const piece = pieceOf(p, chessSide(board[sel]!));
-              return (
-                <button
-                  key={p}
-                  className="btn chess-promo-choice"
-                  onClick={() => {
-                    select(null);
-                    onPlay({ from: sel, to: promoAt, promo: p });
-                  }}
-                  aria-label={pieceName(piece)}
-                >
-                  <PieceImg piece={piece} />
-                </button>
-              );
-            })}
-          </div>
-          <button className="btn small" onClick={() => select(null)}>
-            {t`Annulla`}
-          </button>
-        </div>
+        // Over the board alone, so the rest of the page stays in sight.
+        <Dialog.Root open modal="trap-focus" disablePointerDismissal onOpenChange={(open) => !open && select(null)}>
+          <Dialog.Portal container={frame}>
+            <Dialog.Popup className="chess-promo" aria-label={t`Promozione del pedone`}>
+              <p>{t`Promuovi il pedone a:`}</p>
+              <div className="row">
+                {PROMOTIONS.map((p) => {
+                  const piece = pieceOf(p, chessSide(board[sel]!));
+                  return (
+                    <button
+                      key={p}
+                      className="btn chess-promo-choice"
+                      onClick={() => {
+                        select(null);
+                        onPlay({ from: sel, to: promoAt, promo: p });
+                      }}
+                      aria-label={pieceName(piece)}
+                    >
+                      <PieceImg piece={piece} />
+                    </button>
+                  );
+                })}
+              </div>
+              <button className="btn small" onClick={() => select(null)}>
+                {t`Annulla`}
+              </button>
+            </Dialog.Popup>
+          </Dialog.Portal>
+        </Dialog.Root>
       )}
     </div>
   );
