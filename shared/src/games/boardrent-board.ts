@@ -103,6 +103,10 @@ export type BoardRentEffect =
   | { kind: 'goTo'; to: number }
   /** Forward to the next station, where the rent is double. */
   | { kind: 'nextStation' }
+  /** Forward to the next utility, where the rent is 10 times a new throw of the dice. */
+  | { kind: 'nextUtility' }
+  /** Back to a square, without collecting at the start. */
+  | { kind: 'backTo'; to: number }
   | { kind: 'back'; steps: number }
   | { kind: 'jail' }
   /** A card to keep, to leave the prison. */
@@ -113,12 +117,13 @@ export interface BoardRentCard {
   effect: BoardRentEffect;
 }
 
+/** Games in progress keep the cards by index: add new ones at the end. */
 export const BOARD_RENT_CARDS: Readonly<Record<BoardRentDeck, readonly BoardRentCard[]>> = {
   chance: [
     { text: msg('Avanza fino al Via! e ritira $200.'), effect: { kind: 'goTo', to: 0 } },
     { text: msg('Vai in prigione, senza passare dal Via!'), effect: { kind: 'jail' } },
     { text: msg('Uscita gratis di prigione: conservala o scambiala.'), effect: { kind: 'free' } },
-    { text: msg('Avanza fino a Corso Roma.'), effect: { kind: 'goTo', to: 13 } },
+    { text: msg('Avanza fino a Via Marconi.'), effect: { kind: 'goTo', to: 11 } },
     { text: msg('Avanza fino a Piazza della Vittoria.'), effect: { kind: 'goTo', to: 39 } },
     {
       text: msg("Avanza fino alla prossima stazione: se è di un altro, paghi il doppio dell'affitto."),
@@ -136,6 +141,16 @@ export const BOARD_RENT_CARDS: Readonly<Record<BoardRentDeck, readonly BoardRent
       effect: { kind: 'treat', amount: 50 },
     },
     { text: msg('Prestito in scadenza: ricevi $150.'), effect: { kind: 'cash', amount: 150 } },
+    { text: msg('Avanza fino a Piazza Venezia.'), effect: { kind: 'goTo', to: 24 } },
+    {
+      text: msg("Avanza fino alla prossima stazione: se è di un altro, paghi il doppio dell'affitto."),
+      effect: { kind: 'nextStation' },
+    },
+    {
+      text: msg('Avanza fino alla prossima società: se è di un altro, tiri i dadi e paghi 10 volte il risultato.'),
+      effect: { kind: 'nextUtility' },
+    },
+    { text: msg('Avanza fino alla Stazione Nord.'), effect: { kind: 'goTo', to: 5 } },
   ],
   chest: [
     { text: msg('Avanza fino al Via! e ritira $200.'), effect: { kind: 'goTo', to: 0 } },
@@ -153,5 +168,9 @@ export const BOARD_RENT_CARDS: Readonly<Record<BoardRentDeck, readonly BoardRent
       text: msg('Manutenzione stradale: paga $40 per ogni casa e $115 per ogni albergo.'),
       effect: { kind: 'repairs', house: 40, hotel: 115 },
     },
+    { text: msg('La tua assicurazione sulla vita scade: ricevi $100.'), effect: { kind: 'cash', amount: 100 } },
+    { text: msg("Conto dell'ospedale: paga $100."), effect: { kind: 'cash', amount: -100 } },
+    { text: msg('Parcella per una consulenza: ricevi $25.'), effect: { kind: 'cash', amount: 25 } },
+    { text: msg('Torna a Vicolo Corto, senza passare dal Via!'), effect: { kind: 'backTo', to: 1 } },
   ],
 };

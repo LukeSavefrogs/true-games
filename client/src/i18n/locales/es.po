@@ -1066,8 +1066,8 @@ msgstr "Sal gratis de la cárcel: guárdala o intercámbiala."
 
 #. js-lingui-explicit-id
 #: ../shared/src/games/boardrent-board.ts
-msgid "Avanza fino a Corso Roma."
-msgstr "Avanza hasta Corso Roma."
+msgid "Avanza fino a Via Marconi."
+msgstr "Avanza hasta Via Marconi."
 
 #. js-lingui-explicit-id
 #: ../shared/src/games/boardrent-board.ts
@@ -1108,6 +1108,21 @@ msgstr "Te eligen presidente del turno: paga $50 a cada jugador."
 #: ../shared/src/games/boardrent-board.ts
 msgid "Prestito in scadenza: ricevi $150."
 msgstr "Vence un préstamo: recibe $150."
+
+#. js-lingui-explicit-id
+#: ../shared/src/games/boardrent-board.ts
+msgid "Avanza fino a Piazza Venezia."
+msgstr "Avanza hasta Piazza Venezia."
+
+#. js-lingui-explicit-id
+#: ../shared/src/games/boardrent-board.ts
+msgid "Avanza fino alla prossima società: se è di un altro, tiri i dadi e paghi 10 volte il risultato."
+msgstr "Avanza hasta la próxima compañía: si es de otro, tiras los dados y pagas 10 veces el resultado."
+
+#. js-lingui-explicit-id
+#: ../shared/src/games/boardrent-board.ts
+msgid "Avanza fino alla Stazione Nord."
+msgstr "Avanza hasta la Estación Norte."
 
 #. js-lingui-explicit-id
 #: ../shared/src/games/boardrent-board.ts
@@ -1153,6 +1168,26 @@ msgstr "Segundo puesto en el concurso de diseño: recibe $10."
 #: ../shared/src/games/boardrent-board.ts
 msgid "Manutenzione stradale: paga $40 per ogni casa e $115 per ogni albergo."
 msgstr "Mantenimiento de las calles: paga $40 por cada casa y $115 por cada hotel."
+
+#. js-lingui-explicit-id
+#: ../shared/src/games/boardrent-board.ts
+msgid "La tua assicurazione sulla vita scade: ricevi $100."
+msgstr "Vence tu seguro de vida: recibes $100."
+
+#. js-lingui-explicit-id
+#: ../shared/src/games/boardrent-board.ts
+msgid "Conto dell'ospedale: paga $100."
+msgstr "Factura del hospital: paga $100."
+
+#. js-lingui-explicit-id
+#: ../shared/src/games/boardrent-board.ts
+msgid "Parcella per una consulenza: ricevi $25."
+msgstr "Honorarios por una consulta: recibes $25."
+
+#. js-lingui-explicit-id
+#: ../shared/src/games/boardrent-board.ts
+msgid "Torna a Vicolo Corto, senza passare dal Via!"
+msgstr "Vuelve a Vicolo Corto, sin pasar por la ¡Salida!"
 
 #. js-lingui-explicit-id
 #: ../shared/src/games/boardrent.ts
@@ -6320,6 +6355,10 @@ msgstr "{name}: alquiler de {square}, {amount} → {owner}"
 #: src/games/boardrent/log.ts
 msgid "{name}: niente affitto per {square}, {owner} in prigione"
 msgstr "{name}: sin alquiler por {square}, {owner} en la cárcel"
+
+#: src/games/boardrent/log.ts
+msgid "{name}: dadi {a}+{b} per l'affitto"
+msgstr "{name}: dados {a}+{b} para el alquiler"
 
 #: src/games/boardrent/log.ts
 msgid "{name}: {square}, -{amount}"

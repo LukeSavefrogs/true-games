@@ -978,3 +978,37 @@ describe('lifting mortgages together', () => {
     expect(error(mortgaged(1000), 0, { type: 'redeemAll', at: [6] })).toBe('Non è una tua proprietà');
   });
 });
+
+describe('cards that send to a square', () => {
+  /** p0 draws the first card with this effect, after some changes. */
+  const draw = (deck: BoardRentDeck, kind: BoardRentEffect['kind'], change: (x: BoardRentState) => void = () => {}) =>
+    boardRentRoll(
+      having(start(), (x) => {
+        onTop(x, deck, kind);
+        change(x);
+      }),
+      deck === 'chance' ? [3, 4] : [1, 1],
+    );
+
+  it('throws the dice for the rent of the next utility: 10 times, even with one', () => {
+    const s = draw('chance', 'nextUtility', (x) => own(x, 1, 12));
+    const thrown = s.log.map((l) => l.event).find((e) => e.kind === 'throw')!;
+    const rent = 10 * (thrown.dice[0] + thrown.dice[1]);
+    expect([s.pos[0], s.cash[0], s.cash[1]]).toEqual([12, 1500 - rent, 1500 + rent]);
+    expect(s.dice).toEqual([3, 4]); // those of the move
+  });
+
+  it('sells the next utility if it is free, and asks nothing if mortgaged', () => {
+    expect(draw('chance', 'nextUtility').phase).toBe('buy');
+    const s = draw('chance', 'nextUtility', (x) => {
+      own(x, 1, 12);
+      x.mortgaged[12] = true;
+    });
+    expect([s.cash[0], s.log.some((l) => l.event.kind === 'throw')]).toEqual([1500, false]);
+  });
+
+  it('goes back to the first street without collecting', () => {
+    const s = draw('chest', 'backTo');
+    expect([s.pos[0], s.cash[0], s.phase, s.laps![0]]).toEqual([1, 1500, 'buy', 0]);
+  });
+});

@@ -165,6 +165,8 @@ export type BoardRentEvent =
   | { kind: 'tax'; player: number; at: number; amount: number }
   /** Nobody collects the rent: the owner is in prison. */
   | { kind: 'spared'; player: number; to: number; at: number }
+  /** Dice thrown again only to know the rent, as a card says. */
+  | { kind: 'throw'; player: number; dice: [number, number] }
   /** `gains`: money the card gives to each player (or takes, if negative). */
   | { kind: 'card'; player: number; deck: BoardRentDeck; card: number; gains: number[] }
   | { kind: 'jailed'; player: number }
@@ -663,7 +665,7 @@ function toJail(s: BoardRentState) {
 }
 
 /** Moves the current player forward, collecting at the start, and applies the square. */
-function walk(s: BoardRentState, steps: number, now: number, times = 1) {
+function walk(s: BoardRentState, steps: number, now: number, sentTo?: 'station' | 'utility') {
   const me = s.turn;
   const to = s.pos[me] + steps;
   s.pos[me] = to % BOARD_RENT_SQUARES.length;
@@ -676,11 +678,18 @@ function walk(s: BoardRentState, steps: number, now: number, times = 1) {
       raiseRents(s);
     }
   }
-  land(s, now, times);
+  land(s, now, sentTo);
 }
 
-/** Applies the square where the current player stopped; a card can multiply the rent. */
-function land(s: BoardRentState, now: number, times = 1) {
+/** Dice thrown only to know the rent of a utility. */
+function throwRent(s: BoardRentState): number {
+  const dice: [number, number] = [die(), die()];
+  note(s, { kind: 'throw', player: s.turn, dice });
+  return boardRentScaled(s, (dice[0] + dice[1]) * BOARD_RENT_UTILITY_RENT[1]);
+}
+
+/** Applies the square where the current player stopped; a card that sends there (`sentTo`) changes the rent. */
+function land(s: BoardRentState, now: number, sentTo?: 'station' | 'utility') {
   const me = s.turn;
   const at = s.pos[me];
   const sq = BOARD_RENT_SQUARES[at];
@@ -693,8 +702,9 @@ function land(s: BoardRentState, now: number, times = 1) {
         enter(s, 'buy', now);
         return;
       }
-      const amount = owner === me ? 0 : boardRentDue(s, at) * times;
-      if (amount) {
+      const due = owner === me ? 0 : boardRentDue(s, at);
+      if (due) {
+        const amount = sentTo === 'utility' ? throwRent(s) : due * (sentTo === 'station' ? 2 : 1);
         note(s, { kind: 'rent', player: me, to: owner, at, amount });
         charge(s, me, owner, amount);
       } else if (owner !== me && !s.mortgaged[at] && boardRentJailed(s, at))
@@ -767,14 +777,17 @@ function drawCard(s: BoardRentState, deck: BoardRentDeck, now: number) {
     case 'goTo':
       walk(s, (effect.to - s.pos[me] + size) % size, now);
       return;
-    case 'nextStation': {
+    case 'nextStation':
+    case 'nextUtility': {
+      const kind = effect.kind === 'nextStation' ? 'station' : 'utility';
       let steps = 1;
-      while (BOARD_RENT_SQUARES[(s.pos[me] + steps) % size].kind !== 'station') steps++;
-      walk(s, steps, now, 2);
+      while (BOARD_RENT_SQUARES[(s.pos[me] + steps) % size].kind !== kind) steps++;
+      walk(s, steps, now, kind);
       return;
     }
     case 'back':
-      s.pos[me] = (s.pos[me] - effect.steps + size) % size;
+    case 'backTo':
+      s.pos[me] = effect.kind === 'back' ? (s.pos[me] - effect.steps + size) % size : effect.to;
       s.move!.hops.push({ to: s.pos[me], walk: false });
       land(s, now);
       return;
