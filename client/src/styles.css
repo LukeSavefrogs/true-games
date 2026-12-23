@@ -862,12 +862,9 @@ h2,
   font-size: 1.4rem;
   margin: 0.5rem 0;
 }
-.sort-menu {
-  position: relative;
+.sort-toggle {
   /* On the right even when it goes to a new line. */
   margin-left: auto;
-}
-.sort-toggle {
   display: inline-flex;
   align-items: center;
   gap: 0.35rem;
@@ -960,13 +957,10 @@ h2,
   color: var(--on-accent);
   font-size: 0.75rem;
 }
-/* Opens over the games, like the "Ordina" list. */
+.filter-positioner {
+  width: min(var(--anchor-width), 26rem);
+}
 .filter-panel {
-  position: absolute;
-  right: 0;
-  width: min(100%, 26rem);
-  top: calc(100% + 0.4rem);
-  z-index: 30;
   display: flex;
   flex-direction: column;
   gap: 0.55rem;
@@ -1036,22 +1030,15 @@ h2,
   gap: 0.6rem;
   margin: 1.5rem 0;
 }
-/* Above the pinned players (15) and the chat button (20). */
 .sort-list {
-  position: absolute;
-  right: 0;
-  top: calc(100% + 0.4rem);
-  z-index: 30;
   min-width: 12rem;
-  display: flex;
-  flex-direction: column;
   padding: 0.3rem;
   background: var(--card);
   border: 1px solid var(--line);
   border-radius: 12px;
   box-shadow: 0 8px 24px rgb(45 40 67 / 0.18);
 }
-.sort-list button {
+.sort-item {
   display: flex;
   align-items: center;
   gap: 0.5rem;
@@ -1059,20 +1046,25 @@ h2,
   border: none;
   background: none;
   border-radius: 8px;
-  text-align: left;
   white-space: nowrap;
+  cursor: pointer;
 }
-.sort-list button:hover:enabled {
+.sort-item[data-disabled] {
+  opacity: 0.55;
+  cursor: default;
+}
+.sort-item[data-highlighted] {
   background: var(--bg-2);
 }
-.sort-list .sort-check {
+.sort-check {
+  display: inline-flex;
   visibility: hidden;
   color: var(--accent);
 }
-.sort-list [aria-pressed="true"] {
+.sort-item[data-checked] {
   font-weight: 600;
 }
-.sort-list [aria-pressed="true"] .sort-check {
+.sort-item[data-checked] .sort-check {
   visibility: visible;
 }
 
@@ -1649,10 +1641,9 @@ main:has(.reactions):not(:has(.game-bar)) {
   z-index: 20;
   right: max(1rem, env(safe-area-inset-right));
   bottom: max(1rem, env(safe-area-inset-bottom));
-  display: flex;
-  flex-direction: column;
-  align-items: flex-end;
-  gap: 0.5rem;
+}
+.reaction-place {
+  display: contents;
 }
 .reaction-toggle {
   width: 3rem;
@@ -1668,6 +1659,9 @@ main:has(.reactions):not(:has(.game-bar)) {
   cursor: pointer;
 }
 .reaction-box {
+  position: absolute;
+  right: 0;
+  bottom: calc(100% + 0.5rem);
   width: min(20rem, calc(100vw - 2rem));
   max-height: min(24rem, 60dvh);
   overflow-y: auto;
@@ -1808,9 +1802,6 @@ main:has(.reactions):not(:has(.game-bar)) {
   border-left-color: var(--bad);
 }
 
-.account-menu {
-  position: relative;
-}
 .account-toggle {
   position: relative;
   width: 38px;
@@ -1826,12 +1817,7 @@ main:has(.reactions):not(:has(.game-bar)) {
 .account-toggle[aria-expanded="true"] {
   border-color: var(--accent);
 }
-/* Same layer as the sort menu: above the pinned players and the chat button. */
 .account-panel {
-  position: absolute;
-  right: 0;
-  top: calc(100% + 0.5rem);
-  z-index: 30;
   width: min(17rem, calc(100vw - 2rem));
   display: flex;
   flex-direction: column;
@@ -2337,7 +2323,8 @@ main:has(.reactions):not(:has(.game-bar)) {
 .window:focus {
   outline: none;
 }
-.window-body {
+.window-body,
+.tabs {
   display: contents;
 }
 .modal-backdrop {

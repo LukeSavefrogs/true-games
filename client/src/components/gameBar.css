@@ -273,6 +273,7 @@
   position: absolute;
   top: calc(100% + 0.4rem);
   right: 0.7rem;
+  bottom: auto;
 }
 
 /* On phones the game needs the whole screen: the site's own bar comes back after it. */

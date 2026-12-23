@@ -73,7 +73,7 @@ test('a tap on plain text is handled, but the text can still be selected', async
 test('the chosen order shows on the button and is kept after a reload', async ({ page }) => {
   await open(page, '/games/all');
   await page.getByRole('button', { name: 'Ordina: Più recenti' }).click();
-  await page.getByRole('button', { name: 'Ordine alfabetico' }).click();
+  await page.getByRole('menuitemradio', { name: 'Ordine alfabetico' }).click();
   const button = page.getByRole('button', { name: 'Ordina: Ordine alfabetico' });
   await expect(button).toHaveText('Ordine alfabetico');
   await expect(page.locator('.game-card strong').first()).toHaveText('2048');
@@ -88,13 +88,13 @@ test('favorites go first, except in the orders by games played', async ({ page }
   await page.getByRole('button', { name: 'Aggiungi Tris ai preferiti' }).click();
   await expect(first).toHaveText('Tris');
   await page.getByRole('button', { name: 'Ordina: Più recenti' }).click();
-  await page.getByRole('button', { name: 'Più giocati da tutti' }).click();
+  await page.getByRole('menuitemradio', { name: 'Più giocati da tutti' }).click();
   await expect(first).not.toHaveText('Tris');
   await page.getByRole('button', { name: 'Ordina: Più giocati da tutti' }).click();
-  await page.getByRole('button', { name: 'Più giocati da te' }).click();
+  await page.getByRole('menuitemradio', { name: 'Più giocati da te' }).click();
   await expect(first).not.toHaveText('Tris');
   await page.getByRole('button', { name: 'Ordina: Più giocati da te' }).click();
-  await page.getByRole('button', { name: 'Ordine alfabetico' }).click();
+  await page.getByRole('menuitemradio', { name: 'Ordine alfabetico' }).click();
   await expect(first).toHaveText('Tris');
 });
 
@@ -118,10 +118,10 @@ test.describe('counts not ready', () => {
     await open(page, '/games/all');
     // The saved choice waits; meanwhile the newest come first.
     await page.getByRole('button', { name: 'Ordina: Più recenti' }).click();
-    await expect(page.getByRole('button', { name: 'Più giocati da tutti' })).toBeDisabled();
+    await expect(page.getByRole('menuitemradio', { name: 'Più giocati da tutti' })).toBeDisabled();
     ready = true;
     await expect(page.getByRole('button', { name: 'Ordina: Più giocati da tutti' })).toBeVisible({ timeout: 15_000 });
-    await expect(page.getByRole('button', { name: 'Più giocati da tutti', exact: true })).toBeEnabled();
+    await expect(page.getByRole('menuitemradio', { name: 'Più giocati da tutti', exact: true })).toBeEnabled();
     // A request may still be waiting for the server.
     await page.unrouteAll({ behavior: 'ignoreErrors' });
   });
