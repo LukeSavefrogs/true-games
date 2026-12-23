@@ -1,0 +1,14 @@
+import { expect, test } from 'vitest';
+import { byReach } from './PresenceTag';
+
+test('friends reachable by notification come right after the online ones', () => {
+  const friends = [
+    { name: 'Anna', status: 'offline' },
+    { name: 'Bea', status: 'playing' },
+    { name: 'Paolo', status: 'offline', notifiable: true },
+    { name: 'Marta', status: 'online' },
+    { name: 'Dario', status: 'offline', notifiable: true },
+    { name: 'Carlo', status: 'online' },
+  ] as const;
+  expect([...friends].sort(byReach).map((f) => f.name)).toEqual(['Carlo', 'Marta', 'Dario', 'Paolo', 'Bea', 'Anna']);
+});

@@ -9,7 +9,7 @@ import { shareRoom } from '../net/share';
 import { Avatar } from './Avatar';
 import { hasTeams } from './ChallengeDialog';
 import { Dialog } from './Dialog';
-import { byPresence, invitable, PresenceTag } from './PresenceTag';
+import { byReach, invitable, PresenceTag } from './PresenceTag';
 import { Button } from './ui/Button';
 import { SearchField } from './ui/SearchField';
 
@@ -39,7 +39,7 @@ export function RoomInvites({ room }: { room: RoomView }) {
 
   if (!view) return null;
   const inRoom = new Set(room.players.map((p) => p.id));
-  const friends = view.friends.filter((f) => !inRoom.has(f.id)).sort(byPresence);
+  const friends = view.friends.filter((f) => !inRoom.has(f.id)).sort(byReach);
   const search = query.trim().toLowerCase();
   const found = friends.filter((f) => f.name.toLowerCase().includes(search));
   const teams = !room.tournament && hasTeams(room.gameId, room.options);
