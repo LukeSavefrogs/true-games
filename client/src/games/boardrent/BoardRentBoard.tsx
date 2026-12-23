@@ -36,6 +36,7 @@ import {
 import { createContext, useContext, type CSSProperties, type ReactNode } from 'react';
 import { tr } from '../../i18n';
 import { squareCell, squareCenter, squareSide } from './geometry';
+import { Button } from '../../components/ui/Button';
 
 /** Every player has a colour and an animal (or a vehicle), so pawns don't rely on the colour alone. */
 export const PAWNS: readonly LucideIcon[] = [Cat, Car, Dog, Bird, Sailboat, Rabbit, Turtle, Rocket, Squirrel, Plane];
@@ -182,9 +183,9 @@ export function BoardRentBoard({ view, pos, name, focus, built, onOpen, children
           title: squareName(at),
         };
         return 'price' in sq ? (
-          <button key={at} {...props} onClick={() => onOpen(at)} aria-label={squareLabel(view, at, name)}>
+          <Button key={at} {...props} onClick={() => onOpen(at)} aria-label={squareLabel(view, at, name)}>
             {content}
-          </button>
+          </Button>
         ) : (
           <div key={at} {...props}>
             {content}

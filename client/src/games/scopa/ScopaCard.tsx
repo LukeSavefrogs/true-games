@@ -1,6 +1,7 @@
 import { msg } from '@lingui/core/macro';
 import type { ScopaCard as Card, ScopaSuit } from '@veroplay/shared';
 import { cardImage, piacentinaName } from '../../components/cards/piacentine';
+import { Button } from '../../components/ui/Button';
 
 /** Short rank labels: Fante, Cavallo and Re are translated at render. */
 export const RANK_LABEL = ['', 'A', '2', '3', '4', '5', '6', '7', msg`F`, msg`C`, msg`R`];
@@ -72,7 +73,7 @@ export function ScopaCardView({ card, selected, marked, dim, small, onClick, dis
     );
   }
   return (
-    <button
+    <Button
       className={cls}
       onClick={onClick}
       disabled={disabled}
@@ -81,7 +82,7 @@ export function ScopaCardView({ card, selected, marked, dim, small, onClick, dis
       data-card={key}
     >
       {face}
-    </button>
+    </Button>
   );
 }
 

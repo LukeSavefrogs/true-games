@@ -19,8 +19,10 @@ import {
 } from '@veroplay/shared';
 import { ChevronDown, ChevronLeft, ChevronRight, ChevronUp, Palette, Trophy } from 'lucide-react';
 import { useCallback, useEffect, useLayoutEffect, useRef, useState, type TouchEvent } from 'react';
+import { Choice } from '../../components/ui/Choice';
 import { playSound } from '../../audio';
 import { EndScreen } from '../../components/EndScreen';
+import { dialogOpen } from '../../components/dialogOpen';
 import { listNames, tr } from '../../i18n';
 import { reportSolo } from '../../net/solo';
 import {
@@ -34,6 +36,7 @@ import {
 import { FRUIT_ICONS, SnakeBoard } from './SnakeBoard';
 import { SnakeCollection } from './SnakeCollection';
 import { DEFAULT_SNAKE_SKIN, findSnakeSkin, SNAKE_SKINS, type SnakeSkinId } from './skins';
+import { Button } from '../../components/ui/Button';
 import './snake.css';
 
 type Controls = 'swipe' | 'buttons';
@@ -71,9 +74,6 @@ const KEYS: Record<string, SnakeDir> = {
 
 /** Swipe length (px) that counts as a direction. */
 const SWIPE_PX = 16;
-
-/** A modal (e.g. the rules) is open over the game. */
-const dialogOpen = () => document.querySelector('dialog[open]') !== null;
 
 const readNumber = (key: string) => Number(localStorage.getItem(key)) || 0;
 const readControls = (): Controls => (localStorage.getItem(CONTROLS_KEY) === 'buttons' ? 'buttons' : 'swipe');
@@ -125,18 +125,12 @@ export function SnakeLocal() {
         <div className="card stack center snake-setup">
           <h2>{t`Partita in solitaria`}</h2>
           <p className="hint">{t`Velocità`}</p>
-          <div className="segmented" role="group" aria-label={t`Velocità`}>
-            {SNAKE_SPEEDS.map((s) => (
-              <button
-                key={s}
-                className={s === speed ? 'active' : ''}
-                aria-pressed={s === speed}
-                onClick={() => setSpeed(s)}
-              >
-                {tr(SPEED_NAMES[s])}
-              </button>
-            ))}
-          </div>
+          <Choice
+            label={t`Velocità`}
+            options={SNAKE_SPEEDS.map((s) => ({ value: s, label: tr(SPEED_NAMES[s]) }))}
+            value={speed}
+            onChange={setSpeed}
+          />
           <p className="hint">{tr(SPEED_HINTS[speed])}</p>
           {stats.best[speed] > 0 && (
             <p className="hint with-icon">
@@ -146,9 +140,9 @@ export function SnakeLocal() {
           <p className="hint">{t`Comandi`}</p>
           <ControlsSwitch value={controls} onChange={changeControls} />
           <SnakeCollection stats={stats} skin={skin} onSkin={changeSkin} />
-          <button className="btn primary" onClick={() => setPlaying(true)}>
+          <Button className="btn primary" onClick={() => setPlaying(true)}>
             {t`Inizia`}
-          </button>
+          </Button>
         </div>
       </div>
     );
@@ -169,13 +163,14 @@ export function SnakeLocal() {
 function ControlsSwitch({ value, onChange }: { value: Controls; onChange: (c: Controls) => void }) {
   const names: Record<Controls, string> = { swipe: t`Swipe`, buttons: t`Tasti` };
   return (
-    <div className="segmented snake-controls" role="group" aria-label={t`Comandi`}>
-      {(['swipe', 'buttons'] as const).map((c) => (
-        <button key={c} className={c === value ? 'active' : ''} aria-pressed={c === value} onClick={() => onChange(c)}>
-          {names[c]}
-        </button>
-      ))}
-    </div>
+    <Choice
+      inGame
+      className="segmented snake-controls"
+      label={t`Comandi`}
+      options={(['swipe', 'buttons'] as const).map((c) => ({ value: c, label: names[c] }))}
+      value={value}
+      onChange={onChange}
+    />
   );
 }
 
@@ -422,9 +417,9 @@ function SnakeGame({ speed, record: initialRecord, controls, skin, onControls, o
               <b>{listNames(newSkins.map((id) => tr(findSnakeSkin(id).name)))}</b>
             </p>
           )}
-          <button className="btn" onClick={onChange}>
+          <Button className="btn" onClick={onChange}>
             {t`Cambia velocità`}
-          </button>
+          </Button>
         </EndScreen>
       )}
 
@@ -456,7 +451,7 @@ const PAD_ICONS = { up: ChevronUp, down: ChevronDown, left: ChevronLeft, right: 
 function PadButton({ dir, label, onTurn }: { dir: SnakeDir; label: string; onTurn: (d: SnakeDir) => void }) {
   const Icon = PAD_ICONS[dir];
   return (
-    <button
+    <Button
       className={`snake-key snake-key-${dir}`}
       aria-label={label}
       // On press, not on release: a turn must be quick.
@@ -468,6 +463,6 @@ function PadButton({ dir, label, onTurn }: { dir: SnakeDir; label: string; onTur
       onClick={(e) => e.detail === 0 && onTurn(dir)}
     >
       <Icon size={20} />
-    </button>
+    </Button>
   );
 }

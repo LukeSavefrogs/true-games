@@ -1,9 +1,11 @@
+import { Form } from '@base-ui/react/form';
 import { Trans } from '@lingui/react/macro';
 import { ph, t } from '@lingui/core/macro';
 import { TOURNAMENT_BONUS, TOURNAMENT_SIZES, type TournamentSize } from '@veroplay/shared';
 import { ArrowLeft, Globe, Network } from 'lucide-react';
 import { useEffect, useState, type FormEvent } from 'react';
 import { Link, useNavigate } from 'react-router';
+import { Choice } from '../components/ui/Choice';
 import { useSuspendedConfirm } from '../components/SuspendedGuard';
 import { tError } from '../i18n';
 import { useAccount } from '../net/account';
@@ -11,6 +13,9 @@ import { leaveIdleRoom } from '../net/activeGame';
 import { request } from '../net/socket';
 import { getName, saveName } from '../net/storage';
 import { GamePicker } from './TournamentParts';
+import { CodeField } from '../components/ui/CodeField';
+import { TextField } from '../components/ui/TextField';
+import { Button } from '../components/ui/Button';
 
 /** Tournament setup: the game and how many players; the rules are chosen in the room. */
 export function TournamentPage() {
@@ -66,18 +71,12 @@ export function TournamentPage() {
         <div className="tournament-side">
           <section className="card stack">
             <h2>{t`Quanti giocatori?`}</h2>
-            <div className="segmented" role="group" aria-label={t`Quanti giocatori?`}>
-              {TOURNAMENT_SIZES.map((n) => (
-                <button
-                  key={n}
-                  className={n === size ? 'active' : ''}
-                  aria-pressed={n === size}
-                  onClick={() => setSize(n)}
-                >
-                  {n}
-                </button>
-              ))}
-            </div>
+            <Choice
+              label={t`Quanti giocatori?`}
+              options={TOURNAMENT_SIZES.map((n) => ({ value: n, label: n }))}
+              value={size}
+              onChange={setSize}
+            />
             <ul className="marathon-rules">
               <li>{t`Il tabellone è a sorte: due giocatori saltano il primo turno.`}</li>
               <li>{t`In caso di pareggio si rigioca; dopo 3 pareggi decide la sorte.`}</li>
@@ -99,30 +98,23 @@ export function TournamentPage() {
               </p>
             ) : (
               <>
-                <label htmlFor="name">{t`Il tuo nome`}</label>
-                <input id="name" value={guestName} maxLength={20} onChange={(e) => setName(e.target.value)} />
+                <TextField label={t`Il tuo nome`} value={guestName} maxLength={20} onValueChange={setName} />
               </>
             )}
-            <button
+            <Button
               className="btn primary"
               onClick={() => suspended.ask(() => void create())}
               disabled={!name.trim() || !gameId || busy}
             >
               {t`Crea una stanza`}
-            </button>
+            </Button>
             {!gameId && <p className="hint">{t`Prima scegli il gioco.`}</p>}
-            <form className="row" onSubmit={join}>
-              <input
-                placeholder={t`CODICE`}
-                value={code}
-                maxLength={4}
-                className="code-input"
-                onChange={(e) => setCode(e.target.value.toUpperCase())}
-              />
-              <button className="btn" disabled={!name.trim() || code.trim().length < 4}>
+            <Form className="row" onSubmit={join}>
+              <CodeField value={code} onChange={setCode} />
+              <Button type="submit" className="btn" disabled={!name.trim() || code.trim().length < 4}>
                 {t`Entra`}
-              </button>
-            </form>
+              </Button>
+            </Form>
             {error && <p className="error">{error}</p>}
           </section>
         </div>

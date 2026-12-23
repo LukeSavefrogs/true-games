@@ -23,6 +23,7 @@ import { listNames } from '../../i18n';
 import { matchKey, useHandSummary } from '../../components/cards/match';
 import { BriscolaMatchDialog, BriscolaTable } from './BriscolaTable';
 import { BRISCOLA, FLIGHT } from '../../components/cards/timing';
+import { Button } from '../../components/ui/Button';
 
 export function BriscolaLocal({ mode }: { mode: LocalMode }) {
   const vsCpu = mode === 'cpu';
@@ -38,9 +39,9 @@ export function BriscolaLocal({ mode }: { mode: LocalMode }) {
           <h2>{vsCpu ? t`Quanti avversari?` : t`Quanti giocatori?`}</h2>
           <div className="row">
             {(vsCpu ? [1, 3] : [2, 4]).map((k) => (
-              <button key={k} className="btn" style={{ minWidth: 64 }} onClick={() => setCount(k)}>
+              <Button key={k} className="btn" style={{ minWidth: 64 }} onClick={() => setCount(k)}>
                 {k}
-              </button>
+              </Button>
             ))}
           </div>
           <p className="hint">
@@ -127,10 +128,10 @@ function BriscolaLocalGame({ ids, vsCpu, options, onChange }: GameProps) {
   const view = briscolaView(state, viewer);
   const hidden = !vsCpu && current !== null && revealed !== current;
   const cover = hidden ? (
-    <button className="btn primary bc-pass" onClick={() => setRevealed(current)}>
+    <Button className="btn primary bc-pass" onClick={() => setRevealed(current)}>
       <Hand size={20} /> {t`Passa il dispositivo a ${ph({ name: name(current) })}`}
       <small>{t`Tocca per vedere le carte`}</small>
-    </button>
+    </Button>
   ) : undefined;
 
   const teams = ['a', 'b'];

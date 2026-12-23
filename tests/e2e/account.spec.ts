@@ -10,7 +10,7 @@ async function register(page: Page, username: string, email: string, password: s
   const ip = Array.from({ length: 4 }, () => 1 + Math.floor(Math.random() * 250)).join('.');
   await page.setExtraHTTPHeaders({ 'x-forwarded-for': ip });
   await open(page, '/account');
-  await page.getByRole('button', { name: 'Registrati' }).click();
+  await page.getByRole('tab', { name: 'Registrati' }).click();
   await page.locator('#username').fill(username);
   await page.locator('#email').fill(email);
   await page.locator('#new-password').fill(password);
@@ -22,7 +22,7 @@ async function login(page: Page, user: string, password: string) {
   await open(page, '/account');
   await page.locator('#login').fill(user);
   await page.locator('#password').fill(password);
-  await page.getByRole('button', { name: 'Accedi', exact: true }).last().click();
+  await page.getByRole('button', { name: 'Accedi', exact: true }).click();
   await expect(page).toHaveURL(/\/games$/);
 }
 
@@ -80,7 +80,7 @@ test('a forgotten password is reset through the emailed link', async ({ page, br
   await open(old, '/account');
   await old.locator('#login').fill(elena);
   await old.locator('#password').fill('password-elena');
-  await old.getByRole('button', { name: 'Accedi', exact: true }).last().click();
+  await old.getByRole('button', { name: 'Accedi', exact: true }).click();
   await expect(old.locator('.error')).toBeVisible();
 });
 
@@ -125,7 +125,7 @@ test('signing in from a profile goes back to it', async ({ page, browser }) => {
   await guest.getByRole('link', { name: 'Accedi per aggiungere agli amici' }).click();
   await guest.locator('#login').fill(ivo);
   await guest.locator('#password').fill('password-ivo');
-  await guest.getByRole('button', { name: 'Accedi', exact: true }).last().click();
+  await guest.getByRole('button', { name: 'Accedi', exact: true }).click();
   await expect(guest).toHaveURL(new RegExp(`/user/${ivo}$`));
   await expect(guest.getByRole('link', { name: 'Modifica profilo' })).toBeVisible();
 });

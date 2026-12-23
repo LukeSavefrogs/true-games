@@ -1,9 +1,12 @@
 /* Habanero: watercolor cards with a colored border by type, as in the concept art. */
-.hb-area {
+.hb-area,
+.hb-detail {
   --hb-w: 74px;
   --hb-paper: #fbf7ec;
   --hb-ink: #3b302c;
   --hb-red: #c9443a;
+}
+.hb-area {
   width: 100%;
 }
 @media (min-width: 640px) {
@@ -386,7 +389,7 @@ button.hb-pile:not(:disabled) {
 }
 .hb-range {
   width: min(100%, 320px);
-  accent-color: var(--hb-red);
+  --fill: var(--hb-red);
 }
 .hb-insert-pos {
   margin: 0;
@@ -396,11 +399,6 @@ button.hb-pile:not(:disabled) {
 .hb-detail-layer {
   position: fixed;
   inset: 0;
-  z-index: 30;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  padding: 1rem;
   background: rgb(45 40 67 / 0.35);
   animation: hb-fade 0.15s ease-out;
 }
@@ -409,8 +407,8 @@ button.hb-pile:not(:disabled) {
     opacity: 0;
   }
 }
-.hb-detail {
-  position: relative;
+.window.hb-detail {
+  max-width: calc(100% - 2rem);
   box-shadow: 0 12px 40px rgb(45 40 67 / 0.35);
   display: flex;
   flex-direction: column;
@@ -419,7 +417,6 @@ button.hb-pile:not(:disabled) {
   padding: 1rem 2.75rem;
   border-radius: 14px;
   background: var(--card);
-  max-width: 100%;
 }
 .hb-big {
   --hb-w: 170px;
@@ -446,9 +443,7 @@ button.hb-pile:not(:disabled) {
 }
 
 /* Popup to choose an opponent and the card to ask for. */
-.hb-pick {
-  max-height: 100%;
-  overflow-y: auto;
+.window.hb-pick {
   padding: 1rem;
 }
 .hb-pick h3 {

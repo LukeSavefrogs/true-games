@@ -1,7 +1,9 @@
 import { ph, t } from '@lingui/core/macro';
 import { hangmanLetter, HANGMAN_MAX_MISSES } from '@veroplay/shared';
 import { useEffect, useLayoutEffect, useRef, useState, type CSSProperties, type RefObject } from 'react';
+import { Choice } from '../../components/ui/Choice';
 import { layoutRows, setKeyboardLayout, useKeyboardLayout, type KeyboardLayout } from './keyboardLayout';
+import { Button } from '../../components/ui/Button';
 
 type Cell = { ch: string | null; full: string | null };
 
@@ -127,7 +129,7 @@ export function HangmanKeyboard({ guessed, hits, disabled, onLetter }: KeyboardP
             const used = guessed.includes(l);
             const state = used ? (hits.has(l) ? 'hit' : 'miss') : '';
             return (
-              <button
+              <Button
                 key={l}
                 className={`hm-key ${state} ${i === 0 ? `row-${r}` : ''}`}
                 disabled={disabled || used}
@@ -135,7 +137,7 @@ export function HangmanKeyboard({ guessed, hits, disabled, onLetter }: KeyboardP
                 aria-label={used ? (hits.has(l) ? t`${l}, presente` : t`${l}, assente`) : l}
               >
                 {l}
-              </button>
+              </Button>
             );
           }),
         )}
@@ -155,20 +157,17 @@ function KeyboardLayoutPicker({ layout }: { layout: KeyboardLayout }) {
   return (
     <div className="hm-layout">
       <span className="muted">{t`Tastiera`}</span>
-      <div className="segmented" role="group" aria-label={t`Disposizione delle lettere`}>
-        {LAYOUTS.map(({ id, label }) => (
-          <button
-            key={id}
-            type="button"
-            className={layout === id ? 'active' : ''}
-            aria-pressed={layout === id}
-            title={id === 'abc' ? t`In ordine alfabetico` : t`Come la tastiera del computer`}
-            onClick={() => setKeyboardLayout(id)}
-          >
-            {label}
-          </button>
-        ))}
-      </div>
+      <Choice
+        inGame
+        label={t`Disposizione delle lettere`}
+        options={LAYOUTS.map(({ id, label }) => ({
+          value: id,
+          label,
+          title: id === 'abc' ? t`In ordine alfabetico` : t`Come la tastiera del computer`,
+        }))}
+        value={layout}
+        onChange={setKeyboardLayout}
+      />
     </div>
   );
 }

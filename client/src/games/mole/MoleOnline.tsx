@@ -7,7 +7,8 @@ import { playSound } from '../../audio';
 import { Seats } from '../../components/Seats';
 import { useCountdown } from '../../components/TimerChip';
 import { formatClock } from '../soloRecords';
-import { dialogOpen, KEY_HOLES } from './keys';
+import { dialogOpen } from '../../components/dialogOpen';
+import { KEY_HOLES } from './keys';
 import { MoleBoard, type MoleFloat, type ShownCritter } from './MoleBoard';
 import './mole.css';
 

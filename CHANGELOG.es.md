@@ -20,6 +20,8 @@ El formato se basa en [Keep a Changelog](https://keepachangelog.com/es-ES/1.1.0/
 - **Ludo**: en el ordenador, o con el teléfono en horizontal, el dado está al lado del tablero, siempre a la vista.
 - **Change!**: cada grupo de cartas tiene en la esquina el avatar de su jugador.
 - **Scopa, Dominó y Rubamazzo**: la mesa es como en los demás juegos de cartas, con los jugadores en ella y de quién es el turno arriba.
+- **Teclado y lectores de pantalla**: las ventanas, los menús, las listas y los ajustes se usan sin ratón y sin tocar la pantalla, y al cerrar una ventana vuelves adonde estabas.
+- **Reglas de los juegos y ajustes**: lo que activas y desactivas ahora es un interruptor, y las listas son iguales en todos los dispositivos.
 
 ### Corregido
 

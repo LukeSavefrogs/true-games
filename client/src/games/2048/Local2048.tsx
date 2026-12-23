@@ -7,15 +7,14 @@ import { playSound } from '../../audio';
 import { EndScreen } from '../../components/EndScreen';
 import { LeaveGameDialog } from '../../components/LeaveGameDialog';
 import { SuspendedGuard } from '../../components/SuspendedGuard';
+import { dialogOpen } from '../../components/dialogOpen';
 import { locale } from '../../i18n';
 import { reportSolo } from '../../net/solo';
 import { Board2048, tilesAfter, tilesOf, type Tile } from './Board2048';
 import { BEST_KEY, g2048Result, readBest, readSaved, SAVED_KEY, store, type Saved } from './saved';
 import { Tutorial2048 } from './Tutorial2048';
+import { Button } from '../../components/ui/Button';
 import './2048.css';
-
-/** A modal (e.g. the rules) is open over the game. */
-const dialogOpen = () => document.querySelector('dialog[open]') !== null;
 
 /** Play time counts only this long after a move: a game left open isn't played. */
 const IDLE_MS = 30_000;
@@ -213,12 +212,12 @@ function Game2048() {
               <h2 className="g2048-goal">{G2048_GOAL}!</h2>
               <p>{t`Hai creato la tessera ${G2048_GOAL}: hai vinto! Puoi continuare a giocare per battere il record.`}</p>
               <div className="end-actions">
-                <button className="btn primary" autoFocus onClick={goOn}>
+                <Button className="btn primary" autoFocus onClick={goOn}>
                   <Play size={18} /> {t`Continua a giocare`}
-                </button>
-                <button className="btn" onClick={newGame}>
+                </Button>
+                <Button className="btn" onClick={newGame}>
                   <RotateCcw size={18} /> {t`Nuova partita`}
-                </button>
+                </Button>
                 <Link to="/games" className="btn">
                   <LayoutGrid size={18} /> {t`Torna ai giochi`}
                 </Link>
@@ -234,24 +233,24 @@ function Game2048() {
           title={newRecord ? t`Nuovo record!` : t`Nessuna mossa possibile`}
           detail={t`Punteggio: ${formatScore(state.score)} · Tessera più alta: ${top}`}
           rematch={
-            <button className="btn primary" onClick={restart}>
+            <Button className="btn primary" onClick={restart}>
               <RotateCcw size={18} /> {t`Nuova partita`}
-            </button>
+            </Button>
           }
         />
       )}
 
       <div className="card g2048-controls">
         <div className="g2048-buttons">
-          <button className="btn" onClick={undo} disabled={!prev || state.over}>
+          <Button className="btn" onClick={undo} disabled={!prev || state.over}>
             <Undo2 size={18} /> {t`Annulla mossa`}
-          </button>
-          <button className="btn" onClick={() => (moved.current && !state.over ? setConfirmNew(true) : newGame())}>
+          </Button>
+          <Button className="btn" onClick={() => (moved.current && !state.over ? setConfirmNew(true) : newGame())}>
             <RotateCcw size={18} /> {t`Nuova partita`}
-          </button>
-          <button className="btn" onClick={() => setTutorial(true)}>
+          </Button>
+          <Button className="btn" onClick={() => setTutorial(true)}>
             <GraduationCap size={18} /> {t`Tutorial`}
-          </button>
+          </Button>
         </div>
         <p className="hint">{t`Scorri in qualsiasi direzione (o usa le frecce) per fondere le tessere uguali!`}</p>
       </div>
@@ -266,7 +265,7 @@ function Game2048() {
         hint={null}
         leaveLabel={t`Nuova partita`}
       />
-      <Tutorial2048 open={tutorial} onClose={() => setTutorial(false)} />
+      {tutorial && <Tutorial2048 onClose={() => setTutorial(false)} />}
     </div>
   );
 }

@@ -1,3 +1,4 @@
+import { Form } from '@base-ui/react/form';
 import { t } from '@lingui/core/macro';
 import { KeyRound } from 'lucide-react';
 import { useEffect, useState, type FormEvent } from 'react';
@@ -5,6 +6,8 @@ import { Link, useLocation, useNavigate } from 'react-router';
 import { PasswordInput } from '../components/PasswordInput';
 import { tError } from '../i18n';
 import { checkResetToken, resetPassword } from '../net/account';
+import { TextField } from '../components/ui/TextField';
+import { Button } from '../components/ui/Button';
 
 /** Page opened from the password reset email: chooses a new password and logs in. */
 export function ResetPasswordPage() {
@@ -63,28 +66,31 @@ export function ResetPasswordPage() {
           </Link>
         </section>
       ) : (
-        <form className="card stack" onSubmit={submit}>
-          <label htmlFor="reset-password">{t`Nuova password (almeno 8 caratteri)`}</label>
-          <PasswordInput
-            id="reset-password"
-            autoComplete="new-password"
-            autoFocus
-            value={password}
-            onChange={(e) => setPassword(e.target.value)}
+        <Form className="card stack" onSubmit={submit}>
+          <TextField
+            label={t`Nuova password (almeno 8 caratteri)`}
+            control={
+              <PasswordInput
+                id="reset-password"
+                autoComplete="new-password"
+                autoFocus
+                value={password}
+                onValueChange={setPassword}
+              />
+            }
           />
-          <label htmlFor="reset-repeat">{t`Ripeti la password`}</label>
-          <PasswordInput
-            id="reset-repeat"
-            autoComplete="new-password"
-            value={repeat}
-            onChange={(e) => setRepeat(e.target.value)}
+          <TextField
+            label={t`Ripeti la password`}
+            control={
+              <PasswordInput id="reset-repeat" autoComplete="new-password" value={repeat} onValueChange={setRepeat} />
+            }
           />
           {error && <p className="error">{error}</p>}
-          <button className="btn primary" disabled={busy || password.length < 8 || !repeat}>
+          <Button type="submit" className="btn primary" disabled={busy || password.length < 8 || !repeat}>
             {t`Salva e accedi`}
-          </button>
+          </Button>
           <p className="muted">{t`Gli altri dispositivi collegati all'account verranno disconnessi.`}</p>
-        </form>
+        </Form>
       )}
     </div>
   );

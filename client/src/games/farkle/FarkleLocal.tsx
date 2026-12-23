@@ -13,6 +13,7 @@ import {
   type PlayerId,
 } from '@veroplay/shared';
 import { useEffect, useMemo } from 'react';
+import { Choice } from '../../components/ui/Choice';
 import type { LocalMode } from '..';
 import { CPU_ROLL_MS, CPU_THINK_MS, varyCpuPause } from '../cpuTiming';
 import { DICE_ROLL_MS } from '../../components/dice';
@@ -23,6 +24,7 @@ import { SetupButton } from '../../marathon/SetupButton';
 import { GameOptionsForm } from '../../components/GameOptionsForm';
 import { tr } from '../../i18n';
 import { FarkleTable } from './FarkleTable';
+import { Button } from '../../components/ui/Button';
 import './farkle.css';
 
 const LEVEL_NAMES: Record<FarkleLevel, MessageDescriptor> = {
@@ -45,30 +47,38 @@ export function FarkleLocal({ mode }: { mode: LocalMode }) {
       <div className="game-area">
         <div className="card stack center">
           <h2>{vsCpu ? t`Allenamento contro il computer` : t`Partita sullo stesso dispositivo`}</h2>
-          <div className="segmented" role="group" aria-label={t`Giocatori`}>
-            {([2, 3, 4] as const).map((n) => (
-              <button key={n} className={n === players ? 'active' : ''} onClick={() => setPlayers(n)}>
-                {vsCpu
-                  ? n === 2
-                    ? t`1 contro 1`
-                    : t`Tu e ${ph({ cpus: n - 1 })} computer`
-                  : t`${ph({ n })} giocatori`}
-              </button>
-            ))}
-          </div>
+          <Choice
+            label={t`Giocatori`}
+            options={([2, 3, 4] as const).map((n) => ({
+              value: n,
+              label: (
+                <>
+                  {vsCpu
+                    ? n === 2
+                      ? t`1 contro 1`
+                      : t`Tu e ${ph({ cpus: n - 1 })} computer`
+                    : t`${ph({ n })} giocatori`}
+                </>
+              ),
+            }))}
+            value={players}
+            onChange={setPlayers}
+          />
           {vsCpu && (
-            <div className="segmented" role="group" aria-label={t`Difficoltà`}>
-              {(Object.keys(LEVEL_NAMES) as FarkleLevel[]).map((d) => (
-                <button key={d} className={d === level ? 'active' : ''} onClick={() => setLevel(d)}>
-                  {tr(LEVEL_NAMES[d])}
-                </button>
-              ))}
-            </div>
+            <Choice
+              label={t`Difficoltà`}
+              options={(Object.keys(LEVEL_NAMES) as FarkleLevel[]).map((d) => ({
+                value: d,
+                label: tr(LEVEL_NAMES[d]),
+              }))}
+              value={level}
+              onChange={setLevel}
+            />
           )}
           <GameOptionsForm defs={FARKLE_OPTIONS} values={options} onChange={setOptions} />
-          <button className="btn primary" onClick={() => setPlaying(true)}>
+          <Button className="btn primary" onClick={() => setPlaying(true)}>
             {t`Inizia`}
-          </button>
+          </Button>
         </div>
       </div>
     );

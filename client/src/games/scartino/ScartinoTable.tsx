@@ -18,6 +18,7 @@ import { CardMotion, type ExtraFlight } from '../../components/cards/CardMotion'
 import { TurnBanner } from '../../components/TurnBanner';
 import { tr } from '../../i18n';
 import { CardBack, CardFace, cardName, COLOR_NAMES, ColorShape } from './ScartinoCard';
+import { Button } from '../../components/ui/Button';
 
 /** Color of each seat at the table (for turn, glow and messages). */
 const SEAT_COLORS = ['var(--x)', 'var(--o)', 'var(--ok)', 'var(--gold)', 'var(--accent-2)', 'var(--accent)'];
@@ -252,8 +253,7 @@ export function ScartinoTable({ view: v, name, canAct, you, onMove }: Props) {
         className="sc-table turn-halo"
         style={{ ['--turn-color' as string]: current ? seatColor(v.turn) : undefined }}
       >
-        <button
-          type="button"
+        <Button
           className="sc-deck"
           data-spot="deck"
           disabled={!canDraw}
@@ -264,7 +264,7 @@ export function ScartinoTable({ view: v, name, canAct, you, onMove }: Props) {
           <span className="sc-pile-label">
             {v.pending > 0 ? t`Pesca ${ph({ n: v.pending })}` : t`Pesca`} · {v.deckCount}
           </span>
-        </button>
+        </Button>
         <div className="sc-discard" data-zone="discard">
           <CardFace key={v.top.id} card={v.top} chosen={v.color} className="sc-landed" tracked />
           {v.pending > 0 && (
@@ -286,24 +286,24 @@ export function ScartinoTable({ view: v, name, canAct, you, onMove }: Props) {
 
       <div className="sc-actions">
         {canCall && (
-          <button type="button" className="btn sc-call" onClick={() => onMove({ type: 'call' })}>
+          <Button className="btn sc-call" onClick={() => onMove({ type: 'call' })}>
             <Megaphone size={22} /> Scartino!
-          </button>
+          </Button>
         )}
         {twins.length > 0 && (
-          <button type="button" className="btn sc-twin" onClick={() => play(v.hand.find((c) => c.id === twins[0])!)}>
+          <Button className="btn sc-twin" onClick={() => play(v.hand.find((c) => c.id === twins[0])!)}>
             <Copy size={18} /> {t`Gemella!`}
-          </button>
+          </Button>
         )}
         {catchable.map((i) => (
-          <button key={i} type="button" className="btn sc-catch" onClick={() => onMove({ type: 'catch', target: i })}>
+          <Button key={i} className="btn sc-catch" onClick={() => onMove({ type: 'catch', target: i })}>
             <Hand size={18} /> {t`Cogli ${ph({ name: name(v.players[i]) })}!`}
-          </button>
+          </Button>
         ))}
         {myTurn && v.drawn !== null && (
-          <button type="button" className="btn" onClick={() => onMove({ type: 'pass' })}>
+          <Button className="btn" onClick={() => onMove({ type: 'pass' })}>
             {t`Tieni la carta e passa`}
-          </button>
+          </Button>
         )}
       </div>
 
@@ -339,9 +339,8 @@ export function ScartinoTable({ view: v, name, canAct, you, onMove }: Props) {
             <h2>{t`Scegli il colore`}</h2>
             <div className="sc-picker-grid">
               {COLOR_NAMES.map((n, color) => (
-                <button
+                <Button
                   key={color}
-                  type="button"
                   className={`sc-color k${color}`}
                   onClick={() => {
                     const { id, twin } = picking;
@@ -350,10 +349,10 @@ export function ScartinoTable({ view: v, name, canAct, you, onMove }: Props) {
                   }}
                 >
                   <ColorShape color={color} size={20} /> {tr(n)}
-                </button>
+                </Button>
               ))}
             </div>
-            <button type="button" className="btn" onClick={() => setPicking(null)}>{t`Annulla`}</button>
+            <Button className="btn" onClick={() => setPicking(null)}>{t`Annulla`}</Button>
           </div>
         </div>
       )}

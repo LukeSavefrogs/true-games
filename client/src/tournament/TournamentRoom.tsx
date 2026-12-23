@@ -17,6 +17,7 @@ import { tr } from '../i18n';
 import { TournamentBracket, watchable } from './Bracket';
 import { celebrate } from './confetti';
 import { GamePicker, roundName } from './TournamentParts';
+import { Button } from '../components/ui/Button';
 
 type Hub = RoomView & { tournament: TournamentView };
 
@@ -75,9 +76,9 @@ export function TournamentLobby({
         </p>
       )}
       {isHost && (
-        <button className="btn" onClick={() => setPicking(true)}>
+        <Button className="btn" onClick={() => setPicking(true)}>
           <RefreshCw size={18} /> {t`Cambia gioco`}
-        </button>
+        </Button>
       )}
       {options}
       {invites}
@@ -89,9 +90,9 @@ export function TournamentLobby({
           {plural(missing, { one: 'Manca # giocatore…', other: 'Mancano # giocatori…' })}
         </p>
       ) : isHost ? (
-        <button className="btn primary" onClick={onStart}>
+        <Button className="btn primary" onClick={onStart}>
           <Play size={18} /> {t`Inizia il torneo`}
-        </button>
+        </Button>
       ) : (
         <p>{t`In attesa che l'host avvii il torneo…`}</p>
       )}
@@ -205,9 +206,9 @@ export function MatchEnd({
         // Leaving now loses the match: "Esci" asks first.
         stay
         rematch={
-          <button className="btn primary" disabled>
+          <Button className="btn primary" disabled>
             <RotateCcw size={18} /> {t`Si rigioca tra pochi secondi…`}
-          </button>
+          </Button>
         }
       />
     );

@@ -1,3 +1,5 @@
+import { Radio } from '@base-ui/react/radio';
+import { RadioGroup } from '@base-ui/react/radio-group';
 import { t, ph } from '@lingui/core/macro';
 import {
   sameCard,
@@ -17,6 +19,7 @@ import {
 } from '@veroplay/shared';
 import { Brush, Check, X } from 'lucide-react';
 import { useEffect, useRef, useState, type ReactNode } from 'react';
+import { Window } from '../../components/Dialog';
 import { SeatLabel, SeatMark, Seats } from '../../components/Seats';
 import { SCOPA } from '../../components/cards/timing';
 import { useTurnGap } from '../../components/cards/useTurnGap';
@@ -24,6 +27,7 @@ import { useHandSummary } from '../../components/cards/match';
 import { CardMotion } from '../../components/cards/CardMotion';
 import { CardBack, cardKey, cardName, RANK_LABEL, ScopaCardView, SuitIcon } from './ScopaCard';
 import { listNames, tr } from '../../i18n';
+import { Button } from '../../components/ui/Button';
 import './scopa.css';
 
 export const sideColor = (side: number) => (side === 0 ? 'var(--x)' : 'var(--o)');
@@ -249,14 +253,20 @@ export function ScopaTable({ view, name, canPlay: canMove, onMove, handCover, yo
         {picked && (
           <div className="sp-actions card" ref={actions}>
             {options.length > 1 && (
-              <div className="sp-options" role="radiogroup" aria-label={t`Scegli la presa`}>
+              <RadioGroup
+                className="sp-options"
+                aria-label={t`Scegli la presa`}
+                value={picked.option}
+                onValueChange={(option) => setPicked({ ...picked, option })}
+              >
                 {options.map((o, i) => (
-                  <button
+                  <Radio.Root
                     key={i}
-                    role="radio"
-                    aria-checked={i === picked.option}
+                    value={i}
+                    nativeButton
+                    // biome-ignore lint/correctness/noRestrictedElements: Radio takes care of it
+                    render={<button type="button" />}
                     className={`btn small ${i === picked.option ? 'primary' : ''}`}
-                    onClick={() => setPicked({ ...picked, option: i })}
                   >
                     {o.length === 0 && t`Cala`}
                     {o.map((c, k) => (
@@ -265,18 +275,18 @@ export function ScopaTable({ view, name, canPlay: canMove, onMove, handCover, yo
                         <SuitIcon suit={c.suit} size={14} />
                       </span>
                     ))}
-                  </button>
+                  </Radio.Root>
                 ))}
-              </div>
+              </RadioGroup>
             )}
             <p className="sp-action-text">{actionText()}</p>
             <div className="row">
-              <button className="btn" onClick={() => setPicked(null)}>
+              <Button className="btn" onClick={() => setPicked(null)}>
                 <X size={16} /> {t`Annulla`}
-              </button>
-              <button className="btn primary" onClick={confirm}>
+              </Button>
+              <Button className="btn primary" onClick={confirm}>
                 {take.length ? <Check size={16} /> : <Brush size={16} />} {take.length ? t`Prendi` : t`Cala`}
-              </button>
+              </Button>
             </div>
           </div>
         )}
@@ -421,51 +431,54 @@ export function SummaryDialog({
   const done = scopaOver(view);
   const tiedHand = mode === 'best3' && s.handWinner === null;
   return (
-    <div className="sp-overlay" role="dialog" aria-modal aria-label={t`Fine smazzata ${ph({ round: s.round })}`}>
-      <div className="card sp-summary stack">
-        <h2>{done ? t`Fine partita` : t`Fine smazzata ${ph({ round: s.round })}`}</h2>
-        {tiedHand && <p className="sp-hand-result">{t`Smazzata pari: non la vince nessuno, se ne gioca un'altra.`}</p>}
-        {mode === 'best3' && !done && s.handWinner != null && (
-          <p className="sp-hand-result" style={{ color: sideColor(s.handWinner) }}>
-            {t`Smazzata vinta da ${ph({ side: sideName(view, name, s.handWinner) })}`}
-          </p>
-        )}
-        <table>
-          <thead>
-            <tr>
-              <th />
-              {[0, 1].map((side) => (
-                <th key={side} style={{ color: sideColor(side) }}>
-                  {sideName(view, name, side)}
-                </th>
-              ))}
-            </tr>
-          </thead>
-          <tbody>
-            {rows.map(([label, cell]) => (
-              <tr key={label}>
-                <th scope="row">{label}</th>
-                <td>{cell(0)}</td>
-                <td>{cell(1)}</td>
-              </tr>
-            ))}
-          </tbody>
-        </table>
-        <p className="hint">
-          {view.options.napola
-            ? t`Punti: più di 20 carte, più di 5 denari, settebello, primiera (serve almeno una carta per seme), napola e ogni scopa.`
-            : t`Punti: più di 20 carte, più di 5 denari, settebello, primiera (serve almeno una carta per seme) e ogni scopa.`}{' '}
-          {mode === 'single'
-            ? t`Vince chi fa più punti; a pari punti la partita finisce pari.`
-            : mode === 'best3'
-              ? t`Vince la smazzata chi fa più punti; vince la partita chi ne vince ${ph({ wins: MATCH_WINS })}. Una smazzata pari non conta.`
-              : t`Vince chi arriva per primo a ${ph({ target: SCOPA_TARGET })}; se si è pari si continua.`}
+    <Window
+      label={t`Fine smazzata ${ph({ round: s.round })}`}
+      className="card sp-summary stack"
+      keepOnTapOutside
+      onClose={onClose}
+    >
+      <h2>{done ? t`Fine partita` : t`Fine smazzata ${ph({ round: s.round })}`}</h2>
+      {tiedHand && <p className="sp-hand-result">{t`Smazzata pari: non la vince nessuno, se ne gioca un'altra.`}</p>}
+      {mode === 'best3' && !done && s.handWinner != null && (
+        <p className="sp-hand-result" style={{ color: sideColor(s.handWinner) }}>
+          {t`Smazzata vinta da ${ph({ side: sideName(view, name, s.handWinner) })}`}
         </p>
-        <button className="btn primary" onClick={onClose} autoFocus>
-          {done ? t`Chiudi` : t`Continua`}
-        </button>
-      </div>
-    </div>
+      )}
+      <table>
+        <thead>
+          <tr>
+            <th />
+            {[0, 1].map((side) => (
+              <th key={side} style={{ color: sideColor(side) }}>
+                {sideName(view, name, side)}
+              </th>
+            ))}
+          </tr>
+        </thead>
+        <tbody>
+          {rows.map(([label, cell]) => (
+            <tr key={label}>
+              <th scope="row">{label}</th>
+              <td>{cell(0)}</td>
+              <td>{cell(1)}</td>
+            </tr>
+          ))}
+        </tbody>
+      </table>
+      <p className="hint">
+        {view.options.napola
+          ? t`Punti: più di 20 carte, più di 5 denari, settebello, primiera (serve almeno una carta per seme), napola e ogni scopa.`
+          : t`Punti: più di 20 carte, più di 5 denari, settebello, primiera (serve almeno una carta per seme) e ogni scopa.`}{' '}
+        {mode === 'single'
+          ? t`Vince chi fa più punti; a pari punti la partita finisce pari.`
+          : mode === 'best3'
+            ? t`Vince la smazzata chi fa più punti; vince la partita chi ne vince ${ph({ wins: MATCH_WINS })}. Una smazzata pari non conta.`
+            : t`Vince chi arriva per primo a ${ph({ target: SCOPA_TARGET })}; se si è pari si continua.`}
+      </p>
+      <Button className="btn primary" onClick={onClose}>
+        {done ? t`Chiudi` : t`Continua`}
+      </Button>
+    </Window>
   );
 }
 

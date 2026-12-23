@@ -23,6 +23,7 @@ import { playSound } from '../../audio';
 import { Seats } from '../../components/Seats';
 import { TimerChip, useCountdown } from '../../components/TimerChip';
 import { CardBack, CardFace, SUITS } from './SolitaireCard';
+import { Button } from '../../components/ui/Button';
 import './solitaire.css';
 
 interface Props {
@@ -294,8 +295,7 @@ function SolitaireBoard({ view, board: b, name, disabled, onMove, actions }: Boa
     <>
       <div className={`sol-table ${locked ? 'locked' : ''}`}>
         <div className="sol-top">
-          <button
-            type="button"
+          <Button
             className="sol-slot sol-stock"
             data-pile="s"
             onClick={() => send({ type: 'draw' })}
@@ -306,7 +306,7 @@ function SolitaireBoard({ view, board: b, name, disabled, onMove, actions }: Boa
           >
             {b.stock.length > 0 ? <CardBack /> : <RotateCcw className="sol-recycle" aria-hidden />}
             {b.stock.length > 0 && <span className="sol-count">{b.stock.length}</span>}
-          </button>
+          </Button>
           <div className="sol-slot sol-waste" data-pile="w" style={{ '--fan': wasteShown.length } as CSSProperties}>
             {wasteShown.map((c, i) => {
               const top = i === wasteShown.length - 1;
@@ -384,19 +384,19 @@ function SolitaireBoard({ view, board: b, name, disabled, onMove, actions }: Boa
 
       {view.me >= 0 && !over && (
         <div className="sol-actions">
-          <button className="btn" onClick={() => send({ type: 'undo' })} disabled={locked || !view.canUndo}>
+          <Button className="btn" onClick={() => send({ type: 'undo' })} disabled={locked || !view.canUndo}>
             <Undo2 size={18} /> {t`Annulla mossa`}
-          </button>
+          </Button>
           {view.canFinish && (
-            <button className="btn primary" onClick={() => send({ type: 'finish' })} disabled={locked}>
+            <Button className="btn primary" onClick={() => send({ type: 'finish' })} disabled={locked}>
               <WandSparkles size={18} /> {t`Completamento automatico`}
-            </button>
+            </Button>
           )}
           {/* Alone, giving up is up to the game (e.g. "Abbandona"). */}
           {view.progress.length > 1 && (
-            <button className="btn" onClick={() => send({ type: 'stuck' })} disabled={locked || view.stuck}>
+            <Button className="btn" onClick={() => send({ type: 'stuck' })} disabled={locked || view.stuck}>
               <Flag size={18} /> {t`Non ho più mosse`}
-            </button>
+            </Button>
           )}
           {actions}
         </div>

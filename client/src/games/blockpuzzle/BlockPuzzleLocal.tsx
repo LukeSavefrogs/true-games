@@ -13,11 +13,13 @@ import {
 import { RotateCcw, Trophy } from 'lucide-react';
 import { useEffect, useRef, useState, type CSSProperties, type PointerEvent as ReactPointerEvent } from 'react';
 import { useNavigate } from 'react-router';
+import { Choice } from '../../components/ui/Choice';
 import { playSound, reducedMotion } from '../../audio';
 import { EndScreen } from '../../components/EndScreen';
 import { LeaveGameDialog } from '../../components/LeaveGameDialog';
 import { SuspendedGuard } from '../../components/SuspendedGuard';
 import { usePointerDrag } from '../../components/usePointerDrag';
+import { dialogOpen } from '../../components/dialogOpen';
 import { locale } from '../../i18n';
 import { reportSolo } from '../../net/solo';
 import { BlockPuzzleBoard, PieceView } from './BlockPuzzleBoard';
@@ -32,10 +34,8 @@ import {
   store,
   type Saved,
 } from './saved';
+import { Button } from '../../components/ui/Button';
 import './blockpuzzle.css';
-
-/** A modal (e.g. the rules) is open over the game. */
-const dialogOpen = () => document.querySelector('dialog[open]') !== null;
 
 /** Play time counts only this long after a move: a game left open isn't played. */
 const IDLE_MS = 30_000;
@@ -77,18 +77,19 @@ function BlockPuzzleApp() {
         <div className="card stack center bp-setup">
           <h2>{t`Partita in solitaria`}</h2>
           <p className="hint">{t`Griglia`}</p>
-          <div className="segmented" role="group" aria-label={t`Griglia`}>
-            {BLOCK_PUZZLE_SIZES.map((s) => (
-              <button
-                key={s}
-                className={s === size ? 'active' : ''}
-                aria-pressed={s === size}
-                onClick={() => choose(s)}
-              >
-                {s}×{s}
-              </button>
-            ))}
-          </div>
+          <Choice
+            label={t`Griglia`}
+            options={BLOCK_PUZZLE_SIZES.map((s) => ({
+              value: s,
+              label: (
+                <>
+                  {s}×{s}
+                </>
+              ),
+            }))}
+            value={size}
+            onChange={choose}
+          />
           <p className="hint">
             {blockPuzzleHasBoxes(size)
               ? t`Si eliminano le righe, le colonne e i riquadri 3×3 pieni.`
@@ -99,9 +100,9 @@ function BlockPuzzleApp() {
               <Trophy size={16} className="bp-trophy" aria-hidden /> {t`Record`}: {formatScore(best[size])}
             </p>
           )}
-          <button className="btn primary" onClick={() => setGame({ saved: null, size, key: Date.now() })}>
+          <Button className="btn primary" onClick={() => setGame({ saved: null, size, key: Date.now() })}>
             {t`Inizia`}
-          </button>
+          </Button>
         </div>
       </div>
     );
@@ -396,7 +397,7 @@ function BlockPuzzleGame({ saved, size, onAgain, onSetup }: GameProps) {
           const fits = blockPuzzleCanPlace(state, piece);
           const dragging = drag?.item === slot;
           return (
-            <button
+            <Button
               key={slot}
               className={`bp-slot${selected === slot ? ' bp-selected' : ''}${fits ? '' : ' bp-no-room'}${dragging ? ' bp-dragging' : ''}${selected === slot && shake ? ' bp-shake' : ''}`}
               aria-pressed={selected === slot}
@@ -412,7 +413,7 @@ function BlockPuzzleGame({ saved, size, onAgain, onSetup }: GameProps) {
               onClick={() => tapPiece(slot)}
             >
               <PieceView piece={piece} />
-            </button>
+            </Button>
           );
         })}
       </div>
@@ -420,13 +421,13 @@ function BlockPuzzleGame({ saved, size, onAgain, onSetup }: GameProps) {
         {t`Trascina un pezzo sulla griglia, oppure toccalo e poi tocca dove metterlo. Completa righe e colonne per eliminarle!`}
       </p>
       <div className="bp-actions">
-        <button
+        <Button
           className="btn"
           onClick={() => (moved.current && !state.over ? setConfirmNew(true) : newGame())}
           disabled={state.over}
         >
           <RotateCcw size={18} /> {t`Nuova partita`}
-        </button>
+        </Button>
       </div>
 
       {floating && drag && (
@@ -449,14 +450,14 @@ function BlockPuzzleGame({ saved, size, onAgain, onSetup }: GameProps) {
           title={newRecord ? t`Nuovo record!` : t`Non c'è più spazio`}
           detail={`${plural(state.score, { one: '# punto', other: '# punti' })} · ${plural(state.lines, { one: '# eliminazione', other: '# eliminazioni' })}`}
           rematch={
-            <button className="btn primary" onClick={onAgain}>
+            <Button className="btn primary" onClick={onAgain}>
               <RotateCcw size={18} /> {t`Nuova partita`}
-            </button>
+            </Button>
           }
         >
-          <button className="btn" onClick={onSetup}>
+          <Button className="btn" onClick={onSetup}>
             {t`Cambia griglia`}
-          </button>
+          </Button>
         </EndScreen>
       )}
 

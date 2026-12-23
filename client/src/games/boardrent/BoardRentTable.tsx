@@ -1,3 +1,7 @@
+import { Form } from '@base-ui/react/form';
+import { NumberField } from '@base-ui/react/number-field';
+import { Radio } from '@base-ui/react/radio';
+import { RadioGroup } from '@base-ui/react/radio-group';
 import { ph, plural, t } from '@lingui/core/macro';
 import {
   BOARD_RENT_CARDS,
@@ -69,6 +73,7 @@ import { BoardRentNotice } from './BoardRentNotice';
 import { deckName, eventText, levelText, rentsText, timesText } from './log';
 import { BOARD_RENT_BUILT_MS, BOARD_RENT_PAID_MS, BOARD_RENT_RENTS_MS } from './timing';
 import { useMoveAnimation } from './useMoveAnimation';
+import { Button } from '../../components/ui/Button';
 import './boardrent.css';
 
 interface Props {
@@ -294,9 +299,9 @@ export function BoardRentTable({ view, name, you, onMove, tick, onBusy, ended = 
               )}
             </div>
             {canRoll ? (
-              <button className="br-dice" aria-label={t`Lancia i dadi`} onClick={() => onMove({ type: 'roll' })}>
+              <Button className="br-dice" aria-label={t`Lancia i dadi`} onClick={() => onMove({ type: 'roll' })}>
                 {faces}
-              </button>
+              </Button>
             ) : (
               <span className="br-dice">{faces}</span>
             )}
@@ -381,24 +386,24 @@ export function BoardRentTable({ view, name, you, onMove, tick, onBusy, ended = 
           )}
           {playing && !over && (
             <div className="br-tools">
-              <button className="btn small" onClick={() => setOpen({ kind: 'estate', player: me })}>
+              <Button className="btn small" onClick={() => setOpen({ kind: 'estate', player: me })}>
                 <Building2 size={16} /> {t`Proprietà`}
-              </button>
-              <button className="btn small" onClick={() => setOpen({ kind: 'trade' })}>
+              </Button>
+              <Button className="btn small" onClick={() => setOpen({ kind: 'trade' })}>
                 <ArrowLeftRight size={16} /> {t`Scambi`}
-              </button>
-              <button className="btn small" onClick={() => setOpen({ kind: 'build' })}>
+              </Button>
+              <Button className="btn small" onClick={() => setOpen({ kind: 'build' })}>
                 <Hammer size={16} /> {t`Costruisci`}
-              </button>
+              </Button>
               {settled.phase !== 'pick' && (
-                <button
+                <Button
                   className="btn small"
                   disabled={busy || boardRentDrawError(settled, me) !== null}
                   title={tr(boardRentDrawError(settled, me) ?? '')}
                   onClick={() => onMove({ type: 'offerDraw' })}
                 >
                   <Handshake size={16} /> {t`Proponi patta`}
-                </button>
+                </Button>
               )}
             </div>
           )}
@@ -490,9 +495,9 @@ function Panel({ view, nameOf, onMove, onOpen }: PanelProps) {
         <p className="hint">
           {t`Ti mancano ${ph({ missing: money(amount - view.cash[me]) })}: vendi case o ipoteca. Puoi ricavare in tutto ${ph({ worth: money(boardRentWorth(view, me) - view.cash[me]) })}.`}
         </p>
-        <button className="btn primary br-wide" onClick={() => onOpen({ kind: 'raise' })}>
+        <Button className="btn primary br-wide" onClick={() => onOpen({ kind: 'raise' })}>
           <HandCoins size={18} /> {t`Scegli cosa vendere o ipotecare`}
-        </button>
+        </Button>
       </>
     );
   }
@@ -503,16 +508,16 @@ function Panel({ view, nameOf, onMove, onOpen }: PanelProps) {
     return (
       <>
         <p className="status">{t`Costruisci, scambia o passa il turno`}</p>
-        <button className="btn primary br-wide" onClick={() => onMove({ type: 'end' })}>
+        <Button className="btn primary br-wide" onClick={() => onMove({ type: 'end' })}>
           {t`Fine turno`}
-        </button>
+        </Button>
       </>
     );
   }
   const roll = (
-    <button className="btn primary br-wide" onClick={() => onMove({ type: 'roll' })}>
+    <Button className="btn primary br-wide" onClick={() => onMove({ type: 'roll' })}>
       <Dices size={18} /> {t`Lancia i dadi`}
-    </button>
+    </Button>
   );
   if (!view.jail[me]) {
     return (
@@ -530,17 +535,17 @@ function Panel({ view, nameOf, onMove, onOpen }: PanelProps) {
       </p>
       {roll}
       <div className="br-buttons">
-        <button
+        <Button
           className="btn"
           disabled={view.cash[me] < BOARD_RENT_JAIL_FEE}
           onClick={() => onMove({ type: 'payJail' })}
         >
           {t`Paga ${ph({ amount: money(BOARD_RENT_JAIL_FEE) })}`}
-        </button>
+        </Button>
         {view.freeCards[me].length > 0 && (
-          <button className="btn" onClick={() => onMove({ type: 'useCard' })}>
+          <Button className="btn" onClick={() => onMove({ type: 'useCard' })}>
             <KeyRound size={16} /> {t`Usa la carta`}
-          </button>
+          </Button>
         )}
       </div>
     </>
@@ -580,25 +585,25 @@ function ForSale({ view, nameOf, onMove, onOpen }: PanelProps) {
     <>
       <div className="br-sale">
         <MiniDeed at={at}>
-          <button className="rules-link" onClick={() => onOpen({ kind: 'deed', at })}>
+          <Button className="rules-link" onClick={() => onOpen({ kind: 'deed', at })}>
             {t`Vedi il contratto`}
-          </button>
+          </Button>
         </MiniDeed>
         <div className="br-sale-buttons">
-          <button className="btn primary" disabled={short} onClick={() => onMove({ type: 'buy' })}>
+          <Button className="btn primary" disabled={short} onClick={() => onMove({ type: 'buy' })}>
             <ShoppingCart size={18} /> {t`Compra (${ph({ price: money(price) })})`}
-          </button>
-          <button className="btn" onClick={() => onMove({ type: 'auction' })}>
+          </Button>
+          <Button className="btn" onClick={() => onMove({ type: 'auction' })}>
             <Gavel size={18} /> {t`Asta`}
-          </button>
+          </Button>
         </div>
       </div>
       {short && boardRentWorth(view, me) > view.cash[me] && (
         <>
           <p className="hint">{t`Ti mancano ${ph({ missing: money(price - view.cash[me]) })} per comprarla.`}</p>
-          <button className="btn br-wide" onClick={() => onOpen({ kind: 'raise' })}>
+          <Button className="btn br-wide" onClick={() => onOpen({ kind: 'raise' })}>
             <HandCoins size={18} /> {t`Vendi o ipoteca altre proprietà`}
-          </button>
+          </Button>
         </>
       )}
     </>
@@ -648,55 +653,54 @@ function Auction({ view, nameOf, onMove }: Omit<PanelProps, 'onOpen'>) {
         </p>
       )}
       {bidding && raise !== null ? (
-        <form
+        <Form
           className="br-raise-bid"
           onSubmit={(e) => {
             e.preventDefault();
             onMove({ type: 'bid', amount: raise });
           }}
         >
-          <button
-            type="button"
-            className="br-step"
-            disabled={raise - BOARD_RENT_MIN_RAISE < least}
-            onClick={() => setRaise(raise - BOARD_RENT_MIN_RAISE)}
-            aria-label={t`Meno`}
-          >
-            −
-          </button>
-          <input
-            type="number"
-            inputMode="numeric"
+          <NumberField.Root
+            className="contents"
             min={least}
             max={view.cash[me]}
-            step={1}
+            // Out of range the button is off, and says how much was written.
+            allowOutOfRange
+            step={BOARD_RENT_MIN_RAISE}
+            format={{ useGrouping: false, maximumFractionDigits: 0 }}
             value={raise}
-            onChange={(e) => setRaise(Math.floor(Number(e.target.value)) || 0)}
-            aria-label={t`La tua offerta`}
-          />
-          <button
-            type="button"
-            className="br-step"
-            disabled={raise + BOARD_RENT_MIN_RAISE > view.cash[me]}
-            onClick={() => setRaise(raise + BOARD_RENT_MIN_RAISE)}
-            aria-label={t`Più`}
+            onValueChange={(n) => setRaise(Math.floor(n ?? 0))}
           >
-            +
-          </button>
-          <button className="btn primary" disabled={raise < least || raise > view.cash[me]}>
+            <NumberField.Decrement
+              className="br-step"
+              disabled={raise - BOARD_RENT_MIN_RAISE < least}
+              aria-label={t`Meno`}
+            >
+              −
+            </NumberField.Decrement>
+            <NumberField.Input aria-label={t`La tua offerta`} />
+            <NumberField.Increment
+              className="br-step"
+              disabled={raise + BOARD_RENT_MIN_RAISE > view.cash[me]}
+              aria-label={t`Più`}
+            >
+              +
+            </NumberField.Increment>
+          </NumberField.Root>
+          <Button type="submit" className="btn primary" disabled={raise < least || raise > view.cash[me]}>
             {t`Offri ${ph({ amount: money(raise) })}`}
-          </button>
-          <button type="button" className="btn" onClick={stopRaise}>
+          </Button>
+          <Button className="btn" onClick={stopRaise}>
             {t`Annulla`}
-          </button>
-        </form>
+          </Button>
+        </Form>
       ) : bidding ? (
         <>
           <div className="br-buttons">
             {RAISES.map((step) => {
               const amount = a.bid + step;
               return (
-                <button
+                <Button
                   key={step}
                   className="btn"
                   disabled={
@@ -705,21 +709,21 @@ function Auction({ view, nameOf, onMove }: Omit<PanelProps, 'onOpen'>) {
                   onClick={() => onMove({ type: 'bid', amount })}
                 >
                   {t`Offri ${ph({ amount: money(amount) })}`}
-                </button>
+                </Button>
               );
             })}
           </div>
           <div className="br-buttons">
-            <button
+            <Button
               className="btn"
               disabled={least > view.cash[me] || (holder !== null && holder !== me)}
               onClick={startRaise}
             >
               {t`Rilancia…`}
-            </button>
-            <button className="btn" onClick={() => onMove({ type: 'pass' })}>
+            </Button>
+            <Button className="btn" onClick={() => onMove({ type: 'pass' })}>
               {t`Passa`}
-            </button>
+            </Button>
           </div>
         </>
       ) : (
@@ -758,23 +762,23 @@ function TradeOffer({ view, nameOf, onMove, onOpen }: PanelProps) {
       </div>
       {to === me && (
         <div className="br-buttons">
-          <button className="btn primary" onClick={() => onMove({ type: 'answer', id, accept: true })}>
+          <Button className="btn primary" onClick={() => onMove({ type: 'answer', id, accept: true })}>
             {t`Accetta`}
-          </button>
-          <button className="btn" onClick={() => onMove({ type: 'answer', id, accept: false })}>
+          </Button>
+          <Button className="btn" onClick={() => onMove({ type: 'answer', id, accept: false })}>
             {t`Rifiuta`}
-          </button>
+          </Button>
           {counters < BOARD_RENT_MAX_COUNTERS && (
-            <button className="btn" onClick={() => onOpen({ kind: 'trade', counter: view.trade! })}>
+            <Button className="btn" onClick={() => onOpen({ kind: 'trade', counter: view.trade! })}>
               {t({ message: 'Rilancia', context: 'trade' })}
-            </button>
+            </Button>
           )}
         </div>
       )}
       {from === me && (
-        <button className="btn br-wide" onClick={() => onMove({ type: 'cancelTrade' })}>
+        <Button className="btn br-wide" onClick={() => onMove({ type: 'cancelTrade' })}>
           {t`Ritira la proposta`}
-        </button>
+        </Button>
       )}
     </>
   );
@@ -799,29 +803,34 @@ function Picker({ view, nameOf, onMove }: Omit<PanelProps, 'onOpen'>) {
         <legend>
           {label} · {plural(free, { one: '# disponibile', other: '# disponibili' })}
         </legend>
-        {Array.from({ length: count }, (_, n) => {
-          const by = owner(key, n);
-          const title = by < 0 ? name(n) : t`${ph({ choice: name(n) })}: presa da ${ph({ name: nameOf(by) })}`;
-          return (
-            <label key={n} title={title} className={by < 0 ? '' : 'taken'}>
-              <input
-                type="radio"
-                name={`br-${key}`}
-                className="sr-only"
-                checked={look[key] === n}
+        <RadioGroup
+          className="br-pick-row"
+          aria-label={label}
+          value={look[key]}
+          onValueChange={(n) => setLook({ ...look, [key]: n })}
+        >
+          {Array.from({ length: count }, (_, n) => {
+            const by = owner(key, n);
+            const title = by < 0 ? name(n) : t`${ph({ choice: name(n) })}: presa da ${ph({ name: nameOf(by) })}`;
+            return (
+              <Radio.Root
+                key={n}
+                value={n}
                 disabled={by >= 0}
-                onChange={() => setLook({ ...look, [key]: n })}
+                title={title}
                 aria-label={title}
-              />
-              {key === 'pawn' ? (
-                <Pawn player={me} look={{ pawn: n, color: look.color }} />
-              ) : (
-                <span className={`br-color p${n}`} />
-              )}
-              {by >= 0 && <Pawn player={by} look={boardRentLook(view, by)} className="br-taken-by" />}
-            </label>
-          );
-        })}
+                className={by < 0 ? 'br-choice' : 'br-choice taken'}
+              >
+                {key === 'pawn' ? (
+                  <Pawn player={me} look={{ pawn: n, color: look.color }} />
+                ) : (
+                  <span className={`br-color p${n}`} />
+                )}
+                {by >= 0 && <Pawn player={by} look={boardRentLook(view, by)} className="br-taken-by" />}
+              </Radio.Root>
+            );
+          })}
+        </RadioGroup>
       </fieldset>
     );
   };
@@ -832,9 +841,9 @@ function Picker({ view, nameOf, onMove }: Omit<PanelProps, 'onOpen'>) {
       </p>
       {choices('pawn', BOARD_RENT_PAWNS, t`Pedina`, pawnName)}
       {choices('color', BOARD_RENT_COLORS, t`Colore`, colorName)}
-      <button className="btn primary br-wide" onClick={() => onMove({ type: 'ready' })}>
+      <Button className="btn primary br-wide" onClick={() => onMove({ type: 'ready' })}>
         {t`Conferma`}
-      </button>
+      </Button>
     </>
   );
 }
@@ -853,12 +862,12 @@ function DrawOffer({ view, nameOf, onMove }: Omit<PanelProps, 'onOpen'>) {
       </p>
       {asked ? (
         <div className="br-buttons">
-          <button className="btn primary" onClick={() => onMove({ type: 'answerDraw', accept: true })}>
+          <Button className="btn primary" onClick={() => onMove({ type: 'answerDraw', accept: true })}>
             {t`Accetta`}
-          </button>
-          <button className="btn" onClick={() => onMove({ type: 'answerDraw', accept: false })}>
+          </Button>
+          <Button className="btn" onClick={() => onMove({ type: 'answerDraw', accept: false })}>
             {t`Rifiuta`}
-          </button>
+          </Button>
         </div>
       ) : (
         <p className="hint">{t`Aspetti la risposta di ${ph({ names: waiting.join(', ') })}…`}</p>

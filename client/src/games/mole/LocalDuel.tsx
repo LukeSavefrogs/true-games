@@ -14,6 +14,7 @@ import {
 } from '@veroplay/shared';
 import { Timer, Zap } from 'lucide-react';
 import { useEffect, useRef, useState } from 'react';
+import { Choice } from '../../components/ui/Choice';
 import { playSound } from '../../audio';
 import { LocalEnd } from '../../components/EndScreen';
 import { tr } from '../../i18n';
@@ -21,9 +22,10 @@ import { useMarathon } from '../../marathon/context';
 import { SetupButton } from '../../marathon/SetupButton';
 import { useSaved } from '../saveLocal';
 import { formatClock } from '../soloRecords';
-import { dialogOpen } from './keys';
+import { dialogOpen } from '../../components/dialogOpen';
 import { Seats } from '../../components/Seats';
 import { MoleBoard, type MoleFloat } from './MoleBoard';
+import { Button } from '../../components/ui/Button';
 import './mole.css';
 
 const DIFFICULTIES: readonly MoleDifficulty[] = ['easy', 'medium', 'hard'];
@@ -82,21 +84,15 @@ export function LocalDuel() {
           <h2>{t`Sfida a due sullo stesso dispositivo`}</h2>
           <p className="hint">{t`Ognuno ha il suo prato, con le stesse talpe: vince chi fa più punti in 60 secondi.`}</p>
           <p className="hint">{t`Difficoltà`}</p>
-          <div className="segmented" role="group" aria-label={t`Difficoltà`}>
-            {DIFFICULTIES.map((d) => (
-              <button
-                key={d}
-                className={d === level ? 'active' : ''}
-                aria-pressed={d === level}
-                onClick={() => setLevel(d)}
-              >
-                {tr(DIFFICULTY_NAMES[d])}
-              </button>
-            ))}
-          </div>
-          <button className="btn primary mole-start" onClick={() => setPlaying(true)}>
+          <Choice
+            label={t`Difficoltà`}
+            options={DIFFICULTIES.map((d) => ({ value: d, label: tr(DIFFICULTY_NAMES[d]) }))}
+            value={level}
+            onChange={setLevel}
+          />
+          <Button className="btn primary mole-start" onClick={() => setPlaying(true)}>
             {t`Inizia`}
-          </button>
+          </Button>
         </div>
       </div>
     );

@@ -27,6 +27,7 @@ import { tr } from '../../i18n';
 import { COLOR_NAMES, ColorShape } from './ScartinoCard';
 import { ScartinoTable, seatColor } from './ScartinoTable';
 import { FLIGHT, SCARTINO } from '../../components/cards/timing';
+import { Button } from '../../components/ui/Button';
 
 export function ScartinoLocal({ mode }: { mode: LocalMode }) {
   const vsCpu = mode === 'cpu';
@@ -44,9 +45,9 @@ export function ScartinoLocal({ mode }: { mode: LocalMode }) {
           <h2>{vsCpu ? t`Quanti avversari?` : t`Quanti giocatori?`}</h2>
           <div className="row">
             {counts.map((n) => (
-              <button key={n} className="btn" style={{ minWidth: 48 }} onClick={() => setCount(n)}>
+              <Button key={n} className="btn" style={{ minWidth: 48 }} onClick={() => setCount(n)}>
                 {n}
-              </button>
+              </Button>
             ))}
           </div>
           <p className="hint">
@@ -236,17 +237,16 @@ function PassScreen({ state, to, name, onShow, onMove }: PassProps) {
     <div className="card stack center sc-pass" style={{ ['--seat' as string]: seatColor(i) }}>
       <h2>{t`Passa il dispositivo a ${ph({ name: name(to) })}`}</h2>
       <p className="hint">{t`Le carte restano coperte finché ${ph({ name: name(to) })} non tocca il pulsante.`}</p>
-      <button type="button" className="btn primary" onClick={onShow}>
+      <Button className="btn primary" onClick={onShow}>
         <Eye size={18} /> {t`Sono ${ph({ name: name(to) })}: mostra le carte`}
-      </button>
+      </Button>
       {forgot.map((id) => (
-        <button key={id} type="button" className="btn sc-call" onClick={() => onMove({ type: 'call' }, id)}>
+        <Button key={id} className="btn sc-call" onClick={() => onMove({ type: 'call' }, id)}>
           <Megaphone size={20} /> {name(id)}: Scartino!
-        </button>
+        </Button>
       ))}
       {twinners.length > 0 && twin === null && (
-        <button
-          type="button"
+        <Button
           className="btn sc-twin"
           onClick={() => {
             setMiss(null);
@@ -254,16 +254,16 @@ function PassScreen({ state, to, name, onShow, onMove }: PassProps) {
           }}
         >
           <Copy size={18} /> {t`Gemella!`}
-        </button>
+        </Button>
       )}
       {twin === 'who' && (
         <div className="stack center">
           <p className="hint">{t`Chi ha la carta gemella?`}</p>
           <div className="row" style={{ flexWrap: 'wrap', justifyContent: 'center' }}>
             {twinners.map((id) => (
-              <button key={id} type="button" className="btn" onClick={() => tryTwin(id)}>
+              <Button key={id} className="btn" onClick={() => tryTwin(id)}>
                 {name(id)}
-              </button>
+              </Button>
             ))}
           </div>
         </div>
@@ -271,14 +271,13 @@ function PassScreen({ state, to, name, onShow, onMove }: PassProps) {
       {twin !== null && twin !== 'who' && (
         <div className="sc-picker-grid">
           {COLOR_NAMES.map((n, color) => (
-            <button
+            <Button
               key={color}
-              type="button"
               className={`sc-color k${color}`}
               onClick={() => onMove({ type: 'twin', card: twin.card, color }, twin.player)}
             >
               <ColorShape color={color} size={20} /> {tr(n)}
-            </button>
+            </Button>
           ))}
         </div>
       )}

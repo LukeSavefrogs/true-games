@@ -3,6 +3,7 @@ import { msg, t } from '@lingui/core/macro';
 
 import { Monitor, Moon, Sun, type LucideIcon } from 'lucide-react';
 import { useState } from 'react';
+import { Choice } from './ui/Choice';
 import { tr } from '../i18n';
 import { applyTheme, getThemePref, type ThemePref } from '../theme';
 
@@ -18,26 +19,17 @@ const LABEL: Record<ThemePref, MessageDescriptor> = {
 export function ThemeChoice() {
   const [pref, setPref] = useState(getThemePref);
   return (
-    <div className="segmented" role="group" aria-label={t`Tema`}>
-      {PREFS.map((p) => {
+    <Choice
+      label={t`Tema`}
+      options={PREFS.map((p) => {
         const Icon = ICON[p];
-        return (
-          <button
-            key={p}
-            type="button"
-            className={p === pref ? 'active' : undefined}
-            aria-pressed={p === pref}
-            aria-label={tr(LABEL[p])}
-            title={tr(LABEL[p])}
-            onClick={() => {
-              applyTheme(p);
-              setPref(p);
-            }}
-          >
-            <Icon size={16} />
-          </button>
-        );
+        return { value: p, label: <Icon size={16} />, name: tr(LABEL[p]) };
       })}
-    </div>
+      value={pref}
+      onChange={(p) => {
+        applyTheme(p);
+        setPref(p);
+      }}
+    />
   );
 }

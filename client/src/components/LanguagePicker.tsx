@@ -1,6 +1,7 @@
 import { t } from '@lingui/core/macro';
 import { LANGS, type Lang } from '@veroplay/shared';
 import { useState } from 'react';
+import { Choice } from './ui/Choice';
 import { LANG_NAMES, tError, useLang } from '../i18n';
 import { setLanguage } from '../net/account';
 
@@ -21,22 +22,17 @@ export function LanguageChoice({ short = false }: { short?: boolean }) {
   const { error, change } = useChangeLang();
   return (
     <>
-      <div className="segmented" role="group" aria-label={t`Lingua`}>
-        {LANGS.map((l) => (
-          <button
-            key={l}
-            type="button"
-            lang={l}
-            className={l === lang ? 'active' : undefined}
-            aria-pressed={l === lang}
-            aria-label={short ? LANG_NAMES[l] : undefined}
-            title={short ? LANG_NAMES[l] : undefined}
-            onClick={() => void change(l)}
-          >
-            {short ? l.toUpperCase() : LANG_NAMES[l]}
-          </button>
-        ))}
-      </div>
+      <Choice
+        label={t`Lingua`}
+        options={LANGS.map((l) => ({
+          value: l,
+          label: short ? l.toUpperCase() : LANG_NAMES[l],
+          name: short ? LANG_NAMES[l] : undefined,
+          lang: l,
+        }))}
+        value={lang}
+        onChange={(l) => void change(l)}
+      />
       {error && <p className="error">{error}</p>}
     </>
   );

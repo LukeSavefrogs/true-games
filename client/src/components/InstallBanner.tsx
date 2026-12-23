@@ -2,6 +2,7 @@ import { t } from '@lingui/core/macro';
 import { Download, Share } from 'lucide-react';
 
 import { dismissInstall, install, useInstallOffer } from '../install';
+import { Button } from './ui/Button';
 
 /** Suggests installing TRUESAVE on the home screen. */
 export function InstallBanner() {
@@ -19,13 +20,13 @@ export function InstallBanner() {
         </span>
       )}
       <div className="banner-actions">
-        <button className="btn" onClick={dismissInstall}>
+        <Button className="btn" onClick={dismissInstall}>
           {t`Non ora`}
-        </button>
+        </Button>
         {offer === 'prompt' && (
-          <button className="btn primary" onClick={() => void install()}>
+          <Button className="btn primary" onClick={() => void install()}>
             {t`Installa`}
-          </button>
+          </Button>
         )}
       </div>
     </div>

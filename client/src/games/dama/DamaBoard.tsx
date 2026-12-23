@@ -16,6 +16,7 @@ import { Crown } from 'lucide-react';
 import { useLayoutEffect, useRef, useState } from 'react';
 import { playSound, useOnIncrease } from '../../audio';
 import { tr } from '../../i18n';
+import { Button } from '../../components/ui/Button';
 
 /** Italian keys: translate with t() at render. */
 export const SIDE_NAMES = [msg`bianco`, msg`rosso`] as const;
@@ -175,7 +176,7 @@ export function DamaBoard({ state, legal, onPlay, flip = false, halo, showForced
           ];
           const name = cellName(cell);
           return (
-            <button
+            <Button
               key={cell}
               className={classes.join(' ')}
               onClick={() => tap(cell)}
@@ -212,7 +213,7 @@ export function DamaBoard({ state, legal, onPlay, flip = false, halo, showForced
                   {damaIsKing(last!.taken[lastIdx]) && <Crown aria-hidden />}
                 </i>
               )}
-            </button>
+            </Button>
           );
         })}
       </div>

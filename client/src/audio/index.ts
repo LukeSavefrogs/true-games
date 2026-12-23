@@ -17,7 +17,7 @@ export function startAudio() {
     'click',
     (e) => {
       const el = (e.target as Element | null)?.closest?.(CLICKABLE);
-      if (el && !(el as HTMLButtonElement).disabled) playSound('click');
+      if (el && !el.hasAttribute('data-disabled')) playSound('click');
     },
     true,
   );

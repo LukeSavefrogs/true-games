@@ -6,6 +6,7 @@ import { Seats } from '../../components/Seats';
 import { TimerChip, useCountdown } from '../../components/TimerChip';
 import { SLOW_IDLE, TurnBanner } from '../../components/TurnBanner';
 import { DamaBoard, PieceIcon, sideColor } from './DamaBoard';
+import { Button } from '../../components/ui/Button';
 import './dama.css';
 
 export type DrawAnswer = 'offer' | 'accept' | 'decline';
@@ -122,12 +123,12 @@ export function DamaTable({ view, name, you, tagYou = false, canPlay, onPlay, on
           <span>{t`${ph({ name: name(view.players[offerer]) })} propone la patta`}</span>
           {canAnswer && (
             <>
-              <button className="btn small primary" onClick={() => onDraw!('accept', responder!)}>
+              <Button className="btn small primary" onClick={() => onDraw!('accept', responder!)}>
                 {t`Accetta`}
-              </button>
-              <button className="btn small" onClick={() => onDraw!('decline', responder!)}>
+              </Button>
+              <Button className="btn small" onClick={() => onDraw!('decline', responder!)}>
                 {t`Rifiuta`}
-              </button>
+              </Button>
             </>
           )}
         </div>
@@ -141,9 +142,9 @@ export function DamaTable({ view, name, you, tagYou = false, canPlay, onPlay, on
         showForced={view.capture === 'forced'}
       />
       {canOffer && canPlay && (
-        <button className="btn small dama-draw" onClick={() => onDraw!('offer', view.turn)}>
+        <Button className="btn small dama-draw" onClick={() => onDraw!('offer', view.turn)}>
           <Handshake size={16} aria-hidden /> {t`Proponi la patta`}
-        </button>
+        </Button>
       )}
       <TurnBanner
         idle={SLOW_IDLE}

@@ -19,6 +19,7 @@ import {
 import { SeaGrid } from './SeaGrid';
 import { bowAt, rotatedBow } from './placement';
 import { ShipShape } from './ShipShape';
+import { Button } from '../../components/ui/Button';
 
 /** Two taps on the same ship within this time rotate it. */
 const DOUBLE_TAP_MS = 400;
@@ -333,7 +334,7 @@ export function FleetPlacement({
       </p>
       <div className="bs-fleet" role="group" aria-label={t`Le tue navi`}>
         {BATTLESHIP_FLEET.map((size, i) => (
-          <button
+          <Button
             key={i}
             className={`bs-fleet-ship ${selected === i ? 'active' : ''} ${slots[i] ? 'placed' : ''} ${shake === i ? 'shake' : ''}`}
             onClick={() => !byPointer() && tapShip(i)}
@@ -344,7 +345,7 @@ export function FleetPlacement({
             <span className="bs-fleet-shape" style={{ width: size * 18 }}>
               <ShipShape index={i} size={size} />
             </span>
-          </button>
+          </Button>
         ))}
       </div>
       <div ref={seaRef} onPointerDown={pressSea} onKeyDown={keySea}>
@@ -359,28 +360,28 @@ export function FleetPlacement({
         />
       </div>
       <div className="bs-actions">
-        <button className="btn with-icon" onClick={rotateButton}>
+        <Button className="btn with-icon" onClick={rotateButton}>
           <RotateCw size={16} />{' '}
           {/* Both labels take up room, so the button keeps its width and the others don't move. */}
           <span className="bs-orient">
             <span aria-hidden={vertical} className={vertical ? 'off' : ''}>{t`Orizzontale`}</span>
             <span aria-hidden={!vertical} className={vertical ? '' : 'off'}>{t`Verticale`}</span>
           </span>
-        </button>
-        <button className="btn with-icon" onClick={shuffle}>
+        </Button>
+        <Button className="btn with-icon" onClick={shuffle}>
           <Shuffle size={16} /> {t`Posizionamento casuale`}
-        </button>
-        <button className="btn with-icon" onClick={clear} disabled={placed.length === 0}>
+        </Button>
+        <Button className="btn with-icon" onClick={clear} disabled={placed.length === 0}>
           <Eraser size={16} /> {t`Svuota`}
-        </button>
+        </Button>
       </div>
-      <button
+      <Button
         className="btn primary with-icon"
         disabled={!complete}
         onClick={() => onDone(slots as BattleshipPlacement[])}
       >
         <Check size={16} /> {t`Conferma la flotta`}
-      </button>
+      </Button>
       {/* The ship follows the pointer while it is off the sea. */}
       {dragging && dragging.cell === null && (
         <span

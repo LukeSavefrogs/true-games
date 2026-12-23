@@ -12,11 +12,13 @@ import {
   type GameOptions,
 } from '@veroplay/shared';
 import { useCallback, useRef, useState } from 'react';
+import { Choice } from '../../components/ui/Choice';
 import type { LocalMode } from '..';
 import { EndScreen } from '../../components/EndScreen';
 import { GameOptionsForm } from '../../components/GameOptionsForm';
 import { tr } from '../../i18n';
 import { AirHockeyTable } from './AirHockeyTable';
+import { Button } from '../../components/ui/Button';
 import './airhockey.css';
 
 const LEVELS: Record<AirHockeyLevel, MessageDescriptor> = {
@@ -36,17 +38,16 @@ export function AirHockeyLocal(_: { mode: LocalMode }) {
       <div className="game-area">
         <div className="card stack center ah-setup">
           <h2>{t`Allenamento contro il computer`}</h2>
-          <div className="segmented" role="group" aria-label={t`Difficoltà`}>
-            {(Object.keys(LEVELS) as AirHockeyLevel[]).map((l) => (
-              <button key={l} className={l === level ? 'active' : ''} onClick={() => setLevel(l)}>
-                {tr(LEVELS[l])}
-              </button>
-            ))}
-          </div>
+          <Choice
+            label={t`Difficoltà`}
+            options={(Object.keys(LEVELS) as AirHockeyLevel[]).map((l) => ({ value: l, label: tr(LEVELS[l]) }))}
+            value={level}
+            onChange={setLevel}
+          />
           <GameOptionsForm defs={AIRHOCKEY_OPTIONS} values={options} onChange={setOptions} />
-          <button className="btn primary" onClick={() => setPlaying(true)}>
+          <Button className="btn primary" onClick={() => setPlaying(true)}>
             {t`Inizia`}
-          </button>
+          </Button>
         </div>
       </div>
     );
@@ -127,9 +128,9 @@ function CpuGame({ options, level, onChange }: { options: GameOptions; level: Ai
           onRematch={rematch}
         />
       )}
-      <button className="btn" onClick={onChange}>
+      <Button className="btn" onClick={onChange}>
         {t`Cambia opzioni`}
-      </button>
+      </Button>
       <p className="hint">{t`Le partite contro il computer non assegnano punti in classifica.`}</p>
     </div>
   );

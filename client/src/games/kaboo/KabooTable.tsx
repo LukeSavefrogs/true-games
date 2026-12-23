@@ -19,6 +19,7 @@ import { useCountdown } from '../../components/TimerChip';
 import { CardBack, CardFace, cardName } from './KabooCard';
 import { KABOO } from '../../components/cards/timing';
 import { Flights, slotKey, useFlights } from './KabooFlights';
+import { Button } from '../../components/ui/Button';
 
 /** Color of each seat at the table. */
 const SEAT_COLORS = ['var(--x)', 'var(--o)', 'var(--ok)', 'var(--gold)'];
@@ -340,9 +341,8 @@ export function KabooTable({ view: v, name, canAct, you, onMove, tick }: Props) 
             const eye = touched?.peek && touched.keys.includes(key) && <Eye className="kb-eye" size={18} aria-hidden />;
             const style = touched?.keys.includes(key) ? { ['--touch' as string]: seatColor(touched.seat) } : undefined;
             return act ? (
-              <button
+              <Button
                 key={slot}
-                type="button"
                 data-kb={key}
                 className={`kb-slot playable ${picked ? 'picked' : ''} ${fx(key)}`}
                 style={style}
@@ -351,7 +351,7 @@ export function KabooTable({ view: v, name, canAct, you, onMove, tick }: Props) 
               >
                 {face}
                 {eye}
-              </button>
+              </Button>
             ) : (
               <span key={slot} data-kb={key} className={`kb-slot ${fx(key)}`} style={style} aria-label={label}>
                 {face}
@@ -411,8 +411,7 @@ export function KabooTable({ view: v, name, canAct, you, onMove, tick }: Props) 
         <div className="kb-others">{order.filter((i) => i !== me).map(grid)}</div>
 
         <div className="kb-center">
-          <button
-            type="button"
+          <Button
             data-kb="deck"
             className="kb-pile"
             disabled={!idle}
@@ -423,9 +422,8 @@ export function KabooTable({ view: v, name, canAct, you, onMove, tick }: Props) 
             <span className="kb-label">
               {t`Mazzo`} · {v.deckCount}
             </span>
-          </button>
-          <button
-            type="button"
+          </Button>
+          <Button
             data-kb="discard"
             className={`kb-pile ${fx('discard')}`}
             disabled={!canDiscard && (!idle || !v.top || !v.slots[me]?.some(Boolean))}
@@ -444,7 +442,7 @@ export function KabooTable({ view: v, name, canAct, you, onMove, tick }: Props) 
               <span className={`kb-card kb-empty ${canDiscard ? 'target' : ''}`} />
             )}
             <span className="kb-label">{t`Scarti`}</span>
-          </button>
+          </Button>
           {/* Always there (empty when nobody holds a card): cards fly to and from it. */}
           <div
             data-kb="held"
@@ -471,19 +469,19 @@ export function KabooTable({ view: v, name, canAct, you, onMove, tick }: Props) 
 
       <div className="kb-actions">
         {idle && v.caller === null && (
-          <button type="button" className="btn kb-kaboo" onClick={() => onMove({ type: 'kaboo' })}>
+          <Button className="btn kb-kaboo" onClick={() => onMove({ type: 'kaboo' })}>
             <Megaphone size={22} /> Change!
-          </button>
+          </Button>
         )}
         {myTurn && v.power && (
-          <button type="button" className="btn" onClick={() => onMove({ type: 'skip' })}>
+          <Button className="btn" onClick={() => onMove({ type: 'skip' })}>
             {t`Non usare il potere`}
-          </button>
+          </Button>
         )}
         {v.phase === 'scored' && mine && (
-          <button type="button" className="btn primary" onClick={() => onMove({ type: 'next' })}>
+          <Button className="btn primary" onClick={() => onMove({ type: 'next' })}>
             {t`Prossima mano`}
-          </button>
+          </Button>
         )}
       </div>
 

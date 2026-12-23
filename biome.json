@@ -32,6 +32,10 @@
       "preset": "recommended",
       "a11y": {
         "noAutofocus": "warn",
+        "noLabelWithoutControl": {
+          "level": "error",
+          "options": { "inputComponents": ["CheckMark", "Input"] }
+        },
         "noStaticElementInteractions": "warn",
         "noSvgWithoutTitle": "off",
         "useAriaPropsSupportedByRole": "warn",
@@ -43,6 +47,10 @@
         "noImportantStyles": "off"
       },
       "correctness": {
+        "noRestrictedElements": {
+          "level": "error",
+          "options": { "elements": { "button": "Use Button from components/ui/Button." } }
+        },
         "useExhaustiveDependencies": "warn"
       },
       "style": {

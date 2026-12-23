@@ -8,6 +8,7 @@ import { ReactionContent } from './Reactions';
 import { RoomPlayers, RoomSpectators } from './RoomPlayers';
 import { seatsClosed, useSeatsBar } from './Seats';
 import { useDismiss } from './useDismiss';
+import { Button } from './ui/Button';
 import './gameBar.css';
 
 /** The site's own bar is on the screen too (as in gameBar.css). */
@@ -73,12 +74,11 @@ export function GameBar({ title, onExit, me = '', links, rules, children }: Prop
   const label = alone ? t`Menu` : t`Giocatori`;
   return (
     <aside className="game-bar" aria-label={title}>
-      <button type="button" className="bar-btn bar-exit" onClick={onExit} aria-label={t`Esci`} title={t`Esci`}>
+      <Button className="bar-btn bar-exit" onClick={onExit} aria-label={t`Esci`} title={t`Esci`}>
         <ArrowLeft size={18} />
-      </button>
+      </Button>
       <div className={named || (bar.shape === 'row' && closed) ? 'bar-players fill' : 'bar-players'} ref={players}>
-        <button
-          type="button"
+        <Button
           className="bar-avatars"
           aria-expanded={open}
           aria-controls={listId}
@@ -106,7 +106,7 @@ export function GameBar({ title, onExit, me = '', links, rules, children }: Prop
           {/* After the avatars, whose colors go by their position. */}
           <span className="sr-only">{label}</span>
           <ChevronDown size={14} className="bar-chevron" />
-        </button>
+        </Button>
         <div id={listId} className={open ? 'bar-list open' : 'bar-list'}>
           {count !== null ? (
             <div key="seats" className="bar-seats" ref={bar.setList} />

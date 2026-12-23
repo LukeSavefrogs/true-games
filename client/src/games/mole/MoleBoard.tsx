@@ -2,6 +2,7 @@ import { t } from '@lingui/core/macro';
 import type { MoleKind } from '@veroplay/shared';
 import { useId, useRef } from 'react';
 import { Critter, Paws } from './MoleCritter';
+import { Button } from '../../components/ui/Button';
 
 /** Who is out of a hole, as far as drawing it goes. */
 export interface ShownCritter {
@@ -73,8 +74,7 @@ function Hole({
   const up = critter !== null;
   const label = up ? t`Buca ${index + 1}: ${kindName(critter.kind)}` : t`Buca ${index + 1}: vuota`;
   return (
-    <button
-      type="button"
+    <Button
       className="mole-hole"
       aria-label={label}
       // On press, not on release: a hit must land at once.
@@ -125,6 +125,6 @@ function Hole({
             {f.text}
           </span>
         ))}
-    </button>
+    </Button>
   );
 }

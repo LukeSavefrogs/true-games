@@ -11,6 +11,7 @@ import { LocalEnd } from '../../components/EndScreen';
 import { tr } from '../../i18n';
 import { LudoTable } from './LudoTable';
 import { COLOR_NAMES } from './geometry';
+import { Button } from '../../components/ui/Button';
 
 export function LudoLocal({ mode }: { mode: LocalMode }) {
   const vsCpu = mode === 'cpu';
@@ -26,9 +27,9 @@ export function LudoLocal({ mode }: { mode: LocalMode }) {
           <h2>{vsCpu ? t`Quanti avversari?` : t`Quanti giocatori?`}</h2>
           <div className="row">
             {options.map((n) => (
-              <button key={n} className="btn" style={{ minWidth: 64 }} onClick={() => setCount(n)}>
+              <Button key={n} className="btn" style={{ minWidth: 64 }} onClick={() => setCount(n)}>
                 {n}
-              </button>
+              </Button>
             ))}
           </div>
           <p className="hint">

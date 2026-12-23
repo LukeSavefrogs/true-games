@@ -3,6 +3,7 @@ import type { ScartinoCard as Card } from '@veroplay/shared';
 import { Ban, Palette, Repeat2 } from 'lucide-react';
 import type { CSSProperties, ReactNode } from 'react';
 import { tr } from '../../i18n';
+import { Button } from '../../components/ui/Button';
 import './scartino.css';
 
 /** Color names: Italian keys, translate them with `t()` when shown. */
@@ -96,9 +97,9 @@ export function CardFace({ card, chosen, playable, dim, onClick, className = '',
   );
   if (onClick) {
     return (
-      <button type="button" className={cls} style={style} onClick={onClick} aria-label={cardName(card)} data-card={key}>
+      <Button className={cls} style={style} onClick={onClick} aria-label={cardName(card)} data-card={key}>
         {inner}
-      </button>
+      </Button>
     );
   }
   return (

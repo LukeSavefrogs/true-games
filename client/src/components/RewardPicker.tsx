@@ -2,6 +2,7 @@ import { ph, t } from '@lingui/core/macro';
 import { FRAMES, TITLES, isRewardUnlocked, nextRewardLevel, type Account } from '@veroplay/shared';
 import { Check, Lock } from 'lucide-react';
 import { useState, type ReactNode } from 'react';
+import { Choice, type ChoiceOption } from './ui/Choice';
 import { tError, tr } from '../i18n';
 import { changeReward } from '../net/account';
 import { Avatar } from './Avatar';
@@ -53,76 +54,78 @@ export function RewardPicker({ account, level }: Props) {
       {error && <p className="error">{error}</p>}
 
       <h3 className="reward-heading">{t`Titolo`}</h3>
-      <div className="avatar-picker title-picker">
-        <Option selected={account.title === null} disabled={busy} onClick={() => void wear('title', null)}>
-          <span className="player-title">{t`Nessuno`}</span>
-        </Option>
-        {TITLES.map((r) => {
-          const open = isRewardUnlocked(r, lv);
-          return (
-            <Option
-              key={r.id}
-              selected={account.title === r.id}
-              locked={!open}
-              disabled={busy || !open}
-              onClick={() => void wear('title', r.id)}
-            >
-              <PlayerTitle id={r.id} />
-              <small>{lockedHint(r.level)}</small>
-            </Option>
-          );
-        })}
-      </div>
+      <Choice
+        className="avatar-picker title-picker"
+        label={t`Titolo`}
+        disabled={busy}
+        options={[
+          option(null, account.title === null, false, <span className="player-title">{t`Nessuno`}</span>),
+          ...TITLES.map((r) =>
+            option(
+              r.id,
+              account.title === r.id,
+              !isRewardUnlocked(r, lv),
+              <>
+                <PlayerTitle id={r.id} />
+                <small>{lockedHint(r.level)}</small>
+              </>,
+            ),
+          ),
+        ]}
+        value={account.title ?? ''}
+        onChange={(id) => void wear('title', id || null)}
+      />
 
       <h3 className="reward-heading">{t`Cornice`}</h3>
-      <div className="avatar-picker">
-        <Option selected={account.frame === null} disabled={busy} onClick={() => void wear('frame', null)}>
-          <Avatar id={account.avatar} name={account.username} size={48} />
-          {t`Nessuna`}
-        </Option>
-        {FRAMES.map((r) => {
-          const open = isRewardUnlocked(r, lv);
-          return (
-            <Option
-              key={r.id}
-              selected={account.frame === r.id}
-              locked={!open}
-              disabled={busy || !open}
-              onClick={() => void wear('frame', r.id)}
-            >
-              <Avatar id={account.avatar} name={account.username} size={48} frame={r.id} />
-              {tr(r.name)}
-              <small>{lockedHint(r.level)}</small>
-            </Option>
-          );
-        })}
-      </div>
+      <Choice
+        className="avatar-picker"
+        label={t`Cornice`}
+        disabled={busy}
+        options={[
+          option(
+            null,
+            account.frame === null,
+            false,
+            <>
+              <Avatar id={account.avatar} name={account.username} size={48} />
+              {t`Nessuna`}
+            </>,
+          ),
+          ...FRAMES.map((r) =>
+            option(
+              r.id,
+              account.frame === r.id,
+              !isRewardUnlocked(r, lv),
+              <>
+                <Avatar id={account.avatar} name={account.username} size={48} frame={r.id} />
+                {tr(r.name)}
+                <small>{lockedHint(r.level)}</small>
+              </>,
+            ),
+          ),
+        ]}
+        value={account.frame ?? ''}
+        onChange={(id) => void wear('frame', id || null)}
+      />
     </CollapsibleCard>
   );
 }
 
-interface OptionProps {
-  selected: boolean;
-  locked?: boolean;
-  disabled: boolean;
-  onClick: () => void;
-  children: ReactNode;
-}
-
-function Option({ selected, locked = false, disabled, onClick, children }: OptionProps) {
-  return (
-    <button
-      className={`avatar-option ${selected ? 'selected' : ''} ${locked ? 'locked' : ''}`}
-      disabled={disabled}
-      aria-pressed={selected}
-      onClick={onClick}
-    >
-      {(selected || locked) && (
-        <span className="avatar-badge" aria-hidden>
-          {selected ? <Check size={14} /> : <Lock size={12} />}
-        </span>
-      )}
-      {children}
-    </button>
-  );
+/** A title or a frame to pick, with its mark; null for none. */
+function option(id: string | null, selected: boolean, locked: boolean, content: ReactNode): ChoiceOption<string> {
+  return {
+    value: id ?? '',
+    className: `avatar-option ${selected ? 'selected' : ''} ${locked ? 'locked' : ''}`,
+    disabled: locked,
+    label: (
+      <>
+        {(selected || locked) && (
+          <span className="avatar-badge" aria-hidden>
+            {selected ? <Check size={14} /> : <Lock size={12} />}
+          </span>
+        )}
+        {content}
+      </>
+    ),
+  };
 }

@@ -3213,19 +3213,13 @@ msgid "Si aggiornerà da sola quando esci dalla partita."
 msgstr "Si aggiornerà da sola quando esci dalla partita."
 
 #: src/components/AutoUpdate.tsx
-#: src/components/ChallengeDialog.tsx
 #: src/components/Dialog.tsx
 #: src/components/InviteToasts.tsx
-#: src/components/RoomInvites.tsx
-#: src/components/RulesButton.tsx
 #: src/components/cards/match.tsx
-#: src/games/2048/Tutorial2048.tsx
 #: src/games/burraco/BurracoTable.tsx
 #: src/games/domino/DominoTable.tsx
-#: src/games/habanero/HabaneroPick.tsx
-#: src/games/habanero/HabaneroTable.tsx
+#: src/games/habanero/HabaneroCard.tsx
 #: src/games/scopa/ScopaTable.tsx
-#: src/games/snake/SnakeCollection.tsx
 msgid "Chiudi"
 msgstr "Chiudi"
 
@@ -3248,6 +3242,10 @@ msgid "Gioca online per sbloccarne di nuovi: contano le partite, le vittorie, il
 msgstr "Gioca online per sbloccarne di nuovi: contano le partite, le vittorie, il tempo di gioco e le missioni."
 
 #: src/components/AvatarPicker.tsx
+msgid "Avatar"
+msgstr "Avatar"
+
+#: src/components/AvatarPicker.tsx
 msgid "Iniziale"
 msgstr "Iniziale"
 
@@ -3260,6 +3258,13 @@ msgid "Scegli il gioco: creiamo la stanza e {name} riceve l'invito."
 msgstr "Scegli il gioco: creiamo la stanza e {name} riceve l'invito."
 
 #: src/components/ChallengeDialog.tsx
+#: src/pages/LeaderboardPage.tsx
+#: src/pages/RecordsBoard.tsx
+#: src/tournament/TournamentParts.tsx
+msgid "Gioco"
+msgstr "Gioco"
+
+#: src/components/ChallengeDialog.tsx
 msgid "Gioca in squadra con me"
 msgstr "Gioca in squadra con me"
 
@@ -3270,6 +3275,18 @@ msgstr "Nella partita a coppie siete compagni: invitate poi gli avversari."
 #: src/components/ChallengeDialog.tsx
 msgid "Invia l'invito"
 msgstr "Invia l'invito"
+
+#: src/components/ConfirmDialog.tsx
+#: src/games/boardrent/BoardRentTable.tsx
+#: src/games/chess/ChessBoard.tsx
+#: src/games/habanero/HabaneroTable.tsx
+#: src/games/scartino/ScartinoTable.tsx
+#: src/games/scopa/ScopaTable.tsx
+#: src/pages/AccountPage.tsx
+#: src/pages/FriendsPage.tsx
+#: src/pages/UserPage.tsx
+msgid "Annulla"
+msgstr "Annulla"
 
 #: src/components/ConnectionNotice.tsx
 msgid "Aggiornamento del server"
@@ -4431,6 +4448,14 @@ msgstr "{game}: vinci una partita entro {time}{level}"
 msgid "{game}: {0, plural, one {vinci una partita in # mossa o meno} other {vinci una partita in # mosse o meno}}{level}"
 msgstr "{game}: {0, plural, one {vinci una partita in # mossa o meno} other {vinci una partita in # mosse o meno}}{level}"
 
+#: src/components/ui/CodeField.tsx
+msgid "Codice della stanza"
+msgstr "Codice della stanza"
+
+#: src/components/ui/CodeField.tsx
+msgid "CODICE"
+msgstr "CODICE"
+
 #: src/components/unlock.ts
 msgid "{h, plural, one {# ora} other {# ore}}"
 msgstr "{h, plural, one {# ora} other {# ore}}"
@@ -4651,6 +4676,7 @@ msgstr "Allenamento contro il computer"
 #: src/games/mole/LocalDuel.tsx
 #: src/games/mole/LocalMole.tsx
 #: src/games/sudoku/SudokuLocal.tsx
+#: src/games/tris/TrisLocal.tsx
 #: src/pages/RecordsBoard.tsx
 msgid "Difficoltà"
 msgstr "Difficoltà"
@@ -6090,17 +6116,6 @@ msgstr "Più"
 #: src/games/boardrent/BoardRentTable.tsx
 msgid "Offri {amount}"
 msgstr "Offri {amount}"
-
-#: src/games/boardrent/BoardRentTable.tsx
-#: src/games/chess/ChessBoard.tsx
-#: src/games/habanero/HabaneroTable.tsx
-#: src/games/scartino/ScartinoTable.tsx
-#: src/games/scopa/ScopaTable.tsx
-#: src/pages/AccountPage.tsx
-#: src/pages/FriendsPage.tsx
-#: src/pages/UserPage.tsx
-msgid "Annulla"
-msgstr "Annulla"
 
 #: src/games/boardrent/BoardRentTable.tsx
 msgid "Rilancia…"
@@ -8163,6 +8178,7 @@ msgid "TOTALE"
 msgstr "TOTALE"
 
 #: src/games/fivedice/FiveDiceTable.tsx
+#: src/tournament/Bracket.tsx
 msgid "Turno"
 msgstr "Turno"
 
@@ -12213,14 +12229,6 @@ msgstr "Crea una stanza"
 #: src/marathon/MarathonPage.tsx
 #: src/pages/GamePage.tsx
 #: src/pages/RoomPage.tsx
-#: src/pages/WatchPage.tsx
-#: src/tournament/TournamentPage.tsx
-msgid "CODICE"
-msgstr "CODICE"
-
-#: src/marathon/MarathonPage.tsx
-#: src/pages/GamePage.tsx
-#: src/pages/RoomPage.tsx
 #: src/tournament/TournamentPage.tsx
 msgid "Entra"
 msgstr "Entra"
@@ -12595,12 +12603,16 @@ msgid "Rimuovi {name} dagli amici"
 msgstr "Rimuovi {name} dagli amici"
 
 #: src/pages/FriendsPage.tsx
+msgid "Richieste inviate"
+msgstr "Richieste inviate"
+
+#: src/pages/FriendsPage.tsx
 msgid "Vuoi rimuovere {name} dagli amici?"
 msgstr "Vuoi rimuovere {name} dagli amici?"
 
 #: src/pages/FriendsPage.tsx
-msgid "Richieste inviate"
-msgstr "Richieste inviate"
+msgid "Rimuovi"
+msgstr "Rimuovi"
 
 #: src/pages/GamePage.tsx
 msgid "Contro il computer"

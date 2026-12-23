@@ -3,6 +3,7 @@ import { useState, type ReactNode } from 'react';
 import { LeaveGameDialog } from '../components/LeaveGameDialog';
 import { isMidGame, useTableHere } from '../net/localPlay';
 import { useMarathon } from './context';
+import { Button } from '../components/ui/Button';
 
 /**
  * Back to a local game's setup (players, rules): hidden in a marathon, which uses the standard ones.
@@ -15,9 +16,9 @@ export function SetupButton({ onClick, children }: { onClick: () => void; childr
   if (useMarathon()) return null;
   return (
     <>
-      <button className="btn" onClick={() => (isMidGame() ? setConfirm(true) : onClick())}>
+      <Button className="btn" onClick={() => (isMidGame() ? setConfirm(true) : onClick())}>
         {children}
-      </button>
+      </Button>
       <LeaveGameDialog
         open={confirm}
         title={t`Abbandonare la partita?`}
