@@ -3,6 +3,7 @@ import type { PlayerId } from '@veroplay/shared';
 import { Check } from 'lucide-react';
 import { findGame, type GameUi } from '../games';
 import { tr } from '../i18n';
+import { Button } from '../components/ui/Button';
 
 export interface MarathonPlayer {
   id: PlayerId;
@@ -124,9 +125,8 @@ export function MarathonDraft({
         {games.map((g) => {
           const index = picks.indexOf(g.id);
           return (
-            <button
+            <Button
               key={g.id}
-              type="button"
               className={index >= 0 ? 'marathon-pick picked' : 'marathon-pick'}
               disabled={!canPick || index >= 0}
               onClick={() => onPick(g.id)}
@@ -134,7 +134,7 @@ export function MarathonDraft({
               <img src={g.art} alt="" loading="lazy" />
               <span>{tr(g.name)}</span>
               {index >= 0 && <span className="marathon-badge">{index + 1}</span>}
-            </button>
+            </Button>
           );
         })}
       </div>

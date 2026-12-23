@@ -2,6 +2,7 @@ import { t } from '@lingui/core/macro';
 import { BookOpen } from 'lucide-react';
 import { useState, type ComponentType } from 'react';
 import { Dialog } from './Dialog';
+import { Button } from './ui/Button';
 
 interface Props {
   Rules: ComponentType;
@@ -16,13 +17,13 @@ export function RulesButton({ Rules, title, discreet = false }: Props) {
   return (
     <>
       {discreet ? (
-        <button className="rules-link" onClick={() => setOpen(true)} title={t`Regole: ${title}`}>
+        <Button className="rules-link" onClick={() => setOpen(true)} title={t`Regole: ${title}`}>
           <BookOpen size={13} /> <span className="rules-label">{t`Regole`}</span>
-        </button>
+        </Button>
       ) : (
-        <button className="rules-btn" onClick={() => setOpen(true)}>
+        <Button className="rules-btn" onClick={() => setOpen(true)}>
           <BookOpen size={16} /> <span className="rules-label">{t`Regole`}</span>
-        </button>
+        </Button>
       )}
       {open && (
         <Dialog title={t`Regole: ${title}`} className="rules-modal" onClose={() => setOpen(false)}>

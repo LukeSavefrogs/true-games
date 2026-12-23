@@ -16,6 +16,7 @@ import type { ShownReactions } from '../net/useReactions';
 import { Avatar } from './Avatar';
 import { PlayerTitle } from './PlayerTitle';
 import { ReactionBubble } from './Reactions';
+import { Button } from './ui/Button';
 import './seats.css';
 
 /** A player of the game, as every game shows them. */
@@ -300,9 +301,9 @@ function SeatView({
     'data-spot': seat.spot,
   };
   return onSelect ? (
-    <button type="button" {...props} onClick={() => onSelect(index)}>
+    <Button {...props} onClick={() => onSelect(index)}>
       {content}
-    </button>
+    </Button>
   ) : (
     // React sends the taps on a portal to its parent here, not to the button of the bar around it.
     <span {...props} onClick={look === 'chip' ? () => bar?.setOpen(!bar.open) : undefined}>

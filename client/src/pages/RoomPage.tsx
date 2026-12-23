@@ -40,6 +40,7 @@ import {
   TournamentLobby,
 } from '../tournament/TournamentRoom';
 import { CodeField } from '../components/ui/CodeField';
+import { Button } from '../components/ui/Button';
 import Door from '~icons/noto/door';
 
 export function RoomPage() {
@@ -178,13 +179,13 @@ function Room({ code, name, changeName }: { code: string; name: string; changeNa
         title={error}
         message={notFound ? t`Il codice potrebbe essere sbagliato, o la partita è già finita.` : undefined}
       >
-        <button className="btn primary" onClick={exit}>
+        <Button className="btn primary" onClick={exit}>
           {room ? t`Torna indietro` : t`Vai ai giochi`}
-        </button>
+        </Button>
         {notFound ? (
           <OtherCode />
         ) : (
-          changeName && <button className="btn" onClick={changeName}>{t`Cambia nome`}</button>
+          changeName && <Button className="btn" onClick={changeName}>{t`Cambia nome`}</Button>
         )}
       </ErrorState>
     );
@@ -194,7 +195,7 @@ function Room({ code, name, changeName }: { code: string; name: string; changeNa
     return (
       <div className="card stack">
         <p>{t`Connessione alla stanza…`}</p>
-        <button className="btn" onClick={exit}>{t`Torna indietro`}</button>
+        <Button className="btn" onClick={exit}>{t`Torna indietro`}</Button>
       </div>
     );
   }
@@ -309,9 +310,9 @@ function Room({ code, name, changeName }: { code: string; name: string; changeNa
       <Link to={`/watch/${code}`} target="_blank" className="room-code" title={t`Apri lo schermo spettatore`}>
         <Tv size={16} />
       </Link>
-      <button className="room-code" onClick={share} title={t`Condividi`}>
+      <Button className="room-code" onClick={share} title={t`Condividi`}>
         {code} {copied ? <Check size={16} /> : <Share2 size={16} />}
-      </button>
+      </Button>
     </>
   );
 
@@ -329,9 +330,9 @@ function Room({ code, name, changeName }: { code: string; name: string; changeNa
         </GameBar>
       ) : (
         <div className="room-head">
-          <button className="back" onClick={askExit}>
+          <Button className="back" onClick={askExit}>
             <ArrowLeft size={18} /> {t`Esci`}
-          </button>
+          </Button>
           <span className="room-name muted with-icon">
             {marathon && <Trophy size={16} />}
             {marathon && room.status === 'lobby' && t`Maratona`}
@@ -392,7 +393,7 @@ function Room({ code, name, changeName }: { code: string; name: string; changeNa
               invalidPlayers ? (
                 <p className="error">{tr(invalidPlayers)}</p>
               ) : isHost ? (
-                <button className="btn primary" onClick={start}>{t`Inizia la partita`}</button>
+                <Button className="btn primary" onClick={start}>{t`Inizia la partita`}</Button>
               ) : (
                 <p>{t`In attesa che l'host avvii la partita…`}</p>
               )
@@ -462,7 +463,7 @@ function OtherCode() {
   return (
     <Form className="row" onSubmit={join}>
       <CodeField value={code} onChange={setCode} />
-      <button className="btn" disabled={code.trim().length < 4}>{t`Entra`}</button>
+      <Button type="submit" className="btn" disabled={code.trim().length < 4}>{t`Entra`}</Button>
     </Form>
   );
 }

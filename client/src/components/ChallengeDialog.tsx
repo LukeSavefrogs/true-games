@@ -12,6 +12,7 @@ import { Dialog } from './Dialog';
 import { GameOptionsForm } from './GameOptionsForm';
 import { useSuspendedConfirm } from './SuspendedGuard';
 import { SwitchRow } from './ui/SwitchRow';
+import { Button } from './ui/Button';
 
 /** True if the game can be played in couples (e.g. Briscola in 4), with these variants. */
 export const hasTeams = (gameId: GameId, options?: GameOptions) => {
@@ -93,9 +94,14 @@ export function ChallengeDialog({ friend, you, onClose }: { friend: UserCard; yo
         </SwitchRow>
       )}
       {error && <p className="error">{error}</p>}
-      <button className="btn primary" onClick={() => suspended.ask(() => void send())} disabled={busy}>
+      <Button
+        className="btn primary"
+        onClick={() => suspended.ask(() => void send())}
+        disabled={busy}
+        focusableWhenDisabled
+      >
         <Send size={18} /> {t`Invia l'invito`}
-      </button>
+      </Button>
       {/* Inside the challenge, so closing this doesn't close it too. */}
       {suspended.dialog}
     </Dialog>

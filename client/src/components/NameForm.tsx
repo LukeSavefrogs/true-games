@@ -4,6 +4,7 @@ import { useState, type FormEvent } from 'react';
 
 import { getName, saveName } from '../net/storage';
 import { TextField } from './ui/TextField';
+import { Button } from './ui/Button';
 
 export function NameForm({ onDone, cta }: { onDone: (name: string) => void; cta?: string }) {
   const [name, setName] = useState(getName());
@@ -16,9 +17,9 @@ export function NameForm({ onDone, cta }: { onDone: (name: string) => void; cta?
   return (
     <Form className="card stack" onSubmit={submit}>
       <TextField label={t`Come ti chiami?`} value={name} maxLength={20} autoFocus onValueChange={setName} />
-      <button className="btn primary" disabled={!name.trim()}>
+      <Button type="submit" className="btn primary" disabled={!name.trim()}>
         {cta ?? t`Continua`}
-      </button>
+      </Button>
     </Form>
   );
 }

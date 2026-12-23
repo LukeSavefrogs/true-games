@@ -26,6 +26,7 @@ import {
 } from '../net/account';
 import { request, socket } from '../net/socket';
 import { TextField } from '../components/ui/TextField';
+import { Button } from '../components/ui/Button';
 
 type Tab = 'login' | 'register' | 'forgot';
 
@@ -105,9 +106,9 @@ function Profile({ account }: { account: Account }) {
           total={stats?.total ?? null}
           unranked={t`Gioca una partita online per entrare in classifica`}
           nameAction={
-            <button className="icon-btn" aria-label={t`Cambia nome utente`} onClick={() => setEditing(true)}>
+            <Button className="icon-btn" aria-label={t`Cambia nome utente`} onClick={() => setEditing(true)}>
               <Pencil size={16} />
-            </button>
+            </Button>
           }
         />
 
@@ -138,9 +139,9 @@ function Profile({ account }: { account: Account }) {
           )}
         </p>
         {editing && <RenameDialog current={account.username} onClose={() => setEditing(false)} />}
-        <button className="btn danger" onClick={() => void logout()}>
+        <Button className="btn danger" onClick={() => void logout()}>
           <LogOut size={18} /> {t`Esci dall'account`}
-        </button>
+        </Button>
       </div>
     </div>
   );
@@ -189,12 +190,16 @@ function RenameDialog({ current, onClose }: { current: string; onClose: () => vo
         />
         {error && <p className="error">{error}</p>}
         <div className="row">
-          <button type="button" className="btn grow" onClick={onClose}>
+          <Button className="btn grow" onClick={onClose}>
             {t`Annulla`}
-          </button>
-          <button className="btn primary grow" disabled={busy || !username.trim() || username.trim() === current}>
+          </Button>
+          <Button
+            type="submit"
+            className="btn primary grow"
+            disabled={busy || !username.trim() || username.trim() === current}
+          >
             {t`Salva`}
-          </button>
+          </Button>
         </div>
       </Form>
     </Window>
@@ -251,13 +256,13 @@ function LoginForm({ onForgot }: { onForgot: () => void }) {
           <PasswordInput id="password" autoComplete="current-password" value={password} onValueChange={setPassword} />
         }
       />
-      <button type="button" className="link-btn" onClick={onForgot}>
+      <Button className="link-btn" onClick={onForgot}>
         {t`Password dimenticata?`}
-      </button>
+      </Button>
       {error && <p className="error">{error}</p>}
-      <button className="btn primary" disabled={busy || !name.trim() || !password}>
+      <Button type="submit" className="btn primary" disabled={busy || !name.trim() || !password}>
         {t`Accedi`}
-      </button>
+      </Button>
       {guestGames > 0 ? (
         <p className="notice">
           {plural(guestGames, {
@@ -296,9 +301,13 @@ function RegisterForm() {
         }
       />
       {error && <p className="error">{error}</p>}
-      <button className="btn primary" disabled={busy || !username.trim() || !email.trim() || password.length < 8}>
+      <Button
+        type="submit"
+        className="btn primary"
+        disabled={busy || !username.trim() || !email.trim() || password.length < 8}
+      >
         {t`Crea account`}
-      </button>
+      </Button>
       <p className="muted">{t`I punti già fatti su questo dispositivo passano al tuo account.`}</p>
     </Form>
   );
@@ -328,9 +337,9 @@ function ForgotForm({ onBack }: { onBack: () => void }) {
         <p>
           {t`Se esiste un account con questo nome utente o email, ti abbiamo mandato un link per scegliere una nuova password. Vale 30 minuti: se non lo trovi, guarda anche nello spam.`}
         </p>
-        <button className="btn" onClick={onBack}>
+        <Button className="btn" onClick={onBack}>
           {t`Torna all'accesso`}
-        </button>
+        </Button>
       </section>
     );
   }
@@ -350,12 +359,12 @@ function ForgotForm({ onBack }: { onBack: () => void }) {
       />
       {error && <p className="error">{error}</p>}
       <div className="row">
-        <button type="button" className="btn grow" onClick={onBack}>
+        <Button className="btn grow" onClick={onBack}>
           {t`Annulla`}
-        </button>
-        <button className="btn primary grow" disabled={busy || !name.trim()}>
+        </Button>
+        <Button type="submit" className="btn primary grow" disabled={busy || !name.trim()}>
           {t`Invia il link`}
-        </button>
+        </Button>
       </div>
     </Form>
   );
@@ -383,9 +392,9 @@ function EmailNotice() {
       {state === 'sent' ? (
         <p className="muted">{t`Ti abbiamo mandato un nuovo link: controlla anche nello spam.`}</p>
       ) : (
-        <button className="btn small" disabled={state === 'busy'} onClick={() => void resend()}>
+        <Button className="btn small" disabled={state === 'busy'} onClick={() => void resend()}>
           {t`Invia di nuovo il link`}
-        </button>
+        </Button>
       )}
       {error && <p className="error">{error}</p>}
     </section>

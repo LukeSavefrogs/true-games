@@ -5,6 +5,7 @@ import { Window } from '../Dialog';
 import { useEndDetails } from '../endDetails';
 import './match.css';
 import { useSaved } from '../../games/saveLocal';
+import { Button } from '../ui/Button';
 
 /** A side of a "best of 3" match: a player or a team. */
 export interface MatchSide {
@@ -126,9 +127,9 @@ export function MatchDialog({ match, sides, hint, onClose }: DialogProps) {
       <p className="hint">
         {hint} {t`Vince la partita chi vince per primo ${ph({ n: MATCH_WINS })} mani; una mano pari non conta.`}
       </p>
-      <button className="btn primary" onClick={onClose}>
+      <Button className="btn primary" onClick={onClose}>
         {done ? t`Chiudi` : t`Continua`}
-      </button>
+      </Button>
     </Window>
   );
 }

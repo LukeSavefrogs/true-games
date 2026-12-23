@@ -2,6 +2,7 @@ import { t } from '@lingui/core/macro';
 import { LogOut } from 'lucide-react';
 import { useRef } from 'react';
 import { Window } from './Dialog';
+import { Button } from './ui/Button';
 
 interface Props {
   open: boolean;
@@ -34,12 +35,12 @@ export function LeaveGameDialog({ open, title, onLeave, onStay, message, hint, l
           </p>
         )}
         <div className="row">
-          <button ref={stay} className="btn grow" onClick={onStay}>
+          <Button ref={stay} className="btn grow" onClick={onStay}>
             {t`Continua a giocare`}
-          </button>
-          <button className="btn danger grow" onClick={onLeave}>
+          </Button>
+          <Button className="btn danger grow" onClick={onLeave}>
             <LogOut size={18} /> {leaveLabel ?? t`Esci`}
-          </button>
+          </Button>
         </div>
       </div>
     </Window>

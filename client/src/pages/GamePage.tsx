@@ -20,6 +20,7 @@ import { getName, saveName } from '../net/storage';
 import { useSuspendedConfirm } from '../components/SuspendedGuard';
 import { CodeField } from '../components/ui/CodeField';
 import { TextField } from '../components/ui/TextField';
+import { Button } from '../components/ui/Button';
 
 const MODES: Record<string, { label: MessageDescriptor; icon: LucideIcon }> = {
   local: { label: msg`Sullo stesso dispositivo`, icon: Users },
@@ -160,27 +161,26 @@ export function GamePage() {
                 <TextField label={t`Il tuo nome`} value={guestName} maxLength={20} onValueChange={setName} />
               </>
             )}
-            <button
+            <Button
               className="btn primary"
               onClick={() => suspended.ask(() => void create())}
               disabled={!name.trim() || busy}
             >
               {t`Crea una stanza`}
-            </button>
+            </Button>
             <Form className="row" onSubmit={join}>
               <CodeField value={code} onChange={setCode} />
-              <button className="btn" disabled={!name.trim() || code.trim().length < 4}>
+              <Button type="submit" className="btn" disabled={!name.trim() || code.trim().length < 4}>
                 {t`Entra`}
-              </button>
-              <button
-                type="button"
+              </Button>
+              <Button
                 className="btn"
                 title={t`Guarda la partita su questo schermo, senza giocare`}
                 disabled={code.trim().length < 4}
                 onClick={() => navigate(`/watch/${code.trim().toUpperCase()}`)}
               >
                 <Tv size={18} /> {t`Guarda`}
-              </button>
+              </Button>
             </Form>
             {error && <p className="error">{error}</p>}
           </section>

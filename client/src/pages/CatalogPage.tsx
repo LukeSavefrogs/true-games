@@ -16,6 +16,7 @@ import { searchGames } from '../games/search';
 import { locale, tr } from '../i18n';
 import { leaveIdleRoom } from '../net/activeGame';
 import { loadCatalogPrefs, toggleFavorite, useCatalogPrefs } from '../net/catalog';
+import { Button } from '../components/ui/Button';
 
 type Sort = 'recent' | 'name' | 'played' | 'popular';
 
@@ -190,8 +191,7 @@ function Catalog({ section }: { section: SectionId }) {
       {games.length === 0 && (
         <div className="catalog-empty">
           <p className="muted">{t`Nessun gioco trovato.`}</p>
-          <button
-            type="button"
+          <Button
             className="pill-link"
             onClick={() => {
               changeQuery('');
@@ -201,7 +201,7 @@ function Catalog({ section }: { section: SectionId }) {
             }}
           >
             {t`Mostra tutti i giochi`}
-          </button>
+          </Button>
         </div>
       )}
       <div className="game-grid">
@@ -215,8 +215,7 @@ function Catalog({ section }: { section: SectionId }) {
               </Link>
               <small>{tr(g.tagline)}</small>
               <small className="muted">{tr(g.players)}</small>
-              <button
-                type="button"
+              <Button
                 className="star"
                 aria-pressed={starred}
                 aria-label={
@@ -228,7 +227,7 @@ function Catalog({ section }: { section: SectionId }) {
                 onClick={() => void star(g.id)}
               >
                 <Star size={20} />
-              </button>
+              </Button>
             </div>
           );
         })}

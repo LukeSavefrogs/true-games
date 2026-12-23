@@ -1,6 +1,7 @@
 import { t } from '@lingui/core/macro';
 import { useRef } from 'react';
 import { Window } from './Dialog';
+import { Button } from './ui/Button';
 
 interface Props {
   question: string;
@@ -19,12 +20,12 @@ export function ConfirmDialog({ question, yes, onYes, onNo }: Props) {
       <div className="stack">
         <p>{question}</p>
         <div className="row">
-          <button ref={no} type="button" className="btn grow" onClick={onNo}>
+          <Button ref={no} className="btn grow" onClick={onNo}>
             {t`Annulla`}
-          </button>
-          <button type="button" className="btn danger grow" onClick={onYes}>
+          </Button>
+          <Button className="btn danger grow" onClick={onYes}>
             {yes}
-          </button>
+          </Button>
         </div>
       </div>
     </Window>

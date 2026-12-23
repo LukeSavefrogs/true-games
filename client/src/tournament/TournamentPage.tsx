@@ -15,6 +15,7 @@ import { getName, saveName } from '../net/storage';
 import { GamePicker } from './TournamentParts';
 import { CodeField } from '../components/ui/CodeField';
 import { TextField } from '../components/ui/TextField';
+import { Button } from '../components/ui/Button';
 
 /** Tournament setup: the game and how many players; the rules are chosen in the room. */
 export function TournamentPage() {
@@ -100,19 +101,19 @@ export function TournamentPage() {
                 <TextField label={t`Il tuo nome`} value={guestName} maxLength={20} onValueChange={setName} />
               </>
             )}
-            <button
+            <Button
               className="btn primary"
               onClick={() => suspended.ask(() => void create())}
               disabled={!name.trim() || !gameId || busy}
             >
               {t`Crea una stanza`}
-            </button>
+            </Button>
             {!gameId && <p className="hint">{t`Prima scegli il gioco.`}</p>}
             <Form className="row" onSubmit={join}>
               <CodeField value={code} onChange={setCode} />
-              <button className="btn" disabled={!name.trim() || code.trim().length < 4}>
+              <Button type="submit" className="btn" disabled={!name.trim() || code.trim().length < 4}>
                 {t`Entra`}
-              </button>
+              </Button>
             </Form>
             {error && <p className="error">{error}</p>}
           </section>

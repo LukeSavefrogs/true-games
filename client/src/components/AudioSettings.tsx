@@ -4,14 +4,14 @@ import type { ReactNode } from 'react';
 import { setAudioSettings, useAudioSettings } from '../audio';
 import { SliderField } from './ui/SliderField';
 import { SwitchRow } from './ui/SwitchRow';
+import { Button } from './ui/Button';
 
 /** Speaker in the top bar (and in some games): silences or restores every sound at once. */
 export function MuteButton() {
   const { muted } = useAudioSettings();
   const label = muted ? t`Attiva l'audio` : t`Disattiva l'audio`;
   return (
-    <button
-      type="button"
+    <Button
       className="sound-toggle"
       aria-pressed={muted}
       aria-label={label}
@@ -19,7 +19,7 @@ export function MuteButton() {
       onClick={() => setAudioSettings({ muted: !muted })}
     >
       {muted ? <VolumeX size={18} /> : <Volume2 size={18} />}
-    </button>
+    </Button>
   );
 }
 

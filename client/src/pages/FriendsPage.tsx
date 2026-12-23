@@ -14,6 +14,7 @@ import { useAccount } from '../net/account';
 import { answerFriend, askFriend, removeFriend, searchUsers, useFriends } from '../net/friends';
 import { profilePath } from '../net/profile';
 import { TextField } from '../components/ui/TextField';
+import { Button } from '../components/ui/Button';
 
 /** A player in a list: avatar, name, and actions on the right. */
 function Person({ user, children, extra }: { user: UserCard; children?: ReactNode; extra?: ReactNode }) {
@@ -88,15 +89,15 @@ export function FriendsPage() {
         return <span className="muted">{t`Richiesta inviata`}</span>;
       case 'received':
         return (
-          <button className="btn small primary" onClick={() => run(answerFriend(u.id, true))}>
+          <Button className="btn small primary" onClick={() => run(answerFriend(u.id, true))}>
             <Check size={16} /> {t`Accetta`}
-          </button>
+          </Button>
         );
       default:
         return (
-          <button className="btn small" onClick={() => run(askFriend(u.id))}>
+          <Button className="btn small" onClick={() => run(askFriend(u.id))}>
             <UserPlus size={16} /> {t`Aggiungi`}
-          </button>
+          </Button>
         );
     }
   };
@@ -142,16 +143,16 @@ export function FriendsPage() {
           <ul className="people">
             {view.incoming.map((u) => (
               <Person key={u.id} user={u}>
-                <button className="btn small primary" onClick={() => run(answerFriend(u.id, true))}>
+                <Button className="btn small primary" onClick={() => run(answerFriend(u.id, true))}>
                   <Check size={16} /> {t`Accetta`}
-                </button>
-                <button
+                </Button>
+                <Button
                   className="btn small"
                   onClick={() => run(answerFriend(u.id, false))}
                   aria-label={t`Rifiuta ${ph({ name: u.name })}`}
                 >
                   <X size={16} /> <span className="action-label">{t`Rifiuta`}</span>
-                </button>
+                </Button>
               </Person>
             ))}
           </ul>
@@ -179,22 +180,22 @@ export function FriendsPage() {
                 </span>
               }
             >
-              <button
+              <Button
                 className="btn small primary"
                 disabled={!invitable(f)}
                 title={invitable(f) ? undefined : f.status === 'playing' ? t`Sta già giocando` : t`Non è online`}
                 onClick={() => setChallenge(f)}
               >
                 <Swords size={16} /> {t`Invita / Sfida`}
-              </button>
-              <button
+              </Button>
+              <Button
                 className="icon-btn"
                 title={t`Rimuovi dagli amici`}
                 aria-label={t`Rimuovi ${ph({ name: f.name })} dagli amici`}
                 onClick={() => setRemoving(f)}
               >
                 <UserMinus size={18} />
-              </button>
+              </Button>
             </Person>
           ))}
         </ul>
@@ -206,9 +207,9 @@ export function FriendsPage() {
           <ul className="people">
             {view.outgoing.map((u) => (
               <Person key={u.id} user={u}>
-                <button className="btn small" onClick={() => run(removeFriend(u.id))}>
+                <Button className="btn small" onClick={() => run(removeFriend(u.id))}>
                   <X size={16} /> {t`Annulla`}
-                </button>
+                </Button>
               </Person>
             ))}
           </ul>

@@ -8,6 +8,7 @@ import { Avatar } from './Avatar';
 import { hasTeams } from './ChallengeDialog';
 import { Dialog } from './Dialog';
 import { byPresence, invitable, PresenceTag } from './PresenceTag';
+import { Button } from './ui/Button';
 
 /** "Invita amici" in a room's lobby: online friends get an invite to this room. */
 export function RoomInvites({ room }: { room: RoomView }) {
@@ -44,9 +45,9 @@ export function RoomInvites({ room }: { room: RoomView }) {
 
   return (
     <>
-      <button className="btn" onClick={() => setOpen(true)}>
+      <Button className="btn" onClick={() => setOpen(true)}>
         <UserPlus size={18} /> {t`Invita amici`}
-      </button>
+      </Button>
       {open && (
         <Dialog title={t`Invita amici`} onClose={() => setOpen(false)}>
           {teams && <p className="hint">{t`Nelle partite a coppie, «In squadra» mette l'amico nella tua squadra.`}</p>}
@@ -73,9 +74,10 @@ export function RoomInvites({ room }: { room: RoomView }) {
                       <PresenceTag status={f.status} />
                     </span>
                     <span className="person-actions">
-                      <button
+                      <Button
                         className="btn small primary"
                         disabled={disabled}
+                        focusableWhenDisabled
                         aria-label={
                           last ? t`Invita di nuovo ${ph({ name: f.name })}` : t`Invita ${ph({ name: f.name })}`
                         }
@@ -88,9 +90,14 @@ export function RoomInvites({ room }: { room: RoomView }) {
                             <Send size={16} /> {last ? t`Invita di nuovo` : t`Invita`}
                           </>
                         )}
-                      </button>
+                      </Button>
                       {teams && (
-                        <button className="btn small" disabled={disabled} onClick={() => invite(f.id, true)}>
+                        <Button
+                          className="btn small"
+                          disabled={disabled}
+                          focusableWhenDisabled
+                          onClick={() => invite(f.id, true)}
+                        >
                           {just && last.team ? (
                             done
                           ) : (
@@ -98,7 +105,7 @@ export function RoomInvites({ room }: { room: RoomView }) {
                               <Users size={16} /> {t`In squadra`}
                             </>
                           )}
-                        </button>
+                        </Button>
                       )}
                     </span>
                   </li>

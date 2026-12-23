@@ -4,6 +4,7 @@ import { useEffect, useRef, useState, type ReactNode, type RefObject } from 'rea
 import { endSuspendedGames, suspendedGames } from '../games/suspended';
 import { listNames, tr } from '../i18n';
 import { Window } from './Dialog';
+import { Button } from './ui/Button';
 
 /*
  * Before playing, asks to end the single-player games left halfway (they end
@@ -62,12 +63,12 @@ function SuspendedPrompt({ list, back, onCancel, onPlay }: PromptProps) {
         </p>
       )}
       <div className="row">
-        <button ref={back} className="btn grow" onClick={onCancel}>
+        <Button ref={back} className="btn grow" onClick={onCancel}>
           <ArrowLeft size={18} /> {t`Torna indietro`}
-        </button>
-        <button className="btn primary grow" onClick={onPlay}>
+        </Button>
+        <Button className="btn primary grow" onClick={onPlay}>
           <Play size={18} /> {t`Gioca comunque`}
-        </button>
+        </Button>
       </div>
     </div>
   );

@@ -6,6 +6,7 @@ import { ph, plural, t } from '@lingui/core/macro';
 import { Check, type LucideIcon, SlidersHorizontal, Users, X } from 'lucide-react';
 import { type ReactNode, useRef, useState } from 'react';
 import { tr } from '../i18n';
+import { Button } from './ui/Button';
 
 export interface FilterCategory<C extends string> {
   value: C;
@@ -119,8 +120,7 @@ export function FilterMenu<C extends string>({
                 ))}
               </ToggleGroup>
               <div className="filter-foot">
-                <button
-                  type="button"
+                <Button
                   className="link-btn"
                   disabled={active === 0}
                   onClick={() => {
@@ -129,7 +129,7 @@ export function FilterMenu<C extends string>({
                   }}
                 >
                   {t`Azzera`}
-                </button>
+                </Button>
                 <Popover.Close className="btn primary">
                   <Check size={16} aria-hidden /> {plural(results, { one: 'Mostra # gioco', other: 'Mostra # giochi' })}
                 </Popover.Close>
@@ -141,9 +141,8 @@ export function FilterMenu<C extends string>({
       {!open && active > 0 && (
         <div className="filter-pills">
           {players.map((n) => (
-            <button
+            <Button
               key={n}
-              type="button"
               aria-label={t`Togli il filtro ${ph({ filter: playersLabel(n) })}`}
               onClick={() => {
                 onPlayers(players.filter((p) => p !== n));
@@ -151,14 +150,13 @@ export function FilterMenu<C extends string>({
               }}
             >
               <Users size={14} aria-hidden /> {n} <X size={14} aria-hidden />
-            </button>
+            </Button>
           ))}
           {categories
             .filter((c) => selectedCategories.includes(c.value))
             .map(({ value, label }) => (
-              <button
+              <Button
                 key={value}
-                type="button"
                 aria-label={t`Togli il filtro ${ph({ filter: tr(label) })}`}
                 onClick={() => {
                   onCategories(selectedCategories.filter((c) => c !== value));
@@ -166,7 +164,7 @@ export function FilterMenu<C extends string>({
                 }}
               >
                 {tr(label)} <X size={14} aria-hidden />
-              </button>
+              </Button>
             ))}
         </div>
       )}

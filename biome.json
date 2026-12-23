@@ -47,6 +47,10 @@
         "noImportantStyles": "off"
       },
       "correctness": {
+        "noRestrictedElements": {
+          "level": "error",
+          "options": { "elements": { "button": "Use Button from components/ui/Button." } }
+        },
         "useExhaustiveDependencies": "warn"
       },
       "style": {

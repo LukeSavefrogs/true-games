@@ -28,6 +28,7 @@ import { ReportLocalGames } from '../net/localGames';
 import { useGameOverHere, usePlayingHere } from '../net/localPlay';
 import { MarathonContext } from './context';
 import { MarathonDraft, MarathonQueue, MarathonScore } from './MarathonParts';
+import { Button } from '../components/ui/Button';
 import './marathon.css';
 
 const IDS = ['p1', 'p2'];
@@ -164,17 +165,17 @@ function LocalMarathon({ length }: { length: 3 | 5 }) {
         <MarathonQueue picks={marathon.picks} results={marathon.results} name={name} over={!!outcome} />
         <div className="end-actions">
           {outcome ? (
-            <button className="btn primary" onClick={() => setMarathon(newMarathon(length))}>
+            <Button className="btn primary" onClick={() => setMarathon(newMarathon(length))}>
               <RotateCcw size={18} /> {t`Nuova maratona`}
-            </button>
+            </Button>
           ) : (
             nextGame && (
-              <button className="btn primary" onClick={() => setPlaying(true)}>
+              <Button className="btn primary" onClick={() => setPlaying(true)}>
                 <Play size={18} />{' '}
                 {marathon.results.length
                   ? t`Prossima partita: ${ph({ game: tr(nextGame.name) })}`
                   : t`Inizia con ${ph({ game: tr(nextGame.name) })}`}
-              </button>
+              </Button>
             )
           )}
           <Link to="/games" className="btn">

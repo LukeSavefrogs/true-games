@@ -11,6 +11,7 @@ import {
 import { Bell, BellOff, MessageCircle } from 'lucide-react';
 import { useEffect, useLayoutEffect, useRef, useState, type ComponentType, type SVGProps } from 'react';
 import { tr } from '../i18n';
+import { Button } from './ui/Button';
 
 // Noto Emoji by Google, Apache License 2.0: https://github.com/googlefonts/noto-emoji
 import ClappingHands from '~icons/noto/clapping-hands';
@@ -122,9 +123,9 @@ export function ReactionPicker({
                 {REACTION_EMOJI.map((e) => {
                   const Drawing = DRAWINGS[e];
                   return (
-                    <button key={e} type="button" onClick={() => send(e)} disabled={cooling} aria-label={e}>
+                    <Button key={e} onClick={() => send(e)} disabled={cooling} aria-label={e}>
                       <Drawing width="1.6em" height="1.6em" aria-hidden />
-                    </button>
+                    </Button>
                   );
                 })}
               </div>
@@ -133,9 +134,9 @@ export function ReactionPicker({
                   <h3>{tr(g.title)}</h3>
                   <div className="reaction-phrases">
                     {g.phrases.map((id) => (
-                      <button key={id} type="button" onClick={() => send(id)} disabled={cooling}>
+                      <Button key={id} onClick={() => send(id)} disabled={cooling}>
                         {tr(REACTION_PHRASES[id])}
-                      </button>
+                      </Button>
                     ))}
                   </div>
                 </section>

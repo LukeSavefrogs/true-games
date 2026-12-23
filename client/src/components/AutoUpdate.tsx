@@ -5,6 +5,7 @@ import { useLocation } from 'react-router';
 
 import { applyUpdate, useUpdateReady } from '../pwa';
 import { canReload, isBusy } from '../reloadPaths';
+import { Button } from './ui/Button';
 
 /** True if the player has typed something in a field of the page, which a reload would lose. */
 const hasTypedText = () =>
@@ -69,9 +70,9 @@ export function UpdateToast() {
         </b>
         <span>{t`Si aggiornerà da sola quando esci dalla partita.`}</span>
       </span>
-      <button className="icon-btn" onClick={() => setClosed(true)} aria-label={t`Chiudi`}>
+      <Button className="icon-btn" onClick={() => setClosed(true)} aria-label={t`Chiudi`}>
         <X size={18} />
-      </button>
+      </Button>
     </div>
   );
 }

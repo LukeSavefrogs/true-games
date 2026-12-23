@@ -14,6 +14,7 @@ import { getName, saveName } from '../net/storage';
 import { useSuspendedConfirm } from '../components/SuspendedGuard';
 import { CodeField } from '../components/ui/CodeField';
 import { TextField } from '../components/ui/TextField';
+import { Button } from '../components/ui/Button';
 import './marathon.css';
 
 /** Marathon setup: how many games, then on this device or online. */
@@ -104,18 +105,18 @@ export function MarathonPage() {
             <TextField label={t`Il tuo nome`} value={guestName} maxLength={20} onValueChange={setName} />
           </>
         )}
-        <button
+        <Button
           className="btn primary"
           onClick={() => suspended.ask(() => void create())}
           disabled={!name.trim() || busy}
         >
           {t`Crea una stanza`}
-        </button>
+        </Button>
         <Form className="row" onSubmit={join}>
           <CodeField value={code} onChange={setCode} />
-          <button className="btn" disabled={!name.trim() || code.trim().length < 4}>
+          <Button type="submit" className="btn" disabled={!name.trim() || code.trim().length < 4}>
             {t`Entra`}
-          </button>
+          </Button>
         </Form>
         {error && <p className="error">{error}</p>}
       </section>

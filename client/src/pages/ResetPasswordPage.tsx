@@ -7,6 +7,7 @@ import { PasswordInput } from '../components/PasswordInput';
 import { tError } from '../i18n';
 import { checkResetToken, resetPassword } from '../net/account';
 import { TextField } from '../components/ui/TextField';
+import { Button } from '../components/ui/Button';
 
 /** Page opened from the password reset email: chooses a new password and logs in. */
 export function ResetPasswordPage() {
@@ -85,9 +86,9 @@ export function ResetPasswordPage() {
             }
           />
           {error && <p className="error">{error}</p>}
-          <button className="btn primary" disabled={busy || password.length < 8 || !repeat}>
+          <Button type="submit" className="btn primary" disabled={busy || password.length < 8 || !repeat}>
             {t`Salva e accedi`}
-          </button>
+          </Button>
           <p className="muted">{t`Gli altri dispositivi collegati all'account verranno disconnessi.`}</p>
         </Form>
       )}

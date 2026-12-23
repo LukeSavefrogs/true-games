@@ -16,6 +16,7 @@ import { MatchBanner, TournamentBoard } from '../tournament/TournamentRoom';
 import type { ShownReactions } from '../net/useReactions';
 import { useSpectate } from '../net/useSpectate';
 import { CodeField } from '../components/ui/CodeField';
+import { Button } from '../components/ui/Button';
 import './watch.css';
 
 /** How long the result of a tournament match stays before going back to the bracket. */
@@ -209,7 +210,7 @@ function CodeForm() {
   return (
     <Form className="row" onSubmit={submit}>
       <CodeField value={code} onChange={setCode} />
-      <button className="btn primary" disabled={code.trim().length < 4}>{t`Guarda`}</button>
+      <Button type="submit" className="btn primary" disabled={code.trim().length < 4}>{t`Guarda`}</Button>
     </Form>
   );
 }
@@ -225,9 +226,9 @@ function FullscreenButton() {
   const toggle = () =>
     full ? document.exitFullscreen() : document.documentElement.requestFullscreen().catch(() => {});
   return (
-    <button className="theme-toggle" onClick={toggle} title={full ? t`Esci da schermo intero` : t`Schermo intero`}>
+    <Button className="theme-toggle" onClick={toggle} title={full ? t`Esci da schermo intero` : t`Schermo intero`}>
       {full ? <Minimize size={18} /> : <Maximize size={18} />}
-    </button>
+    </Button>
   );
 }
 

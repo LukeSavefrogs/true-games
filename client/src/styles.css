@@ -122,7 +122,7 @@ button {
   color: inherit;
   cursor: pointer;
 }
-button:disabled {
+button:is(:disabled, [data-disabled]) {
   cursor: default;
 }
 input {
@@ -508,7 +508,7 @@ h2,
 }
 @media (hover: hover) {
   /* :where() keeps this at the weight of .btn, so variants (.danger, .sc-call...) keep their colors. */
-  :where(.btn):hover:not(:disabled) {
+  :where(.btn):hover:not(:disabled, [data-disabled]) {
     border-color: color-mix(in srgb, var(--accent) 55%, var(--line));
     background: color-mix(in srgb, var(--lavender) 22%, var(--bg-2));
   }
@@ -519,7 +519,7 @@ h2,
     color: var(--text);
   }
 }
-.btn:active:not(:disabled) {
+.btn:active:not(:disabled, [data-disabled]) {
   transform: scale(0.97);
 }
 /* Primary: a watercolor wash with a printed offset shadow, pressed in when clicked. */
@@ -539,7 +539,7 @@ h2,
     filter 0.15s;
 }
 @media (hover: hover) {
-  .btn.primary:hover:not(:disabled) {
+  .btn.primary:hover:not(:disabled, [data-disabled]) {
     background: var(--wash) border-box;
     border-color: transparent;
     filter: saturate(1.25);
@@ -547,7 +547,7 @@ h2,
     box-shadow: 3px 4px 0 color-mix(in srgb, var(--outline) 35%, transparent);
   }
 }
-.btn.primary:active:not(:disabled) {
+.btn.primary:active:not(:disabled, [data-disabled]) {
   transform: translate(2px, 3px);
   box-shadow: 0 0 0 transparent;
 }
@@ -558,20 +558,20 @@ h2,
   box-shadow: 0 6px 20px var(--glow);
 }
 @media (hover: hover) {
-  .btn.primary.welcome-cta:hover:not(:disabled) {
+  .btn.primary.welcome-cta:hover:not(:disabled, [data-disabled]) {
     transform: translateY(-2px);
     box-shadow: 0 10px 26px var(--glow);
   }
 }
-.btn.primary.welcome-cta:active:not(:disabled) {
+.btn.primary.welcome-cta:active:not(:disabled, [data-disabled]) {
   transform: scale(0.97);
   box-shadow: 0 3px 10px var(--glow);
 }
-.btn:disabled {
+.btn:is(:disabled, [data-disabled]) {
   opacity: 0.45;
 }
 /* Disabled primary: an empty dashed outline, instead of a faded (muddy on dark) wash. */
-.btn.primary:disabled {
+.btn.primary:is(:disabled, [data-disabled]) {
   opacity: 1;
   background: var(--bg-2);
   color: var(--muted);
@@ -1387,7 +1387,7 @@ h2,
   opacity: 0.85;
 }
 .btn.primary.rematch-btn.asked,
-.btn.primary.rematch-btn.asked:hover:not(:disabled) {
+.btn.primary.rematch-btn.asked:hover:not(:disabled, [data-disabled]) {
   background: color-mix(in srgb, var(--ok) 18%, var(--card));
   color: var(--text);
   border-color: var(--ok);

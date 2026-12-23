@@ -12,6 +12,7 @@ import { formatDate, tError } from '../i18n';
 import { useAccount } from '../net/account';
 import { answerFriend, askFriend, removeFriend, useFriends } from '../net/friends';
 import { loadProfile, profilePath } from '../net/profile';
+import { Button } from '../components/ui/Button';
 
 /** Public page of an account: anyone with the link sees it, guests too. */
 export function UserPage() {
@@ -124,24 +125,24 @@ function FriendActions({ user }: { user: PublicProfile }) {
         </span>
       ) : among(view.incoming) ? (
         <>
-          <button className="btn small primary" disabled={busy} onClick={() => run(answerFriend(user.id, true))}>
+          <Button className="btn small primary" disabled={busy} onClick={() => run(answerFriend(user.id, true))}>
             <Check size={16} /> {t`Accetta richiesta`}
-          </button>
-          <button className="btn small" disabled={busy} onClick={() => run(answerFriend(user.id, false))}>
+          </Button>
+          <Button className="btn small" disabled={busy} onClick={() => run(answerFriend(user.id, false))}>
             <X size={16} /> {t`Rifiuta`}
-          </button>
+          </Button>
         </>
       ) : among(view.outgoing) ? (
         <>
           <span className="muted">{t`Richiesta inviata`}</span>
-          <button className="btn small" disabled={busy} onClick={() => run(removeFriend(user.id))}>
+          <Button className="btn small" disabled={busy} onClick={() => run(removeFriend(user.id))}>
             <X size={16} /> {t`Annulla`}
-          </button>
+          </Button>
         </>
       ) : (
-        <button className="btn small primary" disabled={busy} onClick={() => run(askFriend(user.id))}>
+        <Button className="btn small primary" disabled={busy} onClick={() => run(askFriend(user.id))}>
           <UserPlus size={16} /> {t`Aggiungi agli amici`}
-        </button>
+        </Button>
       )}
       {error && (
         <p className="error" role="alert">
