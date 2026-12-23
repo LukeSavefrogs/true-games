@@ -148,7 +148,9 @@ export function GamePage() {
             <p className="hint">
               {hasWinner(game.id)
                 ? t`Le partite online assegnano punti in base alla durata: vittoria da ${ph({ winMin: POINTS.win.min })} a ${ph({ winMax: POINTS.win.max })}, pareggio da ${ph({ drawMin: POINTS.draw.min })} a ${ph({ drawMax: POINTS.draw.max })}, sconfitta fino a ${ph({ lossMax: POINTS.loss.max })}.`
-                : t`Qui non c'è un vincitore: tutti ricevono da ${ph({ drawMin: POINTS.draw.min })} a ${ph({ drawMax: POINTS.draw.max })} punti, in base alla durata.`}
+                : getGame(game.id).hasWinner
+                  ? t`Nelle modalità senza vincitore tutti ricevono da ${ph({ drawMin: POINTS.draw.min })} a ${ph({ drawMax: POINTS.draw.max })} punti, in base alla durata. Nelle altre: vittoria da ${ph({ winMin: POINTS.win.min })} a ${ph({ winMax: POINTS.win.max })}, sconfitta fino a ${ph({ lossMax: POINTS.loss.max })}.`
+                  : t`Qui non c'è un vincitore: tutti ricevono da ${ph({ drawMin: POINTS.draw.min })} a ${ph({ drawMax: POINTS.draw.max })} punti, in base alla durata.`}
             </p>
             {account ? (
               <p>

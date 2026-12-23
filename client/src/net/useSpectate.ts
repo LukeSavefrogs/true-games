@@ -2,6 +2,7 @@ import type { RoomView } from '@veroplay/shared';
 import { useEffect, useState } from 'react';
 import { tError } from '../i18n';
 import { connectOnce, request, socket } from './socket';
+import { followRoom } from './stream';
 import { useReactions } from './useReactions';
 
 /** Follows a room as a spectator (takes no seat). */
@@ -18,6 +19,9 @@ export function useSpectate(code: string) {
     const onUpdate = (r: RoomView) => {
       if (r.code === code) setRoom(r);
     };
+    const onStream = (p: { code: string; change: unknown }) => {
+      if (p.code === code) setRoom((r) => r && followRoom(r, p.change));
+    };
     const onClosed = (c: string) => {
       if (c === code) setClosed(true);
     };
@@ -30,6 +34,7 @@ export function useSpectate(code: string) {
     const onDisconnect = () => setConnected(false);
 
     socket.on('room:update', onUpdate);
+    socket.on('game:stream', onStream);
     socket.on('room:closed', onClosed);
     socket.on('connect', watch);
     socket.on('disconnect', onDisconnect);
@@ -38,6 +43,7 @@ export function useSpectate(code: string) {
 
     return () => {
       socket.off('room:update', onUpdate);
+      socket.off('game:stream', onStream);
       socket.off('room:closed', onClosed);
       socket.off('connect', watch);
       socket.off('disconnect', onDisconnect);

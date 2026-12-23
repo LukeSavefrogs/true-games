@@ -179,7 +179,7 @@ export function LeaderboardPage() {
                   <li key={i} className={r.outcome}>
                     <span>{tr(findGame(r.gameId)?.name ?? r.gameId)}</span>
                     <span>
-                      {hasWinner(r.gameId as GameId)
+                      {hasWinner(r.gameId as GameId) || r.outcome !== 'draw'
                         ? { win: t`Vittoria`, draw: t`Pareggio`, loss: t`Sconfitta` }[r.outcome]
                         : t`Partita conclusa`}
                     </span>
