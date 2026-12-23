@@ -35,6 +35,11 @@ async function roomOfThree(browser: Browser) {
   return pages;
 }
 
+async function choosePhrases(page: Page, option: string) {
+  await page.getByRole('combobox', { name: /^Frasi da disegnare/ }).click();
+  await page.getByRole('option', { name: option }).click();
+}
+
 test('online room: two players play DrawPass to the final albums', async ({ browser }) => {
   const anna = await (await browser.newContext()).newPage();
   // A different screen: drawings must look the same on both.
@@ -50,7 +55,7 @@ test('online room: two players play DrawPass to the final albums', async ({ brow
   await bruno.getByLabel('Il tuo nome').fill('Bruno');
   await bruno.getByPlaceholder('CODICE').fill(code);
   await bruno.getByRole('button', { name: 'Entra', exact: true }).click();
-  await expect(anna.getByLabel('Numero di turni')).toHaveValue('4');
+  await expect(anna.getByRole('combobox', { name: /^Numero di turni/ })).toHaveText(/^4/);
   await anna.getByRole('button', { name: 'Inizia la partita' }).click();
 
   // Turn 1: each draws a sentence of the game that the other doesn't see.
@@ -203,10 +208,10 @@ test('DrawPass: what is on the sheet is sent when the time ends', async ({ brows
   // Three players: as many turns as players, nothing to choose.
   await expect(anna.getByText('Numero di turni')).toHaveCount(0);
   // The sentences can come from the game: then it starts from the drawing.
-  await anna.getByLabel('Frasi da disegnare').selectOption('Generate dal gioco');
-  await expect(anna.getByLabel('Lingua delle frasi')).toHaveValue('it');
-  await anna.getByLabel('Frasi da disegnare').selectOption('Scritte dai giocatori');
-  await expect(anna.getByLabel('Lingua delle frasi')).toHaveCount(0);
+  await choosePhrases(anna, 'Generate dal gioco');
+  await expect(anna.getByRole('combobox', { name: /^Lingua delle frasi/ })).toHaveText('Italiano');
+  await choosePhrases(anna, 'Scritte dai giocatori');
+  await expect(anna.getByRole('combobox', { name: /^Lingua delle frasi/ })).toHaveCount(0);
   await anna.getByRole('button', { name: 'Inizia la partita' }).click();
 
   // Anna and Bruno only type; Carla does nothing.
@@ -233,7 +238,7 @@ test('DrawPass: what is on the sheet is sent when the time ends', async ({ brows
 test('DrawPass: three players draw the sentences of the game', async ({ browser }) => {
   const pages = await roomOfThree(browser);
   await expect(pages[0].getByText('Carla')).toBeVisible();
-  await pages[0].getByLabel('Frasi da disegnare').selectOption('Generate dal gioco');
+  await choosePhrases(pages[0], 'Generate dal gioco');
   await pages[0].getByRole('button', { name: 'Inizia la partita' }).click();
   for (const page of pages) {
     await expect(page.getByText('Turno 1 di 3')).toBeVisible();
