@@ -12,6 +12,7 @@ El formato se basa en [Keep a Changelog](https://keepachangelog.com/es-ES/1.1.0/
 
 - **DrawPass** _(nuevo juego)_: el teléfono escacharrado con dibujos, en línea de 2 a 10 jugadores. Escribe una frase (o deja que la genere el juego), dibuja la que recibes, adivina los dibujos de los demás y luego mirad juntos los álbumes para ver cómo cambió cada frase.
 - **Torneo** _(nuevo modo)_: una competición en línea por eliminación directa para 6 o 14 jugadores, con cualquier juego para dos. Quien gana consigue 25 o 50 puntos de bonus. Mientras esperas, o cuando estás fuera, puedes ver las otras partidas desde el cuadro. Toca **Torneo**, junto a **Maratón**.
+- **Board Rent**: nuevo tema, **Reino de los Dulces**, donde compras pastelerías, pagas con Gotas de chocolate y construyes Cupcakes y Tartas nupciales de 3 pisos. Lo elige el anfitrión con **Elige el tema** antes de la partida, y las reglas son las mismas.
 
 ### Cambiado
 
@@ -26,6 +27,7 @@ El formato se basa en [Keep a Changelog](https://keepachangelog.com/es-ES/1.1.0/
 - **Página de inicio**: el sitio se abre directamente en la elección de los juegos, sin la pantalla de bienvenida. En los teléfonos, el nombre del sitio está junto al logo, salvo en las pantallas más pequeñas.
 - **Lista de juegos**: la búsqueda y **Filtros** quedan a la vista mientras te desplazas por los juegos.
 - **Misiones**: cada juego en línea tiene ahora tres logros, y tres desafíos contrarreloj si tiene ganador, en lugar de uno. En el perfil están agrupadas por juego, toca un juego para abrir o cerrar sus misiones.
+- **Board Rent**: cada mazo tiene ahora 16 cartas en lugar de 12. Entre las nuevas, una te lleva a la próxima compañía, donde pagas 10 veces una nueva tirada de dados, y otra te devuelve a Vicolo Corto.
 
 ### Corregido
 

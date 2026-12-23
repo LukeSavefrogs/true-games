@@ -12,6 +12,7 @@ Il formato si basa su [Keep a Changelog](https://keepachangelog.com/it-IT/1.1.0/
 
 - **DrawPass** _(nuovo gioco)_: il telefono senza fili con i disegni, online da 2 a 10 giocatori. Scrivi una frase (o falla generare al gioco), disegna quella che ricevi, indovina i disegni degli altri, poi sfogliate insieme gli album per scoprire com'è cambiata ogni frase.
 - **Torneo** _(nuova modalità)_: una sfida online a eliminazione diretta per 6 o 14 giocatori, con qualsiasi gioco per due. Chi vince guadagna 25 o 50 punti bonus. Mentre aspetti, o quando sei fuori, puoi guardare le altre partite dal tabellone. Tocca **Torneo**, accanto a **Maratona**.
+- **Board Rent**: nuovo tema, **Regno dei Dolci**, dove compri pasticcerie, paghi in Gocce di cioccolato e costruisci Cupcake e Torte nuziali a 3 piani. Lo sceglie l'host con **Scegli tema** prima della partita, e le regole restano le stesse.
 
 ### Modificato
 
@@ -26,6 +27,7 @@ Il formato si basa su [Keep a Changelog](https://keepachangelog.com/it-IT/1.1.0/
 - **Pagina iniziale**: il sito si apre direttamente sulla scelta dei giochi, senza la schermata di benvenuto. Sui telefoni il nome del sito è accanto al logo, tranne sugli schermi più piccoli.
 - **Elenco dei giochi**: la ricerca e **Filtri** restano in vista mentre scorri i giochi.
 - **Missioni**: ogni gioco online ora ha tre traguardi, e tre sfide a tempo se ha un vincitore, invece di uno. Nel profilo sono divise per gioco, tocca un gioco per aprire o chiudere le sue missioni.
+- **Board Rent**: ogni mazzo ha ora 16 carte invece di 12. Tra le nuove, una ti porta alla prossima società, dove paghi 10 volte un nuovo lancio dei dadi, e una ti riporta a Vicolo Corto.
 
 ### Corretto
 
