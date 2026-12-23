@@ -32,13 +32,17 @@ export const DRAWPASS_SIZE = 600;
 export const DRAWPASS_COLORS = [
   '#ffffff',
   '#2d2843',
-  '#e8649f',
+  '#9a98a6',
+  '#8a5a3c',
+  '#dc3b3b',
   '#f0935a',
   '#efb93a',
+  '#f5cfae',
   '#6dbb74',
   '#35b5a9',
   '#5c9fe6',
   '#9c6be0',
+  '#e8649f',
 ] as const;
 export const DRAWPASS_ERASER = 0;
 /** Brush sizes; the eraser is wider. */

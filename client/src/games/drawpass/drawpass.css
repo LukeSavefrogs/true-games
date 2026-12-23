@@ -6,7 +6,7 @@
 /* The sheet, and what goes with it: below, or beside it where the screen is low. The
    sheet leaves room for the rest, so there is no scrolling while drawing. */
 .dp-turn .dp-paper {
-  max-width: max(240px, min(100%, 100dvh - 23.5rem));
+  max-width: max(240px, min(100%, 100dvh - 26.25rem));
   margin-inline: auto;
 }
 .dp-reveal .dp-paper {
@@ -20,11 +20,17 @@
     padding: 0.6rem 0.8rem;
   }
   .room .dp-turn .dp-paper {
-    max-width: max(220px, min(100%, 100dvh - 22.75rem));
+    max-width: max(220px, min(100%, 100dvh - 24.75rem));
   }
   .room .dp-turn .dp-sentence {
     padding: 0.45rem 0.7rem;
     font-size: 1.05rem;
+  }
+  .room .dp-colors {
+    gap: 0.3rem;
+  }
+  .room .dp-color {
+    width: 1.95rem;
   }
   .room .dp-tool {
     height: 2.5rem;
@@ -99,7 +105,6 @@
     font-size: 1rem;
   }
   .room .dp-side .dp-colors {
-    grid-template-columns: repeat(4, 1fr);
     gap: 0.3rem;
   }
   .room .dp-side .dp-color {
@@ -215,7 +220,7 @@
   justify-items: center;
 }
 .dp-colors {
-  grid-template-columns: repeat(8, 1fr);
+  grid-template-columns: repeat(6, 1fr);
 }
 .dp-tools {
   grid-template-columns: repeat(6, 1fr);

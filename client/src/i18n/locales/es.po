@@ -5469,6 +5469,7 @@ msgid "Aereo"
 msgstr "Avión"
 
 #: src/games/boardrent/BoardRentBoard.tsx
+#: src/games/drawpass/DrawPassTurn.tsx
 #: src/games/ludo/geometry.ts
 msgid "Rosso"
 msgstr "Rojo"
@@ -5483,6 +5484,11 @@ msgstr "Verde"
 #: src/games/ludo/geometry.ts
 msgid "Blu"
 msgstr "Azul"
+
+#: src/games/boardrent/BoardRentBoard.tsx
+#: src/games/drawpass/DrawPassTurn.tsx
+msgid "Marrone"
+msgstr "Marrón"
 
 #: src/games/boardrent/BoardRentBoard.tsx
 #: src/games/drawpass/DrawPassTurn.tsx
@@ -5510,10 +5516,6 @@ msgstr "Ocre"
 #: src/games/boardrent/BoardRentBoard.tsx
 msgid "Ardesia"
 msgstr "Pizarra"
-
-#: src/games/boardrent/BoardRentBoard.tsx
-msgid "Marrone"
-msgstr "Marrón"
 
 #: src/games/boardrent/BoardRentBoard.tsx
 msgid "proprietario: {name}"
@@ -7899,8 +7901,8 @@ msgid "Inchiostro"
 msgstr "Tinta"
 
 #: src/games/drawpass/DrawPassTurn.tsx
-msgid "Rosa"
-msgstr "Rosa"
+msgid "Grigio"
+msgstr "Gris"
 
 #: src/games/drawpass/DrawPassTurn.tsx
 #: src/games/ludo/geometry.ts
@@ -7908,8 +7910,16 @@ msgid "Giallo"
 msgstr "Amarillo"
 
 #: src/games/drawpass/DrawPassTurn.tsx
+msgid "Beige"
+msgstr "Beige"
+
+#: src/games/drawpass/DrawPassTurn.tsx
 msgid "Azzurro"
 msgstr "Azul claro"
+
+#: src/games/drawpass/DrawPassTurn.tsx
+msgid "Rosa"
+msgstr "Rosa"
 
 #: src/games/drawpass/DrawPassTurn.tsx
 msgid "Tratto sottile"

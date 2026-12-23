@@ -1,3 +1,5 @@
+import { Field } from '@base-ui/react/field';
+import { Form } from '@base-ui/react/form';
 import type { MessageDescriptor } from '@lingui/core';
 import { msg, t } from '@lingui/core/macro';
 import {
@@ -16,6 +18,7 @@ import { useEffect, useRef, useState, type FormEvent } from 'react';
 import { ReactSketchCanvas, type CanvasPath, type ReactSketchCanvasRef } from 'react-sketch-canvas';
 import useSessionStorageState from 'use-session-storage-state';
 import { TimerChip } from '../../components/TimerChip';
+import { Button } from '../../components/ui/Button';
 import { tr } from '../../i18n';
 import { Drawing, fromPath, Paper, strokeWidth, toPath } from './DrawPassPaper';
 
@@ -23,13 +26,17 @@ import { Drawing, fromPath, Paper, strokeWidth, toPath } from './DrawPassPaper';
 const COLOR_NAMES: MessageDescriptor[] = [
   msg`Bianco`,
   msg`Inchiostro`,
-  msg`Rosa`,
+  msg`Grigio`,
+  msg`Marrone`,
+  msg`Rosso`,
   msg`Arancione`,
   msg`Giallo`,
+  msg`Beige`,
   msg`Verde`,
   msg`Turchese`,
   msg`Azzurro`,
   msg`Viola`,
+  msg`Rosa`,
 ];
 const WIDTH_NAMES: MessageDescriptor[] = [msg`Tratto sottile`, msg`Tratto medio`, msg`Tratto spesso`];
 
@@ -104,7 +111,7 @@ function TextTurn({ view, sendMove }: TurnProps) {
   }
 
   return (
-    <form className="card stack dp-turn" onSubmit={submit}>
+    <Form className="card stack dp-turn" onSubmit={submit}>
       <div className="dp-head">
         <h2>{first ? t`Scrivi una frase da far disegnare` : t`Che cosa rappresenta?`}</h2>
         <TimerChip seconds={seconds} label={t`Tempo rimasto`} />
@@ -114,24 +121,23 @@ function TextTurn({ view, sendMove }: TurnProps) {
       )}
       <div className="dp-work">
         {strokes && <Drawing strokes={strokes} label={t`Disegno da indovinare`} />}
-        <div className="dp-side">
-          <label htmlFor="dp-text">{first ? t`La tua frase` : t`La tua risposta`}</label>
-          <input
-            id="dp-text"
+        <Field.Root className="dp-side">
+          <Field.Label>{first ? t`La tua frase` : t`La tua risposta`}</Field.Label>
+          <Field.Control
             value={text}
             maxLength={DRAWPASS_TEXT_MAX}
             autoComplete="off"
             enterKeyHint="send"
             placeholder={first ? t`Es. un gatto che guida l'autobus` : t`Scrivi cosa vedi`}
-            onChange={(e) => setDraft({ text: e.target.value })}
+            onValueChange={(text) => setDraft({ text })}
           />
           <p className="hint dp-left">{t`Caratteri rimasti: ${left}`}</p>
-          <button className="btn primary" disabled={!ready}>
+          <Button type="submit" className="btn primary" disabled={!ready}>
             <Send size={18} /> {t`Invia`}
-          </button>
-        </div>
+          </Button>
+        </Field.Root>
       </div>
-    </form>
+    </Form>
   );
 }
 
@@ -205,9 +211,8 @@ function DrawTurn({ view, sendMove }: TurnProps) {
             {DRAWPASS_COLORS.map(
               (hex, i) =>
                 i !== DRAWPASS_ERASER && (
-                  <button
+                  <Button
                     key={hex}
-                    type="button"
                     className="dp-color"
                     style={{ background: hex }}
                     aria-label={tr(COLOR_NAMES[i])}
@@ -222,19 +227,17 @@ function DrawTurn({ view, sendMove }: TurnProps) {
           </div>
           <div className="dp-tools">
             {DRAWPASS_WIDTHS.map((w, i) => (
-              <button
+              <Button
                 key={w}
-                type="button"
                 className="dp-tool"
                 aria-label={tr(WIDTH_NAMES[i])}
                 aria-pressed={i === width}
                 onClick={() => setWidth(i)}
               >
                 <span className="dp-dot" style={{ width: 6 + i * 7, height: 6 + i * 7 }} />
-              </button>
+              </Button>
             ))}
-            <button
-              type="button"
+            <Button
               className="dp-tool"
               aria-label={t`Gomma`}
               title={t`Gomma`}
@@ -242,9 +245,8 @@ function DrawTurn({ view, sendMove }: TurnProps) {
               onClick={() => setErasing(!erasing)}
             >
               <Eraser size={20} />
-            </button>
-            <button
-              type="button"
+            </Button>
+            <Button
               className="dp-tool"
               aria-label={t`Annulla l'ultimo tratto`}
               title={t`Annulla l'ultimo tratto`}
@@ -255,9 +257,8 @@ function DrawTurn({ view, sendMove }: TurnProps) {
               }}
             >
               <Undo2 size={20} />
-            </button>
-            <button
-              type="button"
+            </Button>
+            <Button
               className="dp-tool"
               aria-label={t`Pulisci il foglio`}
               title={t`Pulisci il foglio`}
@@ -268,11 +269,11 @@ function DrawTurn({ view, sendMove }: TurnProps) {
               }}
             >
               <Trash2 size={20} />
-            </button>
+            </Button>
           </div>
-          <button type="button" className="btn primary" disabled={empty} onClick={send}>
+          <Button className="btn primary" disabled={empty} onClick={send}>
             <Send size={18} /> {t`Invia`}
-          </button>
+          </Button>
         </div>
       </div>
     </div>
