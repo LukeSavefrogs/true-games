@@ -791,7 +791,7 @@ button.br-dice:focus-visible {
   font-size: 1.3rem;
   font-weight: 700;
 }
-.br-step:disabled {
+.br-step:is(:disabled, [data-disabled]) {
   opacity: 0.35;
 }
 /* Selling together */

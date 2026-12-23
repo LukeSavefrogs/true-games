@@ -660,33 +660,33 @@ function Auction({ view, nameOf, onMove }: Omit<PanelProps, 'onOpen'>) {
             onMove({ type: 'bid', amount: raise });
           }}
         >
-          <Button
-            className="br-step"
-            disabled={raise - BOARD_RENT_MIN_RAISE < least}
-            onClick={() => setRaise(raise - BOARD_RENT_MIN_RAISE)}
-            aria-label={t`Meno`}
-          >
-            −
-          </Button>
           <NumberField.Root
+            className="contents"
             min={least}
             max={view.cash[me]}
             // Out of range the button is off, and says how much was written.
             allowOutOfRange
+            step={BOARD_RENT_MIN_RAISE}
             format={{ useGrouping: false, maximumFractionDigits: 0 }}
             value={raise}
             onValueChange={(n) => setRaise(Math.floor(n ?? 0))}
           >
+            <NumberField.Decrement
+              className="br-step"
+              disabled={raise - BOARD_RENT_MIN_RAISE < least}
+              aria-label={t`Meno`}
+            >
+              −
+            </NumberField.Decrement>
             <NumberField.Input aria-label={t`La tua offerta`} />
+            <NumberField.Increment
+              className="br-step"
+              disabled={raise + BOARD_RENT_MIN_RAISE > view.cash[me]}
+              aria-label={t`Più`}
+            >
+              +
+            </NumberField.Increment>
           </NumberField.Root>
-          <Button
-            className="br-step"
-            disabled={raise + BOARD_RENT_MIN_RAISE > view.cash[me]}
-            onClick={() => setRaise(raise + BOARD_RENT_MIN_RAISE)}
-            aria-label={t`Più`}
-          >
-            +
-          </Button>
           <Button type="submit" className="btn primary" disabled={raise < least || raise > view.cash[me]}>
             {t`Offri ${ph({ amount: money(raise) })}`}
           </Button>

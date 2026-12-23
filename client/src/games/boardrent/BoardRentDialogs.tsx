@@ -572,6 +572,8 @@ function GoodsForm({
         <NumberField.Root
           min={0}
           max={view.cash[player]}
+          // Too much money stays as written, and the trade says it.
+          allowOutOfRange
           step={10}
           format={PLAIN}
           value={value.cash || null}
