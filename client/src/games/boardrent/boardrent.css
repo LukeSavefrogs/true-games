@@ -1161,3 +1161,153 @@ button.br-dice:focus-visible {
   width: 0.85em;
   height: 0.85em;
 }
+
+/* "Bosco Incantato": watercolour on parchment, pine ink and golden light; by night the paper is the forest. */
+:is(.br-table, .br-dialog).forest {
+  --sage: #7fa68a;
+  --amber: #d8a45e;
+  --berry: #c97e82;
+  --ink: #2f3e34;
+  --text: light-dark(#2f3e34, #f0eedd);
+  --muted: light-dark(#5a6a5e, #b9c7b6);
+  --card: light-dark(#fdfcf6, #26332b);
+  --bg-2: light-dark(#ebeedd, #33443a);
+  --line: light-dark(#d5d9bf, #4c6154);
+  --accent: light-dark(#9a474e, #efb0b2);
+  --on-accent: light-dark(#fff, #2f3e34);
+  --gold: var(--amber);
+  --br-paper: light-dark(#f6f4ec, #212d26);
+  --br-line: light-dark(#93a583, #64806c);
+  --br-house: light-dark(#9a474e, #f0a9ab);
+  --br-hotel: light-dark(#7d5320, #eec084);
+  --br-chance: light-dark(#f3dcda, #553a3e);
+  --br-chest: light-dark(#dde9dc, #35503f);
+  --wash: linear-gradient(120deg, var(--sage), #ecdcb0 55%, var(--amber));
+  /* The grain of the parchment. */
+  --paper: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.4' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .55 0 0 0 0 .6 0 0 0 0 .35 0 0 0 .16 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  /* A few leaves, barely visible. */
+  --leaves: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='90' height='90' fill='%237fa68a' fill-opacity='.2'%3E%3Cpath d='M12 30C12 16 22 10 34 10c0 14-9 21-22 20zM60 78c-6-12 0-22 11-27 6 13 2 23-11 27zM66 18c7-6 14-4 18 2-7 6-14 5-18-2zM16 70c2-8 9-11 16-8-2 8-9 11-16 8z'/%3E%3C/svg%3E");
+  color: var(--text);
+
+  & .g-brown {
+    --g: #7a5a43;
+  }
+  & .g-sky {
+    --g: #b5d6d8;
+  }
+  & .g-pink {
+    --g: #e4b0b3;
+  }
+  & .g-orange {
+    --g: #dfa166;
+  }
+  & .g-red {
+    --g: #a8484e;
+  }
+  & .g-yellow {
+    --g: #ecd584;
+  }
+  & .g-green {
+    --g: #47765a;
+  }
+  & .g-blue {
+    --g: #466690;
+  }
+  & :is(.k-station, .k-utility) {
+    --g: var(--amber);
+  }
+
+  & .card {
+    border-color: var(--br-line);
+    color: var(--text);
+  }
+  /* A frame of ivy, between two golden threads. */
+  & .br-board {
+    border-radius: 14px;
+    box-shadow:
+      0 0 0 2px var(--amber),
+      0 0 0 7px light-dark(#7fa68a, #4a6b55),
+      0 0 0 8.5px var(--amber),
+      0 8px 20px rgb(47 62 52 / 0.35);
+  }
+  & .br-square {
+    background-image: var(--paper);
+  }
+  /* Longer names than the streets of the classic board. */
+  & .br-square:not(.corner) .br-name {
+    font-size: 1.28cqw;
+    overflow-wrap: break-word;
+    hyphens: auto;
+  }
+  & .br-face {
+    gap: 0.2cqw;
+  }
+  /* Watercolour washes: uneven, stronger in a corner. */
+  & :is(.br-strip, .br-mini-strip):is(.g-sky, .g-pink, .g-orange, .g-yellow) {
+    background-image: radial-gradient(120% 90% at 15% 10%, rgb(255 255 255 / 0.3), transparent 60%);
+  }
+  & :is(.br-square.chance, .br-drawn) {
+    background-color: var(--br-chance);
+  }
+  & :is(.br-square.chest, .br-drawn.chest) {
+    background-color: var(--br-chest);
+  }
+  & .br-square.k-start {
+    background-color: light-dark(#d3e6e4, #2f4f50);
+  }
+  & .br-square.k-goToJail {
+    background-color: light-dark(#eccdcc, #5f3c42);
+  }
+  & .br-square.k-jail {
+    background-color: light-dark(#e6e3ea, #3e4150);
+  }
+  & .br-square.k-parking {
+    background-color: light-dark(#d9e5c8, #3b5136);
+  }
+  & :is(.br-deck, .br-big-card) {
+    --tone: var(--br-chance);
+    background-image: var(--leaves), var(--paper);
+  }
+  & :is(.br-deck, .br-big-card).chest {
+    --tone: var(--br-chest);
+  }
+  & .br-big-card.payment {
+    --tone: var(--br-paper);
+  }
+  /* Names on two lines. */
+  & .br-deck {
+    font-size: 2.7cqw;
+    line-height: 1.15;
+    text-align: center;
+  }
+  /* Golden light through the branches. */
+  & .br-middle {
+    background:
+      var(--leaves), var(--paper),
+      radial-gradient(55% 45% at 50% 40%, light-dark(rgb(240 205 130 / 0.5), rgb(216 164 94 / 0.2)), transparent),
+      radial-gradient(60% 50% at 12% 88%, light-dark(rgb(127 166 138 / 0.5), rgb(127 166 138 / 0.18)), transparent),
+      radial-gradient(60% 50% at 90% 10%, light-dark(rgb(127 166 138 / 0.45), rgb(127 166 138 / 0.18)), transparent);
+  }
+  & :is(.br-deed, .br-goods, .br-built) {
+    border-radius: 14px;
+  }
+  & :is(.br-icon, .br-deck svg, .br-big-icon) {
+    fill: color-mix(in srgb, var(--amber) 35%, transparent);
+  }
+  & .br-strip .br-buildings {
+    color: #9a474e;
+  }
+  & .br-strip .br-buildings.hotel {
+    color: #7d5320;
+  }
+  & .br-strip .br-buildings svg {
+    stroke-width: 2.4;
+  }
+}
+/* In the cobweb: its threads instead of the bars. */
+.br-table.forest button.br-square .br-face::before {
+  border-bottom-color: light-dark(#8b8f9c, #b9bdca);
+  background:
+    repeating-radial-gradient(circle at 0 0, transparent 0 1.1cqw, rgb(130 135 150 / 0.6) 1.1cqw 1.3cqw),
+    repeating-conic-gradient(from 90deg at 0 0, rgb(130 135 150 / 0.6) 0 1.2deg, transparent 1.2deg 18deg);
+}
