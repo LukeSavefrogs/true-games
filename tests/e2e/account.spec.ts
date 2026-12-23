@@ -134,3 +134,46 @@ test('a profile link to nobody says so', async ({ page }) => {
   await open(page, '/user/nessuno_qui');
   await expect(page.getByText('Giocatore non trovato')).toBeVisible();
 });
+
+test('inviting an offline friend shares the link to the room', async ({ page, browser }) => {
+  const luca = unique('luca');
+  const marta = unique('marta');
+  const context = await browser.newContext();
+  const friend = await context.newPage();
+  await register(page, luca, `${luca}@example.com`, 'password-luca');
+  await register(friend, marta, `${marta}@example.com`, 'password-marta');
+  await open(page, `/user/${marta}`);
+  await page.getByRole('button', { name: 'Aggiungi agli amici' }).click();
+  await expect(page.getByText('Richiesta inviata')).toBeVisible();
+  await open(friend, `/user/${luca}`);
+  await friend.getByRole('button', { name: 'Accetta richiesta' }).click();
+  await expect(friend.locator('.profile-actions').getByText('Amici', { exact: true })).toBeVisible();
+
+  await open(page, '/game/tris');
+  await page.getByRole('button', { name: 'Crea una stanza' }).click();
+  await expect(page).toHaveURL(/\/room\/\w{4}$/);
+  const url = page.url();
+  await page.getByRole('button', { name: 'Invita amici' }).click();
+  const row = page.locator('.person').filter({ hasText: marta });
+  await expect(row.getByText('Online')).toBeVisible();
+  await context.close();
+  await expect(row.getByText('Offline')).toBeVisible({ timeout: 30_000 });
+
+  // The device's share menu gets the link, and the button stays as it was.
+  await page.evaluate(() => {
+    const share = async (data: ShareData) => void Object.assign(window, { shared: data.url });
+    Object.defineProperty(navigator, 'share', { value: share, configurable: true });
+  });
+  const invite = row.getByRole('button', { name: `Invita ${marta}` });
+  await expect(invite).toHaveText('Invita');
+  await invite.click();
+  await expect.poll(() => page.evaluate(() => (window as { shared?: string }).shared)).toBe(url);
+  await expect(invite).toHaveText('Invita');
+
+  // Where the browser can't share, the link is copied.
+  await page.context().grantPermissions(['clipboard-read', 'clipboard-write']);
+  await page.evaluate(() => Object.defineProperty(navigator, 'share', { value: undefined }));
+  await invite.click();
+  await expect(row.getByRole('button', { name: 'Link copiato' })).toBeVisible();
+  expect(await page.evaluate(() => navigator.clipboard.readText())).toBe(url);
+});

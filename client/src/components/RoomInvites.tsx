@@ -4,18 +4,21 @@ import { Check, Send, UserPlus, Users } from 'lucide-react';
 import { useEffect, useState } from 'react';
 import { Link } from 'react-router';
 import { inviteFriend, useFriends } from '../net/friends';
+import { shareRoom } from '../net/share';
 import { Avatar } from './Avatar';
 import { hasTeams } from './ChallengeDialog';
 import { Dialog } from './Dialog';
 import { byPresence, invitable, PresenceTag } from './PresenceTag';
 import { Button } from './ui/Button';
 
-/** "Invita amici" in a room's lobby: online friends get an invite to this room. */
+/** "Invita amici" in a room's lobby: online friends get an invite to this room, offline ones the link to it, sent with another app. */
 export function RoomInvites({ room }: { room: RoomView }) {
   const { view } = useFriends();
   const [open, setOpen] = useState(false);
   /** Friends invited from here: how and when. */
   const [sent, setSent] = useState<Record<string, { team: boolean; at: number }>>({});
+  /** Offline friend whose link was just copied, where the device can't share it. */
+  const [copied, setCopied] = useState<string | null>(null);
   const [error, setError] = useState<string | null>(null);
   const [now, setNow] = useState(Date.now);
   // Invites sent to a previous room don't count.
@@ -43,6 +46,13 @@ export function RoomInvites({ room }: { room: RoomView }) {
     }
   }
 
+  async function share(id: string) {
+    setError(null);
+    if (!(await shareRoom(room.code))) return;
+    setCopied(id);
+    setTimeout(() => setCopied((c) => (c === id ? null : c)), 1500);
+  }
+
   return (
     <>
       <Button className="btn" onClick={() => setOpen(true)}>
@@ -61,6 +71,8 @@ export function RoomInvites({ room }: { room: RoomView }) {
                 const last = sent[f.id];
                 const just = last && now - last.at < REINVITE_MS;
                 const disabled = !invitable(f) || !!just;
+                const offline = f.status === 'offline';
+                const linkCopied = copied === f.id;
                 const done = (
                   <>
                     <Check size={16} /> {t`Invitato`}
@@ -76,14 +88,26 @@ export function RoomInvites({ room }: { room: RoomView }) {
                     <span className="person-actions">
                       <Button
                         className="btn small primary"
-                        disabled={disabled}
+                        disabled={disabled && !offline}
                         focusableWhenDisabled
                         aria-label={
-                          last ? t`Invita di nuovo ${ph({ name: f.name })}` : t`Invita ${ph({ name: f.name })}`
+                          linkCopied
+                            ? t`Link copiato`
+                            : last
+                              ? t`Invita di nuovo ${ph({ name: f.name })}`
+                              : t`Invita ${ph({ name: f.name })}`
                         }
-                        onClick={() => invite(f.id, false)}
+                        onClick={() => {
+                          if (offline) void share(f.id);
+                          // Offline friends with notifications on get the invite too.
+                          if (!disabled) void invite(f.id, false);
+                        }}
                       >
-                        {just && !last.team ? (
+                        {linkCopied ? (
+                          <>
+                            <Check size={16} /> {t`Link copiato`}
+                          </>
+                        ) : just && !last.team ? (
                           done
                         ) : (
                           <>
@@ -113,6 +137,10 @@ export function RoomInvites({ room }: { room: RoomView }) {
               })}
             </ul>
           )}
+          {/* Always there, so screen readers announce the text when it appears. */}
+          <span className="sr-only" role="status">
+            {copied && t`Link copiato`}
+          </span>
           {error && <p className="error">{error}</p>}
         </Dialog>
       )}

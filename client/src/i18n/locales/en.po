@@ -4016,6 +4016,11 @@ msgid "Invitato"
 msgstr "Invited"
 
 #: src/components/RoomInvites.tsx
+#: src/components/ShareProfile.tsx
+msgid "Link copiato"
+msgstr "Link copied"
+
+#: src/components/RoomInvites.tsx
 msgid "Invita di nuovo {name}"
 msgstr "Invite {name} again"
 
@@ -4073,16 +4078,8 @@ msgid "Il profilo di {name}"
 msgstr "{name}'s profile"
 
 #: src/components/ShareProfile.tsx
-msgid "Copia il link del profilo"
-msgstr "Copy the profile link"
-
-#: src/components/ShareProfile.tsx
 msgid "Condividi profilo"
 msgstr "Share profile"
-
-#: src/components/ShareProfile.tsx
-msgid "Link copiato"
-msgstr "Link copied"
 
 #: src/components/SortMenu.tsx
 msgid "Ordina: {order}"
@@ -12660,6 +12657,14 @@ msgstr "Server unreachable"
 msgid "Non è stato possibile attivare le notifiche su questo browser"
 msgstr "Couldn't turn on notifications in this browser"
 
+#: src/net/share.ts
+msgid "Copia il link"
+msgstr "Copy the link"
+
+#: src/net/share.ts
+msgid "Gioca con me! Stanza {code}"
+msgstr "Play with me! Room {code}"
+
 #: src/pages/AccountPage.tsx
 msgid "Account"
 msgstr "Account"
@@ -13145,10 +13150,6 @@ msgstr "Other devices logged in to the account will be logged out."
 #: src/pages/RoomPage.tsx
 msgid "Entra nella stanza"
 msgstr "Join the room"
-
-#: src/pages/RoomPage.tsx
-msgid "Gioca con me! Stanza {code}"
-msgstr "Play with me! Room {code}"
 
 #: src/pages/RoomPage.tsx
 msgid "Il codice potrebbe essere sbagliato, o la partita è già finita."
