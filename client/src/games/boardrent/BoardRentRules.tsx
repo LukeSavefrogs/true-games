@@ -14,9 +14,10 @@ import {
   BOARD_RENT_UTILITY_RENT,
 } from '@veroplay/shared';
 import { RulesSections } from '../../components/RulesLayout';
-import { money } from './BoardRentBoard';
+import { skinOf } from './skins';
 
 export function BoardRentRules() {
+  const { money } = skinOf('classic');
   const fee = money(BOARD_RENT_JAIL_FEE);
   const tries = BOARD_RENT_JAIL_TRIES;
   const salary = money(BOARD_RENT_SALARY);

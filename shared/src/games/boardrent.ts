@@ -10,6 +10,7 @@ import {
   type BoardRentProperty,
   type BoardRentStreet,
 } from './boardrent-board';
+import { BOARD_RENT_THEMES, type BoardRentThemeId, isBoardRentTheme } from './boardrent-themes';
 
 /**
  * Board Rent: buy properties around a board of 40 squares, build on them and
@@ -45,8 +46,7 @@ export const BOARD_RENT_RENT_STEPS = [
   { laps: 5, times: 2 },
   { laps: 1, times: 1.5 },
 ] as const;
-/** Pawns and colours to choose from (more than the players, so everyone has a choice). */
-export const BOARD_RENT_PAWNS = 10;
+/** Colours to choose from (more than the players, so everyone has a choice); the pawns are in the themes. */
 export const BOARD_RENT_COLORS = 10;
 /** Time to choose pawn and colour, then the game starts with what is chosen. */
 export const BOARD_RENT_PICK_MS = 45_000;
@@ -60,6 +60,18 @@ export const BOARD_RENT_DRAW_GAP = 5;
 const LOG_SIZE = 40;
 
 export const BOARD_RENT_OPTIONS: readonly GameOption[] = [
+  // Only once there is more than one to choose from.
+  ...(Object.keys(BOARD_RENT_THEMES).length > 1
+    ? [
+        {
+          id: 'theme',
+          label: msg('Scegli tema'),
+          description: msg('Cambia solo nomi e aspetto: le regole restano le stesse.'),
+          default: 'classic',
+          choices: Object.entries(BOARD_RENT_THEMES).map(([value, { label }]) => ({ value, label })),
+        },
+      ]
+    : []),
   {
     id: 'timer',
     label: msg('Tempo'),
@@ -165,6 +177,8 @@ export type BoardRentEvent =
   | { kind: 'tax'; player: number; at: number; amount: number }
   /** Nobody collects the rent: the owner is in prison. */
   | { kind: 'spared'; player: number; to: number; at: number }
+  /** Dice thrown again only to know the rent, as a card says. */
+  | { kind: 'throw'; player: number; dice: [number, number] }
   /** `gains`: money the card gives to each player (or takes, if negative). */
   | { kind: 'card'; player: number; deck: BoardRentDeck; card: number; gains: number[] }
   | { kind: 'jailed'; player: number }
@@ -201,6 +215,8 @@ export type BoardRentPhase = 'pick' | 'roll' | 'buy' | 'auction' | 'debt' | 'end
 
 export interface BoardRentState {
   players: PlayerId[];
+  /** Names and look of the board; missing in games started before the themes. */
+  theme?: BoardRentThemeId;
   /** Seconds per move, 0 = no limit. */
   timer: number;
   /** Does who goes bankrupt leave everything to the creditor (or to the bank)? */
@@ -447,6 +463,9 @@ export function boardRentSell(
   return { error: null, amount, level: after.level, mortgaged: after.mortgaged };
 }
 
+/** Pawns to choose from. */
+export const boardRentPawns = (s: BoardRentTableState) => BOARD_RENT_THEMES[s.theme ?? 'classic'].pawns;
+
 /** Pawn and colour of a player: by default, those of their place in the order. */
 export const boardRentLook = (s: BoardRentTableState, player: number): BoardRentLook =>
   s.looks?.[player] ?? { pawn: player, color: player };
@@ -663,7 +682,7 @@ function toJail(s: BoardRentState) {
 }
 
 /** Moves the current player forward, collecting at the start, and applies the square. */
-function walk(s: BoardRentState, steps: number, now: number, times = 1) {
+function walk(s: BoardRentState, steps: number, now: number, sentTo?: 'station' | 'utility') {
   const me = s.turn;
   const to = s.pos[me] + steps;
   s.pos[me] = to % BOARD_RENT_SQUARES.length;
@@ -676,11 +695,18 @@ function walk(s: BoardRentState, steps: number, now: number, times = 1) {
       raiseRents(s);
     }
   }
-  land(s, now, times);
+  land(s, now, sentTo);
 }
 
-/** Applies the square where the current player stopped; a card can multiply the rent. */
-function land(s: BoardRentState, now: number, times = 1) {
+/** Dice thrown only to know the rent of a utility. */
+function throwRent(s: BoardRentState): number {
+  const dice: [number, number] = [die(), die()];
+  note(s, { kind: 'throw', player: s.turn, dice });
+  return boardRentScaled(s, (dice[0] + dice[1]) * BOARD_RENT_UTILITY_RENT[1]);
+}
+
+/** Applies the square where the current player stopped; a card that sends there (`sentTo`) changes the rent. */
+function land(s: BoardRentState, now: number, sentTo?: 'station' | 'utility') {
   const me = s.turn;
   const at = s.pos[me];
   const sq = BOARD_RENT_SQUARES[at];
@@ -693,8 +719,9 @@ function land(s: BoardRentState, now: number, times = 1) {
         enter(s, 'buy', now);
         return;
       }
-      const amount = owner === me ? 0 : boardRentDue(s, at) * times;
-      if (amount) {
+      const due = owner === me ? 0 : boardRentDue(s, at);
+      if (due) {
+        const amount = sentTo === 'utility' ? throwRent(s) : due * (sentTo === 'station' ? 2 : 1);
         note(s, { kind: 'rent', player: me, to: owner, at, amount });
         charge(s, me, owner, amount);
       } else if (owner !== me && !s.mortgaged[at] && boardRentJailed(s, at))
@@ -767,14 +794,17 @@ function drawCard(s: BoardRentState, deck: BoardRentDeck, now: number) {
     case 'goTo':
       walk(s, (effect.to - s.pos[me] + size) % size, now);
       return;
-    case 'nextStation': {
+    case 'nextStation':
+    case 'nextUtility': {
+      const kind = effect.kind === 'nextStation' ? 'station' : 'utility';
       let steps = 1;
-      while (BOARD_RENT_SQUARES[(s.pos[me] + steps) % size].kind !== 'station') steps++;
-      walk(s, steps, now, 2);
+      while (BOARD_RENT_SQUARES[(s.pos[me] + steps) % size].kind !== kind) steps++;
+      walk(s, steps, now, kind);
       return;
     }
     case 'back':
-      s.pos[me] = (s.pos[me] - effect.steps + size) % size;
+    case 'backTo':
+      s.pos[me] = effect.kind === 'back' ? (s.pos[me] - effect.steps + size) % size : effect.to;
       s.move!.hops.push({ to: s.pos[me], walk: false });
       land(s, now);
       return;
@@ -969,6 +999,7 @@ export const boardrent: TurnBasedGame<BoardRentState, BoardRentMove> = {
     const now = Date.now();
     const s: BoardRentState = {
       players: list,
+      theme: isBoardRentTheme(options?.theme) ? options.theme : 'classic',
       timer: options?.timer === '30' || options?.timer === '60' ? Number(options.timer) : 0,
       inherit: options?.bankruptcy !== 'bank',
       landing: options?.building === 'landing',
@@ -1036,7 +1067,7 @@ export const boardrent: TurnBasedGame<BoardRentState, BoardRentMove> = {
       const look = { pawn: m.pawn, color: m.color };
       const inRange = (v: unknown, n: number): v is number =>
         Number.isInteger(v) && (v as number) >= 0 && (v as number) < n;
-      if (!inRange(look.pawn, BOARD_RENT_PAWNS) || !inRange(look.color, BOARD_RENT_COLORS))
+      if (!inRange(look.pawn, boardRentPawns(s)) || !inRange(look.color, BOARD_RENT_COLORS))
         return fail(msg('Mossa non valida'));
       const chosen = { pawn: look.pawn, color: look.color };
       const error = boardRentLookError(s, me, chosen);
