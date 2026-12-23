@@ -2111,6 +2111,10 @@ main:has(.reactions):not(:has(.game-bar)) {
   padding: 0;
   border: 0;
 }
+.choice-cards legend {
+  margin-bottom: 6px;
+  padding: 0;
+}
 .choice-cards > div {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(min(100%, 230px), 1fr));

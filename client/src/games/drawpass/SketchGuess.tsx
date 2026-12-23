@@ -69,7 +69,7 @@ export function SketchGuess({ view, name, sendMove, colors }: Props) {
       }))}
       name={(id) => name(view.players.indexOf(id))}
       you={view.players[me]}
-      onTable
+      onTable={me >= 0}
     />
   );
   if (phase === 'over')
@@ -326,7 +326,7 @@ function Chat({ view, name }: { view: SketchView; name: Name }) {
           </li>
         ) : (
           <li key={m.id} className={m.kind}>
-            <b>{player}</b> {m.text}
+            <b>{player}:</b> {m.text}
             {m.kind === 'close' && (
               <strong className="with-icon">
                 <Flame size={14} /> {t`Fuochino!`}

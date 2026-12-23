@@ -556,8 +556,13 @@
   color: var(--ok);
   font-weight: 700;
 }
+.sk-chat b {
+  color: var(--accent);
+}
 .sk-chat .close strong {
+  margin-left: 0.4rem;
   color: var(--warn);
+  vertical-align: bottom;
 }
 .sk-draw .sk-chat {
   height: 4.2rem;
@@ -645,4 +650,45 @@
 }
 .room .sk-draw .dp-paper {
   max-width: max(220px, min(100%, 100dvh - 26rem));
+}
+/* Spectator screens wider than high: the answers beside the sheet, all in sight. */
+@media (min-aspect-ratio: 1 / 1) {
+  .watch .sk-area {
+    width: min(62vw, 145vh - 20em);
+  }
+  .watch .sk-watch .dp-work {
+    display: grid;
+    grid-template-columns: minmax(0, 1.7fr) minmax(0, 1fr);
+    align-items: center;
+    gap: 1rem;
+  }
+  .watch .sk-watch .dp-side {
+    display: grid;
+    gap: 0.6rem;
+  }
+  .watch .sk-watch .sk-chat {
+    height: min(18rem, 40vh);
+  }
+  .watch .sk-watch .dp-sentence {
+    font-size: 1.2em;
+  }
+  .watch .sk-recap h2 {
+    font-size: 1.1em;
+  }
+}
+@media (min-aspect-ratio: 1 / 1) and (max-height: 500px) {
+  .watch .sk-area {
+    gap: 0.4rem;
+    width: 62vw;
+  }
+  .watch .sk-area:has(.dp-paper) .seats {
+    display: none;
+  }
+  .watch .sk-watch {
+    gap: 0.4rem;
+    padding: 0.5rem;
+  }
+  .watch .sk-watch .dp-work {
+    grid-template-columns: min(60%, 100dvh - 9.5rem) minmax(0, 1fr);
+  }
 }
