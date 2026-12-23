@@ -1161,3 +1161,141 @@ button.br-dice:focus-visible {
   width: 0.85em;
   height: 0.85em;
 }
+
+/* "Viaggio in Giappone": washi paper, sumi ink and red lacquer; by night the ink is the paper, with neon lights. */
+:is(.br-table, .br-dialog).japan {
+  --torii: #c83e3b;
+  --sakura: #f2b8c6;
+  --lantern: #d4a359;
+  --ink: #1f2226;
+  --text: light-dark(#1f2226, #f7f3eb);
+  --muted: light-dark(#625c55, #c5bcae);
+  --card: light-dark(#fffdf8, #2a2d35);
+  --bg-2: light-dark(#f3e9dc, #363a44);
+  --line: light-dark(#e2d2b5, #545765);
+  --accent: light-dark(#b93532, #ff9aa2);
+  --on-accent: light-dark(#fff, #1f2226);
+  --gold: var(--lantern);
+  --br-paper: light-dark(#f7f3eb, #23262d);
+  --br-line: light-dark(#b98a48, #a8824c);
+  --br-house: light-dark(#357350, #a5dcb4);
+  --br-hotel: light-dark(#b93532, #ff9aa2);
+  --br-chance: light-dark(#fae0e6, #57333f);
+  --br-chest: light-dark(#f5e6c8, #4d412c);
+  --wash: linear-gradient(120deg, var(--sakura), #f3d9b0 55%, var(--lantern));
+  /* Waves (seigaiha), barely visible. */
+  --waves: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='40' height='40' fill='none' stroke='%23d4a359' stroke-opacity='.22'%3E%3Cpath d='M0 20a20 20 0 0 1 40 0M6 20a14 14 0 0 1 28 0M12 20a8 8 0 0 1 16 0'/%3E%3Cpath d='M-20 40a20 20 0 0 1 40 0M-14 40a14 14 0 0 1 28 0M-8 40a8 8 0 0 1 16 0M20 40a20 20 0 0 1 40 0M26 40a14 14 0 0 1 28 0M32 40a8 8 0 0 1 16 0'/%3E%3C/svg%3E");
+  color: var(--text);
+
+  & .g-brown {
+    --g: #7d5140;
+  }
+  & .g-sky {
+    --g: #a9d0df;
+  }
+  & .g-pink {
+    --g: var(--sakura);
+  }
+  & .g-orange {
+    --g: #eba05c;
+  }
+  & .g-red {
+    --g: var(--torii);
+  }
+  & .g-yellow {
+    --g: #f0d274;
+  }
+  & .g-green {
+    --g: #3f7656;
+  }
+  & .g-blue {
+    --g: #2f4a7d;
+  }
+  & :is(.k-station, .k-utility) {
+    --g: var(--lantern);
+  }
+
+  & .card {
+    border-color: var(--br-line);
+    color: var(--text);
+  }
+  /* A lacquer frame, with a thread of gold. */
+  & .br-board {
+    border-radius: 6px;
+    box-shadow:
+      0 0 0 2px var(--lantern),
+      0 0 0 7px var(--torii),
+      0 8px 20px rgb(31 34 38 / 0.3);
+  }
+  /* Longer names than the streets of the classic board. */
+  & .br-square:not(.corner) .br-name {
+    font-size: 1.16cqw;
+    overflow-wrap: break-word;
+    hyphens: auto;
+  }
+  & .br-face {
+    gap: 0.2cqw;
+  }
+  & :is(.br-square.chance, .br-drawn) {
+    background-color: var(--br-chance);
+  }
+  & :is(.br-square.chest, .br-drawn.chest) {
+    background-color: var(--br-chest);
+  }
+  & .br-square.k-start {
+    background-color: light-dark(#f8dccb, #5b3a33);
+  }
+  & .br-square.k-goToJail {
+    background-color: light-dark(#f5c9c4, #64302f);
+  }
+  & .br-square.k-jail {
+    background-color: light-dark(#dfe5ec, #343d4d);
+  }
+  & .br-square.k-parking {
+    background-color: light-dark(#dfe8d6, #36452f);
+  }
+  & :is(.br-deck, .br-big-card) {
+    --tone: var(--br-chance);
+    background-image: var(--waves);
+  }
+  & :is(.br-deck, .br-big-card).chest {
+    --tone: var(--br-chest);
+  }
+  & .br-deck {
+    font-size: 2.7cqw;
+    line-height: 1.15;
+    text-align: center;
+  }
+  & .br-big-card.payment {
+    --tone: var(--br-paper);
+  }
+  & .br-deed td {
+    white-space: nowrap;
+  }
+  /* The light of the lanterns at sunset. */
+  & .br-middle {
+    background:
+      var(--waves),
+      radial-gradient(60% 50% at 20% 20%, light-dark(rgb(242 184 198 / 0.5), rgb(255 120 160 / 0.16)), transparent),
+      radial-gradient(60% 50% at 80% 85%, light-dark(rgb(212 163 89 / 0.35), rgb(90 200 230 / 0.14)), transparent);
+  }
+  & :is(.br-icon, .br-deck svg, .br-big-icon) {
+    fill: color-mix(in srgb, var(--lantern) 35%, transparent);
+  }
+  & .br-strip .br-buildings svg {
+    stroke-width: 2.4;
+  }
+}
+/* Lost in the metro: the lines of its map instead of the bars. */
+.br-table.japan button.br-square .br-face::before {
+  border-bottom-color: var(--torii);
+  background: repeating-linear-gradient(
+    135deg,
+    rgb(200 62 59 / 0.4) 0 0.5cqw,
+    transparent 0.5cqw 1.3cqw,
+    rgb(47 74 125 / 0.4) 1.3cqw 1.8cqw,
+    transparent 1.8cqw 2.6cqw,
+    rgb(212 163 89 / 0.55) 2.6cqw 3.1cqw,
+    transparent 3.1cqw 3.9cqw
+  );
+}
