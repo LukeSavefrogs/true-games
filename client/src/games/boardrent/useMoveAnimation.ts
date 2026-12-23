@@ -1,8 +1,8 @@
 import { BOARD_RENT_SQUARES, type BoardRentEvent, type BoardRentView } from '@veroplay/shared';
 import { useEffect, useMemo, useRef, useState } from 'react';
-import { playSound } from '../../audio';
 import { DICE_ROLL_MS } from '../../components/dice';
 import { walkPath } from './geometry';
+import { play, type BoardRentSounds } from './sounds';
 import { BOARD_RENT_JUMP_MS, BOARD_RENT_STEP_MS } from './timing';
 
 type CardEvent = Extract<BoardRentEvent, { kind: 'card' }>;
@@ -56,7 +56,7 @@ function stepsOf(view: BoardRentView): Step[] {
  * which comes before the pawn moves; `pos` is where each pawn is shown.
  * `notice` stays until `dismiss` is called.
  */
-export function useMoveAnimation(view: BoardRentView) {
+export function useMoveAnimation(view: BoardRentView, sounds: BoardRentSounds) {
   const [seen, setSeen] = useState({ rolls: view.rolls, step: Number.POSITIVE_INFINITY });
   /** Last event already shown as a notice. */
   const [noticed, setNoticed] = useState(view.seq);
@@ -68,9 +68,9 @@ export function useMoveAnimation(view: BoardRentView) {
   useEffect(() => {
     if (!rolling) return;
     // Two dice: thrown, then the second one settles.
-    playSound('dice');
-    playSound('dice', DICE_ROLL_MS / 2, 0.7);
-  }, [rolling, view.rolls]);
+    play(sounds.dice);
+    play(sounds.dice, DICE_ROLL_MS / 2, 0.7);
+  }, [rolling, view.rolls, sounds]);
   useEffect(() => {
     if (!fresh) return;
     // A new game (rematch): nothing to play.
@@ -89,13 +89,13 @@ export function useMoveAnimation(view: BoardRentView) {
     const { jump } = step;
     const id = setTimeout(
       () => {
-        playSound(jump ? 'swish' : 'step', 0, jump ? 0.7 : 0.5);
+        play(jump ? sounds.jump : sounds.step);
         setSeen((s) => ({ ...s, step: s.step + 1 }));
       },
       jump ? BOARD_RENT_JUMP_MS : BOARD_RENT_STEP_MS,
     );
     return () => clearTimeout(id);
-  }, [step]);
+  }, [step, sounds]);
 
   const moving = fresh || step !== null;
   let notice: BoardRentNotice | null = null;
