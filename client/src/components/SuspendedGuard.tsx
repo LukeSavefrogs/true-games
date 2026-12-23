@@ -1,8 +1,9 @@
 import { plural, t } from '@lingui/core/macro';
 import { ArrowLeft, Play } from 'lucide-react';
-import { useEffect, useRef, useState, type ReactNode } from 'react';
+import { useEffect, useRef, useState, type ReactNode, type RefObject } from 'react';
 import { endSuspendedGames, suspendedGames } from '../games/suspended';
 import { listNames, tr } from '../i18n';
+import { Window } from './Dialog';
 
 /*
  * Before playing, asks to end the single-player games left halfway (they end
@@ -18,7 +19,15 @@ interface Suspended {
 const suspendedList = (gameId?: string): Suspended[] =>
   suspendedGames(gameId).map((g) => ({ name: tr(g.name), won: g.won }));
 
-function SuspendedPrompt({ list, onCancel, onPlay }: { list: Suspended[]; onCancel: () => void; onPlay: () => void }) {
+interface PromptProps {
+  list: Suspended[];
+  /** The button going back, where the focus starts. */
+  back: RefObject<HTMLButtonElement | null>;
+  onCancel: () => void;
+  onPlay: () => void;
+}
+
+function SuspendedPrompt({ list, back, onCancel, onPlay }: PromptProps) {
   const names = list.map((g) => g.name);
   const games = listNames(names);
   const won = list.filter((g) => g.won).map((g) => g.name);
@@ -53,7 +62,7 @@ function SuspendedPrompt({ list, onCancel, onPlay }: { list: Suspended[]; onCanc
         </p>
       )}
       <div className="row">
-        <button className="btn grow" autoFocus onClick={onCancel}>
+        <button ref={back} className="btn grow" onClick={onCancel}>
           <ArrowLeft size={18} /> {t`Torna indietro`}
         </button>
         <button className="btn primary grow" onClick={onPlay}>
@@ -76,6 +85,8 @@ interface Props {
 export function SuspendedGuard({ gameId, onCancel, children }: Props) {
   const [list] = useState(() => suspendedList(gameId));
   const [confirmed, setConfirmed] = useState(list.length === 0);
+  const back = useRef<HTMLButtonElement>(null);
+  useEffect(() => back.current?.focus(), []);
   if (confirmed) return children;
 
   function play() {
@@ -86,7 +97,7 @@ export function SuspendedGuard({ gameId, onCancel, children }: Props) {
   return (
     <div className="game-area">
       <div className="card" role="alertdialog" aria-label={t`Partita in sospeso`}>
-        <SuspendedPrompt list={list} onCancel={onCancel} onPlay={play} />
+        <SuspendedPrompt list={list} back={back} onCancel={onCancel} onPlay={play} />
       </div>
     </div>
   );
@@ -99,11 +110,7 @@ export function SuspendedGuard({ gameId, onCancel, children }: Props) {
  */
 export function useSuspendedConfirm() {
   const [pending, setPending] = useState<{ run: () => void; list: Suspended[] } | null>(null);
-  const ref = useRef<HTMLDialogElement>(null);
-  useEffect(() => {
-    const d = ref.current;
-    if (pending && d && !d.open) d.showModal();
-  }, [pending]);
+  const back = useRef<HTMLButtonElement>(null);
 
   function ask(run: () => void) {
     const list = suspendedList();
@@ -113,22 +120,16 @@ export function useSuspendedConfirm() {
 
   function play() {
     const run = pending?.run;
-    ref.current?.close();
+    setPending(null);
     endSuspendedGames();
     run?.();
   }
 
   const dialog = pending && (
-    <dialog
-      ref={ref}
-      className="modal"
-      aria-label={t`Partita in sospeso`}
-      // Esc and a click outside don't play.
-      onClose={() => setPending(null)}
-      onClick={(e) => e.target === ref.current && ref.current.close()}
-    >
-      <SuspendedPrompt list={pending.list} onCancel={() => ref.current?.close()} onPlay={play} />
-    </dialog>
+    // Esc and a tap outside don't play.
+    <Window label={t`Partita in sospeso`} alert initialFocus={back} onClose={() => setPending(null)}>
+      <SuspendedPrompt list={pending.list} back={back} onCancel={() => setPending(null)} onPlay={play} />
+    </Window>
   );
   return { ask, dialog };
 }

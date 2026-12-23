@@ -114,7 +114,7 @@ test('online room: leaving works from a tab that lost the seat', async ({ browse
   await expect(tab.locator('.tris-cell')).toHaveCount(9);
   await first.getByRole('button', { name: 'Esci' }).click();
   await first
-    .getByRole('dialog')
+    .getByRole('alertdialog')
     .getByRole('button', { name: /Abbandona|Esci/ })
     .click();
   await expect(second.locator('.tris-cell')).toHaveCount(0);
@@ -150,7 +150,7 @@ test('online room: going back mid-game asks first', async ({ browser }) => {
   const { first, second } = await startTris(browser);
   await play(first, second, 1);
   await first.evaluate(() => history.back()); // the browser's back button
-  await expect(first.getByRole('dialog', { name: 'Abbandonare la partita?' })).toBeVisible();
+  await expect(first.getByRole('alertdialog', { name: 'Abbandonare la partita?' })).toBeVisible();
   await first.getByRole('button', { name: 'Continua a giocare' }).click();
   await play(second, first, 5);
 });

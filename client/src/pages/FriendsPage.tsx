@@ -4,6 +4,7 @@ import { Check, Search, Swords, UserCheck, UserMinus, UserPlus, Users, X } from 
 import { useEffect, useState, type ReactNode } from 'react';
 import { Link } from 'react-router';
 import { Avatar } from '../components/Avatar';
+import { ConfirmDialog } from '../components/ConfirmDialog';
 import { ChallengeDialog } from '../components/ChallengeDialog';
 import { LevelBadge } from '../components/Level';
 import { byPresence, invitable, PresenceTag } from '../components/PresenceTag';
@@ -36,6 +37,7 @@ export function FriendsPage() {
   const [hits, setHits] = useState<UserHit[] | null>(null);
   const [error, setError] = useState<string | null>(null);
   const [challenge, setChallenge] = useState<Friend | null>(null);
+  const [removing, setRemoving] = useState<Friend | null>(null);
 
   // Searches while typing, after a short pause.
   useEffect(() => {
@@ -186,9 +188,7 @@ export function FriendsPage() {
                 className="icon-btn"
                 title={t`Rimuovi dagli amici`}
                 aria-label={t`Rimuovi ${ph({ name: f.name })} dagli amici`}
-                onClick={() => {
-                  if (confirm(t`Vuoi rimuovere ${ph({ name: f.name })} dagli amici?`)) void run(removeFriend(f.id));
-                }}
+                onClick={() => setRemoving(f)}
               >
                 <UserMinus size={18} />
               </button>
@@ -213,6 +213,17 @@ export function FriendsPage() {
       )}
 
       {challenge && <ChallengeDialog friend={challenge} you={account.username} onClose={() => setChallenge(null)} />}
+      {removing && (
+        <ConfirmDialog
+          question={t`Vuoi rimuovere ${ph({ name: removing.name })} dagli amici?`}
+          yes={t`Rimuovi`}
+          onYes={() => {
+            setRemoving(null);
+            void run(removeFriend(removing.id));
+          }}
+          onNo={() => setRemoving(null)}
+        />
+      )}
     </div>
   );
 }
