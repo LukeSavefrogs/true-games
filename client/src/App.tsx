@@ -27,6 +27,7 @@ import { RoomPage } from './pages/RoomPage';
 import { UserPage } from './pages/UserPage';
 import { VerifyEmailPage } from './pages/VerifyEmailPage';
 import { WatchPage } from './pages/WatchPage';
+import { Tour } from './components/Tour';
 import { AutoUpdate, UpdateToast } from './components/AutoUpdate';
 import { CrashFallback, NotFoundPage } from './components/ErrorState';
 import { LoadingScreen } from './components/LoadingScreen';
@@ -64,6 +65,7 @@ export function App() {
           <InviteToasts />
         </div>
         <PushNavigation />
+        <Tour />
         <main>
           <ActiveGameBanner />
           {/* A page that crashes shows an error with a way out, instead of blanking the whole app;

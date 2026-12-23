@@ -1,0 +1,58 @@
+/* The tour (Tour.tsx): driver.js's window with the look of the site. */
+.driver-popover.tour {
+  max-width: min(20rem, calc(100vw - 1.5rem));
+  padding: 1rem;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background: var(--card);
+  color: var(--text);
+  font-family: inherit;
+}
+.driver-popover.tour :is(.driver-popover-title, .driver-popover-description, button) {
+  font-family: inherit;
+}
+.driver-popover.tour .driver-popover-title {
+  padding-right: 1.5rem;
+  font-family: "Shantell Sans", system-ui, sans-serif;
+  font-size: 1.15rem;
+}
+.driver-popover.tour .driver-popover-description {
+  font-size: 0.95rem;
+  line-height: 1.45;
+  color: var(--text);
+}
+.driver-popover.tour .driver-popover-progress-text,
+.driver-popover.tour .driver-popover-close-btn {
+  color: var(--muted);
+}
+.driver-popover.tour .driver-popover-footer-btn {
+  padding: 0.5rem 0.9rem;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  background: var(--bg-2);
+  color: var(--text);
+  font-size: 0.95rem;
+  font-weight: 600;
+  text-shadow: none;
+}
+.driver-popover.tour .driver-popover-next-btn {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: var(--on-accent);
+}
+.driver-popover.tour button:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+.driver-popover.tour .driver-popover-arrow-side-left {
+  border-left-color: var(--card);
+}
+.driver-popover.tour .driver-popover-arrow-side-right {
+  border-right-color: var(--card);
+}
+.driver-popover.tour .driver-popover-arrow-side-top {
+  border-top-color: var(--card);
+}
+.driver-popover.tour .driver-popover-arrow-side-bottom {
+  border-bottom-color: var(--card);
+}
