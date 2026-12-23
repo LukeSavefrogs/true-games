@@ -7,6 +7,7 @@ import {
   type BoardRentThemeId,
 } from '@veroplay/shared';
 import {
+  Amphora,
   Bird,
   Car,
   Cat,
@@ -19,19 +20,42 @@ import {
   Gift,
   Hotel,
   House,
+  IceCreamCone,
   Landmark,
   Lightbulb,
+  Luggage,
+  Pizza,
   Plane,
   Rabbit,
   Rocket,
   Sailboat,
+  Ship,
   Siren,
   Squirrel,
+  TrafficCone,
   TrainFront,
+  TrainFrontTunnel,
+  TramFront,
   Turtle,
 } from 'lucide-react';
-import { createContext, useContext, type ReactNode } from 'react';
+import { createContext, useContext, type ComponentType, type ReactNode } from 'react';
 import { tr } from '../../i18n';
+import {
+  Aqueduct,
+  Fiorino,
+  Gondola,
+  Lemon,
+  Mandolin,
+  Moka,
+  Palazzo,
+  Postcard,
+  RomanArch,
+  Scooter,
+  TollGate,
+  TrafficLight,
+  Trattoria,
+} from './ItalyIcons';
+import { AperitivoScene, FountainScene, HillsScene, TrafficScene } from './ItalyScene';
 import type { GameIcon } from './themeIcon';
 
 /*
@@ -82,7 +106,9 @@ interface Look {
   decks: Record<BoardRentDeck, GameIcon>;
   /** Icon of a square, if it has one. */
   square: (at: number) => GameIcon | null;
-  /** In place of the bars of the prison. */
+  /** Behind the decks and the dice. */
+  scene?: ComponentType;
+  /** Next to who is in prison, and on its square if it has no icon. */
   jail?: GameIcon;
   /** An amount of money, in a text. */
   money: (amount: number) => string;
@@ -189,7 +215,98 @@ const classic = skin('classic', {
   },
 });
 
-const SKINS: Readonly<Record<BoardRentThemeId, BoardRentSkin>> = { classic };
+const ITALY_SQUARES: Partial<Record<number, GameIcon>> = {
+  0: FountainScene,
+  4: Luggage,
+  5: TrainFront,
+  10: TrafficScene,
+  12: Aqueduct,
+  15: TrainFrontTunnel,
+  20: AperitivoScene,
+  25: TramFront,
+  28: Amphora,
+  30: TrafficCone,
+  35: Ship,
+  38: TollGate,
+};
+
+const italy = skin('italy', {
+  className: 'italy',
+  pawns: [
+    { icon: Moka, name: () => t`Moka del caffè` },
+    { icon: Scooter, name: () => t`Scooter d'epoca` },
+    { icon: Gondola, name: () => t`Gondola` },
+    { icon: Pizza, name: () => t`Fetta di pizza` },
+    { icon: RomanArch, name: () => t`Arco romano` },
+    { icon: Lemon, name: () => t`Limone` },
+    { icon: Mandolin, name: () => t`Mandolino` },
+    { icon: IceCreamCone, name: () => t`Cono gelato` },
+  ],
+  house: Trattoria,
+  hotel: Palazzo,
+  decks: { chance: TrainFront, chest: Postcard },
+  square: (at) => ITALY_SQUARES[at] ?? null,
+  scene: HillsScene,
+  jail: TrafficLight,
+  money: (amount) => plural(amount, { one: '# Fiorino', other: '# Fiorini' }),
+  price: (amount) => (
+    <span className="br-drops">
+      {amount}
+      <Fiorino />
+    </span>
+  ),
+  coin: <Fiorino size={18} />,
+  // "Bloccato nel Traffico" is the name of a place, as on the board: it fits players of any gender.
+  words: {
+    level: (level) =>
+      level === BOARD_RENT_HOTEL
+        ? t`Palazzo d'Epoca`
+        : plural(level, { 0: 'nessuna Trattoria', one: '# Trattoria', other: '# Trattorie' }),
+    hotel: () => t`Palazzo d'Epoca`,
+    houses: (n) => t`Trattorie: ${n}`,
+    withHouses: (n) => plural(n, { one: 'Con # Trattoria', other: 'Con # Trattorie' }),
+    withHotel: () => t`Con Palazzo d'Epoca`,
+    withStations: (n) => plural(n, { one: 'Con # Trasporto', other: 'Con # Trasporti' }),
+    buildCost: (amount) => t`Costo Trattoria / Palazzo d'Epoca: ${amount} ciascuno`,
+    eachBuilding: (amount) => t`Ogni Trattoria o Palazzo d'Epoca: ${amount}`,
+    buildEvenly: () =>
+      t`Costruisci in modo uniforme: prima una Trattoria su ogni proprietà del gruppo, poi la seconda. Dopo 4 Trattorie viene il Palazzo d'Epoca. Vendendo riprendi metà del costo.`,
+    buildWhereStopped: () =>
+      t`Puoi costruire solo sulla proprietà dove ti sei appena fermato, se hai tutto il gruppo. Dopo 4 Trattorie viene il Palazzo d'Epoca. Vendendo riprendi metà del costo.`,
+    raiseHint: () =>
+      t`Scegli le Trattorie da vendere e le proprietà da ipotecare: si fa tutto insieme. Per ipotecare un gruppo, prima vendi tutte le sue Trattorie.`,
+    keepHouse: (name) => t`Tieni la Trattoria su ${name}`,
+    housesSold: (n) => plural(n, { one: '# Trattoria venduta', other: '# Trattorie vendute' }),
+    debtHint: (missing, worth) => t`Ti mancano ${missing}: vendi Trattorie o ipoteca. Puoi ricavare in tutto ${worth}.`,
+    salary: (name, amount) => t`${name}: passaggio da Piazza Grande, +${amount}`,
+    inJail: () => t`In Bloccato nel Traffico`,
+    youInJail: () => t`Sei in Bloccato nel Traffico`,
+    ownerInJail: () => t`proprietario in Bloccato nel Traffico: niente affitto`,
+    noRent: () => t`in Bloccato nel Traffico, non si paga affitto`,
+    spared: (name, square, owner) => t`${name}: niente affitto per ${square}, ${owner} in Bloccato nel Traffico`,
+    jailed: (name) => t`${name}: in Bloccato nel Traffico`,
+    stuck: (name, [a, b]) => t`${name}: dadi ${a}+${b}, ancora in Bloccato nel Traffico`,
+    freed: (name, how) =>
+      how === 'double'
+        ? t`${name}: fuori dal Traffico con un doppio`
+        : how === 'fee'
+          ? t`${name}: fuori dal Traffico a pagamento`
+          : t`${name}: fuori dal Traffico con la carta`,
+    jailFee: () => t`Uscita dal Traffico`,
+    freeCards: () => t`Pass ZTL`,
+    freeCardsCount: (cards) => t`Pass ZTL: ${cards}`,
+    freeCardsOf: (title) => t`${title}: Pass ZTL`,
+  },
+  errors: {
+    'Prima vendi le case del gruppo': () => t`Prima vendi le Trattorie del gruppo`,
+    'Non ci sono case da vendere': () => t`Non ci sono Trattorie da vendere`,
+    "C'è già un albergo": () => t`C'è già un Palazzo d'Epoca`,
+    'Non hai abbastanza soldi': () => t`Non hai abbastanza Fiorini`,
+    'Non ci sono abbastanza soldi per lo scambio': () => t`Non ci sono abbastanza Fiorini per lo scambio`,
+  },
+});
+
+const SKINS: Readonly<Record<BoardRentThemeId, BoardRentSkin>> = { classic, italy };
 
 /** Games started before the themes have none. */
 export const skinOf = (theme: BoardRentThemeId | undefined) => SKINS[theme ?? 'classic'];
