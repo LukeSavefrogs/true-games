@@ -23,6 +23,7 @@ import { ChevronDown, ChevronLeft, ChevronRight, ChevronsDown, Play, RotateCw, T
 import { useCallback, useEffect, useRef, useState, type PointerEvent as ReactPointerEvent } from 'react';
 import { playSound } from '../../audio';
 import { EndScreen } from '../../components/EndScreen';
+import { dialogOpen } from '../../components/dialogOpen';
 import { tr } from '../../i18n';
 import { reportSolo } from '../../net/solo';
 import { SaveScope, useSaved } from '../saveLocal';
@@ -65,9 +66,6 @@ const KEYS: Record<string, Action> = {
 };
 
 type Action = 'left' | 'right' | 'down' | 'rotate' | 'rotateBack' | 'drop';
-
-/** A modal (e.g. the rules) is open over the game. */
-const dialogOpen = () => document.querySelector('dialog[open]') !== null;
 
 const readControls = (): Controls => (localStorage.getItem(CONTROLS_KEY) === 'buttons' ? 'buttons' : 'swipe');
 

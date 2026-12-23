@@ -21,7 +21,7 @@ import { useMarathon } from '../../marathon/context';
 import { SetupButton } from '../../marathon/SetupButton';
 import { useSaved } from '../saveLocal';
 import { formatClock } from '../soloRecords';
-import { dialogOpen } from './keys';
+import { dialogOpen } from '../../components/dialogOpen';
 import { Seats } from '../../components/Seats';
 import { MoleBoard, type MoleFloat } from './MoleBoard';
 import './mole.css';

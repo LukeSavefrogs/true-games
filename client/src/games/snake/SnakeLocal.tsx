@@ -21,6 +21,7 @@ import { ChevronDown, ChevronLeft, ChevronRight, ChevronUp, Palette, Trophy } fr
 import { useCallback, useEffect, useLayoutEffect, useRef, useState, type TouchEvent } from 'react';
 import { playSound } from '../../audio';
 import { EndScreen } from '../../components/EndScreen';
+import { dialogOpen } from '../../components/dialogOpen';
 import { listNames, tr } from '../../i18n';
 import { reportSolo } from '../../net/solo';
 import {
@@ -71,9 +72,6 @@ const KEYS: Record<string, SnakeDir> = {
 
 /** Swipe length (px) that counts as a direction. */
 const SWIPE_PX = 16;
-
-/** A modal (e.g. the rules) is open over the game. */
-const dialogOpen = () => document.querySelector('dialog[open]') !== null;
 
 const readNumber = (key: string) => Number(localStorage.getItem(key)) || 0;
 const readControls = (): Controls => (localStorage.getItem(CONTROLS_KEY) === 'buttons' ? 'buttons' : 'swipe');

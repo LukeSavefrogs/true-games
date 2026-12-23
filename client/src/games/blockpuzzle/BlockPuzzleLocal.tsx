@@ -18,6 +18,7 @@ import { EndScreen } from '../../components/EndScreen';
 import { LeaveGameDialog } from '../../components/LeaveGameDialog';
 import { SuspendedGuard } from '../../components/SuspendedGuard';
 import { usePointerDrag } from '../../components/usePointerDrag';
+import { dialogOpen } from '../../components/dialogOpen';
 import { locale } from '../../i18n';
 import { reportSolo } from '../../net/solo';
 import { BlockPuzzleBoard, PieceView } from './BlockPuzzleBoard';
@@ -33,9 +34,6 @@ import {
   type Saved,
 } from './saved';
 import './blockpuzzle.css';
-
-/** A modal (e.g. the rules) is open over the game. */
-const dialogOpen = () => document.querySelector('dialog[open]') !== null;
 
 /** Play time counts only this long after a move: a game left open isn't played. */
 const IDLE_MS = 30_000;

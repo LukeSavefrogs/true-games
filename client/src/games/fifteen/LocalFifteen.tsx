@@ -7,14 +7,12 @@ import { playSound } from '../../audio';
 import { EndScreen } from '../../components/EndScreen';
 import { LeaveGameDialog } from '../../components/LeaveGameDialog';
 import { SuspendedGuard } from '../../components/SuspendedGuard';
+import { dialogOpen } from '../../components/dialogOpen';
 import { reportSolo } from '../../net/solo';
 import { formatClock } from '../soloRecords';
 import { BoardFifteen } from './BoardFifteen';
 import { BEST_KEY, fifteenResult, readBest, readSaved, SAVED_KEY, store, type Best, type Saved } from './saved';
 import './fifteen.css';
-
-/** A modal (e.g. the rules) is open over the game. */
-const dialogOpen = () => document.querySelector('dialog[open]') !== null;
 
 /** From the last move to the end screen. */
 const END_DELAY_MS = 700;

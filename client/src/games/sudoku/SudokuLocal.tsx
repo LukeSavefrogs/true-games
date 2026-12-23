@@ -23,6 +23,7 @@ import { playSound } from '../../audio';
 import { EndScreen } from '../../components/EndScreen';
 import { tr } from '../../i18n';
 import { SuspendedGuard } from '../../components/SuspendedGuard';
+import { dialogOpen } from '../../components/dialogOpen';
 import { reportSolo } from '../../net/solo';
 import { readSaved, SAVED_KEY, sudokuFound, store, type Saved } from './saved';
 import { soloGrid, SudokuBoard } from './SudokuBoard';
@@ -64,9 +65,6 @@ export function formatTime(seconds: number) {
   const s = String(seconds % 60).padStart(2, '0');
   return h ? `${h}:${String(m).padStart(2, '0')}:${s}` : `${m}:${s}`;
 }
-
-/** A modal (e.g. the rules) is open over the game. */
-const dialogOpen = () => document.querySelector('dialog[open]') !== null;
 
 export function SudokuLocal() {
   const [level, setLevel] = useState<SudokuLevel>('easy');

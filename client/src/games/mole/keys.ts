@@ -1,6 +1,3 @@
-/** A modal (e.g. the rules) is open over the game. */
-export const dialogOpen = () => document.querySelector('dialog[open]') !== null;
-
 /** Keys 1–9 hit the holes as on a numeric keypad (7 8 9 on top). */
 export const KEY_HOLES: Record<string, number> = {
   Numpad7: 0,

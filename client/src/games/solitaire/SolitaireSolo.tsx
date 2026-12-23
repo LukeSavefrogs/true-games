@@ -20,6 +20,7 @@ import { LeaveGameDialog } from '../../components/LeaveGameDialog';
 import { tr } from '../../i18n';
 import { reportSolo } from '../../net/solo';
 import { SuspendedGuard } from '../../components/SuspendedGuard';
+import { dialogOpen } from '../../components/dialogOpen';
 import { addStats, readSaved, readStats, SAVED_KEY, store, type Saved } from './saved';
 import { SolitaireTable } from './SolitaireTable';
 
@@ -35,9 +36,6 @@ function formatTime(seconds: number) {
   const s = String(seconds % 60).padStart(2, '0');
   return h ? `${h}:${String(m).padStart(2, '0')}:${s}` : `${m}:${s}`;
 }
-
-/** A modal (e.g. the rules) is open over the game. */
-const dialogOpen = () => document.querySelector('dialog[open]') !== null;
 
 /** Solitaire alone, with no time limit: choose the draw, then play (or resume the game left halfway). */
 export function SolitaireSolo() {

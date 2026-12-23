@@ -7,6 +7,7 @@ import { playSound } from '../audio';
 import { listNames } from '../i18n';
 import { useMarathon } from '../marathon/context';
 import { useGameOverHere } from '../net/localPlay';
+import { dialogOpen } from './dialogOpen';
 import { useEndDetailsAction } from './endDetails';
 import { OutcomeIcon, OutcomeTitle, outcomeText } from './OutcomeTitle';
 
@@ -63,7 +64,7 @@ export function EndScreen({
     const onKey = (e: KeyboardEvent) => {
       // Esc belongs to a dialog open over it (invites, a game's details), not to the result.
       if (e.key !== 'Escape' || e.defaultPrevented) return;
-      if (document.querySelector('dialog[open], [role="dialog"][aria-modal]')) return;
+      if (dialogOpen()) return;
       setOpen(false);
     };
     document.addEventListener('keydown', onKey);

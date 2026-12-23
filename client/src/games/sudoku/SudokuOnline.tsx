@@ -15,6 +15,7 @@ import { tr } from '../../i18n';
 import { duelGrid, gridLocked, gridPlaced, SudokuBoard } from './SudokuBoard';
 import { formatTime, LEVEL_NAMES } from './SudokuLocal';
 import { Seats } from '../../components/Seats';
+import { dialogOpen } from '../../components/dialogOpen';
 import './sudoku.css';
 
 export function SudokuOnline({ room, me, sendMove }: OnlineGameProps) {
@@ -23,9 +24,6 @@ export function SudokuOnline({ room, me, sendMove }: OnlineGameProps) {
   const name = (id: PlayerId) => room.players.find((p) => p.id === id)?.name ?? '?';
   return <SudokuDuel view={view} name={name} canPlay={me !== null && view.me >= 0} onMove={sendMove} />;
 }
-
-/** A modal (e.g. the rules) is open over the game. */
-const dialogOpen = () => document.querySelector('dialog[open]') !== null;
 
 interface DuelProps {
   view: SudokuDuelView;
