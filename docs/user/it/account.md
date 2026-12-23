@@ -10,6 +10,12 @@ Tocca **Accedi** per registrarti con nome utente, email e password. I punti fatt
 - Dopo la registrazione, conferma l'email con il link che ti mandiamo. Puoi giocare lo stesso.
 - Puoi cambiare il nome utente dal profilo, se il nuovo è libero. I link alla tua vecchia pagina del profilo non funzionano più.
 
+## Primi passi e tutorial
+
+Dopo la registrazione, la pagina iniziale ti chiede se vuoi configurare il profilo e fare un giro del sito. **Iniziamo** ti guida nella scelta dell'avatar, della visibilità del profilo, nell'installazione dell'app e nelle notifiche (le ultime due solo dove il browser lo permette). Puoi lasciare ogni passo com'è e cambiarlo dopo dal profilo. **No, grazie** nasconde l'invito per sempre.
+
+Il giro mostra dove trovare i giochi, come giocare con gli amici, la classifica e il tuo menu. Per rivederlo, anche senza account, tocca **Tutorial** nel menu sotto il tuo avatar.
+
 ## Profilo pubblico
 
 Ogni account ha una pagina all'indirizzo `/user/` seguito dal nome utente, es. `/user/anna`. Per mandare il link, tocca l'icona di condivisione (**Condividi profilo**) in alto a destra nel profilo.

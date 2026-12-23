@@ -10,6 +10,12 @@ Tap **Log in** to sign up with a username, email and password. Points you made a
 - After signing up, confirm your email with the link we send you. You can play anyway.
 - You can change your username from the profile, if the new one is free. Links to your old profile page stop working.
 
+## First steps and tutorial
+
+After you sign up, the home page asks if you want to set up your profile and take a tour of the site. **Let's start** guides you through the avatar, the profile visibility, installing the app and notifications (the last two only where the browser allows them). You can leave each step as it is and change it later from the profile. **No, thanks** hides the invite for good.
+
+The tour shows where to find the games, how to play with friends, the leaderboard and your menu. To see it again, even without an account, tap **Tutorial** in the menu under your avatar.
+
 ## Public profile
 
 Every account has a page at `/user/` followed by the username, e.g. `/user/anna`. To send the link, tap the share icon (**Share profile**) at the top right of the profile.
